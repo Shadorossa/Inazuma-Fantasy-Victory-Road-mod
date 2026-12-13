@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c04001610_5000"  # Alessandro il Grande
+id = "VR.Character.Alessandro_Il_Grande@GO1_2"
 
-moves = [
-  { move = "whk00750", level = 1 },                         # Fingers of Gaia
-  { move = "whk01080", level = 1 },                         # Dust Devil
-  { move = "whk00830", level = 26 },                        # Power Spike
-  { move = "whk00880", level = 62 },                        # Capable Hands
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00110", level = 1 },                         # Gigante
-]
+[edit.model]
+colours = { hair = "#534965", face = "#F1B67C", iris = "#D5494A", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c04001610_5000"  # GK/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 190, control = 243, technique = 186, pressure = 216, physical = 158, intelligence = 248, agility = 258, freedom = 168 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04001610_5000"
-hair = "#534965"
-face = "#F1B67C"
-iris = "#D5494A"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Fingers_Of_Gaia" = 1,
+  "VR.Technique.Dust_Devil" = 1,
+  "VR.Technique.Power_Spike" = 26,
+  "VR.Technique.Capable_Hands" = 62,
+}
+spirit = { "VR.Keshin.Gigante" = 1 }

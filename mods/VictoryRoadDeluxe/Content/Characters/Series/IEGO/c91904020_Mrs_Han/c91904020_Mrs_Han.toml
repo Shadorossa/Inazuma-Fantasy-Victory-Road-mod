@@ -1,78 +1,60 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_018"  # index number 18, retail row c11904020
-template = "stan_proud"
-icon = "c11904020"
-gender = "female"
-row = "c91904020"
-voice = "none"
+id = "Npc_Face_018"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = 0xAABB6AD0
 short_name_text = 0xAA8FCA5C
 upper_name_text = 0
 model = "c11904020"
 description_text = 0
-series = "chara_series_go1"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEGO"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_go1 = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11904020"
+colours = { hair = "#43352C", face = "#F8C89A", iris = "#000000", skin = "#F1C095", zones = { face = "c11904020_face.png", hair = "c11904020_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_018_card"
-from = "c05028040"
+from = "VR.Character.Riccardo_Di_Rigo@GO2"
 rank = 3
 element = "forest"
 position = "mf"
 sub_position = "mf"
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91904020"  # npc_face_018
-hair = "#43352C"
-face = "#F8C89A"
-iris = "#000000"
-skin = "#F1C095"
-zones = { face = "c11904020_face.png", hair = "c11904020_hair.png" }
-
 # Mrs Han: own stats and own passive Motherly Calm (owner 2026-12-03): last third of each half: his tension cost -6 %
+# cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 kick, -8 agility)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_018"
+id = "VictoryRoadDeluxe.Character.Npc_Face_018"
+tags = ["brain"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_018_card"
-growth = "normal"
-stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 186, intelligence = 289, agility = 186, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 kick, -8 agility)
+[edit.param]
+stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 186, intelligence = 289, agility = 186, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "motherly_calm"
-name.en = "Motherly Calm"
-name.es = "Calma maternal"
-name.fr = "Calme maternel"
-name.de = "Mütterliche Ruhe"
-name.it = "Calma materna"
-name.pt = "Calma maternal"
-name.ja = "母のまなざし"
-name.zh_hans = "慈母的从容"
-name.zh_hant = "慈母的從容"
-icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
-when = "last_third"
-tension_cost = "-6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_018"
-tags = ["brain"]
+name = {
+  en = "Motherly Calm",
+  es = "Calma maternal",
+  fr = "Calme maternel",
+  de = "Mütterliche Ruhe",
+  it = "Calma materna",
+  pt = "Calma maternal",
+  ja = "母のまなざし",
+  zh_hans = "慈母的从容",
+  zh_hant = "慈母的從容",
+}
+effects = { tension_cost = "-6%", if = { third = "last" } }

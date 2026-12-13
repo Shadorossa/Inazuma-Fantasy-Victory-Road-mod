@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1300"
-key = "evt_te_166639"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_130_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00720 = 82, who00600 = 82, whk00600 = 156 }  # The End, Foul Offence 3, Giant Spider
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00650 = 82, whd00270 = 117, who00480 = 153, whk00720 = 139 }  # Devil Ball, Heavy Mettle, Field of Force, The End
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00710 = 82, whd00300 = 118, who00510 = 128, whd00560 = 137 }  # Duskfall, Gravitation, Bewilder Blast, Barbarian Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00710 = 82, who00400 = 82, whd00300 = 153 }  # Duskfall, Dark Whirlwind, Gravitation
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00710 = 82, whs01350 = 123, whd00270 = 153 }  # Duskfall, Dark Matter, Heavy Mettle
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { who00650 = 82, whd00560 = 122, whs00980 = 132, who00510 = 153 }  # Devil Ball, Barbarian Shield, Hellfire, Bewilder Blast
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00710 = 82, who00350 = 107, whd00470 = 153 }  # Duskfall, Foul Offence 2, Sleeping Dust
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00650 = 82, whd00540 = 129, who00350 = 153 }  # Devil Ball, Diabolical Cut, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { who00650 = 82, whd00470 = 82, whs01230 = 153, whd00540 = 140 }  # Devil Ball, Sleeping Dust, Grand Fire, Diabolical Cut
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whs01350 = 82, whd00560 = 118, who00400 = 124, whs00860 = 141 }  # Dark Matter, Barbarian Shield, Dark Whirlwind, Dark Phoenix
-
-[[edit.member]]
-patch = true
-level_offset = 12
-moves = { whs01350 = 82, whs00980 = 156, whd00300 = 113, whs01360 = 141 }  # Dark Matter, Hellfire, Gravitation, Shadow Ray
+based_on = "VR.Team.Devil_Army_Z"
+changes = [
+  { card = "VR.Character.Astaroth", level = "+2", techniques = { "VR.Technique.The_End" = 82, "VR.Technique.Foul_Offence_3" = 82, "VR.Technique.Giant_Spider" = 156 } },
+  { card = "VR.Character.Abigor", level = "+0", techniques = { "VR.Technique.Devil_Ball" = 82, "VR.Technique.Heavy_Mettle" = 117, "VR.Technique.Field_Of_Force" = 153, "VR.Technique.The_End" = 139 } },
+  { card = "VR.Character.Behemoth", level = "+0", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Gravitation" = 118, "VR.Technique.Bewilder_Blast" = 128, "VR.Technique.Barbarian_Shield" = 137 } },
+  { card = "VR.Character.Bael", level = "+0", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Dark_Whirlwind" = 82, "VR.Technique.Gravitation" = 153 } },
+  { card = "VR.Character.Belial", level = "+0", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Dark_Matter" = 123, "VR.Technique.Heavy_Mettle" = 153 } },
+  { card = "VR.Character.Glasya", level = "+8", techniques = { "VR.Technique.Devil_Ball" = 82, "VR.Technique.Barbarian_Shield" = 122, "VR.Technique.Hellfire" = 132, "VR.Technique.Bewilder_Blast" = 153 } },
+  { card = "VR.Character.Jezebeth", level = "+4", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Foul_Offence_2" = 107, "VR.Technique.Sleeping_Dust" = 153 } },
+  { card = "VR.Character.Malphas", level = "+0", techniques = { "VR.Technique.Devil_Ball" = 82, "VR.Technique.Diabolical_Cut" = 129, "VR.Technique.Foul_Offence_2" = 153 } },
+  { card = "VR.Character.Arachne@IE3", level = "+4", techniques = { "VR.Technique.Devil_Ball" = 82, "VR.Technique.Sleeping_Dust" = 82, "VR.Technique.Grand_Fire" = 153, "VR.Technique.Diabolical_Cut" = 140 } },
+  { card = "VR.Character.Thanatos", level = "+8", techniques = { "VR.Technique.Dark_Matter" = 82, "VR.Technique.Barbarian_Shield" = 118, "VR.Technique.Dark_Whirlwind" = 124, "VR.Technique.Dark_Phoenix" = 141 } },
+  { card = "VR.Character.Destra@IE3", level = "+12", techniques = { "VR.Technique.Dark_Matter" = 82, "VR.Technique.Hellfire" = 156, "VR.Technique.Gravitation" = 113, "VR.Technique.Shadow_Ray" = 141 } },
+]

@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 # The player page: the layout copies of the header plate and the page (screen px, y down), the 3D model layers, the band
 # and header copies, the ATRIBUTOS gauges, page dots 7 and 8, the passives page's strips and
 # sub-page dots, the archetype box and the type tag.
@@ -400,12 +399,12 @@ add = [
     # An object without a Texture row takes the atlas beside its layout (the layout copy has none): the retail page atlas.
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_01/team11_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm" } } },
     { block = "CMenuRenderComponent", parameter = "m_drawType", values = [1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9A04872C, 0x5A709C12, 0x9A04872C, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x618E30A8, 0x5A709C12, 0x618E30A8, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE013C9B9, 0x5A709C12, 0xC94AD71C, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9714F92F, 0x5A709C12, 0xC94AD71C, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0E1DA895, 0x5A709C12, 0xC94AD71C, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x138AF1D3, 0x5A709C12, 0x138AF1D3, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_archetype", "_pos_base01", "victoryroaddeluxe_page_archetype", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_type_tag", "_pos_base01", "victoryroaddeluxe_page_type_tag", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_type_icon0", "_pos_base01", "victoryroaddeluxe_page_type_icon", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_type_icon1", "_pos_base01", "victoryroaddeluxe_page_type_icon", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_type_icon2", "_pos_base01", "victoryroaddeluxe_page_type_icon", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_band", "_pos_base01", "victoryroaddeluxe_page_band", 0] },
 ]
 
 # The 3D model on the menu camera: the retail minimal model layer without its render-to-texture rows, a layout of
@@ -417,7 +416,7 @@ from = "rpg99_99_chara_model_only_view"
 set = [
     { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team01/team01_01/team01_01.g4pkm" } },
     { parameter = "m_lightObjDataPathName", values = { 1 = "Menu_2dLight" } },
-    { parameter = "m_menuCameraNameCrc", values = { 1 = 935586083 } },
+    { parameter = "m_menuCameraNameCrc", values = { 1 = "team_dock_formation_menu" } },
     { parameter = "m_isRotateSelf", values = { 1 = 0 } },
 ]
 remove = [
@@ -566,24 +565,24 @@ add_layer = { name = "victoryroaddeluxe_page_type_icon", object = "victoryroadde
 [[VRFW.MenuObjectSet]]
 object = "cr_soccer11_06_9_formation_status_graph_base"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9837AAC0, 0x5A709C12, 0xEAE00C54, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xEF309A56, 0x5A709C12, 0xEAE00C54, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7639CBEC, 0x5A709C12, 0xEAE00C54, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x013EFB7A, 0x5A709C12, 0xEAE00C54, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9F5A6ED9, 0x5A709C12, 0xEAE00C54, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE85D5E4F, 0x5A709C12, 0xEAE00C54, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x71540FF5, 0x5A709C12, 0xEAE00C54, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x06533F63, 0x5A709C12, 0xEAE00C54, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar0", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar1", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar2", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar3", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar4", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar5", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar6", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar7", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 7] },
 ]
 
 # The attach rows of page dots 7 and 8 and of the passives page's two sub-page dots on the status base copy.
 [[VRFW.MenuObjectSet]]
 object = "cr_soccer11_05_formation_status_base"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x90BFF61D, 0x5A709C12, 0x0F81FC19, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE7B8C68B, 0x5A709C12, 0x0F81FC19, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7EB19731, 0x5A709C12, 0x0F81FC19, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x09B6A7A7, 0x5A709C12, 0x0F81FC19, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_dots0", "_pos_base01", "victoryroaddeluxe_page_dots", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_dots1", "_pos_base01", "victoryroaddeluxe_page_dots", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_dots2", "_pos_base01", "victoryroaddeluxe_page_dots", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_dots3", "_pos_base01", "victoryroaddeluxe_page_dots", 3] },
 ]
 
 # The radar base and its eighth axis: frozen built layouts beside this file.

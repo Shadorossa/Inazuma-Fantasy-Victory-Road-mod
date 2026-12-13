@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000860"
-model = "k000860"
-auras = ["wks00860"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00860"
-kind = "armour"
-owner = 0x0350DB26
-source = { spirit = "wks00860" }
-users = { characters = [0x0350DB26] }
+[[edit]]
+id = "VR.Keshin.Asura"
+points = { max = 210, technique_cost = 70, atk = 80 }
+effects = [
+  { shot_power = "+6%", on = "VR.Event.Goal", stack = 3 },
+]

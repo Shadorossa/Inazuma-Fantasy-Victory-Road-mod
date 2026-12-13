@@ -7,7 +7,6 @@ type = "VictoryRoadDeluxe.SouthCirrus.Stall"
 # Atrium); another mod may add one for a stall nobody sells at.
 # The served files are built from this file by the scratch repo's research/scripts/school_shop_stalls_build.py; the
 # sellers' spots by its school_hub_spots_build.py. A change of a stall, a prop set or the area needs both run again.
-schema = 1
 
 # The stall area of w10: the hub's other people get no spot inside it (x0, x1, z0, z1 metres; the stalls and the room
 # in front of the counters), and its props join the placement block whose streaming range holds the plaza.
@@ -58,29 +57,29 @@ props = "market_atrium"
 # VictoryRoadDeluxe (no spirits) the menus redirect it to the General Store: this stall then stands closed.
 [[VictoryRoadDeluxe.SchoolStallShop]]
 stall = "atrium"
-shop = "0x66B2F9E6"
+shop = "VR.Shop.Atrium_Of_The_Untamed"
 screen = "shop_menu_basara_top"
-seller = "c11807270"   # Seymour Hillman
+seller = "VR.Character.Seymour_Hillman@Ares"
 
 # Victory Road Deluxe's shops: the General Store, the Training Shop and the Special Moves shop, each opened on the
 # stall's screen by its seller.
 [[VictoryRoadDeluxe.SchoolStallShop]]
 stall = "general_store"
-shop = "VictoryRoadDeluxe.general_store"
+shop = "VictoryRoadDeluxe.Shop.General_Store"
 screen = "shop_menu"
-seller = "c11807240"   # Nelly Raimon
+seller = "VR.Character.Nelly_Raimon@Orion"
 
 [[VictoryRoadDeluxe.SchoolStallShop]]
 stall = "training_shop"
-shop = "VictoryRoadDeluxe.training_shop"
+shop = "VictoryRoadDeluxe.Shop.Training_Shop"
 screen = "shop_menu"
-seller = "c11807260"   # Silvia Woods
+seller = "VR.Character.Silvia_Woods@Ares"
 
 [[VictoryRoadDeluxe.SchoolStallShop]]
 stall = "technique_shop"
-shop = "VictoryRoadDeluxe.technique_shop"
+shop = "VictoryRoadDeluxe.Shop.Technique_Shop"
 screen = "shop_menu"
-seller = "c11807250"   # Celia Hills
+seller = "VR.Character.Celia_Hills@Ares"
 
 # A prop set: the seller's place and the retail ar/ props, in the stall's own frame (metres; z = towards the
 # customers, x = the stall's side; y = above the ground; yaw degrees, added to the stall's facing).

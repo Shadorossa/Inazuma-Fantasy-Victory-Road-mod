@@ -1,0 +1,11 @@
+type = "VRFW.Framework.Migration"
+# The option row «Jugadores duplicados» (duplicate_players) is gone since cde0481970 (owner 2026-12-01): its off
+# behaviour, one card per player, is always on. The stored value of the row is removed.
+number = 3101
+id = "VictoryRoadDeluxe.duplicate_players_row_removed"
+description = "The option row duplicate_players is removed: one card per player always"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.duplicate_players"

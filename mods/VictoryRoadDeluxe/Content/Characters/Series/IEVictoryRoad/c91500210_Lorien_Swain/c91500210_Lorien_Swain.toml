@@ -1,77 +1,59 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_008"  # index number 8, retail row c11500210
-template = "stan_proud"
-icon = "c11500210"
-row = "c91500210"
-voice = "none"
+id = "Npc_Face_008"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = 0x7AB2BA51
 short_name_text = 0x7A861ADD
 upper_name_text = 0x4901A456
 model = "c11500210"
 description_text = 0x65A0FEFD
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11500210"
+colours = { hair = "#2E324A", face = "#D3A898", iris = "", skin = "#D3A898", zones = { face = "c11500210_face.png", hair = "c11500210_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_008_card"
-from = "c05028040"
+from = "VR.Character.Riccardo_Di_Rigo@GO2"
 rank = 3
 element = "forest"
 position = "mf"
 sub_position = "mf"
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91500210"  # npc_face_008
-hair = "#2E324A"
-face = "#D3A898"
-iris = ""
-skin = "#D3A898"
-zones = { face = "c11500210_face.png", hair = "c11500210_hair.png" }
-
 # Lorien Swain: own stats and own passive Swain's Lore (owner 2026-12-03): first third of each half: his tension cost -6 %
+# cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_008"
+id = "VictoryRoadDeluxe.Character.Npc_Face_008"
+tags = ["brain"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_008_card"
-growth = "normal"
-stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
+[edit.param]
+stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 194, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "swains_lore"
-name.en = "Swain's Lore"
-name.es = "Saber de Swain"
-name.fr = "Savoir de Swain"
-name.de = "Swains Wissen"
-name.it = "Sapere di Swain"
-name.pt = "Saber de Swain"
-name.ja = "スウェインの知恵"
-name.zh_hans = "斯韦恩的智慧"
-name.zh_hant = "斯韋恩的智慧"
-icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
-when = "first_third"
-tension_cost = "-6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_008"
-tags = ["brain"]
+name = {
+  en = "Swain's Lore",
+  es = "Saber de Swain",
+  fr = "Savoir de Swain",
+  de = "Swains Wissen",
+  it = "Sapere di Swain",
+  pt = "Saber de Swain",
+  ja = "スウェインの知恵",
+  zh_hans = "斯韦恩的智慧",
+  zh_hant = "斯韋恩的智慧",
+}
+effects = { tension_cost = "-6%", if = { third = "first" } }

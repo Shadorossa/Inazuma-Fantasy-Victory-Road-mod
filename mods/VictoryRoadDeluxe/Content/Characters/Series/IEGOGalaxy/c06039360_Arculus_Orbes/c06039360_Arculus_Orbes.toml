@@ -1,0 +1,29 @@
+type = "VRFW.Character"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VR.Character.Arculus_Orbes@GO3_2"
+tags = ["striker", "cosmic"]
+
+[edit.model]
+colours = { hair = "#5E3E67", face = "#F6E6CC", iris = "#BA7935", skin = "#F6E6CC" }
+
+# own passive Orbit Arc (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+[edit.passive]
+name = {
+  en = "Orbit Arc",
+  es = "Arco orbital",
+  fr = "Arc orbital",
+  de = "Orbitbogen",
+  it = "Arco orbitale",
+  pt = "Arco orbital",
+  ja = "軌道の弧",
+  zh_hans = "轨道之弧",
+  zh_hant = "軌道之弧",
+}
+effects = { technique_power = "+5%", if = { half = 2 } }
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+
+[edit.cards.market_galaxy_c06039360_card.param]
+id = "market_galaxy_c06039360_card"
+stats = { kick = 356, control = 258, technique = 247, pressure = 227, physical = 140, intelligence = 250, agility = 161, freedom = 170 }

@@ -1,105 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_0100_bb"
 name_text = "protocol_omega"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001b"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-tactics = ["wht30190", "wht30210", "wht20050"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s14g001b", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_0100"]
-roster = "exact"
+tactics = ["VR.Technique.Trinity_Force", "VR.Technique.3D_Reflector", "VR.Technique.Invisible_Link"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Protocol_Omega"]
 description = 0
-formation = "legend_ie3_11_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
 kit = "GO2_protocol_omega_away"
-emblem = "em050202"
+emblem = "VR.Crest.Protocol_Omega"
 skills = []
-stadium = "s14g001b"
-
-[[add.member]]
-card = "c05020410"
-moves = { whk00990 = 1, whk01030 = 1, whk00020 = 1, whk00120 = 1, wkk00430 = 1 }  # Stomper Stopper, Gyro-Blocker, Power Shield, Full Power Shield, Behemoth
-
-[[add.member]]
-slot = 2
-card = "c05020420"
-number = 2
-moves = { whd01000 = 1, whs02460 = 1, whd01030 = 1, whs01650 = 1, wap01003 = 1 }  # Tesla Coil, Driving Header, Magnetism, Sidewinder, Ironclad Guardian
-
-[[add.member]]
-card = "c05020430"
-number = 3
-moves = { whd01000 = 1, whd01130 = 1 }  # Tesla Coil, Electric Impedance
-
-[[add.member]]
-slot = 1
-card = "c05020440"
-number = 4
-moves = { whd01000 = 1, who00940 = 1, who01210 = 1, who00670 = 1, wap01004 = 1 }  # Tesla Coil, Spin Out, Major Miner, Pyrokinetic, Elemental Catalyst
-
-[[add.member]]
-slot = 6
-card = "c05020450"
-number = 5
-moves = { who00940 = 1, whs01520 = 1, who01160 = 1, whs01530 = 1 }  # Spin Out, Headbanger, Burning Bomb, Warhead
-
-[[add.member]]
-card = "c05020460"
-number = 6
-moves = { who00940 = 1, who00960 = 1, whs01650 = 1, whd00750 = 1, wko00090 = 1 }  # Spin Out, Guided Collide, Sidewinder, Whirlpool, Scramjet
-
-[[add.member]]
-slot = 5
-card = "c05020470"
-number = 7
-moves = { who00940 = 1, whd00850 = 1, whd01030 = 1, who01210 = 1, wap01004 = 1 }  # Spin Out, Jumbo Sandwich, Magnetism, Major Miner, Elemental Catalyst
-
-[[add.member]]
-slot = 4
-card = "c05020480"
-number = 8
-moves = { who00940 = 1, whd01000 = 1, whs02060 = 1 }  # Spin Out, Tesla Coil, Cupid's Arrow
-
-[[add.member]]
-slot = 10
-card = "c05020490"
-number = 9
-moves = { whs02030 = 1, whs01970 = 1, who00750 = 1, who00530 = 1, wap01005 = 1 }  # Gaussian Goal, Plasma Ball, Frosticle, Wind God's Dance, Instant Burst
-
-[[add.member]]
-slot = 8
-card = "c05020500"
-number = 10
-captain = true
-moves = { whs01950 = 1, who00780 = 1, whs02030 = 1, whs02280 = 1, wks00610 = 1 }  # Spin Meister, Blast Mine, Gaussian Goal, Omega Assault, Feng-Huang
-
-[[add.member]]
-card = "c05020510"
-number = 11
-moves = { whs02030 = 1, whs01970 = 1, whs02480 = 1, whs01950 = 1, wap01001 = 1 }  # Gaussian Goal, Plasma Ball, Bicycle Slash, Spin Meister, Burning Overdrive
-
-[[add.member]]
-slot = 11
-card = "c05020520"
-moves = { whk00990 = 1, whk00040 = 1, whk00410 = 1, whk01060 = 1 }  # Stomper Stopper, Shot Pocket, Wormhole, Rotary Sander
-
-[[add.member]]
-card = "c05020530"
-moves = { whd01000 = 1, who00940 = 1, whd01030 = 1 }  # Tesla Coil, Spin Out, Magnetism
-
-[[add.member]]
-card = "c05020540"
-moves = { who00940 = 1, whd01000 = 1, whs01980 = 1 }  # Spin Out, Tesla Coil, Fission and Fusion
-
-[[add.member]]
-card = "c05020550"
-moves = { whs01950 = 1, whd01000 = 1, who00940 = 1, whs00500 = 1 }  # Spin Meister, Tesla Coil, Spin Out, Astro Break
-
-[[add.member]]
-card = "c05020560"
-moves = { whs01950 = 1, whd00830 = 1, who00940 = 1, wap01005 = 1 }  # Spin Meister, Pincer Pinch, Spin Out, Instant Burst
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium_2"
+captain = "VR.Character.Alpha@GO2"
+members = [
+  { card = "VR.Character.Hotel@GO2", techniques = { "VR.Technique.Stomper_Stopper" = 1, "VR.Technique.Gyro_Blocker" = 1, "VR.Technique.Power_Shield" = 1, "VR.Technique.Full_Power_Shield" = 1, "VR.Keshin.Behemoth" = 1 } },
+  { card = "VR.Character.Oscar@GO2", slot = 2, number = 2, techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Driving_Header" = 1, "VR.Technique.Magnetism" = 1, "VR.Technique.Sidewinder" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Echo", number = 3, techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Electric_Impedance" = 1 } },
+  { card = "VR.Character.Golf", slot = 1, number = 4, techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Charlie", slot = 6, number = 5, techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Headbanger" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Warhead" = 1 } },
+  { card = "VR.Character.Lima@GO2", number = 6, techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Guided_Collide" = 1, "VR.Technique.Sidewinder" = 1, "VR.Technique.Whirlpool" = 1, "VR.Keshin.Scramjet" = 1 } },
+  { card = "VR.Character.Bravo", slot = 5, number = 7, techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Magnetism" = 1, "VR.Technique.Major_Miner" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.India", slot = 4, number = 8, techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Cupids_Arrow" = 1 } },
+  { card = "VR.Character.Juliet@GO2", slot = 10, number = 9, techniques = { "VR.Technique.Gaussian_Goal" = 1, "VR.Technique.Plasma_Ball" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Alpha@GO2", slot = 8, number = 10, techniques = { "VR.Technique.Spin_Meister" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Gaussian_Goal" = 1, "VR.Technique.Omega_Assault" = 1, "VR.Keshin.Feng_Huang" = 1 } },
+  { card = "VR.Character.Mike@GO2", number = 11, techniques = { "VR.Technique.Gaussian_Goal" = 1, "VR.Technique.Plasma_Ball" = 1, "VR.Technique.Bicycle_Slash" = 1, "VR.Technique.Spin_Meister" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Uniform", slot = 11, techniques = { "VR.Technique.Stomper_Stopper" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.Rotary_Sander" = 1 } },
+  { card = "VR.Character.Tango", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Magnetism" = 1 } },
+  { card = "VR.Character.Zulu", techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Fission_And_Fusion" = 1 } },
+  { card = "VR.Character.X_Ray", techniques = { "VR.Technique.Spin_Meister" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Astro_Break" = 1 } },
+  { card = "VR.Character.Delta", techniques = { "VR.Technique.Spin_Meister" = 1, "VR.Technique.Pincer_Pinch" = 1, "VR.Technique.Spin_Out" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+]

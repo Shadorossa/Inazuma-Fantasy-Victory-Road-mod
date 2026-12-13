@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000960"
-model = "k000960"
-auras = ["wkk00960"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00960"
-kind = "armour"
-owner = 0x965F70CC
-source = { spirit = "wkk00960" }
-users = { characters = [0x965F70CC] }
+[[edit]]
+id = "VR.Keshin.Vritra"
+points = { max = 240, technique_cost = 60, atk = 30 }
+effects = [
+  { catch_power = "+4%", on = "VR.Event.Save", stack = { max = 4, per = "half" } },
+]

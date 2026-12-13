@@ -1,14 +1,7 @@
 type = "VRFW.Team"
-schema = 3
-# The team Falam Medius (bb_19_team_faram_diete) in every match.
 
-[[edit]]
-id = "bb_19_team_faram_diete"
-[[edit.member]]
-slot = 6
-patch = true
-moves = { whs02640 = 1, who01190 = 1, wss000240 = 1 }  # Scream of Eden, Low Scythe Slice, Belion Totem
-[[edit.member]]
-slot = 10
-patch = true
-moves = { whs01470 = 1, wss000020 = 1, whs02480 = 1, whs01660 = 1 }  # Doomsword Slash, Wolf Totem, Bicycle Slash, Supernatural Strike
+# The team Falam Medius (bb_19_team_faram_diete) in every match.
+changes = [
+  { card = "VR.Character.Gandares_Baran", techniques = { "VR.Technique.Scream_Of_Eden" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Totem.Belion" = 1 } },
+  { card = "VR.Character.Victor_Blade@GO1", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Totem.Wolf" = 1, "VR.Technique.Bicycle_Slash" = 1, "VR.Technique.Supernatural_Strike" = 1 } },
+]

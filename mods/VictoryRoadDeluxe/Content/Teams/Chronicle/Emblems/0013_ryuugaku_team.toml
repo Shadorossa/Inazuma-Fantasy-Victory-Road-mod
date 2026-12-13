@@ -1,23 +1,24 @@
 type = "VRFW.Emblem"
 read_order = "Chronicle"
-schema = 1
-language = "en"
-# The crests of the teams of mods/VictoryRoadDeluxe/Content/Teams/Chronicle/ct_wk_ryuugaku_team_Foreign_Students.toml,
+# The crests of the teams of mods/VictoryRoadDeluxe/Content/Teams/IE2/ct_wk_ryuugaku_team_Foreign_Students/ct_wk_ryuugaku_team_Foreign_Students.toml,
 # which wear them by `emblem = "<mod>.<id>"`. `key` is the team's key: the seed of the crest item's key and name
 # text, kept from when the team declared the crest (saves keep the items and their catalog numbers).
 
 [[add]]
-id = "ct_wk_ryuugaku_team"
+id = "Ct_Wk_Ryuugaku_Team"
 key = "evt_ct_wk_ryuugaku_team"
 png = ":Content/Teams/Chronicle/ct_wk_ryuugaku_team_Foreign_Students.png"  # remastered crest of the wiki's Ryuugaku Team emblem.png
-base = "em020045"
+base = "VR.Crest.Young_Inazuma"
+series = ["VR.Series.IE2"]  # the season of its Taisen Route board(s)
 catalog = "shared"
-name.es = "Alumnos de Intercambio"
-name.en = "Foreign Students"
-name.ja = "留学チーム"
-name.fr = "Foreign Students"
-name.de = "Foreign Students"
-name.it = "Foreign Students"
-name.pt = "Foreign Students"
-name.zh_hans = "Foreign Students"
-name.zh_hant = "Foreign Students"
+name = {
+  en = "Foreign Students",
+  es = "Alumnos de Intercambio",
+  fr = "Foreign Students",
+  de = "Foreign Students",
+  it = "Foreign Students",
+  pt = "Foreign Students",
+  ja = "留学チーム",
+  zh_hans = "Foreign Students",
+  zh_hant = "Foreign Students",
+}

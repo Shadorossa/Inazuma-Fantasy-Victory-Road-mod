@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Pinkus_Mountbatten"
+tags = ["veteran", "beast"]
+
+[edit.model]
+colours = { hair = "#5A493F", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
+
+[edit.param]
+stats = { kick = 275, control = 217, technique = 267, pressure = 186, physical = 217, intelligence = 181, agility = 165, freedom = 123 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Elemental_Destroyer" = 15,
+  "VR.Technique.Acrobotics" = 20,
+  "VR.Technique.Rising_Dragon" = 44,
+  "VR.Technique.Solar_Surprise" = 57,
+}
+
+[edit.passive]
+name = {
+  en = "Tense Calm",
+  es = "Calma tensa",
+  fr = "Calme tendu",
+  de = "Gespannte Ruhe",
+  it = "Calma tesa",
+  pt = "Calma tensa",
+  ja = "張り詰めた静寂",
+  zh_hans = "紧绷的平静",
+  zh_hant = "緊繃的平靜",
+}
+effects = { tension_cost = "-3%", if = { score = "winning" }, to = "team" }

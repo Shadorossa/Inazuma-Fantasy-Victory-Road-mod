@@ -1,4 +1,4 @@
--- lua_patch.scope: every (registers the bank skill table at load)
+-- lua_patch.scope: menus (registers the bank skill table at load)
 
 -- The bank's command popup opens VictoryRoadDeluxe's skill board as the skill table, with the equipment screen's parameters.
 if type(VRFW.bank_commands) == "table" then

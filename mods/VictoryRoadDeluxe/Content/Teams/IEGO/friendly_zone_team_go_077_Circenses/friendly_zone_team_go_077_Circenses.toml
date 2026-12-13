@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 16
-roster = "exact"
 name = "Circenses"
-[[add.member]]
-card = "c04014330"
-loadout = 0  # Preston Digitate · GK
-[[add.member]]
-card = "c05020040"
-loadout = 0  # Smarty · DF
-[[add.member]]
-card = "c11709100"
-loadout = 0  # Dashiell Fass · MF
-[[add.member]]
-card = "c04014350"
-loadout = 0  # Ryan Tamer · MF
-[[add.member]]
-card = "c03037800"
-loadout = 0  # Buster Lungs · FW
+members = [
+  { card = "VR.Character.Preston_Digitate", techniques = "own" },
+  { card = "VR.Character.Smarty", techniques = "own" },
+  { card = "VR.Character.Dashiell_Fass", techniques = "own" },
+  { card = "VR.Character.Ryan_Tamer", techniques = "own" },
+  { card = "VR.Character.Buster_Lungs", techniques = "own" },
+]

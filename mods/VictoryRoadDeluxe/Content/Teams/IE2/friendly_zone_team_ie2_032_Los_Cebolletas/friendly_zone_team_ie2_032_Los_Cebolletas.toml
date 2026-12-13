@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 10
-roster = "exact"
 name = "Los Cebolletas"
-[[add.member]]
-card = "c01009010"
-loadout = 0  # Django Keyes · GK
-[[add.member]]
-card = "c01003110"
-loadout = 0  # Ringo Stagg · DF
-[[add.member]]
-card = "c01008630"
-loadout = 0  # Ronny O'Mania · DF
-[[add.member]]
-card = "c01008650"
-loadout = 0  # Rayburn Lightly · MF
-[[add.member]]
-card = "c01005120"
-loadout = 0  # Rex Plorer · FW
+members = [
+  { card = "VR.Character.Django_Keyes", techniques = "own" },
+  { card = "VR.Character.Ringo_Stagg", techniques = "own" },
+  { card = "VR.Character.Ronny_O_Mania", techniques = "own" },
+  { card = "VR.Character.Rayburn_Lightly", techniques = "own" },
+  { card = "VR.Character.Rex_Plorer", techniques = "own" },
+]

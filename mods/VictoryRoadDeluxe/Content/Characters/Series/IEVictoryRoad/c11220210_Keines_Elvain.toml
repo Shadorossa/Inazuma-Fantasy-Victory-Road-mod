@@ -1,82 +1,34 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c11220210"  # Keines Elvain
-
-[edit.moves]
-whs02020 = 13  # Dimensional Deluge
-whs02110 = 20  # Falling Planet
-who01040 = 30  # Format Disk
-whs02080 = 38  # Disaster Strike
-
-[[edit.cards]]
-id = "c11220210"  # FW/MF · forest
-growth = "normal"
-stats = { kick = 344, control = 254, technique = 257, pressure = 192, physical = 198, intelligence = 228, agility = 169, freedom = 135 }
-cells = { rogue_rarity = 4 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c11220210"
+id = "VR.Character.Keines_Elvain@Victory_Road_2"
 tags = ["striker", "brain"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#D6D6D7", face = "#BC8E76", iris = "#FF6FF3", skin = "#BC8E76" }
 
-[[edit.embed.add]]
-id = "c11220210_disaster_s_second_wind"
-blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_destroyers", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_kick_4", "ievr_a_card_c11220210"]
-icon = "VictoryRoadDeluxe.passive_kick_self_event"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 344, control = 254, technique = 257, pressure = 192, physical = 198, intelligence = 228, agility = 169, freedom = 135 }
 
-[[edit.embed.VRFW.Character]]
-character = "c11220210"
-passive = "c11220210_disaster_s_second_wind"
+[edit.skills]
+techniques = {
+  "VR.Technique.Dimensional_Deluge" = 13,
+  "VR.Technique.Falling_Planet" = 20,
+  "VR.Technique.Format_Disk" = 30,
+  "VR.Technique.Disaster_Strike" = 38,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ievr_a_card_c11220210"
-passive = "signature_c11220210"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c11220210"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Disaster's Second Wind[C]\\nWhen a teammate from [CPASSIVE01]Destroyers[C] scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
-description.es = "[CPASSIVE01]Segundo aliento del desastre[C]\\nCuando un aliado de [CPASSIVE01]Destructores[C] marca: potencia [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
-description.fr = "[CPASSIVE01]Second souffle du désastre[C]\\nQuand un allié de [CPASSIVE01]Destructeurs[C] marque : frappe [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
-description.de = "[CPASSIVE01]Zweiter Atem des Desasters[C]\\nWenn ein Mitspieler von [CPASSIVE01]Zerstörer[C] ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
-description.it = "[CPASSIVE01]Secondo fiato del disastro[C]\\nQuando un alleato di [CPASSIVE01]Orda Devastatrice[C] segna:\\ncalcio [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
-description.pt = "[CPASSIVE01]Segundo Fôlego do Desastre[C]\\nQuando um aliado de [CPASSIVE01]Demolidores[C] marca: chute [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por tempo)"
-description.ja = "[CPASSIVE01]災厄の第二の息吹[C]\\n[CPASSIVE01]デストロイヤーズ[C]の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
-description.zh_hans = "[CPASSIVE01]灾难的第二口气[C]\\n[CPASSIVE01]毁灭者[C]的队友进球时：脚力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
-description.zh_hant = "[CPASSIVE01]災難的第二口氣[C]\\n[CPASSIVE01]毀滅者[C]的隊友進球時：腳力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11220210"
-hair = "#D6D6D7"
-face = "#BC8E76"
-iris = "#FF6FF3"
-skin = "#BC8E76"
+[edit.passive]
+name = {
+  en = "Disaster's Second Wind",
+  es = "Segundo aliento del desastre",
+  fr = "Second souffle du désastre",
+  de = "Zweiter Atem des Desasters",
+  it = "Secondo fiato del disastro",
+  pt = "Segundo Fôlego do Desastre",
+  ja = "災厄の第二の息吹",
+  zh_hans = "灾难的第二口气",
+  zh_hant = "災難的第二口氣",
+}
+effects = { kick = "+4%", on = { event = "VR.Event.Goal", by = "destroyers" }, stack = { max = 3, per = "half" } }

@@ -1,15 +1,23 @@
--- ability_list_menu: «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png), [card.effects]: on the
--- Awakening tab's card, while the name band floats (compact panel), a box `gap` px above the card's plate: its title,
--- then one line per effect the behaviour rules give the awakening while it runs: its icon (a game icon, owner
--- 2026-12-08 «Con iconos»), its name in the game's words and its value coloured (green when it helps the player, red
--- when it hurts him), extras (how long) in grey.
+-- ability_list_menu: «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png) and «Efectos del Miximax»
+-- (owner 2026-12-09 «Pon este cuadro de efectos para los miximax tmbn»), [card.effects]: on an awakening's or a
+-- miximax's card ([card.effects.boxes]: the move's aura test picks the box and its title), while the name band floats
+-- (compact panel), a box `gap` px above the card's plate: its title, then one line per effect: its icon (a game icon,
+-- owner 2026-12-08 «Con iconos»), its name in the game's words and its value coloured (green when it helps the player,
+-- red when it hurts him), extras (how long) in grey. The lines start under the title and go down; the box grows with
+-- them (owner 2026-12-09: before, the lines drew over the title in a smaller size).
+-- A miximax box lists the stats the card's running fusion adds (CMND_VICTORYROADDELUXE_MIXIMAX_GAINS, the Spirit
+-- part's stat transfer, the numbers its player page shows) when that fusion is this miximax, its max PE, then the
+-- behaviour rules of the miximax aura like an awakening's.
 -- The effects come from the rules the match runs (CMND_VRFW_RULE_EFFECTS(aura), the one source, asked once per card
 -- fill): each (trigger, effect, side) the TOML `rows` name is one line; a rule effect no row names is left out (TEMP
 -- log). The awakening rules hold with Furor on or off (owner 2026-12-08). The furor row (each save adds furor) is the
 -- furor gauge's own script, not a rule: it shows only while option `furor.option` is on, from that script's config.
 -- The box is a copy of the passive box's card (VictoryRoadDeluxe.keshin_passive_box.open_copy): its plate and the
--- title row; each line is a layer of its own ([card.effects.lines]: its icon quad and its one-line text node, placed
--- by the layer's position, the text shrunk to the box's width), so no line depends on another's place or style.
+-- title row; each line is a layer of its own ([card.effects.lines]: its icon quad and its text node, placed by the
+-- layer's position), so no line depends on another's place or style. Every line keeps the box's one text size: a line
+-- wider than the box wraps by words onto `rows` rows (its value never split) and takes that many rows' height; the box
+-- grows upward with the rows, its bottom staying `gap` px over the card's plate, so the panel under it never moves.
+-- Values are whole numbers, as the game writes percents (owner 2026-12-10: «-50.1 %» showed a decimal).
 -- Event-driven: the card fill, the band's moves, Back. No engine call while the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.awakening_effects = VictoryRoadDeluxe.awakening_effects or {}
@@ -23,12 +31,11 @@ do
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,               -- (layer, text node, string, instance)
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
     OPTION = @crc:CMND_VRFW_OPTION_GET@,                  -- (row key) -> its value
-    CONFIG = @crc:CMND_VRFW_CONFIG_GET@,                  -- (mod, key) -> its config value
+    FUSION = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET@, -- (card) -> exists, partner param, move 1, move 2, ...
+    GAINS = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_GAINS@,   -- (card) -> ok, favoured mask, stat 0 .. 8 gains, kind, max PE
+    HOLDER = @crc:CMND_VICTORYROADDELUXE_SLOT_HOLDER@,    -- (move) -> the character of the player carrying it, his card
   }
-  -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type.
-  local INFO = { KIND = 9, AURA = 13 }
   local N = { PLATE = @crc:_fs_win_base01@, TITLE_ROW = @crc:_pos_page_title01@, TITLE = @crc:_text_page_title01@ }
   local AXIS = { X = 0, Y = 1 }
   -- a line's layer: its pages, icon quad and slot, text node and its page joint, the icon atlases
@@ -49,6 +56,8 @@ do
   for i, stat in ipairs(G.stats) do
     PARAM[stat] = i - 1
   end
+  -- the boxes by aura test: { test, title, source = "awakening" | "miximax" }
+  local BOXES = G.boxes
   -- on a line's layer (its top left): the text's left after the icon and its gap; the room the text may take, the
   -- box's inner width less the icon, its gap and the right margin
   local TEXT_LEFT = LINES.size + LINES.gap
@@ -66,22 +75,9 @@ do
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  -- Field `field` of move `move`, or nil.
-  local function info(move, field)
-    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
-    if ok and known == true then
-      return value
-    end
-    return nil
-  end
-
-  -- True when move `move` is an awakening (the retail aura test `test` on its aura type).
-  local function is_awakening(move)
-    if type(move) ~= "number" or move == 0 or info(move, INFO.KIND) ~= CARD.single_page.aura_category then
-      return false
-    end
-    local test = rawget(_ENV, G.test)
-    return type(test) == "function" and test(info(move, INFO.AURA)) == true
+  -- The [card.effects.boxes] entry of move `move` (the first whose retail aura test passes on its aura type), or nil.
+  local function box_of(move)
+    return VictoryRoadDeluxe.skill_info.first(BOXES, move)
   end
 
   -- The game's own answer of MENU_DEF function `name` for `value` (the screen's menu definitions), or nil.
@@ -109,13 +105,13 @@ do
     return s
   end
 
-  -- `value` (a multiplier when `mult`, else an added amount) as the line shows it: signed, a multiplier as a percent
-  -- (text `G.percent`), coloured good or bad (`lower`: a lower value helps the player).
+  -- `value` (a multiplier when `mult`, else an added amount) as the line shows it: signed, a whole number (rounded
+  -- half away from zero), a multiplier as a percent (text `G.percent`), coloured good or bad (`lower`: a lower value
+  -- helps the player).
   local function value_of(value, mult, lower)
     local amount = mult and (value - 1) * 100 or value
-    amount = math.floor(amount * 10 + (amount < 0 and -0.5 or 0.5)) / 10
-    local number = (amount > 0 and "+" or "") .. (amount == math.floor(amount) and string.format("%d", amount) or
-      tostring(amount))
+    amount = amount < 0 and -math.floor(-amount + 0.5) or math.floor(amount + 0.5)
+    local number = (amount > 0 and "+" or "") .. string.format("%d", amount)
     local shown = mult and (text_of(G.percent):gsub("{value}", (number:gsub("%%", "%%%%")))) or number
     local helps = (amount < 0) == (lower == true)
     return (helps and G.colours.good or G.colours.bad) .. shown .. G.colours.close
@@ -172,12 +168,12 @@ do
       log("TEMP no name for", trigger, effect, key)
       return nil
     end
-    local line = name .. " " .. value_of(value, row.add ~= true, row.lower)
+    local tail = value_of(value, row.add ~= true, row.lower)
     if duration > 0 then
       local seconds = text_of(G.seconds):gsub("{value}", string.format("%d", math.floor(duration + 0.5)))
-      line = line .. G.colours.extra .. G.separator .. seconds .. G.colours.close
+      tail = tail .. G.colours.extra .. G.separator .. seconds .. G.colours.close
     end
-    return { text = line, icon = icon_of(row, key, move) }
+    return { name = name, value = tail, icon = icon_of(row, key, move) }
   end
 
   -- The rule effects on awakening `move` (CMND_VRFW_RULE_EFFECTS: the count, then one row per index, so one answer stays
@@ -205,20 +201,75 @@ do
     end
     local f = G.furor
     local on = VRFW.host.command(C.OPTION, f.option)
-    local aura = VRFW.host.command(C.CONFIG, f.mod, f.aura)
-    local value = tonumber((VRFW.host.command(C.CONFIG, f.mod, f.value))) or 0
-    furor = ((type(on) == "number" and on ~= 0) or on == true) and type(aura) == "string" and aura ~= "" and value > 0
+    local aura = VRFW.host.config_or_warn(f.mod, f.aura, "string")
+    local value = VRFW.host.config_or_warn(f.mod, f.value, "number")
+    furor = ((type(on) == "number" and on ~= 0) or on == true) and aura ~= nil and aura ~= "" and value ~= nil and value > 0
       and { aura = VRFW.crc32(aura), value = value } or false
     return furor
   end
 
-  -- The lines of awakening `move`: its rule effects, then the furor row when it is the save awakening.
-  local function lines_of(move)
-    local lines = rule_lines(move)
-    local f = furor_row()
-    if f and VRFW.ids.unsigned(f.aura) == VRFW.ids.unsigned(move) then
-      lines[#lines + 1] = { text = text_of(G.furor.text) .. " " .. value_of(f.value, false, false),
-        icon = { atlas = LINE.BUFF, sprite = VRFW.crc32(G.furor.buff) } }
+  -- The lines of the stats miximax `move` adds ([card.effects.miximax]): the running fusion of the player whose Mix slot
+  -- carries it, when that fusion is `move`'s; none else (nobody carries it, another miximax, the partner's stats
+  -- unread: the Spirit part logs why).
+  local function gain_lines(move)
+    local M = G.miximax
+    local _, card = VRFW.host.command(C.HOLDER, move)
+    if type(card) ~= "number" or card == 0 then
+      return {}
+    end
+    local fusion = table.pack(VRFW.host.command(C.FUSION, card))
+    local own = VRFW.ids.unsigned(move)
+    if fusion[1] ~= true or (VRFW.ids.unsigned(tonumber(fusion[3]) or 0) ~= own
+        and VRFW.ids.unsigned(tonumber(fusion[4]) or 0) ~= own) then
+      return {}
+    end
+    local g = table.pack(VRFW.host.command(C.GAINS, card))
+    if g[1] ~= true then
+      return {}
+    end
+    local lines = {}
+    for i, stat in ipairs(M.stats) do
+      local value = tonumber(g[2 + i]) or 0
+      if stat ~= "" and value > 0 then
+        local name, icon
+        if PARAM[stat] ~= nil then
+          name = menu_def("GetParamNameTextByParamType", PARAM[stat])
+          local sprite = menu_def("GetStatusParamIconName", PARAM[stat])
+          icon = type(sprite) == "number" and sprite ~= 0 and { atlas = LINE.COMMON, sprite = sprite } or nil
+        else
+          name = M.names[stat] ~= nil and text_of(M.names[stat]) or nil
+        end
+        if type(name) == "string" and name ~= "" then
+          lines[#lines + 1] = { name = name, value = value_of(value, false, false), icon = icon }
+        else
+          log("no name for miximax stat", stat)
+        end
+      end
+    end
+    local pe = tonumber(g[2 + #M.stats + 2]) or 0
+    if pe > 0 then
+      lines[#lines + 1] = { name = text_of(M.pe), value = value_of(pe, false, false),
+        icon = { atlas = LINE.BUFF, sprite = VRFW.crc32(M.pe_buff) } }
+    end
+    return lines
+  end
+
+  -- The lines of move `move` in box `box`: an awakening's rule effects, then the furor row when it is the save
+  -- awakening; a miximax's stat gains, then its rule effects.
+  local function lines_of(move, box)
+    local lines
+    if box.source == "miximax" then
+      lines = gain_lines(move)
+      for _, line in ipairs(rule_lines(move)) do
+        lines[#lines + 1] = line
+      end
+    else
+      lines = rule_lines(move)
+      local f = furor_row()
+      if f and VRFW.ids.unsigned(f.aura) == VRFW.ids.unsigned(move) then
+        lines[#lines + 1] = { name = text_of(G.furor.text), value = value_of(f.value, false, false),
+          icon = { atlas = LINE.BUFF, sprite = VRFW.crc32(G.furor.buff) } }
+      end
     end
     while #lines > #LINE.LAYERS do
       log("TEMP lines cut to", #LINE.LAYERS, "of", #lines)
@@ -227,8 +278,8 @@ do
     return lines
   end
 
-  --- The box's state on this opening: nil = not built, else { lines = the focused awakening's lines ({ text, icon },
-  --- empty: none), key = what was laid out last }.
+  --- The box's state on this opening: nil = not built, else { lines = the focused move's lines ({ name, value, icon },
+  --- empty: none), title = its box's title key, key = what was laid out last }.
   E.state = nil
 
   -- Opens the box once per opening: its plate and the title row; then each line's layer, its icon quad `size` px
@@ -239,7 +290,6 @@ do
     end
     local B = VictoryRoadDeluxe.keshin_passive_box
     B.open_copy(C.LAYER, 0, 0, { VRFW.crc32(G.title_page) }, { N.TITLE }, true)
-    menu(C.TEXT, C.LAYER, N.TITLE, VRFW.host.text(G.title), 0)
     for _, layer in ipairs(LINE.LAYERS) do
       B.open_copy(layer, 0, 0, LINE.PAGES, { LINE.TEXT }, false)
       menu(VRFW.commands.NODE_VISIBLE, layer, LINE.NODE, true, 0)
@@ -247,44 +297,61 @@ do
       menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.NODE, AXIS.X, 0)
       menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.NODE, AXIS.Y, -(LINES.line - LINES.size) / 2)
       menu(VRFW.commands.TEXT_STYLE, layer, 0, LINE.TEXT, LINE.STYLE)
+      menu(VRFW.commands.NODE_SIZE, layer, 0, LINE.TEXT_PAGE, 1, 1)
     end
-    E.state = { lines = {}, key = nil }
+    E.state = { lines = {}, title = nil, key = nil }
     return E.state
   end
 
   -- What line `line` shows, as one string (the layout's key).
   local function key_of(line)
     local icon = line.icon
-    return line.text .. (icon ~= nil and "|" .. icon.atlas .. ":" .. icon.sprite or "|")
+    return line.name .. " " .. line.value .. (icon ~= nil and "|" .. icon.atlas .. ":" .. icon.sprite or "|")
   end
 
-  -- Writes line `line` on its layer `layer`: its text, its page joint scaled down to fit TEXT_ROOM (never under
-  -- `min_scale`) and placed so the text's layout box is centred on the line's height right of the icon.
+  -- Line `line` as rows on layer `layer` (VRFW.text_fold.measured_lines): its name broken into rows of TEXT_ROOM px
+  -- between words and Japanese / Chinese characters, its value glued to the last word (never split from it), at most
+  -- LINES.rows rows (the last takes the rest: TEMP log when it is wider). Answers the rows joined by "\n" and their count.
+  local function rows_of(layer, line)
+    -- the drawn width of `text` in the line's style (CMND_GET_MENU_TEXT_RECT_SIZE)
+    local function width(text)
+      return tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, LINE.TEXT, text))) or 0
+    end
+    local rows = VRFW.text_fold.measured_lines(line.name, TEXT_ROOM, {width = width,
+      space = math.max(1, width("x x") - width("xx")), tail = line.value, most = LINES.rows})
+    local texts = {}
+    for i, row in ipairs(rows) do
+      texts[i] = VRFW.text_fold.line_text(row)
+      if row.w > TEXT_ROOM then
+        log("TEMP effect row wider than the box", texts[i])
+      end
+    end
+    return table.concat(texts, "\n"), #texts
+  end
+
+  -- Writes line `line` on its layer `layer` in the box's one text size and answers how many rows it takes. A text
+  -- node draws centred on its layout box (as the top card's description and the level box), so the page joint puts
+  -- that box's centre on the middle of the line's rows, right of the icon.
   local function write_line(layer, line)
     local t = LINES.text
-    menu(C.TEXT, layer, LINE.TEXT, line.text, 0)
-    local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, LINE.TEXT, line.text))) or 0
-    local scale = wide > TEXT_ROOM and math.max(LINES.min_scale, TEXT_ROOM / wide) or 1
-    if wide * scale > TEXT_ROOM then
-      log("TEMP line wider than the box at min_scale", wide, line.text)
-    end
-    menu(VRFW.commands.NODE_SIZE, layer, 0, LINE.TEXT_PAGE, scale, scale)
-    menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.X, TEXT_LEFT - scale * t.at[1])
+    local text, rows = rows_of(layer, line)
+    menu(C.TEXT, layer, LINE.TEXT, text, 0)
+    menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.X, TEXT_LEFT - t.at[1])
     menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.Y,
-      -LINES.line / 2 - scale * (t.at[2] - t.box[2] / 2))
+      -rows * LINES.line / 2 - (t.at[2] - t.box[2] / 2))
+    return rows
   end
 
   local said_icons = {}
 
-  -- Shows line `i` (nil `line`: hides its layer) with its top left at `left`, `top` (card px, y up): its text, then its
-  -- icon, sent once the layer shows (none: the quad hidden).
+  -- Shows line `i` (nil `line`: hides its layer) with its top left at `left`, `top` (card px, y up), already written
+  -- (write_line), then its icon on its first row, sent once the layer shows (none: the quad hidden).
   local function show_line(i, line, left, top)
     local layer = LINE.LAYERS[i]
     if line == nil then
       menu(C.VISIBLE, layer, 0, false)
       return
     end
-    write_line(layer, line)
     menu(C.POS, layer, left, top, 0, 0)
     menu(C.VISIBLE, layer, 0, true)
     local icon = line.icon
@@ -311,7 +378,7 @@ do
     for i = 1, n do
       keys[i] = key_of(state.lines[i])
     end
-    local key = n > 0 and table.concat(keys, "\n") or "hidden"
+    local key = n > 0 and tostring(state.title) .. "\n" .. table.concat(keys, "\n") or "hidden"
     if key == state.key then
       return
     end
@@ -323,28 +390,38 @@ do
       end
       return
     end
-    -- card px (y up): the box's bottom `gap` px over the plate's top; the title, then the lines
-    local height = 2 * G.pad[2] + G.title_height + n * LINES.line
+    -- each line written first: its rows give its height
+    local rows, total = {}, 0
+    for i = 1, n do
+      rows[i] = write_line(LINE.LAYERS[i], state.lines[i])
+      total = total + rows[i]
+    end
+    -- card px (y up): the box's bottom `gap` px over the plate's top; the title, then the lines; the plate is given
+    -- `plate_trim` px more than its content (it draws inside the size it gets)
+    local height = 2 * G.pad[2] + G.title_height + total * LINES.line + G.plate_trim
     local top = PLATE_TOP + G.gap + height
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.PLATE, AXIS.Y, top)
     menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, G.width, height)
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.X, G.title_row[1])
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.Y, top + G.title_row[2])
+    menu(C.TEXT, C.LAYER, N.TITLE, VRFW.host.text(state.title), 0)
     menu(C.VISIBLE, C.LAYER, 0, true)
-    local first = top - G.pad[2] - G.title_height
+    local y = top - G.pad[2] - G.title_height
     for i = 1, #LINE.LAYERS do
-      show_line(i, state.lines[i] ~= nil and i <= n and state.lines[i] or nil, LINES.left, first - (i - 1) * LINES.line)
+      show_line(i, i <= n and state.lines[i] or nil, LINES.left, y)
+      y = y - (rows[i] or 0) * LINES.line
     end
   end
 
-  --- The card shows move `move`: the box shows its effects when it is an awakening, else nothing.
+  --- The card shows move `move`: the box shows its effects when it is an awakening or a miximax, else nothing.
   function E.focus(move)
-    local awakening = is_awakening(move)
-    if not awakening and E.state == nil then
+    local box = box_of(move)
+    if box == nil and E.state == nil then
       return
     end
     local state = build()
-    state.lines = awakening and lines_of(move) or {}
+    state.lines = box ~= nil and lines_of(move, box) or {}
+    state.title = box ~= nil and box.title or nil
     state.key = nil
     lay_out(VictoryRoadDeluxe.skill_card.lift())
   end

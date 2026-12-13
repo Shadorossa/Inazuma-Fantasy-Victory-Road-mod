@@ -1,31 +1,9 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000110"
-model = "k000110"
-auras = ["wkk00110"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00110"
-kind = "armour"
-owner = 0xA89B799A
-source = { spirit = "wkk00110" }
-users = { cards = [0x016F77E8] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00111"
-kind = "armour"
-owner = 0x77A8F520
-source = { spirit = "wkk00110" }
-users = { cards = [0xDE5CFB52] }
+[[edit]]
+id = "VR.Keshin.Gigante"
+points = { max = 160, technique_cost = 40, atk = 50 }
+effects = [
+  { catch_power = "+8%" },
+  { catch_power = "+4%", on = { event = "VR.Event.Goal", by = "rival" }, stack = 3 },
+]

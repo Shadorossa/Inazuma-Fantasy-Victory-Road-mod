@@ -1,6 +1,5 @@
 type = "VRFW.Menu"
 read_order = "Spirit"
-schema = 2
 # The miximax pair panel (CharacterReforged's pair confirmation, ported): the partner bank's miximax question shows both
 # cards, the Mix-Max glyph, the Ideal / Normal word, the passed move on the game's move plate and the stats the pair adds.
 # The panel is its own display-only screen victoryroaddeluxe_pair_panel_menu (input priority 0: the window keeps the
@@ -43,7 +42,7 @@ set = [
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_pair_plate"
 from = "soccer11_09_formation_chara_skill"
-set = [{ parameter = "DispMaxValue", match = { 1 = 0x93171FE6 }, values = { 2 = 9999 } }]  # the AT number: 4 digit slots in the game, clamp lifted
+set = [{ parameter = "DispMaxValue", match = { 1 = "num_at_cmd01" }, values = { 2 = 9999 } }]  # the AT number: 4 digit slots in the game, clamp lifted
 free = true
 remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
 
@@ -51,8 +50,8 @@ remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
 object = "victoryroaddeluxe_pair_plate"
 add_block = [{ block = "CMenuAttachLocator" }]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot2_pair_plate" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot3_pair_plate" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "victoryroaddeluxe_badge_slot2_pair_plate"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "victoryroaddeluxe_badge_slot3_pair_plate"] },
 ]
 
 # the game's list row (save01_02): only its text node _text_list01_on, restyled by the Lua

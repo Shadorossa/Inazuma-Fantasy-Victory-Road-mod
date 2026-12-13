@@ -1,12 +1,9 @@
 type = "VRFW.Character"
-schema = 3
 
+# cards.stats: own stats: model prediction
 [[edit]]
-id = "0xBDD762F5"  # no chara_base row: only its cards
+id = "0xBDD762F5"
 
-[[edit.cards]]
-id = "0xbdd762f5_card"  # MF/FW · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
-stats = { kick = 284, control = 254, technique = 297, pressure = 207, physical = 165, intelligence = 265, agility = 165, freedom = 138 }  # own stats: model prediction
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 284, control = 254, technique = 297, pressure = 207, physical = 165, intelligence = 265, agility = 165, freedom = 138 }

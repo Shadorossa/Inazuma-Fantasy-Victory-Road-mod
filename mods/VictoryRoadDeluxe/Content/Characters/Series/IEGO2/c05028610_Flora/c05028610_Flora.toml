@@ -1,0 +1,39 @@
+type = "VRFW.Character"
+
+# FW/MF · wind
+[[edit]]
+id = "VR.Character.Flora@GO2_3"
+tags = ["captain", "noble"]
+
+[edit.model]
+colours = { hair = "#6C7288", face = "#F0CFB0", iris = "#1A5D87", skin = "#EFCFB0" }
+
+[edit.param]
+stats = { kick = 298, control = 234, technique = 263, pressure = 204, physical = 143, intelligence = 204, agility = 177, freedom = 109 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Flower_Plower" = 1,
+  "VR.Technique.Format_Disk" = 1,
+  "VR.Technique.Floral_Fiesta" = 30,
+  "VR.Technique.Ozone_Flayer" = 49,
+}
+spirit = { "VR.Keshin.Eris" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_Black_Rose" = 43 }
+
+# Flora: Blooming Mix (owner 2026-12-05; name chosen by the agent): per player of her team with an active miximax on
+# the pitch (max 3, owner via main), her duel AT +5 % (attack side only, DuelPower `sides`).
+[edit.passive]
+name = {
+  en = "Blooming Mix",
+  es = "Mezcla en flor",
+  fr = "Mélange en fleur",
+  de = "Blühende Mischung",
+  it = "Miscela in fiore",
+  pt = "Mistura em flor",
+  ja = "咲き誇るミックス",
+  zh_hans = "绽放合体",
+  zh_hant = "綻放合體",
+}
+effects = { attack_power = "+5%", per = { max = 3, active = "miximax" } }
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"

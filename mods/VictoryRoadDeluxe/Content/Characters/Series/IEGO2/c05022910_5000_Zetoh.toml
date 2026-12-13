@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05022910_5000"  # Zetoh
+id = "VR.Character.Zetoh@GO2_2"
 
-moves = [
-  { move = "whs02330", level = 1 },                         # Double Helix
-  { move = "whs00030", level = 15 },                        # Fire Tornado
-  { move = "who00930", level = 29 },                        # Heart Beat
-  { move = "whs01760", level = 53 },                        # Fire Tornado DD
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00100", level = 1 },                         # Surtr
-]
+[edit.model]
+colours = { hair = "#E9E9E9", face = "#DE9F6C", iris = "#000000", skin = "#DE9F6C" }
 
-[[edit.cards]]
-id = "c05022910_5000"  # FW/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 311, control = 250, technique = 223, pressure = 163, physical = 197, intelligence = 192, agility = 219, freedom = 166 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022910_5000"
-hair = "#E9E9E9"
-face = "#DE9F6C"
-iris = "#000000"
-skin = "#DE9F6C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Helix" = 1,
+  "VR.Technique.Fire_Tornado" = 15,
+  "VR.Technique.Heart_Beat" = 29,
+  "VR.Technique.Fire_Tornado_DD" = 53,
+}
+spirit = { "VR.Keshin.Surtr" = 1 }

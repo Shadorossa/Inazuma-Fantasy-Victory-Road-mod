@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05028510_5000"  # Ough Cee
+id = "VR.Character.Ough_Cee@GO2_4"
 
-moves = [
-  { move = "whs02120", level = 13 },                        # Twin Sun Smash
-  { move = "whs01470", level = 21 },                        # Doomsword Slash
-  { move = "whs02470", level = 36 },                        # Rapid Fire
-  { move = "whs01180", level = 53 },                        # Fireball Screw
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00720", level = 1 },                         # Plasma Shadow SH
-]
+[edit.model]
+colours = { hair = "#C0A4A0", face = "#F8E8CE", iris = "", skin = "#F6E5CB" }
 
-[[edit.cards]]
-id = "c05028510_5000"  # FW/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 288, control = 274, technique = 208, pressure = 153, physical = 163, intelligence = 203, agility = 186, freedom = 202 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05028510_5000"
-hair = "#C0A4A0"
-face = "#F8E8CE"
-iris = ""
-skin = "#F6E5CB"
+[edit.skills]
+techniques = {
+  "VR.Technique.Twin_Sun_Smash" = 13,
+  "VR.Technique.Doomsword_Slash" = 21,
+  "VR.Technique.Rapid_Fire" = 36,
+  "VR.Technique.Fireball_Screw" = 53,
+}
+spirit = { "VR.Keshin.Plasma_Shadow_Sh" = 1 }

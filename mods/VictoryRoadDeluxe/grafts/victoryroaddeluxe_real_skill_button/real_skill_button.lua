@@ -9,14 +9,15 @@
 -- (owner 2026-12-05) fills. It is drawn only while the slot is offered (CMND_VRFW_XSLOT_BTN `has`: its option row on, an
 -- offline match, a move for the controlled player's duel role) and while «Pase» and «Paso lateral» are shown, as they give
 -- its place and size. Every place and size is options.toml [config.real_skill_button]. The engine is asked only inside the wrapped callbacks; CMND_VRFW_XSLOT_BTN only when the menu feed
--- VRFW.xslot.btn brings a change (docs/framework/menu-event.md «Menu feeds»).
+-- VRFW.xslot.btn brings a change (docs/framework/menu-event.md «Menu feeds»). The card is placed again only after such a
+-- change or a layer change of the menu (VRFW.host.layers.version), then follows the HUD for follow_frames frames (its
+-- slide); between changes a frame costs no engine call.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.real_skill_button = VictoryRoadDeluxe.real_skill_button or {}
 local RS = VictoryRoadDeluxe.real_skill_button
 
 RS.SLOT = "VictoryRoadDeluxe.real_skill_draw"
 RS.CMND_BTN = @crc:CMND_VRFW_XSLOT_BTN@
-RS.CMND_CONFIG = @crc:CMND_VRFW_CONFIG_GET@
 RS.CMND_TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@ -- (layer, instance, text node) -> width, height of the node's text
 RS.CMND_TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@
 -- The retail action plates (4 instances; SetupBaseCmdInfo gives each its action) and the actions of «Pase» (gtxt_cmd09) and
@@ -58,10 +59,10 @@ RS.TEXT_UNUSED = @crc:_text_btn02@
 RS.TEXT_MESHES_UNUSED = {@crc:_pw_guide01@, @crc:_icon_pw_guide01@, @crc:_btn_plus01@}
 -- The retail grey-out animation of an action plate and the recast bar of the gauge object (SetupCommandActionBaseGrayout,
 -- the recast gauges' OnSetupLayer in soccer_command_action_menu_inc).
-RS.GREY_ANIME = 1633223871
+RS.GREY_ANIME = VRFW.menu_keys.COMMAND_GREY_ANIME
 RS.GAUGE_GROUP = @crc:bar@
-RS.GAUGE_BAR = 3691114744 --[[recast01]]
-RS.CMND_ANIME_INDEX = 1352645570
+RS.GAUGE_BAR = @crc:recast01@
+RS.CMND_ANIME_INDEX = VRFW.commands.ANIME_INDEX
 -- Local units of one probe move.
 RS.PROBE_STEP = 100
 
@@ -79,16 +80,12 @@ local function Log(msg)
   RS.logger(msg)
 end
 
--- A value of options.toml [config.real_skill_button] (0 with one line when missing).
+-- A number of options.toml [config.real_skill_button], read once (no default: VRFW.host.config raises when missing).
 local function Config(key)
   RS.config = RS.config or {}
   local v = RS.config[key]
   if v == nil then
-    v = VRFW.host.command(RS.CMND_CONFIG, "VictoryRoadDeluxe", "real_skill_button." .. key)
-    if type(v) ~= "number" then
-      Log("options.toml [config.real_skill_button] " .. key .. " missing: 0 is used")
-      v = 0
-    end
+    v = VRFW.host.config("VictoryRoadDeluxe", "real_skill_button." .. key, "number")
     RS.config[key] = v
   end
   return v
@@ -266,6 +263,7 @@ function RS.base_cmd(index, action, visible)
   if type(index) ~= "number" then
     return
   end
+  RS.version = nil -- the action plates changed: the card follows them again
   if RS.pass_index == index then
     RS.pass_index = nil
   end
@@ -280,7 +278,7 @@ function RS.base_cmd(index, action, visible)
   end
 end
 
-RS.FEED = "VRFW.feed:VRFW.xslot.btn"
+RS.FEED = "VRFW.xslot.btn"
 
 -- The feed's delivery: some slot button changed; the command is asked again at the next frame.
 function RS.heard()
@@ -290,20 +288,31 @@ end
 -- Subscribes this VM to the button feed once (a refusal is logged: no feed, no card).
 function RS.listen()
   RS.listened = true
-  local events = VRFW.menu_event
-  local ok, why = false, nil
-  if events ~= nil then
-    ok, why = events.on(RS.FEED, 0, "VictoryRoadDeluxe.real_skill_button@" .. tostring(RS):gsub("^table: ", ""), RS.heard)
-  end
-  if not ok and why ~= (events ~= nil and events.LATER or nil) then
-    Log("no menu feed reaches this menu (" .. tostring(why) .. "): no card")
+  if not VRFW.menu_event.listen(RS.FEED, "VictoryRoadDeluxe.real_skill_button", RS.heard) then
+    Log("no menu feed reaches this menu: no card")
   end
 end
 
+-- One frame: the card drawn after a button change or a layer change of the menu and while it follows the HUD, else nothing.
 function RS.frame()
   if not RS.listened then
     RS.listen()
   end
+  local version = VRFW.host.layers.version()
+  if RS.due or version == nil or version ~= RS.version then
+    RS.follow = Config("follow_frames")
+  end
+  if (RS.follow or 0) <= 0 then
+    return
+  end
+  RS.follow = RS.follow - 1
+  RS.draw()
+  -- the card's own show and hide change the version: the follow does not restart for them
+  RS.version = VRFW.host.layers.version()
+end
+
+-- Places the card, its glyphs and its recast ring from the button state and «Pase»'s place.
+function RS.draw()
   if RS.due then
     RS.due = false
     RS.btn = { VRFW.host.command(RS.CMND_BTN, RS.SLOT) }
@@ -366,9 +375,9 @@ RS_Wrap("SetupBaseCmdInfo", function(index, action, _, visible)
   RS.base_cmd(index, action, visible)
 end)
 RS_Wrap("ResetBaseCmdInfo", function()
-  RS.pass_index, RS.step_index = nil, nil
+  RS.pass_index, RS.step_index, RS.version = nil, nil, nil
 end)
--- frame-calls: loop left: places the card right of the pass button each frame from the button state and the plate's position (the HUD moves the plate with no layer event)
+-- frame-calls: places the card only for follow_frames frames after a button feed change or a layer change (the HUD's slide); idle frames call nothing
 RS_Wrap("PostStep", function()
   RS.frame()
 end)

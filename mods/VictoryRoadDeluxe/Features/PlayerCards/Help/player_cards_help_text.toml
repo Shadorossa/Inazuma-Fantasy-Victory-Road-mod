@@ -1,0 +1,34 @@
+type = "VRFW.Game.Text"
+read_order = "PlayerCards"
+# The texts of player_cards_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_player_cards_title"
+text = {
+  en = "Players: Player Cards",
+  es = "Jugadores: fichas de jugador",
+  fr = "Joueurs : fiches de joueur",
+  de = "Spieler: Spielerkarten",
+  it = "Giocatori: schede giocatore",
+  pt = "Jogadores: fichas de jogador",
+  ja = "選手：選手カード",
+  zh_hans = "球员：球员卡",
+  zh_hant = "球員：球員卡",
+}
+
+[[add]]
+id = "help_player_cards_body"
+variant = 0
+text = {
+  en = "When your club wins a match, you may get a Player Card of a scout of the rival team (at most one per match).\nWinning by more goals, keeping a clean sheet and a higher difficulty raise the chance.\nIf the player joins your club another way, his card turns into Passion Points.",
+  es = "Cuando tu club gana un partido, puedes conseguir una ficha de jugador de un ojeador del equipo rival (como mucho una por partido).\nGanar por más goles, no encajar y jugar en más dificultad suben la probabilidad.\nSi el jugador llega a tu club por otro camino, su ficha se cambia por Puntos de pasión.",
+  fr = "Quand ton club gagne un match, tu peux obtenir une fiche de joueur d'un recruteur de l'équipe adverse (une par match au plus).\nGagner avec plus d'écart, ne pas encaisser et une difficulté plus haute augmentent la chance.\nSi le joueur rejoint ton club autrement, sa fiche devient des Points de passion.",
+  de = "Gewinnt dein Klub ein Spiel, kannst du eine Spielerkarte eines Scouts des Gegners bekommen (höchstens eine pro Spiel).\nHöherer Sieg, kein Gegentor und höhere Schwierigkeit erhöhen die Chance.\nKommt der Spieler auf anderem Weg in deinen Klub, wird seine Karte zu Leidenschaftspunkten.",
+  it = "Quando il tuo club vince una partita, puoi ottenere una scheda giocatore di un osservato della squadra avversaria (al massimo una per partita).\nVincere con più gol di scarto, non subire gol e una difficoltà più alta aumentano la probabilità.\nSe il giocatore arriva nel tuo club in altro modo, la scheda diventa Punti passione.",
+  pt = "Quando seu clube vence uma partida, você pode ganhar uma ficha de jogador de um olheiro do time rival (no máximo uma por partida).\nVencer por mais gols, não sofrer gols e jogar numa dificuldade maior aumentam a chance.\nSe o jogador chegar ao seu clube de outro jeito, a ficha vira Pontos de paixão.",
+  ja = "クラブが試合に勝つと、相手チームのスカウト選手の選手カードが手に入ることがある（1試合に1枚まで）。\n点差が大きい、無失点、難易度が高いほど確率が上がる。\nその選手が別の方法でクラブに入ると、カードは情熱ポイントに変わる。",
+  zh_hans = "你的俱乐部赢得比赛时，可能获得对方球队一名球探球员的球员卡（每场最多一张）。\n净胜球越多、零失球、难度越高，几率越大。\n如果该球员通过其他方式加入俱乐部，球员卡会变成热情点数。",
+  zh_hant = "你的俱樂部贏得比賽時，可能獲得對方球隊一名球探球員的球員卡（每場最多一張）。\n淨勝球越多、零失球、難度越高，機率越大。\n如果該球員透過其他方式加入俱樂部，球員卡會變成熱情點數。",
+}

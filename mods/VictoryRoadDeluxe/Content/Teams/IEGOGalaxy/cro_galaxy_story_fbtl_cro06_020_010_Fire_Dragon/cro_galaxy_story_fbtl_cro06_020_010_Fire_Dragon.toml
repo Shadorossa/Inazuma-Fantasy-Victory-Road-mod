@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0200"
-key = "evt_te_211133"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_020_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00580 = 90, whk00830 = 108, whk01060 = 137 }  # Nitro Slap, Power Spike, Rotary Sander
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 90, whd00020 = 104, who00670 = 130 }  # Racing Flame, Killer Slide, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 90, whd00830 = 131 }  # Racing Flame, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 90, whd00740 = 102, who01160 = 117, whd01230 = 138 }  # Racing Flame, Runaway Train, Burning Bomb, Fancy-Footwork
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 90, who01160 = 117, who00670 = 126 }  # Racing Flame, Burning Bomb, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01160 = 90, whd00610 = 114, whs02470 = 123 }  # Burning Bomb, Racing Flame, Rapid Fire
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01160 = 90, who00700 = 106, who00990 = 133 }  # Burning Bomb, Grand Slam, Bungee Ball Burst
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01160 = 90, who00320 = 115, who00860 = 124 }  # Burning Bomb, Bubble Gum, Seal Matrix
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02470 = 90, who00700 = 109, whs00430 = 138 }  # Rapid Fire, Grand Slam, Dark Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02470 = 90, whs01510 = 120, whs02150 = 136 }  # Rapid Fire, Bouncing Bomb, Flower Plower
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02470 = 90, whs01610 = 102, whs01510 = 127 }  # Rapid Fire, Sonic Shot, Bouncing Bomb
+based_on = "VR.Team.Fire_Dragon"
+changes = [
+  { card = "VR.Character.Do_Hyeon_Nam", level = "+0", techniques = { "VR.Technique.Nitro_Slap" = 90, "VR.Technique.Power_Spike" = 108, "VR.Technique.Rotary_Sander" = 137 } },
+  { card = "VR.Character.Jun_Ho_Bae", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 90, "VR.Technique.Killer_Slide" = 104, "VR.Technique.Pyrokinetic" = 130 } },
+  { card = "VR.Character.Yongjin_Seo", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 90, "VR.Technique.Pincer_Pinch" = 131 } },
+  { card = "VR.Character.Shinjae_Choi", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 90, "VR.Technique.Runaway_Train" = 102, "VR.Technique.Burning_Bomb" = 117, "VR.Technique.Fancy_Footwork" = 138 } },
+  { card = "VR.Character.Ujin_Shin", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 90, "VR.Technique.Burning_Bomb" = 117, "VR.Technique.Pyrokinetic" = 126 } },
+  { card = "VR.Character.Jihun_Song", level = "+0", techniques = { "VR.Technique.Burning_Bomb" = 90, "VR.Technique.Racing_Flame" = 114, "VR.Technique.Rapid_Fire" = 123 } },
+  { card = "VR.Character.Gunwoo_Yang", level = "+0", techniques = { "VR.Technique.Burning_Bomb" = 90, "VR.Technique.Grand_Slam" = 106, "VR.Technique.Bungee_Ball_Burst" = 133 } },
+  { card = "VR.Character.Minseo_Byun", level = "+0", techniques = { "VR.Technique.Burning_Bomb" = 90, "VR.Technique.Bubble_Gum" = 115, "VR.Technique.Seal_Matrix" = 124 } },
+  { card = "VR.Character.Jun_Yeong_Lee", level = "+0", techniques = { "VR.Technique.Rapid_Fire" = 90, "VR.Technique.Grand_Slam" = 109, "VR.Technique.Dark_Tornado" = 138 } },
+  { card = "VR.Character.Soyeon_Sim", level = "+0", techniques = { "VR.Technique.Rapid_Fire" = 90, "VR.Technique.Bouncing_Bomb" = 120, "VR.Technique.Flower_Plower" = 136 } },
+  { card = "VR.Character.Joon_Ho_Hwang", level = "+0", techniques = { "VR.Technique.Rapid_Fire" = 90, "VR.Technique.Sonic_Shot" = 102, "VR.Technique.Bouncing_Bomb" = 127 } },
+]

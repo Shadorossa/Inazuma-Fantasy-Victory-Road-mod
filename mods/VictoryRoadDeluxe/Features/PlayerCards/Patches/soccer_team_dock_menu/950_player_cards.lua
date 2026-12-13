@@ -30,16 +30,18 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     if type(due) ~= "table" or due.count == 0 or due.through <= after then
       return 0
     end
+    -- the notice's text first: nothing is paid that the player is not told about
+    local text = VRFW.host.text(C.TEXT)
+    if text == "" then
+      log.warn("text", C.TEXT, "is missing: the", due.count, "converted card(s) up to", due.through, "are not paid")
+      return 0
+    end
     if due.points > 0 and not VRFW.recruit.give(VRFW.crc32(due.currency), due.points) then
       log("no room now for", due.points, due.currency)
       return 0
     end
     saved.set(C.PAID_KEY, due.through)
     log("paid", due.points, due.currency, "for", due.count, "converted card(s) up to", due.through)
-    local text = VRFW.host.text(C.TEXT)
-    if text == "" then
-      return 0
-    end
     return 1, VRFW.text_fold.fill_template(text, due.count, due.points)
   end
 

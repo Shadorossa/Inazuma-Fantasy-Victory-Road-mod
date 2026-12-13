@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie3_01"
-key = "evt_te_876863"
-
-[[edit]]
-id = "cro_ie3_own_fbtl_cro03_010_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00440 = 82, whk00550 = 181, whk00510 = 181, whk00500 = 181 }  # Fist of Justice, God Catch, Hammer of Fury, Dimensional Hand
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs01010 = 181, whd00360 = 82, whd00350 = 106 }  # Thunder Beast, Super Sumo Stomp, Stone Wall
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00010 = 82, who00170 = 93, whd00350 = 104, whd00680 = 116 }  # The Wall, Mole Fake, Stone Wall, The Mountain
-
-[[edit.member]]
-patch = true
-level_offset = -1
-moves = { whd00640 = 181, who00210 = 111, whs00100 = 121 }  # Vac Attack, Foul Offence, Hawk Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00460 = 82, whs00990 = 181, whd00490 = 109 }  # Tsunami Boost, The Typhoon, Whale Guard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00260 = 82, whs00070 = 82, who00040 = 118 }  # Triangle Z, Grenade Shot, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00050 = 82, who00040 = 101, who00220 = 119 }  # Quick Draw, Illusory Ball, Dash Storm
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00270 = 82, whs00400 = 82, whs00820 = 151 }  # Gale Dash, Emperor Penguin No. 2, Space Penguin
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00440 = 82, who00290 = 82, whd00550 = 181, whs00600 = 82 }  # Eternal Blizzard, Aurora Dribble, Snow Angel, Legendary Wolf
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00510 = 82, whs01100 = 116, whd00290 = 86, whs01430 = 121 }  # Meteor Blade, The Dawn, Photon Crash, Celestial Smash
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00060 = 82, whs01030 = 181, whs00830 = 99, whs00840 = 113 }  # Dragon Crash, Dragon Slayer, Wyvern Crash, Wyvern Blizzard
+based_on = "VR.Team.Team_Lst_Endo"
+changes = [
+  { card = "VR.Character.Mark_Evans@IE1", level = "+2", techniques = { "VR.Technique.Fist_Of_Justice" = 82, "VR.Technique.God_Catch" = 181, "VR.Technique.Hammer_Of_Fury" = 181, "VR.Technique.Dimensional_Hand" = 181 } },
+  { card = "VR.Character.Thor_Stoutberg", level = "+1", techniques = { "VR.Technique.Thunder_Beast" = 181, "VR.Technique.Super_Sumo_Stomp" = 82, "VR.Technique.Stone_Wall" = 106 } },
+  { card = "VR.Character.Jack_Wallside@IE1", level = "+1", techniques = { "VR.Technique.The_Wall" = 82, "VR.Technique.Mole_Fake" = 93, "VR.Technique.Stone_Wall" = 104, "VR.Technique.The_Mountain" = 116 } },
+  { card = "VR.Character.Archer_Hawkins@IE3", level = "-1", techniques = { "VR.Technique.Vac_Attack" = 181, "VR.Technique.Foul_Offence" = 111, "VR.Technique.Hawk_Shot" = 121 } },
+  { card = "VR.Character.Hurley_Kane@IE2", level = "+0", techniques = { "VR.Technique.Tsunami_Boost" = 82, "VR.Technique.The_Typhoon" = 181, "VR.Technique.Whale_Guard" = 109 } },
+  { card = "VR.Character.Marvin_Murdock@IE1", level = "+0", techniques = { "VR.Technique.Triangle_Z" = 82, "VR.Technique.Grenade_Shot" = 82, "VR.Technique.Illusory_Ball" = 118 } },
+  { card = "VR.Character.Maxwell_Carson@IE1", level = "+0", techniques = { "VR.Technique.Quick_Draw" = 82, "VR.Technique.Illusory_Ball" = 101, "VR.Technique.Dash_Storm" = 119 } },
+  { card = "VR.Character.David_Samford@IE1", level = "+0", techniques = { "VR.Technique.Gale_Dash" = 82, "VR.Technique.Emperor_Penguin_No_2" = 82, "VR.Technique.Space_Penguin" = 151 } },
+  { card = "VR.Character.Shawn_Froste@IE2_3", level = "+2", techniques = { "VR.Technique.Eternal_Blizzard" = 82, "VR.Technique.Aurora_Dribble" = 82, "VR.Technique.Snow_Angel" = 181, "VR.Technique.Legendary_Wolf" = 82 } },
+  { card = "VR.Character.Xavier_Foster@IE3", level = "+2", techniques = { "VR.Technique.Meteor_Blade" = 82, "VR.Technique.The_Dawn" = 116, "VR.Technique.Photon_Crash" = 86, "VR.Technique.Celestial_Smash" = 121 } },
+  { card = "VR.Character.Kevin_Dragonfly@IE1", level = "+1", techniques = { "VR.Technique.Dragon_Crash" = 82, "VR.Technique.Dragon_Slayer" = 181, "VR.Technique.Wyvern_Crash" = 99, "VR.Technique.Wyvern_Blizzard" = 113 } },
+]

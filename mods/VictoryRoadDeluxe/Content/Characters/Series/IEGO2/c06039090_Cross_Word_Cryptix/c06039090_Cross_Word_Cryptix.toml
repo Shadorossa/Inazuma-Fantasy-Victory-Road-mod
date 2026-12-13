@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Cross_Word_Cryptix@GO2"
+tags = ["brain", "trickster"]
+
+[edit.model]
+colours = { hair = "#FBFBBD", face = "#F0CFB0", iris = "#9D9B31", skin = "#F0CFB0" }
+
+[edit.param]
+stats = { kick = 258, control = 262, technique = 232, pressure = 204, physical = 167, intelligence = 223, agility = 193, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bunny" = 1,
+  "VR.Technique.Fission_And_Fusion" = 18,
+  "VR.Technique.Electric_Impedance" = 34,
+  "VR.Technique.Splitting_Hares" = 53,
+}
+
+[edit.passive]
+name = {
+  en = "Enigma's Crossword",
+  es = "Crucigrama del enigma",
+  fr = "Mots croisés de l'énigme",
+  de = "Kreuzworträtsel des Rätsels",
+  it = "Cruciverba dell'enigma",
+  pt = "Palavras cruzadas do enigma",
+  ja = "謎のクロスワード",
+  zh_hans = "谜之填字",
+  zh_hant = "謎之填字",
+}
+effects = { recast_time = "-15%", if = { on_pitch = "trickster" } }

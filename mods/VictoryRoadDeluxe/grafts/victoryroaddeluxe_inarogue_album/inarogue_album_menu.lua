@@ -9,6 +9,8 @@ local G = {BX = 40, BY = 90, BW = 1160, BH = 826, LX = 64, RX = 620, PY = 102, P
 
 local TXT = {
   title = {@crc:inarogue_album_title@},
+  unknown = {@crc:inarogue_album_unknown@},
+  date = {@crc:inarogue_album_date@},
   guide = {@crc:inarogue_album_guide@},
   order_fmt = {@crc:inarogue_album_order_fmt@},
   orders = {
@@ -79,9 +81,7 @@ local TXT = {
     {@crc:inarogue_album_team_kind_3@},
   },
 }
-local UNKNOWN = "???"
-local DATE_FMT = "%02d/%02d/%04d"
-local TEAM_KEY = 2098149555          -- menu_text id of a team name = (team id + TEAM_KEY) mod 2^32
+local TEAM_KEY = @crc:inarogue_album_team@          -- menu_text id of a team name = (team id + TEAM_KEY) mod 2^32
 
 local MENU = @crc:inarogue_album_menu@
 local KEY_RESULT = 4152609444
@@ -261,9 +261,15 @@ end
 
 local function DateText(a)
   if a > 19000000 then
-    return string.format(DATE_FMT, a % 100, math.floor(a / 100) % 100, math.floor(a / 10000))
+    return VRFW.text_fold.fill_template(T(TXT.date), string.format("%02d", a % 100),
+      string.format("%02d", math.floor(a / 100) % 100), tostring(math.floor(a / 10000)))
   end
   return "-"
+end
+
+-- the name of an entry not found yet
+local function Unknown()
+  return T(TXT.unknown)
 end
 
 local function Tier(e)
@@ -377,7 +383,7 @@ function Tabs.collection_entry(i)
     local e = {pos = i, owned = found == true, number = Int(number), key = key, tier = Int(tier),
                max_level = Int(max_level), price = Int(price), arch1 = type(arch1) == "string" and arch1 or "",
                arch2 = type(arch2) == "string" and arch2 or "", icon = type(icon) == "string" and icon or "",
-               count = Int(count), first = Int(first), name = UNKNOWN, desc = ""}
+               count = Int(count), first = Int(first), name = Unknown(), desc = ""}
     if e.owned then
       e.name = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_name")
       e.desc = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_desc")
@@ -390,7 +396,7 @@ function Tabs.collection_entry(i)
     return nil
   end
   local e = {pos = i, owned = found == true, number = Int(number), emblem = Int(emblem), kind = Int(kind),
-             tier = Int(tier), met = Int(met), beaten = Int(beaten), best = Int(best), first = Int(first), name = UNKNOWN}
+             tier = Int(tier), met = Int(met), beaten = Int(beaten), best = Int(best), first = Int(first), name = Unknown()}
   if e.owned then
     e.name = type(name) == "string" and name or "?"
   end
@@ -421,7 +427,7 @@ local function Entry(i)
        goals = Int(goals), source = Int(source),
        real = real == true,
        club = Int(club),
-       name = UNKNOWN, element = 0, position = 0}
+       name = Unknown(), element = 0, position = 0}
   if e.owned then
     local _, name = Call(CMD_CHARA_INFO, param, 0)
     local _, _, _, _, _, element, position = Call(RL.CHARA, param)
@@ -865,7 +871,7 @@ function Tabs.fill_collection_info(e, at, Unknown, Missing, Boxes)
   emb_pending[L_INFO .. ":" .. INFO_MISSING] = nil
   SetQuad(L_PLATE, Tabs.PLATE_BIG_BACK, nil)
   if e == nil or not e.owned then
-    InfoTextC(I.TITLE, UNKNOWN, G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
+    InfoTextC(I.TITLE, Unknown(), G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
     Missing(true)
     Unknown(INFO_ELEM, 1)
     Unknown(INFO_POS, 2)
@@ -946,7 +952,7 @@ local function FillInfo()
     return
   end
   if e == nil or not e.owned then
-    InfoTextC(I.TITLE, UNKNOWN, G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
+    InfoTextC(I.TITLE, Unknown(), G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
     Missing(true)
     Unknown(INFO_ELEM, 1)
     Unknown(INFO_POS, 2)

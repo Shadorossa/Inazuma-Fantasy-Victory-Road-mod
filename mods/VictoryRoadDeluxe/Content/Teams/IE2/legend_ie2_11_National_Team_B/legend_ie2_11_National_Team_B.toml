@@ -1,88 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie2_11_bb"
 name_text = "national_team_b"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_IE2_11"]
-roster = "exact"
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "legend_ie2_06_kit"
-emblem = "em520517"
-tactics = ["wht30020", "wht30250", "wht30470"]
+emblem = "VR.Crest.National_Team_B"
+tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Suction_Vortex", "VR.Technique.Aurora_Obscure"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c02023210"
-moves = { whk00270 = 1, whd00240 = 1, whk00460 = 1, whk00180 = 1, wap01002 = 1 }  # Aurora Curtain, Land of Ice, Ice Block, Mistral, Keeper's Grit
-grades = [2, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c02023250"
-captain = true
-moves = { whd00220 = 1, who00490 = 1, whd00200 = 1, whd00360 = 1, wap01003 = 1 }  # About Face, Kangaroo Kick, Mega Quake, Super Sumo Stomp, Ironclad Guardian
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c02024050"
-number = 3
-moves = { who00070 = 1, whd00660 = 1, whd00400 = 1, whd00020 = 1 }  # Scorching Tackle, Rolling Slide, No Escape, Killer Slide
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c02023220"
-number = 4
-moves = { whd00240 = 1, whd00550 = 1, whd00470 = 1, whs00490 = 1, wap01004 = 1 }  # Land of Ice, Snow Angel, Sleeping Dust, Rainbow Arc, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c02023880"
-number = 5
-moves = { whd00360 = 1, who00450 = 1, whs00560 = 1, whd00100 = 1 }  # Super Sumo Stomp, Big Fan, Revolution V, Sumo Stomp
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c02024080"
-moves = { who00320 = 1, whd00490 = 1, whs01120 = 1, who00570 = 1, wap01005 = 1 }  # Bubble Gum, Whale Guard, The Hurricane, Echo Ball, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02023870"
-moves = { whs00120 = 1, whd00260 = 1, whs00760 = 1, whs00520 = 1, wap01005 = 1 }  # Snake Shot, Circus Block, Spectacle Crash, Acrobat Bomber, Instant Burst
-
-[[add.member]]
-card = "c02023460"
-moves = { who00300 = 1, who00400 = 1, whd00090 = 1, whs00160 = 1 }  # Double Touch, Dark Whirlwind, Shadow Stitch, Clone Shot
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c02023300"
-number = 9
-moves = { whd00240 = 1, whs00440 = 1, whs00930 = 1, whs00200 = 1, wap01004 = 1 }  # Land of Ice, Eternal Blizzard, Northern Impact, Freeze Shot, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c02024090"
-number = 10
-moves = { whs00720 = 1, whs00100 = 1, whs00570 = 1, who00190 = 1, wap01001 = 1 }  # Eagle Buster, Hawk Shot, Heel Kick, Monkey Turn, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c02023310"
-moves = { whs00440 = 1, who00180 = 1, who00470 = 1, whs00200 = 1, wap01004 = 1 }  # Eternal Blizzard, Whirlwind Cut, Water Veil, Freeze Shot, Elemental Catalyst
-grades = [-1, -1, -1, 2, -1, -1]
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Sean_Snowfield@IE2"
+members = [
+  { card = "VR.Character.Adam_Ropes@IE2", techniques = { "VR.Technique.Aurora_Curtain" = { level = 1, grade = 2 }, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Ice_Block" = 1, "VR.Technique.Mistral" = { level = 1, grade = 1 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Sean_Snowfield@IE2", techniques = { "VR.Technique.About_Face" = { level = 1, grade = 2 }, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Hector_Redding", slot = 3, number = 3, techniques = { "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.No_Escape" = 1, "VR.Technique.Killer_Slide" = { level = 1, grade = 1 } } },
+  { card = "VR.Character.Joaquine_Downtown@IE2", number = 4, techniques = { "VR.Technique.Land_Of_Ice" = { level = 1, grade = 1 }, "VR.Technique.Snow_Angel" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Rainbow_Arc" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Dave_Fate", slot = 2, number = 5, techniques = { "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Revolution_V" = 1, "VR.Technique.Sumo_Stomp" = { level = 1, grade = 1 } } },
+  { card = "VR.Character.Dora_Delight", slot = 5, techniques = { "VR.Technique.Bubble_Gum" = { level = 1, grade = 1 }, "VR.Technique.Whale_Guard" = 1, "VR.Technique.The_Hurricane" = 1, "VR.Technique.Echo_Ball" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Ulric_Richmen", techniques = { "VR.Technique.Snake_Shot" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Spectacle_Crash" = 1, "VR.Technique.Acrobat_Bomber" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Junior_Fardream", techniques = { "VR.Technique.Double_Touch" = { level = 1, grade = 1 }, "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Clone_Shot" = 1 } },
+  { card = "VR.Character.Roland_Climbstein@IE2", slot = 9, number = 9, techniques = { "VR.Technique.Land_Of_Ice" = { level = 1, grade = 1 }, "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Tom_Contented", slot = 8, number = 10, techniques = { "VR.Technique.Eagle_Buster" = { level = 1, grade = 1 }, "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Heel_Kick" = 1, "VR.Technique.Monkey_Turn" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Quentin_Rackner@IE2", slot = 10, techniques = { "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Freeze_Shot" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+]

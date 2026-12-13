@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- The Spirit and Mix slots of every saved card: the mod's own store, the native tables the match slot reads
 -- ([VRFW.ExtraSlot.source] spirit_table / mix_table) and the commands the skill board and the player pages call.
 -- The retail board, keshin, soul and miximax data in the save are never read or written here.
@@ -40,8 +41,8 @@ local function read_rules()
       for _, s in ipairs(list) do
         local mine = type(s) == "table" and (s.id == SLOT_KEY or (s.id == SLOT_ID and f.mod == "VictoryRoadDeluxe"))
         if mine and type(s.source) == "table" then
-          for _, t in ipairs(s.source.types or {}) do r.spirit[tonumber(t) or -1] = true end
-          for _, t in ipairs(s.source.mix_types or {}) do r.mix[tonumber(t) or -1] = true end
+          for _, t in ipairs(s.source.types or {}) do r.spirit[VRFW.aura_type(t)] = true end
+          for _, t in ipairs(s.source.mix_types or {}) do r.mix[VRFW.aura_type(t)] = true end
           r.spirit_table = tostring(s.source.spirit_table or r.spirit_table)
           r.mix_table = tostring(s.source.mix_table or r.mix_table)
         end
@@ -246,14 +247,14 @@ local function among_owners(o, chara, param, person)
   return false
 end
 
--- True when saved card `card` may hold premade row `id`: a row the game gives no owners is anyone's; else his
--- character is an owner or his card is listed, and with the pairing system's premade_any_version rule any version of
--- them fits too (the original mod's rule).
+-- True when card `card` (saved or not: the album, scout and rival screens ask too) may hold premade row `id`: a row
+-- the game gives no owners is anyone's; else his character is an owner or his card is listed, and with the pairing
+-- system's premade_any_version rule any version of them fits too (the original mod's rule).
 local function premade_fits(card, id)
   local o = row_owners(id)
   if not o then return true end
   local Pairing = VictoryRoadDeluxe.Pairing
-  local c = Pairing.Card(card)
+  local c = Pairing.AnyCard(card)
   if not c then return false end
   if among_owners(o, c.chara, c.param, nil) then return true end
   local system = Pairing.SystemOfAuraType(aura_type(id))
@@ -334,10 +335,10 @@ function Slots.Accepts(slot, id)
   return nil, "type"
 end
 
---- The move slot `slot` stores for move `id` on saved card `card`, or nil and the reason: Accepts' reasons ("create":
---- a create entry, whose flow answers itself whether a partner exists) and "not_owner" (a premade miximax or mode change
---- of another character, or an awakening that needs an ideal miximax on a card without one: ideal_miximax.lua). It reads
---- only this card, its fusions and the move, never the other saved players.
+--- The move slot `slot` stores for move `id` on card `card` (saved or not), or nil and the reason: Accepts' reasons
+--- ("create": a create entry, whose flow answers itself whether a partner exists) and "not_owner" (a premade miximax or
+--- mode change of another character, or an awakening that needs an ideal miximax on a card without one:
+--- ideal_miximax.lua). It reads only this card, its fusions and the move, never the other saved players.
 function Slots.AcceptsFor(slot, card, id)
   card, id = u32(card or 0), u32(id or 0)
   local stored, why = Slots.Accepts(slot, id)

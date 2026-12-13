@@ -1,43 +1,11 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000190"
-model = "k000190"
-auras = ["wks00190"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00190"
-kind = "armour"
-owner = 0x7ACDA964
-source = { spirit = "wks00190" }
-users = { cards = [0xD339A716] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00191"
-kind = "armour"
-owner = 0x95E903B0
-source = { spirit = "wks00190" }
-users = { cards = [0x3C1D0DC2] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00192"
-kind = "armour"
-owner = 0x12711F7F
-source = { spirit = "wks00190" }
-users = { cards = [0xBB85110D] }
+[[edit]]
+id = "VR.Keshin.White_Knight"
+points = { max = 250, technique_cost = 50, atk = 30 }
+tags = ["VictoryRoadDeluxe.Tag.Chess"]
+icon = 25
+effects = [
+  { move_speed = "+10%", if = { ball = "self" } },
+  { move_speed = "+2%", per = { active = "VictoryRoadDeluxe.Tag.Chess" } },
+]

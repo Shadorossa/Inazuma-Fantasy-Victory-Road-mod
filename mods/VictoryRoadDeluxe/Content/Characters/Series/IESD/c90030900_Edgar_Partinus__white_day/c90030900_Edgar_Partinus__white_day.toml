@@ -1,6 +1,4 @@
 type = "VRFW.Character"
-schema = 3
-language = "en"
 
 # Edgar Partinus (Edgar Valtinas, エドガー・バルチナス, Knights of Queen, c03030900) in the look of his SD «White Day»
 # figure 490201700, as a card of his own. Owner 2026-11-23: made like the other «Inazuma Eleven SD» players (the game's
@@ -9,63 +7,50 @@ language = "en"
 #   no team, the «Inazuma Eleven SD» belong team as team_3 (Cards/Filters/SDSeries/sd.toml);
 # * model row: Edgar's model (his head, skin colour, facial motion, body c000301) with the White Day outfit as his own
 #   clothes and shoes (Content/Characters/Outfits/Looks/figure_outfits.toml; in a team he wears the team's kit, as every card); no own
-#   head (the figure wears no hat); his menu pose (the figure's, without its bouquet): Content/Characters/MenuPoses/edgar_white_day.toml;
+#   head (the figure wears no hat); his menu pose: the figure's, without its bouquet;
 # * card: his first card (forest FW / MF) with his VRD learn list; own stats and passive in Characters/Roster/new_players.toml;
 # * face icon: his retail icon (VRFW.LookSprite in Content/Characters/Outfits/Looks/figure_outfits.toml).
+# cards.title: no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
+# base_row.team_3: the bank and album «Inazuma Eleven SD» tab
 [[add]]
-id = "edgar_partinus_white_day"  # Edgar Partinus (White Day)
-template = "edgar_partinus"  # template: Edgar Partinus
-order = 123
+id = "Edgar_Partinus_White_Day"
+template = "VR.Character.Edgar_Partinus"
+
+[add.base]
 team = 0
-
-[add.base_row]
 team_2 = 0
-team_3 = "sd_belong_team"  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
+team_3 = "sd_belong_team"
 
-[add.new_model]
-from = "c03030900"  # Edgar's model (body c000301)
+[add.model]
+from = "c03030900"
 order = 123
-[add.new_model.cells]
-clothes = "victoryroaddeluxe_uwhite_day_edgar"  # crc32("victoryroaddeluxe_uwhite_day_edgar"): the White Day outfit
-shoes = "victoryroaddeluxe_swhite_day_edgar"  # crc32("victoryroaddeluxe_swhite_day_edgar"): its brown shoes
+clothes = "VictoryRoadDeluxe.Kit.White_Day_Edgar"
+shoes = "VictoryRoadDeluxe.Kit.White_Day_Edgar"
 
-[[add.cards]]
-from = "c03030900"  # Edgar's first card
-order = 123
-title = 0  # no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
+[add.param]
+from = "VR.Character.Edgar_Partinus"
+title = 0
 element = "forest"
 position = "fw"
 sub_position = "mf"
 
-[add.cards.moves]
-whs00970 = 1  # Excalibur
-whs01140 = 1  # Paladin Strike
-who00630 = 1  # Ultra Moon
-whs01570 = 12  # Fortissimo
+[add.skills]
+techniques = {
+  "VR.Technique.Excalibur" = 1,
+  "VR.Technique.Paladin_Strike" = 1,
+  "VR.Technique.Ultra_Moon" = 1,
+  "VR.Technique.Fortissimo" = 12,
+}
+
+[add.motion]
+menu_pose = "VictoryRoadDeluxe.Pose.Edgar_White_Day"
 
 # Edgar Partinus (White Day): Edgar's own VRD stats and passive Sword in the Stone (the same person, as the Chronicle copies)
+# cards.stats: copy of Edgar's (c03030900, Characters/Roster/inazuma_eleven_3.toml)
 [[edit]]
-id = "VictoryRoadDeluxe.edgar_partinus_white_day"
-
-[[edit.cards]]
-id = "c90030900_card"
-rank = 3
-growth = "normal"
-stats = { kick = 315, control = 254, technique = 240, pressure = 194, physical = 184, intelligence = 213, agility = 167, freedom = 139 }  # copy of Edgar's (c03030900, Characters/Roster/inazuma_eleven_3.toml)
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.edgar_partinus_white_day"
+id = "VictoryRoadDeluxe.Character.Edgar_Partinus_White_Day"
+passive = "VR.Character.Edgar_Partinus"
 tags = ["noble", "striker"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "VictoryRoadDeluxe.edgar_partinus_white_day"
-passive = "c03030900_sword_in_the_stone"
+[edit.param]
+stats = { kick = 315, control = 254, technique = 240, pressure = 194, physical = 184, intelligence = 213, agility = 167, freedom = 139 }

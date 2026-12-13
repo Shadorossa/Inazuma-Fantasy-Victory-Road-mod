@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Nathas_Gin"
+tags = ["striker", "captain"]
+
+[edit.model]
+colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
+
+[edit.param]
+stats = { kick = 250, control = 265, technique = 184, pressure = 247, physical = 208, intelligence = 257, agility = 196, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Spin_Meister" = 1,
+  "VR.Technique.Astro_Break" = 16,
+  "VR.Technique.Doom_Dive_Drive" = 33,
+  "VR.Technique.Ganymede_Ray" = 46,
+}
+
+[edit.passive]
+name = {
+  en = "Nose for Goal",
+  es = "Olfato de gol",
+  fr = "Flair du but",
+  de = "Torinstinkt",
+  it = "Fiuto del gol",
+  pt = "Faro de gol",
+  ja = "ゴールの嗅覚",
+  zh_hans = "进球嗅觉",
+  zh_hant = "進球嗅覺",
+}
+effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

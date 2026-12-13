@@ -1,84 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "will_lusion"  # Will Lusion
-
-[edit.moves]
-whd00770 = 5  # Thief's Eye
-who00040 = 47  # Illusory Ball
-whd01260 = 47  # Willy-Willy
-whd00590 = 56  # Am-Bush
-
-[[edit.cards]]
-id = "c04011200"  # DF/MF · fire
-rank = 3
-growth = "normal"
-stats = { kick = 193, control = 213, technique = 176, pressure = 201, physical = 208, intelligence = 255, agility = 166, freedom = 127 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c04011200"
+id = "VR.Character.Will_Lusion"
 tags = ["trickster", "wall"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#804A5C", face = "#F7E5CB", iris = "#D3B19F", skin = "#F6E5CB" }
 
-# Will Lusion: Fire Mist
-[[edit.embed.add]]
-id = "c04011200_fire_mist"
-blocks = ["go_techniquepower_team_block_2_fire_df", "go_card_c04011200"]
-icon = "VictoryRoadDeluxe.passive_block_team"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 193, control = 213, technique = 176, pressure = 201, physical = 208, intelligence = 255, agility = 166, freedom = 127 }
 
-[[edit.embed.VRFW.Character]]
-character = "c04011200"
-passive = "c04011200_fire_mist"
+[edit.skills]
+techniques = {
+  "VR.Technique.Thiefs_Eye" = 5,
+  "VR.Technique.Illusory_Ball" = 47,
+  "VR.Technique.Willy_Willy" = 47,
+  "VR.Technique.Am_Bush" = 56,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "go_card_c04011200"
-passive = "signature_c04011200"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c04011200"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Fire Mist[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Fire DF teammate"
-description.es = "[CPASSIVE01]Niebla de Fuego[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara cada compañero defensa de fuego"
-description.fr = "[CPASSIVE01]Brume de Feu[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier défenseur Feu"
-description.de = "[CPASSIVE01]Feuer-Nebel[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C]\\nfür jeden Feuer-Verteidiger-Mitspieler"
-description.it = "[CPASSIVE01]Nebbia di Fuoco[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C]\\nper ogni compagno difensore Fuoco"
-description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C]\\npara cada colega defesa de Fogo"
-description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
-description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
-description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04011200"
-hair = "#804A5C"
-face = "#F7E5CB"
-iris = "#D3B19F"
-skin = "#F6E5CB"
+[edit.passive]
+name = {
+  en = "Fire Mist",
+  es = "Niebla de Fuego",
+  fr = "Brume de Feu",
+  de = "Feuer-Nebel",
+  it = "Nebbia di Fuoco",
+  pt = "Névoa de Fogo",
+  ja = "火の霧",
+  zh_hans = "火之雾",
+  zh_hant = "火之霧",
+}
+effects = { block_power = "+2%", to = { element = "fire", position = "df" } }

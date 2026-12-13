@@ -1,27 +1,19 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c06030140_5000"  # Fake Victor
+id = "VR.Character.Fake_Victor@GO3_2"
 
-[edit.moves]
-whs01470 = 1  # Doomsword Slash
-whs01580 = 1  # Doom Dive Drive
-whs02480 = 10  # Bicycle Slash
-whs01660 = 20  # Supernatural Strike
+[edit.model]
+colours = { hair = "#2F456E", face = "#F1D5BD", iris = "#C960E1", skin = "#F1D5BD" }
 
-[[edit.cards]]
-id = "c06030140_5000"  # FW/MF · fire
-growth = "normal"
+[edit.param]
 stats = { kick = 338, control = 252, technique = 262, pressure = 194, physical = 176, intelligence = 231, agility = 181, freedom = 187 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c06030140_5000"
-hair = "#2F456E"
-face = "#F1D5BD"
-iris = "#C960E1"
-skin = "#F1D5BD"
+[edit.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Bicycle_Slash" = 10,
+  "VR.Technique.Supernatural_Strike" = 20,
+}

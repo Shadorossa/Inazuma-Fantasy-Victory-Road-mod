@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Berg"
+tags = ["striker", "cannon"]
+
+[edit.model]
+colours = { hair = "#51362C", face = "#F2C5A6", iris = "#BB6471", skin = "#F2C5A6" }
+
+[edit.param]
+stats = { kick = 274, control = 244, technique = 208, pressure = 166, physical = 219, intelligence = 177, agility = 189, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Patriot_Shot" = 13,
+  "VR.Technique.Heel_Drop" = 20,
+  "VR.Technique.Ball_Lightning" = 30,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Courtyard Patriot",
+  es = "Patriota de patio",
+  fr = "Patriote de la cour",
+  de = "Hinterhofpatriot",
+  it = "Patriota del cortile",
+  pt = "Patriota do Pátio",
+  ja = "路地裏の愛国者",
+  zh_hans = "后院爱国者",
+  zh_hant = "後院愛國者",
+}
+effects = { long_shot_power = "+10%", if = { third = "last" } }

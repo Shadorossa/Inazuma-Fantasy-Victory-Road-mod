@@ -1,0 +1,35 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Go_Go_Coordinators"
+category = "mixed"
+requires = {
+    pool = [
+        "VR.Character.Skie_Blue@GO1", "VR.Character.Rosie_Redd", "VR.Character.Jade_Greene",
+        "VR.Character.Glacia_Vessal", "VR.Character.Leia_Caperton", "VR.Character.Yasmin_Tausend",
+        "VR.Character.Anita_Navarro", "VR.Character.Mirela_Delisle", "VR.Character.Mabel_Greenwood",
+        "VR.Character.Celeste_Fairbourne", "VR.Character.Melissa_Hivewood", "VR.Character.Daria_Poplawska",
+        "VR.Character.Mera_Henderson", "VR.Character.Silica_Fieltour", "VR.Character.Muriela_Stone@Victory_Road",
+        "VR.Character.Magda_Dornel", "VR.Character.Elaine_Sereno@Victory_Road", "VR.Character.Lilac_Tausend",
+        "VR.Character.Juno_Hundertmark@Victory_Road", "VR.Character.Misty@Victory_Road",
+    ],
+    min = 3,
+    hint = {
+      en = "Manager from GO, CS, Galaxy or VR",
+      es = "Gerente de GO, CS, Galaxy o VR",
+      fr = "Manager de GO, CS, Galaxy ou VR",
+      de = "Managerin aus GO, CS, Galaxy, VR",
+      it = "Manager di GO, CS, Galaxy o VR",
+      pt = "Gerente de GO, CS, Galaxy ou VR",
+      ja = "GO・CS・ギャラクシー・VRのマネージャー",
+      zh_hans = "GO、CS、银河、VR的经理",
+      zh_hant = "GO、CS、銀河、VR的經理",
+    },
+}
+effects = {
+    main = [
+        { focus_df = "+8%", if = { zone = "own_half" } },
+        { wall_df = "+5%" },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

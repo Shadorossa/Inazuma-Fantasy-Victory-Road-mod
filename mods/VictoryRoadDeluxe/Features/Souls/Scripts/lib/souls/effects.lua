@@ -16,6 +16,9 @@ local C, skills = nil, nil
 -- The results with an end time, and the knocked-down players: the answers stay cheap while there is none.
 local timed_count = 0
 local knocked = {}   -- hdl -> { speed_multiplier, until_s }
+-- The source of the knocked-down players' run speed in VRFW's speed multipliers (VRFW.speed.set_mult: the framework
+-- answers match:move_speed natively, no Lua per frame).
+local SPEED_SOURCE = "VictoryRoadDeluxe.souls.knockdown"
 
 -- Binds the tunables and the skill families.
 function M.setup(config, totem_data)
@@ -25,6 +28,7 @@ end
 -- Forgets every result (a new match, or none).
 function M.reset()
   timed_count, knocked = 0, {}
+  VRFW.speed.clear(SPEED_SOURCE)
 end
 
 local function value_at(s, level, list)
@@ -109,8 +113,8 @@ local function nearest_opponent(p)
   local me = VRFW.actor(p.hdl)
   if not me or not me.x then return nil end
   local best, best_distance = nil, nil
-  for _, q in pairs(State.players) do
-    if q.team ~= p.team and q.team ~= State.NO_TEAM and q.seen == State.match.frame then
+  for _, q in ipairs(State.pitch()) do
+    if q.team ~= p.team then
       local a = VRFW.actor(q.hdl)
       if a and a.x then
         local d = (a.x - me.x) ^ 2 + (a.z - me.z) ^ 2
@@ -161,6 +165,7 @@ function M.apply(p, s, level, depth)
     if not h then return "knock-down: no opponent" end
     if not knocked[h] then timed_count = timed_count + 1 end
     knocked[h] = { speed_multiplier = math.max(0, 1 + v / PERCENT), until_s = State.now() + seconds }
+    VRFW.speed.set_mult(SPEED_SOURCE, h, knocked[h].speed_multiplier)
     return string.format("knock-down on %s: speed x%.2f for %.0f s", hex(h), knocked[h].speed_multiplier, seconds)
   end
   return "unknown effect " .. tostring(e)
@@ -189,6 +194,7 @@ function M.expire()
   for h, k in pairs(knocked) do
     if now >= k.until_s then
       knocked[h] = nil
+      VRFW.speed.set_mult(SPEED_SOURCE, h, nil)
       timed_count = timed_count - 1
     end
   end
@@ -200,13 +206,6 @@ function M.clear_all()
     for name in pairs(p.effects) do drop_effect(p, name) end
   end
   M.reset()
-end
-
--- The run speed multiplier of a knocked-down player, nil for any other.
-function M.speed_multiplier(hdl)
-  if timed_count <= 0 or not hdl then return nil end
-  local k = knocked[hdl]
-  return k and k.speed_multiplier or nil
 end
 
 return M

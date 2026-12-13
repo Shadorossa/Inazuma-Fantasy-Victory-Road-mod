@@ -6,7 +6,9 @@
 -- hissatsu_levels.lua: the recast growth of each grade and the evolution cut-in from its grade on), and at its bottom,
 -- inside it, the own icon of the item that gives that level (the last grade's item, «Cuaderno de evolución definitiva»,
 -- on the last grade, the raise item «Mejora de supertécnica» on the others) and how many of it the level-up takes (the
--- `item` and `cost` of CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS: what the skill board spends; [levels.icon]).
+-- `item` and `cost` of CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, from threshold to threshold; [levels.icon]). Per
+-- player (owner 2026-12-13): where a player is known, the level after his grade shows what the skill board would take
+-- from him, the uses his move still misses (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT with his uses).
 -- The move panel (skill_panel.lua) gives the row its box: its left, its top and its width. A move without levels
 -- (talents, auras, skills) has no row. Geometry in [levels] (keshin_skill_model.toml).
 -- Where a player is known (the skill board's move pickers, VictoryRoadDeluxe.board_pick) the rectangle of that player's
@@ -17,8 +19,8 @@
 -- cards' anchor, so they follow the card. A text node keeps its layout place and draws centred on its layout box, so
 -- each line is placed by its page joint (as the totem cells); the lines use centred (`cc`) styles.
 -- Event-driven: the move panel (skill_panel.lua) shows and hides it on the card fill, a tab focus, a filter and Back;
--- a move's rectangles are read once per opening, the player's grade once per card fill, a rectangle's item icon asked
--- once per opening and item (the game's item icon command, once the instance has loaded, as retail asks one). No engine
+-- a move's rectangles are read once per opening, the player's grade, uses and next cost once per card fill, a
+-- rectangle's item icon asked once per opening and item (the game's item icon command, once the instance has loaded, as retail asks one). No engine
 -- call while the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.level_box = VictoryRoadDeluxe.level_box or {}
@@ -33,9 +35,9 @@ do
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
     EFFECTS = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS@, -- (move) -> { count, [i] = { level, kind, value, text, shown } }
     USES = @crc:CMND_VICTORYROADDELUXE_HISSATSU_USES@,             -- (chara, move) -> uses, grade, uses of the next grade
-    MOVE_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,                  -- (move, field) -> known, value
+    ITEM_AT = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT@, -- (item, grade, uses) -> answer, new grade, items it takes
   }
-  local MOVE_INFO_GROWTH = 16                             -- CMND_GET_SOCCER_SKILL_INFO field: the move's growth type
+  local ITEM_OK = 0   -- the level item command's answer when the item applies (levels.lua M.ITEM.ok)
   local ICON = {
     MESH = VRFW.crc32(G.icon.mesh), SLOT = VRFW.crc32(G.icon.slot), SIZE = G.icon.size, GAP = G.icon.gap,
     COUNT_GAP = G.icon.count_gap, COUNT_STYLE = VRFW.crc32(G.icon.count_style),
@@ -175,8 +177,8 @@ do
       end
     end
     table.sort(levels)
-    local has, growth = VRFW.host.command(C.MOVE_INFO, move, MOVE_INFO_GROWTH)
-    growth = has == true and type(growth) == "number" and growth or nil
+    local growth = VictoryRoadDeluxe.skill_info.get(move, VictoryRoadDeluxe.skill_info.FIELD.growth)
+    growth = type(growth) == "number" and growth or nil
     local rows = {}
     for i = 1, math.min(#levels, #CELL_LAYERS) do
       local level = levels[i]
@@ -282,24 +284,41 @@ do
   end
 
   -- Writes rectangle `i`: its logo, its improvements centred in at most [levels.value_fit] lines, its item's icon and
-  -- its cost.
-  local function fill(state, i, row)
+  -- `cost` of it.
+  local function fill(state, i, row, cost)
     local B, layer = VictoryRoadDeluxe.keshin_passive_box, CELL_LAYERS[i]
     B.fit_style(layer, LOGO.text, row.logo, state.cell - 2 * G.pad, G.logo_styles)
     menu(C.TEXT, layer, LOGO.text, row.logo, 0)
     B.set_lines(layer, VALUE.text, row.value, state.fit)
     icon(state, i, row.item)
-    requirement(state, i, row.cost)
+    requirement(state, i, cost)
   end
 
-  -- The grade of move `move` of the player the screen is for (the skill board's move picker), nil without one.
-  local function player_grade(move)
+  -- The grade and the uses of move `move` of the player the screen is for (the skill board's move picker), nil
+  -- without one.
+  local function player_level(move)
     local pick = VictoryRoadDeluxe.board_pick
     if type(pick) ~= "table" or (tonumber(pick.slot) or 0) == 0 or pick.chara == nil or pick.chara == 0 then
       return nil
     end
-    local _, grade = VRFW.host.command(C.USES, pick.chara, move)
-    return tonumber(grade)
+    local uses, grade = VRFW.host.command(C.USES, pick.chara, move)
+    if tonumber(grade) == nil then
+      return nil
+    end
+    return tonumber(grade), tonumber(uses) or 0
+  end
+
+  -- What rectangle `row` costs the player at `grade` with `uses` uses: the runtime's cost on the level after his
+  -- grade, the move's own cost (threshold to threshold) on the others and without a player.
+  local function cost_for(row, grade, uses)
+    if grade == nil or row.level ~= grade + 1 or (row.item or 0) == 0 then
+      return row.cost
+    end
+    local answer, new, cost = VRFW.host.command(C.ITEM_AT, row.item, grade, uses)
+    if answer ~= ITEM_OK or new ~= row.level or tonumber(cost) == nil then
+      return row.cost
+    end
+    return tonumber(cost)
   end
 
   --- The rectangles move `move` shows (0: no row) in a row `width` px wide from `left` on the cards' anchor.
@@ -325,11 +344,12 @@ do
       return mark(state, 0)
     end
     place_row(state, top)
+    local grade, uses = player_level(move)
     for i, row in ipairs(rows) do
-      fill(state, i, row)
+      fill(state, i, row, cost_for(row, grade, uses))
     end
     show(state, #rows)
-    local grade, cell = player_grade(move), 0
+    local cell = 0
     for i, row in ipairs(rows) do
       if row.level == grade then
         cell = i

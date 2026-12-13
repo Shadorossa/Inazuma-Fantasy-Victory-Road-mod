@@ -1,90 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_1300"
-key = "evt_te_897830"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_130_010"
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00890 = 1, whk00770 = 52 }  # Bridge to Nowhere, Close Counter
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whd00880 = 1, whd00850 = 22, whd00830 = 52 }  # Side Swipe, Jumbo Sandwich, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whd00880 = 1, who00700 = 19, whd00820 = 39 }  # Side Swipe, Grand Slam, Slice and Dice
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00880 = 1, whs01580 = 26, whd00840 = 51, who00800 = 60 }  # Side Swipe, Doom Dive Drive, Spatial Portal, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00840 = 1, who00780 = 26, whd00880 = 56 }  # Spatial Portal, Blast Mine, Side Swipe
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs01730 = 1, who00820 = 40, whd00880 = 45, whs01680 = 70 }  # Black Ash, Warp Step, Side Swipe, Zero Magnum
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01590 = 1, who00830 = 53, whs01540 = 60 }  # Will-o'-the-Wisp Shot, Fugue Wave, Ballista Barrage
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs01590 = 1, who00780 = 34, whs01620 = 60 }  # Will-o'-the-Wisp Shot, Blast Mine, Entropic Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00820 = 1, whd00890 = 22, whd00790 = 55 }  # Warp Step, Great Wall, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01620 = 1, who00800 = 45, whd00840 = 51, whd00880 = 60 }  # Entropic Arrows, Ball Lightning, Spatial Portal, Side Swipe
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs01580 = 1, who00790 = 38, whs00440 = 55, who00820 = 60 }  # Doom Dive Drive, Criss-Cross, Eternal Blizzard, Warp Step
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_130_010"
-
-[[edit.member]]
-slot = 5
-patch = true
-moves = { whs01730 = 1, who00820 = 40, whd00880 = 45, whs01680 = 70 }  # Black Ash, Warp Step, Side Swipe, Zero Magnum
-aura = "wks00280"
-
-[[edit.member]]
-patch = true
-moves = { whs01590 = 1, who00830 = 53, whs01540 = 60 }  # Will-o'-the-Wisp Shot, Fugue Wave, Ballista Barrage
-aura = "wks00350"
-
-[[edit.member]]  # Yang: Torre negra (keshin) (chara_param col 16, kick-off)
-slot = 10
-patch = true
-moves = { whs01580 = 1, who00790 = 38, whs00440 = 55, who00820 = 60 }  # Doom Dive Drive, Criss-Cross, Eternal Blizzard, Warp Step
-aura = "wkd00370"
+based_on = "VR.Team.Ancient_Darkness"
+changes = [
+  { card = "VR.Character.Nero_Night", level = "+4", techniques = { "VR.Technique.Bridge_To_Nowhere" = 1, "VR.Technique.Close_Counter" = 52 } },
+  { card = "VR.Character.Morris_Moore", level = "+3", techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.Pincer_Pinch" = 52 } },
+  { card = "VR.Character.Jet_Onyx", level = "+3", techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Grand_Slam" = 19, "VR.Technique.Slice_And_Dice" = 39 } },
+  { card = "VR.Character.Cole_Ebony", level = "+2", techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Doom_Dive_Drive" = 26, "VR.Technique.Spatial_Portal" = 51, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Blake_Obscura", level = "+0", techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Blast_Mine" = 26, "VR.Technique.Side_Swipe" = 56 } },
+  { card = "VR.Character.Tezcat@GO1", level = "+5", techniques = { "VR.Technique.Black_Ash" = 1, "VR.Technique.Warp_Step" = 40, "VR.Technique.Side_Swipe" = 45, "VR.Technique.Zero_Magnum" = 70 }, spirit = "VR.Keshin.Black_Butcher" },
+  { card = "VR.Character.Shady_Shwartz@GO1", level = "+0", techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Fugue_Wave" = 53, "VR.Technique.Ballista_Barrage" = 60 }, spirit = "VR.Keshin.Black_Knight" },
+  { card = "VR.Character.Tynan_Crowe@GO1", level = "+1", techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Blast_Mine" = 34, "VR.Technique.Entropic_Arrows" = 60 } },
+  { card = "VR.Character.Goth_Grimshaw", level = "+0", techniques = { "VR.Technique.Warp_Step" = 1, "VR.Technique.Great_Wall" = 22, "VR.Technique.Ozone_Flayer" = 55 } },
+  { card = "VR.Character.Duff_Dooley", level = "+0", techniques = { "VR.Technique.Entropic_Arrows" = 1, "VR.Technique.Ball_Lightning" = 45, "VR.Technique.Spatial_Portal" = 51, "VR.Technique.Side_Swipe" = 60 } },
+  { card = "VR.Character.Yang@GO1", level = "+4", techniques = { "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Criss_Cross" = 38, "VR.Technique.Eternal_Blizzard" = 55, "VR.Technique.Warp_Step" = 60 }, spirit = "VR.Keshin.Black_Rook" },  # Yang: Torre negra (keshin) (chara_param col 16, kick-off)
+]

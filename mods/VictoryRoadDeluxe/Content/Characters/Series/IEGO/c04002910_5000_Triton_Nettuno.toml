@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · wind
 [[edit]]
-id = "c04002910_5000"  # Triton Nettuno
+id = "VR.Character.Triton_Nettuno@GO1_2"
 
-moves = [
-  { move = "whs00510", level = 1 },                         # Meteor Blade
-  { move = "whs02660", level = 1 },                         # Straight Counter
-  { move = "who00730", level = 18 },                        # Hey Presto
-  { move = "whs02530", level = 47 },                        # Bubble Trouble
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00450", level = 1 },                         # Neptune
-]
+[edit.model]
+colours = { hair = "#ABB3B6", face = "#F1B67C", iris = "", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c04002910_5000"  # FW/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 258, control = 228, technique = 213, pressure = 174, physical = 216, intelligence = 169, agility = 192, freedom = 188 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04002910_5000"
-hair = "#ABB3B6"
-face = "#F1B67C"
-iris = ""
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Meteor_Blade" = 1,
+  "VR.Technique.Straight_Counter" = 1,
+  "VR.Technique.Hey_Presto" = 18,
+  "VR.Technique.Bubble_Trouble" = 47,
+}
+spirit = { "VR.Keshin.Neptune" = 1 }

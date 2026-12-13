@@ -1,9 +1,8 @@
 type = "VRFW.Image"
 read_order = "OwnPassives"
 if_option = "own_passives"
-schema = 1
 atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-# The own passive card's art (Menus/own_passive_card.toml, the player page graft's parts/own_passive_card.lua). Made at the
+# The own passive card's art (Menus/own_passive_card.toml, the player page graft's Patches/all/101_player_page_part_own_passive_card.lua). Made at the
 # first start, and after a game update, from the player's own game files by the recipes below; the PNGs here are the
 # mod's masks and rim only.
 
@@ -284,7 +283,7 @@ ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 18
 id = "clear"
 canvas = [8, 8]
 
-# ---- texture 3: the level panel of a levels passive (parts/own_passive_card.lua): a level bar reached (orange) and not
+# ---- texture 3: the level panel of a levels passive (Patches/all/101_player_page_part_own_passive_card.lua): a level bar reached (orange) and not
 # reached (grey), slanted like the card, and the orange line under the passive's name. The tile layer stretches them.
 [[VRFW.ImageTexture]]
 id = "victoryroaddeluxe_own_passive_card_levels"

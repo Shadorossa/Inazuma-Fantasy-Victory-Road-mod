@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 4
-roster = "exact"
 name = "Los Astados"
-[[add.member]]
-card = "c01008790"
-loadout = 0  # Noel Vacancies · GK
-[[add.member]]
-card = "c01006160"
-loadout = 0  # Fred Makepeace · DF
-[[add.member]]
-card = "c01009920"
-loadout = 0  # Troy Glodight · DF
-[[add.member]]
-card = "c01008720"
-loadout = 0  # Chaz Anover · MF
-[[add.member]]
-card = "c02026420"
-loadout = 0  # Elegance Stuckon · FW
+members = [
+  { card = "VR.Character.Noel_Vacancies", techniques = "own" },
+  { card = "VR.Character.Fred_Makepeace", techniques = "own" },
+  { card = "VR.Character.Troy_Glodight", techniques = "own" },
+  { card = "VR.Character.Chaz_Anover", techniques = "own" },
+  { card = "VR.Character.Elegance_Stuckon", techniques = "own" },
+]

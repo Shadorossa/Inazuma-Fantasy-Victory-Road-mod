@@ -2,6 +2,7 @@
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
+local GradeTable = require("hissatsu_levels/grade_table")
 
 local info, _, err = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
 local u32 = VRFW.ids.unsigned
@@ -20,7 +21,11 @@ local Keys = VRFW.save.card_keys
 -- 8-digit hex texts. orphans: the version 2 players whose handle named no card at the migration (kept as read).
 -- dirty: the store differs from its slot's file; earned: player changes since that write; ids: handle -> card id read
 -- this load (a card keeps its handle until the next load; a joining card may take a freed one: ids are read again then).
-local function new_store(slot) return { slot = slot, map = {}, orphans = {}, n = 0, dirty = false, earned = 0, ids = {} } end
+-- grades: card id -> { [move] = grade }, the stored grades of a player by move id, made on first read and dropped when
+-- one of his moves is written.
+local function new_store(slot)
+  return { slot = slot, map = {}, orphans = {}, n = 0, dirty = false, earned = 0, ids = {}, grades = {} }
+end
 
 -- a move id as the file's 8-digit key
 local function key(x) return string.format("%08X", x) end
@@ -98,15 +103,46 @@ function M.moves_of(st, c)
   return out
 end
 
+--- The stored grades of player `c` by move id ({ [move] = grade }, empty when he has none), read once per change of
+--- his moves: a move missing from it is at +0.
+function M.grades_of(st, c)
+  local ck = player(st, c)
+  if not ck then return {} end
+  local g = st.grades[ck]
+  if g == nil then
+    g = {}
+    for sk, e in pairs(st.map[ck] or {}) do
+      local s = tonumber(sk, 16)
+      if s and type(e) == "table" then g[s] = tonumber(e[2]) or 0 end
+    end
+    st.grades[ck] = g
+  end
+  return g
+end
+
 --- Sets the uses and grade of move `s` of player `c` (nothing for a card without a card id).
 function M.put(st, c, s, uses, grade)
   local ck, sk = player(st, c), key(s)
   if not ck then return end
+  st.grades[ck] = nil
   local m = st.map[ck]
   if not m then m = {}; st.map[ck] = m end
   if not m[sk] then st.n = st.n + 1 end
   m[sk] = { uses, grade }
   st.dirty = true
+  GradeTable.set(st, c, s, grade)
+end
+
+--- The moves `entries` ({ { skill } }) of player `c`, whose card is `card`, are never below the grade the card starts them
+--- at (VRFW.move_grades.starting): a lower one takes it and the uses that reach it, so his uses count on from there.
+function M.take_starting(st, c, card, entries)
+  local starting = VRFW.move_grades.starting(card)
+  if next(starting) == nil or not player(st, c) then return end
+  for _, e in ipairs(entries) do
+    local start = Grades.clamp(starting[e.skill] or 0)
+    local uses, grade = M.get(st, c, e.skill)
+    if start > grade then M.put(st, c, e.skill, math.max(uses, Grades.uses_for(start)), start) end
+  end
 end
 
 --- Counts one use: answers the uses, the old grade and the new grade.
@@ -211,6 +247,7 @@ function M.current()
     parked = nil
     store = M.load(slot)
   end
+  GradeTable.fill(store)
   return store
 end
 
@@ -219,6 +256,7 @@ function M.on_slot_load(slot)
   if not untouched(slot) and not (parked and parked.slot == slot) then
     drop_unsaved(store, slot)
     store = M.load(slot)
+    GradeTable.fill(store)
   end
 end
 
@@ -231,6 +269,8 @@ end
 VRFW.on("chara:joined:post", function()
   store.ids = {}
   if parked then parked.ids = {} end
+  -- the native grade table is keyed by handle: filled again by the handles now
+  GradeTable.fill(store.slot ~= 0 and not untouched(store.slot) and store or nil)
   return nil
 end)
 

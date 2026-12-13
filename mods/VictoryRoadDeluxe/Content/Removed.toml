@@ -1,0 +1,20 @@
+type = "VRFW.Removed"
+# What VictoryRoadDeluxe takes out of the game (docs/framework/mod-layout-v2.md section 9m).
+# No spirits (owner 2026-11-28): a save's former spirits became points (migration 1402, Features/Spirit).
+spirits = true
+# The save keeps one card per player (owner 2026-12-01); the loose copies pay points (Features/DuplicatePoints).
+one_card_per_player = true
+# The Chronicle's spirit drops of a reserved slot leave out the idol rarities 5-7 (owner 2026-12-11).
+spirit_rarities = { chronicle = [5, 6, 7] }
+drops = [
+  # the role medals: the team slot gives the role, and a save's copy serves every wearer (owner 2026-11-30)
+  { items = ["VR.Item.Manager_Badge", "VR.Item.Coordinator_Badge"], all_sources = false, hidden = false },
+  # the training beans (owner 2026-11-28)
+  { items = ["stat_beans"], instead = "VR.Currency.Passion_Points" },
+  # the game shops' collectibles: every game shop charges Passion Points (owner 2026-11-29)
+  { items = ["shop_currencies"], keep = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"], instead = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"] },
+  # the custom passive items, while every player's custom passive slot holds his own passive
+  { items = ["custom_passives"], if_option = "own_passives" },
+]
+# no Players Universe (owner 2026-12-10)
+map_points = ["VR.MapPoint.Players_Universe"]

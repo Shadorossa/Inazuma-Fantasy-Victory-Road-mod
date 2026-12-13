@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Luke_Triton"
+tags = ["rookie", "brain"]
+
+[edit.model]
+colours = { hair = "#62889D", face = "#E9AB86", iris = "#AB7252", skin = "#E9AB86" }
+
+[edit.param]
+stats = { kick = 78, control = 178, technique = 109, pressure = 309, physical = 208, intelligence = 343, agility = 235, freedom = 182 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Run_Ball_Run" = 1,
+  "VR.Technique.Cyclone" = 1,
+  "VR.Technique.Moonsault" = 1,
+  "VR.Technique.Whirlwind_Force" = 1,
+}
+
+[edit.passive]
+name = {
+  en = "The Professor's Apprentice",
+  es = "Aprendiz del profesor",
+  fr = "L'apprenti du professeur",
+  de = "Der Lehrling des Professors",
+  it = "L'apprendista del professore",
+  pt = "Aprendiz do professor",
+  ja = "教授の弟子",
+  zh_hans = "教授的徒弟",
+  zh_hant = "教授的徒弟",
+}
+effects = { technique_stat = "+3%", to = "rookie" }

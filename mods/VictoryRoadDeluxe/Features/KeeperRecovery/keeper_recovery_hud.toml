@@ -1,14 +1,15 @@
 type = "VRFW.Menu"
-# Recoverable keeper damage on the scoreboard (row keeper_recovery; docs/framework/keeper-recovery.md): three copies of
-# the retail keeper bar layer soccer00_01_kp_scoreboard_kp, only its fills shown (_keeper_hp_gauge01_s own,
-# _keeper_hp_gauge02_s rival), each over the one before:
+# Recoverable keeper damage and the keeper barrier on the scoreboard (rows keeper_recovery and goalkeeper_barrier;
+# docs/framework/keeper-recovery.md): four copies of the retail keeper bar layer soccer00_01_kp_scoreboard_kp, only its
+# fills shown (_keeper_hp_gauge01_s own, _keeper_hp_gauge02_s rival), each over the one before:
 # - trail (301): tinted red, the permanent part of a hit draining to the new level in 0.3 s;
 # - solid (302): the bar at its level again, so the trail shows only above it;
-# - soft (303): at 50 % alpha, the bar level plus the recoverable part.
+# - soft (303): at 50 % alpha, the bar level plus the recoverable part;
+# - base (304): plain, up to the barrier line while a side's barrier stands (the retail fill, solid and soft of that
+#   side are tinted bronze then, so the bronze shows only between the line and the bar).
 # The copies keep the retail anchoring (the retail layer is anchored, not attached) and drop the attach locators (the
-# retail layer hangs the kp2 icons on them). The graft
-# victoryroaddeluxe_keeper_recovery_hud draws them from the menu feed VRFW.keeper_recovery.
-schema = 2
+# retail layer hangs the kp2 icons on them). The graft victoryroaddeluxe_keeper_recovery_hud draws them from the menu
+# feed VRFW.keeper_recovery.
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_keeper_recovery_trail"
@@ -45,6 +46,19 @@ add_layer = { name = "victoryroaddeluxe_keeper_recovery_solid", object = "victor
 [[VRFW.MenuPatch]]
 menu = "soccer_constant_menu"
 add_layer = { name = "victoryroaddeluxe_keeper_recovery_soft", object = "victoryroaddeluxe_keeper_recovery_soft", count = 1, after = "victoryroaddeluxe_keeper_recovery_solid", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_keeper_recovery_base"
+from = "soccer00_01_kp_scoreboard_kp"
+priority = 304
+remove_block = ["CMenuAttachLocator"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "victoryroaddeluxe_keeper_recovery_base", object = "victoryroaddeluxe_keeper_recovery_base", count = 1, after = "victoryroaddeluxe_keeper_recovery_soft", groups = [
     { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
     { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
 ] }

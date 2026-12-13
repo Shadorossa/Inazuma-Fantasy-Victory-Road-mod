@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "MountainPath"
+name = {
+  en = "Path of the Mountain",
+  es = "Senda de la montaña",
+  fr = "Voie de la montagne",
+  de = "Pfad des Berges",
+  it = "Via della montagna",
+  pt = "Senda da montanha",
+  ja = "山の道",
+  zh_hans = "山之道",
+  zh_hant = "山之道",
+}
+element = "mountain"
+
+[[add.tier]]
+worn = 2
+stats = { physical = 8 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+4%", if = { technique = { element = "mountain" } } } }

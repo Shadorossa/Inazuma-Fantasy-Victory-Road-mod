@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+# The main menu button of the Logros screen, the trophy room (docs/framework/title-row.md, docs/framework/showroom.md):
+# the gate arms the showroom VictoryRoadDeluxe.achievements (the button's own key, Menus/Showrooms/achievements.toml) as
+# the title's top menu, and the action opens the framework's showroom screen in place of the main menu with no reset and
+# no carry (owner 2026-12-10: the reset and the slot reload took about 2 s); Back closes it and the title opens its main
+# menu again on this button. The pose row carousel
+# (Menus/pose_rows.toml) stays declared for any other screen that opens it.
+
+[[add]]
+host = "title_menu_2.upper"
+id = "achievements"
+text = "evt_achievement_screen_title"
+icon = "title00_07:victoryroaddeluxe_achievements_icon_btn"
+order = 750                          # The button sits right after the game's Mercado button (700).
+action = { top_menu = "vrfw_showroom_menu" }
+
+[add.title]
+plate = ["victoryroaddeluxe_achievements_btn_base_on", "victoryroaddeluxe_achievements_btn_base_off"]
+flavor = "evt_achievement_screen_flavor"
+players = 1
+gate = "VRFW.showroom.top_gate"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+
+[[add.embed.add]]
+id = "evt_achievement_screen_flavor"
+kind = "text"
+text = {
+  en = "Your achievements by category and their figures.",
+  es = "Tus logros por categoría y sus figuras.",
+  fr = "Tes succès par catégorie et leurs figurines.",
+  de = "Deine Erfolge nach Kategorie und ihre Figuren.",
+  it = "I tuoi obiettivi per categoria e le loro statuine.",
+  pt = "As suas conquistas por categoria e as suas figuras.",
+  ja = "カテゴリー別の実績とフィギュア。",
+  zh_hans = "按类别查看你的成就与手办。",
+  zh_hant = "按類別查看你的成就與手辦。",
+}

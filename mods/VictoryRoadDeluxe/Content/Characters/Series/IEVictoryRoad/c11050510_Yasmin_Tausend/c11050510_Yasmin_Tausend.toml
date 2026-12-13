@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Yasmin_Tausend"
+tags = ["mystic", "noble"]
+
+[edit.model]
+colours = { hair = "#6D7299", face = "#FFD5C0", iris = "#3F3045", skin = "#FFD6C0" }
+
+[edit.param]
+stats = { kick = 232, control = 240, technique = 242, pressure = 184, physical = 201, intelligence = 212, agility = 188, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Future_Eye" = 13,
+  "VR.Technique.Ultra_Moon" = 20,
+  "VR.Technique.Security_Shot" = 30,
+  "VR.Technique.Field_Of_Force" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Little Attic Light",
+  es = "Lucecita del desván",
+  fr = "Petite lumière du grenier",
+  de = "Lichtlein auf dem Dachboden",
+  it = "Lucina della soffitta",
+  pt = "Luzinha do sótão",
+  ja = "屋根裏の小さな灯",
+  zh_hans = "阁楼小灯",
+  zh_hant = "閣樓小燈",
+}
+effects = { technique_stat = "+8%", if = { ball = "west_manor" } }

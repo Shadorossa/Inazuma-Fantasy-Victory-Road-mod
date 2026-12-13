@@ -1,0 +1,150 @@
+type = "VRFW.Image"
+atlas = "#/menu/200_icon/30_icon_synergy/icon_synergy_own.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "syn_layton_hat"
+game = "#/menu/200_icon/10_icon_chr/face/c05029710_l.g4tx"
+ops = [
+  { op = "crop", box = [30, 0, 226, 100] },
+  { op = "alpha_crop" },
+  { op = "fit", box = [44, 30] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "syn_luke_cap"
+game = "#/menu/200_icon/10_icon_chr/face/c05029720_l.g4tx"
+ops = [
+  { op = "crop", box = [49, 35, 212, 110] },
+  { op = "alpha_crop" },
+  { op = "fit", box = [36, 22] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "syn_layton_hat_rim"
+from = "syn_layton_hat"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_layton_hat_ink"
+from = "syn_layton_hat"
+ops = [{ op = "fill", rgb = [28, 26, 44] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_luke_cap_rim"
+from = "syn_luke_cap"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_luke_cap_ink"
+from = "syn_luke_cap"
+ops = [{ op = "fill", rgb = [28, 26, 44] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_professor_apprentice_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [24.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [24.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [24.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 16.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 20.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 16.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 20.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 16.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 20.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [28.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [28.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [28.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [23.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [23.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [23.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [24.0, 16.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [24.0, 20.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 15.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [25.0, 21.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 15.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [26.0, 21.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 15.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [27.0, 21.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [28.0, 16.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [28.0, 20.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [29.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [29.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_rim", centre = [29.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [25.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [25.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [25.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [26.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [26.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [27.0, 17.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [27.0, 18.0] },
+  { op = "paste", image = "syn_layton_hat_ink", centre = [27.0, 19.0] },
+  { op = "paste", image = "syn_layton_hat", centre = [26.0, 18.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [30.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [30.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [30.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 39.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 43.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 39.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 43.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 39.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 43.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [34.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [34.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [34.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [29.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [29.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [29.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [30.0, 39.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [30.0, 43.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 38.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [31.0, 44.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 38.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [32.0, 44.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 38.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [33.0, 44.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [34.0, 39.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [34.0, 43.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [35.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [35.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_rim", centre = [35.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [31.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [31.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [31.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [32.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [32.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [33.0, 40.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [33.0, 41.0] },
+  { op = "paste", image = "syn_luke_cap_ink", centre = [33.0, 42.0] },
+  { op = "paste", image = "syn_luke_cap", centre = [32.0, 41.0] },
+]
+
+[[VRFW.ImageTexture]]
+id = "sp11004_picture"
+recipe = "syn_professor_apprentice_icon"
+size = [56, 56]
+sprites = [{ id = "sp11004", size = [56, 56] }]

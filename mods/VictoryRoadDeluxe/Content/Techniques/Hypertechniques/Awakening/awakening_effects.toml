@@ -1,0 +1,104 @@
+type = "VRFW.Rule.Behaviour"
+# The awakenings' own effects, with Furor on or off: while a player runs one of these
+# awakenings (`running`), its effect holds. The furor gauge's part of the awakenings (the start on the gauge, its drain,
+# no awakening during the furor phase, furor per save) stays in Features/Furor. The menus show these effects on the
+# awakening's card (CMND_VRFW_RULE_EFFECTS, «Efectos del despertar»).
+
+# ---------------------------------------------------------------- «Catalizador elemental» (wap01004)
+# its element advantage hits 30 % harder, and the advantage against it hurts it 30 % more
+
+[[add]]
+id = "awakening_elemental_catalyst"
+on = "VR.Event.Element_Affinity"
+when = { running = "VR.Awakening.Elemental_Catalyst" }
+do = { advantage = "+30%", disadvantage = "+30%" }
+
+# ---------------------------------------------------------------- «Sobrecarga ardiente» (wap01001)
+# its shots hit 20 % harder and its kick is 15 % higher while it runs
+
+[[add]]
+id = "awakening_burning_overdrive_power"
+effects = { shot_power = "+20%", if = { active = "VR.Awakening.Burning_Overdrive" } }
+
+[[add]]
+id = "awakening_burning_overdrive_stats"
+on = "VR.Event.Player_Tick"
+hold = true
+when = { running = "VR.Awakening.Burning_Overdrive" }
+do = { set_stat = { stat = ["kick"], mult = "+15%" } }
+
+# ---------------------------------------------------------------- «Determinación de portero» (wap01002)
+# its keeper moves 20 % stronger, agility and physical 15 % higher; with Furor on each save adds furor
+# (Features/Furor/Scripts/awakenings.lua)
+
+[[add]]
+id = "awakening_keepers_grit_power"
+effects = { catch_power = "+20%", if = { active = "VR.Awakening.Keepers_Grit" } }
+
+[[add]]
+id = "awakening_keepers_grit_stats"
+on = "VR.Event.Player_Tick"
+hold = true
+when = { running = "VR.Awakening.Keepers_Grit" }
+do = { set_stat = { stat = ["agility", "physical"], mult = "+15%" } }
+
+# ---------------------------------------------------------------- «Guardián férreo» (wap01003)
+# its block moves 20 % stronger, pressure and physical 15 % higher, half the down time when a duel beats it
+
+[[add]]
+id = "awakening_ironclad_guardian_power"
+effects = { block_power = "+20%", if = { active = "VR.Awakening.Ironclad_Guardian" } }
+
+[[add]]
+id = "awakening_ironclad_guardian_stats"
+on = "VR.Event.Player_Tick"
+hold = true
+when = { running = "VR.Awakening.Ironclad_Guardian" }
+do = { set_stat = { stat = ["pressure", "physical"], mult = "+15%" } }
+
+[[add]]
+id = "awakening_ironclad_guardian_down"
+on = "VR.Event.Knockdown"
+when = { rival = { running = "VR.Awakening.Ironclad_Guardian" } }
+do = { down = "-50%" }
+
+# ---------------------------------------------------------------- «Impulso temporal» (wap01005)
+# its special moves cost 40 % less tension and it runs 8 % faster
+
+[[add]]
+id = "awakening_instant_burst_cost"
+effects = { tension_cost = "-40%", if = { active = "VR.Awakening.Instant_Burst" } }
+
+[[add]]
+id = "awakening_instant_burst_speed"
+on = "VR.Event.Move_Speed"
+when = { running = "VR.Awakening.Instant_Burst" }
+do = { speed = "+8%" }
+
+# ---------------------------------------------------------------- «Mejora de cápsula» (wap09003)
+# the all-rounder: its seven stats 10 % higher and all its special moves 10 % stronger while it runs
+
+[[add]]
+id = "awakening_ampoule_enhancement_power"
+effects = { technique_power = "+10%", if = { active = "VR.Awakening.Ampoule_Enhancement" } }
+
+[[add]]
+id = "awakening_ampoule_enhancement_stats"
+on = "VR.Event.Player_Tick"
+hold = true
+when = { running = "VR.Awakening.Ampoule_Enhancement" }
+[add.do]
+set_stat = { stat = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"], mult = "+10%" }
+
+# ---------------------------------------------------------------- «Espíritu Miximax» (wap09002)
+# all its special moves 15 % stronger and a miximax's speed (Miximax/miximax_speed.toml) while it runs
+
+[[add]]
+id = "awakening_spirit_miximax_power"
+effects = { technique_power = "+15%", if = { active = "VR.Awakening.Spirit_Miximax" } }
+
+[[add]]
+id = "awakening_spirit_miximax_speed"
+on = "VR.Event.Move_Speed"
+when = { running = "VR.Awakening.Spirit_Miximax" }
+do = { speed_mult = "${config.generic_auras.miximax.speed_mult}" }

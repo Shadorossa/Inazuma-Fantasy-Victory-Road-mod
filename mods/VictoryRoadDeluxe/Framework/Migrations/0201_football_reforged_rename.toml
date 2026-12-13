@@ -1,10 +1,9 @@
 type = "VRFW.Framework.Migration"
 # FootballReforged became the football parts of VictoryRoadDeluxe (docs/plans/mods/victoryroaddeluxe-football-port.md).
 # A 0.3.1 player keeps his option values (the LegendaryAI rows go to its module VictoryRoadDeluxeAI), his config.toml overrides (the LegendaryAI
-# sections now named legendary_*, the StoppageTime telop now stoppage_telop) and the slot files of the 5 v 5 templates
-# (pachanga.json). The old module ids leave the mod lists: every part starts on (owner 2026-11-16).
+# sections now named legendary_*) and the slot files of the 5 v 5 templates (pachanga.json). The StoppageTime overrides
+# are BasicQOL's (its migration 0019 takes mods.StoppageTime.* whenever BasicQOL is installed). The old module ids leave the mod lists: every part starts on (owner 2026-11-16).
 # The trial formation and teams lose their evt_ prefix (same numbers).
-schema = 1
 number = 201
 id = "VictoryRoadDeluxe.football_reforged_rename"
 description = "FootballReforged and its modules become VictoryRoadDeluxe: option rows, config overrides and slot files keep their values"
@@ -56,13 +55,6 @@ if_target = "keep_target"
 [[VRFW.Framework.MigrationStep]]
 kind = "rename_save_key"
 file = "{data}/config.toml"
-from = "mods.StoppageTime.telop"
-to = "mods.VictoryRoadDeluxe.stoppage_telop"
-if_target = "keep_target"
-
-[[VRFW.Framework.MigrationStep]]
-kind = "rename_save_key"
-file = "{data}/config.toml"
 from = "mods.Furor.*"
 to = "mods.VictoryRoadDeluxe.*"
 if_target = "keep_target"
@@ -78,13 +70,6 @@ if_target = "keep_target"
 kind = "rename_save_key"
 file = "{data}/config.toml"
 from = "mods.Pressing.*"
-to = "mods.VictoryRoadDeluxe.*"
-if_target = "keep_target"
-
-[[VRFW.Framework.MigrationStep]]
-kind = "rename_save_key"
-file = "{data}/config.toml"
-from = "mods.StoppageTime.*"
 to = "mods.VictoryRoadDeluxe.*"
 if_target = "keep_target"
 

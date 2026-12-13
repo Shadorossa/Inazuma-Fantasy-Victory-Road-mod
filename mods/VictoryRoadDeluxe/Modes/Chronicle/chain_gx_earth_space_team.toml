@@ -1,41 +1,41 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # Earth and Space Routes: the original chains gx_01, gx_02, gx_03, gx_04, gx_05, gx_10, gx_11 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
 [[VRFW.RouteNode]]
 Name = "gx_chain_earth_space"
 Slot = 325
-After = "fbtl_cro06_010_010"  # WHEN: Royal Academy, the anchor of its own series: its win opens the node
-Beside = "fbtl_cro06_010_010"  # WHERE: the Galaxy region's Inazuma Town (3DS mr02b02, mr02b11, mr02i54: 8 of the 19 rivals), beside «Royal Academy», the first Galaxy match (2026-11-20; was the GO «Campo de la Ribera del río»)
+After = "VR.Match.Royal_Academy@GO3"  # WHEN: Royal Academy, the anchor of its own series: its win opens the node
+Beside = "VR.Match.Royal_Academy@GO3"  # WHERE: the Galaxy region's Inazuma Town (3DS mr02b02, mr02b11, mr02i54: 8 of the 19 rivals), beside «Royal Academy», the first Galaxy match (2026-11-20; was the GO «Campo de la Ribera del río»)
 Dir = "RD"
 Pos = [1.5, -11.5]
-Team = "VictoryRoadDeluxe.gx_earth_space_m01"  # only gives the piece a game (never played)
-TemplateGame = "fbtl_cro06_010_010"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M01"  # only gives the piece a game (never played)
+TemplateGame = "VR.Match.Royal_Academy@GO3"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_go_maddie.png"  # Millie Moonlight (VR c06037410) gold bust (chain_icon_build.py --vr-bust c06037410 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_go_maddie/chain_go_maddie.png"  # Millie Moonlight (VR c06037410) gold bust (chain_icon_build.py --vr-bust c06037410 --era-kit)
 Chain = "gx_earth_space"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Rutas de la Tierra y del espacio"
-Title.en = "Earth and Space Routes"
-Title.fr = "Routes de la Terre et de l'espace"
-Title.de = "Routen der Erde und des Alls"
-Title.it = "Percorsi della Terra e dello spazio"
-Title.pt = "Rotas da Terra e do espaço"
-Title.ja = "地球と宇宙の対戦ルート"
-Title.zh_hans = "地球与宇宙对战路线"
-Title.zh_hant = "地球與宇宙對戰路線"
+Title = {
+  en = "Earth and Space Routes",
+  es = "Rutas de la Tierra y del espacio",
+  fr = "Routes de la Terre et de l'espace",
+  de = "Routen der Erde und des Alls",
+  it = "Percorsi della Terra e dello spazio",
+  pt = "Rotas da Terra e do espaço",
+  ja = "地球と宇宙の対戦ルート",
+  zh_hans = "地球与宇宙对战路线",
+  zh_hant = "地球與宇宙對戰路線",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro06_010_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.Royal_Academy@GO3"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c06037410"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Millie_Moonlight@GO1"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 3.9  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
@@ -45,21 +45,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "gx_earth_space"
-TemplateGame = "fbtl_cro06_010_010"
+TemplateGame = "VR.Match.Royal_Academy@GO3"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Rutas de la Tierra y del espacio"
-Title.en = "Earth and Space Routes"
-Title.fr = "Routes de la Terre et de l'espace"
-Title.de = "Routen der Erde und des Alls"
-Title.it = "Percorsi della Terra e dello spazio"
-Title.pt = "Rotas da Terra e do espaço"
-Title.ja = "地球と宇宙の対戦ルート"
-Title.zh_hans = "地球与宇宙对战路线"
-Title.zh_hant = "地球與宇宙對戰路線"
+Title = {
+  en = "Earth and Space Routes",
+  es = "Rutas de la Tierra y del espacio",
+  fr = "Routes de la Terre et de l'espace",
+  de = "Routen der Erde und des Alls",
+  it = "Percorsi della Terra e dello spazio",
+  pt = "Rotas da Terra e do espaço",
+  ja = "地球と宇宙の対戦ルート",
+  zh_hans = "地球与宇宙对战路线",
+  zh_hant = "地球與宇宙對戰路線",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 Cols = 21
@@ -86,25 +88,25 @@ Id = "m01"
 Kind = "match"
 Pos = [11, 2]
 Links = ["m11"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m01"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M01"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (original drop)
-Item = "whs01570"
+Item = "VR.Technique.Fortissimo"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (original drop)
-Item = "whk00040"
+Item = "VR.Technique.Shot_Pocket"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Despairado gloves» (drop of a team not on the board)
 Item = "eq_mi9181632"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «White Hole» (drop of a team not on the board)
-Item = "whk01010"
+Item = "VR.Technique.White_Hole"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a move this team plays)
-Item = "whd00020"
+Item = "VR.Technique.Killer_Slide"
 Chance = 15
 
   # 2: Fashionistas (gx_01, original level 27; new team)
@@ -113,16 +115,16 @@ Id = "m02"
 Kind = "match"
 Pos = [13, 2]
 Links = ["m03"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m02"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M02"
 Level = 105
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Colorful Bracelet» (original drop)
-Item = "eq_mi0101201"
+Item = "VR.Equipment.Colorful_Bracelet"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Gigaton Head» (original drop)
-Item = "whs02070"
+Item = "VR.Technique.Gigaton_Head"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Inazuma pendant» (original drop)
 Item = "eq_ac9363502"
@@ -140,25 +142,25 @@ Id = "m03"
 Kind = "match"
 Pos = [14, 1]
 Links = ["s4c27"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m03"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M03"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Rusty Pendant» (original drop)
-Item = "eq_ac0100701"
+Item = "VR.Equipment.Rusty_Pendant"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Future Eye» (original drop)
-Item = "who00710"
+Item = "VR.Technique.Future_Eye"
 Chance = 45
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (original drop)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Big Ball Trick» (original drop)
-Item = "who00690"
+Item = "VR.Technique.Big_Ball_Trick"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Blast Mine» (original drop)
-Item = "who00780"
+Item = "VR.Technique.Blast_Mine"
 Chance = 20
 
   # 4: Mimy Ears (gx_02, original level 28; new team)
@@ -167,22 +169,22 @@ Id = "m04"
 Kind = "match"
 Pos = [9, 2]
 Links = ["m07"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m04"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M04"
 Level = 107
 [[VRFW.Chain.Tile.Drop]]  # «Bright sandals» (original drop)
 Item = "eq_sh9845446"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Bubble Gum» (original drop)
-Item = "who00320"
+Item = "VR.Technique.Bubble_Gum"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Space Rankers Gloves» (drop of a team not on the board)
 Item = "eq_mi9139141"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Galactic GigaFall» (drop of a team not on the board)
-Item = "whs02630"
+Item = "VR.Technique.Galactic_Gigafall"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Destruction pendant» (drop of a team not on the board)
 Item = "eq_ac9549452"
@@ -194,25 +196,25 @@ Id = "m05"
 Kind = "match"
 Pos = [7, 1]
 Links = ["s4c04"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m05"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M05"
 Level = 110
-[[VRFW.Chain.Tile.Drop]]  # «Charming Camel» (original drop)
-Item = "ke000973"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Charming_Camel"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Jumping Jack » (original drop)
-Item = "whs01490"
+Item = "VR.Technique.Jumping_Jack"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Stargazer» (drop of a team not on the board)
-Item = "whs02590"
+Item = "VR.Technique.Stargazer"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Scream of Eden» (drop of a team not on the board)
-Item = "whs02640"
+Item = "VR.Technique.Scream_Of_Eden"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00010"
+Item = "VR.Technique.God_Hand"
 Chance = 15
 
   # 6: Rubios de Bote (gx_03, original level 13; new team)
@@ -221,19 +223,19 @@ Id = "m06"
 Kind = "match"
 Pos = [9, 4]
 Links = ["m08"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m06"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M06"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Sonic Shot» (original drop)
-Item = "whs01610"
+Item = "VR.Technique.Sonic_Shot"
 Chance = 45
 [[VRFW.Chain.Tile.Drop]]  # «Leather bracelet» (original drop)
 Item = "eq_mi9760968"
 Chance = 45
-[[VRFW.Chain.Tile.Drop]]  # «Cosy Scarf» (original drop)
-Item = "ke000944"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Warm_Scarf"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Kids gloves» (original drop)
 Item = "eq_mi9325242"
@@ -248,25 +250,25 @@ Id = "m07"
 Kind = "match"
 Pos = [8, 1]
 Links = ["m05"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m07"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M07"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Sports gloves» (original drop)
 Item = "eq_mi9564217"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Bewildered» (original drop)
-Item = "who00140"
+Item = "VR.Technique.Bewildered"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
-[[VRFW.Chain.Tile.Drop]]  # «Talked-About Game Console» (original drop)
-Item = "ke000963"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Rumoured_Game_Console"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Dark Thunder» (original drop)
-Item = "ht30130"
+Item = "VR.Tactic.Dark_Thunder"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Doom Spear» (original drop)
-Item = "whs01400"
+Item = "VR.Technique.Doom_Spear"
 Chance = 10
 
   # 8: Ojos Velados (gx_03, original level 16; new team)
@@ -275,25 +277,25 @@ Id = "m08"
 Kind = "match"
 Pos = [8, 4]
 Links = ["s4c09"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m08"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M08"
 Level = 97
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
-Item = "whd00740"
+Item = "VR.Technique.Runaway_Train"
 Chance = 45
 [[VRFW.Chain.Tile.Drop]]  # «Waterproof boots» (original drop)
 Item = "eq_sh9898746"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Active bracelet» (original drop)
 Item = "eq_mi9680638"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (original drop)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin No. 3» (original drop)
-Item = "whs01050"
+Item = "VR.Technique.Emperor_Penguin_No_3"
 Chance = 5
 
   # 9: Torreones (gx_04, original level 39; vanilla team)
@@ -305,22 +307,22 @@ Links = ["m10"]
 Team = "tm_cro_legend_GO3_11"
 Level = 105
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Fancy-Footwork» (original drop)
-Item = "whd01230"
+Item = "VR.Technique.Fancy_Footwork"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Brimstone Rain» (original drop)
-Item = "whs01630"
+Item = "VR.Technique.Brimstone_Rain"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Volcanic Lightning» (drop of a team not on the board)
-Item = "whs02570"
+Item = "VR.Technique.Volcanic_Lightning"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Format Disk» (drop of a team not on the board)
-Item = "who01040"
+Item = "VR.Technique.Format_Disk"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 
   # 10: Ojos Azules (gx_04, original level 43; vanilla team)
@@ -332,10 +334,10 @@ Links = ["m12"]
 Team = "tm_cro_legend_GO3_06"
 Level = 109
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (original drop)
-Item = "whk00740"
+Item = "VR.Technique.Anchors_Aweigh"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Flurry gloves» (original drop)
 Item = "eq_mi9247554"
@@ -344,10 +346,10 @@ Chance = 25
 Item = "eq_ac9353168"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Asteride» (original drop)
-Item = "whs02000"
+Item = "VR.Technique.Asteride"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Asterocks» (drop of a team not on the board)
-Item = "whd01040"
+Item = "VR.Technique.Asterocks"
 Chance = 25
 
   # 11: Goleadores de Sengoku (gx_04, original level 28; new team)
@@ -356,25 +358,25 @@ Id = "m11"
 Kind = "match"
 Pos = [11, 1]
 Links = ["s4c32"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m11"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M11"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Overnight Fortress» (original drop)
-Item = "whd01080"
+Item = "VR.Technique.Overnight_Fortress"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Okehazama Ravine» (original drop)
-Item = "whd01100"
+Item = "VR.Technique.Okehazama_Ravine"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Mugen the Hand» (drop of a team not on the board)
-Item = "whk00240"
+Item = "VR.Technique.Mugen_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Legendary Wolf» (drop of a team not on the board)
-Item = "whs00600"
+Item = "VR.Technique.Legendary_Wolf"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (a move this team plays)
-Item = "whk00760"
+Item = "VR.Technique.Combustion_Catch"
 Chance = 15
 
   # 12: Ojos Rojos (gx_04, original level 47; vanilla team)
@@ -386,7 +388,7 @@ Links = ["s5l15", "m14"]
 Team = "tm_cro_legend_GO3_07"
 Level = 113
 [[VRFW.Chain.Tile.Drop]]  # «Fire Drill» (original drop)
-Item = "whd01070"
+Item = "VR.Technique.Fire_Drill"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Wildfire boots» (original drop)
 Item = "eq_sh9053438"
@@ -395,13 +397,13 @@ Chance = 25
 Item = "eq_mi9485307"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Whirlpool» (original drop)
-Item = "whd00750"
+Item = "VR.Technique.Whirlpool"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Criss-Cross» (original drop)
-Item = "who00790"
+Item = "VR.Technique.Criss_Cross"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «God Hand X» (drop of a team not on the board)
-Item = "whk00530"
+Item = "VR.Technique.God_Hand_X"
 Chance = 10
 
   # 13: Academia Alius (gx_05, original level 53; new team)
@@ -410,25 +412,25 @@ Id = "m13"
 Kind = "match"
 Pos = [17, 2]
 Links = ["m15", "s5c07"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m13"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M13"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Astro Break» (original drop)
-Item = "whs00500"
+Item = "VR.Technique.Astro_Break"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Gungnir» (original drop)
-Item = "whs00650"
+Item = "VR.Technique.Gungnir"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Ganymede Ray» (original drop)
-Item = "whs00700"
+Item = "VR.Technique.Ganymede_Ray"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Mugen the Hand» (original drop)
-Item = "whk00240"
+Item = "VR.Technique.Mugen_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin No. 3» (drop of a team not on the board)
-Item = "whs01050"
+Item = "VR.Technique.Emperor_Penguin_No_3"
 Chance = 15
 
   # 14: Planeta Femenino (gx_05, original level 55; vanilla team)
@@ -440,22 +442,22 @@ Links = ["s5c21"]
 Team = "tm_cro_legend_GO3_08"
 Level = 96
 [[VRFW.Chain.Tile.Drop]]  # «Flower Plower» (original drop)
-Item = "whs02150"
+Item = "VR.Technique.Flower_Plower"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Asteride» (original drop)
-Item = "whs02000"
+Item = "VR.Technique.Asteride"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin 7» (original drop)
-Item = "whs01480"
+Item = "VR.Technique.Emperor_Penguin_7"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Angelic bracelet» (drop of a team not on the board)
 Item = "eq_mi9580665"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Tornado Tunnel» (drop of a team not on the board)
-Item = "who00950"
+Item = "VR.Technique.Tornado_Tunnel"
 Chance = 15
 
   # 15: Inazuma '13 (gx_05, original level 63; new team)
@@ -464,25 +466,25 @@ Id = "m15"
 Kind = "match"
 Pos = [18, 2]
 Links = ["m16"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m15"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M15"
 Level = 104
 [[VRFW.Chain.Tile.Drop]]  # «Kabuki Break» (original drop)
-Item = "whs02600"
+Item = "VR.Technique.Kabuki_Break"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Dragon Rage Dunk» (original drop)
-Item = "whk01330"
+Item = "VR.Technique.Dragon_Rage_Dunk"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Easy Breezy» (drop of a team not on the board)
-Item = "who00740"
+Item = "VR.Technique.Easy_Breezy"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (drop of a team not on the board)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Goal Gobbler» (a move this team plays)
-Item = "whk01290"
+Item = "VR.Technique.Goal_Gobbler"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Judgment Ray» (a move this team plays)
-Item = "whd01360"
+Item = "VR.Technique.Judgment_Ray"
 Chance = 15
 
   # 16: Familia Inazuma (gx_05, original level 68; new team)
@@ -491,25 +493,25 @@ Id = "m16"
 Kind = "match"
 Pos = [19, 2]
 Links = ["s6c00"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m16"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M16"
 Level = 109
 [[VRFW.Chain.Tile.Drop]]  # «Goopy Gloopy Goo» (original drop)
-Item = "whd01060"
+Item = "VR.Technique.Goopy_Gloopy_Goo"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Capable Hands» (original drop)
-Item = "whk00880"
+Item = "VR.Technique.Capable_Hands"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Penguin the Hand» (drop of a team not on the board)
-Item = "whk01120"
+Item = "VR.Technique.Penguin_The_Hand"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Omega Assault» (drop of a team not on the board)
-Item = "whs02280"
+Item = "VR.Technique.Omega_Assault"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00010"
+Item = "VR.Technique.God_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Nitro Slap» (a move this team plays)
-Item = "whk00580"
+Item = "VR.Technique.Nitro_Slap"
 Chance = 15
 
   # 17: Rivales Galácticos (gx_10, original level 78; vanilla team)
@@ -520,23 +522,23 @@ Pos = [11, 5]
 Links = ["s7l19", "s7c21"]
 Team = "tm_cro_legend_GO3_05"
 Level = 94
-[[VRFW.Chain.Tile.Drop]]  # «Pixie Dolls» (original drop)
-Item = "ke000982"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Pixie_Dolls"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Rock Hammer» (original drop)
-Item = "whd01350"
+Item = "VR.Technique.Rock_Hammer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Scream of Eden» (original drop)
-Item = "whs02640"
+Item = "VR.Technique.Scream_Of_Eden"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Goal Gobbler» (original drop)
-Item = "whk01290"
+Item = "VR.Technique.Goal_Gobbler"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Demonic bracelet» (drop of a team not on the board)
 Item = "eq_mi9544224"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (drop of a team not on the board)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 10
 
   # 18: Tacos de Acero (gx_11, original level 69; new team)
@@ -545,25 +547,25 @@ Id = "m18"
 Kind = "match"
 Pos = [9, 6]
 Links = ["m19"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m18"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M18"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Hunter's Net» (original drop)
-Item = "whd00730"
+Item = "VR.Technique.Hunters_Net"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (original drop)
-Item = "whk00740"
+Item = "VR.Technique.Anchors_Aweigh"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Wall of Atlantis» (original drop)
-Item = "whd00910"
+Item = "VR.Technique.Wall_Of_Atlantis"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (original drop)
-Item = "whd00790"
+Item = "VR.Technique.Ozone_Flayer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «I Am the Almighty» (drop of a team not on the board)
-Item = "whs02340"
+Item = "VR.Technique.I_Am_The_Almighty"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Jungle Jam» (drop of a team not on the board)
-Item = "whd01020"
+Item = "VR.Technique.Jungle_Jam"
 Chance = 15
 
   # 19: Medios (gx_12, original level 69; new team)
@@ -572,25 +574,25 @@ Id = "m19"
 Kind = "match"
 Pos = [8, 5]
 Links = ["s4c22"]
-Team = "VictoryRoadDeluxe.gx_earth_space_m19"
+Team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M19"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (original drop)
-Item = "whk00040"
+Item = "VR.Technique.Shot_Pocket"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Blast Mine» (original drop)
-Item = "who00780"
+Item = "VR.Technique.Blast_Mine"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Side Swipe» (original drop)
-Item = "whd00880"
+Item = "VR.Technique.Side_Swipe"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Cosmic Bracelet» (original drop)
-Item = "eq_mi0106601"
+Item = "VR.Equipment.Cosmic_Bracelet"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Dance on Air» (original drop)
-Item = "who00810"
+Item = "VR.Technique.Dance_On_Air"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Ball Lightning» (original drop)
-Item = "who00800"
+Item = "VR.Technique.Ball_Lightning"
 Chance = 15
 
 # The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
@@ -602,7 +604,7 @@ Kind = "blocked"
 Pos = [12, 2]
 Links = ["m02"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000914"  # VictoryRoadDeluxe.gx_pass_odaiba_2 «Pase de Odaiba 2», owned after the win of gx_earth_space m01 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Odaiba_Ticket_2"
 
 [[VRFW.Chain.Tile]]
 Id = "s2l17"
@@ -610,7 +612,7 @@ Kind = "blocked"
 Pos = [10, 2]
 Links = ["m04"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000915"  # VictoryRoadDeluxe.gx_pass_riverbank_2 «Pase de la Ribera 2», owned after the win of gx_earth_space m02 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Riverbank_Ticket_2"
 
 [[VRFW.Chain.Tile]]
 Id = "s3l13"
@@ -618,14 +620,14 @@ Kind = "blocked"
 Pos = [10, 3]
 Links = ["m06"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000916"  # VictoryRoadDeluxe.gx_pass_steel_tower_1 «Pase de la Torre de Acero 1», owned after the win of gx_earth_space m05 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Steel_Tower_Ticket_1"
 
 [[VRFW.Chain.Tile]]
 Id = "s4c09"
 Kind = "chest"
 Pos = [7, 5]
 [[VRFW.Chain.Tile.Reward]]
-Item = "eq_ac0100101"  # stand-in for «accesorio»
+Item = "VR.Equipment.Pendant_Of_Youth"  # stand-in for «accesorio»
 
 [[VRFW.Chain.Tile]]
 Id = "s4l14"
@@ -633,35 +635,35 @@ Kind = "blocked"
 Pos = [12, 3]
 Links = ["m09"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000917"  # VictoryRoadDeluxe.gx_pass_spaceport «Pase del Puerto Espacial», owned after the win of gx_earth_space m08 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Spaceport_Ticket"
 
 [[VRFW.Chain.Tile]]
 Id = "s4c27"
 Kind = "chest"
 Pos = [15, 1]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0x7FE98F60  # manual of the VR skill of the same name
+Item = "VR.Technique.Ganymede_Ray"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s4c30"
 Kind = "chest"
 Pos = [5, 1]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0x41AEB4DF  # manual of the VR skill of the same name
+Item = "VR.Technique.Crystal_Barrier"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s4c32"
 Kind = "chest"
 Pos = [12, 1]
 [[VRFW.Chain.Tile.Reward]]
-Item = "ht30170"  # same name (ITEM_SPECIAL_TACTICS_INFO)
+Item = "VR.Tactic.Track_Cycling"  # same name (ITEM_SPECIAL_TACTICS_INFO)
 
 [[VRFW.Chain.Tile]]
 Id = "s5c07"
 Kind = "chest"
 Pos = [17, 1]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0x803E3403  # manual of the VR skill of the same name
+Item = "VR.Technique.Overclock_Spiral"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s5l15"
@@ -669,21 +671,21 @@ Kind = "blocked"
 Pos = [16, 2]
 Links = ["m13"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000918"  # VictoryRoadDeluxe.gx_pass_fluth «Pase de Fluth», owned after the win of gx_earth_space m12 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Fluth_Ticket"
 
 [[VRFW.Chain.Tile]]
 Id = "s5c23"
 Kind = "chest"
 Pos = [18, 4]
 [[VRFW.Chain.Tile.Reward]]
-Item = "em050233"  # same name (ITEM_EMBLEM_INFO)
+Item = "VR.Crest.Odas_Oddjobs"  # same name (ITEM_EMBLEM_INFO)
 
 [[VRFW.Chain.Tile]]
 Id = "s6c08"
 Kind = "chest"
 Pos = [21, 2]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0xECB91078  # manual of the VR skill of the same name
+Item = "VR.Technique.Volcanic_Flight"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s6l15"
@@ -691,7 +693,7 @@ Kind = "blocked"
 Pos = [11, 4]
 Links = ["m17"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000919"  # VictoryRoadDeluxe.gx_pass_galactic «Pase Galáctico», owned after the win of gx_earth_space m16 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Galactic_Ticket"
 
 [[VRFW.Chain.Tile]]
 Id = "s7l19"
@@ -699,21 +701,21 @@ Kind = "blocked"
 Pos = [10, 5]
 Links = ["m18"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000920"  # VictoryRoadDeluxe.gx_pass_limited «Pase Limitado», owned after story match fbtl_cro06_140_010 / fbtl_cro06_150_010 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Limited_Ticket"
 
 [[VRFW.Chain.Tile]]
 Id = "s7c21"
 Kind = "chest"
 Pos = [12, 4]
 [[VRFW.Chain.Tile.Reward]]
-Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+Item = "VR.Item.New_Possibilities"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
 Id = "s8c11"
 Kind = "chest"
 Pos = [6, 5]
 [[VRFW.Chain.Tile.Reward]]
-Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+Item = "VR.Item.New_Possibilities"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
 Id = "s4c04"
@@ -749,114 +751,114 @@ PreviousRank = "S"  # every earlier match of its road (owner 2026-12-01: rank S 
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_11"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_12"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_13"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_14"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_15"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_16"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_17"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_18"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_19"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

@@ -1,0 +1,56 @@
+type = "VRFW.Hissatsu"
+root_motion_bake = true
+read_order = "CrossSeries"
+language = "none"
+
+[[add]]
+id = "Ocean_Birth"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Twin_Boost"
+order = 26
+name_text = 0x7E8F359D
+description_text = 0x2B19E7CF
+manual = true
+power = { min = 90, max = 580 }
+tp = 90
+growth_type = "infinity_s"
+element = "wind"
+name = {
+  en = "Ocean Birth",
+  es = "Nacimiento oceánico",
+  fr = "Naissance océane",
+  de = "Ozeangeburt",
+  it = "Aurora Oceanica",
+  pt = "Nascimento Oceânico",
+  ja = "オーシャン・バース",
+  zh_hans = "海洋诞生",
+  zh_hant = "海洋誕生",
+}
+description = {
+  en = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  es = "Dos jugadores cabalgan una ola gigante\ny rematan con la fuerza del océano.",
+  fr = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  de = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  it = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  pt = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  ja = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  zh_hans = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+  zh_hant = "Two players ride a giant wave and strike\nwith the whole power of the ocean.",
+}
+# Ocean Birth's event ev60_95010 plays its Cross sound effects (Sounds/): the cue of its SE track (ev80_k000140_me, a
+# retail cue other moves keep) becomes ev60_95010_1_me in both commands of the track, SE_PLAY (prepared) and
+# VOICE_PLAY (played).
+
+[[add.event_command]]
+event = "ev60_95010"
+list = "snd"
+command = "CMD_BA67E844"  # SE_PLAY
+args = ["waza_se_150", 0, "ev80_k000140_me"]
+set = ["waza_se_150", 0, "ev60_95010_1_me"]
+
+[[add.event_command]]
+event = "ev60_95010"
+list = "snd"
+command = "CMD_3946657C"  # VOICE_PLAY
+args = ["waza_se_150", 0, "ev80_k000140_me"]
+set = ["waza_se_150", 0, "ev60_95010_1_me"]

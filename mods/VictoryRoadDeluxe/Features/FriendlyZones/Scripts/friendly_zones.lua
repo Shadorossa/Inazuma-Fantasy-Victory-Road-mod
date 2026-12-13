@@ -1,3 +1,6 @@
+-- vrfw: allow = ["save"], budget = 5000000
+-- the scout pachangas' commands (friendly_zones.toml); the won pachangas are kept in the save slot (won.<mod>.<pachanga>)
+-- the first read walks every active mod's team files once: a wider budget than the default
 -- The South Cirrus street pachangas: the scout pachangas of every active mod's ScoutPachanga files (built by the
 -- scout_pachangas builder: every scout in one five, Modes/SouthCirrus/ScoutPachangas.toml) with the stadium and music of
 -- their friendly zone (the FriendlyZones files: the zones and their music and level rule; their Friendly records are the
@@ -11,7 +14,6 @@ local info, warn = VRFW.logger("VictoryRoadDeluxe.FriendlyZones")
 
 local TYPE = "VictoryRoadDeluxe.FriendlyZone"
 local SCOUT_TYPE = "VictoryRoadDeluxe.ScoutPachanga"
-local SCHEMA_VERSION = 1
 local WON_KEY_PREFIX = "won."
 local MATCH_WON = "win"                   -- VRFW.match.results outcome of a won match
 local LEVEL_SCALE_TEAM = "team"           -- FriendlyLevel scale: the user's team level (a pachanga's offset is 0)
@@ -27,25 +29,12 @@ local BY_KEY = {}      -- pachanga key -> pachanga
 local LIVE = nil       -- the armed pachanga's match: { key, armed, result }
 local PLAYED = nil     -- { key, won } of the last armed pachanga's match, until its result is judged
 
--- The own records of a file of type `kind`, or nil (with a warning) when its type or schema is another.
-local function own_records(file, kind)
-  local data = type(file.data) == "table" and file.data or {}
-  if data.type ~= kind or tonumber(data.schema) ~= SCHEMA_VERSION then
-    warn(string.format("mods/%s/%s: type %s schema %s is not %s schema %d: file left out", tostring(file.mod),
-      tostring(file.file), tostring(data.type), tostring(data.schema), kind, SCHEMA_VERSION))
-    return nil
-  end
-  return type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe or nil
-end
-
--- The declaration files of type `kind`, or none (with a warning).
-local function files_of(kind)
-  local ok, files = pcall(VRFW.files.declarations, kind)
-  if not ok then
-    warn(kind .. " could not be read (" .. tostring(files) .. "): none")
-    return {}
-  end
-  return type(files) == "table" and files or {}
+-- The [VictoryRoadDeluxe] tables of every file of type `kind` ({ { mod, file, value } }); a file without one is
+-- left out with a warning.
+local function own_tables(kind)
+  local files, notes = VRFW.declarations.tables(kind)
+  for _, line in ipairs(notes) do warn(line) end
+  return files
 end
 
 -- The name the game shows for card `card` in the game's language, else `fallback`.
@@ -99,22 +88,19 @@ local function load_zones()
   if ZONES ~= nil then return ZONES end
   ZONES = {}
   local by_zone, music = {}, {}
-  for _, file in ipairs(files_of(TYPE)) do
-    local own = own_records(file, TYPE)
-    if own ~= nil then
-      if type(own.FriendlyLevel) == "table" then read_level(own.FriendlyLevel) end
-      for _, record in ipairs(own.FriendlyZone or {}) do add_zone(record, by_zone) end
-      for _, record in ipairs(own.FriendlyMusic or {}) do
-        if type(record.game) == "string" and type(record.set) == "string" and music[record.game] == nil then
-          music[record.game] = crc(record.set)
-        end
+  for _, file in ipairs(own_tables(TYPE)) do
+    local own = file.value
+    if type(own.FriendlyLevel) == "table" then read_level(own.FriendlyLevel) end
+    for _, record in ipairs(own.FriendlyZone or {}) do add_zone(record, by_zone) end
+    for _, record in ipairs(own.FriendlyMusic or {}) do
+      if type(record.game) == "string" and type(record.set) == "string" and music[record.game] == nil then
+        music[record.game] = crc(record.set)
       end
     end
   end
   for _, zone in ipairs(ZONES) do zone.music = music[zone.game] or 0 end
-  for _, file in ipairs(files_of(SCOUT_TYPE)) do
-    local own = own_records(file, SCOUT_TYPE)
-    for _, record in ipairs(own and own.ScoutPachanga or {}) do add_pachanga(file, record, by_zone) end
+  for _, file in ipairs(own_tables(SCOUT_TYPE)) do
+    for _, record in ipairs(file.value.ScoutPachanga or {}) do add_pachanga(file, record, by_zone) end
   end
   info(string.format("%d zone(s), %d scout pachanga(s)", #ZONES, #PACHANGAS))
   return ZONES

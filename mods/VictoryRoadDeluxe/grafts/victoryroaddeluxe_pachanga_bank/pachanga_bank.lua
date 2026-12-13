@@ -10,13 +10,9 @@ do
     FIELD5_MESH = @crc:_formation_field02@,     -- fr_bank5_field's field
     -- Team-data commands (set, team, and so on).
     TEAMCMDS = {[@crc:CMND_GET_TEAM_SET_INFO@] = true, [@crc:CMND_SET_TEAM_SET_INFO@] = true, [@crc:CMND_REJECT_ALIGN_HUMAN@] = true, [VRFW.commands.TEAM_POSITION_MEMBER] = true,
-                [@crc:CMND_GET_TEAM_CHARA_INDEX@] = true, [1108596907] = true, [748531447] = true,
-                [2595549521] = true},
-    FRAME_LABELS = {721783728, 2987186698, 3305892508, 1534033727, 745033641, 3043040787, 3261476485, 1389966100,
-                    635306882, 1159301735, 840874737, 3782874155, 2020820369, 259290375, 2433802404, 3860320306,
-                    736745326, 3001059028, 3320297026, 1271038294, 3536572652, 2781667450, 1000895961, 1286554959,
-                    3584431349, 2728469603, 840841714, 1159268708, 635338881, 1389998103, 3419464109, 3168260411,
-                    582173848, 1437889550, 3434948020, 3149534498, 721750195, 1543649317, 1105693035, 2223394934},
+                [@crc:CMND_GET_TEAM_CHARA_INDEX@] = true, [VRFW.commands.TEAM_DIRECTOR] = true,
+                [VRFW.commands.TEAM_AI_ROLE] = true, [VRFW.commands.TEAM_BUILD_TYPE] = true},
+    FRAME_LABELS = VRFW.menu_keys.FORMATION_FRAME_LABELS,
     HIDE = {[@crc:soccer11_40_synergy_attachment_button_pillar@] = true,     -- soccer11_40_synergy_attachment_button_pillar
             [@crc:soccer11_40_synergy_attachment_button_flag@] = true},     -- soccer11_40_synergy_attachment_button_flag
     REFUSE = {[@crc:soccer11_12_formation_button@] = true, [@crc:soccer11_40_synergy_attachment_button_pillar@] = true, [@crc:soccer11_40_synergy_attachment_button_flag@] = true},
@@ -68,23 +64,13 @@ do
     VRFW.host.menu_command(@crc:CMND_SET_LAYER_MODEL_ALPHA@, PB.LAYER, 0, 0, 1)
   end
 
+--@lib victoryroaddeluxe_pachanga_kit.lua#KeepHidden
   function PB.guard()
     if type(VRFW.host) ~= "table" or type(VRFW.host.hook_command) ~= "function" then
       return
     end
     local menu = {menu = true}
-    VRFW.host.hook_command(@crc:CMND_SET_LAYER_VISIBLE@, function(nxt, id, layer, index, visible, ...)
-      if PB.on and PB.HIDE[layer] and visible then
-        return nxt(id, layer, index, false, ...)
-      end
-      return nxt(id, layer, index, visible, ...)
-    end, "VictoryRoadDeluxe.bank_layer_visible", menu)
-    VRFW.host.hook_command(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, function(nxt, id, layer, enabled, ...)
-      if PB.on and PB.HIDE[layer] and enabled then
-        return nxt(id, layer, false, ...)
-      end
-      return nxt(id, layer, enabled, ...)
-    end, "VictoryRoadDeluxe.bank_layer_focus", menu)
+    PachangaKeepHidden("VictoryRoadDeluxe.bank", PB.HIDE, function() return PB.on end, PB.hide)
     VRFW.host.hook_command(@crc:CMND_SET_MESH_VISIBLE@, function(nxt, id, layer, mesh, visible, ...)
       if PB.on and layer == PB.FRAME and mesh == PB.FIELD_MESH then
         return nxt(id, layer, mesh, false, ...)
@@ -100,13 +86,6 @@ do
       end
       return nxt(id, layer, index, a3, alpha, ...)
     end, "VictoryRoadDeluxe.bank_field_alpha", menu)
-    VRFW.host.hook_command({@crc:CMND_UPDATE_SYNERGY_BUTTON@, 3964547760}, function(nxt, id, layer, ...)
-      local r = table.pack(nxt(id, layer, ...))
-      if PB.on and PB.HIDE[layer] then
-        PB.hide()
-      end
-      return table.unpack(r, 1, r.n)
-    end, "VictoryRoadDeluxe.bank_synergy_button", menu)
   end
 
   function PB.free_slot(set)
@@ -123,17 +102,12 @@ do
     return -1
   end
 
-  -- Global `name` becomes make(previous) once per function, recorded by VRFW.host.chain.
+--@lib victoryroaddeluxe_pachanga_kit.lua#WrapOnce
+--@lib victoryroaddeluxe_pachanga_kit.lua#StoryPlay
+  VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
+  -- Global `name` becomes make(previous) once per function.
   local function wrapcb(name, make)
-    local f = rawget(_ENV, name)
-    if type(f) == "function" and not (VictoryRoadDeluxe.friendly_bank_wrapped or {})[f] then
-      VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
-      VRFW.host.chain(name, function(previous)
-        local w = make(previous)
-        VictoryRoadDeluxe.friendly_bank_wrapped[w] = true
-        return w
-      end)
-    end
+    PachangaWrapOnce(VictoryRoadDeluxe.friendly_bank_wrapped, name, make)
   end
   -- fn runs at `phase` ("before": fn(...); "after": fn(results, ...)) of the bank's function `name`.
   local function on(name, phase, fn)
@@ -147,7 +121,7 @@ do
         if VRFW.param.has(PB.KEY) then
           PB.dock = VRFW.param.get(PB.KEY)
           VRFW.param.clear(PB.KEY)
-          PB.on = type(PB.dock) == "number" and funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) ~= 2
+          PB.on = type(PB.dock) == "number" and not PachangaStoryPlay()
         end
       end)
       if PB.on then
@@ -227,7 +201,7 @@ do
   on("UpdateTeamDockNoCommon", "after", function(_, a1, a2)
     if PB.on and type(a1) == "number" and type(a2) == "number" then
       pcall(function()
-        local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, PB.FRAME, 0, 2160862211)
+        local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, PB.FRAME, 0, VRFW.menu_keys.PRIM_DOCK_NUMBER)
         funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, PB.FRAME, 0, p, a1 - a2 + 1)
       end)
     end

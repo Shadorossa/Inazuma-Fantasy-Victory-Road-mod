@@ -1,6 +1,5 @@
 type = "VRFW.Passive"
 read_order = "Critical"
-schema = 1
 # «Bloqueo crítico: probabilidad de crítico del siguiente tiro +30 %», a «Crítico» archetype passive (its game passive
 # is the VRFW.Hissatsu embed below): after a critical block move of the carrier's team, the critical chance of the
 # team's next special shot × (1 + the % its game row holds) (game_value: the row's value is the one source). 30 % is
@@ -10,7 +9,7 @@ schema = 1
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "critical_block_next_shot"
+id = "Critical_Block_Next_Shot"
 blocks = ["critical_block_next_shot_team_crit", "critical_block_next_shot_on_block", "critical_block_next_shot_rate", "critical_block_next_shot_spent"]
 carried_by = ["victoryroaddeluxe_critical_block_next_shot"]
 game_value = true
@@ -18,12 +17,11 @@ unique_group = "critical_block_next_shot"
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # a critical hit of anyone of his team...
 [[add.embed.VRFW.Trigger]]
 id = "critical_block_next_shot_team_crit"
-on = "match:crit"
+on = "VR.Event.Critical"
 by = "team"
 
 # ...with a block move (block and shoot block): the bonus is on (one stack, the default most)
@@ -41,15 +39,13 @@ target = "team"
 # the critical roll of a shot of his team: the bonus is spent, after that roll took it
 [[add.embed.VRFW.Reset]]
 id = "critical_block_next_shot_spent"
-on = "match:crit_check"
-by = "team"
+on = "VR.Event.Critical_Check"
 kinds = ["shoot"]
 after_effects = true
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # Built like the game's ps10053 (category 6 = the build 0 passives, team target 4, the critical buff icon 4, build
@@ -116,7 +112,6 @@ zh_hant = "阻擋暴擊後，下一次射門的暴擊率<PASSIVE_COLOR>+<VALUE>%
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
 [[add.embed.VRFW.Passive.ConfigPassive]]

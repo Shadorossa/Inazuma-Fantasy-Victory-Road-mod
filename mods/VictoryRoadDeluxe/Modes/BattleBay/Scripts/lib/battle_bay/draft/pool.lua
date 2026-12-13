@@ -271,11 +271,14 @@ local function static_tables()
   STATIC = VRFW.derived("draft_pool_tables_5", nil, function()
     local places = formation_places(DECL.formation)
     local slots = slot_specs(DECL, places)
+    VRFW.time.mark_step("draft pool: slots")
     local params, order = parse_params()
+    VRFW.time.mark_step("draft pool: cards")
     local keys = {}
     for p, inf in pairs(params) do
       keys[p] = character_key(p, inf)
     end
+    VRFW.time.mark_step("draft pool: persons")
     return { slots = slots, params = params, keys = keys, order = order }
   end)
   return STATIC

@@ -1,79 +1,34 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "ie1_0400_formation"
-kit = "ct_cx_ramen_kidokawa_kit"
-emblem = "em992340"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
+emblem = "VictoryRoadDeluxe.Crest.Ramen_Crest"
+captain = "VR.Character.Marvin_Murdock@IE1"
+members = [
+  { card = "VR.Character.John_Neville", techniques = "ct_cx_ramen_kidokawa_loadout" },
+  { card = "VR.Character.Alfred_Meenan@IE1", number = 3, techniques = "ct_cx_ramen_kidokawa_loadout_2" },
+  { card = "VR.Character.Dan_Mirthful@IE1", number = 4, techniques = "ct_cx_ramen_kidokawa_loadout_3" },
+  { card = "VR.Character.Malcolm_Night@IE1", number = 2, techniques = "ct_cx_ramen_kidokawa_loadout_4" },
+  { card = "VR.Character.Ricky_Clover@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_5" },
+  { card = "VR.Character.Toby_Damian@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_6" },
+  { card = "VR.Character.York_Nashmith@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_7" },
+  { card = "VR.Character.Zachary_Moore@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_8" },
+  { card = "VR.Character.Marvin_Murdock@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_9" },
+  { card = "VR.Character.Thomas_Murdock@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_10" },
+  { card = "VR.Character.Tyler_Murdock@IE1", techniques = "ct_cx_ramen_kidokawa_loadout_11" },
+  { card = "VR.Character.Simon_Calier", techniques = "ct_cx_ramen_kidokawa_loadout_12" },
+  { card = "VR.Character.Brody_Gloom", techniques = "ct_cx_ramen_kidokawa_loadout_13" },
+  { card = "VR.Character.Victor_Talis", techniques = "ct_cx_ramen_kidokawa_loadout_14" },
+  { card = "VR.Character.Eren_Middleton", techniques = "ct_cx_ramen_kidokawa_loadout_15" },
+  { card = "VR.Character.Peter_Wells", techniques = "ct_cx_ramen_kidokawa_loadout_16" },
+]
 
-[[add.member]]  # John Neville · GK
-card = "c01001610"
-loadout = "ct_cx_ramen_kidokawa_loadout"
-
-[[add.member]]  # Alfred Meenan · DF
-card = "c01001630"
-number = 3
-loadout = "ct_cx_ramen_kidokawa_loadout_2"
-
-[[add.member]]  # Dan Mirthful · DF
-card = "c01001640"
-number = 4
-loadout = "ct_cx_ramen_kidokawa_loadout_3"
-
-[[add.member]]  # Malcolm Night · DF
-card = "c01001620"
-number = 2
-loadout = "ct_cx_ramen_kidokawa_loadout_4"
-
-[[add.member]]  # Ricky Clover · DF
-card = "c01001650"
-loadout = "ct_cx_ramen_kidokawa_loadout_5"
-
-[[add.member]]  # Toby Damian · MF
-card = "c01001660"
-loadout = "ct_cx_ramen_kidokawa_loadout_6"
-
-[[add.member]]  # York Nashmith · MF
-card = "c01001670"
-loadout = "ct_cx_ramen_kidokawa_loadout_7"
-
-[[add.member]]  # Zachary Moore · MF
-card = "c01001680"
-loadout = "ct_cx_ramen_kidokawa_loadout_8"
-
-[[add.member]]  # Marvin Murdock · FW
-card = "c01001690"
-captain = true
-loadout = "ct_cx_ramen_kidokawa_loadout_9"
-
-[[add.member]]  # Thomas Murdock · FW
-card = "c01001700"
-loadout = "ct_cx_ramen_kidokawa_loadout_10"
-
-[[add.member]]  # Tyler Murdock · FW
-card = "c01001710"
-loadout = "ct_cx_ramen_kidokawa_loadout_11"
-
-[[add.member]]  # Simon Calier · GK
-card = "c01001720"
-loadout = "ct_cx_ramen_kidokawa_loadout_12"
-
-[[add.member]]  # Brody Gloom · MF
-card = "c01001730"
-loadout = "ct_cx_ramen_kidokawa_loadout_13"
-
-[[add.member]]  # Victor Talis · MF
-card = "c01001740"
-loadout = "ct_cx_ramen_kidokawa_loadout_14"
-
-[[add.member]]  # Eren Middleton · DF
-card = "c01001750"
-loadout = "ct_cx_ramen_kidokawa_loadout_15"
-
-[[add.member]]  # Peter Wells · DF
-card = "c01001760"
-loadout = "ct_cx_ramen_kidokawa_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Ramen_Kidokawa"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.ramen_kit"]

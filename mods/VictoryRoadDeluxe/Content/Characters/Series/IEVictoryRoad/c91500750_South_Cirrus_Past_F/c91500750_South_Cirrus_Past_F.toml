@@ -1,94 +1,77 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_419"  # index number 419, retail row c11500750
-template = "stan_proud"
-icon = "c11500750"
-row = "c91500750"
-voice = "none"
+id = "Npc_Face_419"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_44"
 short_name_text = "VictoryRoadDeluxe.chara_face_44"
 upper_name_text = "VictoryRoadDeluxe.chara_face_44"
 model = "c11500750"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11500750"
+colours = { hair = "#474364", face = "#F2C5A6", iris = "#4BA3DB", skin = "#F2C5A6", zones = { face = "c11500750_face.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_419_card"
-from = "c01000010_5"
+from = "VR.Character.Mark_Evans@IE1#5"
 rank = 3
 element = "mountain"
 position = "gk"
 sub_position = "gk"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91500750"  # npc_face_419
-hair = "#474364"
-face = "#F2C5A6"
-iris = "#4BA3DB"
-skin = "#F2C5A6"
-zones = { face = "c11500750_face.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_44"
-text.en = "South Cirrus (Past) F"
-text.es = "South Cirrus (pasado) F"
-text.fr = "Nagumohara (passé) F"
-text.de = "South Cirrus (früher) F"
-text.it = "South Cirrus (passato) F"
-text.pt = "Nagumohara (passado) F"
-text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｆ"
-text.zh_hans = "过去的南云原F"
-text.zh_hant = "過去的南雲原F"
+text = {
+  en = "South Cirrus (Past) F",
+  es = "South Cirrus (pasado) F",
+  fr = "Nagumohara (passé) F",
+  de = "South Cirrus (früher) F",
+  it = "South Cirrus (passato) F",
+  pt = "Nagumohara (passado) F",
+  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｆ",
+  zh_hans = "过去的南云原F",
+  zh_hant = "過去的南雲原F",
+}
 
 # South Cirrus Past F: own stats and own passive Southern Bulwark (owner 2026-12-03): with a mountain teammate: his catch power +6 %
+# cards.stats: own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_419"
+id = "VictoryRoadDeluxe.Character.Npc_Face_419"
+tags = ["wall", "veteran"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_419_card"
-growth = "normal"
-stats = { kick = 239, control = 216, technique = 155, pressure = 209, physical = 266, intelligence = 228, agility = 269, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
+[edit.param]
+stats = { kick = 239, control = 216, technique = 155, pressure = 209, physical = 266, intelligence = 228, agility = 269, freedom = 139 }
+rank = 0
 
 [edit.passive]
-id = "southern_bulwark"
-name.en = "Southern Bulwark"
-name.es = "Baluarte del sur"
-name.fr = "Rempart du Sud"
-name.de = "Bollwerk des Südens"
-name.it = "Baluardo del sud"
-name.pt = "Baluarte do sul"
-name.ja = "南の砦"
-name.zh_hans = "南方堡垒"
-name.zh_hant = "南方堡壘"
-icon = "VictoryRoadDeluxe.passive_catch_self_present"
-when = "with:mountain"
-catch_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_419"
-tags = ["wall", "veteran"]
+name = {
+  en = "Southern Bulwark",
+  es = "Baluarte del sur",
+  fr = "Rempart du Sud",
+  de = "Bollwerk des Südens",
+  it = "Baluardo del sud",
+  pt = "Baluarte do sul",
+  ja = "南の砦",
+  zh_hans = "南方堡垒",
+  zh_hant = "南方堡壘",
+}
+effects = { save_power = "+6%", if = { on_pitch = "mountain" } }

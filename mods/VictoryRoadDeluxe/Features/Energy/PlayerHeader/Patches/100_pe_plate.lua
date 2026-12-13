@@ -27,10 +27,6 @@ if VictoryRoadDeluxe.pe_plate == nil then
     P.LAYER_SET[layer] = true
   end
 
-  -- The retail gauge every layer copies (btl06_13_stamina_gauge): its frame _hp_base01 at (94, -816), 476 x 44 (gauge
-  -- units, y up); its fill rect at (100, -820), 448 x 24; the frame's visible rows are 2..29 of its 44.
-  P.GAUGE = {x = 94, y = -816, w = 476, h = 44, visible_top = 2}
-  P.FILL_RECT = {x = 100, y = -820, w = 448, h = 24}
   P.HIDDEN_MESHES = {VRFW.crc32("_gtxt_stamina01"), VRFW.crc32("_hp_empty01"), VRFW.crc32("_hp_bar02")}
   P.FRAME_SPRITE = VRFW.crc32("hp_base01")
   P.GAUGE_ATLAS = VRFW.crc32("#/menu/02_btl/btl06/btl06_13/<LG>/btl06_13.g4tx")
@@ -42,23 +38,67 @@ if VictoryRoadDeluxe.pe_plate == nil then
     P.DIGIT_SPRITES[d] = VRFW.crc32("victoryroaddeluxe_points_pe_digit" .. d)
   end
 
-  -- Placement in header units (screen px, y up, origin = the plate's _pos_base01): the block starts at the strip's x;
-  -- the tag (2:1, TAG_H high) TAG_DY below the band's top on the bar's left end, the bar under it, the number (three
-  -- DIGIT_W x DIGIT_H cells) on the tag's row, its right edge NUMBER_INSET left of the bar's right end.
-  P.TAG_DY, P.TAG_H = 20, 16
-  P.BAR_W, P.BAR_H = 112, 12
-  P.DIGIT_W, P.DIGIT_H = 11, 16
-  P.NUMBER_INSET = 6
+  -- The retail gauge's boxes and the block's placement: options.toml [config.pe_plate], read at the first fill
+  -- (P.read_geometry); nil while unread, false when it cannot be read (the block then draws nothing).
+  P.geometry = nil
+  P.CONFIG = "pe_plate."
   P.left, P.tag_top = 0, 0               -- set from the strip at each fill
 
   P.want = nil                           -- {plate, inst, hdl, base, rate, live, miximax, number}: what the header shows
   P.pending = false                      -- a draw waits for the layers to load
   P.shown = false
   P.ready = {}                           -- per layer: set up since it was opened
+  P.loaded = {}                          -- per layer: its instance finished loading since its setup (VRFW.paint.loaded)
   P.digit = {}                           -- per digit layer: the digit its frame shows now
 
   local function Menu(...)
     return VRFW.host.menu_command(...)
+  end
+
+  local logger
+  local function Warn(...)
+    logger = logger or VRFW.logger.new("VictoryRoadDeluxe.pe_plate")
+    logger.warn(...)
+  end
+
+  -- The numbers of config key `key` of [config.pe_plate]; nil unless it holds exactly `count` numbers.
+  local function Numbers(key, count)
+    local values = {VRFW.host.config_or_warn("VictoryRoadDeluxe", P.CONFIG .. key, "number")}
+    if #values ~= count then
+      return nil
+    end
+    for _, v in ipairs(values) do
+      if type(v) ~= "number" then
+        return nil
+      end
+    end
+    return values
+  end
+
+  -- Reads [config.pe_plate] once: true when every key is there, else false for good (logged with the key).
+  function P.read_geometry()
+    if P.geometry ~= nil then
+      return P.geometry ~= false
+    end
+    local want = {gauge = 4, gauge_visible_top = 1, fill_rect = 4, tag_drop = 1, tag_height = 1, bar = 2, digit = 2,
+      number_inset = 1}
+    local g = {}
+    for key, count in pairs(want) do
+      g[key] = Numbers(key, count)
+      if g[key] == nil then
+        Warn("options.toml [config.pe_plate] " .. key .. " is missing or not " .. count .. " number(s): no PE block")
+        P.geometry = false
+        return false
+      end
+    end
+    P.GAUGE = {x = g.gauge[1], y = g.gauge[2], w = g.gauge[3], h = g.gauge[4], visible_top = g.gauge_visible_top[1]}
+    P.FILL_RECT = {x = g.fill_rect[1], y = g.fill_rect[2], w = g.fill_rect[3], h = g.fill_rect[4]}
+    P.TAG_DY, P.TAG_H = g.tag_drop[1], g.tag_height[1]
+    P.BAR_W, P.BAR_H = g.bar[1], g.bar[2]
+    P.DIGIT_W, P.DIGIT_H = g.digit[1], g.digit[2]
+    P.NUMBER_INSET = g.number_inset[1]
+    P.geometry = g
+    return true
   end
 
   -- The max PE of the card with chara status handle hdl; nil = nothing to show.
@@ -174,13 +214,19 @@ if VictoryRoadDeluxe.pe_plate == nil then
     end
   end
 
-  -- True when the layer is open (the screen opens it with the plate's group) and loaded.
+  -- True when the layer is set up and its instance loaded (P.set_up asks VRFW.paint.loaded, which calls back once).
   local function Ready(layer)
-    if not VRFW.host.layers.open(layer) then
-      P.ready[layer], P.digit[layer] = false, nil
-      return false
+    return VRFW.paint.ready(layer, 0) and P.loaded[layer] == true
+  end
+
+  -- True when all six layers are ready.
+  local function AllReady()
+    for _, layer in ipairs(P.LAYERS) do
+      if not Ready(layer) then
+        return false
+      end
     end
-    return Menu(C.IS_LOADING_LAYER, layer) ~= true
+    return true
   end
 
   -- The six layers join the plate's layer group with the default flags (Menus/pe_plate.toml): the screen opens and
@@ -193,15 +239,23 @@ if VictoryRoadDeluxe.pe_plate == nil then
     VRFW.paint.every("VictoryRoadDeluxe.pe_plate", P.set_up)
   end
 
-  -- A setup of one of the layers puts its defaults back: the shown block is drawn on it again by the next step.
+  -- A setup of one of the layers puts its defaults back: the framework waits for the instance to load (the game's
+  -- per-layer loading flag, in Rust, no Lua per frame) and calls back once; the pending block is drawn when the last
+  -- of the six is in.
   function P.set_up(layer)
     if not P.LAYER_SET[layer] then
       return
     end
-    P.ready[layer], P.digit[layer] = false, nil
+    P.ready[layer], P.digit[layer], P.loaded[layer] = false, nil, false
     if P.want ~= nil then
       P.pending = true
     end
+    VRFW.paint.loaded(layer, 0, "VictoryRoadDeluxe.pe_plate", function()
+      P.loaded[layer] = true
+      if P.pending and AllReady() then
+        P.draw()
+      end
+    end, C.IS_LOADING_LAYER)
   end
 
   -- Every layer shows the gauge's frame only, its sprite swapped for the layer's own.
@@ -224,12 +278,8 @@ if VictoryRoadDeluxe.pe_plate == nil then
     if w == nil then
       return true
     end
-    local loaded = true
-    for _, layer in ipairs(P.LAYERS) do
-      loaded = Ready(layer) and loaded
-    end
-    P.pending = not loaded
-    if not loaded then
+    P.pending = not AllReady()
+    if P.pending then
       return false
     end
     for _, layer in ipairs(P.LAYERS) do
@@ -269,6 +319,9 @@ if VictoryRoadDeluxe.pe_plate == nil then
     if Menu(C.IS_EXIST_LAYER, P.BAR) ~= true then
       return 0                             -- a screen without the PE layers
     end
+    if not P.read_geometry() then
+      return 0
+    end
     local max = P.max_of(ctx.hdl)
     if max == nil then
       P.hide()
@@ -284,11 +337,10 @@ if VictoryRoadDeluxe.pe_plate == nil then
     return P.BAR_W
   end
 
-  -- Every frame (the header's step): finishes a pending draw (its layers' loading asked until loaded) and follows the
-  -- plate's visibility (a kept answer) and the page's Normal / Miximax view (Lua state): no game call on a steady frame.
+  -- Every frame (the header's step): follows the plate's visibility (a kept answer) and the page's Normal / Miximax
+  -- view (Lua state): no game call on a steady frame. A pending draw waits for its layers' load callback (P.set_up).
   function P.step()
     if P.pending then
-      P.draw()
       return
     end
     local w = P.want

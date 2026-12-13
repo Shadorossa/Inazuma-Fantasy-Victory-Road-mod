@@ -1,6 +1,5 @@
 type = "VRFW.Match.Ai"
 switch = "rival_difficulty"  # acts while «Rival difficulty» is not «Original» and acts in the match (options.toml)
-schema = 1
 # Legendary AI › «Destin Must Lose»: the Legendary AI as it played at the end of 2026-11-05 (scratch repository commit
 # 1054bdc9f3, LegendaryAI 2.19, VRFW 3.123), the «Hell» of that day (owner 2026-12-07). Ported faithfully: the same
 # class, profiles, team keys, situations and values (options.toml [config.destin_must_lose]); the mapping old -> new is
@@ -161,8 +160,6 @@ throuthPassTargetLengthAdjustRate = "${config.destin_must_lose.retail_ai.globals
 # duel pass-out, the «before the time runs out» and long-range breakthroughs, the super-reaction side step, the
 # sideways dribble, the forced striker shot and the wall marking in every match, also when the row's level is lower
 StrategyLevel = "${config.destin_must_lose.team.strategy_level}"
-# tension per second of play (HUD points; the game gives none by time, max 300)
-TensionPerSecond = "${config.destin_must_lose.team.tension_per_second}"
 # tension kept for the keeper's move (the game: 20, for one side only)
 KeeperTpReserve = "${config.destin_must_lose.team.keeper_tension_reserve}"
 # its own shoot zone: no shot lock, re-plans every 0.1 s, its conditions read the zone as 9 s old and a direct shot as
@@ -235,11 +232,25 @@ KeeperHoldRespect = "${config.destin_must_lose.press.respect_keeper_hold}"
 # dash attacks all match, only with the ball: its carrier decides once for each of your players who comes ahead of him,
 # and a player whose dash attack touches someone starts none for block_after_contact_s; a slide that reaches a
 # charging carrier, of either team, takes the ball at slide_steal_chance; with dodge_slides its charging carrier still
-# dodges your slides (SlideDodge below decides)
-ChargeCarrier = { block_after_contact_s = "${config.destin_must_lose.charge.block_after_contact_s}", opponent_ahead_m = "${config.destin_must_lose.charge.opponent_ahead_m}", chance_per_opponent = "${config.destin_must_lose.charge.chance_per_opponent}", duration_s = "${config.destin_must_lose.charge.duration_s}", slide_steal_chance = "${config.destin_must_lose.charge.slide_steal_chance}", dodge_slides = "${config.destin_must_lose.charge.dodge_slides}" }
-# its ball carrier dodges your team's plain sliding tackles (not a special move's) with this chance, drawn per slide;
-# a slide the game's own roll skips is forced when the slider is within near_m (owner 2026-12-08)
-SlideDodge = { chance = "${config.destin_must_lose.slide_dodge.chance}", near_m = "${config.destin_must_lose.slide_dodge.near_m}" }
+# dodges your slides (SlideDodge below decides); mult = the share of its charges that go ahead (per level)
+ChargeCarrier = { block_after_contact_s = "${config.destin_must_lose.charge.block_after_contact_s}", opponent_ahead_m = "${config.destin_must_lose.charge.opponent_ahead_m}", chance_per_opponent = "${config.destin_must_lose.charge.chance_per_opponent}", duration_s = "${config.destin_must_lose.charge.duration_s}", slide_steal_chance = "${config.destin_must_lose.charge.slide_steal_chance}", dodge_slides = "${config.destin_must_lose.charge.dodge_slides}", mult = "${config.destin_must_lose.charge.mult}" }
+# its ball carrier dodges your team's plain sliding tackles (not a special move's) with this chance, drawn per slide:
+# he presses the dodge of your B button (the same jump) when the slider is within near_m (owner 2026-12-11: 5 m), or
+# earlier when the slide's path meets him within lead_s (while he runs, dashes or charges too), and keeps his run;
+# with force a dodged slide never takes the ball and the jump always shows: a press the game refuses starts the jump
+# anyway when the slider is within force_m (owner 2026-12-10: Destin Must Lose only; 2026-12-11: the jump always shows)
+SlideDodge = { chance = "${config.destin_must_lose.slide_dodge.chance}", near_m = "${config.destin_must_lose.slide_dodge.near_m}", lead_s = "${config.destin_must_lose.slide_dodge.lead_s}", hit_m = "${config.destin_must_lose.slide_dodge.hit_m}", force = "${config.destin_must_lose.slide_dodge.force}", force_m = "${config.destin_must_lose.slide_dodge.force_m}" }
+# when one of your players charges its ball carrier (a dash attack) within near_m, he opens the game's focus field (your
+# L2 field off the ball), so your charge becomes a focus duel; every level (owner 2026-12-11)
+ChargeAnswer = { near_m = "${config.destin_must_lose.charge_answer.near_m}" }
+# while your Pressing button sends your players at its ball carrier, he passes to an open teammate (nobody of yours
+# within room_m of him or lane_m of the pass) just before your nearest presser can take the ball (release_s before he
+# is within contact_m); the levels read it at chance, later and with less room (owner 2026-12-10)
+PressEscape = { press = 1, chance = "${config.destin_must_lose.press_escape.chance}", look_m = "${config.destin_must_lose.press_escape.look_m}", contact_m = "${config.destin_must_lose.press_escape.contact_m}", release_s = "${config.destin_must_lose.press_escape.release_s}", react_s = "${config.destin_must_lose.press_escape.react_s}", room_m = "${config.destin_must_lose.press_escape.room_m}", lane_m = "${config.destin_must_lose.press_escape.lane_m}", min_m = "${config.destin_must_lose.press_escape.min_m}", max_m = "${config.destin_must_lose.press_escape.max_m}" }
+# while its pass flies, the receiver already picks his next pass (the free teammate furthest forward, who starts his run
+# at once) and plays it first-time on arrival, or shoots first-time near your goal; the levels do it less often and
+# later (owner 2026-12-11)
+FirstTimePass = { chance = "${config.destin_must_lose.first_time_pass.chance}", touch_s = "${config.destin_must_lose.first_time_pass.touch_s}", room_m = "${config.destin_must_lose.first_time_pass.room_m}", lane_m = "${config.destin_must_lose.first_time_pass.lane_m}", min_m = "${config.destin_must_lose.first_time_pass.min_m}", max_m = "${config.destin_must_lose.first_time_pass.max_m}", run_m = "${config.destin_must_lose.first_time_pass.run_m}", shot = "${config.destin_must_lose.first_time_pass.shot}", shot_m = "${config.destin_must_lose.first_time_pass.shot_m}" }
 # its ball carrier does the real-skill skill moves (Features/SkillMoves/skill_moves.toml) against the defender who
 # comes within the moves' reach ([config.skill_moves] reach_m), only one it wins and can pay, at most once every every_s
 # (owner 2026-12-08)

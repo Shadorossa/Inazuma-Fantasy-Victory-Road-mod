@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # window; window instance i carries bar instance i on its origin (`attach`, `indexed`), so the bar moves and scales
 # with its card. The script draws the white twin of the bar (Images/victoryroaddeluxe_mode_wide_card.toml
 # victoryroaddeluxe_card_name_bar) and tints it with the contrast colour once when the scene opens.
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_modes_hub_card_name"
@@ -15,7 +14,7 @@ from = "title02_03_item_name_2"
 # of this block; the retail object has none)
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_modes_hub_name_tint", values = [{ crc = "title_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_modes_hub_name_tint", values = ["title_base01_mat_01"] },
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title/title02/title02_03/title02_03.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/50_title/title02/title02_03/title02_03.g4pkm" } } },
 ]
 

@@ -52,7 +52,6 @@ local VS = {
   KEY = @crc:inarogue_ir_vs_node@,
   KEY_RESULT = @crc:inarogue_ir_vs_result@,
 }
-local SAVE = {BUSY = @crc:CMND_VRFW_SLOT_BUSY@, AUTO = @crc:CMND_SYSTEM_AUTO_SAVE@, FRAMES = 45, TRIES = 3}
 local KEY_MAP_RESULT = @crc:evt_rogue_map_result@   -- 0 back, 2 abandoned, 3 a match is reserved (launched here)
 local RL_RESUME = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESUME@
 local RL_RESULT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESULT@
@@ -95,15 +94,15 @@ local LT = {
 
 local L_MID = @crc:mainmenu90_11_chronicle_top_list_item_middle@
 local L_SMALL = @crc:mainmenu90_12_list_item_small@       -- mainmenu90_12_list_item_small (7 instances in the setting, 1 used)
-local L_LOC = 234014212
+local L_LOC = @crc:vsroute04_02_chronicle_top_locator@
 local L_HEADER = @crc:mainmenu90_01_header@      -- mainmenu90_01_header
 local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ -- mainmenu90_05_content_guide_line01
 local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor
 local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  -- mainmenu01_06_base_button_guide
 local L_BTN = @crc:mainmenu01_07_button_guide@           -- mainmenu01_07_button_guide
 local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01_10_return_arrow_button_guide
-local L_BG = 2623918507
-local L_TXT = 998675212
+local L_BG = @crc:inarogue_bg@
+local L_TXT = @crc:inarogue_text@
 local N_MID, N_SMALL, N_SMALL_LAYER = 1, 3, 7   -- N_SMALL: small rows in use (RefreshItems); the setting has 7
 local TEAM_ROW = {LABEL = 1923260944,
   GUIDE = {@crc:inarogue_ir_team_guide@}}
@@ -171,9 +170,9 @@ local ARC = {
   NODE_TEXT = @crc:_text_guide01@,
   SE_MOVE = @crc:sy0005@,        -- sy0005 (cursor move)
 }
-local L_PLATE = 2099822935
-local L_OL = 3189339758
-local L_PIC = 3321928270
+local L_PLATE = @crc:inarogue_plate@
+local L_OL = @crc:inarogue_ol@
+local L_PIC = @crc:inarogue_pic@
 local N_QUAD = 8
 local N_CAP = 8
 local FN = {UP = @crc:inarogue_up@, DOWN = @crc:inarogue_down@,
@@ -599,59 +598,19 @@ local function OpenAlbum()
   OpenChild(ALBUM_MENU, T(TXT.NO_ALBUM))
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#SaveWatch
+
 local save_watch = nil
 
-local function SlotBusy()
-  local b = VRFW.host.command(SAVE.BUSY)
-  local ok = b ~= nil
-  if not ok then
-    return nil
-  end
-  return b == true
-end
-
+-- one frame of the pending save of INAROGUE's slot (SaveWatch)
 local function SaveStep()
-  local s = save_watch
-  if s == nil then
-    return
-  end
-  local busy = SlotBusy()
-  if busy == nil then
+  if save_watch ~= nil and save_watch.step() ~= "waiting" then
     save_watch = nil
-    return
-  end
-  if s.sent then
-    if busy then
-      s.seen = true
-    elseif s.seen then
-      Log("save done", s.tag, s.tries)
-      save_watch = nil
-      return
-    end
-    s.frames = s.frames + 1
-    if not s.seen and s.frames >= SAVE.FRAMES then
-      if s.tries >= SAVE.TRIES then
-        Log("save gave up", s.tag, s.tries)
-        save_watch = nil
-        return
-      end
-      s.sent = false
-    end
-  elseif not busy then
-    s.tries = s.tries + 1
-    s.sent, s.seen, s.frames = true, false, 0
-    funcLuaCommand(SAVE.AUTO)
-    Log("save request", s.tag, s.tries)
   end
 end
 
 local function RequestSave(tag)
-  if SlotBusy() == nil then   -- a loader without CMND_VRFW_SLOT_BUSY: the plain request
-    Call(SAVE.AUTO)
-    Log("save request (no slot busy command)", tag)
-    return
-  end
-  save_watch = {tag = tag, sent = false, seen = false, frames = 0, tries = 0}
+  save_watch = SaveWatch(tag, Log)
   SaveStep()
 end
 
@@ -690,7 +649,7 @@ function IRM.FirstEntry()
   if not SL.has or changed > 0 then
     -- Progress written by story or Chronicle unlocks and help pages is saved too.
     Log("INAROGUE's slot: save", SL.has and "(progress written)" or "(first save of the new INAROGUE game)")
-    Call(@crc:CMND_SYSTEM_AUTO_SAVE@)   -- CMND_SYSTEM_AUTO_SAVE
+    RequestSave(SL.has and "progress written" or "first save")
     SL.has = true
   end
   local _, _, gift = Call(RL_STARTER)

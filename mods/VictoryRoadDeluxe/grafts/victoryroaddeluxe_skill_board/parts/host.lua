@@ -1,4 +1,4 @@
--- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Interface/Menus/SkillBoard/extension_points.toml).
+-- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Features/SkillBoard/Menus/extension_points.toml).
 -- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action or
 -- an X action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
 -- for a move detail entry, each time the move detail window changes (ctx.move is 0 when it is hidden).
@@ -191,8 +191,6 @@ Board.api = {
   -- The row cursor layer, which an action that draws its own list over the board hides meanwhile.
   cursor_layer = function() return L_CURSOR end,
   on_move_detail = function(key, listener) move_detail_listeners[key] = listener end,
-  -- Whether a panel of the board (training mode, set preview) shows the stat radar now.
-  radar_shown = function() return Board.radar_shown() end,
 }
 
 --- Opens menu `menu` over the board and waits for it to close (call it inside "press"); the board is redrawn after.

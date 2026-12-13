@@ -36,7 +36,6 @@ do
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
     SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,             -- (layer, x, y, z, instance)
     MESH = @crc:CMND_SET_MESH_VISIBLE@,                   -- (layer, mesh, on, instance)
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
   }
   local AXIS = { X = 0, Y = 1 }
   -- TEMP diagnostics (owner's next log, 2026-12-06): at most LOG_LINES a session.
@@ -51,8 +50,7 @@ do
     logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_card")
     logger(...)
   end
-  -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type.
-  local INFO = { KIND = 9, AURA = 13 }
+  local INFO = VictoryRoadDeluxe.skill_info
   -- the banner's cards, root joint, body joints ({ crc, retail x, retail y }) and plate by crc ([card.banner] names)
   local CARDS, BODY = {}, {}
   for i, name in ipairs(BANNER.layers) do
@@ -360,29 +358,13 @@ do
     end
   end)
 
-  -- Field `field` of move `move`, or nil.
-  local function info(move, field)
-    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
-    if ok and known == true then
-      return value
-    end
-    return nil
-  end
-
   -- The [card.single_page] kind of aura move `move` ({ test, page, layer crc, technique, body }), or nil (another move,
   -- a picker's create entry).
   local function single_of(move)
-    if type(move) ~= "number" or move == 0 or S.retail(move) or info(move, INFO.KIND) ~= G.single_page.aura_category then
+    if type(move) ~= "number" or S.retail(move) then
       return nil
     end
-    local aura = info(move, INFO.AURA)
-    for _, kind in ipairs(SINGLE.kinds) do
-      local test = rawget(_ENV, kind.test)
-      if type(test) == "function" and test(aura) == true then
-        return kind
-      end
-    end
-    return nil
+    return INFO.first(SINGLE.kinds, move)
   end
 
   --- The [card.single_page] kind of aura move `move` ({ test, page, layer = its card's crc, technique, body = the card
@@ -392,8 +374,7 @@ do
   --- True when move `move` fills the plain move card (team02_02: a move of the move tabs, a talent, a skill), not an
   --- aura card.
   function S.plain(move)
-    return type(move) == "number" and move ~= 0 and not S.retail(move)
-      and info(move, INFO.KIND) ~= G.single_page.aura_category
+    return type(move) == "number" and move ~= 0 and not S.retail(move) and not INFO.is_aura(move)
   end
 
   -- After a fill of a one-page card: no page dots, no page key guide; the miximax card shows its technique page again
@@ -530,17 +511,8 @@ do
 
   -- The own card of aura move `move` (by its retail aura test), or nil (not an aura move, no listed kind).
   local function own_card(move)
-    if type(move) ~= "number" or move == 0 or info(move, INFO.KIND) ~= G.single_page.aura_category then
-      return nil
-    end
-    local aura = info(move, INFO.AURA)
-    for _, own in ipairs(FALLBACK.cards) do
-      local test = rawget(_ENV, own.test)
-      if type(test) == "function" and test(aura) == true then
-        return own.layer
-      end
-    end
-    return nil
+    local own = INFO.first(FALLBACK.cards, move)
+    return own ~= nil and own.layer or nil
   end
 
   -- A move whose own card is not on this screen is filled on the fallback card by its game fill, with the game aura

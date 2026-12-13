@@ -1,3 +1,4 @@
+-- vrfw: read_order = "KitDirt", if_option = "kit_dirt"
 -- Dirty kits (row kit_dirt, docs/framework/kit-dirt.md): every hit a player takes in a match counts; at the counts of
 -- [config.kit_dirt] stage_hits his kit gets dirtier (stage 1, then stage 2) at the next stop of play and stays so
 -- for the rest of the match. Visual only; none in an online match (VRFW.kit_dirt does nothing there). The twins and their textures are VRFW's (VRFW.kit_dirt); this is the rule.
@@ -5,20 +6,19 @@
 local info = VRFW.logger("kit_dirt")
 local Dirt = VRFW.kit_dirt
 
-local CONFIG = VRFW.config("kit_dirt")
 local LOST_SUFFIX = ":lost"
 
--- The settings of [config.kit_dirt]; nil (and a warning) when one is missing.
-local function read_settings(c)
-  if type(c) ~= "table" or type(c.stage_hits) ~= "table" or type(c.apply_states) ~= "table"
-    or type(c.duel_lost) ~= "number" or type(c.contact_lost) ~= "number" then
-    VRFW.warn("kit_dirt: [config.kit_dirt] needs stage_hits, duel_lost, contact_lost and apply_states: every kit stays clean")
-    return nil
-  end
-  return { stage_hits = c.stage_hits, duel_lost = c.duel_lost, contact_lost = c.contact_lost, apply_states = c.apply_states }
+-- the type each tunable of [config.kit_dirt] must have (the values live only in options.toml)
+local SETTING_TYPES = { stage_hits = "table", duel_lost = "number", contact_lost = "number", apply_states = "table" }
+
+-- The settings of [config.kit_dirt]; nil (and one warning per bad key) when one is missing or of the wrong type.
+local function read_settings()
+  local c, problems = VRFW.settings.section("kit_dirt", SETTING_TYPES)
+  for _, why in ipairs(problems or {}) do VRFW.warn("kit_dirt: " .. why .. ": every kit stays clean") end
+  return c
 end
 
-local SETTINGS = read_settings(CONFIG)
+local SETTINGS = read_settings()
 if not SETTINGS or type(Dirt) ~= "table" then
   return
 end

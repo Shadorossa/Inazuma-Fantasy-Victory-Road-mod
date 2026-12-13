@@ -4,7 +4,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.spirit_card = VictoryRoadDeluxe.spirit_card or {}
 VictoryRoadDeluxe.spirit_card.SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@       -- (skill, 13 aura type | 16 change skill | 11 cost)
 VictoryRoadDeluxe.spirit_card.MC_TYPE = 6
-VictoryRoadDeluxe.spirit_card.TEAM02 = 3964676290           -- #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx
+VictoryRoadDeluxe.spirit_card.TEAM02 = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx")
 VictoryRoadDeluxe.spirit_card.SP_RGB = {0.32, 0.72, 1.0}
 VictoryRoadDeluxe.spirit_card.TENS_RGB = {0.99, 0.51, 0.0}
 VictoryRoadDeluxe.spirit_card.PEG_RGB = {0.72, 0.42, 1.0}   -- the PEG gauge / label / number tint (the match HUD's PEG purple)
@@ -33,11 +33,11 @@ VictoryRoadDeluxe.spirit_card.BANDS = {
   [3] = {@crc:soul_base01@, @crc:soul_base02@, @crc:soul_base03@, @crc:soul_base04@, @crc:soul_base05@},
   [4] = {@crc:kizuna_base01@, @crc:kizuna_base02@, @crc:kizuna_base03@, @crc:kizuna_base04@, @crc:kizuna_base05@},   -- kizuna_base kizuna trans
   [5] = {@crc:power_base01@, @crc:power_base02@, @crc:power_base03@, @crc:power_base04@, @crc:power_base05@},   -- power_base  awakening power
-  [6] = {@crc:mode_base01@, @crc:mode_base02@, 710702071, @crc:mode_base04@, @crc:mode_base05@},   -- mode_base   mode change
+  [6] = {@crc:mode_base01@, @crc:mode_base02@, @crc:mode_base03@, @crc:mode_base04@, @crc:mode_base05@},   -- mode_base   mode change
 }
 -- Aura-type icon of the band's left slot (icon_common.g4tx onto icon_fs_area_dmy01).
-VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = 1815339204, 4114264446, @crc:icon_sp_area07@, 310549625, 1703259375, 88220938, 1917130140}
-VictoryRoadDeluxe.spirit_card.TEX_T30 = 2815298114         -- #/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx
+VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = @crc:icon_sp_area05@, @crc:icon_sp_area06@, @crc:icon_sp_area07@, @crc:icon_sp_area08@, @crc:icon_sp_area09@, @crc:icon_sp_area10@, @crc:icon_sp_area11@}
+VictoryRoadDeluxe.spirit_card.TEX_T30 = VRFW.crc32("#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx")
 
 -- Returns the band sprite of an aura skill.
 function VictoryRoadDeluxe.spirit_card.band(skill)
@@ -48,7 +48,7 @@ function VictoryRoadDeluxe.spirit_card.band(skill)
   end
   local ok, e = funcLuaCommand(VictoryRoadDeluxe.spirit_card.SKILL_INFO, skill, 7)
   if ok and e == 5 then
-    local okc, common = funcLuaCommand(800895612, skill)
+    local okc, common = funcLuaCommand(VRFW.commands.SKILL_IS_COMMON, skill)
     if okc and common then
       e = 6
     end
@@ -68,7 +68,7 @@ function VictoryRoadDeluxe.spirit_card.header(A, skill, name, inst)
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
   local icon = t ~= nil and VictoryRoadDeluxe.spirit_card.TYPE_ICON[t] or nil
   if icon ~= nil then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, 2320109963 --[[icon_common.g4tx]], icon, @crc:icon_fs_area_dmy01@, 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, VRFW.crc32(VRFW.atlases.ICON_COMMON), icon, @crc:icon_fs_area_dmy01@, 0, inst)
   end
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, @crc:_icon_fs_area_dmy01@, icon ~= nil, inst)
   if type(name) == "string" then
@@ -83,7 +83,7 @@ function VictoryRoadDeluxe.spirit_card.desc(skill)
   if not ok or id == nil then
     return ""
   end
-  local okt, s = VRFW.host.try_command(4113915188, id)
+  local okt, s = VRFW.host.try_command(VRFW.commands.SKILL_TEXT, id)
   return (okt and type(s) == "string") and s or ""
 end
 
@@ -134,7 +134,7 @@ function VictoryRoadDeluxe.spirit_card.title(name, fusion, mc)
 end
 
 VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT = @crc:_icon_chr_dmy01@, @crc:icon_chr_dmy01@
-VictoryRoadDeluxe.spirit_card.FS_MESH, VictoryRoadDeluxe.spirit_card.FS_SLOT = 2449339029, 1051570875
+VictoryRoadDeluxe.spirit_card.FS_MESH, VictoryRoadDeluxe.spirit_card.FS_SLOT = @crc:_icon_fs_dmy01@, @crc:icon_fs_dmy01@
 -- The portrait meshes of a card layer: the team00_30 window's two faces (aura art, partner), or one `frame` = {mesh, slot}
 -- for both (a plate's own portrait object).
 local function portrait_meshes(frame)
@@ -166,8 +166,8 @@ function VictoryRoadDeluxe.spirit_card.partner(A, face, ctx, inst, frame)
   return true
 end
 
-VictoryRoadDeluxe.spirit_card.FACE_BY_TYPE = {[0] = {2449339029, 1051570875, 8}, [1] = {2449339029, 1051570875, 8},
-  [2] = {@crc:_icon_chr_dmy01@, @crc:icon_chr_dmy01@, 12}, [3] = {2449339029, 1051570875, 14}}
+VictoryRoadDeluxe.spirit_card.FACE_BY_TYPE = {[0] = {@crc:_icon_fs_dmy01@, @crc:icon_fs_dmy01@, 8}, [1] = {@crc:_icon_fs_dmy01@, @crc:icon_fs_dmy01@, 8},
+  [2] = {@crc:_icon_chr_dmy01@, @crc:icon_chr_dmy01@, 12}, [3] = {@crc:_icon_fs_dmy01@, @crc:icon_fs_dmy01@, 14}}
 -- Draws the portrait of an aura card; `rules.frame` = {mesh, slot} draws every face (aura art or partner) on that one mesh.
 function VictoryRoadDeluxe.spirit_card.portrait(A, skill, fusion, mc, ctx, inst, rules)
   inst = inst or 0
@@ -243,14 +243,14 @@ function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
   -- Keep the obsolete label transparent even if a parent show restores mesh visibility.
   VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_ALPHA@, L, inst, CALC_CRC("_gtxt_tension01"), on and 0 or 1)
   VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_ALPHA@, L, inst, CALC_CRC("_tension_off01"), on and 0 or 1)
-  VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_COLOR@, L, inst, 3424269865 --[[number prim]], c[1], c[2], c[3])
+  VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_COLOR@, L, inst, VRFW.card_prims.TENSION_NUMBER, c[1], c[2], c[3])
   -- the number field's placeholder _num_tension_dmy01 off after every show of _pos_tension01
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, CALC_CRC("_num_tension_dmy01"), false, inst)
 end
 
 function VictoryRoadDeluxe.spirit_card.peg_pool(L, peg)
   VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
-  VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_COLOR@, L, 0, 2223127589, 1, 1, 1)
+  VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_COLOR@, L, 0, VRFW.card_prims.PAGE1_NUMBER, 1, 1, 1)
 end
 
 function VictoryRoadDeluxe.spirit_card.steps(cost, scale)

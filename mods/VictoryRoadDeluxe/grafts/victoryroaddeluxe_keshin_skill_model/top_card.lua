@@ -35,10 +35,9 @@ do
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
     MESH = @crc:CMND_SET_MESH_VISIBLE@,                   -- (layer, mesh, on, instance)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,               -- (layer, text node, string, instance)
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
   }
-  -- CMND_GET_SOCCER_SKILL_INFO field: the move's description text id.
-  local INFO = { DESC = 5 }
+  local INFO = VictoryRoadDeluxe.skill_info
+  local FIELD, info = INFO.FIELD, INFO.get
   local TEXT = { text = VRFW.crc32(DESC.text), page = VRFW.crc32(DESC.page), at = DESC.at, box = DESC.box }
   -- the technique page's joints on a card: the page, its bar, the «Hiperenergía» tag
   local PAGE, BAR, POWER = VRFW.crc32(TECH.page), VRFW.crc32(TECH.bar), VRFW.crc32(TECH.power)
@@ -85,8 +84,6 @@ do
     NAME_TEXT = 720417636,                                -- (technique name id) -> its text
     PARTNER_MOVES = @crc:CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES@,  -- (character) -> n, move1..moveN
   }
-  -- CMND_GET_SOCCER_SKILL_INFO fields of a technique: its name, its power, its element, its kind (1..4).
-  local MOVE = { NAME = 4, POWER = 6, ELEMENT = 7, KIND = 9, CHARA = 17 }
 
   -- The box's plate height holding `n` technique bars: the title row, the bars a step each, `pad` over and under.
   local function box_height(n)
@@ -115,15 +112,6 @@ do
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  -- Field `field` of move `move`, or nil.
-  local function info(move, field)
-    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
-    if ok and known == true then
-      return value
-    end
-    return nil
-  end
-
   --- The stack's state on this opening: nil = not built, else { kind = the focused [card.single_page] kind or nil,
   --- move, text = its description ("" = none), key = what was laid out last, card = the card whose joints are moved }.
   T.state = nil
@@ -140,10 +128,9 @@ do
 
   -- True when aura move `move` passes one of the retail tests named in `tests`.
   local function passes(tests, move)
-    local aura = info(move, 13)
+    local aura = info(move, FIELD.aura)
     for _, name in ipairs(tests) do
-      local test = rawget(_ENV, name)
-      if type(test) == "function" and test(aura) == true then
+      if INFO.passes(name, aura) then
         return true
       end
     end
@@ -155,7 +142,7 @@ do
     if not passes(DESC.tests, move) then
       return ""
     end
-    local id = info(move, INFO.DESC)
+    local id = info(move, FIELD.desc)
     local text = type(id) == "number" and funcLuaCommand(VRFW.commands.SKILL_TEXT, id) or nil
     if type(text) ~= "string" then
       return ""
@@ -225,23 +212,23 @@ do
   -- Fills the technique bar on layer `layer` with technique `move`, as the retail UpdateChangeSkillPage fills the
   -- card's: the element's plate, the name, the power number, the kind's icon and its AT / DF label.
   local function fill_bar(layer, move)
-    local element = tonumber(info(move, MOVE.ELEMENT)) or 0
+    local element = tonumber(info(move, FIELD.element)) or 0
     local plate = BARS.elements[element]
     if plate ~= nil then
       menu(FILL.SPRITE, layer, FILL.ATLAS, VRFW.crc32(plate), FILL.PLATE, 0, 0)
     end
-    local name = info(move, MOVE.NAME)
+    local name = info(move, FIELD.name)
     if name ~= nil then
       menu(C.TEXT, layer, FILL.NAME, funcLuaCommand(FILL.NAME_TEXT, name), 0)
     end
     menu(VRFW.commands.TEXT_VISIBLE, layer, FILL.NAME, true, 0)
-    local power = info(move, MOVE.POWER)
+    local power = info(move, FIELD.power)
     if power ~= nil then
       local prim = menu(FILL.PRIM, layer, 0, BARS.power_num)
       menu(FILL.NUMBER, layer, 0, prim, power)
     end
     menu(FILL.NUMBER_VISIBLE, layer, 0, BARS.power_num, power ~= nil)
-    local kind = tonumber(info(move, MOVE.KIND)) or 0
+    local kind = tonumber(info(move, FIELD.kind)) or 0
     if BARS.icons[kind] ~= nil then
       menu(FILL.SPRITE, layer, FILL.ICON_ATLAS, VRFW.crc32(BARS.icons[kind]), FILL.ICON, 0, 0)
       menu(FILL.SPRITE, layer, FILL.ATLAS, VRFW.crc32(BARS.labels[kind]), FILL.LABEL, 0, 0)
@@ -253,7 +240,7 @@ do
     if kind.moves ~= "change_partner" then
       return nil
     end
-    local answer = table.pack(VRFW.host.command(FILL.PARTNER_MOVES, info(move, MOVE.CHARA) or 0))
+    local answer = table.pack(VRFW.host.command(FILL.PARTNER_MOVES, info(move, FIELD.chara) or 0))
     local moves = {}
     for i = 2, math.min(answer.n, (tonumber(answer[1]) or 0) + 1) do
       if type(answer[i]) == "number" and answer[i] ~= 0 and #moves < BARS.max then

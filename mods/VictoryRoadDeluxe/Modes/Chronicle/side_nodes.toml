@@ -1,115 +1,121 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 [[VRFW.RouteNode]]
 Name = "ie1_umbrella"
 Slot = 271
-After = "fbtl_cro01_020_010"  # Inazuma Kids FC
+After = "VR.Match.Inazuma_Kids_FC@IE1"
 Dir = "LU"  # (-9, -5): the far end of the steel bridge
-Team = "VictoryRoadDeluxe.cro_ie1_umbrella"  # content/teams/10_ie1/0300_umbrella_ie1.toml
+Team = "VictoryRoadDeluxe.Team.Cro_IE1_Umbrella"  # content/teams/10_ie1/0300_umbrella_ie1.toml
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro02_legend_IE2_01"  # Umbrella's own game: its players' spirits, its match setup
+DropsFrom = "VR.Match.Umbrella"  # Umbrella's own game: its players' spirits, its match setup
 Scripts = false  # no per-game match scripts
-Field = "fbtl_cro01_020_010"  # «Ir al campo»: the same riverbank as Inazuma Kids FC
-Title.es = "¡Duelo contra el Umbrella!"
-Title.en = "Showdown with Umbrella!"
-Title.fr = "Duel contre Umbrella !"
-Title.de = "Duell gegen Umbrella!"
-Title.it = "Sfida contro l'Umbrella!"
-Title.pt = "Duelo contra o Umbrella!"
-Title.ja = "傘美野と対決！"
-Title.zh_hans = "对决伞美野！"
-Title.zh_hant = "對決傘美野！"
+Field = "VR.Match.Inazuma_Kids_FC@IE1"  # «Ir al campo»: the same riverbank as Inazuma Kids FC
+Title = {
+  en = "Showdown with Umbrella!",
+  es = "¡Duelo contra el Umbrella!",
+  fr = "Duel contre Umbrella !",
+  de = "Duell gegen Umbrella!",
+  it = "Sfida contro l'Umbrella!",
+  pt = "Duelo contra o Umbrella!",
+  ja = "傘美野と対決！",
+  zh_hans = "对决伞美野！",
+  zh_hant = "對決傘美野！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 6
-OwnTeam = "pltm_cro_ie1_02"  # the Raimon line-up of the Inazuma Kids FC match
+OwnTeam = "VR.Team.Raimon_3"  # the Raimon line-up of the Inazuma Kids FC match
 OwnLevel = 5  # its retail level in that match
 
 [[VRFW.RouteNode]]
 Name = "ie1_sallys"
 Slot = 274
-After = "fbtl_cro01_050_010"  # Brain (専)
-Beside = "fbtl_cro01_060_010"
+After = "VR.Match.Brainwashing@IE1"  # Brain (専)
+Beside = "VR.Match.Otaku"
 Dir = "RD"
 Pos = [-8.1, -13.9]
 RoadFrom = [-9.0, -13.0]  # the middle of the Brain - Otaku road
-Team = "VictoryRoadDeluxe.cro_ie1_sallys"  # content/teams/10_ie1/0301_sallys_ie1.toml
+Team = "VictoryRoadDeluxe.Team.Cro_IE1_Sallys"  # content/teams/10_ie1/0301_sallys_ie1.toml
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro01_legend_IE1_06"
+DropsFrom = "VR.Match.Street_Sallys"
 Scripts = false  # no per-game match scripts
-Title.es = "¡Partido contra las Street Sally's!"
-Title.en = "Match against Street Sally's!"
-Title.fr = "Match contre les Street Sally's !"
-Title.de = "Spiel gegen die Street Sally's!"
-Title.it = "Partita contro le Street Sally's!"
-Title.pt = "Jogo contra as Street Sally's!"
-Title.ja = "ストリートサリーズと対決！"
-Title.zh_hans = "对决街头莎莉斯！"
-Title.zh_hant = "對決街頭莎莉斯！"
+Title = {
+  en = "Match against Street Sally's!",
+  es = "¡Partido contra las Street Sally's!",
+  fr = "Match contre les Street Sally's !",
+  de = "Spiel gegen die Street Sally's!",
+  it = "Partita contro le Street Sally's!",
+  pt = "Jogo contra as Street Sally's!",
+  ja = "ストリートサリーズと対決！",
+  zh_hans = "对决街头莎莉斯！",
+  zh_hant = "對決街頭莎莉斯！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 12
-OwnTeam = "pltm_cro_ie1_05"  # the Raimon line-up of the Brain match (the preceding node)
+OwnTeam = "VR.Team.Raimon_6"  # the Raimon line-up of the Brain match (the preceding node)
 OwnLevel = 11  # its retail level in that match
 
 [[VRFW.RouteNode]]
 Name = "ie2_forest"
 Slot = 275
-After = "fbtl_cro02_200_010"  # Emperadores Oscuros
+After = "VR.Match.Dark_Emperors"  # Emperadores Oscuros
 Dir = "LU"
 Pos = [16.15, -8.85]
 Via = [[17.5, -7.5]]  # map-up (LU) first, then map-left (LD)
-Team = "VictoryRoadDeluxe.cro_ie2_forest"
+Team = "VictoryRoadDeluxe.Team.Cro_IE2_Forest"
                                        # (content/teams/11_ie2/2100_forest_ie2.toml)
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro02_legend_IE2_06"
+DropsFrom = "VR.Match.Forest_Team"
 Scripts = false  # no per-game match scripts
-Map = "s67g001"
-Field = "fbtl_cro02_legend_IE2_06"  # «Ir al campo»: the same stadium
-Title.es = "¡Duelo en el Mar de árboles!"
-Title.en = "Showdown in the Sea of Trees!"
-Title.fr = "Duel dans la Mer d'arbres !"
-Title.de = "Duell im Baummeer!"
-Title.it = "Sfida nel Mare d'alberi!"
-Title.pt = "Duelo no Mar de Árvores!"
-Title.ja = "樹海での対決！"
-Title.zh_hans = "树海对决！"
-Title.zh_hant = "樹海對決！"
+Map = "VR.Stadium.Forest_Stadium"
+Field = "VR.Match.Forest_Team"  # «Ir al campo»: the same stadium
+Title = {
+  en = "Showdown in the Sea of Trees!",
+  es = "¡Duelo en el Mar de árboles!",
+  fr = "Duel dans la Mer d'arbres !",
+  de = "Duell im Baummeer!",
+  it = "Sfida nel Mare d'alberi!",
+  pt = "Duelo no Mar de Árvores!",
+  ja = "樹海での対決！",
+  zh_hans = "树海对决！",
+  zh_hant = "樹海對決！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 44  # Emperadores Oscuros (43) + 1
-OwnTeam = "pltm_cro_ie2_20"  # the Raimon line-up of the Emperadores Oscuros match
+OwnTeam = "VR.Team.Raimon_33"  # the Raimon line-up of the Emperadores Oscuros match
 OwnLevel = 41  # its retail level in that match
 
 # Galaxy chapter 3: Raimon (btl0004, Lv 9), between Big Waves (Lv 7) and Los Cimitarras (Lv 11).
 [[VRFW.RouteNode]]
 Name = "galaxy_raimon"
 Slot = 302
-After = "fbtl_cro06_030_010"  # Big Waves
-Beside = "fbtl_cro06_040_010"  # Los Cimitarras
+After = "VR.Match.Big_Waves@GO3"
+Beside = "VR.Match.Shamshir"  # Los Cimitarras
 Dir = "LD"
 Pos = [-4.0, -16.0]
-Team = "VictoryRoadDeluxe.cro_galaxy_raimon"  # content/teams/15_galaxy/0500_story_node_raimon.toml
+Team = "VictoryRoadDeluxe.Team.Cro_Galaxy_Raimon"  # content/teams/15_galaxy/0500_story_node_raimon.toml
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-TemplateGame = "fbtl_cro06_030_010"  # Big Waves
-DropsFrom = "fbtl_cro06_030_010"
+TemplateGame = "VR.Match.Big_Waves@GO3"
+DropsFrom = "VR.Match.Big_Waves@GO3"
 Scripts = false  # no per-game match scripts
-Title.es = "¡Duelo! ¡Earth Eleven contra Raimon!"
-Title.en = "Earth Eleven VS Raimon!"
-Title.fr = "Le duel : le onze terrestre contre Raimon"
-Title.de = "Earth Eleven gegen Raimon!"
-Title.it = "Earth Eleven contro Raimon!"
-Title.pt = "Onze da Terra Contra Raimon!"
-Title.ja = "アースイレブンVS雷門！"
-Title.zh_hans = "地球十一人VS雷门！"
-Title.zh_hant = "地球十一人VS雷門！"
+Title = {
+  en = "Earth Eleven VS Raimon!",
+  es = "¡Duelo! ¡Earth Eleven contra Raimon!",
+  fr = "Le duel : le onze terrestre contre Raimon",
+  de = "Earth Eleven gegen Raimon!",
+  it = "Earth Eleven contro Raimon!",
+  pt = "Onze da Terra Contra Raimon!",
+  ja = "アースイレブンVS雷門！",
+  zh_hans = "地球十一人VS雷门！",
+  zh_hant = "地球十一人VS雷門！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 98
-OwnTeam = "pltm_cro_ie6_03"  # the Earth Eleven line-up of the Big Waves match
+OwnTeam = "VR.Team.Inazuma_National_19"  # the Earth Eleven line-up of the Big Waves match
 OwnLevel = 7  # its retail level in that match
 
 # Owner 2026-11-18: IE1 ends with Zeus; the Team Ogre match is the last node of IE3 and its win opens GO1.
@@ -117,51 +123,53 @@ OwnLevel = 7  # its retail level in that match
 # the season gates are on (Modes/Chronicle/Gates, row chronicle_gates), the IE3 season gate (after this Ogre node) takes that gate over (VRFW route-board.md §2).
 [[VRFW.RouteUnlock]]
 Piece = "0x3C4A6B51"  # GO1 route start
-After = "fbtl_cro03_190_010"  # Raimon equipo B (the IE3 final)
+After = "VR.Match.Graduation_Team_B"  # Raimon equipo B (the IE3 final)
 
 [[VRFW.RouteUnlock]]
-Piece = "fbtl_cro04_010_010"  # GO1 first match
-After = "fbtl_cro03_190_010"
+Piece = "VR.Match.Black_Templars"  # GO1 first match
+After = "VR.Match.Graduation_Team_B"
 
 # The retail IE1 Ogre piece leaves the board; a save that won it keeps the win on this node (Replaces).
 [[VRFW.RouteNode]]
 Name = "ie3_team_ogre"
 Slot = 339
-After = "fbtl_cro03_190_010"  # Raimon equipo B (the IE3 final)
-Replaces = "fbtl_cro01_130_010"  # the IE1 Team Ogre piece
-Gates = ["0x3C4A6B51", "fbtl_cro04_010_010"]  # GO1 opens from this node's win
-Beside = "fbtl_cro01_120_010"  # Zeus: the retail Team Ogre piece hung from its RD side; the retired piece frees it
+After = "VR.Match.Graduation_Team_B"  # Raimon equipo B (the IE3 final)
+Replaces = "VR.Match.Team_Ogre"  # the IE1 Team Ogre piece
+Gates = ["0x3C4A6B51", "VR.Match.Black_Templars"]  # GO1 opens from this node's win
+Beside = "VR.Match.Zeus@IE1"  # Zeus: the retail Team Ogre piece hung from its RD side; the retired piece frees it
 Dir = "RD"
 Pos = [-14.0, -24.0]  # the retail Team Ogre piece's own spot on the IE1 map
-Team = "VictoryRoadDeluxe.cro_ie1_story_fbtl_cro01_130_010"  # Teams/0310_ie1_story_teams.toml
-TemplateGame = "fbtl_cro01_130_010"  # the Team Ogre match: rows, rewards, AI, stadium, title
-Scripts = "fbtl_cro01_130_010"  # its in-match story script
-Field = "fbtl_cro01_130_010"
+Team = "VictoryRoadDeluxe.Team.Cro_IE1_Story_Fbtl_Cro01_130_010"  # Teams/0310_ie1_story_teams.toml
+TemplateGame = "VR.Match.Team_Ogre"  # the Team Ogre match: rows, rewards, AI, stadium, title
+Scripts = "VR.Match.Team_Ogre"  # its in-match story script
+Field = "VR.Match.Team_Ogre"
 # No road of its own (owner 2026-11-20): the retail Zeus - Team Ogre road of the map art leads to it (while
 # the season gates are on, their map tile drops that road and the IE1 gate sits on the link from Zeus).
 Road = "none"
 Difficulties = [1, 4]
 # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.es = "Requisito: termina la ruta de IE3"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.en = "Requirement: finish the IE3 route"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.fr = "Condition : terminez la route d'IE3"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.de = "Voraussetzung: Schließe die IE3-Route ab"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.it = "Requisito: completa il percorso di IE3"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.pt = "Requisito: conclua a rota do IE3"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.ja = "条件：イナズマイレブン3のルートをクリア"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.zh_hans = "条件：通关闪电十一人3的路线"
-# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
-LockedTitle.zh_hant = "條件：通關閃電十一人3的路線"
+LockedTitle = {
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  en = "Requirement: finish the IE3 route",
+  es = "Requisito: termina la ruta de IE3",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  fr = "Condition : terminez la route d'IE3",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  de = "Voraussetzung: Schließe die IE3-Route ab",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  it = "Requisito: completa il percorso di IE3",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  pt = "Requisito: conclua a rota do IE3",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  ja = "条件：イナズマイレブン3のルートをクリア",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  zh_hans = "条件：通关闪电十一人3的路线",
+  # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
+  zh_hant = "條件：通關閃電十一人3的路線",
+}
 [VRFW.RouteNode.Cronica]
 Level = 32  # the IE1 match's VRD level
-OwnTeam = "VictoryRoadDeluxe.cro_ie1_own_fbtl_cro01_130_010"  # the IE1 Raimon line-up of the Ogre match
+OwnTeam = "VictoryRoadDeluxe.Team.Cro_IE1_Own_Fbtl_Cro01_130_010"  # the IE1 Raimon line-up of the Ogre match
 OwnLevel = 32
 Talk = "ev21_13000"  # the retail pre-match talk
 TalkAfter = "ev21_13100"  # the retail post-win talk

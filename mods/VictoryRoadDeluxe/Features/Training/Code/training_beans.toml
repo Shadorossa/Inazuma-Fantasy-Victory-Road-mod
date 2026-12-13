@@ -1,7 +1,6 @@
 type = "VRFW.Game.Code"
 # The training beans are out of the game (owner 2026-11-28, no rarities): they have no effect (handlers in
-# Features/Training/Scripts/beans.lua), no source gives them (Content/Removed, Match/Drops) and their menus are gone.
-schema = 2
+# Features/Training/Scripts/beans.lua), no source gives them (Content/Removed.toml, Match/Drops) and their menus are gone.
 
 # () -> whether the beans give nothing (the skill board's bean slot graft asks it)
 [[VRFW.Command]]
@@ -17,10 +16,10 @@ kind = "function"
 
 [[VRFW.Hook.answer]]
 phase = "post"
-each = { count = "8", max = 8 }
-when = { value = "[args[1] + 0x10]", not = 0 }
+each = { count = "Chara.Stats", max = "Chara.Stats" }
+when = { value = "[args[1] + CharaStatus.Params]", not = 0 }
 value = "0"
-write = "[[args[1] + 0x10] + 0x90 + i * 4]:i32"
+write = "[[args[1] + CharaStatus.Params] + CharaStatusParams.Beans + i * 4]:i32"
 
 # The team's auto-equip of beans equips nothing.
 [[VRFW.Hook]]

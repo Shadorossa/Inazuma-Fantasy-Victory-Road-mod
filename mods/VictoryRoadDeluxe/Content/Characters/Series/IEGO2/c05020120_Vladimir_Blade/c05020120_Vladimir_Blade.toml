@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+# FW/MF · fire
+[[edit]]
+id = "VR.Character.Vladimir_Blade@GO2"
+tags = ["cannon", "rookie"]
+
+[edit.model]
+colours = { hair = "#2C4472", face = "#F8C79C", iris = "#A3561E", skin = "#F8C79C" }
+
+[edit.param]
+stats = { kick = 323, control = 275, technique = 243, pressure = 181, physical = 224, intelligence = 225, agility = 169, freedom = 107 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Entropic_Arrows" = 1,
+  "VR.Technique.Flurry_Dash" = 2,
+  "VR.Technique.Fireball_Screw" = 39,
+  "VR.Technique.Great_Blaster" = 56,
+}
+spirit = { "VR.Keshin.Pendragon" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_FLC_Tsurugi_Vladimir_Blade" = 43 }
+
+[edit.passive]
+name = {
+  en = "Unbridled Arrow",
+  es = "Flecha sin freno",
+  fr = "Flèche sans frein",
+  de = "Ungebremster Pfeil",
+  it = "Freccia senza freni",
+  pt = "Flecha sem freio",
+  ja = "止まらぬ矢",
+  zh_hans = "无羁之箭",
+  zh_hant = "無羈之箭",
+}
+effects = { shot_power = "+5%", on = { event = "VR.Event.Shot", by = "cannon" }, stack = { max = 3, per = "half" } }

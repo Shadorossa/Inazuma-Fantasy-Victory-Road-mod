@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 3
-roster = "exact"
 name = "Los Alineados"
-[[add.member]]
-card = "c01008960"
-loadout = 0  # Rod Entwhistle · GK
-[[add.member]]
-card = "c01008970"
-loadout = 0  # Toby Patient · DF
-[[add.member]]
-card = "c11713100"
-loadout = 0  # Montoodle Wixley · DF
-[[add.member]]
-card = "c01008950"
-loadout = 0  # Biron Pendexter · MF
-[[add.member]]
-card = "c11700440"
-loadout = 0  # Mina Veyance · FW
+members = [
+  { card = "VR.Character.Rod_Entwhistle", techniques = "own" },
+  { card = "VR.Character.Toby_Patient", techniques = "own" },
+  { card = "VR.Character.Montoodle_Wixley", techniques = "own" },
+  { card = "VR.Character.Biron_Pendexter", techniques = "own" },
+  { card = "VR.Character.Mina_Veyance@Victory_Road", techniques = "own" },
+]

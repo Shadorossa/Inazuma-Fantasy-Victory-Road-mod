@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Wild"
+name = {
+  en = "Wild",
+  es = "Salvaje",
+  fr = "Sauvage",
+  de = "Wildnis",
+  it = "Selvaggio",
+  pt = "Selvagem",
+  ja = "野生",
+  zh_hans = "野性",
+  zh_hant = "野性",
+}
+
+[[add.tier]]
+worn = 2
+stats = { physical = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { pressure = 5 }
+passive = { effects = { tension = "+2", on = "VR.Event.Duel_Won" } }

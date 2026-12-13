@@ -1,0 +1,30 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Five_Whitely_Brothers"
+category = "duel"
+name = {
+  en = "The Five Whitely Brothers",
+  es = "Los cinco hermanos Whitely",
+  fr = "Les cinq frères Whitely",
+  de = "Die fünf Whitely-Brüder",
+  it = "I cinque fratelli Whitely",
+  pt = "Os cinco irmãos Whitely",
+  ja = "[白木/しらき][五/ご][兄弟/きょうだい]",
+  zh_hans = "白木五兄弟",
+  zh_hant = "白木五兄弟",
+}
+requires = {
+    pool = [
+        "VR.Character.Eins_Whitely", "VR.Character.Zwei_Whitely", "VR.Character.Drei_Whitely",
+        "VR.Character.Vier_Whitely", "VR.Character.Funf_Whitely",
+    ],
+    min = 3,
+}
+effects = {
+    main = [
+        { wall_df = "+10%" },
+        { team_df = "+2%" },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

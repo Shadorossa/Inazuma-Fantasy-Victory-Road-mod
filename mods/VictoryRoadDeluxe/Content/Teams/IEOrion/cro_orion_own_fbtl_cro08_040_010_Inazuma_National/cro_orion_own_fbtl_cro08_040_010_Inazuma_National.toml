@@ -1,110 +1,24 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie8_04"
-key = "evt_te_330932"
-
-[[edit]]
-id = "cro_orion_own_fbtl_cro08_040_010"
-
-[[edit.member]]  # Lv 55 (retail 13)
-patch = true
-level_offset = 2
-moves = { whk00220 = 1, whk01490 = 1, whk01660 = 1, whk01520 = 200 }  # Majin the Hand, Mega Majin, Mega Majin Trio, Majin Merge
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whd01140 = 1, whs03390 = 1 }  # Particle Accelerator, Cold Snap
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whd00240 = 1, whs02930 = 200, whs03360 = 200 }  # Land of Ice, Cold Front, Icebreaker
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { who00020 = 1, whd01570 = 1, whs03330 = 200 }  # Flurry Dash, Tornado Barrier, Emperor Penguin No. 2 feat. Shark
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { rho10030 = 1, rhd10040 = 1 }  # Heel Flick, Cunning Pull
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { whs03390 = 1, whs02780 = 1, who00290 = 1, whs02810 = 1 }  # Cold Snap, Meteor Strike, Aurora Dribble, Polar Pike
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { who01400 = 1, whs02770 = 1, whs02760 = 1, whs03090 = 200, whs03280 = 200 }  # Flash Dash, Polar Bear No. 2, Golden Gull, Solar Flex, Last Resort Σ
-
-[[edit.member]]  # Lv 55 (retail 13)
-patch = true
-level_offset = 2
-moves = { whs02890 = 1, who00810 = 1, whs03320 = 1 }  # Royal Lancer, Dance on Air, Crescent Kick
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { whd00020 = 1, who00480 = 1, whs03260 = 1, whs03180 = 1 }  # Killer Slide, Field of Force, Flurry-Go-Round, Beyond the Death Zone
-
-[[edit.member]]  # Lv 54 (retail 12)
-patch = true
-level_offset = 1
-moves = { whs02960 = 1, whs02970 = 1, who00210 = 1, whs03250 = 1 }  # The Detonator, Zigzag Zoom, Foul Offence, Penguin Reckoning
-
-[[edit.member]]  # Lv 55 (retail 13)
-patch = true
-level_offset = 2
-moves = { whs02880 = 1, whs03250 = 1, whs03100 = 200 }  # Perfect Penguin, Penguin Reckoning, Shark Shooter
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whs02820 = 1, whs02850 = 1, whs03210 = 200 }  # Hot Head, Fire Lemonade, Fizzy Fire Lemonade
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whs03410 = 1, whs02980 = 1, who00430 = 1 }  # Meteor Blade A, Cosmic Blaster, Southern Cross
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whd00010 = 1, whd00100 = 1, whd00200 = 1, whs03020 = 200 }  # The Wall, Sumo Stomp, Mega Quake, Triple G Strike
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whd00130 = 1, who01410 = 1 }  # Spinning Cut, Sparky Spin
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { whk00410 = 1, whk00310 = 1, whk01520 = 200 }  # Wormhole, Drill Smasher, Majin Merge
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { rho10010 = 1, whd00470 = 200, whd00720 = 200, who00690 = 200, whs01250 = 200, wap01004 = 200 }  # Dust Kick, Sleeping Dust, Mystifying Mist, Big Ball Trick, Chaos Break, Elemental Catalyst
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { rhk10020 = 1, whk00760 = 200, whk00360 = 200, whk00350 = 200, whk00120 = 200, wap01002 = 200 }  # Power Catch, Combustion Catch, Flower Power, Double Rocket, Full Power Shield, Keeper's Grit
-
-[[edit.member]]  # Lv 53 (retail 11)
-patch = true
-level_offset = 0
-moves = { rhs10040 = 1, whs01750 = 200, who00030 = 200, who00580 = 200, who00320 = 200, wap01001 = 200 }  # Power Shot, Dragon's Tail, Whirlwind Twister, Liar Shot, Bubble Gum, Burning Overdrive
+based_on = "VR.Team.Inazuma_National_27"
+changes = [
+  { card = "VR.Character.Mark_Evans@Ares", level = "+2", techniques = { "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Mega_Majin" = 1, "VR.Technique.Mega_Majin_Trio" = 1, "VR.Technique.Majin_Merge" = 200 } },  # Lv 55 (retail 13)
+  { card = "VR.Character.Billy_Miller", level = "+0", techniques = { "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Cold_Snap" = 1 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Shawn_Froste@Ares", level = "+0", techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Cold_Front" = 200, "VR.Technique.Icebreaker" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Nathan_Swift@Ares", level = "+1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Tornado_Barrier" = 1, "VR.Technique.Emperor_Penguin_No_2_Feat_Shark" = 200 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Philip_Star@Orion", level = "+1", techniques = { "VR.Technique.Heel_Flick" = 1, "VR.Technique.Cunning_Pull" = 1 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Valentin_Eisner", level = "+1", techniques = { "VR.Technique.Cold_Snap" = 1, "VR.Technique.Meteor_Strike" = 1, "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Polar_Pike" = 1 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Sonny_Wright", level = "+1", techniques = { "VR.Technique.Flash_Dash" = 1, "VR.Technique.Polar_Bear_No_2" = 1, "VR.Technique.Golden_Gull" = 1, "VR.Technique.Solar_Flex" = 200, "VR.Technique.Last_Resort_Sigma" = 200 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Heath_Moore@Ares", level = "+2", techniques = { "VR.Technique.Royal_Lancer" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Crescent_Kick" = 1 } },  # Lv 55 (retail 13)
+  { card = "VR.Character.Caleb_Stonewall@Ares", level = "+1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Flurry_Go_Round" = 1, "VR.Technique.Beyond_The_Death_Zone" = 1 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Xavier_Schiller@Ares", level = "+1", techniques = { "VR.Technique.The_Detonator" = 1, "VR.Technique.Zigzag_Zoom" = 1, "VR.Technique.Foul_Offence" = 1, "VR.Technique.Penguin_Reckoning" = 1 } },  # Lv 54 (retail 12)
+  { card = "VR.Character.Elliot_Ember", level = "+2", techniques = { "VR.Technique.Perfect_Penguin" = 1, "VR.Technique.Penguin_Reckoning" = 1, "VR.Technique.Shark_Shooter" = 200 } },  # Lv 55 (retail 13)
+  { card = "VR.Character.Adriano_Donati", level = "+0", techniques = { "VR.Technique.Hot_Head" = 1, "VR.Technique.Fire_Lemonade" = 1, "VR.Technique.Fizzy_Fire_Lemonade" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Hunter_Foster@Ares", level = "+0", techniques = { "VR.Technique.Meteor_Blade_A" = 1, "VR.Technique.Cosmic_Blaster" = 1, "VR.Technique.Southern_Cross" = 1 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Cliff_Parker", level = "+0", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Triple_G_Strike" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Trevor_Cook@Ares", level = "+0", techniques = { "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Sparky_Spin" = 1 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Dave_Quagmire@Ares", level = "+0", techniques = { "VR.Technique.Wormhole" = 1, "VR.Technique.Drill_Smasher" = 1, "VR.Technique.Majin_Merge" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Aurelia_Dingle@Ares", level = "+0", techniques = { "VR.Technique.Dust_Kick" = 1, "VR.Technique.Sleeping_Dust" = 200, "VR.Technique.Mystifying_Mist" = 200, "VR.Technique.Big_Ball_Trick" = 200, "VR.Technique.Chaos_Break" = 200, "VR.Awakening.Elemental_Catalyst" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Regina_Mulgrave", level = "+0", techniques = { "VR.Technique.Power_Catch" = 1, "VR.Technique.Combustion_Catch" = 200, "VR.Technique.Flower_Power" = 200, "VR.Technique.Double_Rocket" = 200, "VR.Technique.Full_Power_Shield" = 200, "VR.Awakening.Keepers_Grit" = 200 } },  # Lv 53 (retail 11)
+  { card = "VR.Character.Li_Kobun", level = "+0", techniques = { "VR.Technique.Power_Shot" = 1, "VR.Technique.Dragons_Tail" = 200, "VR.Technique.Whirlwind_Twister" = 200, "VR.Technique.Liar_Shot" = 200, "VR.Technique.Bubble_Gum" = 200, "VR.Awakening.Burning_Overdrive" = 200 } },  # Lv 53 (retail 11)
+]

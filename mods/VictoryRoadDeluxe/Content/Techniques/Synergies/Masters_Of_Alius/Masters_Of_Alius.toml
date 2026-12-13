@@ -1,0 +1,28 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Masters_Of_Alius"
+category = "archetype"
+requires = {
+    nexus = ["VR.Character.Xene", "VR.Character.Torch", "VR.Character.Gazelle"],
+    pool = ["VR.BelongTeam.Genesis", "VR.BelongTeam.Prominence", "VR.BelongTeam.Diamond_Dust"],
+    min = 2,
+    hint = {
+      en = "From Genesis, Prominence or Diamond Dust",
+      es = "De Génesis, Prominence o Polvo de Diamantes",
+      fr = "De Genesis, Prominence ou Diamond Dust",
+      de = "Aus Genesis, Prominence, Diamond Dust",
+      it = "Da Genesis, Prominence o Diamond Dust",
+      pt = "Do Gênesis, Proeminência ou Pó de Diamante",
+      ja = "ザ・ジェネシス・プロミネンス・ダイヤモンドダスト",
+      zh_hans = "创世纪／太阳火焰／钻石冰晶",
+      zh_hant = "創世紀／太陽火焰／鑽石冰晶",
+    },
+}
+effects = {
+    main = [
+        { move_speed = "+16%", if = { archetype = "VR.Archetype.Counter" } },
+        { focus_df = "+4%", if = { zone = "own_half" } },
+    ],
+    secondary = { dash_stamina = "-10%" },
+}

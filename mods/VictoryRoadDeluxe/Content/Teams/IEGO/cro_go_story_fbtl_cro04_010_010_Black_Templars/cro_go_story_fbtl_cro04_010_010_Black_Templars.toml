@@ -1,104 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0100"
-key = "evt_te_771016"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_010_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00780 = 12, whk00830 = 31 }  # Whip Crack, Power Spike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 12, whd00740 = 22, whd00810 = 35 }  # Headbanger, Runaway Train, Pancake Defence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00670 = 22, whd00850 = 27, whd00820 = 44 }  # Pyrokinetic, Jumbo Sandwich, Slice and Dice
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 6, whd00800 = 25, who00040 = 52 }  # Thief's Eye, Killer Whale, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00670 = 22, whd00730 = 39, whd00010 = 62 }  # Pyrokinetic, Hunter's Net, The Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00670 = 15, who00730 = 26, whs01650 = 35 }  # Pyrokinetic, Hey Presto, Sidewinder
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01560 = 6, who00710 = 13, who00020 = 62 }  # Optimal Trajectory, Future Eye, Flurry Dash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01610 = 4, who00670 = 22, whd00720 = 31 }  # Sonic Shot, Pyrokinetic, Mystifying Mist
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01580 = 17, whs01470 = 1, whs01760 = 120, whs01660 = 62 }  # Doom Dive Drive, Doomsword Slash, Fire Tornado DD, Supernatural Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00730 = 19, who00780 = 34, whs00400 = 62 }  # Hey Presto, Blast Mine, Emperor Penguin No. 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01470 = 200, whs01690 = 82 }  # Doomsword Slash, Dark Energy Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00780 = 19, whd00240 = 48 }  # Whip Crack, Land of Ice
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01510 = 15, who00670 = 22, whs01490 = 31, who00770 = 56 }  # Bouncing Bomb, Pyrokinetic, Jumping Jack , Pyroclastic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00670 = 22, whs01530 = 39 }  # Pyrokinetic, Warhead
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 12, whd00890 = 22, whd00500 = 39 }  # Grand Slam, Great Wall, Whirlwind Force
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 19, who00720 = 35, whs00030 = 60 }  # Grand Slam, Dragster, Fire Tornado
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_010_010"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { whs01580 = 17, whs01470 = 1, whs01760 = 120, whs01660 = 62 }  # Doom Dive Drive, Doomsword Slash, Fire Tornado DD, Supernatural Strike
-aura = "wks00020"
+based_on = "VR.Team.Black_Templars"
+changes = [
+  { card = "VR.Character.Lance_Speares", level = "+0", techniques = { "VR.Technique.Whip_Crack" = 12, "VR.Technique.Power_Spike" = 31 } },
+  { card = "VR.Character.Clay_Moor", level = "+0", techniques = { "VR.Technique.Headbanger" = 12, "VR.Technique.Runaway_Train" = 22, "VR.Technique.Pancake_Defence" = 35 } },
+  { card = "VR.Character.Nun_Chuck", level = "+0", techniques = { "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Jumbo_Sandwich" = 27, "VR.Technique.Slice_And_Dice" = 44 } },
+  { card = "VR.Character.Dirk_Anlace", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 6, "VR.Technique.Killer_Whale" = 25, "VR.Technique.Illusory_Ball" = 52 } },
+  { card = "VR.Character.Spike_Stiletto", level = "+0", techniques = { "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Hunters_Net" = 39, "VR.Technique.The_Wall" = 62 } },
+  { card = "VR.Character.Jack_Knife", level = "+0", techniques = { "VR.Technique.Pyrokinetic" = 15, "VR.Technique.Hey_Presto" = 26, "VR.Technique.Sidewinder" = 35 } },
+  { card = "VR.Character.Bilbo_Baton", level = "+0", techniques = { "VR.Technique.Optimal_Trajectory" = 6, "VR.Technique.Future_Eye" = 13, "VR.Technique.Flurry_Dash" = 62 } },
+  { card = "VR.Character.Bayonet_Gunne", level = "+0", techniques = { "VR.Technique.Sonic_Shot" = 4, "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Mystifying_Mist" = 31 } },
+  { card = "VR.Character.Victor_Blade@GO1", level = "+0", techniques = { "VR.Technique.Doom_Dive_Drive" = 17, "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Fire_Tornado_DD" = 120, "VR.Technique.Supernatural_Strike" = 62 }, spirit = "VR.Keshin.Lancelot" },
+  { card = "VR.Character.Howie_Itzer@GO1", level = "+0", techniques = { "VR.Technique.Hey_Presto" = 19, "VR.Technique.Blast_Mine" = 34, "VR.Technique.Emperor_Penguin_No_2" = 62 } },
+  { card = "VR.Character.Flam_Berger", level = "+0", techniques = { "VR.Technique.Doomsword_Slash" = 200, "VR.Technique.Dark_Energy_Star" = 82 } },
+  { card = "VR.Character.Matt_Chetty", level = "+0", techniques = { "VR.Technique.Whip_Crack" = 19, "VR.Technique.Land_Of_Ice" = 48 } },
+  { card = "VR.Character.Harold_Shields", level = "+0", techniques = { "VR.Technique.Bouncing_Bomb" = 15, "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Jumping_Jack" = 31, "VR.Technique.Pyroclastic" = 56 } },
+  { card = "VR.Character.Hal_Byrd", level = "+0", techniques = { "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Warhead" = 39 } },
+  { card = "VR.Character.Morgan_Stern", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 12, "VR.Technique.Great_Wall" = 22, "VR.Technique.Whirlwind_Force" = 39 } },
+  { card = "VR.Character.Roman_Ballista", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 19, "VR.Technique.Dragster" = 35, "VR.Technique.Fire_Tornado" = 60 } },
+]

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Wythers_Moonridge"
+tags = ["mystic", "trickster"]
+
+[edit.model]
+colours = { hair = "#514859", face = "#F1C4A6", iris = "#888AB6", skin = "#F1C4A6" }
+
+[edit.param]
+stats = { kick = 231, control = 246, technique = 246, pressure = 186, physical = 205, intelligence = 221, agility = 190, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ghoulish_Glare" = 13,
+  "VR.Technique.Clone_Defence" = 20,
+  "VR.Technique.Duskfall" = 30,
+  "VR.Technique.Ultra_Moon" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Clones on the Ridge",
+  es = "Clones sobre la cresta",
+  fr = "Clones sur la crête",
+  de = "Klone auf dem Grat",
+  it = "Cloni sulla cresta",
+  pt = "Clones sobre a crista",
+  ja = "尾根の分身",
+  zh_hans = "山脊上的分身",
+  zh_hant = "山脊上的分身",
+}
+element = "forest"
+effects = { technique_power = "+10%", if = { technique = { family = "Multiple" } } }

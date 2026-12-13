@@ -1,0 +1,36 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.MapNode type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.MapNode"
+label = {
+  en = "Route map nodes",
+  es = "Nodos del mapa de ruta",
+}
+doc = {
+  en = "The kinds of node of the run's route map and the content types its map_content rows place: each with the number a saved run keeps, its art and its texts.",
+  es = "Los tipos de nodo del mapa de ruta de la partida y los tipos de contenido que colocan sus filas map_content: cada uno con el número que guarda una partida, su arte y sus textos.",
+}
+
+[add.entry.MapNode]
+entry_table = "kind"
+id = { type = "name", required = true }
+code = { type = "int", required = true }
+match = { type = "bool" }
+always_shown = { type = "bool" }
+win_row = { type = "int" }
+plat = { type = "string" }
+tag = { type = "string" }
+icon = { type = "string" }
+title = { type = "string", required = true }
+action = { type = "string" }
+
+[add.entry.Content]
+entry_table = "content"
+id = { type = "name", required = true }
+code = { type = "int", required = true }
+node = { type = "string" }
+line = { type = "int" }
+sprite = { type = "string" }
+title = { type = "string" }
+names = { type = "strings" }

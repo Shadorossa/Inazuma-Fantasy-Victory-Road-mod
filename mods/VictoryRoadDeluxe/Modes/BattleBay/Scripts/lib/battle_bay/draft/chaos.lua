@@ -22,9 +22,7 @@ end
 
 local function read_rule()
   local types = {}
-  for _, t in ipairs(VRFW.config("draft.chaos.spirit_types", {})) do
-    if tonumber(t) then types[floor(tonumber(t))] = true end
-  end
+  for _, t in ipairs(VRFW.aura_types(VRFW.config("draft.chaos.spirit_types", {}))) do types[t] = true end
   return {
     random_name = VRFW.config("draft.chaos.random_name", ""),
     elements = texts(VRFW.config("draft.chaos.elements", {})),

@@ -1,79 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1000"
-key = "evt_te_255790"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_100_010"
-
-[[edit.member]]  # retail Lv 23 +92
-patch = true
-moves = { whk00310 = 152, whk00450 = 160, whk00600 = 170 }  # Drill Smasher, Burnout, Giant Spider
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whd00410 = 152, who00560 = 160 }  # Flame Dance, Super Elastico
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whd00130 = 152, who00560 = 160, whk00630 = 170 }  # Spinning Cut, Super Elastico, Million Hands
-
-[[edit.member]]  # retail Lv 23 +92
-patch = true
-moves = { whd00600 = 152, who00010 = 160, whs01290 = 160, whd00130 = 170 }  # Gravestone, Clone Faker, Slingshot, Spinning Cut
-
-[[edit.member]]  # retail Lv 23 +92
-patch = true
-moves = { who00550 = 152, whd00130 = 160, whs01290 = 160, whs00590 = 170 }  # Matador Feint, Spinning Cut, Slingshot, Dual Strike
-
-[[edit.member]]  # retail Lv 23 +92
-patch = true
-moves = { whs00590 = 152, who00550 = 160, whs00020 = 170 }  # Dual Strike, Matador Feint, Twin Boost
-
-[[edit.member]]  # retail Lv 21 +92
-patch = true
-moves = { who00010 = 152, whs00300 = 160, whd00410 = 160, whs01290 = 170 }  # Clone Faker, Shine Drive, Flame Dance, Slingshot
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { who00550 = 152, whs01290 = 160, who00560 = 170, whd00130 = 170 }  # Matador Feint, Slingshot, Super Elastico, Spinning Cut
-
-[[edit.member]]  # retail Lv 23 +92
-patch = true
-moves = { whs00280 = 152, who00550 = 152, whs00590 = 160, whd00130 = 170 }  # Reflect Buster, Matador Feint, Dual Strike, Spinning Cut
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whs01290 = 152, who00550 = 152, whd00410 = 160, whs00590 = 170 }  # Slingshot, Matador Feint, Flame Dance, Dual Strike
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whs01290 = 152, who00010 = 160, whs00300 = 170 }  # Slingshot, Clone Faker, Shine Drive
-
-[[edit.member]]  # retail Lv 21 +92
-patch = true
-moves = { whk00570 = 152, whk00150 = 160, whk00450 = 170, who00550 = 170 }  # Flash Upper, Rocket Kobushi, Burnout, Matador Feint
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whs01290 = 152, who00560 = 160, whs00030 = 170 }  # Slingshot, Super Elastico, Fire Tornado
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whd00340 = 152, who00050 = 160, whk00600 = 170 }  # Volcano Cut, Dash Accelerator, Giant Spider
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whd00440 = 152, who00500 = 160, whd00620 = 170 }  # Perimeter Zone, Heel Drop, Iron Wall
-
-[[edit.member]]  # retail Lv 22 +92
-patch = true
-moves = { whs01290 = 152, who00560 = 160, whd00410 = 170 }  # Slingshot, Super Elastico, Flame Dance
+based_on = "VR.Team.Red_Matador"
+changes = [
+  { card = "VR.Character.Fermin_Sanchez", techniques = { "VR.Technique.Drill_Smasher" = 152, "VR.Technique.Burnout" = 160, "VR.Technique.Giant_Spider" = 170 } },  # retail Lv 23 +92
+  { card = "VR.Character.Rafael_Lopez", techniques = { "VR.Technique.Flame_Dance" = 152, "VR.Technique.Super_Elastico" = 160 } },  # retail Lv 22 +92
+  { card = "VR.Character.Antonio_Gallego", techniques = { "VR.Technique.Spinning_Cut" = 152, "VR.Technique.Super_Elastico" = 160, "VR.Technique.Million_Hands" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Jose_Costa", techniques = { "VR.Technique.Gravestone" = 152, "VR.Technique.Clone_Faker" = 160, "VR.Technique.Slingshot" = 160, "VR.Technique.Spinning_Cut" = 170 } },  # retail Lv 23 +92
+  { card = "VR.Character.Queraldo_Naval", techniques = { "VR.Technique.Matador_Feint" = 152, "VR.Technique.Spinning_Cut" = 160, "VR.Technique.Slingshot" = 160, "VR.Technique.Dual_Strike" = 170 } },  # retail Lv 23 +92
+  { card = "VR.Character.Davi_Peroque", techniques = { "VR.Technique.Dual_Strike" = 152, "VR.Technique.Matador_Feint" = 160, "VR.Technique.Twin_Boost" = 170 } },  # retail Lv 23 +92
+  { card = "VR.Character.Igor_Ferreira", techniques = { "VR.Technique.Clone_Faker" = 152, "VR.Technique.Shine_Drive" = 160, "VR.Technique.Flame_Dance" = 160, "VR.Technique.Slingshot" = 170 } },  # retail Lv 21 +92
+  { card = "VR.Character.Pedro_Moreno", techniques = { "VR.Technique.Matador_Feint" = 152, "VR.Technique.Slingshot" = 160, "VR.Technique.Super_Elastico" = 170, "VR.Technique.Spinning_Cut" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Samuel_Mayo", techniques = { "VR.Technique.Reflect_Buster" = 152, "VR.Technique.Matador_Feint" = 152, "VR.Technique.Dual_Strike" = 160, "VR.Technique.Spinning_Cut" = 170 } },  # retail Lv 23 +92
+  { card = "VR.Character.Juan_Nadal", techniques = { "VR.Technique.Slingshot" = 152, "VR.Technique.Matador_Feint" = 152, "VR.Technique.Flame_Dance" = 160, "VR.Technique.Dual_Strike" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Miguel_Pereira", techniques = { "VR.Technique.Slingshot" = 152, "VR.Technique.Clone_Faker" = 160, "VR.Technique.Shine_Drive" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Juan_Espindola", techniques = { "VR.Technique.Flash_Upper" = 152, "VR.Technique.Rocket_Kobushi" = 160, "VR.Technique.Burnout" = 170, "VR.Technique.Matador_Feint" = 170 } },  # retail Lv 21 +92
+  { card = "VR.Character.Isaac_Cesar", techniques = { "VR.Technique.Slingshot" = 152, "VR.Technique.Super_Elastico" = 160, "VR.Technique.Fire_Tornado" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Laudelino_Castor", techniques = { "VR.Technique.Volcano_Cut" = 152, "VR.Technique.Dash_Accelerator" = 160, "VR.Technique.Giant_Spider" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Carlos_Arroyo", techniques = { "VR.Technique.Perimeter_Zone" = 152, "VR.Technique.Heel_Drop" = 160, "VR.Technique.Iron_Wall" = 170 } },  # retail Lv 22 +92
+  { card = "VR.Character.Federico_Rubiera", techniques = { "VR.Technique.Slingshot" = 152, "VR.Technique.Super_Elastico" = 160, "VR.Technique.Flame_Dance" = 170 } },  # retail Lv 22 +92
+]

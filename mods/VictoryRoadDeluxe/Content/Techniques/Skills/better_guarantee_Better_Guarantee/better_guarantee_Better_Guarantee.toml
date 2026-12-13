@@ -1,32 +1,50 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "better_guarantee"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Better_Guarantee"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff32"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Better Guarantee"
-name.es = "Mejor garantía"
-name.fr = "Meilleure garantie"
-name.de = "Bessere Garantie"
-name.it = "Garanzia migliore"
-name.pt = "Melhor garantia"
-name.ja = "ベターギャランティー"
-name.zh_hans = "更佳保证"
-name.zh_hant = "更佳保證"
-description.en = "Sacrifices PE to make special moves much more effective."
-description.es = "Sacrifica PE para que las supertécnicas sean mucho más efectivas."
-description.fr = "Sacrifie des PE pour rendre les techniques spéciales bien plus efficaces."
-description.de = "Opfert GP, damit Spezialtechniken viel wirksamer werden."
-description.it = "Sacrifica PE per rendere le tecniche speciali molto più efficaci."
-description.pt = "Sacrifica PE para tornar as técnicas especiais muito mais eficazes."
-description.ja = "GPを犠牲にして、必殺技の効果を大きく高める"
-description.zh_hans = "牺牲GP，让必杀技的效果大幅提升"
-description.zh_hant = "犧牲GP，讓必殺技的效果大幅提升"
+power = { min = 0, max = 0 }
+name = {
+  en = "Better Guarantee",
+  es = "Mejor garantía",
+  fr = "Meilleure garantie",
+  de = "Bessere Garantie",
+  it = "Garanzia migliore",
+  pt = "Melhor garantia",
+  ja = "ベターギャランティー",
+  zh_hans = "更佳保证",
+  zh_hant = "更佳保證",
+}
+description = {
+  en = "Sacrifices PE to make special moves much more effective.",
+  es = "Sacrifica PE para que las supertécnicas sean mucho más efectivas.",
+  fr = "Sacrifie des PE pour rendre les techniques spéciales bien plus efficaces.",
+  de = "Opfert GP, damit Spezialtechniken viel wirksamer werden.",
+  it = "Sacrifica PE per rendere le tecniche speciali molto più efficaci.",
+  pt = "Sacrifica PE para tornar as técnicas especiais muito mais eficazes.",
+  ja = "GPを犠牲にして、必殺技の効果を大きく高める",
+  zh_hans = "牺牲GP，让必杀技的效果大幅提升",
+  zh_hant = "犧牲GP，讓必殺技的效果大幅提升",
+}
+
+# Every special move of its carrier has 25 % more power.
+[[add.rule]]
+if_option = "stamina_points"
+id = "talent_better_guarantee_power"
+effects = { technique_power = "+25%" }
+
+# He spends PE 50 % faster: the drain multiplier and the spend multiplier of the PE resource (every live second, the
+# keshin end charge, the pe_sacrifice payments), asserted again every second so a PE run that starts after the rule
+# fired still takes it.
+[[add.rule]]
+if_option = "stamina_points"
+id = "talent_better_guarantee_drain"
+on = "VR.Event.Player_Tick"
+cooldown_s = 1
+do = { resource_mult = { key = "VRFW.stamina", mult = "+50%" } }

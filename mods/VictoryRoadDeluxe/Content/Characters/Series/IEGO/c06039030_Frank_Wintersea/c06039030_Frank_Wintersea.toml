@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Frank_Wintersea"
+tags = ["trickster", "veteran"]
+
+[edit.model]
+colours = { hair = "#A7967A", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 248, control = 194, technique = 158, pressure = 181, physical = 243, intelligence = 200, agility = 238, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Thiefs_Eye" = 1,
+  "VR.Technique.Spin_Out" = 13,
+  "VR.Technique.Burning_Bomb" = 24,
+  "VR.Technique.Wall_Of_Atlantis" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Winter Sea",
+  es = "Mar en invierno",
+  fr = "Mer en hiver",
+  de = "Wintermeer",
+  it = "Mare d'inverno",
+  pt = "Mar no inverno",
+  ja = "冬の海",
+  zh_hans = "冬日之海",
+  zh_hant = "冬日之海",
+}
+effects = { rival_tension = "-2", on = "VR.Event.Block_Won" }

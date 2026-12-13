@@ -22,30 +22,6 @@ VictoryRoadDeluxe.move_icons.SPRITE[8] = @crc:victoryroaddeluxe_icon_keeper_clea
 VictoryRoadDeluxe.move_icons.ORDER_KEY = {[1] = "move_badges.long_shot", [2] = "move_badges.counter_shot",
   [4] = "move_badges.shot_block", [8] = "move_badges.keeper_clear"}
 
--- Derives the mask from the game's own flags (no technique engine answer).
-function VictoryRoadDeluxe.move_icons.derive(skill)
-  local B = VRFW.move_badges
-  local cat = B.category(skill)
-  local m = 0
-  if cat == 1 then
-    if B.flag(skill, 4) then
-      m = m + 1
-    end
-    if B.flag(skill, 16) then
-      m = m + 2
-    end
-  elseif cat == 3 then
-    if B.flag(skill, 16) then
-      m = 4
-    end
-  elseif cat == 4 then
-    if B.flag(skill, 2) then
-      m = 8
-    end
-  end
-  return m
-end
-
 function VictoryRoadDeluxe.move_icons.mask(skill)
   if type(skill) ~= "number" or skill == 0 then
     return 0
@@ -55,12 +31,16 @@ function VictoryRoadDeluxe.move_icons.mask(skill)
     return c
   end
   local known, mask = VRFW.host.command(VictoryRoadDeluxe.move_icons.CMD, skill)
-  local m
-  if known == true and type(mask) == "number" then
-    m = mask
-  else
-    m = VictoryRoadDeluxe.move_icons.derive(skill)
+  if known ~= true or type(mask) ~= "number" then
+    -- no mask is made up: without the technique engine's answer the move shows no badge, and is asked again next time
+    if not VictoryRoadDeluxe.move_icons.unanswered then
+      VictoryRoadDeluxe.move_icons.unanswered = true
+      VRFW.logger.new("VictoryRoadDeluxe move icons").warn("CMND_VRFW_MOVE_ICONS gave no mask (ready:", tostring(known),
+        "): moves show no badge until it answers")
+    end
+    return 0
   end
+  local m = mask
   for _, b in ipairs(VictoryRoadDeluxe.move_icons.BITS) do
     if m % (b * 2) >= b and VictoryRoadDeluxe.move_icons.SPRITE[b] == nil then
       m = m - b
@@ -127,7 +107,7 @@ if VictoryRoadDeluxe.move_icons.registered == nil then
     })
   end
   -- The badge strip slots 2 and 3 of this mod's move plates: the technique board rows, the Builds screen's plates and
-  -- the move panel row (Interface/Menus/SkillBoard/move_badge_slots.toml), the Spirit page row (Interface/Menus/Spirit/
+  -- the move panel row (Features/SkillBoard/Menus/move_badge_slots.toml), the Spirit page row (Features/Spirit/Menus/
   -- move_badge_slots.toml) and the miximax pair panel's plate (Features/Spirit/Menus/pair_panel.toml).
   table.insert(VRFW.move_badge_providers, {
     id = "VictoryRoadDeluxe.badge_slots",

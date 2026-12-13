@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar01"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_2"
 
-[edit.moves]
-whs01580 = 1  # Doom Dive Drive
-whs01170 = 1  # Gunshot
-who01160 = 1  # Burning Bomb
-whd00320 = 1  # Supreme Spin
-
-[[edit.cards]]
-id = "edit_avatar01"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Gunshot" = 1,
+  "VR.Technique.Burning_Bomb" = 1,
+  "VR.Technique.Supreme_Spin" = 1,
+}

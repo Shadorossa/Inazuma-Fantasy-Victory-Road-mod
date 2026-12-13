@@ -141,6 +141,13 @@ Shared.PHASE_NAME = PHASE_NAME
 Shared.ROSTER_VERSION = ROSTER_VERSION
 Shared.BLOB = BLOB
 Shared.FILTER_BLOB = FILTER_BLOB
+-- the save stores of the two documents (JSON, per save slot): none kept = nil / an empty table
+Shared.ROSTER_STORE = VRFW.save.doc.new(BLOB, {
+  pretty = true, aside = false, log = "VictoryRoadDeluxe.BattleBayDraft", default = function() return nil end,
+})
+Shared.FILTER_STORE = VRFW.save.doc.new(FILTER_BLOB, {
+  pretty = true, aside = false, log = "VictoryRoadDeluxe.BattleBayDraft", default = function() return {} end,
+})
 Shared.FILTER_ROWS = FILTER_ROWS
 Shared.GENDER_ALL = GENDER_ALL
 Shared.GENDER_MALE = GENDER_MALE

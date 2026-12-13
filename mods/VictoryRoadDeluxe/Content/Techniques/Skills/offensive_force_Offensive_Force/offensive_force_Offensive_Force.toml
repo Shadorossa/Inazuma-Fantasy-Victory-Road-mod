@@ -1,32 +1,46 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "offensive_force"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Offensive_Force"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff19"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Offensive Force"
-name.es = "Fuerza ofensiva"
-name.fr = "Force offensive"
-name.de = "Offensivkraft"
-name.it = "Forza offensiva"
-name.pt = "Força ofensiva"
-name.ja = "オフェンスフォース"
-name.zh_hans = "进攻之力"
-name.zh_hant = "進攻之力"
-description.en = "Raises the power of the team's attacking duels (dribbles, power charges...) by 5%. Several holders do not stack."
-description.es = "Aumenta un 5 % el poder de los duelos ofensivos del equipo (regates, cargas de potencia...). No se acumula."
-description.fr = "Augmente de 5 % la puissance des duels offensifs de l'équipe (dribbles, charges en force...). Ne se cumule pas entre joueurs."
-description.de = "Erhöht die Kraft der Offensivduelle des Teams (Dribblings, Kraftangriffe ...) um 5 %. Mehrere Träger addieren sich nicht."
-description.it = "Aumenta del 5% la potenza dei duelli offensivi della squadra (dribbling, cariche di potenza...). Non si somma tra giocatori."
-description.pt = "Aumenta em 5% o poder dos duelos ofensivos do time (dribles, cargas de potência...). Não acumula."
-description.ja = "チーム全員の攻撃側デュエル（ドリブル等）の威力が５％アップ。複数いても重ならない"
-description.zh_hans = "全队进攻对决（盘带、强力冲撞等）的威力提升5%，不与其他拥有它的球员叠加"
-description.zh_hant = "全隊進攻對決（盤帶、強力衝撞等）的威力提升5%，不與其他擁有它的球員疊加"
+power = { min = 0, max = 0 }
+name = {
+  en = "Offensive Force",
+  es = "Fuerza ofensiva",
+  fr = "Force offensive",
+  de = "Offensivkraft",
+  it = "Forza offensiva",
+  pt = "Força ofensiva",
+  ja = "オフェンスフォース",
+  zh_hans = "进攻之力",
+  zh_hant = "進攻之力",
+}
+description = {
+  en = "Raises the power of the team's attacking duels (dribbles, power charges...) by 5%. Several holders do not stack.",
+  es = "Aumenta un 5 % el poder de los duelos ofensivos del equipo (regates, cargas de potencia...). No se acumula.",
+  fr = "Augmente de 5 % la puissance des duels offensifs de l'équipe (dribbles, charges en force...). Ne se cumule pas entre joueurs.",
+  de = "Erhöht die Kraft der Offensivduelle des Teams (Dribblings, Kraftangriffe ...) um 5 %. Mehrere Träger addieren sich nicht.",
+  it = "Aumenta del 5% la potenza dei duelli offensivi della squadra (dribbling, cariche di potenza...). Non si somma tra giocatori.",
+  pt = "Aumenta em 5% o poder dos duelos ofensivos do time (dribles, cargas de potência...). Não acumula.",
+  ja = "チームの攻撃側デュエルの威力５％アップ。重複しない",
+  zh_hans = "全队进攻对决威力提升5%，不可叠加",
+  zh_hant = "全隊進攻對決威力提升5%，不可疊加",
+}
+
+# «Fuerza ofensiva»: the attacking side of every focus duel (the basic duel value: dribbles, power charges...) and the
+# dribble techniques of a team where a player on the pitch carries it. One copy counts (team_carries).
+[[add.rule]]
+id = "talent_offensive_force_duel"
+on = "VR.Event.Duel_Power:attack"
+when = { team_carries = ["VictoryRoadDeluxe.Technique.Offensive_Force"] }
+do = { power_mult = "${config.talents.offensive_force.power_mult}" }
+
+[[add.rule]]
+id = "talent_offensive_force_moves"
+effects = { dribble_power = "${config.talents.offensive_force.power_mult}", if = { team_carries = "VictoryRoadDeluxe.Technique.Offensive_Force" } }

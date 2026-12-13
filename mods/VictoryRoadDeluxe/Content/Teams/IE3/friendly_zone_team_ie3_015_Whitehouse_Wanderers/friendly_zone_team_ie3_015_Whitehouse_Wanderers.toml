@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_001_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_001_Formation"
 level = 26
-roster = "exact"
-name = { all = "Whitehouse Wanderers", es = "Los Picapleitos", fr = "Les Avocaillons", de = "Die Winkeladvokaten", it = "Gli Azzeccagarbugli", pt = "Os Advogados de Porta", ja = "ホワイトハウス・ワンダラーズ", zh_hans = "白宫流浪者", zh_hant = "白宮流浪者" }
-[[add.member]]
-card = "c03037960"
-loadout = 0  # Dee Tarrant · GK
-[[add.member]]
-card = "c03037970"
-loadout = 0  # Lee Bartarian · DF
-[[add.member]]
-card = "c03037990"
-loadout = 0  # Ewan Envoi · MF
-[[add.member]]
-card = "c03038000"
-loadout = 0  # Jen DeRites · FW
-[[add.member]]
-card = "c03037980"
-loadout = 0  # Amir Rika · FW
+name = {
+  all = "Whitehouse Wanderers",
+  es = "Los Picapleitos",
+  fr = "Les Avocaillons",
+  de = "Die Winkeladvokaten",
+  it = "Gli Azzeccagarbugli",
+  pt = "Os Advogados de Porta",
+  ja = "ホワイトハウス・ワンダラーズ",
+  zh_hans = "白宫流浪者",
+  zh_hant = "白宮流浪者",
+}
+members = [
+  { card = "VR.Character.Dee_Tarrant", techniques = "own" },
+  { card = "VR.Character.Lee_Bartarian", techniques = "own" },
+  { card = "VR.Character.Ewan_Envoi", techniques = "own" },
+  { card = "VR.Character.Jen_Derites", techniques = "own" },
+  { card = "VR.Character.Amir_Rika", techniques = "own" },
+]

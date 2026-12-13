@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Caleb_Stonewall@GO3"
+tags = ["captain", "rebel"]
+
+[edit.base]
+birthday = { month = 2, day = 8 }
+
+[edit.model]
+colours = { hair = "#61492F", face = "#F8C89A", iris = "#445C4E", skin = "#F8C89A" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 306, control = 282, technique = 259, pressure = 208, physical = 173, intelligence = 282, agility = 170, freedom = 105 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = { level = 1, grade = 1 },
+  "VR.Technique.Foul_Offence_2" = 1,
+  "VR.Technique.Field_Of_Force" = 1,
+  "VR.Technique.Emperor_Penguin_No_3" = 50,
+}
+
+[edit.passive]
+name = {
+  en = "Tackle for Justice",
+  es = "Entrada por la justicia",
+  fr = "Tacle pour la justice",
+  de = "Tackling für Gerechtigkeit",
+  it = "Entrata per la giustizia",
+  pt = "Carrinho pela justiça",
+  ja = "正義のタックル",
+  zh_hans = "正义铲断",
+  zh_hant = "正義鏟斷",
+}
+effects = { tension = "+2", on = { event = "VR.Event.Foul_Suffered", by = "teammate" }, if = { on_pitch = "japan_resistance" }, stack = { max = 3, per = "half" } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Rebel"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Rebel"

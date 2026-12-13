@@ -1,29 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · mountain
 [[edit]]
-id = "npc2521"  # npc2521
+id = "npc2521"
 
-[edit.moves]
-who00140 = 13  # Bewildered
-whd00670 = 20  # Stone Prison
-whd00430 = 38  # Body Shield
-who01030 = 38  # Sword of the King
+[edit.model]
+colours = { hair = "#644C45", face = "#FFC9A2", iris = "#37271B", skin = "#FFC9A2" }
 
-[[edit.cards]]
-id = "npc2521"  # DF/MF · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 186, control = 194, technique = 190, pressure = 227, physical = 235, intelligence = 262, agility = 197, freedom = 140 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "npc2521"
-hair = "#644C45"
-face = "#FFC9A2"
-iris = "#37271B"
-skin = "#FFC9A2"
+[edit.skills]
+techniques = {
+  "VR.Technique.Bewildered" = 13,
+  "VR.Technique.Stone_Prison" = 20,
+  "VR.Technique.Body_Shield" = 38,
+  "VR.Technique.Sword_Of_The_King" = 38,
+}

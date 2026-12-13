@@ -1,0 +1,54 @@
+type = "VRFW.Series"
+# The «Inazuma Eleven Cross» series (docs/framework/series.md; files name it VictoryRoadDeluxe.Series.IECross), the
+# first after the game's nine: its bank tab and its tab on the first page of the player album's «Juego» bar, after
+# Victory Road, with the tab icons icon.png and icon_off.png beside this file. Members are the characters whose
+# chara_base team_1, team_2 or team_3 is the series' own belong team (`cross_belong_team` names it); a character of a
+# Cross team has that team's belong team in team_1 (`belong_team = true` in the team's file, Content/Teams/IECross).
+# exclusive = true lists them in «All» and their own tab only. Its name, icons and order also make its free-match tab
+# ([add.free_match] below) and its Estadio BB season (docs/framework/bb-pages.md §2.3).
+
+[[add]]
+name = {
+  en = "Inazuma Eleven Cross",
+  es = "Inazuma Eleven Cross",
+  fr = "Inazuma Eleven Cross",
+  de = "Inazuma Eleven Cross",
+  it = "Inazuma Eleven Cross",
+  pt = "Inazuma Eleven Cross",
+  ja = "イナズマイレブン クロス",
+  zh_hans = "闪电十一人 Cross",
+  zh_hant = "閃電十一人 Cross",
+}
+belong_team = true  # its members come by its own belong team
+exclusive = true
+
+# Its free-match tab (tab `cross`, first after the game's nine): the games of the Cross board piece, with their classes;
+# the anniversary battle (8) takes its level from options.toml.
+[add.free_match]
+pieces = ["cross_piece"]
+difficulties = [
+  { difficulty = 6, level = 7 },
+  { difficulty = 7, level = 31 },
+  { difficulty = 8 },
+  { difficulty = 9 },
+]
+
+# The album's «Equipo» pages of the series (BasicQOL, owner 2026-12-08: each Cross team page shows its full roster):
+# Raimon (Cross), the Cross teams in the Cross tab's order, then Japan 2026, each with the Cross characters of its
+# belong team (the team's `belong_team`); the Cross characters of no team stay on the page of the series' belong team.
+[add.album]
+teams = [
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Raimon", belong = "cross_raimon_belong_team" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Royal_Academy", belong = "cross_royal_academy_belong_team" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Ramen_Kidokawa" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Ramen_Akihabara" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Ramen_Raimon_Ob" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Kaizoku_Occult" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Kaizoku_Nose" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Kaizoku_Ij", belong = "cross_inazuma_national_pirates_belong_team" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Shin_Mikage" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Shin_Zeus", belong = "cross_shin_zeus_belong_team" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Pierrot_Kfc" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Pierrot_Chaos", belong = "cross_chaos_circus_belong_team" },
+  { team = "VictoryRoadDeluxe.Team.Ct_Cx_Japan_2026" },
+]

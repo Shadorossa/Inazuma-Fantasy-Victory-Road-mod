@@ -1,3 +1,4 @@
+-- vrfw: budget = 5000000, memory_kb = 32768
 -- The skill board's runtime (Features/SkillBoard/Features_skill_board.toml): each player's six match moves, kept in the slot's
 -- skill_board.json through the framework's card moves book, and his Spirit and Mix rows, kept by the Spirit part's slot
 -- store (Features/Spirit/Scripts/spirit_slots.lua); the retail board is never read or written.
@@ -78,19 +79,26 @@ local function upgrade(hdl, card, level, e)
   return changed
 end
 
--- The club's uses of each move by the board entries (lib/club_uses.lua): built from the whole book at the first count
--- after each read of the document, then kept in step with every entry the book stores (the book's changed rule); nil
--- until the first count. Until 2026-11-24 the whole book was walked again at every menu opened and after every
--- placement (49 ms on a 3600-player save at each picker opening).
+-- The club's uses of each move by the board entries (lib/club_uses.lua): built from the whole book over the frames
+-- after each slot load (a job, BOOK_USES_JOB), or at the first count when that job has not ended yet, then kept in step
+-- with every entry the book stores (the book's changed rule); nil until then. Until 2026-11-24 the whole book was walked
+-- again at every menu opened and after every placement (49 ms on a 3600-player save at each picker opening); until
+-- 2026-12-11 the first picker opening of a session walked it (CanPlace 62 ms, owner log 21:41:57).
 local BOOK_USES = nil
+-- the uses the job is building now (kept in step with stored entries too), nil when no job builds
+local BUILDING_USES = nil
+-- the job that builds BOOK_USES after a slot load
+local BOOK_USES_JOB = "skill board club uses"
 
 -- the book's changed rule: entry `e` of saved player `hdl` was stored
 local function entry_stored(hdl, e)
-  if BOOK_USES then Uses.set(BOOK_USES, hdl, e.card, Rules.club_moves(e.moves, e.learned)) end
+  for _, t in ipairs({ BOOK_USES or false, BUILDING_USES or false }) do
+    if t then Uses.set(t, hdl, e.card, Rules.club_moves(e.moves, e.learned)) end
+  end
 end
 
 local BOOK = VRFW.card_moves.book.open(DOCUMENT, { start = start, upgrade = upgrade, version = ENTRY_VERSION, log = "skill board",
-  changed = entry_stored, read = function() BOOK_USES = nil end })
+  changed = entry_stored, read = function() BOOK_USES, BUILDING_USES = nil, nil end })
 
 local function handle_arg(v) return u32(VRFW.value.number(v, 0)) end
 
@@ -147,7 +155,7 @@ local function board_state(hdl, card, level)
   return board
 end
 
---- CMND_VICTORYROADDELUXE_BOARD_READ(handle) -> true, open slots, move 1..6, Spirit, Mix | false, reason
+--- CMND_VICTORYROADDELUXE_BOARD_READ(handle) -> true, open slots, move 1..MOVE_SLOTS, Spirit, Mix | false, reason
 function Board.Read(handle)
   local hdl = handle_arg(handle)
   local card, level = player(hdl)
@@ -155,8 +163,11 @@ function Board.Read(handle)
   if not Rules.rules() then return false, "off" end
   local e, why = entry(hdl)
   if not e then return false, why end
-  local m = e.moves
-  return true, Rules.open_slots(card, level, hdl), m[1], m[2], m[3], m[4], m[5], m[6], row_move("spirit", hdl), row_move("mix", hdl)
+  local n = Rules.MOVE_SLOTS
+  local answer = { true, Rules.open_slots(card, level, hdl) }
+  for slot = 1, n do answer[2 + slot] = e.moves[slot] end
+  answer[n + 3], answer[n + 4] = row_move("spirit", hdl), row_move("mix", hdl)
+  return table.unpack(answer, 1, n + 4)
 end
 
 --- CMND_VICTORYROADDELUXE_BOARD_SLOT_LEVEL(handle, slot 1..6) -> the player level the slot opens at (0 = no such slot)
@@ -292,18 +303,48 @@ local function club_copies(move)
   return copies
 end
 
--- The board entries' uses (BOOK_USES), built from the whole book when there are none; nil while the game holds no saved player.
-local function book_uses()
-  if BOOK_USES then return BOOK_USES end
-  local t = Uses.new()
+-- The board entries' uses of the whole book set in `t`, nil while the game holds no saved player; `step` runs after
+-- each entry (the job's VRFW.job.step).
+local function build_uses(t, step)
   local walked = BOOK:walk(function(hdl, e)
     Uses.set(t, hdl, e.card, Rules.club_moves(e.moves, e.learned))
+    if step then step() end
     return false
   end)
-  if walked == nil then return nil end
-  BOOK_USES = t
-  return t
+  return walked ~= nil and t or nil
 end
+
+-- The board entries' uses (BOOK_USES), built from the whole book when there are none; nil while the game holds no saved player.
+local function book_uses()
+  -- the job's walk ends now when it has not yet (BOOK_USES_JOB)
+  if not BOOK_USES and VRFW.job.running(BOOK_USES_JOB) then VRFW.job.finish(BOOK_USES_JOB) end
+  if not BOOK_USES then
+    BOOK_USES, BUILDING_USES = build_uses(Uses.new(), nil), nil
+  end
+  return BOOK_USES
+end
+
+-- After a slot load the uses are built a stretch per frame, so the first picker opening finds them ready; a read of
+-- the document meanwhile (BUILDING_USES dropped) ends the job without a result.
+VRFW.on("save:slot_load", function()
+  if BOOK_USES or VRFW.job.running(BOOK_USES_JOB) then return nil end
+  VRFW.job.start(BOOK_USES_JOB, function()
+    -- an entry stored while the walk runs is set in the same table (entry_stored), before or after the walk reads it
+    local building = Uses.new()
+    BUILDING_USES = building
+    local t = build_uses(building, VRFW.job.step)
+    if BUILDING_USES == building then
+      if not BOOK_USES and t then BOOK_USES = t end
+      BUILDING_USES = nil
+    end
+  end)
+  return nil
+end)
+VRFW.on("game:reset", function()
+  VRFW.job.cancel(BOOK_USES_JOB)
+  BUILDING_USES = nil
+  return nil
+end)
 
 -- { [handle] = card } of the saved players, read once per menu opened; the Spirit part's rows' uses (ROW_USES): a
 -- stored Spirit or Mix row that is not the player's own move, read once per menu opened and after each placement
@@ -633,10 +674,15 @@ local function learn_reached_set_moves(hdl)
   local card, level = player(hdl)
   local e = card and BOOK:entry(hdl)
   if not e then return false end
+  local board = e.board
   local followed = follow_board(hdl, card, e)
   local moves, learned = Rules.learn_set_moves(card, level, e.moves, e.learned, hdl)
-  if not moves or (#learned == 0 and not followed) then return false end
-  local ok, why = BOOK:set_moves(hdl, moves, learned)
+  if not moves or (#learned == 0 and not followed) then
+    -- the board the entry follows now is stored even when no move changed (each entry read is a new table)
+    if e.board ~= board then BOOK:put(hdl, e) end
+    return false
+  end
+  local ok, why = BOOK:set_moves(hdl, moves, learned, e)
   if not ok then return nil, why end
   return true
 end
@@ -656,7 +702,9 @@ VRFW.on("save:slot_load", function(ev)
   stored_moves_followed = ev ~= nil and ev.after_load == true
   return nil
 end)
-VRFW.on("game:reset", function()
+-- a reset that keeps the game (ev.game_kept = 1: the same players come back, no slot load follows) keeps following
+VRFW.on("game:reset", function(ev)
+  if ev ~= nil and ev.game_kept == 1 then return nil end
   level_ups_followed, stored_moves_followed = false, false
   return nil
 end)
@@ -670,10 +718,26 @@ local function object_handle(object, f)
 end
 
 -- the rebuilt or written list of saved player `hdl`: a held player learns the set moves his level reaches
+-- The card and level of each player whose last followed rebuild learned nothing new: his next rebuilds at the same card
+-- and level are not walked again (the game rebuilds the same lists many times a second in some menus). Forgotten at
+-- every menu opening (a board change of the avatar comes from a menu), slot load and reset.
+local settled = {}
+local function forget_settled()
+  settled = {}
+  return nil
+end
+VRFW.on("menu:open:post", forget_settled)
+VRFW.on("save:slot_load", forget_settled)
+VRFW.on("game:reset", forget_settled)
+
 local function follow_player(hdl)
   if hdl == 0 then return end
   if not VRFW.card_moves.is_held(hdl) and not (stored_moves_followed and BOOK:saved(hdl) and BOOK:hold(hdl)) then return end
+  local card, level = player(hdl)
+  local stamp = card and (card .. ":" .. level) or nil
+  if stamp ~= nil and settled[hdl] == stamp then return end
   local learned, why = learn_reached_set_moves(hdl)
+  settled[hdl] = learned == false and stamp or nil
   -- a match holds its own lists: the set move is learned at the next rebuild after it
   if learned == nil and why ~= "in_match" then warn(string.format("player %s: set move not learned (%s)", hex(hdl), tostring(why))) end
 end

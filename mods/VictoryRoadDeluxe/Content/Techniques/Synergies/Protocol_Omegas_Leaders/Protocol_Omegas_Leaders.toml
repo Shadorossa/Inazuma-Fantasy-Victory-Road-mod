@@ -1,0 +1,17 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Protocol_Omegas_Leaders"
+category = "zone"
+requires = {
+    nexus = ["VR.Character.Alpha@GO2", "VR.Character.Beta@GO2", "VR.Character.Gamma@GO2"],
+    pool = ["VR.BelongTeam.Protocol_Omega", "VR.BelongTeam.Protocol_Omega_2_0", "VR.BelongTeam.Protocol_Omega_3_0"],
+    min = 2,
+}
+effects = {
+    main = [
+        { focus_at = "+10%", if = { zone = "own_half" } },
+        { affinity = "+5%" },
+    ],
+    secondary = { shot_at = "+3%", if = { zone = "own_half" } },
+}

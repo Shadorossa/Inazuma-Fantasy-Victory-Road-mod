@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Conrado_Pottinger"
+tags = ["striker", "beast"]
+
+[edit.model]
+colours = { hair = "#12262F", face = "#A26854", iris = "#C2995B", skin = "#A26854" }
+
+[edit.param]
+stats = { kick = 270, control = 236, technique = 204, pressure = 174, physical = 231, intelligence = 177, agility = 197, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Scorching_Tackle" = 13,
+  "VR.Technique.Cross_Drive" = 20,
+  "VR.Technique.Acrobatic_Keep" = 30,
+  "VR.Technique.Patriot_Shot" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Crossroads",
+  es = "Cruce de caminos",
+  fr = "Carrefour",
+  de = "Scheideweg",
+  it = "Crocevia",
+  pt = "Encruzilhada",
+  ja = "岐路",
+  zh_hans = "十字路口",
+  zh_hant = "十字路口",
+}
+effects = { kick = "+4%", on = { event = "VR.Event.Goal", by = "mountain" }, stack = { max = 3, per = "half" } }

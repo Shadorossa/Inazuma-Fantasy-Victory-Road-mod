@@ -1,0 +1,327 @@
+type = "VRFW.Framework.Migration"
+# The tunables that one behaviour rule alone read are now written in that rule, so a player's config.toml override of them
+# has no reader and is removed.
+number = 3301
+id = "VictoryRoadDeluxe.rule_tunables_removed"
+description = "The config overrides of the values that are now written in their rule are removed"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.focus_tension.hard_loss"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.focus_tension.hard_loss"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.focus_tension.hard_win"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.focus_tension.hard_win"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.generic_auras.armour.cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.generic_auras.armour.cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.rival_power_action_foul.mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.rival_power_action_foul.mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.block_sense.speed_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.block_sense.speed_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.critical.chance_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.critical.chance_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.critical.rival_chance_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.critical.rival_chance_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.elemental_charge.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.elemental_charge.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.eternal_armour.time_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.eternal_armour.time_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.fair_play_foul_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.fair_play_foul_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.full_throttle.speed_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.full_throttle.speed_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.hard_worker.max_goals"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.hard_worker.max_goals"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.hard_worker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.hard_worker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.narrow_shot.block_range2_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.narrow_shot.block_range2_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.narrow_shot.chain_range_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.narrow_shot.chain_range_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.never_give_up.stat_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.never_give_up.stat_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.recovery.down_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.recovery.down_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.rewards.exp_percent"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.rewards.exp_percent"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.rewards.friendship_share"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.rewards.friendship_share"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.saving.cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.saving.cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.shock_absorber.gauge_damage_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.shock_absorber.gauge_damage_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.shot_blocker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.shot_blocker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.shot_chainer.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.shot_chainer.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.shot_force.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.shot_force.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.spirit_breaker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.spirit_breaker.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.spirit_breaker.x_power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.spirit_breaker.x_power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.spirit_hunter.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.spirit_hunter.power_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.spirit_saver.peg_cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.spirit_saver.peg_cost_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.spirit_saver.time_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.spirit_saver.time_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.tension_plus.max_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.tension_plus.max_points"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.wide_shot.block_range2_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.wide_shot.block_range2_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.wide_shot.chain_range_mult"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.wide_shot.chain_range_mult"

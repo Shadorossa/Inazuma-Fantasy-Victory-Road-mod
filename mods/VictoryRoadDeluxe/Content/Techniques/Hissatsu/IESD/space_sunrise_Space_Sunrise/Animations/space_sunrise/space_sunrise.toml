@@ -1,6 +1,5 @@
 type = "VRFW.Animation"
 read_order = "SDSeries"
-schema = 2
 owner = "match"
 # The cut-in of Space Sunrise: the SD move's three shots (171311700) on Photon Crash's event (ev62_00290), paced like a
 # Victory Road block cut-in (owner-approved preview, scratch side D:/agents/spacesunrise/sunrise_plan.py). Shot A is
@@ -12,7 +11,7 @@ owner = "match"
 
 [[add]]
 id = "space_sunrise"
-base = "whd00290"
+base = "VR.Technique.Photon_Crash"
 game_id = "ev62_86029"
 # The move sound effect is Photon Crash's spliced to the three shots (Sounds/space_sunrise.toml).
 sound_cue = "ev62_86029_me"
@@ -24,19 +23,19 @@ cuts = [
 ]
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.space_sunrise"
+event = "VictoryRoadDeluxe.Technique.Space_Sunrise"
 cut = "c0010"
 glb = "cameras.glb"
 action = "camera:c0010"
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.space_sunrise"
+event = "VictoryRoadDeluxe.Technique.Space_Sunrise"
 cut = "c0020"
 glb = "cameras.glb"
 action = "camera:c0020"
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.space_sunrise"
+event = "VictoryRoadDeluxe.Technique.Space_Sunrise"
 cut = "c0030"
 glb = "cameras.glb"
 action = "camera:c0030"
@@ -44,7 +43,7 @@ action = "camera:c0030"
 # Shot A: the rival dribbles toward the user (ev62_00050 c0100, its rival s01: the steady stretch, frames 0-59, two full
 # step cycles, the root advancing all along; slowed evenly with the shot), centred on Photon Crash's rival spot.
 [[VRFW.AnimationCut]]
-event = "VictoryRoadDeluxe.space_sunrise"
+event = "VictoryRoadDeluxe.Technique.Space_Sunrise"
 cut = "c0010"
 actor = "s01"
 source = { event = "ev62_00050", cut = "c0100", actor = "s01" }

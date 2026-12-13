@@ -1,0 +1,17 @@
+type = "VRFW.Framework.Migration"
+# Keeper recovery picks the recoverable share of a hit by the hit's size (owner 2026-12-11, [config.keeper_recovery]
+# damage_shares): the bar-height `zones` have no reader, so a player's config.toml override of them is removed.
+number = 3201
+id = "VictoryRoadDeluxe.keeper_recovery_zones_removed"
+description = "The config overrides of keeper_recovery.zones are removed (the share now follows the hit's size)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.keeper_recovery.zones"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.keeper_recovery.zones"

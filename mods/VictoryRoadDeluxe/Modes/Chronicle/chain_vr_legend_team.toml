@@ -1,6 +1,5 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
 language = "es"
 
 # The Victory Road saga's Taisen Route (owner 2026-11-25): the twelve retail legendary battles of the Victory Road
@@ -13,37 +12,38 @@ language = "es"
 [[VRFW.RouteNode]]
 Name = "vr_chain_legend"
 Slot = 340  # extended slot (framework save, route-board.md §6)
-After = "fbtl_cro09_060_010"
+After = "VR.Match.Raimon@VR"
 AfterWon = [1]  # its Cronica battle won (Raimon, the last match piece of the Victory Road saga)
-Beside = "fbtl_cro09_060_010"  # piece (10, 7): the pad by the riverside pitch
+Beside = "VR.Match.Raimon@VR"  # piece (10, 7): the pad by the riverside pitch
 Dir = "RD"  # a free side of the piece (move graph)
 Pos = [11.5, 5.5]  # on the Victory Road story map (routeMapType 2, tiles route_map_vRC): the town block right of Raimon's pad, checked on that art
-Fit = false  # the fit rule reads the main map's art only: this board is the Victory Road map
-Road = "none"  # the build draws roads on the main board only (route-board.md); the node stands on the map art
+Fit = false  # the declared point is kept: it was checked on the Victory Road map's art
 Team = "tm_cro_victory_0600"
-TemplateGame = "fbtl_cro09_060_010"
+TemplateGame = "VR.Match.Raimon@VR"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_vr_legend.png"  # Harper Evans (VR c11020010) gold bust (chain_icon_build.py --vr-bust c11020010 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_vr_legend/chain_vr_legend.png"  # Harper Evans (VR c11020010) gold bust (chain_icon_build.py --vr-bust c11020010 --era-kit)
 Chain = "vr_legend"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Leyendas de Victory Road"
-Title.en = "Victory Road Legends"
-Title.fr = "Légendes de Victory Road"
-Title.de = "Victory-Road-Legenden"
-Title.it = "Leggende di Victory Road"
-Title.pt = "Lendas de Victory Road"
-Title.ja = "ヴィクトリーロードの伝説の対戦"
-Title.zh_hans = "胜利之路传说"
-Title.zh_hant = "勝利之路傳說"
+Title = {
+  en = "Victory Road Legends",
+  es = "Leyendas de Victory Road",
+  fr = "Légendes de Victory Road",
+  de = "Victory-Road-Legenden",
+  it = "Leggende di Victory Road",
+  pt = "Lendas de Victory Road",
+  ja = "ヴィクトリーロードの伝説の対戦",
+  zh_hans = "胜利之路传说",
+  zh_hant = "勝利之路傳說",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): the node's own match stadium (s01g001) seen from
 # above at its match's default light, the stands empty (chain_stadium_picture.py --map s01g001 --view 35,45,20,82).
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro09_060_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.Raimon@VR"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c11020010"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Harper_Evans@Victory_Road"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 7.0  # metres per column: every tile of the 7 x 3 hex board inside the visible area (chain_layout.rs overlay check; 8.0 and up put the bottom row out)
@@ -53,21 +53,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "vr_legend"
-TemplateGame = "fbtl_cro09_060_010"
+TemplateGame = "VR.Match.Raimon@VR"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Leyendas de Victory Road"
-Title.en = "Victory Road Legends"
-Title.fr = "Légendes de Victory Road"
-Title.de = "Victory-Road-Legenden"
-Title.it = "Leggende di Victory Road"
-Title.pt = "Lendas de Victory Road"
-Title.ja = "ヴィクトリーロードの伝説の対戦"
-Title.zh_hans = "胜利之路传说"
-Title.zh_hant = "勝利之路傳說"
+Title = {
+  en = "Victory Road Legends",
+  es = "Leyendas de Victory Road",
+  fr = "Légendes de Victory Road",
+  de = "Victory-Road-Legenden",
+  it = "Leggende di Victory Road",
+  pt = "Lendas de Victory Road",
+  ja = "ヴィクトリーロードの伝説の対戦",
+  zh_hans = "胜利之路传说",
+  zh_hant = "勝利之路傳說",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the GO boards' isometric lattice (owner rule 2026-11-25): every link joins neighbouring cells, one page
 Cols = 7
@@ -227,7 +229,7 @@ Kind = "chest"
 Pos = [6, 3]
 Links = ["l_new1"]
 [[VRFW.Chain.Tile.Reward]]  # supertechnique upgrade (an ability manual or a move VR lacks)
-Item = "abl_000001"
+Item = "VR.Item.New_Possibilities"
 
   # a lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
 [[VRFW.Chain.Tile]]
@@ -245,79 +247,79 @@ Kind = "chest"
 Pos = [3, 3]
 Links = ["l_new2"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_11"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_vr_legend_12"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

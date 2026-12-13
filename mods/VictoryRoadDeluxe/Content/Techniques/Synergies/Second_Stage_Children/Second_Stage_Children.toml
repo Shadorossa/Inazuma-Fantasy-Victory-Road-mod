@@ -1,0 +1,45 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Second_Stage_Children"
+category = "archetype"
+name = {
+  en = "Second Stage Children",
+  es = "Los chicos de la Segunda Fase",
+  fr = "Les enfants de la seconde phase",
+  de = "Die Kinder der Zweiten Stufe",
+  it = "I ragazzi della Seconda Fase",
+  pt = "As crianças da Segunda Fase",
+  ja = "セカンドステージ・チルドレン",
+  zh_hans = "第二阶段儿童",
+  zh_hant = "第二階段兒童",
+}
+requires = {
+    pool = [
+        "VR.BelongTeam.Ragnah", "VR.BelongTeam.Gihl", "VR.BelongTeam.Gahl", "VR.BelongTeam.Zan", "VR.BelongTeam.Lunar_Howl", "VR.BelongTeam.Nosfanatica",
+        "VR.Character.Zanark_Avalonic@GO2", "VR.Character.Fei_Rune@GO2", "VR.Character.Flora@GO2",
+    ],
+    min = 3,
+    without = [
+        "VR.Character.Zanark_Avalonic@GO2_2#Normal", "VR.Character.Zanark_Avalonic@GO2_3#Normal",
+        "VR.Character.Fei_Rune@GO2_2#Normal", "VR.Character.Fei_Rune@GO2_5#Normal",
+    ],
+    hint = {
+      en = "A player from Ragnah",
+      es = "Un jugador de Ragnah",
+      fr = "Un joueur de Ragna",
+      de = "Ein Spieler von Ragna",
+      it = "Un giocatore di Lagoon",
+      pt = "Um jogador de Ragna",
+      ja = "ザ・ラグーンの選手",
+      zh_hans = "拉古那尔队的球员",
+      zh_hant = "拉古那爾隊的球員",
+    },
+}
+effects = {
+    main = [
+        { tension_gain = "+20%", if = { archetype = "VR.Archetype.Tension" } },
+        { tension_loss = "-5%" },
+    ],
+    secondary = { move_speed = "+5%" },
+}

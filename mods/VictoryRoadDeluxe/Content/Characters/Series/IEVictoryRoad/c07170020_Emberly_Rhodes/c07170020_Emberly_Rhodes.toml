@@ -1,118 +1,105 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "face_12"  # sheet number 12, head c07170020
-template = "stan_proud"
-gender = "female"
-row = "c07170020"
-voice = "none"
+id = "Face_12"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_12"
 short_name_text = "VictoryRoadDeluxe.chara_face_12_short"
 upper_name_text = "VictoryRoadDeluxe.chara_face_12_upper"
 model = 0x3107CE5D
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#E04A65", face = "#FFDECD", iris = "#000000", skin = "#FFDECD", zones = { face = "c07170020_face.png", hair = "c07170020_hair.png" } }
+
+[add.param]
 id = "unused_faces_face_12_card"
-from = "c01000100_5"
+from = "VR.Character.Axel_Blaze@IE1#5"
 rank = 3
 element = "fire"
 position = "fw"
 sub_position = "fw"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c07170020"  # face_12
-hair = "#E04A65"
-face = "#FFDECD"
-iris = "#000000"
-skin = "#FFDECD"
-zones = { face = "c07170020_face.png", hair = "c07170020_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_12"
-text.en = "Emberly Rhodes"
-text.es = "Emberly Rhodes"
-text.fr = "Emberly Rhodes"
-text.de = "Emberly Rhodes"
-text.it = "Emberly Rhodes"
-text.pt = "Emberly Rhodes"
-text.ja = "[緋村/ひむら] [焔/ほむら]"
-text.zh_hans = "绯村 焰"
-text.zh_hant = "緋村 焰"
+text = {
+  en = "Emberly Rhodes",
+  es = "Emberly Rhodes",
+  fr = "Emberly Rhodes",
+  de = "Emberly Rhodes",
+  it = "Emberly Rhodes",
+  pt = "Emberly Rhodes",
+  ja = "[緋村/ひむら] [焔/ほむら]",
+  zh_hans = "绯村 焰",
+  zh_hant = "緋村 焰",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_12_short"
-text.en = "Emberly"
-text.es = "Emberly"
-text.fr = "Emberly"
-text.de = "Emberly"
-text.it = "Emberly"
-text.pt = "Emberly"
-text.ja = "[緋村/ひむら]"
-text.zh_hans = "绯村"
-text.zh_hant = "緋村"
+text = {
+  en = "Emberly",
+  es = "Emberly",
+  fr = "Emberly",
+  de = "Emberly",
+  it = "Emberly",
+  pt = "Emberly",
+  ja = "[緋村/ひむら]",
+  zh_hans = "绯村",
+  zh_hant = "緋村",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_12_upper"
-text.en = "EMBERLY"
-text.es = "EMBERLY"
-text.fr = "EMBERLY"
-text.de = "EMBERLY"
-text.it = "EMBERLY"
-text.pt = "EMBERLY"
-text.ja = "HIMURA"
-text.zh_hans = "HIMURA"
-text.zh_hant = "HIMURA"
+text = {
+  en = "EMBERLY",
+  es = "EMBERLY",
+  fr = "EMBERLY",
+  de = "EMBERLY",
+  it = "EMBERLY",
+  pt = "EMBERLY",
+  ja = "HIMURA",
+  zh_hans = "HIMURA",
+  zh_hant = "HIMURA",
+}
 
 # Emberly Rhodes: own stats and own passive Burning Road (owner 2026-12-03): in the opponent's half: his shot power +6 %
+# cards.stats: own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 kick, +8 agility, -8 pressure, -8 intelligence)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.face_12"
+id = "VictoryRoadDeluxe.Character.Face_12"
+tags = ["striker"]
 
-[[edit.cards]]
-id = "unused_faces_face_12_card"
-growth = "normal"
-stats = { kick = 336, control = 244, technique = 258, pressure = 176, physical = 208, intelligence = 197, agility = 193, freedom = 138 }  # own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 kick, +8 agility, -8 pressure, -8 intelligence)
+[edit.param]
+stats = { kick = 336, control = 244, technique = 258, pressure = 176, physical = 208, intelligence = 197, agility = 193, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "burning_road"
-name.en = "Burning Road"
-name.es = "Camino ardiente"
-name.fr = "Route ardente"
-name.de = "Brennender Pfad"
-name.it = "Strada ardente"
-name.pt = "Estrada ardente"
-name.ja = "燃える道"
-name.zh_hans = "燃烧之路"
-name.zh_hant = "燃燒之路"
-icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
-when = "opponent_half"
-shot_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.face_12"
-tags = ["striker"]
+name = {
+  en = "Burning Road",
+  es = "Camino ardiente",
+  fr = "Route ardente",
+  de = "Brennender Pfad",
+  it = "Strada ardente",
+  pt = "Estrada ardente",
+  ja = "燃える道",
+  zh_hans = "燃烧之路",
+  zh_hant = "燃燒之路",
+}
+effects = { shot_power = "+6%", if = { zone = "rival_half" } }

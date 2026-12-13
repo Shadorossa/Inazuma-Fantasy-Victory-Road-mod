@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Lindalyn_Berny"
+tags = ["striker", "brain"]
+
+[edit.model]
+colours = { hair = "#C9D7D7", face = "#F2C5A6", iris = "#48E4E4", skin = "#F1C4A6" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 335, control = 243, technique = 225, pressure = 173, physical = 217, intelligence = 192, agility = 176, freedom = 136 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Frosticle" = 1,
+  "VR.Technique.Security_Shot" = 13,
+  "VR.Technique.Plasma_Ball" = 20,
+  "VR.Technique.Psi_Arrow" = 30,
+}
+
+[edit.passive]
+name = {
+  en = "Mastermind in the Box's Shadow",
+  es = "Mente en la sombra del área",
+  fr = "Stratège dans l'ombre de la surface",
+  de = "Kopf im Schatten des Strafraums",
+  it = "Mente nell'ombra dell'area",
+  pt = "Mente na Sombra da Área",
+  ja = "ペナルティエリアの影の頭脳",
+  zh_hans = "禁区阴影中的智囊",
+  zh_hant = "禁區陰影中的智囊",
+}
+effects = { shot_power = "+5%", per = "gatekeepers" }

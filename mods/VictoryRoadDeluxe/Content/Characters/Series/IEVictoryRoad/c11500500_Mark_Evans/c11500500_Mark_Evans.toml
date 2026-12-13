@@ -1,0 +1,42 @@
+type = "VRFW.Character"
+
+# GK/FW · mountain
+[[edit]]
+id = "VR.Character.Mark_Evans@Victory_Road"
+tags = ["captain", "wall"]
+
+[edit.base]
+birthday = { month = 8, day = 22 }
+
+[edit.model]
+colours = { hair = "#5D4135", face = "#FAC79C", iris = "#2C1A10", skin = "#FAC79C" }
+
+[edit.param]
+stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.God_Hand" = 13,
+  "VR.Technique.God_Hand_V" = 20,
+  "VR.Technique.God_Catch" = 30,
+  "VR.Technique.Omega_Hand" = 38,
+}
+spirit = { "VR.Keshin.Great_Genie" = 1 }
+
+[edit.passive]
+name = {
+  en = "Defend the Lead",
+  es = "Defender la ventaja",
+  fr = "Défendre l'avance",
+  de = "Die Führung halten",
+  it = "Difendere il vantaggio",
+  pt = "Defender a vantagem",
+  ja = "リードを守る",
+  zh_hans = "捍卫领先",
+  zh_hant = "捍衛領先",
+}
+effects = { shot_block_power = "+2%", if = { third = "last" }, to = "team" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"

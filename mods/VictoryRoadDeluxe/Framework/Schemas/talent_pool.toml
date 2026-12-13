@@ -1,15 +1,23 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.TalentPool type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.TalentPool"
-label = "Talent pool"
-label_es = "Reserva de talentos"
-doc = "The talents a run can give to players, by rarity."
-doc_es = "Los talentos que una partida puede dar a los jugadores, por rareza."
+label = {
+  en = "Talent pool",
+  es = "Reserva de talentos",
+}
+doc = {
+  en = "The talents a run can give to players, by rarity.",
+  es = "Los talentos que una partida puede dar a los jugadores, por rareza.",
+}
 
-[add.entry.Talent]
+[add.entry.Rarity]
+entry_table = "rarity"
+key = { type = "string", required = true, doc = "a rarity of the talents, in order: the n-th takes the n-th talent price ([config.inarogue.run] talent_price) and weight" }
+
+# the main entry, written [[add]]: named like the type's last word
+[add.entry.TalentPool]
 entry_table = "talent"
 key = { type = "string", required = true }
 rarity = { type = "string", required = true }

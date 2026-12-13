@@ -1,67 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_2500_bb"
 name_text = "northern_fang"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s35g001"
+stadium_fallback = "VR.Stadium.Ice_Palace_Arena"
 stadium_image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx"
-tactics = ["wht30130", "wht30190", "wht30260"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s35g001", image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx", image_name = "ev_ch_s35g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_2500"]
-roster = "exact"
+tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Trinity_Force", "VR.Technique.Sandstorm_Skid"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Ice_Palace_Arena", image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx", image_name = "ev_ch_s35g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Northern_Fang"]
 description = 0
-formation = "ie1_0300_formation"
-kit = "GO1_northernfang"
-emblem = "em040026"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Northern_Fang"
+emblem = "VR.Crest.Northern_Fang"
 skills = []
-stadium = "s35g001"
-
-[[add.member]]
-card = "c04015320"
-moves = { whk00640 = 1, whk00660 = 1, whk01020 = 1, whk00790 = 1, wkk00960 = 1 }  # Capoeira Grab, Shot Trap, Negative Feedback, Crystal Barrier, Vritra
-
-[[add.member]]
-card = "c04015330"
-moves = { whd00720 = 1, who00970 = 1, whd00640 = 1, whd00880 = 1, wsd000370 = 1 }  # Mystifying Mist, Transporter Device, Vac Attack, Side Swipe, Dandrol Totem
-
-[[add.member]]
-card = "c04015340"
-moves = { whd01000 = 1, whd01030 = 1, who00940 = 1, who00820 = 1, wkd00830 = 1 }  # Tesla Coil, Magnetism, Spin Out, Warp Step, Kukulkan
-
-[[add.member]]
-card = "c04015350"
-moves = { who00790 = 1, who00930 = 1, whd01230 = 1, whd01050 = 1, wsd000110 = 1 }  # Criss-Cross, Heart Beat, Fancy-Footwork, La Flamme, Buffalo Totem
-
-[[add.member]]
-card = "c04015360"
-moves = { whd00890 = 1, whs01470 = 1, whs00060 = 1, whd00820 = 1, wsd000290 = 1 }  # Great Wall, Doomsword Slash, Dragon Crash, Slice and Dice, Kulupe Totem
-
-[[add.member]]
-card = "c04015370"
-moves = { whd00610 = 1, who00930 = 1, who00170 = 1, whd01320 = 1, wko00480 = 1 }  # Racing Flame, Heart Beat, Mole Fake, Volcanic Flight, Tachyon
-
-[[add.member]]
-card = "c04015380"
-moves = { who00730 = 1, whd00810 = 1, who00040 = 1, whs00400 = 1, wso000310 = 1 }  # Hey Presto, Pancake Defence, Illusory Ball, Emperor Penguin No. 2, Gryphbang Totem
-
-[[add.member]]
-card = "c04015390"
-moves = { whs01960 = 1, whs01980 = 1, who00830 = 1, whd00880 = 1, wko00070 = 1 }  # Jurassic Jaws, Fission and Fusion, Fugue Wave, Side Swipe, Leon
-
-[[add.member]]
-card = "c04015400"
-moves = { whd00800 = 1, who00170 = 1, who00930 = 1, who00690 = 1, wso000460 = 1 }  # Killer Whale, Mole Fake, Heart Beat, Big Ball Trick, Zooma Totem
-
-[[add.member]]
-card = "c04015410"
-moves = { whs01710 = 1, whs01600 = 1, whs01690 = 1, wks00080 = 1 }  # Snowstorm Leopard, Dinosaur Roar, Dark Energy Star, Chione
-
-[[add.member]]
-card = "c04015420"
-captain = true
-moves = { whs01710 = 1, who01050 = 1, whs01600 = 1, whs01690 = 1, wss000400 = 1 }  # Snowstorm Leopard, In-Line Stampede, Dinosaur Roar, Dark Energy Star, Bald Eagle Totem
+stadium = "VR.Stadium.Ice_Palace_Arena"
+captain = "VR.Character.Bracknell_Forge"
+members = [
+  { card = "VR.Character.Brutus_Nastion", techniques = { "VR.Technique.Capoeira_Grab" = 1, "VR.Technique.Shot_Trap" = 1, "VR.Technique.Negative_Feedback" = 1, "VR.Technique.Crystal_Barrier" = 1, "VR.Keshin.Vritra" = 1 } },
+  { card = "VR.Character.Linder_Loper", techniques = { "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Totem.Dandrol" = 1 } },
+  { card = "VR.Character.Jude_Osbourne", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Magnetism" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Warp_Step" = 1, "VR.Keshin.Kukulkan" = 1 } },
+  { card = "VR.Character.Locke_Saflowe", techniques = { "VR.Technique.Criss_Cross" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Technique.Fancy_Footwork" = 1, "VR.Technique.La_Flamme" = 1, "VR.Totem.Buffalo" = 1 } },
+  { card = "VR.Character.Nate_Gobby", techniques = { "VR.Technique.Great_Wall" = 1, "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Totem.Kulupe" = 1 } },
+  { card = "VR.Character.Reggie_Alldark", techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Volcanic_Flight" = 1, "VR.Keshin.Tachyon" = 1 } },
+  { card = "VR.Character.Bill_Froger", techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Totem.Gryphbang" = 1 } },
+  { card = "VR.Character.Romeo_Fitzroy", techniques = { "VR.Technique.Jurassic_Jaws" = 1, "VR.Technique.Fission_And_Fusion" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Keshin.Leon" = 1 } },
+  { card = "VR.Character.Caesar_Lionheart", techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Technique.Big_Ball_Trick" = 1, "VR.Totem.Zooma" = 1 } },
+  { card = "VR.Character.Stan_Roller", techniques = { "VR.Technique.Snowstorm_Leopard" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Dark_Energy_Star" = 1, "VR.Keshin.Chione" = 1 } },
+  { card = "VR.Character.Bracknell_Forge", techniques = { "VR.Technique.Snowstorm_Leopard" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Dark_Energy_Star" = 1, "VR.Totem.Bald_Eagle" = 1 } },
+]

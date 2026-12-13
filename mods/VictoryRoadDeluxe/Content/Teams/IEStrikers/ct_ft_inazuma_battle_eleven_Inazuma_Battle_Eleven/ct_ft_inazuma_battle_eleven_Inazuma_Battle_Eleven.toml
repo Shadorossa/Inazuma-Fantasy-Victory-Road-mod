@@ -1,65 +1,30 @@
 type = "VRFW.Team"
-schema = 3
+
 # Inazuma Battle Eleven: the rivals' team of the anime's 5th anniversary (key evt_ct_ft_inazuma_battle_eleven); F-Dot Prison, slot 11 bench, 19 coach.
 # Kit: Royal Academy's kit with the team's own shirts (Kits/battle_eleven.toml); crest: the silver «5th» crest.
-
-[[add]]
+free_match = { order = 2 }  # the second row of the Strikers tab
 level = 1
-formation = "f_dot_prison"  # F-Dot Prison
-kit = "strikers_uni_battle_eleven"  # Royal Academy's kit with its own shirts (Kits/battle_eleven.toml)
-roster = "exact"
-name = { all = "Inazuma Battle Eleven", ja = "イナズマ・バトルイレブン", zh_hans = "闪电战斗十一人", zh_hant = "閃電戰鬥十一人" }
-
-[[add.member]]  # Dvalin (c02021210) · GK
-card = "c02021210"
-number = 1
-
-[[add.member]]  # Beta (c05020700) · FW
-card = "c05020700"
-number = 2
-
-[[add.member]]  # Ozrock Boldar (c06032900) · FW
-card = "c06032900"
-number = 3
-
-[[add.member]]  # Zanark Avalonic (c05021500) · FW
-card = "c05021500"
-number = 99
-
-[[add.member]]  # Caleb Stonewall (c02023700, Royal Academy Redux) · MF
-card = "c02023700"
-number = 8
-
-[[add.member]]  # Xene (c02021510) · FW
-card = "c02021510"
-number = 18
-captain = true
-
-[[add.member]]  # Simeon Ayp (c05023300) · FW
-card = "c05023300"
-number = 20
-
-[[add.member]]  # Falco Flashman (c06038020) · FW
-card = "c06038020"
-number = 11
-
-[[add.member]]  # Fei Rune (c05020110) · FW
-card = "c05020110"
-number = 7
-
-[[add.member]]  # Bailong (c04003500) · FW
-card = "c04003500"
-number = 9
-
-[[add.member]]  # Bash Lancer (c03033690) · FW
-card = "c03033690"
-number = 10
-
-[[add.member]]  # Hector Helio (c03032210) · GK
-card = "c03032210"
-number = 19
-
-[[add.member]]  # Ray Dark (c11801020) · coach
-card = "c11801020"
-slot = 19
-number = 0
+formation = "VictoryRoadDeluxe.Formation.F_Dot_Prison"  # F-Dot Prison
+name = {
+  all = "Inazuma Battle Eleven",
+  ja = "イナズマ・バトルイレブン",
+  zh_hans = "闪电战斗十一人",
+  zh_hant = "閃電戰鬥十一人",
+}
+captain = "VR.Character.Xene"
+members = [
+  "VR.Character.Dvalin@IE2",
+  "VR.Character.Beta@GO2",
+  "VR.Character.Ozrock_Boldar",
+  { card = "VR.Character.Zanark_Avalonic@GO2", number = 99 },
+  { card = "VR.Character.Caleb_Stonewall@IE2", number = 8 },
+  { card = "VR.Character.Xene", number = 18 },
+  { card = "VR.Character.Simeon_Ayp@GO2", number = 20 },
+  { card = "VR.Character.Falco_Flashman@GO3_2", number = 11 },
+  { card = "VR.Character.Fei_Rune@GO2", number = 7 },
+  { card = "VR.Character.Bailong@GO1", number = 9 },
+  { card = "VR.Character.Bash_Lancer@IE3", number = 10 },
+  { card = "VR.Character.Hector_Helio@IE3_2", number = 19 },
+  { card = "VR.Character.Ray_Dark@IE1", slot = 19, number = 0 },  # Ray Dark (c11801020) · coach
+]
+emblem = { base = "VR.Crest.Royal_Academy", catalog = "unique" }

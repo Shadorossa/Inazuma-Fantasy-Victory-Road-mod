@@ -1,90 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ares_01_bb"
 name_text = "starlings"
-series = "ARES"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s22g001b"
+stadium_fallback = "VR.Stadium.Hopeful_Raimon_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "s22g001b", image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx", image_name = "ev_bb_s22g001b_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Hopeful_Raimon_Stadium", image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx", image_name = "ev_bb_s22g001b_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ARES_01"]
-roster = "exact"
 description = 0
 formation = 0xEDCDD7BE
 kit = "legend_ares_01_kit"
-emblem = "em571018"
-tactics = ["wht30160", "wht30440", "wht30020"]
+emblem = "VR.Crest.Little_Stars"
+tactics = ["VR.Technique.Twin_Wings", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Skys_The_Limit"]
 skills = []
-stadium = "s22g001b"
-
-[[add.member]]
-card = "c11807040"
-captain = true
-moves = { whk00020 = 1, whk01120 = 1, whk00120 = 1, wap01002 = 1 }  # Power Shield, Penguin the Hand, Full Power Shield, Keeper's Grit
-grades = [2, 4, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c07100120"
-number = 2
-moves = { whd00480 = 1, whd00140 = 1, who00420 = 1, whd00690 = 1, wap01003 = 1 }  # Ignited Steal, Defence Scan, Meteor Shower, Zigzag Flame, Ironclad Guardian
-grades = [2, 1, 1, 1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c07160040"
-number = 3
-moves = { whd00080 = 1, whd00130 = 1, who00690 = 1, wap01003 = 1 }  # Fake Ball, Spinning Cut, Big Ball Trick, Ironclad Guardian
-grades = [2, 1, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c07110030"
-number = 4
-moves = { who00180 = 1, whd00210 = 1, whd00220 = 1, who00610 = 1, wap01005 = 1 }  # Whirlwind Cut, Blade Attack, About Face, Dog Run, Instant Burst
-grades = [2, 2, 2, 1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c07030150"
-number = 5
-moves = { who00810 = 1, who00160 = 1, whd00050 = 1, whd00780 = 1, wap01005 = 1 }  # Dance on Air, Afterimage, Quick Draw, Cyclone Sprint, Instant Burst
-grades = [2, 2, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c07120040"
-moves = { who00090 = 1, whd00130 = 1, who00190 = 1, whd00120 = 1, wap01003 = 1 }  # Rodeo Clown, Spinning Cut, Monkey Turn, Hurricane Arrows, Ironclad Guardian
-grades = [2, 3, 3, 1, -1, -1]
-
-[[add.member]]
-card = "c07040150"
-moves = { who00490 = 1, who00340 = 1, whs01600 = 1, whd00600 = 1, wap01005 = 1 }  # Kangaroo Kick, Armadillo Circus, Dinosaur Roar, Gravestone, Instant Burst
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c07010110"
-moves = { whd01470 = 1, whs02790 = 1, whs00360 = 1, who00160 = 1, wap01005 = 1 }  # Gravity Cage, Ninja Toad, Dirt Ball, Afterimage, Instant Burst
-grades = [2, 4, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c07110130"
-number = 10
-moves = { who01320 = 1, whd01240 = 1, who00720 = 1, whd00590 = 1, wap01004 = 1 }  # Verdure Vortex, Trina Tumble, Dragster, Am-Bush, Elemental Catalyst
-grades = [2, 2, -1, 2, -1, -1]
-
-[[add.member]]
-card = "c07020060"
-number = 11
-moves = { who00210 = 1, whd01490 = 1, whs00130 = 1, whs02860 = 1, wap01001 = 1 }  # Foul Offence, Containment Field, Spinning Shot, Centrifugal Blast, Burning Overdrive
-grades = [2, 3, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c07010020"
-number = 9
-moves = { whs02750 = 1, whs02840 = 1, who00070 = 1, whs02830 = 1, wap01001 = 1 }  # Fire Tornado A, Daruma Boomer, Scorching Tackle, Flying Colours, Burning Overdrive
-grades = [3, 4, 2, 3, -1, -1]
+stadium = "VR.Stadium.Hopeful_Raimon_Stadium"
+captain = "VR.Character.Emperio_N_Guinn"
+members = [
+  { card = "VR.Character.Emperio_N_Guinn", techniques = { "VR.Technique.Power_Shield" = { level = 1, grade = 2 }, "VR.Technique.Penguin_The_Hand" = { level = 1, grade = 4 }, "VR.Technique.Full_Power_Shield" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Bonnie_Sparks", slot = 2, number = 2, techniques = { "VR.Technique.Ignited_Steal" = { level = 1, grade = 2 }, "VR.Technique.Defence_Scan" = { level = 1, grade = 1 }, "VR.Technique.Meteor_Shower" = { level = 1, grade = 1 }, "VR.Technique.Zigzag_Flame" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Corwin_Lumen", slot = 4, number = 3, techniques = { "VR.Technique.Fake_Ball" = { level = 1, grade = 2 }, "VR.Technique.Spinning_Cut" = { level = 1, grade = 1 }, "VR.Technique.Big_Ball_Trick" = { level = 1, grade = 2 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Luke_Blank", slot = 1, number = 4, techniques = { "VR.Technique.Whirlwind_Cut" = { level = 1, grade = 2 }, "VR.Technique.Blade_Attack" = { level = 1, grade = 2 }, "VR.Technique.About_Face" = { level = 1, grade = 2 }, "VR.Technique.Dog_Run" = { level = 1, grade = 1 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Raylon_Highmoor", slot = 3, number = 5, techniques = { "VR.Technique.Dance_On_Air" = { level = 1, grade = 2 }, "VR.Technique.Afterimage" = { level = 1, grade = 2 }, "VR.Technique.Quick_Draw" = { level = 1, grade = 2 }, "VR.Technique.Cyclone_Sprint" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Tod_Ironside@Ares", slot = 5, techniques = { "VR.Technique.Rodeo_Clown" = { level = 1, grade = 2 }, "VR.Technique.Spinning_Cut" = { level = 1, grade = 3 }, "VR.Technique.Monkey_Turn" = { level = 1, grade = 3 }, "VR.Technique.Hurricane_Arrows" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Dane_Upchurch", techniques = { "VR.Technique.Kangaroo_Kick" = { level = 1, grade = 1 }, "VR.Technique.Armadillo_Circus" = { level = 1, grade = 2 }, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Gravestone" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Nino_Nango", techniques = { "VR.Technique.Gravity_Cage" = { level = 1, grade = 2 }, "VR.Technique.Ninja_Toad" = { level = 1, grade = 4 }, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Afterimage" = { level = 1, grade = 1 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Eamond_Everwing", number = 10, techniques = { "VR.Technique.Verdure_Vortex" = { level = 1, grade = 2 }, "VR.Technique.Trina_Tumble" = { level = 1, grade = 2 }, "VR.Technique.Dragster" = 1, "VR.Technique.Am_Bush" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jimmy_Nigh", number = 11, techniques = { "VR.Technique.Foul_Offence" = { level = 1, grade = 2 }, "VR.Technique.Containment_Field" = { level = 1, grade = 3 }, "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Centrifugal_Blast" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Basile_Hardy@Ares", number = 9, techniques = { "VR.Technique.Fire_Tornado_A" = { level = 1, grade = 3 }, "VR.Technique.Daruma_Boomer" = { level = 1, grade = 4 }, "VR.Technique.Scorching_Tackle" = { level = 1, grade = 2 }, "VR.Technique.Flying_Colours" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

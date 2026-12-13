@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 12
-roster = "exact"
 name = "Nadadores delfín"
-[[add.member]]
-card = "c01009370"
-loadout = 0  # Nick Crew · GK
-[[add.member]]
-card = "c01009240"
-loadout = 0  # Scout Messenger · DF
-[[add.member]]
-card = "c11711080"
-loadout = 0  # Joyce Deckard · DF
-[[add.member]]
-card = "c01008120"
-loadout = 0  # Patsy Cornish · MF
-[[add.member]]
-card = "c01009220"
-loadout = 0  # Mitch Hett · FW
+members = [
+  { card = "VR.Character.Nick_Crew", techniques = "own" },
+  { card = "VR.Character.Scout_Messenger", techniques = "own" },
+  { card = "VR.Character.Joyce_Deckard", techniques = "own" },
+  { card = "VR.Character.Patsy_Cornish", techniques = "own" },
+  { card = "VR.Character.Mitch_Hett", techniques = "own" },
+]

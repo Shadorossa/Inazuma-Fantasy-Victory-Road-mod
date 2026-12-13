@@ -1,105 +1,37 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Raimon Sub-14 (cs_07, 3DS team ACA583BF; template bb_07_team_japan)
-[[add]]
-based_on = "bb_07_team_japan"
-level = 112
-series = "GO2"
-kit = "IE1_raimon"  # Raimon Kit: the closest Victory Road kit to the original Densetsu no Wear (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "Raimon U14s", es = "Raimon Sub-14", ja = "雷門Ｕ－１３" }
-short = { all = "Raimon U14s", es = "Raimon Sub-14", ja = "雷門Ｕ－１３" }
-emblem = "VictoryRoadDeluxe.cs_old_ultimate_m01"
-
-[[add.member]]
-player = "c06037430"  # Darren LaChance
-number = 1
-moves = { whk00010 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c01000030"  # Jack Wallside
-number = 2
-moves = { whd00010 = 1, whd00850 = 1, whd00890 = 1 }
-
-[[add.member]]
-player = "c04003820"  # Scott Banyan
-number = 3
-moves = { whd00500 = 1, who00690 = 1 }
-
-[[add.member]]
-player = "c02024250"  # Tod Ironside
-number = 4
-moves = { who00680 = 1, whs01650 = 1, whd00820 = 1 }
-
-[[add.member]]
-player = "c01007240"  # Miles Ryan
-number = 5
-moves = { who00020 = 1, whd00500 = 1 }
-
-[[add.member]]
-player = "c05026520"  # Celia Hills
-number = 6
-moves = { who00040 = 1, whd01030 = 1 }
-
-[[add.member]]
-player = "c02024280"  # Sam Kincaid
-number = 7
-moves = { whs01460 = 1, who00720 = 1, whs01750 = 1 }
-
-[[add.member]]
-player = "c01000070"  # Tim Saunders
-number = 8
-moves = { whs01610 = 1, whd00500 = 1 }
-
-[[add.member]]
-player = "c01000490"  # Johan Tassman
-number = 9
-moves = { whs01590 = 1, whs00500 = 1 }
-
-[[add.member]]
-player = "c06037410"  # Millie Moonlight
-number = 10
-moves = { whs02000 = 1, who00430 = 1, whs01480 = 1 }
-
-[[add.member]]
-player = "c05026600"  # Austin Hobbes
-number = 11
-moves = { whs00960 = 1, who00300 = 1, who00690 = 1 }
-
-[[add.member]]
-player = "c01010930"  # Paul Peabody
-number = 12
-moves = { whk00010 = 1, who00140 = 1, whk00240 = 1 }
-
-[[add.member]]
-player = "c03032230"  # Walter Mountain
-number = 13
-moves = { whd00890 = 1, who00170 = 1 }
-
-[[add.member]]
-player = "c03031660"  # Angelo Gabrini
-number = 14
-moves = { whd00810 = 1, whs01070 = 1 }
-
-[[add.member]]
-player = "c01001880"  # Wesley Knox
-number = 15
-moves = { who00740 = 1, who00530 = 1 }
-
-[[add.member]]
-player = "c01001850"  # Danny Wood
-number = 16
-moves = { whd00850 = 1, whd00890 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "cs_old_ultimate_m01"
+based_on = "VR.Team.Inazuma_National"
+level = 112
+kit = "VR.Kit.Raimon"  # Raimon Kit: the closest Victory Road kit to the original Densetsu no Wear (research/build/taisen_route_kits.tsv).
+name = {
+  all = "Raimon U14s",
+  es = "Raimon Sub-14",
+  ja = "雷門Ｕ－１３",
+}
+short = {
+  all = "Raimon U14s",
+  es = "Raimon Sub-14",
+  ja = "雷門Ｕ－１３",
+}
+captain = "VR.Character.Darren_Lachance@GO1"
+members = [
+  { card = "VR.Character.Darren_Lachance@GO1", techniques = { "VR.Technique.God_Hand" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Jack_Wallside@IE1", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Great_Wall" = 1 } },
+  { card = "VR.Character.Scott_Banyan@GO1", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Big_Ball_Trick" = 1 } },
+  { card = "VR.Character.Tod_Ironside@IE2", techniques = { "VR.Technique.Log_Roll" = 1, "VR.Technique.Sidewinder" = 1, "VR.Technique.Slice_And_Dice" = 1 } },
+  { card = "VR.Character.Miles_Ryan", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Whirlwind_Force" = 1 } },
+  { card = "VR.Character.Celia_Hills@GO1", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Magnetism" = 1 } },
+  { card = "VR.Character.Sam_Kincaid@IE2", techniques = { "VR.Technique.Zephyr_Shot" = 1, "VR.Technique.Dragster" = 1, "VR.Technique.Dragons_Tail" = 1 } },
+  { card = "VR.Character.Tim_Saunders@IE1", techniques = { "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Whirlwind_Force" = 1 } },
+  { card = "VR.Character.Johan_Tassman", techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Astro_Break" = 1 } },
+  { card = "VR.Character.Millie_Moonlight@GO1", techniques = { "VR.Technique.Asteride" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Emperor_Penguin_7" = 1 } },
+  { card = "VR.Character.Austin_Hobbes@GO1", techniques = { "VR.Technique.Tiger_Drive" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Big_Ball_Trick" = 1 } },
+  { card = "VR.Character.Paul_Peabody", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Mugen_The_Hand" = 1 } },
+  { card = "VR.Character.Walter_Mountain", techniques = { "VR.Technique.Great_Wall" = 1, "VR.Technique.Mole_Fake" = 1 } },
+  { card = "VR.Character.Angelo_Gabrini", techniques = { "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Odin_Sword" = 1 } },
+  { card = "VR.Character.Wesley_Knox@IE1", techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Danny_Wood@IE1", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Great_Wall" = 1 } },
+]
 card_moves = 4

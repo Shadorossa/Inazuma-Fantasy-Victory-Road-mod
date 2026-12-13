@@ -1,94 +1,78 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_017"  # index number 17, retail row c11901100
-template = "stan_proud"
-icon = "c11901100"
-row = "c91901100"
-voice = "none"
+id = "Npc_Face_017"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_37"
 short_name_text = "VictoryRoadDeluxe.chara_face_37"
 upper_name_text = "VictoryRoadDeluxe.chara_face_37"
 model = "c11901100"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11901100"
+colours = { hair = "#2C2C2C", face = "#DBB181", iris = "", skin = "#DBB181", zones = { face = "c11901100_face.png", hair = "c11901100_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_017_card"
-from = "c01000030"
+from = "VR.Character.Jack_Wallside@IE1"
 rank = 3
 element = "mountain"
 position = "df"
 sub_position = "df"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91901100"  # npc_face_017
-hair = "#2C2C2C"
-face = "#DBB181"
-iris = ""
-skin = "#DBB181"
-zones = { face = "c11901100_face.png", hair = "c11901100_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_37"
-text.en = "Royal Academy Player"
-text.es = "Jugador de la Royal Academy"
-text.fr = "Joueur de la Royal Academy"
-text.de = "Royal-Academy-Spieler"
-text.it = "Giocatore della Royal Academy"
-text.pt = "Jogador do Instituto Imperial"
-text.ja = "[帝国学園/ていこくがくえん]の[選手/せんしゅ]"
-text.zh_hans = "帝国学园球员"
-text.zh_hant = "帝國學園選手"
+text = {
+  en = "Royal Academy Player",
+  es = "Jugador de la Royal Academy",
+  fr = "Joueur de la Royal Academy",
+  de = "Royal-Academy-Spieler",
+  it = "Giocatore della Royal Academy",
+  pt = "Jogador do Instituto Imperial",
+  ja = "[帝国学園/ていこくがくえん]の[選手/せんしゅ]",
+  zh_hans = "帝国学园球员",
+  zh_hant = "帝國學園選手",
+}
 
 # Royal Academy Player: own stats and own passive Imperial Drill (owner 2026-12-03): 2nd half: his block power +6 %
+# cards.stats: own stats: the VRD stats of its template card c01000030 with its own shift (+8 pressure, +8 intelligence, -8 technique, -8 agility)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_017"
+id = "VictoryRoadDeluxe.Character.Npc_Face_017"
+tags = ["wall"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_017_card"
-growth = "normal"
-stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 248, intelligence = 328, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 pressure, +8 intelligence, -8 technique, -8 agility)
+[edit.param]
+stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 248, intelligence = 328, agility = 193, freedom = 139 }
+rank = 0
 
 [edit.passive]
-id = "imperial_drill"
-name.en = "Imperial Drill"
-name.es = "Instrucción imperial"
-name.fr = "Discipline impériale"
-name.de = "Kaiserlicher Drill"
-name.it = "Disciplina imperiale"
-name.pt = "Disciplina imperial"
-name.ja = "帝国式訓練"
-name.zh_hans = "帝国式训练"
-name.zh_hant = "帝國式訓練"
+name = {
+  en = "Imperial Drill",
+  es = "Instrucción imperial",
+  fr = "Discipline impériale",
+  de = "Kaiserlicher Drill",
+  it = "Disciplina imperiale",
+  pt = "Disciplina imperial",
+  ja = "帝国式訓練",
+  zh_hans = "帝国式训练",
+  zh_hant = "帝國式訓練",
+}
+effects = { block_power = "+6%", if = { half = 2 } }
 icon = "VictoryRoadDeluxe.passive_block_self_clock"
-when = "second_half"
-block_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_017"
-tags = ["wall"]

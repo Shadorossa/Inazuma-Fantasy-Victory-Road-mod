@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Noctis_Dunn"
+tags = ["trickster", "speedster"]
+
+[edit.model]
+colours = { hair = "#B0B0B0", face = "#FEDACA", iris = "#8C8CC2", skin = "#FFDACA" }
+
+[edit.param]
+stats = { kick = 238, control = 243, technique = 244, pressure = 189, physical = 205, intelligence = 220, agility = 178, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Astro_Break" = 13,
+  "VR.Technique.Shadow_Stitch" = 20,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Gravitation" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Shadow Between Streetlamps",
+  es = "Sombra entre farolas",
+  fr = "Ombre entre les réverbères",
+  de = "Schatten zwischen den Laternen",
+  it = "Ombra tra i lampioni",
+  pt = "Sombra entre os Postes",
+  ja = "街灯の間の影",
+  zh_hans = "路灯间的暗影",
+  zh_hant = "路燈間的暗影",
+}
+effects = { dribble_power = "+5%", on = "VR.Event.Steal", stack = { max = 2, seconds = 30 } }

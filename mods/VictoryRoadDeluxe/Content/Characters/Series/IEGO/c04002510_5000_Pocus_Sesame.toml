@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c04002510_5000"  # Pocus Sesame
+id = "VR.Character.Pocus_Sesame@GO1_2"
 
-moves = [
-  { move = "who00690", level = 2 },                         # Big Ball Trick
-  { move = "whs00650", level = 21 },                        # Gungnir
-  { move = "whd00900", level = 51 },                        # Mystic Mist
-  { move = "whs00430", level = 57 },                        # Dark Tornado
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00440", level = 1 },                         # Jester
-]
+[edit.model]
+colours = { hair = "#699190", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c04002510_5000"  # FW/MF · forest
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 228, control = 284, technique = 238, pressure = 189, physical = 116, intelligence = 230, agility = 189, freedom = 145 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04002510_5000"
-hair = "#699190"
-face = "#F1B67C"
-iris = "#000000"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Big_Ball_Trick" = 2,
+  "VR.Technique.Gungnir" = 21,
+  "VR.Technique.Mystic_Mist" = 51,
+  "VR.Technique.Dark_Tornado" = 57,
+}
+spirit = { "VR.Keshin.Jester" = 1 }

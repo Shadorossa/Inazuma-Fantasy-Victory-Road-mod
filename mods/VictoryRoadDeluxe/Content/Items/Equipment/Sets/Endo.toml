@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Endo"
+name = {
+  en = "Endou's Legacy",
+  es = "Legado de Endo",
+  fr = "Héritage d'Endou",
+  de = "Endous Erbe",
+  it = "Eredità di Endou",
+  pt = "Legado de Endou",
+  ja = "円堂の遺産",
+  zh_hans = "圆堂的传承",
+  zh_hant = "圓堂的傳承",
+}
+element = "mountain"
+
+[[add.tier]]
+worn = 2
+stats = { intelligence = 10 }
+
+[[add.tier]]
+worn = 3
+passive = [
+    { effects = { tension_cost = { value = "-8%", kind = "catch" } } },
+    { effects = { tension = "+5", on = "VR.Event.Save" } },
+]

@@ -1,19 +1,23 @@
 type = "VRFW.Framework.Migration"
 # The Taisen Route progress migrations 0507, 0510, 0512 and 0515 named the save key of each board by hand
 # (`chain.<name>`), not the key the runtime keeps it at (`chain.<mod>.<name>`, docs/framework/chain-board.md), so they
-# found nothing and every save kept the progress of the boards as they were. This one replays their steps in order,
+# found nothing and every save kept the progress of the boards as they were. This one replays their steps in order
+# (their files are gone: what each did heads its section below),
 # now through the chain ids (VRFW derives the key), and ends with the tiles boards lost after 0515 was written.
 # Every step that changes a board's progress runs only on a progress string of a length the board had when the step
 # was written (`if_length`), so a save already in a later layout, or one these steps already changed, stays as it is.
 # One shape cannot be told apart: an ie3_lizzy of 13 tiles or an ie3_david of 20 with no ie3_ultimate in the slot is
 # read as the pre-0507 board of that name (its progress goes through the merge and the splits back to the same board).
-schema = 1
 number = 516
 id = "VictoryRoadDeluxe.chronicle_chain_progress_replay"
 description = "Each save's Taisen Route progress follows the board changes of 0507, 0510, 0512 and 0515"
 phase = "saves"
 
 # ---- 0507: VictoryRoadDeluxe.chronicle_chain_merge_saves ----
+# The Chronicle chains of one series and one unlock condition were fused (docs/plans/mods/chronicle-chain-merge.md): each
+# slot's progress of the old chains becomes the progress of the fused chain. A board's tiles keep their order, so its
+# progress characters, its rank marks (tile numbers raised by the tiles before it), its paid chests (tile ids with the
+# board's tag) and its prize news follow it; a board's progress is padded to its tile count first.
 # ie2_marytimes -> ie2_coach_routes: 24 tiles from tile number 1
 [[VRFW.Framework.MigrationStep]]
 kind = "append_save_value"
@@ -819,6 +823,8 @@ to_chain = "VictoryRoadDeluxe.cs_main_routes"
 if_target = "keep_target"
 
 # ---- 0510: VictoryRoadDeluxe.chronicle_chains_one_page ----
+# The Chronicle chains were laid out again on one page with no filler cells (owner rule 2026-11-21): the `path` tiles are
+# gone, so their characters leave each chain's progress string and the tile numbers of its rank marks go down.
 # ie2_coach_routes: the path tiles at positions 25
 [[VRFW.Framework.MigrationStep]]
 kind = "remove_save_positions"
@@ -910,6 +916,8 @@ positions = [21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47,
 if_length = [95, 97]
 
 # ---- 0512: VictoryRoadDeluxe.chronicle_chains_split_saves ----
+# Each half starts from a copy of the chain's progress (the string, the rank marks, the paid chests, the news), then the positions of the
+# other half's tiles and of the filler cells that left are taken out of it.
 # ie3_ultimate (98 tiles at the split) -> ie3_ultimate + ie3_ultimate_2
 [[VRFW.Framework.MigrationStep]]
 kind = "append_save_value"
@@ -1103,6 +1111,13 @@ positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 
 if_length = [139]
 
 # ---- 0515: VictoryRoadDeluxe.chronicle_chain_layout_audit_saves ----
+# The Chronicle boards of the layout audit (owner 2026-11-25, docs/framework/chain-board.md section 1): three routes get
+# their own board again (Rika's out of ie2_coach_routes, David Evans's out of ie3_ultimate, Lucia's out of
+# ie3_ultimate_2) and six boards lose chest tiles (their rewards became match drops) and the locks that guarded only
+# them. Each split route starts from a copy of its parent's progress (the string, the rank marks, the paid chests, the
+# news); then every chain loses the positions of the tiles that are no longer on it. The kept tiles keep their order; a
+# new tile (a split route's own start, an empty chest closing the road of a rival that led nowhere) comes after them and
+# starts not done; a chest that became a lock keeps its character (an opened chest = an open lock).
 # ie2_coach_routes (49 tiles) -> ie2_rika: a copy of its progress first
 [[VRFW.Framework.MigrationStep]]
 kind = "append_save_value"

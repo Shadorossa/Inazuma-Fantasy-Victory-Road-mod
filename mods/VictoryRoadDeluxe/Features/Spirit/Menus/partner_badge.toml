@@ -1,6 +1,5 @@
 type = "VRFW.Menu"
 read_order = "Spirit"
-schema = 2
 # The partner plate on the player bank's cards: a card locked as the partner of a Mix pair wears its system's plate
 # (Characters/Pairings: badge_sprite, badge_text), drawn by Features/Spirit/Patches/bank_badge/950_partner_badge.lua.
 # * Layer `victoryroaddeluxe_partner_badge`, one instance per bank card (chara_bank_menu, chara_bank_menu_for_search),
@@ -34,7 +33,7 @@ from = "team11_05_kizuna_trans_plate"
 priority = 654
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_05/team11_05.g4pkm" }, values = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm" } },
-    { parameter = "_text_plate01", values = { 1 = 0x73C0E406 } },   # text style fs_22_w_cc_2d2_001_nr_sclw
+    { parameter = "_text_plate01", values = { 1 = "fs_22_w_cc_2d2_001_nr_sclw" } },   # text style fs_22_w_cc_2d2_001_nr_sclw
 ]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_05/team11_05.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm" } } },
@@ -43,7 +42,7 @@ add = [
 # Card instance i carries plate instance i: the check mark's attach row (attach id, joint, layer) copied for the plate layer.
 [[VRFW.MenuObjectSet]]
 object = "team00_01_chara_card_for_list"
-copy = [{ parameter = "NullLayerIndexName", match = { 3 = 0x01D1DDB0 }, values = { 1 = 0x0D438292, 3 = 0x0D438292 } }]   # team00_01_p4_check_mark -> victoryroaddeluxe_partner_badge
+copy = [{ parameter = "NullLayerIndexName", match = { 3 = "team00_01_p4_check_mark" }, values = { 1 = "victoryroaddeluxe_partner_badge", 3 = "victoryroaddeluxe_partner_badge" } }]
 
 # The layer in both banks (72 instances: Basic QOL's 8-column grid; the retail grid uses 54).
 [[VRFW.MenuPatch]]

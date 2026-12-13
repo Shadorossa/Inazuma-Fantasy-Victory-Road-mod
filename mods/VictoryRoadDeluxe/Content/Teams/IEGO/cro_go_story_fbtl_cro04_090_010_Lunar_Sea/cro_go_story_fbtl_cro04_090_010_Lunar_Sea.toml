@@ -1,114 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0900"
-key = "evt_te_855053"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_090_010"
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whk00750 = 1, whk00830 = 26, whk00880 = 62 }  # Fingers of Gaia, Power Spike, Capable Hands
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00820 = 1, whd00850 = 22, whd00010 = 62 }  # Slice and Dice, Jumbo Sandwich, The Wall
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00820 = 1, whs01520 = 19, who00790 = 31, whd00830 = 52 }  # Slice and Dice, Headbanger, Criss-Cross, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00820 = 1, whd00500 = 39 }  # Slice and Dice, Whirlwind Force
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00820 = 1, who00040 = 47, whd00840 = 56 }  # Slice and Dice, Illusory Ball, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { who00780 = 1, whd00750 = 31, who00530 = 40 }  # Blast Mine, Whirlpool, Wind God's Dance
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00780 = 1, whs01530 = 24, whd00730 = 44 }  # Blast Mine, Warhead, Hunter's Net
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00780 = 1, whs01530 = 39, who00820 = 60 }  # Blast Mine, Warhead, Warp Step
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01610 = 1, who00780 = 24, whs00440 = 35 }  # Sonic Shot, Blast Mine, Eternal Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01530 = 1, whs01650 = 20, who00780 = 39, whs01500 = 48 }  # Warhead, Sidewinder, Blast Mine, Katana Kick
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01530 = 1, whs01460 = 26, who00780 = 39, whs01620 = 60 }  # Warhead, Zephyr Shot, Blast Mine, Entropic Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00830 = 1, whd00800 = 30, whk00770 = 52 }  # Power Spike, Killer Whale, Close Counter
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01570 = 19, who00730 = 36 }  # Fortissimo, Hey Presto
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00810 = 35, whd00830 = 52 }  # Pancake Defence, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 12, whd00740 = 22, whs00030 = 60 }  # Headbanger, Runaway Train, Fire Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01610 = 4, whd00770 = 13, who00530 = 40 }  # Sonic Shot, Thief's Eye, Wind God's Dance
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_090_010"
-
-[[edit.member]]
-patch = true
-moves = { whk00750 = 1, whk00830 = 26, whk00880 = 62 }  # Fingers of Gaia, Power Spike, Capable Hands
-aura = "wkk00110"
-
-[[edit.member]]  # Robert Lee: Roc (keshin) (chara_param col 16, kick-off)
-slot = 9
-patch = true
-moves = { whs01530 = 1, whs01650 = 20, who00780 = 39, whs01500 = 48 }  # Warhead, Sidewinder, Blast Mine, Katana Kick
-aura = "wks00410"
-
-[[edit.member]]
-patch = true
-moves = { whs01530 = 1, whs01460 = 26, who00780 = 39, whs01620 = 60 }  # Warhead, Zephyr Shot, Blast Mine, Entropic Arrows
-aura = "wks00400"
+based_on = "VR.Team.Lunar_Sea"
+changes = [
+  { card = "VR.Character.Alessandro_Il_Grande@GO1", level = "+5", techniques = { "VR.Technique.Fingers_Of_Gaia" = 1, "VR.Technique.Power_Spike" = 26, "VR.Technique.Capable_Hands" = 62 }, spirit = "VR.Keshin.Gigante" },
+  { card = "VR.Character.Gene_Ghiskhan", level = "+0", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.The_Wall" = 62 } },
+  { card = "VR.Character.Attila_Hun", level = "+1", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Headbanger" = 19, "VR.Technique.Criss_Cross" = 31, "VR.Technique.Pincer_Pinch" = 52 } },
+  { card = "VR.Character.Sun_Tzu", level = "+0", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Whirlwind_Force" = 39 } },
+  { card = "VR.Character.Arty_Xerxes", level = "+0", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Illusory_Ball" = 47, "VR.Technique.Spatial_Portal" = 56 } },
+  { card = "VR.Character.Darius_Cyrus", level = "+3", techniques = { "VR.Technique.Blast_Mine" = 1, "VR.Technique.Whirlpool" = 31, "VR.Technique.Wind_Gods_Dance" = 40 } },
+  { card = "VR.Character.Jerry_Onimo", level = "+0", techniques = { "VR.Technique.Blast_Mine" = 1, "VR.Technique.Warhead" = 24, "VR.Technique.Hunters_Net" = 44 } },
+  { card = "VR.Character.Leon_Ohnepart", level = "+0", techniques = { "VR.Technique.Blast_Mine" = 1, "VR.Technique.Warhead" = 39, "VR.Technique.Warp_Step" = 60 } },
+  { card = "VR.Character.Doug_Mcarthur", level = "+0", techniques = { "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Blast_Mine" = 24, "VR.Technique.Eternal_Blizzard" = 35 } },
+  { card = "VR.Character.Robert_Lee@GO1", level = "+2", techniques = { "VR.Technique.Warhead" = 1, "VR.Technique.Sidewinder" = 20, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Katana_Kick" = 48 }, spirit = "VR.Keshin.Roc" },  # Robert Lee: Roc (keshin) (chara_param col 16, kick-off)
+  { card = "VR.Character.Nobby_Naga@GO1", level = "+2", techniques = { "VR.Technique.Warhead" = 1, "VR.Technique.Zephyr_Shot" = 26, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Entropic_Arrows" = 60 }, spirit = "VR.Keshin.Firebird" },
+  { card = "VR.Character.Salvador_Addin", level = "+0", techniques = { "VR.Technique.Power_Spike" = 1, "VR.Technique.Killer_Whale" = 30, "VR.Technique.Close_Counter" = 52 } },
+  { card = "VR.Character.Otto_Bismark", level = "+0", techniques = { "VR.Technique.Fortissimo" = 19, "VR.Technique.Hey_Presto" = 36 } },
+  { card = "VR.Character.Jean_Darc", level = "+0", techniques = { "VR.Technique.Pancake_Defence" = 35, "VR.Technique.Pincer_Pinch" = 52 } },
+  { card = "VR.Character.Bobby_Bruce", level = "+0", techniques = { "VR.Technique.Headbanger" = 12, "VR.Technique.Runaway_Train" = 22, "VR.Technique.Fire_Tornado" = 60 } },
+  { card = "VR.Character.Hanny_Bawl", level = "+0", techniques = { "VR.Technique.Sonic_Shot" = 4, "VR.Technique.Thiefs_Eye" = 13, "VR.Technique.Wind_Gods_Dance" = 40 } },
+]

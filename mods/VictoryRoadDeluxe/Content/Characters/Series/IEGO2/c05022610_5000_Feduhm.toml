@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · wind
 [[edit]]
-id = "c05022610_5000"  # Feduhm
+id = "VR.Character.Feduhm@GO2_2"
 
-moves = [
-  { move = "whk01130", level = 12 },                        # Rejection
-  { move = "whk00830", level = 25 },                        # Power Spike
-  { move = "whk00020", level = 42 },                        # Power Shield
-  { move = "whk00890", level = 63 },                        # Bridge to Nowhere
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00770", level = 1 },                         # Atlanticus
-]
+[edit.model]
+colours = { hair = "#A2C3EC", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
 
-[[edit.cards]]
-id = "c05022610_5000"  # GK/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 265, control = 167, technique = 209, pressure = 228, physical = 271, intelligence = 193, agility = 269, freedom = 119 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022610_5000"
-hair = "#A2C3EC"
-face = "#BA8D6C"
-iris = ""
-skin = "#BA8D6C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Rejection" = 12,
+  "VR.Technique.Power_Spike" = 25,
+  "VR.Technique.Power_Shield" = 42,
+  "VR.Technique.Bridge_To_Nowhere" = 63,
+}
+spirit = { "VR.Keshin.Atlanticus" = 1 }

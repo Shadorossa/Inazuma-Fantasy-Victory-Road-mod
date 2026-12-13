@@ -1,0 +1,25 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Bloom"
+name = {
+  en = "Bloom",
+  es = "Floración",
+  fr = "Floraison",
+  de = "Blüte",
+  it = "Fioritura",
+  pt = "Floração",
+  ja = "開花",
+  zh_hans = "绽放",
+  zh_hant = "綻放",
+}
+element = "forest"
+
+[[add.tier]]
+worn = 2
+stats = { technique = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { agility = 5 }
+passive = { effects = { technique_power = "+3%", if = { technique = { element = "forest" } } } }

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Theobald_Longwood"
+tags = ["striker", "speedster"]
+
+[edit.model]
+colours = { hair = "#B5B7B6", face = "#FDC0A1", iris = "#4BC9DF", skin = "#FDC0A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 266, control = 244, technique = 209, pressure = 178, physical = 212, intelligence = 185, agility = 184, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Cross_Drive" = 13,
+  "VR.Technique.Shine_Drive" = 30,
+  "VR.Technique.Inazuma_1" = 38,
+  "VR.Technique.Dawnrise" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Forest Dawn",
+  es = "Amanecer del bosque",
+  fr = "Aube de la forêt",
+  de = "Morgen im Wald",
+  it = "Alba nel bosco",
+  pt = "Aurora da floresta",
+  ja = "森の夜明け",
+  zh_hans = "森林黎明",
+  zh_hant = "森林黎明",
+}
+effects = { shot_power = "+8%", if = { zone = "rival_half" } }

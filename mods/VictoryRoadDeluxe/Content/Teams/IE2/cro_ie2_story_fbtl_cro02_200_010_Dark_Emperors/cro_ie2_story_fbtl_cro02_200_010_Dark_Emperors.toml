@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie2_2000"
-key = "evt_te_348473"
-
-[[edit]]
-id = "cro_ie2_story_fbtl_cro02_200_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00040 = 41, whk00350 = 41, whk00340 = 1 }  # Shot Pocket, Double Rocket, Dual Smash
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00090 = 41, whd00170 = 41, whs00590 = 41 }  # Shadow Stitch, Bamboo Pattern, Dual Strike
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whs00540 = 41, who00350 = 41 }  # Double Grenade, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00130 = 41, whs00870 = 1 }  # Spinning Cut, Triple Boost
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00270 = 41, who00190 = 41 }  # Utter Gutsiness Bat, Monkey Turn
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00530 = 41, whd00230 = 41 }  # Kung Fu Fighting, Shooting Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00560 = 41, who00390 = 41 }  # Revolution V, Mole Shuffle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00560 = 41, who00220 = 41 }  # Revolution V, Dash Storm
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00010 = 41, whs00860 = 1, whs00870 = 1 }  # Clone Faker, Dark Phoenix, Triple Boost
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00830 = 1, whs00060 = 41 }  # Wyvern Crash, Dragon Crash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00430 = 41, whs00080 = 41, whd00090 = 41 }  # Dark Tornado, Death Zone, Shadow Stitch
+based_on = "VR.Team.Dark_Emperors"
+changes = [
+  { card = "VR.Character.Thomas_Feldt@IE2", level = "+2", techniques = { "VR.Technique.Shot_Pocket" = 41, "VR.Technique.Double_Rocket" = 41, "VR.Technique.Dual_Smash" = 1 } },
+  { card = "VR.Character.Jim_Wraith@IE2", level = "+1", techniques = { "VR.Technique.Shadow_Stitch" = 41, "VR.Technique.Bamboo_Pattern" = 41, "VR.Technique.Dual_Strike" = 41 } },
+  { card = "VR.Character.Sam_Kincaid@IE2", level = "+3", techniques = { "VR.Technique.Double_Grenade" = 41, "VR.Technique.Foul_Offence_2" = 41 } },
+  { card = "VR.Character.Malcolm_Night@IE2", level = "+0", techniques = { "VR.Technique.Spinning_Cut" = 41, "VR.Technique.Triple_Boost" = 1 } },
+  { card = "VR.Character.Tod_Ironside@IE2", level = "+0", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 41, "VR.Technique.Monkey_Turn" = 41 } },
+  { card = "VR.Character.Tim_Saunders@IE2", level = "+1", techniques = { "VR.Technique.Kung_Fu_Fighting" = 41, "VR.Technique.Shooting_Star" = 41 } },
+  { card = "VR.Character.Steve_Grim@IE2", level = "+0", techniques = { "VR.Technique.Revolution_V" = 41, "VR.Technique.Mole_Shuffle" = 41 } },
+  { card = "VR.Character.Maxwell_Carson@IE2", level = "+0", techniques = { "VR.Technique.Revolution_V" = 41, "VR.Technique.Dash_Storm" = 41 } },
+  { card = "VR.Character.Nathan_Swift@IE2", level = "+2", techniques = { "VR.Technique.Clone_Faker" = 41, "VR.Technique.Dark_Phoenix" = 1, "VR.Technique.Triple_Boost" = 1 } },
+  { card = "VR.Character.Kevin_Dragonfly@IE2", level = "+2", techniques = { "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Dragon_Crash" = 41 } },
+  { card = "VR.Character.Shadow_Cimmerian@IE2", level = "+0", techniques = { "VR.Technique.Dark_Tornado" = 41, "VR.Technique.Death_Zone" = 41, "VR.Technique.Shadow_Stitch" = 41 } },
+]

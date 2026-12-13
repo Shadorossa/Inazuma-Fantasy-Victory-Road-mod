@@ -3,10 +3,10 @@ type = "VRFW.Menu"
 # parts/role_medal.lua; docs/plans/mods/victoryroaddeluxe-skill-board.md). The layers are CharacterReforged's skill table's:
 #   victoryroaddeluxe_player_sets_back   the blue backdrop over the board's left column while a list is open (cmn02_01)
 #   victoryroaddeluxe_player_sets_list   the list frame on the board base's _pos_cr_sslist01: the technique list frame (team08_01) without
-#       its list view, its row anchors 102 px apart, the sixth anchor split in two for the export and import buttons
+#       its list view, its row anchors 102 px apart, the sixth anchor split in two for the cells
 #   victoryroaddeluxe_player_sets_row   a list row: the technique list row (team08_02) 845 px wide with a square icon quad
-#   victoryroaddeluxe_player_sets_file_button   the export and import buttons: half a list row each, on the sixth anchor
-#   victoryroaddeluxe_player_sets_cell   the Builds screen's dock cells: the export button's half row (crest on its icon quad),
+#   victoryroaddeluxe_player_sets_cell   the Builds screen's dock cells: object victoryroaddeluxe_player_sets_file_button, half
+#       a list row (crest on its icon quad),
 #       two a row on rows 2-6 (_list0N and _list0N_right), 10 a page; row 1 is left to the player card above them
 #   victoryroaddeluxe_player_sets_build_plate   the Builds screen's 8 move plates: 6 moves, Spirit, Mix (their own copy of the board row's move
 #       plate, so the board rows' badge slots never hang on them; their own slots: move_badge_slots.toml), placed by the
@@ -23,7 +23,6 @@ type = "VRFW.Menu"
 # free attach point _pos_atc_free01 (its origin; no retail attach row uses it), so the engine carries it through the card's
 # open and L1 / R1 animations, as retail hangs a card's pieces on it ([[VRFW.MenuPatch]] attach below: the card's object in
 # this menu, whichever card layout gives it, gets a copy of its own with one attach row per piece).
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
@@ -347,11 +346,7 @@ add_layer = { name = "victoryroaddeluxe_player_sets_row", object = "victoryroadd
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_player_sets_file_button", object = "victoryroaddeluxe_player_sets_file_button", count = 2, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_player_sets_cell", object = "victoryroaddeluxe_player_sets_file_button", count = 10, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_file_button", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_file_button" }] }
+add_layer = { name = "victoryroaddeluxe_player_sets_cell", object = "victoryroaddeluxe_player_sets_file_button", count = 10, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_row" }] }
 
 # The Builds screen's move plate: its own copy of the board row's move plate (menu.toml), so the attach rows of the
 # board rows' badge slots never reach it.
@@ -363,7 +358,7 @@ remove_block = [
     "MenuCollisionSetting",
 ]
 set = [
-    { parameter = "DispMaxValue", match = { 1 = 0x8AE3CF4E }, values = { 2 = 999 } },  # the unlock level beside the padlock can be above 99
+    { parameter = "DispMaxValue", match = { 1 = "num_passive_lock01" }, values = { 2 = 999 } },  # the unlock level beside the padlock can be above 99
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm" } },
 ]
 
@@ -376,7 +371,6 @@ menu = "victoryroaddeluxe_skill_board_menu"
 resources = [
     "#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx",
     "#/menu/102_team/team08/team08_01/team08_01.g4tx",
-    "#/menu/200_icon/victoryroaddeluxe_player_sets/victoryroaddeluxe_player_sets.g4tx",  # the export and import icons (Features/PlayerSets/Images/player_set_icons)
 ]
 
 
@@ -412,8 +406,8 @@ add_commands = [
 [[VRFW.MenuObjectSet]]
 object = "victoryroaddeluxe_skill_board_base"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x77BFF165, 0x190C849B, 0xB7AB8317, 0] },  # victoryroaddeluxe_player_sets_list on _pos_cr_sslist01
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xBFA5428D, 0x907C352B, 0x7A49EB25, 0] },  # victoryroaddeluxe_player_sets_button on _pos_btn_atc05
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_list0", "_pos_cr_sslist01", "victoryroaddeluxe_player_sets_list", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_button0", "_pos_btn_atc05", "victoryroaddeluxe_player_sets_button", 0] },
 ]
 
 [[VRFW.MenuObject]]
@@ -438,29 +432,29 @@ set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_01/team08_01.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm" } },
     # The frame's own attach row (a tab) becomes the first list row's. An attach row is [trace, node, layer, instance]:
     # crc32 of victoryroaddeluxe_player_sets_row0 .. 5 and of the file buttons' traces, of _list01 .. _list06 / _list06_right, of the layers.
-    { parameter = "NullLayerName", match = { 1 = 0xC58C2211, 2 = 0x61605A5B, 3 = 0xB7B5EDE0, 4 = 0 }, values = { 1 = 0x163D9F84, 2 = 0x070F650A, 3 = 0x5E3AB1C9 } },
+    { parameter = "NullLayerName", match = { 1 = "list_empty_icon", 2 = "_atc_icon_empty01", 3 = "cmn01_40_list_base_empty", 4 = 0 }, values = { 1 = "victoryroaddeluxe_player_sets_row0", 2 = "_list01", 3 = "victoryroaddeluxe_player_sets_row" } },
 ]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team08/team08_01/team08_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm" } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x613AAF12, 0x9E0634B0, 0x5E3AB1C9, 1], after = { parameter = "NullLayerName", match = { 1 = 0x163D9F84, 2 = 0x070F650A, 3 = 0x5E3AB1C9, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xF833FEA8, 0xE9010426, 0x5E3AB1C9, 2], after = { parameter = "NullLayerName", match = { 1 = 0x613AAF12, 2 = 0x9E0634B0, 3 = 0x5E3AB1C9, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x8F34CE3E, 0x77659185, 0x5E3AB1C9, 3], after = { parameter = "NullLayerName", match = { 1 = 0xF833FEA8, 2 = 0xE9010426, 3 = 0x5E3AB1C9, 4 = 2 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x11505B9D, 0x0062A113, 0x5E3AB1C9, 4], after = { parameter = "NullLayerName", match = { 1 = 0x8F34CE3E, 2 = 0x77659185, 3 = 0x5E3AB1C9, 4 = 3 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x66576B0B, 0x996BF0A9, 0x5E3AB1C9, 5], after = { parameter = "NullLayerName", match = { 1 = 0x11505B9D, 2 = 0x0062A113, 3 = 0x5E3AB1C9, 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_row1", "_list02", "victoryroaddeluxe_player_sets_row", 1], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row0", 2 = "_list01", 3 = "victoryroaddeluxe_player_sets_row", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_row2", "_list03", "victoryroaddeluxe_player_sets_row", 2], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row1", 2 = "_list02", 3 = "victoryroaddeluxe_player_sets_row", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_row3", "_list04", "victoryroaddeluxe_player_sets_row", 3], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row2", 2 = "_list03", 3 = "victoryroaddeluxe_player_sets_row", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_row4", "_list05", "victoryroaddeluxe_player_sets_row", 4], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row3", 2 = "_list04", 3 = "victoryroaddeluxe_player_sets_row", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_row5", "_list06", "victoryroaddeluxe_player_sets_row", 5], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row4", 2 = "_list05", 3 = "victoryroaddeluxe_player_sets_row", 4 = 4 } } },
     # the export and import buttons over list row 6 (_list06) and right of it (_list06_right)
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x4154EDA3, 0x996BF0A9, 0x5FFDB3BD, 0], after = { parameter = "NullLayerName", match = { 1 = 0x66576B0B, 2 = 0x996BF0A9, 3 = 0x5E3AB1C9, 4 = 5 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3653DD35, 0x56307A8E, 0x5FFDB3BD, 1], after = { parameter = "NullLayerName", match = { 1 = 0x4154EDA3, 2 = 0x996BF0A9, 3 = 0x5FFDB3BD, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_file_button0", "_list06", "victoryroaddeluxe_player_sets_file_button", 0], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_row5", 2 = "_list06", 3 = "victoryroaddeluxe_player_sets_row", 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_file_button1", "_list06_right", "victoryroaddeluxe_player_sets_file_button", 1], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_file_button0", 2 = "_list06", 3 = "victoryroaddeluxe_player_sets_file_button", 4 = 0 } } },
     # the Builds screen's cells: two a row on rows 2-6 (_list0N, _list0N_right; row 1 is left to the player card, owner 2026-11-29), victoryroaddeluxe_player_sets_cell0 .. 9
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x2A58A518, 0x9E0634B0, 0x38E4FCED, 0], after = { parameter = "NullLayerName", match = { 1 = 0x3653DD35, 2 = 0x56307A8E, 3 = 0x5FFDB3BD, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x5D5F958E, 0xA27F5E9D, 0x38E4FCED, 1], after = { parameter = "NullLayerName", match = { 1 = 0x2A58A518, 2 = 0x9E0634B0, 3 = 0x38E4FCED, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC456C434, 0xE9010426, 0x38E4FCED, 2], after = { parameter = "NullLayerName", match = { 1 = 0x5D5F958E, 2 = 0xA27F5E9D, 3 = 0x38E4FCED, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xB351F4A2, 0x04085529, 0x38E4FCED, 3], after = { parameter = "NullLayerName", match = { 1 = 0xC456C434, 2 = 0xE9010426, 3 = 0x38E4FCED, 4 = 2 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x2D356101, 0x77659185, 0x38E4FCED, 4], after = { parameter = "NullLayerName", match = { 1 = 0xB351F4A2, 2 = 0x04085529, 3 = 0x38E4FCED, 4 = 3 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x5A325197, 0xC1AF6BA7, 0x38E4FCED, 5], after = { parameter = "NullLayerName", match = { 1 = 0x2D356101, 2 = 0x77659185, 3 = 0x38E4FCED, 4 = 4 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC33B002D, 0x0062A113, 0x38E4FCED, 6], after = { parameter = "NullLayerName", match = { 1 = 0x5A325197, 2 = 0xC1AF6BA7, 3 = 0x38E4FCED, 4 = 5 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xB43C30BB, 0x67D86013, 0x38E4FCED, 7], after = { parameter = "NullLayerName", match = { 1 = 0xC33B002D, 2 = 0x0062A113, 3 = 0x38E4FCED, 4 = 6 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x24832D2A, 0x996BF0A9, 0x38E4FCED, 8], after = { parameter = "NullLayerName", match = { 1 = 0xB43C30BB, 2 = 0x67D86013, 3 = 0x38E4FCED, 4 = 7 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x53841DBC, 0x56307A8E, 0x38E4FCED, 9], after = { parameter = "NullLayerName", match = { 1 = 0x24832D2A, 2 = 0x996BF0A9, 3 = 0x38E4FCED, 4 = 8 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell0", "_list02", "victoryroaddeluxe_player_sets_cell", 0], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_file_button1", 2 = "_list06_right", 3 = "victoryroaddeluxe_player_sets_file_button", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell1", "_list02_right", "victoryroaddeluxe_player_sets_cell", 1], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell0", 2 = "_list02", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell2", "_list03", "victoryroaddeluxe_player_sets_cell", 2], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell1", 2 = "_list02_right", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell3", "_list03_right", "victoryroaddeluxe_player_sets_cell", 3], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell2", 2 = "_list03", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell4", "_list04", "victoryroaddeluxe_player_sets_cell", 4], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell3", 2 = "_list03_right", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell5", "_list04_right", "victoryroaddeluxe_player_sets_cell", 5], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell4", 2 = "_list04", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell6", "_list05", "victoryroaddeluxe_player_sets_cell", 6], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell5", 2 = "_list04_right", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell7", "_list05_right", "victoryroaddeluxe_player_sets_cell", 7], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell6", 2 = "_list05", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell8", "_list06", "victoryroaddeluxe_player_sets_cell", 8], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell7", 2 = "_list05_right", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_player_sets_cell9", "_list06_right", "victoryroaddeluxe_player_sets_cell", 9], after = { parameter = "NullLayerName", match = { 1 = "victoryroaddeluxe_player_sets_cell8", 2 = "_list06", 3 = "victoryroaddeluxe_player_sets_cell", 4 = 8 } } },
 ]
 
 [[VRFW.MenuObject]]
@@ -469,8 +463,8 @@ from = "team08_02_ability_list_item"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm" } },
     # The text styles: focused fs_filter_passive01 (white), unfocused fs_28_k_lc_2d0_001_nr (grey).
-    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
-    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = "fs_filter_passive01" } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = "fs_28_k_lc_2d0_001_nr" } },
 ]
 
 [[VRFW.MenuObject]]
@@ -479,8 +473,8 @@ from = "team08_02_ability_list_item"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm" } },
     # The text styles: focused fs_filter_passive01 (white), unfocused fs_28_k_lc_2d0_001_nr (grey).
-    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
-    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = "fs_filter_passive01" } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = "fs_28_k_lc_2d0_001_nr" } },
 ]
 
 [[VRFW.MenuObject]]
@@ -496,5 +490,5 @@ add_block = [
 add = [
     { block = "MenuCollisionSetting", parameter = "_touch_sp01", values = [0, 1, 1] },
     # the screen's cursor (cmn05_01_cursor) on _pos_atc_cur01 while the pointer is over the slot, as on the move rows
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC57F6A8E, 0x10D35175, 0x88DFC83C, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cursor", "_pos_atc_cur01", "cmn05_01_cursor", 0] },
 ]

@@ -1,120 +1,60 @@
-type = "VRFW.Team"
 # The Draft tile of the Estadio BB grid: its 16 members are placeholders the Draft writes its picks over in memory
 # (Scripts/battle_bay_draft.lua); the first slot of the «Main teams» grid.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_draft"
 description = "VictoryRoadDeluxe.battle_bay_draft_description"
-formation = "active_team_formation"
-kit = 0x7A2BAC24
-roster = "exact"
-appears = [{ list = "bb_stadium", category = "main", season = "battle_bay_modes", sort_before = "bb_01_team_raimon", open = true, row = { copy = false, order = 0, stadium = "s10g001", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", bgm = 0x6C1E6CDD, unlock_text = 1012830425, image_name = "ev_bb_s10g001_01" } }]
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VR.Kit.Simple"
+appears = [{ list = "bb_stadium", category = "main", season = "battle_bay_modes", sort_before = "bb_01_team_raimon", open = true, row = { copy = false, order = 0, stadium = "VR.Stadium.Original_Raimon_Junior_High", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", bgm = 0x6C1E6CDD, unlock_text = 1012830425, image_name = "ev_bb_s10g001_01" } }]
 same_as = ["bb_01_team_raimon"]
 name_text = "VictoryRoadDeluxe.battle_bay_draft_name"
-tactics = ["wht10010", "wht10030", "wht10080"]
+tactics = ["VR.Technique.Bull_Horns", "VR.Technique.Mount_Fuji", "VR.Technique.Bond_Protocol"]
 skills = []
-stadium = "s10g001"
+stadium = "VR.Stadium.Original_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
+captain = "VR.Character.Mark_Evans@IE1"
+members = [
+  { card = "VR.Character.Mark_Evans@IE1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Grenade_Shot" = 1, "VR.Technique.Triple_Defence" = 1 } },
+  { card = "VR.Character.Jack_Wallside@IE1", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Mega_Quake" = 1 } },
+  { card = "VR.Character.Bobby_Shearer@IE1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Hurricane_Arrows" = 1 } },
+  { card = "VR.Character.Nathan_Swift@IE1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Fire_Rooster" = 1 } },
+  { card = "VR.Character.Tod_Ironside@IE1", techniques = { "VR.Technique.Rodeo_Clown" = 1, "VR.Technique.Comet_Shot" = 1, "VR.Technique.Monkey_Turn" = 1, "VR.Technique.Run_Ball_Run" = 1 } },
+  { card = "VR.Character.Sam_Kincaid@IE1", techniques = { "VR.Technique.Grenade_Shot" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Fake_Ball" = 1, "VR.Technique.Twin_Boost" = 1 } },
+  { card = "VR.Character.Tim_Saunders@IE1", techniques = { "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Clone_Shot" = 1 } },
+  { card = "VR.Character.Erik_Eagle@IE1", techniques = { "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.The_Phoenix" = 1 } },
+  { card = "VR.Character.Jude_Sharp@IE1", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Inazuma_Break" = 1 } },
+  { card = "VR.Character.Kevin_Dragonfly@IE1", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Dragon_Tornado" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Rolling_Hell" = 1 } },
+  { card = "VR.Character.Axel_Blaze@IE1", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Inazuma_Drop" = 1, "VR.Technique.Quick_Draw" = 1 } },
+  { card = "VR.Character.William_Glass@IE1", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Divine_Arrows" = 1, "VR.Technique.Rodeo_Clown" = 1 } },
+  { card = "VR.Character.Jim_Wraith@IE1", techniques = { "VR.Technique.Coil_Turn" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Shadow_Stitch" = 1 } },
+  { card = "VR.Character.Maxwell_Carson@IE1", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Back_Tornado" = 1 } },
+  { card = "VR.Character.Steve_Grim@IE1", techniques = { "VR.Technique.Rolling_Kick" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Freeze_Shot" = 1 } },
+  { card = "VR.Character.Hurley_Kane@IE2", techniques = { "VR.Technique.The_Typhoon" = 1, "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Whale_Guard" = 1 } },
+  { card = "VR.Character.Anita_Navarro", slot = 16, number = 0 },
+  { card = "VR.Character.Yasmin_Tausend", number = 0 },
+  { card = "VR.Character.Mirela_Delisle", number = 0 },
+  { card = "VR.Character.Conrado_Pottinger", number = 0 },
+]
+emblem = { base = "VR.Crest.Umbrella" }
 
-[[add.member]]
-card = "c01000010"
-captain = true
-moves = { whk00010 = 1, whk00220 = 1, whs00070 = 1, whk00080 = 1 }  # God Hand, Majin the Hand, Grenade Shot, Triple Defence
-
-[[add.member]]
-card = "c01000030"
-moves = { whd00010 = 1, who00110 = 1, who00170 = 1, whd00200 = 1 }  # The Wall, Super Armadillo, Mole Fake, Mega Quake
-
-[[add.member]]
-card = "c01010920"
-moves = { whd00020 = 1, whd00210 = 1, whs00320 = 1, whd00120 = 1 }  # Killer Slide, Blade Attack, Back Tornado, Hurricane Arrows
-
-[[add.member]]
-card = "c01000020"
-moves = { who00020 = 1, whd00050 = 1, who00010 = 1, whs00370 = 1 }  # Flurry Dash, Quick Draw, Clone Faker, Fire Rooster
-
-[[add.member]]
-card = "c01000050"
-moves = { who00090 = 1, whs00140 = 1, who00190 = 1, whs00250 = 1 }  # Rodeo Clown, Comet Shot, Monkey Turn, Run Ball Run
-
-[[add.member]]
-card = "c01000080"
-moves = { whs00070 = 1, who00140 = 1, whd00080 = 1, whs00020 = 1 }  # Grenade Shot, Bewildered, Fake Ball, Twin Boost
-
-[[add.member]]
-card = "c01000070"
-moves = { who00030 = 1, whs00290 = 1, who00010 = 1, whs00160 = 1 }  # Whirlwind Twister, Kung Fu Header, Clone Faker, Clone Shot
-
-[[add.member]]
-card = "c01010910"
-moves = { whs00130 = 1, whd00130 = 1, who00040 = 1, whs00410 = 1 }  # Spinning Shot, Spinning Cut, Illusory Ball, The Phoenix
-
-[[add.member]]
-card = "c01000300"
-moves = { who00040 = 1, whd00130 = 1, whs00020 = 1, whs00380 = 1 }  # Illusory Ball, Spinning Cut, Twin Boost, Inazuma Break
-
-[[add.member]]
-card = "c01000110"
-moves = { whs00060 = 1, whs00350 = 1, who00080 = 1, who00060 = 1 }  # Dragon Crash, Dragon Tornado, Zigzag Spark, Rolling Hell
-
-[[add.member]]
-card = "c01000100"
-moves = { whs00030 = 1, who00070 = 1, whs00010 = 1, whd00050 = 1 }  # Fire Tornado, Scorching Tackle, Inazuma Drop, Quick Draw
-
-[[add.member]]
-card = "c01000120"
-moves = { whd00140 = 1, who00100 = 1, whs00310 = 1, who00090 = 1 }  # Defence Scan, Black Magic, Divine Arrows, Rodeo Clown
-
-[[add.member]]
-card = "c01000040"
-moves = { whd00030 = 1, whd00220 = 1, who00160 = 1, whd00090 = 1 }  # Coil Turn, About Face, Afterimage, Shadow Stitch
-
-[[add.member]]
-card = "c01000090"
-moves = { whd00050 = 1, whs00190 = 1, who00040 = 1, whs00320 = 1 }  # Quick Draw, Spiral Shot, Illusory Ball, Back Tornado
-
-[[add.member]]
-card = "c01000060"
-moves = { whs00150 = 1, who00080 = 1, whd00070 = 1, whs00200 = 1 }  # Rolling Kick, Zigzag Spark, Cyclone, Freeze Shot
-
-[[add.member]]
-card = "c02024040"
-moves = { whs00990 = 1, whs00460 = 1, whd00130 = 1, whd00490 = 1 }  # The Typhoon, Tsunami Boost, Spinning Cut, Whale Guard
-
-[[add.member]]
-card = "c11060510"
-number = 0
-
-[[add.member]]
-card = "c11050510"
-number = 0
-
-[[add.member]]
-card = "c11070510"
-number = 0
-
-[[add.member]]
-card = "c11100500"
-number = 0
-
-[[add.embed]]
+[[embed]]
 type = "VRFW.Game.Text"
 table = "team_text"
-schema = 2
 
-[[add.embed.add]]
+[[embed.add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_description"
 kind = "text"
-text.en = "Pick 1 of 5 players for every position\\nand play the Campaign with your team."
-text.es = "Elige 1 de 5 jugadores para cada puesto\\ny juega la Campaña con tu equipo."
-text.fr = "Choisis 1 joueur sur 5 à chaque poste\\net joue la Campagne avec ton équipe."
-text.de = "Wähle für jede Position 1 von 5 Spielern\\nund spiele die Kampagne mit deinem Team."
-text.it = "Scegli 1 giocatore su 5 per ogni ruolo\\ne gioca la Campagna con la tua squadra."
-text.pt = "Escolha 1 de 5 jogadores para cada posição\\ne jogue a Campanha com o seu time."
-text.ja = "各ポジションで5人から1人を選び、\\nそのチームでキャンペーンに挑もう。"
-text.zh_hans = "每个位置从5名球员中选择1名，\\n用你的球队参加战役。"
-text.zh_hant = "每個位置從5名球員中選擇1名，\\n用你的球隊參加戰役。"
+text = {
+  en = "Pick 1 of 5 players for every position\\nand play the Campaign with your team.",
+  es = "Elige 1 de 5 jugadores para cada puesto\\ny juega la Campaña con tu equipo.",
+  fr = "Choisis 1 joueur sur 5 à chaque poste\\net joue la Campagne avec ton équipe.",
+  de = "Wähle für jede Position 1 von 5 Spielern\\nund spiele die Kampagne mit deinem Team.",
+  it = "Scegli 1 giocatore su 5 per ogni ruolo\\ne gioca la Campagna con la tua squadra.",
+  pt = "Escolha 1 de 5 jogadores para cada posição\\ne jogue a Campanha com o seu time.",
+  ja = "各ポジションで5人から1人を選び、\\nそのチームでキャンペーンに挑もう。",
+  zh_hans = "每个位置从5名球员中选择1名，\\n用你的球队参加战役。",
+  zh_hant = "每個位置從5名球員中選擇1名，\\n用你的球隊參加戰役。",
+}
 
 # ---- «Random special moves» of the Draft: one empty loadout row per player slot of the Draft tile; the Draft fills the row
 # of a slot with its drafted player's drawn set and points the slot's member row at it (lib/battle_bay/draft/moves.lua,

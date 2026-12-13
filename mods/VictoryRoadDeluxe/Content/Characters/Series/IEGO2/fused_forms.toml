@@ -1,18 +1,15 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
-# `cells.rogue_rarity` of each fused form card: its INAROGUE tier (5); the cards a fused form is made of have tier 0,
+# The INAROGUE tier of each fused form is in Modes/InaRogue/Characters/rarity.toml: the cards it is made of have none,
 # so a run offers the fused form in their place.
 
 [[add]]
-id = "victarion"
-template = "c05029410"
-icon = "c05029410"
-row = "c90529410"
+id = "Victarion"
+template = "VR.Character.Victor_Blade@GO2_3"
 
-[add.base_row]
+[add.base]
+row = "c90529410"
 model = "c05029410"
 name_text = 0x11EBCFBB
 short_name_text = 0x11EBCFBB
@@ -20,31 +17,22 @@ upper_name_text = 0x226C7130
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029410"
+colours = { hair = "#928467", face = "#F0CFB0", iris = "#9A4C76", skin = "#EFCFB0" }
+
+[add.param]
 id = "fused_forms_victarion_card"
-from = "c05029410"
+from = "VR.Character.Victor_Blade@GO2_3"
 position = "mf"
 sub_position = "fw"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529410"
-hair = "#928467"
-face = "#F0CFB0"
-iris = "#9A4C76"
-skin = "#EFCFB0"
 
 [[add]]
-id = "ribriel"
-template = "c05029420"
-icon = "c05029420"
-row = "c90529420"
+id = "Ribriel"
+template = "VR.Character.Gabriel_Garcia@GO2_2"
 
-[add.base_row]
+[add.base]
+row = "c90529420"
 model = "c05029420"
 name_text = 0x3AC69C78
 short_name_text = 0x3AC69C78
@@ -52,29 +40,20 @@ upper_name_text = 0x094122F3
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029420"
+colours = { hair = "#8F5C5B", face = "#F8C89A", iris = "#61BFA4", skin = "#F8C89A" }
+
+[add.param]
 id = "fused_forms_ribriel_card"
-from = "c05029420"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529420"
-hair = "#8F5C5B"
-face = "#F8C89A"
-iris = "#61BFA4"
-skin = "#F8C89A"
+from = "VR.Character.Gabriel_Garcia@GO2_2"
 
 [[add]]
-id = "aitriel"
-template = "c05029430"
-icon = "c05029430"
-row = "c90529430"
+id = "Aitriel"
+template = "VR.Character.Gabriel_Garcia@GO2_3"
 
-[add.base_row]
+[add.base]
+row = "c90529430"
 model = "c05029430"
 name_text = 0x23DDAD39
 short_name_text = 0x23DDAD39
@@ -82,29 +61,20 @@ upper_name_text = 0x105A13B2
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029430"
+colours = { hair = "#AC98B3", face = "#F1B67C", iris = "#70C0C6", skin = "#F1B67C" }
+
+[add.param]
 id = "fused_forms_aitriel_card"
-from = "c05029430"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529430"
-hair = "#AC98B3"
-face = "#F1B67C"
-iris = "#70C0C6"
-skin = "#F1B67C"
+from = "VR.Character.Gabriel_Garcia@GO2_3"
 
 [[add]]
-id = "baictor"
-template = "c05029440"
-icon = "c05029440"
-row = "c90529440"
+id = "Baictor"
+template = "VR.Character.Victor_Blade@GO2_4"
 
-[add.base_row]
+[add.base]
+row = "c90529440"
 model = "c05029440"
 name_text = 0x6C9C3BFE
 short_name_text = 0x6C9C3BFE
@@ -112,30 +82,21 @@ upper_name_text = 0x5F1B8575
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029440"
+colours = { hair = "#6197A3", face = "#F0CFB0", iris = "#A1601C", skin = "#F0CFB0" }
+
+[add.param]
 id = "fused_forms_baictor_card"
-from = "c05029440"
+from = "VR.Character.Victor_Blade@GO2_4"
 element = "wind"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529440"
-hair = "#6197A3"
-face = "#F0CFB0"
-iris = "#A1601C"
-skin = "#F0CFB0"
 
 [[add]]
-id = "baizcat"
-template = "c05029450"
-icon = "c05029450"
-row = "c90529450"
+id = "Baizcat"
+template = "VR.Character.Bailong@GO2_2"
 
-[add.base_row]
+[add.base]
+row = "c90529450"
 model = "c05029450"
 name_text = 0x75870ABF
 short_name_text = 0x75870ABF
@@ -143,30 +104,21 @@ upper_name_text = 0x4600B434
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029450"
+colours = { hair = "#C4E0E4", face = "#E4A363", iris = "#8A6E6C", skin = "#E4A363" }
+
+[add.param]
 id = "fused_forms_baizcat_card"
-from = "c05029450"
+from = "VR.Character.Bailong@GO2_2"
 element = "forest"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529450"
-hair = "#C4E0E4"
-face = "#E4A363"
-iris = "#8A6E6C"
-skin = "#E4A363"
 
 [[add]]
-id = "markion"
-template = "c05029460"
-icon = "c05029460"
-row = "c90529460"
+id = "Markion"
+template = "VR.Character.Mark_Evans@GO2"
 
-[add.base_row]
+[add.base]
+row = "c90529460"
 model = "c05029460"
 name_text = 0x5EAA597C
 short_name_text = 0x5EAA597C
@@ -174,42 +126,35 @@ upper_name_text = 0x6D2DE7F7
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029460"
+colours = { hair = "#5A4033", face = "#F1B67C", iris = "#615A6C", skin = "#F0B57B" }
+
+[add.param]
 id = "fused_forms_markion_card"
-from = "c05029460"
+from = "VR.Character.Mark_Evans@GO2"
 position = "mf"
 sub_position = "df"
-cells = { rogue_rarity = 5 }
 
-[add.cards.moves]
-rho10030 = 1  # Heel Flick
-whs02070 = 13  # Gigaton Head
-wks00330 = 20  # Arch Pegasus
-whs01460 = 30  # Zephyr Shot
-whd00780 = 38  # Cyclone Sprint
-wap01004 = 43  # Elemental Catalyst
-whs01700 = 30  # Triple Threat
-whs02350 = 38  # Ultimate Eleven Assault
-wap01001 = 43  # Burning Overdrive
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529460"
-hair = "#5A4033"
-face = "#F1B67C"
-iris = "#615A6C"
-skin = "#F0B57B"
+[add.skills]
+techniques = {
+  "VR.Technique.Heel_Flick" = 1,
+  "VR.Technique.Gigaton_Head" = 13,
+  "VR.Keshin.Arch_Pegasus" = 20,
+  "VR.Technique.Zephyr_Shot" = 30,
+  "VR.Technique.Cyclone_Sprint" = 38,
+  "VR.Awakening.Elemental_Catalyst" = 43,
+  "VR.Technique.Triple_Threat" = 30,
+  "VR.Technique.Ultimate_Eleven_Assault" = 38,
+}
+awakening = { "VR.Awakening.Burning_Overdrive" = 43 }
 
 [[add]]
-id = "shaxel"
-template = "c05029470"
-icon = "c05029470"
-row = "c90529470"
+id = "Shaxel"
+template = "VR.Character.Axel_Blaze@GO2_2"
 
-[add.base_row]
+[add.base]
+row = "c90529470"
 model = "c05029470"
 name_text = 0x47B1683D
 short_name_text = 0x47B1683D
@@ -217,30 +162,21 @@ upper_name_text = 0x7436D6B6
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029470"
+colours = { hair = "#B8B4CF", face = "#FFE1B2", iris = "#546666", skin = "#FFE1B2" }
+
+[add.param]
 id = "fused_forms_shaxel_card"
-from = "c05029470"
+from = "VR.Character.Axel_Blaze@GO2_2"
 element = "wind"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529470"
-hair = "#B8B4CF"
-face = "#FFE1B2"
-iris = "#546666"
-skin = "#FFE1B2"
 
 [[add]]
-id = "juleb"
-template = "c05029480"
-icon = "c05029480"
-row = "c90529480"
+id = "Juleb"
+template = "VR.Character.Caleb_Stonewall@GO2_2"
 
-[add.base_row]
+[add.base]
+row = "c90529480"
 model = "c05029480"
 name_text = 0xC02974F2
 short_name_text = 0xC02974F2
@@ -248,378 +184,274 @@ upper_name_text = 0xF3AECA79
 flag_31 = 0
 flag_32 = 0
 
-[[add.cards]]
+[add.model]
+icon = "c05029480"
+colours = { hair = "#1D514F", face = "#F1B67C", iris = "#B37A4E", skin = "#F1B67C" }
+
+[add.param]
 id = "fused_forms_juleb_card"
-from = "c05029480"
-cells = { rogue_rarity = 5 }
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90529480"
-hair = "#1D514F"
-face = "#F1B67C"
-iris = "#B37A4E"
-skin = "#F1B67C"
+from = "VR.Character.Caleb_Stonewall@GO2_2"
 
 # the form cards: out of every list, kept as the forms of their wmm rows
 [[edit]]
-id = "c05029410"
+id = "VR.Character.Victor_Blade@GO2_3"
 hidden = true
 
 [[edit]]
-id = "c11908140"
+id = "VR.Character.Arion_Sherwind@GO2_6"
 hidden = true
 
 [[edit]]
-id = "c05029420"
+id = "VR.Character.Gabriel_Garcia@GO2_2"
 hidden = true
 
 [[edit]]
-id = "c11908150"
+id = "VR.Character.Riccardo_Di_Rigo@GO2_3"
 hidden = true
 
 [[edit]]
-id = "c05029430"
+id = "VR.Character.Gabriel_Garcia@GO2_3"
 hidden = true
 
 [[edit]]
-id = "c11908160"
+id = "VR.Character.Aitor_Cazador@GO2"
 hidden = true
 
 [[edit]]
-id = "c05029440"
+id = "VR.Character.Victor_Blade@GO2_4"
 hidden = true
 
 [[edit]]
-id = "c11908170"
+id = "VR.Character.Bailong@GO2_3"
 hidden = true
 
 [[edit]]
-id = "c05029450"
+id = "VR.Character.Bailong@GO2_2"
 hidden = true
 
 [[edit]]
-id = "c11908180"
+id = "VR.Character.Tezcat@GO2"
 hidden = true
 
 [[edit]]
-id = "c05029460"
+id = "VR.Character.Mark_Evans@GO2"
 hidden = true
 
 [[edit]]
-id = "c11908190"
+id = "VR.Character.Arion_Sherwind@GO2_7"
 hidden = true
 
 [[edit]]
-id = "c05029470"
+id = "VR.Character.Axel_Blaze@GO2_2"
 hidden = true
 
 [[edit]]
-id = "c11908200"
+id = "VR.Character.Shawn_Froste@GO2_2"
 hidden = true
 
 [[edit]]
-id = "c05029480"
+id = "VR.Character.Caleb_Stonewall@GO2_2"
 hidden = true
 
 [[edit]]
-id = "c11908210"
+id = "VR.Character.Jude_Sharp@GO2"
 hidden = true
 
 # victarion: a fused form of c05029410
 [[edit]]
-id = "VictoryRoadDeluxe.victarion"
+id = "VictoryRoadDeluxe.Character.Victarion"
+passive = "VR.Character.Victor_Blade@GO2_3"
 
-[[edit.cards]]
-id = "fused_forms_victarion_card"
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 138 }
-moves = [
-    { move = "whs01470", level = 1 },
-    { move = "whs01580", level = 1 },
-    { move = "whs02480", level = 13 },
-    { move = "whs01660", level = 20 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wks00020", level = 20 },
-  ]
+rank = 0
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Bicycle_Slash" = 13,
+  "VR.Technique.Supernatural_Strike" = 20,
+}
+spirit = { "VR.Keshin.Lancelot" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529410"
 tags = ["cannon", "noble"]
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529410"
-passive = "c05029410_black_flame_dynasty"
 
 # ribriel: a fused form of c05029420
 [[edit]]
-id = "VictoryRoadDeluxe.ribriel"
+id = "VictoryRoadDeluxe.Character.Ribriel"
+passive = "VR.Character.Gabriel_Garcia@GO2_2"
 
-[[edit.cards]]
-id = "fused_forms_ribriel_card"
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 140 }
-moves = [
-    { move = "whd00720", level = 1 },
-    { move = "whd00900", level = 21 },
-    { move = "who00430", level = 31 },
-    { move = "who00830", level = 41 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wkd00650", level = 20 },
-  ]
+rank = 0
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Mystifying_Mist" = 1,
+  "VR.Technique.Mystic_Mist" = 21,
+  "VR.Technique.Southern_Cross" = 31,
+  "VR.Technique.Fugue_Wave" = 41,
+}
+spirit = { "VR.Keshin.Brynhildr" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529420"
 tags = ["trickster", "mystic"]
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529420"
-passive = "c05029420_jungle_veil"
 
 # aitriel: a fused form of c05029430
 [[edit]]
-id = "VictoryRoadDeluxe.aitriel"
+id = "VictoryRoadDeluxe.Character.Aitriel"
+passive = "VR.Character.Gabriel_Garcia@GO2_3"
 
-[[edit.cards]]
-id = "fused_forms_aitriel_card"
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 140 }
-moves = [
-    { move = "whd00720", level = 1 },
-    { move = "whd00900", level = 21 },
-    { move = "who00430", level = 31 },
-    { move = "who00830", level = 41 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wkd00650", level = 20 },
-  ]
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Mystifying_Mist" = 1,
+  "VR.Technique.Mystic_Mist" = 21,
+  "VR.Technique.Southern_Cross" = 31,
+  "VR.Technique.Fugue_Wave" = 41,
+}
+spirit = { "VR.Keshin.Brynhildr" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529430"
 tags = ["trickster", "mystic"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529430"
-passive = "c05029430_southern_cross_by_night"
-
 # baictor: a fused form of c05029440
 [[edit]]
-id = "VictoryRoadDeluxe.baictor"
+id = "VictoryRoadDeluxe.Character.Baictor"
+passive = "VR.Character.Victor_Blade@GO2_4"
 
-[[edit.cards]]
-id = "fused_forms_baictor_card"
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 138 }
-moves = [
-    { move = "whs01470", level = 1 },
-    { move = "whs01580", level = 1 },
-    { move = "whs02480", level = 13 },
-    { move = "whs01660", level = 20 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wks00020", level = 20 },
-  ]
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Bicycle_Slash" = 13,
+  "VR.Technique.Supernatural_Strike" = 20,
+}
+spirit = { "VR.Keshin.Lancelot" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529440"
 tags = ["cannon", "noble"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529440"
-passive = "c05029440_heir_to_the_sword"
-
 # baizcat: a fused form of c05029450
 [[edit]]
-id = "VictoryRoadDeluxe.baizcat"
+id = "VictoryRoadDeluxe.Character.Baizcat"
+passive = "VR.Character.Bailong@GO2_2"
 
-[[edit.cards]]
-id = "fused_forms_baizcat_card"
-growth = "normal"
+[edit.param]
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 139 }
-moves = [
-    { move = "whs01670", level = 12 },
-    { move = "who00820", level = 26 },
-    { move = "whs01990", level = 45 },
-    { move = "whs01680", level = 67 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wks00290", level = 20 },
-  ]
+rank = 0
+
+[edit.skills]
+techniques = {
+  "VR.Technique.White_Hurricane" = 12,
+  "VR.Technique.Warp_Step" = 26,
+  "VR.Technique.Dragon_Drive" = 45,
+  "VR.Technique.Zero_Magnum" = 67,
+}
+spirit = { "VR.Keshin.White_Wyvern" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529450"
 tags = ["beast", "striker"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529450"
-passive = "c05029450_white_dragon_storm"
-
 # markion: a fused form of c05029460
 [[edit]]
-id = "VictoryRoadDeluxe.markion"
+id = "VictoryRoadDeluxe.Character.Markion"
+passive = "VR.Character.Mark_Evans@GO2"
 
-[[edit.cards]]
-id = "fused_forms_markion_card"
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 247, control = 269, technique = 213, pressure = 235, physical = 184, intelligence = 278, agility = 215, freedom = 138 }
-moves = [
-    { move = "whs01460", level = 1 },
-    { move = "who00740", level = 1 },
-    { move = "whd00980", level = 1 },
-    { move = "who00950", level = 40 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = 0x00000000, level = 0 },
-    { move = "wks00330", level = 20 },
-  ]
+rank = 0
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Zephyr_Shot" = 1,
+  "VR.Technique.Easy_Breezy" = 1,
+  "VR.Technique.Hyper_Swiper" = 1,
+  "VR.Technique.Tornado_Tunnel" = 40,
+}
+spirit = { "VR.Keshin.Arch_Pegasus" = 20 }
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529460"
 tags = ["captain", "wall"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529460"
-passive = "c05029460_fist_of_justice"
-
 # shaxel: a fused form of c05029470
 [[edit]]
-id = "VictoryRoadDeluxe.shaxel"
+id = "VictoryRoadDeluxe.Character.Shaxel"
+passive = "VR.Character.Axel_Blaze@GO2_2"
 
-[[edit.cards]]
-id = "fused_forms_shaxel_card"
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 137 }
 
-[edit.cards.moves]
-whs00030 = 1  # Fire Tornado
-whs00450 = 1  # Fireball Storm
-whs01230 = 1  # Grand Fire
-whs01180 = 38  # Fireball Screw
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = 1,
+  "VR.Technique.Fireball_Storm" = 1,
+  "VR.Technique.Grand_Fire" = 1,
+  "VR.Technique.Fireball_Screw" = 38,
+}
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529470"
 tags = ["striker", "cannon"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529470"
-passive = "c05029470_masterless_fire"
-
 # juleb: a fused form of c05029480
 [[edit]]
-id = "VictoryRoadDeluxe.juleb"
+id = "VictoryRoadDeluxe.Character.Juleb"
+passive = "VR.Character.Caleb_Stonewall@GO2_2"
 
-[[edit.cards]]
-id = "fused_forms_juleb_card"
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 306, control = 282, technique = 259, pressure = 208, physical = 173, intelligence = 282, agility = 170, freedom = 137 }
 
-[edit.cards.moves]
-whd00020 = 1  # Killer Slide
-who00350 = 1  # Foul Offence 2
-who00480 = 1  # Field of Force
-whs01050 = 50  # Emperor Penguin No. 3
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = 1,
+  "VR.Technique.Foul_Offence_2" = 1,
+  "VR.Technique.Field_Of_Force" = 1,
+  "VR.Technique.Emperor_Penguin_No_3" = 50,
+}
 
 [[edit.embed]]
 type = "VRFW.Passive"
-schema = 1
 
 [[edit.embed.VRFW.CharacterTags]]
 character = "c90529480"
 tags = ["rebel", "veteran"]
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Character]]
-character = "c90529480"
-passive = "c05029480_iron_leg"

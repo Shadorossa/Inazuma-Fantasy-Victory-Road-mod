@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000700"
-model = "k000700"
-auras = ["wkd00700"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00700"
-kind = "armour"
-owner = 0x6B9B2851
-source = { spirit = "wkd00700" }
-users = { characters = [0x6B9B2851] }
+[[edit]]
+id = "VR.Keshin.Amaterasu"
+points = { max = 190, technique_cost = 60, atk = 130 }
+effects = [
+  { block_power = "+5%", if = { third = "first" }, to = "team" },
+]

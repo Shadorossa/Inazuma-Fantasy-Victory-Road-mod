@@ -1,4 +1,4 @@
--- victoryroaddeluxe_totem_reel_menu: the totem reel's carousel (Menus/totem_reel/menu.toml). Opened by Scripts/totems.lua
+-- victoryroaddeluxe_totem_reel_menu: the totem reel's carousel (Features/Souls/Menus/soul_reel/menu.toml). Opened by Features/Souls/Scripts/lib/souls/reel.lua
 -- when the cut-in of a totem's own move starts (or over play when the move has no cut-in); closed by itself after its last
 -- frame, or by the script when that cut-in ends first.
 -- The totem's 6 skills are small flat cards in a row at the top of the screen: the centre card in front, the cards beside
@@ -36,9 +36,8 @@ local DIAMONDS = 3
 local WAIT_LOAD_S = 3        -- layers or textures not ready after this long: closed
 local CARD_PAD = 8           -- room kept free at each end of a card (px)
 local LEVEL_GAP = 8          -- between the level text and the first diamond (px)
-local FALLBACK_DT, LONGEST_DT = 1 / 60, 0.5
+local SHORTEST_S, LONGEST_DT = 1 / 60, 0.5   -- the least a timed phase lasts; the longest frame counted
 local MEASURE_MIN, MEASURE_MAX = 1, 4000
-local WIDE_GLYPH_FIRST_BYTE, NARROW_GLYPH_SHARE = 0xE3, 0.55
 local SHOWN_RANGE, FADE_RANGE = 1.5, 0.5   -- cards further than this from the centre are hidden; the last half fades
 local ROUND_STEPS = 100
 
@@ -104,7 +103,7 @@ end
 
 -- ---- drawing -----------------------------------------------------------------------------------------------------
 
--- A text's width in screen px at height `px` (measured by the game; estimated when it does not answer).
+-- A text's width in screen px at height `px`, measured by the game; 0, logged, when it gives none.
 local function TextWidth(i, s, px)
   local w = S.widths[s]
   if w == nil then
@@ -114,11 +113,8 @@ local function TextWidth(i, s, px)
     Kit.forget(LAYER.TEXT, i, "sc")
     w = Menu(Cmd.GET_MENU_TEXT_RECT_SIZE, LAYER.TEXT, i, Crc(TXT.NODE), s)
     if type(w) ~= "number" or w <= MEASURE_MIN or w > MEASURE_MAX then
+      Log("the game gave no width for", s, "(", tostring(w), "): laid out as 0 wide")
       w = 0
-      for ch in s:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-        w = w + (((ch:byte(1) or 0) >= WIDE_GLYPH_FIRST_BYTE) and 1 or NARROW_GLYPH_SHARE)
-      end
-      w = w * TXT.STYLE_PX
     end
     S.widths[s] = w
   end
@@ -233,10 +229,17 @@ end
 
 -- ---- the spin ----------------------------------------------------------------------------------------------------
 
+-- The frame's seconds (a hitch counts as LONGEST_DT); 0, logged once, when the game gives none: the reel stands still.
 local function Dt()
   local dt = VRFW.host.command(Cmd.FRAME_SECONDS)
-  if type(dt) ~= "number" or dt <= 0 or dt > LONGEST_DT then return FALLBACK_DT end
-  return dt
+  if type(dt) ~= "number" or dt < 0 then
+    if not S.no_clock then
+      S.no_clock = true
+      Log("the game gave no frame time (", tostring(dt), "): the reel does not move")
+    end
+    return 0
+  end
+  return math.min(dt, LONGEST_DT)
 end
 
 -- The result's sound: the miss sound for a miss, else the hit sound (a cue of the common sound bank; empty = silent).
@@ -286,7 +289,7 @@ local function Run()
       local u = (t - t_spin) / L.spin
       p = start + (target + over - start) * (1 - (1 - u) ^ 3)
     elseif t < t_land then
-      local u = (t - t_spin - L.spin) / math.max(L.settle_s, FALLBACK_DT)
+      local u = (t - t_spin - L.spin) / math.max(L.settle_s, SHORTEST_S)
       p = target + over * (1 - u * u * (3 - 2 * u))
     else
       p = target
@@ -298,9 +301,9 @@ local function Run()
     end
     local ga = 1
     if t < L.open then
-      ga = t / math.max(L.open, FALLBACK_DT)
+      ga = t / math.max(L.open, SHORTEST_S)
     elseif t > t_close then
-      ga = 1 - (t - t_close) / math.max(L.close, FALLBACK_DT)
+      ga = 1 - (t - t_close) / math.max(L.close, SHORTEST_S)
     end
     Draw(p, math.max(0, math.min(1, ga)))
     coroutine.yield()

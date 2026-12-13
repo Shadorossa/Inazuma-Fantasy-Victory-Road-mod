@@ -1,0 +1,27 @@
+# Super Victory Road's level «Post-game» (Modes/SuperVictoryRoad/Routes/postgame.toml; docs/plans/mods/victoryroaddeluxe-super-victory-road.md):
+# the chain board that builds its matches (one game per match tile: the template's rows against the tile's team at the
+# chain's level), the squad rule of those matches and the boss team. No screen shows this board: the rounds screen
+# (graft victoryroaddeluxe_super_victory_road) plays its tiles in the run's order (the rivals' strength, then the boss),
+# so its layout only lines the tiles up (VictoryRoadDeluxe's [defaults.team.chain] layout_exempt names it). Owner
+# 2026-11-30: the teams Diamond Dust, Prominence, Sky Team, Dark Team, Ogre Academy, Luz Eterna, Oscuridad Ancestral,
+# Nosfanáticos, Aullido Lunar, Supernova and Big Bang, every version the game data has (two records each), all at level
+# 200. Never reorder released tiles: append.
+type = "VRFW.Team"
+
+# The boss: «Selección Post-game», the best players of the eleven teams. Its rows are Supernova's (its formation and its
+# positions); before the boss match the menu side writes the best card of each row's position into it
+# (CMND_VICTORYROADDELUXE_SVR_BOSS, CMND_VRFW_TEAM_ROSTER) and every return to the screen gives the rows back. Crest:
+# Supernova's until the owner picks one (placeholder).
+based_on = "VR.Team.Supernova_2"
+level = 200
+name = {
+  all = "Post-game Selection",
+  es = "Selección Post-game",
+  fr = "Sélection Après-jeu",
+  de = "Post-Game-Auswahl",
+  it = "Selezione Post-game",
+  pt = "Seleção Pós-jogo",
+  ja = "ポストゲーム選抜",
+  zh_hans = "通关后精选队",
+  zh_hant = "通關後精選隊",
+}

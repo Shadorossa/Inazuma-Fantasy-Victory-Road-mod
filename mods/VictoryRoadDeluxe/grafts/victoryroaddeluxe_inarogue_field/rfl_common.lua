@@ -1,17 +1,13 @@
   local RF = {
     SLOT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@,     -- () -> rogueSlot, active, ...
-    BUSY = @crc:CMND_VRFW_SLOT_BUSY@,      -- () -> a save / load job is pending (vrfw-loader saveslots)
-    AUTO_SAVE = @crc:CMND_SYSTEM_AUTO_SAVE@,               -- CMND_SYSTEM_AUTO_SAVE
     SOCCER = @crc:CMND_IS_SOCCER_MODE@,                  -- CMND_IS_SOCCER_MODE: a match (its menus included) is running
     EXIST = @crc:CMND_IS_EXIST_MENU@,                    -- CMND_IS_EXIST_MENU? (menu object)
     MENUS = {@crc:title_menu_2@, @crc:soccer_team_dock_menu@, @crc:inarogue_menu@,
              @crc:inarogue_map_menu@, @crc:inarogue_album_menu@, @crc:team_dock_common_top_menu@,
              @crc:vs_route_town_vs_team_menu@ --[[vs_route_town_vs_team_menu (INAROGUE VS preview)]],
              @crc:vs_route_town_vs_enemy_formation_menu@},
-    SAVE_WAIT = 45,
-    SAVE_TRIES = 3,
     SAVE_CAP = 600,                       -- hard cap of the whole save wait (10 s at 60 fps): reset anyway
-    done = false, rogue = nil, sv = nil,
+    done = false, rogue = nil, sv = nil, busy_news = nil, busy_was = false,
   }
 
   --@lib vrfw_menu_kit.lua#call
@@ -19,6 +15,8 @@
   local function log(...)
     VRFW.logger.new("inarogue field")(...)
   end
+
+  --@lib victoryroaddeluxe_inarogue_screen.lua#SaveWatch
 
   function RF.inRogue()
     if RF.rogue == nil then
@@ -28,7 +26,9 @@
     return RF.rogue
   end
 
-  function RF.busy()
+  -- whether a match or one of RF.MENUS is up; asked again only after a menu opened or closed somewhere
+  -- (VRFW.menu.presence.version: a match starts and ends with its menus), so a quiet frame sends no game call
+  local function Busy()
     if call(RF.SOCCER) == true then
       return true
     end
@@ -40,12 +40,12 @@
     return false
   end
 
-  function RF.saving()
-    local b = call(RF.BUSY)
-    if type(b) == "boolean" then
-      return b
+  function RF.busy()
+    local news = VRFW.menu.presence.version()
+    if news == nil or news ~= RF.busy_news then
+      RF.busy_news, RF.busy_was = news, Busy()
     end
-    return call(VRFW.commands.SAVE_WORKING) == true
+    return RF.busy_was
   end
 
   -- Runs the retail back to the title (rpg_save_menu.BackToTitle or the dock's FadeOutWait) with the screen already covered.
@@ -66,7 +66,7 @@
     if type(funcLuaMenuCommand) == "function" then
       VRFW.host.menu_command(3479138216, 0)
     end
-    RF.sv = {sent = false, seen = false, frames = 0, tries = 0, total = 0}
+    RF.sv = {watch = SaveWatch("before the reset", log), total = 0}
   end
 
   -- Runs one step of the save-then-reset sequence.
@@ -76,32 +76,10 @@
       return false
     end
     s.total = s.total + 1
-    local busy = RF.saving()
-    local finished = false
-    if s.total >= RF.SAVE_CAP then
-      log("save wait cap reached: back to the title anyway", s.tries, s.seen)
+    local finished = s.watch.step() ~= "waiting"
+    if not finished and s.total >= RF.SAVE_CAP then
+      log("save wait cap reached: back to the title anyway", s.watch.tries, s.watch.seen)
       finished = true
-    elseif s.sent then
-      if busy then
-        s.seen = true
-      elseif s.seen then
-        log("INAROGUE's slot saved before the reset", s.tries)
-        finished = true
-      else
-        s.frames = s.frames + 1
-        if s.frames >= RF.SAVE_WAIT then
-          if s.tries >= RF.SAVE_TRIES then
-            log("the save never started: back to the title anyway", s.tries)
-            finished = true
-          else
-            s.sent = false
-          end
-        end
-      end
-    elseif not busy then
-      s.tries = s.tries + 1
-      s.sent, s.seen, s.frames = true, false, 0
-      VRFW.host.command(RF.AUTO_SAVE)
     end
     if finished then
       RF.sv = nil

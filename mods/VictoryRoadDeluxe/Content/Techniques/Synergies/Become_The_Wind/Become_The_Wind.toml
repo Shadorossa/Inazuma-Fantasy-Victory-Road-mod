@@ -1,0 +1,36 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Become_The_Wind"
+category = "mixed"
+name = {
+  en = "Become the Wind",
+  es = "Seamos el viento",
+  fr = "Devenons le vent",
+  de = "Werden wir zum Wind",
+  it = "Diventiamo il vento",
+  pt = "Sejamos o vento",
+  ja = "[風/かぜ]になろうよ",
+  zh_hans = "化身为风吧",
+  zh_hant = "化身為風吧",
+}
+icon = [
+    "VR.Character.Nathan_Swift@IE1", "VR.Character.Shawn_Froste@IE2", "VR.Character.Arion_Sherwind@GO1",
+    "VR.Character.Falco_Flashman@GO3",
+]
+requires = {
+    pool = [
+        "VR.Character.Shawn_Froste@IE2", "VR.Character.Nathan_Swift@IE1", "VR.Character.Miles_Ryan",
+        "VR.Character.Arion_Sherwind@GO1", "VR.Character.Falco_Flashman@GO3", "VR.Character.Zephyr_Vitesse",
+        "VR.Character.Jimmy_Mach", "VR.Character.Fletch_Blitzen", "VR.Character.Gail_Ellement",
+        "VR.Character.Gustav_Weathervane",
+    ],
+    min = 3,
+}
+effects = {
+    main = [
+        { move_speed = "+8%" },
+        { technique_power = "+5%", if = { element = "wind" } },
+    ],
+    secondary = { dash_stamina = "-10%" },
+}

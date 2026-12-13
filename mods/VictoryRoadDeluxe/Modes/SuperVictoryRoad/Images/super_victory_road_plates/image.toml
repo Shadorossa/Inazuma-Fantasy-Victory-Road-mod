@@ -1,169 +1,262 @@
 type = "VRFW.Image"
 read_order = "SuperVictoryRoad"
-# The plates of the Super Victory Road screen (Modes/SuperVictoryRoad/Menus/super_victory_road.toml, concept B «Cara a
-# cara», docs/plans/mods/victoryroaddeluxe-super-victory-road-ui.md): the game's own plates read from the player's game
+# The plates of the Super Victory Road screen (Modes/SuperVictoryRoad/Menus/super_victory_road.toml; the four pages of
+# the owner-approved sketch 2026-12-11: levels, route, team, result): the game's own plates read from the player's game
 # files at build and remade at the size the screen draws them ([config.super_victory_road.screen] of the mod's
-# options.toml), as Victorydle's bands are. A slanted plate is cut in three: both ends scaled to the box's height
-# keeping their shape, the straight middle stretched to the box's width. The poster halves, the band, the cards and the
-# sheet are drawn twice their size here (flat colours and soft corners scale cleanly).
-schema = 1
+# options.toml). A slanted plate is cut in three: both ends scaled to the box's height keeping their shape, the
+# straight middle stretched to the box's width. The route's hexagons are the versus screen's tile (vs01_43). Flat fills
+# are the plain square of vrfw_plain, tinted by the graft.
 atlas = "#/menu/220_img/super_victory_road_plates/super_victory_road_plates.g4tx"
 
 [[VRFW.ImageTexture]]
 id = "super_victory_road_plates"
-size = [1044, 948]
+size = [1044, 936]
 
-# the VS poster's halves (own_half / rival_half: 1060 x 488, drawn from 520 x 240): flat team colours, darker
-# downwards, slanted like the game's list plates
+# the level page's boss side (boss_back: drawn in the background pass behind the boss captain's 3D model)
 [[VRFW.ImageTexture.sprites]]
-id = "svr_half_blue"
+id = "svr_boss_back"
 size = [520, 240]
-recipe = "half_blue"
+recipe = "boss_back"
 
+# the big «¡A JUGAR!» buttons (play_button, team_play_button): lit, and dim while the team cannot play
 [[VRFW.ImageTexture.sprites]]
-id = "svr_half_red"
+id = "svr_button_on"
 x = 524
-size = [520, 240]
-recipe = "half_red"
+size = [480, 112]
+recipe = "button_on"
 
-# the name plates (own_plate / rival_plate: 660 x 62): win05_02 list_base01_on, 548 x 64, ends of 32 texels; the
-# rival's turned red
 [[VRFW.ImageTexture.sprites]]
-id = "svr_plate_blue"
+id = "svr_button_off"
+x = 524
+y = 116
+size = [480, 112]
+recipe = "button_off"
+
+# the slanted tabs: a level row's number (focused orange, others cyan, coming grey), the boss tag red, the page titles blue
+[[VRFW.ImageTexture.sprites]]
+id = "svr_tab_orange"
 y = 244
-size = [640, 60]
-recipe = "plate_blue"
+size = [240, 96]
+recipe = "tab_orange"
 
 [[VRFW.ImageTexture.sprites]]
-id = "svr_plate_red"
-y = 308
-size = [640, 60]
-recipe = "plate_red"
+id = "svr_tab_cyan"
+x = 244
+y = 244
+size = [240, 96]
+recipe = "tab_cyan"
 
-# the header chips (level_chip, difficulty_chip, missions_chip: about 300 x 50): cmn06_20 icon_base01, 92 x 52, ends of
-# 26 texels; the dim twin grey and darker
+[[VRFW.ImageTexture.sprites]]
+id = "svr_tab_grey"
+x = 488
+y = 244
+size = [240, 96]
+recipe = "tab_grey"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_tab_red"
+x = 732
+y = 244
+size = [240, 96]
+recipe = "tab_red"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_tab_blue"
+y = 344
+size = [240, 96]
+recipe = "tab_blue"
+
+# the chips (the rival's strength, element and formation, the allowed teams, the difficulty halves, the tokens pill): cmn06_20 icon_base01, 92 x 52, ends of 26 texels; the dim twin grey and darker
 [[VRFW.ImageTexture.sprites]]
 id = "svr_chip_on"
-x = 644
-y = 244
+x = 244
+y = 344
 size = [300, 48]
 recipe = "chip_on"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_chip_off"
-x = 644
-y = 296
+x = 244
+y = 396
 size = [300, 48]
 recipe = "chip_off"
 
-# the timeline's discs (node_size, boss_size: about 92 to 116): the white list plate win05_02 list_base01_off cut round
-# and filled won green, current gold, hidden slate, boss red; the focus ring a hollow white outline
+# the medals and marks (a difficulty medal lit red, dim slate; a mission done green; the boss gold): the white list plate win05_02 list_base01_off cut round; the focus ring a hollow white outline
 [[VRFW.ImageTexture.sprites]]
 id = "svr_disc_green"
-y = 372
+x = 548
+y = 344
 size = [96, 96]
 recipe = "disc_green"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_disc_gold"
-x = 100
-y = 372
+x = 648
+y = 344
 size = [96, 96]
 recipe = "disc_gold"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_disc_slate"
-x = 200
-y = 372
+x = 748
+y = 344
 size = [96, 96]
 recipe = "disc_slate"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_disc_red"
-x = 300
-y = 372
+x = 848
+y = 344
 size = [96, 96]
 recipe = "disc_red"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_ring"
-x = 400
-y = 372
+x = 948
+y = 344
 size = [96, 96]
 recipe = "ring"
 
-# the timeline's band (band_box: 1840 x 250, drawn from 920 x 120): win05_01 list_base02_02, 684 x 304, ends of 40
-# texels
+# the route's matches (won green, current gold, ahead slate, the boss red) and the strip's dots: the versus screen's tile vs01_43 enjoy_list_p1_base01 recoloured; the focus outline its enjoy_list_base01_ol in white
 [[VRFW.ImageTexture.sprites]]
-id = "svr_band"
-y = 472
-size = [920, 120]
-recipe = "band"
+id = "svr_hex_green"
+y = 444
+size = [136, 136]
+recipe = "hex_green"
 
-# a level card (card_box: 1060 x 230, drawn from 500 x 115) and the focused one, outlined gold
+[[VRFW.ImageTexture.sprites]]
+id = "svr_hex_gold"
+x = 140
+y = 444
+size = [136, 136]
+recipe = "hex_gold"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_hex_slate"
+x = 280
+y = 444
+size = [136, 136]
+recipe = "hex_slate"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_hex_red"
+x = 420
+y = 444
+size = [136, 136]
+recipe = "hex_red"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_hex_ring"
+x = 560
+y = 444
+size = [136, 136]
+recipe = "hex_ring"
+
+# a level row's body, a mission card, a stat box, a shop slot (drawn from 500 x 115) and the focused one, outlined gold
 [[VRFW.ImageTexture.sprites]]
 id = "svr_card"
-y = 596
+y = 584
 size = [500, 115]
 recipe = "card"
 
 [[VRFW.ImageTexture.sprites]]
 id = "svr_card_on"
 x = 504
-y = 596
+y = 584
 size = [500, 115]
 recipe = "card_on"
 
-# the missions sheet (sheet_box: 1320 x 480, drawn from 600 x 230)
+# the side panels (the rival panel, the team panel, the shop panel; drawn from 600 x 230)
 [[VRFW.ImageTexture.sprites]]
 id = "svr_sheet"
-y = 716
+y = 704
 size = [600, 230]
 recipe = "sheet"
 
-# ---- the poster halves ----
+# ---- the boss side, the buttons, the tabs: win05_02 list_base01_on as a flat slanted plate ----
 [[VRFW.ImageRecipe]]
-id = "half"
+id = "plate_base"
 game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
 sprite = "list_base01_on"
-ops = [{ op = "crop", box = [40, 8, 508, 56] }, { op = "resize", size = [520, 240] }, { op = "opaque" }]
+ops = [{ op = "crop", box = [40, 8, 508, 56] }, { op = "opaque" }]
 
 [[VRFW.ImageRecipe]]
-id = "half_blue"
-from = "half"
-ops = [{ op = "fill", rgb = [30, 64, 150] }, { op = "gradient", from = 0.3, rgb = [8, 16, 48], alpha = 180, power = 1 },
-    { op = "slant", lean = 64 }]
+id = "boss_back"
+from = "plate_base"
+ops = [{ op = "resize", size = [520, 240] }, { op = "fill", rgb = [96, 44, 160] }, { op = "gradient", from = 0.2, rgb = [18, 8, 40], alpha = 230, power = 1 }]
 
 [[VRFW.ImageRecipe]]
-id = "half_red"
-from = "half"
-ops = [{ op = "fill", rgb = [150, 34, 48] }, { op = "gradient", from = 0.3, rgb = [48, 8, 14], alpha = 180, power = 1 },
-    { op = "slant", lean = 64 }]
-
-# ---- the name plates ----
-[[VRFW.ImageRecipe]]
-id = "plate_left"
-game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
-sprite = "list_base01_on"
-ops = [{ op = "crop", box = [0, 0, 32, 64] }, { op = "resize", size = [30, 60] }]
+id = "button_on"
+from = "plate_base"
+ops = [{ op = "resize", size = [480, 112] }, { op = "fill", rgb = [255, 176, 40] }, { op = "gradient", from = 0.0, rgb = [235, 96, 16], alpha = 255, power = 1 },
+    { op = "slant", lean = 36 }]
 
 [[VRFW.ImageRecipe]]
-id = "plate_right"
-game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
-sprite = "list_base01_on"
-ops = [{ op = "crop", box = [516, 0, 548, 64] }, { op = "resize", size = [30, 60] }]
+id = "button_off"
+from = "button_on"
+ops = [{ op = "saturate", factor = 0 }, { op = "dim", opacity = 0.5 }]
 
 [[VRFW.ImageRecipe]]
-id = "plate_blue"
-game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
-sprite = "list_base01_on"
-ops = [{ op = "crop", box = [32, 0, 516, 64] }, { op = "resize", size = [580, 60] }, { op = "crop", box = [-30, 0, 610, 60] },
-    { op = "paste", image = "plate_left", at = [0, 0] }, { op = "paste", image = "plate_right", at = [610, 0] }]
+id = "tab"
+from = "plate_base"
+ops = [{ op = "resize", size = [240, 96] }]
 
 [[VRFW.ImageRecipe]]
-id = "plate_red"
-from = "plate_blue"
-ops = [{ op = "hue", turns = 0.4 }]
+id = "tab_orange"
+from = "tab"
+ops = [{ op = "fill", rgb = [255, 150, 30] }, { op = "gradient", from = 0.3, rgb = [230, 80, 20], alpha = 200, power = 1 }, { op = "slant", lean = 28 }]
+
+[[VRFW.ImageRecipe]]
+id = "tab_cyan"
+from = "tab"
+ops = [{ op = "fill", rgb = [60, 200, 240] }, { op = "gradient", from = 0.3, rgb = [30, 110, 200], alpha = 200, power = 1 }, { op = "slant", lean = 28 }]
+
+[[VRFW.ImageRecipe]]
+id = "tab_grey"
+from = "tab"
+ops = [{ op = "fill", rgb = [44, 50, 74] }, { op = "slant", lean = 28 }]
+
+[[VRFW.ImageRecipe]]
+id = "tab_red"
+from = "tab"
+ops = [{ op = "fill", rgb = [232, 44, 72] }, { op = "slant", lean = 28 }]
+
+[[VRFW.ImageRecipe]]
+id = "tab_blue"
+from = "tab"
+ops = [{ op = "fill", rgb = [40, 120, 240] }, { op = "gradient", from = 0.2, rgb = [20, 50, 150], alpha = 220, power = 1 }, { op = "slant", lean = 28 }]
+
+# ---- the hexagons: vs01_43 ----
+[[VRFW.ImageRecipe]]
+id = "hex"
+game = "dx11/menu/107_vs/vs01/vs01_43/vs01_43.g4tx"
+sprite = "enjoy_list_p1_base01"
+
+[[VRFW.ImageRecipe]]
+id = "hex_green"
+from = "hex"
+ops = [{ op = "fill", rgb = [48, 200, 110] }, { op = "gradient", from = 0.3, rgb = [10, 110, 60], alpha = 220, power = 1 }]
+
+[[VRFW.ImageRecipe]]
+id = "hex_gold"
+from = "hex"
+ops = [{ op = "fill", rgb = [255, 196, 60] }, { op = "gradient", from = 0.3, rgb = [240, 128, 20], alpha = 220, power = 1 }]
+
+[[VRFW.ImageRecipe]]
+id = "hex_slate"
+from = "hex"
+ops = [{ op = "fill", rgb = [40, 48, 84] }]
+
+[[VRFW.ImageRecipe]]
+id = "hex_red"
+from = "hex"
+ops = [{ op = "fill", rgb = [232, 44, 72] }, { op = "gradient", from = 0.3, rgb = [130, 16, 36], alpha = 220, power = 1 }]
+
+[[VRFW.ImageRecipe]]
+id = "hex_ring"
+game = "dx11/menu/107_vs/vs01/vs01_43/vs01_43.g4tx"
+sprite = "enjoy_list_base01_ol"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
 
 # ---- the chips ----
 [[VRFW.ImageRecipe]]
@@ -223,26 +316,7 @@ id = "ring"
 from = "disc"
 ops = [{ op = "fill", rgb = [255, 255, 255] }, { op = "outline", width = 8, rgb = [255, 255, 255], hollow = true }]
 
-# ---- the band, the cards, the sheet: win05_01 list_base02_02 ----
-[[VRFW.ImageRecipe]]
-id = "band_left"
-game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
-sprite = "list_base02_02"
-ops = [{ op = "crop", box = [0, 0, 40, 304] }, { op = "resize", size = [16, 120] }]
-
-[[VRFW.ImageRecipe]]
-id = "band_right"
-game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
-sprite = "list_base02_02"
-ops = [{ op = "crop", box = [644, 0, 684, 304] }, { op = "resize", size = [16, 120] }]
-
-[[VRFW.ImageRecipe]]
-id = "band"
-game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
-sprite = "list_base02_02"
-ops = [{ op = "crop", box = [40, 0, 644, 304] }, { op = "resize", size = [888, 120] }, { op = "crop", box = [-16, 0, 904, 120] },
-    { op = "paste", image = "band_left", at = [0, 0] }, { op = "paste", image = "band_right", at = [904, 0] }]
-
+# ---- the level rows, the panels: win05_01 list_base02_02 ----
 [[VRFW.ImageRecipe]]
 id = "card_left"
 game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"

@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/DF · wind
 [[edit]]
-id = "c05021490_5000"  # Navan
+id = "VR.Character.Navan@GO2_2"
 
-moves = [
-  { move = "whs02110", level = 13 },                        # Falling Planet
-  { move = "whd00640", level = 20 },                        # Vac Attack
-  { move = "whs00060", level = 48 },                        # Dragon Crash
-  { move = "whs01670", level = 62 },                        # White Hurricane
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00410", level = 1 },                         # Roc
-]
+[edit.model]
+colours = { hair = "#E7E1E1", face = "#F1B67C", iris = "#C19D4C", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c05021490_5000"  # FW/DF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 255, control = 270, technique = 239, pressure = 176, physical = 196, intelligence = 212, agility = 192, freedom = 172 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021490_5000"
-hair = "#E7E1E1"
-face = "#F1B67C"
-iris = "#C19D4C"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Falling_Planet" = 13,
+  "VR.Technique.Vac_Attack" = 20,
+  "VR.Technique.Dragon_Crash" = 48,
+  "VR.Technique.White_Hurricane" = 62,
+}
+spirit = { "VR.Keshin.Roc" = 1 }

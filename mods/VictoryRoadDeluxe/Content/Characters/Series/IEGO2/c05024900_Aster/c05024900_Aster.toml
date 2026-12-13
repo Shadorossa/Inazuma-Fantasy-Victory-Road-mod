@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+# FW/DF · fire
+[[edit]]
+id = "VR.Character.Aster@GO2"
+tags = ["striker", "mystic"]
+
+[edit.model]
+colours = { hair = "#EFDCBE", face = "#F0B57B", iris = "#B76426", skin = "#F0B57B" }
+
+[edit.param]
+stats = { kick = 328, control = 259, technique = 282, pressure = 167, physical = 150, intelligence = 204, agility = 198, freedom = 105 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dimensional_Deluge" = 1,
+  "VR.Technique.Asterocks" = 1,
+  "VR.Technique.Triangle_Zz" = 38,
+  "VR.Technique.Solar_Nexus" = 64,
+}
+spirit = { "VR.Keshin.Ashtaroth" = 43 }
+
+[edit.passive]
+name = {
+  en = "Aster of the Triangle",
+  es = "Aster del triángulo",
+  fr = "Aster du triangle",
+  de = "Aster des Dreiecks",
+  it = "Aster del triangolo",
+  pt = "Aster do triângulo",
+  ja = "トライアングルのアスター",
+  zh_hans = "三角的阿斯特",
+  zh_hant = "三角的阿斯特",
+}
+element = "fire"
+effects = { technique_power = "+10%", if = { technique = { family = "TriangleZ" } } }

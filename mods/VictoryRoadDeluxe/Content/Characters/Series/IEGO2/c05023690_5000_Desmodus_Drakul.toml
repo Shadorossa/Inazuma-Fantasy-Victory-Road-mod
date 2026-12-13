@@ -1,34 +1,22 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · mountain
 [[edit]]
-id = "c05023690_5000"  # Desmodus Drakul
+id = "VR.Character.Desmodus_Drakul@GO2_2"
 
-moves = [
-  { move = "whs02300", level = 11 },                        # Bloodsucker Bite
-  { move = "who00200", level = 25 },                        # Heaven's Time
-  { move = "whs02140", level = 58 },                        # Holy Roller
-  { move = "whs02310", level = 81 },                        # Nocturne
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00820", level = 1 },                         # Glenr
-]
+[edit.model]
+colours = { hair = "#BFCFC5", face = "#F5E4CA", iris = "#ACF7FD", skin = "#F5E4CA" }
 
-[[edit.cards]]
-id = "c05023690_5000"  # MF/FW · mountain
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 308, control = 254, technique = 321, pressure = 220, physical = 147, intelligence = 265, agility = 153, freedom = 101 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023690_5000"
-hair = "#BFCFC5"
-face = "#F5E4CA"
-iris = "#ACF7FD"
-skin = "#F5E4CA"
+[edit.skills]
+techniques = {
+  "VR.Technique.Bloodsucker_Bite" = 11,
+  "VR.Technique.Heavens_Time" = 25,
+  "VR.Technique.Holy_Roller" = 58,
+  "VR.Technique.Nocturne" = 81,
+}
+spirit = { "VR.Keshin.Glenr" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_FUL_V_Gene" = 43 }

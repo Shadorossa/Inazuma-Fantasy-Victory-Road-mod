@@ -1,0 +1,25 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Sun"
+name = {
+  en = "Sun",
+  es = "Sol",
+  fr = "Soleil",
+  de = "Sonne",
+  it = "Sole",
+  pt = "Sol",
+  ja = "太陽",
+  zh_hans = "太阳",
+  zh_hant = "太陽",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 6 }
+
+[[add.tier]]
+worn = 3
+stats = { control = 6 }
+passive = { effects = { tension = "+3", on = "VR.Event.Duel_Won" } }

@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The Talent «Neutro+» (VictoryRoadDeluxe.neutral_plus) is gone (owner 2026-11-23; skill boards:
+# 1101_neutral_plus_removed.toml). A bought Talent is its manual, an `invSkill` entry of the game save whose item id is
+# the move id (crc32 of `whp9<10 digits>`, the number the skill id registry gave `VictoryRoadDeluxe.neutral_plus#key`):
+# each such entry is emptied, with every retail board cell that holds its handle and any hyper command row that names
+# it, as for «Refuerzos» (1103). No refund.
+number = 1105
+id = "VictoryRoadDeluxe.neutral_plus_removed_game_save"
+description = "The removed Talent Neutro+ leaves the game saves: its manual is gone from the bag and from every board"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_remove_skills"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+space = "skill"
+registry_key = "VictoryRoadDeluxe.neutral_plus#key"
+from = "whp9##########"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

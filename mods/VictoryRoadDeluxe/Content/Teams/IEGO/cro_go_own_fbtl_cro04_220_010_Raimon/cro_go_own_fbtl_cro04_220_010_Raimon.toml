@@ -1,110 +1,23 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie4_22"
-key = "evt_te_122923"
-
-[[edit]]
-id = "cro_go_own_fbtl_cro04_220_010"
-
-[[edit.member]]  # Lv 62 (retail 46)
-patch = true
-level_offset = 1
-moves = { whs01490 = 1, whd00810 = 1, whk00760 = 1, wkk00250 = 1, who00810 = 1 }  # Jumping Jack , Pancake Defence, Combustion Catch, Atlas, Dance on Air
-
-[[edit.member]]  # Lv 62 (retail 46)
-patch = true
-level_offset = 1
-moves = { whd00720 = 1 }  # Mystifying Mist
-
-[[edit.member]]  # Lv 62 (retail 46)
-patch = true
-level_offset = 1
-moves = { whd00890 = 1, whd00910 = 1 }  # Great Wall, Wall of Atlantis
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { whd00740 = 1 }  # Runaway Train
-
-[[edit.member]]  # Lv 62 (retail 46)
-patch = true
-level_offset = 1
-moves = { whd00730 = 1, who00780 = 1 }  # Hunter's Net, Blast Mine
-
-[[edit.member]]  # Lv 63 (retail 47)
-patch = true
-level_offset = 2
-moves = { who00740 = 1, whs01460 = 1, whd00780 = 1, wks00330 = 1, whs01700 = 1 }  # Easy Breezy, Zephyr Shot, Cyclone Sprint, Arch Pegasus, Triple Threat
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { who00680 = 1 }  # Log Roll
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { who00720 = 1, whd00500 = 1 }  # Dragster, Whirlwind Force
-
-[[edit.member]]  # Lv 63 (retail 47)
-patch = true
-level_offset = 2
-moves = { who00870 = 1, wks00050 = 1, whs01500 = 1 }  # Acrobatic Keep, Musashi, Katana Kick
-
-[[edit.member]]  # Lv 63 (retail 47)
-patch = true
-level_offset = 2
-moves = { whs01470 = 1, wks00020 = 1, whs01580 = 1, whs01660 = 1, whs01760 = 1 }  # Doomsword Slash, Lancelot, Doom Dive Drive, Supernatural Strike, Fire Tornado DD
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { whs01650 = 1, who00760 = 1 }  # Sidewinder, Boomerang Bluff
-
-[[edit.member]]  # Lv 60 (retail 44)
-patch = true
-level_offset = -1
-moves = { who00730 = 1, whd00770 = 1 }  # Hey Presto, Thief's Eye
-
-[[edit.member]]  # Lv 60 (retail 44)
-patch = true
-level_offset = -1
-moves = { who00530 = 1, who00790 = 1 }  # Wind God's Dance, Criss-Cross
-
-[[edit.member]]  # Lv 62 (retail 46)
-patch = true
-level_offset = 1
-moves = { whs01690 = 1 }  # Dark Energy Star
-
-[[edit.member]]  # Lv 61 (retail 45)
-slot = 16
-patch = true
-level_offset = 0
-moves = { whk00760 = 1, whk00360 = 1, whk00880 = 1, whk01030 = 1, whk00900 = 1, wap01002 = 1 }  # Combustion Catch, Flower Power, Capable Hands, Gyro-Blocker, Gravity Point, Keeper's Grit
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { rhd10050 = 1, who00940 = 1, whd00790 = 1, who01060 = 1, who00950 = 1, wap01004 = 1 }  # Rolling Steal, Spin Out, Ozone Flayer, Easy Breezy Kid, Tornado Tunnel, Elemental Catalyst
-
-[[edit.member]]  # Lv 61 (retail 45)
-patch = true
-level_offset = 0
-moves = { rho10020 = 1, whs01510 = 1, who01010 = 1, whs01530 = 1, whs02320 = 1, wap01001 = 1 }  # Crosscut Feint, Bouncing Bomb, Swallow Counter, Warhead, No Future, Burning Overdrive
-
-[[edit]]  # fbtl_cro04_220_010: 3DS match order 33.5
-id = "cro_go_own_fbtl_cro04_220_010"
-
-[[edit.member]]  # Arion Sherwind: Grifo (keshin)
-slot = 5
-patch = true
-moves = { who00740 = 1, whs01460 = 1, whd00780 = 1, wks00330 = 1, whs01700 = 1 }  # Easy Breezy, Zephyr Shot, Cyclone Sprint, Arch Pegasus, Triple Threat
-aura = "wks00300"
+# fbtl_cro04_220_010: 3DS match order 33.5
+based_on = "VR.Team.Raimon_55"
+changes = [
+  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+1", techniques = { "VR.Technique.Jumping_Jack" = 1, "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Combustion_Catch" = 1, "VR.Keshin.Atlas" = 1, "VR.Technique.Dance_On_Air" = 1 } },  # Lv 62 (retail 46)
+  { card = "VR.Character.Gabriel_Garcia@GO1", level = "+1", techniques = { "VR.Technique.Mystifying_Mist" = 1 } },  # Lv 62 (retail 46)
+  { card = "VR.Character.Wanli_Changcheng", level = "+1", techniques = { "VR.Technique.Great_Wall" = 1, "VR.Technique.Wall_Of_Atlantis" = 1 } },  # Lv 62 (retail 46)
+  { card = "VR.Character.Subaru_Honda", level = "+0", techniques = { "VR.Technique.Runaway_Train" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Aitor_Cazador@GO1", level = "+1", techniques = { "VR.Technique.Hunters_Net" = 1, "VR.Technique.Blast_Mine" = 1 } },  # Lv 62 (retail 46)
+  { card = "VR.Character.Arion_Sherwind@GO1", level = "+2", techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Zephyr_Shot" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Keshin.Arch_Pegasus" = 1, "VR.Technique.Triple_Threat" = 1 }, spirit = "VR.Keshin.Griffin" },  # Lv 63 (retail 47)
+  { card = "VR.Character.Ade_Kebe", level = "+0", techniques = { "VR.Technique.Log_Roll" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Eugene_Peabody", level = "+0", techniques = { "VR.Technique.Dragster" = 1, "VR.Technique.Whirlwind_Force" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+2", techniques = { "VR.Technique.Acrobatic_Keep" = 1, "VR.Keshin.Musashi" = 1, "VR.Technique.Katana_Kick" = 1 } },  # Lv 63 (retail 47)
+  { card = "VR.Character.Victor_Blade@GO1", level = "+2", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Keshin.Lancelot" = 1, "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Supernatural_Strike" = 1, "VR.Technique.Fire_Tornado_DD" = 1 } },  # Lv 63 (retail 47)
+  { card = "VR.Character.Michael_Ballzack", level = "+0", techniques = { "VR.Technique.Sidewinder" = 1, "VR.Technique.Boomerang_Bluff" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Shunsuke_Aoyama", level = "-1", techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Thiefs_Eye" = 1 } },  # Lv 60 (retail 44)
+  { card = "VR.Character.Hugues_Baudet", level = "-1", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Criss_Cross" = 1 } },  # Lv 60 (retail 44)
+  { card = "VR.Character.Lucian_Dark", level = "+1", techniques = { "VR.Technique.Dark_Energy_Star" = 1 } },  # Lv 62 (retail 46)
+  { card = "VR.Character.Skie_Blue@GO1", level = "+0", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Flower_Power" = 1, "VR.Technique.Capable_Hands" = 1, "VR.Technique.Gyro_Blocker" = 1, "VR.Technique.Gravity_Point" = 1, "VR.Awakening.Keepers_Grit" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Rosie_Redd", level = "+0", techniques = { "VR.Technique.Rolling_Steal" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Easy_Breezy_Kid" = 1, "VR.Technique.Tornado_Tunnel" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },  # Lv 61 (retail 45)
+  { card = "VR.Character.Jade_Greene", level = "+0", techniques = { "VR.Technique.Crosscut_Feint" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Warhead" = 1, "VR.Technique.No_Future" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },  # Lv 61 (retail 45)
+]

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 12
-roster = "exact"
 name = "Prensa en prácticas"
-[[add.member]]
-card = "c01005660"
-loadout = 0  # Buster Chopps · GK
-[[add.member]]
-card = "c01005910"
-loadout = 0  # Victor Grand · DF
-[[add.member]]
-card = "c01005260"
-loadout = 0  # Ness Lockley · DF
-[[add.member]]
-card = "c01009270"
-loadout = 0  # Solomon Justice · MF
-[[add.member]]
-card = "c01005680"
-loadout = 0  # Pat Maclean · FW
+members = [
+  { card = "VR.Character.Buster_Chopps", techniques = "own" },
+  { card = "VR.Character.Victor_Grand", techniques = "own" },
+  { card = "VR.Character.Ness_Lockley", techniques = "own" },
+  { card = "VR.Character.Solomon_Justice", techniques = "own" },
+  { card = "VR.Character.Pat_Maclean", techniques = "own" },
+]

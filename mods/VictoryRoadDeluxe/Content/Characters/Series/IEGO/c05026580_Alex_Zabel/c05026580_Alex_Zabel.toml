@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Alex_Zabel"
+tags = ["striker", "veteran"]
+
+[edit.base]
+birthday = { month = 5, day = 30 }
+
+[edit.model]
+colours = { hair = "#ECD5B3", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
+
+[edit.param]
+stats = { kick = 285, control = 250, technique = 228, pressure = 177, physical = 189, intelligence = 189, agility = 161, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = { level = 1, grade = 1 },
+  "VR.Technique.Fireball_Storm" = 1,
+  "VR.Technique.Grand_Fire" = 1,
+  "VR.Technique.Fireball_Screw" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Fire of Old",
+  es = "Fuego de antaño",
+  fr = "Feu d'antan",
+  de = "Feuer von einst",
+  it = "Fuoco d'altri tempi",
+  pt = "Fogo de outrora",
+  ja = "往年の炎",
+  zh_hans = "往昔之火",
+  zh_hant = "往昔之火",
+}
+element = "fire"
+effects = { technique_power = "+8%", if = { technique = { family = "FireTornado" } }, to = "team" }

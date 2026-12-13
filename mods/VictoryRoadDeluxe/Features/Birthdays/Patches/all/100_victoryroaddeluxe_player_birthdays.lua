@@ -1,4 +1,4 @@
--- lua_patch.scope: every (registers a player badge provider at load)
+-- lua_patch.scope: menus (registers a player badge provider at load)
 
 -- Victory Road Deluxe, player birthdays: the «x2» birthday badge on the player cards (VRFW.player_badges) and the
 -- boosted stats of the player page (host VictoryRoadDeluxe.page_stat_boost), from the native tables

@@ -1,5 +1,5 @@
 -- The Battle Bay options panels (the Draft's filters, the Tournament's and League's options) inside the retail left / right
--- sub window (sub_window_group): 2 to 4 rows (the window copies of Interface/Menus/battle_bay_tournament_groups/menu.toml for 3 and 4),
+-- sub window (sub_window_group): 2 to 4 rows (the window copies of Modes/BattleBay/Menus/battle_bay_tournament_groups/menu.toml for 3 and 4),
 -- the row dress and the row texts the grid asks for by name (panel.lua), and Accept on a row handed back to the grid while
 -- the panel is open.
 --@lib vrfw_block_helpers.lua#Wrap

@@ -118,7 +118,7 @@ do
     fam_at = nil,
     fam_for = 0,
     fam_off = 0,       -- first row shown of the family list
-    held = 0,          -- frames the scroll stick has been held
+    scroll_beat = nil, -- the scroll stick's beat (VRFW.key_repeat), made on its first read
     frame = 0,
     npages = 1,
     ONE_PAGE = {{kind = "desc"}},
@@ -857,13 +857,8 @@ do
   -- Handles the right stick on a family page whose list is longer than the card.
   local function Scroll(fam)
     local dir = (Pressed(SKC.K_UP) and -1) or (Pressed(SKC.K_DOWN) and 1) or 0
-    if dir == 0 then
-      SKC.held = 0
-      return
-    end
-    SKC.held = SKC.held + 1
-    local h = SKC.held
-    if h ~= 1 and (h < 18 or (h - 18) % 5 ~= 0) then
+    SKC.scroll_beat = SKC.scroll_beat or VRFW.key_repeat.new()
+    if SKC.scroll_beat:beat(dir ~= 0 and dir or nil, true) == nil then
       return
     end
     local maxOff = FamilyMaxOffset(fam, FamLayout())
@@ -898,7 +893,9 @@ do
       return
     end
     if not (Pressed(SKC.K_UP) or Pressed(SKC.K_DOWN) or Pressed(SKC.K_Y)) then
-      SKC.held = 0
+      if SKC.scroll_beat ~= nil then
+        SKC.scroll_beat:beat(nil)
+      end
       return                                      -- no page key: the cursor is not asked
     end
     if funcLuaMenuCommand(SKC.VISIBLE, SKC.CURSOR, 0) == false then
@@ -913,7 +910,6 @@ do
       return
     end
     funcLuaCommand(SKC.SE, SKC.SE_PAGE)
-    SKC.held = 0
     TurnTo((SKC.page + dir) % #pages, pages)
   end
 

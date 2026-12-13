@@ -1,0 +1,42 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Queen_And_Her_Weapon"
+category = "mixed"
+name = {
+  en = "Marked by Orion",
+  es = "Marcados por Orion",
+  fr = "Marqués par Orion",
+  de = "Von Orion gezeichnet",
+  it = "Marchiati da Orione",
+  pt = "Marcados por Órion",
+  ja = "オリオンの刻印",
+  zh_hans = "猎户座的刻印",
+  zh_hant = "獵戶座的刻印",
+}
+requires = {
+    pool = [
+        "VR.Character.Procyon", "VR.Character.Betelgeuse", "VR.Character.Jade_Beor", "VR.Character.Tango_Ahmedov",
+        "VR.Character.Seth_Bael@Orion", "VR.Character.Baek_Bull_Wo", "VR.Character.Lucas_Star@Orion",
+        "VR.Character.Dani_Ramos",
+    ],
+    min = 3,
+    hint = {
+      en = "A player marked by Orion",
+      es = "Jugador marcado por Orion",
+      fr = "Un joueur marqué par Orion",
+      de = "Ein von Orion gezeichneter Spieler",
+      it = "Un giocatore marchiato da Orione",
+      pt = "Um jogador marcado por Órion",
+      ja = "オリオンの刻印を持つ選手",
+      zh_hans = "被猎户座标记的球员",
+      zh_hant = "被獵戶座標記的球員",
+    },
+}
+effects = {
+    main = [
+        { shot_at = "+6%", if = { zone = "own_half" } },
+        { focus_at = "+3%" },
+    ],
+    secondary = { dash_stamina = "-10%" },
+}

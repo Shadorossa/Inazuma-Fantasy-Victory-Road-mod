@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Deor_Rummond"
+tags = ["striker", "beast"]
+
+[edit.model]
+colours = { hair = "#331A1D", face = "#73473C", iris = "#000000", skin = "#73473C" }
+
+[edit.param]
+stats = { kick = 288, control = 228, technique = 194, pressure = 189, physical = 216, intelligence = 180, agility = 190, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Hellfire" = 13,
+  "VR.Technique.Sumo_Stomp" = 20,
+  "VR.Technique.Scorching_Tackle" = 30,
+  "VR.Technique.Bouncing_Bomb" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Street Fury",
+  es = "Rabia de calle",
+  fr = "Rage de la rue",
+  de = "Straßenwut",
+  it = "Rabbia di strada",
+  pt = "Fúria de Rua",
+  ja = "ストリートの怒り",
+  zh_hans = "街头之怒",
+  zh_hant = "街頭之怒",
+}
+effects = { shot_power = "+12%", if = { on_pitch = { who = "back_alley_kickers", min = 3 } } }

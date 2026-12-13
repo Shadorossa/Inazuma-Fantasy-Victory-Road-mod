@@ -1,0 +1,80 @@
+type = "VRFW.Achievement"
+# The grades of the achievements, E easiest to SSS hardest (an achievement's `grade`): the letter is the id in capitals.
+# `pedestal`: the SD pedestal its figures stand on (Content/Achievements/Figures/Pedestals/<grade>); `top` = the built
+# pedestal's height (0.1512 m: the models are built at scale 0.126, a figure taller than its cubby smaller).
+# `reward`: what each achievement of the grade gives besides its figure (an achievement's own `reward` replaces it),
+# paid once per save slot (owner 2026-11-19; amounts to be tuned by the owner).
+# `colour`: the grade letter's colour on the trophy room screen (tab, detail panel, legend, the collector rank of the
+# same letter); C to SSS from the owner-approved sketch (2026-11-23), E grey, D the cyan of its retail base; owner
+# tunables, matched against the base renders of the plan's wave W1.
+
+# A locked achievement's figure shows dark: its texture is redirected to the black copy shipped beside it
+# (Content/Achievements/Figures/<figure>/model/dark/, written by the scratch repo's write_dark_figures.py).
+[[silhouette]]
+id = "sd_figures"
+filter = "_waza/{name}/{name}.g4tx"
+key = "data/dx11/chr/_waza/{name}/dark/{name}.g4tx"
+
+[[grade]]
+id = "e"
+colour = [150, 150, 160]
+rank = 0
+pedestal = "VictoryRoadDeluxe.sd_pedestal_e"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 20, "VR.Currency.Victory_Star" = 5 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "d"
+colour = [40, 200, 210]
+rank = 1
+pedestal = "VictoryRoadDeluxe.sd_pedestal_d"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 40, "VR.Currency.Victory_Star" = 10 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "c"
+colour = [52, 176, 72]
+rank = 2
+pedestal = "VictoryRoadDeluxe.sd_pedestal_c"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 80, "VR.Currency.Victory_Star" = 20 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "b"
+colour = [40, 170, 224]
+rank = 3
+pedestal = "VictoryRoadDeluxe.sd_pedestal_b"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 150, "VR.Currency.Victory_Star" = 40 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "a"
+colour = [232, 200, 40]
+rank = 4
+pedestal = "VictoryRoadDeluxe.sd_pedestal_a"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 300, "VR.Currency.Victory_Star" = 80 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "s"
+colour = [70, 120, 240]
+rank = 5
+pedestal = "VictoryRoadDeluxe.sd_pedestal_s"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 600, "VR.Currency.Victory_Star" = 150 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "ss"
+colour = [244, 134, 30]
+rank = 6
+pedestal = "VictoryRoadDeluxe.sd_pedestal_ss"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 1200, "VR.Currency.Victory_Star" = 300 }   # Passion Points, Friendship Points
+
+[[grade]]
+id = "sss"
+colour = [192, 76, 232]
+rank = 7
+pedestal = "VictoryRoadDeluxe.sd_pedestal_sss"
+top = 0.1512
+reward = { "VR.Currency.Passion_Points" = 2500, "VR.Currency.Victory_Star" = 600 }   # Passion Points, Friendship Points

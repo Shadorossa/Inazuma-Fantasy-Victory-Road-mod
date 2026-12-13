@@ -1,18 +1,21 @@
 type = "VRFW.Framework.DeclSchema"
 read_order = "Spirit"
 # The declaration schemas of the Mix slot data read by the part's scripts: the pair rules and partner locks of each
-# pairing system (Characters/Pairings, Scripts/pairing.lua and partner_lock.lua), the miximax stat transfer
-# (Characters/StatTransfers, Scripts/lib/miximax_stat_transfer.lua) and the miximax scene (Characters/MiximaxScene,
-# Scripts/lib/miximax_scene.lua) and the awakenings of an ideal miximax (Features/ideal_miximax.toml, Scripts/ideal_miximax.lua).
-schema = 1
+# pairing system (Content/Techniques/Hypertechniques/Spirit/Pairings, Features/Spirit/Scripts/pairing.lua and partner_lock.lua), the miximax stat transfer
+# (Content/Techniques/Hypertechniques/Miximax/StatTransfers.toml, Features/Spirit/Scripts/lib/miximax_stat_transfer.lua) and the miximax scene (Content/Techniques/Hypertechniques/Miximax/MiximaxScene.toml,
+# Features/Spirit/Scripts/lib/miximax_scene.lua) and the awakenings of an ideal miximax (Features/Spirit/Code/ideal_miximax.toml, Features/Spirit/Scripts/ideal_miximax.lua).
 
 [[add]]
 id = "VictoryRoadDeluxe.Character.Pairing"
 version = 1
-label = "Pairing systems"
-label_es = "Sistemas de pareja"
-doc = "The pair rules and the partner lock of each pairing system of the Mix slot (miximax, change mode); `default` holds the rules every system starts from."
-doc_es = "Las reglas de pareja y el bloqueo del compañero de cada sistema de pareja de la ranura Mix (miximax, modo cambio); `default` tiene las reglas de las que parte cada sistema."
+label = {
+  en = "Pairing systems",
+  es = "Sistemas de pareja",
+}
+doc = {
+  en = "The pair rules and the partner lock of each pairing system of the Mix slot (miximax, change mode); `default` holds the rules every system starts from.",
+  es = "Las reglas de pareja y el bloqueo del compañero de cada sistema de pareja de la ranura Mix (miximax, modo cambio); `default` tiene las reglas de las que parte cada sistema.",
+}
 
 [add.entry.PairRules]
 single = true
@@ -20,15 +23,19 @@ doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): sa
 
 [add.entry.PartnerLock]
 single = true
-doc = "one table per pairing system ([VictoryRoadDeluxe.PartnerLock.<system>]): carrier, badge_sprite, badge_text, order, lock_notice, revoke (the command (base) -> ok that undoes a pair, the notice's second button), revoke_button (that button's text), notice_pair_panel (the notice shows the pair panel), status_badge, status_badge_in_team, status_aura_type"
+doc = "one table per pairing system ([VictoryRoadDeluxe.PartnerLock.<system>]): carrier, badge_sprite, badge_text, order, lock_notice, revoke (the command (base) -> ok that undoes a pair, the notice's second button), revoke_button (that button's text), notice_pair_panel (the notice shows the pair panel), status_badge, status_badge_in_team, status_aura_type (the aura type word of the Mix slot moves that wear the status badge: \"miximax\", \"mode_change\")"
 
 [[add]]
 id = "VictoryRoadDeluxe.Character.StatTransfer"
 version = 1
-label = "Miximax stat transfer"
-label_es = "Transferencia de parámetros del miximax"
-doc = "How much of the partner's stats a miximax adds to the base, by the stats the partner's position, element and gender favour."
-doc_es = "Cuánto de los parámetros del compañero suma un miximax a la base, según los parámetros que favorecen la posición, el elemento y el sexo del compañero."
+label = {
+  en = "Miximax stat transfer",
+  es = "Transferencia de parámetros del miximax",
+}
+doc = {
+  en = "How much of the partner's stats a miximax adds to the base, by the stats the partner's position, element and gender favour.",
+  es = "Cuánto de los parámetros del compañero suma un miximax a la base, según los parámetros que favorecen la posición, el elemento y el sexo del compañero.",
+}
 
 [add.entry.StatTransfer]
 single = true
@@ -44,10 +51,14 @@ favoured_by = { type = "table", doc = "position, element or gender -> the stats 
 id = "VictoryRoadDeluxe.Character.MiximaxScene"
 version = 1
 kind_folder = "MiximaxScene"
-label = "Miximax scene"
-label_es = "Escena del miximax"
-doc = "The event, map, models and packs of the scene that plays when a miximax pair is made."
-doc_es = "El evento, el mapa, los modelos y los paquetes de la escena que se reproduce al crear una pareja de miximax."
+label = {
+  en = "Miximax scene",
+  es = "Escena del miximax",
+}
+doc = {
+  en = "The event, map, models and packs of the scene that plays when a miximax pair is made.",
+  es = "El evento, el mapa, los modelos y los paquetes de la escena que se reproduce al crear una pareja de miximax.",
+}
 
 [add.entry.MiximaxScene]
 single = true
@@ -71,10 +82,14 @@ rigs = { type = "strings", doc = "the body rig tokens the scene has packs for" }
 [[add]]
 id = "VictoryRoadDeluxe.Awakening.IdealMiximax"
 version = 1
-label = "Awakenings of an ideal miximax"
-label_es = "Despertares de un miximax ideal"
-doc = "The awakenings only a card with an ideal miximax (a saved fusion the game marks as ideal) may hold; when one starts, the card takes one of its ideal fusions at random."
-doc_es = "Los despertares que solo puede llevar una carta con un miximax ideal (una fusión guardada que el juego marca como ideal); al activarse, la carta toma al azar una de sus fusiones ideales."
+label = {
+  en = "Awakenings of an ideal miximax",
+  es = "Despertares de un miximax ideal",
+}
+doc = {
+  en = "The awakenings only a card with an ideal miximax (a saved fusion the game marks as ideal) may hold; when one starts, the card takes one of its ideal fusions at random.",
+  es = "Los despertares que solo puede llevar una carta con un miximax ideal (una fusión guardada que el juego marca como ideal); al activarse, la carta toma al azar una de sus fusiones ideales.",
+}
 
 [add.entry.IdealMiximax]
 single = true

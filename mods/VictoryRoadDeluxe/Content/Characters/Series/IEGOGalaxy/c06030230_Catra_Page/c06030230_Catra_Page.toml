@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# FW/MF · wind
+[[edit]]
+id = "VR.Character.Catra_Page@GO3"
+tags = ["cannon", "divine"]
+
+[edit.model]
+colours = { hair = "#DEC8EF", face = "#F6E5CB", iris = "#EDB0B8", skin = "#F6E5CB" }
+
+[edit.param]
+stats = { kick = 277, control = 235, technique = 261, pressure = 220, physical = 135, intelligence = 212, agility = 203, freedom = 3 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sleeping_Dust" = 18,
+  "VR.Technique.Floral_Fiesta" = 38,
+  "VR.Technique.Heavenly_Drive" = 39,
+  "VR.Technique.Athenas_Anthem" = 54,
+}
+
+[edit.passive]
+name = {
+  en = "Athena's Chant",
+  es = "Canto de Atenea",
+  fr = "Chant d'Athéna",
+  de = "Gesang der Athene",
+  it = "Canto di Atena",
+  pt = "Canto de Atena",
+  ja = "アテナの歌",
+  zh_hans = "雅典娜之歌",
+  zh_hant = "雅典娜之歌",
+}
+element = "forest"
+effects = { technique_power = "+15%", if = { on_pitch = "divine", technique = "VR.Technique.Athenas_Anthem" } }

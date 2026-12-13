@@ -1,0 +1,47 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Chess_Board"
+category = "duel"
+name = {
+  en = "Chessboard",
+  es = "Tablero de Ajedrez",
+  fr = "Échiquier",
+  de = "Schachbrett",
+  it = "Scacchiera",
+  pt = "Tabuleiro de Xadrez",
+  ja = "チェス[盤/ばん]",
+  zh_hans = "国际象棋棋盘",
+  zh_hant = "國際象棋棋盤",
+}
+requires = {
+    nexus = ["VR.Character.Quentin_Cinquedea@GO1"],
+    pool = [
+        "VR.Character.Aime_Quintet@GO1", "VR.Character.Gentian@GO2_3", "VR.Character.Ferdinand_Delafunfe@GO1",
+        "VR.Character.Langford_Ash@GO1", "VR.Character.Fivier_Saviola@GO1", "VR.Character.Shady_Shwartz@GO1",
+        "VR.Character.Eljas_Viisi@GO1", "VR.Character.Yang@GO1", "VR.Character.Django_Keyes",
+        "VR.Character.Pentra_Chek@GO1", "VR.Character.Federigo_Cinco@GO1", "VR.Character.Tynan_Crowe@GO1",
+        "VR.Character.Octavus_Kraken@GO1", "VR.Character.Bob_Sled@GO1", "VR.Character.Quinque_Flores@GO1",
+        "VR.Character.Jacques_Cinquini@GO1", "VR.Character.David_Quintola@GO1", "VR.Character.Erik_Pentona@GO1",
+        "VR.Character.Beamer_Daye", "VR.Character.Dawntavius_Spectrum@GO1",
+    ],
+    min = 2,
+    hint = {
+      en = "A player with a chess fighting spirit",
+      es = "Un jugador con un espíritu guerrero de ajedrez",
+      fr = "Un joueur avec un Keshin d'échecs",
+      de = "Ein Spieler mit einem Schach-Keshin",
+      it = "Un giocatore con un Keshin degli scacchi",
+      pt = "Um jogador com um Keshin de xadrez",
+      ja = "チェスの化身を持つ選手",
+      zh_hans = "拥有国际象棋化身的球员",
+      zh_hant = "擁有國際象棋化身的球員",
+    },
+}
+effects = {
+    main = [
+        { focus_df = "+7%" },
+        { wall_df = "+5%" },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

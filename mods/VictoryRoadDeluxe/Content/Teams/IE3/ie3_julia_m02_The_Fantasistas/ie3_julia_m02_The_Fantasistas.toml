@@ -1,105 +1,39 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Criaturas Legendarias (ie3_05, wiki taisen IE3 Gouenji Yuuka's route «Fantasies»; template tm_cro_legend_IE3_01)
-[[add]]
-based_on = "tm_cro_legend_IE3_01"
-level = 129
-series = "IE3"
-kit = { home = "GO2_giru", flip = true }  # Gihl Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "The Fantasistas", es = "Criaturas Legendarias", it = "Fantasisti", ja = "ファンタジース" }
-short = { all = "The Fantasistas", es = "Criaturas Legendarias", it = "Fantasisti", ja = "ファンタジース" }
-emblem = "VictoryRoadDeluxe.ie3_julia_m02"
-
-[[add.member]]
-player = "c03036980"  # Damon Sumner
-number = 1
-moves = { whk00600 = 1, who00100 = 1 }
-
-[[add.member]]
-player = "c05023240"  # Ewa Mouton
-number = 2
-moves = { whd00090 = 1, whd00580 = 1, who00530 = 1, whs01040 = 1 }
-
-[[add.member]]
-player = "c03038980"  # Wanda Spelling
-number = 3
-moves = { who00240 = 1, whd00280 = 1, whd00560 = 1 }
-
-[[add.member]]
-player = "c03039010"  # Mary Curey
-number = 4
-moves = { whk00270 = 1, whd00470 = 1, who00550 = 1 }
-
-[[add.member]]
-player = "c03036470"  # Bern Ballast
-number = 5
-captain = true
-moves = { whk00100 = 1, whd00240 = 1, whk00410 = 1, who00520 = 1 }
-
-[[add.member]]
-player = "c03037620"  # Eldritch Priest
-number = 6
-moves = { whk00180 = 1, whd00090 = 1, whd00420 = 1, whd00230 = 1 }
-
-[[add.member]]
-player = "c03039160"  # Norman Zeus
-number = 7
-moves = { whd00020 = 1, who00450 = 1, who00030 = 1, whs00700 = 1 }
-
-[[add.member]]
-player = "c03039000"  # Marshall Artison
-number = 8
-moves = { whs00570 = 1, whs00530 = 1 }
-
-[[add.member]]
-player = "c03038970"  # Galahad Chevalier
-number = 9
-moves = { whs00270 = 1, whd00630 = 1, whs01140 = 1, whd00190 = 1 }
-
-[[add.member]]
-player = "c03034100"  # Gaiel
-number = 10
-moves = { whs01080 = 1, who00520 = 1, who00330 = 1, whs00650 = 1 }
-
-[[add.member]]
-player = "c03038960"  # Ernest Goodman
-number = 11
-moves = { who00430 = 1, whs00310 = 1, whs00970 = 1 }
-
-[[add.member]]
-player = "c03036480"  # Heidi Rood
-number = 12
-moves = { whd00290 = 1, who00050 = 1, whs00600 = 1 }
-
-[[add.member]]
-player = "c02029210"  # May Apple
-number = 13
-moves = { whd00300 = 1, who00400 = 1, who00330 = 1, whs00010 = 1 }
-
-[[add.member]]
-player = "c03038890"  # Pease Marrowfat
-number = 14
-moves = { whs00360 = 1, whs00270 = 1, whk00220 = 1 }
-
-[[add.member]]
-player = "c03036490"  # Elvis Schumacher
-number = 15
-moves = { whd00020 = 1, whs00140 = 1, whs00500 = 1, whd00190 = 1 }
-
-[[add.member]]
-player = "c03034280"  # Jezebeth
-number = 16
-moves = { whd00710 = 1, who00350 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "ie3_julia_m02"
+based_on = "VR.Team.Reiji_S_All_Stars"
+level = 129
+kit = { home = "VR.Kit.Gihl", flip = true }  # Gihl Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
+name = {
+  all = "The Fantasistas",
+  es = "Criaturas Legendarias",
+  it = "Fantasisti",
+  ja = "ファンタジース",
+}
+short = {
+  all = "The Fantasistas",
+  es = "Criaturas Legendarias",
+  it = "Fantasisti",
+  ja = "ファンタジース",
+}
+captain = "VR.Character.Bern_Ballast"
+members = [
+  { card = "VR.Character.Damon_Sumner", techniques = { "VR.Technique.Giant_Spider" = 1, "VR.Technique.Black_Magic" = 1 } },
+  { card = "VR.Character.Ewa_Mouton", techniques = { "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Desert_Blast" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Gladius_Arch" = 1 } },
+  { card = "VR.Character.Wanda_Spelling", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.The_Tower" = 1, "VR.Technique.Barbarian_Shield" = 1 } },
+  { card = "VR.Character.Mary_Curey", techniques = { "VR.Technique.Aurora_Curtain" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Matador_Feint" = 1 } },
+  { card = "VR.Character.Bern_Ballast", techniques = { "VR.Technique.Tornado_Catch" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.The_Ikaros" = 1 } },
+  { card = "VR.Character.Eldritch_Priest", techniques = { "VR.Technique.Mistral" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Asteroid_Belt" = 1, "VR.Technique.Shooting_Star" = 1 } },
+  { card = "VR.Character.Norman_Zeus", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Ganymede_Ray" = 1 } },
+  { card = "VR.Character.Marshall_Artison", techniques = { "VR.Technique.Heel_Kick" = 1, "VR.Technique.Kung_Fu_Fighting" = 1 } },
+  { card = "VR.Character.Galahad_Chevalier", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Paladin_Strike" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Gaiel", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Prima_Donna" = 1, "VR.Technique.Gungnir" = 1 } },
+  { card = "VR.Character.Ernest_Goodman", techniques = { "VR.Technique.Southern_Cross" = 1, "VR.Technique.Divine_Arrows" = 1, "VR.Technique.Excalibur" = 1 } },
+  { card = "VR.Character.Heidi_Rood", techniques = { "VR.Technique.Photon_Crash" = 1, "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Legendary_Wolf" = 1 } },
+  { card = "VR.Character.May_Apple", techniques = { "VR.Technique.Gravitation" = 1, "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Prima_Donna" = 1, "VR.Technique.Inazuma_Drop" = 1 } },
+  { card = "VR.Character.Pease_Marrowfat", techniques = { "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Majin_The_Hand" = 1 } },
+  { card = "VR.Character.Elvis_Schumacher", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Comet_Shot" = 1, "VR.Technique.Astro_Break" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Jezebeth", techniques = { "VR.Technique.Duskfall" = 1, "VR.Technique.Foul_Offence_2" = 1 } },
+]
 card_moves = 4

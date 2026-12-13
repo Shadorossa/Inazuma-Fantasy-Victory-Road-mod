@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar16"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_17"
 
-[edit.moves]
-who01000 = 1  # Plasma Cut
-whs02060 = 7  # Cupid's Arrow
-whs01320 = 17  # RC Shot
-whd10100 = 27  # Runaway Bull
-
-[[edit.cards]]
-id = "edit_avatar16"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Plasma_Cut" = 1,
+  "VR.Technique.Cupids_Arrow" = 7,
+  "VR.Technique.RC_Shot" = 17,
+  "VR.Technique.Runaway_Bull" = 27,
+}

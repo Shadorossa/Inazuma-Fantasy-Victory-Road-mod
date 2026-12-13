@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hans_Sleight"
+tags = ["veteran", "wall"]
+
+[edit.model]
+colours = { hair = "#292824", face = "#F4E3C7", iris = "#DF9A70", skin = "#F4E3C7" }
+
+[edit.param]
+stats = { kick = 177, control = 184, technique = 174, pressure = 228, physical = 266, intelligence = 238, agility = 186, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Great_Wall" = 13,
+  "VR.Technique.Tiger_Drive" = 18,
+  "VR.Technique.Pancake_Defence" = 30,
+  "VR.Technique.Wall_Of_Atlantis" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "First Breath",
+  es = "Primer aliento",
+  fr = "Premier souffle",
+  de = "Erster Atemzug",
+  it = "Primo respiro",
+  pt = "Primeiro fôlego",
+  ja = "最初の息吹",
+  zh_hans = "最初的气息",
+  zh_hant = "最初的氣息",
+}
+effects = { tension = "+5", on = "VR.Event.Half_Start" }
+caps = ["own_total", "own_open"]

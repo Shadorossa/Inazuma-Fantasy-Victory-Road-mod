@@ -1,3 +1,7 @@
+-- vrfw: budget = 5000000, memory_kb = 65536
+-- As Battle Bay Deluxe: the Draft pool (about 5,000 players from 268 squads) and the Campaign tables are read in one
+-- VM, past the default 8 MB and 200,000 instructions.
+-- The Campaign start: the seven rivals from every unlocked team
 -- Victory Road Deluxe, Battle Bay part: the Campaign start. When the Campaign's start button is decided, the seven rivals are
 -- drawn from every unlocked team of the enjoy-mode team table (every page of the grid, not only the shown one): the first
 -- rival goes into the grid for the game's own start, the other six into the session block right after it. The game's

@@ -193,7 +193,7 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   CREST = @crc:victoryroaddeluxe_battle_bay_draft_pack_crest@,
   ART = 3231088235 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx]],
   -- The game's art of the effects: the card shines of the cards' atlas (VRFW.atlases.CARD_BASES) and two four-point
-  -- stars (Interface/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
+  -- stars (Modes/BattleBay/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
   ART_CARD = nil, ART_STAR = nil, ART_STAR_BEST = nil,
   STAR_ATLAS = "#/menu/102_team/team12/team12_11/team12_11.g4tx", STAR_BEST_ATLAS = "#/menu/102_team/team12/team12_07/team12_07.g4tx",
   SPR_SHINE = @crc:helper_ef01@, SPR_HOLO = @crc:basara_ef01@, SPR_STAR = @crc:gauge_eff_star01@, SPR_STAR_BEST = @crc:photo_star02@,

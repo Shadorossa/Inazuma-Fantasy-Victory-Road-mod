@@ -1,0 +1,57 @@
+type = "VRFW.Match.CutinPlacement"
+switch = "adaptive_cutins"
+# Adaptive cut-ins (docs/framework/cutin-placement.md, docs/mods/victoryroaddeluxe-adaptive-cutins.md): which technique
+# cut-ins move to their performer and which way they face, the cut-ins that keep the centre spot and the tunables.
+
+# Placement. Every technique event is authored with its performer on the event origin; the attack runs along event +Z
+# and the keeper cameras sit on event -Z looking at the keeper (docs/research/cut-in-position-and-field-visibility.md
+# §3.1, inferred from samples: tune here after the in-game test).
+[[add]]
+id = "adaptive_cutins"
+# the joint that marks the event placement skeleton (common/event/ev_point/point/point.g4sk, locators evp01...)
+point_joints = ["evp01"]
+
+  # shots: the shooter faces the goal he attacks
+  [[add.group]]
+  prefix = "ev60"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # dribbles: the dribbler runs toward the goal he attacks
+  [[add.group]]
+  prefix = "ev61"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # Blocks: the defender faces his own attack direction, where the attacker comes from.
+  [[add.group]]
+  prefix = "ev62"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # keepers: the keeper faces the incoming ball; his front is event -Z (the side his cameras look from)
+  [[add.group]]
+  prefix = "ev63"
+  front = "-z"
+  facing = "ball"
+
+# Cut-ins that keep playing at the centre spot (cutin-placement.md §1). Add an event that looks wrong where its
+# performer stands (its own goal or keeper props beside the real goal, effects at fixed positions), or a technique whose
+# event is shared. Empty until the in-game test names them.
+[[add]]
+id = "adaptive_cutins_opt_out"
+# event names (`ev60_00810`); a name also covers its `_<variant>` events (`ev63_00070` covers `ev63_00070_1`)
+skip_events = []
+# technique keys (`whs01240`)
+skip_techniques = []
+
+# Tunables of the adaptive cut-in position (cutin-placement.md §2). The game reads them at the start: restart it after a
+# change (the row only turns them on and off live).
+[[add]]
+id = "adaptive_cutins_tunables"
+# metres beyond the touchline and the goal line that the event camera may reach (the stands start a few metres out)
+stadium_margin = 6.0
+# most degrees a cut-in turns away from the straight attack direction toward its target (wings and corners)
+max_turn_degrees = 30.0
+# one loader.log line per cut-in with its placement, and one when it ends
+log = true

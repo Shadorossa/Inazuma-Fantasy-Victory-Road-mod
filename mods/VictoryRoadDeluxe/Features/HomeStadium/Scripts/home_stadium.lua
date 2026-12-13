@@ -43,10 +43,10 @@ local function read_list()
   end
   local list, by_map, other = {}, {}, 0
   for index, r in ipairs(rows) do
-    local map = tonumber(r.c0 or r[1])
+    local map = tonumber(r.stadium or r[1])
     if map ~= nil and map ~= 0 then
       map = bit32.band(map, 0xFFFFFFFF)
-      local entry = { map = map, item = ticket_of(r.c2 or r[3]), order = tonumber(r.c1 or r[2]) or 0, index = index }
+      local entry = { map = map, item = ticket_of(r.condition or r[3]), order = tonumber(r.sort_order or r[2]) or 0, index = index }
       if entry.item < 0 then other = other + 1 end
       if by_map[map] ~= nil then
         list[by_map[map]] = entry
@@ -91,7 +91,11 @@ function VictoryRoadDeluxe.HomeStadium.Get(set)
   local key = set_key(set)
   if key == nil then return 0 end
   local ok, map = pcall(VRFW.save.get, key, 0)
-  map = ok and tonumber(map) or 0
+  if not ok then
+    warn(string.format("team %s: home stadium not read: %s", tostring(set), tostring(map)))
+    return 0
+  end
+  map = tonumber(map) or 0
   if map == 0 then return 0 end
   load_list()
   if not listed[map] then
@@ -110,15 +114,27 @@ function VictoryRoadDeluxe.HomeStadium.Set(set, map)
     warn(string.format("team %s: 0x%08X is not a stadium of the list: not saved", tostring(set), map))
     return false
   end
-  local ok = pcall(VRFW.save.set, key, map ~= 0 and map or nil)
-  pcall(VRFW.save.commit, key)
-  info(string.format("team %s: home stadium %s", tostring(set), map ~= 0 and string.format("0x%08X", map) or "none"))
-  return ok
+  local shown = map ~= 0 and string.format("0x%08X", map) or "none"
+  local ok, stored = pcall(VRFW.save.set, key, map ~= 0 and map or nil)
+  if not ok or stored ~= true then
+    warn(string.format("team %s: home stadium %s not stored: %s", tostring(set), shown, tostring(stored)))
+    return false
+  end
+  local okc, committed = pcall(VRFW.save.commit, key)
+  if not okc or committed ~= true then
+    warn(string.format("team %s: home stadium %s not written to disk: %s", tostring(set), shown, tostring(committed)))
+    return false
+  end
+  info(string.format("team %s: home stadium %s", tostring(set), shown))
+  return true
 end
 
 VRFW.on("save:slot_load", function()
   if stadiums == nil then
-    VRFW.job.start(LIST_JOB, function() pcall(read_list) end)
+    VRFW.job.start(LIST_JOB, function()
+      local ok, err = pcall(read_list)
+      if not ok then warn("stadium list not read: " .. tostring(err)) end
+    end)
   end
   return nil
 end)

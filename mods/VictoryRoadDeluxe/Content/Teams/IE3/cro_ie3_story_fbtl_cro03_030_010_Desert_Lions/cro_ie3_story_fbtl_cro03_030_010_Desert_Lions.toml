@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_0300"
-key = "evt_te_956096"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_030_010"
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whk00560 = 82, whd00110 = 94, whk00060 = 130 }  # Storm Rider, Horn Train, Counter Strike
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whs01190 = 82, who00510 = 82, whd00580 = 82 }  # Mirage Shot, Bewilder Blast, Desert Blast
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00580 = 82, whd00390 = 82, who00210 = 103, whs00210 = 115 }  # Desert Blast, Double Cyclone, Foul Offence, Cross Drive
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00510 = 82, who00140 = 89, who00250 = 109, whd00630 = 144 }  # Bewilder Blast, Bewildered, Deceptor Dribble, Power Charge
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00580 = 82, whd00010 = 97, who00140 = 112, whk00170 = 136 }  # Desert Blast, The Wall, Bewildered, Gigant Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00030 = 82, whd00080 = 94, who00010 = 131, whd00250 = 148 }  # Whirlwind Twister, Fake Ball, Clone Faker, Clone Defence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00360 = 101, who00510 = 82, who00350 = 123, whd00430 = 138 }  # Dirt Ball, Bewilder Blast, Foul Offence 2, Body Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00220 = 82, who00240 = 88, whs00100 = 109, who00370 = 129 }  # Dash Storm, Magic, Hawk Shot, Lightning Bolt
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00220 = 82, who00510 = 82, whd00630 = 133, who00350 = 146 }  # Dash Storm, Bewilder Blast, Power Charge, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01190 = 89, whk00160 = 105, whs00500 = 124 }  # Mirage Shot, Wild Claw, Astro Break
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs01190 = 82, whd00580 = 82, whs00170 = 101, whk00300 = 134 }  # Mirage Shot, Desert Blast, Dynamite Shot, Beast Fang
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00140 = 101, whk00100 = 96, whk00560 = 82, whd00630 = 139 }  # Whirlwind, Tornado Catch, Storm Rider, Power Charge
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00580 = 82, whd00160 = 101, who00610 = 113, whs00450 = 143 }  # Desert Blast, Doppelganger, Dog Run, Fireball Storm
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00580 = 82, whd00390 = 101, who00210 = 111, whd00400 = 141 }  # Desert Blast, Double Cyclone, Foul Offence, No Escape
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00510 = 82, whs00110 = 99, whs00180 = 108, whs00590 = 143 }  # Bewilder Blast, Meteor Attack, Patriot Shot, Dual Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01190 = 82, whs00170 = 89, whd00270 = 138 }  # Mirage Shot, Dynamite Shot, Heavy Mettle
+based_on = "VR.Team.Desert_Lions"
+changes = [
+  { card = "VR.Character.Nasir_Mustafa", level = "+5", techniques = { "VR.Technique.Storm_Rider" = 82, "VR.Technique.Horn_Train" = 94, "VR.Technique.Counter_Strike" = 130 } },
+  { card = "VR.Character.Bilal_Kalil@IE3", level = "+10", techniques = { "VR.Technique.Mirage_Shot" = 82, "VR.Technique.Bewilder_Blast" = 82, "VR.Technique.Desert_Blast" = 82 } },
+  { card = "VR.Character.Jamila_Wali", level = "+0", techniques = { "VR.Technique.Desert_Blast" = 82, "VR.Technique.Double_Cyclone" = 82, "VR.Technique.Foul_Offence" = 103, "VR.Technique.Cross_Drive" = 115 } },
+  { card = "VR.Character.Faraz_Farooq", level = "+0", techniques = { "VR.Technique.Bewilder_Blast" = 82, "VR.Technique.Bewildered" = 89, "VR.Technique.Deceptor_Dribble" = 109, "VR.Technique.Power_Charge" = 144 } },
+  { card = "VR.Character.Musa_Sylla", level = "+0", techniques = { "VR.Technique.Desert_Blast" = 82, "VR.Technique.The_Wall" = 97, "VR.Technique.Bewildered" = 112, "VR.Technique.Gigant_Wall" = 136 } },
+  { card = "VR.Character.Sulayk_Sulaiman", level = "+0", techniques = { "VR.Technique.Whirlwind_Twister" = 82, "VR.Technique.Fake_Ball" = 94, "VR.Technique.Clone_Faker" = 131, "VR.Technique.Clone_Defence" = 148 } },
+  { card = "VR.Character.Mansur_Jasim", level = "+0", techniques = { "VR.Technique.Dirt_Ball" = 101, "VR.Technique.Bewilder_Blast" = 82, "VR.Technique.Foul_Offence_2" = 123, "VR.Technique.Body_Shield" = 138 } },
+  { card = "VR.Character.Yusuf_Massoud", level = "+0", techniques = { "VR.Technique.Dash_Storm" = 82, "VR.Technique.Magic" = 88, "VR.Technique.Hawk_Shot" = 109, "VR.Technique.Lightning_Bolt" = 129 } },
+  { card = "VR.Character.Sayid_Armand", level = "+0", techniques = { "VR.Technique.Dash_Storm" = 82, "VR.Technique.Bewilder_Blast" = 82, "VR.Technique.Power_Charge" = 133, "VR.Technique.Foul_Offence_2" = 146 } },
+  { card = "VR.Character.Majdi_Ismail", level = "+2", techniques = { "VR.Technique.Mirage_Shot" = 89, "VR.Technique.Wild_Claw" = 105, "VR.Technique.Astro_Break" = 124 } },
+  { card = "VR.Character.Zack_Abdulla", level = "+4", techniques = { "VR.Technique.Mirage_Shot" = 82, "VR.Technique.Desert_Blast" = 82, "VR.Technique.Dynamite_Shot" = 101, "VR.Technique.Beast_Fang" = 134 } },
+  { card = "VR.Character.Talal_Hamad", level = "+0", techniques = { "VR.Technique.Whirlwind" = 101, "VR.Technique.Tornado_Catch" = 96, "VR.Technique.Storm_Rider" = 82, "VR.Technique.Power_Charge" = 139 } },
+  { card = "VR.Character.Hasan_Ahmed", level = "+0", techniques = { "VR.Technique.Desert_Blast" = 82, "VR.Technique.Doppelganger" = 101, "VR.Technique.Dog_Run" = 113, "VR.Technique.Fireball_Storm" = 143 } },
+  { card = "VR.Character.Khalfan_Jibril", level = "+0", techniques = { "VR.Technique.Desert_Blast" = 82, "VR.Technique.Double_Cyclone" = 101, "VR.Technique.Foul_Offence" = 111, "VR.Technique.No_Escape" = 141 } },
+  { card = "VR.Character.Rajab_Ismail", level = "+0", techniques = { "VR.Technique.Bewilder_Blast" = 82, "VR.Technique.Meteor_Attack" = 99, "VR.Technique.Patriot_Shot" = 108, "VR.Technique.Dual_Strike" = 143 } },
+  { card = "VR.Character.Adel_Siddique", level = "+0", techniques = { "VR.Technique.Mirage_Shot" = 82, "VR.Technique.Dynamite_Shot" = 89, "VR.Technique.Heavy_Mettle" = 138 } },
+]

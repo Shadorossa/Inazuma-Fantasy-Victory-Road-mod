@@ -1,0 +1,28 @@
+type = "VRFW.Framework.Migration"
+# VictoryRoadDeluxe's Players Universe was removed (owner 2026-12-10): options.toml [config.universe_orbs] and
+# [config.universe_prizes] are gone, so a player's config.toml overrides of them have no reader and go. The per-save
+# rate-up orbs (saves/slot<N>/VictoryRoadDeluxe.json `universe_orb.<sign>`) are save data and stay.
+number = 3001
+id = "VictoryRoadDeluxe.players_universe_removed"
+description = "The config overrides of the removed Players Universe go"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.universe_orbs"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.universe_orbs"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.universe_prizes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.universe_prizes"

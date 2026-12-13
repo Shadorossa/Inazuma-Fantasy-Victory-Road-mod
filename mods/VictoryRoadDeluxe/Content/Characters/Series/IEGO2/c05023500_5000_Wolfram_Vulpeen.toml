@@ -1,33 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05023500_5000"  # Wolfram Vulpeen
+id = "VR.Character.Wolfram_Vulpeen@GO2_2"
 
-moves = [
-  { move = "whs02290", level = 11 },                        # Werewolf Howl
-  { move = "who01040", level = 23 },                        # Format Disk
-  { move = "whs02250", level = 54 },                        # Fangtasmagoria
-  { move = "whs02310", level = 76 },                        # Nocturne
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00810", level = 1 },                         # Dire Wolf
-]
+[edit.model]
+colours = { hair = "#FB9E7F", face = "#C8956A", iris = "#5989AD", skin = "#C8956A" }
 
-[[edit.cards]]
-id = "c05023500_5000"  # FW/MF · fire
-growth = "normal"
+[edit.param]
 stats = { kick = 371, control = 261, technique = 289, pressure = 153, physical = 181, intelligence = 198, agility = 185, freedom = 141 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023500_5000"
-hair = "#FB9E7F"
-face = "#C8956A"
-iris = "#5989AD"
-skin = "#C8956A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Werewolf_Howl" = 11,
+  "VR.Technique.Format_Disk" = 23,
+  "VR.Technique.Fangtasmagoria" = 54,
+  "VR.Technique.Nocturne" = 76,
+}
+spirit = { "VR.Keshin.Dire_Wolf" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_FUL_G_Gene" = 43 }

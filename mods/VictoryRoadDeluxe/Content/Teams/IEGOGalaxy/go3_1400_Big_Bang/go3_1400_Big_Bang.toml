@@ -1,94 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_1400_bb"
 name_text = "big_bang"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s79g001"
+stadium_fallback = "VR.Stadium.Nomor_Royal_Palace_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s79g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s79g001", image = "ev_chronicle_img/ev_ch_s79g001_0101.g4tx", image_name = "ev_ch_s79g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_1400"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Nomor_Royal_Palace_Pitch", image = "ev_chronicle_img/ev_ch_s79g001_0101.g4tx", image_name = "ev_ch_s79g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Big_Bang"]
 description = 0
 formation = 0x0A75FAB9
 kit = "go3_1400_kit"
-emblem = "em060314"
-tactics = ["wht20070", "wht10050", "wht30020"]
+emblem = "VR.Crest.Big_Bang"
+tactics = ["VR.Technique.Star_Path", "VR.Technique.Waxing_Moon", "VR.Technique.Skys_The_Limit"]
 skills = []
-stadium = "s79g001"
-
-[[add.member]]
-card = "c06033010"
-moves = { whk01300 = 1, whk00170 = 1, whk00880 = 1, wsk000340 = 1 }  # Bastion Block, Gigant Wall, Capable Hands, Magnatas Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06033020"
-moves = { whd01370 = 1, who00940 = 1, whd01070 = 1, whd00590 = 1, wso000320 = 1 }  # Phalanx, Spin Out, Fire Drill, Am-Bush, Univolt Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c06033030"
-number = 3
-moves = { whd01370 = 1, who01150 = 1, whd00590 = 1, wsd000330 = 1 }  # Phalanx, Menacing Glare, Am-Bush, Flamey Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c06033040"
-number = 4
-moves = { whd01370 = 1, whd00830 = 1, whd00910 = 1, whd00620 = 1, wsd000330 = 1 }  # Phalanx, Pincer Pinch, Wall of Atlantis, Iron Wall, Flamey Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c06033050"
-moves = { whd01370 = 1, who00670 = 1, who00990 = 1, whd01350 = 1, wsd000330 = 1 }  # Phalanx, Pyrokinetic, Bungee Ball Burst, Rock Hammer, Flamey Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c06033060"
-number = 6
-moves = { whd01370 = 1, who00590 = 1, whd01310 = 1, wso000320 = 1 }  # Phalanx, Air Ride, Waterfall, Univolt Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c06033070"
-number = 7
-moves = { whd01370 = 1, whd00850 = 1, who01210 = 1, whd00990 = 1, wso000320 = 1 }  # Phalanx, Jumbo Sandwich, Major Miner, Pterrordactyl Swoop, Univolt Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c06033080"
-number = 8
-moves = { who01280 = 1, whd01030 = 1, who00980 = 1, wss000360 = 1 }  # Atlas Sword, Magnetism, Eye of the Storm, Goliger Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06033090"
-number = 9
-moves = { who01280 = 1, who01170 = 1, who01050 = 1, who00200 = 1, wss000360 = 1 }  # Atlas Sword, Z Slash, In-Line Stampede, Heaven's Time, Goliger Totem
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c06033100"
-number = 10
-captain = true
-moves = { whs02610 = 1, who01280 = 1, whs01110 = 1, whs02630 = 1, wso000310 = 1 }  # Loyal Heart Shot, Atlas Sword, Big Bang, Galactic GigaFall, Gryphbang Totem
-grades = [3, 3, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c06033110"
-number = 11
-moves = { who01280 = 1, whs01660 = 1, whs01730 = 1, wss000360 = 1 }  # Atlas Sword, Supernatural Strike, Black Ash, Goliger Totem
-grades = [3, -1, -1, -1, -1, -1]
+stadium = "VR.Stadium.Nomor_Royal_Palace_Pitch"
+captain = "VR.Character.Circulus_Corona@GO3"
+members = [
+  { card = "VR.Character.Strem_Goozer", techniques = { "VR.Technique.Bastion_Block" = { level = 1, grade = 3 }, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Capable_Hands" = 1, "VR.Totem.Magnatas" = 1 } },
+  { card = "VR.Character.Fow_Tudas", techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Spin_Out" = 1, "VR.Technique.Fire_Drill" = 1, "VR.Technique.Am_Bush" = 1, "VR.Totem.Univolt" = 1 } },
+  { card = "VR.Character.Cherio_Pardon", slot = 3, number = 3, techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Am_Bush" = 1, "VR.Totem.Flamey" = 1 } },
+  { card = "VR.Character.Bambaros_Tower", slot = 5, number = 4, techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Pincer_Pinch" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Iron_Wall" = 1, "VR.Totem.Flamey" = 1 } },
+  { card = "VR.Character.Zartan_Walder", slot = 4, techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Rock_Hammer" = 1, "VR.Totem.Flamey" = 1 } },
+  { card = "VR.Character.Zyne_Hanging", slot = 2, number = 6, techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Air_Ride" = 1, "VR.Technique.Waterfall" = 1, "VR.Totem.Univolt" = 1 } },
+  { card = "VR.Character.Madison_Barada", slot = 8, number = 7, techniques = { "VR.Technique.Phalanx" = { level = 1, grade = 3 }, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Pterrordactyl_Swoop" = 1, "VR.Totem.Univolt" = 1 } },
+  { card = "VR.Character.Bindal_Hermit", slot = 6, number = 8, techniques = { "VR.Technique.Atlas_Sword" = { level = 1, grade = 3 }, "VR.Technique.Magnetism" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Totem.Goliger" = 1 } },
+  { card = "VR.Character.Astro_Justin", number = 9, techniques = { "VR.Technique.Atlas_Sword" = { level = 1, grade = 3 }, "VR.Technique.Z_Slash" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Totem.Goliger" = 1 } },
+  { card = "VR.Character.Circulus_Corona@GO3", slot = 10, number = 10, techniques = { "VR.Technique.Loyal_Heart_Shot" = { level = 1, grade = 3 }, "VR.Technique.Atlas_Sword" = { level = 1, grade = 3 }, "VR.Technique.Big_Bang" = 1, "VR.Technique.Galactic_Gigafall" = 1, "VR.Totem.Gryphbang" = 1 } },
+  { card = "VR.Character.Joss_Fool", slot = 9, number = 11, techniques = { "VR.Technique.Atlas_Sword" = { level = 1, grade = 3 }, "VR.Technique.Supernatural_Strike" = 1, "VR.Technique.Black_Ash" = 1, "VR.Totem.Goliger" = 1 } },
+]

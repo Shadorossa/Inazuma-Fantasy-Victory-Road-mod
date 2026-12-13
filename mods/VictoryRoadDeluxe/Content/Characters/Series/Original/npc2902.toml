@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · forest
 [[edit]]
-id = "npc2902"  # npc2902
+id = "npc2902"
 
-[edit.moves]
-whs00150 = 13  # Rolling Kick
-who00010 = 20  # Clone Faker
-who00550 = 30  # Matador Feint
-who00480 = 38  # Field of Force
-
-[[edit.cards]]
-id = "npc2902"  # MF/FW · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 216, control = 248, technique = 251, pressure = 190, physical = 184, intelligence = 224, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Rolling_Kick" = 13,
+  "VR.Technique.Clone_Faker" = 20,
+  "VR.Technique.Matador_Feint" = 30,
+  "VR.Technique.Field_Of_Force" = 38,
+}

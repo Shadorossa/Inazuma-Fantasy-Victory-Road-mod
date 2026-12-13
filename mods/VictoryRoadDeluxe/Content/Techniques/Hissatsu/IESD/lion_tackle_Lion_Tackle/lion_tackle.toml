@@ -1,34 +1,51 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Lion Tackle (Inazuma Eleven SD, ライオンタックル, SD move 171210800): Entrada de llamas (who00070, ヒートタックル) with
 # the SD move's fire lion and flame fangs (Effects/lion_tackle.toml). Its numbers (power, TP, recast, growth) and its
 # element (fire, the SD move's too) are its base's; its series (Inazuma Eleven SD) is its own. Nobody learns it: it is
 # sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Lion Tackle (Hissatsu/lion_tackle.toml): ev61860070, Entrada de llamas's ev61000700 with the
+# Inazuma Eleven SD Lion Tackle pieces added (171210800, clip 1210800), a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `lion_tackle`) (scratch side: D:/agents/liontackle/build_lion.py and
+# make_object.py, owner-approved preview v2). Entrada de llamas's meshes, clips and timing are kept. Added: the SD fire
+# lion (its skinned mesh as one rigid piece per bone, with its mane and back flames and glow) on the player's fire
+# swirl, rising in the first shot and pouncing in the last; and the SD flame fangs fixed to the event camera in the
+# shot where the player faces the rival, biting shut as in the SD. The SD materials keep their own shader family
+# (threshold gradation) and curves. The particle file stays Entrada de llamas's (ev61000700.ptlb).
 [[add]]
-id = "lion_tackle"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "who00070"
+id = "Lion_Tackle"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Scorching_Tackle"
+growth_type = "plus_x"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.lion_tackle"
-name.en = "Lion Tackle"
-name.es = "Entrada de león"
-name.fr = "Charge du lion"
-name.de = "Löwendribbling"
-name.it = "Dribbling del Leone"
-name.pt = "Avanço do Leão"
-name.ja = "ライオンタックル"
-name.zh_hans = "雄狮冲撞"
-name.zh_hant = "雄獅衝撞"
-description.en = "Charge wrapped in a fire lion that roars to life\nwhile its blazing fangs snap shut on the rival."
-description.es = "Carga envuelto en un león de fuego que cobra vida\nmientras sus colmillos en llamas atrapan al rival."
-description.fr = "Fonce enveloppé d'un lion de feu qui prend vie\npendant que ses crocs ardents se referment sur l'adversaire."
-description.de = "Stürme in einem lebendigen Feuerlöwen los,\ndessen glühende Reißzähne den Gegner packen."
-description.it = "Carica avvolto da un leone di fuoco che prende vita\nmentre le sue zanne ardenti azzannano l'avversario."
-description.pt = "Avance envolto num leão de fogo que ganha vida\nenquanto as suas presas em chamas prendem o rival."
-description.ja = "炎のライオンをまとって突進し、\n燃えさかる牙で相手にかみつく！"
-description.zh_hans = "身披烈焰雄狮向前冲撞，\n燃烧的獠牙一口咬住对手。"
-description.zh_hant = "身披烈焰雄獅向前衝撞，\n燃燒的獠牙一口咬住對手。"
+event = "VictoryRoadDeluxe.Technique.Lion_Tackle"
+name = {
+  en = "Lion Tackle",
+  es = "Entrada de león",
+  fr = "Charge du lion",
+  de = "Löwendribbling",
+  it = "Dribbling del Leone",
+  pt = "Avanço do Leão",
+  ja = "ライオンタックル",
+  zh_hans = "雄狮冲撞",
+  zh_hant = "雄獅衝撞",
+}
+description = {
+  en = "Charge wrapped in a fire lion that roars to life\nwhile its blazing fangs snap shut on the rival.",
+  es = "Carga envuelto en un león de fuego que cobra vida\nmientras sus colmillos en llamas atrapan al rival.",
+  fr = "Fonce enveloppé d'un lion de feu qui prend vie\npendant que ses crocs ardents se referment sur l'adversaire.",
+  de = "Stürme in einem lebendigen Feuerlöwen los,\ndessen glühende Reißzähne den Gegner packen.",
+  it = "Carica avvolto da un leone di fuoco che prende vita\nmentre le sue zanne ardenti azzannano l'avversario.",
+  pt = "Avance envolto num leão de fogo que ganha vida\nenquanto as suas presas em chamas prendem o rival.",
+  ja = "炎のライオンをまとって突進し、\n燃えさかる牙で相手にかみつく！",
+  zh_hans = "身披烈焰雄狮向前冲撞，\n燃烧的獠牙一口咬住对手。",
+  zh_hant = "身披烈焰雄獅向前衝撞，\n燃燒的獠牙一口咬住對手。",
+}
+
+# The event loads it in place of Entrada de llamas's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev61000700"]
+set = ["ev61000700", "common/effect/event/ev61/ev61860070/ev61860070.objbin"]

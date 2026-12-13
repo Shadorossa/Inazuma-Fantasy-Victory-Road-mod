@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Maeve_Smith"
+tags = ["striker", "rookie"]
+
+[edit.model]
+colours = { hair = "#61523A", face = "#F2C5A6", iris = "#1C494A", skin = "#F2C5A6" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 312, control = 243, technique = 221, pressure = 177, physical = 215, intelligence = 193, agility = 188, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = 13,
+  "VR.Technique.Fireball_Storm" = 20,
+  "VR.Technique.The_Ikaros" = 30,
+  "VR.Technique.Fire_Tornado_DD" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Inherited Flame",
+  es = "Llama que se hereda",
+  fr = "Flamme héritée",
+  de = "Vererbte Flamme",
+  it = "Fiamma ereditata",
+  pt = "Chama herdada",
+  ja = "受け継がれる炎",
+  zh_hans = "传承之火",
+  zh_hant = "傳承之火",
+}
+effects = { kick = "+4%", on = { event = "VR.Event.Goal", by = "VR.Series.IE" }, stack = { max = 3, per = "half" } }

@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+# FW/MF · wind
+[[edit]]
+id = "VR.Character.Shawn_Froste@GO2"
+tags = ["striker", "speedster"]
+
+[edit.base]
+birthday = { month = 12, day = 22 }
+
+[edit.model]
+colours = { hair = "#9E9BB0", face = "#F0CFB0", iris = "#546666", skin = "#F0CFB0" }
+
+[edit.param]
+stats = { kick = 342, control = 274, technique = 216, pressure = 239, physical = 149, intelligence = 255, agility = 173, freedom = 103 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Land_Of_Ice" = 1,
+  "VR.Technique.Eternal_Blizzard" = 1,
+  "VR.Technique.Legendary_Wolf" = 1,
+  "VR.Technique.Snow_Angel" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Endless Winter",
+  es = "Invierno sin fin",
+  fr = "Hiver sans fin",
+  de = "Endloser Winter",
+  it = "Inverno senza fine",
+  pt = "Inverno sem fim",
+  ja = "終わらない冬",
+  zh_hans = "无尽寒冬",
+  zh_hant = "無盡寒冬",
+}
+effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "VR.Series.IEGO2" }, stack = { max = 3, per = "half" } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Rising_Blizzard"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Rising_Blizzard"

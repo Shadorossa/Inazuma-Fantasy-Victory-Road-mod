@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Guan_Yu"
+tags = ["wall", "beast"]
+
+[edit.model]
+colours = { hair = "#2E2F43", face = "#BB8652", iris = "#B95243", skin = "#BB8652" }
+
+[edit.param]
+stats = { kick = 220, control = 200, technique = 209, pressure = 261, physical = 246, intelligence = 311, agility = 189, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Great_Wall" = 1,
+  "VR.Technique.Spatial_Portal" = 14,
+  "VR.Technique.Criss_Cross" = 38,
+  "VR.Technique.Solar_Surprise" = 55,
+}
+
+[edit.passive]
+name = {
+  en = "Elder Brother's Fortitude",
+  es = "Fortaleza del hermano mayor",
+  fr = "Force du frère aîné",
+  de = "Stärke des älteren Bruders",
+  it = "Fortezza del fratello maggiore",
+  pt = "Fortaleza do irmão mais velho",
+  ja = "長兄の堅さ",
+  zh_hans = "长兄之坚",
+  zh_hant = "長兄之堅",
+}
+effects = { block_power = "+3%", on = { event = "VR.Event.Block_Won", by = "wall" }, stack = { max = 3, per = "half" } }

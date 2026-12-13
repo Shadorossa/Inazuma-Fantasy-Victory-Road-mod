@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000850"
-model = "k000850"
-auras = ["wkk00850"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00850"
-kind = "armour"
-owner = 0x4586D6D8
-source = { spirit = "wkk00850" }
-users = { characters = [0x4586D6D8] }
+[[edit]]
+id = "VR.Keshin.The_Stationer"
+points = { max = 200, technique_cost = 50, atk = 40 }
+effects = [
+  { tension_cost = "-25%" },
+]

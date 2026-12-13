@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · mountain
 [[edit]]
-id = "c05023310_5000"  # Kyon Canis
+id = "VR.Character.Kyon_Canis@GO2_2"
 
-moves = [
-  { move = "whs01400", level = 1 },                         # Doom Spear
-  { move = "who00940", level = 17 },                        # Spin Out
-  { move = "whs01710", level = 42 },                        # Snowstorm Leopard
-  { move = "whs00930", level = 67 },                        # Northern Impact
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00930", level = 1 },                         # Khmet
-]
+[edit.model]
+colours = { hair = "#A2C4F4", face = "#F6E5CB", iris = "#B6FEF6", skin = "#F6E5CB" }
 
-[[edit.cards]]
-id = "c05023310_5000"  # FW/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 302, control = 246, technique = 254, pressure = 182, physical = 170, intelligence = 201, agility = 185, freedom = 125 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023310_5000"
-hair = "#A2C4F4"
-face = "#F6E5CB"
-iris = "#B6FEF6"
-skin = "#F6E5CB"
+[edit.skills]
+techniques = {
+  "VR.Technique.Doom_Spear" = 1,
+  "VR.Technique.Spin_Out" = 17,
+  "VR.Technique.Snowstorm_Leopard" = 42,
+  "VR.Technique.Northern_Impact" = 67,
+}
+spirit = { "VR.Keshin.Khmet" = 1 }

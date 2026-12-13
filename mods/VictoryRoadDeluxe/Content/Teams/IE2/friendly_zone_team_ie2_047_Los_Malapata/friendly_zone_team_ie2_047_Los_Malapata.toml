@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 40
-roster = "exact"
 name = "Los Malapata"
-[[add.member]]
-card = "c01007250"
-loadout = 0  # Ike Banner · GK
-[[add.member]]
-card = "c01007230"
-loadout = 0  # Mack Ramey · DF
-[[add.member]]
-card = "c01007330"
-loadout = 0  # Bane Marie · DF
-[[add.member]]
-card = "c01010250"
-loadout = 0  # Alan Carte · MF
-[[add.member]]
-card = "c01003380"
-loadout = 0  # Carl Sacks · FW
+members = [
+  { card = "VR.Character.Ike_Banner", techniques = "own" },
+  { card = "VR.Character.Mack_Ramey", techniques = "own" },
+  { card = "VR.Character.Bane_Marie", techniques = "own" },
+  { card = "VR.Character.Alan_Carte", techniques = "own" },
+  { card = "VR.Character.Carl_Sacks", techniques = "own" },
+]

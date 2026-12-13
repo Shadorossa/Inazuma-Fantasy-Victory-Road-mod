@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Adrastus_Argos"
+tags = ["brain", "wall"]
+
+[edit.model]
+colours = { hair = "#6F626B", face = "#F0CFB0", iris = "#CC2833", skin = "#F0CFB0" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 184, control = 224, technique = 169, pressure = 209, physical = 224, intelligence = 300, agility = 243, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Tesla_Coil" = 1,
+  "VR.Technique.Spin_Out" = 20,
+  "VR.Technique.Magnetism" = 30,
+  "VR.Technique.Omega_Assault" = 55,
+}
+
+[edit.passive]
+name = {
+  en = "Thousand-Eyed Argos",
+  es = "Argos de mil ojos",
+  fr = "Argos aux mille yeux",
+  de = "Tausendäugiger Argos",
+  it = "Argo dai mille occhi",
+  pt = "Argos de mil olhos",
+  ja = "千の眼のアルゴス",
+  zh_hans = "千眼阿尔戈斯",
+  zh_hant = "千眼阿爾戈斯",
+}
+effects = { agility = "-1%", per = { who = "brain", max = 4 }, to = "rival" }

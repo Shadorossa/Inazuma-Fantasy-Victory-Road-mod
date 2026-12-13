@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Goldy"
+tags = ["brain", "trickster"]
+
+[edit.model]
+colours = { hair = "#59D1C2", face = "#C38C77", iris = "#599648", skin = "#C38C77" }
+
+[edit.param]
+stats = { kick = 243, control = 240, technique = 246, pressure = 193, physical = 208, intelligence = 221, agility = 181, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = 13,
+  "VR.Technique.Heel_Drop" = 20,
+  "VR.Technique.Hurricane_Arrows" = 30,
+  "VR.Technique.Spatial_Portal" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Shared Brawler's Air",
+  es = "Aire de camorra compartido",
+  fr = "Air de bagarreur partagé",
+  de = "Geteilte Rauferaura",
+  it = "Aria da attaccabrighe condivisa",
+  pt = "Ar de Brigão Compartilhado",
+  ja = "分かち合うケンカ魂",
+  zh_hans = "共享的狠劲",
+  zh_hant = "共享的狠勁",
+}
+effects = { control = "+2%", to = "team" }

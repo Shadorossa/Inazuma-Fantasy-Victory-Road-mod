@@ -1,107 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0500_bb"
 name_text = "avenging_acrobats"
 card_moves = 6
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001b"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-tactics = ["wht30430", "wht30440", "wht30400"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s24g001b", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0500"]
-roster = "exact"
+tactics = ["VR.Technique.Great_Wall_Of_No_End", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Do_The_Jiangshi"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Avenging_Acrobats"]
 description = 0
-formation = "ie1_0900_formation"
-kit = "ORION_zatsugidan"
-emblem = "em080006"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
+kit = "VR.Kit.Avenging_Acrobats"
+emblem = "VR.Crest.Avenging_Acrobats"
 skills = []
-stadium = "s24g001b"
-
-[[add.member]]
-card = "c08060010"
-moves = { whk01690 = 1, whk00290 = 1, whk00840 = 1, whk00880 = 1, wap01002 = 1 }  # Fantastic Save, Flame Breath, Shot Stopper, Capable Hands, Keeper's Grit
-
-[[add.member]]
-card = "c08060020"
-moves = { whd00410 = 1, whd01090 = 1, whd00660 = 1, whd00480 = 1 }  # Flame Dance, Floral Fiesta, Rolling Slide, Ignited Steal
-
-[[add.member]]
-card = "c08060030"
-moves = { whd00410 = 1, whd00260 = 1, whd00470 = 1, whd00660 = 1 }  # Flame Dance, Circus Block, Sleeping Dust, Rolling Slide
-
-[[add.member]]
-card = "c08060040"
-moves = { whd01590 = 1, whd00910 = 1, whd00740 = 1, whd00200 = 1, wap01003 = 1 }  # Last Lion of Defence, Wall of Atlantis, Runaway Train, Mega Quake, Ironclad Guardian
-
-[[add.member]]
-slot = 7
-card = "c08060050"
-number = 5
-moves = { whd00260 = 1, who00160 = 1, who00090 = 1, whs00530 = 1 }  # Circus Block, Afterimage, Rodeo Clown, Kung Fu Fighting
-
-[[add.member]]
-slot = 4
-card = "c08060060"
-number = 6
-moves = { who01010 = 1, who00160 = 1, whs03350 = 1 }  # Swallow Counter, Afterimage, Crack Shot
-
-[[add.member]]
-card = "c08060070"
-number = 7
-moves = { whd01260 = 1, who00060 = 1, whd00430 = 1 }  # Willy-Willy, Rolling Hell, Body Shield
-
-[[add.member]]
-slot = 8
-card = "c08060080"
-number = 8
-captain = true
-moves = { whs03350 = 1, who00870 = 1, who00060 = 1, whs01240 = 1 }  # Crack Shot, Acrobatic Keep, Rolling Hell, Brave Shot
-
-[[add.member]]
-slot = 6
-card = "c08060090"
-number = 9
-moves = { whs03340 = 1, whs03350 = 1, who00030 = 1, whd00220 = 1, wap01004 = 1 }  # Avenging Eagle, Crack Shot, Whirlwind Twister, About Face, Elemental Catalyst
-
-[[add.member]]
-slot = 10
-card = "c08060100"
-number = 10
-moves = { whs00570 = 1, who00060 = 1, who00270 = 1, whs00530 = 1 }  # Heel Kick, Rolling Hell, Gale Dash, Kung Fu Fighting
-
-[[add.member]]
-slot = 9
-card = "c08060110"
-number = 11
-moves = { whs00290 = 1, whs00530 = 1, who00530 = 1 }  # Kung Fu Header, Kung Fu Fighting, Wind God's Dance
-
-[[add.member]]
-slot = 11
-card = "c08060120"
-number = 14
-moves = { who00490 = 1, whd00670 = 1, who00840 = 1 }  # Kangaroo Kick, Stone Prison, Rising Dragon
-
-[[add.member]]
-card = "c08060130"
-number = 15
-moves = { whd00070 = 1, who00490 = 1, whd00260 = 1, who00840 = 1 }  # Cyclone, Kangaroo Kick, Circus Block, Rising Dragon
-
-[[add.member]]
-slot = 19
-card = "c11808090"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11808080"
-number = 0
-moves = { whs00140 = 1, whs03340 = 1, who00430 = 1, whd00880 = 1, wap01005 = 1 }  # Comet Shot, Avenging Eagle, Southern Cross, Side Swipe, Instant Burst
-
-[[add.member]]
-card = "c11908110"
-number = 0
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
+captain = "VR.Character.Jackie_Tan"
+members = [
+  { card = "VR.Character.Bruce_Lau", techniques = { "VR.Technique.Fantastic_Save" = 1, "VR.Technique.Flame_Breath" = 1, "VR.Technique.Shot_Stopper" = 1, "VR.Technique.Capable_Hands" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Coryn_Fong", techniques = { "VR.Technique.Flame_Dance" = 1, "VR.Technique.Floral_Fiesta" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Ignited_Steal" = 1 } },
+  { card = "VR.Character.Michelle_Luo", techniques = { "VR.Technique.Flame_Dance" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Rolling_Slide" = 1 } },
+  { card = "VR.Character.Sammo_Tong", techniques = { "VR.Technique.Last_Lion_Of_Defence" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Runaway_Train" = 1, "VR.Technique.Mega_Quake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.David_Liang", slot = 7, number = 5, techniques = { "VR.Technique.Circus_Block" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Rodeo_Clown" = 1, "VR.Technique.Kung_Fu_Fighting" = 1 } },
+  { card = "VR.Character.Donnie_Yang", slot = 4, number = 6, techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Crack_Shot" = 1 } },
+  { card = "VR.Character.Bolo_Cheung", number = 7, techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Body_Shield" = 1 } },
+  { card = "VR.Character.Jackie_Tan", slot = 8, number = 8, techniques = { "VR.Technique.Crack_Shot" = 1, "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Brave_Shot" = 1 } },
+  { card = "VR.Character.Jimmy_Wongfu", slot = 6, number = 9, techniques = { "VR.Technique.Avenging_Eagle" = 1, "VR.Technique.Crack_Shot" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.About_Face" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jet_Long", slot = 10, number = 10, techniques = { "VR.Technique.Heel_Kick" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Kung_Fu_Fighting" = 1 } },
+  { card = "VR.Character.Stephen_Chang", slot = 9, number = 11, techniques = { "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Mars_Hung", slot = 11, number = 14, techniques = { "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Technique.Rising_Dragon" = 1 } },
+  { card = "VR.Character.Gordon_Siu", number = 15, techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Rising_Dragon" = 1 } },
+  { card = "VR.Character.Wilson_Ip", slot = 19, number = 0 },
+  { card = "VR.Character.Lucy_Wongfu", slot = 16, number = 0, techniques = { "VR.Technique.Comet_Shot" = 1, "VR.Technique.Avenging_Eagle" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Master_Li", number = 0 },
+]

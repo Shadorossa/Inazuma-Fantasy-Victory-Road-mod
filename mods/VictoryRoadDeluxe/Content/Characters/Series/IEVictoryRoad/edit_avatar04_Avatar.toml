@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar04"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_5"
 
-[edit.moves]
-who00320 = 1  # Bubble Gum
-whd00740 = 1  # Runaway Train
-whs00450 = 45  # Fireball Storm
-whs03260 = 55  # Flurry-Go-Round
-
-[[edit.cards]]
-id = "edit_avatar04"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bubble_Gum" = 1,
+  "VR.Technique.Runaway_Train" = 1,
+  "VR.Technique.Fireball_Storm" = 45,
+  "VR.Technique.Flurry_Go_Round" = 55,
+}

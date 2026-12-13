@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0800"
-key = "evt_te_145997"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_080_010"
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00780 = 4, whd00850 = 22, whk00770 = 52 }  # Whip Crack, Jumbo Sandwich, Close Counter
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00500 = 1, whd00720 = 31, who00690 = 56 }  # Whirlwind Force, Mystifying Mist, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00820 = 39, who00690 = 56 }  # Slice and Dice, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs01500 = 43, whd00840 = 56 }  # Katana Kick, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00730 = 200, whd00720 = 26, who00810 = 62 }  # Hunter's Net, Mystifying Mist, Dance on Air
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00740 = 12, whs01490 = 26, who00870 = 43, whd00900 = 48 }  # Easy Breezy, Jumping Jack , Acrobatic Keep, Mystic Mist
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00780 = 35, who00040 = 52 }  # Cyclone Sprint, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00700 = 19, whd00740 = 27, whd00820 = 44 }  # Grand Slam, Runaway Train, Slice and Dice
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00530 = 1, whs01610 = 11, whd00500 = 44 }  # Wind God's Dance, Sonic Shot, Whirlwind Force
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00400 = 1, whd00850 = 22, who00830 = 58 }  # Emperor Penguin No. 2, Jumbo Sandwich, Fugue Wave
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00040 = 42, whs01590 = 51, whd00840 = 56 }  # Illusory Ball, Will-o'-the-Wisp Shot, Spatial Portal
+based_on = "VR.Team.Golden_Oldies"
+changes = [
+  { card = "VR.Character.Chuck_Pumpkins", level = "+4", techniques = { "VR.Technique.Whip_Crack" = 4, "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.Close_Counter" = 52 } },
+  { card = "VR.Character.Scott_Banyan@GO1", level = "+4", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Mystifying_Mist" = 31, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Filbert_Chestnut", level = "+2", techniques = { "VR.Technique.Slice_And_Dice" = 39, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Gadish_Oldman", level = "+1", techniques = { "VR.Technique.Katana_Kick" = 43, "VR.Technique.Spatial_Portal" = 56 } },
+  { card = "VR.Character.Autumn_Leaf", level = "+2", techniques = { "VR.Technique.Hunters_Net" = 200, "VR.Technique.Mystifying_Mist" = 26, "VR.Technique.Dance_On_Air" = 62 } },
+  { card = "VR.Character.Hal_Lowen", level = "+1", techniques = { "VR.Technique.Easy_Breezy" = 12, "VR.Technique.Jumping_Jack" = 26, "VR.Technique.Acrobatic_Keep" = 43, "VR.Technique.Mystic_Mist" = 48 } },
+  { card = "VR.Character.Skeeter_Hawk", level = "+2", techniques = { "VR.Technique.Cyclone_Sprint" = 35, "VR.Technique.Illusory_Ball" = 52 } },
+  { card = "VR.Character.Jacko_Lantern", level = "+2", techniques = { "VR.Technique.Grand_Slam" = 19, "VR.Technique.Runaway_Train" = 27, "VR.Technique.Slice_And_Dice" = 44 } },
+  { card = "VR.Character.Guy_Jean_Harvestman", level = "+1", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Sonic_Shot" = 11, "VR.Technique.Whirlwind_Force" = 44 } },
+  { card = "VR.Character.Bobine_Apples", level = "+2", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.Fugue_Wave" = 58 } },
+  { card = "VR.Character.Sibylle_Equinox", level = "+2", techniques = { "VR.Technique.Illusory_Ball" = 42, "VR.Technique.Will_O_The_Wisp_Shot" = 51, "VR.Technique.Spatial_Portal" = 56 } },
+]

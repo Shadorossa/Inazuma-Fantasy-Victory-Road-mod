@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # The Estadio BB Draft's native pieces (Scripts\battle_bay_draft.lua, lib\battle_bay\draft\, graft
 # victoryroaddeluxe_battle_bay_draft), bound by their game profile names. The enjoy table, the grid and the session block are
@@ -45,8 +44,8 @@ fallback = 0
 
 # ------------------------------------------------------------------------------------------------ the drafted loadout
 
-# TeamBuild(side, request): once the game has built a side's team setup (the TeamInfo at [[party] + 0x1E0] + side x 0x4A8
-# that TeamRecordBuild reads: kit +0x290, the four special tactic ids +0x2A8), the Draft team takes the kit and the special
+# TeamBuild(side, request): once the game has built a side's team setup (the PartyMatchTeam of the side in Party.MatchTeams
+# that TeamRecordBuild reads: its Uniform and its four Tactics), the Draft team takes the kit and the special
 # tactics of its draft. lib\battle_bay\draft\loadout.lua fills the two tables; no entry = the team's own.
 [[VRFW.Hook]]
 name = "VictoryRoadDeluxe.BattleBayDraftLoadout"
@@ -61,7 +60,7 @@ when = [
   { value = "[args[2]]:u32", in_table = "VictoryRoadDeluxe.BattleBayDraftKit" },
 ]
 value = "lookup(VictoryRoadDeluxe.BattleBayDraftKit, [args[2]]:u32)"
-write = "[[state(VictoryRoadDeluxe.battle_bay_draft.party) + 0x1E0]:u64 + mask(args[1], 0xFF) * 0x4A8 + 0x290]:u32"
+write = "[[state(VictoryRoadDeluxe.battle_bay_draft.party) + Party.MatchTeams]:u64 + mask(args[1], 0xFF) * size(PartyMatchTeam) + PartyMatchTeam.Uniform]"
 
 [[VRFW.Hook.answer]]
 phase = "post"
@@ -71,7 +70,7 @@ when = [
 ]
 each = { count = "4", max = 4 }
 value = "lookup(VictoryRoadDeluxe.BattleBayDraftTactics, [args[2]]:u32, i)"
-write = "[[state(VictoryRoadDeluxe.battle_bay_draft.party) + 0x1E0]:u64 + mask(args[1], 0xFF) * 0x4A8 + 0x2A8 + i * 4]:u32"
+write = "[[state(VictoryRoadDeluxe.battle_bay_draft.party) + Party.MatchTeams]:u64 + mask(args[1], 0xFF) * size(PartyMatchTeam) + PartyMatchTeam.Tactics + i * 4]:u32"
 
 # ------------------------------------------------------------------------------------------------ commands
 

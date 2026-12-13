@@ -6,7 +6,7 @@ do
   VictoryRoadDeluxe.training_beans = VictoryRoadDeluxe.training_beans or {}
   local Beans = VictoryRoadDeluxe.training_beans
   Beans.BEANS_OFF = 3801442329
-  Beans.MESSAGE = 3848978663  -- menu_text row of Framework/Texts/Training/training.toml
+  Beans.MESSAGE = 3848978663  -- menu_text row of Features/Training/training.toml
   Beans.BOARD_MENU = 1810526795
   Beans.BOARD_NOTICE = 1340085986
   Beans.NOTICE_SET_DONE = 7

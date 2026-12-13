@@ -22,7 +22,6 @@ VictoryRoadDeluxe.battle_bay_difficulty = {
   SET = 3587064787,
   OPTION_NEXT = 2399776011,
   RIVAL_ROW = "VictoryRoadDeluxe.rival_difficulty", -- the row the level is a value of (options.toml)
-  SIZE_BY_ROWS = { [1] = 0, [2] = 0, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }, -- the window's size code per row count (sub_window_group getMaxParamNum)
 }
 
 function VictoryRoadDeluxe.battle_bay_difficulty_log(...)
@@ -78,11 +77,7 @@ function VictoryRoadDeluxe.battle_bay_difficulty_window(scope)
     end
     ids[i] = id
   end
-  local code = D.SIZE_BY_ROWS[#ids]
-  if code == nil then
-    error(#ids .. " levels: no window size for that many rows")
-  end
-  return #ids, ids, code, L.index, L.index
+  return #ids, ids, (VRFW.list_rows.size_code(#ids)), L.index, L.index
 end
 
 -- The next match plays level `name` on the row «Rival difficulty» (false / nil: the row's stored value again).
@@ -424,7 +419,7 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   CREST = 3913241430,
   ART = 3231088235 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx]],
   -- The game's art of the effects: the card shines of the cards' atlas (VRFW.atlases.CARD_BASES) and two four-point
-  -- stars (Interface/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
+  -- stars (Modes/BattleBay/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
   ART_CARD = nil, ART_STAR = nil, ART_STAR_BEST = nil,
   STAR_ATLAS = "#/menu/102_team/team12/team12_11/team12_11.g4tx", STAR_BEST_ATLAS = "#/menu/102_team/team12/team12_07/team12_07.g4tx",
   SPR_SHINE = 1262812029, SPR_HOLO = 1146318307, SPR_STAR = 2499852273, SPR_STAR_BEST = 2800198848,
@@ -2401,7 +2396,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end

@@ -1,81 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie3_01_bb"
 name_text = "lst_reiji_s_all_stars"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s11g001"
+stadium_fallback = "VR.Stadium.Zeus_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "s11g001", image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx", image_name = "ev_bb_s11g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_legend_IE3_01"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Zeus_Stadium", image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx", image_name = "ev_bb_s11g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Reiji_S_All_Stars"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_ie1_05_kit"
-emblem = "em520513"
-tactics = ["wht30280", "wht10040", "wht30140"]
+emblem = "VR.Crest.Darks_All_Stars"
+tactics = ["VR.Technique.Royal_Runaround", "VR.Technique.Sideline_Spears", "VR.Technique.Virtuoso"]
 skills = []
-stadium = "s11g001"
-
-[[add.member]]
-card = "c01001810"
-moves = { whk00200 = 1, whk00170 = 1, whd00670 = 1, wap01002 = 1 }  # Tsunami Wall, Gigant Wall, Stone Prison, Keeper's Grit
-
-[[add.member]]
-card = "c01001840"
-moves = { whd00190 = 1, whd00150 = 1, whd00630 = 1, who00060 = 1, wap01003 = 1 }  # Divine Stamp, Ghost Pull, Power Charge, Rolling Hell, Ironclad Guardian
-
-[[add.member]]
-card = "c01001850"
-moves = { whd00200 = 1, whd00450 = 1, whd00600 = 1, whd00040 = 1, wap01003 = 1 }  # Mega Quake, Mega Wall, Gravestone, Earthquake, Ironclad Guardian
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c01001820"
-moves = { whd00190 = 1, whs00300 = 1, whd00310 = 1, who00220 = 1 }  # Divine Stamp, Shine Drive, Dual Storm, Dash Storm
-
-[[add.member]]
-card = "c01001830"
-moves = { who00220 = 1, whd00190 = 1, whs00980 = 1, whs00370 = 1, wap01005 = 1 }  # Dash Storm, Divine Stamp, Hellfire, Fire Rooster, Instant Burst
-
-[[add.member]]
-card = "c01000300"
-moves = { who00040 = 1, whs00020 = 1, who00480 = 1, whs00080 = 1, wap01001 = 1 }  # Illusory Ball, Twin Boost, Field of Force, Death Zone, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02023660"
-moves = { whs00640 = 1, whd00140 = 1, who00130 = 1, who00260 = 1, wap01004 = 1 }  # Double Wrath Shot, Defence Scan, Attack Scan, Invisible Fake, Elemental Catalyst
-
-[[add.member]]
-card = "c02023680"
-moves = { whs00320 = 1, who00420 = 1, whd00310 = 1, who00480 = 1 }  # Back Tornado, Meteor Shower, Dual Storm, Field of Force
-
-[[add.member]]
-slot = 9
-card = "c02023690"
-number = 9
-moves = { whs00040 = 1, whs00640 = 1, whd00260 = 1, whs00080 = 1 }  # Wrath Shot, Double Wrath Shot, Circus Block, Death Zone
-
-[[add.member]]
-slot = 8
-card = "c02023700"
-number = 10
-moves = { whs00870 = 1, who00350 = 1, whd00650 = 1, whd00020 = 1, wap01004 = 1 }  # Triple Boost, Foul Offence 2, Yo-Yo Ball, Killer Slide, Elemental Catalyst
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c01001900"
-captain = true
-moves = { whs00340 = 1, whs00900 = 1, who00520 = 1, who00200 = 1, wap01001 = 1 }  # God Knows, God Break, The Ikaros, Heaven's Time, Burning Overdrive
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11801020"
-number = 0
+stadium = "VR.Stadium.Zeus_Stadium"
+captain = "VR.Character.Byron_Love@IE1"
+members = [
+  { card = "VR.Character.Paul_Siddon", techniques = { "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Lane_War@IE1", techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Danny_Wood@IE1", techniques = { "VR.Technique.Mega_Quake" = 1, "VR.Technique.Mega_Wall" = 1, "VR.Technique.Gravestone" = 1, "VR.Technique.Earthquake" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Apollo_Light@IE1", techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Dual_Storm" = 1, "VR.Technique.Dash_Storm" = 1 } },
+  { card = "VR.Character.Jeff_Iron", techniques = { "VR.Technique.Dash_Storm" = 1, "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Hellfire" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Jude_Sharp@IE1", techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Death_Zone" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Eton_Messer", techniques = { "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sue_Sparrow", techniques = { "VR.Technique.Back_Tornado" = 1, "VR.Technique.Meteor_Shower" = 1, "VR.Technique.Dual_Storm" = 1, "VR.Technique.Field_Of_Force" = 1 } },
+  { card = "VR.Character.Riley_Jamm", slot = 9, number = 9, techniques = { "VR.Technique.Wrath_Shot" = 1, "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Death_Zone" = 1 } },
+  { card = "VR.Character.Caleb_Stonewall@IE2", slot = 8, number = 10, techniques = { "VR.Technique.Triple_Boost" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Killer_Slide" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Byron_Love@IE1", slot = 10, techniques = { "VR.Technique.God_Knows" = 1, "VR.Technique.God_Break" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Heavens_Time" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Ray_Dark@IE1", slot = 19, number = 0 },
+]

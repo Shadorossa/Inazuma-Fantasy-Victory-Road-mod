@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 22
-roster = "exact"
 name = "Fanzineros"
-[[add.member]]
-card = "c01007920"
-loadout = 0  # Powers Squatts · GK
-[[add.member]]
-card = "c01005080"
-loadout = 0  # Pascal Blaise · DF
-[[add.member]]
-card = "c01010080"
-loadout = 0  # Pat Shinko · DF
-[[add.member]]
-card = "c01004560"
-loadout = 0  # Lucky Winn · MF
-[[add.member]]
-card = "c01007440"
-loadout = 0  # Cardin Hands · FW
+members = [
+  { card = "VR.Character.Powers_Squatts", techniques = "own" },
+  { card = "VR.Character.Pascal_Blaise", techniques = "own" },
+  { card = "VR.Character.Pat_Shinko", techniques = "own" },
+  { card = "VR.Character.Lucky_Winn", techniques = "own" },
+  { card = "VR.Character.Cardin_Hands", techniques = "own" },
+]

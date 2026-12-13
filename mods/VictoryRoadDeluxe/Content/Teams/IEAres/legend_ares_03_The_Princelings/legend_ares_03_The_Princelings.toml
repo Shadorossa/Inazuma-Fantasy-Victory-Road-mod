@@ -1,78 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ares_03_bb"
 name_text = "the_princelings"
-series = "ARES"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "s24g001", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ARES_03"]
-roster = "exact"
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "legend_ares_03_kit"
-emblem = "em571021"
-tactics = ["wht30290", "wht30300", "wht30330"]
+emblem = "VR.Crest.The_Princelings"
+tactics = ["VR.Technique.Zoned_Out", "VR.Technique.Omega_Maelstrom", "VR.Technique.Sword_Superiority"]
 skills = []
-stadium = "s24g001"
-
-[[add.member]]
-card = "c07040080"
-moves = { whk00110 = 1, whk00450 = 1, whk00020 = 1, wap01002 = 1 }  # Toughness Block, Burnout, Power Shield, Keeper's Grit
-grades = [1, 3, 4, -1, -1, -1]
-
-[[add.member]]
-card = "c07130090"
-moves = { whd00670 = 1, whd00700 = 1, who00550 = 1, whd00650 = 1, wap01004 = 1 }  # Stone Prison, Dawnrise, Matador Feint, Yo-Yo Ball, Elemental Catalyst
-grades = [2, -1, 1, -1, -1, -1]
-
-[[add.member]]
-card = "c07020090"
-moves = { who01420 = 1, whd00410 = 1, who00750 = 1, whd00700 = 1, wap01004 = 1 }  # Divine Dummy, Flame Dance, Frosticle, Dawnrise, Elemental Catalyst
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c07060060"
-moves = { whs00230 = 1, who00130 = 1, whd01130 = 1, whs00280 = 1, wap01003 = 1 }  # Psycho Shot, Attack Scan, Electric Impedance, Reflect Buster, Ironclad Guardian
-grades = [-1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c07020070"
-moves = { whd01490 = 1, whs00400 = 1, who01420 = 1, whd00070 = 1, wap01004 = 1 }  # Containment Field, Emperor Penguin No. 2, Divine Dummy, Cyclone, Elemental Catalyst
-grades = [4, 3, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c07010100"
-moves = { whs03390 = 1, whs02780 = 1, who00290 = 1, whs02810 = 1, wap01004 = 1 }  # Cold Snap, Meteor Strike, Aurora Dribble, Polar Pike, Elemental Catalyst
-grades = [3, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c07100010"
-moves = { whs03410 = 1, whs00810 = 1, who00430 = 1, whs00510 = 1, wap01004 = 1 }  # Meteor Blade A, Supernova, Southern Cross, Meteor Blade, Elemental Catalyst
-grades = [3, 2, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c07030010"
-moves = { whs02890 = 1, who00810 = 1, whs00510 = 1, who00730 = 1, wap01004 = 1 }  # Royal Lancer, Dance on Air, Meteor Blade, Hey Presto, Elemental Catalyst
-grades = [4, 3, 1, 2, -1, -1]
-
-[[add.member]]
-card = "c07080010"
-moves = { whs02900 = 1, who00200 = 1, whs00340 = 1, whd00190 = 1, wap01001 = 1 }  # God Alone Knows, Heaven's Time, God Knows, Divine Stamp, Burning Overdrive
-grades = [4, 2, 2, 1, -1, -1]
-
-[[add.member]]
-card = "c07090010"
-captain = true
-moves = { whs02930 = 1, whd00240 = 1, who00290 = 1, whs00200 = 1, wap01001 = 1 }  # Cold Front, Land of Ice, Aurora Dribble, Freeze Shot, Burning Overdrive
-grades = [3, 3, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c07090020"
-moves = { whd01540 = 1, whs02920 = 1, whs00440 = 1, whs02930 = 1, wap01001 = 1 }  # Ursa Binder, Ursa Rager, Eternal Blizzard, Cold Front, Burning Overdrive
-grades = [3, 4, 2, 2, -1, -1]
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
+captain = "VR.Character.Shawn_Froste@Ares"
+members = [
+  { card = "VR.Character.Knox_Loxley", techniques = { "VR.Technique.Toughness_Block" = { level = 1, grade = 1 }, "VR.Technique.Burnout" = { level = 1, grade = 3 }, "VR.Technique.Power_Shield" = { level = 1, grade = 4 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Jordi_Belloch", techniques = { "VR.Technique.Stone_Prison" = { level = 1, grade = 2 }, "VR.Technique.Dawnrise" = 1, "VR.Technique.Matador_Feint" = { level = 1, grade = 1 }, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Cygnus_Starkey", techniques = { "VR.Technique.Divine_Dummy" = { level = 1, grade = 2 }, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.Dawnrise" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Electra_Faraday", techniques = { "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = { level = 1, grade = 2 }, "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Acker_Reese", techniques = { "VR.Technique.Containment_Field" = { level = 1, grade = 4 }, "VR.Technique.Emperor_Penguin_No_2" = { level = 1, grade = 3 }, "VR.Technique.Divine_Dummy" = { level = 1, grade = 2 }, "VR.Technique.Cyclone" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Valentin_Eisner", techniques = { "VR.Technique.Cold_Snap" = { level = 1, grade = 3 }, "VR.Technique.Meteor_Strike" = 1, "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Polar_Pike" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Hunter_Foster@Ares", techniques = { "VR.Technique.Meteor_Blade_A" = { level = 1, grade = 3 }, "VR.Technique.Supernova" = { level = 1, grade = 2 }, "VR.Technique.Southern_Cross" = { level = 1, grade = 2 }, "VR.Technique.Meteor_Blade" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Heath_Moore@Ares", techniques = { "VR.Technique.Royal_Lancer" = { level = 1, grade = 4 }, "VR.Technique.Dance_On_Air" = { level = 1, grade = 3 }, "VR.Technique.Meteor_Blade" = { level = 1, grade = 1 }, "VR.Technique.Hey_Presto" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Byron_Love@Ares", techniques = { "VR.Technique.God_Alone_Knows" = { level = 1, grade = 4 }, "VR.Technique.Heavens_Time" = { level = 1, grade = 2 }, "VR.Technique.God_Knows" = { level = 1, grade = 2 }, "VR.Technique.Divine_Stamp" = { level = 1, grade = 1 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Shawn_Froste@Ares", techniques = { "VR.Technique.Cold_Front" = { level = 1, grade = 3 }, "VR.Technique.Land_Of_Ice" = { level = 1, grade = 3 }, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 2 }, "VR.Technique.Freeze_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Aiden_Froste", techniques = { "VR.Technique.Ursa_Binder" = { level = 1, grade = 3 }, "VR.Technique.Ursa_Rager" = { level = 1, grade = 4 }, "VR.Technique.Eternal_Blizzard" = { level = 1, grade = 2 }, "VR.Technique.Cold_Front" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

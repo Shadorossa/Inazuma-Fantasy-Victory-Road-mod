@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Clorinda_Luzzago"
+tags = ["wall", "noble"]
+
+[edit.model]
+colours = { hair = "#B0AE97", face = "#FDC7A1", iris = "#4F4B64", skin = "#FDC7A1" }
+
+[edit.param]
+stats = { kick = 255, control = 189, technique = 169, pressure = 242, physical = 215, intelligence = 221, agility = 250, freedom = 146 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Maw_Ment_Of_Truth" = 13,
+  "VR.Technique.Whirlwind" = 20,
+  "VR.Technique.Storm_Rider" = 30,
+  "VR.Technique.Colosseum_Guard" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Mouth of Truth",
+  es = "Bocado de la verdad",
+  fr = "Bouche de la vérité",
+  de = "Mund der Wahrheit",
+  it = "Bocca della verità",
+  pt = "Boca da verdade",
+  ja = "真実の口",
+  zh_hans = "真理之口",
+  zh_hant = "真理之口",
+}
+effects = { tension = "+5", on = "VR.Event.Half_Start" }
+caps = ["own_total", "own_open"]

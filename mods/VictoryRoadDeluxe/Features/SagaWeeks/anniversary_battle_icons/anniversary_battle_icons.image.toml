@@ -1,9 +1,10 @@
 type = "VRFW.Image"
 # The anniversary battle's class title (the class card of «Competir contra bots»; [defaults.match_difficulty]
-# "VictoryRoadDeluxe.Anniversary" Badge in options.toml), one picture per language like the game's own titles, and its
-# cleared orb. Generated placeholders until the art is dropped over the PNGs (scratch repo
-# research/tools/VictoryRoadDeluxe/anniversary_placeholders.py).
-schema = 1
+# "VictoryRoadDeluxe.Anniversary" Badge in options.toml), one picture per language like the game's own titles (the
+# Legendary battle's plate gtxt_class28 in the colours of the level ball below, with the class name, at the Legendary
+# title's sizes), and its gold rank hexagon set (RankBadge "victoryroaddeluxe_anniversary_rank_": the empty one with a
+# star, B, A, S, a win with no rank), and its level ball (the game's multicolour prism circle, end of file).
+# How the PNGs are built: docs/internal/frozen-asset-families.md, family `anniversary`.
 
 [[VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/victoryroaddeluxe_own/<LG>/victoryroaddeluxe_saga_icon_class.g4tx"
@@ -98,22 +99,81 @@ y = 0
 png = "victoryroaddeluxe_anniversary_battle_zh_hant.png"
 lang = "zh_hant"
 
-# the orb under its name in the clear-icon atlas vsroute01_06b
+# the rank hexagons under their names in the clear-icon atlas vsroute01_06b (the list rows)
 [[VRFW.ImageTexture]]
 atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_saga_vsroute01_06b.g4tx"
 id = "victoryroaddeluxe_saga_vsroute01_06b"
-size = [32, 32]
+size = [180, 36]
 
 [[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_anniversary_orb"
-png = "victoryroaddeluxe_anniversary_orb.png"
+id = "victoryroaddeluxe_anniversary_rank_none"
+x = 0
+png = "victoryroaddeluxe_anniversary_rank_none.png"
 
-# the orb under its name in the class card atlas vsroute01_21
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_b"
+x = 36
+png = "victoryroaddeluxe_anniversary_rank_b.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_a"
+x = 72
+png = "victoryroaddeluxe_anniversary_rank_a.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_s"
+x = 108
+png = "victoryroaddeluxe_anniversary_rank_s.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_won"
+x = 144
+png = "victoryroaddeluxe_anniversary_rank_won.png"
+
+# the rank hexagons under their names in the class card atlas vsroute01_21, and below them the level ball
 [[VRFW.ImageTexture]]
 atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_saga_vsroute01_21.g4tx"
 id = "victoryroaddeluxe_saga_vsroute01_21"
-size = [32, 32]
+size = [180, 104]
 
 [[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_anniversary_orb"
-png = "victoryroaddeluxe_anniversary_orb.png"
+id = "victoryroaddeluxe_anniversary_rank_none"
+x = 0
+png = "victoryroaddeluxe_anniversary_rank_none.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_b"
+x = 36
+png = "victoryroaddeluxe_anniversary_rank_b.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_a"
+x = 72
+png = "victoryroaddeluxe_anniversary_rank_a.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_s"
+x = 108
+png = "victoryroaddeluxe_anniversary_rank_s.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_anniversary_rank_won"
+x = 144
+png = "victoryroaddeluxe_anniversary_rank_won.png"
+
+# The level ball of the class card (Ball "victoryroaddeluxe_anniversary_ball" in options.toml): the game's own
+# multicolour prism circle (lv_base07 of the board's row atlas vsroute01_16), at the card's ball size (its lv_base00..03
+# are 68 x 68). Made from the player's game files at build; no picture shipped (owner 2026-12-10).
+[[VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_anniversary_ball"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx"
+sprite = "lv_base07"
+ops = [{ op = "resize", size = [68, 68] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_saga_vsroute01_21.g4tx"
+id = "victoryroaddeluxe_anniversary_ball"
+texture = "victoryroaddeluxe_saga_vsroute01_21"
+x = 0
+y = 36
+recipe = "victoryroaddeluxe_anniversary_ball"

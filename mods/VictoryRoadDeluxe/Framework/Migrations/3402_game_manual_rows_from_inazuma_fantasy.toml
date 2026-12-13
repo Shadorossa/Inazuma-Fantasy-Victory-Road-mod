@@ -1,0 +1,32 @@
+type = "VRFW.Framework.Migration"
+# Five of the game's special moves that only Inazuma Fantasy gives a manual are rows of this mod's shop now. What was bought
+# of them is kept under the mod that added the row, so each row moves from that mod to this one.
+number = 3402
+id = "VictoryRoadDeluxe.game_manual_rows_from_inazuma_fantasy"
+description = "Five manuals of the Special Moves shop keep how many were bought"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/2b54bc9d"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/2b54bc9d"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/3c0f2fd4"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/3c0f2fd4"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/4178db91"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/4178db91"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/97c6612b"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/97c6612b"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/e7ac95a4"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/e7ac95a4"

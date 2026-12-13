@@ -1,3 +1,5 @@
+-- vrfw: read_order = "Football", budget = 5000000
+-- Settings of the football scripts.
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.Friendlies = VictoryRoadDeluxe.Friendlies or {}
@@ -16,8 +18,6 @@ local MEMBER_LIST, MEMBER_STRIDE = SQUAD_LAYOUT.members, SQUAD_LAYOUT.member_siz
 local TEAM_FIELDS_FROM, TEAM_FIELDS_TO, COUNTERS, TEAMS = 0x250, 0x2C8, 0x2C8, 3
 local PLAY_MODE, PLAY_MODE_STORY = VRFW.game.field("Game.PlayMode"), 2
 local REC_TEAM_FLAG = 0x1EC
-local CAPTAIN_PARAM, CAPTAIN_HDL = 0x2A0, 0x2A4
-local C = { OK = 0, BAD_ARGS = 1, NOT_READY = 2, STORY = 3, PAIRED = 4, EXCEPTION = 7 }
 local MEMBER_POSITION, STARTERS, PLAYER_POSITIONS, MATCH_STARTERS = 0xE, 5, 16, 11
 local GOALKEEPER = 1   -- the keeper class of VRFW.formation.classes
 
@@ -261,39 +261,6 @@ function Friendlies.Info()
   return true, active or -1, members, b + 1, s
 end
 
-function Friendlies.Set(set)
-  set = int(set, -1)
-  if not ready() then return false, C.NOT_READY end
-  if is_story() then return false, C.STORY end
-  if not is_dock(set) then
-    warn("PACHANGA_SET " .. set .. " refused, code " .. C.BAD_ARGS)
-    return false, C.BAD_ARGS
-  end
-  local active = active_dock()
-  if active ~= set then
-    warn(string.format("PACHANGA_SET dock %02d refused, code %d: the active pachanga team follows the active match team (%s)",
-      dock_no(set), C.PAIRED, active and string.format("dock %02d", dock_no(active)) or "none"))
-    return false, C.PAIRED
-  end
-  return true, C.OK
-end
-
-function Friendlies.Captain()
-  if not ready() then return false, 0, 0 end
-  local set = active_dock()
-  if not set then return false, 0, 0 end
-  local addr = set_addr(set)
-  if not addr then return false, 0, 0 end
-  local team = addr + TEAM_SIZE
-  return true, read_memory("u32", team + CAPTAIN_PARAM) or 0, read_memory("u32", team + CAPTAIN_HDL) or 0
-end
-
-local note = ""
-function Friendlies.Note(op, text)
-  if op == "set" then note = tostring(text or "") end
-  return note
-end
-
 function Friendlies.Flags()
   if not ready() then return -1 end
   local miss = {}
@@ -526,8 +493,57 @@ function Friendlies.TeamSwap(set, on)
   return ok, ok and set or -1
 end
 
+-- The dock links of the team dock's Pachanga sync (graft victoryroaddeluxe_pachanga_dock, PT.link), kept between its
+-- menu VMs: per dock, the crc of the dock's whole team set when it was last linked and that link's snapshot text.
+-- A dock whose bytes did not change since needs no new link, so opening or leaving the dock reads only changed docks.
+local links = { slot = nil, docks = {} }
+
+local function dock_links()
+  local s = slot()
+  if links.slot ~= s then links = { slot = s, docks = {} } end
+  return links.docks
+end
+
+-- the crc of logical team set `set`'s bytes (nil = not readable)
+local function set_stamp(set)
+  local addr = set_addr(set)
+  local bytes = addr and Memory.read_bytes(addr, SQUAD_LAYOUT.set_size)
+  return bytes and VRFW.crc32(bytes) or nil
+end
+
+-- CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_CHANGED -> bit mask of the docks (bit = logical set) changed since their last
+-- link; -1 = not ready (the caller links every dock).
+function Friendlies.LinkChanged()
+  if not ready() then return -1 end
+  local docks, mask = dock_links(), 0
+  for set = FIRST_DOCK, LAST_DOCK do
+    local stamp, known = set_stamp(set), docks[set]
+    if stamp == nil or known == nil or known.stamp ~= stamp then mask = mask + 2 ^ set end
+  end
+  return mask
+end
+
+-- CMND_VICTORYROADDELUXE_FRIENDLIES_LINKED(dock, snapshot text) -> ok: the dock was just linked, its bytes now are the
+-- linked state.
+function Friendlies.Linked(set, snap)
+  set = int(set, -1)
+  if not ready() or not is_dock(set) or type(snap) ~= "string" then return false end
+  local stamp = set_stamp(set)
+  dock_links()[set] = stamp and { stamp = stamp, snap = snap } or nil
+  return stamp ~= nil
+end
+
+-- CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_SNAP(dock) -> the snapshot text of the dock's last link, nil = none.
+function Friendlies.LinkSnap(set)
+  set = int(set, -1)
+  if not ready() or not is_dock(set) then return nil end
+  local known = dock_links()[set]
+  return known and known.snap or nil
+end
+
 function Friendlies.OnGameReset()
   if ready() then swap_restore("game reset") end
+  links = { slot = nil, docks = {} }
   return false
 end
 

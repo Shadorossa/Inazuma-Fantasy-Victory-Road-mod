@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Silvia_Woods@GO1"
+tags = ["wall", "veteran"]
+
+[edit.model]
+colours = { hair = "#49462E", face = "#F8C89A", iris = "#D39B78", skin = "#F8C89A" }
+
+[edit.param]
+stats = { kick = 176, control = 219, technique = 128, pressure = 224, physical = 236, intelligence = 230, agility = 271, freedom = 131 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fireball_Knuckle" = 1,
+  "VR.Technique.God_Hand" = 1,
+  "VR.Technique.Fist_Of_Justice" = 70,
+  "VR.Technique.Mugen_The_Hand" = 70,
+}
+
+[edit.passive]
+name = {
+  en = "Voice on the Pitch",
+  es = "Voz en el campo",
+  fr = "Voix sur le terrain",
+  de = "Stimme auf dem Platz",
+  it = "Voce in campo",
+  pt = "Voz em campo",
+  ja = "フィールドの声",
+  zh_hans = "场上之声",
+  zh_hant = "場上之聲",
+}
+effects = { intelligence = "+2%", to = "team" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Cheer_Up"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Cheer_Up"

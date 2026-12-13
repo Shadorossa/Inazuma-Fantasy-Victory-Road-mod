@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 28
-roster = "exact"
 name = "Los Goliflores"
-[[add.member]]
-card = "c01005090"
-loadout = 0  # Will Whist · GK
-[[add.member]]
-card = "c02028230"
-loadout = 0  # Stu Borneman · DF
-[[add.member]]
-card = "c02027110"
-loadout = 0  # Junior Cage · DF
-[[add.member]]
-card = "c11707050"
-loadout = 0  # Aubrey McCoy · MF
-[[add.member]]
-card = "c02025710"
-loadout = 0  # Vick Pointer · FW
+members = [
+  { card = "VR.Character.Will_Whist", techniques = "own" },
+  { card = "VR.Character.Stu_Borneman", techniques = "own" },
+  { card = "VR.Character.Junior_Cage", techniques = "own" },
+  { card = "VR.Character.Aubrey_Mccoy", techniques = "own" },
+  { card = "VR.Character.Vick_Pointer", techniques = "own" },
+]

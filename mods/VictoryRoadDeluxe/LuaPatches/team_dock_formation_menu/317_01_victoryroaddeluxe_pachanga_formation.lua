@@ -61,7 +61,7 @@ do
     KEY = VictoryRoadDeluxe.friendly_formation_key,
     KEY11 = VictoryRoadDeluxe.friendly_formation_key11,            -- set by the dock in Partido: victoryroaddeluxe_pachanga_formation11_menu / victoryroaddeluxe_pf11_group
     UPVAL = 1518124106,
-    SELECT = 2438617231,
+    SELECT = VRFW.menu_keys.FORMATION_SELECT,
     NO5 = {[3966159602] = true,      -- soccer11_40_synergy_attachment_button_pillar (castle)
            [212184996] = true},      -- soccer11_40_synergy_attachment_button_flag (flag)
     STEM = "team_dock_formation_menu",                                              -- the menu this copy of the block runs in
@@ -79,43 +79,56 @@ do
       VRFW.host.menu_command(3518307824, L, false)
     end
   end
+-- the layers of set `layers` stay hidden and out of focus while on() answers true; after the game updates the synergy
+-- button of one of them, hide() runs again; hooks named `owner`_layer_visible, _layer_focus and _synergy_button
+local function PachangaKeepHidden(owner, layers, on, hide)
+  local menu = {menu = true}
+  VRFW.host.hook_command(711242136, function(nxt, id, layer, index, visible, ...)
+    if visible and layers[layer] and on() then
+      return nxt(id, layer, index, false, ...)
+    end
+    return nxt(id, layer, index, visible, ...)
+  end, owner .. "_layer_visible", menu)
+  VRFW.host.hook_command(3518307824, function(nxt, id, layer, enabled, ...)
+    if enabled and layers[layer] and on() then
+      return nxt(id, layer, false, ...)
+    end
+    return nxt(id, layer, enabled, ...)
+  end, owner .. "_layer_focus", menu)
+  VRFW.host.hook_command({1195645349, VRFW.commands.SYNERGY_BUTTON_REFRESH}, function(nxt, id, layer, ...)
+    local r = table.pack(nxt(id, layer, ...))
+    if layers[layer] and on() then
+      hide()
+    end
+    return table.unpack(r, 1, r.n)
+  end, owner .. "_synergy_button", menu)
+end
   function PF.guard()
     if type(VRFW.host) ~= "table" or type(VRFW.host.hook_command) ~= "function" then
       return
     end
-    local menu = {menu = true}
-    VRFW.host.hook_command(711242136, function(nxt, id, layer, index, visible, ...)
-      if PF.on and PF.NO5[layer] and visible then
-        return nxt(id, layer, index, false, ...)
-      end
-      return nxt(id, layer, index, visible, ...)
-    end, "VictoryRoadDeluxe.formation_layer_visible", menu)
-    VRFW.host.hook_command(3518307824, function(nxt, id, layer, enabled, ...)
-      if PF.on and PF.NO5[layer] and enabled then
-        return nxt(id, layer, false, ...)
-      end
-      return nxt(id, layer, enabled, ...)
-    end, "VictoryRoadDeluxe.formation_layer_focus", menu)
-    VRFW.host.hook_command({1195645349, 3964547760}, function(nxt, id, layer, ...)
-      local r = table.pack(nxt(id, layer, ...))
-      if PF.on and PF.NO5[layer] then
-        PF.hide()
-      end
-      return table.unpack(r, 1, r.n)
-    end, "VictoryRoadDeluxe.formation_synergy_button", menu)
+    PachangaKeepHidden("VictoryRoadDeluxe.formation", PF.NO5, function() return PF.on end, PF.hide)
   end
-  -- Global `name` becomes make(previous) once per function (VRFW.host.chain records the wrapper, so the menu host
-  -- knows its dispatcher still runs under it and does not hook the point again).
+-- global `name` becomes make(previous) (VRFW.host.chain) unless it already is a wrapper listed in `mine`; true when wrapped
+local function PachangaWrapOnce(mine, name, make)
+  local current = rawget(_ENV, name)
+  if type(current) ~= "function" or mine[current] then
+    return false
+  end
+  return VRFW.host.chain(name, function(previous)
+    local wrapper = make(previous)
+    mine[wrapper] = true
+    return wrapper
+  end)
+end
+-- true while the game plays its story mode (CMND_GET_PLAY_GAME_MODE answers the story's play mode, Game.PlayModeStory)
+local function PachangaStoryPlay()
+  return VRFW.host.command(3004482920) == 2
+end
+  VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
+  -- Global `name` becomes make(previous) once per function.
   local function wrapcb(name, make)
-    local f = rawget(_ENV, name)
-    if type(f) == "function" and not (VictoryRoadDeluxe.friendly_formation_wrapped or {})[f] then
-      VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
-      VRFW.host.chain(name, function(previous)
-        local w = make(previous)
-        VictoryRoadDeluxe.friendly_formation_wrapped[w] = true
-        return w
-      end)
-    end
+    PachangaWrapOnce(VictoryRoadDeluxe.friendly_formation_wrapped, name, make)
   end
   -- fn(results, ...) runs after the menu's function `name`.
   local function after(name, fn)
@@ -175,7 +188,7 @@ do
         sel = VRFW.param.has(PF.SELECT)
       end)
       local r = table.pack(init(...))
-      if type(dock) == "number" and funcLuaCommand(3004482920) ~= 2
+      if type(dock) == "number" and not PachangaStoryPlay()
           and type(OnInitFormationCommon) == "function" then
         local got, fid = VRFW.host.command(1033065575, dock, 1, 4)
         local e = select(2, pcall(OnInitFormationCommon, got and fid or nil, nil, dock,

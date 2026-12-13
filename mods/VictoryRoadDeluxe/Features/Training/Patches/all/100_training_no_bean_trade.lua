@@ -1,4 +1,4 @@
--- lua_patch.scope: every (removes the bean trade menu and its footer prompt at load)
+-- lua_patch.scope: menus (removes the bean trade menu and its footer prompt at load)
 -- The bean trade menu and its footer prompt are gone: the beans have no effect while the training runs.
 local BEANS_TRADE_TEXT = 193274065  -- the retail footer prompt of the bean trade
 

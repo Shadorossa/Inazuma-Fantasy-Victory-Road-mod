@@ -1,116 +1,35 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_orion_11_bb"
 name_text = "bound_battlekin"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s85g001"
+stadium_fallback = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
 stadium_image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "s85g001", image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx", image_name = "ev_ch_s85g001_0416", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night", image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx", image_name = "ev_ch_s85g001_0416", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ORION_11"]
-roster = "exact"
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_orion_11_kit"
-emblem = "em581003"
-tactics = ["wht30470", "wht30420", "wht30320"]
+emblem = "VR.Crest.Bound_Battlekin"
+tactics = ["VR.Technique.Aurora_Obscure", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Puppet_Master"]
 skills = []
-stadium = "s85g001"
-
-[[add.member]]
-card = "c11908050"
-moves = { whk00270 = 1, whk00790 = 1, whk01600 = 1, whs03040 = 1, wap01002 = 1 }  # Aurora Curtain, Crystal Barrier, Shadow Shield, Divine Drive, Keeper's Grit
-grades = [4, 2, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c07090130"
-number = 2
-moves = { who00330 = 1, who00290 = 1, whd00550 = 1, whd01090 = 1, wap01005 = 1 }  # Prima Donna, Aurora Dribble, Snow Angel, Floral Fiesta, Instant Burst
-grades = [4, 2, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c11807130"
-number = 3
-moves = { who00290 = 1, whd01060 = 1, whd00240 = 1, whd00550 = 1, wap01003 = 1 }  # Aurora Dribble, Goopy Gloopy Goo, Land of Ice, Snow Angel, Ironclad Guardian
-grades = [2, 3, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c07010030"
-number = 4
-moves = { whd00340 = 1, who00270 = 1, who00580 = 1, whd00210 = 1, wap01003 = 1 }  # Volcano Cut, Gale Dash, Liar Shot, Blade Attack, Ironclad Guardian
-grades = [3, 2, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c11907080"
-number = 5
-moves = { who00170 = 1, who00270 = 1, whd00530 = 1, whd00210 = 1, wap01004 = 1 }  # Mole Fake, Gale Dash, Perfect Tower, Blade Attack, Elemental Catalyst
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c11908060"
-number = 6
-moves = { who01400 = 1, whs02760 = 1, whs03090 = 1, who00370 = 1, wap01005 = 1 }  # Flash Dash, Golden Gull, Solar Flex, Lightning Bolt, Instant Burst
-grades = [2, 2, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c11908040"
-number = 7
-captain = true
-moves = { who00290 = 1, who00950 = 1, whs00440 = 1, whs03040 = 1, wap01004 = 1 }  # Aurora Dribble, Tornado Tunnel, Eternal Blizzard, Divine Drive, Elemental Catalyst
-grades = [3, 2, 2, 4, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c07010010"
-moves = { who01400 = 1, whs02770 = 1, whs02760 = 1, whs03090 = 1, wap01005 = 1 }  # Flash Dash, Polar Bear No. 2, Golden Gull, Solar Flex, Instant Burst
-grades = [4, 3, 4, 4, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c11908130"
-number = 9
-moves = { whd00140 = 1, who01450 = 1, whs00140 = 1, whs03230 = 1, wap01004 = 1 }  # Defence Scan, Starstruck, Comet Shot, Starstriker, Elemental Catalyst
-grades = [2, 4, 2, 3, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c11908310"
-number = 10
-moves = { who00740 = 1, whs00140 = 1, whd00550 = 1, whs03040 = 1, wap01001 = 1 }  # Easy Breezy, Comet Shot, Snow Angel, Divine Drive, Burning Overdrive
-grades = [2, 2, 2, 4, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c11908120"
-moves = { who01450 = 1, whd00070 = 1, whs01380 = 1, whs03230 = 1, wap01001 = 1 }  # Starstruck, Cyclone, Prime Legend, Starstriker, Burning Overdrive
-grades = [4, 2, -1, 2, -1, -1]
-
-[[add.member]]
-card = "c11807200"
-moves = { whs00500 = 1, whs00820 = 1, whd00420 = 1, who00630 = 1, wap01005 = 1 }  # Astro Break, Space Penguin, Asteroid Belt, Ultra Moon, Instant Burst
-grades = [2, 2, 2, 2, -1, -1]
-
-[[add.member]]
-card = "c11907060"
-moves = { whs02960 = 1, whs02970 = 1, who00210 = 1, whs00110 = 1, wap01001 = 1 }  # The Detonator, Zigzag Zoom, Foul Offence, Meteor Attack, Burning Overdrive
-grades = [4, 4, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08060090"
-moves = { whs03340 = 1, whs03350 = 1, who00030 = 1, whd00220 = 1, wap01005 = 1 }  # Avenging Eagle, Crack Shot, Whirlwind Twister, About Face, Instant Burst
-grades = [4, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11808080"
-moves = { whs00140 = 1, whs03340 = 1, who00430 = 1, whd00880 = 1, wap01005 = 1 }  # Comet Shot, Avenging Eagle, Southern Cross, Side Swipe, Instant Burst
-grades = [2, 2, -1, -1, -1, -1]
+stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
+captain = "VR.Character.Ivan_Allegrov"
+members = [
+  { card = "VR.Character.Yekaterina_Stronov@Orion", techniques = { "VR.Technique.Aurora_Curtain" = { level = 1, grade = 4 }, "VR.Technique.Crystal_Barrier" = { level = 1, grade = 2 }, "VR.Technique.Shadow_Shield" = { level = 1, grade = 3 }, "VR.Technique.Divine_Drive" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Bunny_Cottontail", slot = 3, number = 2, techniques = { "VR.Technique.Prima_Donna" = { level = 1, grade = 4 }, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 2 }, "VR.Technique.Snow_Angel" = { level = 1, grade = 2 }, "VR.Technique.Floral_Fiesta" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Robert_Cottontail", slot = 1, number = 3, techniques = { "VR.Technique.Aurora_Dribble" = { level = 1, grade = 2 }, "VR.Technique.Goopy_Gloopy_Goo" = { level = 1, grade = 3 }, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Adriano_Donati", slot = 4, number = 4, techniques = { "VR.Technique.Volcano_Cut" = { level = 1, grade = 3 }, "VR.Technique.Gale_Dash" = { level = 1, grade = 2 }, "VR.Technique.Liar_Shot" = { level = 1, grade = 2 }, "VR.Technique.Blade_Attack" = { level = 1, grade = 2 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Massimo_Donati", slot = 2, number = 5, techniques = { "VR.Technique.Mole_Fake" = { level = 1, grade = 2 }, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Perfect_Tower" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Truman_Newton", slot = 6, number = 6, techniques = { "VR.Technique.Flash_Dash" = { level = 1, grade = 2 }, "VR.Technique.Golden_Gull" = { level = 1, grade = 2 }, "VR.Technique.Solar_Flex" = { level = 1, grade = 2 }, "VR.Technique.Lightning_Bolt" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Ivan_Allegrov", slot = 5, number = 7, techniques = { "VR.Technique.Aurora_Dribble" = { level = 1, grade = 3 }, "VR.Technique.Tornado_Tunnel" = { level = 1, grade = 2 }, "VR.Technique.Eternal_Blizzard" = { level = 1, grade = 2 }, "VR.Technique.Divine_Drive" = { level = 1, grade = 4 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sonny_Wright", slot = 7, techniques = { "VR.Technique.Flash_Dash" = { level = 1, grade = 4 }, "VR.Technique.Polar_Bear_No_2" = { level = 1, grade = 3 }, "VR.Technique.Golden_Gull" = { level = 1, grade = 4 }, "VR.Technique.Solar_Flex" = { level = 1, grade = 4 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Lucas_Star@Orion_2", slot = 9, number = 9, techniques = { "VR.Technique.Defence_Scan" = { level = 1, grade = 2 }, "VR.Technique.Starstruck" = { level = 1, grade = 4 }, "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Starstriker" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Alexander_Allegrov@Orion_2", slot = 8, number = 10, techniques = { "VR.Technique.Easy_Breezy" = { level = 1, grade = 2 }, "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Snow_Angel" = { level = 1, grade = 2 }, "VR.Technique.Divine_Drive" = { level = 1, grade = 4 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Philip_Star@Orion_2", slot = 10, techniques = { "VR.Technique.Starstruck" = { level = 1, grade = 4 }, "VR.Technique.Cyclone" = { level = 1, grade = 2 }, "VR.Technique.Prime_Legend" = 1, "VR.Technique.Starstriker" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Aquilina_Schiller@Ares", techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 2 }, "VR.Technique.Space_Penguin" = { level = 1, grade = 2 }, "VR.Technique.Asteroid_Belt" = { level = 1, grade = 2 }, "VR.Technique.Ultra_Moon" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Xavier_Schiller@Ares_2", techniques = { "VR.Technique.The_Detonator" = { level = 1, grade = 4 }, "VR.Technique.Zigzag_Zoom" = { level = 1, grade = 4 }, "VR.Technique.Foul_Offence" = 1, "VR.Technique.Meteor_Attack" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Jimmy_Wongfu", techniques = { "VR.Technique.Avenging_Eagle" = { level = 1, grade = 4 }, "VR.Technique.Crack_Shot" = { level = 1, grade = 2 }, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.About_Face" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Lucy_Wongfu", techniques = { "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Avenging_Eagle" = { level = 1, grade = 2 }, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+]

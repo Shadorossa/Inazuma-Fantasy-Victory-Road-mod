@@ -1,84 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go3_02_bb"
 name_text = "resistance_legends"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s17g001"
+stadium_fallback = "VR.Stadium.Saints_Way_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_06", row = { copy = false, stadium = "s17g001", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_legend_GO3_02"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Resistance_Legends"]
 description = 0
 formation = 0x937CAB03
 kit = "legend_go3_02_kit"
-emblem = "em561334"
-tactics = ["wht30130", "wht30240", "wht30190"]
+emblem = "VR.Crest.Resistance_Legends"
+tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Grand_Plan", "VR.Technique.Trinity_Force"]
 skills = []
-stadium = "s17g001"
-
-[[add.member]]
-card = "c06037430"
-moves = { whk00010 = 1, whk00240 = 1, whk00860 = 1, whk00220 = 1, wsk000230 = 1 }  # God Hand, Mugen the Hand, All-Star, Majin the Hand, Mossfii Totem
-grades = [-1, 4, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c06037440"
-number = 2
-moves = { whd00640 = 1, who00770 = 1, whd00020 = 1, whs02480 = 1, wsd000160 = 1 }  # Vac Attack, Pyroclastic, Killer Slide, Bicycle Slash, Ratel Totem
-grades = [4, 3, 3, -1, -1, -1]
-
-[[add.member]]
-card = "c06037420"
-number = 3
-moves = { who00080 = 1, whs01970 = 1, whs01070 = 1, whs00150 = 1, wko00340 = 1 }  # Zigzag Spark, Plasma Ball, Odin Sword, Rolling Kick, Black Pawn
-grades = [4, 2, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c05026620"
-number = 4
-moves = { who00040 = 1, whs00650 = 1, who01200 = 1, whs00340 = 1, wso000450 = 1 }  # Illusory Ball, Gungnir, Silk Road, God Knows, Moon Bear Totem
-grades = [3, 4, 2, 4, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c06037400"
-moves = { whd00280 = 1, whs02450 = 1, who00080 = 1, whs02210 = 1, wso000140 = 1 }  # The Tower, Mermaid Smash, Zigzag Spark, Thundertaker, Serow Totem
-grades = [4, 2, 3, 4, -1, -1]
-
-[[add.member]]
-card = "c05026610"
-moves = { whs00500 = 1, who00970 = 1, who00430 = 1, whs02320 = 1, wko00680 = 1 }  # Astro Break, Transporter Device, Southern Cross, No Future, Lycaon
-grades = [4, 2, 4, -1, -1, -1]
-
-[[add.member]]
-card = "c05026590"
-captain = true
-moves = { who00200 = 1, whs00340 = 1, whs02040 = 1, whs02140 = 1, wko00900 = 1 }  # Heaven's Time, God Knows, Ephemeral Boost, Holy Roller, Qinglong
-grades = [4, 4, 2, 2, -1, -1]
-
-[[add.member]]
-card = "c06037450"
-moves = { who00170 = 1, whs01590 = 1, whs02650 = 1, whs00430 = 1, wss000070 = 1 }  # Mole Fake, Will-o'-the-Wisp Shot, The Earth: Infinity, Dark Tornado, Gooma Totem
-grades = [4, 2, 4, 2, -1, -1]
-
-[[add.member]]
-card = "c05026600"
-moves = { who00720 = 1, whs00960 = 1, who00960 = 1, whs01760 = 1, wss000350 = 1 }  # Dragster, Tiger Drive, Guided Collide, Fire Tornado DD, Dragnova Totem
-grades = [2, 4, 2, 4, -1, -1]
-
-[[add.member]]
-card = "c05026580"
-moves = { whs01540 = 1, whd00790 = 1, who00800 = 1, whs01760 = 1, wks00970 = 1 }  # Ballista Barrage, Ozone Flayer, Ball Lightning, Fire Tornado DD, Ashtaroth
-grades = [4, 4, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c06037410"
-moves = { whs02450 = 1, who01240 = 1, whs02240 = 1, whs02590 = 1, wks00870 = 1 }  # Mermaid Smash, Mushroom Hop, Dough Ray Me, Stargazer, Metis
-grades = [4, 3, -1, -1, -1, -1]
+stadium = "VR.Stadium.Saints_Way_Stadium"
+captain = "VR.Character.Byron_Love@GO1"
+members = [
+  { card = "VR.Character.Darren_Lachance@GO1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Mugen_The_Hand" = { level = 1, grade = 4 }, "VR.Technique.All_Star" = { level = 1, grade = 3 }, "VR.Technique.Majin_The_Hand" = 1, "VR.Totem.Mossfii" = 1 } },
+  { card = "VR.Character.Archer_Hawkins@GO1", slot = 2, number = 2, techniques = { "VR.Technique.Vac_Attack" = { level = 1, grade = 4 }, "VR.Technique.Pyroclastic" = { level = 1, grade = 3 }, "VR.Technique.Killer_Slide" = { level = 1, grade = 3 }, "VR.Technique.Bicycle_Slash" = 1, "VR.Totem.Ratel" = 1 } },
+  { card = "VR.Character.Steve_Grim@GO1", number = 3, techniques = { "VR.Technique.Zigzag_Spark" = { level = 1, grade = 4 }, "VR.Technique.Plasma_Ball" = { level = 1, grade = 2 }, "VR.Technique.Odin_Sword" = { level = 1, grade = 2 }, "VR.Technique.Rolling_Kick" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Dave_Quagmire@GO1", slot = 1, number = 4, techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 3 }, "VR.Technique.Gungnir" = { level = 1, grade = 4 }, "VR.Technique.Silk_Road" = { level = 1, grade = 2 }, "VR.Technique.God_Knows" = { level = 1, grade = 4 }, "VR.Totem.Moon_Bear" = 1 } },
+  { card = "VR.Character.Victoria_Vanguard@GO1", slot = 4, techniques = { "VR.Technique.The_Tower" = { level = 1, grade = 4 }, "VR.Technique.Mermaid_Smash" = { level = 1, grade = 2 }, "VR.Technique.Zigzag_Spark" = { level = 1, grade = 3 }, "VR.Technique.Thundertaker" = { level = 1, grade = 4 }, "VR.Totem.Serow" = 1 } },
+  { card = "VR.Character.Jordan_Greenway@GO1", techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 4 }, "VR.Technique.Transporter_Device" = { level = 1, grade = 2 }, "VR.Technique.Southern_Cross" = { level = 1, grade = 4 }, "VR.Technique.No_Future" = 1, "VR.Keshin.Lycaon" = 1 } },
+  { card = "VR.Character.Byron_Love@GO1", techniques = { "VR.Technique.Heavens_Time" = { level = 1, grade = 4 }, "VR.Technique.God_Knows" = { level = 1, grade = 4 }, "VR.Technique.Ephemeral_Boost" = { level = 1, grade = 2 }, "VR.Technique.Holy_Roller" = { level = 1, grade = 2 }, "VR.Keshin.Qinglong" = 1 } },
+  { card = "VR.Character.William_Glass@GO1", techniques = { "VR.Technique.Mole_Fake" = { level = 1, grade = 4 }, "VR.Technique.Will_O_The_Wisp_Shot" = { level = 1, grade = 2 }, "VR.Technique.The_Earth_Infinity" = { level = 1, grade = 4 }, "VR.Technique.Dark_Tornado" = { level = 1, grade = 2 }, "VR.Totem.Gooma" = 1 } },
+  { card = "VR.Character.Austin_Hobbes@GO1", techniques = { "VR.Technique.Dragster" = { level = 1, grade = 2 }, "VR.Technique.Tiger_Drive" = { level = 1, grade = 4 }, "VR.Technique.Guided_Collide" = { level = 1, grade = 2 }, "VR.Technique.Fire_Tornado_DD" = { level = 1, grade = 4 }, "VR.Totem.Dragnova" = 1 } },
+  { card = "VR.Character.Alex_Zabel", techniques = { "VR.Technique.Ballista_Barrage" = { level = 1, grade = 4 }, "VR.Technique.Ozone_Flayer" = { level = 1, grade = 4 }, "VR.Technique.Ball_Lightning" = { level = 1, grade = 4 }, "VR.Technique.Fire_Tornado_DD" = { level = 1, grade = 4 }, "VR.Keshin.Ashtaroth" = 1 } },
+  { card = "VR.Character.Millie_Moonlight@GO1", techniques = { "VR.Technique.Mermaid_Smash" = { level = 1, grade = 4 }, "VR.Technique.Mushroom_Hop" = { level = 1, grade = 3 }, "VR.Technique.Dough_Ray_Me" = 1, "VR.Technique.Stargazer" = 1, "VR.Keshin.Metis" = 1 } },
+]

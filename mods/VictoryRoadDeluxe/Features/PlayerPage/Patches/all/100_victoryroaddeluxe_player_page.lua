@@ -23,7 +23,18 @@ if VictoryRoadDeluxe.page == nil then
   Page.CMD_SKILL_INFO = VRFW.commands.GET_SOCCER_SKILL_INFO
   Page.SKILL_INFO_CATEGORY = 9               -- the category field of CMND_GET_SOCCER_SKILL_INFO
   Page.AURA_CATEGORY = 8                     -- the category of a keshin, totem, armour or Mix-Max entry
-  Page.MOVE_COUNT = 6
+  Page.MOVE_COUNT = nil                      -- the card loadout's move slots (Page.MoveCount, asked once)
+
+  -- The move slots of a card: the card loadout the active mods declare (VRFW.CardLoadout, VictoryRoadDeluxe
+  -- Features/PlayerSets/card_loadout.toml), asked from the script host at the first use.
+  function Page.MoveCount()
+    if Page.MOVE_COUNT == nil then
+      local has, moves = VRFW.host.command(VRFW.commands.VRFW_CARD_LOADOUT)
+      if has ~= true then error("VictoryRoadDeluxe player page: no active mod declares a VRFW.CardLoadout") end
+      Page.MOVE_COUNT = moves
+    end
+    return Page.MOVE_COUNT
+  end
   Page.CMD_EQUIPPED_MOVE = VRFW.commands.CHARA_EQUIPPED_SKILL   -- (charaStHdl, move slot) -> the move equipped there
   Page.CMD_STATIC_STAT = VRFW.commands.VRFW_RULE_STATIC_STAT      -- (stat, value, move...) -> the stat after the static rules
   Page.providerCache = {}                    -- host -> the command ids of its entries, last declared first
@@ -129,7 +140,7 @@ if VictoryRoadDeluxe.page == nil then
     if not EngineReady() then
       return moves
     end
-    for slot = 0, Page.MOVE_COUNT - 1 do
+    for slot = 0, Page.MoveCount() - 1 do
       local move = VRFW.host.command(Page.CMD_EQUIPPED_MOVE, hdl, slot)
       moves[#moves + 1] = type(move) == "number" and move or 0
     end
@@ -272,7 +283,7 @@ if VictoryRoadDeluxe.page == nil then
       return nil
     end
     local value = {techniques = {}, rows = {}, auras = {}}
-    for i = 1, Page.MOVE_COUNT do
+    for i = 1, Page.MoveCount() do
       local move = VRFW.ids.unsigned(moves[1 + i])
       local known, category = VRFW.host.command(Page.CMD_SKILL_INFO, move, Page.SKILL_INFO_CATEGORY)
       if move ~= 0 and known and category == Page.AURA_CATEGORY then

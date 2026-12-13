@@ -1,0 +1,150 @@
+type = "VRFW.Game.Text"
+# The texts of skill_board_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_skill_board_title"
+text = {
+  en = "Special moves: skill board",
+  es = "Supertécnicas: tabla de habilidades",
+  fr = "Techniques : tableau des compétences",
+  de = "Spezialtechniken: Fähigkeitentafel",
+  it = "Tecniche: tabella delle abilità",
+  pt = "Técnicas: tabela de habilidades",
+  ja = "必殺技：スキルボード",
+  zh_hans = "必杀技：技能板",
+  zh_hant = "必殺技：技能板",
+}
+
+[[add]]
+id = "help_skill_board_body"
+variant = 0
+text = {
+  en = "The skill board replaces the game's one: it opens from the same places.\nThe top row is Spirit and Mix (left and right switch them). The other 6 rows are the special move slots of the match.\nA closed slot tells the level it opens at.",
+  es = "La tabla de habilidades sustituye a la del juego: se abre desde los mismos sitios.\nLa fila de arriba es Espíritu y Mix (izquierda y derecha cambian entre ellos). Las otras 6 son los huecos de supertécnicas del partido.\nUn hueco cerrado dice en qué nivel se abre.",
+  fr = "Le tableau des compétences remplace celui du jeu : il s'ouvre depuis les mêmes endroits.\nLa ligne du haut est Esprit et Mix (gauche et droite passent de l'un à l'autre). Les 6 autres sont les emplacements de techniques du match.\nUn emplacement fermé indique le niveau où il s'ouvre.",
+  de = "Die Fähigkeitentafel ersetzt die des Spiels: Sie öffnet sich an denselben Stellen.\nDie obere Reihe ist Geist und Mix (links und rechts wechseln). Die anderen 6 sind die Technikplätze im Spiel.\nEin geschlossener Platz zeigt, ab welcher Stufe er aufgeht.",
+  it = "La tabella delle abilità sostituisce quella del gioco: si apre dagli stessi punti.\nLa riga in alto è Spirito e Mix (sinistra e destra passano dall'uno all'altro). Le altre 6 sono gli slot delle tecniche della partita.\nUno slot chiuso dice a che livello si apre.",
+  pt = "A tabela de habilidades substitui a do jogo: abre nos mesmos lugares.\nA linha de cima é Animus e Mix (esquerda e direita trocam entre eles). As outras 6 são os espaços de técnicas da partida.\nUm espaço fechado diz em que nível abre.",
+  ja = "スキルボードはゲームのものに代わって、同じ場所から開く。\n一番上の行はスピリットとミックス（左右で切り替え）。残りの6行は試合で使う必殺技の枠。\n閉じた枠には開くレベルが表示される。",
+  zh_hans = "技能板取代了游戏自带的技能板，从相同的地方打开。\n最上面一行是斗魂和合体（左右切换）。其余6行是比赛用的必杀技格。\n未开放的格子会显示开放等级。",
+  zh_hant = "技能板取代了遊戲內建的技能板，從相同的地方打開。\n最上面一行是魂和合體（左右切換）。其餘6行是比賽用的必殺技格。\n未開放的格子會顯示開放等級。",
+}
+
+[[add]]
+id = "help_skill_board_body"
+variant = 1
+text = {
+  en = "<CMD_ENTER:11> picks the slot's special move and <CMD_FUNC3:11> puts back its first one.\n<CMD_FUNC4:11> opens «Partners», <CMD_FUNCL1:11> <CMD_FUNCR1:11> change the player and <CMD_FUNCR2:11> opens the training.\n<CMD_FUNC1:11> uses an item to level up the special move.",
+  es = "<CMD_ENTER:11> elige la supertécnica del hueco y <CMD_FUNC3:11> le devuelve la del principio.\n<CMD_FUNC4:11> abre «Compañeros», <CMD_FUNCL1:11> <CMD_FUNCR1:11> cambian de jugador y <CMD_FUNCR2:11> abre el entrenamiento.\n<CMD_FUNC1:11> usa un objeto para subir de nivel la supertécnica.",
+  fr = "<CMD_ENTER:11> choisit la technique de l'emplacement et <CMD_FUNC3:11> remet celle de départ.\n<CMD_FUNC4:11> ouvre «Partenaires», <CMD_FUNCL1:11> <CMD_FUNCR1:11> changent de joueur et <CMD_FUNCR2:11> ouvre l'entraînement.\n<CMD_FUNC1:11> utilise un objet pour améliorer la technique.",
+  de = "<CMD_ENTER:11> wählt die Technik des Platzes, <CMD_FUNC3:11> setzt die erste wieder ein.\n<CMD_FUNC4:11> öffnet «Partner», <CMD_FUNCL1:11> <CMD_FUNCR1:11> wechseln den Spieler, <CMD_FUNCR2:11> öffnet das Training.\n<CMD_FUNC1:11> nutzt einen Gegenstand, um die Technik zu verbessern.",
+  it = "<CMD_ENTER:11> sceglie la tecnica dello slot e <CMD_FUNC3:11> rimette quella iniziale.\n<CMD_FUNC4:11> apre «Compagni», <CMD_FUNCL1:11> <CMD_FUNCR1:11> cambiano giocatore e <CMD_FUNCR2:11> apre l'allenamento.\n<CMD_FUNC1:11> usa un oggetto per potenziare la tecnica.",
+  pt = "<CMD_ENTER:11> escolhe a técnica do espaço e <CMD_FUNC3:11> volta a do começo.\n<CMD_FUNC4:11> abre «Parceiros», <CMD_FUNCL1:11> <CMD_FUNCR1:11> trocam de jogador e <CMD_FUNCR2:11> abre o treino.\n<CMD_FUNC1:11> usa um item para subir o nível da técnica.",
+  ja = "<CMD_ENTER:11>で枠の必殺技を選び、<CMD_FUNC3:11>で最初の技に戻す。\n<CMD_FUNC4:11>で「パートナー」、<CMD_FUNCL1:11> <CMD_FUNCR1:11>で選手切り替え、<CMD_FUNCR2:11>でトレーニング。\n<CMD_FUNC1:11>でアイテムを使い必殺技のレベルを上げる。",
+  zh_hans = "<CMD_ENTER:11>选择该格的必杀技，<CMD_FUNC3:11>恢复为最初的必杀技。\n<CMD_FUNC4:11>打开“搭档”，<CMD_FUNCL1:11> <CMD_FUNCR1:11>切换球员，<CMD_FUNCR2:11>打开训练。\n<CMD_FUNC1:11>使用道具提升必杀技等级。",
+  zh_hant = "<CMD_ENTER:11>選擇該格的必殺技，<CMD_FUNC3:11>恢復為最初的必殺技。\n<CMD_FUNC4:11>打開「搭檔」，<CMD_FUNCL1:11> <CMD_FUNCR1:11>切換球員，<CMD_FUNCR2:11>打開訓練。\n<CMD_FUNC1:11>使用道具提升必殺技等級。",
+}
+
+[[add]]
+id = "help_skill_board_body"
+variant = 2
+text = {
+  en = "Special moves level up with use: 10, 25, 50 and 120 uses for +1 to +4.\nShots, blocks and saves count when done; dribbles and defence moves only when they win.\n«Technique Upgrade» gives +1 up to +4; only the «Ultimate Evolution Manual» takes +4 to +5.",
+  es = "Las supertécnicas suben de nivel al usarlas: 10, 25, 50 y 120 usos para +1 a +4.\nLos tiros, bloqueos y paradas cuentan al hacerlos; los regates y defensas, solo si ganan.\n«Mejora de supertécnica» sube +1 hasta +4; solo el «Cuaderno de evolución definitiva» pasa de +4 a +5.",
+  fr = "Les techniques montent de niveau à l'usage : 10, 25, 50 et 120 utilisations pour +1 à +4.\nTirs, blocages et arrêts comptent quand ils sont faits ; dribbles et défenses seulement s'ils gagnent.\n«Amélioration de technique» donne +1 jusqu'à +4 ; seul le «Livre d'évolution ultime» passe de +4 à +5.",
+  de = "Spezialtechniken steigen durch Nutzung: 10, 25, 50 und 120 Einsätze für +1 bis +4.\nSchüsse, Blocks und Paraden zählen beim Ausführen; Dribblings und Abwehr nur, wenn sie gewinnen.\n«Technik-Verbesserung» gibt +1 bis +4; nur das «Buch der ultimativen Evolution» bringt +4 auf +5.",
+  it = "Le tecniche salgono di livello con l'uso: 10, 25, 50 e 120 usi per +1 a +4.\nTiri, blocchi e parate contano quando li fai; dribbling e difese solo se vincono.\n«Potenziamento tecnica» dà +1 fino a +4; solo il «Libro dell'evoluzione suprema» porta da +4 a +5.",
+  pt = "As técnicas sobem de nível com o uso: 10, 25, 50 e 120 usos para +1 a +4.\nChutes, bloqueios e defesas contam ao serem feitos; dribles e defesas de campo só se ganharem.\n«Melhoria de técnica» dá +1 até +4; só o «Livro da evolução suprema» leva de +4 a +5.",
+  ja = "必殺技は使うとレベルが上がる。10、25、50、120回で+1〜+4。\nシュート、ブロック、セーブは使うとカウント、ドリブルとディフェンスは勝ったときだけ。\n「必殺技強化」で+4まで+1ずつ。+4から+5は「究極進化の書」だけ。",
+  zh_hans = "必杀技越用等级越高：10、25、50、120次分别升到+1至+4。\n射门、封堵和扑救在使用时计数；盘带和防守只有获胜才计数。\n“必杀技强化”每次+1，最高+4；只有“究极进化之书”能从+4升到+5。",
+  zh_hant = "必殺技越用等級越高：10、25、50、120次分別升到+1至+4。\n射門、封堵和撲救在使用時計數；盤帶和防守只有獲勝才計數。\n「必殺技強化」每次+1，最高+4；只有「究極進化之書」能從+4升到+5。",
+}
+
+[[add]]
+id = "help_move_copies_title"
+text = {
+  en = "Special moves: copies",
+  es = "Supertécnicas: copias",
+  fr = "Techniques : copies",
+  de = "Spezialtechniken: Kopien",
+  it = "Tecniche: copie",
+  pt = "Técnicas: cópias",
+  ja = "必殺技：コピー",
+  zh_hans = "必杀技：份数",
+  zh_hant = "必殺技：份數",
+}
+
+[[add]]
+id = "help_move_copies_body"
+variant = 0
+text = {
+  en = "Each copy your club owns equips one player: with 3 copies, 3 players can wear it.\nA player cannot wear the same special move twice.\nMore copies do not raise the level: the level comes from use and from items.",
+  es = "Cada copia que tiene tu club equipa a un jugador: con 3 copias, la pueden llevar 3 jugadores.\nUn jugador no puede llevar la misma supertécnica dos veces.\nTener más copias no sube el nivel: el nivel sale del uso y de los objetos.",
+  fr = "Chaque copie que possède ton club équipe un joueur : avec 3 copies, 3 joueurs peuvent la porter.\nUn joueur ne peut pas porter deux fois la même technique.\nPlus de copies n'augmente pas le niveau : il vient de l'usage et des objets.",
+  de = "Jede Kopie deines Klubs rüstet einen Spieler aus: Mit 3 Kopien können 3 Spieler sie tragen.\nEin Spieler kann dieselbe Technik nicht zweimal tragen.\nMehr Kopien heben die Stufe nicht: Sie kommt von Nutzung und Gegenständen.",
+  it = "Ogni copia del tuo club equipaggia un giocatore: con 3 copie, 3 giocatori possono usarla.\nUn giocatore non può avere due volte la stessa tecnica.\nPiù copie non alzano il livello: il livello viene dall'uso e dagli oggetti.",
+  pt = "Cada cópia do seu clube equipa um jogador: com 3 cópias, 3 jogadores podem usá-la.\nUm jogador não pode usar a mesma técnica duas vezes.\nMais cópias não sobem o nível: o nível vem do uso e dos itens.",
+  ja = "クラブが持つコピー1つにつき1人が装備できる。3つあれば3人が使える。\n同じ必殺技を1人が2つ装備することはできない。\nコピーが増えてもレベルは上がらない。レベルは使用とアイテムで上がる。",
+  zh_hans = "俱乐部拥有的每一份可装备给一名球员：有3份，就能给3名球员。\n同一名球员不能装备同一个必杀技两次。\n份数多不会提升等级：等级来自使用和道具。",
+  zh_hant = "俱樂部擁有的每一份可裝備給一名球員：有3份，就能給3名球員。\n同一名球員不能裝備同一個必殺技兩次。\n份數多不會提升等級：等級來自使用和道具。",
+}
+
+[[add]]
+id = "help_combo_partners_title"
+text = {
+  en = "Special moves: combo partners",
+  es = "Supertécnicas: compañeros de combo",
+  fr = "Techniques : partenaires de combo",
+  de = "Spezialtechniken: Combo-Partner",
+  it = "Tecniche: compagni di combo",
+  pt = "Técnicas: parceiros de combo",
+  ja = "必殺技：連携パートナー",
+  zh_hans = "必杀技：连携搭档",
+  zh_hant = "必殺技：連攜搭檔",
+}
+
+[[add]]
+id = "help_combo_partners_body"
+variant = 0
+text = {
+  en = "Combo special moves are done with partners.\nOn the skill board, <CMD_FUNC4:11> opens «Partners»: pick who does the move with him, from your squad.\nA partner who is not in the team shows in grey. On the board, the partners' faces show under the move.",
+  es = "Las supertécnicas combinadas se hacen con compañeros.\nEn la tabla de habilidades, <CMD_FUNC4:11> abre «Compañeros»: eliges quién la hace con él, entre los de tu plantilla.\nUn compañero que no está en el equipo sale en gris. En la tabla, sus caras salen debajo de la supertécnica.",
+  fr = "Les techniques combinées se font avec des partenaires.\nSur le tableau des compétences, <CMD_FUNC4:11> ouvre «Partenaires» : choisis qui la fait avec lui, dans ton effectif.\nUn partenaire absent de l'équipe s'affiche en gris. Sur le tableau, les visages des partenaires s'affichent sous la technique.",
+  de = "Combo-Techniken macht man mit Partnern.\nAuf der Fähigkeitentafel öffnet <CMD_FUNC4:11> «Partner»: Wähle aus deinem Kader, wer sie mit ihm macht.\nEin Partner, der nicht im Team ist, steht grau da. Auf der Tafel stehen die Gesichter der Partner unter der Technik.",
+  it = "Le tecniche combinate si fanno con dei compagni.\nNella tabella delle abilità, <CMD_FUNC4:11> apre «Compagni»: scegli chi la fa con lui, dalla tua rosa.\nUn compagno che non è in squadra appare grigio. Nella tabella, i volti dei compagni appaiono sotto la tecnica.",
+  pt = "As técnicas combinadas são feitas com parceiros.\nNa tabela de habilidades, <CMD_FUNC4:11> abre «Parceiros»: escolha quem faz a técnica com ele, no seu elenco.\nUm parceiro que não está no time aparece em cinza. Na tabela, os rostos dos parceiros aparecem embaixo da técnica.",
+  ja = "連携必殺技はパートナーと一緒に使う。\nスキルボードで<CMD_FUNC4:11>を押すと「パートナー」：チームの中から一緒に使う選手を選ぶ。\nチームにいないパートナーは灰色になる。ボードでは技の下にパートナーの顔が出る。",
+  zh_hans = "连携必杀技需要搭档一起使用。\n在技能板按<CMD_FUNC4:11>打开“搭档”：从你的阵容中选择和他一起使用的人。\n不在队里的搭档显示为灰色。技能板上，搭档的头像显示在必杀技下方。",
+  zh_hant = "連攜必殺技需要搭檔一起使用。\n在技能板按<CMD_FUNC4:11>打開「搭檔」：從你的陣容中選擇和他一起使用的人。\n不在隊裡的搭檔顯示為灰色。技能板上，搭檔的頭像顯示在必殺技下方。",
+}
+
+[[add]]
+id = "help_move_previews_title"
+text = {
+  en = "Special moves: previews",
+  es = "Supertécnicas: vistas previas",
+  fr = "Techniques : aperçus",
+  de = "Spezialtechniken: Vorschau",
+  it = "Tecniche: anteprime",
+  pt = "Técnicas: prévias",
+  ja = "必殺技：プレビュー",
+  zh_hans = "必杀技：预览",
+  zh_hant = "必殺技：預覽",
+}
+
+[[add]]
+id = "help_move_previews_body"
+variant = 0
+text = {
+  en = "<CMD_BASICQOL_TECH_PREVIEW:11> «Preview» plays the special move's scene full screen, in «Abilities» and in the special moves shop. <CMD_BACK:11> ends it.\nOn the Spirit tabs, <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> shows the model and <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> switches between Keshin and Armour.\nTalents have no preview.",
+  es = "<CMD_BASICQOL_TECH_PREVIEW:11> «Previsualizar» muestra la escena de la supertécnica a pantalla completa, en «Habilidades» y en la tienda de supertécnicas. <CMD_BACK:11> la termina.\nEn las pestañas de Espíritu, <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> muestra el modelo y <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> cambia entre Keshin y Armadura.\nLos talentos no tienen vista previa.",
+  fr = "<CMD_BASICQOL_TECH_PREVIEW:11> «Aperçu» montre la scène de la technique en plein écran, dans «Compétences» et dans la boutique de techniques. <CMD_BACK:11> l'arrête.\nDans les onglets Esprit, <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> montre le modèle et <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> passe du Keshin à l'Armure Keshin.\nLes talents n'ont pas d'aperçu.",
+  de = "<CMD_BASICQOL_TECH_PREVIEW:11> «Vorschau» zeigt die Szene der Technik im Vollbild, in «Fähigkeiten» und im Technik-Laden. <CMD_BACK:11> beendet sie.\nIn den Geist-Reitern zeigt <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> das Modell, <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> wechselt zwischen Keshin und Keshin-Rüstung.\nTalente haben keine Vorschau.",
+  it = "<CMD_BASICQOL_TECH_PREVIEW:11> «Anteprima» mostra la scena della tecnica a schermo intero, in «Abilità» e nel negozio delle tecniche. <CMD_BACK:11> la chiude.\nNelle schede Spirito, <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> mostra il modello e <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> passa da Keshin ad Armatura Keshin.\nI talenti non hanno anteprima.",
+  pt = "<CMD_BASICQOL_TECH_PREVIEW:11> «Pré-visualizar» mostra a cena da técnica em tela cheia, em «Habilidades» e na loja de técnicas. <CMD_BACK:11> encerra.\nNas abas de Animus, <CMD_VICTORYROADDELUXE_MODEL_VIEWER:11> mostra o modelo e <CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11> troca entre Keshin e Armadura de Keshin.\nOs talentos não têm prévia.",
+  ja = "<CMD_BASICQOL_TECH_PREVIEW:11>「プレビュー」で必殺技のシーンを全画面で見られる。「スキル」と必殺技ショップで使える。<CMD_BACK:11>で終わる。\nスピリットのタブでは<CMD_VICTORYROADDELUXE_MODEL_VIEWER:11>でモデル、<CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11>で化身と化身アームドを切り替える。\nタレントにはプレビューがない。",
+  zh_hans = "<CMD_BASICQOL_TECH_PREVIEW:11>“预览”全屏播放必杀技的画面，可在“技能”和必杀技商店使用。<CMD_BACK:11>结束。\n在斗魂页签，<CMD_VICTORYROADDELUXE_MODEL_VIEWER:11>查看模型，<CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11>切换化身和化身武装。\n天赋没有预览。",
+  zh_hant = "<CMD_BASICQOL_TECH_PREVIEW:11>「預覽」全螢幕播放必殺技的畫面，可在「技能」和必殺技商店使用。<CMD_BACK:11>結束。\n在魂頁籤，<CMD_VICTORYROADDELUXE_MODEL_VIEWER:11>查看模型，<CMD_VICTORYROADDELUXE_KESHIN_ARMOUR:11>切換化身和化身武裝。\n天賦沒有預覽。",
+}

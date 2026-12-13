@@ -1,6 +1,5 @@
 type = "VRFW.Game.Code"
 # The saga weeks: the command the script reads them through, then (embedded) their calendar and the flag of each week.
-schema = 2
 
 # () -> { id, month, day, ... }: every declared saga week's id and start (Scripts/saga_weeks.lua)
 [[VRFW.Command]]
@@ -9,7 +8,6 @@ handler = "VictoryRoadDeluxe.SagaWeeks"
 
 [[VRFW.Command.embed]]
 type = "VictoryRoadDeluxe.SagaWeek"
-schema = 1
 # The saga weeks: each saga's week starts every year on `start` (month-day, UTC) and lasts [config.saga_weeks] days.
 # Owner rule 2026-11-18: the Japanese release date, or the European one where it keeps the weeks from overlapping;
 # the engine allows overlaps, this table has none. The name shown is the text VictoryRoadDeluxe.saga_week_<id>.
@@ -96,7 +94,6 @@ start = "11-13"
 [[VRFW.Command.embed]]
 type = "VRFW.Framework.Flag"
 # On while a saga week runs: shows its «Información» banner (menus.toml).
-schema = 1
 
 [[VRFW.Command.embed.add]]
 id = "VictoryRoadDeluxe.SagaWeek.inazuma_eleven"

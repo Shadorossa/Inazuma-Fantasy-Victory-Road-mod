@@ -1,33 +1,36 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Magnum blanco y azul / White and Blue Magnum (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a shot move on
 # whs01680, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/white_blue_magnum.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
 [[add]]
-id = "white_blue_magnum"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs01680"
+id = "White_Blue_Magnum"
+base = "VR.Technique.Zero_Magnum"
+growth_type = "go"
 manual = true
-name.en = "White and Blue Magnum"
-name.es = "Magnum blanco y azul"
-name.fr = "Magnum blanc et bleu"
-name.de = "Weißblauer Magnum"
-name.it = "Magnum bianco e blu"
-name.pt = "Magnum Branco e Azul"
-name.ja = "ホワイトブルーマグナム"
-name.zh_hans = "白蓝马格南"
-name.zh_hant = "白藍馬格南"
-description.en = "White light and blue energy unite\nin a shot of devastating power."
-description.es = "La luz blanca y la energía azul se unen\nen un disparo de potencia devastadora."
-description.fr = "La lumière blanche et l'énergie bleue s'unissent\nen un tir d'une puissance dévastatrice."
-description.de = "Weißes Licht und blaue Energie vereinen sich\nzu einem Schuss mit verheerender Kraft."
-description.it = "Luce bianca ed energia blu si uniscono\nin un tiro dalla potenza devastante."
-description.pt = "A luz branca e a energia azul se unem\nem um chute de poder devastador."
-description.ja = "白い光と青いエネルギーがひとつになり\n破壊的な威力のシュートとなる！"
-description.zh_hans = "白光与蓝色能量合而为一，\n化作威力惊人的射门。"
-description.zh_hant = "白光與藍色能量合而為一，\n化作威力驚人的射門。"
+name = {
+  en = "White and Blue Magnum",
+  es = "Magnum blanco y azul",
+  fr = "Magnum blanc et bleu",
+  de = "Weißblauer Magnum",
+  it = "Magnum bianco e blu",
+  pt = "Magnum Branco e Azul",
+  ja = "ホワイトブルーマグナム",
+  zh_hans = "白蓝马格南",
+  zh_hant = "白藍馬格南",
+}
+description = {
+  en = "White light and blue energy unite\nin a shot of devastating power.",
+  es = "La luz blanca y la energía azul se unen\nen un disparo de potencia devastadora.",
+  fr = "La lumière blanche et l'énergie bleue s'unissent\nen un tir d'une puissance dévastatrice.",
+  de = "Weißes Licht und blaue Energie vereinen sich\nzu einem Schuss mit verheerender Kraft.",
+  it = "Luce bianca ed energia blu si uniscono\nin un tiro dalla potenza devastante.",
+  pt = "A luz branca e a energia azul se unem\nem um chute de poder devastador.",
+  ja = "白い光と青いエネルギーがひとつになり\n破壊的な威力のシュートとなる！",
+  zh_hans = "白光与蓝色能量合而为一，\n化作威力惊人的射门。",
+  zh_hant = "白光與藍色能量合而為一，\n化作威力驚人的射門。",
+}
 
 [add.animation]
 telop = "white_blue_magnum"
@@ -40,3 +43,16 @@ cuts = [
 ]
 from = "ev60_01680"
 id = "ev60_83970"
+
+[add.effect]
+
+[add.effect.colors]
+MA__00b_aura_grad_Y_a1 = { color = [0.006, 1.0, 1.0] }
+MA_ball_tama_Y_a1 = { color = [0.0, 0.098, 1.0] }
+MA_shoot_obi_Y_a1 = { color = [0.0, 0.138, 1.0] }
+ev60016800_10 = { colorize = 0.993, hue = 174.0 }
+ev60016800_27 = { colorize = 0.993, hue = 180.0, keep_whites = 0.97 }
+ev60016800_29 = { contrast = 1.15, saturation = 0.0, value = 2.0 }
+ev60016800_41 = { contrast = 1.15, saturation = 0.0 }
+piece = { image = "Effects/textures/ev60016800_11.png", pieces = ["ev60016800_11", "ev60016800_12"] }
+sen = { color = [1.0, 1.0, 1.0], pieces = ["MA_sen_a1", "MA_sen_a2", "MA_sen_a3", "Effect_FakeParticle_01", "Effect_FakeParticle_02"] }

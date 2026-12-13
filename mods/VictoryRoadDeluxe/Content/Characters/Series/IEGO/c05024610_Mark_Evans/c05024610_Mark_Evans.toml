@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Mark_Evans@GO1"
+tags = ["captain", "wall"]
+
+[edit.base]
+birthday = { month = 8, day = 22 }
+
+[edit.model]
+colours = { hair = "#5D4135", face = "#D69D66", iris = "#2C1A10", skin = "#D69D66" }
+
+[edit.param]
+stats = { kick = 221, control = 225, technique = 167, pressure = 259, physical = 225, intelligence = 258, agility = 279, freedom = 109 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 },
+  "VR.Technique.Dimensional_Hand" = 40,
+  "VR.Technique.Hammer_Of_Fury" = 42,
+  "VR.Technique.God_Catch" = 60,
+}
+spirit = { "VR.Keshin.Great_Genie" = 1 }
+
+[edit.passive]
+name = {
+  en = "Roar of the Stands",
+  es = "Aliento de grada",
+  fr = "Souffle des tribunes",
+  de = "Atem der Tribüne",
+  it = "Fiato degli spalti",
+  pt = "Fôlego da arquibancada",
+  ja = "スタンドの声援",
+  zh_hans = "看台的助威",
+  zh_hant = "看台的助威",
+}
+effects = { kick = "+2%", if = { third = "last" }, to = "team" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"

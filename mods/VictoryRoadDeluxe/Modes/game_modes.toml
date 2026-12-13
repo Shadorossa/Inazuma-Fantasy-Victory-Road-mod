@@ -4,29 +4,32 @@ type = "VRFW.Mode"
 # §46), with the title mode its own title button sets; no mode is entered and the game's menu leaves its own way. Order decides the place among all the cards.
 # After them, the Experience and Minigames tabs' locked teaser cards: one per mode a release leaves out (its folder holds the real card,
 # which takes the teaser's place with `replaces`), then the «???» card; they stay here, outside those mode folders.
-schema = 3
 
 [[add]]
 id = "free_match"
 icon = "#/menu/50_title/title00/title00_07/title00_07.g4tx:icon_btn03"
-name.en = "Free Match"
-name.es = "Partido libre"
-name.fr = "Match libre"
-name.de = "Freies Spiel"
-name.it = "Partita libera"
-name.pt = "Jogo livre"
-name.ja = "フリーマッチ"
-name.zh_hans = "自由比赛"
-name.zh_hant = "自由比賽"
-description.en = "Competition Mode: play a match with the teams and rules you choose."
-description.es = "Modo Competición: juega un partido con los equipos y las reglas que elijas."
-description.fr = "Mode Compétition : joue un match avec les équipes et les règles de ton choix."
-description.de = "Wettbewerbsmodus: Spiele ein Match mit Teams und Regeln deiner Wahl."
-description.it = "Modalità Competizione: gioca una partita con le squadre e le regole che scegli."
-description.pt = "Modo Competição: joga uma partida com os times e as regras que escolheres."
-description.ja = "対戦モード：好きなチームとルールで試合をしよう。"
-description.zh_hans = "对战模式：用你选择的队伍和规则进行比赛。"
-description.zh_hant = "對戰模式：用你選擇的隊伍和規則進行比賽。"
+name = {
+  en = "Free Match",
+  es = "Partido libre",
+  fr = "Match libre",
+  de = "Freies Spiel",
+  it = "Partita libera",
+  pt = "Jogo livre",
+  ja = "フリーマッチ",
+  zh_hans = "自由比赛",
+  zh_hant = "自由比賽",
+}
+description = {
+  en = "Competition Mode: play a match with the teams and rules you choose.",
+  es = "Modo Competición: juega un partido con los equipos y las reglas que elijas.",
+  fr = "Mode Compétition : joue un match avec les équipes et les règles de ton choix.",
+  de = "Wettbewerbsmodus: Spiele ein Match mit Teams und Regeln deiner Wahl.",
+  it = "Modalità Competizione: gioca una partita con le squadre e le regole che scegli.",
+  pt = "Modo Competição: joga uma partida com os times e as regras que escolheres.",
+  ja = "対戦モード：好きなチームとルールで試合をしよう。",
+  zh_hans = "对战模式：用你选择的队伍和规则进行比赛。",
+  zh_hant = "對戰模式：用你選擇的隊伍和規則進行比賽。",
+}
 
 [[add.entry]]
 host = "modes_hub"
@@ -42,24 +45,28 @@ start = { direct = { vs = true, title_mode = 1 } }
 [[add]]
 id = "battle_bay"
 icon = "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx:header_logo_bb01"
-name.en = "BB Stadium"
-name.es = "Estadio BB"
-name.fr = "Stade BB"
-name.de = "BB-Stadion"
-name.it = "Stadio BB"
-name.pt = "Estádio BB"
-name.ja = "ＢＢスタジアム"
-name.zh_hans = "BB竞技馆"
-name.zh_hant = "BB競技館"
-description.en = "The BB Stadium: campaign, 1v1 and online matches."
-description.es = "El Estadio BB: campaña, 1 contra 1 y partidos en línea."
-description.fr = "Le Stade BB : campagne, 1 contre 1 et matchs en ligne."
-description.de = "Das BB-Stadion: Kampagne, 1-gegen-1 und Online-Spiele."
-description.it = "Lo Stadio BB: campagna, 1 contro 1 e partite online."
-description.pt = "O Estádio BB: campanha, 1 contra 1 e partidas online."
-description.ja = "ＢＢスタジアム：キャンペーン、1対1、オンライン対戦。"
-description.zh_hans = "BB竞技馆：战役、1对1和在线比赛。"
-description.zh_hant = "BB競技館：戰役、1對1和線上比賽。"
+name = {
+  en = "BB Stadium",
+  es = "Estadio BB",
+  fr = "Stade BB",
+  de = "BB-Stadion",
+  it = "Stadio BB",
+  pt = "Estádio BB",
+  ja = "ＢＢスタジアム",
+  zh_hans = "BB竞技馆",
+  zh_hant = "BB競技館",
+}
+description = {
+  en = "The BB Stadium: campaign, 1v1 and online matches.",
+  es = "El Estadio BB: campaña, 1 contra 1 y partidos en línea.",
+  fr = "Le Stade BB : campagne, 1 contre 1 et matchs en ligne.",
+  de = "Das BB-Stadion: Kampagne, 1-gegen-1 und Online-Spiele.",
+  it = "Lo Stadio BB: campagna, 1 contro 1 e partite online.",
+  pt = "O Estádio BB: campanha, 1 contra 1 e partidas online.",
+  ja = "ＢＢスタジアム：キャンペーン、1対1、オンライン対戦。",
+  zh_hans = "BB竞技馆：战役、1对1和在线比赛。",
+  zh_hant = "BB競技館：戰役、1對1和線上比賽。",
+}
 
 [[add.entry]]
 host = "modes_hub"
@@ -81,24 +88,28 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
 [[add]]
 id = "experience"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
-name.en = "Experience"
-name.es = "Experiencia"
-name.fr = "Expérience"
-name.de = "Erlebnis"
-name.it = "Esperienza"
-name.pt = "Experiência"
-name.ja = "エクスペリエンス"
-name.zh_hans = "体验"
-name.zh_hant = "體驗"
-description.en = "Modes to play at length, at your own pace."
-description.es = "Modos para jugar a fondo, a tu ritmo."
-description.fr = "Des modes à jouer en profondeur, à ton rythme."
-description.de = "Modi zum ausgiebigen Spielen, in deinem Tempo."
-description.it = "Modalità da giocare a fondo, al tuo ritmo."
-description.pt = "Modos para jogar a fundo, ao seu ritmo."
-description.ja = "自分のペースでじっくり遊べるモード。"
-description.zh_hans = "按自己的节奏尽情深入游玩的模式。"
-description.zh_hant = "按自己的節奏盡情深入遊玩的模式。"
+name = {
+  en = "Experience",
+  es = "Experiencia",
+  fr = "Expérience",
+  de = "Erlebnis",
+  it = "Esperienza",
+  pt = "Experiência",
+  ja = "エクスペリエンス",
+  zh_hans = "体验",
+  zh_hant = "體驗",
+}
+description = {
+  en = "Modes to play at length, at your own pace.",
+  es = "Modos para jugar a fondo, a tu ritmo.",
+  fr = "Des modes à jouer en profondeur, à ton rythme.",
+  de = "Modi zum ausgiebigen Spielen, in deinem Tempo.",
+  it = "Modalità da giocare a fondo, al tuo ritmo.",
+  pt = "Modos para jogar a fundo, ao seu ritmo.",
+  ja = "自分のペースでじっくり遊べるモード。",
+  zh_hans = "按自己的节奏尽情深入游玩的模式。",
+  zh_hant = "按自己的節奏盡情深入遊玩的模式。",
+}
 
 [[add.entry]]
 host = "modes_hub"
@@ -110,24 +121,28 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 [[add]]
 id = "minigames"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
-name.en = "Minigames"
-name.es = "Minijuegos"
-name.fr = "Mini-jeux"
-name.de = "Minispiele"
-name.it = "Minigiochi"
-name.pt = "Minijogos"
-name.ja = "ミニゲーム"
-name.zh_hans = "小游戏"
-name.zh_hant = "小遊戲"
-description.en = "Quick games and challenges for a short break."
-description.es = "Juegos y retos rápidos para un rato."
-description.fr = "Des jeux et des défis rapides pour une petite pause."
-description.de = "Schnelle Spiele und Herausforderungen für zwischendurch."
-description.it = "Giochi e sfide veloci per una breve pausa."
-description.pt = "Jogos e desafios rápidos para uma pausa."
-description.ja = "ちょっとした時間に遊べるミニゲームとチャレンジ。"
-description.zh_hans = "适合闲暇片刻的小游戏与挑战。"
-description.zh_hant = "適合閒暇片刻的小遊戲與挑戰。"
+name = {
+  en = "Minigames",
+  es = "Minijuegos",
+  fr = "Mini-jeux",
+  de = "Minispiele",
+  it = "Minigiochi",
+  pt = "Minijogos",
+  ja = "ミニゲーム",
+  zh_hans = "小游戏",
+  zh_hant = "小遊戲",
+}
+description = {
+  en = "Quick games and challenges for a short break.",
+  es = "Juegos y retos rápidos para un rato.",
+  fr = "Des jeux et des défis rapides pour une petite pause.",
+  de = "Schnelle Spiele und Herausforderungen für zwischendurch.",
+  it = "Giochi e sfide veloci per una breve pausa.",
+  pt = "Jogos e desafios rápidos para uma pausa.",
+  ja = "ちょっとした時間に遊べるミニゲームとチャレンジ。",
+  zh_hans = "适合闲暇片刻的小游戏与挑战。",
+  zh_hant = "適合閒暇片刻的小遊戲與挑戰。",
+}
 
 [[add.entry]]
 host = "modes_hub"
@@ -142,51 +157,59 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 # never drawn, docs/framework/modes-hub.md §49).
 [[VRFW.ExtensionPoint]]
 id = "VictoryRoadDeluxe.free_match"
-label.en = "Free Match cards"
-label.es = "Tarjetas de Partido libre"
-label.fr = "Cartes de Match libre"
-label.de = "Karten von Freies Spiel"
-label.it = "Carte di Partita libera"
-label.pt = "Cartões de Jogo livre"
-label.ja = "フリーマッチのカード"
-label.zh_hans = "自由比赛的卡片"
-label.zh_hant = "自由比賽的卡片"
+label = {
+  en = "Free Match cards",
+  es = "Tarjetas de Partido libre",
+  fr = "Cartes de Match libre",
+  de = "Karten von Freies Spiel",
+  it = "Carte di Partita libera",
+  pt = "Cartões de Jogo livre",
+  ja = "フリーマッチのカード",
+  zh_hans = "自由比赛的卡片",
+  zh_hant = "自由比賽的卡片",
+}
 
 [[VRFW.ExtensionPoint]]
 id = "VictoryRoadDeluxe.battle_bay"
-label.en = "BB Stadium cards"
-label.es = "Tarjetas del Estadio BB"
-label.fr = "Cartes du Stade BB"
-label.de = "Karten des BB-Stadions"
-label.it = "Carte dello Stadio BB"
-label.pt = "Cartões do Estádio BB"
-label.ja = "ＢＢスタジアムのカード"
-label.zh_hans = "BB竞技馆的卡片"
-label.zh_hant = "BB競技館的卡片"
+label = {
+  en = "BB Stadium cards",
+  es = "Tarjetas del Estadio BB",
+  fr = "Cartes du Stade BB",
+  de = "Karten des BB-Stadions",
+  it = "Carte dello Stadio BB",
+  pt = "Cartões do Estádio BB",
+  ja = "ＢＢスタジアムのカード",
+  zh_hans = "BB竞技馆的卡片",
+  zh_hant = "BB競技館的卡片",
+}
 
 [[VRFW.ExtensionPoint]]
 id = "VictoryRoadDeluxe.experience"
-label.en = "Experience cards"
-label.es = "Tarjetas de Experiencia"
-label.fr = "Cartes d'Expérience"
-label.de = "Karten von Erlebnis"
-label.it = "Carte di Esperienza"
-label.pt = "Cartões de Experiência"
-label.ja = "エクスペリエンスのカード"
-label.zh_hans = "体验的卡片"
-label.zh_hant = "體驗的卡片"
+label = {
+  en = "Experience cards",
+  es = "Tarjetas de Experiencia",
+  fr = "Cartes d'Expérience",
+  de = "Karten von Erlebnis",
+  it = "Carte di Esperienza",
+  pt = "Cartões de Experiência",
+  ja = "エクスペリエンスのカード",
+  zh_hans = "体验的卡片",
+  zh_hant = "體驗的卡片",
+}
 
 [[VRFW.ExtensionPoint]]
 id = "VictoryRoadDeluxe.minigames"
-label.en = "Minigames cards"
-label.es = "Tarjetas de Minijuegos"
-label.fr = "Cartes de Mini-jeux"
-label.de = "Karten von Minispiele"
-label.it = "Carte di Minigiochi"
-label.pt = "Cartões de Minijogos"
-label.ja = "ミニゲームのカード"
-label.zh_hans = "小游戏的卡片"
-label.zh_hant = "小遊戲的卡片"
+label = {
+  en = "Minigames cards",
+  es = "Tarjetas de Minijuegos",
+  fr = "Cartes de Mini-jeux",
+  de = "Karten von Minispiele",
+  it = "Carte di Minigiochi",
+  pt = "Cartões de Minijogos",
+  ja = "ミニゲームのカード",
+  zh_hans = "小游戏的卡片",
+  zh_hant = "小遊戲的卡片",
+}
 
 # Kizuna Station: the game's own Kizuna mode (its root menu kizuna_town_top_menu, title mode 3), the first card of the
 # Experience tab (owner 2026-11-28, tab 2026-12-03); the main menu's own Kizuna button is hidden
@@ -196,24 +219,28 @@ label.zh_hant = "小遊戲的卡片"
 [[add]]
 id = "kizuna"
 icon = "#/menu/50_title/title00/title00_07/title00_07.g4tx:icon_btn07"
-name.en = "Kizuna Station"
-name.es = "Estación Kizuna"
-name.fr = "Station Kizuna"
-name.de = "Kizuna-Station"
-name.it = "Kizuna Station"
-name.pt = "Estação Kizuna"
-name.ja = "キズナステーション"
-name.zh_hans = "友情驿站"
-name.zh_hant = "閃緣驛站"
-description.en = "Collect objects and build your own space! Invite friends, or visit the towns of others!"
-description.es = "¡Recoge objetos para crear tu propio espacio! Invita a tus amigos o visita ciudades de otros."
-description.fr = "Accumulez des objets et construisez votre propre espace ! Invitez des amis ou visitez les villes des autres !"
-description.de = "Sammle Objekte und baue dein eigenes Reich! Lade Freunde ein oder besuche die Städte anderer!"
-description.it = "Raccogli oggetti e crea la città dei tuoi sogni! Invita gli amici o visita altre città!"
-description.pt = "Colecione objetos e crie o seu mundo Inazuma! Convide seus amigos ou visite outras cidades!"
-description.ja = "オブジェを集めて　自分だけのイナズマワールドがつくれる！招待したり訪問したり　プレイヤー同士交流して楽しもう。"
-description.zh_hans = "收集各种物品，打造属于自己的闪电世界！邀请好友、拜访他人，一起体验交流的乐趣吧。"
-description.zh_hant = "收集各式物件，打造你專屬的閃電世界！邀請朋友、拜訪他人，享受與其他玩家交流的樂趣。"
+name = {
+  en = "Kizuna Station",
+  es = "Estación Kizuna",
+  fr = "Station Kizuna",
+  de = "Kizuna-Station",
+  it = "Kizuna Station",
+  pt = "Estação Kizuna",
+  ja = "キズナステーション",
+  zh_hans = "友情驿站",
+  zh_hant = "閃緣驛站",
+}
+description = {
+  en = "Collect objects and build your own space! Invite friends, or visit the towns of others!",
+  es = "¡Recoge objetos para crear tu propio espacio! Invita a tus amigos o visita ciudades de otros.",
+  fr = "Accumulez des objets et construisez votre propre espace ! Invitez des amis ou visitez les villes des autres !",
+  de = "Sammle Objekte und baue dein eigenes Reich! Lade Freunde ein oder besuche die Städte anderer!",
+  it = "Raccogli oggetti e crea la città dei tuoi sogni! Invita gli amici o visita altre città!",
+  pt = "Colecione objetos e crie o seu mundo Inazuma! Convide seus amigos ou visite outras cidades!",
+  ja = "オブジェを集めて　自分だけのイナズマワールドがつくれる！招待したり訪問したり　プレイヤー同士交流して楽しもう。",
+  zh_hans = "收集各种物品，打造属于自己的闪电世界！邀请好友、拜访他人，一起体验交流的乐趣吧。",
+  zh_hant = "收集各式物件，打造你專屬的閃電世界！邀請朋友、拜訪他人，享受與其他玩家交流的樂趣。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.experience"
@@ -230,24 +257,28 @@ start = { direct = { menu = "kizuna_town_top_menu", title_mode = 3 } }
 [[add]]
 id = "free_match_cpu"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_10/mainmenu90_10.g4tx:icon_list_l01_on"
-name.en = "Free Match"
-name.es = "Partido libre"
-name.fr = "Match libre"
-name.de = "Freies Spiel"
-name.it = "Partita libera"
-name.pt = "Jogo livre"
-name.ja = "フリーマッチ"
-name.zh_hans = "自由比赛"
-name.zh_hant = "自由比賽"
-description.en = "Play against bot teams and face tougher and tougher rivals."
-description.es = "Juega contra equipos de la CPU y enfréntate a rivales cada vez más duros."
-description.fr = "Joue contre des équipes de l’ordinateur et affronte des rivaux toujours plus forts."
-description.de = "Spiele gegen Computerteams und stelle dich immer stärkeren Gegnern."
-description.it = "Gioca contro squadre della CPU e affronta rivali sempre più forti."
-description.pt = "Jogue contra times da CPU e enfrente rivais cada vez mais fortes."
-description.ja = "CPUチームと対戦して、より強い相手に挑もう。"
-description.zh_hans = "与电脑队伍比赛，挑战越来越强的对手。"
-description.zh_hant = "與電腦隊伍比賽，挑戰越來越強的對手。"
+name = {
+  en = "Free Match",
+  es = "Partido libre",
+  fr = "Match libre",
+  de = "Freies Spiel",
+  it = "Partita libera",
+  pt = "Jogo livre",
+  ja = "フリーマッチ",
+  zh_hans = "自由比赛",
+  zh_hant = "自由比賽",
+}
+description = {
+  en = "Play against bot teams and face tougher and tougher rivals.",
+  es = "Juega contra equipos de la CPU y enfréntate a rivales cada vez más duros.",
+  fr = "Joue contre des équipes de l’ordinateur et affronte des rivaux toujours plus forts.",
+  de = "Spiele gegen Computerteams und stelle dich immer stärkeren Gegnern.",
+  it = "Gioca contro squadre della CPU e affronta rivali sempre più forti.",
+  pt = "Jogue contra times da CPU e enfrente rivais cada vez mais fortes.",
+  ja = "CPUチームと対戦して、より強い相手に挑もう。",
+  zh_hans = "与电脑队伍比赛，挑战越来越强的对手。",
+  zh_hant = "與電腦隊伍比賽，挑戰越來越強的對手。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.free_match"
@@ -266,24 +297,28 @@ screen = "soccer_vs_cpu_list_menu"
 [[add]]
 id = "free_match_online"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_10/mainmenu90_10.g4tx:icon_list_l02_on"
-name.en = "Compete Online"
-name.es = "Competir en línea"
-name.fr = "Compétition en ligne"
-name.de = "Online-Wettkampf"
-name.it = "Competizione online"
-name.pt = "Competir online"
-name.ja = "オンライン対戦"
-name.zh_hans = "在线对战"
-name.zh_hant = "線上對戰"
-description.en = "Ranked and room matches against other players."
-description.es = "Partidos clasificatorios y en sala contra otros jugadores."
-description.fr = "Matchs classés et en salon contre d’autres joueurs."
-description.de = "Ranglisten- und Raumspiele gegen andere Spieler."
-description.it = "Partite classificate e in stanza contro altri giocatori."
-description.pt = "Partidas classificadas e em sala contra outros jogadores."
-description.ja = "ほかのプレイヤーとランクマッチやルームマッチ。"
-description.zh_hans = "与其他玩家进行排位赛和房间比赛。"
-description.zh_hant = "與其他玩家進行排位賽和房間比賽。"
+name = {
+  en = "Compete Online",
+  es = "Competir en línea",
+  fr = "Compétition en ligne",
+  de = "Online-Wettkampf",
+  it = "Competizione online",
+  pt = "Competir online",
+  ja = "オンライン対戦",
+  zh_hans = "在线对战",
+  zh_hant = "線上對戰",
+}
+description = {
+  en = "Ranked and room matches against other players.",
+  es = "Partidos clasificatorios y en sala contra otros jugadores.",
+  fr = "Matchs classés et en salon contre d’autres joueurs.",
+  de = "Ranglisten- und Raumspiele gegen andere Spieler.",
+  it = "Partite classificate e in stanza contro altri giocatori.",
+  pt = "Partidas classificadas e em sala contra outros jogadores.",
+  ja = "ほかのプレイヤーとランクマッチやルームマッチ。",
+  zh_hans = "与其他玩家进行排位赛和房间比赛。",
+  zh_hant = "與其他玩家進行排位賽和房間比賽。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.free_match"
@@ -297,29 +332,34 @@ vs = true
 title_mode = 1
 screen = "network_top_menu"
 
-# Play against the player's own teams: the Competition menu's team pick (its small row with the icon_list_m27_on icon),
-# opened straight
+# Play against the player's own teams: the game's team pick opened over the «Game modes» stadium, the two captains face
+# to face on the grass (Features/ModesHub/VsMyTeams, docs/framework/modes-hub.md §66); the match itself goes through the
+# Competition menu, unseen
 [[add]]
 id = "free_match_my_teams"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx:icon_list_m27_on"
-name.en = "Play vs My Teams"
-name.es = "Competir contra mis equipos"
-name.fr = "Affronter mes équipes"
-name.de = "Gegen meine Teams"
-name.it = "Sfida le mie squadre"
-name.pt = "Competir contra os meus times"
-name.ja = "マイチームと対戦"
-name.zh_hans = "对战我的队伍"
-name.zh_hant = "對戰我的隊伍"
-description.en = "Pit your own teams against each other."
-description.es = "Enfrenta a tus propios equipos entre sí."
-description.fr = "Fais s’affronter tes propres équipes."
-description.de = "Lass deine eigenen Teams gegeneinander antreten."
-description.it = "Fai sfidare le tue squadre tra loro."
-description.pt = "Ponha os seus próprios times frente a frente."
-description.ja = "自分のチーム同士を対戦させよう。"
-description.zh_hans = "让你自己的队伍互相对战。"
-description.zh_hant = "讓你自己的隊伍互相對戰。"
+name = {
+  en = "Play vs My Teams",
+  es = "Competir contra mis equipos",
+  fr = "Affronter mes équipes",
+  de = "Gegen meine Teams",
+  it = "Sfida le mie squadre",
+  pt = "Competir contra os meus times",
+  ja = "マイチームと対戦",
+  zh_hans = "对战我的队伍",
+  zh_hant = "對戰我的隊伍",
+}
+description = {
+  en = "Pit your own teams against each other.",
+  es = "Enfrenta a tus propios equipos entre sí.",
+  fr = "Fais s’affronter tes propres équipes.",
+  de = "Lass deine eigenen Teams gegeneinander antreten.",
+  it = "Fai sfidare le tue squadre tra loro.",
+  pt = "Ponha os seus próprios times frente a frente.",
+  ja = "自分のチーム同士を対戦させよう。",
+  zh_hans = "让你自己的队伍互相对战。",
+  zh_hant = "讓你自己的隊伍互相對戰。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.free_match"
@@ -328,33 +368,35 @@ order = 20
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_my_teams_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
-[add.flow.start.direct]
-vs = true
-title_mode = 1
-screen = "soccer_vs_mydock_menu"
+[add.flow.start]
+lua = "VictoryRoadDeluxe_vs_my_teams"
 
 # Campaign: the stadium's campaign row (it opens bb_stadium_campaign_top_menu)
 [[add]]
 id = "battle_bay_campaign"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
-name.en = "Campaign"
-name.es = "Campaña"
-name.fr = "Campagne"
-name.de = "Kampagne"
-name.it = "Campagna"
-name.pt = "Campanha"
-name.ja = "キャンペーン"
-name.zh_hans = "战役"
-name.zh_hant = "戰役"
-description.en = "The BB Stadium's campaign against the stadium's teams."
-description.es = "La campaña del Estadio BB contra los equipos del estadio."
-description.fr = "La campagne du Stade BB contre les équipes du stade."
-description.de = "Die Kampagne des BB-Stadions gegen die Teams des Stadions."
-description.it = "La campagna dello Stadio BB contro le squadre dello stadio."
-description.pt = "A campanha do Estádio BB contra os times do estádio."
-description.ja = "ＢＢスタジアムのチームと戦うキャンペーン。"
-description.zh_hans = "与BB竞技馆队伍对战的战役。"
-description.zh_hant = "與BB競技館隊伍對戰的戰役。"
+name = {
+  en = "Campaign",
+  es = "Campaña",
+  fr = "Campagne",
+  de = "Kampagne",
+  it = "Campagna",
+  pt = "Campanha",
+  ja = "キャンペーン",
+  zh_hans = "战役",
+  zh_hant = "戰役",
+}
+description = {
+  en = "The BB Stadium's campaign against the stadium's teams.",
+  es = "La campaña del Estadio BB contra los equipos del estadio.",
+  fr = "La campagne du Stade BB contre les équipes du stade.",
+  de = "Die Kampagne des BB-Stadions gegen die Teams des Stadions.",
+  it = "La campagna dello Stadio BB contro le squadre dello stadio.",
+  pt = "A campanha do Estádio BB contra os times do estádio.",
+  ja = "ＢＢスタジアムのチームと戦うキャンペーン。",
+  zh_hans = "与BB竞技馆队伍对战的战役。",
+  zh_hant = "與BB競技館隊伍對戰的戰役。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -393,32 +435,34 @@ always = [1, 2]
 
 [[add.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.ModesHub.Continue"
-text.en = "Continue"
-text.es = "Continuar"
-text.fr = "Continuer"
-text.de = "Fortsetzen"
-text.it = "Continua"
-text.pt = "Continuar"
-text.ja = "つづきから"
-text.zh_hans = "继续"
-text.zh_hant = "繼續"
+text = {
+  en = "Continue",
+  es = "Continuar",
+  fr = "Continuer",
+  de = "Fortsetzen",
+  it = "Continua",
+  pt = "Continuar",
+  ja = "つづきから",
+  zh_hans = "继续",
+  zh_hant = "繼續",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.ModesHub.NewGame"
-text.en = "New game"
-text.es = "Nueva partida"
-text.fr = "Nouvelle partie"
-text.de = "Neues Spiel"
-text.it = "Nuova partita"
-text.pt = "Novo jogo"
-text.ja = "はじめから"
-text.zh_hans = "新游戏"
-text.zh_hant = "新遊戲"
+text = {
+  en = "New game",
+  es = "Nueva partida",
+  fr = "Nouvelle partie",
+  de = "Neues Spiel",
+  it = "Nuova partita",
+  pt = "Novo jogo",
+  ja = "はじめから",
+  zh_hans = "新游戏",
+  zh_hant = "新遊戲",
+}
 
 # Tournament: the stadium's campaign row, marked so the Battle Bay Tournament (graft victoryroaddeluxe_battle_bay_tournament)
 # takes it: a new Tournament (knockout, or groups then knockout) in the Tournament's own saved run; while a Tournament
@@ -427,24 +471,28 @@ text.zh_hant = "新遊戲"
 [[add]]
 id = "battle_bay_tournament"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
-name.en = "Tournament"
-name.es = "Torneo"
-name.fr = "Tournoi"
-name.de = "Turnier"
-name.it = "Torneo"
-name.pt = "Torneio"
-name.ja = "トーナメント"
-name.zh_hans = "锦标赛"
-name.zh_hant = "錦標賽"
-description.en = "A knockout tournament, or groups then knockout, against the stadium's teams."
-description.es = "Un torneo de eliminatorias, o de grupos y eliminatorias, contra los equipos del estadio."
-description.fr = "Un tournoi à élimination directe, ou par groupes puis à élimination, contre les équipes du stade."
-description.de = "Ein K.-o.-Turnier, oder Gruppen und dann K.-o.-Runden, gegen die Teams des Stadions."
-description.it = "Un torneo a eliminazione diretta, o a gironi e poi a eliminazione, contro le squadre dello stadio."
-description.pt = "Um torneio a eliminar, ou por grupos e depois a eliminar, contra os times do estádio."
-description.ja = "スタジアムのチームとのトーナメント、またはグループリーグからのトーナメント。"
-description.zh_hans = "与体育场队伍进行的淘汰赛，或小组赛加淘汰赛。"
-description.zh_hant = "與體育場隊伍進行的淘汰賽，或小組賽加淘汰賽。"
+name = {
+  en = "Tournament",
+  es = "Torneo",
+  fr = "Tournoi",
+  de = "Turnier",
+  it = "Torneo",
+  pt = "Torneio",
+  ja = "トーナメント",
+  zh_hans = "锦标赛",
+  zh_hant = "錦標賽",
+}
+description = {
+  en = "A knockout tournament, or groups then knockout, against the stadium's teams.",
+  es = "Un torneo de eliminatorias, o de grupos y eliminatorias, contra los equipos del estadio.",
+  fr = "Un tournoi à élimination directe, ou par groupes puis à élimination, contre les équipes du stade.",
+  de = "Ein K.-o.-Turnier, oder Gruppen und dann K.-o.-Runden, gegen die Teams des Stadions.",
+  it = "Un torneo a eliminazione diretta, o a gironi e poi a eliminazione, contro le squadre dello stadio.",
+  pt = "Um torneio a eliminar, ou por grupos e depois a eliminar, contra os times do estádio.",
+  ja = "スタジアムのチームとのトーナメント、またはグループリーグからのトーナメント。",
+  zh_hans = "与体育场队伍进行的淘汰赛，或小组赛加淘汰赛。",
+  zh_hant = "與體育場隊伍進行的淘汰賽，或小組賽加淘汰賽。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -467,24 +515,28 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item 
 [[add]]
 id = "battle_bay_league"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
-name.en = "League"
-name.es = "Liga"
-name.fr = "Championnat"
-name.de = "Liga"
-name.it = "Campionato"
-name.pt = "Liga"
-name.ja = "リーグ"
-name.zh_hans = "联赛"
-name.zh_hant = "聯賽"
-description.en = "A round-robin league of the stadium's teams, with its own table and calendar."
-description.es = "Una liga todos contra todos de los equipos del estadio, con su clasificación y su calendario."
-description.fr = "Un championnat où chaque équipe du stade affronte toutes les autres, avec son classement et son calendrier."
-description.de = "Eine Liga, in der jedes Team des Stadions gegen jedes spielt, mit Tabelle und Spielplan."
-description.it = "Un campionato tra le squadre dello stadio, tutte contro tutte, con classifica e calendario."
-description.pt = "Uma liga de todos contra todos dos times do estádio, com a sua classificação e o seu calendário."
-description.ja = "スタジアムのチームによる総当たりリーグ。順位表と日程つき。"
-description.zh_hans = "体育场队伍的循环联赛，有积分榜和赛程。"
-description.zh_hant = "體育場隊伍的循環聯賽，有積分榜和賽程。"
+name = {
+  en = "League",
+  es = "Liga",
+  fr = "Championnat",
+  de = "Liga",
+  it = "Campionato",
+  pt = "Liga",
+  ja = "リーグ",
+  zh_hans = "联赛",
+  zh_hant = "聯賽",
+}
+description = {
+  en = "A round-robin league of the stadium's teams, with its own table and calendar.",
+  es = "Una liga todos contra todos de los equipos del estadio, con su clasificación y su calendario.",
+  fr = "Un championnat où chaque équipe du stade affronte toutes les autres, avec son classement et son calendrier.",
+  de = "Eine Liga, in der jedes Team des Stadions gegen jedes spielt, mit Tabelle und Spielplan.",
+  it = "Un campionato tra le squadre dello stadio, tutte contro tutte, con classifica e calendario.",
+  pt = "Uma liga de todos contra todos dos times do estádio, com a sua classificação e o seu calendário.",
+  ja = "スタジアムのチームによる総当たりリーグ。順位表と日程つき。",
+  zh_hans = "体育场队伍的循环联赛，有积分榜和赛程。",
+  zh_hant = "體育場隊伍的循環聯賽，有積分榜和賽程。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -506,24 +558,28 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item 
 [[add]]
 id = "battle_bay_one_on_one"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m28_on"
-name.en = "One on One"
-name.es = "Uno contra uno"
-name.fr = "Un contre un"
-name.de = "Eins gegen eins"
-name.it = "Uno contro uno"
-name.pt = "Um contra um"
-name.ja = "1対1"
-name.zh_hans = "1对1"
-name.zh_hant = "1對1"
-description.en = "A one on one match in the BB Stadium."
-description.es = "Un partido uno contra uno en el Estadio BB."
-description.fr = "Un match un contre un dans le Stade BB."
-description.de = "Ein Eins-gegen-eins-Spiel im BB-Stadion."
-description.it = "Una partita uno contro uno nello Stadio BB."
-description.pt = "Uma partida um contra um no Estádio BB."
-description.ja = "ＢＢスタジアムで1対1の試合。"
-description.zh_hans = "在BB竞技馆进行1对1比赛。"
-description.zh_hant = "在BB競技館進行1對1比賽。"
+name = {
+  en = "One on One",
+  es = "Uno contra uno",
+  fr = "Un contre un",
+  de = "Eins gegen eins",
+  it = "Uno contro uno",
+  pt = "Um contra um",
+  ja = "1対1",
+  zh_hans = "1对1",
+  zh_hant = "1對1",
+}
+description = {
+  en = "A one on one match in the BB Stadium.",
+  es = "Un partido uno contra uno en el Estadio BB.",
+  fr = "Un match un contre un dans le Stade BB.",
+  de = "Ein Eins-gegen-eins-Spiel im BB-Stadion.",
+  it = "Una partita uno contro uno nello Stadio BB.",
+  pt = "Uma partida um contra um no Estádio BB.",
+  ja = "ＢＢスタジアムで1対1の試合。",
+  zh_hans = "在BB竞技馆进行1对1比赛。",
+  zh_hant = "在BB競技館進行1對1比賽。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -539,24 +595,28 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item 
 [[add]]
 id = "battle_bay_multiplayer"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m27_on"
-name.en = "Multiplayer"
-name.es = "Multijugador"
-name.fr = "Multijoueur"
-name.de = "Mehrspieler"
-name.it = "Multigiocatore"
-name.pt = "Multijogador"
-name.ja = "マルチプレイ"
-name.zh_hans = "多人游戏"
-name.zh_hant = "多人遊戲"
-description.en = "The BB Stadium's online rooms."
-description.es = "Las salas en línea del Estadio BB."
-description.fr = "Les salons en ligne du Stade BB."
-description.de = "Die Online-Räume des BB-Stadions."
-description.it = "Le stanze online dello Stadio BB."
-description.pt = "As salas online do Estádio BB."
-description.ja = "ＢＢスタジアムのオンラインルーム。"
-description.zh_hans = "BB竞技馆的在线房间。"
-description.zh_hant = "BB競技館的線上房間。"
+name = {
+  en = "Multiplayer",
+  es = "Multijugador",
+  fr = "Multijoueur",
+  de = "Mehrspieler",
+  it = "Multigiocatore",
+  pt = "Multijogador",
+  ja = "マルチプレイ",
+  zh_hans = "多人游戏",
+  zh_hant = "多人遊戲",
+}
+description = {
+  en = "The BB Stadium's online rooms.",
+  es = "Las salas en línea del Estadio BB.",
+  fr = "Les salons en ligne du Stade BB.",
+  de = "Die Online-Räume des BB-Stadions.",
+  it = "Le stanze online dello Stadio BB.",
+  pt = "As salas online do Estádio BB.",
+  ja = "ＢＢスタジアムのオンラインルーム。",
+  zh_hans = "BB竞技馆的在线房间。",
+  zh_hant = "BB競技館的線上房間。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -575,24 +635,28 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item 
 [[add]]
 id = "career_mode_locked"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
-name.en = "Career Mode"
-name.es = "Modo carrera"
-name.fr = "Mode Carrière"
-name.de = "Karrieremodus"
-name.it = "Modalità carriera"
-name.pt = "Modo carreira"
-name.ja = "キャリアモード"
-name.zh_hans = "生涯模式"
-name.zh_hant = "生涯模式"
-description.en = "Lead a club through the SuperLiga, the leagues and the Football Frontier."
-description.es = "Lleva un club por la SuperLiga, las ligas y el Fútbol Frontier."
-description.fr = "Mène un club à travers la SuperLigue, les ligues et le Football Frontier."
-description.de = "Führe einen Verein durch die SuperLiga, die Ligen und den Football Frontier."
-description.it = "Guida un club tra SuperLega, campionati e Football Frontier."
-description.pt = "Leve um clube pela SuperLiga, pelas ligas e pelo Futebol Frontier."
-description.ja = "クラブを率いてスーパーリーグ、各リーグ、フットボールフロンティアを戦おう。"
-description.zh_hans = "率领俱乐部征战超级联赛、各联赛与足球边境大赛。"
-description.zh_hant = "率領俱樂部征戰超級聯賽、各聯賽與足球邊境大賽。"
+name = {
+  en = "Career Mode",
+  es = "Modo carrera",
+  fr = "Mode Carrière",
+  de = "Karrieremodus",
+  it = "Modalità carriera",
+  pt = "Modo carreira",
+  ja = "キャリアモード",
+  zh_hans = "生涯模式",
+  zh_hant = "生涯模式",
+}
+description = {
+  en = "Lead a club through the SuperLiga, the leagues and the Football Frontier.",
+  es = "Lleva un club por la SuperLiga, las ligas y el Fútbol Frontier.",
+  fr = "Mène un club à travers la SuperLigue, les ligues et le Football Frontier.",
+  de = "Führe einen Verein durch die SuperLiga, die Ligen und den Football Frontier.",
+  it = "Guida un club tra SuperLega, campionati e Football Frontier.",
+  pt = "Leve um clube pela SuperLiga, pelas ligas e pelo Futebol Frontier.",
+  ja = "クラブを率いてスーパーリーグ、各リーグ、フットボールフロンティアを戦おう。",
+  zh_hans = "率领俱乐部征战超级联赛、各联赛与足球边境大赛。",
+  zh_hant = "率領俱樂部征戰超級聯賽、各聯賽與足球邊境大賽。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.experience"
@@ -614,25 +678,29 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
 [[add]]
 id = "crazy_rules_locked"
-icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
-name.en = "Crazy Rules"
-name.es = "Crazy Rules"
-name.fr = "Crazy Rules"
-name.de = "Crazy Rules"
-name.it = "Crazy Rules"
-name.pt = "Crazy Rules"
-name.ja = "クレイジールール"
-name.zh_hans = "疯狂规则"
-name.zh_hant = "瘋狂規則"
-description.en = "Matches with wild rules that turn football upside down."
-description.es = "Partidos con reglas locas que ponen el fútbol patas arriba."
-description.fr = "Des matchs aux règles folles qui chamboulent le football."
-description.de = "Spiele mit verrückten Regeln, die den Fußball auf den Kopf stellen."
-description.it = "Partite con regole folli che stravolgono il calcio."
-description.pt = "Partidas com regras malucas que viram o futebol do avesso."
-description.ja = "サッカーをひっくり返すクレイジーなルールで試合をしよう。"
-description.zh_hans = "用颠覆足球的疯狂规则来比赛。"
-description.zh_hant = "用顛覆足球的瘋狂規則來比賽。"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_sp_area10"
+name = {
+  en = "Crazy Rules",
+  es = "Reglas locas",
+  fr = "Règles folles",
+  de = "Verrückte Regeln",
+  it = "Regole folli",
+  pt = "Regras loucas",
+  ja = "クレイジールール",
+  zh_hans = "疯狂规则",
+  zh_hant = "瘋狂規則",
+}
+description = {
+  en = "Beat a Taisen Route of legendary teams at level 200 with your active team, while crazy events keep changing the rules of the match.",
+  es = "Vence a una cadena de equipos legendarios de nivel 200 con tu equipo activo mientras eventos locos cambian las reglas del partido.",
+  fr = "Bats une chaîne d'équipes légendaires de niveau 200 avec ton équipe active, pendant que des événements fous changent les règles du match.",
+  de = "Besiege mit deinem aktiven Team eine Kette legendärer Teams auf Stufe 200, während verrückte Ereignisse die Spielregeln ändern.",
+  it = "Batti una catena di squadre leggendarie di livello 200 con la tua squadra attiva, mentre eventi folli cambiano le regole della partita.",
+  pt = "Vença uma cadeia de times lendários de nível 200 com o seu time ativo, enquanto eventos loucos mudam as regras do jogo.",
+  ja = "アクティブチームでレベル200の伝説のチームたちに挑もう。試合中はクレイジーなイベントが次々とルールを変える。",
+  zh_hans = "用你的出场队伍击败一连串 200 级的传奇队伍，比赛中疯狂事件会不断改变规则。",
+  zh_hant = "用你的出場隊伍擊敗一連串 200 級的傳奇隊伍，比賽中瘋狂事件會不斷改變規則。",
+}
 
 # 0.6.0 (owner 2026-11-28: Crazy Rules instead of the mystery card)
 [[add.entry]]
@@ -656,24 +724,28 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 [[add]]
 id = "karma_tower_locked"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_sp_area10"
-name.en = "Tower of Karma"
-name.es = "Torre del Karma"
-name.fr = "Tour du Karma"
-name.de = "Turm des Karmas"
-name.it = "Torre del Karma"
-name.pt = "Torre do Karma"
-name.ja = "カルマの塔"
-name.zh_hans = "业力之塔"
-name.zh_hant = "業力之塔"
-description.en = "Climb towers of three floors that retell a story, each with its own star."
-description.es = "Sube torres de tres pisos que recrean una historia, cada una con su estrella."
-description.fr = "Gravis des tours de trois étages qui retracent une histoire, chacune avec sa star."
-description.de = "Erklimme dreistöckige Türme, die eine Geschichte nacherzählen, jeder mit seinem eigenen Star."
-description.it = "Scala torri di tre piani che raccontano una storia, ognuna con la sua stella."
-description.pt = "Suba torres de três andares que recriam uma história, cada uma com a sua estrela."
-description.ja = "物語を再現する3階建ての塔に挑もう。塔ごとにスターがいる。"
-description.zh_hans = "攀登重现一段故事的三层高塔，每座塔都有自己的明星。"
-description.zh_hant = "攀登重現一段故事的三層高塔，每座塔都有自己的明星。"
+name = {
+  en = "Tower of Karma",
+  es = "Torre del Karma",
+  fr = "Tour du Karma",
+  de = "Turm des Karmas",
+  it = "Torre del Karma",
+  pt = "Torre do Karma",
+  ja = "カルマの塔",
+  zh_hans = "业力之塔",
+  zh_hant = "業力之塔",
+}
+description = {
+  en = "Climb towers of three floors that retell a story, each with its own star. Clear the last floor to unlock the star's special version.",
+  es = "Sube torres de tres pisos que recrean una historia, cada una con su estrella. Supera el último piso para desbloquear la versión especial de la estrella.",
+  fr = "Gravis des tours de trois étages qui retracent une histoire, chacune avec sa star. Termine le dernier étage pour débloquer la version spéciale de la star.",
+  de = "Erklimme dreistöckige Türme, die eine Geschichte nacherzählen, jeder mit seinem eigenen Star. Schaffe das letzte Stockwerk, um die Spezialversion des Stars freizuschalten.",
+  it = "Scala torri di tre piani che raccontano una storia, ognuna con la sua stella. Supera l'ultimo piano per sbloccare la versione speciale della stella.",
+  pt = "Suba torres de três andares que recriam uma história, cada uma com a sua estrela. Supere o último andar para desbloquear a versão especial da estrela.",
+  ja = "物語を再現する3階建ての塔に挑もう。塔ごとにスターがいる。最上階をクリアするとスターの特別バージョンが解放される。",
+  zh_hans = "攀登重现一段故事的三层高塔，每座塔都有自己的明星。通过最后一层即可解锁明星的特别版本。",
+  zh_hant = "攀登重現一段故事的三層高塔，每座塔都有自己的明星。通過最後一層即可解鎖明星的特別版本。",
+}
 
 # after Career Mode (owner 2026-11-28: 0.5.5, swapped with Super Victory Road). the real `karma_tower` mode (Modes/KarmaTower) replaces this
 # teaser when it ships: drop this file then
@@ -698,24 +770,28 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 [[add]]
 id = "mystery_mode_0_8"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
-name.en = "???"
-name.es = "???"
-name.fr = "???"
-name.de = "???"
-name.it = "???"
-name.pt = "???"
-name.ja = "???"
-name.zh_hans = "???"
-name.zh_hant = "???"
-description.en = "A mystery mode, still hidden."
-description.es = "Un modo misterioso, aún oculto."
-description.fr = "Un mode mystère, encore caché."
-description.de = "Ein geheimer Modus, noch verborgen."
-description.it = "Una modalità misteriosa, ancora nascosta."
-description.pt = "Um modo misterioso, ainda escondido."
-description.ja = "まだ秘密のミステリーモード。"
-description.zh_hans = "一个尚未揭晓的神秘模式。"
-description.zh_hant = "一個尚未揭曉的神祕模式。"
+name = {
+  en = "???",
+  es = "???",
+  fr = "???",
+  de = "???",
+  it = "???",
+  pt = "???",
+  ja = "???",
+  zh_hans = "???",
+  zh_hant = "???",
+}
+description = {
+  en = "A mystery mode, still hidden.",
+  es = "Un modo misterioso, aún oculto.",
+  fr = "Un mode mystère, encore caché.",
+  de = "Ein geheimer Modus, noch verborgen.",
+  it = "Una modalità misteriosa, ancora nascosta.",
+  pt = "Um modo misterioso, ainda escondido.",
+  ja = "まだ秘密のミステリーモード。",
+  zh_hans = "一个尚未揭晓的神秘模式。",
+  zh_hant = "一個尚未揭曉的神祕模式。",
+}
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.experience"
@@ -739,24 +815,28 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 [[add]]
 id = "super_victory_road_locked"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
-name.en = "Super Victory Road"
-name.es = "Super Victory Road"
-name.fr = "Super Victory Road"
-name.de = "Super Victory Road"
-name.it = "Super Victory Road"
-name.pt = "Super Victory Road"
-name.ja = "スーパービクトリーロード"
-name.zh_hans = "超级胜利之路"
-name.zh_hant = "超級勝利之路"
-description.en = "Climb a tower of battle roads, one rival after another."
-description.es = "Sube por una torre de caminos de batalla, rival tras rival."
-description.fr = "Gravis une tour de routes de bataille, un rival après l'autre."
-description.de = "Erklimme einen Turm aus Kampfpfaden, Rivale für Rivale."
-description.it = "Sali una torre di strade di battaglia, un rivale dopo l'altro."
-description.pt = "Suba uma torre de caminhos de batalha, rival após rival."
-description.ja = "バトルロードの塔を、ライバルを倒しながら登ろう。"
-description.zh_hans = "沿着战斗之路登上高塔，一个接一个击败对手。"
-description.zh_hant = "沿著戰鬥之路登上高塔，一個接一個擊敗對手。"
+name = {
+  en = "Super Victory Road",
+  es = "Super Victory Road",
+  fr = "Super Victory Road",
+  de = "Super Victory Road",
+  it = "Super Victory Road",
+  pt = "Super Victory Road",
+  ja = "スーパービクトリーロード",
+  zh_hans = "超级胜利之路",
+  zh_hant = "超級勝利之路",
+}
+description = {
+  en = "Beat every rival of a level one after another, then its boss. Lose once and the level starts again. Missions pay Challenge tokens.",
+  es = "Vence a todos los rivales de un nivel uno tras otro y luego a su jefe. Si pierdes, el nivel vuelve a empezar. Las misiones dan fichas de desafío.",
+  fr = "Bats tous les rivaux d'un niveau l'un après l'autre, puis son boss. Une défaite et le niveau recommence. Les missions donnent des jetons de défi.",
+  de = "Besiege alle Rivalen einer Stufe nacheinander, dann ihren Boss. Eine Niederlage und die Stufe beginnt von vorn. Missionen bringen Herausforderungsmarken.",
+  it = "Sconfiggi uno dopo l'altro tutti i rivali di un livello, poi il suo boss. Se perdi, il livello ricomincia. Le missioni danno gettoni sfida.",
+  pt = "Vença todos os rivais de um nível, um após outro, e depois o chefe. Se perder, o nível recomeça. As missões dão fichas de desafio.",
+  ja = "レベルのライバルを次々に倒し、最後にボスを倒そう。一度でも負けるとレベルは最初から。ミッションでチャレンジトークンがもらえる。",
+  zh_hans = "依次击败一个关卡的所有对手，再击败首领。输一场就从头开始。完成任务可获得挑战代币。",
+  zh_hant = "依次擊敗一個關卡的所有對手，再擊敗首領。輸一場就從頭開始。完成任務可獲得挑戰代幣。",
+}
 
 # the Minigames tab's first card (order 10 is left to an add-on's card, the Victorydle mod's) (owner 2026-12-03: 0.4.X,
 # swapped with the Tower of Karma; tab 2026-12-03)

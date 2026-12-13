@@ -1,6 +1,5 @@
 type = "VRFW.Menu"
 read_order = "Equipment"
-schema = 2
 # The equipment item card (graft victoryroaddeluxe_player_page, parts/item_card*.lua): on the equipment screen the stats
 # panel of the player page with the card of the focused or hovered item; on the inventory, the shops and the received
 # item lists the card's pages over the game's own item card. Art: Images/ItemCard.
@@ -35,21 +34,21 @@ from = "team00_40_change_page_guide"
 name = "victoryroaddeluxe_page_chart"
 from = "cr_soccer11_06_9_formation_status_graph_base"
 set = [
-    { parameter = "NullLayerName", match = { 3 = 0x2BA6ADDD }, values = { 3 = 0x63AA3846 } },
+    { parameter = "NullLayerName", match = { 3 = "soccer11_06_p1_formation_status_graph_param_num" }, values = { 3 = "victoryroaddeluxe_page_chart_numbers" } },
 ]
 remove = [
-    { parameter = "NullLayerName", match = { 3 = 0xDA780BFA } },
+    { parameter = "NullLayerName", match = { 3 = "soccer11_16_rpg_attack_defense_param" } },
 ]
 # The attach rows of the eight gauges (the same rows as the player page's radar base copy, Features/PlayerPage/Menus/layout.toml).
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9837AAC0, 0x5A709C12, 0xEAE00C54, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xEF309A56, 0x5A709C12, 0xEAE00C54, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7639CBEC, 0x5A709C12, 0xEAE00C54, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x013EFB7A, 0x5A709C12, 0xEAE00C54, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9F5A6ED9, 0x5A709C12, 0xEAE00C54, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE85D5E4F, 0x5A709C12, 0xEAE00C54, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x71540FF5, 0x5A709C12, 0xEAE00C54, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x06533F63, 0x5A709C12, 0xEAE00C54, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar0", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar1", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar2", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar3", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar4", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar5", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar6", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_stat_bar7", "_pos_base01", "victoryroaddeluxe_page_stat_bar", 7] },
 ]
 
 # The Luck axis label of the stats panel: its number is victoryroaddeluxe_page_chart_numbers instance 7.
@@ -57,13 +56,13 @@ add = [
 name = "victoryroaddeluxe_page_chart_extra"
 from = "cr_soccer11_06_9x_formation_status_graph_extra"
 set = [
-    { parameter = "NullLayerName", match = { 3 = 0x2BA6ADDD }, values = { 3 = 0x63AA3846 } },
+    { parameter = "NullLayerName", match = { 3 = "soccer11_06_p1_formation_status_graph_param_num" }, values = { 3 = "victoryroaddeluxe_page_chart_numbers" } },
 ]
 
 # ---- equip_menu: the player page's band, header slant, archetype box and stats panel, then the item card's layers
 # All in the screen's layer group with the default flags: the screen opens and closes them. The page's layers are hidden
 # at their setup until the player page block first draws them (player_page.lua, player_page_layout.toml [equip]
-# screen_layers); the item card's icons and dots hide themselves at their setup (parts/item_card_layers.lua)
+# screen_layers); the item card's icons and dots hide themselves at their setup (Patches/all/101_player_page_part_item_card_layers.lua)
 # (docs/framework/paint.md section 5).
 [[VRFW.MenuPatch]]
 menu = "equip_menu"

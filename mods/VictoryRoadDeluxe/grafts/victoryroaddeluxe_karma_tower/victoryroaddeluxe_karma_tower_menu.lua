@@ -37,11 +37,11 @@ local L = {
   text = @crc:victoryroaddeluxe_karma_tower_text@, face = @crc:victoryroaddeluxe_karma_tower_face@,
 }
 local L_KEY_GUIDES = {[@crc:mainmenu01_07_button_guide@] = true, [@crc:mainmenu01_10_return_arrow_button_guide@] = true}
--- The instance counts of Interface/Menus/karma_tower.toml, the pools every draw fills from the first instance on.
+-- The instance counts of Modes/KarmaTower/Menus/karma_tower.toml, the pools every draw fills from the first instance on.
 local INSTANCES = {[L.plate] = 20, [L.glow] = 2, [L.card] = 10, [L.node] = 17, [L.art] = 8, [L.shade] = 5,
   [L.icon] = 26, [L.mark] = 24, [L.text] = 56}
 local CARD_LIMIT = 5            -- the most cards a page draws (the art and shade pools hold one each)
--- The star layers (Interface/Menus/karma_tower.toml victoryroaddeluxe_karma_tower_star_01 ...): one model each, so the stars of the shown
+-- The star layers (Modes/KarmaTower/Menus/karma_tower.toml victoryroaddeluxe_karma_tower_star_01 ...): one model each, so the stars of the shown
 -- format stay loaded and hidden and a switch only shows another one. How many the pool takes: StarPoolSize.
 local STAR_LAYER = "victoryroaddeluxe_karma_tower_star_%02d"
 --@lib victoryroaddeluxe_mode_screen.lua#ScreenRows
@@ -50,7 +50,7 @@ local CMD = {position = @crc:CMND_SET_LAYER_LOCAL_POS@, visible = @crc:CMND_SET_
   text = @crc:CMND_SET_MENU_TEXT_STRING@, text_visible = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   mesh_visible = @crc:CMND_SET_MESH_VISIBLE@, attach_trace = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
   open_layer = @crc:CMND_OPEN_LAYER@}
--- the OnFunction ids of the anchor's keys (Interface/Menus/karma_tower.toml)
+-- the OnFunction ids of the anchor's keys (Modes/KarmaTower/Menus/karma_tower.toml)
 local FN = {accept = @crc:victoryroaddeluxe_karma_tower_accept@, left = @crc:victoryroaddeluxe_karma_tower_left@,
   right = @crc:victoryroaddeluxe_karma_tower_right@, up = @crc:victoryroaddeluxe_karma_tower_up@,
   down = @crc:victoryroaddeluxe_karma_tower_down@, previous = @crc:victoryroaddeluxe_karma_tower_format_previous@,
@@ -1303,7 +1303,7 @@ local function OfferActions()
   VRFW.top_bar.screen_actions(list)
 end
 
--- The shortcut bar's gate on this screen ([[VRFW.ExtensionPoint]] gate of Interface/Menus/top_bar.toml): shown while nothing
+-- The shortcut bar's gate on this screen ([[VRFW.ExtensionPoint]] gate of Modes/KarmaTower/Menus/top_bar.toml): shown while nothing
 -- plays over the screen and it is not closing.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.karma_tower_screen = {bar_shown = function()

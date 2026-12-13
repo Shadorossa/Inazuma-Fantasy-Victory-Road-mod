@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Baz_Azel"
+tags = ["wall"]
+
+[edit.model]
+colours = { hair = "#4C6158", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 231, control = 194, technique = 173, pressure = 178, physical = 219, intelligence = 163, agility = 234, freedom = 150 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Raiser_Blade" = 13,
+  "VR.Technique.Bastion_Block" = 20,
+  "VR.Technique.White_Hole" = 30,
+  "VR.Technique.Storm_Rider" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Last-Hour Bastion",
+  es = "Bastión de la última hora",
+  fr = "Bastion de la dernière heure",
+  de = "Bastion der letzten Stunde",
+  it = "Bastione dell'ultima ora",
+  pt = "Bastião da última hora",
+  ja = "最後の砦",
+  zh_hans = "最后时刻的堡垒",
+  zh_hant = "最後時刻的堡壘",
+}
+effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

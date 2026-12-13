@@ -1,107 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_1900"
-key = "evt_te_618903"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_210_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00900 = 48, whd01000 = 103, whk01090 = 115 }  # Gravity Point, Tesla Coil, Double God Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00910 = 48, who00970 = 94, whd00790 = 108 }  # Wall of Atlantis, Transporter Device, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00870 = 48, who00990 = 94, whd00910 = 107 }  # Solar Surprise, Bungee Ball Burst, Wall of Atlantis
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00910 = 48, who00780 = 66, whd01040 = 102 }  # Wall of Atlantis, Blast Mine, Asterocks
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00850 = 48, whd00840 = 57, whs01940 = 90 }  # Athena's Anthem, Spatial Portal, Bouncing Bunny
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00750 = 48, whd00640 = 65, who01020 = 108 }  # Frosticle, Vac Attack, Black Tide Ride
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00750 = 48, whd01090 = 64, whs02150 = 80, who01070 = 101 }  # Frosticle, Floral Fiesta, Flower Plower, Decoy Deploy
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02300 = 48, who00200 = 72, whs02140 = 98, whs02310 = 122 }  # Bloodsucker Bite, Heaven's Time, Holy Roller, Nocturne
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00810 = 48, whd00900 = 58, whs01590 = 76 }  # Dance on Air, Mystic Mist, Will-o'-the-Wisp Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00930 = 48, who00830 = 69, whs01630 = 96, whs02300 = 119 }  # Northern Impact, Fugue Wave, Brimstone Rain, Bloodsucker Bite
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01480 = 48, who01050 = 71, whs02200 = 93, whs02080 = 112 }  # Emperor Penguin 7, In-Line Stampede, Atomic Spin, Disaster Strike
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_210_010"
-
-[[edit.member]]
-patch = true
-moves = { whk00900 = 48, whd01000 = 103, whk01090 = 115 }  # Gravity Point, Tesla Coil, Double God Hand
-aura = "wkk00260"
-
-[[edit.member]]
-patch = true
-moves = { whd00910 = 48, who00970 = 94, whd00790 = 108 }  # Wall of Atlantis, Transporter Device, Ozone Flayer
-aura = "wkd00920"
-
-[[edit.member]]
-slot = 5
-patch = true
-moves = { who00750 = 48, whd00640 = 65, who01020 = 108 }  # Frosticle, Vac Attack, Black Tide Ride
-aura = "wko00480"
-
-[[edit.member]]
-slot = 7
-patch = true
-moves = { whs02300 = 48, who00200 = 72, whs02140 = 98, whs02310 = 122 }  # Bloodsucker Bite, Heaven's Time, Holy Roller, Nocturne
-aura = "wko00820"
-mix = "wmm00300"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs00930 = 48, who00830 = 69, whs01630 = 96, whs02300 = 119 }  # Northern Impact, Fugue Wave, Brimstone Rain, Bloodsucker Bite
-aura = "wks00530"
-
-[[edit.member]]
-patch = true
-moves = { whs01480 = 48, who01050 = 71, whs02200 = 93, whs02080 = 112 }  # Emperor Penguin 7, In-Line Stampede, Atomic Spin, Disaster Strike
-aura = "wks00880"
+based_on = "VR.Team.Nosfanatica"
+changes = [
+  { card = "VR.Character.Vince_Sizor@GO2", level = "+0", techniques = { "VR.Technique.Gravity_Point" = 48, "VR.Technique.Tesla_Coil" = 103, "VR.Technique.Double_God_Hand" = 115 }, spirit = "VR.Keshin.Demogorgon" },
+  { card = "VR.Character.Ron_Innwater@GO2", level = "+0", techniques = { "VR.Technique.Wall_Of_Atlantis" = 48, "VR.Technique.Transporter_Device" = 94, "VR.Technique.Ozone_Flayer" = 108 }, spirit = "VR.Keshin.Raiden" },
+  { card = "VR.Character.Holly_Waters", level = "+0", techniques = { "VR.Technique.Solar_Surprise" = 48, "VR.Technique.Bungee_Ball_Burst" = 94, "VR.Technique.Wall_Of_Atlantis" = 107 } },
+  { card = "VR.Character.Turner_Fogg", level = "+0", techniques = { "VR.Technique.Wall_Of_Atlantis" = 48, "VR.Technique.Blast_Mine" = 66, "VR.Technique.Asterocks" = 102 } },
+  { card = "VR.Character.Sid_Viper", level = "+0", techniques = { "VR.Technique.Athenas_Anthem" = 48, "VR.Technique.Spatial_Portal" = 57, "VR.Technique.Bouncing_Bunny" = 90 } },
+  { card = "VR.Character.Dave_Walker@GO2", level = "+0", techniques = { "VR.Technique.Frosticle" = 48, "VR.Technique.Vac_Attack" = 65, "VR.Technique.Black_Tide_Ride" = 108 }, spirit = "VR.Keshin.Tachyon" },
+  { card = "VR.Character.Porphyria_Filia", level = "+0", techniques = { "VR.Technique.Frosticle" = 48, "VR.Technique.Floral_Fiesta" = 64, "VR.Technique.Flower_Plower" = 80, "VR.Technique.Decoy_Deploy" = 101 } },
+  { card = "VR.Character.Desmodus_Drakul@GO2", level = "+0", techniques = { "VR.Technique.Bloodsucker_Bite" = 48, "VR.Technique.Heavens_Time" = 72, "VR.Technique.Holy_Roller" = 98, "VR.Technique.Nocturne" = 122 }, spirit = "VR.Keshin.Glenr", miximax = "VR.Miximax.Mix_N_Match_FUL_V_Gene" },
+  { card = "VR.Character.Hugh_Mumford", level = "+0", techniques = { "VR.Technique.Dance_On_Air" = 48, "VR.Technique.Mystic_Mist" = 58, "VR.Technique.Will_O_The_Wisp_Shot" = 76 } },
+  { card = "VR.Character.Woodrow_Stake@GO2", level = "+0", techniques = { "VR.Technique.Northern_Impact" = 48, "VR.Technique.Fugue_Wave" = 69, "VR.Technique.Brimstone_Rain" = 96, "VR.Technique.Bloodsucker_Bite" = 119 }, spirit = "VR.Keshin.Sand_Man" },
+  { card = "VR.Character.Nora_Flexion@GO2", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_7" = 48, "VR.Technique.In_Line_Stampede" = 71, "VR.Technique.Atomic_Spin" = 93, "VR.Technique.Disaster_Strike" = 112 }, spirit = "VR.Keshin.Argentia" },
+]

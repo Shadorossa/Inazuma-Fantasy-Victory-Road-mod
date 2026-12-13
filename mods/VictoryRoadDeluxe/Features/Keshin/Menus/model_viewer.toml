@@ -3,7 +3,6 @@ type = "VRFW.Menu.Input"
 # the right stick press (keyboard P, the key the screen's R3 already takes) opens it on an aura tab whose model shows.
 # The key reaches the screen as an input row of the list's input layers (the retail FUNC4 rows' layers), taken in
 # OnFunction: never polled (key-hosts.md).
-schema = 1
 
 [[VRFW.Menu.InputAction]]
 id = "VictoryRoadDeluxe.ModelViewer.Open"
@@ -21,7 +20,6 @@ focus = "model"
 
 [[VRFW.Menu.InputAction.embed]]
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.Menu.InputAction.embed.VRFW.MenuPatch]]
 menu = "ability_list_menu"
@@ -33,83 +31,93 @@ add_commands = [
 
 [[VRFW.Menu.InputAction.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 # the input action's label (key settings)
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerAction"
-text.en = "Skills: view the model"
-text.es = "Habilidades: ver el modelo"
-text.fr = "Compétences : voir le modèle"
-text.de = "Fähigkeiten: Modell ansehen"
-text.it = "Abilità: guarda il modello"
-text.pt = "Habilidades: ver o modelo"
-text.ja = "スキル: モデルを見る"
-text.zh_hans = "技能: 查看模型"
-text.zh_hant = "技能: 查看模型"
+text = {
+  en = "Skills: view the model",
+  es = "Habilidades: ver el modelo",
+  fr = "Compétences : voir le modèle",
+  de = "Fähigkeiten: Modell ansehen",
+  it = "Abilità: guarda il modello",
+  pt = "Habilidades: ver o modelo",
+  ja = "スキル: モデルを見る",
+  zh_hans = "技能: 查看模型",
+  zh_hant = "技能: 查看模型",
+}
 
 # the viewer's guide (each entry with its key glyph: B, the game's model-turn glyph, LT, RT)
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerBack"
-text.en = "Back"
-text.es = "Atrás"
-text.fr = "Retour"
-text.de = "Zurück"
-text.it = "Indietro"
-text.pt = "Voltar"
-text.ja = "戻る"
-text.zh_hans = "返回"
-text.zh_hant = "返回"
+text = {
+  en = "Back",
+  es = "Atrás",
+  fr = "Retour",
+  de = "Zurück",
+  it = "Indietro",
+  pt = "Voltar",
+  ja = "戻る",
+  zh_hans = "返回",
+  zh_hant = "返回",
+}
 
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerTurn"
-text.en = "Turn"
-text.es = "Girar"
-text.fr = "Tourner"
-text.de = "Drehen"
-text.it = "Ruota"
-text.pt = "Girar"
-text.ja = "回転"
-text.zh_hans = "旋转"
-text.zh_hant = "旋轉"
+text = {
+  en = "Turn",
+  es = "Girar",
+  fr = "Tourner",
+  de = "Drehen",
+  it = "Ruota",
+  pt = "Girar",
+  ja = "回転",
+  zh_hans = "旋转",
+  zh_hant = "旋轉",
+}
 
 # the turn entry's glyph: the game's model-turn markup (pad stick, mouse drag; the device in use)
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerTurnGlyph"
-text.en = "<FCMD_MENU_CHARA_ROT>"
-text.es = "<FCMD_MENU_CHARA_ROT>"
-text.fr = "<FCMD_MENU_CHARA_ROT>"
-text.de = "<FCMD_MENU_CHARA_ROT>"
-text.it = "<FCMD_MENU_CHARA_ROT>"
-text.pt = "<FCMD_MENU_CHARA_ROT>"
-text.ja = "<FCMD_MENU_CHARA_ROT>"
-text.zh_hans = "<FCMD_MENU_CHARA_ROT>"
-text.zh_hant = "<FCMD_MENU_CHARA_ROT>"
+text = {
+  en = "<FCMD_MENU_CHARA_ROT>",
+  es = "<FCMD_MENU_CHARA_ROT>",
+  fr = "<FCMD_MENU_CHARA_ROT>",
+  de = "<FCMD_MENU_CHARA_ROT>",
+  it = "<FCMD_MENU_CHARA_ROT>",
+  pt = "<FCMD_MENU_CHARA_ROT>",
+  ja = "<FCMD_MENU_CHARA_ROT>",
+  zh_hans = "<FCMD_MENU_CHARA_ROT>",
+  zh_hant = "<FCMD_MENU_CHARA_ROT>",
+}
 
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerZoomOut"
-text.en = "Zoom out"
-text.es = "Alejar"
-text.fr = "Dézoomer"
-text.de = "Herauszoomen"
-text.it = "Allontana"
-text.pt = "Afastar"
-text.ja = "縮小"
-text.zh_hans = "缩小"
-text.zh_hant = "縮小"
+text = {
+  en = "Zoom out",
+  es = "Alejar",
+  fr = "Dézoomer",
+  de = "Herauszoomen",
+  it = "Allontana",
+  pt = "Afastar",
+  ja = "縮小",
+  zh_hans = "缩小",
+  zh_hant = "縮小",
+}
 
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.ModelViewerZoomIn"
-text.en = "Zoom in"
-text.es = "Acercar"
-text.fr = "Zoomer"
-text.de = "Hineinzoomen"
-text.it = "Avvicina"
-text.pt = "Aproximar"
-text.ja = "拡大"
-text.zh_hans = "放大"
-text.zh_hant = "放大"
+text = {
+  en = "Zoom in",
+  es = "Acercar",
+  fr = "Zoomer",
+  de = "Hineinzoomen",
+  it = "Avvicina",
+  pt = "Aproximar",
+  ja = "拡大",
+  zh_hans = "放大",
+  zh_hant = "放大",
+}
 
 # the list guide entry's glyph «RS» (its text id is the footer prompt's icon; model_viewer.lua): the key tag of the
 # action, as the player bound it
@@ -135,7 +143,6 @@ screens = ["ability_list_menu"]
 
 [[VRFW.Menu.InputAction.embed]]
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.Menu.InputAction.embed.VRFW.MenuPatch]]
 menu = "ability_list_menu"
@@ -147,60 +154,66 @@ add_commands = [
 
 [[VRFW.Menu.InputAction.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 # the input action's label (key settings)
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.KeshinArmourAction"
-text.en = "Skills: Armourfied Keshin / Keshin"
-text.es = "Habilidades: Armadura / Keshin"
-text.fr = "Compétences : Armure Keshin / Keshin"
-text.de = "Fähigkeiten: Keshin-Rüstung / Keshin"
-text.it = "Abilità: Armatura Keshin / Keshin"
-text.pt = "Habilidades: Armadura de Keshin / Keshin"
-text.ja = "スキル: 化身アームド / 化身"
-text.zh_hans = "技能: 化身武装 / 化身"
-text.zh_hant = "技能: 化身武裝 / 化身"
+text = {
+  en = "Skills: Armourfied Keshin / Keshin",
+  es = "Habilidades: Armadura / Keshin",
+  fr = "Compétences : Armure Keshin / Keshin",
+  de = "Fähigkeiten: Keshin-Rüstung / Keshin",
+  it = "Abilità: Armatura Keshin / Keshin",
+  pt = "Habilidades: Armadura de Keshin / Keshin",
+  ja = "スキル: 化身アームド / 化身",
+  zh_hans = "技能: 化身武装 / 化身",
+  zh_hant = "技能: 化身武裝 / 化身",
+}
 
 # the guide entry while the keshin shows
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.KeshinArmourShow"
-text.en = "View Armourfied Keshin"
-text.es = "Ver Armadura"
-text.fr = "Voir l'Armure Keshin"
-text.de = "Keshin-Rüstung ansehen"
-text.it = "Vedi Armatura Keshin"
-text.pt = "Ver Armadura de Keshin"
-text.ja = "化身アームドを見る"
-text.zh_hans = "查看化身武装"
-text.zh_hant = "查看化身武裝"
+text = {
+  en = "View Armourfied Keshin",
+  es = "Ver Armadura",
+  fr = "Voir l'Armure Keshin",
+  de = "Keshin-Rüstung ansehen",
+  it = "Vedi Armatura Keshin",
+  pt = "Ver Armadura de Keshin",
+  ja = "化身アームドを見る",
+  zh_hans = "查看化身武装",
+  zh_hant = "查看化身武裝",
+}
 
 # the guide entry while the armour shows
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.KeshinArmourBack"
-text.en = "View Keshin"
-text.es = "Ver Keshin"
-text.fr = "Voir le Keshin"
-text.de = "Keshin ansehen"
-text.it = "Vedi Keshin"
-text.pt = "Ver Keshin"
-text.ja = "化身を見る"
-text.zh_hans = "查看化身"
-text.zh_hant = "查看化身"
+text = {
+  en = "View Keshin",
+  es = "Ver Keshin",
+  fr = "Voir le Keshin",
+  de = "Keshin ansehen",
+  it = "Vedi Keshin",
+  pt = "Ver Keshin",
+  ja = "化身を見る",
+  zh_hans = "查看化身",
+  zh_hant = "查看化身",
+}
 
 # the guide entry while the keshin shows on the skill board's Keshin picker (the player in its armour shows first)
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.KeshinArmourPlayer"
-text.en = "View Player"
-text.es = "Ver jugador"
-text.fr = "Voir le joueur"
-text.de = "Spieler ansehen"
-text.it = "Vedi giocatore"
-text.pt = "Ver jogador"
-text.ja = "選手を見る"
-text.zh_hans = "查看球员"
-text.zh_hant = "查看球員"
+text = {
+  en = "View Player",
+  es = "Ver jugador",
+  fr = "Voir le joueur",
+  de = "Spieler ansehen",
+  it = "Vedi giocatore",
+  pt = "Ver jogador",
+  ja = "選手を見る",
+  zh_hans = "查看球员",
+  zh_hant = "查看球員",
+}
 
 # the guide entry's glyph (its text id is the footer prompt's icon): the key tag of the action, as the player bound it
 [[VRFW.Menu.InputAction.embed.add]]

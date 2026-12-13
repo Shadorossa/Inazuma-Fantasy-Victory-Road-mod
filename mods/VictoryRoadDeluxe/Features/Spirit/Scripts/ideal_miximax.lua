@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- Awakenings that need an ideal miximax (`VictoryRoadDeluxe.Awakening.IdealMiximax` declarations, owner 2026-12-03):
 -- only a card with at least one saved ideal fusion (the framework's `best_match`, or an overdrive) may hold one in its
 -- Spirit or Mix slot; when the awakening starts in a match, one of the card's ideal fusions is picked at random and

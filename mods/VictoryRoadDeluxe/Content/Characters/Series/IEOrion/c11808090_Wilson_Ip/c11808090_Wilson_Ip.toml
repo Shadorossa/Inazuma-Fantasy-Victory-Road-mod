@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Wilson_Ip"
+tags = ["wall", "trickster"]
+
+[edit.model]
+colours = { hair = "#3E4649", face = "#FDC7A1", iris = "#000000", skin = "#FCC7A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 217, control = 198, technique = 180, pressure = 173, physical = 205, intelligence = 166, agility = 247, freedom = 150 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.The_Stinger" = 13,
+  "VR.Technique.Clone_Block" = 20,
+  "VR.Technique.Shadow_Catch" = 30,
+  "VR.Technique.Bridge_To_Nowhere" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Double Guard",
+  es = "Guardia doble",
+  fr = "Garde double",
+  de = "Doppelte Deckung",
+  it = "Doppia guardia",
+  pt = "Guarda dupla",
+  ja = "二重の構え",
+  zh_hans = "双重守势",
+  zh_hant = "雙重守勢",
+}
+effects = { physical = "+2%", to = "team" }

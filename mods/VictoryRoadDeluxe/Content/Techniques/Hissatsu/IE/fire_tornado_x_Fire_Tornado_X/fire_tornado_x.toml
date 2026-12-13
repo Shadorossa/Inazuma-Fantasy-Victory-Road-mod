@@ -1,32 +1,56 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Fire Tornado X (owner 2026-11-23): Tornado de fuego (whs00030) in the red and white of Mano Celestial X (whk00530).
 # Its numbers (power, TP, recast, growth), element and category are its base's; only its look and name are its own: its
 # cut-in is Fire Tornado's (Animations/fire_tornado_x.toml) with the recoloured effect object of
 # Effects/fire_tornado_x.toml. Nobody learns it: its manual is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
 [[add]]
-id = "fire_tornado_x"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Fire_Tornado_X"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 element = "fire"
-event = "VictoryRoadDeluxe.fire_tornado_x"
-name.en = "Fire Tornado X"
-name.es = "Tornado de Fuego X"
-name.fr = "Tornade de feu X"
-name.de = "Feuertornado X"
-name.it = "Tornado di Fuoco X"
-name.pt = "Furacão de Fogo X"
-name.ja = "ファイアトルネードＸ"
-name.zh_hans = "烈焰龙卷风X"
-name.zh_hant = "烈焰龍捲風X"
-description.en = "Unleash a shot from midair in the red and white light\nof God Hand X. The blazing ball pierces straight to the goal."
-description.es = "Elévate alto en el cielo con un tornado rojo y blanco.\nLa luz de la Mano celestial X atraviesa la portería."
-description.fr = "Tir lancé depuis les airs dans la lumière rouge et blanche\nde la Main céleste X. La balle transperce le but."
-description.de = "Schuss aus der Luft im rot-weißen Licht der Himmelshand X.\nDer leuchtende Ball trifft das Tor."
-description.it = "Tiro eseguito a mezz'aria nella luce rossa e bianca\ndella Mano di Luce X. Il pallone squarcia la rete."
-description.pt = "Um tornado vermelho e branco que ascende aos céus.\nA luz da Mão Fantasma X incendeia o gol."
-description.ja = "天高く舞い上がる　紅白のトルネード。\nゴッドハンドＸの光で　ゴールを撃ち抜く。"
-description.zh_hans = "在神之手X的红白光芒中从空中射门。\n足球缠绕着光芒直奔球门。"
-description.zh_hant = "在神之手X的紅白光芒中從空中射門。\n纏繞光芒的球直奔球門。"
+event = "VictoryRoadDeluxe.Technique.Fire_Tornado_X"
+name = {
+  en = "Fire Tornado X",
+  es = "Tornado de Fuego X",
+  fr = "Tornade de feu X",
+  de = "Feuertornado X",
+  it = "Tornado di Fuoco X",
+  pt = "Furacão de Fogo X",
+  ja = "ファイアトルネードＸ",
+  zh_hans = "烈焰龙卷风X",
+  zh_hant = "烈焰龍捲風X",
+}
+description = {
+  en = "Unleash a shot from midair in the red and white light\nof God Hand X. The blazing ball pierces straight to the goal.",
+  es = "Elévate alto en el cielo con un tornado rojo y blanco.\nLa luz de la Mano celestial X atraviesa la portería.",
+  fr = "Tir lancé depuis les airs dans la lumière rouge et blanche\nde la Main céleste X. La balle transperce le but.",
+  de = "Schuss aus der Luft im rot-weißen Licht der Himmelshand X.\nDer leuchtende Ball trifft das Tor.",
+  it = "Tiro eseguito a mezz'aria nella luce rossa e bianca\ndella Mano di Luce X. Il pallone squarcia la rete.",
+  pt = "Um tornado vermelho e branco que ascende aos céus.\nA luz da Mão Fantasma X incendeia o gol.",
+  ja = "天高く舞い上がる　紅白のトルネード。\nゴッドハンドＸの光で　ゴールを撃ち抜く。",
+  zh_hans = "在神之手X的红白光芒中从空中射门。\n足球缠绕着光芒直奔球门。",
+  zh_hant = "在神之手X的紅白光芒中從空中射門。\n纏繞光芒的球直奔球門。",
+}
+
+# The effect object of Fire Tornado X (Hissatsu/fire_tornado_x.toml): ev60860030, a recoloured copy of Tornado de
+# fuego's cut-in object ev60000300 in the palette of Mano Celestial X (whk00530, cut-in object ev63005300).
+# the flame waves, the tornado's inner swirls, the red glow and the fire particles take the red of the hand's balls
+# the yellow glow takes the white of the hit light
+# the kick rings take the pale hit ring's colour
+# the red screen tint takes the hue and saturation of the blue backdrop, at its own darkness
+[add.effect]
+
+[add.effect.colors]
+MA_c00_aura_tamaY_02 = { color = [0.033, 0.07, 0.15] }
+_640_aura_tamaY_01 = { hue = 0.0, saturation = 0.0 }
+ring = { hue = 25.2, pieces = ["_101_leg_ring01", "_280_hit_ring01"], saturation = 0.338, value = 0.947 }
+wave = { hue = 0.0, pieces = ["_235_uzu_02_b", "_281_uzu_01_b", "_325_aura_tamaR_01", "_461_ball_wave_02", "_505_ball_wave_01", "_685_aura_wave_2", "_730_aura_wave_01", "particles"] }
+whs0001_ef_01 = { hue = 0.0, saturation = 1.164, value = 1.003 }
+whs0001_ef_02 = { hue = 0.0, saturation = 1.095, value = 1.003 }
+whs0001_ef_04 = { hue = 0.0, saturation = 1.277, value = 1.0 }
+whs0001_ef_12 = { hue = 0.0, saturation = 1.003, value = 1.006 }
+whs0001_ef_14 = { hue = 359.3, saturation = 0.405, value = 0.918 }
+whs0001_ef_15 = { hue = 0.0, saturation = 1.0, value = 1.003 }
+whs0001_ef_17 = { hue = 0.0, saturation = 0.0, value = 1.006 }

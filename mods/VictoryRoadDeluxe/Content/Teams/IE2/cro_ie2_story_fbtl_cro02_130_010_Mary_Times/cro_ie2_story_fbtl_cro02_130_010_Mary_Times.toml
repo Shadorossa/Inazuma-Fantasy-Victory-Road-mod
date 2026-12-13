@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie2_1300"
-key = "evt_te_097672"
-
-[[edit]]
-id = "cro_ie2_story_fbtl_cro02_130_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00280 = 41, whk00200 = 41, whk00160 = 86 }  # Table-Turner, Tsunami Wall, Wild Claw
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whs00460 = 41, whd00130 = 75, whd00490 = 90 }  # Tsunami Boost, Spinning Cut, Whale Guard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 41, who00070 = 75, whk00090 = 78, whd00330 = 85 }  # Killer Slide, Scorching Tackle, Pressure Punch, Fake Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00400 = 41, whk00110 = 75, whk00020 = 82, whd00100 = 91 }  # No Escape, Toughness Block, Power Shield, Sumo Stomp
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00030 = 41, who00030 = 73, who00230 = 78, whd00330 = 83 }  # Coil Turn, Whirlwind Twister, Moonsault, Fake Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00360 = 41, who00090 = 41, who00320 = 83, who00230 = 95 }  # Triple Dash, Rodeo Clown, Bubble Gum, Moonsault
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00090 = 41, whd00210 = 41, who00210 = 77, whd00070 = 82 }  # Phantom Shot, Blade Attack, Foul Offence, Cyclone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00320 = 41, whd00410 = 84, who00340 = 96 }  # Bubble Gum, Flame Dance, Armadillo Circus
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00410 = 41, who00320 = 73, whd00140 = 80, who00390 = 90 }  # Flame Dance, Bubble Gum, Defence Scan, Mole Shuffle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00720 = 41, whs00100 = 41, whs00570 = 76, who00190 = 87 }  # Eagle Buster, Hawk Shot, Heel Kick, Monkey Turn
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00300 = 41, who00080 = 41, whs00210 = 74, whs00720 = 89 }  # Shine Drive, Zigzag Spark, Cross Drive, Eagle Buster
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whk00370 = 41, who00030 = 76, whk00180 = 80, whk00200 = 93 }  # Swan Dive, Whirlwind Twister, Mistral, Tsunami Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00190 = 41, whd00220 = 41, whs00360 = 77, whd00400 = 104 }  # Monkey Turn, About Face, Dirt Ball, No Escape
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00330 = 41, whs00240 = 41, who00140 = 74, who00390 = 94 }  # Tarzan Kick, Condor Dive, Bewildered, Mole Shuffle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00100 = 41, who00110 = 41, whd00040 = 76, whd00340 = 87 }  # Sumo Stomp, Super Armadillo, Earthquake, Volcano Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00040 = 41, who00300 = 74, whs00300 = 79, whs00730 = 92 }  # Wrath Shot, Double Touch, Shine Drive, Butterfly Trance
+based_on = "VR.Team.Mary_Times"
+changes = [
+  { card = "VR.Character.Rocky_Black", level = "+2", techniques = { "VR.Technique.Table_Turner" = 41, "VR.Technique.Tsunami_Wall" = 41, "VR.Technique.Wild_Claw" = 86 } },
+  { card = "VR.Character.Hurley_Kane@IE2", level = "+3", techniques = { "VR.Technique.Tsunami_Boost" = 41, "VR.Technique.Spinning_Cut" = 75, "VR.Technique.Whale_Guard" = 90 } },
+  { card = "VR.Character.Hector_Redding", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 41, "VR.Technique.Scorching_Tackle" = 75, "VR.Technique.Pressure_Punch" = 78, "VR.Technique.Fake_Bomber" = 85 } },
+  { card = "VR.Character.Victor_Hills", level = "+0", techniques = { "VR.Technique.No_Escape" = 41, "VR.Technique.Toughness_Block" = 75, "VR.Technique.Power_Shield" = 82, "VR.Technique.Sumo_Stomp" = 91 } },
+  { card = "VR.Character.Chad_Taylor", level = "+0", techniques = { "VR.Technique.Coil_Turn" = 41, "VR.Technique.Whirlwind_Twister" = 73, "VR.Technique.Moonsault" = 78, "VR.Technique.Fake_Bomber" = 83 } },
+  { card = "VR.Character.Joston_Easton", level = "+0", techniques = { "VR.Technique.Triple_Dash" = 41, "VR.Technique.Rodeo_Clown" = 41, "VR.Technique.Bubble_Gum" = 83, "VR.Technique.Moonsault" = 95 } },
+  { card = "VR.Character.Mackenzie_Fordline", level = "+0", techniques = { "VR.Technique.Phantom_Shot" = 41, "VR.Technique.Blade_Attack" = 41, "VR.Technique.Foul_Offence" = 77, "VR.Technique.Cyclone" = 82 } },
+  { card = "VR.Character.Dora_Delight", level = "+0", techniques = { "VR.Technique.Bubble_Gum" = 41, "VR.Technique.Flame_Dance" = 84, "VR.Technique.Armadillo_Circus" = 96 } },
+  { card = "VR.Character.Cadence_Soundtown@IE2", level = "+1", techniques = { "VR.Technique.Flame_Dance" = 41, "VR.Technique.Bubble_Gum" = 73, "VR.Technique.Defence_Scan" = 80, "VR.Technique.Mole_Shuffle" = 90 } },
+  { card = "VR.Character.Tom_Contented", level = "+0", techniques = { "VR.Technique.Eagle_Buster" = 41, "VR.Technique.Hawk_Shot" = 41, "VR.Technique.Heel_Kick" = 76, "VR.Technique.Monkey_Turn" = 87 } },
+  { card = "VR.Character.Spring_Millpond", level = "+2", techniques = { "VR.Technique.Shine_Drive" = 41, "VR.Technique.Zigzag_Spark" = 41, "VR.Technique.Cross_Drive" = 74, "VR.Technique.Eagle_Buster" = 89 } },
+  { card = "VR.Character.Gaston_Cooley", level = "+1", techniques = { "VR.Technique.Swan_Dive" = 41, "VR.Technique.Whirlwind_Twister" = 76, "VR.Technique.Mistral" = 80, "VR.Technique.Tsunami_Wall" = 93 } },
+  { card = "VR.Character.Bevan_Breakfast", level = "+0", techniques = { "VR.Technique.Monkey_Turn" = 41, "VR.Technique.About_Face" = 41, "VR.Technique.Dirt_Ball" = 77, "VR.Technique.No_Escape" = 104 } },
+  { card = "VR.Character.Jack_Griddle", level = "+0", techniques = { "VR.Technique.Tarzan_Kick" = 41, "VR.Technique.Condor_Dive" = 41, "VR.Technique.Bewildered" = 74, "VR.Technique.Mole_Shuffle" = 94 } },
+  { card = "VR.Character.Stan_Andagi", level = "+0", techniques = { "VR.Technique.Sumo_Stomp" = 41, "VR.Technique.Super_Armadillo" = 41, "VR.Technique.Earthquake" = 76, "VR.Technique.Volcano_Cut" = 87 } },
+  { card = "VR.Character.Coral_Talent", level = "+0", techniques = { "VR.Technique.Wrath_Shot" = 41, "VR.Technique.Double_Touch" = 74, "VR.Technique.Shine_Drive" = 79, "VR.Technique.Butterfly_Trance" = 92 } },
+]

@@ -1,106 +1,15 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_2400_1"
-key = "evt_te_031611"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_140_110"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00760 = 48, whk01070 = 56, whd00810 = 68, whk00240 = 94 }  # Combustion Catch, Jumping Whack, Pancake Defence, Mugen the Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00900 = 68, who00430 = 78, whd01020 = 93, whd00720 = 48 }  # Mystic Mist, Southern Cross, Jungle Jam, Mystifying Mist
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01060 = 48, whs02240 = 48, who00810 = 80, whs02160 = 114 }  # Goopy Gloopy Goo, Dough Ray Me, Dance on Air, Fire Tornado TC
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00730 = 48, who00780 = 72, whd00840 = 103 }  # Hunter's Net, Blast Mine, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 48, who00870 = 61, whd01020 = 108 }  # Jumbo Sandwich, Acrobatic Keep, Jungle Jam
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01570 = 48, who00730 = 64, whs01050 = 92, who00850 = 99 }  # Fortissimo, Hey Presto, Emperor Penguin No. 3, Athena's Anthem
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00870 = 48, whs01500 = 72, who00840 = 91 }  # Acrobatic Keep, Katana Kick, Rising Dragon
-
-[[edit.member]]
-slot = 8
-patch = true
-level_offset = 0
-moves = { whs01470 = 48, whs01580 = 64, whs01760 = 94, whs02180 = 109 }  # Doomsword Slash, Doom Dive Drive, Fire Tornado DD, Great Blaster
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00400 = 48, who01050 = 89, whs01690 = 104 }  # Emperor Penguin No. 2, In-Line Stampede, Dark Energy Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01650 = 48, who00170 = 62, who00870 = 77, whs00960 = 92 }  # Sidewinder, Mole Fake, Acrobatic Keep, Tiger Drive
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_140_110"
-
-[[edit.member]]
-patch = true
-moves = { whk00760 = 48, whk01070 = 56, whd00810 = 68, whk00240 = 94 }  # Combustion Catch, Jumping Whack, Pancake Defence, Mugen the Hand
-aura = "wkk00250"
-mix = "wmm00150"
-
-[[edit.member]]
-patch = true
-moves = { whd00900 = 68, who00430 = 78, whd01020 = 93, whd00720 = 48 }  # Mystic Mist, Southern Cross, Jungle Jam, Mystifying Mist
-aura = "wkd00650"
-mix = "wmm00110"
-
-[[edit.member]]
-patch = true
-moves = { whd01060 = 48, whs02240 = 48, who00810 = 80, whs02160 = 114 }  # Goopy Gloopy Goo, Dough Ray Me, Dance on Air, Fire Tornado TC
-aura = "wkd00700"
-
-[[edit.member]]
-slot = 5
-patch = true
-moves = { whs01570 = 48, who00730 = 64, whs01050 = 92, who00850 = 99 }  # Fortissimo, Hey Presto, Emperor Penguin No. 3, Athena's Anthem
-aura = "wks00030"
-mix = "wmm00040"
-
-[[edit.member]]
-patch = true
-moves = { who00870 = 48, whs01500 = 72, who00840 = 91 }  # Acrobatic Keep, Katana Kick, Rising Dragon
-aura = "wks00050"
-mix = "wmm00090"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { whs01470 = 48, whs01580 = 64, whs01760 = 94, whs02180 = 109 }  # Doomsword Slash, Doom Dive Drive, Fire Tornado DD, Great Blaster
-aura = "wks00020"
-mix = "wmm00060"
+based_on = "VR.Team.Knights_Of_The_Round_Table_2"
+changes = [
+  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+0", techniques = { "VR.Technique.Combustion_Catch" = 48, "VR.Technique.Jumping_Whack" = 56, "VR.Technique.Pancake_Defence" = 68, "VR.Technique.Mugen_The_Hand" = 94 }, spirit = "VR.Keshin.Atlas", miximax = "VR.Miximax.Mix_N_Match_Liu_Bei" },
+  { card = "VR.Character.Gabriel_Garcia@GO1", level = "+0", techniques = { "VR.Technique.Mystic_Mist" = 68, "VR.Technique.Southern_Cross" = 78, "VR.Technique.Jungle_Jam" = 93, "VR.Technique.Mystifying_Mist" = 48 }, spirit = "VR.Keshin.Brynhildr", miximax = "VR.Miximax.Mix_N_Match_Joan" },
+  { card = "VR.Character.Goldie_Lemmon@GO2", level = "+0", techniques = { "VR.Technique.Goopy_Gloopy_Goo" = 48, "VR.Technique.Dough_Ray_Me" = 48, "VR.Technique.Dance_On_Air" = 80, "VR.Technique.Fire_Tornado_Tc" = 114 }, spirit = "VR.Keshin.Amaterasu" },
+  { card = "VR.Character.Aitor_Cazador@GO1", level = "+0", techniques = { "VR.Technique.Hunters_Net" = 48, "VR.Technique.Blast_Mine" = 72, "VR.Technique.Spatial_Portal" = 103 } },
+  { card = "VR.Character.Sor@GO2", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 48, "VR.Technique.Acrobatic_Keep" = 61, "VR.Technique.Jungle_Jam" = 108 } },
+  { card = "VR.Character.Riccardo_Di_Rigo@GO1", level = "+0", techniques = { "VR.Technique.Fortissimo" = 48, "VR.Technique.Hey_Presto" = 64, "VR.Technique.Emperor_Penguin_No_3" = 92, "VR.Technique.Athenas_Anthem" = 99 }, spirit = "VR.Keshin.Maestro", miximax = "VR.Miximax.Mix_N_Match_Nobunaga" },
+  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+0", techniques = { "VR.Technique.Acrobatic_Keep" = 48, "VR.Technique.Katana_Kick" = 72, "VR.Technique.Rising_Dragon" = 91 }, spirit = "VR.Keshin.Musashi", miximax = "VR.Miximax.Mix_N_Match_FLC_Sakamoto" },
+  { card = "VR.Character.Victor_Blade@GO1", level = "+0", techniques = { "VR.Technique.Doomsword_Slash" = 48, "VR.Technique.Doom_Dive_Drive" = 64, "VR.Technique.Fire_Tornado_DD" = 94, "VR.Technique.Great_Blaster" = 109 }, spirit = "VR.Keshin.Lancelot", miximax = "VR.Miximax.Mix_N_Match_FLC_Okita" },
+  { card = "VR.Character.Lucian_Dark", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 48, "VR.Technique.In_Line_Stampede" = 89, "VR.Technique.Dark_Energy_Star" = 104 } },
+  { card = "VR.Character.Michael_Ballzack", level = "+0", techniques = { "VR.Technique.Sidewinder" = 48, "VR.Technique.Mole_Fake" = 62, "VR.Technique.Acrobatic_Keep" = 77, "VR.Technique.Tiger_Drive" = 92 } },
+]

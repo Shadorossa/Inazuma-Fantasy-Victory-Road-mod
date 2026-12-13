@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 8
-roster = "exact"
 name = "Los Fuego Helado"
-[[add.member]]
-card = "c01010530"
-loadout = 0  # Max Hurt · GK
-[[add.member]]
-card = "c01010570"
-loadout = 0  # Carter Nightly · DF
-[[add.member]]
-card = "c01010540"
-loadout = 0  # Dexter Raleigh · DF
-[[add.member]]
-card = "c01010580"
-loadout = 0  # Daley Switcher · MF
-[[add.member]]
-card = "c11500420"
-loadout = 0  # Amadeus Lyland · FW
+members = [
+  { card = "VR.Character.Max_Hurt", techniques = "own" },
+  { card = "VR.Character.Carter_Nightly", techniques = "own" },
+  { card = "VR.Character.Dexter_Raleigh", techniques = "own" },
+  { card = "VR.Character.Daley_Switcher", techniques = "own" },
+  { card = "VR.Character.Amadeus_Lyland", techniques = "own" },
+]

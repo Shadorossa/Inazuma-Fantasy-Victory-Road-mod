@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar03"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_4"
 
-[edit.moves]
-whs00300 = 1  # Shine Drive
-who00070 = 1  # Scorching Tackle
-whd00610 = 1  # Racing Flame
-whs02750 = 11  # Fire Tornado A
-
-[[edit.cards]]
-id = "edit_avatar03"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Shine_Drive" = 1,
+  "VR.Technique.Scorching_Tackle" = 1,
+  "VR.Technique.Racing_Flame" = 1,
+  "VR.Technique.Fire_Tornado_A" = 11,
+}

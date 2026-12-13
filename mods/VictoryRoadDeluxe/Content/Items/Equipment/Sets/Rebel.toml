@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Rebel"
+name = {
+  en = "Rebel",
+  es = "Rebelde",
+  fr = "Rebelle",
+  de = "Rebell",
+  it = "Ribelle",
+  pt = "Rebelde",
+  ja = "反逆",
+  zh_hans = "叛逆",
+  zh_hant = "叛逆",
+}
+
+[[add.tier]]
+worn = 2
+stats = { kick = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { pressure = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { stats = { value = "+5%", of = ["kick", "pressure"] }, if = { score = "losing" } } }

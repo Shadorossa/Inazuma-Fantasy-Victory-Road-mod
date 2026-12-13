@@ -1,0 +1,42 @@
+type = "VRFW.Series"
+# The «Inazuma Eleven Strikers» series (docs/framework/series.md; files name it VictoryRoadDeluxe.Series.IEStrikers),
+# after SD: a team series, its members are the cards, players and staff, of the four Strikers teams
+# (Content/Teams/IEStrikers, owner 2026-11-26). A member stays a member of its own series too: the same card is listed in
+# its own series' tab and in the Strikers tab of the bank and of the player album, never a second copy. Its album tab
+# sits on page 2 of the «Juego» bar after SD; its «Equipo» pages are its four teams. The icon is its own tab icon
+# (icon.png and icon_off.png beside this file), the one of its free-match tab too. A team series makes no belong team.
+
+[[add]]
+name = {
+  en = "Inazuma Eleven Strikers",
+  es = "Inazuma Eleven Strikers",
+  fr = "Inazuma Eleven Strikers",
+  de = "Inazuma Eleven Strikers",
+  it = "Inazuma Eleven Strikers",
+  pt = "Inazuma Eleven Strikers",
+  ja = "イナズマイレブン ストライカーズ",
+  zh_hans = "闪电十一人 Strikers",
+  zh_hant = "閃電十一人 Strikers",
+}
+order = 160
+teams = [
+    "VictoryRoadDeluxe.Team.Ct_Ft_Inazuma_Best_Eleven",
+    "VictoryRoadDeluxe.Team.Ct_Ft_Inazuma_Battle_Eleven",
+    "VictoryRoadDeluxe.Team.Ct_Ft_Girls_Team",
+    "VictoryRoadDeluxe.Team.Ct_Ft_Sekai_Senbatsu",
+]
+album_page = 2
+
+# Its free-match tab (tab `strikers`, page 1 after Cross): its new teams, Inazuma Best Eleven first (`free_match` in each
+# team's file), each a new game copied from the generic free match and opened by the first Chronicle piece; classes
+# INAZUMA (6), LETHAL ZONE (7), LEGENDARY HERO (9) and the anniversary battle (8, its level from options.toml) while a
+# Strikers saga week opens it.
+[add.free_match]
+template = "VR.Match.Young_Inazuma"
+unlock = "VR.Match.Royal_Academy_Is_Here"
+difficulties = [
+  { difficulty = 6, level = 50 },
+  { difficulty = 7, level = 99 },
+  { difficulty = 8 },
+  { difficulty = 9, level = 200 },
+]

@@ -1,37 +1,40 @@
 type = "VRFW.Hissatsu"
 read_order = "Chronicle"
-schema = 3
 # Final Phoenix: a fire shot fused from Fénix (whs00410, ev60_00410) and Tornado dragón's fire tornado (whs00350, ev60_00350; no dragon); power 100-640, TP 100 (the 640 tier's).
 
 [[add]]
-id = "final_phoenix"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00410"
+id = "Final_Phoenix"
+series = "VR.Series.IE"
+base = "VR.Technique.The_Phoenix"
+growth_type = "infinity_s"
 manual = true
 users = 3
 partners = []
 element = "fire"
-power_min = 100
-power_max = 640
+power = { min = 100, max = 640 }
 tp = 100
-name.en = "Final Phoenix"
-name.es = "Fénix final"
-name.fr = "Phénix final"
-name.de = "Finaler Phönix"
-name.it = "Fenice finale"
-name.pt = "Fénix final"
-name.ja = "ファイナルフェニックス"
-name.zh_hans = "终极凤凰"
-name.zh_hant = "終極鳳凰"
-description.en = "Rise in a fire tornado and strike:\na blazing phoenix chases the ball."
-description.es = "Sube en un tornado de fuego y remata:\nun fénix en llamas persigue el balón."
-description.fr = "Monte dans une tornade de feu et frappe :\nun phénix ardent poursuit le ballon."
-description.de = "Steig im Feuertornado auf und schieß:\nein brennender Phönix jagt dem Ball nach."
-description.it = "Sali in un tornado di fuoco e tira:\nuna fenice ardente insegue il pallone."
-description.pt = "Suba num tornado de fogo e chute:\numa fênix em chamas persegue a bola."
-description.ja = "炎の竜巻で舞い上がりシュート！\n燃える不死鳥がボールを追う！"
-description.zh_hans = "乘火焰龙卷升空射门，\n燃烧的凤凰紧追足球。"
-description.zh_hant = "乘火焰龍捲升空射門，\n燃燒的鳳凰緊追足球。"
+name = {
+  en = "Final Phoenix",
+  es = "Fénix final",
+  fr = "Phénix final",
+  de = "Finaler Phönix",
+  it = "Fenice finale",
+  pt = "Fénix final",
+  ja = "ファイナルフェニックス",
+  zh_hans = "终极凤凰",
+  zh_hant = "終極鳳凰",
+}
+description = {
+  en = "Rise in a fire tornado and strike:\na blazing phoenix chases the ball.",
+  es = "Sube en un tornado de fuego y remata:\nun fénix en llamas persigue el balón.",
+  fr = "Monte dans une tornade de feu et frappe :\nun phénix ardent poursuit le ballon.",
+  de = "Steig im Feuertornado auf und schieß:\nein brennender Phönix jagt dem Ball nach.",
+  it = "Sali in un tornado di fuoco e tira:\nuna fenice ardente insegue il pallone.",
+  pt = "Suba num tornado de fogo e chute:\numa fênix em chamas persegue a bola.",
+  ja = "炎の竜巻で舞い上がりシュート！\n燃える不死鳥がボールを追う！",
+  zh_hans = "乘火焰龙卷升空射门，\n燃烧的凤凰紧追足球。",
+  zh_hant = "乘火焰龍捲升空射門，\n燃燒的鳳凰緊追足球。",
+}
   # Fénix's build-up plays first: s00 lifts the ball.
   # Then s01 rises and spins in Tornado dragón's fire tornado (its own s01, without the dragon) and kicks.
   # The ball flies with the phoenix behind it, and the last cut is seen over the shoulder of the target keeper (seat s03) and ends with the ball still about 8 m away.
@@ -54,3 +57,41 @@ cuts = [
 clips = [
     { cut = "c0080", actor = "s03", source = { event = "ev60_02780", cut = "c0700", actor = "s03" }, trim = [60, 89], warp = [[0, 0], [29, 41]], offset = [-2.2, 0.0, 4.9] },
   ]
+
+# Final Phoenix (content/techniques/final_phoenix.toml): Tornado dragón's fire tornado (ev60003500) in the rise and
+# spin cuts without its charged ball and without the dragon, its blue ball trail in the fire hue; the ball is Fénix's
+# own fire ball (ev60004100) from the rise to the flight.
+[add.effect]
+object = "ev60003500"
+id = "ev60080410"
+events = []
+
+[add.effect.colors]
+whs = { hue = 22.0, only_hues = [150.0, 290.0], pieces = ["textures", "MA_whs0092_ef_02", "MA_whs0092_ef_19", "lambert7", "MA_whs0092_ef_20", "MA_whs0092_ef_31", "MA_whs0092_ef_32", "MA_whs0092_ef_33", "MA_whs0092_ef_05", "MA_whs0092_ef_06", "MA_whs0092_ef_07", "MA_whs0092_ef_23", "MA_whs0092_ef_30", "MA_whs0092_ef_22", "Effect_FakeParticle_05", "MA_whs0092_ef_13", "MA_whs0092_ef_14", "MA_whs0092_ef_35", "MA_whs0092_ef_15", "MA_whs0092_ef_17", "MA_whs0092_ef_16", "MA_whs0092_ef_18_t2", "MA_whs0092_ef_36", "MA_whs0092_ef_37", "MA_whs0092_ef_38", "MA_whs0092_ef_18_t3", "MA_c00_leg_ring01", "MA_c00_aura_wave_f1", "Effect_FakeParLine2_01", "MA_c00_ball_abi_03", "MA_c00_aura_wave_01", "MA_c00_aura_wave_2", "MA_c00_hit_ring01", "MA_shoot_ring_a1", "MA_c00_ball_fire_01", "MA_shoot_aura_b1", "MA_c00_tubu_a01", "MA_c00_tubu_a03", "MA_c00_tubu_a04", "MA_c00_tubu_a06", "MA_c00_uzu_04_b", "MA_c00_uzu_03_b", "MA_c00_uzu_02_b", "MA_c00_uzu_01_b", "MA_c00_uzu_01_f", "MA_c00_uzu_02_f", "MA_c00_uzu_03_f", "MA_c00_uzu_04_f", "MA_whs0092_ef_24", "MA_whs0092_ef_25", "MA_whs0092_ef_26", "MA_whs0092_ef_27", "MA_whs0092_ef_21", "MA_c00_aura_tamaY_02", "MA_whs0092_ef_28_alp", "MA_whs0092_ef_29_alp", "meshes", "particles"] }
+whs_2 = { alpha = 0.0, hue = 22.0, only_hues = [150.0, 290.0], pieces = ["MA_whs0092_ef_03_alp", "MA_whs0092_ef_04_alp", "MA_whs0092_ef_04_alp1", "MA_whs0092_ef_04_alp2", "MA_whs0092_ef_10_alp", "MA_whs0092_ef_10_alp1", "MA_whs0092_ef_03_alp1", "MA_whs0092_ef_04_alp3", "MA_whs0092_ef_04_alp4", "MA_whs0092_ef_10_alp2", "MA_whs0092_ef_08_alp", "MA_whs0092_ef_08_alp2", "MA_whs0092_ef_08_alp3", "MA_whs0092_ef_08_alp1", "Effect_T1_03", "MA_c00_ball_tama_w3", "MA_c00_aura_tamaR_01", "MA_c00_aura_tamaY_01", "MA_c00_aura_tamaR_02", "MA_c00_aura_tamaY_03", "MA_c00_ball_abi_01", "MA_c00_ball_abi_02", "MA_c00_ball_wave_02"] }
+
+[[add.event_effect]]
+object = "ev60080410"
+cuts = ["c0040", "c0050"]
+clips = { c0040 = "c0300", c0050 = "c0400" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The fire ball that rises after the cross in Fénix (ev60004100, clip c0400, its frames before the phoenix opens) rides the ball through the rise, the spin and the leg swing.
+[[add.event_effect]]
+object = "ev60004100"
+actor = "ev60004100_ball"
+cuts = ["c0040", "c0050", "c0060"]
+clips = { c0040 = "c0400", c0050 = "c0400", c0060 = "c0400" }
+clip_frames = [2, 26]
+attach = { point = "point_eff", locator = "evp_eff01" }
+follow = { nodes = ["ball_pos", "PLPos_pointLight2"] }
+
+# From the frame the ball leaves the foot, the fire of the flight (clip c0900) rides the ball until the flight cut.
+[[add.event_effect]]
+object = "ev60004100"
+actor = "ev60004100_ball"
+cut = "c0060"
+offset = 15
+clips = { c0060 = "c0900" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+follow = { nodes = ["ball_pos", "PLPos_pointLight2"] }

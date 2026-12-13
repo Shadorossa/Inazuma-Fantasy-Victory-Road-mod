@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · wind
 [[edit]]
-id = "c05022810_5000"  # Bhufa
+id = "VR.Character.Bhufa@GO2_2"
 
-moves = [
-  { move = "whk01130", level = 12 },                        # Rejection
-  { move = "whk00040", level = 22 },                        # Shot Pocket
-  { move = "whk00660", level = 39 },                        # Shot Trap
-  { move = "whk00860", level = 53 },                        # All-Star
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00460", level = 1 },                         # Gargantua
-]
+[edit.model]
+colours = { hair = "#858585", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
 
-[[edit.cards]]
-id = "c05022810_5000"  # GK/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 239, control = 180, technique = 203, pressure = 257, physical = 215, intelligence = 217, agility = 255, freedom = 176 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022810_5000"
-hair = "#858585"
-face = "#C9956B"
-iris = "#000000"
-skin = "#C9956B"
+[edit.skills]
+techniques = {
+  "VR.Technique.Rejection" = 12,
+  "VR.Technique.Shot_Pocket" = 22,
+  "VR.Technique.Shot_Trap" = 39,
+  "VR.Technique.All_Star" = 53,
+}
+spirit = { "VR.Keshin.Gargantua" = 1 }

@@ -1,116 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie1_07_bb"
 name_text = "the_ninja_infringers"
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_01", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ie1_07"]
-roster = "exact"
 description = 0
-formation = "ie1_0300_formation"
-kit = "IE1_sengoku"
-emblem = "em530598"
-tactics = ["wht30440", "wht30420", "wht30230"]
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.The_Ninja_Infringers"
+tactics = ["VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Tortoiseshell_Pattern"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c01001210"
-moves = { whk00140 = 1, whk00320 = 1, who00530 = 1, whk00130 = 1, wap01002 = 1 }  # Whirlwind, Clone Block, Wind God's Dance, Wood Chopper, Keeper's Grit
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03038770"
-moves = { whd00500 = 1, who00300 = 1, whd00060 = 1, who00120 = 1, wap01003 = 1 }  # Whirlwind Force, Double Touch, Spider Web, Poison Fog, Ironclad Guardian
-grades = [-1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c03038790"
-number = 3
-moves = { whd00330 = 1, who00020 = 1, whd00210 = 1, whd00060 = 1, wap01003 = 1 }  # Fake Bomber, Flurry Dash, Blade Attack, Spider Web, Ironclad Guardian
-
-[[add.member]]
-card = "c01001230"
-number = 4
-moves = { whd00090 = 1, whd00060 = 1, who00180 = 1, whs00160 = 1 }  # Shadow Stitch, Spider Web, Whirlwind Cut, Clone Shot
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c01001280"
-number = 5
-moves = { who00190 = 1, who00270 = 1, who00160 = 1, who00230 = 1, wap01005 = 1 }  # Monkey Turn, Gale Dash, Afterimage, Moonsault, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c01001260"
-number = 6
-captain = true
-moves = { whd00060 = 1, whd00120 = 1, whs01000 = 1, who00160 = 1, wap01004 = 1 }  # Spider Web, Hurricane Arrows, Whirlwind Drop, Afterimage, Elemental Catalyst
-grades = [2, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c01001270"
-number = 7
-moves = { who00010 = 1, who00250 = 1, whd00160 = 1, whs00160 = 1 }  # Clone Faker, Deceptor Dribble, Doppelganger, Clone Shot
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c03038780"
-moves = { whd00090 = 1, whs00360 = 1, whd00110 = 1, whd00610 = 1 }  # Shadow Stitch, Dirt Ball, Horn Train, Racing Flame
-
-[[add.member]]
-slot = 9
-card = "c01001300"
-number = 9
-moves = { who00160 = 1, whs00640 = 1, who00020 = 1, whd00170 = 1, wap01004 = 1 }  # Afterimage, Double Wrath Shot, Flurry Dash, Bamboo Pattern, Elemental Catalyst
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c01001310"
-number = 10
-moves = { who00160 = 1, whd00250 = 1, whs00370 = 1, whs00360 = 1, wap01001 = 1 }  # Afterimage, Clone Defence, Fire Rooster, Dirt Ball, Burning Overdrive
-grades = [1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c03038760"
-moves = { whs00360 = 1, whs00160 = 1, whs00350 = 1, whd00110 = 1, wap01005 = 1 }  # Dirt Ball, Clone Shot, Dragon Tornado, Horn Train, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001290"
-moves = { whs00160 = 1, whs00570 = 1, whd00090 = 1, whs00370 = 1, wap01001 = 1 }  # Clone Shot, Heel Kick, Shadow Stitch, Fire Rooster, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001320"
-moves = { whs00160 = 1, who00020 = 1, who00380 = 1, who00160 = 1, wap01001 = 1 }  # Clone Shot, Flurry Dash, Aikido, Afterimage, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001330"
-moves = { whd00100 = 1, whs00240 = 1, whs00110 = 1, who00420 = 1 }  # Sumo Stomp, Condor Dive, Meteor Attack, Meteor Shower
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001350"
-moves = { whd00060 = 1, who00160 = 1, who00260 = 1, whd00090 = 1 }  # Spider Web, Afterimage, Invisible Fake, Shadow Stitch
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001360"
-moves = { whk00110 = 1, whk00180 = 1, whk00140 = 1, whk00280 = 1 }  # Toughness Block, Mistral, Whirlwind, Table-Turner
-grades = [1, -1, -1, -1, -1, -1]
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Phil_Wingate"
+members = [
+  { card = "VR.Character.Morgan_Sanders", techniques = { "VR.Technique.Whirlwind" = { level = 1, grade = 2 }, "VR.Technique.Clone_Block" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Wood_Chopper" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Niall_Kuhn", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Spider_Web" = { level = 1, grade = 1 }, "VR.Technique.Poison_Fog" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Tribulus_Galtrop", slot = 3, number = 3, techniques = { "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Spider_Web" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Jim_Hillfort", number = 4, techniques = { "VR.Technique.Shadow_Stitch" = { level = 1, grade = 1 }, "VR.Technique.Spider_Web" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Clone_Shot" = 1 } },
+  { card = "VR.Character.Jupiter_Jumper", slot = 2, number = 5, techniques = { "VR.Technique.Monkey_Turn" = { level = 1, grade = 1 }, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Moonsault" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Phil_Wingate", slot = 6, number = 6, techniques = { "VR.Technique.Spider_Web" = { level = 1, grade = 2 }, "VR.Technique.Hurricane_Arrows" = 1, "VR.Technique.Whirlwind_Drop" = 1, "VR.Technique.Afterimage" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jez_Shell", slot = 8, number = 7, techniques = { "VR.Technique.Clone_Faker" = { level = 1, grade = 1 }, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Doppelganger" = 1, "VR.Technique.Clone_Shot" = 1 } },
+  { card = "VR.Character.Graplen_Hawk", slot = 7, techniques = { "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Racing_Flame" = 1 } },
+  { card = "VR.Character.Hank_Sullivan", slot = 9, number = 9, techniques = { "VR.Technique.Afterimage" = { level = 1, grade = 2 }, "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Bamboo_Pattern" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sail_Bluesea", slot = 5, number = 10, techniques = { "VR.Technique.Afterimage" = { level = 1, grade = 1 }, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Dirt_Ball" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Theron_Starr", slot = 10, techniques = { "VR.Technique.Dirt_Ball" = { level = 1, grade = 1 }, "VR.Technique.Clone_Shot" = 1, "VR.Technique.Dragon_Tornado" = 1, "VR.Technique.Horn_Train" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Sam_Samurai", techniques = { "VR.Technique.Clone_Shot" = { level = 1, grade = 1 }, "VR.Technique.Heel_Kick" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.John_Reynolds", techniques = { "VR.Technique.Clone_Shot" = { level = 1, grade = 1 }, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Aikido" = 1, "VR.Technique.Afterimage" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Dan_Hopper", techniques = { "VR.Technique.Sumo_Stomp" = { level = 1, grade = 1 }, "VR.Technique.Condor_Dive" = 1, "VR.Technique.Meteor_Attack" = 1, "VR.Technique.Meteor_Shower" = 1 } },
+  { card = "VR.Character.Winston_Falls", techniques = { "VR.Technique.Spider_Web" = { level = 1, grade = 1 }, "VR.Technique.Afterimage" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Technique.Shadow_Stitch" = 1 } },
+  { card = "VR.Character.Kevin_Castle", techniques = { "VR.Technique.Toughness_Block" = { level = 1, grade = 1 }, "VR.Technique.Mistral" = 1, "VR.Technique.Whirlwind" = 1, "VR.Technique.Table_Turner" = 1 } },
+]

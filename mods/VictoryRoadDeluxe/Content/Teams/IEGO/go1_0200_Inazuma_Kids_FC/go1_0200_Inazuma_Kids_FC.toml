@@ -1,107 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go1_0200_bb"
 name_text = "inazuma_kids_fc"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s26g001"
+stadium_fallback = "VR.Stadium.Breezy_Riverside_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx"
-tactics = ["wht10050", "wht10060", "wht30360"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s26g001", image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx", image_name = "ev_ch_s26g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go1_0200"]
-roster = "exact"
+tactics = ["VR.Technique.Waxing_Moon", "VR.Technique.Diamond_Defence", "VR.Technique.Veil_Of_Light"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Breezy_Riverside_Pitch", image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx", image_name = "ev_ch_s26g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Inazuma_Kids_FC"]
 description = 0
 formation = 0x937CAB03
 kit = "ie1_sonny_u04_home"
-emblem = "em040023"
+emblem = "VR.Crest.Inazuma_Kids_FC_Go"
 skills = []
-stadium = "s26g001"
-
-[[add.member]]
-card = "c04004210"
-moves = { whk00020 = 1, whk00010 = 1, whk00810 = 1 }  # Power Shield, God Hand, Somersault Stamp
-
-[[add.member]]
-card = "c04004220"
-moves = { whd00850 = 1, who00320 = 1, whd01110 = 1, who00680 = 1 }  # Jumbo Sandwich, Bubble Gum, Acrobotics, Log Roll
-
-[[add.member]]
-card = "c04004230"
-moves = { whd00810 = 1, who00590 = 1 }  # Pancake Defence, Air Ride
-
-[[add.member]]
-slot = 6
-card = "c04004240"
-number = 4
-moves = { whd00740 = 1, who00140 = 1, whd00850 = 1 }  # Runaway Train, Bewildered, Jumbo Sandwich
-
-[[add.member]]
-card = "c04004250"
-number = 5
-moves = { who00140 = 1, whd00780 = 1, who00980 = 1, whs01520 = 1 }  # Bewildered, Cyclone Sprint, Eye of the Storm, Headbanger
-
-[[add.member]]
-slot = 9
-card = "c04004260"
-number = 6
-moves = { who00300 = 1, whd01120 = 1, whs00360 = 1, whd01110 = 1 }  # Double Touch, Skytree Hop, Dirt Ball, Acrobotics
-
-[[add.member]]
-slot = 3
-card = "c04004270"
-number = 7
-captain = true
-moves = { who00680 = 1, who00320 = 1, who00810 = 1, whd00780 = 1 }  # Log Roll, Bubble Gum, Dance on Air, Cyclone Sprint
-
-[[add.member]]
-card = "c04004280"
-number = 8
-moves = { whd00740 = 1, who00590 = 1, whs01520 = 1, whs01660 = 1 }  # Runaway Train, Air Ride, Headbanger, Supernatural Strike
-
-[[add.member]]
-slot = 10
-card = "c04004290"
-number = 9
-moves = { who00740 = 1, who00320 = 1, who00870 = 1, who00760 = 1, wap01004 = 1 }  # Easy Breezy, Bubble Gum, Acrobatic Keep, Boomerang Bluff, Elemental Catalyst
-
-[[add.member]]
-slot = 5
-card = "c04004300"
-number = 10
-moves = { whd01270 = 1, who00320 = 1, who01310 = 1, whd00410 = 1 }  # Maestro's Call, Bubble Gum, Diffusal Chord, Flame Dance
-
-[[add.member]]
-slot = 8
-card = "c04004310"
-number = 11
-moves = { whs02060 = 1, whd01060 = 1, whs02190 = 1, whs01510 = 1, wap01001 = 1 }  # Cupid's Arrow, Goopy Gloopy Goo, Splitting Hares, Bouncing Bomb, Burning Overdrive
-
-[[add.member]]
-slot = 11
-card = "c04004320"
-moves = { whk01000 = 1, whk01190 = 1, whk00640 = 1, whk00810 = 1 }  # Breath Taker, Twist 'n' Clout, Capoeira Grab, Somersault Stamp
-
-[[add.member]]
-card = "c04004330"
-moves = { whd00780 = 1, who00680 = 1, whd00010 = 1 }  # Cyclone Sprint, Log Roll, The Wall
-
-[[add.member]]
-card = "c04004340"
-moves = { who00760 = 1, whd00970 = 1 }  # Boomerang Bluff, Fractal Repeller
-
-[[add.member]]
-card = "c04004350"
-moves = { whs01560 = 1, who00140 = 1, whs01490 = 1, whd00170 = 1, wap01003 = 1 }  # Optimal Trajectory, Bewildered, Jumping Jack , Bamboo Pattern, Ironclad Guardian
-
-[[add.member]]
-card = "c04004360"
-moves = { whd01250 = 1, who00850 = 1, whd00090 = 1, who00170 = 1 }  # Copy Cut, Athena's Anthem, Shadow Stitch, Mole Fake
-
-[[add.member]]
-slot = 19
-card = "c06037420"
-number = 0
+stadium = "VR.Stadium.Breezy_Riverside_Pitch"
+captain = "VR.Character.Felix_Higgins"
+members = [
+  { card = "VR.Character.Vivian_Doosley", techniques = { "VR.Technique.Power_Shield" = 1, "VR.Technique.God_Hand" = 1, "VR.Technique.Somersault_Stamp" = 1 } },
+  { card = "VR.Character.Sean_Muller", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Acrobotics" = 1, "VR.Technique.Log_Roll" = 1 } },
+  { card = "VR.Character.Abe_Roof", techniques = { "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Air_Ride" = 1 } },
+  { card = "VR.Character.Buck_Tucker", slot = 6, number = 4, techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Jumbo_Sandwich" = 1 } },
+  { card = "VR.Character.Edward_Headwood", number = 5, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Headbanger" = 1 } },
+  { card = "VR.Character.Ricky_Shea", slot = 9, number = 6, techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Skytree_Hop" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Acrobotics" = 1 } },
+  { card = "VR.Character.Felix_Higgins", slot = 3, number = 7, techniques = { "VR.Technique.Log_Roll" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Warren_Cool", number = 8, techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Headbanger" = 1, "VR.Technique.Supernatural_Strike" = 1 } },
+  { card = "VR.Character.Keeley_Hall", slot = 10, number = 9, techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Boomerang_Bluff" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Walt_Riverside", slot = 5, number = 10, techniques = { "VR.Technique.Maestros_Call" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Diffusal_Chord" = 1, "VR.Technique.Flame_Dance" = 1 } },
+  { card = "VR.Character.Elizabeth_Buble", slot = 8, number = 11, techniques = { "VR.Technique.Cupids_Arrow" = 1, "VR.Technique.Goopy_Gloopy_Goo" = 1, "VR.Technique.Splitting_Hares" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Titch_Allhare", slot = 11, techniques = { "VR.Technique.Breath_Taker" = 1, "VR.Technique.Twist_N_Clout" = 1, "VR.Technique.Capoeira_Grab" = 1, "VR.Technique.Somersault_Stamp" = 1 } },
+  { card = "VR.Character.Puck_Fishley", techniques = { "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Log_Roll" = 1, "VR.Technique.The_Wall" = 1 } },
+  { card = "VR.Character.Reed_Maind", techniques = { "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Fractal_Repeller" = 1 } },
+  { card = "VR.Character.Jacqueline_Rabbit", techniques = { "VR.Technique.Optimal_Trajectory" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Jumping_Jack" = 1, "VR.Technique.Bamboo_Pattern" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Bert_Trapper", techniques = { "VR.Technique.Copy_Cut" = 1, "VR.Technique.Athenas_Anthem" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Mole_Fake" = 1 } },
+  { card = "VR.Character.Steve_Grim@GO1", slot = 19, number = 0 },
+]

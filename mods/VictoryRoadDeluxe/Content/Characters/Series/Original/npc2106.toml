@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/GK · forest
 [[edit]]
-id = "npc2106"  # npc2106
+id = "npc2106"
 
-[edit.moves]
-whs00250 = 1  # Run Ball Run
-whd00840 = 20  # Spatial Portal
-whd00090 = 30  # Shadow Stitch
-whd00540 = 38  # Diabolical Cut
-
-[[edit.cards]]
-id = "npc2106"  # DF/GK · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 186, control = 194, technique = 190, pressure = 227, physical = 235, intelligence = 262, agility = 197, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Run_Ball_Run" = 1,
+  "VR.Technique.Spatial_Portal" = 20,
+  "VR.Technique.Shadow_Stitch" = 30,
+  "VR.Technique.Diabolical_Cut" = 38,
+}

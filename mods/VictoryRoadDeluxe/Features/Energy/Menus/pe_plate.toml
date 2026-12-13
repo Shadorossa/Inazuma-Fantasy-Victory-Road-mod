@@ -1,7 +1,6 @@
 type = "VRFW.Menu"
 read_order = "StaminaPoints"
 if_option = "stamina_points"
-schema = 2
 # The PE block of the player header (Character Reforged's header PE bar): the «PE» tag, the bar filled to the current
 # PE / max PE and the number (max PE outside a match, current PE in one). Six copies of the retail stamina gauge of the
 # stairs race (btl06_13_stamina_gauge), each showing only its frame quad with a swapped sprite:
@@ -48,12 +47,12 @@ priority = 305
 [[VRFW.MenuObjectSet]]
 object = "victoryroaddeluxe_soccer11_04pp_header"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xED1B98F8, 0x5A709C12, 0xED1B98F8, 0] },   # victoryroaddeluxe_pe_plate_bar
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x986DA3D1, 0x5A709C12, 0x986DA3D1, 0] },   # victoryroaddeluxe_pe_plate_tag
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x47A7BB3C, 0x5A709C12, 0x47A7BB3C, 0] },   # victoryroaddeluxe_pe_plate_num
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x35FD6531, 0x5A709C12, 0x35FD6531, 0] },   # victoryroaddeluxe_pe_plate_num2
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x42FA55A7, 0x5A709C12, 0x42FA55A7, 0] },   # victoryroaddeluxe_pe_plate_num3
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x70BD5A78, 0x5A709C12, 0x70BD5A78, 0] },   # victoryroaddeluxe_pe_plate_fill
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_bar", "_pos_base01", "victoryroaddeluxe_pe_plate_bar", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_tag", "_pos_base01", "victoryroaddeluxe_pe_plate_tag", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_num", "_pos_base01", "victoryroaddeluxe_pe_plate_num", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_num2", "_pos_base01", "victoryroaddeluxe_pe_plate_num2", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_num3", "_pos_base01", "victoryroaddeluxe_pe_plate_num3", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_pe_plate_fill", "_pos_base01", "victoryroaddeluxe_pe_plate_fill", 0] },
 ]
 
 # The layers sit right after the header plate in every group the plate is in, with the default flags: the screen opens

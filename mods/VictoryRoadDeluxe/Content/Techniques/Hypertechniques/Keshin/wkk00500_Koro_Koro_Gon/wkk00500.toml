@@ -1,19 +1,9 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000500"
-model = "k000500"
-auras = ["wkk00500"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00500"
-kind = "armour"
-owner = 0x0292B111
-source = { spirit = "wkk00500" }
-users = { characters = [0x0292B111] }
+[[edit]]
+id = "VR.Keshin.Koro_Koro_Gon"
+points = { max = 290, technique_cost = 50, atk = 10 }
+effects = [
+  { spirit_time = "+5", on = "VR.Event.Save" },
+  { spirit_gain = "+15", on = "VR.Event.Save" },
+]

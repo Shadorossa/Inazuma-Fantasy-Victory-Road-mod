@@ -1,4 +1,7 @@
--- The training beans have no effect: the answers of Features/training_beans.toml.
+-- vrfw: memory_kb = 32768
+-- The player training: its commands (training.lua), the beans with no effect (beans.lua), what luck does in a match (stat_effects.lua) and their libraries (lib/).
+-- The training reads the own stats of every card (VRFW.character.stats) at load: more than the default 8 MB.
+-- The training beans have no effect: the answers of Features/Training/Code/training_beans.toml.
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.Training = VictoryRoadDeluxe.Training or {}

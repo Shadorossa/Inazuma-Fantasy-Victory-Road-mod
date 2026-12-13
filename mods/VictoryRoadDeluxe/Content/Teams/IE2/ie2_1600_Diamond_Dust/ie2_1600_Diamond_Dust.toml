@@ -1,74 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie2_1600_bb"
 name_text = "diamond_dust"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-tactics = ["wht10070", "wht30180", "wht30470"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie2_1600"]
-roster = "exact"
+tactics = ["VR.Technique.Flame_Fortress", "VR.Technique.Absolute_Barrier", "VR.Technique.Aurora_Obscure"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Diamond_Dust"]
 description = 0
-formation = "active_team_formation"
-kit = "IE2_diamond_dust"
-emblem = "em020048"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-slot = 2
-card = "c02020830"
-moves = { whd00520 = 1, who00470 = 1, whd00290 = 1, who00410 = 1, wap01003 = 1 }  # Frozen Steal, Water Veil, Photon Crash, Warp Drive, Ironclad Guardian
-
-[[add.member]]
-card = "c02020840"
-moves = { whd00520 = 1, whd00100 = 1, who00450 = 1, whd00570 = 1, wap01003 = 1 }  # Frozen Steal, Sumo Stomp, Big Fan, Ground Quake, Ironclad Guardian
-
-[[add.member]]
-slot = 6
-card = "c02020870"
-moves = { who00470 = 1, whd00240 = 1, whd00520 = 1, who00200 = 1 }  # Water Veil, Land of Ice, Frozen Steal, Heaven's Time
-
-[[add.member]]
-card = "c02020880"
-moves = { whs00930 = 1, who00470 = 1, whs00190 = 1, whs00710 = 1 }  # Northern Impact, Water Veil, Spiral Shot, Leaping Thunder
-
-[[add.member]]
-card = "c02020890"
-number = 10
-captain = true
-moves = { whs00850 = 1, who00470 = 1, whs00930 = 1, whs01250 = 1, wap01004 = 1 }  # Fire Blizzard, Water Veil, Northern Impact, Chaos Break, Elemental Catalyst
-
-[[add.member]]
-slot = 0
-card = "c02022610"
-moves = { whk00460 = 1, whk00410 = 1, whd00520 = 1, whk00040 = 1, wap01002 = 1 }  # Ice Block, Wormhole, Frozen Steal, Shot Pocket, Keeper's Grit
-
-[[add.member]]
-card = "c02022620"
-moves = { whd00520 = 1, whs00930 = 1, whd00140 = 1, wap01005 = 1 }  # Frozen Steal, Northern Impact, Defence Scan, Instant Burst
-
-[[add.member]]
-slot = 4
-card = "c02022650"
-moves = { whd00420 = 1, whs00200 = 1, whs01060 = 1, whd00520 = 1, wap01003 = 1 }  # Asteroid Belt, Freeze Shot, Grand Fenrir, Frozen Steal, Ironclad Guardian
-
-[[add.member]]
-card = "c02022660"
-moves = { who00470 = 1, whd00130 = 1, whd00660 = 1, whs00400 = 1, wap01004 = 1 }  # Water Veil, Spinning Cut, Rolling Slide, Emperor Penguin No. 2, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c02022690"
-number = 9
-moves = { whs00500 = 1, who00470 = 1, who00290 = 1, whs00930 = 1, wap01004 = 1 }  # Astro Break, Water Veil, Aurora Dribble, Northern Impact, Elemental Catalyst
-
-[[add.member]]
-card = "c02022710"
-moves = { whs00500 = 1, whs00830 = 1, who00470 = 1, whs01260 = 1, wap01004 = 1 }  # Astro Break, Wyvern Crash, Water Veil, Astro Gate, Elemental Catalyst
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Gazelle"
+members = [
+  { card = "VR.Character.Clear", slot = 2, techniques = { "VR.Technique.Frozen_Steal" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Photon_Crash" = 1, "VR.Technique.Warp_Drive" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Gocker", techniques = { "VR.Technique.Frozen_Steal" = 1, "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Droll", slot = 6, techniques = { "VR.Technique.Water_Veil" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Frozen_Steal" = 1, "VR.Technique.Heavens_Time" = 1 } },
+  { card = "VR.Character.Rhine", techniques = { "VR.Technique.Northern_Impact" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Leaping_Thunder" = 1 } },
+  { card = "VR.Character.Gazelle", number = 10, techniques = { "VR.Technique.Fire_Blizzard" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Chaos_Break" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Beluga", slot = 0, techniques = { "VR.Technique.Ice_Block" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.Frozen_Steal" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Arkew", techniques = { "VR.Technique.Frozen_Steal" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Icer", slot = 4, techniques = { "VR.Technique.Asteroid_Belt" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Technique.Grand_Fenrir" = 1, "VR.Technique.Frozen_Steal" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Balen", techniques = { "VR.Technique.Water_Veil" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Blown", slot = 9, number = 9, techniques = { "VR.Technique.Astro_Break" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Frost", techniques = { "VR.Technique.Astro_Break" = 1, "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Astro_Gate" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+]

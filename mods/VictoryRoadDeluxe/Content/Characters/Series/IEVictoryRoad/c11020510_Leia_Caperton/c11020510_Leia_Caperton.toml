@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Leia_Caperton"
+tags = ["speedster", "acrobat"]
+
+[edit.model]
+colours = { hair = "#86ED84", face = "#FECBB8", iris = "#54BABF", skin = "#FECBB8" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 257, control = 250, technique = 269, pressure = 197, physical = 198, intelligence = 242, agility = 178, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Land_Of_Ice" = 13,
+  "VR.Technique.Dash_Storm" = 20,
+  "VR.Technique.Aikido" = 30,
+  "VR.Technique.Air_Ride" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Ice Underfoot",
+  es = "Hielo bajo los pies",
+  fr = "Glace sous les pieds",
+  de = "Eis unter den Füßen",
+  it = "Ghiaccio sotto i piedi",
+  pt = "Gelo sob os pés",
+  ja = "足元の氷",
+  zh_hans = "脚下寒冰",
+  zh_hant = "腳下寒冰",
+}
+effects = { move_speed = "+2%", to = "speedster" }

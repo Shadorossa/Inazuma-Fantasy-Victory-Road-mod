@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 12
-roster = "exact"
-name = { all = "The Flash Mob", es = "Los Rascabalones", fr = "Le Flash Mob", de = "Der Flashmob", it = "Il Flash Mob", pt = "O Flash Mob", ja = "フラッシュモブ", zh_hans = "快闪族", zh_hant = "快閃族" }
-[[add.member]]
-card = "c02025910"
-loadout = 0  # Bob Jammen · GK
-[[add.member]]
-card = "c02026840"
-loadout = 0  # Anne Somnia · DF
-[[add.member]]
-card = "c11719070"
-loadout = 0  # Floyn Circuits · DF
-[[add.member]]
-card = "c01010270"
-loadout = 0  # Ken Broad · MF
-[[add.member]]
-card = "c03037790"
-loadout = 0  # Zip Windrush · FW
+name = {
+  all = "The Flash Mob",
+  es = "Los Rascabalones",
+  fr = "Le Flash Mob",
+  de = "Der Flashmob",
+  it = "Il Flash Mob",
+  pt = "O Flash Mob",
+  ja = "フラッシュモブ",
+  zh_hans = "快闪族",
+  zh_hant = "快閃族",
+}
+members = [
+  { card = "VR.Character.Bob_Jammen", techniques = "own" },
+  { card = "VR.Character.Anne_Somnia", techniques = "own" },
+  { card = "VR.Character.Floyn_Circuits", techniques = "own" },
+  { card = "VR.Character.Ken_Broad", techniques = "own" },
+  { card = "VR.Character.Zip_Windrush", techniques = "own" },
+]

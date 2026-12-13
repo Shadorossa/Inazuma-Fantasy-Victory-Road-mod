@@ -2,7 +2,6 @@ type = "VRFW.Framework.CardStore"
 # The Spirit and Mix stores keep cards by card id (docs/framework/card-id.md «Stores that follow a fold»): when a fold of
 # cards turns or deletes a copy, its slots, pairs and notices follow it to the card it became; an entry the new card
 # already has stays in the store's orphans.
-schema = 1
 
 # Scripts/spirit_slots.lua: the Spirit and the Mix slot of each card
 [[add]]
@@ -29,7 +28,7 @@ file = "{saves}/slot*/VictoryRoadDeluxe/mix_notices.json"
 format = "json"
 values = [{ at = "notices.*.base_card" }]
 
-# the framework's fusion store (Rust miximax::Store) of the mod whose generator is on (this one: Transforms/miximax.toml)
+# the framework's fusion store (Rust miximax::Store) of the mod whose generator is on (this one: Content/Techniques/Hypertechniques/Miximax/miximax.toml)
 [[add]]
 id = "miximax"
 file = "{saves}/slot*/VictoryRoadDeluxe/miximax.json"

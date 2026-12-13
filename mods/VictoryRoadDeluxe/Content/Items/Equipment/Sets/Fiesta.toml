@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Fiesta"
+name = {
+  en = "Fiesta",
+  es = "Fiesta",
+  fr = "Fête",
+  de = "Fiesta",
+  it = "Festa",
+  pt = "Festa",
+  ja = "お祭り",
+  zh_hans = "庆典",
+  zh_hant = "慶典",
+}
+
+[[add.tier]]
+worn = 2
+stats = { agility = 4 }
+
+[[add.tier]]
+worn = 3
+stats = { technique = 4 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension = "+2", on = "VR.Event.Duel_Won" } }

@@ -1,4 +1,4 @@
--- Victory Road Deluxe totem level-up pop (match play HUD). Each time a totem gains a level, Framework/Scripts/totems.lua queues a pop
+-- Victory Road Deluxe totem level-up pop (match play HUD). Each time a totem gains a level, Features/Souls/Scripts/lib/souls/pop.lua queues a pop
 -- (CMND_VICTORYROADDELUXE_TOTEM_LEVEL_POP(seen) -> seq, scene, hdl, text, bubbles, timing, sizes; [config.totem_level_pop]),
 -- announced by the menu feed VictoryRoadDeluxe.totem_level_pop (newest seq, scene): the command is asked only when it
 -- names a pop newer than the last one taken, and nothing runs while no pop is due or shown;
@@ -6,8 +6,8 @@
 -- the aura type, its tail pointing down to the head, with «+Nv.2» in it. It pops in (scale and fade in), stays, then
 -- rises and fades out. While a cut-in or a match scene plays (scene = 1) every pop is hidden; its time runs on, and it
 -- shows again after the scene only while that time is not over.
--- Layer victoryroaddeluxe_totem_level_pop (Interface/Menus/Spirit/totem_level_pop.toml: 8 instances = 4 pops). Each pop is two
--- instances: the bubble (instance 2 x slot: its quad shows the aura type's bubble sprite of Interface/Images/totem_level_pop, scaled
+-- Layer victoryroaddeluxe_totem_level_pop (Features/Souls/Menus/soul_level_pop/soul_level_pop.toml: 8 instances = 4 pops). Each pop is two
+-- instances: the bubble (instance 2 x slot: its quad shows the aura type's bubble sprite of the image in Features/Souls/Menus/soul_level_pop/soul_level_pop.toml, scaled
 -- to the bubble's size; no text) and the text (instance 2 x slot + 1: quad hidden, the telop's text node at the text
 -- scale). The bubble's width is the narrowest of the type's sprites that holds the text (the game's measure of the text; a
 -- per-character estimate when it answers nothing) plus the side room.
@@ -63,12 +63,12 @@ local Pop = {
   probe_agree = 1.5,                    -- two node measures closer than this (position units) are taken
   probe_rounds = 40,                    -- measures at most (then the last one is taken)
   measure_min = 1, measure_max = 4000,  -- a text width outside this is no measure
-  fallback_dt = 1 / 60, longest_dt = 0.5,
+  longest_dt = 0.5,                     -- the longest frame counted (a hitch moves the pops this much)
 }
 
 local S = { seen = 0, init = false, texture_asked = false, conv = nil, node = {}, probe = {}, ready = {}, pops = {}, scene = false,
   newest = 0, listened = false, prepared = false }
-local FEED = "VRFW.feed:VictoryRoadDeluxe.totem_level_pop"
+local FEED = "VictoryRoadDeluxe.totem_level_pop"
 local log = nil
 local logged_node = nil   -- the node offset last written to the log (a HUD that measures the same one says nothing)
 
@@ -237,18 +237,17 @@ local function Start(r)
   S.pops[slot] = { hdl = r[3], text = tostring(r[4] or ""), bubbles = Bubbles(r[5]), appear = math.max(0.01, tonumber(r[6]) or 0),
     hold = math.max(0, tonumber(r[7]) or 0), out = math.max(0.01, tonumber(r[8]) or 0), body = tonumber(r[9]) or 0,
     tail = tonumber(r[10]) or 0, lift = tonumber(r[11]) or 0, rise = tonumber(r[12]) or 0, text_scale = tonumber(r[13]) or 1,
-    pad = tonumber(r[14]) or 0, char_width = tonumber(r[15]) or 0, text_y = tonumber(r[16]) or 0, t = 0, shown = false,
+    pad = tonumber(r[14]) or 0, text_y = tonumber(r[15]) or 0, t = 0, shown = false,
     dressed = false }
   Log("pop", r[1], "hdl", r[3], S.pops[slot].text, "slot", slot)
 end
 
--- The text's width at scale 1 (layout units): the game's measure, else visible characters x char_width.
+-- The text's width at scale 1 (layout units): the game's measure, or nil (logged) when it gives none.
 local function TextWidth(i, pop)
   local w = Menu(Cmd.GET_MENU_TEXT_RECT_SIZE, Id[Names.layer], i, Id[Names.text], pop.text)
   if type(w) == "number" and w > Pop.measure_min and w < Pop.measure_max then return w end
-  local plain = string.gsub(pop.text, "%[[^%]]*%]", "")
-  local _, chars = string.gsub(plain, "[^\128-\191]", "")
-  return chars * pop.char_width
+  Log("the game gave no width for", pop.text, "(", tostring(w), "): the pop is not shown")
+  return nil
 end
 
 -- The pop's text and bubble sprite, on its instances before they are first shown.
@@ -256,7 +255,9 @@ local function Dress(slot, pop)
   local layer, bubble, label = Id[Names.layer], 2 * slot, 2 * slot + 1
   pop.dressed = true
   Menu(Cmd.SET_MENU_TEXT_STRING, layer, Id[Names.text], pop.text, label)
-  local need = TextWidth(label, pop) * pop.text_scale + 2 * pop.pad
+  local text_width = TextWidth(label, pop)
+  if text_width == nil then return end   -- pop.width stays nil: the pop is hidden
+  local need = text_width * pop.text_scale + 2 * pop.pad
   local pick = pop.bubbles[#pop.bubbles]
   for _, b in ipairs(pop.bubbles) do
     if b.width >= need then
@@ -285,11 +286,7 @@ end
 -- Subscribes this VM to the pops' feed once.
 local function Listen()
   S.listened = true
-  local events = VRFW.menu_event
-  local owner = Names.log_tag .. "@" .. tostring(S):gsub("^table: ", "")
-  local ok, why = false, nil
-  if events ~= nil then ok, why = events.on(FEED, 0, owner, Heard) end
-  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+  if not VRFW.menu_event.listen(FEED, Names.log_tag, Heard) then
     Log("no menu feed reaches this menu: no level pops here")
   end
 end
@@ -355,6 +352,10 @@ local function Draw(slot, pop, dt)
     return
   end
   if not pop.dressed then Dress(slot, pop) end
+  if pop.width == nil then
+    Hide(slot)
+    return
+  end
   local cv = Conversion()
   -- the bubble grows from its tail tip, which sits `lift` (+ the rise) above the head
   local w, body, tail = pop.width * k, pop.body * k, pop.tail * k
@@ -406,7 +407,15 @@ local function step()
   if S.newest > S.seen then Poll() end
   if next(S.pops) == nil then return end
   local dt = Command(Cmd.FRAME_SECONDS)
-  if type(dt) ~= "number" or dt <= 0 or dt > Pop.longest_dt then dt = Pop.fallback_dt end
+  if type(dt) ~= "number" or dt < 0 then
+    -- no made-up frame time: the pops wait (logged once) until the game gives one
+    if not S.no_clock then
+      S.no_clock = true
+      Log("the game gave no frame time (", tostring(dt), "): the pops do not move")
+    end
+    return
+  end
+  dt = math.min(dt, Pop.longest_dt)
   for slot = 0, Pop.slots - 1 do
     local pop = S.pops[slot]
     if pop then Draw(slot, pop, dt) end

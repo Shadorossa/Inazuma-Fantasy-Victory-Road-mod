@@ -1,3 +1,9 @@
+-- vrfw: budget = 5000000, memory_kb = 32768
+-- The skill board's runtime: its commands and its skill set provider (skill_board.lua) and its rules library (lib/board_rules.lua).
+-- The card moves book starts and holds every saved player in the one call that follows a save's load (thousands of players): the widest budget.
+-- Its book of every saved player's card moves fills the default 8 MB with a 3500-player save (owner log 2026-11-26:
+-- "script memory 8191 -> 4809 KB of 8192 KB" in a 105.6 ms menu:open:post in a match): every allocation at the limit runs
+-- a full collection on the game thread. 32 MB keeps it under the limit with room for the largest saves.
 -- The rival's re-equip in «Batalla legendaria» (docs/plans/difficulty-dml-design.md decision 22, build step 16): in
 -- the free-match difficulty of hyper-trained rivals each rival's moves come from his own build on the skill board
 -- (Rules.start_moves of his card at the match's level, the one source of a player's moves), never his card's list and

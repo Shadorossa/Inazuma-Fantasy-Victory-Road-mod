@@ -1,33 +1,39 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
-# Carga elemental (a 3DS book without a ja name): Rules/Behaviours/elemental_charge.toml
+# Carga elemental (a 3DS book without a ja name)
 [[add]]
-id = "elemental_charge"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Elemental_Charge"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff25"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Elemental Charge"
-name.es = "Carga elemental"
-name.fr = "Charge élémentaire"
-name.de = "Elementarladung"
-name.it = "Carica elementale"
-name.pt = "Carga elemental"
-name.ja = "属性チャージ"
-name.zh_hans = "属性充能"
-name.zh_hant = "屬性充能"
-description.en = "Raises the power of this player's special moves of his own element."
-description.es = "Aumenta la potencia de las supertécnicas de este jugador que son de su propio elemento."
-description.fr = "Augmente la puissance des techniques spéciales de ce joueur qui sont de son propre élément."
-description.de = "Erhöht die Stärke der Spezialtechniken dieses Spielers, die sein eigenes Element haben."
-description.it = "Aumenta la potenza delle tecniche speciali di questo giocatore del suo stesso elemento."
-description.pt = "Aumenta a potência das técnicas especiais deste jogador que são do seu próprio elemento."
-description.ja = "この選手の、自分と同じ属性の必殺技の威力が上がる"
-description.zh_hans = "提升该球员与自身属性相同的必杀技的威力"
-description.zh_hant = "提升該球員與自身屬性相同的必殺技的威力"
+power = { min = 0, max = 0 }
+name = {
+  en = "Elemental Charge",
+  es = "Carga elemental",
+  fr = "Charge élémentaire",
+  de = "Elementarladung",
+  it = "Carica elementale",
+  pt = "Carga elemental",
+  ja = "属性チャージ",
+  zh_hans = "属性充能",
+  zh_hant = "屬性充能",
+}
+description = {
+  en = "Raises the power of this player's special moves of his own element.",
+  es = "Aumenta la potencia de las supertécnicas de este jugador que son de su propio elemento.",
+  fr = "Augmente la puissance des techniques spéciales de ce joueur qui sont de son propre élément.",
+  de = "Erhöht die Stärke der Spezialtechniken dieses Spielers, die sein eigenes Element haben.",
+  it = "Aumenta la potenza delle tecniche speciali di questo giocatore del suo stesso elemento.",
+  pt = "Aumenta a potência das técnicas especiais deste jogador que são do seu próprio elemento.",
+  ja = "この選手の、自分と同じ属性の必殺技の威力が上がる",
+  zh_hans = "提升与自身同属性的必杀技威力",
+  zh_hant = "提升與自身同屬性的必殺技威力",
+}
+
+[[add.rule]]
+id = "talent_elemental_charge"
+effects = { technique_power = "+10%", if = { technique = { element = "own" } } }

@@ -1,14 +1,22 @@
 type = "VRFW.Framework.Migration"
-# 1401 (spirits to points) again, for the player slots it never reached: until 2026-12-05 its file pattern named only
-# the `_<n>` Steam files, so a player slot 1 (the lock on another slot) recorded it with nothing done and kept its
-# spirits. The same steps on every player slot that lacks this record; a save 1401 already converted has no spirit
-# left (every entry and «new» mark is zero), so the step changes nothing and adds no point there.
-schema = 1
+# The spirits to points conversion of 1401 (VictoryRoadDeluxe.spirits_to_points) on every player slot that lacks this
+# record: until 2026-12-05 1401's file pattern named only the `_<n>` Steam files, so a player slot 1 (the lock on
+# another slot) recorded it with nothing done and kept its spirits. 1401's file is gone (this step was its only one); a
+# save 1401 already converted has no spirit left (every entry and «new» mark is zero), so the step changes nothing and
+# adds no point there. The rules (1401's):
+# There are no spirits any more (owner 2026-11-28, docs/plans/player-builds-v2.md §2 decisions 12-15): every player
+# spirit of a played slot becomes points, counted from 1 (owner 2026-11-28): Normal 1, Growing 2, Advanced 3, Top 4,
+# Legendary 5 (the stock words 0-4 of an entry; the sixth word of the normal lists 6), Hero and basara 6; no spirit
+# is worth 0. The spirits leave the save (their entries emptied, the «new spirit» marks
+# cleared) and their totals go to this mod's slot store under [config.spirit_conversion] key; «Plantilla de equipo»
+# pays the points in each currency of [config.duplicate_points] currencies (Passion Points and Friendship Points)
+# and tells it once (Content/Removed.toml). Player slots only (`slots`): the locked vanilla slot, a mode's reserved slot
+# (Content/Removed.toml ExceptReservedSlots) and the game's own save with VRFW's slots off keep their spirits.
+# Element and token spirits are fusion materials, not players: left as they are.
 number = 1402
 id = "VictoryRoadDeluxe.spirits_to_points_every_player_slot"
 description = "The player spirits 1401 left in a player slot 1 become Passion Points and Friendship Points too"
 phase = "game_save"
-after = ["VictoryRoadDeluxe.spirits_to_points"]
 slots = ["player"]
 
 [[VRFW.Framework.MigrationStep]]

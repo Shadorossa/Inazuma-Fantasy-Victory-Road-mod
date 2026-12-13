@@ -1,0 +1,30 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Five_Blackley_Brothers"
+category = "duel"
+name = {
+  en = "The Five Blackley Brothers",
+  es = "Los cinco hermanos Blackley",
+  fr = "Les cinq frères Blackley",
+  de = "Die fünf Blackley-Brüder",
+  it = "I cinque fratelli Blackley",
+  pt = "Os cinco irmãos Blackley",
+  ja = "[黒石/くろいし][五/ご][兄弟/きょうだい]",
+  zh_hans = "黑石五兄弟",
+  zh_hant = "黑石五兄弟",
+}
+requires = {
+    pool = [
+        "VR.Character.Uno_Blackley", "VR.Character.Due_Blackley", "VR.Character.Tre_Blackley",
+        "VR.Character.Quattro_Blackley", "VR.Character.Cinque_Blackley",
+    ],
+    min = 3,
+}
+effects = {
+    main = [
+        { focus_at = "+6%", if = { zone = "rival_half" } },
+        { focus_at = "+3%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

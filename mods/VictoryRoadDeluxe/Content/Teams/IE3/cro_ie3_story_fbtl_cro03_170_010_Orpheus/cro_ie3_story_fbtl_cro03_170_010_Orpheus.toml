@@ -1,75 +1,20 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1700"
-key = "evt_te_767149"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_170_010"
-
-[[edit.member]]  # retail Lv 37 +87
-patch = true
-moves = { whk00620 = 88, whd00040 = 88, whk00170 = 164, whk01060 = 170 }  # Colosseum Guard, Earthquake, Gigant Wall, Rotary Sander
-
-[[edit.member]]  # retail Lv 37 +87
-patch = true
-moves = { whk00120 = 88, whd00040 = 158, who00300 = 164, whs00700 = 170 }  # Full Power Shield, Earthquake, Double Touch, Ganymede Ray
-
-[[edit.member]]  # retail Lv 36 +87
-patch = true
-moves = { who00300 = 88, whd00250 = 158, whd00440 = 164 }  # Double Touch, Clone Defence, Perimeter Zone
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { who00020 = 88, whd00040 = 158, whd00210 = 164 }  # Flurry Dash, Earthquake, Blade Attack
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { whd00260 = 88, who00300 = 158, whd00210 = 164 }  # Circus Block, Double Touch, Blade Attack
-
-[[edit.member]]  # retail Lv 36 +87
-patch = true
-moves = { who00470 = 158, whd00250 = 164, whs00870 = 164, whs00300 = 170 }  # Water Veil, Clone Defence, Triple Boost, Shine Drive
-
-[[edit.member]]  # retail Lv 37 +87
-patch = true
-moves = { whs00310 = 88, whd00290 = 88, who00200 = 164, whs00300 = 170 }  # Divine Arrows, Photon Crash, Heaven's Time, Shine Drive
-
-[[edit.member]]  # retail Lv 36 +87
-patch = true
-moves = { who00300 = 158, whs00300 = 158, whd00440 = 164 }  # Double Touch, Shine Drive, Perimeter Zone
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { whd00210 = 88, whk00210 = 88, whs00300 = 158, who00200 = 164 }  # Blade Attack, Blazing Knuckle, Shine Drive, Heaven's Time
-
-[[edit.member]]  # retail Lv 37 +87
-patch = true
-moves = { whs01070 = 88, who00300 = 88, whs00310 = 158, whs00870 = 164 }  # Odin Sword, Double Touch, Divine Arrows, Triple Boost
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { whd00050 = 88, whs00280 = 158, whs00870 = 164 }  # Quick Draw, Reflect Buster, Triple Boost
-
-[[edit.member]]  # retail Lv 36 +87
-patch = true
-moves = { whk00170 = 88, whk00210 = 88, whk00130 = 164, whk00620 = 170 }  # Gigant Wall, Blazing Knuckle, Wood Chopper, Colosseum Guard
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { who00300 = 88, whs00210 = 88, whs00870 = 158 }  # Double Touch, Cross Drive, Triple Boost
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { who00300 = 88, whs00490 = 88, whd00260 = 158 }  # Double Touch, Rainbow Arc, Circus Block
-
-[[edit.member]]  # retail Lv 35 +87
-patch = true
-moves = { whd00260 = 88, who00170 = 158, whd00440 = 164 }  # Circus Block, Mole Fake, Perimeter Zone
+based_on = "VR.Team.Orpheus_2"
+changes = [
+  { card = "VR.Character.Gigi_Blasi", techniques = { "VR.Technique.Colosseum_Guard" = 88, "VR.Technique.Earthquake" = 88, "VR.Technique.Gigant_Wall" = 164, "VR.Technique.Rotary_Sander" = 170 } },  # retail Lv 37 +87
+  { card = "VR.Character.Ottorino_Nobili", techniques = { "VR.Technique.Full_Power_Shield" = 88, "VR.Technique.Earthquake" = 158, "VR.Technique.Double_Touch" = 164, "VR.Technique.Ganymede_Ray" = 170 } },  # retail Lv 37 +87
+  { card = "VR.Character.Anton_Graziuso", techniques = { "VR.Technique.Double_Touch" = 88, "VR.Technique.Clone_Defence" = 158, "VR.Technique.Perimeter_Zone" = 164 } },  # retail Lv 36 +87
+  { card = "VR.Character.Vento_Galliano", techniques = { "VR.Technique.Flurry_Dash" = 88, "VR.Technique.Earthquake" = 158, "VR.Technique.Blade_Attack" = 164 } },  # retail Lv 35 +87
+  { card = "VR.Character.Marco_Maserati", techniques = { "VR.Technique.Circus_Block" = 88, "VR.Technique.Double_Touch" = 158, "VR.Technique.Blade_Attack" = 164 } },  # retail Lv 35 +87
+  { card = "VR.Character.Gianluca_Zanardi", techniques = { "VR.Technique.Water_Veil" = 158, "VR.Technique.Clone_Defence" = 164, "VR.Technique.Triple_Boost" = 164, "VR.Technique.Shine_Drive" = 170 } },  # retail Lv 36 +87
+  { card = "VR.Character.Angelo_Gabrini", techniques = { "VR.Technique.Divine_Arrows" = 88, "VR.Technique.Photon_Crash" = 88, "VR.Technique.Heavens_Time" = 164, "VR.Technique.Shine_Drive" = 170 } },  # retail Lv 37 +87
+  { card = "VR.Character.Dante_Diavolo", techniques = { "VR.Technique.Double_Touch" = 158, "VR.Technique.Shine_Drive" = 158, "VR.Technique.Perimeter_Zone" = 164 } },  # retail Lv 36 +87
+  { card = "VR.Character.Giorgio_Giannini", techniques = { "VR.Technique.Blade_Attack" = 88, "VR.Technique.Blazing_Knuckle" = 88, "VR.Technique.Shine_Drive" = 158, "VR.Technique.Heavens_Time" = 164 } },  # retail Lv 35 +87
+  { card = "VR.Character.Paolo_Bianchi", techniques = { "VR.Technique.Odin_Sword" = 88, "VR.Technique.Double_Touch" = 88, "VR.Technique.Divine_Arrows" = 158, "VR.Technique.Triple_Boost" = 164 } },  # retail Lv 37 +87
+  { card = "VR.Character.Raffaele_Generani", techniques = { "VR.Technique.Quick_Draw" = 88, "VR.Technique.Reflect_Buster" = 158, "VR.Technique.Triple_Boost" = 164 } },  # retail Lv 35 +87
+  { card = "VR.Character.Daniele_Sanctis", techniques = { "VR.Technique.Gigant_Wall" = 88, "VR.Technique.Blazing_Knuckle" = 88, "VR.Technique.Wood_Chopper" = 164, "VR.Technique.Colosseum_Guard" = 170 } },  # retail Lv 36 +87
+  { card = "VR.Character.Enrico_Oliviero", techniques = { "VR.Technique.Double_Touch" = 88, "VR.Technique.Cross_Drive" = 88, "VR.Technique.Triple_Boost" = 158 } },  # retail Lv 35 +87
+  { card = "VR.Character.Alessandro_Rossa", techniques = { "VR.Technique.Double_Touch" = 88, "VR.Technique.Rainbow_Arc" = 88, "VR.Technique.Circus_Block" = 158 } },  # retail Lv 35 +87
+  { card = "VR.Character.Giuseppe_Cannavaro", techniques = { "VR.Technique.Circus_Block" = 88, "VR.Technique.Mole_Fake" = 158, "VR.Technique.Perimeter_Zone" = 164 } },  # retail Lv 35 +87
+]

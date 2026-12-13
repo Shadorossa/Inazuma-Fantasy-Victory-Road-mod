@@ -1,0 +1,56 @@
+type = "VRFW.Image"
+atlas = "#/menu/200_icon/30_icon_synergy/icon_synergy_own.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "syn_stars_em080001"
+game = "#/menu/200_icon/01_icon_emblem/em080001.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [42, 42] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_stars_star"
+game = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+sprite = "sp08001"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [28, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_stars_em080001_rim"
+from = "syn_stars_em080001"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_bond_of_the_stars_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001", centre = [24.0, 25.0] },
+  { op = "paste", image = "syn_stars_star", centre = [42.0, 42.0] },
+]
+
+[[VRFW.ImageTexture]]
+id = "sp11005_picture"
+recipe = "syn_bond_of_the_stars_icon"
+size = [56, 56]
+sprites = [{ id = "sp11005", size = [56, 56] }]

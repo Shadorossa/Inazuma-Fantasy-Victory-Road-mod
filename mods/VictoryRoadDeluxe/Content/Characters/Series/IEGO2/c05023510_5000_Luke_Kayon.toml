@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · mountain
 [[edit]]
-id = "c05023510_5000"  # Luke Kayon
+id = "VR.Character.Luke_Kayon@GO2_2"
 
-moves = [
-  { move = "whs01580", level = 1 },                         # Doom Dive Drive
-  { move = "who00840", level = 20 },                        # Rising Dragon
-  { move = "whs01400", level = 51 },                        # Doom Spear
-  { move = "whs02290", level = 71 },                        # Werewolf Howl
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00860", level = 1 },                         # Asura
-]
+[edit.model]
+colours = { hair = "#FFEDD5", face = "#DAC7A9", iris = "#5B54BC", skin = "#DAC7A9" }
 
-[[edit.cards]]
-id = "c05023510_5000"  # FW/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 347, control = 259, technique = 288, pressure = 216, physical = 169, intelligence = 242, agility = 171, freedom = 119 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023510_5000"
-hair = "#FFEDD5"
-face = "#DAC7A9"
-iris = "#5B54BC"
-skin = "#DAC7A9"
+[edit.skills]
+techniques = {
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Rising_Dragon" = 20,
+  "VR.Technique.Doom_Spear" = 51,
+  "VR.Technique.Werewolf_Howl" = 71,
+}
+spirit = { "VR.Keshin.Asura" = 1 }

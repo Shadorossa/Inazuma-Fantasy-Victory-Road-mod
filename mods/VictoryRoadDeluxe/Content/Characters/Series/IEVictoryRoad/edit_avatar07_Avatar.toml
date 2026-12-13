@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar07"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_8"
 
-[edit.moves]
-whs00580 = 1  # Dragon Cannon
-whs01520 = 1  # Headbanger
-whd01040 = 1  # Asterocks
-who10120 = 11  # Falcon Counter
-
-[[edit.cards]]
-id = "edit_avatar07"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dragon_Cannon" = 1,
+  "VR.Technique.Headbanger" = 1,
+  "VR.Technique.Asterocks" = 1,
+  "VR.Technique.Falcon_Counter" = 11,
+}

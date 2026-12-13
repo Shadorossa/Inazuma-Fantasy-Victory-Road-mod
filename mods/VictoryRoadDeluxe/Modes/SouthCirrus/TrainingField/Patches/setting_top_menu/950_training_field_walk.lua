@@ -14,7 +14,7 @@ if VRFW.host ~= nil and VictoryRoadDeluxe.TrainingWalk == nil then
     RECEPTION = VictoryRoadDeluxe.TrainingWalkIds.RECEPTION,       -- the people's ids, handed back to the talk
     RIVAL = VictoryRoadDeluxe.TrainingWalkIds.RIVAL,
     DOOR = VictoryRoadDeluxe.TrainingWalkIds.DOOR,
-    -- where each stands: the scene's spot nearest this place (Menus/Scenes/training_field_walk.toml SceneSpot); the
+    -- where each stands: the scene's spot nearest this place (Menus/training_field_walk.toml SceneSpots); the
     -- entrance door's touch point (the room build's touch point, research/scripts/vrd_training_room_build.toml); the
     -- rival on the first free spot of his room's map (its rival spot)
     RECEPTION_AT = { map = "tfmr22i05", x = 0.0, z = -3.5 },

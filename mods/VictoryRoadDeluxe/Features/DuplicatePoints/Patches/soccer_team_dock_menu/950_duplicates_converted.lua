@@ -7,11 +7,15 @@
 -- of the menu, at its first step without a fade or a general window (VRFW.pending_notice.on_open): no menu poll.
 if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and VRFW.save ~= nil and VRFW.save.open() ~= nil then
   local C = {
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,        -- (mod, path) -> the values of a config key (one per array item)
     IN_STORY = VRFW.commands.IN_STORY,
     DUE = VRFW.commands.VICTORYROADDELUXE_DUPLICATE_POINTS,       -- (after, upto) -> what the released copies pay
     PAID = VRFW.commands.VICTORYROADDELUXE_DUPLICATE_POINTS_PAID, -- (through) -> the paid number
-    TEXT = "victoryroaddeluxe_duplicates_converted",       -- {count}, {points1}, {points2}, …
+    ITEM_PARAM = VRFW.commands.GET_ITEM_PARAM,         -- (item, field) -> the item's field
+    ITEM_NAME_FIELD = 0,                                -- GET_ITEM_PARAM field: the item's own name
+    TEXT = "victoryroaddeluxe_duplicates_converted",       -- {count}, {the points list}
+    POINTS = "victoryroaddeluxe_duplicates_points",        -- {points}, {currency name}: one entry of the list
+    LIST_COMMA = "victoryroaddeluxe_duplicates_list_comma",  -- between two entries of the list
+    LIST_AND = "victoryroaddeluxe_duplicates_list_and",      -- before the last entry of the list
   }
 
   -- One line of this part's log.
@@ -20,9 +24,9 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
   -- This mod's slot store: bound now to the mod of this file (VRFW.patch.file); it calls the engine only when used.
   local saved = VRFW.save.open()
 
-  -- The values of [config.duplicate_points] `path` of this mod.
+  -- The values of [config.duplicate_points] `path` of this mod; nil (logged once) when missing.
   local function config(path)
-    return VRFW.host.command(C.CONFIG_GET, saved.id, "duplicate_points." .. path)
+    return VRFW.host.config_or_warn(saved.id, "duplicate_points." .. path)
   end
 
   -- Text key `key` with {1}, {2}... filled from the arguments; nil when the text is missing.
@@ -34,11 +38,47 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     return VRFW.text_fold.fill_template(text, ...)
   end
 
-  -- The OK window's text for the copies of `due`: how many and the points, no list (owner 2026-11-29).
+  -- The game's own name of item `currency` (an item key); nil when the game has none.
+  local function currency_name(currency)
+    local name = VRFW.host.command(C.ITEM_PARAM, VRFW.crc32(currency), C.ITEM_NAME_FIELD)
+    if type(name) ~= "string" or name == "" then
+      return nil
+    end
+    return name
+  end
+
+  -- `parts` joined as a sentence list: "a", "a and b", "a, b and c" in the game's language; nil when there is no part
+  -- or a joiner text is missing.
+  local function sentence_list(parts)
+    local comma, final = filled(C.LIST_COMMA), filled(C.LIST_AND)
+    if #parts == 0 or comma == nil or final == nil then
+      return nil
+    end
+    if #parts == 1 then
+      return parts[1]
+    end
+    return table.concat(parts, comma, 1, #parts - 1) .. final .. parts[#parts]
+  end
+
+  -- The OK window's text for the copies of `due`: how many and the points of each currency of the list, no players
+  -- (owner 2026-11-29); nil, logged, when a text or a currency name is missing.
   local function notice_text(due, currencies)
-    local totals = {}
-    for i, currency in ipairs(currencies) do totals[i] = math.floor(due.points[currency] or 0) end
-    return filled(C.TEXT, due.count, table.unpack(totals))
+    local parts = {}
+    for i, currency in ipairs(currencies) do
+      local name = currency_name(currency)
+      local part = name and filled(C.POINTS, math.floor(due.points[currency] or 0), name)
+      if part == nil then
+        log("no notice: no name or points text for currency", currency)
+        return nil
+      end
+      parts[i] = part
+    end
+    local list = sentence_list(parts)
+    if list == nil then
+      log("no notice: no currency or a list joiner text is missing")
+      return nil
+    end
+    return filled(C.TEXT, due.count, list)
   end
 
   -- Pays each currency the released copies after its own mark; answers the lowest mark (every currency paid up to it),

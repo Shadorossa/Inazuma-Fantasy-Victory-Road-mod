@@ -1,115 +1,39 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_victory_0300_bb"
 name_text = "eastwind"
 card_moves = 6
-series = "VICTORY"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s03g001"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "s03g001", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+stadium_fallback = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium"
+appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_victory_0300"]
-roster = "exact"
 description = 0
-formation = "legend_go1_08_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_GO1_08_Formation"
 kit = "victory_0300_kit"
-emblem = "em110006"
-tactics = ["wht30040", "wht30020", "wht30160"]
-skills = ["whs10060", "who10060", "whd10040", "whk10020"]
-stadium = "s03g001"
+emblem = "VR.Crest.Eastwind_International"
+tactics = ["VR.Technique.Dual_Typhoon", "VR.Technique.Skys_The_Limit", "VR.Technique.Twin_Wings"]
+skills = ["VR.Technique.Cheat_Blaster", "VR.Technique.Niagara_Falls", "VR.Technique.Deep_Diver", "VR.Technique.Cyber_Realm"]
+stadium = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
-
-[[add.member]]
-slot = 1
-card = "c11060010"
-moves = { whd10040 = 1, who10060 = 1 }  # Deep Diver, Niagara Falls
-
-[[add.member]]
-slot = 10
-card = "c11060020"
-moves = { who10060 = 1, whs01060 = 1 }  # Niagara Falls, Grand Fenrir
-
-[[add.member]]
-slot = 0
-card = "c11060030"
-moves = { whk10020 = 1, whk01020 = 1 }  # Cyber Realm, Negative Feedback
-
-[[add.member]]
-slot = 9
-card = "c11060040"
-number = 9
-moves = { who10060 = 1, whs01210 = 1 }  # Niagara Falls, Unicorn Boost
-
-[[add.member]]
-slot = 4
-card = "c11060050"
-number = 4
-moves = { who10060 = 1, who00560 = 1 }  # Niagara Falls, Super Elastico
-
-[[add.member]]
-card = "c11060060"
-number = 5
-moves = { whs00130 = 1, who00810 = 1, whd10040 = 1, who00520 = 1, wap01005 = 1 }  # Spinning Shot, Dance on Air, Deep Diver, The Ikaros, Instant Burst
-
-[[add.member]]
-card = "c11060070"
-number = 6
-captain = true
-moves = { who10060 = 1, whd10040 = 1, whs01270 = 1 }  # Niagara Falls, Deep Diver, Double Jaw
-
-[[add.member]]
-slot = 2
-card = "c11060080"
-number = 8
-moves = { whd00080 = 1, who10060 = 1, who00810 = 1, whd00260 = 1 }  # Fake Ball, Niagara Falls, Dance on Air, Circus Block
-
-[[add.member]]
-slot = 7
-card = "c11060090"
-number = 7
-moves = { whd00480 = 1, who00500 = 1, whs00290 = 1 }  # Ignited Steal, Heel Drop, Kung Fu Header
-
-[[add.member]]
-card = "c11060100"
-number = 10
-moves = { whs10060 = 1, whd00690 = 1, who10060 = 1, whs00980 = 1, wap01001 = 1 }  # Cheat Blaster, Zigzag Flame, Niagara Falls, Hellfire, Burning Overdrive
-
-[[add.member]]
-slot = 3
-card = "c11060110"
-number = 3
-moves = { whd10040 = 1, whd00690 = 1 }  # Deep Diver, Zigzag Flame
-
-[[add.member]]
-slot = 11
-card = "c11060120"
-moves = { who00730 = 1, whs01560 = 1 }  # Hey Presto, Optimal Trajectory
-
-[[add.member]]
-card = "c11060130"
-moves = { who00610 = 1 }  # Dog Run
-
-[[add.member]]
-card = "c11060160"
-moves = { whd00050 = 1, whd00080 = 1 }  # Quick Draw, Fake Ball
-
-[[add.member]]
-card = "c11060140"
-moves = { whk01060 = 1 }  # Rotary Sander
-
-[[add.member]]
-card = "c11060150"
-moves = { whd00050 = 1, who01010 = 1 }  # Quick Draw, Swallow Counter
-
-[[add.member]]
-slot = 19
-card = "c11060500"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11060510"
-number = 0
+captain = "VR.Character.Toyo_Yamanouchi"
+members = [
+  { card = "VR.Character.Jenny_Okutba", slot = 1, techniques = { "VR.Technique.Deep_Diver" = 1, "VR.Technique.Niagara_Falls" = 1 } },
+  { card = "VR.Character.Sikuvot_Shivan", slot = 10, techniques = { "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Grand_Fenrir" = 1 } },
+  { card = "VR.Character.Martino_Leone", slot = 0, techniques = { "VR.Technique.Cyber_Realm" = 1, "VR.Technique.Negative_Feedback" = 1 } },
+  { card = "VR.Character.Joey_Beat", slot = 9, number = 9, techniques = { "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Unicorn_Boost" = 1 } },
+  { card = "VR.Character.Robart_Anderson", slot = 4, number = 4, techniques = { "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Super_Elastico" = 1 } },
+  { card = "VR.Character.Maribelle_Flanmir", number = 5, techniques = { "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Deep_Diver" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Toyo_Yamanouchi", number = 6, techniques = { "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Deep_Diver" = 1, "VR.Technique.Double_Jaw" = 1 } },
+  { card = "VR.Character.Judie_Cassios", slot = 2, number = 8, techniques = { "VR.Technique.Fake_Ball" = 1, "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Circus_Block" = 1 } },
+  { card = "VR.Character.Ming_Chow", slot = 7, number = 7, techniques = { "VR.Technique.Ignited_Steal" = 1, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Kung_Fu_Header" = 1 } },
+  { card = "VR.Character.Kai_Yoshizaki", number = 10, techniques = { "VR.Technique.Cheat_Blaster" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Niagara_Falls" = 1, "VR.Technique.Hellfire" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Gigy_Maharaja", slot = 3, number = 3, techniques = { "VR.Technique.Deep_Diver" = 1, "VR.Technique.Zigzag_Flame" = 1 } },
+  { card = "VR.Character.Olson_Carchis", slot = 11, techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Optimal_Trajectory" = 1 } },
+  { card = "VR.Character.Mengmeng_Wang", techniques = { "VR.Technique.Dog_Run" = 1 } },
+  { card = "VR.Character.Kain_Vijet", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.Fake_Ball" = 1 } },
+  { card = "VR.Character.Kaos_Dao", techniques = { "VR.Technique.Rotary_Sander" = 1 } },
+  { card = "VR.Character.Edmond_Pias", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.Swallow_Counter" = 1 } },
+  { card = "VR.Character.Derrin_Wilson", slot = 19, number = 0 },
+  { card = "VR.Character.Anita_Navarro", slot = 16, number = 0 },
+]

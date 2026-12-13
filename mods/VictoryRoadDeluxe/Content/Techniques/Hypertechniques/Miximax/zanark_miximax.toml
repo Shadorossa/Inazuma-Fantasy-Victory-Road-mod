@@ -1,0 +1,162 @@
+type = "VRFW.Hissatsu"
+# Two Zanark Mix-Max items (wmm_zanark, wmm_zanark_avalonic): one command per user cloned from wmm00080, each user's own game variant card and look,
+# each in its own folder <id>_<Name>/ beside this file (in the user's own folder when the mod keeps one: Zanark Avalonic, Dvalin).
+# The item of each is the manual of its first command (`manual = true`); the shared name and description texts are at the end.
+
+[[add]]
+id = "Mix_Falling_Planet"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Falling_Planet"
+growth_type = "plus_z"
+power = { min = 85, max = 540 }
+name_text = "base"
+description_text = "base"
+manual = false
+
+[[add]]  # Salto explosivo: who00990 at the power of a miximax move
+id = "Mix_Bungee_Ball_Burst"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Bungee_Ball_Burst"
+growth_type = "plus_z"
+power = { min = 85, max = 540 }
+name_text = "base"
+description_text = "base"
+manual = false
+
+[[add]]  # Barreno de fuego: whd01070 at the power of a miximax move
+id = "Mix_Fire_Drill"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Fire_Drill"
+growth_type = "plus_y"
+power = { min = 85, max = 540 }
+name_text = "base"
+description_text = "base"
+manual = false
+
+[[add]]  # Corte de arena: whk01060 at the power of a miximax move
+id = "Mix_Rotary_Sander"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Rotary_Sander"
+growth_type = "infinity_s"
+power = { min = 120, max = 640 }
+name_text = "base"
+description_text = "base"
+manual = false
+
+[[add]]  # Golpe cataclismo: whs02080 at the power of a miximax move
+id = "Mix_Disaster_Strike"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Disaster_Strike"
+growth_type = "go"
+power = { min = 100, max = 640 }
+name_text = "base"
+description_text = "base"
+manual = false
+
+[[VRFW.HissatsuAuraChange]]
+aura = "VictoryRoadDeluxe.Miximax.Zanark"
+changes = [
+  ["VictoryRoadDeluxe.Miximax.Zanark", "VR.Character.Gamma@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark", "VR.Character.Gamma@GO2#Hero5"],
+  ["VictoryRoadDeluxe.Miximax.Zanark", "VR.Character.Gamma@GO2#Hero6"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Einam", "VR.Character.Mike@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Reiza", "VR.Character.Juliet@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Darna", "VR.Character.Sierra@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Orca", "VR.Character.November@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Quorse", "VR.Character.Lima@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Bahamus", "VR.Character.Quebec@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Galling", "VR.Character.Papa@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Ward", "VR.Character.Kilo@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Medam", "VR.Character.Oscar@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Ruzik", "VR.Character.Romeo@GO2#1"],
+]
+
+[[VRFW.HissatsuAuraChange]]
+aura = "VictoryRoadDeluxe.Miximax.Zanark_Avalonic"
+changes = [
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic", "VR.Character.Destra@IE3#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zeta", "VR.Character.Hurricane_Zeta@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Badapp", "VR.Character.Bash_Lancer@IE3#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Badapp", "VR.Character.Bash_Lancer@IE3#Hero5"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Badapp", "VR.Character.Bash_Lancer@IE3#Hero7"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Badapp", "VR.Character.Bash_Lancer@IE3#Fabled"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Fudo", "VR.Character.Caleb_Stonewall@IE2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Fudo", "VR.Character.Caleb_Stonewall@IE2#2"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Fudo", "VR.Character.Caleb_Stonewall@IE2#3"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Shinjami", "VR.Character.Sapta@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zanark", "VR.Character.Zanark_Avalonic@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zanark", "VR.Character.Zanark_Avalonic@GO2#Hero5"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zanark", "VR.Character.Zanark_Avalonic@GO2#Hero7"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zanark", "VR.Character.Zanark_Avalonic@GO2#Fabled"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Nishiki", "VR.Character.Ryoma_Nishiki@GO1#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Engil", "VR.Character.Panca@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Grizzly", "VR.Character.Grisley_Bear@GO1#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Cao_Cao", "VR.Character.Cao_Cao@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Dezarm", "VR.Character.Dvalin@IE2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Dezarm", "VR.Character.Dvalin@IE2#Hero5"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Dezarm", "VR.Character.Dvalin@IE2#Hero7"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Dezarm", "VR.Character.Dvalin@IE2#Fabled"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Gele", "VR.Character.Gele@IE2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Kabata", "VR.Character.Baron_Oxford@GO1#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Venom", "VR.Character.Venom_Braggard@GO2#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Arachnes", "VR.Character.Arachne@IE3#1"],
+  ["VictoryRoadDeluxe.Miximax.Zanark_Avalonic_Zagomel", "VR.Character.Lars_Luceafar@IE3#1"],
+]
+
+# The names and descriptions the Zanark commands share (cells name_text / desc_text above).
+
+[[VRFW.HissatsuText]]
+id = "wmm_zanark_name"
+kind = "noun"
+add = true
+es = "Miximax Trans: Zanark"
+en = "Mix 'n' Match: Zanark"
+fr = "Transfo. Miximax : Zanark"
+de = "Miximorph: Zanark"
+it = "Miximax Trans: Zanark"
+pt = "Fusão Miximax: Zanark"
+ja = "ミキシトランス・ザナーク"
+zh_hans = "合体变身·扎纳克"
+zh_hant = "合體變身·扎納克"
+
+[[VRFW.HissatsuText]]
+id = "wmm_zanark_desc"
+kind = "text"
+add = true
+es = "Libera la fuerza salvaje de Zanark\nen el cuerpo del jugador."
+en = "Unleashes the savage power of Zanark\nwithin the player's body."
+fr = "Libère la puissance sauvage de Zanark\ndans le corps du joueur."
+de = "Entfesselt die wilde Kraft von Zanark\nim Körper des Spielers."
+it = "Libera la forza selvaggia di Zanark\nnel corpo del giocatore."
+pt = "Liberta a força selvagem de Zanark\nno corpo do jogador."
+ja = "ザナークの荒々しい力を\n選手の体に解き放つ。"
+zh_hans = "将扎纳克的狂野之力\n释放到球员体内。"
+zh_hant = "將扎納克的狂野之力\n釋放到球員體內。"
+
+[[VRFW.HissatsuText]]
+id = "wmm_zanark_avalonic_name"
+kind = "noun"
+add = true
+es = "Miximax Trans: Zanark Avalonic"
+en = "Mix 'n' Match: Zanark Avalonic"
+fr = "Transfo. Miximax : Zanark Avalonic"
+de = "Miximorph: Zanark Avalonic"
+it = "Miximax Trans: Zanark Avalonic"
+pt = "Fusão Miximax: Zanark Avalonic"
+ja = "ミキシトランス・ザナーク・アバロニク"
+zh_hans = "合体变身·扎纳克·阿巴洛尼库"
+zh_hant = "合體變身·扎納克·阿巴洛尼庫"
+
+[[VRFW.HissatsuText]]
+id = "wmm_zanark_avalonic_desc"
+kind = "text"
+add = true
+es = "Libera la fuerza salvaje de Zanark Avalonic\nen el cuerpo del jugador."
+en = "Unleashes the savage power of Zanark Avalonic\nwithin the player's body."
+fr = "Libère la puissance sauvage de Zanark Avalonic\ndans le corps du joueur."
+de = "Entfesselt die wilde Kraft von Zanark Avalonic\nim Körper des Spielers."
+it = "Libera la forza selvaggia di Zanark Avalonic\nnel corpo del giocatore."
+pt = "Liberta a força selvagem de Zanark Avalonic\nno corpo do jogador."
+ja = "ザナーク・アバロニクの荒々しい力を\n選手の体に解き放つ。"
+zh_hans = "将扎纳克·阿巴洛尼库的狂野之力\n释放到球员体内。"
+zh_hant = "將扎納克·阿巴洛尼庫的狂野之力\n釋放到球員體內。"

@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- Partner locks: the partner's set a Mix slot pair (miximax, change mode) was made with stays in the player bank and
 -- wears its system's badge; placing him from the bank into a team with that set is refused, with any other set of his
 -- it is not (owner 2026-12-02). Systems: [VictoryRoadDeluxe.PartnerLock.<system>].
@@ -30,7 +31,7 @@ local function read_systems()
       system = system, mod = s.from, off = s.off == true, order = tonumber(s.order) or UNSET_LOCK_ORDER,
       carrier = type(s.carrier) == "string" and s.carrier or nil,
       sprite = id_of(s.badge_sprite), text_key = s.badge_text and tostring(s.badge_text) or nil, text_id = id_of(s.badge_text),
-      status = id_of(s.status_badge), status_team = id_of(s.status_badge_in_team), status_aura_type = tonumber(s.status_aura_type),
+      status = id_of(s.status_badge), status_team = id_of(s.status_badge_in_team), status_aura_type = s.status_aura_type and VRFW.aura_type(s.status_aura_type),
       notice = id_of(s.lock_notice),
       revoke = id_of(s.revoke), revoke_button = id_of(s.revoke_button), notice_panel = s.notice_pair_panel == true,
     }
@@ -246,6 +247,9 @@ function Lock.MoveChara(to_set, pos, from_set, hdl)
   return true, false
 end
 
-VRFW.on("game:reset", function()
+-- the stores hand their pairs again at their next slot load; a reset that keeps the game (ev.game_kept = 1) has none
+-- after it, and the same pairs come back with the game: they stay
+VRFW.on("game:reset", function(ev)
+  if ev ~= nil and ev.game_kept == 1 then return end
   PAIRS, PAIR_SETS, SYSTEMS = {}, {}, nil
 end)

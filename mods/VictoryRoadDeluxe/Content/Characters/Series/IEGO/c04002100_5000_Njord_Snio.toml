@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · wind
 [[edit]]
-id = "c04002100_5000"  # Njord Snio
+id = "VR.Character.Njord_Snio@GO1_2"
 
-moves = [
-  { move = "whs01710", level = 1 },                         # Snowstorm Leopard
-  { move = "who00750", level = 15 },                        # Frosticle
-  { move = "who00820", level = 50 },                        # Warp Step
-  { move = "whs02670", level = 61 },                        # Black Dawn
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00080", level = 1 },                         # Chione
-]
+[edit.model]
+colours = { hair = "#3D3372", face = "#F0CFB0", iris = "#235262", skin = "#EFCFB0" }
 
-[[edit.cards]]
-id = "c04002100_5000"  # FW/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 309, control = 235, technique = 247, pressure = 181, physical = 184, intelligence = 194, agility = 192, freedom = 170 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04002100_5000"
-hair = "#3D3372"
-face = "#F0CFB0"
-iris = "#235262"
-skin = "#EFCFB0"
+[edit.skills]
+techniques = {
+  "VR.Technique.Snowstorm_Leopard" = 1,
+  "VR.Technique.Frosticle" = 15,
+  "VR.Technique.Warp_Step" = 50,
+  "VR.Technique.Black_Dawn" = 61,
+}
+spirit = { "VR.Keshin.Chione" = 1 }

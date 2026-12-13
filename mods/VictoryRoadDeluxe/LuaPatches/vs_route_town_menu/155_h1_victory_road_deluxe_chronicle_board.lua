@@ -9,7 +9,6 @@ O.CMD = {
   NODE_VISIBLE = VRFW.commands.NODE_VISIBLE,  -- (layer, locator, visible, instance)
   SET_SPRITE = VRFW.commands.SET_SPRITE,  -- (layer, atlas, sprite, texture slot, 0, instance)
   MESH_VISIBLE = 3405944500,  -- (layer, mesh, visible, instance)
-  CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,  -- (mod, path) -> a value of the mod's [config]
   NODE_COUNT = 1208701503,  -- () -> the [[VRFW.RouteNode]] count
   NODE_GET = 3986876567,  -- (i) -> piece, save slot, parents, difficulties csv, ...
   GET_CLEAR = 4034518619,  -- (slot, difficulty) -> won
@@ -49,9 +48,9 @@ function O.log(...)
   O.logger(...)
 end
 
--- A value of the part's [config] at `path`; nil when it is missing or empty.
+-- A value of the part's [config] at `path`; nil when it is empty, or missing (logged once by VRFW.host.config_or_warn).
 function O.config_value(path)
-  local v = VRFW.host.command(O.CMD.CONFIG_GET, O.MOD, path)
+  local v = VRFW.host.config_or_warn(O.MOD, path)
   if v == nil or v == "" then
     return nil
   end

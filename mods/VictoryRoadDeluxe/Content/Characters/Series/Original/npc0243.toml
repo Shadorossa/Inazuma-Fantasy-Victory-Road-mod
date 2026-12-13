@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · wind
 [[edit]]
-id = "npc0243"  # npc0243
+id = "npc0243"
 
-[edit.moves]
-whs00210 = 13  # Cross Drive
-who00220 = 20  # Dash Storm
-who01060 = 30  # Easy Breezy Kid
-who00950 = 38  # Tornado Tunnel
-
-[[edit.cards]]
-id = "npc0243"  # MF/FW · wind
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 216, control = 248, technique = 251, pressure = 190, physical = 184, intelligence = 224, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Cross_Drive" = 13,
+  "VR.Technique.Dash_Storm" = 20,
+  "VR.Technique.Easy_Breezy_Kid" = 30,
+  "VR.Technique.Tornado_Tunnel" = 38,
+}

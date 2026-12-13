@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Pepe_Ballester"
+tags = ["striker", "captain"]
+
+[edit.model]
+colours = { hair = "#434655", face = "#FEDCB7", iris = "#5F6480", skin = "#FEDCB7" }
+
+[edit.param]
+stats = { kick = 292, control = 235, technique = 184, pressure = 169, physical = 154, intelligence = 165, agility = 182, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Formidable_Fortress" = 13,
+  "VR.Technique.Slingshot" = 20,
+  "VR.Technique.Kangaroo_Kick" = 30,
+  "VR.Technique.Diamond_Ray" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Unstoppable Sling",
+  es = "Honda imparable",
+  fr = "Fronde imparable",
+  de = "Unaufhaltsame Schleuder",
+  it = "Fionda inarrestabile",
+  pt = "Funda imparável",
+  ja = "止まらぬ投石",
+  zh_hans = "势不可挡的投石",
+  zh_hant = "勢不可擋的投石",
+}
+effects = { shot_power = "+5%", per = "los_invencibles" }

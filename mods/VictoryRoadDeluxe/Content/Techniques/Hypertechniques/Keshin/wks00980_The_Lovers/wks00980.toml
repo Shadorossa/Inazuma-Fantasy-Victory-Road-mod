@@ -1,19 +1,10 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000980"
-model = "k000980"
-auras = ["wks00980"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00980"
-kind = "armour"
-owner = 0x7BEDA518
-source = { spirit = "wks00980" }
-users = { characters = [0x7BEDA518] }
+[[edit]]
+id = "VR.Keshin.The_Lovers_Male"
+points = { max = 160, technique_cost = 50, atk = 120 }
+tags = ["VictoryRoadDeluxe.Tag.Lovers"]
+effects = [
+  { technique_power = "+4%" },
+  { technique_power = "+8%", if = { active = "VictoryRoadDeluxe.Tag.Lovers" } },
+]

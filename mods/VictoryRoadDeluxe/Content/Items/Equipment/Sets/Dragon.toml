@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Dragon"
+name = {
+  en = "Dragon",
+  es = "Dragón",
+  fr = "Dragon",
+  de = "Drache",
+  it = "Drago",
+  pt = "Dragão",
+  ja = "ドラゴン",
+  zh_hans = "龙",
+  zh_hant = "龍",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 5 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+3%", if = { technique = { element = "fire" } } } }

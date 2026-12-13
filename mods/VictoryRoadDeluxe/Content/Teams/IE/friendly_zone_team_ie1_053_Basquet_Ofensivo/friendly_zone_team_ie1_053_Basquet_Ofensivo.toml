@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_001_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_001_Formation"
 level = 26
-roster = "exact"
 name = "Básquet ofensivo"
-[[add.member]]
-card = "c01008430"
-loadout = 0  # Roy Plimsole · GK
-[[add.member]]
-card = "c01008780"
-loadout = 0  # Pip Aminty · DF
-[[add.member]]
-card = "c01008570"
-loadout = 0  # Alistair Horizon · MF
-[[add.member]]
-card = "c01009470"
-loadout = 0  # Jim Makegood · FW
-[[add.member]]
-card = "c01008320"
-loadout = 0  # Carl Penter · FW
+members = [
+  { card = "VR.Character.Roy_Plimsole", techniques = "own" },
+  { card = "VR.Character.Pip_Aminty", techniques = "own" },
+  { card = "VR.Character.Alistair_Horizon", techniques = "own" },
+  { card = "VR.Character.Jim_Makegood", techniques = "own" },
+  { card = "VR.Character.Carl_Penter", techniques = "own" },
+]

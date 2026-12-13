@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Jasper_Lerner"
+tags = ["striker", "brain"]
+
+[edit.model]
+colours = { hair = "#806F77", face = "#F1B67C", iris = "#030303", skin = "#F1B67C" }
+
+[edit.param]
+stats = { kick = 209, control = 266, technique = 200, pressure = 227, physical = 185, intelligence = 244, agility = 205, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Optimal_Trajectory" = 1,
+  "VR.Technique.Sidewinder" = 28,
+  "VR.Technique.Dark_Energy_Star" = 30,
+  "VR.Technique.Katana_Kick" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Burst",
+  es = "Estallido",
+  fr = "Éclatement",
+  de = "Ausbruch",
+  it = "Esplosione",
+  pt = "Estouro",
+  ja = "炸裂",
+  zh_hans = "迸发",
+  zh_hant = "迸發",
+}
+effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
+caps = ["own_total", "own_open"]

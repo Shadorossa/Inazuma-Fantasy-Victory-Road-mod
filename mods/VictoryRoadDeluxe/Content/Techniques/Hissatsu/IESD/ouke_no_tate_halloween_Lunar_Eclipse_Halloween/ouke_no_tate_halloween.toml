@@ -1,6 +1,5 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Ouke no Tate (Halloween) (Inazuma Eleven SD, 王家の盾[ハロウィン], SD move 171411603): Escudo lunar (whk01460, 王家の盾)
 # under the SD Halloween sunset (Effects/ouke_no_tate_halloween.toml): the shield turns violet and magenta, and a sunset
 # sky with a full moon, clouds and flapping bats stands behind the goal. Its numbers (power, TP, recast, growth) are its
@@ -8,30 +7,50 @@ schema = 3
 # its series (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
 # (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Ouke no Tate (Halloween) (Hissatsu/ouke_no_tate_halloween.toml): ev63861460, Escudo lunar's
+# ev63014600 with the Inazuma Eleven SD Halloween move's look (171411603, clip 1411603, against the SD Ouke no Tate
+# 171402300), a frozen built asset beside this file listed in `_frozen_assets.tsv` beside the files (family `ouke_no_tate_halloween`)
+# (scratch side: D:/agents/sdjudgement/build_sd.py with cfg_ot.json, and make_object.py; owner-approved preview
+# 2026-11-18). Escudo lunar's meshes, clips and timing are kept. The shield's gradient pictures move from the SD Ouke no
+# Tate's lavender to the SD Halloween shield's violet and magenta. The SD Halloween scenery is added as a still backdrop
+# in the event's world (owner 2026-11-18), behind the goal where the save shot's camera sees it: the sunset sky, the full
+# moon with its glow, a cloud, and five SD bats (the SD bat mesh, eight wing planes) flapping with each SD bat's own
+# texture-offset curve. The miss event plays the same object (its last clip c0052 has the same backdrop). Every texture,
+# the particle textures too, is under its own name.
 [[add]]
-id = "ouke_no_tate_halloween"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01460"
+id = "Ouke_No_Tate_Halloween"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Lunar_Eclipse"
+growth_type = "plus_y"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.ouke_no_tate_halloween"
+event = "VictoryRoadDeluxe.Technique.Ouke_No_Tate_Halloween"
 fail_event = "VictoryRoadDeluxe.ouke_no_tate_halloween_fail"
-name.en = "Lunar Eclipse (Halloween)"
-name.es = "Escudo lunar (Halloween)"
-name.fr = "Éclipse lunaire (Halloween)"
-name.de = "Königsschild (Halloween)"
-name.it = "Parata Emblematica (Halloween)"
-name.pt = "Escudo Lunar (Halloween)"
-name.ja = "王家の盾[ハロウィン]"
-name.zh_hans = "王家之盾（万圣节）"
-name.zh_hant = "王家之盾（萬聖節）"
-description.en = "Raise a royal shield against a Halloween sunset\nwhile bats flap past the full moon."
-description.es = "Alza un escudo real ante un atardecer de Halloween\nmientras los murciélagos aletean junto a la luna llena."
-description.fr = "Dresse un bouclier royal devant un coucher de soleil d'Halloween\npendant que des chauves-souris passent devant la pleine lune."
-description.de = "Erhebe ein königliches Schild vor einem Halloween-Sonnenuntergang,\nwährend Fledermäuse am Vollmond vorbeiflattern."
-description.it = "Alza uno scudo reale davanti a un tramonto di Halloween\nmentre i pipistrelli volano accanto alla luna piena."
-description.pt = "Ergue um escudo real diante de um pôr do sol de Halloween\nenquanto morcegos batem asas junto à lua cheia."
-description.ja = "ハロウィンの夕焼けに王家の盾をかかげる！\nコウモリが満月の前をはばたく。"
-description.zh_hans = "在万圣节的夕阳下举起王家之盾，\n蝙蝠在满月前振翅飞过。"
-description.zh_hant = "在萬聖節的夕陽下舉起王家之盾，\n蝙蝠在滿月前振翅飛過。"
+name = {
+  en = "Lunar Eclipse (Halloween)",
+  es = "Escudo lunar (Halloween)",
+  fr = "Éclipse lunaire (Halloween)",
+  de = "Königsschild (Halloween)",
+  it = "Parata Emblematica (Halloween)",
+  pt = "Escudo Lunar (Halloween)",
+  ja = "王家の盾[ハロウィン]",
+  zh_hans = "王家之盾（万圣节）",
+  zh_hant = "王家之盾（萬聖節）",
+}
+description = {
+  en = "Raise a royal shield against a Halloween sunset\nwhile bats flap past the full moon.",
+  es = "Alza un escudo real ante un atardecer de Halloween\nmientras los murciélagos aletean junto a la luna llena.",
+  fr = "Dresse un bouclier royal devant un coucher de soleil d'Halloween\npendant que des chauves-souris passent devant la pleine lune.",
+  de = "Erhebe ein königliches Schild vor einem Halloween-Sonnenuntergang,\nwährend Fledermäuse am Vollmond vorbeiflattern.",
+  it = "Alza uno scudo reale davanti a un tramonto di Halloween\nmentre i pipistrelli volano accanto alla luna piena.",
+  pt = "Ergue um escudo real diante de um pôr do sol de Halloween\nenquanto morcegos batem asas junto à lua cheia.",
+  ja = "ハロウィンの夕焼けに王家の盾をかかげる！\nコウモリが満月の前をはばたく。",
+  zh_hans = "在万圣节的夕阳下举起王家之盾，\n蝙蝠在满月前振翅飞过。",
+  zh_hant = "在萬聖節的夕陽下舉起王家之盾，\n蝙蝠在滿月前振翅飛過。",
+}
+
+# Both events load it in place of Escudo lunar's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63014600"]
+set = ["ev63014600", "common/effect/event/ev63/ev63861460/ev63861460.objbin"]

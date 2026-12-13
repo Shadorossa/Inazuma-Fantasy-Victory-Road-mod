@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 1
-roster = "exact"
-name = { all = "The Tousled Tusslers", es = "Enemigos del Peine", fr = "Les Ébouriffés", de = "Die Wuschelköpfe", it = "I Capelli Spettinati", pt = "Os Despenteados", ja = "ボサボサヘアーズ", zh_hans = "乱发队", zh_hant = "亂髮隊" }
-[[add.member]]
-card = "c03037720"
-loadout = 0  # Yasser Rightaway · GK
-[[add.member]]
-card = "c03038210"
-loadout = 0  # Reese Fryer · DF
-[[add.member]]
-card = "c03039020"
-loadout = 0  # Ian Bick · DF
-[[add.member]]
-card = "c03036030"
-loadout = 0  # Skyler Styler · MF
-[[add.member]]
-card = "c03037630"
-loadout = 0  # Gene Bulge · FW
+name = {
+  all = "The Tousled Tusslers",
+  es = "Enemigos del Peine",
+  fr = "Les Ébouriffés",
+  de = "Die Wuschelköpfe",
+  it = "I Capelli Spettinati",
+  pt = "Os Despenteados",
+  ja = "ボサボサヘアーズ",
+  zh_hans = "乱发队",
+  zh_hant = "亂髮隊",
+}
+members = [
+  { card = "VR.Character.Yasser_Rightaway", techniques = "own" },
+  { card = "VR.Character.Reese_Fryer", techniques = "own" },
+  { card = "VR.Character.Ian_Bick", techniques = "own" },
+  { card = "VR.Character.Skyler_Styler", techniques = "own" },
+  { card = "VR.Character.Gene_Bulge", techniques = "own" },
+]

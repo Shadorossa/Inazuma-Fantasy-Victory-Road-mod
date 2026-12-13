@@ -29,15 +29,13 @@ if VictoryRoadDeluxe.header == nil then
   H.ctx = {}                             -- per piece key: the ctx of its last fill
   H.RARITY_HOST = "VictoryRoadDeluxe.header_rarity"
   H.rarityItems = nil
-  H.RARITY_MESH = VRFW.crc32("_player_rarity01")   -- the row's rarity title
+  -- The row's rarity title (mesh, node) and its sprite request with their arguments: the framework's header row.
+  local HR = VRFW.ui_plates.header_row
+  H.RARITY_MESH, H.RARITY_NODE, H.TITLE_REQUEST = HR.RARITY.MESH, HR.RARITY.NODE, HR.TITLE_REQUEST
+  H.TITLE_ARGUMENT = HR.TITLE_ARGUMENT
   H.MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE   -- (layer, mesh, on, inst)
-  H.RARITY_NODE = 1457835367             -- the rarity title's node
   H.NODE_VISIBLE = VRFW.commands.NODE_VISIBLE            -- the node visibility command (layer, node, on, inst)
   H.rarityOff = {}
-  H.TITLE_REQUEST = 2881088748           -- the plate's request of its rarity title sprite
-  H.SHOW_WHEN_LOADED_ARGUMENT = 6        -- the title request's argument that shows the title once loaded
-  H.HIDE_ON_REDRAW_ARGUMENT = 7          -- the title request's argument that hides it while it redraws
-  H.TITLE_RARITY_ARGUMENT = 5            -- its argument "rarity" (the sprite is rarity + 1)
   H.TITLE_PAINT = "VictoryRoadDeluxe.header.title"   -- the paint id of a plate's rarity title wait (VRFW.paint.loaded)
   H.titleRarity = {}
   H.titlePending = {}                    -- "layer:inst" -> true while the plate's new title sprite has not loaded yet.
@@ -138,10 +136,7 @@ if VictoryRoadDeluxe.header == nil then
     return true
   end
 
-  local function TitleOff(layer, inst)
-    VRFW.host.menu_command(H.MESH_VISIBLE, layer, H.RARITY_MESH, false, inst)
-    VRFW.host.menu_command(H.NODE_VISIBLE, layer, H.RARITY_NODE, false, inst)
-  end
+  local TitleOff = HR.rarity_off
 
   -- A plate whose rarity title is off keeps it off: every script's show of its mesh or node is dropped here (the
   -- retail plate fill shows it again; the layer's setup and open reset it, and H.opened hides it there). Until
@@ -271,7 +266,7 @@ if VictoryRoadDeluxe.header == nil then
     return function(command, id, ...)
       if id == H.TITLE_REQUEST and select(3, ...) == H.RARITY_MESH then
         local args = Pack(...)
-        local rarity = args[H.TITLE_RARITY_ARGUMENT]
+        local rarity = args[H.TITLE_ARGUMENT.rarity]
         local changed = H.titleRarity[key] == nil or H.titleRarity[key] ~= rarity
         H.titleRarity[key] = rarity
         if not shows then
@@ -282,13 +277,14 @@ if VictoryRoadDeluxe.header == nil then
         else
           return command(id, ...)
         end
-        if args.n < H.HIDE_ON_REDRAW_ARGUMENT then
-          args.n = H.HIDE_ON_REDRAW_ARGUMENT
+        local A = H.TITLE_ARGUMENT
+        if args.n < A.hide_on_redraw then
+          args.n = A.hide_on_redraw
         end
-        if args[H.HIDE_ON_REDRAW_ARGUMENT] == nil then
-          args[H.HIDE_ON_REDRAW_ARGUMENT] = true
+        if args[A.hide_on_redraw] == nil then
+          args[A.hide_on_redraw] = true
         end
-        args[H.SHOW_WHEN_LOADED_ARGUMENT] = false
+        args[A.show_when_loaded] = false
         local r = Pack(command(id, table.unpack(args, 1, args.n)))
         -- The title shows once its sprite is in (no Lua runs meanwhile); a plate not set up yet shows it at once.
         if H.titlePending[key] ~= nil and not VRFW.paint.loaded(layer, inst, H.TITLE_PAINT, ShowTitle) then

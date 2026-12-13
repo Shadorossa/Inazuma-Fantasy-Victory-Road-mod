@@ -1,10 +1,14 @@
 type = "VRFW.Match.KeeperRecovery"
 # Recoverable keeper damage (row keeper_recovery, owner 2026-12-05; docs/framework/keeper-recovery.md): part of each
-# shot's damage to a keeper's bar is recoverable and flows back after a quiet time; shots in a row turn it permanent.
-# Both teams, offline matches only. The numbers: [config.keeper_recovery] of options.toml.
-schema = 1
+# shot's damage to a keeper's bar is recoverable and flows back after a quiet time (the weaker the shot, the larger the
+# part); shots in a row turn it permanent. Both teams, offline matches only. The numbers: [config.keeper_recovery].
+# The Goalkeeper Barrier (row goalkeeper_barrier, back on 2026-12-11): the top of each keeper's bar is a bronze barrier;
+# while it stands the shots he faces lose power; the first hit below its line breaks it for the rest of the match, and
+# from then on the bar never goes above that line (the game's goal refill included). The numbers: [config.goalkeeper_barrier] of options.toml.
 
 [[add]]
 id = "keeper_recovery"
 option = "keeper_recovery"
 tunables = "keeper_recovery"
+barrier_option = "goalkeeper_barrier"
+barrier_tunables = "goalkeeper_barrier"

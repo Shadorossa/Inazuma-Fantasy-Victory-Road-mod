@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 16
-roster = "exact"
 name = "Superpatadones"
-[[add.member]]
-card = "c04013140"
-loadout = 0  # Gabe Roundhouse · GK
-[[add.member]]
-card = "c04013160"
-loadout = 0  # Cham Barra · DF
-[[add.member]]
-card = "c04013170"
-loadout = 0  # Rex Less · MF
-[[add.member]]
-card = "c04013190"
-loadout = 0  # Watta Kicker · MF
-[[add.member]]
-card = "c04013180"
-loadout = 0  # Leon Proudler · FW
+members = [
+  { card = "VR.Character.Gabe_Roundhouse", techniques = "own" },
+  { card = "VR.Character.Cham_Barra", techniques = "own" },
+  { card = "VR.Character.Rex_Less", techniques = "own" },
+  { card = "VR.Character.Watta_Kicker", techniques = "own" },
+  { card = "VR.Character.Leon_Proudler", techniques = "own" },
+]

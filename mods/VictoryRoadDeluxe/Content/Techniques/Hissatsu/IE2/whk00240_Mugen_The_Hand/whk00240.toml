@@ -1,8 +1,138 @@
 type = "VRFW.Hissatsu"
-schema = 3
 
-[[edit]]
-id = "whk00240"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
+power = { min = 100, max = 640 }
+tp = 100
+recast = 90
 event = "VictoryRoadDeluxe.infinite_hands_4"
 fail_event = "VictoryRoadDeluxe.infinite_hands_4_fail"
+
+# Manos infinitas (whk00240) grows by one hand per level: 4 hands at the base, 9 at +5.
+[[effect]]
+object = "ev63002400"
+id = "ev63862440"
+
+[effect.colors]
+hand = { hide = true, pieces = ["_100_hand_L3_outline", "_100_hand_R3_outline", "_110_hand_L3", "_110_hand_R3", "_811_hand_catch_1_5_new", "_812_hand_catch_1_6_new"] }
+
+# 5 hands (+1): ev63862450
+[[effect]]
+object = "ev63002400"
+id = "ev63862450"
+events = ["VictoryRoadDeluxe.Technique.Infinite_Hands_5", "VictoryRoadDeluxe.infinite_hands_5_fail"]
+
+[effect.colors]
+hand = { hide = true, pieces = ["_100_hand_L3_outline", "_110_hand_L3", "_812_hand_catch_1_6_new"] }
+
+# 7 hands (+3): ev63862470
+[[effect]]
+object = "ev63002400"
+id = "ev63862470"
+events = ["VictoryRoadDeluxe.Technique.Infinite_Hands_7", "VictoryRoadDeluxe.infinite_hands_7_fail"]
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "L1_scale"
+meshes = ["_110_hand_L1", "_100_hand_L1_outline"]
+name = "x7"
+turn = -42.55
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_809_hand_catch_1_3_new"
+meshes = ["_809_hand_catch_1_3_new"]
+name = "x7"
+turn = -26.76
+
+# 8 hands (+4): ev63862480
+[[effect]]
+object = "ev63002400"
+id = "ev63862480"
+events = ["VictoryRoadDeluxe.Technique.Infinite_Hands_8", "VictoryRoadDeluxe.infinite_hands_8_fail"]
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "L1_scale"
+meshes = ["_110_hand_L1", "_100_hand_L1_outline"]
+name = "x7"
+turn = -42.55
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_809_hand_catch_1_3_new"
+meshes = ["_809_hand_catch_1_3_new"]
+name = "x7"
+turn = -26.76
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "R1_scale"
+meshes = ["_110_hand_R1", "_100_hand_R1_outline"]
+name = "x8"
+turn = -60.3
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_811_hand_catch_1_5_new"
+meshes = ["_811_hand_catch_1_5_new"]
+name = "x8"
+turn = -8.55
+
+# 9 hands (+5): ev63862490
+[[effect]]
+object = "ev63002400"
+id = "ev63862490"
+events = ["VictoryRoadDeluxe.Technique.Infinite_Hands_9", "VictoryRoadDeluxe.infinite_hands_9_fail"]
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "L1_scale"
+meshes = ["_110_hand_L1", "_100_hand_L1_outline"]
+name = "x7"
+turn = -42.55
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_809_hand_catch_1_3_new"
+meshes = ["_809_hand_catch_1_3_new"]
+name = "x7"
+turn = -26.76
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "R1_scale"
+meshes = ["_110_hand_R1", "_100_hand_R1_outline"]
+name = "x8"
+turn = -60.3
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_811_hand_catch_1_5_new"
+meshes = ["_811_hand_catch_1_5_new"]
+name = "x8"
+turn = -8.55
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "R2_scale"
+meshes = ["_110_hand_R2", "_100_hand_R2_outline"]
+name = "x9"
+turn = 17.48
+
+[[effect.branch]]
+around = "_25_01_hand_catch_null"
+frame = 440
+joint = "_810_hand_catch_1_4_new"
+meshes = ["_810_hand_catch_1_4_new"]
+name = "x9"
+turn = 14.17

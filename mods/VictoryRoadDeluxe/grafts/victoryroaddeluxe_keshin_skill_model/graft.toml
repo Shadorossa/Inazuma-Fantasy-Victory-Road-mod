@@ -18,7 +18,8 @@
 # The Awakening tab's player (its holder, else the captain) wears the awakening's coloured flames (the match's look).
 # Over the awakening card, the «Efectos del despertar» box: the effects the match's rules give that awakening
 # (CMND_VRFW_RULE_EFFECTS, asked once per card fill) in the game's words, and the furor per save while Furor is on
-# (effects_box.lua, [card.effects]).
+# (effects_box.lua, [card.effects]); over a miximax card the same box, «Efectos del Miximax»: the stats its running
+# fusion adds, its max PE and its aura's rule effects.
 # R3 (keyboard P) opens a model viewer on an aura tab with a model: only the model and the header, turn, tilt and zoom
 # it, B back (model_viewer.lua). On the Keshin tab Y shows the focused keshin's armour instead of the keshin and back;
 # on the skill board's Keshin picker the picked-for player in the keshin's armour shows first, Y the keshin alone.
@@ -35,6 +36,12 @@ description = "«Habilidades»: the narrow 18-row list on every tab, the move ca
 
 [[files]]
 stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_info.lua"
+  marker = "victoryroaddeluxe_skill_info"
+  tables = { "@INFO@" = "keshin_skill_model.toml#skill_info" }
 
   [[files.ops]]
   type = "append_block"

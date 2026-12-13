@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The rival's free tension per second of play was removed (owner 2026-12-10, docs/mods/victoryroaddeluxe-legendary-ai.md):
+# options.toml [config.destin_must_lose.team] tension_per_second is gone, so a player's config.toml override of it has
+# no reader and goes.
+number = 2901
+id = "VictoryRoadDeluxe.rival_free_tension_removed"
+description = "The config override of the removed rival tension per second goes"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.destin_must_lose.team.tension_per_second"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.destin_must_lose.team.tension_per_second"

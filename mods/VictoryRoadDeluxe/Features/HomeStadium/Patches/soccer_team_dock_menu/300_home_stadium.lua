@@ -69,9 +69,7 @@ if type(VictoryRoadDeluxe) == "table" and type(VictoryRoadDeluxe.HomeStadium) ==
 
   -- the team set on screen: the dock's main-chunk local n5, served by the framework host
   local function shown_set()
-    local h = VRFW.host and VRFW.host.hosts and VRFW.host.hosts.soccer_team_dock_menu
-    local L = h and h.L
-    return L and L.n5
+    return VRFW.host.local_value("soccer_team_dock_menu", "n5")
   end
 
   local function picture(layer, map)

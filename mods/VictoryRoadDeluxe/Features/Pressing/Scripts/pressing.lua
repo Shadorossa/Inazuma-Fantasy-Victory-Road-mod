@@ -1,3 +1,4 @@
+-- vrfw: switch = "pressing"
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.Pressing = VictoryRoadDeluxe.Pressing or {}
@@ -233,6 +234,12 @@ local function meter_use(team, want)
   return using
 end
 
+-- The framework hears who presses (the other side's match AI reads it: PressEscape `press`); empty = the press ended.
+local function declare(team, list)
+  local ok, err = pcall(VRFW.ai.pressing, team, list)
+  if not ok then info("the press is not declared to the match AI: " .. tostring(err)) end
+end
+
 local function stop(team, why)
   local t = State.team[team]
   t.empty, t.refused = nil, nil
@@ -242,6 +249,7 @@ local function stop(team, why)
     arrows_off(hdl, mark)
   end
   t.pressers, t.count = {}, 0
+  declare(team, {})
   press_debug(string.format("T%d stops pressing (%s)", team, why))
 end
 
@@ -292,6 +300,11 @@ local function press(team, carrier, cx, cz, who, user)
     if not t.pressers[hdl] then changed = true end
   end
   t.pressers, t.count = now_set, n
+  if changed then
+    local list = {}
+    for hdl in pairs(now_set) do list[#list + 1] = hdl end
+    declare(team, list)
+  end
   -- a refused move order and an empty press are logged when they start (no per-frame line)
   if refused ~= t.refused then
     t.refused = refused
@@ -470,9 +483,14 @@ local function note_button(on, context)
 end
 
 -- The cover of a defending team's pressers (pressing_cover.lua): its team press and its AI presses together.
+local NOBODY = {}   -- the pressers of a team that presses with nobody (read only)
 local function cover(team, bx, bz, now)
   if not P.Cover then return end
   local t = State.team[team]
+  if t.count == 0 and next(t.ai) == nil then
+    P.Cover.frame(team, bx, bz, NOBODY, now)
+    return
+  end
   local pressing = {}
   for hdl in pairs(t.pressers) do pressing[hdl] = true end
   for hdl in pairs(t.ai) do pressing[hdl] = true end
@@ -545,7 +563,13 @@ local function set_gates(user, now)
   end
 end
 
+-- The press step runs every half press order (owner 2026-12-11: «cada 0,15 s» with order_ms 300): each order is renewed
+-- before it runs out, and the ball, the pressers and the cover are not read every frame.
+local STEP_MS = SETTINGS.order_ms / 2
+local step_at = nil
+
 local function reset_match()
+  step_at = nil
   State.gate, State.gate_at, State.ready_at, State.carrier = {}, 0, {}, nil
   if metered then VRFW.meter.reset(METER) end
   for team = 0, 1 do State.team[team].metering, State.team[team].meter_empty = nil, nil end
@@ -557,11 +581,25 @@ end
 VRFW.on("match:start", function() reset_match() return nil end)
 VRFW.on("match:end", function() reset_match() return nil end)
 
+-- The ball goes free (a pass, a clearance, a shot, a lost duel): the team that had it last played it, even when it held
+-- it between two steps, and the press step runs at the next frame, not at its next beat.
+VRFW.on("match:ball_free", function(ev)
+  local a = ev.args or ev
+  local team = a.last_owner_team
+  if team == 0 or team == 1 then State.last_owner = team end
+  step_at = nil
+  return nil
+end)
+
+-- Each frame: your press button (its hold and double tap need every frame) and the focus field gates it opens; every
+-- STEP_MS the press step: the ball, who presses, the orders, the cover.
 VRFW.on("frame:tick", function(ev)
   local m = ev.match or VRFW.match()
   local now = VRFW.now_ms()
   read_button()
   set_gates(m and m.user_team, now)
+  if step_at ~= nil and now - step_at < STEP_MS and now >= step_at then return nil end
+  step_at = now
   if not m or not Live.in_play(m) then
     stop_all("play stopped")
     State.owner, State.last_owner, State.carrier = nil, nil, nil

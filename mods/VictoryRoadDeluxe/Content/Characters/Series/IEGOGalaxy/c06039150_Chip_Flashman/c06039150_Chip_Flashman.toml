@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Chip_Flashman"
+tags = ["speedster", "striker"]
+
+[edit.model]
+colours = { hair = "#362812", face = "#E4A363", iris = "#C3B39B", skin = "#E4A363" }
+
+[edit.param]
+stats = { kick = 170, control = 243, technique = 178, pressure = 205, physical = 180, intelligence = 190, agility = 196, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sonic_Shot" = 13,
+  "VR.Technique.Zephyr_Shot" = 30,
+  "VR.Technique.Heavens_Time" = 30,
+  "VR.Technique.Dash_Storm" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Lesser Zephyr",
+  es = "Zéfiro menor",
+  fr = "Petit zéphyr",
+  de = "Kleiner Zephyr",
+  it = "Zefiro minore",
+  pt = "Zéfiro menor",
+  ja = "小さなそよ風",
+  zh_hans = "小西风",
+  zh_hant = "小西風",
+}
+effects = { shot_power = "+4%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

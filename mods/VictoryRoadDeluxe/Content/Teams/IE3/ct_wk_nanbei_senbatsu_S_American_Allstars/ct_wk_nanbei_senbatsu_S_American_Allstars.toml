@@ -1,106 +1,40 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # S. American Allstars (IE3 «Dave's Ultimate Tournament», Team Ogre team 573): roster, kit and crest of the archived Chronicles Deluxe team.
 # Added from the Team Ogre line-up (left out of the archived roster, VR cards now): Grande Díaz; Esteban Carlos
-[[add]]
-based_on = "tm_cro_ie3_1920"
-kit = { home = "IE3_the_empire", flip = true }  # The Empire Kit worn with its away model: the closest Victory Road kit to the original Empire Wear (away) (research/build/taisen_route_kits.tsv).
-level = 55
-series = "IE3"
-roster = "exact"
-name = { all = "S. American Allstars", es = "Astros Sudamericanos", it = "Sud America AS", ja = "南米選抜" }
-short = { all = "S. American Allstars", es = "Astros Sudamericanos", it = "Sud America AS", ja = "南米選抜" }
-emblem = "VictoryRoadDeluxe.ct_wk_nanbei_senbatsu"
-
-[[add.member]]
-card = "c03031320"  # Lionel Cruz
-number = 1
-moves = { whk00020 = 1, whk00120 = 1, whd00690 = 1, whd00630 = 1 }
-
-[[add.member]]
-card = "c03031340"  # Hernán Tévez
-number = 2
-moves = { who00040 = 1, whd00260 = 1, whk00150 = 1, who00630 = 1 }
-
-[[add.member]]
-card = "c03031830"  # Antonio Bagre
-number = 3
-moves = { who00110 = 1, whd00690 = 1, who00060 = 1, whk00630 = 1 }
-
-[[add.member]]
-card = "c03031840"  # Monstro Ximenes
-number = 4
-moves = { whd00310 = 1, whs00520 = 1, whd00180 = 1 }
-
-[[add.member]]
-card = "c03031310"  # Diego Oro
-number = 5
-moves = { whd00660 = 1, whd00210 = 1, whd00010 = 1, whk00280 = 1 }
-
-[[add.member]]
-player = "c03031260"  # Esteban Carlos
-number = 6
-captain = true
-moves = { who00610 = 1, whd00050 = 1, who00340 = 1, whd00130 = 1 }
-
-[[add.member]]
-card = "c03031870"  # Borboleta Barboza
-number = 7
-moves = { whs00980 = 1, who00450 = 1, whs00720 = 1, whs00890 = 1 }
-
-[[add.member]]
-card = "c03031360"  # Ricardo Agüero
-number = 8
-moves = { whs00550 = 1, whs00720 = 1 }
-
-[[add.member]]
-card = "c03031920"  # Xavier Ribeiro
-number = 9
-moves = { whs00300 = 1, who00260 = 1, who00450 = 1, whs00920 = 1 }
-
-[[add.member]]
-card = "c03031330"  # Mario Saviola
-number = 10
-moves = { who00240 = 1, whs00020 = 1, whd00320 = 1 }
-
-[[add.member]]
-card = "c03031950"  # Tigre Mendes
-number = 11
-moves = { whs00780 = 1, who00280 = 1, who00070 = 1 }
-
-[[add.member]]
-card = "c03031930"  # Ulisses Nogueira
-number = 12
-moves = { whk00320 = 1, whk00260 = 1, whk00640 = 1 }
-
-[[add.member]]
-card = "c03031940"  # Gervasio Oliveira
-number = 13
-moves = { whd00250 = 1, whd00140 = 1, whk00080 = 1, whs00800 = 1 }
-
-[[add.member]]
-card = "c03031350"  # Herman Samuel
-number = 14
-moves = { whd00250 = 1, whd00290 = 1, whd00660 = 1, whd00190 = 1 }
-
-[[add.member]]
-card = "c03031960"  # Grillo Santos
-number = 15
-moves = { who00340 = 1, whs00360 = 1 }
-
-[[add.member]]
-player = "c03031240"  # Grande Díaz
-number = 16
-moves = { whs00300 = 1, whs00550 = 1, who00320 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "ct_wk_nanbei_senbatsu"
+based_on = "VR.Team.Graduation_Team_B_2"
+kit = { home = "VR.Kit.The_Empire", flip = true }  # The Empire Kit worn with its away model: the closest Victory Road kit to the original Empire Wear (away) (research/build/taisen_route_kits.tsv).
+level = 55
+name = {
+  all = "S. American Allstars",
+  es = "Astros Sudamericanos",
+  it = "Sud America AS",
+  ja = "南米選抜",
+}
+short = {
+  all = "S. American Allstars",
+  es = "Astros Sudamericanos",
+  it = "Sud America AS",
+  ja = "南米選抜",
+}
+captain = "VR.Character.Esteban_Carlos"
+members = [
+  { card = "VR.Character.Lionel_Cruz", techniques = { "VR.Technique.Power_Shield" = 1, "VR.Technique.Full_Power_Shield" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Power_Charge" = 1 } },
+  { card = "VR.Character.Hernan_Tevez", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Antonio_Bagre", techniques = { "VR.Technique.Super_Armadillo" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Million_Hands" = 1 } },
+  { card = "VR.Character.Monstro_Ximenes", techniques = { "VR.Technique.Dual_Storm" = 1, "VR.Technique.Acrobat_Bomber" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Diego_Oro", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Table_Turner" = 1 } },
+  { card = "VR.Character.Esteban_Carlos", techniques = { "VR.Technique.Dog_Run" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Armadillo_Circus" = 1, "VR.Technique.Spinning_Cut" = 1 } },
+  { card = "VR.Character.Borboleta_Barboza", techniques = { "VR.Technique.Hellfire" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Eagle_Buster" = 1, "VR.Technique.Assault_Shot" = 1 } },
+  { card = "VR.Character.Ricardo_Aguero", techniques = { "VR.Technique.Gyro_Head" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Xavier_Ribeiro", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Steeple_Shot" = 1 } },
+  { card = "VR.Character.Mario_Saviola", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Supreme_Spin" = 1 } },
+  { card = "VR.Character.Tigre_Mendes", techniques = { "VR.Technique.Double_Tornado" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Scorching_Tackle" = 1 } },
+  { card = "VR.Character.Ulisses_Nogueira", techniques = { "VR.Technique.Clone_Block" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Capoeira_Grab" = 1 } },
+  { card = "VR.Character.Gervasio_Oliveira", techniques = { "VR.Technique.Clone_Defence" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Triple_Defence" = 1, "VR.Technique.Security_Shot" = 1 } },
+  { card = "VR.Character.Herman_Samuel", techniques = { "VR.Technique.Clone_Defence" = 1, "VR.Technique.Photon_Crash" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Grillo_Santos", techniques = { "VR.Technique.Armadillo_Circus" = 1, "VR.Technique.Dirt_Ball" = 1 } },
+  { card = "VR.Character.Grande_Diaz", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Gyro_Head" = 1, "VR.Technique.Bubble_Gum" = 1 } },
+]
 card_moves = 4

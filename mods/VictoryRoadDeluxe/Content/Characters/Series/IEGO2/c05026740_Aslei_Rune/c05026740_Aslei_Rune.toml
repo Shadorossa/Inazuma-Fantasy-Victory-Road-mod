@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aslei_Rune"
+tags = ["brain", "mystic"]
+
+[edit.model]
+colours = { hair = "#A9D0B3", face = "#FFE1B2", iris = "#02C4AD", skin = "#FFE1B2" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 228, control = 257, technique = 265, pressure = 198, physical = 176, intelligence = 247, agility = 198, freedom = 162 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Future_Eye" = 1,
+  "VR.Technique.Spin_Out" = 10,
+  "VR.Technique.Swallow_Counter" = 30,
+  "VR.Technique.Splitting_Hares" = 58,
+}
+
+[edit.passive]
+name = {
+  en = "Eye That Sees the Party Coming",
+  es = "Ojo que anticipa la fiesta",
+  fr = "L'œil qui devine la fête",
+  de = "Auge, das das Fest vorausahnt",
+  it = "Occhio che anticipa la festa",
+  pt = "Olho que antecipa a festa",
+  ja = "宴を見越す眼",
+  zh_hans = "预见庆典之眼",
+  zh_hant = "預見慶典之眼",
+}
+effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
+caps = ["own_total", "own_open"]

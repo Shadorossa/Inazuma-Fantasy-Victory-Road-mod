@@ -1,0 +1,28 @@
+type = "VRFW.Image"
+# The «Cap. MÁX» badge of the skill board's use bar (Patches/victoryroaddeluxe_skill_board_menu/950_skill_board_use_bar.lua):
+# drawn in place of the bar when uses raise the move no further (grade 4, the last grade by use, and grade 5). The
+# orange stat MAX badge of Inazuma Eleven 3 Team Ogre Attacks (EU 3DS, <lang>/inazuma3_ogre/data_iz/a_menu/status_t.arc,
+# CTPK ea40144a, 80x12), scaled 4x nearest. IE3 ships it in Spanish, Italian and English: Spanish and Italian get
+# their own, every other game language the English one (owner 2026-12-10). The board menu loads the atlas with its
+# resources (Features/SkillBoard/Menus/menu.toml).
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/00_soccer/soccer11/victoryroaddeluxe_hissatsu_max/<LG>/victoryroaddeluxe_hissatsu_max.g4tx"
+id = "victoryroaddeluxe_hissatsu_max"
+size = [320, 48]
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_hissatsu_max"
+png = "pictures/hissatsu_max_en.png"
+lang = ["", "en", "fr", "de", "pt", "zh_hans", "zh_hant"]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_hissatsu_max"
+png = "pictures/hissatsu_max_es.png"
+lang = "es"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_hissatsu_max"
+png = "pictures/hissatsu_max_it.png"
+lang = "it"

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aniki"
+tags = ["beast", "wall"]
+
+[edit.model]
+colours = { hair = "#3A3845", face = "#D9936F", iris = "#000000", skin = "#D9936F" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 288, control = 224, technique = 201, pressure = 196, physical = 234, intelligence = 186, agility = 192, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Gunshot" = 13,
+  "VR.Technique.Blast_Mine" = 20,
+  "VR.Technique.Reflect_Buster" = 30,
+  "VR.Technique.Force_Flash" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Big Brother's Word",
+  es = "Palabra del hermano mayor",
+  fr = "Parole du grand frère",
+  de = "Wort des großen Bruders",
+  it = "Parola del fratello maggiore",
+  pt = "Palavra do Irmão Mais Velho",
+  ja = "兄貴の一言",
+  zh_hans = "大哥一言",
+  zh_hant = "大哥一言",
+}
+effects = { physical = "+4%", to = "back_alley_kickers" }

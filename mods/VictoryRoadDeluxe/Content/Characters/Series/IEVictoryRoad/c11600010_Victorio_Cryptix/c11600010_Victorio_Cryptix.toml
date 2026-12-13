@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Victorio_Cryptix@Victory_Road"
+tags = ["mystic", "brain"]
+
+[edit.model]
+colours = { hair = "#F8EE7C", face = "#FECBB8", iris = "#229D34", skin = "#FECBB8" }
+
+[edit.param]
+stats = { kick = 344, control = 255, technique = 261, pressure = 185, physical = 205, intelligence = 223, agility = 170, freedom = 135 }
+rank = 3
+growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Splitting_Hares" = 13,
+  "VR.Technique.Tornado_Tunnel" = 30,
+  "VR.Technique.Dance_On_Air" = 30,
+  "VR.Technique.Shell_Burst" = 38,
+}
+spirit = { "VR.Keshin.Victoria" = 20 }
+
+[edit.passive]
+name = {
+  en = "Crypt Mask",
+  es = "Máscara de cripta",
+  fr = "Masque de crypte",
+  de = "Gruftmaske",
+  it = "Maschera della cripta",
+  pt = "Máscara de cripta",
+  ja = "地下墓所の仮面",
+  zh_hans = "墓穴面具",
+  zh_hant = "墓穴面具",
+}
+effects = { technique_power = "+10%", if = { technique = { family = "Rebound" } } }
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+
+[edit.cards.special.skills]
+spirit = { "VR.Keshin.Victoria" = 43 }

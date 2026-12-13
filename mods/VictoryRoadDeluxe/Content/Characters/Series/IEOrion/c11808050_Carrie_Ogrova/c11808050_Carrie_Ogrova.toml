@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Carrie_Ogrova"
+tags = ["dancer", "wall"]
+
+[edit.model]
+colours = { hair = "#8D8A39", face = "#E4A77B", iris = "#C77B23", skin = "#E4A77A" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 248, control = 190, technique = 176, pressure = 188, physical = 213, intelligence = 169, agility = 231, freedom = 149 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Behind_Bars" = 13,
+  "VR.Technique.Samba_Strike" = 20,
+  "VR.Technique.Somersault_Stamp" = 30,
+  "VR.Technique.Ultrasonic" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Samba Keeper",
+  es = "Portera de samba",
+  fr = "Gardienne de samba",
+  de = "Samba-Torhüterin",
+  it = "Portiera di samba",
+  pt = "Goleira de samba",
+  ja = "サンバのキーパー",
+  zh_hans = "桑巴门将",
+  zh_hant = "森巴門將",
+}
+effects = { punch_power = "+8%", if = { on_pitch = { position = "df", tag = "dancer" } } }

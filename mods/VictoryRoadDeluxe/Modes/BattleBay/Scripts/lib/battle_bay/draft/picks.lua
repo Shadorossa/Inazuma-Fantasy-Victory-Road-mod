@@ -281,7 +281,7 @@ local function save_roster(r)
     return
   end
   local n = VRFW.slots.active()
-  local done_, why = VRFW.save.doc.write_text(BLOB, VRFW.json.encode(roster_doc(r.pool, r.draft), true), n)
+  local done_, why = Shared.ROSTER_STORE:put(roster_doc(r.pool, r.draft), n)
   if done_ then
     info("roster kept in " .. tostring(why) .. " (campaign running)")
   else
@@ -291,21 +291,18 @@ end
 
 local function load_roster(slot)
   local n = slot or VRFW.slots.active()
-  local b, why = VRFW.save.doc.read_text(BLOB, n)
-  if type(b) ~= "string" then
-    return nil, blob_desc(n) .. ": " .. tostring(why or "none")
-  end
-  local doc, jerr = VRFW.json.decode(b)
+  local doc = Shared.ROSTER_STORE:get(n)
   if doc == nil then
-    return nil, blob_desc(n) .. ": " .. tostring(jerr)
+    return nil, blob_desc(n) .. ": none or unreadable"
   end
   return doc
 end
 
 local function drop_roster(why)
   local n = VRFW.slots.active()
-  if type(VRFW.save.doc.read_text(BLOB, n)) == "string" then
+  if Shared.ROSTER_STORE:get(n) ~= nil then
     local ok2, where = VRFW.save.doc.set_aside(BLOB, n)
+    Shared.ROSTER_STORE:forget()
     if ok2 then
       info(blob_desc(n) .. " removed (" .. why .. "): " .. tostring(where))
     else

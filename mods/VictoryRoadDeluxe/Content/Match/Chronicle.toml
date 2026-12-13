@@ -1,0 +1,254 @@
+type = "VRFW.Team"
+# The Chronicle's match prizes: what matches give when they are won (the rewards below), the experience they give
+# (VRFW.Match.Exp) and the Bond Stars they pay (VRFW.Match.Drop), both embedded in the Chronicle rule.
+#
+# What matches give when they are won and what their rivals drop (docs/framework/drops.md section 1e). Each rule covers every match of
+# a mode; a match is written below only when it gives something more, which adds to its rule. The prizes of a match this mod makes are
+# in the file of its team or its node.
+
+# The Chronicle. Its heroic battle gives the crest and the kit of the rival and the item that opens the stadium. The route and the rare
+# item battles of the game are not played here: their prizes go to the normal and to the heroic battle.
+[[rewards]]
+mode = "chronicle"
+normal = { first_win_from = "route_open", rival_techniques = "4%", rival_boots = "1%", rival_auras = "0.5%" }
+gate_battle = { rival_techniques = "4%", rival_boots = "1%", rival_auras = "0.5%" }
+heroic = { first_win = ["rival_crest", "rival_kit"], first_win_from = "rare_items", first_win_if_missing = ["stadium_item"], rival_techniques = "6%", rival_boots = "2%", rival_auras = "1.5%" }
+# its rank multiplies these percents ([config.deluxe_rank_drops] of options.toml)
+[rewards.heroic_plus]
+rival_techniques = "6%"
+rival_boots = "2%"
+rival_auras = "2%"
+items = "1.5%"
+item_list = [
+    { item = "VR.Item.New_Possibilities", share = 2 },  # raises a technique one level
+    { item = "VictoryRoadDeluxe.Item.Ultimate_Evolution_Manual", share = 1 },  # raises it to the last one
+]
+
+# Experience (docs/framework/match-exp.md).
+[[rewards.embed]]
+type = "VRFW.Match.Exp"
+
+[[rewards.embed.add]]
+id = "heroic"
+games = ["fbtl_cro*", "vrfw_node_*"]
+difficulties = [4]
+gap = [-40,  -20,  -10,  -5,  -2,  0,   1,   2,   3,   4,   5]
+gap_rates = [25.0, 15.0, 10.0, 5.0, 2.0, 1.0, 0.5, 0.3, 0.2, 0.1, 0.05]
+rank_ids = ["S", "A", "B"]
+rank_rates = [1.25, 1.0, 0.75]
+no_rank_rate = 0.5
+max_levels = 25.0
+
+[[rewards.embed.add]]
+id = "free_match_level_200"
+games = ["*"]
+difficulty_levels = [200]
+levels = 30.0
+max_levels = 30.0
+retail_share = false
+win_only = true
+
+[[rewards.embed.add]]
+id = "chains_before_destructores"
+games = ["vrfw_chain_match_ie1_sonny_*", "vrfw_chain_match_ie2_coach_routes_*", "vrfw_chain_match_ie2_rika_*", "vrfw_chain_match_ie3_ultimate_*", "vrfw_chain_match_ie3_ultimate_2_*", "vrfw_chain_match_ie3_david_*", "vrfw_chain_match_ie3_lizzy_*", "vrfw_chain_match_go_special_*", "vrfw_chain_match_go_special_2_*", "vrfw_chain_match_cs_main_routes_*", "vrfw_chain_match_cs_main_routes_2_*", "vrfw_chain_match_gx_earth_space_*", "vrfw_chain_match_gx_managers_*", "vrfw_chain_match_go_maddie_*"]
+until_cleared_pieces = ["VR.Chronicle.Destroyers"]
+gap = [-12, -8,  -4,  -2,  0,   1,   2,   3,   4,   5]
+gap_rates = [3.0, 2.0, 1.5, 1.0, 1.0, 0.5, 0.3, 0.2, 0.1, 0.05]
+rank_ids = ["S", "A", "B"]
+rank_rates = [1.25, 1.0, 0.75]
+no_rank_rate = 0.5
+max_levels = 4.0
+
+[[rewards.embed]]
+type = "VRFW.Match.Drop"
+
+# Bond Stars (the currency of the Chronicle Bond Star gacha, Content/Items/Shops/Chronicle/kizuna_coin_gacha.toml) paid at the end of every won match; one rule per battle kind, the Win amounts are the quantities.
+# The Difficulty table only selects the row: a match has one difficulty, so at most one rule pays.
+
+# Chronicle battle: difficulty row 1 of the Chronicle board and its chains.
+[[rewards.embed.add]]
+id = "Chronicle_Battle"
+item = "VR.Currency.Bond_Star"
+win = 5
+modes = ["chronicle"]
+difficulty_default = 0.0
+[rewards.embed.add.difficulty]
+Normal = 1.0
+
+# Heroic battle: difficulty row 4 of the Chronicle board and its chains.
+[[rewards.embed.add]]
+id = "Heroic_Battle"
+item = "VR.Currency.Bond_Star"
+win = 10
+modes = ["chronicle"]
+difficulty_default = 0.0
+[rewards.embed.add.difficulty]
+Heroic = 1.0
+
+# The Free Match classes Inazuma (Lv 50), Lethal Zone (Lv 99) and Legendary (Lv 200, row 9), only in a Free Match (its mode key
+# free_match): a new mode pays nothing until it is listed. 2026-11-16 drop review: Lv 50 and Lv 99 paid nothing (under a Chronicle
+# battle); they now pay 10 and 15, between the Heroic battle and Lv 200.
+[[rewards.embed.add]]
+id = "Free_Match_Classes"
+item = "VR.Currency.Bond_Star"
+win = 20
+modes = ["free_match"]
+difficulty_default = 0.0
+[rewards.embed.add.difficulty]
+Inazuma = 0.5
+LethalZone = 0.75
+LegendaryHero = 1.0
+
+# The free match.
+[[rewards]]
+mode = "free_match"
+inazuma = { rival_techniques = "4%", rival_gear = "1%", rival_auras = "1%" }
+lethal_zone = { rival_techniques = "6%", rival_gear = "1.5%", rival_auras = "2%" }
+legendary_hero = { rival_techniques = "8%", rival_gear = "2%", rival_auras = "3%" }
+anniversary = { rival_techniques = "8%", rival_gear = "2%", rival_auras = "3%" }
+
+[[rewards]]
+match = "VR.Match.Mary_Times"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.Mary_Times_V"] }
+
+[[rewards]]
+match = "VR.Match.Advanced_Epsilon"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.TM_Cro_IE2_1400"] }
+
+[[rewards]]
+match = "VR.Match.Dark_Emperors"
+heroic = { first_win_if_missing = ["VR.Kit.Dark_Emperors"] }
+
+[[rewards]]
+match = "VR.Match.Graduation_Team_B"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.Inazuma_Japan_V"] }
+
+[[rewards]]
+match = "VR.Match.Milky_Way_Charter"
+normal = { first_win_if_missing = ["VR.Keshin.Maestro"] }
+
+[[rewards]]
+match = "VR.Match.Pirates_Cove"
+normal = { first_win_if_missing = ["VR.Keshin.Pegasus"] }
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.Pirates_Cove_V"] }
+
+[[rewards]]
+match = "VR.Match.Kirkwood@GO1"
+normal = { first_win_if_missing = ["VR.Keshin.Musashi"] }
+
+[[rewards]]
+match = "VR.Match.Revolutionaries"
+normal = { first_win_if_missing = ["VR.Keshin.Atlas"] }
+
+[[rewards]]
+match = "VR.Match.Universal"
+normal = { first_win_if_missing = ["VR.Keshin.Griffin"] }
+
+[[rewards]]
+match = "VR.Match.Protocol_Omega_Football_Lost"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_T_Rex"] }
+
+[[rewards]]
+match = "VR.Match.Protocol_Omega_Revive_Raimon"
+normal = { first_win_if_missing = ["VR.Keshin.Great_Genie"] }
+
+[[rewards]]
+match = "VR.Match.Imagawas_Ire"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Nobunaga"] }
+
+[[rewards]]
+match = "VR.Match.Protocol_Omega_3_0"
+normal = { first_win_if_missing = ["VR.Keshin.Brynhildr", "VR.Miximax.Mix_N_Match_Joan"] }
+
+[[rewards]]
+match = "VR.Match.The_Terracotta_Army"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.TM_Cro_GO2_2300"] }
+
+[[rewards]]
+match = "VR.Match.The_Terracotta_Army_Other_Lineup"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.TM_Cro_GO2_2300"] }
+
+[[rewards]]
+match = "VR.Match.Zanarks_Domain"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Liu_Bei", "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar", "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong"] }
+
+[[rewards]]
+match = "VR.Match.Zanarks_Domain_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Liu_Bei", "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar", "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong"] }
+
+[[rewards]]
+match = "VR.Match.Zanarks_Domain_The_Men_Who_Create_Eras"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_FLC_Okita", "VR.Miximax.Mix_N_Match_FLC_Sakamoto", "VR.Keshin.Jagwarrior", "VR.Keshin.Amaterasu"] }
+
+[[rewards]]
+match = "VR.Match.Zanarks_Domain_The_Men_Who_Create_Eras_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_FLC_Okita", "VR.Miximax.Mix_N_Match_FLC_Sakamoto", "VR.Keshin.Jagwarrior", "VR.Keshin.Amaterasu"] }
+
+[[rewards]]
+match = "VR.Match.Perfect_Cascade_A_New_Assassin"
+normal = { first_win_if_missing = ["VR.Keshin.Sir_Rabby", "VR.Miximax.Mix_N_Match_Big"] }
+
+[[rewards]]
+match = "VR.Match.Perfect_Cascade_A_New_Assassin_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Keshin.Sir_Rabby", "VR.Miximax.Mix_N_Match_Big"] }
+
+[[rewards]]
+match = "VR.Match.Perfect_Cascade_Terrifying_Mode_Change"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Q_Dragons", "VR.Miximax.Mix_N_Match_King_Arthur"] }
+
+[[rewards]]
+match = "VR.Match.Perfect_Cascade_Terrifying_Mode_Change_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Q_Dragons", "VR.Miximax.Mix_N_Match_King_Arthur"] }
+
+[[rewards]]
+match = "VR.Match.Zan"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Cao_Cao"] }
+
+[[rewards]]
+match = "VR.Match.Zan_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Cao_Cao"] }
+
+[[rewards]]
+match = "VR.Match.Gahl"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Zeta"] }
+
+[[rewards]]
+match = "VR.Match.Gahl_Other_Lineup"
+normal = { first_win_if_missing = ["VR.Miximax.Mix_N_Match_Zeta"] }
+
+[[rewards]]
+match = "VR.Match.Silica_Eleven"
+normal = { first_win_if_missing = ["VR.Totem.Fox", "VR.Totem.Lion"] }
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.Silica_Eleven_Alt"] }
+
+[[rewards]]
+match = "VR.Match.Naiadi_Eleven"
+normal = { first_win_if_missing = ["VR.Totem.Falcon", "VR.Totem.Owl"] }
+
+[[rewards]]
+match = "VR.Match.Magmavia_Eleven"
+normal = { first_win_if_missing = ["VR.Totem.Buffalo", "VR.Totem.Peacock", "VR.Totem.Mammoth", "VR.Totem.Serow", "VR.Totem.Ratel"] }
+
+[[rewards]]
+match = "VR.Match.Fertilia_Eleven"
+normal = { first_win_if_missing = ["VR.Totem.Grizzly"] }
+
+[[rewards]]
+match = "VR.Match.Falam_Medius"
+normal = { first_win_if_missing = ["VR.Totem.Horse", "VR.Totem.Wolf"] }
+
+[[rewards]]
+match = "VR.Match.Ixar_Fleet"
+normal = { first_win_if_missing = ["VR.Totem.Pegasus"] }
+
+[[rewards]]
+match = "VR.Match.Guardians_Of_The_Queen"
+heroic = { first_win_if_missing = ["VictoryRoadDeluxe.Kit.Queens_Guardians_Alt"] }
+
+[[rewards]]
+match = "VR.Match.Platos"
+gate_battle = { first_win = ["rival_kit"] }
+
+[[rewards]]
+match = "VR.Match.Young_Inazuma"
+legendary_hero = { first_win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.TM_Tutorial_002"] }

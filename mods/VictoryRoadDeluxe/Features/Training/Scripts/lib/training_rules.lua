@@ -156,10 +156,12 @@ function M.partners(c, i)
   return out
 end
 
---- A training context: the rule, the position's pairs, the untrained base, the bonuses, the free points and each stat's lowest and highest delta.
-function M.context(rules, pos, base, bonus, total)
+--- A training context: the rule, the position's pairs, the untrained base, the bonuses (never the equipment's), the
+--- free points and each stat's lowest and highest delta. `equipment` (optional) = the points the worn equipment adds
+--- to each shown stat: only shown (M.shown), never read by a rule (owner 2026-12-10).
+function M.context(rules, pos, base, bonus, total, equipment)
   local c = { rule = rules.rule, pos = pos, pairs = rules.pairs[pos] or {}, base = base, bonus = bonus, lo = {}, hi = {},
-    total = math.max(total, 0) }
+    total = math.max(total, 0), equipment = equipment or M.zeros() }
   for i = 0, M.COUNT - 1 do
     c.lo[i], c.hi[i] = 0, 0
     if i ~= M.SPEED then
@@ -211,6 +213,9 @@ end
 
 --- The value the menus show for stat `i`: base, bonuses and delta.
 function M.value(c, d, i) return c.base[i] + c.bonus[i] + d[i] end
+
+--- The value the menus show for stat `i`: M.value and the worn equipment's points.
+function M.shown(c, d, i) return M.value(c, d, i) + c.equipment[i] end
 
 -- the trained base of stat `i`: base and delta
 local function trained_base(c, d, i) return c.base[i] + d[i] end
@@ -340,6 +345,90 @@ function M.cap(c, d, i)
     if group[k] and k ~= i then give = give - c.lo[k] end
   end
   return math.max(math.min(c.total + give, c.hi[i]), d[i])
+end
+
+-- a text of `v` that is the same at every start: table keys in sorted order
+local function canonical(v)
+  if type(v) ~= "table" then return tostring(v) end
+  local keys = {}
+  for k in pairs(v) do keys[#keys + 1] = k end
+  table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+  local out = {}
+  for n, k in ipairs(keys) do out[n] = tostring(k) .. "=" .. canonical(v[k]) end
+  return "{" .. table.concat(out, ",") .. "}"
+end
+
+-- the u32 range a sum of crc32 values wraps around
+local U32_SPAN = 4294967296
+
+--- The print of every rule a trained player's capacity comes from: the training config of `rules` (rule, floor,
+--- max_value, the Freedom fit; the pairs only move points), the stat curve with the level cap, and every card's own
+--- stats (freedom, growth, values). The same rules give the same print at every start; it walks
+--- every card, so it is made once per change of the mods' files or options (M.rules_print).
+function M.capacity_print(rules)
+  local head = canonical({ rule = rules.rule, floor_percent = rules.floor_percent, max_value = rules.max_value,
+    freedom = rules.freedom, curve = Stats.curve_data(), level_cap = Stats.level_cap() })
+  local cards = 0
+  local values = {}
+  for id, p in pairs(Stats.cards()) do
+    for i = 0, M.COUNT - 1 do values[i + 1] = tostring(p.values[i]) end
+    local text = string.format("%s:%s:%s:%s", tostring(id), tostring(p.freedom), tostring(p.growth), table.concat(values, ","))
+    cards = (cards + VRFW.crc32(text)) % U32_SPAN
+  end
+  return string.format("%08X%08X", VRFW.crc32(head), cards)
+end
+
+-- the name the print is kept under between starts (VRFW.derived: made again when a mod's files or options change)
+local PRINT_NAME = "training_capacity_print"
+
+--- The print of the capacity rules of `rules` in force (M.capacity_print), kept between starts; call it at script load
+--- (the walk of every card fits the load's budget, not a handler's). Nil and the reason when it was not made.
+function M.rules_print(rules)
+  local ok, kept = pcall(VRFW.derived, PRINT_NAME, nil, function() return { print = M.capacity_print(rules) } end)
+  if not ok or type(kept) ~= "table" or type(kept.print) ~= "string" then return nil, tostring(kept) end
+  return kept.print
+end
+
+-- the highest delta of `d` above zero, how many stats hold it and the next lower delta (0 when none is lower but above zero)
+local function top_deltas(d)
+  local top, count = 0, 0
+  for i = 0, M.COUNT - 1 do
+    if d[i] > top then top, count = d[i], 1 elseif d[i] == top and top > 0 then count = count + 1 end
+  end
+  local below = 0
+  for i = 0, M.COUNT - 1 do
+    if d[i] < top and d[i] > below then below = d[i] end
+  end
+  return top, count, below
+end
+
+--- Delta table `d` brought to the capacity context `c` gives now (the rules in force: the stat curve, the card's
+--- Freedom at his level, [config.training]): each stat between its lowest and highest delta, and never more points
+--- spent than his free points; while more are spent, the highest trained stats give points back first, evenly (a tie
+--- left over: the lowest stat number first). Points taken off a stat are free again (his Freedom). Answers the fitted
+--- copy and whether it differs from `d`.
+function M.fit(c, d)
+  local f = M.copy(d)
+  for i = 0, M.COUNT - 1 do
+    f[i] = math.min(math.max(f[i] or 0, c.lo[i]), c.hi[i])
+  end
+  local excess = M.spent(f) - c.total
+  while excess > 0 do
+    local top, count, below = top_deltas(f)
+    -- the stats at or under 0 spend nothing (c.total >= 0), so a positive stat holds the excess
+    if top <= 0 then break end
+    local each = math.min(top - below, math.floor(excess / count))
+    local extra = each < top - below and excess - each * count or 0
+    for i = 0, M.COUNT - 1 do
+      if f[i] == top then
+        local take = each
+        if extra > 0 then take, extra = take + 1, extra - 1 end
+        f[i] = f[i] - take
+        excess = excess - take
+      end
+    end
+  end
+  return f, not M.equal(f, d)
 end
 
 return M

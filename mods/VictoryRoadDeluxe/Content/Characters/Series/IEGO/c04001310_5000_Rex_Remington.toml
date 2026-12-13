@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · mountain
 [[edit]]
-id = "c04001310_5000"  # Rex Remington
+id = "VR.Character.Rex_Remington@GO1_2"
 
-moves = [
-  { move = "whs01480", level = 8 },                         # Emperor Penguin 7
-  { move = "who01020", level = 30 },                        # Black Tide Ride
-  { move = "who00790", level = 38 },                        # Criss-Cross
-  { move = "who00870", level = 43 },                        # Acrobatic Keep
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00310", level = 1 },                         # Corvus
-]
+[edit.model]
+colours = { hair = "#A1B1B0", face = "#F8C89A", iris = "#030303", skin = "#F8C89A" }
 
-[[edit.cards]]
-id = "c04001310_5000"  # FW/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 203, control = 304, technique = 246, pressure = 240, physical = 140, intelligence = 281, agility = 142, freedom = 192 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04001310_5000"
-hair = "#A1B1B0"
-face = "#F8C89A"
-iris = "#030303"
-skin = "#F8C89A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Emperor_Penguin_7" = 8,
+  "VR.Technique.Black_Tide_Ride" = 30,
+  "VR.Technique.Criss_Cross" = 38,
+  "VR.Technique.Acrobatic_Keep" = 43,
+}
+spirit = { "VR.Keshin.Corvus" = 1 }

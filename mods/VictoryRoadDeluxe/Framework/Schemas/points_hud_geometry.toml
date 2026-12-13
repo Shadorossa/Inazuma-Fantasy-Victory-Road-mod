@@ -1,0 +1,77 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.PointsHudGeometry type, schema 1: the points HUD's geometry and looks
+# (Features/MatchResources/points_hud_geometry.toml). The points HUD grafts are built from it and the PE script reads
+# its [frame] and [thin_bar] at run time. `vrfw check` validates the file with it.
+
+[[add]]
+id = "VictoryRoadDeluxe.PointsHudGeometry"
+version = 1
+label = {
+  en = "Points HUD geometry",
+  es = "Geometría del HUD de puntos",
+}
+doc = {
+  en = "The points HUD's bars under the face bubble and in the aura duel: their sizes, places and looks.",
+  es = "Las barras del HUD de puntos bajo la burbuja de la cara y en el duelo de aura: tamaños, posiciones y aspecto.",
+}
+
+[add.entry.Frame]
+entry_table = "frame"
+single = true
+doc = "the retail gauge frame _hp_base01 of btl06_13_stamina_gauge at scale 1"
+centre_x = { type = "number", required = true }
+centre_y = { type = "number", required = true }
+width = { type = "number", required = true }
+height = { type = "number", required = true }
+visible_height = { type = "number", required = true }
+visible_centre_y = { type = "number", required = true }
+fill_x = { type = "number", required = true }
+fill_y = { type = "number", required = true }
+fill_width = { type = "number", required = true }
+fill_height = { type = "number", required = true }
+
+[add.entry.ThinBar]
+entry_table = "thin_bar"
+single = true
+doc = "the thin bar the frame is drawn down to"
+width = { type = "number", required = true }
+height = { type = "number", required = true }
+stack_pitch = { type = "number", required = true }
+
+[add.entry.Bubble]
+entry_table = "bubble"
+single = true
+doc = "the bars under the controlled player's face bubble"
+face_scale = { type = "number", required = true }
+face_radius = { type = "number", required = true }
+face_tail = { type = "number", required = true }
+gap = { type = "number", required = true }
+tag_gap = { type = "number", required = true }
+shine_frames = { type = "number", required = true }
+shine_pause = { type = "number", required = true }
+shine_alpha = { type = "number", required = true }
+shine_min = { type = "number", required = true }
+shine_multiplier = { type = "number", required = true }
+gloss_frames = { type = "number", required = true }
+gloss_start = { type = "number", required = true }
+gloss_end = { type = "number", required = true }
+sprint_min = { type = "number", required = true }
+rate_step = { type = "number", required = true }
+
+[add.entry.Duel]
+entry_table = "duel"
+single = true
+doc = "the aura duel's facing bars"
+bar_width = { type = "number", required = true }
+bar_height = { type = "number", required = true }
+gap = { type = "number", required = true }
+y = { type = "number", required = true }
+tag_gap = { type = "number", required = true }
+
+[add.entry.Looks]
+entry_table = "looks"
+single = true
+doc = "each resource bar's sprites: { fill, tag, tag_aspect } (the PE bar keeps the retail fill)"
+pe = { type = "table", required = true }
+peg = { type = "table", required = true }
+sp = { type = "table", required = true }

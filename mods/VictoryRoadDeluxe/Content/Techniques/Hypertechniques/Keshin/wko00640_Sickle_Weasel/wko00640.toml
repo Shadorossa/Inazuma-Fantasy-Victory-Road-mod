@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000640"
-model = "k000640"
-auras = ["wko00640"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00640"
-kind = "armour"
-owner = 0xB74B8A30
-source = { spirit = "wko00640" }
-users = { characters = [0xB74B8A30] }
+[[edit]]
+id = "VR.Keshin.Sickle_Weasel"
+points = { max = 220, technique_cost = 40, atk = 90 }
+effects = [
+  { technique_stat = "+10%" },
+]

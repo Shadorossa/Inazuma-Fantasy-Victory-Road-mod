@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar00"  # Avatar
+id = "VR.Character.Avatar@Victory_Road"
 
-[edit.moves]
-whs01170 = 1  # Gunshot
-whd01320 = 3  # Volcanic Flight
-whs10020 = 13  # Sunshine Splitter
-who10070 = 23  # Ghoulish Glare
-
-[[edit.cards]]
-id = "edit_avatar00"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Gunshot" = 1,
+  "VR.Technique.Volcanic_Flight" = 3,
+  "VR.Technique.Sunshine_Splitter" = 13,
+  "VR.Technique.Ghoulish_Glare" = 23,
+}

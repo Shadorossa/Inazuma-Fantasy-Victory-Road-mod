@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Rina_Eastvale"
+tags = ["brain", "trickster"]
+
+[edit.model]
+colours = { hair = "#D9814B", face = "#FFD2B3", iris = "#395B88", skin = "#FFD2B3" }
+
+[edit.param]
+stats = { kick = 255, control = 243, technique = 262, pressure = 196, physical = 192, intelligence = 228, agility = 174, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Future_Eye" = 13,
+  "VR.Technique.Foil_Formula" = 20,
+  "VR.Technique.Emperor_Penguin_No_2" = 30,
+  "VR.Technique.Double_Helix" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Won Pulse",
+  es = "Pulso ganado",
+  fr = "Bras de fer gagné",
+  de = "Gewonnenes Kräftemessen",
+  it = "Braccio di ferro vinto",
+  pt = "Braço de ferro ganho",
+  ja = "勝ち取った競り合い",
+  zh_hans = "赢下的较量",
+  zh_hant = "贏下的較量",
+}
+effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "team" } }
+caps = ["own_total", "own_open"]

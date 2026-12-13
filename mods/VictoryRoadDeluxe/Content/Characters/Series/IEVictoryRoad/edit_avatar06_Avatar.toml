@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar06"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_7"
 
-[edit.moves]
-whs00980 = 1  # Hellfire
-whd00610 = 1  # Racing Flame
-whs01320 = 11  # RC Shot
-who10170 = 21  # Amp Beat
-
-[[edit.cards]]
-id = "edit_avatar06"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Hellfire" = 1,
+  "VR.Technique.Racing_Flame" = 1,
+  "VR.Technique.RC_Shot" = 11,
+  "VR.Technique.Amp_Beat" = 21,
+}

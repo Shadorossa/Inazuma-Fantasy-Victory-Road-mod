@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+# His South Cirrus row has no bank of its own (voice_bank 0 looked for c11030011 and stayed silent): it speaks with the
+# bank of his base row c11030010, the same name text, as the Cross versions get through `based_on`.
+# FW/DF · fire
+# base: crc32("c11030010")
+[[edit]]
+id = "VR.Character.Nikas_Himmelstein@Victory_Road_2"
+tags = ["striker", "captain"]
+
+[edit.base]
+voice = "c11030010"
+
+[edit.model]
+colours = { hair = "#808354", face = "#C38C77", iris = "#8B8BC1", skin = "#C38C77" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 327, control = 247, technique = 235, pressure = 184, physical = 201, intelligence = 201, agility = 173, freedom = 136 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sunshine_Splitter" = 13,
+  "VR.Technique.Grand_Glow" = 20,
+  "VR.Technique.Foil_Formula" = 30,
+  "VR.Technique.No_Escape" = 30,
+}
+
+[edit.passive]
+name = {
+  en = "Contagious Lightness",
+  es = "Ligereza contagiosa",
+  fr = "Légèreté contagieuse",
+  de = "Ansteckende Leichtigkeit",
+  it = "Leggerezza contagiosa",
+  pt = "Leveza contagiante",
+  ja = "伝わる軽やかさ",
+  zh_hans = "轻盈感染全队",
+  zh_hant = "輕盈感染全隊",
+}
+effects = { agility = "+2%", to = "team" }

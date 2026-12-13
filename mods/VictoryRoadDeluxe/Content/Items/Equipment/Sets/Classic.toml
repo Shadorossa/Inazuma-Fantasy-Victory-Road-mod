@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Classic"
+name = {
+  en = "Classic",
+  es = "Clásico",
+  fr = "Classique",
+  de = "Klassisch",
+  it = "Classico",
+  pt = "Clássico",
+  ja = "クラシック",
+  zh_hans = "经典",
+  zh_hant = "經典",
+}
+
+[[add.tier]]
+worn = 2
+stats = { control = 4 }
+
+[[add.tier]]
+worn = 3
+stats = { kick = 4 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension_cost = { value = "-4%", kind = "shot" } } }

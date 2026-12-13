@@ -1,3 +1,6 @@
+-- vrfw: read_order = "Injuries", if_option = "injuries", allow = ["effects", "flags"]
+-- the injury rule (row injuries, [config.injuries]): grants the injury passive (rule flags + its signal), holds the red
+-- ring (character effect) and asks the CPU's substitutions
 -- Injuries (row injuries, docs/mods/victoryroaddeluxe-injuries.md): a hard contact of a match may injure the player who
 -- takes it, for the rest of that match only (nothing is saved). The chance of each kind of contact, and how a move's
 -- power, the physique difference and the victim's fatigue raise it, are [config.injuries]; the row injury_chance
@@ -22,16 +25,9 @@ local SETTING_TYPES = {
 
 -- Reads [config.injuries] once; nil (and one warning per bad key) when a tunable is missing or of the wrong type.
 local function read_settings()
-  local c, ok = {}, true
-  for key, kind in pairs(SETTING_TYPES) do
-    local v = VRFW.config("injuries." .. key)
-    if type(v) ~= kind then
-      warn("options.toml [config.injuries] " .. key .. " is " .. type(v) .. ", not a " .. kind .. ": nobody gets injured")
-      ok = false
-    end
-    c[key] = v
-  end
-  return ok and c or nil
+  local c, problems = VRFW.settings.section("injuries", SETTING_TYPES)
+  for _, why in ipairs(problems or {}) do warn(why .. ": nobody gets injured") end
+  return c
 end
 
 local SETTINGS = read_settings()

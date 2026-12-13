@@ -1,31 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000530"
-model = "k000530"
-auras = ["wks00530"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00530"
-kind = "armour"
-owner = 0x19CF3E09
-source = { spirit = "wks00530" }
-users = { cards = [0xB03B307B] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00531"
-kind = "armour"
-owner = 0x7E40D5D6
-source = { spirit = "wks00530" }
-users = { cards = [0xD7B4DBA4] }
+[[edit]]
+id = "VR.Keshin.Sand_Man"
+points = { max = 250, technique_cost = 50, atk = 40 }
+effects = [
+  { agility = "-5%", to = "rival" },
+]

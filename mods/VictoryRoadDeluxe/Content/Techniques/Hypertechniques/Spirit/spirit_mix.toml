@@ -1,15 +1,13 @@
 type = "VRFW.Character.ExtraSlot"
-read_order = "Spirit"
 # The Spirit and Mix slots in a match: the framework's plates slot beside the 6 special moves (docs/framework/extra-slot.md).
 # Spirit (plate 0): a keshin, a totem or an awakening. Mix (plate 1): a miximax or a change mode.
-schema = 1
 
 [[add]]
 id = "spirit_mix"
 kind = "plates"
-states = [9, 14, 16]  # open play, duel, zone
-summon_states = [9, 14, 16]
-plate_states = [9, 14, 16]
+states = ["InPlay", "FocusBtl", "Zone"]  # open play, duel, zone
+summon_states = ["InPlay", "FocusBtl", "Zone"]
+plate_states = ["InPlay", "FocusBtl", "Zone"]
 lend_slot = "auto"
 start_timeout_s = 15
 restore_delay_s = 1.0
@@ -19,45 +17,45 @@ preload = true
 row_parity = true
 aura_row = true
 
-# The aura list (owner 2026-11-24): it opens and closes with the retail technique menu (RB held in open play, or the duel's
+# The aura list: it opens and closes with the retail technique menu (RB held in open play, or the duel's
 # technique rows), as a column of four fixed rows right of the LB super-tactics widget, one per kind, in the order below; a row
 # with nothing for the player stays empty in its place. Holding RB + the row's D-pad direction for the row's hold time on a
 # usable row starts it (its card's border fills meanwhile); a shorter press goes to the game on its release (RB + left /
 # right turns the technique page); a row with hold_ms = 0 starts on the press and the game never sees it; a greyed row does
 # not react. A stays the game's. The keyboard keeps one key per entry, pressed at once.
 [add.list]
-hold_ms = 150  # 0.15 s (owner 2026-12-05, was 0.4 s); the hold time of a row without its own, the HUD border fills with it
+hold_ms = 150  # 0.15 s; the hold time of a row without its own, the HUD border fills with it
 
 # row 1, RB + up: the Mix slot (a miximax or a change mode), then the fusion's partner technique
 [[add.direct]]
 pages = ["mix"]
 pad = "RB+UP"
 key = "I"
-hold_ms = 0  # on the press (owner 2026-12-05): up turns no technique page
+hold_ms = 0  # on the press: up turns no technique page
 
 # row 2, RB + left: the Spirit slot (keshin, totem or awakening), then its own technique
 [[add.direct]]
 pages = ["aura"]
 pad = "RB+LEFT"
 key = "K"
-hold_ms = 150  # 0.15 s (owner 2026-12-05): a shorter press turns the technique page
+hold_ms = 150  # 0.15 s: a shorter press turns the technique page
 
 # row 3, RB + down: the armour of the keshin in the Spirit slot as its own transformation (no summon first)
 [[add.direct]]
 pages = ["armour"]
 pad = "RB+DOWN"
 key = "J"
-hold_ms = 0  # on the press (owner 2026-12-05): down turns no technique page
+hold_ms = 0  # on the press: down turns no technique page
 
 # row 4, RB + right: the group keshin he takes part in, else the keshin or totem inherited through the miximax
 [[add.direct]]
 pages = ["group", "inherited"]
 pad = "RB+RIGHT"
 key = "L"
-hold_ms = 150  # 0.15 s (owner 2026-12-05): a shorter press turns the technique page
+hold_ms = 150  # 0.15 s: a shorter press turns the technique page
 
-# «Hipertécnicas» off (row VictoryRoadDeluxe.hyper_states, flag set by Rules/Behaviours/no_hyper.toml): no form starts and
-# each row offers the moves its forms grant as normal moves (owner 2026-12-09): a tap turns a row with several moves to the
+# «Hipertécnicas» off (row VictoryRoadDeluxe.hyper_states, flag set by ../no_hyper.toml): no form starts and
+# each row offers the moves its forms grant as normal moves: a tap turns a row with several moves to the
 # next one, a hold fires the shown move; on the keyboard Shift + the row's key turns it, the key alone fires.
 [add.forms_off]
 flag = "no_hyper"
@@ -67,7 +65,7 @@ turn_key = "SHIFT"
 [add.cpu]
 chance = 0.3
 interval_s = [3.0, 6.0]
-states = [9]
+states = ["InPlay"]
 idle_only = true
 
 # Who holds what. The user's players: the mod's own store (Scripts/spirit_slots.lua), never the retail board, then the auras
@@ -77,18 +75,18 @@ spirit_table = "SpiritSlot"
 mix_table = "MixSlot"
 team_aura = true
 compatible = true
-# Spirit: keshin (0), totem (3), awakening power (5); an armour comes through its keshin
-types = [0, 3, 5]
-# Mix: miximax (2), change mode (6), awakening power (5). Owner 2026-11-17: an awakening fits both slots (two different
-# awakenings may fill them, the same one never fills both); the awakening change (7) fits neither.
-mix_types = [2, 6, 5]
+# Spirit: an armour comes through its keshin
+types = ["keshin", "totem", "awakening_power"]
+# Mix: an awakening fits both slots (two different
+# awakenings may fill them, the same one never fills both); the awakening change fits neither.
+mix_types = ["miximax", "mode_change", "awakening_power"]
 team_commands = ["aura", "mix"]
 skill_list = true
 # the user's players' match move list leaves out the auras of their technique list; rivals keep theirs
 list_auras_out = true
 # both slots open at the learn level of the player's first Spirit or Mix move of his learn list
 learn_lock = true
-# Story mode (owner 2026-12-09): the user's players play the game's own setup, so a scripted story match gets the keshin
+# Story mode: the user's players play the game's own setup, so a scripted story match gets the keshin
 # and miximax its script names (Cedric's Protoanimador then Animador, Cade's Raika miximax) at any level: the match list
 # as the game builds it (no aura left out, no learn level lock), no Spirit / Mix store, no board slot
 game_setup_modes = ["story"]
@@ -116,7 +114,7 @@ swap_gauge = "CMND_VICTORYROADDELUXE_SPIRIT_SWAP_GAUGE"
 fusion_stack = "CMND_VICTORYROADDELUXE_SPIRIT_FUSION_STACK"
 fusion_partner = "CMND_VICTORYROADDELUXE_SPIRIT_FUSION_PARTNER"
 
-# the miximax of the Mix slot (Transforms/miximax.toml): its carrier command and the partner move it puts on the mix plate
+# the miximax of the Mix slot (../Miximax/miximax.toml): its carrier command and the partner move it puts on the mix plate
 [add.fusion]
 carrier = "wmm_evt"
 carrier_text = "Miximax Trans"
@@ -130,7 +128,7 @@ carriers = "wmc_evt{k}"
 count = 1
 cooldown_s = 60.0
 permanent = true
-states = [9, 14, 16]
+states = ["InPlay", "FocusBtl", "Zone"]
 free_lent_slot = true
 cpu = false
 become_partner = true

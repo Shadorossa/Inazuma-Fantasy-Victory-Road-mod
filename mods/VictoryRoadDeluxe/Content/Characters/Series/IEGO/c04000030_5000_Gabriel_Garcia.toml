@@ -1,36 +1,26 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · forest
 [[edit]]
-id = "c04000030_5000"  # Gabriel Garcia
-celebrations = ["VictoryRoadDeluxe.cross_kirino"]
-celebration_auto = "VictoryRoadDeluxe.cross_kirino"
+id = "VR.Character.Gabriel_Garcia@GO1_2"
 
-moves = [
-  { move = "whd00720", level = 1 },                         # Mystifying Mist
-  { move = "whd00900", level = 21 },                        # Mystic Mist
-  { move = "who00430", level = 31 },                        # Southern Cross
-  { move = "who00830", level = 41 },                        # Fugue Wave
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00650", level = 1 },                         # Brynhildr
-]
+[edit.model]
+colours = { hair = "#DF6E70", face = "#F8C79C", iris = "#0D848E", skin = "#F8C79C" }
 
-[[edit.cards]]
-id = "c04000030_5000"  # DF/MF · forest
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 172 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+[edit.skills]
+techniques = {
+  "VR.Technique.Mystifying_Mist" = 1,
+  "VR.Technique.Mystic_Mist" = 21,
+  "VR.Technique.Southern_Cross" = 31,
+  "VR.Technique.Fugue_Wave" = 41,
+}
+spirit = { "VR.Keshin.Brynhildr" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_Joan" = 43 }
 
-[[edit.embed.add]]
-character = "c04000030_5000"
-hair = "#DF6E70"
-face = "#F8C79C"
-iris = "#0D848E"
-skin = "#F8C79C"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Elegance"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Elegance"

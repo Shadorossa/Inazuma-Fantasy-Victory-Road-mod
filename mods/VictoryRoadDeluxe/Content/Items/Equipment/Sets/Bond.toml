@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Bond"
+name = {
+  en = "Bond",
+  es = "Vínculo",
+  fr = "Lien",
+  de = "Band",
+  it = "Legame",
+  pt = "Vínculo",
+  ja = "キズナ",
+  zh_hans = "友情",
+  zh_hant = "閃緣",
+}
+
+[[add.tier]]
+worn = 2
+stats = { intelligence = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { control = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension = "+2", on = "VR.Event.Duel_Won" } }

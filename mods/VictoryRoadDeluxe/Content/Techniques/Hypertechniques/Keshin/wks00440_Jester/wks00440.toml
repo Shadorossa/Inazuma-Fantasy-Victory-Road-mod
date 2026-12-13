@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000440"
-model = "k000440"
-auras = ["wks00440"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00441"
-kind = "armour"
-owner = 0x675BE497
-source = { spirit = "wks00440" }
-users = { characters = [0x675BE497] }
+[[edit]]
+id = "VR.Keshin.Jester"
+points = { max = 140, technique_cost = 50, atk = 50 }
+effects = [
+  { tension = "+3", on = "VR.Event.Duel_Lost", chance = "30%" },
+]

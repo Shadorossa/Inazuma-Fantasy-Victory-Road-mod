@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # passive: the effect row of the aura (CMND_GET_SOCCER_SKILL_INFO field 22), its team buff icon on the band, the
 # keshin's name, «Pasiva del keshin» as title and the effect's full description. The copy drops the card's page guide
 # (the V key stays on the real card) and its armed-player list.
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_keshin_passive_box"
@@ -127,11 +126,9 @@ resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/220_img/vrfw_u
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
 add_layer = { name = "victoryroaddeluxe_level_cell_1", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_mark", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-# the item icons: the raise item's in the retail item sheet icon_item01, the last grade item's in VictoryRoadDeluxe's
-# own sheet that icon_item01's sprite redirect serves it from (Content/Techniques/Rules/LevelItems/level_item_icons)
+# the item icons: the raise item's and the last grade item's, both in the item sheet icon_item01
 resources = [
     "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
-    "#/menu/200_icon/02_icon_item/hissatsu_level_up_item_icons.g4tx",
 ]
 
 [[VRFW.MenuPatch]]
@@ -178,9 +175,9 @@ from = "team00_30_aura_keshin_detail_info"
 remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_skill_band_tint", values = [{ crc = "passive_teambuff_icon_dmy01_mat_03" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_skill_band_tint", values = ["passive_teambuff_icon_dmy01_mat_03"] },
     # the plate (the move panel's rounded boxes): its material is `_mat_01` (team00_30.g4pkm fs_win_base01_mat_01)
-    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_skill_plate_tint", values = [{ crc = "fs_win_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_skill_plate_tint", values = ["fs_win_base01_mat_01"] },
 ]
 
 [[VRFW.MenuPatch]]

@@ -1,0 +1,24 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Emperor_And_His_Retainer"
+category = "resource"
+name = {
+  en = "The Emperor and His Vassals",
+  es = "El emperador y sus vasallos",
+  fr = "L'empereur et ses vassaux",
+  de = "Der Kaiser und seine Vasallen",
+  it = "L'imperatore e i suoi vassalli",
+  pt = "O imperador e seus vassalos",
+  ja = "皇帝と家臣たち",
+  zh_hans = "皇帝与他的家臣们",
+  zh_hant = "皇帝與他的家臣們",
+}
+requires = { nexus = ["VR.Character.Heath_Moore@Ares"], pool = ["VR.BelongTeam.Lunar_Prime_Academy"] }
+effects = {
+    main = [
+        { tactic_recharge = "-10%" },
+        { kp = "+2%" },
+    ],
+    secondary = { focus_df = "+4%", if = { zone = "own_half" } },
+}

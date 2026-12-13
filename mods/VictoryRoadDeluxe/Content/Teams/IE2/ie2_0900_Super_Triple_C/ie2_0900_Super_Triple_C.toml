@@ -1,111 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie2_0900_bb"
 name_text = "super_triple_c"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s49g001"
+stadium_fallback = "VR.Stadium.Naniwa_Football_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s49g001_0101.g4tx"
-tactics = ["wht10050", "wht30200", "wht30180"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "s49g001", image = "ev_chronicle_img/ev_ch_s49g001_0101.g4tx", image_name = "ev_ch_s49g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie2_0900"]
-roster = "exact"
+tactics = ["VR.Technique.Waxing_Moon", "VR.Technique.Upsy_Daisy", "VR.Technique.Absolute_Barrier"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Naniwa_Football_Pitch", image = "ev_chronicle_img/ev_ch_s49g001_0101.g4tx", image_name = "ev_ch_s49g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Super_Triple_C"]
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "ie2_0900_kit"
-emblem = "em020042"
+emblem = "VR.Crest.Super_Triple_C"
 skills = []
-stadium = "s49g001"
-
-[[add.member]]
-card = "c02024410"
-moves = { whk00360 = 1, whk00330 = 1, whk00580 = 1, whk00280 = 1, wap01002 = 1 }  # Flower Power, Claw Slash, Nitro Slap, Table-Turner, Keeper's Grit
-
-[[add.member]]
-slot = 4
-card = "c02024420"
-number = 2
-moves = { who00090 = 1, whd00330 = 1, who00140 = 1, whd00260 = 1 }  # Rodeo Clown, Fake Bomber, Bewildered, Circus Block
-
-[[add.member]]
-slot = 3
-card = "c02024430"
-number = 3
-moves = { whd00470 = 1, whs00620 = 1, who00200 = 1, who00330 = 1 }  # Sleeping Dust, Bed of Roses, Heaven's Time, Prima Donna
-
-[[add.member]]
-slot = 1
-card = "c02024440"
-number = 4
-moves = { whd00330 = 1, who00320 = 1, who00440 = 1, whd00470 = 1, wap01005 = 1 }  # Fake Bomber, Bubble Gum, Ribbon Shower, Sleeping Dust, Instant Burst
-
-[[add.member]]
-card = "c02024450"
-number = 5
-moves = { whd00470 = 1, whd00210 = 1, whs00510 = 1, whs00140 = 1 }  # Sleeping Dust, Blade Attack, Meteor Blade, Comet Shot
-
-[[add.member]]
-slot = 6
-card = "c02024460"
-number = 6
-moves = { whs00130 = 1, whd00220 = 1, who00440 = 1, whs00670 = 1 }  # Spinning Shot, About Face, Ribbon Shower, Land Dragon
-
-[[add.member]]
-slot = 8
-card = "c02024470"
-number = 7
-moves = { who00320 = 1, whd00220 = 1, whd00330 = 1, who00630 = 1 }  # Bubble Gum, About Face, Fake Bomber, Ultra Moon
-
-[[add.member]]
-slot = 7
-card = "c02024480"
-moves = { who00440 = 1, whs00490 = 1, whd00030 = 1, who00380 = 1 }  # Ribbon Shower, Rainbow Arc, Coil Turn, Aikido
-
-[[add.member]]
-slot = 5
-card = "c02024490"
-number = 9
-moves = { whs00150 = 1, who00230 = 1, who00440 = 1, who00560 = 1 }  # Rolling Kick, Moonsault, Ribbon Shower, Super Elastico
-
-[[add.member]]
-slot = 10
-card = "c02024500"
-number = 10
-captain = true
-moves = { whs00620 = 1, whs00730 = 1, who00280 = 1, whs00920 = 1, wap01001 = 1 }  # Bed of Roses, Butterfly Trance, Three-Legged Rush, Steeple Shot, Burning Overdrive
-
-[[add.member]]
-slot = 9
-card = "c02024510"
-number = 11
-moves = { whs00730 = 1, who00330 = 1, who00550 = 1 }  # Butterfly Trance, Prima Donna, Matador Feint
-
-[[add.member]]
-slot = 11
-card = "c02024520"
-moves = { whk00360 = 1, whd00220 = 1, whk00280 = 1, whk00330 = 1 }  # Flower Power, About Face, Table-Turner, Claw Slash
-
-[[add.member]]
-card = "c02024530"
-moves = { who00090 = 1, whs00920 = 1, whd00470 = 1, who00450 = 1 }  # Rodeo Clown, Steeple Shot, Sleeping Dust, Big Fan
-
-[[add.member]]
-card = "c02024540"
-moves = { who00300 = 1, who00320 = 1, who00440 = 1, whs01140 = 1 }  # Double Touch, Bubble Gum, Ribbon Shower, Paladin Strike
-
-[[add.member]]
-card = "c02024550"
-moves = { whs00190 = 1, whd00580 = 1, who00450 = 1, who00330 = 1 }  # Spiral Shot, Desert Blast, Big Fan, Prima Donna
-
-[[add.member]]
-card = "c02024560"
-moves = { whk00330 = 1, whd00320 = 1, whs00270 = 1, whk00570 = 1 }  # Claw Slash, Supreme Spin, Utter Gutsiness Bat, Flash Upper
-
-[[add.member]]
-slot = 19
-card = "c11802060"
-number = 0
+stadium = "VR.Stadium.Naniwa_Football_Pitch"
+captain = "VR.Character.Suzette_Hartland@IE2"
+members = [
+  { card = "VR.Character.Daisy_Fields@IE2", techniques = { "VR.Technique.Flower_Power" = 1, "VR.Technique.Claw_Slash" = 1, "VR.Technique.Nitro_Slap" = 1, "VR.Technique.Table_Turner" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Alexia_Sand", slot = 4, number = 2, techniques = { "VR.Technique.Rodeo_Clown" = 1, "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Circus_Block" = 1 } },
+  { card = "VR.Character.Hellen_Hearth", slot = 3, number = 3, techniques = { "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Prima_Donna" = 1 } },
+  { card = "VR.Character.Rose_Pinkpetal", slot = 1, number = 4, techniques = { "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Esther_Greenland", number = 5, techniques = { "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Comet_Shot" = 1 } },
+  { card = "VR.Character.Bela_Bluebells", slot = 6, number = 6, techniques = { "VR.Technique.Spinning_Shot" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Land_Dragon" = 1 } },
+  { card = "VR.Character.Natalie_Sunrise", slot = 8, number = 7, techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Hillary_Bush", slot = 7, techniques = { "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Rainbow_Arc" = 1, "VR.Technique.Coil_Turn" = 1, "VR.Technique.Aikido" = 1 } },
+  { card = "VR.Character.Mary_Moor", slot = 5, number = 9, techniques = { "VR.Technique.Rolling_Kick" = 1, "VR.Technique.Moonsault" = 1, "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Super_Elastico" = 1 } },
+  { card = "VR.Character.Suzette_Hartland@IE2", slot = 10, number = 10, techniques = { "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Butterfly_Trance" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Steeple_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Lily_Willow", slot = 9, number = 11, techniques = { "VR.Technique.Butterfly_Trance" = 1, "VR.Technique.Prima_Donna" = 1, "VR.Technique.Matador_Feint" = 1 } },
+  { card = "VR.Character.Dell_Closeout", slot = 11, techniques = { "VR.Technique.Flower_Power" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Table_Turner" = 1, "VR.Technique.Claw_Slash" = 1 } },
+  { card = "VR.Character.Amy_Spires", techniques = { "VR.Technique.Rodeo_Clown" = 1, "VR.Technique.Steeple_Shot" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Big_Fan" = 1 } },
+  { card = "VR.Character.Peony_Cash", techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Paladin_Strike" = 1 } },
+  { card = "VR.Character.Gayle_Revel", techniques = { "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Desert_Blast" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Prima_Donna" = 1 } },
+  { card = "VR.Character.Janine_Brook", techniques = { "VR.Technique.Claw_Slash" = 1, "VR.Technique.Supreme_Spin" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Flash_Upper" = 1 } },
+  { card = "VR.Character.Nerina_Hartland", slot = 19, number = 0 },
+]

@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 18
-roster = "exact"
-name = { all = "The Clothesline Crew", es = "Los Cachitas Figurines", fr = "Les Petits Fripons", de = "Die Wäscheleinen-Crew", it = "I Panni Stesi", pt = "Os Varais", ja = "物干しクルー", zh_hans = "晾衣绳队", zh_hant = "晾衣繩隊" }
-[[add.member]]
-card = "c03038730"
-loadout = 0  # Wesley Provolone · GK
-[[add.member]]
-card = "c03038720"
-loadout = 0  # Dorian Lucenzo · DF
-[[add.member]]
-card = "c03036970"
-loadout = 0  # Berthel Stagg · DF
-[[add.member]]
-card = "c03038740"
-loadout = 0  # Joachim Zooner · MF
-[[add.member]]
-card = "c03038750"
-loadout = 0  # Bjorn Villen · FW
+name = {
+  all = "The Clothesline Crew",
+  es = "Los Cachitas Figurines",
+  fr = "Les Petits Fripons",
+  de = "Die Wäscheleinen-Crew",
+  it = "I Panni Stesi",
+  pt = "Os Varais",
+  ja = "物干しクルー",
+  zh_hans = "晾衣绳队",
+  zh_hant = "晾衣繩隊",
+}
+members = [
+  { card = "VR.Character.Wesley_Provolone", techniques = "own" },
+  { card = "VR.Character.Dorian_Lucenzo", techniques = "own" },
+  { card = "VR.Character.Berthel_Stagg", techniques = "own" },
+  { card = "VR.Character.Joachim_Zooner", techniques = "own" },
+  { card = "VR.Character.Bjorn_Villen", techniques = "own" },
+]

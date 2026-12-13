@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Caldera_Dorne"
+tags = ["captain", "mystic"]
+
+[edit.model]
+colours = { hair = "#A98EB9", face = "#A98EB9", iris = "#7E6092", skin = "#9DA2A7" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 231, control = 251, technique = 250, pressure = 181, physical = 181, intelligence = 224, agility = 205, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Rolling_Kick" = 13,
+  "VR.Technique.Matador_Feint" = 20,
+  "VR.Technique.Field_Of_Force" = 38,
+  "VR.Technique.Dragon_Slayer" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Force Field",
+  es = "Campo de fuerza",
+  fr = "Champ de force",
+  de = "Kraftfeld",
+  it = "Campo di forza",
+  pt = "Campo de força",
+  ja = "フォースフィールド",
+  zh_hans = "力场",
+  zh_hant = "力場",
+}
+effects = { shot_power = "-3%", if = { ball = "magmavia_eleven" }, to = "rival" }
+caps = ["own_total"]

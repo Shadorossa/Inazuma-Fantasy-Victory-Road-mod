@@ -1,0 +1,12 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Let_Me_Have_Your_Football"
+category = "zone"
+effects = {
+    main = [
+        { shot_at = "+4%", if = { zone = "rival_half" } },
+        { focus_at = "+5%", if = { zone = "own_half" } },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

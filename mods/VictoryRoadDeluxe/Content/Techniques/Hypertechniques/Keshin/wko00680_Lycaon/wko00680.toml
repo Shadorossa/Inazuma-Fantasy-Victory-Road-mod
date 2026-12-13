@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000680"
-model = "k000680"
-auras = ["wko00680"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00680"
-kind = "armour"
-owner = 0x0026D6DA
-source = { spirit = "wko00680" }
-users = { characters = [0x0026D6DA] }
+[[edit]]
+id = "VR.Keshin.Lycaon"
+points = { max = 220, technique_cost = 40, atk = 90 }
+effects = [
+  { dribble_power = "+12%", if = { half = [2, 4] } },
+]

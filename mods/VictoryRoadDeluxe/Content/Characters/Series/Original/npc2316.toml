@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "npc2316"  # npc2316
+id = "npc2316"
 
-[edit.moves]
-who00420 = 13  # Meteor Shower
-whs01320 = 20  # RC Shot
-whs01530 = 30  # Warhead
-whs01020 = 38  # Tiger Storm
-
-[[edit.cards]]
-id = "npc2316"  # FW/MF · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 262, control = 248, technique = 227, pressure = 190, physical = 184, intelligence = 201, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Meteor_Shower" = 13,
+  "VR.Technique.RC_Shot" = 20,
+  "VR.Technique.Warhead" = 30,
+  "VR.Technique.Tiger_Storm" = 38,
+}

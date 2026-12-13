@@ -158,7 +158,7 @@
     })
   end
 
-  IRD.FORM11_DEFAULT, IRD.FORM5_DEFAULT = @crc:btl_fm000001@, 712431653
+  IRD.FORM11_DEFAULT, IRD.FORM5_DEFAULT = @crc:btl_fm000001@, @crc:btl_fm0105@
   IRD.GET_INFO, IRD.SET_INFO = @crc:CMND_GET_TEAM_SET_INFO@, @crc:CMND_SET_TEAM_SET_INFO@            -- CMND_GET / SET_TEAM_SET_INFO (set, team, field, ...)
   function IRD.fix_forms()
     if not IRD.on or type(IRD.set) ~= "number" or IRD.set < 2 or IRD.set > 12 then

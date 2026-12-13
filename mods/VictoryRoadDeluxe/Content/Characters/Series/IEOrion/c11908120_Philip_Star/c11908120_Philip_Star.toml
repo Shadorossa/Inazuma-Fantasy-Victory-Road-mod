@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# MF/FW · wind
+[[edit]]
+id = "VR.Character.Philip_Star@Orion_2"
+tags = ["brain", "astral"]
+
+[edit.model]
+colours = { hair = "#213979", face = "#F7BB9F", iris = "#78BCCF", skin = "#F7BB9F" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 301, control = 238, technique = 248, pressure = 190, physical = 161, intelligence = 224, agility = 171, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Touch" = 13,
+  "VR.Technique.Cyclone" = 20,
+  "VR.Technique.Asteride" = 38,
+  "VR.Technique.Leaping_Thunder" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Starry-Eyed Child's Gaze",
+  es = "Mirada de niño estrellado",
+  fr = "Regard d'enfant étoilé",
+  de = "Blick des Sternenkindes",
+  it = "Sguardo di bimbo stellato",
+  pt = "Olhar de criança estrelada",
+  ja = "星の子のまなざし",
+  zh_hans = "星之孩童的目光",
+  zh_hant = "星之孩童的目光",
+}
+effects = { technique_stat = "+5%", if = { on_pitch = { same_team = true, tag = "astral" } } }

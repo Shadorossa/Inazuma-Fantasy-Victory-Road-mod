@@ -1,15 +1,18 @@
 type = "VRFW.Formation"
 read_order = "Football"
-schema = 1
 
 [[add]]
-id = "trial_form5_outfield"
+id = "Trial_Form5_Outfield"
 game_id = 0xBA1AC149  # crc32 of the id
-based_on = 0x54C7A498
-places = [
-  { position_no = 1, position_id = 6, pass_no = 0, b_kickoff = false, b_follow = false, defense_pos = [0.0, 0.4], offense_pos = [0.0, -0.3], start_pos = [0.0, 0.35000002], ck_defense_left_pos = [0.05, 0.85], ck_defense_right_pos = [0.85, 0.85], ck_offense_left_pos = [0.25, -0.375], ck_offense_right_pos = [0.85, -0.375], pk_defense_pos = [0.65000004, 0.7], pk_offense_pos = [0.75, -0.25], bustup_pos = [0.0, 0.0] },
-  { position_no = 2, position_id = 2, pass_no = 0, b_kickoff = false, b_follow = false, defense_pos = [0.35000002, 0.5], offense_pos = [0.6, 0.1], start_pos = [0.4, 0.5], ck_defense_left_pos = [-0.85, 0.85], ck_defense_right_pos = [-0.05, 0.85], ck_offense_left_pos = [-0.85, -0.375], ck_offense_right_pos = [-0.25, -0.375], pk_defense_pos = [-0.65000004, 0.7], pk_offense_pos = [-0.75, -0.25], bustup_pos = [0.0, -45.0] },
-  { position_no = 3, position_id = 2, pass_no = 0, b_kickoff = false, b_follow = false, defense_pos = [-0.35000002, 0.5], offense_pos = [-0.6, 0.1], start_pos = [-0.4, 0.5], ck_defense_left_pos = [0.05, 0.85], ck_defense_right_pos = [0.85, 0.85], ck_offense_left_pos = [0.25, -0.375], ck_offense_right_pos = [0.85, -0.375], pk_defense_pos = [0.65000004, 0.7], pk_offense_pos = [0.75, -0.25], bustup_pos = [0.0, -45.0] },
-  { position_no = 4, position_id = 8, pass_no = 0, b_kickoff = false, b_follow = true, defense_pos = [0.35000002, 0.1], offense_pos = [0.6, -0.65000004], start_pos = [0.4, 0.15], ck_defense_left_pos = [-0.5, 0.825], ck_defense_right_pos = [0.15, 0.825], ck_offense_left_pos = [-0.45000002, -0.1], ck_offense_right_pos = [-0.1, 0.2], pk_defense_pos = [-0.35000002, 0.625], pk_offense_pos = [-0.4, -0.05], bustup_pos = [0.0, 0.0] },
-  { position_no = 5, position_id = 8, pass_no = 0, b_kickoff = true, b_follow = false, defense_pos = [-0.35000002, 0.1], offense_pos = [-0.6, -0.65000004], start_pos = [-0.4, 0.15], ck_defense_left_pos = [0.2, 0.175], ck_defense_right_pos = [0.75, 0.3], ck_offense_left_pos = [0.2, -0.8], ck_offense_right_pos = [0.7, -0.9], pk_defense_pos = [0.4, 0.05], pk_offense_pos = [0.35000002, -0.65000004], bustup_pos = [0.0, 0.0] },
-]
+based_on = "crossfire"
+shape = "2-1-2"
+keeper = false
+order = ["MF1", "DF2", "DF1", "FW2", "FW1"]
+kickers = ["FW1", "FW2"]
+symmetric = true
+players = {
+  DF1 = { at = [-0.35000002, 0.5], attack = [-0.6, 0.1], kick_off = [-0.4, 0.5], corner_defence_left = [0.05, 0.85], corner_defence_right = [0.85, 0.85], corner_attack_left = [0.25, -0.375], corner_attack_right = [0.85, -0.375], penalty_defence = [0.65000004, 0.7], penalty_attack = [0.75, -0.25], passes_to = "", portrait = [0.0, -45.0] },
+  MF1 = { at = [0.0, 0.4], attack = [0.0, -0.3], kick_off = [0.0, 0.35000002], corner_defence_left = [0.05, 0.85], corner_defence_right = [0.85, 0.85], corner_attack_left = [0.25, -0.375], corner_attack_right = [0.85, -0.375], penalty_defence = [0.65000004, 0.7], penalty_attack = [0.75, -0.25], passes_to = "" },
+  FW1 = { at = [-0.35000002, 0.1], attack = [-0.6, -0.65000004], kick_off = [-0.4, 0.15], corner_defence_left = [0.2, 0.175], corner_defence_right = [0.75, 0.3], corner_attack_left = [0.2, -0.8], corner_attack_right = [0.7, -0.9], penalty_defence = [0.4, 0.05], penalty_attack = [0.35000002, -0.65000004] },
+  FW2 = { kick_off = [0.4, 0.15], corner_defence_left = [-0.5, 0.825], corner_defence_right = [0.15, 0.825], corner_attack_left = [-0.45000002, -0.1], corner_attack_right = [-0.1, 0.2], penalty_defence = [-0.35000002, 0.625], penalty_attack = [-0.4, -0.05] },
+}

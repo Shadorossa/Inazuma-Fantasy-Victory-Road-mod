@@ -23,7 +23,7 @@
 -- armour a match puts on him for it (CMND_VRFW_FORM_MODEL(card, armour form, keshin): his own model with the armour's
 -- clothes; no armour for him: the player as he is, in the team's kit); Y shows the keshin alone and back.
 -- Event-driven: the card fill (UpdateSkillDetailWindow) asks for the focused move's model (a cached one shows at once,
--- another after [model] settle_steps), a row draw records its move, a tab, filter or sort that leaves the list empty
+-- another after [model] settle_seconds), a row draw records its move, a tab, filter or sort that leaves the list empty
 -- hides the model, the screen's Back frees them all; Step works only while a model settles, builds, loads its pack, is
 -- revealed, preloads or is freed. The skill board's Spirit / Mix pickers show the same models (an awakening on the
 -- picked-for player). No engine call while the chunk loads.
@@ -39,7 +39,6 @@ do
     ROW = @crc:team08_02_ability_list_item@,
     TAB_ITEM = @crc:cmn06_20_list_tab_item@,
     OPEN = @crc:CMND_OPEN_LAYER@,
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,   -- (move, field) -> known, value
     BOUNDS = @crc:CMND_VRFW_MODEL_BOUNDS@,           -- (chara) -> found, lower x y z, upper x y z (metres)
     CLIP_BOUNDS = @crc:CMND_VRFW_MODEL_CLIP_BOUNDS@, -- (chara, pack, clip, low %, high %) -> found, lowest y, highest y,
                                                      -- x low, x high, z low, z high, frames' low and high percentiles
@@ -54,8 +53,6 @@ do
     HEIGHT = VRFW.commands.MODEL_HEIGHT,             -- (model handle) -> a built character's height in metres
     FORM = @crc:CMND_VICTORYROADDELUXE_MODE_FORM@,   -- (character) -> the character of his mode form (0: none)
     HOLDER = @crc:CMND_VICTORYROADDELUXE_SLOT_HOLDER@,  -- (move) -> the character of the player carrying it, his card handle
-    VS_SET = @crc:CMND_GET_VS_USE_TEAM_SET@,         -- () -> the active team set
-    TEAM_SET_INFO = @crc:CMND_GET_TEAM_SET_INFO@,    -- (set, team, field, ...) -> ok, value
     ARMOUR = @crc:CMND_VICTORYROADDELUXE_KESHIN_ARMOUR@,  -- (keshin move) -> armour move, its variant card (0: none)
     FORM_MODEL = @crc:CMND_VRFW_FORM_MODEL@,         -- (card handle, form, keshin move) -> the form's model id (0: none)
     FORM_CLEAR = @crc:CMND_VRFW_FORM_CLEAR@,         -- () the form model pick dropped
@@ -66,8 +63,7 @@ do
     EFFECT_LOADING = @crc:CMND_IS_LOADING_EFFECT@,   -- (kind, effect) -> true while it loads
     EFFECT_SCALE = @crc:CMND_EFF_SET_SCALE@,         -- effect (handle, x, y, z)
   }
-  -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type and the character its aura shows.
-  local INFO = { KIND = 9, AURA = 13, CHARA = 17 }
+  local INFO = VictoryRoadDeluxe.skill_info
   -- aura move -> the highest point (metres) its model's box is framed to ([model] fit)
   local FIT_TOP = {}
   for _, fit in ipairs(G.fit) do
@@ -96,15 +92,6 @@ do
     logger(...)
   end
 
-  -- Field `field` of move `move`, or nil.
-  local function info(move, field)
-    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
-    if ok and known == true then
-      return value
-    end
-    return nil
-  end
-
   -- The card handle of the player the skill board's picker picks for (VictoryRoadDeluxe.board_pick), 0 off the picker.
   local function picked_for()
     local pick = VictoryRoadDeluxe.board_pick
@@ -116,16 +103,12 @@ do
 
   -- The [model.kinds] entry whose retail aura-type test holds for move `move`, or nil.
   local function kind_of(move)
-    if info(move, INFO.KIND) ~= G.aura_category then
-      return nil
-    end
-    local aura = info(move, INFO.AURA)
-    if type(aura) ~= "number" then
+    local aura = INFO.aura(move)
+    if aura == nil then
       return nil
     end
     for _, kind in pairs(G.kinds) do
-      local test = rawget(_ENV, kind.test)
-      if type(test) == "function" and test(aura) == true then
+      if INFO.passes(kind.test, aura) then
         return kind
       end
     end
@@ -141,33 +124,21 @@ do
     return { lx, ly, lz, hx, hy, hz }
   end
 
-  -- The card handle of the active team's captain, else of its first starter (the first member slot holding a player
-  -- on the pitch), 0 when there is none; read once per opening of the screen ([model.team]).
+  -- The active 11-a-side team of the VS set (VRFW.team.active: set, captain handle, uniform), read once per opening
+  -- of the screen; false when no set is active.
+  local function active_team()
+    if K.team == nil then
+      K.team = VRFW.team.active(0) or false
+      log("active team", K.team and VRFW.ids.unsigned(K.team.captain_handle or 0) or "none",
+        K.team and VRFW.ids.unsigned(K.team.uniform or 0) or "")
+    end
+    return K.team
+  end
+
+  -- The card handle of the active team's captain, else of its first player (VRFW.team.captain), 0 when there is none.
   local function captain()
-    if K.captain ~= nil then
-      return K.captain
-    end
-    local T, found, first = G.team, 0, nil
-    local set = VRFW.host.command(C.VS_SET)
-    if type(set) == "number" and set >= 0 then
-      for slot = 0, T.slots - 1 do
-        local has, hdl = VRFW.host.command(VRFW.commands.TEAM_SET_MEMBER, set, 0, slot, 0)
-        if has and type(hdl) == "number" and hdl ~= 0 then
-          local ok, is = VRFW.host.command(C.TEAM_SET_INFO, set, 0, T.captain_field, hdl)
-          if ok == true and is == true then
-            found = hdl
-            break
-          end
-          local placed, position = VRFW.host.command(VRFW.commands.TEAM_SET_MEMBER, set, 0, slot, 1)
-          if first == nil and placed and type(position) == "number" and position >= 0 and position <= T.last_starter then
-            first = hdl
-          end
-        end
-      end
-    end
-    K.captain = found ~= 0 and found or (first or 0)
-    log("captain", VRFW.ids.unsigned(K.captain), found ~= 0 and "captain" or "first starter")
-    return K.captain
+    local team = active_team()
+    return team and team.captain_handle or 0
   end
 
   -- The character of card handle `hdl`, or 0.
@@ -183,7 +154,7 @@ do
   -- The character move `move` of kind `kind` shows and the card handle of that player (0 when not known), or nil: by
   -- kind.shows, "own" (the default) the aura's character, "form" the mode form of that character (the game's mode
   -- change pairs), "holder" the player the skill board's picker picks for, else the player whose Spirit or Mix slot
-  -- carries the move, else (kind.fallback "captain") the active team's captain or first starter.
+  -- carries the move, else (kind.fallback "captain") the active team's captain or first player.
   local function chara_of(kind, move)
     local chara, hdl = nil, 0
     if kind.shows == "holder" and picked_for() ~= 0 then
@@ -196,7 +167,7 @@ do
         chara = hdl ~= 0 and chara_of_card(hdl) or 0
       end
     else
-      chara = info(move, INFO.CHARA)
+      chara = INFO.get(move, INFO.FIELD.chara)
     end
     if type(chara) ~= "number" or chara == 0 then
       return nil
@@ -222,20 +193,10 @@ do
     return type(hdl) == "number" and hdl or 0
   end
 
-  -- The active team's kit, read once per opening: its uniform (CMND_GET_TEAM_SET_INFO(set, 0, [model.team] kit_field)),
-  -- 0 when there is no active team or no kit.
+  -- The active team's kit (its uniform), 0 when there is no active team or no kit.
   local function team_uniform()
-    if K.uniform ~= nil then
-      return K.uniform
-    end
-    local set = VRFW.host.command(C.VS_SET)
-    local ok, uniform = false, 0
-    if type(set) == "number" and set >= 0 then
-      ok, uniform = VRFW.host.command(C.TEAM_SET_INFO, set, 0, G.team.kit_field)
-    end
-    K.uniform = ok == true and type(uniform) == "number" and uniform or 0
-    log("team kit", VRFW.ids.unsigned(K.uniform))
-    return K.uniform
+    local team = active_team()
+    return team and team.uniform or 0
   end
 
   -- The kit player card `hdl` wears on a kind with `kit = "team"`, as the player page dresses him: the active team's
@@ -250,7 +211,7 @@ do
       return { uniform = 0, flags = 0, hdl = hdl }
     end
     local T, flags = G.team, 0
-    local set = VRFW.host.command(C.VS_SET)
+    local set = active_team().set
     -- a starter wears the keeper shirt when his place is the formation's goalkeeper place; anyone else by best position
     local keeper = type(set) == "number" and VRFW.team_starter_keeper(set, hdl) or nil
     if keeper == nil then
@@ -263,7 +224,7 @@ do
     if keeper then
       flags = flags + T.keeper_flag
     end
-    local ok, is = VRFW.host.command(C.TEAM_SET_INFO, set, 0, T.captain_field, hdl)
+    local ok, is = VRFW.host.command(VRFW.team.TEAM_SET_INFO, set, 0, VRFW.team.IS_CAPTAIN, hdl)
     if ok == true and is == true then
       flags = flags + T.captain_flag
     end
@@ -763,7 +724,7 @@ do
   function K.free()
     K.drop()
     look_unload(nil)
-    K.captain, K.uniform, K.armour = nil, nil, nil
+    K.team, K.armour = nil, nil
     if K.form_on then
       VRFW.host.command(C.FORM_CLEAR)
       K.form_on = false
@@ -834,7 +795,7 @@ do
   end
   K.aim = aim
 
-  --- The card shows move `move`: its model shows (at once when cached, else after G.settle_steps), its neighbours'
+  --- The card shows move `move`: its model shows (at once when cached, else after G.settle_seconds), its neighbours'
   --- models are queued for preloading; the card goes to the bottom for every move of a listed kind (its tab's layout),
   --- shown model or not. `want`, `kind`: aim's answer for `move`.
   function K.focus(move, want, kind)
@@ -877,8 +838,12 @@ do
     end
     local slot = slot_of(want.key)
     -- a cached model shows at once; another waits for the focus to rest
-    K.focused = { key = want.key, want = want, slot = slot, wait = slot ~= nil and 0 or G.settle_steps,
-      placed = false, reveal = false }
+    local settle = nil
+    if slot == nil then
+      settle = VRFW.key_repeat.wait_seconds(G.settle_seconds)
+      settle:start()
+    end
+    K.focused = { key = want.key, want = want, slot = slot, settle = settle, placed = false, reveal = false }
     if slot ~= nil then
       log("cached", want.key, slot.model.ready and "ready" or "building")
     end
@@ -887,7 +852,7 @@ do
   --- True while a model settles, builds, loads its pack, waits to be placed, is revealed, preloads or is freed.
   function K.busy()
     local f = K.focused
-    if f ~= nil and (f.wait > 0 or not f.placed or f.reveal or f.fade ~= nil) then
+    if f ~= nil and ((f.settle ~= nil and not f.settle:over()) or not f.placed or f.reveal or f.fade ~= nil) then
       return true
     end
     if K.look ~= nil and K.look.waiting then
@@ -896,7 +861,13 @@ do
     return loading() or K.queue[1] ~= nil
   end
 
-  -- The model layer's alpha ([model] fade_steps), sent only when it changes (a strict kind's fade-in; any other model
+  -- The framework clock (ms), for the fade-in.
+  local function clock_ms()
+    local ms = VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)
+    return type(ms) == "number" and ms or 0
+  end
+
+  -- The model layer's alpha ([model] fade_seconds), sent only when it changes (a strict kind's fade-in; any other model
   -- shows at 1, the layers being shared).
   local function fade(slot, alpha)
     if slot.alpha ~= alpha then
@@ -908,25 +879,34 @@ do
   -- A strict kind's model ([model.kinds] strict, owner 2026-12-08: «nunca la pose por defecto»): true once it plays
   -- its own clip, confirmed on its scene object (CMND_GET_IS_PLAY_MOTION), and its loop's box is in the bounds cache
   -- (CMND_VRFW_MODEL_CLIP_BOUNDS_READY: placing it then computes nothing on the game thread). Until then it stays
-  -- hidden; asked once a step only while the focused model waits. The clip is sent again once, halfway through
-  -- [model] play_wait_steps; a model whose pack failed (the kind's stand plays instead) or whose clip never confirms
-  -- stays hidden (logged) and is asked no more: second answer true.
+  -- hidden; asked once a step only while the focused model waits, for at most [model] play_wait_seconds. The clip is
+  -- sent again once, halfway through that wait; a model whose pack failed (the kind's stand plays instead) or whose
+  -- clip never confirms stays hidden (logged) and is asked no more: second answer true.
   local function shows_loop(f, model)
     local want = f.want
-    f.held = (f.held or 0) + 1
     if model.clip ~= want.clip then
-      if f.held == 1 then
+      if not f.loop_logged then
+        f.loop_logged = true
         log("hidden: its loop is not on the model", f.key)
       end
       return false, true
     end
     if want.pack ~= nil and VRFW.host.command(C.CLIP_READY, want.chara, want.pack, want.clip) ~= true then
-      if f.held == G.play_wait_steps then
+      if f.box_wait == nil then
+        f.box_wait = VRFW.key_repeat.wait_seconds(G.play_wait_seconds)
+        f.box_wait:start()
+      elseif not f.box_logged and f.box_wait:over() then
+        f.box_logged = true
         log("waiting for the loop's box", f.key)
       end
       return false
     end
-    f.tries = (f.tries or 0) + 1
+    if f.play_wait == nil then
+      f.play_wait = VRFW.key_repeat.wait_seconds(G.play_wait_seconds)
+      f.resend_wait = VRFW.key_repeat.wait_seconds(G.play_wait_seconds / 2)
+      f.play_wait:start()
+      f.resend_wait:start()
+    end
     local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, f.slot.layer, 0, 0)
     local playing = false
     if type(handle) == "number" and handle ~= 0 then
@@ -935,12 +915,13 @@ do
         local done, on = pcall(funcLuaCommand, C.IS_PLAYING, object, want.clip)
         playing = done and on == true
       end
-      if not playing and f.tries == math.floor(G.play_wait_steps / 2) then
+      if not playing and not f.resent and f.resend_wait:over() then
+        f.resent = true
         pcall(funcLuaCommand, C.PLAY, handle, want.clip)
         log("clip sent again", f.key)
       end
     end
-    if not playing and f.tries >= G.play_wait_steps then
+    if not playing and f.play_wait:over() then
       log("hidden: its clip does not play", f.key)
       return false, true
     end
@@ -950,10 +931,9 @@ do
   -- The focused model: its build once the focus rested and no other model loads, then, once it is ready (built shown,
   -- or cached hidden), shown and placed as a dot, full size the step after (a cached model's first frame on screen is
   -- the dot too, not its last place). A strict kind's model waits hidden until it plays its loop and its box is ready
-  -- (shows_loop), then fades in over [model] fade_steps after its full-size place.
+  -- (shows_loop), then fades in over [model] fade_seconds after its full-size place.
   local function step_focused(f)
-    if f.wait > 0 then
-      f.wait = f.wait - 1
+    if f.settle ~= nil and not f.settle:over() then
       return
     end
     if f.slot == nil then
@@ -974,9 +954,10 @@ do
       place(f.slot, f.want, 1)
       look_start(f)
     elseif f.fade ~= nil then
-      f.fade = f.fade + 1
-      fade(f.slot, math.min(f.fade / G.fade_steps, 1))
-      if f.fade >= G.fade_steps then
+      f.fade_from = f.fade_from or clock_ms()
+      local share = G.fade_seconds > 0 and (clock_ms() - f.fade_from) / (G.fade_seconds * 1000) or 1
+      fade(f.slot, math.min(share, 1))
+      if share >= 1 then
         f.fade = nil
       end
     elseif not f.placed and model.pend == nil then

@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_0500"
-key = "evt_te_801027"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_050_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00580 = 82, whk00290 = 101, whk00450 = 101 }  # Nitro Slap, Flame Breath, Burnout
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 91, whd00340 = 82, whd00020 = 106, who00090 = 119 }  # Racing Flame, Volcano Cut, Killer Slide, Rodeo Clown
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 91, whd00410 = 82, whd00020 = 86, whs00310 = 135 }  # Racing Flame, Flame Dance, Killer Slide, Divine Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 91, whd00020 = 82, whd00070 = 115, whd00230 = 134 }  # Racing Flame, Killer Slide, Cyclone, Shooting Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00610 = 82, whs00270 = 97, whk00250 = 104 }  # Racing Flame, Utter Gutsiness Bat, Utter Gutsiness Catch
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00500 = 82, whs00580 = 101, whs00670 = 144 }  # Heel Drop, Dragon Cannon, Land Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00500 = 82, who00060 = 101, who00460 = 82 }  # Heel Drop, Rolling Hell, Flame Veil
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whd00610 = 82, who00070 = 101, who00460 = 82 }  # Racing Flame, Scorching Tackle, Flame Veil
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whs00340 = 82, who00200 = 82, whs01250 = 82 }  # God Knows, Heaven's Time, Chaos Break
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs00790 = 91, who00460 = 82, whs00850 = 131 }  # Atomic Flare, Flame Veil, Fire Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs00930 = 91, who00470 = 82, whs00850 = 131 }  # Northern Impact, Water Veil, Fire Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00210 = 106, whk00580 = 82, whk00450 = 131 }  # Blazing Knuckle, Nitro Slap, Burnout
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 106, whd00610 = 82, whd00420 = 112, whd00630 = 148 }  # Killer Slide, Racing Flame, Asteroid Belt, Power Charge
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00060 = 106, who00500 = 82, whd00060 = 105, who00350 = 142 }  # Rolling Hell, Heel Drop, Spider Web, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { who00460 = 82, who00030 = 93, whs00720 = 153 }  # Flame Veil, Whirlwind Twister, Eagle Buster
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00060 = 101, who00500 = 82, whd00140 = 109, whs00760 = 136 }  # Rolling Hell, Heel Drop, Defence Scan, Spectacle Crash
+based_on = "VR.Team.Fire_Dragon_2"
+changes = [
+  { card = "VR.Character.Jeongsu_Cho", level = "+2", techniques = { "VR.Technique.Nitro_Slap" = 82, "VR.Technique.Flame_Breath" = 101, "VR.Technique.Burnout" = 101 } },
+  { card = "VR.Character.Dooyoon_Hong", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 91, "VR.Technique.Volcano_Cut" = 82, "VR.Technique.Killer_Slide" = 106, "VR.Technique.Rodeo_Clown" = 119 } },
+  { card = "VR.Character.Minho_Cho", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 91, "VR.Technique.Flame_Dance" = 82, "VR.Technique.Killer_Slide" = 86, "VR.Technique.Divine_Arrows" = 135 } },
+  { card = "VR.Character.Umi_Hwang", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 91, "VR.Technique.Killer_Slide" = 82, "VR.Technique.Cyclone" = 115, "VR.Technique.Shooting_Star" = 134 } },
+  { card = "VR.Character.Songhwan_Ko", level = "+0", techniques = { "VR.Technique.Racing_Flame" = 82, "VR.Technique.Utter_Gutsiness_Bat" = 97, "VR.Technique.Utter_Gutsiness_Catch" = 104 } },
+  { card = "VR.Character.Changsu_Choi@IE3", level = "+2", techniques = { "VR.Technique.Heel_Drop" = 82, "VR.Technique.Dragon_Cannon" = 101, "VR.Technique.Land_Dragon" = 144 } },
+  { card = "VR.Character.Eunyeong_Kim", level = "+2", techniques = { "VR.Technique.Heel_Drop" = 82, "VR.Technique.Rolling_Hell" = 101, "VR.Technique.Flame_Veil" = 82 } },
+  { card = "VR.Character.Paekyeong_Park", level = "+8", techniques = { "VR.Technique.Racing_Flame" = 82, "VR.Technique.Scorching_Tackle" = 101, "VR.Technique.Flame_Veil" = 82 } },
+  { slot = 8, level = "+6", techniques = { "VR.Technique.God_Knows" = 82, "VR.Technique.Heavens_Time" = 82, "VR.Technique.Chaos_Break" = 82 } },
+  { card = "VR.Character.Claude_Beacons@IE3", level = "+5", techniques = { "VR.Technique.Atomic_Flare" = 91, "VR.Technique.Flame_Veil" = 82, "VR.Technique.Fire_Blizzard" = 131 } },
+  { card = "VR.Character.Bryce_Whitingale@IE3", level = "+5", techniques = { "VR.Technique.Northern_Impact" = 91, "VR.Technique.Water_Veil" = 82, "VR.Technique.Fire_Blizzard" = 131 } },
+  { card = "VR.Character.Chi_Won_Ho", level = "+0", techniques = { "VR.Technique.Blazing_Knuckle" = 106, "VR.Technique.Nitro_Slap" = 82, "VR.Technique.Burnout" = 131 } },
+  { card = "VR.Character.Dong_Hyun_Seul", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 106, "VR.Technique.Racing_Flame" = 82, "VR.Technique.Asteroid_Belt" = 112, "VR.Technique.Power_Charge" = 148 } },
+  { card = "VR.Character.Jung_Hoon_Yi", level = "+0", techniques = { "VR.Technique.Rolling_Hell" = 106, "VR.Technique.Heel_Drop" = 82, "VR.Technique.Spider_Web" = 105, "VR.Technique.Foul_Offence_2" = 142 } },
+  { card = "VR.Character.Sung_Jin_Noh", level = "+3", techniques = { "VR.Technique.Flame_Veil" = 82, "VR.Technique.Whirlwind_Twister" = 93, "VR.Technique.Eagle_Buster" = 153 } },
+  { card = "VR.Character.Joon_Ho_Ja", level = "+0", techniques = { "VR.Technique.Rolling_Hell" = 101, "VR.Technique.Heel_Drop" = 82, "VR.Technique.Defence_Scan" = 109, "VR.Technique.Spectacle_Crash" = 136 } },
+]

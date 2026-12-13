@@ -1,86 +1,19 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie2_10"
-key = "evt_te_090050"
-
-[[edit]]
-id = "cro_ie2_own_fbtl_cro02_100_010"
-
-[[edit.member]]  # Lv 68 (retail 23)
-patch = true
-level_offset = 2
-moves = { whk00010 = 1, whk00220 = 1, whk00210 = 1, whk00440 = 200, whs00910 = 200, whs00480 = 200 }  # God Hand, Majin the Hand, Blazing Knuckle, Fist of Justice, Megaton Head, The Earth
-
-[[edit.member]]  # Lv 67 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00020 = 1, whd00340 = 1 }  # Killer Slide, Volcano Cut
-
-[[edit.member]]  # Lv 67 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00500 = 1 }  # Whirlwind Force
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { whd00010 = 1 }  # The Wall
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { who00190 = 1, whd00130 = 1, who00050 = 200 }  # Monkey Turn, Spinning Cut, Dash Accelerator
-
-[[edit.member]]  # Lv 68 (retail 23)
-patch = true
-level_offset = 2
-moves = { whs00400 = 1, whs00020 = 1, who00040 = 1, whs00080 = 200, whs00470 = 200 }  # Emperor Penguin No. 2, Twin Boost, Illusory Ball, Death Zone, Death Zone 2
-
-[[edit.member]]  # Lv 68 (retail 23)
-patch = true
-level_offset = 2
-moves = { whd00240 = 1, whs00440 = 1 }  # Land of Ice, Eternal Blizzard
-
-[[edit.member]]  # Lv 67 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00280 = 1, whd00530 = 200 }  # The Tower, Perfect Tower
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { who00020 = 1, who00010 = 1 }  # Flurry Dash, Clone Faker
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { whs00730 = 1, whs00620 = 1, whs00920 = 200 }  # Butterfly Trance, Bed of Roses, Steeple Shot
-
-[[edit.member]]  # Lv 68 (retail 23)
-patch = true
-level_offset = 2
-moves = { whs00130 = 1, who00040 = 1, whs00680 = 1, whs00410 = 1, whd00410 = 1, whs00190 = 1 }  # Spinning Shot, Illusory Ball, Tri-Pegasus, The Phoenix, Flame Dance, Spiral Shot
-
-[[edit.member]]  # Lv 66 (retail 21)
-slot = 16
-patch = true
-level_offset = 0
-moves = { rhs10010 = 1, whs00620 = 1, who00550 = 1, whs00090 = 200, whs00480 = 200, wap01001 = 200 }  # Chip Shot, Bed of Roses, Matador Feint, Phantom Shot, The Earth, Burning Overdrive
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { rho10050 = 1, who00040 = 1, whd00130 = 1, who00480 = 200, whs00470 = 200, wap01004 = 200 }  # Feint Dash, Illusory Ball, Spinning Cut, Field of Force, Death Zone 2, Elemental Catalyst
-
-[[edit.member]]  # Lv 66 (retail 21)
-patch = true
-level_offset = 0
-moves = { rhk10030 = 1, whk00010 = 1, whk00210 = 1, whk00440 = 200, whk00080 = 200, wap01002 = 200 }  # Mighty Save, God Hand, Blazing Knuckle, Fist of Justice, Triple Defence, Keeper's Grit
+based_on = "VR.Team.Raimon_24"
+changes = [
+  { card = "VR.Character.Mark_Evans@IE1", level = "+2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Fist_Of_Justice" = 200, "VR.Technique.Megaton_Head" = 200, "VR.Technique.The_Earth" = 200 } },  # Lv 68 (retail 23)
+  { card = "VR.Character.Bobby_Shearer@IE1", level = "+1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Volcano_Cut" = 1 } },  # Lv 67 (retail 22)
+  { card = "VR.Character.Scott_Banyan@IE2", level = "+1", techniques = { "VR.Technique.Whirlwind_Force" = 1 } },  # Lv 67 (retail 22)
+  { card = "VR.Character.Jack_Wallside@IE1", level = "+0", techniques = { "VR.Technique.The_Wall" = 1 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Tod_Ironside@IE1", level = "+0", techniques = { "VR.Technique.Monkey_Turn" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Dash_Accelerator" = 200 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Jude_Sharp@IE1", level = "+2", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Death_Zone" = 200, "VR.Technique.Death_Zone_2" = 200 } },  # Lv 68 (retail 23)
+  { card = "VR.Character.Shawn_Froste@IE2_2", level = "+2", techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Eternal_Blizzard" = 1 } },  # Lv 68 (retail 23)
+  { card = "VR.Character.Victoria_Vanguard@IE2", level = "+1", techniques = { "VR.Technique.The_Tower" = 1, "VR.Technique.Perfect_Tower" = 200 } },  # Lv 67 (retail 22)
+  { card = "VR.Character.Nathan_Swift@IE1", level = "+0", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Clone_Faker" = 1 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Suzette_Hartland@IE2", level = "+0", techniques = { "VR.Technique.Butterfly_Trance" = 1, "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Steeple_Shot" = 200 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Erik_Eagle@IE1", level = "+2", techniques = { "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Tri_Pegasus" = 1, "VR.Technique.The_Phoenix" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Spiral_Shot" = 1 } },  # Lv 68 (retail 23)
+  { card = "VR.Character.Nelly_Raimon@IE1", level = "+0", techniques = { "VR.Technique.Chip_Shot" = 1, "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Technique.Phantom_Shot" = 200, "VR.Technique.The_Earth" = 200, "VR.Awakening.Burning_Overdrive" = 200 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Celia_Hills@IE1", level = "+0", techniques = { "VR.Technique.Feint_Dash" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Field_Of_Force" = 200, "VR.Technique.Death_Zone_2" = 200, "VR.Awakening.Elemental_Catalyst" = 200 } },  # Lv 66 (retail 21)
+  { card = "VR.Character.Silvia_Woods@IE1", level = "+0", techniques = { "VR.Technique.Mighty_Save" = 1, "VR.Technique.God_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Fist_Of_Justice" = 200, "VR.Technique.Triple_Defence" = 200, "VR.Awakening.Keepers_Grit" = 200 } },  # Lv 66 (retail 21)
+]

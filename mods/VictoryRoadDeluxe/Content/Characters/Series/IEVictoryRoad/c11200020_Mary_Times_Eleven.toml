@@ -1,29 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c11200020"  # Mary Times Eleven
+id = "VR.Character.Mary_Times_Eleven@Victory_Road_2"
 
-[edit.moves]
-whk01080 = 1  # Dust Devil
-whk00570 = 1  # Flash Upper
-whk01640 = 11  # Maw-Ment of Truth
-whk01450 = 21  # Desecrater
+[edit.model]
+colours = { hair = "#BF4C3A", face = "#D9936F", iris = "#235256", skin = "#D9936F" }
 
-[[edit.cards]]
-id = "c11200020"  # GK/MF · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 228, control = 198, technique = 197, pressure = 201, physical = 278, intelligence = 196, agility = 238, freedom = 146 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11200020"
-hair = "#BF4C3A"
-face = "#D9936F"
-iris = "#235256"
-skin = "#D9936F"
+[edit.skills]
+techniques = {
+  "VR.Technique.Dust_Devil" = 1,
+  "VR.Technique.Flash_Upper" = 1,
+  "VR.Technique.Maw_Ment_Of_Truth" = 11,
+  "VR.Technique.Desecrater" = 21,
+}

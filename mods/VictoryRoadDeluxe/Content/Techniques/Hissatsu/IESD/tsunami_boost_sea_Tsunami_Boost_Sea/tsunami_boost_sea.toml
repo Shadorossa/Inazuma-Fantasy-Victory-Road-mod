@@ -1,34 +1,52 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Tsunami Boost (Sea) (Inazuma Eleven SD, ツナミブースト[海], SD move 171125300): Remate tsunami (whs00460, ツナミブースト)
 # in the SD sea move's turquoise water, with its reef and its fish (Effects/tsunami_boost_sea.toml). Its numbers (power,
 # TP, recast, growth) are its base's; its element is the SD sea move's (wind, SD attribute 0, the base's own) and its
 # series (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Tsunami Boost (Sea) (Hissatsu/tsunami_boost_sea.toml): ev60860460, Remate tsunami's ev60004600
+# with the Inazuma Eleven SD sea move's look (171125300, clip 1125300), a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `tsunami_boost_sea`) (scratch side: D:/agents/tsunamiboost/build_sea.py and
+# make_object.py, owner-approved preview v14). Remate tsunami's meshes, clips and timing are kept. The SD sea move swaps
+# the SD base move's blue water texture for a turquoise one: the game's water texture takes it, the game's other blue
+# textures take the same colour change. The SD sea scenery is added from the SD meshes and textures: a reef (rocks
+# and corals) under the waves from the surf on, and fish (schools and flying fish) from the wave-tube shot on, absent
+# in the bicycle kick, circling slowly before the event camera and round the ball's flight in the shot's vortex. The
+# particle file stays Remate tsunami's (ev60004600.ptlb).
 [[add]]
-id = "tsunami_boost_sea"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00460"
+id = "Tsunami_Boost_Sea"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Tsunami_Boost"
+growth_type = "infinity_s"
 manual = true
 element = "wind"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.tsunami_boost_sea"
-name.en = "Tsunami Boost (Sea)"
-name.es = "Remate tsunami (Mar)"
-name.fr = "Tir tsunami (Mer)"
-name.de = "Powersurfer (Meer)"
-name.it = "Onda Inarrestabile (Mare)"
-name.pt = "Impulso Tsunami (Mar)"
-name.ja = "ツナミブースト[海]"
-name.zh_hans = "海啸推进（海）"
-name.zh_hant = "海嘯推進（海）"
-description.en = "Surf a huge wave over a reef full of fish and\nfire a long shot that swirls the sea into a vortex."
-description.es = "Surfea una ola gigante sobre un arrecife lleno de peces\ny lanza un tiro largo que arremolina el mar."
-description.fr = "Surfe une vague géante au-dessus d'un récif plein de poissons\net décoche un tir de loin qui fait tourbillonner la mer."
-description.de = "Reite eine Riesenwelle über ein Riff voller Fische\nund feuere einen Fernschuss, der das Meer verwirbelt."
-description.it = "Cavalca un'onda gigante sopra una barriera piena di pesci\ne scaglia un tiro lungo che fa vorticare il mare."
-description.pt = "Surfe uma onda gigante sobre um recife cheio de peixes\ne dispare um chute longo que faz o mar girar."
-description.ja = "魚たちの泳ぐサンゴ礁の上で大波に乗り、\n海をうずまかせるロングシュートを放つ！"
-description.zh_hans = "在鱼群环绕的珊瑚礁上乘着巨浪，\n使出将大海卷成漩涡的远射。"
-description.zh_hant = "在魚群環繞的珊瑚礁上乘著巨浪，\n使出將大海捲成漩渦的遠射。"
+event = "VictoryRoadDeluxe.Technique.Tsunami_Boost_Sea"
+name = {
+  en = "Tsunami Boost (Sea)",
+  es = "Remate tsunami (Mar)",
+  fr = "Tir tsunami (Mer)",
+  de = "Powersurfer (Meer)",
+  it = "Onda Inarrestabile (Mare)",
+  pt = "Impulso Tsunami (Mar)",
+  ja = "ツナミブースト[海]",
+  zh_hans = "海啸推进（海）",
+  zh_hant = "海嘯推進（海）",
+}
+description = {
+  en = "Surf a huge wave over a reef full of fish and\nfire a long shot that swirls the sea into a vortex.",
+  es = "Surfea una ola gigante sobre un arrecife lleno de peces\ny lanza un tiro largo que arremolina el mar.",
+  fr = "Surfe une vague géante au-dessus d'un récif plein de poissons\net décoche un tir de loin qui fait tourbillonner la mer.",
+  de = "Reite eine Riesenwelle über ein Riff voller Fische\nund feuere einen Fernschuss, der das Meer verwirbelt.",
+  it = "Cavalca un'onda gigante sopra una barriera piena di pesci\ne scaglia un tiro lungo che fa vorticare il mare.",
+  pt = "Surfe uma onda gigante sobre um recife cheio de peixes\ne dispare um chute longo que faz o mar girar.",
+  ja = "魚たちの泳ぐサンゴ礁の上で大波に乗り、\n海をうずまかせるロングシュートを放つ！",
+  zh_hans = "在鱼群环绕的珊瑚礁上乘着巨浪，\n使出将大海卷成漩涡的远射。",
+  zh_hant = "在魚群環繞的珊瑚礁上乘著巨浪，\n使出將大海捲成漩渦的遠射。",
+}
+
+# The event loads it in place of Remate tsunami's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60004600"]
+set = ["ev60004600", "common/effect/event/ev60/ev60860460/ev60860460.objbin"]

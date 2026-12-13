@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 28
-roster = "exact"
 name = "Los Rebaño de Goles"
-[[add.member]]
-card = "c02027200"
-loadout = 0  # Perry Postiche · GK
-[[add.member]]
-card = "c02027150"
-loadout = 0  # Cash Winfall · DF
-[[add.member]]
-card = "c02028540"
-loadout = 0  # Tim Opener · DF
-[[add.member]]
-card = "c02028020"
-loadout = 0  # Terry Dryden · MF
-[[add.member]]
-card = "c02027120"
-loadout = 0  # Terry Namby · FW
+members = [
+  { card = "VR.Character.Perry_Postiche", techniques = "own" },
+  { card = "VR.Character.Cash_Winfall", techniques = "own" },
+  { card = "VR.Character.Tim_Opener", techniques = "own" },
+  { card = "VR.Character.Terry_Dryden", techniques = "own" },
+  { card = "VR.Character.Terry_Namby", techniques = "own" },
+]

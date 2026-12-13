@@ -4,7 +4,7 @@
 -- teams or make a copy?» (VRFW.team_loadout.edit_screen). SCREENS names the edit screens and the screens they open
 -- from, so the loader runs this file in them.
 local SCREENS = {
-  edit = { "victoryroaddeluxe_skill_board_menu", "equip_menu", "victoryroaddeluxe_training_menu" },
+  edit = { "victoryroaddeluxe_skill_board_menu", "equip_menu" },
   back = { "team_dock_formation_menu", "soccer_team_dock_menu" },
 }
 

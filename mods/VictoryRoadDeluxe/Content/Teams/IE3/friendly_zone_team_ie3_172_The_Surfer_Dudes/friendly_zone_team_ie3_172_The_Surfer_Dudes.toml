@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 34
-roster = "exact"
-name = { all = "The Surfer Dudes", es = "Ases del Chiringuito", fr = "Les As de la Plage", de = "Die Strandbar-Asse", it = "Gli Assi del Chiringuito", pt = "Ases da Barraca", ja = "ビーチバーのエース", zh_hans = "海滩王牌", zh_hant = "海灘王牌" }
-[[add.member]]
-card = "c01007270"
-loadout = 0  # Phil Fog · GK
-[[add.member]]
-card = "c02027490"
-loadout = 0  # Elata Mighty · DF
-[[add.member]]
-card = "c01004380"
-loadout = 0  # Gus Potter · DF
-[[add.member]]
-card = "c02028940"
-loadout = 0  # Sam Banks · MF
-[[add.member]]
-card = "c01010820"
-loadout = 0  # Claude Snap · FW
+name = {
+  all = "The Surfer Dudes",
+  es = "Ases del Chiringuito",
+  fr = "Les As de la Plage",
+  de = "Die Strandbar-Asse",
+  it = "Gli Assi del Chiringuito",
+  pt = "Ases da Barraca",
+  ja = "ビーチバーのエース",
+  zh_hans = "海滩王牌",
+  zh_hant = "海灘王牌",
+}
+members = [
+  { card = "VR.Character.Phil_Fog", techniques = "own" },
+  { card = "VR.Character.Elata_Mighty", techniques = "own" },
+  { card = "VR.Character.Gus_Potter", techniques = "own" },
+  { card = "VR.Character.Sam_Banks", techniques = "own" },
+  { card = "VR.Character.Claude_Snap", techniques = "own" },
+]

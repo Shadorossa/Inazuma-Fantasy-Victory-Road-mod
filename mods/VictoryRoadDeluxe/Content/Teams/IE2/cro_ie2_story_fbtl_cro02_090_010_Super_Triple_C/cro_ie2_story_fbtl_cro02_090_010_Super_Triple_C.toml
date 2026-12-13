@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie2_0900"
-key = "evt_te_311843"
-
-[[edit]]
-id = "cro_ie2_story_fbtl_cro02_090_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00360 = 41, whk00330 = 41, whd00320 = 65, whk00280 = 77 }  # Flower Power, Claw Slash, Supreme Spin, Table-Turner
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00330 = 41, who00320 = 41, who00230 = 70, who00440 = 78 }  # Fake Bomber, Bubble Gum, Moonsault, Ribbon Shower
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00470 = 41, whd00210 = 66, whs00140 = 73, whs00300 = 79 }  # Sleeping Dust, Blade Attack, Comet Shot, Shine Drive
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00470 = 41, who00330 = 41, whs00620 = 87 }  # Sleeping Dust, Prima Donna, Bed of Roses
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00090 = 41, whd00330 = 41, who00140 = 72, whd00260 = 82 }  # Rodeo Clown, Fake Bomber, Bewildered, Circus Block
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00150 = 41, who00230 = 41, who00440 = 72, whs00270 = 83 }  # Rolling Kick, Moonsault, Ribbon Shower, Utter Gutsiness Bat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00130 = 41, whd00220 = 41, who00190 = 66, who00440 = 80 }  # Spinning Shot, About Face, Monkey Turn, Ribbon Shower
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00190 = 1, who00440 = 41, whd00030 = 65, whs00490 = 75 }  # Spiral Shot, Ribbon Shower, Coil Turn, Rainbow Arc
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00320 = 41, whd00220 = 41, whd00330 = 69, who00210 = 77 }  # Bubble Gum, About Face, Fake Bomber, Foul Offence
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00730 = 41, who00440 = 41, whd00470 = 80 }  # Butterfly Trance, Ribbon Shower, Sleeping Dust
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00620 = 41, whs00730 = 41, who00330 = 71, whs00920 = 85 }  # Bed of Roses, Butterfly Trance, Prima Donna, Steeple Shot
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whk00190 = 41, whk00360 = 68, whd00220 = 70, whk00330 = 86 }  # Killer Blade, Flower Power, About Face, Claw Slash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00090 = 41, whd00210 = 41, whd00060 = 76, whs00920 = 94 }  # Rodeo Clown, Blade Attack, Spider Web, Steeple Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00300 = 41, who00320 = 72, who00440 = 80, who00330 = 96 }  # Double Touch, Bubble Gum, Ribbon Shower, Prima Donna
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00190 = 1, who00230 = 69, whs00170 = 77, who00450 = 89 }  # Spiral Shot, Moonsault, Dynamite Shot, Big Fan
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00110 = 41, whd00320 = 70, whs00270 = 78, whk00070 = 93 }  # Toughness Block, Supreme Spin, Utter Gutsiness Bat, Sliding Goal
+based_on = "VR.Team.Super_Triple_C"
+changes = [
+  { card = "VR.Character.Daisy_Fields@IE2", level = "+0", techniques = { "VR.Technique.Flower_Power" = 41, "VR.Technique.Claw_Slash" = 41, "VR.Technique.Supreme_Spin" = 65, "VR.Technique.Table_Turner" = 77 } },
+  { card = "VR.Character.Rose_Pinkpetal", level = "+0", techniques = { "VR.Technique.Fake_Bomber" = 41, "VR.Technique.Bubble_Gum" = 41, "VR.Technique.Moonsault" = 70, "VR.Technique.Ribbon_Shower" = 78 } },
+  { card = "VR.Character.Esther_Greenland", level = "+0", techniques = { "VR.Technique.Sleeping_Dust" = 41, "VR.Technique.Blade_Attack" = 66, "VR.Technique.Comet_Shot" = 73, "VR.Technique.Shine_Drive" = 79 } },
+  { card = "VR.Character.Hellen_Hearth", level = "+1", techniques = { "VR.Technique.Sleeping_Dust" = 41, "VR.Technique.Prima_Donna" = 41, "VR.Technique.Bed_Of_Roses" = 87 } },
+  { card = "VR.Character.Alexia_Sand", level = "+0", techniques = { "VR.Technique.Rodeo_Clown" = 41, "VR.Technique.Fake_Bomber" = 41, "VR.Technique.Bewildered" = 72, "VR.Technique.Circus_Block" = 82 } },
+  { card = "VR.Character.Mary_Moor", level = "+0", techniques = { "VR.Technique.Rolling_Kick" = 41, "VR.Technique.Moonsault" = 41, "VR.Technique.Ribbon_Shower" = 72, "VR.Technique.Utter_Gutsiness_Bat" = 83 } },
+  { card = "VR.Character.Bela_Bluebells", level = "+0", techniques = { "VR.Technique.Spinning_Shot" = 41, "VR.Technique.About_Face" = 41, "VR.Technique.Monkey_Turn" = 66, "VR.Technique.Ribbon_Shower" = 80 } },
+  { card = "VR.Character.Hillary_Bush", level = "+0", techniques = { "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Ribbon_Shower" = 41, "VR.Technique.Coil_Turn" = 65, "VR.Technique.Rainbow_Arc" = 75 } },
+  { card = "VR.Character.Natalie_Sunrise", level = "+0", techniques = { "VR.Technique.Bubble_Gum" = 41, "VR.Technique.About_Face" = 41, "VR.Technique.Fake_Bomber" = 69, "VR.Technique.Foul_Offence" = 77 } },
+  { card = "VR.Character.Lily_Willow", level = "+2", techniques = { "VR.Technique.Butterfly_Trance" = 41, "VR.Technique.Ribbon_Shower" = 41, "VR.Technique.Sleeping_Dust" = 80 } },
+  { card = "VR.Character.Suzette_Hartland@IE2", level = "+2", techniques = { "VR.Technique.Bed_Of_Roses" = 41, "VR.Technique.Butterfly_Trance" = 41, "VR.Technique.Prima_Donna" = 71, "VR.Technique.Steeple_Shot" = 85 } },
+  { card = "VR.Character.Dell_Closeout", level = "+1", techniques = { "VR.Technique.Killer_Blade" = 41, "VR.Technique.Flower_Power" = 68, "VR.Technique.About_Face" = 70, "VR.Technique.Claw_Slash" = 86 } },
+  { card = "VR.Character.Amy_Spires", level = "+0", techniques = { "VR.Technique.Rodeo_Clown" = 41, "VR.Technique.Blade_Attack" = 41, "VR.Technique.Spider_Web" = 76, "VR.Technique.Steeple_Shot" = 94 } },
+  { card = "VR.Character.Peony_Cash", level = "+0", techniques = { "VR.Technique.Double_Touch" = 41, "VR.Technique.Bubble_Gum" = 72, "VR.Technique.Ribbon_Shower" = 80, "VR.Technique.Prima_Donna" = 96 } },
+  { card = "VR.Character.Gayle_Revel", level = "+0", techniques = { "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Moonsault" = 69, "VR.Technique.Dynamite_Shot" = 77, "VR.Technique.Big_Fan" = 89 } },
+  { card = "VR.Character.Janine_Brook", level = "+0", techniques = { "VR.Technique.Toughness_Block" = 41, "VR.Technique.Supreme_Spin" = 70, "VR.Technique.Utter_Gutsiness_Bat" = 78, "VR.Technique.Sliding_Goal" = 93 } },
+]

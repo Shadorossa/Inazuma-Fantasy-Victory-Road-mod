@@ -1,31 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000090"
-model = "k000090"
-auras = ["wko00090"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00090"
-kind = "armour"
-owner = 0x5F668838
-source = { spirit = "wko00090" }
-users = { cards = [0xF692864A] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00091"
-kind = "armour"
-owner = 0xBCF5AB46
-source = { spirit = "wko00090" }
-users = { cards = [0x1501A534] }
+[[edit]]
+id = "VR.Keshin.Scramjet"
+points = { max = 230, technique_cost = 30, atk = 50 }
+effects = [
+  { move_speed = "+15%", to = { who = "team", zone = "own_half" } },
+]

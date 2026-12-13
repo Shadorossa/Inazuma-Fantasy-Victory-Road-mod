@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# FW/MF · wind
+[[edit]]
+id = "VR.Character.Victorio_Cryptix@Victory_Road_3"
+tags = ["mystic", "brain"]
+
+[edit.model]
+colours = { hair = "#FFFBAE", face = "#FECBB8", iris = "#51C169", skin = "#FECBB8" }
+
+[edit.param]
+stats = { kick = 338, control = 252, technique = 257, pressure = 204, physical = 184, intelligence = 227, agility = 163, freedom = 136 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bunny" = 13,
+  "VR.Technique.Tornado_Tunnel" = 30,
+  "VR.Technique.Dough_Ray_Me" = 30,
+  "VR.Technique.Splitting_Hares" = 38,
+}
+spirit = { "VR.Keshin.Victoria" = 1 }
+
+[edit.passive]
+name = {
+  en = "Dance Among Rabbits",
+  es = "Baile entre conejos",
+  fr = "Danse parmi les lapins",
+  de = "Tanz unter Hasen",
+  it = "Danza tra i conigli",
+  pt = "Dança entre coelhos",
+  ja = "ウサギたちとの舞",
+  zh_hans = "与兔共舞",
+  zh_hant = "與兔共舞",
+}
+effects = { agility = "+6%", if = { ball = "mystic" } }

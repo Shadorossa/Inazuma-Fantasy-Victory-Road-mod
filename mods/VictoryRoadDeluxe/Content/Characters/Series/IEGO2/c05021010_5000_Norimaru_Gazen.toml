@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c05021010_5000"  # Norimaru Gazen
+id = "VR.Character.Norimaru_Gazen@GO2_2"
 
-moves = [
-  { move = "whk01080", level = 1 },                         # Dust Devil
-  { move = "whk01070", level = 38 },                        # Jumping Whack
-  { move = "whk00350", level = 38 },                        # Double Rocket
-  { move = "whk00800", level = 51 },                        # Shadow Catch
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00170", level = 1 },                         # Lot
-]
+[edit.model]
+colours = { hair = "#D1D2D6", face = "#BA8D6C", iris = "#4D5256", skin = "#BA8D6C" }
 
-[[edit.cards]]
-id = "c05021010_5000"  # GK/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 193, control = 193, technique = 197, pressure = 221, physical = 274, intelligence = 204, agility = 235, freedom = 178 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021010_5000"
-hair = "#D1D2D6"
-face = "#BA8D6C"
-iris = "#4D5256"
-skin = "#BA8D6C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Dust_Devil" = 1,
+  "VR.Technique.Jumping_Whack" = 38,
+  "VR.Technique.Double_Rocket" = 38,
+  "VR.Technique.Shadow_Catch" = 51,
+}
+spirit = { "VR.Keshin.Lot" = 1 }

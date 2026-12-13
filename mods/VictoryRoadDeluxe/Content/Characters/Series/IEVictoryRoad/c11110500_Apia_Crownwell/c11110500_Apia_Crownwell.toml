@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Apia_Crownwell"
+tags = ["striker", "noble"]
+
+[edit.model]
+colours = { hair = "#E0CD8B", face = "#D19F7C", iris = "#9F4C2A", skin = "#D19F7C" }
+
+[edit.param]
+stats = { kick = 277, control = 242, technique = 205, pressure = 171, physical = 215, intelligence = 177, agility = 185, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Matador_Feint" = 13,
+  "VR.Technique.Fire_Tornado" = 20,
+  "VR.Technique.Racing_Flame" = 30,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Burning Crown",
+  es = "Corona ardiente",
+  fr = "Couronne ardente",
+  de = "Brennende Krone",
+  it = "Corona ardente",
+  pt = "Coroa ardente",
+  ja = "燃える王冠",
+  zh_hans = "燃烧的王冠",
+  zh_hant = "燃燒的王冠",
+}
+effects = { shot_power = "+6%", if = { score = "winning" } }

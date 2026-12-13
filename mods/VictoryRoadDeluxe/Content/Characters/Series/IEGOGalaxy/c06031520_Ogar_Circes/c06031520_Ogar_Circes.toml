@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Ogar_Circes"
+tags = ["wall", "captain"]
+
+[edit.model]
+colours = { hair = "#B12700", face = "#DCC251", iris = "#8B6855", skin = "#DCC251" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 200, control = 178, technique = 185, pressure = 278, physical = 278, intelligence = 312, agility = 197, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Rock_Hammer" = 3,
+  "VR.Technique.Stone_Prison" = 30,
+  "VR.Technique.Wall_Of_Atlantis" = 38,
+  "VR.Technique.Desert_Drift" = 43,
+}
+totem = { "VR.Totem.Gandoran" = 20 }
+
+[edit.passive]
+name = {
+  en = "Rock Hammer",
+  es = "Martillo de roca",
+  fr = "Marteau de roche",
+  de = "Felshammer",
+  it = "Martello di roccia",
+  pt = "Martelo de rocha",
+  ja = "岩のハンマー",
+  zh_hans = "岩石之锤",
+  zh_hant = "岩石之錘",
+}
+effects = { block_power = "+5%", on = { event = "VR.Event.Block_Won", by = "silica_eleven" }, stack = { max = 3, per = "half" } }

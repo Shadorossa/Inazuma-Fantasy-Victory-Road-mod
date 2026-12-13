@@ -1,107 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go1_0400_bb"
 name_text = "milky_way_charter"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s63g001b"
+stadium_fallback = "VR.Stadium.Milky_Way_Charter_Pitch_2"
 stadium_image = "ev_chronicle_img/ev_ch_s63g001_0101.g4tx"
-tactics = ["wht30020", "wht20050", "wht10020"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s63g001b", image = "ev_chronicle_img/ev_ch_s63g001_0101.g4tx", image_name = "ev_ch_s63g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go1_0400"]
-roster = "exact"
+tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Invisible_Link", "VR.Technique.Claymore"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Milky_Way_Charter_Pitch_2", image = "ev_chronicle_img/ev_ch_s63g001_0101.g4tx", image_name = "ev_ch_s63g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Milky_Way_Charter"]
 description = 0
-formation = "ie1_0900_formation"
-kit = "GO1_tengawara"
-emblem = "em040004"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
+kit = "VR.Kit.Milky_Way"
+emblem = "VR.Crest.Milky_Way"
 skills = []
-stadium = "s63g001b"
-
-[[add.member]]
-card = "c04000810"
-moves = { whk01000 = 1, whk00020 = 1, whk00840 = 1 }  # Breath Taker, Power Shield, Shot Stopper
-
-[[add.member]]
-slot = 2
-card = "c04000820"
-number = 2
-moves = { whd00850 = 1, whd00610 = 1, whd00890 = 1 }  # Jumbo Sandwich, Racing Flame, Great Wall
-
-[[add.member]]
-card = "c04000830"
-number = 3
-moves = { whd01280 = 1, who01160 = 1, whd00990 = 1, who00930 = 1 }  # Center Scythe Slice, Burning Bomb, Pterrordactyl Swoop, Heart Beat
-
-[[add.member]]
-slot = 1
-card = "c04000840"
-number = 4
-moves = { who00700 = 1, whd01100 = 1, who01240 = 1, who00590 = 1 }  # Grand Slam, Okehazama Ravine, Mushroom Hop, Air Ride
-
-[[add.member]]
-slot = 5
-card = "c04000850"
-number = 5
-moves = { who00700 = 1, who00770 = 1, whd00610 = 1, who00590 = 1 }  # Grand Slam, Pyroclastic, Racing Flame, Air Ride
-
-[[add.member]]
-slot = 4
-card = "c04000860"
-number = 6
-moves = { who00700 = 1, whd00020 = 1, who00670 = 1, who00080 = 1, wks00120 = 1 }  # Grand Slam, Killer Slide, Pyrokinetic, Zigzag Spark, Thunderbird
-
-[[add.member]]
-slot = 6
-card = "c04000870"
-moves = { who00700 = 1, whd01000 = 1, who00810 = 1 }  # Grand Slam, Tesla Coil, Dance on Air
-
-[[add.member]]
-slot = 8
-card = "c04000880"
-number = 8
-moves = { whs01520 = 1, who00700 = 1, who00590 = 1, whd00220 = 1, wap01003 = 1 }  # Headbanger, Grand Slam, Air Ride, About Face, Ironclad Guardian
-
-[[add.member]]
-slot = 7
-card = "c04000890"
-number = 9
-captain = true
-moves = { whs01520 = 1, who00700 = 1, who00930 = 1, whs02220 = 1, wap01004 = 1 }  # Headbanger, Grand Slam, Heart Beat, Chrysanthemum Katana, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c04000900"
-moves = { whs01520 = 1, who00700 = 1, who01210 = 1, whd00610 = 1 }  # Headbanger, Grand Slam, Major Miner, Racing Flame
-
-[[add.member]]
-card = "c04000910"
-moves = { whs01520 = 1, who01170 = 1, whs02320 = 1, who00670 = 1, wap01001 = 1 }  # Headbanger, Z Slash, No Future, Pyrokinetic, Burning Overdrive
-
-[[add.member]]
-card = "c04000920"
-moves = { whk00250 = 1, whk01190 = 1, whk01080 = 1, whk00780 = 1 }  # Utter Gutsiness Catch, Twist 'n' Clout, Dust Devil, Whip Crack
-
-[[add.member]]
-card = "c04000930"
-moves = { whd01230 = 1, whd01300 = 1, whd00770 = 1, whd00890 = 1 }  # Fancy-Footwork, Under Miner, Thief's Eye, Great Wall
-
-[[add.member]]
-card = "c04000940"
-moves = { whd00130 = 1, whd01390 = 1, whd00770 = 1, whd00610 = 1 }  # Spinning Cut, Logicstical Sync, Thief's Eye, Racing Flame
-
-[[add.member]]
-card = "c04000950"
-moves = { who00700 = 1, whd00970 = 1, whd00580 = 1, who00250 = 1 }  # Grand Slam, Fractal Repeller, Desert Blast, Deceptor Dribble
-
-[[add.member]]
-card = "c04000960"
-moves = { whs01520 = 1, who01160 = 1, whd00870 = 1, who00810 = 1 }  # Headbanger, Burning Bomb, Solar Surprise, Dance on Air
-
-[[add.member]]
-slot = 19
-card = "c11804020"
-number = 0
+stadium = "VR.Stadium.Milky_Way_Charter_Pitch_2"
+captain = "VR.Character.Jimmy_Kyrk"
+members = [
+  { card = "VR.Character.Starbuck_Rogers", techniques = { "VR.Technique.Breath_Taker" = 1, "VR.Technique.Power_Shield" = 1, "VR.Technique.Shot_Stopper" = 1 } },
+  { card = "VR.Character.Worff_Chewback", slot = 2, number = 2, techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Great_Wall" = 1 } },
+  { card = "VR.Character.Dart_H_Cylon", number = 3, techniques = { "VR.Technique.Center_Scythe_Slice" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Pterrordactyl_Swoop" = 1, "VR.Technique.Heart_Beat" = 1 } },
+  { card = "VR.Character.Scotty_O_Brien", slot = 1, number = 4, techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Okehazama_Ravine" = 1, "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Air_Ride" = 1 } },
+  { card = "VR.Character.Billy_Lee_Adarma", slot = 5, number = 5, techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Air_Ride" = 1 } },
+  { card = "VR.Character.Zaphod_Riker@GO1", slot = 4, number = 6, techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Keshin.Thunderbird" = 1 } },
+  { card = "VR.Character.Cyber_Dalekman", slot = 6, techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Dance_On_Air" = 1 } },
+  { card = "VR.Character.Lucas_Skywalk", slot = 8, number = 8, techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.About_Face" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Jimmy_Kyrk", slot = 7, number = 9, techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Technique.Chrysanthemum_Katana" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Harkness_Torchwood", slot = 9, techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Racing_Flame" = 1 } },
+  { card = "VR.Character.Jean_Luc_Janeway", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Z_Slash" = 1, "VR.Technique.No_Future" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Wesley_Sheridan", techniques = { "VR.Technique.Utter_Gutsiness_Catch" = 1, "VR.Technique.Twist_N_Clout" = 1, "VR.Technique.Dust_Devil" = 1, "VR.Technique.Whip_Crack" = 1 } },
+  { card = "VR.Character.Sithri_Peon", techniques = { "VR.Technique.Fancy_Footwork" = 1, "VR.Technique.Under_Miner" = 1, "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Great_Wall" = 1 } },
+  { card = "VR.Character.Isaac_Binks", techniques = { "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Logicstical_Sync" = 1, "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Racing_Flame" = 1 } },
+  { card = "VR.Character.Carl_Rissian", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Desert_Blast" = 1, "VR.Technique.Deceptor_Dribble" = 1 } },
+  { card = "VR.Character.Robert_Affett", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Dance_On_Air" = 1 } },
+  { card = "VR.Character.Deanna_Tam", slot = 19, number = 0 },
+]

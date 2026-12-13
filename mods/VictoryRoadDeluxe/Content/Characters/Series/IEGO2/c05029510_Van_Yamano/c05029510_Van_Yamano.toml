@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Van_Yamano"
+tags = ["divine", "striker"]
+
+[edit.model]
+colours = { hair = "#514128", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
+
+[edit.param]
+stats = { kick = 316, control = 228, technique = 225, pressure = 216, physical = 215, intelligence = 215, agility = 171, freedom = 109 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Majestic_Radiance" = 1,
+  "VR.Technique.Odin_Sword" = 10,
+  "VR.Technique.Bouncing_Bunny" = 13,
+  "VR.Technique.Decoy_Deploy" = 40,
+}
+
+[edit.passive]
+name = {
+  en = "Rock's Familiar Ground",
+  es = "Terreno conocido de roca",
+  fr = "Terrain connu du roc",
+  de = "Vertrautes Terrain des Felsens",
+  it = "Terreno conosciuto della roccia",
+  pt = "Terreno conhecido de rocha",
+  ja = "岩の勝手知ったる地",
+  zh_hans = "岩石的熟悉地盘",
+  zh_hant = "岩石的熟悉地盤",
+}
+effects = { shot_power = "+5%", if = { zone = "rival_half" } }

@@ -1,151 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go2_08_bb"
 name_text = "the_aquatic_wings"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_GO2_08"]
-roster = "exact"
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_go2_05_kit"
-emblem = "em050245"
-tactics = ["wht30190", "wht30250", "wht30320"]
+emblem = "VR.Crest.The_Aquatic_Wings"
+tactics = ["VR.Technique.Trinity_Force", "VR.Technique.Suction_Vortex", "VR.Technique.Puppet_Master"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c04001210"
-moves = { whk00830 = 1, whk01060 = 1, whk00770 = 1, whk00890 = 1, wkk00790 = 1 }  # Power Spike, Rotary Sander, Close Counter, Bridge to Nowhere, Loverette
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05021410"  # Eka
-mix_moves = ["whk00890"]  # Bridge to Nowhere
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c05022840"
-moves = { whd01090 = 1, whd00900 = 1, whd00840 = 1, whd00880 = 1, wkd00840 = 1 }  # Floral Fiesta, Mystic Mist, Spatial Portal, Side Swipe, Eris
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04003220"  # Aimé Quintet
-mix_moves = ["whd00880"]  # Side Swipe
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03034250"
-moves = { whs01470 = 1, who00780 = 1, whd00840 = 1, whd00880 = 1, wkd00722 = 1 }  # Doomsword Slash, Blast Mine, Spatial Portal, Side Swipe, Plasma Shadow DF
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04003230"  # Eljas Viisi
-mix_moves = ["whd00880", "who01010"]  # Side Swipe, Swallow Counter
-grades = [4, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c04014450"
-moves = { who00710 = 1, whd01080 = 1, who00430 = 1, whd01020 = 1, wkd00700 = 1 }  # Future Eye, Overnight Fortress, Southern Cross, Jungle Jam, Amaterasu
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05029840"  # Venom Braggard
-mix_moves = ["who00430", "whd01020"]  # Southern Cross, Jungle Jam
-grades = [-1, -1, 3, 3, -1, -1]
-
-[[add.member]]
-card = "c03034020"
-moves = { whd01130 = 1, who00040 = 1, whd00870 = 1, whd00700 = 1, wkd00710 = 1 }  # Electric Impedance, Illusory Ball, Solar Surprise, Dawnrise, Jagwarrior
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05022620"  # Tsync
-mix_moves = ["whd00870"]  # Solar Surprise
-grades = [-1, -1, 3, -1, -1, -1]
-
-[[add.member]]
-card = "c01001900"
-moves = { who00200 = 1, whs00340 = 1, who00850 = 1, who01040 = 1, wkd00830 = 1 }  # Heaven's Time, God Knows, Athena's Anthem, Format Disk, Kukulkan
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04000090"  # Riccardo Di Rigo
-mix_moves = ["whs01050", "who00850"]  # Emperor Penguin No. 3, Athena's Anthem
-grades = [-1, 4, 3, -1, -1, -1]
-
-[[add.member]]
-card = "c04015390"
-moves = { whs01960 = 1, whs01980 = 1, who00830 = 1, whd00880 = 1, wkk00660 = 1 }  # Jurassic Jaws, Fission and Fusion, Fugue Wave, Side Swipe, Cychr
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05022860"  # Tzeikh
-mix_moves = ["who01070", "whd00970"]  # Decoy Deploy, Fractal Repeller
-grades = [4, 4, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c05029830"
-captain = true
-moves = { who00200 = 1, whs01480 = 1, whs01670 = 1, who01040 = 1, wkd00650 = 1 }  # Heaven's Time, Emperor Penguin 7, White Hurricane, Format Disk, Brynhildr
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05022880"  # Mehr
-mix_moves = ["whs02320", "whd00790"]  # No Future, Ozone Flayer
-grades = [-1, 4, 4, -1, -1, -1]
-
-[[add.member]]
-card = "c02021500"
-moves = { whs00820 = 1, who00730 = 1, who01040 = 1, whs01480 = 1, wko00910 = 1 }  # Space Penguin, Hey Presto, Format Disk, Emperor Penguin 7, Baihu
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04010600"  # Jemima Ellison
-mix_moves = ["whd00890"]  # Great Wall
-grades = [4, -1, -1, 4, -1, -1]
-
-[[add.member]]
-card = "c03034100"
-moves = { whs01710 = 1, whs02090 = 1, who00850 = 1, whs02280 = 1, wks00880 = 1 }  # Snowstorm Leopard, Accelerator Gears, Athena's Anthem, Omega Assault, Argentia
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05020700"  # Beta
-mix_moves = ["whs02280"]  # Omega Assault
-grades = [4, 4, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c01010980"
-moves = { whs01470 = 1, whs01580 = 1, whs02040 = 1, whs00430 = 1, wks00540 = 1 }  # Doomsword Slash, Doom Dive Drive, Ephemeral Boost, Dark Tornado, Pendragon
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05023110"  # Yuh
-mix_moves = ["who01070", "whs01670"]  # Decoy Deploy, White Hurricane
-grades = [4, 4, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c04015210"
-moves = { whk00750 = 1, whs01540 = 1, whk00870 = 1, rhk10030 = 1, wkk00250 = 1 }  # Fingers of Gaia, Ballista Barrage, Snakebite, Mighty Save, Atlas
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05023210"  # Hippos Kohlt
-mix_moves = ["whk01020"]  # Negative Feedback
-grades = [-1, 4, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04003650"
-moves = { whd00840 = 1, who00780 = 1, whd00640 = 1, whd00820 = 1, wkd00420 = 1 }  # Spatial Portal, Blast Mine, Vac Attack, Slice and Dice, Berserker
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04010920"  # Bisher Whitehurst
-mix_moves = ["whd00820"]  # Slice and Dice
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04010550"
-moves = { who00680 = 1, whd00720 = 1, whd00800 = 1, whd00500 = 1, wkd00200 = 1 }  # Log Roll, Mystifying Mist, Killer Whale, Whirlwind Force, White Bishop
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04011180"  # Rocky McCanns
-mix_moves = ["whd00500"]  # Whirlwind Force
-grades = [-1, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c04015190"
-moves = { who00740 = 1, who00720 = 1, whs00600 = 1, whd00820 = 1, wks00880 = 1 }  # Easy Breezy, Dragster, Legendary Wolf, Slice and Dice, Argentia
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05022710"  # Garreau
-mix_moves = ["whd00820", "whs01540"]  # Slice and Dice, Ballista Barrage
-grades = [-1, -1, 4, 3, -1, -1]
-
-[[add.member]]
-card = "c04014760"
-moves = { who00720 = 1, whs00960 = 1, whs02150 = 1, who00730 = 1, wks00050 = 1 }  # Dragster, Tiger Drive, Flower Plower, Hey Presto, Musashi
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c03036710"  # Bernadette Stoker
-mix_moves = ["who00730", "whs01730"]  # Hey Presto, Black Ash
-grades = [-1, 4, 4, 3, -1, -1]
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Sting_Xiang@GO2"
+members = [
+  { card = "VR.Character.Preston_Princeton", techniques = { "VR.Technique.Power_Spike" = { level = 1, grade = 3 }, "VR.Technique.Rotary_Sander" = 1, "VR.Technique.Close_Counter" = 1, "VR.Technique.Bridge_To_Nowhere" = 1, "VR.Keshin.Loverette" = 1 }, miximax_with = "VR.Character.Eka@GO2", miximax_techniques = ["VR.Technique.Bridge_To_Nowhere"] , miximax = "wmm_evt"},  # Eka
+  { card = "VR.Character.Mohrir", techniques = { "VR.Technique.Floral_Fiesta" = { level = 1, grade = 3 }, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Keshin.Eris" = 1 }, miximax_with = "VR.Character.Aime_Quintet@GO1", miximax_techniques = ["VR.Technique.Side_Swipe"] , miximax = "wmm_evt"},  # Aimé Quintet
+  { card = "VR.Character.Belial", techniques = { "VR.Technique.Doomsword_Slash" = { level = 1, grade = 4 }, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Side_Swipe" = { level = 1, grade = 3 }, "VR.Keshin.Plasma_Shadow_DF" = 1 }, miximax_with = "VR.Character.Eljas_Viisi@GO1", miximax_techniques = ["VR.Technique.Side_Swipe", "VR.Technique.Swallow_Counter"] , miximax = "wmm_evt"},  # Eljas Viisi
+  { card = "VR.Character.Luna_Reid", techniques = { "VR.Technique.Future_Eye" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Southern_Cross" = { level = 1, grade = 3 }, "VR.Technique.Jungle_Jam" = { level = 1, grade = 3 }, "VR.Keshin.Amaterasu" = 1 }, miximax_with = "VR.Character.Venom_Braggard@GO2", miximax_techniques = ["VR.Technique.Southern_Cross", "VR.Technique.Jungle_Jam"] , miximax = "wmm_evt"},  # Venom Braggard
+  { card = "VR.Character.Nenel", techniques = { "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Solar_Surprise" = { level = 1, grade = 3 }, "VR.Technique.Dawnrise" = 1, "VR.Keshin.Jagwarrior" = 1 }, miximax_with = "VR.Character.Tsync@GO2", miximax_techniques = ["VR.Technique.Solar_Surprise"] , miximax = "wmm_evt"},  # Tsync
+  { card = "VR.Character.Byron_Love@IE1", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.God_Knows" = { level = 1, grade = 4 }, "VR.Technique.Athenas_Anthem" = { level = 1, grade = 3 }, "VR.Technique.Format_Disk" = 1, "VR.Keshin.Kukulkan" = 1 }, miximax_with = "VR.Character.Riccardo_Di_Rigo@GO1", miximax_techniques = ["VR.Technique.Emperor_Penguin_No_3", "VR.Technique.Athenas_Anthem"] , miximax = "wmm_evt"},  # Riccardo Di Rigo
+  { card = "VR.Character.Romeo_Fitzroy", techniques = { "VR.Technique.Jurassic_Jaws" = { level = 1, grade = 4 }, "VR.Technique.Fission_And_Fusion" = { level = 1, grade = 4 }, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Keshin.Cychr" = 1 }, miximax_with = "VR.Character.Tzeikh@GO2", miximax_techniques = ["VR.Technique.Decoy_Deploy", "VR.Technique.Fractal_Repeller"] , miximax = "wmm_evt"},  # Tzeikh
+  { card = "VR.Character.Sting_Xiang@GO2", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.Emperor_Penguin_7" = { level = 1, grade = 4 }, "VR.Technique.White_Hurricane" = { level = 1, grade = 4 }, "VR.Technique.Format_Disk" = 1, "VR.Keshin.Brynhildr" = 1 }, miximax_with = "VR.Character.Mehr@GO2", miximax_techniques = ["VR.Technique.No_Future", "VR.Technique.Ozone_Flayer"] , miximax = "wmm_evt"},  # Mehr
+  { card = "VR.Character.Bellatrix@IE2", techniques = { "VR.Technique.Space_Penguin" = { level = 1, grade = 4 }, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Format_Disk" = 1, "VR.Technique.Emperor_Penguin_7" = { level = 1, grade = 4 }, "VR.Keshin.Baihu" = 1 }, miximax_with = "VR.Character.Jemima_Ellison", miximax_techniques = ["VR.Technique.Great_Wall"] , miximax = "wmm_evt"},  # Jemima Ellison
+  { card = "VR.Character.Gaiel", techniques = { "VR.Technique.Snowstorm_Leopard" = { level = 1, grade = 4 }, "VR.Technique.Accelerator_Gears" = { level = 1, grade = 4 }, "VR.Technique.Athenas_Anthem" = 1, "VR.Technique.Omega_Assault" = { level = 1, grade = 3 }, "VR.Keshin.Argentia" = 1 }, miximax_with = "VR.Character.Beta@GO2", miximax_techniques = ["VR.Technique.Omega_Assault"] , miximax = "wmm_evt"},  # Beta
+  { card = "VR.Character.Shadow_Cimmerian@IE3", techniques = { "VR.Technique.Doomsword_Slash" = { level = 1, grade = 4 }, "VR.Technique.Doom_Dive_Drive" = { level = 1, grade = 4 }, "VR.Technique.Ephemeral_Boost" = { level = 1, grade = 4 }, "VR.Technique.Dark_Tornado" = { level = 1, grade = 4 }, "VR.Keshin.Pendragon" = 1 }, miximax_with = "VR.Character.Yuh@GO2", miximax_techniques = ["VR.Technique.Decoy_Deploy", "VR.Technique.White_Hurricane"] , miximax = "wmm_evt"},  # Yuh
+  { card = "VR.Character.Xavier_Shotwell", techniques = { "VR.Technique.Fingers_Of_Gaia" = 1, "VR.Technique.Ballista_Barrage" = { level = 1, grade = 4 }, "VR.Technique.Snakebite" = 1, "VR.Technique.Mighty_Save" = 1, "VR.Keshin.Atlas" = 1 }, miximax_with = "VR.Character.Hippos_Kohlt@GO2", miximax_techniques = ["VR.Technique.Negative_Feedback"] , miximax = "wmm_evt"},  # Hippos Kohlt
+  { card = "VR.Character.Blake_Obscura", techniques = { "VR.Technique.Spatial_Portal" = { level = 1, grade = 3 }, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Keshin.Berserker" = 1 }, miximax_with = "VR.Character.Bisher_Whitehurst", miximax_techniques = ["VR.Technique.Slice_And_Dice"] , miximax = "wmm_evt"},  # Bisher Whitehurst
+  { card = "VR.Character.Incus_Quid", techniques = { "VR.Technique.Log_Roll" = 1, "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Technique.Whirlwind_Force" = { level = 1, grade = 3 }, "VR.Keshin.White_Bishop" = 1 }, miximax_with = "VR.Character.Rocky_Mccanns", miximax_techniques = ["VR.Technique.Whirlwind_Force"] , miximax = "wmm_evt"},  # Rocky McCanns
+  { card = "VR.Character.Adam_Orable", techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Dragster" = 1, "VR.Technique.Legendary_Wolf" = { level = 1, grade = 4 }, "VR.Technique.Slice_And_Dice" = { level = 1, grade = 3 }, "VR.Keshin.Argentia" = 1 }, miximax_with = "VR.Character.Garreau@GO2", miximax_techniques = ["VR.Technique.Slice_And_Dice", "VR.Technique.Ballista_Barrage"] , miximax = "wmm_evt"},  # Garreau
+  { card = "VR.Character.Hartwin_Throbb", techniques = { "VR.Technique.Dragster" = 1, "VR.Technique.Tiger_Drive" = { level = 1, grade = 4 }, "VR.Technique.Flower_Plower" = { level = 1, grade = 4 }, "VR.Technique.Hey_Presto" = { level = 1, grade = 3 }, "VR.Keshin.Musashi" = 1 }, miximax_with = "VR.Character.Bernadette_Stoker", miximax_techniques = ["VR.Technique.Hey_Presto", "VR.Technique.Black_Ash"] , miximax = "wmm_evt"},  # Bernadette Stoker
+]

@@ -1,0 +1,32 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Stars_Of_China"
+category = "zone"
+name = {
+  en = "Asian Stars",
+  es = "Estrellas asiáticas",
+  fr = "Étoiles d'Asie",
+  de = "Sterne Asiens",
+  it = "Stelle asiatiche",
+  pt = "Estrelas asiáticas",
+  ja = "アジアの星たち",
+  zh_hans = "亚洲之星",
+  zh_hant = "亞洲之星",
+}
+requires = {
+    pool = [
+        "VR.BelongTeam.Inazuma_National", "VR.BelongTeam.Earth_Eleven", "VR.BelongTeam.Avenging_Acrobats", "VR.BelongTeam.Fire_Dragon",
+        "VR.BelongTeam.Big_Waves", "VR.BelongTeam.Desert_Lions", "VR.BelongTeam.Raging_Bulls", "VR.BelongTeam.Fallen_Angels",
+        "VR.BelongTeam.Eternal_Dancers", "VR.BelongTeam.Arabian_Firebirds", "VR.BelongTeam.Shamshir", "VR.BelongTeam.Muay_Tigers",
+        "VR.BelongTeam.Storm_Wolves",
+    ],
+    min = 3,
+}
+effects = {
+    main = [
+        { focus_at = "+6%", if = { zone = "rival_half" } },
+        { move_speed = "+5%" },
+    ],
+    secondary = { shot_at = "+2%", if = { zone = "rival_half" } },
+}

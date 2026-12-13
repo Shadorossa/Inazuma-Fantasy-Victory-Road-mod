@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/FW · mountain
 [[edit]]
-id = "c05020410_5000"  # Hotel
+id = "VR.Character.Hotel@GO2_2"
 
-moves = [
-  { move = "whk00990", level = 1 },                         # Stomper Stopper
-  { move = "whk01030", level = 25 },                        # Gyro-Blocker
-  { move = "whk00120", level = 38 },                        # Full Power Shield
-  { move = "whk00020", level = 56 },                        # Power Shield
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00430", level = 1 },                         # Behemoth
-]
+[edit.model]
+colours = { hair = "#005F75", face = "#F1B67C", iris = "#C05B53", skin = "#F1B67A" }
 
-[[edit.cards]]
-id = "c05020410_5000"  # GK/FW · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 255, control = 205, technique = 242, pressure = 243, physical = 251, intelligence = 234, agility = 211, freedom = 182 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05020410_5000"
-hair = "#005F75"
-face = "#F1B67C"
-iris = "#C05B53"
-skin = "#F1B67A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Stomper_Stopper" = 1,
+  "VR.Technique.Gyro_Blocker" = 25,
+  "VR.Technique.Full_Power_Shield" = 38,
+  "VR.Technique.Power_Shield" = 56,
+}
+spirit = { "VR.Keshin.Behemoth" = 1 }

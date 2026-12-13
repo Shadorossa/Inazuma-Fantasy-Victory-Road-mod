@@ -7,14 +7,13 @@ read_order = "Spirit"
 # row; the layers are added here for the Spirit page row (cr_ph_move_row) and in Features/SkillBoard/Menus/move_badge_slots.toml
 # for the technique board's move panel row; registered for both rows by the graft victoryroaddeluxe_move_icons, opened
 # and closed with the screen (the layer group's default flags; hidden until claimed).
-schema = 2
 
 [[VRFW.MenuObjectSet]]
 object = "cr_ph_move_row"
 add_block = [{ block = "CMenuAttachLocator" }]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot2_move_row" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot3_move_row" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "victoryroaddeluxe_badge_slot2_move_row"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "victoryroaddeluxe_badge_slot3_move_row"] },
 ]
 
 [[VRFW.MenuPatch]]

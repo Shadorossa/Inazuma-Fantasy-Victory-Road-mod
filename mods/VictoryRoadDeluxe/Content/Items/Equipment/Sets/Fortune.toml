@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Fortune"
+name = {
+  en = "Fortune",
+  es = "Fortuna",
+  fr = "Fortune",
+  de = "Glück",
+  it = "Fortuna",
+  pt = "Sorte",
+  ja = "幸運",
+  zh_hans = "幸运",
+  zh_hant = "幸運",
+}
+
+[[add.tier]]
+worn = 2
+stats = { agility = 4 }
+
+[[add.tier]]
+worn = 3
+stats = { technique = 4 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension = "+3", on = "VR.Event.Duel_Won" } }

@@ -5,14 +5,11 @@ type = "VictoryRoadDeluxe.SkillBoard"
 # his learn list gives no level opens at them. A VictoryRoadDeluxe.MoveSlotLevels declaration gives a card his own.
 # A card's set moves are the moves of his learn list's slots 1-6 (as many as it declares, an aura left out): a recruit
 # starts with every one on its slot, locked until the slot opens (owner 2026-12-06).
-schema = 1
 
 [[add]]
 id = "board"
 slot_levels = [1, 13, 20, 30, 38, 43]
-learn_list_levels = true
 free_slots = [5, 6]
-moves_refuse_auras = true
 # The tab groups each slot's picker shows (Features/SkillBoard/Menus/SkillTabs/board_groups.toml, the Talents folders (`<kind>/Talents/`) and the Spirit folders (`<kind>/Spirit/`) tabs).
 move_tabs = "moves"
 spirit_tabs = "spirit"

@@ -1,0 +1,29 @@
+type = "VRFW.Character"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VR.Character.Vladimir_Blade@GO1"
+tags = ["striker"]
+
+[edit.model]
+colours = { hair = "#2C4472", face = "#EEC6A4", iris = "#844C29", skin = "#EEC6A4" }
+
+# own passive Brother's Blade (owner 2026-12-03): last third of each half: his shot power +6 %
+[edit.passive]
+name = {
+  en = "Brother's Blade",
+  es = "Filo del hermano",
+  fr = "Lame du frère",
+  de = "Klinge des Bruders",
+  it = "Lama del fratello",
+  pt = "Lâmina do irmão",
+  ja = "兄の剣",
+  zh_hans = "兄长之剑",
+  zh_hant = "兄長之劍",
+}
+effects = { shot_power = "+6%", if = { third = "last" } }
+
+[edit.cards.market_go_c11904040_card.param]
+id = "market_go_c11904040_card"
+stats = { kick = 323, control = 275, technique = 243, pressure = 181, physical = 224, intelligence = 225, agility = 169, freedom = 107 }
+rank = 0

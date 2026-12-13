@@ -1,0 +1,31 @@
+type = "VRFW.Framework.Migration"
+# INAROGUE keeps all its data in its own mode folder (owner 2026-12-10 «Todo a su carpeta», docs/framework/save-slots.md
+# «Game mode folders»): modloader_saves\global\VictoryRoadDeluxe\Modes\InaRogue\. Its global documents (rogue_meta,
+# rogue_unlocks, rogue_collections, rogue_rivals_seen and their old-format copies) come into it with their backups: each
+# file is copied, then the old one is deleted (the runner keeps a copy of every file it deletes, {state}\
+# migration_backups). A file already in the folder is never replaced. The run, bank, avatars and formations live in a save slot; which slot is the active one is known only in the
+# game, so the mode's script moves them at its first start (Modes/InaRogue/Scripts/lib/rogue/folder.lua).
+number = 2702
+id = "VictoryRoadDeluxe.inarogue_mode_folder"
+description = "INAROGUE's global documents move into its own mode folder"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "copy_file"
+from = "{saves}/global/VictoryRoadDeluxe/rogue_*.json"
+to = "{saves}/global/VictoryRoadDeluxe/Modes/InaRogue/rogue_*.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "copy_file"
+from = "{saves}/global/VictoryRoadDeluxe/.backup/rogue_*"
+to = "{saves}/global/VictoryRoadDeluxe/Modes/InaRogue/.backup/rogue_*"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{saves}/global/VictoryRoadDeluxe/rogue_*.json"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{saves}/global/VictoryRoadDeluxe/.backup/rogue_*"

@@ -1,33 +1,36 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Cruz del Sur (A) / Southern Cross (A) (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
 # who00430, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/southern_cross_ares.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
 [[add]]
-id = "southern_cross_ares"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "who00430"
+id = "Southern_Cross_Ares"
+base = "VR.Technique.Southern_Cross"
+growth_type = "infinity_z"
 manual = true
-name.en = "Southern Cross (A)"
-name.es = "Cruz del Sur (A)"
-name.fr = "Croix du Sud (A)"
-name.de = "Kreuz des Südens (A)"
-name.it = "Croce del Sud (A)"
-name.pt = "Cruzeiro do Sul (A)"
-name.ja = "サザンクロス（Ａ）"
-name.zh_hans = "南十字星(A)"
-name.zh_hant = "南十字星(A)"
-description.en = "Carve a blue cross of light across the pitch\nand cut through the rival's guard."
-description.es = "Traza una cruz de luz azul sobre el campo\ny atraviesa la defensa del rival."
-description.fr = "Trace une croix de lumière bleue sur le terrain\net transperce la défense adverse."
-description.de = "Zeichne ein blaues Lichtkreuz aufs Feld\nund durchbrich die gegnerische Abwehr."
-description.it = "Traccia una croce di luce blu sul campo\ne trafiggi la difesa avversaria."
-description.pt = "Trace uma cruz de luz azul no campo\ne atravesse a defesa do rival."
-description.ja = "青い光の十字を描き\n相手の守りを切り裂く！"
-description.zh_hans = "在球场上划出蓝光十字，\n突破对手的防守。"
-description.zh_hant = "在球場上劃出藍光十字，\n突破對手的防守。"
+name = {
+  en = "Southern Cross (A)",
+  es = "Cruz del Sur (A)",
+  fr = "Croix du Sud (A)",
+  de = "Kreuz des Südens (A)",
+  it = "Croce del Sud (A)",
+  pt = "Cruzeiro do Sul (A)",
+  ja = "サザンクロス（Ａ）",
+  zh_hans = "南十字星(A)",
+  zh_hant = "南十字星(A)",
+}
+description = {
+  en = "Carve a blue cross of light across the pitch\nand cut through the rival's guard.",
+  es = "Traza una cruz de luz azul sobre el campo\ny atraviesa la defensa del rival.",
+  fr = "Trace une croix de lumière bleue sur le terrain\net transperce la défense adverse.",
+  de = "Zeichne ein blaues Lichtkreuz aufs Feld\nund durchbrich die gegnerische Abwehr.",
+  it = "Traccia una croce di luce blu sul campo\ne trafiggi la difesa avversaria.",
+  pt = "Trace uma cruz de luz azul no campo\ne atravesse a defesa do rival.",
+  ja = "青い光の十字を描き\n相手の守りを切り裂く！",
+  zh_hans = "在球场上划出蓝光十字，\n突破对手的防守。",
+  zh_hant = "在球場上劃出藍光十字，\n突破對手的防守。",
+}
 
 [add.animation]
 telop = "southern_cross_ares"
@@ -41,3 +44,35 @@ cuts = [
 ]
 from = "ev61_00430"
 id = "ev61_88972"
+
+[add.effect]
+
+[add.effect.colors]
+Effect_FakeParLine2_01 = { color = [0.353, 0.485, 1.0] }
+Effect_FakeParLine2_03 = { color = [0.295, 0.811, 1.0] }
+Effect_FakeParticle_01 = { color = [0.0, 0.701, 1.0] }
+Effect_FakeParticle_02 = { color = [0.0, 0.036, 1.0] }
+Effect_FakeParticle_12 = { color = [0.28, 0.784, 1.0] }
+Effect_FakeParticle_13 = { color = [0.019, 0.258, 1.0] }
+Effect_FakeParticle_14 = { color = [0.3, 0.427, 1.0] }
+Effect_FakeParticle_15 = { color = [0.3, 0.458, 1.0] }
+Effect_FakeParticle_16 = { color = [0.3, 0.443, 1.0] }
+Effect_FakeParticle_17 = { color = [0.3, 0.534, 1.0] }
+Effect_ThresholdGrd_01 = { color = [1.0, 1.0, 1.0] }
+MA_a_aura_01 = { color = [0.316, 0.486, 1.0] }
+MA_ball_light_01 = { color = [0.0, 0.836, 1.0] }
+MA_d_ground_01_ALP = { color = [0.287, 0.859, 1.0] }
+MA_s_aura_cross_01_ALP = { color = [0.345, 0.75, 1.0] }
+MA_s_aura_cross_01_ALP1 = { color = [0.0, 0.165, 1.0] }
+MA_t_line_01_ALP = { color = [0.0, 0.269, 1.0] }
+MA_u_aura_01_ALP = { color = [0.0, 0.737, 1.0] }
+MA_v_ring_01 = { color = [0.349, 0.816, 1.0] }
+MA_w_line_01_ALP = { color = [0.476, 0.858, 1.0] }
+MA_w_o_aura_01_ALP = { color = [0.0, 1.0, 1.0] }
+MA_x_o_aura_01_ALP1 = { color = [0.0, 0.71, 1.0] }
+MA_y_m_aura_01_ALP = { color = [0.0, 0.902, 1.0] }
+ev61004300_02 = { gradient = [[0.0, 0.02, 0.1, 0.3], [0.55, 0.35, 0.75, 1.0], [1.0, 0.92, 0.98, 1.0]] }
+ev61004300_15 = { colorize = 0.8, hue = 215.0, value = 0.8 }
+ev61004300_18 = { colorize = 0.8, hue = 215.0, value = 0.5 }
+piece = { colorize = 0.8, hue = 215.0, pieces = ["ev61004300_07", "ev61004300_21"] }
+thresholdgrd = { color = [0.0, 0.0, 0.0], pieces = ["MA_a_space_01", "Effect_ThresholdGrd_05", "MA_a_aura_03_ALP"] }

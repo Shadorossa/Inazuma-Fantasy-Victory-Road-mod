@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05029850_5000"  # Redd Hazzard
+id = "VR.Character.Redd_Hazzard@GO2_2"
 
-moves = [
-  { move = "whs02130", level = 8 },                         # Solar Nexus
-  { move = "who00790", level = 13 },                        # Criss-Cross
-  { move = "whs00790", level = 42 },                        # Atomic Flare
-  { move = "whs02250", level = 55 },                        # Fangtasmagoria
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00040", level = 1 },                         # Apollo
-]
+[edit.model]
+colours = { hair = "#AA2E53", face = "#DAC7A9", iris = "#CC5A8D", skin = "#DAC7A9" }
 
-[[edit.cards]]
-id = "c05029850_5000"  # FW/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 308, control = 255, technique = 277, pressure = 163, physical = 192, intelligence = 197, agility = 174, freedom = 111 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05029850_5000"
-hair = "#AA2E53"
-face = "#DAC7A9"
-iris = "#CC5A8D"
-skin = "#DAC7A9"
+[edit.skills]
+techniques = {
+  "VR.Technique.Solar_Nexus" = 8,
+  "VR.Technique.Criss_Cross" = 13,
+  "VR.Technique.Atomic_Flare" = 42,
+  "VR.Technique.Fangtasmagoria" = 55,
+}
+spirit = { "VR.Keshin.Apollo" = 1 }

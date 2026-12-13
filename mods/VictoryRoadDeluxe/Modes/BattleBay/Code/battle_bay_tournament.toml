@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # The Estadio BB Tournament and League's native pieces (Scripts/battle_bay_tournament.lua, lib/battle_bay/tournament/, graft
 # victoryroaddeluxe_battle_bay_tournament). The enjoy table, the grid and the session block are the Campaign's
@@ -19,7 +18,7 @@ fallback = 0
 
 # ------------------------------------------------------------------------------------------------ the venue of a run's match
 
-# Match.StartRequest(scene, request): a Battle Bay request (+0xA0 ExplicitTeams = 1) is played in the stadium the
+# Match.StartRequest(scene, request): a Battle Bay request (MatchStartRequest.ExplicitTeams = 1) is played in the stadium the
 # VictoryRoadDeluxe.BattleBayFinalStadium table holds (key 0): the Tournament's final stadium or a League home match's stadium.
 [[VRFW.Hook]]
 name = "BattleBayTournamentVenue"
@@ -29,11 +28,11 @@ kind = "function"
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [
-  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
   { value = "0", in_table = "VictoryRoadDeluxe.BattleBayFinalStadium" },
 ]
 value = "lookup(VictoryRoadDeluxe.BattleBayFinalStadium, 0)"
-write = "[args[2] + 0x88]:u32"
+write = "[args[2] + MatchStartRequest.Stadium]"
 
 # ------------------------------------------------------------------------------------------------ commands
 

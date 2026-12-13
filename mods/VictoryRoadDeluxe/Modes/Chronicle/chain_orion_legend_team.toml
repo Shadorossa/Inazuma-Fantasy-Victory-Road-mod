@@ -1,42 +1,43 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
 language = "es"
 
 [[VRFW.RouteNode]]
 Name = "orion_chain_legend"
 Slot = 312
-After = "fbtl_cro08_120_010"
+After = "VR.Match.Orion_Eclipse"
 AfterWon = [1]  # its Cronica battle won
-Beside = "fbtl_cro08_120_010"
+Beside = "VR.Match.Orion_Eclipse"
 Dir = "LU"
 Pos = [22.25, -4.25]  # placed by hand (owner 2026-11-19: this spot is right)
-Team = "tm_cro_orion_1100"
-TemplateGame = "fbtl_cro08_120_010"
+Team = "VR.Team.Orion_Eclipse"
+TemplateGame = "VR.Match.Orion_Eclipse"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_orion_legend.png"  # Ray Dark (VR c11807230) gold bust (chain_icon_build.py --vr-bust c11807230 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_orion_legend/chain_orion_legend.png"  # Ray Dark (VR c11807230) gold bust (chain_icon_build.py --vr-bust c11807230 --era-kit)
 Chain = "orion_legend"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
 Fit = false  # its hand-placed point is kept
-Title.es = "Leyendas de Orión"
-Title.en = "Orion Legends"
-Title.fr = "Légendes d'Orion"
-Title.de = "Orion-Legenden"
-Title.it = "Leggende di Orion"
-Title.pt = "Lendas de Orion"
-Title.ja = "オリオンの伝説の対戦"
-Title.zh_hans = "猎户座传说"
-Title.zh_hant = "獵戶座傳說"
+Title = {
+  en = "Orion Legends",
+  es = "Leyendas de Orión",
+  fr = "Légendes d'Orion",
+  de = "Orion-Legenden",
+  it = "Leggende di Orion",
+  pt = "Lendas de Orion",
+  ja = "オリオンの伝説の対戦",
+  zh_hans = "猎户座传说",
+  zh_hant = "獵戶座傳說",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro08_120_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.Orion_Eclipse"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c11807230"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Ray_Dark@Ares"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 7.91  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
@@ -46,21 +47,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "orion_legend"
-TemplateGame = "fbtl_cro08_120_010"
+TemplateGame = "VR.Match.Orion_Eclipse"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Leyendas de Orión"
-Title.en = "Orion Legends"
-Title.fr = "Légendes d'Orion"
-Title.de = "Orion-Legenden"
-Title.it = "Leggende di Orion"
-Title.pt = "Lendas de Orion"
-Title.ja = "オリオンの伝説の対戦"
-Title.zh_hans = "猎户座传说"
-Title.zh_hant = "獵戶座傳說"
+Title = {
+  en = "Orion Legends",
+  es = "Leyendas de Orión",
+  fr = "Légendes d'Orion",
+  de = "Orion-Legenden",
+  it = "Leggende di Orion",
+  pt = "Lendas de Orion",
+  ja = "オリオンの伝説の対戦",
+  zh_hans = "猎户座传说",
+  zh_hant = "獵戶座傳說",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO); its row and column links stay neighbours
 Cols = 6
@@ -89,22 +92,22 @@ Links = ["m02"]
 Team = "tm_cro_legend_ORION_01"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (a move this team plays)
-Item = "whk00220"
+Item = "VR.Technique.Majin_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mega Majin» (a move this team plays)
-Item = "whk01490"
+Item = "VR.Technique.Mega_Majin"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00480"
+Item = "VR.Technique.God_Hand_Forest"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
-Item = "whk00030"
+Item = "VR.Technique.Fireball_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (a usual drop of the same game)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
-Item = "who00040"
+Item = "VR.Technique.Illusory_Ball"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_02: World Captains United (tm_cro_legend_ORION_02), no kit
@@ -116,22 +119,22 @@ Links = ["m03"]
 Team = "tm_cro_legend_ORION_02"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Pinch and Save» (a move this team plays)
-Item = "whk01570"
+Item = "VR.Technique.Pinch_And_Save"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dual Smash» (a move this team plays)
-Item = "whk00340"
+Item = "VR.Technique.Dual_Smash"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Ice Block» (a move this team plays)
-Item = "whk00460"
+Item = "VR.Technique.Ice_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Crystal Barrier» (a move this team plays)
-Item = "whk00790"
+Item = "VR.Technique.Crystal_Barrier"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hey Presto» (a usual drop of the same game)
-Item = "who00730"
+Item = "VR.Technique.Hey_Presto"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Whirlwind Force» (a usual drop of the same game)
-Item = "whd00500"
+Item = "VR.Technique.Whirlwind_Force"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_03: Neo Starbreakers (tm_cro_legend_ORION_04), no kit
@@ -143,22 +146,22 @@ Links = ["m04"]
 Team = "tm_cro_legend_ORION_04"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Aegis Protocol» (a move this team plays)
-Item = "whk01630"
+Item = "VR.Technique.Aegis_Protocol"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «The Stinger» (a move this team plays)
-Item = "whk00650"
+Item = "VR.Technique.The_Stinger"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Killer Blade» (a move this team plays)
-Item = "whk00190"
+Item = "VR.Technique.Killer_Blade"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Procyon Net» (a move this team plays)
-Item = "whk00430"
+Item = "VR.Technique.Procyon_Net"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Bouncing Bomb» (a usual drop of the same game)
-Item = "whs01510"
+Item = "VR.Technique.Bouncing_Bomb"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Pyrokinetic» (a usual drop of the same game)
-Item = "who00670"
+Item = "VR.Technique.Pyrokinetic"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_04: Star-Spangled Unicorns (tm_cro_legend_ORION_06), own kit «Star-Spangled Unicorns Kit»
@@ -176,22 +179,22 @@ Rival = "kit"
 Rank = "S"
 Rival = "emblem"
 [[VRFW.Chain.Tile.Drop]]  # «Flash Upper» (a move this team plays)
-Item = "whk00570"
+Item = "VR.Technique.Flash_Upper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Rocket Kobushi» (a move this team plays)
-Item = "whk00150"
+Item = "VR.Technique.Rocket_Kobushi"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
-Item = "whk00030"
+Item = "VR.Technique.Fireball_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
-Item = "whk00210"
+Item = "VR.Technique.Blazing_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Boomerang Bluff» (a usual drop of the same game)
-Item = "who00760"
+Item = "VR.Technique.Boomerang_Bluff"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wind God's Dance» (a usual drop of the same game)
-Item = "who00530"
+Item = "VR.Technique.Wind_Gods_Dance"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_05: Orion Asia Brigade (tm_cro_legend_ORION_07), no kit
@@ -203,22 +206,22 @@ Links = ["m06"]
 Team = "tm_cro_legend_ORION_07"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Fantastic Save» (a move this team plays)
-Item = "whk01690"
+Item = "VR.Technique.Fantastic_Save"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flame Breath» (a move this team plays)
-Item = "whk00290"
+Item = "VR.Technique.Flame_Breath"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shot Stopper» (a move this team plays)
-Item = "whk00840"
+Item = "VR.Technique.Shot_Stopper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Capable Hands» (a move this team plays)
-Item = "whk00880"
+Item = "VR.Technique.Capable_Hands"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (a usual drop of the same game)
-Item = "whs01570"
+Item = "VR.Technique.Fortissimo"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dragster» (a usual drop of the same game)
-Item = "who00720"
+Item = "VR.Technique.Dragster"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_06: Neo National War God (tm_cro_legend_ORION_08), kit «Neo National Away Kit» is not its own
@@ -227,25 +230,25 @@ Id = "m06"
 Kind = "match"
 Pos = [4, 2]
 Links = ["m07"]
-Team = "tm_cro_legend_ORION_08"
+Team = "VR.Team.Neo_National_War_God"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Full Power Shield» (a move this team plays)
-Item = "whk00120"
+Item = "VR.Technique.Full_Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Savage Beast Fang» (a move this team plays)
-Item = "whk01480"
+Item = "VR.Technique.Savage_Beast_Fang"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a move this team plays)
-Item = "whd00210"
+Item = "VR.Technique.Blade_Attack"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Log Roll» (a usual drop of the same game)
-Item = "who00680"
+Item = "VR.Technique.Log_Roll"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blast Mine» (a usual drop of the same game)
-Item = "who00780"
+Item = "VR.Technique.Blast_Mine"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_07: Duskborn Shadows (tm_cro_legend_ORION_10), no kit
@@ -257,22 +260,22 @@ Links = ["m08"]
 Team = "tm_cro_legend_ORION_10"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Shadow Shield» (a move this team plays)
-Item = "whk01600"
+Item = "VR.Technique.Shadow_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Psychlone» (a move this team plays)
-Item = "whk01040"
+Item = "VR.Technique.Psychlone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gyro-Blocker» (a move this team plays)
-Item = "whk01030"
+Item = "VR.Technique.Gyro_Blocker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Negative Feedback» (a move this team plays)
-Item = "whk01020"
+Item = "VR.Technique.Negative_Feedback"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (a usual drop of the same game)
-Item = "whd00770"
+Item = "VR.Technique.Thiefs_Eye"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Grand Slam» (a usual drop of the same game)
-Item = "who00700"
+Item = "VR.Technique.Grand_Slam"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_08: Patchworks (tm_cro_legend_ORION_03), no kit
@@ -284,22 +287,22 @@ Links = ["m09"]
 Team = "tm_cro_legend_ORION_03"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Tricera Stops» (a move this team plays)
-Item = "whk01580"
+Item = "VR.Technique.Tricera_Stops"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dragon Rage Dunk» (a move this team plays)
-Item = "whk01330"
+Item = "VR.Technique.Dragon_Rage_Dunk"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land Dragon» (a move this team plays)
-Item = "whs00670"
+Item = "VR.Technique.Land_Dragon"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Volcano Head» (a move this team plays)
-Item = "whk01250"
+Item = "VR.Technique.Volcano_Head"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Frosticle» (a usual drop of the same game)
-Item = "who00750"
+Item = "VR.Technique.Frosticle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (a usual drop of the same game)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_09: Liberty Samurais (tm_cro_legend_ORION_09), no kit
@@ -311,22 +314,22 @@ Links = ["m10"]
 Team = "tm_cro_legend_ORION_09"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (a move this team plays)
-Item = "whk00220"
+Item = "VR.Technique.Majin_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mega Majin» (a move this team plays)
-Item = "whk01490"
+Item = "VR.Technique.Mega_Majin"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00480"
+Item = "VR.Technique.God_Hand_Forest"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
-Item = "whk00030"
+Item = "VR.Technique.Fireball_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Criss-Cross» (a usual drop of the same game)
-Item = "who00790"
+Item = "VR.Technique.Criss_Cross"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flying Fish» (a usual drop of the same game)
-Item = "whs01640"
+Item = "VR.Technique.Flying_Fish"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_10: Inazuma Braves (tm_cro_legend_ORION_05), no kit
@@ -338,22 +341,22 @@ Links = ["m11"]
 Team = "tm_cro_legend_ORION_05"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (a move this team plays)
-Item = "whk00220"
+Item = "VR.Technique.Majin_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mega Majin» (a move this team plays)
-Item = "whk01490"
+Item = "VR.Technique.Mega_Majin"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00480"
+Item = "VR.Technique.God_Hand_Forest"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
-Item = "whk00030"
+Item = "VR.Technique.Fireball_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (a usual drop of the same game)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Sidewinder» (a usual drop of the same game)
-Item = "whs01650"
+Item = "VR.Technique.Sidewinder"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_11: Bound Battlekin (tm_cro_legend_ORION_11), no kit
@@ -365,22 +368,22 @@ Links = ["m12"]
 Team = "tm_cro_legend_ORION_11"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Frosticle» (a move this team plays)
-Item = "who00750"
+Item = "VR.Technique.Frosticle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dark Tornado» (a move this team plays)
-Item = "whs00430"
+Item = "VR.Technique.Dark_Tornado"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Aurora Dribble» (a move this team plays)
-Item = "who00290"
+Item = "VR.Technique.Aurora_Dribble"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Divine Drive» (a move this team plays)
-Item = "whs03040"
+Item = "VR.Technique.Divine_Drive"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone Sprint» (a usual drop of the same game)
-Item = "whd00780"
+Item = "VR.Technique.Cyclone_Sprint"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mystifying Mist» (a usual drop of the same game)
-Item = "whd00720"
+Item = "VR.Technique.Mystifying_Mist"
 Chance = 15
 
   # fbtl_cro08_legend_ORION_12: Orion Apex (tm_cro_legend_ORION_12), no kit
@@ -391,22 +394,22 @@ Pos = [3, 3]
 Team = "tm_cro_legend_ORION_12"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Shadow Shield» (a move this team plays)
-Item = "whk01600"
+Item = "VR.Technique.Shadow_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Psychlone» (a move this team plays)
-Item = "whk01040"
+Item = "VR.Technique.Psychlone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gyro-Blocker» (a move this team plays)
-Item = "whk01030"
+Item = "VR.Technique.Gyro_Blocker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Negative Feedback» (a move this team plays)
-Item = "whk01020"
+Item = "VR.Technique.Negative_Feedback"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (a usual drop of the same game)
-Item = "whd00740"
+Item = "VR.Technique.Runaway_Train"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Big Ball Trick» (a usual drop of the same game)
-Item = "who00690"
+Item = "VR.Technique.Big_Ball_Trick"
 Chance = 15
 
   # a new lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -424,7 +427,7 @@ Id = "c_new1"
 Kind = "chest"
 Pos = [6, 2]
 [[VRFW.Chain.Tile.Reward]]  # supertechnique upgrade (an ability manual or a move VR lacks)
-Item = "abl_000001"
+Item = "VR.Item.New_Possibilities"
 
   # a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
 [[VRFW.Chain.Tile]]
@@ -441,79 +444,79 @@ Id = "c_new2"
 Kind = "chest"
 Pos = [5, 3]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_11"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_orion_legend_12"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

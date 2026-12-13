@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_0800"
-key = "evt_te_415876"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_080_010"
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whk00630 = 82, who00610 = 121, whk00560 = 139, whk00230 = 146 }  # Million Hands, Dog Run, Storm Rider, Infinite Wall
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whd00690 = 96, whd00080 = 82, who00070 = 118, whd00180 = 136 }  # Zigzag Flame, Fake Ball, Scorching Tackle, Harvest
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whd00690 = 96, who00110 = 82, who00060 = 114, whk00630 = 133 }  # Zigzag Flame, Super Armadillo, Rolling Hell, Million Hands
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whd00620 = 101, whd00690 = 82, whd00480 = 141 }  # Iron Wall, Zigzag Flame, Ignited Steal
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whd00260 = 82, whs00710 = 96, whd00230 = 119, whs00520 = 136 }  # Circus Block, Leaping Thunder, Shooting Star, Acrobat Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00320 = 82, who00160 = 109, who00080 = 111, who00360 = 146 }  # Bubble Gum, Afterimage, Zigzag Spark, Triple Dash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00100 = 82, whd00690 = 96, whk00260 = 82, whs00260 = 139 }  # Hawk Shot, Zigzag Flame, Fireball Head, Triangle Z
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { who00610 = 82, who00340 = 116, whd00050 = 111, whd00130 = 121 }  # Dog Run, Armadillo Circus, Quick Draw, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00610 = 82, whs00980 = 200, whk00350 = 117, whd00070 = 112, whd00620 = 133 }  # Dog Run, Hellfire, Double Rocket, Cyclone, Iron Wall
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00720 = 117, whs00980 = 1, whs00240 = 114 }  # Eagle Buster, Hellfire, Condor Dive
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00980 = 1, whs00720 = 117, who00450 = 110, whs00890 = 127 }  # Hellfire, Eagle Buster, Big Fan, Assault Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00120 = 96, whk00020 = 82, whd00690 = 115, whd00630 = 136 }  # Full Power Shield, Power Shield, Zigzag Flame, Power Charge
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00020 = 93, who00240 = 82, whd00320 = 115, whs00670 = 143 }  # Twin Boost, Magic, Supreme Spin, Land Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whd00260 = 101, who00040 = 82, whk00150 = 117, who00630 = 138 }  # Circus Block, Illusory Ball, Rocket Kobushi, Ultra Moon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00340 = 82, whs00360 = 113, whs00280 = 139, who00610 = 147 }  # Armadillo Circus, Dirt Ball, Reflect Buster, Dog Run
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00720 = 101, whs00550 = 82, whs00590 = 140 }  # Eagle Buster, Gyro Head, Dual Strike
+based_on = "VR.Team.The_Empire"
+changes = [
+  { card = "VR.Character.Jorge_Ortega", level = "+5", techniques = { "VR.Technique.Million_Hands" = 82, "VR.Technique.Dog_Run" = 121, "VR.Technique.Storm_Rider" = 139, "VR.Technique.Infinite_Wall" = 146 } },
+  { card = "VR.Character.Julio_Acosta", level = "+8", techniques = { "VR.Technique.Zigzag_Flame" = 96, "VR.Technique.Fake_Ball" = 82, "VR.Technique.Scorching_Tackle" = 118, "VR.Technique.Harvest" = 136 } },
+  { card = "VR.Character.Grande_Diaz", level = "+6", techniques = { "VR.Technique.Zigzag_Flame" = 96, "VR.Technique.Super_Armadillo" = 82, "VR.Technique.Rolling_Hell" = 114, "VR.Technique.Million_Hands" = 133 } },
+  { card = "VR.Character.Thiago_Torres", level = "+10", techniques = { "VR.Technique.Iron_Wall" = 101, "VR.Technique.Zigzag_Flame" = 82, "VR.Technique.Ignited_Steal" = 141 } },
+  { card = "VR.Character.Ramon_Martinez", level = "+6", techniques = { "VR.Technique.Circus_Block" = 82, "VR.Technique.Leaping_Thunder" = 96, "VR.Technique.Shooting_Star" = 119, "VR.Technique.Acrobat_Bomber" = 136 } },
+  { card = "VR.Character.Sergio_Perez", level = "+0", techniques = { "VR.Technique.Bubble_Gum" = 82, "VR.Technique.Afterimage" = 109, "VR.Technique.Zigzag_Spark" = 111, "VR.Technique.Triple_Dash" = 146 } },
+  { card = "VR.Character.Pablo_Castillo", level = "+0", techniques = { "VR.Technique.Hawk_Shot" = 82, "VR.Technique.Zigzag_Flame" = 96, "VR.Technique.Fireball_Head" = 82, "VR.Technique.Triangle_Z" = 139 } },
+  { card = "VR.Character.Esteban_Carlos", level = "+6", techniques = { "VR.Technique.Dog_Run" = 82, "VR.Technique.Armadillo_Circus" = 116, "VR.Technique.Quick_Draw" = 111, "VR.Technique.Spinning_Cut" = 121 } },
+  { card = "VR.Character.Roberto_Torres", level = "+0", techniques = { "VR.Technique.Dog_Run" = 82, "VR.Technique.Hellfire" = 200, "VR.Technique.Double_Rocket" = 117, "VR.Technique.Cyclone" = 112, "VR.Technique.Iron_Wall" = 133 } },
+  { card = "VR.Character.Leone_Badigo", level = "+2", techniques = { "VR.Technique.Eagle_Buster" = 117, "VR.Technique.Hellfire" = 1, "VR.Technique.Condor_Dive" = 114 } },
+  { card = "VR.Character.Diego_Oro", level = "+2", techniques = { "VR.Technique.Hellfire" = 1, "VR.Technique.Eagle_Buster" = 117, "VR.Technique.Big_Fan" = 110, "VR.Technique.Assault_Shot" = 127 } },
+  { card = "VR.Character.Lionel_Cruz", level = "+0", techniques = { "VR.Technique.Full_Power_Shield" = 96, "VR.Technique.Power_Shield" = 82, "VR.Technique.Zigzag_Flame" = 115, "VR.Technique.Power_Charge" = 136 } },
+  { card = "VR.Character.Mario_Saviola", level = "+0", techniques = { "VR.Technique.Twin_Boost" = 93, "VR.Technique.Magic" = 82, "VR.Technique.Supreme_Spin" = 115, "VR.Technique.Land_Dragon" = 143 } },
+  { card = "VR.Character.Hernan_Tevez", level = "+6", techniques = { "VR.Technique.Circus_Block" = 101, "VR.Technique.Illusory_Ball" = 82, "VR.Technique.Rocket_Kobushi" = 117, "VR.Technique.Ultra_Moon" = 138 } },
+  { card = "VR.Character.Herman_Samuel", level = "+0", techniques = { "VR.Technique.Armadillo_Circus" = 82, "VR.Technique.Dirt_Ball" = 113, "VR.Technique.Reflect_Buster" = 139, "VR.Technique.Dog_Run" = 147 } },
+  { card = "VR.Character.Ricardo_Aguero", level = "+0", techniques = { "VR.Technique.Eagle_Buster" = 101, "VR.Technique.Gyro_Head" = 82, "VR.Technique.Dual_Strike" = 140 } },
+]

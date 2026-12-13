@@ -1,4 +1,4 @@
--- lua_patch.scope: every (enables its plate wrap at load when wanted)
+-- lua_patch.scope: wraps UpdateCharaStatusPlateInfoByCharaStHdl
 
 -- The header shows the player's own position badge on the screens that ask for it (personal_plate_menu,
 -- equip_menu_select).

@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000830"
-model = "k000830"
-auras = ["wkd00830"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00830"
-kind = "armour"
-owner = 0x29BFE2D2
-source = { spirit = "wkd00830" }
-users = { characters = [0x29BFE2D2] }
+[[edit]]
+id = "VR.Keshin.Kukulkan"
+points = { max = 120, technique_cost = 40, atk = 160 }
+effects = [
+  { block_power = "+6%", to = "wind" },
+]

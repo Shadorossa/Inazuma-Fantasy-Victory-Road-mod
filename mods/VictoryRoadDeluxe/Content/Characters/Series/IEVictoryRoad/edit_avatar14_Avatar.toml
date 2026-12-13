@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar14"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_15"
 
-[edit.moves]
-whs01370 = 1  # Maximum Fire
-who00580 = 1  # Liar Shot
-whd00760 = 1  # Card Shark
-whs01320 = 11  # RC Shot
-
-[[edit.cards]]
-id = "edit_avatar14"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Maximum_Fire" = 1,
+  "VR.Technique.Liar_Shot" = 1,
+  "VR.Technique.Card_Shark" = 1,
+  "VR.Technique.RC_Shot" = 11,
+}

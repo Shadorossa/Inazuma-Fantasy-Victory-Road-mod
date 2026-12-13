@@ -1,0 +1,24 @@
+type = "VRFW.Rule.Behaviour"
+# Matches without hyper states (row VictoryRoadDeluxe.hyper_states off; docs/plans/mods/victoryroaddeluxe-no-hyper.md).
+# The row is read once per match: at each match start the flag VictoryRoadDeluxe.no_hyper is set when the row is off,
+# no network session is up and the match is not a story match, and it is cleared at the match end and before
+# anything else at the next start. Every rule of the mode checks only the flag, so a change of the row in a pause acts from the next match.
+
+# ---------------------------------------------------------------- the match flag
+
+[[add]]
+id = "no_hyper_set"
+during = "match"
+when = { option = { "VictoryRoadDeluxe.hyper_states" = 0 }, state = { "net.session" = 0 }, not_mode = "story" }
+do = { set_flag = "VictoryRoadDeluxe.no_hyper" }
+
+# ---------------------------------------------------------------- no hyper state starts (both teams, the CPU too)
+# match:aura_start (CanUseAuraSkill post) answers the HUD, the input and the AI for every aura attribute bit: keshin,
+# armour, miximax, totem, bond, awakening power, mode change, awakening change. A story aura's block is waived by the
+# rule engine (docs/framework/rules.md §3).
+
+[[add]]
+id = "no_hyper_aura_refused"
+on = "VR.Event.Aura_Start"
+when = { flag = "VictoryRoadDeluxe.no_hyper" }
+do = { block = true }

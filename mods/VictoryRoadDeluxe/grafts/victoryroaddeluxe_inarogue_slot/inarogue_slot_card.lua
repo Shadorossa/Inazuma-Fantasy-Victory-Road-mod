@@ -63,7 +63,7 @@ do
     end,
     -- (vrfw_loader\backups\slot4\reset_<stamp>)
     reset = {
-      button = 298895412,
+      button = @crc:inarogue_ir_reset_btn@,
       ask = T(@crc:inarogue_ir_reset_ask@),
       done = T(@crc:inarogue_ir_reset_done@),
       fail = T(@crc:inarogue_ir_reset_fail@),

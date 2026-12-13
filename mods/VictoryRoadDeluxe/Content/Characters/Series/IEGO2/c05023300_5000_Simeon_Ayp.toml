@@ -1,33 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · mountain
 [[edit]]
-id = "c05023300_5000"  # Simeon Ayp
+id = "VR.Character.Simeon_Ayp@GO2_2"
 
-moves = [
-  { move = "whs02230", level = 12 },                        # Shell Burst
-  { move = "who01070", level = 23 },                        # Decoy Deploy
-  { move = "who00980", level = 46 },                        # Eye of the Storm
-  { move = "whs01990", level = 66 },                        # Dragon Drive
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00800", level = 1 },                         # Evera
-]
+[edit.model]
+colours = { hair = "#E9F0F3", face = "#F1B67C", iris = "#5E4971", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c05023300_5000"  # FW/MF · mountain
-growth = "normal"
+[edit.param]
 stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, freedom = 109 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023300_5000"
-hair = "#E9F0F3"
-face = "#F1B67C"
-iris = "#5E4971"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Shell_Burst" = 12,
+  "VR.Technique.Decoy_Deploy" = 23,
+  "VR.Technique.Eye_Of_The_Storm" = 46,
+  "VR.Technique.Dragon_Drive" = 66,
+}
+spirit = { "VR.Keshin.Evera" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_S_Gene" = 43 }

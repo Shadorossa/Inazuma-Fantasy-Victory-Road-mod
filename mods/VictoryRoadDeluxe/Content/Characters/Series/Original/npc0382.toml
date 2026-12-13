@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · forest
 [[edit]]
-id = "npc0382"  # npc0382
+id = "npc0382"
 
-[edit.moves]
-whd00150 = 13  # Ghost Pull
-who00550 = 20  # Matador Feint
-who00480 = 38  # Field of Force
-whd00540 = 38  # Diabolical Cut
-
-[[edit.cards]]
-id = "npc0382"  # MF/DF · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 216, control = 248, technique = 251, pressure = 190, physical = 184, intelligence = 224, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ghost_Pull" = 13,
+  "VR.Technique.Matador_Feint" = 20,
+  "VR.Technique.Field_Of_Force" = 38,
+  "VR.Technique.Diabolical_Cut" = 38,
+}

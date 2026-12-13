@@ -1,6 +1,5 @@
 type = "VRFW.Rule.Behaviour"
 switch = "rival_difficulty"  # acts while «Rival difficulty» is not «Original» and acts in the match (options.toml)
-schema = 1
 # Legendary AI › «Destin Must Lose»: the rules of the 2026-11-05 Legendary AI that are not AI profile keys (scratch
 # repository commit 1054bdc9f3: LegendaryAI scripts\legendary_ai.lua and content\rules\furor.toml; owner 2026-12-07).
 # Every rule acts only while the row «Difficulty» holds Destin Must Lose (value 5, read at each check: no restart).
@@ -13,7 +12,7 @@ schema = 1
 [[add]]
 id = "dml_rival_charge_foul"
 online_policy = "off"
-on = "match:foul_chance:charge"
+on = "VR.Event.Foul_Chance:charge"
 when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
 
@@ -26,28 +25,31 @@ do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
 [[add]]
 id = "dml_furor_cpu_driven_on"
 online_policy = "off"
-on = "match:start"
+on = "VR.Event.Match_Start"
 when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
-do = { set_flag = "VictoryRoadDeluxe.furor_cpu_driven", clear_flag = ["VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
+[add.do]
+set_flag = "VictoryRoadDeluxe.furor_cpu_driven"
+clear_flag = ["VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"]
 
 [[add]]
 id = "dml_furor_cpu_driven_off"
 online_policy = "off"
-on = "match:end"
-do = { clear_flag = ["VictoryRoadDeluxe.furor_cpu_driven", "VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
+on = "VR.Event.Match_End"
+[add.do]
+clear_flag = ["VictoryRoadDeluxe.furor_cpu_driven", "VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"]
 
 # The last ball carrier's side (a loose ball keeps the last one): its zone starts the phase only with its own carrier.
 [[add]]
 id = "dml_furor_rival_carrier"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
 when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { set_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
 
 [[add]]
 id = "dml_furor_user_carrier"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
 when = { team = "user", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { clear_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
 
@@ -55,35 +57,33 @@ do = { clear_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
 [[add]]
 id = "dml_furor_attack"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
+do = { signal = "VictoryRoadDeluxe.furor_gauge.start", log = "destin must lose furor: attack (shooting range)" }
 [add.when]
 team = "rival"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 zone = { z = ["${config.destin_must_lose.furor.attack_from_z}", 60.0], frame = "team" }
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
-[add.do]
-signal = "VictoryRoadDeluxe.furor_gauge.start"
-log = "destin must lose furor: attack (shooting range)"
 
 # Its shoot zone starts (state 16) with its carrier while its gauge is full: the shot comes now. A gauge that fills
 # during its zone starts it too.
 [[add]]
 id = "dml_furor_zone_running_on"
 online_policy = "off"
-on = "match:state_enter:16"
+on = "VR.Event.State_Enter:shot_zone"
 when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { set_flag = "VictoryRoadDeluxe.dml_zone_running" }
 
 [[add]]
 id = "dml_furor_zone_running_off"
 online_policy = "off"
-on = "match:state_leave:16"
+on = "VR.Event.State_Leave:shot_zone"
 do = { clear_flag = "VictoryRoadDeluxe.dml_zone_running" }
 
 [[add]]
 id = "dml_furor_zone"
 online_policy = "off"
-on = "match:state_enter:16"
+on = "VR.Event.State_Enter:shot_zone"
 [add.when]
 flag = ["VictoryRoadDeluxe.furor_gauge.rival.full", "VictoryRoadDeluxe.dml_rival_carrier"]
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
@@ -94,7 +94,7 @@ log = "destin must lose furor: its shoot zone starts"
 [[add]]
 id = "dml_furor_zone_gauge_full"
 online_policy = "off"
-on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+on = "VR.Event.Signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
 flag = ["VictoryRoadDeluxe.dml_zone_running", "VictoryRoadDeluxe.dml_rival_carrier"]
@@ -107,7 +107,7 @@ log = "destin must lose furor: gauge full during its shoot zone"
 [[add]]
 id = "dml_furor_comeback"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
 [add.when]
 team = "rival"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
@@ -123,7 +123,7 @@ log = "destin must lose furor: comeback (trailing late)"
 [[add]]
 id = "dml_furor_comeback_gauge_full"
 online_policy = "off"
-on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+on = "VR.Event.Signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
 score = "trailing"
@@ -139,7 +139,7 @@ log = "destin must lose furor: comeback (gauge full while trailing late)"
 [[add]]
 id = "dml_furor_defend"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
 [add.when]
 team = "user"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
@@ -153,22 +153,20 @@ log = "destin must lose furor: defence (your carrier near its goal)"
 [[add]]
 id = "dml_furor_no_waste"
 online_policy = "off"
-on = "match:possession"
+on = "VR.Event.Possession"
+do = { signal = "VictoryRoadDeluxe.furor_gauge.start", log = "destin must lose furor: end of half (no waste)" }
 [add.when]
 team = "rival"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }
 half_fraction_from = "${config.destin_must_lose.furor.no_waste_half_fraction}"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
-[add.do]
-signal = "VictoryRoadDeluxe.furor_gauge.start"
-log = "destin must lose furor: end of half (no waste)"
 
 # The gauge fills in the last part of a half: used at once.
 [[add]]
 id = "dml_furor_no_waste_gauge_full"
 online_policy = "off"
-on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+on = "VR.Event.Signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
 half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }

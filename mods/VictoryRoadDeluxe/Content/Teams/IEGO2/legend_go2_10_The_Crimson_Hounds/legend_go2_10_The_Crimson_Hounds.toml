@@ -1,162 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go2_10_bb"
 name_text = "the_crimson_hounds"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_GO2_10"]
-roster = "exact"
 description = 0
 formation = 0x937CAB03
 kit = "legend_go2_03_kit"
-emblem = "em050247"
-tactics = ["wht30190", "wht30450", "wht10070"]
+emblem = "VR.Crest.The_Crimson_Hounds"
+tactics = ["VR.Technique.Trinity_Force", "VR.Technique.Dust_Up", "VR.Technique.Flame_Fortress"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c01000810"
-moves = { whk00040 = 1, whk00410 = 1, whk01090 = 1, whk01030 = 1, wkk00260 = 1 }  # Shot Pocket, Wormhole, Double God Hand, Gyro-Blocker, Demogorgon
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c01000010"  # Mark Evans
-mix_moves = ["whk01090"]  # Double God Hand
-grades = [-1, -1, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c04003440"
-number = 2
-moves = { who00720 = 1, whd00810 = 1, whd01070 = 1, whd00790 = 1, wkd00890 = 1 }  # Dragster, Pancake Defence, Fire Drill, Ozone Flayer, Zhuque
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05020360"  # Cao Cao
-mix_moves = ["whd00840"]  # Spatial Portal
-
-[[add.member]]
-card = "c04015170"
-number = 3
-moves = { whd00800 = 1, who00860 = 1, whs00960 = 1, whd00750 = 1, wkd00920 = 1 }  # Killer Whale, Seal Matrix, Tiger Drive, Whirlpool, Raiden
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04012070"  # Frosty Patissier
-mix_moves = ["whd00750"]  # Whirlpool
-grades = [-1, -1, 4, 3, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c04002050"
-number = 4
-moves = { whd00240 = 1, who00940 = 1, whs00440 = 1, who00040 = 1, wkd00420 = 1 }  # Land of Ice, Spin Out, Eternal Blizzard, Illusory Ball, Berserker
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05026910"  # Sandi Bay
-mix_moves = ["who00720"]  # Dragster
-grades = [-1, -1, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c03034260"
-number = 5
-moves = { who00700 = 1, whs01580 = 1, whs02300 = 1, who00200 = 1, wko00910 = 1 }  # Grand Slam, Doom Dive Drive, Bloodsucker Bite, Heaven's Time, Baihu
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05023690"  # Desmodus Drakul
-mix_moves = ["whs02300", "who00200"]  # Bloodsucker Bite, Heaven's Time
-grades = [-1, 4, 3, 3, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c05024890"
-number = 6
-moves = { who01040 = 1, whs00500 = 1, who00080 = 1, whd00640 = 1, wko00900 = 1 }  # Format Disk, Astro Break, Zigzag Spark, Vac Attack, Qinglong
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05023050"  # Yurkeh
-mix_moves = ["who00850"]  # Athena's Anthem
-grades = [-1, 4, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c05023260"
-number = 7
-moves = { who00980 = 1, whd01070 = 1, whs02060 = 1, who00770 = 1, wko00470 = 1 }  # Eye of the Storm, Fire Drill, Cupid's Arrow, Pyroclastic, Sirena
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05022890"  # Ghiris
-mix_moves = ["whd00840", "whs02320"]  # Spatial Portal, No Future
-grades = [-1, -1, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c05022850"
-moves = { who01070 = 1, whd00850 = 1, who00840 = 1, who01020 = 1, wko00930 = 1 }  # Decoy Deploy, Jumbo Sandwich, Rising Dragon, Black Tide Ride, Khmet
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05023660"  # Dave Walker
-mix_moves = ["who01020"]  # Black Tide Ride
-grades = [-1, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c02021510"
-moves = { whs00510 = 1, who00430 = 1, whs01690 = 1, who01040 = 1, wks00100 = 1 }  # Meteor Blade, Southern Cross, Dark Energy Star, Format Disk, Surtr
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05020800"  # Gamma
-mix_moves = ["who01040", "whs02280"]  # Format Disk, Omega Assault
-grades = [4, -1, 4, 3, -1, -1]
-
-[[add.member]]
-card = "c03034110"
-moves = { who00200 = 1, whs02030 = 1, whs02110 = 1, whs01680 = 1, wks00760 = 1 }  # Heaven's Time, Gaussian Goal, Falling Planet, Zero Magnum, Sir Rabby
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04003700"  # Tezcat
-mix_moves = ["whd00880", "whs01680"]  # Side Swipe, Zero Magnum
-grades = [-1, 4, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c05029850"
-captain = true
-moves = { whs02130 = 1, who00790 = 1, whs00790 = 1, whs02250 = 1, wks00040 = 1 }  # Solar Nexus, Criss-Cross, Atomic Flare, Fangtasmagoria, Apollo
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04000100"  # Victor Blade
-mix_moves = ["whs01470", "whs02180"]  # Doomsword Slash, Great Blaster
-grades = [4, -1, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c04014370"
-moves = { whk00820 = 1, whd00800 = 1, whk01060 = 1, whk00240 = 1, wkk00790 = 1 }  # Ultrasonic, Killer Whale, Rotary Sander, Mugen the Hand, Loverette
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04000050"  # Jean-Pierre Lapin
-mix_moves = ["whd00810", "whk00240"]  # Pancake Defence, Mugen the Hand
-grades = [-1, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c05022820"
-moves = { whd00500 = 1, whd00720 = 1, whd00840 = 1, whd00820 = 1, wkd00270 = 1 }  # Whirlwind Force, Mystifying Mist, Spatial Portal, Slice and Dice, Trigger
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05021930"  # Faiv Ess
-mix_moves = ["whd00820"]  # Slice and Dice
-grades = [-1, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c04015270"
-moves = { who00930 = 1, who01010 = 1, whs00600 = 1, who01050 = 1, wko00470 = 1 }  # Heart Beat, Swallow Counter, Legendary Wolf, In-Line Stampede, Sirena
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c05021880"  # Cee Eff
-mix_moves = ["who01050", "whd00720"]  # In-Line Stampede, Mystifying Mist
-grades = [-1, -1, 4, 3, -1, -1]
-
-[[add.member]]
-card = "c04014830"
-moves = { whd00890 = 1, who00040 = 1, who00020 = 1, whs00930 = 1, wkk00660 = 1 }  # Great Wall, Illusory Ball, Flurry Dash, Northern Impact, Cychr
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04002060"  # Bob Sled
-mix_moves = ["whs00930"]  # Northern Impact
-grades = [-1, -1, -1, 3, -1, -1]
-
-[[add.member]]
-card = "c04014930"
-moves = { who00530 = 1, whs01710 = 1, whs00340 = 1, whs01580 = 1, wks00330 = 1 }  # Wind God's Dance, Snowstorm Leopard, God Knows, Doom Dive Drive, Arch Pegasus
-mix = "wmm_evt"  # free miximax, its Chrono Stone pair
-mix_partner = "c04003710"  # Yang
-mix_moves = ["whs01580", "who01050"]  # Doom Dive Drive, In-Line Stampede
-grades = [-1, 4, 4, 3, -1, -1]
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Redd_Hazzard@GO2"
+members = [
+  { card = "VR.Character.Thomas_Feldt@IE1", techniques = { "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.Double_God_Hand" = { level = 1, grade = 3 }, "VR.Technique.Gyro_Blocker" = 1, "VR.Keshin.Demogorgon" = 1 }, miximax_with = "VR.Character.Mark_Evans@IE1", miximax_techniques = ["VR.Technique.Double_God_Hand"] , miximax = "wmm_evt"},  # Mark Evans
+  { card = "VR.Character.Beamer_Daye", slot = 2, number = 2, techniques = { "VR.Technique.Dragster" = 1, "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Fire_Drill" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Keshin.Zhuque" = 1 }, miximax_with = "VR.Character.Cao_Cao@GO2", miximax_techniques = ["VR.Technique.Spatial_Portal"] , miximax = "wmm_evt"},  # Cao Cao
+  { card = "VR.Character.Theo_Therr", number = 3, techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Tiger_Drive" = { level = 1, grade = 4 }, "VR.Technique.Whirlpool" = { level = 1, grade = 3 }, "VR.Keshin.Raiden" = 1 }, miximax_with = "VR.Character.Frosty_Patissier", miximax_techniques = ["VR.Technique.Whirlpool"] , miximax = "wmm_evt"},  # Frosty Patissier
+  { card = "VR.Character.Iggie_Loo@GO1", slot = 6, number = 4, techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Eternal_Blizzard" = { level = 1, grade = 4 }, "VR.Technique.Illusory_Ball" = 1, "VR.Keshin.Berserker" = 1 }, miximax_with = "VR.Character.Sandi_Bay", miximax_techniques = ["VR.Technique.Dragster"] , miximax = "wmm_evt"},  # Sandi Bay
+  { card = "VR.Character.Malphas", slot = 5, number = 5, techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Doom_Dive_Drive" = { level = 1, grade = 4 }, "VR.Technique.Bloodsucker_Bite" = { level = 1, grade = 3 }, "VR.Technique.Heavens_Time" = { level = 1, grade = 3 }, "VR.Keshin.Baihu" = 1 }, miximax_with = "VR.Character.Desmodus_Drakul@GO2", miximax_techniques = ["VR.Technique.Bloodsucker_Bite", "VR.Technique.Heavens_Time"] , miximax = "wmm_evt"},  # Desmodus Drakul
+  { card = "VR.Character.Orchid", slot = 4, number = 6, techniques = { "VR.Technique.Format_Disk" = 1, "VR.Technique.Astro_Break" = { level = 1, grade = 4 }, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Keshin.Qinglong" = 1 }, miximax_with = "VR.Character.Yurkeh@GO2", miximax_techniques = ["VR.Technique.Athenas_Anthem"] , miximax = "wmm_evt"},  # Yurkeh
+  { card = "VR.Character.Katya_Felis@GO2", slot = 1, number = 7, techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Fire_Drill" = 1, "VR.Technique.Cupids_Arrow" = { level = 1, grade = 4 }, "VR.Technique.Pyroclastic" = 1, "VR.Keshin.Sirena" = 1 }, miximax_with = "VR.Character.Ghiris@GO2", miximax_techniques = ["VR.Technique.Spatial_Portal", "VR.Technique.No_Future"] , miximax = "wmm_evt"},  # Ghiris
+  { card = "VR.Character.Ghimus", slot = 7, techniques = { "VR.Technique.Decoy_Deploy" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Black_Tide_Ride" = { level = 1, grade = 3 }, "VR.Keshin.Khmet" = 1 }, miximax_with = "VR.Character.Dave_Walker@GO2", miximax_techniques = ["VR.Technique.Black_Tide_Ride"] , miximax = "wmm_evt"},  # Dave Walker
+  { card = "VR.Character.Xene", techniques = { "VR.Technique.Meteor_Blade" = { level = 1, grade = 4 }, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Dark_Energy_Star" = { level = 1, grade = 4 }, "VR.Technique.Format_Disk" = { level = 1, grade = 3 }, "VR.Keshin.Surtr" = 1 }, miximax_with = "VR.Character.Gamma@GO2", miximax_techniques = ["VR.Technique.Format_Disk", "VR.Technique.Omega_Assault"] , miximax = "wmm_evt"},  # Gamma
+  { card = "VR.Character.Sanctus", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.Gaussian_Goal" = { level = 1, grade = 4 }, "VR.Technique.Falling_Planet" = { level = 1, grade = 4 }, "VR.Technique.Zero_Magnum" = { level = 1, grade = 4 }, "VR.Keshin.Sir_Rabby" = 1 }, miximax_with = "VR.Character.Tezcat@GO1", miximax_techniques = ["VR.Technique.Side_Swipe", "VR.Technique.Zero_Magnum"] , miximax = "wmm_evt"},  # Tezcat
+  { card = "VR.Character.Redd_Hazzard@GO2", techniques = { "VR.Technique.Solar_Nexus" = { level = 1, grade = 4 }, "VR.Technique.Criss_Cross" = 1, "VR.Technique.Atomic_Flare" = { level = 1, grade = 4 }, "VR.Technique.Fangtasmagoria" = { level = 1, grade = 4 }, "VR.Keshin.Apollo" = 1 }, miximax_with = "VR.Character.Victor_Blade@GO1", miximax_techniques = ["VR.Technique.Doomsword_Slash", "VR.Technique.Great_Blaster"] , miximax = "wmm_evt"},  # Victor Blade
+  { card = "VR.Character.Sammy_Salter", techniques = { "VR.Technique.Ultrasonic" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Technique.Rotary_Sander" = 1, "VR.Technique.Mugen_The_Hand" = { level = 1, grade = 3 }, "VR.Keshin.Loverette" = 1 }, miximax_with = "VR.Character.Jean_Pierre_Lapin@GO1", miximax_techniques = ["VR.Technique.Pancake_Defence", "VR.Technique.Mugen_The_Hand"] , miximax = "wmm_evt"},  # Jean-Pierre Lapin
+  { card = "VR.Character.Zohtan", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Slice_And_Dice" = { level = 1, grade = 3 }, "VR.Keshin.Trigger" = 1 }, miximax_with = "VR.Character.Faiv_Ess@GO2", miximax_techniques = ["VR.Technique.Slice_And_Dice"] , miximax = "wmm_evt"},  # Faiv Ess
+  { card = "VR.Character.Gamal_Everlast", techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Legendary_Wolf" = { level = 1, grade = 4 }, "VR.Technique.In_Line_Stampede" = { level = 1, grade = 3 }, "VR.Keshin.Sirena" = 1 }, miximax_with = "VR.Character.Cee_Eff@GO2", miximax_techniques = ["VR.Technique.In_Line_Stampede", "VR.Technique.Mystifying_Mist"] , miximax = "wmm_evt"},  # Cee Eff
+  { card = "VR.Character.Sly_Sundice", techniques = { "VR.Technique.Great_Wall" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Northern_Impact" = { level = 1, grade = 3 }, "VR.Keshin.Cychr" = 1 }, miximax_with = "VR.Character.Bob_Sled@GO1", miximax_techniques = ["VR.Technique.Northern_Impact"] , miximax = "wmm_evt"},  # Bob Sled
+  { card = "VR.Character.Breeze_Windward", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Snowstorm_Leopard" = { level = 1, grade = 4 }, "VR.Technique.God_Knows" = { level = 1, grade = 4 }, "VR.Technique.Doom_Dive_Drive" = { level = 1, grade = 3 }, "VR.Keshin.Arch_Pegasus" = 1 }, miximax_with = "VR.Character.Yang@GO1", miximax_techniques = ["VR.Technique.Doom_Dive_Drive", "VR.Technique.In_Line_Stampede"] , miximax = "wmm_evt"},  # Yang
+]

@@ -1,109 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie1_1000_bb"
 name_text = "farm"
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-tactics = ["wht30140", "wht30440", "wht30190"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie1_1000"]
-roster = "exact"
+tactics = ["VR.Technique.Virtuoso", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Trinity_Force"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Farm"]
 description = 0
 formation = 0x0A75FAB9
-kit = "IE1_senbayama"
-emblem = "em010008"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c01001410"
-moves = { whk00130 = 1, whk00230 = 1, whk00510 = 1, whk00180 = 1, wap01002 = 1 }  # Wood Chopper, Infinite Wall, Hammer of Fury, Mistral, Keeper's Grit
-
-[[add.member]]
-slot = 4
-card = "c01001420"
-number = 2
-moves = { whd00220 = 1, whd00060 = 1, whs00290 = 1, whd00400 = 1, wap01003 = 1 }  # About Face, Spider Web, Kung Fu Header, No Escape, Ironclad Guardian
-
-[[add.member]]
-slot = 3
-card = "c01001430"
-number = 3
-moves = { whd00220 = 1, who00020 = 1, whs00530 = 1, whd00170 = 1, wap01003 = 1 }  # About Face, Flurry Dash, Kung Fu Fighting, Bamboo Pattern, Ironclad Guardian
-
-[[add.member]]
-slot = 1
-card = "c01001440"
-number = 4
-moves = { whd00320 = 1, whd00180 = 1, whd00040 = 1, whd00100 = 1, wap01003 = 1 }  # Supreme Spin, Harvest, Earthquake, Sumo Stomp, Ironclad Guardian
-
-[[add.member]]
-card = "c01001450"
-number = 5
-moves = { whd00180 = 1, whs00360 = 1, whd00220 = 1 }  # Harvest, Dirt Ball, About Face
-
-[[add.member]]
-slot = 5
-card = "c01001460"
-moves = { who00180 = 1, whd00180 = 1, whd00130 = 1, who00450 = 1, wap01004 = 1 }  # Whirlwind Cut, Harvest, Spinning Cut, Big Fan, Elemental Catalyst
-
-[[add.member]]
-slot = 7
-card = "c01001470"
-number = 7
-moves = { who00390 = 1, whs00300 = 1, whd00070 = 1, whd00130 = 1, wap01004 = 1 }  # Mole Shuffle, Shine Drive, Cyclone, Spinning Cut, Elemental Catalyst
-
-[[add.member]]
-slot = 6
-card = "c01001480"
-number = 8
-moves = { whs00290 = 1, who00180 = 1, whs00920 = 1, whd00190 = 1, wap01001 = 1 }  # Kung Fu Header, Whirlwind Cut, Steeple Shot, Divine Stamp, Burning Overdrive
-
-[[add.member]]
-slot = 9
-card = "c01001490"
-number = 9
-captain = true
-moves = { whs00250 = 1, who00030 = 1, whs00300 = 1, who00490 = 1 }  # Run Ball Run, Whirlwind Twister, Shine Drive, Kangaroo Kick
-
-[[add.member]]
-slot = 8
-card = "c01001500"
-number = 10
-moves = { who00170 = 1, whs00250 = 1, whs00360 = 1, whs00750 = 1 }  # Mole Fake, Run Ball Run, Dirt Ball, Gaia Break
-
-[[add.member]]
-slot = 10
-card = "c01001510"
-moves = { whs00300 = 1, who00180 = 1, who00020 = 1 }  # Shine Drive, Whirlwind Cut, Flurry Dash
-
-[[add.member]]
-card = "c01001520"
-moves = { whk00130 = 1, whk00180 = 1, whk00280 = 1, whs00290 = 1 }  # Wood Chopper, Mistral, Table-Turner, Kung Fu Header
-
-[[add.member]]
-card = "c01001530"
-moves = { who00170 = 1, whd00220 = 1, whd00580 = 1, who00180 = 1 }  # Mole Fake, About Face, Desert Blast, Whirlwind Cut
-
-[[add.member]]
-card = "c01001540"
-moves = { whd00050 = 1, whd00220 = 1, who00190 = 1, whd00390 = 1 }  # Quick Draw, About Face, Monkey Turn, Double Cyclone
-
-[[add.member]]
-card = "c01001550"
-moves = { whd00100 = 1, whd00110 = 1, whs00270 = 1, whd00180 = 1 }  # Sumo Stomp, Horn Train, Utter Gutsiness Bat, Harvest
-
-[[add.member]]
-card = "c01001560"
-moves = { whs00120 = 1, whd00060 = 1, whs00330 = 1, who00180 = 1 }  # Snake Shot, Spider Web, Tarzan Kick, Whirlwind Cut
-
-[[add.member]]
-slot = 19
-card = "c11801110"
-number = 0
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Tom_Walters"
+members = [
+  { card = "VR.Character.Albert_Green", techniques = { "VR.Technique.Wood_Chopper" = 1, "VR.Technique.Infinite_Wall" = 1, "VR.Technique.Hammer_Of_Fury" = 1, "VR.Technique.Mistral" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Seward_Hayseed", slot = 4, number = 2, techniques = { "VR.Technique.About_Face" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.No_Escape" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Kent_Work", slot = 3, number = 3, techniques = { "VR.Technique.About_Face" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Technique.Bamboo_Pattern" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Mark_Hillvalley", slot = 1, number = 4, techniques = { "VR.Technique.Supreme_Spin" = 1, "VR.Technique.Harvest" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Sumo_Stomp" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Herb_Sherman", number = 5, techniques = { "VR.Technique.Harvest" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.About_Face" = 1 } },
+  { card = "VR.Character.Joe_Small", slot = 5, techniques = { "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Harvest" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Big_Fan" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Ike_Steiner", slot = 7, number = 7, techniques = { "VR.Technique.Mole_Shuffle" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Orville_Newman", slot = 6, number = 8, techniques = { "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Steeple_Shot" = 1, "VR.Technique.Divine_Stamp" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Tom_Walters", slot = 9, number = 9, techniques = { "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Kangaroo_Kick" = 1 } },
+  { card = "VR.Character.Daniel_Dawson", slot = 8, number = 10, techniques = { "VR.Technique.Mole_Fake" = 1, "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Gaia_Break" = 1 } },
+  { card = "VR.Character.Stuart_Racoonfur", slot = 10, techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Flurry_Dash" = 1 } },
+  { card = "VR.Character.Lorne_Mower", techniques = { "VR.Technique.Wood_Chopper" = 1, "VR.Technique.Mistral" = 1, "VR.Technique.Table_Turner" = 1, "VR.Technique.Kung_Fu_Header" = 1 } },
+  { card = "VR.Character.Homer_Grower", techniques = { "VR.Technique.Mole_Fake" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Desert_Blast" = 1, "VR.Technique.Whirlwind_Cut" = 1 } },
+  { card = "VR.Character.Rolf_Howells", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Monkey_Turn" = 1, "VR.Technique.Double_Cyclone" = 1 } },
+  { card = "VR.Character.Luke_Lively", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Ben_Nevis", techniques = { "VR.Technique.Snake_Shot" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Whirlwind_Cut" = 1 } },
+  { card = "VR.Character.Turtle_Newfield", slot = 19, number = 0 },
+]

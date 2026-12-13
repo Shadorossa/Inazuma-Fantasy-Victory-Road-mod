@@ -1,32 +1,100 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Penguin the Drill Hand: Penguin the Hand (whk01120) with the drill penguins of Penguin Volley (whs02870). Its numbers
 # (power, TP, recast, growth) and element are its base's. Its cut-ins (Animations/penguin_drill_hand.toml) are copies of
 # the base's success and fail events whose penguins are the drill penguins (Effects/penguin_drill_hand.toml). Nobody
 # learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
 [[add]]
-id = "penguin_drill_hand"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01120"
+id = "Penguin_Drill_Hand"
+base = "VR.Technique.Penguin_The_Hand"
+growth_type = "plus_z"
 manual = true
-event = "VictoryRoadDeluxe.penguin_drill_hand"
+event = "VictoryRoadDeluxe.Technique.Penguin_Drill_Hand"
 fail_event = "VictoryRoadDeluxe.penguin_drill_hand_fail"
-name.en = "Penguin the Drill Hand"
-name.es = "Mano de pingüinos taladro"
-name.fr = "Main de manchots foreurs"
-name.de = "Bohrpinguinhand"
-name.it = "Mano dei Pinguini Trivella"
-name.pt = "Mão de Pinguins-Broca"
-name.ja = "ペンギン・ザ・ドリルハンド"
-name.zh_hans = "钻头企鹅之手"
-name.zh_hant = "鑽頭企鵝之手"
-description.en = "Penguins burst from the hand, turn into\nspinning drills and stop the ball on purple jets."
-description.es = "Los pingüinos salen de la mano, se vuelven\ntaladros giratorios y frenan el balón con chorros morados."
-description.fr = "Des manchots jaillissent de la main, deviennent\ndes forets et arrêtent le ballon sur des jets violets."
-description.de = "Pinguine schießen aus der Hand, werden zu\nBohrern und stoppen den Ball mit violetten Düsen."
-description.it = "I pinguini escono dalla mano, diventano\ntrivelle rotanti e fermano il pallone con getti viola."
-description.pt = "Os pinguins saem da mão, tornam-se\nbrocas giratórias e travam a bola com jatos roxos."
-description.ja = "手から飛び出したペンギンが\nドリルに変身し、紫の噴射でボールを止める！"
-description.zh_hans = "企鹅从手中冲出化为旋转钻头，\n借紫色喷射挡住足球。"
-description.zh_hant = "企鵝從手中衝出化為旋轉鑽頭，\n藉紫色噴射擋住足球。"
+name = {
+  en = "Penguin the Drill Hand",
+  es = "Mano de pingüinos taladro",
+  fr = "Main de manchots foreurs",
+  de = "Bohrpinguinhand",
+  it = "Mano dei Pinguini Trivella",
+  pt = "Mão de Pinguins-Broca",
+  ja = "ペンギン・ザ・ドリルハンド",
+  zh_hans = "钻头企鹅之手",
+  zh_hant = "鑽頭企鵝之手",
+}
+description = {
+  en = "Penguins burst from the hand, turn into\nspinning drills and stop the ball on purple jets.",
+  es = "Los pingüinos salen de la mano, se vuelven\ntaladros giratorios y frenan el balón con chorros morados.",
+  fr = "Des manchots jaillissent de la main, deviennent\ndes forets et arrêtent le ballon sur des jets violets.",
+  de = "Pinguine schießen aus der Hand, werden zu\nBohrern und stoppen den Ball mit violetten Düsen.",
+  it = "I pinguini escono dalla mano, diventano\ntrivelle rotanti e fermano il pallone con getti viola.",
+  pt = "Os pinguins saem da mão, tornam-se\nbrocas giratórias e travam a bola com jatos roxos.",
+  ja = "手から飛び出したペンギンが\nドリルに変身し、紫の噴射でボールを止める！",
+  zh_hans = "企鹅从手中冲出化为旋转钻头，\n借紫色喷射挡住足球。",
+  zh_hant = "企鵝從手中衝出化為旋轉鑽頭，\n藉紫色噴射擋住足球。",
+}
+# The penguins and the effect object of Penguin the Drill Hand's cut-ins (Animations/penguin_drill_hand.toml), built
+# from the owner-approved preview (v10) by package.py in D:/agents/penguinhand; frozen built assets beside this file
+# (`_frozen_assets.tsv` beside the files (family `penguin_drill_hand`)):
+# - drill_penguins/: the penguins' motion in every cut: Penguin the Hand's choreography, a dive roll, the penguins
+#   growing into drills that spin about their long axis (the drill tip out of the head);
+# - ev63811200/: the hand's effect object ev63011200 with a steady purple jet behind each penguin and its white flash
+#   lowered;
+# - the penguins' model is the drill penguin of Penguin Volley (Models/ev63_81120, Characters/MoveModels/move_models.toml).
+effect_objects = [{ folder = "Effects/drill_penguins", game_path = "event/ev63/ev63_81120/ev63_81120_drill" }]
+
+# ---- ev63_81120 (success)
+# The event loads the hand's effect object as its own copy.
+# ---- ev63_81121 (fail)
+# The event loads the hand's effect object as its own copy.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63011200"]
+set = ["ev63011200", "common/effect/event/ev63/ev63811200/ev63811200.objbin"]
+
+# The penguin prop is the drill penguin model.
+# The penguin prop is the drill penguin model.
+[[add.event_command]]
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "ev63_81120"]
+
+# The penguins' motion comes from drill_penguins/ in every cut.
+# The penguins' motion comes from drill_penguins/ in every cut.
+[[add.event_command]]
+list = "evt"
+command = "CMD_D552FA5D"  # LOAD_ACTOR_MOTION
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[add.event_command]]
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0010"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0010", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[add.event_command]]
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0020"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0020", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[add.event_command]]
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0030"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0030", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[add.event_command]]
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0040"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0040", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.penguin_drill_hand_fail"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0050"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0050", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]

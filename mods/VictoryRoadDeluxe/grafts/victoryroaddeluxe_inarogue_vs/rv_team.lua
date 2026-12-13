@@ -45,7 +45,7 @@ do
             funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, a1, 0, @crc:_icon_em_e_dmy02@, @crc:icon_em_e_dmy02@, rogue_vs.emblem)
           end
           if rogue_vs.level > 0 then                 -- the level the run gives the rival (the engine sets it at kick-off)
-            for _, prim in ipairs({3038215778, 3097958688}) do
+            for _, prim in ipairs({@crc:num_chronicle_lv02@, 3097958688}) do
               local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, a1, 0, prim)
               if p then
                 funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, a1, 0, p, rogue_vs.level)

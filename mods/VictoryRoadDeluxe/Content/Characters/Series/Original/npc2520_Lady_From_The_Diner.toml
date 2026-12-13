@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · fire
 [[edit]]
-id = "npc2520"  # npc2520
+id = "npc2520"
 
-[edit.moves]
-who00930 = 13  # Heart Beat
-whd00340 = 20  # Volcano Cut
-who00800 = 30  # Ball Lightning
-whd00700 = 38  # Dawnrise
-
-[[edit.cards]]
-id = "npc2520"  # DF/MF · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 186, control = 194, technique = 190, pressure = 227, physical = 235, intelligence = 262, agility = 197, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Heart_Beat" = 13,
+  "VR.Technique.Volcano_Cut" = 20,
+  "VR.Technique.Ball_Lightning" = 30,
+  "VR.Technique.Dawnrise" = 38,
+}

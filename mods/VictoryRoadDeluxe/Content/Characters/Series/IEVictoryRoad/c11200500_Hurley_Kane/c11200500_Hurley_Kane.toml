@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hurley_Kane@Victory_Road"
+tags = ["striker", "speedster"]
+
+[edit.base]
+birthday = { month = 7, day = 3 }
+
+[edit.model]
+colours = { hair = "#DC9C90", face = "#B3775D", iris = "#262A36", skin = "#B3775D" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 274, control = 182, technique = 208, pressure = 231, physical = 232, intelligence = 258, agility = 167, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Tsunami_Boost" = 1,
+  "VR.Technique.The_Typhoon" = 1,
+  "VR.Technique.Whirlpool" = 21,
+  "VR.Technique.Perfect_Tower" = 69,
+}
+
+[edit.passive]
+name = {
+  en = "Final Minutes Reinforcement",
+  es = "Refuerzo en los últimos minutos",
+  fr = "Renfort des Dernières Minutes",
+  de = "Verstärkung für die Schlussminuten",
+  it = "Rinforzo degli Ultimi Minuti",
+  pt = "Reforço nos Minutos Finais",
+  ja = "終盤の増援",
+  zh_hans = "最后几分钟的增援",
+  zh_hant = "最後幾分鐘的增援",
+}
+effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

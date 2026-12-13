@@ -1,32 +1,14 @@
 -- ===== EVT victoryroaddeluxe_player_page plate BEGIN =====
 ;(function()
 @HOST@
-@COMMON@
+VictoryRoadDeluxe.player_page_part_common()   -- Patches/all/101_player_page_part_common.lua
 end)()
 ;(function()
-  for _, fname in ipairs((VictoryRoadDeluxe.PLAYER_PAGE_HOST == nil or VictoryRoadDeluxe.PLAYER_PAGE_HOST.pages ~= false)
-      and {"ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId"} or {}) do
-    -- This wrap chains the page_change of every declared page, so a page does not wrap the page change itself.
-    if VRFW.player_pages ~= nil then
-      VRFW.player_pages.set_page_change_owner("VictoryRoadDeluxe")
-    end
-    VRFW.host.wrap(fname, function(cur)
-      return function(a1, a2, ...)
-        local call = cur
-        local P = VRFW.player_pages
-        if type(P) == "table" and type(P.resolve) == "function" then
-          for _, d in ipairs(P.resolve()) do
-            if type(d.page_change) == "function" then
-              local under, change = call, d.page_change
-              call = function(b1, b2, ...)
-                return change(fname, under, b1, b2, ...)
-              end
-            end
-          end
-        end
-        return call(a1, a2, ...)
-      end
-    end)
+  -- The page_change of every declared page runs around the plate's page changes (VRFW.player_pages, once per menu).
+  -- Set here, before the plate's own wraps of the same functions below (G.filled, the page type it maps), so those run
+  -- first and the declared pages' hooks after them.
+  if (VictoryRoadDeluxe.PLAYER_PAGE_HOST == nil or VictoryRoadDeluxe.PLAYER_PAGE_HOST.pages ~= false) and VRFW.player_pages ~= nil then
+    VRFW.player_pages.chain_page_changes()
   end
 end)()
 VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
@@ -94,10 +76,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.M_PARAM = {62066836, 2595897646}
   G.M_POLY = {3874402962, 2948969189}    -- soccer11_07: _graph01, _parameter_base_icon01
   G.SLANT = @crc:victoryroaddeluxe_page_slant@
-  -- The rarity banner mesh and node of the header layout on the slant copy.
-  G.SLANT_RARITY = @crc:_player_rarity01@
-  -- The rarity banner is kept out of reach.
-  G.SLANT_RARITY_NODE = 1457835367
+  -- The rarity banner mesh and node of the header layout on the slant copy (the framework's header row), kept out of reach.
+  G.SLANT_RARITY, G.SLANT_RARITY_NODE = VRFW.ui_plates.header_row.RARITY.MESH, VRFW.ui_plates.header_row.RARITY.NODE
   G.HIDDEN_SCALE = 0.01
   G.DOTS = @crc:victoryroaddeluxe_page_dots@
   G.DOT_TRACE = {[0] = @crc:victoryroaddeluxe_page_dots0@, @crc:victoryroaddeluxe_page_dots1@,
@@ -115,6 +95,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.M_DOT_OFF1, G.M_DOT_ON1 = @crc:_page01_off@, @crc:_page01_on@
   G.DOTS_HIDE = {@crc:_page02_off@, @crc:_page03_off@, @crc:_page04_off@}
   G.hdl = G.hdl or nil
+  G.hostHid = G.hostHid or false         -- the screen hid the plate: no player shown (G.host_subject)
   G.rateInit = {}
   -- Equipamiento (type 0).
   G.EQUIP = 2994084190                   -- soccer11_08_formation_chara_equip_item
@@ -137,7 +118,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.SK_TEXT = @crc:_text_sp01@
   G.FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@
   G.SP_FRAME = @crc:hp_base01@
-  -- The mod's own page atlas (Interface/Images/PlayerPage/image.toml).
+  -- The mod's own page atlas (Features/PlayerPage/Images/image.toml).
   G.TX_OWN = VRFW.crc32("#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx")
   G.M_ARROWS = {@crc:_arrow01_l@, @crc:_arrow01_r@}
   G.EQUIP_SCALE = 0.72                   -- 409 px wide (inside the white card)
@@ -214,7 +195,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The layers the screen opens for this block (the host's `screen_layers`, default group flags) are open whenever their
   -- group is and closed with the screen: a layer opened by hand was outside the screen's close and held the closing
   -- screen for ever (free match list, 2026-12-04). An instance the block has not used is hidden: VRFW.paint hides it at
-  -- its setup (the item card's layers hide themselves, parts/item_card_layers.lua). Ready shows an instance at its first
+  -- its setup (the item card's layers hide themselves, Patches/all/101_player_page_part_item_card_layers.lua). Ready shows an instance at its first
   -- use, as the open by hand did; the host's close hides the used ones again (G.host_close_ours).
   G.SCREEN = {}                           -- layer -> true for the host's screen_layers
   G.PAINTED = {}                          -- layer -> true for those VRFW.paint hides (not the item card's)
@@ -335,35 +316,40 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return true
   end
 
-@PP_BAND@
+  -- The pieces: lazy libraries (Patches/all/101_player_page_part_<piece>.lua), each installed here with the
+  -- block's own helpers; a menu loads the bytecode of the pieces its block installs only.
+  local E = {C = C, Log = Log, On = On, Exists = Exists, Opened = Opened, Ready = Ready, PlayerPageWrap = PlayerPageWrap, Cmd = Cmd, Pack = Pack}
+  VictoryRoadDeluxe.player_page_part_band(E)
 
-@PP_DOTS@
+  VictoryRoadDeluxe.player_page_part_dots(E)
 
-@PP_MOVES@
+  VictoryRoadDeluxe.player_page_part_moves(E)
 
-@PP_MOD_PAGES@
+  VictoryRoadDeluxe.player_page_part_mod_pages(E)
 
-@PP_PASSIVES@
+  VictoryRoadDeluxe.player_page_part_passives(E)
 
-@PP_OWN_PASSIVE_CARD@
+  VictoryRoadDeluxe.player_page_part_own_passive_card(E)
 
-@PP_OWN_PASSIVE_LEVELS@
+  VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
 
-@PP_HOST_CHART@
+  VictoryRoadDeluxe.player_page_part_host_chart(E)
 
-@PP_EMPTY_EQUIPMENT@
+  VictoryRoadDeluxe.player_page_part_empty_equipment(E)
 
-@PP_STAT_ROWS@
+  VictoryRoadDeluxe.player_page_part_stat_rows(E)
 
-@PP_DECOR@
+  VictoryRoadDeluxe.player_page_part_decor(E)
 
-@PP_GAUGE_COPIES@
+  VictoryRoadDeluxe.player_page_part_gauge_copies(E)
 
-@PP_POINTER@
+  VictoryRoadDeluxe.player_page_part_pointer(E)
 
-@PP_FORMS@
+  VictoryRoadDeluxe.player_page_part_forms(E)
 
-@PP_STAT_RADAR@
+  VictoryRoadDeluxe.player_page_part_stat_radar(E)
+  -- the pieces' functions the block itself calls
+  local HidePoly, Decor, BarsVisible = E.HidePoly, E.Decor, E.BarsVisible
 
   -- True while the page model's camera is zoomed past the page framing (plate_model M.zoomed).
   function G.model_zoomed()
@@ -400,7 +386,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.ptype = ptype
     VictoryRoadDeluxe.PAGE_MODEL_PAGE_OK = true                -- the model on every page, behind the content
     VictoryRoadDeluxe.PAGE_MODEL_PAGE_FORMS = (ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)   -- the stick turn and zoom on PERFIL
-    pcall(G.form_key_set, "page")          -- the chosen form stays across pages (parts/forms.lua)
+    pcall(G.form_key_set, "page")          -- the chosen form stays across pages (Patches/all/101_player_page_part_forms.lua)
     pcall(G.form_follow, "page")
     local desc, stats, moves = ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE, ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE, ptype == 1
     if desc or stats then
@@ -414,7 +400,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       Cmd(C.MESH, G.PAGE, m, false, 0)
     end
     HidePoly()
-    G.try("passive_refresh")             -- the passives page's strips on or off (parts/passives.lua)
+    G.try("passive_refresh")             -- the passives page's strips on or off (Patches/all/101_player_page_part_passives.lua)
     if stats then
       G.try("chart_ink")                 -- the fill before this page change ran under the last page: no ink then
     end
@@ -645,7 +631,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         if okv then
           G.vals = G.override or v
           pcall(G.read_tops, a3)
-          G.try("stat_radar_graph", a1, a2, a3, rest)   -- the Miximax chart's gains and numbers (parts/stat_radar.lua)
+          G.try("stat_radar_graph", a1, a2, a3, rest)   -- the Miximax chart's gains and numbers (Patches/all/101_player_page_part_stat_radar.lua)
         end
         pcall(HidePoly)
         pcall(G.bars)
@@ -664,7 +650,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         pcall(G.slant_fill)
         pcall(G.type_tag_fill, a3)   -- the type tag's word follows the shown player
         G.try("own_passive_card_refresh")
-        G.try("own_passive_card")    -- the own passive card follows the player at once, as the header does
+        if not G.hostHid then
+          G.try("own_passive_card")  -- the own passive card follows the player at once, as the header does
+        end
       end
       return table.unpack(r, 1, r.n)
     end
@@ -887,6 +875,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   function G.frame_layout()
     if G.H.pages then
       G.try("empty")
+      if G.hostHid then
+        return                         -- the screen hid the plate: no piece is drawn for its last player (G.subject_off)
+      end
     end
     -- the six-sense decoration _sixth_base01 off on every page and on the hosts' status base
     if On() and Exists(G.STATUS) and Opened(G.STATUS, 0) == true then
@@ -901,7 +892,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       Cmd(C.VIS, G.BUILD_GUIDE, 0, false)
     end
     if G.H.pages then
-      G.try("mod_pages")              -- pages other mods declare, placed with the layout (parts/mod_pages.lua)
+      G.try("mod_pages")              -- pages other mods declare, placed with the layout (Patches/all/101_player_page_part_mod_pages.lua)
     end
     if not On() then
       return
@@ -915,16 +906,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.try("dots")
       G.try("equip")
       G.try("moves")
-      G.try("passive_sub_page_dots")   -- the passives page's sub-page dots (its rows are painted on events: parts/passives.lua)
-      G.try("own_passive_card")   -- the own passive card on the sixth sense page (parts/own_passive_card.lua)
+      G.try("passive_sub_page_dots")   -- the passives page's sub-page dots (its rows are painted on events: Patches/all/101_player_page_part_passives.lua)
+      G.try("own_passive_card")   -- the own passive card on the sixth sense page (Patches/all/101_player_page_part_own_passive_card.lua)
       G.try("stat_radar_step")
       G.try("form_badge")
     else
       G.try("host_numbers")
     end
-    if not G.keep_radar() then
-      pcall(HidePoly)
-    end
+    pcall(HidePoly)
     if G.ptype ~= nil then
       pcall(Description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
     end
@@ -934,6 +923,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.FRAME_HOOK = G.H.frame_hook
   end
   PlayerPageWrap(G.FRAME_HOOK, G.frame_wrap)
+  -- The screen that shows the plate tells it when it hides it for no player and when it shows a player again
+  -- (plate_subject.lua in the team dock, its formation and the formation screen): one event per cursor change.
+  if G.H.pages then
+    VRFW.host.install_at_init(function()
+      VRFW.menu_event.on(VictoryRoadDeluxe.PLATE_SUBJECT_EVENT, VRFW.crc32(VictoryRoadDeluxe.PLATE_KEY_MENU),
+        "VictoryRoadDeluxe.player_page.subject", G.host_subject)
+    end)
+  end
   if not G.H.pages then
     for _, fname in ipairs({"OnBack", "FuncOnBack"}) do
       PlayerPageWrap(fname, function(orig)
@@ -959,7 +956,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       if G.H.pages and On() then
         pcall(G.fill_wait_opened, a1, a2)     -- hidden until the page's first page change (G.filled)
       end
-      if a1 == G.PAGE and G.H.pages then      -- the page is up: the form key and badge live (parts/forms.lua)
+      if a1 == G.PAGE and G.H.pages then      -- the page is up: the form key and badge live (Patches/all/101_player_page_part_forms.lua)
         G.visit_start("page open")
         G.pageUp = true
         pcall(G.form_key_set, "page opened")
@@ -996,15 +993,16 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The item card pieces exist only on a host without pages that declares an item card (the equipment port).
   G.HAS_ITEM_CARD = IC ~= nil
   if IC ~= nil then
-@PP_ITEM_CARD@
+  E.G, E.IC = G, IC
+  VictoryRoadDeluxe.player_page_part_item_card(E)
 
-@PP_ITEM_CARD_LAYERS@
+  VictoryRoadDeluxe.player_page_part_item_card_layers(E)
 
-@PP_ITEM_CARD_EFFECT@
+  VictoryRoadDeluxe.player_page_part_item_card_effect(E)
 
-@PP_ITEM_CARD_STAT_ROWS@
+  VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
 
-@PP_ITEM_CARD_SHOW@
+  VictoryRoadDeluxe.player_page_part_item_card_show(E)
   end
 
   if G.H.pages then

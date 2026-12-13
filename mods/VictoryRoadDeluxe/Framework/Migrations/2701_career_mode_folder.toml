@@ -1,0 +1,45 @@
+type = "VRFW.Framework.Migration"
+# Career Mode keeps its data in its own mode folder (owner 2026-12-10, docs/framework/save-slots.md «Game mode folders»):
+# modloader_saves\global\VictoryRoadDeluxe\Modes\CareerMode\. The careers made global on 2026-12-10 (career_<k>.json
+# beside the mod's other global files, the global keys career_summary_<k>, career_active, careers_moved) come into it:
+# each career is copied, then its old file is deleted, and the career keys of the mod's global key file move. A career
+# already in the folder is never replaced. The runner keeps a copy of every file it changes or deletes
+# ({state}\migration_backups, docs/framework/migrations.md), so no other copy is kept.
+number = 2701
+id = "VictoryRoadDeluxe.career_mode_folder"
+description = "Career Mode's careers move into its own mode folder"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "copy_file"
+from = "{saves}/global/VictoryRoadDeluxe/career_*.json"
+to = "{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/career_*.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_key_to_file"
+file = "{saves}/global/VictoryRoadDeluxe.json"
+to_file = "{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/mode.json"
+from = 'data."career_summary_*"'
+to = 'values."career_summary_*"'
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_key_to_file"
+file = "{saves}/global/VictoryRoadDeluxe.json"
+to_file = "{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/mode.json"
+from = "data.career_active"
+to = "values.career_active"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_key_to_file"
+file = "{saves}/global/VictoryRoadDeluxe.json"
+to_file = "{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/mode.json"
+from = "data.careers_moved"
+to = "values.careers_moved"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{saves}/global/VictoryRoadDeluxe/career_*.json"

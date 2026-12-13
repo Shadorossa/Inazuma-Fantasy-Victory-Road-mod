@@ -1,112 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_orion_07_bb"
 name_text = "orion_asia_brigade"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "s24g001", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ORION_07"]
-roster = "exact"
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "legend_orion_07_kit"
-emblem = "em581001"
-tactics = ["wht30430", "wht30260", "wht30060"]
+emblem = "VR.Crest.Orion_Asia_Brigade"
+tactics = ["VR.Technique.Great_Wall_Of_No_End", "VR.Technique.Sandstorm_Skid", "VR.Technique.Perfect_Zone_Press"]
 skills = []
-stadium = "s24g001"
-
-[[add.member]]
-card = "c08060010"
-moves = { whk01690 = 1, whk00290 = 1, whk00840 = 1, whk00880 = 1, wap01002 = 1 }  # Fantastic Save, Flame Breath, Shot Stopper, Capable Hands, Keeper's Grit
-grades = [4, 3, 2, 2, -1, -1]
-
-[[add.member]]
-card = "c08050030"
-moves = { who00800 = 1, whd01580 = 1, who00410 = 1, whd00480 = 1, wap01003 = 1 }  # Ball Lightning, Red Hot Shower, Warp Drive, Ignited Steal, Ironclad Guardian
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08060040"
-moves = { whd01590 = 1, whd00910 = 1, whd00740 = 1, whd00200 = 1, wap01003 = 1 }  # Last Lion of Defence, Wall of Atlantis, Runaway Train, Mega Quake, Ironclad Guardian
-grades = [3, 2, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c08030120"
-moves = { whd00020 = 1, who00770 = 1, who00580 = 1, whs01170 = 1, wap01004 = 1 }  # Killer Slide, Pyroclastic, Liar Shot, Gunshot, Elemental Catalyst
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08020080"
-moves = { whd00610 = 1, whd00310 = 1, who00460 = 1, whd00340 = 1, wap01003 = 1 }  # Racing Flame, Dual Storm, Flame Veil, Volcano Cut, Ironclad Guardian
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c08040100"
-number = 6
-captain = true
-moves = { whs03300 = 1, who00820 = 1, who01310 = 1, who00830 = 1, wap01004 = 1 }  # Hollow Blare, Warp Step, Diffusal Chord, Fugue Wave, Elemental Catalyst
-grades = [2, 1, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c08040110"
-number = 7
-moves = { whs03300 = 1, who00820 = 1, who01310 = 1, whs00650 = 1, wap01004 = 1 }  # Hollow Blare, Warp Step, Diffusal Chord, Gungnir, Elemental Catalyst
-grades = [3, 2, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c08060090"
-moves = { whs03340 = 1, whs03350 = 1, who00030 = 1, whd00220 = 1, wap01004 = 1 }  # Avenging Eagle, Crack Shot, Whirlwind Twister, About Face, Elemental Catalyst
-grades = [3, 1, 3, 2, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c08020010"
-number = 9
-moves = { whs03310 = 1, whs03200 = 1, whd00110 = 1, whs02470 = 1, wap01001 = 1 }  # Bullseye Blaze, Bull Rush, Horn Train, Rapid Fire, Burning Overdrive
-grades = [2, 2, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c08030032"
-number = 10
-moves = { whs03130 = 1, whd00710 = 1, who00650 = 1, whs02020 = 1, mode_change_c08030032_legend = 1 }  # Time Trance, Duskfall, Devil Ball, Dimensional Deluge, Graceful Guise Mode
-
-[[add.member]]
-slot = 10
-card = "c08050110"
-moves = { whs03190 = 1, who00670 = 1, whs01510 = 1, whs00790 = 1, wap01001 = 1 }  # Flaming Firebird, Pyrokinetic, Bouncing Bomb, Atomic Flare, Burning Overdrive
-grades = [1, -1, 3, -1, -1, -1]
-
-[[add.member]]
-card = "c08050010"
-moves = { whk01540 = 1, whk00350 = 1, whk00830 = 1, whk00770 = 1, wap01002 = 1 }  # Sun Block, Double Rocket, Power Spike, Close Counter, Keeper's Grit
-grades = [3, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08040010"
-moves = { whk01670 = 1, whk00270 = 1, whk00810 = 1, whk00790 = 1, wap01002 = 1 }  # Behind Bars, Aurora Curtain, Somersault Stamp, Crystal Barrier, Keeper's Grit
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08040120"
-moves = { whs03300 = 1, who00590 = 1, who00320 = 1, whs02440 = 1, wap01001 = 1 }  # Hollow Blare, Air Ride, Bubble Gum, Parkour Power, Burning Overdrive
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08030010"
-moves = { whs01600 = 1, who00500 = 1, who00650 = 1, whs03200 = 1, wap01001 = 1 }  # Dinosaur Roar, Heel Drop, Devil Ball, Bull Rush, Burning Overdrive
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c08020040"
-moves = { whd00110 = 1, who00070 = 1, who00040 = 1, whs03310 = 1, wap01004 = 1 }  # Horn Train, Scorching Tackle, Illusory Ball, Bullseye Blaze, Elemental Catalyst
-grades = [2, -1, -1, 2, -1, -1]
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
+captain = "VR.Character.Samba_Sokolov"
+members = [
+  { card = "VR.Character.Bruce_Lau", techniques = { "VR.Technique.Fantastic_Save" = { level = 1, grade = 4 }, "VR.Technique.Flame_Breath" = { level = 1, grade = 3 }, "VR.Technique.Shot_Stopper" = { level = 1, grade = 2 }, "VR.Technique.Capable_Hands" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Merlin_Al_Yaman", techniques = { "VR.Technique.Ball_Lightning" = { level = 1, grade = 2 }, "VR.Technique.Red_Hot_Shower" = { level = 1, grade = 2 }, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Sammo_Tong", techniques = { "VR.Technique.Last_Lion_Of_Defence" = { level = 1, grade = 3 }, "VR.Technique.Wall_Of_Atlantis" = { level = 1, grade = 2 }, "VR.Technique.Runaway_Train" = 1, "VR.Technique.Mega_Quake" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Lu_Jiver", techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 2 }, "VR.Technique.Pyroclastic" = { level = 1, grade = 2 }, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Gunshot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Suna_Bey_Bull", techniques = { "VR.Technique.Racing_Flame" = { level = 1, grade = 2 }, "VR.Technique.Dual_Storm" = { level = 1, grade = 1 }, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Samba_Sokolov", slot = 6, number = 6, techniques = { "VR.Technique.Hollow_Blare" = { level = 1, grade = 2 }, "VR.Technique.Warp_Step" = { level = 1, grade = 1 }, "VR.Technique.Diffusal_Chord" = { level = 1, grade = 2 }, "VR.Technique.Fugue_Wave" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Tango_Ahmedov", slot = 5, number = 7, techniques = { "VR.Technique.Hollow_Blare" = { level = 1, grade = 3 }, "VR.Technique.Warp_Step" = { level = 1, grade = 2 }, "VR.Technique.Diffusal_Chord" = 1, "VR.Technique.Gungnir" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jimmy_Wongfu", slot = 7, techniques = { "VR.Technique.Avenging_Eagle" = { level = 1, grade = 3 }, "VR.Technique.Crack_Shot" = { level = 1, grade = 1 }, "VR.Technique.Whirlwind_Twister" = { level = 1, grade = 3 }, "VR.Technique.About_Face" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Baek_Bull_Wo", slot = 9, number = 9, techniques = { "VR.Technique.Bullseye_Blaze" = { level = 1, grade = 2 }, "VR.Technique.Bull_Rush" = { level = 1, grade = 2 }, "VR.Technique.Horn_Train" = { level = 1, grade = 2 }, "VR.Technique.Rapid_Fire" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Seth_Bael@Orion_3", slot = 8, number = 10, techniques = { "VR.Technique.Time_Trance" = 1, "VR.Technique.Duskfall" = 1, "VR.Technique.Devil_Ball" = 1, "VR.Technique.Dimensional_Deluge" = 1, "VR.ModeChange.Graceful_Guise_Mode_Legend" = 1 } },
+  { card = "VR.Character.Perry_Al_Surah", slot = 10, techniques = { "VR.Technique.Flaming_Firebird" = { level = 1, grade = 1 }, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bouncing_Bomb" = { level = 1, grade = 3 }, "VR.Technique.Atomic_Flare" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Falcon_Al_Saqir", techniques = { "VR.Technique.Sun_Block" = { level = 1, grade = 3 }, "VR.Technique.Double_Rocket" = 1, "VR.Technique.Power_Spike" = 1, "VR.Technique.Close_Counter" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Bolero_Salimov", techniques = { "VR.Technique.Behind_Bars" = { level = 1, grade = 2 }, "VR.Technique.Aurora_Curtain" = 1, "VR.Technique.Somersault_Stamp" = 1, "VR.Technique.Crystal_Barrier" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Cancan_Popov", techniques = { "VR.Technique.Hollow_Blare" = { level = 1, grade = 2 }, "VR.Technique.Air_Ride" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Parkour_Power" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Serge_Atanas", techniques = { "VR.Technique.Dinosaur_Roar" = { level = 1, grade = 2 }, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Devil_Ball" = 1, "VR.Technique.Bull_Rush" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Seok_Tel_Bull", techniques = { "VR.Technique.Horn_Train" = { level = 1, grade = 2 }, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Bullseye_Blaze" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+]

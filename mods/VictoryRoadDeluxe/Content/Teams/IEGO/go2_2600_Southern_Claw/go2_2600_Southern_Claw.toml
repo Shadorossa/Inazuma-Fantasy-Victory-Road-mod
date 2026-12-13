@@ -1,67 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_2600_bb"
 name_text = "southern_claw"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s38g001"
+stadium_fallback = "VR.Stadium.Shifting_Sands_Arena"
 stadium_image = "ev_chronicle_img/ev_ch_s38g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s38g001", image = "ev_chronicle_img/ev_ch_s38g001_0101.g4tx", image_name = "ev_ch_s38g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_2600"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Shifting_Sands_Arena", image = "ev_chronicle_img/ev_ch_s38g001_0101.g4tx", image_name = "ev_ch_s38g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Southern_Claw"]
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "ie2_rika_l06_home"
-emblem = "em040025"
-tactics = ["wht30360", "wht10010", "wht20080"]
+emblem = "VR.Crest.Southern_Claw"
+tactics = ["VR.Technique.Veil_Of_Light", "VR.Technique.Bull_Horns", "VR.Technique.Roar_Of_Resolve"]
 skills = []
-stadium = "s38g001"
-
-[[add.member]]
-card = "c04015210"
-moves = { whk00750 = 1, whs01540 = 1, whk00870 = 1, rhk10030 = 1, wkk00790 = 1 }  # Fingers of Gaia, Ballista Barrage, Snakebite, Mighty Save, Loverette
-
-[[add.member]]
-card = "c04015220"
-moves = { who00720 = 1, whd01230 = 1, whd00900 = 1, rhd10050 = 1, wsd000160 = 1 }  # Dragster, Fancy-Footwork, Mystic Mist, Rolling Steal, Ratel Totem
-
-[[add.member]]
-card = "c04015230"
-moves = { who01190 = 1, whd00020 = 1, whd01000 = 1, wsd000040 = 1 }  # Low Scythe Slice, Killer Slide, Tesla Coil, Fox Totem
-
-[[add.member]]
-card = "c04015240"
-moves = { whd01080 = 1, whd00580 = 1, whd00500 = 1, wkd00890 = 1 }  # Overnight Fortress, Desert Blast, Whirlwind Force, Zhuque
-
-[[add.member]]
-card = "c04015250"
-moves = { whd00740 = 1, whs01960 = 1, whd01280 = 1, who00020 = 1, wsd000290 = 1 }  # Runaway Train, Jurassic Jaws, Center Scythe Slice, Flurry Dash, Kulupe Totem
-
-[[add.member]]
-card = "c04015260"
-captain = true
-moves = { who00860 = 1, who00830 = 1, whd00870 = 1, wkk00660 = 1 }  # Seal Matrix, Fugue Wave, Solar Surprise, Cychr
-
-[[add.member]]
-card = "c04015270"
-moves = { who00930 = 1, who01010 = 1, whs00600 = 1, who01050 = 1, wso000440 = 1 }  # Heart Beat, Swallow Counter, Legendary Wolf, In-Line Stampede, Brachias Totem
-
-[[add.member]]
-card = "c04015280"
-moves = { whd00820 = 1, who00860 = 1, who00830 = 1, whs01600 = 1, wko00070 = 1 }  # Slice and Dice, Seal Matrix, Fugue Wave, Dinosaur Roar, Leon
-
-[[add.member]]
-card = "c04015290"
-moves = { whd01080 = 1, who01180 = 1, whs01750 = 1, who00830 = 1, wso000150 = 1 }  # Overnight Fortress, Desert Drift, Dragon's Tail, Fugue Wave, Grizzly Totem
-
-[[add.member]]
-card = "c04015300"
-moves = { who00740 = 1, who00870 = 1, who00040 = 1, whs00990 = 1, wks00410 = 1 }  # Easy Breezy, Acrobatic Keep, Illusory Ball, The Typhoon, Roc
-
-[[add.member]]
-card = "c04015310"
-moves = { who00790 = 1, whs01960 = 1, who00780 = 1, whs02030 = 1, wss000390 = 1 }  # Criss-Cross, Jurassic Jaws, Blast Mine, Gaussian Goal, Silver Wolf Totem
+stadium = "VR.Stadium.Shifting_Sands_Arena"
+captain = "VR.Character.Cirrus_Whisp"
+members = [
+  { card = "VR.Character.Xavier_Shotwell", techniques = { "VR.Technique.Fingers_Of_Gaia" = 1, "VR.Technique.Ballista_Barrage" = 1, "VR.Technique.Snakebite" = 1, "VR.Technique.Mighty_Save" = 1, "VR.Keshin.Loverette" = 1 } },
+  { card = "VR.Character.Crimson_Wiseman", techniques = { "VR.Technique.Dragster" = 1, "VR.Technique.Fancy_Footwork" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Rolling_Steal" = 1, "VR.Totem.Ratel" = 1 } },
+  { card = "VR.Character.Linden_Haregrove", techniques = { "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Totem.Fox" = 1 } },
+  { card = "VR.Character.Jared_Dapplegrey", techniques = { "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Desert_Blast" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Keshin.Zhuque" = 1 } },
+  { card = "VR.Character.Keith_Wellington", techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Jurassic_Jaws" = 1, "VR.Technique.Center_Scythe_Slice" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Totem.Kulupe" = 1 } },
+  { card = "VR.Character.Cirrus_Whisp", techniques = { "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Keshin.Cychr" = 1 } },
+  { card = "VR.Character.Gamal_Everlast", techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Legendary_Wolf" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Totem.Brachias" = 1 } },
+  { card = "VR.Character.Sandy_Dryhill", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Keshin.Leon" = 1 } },
+  { card = "VR.Character.Dryden_Zephyr", techniques = { "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Desert_Drift" = 1, "VR.Technique.Dragons_Tail" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Totem.Grizzly" = 1 } },
+  { card = "VR.Character.Solomon_Roundhay", techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.The_Typhoon" = 1, "VR.Keshin.Roc" = 1 } },
+  { card = "VR.Character.Harry_Dwind", techniques = { "VR.Technique.Criss_Cross" = 1, "VR.Technique.Jurassic_Jaws" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Gaussian_Goal" = 1, "VR.Totem.Silver_Wolf" = 1 } },
+]

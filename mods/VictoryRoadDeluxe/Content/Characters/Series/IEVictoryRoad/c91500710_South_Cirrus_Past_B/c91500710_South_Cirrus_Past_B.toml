@@ -1,94 +1,77 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_415"  # index number 415, retail row c11500710
-template = "stan_proud"
-icon = "c11500710"
-row = "c91500710"
-voice = "none"
+id = "Npc_Face_415"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_40"
 short_name_text = "VictoryRoadDeluxe.chara_face_40"
 upper_name_text = "VictoryRoadDeluxe.chara_face_40"
 model = "c11500710"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11500710"
+colours = { hair = "#3F4543", face = "#FECAA5", iris = "#6B6243", skin = "#FECAA5", zones = { face = "c11500710_face.png", hair = "c11500710_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_415_card"
-from = "c01000030"
+from = "VR.Character.Jack_Wallside@IE1"
 rank = 3
 element = "mountain"
 position = "df"
 sub_position = "df"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91500710"  # npc_face_415
-hair = "#3F4543"
-face = "#FECAA5"
-iris = "#6B6243"
-skin = "#FECAA5"
-zones = { face = "c11500710_face.png", hair = "c11500710_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_40"
-text.en = "South Cirrus (Past) B"
-text.es = "South Cirrus (pasado) B"
-text.fr = "Nagumohara (passé) B"
-text.de = "South Cirrus (früher) B"
-text.it = "South Cirrus (passato) B"
-text.pt = "Nagumohara (passado) B"
-text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｂ"
-text.zh_hans = "过去的南云原B"
-text.zh_hant = "過去的南雲原B"
+text = {
+  en = "South Cirrus (Past) B",
+  es = "South Cirrus (pasado) B",
+  fr = "Nagumohara (passé) B",
+  de = "South Cirrus (früher) B",
+  it = "South Cirrus (passato) B",
+  pt = "Nagumohara (passado) B",
+  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｂ",
+  zh_hans = "过去的南云原B",
+  zh_hant = "過去的南雲原B",
+}
 
 # South Cirrus Past B: own stats and own passive Cirrus Wall (owner 2026-12-03): with a mountain teammate: his block power +6 %
+# cards.stats: own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 kick, -8 agility)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_415"
+id = "VictoryRoadDeluxe.Character.Npc_Face_415"
+tags = ["wall", "veteran"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_415_card"
-growth = "normal"
-stats = { kick = 70, control = 211, technique = 221, pressure = 273, physical = 256, intelligence = 320, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 kick, -8 agility)
+[edit.param]
+stats = { kick = 70, control = 211, technique = 221, pressure = 273, physical = 256, intelligence = 320, agility = 193, freedom = 139 }
+rank = 0
 
 [edit.passive]
-id = "cirrus_wall"
-name.en = "Cirrus Wall"
-name.es = "Muro Cirrus"
-name.fr = "Mur Cirrus"
-name.de = "Cirrus-Mauer"
-name.it = "Muro Cirrus"
-name.pt = "Muro Cirrus"
-name.ja = "シーラスの壁"
-name.zh_hans = "卷云之墙"
-name.zh_hant = "捲雲之牆"
-icon = "VictoryRoadDeluxe.passive_block_self_present"
-when = "with:mountain"
-block_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_415"
-tags = ["wall", "veteran"]
+name = {
+  en = "Cirrus Wall",
+  es = "Muro Cirrus",
+  fr = "Mur Cirrus",
+  de = "Cirrus-Mauer",
+  it = "Muro Cirrus",
+  pt = "Muro Cirrus",
+  ja = "シーラスの壁",
+  zh_hans = "卷云之墙",
+  zh_hant = "捲雲之牆",
+}
+effects = { block_power = "+6%", if = { on_pitch = "mountain" } }

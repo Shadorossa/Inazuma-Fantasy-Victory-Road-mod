@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie3_19"
-key = "evt_te_328085"
-
-[[edit]]
-id = "cro_ie3_own_fbtl_cro03_190_010"
-
-[[edit.member]]  # Lv 126 (retail 41)
-patch = true
-level_offset = 2
-moves = { whk00010 = 1, whk00440 = 1, whk00510 = 1, whk00500 = 1, whk00550 = 1, whs01220 = 1 }  # God Hand, Fist of Justice, Hammer of Fury, Dimensional Hand, God Catch, Jet Stream
-
-[[edit.member]]  # Lv 125 (retail 40)
-patch = true
-level_offset = 1
-moves = { whd00010 = 1, whd00680 = 1 }  # The Wall, The Mountain
-
-[[edit.member]]  # Lv 124 (retail 39)
-patch = true
-level_offset = 0
-moves = { rhd10010 = 1 }  # Feint Play
-
-[[edit.member]]  # Lv 125 (retail 40)
-patch = true
-level_offset = 1
-moves = { who00020 = 1, whs00370 = 1, who00530 = 1, whs01000 = 1, whs01120 = 1 }  # Flurry Dash, Fire Rooster, Wind God's Dance, Whirlwind Drop, The Hurricane
-
-[[edit.member]]  # Lv 124 (retail 39)
-patch = true
-level_offset = 0
-moves = { who00050 = 1, who00250 = 1 }  # Dash Accelerator, Deceptor Dribble
-
-[[edit.member]]  # Lv 124 (retail 39)
-patch = true
-level_offset = 0
-moves = { rho10020 = 1 }  # Crosscut Feint
-
-[[edit.member]]  # Lv 125 (retail 40)
-patch = true
-level_offset = 1
-moves = { whs00210 = 1, whd00050 = 1 }  # Cross Drive, Quick Draw
-
-[[edit.member]]  # Lv 124 (retail 39)
-patch = true
-level_offset = 0
-moves = { who00080 = 1, whs00150 = 1 }  # Zigzag Spark, Rolling Kick
-
-[[edit.member]]  # Lv 124 (retail 39)
-patch = true
-level_offset = 0
-moves = { whs00070 = 1, rho10050 = 1, who00040 = 1 }  # Grenade Shot, Feint Dash, Illusory Ball
-
-[[edit.member]]  # Lv 125 (retail 40)
-patch = true
-level_offset = 1
-moves = { whs00060 = 1, whs00830 = 1, whs01030 = 1 }  # Dragon Crash, Wyvern Crash, Dragon Slayer
-
-[[edit.member]]  # Lv 126 (retail 41)
-patch = true
-level_offset = 2
-moves = { whs00030 = 1, who00070 = 1, whs00450 = 1, whs00950 = 1, whs01180 = 1, whs01230 = 1 }  # Fire Tornado, Scorching Tackle, Fireball Storm, Cross Fire, Fireball Screw, Grand Fire
+based_on = "VR.Team.Graduation_Team_A"
+changes = [
+  { card = "VR.Character.Mark_Evans@IE1", level = "+2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Fist_Of_Justice" = 1, "VR.Technique.Hammer_Of_Fury" = 1, "VR.Technique.Dimensional_Hand" = 1, "VR.Technique.God_Catch" = 1, "VR.Technique.Jet_Stream" = 1 } },  # Lv 126 (retail 41)
+  { card = "VR.Character.Jack_Wallside@IE1", level = "+1", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.The_Mountain" = 1 } },  # Lv 125 (retail 40)
+  { card = "VR.Character.Jim_Wraith@IE1", level = "+0", techniques = { "VR.Technique.Feint_Play" = 1 } },  # Lv 124 (retail 39)
+  { card = "VR.Character.Nathan_Swift@IE1", level = "+1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Whirlwind_Drop" = 1, "VR.Technique.The_Hurricane" = 1 } },  # Lv 125 (retail 40)
+  { card = "VR.Character.Tod_Ironside@IE1", level = "+0", techniques = { "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Deceptor_Dribble" = 1 } },  # Lv 124 (retail 39)
+  { card = "VR.Character.Tim_Saunders@IE1", level = "+0", techniques = { "VR.Technique.Crosscut_Feint" = 1 } },  # Lv 124 (retail 39)
+  { card = "VR.Character.Maxwell_Carson@IE1", level = "+1", techniques = { "VR.Technique.Cross_Drive" = 1, "VR.Technique.Quick_Draw" = 1 } },  # Lv 125 (retail 40)
+  { card = "VR.Character.Steve_Grim@IE1", level = "+0", techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Rolling_Kick" = 1 } },  # Lv 124 (retail 39)
+  { card = "VR.Character.Sam_Kincaid@IE1", level = "+0", techniques = { "VR.Technique.Grenade_Shot" = 1, "VR.Technique.Feint_Dash" = 1, "VR.Technique.Illusory_Ball" = 1 } },  # Lv 124 (retail 39)
+  { card = "VR.Character.Kevin_Dragonfly@IE1", level = "+1", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Dragon_Slayer" = 1 } },  # Lv 125 (retail 40)
+  { card = "VR.Character.Axel_Blaze@IE1", level = "+2", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Fireball_Storm" = 1, "VR.Technique.Cross_Fire" = 1, "VR.Technique.Fireball_Screw" = 1, "VR.Technique.Grand_Fire" = 1 } },  # Lv 126 (retail 41)
+]

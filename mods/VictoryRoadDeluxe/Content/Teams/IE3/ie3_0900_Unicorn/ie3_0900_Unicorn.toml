@@ -1,109 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie3_0900_bb"
 name_text = "unicorn"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s56g001"
+stadium_fallback = "VR.Stadium.Peacock_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s56g001_0101.g4tx"
-tactics = ["wht30090", "wht30050", "wht30080"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "s56g001", image = "ev_chronicle_img/ev_ch_s56g001_0101.g4tx", image_name = "ev_ch_s56g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie3_0900"]
-roster = "exact"
+tactics = ["VR.Technique.Rolling_Thunder", "VR.Technique.Absolute_Knights", "VR.Technique.Andes_Antlion"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Peacock_Stadium", image = "ev_chronicle_img/ev_ch_s56g001_0101.g4tx", image_name = "ev_ch_s56g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Unicorn"]
 description = 0
-formation = "ie1_0300_formation"
-kit = "IE3_unicorn"
-emblem = "em030053"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Unicorn"
+emblem = "VR.Crest.Unicorn"
 skills = []
-stadium = "s56g001"
-
-[[add.member]]
-card = "c03031410"
-moves = { whk00570 = 1, whk00150 = 1, whs01170 = 1, whk00030 = 1 }  # Flash Upper, Rocket Kobushi, Gunshot, Fireball Knuckle
-
-[[add.member]]
-slot = 3
-card = "c03031420"
-number = 2
-moves = { whd00630 = 1, whd00050 = 1, who00230 = 1, whd00410 = 1 }  # Power Charge, Quick Draw, Moonsault, Flame Dance
-
-[[add.member]]
-slot = 1
-card = "c03031430"
-number = 3
-moves = { whd00630 = 1, whd00020 = 1, whs00180 = 1, whd00110 = 1 }  # Power Charge, Killer Slide, Patriot Shot, Horn Train
-
-[[add.member]]
-card = "c03031440"
-number = 4
-moves = { whd00630 = 1, whd00200 = 1, who00080 = 1 }  # Power Charge, Mega Quake, Zigzag Spark
-
-[[add.member]]
-slot = 7
-card = "c03031460"
-number = 6
-moves = { whd00020 = 1, who00040 = 1, whs00020 = 1, who00520 = 1 }  # Killer Slide, Illusory Ball, Twin Boost, The Ikaros
-
-[[add.member]]
-card = "c03031480"
-number = 8
-moves = { who00080 = 1, whs00200 = 1, whs01200 = 1 }  # Zigzag Spark, Freeze Shot, Pegasus Shot
-
-[[add.member]]
-slot = 6
-card = "c03031490"
-number = 9
-captain = true
-moves = { whs01060 = 1, who00520 = 1, whs00680 = 1, whs01210 = 1, wap01004 = 1 }  # Grand Fenrir, The Ikaros, Tri-Pegasus, Unicorn Boost, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c03031500"
-moves = { whs01210 = 1, who00320 = 1, whs00560 = 1, whs01060 = 1, wap01001 = 1 }  # Unicorn Boost, Bubble Gum, Revolution V, Grand Fenrir, Burning Overdrive
-
-[[add.member]]
-card = "c03031510"
-moves = { whs00560 = 1, whs00680 = 1, who00080 = 1, who00630 = 1 }  # Revolution V, Tri-Pegasus, Zigzag Spark, Ultra Moon
-
-[[add.member]]
-card = "c03031520"
-moves = { whk00060 = 1, whs00100 = 1, who00160 = 1, whs00720 = 1 }  # Counter Strike, Hawk Shot, Afterimage, Eagle Buster
-
-[[add.member]]
-card = "c03031530"
-moves = { whs00520 = 1, whd00210 = 1, whd00630 = 1, whs00890 = 1, wap01003 = 1 }  # Acrobat Bomber, Blade Attack, Power Charge, Assault Shot, Ironclad Guardian
-
-[[add.member]]
-card = "c03031540"
-moves = { who00320 = 1, whd00210 = 1, who00080 = 1, whd00020 = 1, wap01003 = 1 }  # Bubble Gum, Blade Attack, Zigzag Spark, Killer Slide, Ironclad Guardian
-
-[[add.member]]
-card = "c03031550"
-moves = { whs00550 = 1, who00080 = 1, whd00390 = 1, who00090 = 1 }  # Gyro Head, Zigzag Spark, Double Cyclone, Rodeo Clown
-
-[[add.member]]
-card = "c03031560"
-moves = { whd00130 = 1, whs00130 = 1, who00060 = 1, whd00230 = 1 }  # Spinning Cut, Spinning Shot, Rolling Hell, Shooting Star
-
-[[add.member]]
-slot = 5
-card = "c03031470"
-number = 7
-moves = { whs01200 = 1, whd00410 = 1, who00040 = 1, whs00130 = 1 }  # Pegasus Shot, Flame Dance, Illusory Ball, Spinning Shot
-grades = [-1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c03031450"
-moves = { who00520 = 1, whd00340 = 1, whs00320 = 1, whd00020 = 1 }  # The Ikaros, Volcano Cut, Back Tornado, Killer Slide
-grades = [-1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11803070"
-number = 0
+stadium = "VR.Stadium.Peacock_Stadium"
+captain = "VR.Character.Mark_Krueger@IE3"
+members = [
+  { card = "VR.Character.Billy_Dash@IE3", techniques = { "VR.Technique.Flash_Upper" = 1, "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.Gunshot" = 1, "VR.Technique.Fireball_Knuckle" = 1 } },
+  { card = "VR.Character.Ted_Bryant@IE3", slot = 3, number = 2, techniques = { "VR.Technique.Power_Charge" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Moonsault" = 1, "VR.Technique.Flame_Dance" = 1 } },
+  { card = "VR.Character.Tony_Strider@IE3", slot = 1, number = 3, techniques = { "VR.Technique.Power_Charge" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Horn_Train" = 1 } },
+  { card = "VR.Character.Drake_Dynamo@IE3", number = 4, techniques = { "VR.Technique.Power_Charge" = 1, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Zigzag_Spark" = 1 } },
+  { card = "VR.Character.Steve_Woodmark@IE3", slot = 7, number = 6, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.The_Ikaros" = 1 } },
+  { card = "VR.Character.Shane_Pierce@IE3", number = 8, techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Technique.Pegasus_Shot" = 1 } },
+  { card = "VR.Character.Mark_Krueger@IE3", slot = 6, number = 9, techniques = { "VR.Technique.Grand_Fenrir" = { level = 1, grade = 1 }, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Tri_Pegasus" = 1, "VR.Technique.Unicorn_Boost" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Dylan_Keats@IE3", slot = 9, techniques = { "VR.Technique.Unicorn_Boost" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Revolution_V" = 1, "VR.Technique.Grand_Fenrir" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Gabriel_Jax@IE3", techniques = { "VR.Technique.Revolution_V" = 1, "VR.Technique.Tri_Pegasus" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Alex_Hawke@IE3", techniques = { "VR.Technique.Counter_Strike" = 1, "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Corey_Washington", techniques = { "VR.Technique.Acrobat_Bomber" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Assault_Shot" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Bob_Bobbins", techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Petie_Pooma@IE3", techniques = { "VR.Technique.Gyro_Head" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Rodeo_Clown" = 1 } },
+  { card = "VR.Character.Norbert_Poindexter@IE3", techniques = { "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Shooting_Star" = 1 } },
+  { card = "VR.Character.Erik_Eagle@IE3", slot = 5, number = 7, techniques = { "VR.Technique.Pegasus_Shot" = 1, "VR.Technique.Flame_Dance" = { level = 1, grade = 1 }, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spinning_Shot" = 1 } },
+  { card = "VR.Character.Bobby_Shearer@IE3", slot = 4, techniques = { "VR.Technique.The_Ikaros" = 1, "VR.Technique.Volcano_Cut" = { level = 1, grade = 1 }, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Killer_Slide" = 1 } },
+  { card = "VR.Character.Mac_Scryde", slot = 19, number = 0 },
+]

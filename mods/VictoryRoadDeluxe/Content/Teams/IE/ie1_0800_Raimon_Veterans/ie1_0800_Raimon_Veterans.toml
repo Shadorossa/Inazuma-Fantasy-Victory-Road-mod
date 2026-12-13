@@ -1,96 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie1_0800_bb"
 name_text = "raimon_veterans"
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s42g001"
+stadium_fallback = "VR.Stadium.Youthful_Riverside_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "s42g001", image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx", image_name = "ev_ch_s42g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie1_0800"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Youthful_Riverside_Pitch", image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx", image_name = "ev_ch_s42g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Raimon_Veterans"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "ie1_0800_kit"
-emblem = "em010014"
-tactics = ["wht30120", "wht10080", "wht30020"]
+emblem = "VR.Crest.Raimon_Veterans"
+tactics = ["VR.Technique.Circular_Drive", "VR.Technique.Bond_Protocol", "VR.Technique.Skys_The_Limit"]
 skills = []
-stadium = "s42g001"
-
-[[add.member]]
-card = "c01002610"
-captain = true
-moves = { whk00010 = 1, whk00210 = 1, whk00220 = 1, whk00440 = 1 }  # God Hand, Blazing Knuckle, Majin the Hand, Fist of Justice
-
-[[add.member]]
-card = "c01002620"
-moves = { whd00070 = 1, who00230 = 1, who00620 = 1, whs00370 = 1 }  # Cyclone, Moonsault, Sub-Terfuge, Fire Rooster
-
-[[add.member]]
-card = "c01002630"
-moves = { whd00340 = 1, whs00370 = 1, whs00290 = 1, whs00120 = 1 }  # Volcano Cut, Fire Rooster, Kung Fu Header, Snake Shot
-
-[[add.member]]
-card = "c01002640"
-moves = { whd00070 = 1, whs00060 = 1, whd00350 = 1, whd00210 = 1 }  # Cyclone, Dragon Crash, Stone Wall, Blade Attack
-
-[[add.member]]
-card = "c01002650"
-moves = { whd00210 = 1, who00130 = 1, whs00540 = 1, who00010 = 1 }  # Blade Attack, Attack Scan, Double Grenade, Clone Faker
-
-[[add.member]]
-card = "c01002660"
-moves = { who00080 = 1, whs00270 = 1, whd00410 = 1 }  # Zigzag Spark, Utter Gutsiness Bat, Flame Dance
-
-[[add.member]]
-card = "c01002670"
-moves = { whs00210 = 1, who00450 = 1, whs00020 = 1, whd00190 = 1 }  # Cross Drive, Big Fan, Twin Boost, Divine Stamp
-
-[[add.member]]
-card = "c01002680"
-moves = { who00240 = 1, whs00210 = 1, whs01290 = 1, who00040 = 1 }  # Magic, Cross Drive, Slingshot, Illusory Ball
-
-[[add.member]]
-slot = 9
-card = "c01002690"
-number = 9
-moves = { whs00090 = 1, whs00010 = 1, whd00050 = 1, whs00310 = 1 }  # Phantom Shot, Inazuma Drop, Quick Draw, Divine Arrows
-
-[[add.member]]
-slot = 8
-card = "c01002700"
-number = 10
-moves = { who00080 = 1, whs00380 = 1, whs00320 = 1, whd00190 = 1 }  # Zigzag Spark, Inazuma Break, Back Tornado, Divine Stamp
-
-[[add.member]]
-slot = 10
-card = "c01002710"
-moves = { whd00010 = 1, whs00370 = 1, who00070 = 1, whs01000 = 1 }  # The Wall, Fire Rooster, Scorching Tackle, Whirlwind Drop
-
-[[add.member]]
-card = "c01002720"
-number = 15
-moves = { whd00210 = 1, who00100 = 1, who00130 = 1, whd00440 = 1 }  # Blade Attack, Black Magic, Attack Scan, Perimeter Zone
-
-[[add.member]]
-card = "c01002730"
-number = 16
-moves = { whd00210 = 1, whs00290 = 1, whs00160 = 1, who00380 = 1 }  # Blade Attack, Kung Fu Header, Clone Shot, Aikido
-
-[[add.member]]
-card = "c01002740"
-moves = { who00030 = 1, whs00360 = 1, who00390 = 1, who00150 = 1 }  # Whirlwind Twister, Dirt Ball, Mole Shuffle, Boost Glider
-
-[[add.member]]
-card = "c01002750"
-number = 13
-moves = { whd00020 = 1, who00210 = 1, whd00220 = 1, whd00580 = 1 }  # Killer Slide, Foul Offence, About Face, Desert Blast
-
-[[add.member]]
-card = "c01002760"
-number = 12
-moves = { who00080 = 1, whd00340 = 1, whd00110 = 1 }  # Zigzag Spark, Volcano Cut, Horn Train
+stadium = "VR.Stadium.Youthful_Riverside_Pitch"
+captain = "VR.Character.Seymour_Hillman@IE1"
+members = [
+  { card = "VR.Character.Seymour_Hillman@IE1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Fist_Of_Justice" = 1 } },
+  { card = "VR.Character.Charles_Island@IE1", techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Moonsault" = 1, "VR.Technique.Sub_Terfuge" = 1, "VR.Technique.Fire_Rooster" = 1 } },
+  { card = "VR.Character.Garret_Hairtown@IE1", techniques = { "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Snake_Shot" = 1 } },
+  { card = "VR.Character.Arthur_Sweet@IE1", techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Stone_Wall" = 1, "VR.Technique.Blade_Attack" = 1 } },
+  { card = "VR.Character.Peter_Mildred@IE1", techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Double_Grenade" = 1, "VR.Technique.Clone_Faker" = 1 } },
+  { card = "VR.Character.Josh_Nathaniel@IE1", techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Flame_Dance" = 1 } },
+  { card = "VR.Character.Edward_Gladstone@IE1", techniques = { "VR.Technique.Cross_Drive" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Tyler_Thomas@IE1", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.Cross_Drive" = 1, "VR.Technique.Slingshot" = 1, "VR.Technique.Illusory_Ball" = 1 } },
+  { card = "VR.Character.Joseph_Yosemite@IE1", slot = 9, number = 9, techniques = { "VR.Technique.Phantom_Shot" = 1, "VR.Technique.Inazuma_Drop" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Divine_Arrows" = 1 } },
+  { card = "VR.Character.Ian_Suffolk@IE1", slot = 8, number = 10, techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Constant_Builder@IE1", slot = 10, techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Whirlwind_Drop" = 1 } },
+  { card = "VR.Character.Ted_Poe", number = 15, techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Perimeter_Zone" = 1 } },
+  { card = "VR.Character.Marshall_Heart", number = 16, techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Clone_Shot" = 1, "VR.Technique.Aikido" = 1 } },
+  { card = "VR.Character.Dom_Foreman", techniques = { "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.Mole_Shuffle" = 1, "VR.Technique.Boost_Glider" = 1 } },
+  { card = "VR.Character.Slot_Machines", number = 13, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Foul_Offence" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Desert_Blast" = 1 } },
+  { card = "VR.Character.Bill_Steakspear", number = 12, techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Horn_Train" = 1 } },
+]

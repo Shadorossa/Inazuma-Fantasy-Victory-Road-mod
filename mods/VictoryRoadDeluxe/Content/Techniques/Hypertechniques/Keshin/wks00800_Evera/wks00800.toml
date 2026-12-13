@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000800"
-model = "k000800"
-auras = ["wks00800"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00800"
-kind = "armour"
-owner = 0x1EC696D5
-source = { spirit = "wks00800" }
-users = { characters = [0x1EC696D5] }
+[[edit]]
+id = "VR.Keshin.Evera"
+points = { max = 200, technique_cost = 90, atk = 80 }
+effects = [
+  { shot_power = "+15%", if = { third = "last" } },
+]

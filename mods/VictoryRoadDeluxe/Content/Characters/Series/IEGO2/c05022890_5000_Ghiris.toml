@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · fire
 [[edit]]
-id = "c05022890_5000"  # Ghiris
+id = "VR.Character.Ghiris@GO2_2"
 
-moves = [
-  { move = "whs02320", level = 7 },                         # No Future
-  { move = "whd00840", level = 17 },                        # Spatial Portal
-  { move = "who00790", level = 41 },                        # Criss-Cross
-  { move = "whd01040", level = 56 },                        # Asterocks
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00980", level = 1 },                         # The Lovers
-]
+[edit.model]
+colours = { hair = "#DDD1B9", face = "#FFC988", iris = "#688AB7", skin = "#FFC988" }
 
-[[edit.cards]]
-id = "c05022890_5000"  # MF/DF · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 277, control = 220, technique = 274, pressure = 227, physical = 189, intelligence = 238, agility = 192, freedom = 164 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022890_5000"
-hair = "#DDD1B9"
-face = "#FFC988"
-iris = "#688AB7"
-skin = "#FFC988"
+[edit.skills]
+techniques = {
+  "VR.Technique.No_Future" = 7,
+  "VR.Technique.Spatial_Portal" = 17,
+  "VR.Technique.Criss_Cross" = 41,
+  "VR.Technique.Asterocks" = 56,
+}
+spirit = { "VR.Keshin.The_Lovers_Male" = 1 }

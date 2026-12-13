@@ -116,6 +116,8 @@ local function read_open_parameters()
     rpg_params = main_menu
   end
   member_index = take_parameter(OPEN_KEY.MEMBER_INDEX) or member_index
+  -- the training's openers (VictoryRoadDeluxe.training_keys) open the board straight in its training mode
+  Board.open_in_training = take_parameter(VictoryRoadDeluxe.training_keys.TRAINING) == true
 end
 
 --- Writes `title` on the header of the running top menu the board found at OnInit (skill_board_layout.toml [header]),
@@ -300,6 +302,10 @@ function OnChangeLayerGroup(a1)
   if a1 == Board.MENU then
     Board.show_focus()
     funcLuaMenuCommand(629267548, L_SHADOW, 0)
+    if Board.open_in_training then
+      Board.open_in_training = false
+      Board.run(Board.training_open)
+    end
   end
 end
 
@@ -651,11 +657,10 @@ end
 
 -- The detail part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: a move row shows
 -- its move as a move row on the move panel (the retail move window keeps only its tags), the detail windows sit where
--- each view puts them, and the stat radar stays hidden but in the set preview's stats page. Layout:
+-- each view puts them, and the stat radar stays hidden. Layout:
 -- skill_board_layout.toml.
 local DETAIL = {layers = {base = 3560167285, detail = 2628045944, level_lock = 3654556750, panel = 2473893234, panel_row = 3757298329, mix_lock = 90301415}, radar = {graph = 2334590304, base = 32151736, numbers = 732343773, stat_box = 3665300474}, status = {hidden_meshes = {254458604, 2518936406, 301770119, 1621221814, 2986517796, 4121092084}}, base = {hidden_meshes = {2728862193, 3276899644}}, header = {title = 2857559810, type = 5, text_call = "SwapSoccerTopCommonHeaderTextByHeaderType", icon_call = "SetVisibleSoccerTopCommonHeaderMainIconTexture", top_menus = {3902542018, 1385239856, 91676902, 811496143, 3653404168, 1917973090}}, places = {detail_locator = 2568526681, level_locator = 3776189179, detail = {move = {1235, -794}, compact = {1235, -838}, builds = {1235, -438}}, level = {move = {1279, -796}, compact = {1279, -840}, builds = {1279, -440}}, level_scale = {move = 0.6923076923076923, compact = 1.0, builds = 1.0}, aura_node = 1517329426, aura_shift = {25, -20}}, detail = {ai_tag = 1013569271, always_hidden = {hidden_meshes = {3303013605, 2164615260, 3543352325, 656425078, 3516146179}, hidden_texts = {691026122, 1899787537}, hidden_locators = {2313134961}, hidden_numbers = {}}, under_panel = {hidden_meshes = {1125548721, 3384915402, 563708378}, hidden_texts = {1704438437}, hidden_locators = {923022909, 4081284803}, hidden_numbers = {2223127589, 3424269865}}}, panel = {hidden_meshes = {3303013605, 1125548721, 3543352325, 3384915402, 1013569271, 559600405, 1220252763, 1252573939, 563708378, 2164615260, 3516146179, 656425078}, hidden_texts = {1704438437, 691026122, 1899787537}, hidden_locators = {4081284803, 1417578953, 3447183475, 2313134961}, hidden_numbers = {2223127589}, cost_field = 11, priority = 657, row_priority = 658}, aura_card = {hidden_meshes = {3032210235, 206240291, 563708378, 3516146179, 811580556, 1013569271, 4122450641, 2992676399, 508629071, 4147295610, 2150991340, 728354709, 2269285990, 2408672862, 869298536, 4217713136, 658945009, 905124895, 2370796410, 1956062673, 859266817, 240613041, 380545388, 68880002, 3165086183, 561011038, 4195885618, 3182975202, 2161668434, 855158082, 443104220}, hidden_texts = {1179414078, 691026122, 2956552560, 777911507, 1899787537, 3542179801, 1244139107, 2739645270, 3561790400, 325360264, 1757105749}, hidden_locators = {3407216458, 1377611504, 622567014, 3145665477, 3430431571, 1307475940, 3571920478, 636603611}, hidden_numbers = {2223127589}, fusion_type = 2, element_field = 7, aura_type_field = 13, best_text = 1899787537, best_locator = 2313134961}, pool = {instance = 1, node = 923022909, x = 423, y = 70, scale = 0.75, move_x = 289, pool_x = 478}, half_lock = {badge = {-50, -6}, card_field = 4}, player_page = {name = "skill_board", plate = 607716004, status = 2917320188, pages = false, fixed = 9, menu = 1490008260, screen_layers = {327872979, 3304757871, 2583988012}, chart = false, frame_hook = "Step", cards = {detail = {985, 640, 1920, 880}, training = {985, 640, 1920}, idle = {985, 625, 1920, 955}}}}
 local move_panel = {shown = false, view = "compact"}    -- whether the move panel shows the focused move, and the view
-local radar_state = {shown = false}   -- whether a panel of the board (the set preview) shows the stat radar
 
 -- Shows (`on`) or hides the parts `parts` names on instance `instance` (default 0) of `layer`: its meshes, texts,
 -- locators and numbers.
@@ -833,7 +838,7 @@ function Board.training_active()
   return false
 end
 
---- Whether `layer` is a layer of the stat radar, which the board shows only in the set preview's stats page.
+--- Whether `layer` is a layer of the stat radar, which the board keeps hidden.
 function Board.is_radar_layer(layer)
   for _, radar in pairs(DETAIL.radar) do
     if radar == layer then
@@ -843,35 +848,17 @@ function Board.is_radar_layer(layer)
   return false
 end
 
--- Shows (`visible`) or hides every open instance of the stat radar's layers; the stat box beside the radar shows only
--- where the frame opened it (the story attack / defence plate).
-local function radar_visible(visible)
-  radar_state.shown = visible
-  for name, layer in pairs(DETAIL.radar) do
+--- Hides every instance of the stat radar's layers that is open.
+function Board.radar_hide()
+  for _, layer in pairs(DETAIL.radar) do
     if funcLuaMenuCommand(262659071, layer) then
-      local wanted = visible and (name ~= "stat_box" or rpg_params)
       local instance = 0
       while VRFW.host.layers.open(layer, instance) do
-        funcLuaMenuCommand(711242136, layer, instance, wanted)
+        funcLuaMenuCommand(711242136, layer, instance, false)
         instance = instance + 1
       end
     end
   end
-end
-
---- Hides every instance of the stat radar's layers that is open.
-function Board.radar_hide()
-  radar_visible(false)
-end
-
---- Shows the stat radar for the set preview's stats page, which draws the set's stats on it.
-function Board.radar_show()
-  radar_visible(true)
-end
-
---- Whether a panel of the board shows the stat radar now (the player page of the right page then leaves it alone).
-function Board.radar_shown()
-  return radar_state.shown
 end
 
 --- Whether the right page has its white card (the player page block's host of this screen); the training mode then
@@ -918,14 +905,18 @@ Board.MIX_LOCK_LAYER = DETAIL.layers.mix_lock
 -- pickers and the keys. The board itself is the mod's runtime (CMND_VICTORYROADDELUXE_BOARD_*); this part only shows and asks it.
 Board.MENU = 1490008260
 Board.STEM = "victoryroaddeluxe_skill_board_menu"
--- Row 0 is the Spirit / Mix row, rows 1-6 are the six match moves.
-Board.ROWS = 7
-Board.SPIRIT_SLOT = 7
-Board.MIX_SLOT = 8
+-- The card loadout VictoryRoadDeluxe declares (Features/PlayerSets/card_loadout.toml, VRFW.CardLoadout), written in at
+-- build: its last [[add]] entry. Row 0 is the Spirit / Mix row, rows 1..moves are the match moves; SPIRIT_SLOT and
+-- MIX_SLOT are the board slots of the Spirit and the Mix.
+Board.LOADOUT = {{id = "card_builds", moves = 6, spirit_slot = 7, mix_slot = 8, equipment = 5, passives = 5}}
+Board.LOADOUT = Board.LOADOUT[#Board.LOADOUT]
+Board.ROWS = Board.LOADOUT.moves + 1
+Board.SPIRIT_SLOT = Board.LOADOUT.spirit_slot
+Board.MIX_SLOT = Board.LOADOUT.mix_slot
 Board.closing = false
 
 local BOARD = {
-  READ = 1539313754,              -- (handle) -> true, open slots, move 1..6, aura, mix | false, reason
+  READ = 1539313754,              -- (handle) -> true, open slots, move 1..moves, aura, mix | false, reason
   SLOT_LEVEL = 232923874,  -- (handle, slot 1..6) -> the player level that opens it
   PLACE = 400074821,            -- (handle, slot 1..8, move | 0) -> ok, reason, the limit the reason names
   RESET = 861422789,            -- (handle, slot 1..8) -> ok, reason
@@ -939,7 +930,7 @@ local PICK = {
   -- Set by the list when it hands back a create entry: it stays open, stopped, as the cover of the creation flow.
   COVER = 3566014802,
 }
--- The CMD_FUNCTION arguments of the board's keys (Interface/Menus/SkillBoard/menu.toml).
+-- The CMD_FUNCTION arguments of the board's keys (Features/SkillBoard/Menus/menu.toml).
 local KEY = {
   HALF_LEFT = 3269918719,
   HALF_RIGHT = 3659133675,
@@ -1049,17 +1040,18 @@ local function read_board()
   local answer = table.pack(VRFW.host.command(BOARD.READ, chara))
   shown.chara = chara
   shown.ok = answer[1] == true
-  for i = 1, 6 do
+  local moves = Board.LOADOUT.moves
+  for i = 1, moves do
     shown.moves[i] = shown.ok and unsigned(answer[2 + i] or 0) or 0
   end
-  shown.spirit = shown.ok and unsigned(answer[9] or 0) or 0
-  shown.mix = shown.ok and unsigned(answer[10] or 0) or 0
+  shown.spirit = shown.ok and unsigned(answer[3 + moves] or 0) or 0
+  shown.mix = shown.ok and unsigned(answer[4 + moves] or 0) or 0
   shown.level = tonumber((funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0))) or 0
-  for slot = 1, 6 do
+  for slot = 1, moves do
     shown.levels[slot] = tonumber((VRFW.host.command(BOARD.SLOT_LEVEL, chara, slot))) or 0
   end
   local listed, learn_moves = VRFW.host.command(1491603481, chara)
-  for slot = 1, 6 do
+  for slot = 1, moves do
     shown.learned[slot] = listed == true and type(learn_moves) == "table" and unsigned(learn_moves[slot] or 0) or 0
   end
   local halves_read, halves = pcall(Board.spirit_row_halves, chara, shown.level, shown.spirit, shown.mix)
@@ -1478,7 +1470,7 @@ end
 function Board.medal_moved()
 end
 
--- The layers hung on the large card's free attach point (Interface/Menus/SkillBoard/player_sets.toml [[VRFW.MenuPatch]] attach):
+-- The layers hung on the large card's free attach point (Features/SkillBoard/Menus/player_sets.toml [[VRFW.MenuPatch]] attach):
 -- each attach row's trace is its layer's name, turned on again at every setup of the card.
 local card_pieces = {}
 
@@ -1770,8 +1762,8 @@ function Board.open_layer(layer, instance)
     -- a row plate shows once it is filled and while its list row shows
     sync_plate(layer, instance)
     return true
-  elseif Board.is_radar_layer(layer) and not Board.radar_shown() then
-    -- the stat radar shows only while the set preview shows it
+  elseif Board.is_radar_layer(layer) then
+    -- the stat radar stays hidden
     funcLuaMenuCommand(MENU_COMMAND.LAYER_VISIBLE, layer, instance, false)
     return true
   elseif layer == GUIDE.LINE_LAYER then
@@ -1783,7 +1775,7 @@ end
 
 -- The layers hung on the list rows that the script opens itself: the move plates and the Mix half's level lock (row 0
 -- only). Plate instance 0 is the Spirit half's level lock (parts/spirit_row.lua), the other plates are the move rows'.
--- The second and third badge slots over the plates (Interface/Menus/SkillBoard/move_badge_slots.toml) open and close
+-- The second and third badge slots over the plates (Features/SkillBoard/Menus/move_badge_slots.toml) open and close
 -- with the screen (their layer group): opened here by hand they stayed outside the screen's close (2026-12-04).
 local ROW_HUNG_LAYERS = {
   {layer = L_PLATE, first = 0},
@@ -1825,7 +1817,7 @@ function Board.step()
   Board.step_action()
 end
 
--- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Interface/Menus/SkillBoard/extension_points.toml).
+-- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Features/SkillBoard/Menus/extension_points.toml).
 -- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action or
 -- an X action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
 -- for a move detail entry, each time the move detail window changes (ctx.move is 0 when it is hidden).
@@ -2018,8 +2010,6 @@ Board.api = {
   -- The row cursor layer, which an action that draws its own list over the board hides meanwhile.
   cursor_layer = function() return L_CURSOR end,
   on_move_detail = function(key, listener) move_detail_listeners[key] = listener end,
-  -- Whether a panel of the board (training mode, set preview) shows the stat radar now.
-  radar_shown = function() return Board.radar_shown() end,
 }
 
 --- Opens menu `menu` over the board and waits for it to close (call it inside "press"); the board is redrawn after.
@@ -2332,14 +2322,9 @@ end
     PLAY = 3610369375,              -- (base) -> ok, event, map, partner, final event, effects
     END = 333812115,           -- (why)
     STATE = 2450735468,       -- () -> pending, base handle, seconds
-    LIVE_RUN = 4161583144,                       -- (reservation, event) -> true, slot | false, why
-    LIVE_TICK = 2209917010,                     -- () -> phase, frame, total
-    LIVE_CTL = 318578946,                       -- (op, n): "hold" 0 plays into the end
-    LIVE_WINDOW = 3960864664,                 -- (x, y, w, h, muted): w 0 is the full screen
-    LIVE_VIEW = 1810537232,                     -- (zoom, pan x, pan y): 1, 0, 0 is the event's framing
+    LIVE_TICK = 2209917010,                     -- () -> phase (the live player answers: it is there)
     FORM_MODEL = 1264240712,                        -- (handle, form) -> look model id (0 none)
     FORM_CLEAR = 2038320023,                        -- ()
-    RESERVE_EVENT = 822852817,
     BGM_PAUSE = 214589648, BGM_STOP = 1382940092, BGM_RESUME = 52227211,
     BRIGHT_IS_FADE = 1215256347,
     CRAFT_OBJ = 3048355248,
@@ -2382,8 +2367,7 @@ end
   -- The motion the partner's model takes in the model-only view before its model change.
   -- (its command, VRFW.commands.MODEL_PLAY_MOTION, is read where it plays: VRFW.commands is built after the chunk loads)
   local SCENE_MOTION = {STANDING = 2263925137}
-  local SCENE_FPS = 60
-  local SCENE_MAX_FRAMES = SCENE_FPS * 180    -- the menus come back after 3 minutes whatever the player says
+  local SCENE_MAX_SECONDS = 180               -- the menus come back after 3 minutes whatever the player says
   local SCENE_PRELOAD_STEPS = 240             -- coroutine steps the partner's model may take to load
   local SCENE_MODEL_MIN_STEPS = 4             -- steps a loaded model is waited before it counts as built
   local SCENE_FADE_OUT, SCENE_FADE_IN = 0.5, 0.3
@@ -2417,27 +2401,6 @@ end
   -- Calls the function at path `name` in the script of menu `menu` (the retail cross-menu call).
   local function call_in(menu, name, ...)
     return VRFW.host.try_command(VRFW.commands.CROSS_CALL, menu, name, ...)
-  end
-
-  -- Runs the reserved event `event` full screen, played into its end: ok, run, info.
-  local function live_run(reserved, event)
-    VRFW.host.try_command(SCENE.LIVE_WINDOW, 0, 0, 0, 0, 0)
-    VRFW.host.try_command(SCENE.LIVE_VIEW, 1, 0, 0)
-    local ok, run, info = VRFW.host.try_command(SCENE.LIVE_RUN, reserved, event)
-    if ok and run == true then
-      VRFW.host.try_command(SCENE.LIVE_CTL, "hold", 0)
-    end
-    return ok, run, info
-  end
-
-  -- The live player's state: ok, phase, seconds played, seconds in all.
-  local function live_tick()
-    local ok, phase, frame, total = VRFW.host.try_command(SCENE.LIVE_TICK)
-    return ok, phase, type(frame) == "number" and frame / SCENE_FPS or nil, type(total) == "number" and total / SCENE_FPS or nil
-  end
-
-  local function scene_running(phase)
-    return phase == "starting" or phase == "running"
   end
 
   -- Where the board is open: "root", "hub" or "inside" (the dock under another menu with no field behind), or nil and why.
@@ -2584,32 +2547,11 @@ end
     return id
   end
 
-  -- Plays event `event` to its end (the screen goes black just before the end): the last phase. The live player
-  -- sends menu scripts no end signal, so its tick (a framework read, no game call) is read once a frame.
-  local function play_to_end(reserved, event)
-    local ok, run, info = live_run(reserved, event)
-    scene_log("run", event, tostring(ok), tostring(run), tostring(info))
-    if not ok or run ~= true then
-      return "run refused"
-    end
-    local frames, phase, black = 0, "starting", false
-    while frames < SCENE_MAX_FRAMES do
-      coroutine.yield()
-      frames = frames + 1
-      local ok_tick, now, seconds, total = live_tick()
-      phase = ok_tick and now or "error"
-      if not scene_running(phase) then
-        break
-      end
-      if not black and phase == "running" and type(seconds) == "number" and type(total) == "number" and total > 0
-          and seconds >= total - SCENE_END_BLACK then
-        black = true
-        funcLuaCommand(VRFW.commands.FADE, FADE_OUT, SCENE_END_FADE)
-      end
-    end
-    if not black then
-      funcLuaCommand(VRFW.commands.FADE, FADE_OUT, 0)
-    end
+  -- Plays event `event` full screen to its end under the board's own black (the screen goes black just before the
+  -- end, VRFW.event_scene): the last phase.
+  local function play_to_end(event)
+    local _, phase, frames = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
+      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event})
     scene_log("back", event, phase, frames)
     return phase
   end
@@ -2625,12 +2567,7 @@ end
     VRFW.host.try_menu_command(VRFW.commands.MENU_SUSPEND, Board.MENU)
     -- The board drew its button guide again while it was resumed for the look.
     r.bars = scene_bars(true)
-    local ok_reserve, reserved = VRFW.host.try_command(SCENE.RESERVE_EVENT, CALC_CRC(event))
-    if not ok_reserve then
-      r.phase = "reserve failed"
-      return r
-    end
-    r.phase = play_to_end(reserved, event)
+    r.phase = play_to_end(event)
     return r
   end
 
@@ -2694,7 +2631,7 @@ end
       scene_log("skipped", why)
       return false
     end
-    local ok_tick, phase = live_tick()
+    local ok_tick, phase = VRFW.host.try_command(SCENE.LIVE_TICK)
     if not ok_tick or type(phase) ~= "string" then
       scene_log("skipped", "no live scene player")
       return false
@@ -2717,23 +2654,19 @@ end
     -- Without a final event the fused look goes on the board's model under the black.
     local fused = two and 0 or fused_look()
     local preloaded = preload_partner(partner)
-    local ok_reserve, reserved = VRFW.host.try_command(SCENE.RESERVE_EVENT, CALC_CRC(event))
-    local played, main, final = false, "not run", "-"
-    local hidden, hidden_only, bars = {}, {}, {}
-    if ok_reserve then
-      hidden, hidden_only = hide_menus()
-      bars = scene_bars(true)
-      if context ~= "inside" then
-        funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
-      end
-      main = play_to_end(reserved, event)
-      played = main == "done"
-      if played and two then
-        local r = play_final(final_event)
-        fused, final = r.look, r.phase
-        for _, bar in ipairs(r.bars) do
-          bars[#bars + 1] = bar
-        end
+    local final = "-"
+    local hidden, hidden_only = hide_menus()
+    local bars = scene_bars(true)
+    if context ~= "inside" then
+      funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
+    end
+    local main = play_to_end(event)
+    local played = main == "done"
+    if played and two then
+      local r = play_final(final_event)
+      fused, final = r.look, r.phase
+      for _, bar in ipairs(r.bars) do
+        bars[#bars + 1] = bar
       end
     end
     scene_log("summary", "partner model ready", tostring(preloaded), "main", main, "final", final,
@@ -2778,7 +2711,7 @@ end)()
 
 -- The Spirit / Mix row of victoryroaddeluxe_skill_board_menu as two pieces side by side, ported from CharacterReforged's
 -- two Hiper slots: the Spirit half on the row's own plate tinted purple, the Mix half on the row's spare title set
--- tinted orange (Interface/Images/skill_board_half_plates), each with its portrait (the Spirit's aura face, the Mix partner's
+-- tinted orange (Features/SkillBoard/Images/skill_board_half_plates.toml), each with its portrait (the Spirit's aura face, the Mix partner's
 -- face) and its name, and the focus frame on the selected half. A half the player has not reached yet shows the learn
 -- list move it gets later, its name greyed and the move rows' padlock with the learn level over its portrait. Left /
 -- Right (the board's keys), the pointer's hover and a click on a plate select the half; leaving the row selects the
@@ -2797,7 +2730,7 @@ local SPIRIT_ROW = {
   FOCUS_SPRITE = 3319891473 --[[item_list_focus01: the plain frame]], FOCUS2_SLOT = 1558763435 --[[item_list_focus02]],
   ICON_SLOT1 = 1875672568, ICON_SLOT2 = 3047759730 --[[icon_title01]],
   ROW_ATLAS = 1676671618 --[[#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx]],
-  -- The half plates (Interface/Images/skill_board_half_plates, loaded by the menu's resources).
+  -- The half plates (Features/SkillBoard/Images/skill_board_half_plates.toml, loaded by the menu's resources).
   PLATE_ATLAS = 3554781258 --[[#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx]],
   PLATE_SPIRIT = 1501888020,
   PLATE_MIX = 2189699017,
@@ -3151,7 +3084,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.spirit_card = VictoryRoadDeluxe.spirit_card or {}
 VictoryRoadDeluxe.spirit_card.SKILL_INFO = 2580586398       -- (skill, 13 aura type | 16 change skill | 11 cost)
 VictoryRoadDeluxe.spirit_card.MC_TYPE = 6
-VictoryRoadDeluxe.spirit_card.TEAM02 = 3964676290           -- #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx
+VictoryRoadDeluxe.spirit_card.TEAM02 = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx")
 VictoryRoadDeluxe.spirit_card.SP_RGB = {0.32, 0.72, 1.0}
 VictoryRoadDeluxe.spirit_card.TENS_RGB = {0.99, 0.51, 0.0}
 VictoryRoadDeluxe.spirit_card.PEG_RGB = {0.72, 0.42, 1.0}   -- the PEG gauge / label / number tint (the match HUD's PEG purple)
@@ -3184,7 +3117,7 @@ VictoryRoadDeluxe.spirit_card.BANDS = {
 }
 -- Aura-type icon of the band's left slot (icon_common.g4tx onto icon_fs_area_dmy01).
 VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = 1815339204, 4114264446, 2185069032, 310549625, 1703259375, 88220938, 1917130140}
-VictoryRoadDeluxe.spirit_card.TEX_T30 = 2815298114         -- #/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx
+VictoryRoadDeluxe.spirit_card.TEX_T30 = VRFW.crc32("#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx")
 
 -- Returns the band sprite of an aura skill.
 function VictoryRoadDeluxe.spirit_card.band(skill)
@@ -3195,7 +3128,7 @@ function VictoryRoadDeluxe.spirit_card.band(skill)
   end
   local ok, e = funcLuaCommand(VictoryRoadDeluxe.spirit_card.SKILL_INFO, skill, 7)
   if ok and e == 5 then
-    local okc, common = funcLuaCommand(800895612, skill)
+    local okc, common = funcLuaCommand(VRFW.commands.SKILL_IS_COMMON, skill)
     if okc and common then
       e = 6
     end
@@ -3215,7 +3148,7 @@ function VictoryRoadDeluxe.spirit_card.header(A, skill, name, inst)
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
   local icon = t ~= nil and VictoryRoadDeluxe.spirit_card.TYPE_ICON[t] or nil
   if icon ~= nil then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, 2320109963 --[[icon_common.g4tx]], icon, 4285917355, 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, VRFW.crc32(VRFW.atlases.ICON_COMMON), icon, 4285917355, 0, inst)
   end
   funcLuaMenuCommand(3405944500, A, 1605611365, icon ~= nil, inst)
   if type(name) == "string" then
@@ -3230,7 +3163,7 @@ function VictoryRoadDeluxe.spirit_card.desc(skill)
   if not ok or id == nil then
     return ""
   end
-  local okt, s = VRFW.host.try_command(4113915188, id)
+  local okt, s = VRFW.host.try_command(VRFW.commands.SKILL_TEXT, id)
   return (okt and type(s) == "string") and s or ""
 end
 
@@ -3390,14 +3323,14 @@ function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
   -- Keep the obsolete label transparent even if a parent show restores mesh visibility.
   VRFW.host.try_menu_command(2219773080, L, inst, CALC_CRC("_gtxt_tension01"), on and 0 or 1)
   VRFW.host.try_menu_command(2219773080, L, inst, CALC_CRC("_tension_off01"), on and 0 or 1)
-  VRFW.host.try_menu_command(855211291, L, inst, 3424269865 --[[number prim]], c[1], c[2], c[3])
+  VRFW.host.try_menu_command(855211291, L, inst, VRFW.card_prims.TENSION_NUMBER, c[1], c[2], c[3])
   -- the number field's placeholder _num_tension_dmy01 off after every show of _pos_tension01
   funcLuaMenuCommand(3405944500, L, CALC_CRC("_num_tension_dmy01"), false, inst)
 end
 
 function VictoryRoadDeluxe.spirit_card.peg_pool(L, peg)
   VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
-  VRFW.host.try_menu_command(855211291, L, 0, 2223127589, 1, 1, 1)
+  VRFW.host.try_menu_command(855211291, L, 0, VRFW.card_prims.PAGE1_NUMBER, 1, 1, 1)
 end
 
 function VictoryRoadDeluxe.spirit_card.steps(cost, scale)
@@ -3624,11 +3557,11 @@ do
 end
 
 -- The set list part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: a list over the
--- board's left column (the blue backdrop, the technique list frame and its rows, the export and import buttons on the
--- sixth row, or two cells a row for the Builds screen's docks) that the player sets and the role picker run inside the
+-- board's left column (the blue backdrop, the technique list frame and its rows, or two cells a row
+-- for the Builds screen's docks) that the player sets and the role picker run inside the
 -- screen's action coroutine. The 3D player and his shadow make way while a list is open. Layers and values:
 -- player_sets_layout.toml.
-Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, file_button = 1610462141, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, file_button = 883, cell = 883, build_plate = 884}, list = {rows = 6, file_row = 5, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, file_icons = {atlas = 1959586321, export_lit = 3215524587, export_dark = 2734168958, import_lit = 1136846171, import_dark = 1768276757}, cell_crest = {mesh = 2164615260, texture = 566439826}, build_plates = {shown = 4, first = {1250.0, -546.0}, pitch = -62.0, scale = 1.0}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, preview_previous = 1970176280, preview_next = 2704260807, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {player_pages = {{page = "VRFW.Moves", kinds = {"moves"}}, {page = "VictoryRoadDeluxe.Spirit", kinds = {"spirit"}}, {page = "VRFW.Equipment", kinds = {"equipment"}}, {page = "VRFW.TeamPassives", kinds = {"passives", "custom_passive"}}}, last_pages = {"used_in"}, passives_per_page = 2, text_lines = 4, page_glyphs = "<CMD_FUNCL2> <CMD_FUNCR2>", passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, keyboard = {force_end = 3351189333, cancelled = 1447363287, only_spaces = 2431241294, max_length = 20, open_tries = 2, open_wait_frames = 10, name_cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
+Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, cell = 883, build_plate = 884}, list = {rows = 6, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, cell_crest = {mesh = 2164615260, texture = 566439826}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, set_name = {cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function set_list_part()
   local S = Board.SETS
@@ -3638,8 +3571,8 @@ local function set_list_part()
     LAYER_VISIBLE = 711242136, PRIORITY = 1491630496, EXIST = 262659071,
     OPEN = 629267548, CURSOR = 381797568,
   }
-  -- The open list: its entries, first shown entry and selected entry, the mode drawing it, the export / import half (or
-  -- the column of a row of cells).
+  -- The open list: its entries, first shown entry and selected entry, the mode drawing it, the column of a row of
+  -- cells.
   local open_list = nil
   -- The rows shown as halves: { [row] = { layer, first instance, count of that layer's instances, halves (the
   -- instances of the row), shown = { [half] = whether that half shows } } }.
@@ -3743,26 +3676,6 @@ local function set_list_part()
     end
   end
 
-  --- Draws list row `k` as the export / import row: the row itself empty, the two buttons over it.
-  function Board.sets_file_row(k, names, selected, half)
-    Board.sets_row_base(L.row, k, {name = ""}, false)
-    split_rows[k] = {layer = L.file_button, first = 0, count = 2, halves = 2, shown = {[0] = true, [1] = true}}
-    funcLuaMenuCommand(CMD.MESH, L.row, LIST.plate_on, false, k)
-    funcLuaMenuCommand(CMD.MESH, L.row, LIST.plate_off, false, k)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.row, LIST.text_on, false, k)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.row, LIST.text_off, false, k)
-    local icons = S.file_icons
-    for h = 0, 1 do
-      local lit = selected and half == h
-      open_layer(L.file_button, h)
-      funcLuaMenuCommand(CMD.LAYER_VISIBLE, L.file_button, h, true)
-      Board.sets_row_base(L.file_button, h, {name = names[h + 1]}, lit)
-      local sprite = h == 0 and (lit and icons.export_lit or icons.export_dark) or (lit and icons.import_lit or icons.import_dark)
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.file_button, icons.atlas, sprite, LIST.icon_slot, 0, h)
-      funcLuaMenuCommand(CMD.MESH, L.file_button, LIST.icon_mesh, true, h)
-    end
-  end
-
   -- The crests of the cells: { [instance] = emblem }. A crest is the cell instance's paint (VRFW.paint): asked for once
   -- while it stays the same, when the instance is built, and again after every new build of it (the build puts the
   -- layout's defaults back); the slots are released when the list closes.
@@ -3835,9 +3748,9 @@ local function set_list_part()
     end
   end
 
-  -- Hides the halves of every split row layer (the export / import buttons, the cells).
+  -- Hides the halves of every split row layer (the cells).
   local function hide_split_layers()
-    for layer, count in pairs({[L.file_button] = 2, [L.cell] = LIST.rows * LIST.columns}) do
+    for layer, count in pairs({[L.cell] = LIST.rows * LIST.columns}) do
       for h = 0, count - 1 do
         if VRFW.host.layers.open(layer, h) then
           funcLuaMenuCommand(CMD.LAYER_VISIBLE, layer, h, false)
@@ -3902,10 +3815,6 @@ local function set_list_part()
     Board.sets_cover_changed(show)
   end
 
-  --- Hook for the screen's other parts: one frame of an open list.
-  function Board.sets_list_frame()
-  end
-
   --- Hook for the screen's other parts: the list covers the board (`show`) or no longer does.
   function Board.sets_cover_changed(_)
   end
@@ -3946,7 +3855,7 @@ local function set_list_part()
     Board.sets_guide_line(o.mode.guide)
   end
 
-  --- The half of the export / import row the keys act on: 0 export, 1 import.
+  --- The column of the row of cells the keys act on (0 the left one).
   function Board.sets_half()
     return open_list ~= nil and open_list.half or 0
   end
@@ -3986,7 +3895,7 @@ local function set_list_part()
   -- The mouse in an open list. The list holds the menu input off (its keys are read here), so the list asks the
   -- engine itself, the retail way of a screen that runs its own input (chara_bank_menu's Step, the stamp palette, the
   -- camera options): only when the pointer moved, the left button or the wheel fired, the engine answers which shown
-  -- row, export / import button or cell has the pointer on its touch box (LIST.touch). No box is measured here.
+  -- row or cell has the pointer on its touch box (LIST.touch). No box is measured here.
   local function on_touch(layer, instance)
     return VRFW.host.menu_command(VRFW.commands.POINTER_ON_TOUCH, Board.MENU, layer, instance, LIST.touch) and true or false
   end
@@ -4114,7 +4023,6 @@ local function set_list_part()
     local result, action = -1, nil
     while true do
       coroutine.yield()
-      Board.sets_list_frame()
       local o = open_list
       local pick = mouse_step()
       local key = pressed_key(pick)
@@ -4336,9 +4244,9 @@ local function set_list_part()
     Board.spirit_row_mouse_over(layer, instance)
   end
 
-  -- The list layers start hidden, above the board; the export / import half resets with each list.
+  -- The list layers start hidden, above the board.
   local own = {[L.back] = S.priority.back, [L.list] = S.priority.list, [L.row] = S.priority.row,
-    [L.file_button] = S.priority.file_button, [L.cell] = S.priority.cell, [L.build_plate] = S.priority.build_plate}
+    [L.cell] = S.priority.cell, [L.build_plate] = S.priority.build_plate}
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
     local priority = own[layer]
@@ -4375,11 +4283,11 @@ end
 set_list_part()
 
 -- The player sets part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the «Player
--- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1), with the
--- export and import row under them; while card builds run it lists the player's dock slots instead (build slot N = team
+-- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1); while card
+-- builds run it lists the player's dock slots instead (build slot N = team
 -- dock N, two cells a row with the team crests, then the saved builds; section «the dock slots»). A set keeps the six moves, the Spirit and the Mix, the five equipment items, the
 -- custom passive, the configured passives and the team kit (a set saved before 2026-11-30 may keep a staff role: it is
--- read and kept, never put on the player, since the team slot gives the role). Runtime: Framework/Scripts/PlayerSets/player_sets.lua
+-- read and kept, never put on the player, since the team slot gives the role). Runtime: Features/PlayerSets/Scripts/player_sets.lua
 -- and the team loadout store; layout: player_sets_layout.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function player_sets_part()
@@ -4561,8 +4469,7 @@ local function player_sets_part()
     return {text = text_id, glyph = glyph, input = input, act = act}
   end
 
-  -- Up / Down skip the padding rows; Left / Right move between export and import on the last row and
-  -- turn the set preview's page on a saved set (L2 / R2 too).
+  -- Up / Down skip the padding rows.
   local function vertical(list, selected, direction)
     local to = selected + direction
     while list[to + 1] ~= nil and list[to + 1].kind == "pad" do
@@ -4572,48 +4479,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the keyboard
-  -- The game keyboard as the save slot screen's rename opens it; the name, nil when cancelled, false when it never opened.
+  -- The game keyboard (VRFW.question.name) with the set name's title as its guide line; the name, nil when cancelled,
+  -- false when it never opened. A name only in the keyboard's live buffer is kept when the player confirms it.
   local function ask_name(initial)
-    local KB = S.keyboard
-    if funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true then
-      funcLuaCommand(KB.force_end, "")
-      coroutine.yield()
-    end
-    local opened = false
-    for _ = 1, KB.open_tries do
-      funcLuaCommand(VRFW.commands.KEYBOARD_OPEN, 0, initial or "", TEXT.NAME_TITLE, 0, KB.max_length, 0, 0, 0, 0, 0, 0,
-        true, true, 2, text(TEXT.NAME_TITLE), 0, false, false)
-      for _ = 1, KB.open_wait_frames do
-        if funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true then
-          opened = true
-          break
-        end
-        coroutine.yield()
-      end
-      if opened then
-        break
-      end
-    end
-    if not opened then
-      return false
-    end
-    local live = ""
-    while funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true do
-      local typed = funcLuaCommand(VRFW.commands.KEYBOARD_TEXT)   -- the live buffer: the final text is not reliable
-      if type(typed) == "string" and typed ~= "" then
-        live = typed
-      end
-      coroutine.yield()
-    end
-    local typed = funcLuaCommand(VRFW.commands.KEYBOARD_TEXT)
-    local cancelled = funcLuaCommand(KB.cancelled) == true
-    if (type(typed) ~= "string" or typed == "") and live ~= "" then
-      return VRFW.question.ask(text(TEXT.ASK_NAME, live)) and live or nil
-    end
-    if cancelled or type(typed) ~= "string" or typed == "" or funcLuaCommand(KB.only_spaces, typed) == true then
-      return nil
-    end
-    return typed
+    return VRFW.question.name(initial, {title = TEXT.NAME_TITLE, guide = TEXT.NAME_TITLE,
+      confirm = function(live) return VRFW.question.ask(text(TEXT.ASK_NAME, live)) end})
   end
 
   -- -------------------------------------------------------------------------------------------- loading a set
@@ -4818,7 +4688,7 @@ local function player_sets_part()
         Board.sound("REFUSED")
         VRFW.question.notice(text(TEXT.KEYBOARD_FAILED))
       elseif name ~= nil then
-        Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.keyboard.name_cut)) and "DECIDE" or "REFUSED")
+        Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.set_name.cut)) and "DECIDE" or "REFUSED")
       end
     elseif action == "delete" then
       if VRFW.question.ask(text(TEXT.ASK_DELETE, index + 1)) then
@@ -5086,7 +4956,7 @@ local function player_sets_part()
       return true
     end
     P.mode = mode
-    Board.sets_preview_reset()
+    Board.sets_preview_hide()
     local view = Board.detail_view_current()
     Board.detail_view(S.summary.detail_view)   -- the summary's window, up under the player plate
     Board.sets_list(list, init, mode)
@@ -5168,44 +5038,31 @@ local function player_sets_part()
 end
 player_sets_part()
 
--- The set preview part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's set preview pages: while
--- the player sets list shows a saved set, the detail window shows that set a page at a time (Left / Right or L2 / R2 turn
--- the page), in the order of the player page's own pages: its moves, its Spirit and Mix, its equipment and role, its
--- passives and its custom passive, then the teams that use it. The moves and the Spirit / Mix pages draw the moves as
--- the board's move plates over the detail window (the first [build_plates] shown plates, [preview] text_lines lines).
--- The Builds screen shows a build as one summary instead (Board.sets_summary_show, [summary]: owner 2026-11-29, design
--- A): its lines in the detail window, its moves, Spirit and Mix on the plates under them.
--- Pages, keys and tags: player_sets_layout.toml [preview], [build_plates] and [summary].
+-- The build summary part of victoryroaddeluxe_skill_board_menu: the Builds screen shows the focused build as one
+-- summary (Board.sets_summary_show, [summary]: owner 2026-11-29, design A): its lines in the detail window, its moves,
+-- Spirit and Mix on the build plates under them. The passive texts' tags: player_sets_layout.toml [preview].
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function set_preview_part()
   local S = Board.SETS
-  local PREVIEW, K, PLATES, SUMMARY = S.preview, S.keys, S.build_plates, S.summary
+  local PREVIEW, SUMMARY = S.preview, S.summary
   local CMD = {
-    EQUIP_PARAM = 2207870782,               -- (item, stat 0..6) -> has, the item's bonus
     PASSIVE_SKILL_INFO = 1448743477, -- (0, passive) -> its effect; (1, passive, 0) -> its value
     PASSIVE_EFFECT_INFO = 551963711, -- (effect, 0) -> has, its text id
     TEXT_CONVERT = 820766113,                 -- (text, 0, tag, replacement) -> the converted text
   }
   local TEXT = {
-    PAGE = 2425336263, STAT_LINE = 579118901,
     KEEPS_PASSIVES = 3476114653,
     EMPTY = 1445842712,
-    SPIRIT = 4291225612, MIX = 1073211803,
     TITLES = {
-      stats = 1772983670, moves = 2077620974,
-      spirit = 3102813042,
       equipment = 1812624081,
       passives = 4066753508,
       custom_passive = 2136047988,
-      used_in = 1309083605,
     },
-    USED_IN_NONE = 356649615, LOCKED = 941470804,
     USED_IN_LINE = 3150364342, WORN = 232988083,
     SUMMARY_LINE = 479181765,
   }
-  -- The page shown (an index into pages()), whether the radar shows the preview's stats, how many plates the page has
-  -- open, how many move plates the summary draws.
-  local state = {page = 1, radar = false, plates = 0, moves = 0}
+  -- How many build plates are open, how many of them are the summary's moves.
+  local state = {plates = 0, moves = 0}
 
   local function call(command, ...)
     local answer = table.pack(pcall(VRFW.host.command, command, ...))
@@ -5217,132 +5074,6 @@ local function set_preview_part()
 
   local function text(id, ...)
     return Board.sets_text(id, ...)
-  end
-
-  local function integer(value)
-    return type(value) == "number" and math.floor(value) or 0
-  end
-
-  local function grey(line)
-    return S.list.grey .. line .. S.list.grey_end
-  end
-
-  -- The preview kinds in the order of the player page's own pages ([preview] player_pages, ordered as the screen's
-  -- VRFW.player_pages lists them when it lists every one of them), then [preview] last_pages.
-  local function kinds()
-    local entries, place = {}, {}
-    local ok, resolved = pcall(function() return VRFW.player_pages.resolve() end)
-    for k, d in ipairs(ok and type(resolved) == "table" and resolved or {}) do
-      place[d.name] = k
-    end
-    local every = true
-    for k, e in ipairs(PREVIEW.player_pages) do
-      entries[k] = {page = e.page, kinds = e.kinds, at = place[e.page] or 0, order = k}
-      every = every and place[e.page] ~= nil
-    end
-    if every then
-      table.sort(entries, function(a, b) return a.at < b.at end)
-    end
-    local out = {}
-    for _, e in ipairs(entries) do
-      for _, kind in ipairs(e.kinds) do out[#out + 1] = kind end
-    end
-    for _, kind in ipairs(PREVIEW.last_pages) do out[#out + 1] = kind end
-    return out
-  end
-
-  -- The pages as {kind, first passive}: a passives page for every `passives_per_page` passives; the «used in» page only
-  -- for a build some team holds (`names.used_in`).
-  local function pages(set, names)
-    local out = {}
-    for _, kind in ipairs(kinds()) do
-      if kind == "used_in" and (names == nil or names.used_in == nil) then
-        -- a saved set of no team: no such page
-      elseif kind == "passives" and set.passives ~= nil then
-        for first = 1, #set.passives, PREVIEW.passives_per_page do
-          out[#out + 1] = {kind = kind, first = first}
-        end
-      else
-        out[#out + 1] = {kind = kind, first = 1}
-      end
-    end
-    return out
-  end
-
-  -- The bonus of stat `stat` the items of `equipment` add.
-  local function equipment_bonus(equipment, stat)
-    local bonus = 0
-    for _, item in ipairs(equipment or {}) do
-      if item ~= 0 then
-        local has, value = call(CMD.EQUIP_PARAM, item, stat)
-        if has and type(value) == "number" then
-          bonus = bonus + value
-        end
-      end
-    end
-    return bonus
-  end
-
-  -- The stat radar shows the shown player's stats and the set's (its equipment for the equipment worn); the lines name
-  -- both.
-  local function stats_page(set, names)
-    local T, radar = Board.TRAINING.stats, DETAIL.radar
-    local now_equipment = names.equipment()
-    local saved, working, lines = {}, {}, {}
-    for axis = 0, T.radar_entries - 1 do
-      if axis < T.radar_axes then
-        local field = T.status_field + axis
-        local shown = integer(call(VRFW.commands.CHARA_STATUS, chara, field, true))
-        local plain = integer(call(VRFW.commands.CHARA_STATUS, chara, field, true, true))
-        local with_set = math.max(0, shown + equipment_bonus(set.equip, axis) - equipment_bonus(now_equipment, axis))
-        saved[axis + 1], working[axis + 1] = shown - plain, with_set - plain
-        lines[#lines + 1] = text(TEXT.STAT_LINE, text(T.names[axis + 1]), with_set, shown)
-      else
-        saved[axis + 1], working[axis + 1] = 0, 0
-      end
-    end
-    if type(UpdateCharaParameterGraphNextBeansByCharaStHdl) == "function" then
-      Board.radar_show()
-      state.radar = true
-      local ok, err = pcall(UpdateCharaParameterGraphNextBeansByCharaStHdl, radar.graph, radar.numbers, chara, saved,
-        working, radar.base)
-      if not ok then
-        Board.log("set preview radar", tostring(err))
-      end
-    end
-    return table.concat(lines, "\n"), 0
-  end
-
-  local function moves_page(set, names)
-    local list, first = {}, 0
-    for slot, move in ipairs(set.moves) do
-      if move ~= 0 then
-        local locked = names.locked ~= nil and names.locked(move, slot)
-        list[#list + 1] = locked and grey(text(TEXT.LOCKED, names.move(move))) or names.move(move)
-        first = first ~= 0 and first or move
-      end
-    end
-    return #list > 0 and table.concat(list, ", ") or text(TEXT.EMPTY), first
-  end
-
-  local function spirit_page(set, names)
-    local lines = {}
-    for _, half in ipairs({{TEXT.SPIRIT, set.spirit}, {TEXT.MIX, set.mix}}) do
-      local line = text(half[1], half[2] ~= 0 and names.move(half[2]) or "-")
-      lines[#lines + 1] = half[2] ~= 0 and line or grey(line)
-    end
-    return table.concat(lines, "\n"), set.spirit ~= 0 and set.spirit or set.mix
-  end
-
-  local function equipment_page(set, names)
-    local list = {}
-    for _, item in ipairs(set.equip) do
-      if item ~= 0 then
-        list[#list + 1] = names.item(item)
-      end
-    end
-    local lines = {#list > 0 and table.concat(list, ", ") or grey(text(TEXT.EMPTY))}
-    return table.concat(lines, "\n"), 0
   end
 
   -- A passive's (or a custom passive item's) retail text with its value filled, as the passive plates write it.
@@ -5370,35 +5101,7 @@ local function set_preview_part()
     return (line:gsub("%s+", " "))
   end
 
-  local function passives_page(set, _, first)
-    if set.passives == nil then
-      return grey(text(TEXT.KEEPS_PASSIVES)), 0
-    end
-    local lines = {}
-    for k = first, math.min(first + PREVIEW.passives_per_page - 1, #set.passives) do
-      local id = set.passives[k]
-      lines[#lines + 1] = id ~= 0 and passive_text(id) or grey("---")
-    end
-    return table.concat(lines, "\n"), 0
-  end
-
-  local function custom_passive_page(set, names)
-    if set.custom == 0 then
-      return grey(text(TEXT.EMPTY)), 0
-    end
-    return names.item(set.custom) .. "\n" .. passive_text(set.custom), 0
-  end
-
-  -- The teams that hold the very same build, one per line (names.used_in()).
-  local function used_in_page(_, names)
-    local lines = names.used_in()
-    return #lines > 0 and table.concat(lines, "\n") or grey(text(TEXT.USED_IN_NONE)), 0
-  end
-
-  local DRAW = {stats = stats_page, moves = moves_page, spirit = spirit_page, equipment = equipment_page,
-    passives = passives_page, custom_passive = custom_passive_page, used_in = used_in_page}
-
-  -- The moves a plate page draws, { { move, slot } }: the six move slots, or the Spirit and Mix rows.
+  -- The moves the summary's plates draw, { { move, slot } }: the six move slots, then the Spirit and Mix rows.
   local PLATE_MOVES = {
     moves = function(set)
       local out = {}
@@ -5406,7 +5109,7 @@ local function set_preview_part()
       return out
     end,
     spirit = function(set)
-      return {{move = set.spirit or 0, slot = Board.SPIRIT_SLOT}, {move = set.mix or 0, slot = Board.SPIRIT_SLOT + 1}}
+      return {{move = set.spirit or 0, slot = Board.SPIRIT_SLOT}, {move = set.mix or 0, slot = Board.MIX_SLOT}}
     end,
   }
 
@@ -5448,55 +5151,9 @@ local function set_preview_part()
     return true
   end
 
-  -- The first [preview] text_lines lines of `body`; a body without line breaks is wrapped by the panel and shows whole.
-  local function text_window(body)
-    if not body:find("\n", 1, true) then
-      return body
-    end
-    local lines = {}
-    for line in (body .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
-    return table.concat(lines, "\n", 1, math.min(#lines, PREVIEW.text_lines))
-  end
-
-  --- Hides the preview's radar and build plates (the list closed, or the focus left the saved sets).
+  --- Hides the summary's build plates (the list closed, or the focus left the saved sets).
   function Board.sets_preview_hide()
-    if state.radar then
-      state.radar = false
-      Board.radar_hide()
-    end
     hide_plates(0)
-  end
-
-  --- Back to the first page (the list opens).
-  function Board.sets_preview_reset()
-    state.page = 1
-    Board.sets_preview_hide()
-  end
-
-  --- Shows page by page saved set `set` named `name` in the detail window; `names` = {move, item, equipment, and for a
-  --- team's build locked(move) and used_in() -> lines} are the player sets' readers. Answers the guide words naming the
-  --- page and its keys.
-  function Board.sets_preview_show(name, set, names)
-    local list = pages(set, names)
-    state.page = math.max(1, math.min(state.page, #list))
-    local page = list[state.page]
-    Board.sets_preview_hide()
-    local plate = PLATE_MOVES[page.kind]
-    local items = {}
-    if plate ~= nil then
-      local all = plate(set)
-      for k = 1, math.min(#all, PLATES.shown) do items[#items + 1] = all[k] end
-    end
-    local function column(k)
-      return PLATES.first[1], PLATES.first[2] + k * PLATES.pitch
-    end
-    if plate ~= nil and draw_plates(items, names, column, PLATES.scale) then
-      Board.sets_panel(text(TEXT.TITLES[page.kind]), "", nil)
-    else
-      local body, move = DRAW[page.kind](set, names, page.first)
-      Board.sets_panel(text(TEXT.TITLES[page.kind]), text_window(body), move)
-    end
-    return text(TEXT.PAGE, name, state.page, #list) .. "   " .. PREVIEW.page_glyphs
   end
 
   -- A summary line: a part's title and what the build keeps there.
@@ -5556,22 +5213,6 @@ local function set_preview_part()
     draw_plates(items, names, summary_place, SUMMARY.scale)
   end
 
-  --- Turns the page when Left / Right (unless `no_sides`) or L2 / R2 fired this frame: true when it turned.
-  function Board.sets_preview_turn(set, names, no_sides)
-    local direction = 0
-    local sides = not no_sides
-    if (sides and Board.sets_key(K.left)) or Board.sets_key(K.preview_previous) then
-      direction = -1
-    elseif (sides and Board.sets_key(K.right)) or Board.sets_key(K.preview_next) then
-      direction = 1
-    end
-    if direction == 0 then
-      return false
-    end
-    local count = #pages(set, names)
-    state.page = (state.page - 1 + direction) % count + 1
-    return true
-  end
 end
 set_preview_part()
 
@@ -5734,7 +5375,7 @@ role_medal_part()
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
--- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
+-- Features/SkillBoard/Menus/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function key_hints_part()
   local S = Board.SETS
@@ -5957,7 +5598,7 @@ key_hints_part()
 -- (VRFW.card_skin_menu.open) as the board's action. Its three layers
 -- (the glyph, the label, the small card) hang on the large card with the medal, so their places are in the card's pixels
 -- and the engine carries them with the card. Layout: player_sets_layout.toml [card_skin_button]; layers:
--- Interface/Menus/SkillBoard/player_sets.toml.
+-- Features/SkillBoard/Menus/player_sets.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function card_skin_button_part()
   local S = Board.SETS
@@ -7964,7 +7605,7 @@ local function training_mode_part()
   end
 
   -- Accept / click on orb `k`: the level picker (VRFW.level_picker, its pick window with the orb's icon on the cost
-  -- row) offers from one orb up to what the bag holds and what the player needs to reach his level cap (the last orb
+  -- row, stepped with L1 / R1 as the move level items' question) offers from one orb up to what the bag holds and what the player needs to reach his level cap (the last orb
   -- may pass it: he stops at the cap); unsaved training is saved or dropped first, as a player switch asks. The levels
   -- are the inventory's own (VRFW.item_level_use.give, the retail EXP grant), the orbs leave the bag.
   local function use_orb(k)
@@ -7997,7 +7638,7 @@ local function training_mode_part()
         label = text(TL.texts.orb_level, math.min(M.level + units * orb.levels, M.level_cap))}
     end
     Board.sound("DECIDE")
-    local units = VRFW.level_picker.ask({steps = steps, item_name = item_name, cost_form = "icons",
+    local units = VRFW.level_picker.ask({steps = steps, item_name = item_name, level_keys = "shoulder", cost_form = "icons",
       overlay = {move = 0, chara = M.handle}, message = function(values)
         return text(TL.texts.orb_confirm, values.items, M.name, values.before, from, values.target, values.after,
           values.cost)
@@ -8024,7 +7665,7 @@ local function training_mode_part()
   end
 
   -- -------------------------------------------------------------------------------------------------------- the mode
-  -- The mode's layers are in the screen (without them the button opens the training window).
+  -- The mode's layers are in the screen (without them the mode does not open and the log says why).
   local function layers_ready()
     for _, layer in ipairs({L.panel, L.row, L.gauge, L.head}) do
       if not exists(layer) then
@@ -8237,6 +7878,15 @@ local function training_mode_part()
 
   function Board.training_active()
     return M.on
+  end
+
+  --- Runs the training mode as the board's action when an opener asked for it (VictoryRoadDeluxe.training_keys.TRAINING);
+  --- without the mode's layers the board stays as it is and the log says why.
+  function Board.training_open()
+    Board.log("opened in the training mode", VRFW.ids.hex_text(Board.chara()))
+    if not Board.training_run() then
+      VRFW.logger.new("skill board screen").warn("training mode not opened: its layers are not in the screen")
+    end
   end
 
   -- The mode's layers open with the board (its layer group) and start hidden at their draw order; they draw while

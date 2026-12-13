@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_0700"
-key = "evt_te_728397"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_070_010"
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whk00020 = 1, whk00120 = 26, whs00100 = 31, whd00130 = 35 }  # Power Shield, Full Power Shield, Hawk Shot, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00040 = 1, whd00040 = 1, whs00280 = 42, whd00200 = 80 }  # Illusory Ball, Earthquake, Reflect Buster, Mega Quake
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00210 = 1, whd00070 = 1, who00040 = 40, whs00210 = 85 }  # Foul Offence, Cyclone, Illusory Ball, Cross Drive
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00020 = 1, who00040 = 1, whs00170 = 23, whd00130 = 74 }  # Killer Slide, Illusory Ball, Dynamite Shot, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00010 = 1, whd00140 = 31, who00130 = 85 }  # Killer Slide, Clone Faker, Defence Scan, Attack Scan
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00210 = 1, whs00080 = 25, whd00070 = 76 }  # Killer Slide, Foul Offence, Death Zone, Cyclone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00210 = 1, whs00040 = 1, whs00200 = 65 }  # Killer Slide, Foul Offence, Wrath Shot, Freeze Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00010 = 1, whs00200 = 25, whd00020 = 30, whs00080 = 90 }  # Clone Faker, Freeze Shot, Killer Slide, Death Zone
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whs00400 = 1, who00040 = 1, whd00130 = 1, whs00020 = 1, whs00380 = 100 }  # Emperor Penguin No. 2, Illusory Ball, Spinning Cut, Twin Boost, Inazuma Break
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whd00020 = 1, whs00040 = 1, whs00080 = 25, who00180 = 39 }  # Killer Slide, Wrath Shot, Death Zone, Whirlwind Cut
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00020 = 1, who00010 = 1, whs00310 = 47 }  # Killer Slide, Clone Faker, Divine Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00040 = 1, who00050 = 24, whs00180 = 34, whs00250 = 63 }  # Earthquake, Dash Accelerator, Patriot Shot, Run Ball Run
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00070 = 1, whd00020 = 28, who00210 = 41, whs00020 = 67 }  # Grenade Shot, Killer Slide, Foul Offence, Twin Boost
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00210 = 1, whs00190 = 29, whs00040 = 46, whs00100 = 75 }  # Foul Offence, Spiral Shot, Wrath Shot, Hawk Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00030 = 29, who00110 = 40, whs00290 = 55 }  # Killer Slide, Whirlwind Twister, Super Armadillo, Kung Fu Header
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00220 = 1, whd00150 = 28, whs00100 = 35, whs00140 = 97 }  # Teleport Shot, Ghost Pull, Hawk Shot, Comet Shot
+based_on = "VR.Team.Royal_Academy_6"
+changes = [
+  { card = "VR.Character.Joseph_King@IE1", level = "+8", techniques = { "VR.Technique.Power_Shield" = 1, "VR.Technique.Full_Power_Shield" = 26, "VR.Technique.Hawk_Shot" = 31, "VR.Technique.Spinning_Cut" = 35 } },
+  { card = "VR.Character.Peter_Drent@IE1", level = "+0", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Reflect_Buster" = 42, "VR.Technique.Mega_Quake" = 80 } },
+  { card = "VR.Character.Ben_Simmons@IE1", level = "+0", techniques = { "VR.Technique.Foul_Offence" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Illusory_Ball" = 40, "VR.Technique.Cross_Drive" = 85 } },
+  { card = "VR.Character.Alan_Master@IE1", level = "+2", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Dynamite_Shot" = 23, "VR.Technique.Spinning_Cut" = 74 } },
+  { card = "VR.Character.Gus_Martin@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Defence_Scan" = 31, "VR.Technique.Attack_Scan" = 85 } },
+  { card = "VR.Character.Herman_Waldon@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Foul_Offence" = 1, "VR.Technique.Death_Zone" = 25, "VR.Technique.Cyclone" = 76 } },
+  { card = "VR.Character.John_Bloom@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Foul_Offence" = 1, "VR.Technique.Wrath_Shot" = 1, "VR.Technique.Freeze_Shot" = 65 } },
+  { card = "VR.Character.Derek_Swing@IE1", level = "+0", techniques = { "VR.Technique.Clone_Faker" = 1, "VR.Technique.Freeze_Shot" = 25, "VR.Technique.Killer_Slide" = 30, "VR.Technique.Death_Zone" = 90 } },
+  { card = "VR.Character.Jude_Sharp@IE1", level = "+10", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Inazuma_Break" = 100 } },
+  { card = "VR.Character.Daniel_Hatch@IE1", level = "+6", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Wrath_Shot" = 1, "VR.Technique.Death_Zone" = 25, "VR.Technique.Whirlwind_Cut" = 39 } },
+  { card = "VR.Character.David_Samford@IE1", level = "+4", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Divine_Arrows" = 47 } },
+  { card = "VR.Character.Bob_Carlton@IE1", level = "+0", techniques = { "VR.Technique.Earthquake" = 1, "VR.Technique.Dash_Accelerator" = 24, "VR.Technique.Patriot_Shot" = 34, "VR.Technique.Run_Ball_Run" = 63 } },
+  { card = "VR.Character.Cliff_Tomlinson", level = "+0", techniques = { "VR.Technique.Grenade_Shot" = 1, "VR.Technique.Killer_Slide" = 28, "VR.Technique.Foul_Offence" = 41, "VR.Technique.Twin_Boost" = 67 } },
+  { card = "VR.Character.Jim_Lawrenson", level = "+0", techniques = { "VR.Technique.Foul_Offence" = 1, "VR.Technique.Spiral_Shot" = 29, "VR.Technique.Wrath_Shot" = 46, "VR.Technique.Hawk_Shot" = 75 } },
+  { card = "VR.Character.Barry_Potts@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Whirlwind_Twister" = 29, "VR.Technique.Super_Armadillo" = 40, "VR.Technique.Kung_Fu_Header" = 55 } },
+  { card = "VR.Character.Steve_Ingham", level = "+0", techniques = { "VR.Technique.Teleport_Shot" = 1, "VR.Technique.Ghost_Pull" = 28, "VR.Technique.Hawk_Shot" = 35, "VR.Technique.Comet_Shot" = 97 } },
+]

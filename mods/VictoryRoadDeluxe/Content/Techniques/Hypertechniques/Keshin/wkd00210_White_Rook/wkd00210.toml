@@ -1,19 +1,10 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000210"
-model = "k000210"
-auras = ["wkd00210"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00210"
-kind = "armour"
-owner = 0xE89EF7F5
-source = { spirit = "wkd00210" }
-users = { characters = [0xE89EF7F5] }
+[[edit]]
+id = "VR.Keshin.White_Rook"
+points = { max = 220, technique_cost = 40, atk = 90 }
+tags = ["VictoryRoadDeluxe.Tag.Chess"]
+effects = [
+  { block_power = "+12%", if = { zone = "own_half" } },
+  { block_power = "+2%", per = { active = "VictoryRoadDeluxe.Tag.Chess" } },
+]

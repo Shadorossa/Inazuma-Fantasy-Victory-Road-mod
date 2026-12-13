@@ -1,28 +1,23 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 6
-roster = "exact"
-name = { all = "平衡者", en = "The Equalisers", es = "Los Neutralizadores", fr = "Les Égaliseurs", de = "Die Ausgleicher", it = "Gli Equalizzatori", pt = "Os Equalizadores", ja = "イコライザーズ" }
-[[add.member]]
-card = "c01005860"
-loadout = 0  # Stu Helmsley · GK
-[[add.member]]
-card = "c03037330"
-loadout = 0  # Rick Shaw · DF
-[[add.member]]
-card = "c03037390"
-loadout = 0  # Paddy Filler · DF
-[[add.member]]
-card = "c03038220"
-loadout = 0  # Ben Feuer · MF
-[[add.member]]
-card = "c01009740"
-loadout = 0  # Manny Gerry · FW
+name = {
+  all = "平衡者",
+  en = "The Equalisers",
+  es = "Los Neutralizadores",
+  fr = "Les Égaliseurs",
+  de = "Die Ausgleicher",
+  it = "Gli Equalizzatori",
+  pt = "Os Equalizadores",
+  ja = "イコライザーズ",
+}
+members = [
+  { card = "VR.Character.Stu_Helmsley", techniques = "own" },
+  { card = "VR.Character.Rick_Shaw", techniques = "own" },
+  { card = "VR.Character.Paddy_Filler", techniques = "own" },
+  { card = "VR.Character.Ben_Feuer", techniques = "own" },
+  { card = "VR.Character.Manny_Gerry", techniques = "own" },
+]

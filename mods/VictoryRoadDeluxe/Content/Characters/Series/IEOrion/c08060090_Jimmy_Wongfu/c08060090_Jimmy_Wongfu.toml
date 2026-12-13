@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Jimmy_Wongfu"
+tags = ["acrobat", "martial"]
+
+[edit.base]
+birthday = { month = 11, day = 30 }
+
+[edit.model]
+colours = { hair = "#4B766D", face = "#FDC7A1", iris = "#6694AC", skin = "#FCC7A1" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Avenging_Eagle" = 13,
+  "VR.Technique.Crack_Shot" = 20,
+  "VR.Technique.Whirlwind_Twister" = 30,
+  "VR.Technique.Sigma_Zone" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Avenging Eagle",
+  es = "Águila vengadora",
+  fr = "Aigle vengeur",
+  de = "Rächender Adler",
+  it = "Aquila vendicatrice",
+  pt = "Águia vingadora",
+  ja = "復讐の鷲",
+  zh_hans = "复仇之鹰",
+  zh_hant = "復仇之鷹",
+}
+element = "mountain"
+effects = { technique_power = "+15%", if = { score = "losing", technique = "VR.Technique.Avenging_Eagle" } }
+
+[edit.cards.main.param]
+stats = { kick = 305, control = 244, technique = 257, pressure = 189, physical = 169, intelligence = 235, agility = 174, freedom = 139 }

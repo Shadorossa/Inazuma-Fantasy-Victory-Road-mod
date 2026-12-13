@@ -114,6 +114,8 @@ local function read_open_parameters()
     rpg_params = main_menu
   end
   member_index = take_parameter(OPEN_KEY.MEMBER_INDEX) or member_index
+  -- the training's openers (VictoryRoadDeluxe.training_keys) open the board straight in its training mode
+  Board.open_in_training = take_parameter(VictoryRoadDeluxe.training_keys.TRAINING) == true
 end
 
 --- Writes `title` on the header of the running top menu the board found at OnInit (skill_board_layout.toml [header]),
@@ -298,6 +300,10 @@ function OnChangeLayerGroup(a1)
   if a1 == Board.MENU then
     Board.show_focus()
     funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, L_SHADOW, 0)
+    if Board.open_in_training then
+      Board.open_in_training = false
+      Board.run(Board.training_open)
+    end
   end
 end
 

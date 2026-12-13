@@ -1,97 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0900_bb"
 name_text = "the_sambassadors"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s83g001"
+stadium_fallback = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx"
-tactics = ["wht10060", "wht30460", "wht30470"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s83g001", image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx", image_name = "ev_ch_s83g001_0116", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0900"]
-roster = "exact"
+tactics = ["VR.Technique.Diamond_Defence", "VR.Technique.Mine_Games", "VR.Technique.Aurora_Obscure"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium", image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx", image_name = "ev_ch_s83g001_0116", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.The_Sambassadors"]
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "orion_0900_kit"
-emblem = "em080010"
+emblem = "VR.Crest.The_Sambassadors"
 skills = []
-stadium = "s83g001"
-
-[[add.member]]
-card = "c08100110"
-moves = { whk01610 = 1, whk01615 = 1, whk00060 = 1, whk00570 = 1 }  # Marinara Barrier, Sauced-up Marinara Barrier, Counter Strike, Flash Upper
-
-[[add.member]]
-slot = 10
-card = "c08100010"
-moves = { whs03070 = 1, who00300 = 1, whs00150 = 1, whs00710 = 1, whd00230 = 1 }  # Capoeira Kick, Double Touch, Rolling Kick, Leaping Thunder, Shooting Star
-
-[[add.member]]
-slot = 9
-card = "c08100020"
-captain = true
-moves = { whs03170 = 1, whs03070 = 1, whs00300 = 1, whs01090 = 1, wap01001 = 1 }  # Beyond the Sambadrome, Capoeira Kick, Shine Drive, Samba Strike, Burning Overdrive
-
-[[add.member]]
-slot = 5
-card = "c08100030"
-number = 9
-moves = { who00310 = 1, whd00480 = 1, whs00710 = 1, who00220 = 1 }  # Dual Pass, Ignited Steal, Leaping Thunder, Dash Storm
-
-[[add.member]]
-slot = 4
-card = "c08100040"
-number = 8
-moves = { who00300 = 1, whd00480 = 1, whs00710 = 1, who00220 = 1 }  # Double Touch, Ignited Steal, Leaping Thunder, Dash Storm
-
-[[add.member]]
-slot = 8
-card = "c08100050"
-number = 7
-moves = { whs03170 = 1, who00270 = 1, who00340 = 1, who00630 = 1, wap01004 = 1 }  # Beyond the Sambadrome, Gale Dash, Armadillo Circus, Ultra Moon, Elemental Catalyst
-
-[[add.member]]
-slot = 6
-card = "c08100060"
-number = 6
-moves = { whs01090 = 1, who00040 = 1, whd00480 = 1, who00230 = 1 }  # Samba Strike, Illusory Ball, Ignited Steal, Moonsault
-
-[[add.member]]
-card = "c08100070"
-number = 5
-moves = { whd01280 = 1, whs03170 = 1, whd00650 = 1, who00560 = 1, wap01003 = 1 }  # Center Scythe Slice, Beyond the Sambadrome, Yo-Yo Ball, Super Elastico, Ironclad Guardian
-
-[[add.member]]
-slot = 1
-card = "c08100080"
-number = 4
-moves = { who00560 = 1, whd00410 = 1, whd00800 = 1, whs03170 = 1 }  # Super Elastico, Flame Dance, Killer Whale, Beyond the Sambadrome
-
-[[add.member]]
-card = "c08100090"
-moves = { whd00660 = 1, who00040 = 1, whd00230 = 1, whd00180 = 1 }  # Rolling Slide, Illusory Ball, Shooting Star, Harvest
-
-[[add.member]]
-card = "c08100100"
-number = 2
-moves = { whd00660 = 1, who00300 = 1, whd00010 = 1, whd00180 = 1 }  # Rolling Slide, Double Touch, The Wall, Harvest
-
-[[add.member]]
-slot = 11
-card = "c08100120"
-number = 14
-moves = { whs03170 = 1, who00630 = 1, whd00570 = 1, whd00800 = 1 }  # Beyond the Sambadrome, Ultra Moon, Ground Quake, Killer Whale
-
-[[add.member]]
-card = "c08100130"
-number = 17
-moves = { who00310 = 1, whs00150 = 1, whd00040 = 1, whd00270 = 1 }  # Dual Pass, Rolling Kick, Earthquake, Heavy Mettle
-
-[[add.member]]
-slot = 19
-card = "c11808120"
-number = 0
+stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
+captain = "VR.Character.Alegre"
+members = [
+  { card = "VR.Character.Goncalo", techniques = { "VR.Technique.Marinara_Barrier" = 1, "VR.Technique.Sauced_Up_Marinara_Barrier" = 1, "VR.Technique.Counter_Strike" = 1, "VR.Technique.Flash_Upper" = 1 } },
+  { card = "VR.Character.Rio", slot = 10, techniques = { "VR.Technique.Capoeira_Kick" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Rolling_Kick" = 1, "VR.Technique.Leaping_Thunder" = 1, "VR.Technique.Shooting_Star" = 1 } },
+  { card = "VR.Character.Alegre", slot = 9, techniques = { "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Capoeira_Kick" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Samba_Strike" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Andre", slot = 5, number = 9, techniques = { "VR.Technique.Dual_Pass" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Technique.Leaping_Thunder" = 1, "VR.Technique.Dash_Storm" = 1 } },
+  { card = "VR.Character.Manaus", slot = 4, number = 8, techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Technique.Leaping_Thunder" = 1, "VR.Technique.Dash_Storm" = 1 } },
+  { card = "VR.Character.Iguacu", slot = 8, number = 7, techniques = { "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Armadillo_Circus" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Belo", slot = 6, number = 6, techniques = { "VR.Technique.Samba_Strike" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Technique.Moonsault" = 1 } },
+  { card = "VR.Character.Luis", number = 5, techniques = { "VR.Technique.Center_Scythe_Slice" = 1, "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Joao", slot = 1, number = 4, techniques = { "VR.Technique.Super_Elastico" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Technique.Beyond_The_Sambadrome" = 1 } },
+  { card = "VR.Character.Maceio", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Shooting_Star" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Bernardo", number = 2, techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Belem", slot = 11, number = 14, techniques = { "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Technique.Killer_Whale" = 1 } },
+  { card = "VR.Character.Paulo", number = 17, techniques = { "VR.Technique.Dual_Pass" = 1, "VR.Technique.Rolling_Kick" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Heavy_Mettle" = 1 } },
+  { card = "VR.Character.Cristiano_Dabola", slot = 19, number = 0 },
+]

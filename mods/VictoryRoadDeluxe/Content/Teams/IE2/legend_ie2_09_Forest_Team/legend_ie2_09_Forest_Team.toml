@@ -1,96 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie2_09_bb"
 name_text = "forest_team"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s67g001"
+stadium_fallback = "VR.Stadium.Forest_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s67g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "s67g001", image = "ev_chronicle_img/ev_ch_s67g001_0101.g4tx", image_name = "ev_ch_s67g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_legend_IE2_09"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Forest_Stadium", image = "ev_chronicle_img/ev_ch_s67g001_0101.g4tx", image_name = "ev_ch_s67g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Forest_Team"]
 description = 0
-formation = "ie1_0300_formation"
-kit = "IE2_jukai_team"
-emblem = "em020044"
-tactics = ["wht20100", "wht20110", "wht30110"]
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Forest_Team"
+emblem = "VR.Crest.Forest_Team"
+tactics = ["VR.Technique.Enchanted_Forest", "VR.Technique.Caucus_Race", "VR.Technique.Amazon_Wave"]
 skills = []
-stadium = "s67g001"
-
-[[add.member]]
-card = "c02021810"
-captain = true
-moves = { whk00010 = 1, whk00430 = 1, whk00170 = 1, whk00160 = 1, wap01004 = 1 }  # God Hand, Procyon Net, Gigant Wall, Wild Claw, Elemental Catalyst
-grades = [-1, -1, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c02021820"
-number = 2
-moves = { whs00370 = 1, whd00590 = 1, who00280 = 1, whd00060 = 1, wap01004 = 1 }  # Fire Rooster, Am-Bush, Three-Legged Rush, Spider Web, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c02021830"
-number = 3
-moves = { whs00270 = 1, whd00590 = 1, whd00350 = 1, whd00010 = 1, wap01004 = 1 }  # Utter Gutsiness Bat, Am-Bush, Stone Wall, The Wall, Elemental Catalyst
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c02021840"
-number = 4
-moves = { whd00070 = 1, whd00590 = 1, who00620 = 1, whd00060 = 1, wap01004 = 1 }  # Cyclone, Am-Bush, Sub-Terfuge, Spider Web, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c02021850"
-moves = { whd00190 = 1, whd00590 = 1, whs01190 = 1, who00120 = 1, wap01004 = 1 }  # Divine Stamp, Am-Bush, Mirage Shot, Poison Fog, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c02021860"
-number = 6
-moves = { whs00120 = 1, who00310 = 1, who00400 = 1, whd00060 = 1, wap01004 = 1 }  # Snake Shot, Dual Pass, Dark Whirlwind, Spider Web, Elemental Catalyst
-grades = [-1, -1, 1, 1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c02021870"
-number = 7
-moves = { who00400 = 1, whd00590 = 1, whd00260 = 1, who00120 = 1, wap01004 = 1 }  # Dark Whirlwind, Am-Bush, Circus Block, Poison Fog, Elemental Catalyst
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c02021880"
-number = 8
-moves = { whs00670 = 1, whd00590 = 1, who00260 = 1, who00140 = 1, wap01004 = 1 }  # Land Dragon, Am-Bush, Invisible Fake, Bewildered, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c02021890"
-number = 9
-moves = { whs00100 = 1, whd00590 = 1, who00280 = 1, who00120 = 1, wap01004 = 1 }  # Hawk Shot, Am-Bush, Three-Legged Rush, Poison Fog, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c02021900"
-number = 10
-moves = { whs00160 = 1, whd00590 = 1, who00400 = 1, whd00040 = 1, wap01004 = 1 }  # Clone Shot, Am-Bush, Dark Whirlwind, Earthquake, Elemental Catalyst
-grades = [1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c02021910"
-number = 11
-moves = { whs00300 = 1, whd00590 = 1, whs00390 = 1, who00400 = 1, wap01004 = 1 }  # Shine Drive, Am-Bush, The Galaxy, Dark Whirlwind, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
+stadium = "VR.Stadium.Forest_Stadium"
+captain = "VR.Character.Cam_Mando"
+members = [
+  { card = "VR.Character.Cam_Mando", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Procyon_Net" = 1, "VR.Technique.Gigant_Wall" = { level = 1, grade = 2 }, "VR.Technique.Wild_Claw" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Harry_Boufante", slot = 3, number = 2, techniques = { "VR.Technique.Fire_Rooster" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Spider_Web" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Todd_Stuhl", slot = 1, number = 3, techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Am_Bush" = 1, "VR.Technique.Stone_Wall" = 1, "VR.Technique.The_Wall" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Aspen_Blewit", number = 4, techniques = { "VR.Technique.Cyclone" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Sub_Terfuge" = 1, "VR.Technique.Spider_Web" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Marismus_Oregon", slot = 4, techniques = { "VR.Technique.Divine_Stamp" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Mirage_Shot" = 1, "VR.Technique.Poison_Fog" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Garjan_Cypress", slot = 7, number = 6, techniques = { "VR.Technique.Snake_Shot" = 1, "VR.Technique.Dual_Pass" = 1, "VR.Technique.Dark_Whirlwind" = { level = 1, grade = 1 }, "VR.Technique.Spider_Web" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Judas_Deathcap", slot = 5, number = 7, techniques = { "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Am_Bush" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Poison_Fog" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Chase_Faithfull", slot = 8, number = 8, techniques = { "VR.Technique.Land_Dragon" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Technique.Bewildered" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Chris_Ticker", slot = 6, number = 9, techniques = { "VR.Technique.Hawk_Shot" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Poison_Fog" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Roy_Daring", slot = 10, number = 10, techniques = { "VR.Technique.Clone_Shot" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.Dark_Whirlwind" = { level = 1, grade = 1 }, "VR.Technique.Earthquake" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Scaber_Enoki", slot = 9, number = 11, techniques = { "VR.Technique.Shine_Drive" = { level = 1, grade = 1 }, "VR.Technique.Am_Bush" = 1, "VR.Technique.The_Galaxy" = 1, "VR.Technique.Dark_Whirlwind" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+]

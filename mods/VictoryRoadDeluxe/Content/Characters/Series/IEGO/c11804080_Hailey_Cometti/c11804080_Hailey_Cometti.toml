@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hailey_Cometti"
+tags = ["veteran", "striker"]
+
+[edit.model]
+colours = { hair = "#886C56", face = "#F8C79C", iris = "#000000", skin = "#F8C79C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 200, control = 219, technique = 216, pressure = 188, physical = 228, intelligence = 198, agility = 211, freedom = 148 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bomb" = 13,
+  "VR.Technique.Power_Spike" = 20,
+  "VR.Technique.Fist_Beam" = 30,
+  "VR.Technique.Capable_Hands" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Wardrobe Staple",
+  es = "Fondo de armario",
+  fr = "Valeur sûre",
+  de = "Fester Bestand",
+  it = "Pezzo forte",
+  pt = "Peça-chave",
+  ja = "定番の一着",
+  zh_hans = "常备主力",
+  zh_hant = "常備主力",
+}
+effects = { physical = "+2%", to = "team" }

@@ -1,82 +1,34 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "active_team_formation"
-kit = "ct_cx_ramen_raimon_ob_kit"
-emblem = "em992340"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+emblem = "VictoryRoadDeluxe.Crest.Ramen_Crest"
+captain = "VR.Character.Seymour_Hillman@IE1"
+members = [
+  { card = "VR.Character.Seymour_Hillman@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout" },
+  { card = "VR.Character.Charles_Island@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_2" },
+  { card = "VR.Character.Garret_Hairtown@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_3" },
+  { card = "VR.Character.Arthur_Sweet@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_4" },
+  { card = "VR.Character.Peter_Mildred@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_5" },
+  { card = "VR.Character.Josh_Nathaniel@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_6" },
+  { card = "VR.Character.Edward_Gladstone@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_7" },
+  { card = "VR.Character.Tyler_Thomas@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_8" },
+  { card = "VR.Character.Ian_Suffolk@IE1", number = 10, techniques = "ct_cx_ramen_raimon_ob_loadout_9" },
+  { card = "VR.Character.Joseph_Yosemite@IE1", number = 9, techniques = "ct_cx_ramen_raimon_ob_loadout_10" },
+  { card = "VR.Character.Constant_Builder@IE1", techniques = "ct_cx_ramen_raimon_ob_loadout_11" },
+  { card = "VR.Character.Ted_Poe", number = 15, techniques = "ct_cx_ramen_raimon_ob_loadout_12" },
+  { card = "VR.Character.Marshall_Heart", number = 16, techniques = "ct_cx_ramen_raimon_ob_loadout_13" },
+  { card = "VR.Character.Dom_Foreman", techniques = "ct_cx_ramen_raimon_ob_loadout_14" },
+  { card = "VR.Character.Slot_Machines", number = 13, techniques = "ct_cx_ramen_raimon_ob_loadout_15" },
+  { card = "VR.Character.Bill_Steakspear", number = 12, techniques = "ct_cx_ramen_raimon_ob_loadout_16" },
+]
 
-[[add.member]]  # Seymour Hillman · GK
-card = "c01002610"
-captain = true
-loadout = "ct_cx_ramen_raimon_ob_loadout"
-
-[[add.member]]  # Charles Island · DF
-card = "c01002620"
-loadout = "ct_cx_ramen_raimon_ob_loadout_2"
-
-[[add.member]]  # Garret Hairtown · DF
-card = "c01002630"
-loadout = "ct_cx_ramen_raimon_ob_loadout_3"
-
-[[add.member]]  # Arthur Sweet · DF
-card = "c01002640"
-loadout = "ct_cx_ramen_raimon_ob_loadout_4"
-
-[[add.member]]  # Peter Mildred · MF
-card = "c01002650"
-loadout = "ct_cx_ramen_raimon_ob_loadout_5"
-
-[[add.member]]  # Josh Nathaniel · MF
-card = "c01002660"
-loadout = "ct_cx_ramen_raimon_ob_loadout_6"
-
-[[add.member]]  # Edward Gladstone · MF
-card = "c01002670"
-loadout = "ct_cx_ramen_raimon_ob_loadout_7"
-
-[[add.member]]  # Tyler Thomas · MF
-card = "c01002680"
-loadout = "ct_cx_ramen_raimon_ob_loadout_8"
-
-[[add.member]]  # Ian Suffolk · MF
-card = "c01002700"
-number = 10
-loadout = "ct_cx_ramen_raimon_ob_loadout_9"
-
-[[add.member]]  # Joseph Yosemite · FW
-card = "c01002690"
-number = 9
-loadout = "ct_cx_ramen_raimon_ob_loadout_10"
-
-[[add.member]]  # Constant Builder · FW
-card = "c01002710"
-loadout = "ct_cx_ramen_raimon_ob_loadout_11"
-
-[[add.member]]  # Ted Poe · FW
-card = "c01002720"
-number = 15
-loadout = "ct_cx_ramen_raimon_ob_loadout_12"
-
-[[add.member]]  # Marshall Heart · FW
-card = "c01002730"
-number = 16
-loadout = "ct_cx_ramen_raimon_ob_loadout_13"
-
-[[add.member]]  # Dom Foreman · MF
-card = "c01002740"
-loadout = "ct_cx_ramen_raimon_ob_loadout_14"
-
-[[add.member]]  # Slot MacHines · DF
-card = "c01002750"
-number = 13
-loadout = "ct_cx_ramen_raimon_ob_loadout_15"
-
-[[add.member]]  # Bill Steakspear · DF
-card = "c01002760"
-number = 12
-loadout = "ct_cx_ramen_raimon_ob_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Ramen_Raimon_Ob"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.ramen_kit"]

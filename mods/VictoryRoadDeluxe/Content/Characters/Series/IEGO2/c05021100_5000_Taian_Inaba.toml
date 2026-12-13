@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · wind
 [[edit]]
-id = "c05021100_5000"  # Taian Inaba
+id = "VR.Character.Taian_Inaba@GO2_2"
 
-moves = [
-  { move = "whs02050", level = 1 },                         # Matchlock Bullet
-  { move = "who01010", level = 15 },                        # Swallow Counter
-  { move = "whd00500", level = 31 },                        # Whirlwind Force
-  { move = "whs01720", level = 49 },                        # Elemental Destroyer
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00640", level = 1 },                         # Sickle Weasel
-]
+[edit.model]
+colours = { hair = "#26455A", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
 
-[[edit.cards]]
-id = "c05021100_5000"  # FW/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 212, control = 279, technique = 246, pressure = 235, physical = 158, intelligence = 259, agility = 208, freedom = 105 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021100_5000"
-hair = "#26455A"
-face = "#BB8652"
-iris = "#000000"
-skin = "#BB8652"
+[edit.skills]
+techniques = {
+  "VR.Technique.Matchlock_Bullet" = 1,
+  "VR.Technique.Swallow_Counter" = 15,
+  "VR.Technique.Whirlwind_Force" = 31,
+  "VR.Technique.Elemental_Destroyer" = 49,
+}
+spirit = { "VR.Keshin.Sickle_Weasel" = 1 }

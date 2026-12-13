@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Changsu_Choi@GO3"
+tags = ["cannon", "divine"]
+
+[edit.model]
+colours = { hair = "#424F55", face = "#F1B67C", iris = "", skin = "#F1B67C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 209, control = 228, technique = 284, pressure = 212, physical = 208, intelligence = 227, agility = 188, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Heel_Drop" = 1,
+  "VR.Technique.Pyrokinetic" = 15,
+  "VR.Technique.Dragon_Cannon" = 20,
+  "VR.Technique.Land_Dragon" = 63,
+}
+
+[edit.passive]
+name = {
+  en = "Earth Dragon",
+  es = "Dragón de tierra",
+  fr = "Dragon de terre",
+  de = "Erddrache",
+  it = "Drago di terra",
+  pt = "Dragão da terra",
+  ja = "大地の竜",
+  zh_hans = "大地之龙",
+  zh_hant = "大地之龍",
+}
+element = "forest"
+effects = { technique_power = "+12%", if = { technique = "VR.Technique.Land_Dragon" } }

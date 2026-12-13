@@ -6,10 +6,10 @@
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 if VictoryRoadDeluxe.album_prices == nil then
-  local PRICES = VRFW.commands.VICTORYROADDELUXE_ALBUM_PRICES  -- (level, "rarity:card,...") -> counts, atlas, sprite, item
+  local PRICES = VRFW.commands.VICTORYROADDELUXE_ALBUM_PRICES  -- (level, "rarity:card,...") -> counts
 
-  -- The album prices of `rows` at `level` in one command: { count per row }, the currency's icon atlas, its sprite, its
-  -- item id (nil = signing is free).
+  -- The album prices of `rows` at `level` in one command: { count per row } in the album action's currency; false and
+  -- the reason when the script cannot price them (the signing is refused).
   function VictoryRoadDeluxe.album_prices(rows, level)
     local keys = {}
     for k, row in ipairs(rows) do

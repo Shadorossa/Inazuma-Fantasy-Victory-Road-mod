@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000520"
-model = "k000520"
-auras = ["wkk00520"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00520"
-kind = "armour"
-owner = 0x55F5B8A7
-source = { spirit = "wkk00520" }
-users = { characters = [0x55F5B8A7] }
+[[edit]]
+id = "VR.Keshin.Serendipity"
+points = { max = 210, technique_cost = 40, atk = 50 }
+effects = [
+  { faced_shot_power = { value = "-25%", chance = "20%" } },
+]

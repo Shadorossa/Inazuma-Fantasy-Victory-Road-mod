@@ -1,32 +1,41 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "kick_plus"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Kick_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff27"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Kick+"
-name.es = "Potencia+"
-name.fr = "Frappe+"
-name.de = "Schuss+"
-name.it = "Calcio+"
-name.pt = "Chute+"
-name.ja = "キック+"
-name.zh_hans = "脚力+"
-name.zh_hant = "腳力+"
-description.en = "Raises this player's Kick stat by 15%."
-description.es = "Aumenta un 15 % la estadística de Potencia de este jugador."
-description.fr = "Augmente de 15 % la statistique Frappe de ce joueur."
-description.de = "Erhöht den Wert «Schuss» dieses Spielers um 15 %."
-description.it = "Aumenta del 15% la statistica Calcio di questo giocatore."
-description.pt = "Aumenta em 15% o atributo Chute deste jogador."
-description.ja = "この選手のキックが１５％アップする"
-description.zh_hans = "该球员的脚力提升15%"
-description.zh_hant = "該球員的腳力提升15%"
+power = { min = 0, max = 0 }
+name = {
+  en = "Kick+",
+  es = "Potencia+",
+  fr = "Frappe+",
+  de = "Schuss+",
+  it = "Calcio+",
+  pt = "Chute+",
+  ja = "キック+",
+  zh_hans = "脚力+",
+  zh_hant = "腳力+",
+}
+description = {
+  en = "Raises this player's Kick stat by 15%.",
+  es = "Aumenta un 15 % la estadística de Potencia de este jugador.",
+  fr = "Augmente de 15 % la statistique Frappe de ce joueur.",
+  de = "Erhöht den Wert «Schuss» dieses Spielers um 15 %.",
+  it = "Aumenta del 15% la statistica Calcio di questo giocatore.",
+  pt = "Aumenta em 15% o atributo Chute deste jogador.",
+  ja = "この選手のキックが１５％アップする",
+  zh_hans = "该球员的脚力提升15%",
+  zh_hant = "該球員的腳力提升15%",
+}
+
+# Potencia+
+[[add.rule]]
+id = "talent_kick_plus"
+on = "VR.Event.Player_Tick"
+once_per_match = true
+do = { set_stat = { stat = "kick", mult = "${config.talents.stat_books.mult}" } }

@@ -1,96 +1,36 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · fire
 [[edit]]
-id = "c05022890"  # Ghiris
-moves = [
-  { move = "whs02320", level = 7 },                         # No Future
-  { move = "whd00840", level = 17 },                        # Spatial Portal
-  { move = "who00790", level = 41 },                        # Criss-Cross
-  { move = "whd01040", level = 56 },                        # Asterocks
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00980", level = 20 },                        # wks00980
-]
-
-[[edit.cards]]
-id = "c05022890"  # MF/DF · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
-stats = { kick = 277, control = 220, technique = 274, pressure = 227, physical = 189, intelligence = 238, agility = 192, freedom = 164 }
-cells = { rogue_rarity = 3 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c05022890"
+id = "VR.Character.Ghiris@GO2"
 tags = ["mystic", "brain"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#DDD1B9", face = "#FFC988", iris = "#688AB7", skin = "#FFC988" }
 
-[[edit.embed.add]]
-id = "c05022890_no_future_for_the_rival"
-blocks = ["cs_stat_opponents_control_minus2", "cs_card_c05022890"]
-icon = "VictoryRoadDeluxe.passive_control_rival"
-caps = ["own_total", "own_open"]
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 277, control = 220, technique = 274, pressure = 227, physical = 189, intelligence = 238, agility = 192, freedom = 164 }
 
-[[edit.embed.VRFW.Character]]
-character = "c05022890"
-passive = "c05022890_no_future_for_the_rival"
+[edit.skills]
+techniques = {
+  "VR.Technique.No_Future" = 7,
+  "VR.Technique.Spatial_Portal" = 17,
+  "VR.Technique.Criss_Cross" = 41,
+  "VR.Technique.Asterocks" = 56,
+}
+spirit = { "VR.Keshin.The_Lovers_Male" = 20 }
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Stat]]
-id = "cs_stat_opponents_control_minus2"
-value = -2
-mode = "percent"
-stats = ["control"]
-target = "opponents"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cs_card_c05022890"
-passive = "signature_c05022890"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c05022890"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]No Future for the Rival[C]\\nControl [CPASSIVE01]-2%[C] for the whole rival team"
-description.es = "[CPASSIVE01]Sin futuro para el rival[C]\\nControl [CPASSIVE01]-2 %[C] para todo el equipo rival"
-description.fr = "[CPASSIVE01]Pas d'avenir pour l'adversaire[C]\\nContrôle [CPASSIVE01]-2 %[C] pour toute l'équipe adverse"
-description.de = "[CPASSIVE01]Keine Zukunft für den Gegner[C]\\nKontrolle [CPASSIVE01]-2 %[C] für das ganze gegnerische Team"
-description.it = "[CPASSIVE01]Nessun futuro per il rivale[C]\\nControllo [CPASSIVE01]-2%[C] per tutta la squadra avversaria"
-description.pt = "[CPASSIVE01]Sem futuro para o rival[C]\\nControle [CPASSIVE01]-2%[C] para todo o time adversário"
-description.ja = "[CPASSIVE01]敵に未来なし[C]\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]"
-description.zh_hans = "[CPASSIVE01]对手没有未来[C]\\n对方全队控球[CPASSIVE01]-2%[C]"
-description.zh_hant = "[CPASSIVE01]對手沒有未來[C]\\n對方全隊控球[CPASSIVE01]-2%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022890"
-hair = "#DDD1B9"
-face = "#FFC988"
-iris = "#688AB7"
-skin = "#FFC988"
+[edit.passive]
+name = {
+  en = "No Future for the Rival",
+  es = "Sin futuro para el rival",
+  fr = "Pas d'avenir pour l'adversaire",
+  de = "Keine Zukunft für den Gegner",
+  it = "Nessun futuro per il rivale",
+  pt = "Sem futuro para o rival",
+  ja = "敵に未来なし",
+  zh_hans = "对手没有未来",
+  zh_hant = "對手沒有未來",
+}
+effects = { control = "-2%", to = "rival" }

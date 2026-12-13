@@ -1,0 +1,25 @@
+type = "VRFW.Gallery"
+# The «1st Anniversary» group picture on the stone stairs (Level-5 art, MissingContent's until 2026-11-18): one more
+# picture of the game's gallery and one value of the framework's «Title background» row, both made of stairs.png at
+# build (docs/framework/gallery-unlocks.md, docs/framework/title-background.md). Its gallery row keeps the save key
+# other_promotion_mc_stairs (Framework/NumberPins/gallery_keys.toml): the open state kept in the slot stays.
+name = {
+  en = "1st Anniversary",
+  es = "1er aniversario",
+  fr = "1er anniversaire",
+  de = "1. Jubiläum",
+  it = "1º anniversario",
+  pt = "1.º aniversário",
+  ja = "1周年",
+  zh_hans = "1周年",
+  zh_hant = "1週年",
+}
+
+[gallery]
+template = "other_promotion_0180"
+
+# the picture covers the title layout's background; its two characters, two cloud textures, green light and sun flare
+# are hidden
+[title_background]
+order = 60
+hide = ["bg_cloud02_st", "bg_chr02_st", "bg_cloud01_st", "bg_chr01_st", "bg_green_eff01_st", "bg_lens_flare01_st"]

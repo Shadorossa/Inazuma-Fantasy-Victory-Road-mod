@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_2500"
-key = "evt_te_169367"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_210_010"
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whd00820 = 27, whk00790 = 38, whk00860 = 53, whk00840 = 60 }  # Slice and Dice, Crystal Barrier, All-Star, Shot Stopper
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00720 = 19, who00780 = 39, whd00880 = 60 }  # Mystifying Mist, Blast Mine, Side Swipe
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00720 = 19, whd00810 = 30, who00780 = 39, who00690 = 56 }  # Mystifying Mist, Pancake Defence, Blast Mine, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 19, who00780 = 34, whd00820 = 39, whd00900 = 48 }  # Criss-Cross, Blast Mine, Slice and Dice, Mystic Mist
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whd00890 = 15, whs01530 = 39, whs00510 = 58 }  # Great Wall, Warhead, Meteor Blade
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00720 = 19, who00530 = 30, who00780 = 39, whd00820 = 44 }  # Mystifying Mist, Wind God's Dance, Blast Mine, Slice and Dice
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00730 = 19, whd00810 = 30, who00040 = 47, whs00400 = 62 }  # Hey Presto, Pancake Defence, Illusory Ball, Emperor Penguin No. 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00830 = 53, whd00880 = 60 }  # Fugue Wave, Side Swipe
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00800 = 30, who00780 = 39, who00690 = 56 }  # Killer Whale, Blast Mine, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01710 = 38, whs00510 = 53, whs01690 = 82 }  # Snowstorm Leopard, Meteor Blade, Dark Energy Star
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs01710 = 38, who00770 = 51, whs01690 = 82 }  # Snowstorm Leopard, Pyroclastic, Dark Energy Star
+based_on = "VR.Team.Northern_Fang"
+changes = [
+  { card = "VR.Character.Brutus_Nastion", level = "+3", techniques = { "VR.Technique.Slice_And_Dice" = 27, "VR.Technique.Crystal_Barrier" = 38, "VR.Technique.All_Star" = 53, "VR.Technique.Shot_Stopper" = 60 } },
+  { card = "VR.Character.Linder_Loper", level = "+0", techniques = { "VR.Technique.Mystifying_Mist" = 19, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Side_Swipe" = 60 } },
+  { card = "VR.Character.Jude_Osbourne", level = "+2", techniques = { "VR.Technique.Mystifying_Mist" = 19, "VR.Technique.Pancake_Defence" = 30, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Locke_Saflowe", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 19, "VR.Technique.Blast_Mine" = 34, "VR.Technique.Slice_And_Dice" = 39, "VR.Technique.Mystic_Mist" = 48 } },
+  { card = "VR.Character.Nate_Gobby", level = "+3", techniques = { "VR.Technique.Great_Wall" = 15, "VR.Technique.Warhead" = 39, "VR.Technique.Meteor_Blade" = 58 } },
+  { card = "VR.Character.Reggie_Alldark", level = "+0", techniques = { "VR.Technique.Mystifying_Mist" = 19, "VR.Technique.Wind_Gods_Dance" = 30, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Slice_And_Dice" = 44 } },
+  { card = "VR.Character.Bill_Froger", level = "+2", techniques = { "VR.Technique.Hey_Presto" = 19, "VR.Technique.Pancake_Defence" = 30, "VR.Technique.Illusory_Ball" = 47, "VR.Technique.Emperor_Penguin_No_2" = 62 } },
+  { card = "VR.Character.Romeo_Fitzroy", level = "+0", techniques = { "VR.Technique.Fugue_Wave" = 53, "VR.Technique.Side_Swipe" = 60 } },
+  { card = "VR.Character.Caesar_Lionheart", level = "+0", techniques = { "VR.Technique.Killer_Whale" = 30, "VR.Technique.Blast_Mine" = 39, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Stan_Roller", level = "+0", techniques = { "VR.Technique.Snowstorm_Leopard" = 38, "VR.Technique.Meteor_Blade" = 53, "VR.Technique.Dark_Energy_Star" = 82 } },
+  { card = "VR.Character.Bracknell_Forge", level = "+4", techniques = { "VR.Technique.Snowstorm_Leopard" = 38, "VR.Technique.Pyroclastic" = 51, "VR.Technique.Dark_Energy_Star" = 82 } },
+]

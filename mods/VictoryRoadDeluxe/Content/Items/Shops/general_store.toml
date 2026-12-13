@@ -1,146 +1,214 @@
 type = "VRFW.Shop"
 read_order = "CrossSeries"
-schema = 2
 # This mod's own rows in the General Store: the Cross stadium tickets, the Cross teams' crests (emblems tab) and the
 # Cross kits (kits tab), the Cross rows the unified shops had before the merge into Victory Road Deluxe (scratch
 # repo, 2026-11-17), crests at the median price of the store's crests. Read after the rows of
 # general_store/ (read_order "Chronicle": the stadium tickets, the Chronicle items, the heroic kits).
 
 [[edit]]
-id = "VictoryRoadDeluxe.general_store"
+id = "VictoryRoadDeluxe.Shop.General_Store"
 
-[[edit.entry]]
-item = "stadium_s91g001"  # Inazuma Big Ferry
-price = 14
-currency = "tk_bb000001"
+# the crests of the Inazuma Eleven Strikers teams, at the median price of the game's crests
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 17 }
 stock = 1
+items = [
+    "VictoryRoadDeluxe.Team.Ct_Ft_Girls_Team", "VictoryRoadDeluxe.Team.Ct_Ft_Inazuma_Battle_Eleven",
+    "VictoryRoadDeluxe.Team.Ct_Ft_Inazuma_Best_Eleven", "VictoryRoadDeluxe.Team.Ct_Ft_Sekai_Senbatsu",
+]
 
-[[edit.entry]]
-item = "stadium_s91g001b"  # Inazuma Big Ferry (verano)
-price = 14
-currency = "tk_bb000001"
+# every outfit of the mod (Content/Items/Outfits)
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 28 }
 stock = 1
+items = [
+    "VictoryRoadDeluxe.edwin_alternate_style", "VictoryRoadDeluxe.axel_blaze_alternate_style",
+    "VictoryRoadDeluxe.edwin_alternate_style_clothes", "VictoryRoadDeluxe.axel_blaze_alternate_style_clothes",
+    "VictoryRoadDeluxe.celia_hills_alternate_style", "VictoryRoadDeluxe.axel_outfit",
+    "VictoryRoadDeluxe.william_outfit", "VictoryRoadDeluxe.seymour_outfit", "VictoryRoadDeluxe.suzette_outfit",
+    "VictoryRoadDeluxe.canon_outfit", "VictoryRoadDeluxe.thor_outfit", "VictoryRoadDeluxe.nelly_outfit_1",
+    "VictoryRoadDeluxe.celia_outfit", "VictoryRoadDeluxe.silvia_outfit_1", "VictoryRoadDeluxe.aquilina_outfit",
+    "VictoryRoadDeluxe.camellia_outfit", "VictoryRoadDeluxe.percival_outfit", "VictoryRoadDeluxe.riccardo_outfit",
+    "VictoryRoadDeluxe.skie_blue_outfit_1", "VictoryRoadDeluxe.rosie_redd_outfit",
+    "VictoryRoadDeluxe.jade_greene_outfit", "VictoryRoadDeluxe.fei_outfit_1", "VictoryRoadDeluxe.vladimir_outfit_2",
+    "VictoryRoadDeluxe.goldie_outfit", "VictoryRoadDeluxe.sor_outfit", "VictoryRoadDeluxe.nobunaga_outfit",
+    "VictoryRoadDeluxe.tokichiro_kinoshita_outfit", "VictoryRoadDeluxe.joan_outfit",
+    "VictoryRoadDeluxe.liu_bei_outfit", "VictoryRoadDeluxe.guan_yu_outfit", "VictoryRoadDeluxe.fei_outfit_2",
+    "VictoryRoadDeluxe.ryoma_outfit", "VictoryRoadDeluxe.king_arthur_outfit", "VictoryRoadDeluxe.mark_evans_outfit_1",
+    "VictoryRoadDeluxe.david_samford_outfit", "VictoryRoadDeluxe.jude_sharp_outfit_1",
+    "VictoryRoadDeluxe.jude_sharp_outfit_2", "VictoryRoadDeluxe.kevin_dragonfly_outfit",
+    "VictoryRoadDeluxe.shawn_froste_outfit_1", "VictoryRoadDeluxe.flora_outfit", "VictoryRoadDeluxe.sterne_outfit",
+    "VictoryRoadDeluxe.celia_hills_outfit", "VictoryRoadDeluxe.silvia_woods_outfit",
+    "VictoryRoadDeluxe.percival_travis_outfit_2", "VictoryRoadDeluxe.chester_outfit_1",
+    "VictoryRoadDeluxe.alex_outfit", "VictoryRoadDeluxe.byron_love_outfit", "VictoryRoadDeluxe.gammon_outfit",
+    "VictoryRoadDeluxe.katsu_outfit", "VictoryRoadDeluxe.aslei_outfit", "VictoryRoadDeluxe.shintaro_nakaoka_outfit",
+    "VictoryRoadDeluxe.prince_charles_outfit", "VictoryRoadDeluxe.van_outfit", "VictoryRoadDeluxe.hiro_outfit",
+    "VictoryRoadDeluxe.hershel_outfit", "VictoryRoadDeluxe.luke_triton_outfit",
+    "VictoryRoadDeluxe.skie_blue_outfit_2", "VictoryRoadDeluxe.glacia_outfit", "VictoryRoadDeluxe.catra_outfit",
+    "VictoryRoadDeluxe.laraya_outfit", "VictoryRoadDeluxe.ozrock_outfit", "VictoryRoadDeluxe.circulus_outfit",
+    "VictoryRoadDeluxe.arculus_outfit", "VictoryRoadDeluxe.aquilina_schiller_outfit_2",
+    "VictoryRoadDeluxe.millie_moonlight_outfit", "VictoryRoadDeluxe.steve_grim_outfit",
+    "VictoryRoadDeluxe.darren_lachance_outfit", "VictoryRoadDeluxe.david_outfit_2",
+    "VictoryRoadDeluxe.seymour_hillman_outfit", "VictoryRoadDeluxe.frank_wintersea_outfit",
+    "VictoryRoadDeluxe.saber_sabel_outfit", "VictoryRoadDeluxe.gyan_outfit", "VictoryRoadDeluxe.cross_word_outfit",
+    "VictoryRoadDeluxe.adrastus_outfit", "VictoryRoadDeluxe.schemer_outfit",
+    "VictoryRoadDeluxe.justin_shipwood_outfit", "VictoryRoadDeluxe.skip_outfit", "VictoryRoadDeluxe.chip_outfit",
+    "VictoryRoadDeluxe.cedric_blossom_outfit", "VictoryRoadDeluxe.marigold_blossom_outfit",
+    "VictoryRoadDeluxe.judy_scarriot_outfit", "VictoryRoadDeluxe.jasper_lerner_outfit",
+    "VictoryRoadDeluxe.mabel_lerner_outfit", "VictoryRoadDeluxe.caleb_stonewall_outfit",
+    "VictoryRoadDeluxe.astero_outfit", "VictoryRoadDeluxe.axel_blaze_outfit_1",
+    "VictoryRoadDeluxe.arculus_orbes_outfit", "VictoryRoadDeluxe.sonny_outfit", "VictoryRoadDeluxe.adriano_outfit",
+    "VictoryRoadDeluxe.trevor_outfit", "VictoryRoadDeluxe.elliot_outfit", "VictoryRoadDeluxe.jude_sharp_outfit_3",
+    "VictoryRoadDeluxe.heath_outfit", "VictoryRoadDeluxe.duske_outfit", "VictoryRoadDeluxe.axel_blaze_outfit_2",
+    "VictoryRoadDeluxe.silasar_noirmont_outfit", "VictoryRoadDeluxe.philip_outfit", "VictoryRoadDeluxe.jimmy_outfit",
+    "VictoryRoadDeluxe.alexander_outfit", "VictoryRoadDeluxe.clorinda_outfit", "VictoryRoadDeluxe.destin_outfit_1",
+    "VictoryRoadDeluxe.leia_outfit", "VictoryRoadDeluxe.grenson_veteran_outfit", "VictoryRoadDeluxe.neil_outfit",
+    "VictoryRoadDeluxe.raz_pond_outfit", "VictoryRoadDeluxe.waddell_homely_outfit", "VictoryRoadDeluxe.yasmin_outfit",
+    "VictoryRoadDeluxe.derrin_wilson_outfit", "VictoryRoadDeluxe.anita_navarro_outfit",
+    "VictoryRoadDeluxe.wythers_moonridge_outfit", "VictoryRoadDeluxe.mirela_outfit", "VictoryRoadDeluxe.alice_outfit",
+    "VictoryRoadDeluxe.theobald_longwood_outfit", "VictoryRoadDeluxe.mabel_greenwood_outfit",
+    "VictoryRoadDeluxe.conrado_pottinger_outfit", "VictoryRoadDeluxe.celeste_fairbourne_outfit",
+    "VictoryRoadDeluxe.apia_outfit", "VictoryRoadDeluxe.melissa_hivewood_outfit", "VictoryRoadDeluxe.sheila_outfit",
+    "VictoryRoadDeluxe.joon_outfit_1", "VictoryRoadDeluxe.joon_outfit_2", "VictoryRoadDeluxe.daria_outfit",
+    "VictoryRoadDeluxe.june_outfit", "VictoryRoadDeluxe.deor_rummond_outfit",
+    "VictoryRoadDeluxe.caius_rushford_outfit", "VictoryRoadDeluxe.noctis_outfit",
+    "VictoryRoadDeluxe.reuben_sidegate_outfit", "VictoryRoadDeluxe.julie_outfit", "VictoryRoadDeluxe.hopkins_outfit",
+    "VictoryRoadDeluxe.hawke_outfit", "VictoryRoadDeluxe.melvin_moodry_outfit", "VictoryRoadDeluxe.malik_keos_outfit",
+    "VictoryRoadDeluxe.mera_henderson_outfit", "VictoryRoadDeluxe.maynard_giddings_outfit",
+    "VictoryRoadDeluxe.soyogi_outfit", "VictoryRoadDeluxe.silica_fieltour_outfit",
+    "VictoryRoadDeluxe.clifford_chillard_outfit", "VictoryRoadDeluxe.hurley_outfit",
+    "VictoryRoadDeluxe.muriela_stone_outfit", "VictoryRoadDeluxe.boulder_vargan_outfit",
+    "VictoryRoadDeluxe.wolter_kruzsk_outfit", "VictoryRoadDeluxe.lindalyn_outfit",
+    "VictoryRoadDeluxe.elaine_outfit_1", "VictoryRoadDeluxe.elaine_outfit_2", "VictoryRoadDeluxe.rina_outfit",
+    "VictoryRoadDeluxe.aniki_outfit", "VictoryRoadDeluxe.berg_outfit", "VictoryRoadDeluxe.brandt_outfit",
+    "VictoryRoadDeluxe.goldy_outfit", "VictoryRoadDeluxe.terrell_outfit", "VictoryRoadDeluxe.verity_outfit",
+    "VictoryRoadDeluxe.verity_billows_outfit", "VictoryRoadDeluxe.howell_outfit", "VictoryRoadDeluxe.ibuto_outfit",
+    "VictoryRoadDeluxe.nerida_outfit", "VictoryRoadDeluxe.chester_outfit_2", "VictoryRoadDeluxe.donnie_outfit",
+    "VictoryRoadDeluxe.benjamin_tibault_outfit", "VictoryRoadDeluxe.lorien_outfit",
+    "VictoryRoadDeluxe.mark_evans_outfit_2", "VictoryRoadDeluxe.nelly_outfit_2",
+    "VictoryRoadDeluxe.jude_sharp_outfit_4", "VictoryRoadDeluxe.olive_outfit", "VictoryRoadDeluxe.caelum_outfit",
+    "VictoryRoadDeluxe.diane_chantry_outfit", "VictoryRoadDeluxe.jack_outfit", "VictoryRoadDeluxe.psyred_outfit",
+    "VictoryRoadDeluxe.victorio_cryptix_outfit_1", "VictoryRoadDeluxe.fei_rune_outfit_1",
+    "VictoryRoadDeluxe.fei_rune_outfit_2", "VictoryRoadDeluxe.zanark_avalonic_outfit",
+    "VictoryRoadDeluxe.zanark_domain_captain_outfit", "VictoryRoadDeluxe.cross_word_cryptix_outfit",
+    "VictoryRoadDeluxe.master_goverm_outfit", "VictoryRoadDeluxe.victorio_cryptix_outfit_2",
+    "VictoryRoadDeluxe.lumina_outfit", "VictoryRoadDeluxe.david_evans_outfit_2", "VictoryRoadDeluxe.ray_outfit",
+    "VictoryRoadDeluxe.stephen_black_outfit", "VictoryRoadDeluxe.hekyll_jyde_outfit",
+    "VictoryRoadDeluxe.harry_savage_outfit", "VictoryRoadDeluxe.newton_thomas_outfit",
+    "VictoryRoadDeluxe.manny_artic_outfit", "VictoryRoadDeluxe.meina_maiden_outfit",
+    "VictoryRoadDeluxe.sammy_igajima_outfit", "VictoryRoadDeluxe.turtle_newfield_outfit",
+    "VictoryRoadDeluxe.seth_outfit", "VictoryRoadDeluxe.clint_loggan_outfit",
+    "VictoryRoadDeluxe.hilton_bernaton_outfit", "VictoryRoadDeluxe.isaias_setik_outfit",
+    "VictoryRoadDeluxe.augustus_hargrave_outfit", "VictoryRoadDeluxe.windell_balding_outfit",
+    "VictoryRoadDeluxe.jambo_reemoth_outfit", "VictoryRoadDeluxe.nerina_hartland_outfit",
+    "VictoryRoadDeluxe.godric_wyles_outfit", "VictoryRoadDeluxe.robert_kleiser_outfit",
+    "VictoryRoadDeluxe.eliza_mannan_outfit", "VictoryRoadDeluxe.lee_ji_seong_outfit",
+    "VictoryRoadDeluxe.aaron_adams_outfit", "VictoryRoadDeluxe.mister_d_outfit",
+    "VictoryRoadDeluxe.daniel_sturbin_outfit", "VictoryRoadDeluxe.mac_scryde_outfit",
+    "VictoryRoadDeluxe.leao_samus_outfit", "VictoryRoadDeluxe.zoolan_outfit",
+    "VictoryRoadDeluxe.tom_jefferson_outfit", "VictoryRoadDeluxe.deanna_tam_outfit",
+    "VictoryRoadDeluxe.primo_eden_outfit", "VictoryRoadDeluxe.longjohn_silver_outfit",
+    "VictoryRoadDeluxe.nelly_outfit_3", "VictoryRoadDeluxe.silvia_outfit_2", "VictoryRoadDeluxe.zak_outfit",
+    "VictoryRoadDeluxe.astram_b_schiller_outfit", "VictoryRoadDeluxe.stewart_outfit",
+    "VictoryRoadDeluxe.sonny_raimon_outfit", "VictoryRoadDeluxe.xavier_foster_outfit",
+    "VictoryRoadDeluxe.shawn_froste_outfit_2", "VictoryRoadDeluxe.gregory_smith_outfit",
+    "VictoryRoadDeluxe.maxtor_outfit", "VictoryRoadDeluxe.jude_sharp_outfit_5", "VictoryRoadDeluxe.mrs_han_outfit",
+    "VictoryRoadDeluxe.othello_go_outfit", "VictoryRoadDeluxe.vladimir_blade_outfit",
+    "VictoryRoadDeluxe.yoshinobu_outfit", "VictoryRoadDeluxe.the_benefactor_outfit",
+    "VictoryRoadDeluxe.ivan_outfit_2", "VictoryRoadDeluxe.truman_outfit", "VictoryRoadDeluxe.chesney_horse_outfit",
+    "VictoryRoadDeluxe.victor_blade_outfit", "VictoryRoadDeluxe.jude_sharp_outfit_6",
+    "VictoryRoadDeluxe.rondula_flehl_outfit", "VictoryRoadDeluxe.pinkus_mountbatten_outfit",
+    "VictoryRoadDeluxe.zhuge_liang_outfit", "VictoryRoadDeluxe.aster_outfit", "VictoryRoadDeluxe.flora_outfit_2",
+    "VictoryRoadDeluxe.ogar_circes_outfit", "VictoryRoadDeluxe.bala_gasgula_outfit",
+    "VictoryRoadDeluxe.ruger_baran_outfit", "VictoryRoadDeluxe.nathas_gin_outfit", "VictoryRoadDeluxe.ptumri_outfit",
+    "VictoryRoadDeluxe.david_samford_outfit_2", "VictoryRoadDeluxe.mark_evans_outfit_3",
+    "VictoryRoadDeluxe.glacial_kimono", "VictoryRoadDeluxe.sturm_schwartzkopf_outfit",
+    "VictoryRoadDeluxe.wilder_bigfoot_outfit", "VictoryRoadDeluxe.hans_sleight_outfit",
+    "VictoryRoadDeluxe.hailey_cometti_outfit", "VictoryRoadDeluxe.bete_noire_outfit",
+    "VictoryRoadDeluxe.orlando_sherman_outfit", "VictoryRoadDeluxe.murshid_amir_outfit",
+    "VictoryRoadDeluxe.rashiri_saran_outfit", "VictoryRoadDeluxe.zundar_zand_outfit",
+    "VictoryRoadDeluxe.porco_umir_outfit", "VictoryRoadDeluxe.simeur_feromont_outfit",
+    "VictoryRoadDeluxe.changsu_choi_outfit", "VictoryRoadDeluxe.nikolai_gagarin_outfit",
+    "VictoryRoadDeluxe.caldera_dorne_outfit", "VictoryRoadDeluxe.regina_mulgrave_outfit",
+    "VictoryRoadDeluxe.mister_yi_outfit_1", "VictoryRoadDeluxe.mister_yi_outfit_2",
+    "VictoryRoadDeluxe.dean_rush_outfit", "VictoryRoadDeluxe.emperio_n_guinn_outfit",
+    "VictoryRoadDeluxe.lanny_tern_outfit", "VictoryRoadDeluxe.flammie_gonzalez_outfit",
+    "VictoryRoadDeluxe.jethro_mackin_outfit", "VictoryRoadDeluxe.des_pott_outfit",
+    "VictoryRoadDeluxe.lynn_tambelle_outfit", "VictoryRoadDeluxe.alexander_scrivener_outfit",
+    "VictoryRoadDeluxe.deirdre_staples_outfit", "VictoryRoadDeluxe.mila_simmering_outfit",
+    "VictoryRoadDeluxe.robert_cottontail_outfit", "VictoryRoadDeluxe.percival_travis_outfit",
+    "VictoryRoadDeluxe.dominic_hewitt_outfit", "VictoryRoadDeluxe.curt_gale_outfit",
+    "VictoryRoadDeluxe.bastiana_chateau_outfit", "VictoryRoadDeluxe.fortnum_pile_outfit",
+    "VictoryRoadDeluxe.skinner_lankley_outfit", "VictoryRoadDeluxe.aquilina_schiller_outfit",
+    "VictoryRoadDeluxe.aurelia_dingle_outfit", "VictoryRoadDeluxe.alessio_ganonti_outfit",
+    "VictoryRoadDeluxe.an_min_su_outfit", "VictoryRoadDeluxe.grant_grimoire_outfit",
+    "VictoryRoadDeluxe.baz_azel_outfit", "VictoryRoadDeluxe.ballet_burkhanov_outfit",
+    "VictoryRoadDeluxe.carrie_ogrova_outfit", "VictoryRoadDeluxe.anqa_qushchi_outfit",
+    "VictoryRoadDeluxe.roc_nasr_outfit", "VictoryRoadDeluxe.lucy_wongfu_outfit", "VictoryRoadDeluxe.wilson_ip_outfit",
+    "VictoryRoadDeluxe.rene_gade_outfit", "VictoryRoadDeluxe.baton_maystrov_outfit",
+    "VictoryRoadDeluxe.cristiano_dabola_outfit", "VictoryRoadDeluxe.marsilio_magno_outfit",
+    "VictoryRoadDeluxe.vladimir_outfit", "VictoryRoadDeluxe.li_kobun_outfit", "VictoryRoadDeluxe.jim_trainer_outfit",
+    "VictoryRoadDeluxe.pepe_ballester_outfit", "VictoryRoadDeluxe.tom_dark_outfit",
+    "VictoryRoadDeluxe.chester_horse_sr_outfit", "VictoryRoadDeluxe.suzette_hartland_outfit",
+    "VictoryRoadDeluxe.gammon_checker_outfit_1", "VictoryRoadDeluxe.gammon_checker_outfit_2",
+    "VictoryRoadDeluxe.gammon_checker_outfit_3", "VictoryRoadDeluxe.gammon_checker_outfit_4",
+    "VictoryRoadDeluxe.othman_laspic_outfit", "VictoryRoadDeluxe.niall_lund_outfit",
+    "VictoryRoadDeluxe.hunter_foster_outfit", "VictoryRoadDeluxe.xavier_schiller_outfit",
+    "VictoryRoadDeluxe.faith_winter_outfit", "VictoryRoadDeluxe.massimo_donati_outfit",
+    "VictoryRoadDeluxe.heath_moore_outfit", "VictoryRoadDeluxe.duske_grayling_outfit",
+    "VictoryRoadDeluxe.carl_volton_outfit", "VictoryRoadDeluxe.master_li_outfit",
+    "VictoryRoadDeluxe.yekaterina_stronov_outfit", "VictoryRoadDeluxe.philip_star_outfit",
+    "VictoryRoadDeluxe.lucas_star_outfit", "VictoryRoadDeluxe.addison_norris_outfit",
+    "VictoryRoadDeluxe.nikas_himmelstein_outfit", "VictoryRoadDeluxe.helene_justitia_outfit",
+    "VictoryRoadDeluxe.maeve_smith_outfit", "VictoryRoadDeluxe.serina_shelby_outfit",
+    "VictoryRoadDeluxe.gustav_nikolsky_outfit", "VictoryRoadDeluxe.knights_armour",
+    "VictoryRoadDeluxe.dark_emperors_robe",
+]
 
-[[edit.entry]]
-item = "stadium_s91g001c"  # Inazuma Big Ferry (festival)
-price = 14
-currency = "tk_bb000001"
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 14 }
 stock = 1
+items = [
+    "VictoryRoadDeluxe.Item.Inazuma_Big_Ferry",
+    "VictoryRoadDeluxe.Item.Inazuma_Big_Ferry_Summer",  # Inazuma Big Ferry (verano)
+    "VictoryRoadDeluxe.Item.Inazuma_Big_Ferry_Festival",
+    "VictoryRoadDeluxe.Item.Seaside_Stadium",  # Estadio Costero
+    "VictoryRoadDeluxe.Item.Ghost_Pirate_Ship",  # Barco Pirata Fantasma
+    "VictoryRoadDeluxe.Item.Ramen_Ship",  # Barco Ramen
+    "VictoryRoadDeluxe.Item.Cyber_Field",
+    "VictoryRoadDeluxe.Item.Big_Ferry_Deck",
+]
 
-[[edit.entry]]
-item = "stadium_s92g001"  # Estadio Costero
-price = 14
-currency = "tk_bb000001"
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 17 }
 stock = 1
+items = [
+    "VictoryRoadDeluxe.pirates_crest",  # Pirates
+    "VictoryRoadDeluxe.chaos_circus_crest",  # Chaos Circus
+    "VictoryRoadDeluxe.pierrot_kfc_crest",  # Pierrot KFC
+    "VictoryRoadDeluxe.ramen_crest",  # Ramen
+    "VictoryRoadDeluxe.shin_brainwashing_crest",  # Shin Brainwashing
+    "VictoryRoadDeluxe.shin_zeus_crest",  # Shin Zeus
+]
 
-[[edit.entry]]
-item = "stadium_s93g001"  # Barco Pirata Fantasma
-price = 14
-currency = "tk_bb000001"
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 21 }
 stock = 1
-
-[[edit.entry]]
-item = "stadium_s94g001"  # Barco Ramen
-price = 14
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "stadium_s98g001"
-price = 14
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "stadium_s99g001"
-price = 14
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em997991"  # Pirates
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em992692"  # Chaos Circus
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em999322"  # Pierrot KFC
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em992340"  # Ramen
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em995973"  # Shin Brainwashing
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "em992074"  # Shin Zeus
-price = 17
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "kit_penguin"  # Penguin
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "kit_shin_zeus"  # Shin Zeus
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "kit_full_moon_festival"  # Full Moon Summer Festival
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "uni_u119701"  # Pirate
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "uni_u119801"  # Ramen
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "uni_u990001"
-price = 21
-currency = "tk_bb000001"
-stock = 1
-
-[[edit.entry]]
-item = "kit_pumpkin_devil"  # Pumpkin Devil
-price = 21
-currency = "tk_bb000001"
-stock = 1
+items = [
+    "VictoryRoadDeluxe.Kit.Penguin",
+    "VictoryRoadDeluxe.Kit.Shin_Zeus",
+    "VictoryRoadDeluxe.Kit.Full_Moon_Festival",
+    "VictoryRoadDeluxe.pirate_kit",  # Pirate
+    "VictoryRoadDeluxe.ramen_kit",  # Ramen
+    "VictoryRoadDeluxe.japan_2026_kit",
+    "VictoryRoadDeluxe.Kit.Pumpkin_Devil",
+]
 
 # the store's bar at the top of the Market
 [[edit.embed]]
 type = "VRFW.Shop.MarketBar"
-schema = 1
 
 [[edit.embed.add]]
 id = "general_store"
-shop = "VictoryRoadDeluxe.general_store"
+shop = "VictoryRoadDeluxe.Shop.General_Store"
 order = 10

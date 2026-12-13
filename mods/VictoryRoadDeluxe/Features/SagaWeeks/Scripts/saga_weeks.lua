@@ -1,10 +1,10 @@
--- The saga weeks' start dates (Calendar/saga_weeks.toml, type VictoryRoadDeluxe.SagaWeek) for the menus: CMND_VICTORYROADDELUXE_SAGA_WEEKS.
+-- the saga weeks' start dates (Features/SagaWeeks/saga_weeks.toml) for the menus
+-- The saga weeks' start dates (Features/SagaWeeks/saga_weeks.toml, type VictoryRoadDeluxe.SagaWeek) for the menus: CMND_VICTORYROADDELUXE_SAGA_WEEKS.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.SagaWeeks")
 
 local TYPE = "VictoryRoadDeluxe.SagaWeek"
-local SCHEMA_VERSION = 1
 -- a start date is "MM-DD"
 local START_PATTERN = "^(%d%d)%-(%d%d)$"
 
@@ -27,19 +27,15 @@ local function weeks()
     return WEEKS
   end
   WEEKS = {}
-  for _, file in ipairs(VRFW.files.declarations(TYPE)) do
-    local data = type(file.data) == "table" and file.data or {}
-    if data.type ~= TYPE or tonumber(data.schema) ~= SCHEMA_VERSION then
-      warn(string.format("mods/%s/%s: type %s schema %s is not %s schema %d: file left out", tostring(file.mod), tostring(file.file), tostring(data.type), tostring(data.schema), TYPE, SCHEMA_VERSION))
-    else
-      local own = type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe.SagaWeek or nil
-      for _, entry in ipairs(type(own) == "table" and own or {}) do
-        local week, why = week_of(entry)
-        if week then
-          WEEKS[#WEEKS + 1] = week
-        else
-          warn(string.format("mods/%s/%s: a saga week left out (%s)", tostring(file.mod), tostring(file.file), why))
-        end
+  local files, notes = VRFW.declarations.tables(TYPE, "SagaWeek")
+  for _, line in ipairs(notes) do warn(line) end
+  for _, file in ipairs(files) do
+    for _, entry in ipairs(file.value) do
+      local week, why = week_of(entry)
+      if week then
+        WEEKS[#WEEKS + 1] = week
+      else
+        warn(string.format("mods/%s/%s: a saga week left out (%s)", tostring(file.mod), tostring(file.file), why))
       end
     end
   end

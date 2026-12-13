@@ -1,34 +1,66 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Extend Zone (Inazuma Eleven SD, エクステンドゾーン（火）): the fire version of Estrella oscura (whs01690, エクステンドゾーン),
 # with its kicker motion and cameras and its effect recoloured as the SD fire move recolours it (Effects/extend_zone.toml).
 # Its numbers (power, TP, recast, growth) are its base's; only the element and the series (Inazuma Eleven SD) are its
 # own. Nobody learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
 [[add]]
-id = "extend_zone"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs01690"
+id = "Extend_Zone"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Dark_Energy_Star"
+growth_type = "infinity_a"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.extend_zone"
-name.en = "Extend Zone"
-name.es = "Zona extendida"
-name.fr = "Zone étendue"
-name.de = "Erweiterte Zone"
-name.it = "Zona Estesa"
-name.pt = "Zona Estendida"
-name.ja = "エクステンドゾーン（火）"
-name.zh_hans = "扩展领域（火）"
-name.zh_hant = "擴展領域（火）"
-description.en = "Leap into a blazing unknown space and\nfire a shot of flames from beyond known dimensions."
-description.es = "Salta hacia un espacio desconocido en llamas\ny dispara un tiro ardiente que atraviesa dimensiones."
-description.fr = "Sautez dans un espace inconnu embrasé\npour tirer une frappe de feu venue d'une autre dimension."
-description.de = "Springe in ein brennendes, unbekanntes Universum\nund entfessle einen Feuerschuss jenseits der Dimensionen."
-description.it = "Un tiro di fuoco interdimensionale che si carica\nsaltando dal campo in uno spazio in fiamme."
-description.pt = "Salte para um espaço desconhecido em chamas\ne dispare um chute de fogo para lá das dimensões."
-description.ja = "燃え盛る未知の空間へジャンプ。\n次元を超えた炎のシュート！"
-description.zh_hans = "跃向燃烧的未知空间，\n释放超越次元的火焰射门。"
-description.zh_hant = "躍入燃燒的未知空間，\n施展超越次元的火焰射門。"
+event = "VictoryRoadDeluxe.Technique.Extend_Zone"
+name = {
+  en = "Extend Zone",
+  es = "Zona extendida",
+  fr = "Zone étendue",
+  de = "Erweiterte Zone",
+  it = "Zona Estesa",
+  pt = "Zona Estendida",
+  ja = "エクステンドゾーン（火）",
+  zh_hans = "扩展领域（火）",
+  zh_hant = "擴展領域（火）",
+}
+description = {
+  en = "Leap into a blazing unknown space and\nfire a shot of flames from beyond known dimensions.",
+  es = "Salta hacia un espacio desconocido en llamas\ny dispara un tiro ardiente que atraviesa dimensiones.",
+  fr = "Sautez dans un espace inconnu embrasé\npour tirer une frappe de feu venue d'une autre dimension.",
+  de = "Springe in ein brennendes, unbekanntes Universum\nund entfessle einen Feuerschuss jenseits der Dimensionen.",
+  it = "Un tiro di fuoco interdimensionale che si carica\nsaltando dal campo in uno spazio in fiamme.",
+  pt = "Salte para um espaço desconhecido em chamas\ne dispare um chute de fogo para lá das dimensões.",
+  ja = "燃え盛る未知の空間へジャンプ。\n次元を超えた炎のシュート！",
+  zh_hans = "跃向燃烧的未知空间，\n释放超越次元的火焰射门。",
+  zh_hant = "躍入燃燒的未知空間，\n施展超越次元的火焰射門。",
+}
+
+# The effect object of Extend Zone (Hissatsu/extend_zone.toml): ev60861690, a copy of Estrella oscura's ev60016900 in
+# the colours of the Inazuma Eleven SD fire move 171127103 (prefab effect_special_1127100).
+# Material colours: the SD pieces are white, the game tints three materials.
+# Vertex colours, one block per SD colour.
+# SD c01_back_doom_a1 (0.22, 0, 0): the backdrop dome.
+# SD c03_doom_a1, c09_ball_tama_pur1 / pur2, c11_ball_tama_p2 (1, 0, 0.251): the dome and the ball's orbs.
+# SD c11_ball_tama_p3 (1, 0, 0.125).
+# SD c22_shoot_obi_pink1 / z22_shoot_obi_w1 (1, 0, 0; the clip keys only green = 0): the shot band.
+# SD c24_shoot_top_pur1 (0.753, 0, 0.502).
+# SD c09_zanzou_a1_90 (the ball's afterimage): the shared clip keys its colour at (0.153, 0, 0.216) in every frame,
+# over the fire material's (0.22, 0, 0), so the SD fire move draws it in that violet.
+# SD c20_doom_pink_a1 (white, ef_24, alpha 0.863) -> (1, 0, 0.251, ef_16, alpha 0.541): the inner dome takes the
+# crimson and its vertex alpha the SD ratio 0.541 / 0.863.
+# SD r26_ball_auraline_w1..w6 (forest: purple ef_17, alpha 1 -> fire: ef_17_white, alpha 0.772): their vertex alpha
+# takes the SD ratio.
+[add.effect]
+
+[add.effect.colors]
+_100_c01_back_doom_a1_new = { gradient = [[0.0, 0.22, 0.0, 0.0], [1.0, 0.22, 0.0, 0.0]] }
+_294_c09_zanzou_a1 = { gradient = [[0.0, 0.153, 0.0, 0.216], [1.0, 0.153, 0.0, 0.216]] }
+_383_c11_ball_tama_p3 = { gradient = [[0.0, 1.0, 0.0, 0.125], [1.0, 1.0, 0.0, 0.125]] }
+_479_c20_doom_pink_a1_new1 = { fade = 0.6269, gradient = [[0.0, 1.0, 0.0, 0.251], [1.0, 1.0, 0.0, 0.251]] }
+_664_c24_shoot_top_pur1 = { gradient = [[0.0, 0.753, 0.0, 0.502], [1.0, 0.753, 0.0, 0.502]] }
+auraline = { fade = 0.772, gradient = [[0.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]], pieces = ["_759_r26_ball_auraline_w1", "_760_r26_ball_auraline_w2", "_761_r26_ball_auraline_w3", "_762_r26_ball_auraline_w4", "_763_r26_ball_auraline_w5", "_764_r26_ball_auraline_w6"] }
+ball = { gradient = [[0.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]], pieces = ["_103_d01_sky_pink_a3_new", "_147_c02_back_doom_t2_new", "_241_c08_doom_pink_a1_new1", "_291_c09_shoot_obi_pur1_new", "_292_c09_shoot_obi_aurap1", "_294_d09_ball_auraline_a17_sub_new1", "_294_d09_ball_auraline_a18_sub", "_295_d09_ball_auraline_a17_new1", "_296_d09_ball_auraline_a18", "_384_d11_ball_wave_a4_new", "_385_d11_ball_wave_a5_new", "_386_d11_ball_wave_a6_new", "_387_d11_ball_wave_a7_new", "_478_c20_ball_ringaura_a1_new", "_617_c23_shoot_obi_aura6", "_716_o25_ball_auraline_a14_sub", "_716_o25_ball_auraline_a15_sub", "_716_o25_ball_auraline_a19_sub_new", "_717_o25_ball_auraline_a14", "_718_o25_ball_auraline_a15", "_719_o25_ball_auraline_a19_new", "_721_r25_ball_auraline_a12_sub", "_721_r25_ball_auraline_a13_sub", "_721_r25_ball_auraline_a16_sub", "_721_r25_ball_auraline_a1_sub", "_722_r25_ball_auraline_a12", "_723_r25_ball_auraline_a13", "_724_r25_ball_auraline_a16", "_725_r25_ball_auraline_a20", "_852_c29_shoot_top_p1", "_899_z30_shoot_top_aura_a1_new", "_946_c31_purple_out"] }
+effect = { color = [1.0, 1.0, 1.0], pieces = ["Effect_T1_low_02", "Effect_T1_11", "Effect_T1_low_24"] }
+shoot = { gradient = [[0.0, 1.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0]], pieces = ["_570_c22_shoot_obi_pink1", "_571_z22_shoot_obi_w1"] }
+tama = { gradient = [[0.0, 1.0, 0.0, 0.251], [1.0, 1.0, 0.0, 0.251]], pieces = ["_194_c03_doom_a1_new1", "_290_c09_ball_tama_pur1", "_291_c09_ball_tama_pur2", "_291_c09_ball_tama_pur2_new", "_382_c11_ball_tama_p2"] }

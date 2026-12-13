@@ -1,29 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · wind
 [[edit]]
-id = "c05028460_5000"  # Zed Kyu
+id = "VR.Character.Zed_Kyu@GO2_4"
 
-[edit.moves]
-who01050 = 9  # In-Line Stampede
-whd00730 = 14  # Hunter's Net
-whd00980 = 34  # Hyper-Swiper
-who00700 = 46  # Grand Slam
+[edit.model]
+colours = { hair = "#B5AF65", face = "#F6E5CB", iris = "#000000", skin = "#F6E5CB" }
 
-[[edit.cards]]
-id = "c05028460_5000"  # MF/DF · wind
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 190, control = 239, technique = 265, pressure = 192, physical = 196, intelligence = 217, agility = 201, freedom = 202 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05028460_5000"
-hair = "#B5AF65"
-face = "#F6E5CB"
-iris = "#000000"
-skin = "#F6E5CB"
+[edit.skills]
+techniques = {
+  "VR.Technique.In_Line_Stampede" = 9,
+  "VR.Technique.Hunters_Net" = 14,
+  "VR.Technique.Hyper_Swiper" = 34,
+  "VR.Technique.Grand_Slam" = 46,
+}

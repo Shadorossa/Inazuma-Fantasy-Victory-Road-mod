@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+# DF/MF · wind
+[[edit]]
+id = "VR.Character.Elaine_Sereno@Victory_Road"
+tags = ["divine", "brain"]
+
+[edit.model]
+colours = { hair = "#252A3D", face = "#FEDACA", iris = "#39696D", skin = "#FFDACA" }
+
+[edit.param]
+stats = { kick = 234, control = 190, technique = 180, pressure = 252, physical = 247, intelligence = 286, agility = 193, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Mystifying_Mist" = 13,
+  "VR.Technique.Ozone_Flayer" = 20,
+  "VR.Technique.Mystic_Mist" = 38,
+  "VR.Technique.God_Break" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Fountain of Mist",
+  es = "Fuente de la niebla",
+  fr = "Fontaine de brume",
+  de = "Nebelquelle",
+  it = "Fontana di nebbia",
+  pt = "Fonte da névoa",
+  ja = "霧の泉",
+  zh_hans = "迷雾之泉",
+  zh_hant = "迷霧之泉",
+}
+effects = { pressure = "-1%", per = { who = "divine", max = 4 }, to = "rival" }

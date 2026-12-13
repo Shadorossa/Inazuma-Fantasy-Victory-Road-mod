@@ -1,84 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "breppo_terrey"  # Breppo Terrey
-
-[edit.moves]
-whd00080 = 13  # Fake Ball
-who10040 = 20  # Endeavor Rush
-whs00180 = 38  # Patriot Shot
-whd00480 = 38  # Ignited Steal
-
-[[edit.cards]]
-id = "c11050140"  # MF/DF · fire
-rank = 3
-growth = "normal"
-stats = { kick = 232, control = 242, technique = 223, pressure = 182, physical = 211, intelligence = 207, agility = 186, freedom = 140 }
-cells = { rogue_rarity = 2 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c11050140"
+id = "VR.Character.Breppo_Terrey"
 tags = ["brain", "trickster"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#E17B79", face = "#FEE0D6", iris = "#2A1E34", skin = "#FEE0D6" }
 
-# Breppo Terrey: Team Pride
-[[edit.embed.add]]
-id = "c11050140_team_pride"
-blocks = ["ievr_b_score_trailing", "ievr_b_stat_team_kick_2", "ievr_b_card_c11050140"]
-icon = "VictoryRoadDeluxe.passive_kick_team_trailing"
-caps = ["own_total", "own_open"]
+[edit.param]
+stats = { kick = 232, control = 242, technique = 223, pressure = 182, physical = 211, intelligence = 207, agility = 186, freedom = 140 }
 
-[[edit.embed.VRFW.Character]]
-character = "c11050140"
-passive = "c11050140_team_pride"
+[edit.skills]
+techniques = {
+  "VR.Technique.Fake_Ball" = 13,
+  "VR.Technique.Endeavor_Rush" = 20,
+  "VR.Technique.Patriot_Shot" = 38,
+  "VR.Technique.Ignited_Steal" = 38,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ievr_b_card_c11050140"
-passive = "signature_c11050140"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c11050140"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Team Pride[C]\\nWhen losing: kick [CPASSIVE01]+2%[C] for the whole team"
-description.es = "[CPASSIVE01]Orgullo de equipo[C]\\nSi va perdiendo: potencia [CPASSIVE01]+2 %[C] para todo el equipo"
-description.fr = "[CPASSIVE01]Fierté d'équipe[C]\\nSi son équipe est menée :\\nfrappe [CPASSIVE01]+2 %[C] pour toute l'équipe"
-description.de = "[CPASSIVE01]Teamstolz[C]\\nBei Rückstand: Schuss [CPASSIVE01]+2 %[C] für das ganze Team"
-description.it = "[CPASSIVE01]Orgoglio di squadra[C]\\nSe è in svantaggio: calcio [CPASSIVE01]+2%[C] per tutta la squadra"
-description.pt = "[CPASSIVE01]Orgulho de time[C]\\nSe estiver perdendo: chute [CPASSIVE01]+2%[C] para todo o time"
-description.ja = "[CPASSIVE01]チームの誇り[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
-description.zh_hans = "[CPASSIVE01]团队之傲[C]\\n落后时：全队脚力[CPASSIVE01]+2%[C]"
-description.zh_hant = "[CPASSIVE01]團隊之傲[C]\\n落後時：全隊腳力[CPASSIVE01]+2%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11050140"
-hair = "#E17B79"
-face = "#FEE0D6"
-iris = "#2A1E34"
-skin = "#FEE0D6"
+[edit.passive]
+name = {
+  en = "Team Pride",
+  es = "Orgullo de equipo",
+  fr = "Fierté d'équipe",
+  de = "Teamstolz",
+  it = "Orgoglio di squadra",
+  pt = "Orgulho de time",
+  ja = "チームの誇り",
+  zh_hans = "团队之傲",
+  zh_hant = "團隊之傲",
+}
+effects = { kick = "+2%", if = { score = "losing" }, to = "team" }

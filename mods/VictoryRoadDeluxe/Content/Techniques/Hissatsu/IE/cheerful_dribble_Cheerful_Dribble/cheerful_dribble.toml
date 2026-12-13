@@ -1,33 +1,36 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Regate alegre / Cheerful Dribble (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
 # who00010, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/cheerful_dribble.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
 [[add]]
-id = "cheerful_dribble"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "who00010"
+id = "Cheerful_Dribble"
+base = "VR.Technique.Clone_Faker"
+growth_type = "infinity_s"
 manual = true
-name.en = "Cheerful Dribble"
-name.es = "Regate alegre"
-name.fr = "Dribble joyeux"
-name.de = "Fröhliches Dribbling"
-name.it = "Dribbling allegro"
-name.pt = "Drible Alegre"
-name.ja = "ハッピードリブル"
-name.zh_hans = "欢乐过人"
-name.zh_hant = "歡樂過人"
-description.en = "Split into cheerful copies in a shower\nof party confetti and leave the rival behind."
-description.es = "Divídete en copias alegres bajo una lluvia\nde confeti y deja atrás al rival."
-description.fr = "Dédouble-toi sous une pluie de confettis\net laisse l'adversaire sur place."
-description.de = "Teil dich im Konfettiregen in fröhliche Kopien\nund lass den Gegner stehen."
-description.it = "Sdoppiati sotto una pioggia di coriandoli\ne lascia indietro l'avversario."
-description.pt = "Divida-se em cópias alegres sob uma chuva\nde confete e deixe o rival para trás."
-description.ja = "紙吹雪の中で分身し\n相手を置き去りにする！"
-description.zh_hans = "在彩纸雨中化出欢乐分身，\n把对手甩在身后。"
-description.zh_hant = "在彩紙雨中化出歡樂分身，\n把對手甩在身後。"
+name = {
+  en = "Cheerful Dribble",
+  es = "Regate alegre",
+  fr = "Dribble joyeux",
+  de = "Fröhliches Dribbling",
+  it = "Dribbling allegro",
+  pt = "Drible Alegre",
+  ja = "ハッピードリブル",
+  zh_hans = "欢乐过人",
+  zh_hant = "歡樂過人",
+}
+description = {
+  en = "Split into cheerful copies in a shower\nof party confetti and leave the rival behind.",
+  es = "Divídete en copias alegres bajo una lluvia\nde confeti y deja atrás al rival.",
+  fr = "Dédouble-toi sous une pluie de confettis\net laisse l'adversaire sur place.",
+  de = "Teil dich im Konfettiregen in fröhliche Kopien\nund lass den Gegner stehen.",
+  it = "Sdoppiati sotto una pioggia di coriandoli\ne lascia indietro l'avversario.",
+  pt = "Divida-se em cópias alegres sob uma chuva\nde confete e deixe o rival para trás.",
+  ja = "紙吹雪の中で分身し\n相手を置き去りにする！",
+  zh_hans = "在彩纸雨中化出欢乐分身，\n把对手甩在身后。",
+  zh_hant = "在彩紙雨中化出歡樂分身，\n把對手甩在身後。",
+}
 
 [add.animation]
 telop = "cheerful_dribble"
@@ -40,3 +43,80 @@ cuts = [
 ]
 from = "ev61_00010"
 id = "ev61_80369"
+
+[[add.effect]]
+
+[add.effect.colors]
+Effect_DistortionBlur_01 = { color = [1.0, 0.982, 0.0] }
+Effect_DistortionBlur_02 = { color = [1.0, 0.4, 0.963] }
+Effect_DistortionBlur_04 = { color = [0.276, 0.669, 1.0] }
+MA_t_line_01_ALP = { color = [0.333, 1.0, 0.0] }
+bunshin = { pieces = ["bunshin_11", "bunshin_20", "bunshin_27", "bunshin_36"], saturation = 2.0, value = 2.0 }
+bunshin_37 = { colorize = 0.8, hue = 105.0 }
+effect = { colorize = 0.75, hue = 100.0, pieces = ["Distortion_up1", "Effect_T3Threshold_05", "Effect_T1M1Rim_02", "Effect_DistortionBlur_05", "meshes"], saturation = 0.8 }
+
+# One copy, one neutral paper texture; four independent mesh/material colour groups.
+# mint gold pink blue
+[[add.effect]]
+object = "ev61951000"
+id = "ev61803691"
+events = []
+
+[add.effect.colors]
+effect = { alpha = 0.0, pieces = ["Distortion_up1", "Bunsin_mt01", "Bunsin_mt02", "Effect_DistortionBlur_04", "Effect_DistortionBlur_02", "Effect_DistortionBlur_05", "MA_t_line_01_ALP", "Effect_DistortionBlur_01", "Effect_T3Threshold_05", "Effect_T1M1Rim_02"] }
+ev_feather = { image = "Effects/textures/paper_white.png" }
+feather = { color = [0.22, 1.0, 0.5], pieces = ["Effect_feather__mp000_feather_1", "Effect_feather__mp004_feather_1", "Effect_feather__mp008_feather_1", "Effect_feather__mp012_feather_1", "Effect_feather__mp016_feather_1", "Effect_feather__mp020_feather_1", "Effect_feather__mp024_feather_1", "Effect_feather__mp028_feather_1", "Effect_feather__mp032_feather_1", "Effect_feather__mp036_feather_1", "Effect_feather__mp040_feather_1", "Effect_feather__mp044_feather_1", "Effect_feather__mp003_feather_2", "Effect_feather__mp007_feather_2", "Effect_feather__mp011_feather_2", "Effect_feather__mp015_feather_2", "Effect_feather__mp019_feather_2", "Effect_feather__mp023_feather_2", "Effect_feather__mp027_feather_2", "Effect_feather__mp000_feather_3", "Effect_feather__mp004_feather_3", "Effect_feather__mp008_feather_3", "Effect_feather__mp012_feather_3", "Effect_feather__mp016_feather_3", "Effect_feather__mp020_feather_3", "Effect_feather__mp024_feather_3", "Effect_feather__mp028_feather_3", "Effect_feather__mp032_feather_3", "Effect_feather__mp036_feather_3", "Effect_feather__mp040_feather_3", "Effect_feather__mp044_feather_3", "Effect_feather__mp001_feather_4", "Effect_feather__mp005_feather_4", "Effect_feather__mp009_feather_4", "Effect_feather__mp013_feather_4", "Effect_feather__mp017_feather_4", "Effect_feather__mp021_feather_4", "Effect_feather__mp025_feather_4", "Effect_feather__mp029_feather_4", "Effect_feather__mp033_feather_4", "Effect_feather__mp037_feather_4", "Effect_feather__mp041_feather_4"] }
+feather_2 = { color = [1.0, 0.78, 0.06], pieces = ["Effect_feather__mp001_feather_1", "Effect_feather__mp005_feather_1", "Effect_feather__mp009_feather_1", "Effect_feather__mp013_feather_1", "Effect_feather__mp017_feather_1", "Effect_feather__mp021_feather_1", "Effect_feather__mp025_feather_1", "Effect_feather__mp029_feather_1", "Effect_feather__mp033_feather_1", "Effect_feather__mp037_feather_1", "Effect_feather__mp041_feather_1", "Effect_feather__mp000_feather_2", "Effect_feather__mp004_feather_2", "Effect_feather__mp008_feather_2", "Effect_feather__mp012_feather_2", "Effect_feather__mp016_feather_2", "Effect_feather__mp020_feather_2", "Effect_feather__mp024_feather_2", "Effect_feather__mp028_feather_2", "Effect_feather__mp001_feather_3", "Effect_feather__mp005_feather_3", "Effect_feather__mp009_feather_3", "Effect_feather__mp013_feather_3", "Effect_feather__mp017_feather_3", "Effect_feather__mp021_feather_3", "Effect_feather__mp025_feather_3", "Effect_feather__mp029_feather_3", "Effect_feather__mp033_feather_3", "Effect_feather__mp037_feather_3", "Effect_feather__mp041_feather_3", "Effect_feather__mp045_feather_3", "Effect_feather__mp002_feather_4", "Effect_feather__mp006_feather_4", "Effect_feather__mp010_feather_4", "Effect_feather__mp014_feather_4", "Effect_feather__mp018_feather_4", "Effect_feather__mp022_feather_4", "Effect_feather__mp026_feather_4", "Effect_feather__mp030_feather_4", "Effect_feather__mp034_feather_4", "Effect_feather__mp038_feather_4", "Effect_feather__mp042_feather_4"] }
+feather_3 = { color = [1.0, 0.12, 0.48], pieces = ["Effect_feather__mp002_feather_1", "Effect_feather__mp006_feather_1", "Effect_feather__mp010_feather_1", "Effect_feather__mp014_feather_1", "Effect_feather__mp018_feather_1", "Effect_feather__mp022_feather_1", "Effect_feather__mp026_feather_1", "Effect_feather__mp030_feather_1", "Effect_feather__mp034_feather_1", "Effect_feather__mp038_feather_1", "Effect_feather__mp042_feather_1", "Effect_feather__mp001_feather_2", "Effect_feather__mp005_feather_2", "Effect_feather__mp009_feather_2", "Effect_feather__mp013_feather_2", "Effect_feather__mp017_feather_2", "Effect_feather__mp021_feather_2", "Effect_feather__mp025_feather_2", "Effect_feather__mp029_feather_2", "Effect_feather__mp002_feather_3", "Effect_feather__mp006_feather_3", "Effect_feather__mp010_feather_3", "Effect_feather__mp014_feather_3", "Effect_feather__mp018_feather_3", "Effect_feather__mp022_feather_3", "Effect_feather__mp026_feather_3", "Effect_feather__mp030_feather_3", "Effect_feather__mp034_feather_3", "Effect_feather__mp038_feather_3", "Effect_feather__mp042_feather_3", "Effect_feather__mp046_feather_3", "Effect_feather__mp003_feather_4", "Effect_feather__mp007_feather_4", "Effect_feather__mp011_feather_4", "Effect_feather__mp015_feather_4", "Effect_feather__mp019_feather_4", "Effect_feather__mp023_feather_4", "Effect_feather__mp027_feather_4", "Effect_feather__mp031_feather_4", "Effect_feather__mp035_feather_4", "Effect_feather__mp039_feather_4", "Effect_feather__mp043_feather_4"] }
+feather_4 = { color = [0.08, 0.6, 1.0], pieces = ["Effect_feather__mp003_feather_1", "Effect_feather__mp007_feather_1", "Effect_feather__mp011_feather_1", "Effect_feather__mp015_feather_1", "Effect_feather__mp019_feather_1", "Effect_feather__mp023_feather_1", "Effect_feather__mp027_feather_1", "Effect_feather__mp031_feather_1", "Effect_feather__mp035_feather_1", "Effect_feather__mp039_feather_1", "Effect_feather__mp043_feather_1", "Effect_feather__mp002_feather_2", "Effect_feather__mp006_feather_2", "Effect_feather__mp010_feather_2", "Effect_feather__mp014_feather_2", "Effect_feather__mp018_feather_2", "Effect_feather__mp022_feather_2", "Effect_feather__mp026_feather_2", "Effect_feather__mp030_feather_2", "Effect_feather__mp003_feather_3", "Effect_feather__mp007_feather_3", "Effect_feather__mp011_feather_3", "Effect_feather__mp015_feather_3", "Effect_feather__mp019_feather_3", "Effect_feather__mp023_feather_3", "Effect_feather__mp027_feather_3", "Effect_feather__mp031_feather_3", "Effect_feather__mp035_feather_3", "Effect_feather__mp039_feather_3", "Effect_feather__mp043_feather_3", "Effect_feather__mp000_feather_4", "Effect_feather__mp004_feather_4", "Effect_feather__mp008_feather_4", "Effect_feather__mp012_feather_4", "Effect_feather__mp016_feather_4", "Effect_feather__mp020_feather_4", "Effect_feather__mp024_feather_4", "Effect_feather__mp028_feather_4", "Effect_feather__mp032_feather_4", "Effect_feather__mp036_feather_4", "Effect_feather__mp040_feather_4", "Effect_feather__mp044_feather_4"] }
+
+[[add.aura]]
+based_on = "VR.Aura.Body_Clone_Faker"
+id = "body_aura_bunshin_feint_cheerful_dribble"
+events = []
+color = [[0.0, 1.21, 1.45, 1.09, 0.0]]
+colorize = 0.75
+hue = 100.0
+rim = [[0.0, 0.733, 1.0, 0.6, 1.0]]
+saturation = 0.8
+
+# Short views keep their single original feather flight.
+# Short views retain the feather launch phases.
+[[add.event_effect]]
+object = "ev61803691"
+actor = "ev61803691_confetti"
+cuts = ["c0010", "c0020", "c0050"]
+clips = { c0010 = "c0200", c0020 = "c0200", c0050 = "c0500" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The original continuation clip spans the full 93-frame third view.
+# Do not repeat c0200: its last pose remains visible when the cut outlasts it.
+[[add.event_effect]]
+object = "ev61803691"
+actor = "ev61803691_confetti_fall"
+cuts = ["c0030"]
+clips = { c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# Separate playback instance, placed around the main player for the fourth camera.
+[[add.event_effect]]
+object = "ev61803691"
+actor = "ev61803691_confetti_view4"
+cut = "c0040"
+clips = { c0040 = "c0300" }
+attach = { point = "c00<TYPE><NO>_s00_p<VARIATION>", locator = "c_c_1_0", offset = [0.0, -1.0, 0.0] }
+# Regate alegre's cut-in (Clone Faker's event ev61_00010 copied as ev61_80369): the copies' body aura and the blur
+# effect ev61000100 in party colours (ev610001tc), and a confetti shower: CrossSeries' feather object ev61951000 as
+# the copy ev61803691 (white paper, four colour groups) played as event actors.
+
+[[add.event_command]]
+args = ["c00<TYPE><NO>_s01_p<VARIATION>", "VR.Aura.Body_Clone_Faker"]
+command = "CMD_C3FB5CC5"
+list = "eff"
+set = ["c00<TYPE><NO>_s01_p<VARIATION>", "body_aura_bunshin_feint_cheerful_dribble", 0, 1]
+
+[[add.event_command]]
+args = ["c00<TYPE><NO>_s02_p<VARIATION>", "VR.Aura.Body_Clone_Faker"]
+command = "CMD_C3FB5CC5"
+list = "eff"
+set = ["c00<TYPE><NO>_s02_p<VARIATION>", "body_aura_bunshin_feint_cheerful_dribble", 0, 1]

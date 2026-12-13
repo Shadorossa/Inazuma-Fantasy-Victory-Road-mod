@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Alius"
+name = {
+  en = "Alius",
+  es = "Alius",
+  fr = "Alius",
+  de = "Alius",
+  it = "Alius",
+  pt = "Alius",
+  ja = "エイリア",
+  zh_hans = "艾利亚",
+  zh_hant = "艾利亞",
+}
+element = "wind"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 10 }
+
+[[add.tier]]
+worn = 3
+passive = [
+    { effects = { shot_power = "+5%" } },
+    { effects = { tension_cost = { value = "+10%", kind = "shot" } } },
+]

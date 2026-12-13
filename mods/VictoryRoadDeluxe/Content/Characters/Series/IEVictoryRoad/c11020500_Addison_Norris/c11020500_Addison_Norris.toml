@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Addison_Norris"
+tags = ["wall", "veteran"]
+
+[edit.model]
+colours = { hair = "#694846", face = "#FECBB8", iris = "#8D7D5C", skin = "#FECBB8" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 230, control = 185, technique = 181, pressure = 235, physical = 285, intelligence = 265, agility = 192, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Gyro_Head" = 12,
+  "VR.Technique.Okehazama_Ravine" = 20,
+  "VR.Technique.Bamboo_Pattern" = 30,
+  "VR.Technique.The_Mountain" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Unmovable Peak",
+  es = "Cima inamovible",
+  fr = "Sommet inébranlable",
+  de = "Unverrückbarer Gipfel",
+  it = "Vetta incrollabile",
+  pt = "Cume inabalável",
+  ja = "動かぬ頂",
+  zh_hans = "不动之巅",
+  zh_hant = "不動之巔",
+}
+effects = { shot_block_power = "+6%", to = { position = "df", team = "raimon_rosters" } }

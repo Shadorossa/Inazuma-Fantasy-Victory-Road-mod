@@ -1,0 +1,48 @@
+type = "VRFW.Game.Text"
+# The texts of builds_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_builds_title"
+text = {
+  en = "Players: builds",
+  es = "Jugadores: builds",
+  fr = "Joueurs : builds",
+  de = "Spieler: Builds",
+  it = "Giocatori: build",
+  pt = "Jogadores: builds",
+  ja = "選手：ビルド",
+  zh_hans = "球员：配置",
+  zh_hant = "球員：配置",
+}
+
+[[add]]
+id = "help_builds_body"
+variant = 0
+text = {
+  en = "A build keeps a player's special moves, Spirit and Mix, equipment, passives, training split and role.\nLevel, experience and move levels are not in a build: they stay on the card.\nBuild N is what he wears in squad N; it saves by itself.",
+  es = "Una build guarda las supertécnicas, el Espíritu y el Mix, el equipamiento, las pasivas, el reparto de entrenamiento y el rol de un jugador.\nEl nivel, la experiencia y los niveles de las supertécnicas no van en la build: se quedan en la carta.\nLa build N es lo que lleva en la plantilla N; se guarda sola.",
+  fr = "Un build garde les techniques spéciales, l'Esprit et le Mix, l'équipement, les passifs, la répartition d'entraînement et le rôle d'un joueur.\nLe niveau, l'expérience et les niveaux des techniques ne sont pas dans le build : ils restent sur la carte.\nLe build N est ce qu'il porte dans l'équipe N ; il s'enregistre tout seul.",
+  de = "Ein Build speichert Spezialtechniken, Geist und Mix, Ausrüstung, Passive, Trainingsverteilung und Rolle eines Spielers.\nStufe, Erfahrung und Technikstufen gehören nicht dazu: Sie bleiben auf der Karte.\nBuild N ist, was er im Kader N trägt; es speichert sich selbst.",
+  it = "Una build salva tecniche speciali, Spirito e Mix, equipaggiamento, passive, ripartizione dell'allenamento e ruolo di un giocatore.\nLivello, esperienza e livelli delle tecniche non sono nella build: restano sulla carta.\nLa build N è ciò che porta nella rosa N; si salva da sola.",
+  pt = "Uma build guarda as técnicas especiais, o Animus e o Mix, o equipamento, as passivas, a divisão de treino e a função de um jogador.\nNível, experiência e níveis das técnicas não entram na build: ficam na carta.\nA build N é o que ele usa no elenco N; ela se salva sozinha.",
+  ja = "ビルドには選手の必殺技、スピリットとミックス、装備、パッシブ、トレーニングの配分、役割が入る。\nレベル、経験値、必殺技のレベルはビルドに入らず、カードに残る。\nビルドNはチームNでの装備。自動で保存される。",
+  zh_hans = "配置保存球员的必杀技、斗魂与合体、装备、被动技能、训练分配和职责。\n等级、经验和必杀技等级不在配置里，留在卡牌上。\n配置N就是他在队伍N中的装配，会自动保存。",
+  zh_hant = "配置保存球員的必殺技、魂與合體、裝備、被動技能、訓練分配和職責。\n等級、經驗和必殺技等級不在配置裡，留在卡牌上。\n配置N就是他在隊伍N中的裝配，會自動保存。",
+}
+
+[[add]]
+id = "help_builds_body"
+variant = 1
+text = {
+  en = "The «Builds» screen saves, loads, renames, deletes, exports and imports builds.\n«Saved» holds builds of deleted squads and builds you saved by hand.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> change the squad and <CMD_FUNCL2:11> <CMD_FUNCR2:11> the page of builds.",
+  es = "La pantalla «Builds» guarda, carga, renombra, borra, exporta e importa builds.\n«Guardadas» tiene las builds de plantillas borradas y las que guardas a mano.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambian de plantilla y <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página de builds.",
+  fr = "L'écran «Builds» enregistre, charge, renomme, supprime, exporte et importe des builds.\n«Enregistrés» garde les builds des équipes supprimées et ceux enregistrés à la main.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> changent d'équipe et <CMD_FUNCL2:11> <CMD_FUNCR2:11> de page de builds.",
+  de = "Der Bildschirm «Builds» speichert, lädt, benennt um, löscht, exportiert und importiert Builds.\n«Gespeichert» enthält Builds gelöschter Kader und von Hand gespeicherte.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> wechseln den Kader, <CMD_FUNCL2:11> <CMD_FUNCR2:11> die Seite der Builds.",
+  it = "La schermata «Build» salva, carica, rinomina, cancella, esporta e importa build.\n«Salvate» contiene le build di rose cancellate e quelle salvate a mano.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambiano rosa e <CMD_FUNCL2:11> <CMD_FUNCR2:11> pagina di build.",
+  pt = "A tela «Builds» salva, carrega, renomeia, apaga, exporta e importa builds.\n«Salvas» tem as builds de elencos apagados e as que você salvou à mão.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> trocam de elenco e <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página de builds.",
+  ja = "「ビルド」画面で保存、読み込み、名前変更、削除、書き出し、読み込み（インポート）ができる。\n「保存済み」には削除したチームのビルドと手動で保存したビルドが入る。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>でチーム、<CMD_FUNCL2:11> <CMD_FUNCR2:11>でビルドのページを切り替える。",
+  zh_hans = "“配置”画面可以保存、读取、改名、删除、导出和导入配置。\n“已保存”里有已删除队伍的配置和你手动保存的配置。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切换队伍，<CMD_FUNCL2:11> <CMD_FUNCR2:11>切换配置页。",
+  zh_hant = "「配置」畫面可以保存、讀取、改名、刪除、匯出和匯入配置。\n「已保存」裡有已刪除隊伍的配置和你手動保存的配置。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切換隊伍，<CMD_FUNCL2:11> <CMD_FUNCR2:11>切換配置頁。",
+}

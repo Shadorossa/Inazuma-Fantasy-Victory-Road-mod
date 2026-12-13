@@ -1,0 +1,147 @@
+# The Active team tile of the Estadio BB grid («Personal teams» section): its matches play the player's active team as
+# it is (Scripts/battle_bay_active_team.lua); these members are the placeholders the tile shows until it is mirrored.
+type = "VRFW.Team"
+
+description = "VictoryRoadDeluxe.battle_bay_active_team_description"
+emblem = "VR.Crest.Youth"
+appears = [{ list = "bb_stadium", category = "personal", season = "battle_bay_modes", open = true, row = { copy = false, order = 0, stadium = "VR.Stadium.Original_Raimon_Junior_High", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", bgm = 0x6C1E6CDD, unlock_text = 1012830425, image_name = "ev_bb_s10g001_01" } }]
+same_as = ["bb_01_team_raimon"]
+name_text = "VictoryRoadDeluxe.battle_bay_active_team_name"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VR.Kit.Raimon"
+tactics = ["VR.Technique.Bull_Horns", "VR.Technique.Mount_Fuji", "VR.Technique.Bond_Protocol"]
+skills = []
+stadium = "VR.Stadium.Original_Raimon_Junior_High"
+stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
+captain = "VR.Character.Mark_Evans@IE1"
+members = [
+  { card = "VR.Character.Mark_Evans@IE1", techniques = "VictoryRoadDeluxe.active_team.slot_0_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment", pendant = "active_team_equipment_2", special = "active_team_equipment_3" },
+  { card = "VR.Character.Nathan_Swift@IE1", slot = 3, number = 2, techniques = "VictoryRoadDeluxe.active_team.slot_3_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_4", pendant = "active_team_equipment_5", special = "active_team_equipment_6" },
+  { card = "VR.Character.Jack_Wallside@IE1", slot = 1, number = 3, techniques = "VictoryRoadDeluxe.active_team.slot_1_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_7", pendant = "active_team_equipment_8", special = "active_team_equipment_9" },
+  { card = "VR.Character.Jim_Wraith@IE1", slot = 12, number = 4, techniques = "VictoryRoadDeluxe.active_team.slot_12_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_10", pendant = "active_team_equipment_11", special = "active_team_equipment_12" },
+  { card = "VR.Character.Tod_Ironside@IE1", slot = 4, techniques = "VictoryRoadDeluxe.active_team.slot_4_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_10", pendant = "active_team_equipment_13", special = "active_team_equipment_14" },
+  { card = "VR.Character.Steve_Grim@IE1", slot = 14, number = 6, techniques = "VictoryRoadDeluxe.active_team.slot_14_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_15", pendant = "active_team_equipment_16", special = "active_team_equipment_9" },
+  { card = "VR.Character.Tim_Saunders@IE1", slot = 6, techniques = "VictoryRoadDeluxe.active_team.slot_6_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment", pendant = "active_team_equipment_17", special = "active_team_equipment_14" },
+  { card = "VR.Character.Sam_Kincaid@IE1", slot = 13, number = 8, techniques = "VictoryRoadDeluxe.active_team.slot_13_moves" },
+  { card = "VR.Character.Maxwell_Carson@IE1", slot = 5, number = 9, techniques = "VictoryRoadDeluxe.active_team.slot_5_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_7", pendant = "active_team_equipment_18", special = "active_team_equipment_19" },
+  { card = "VR.Character.Axel_Blaze@IE1", slot = 10, number = 10, techniques = "VictoryRoadDeluxe.active_team.slot_10_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_15", pendant = "active_team_equipment_16", special = "active_team_equipment_20" },
+  { card = "VR.Character.Kevin_Dragonfly@IE1", slot = 9, number = 11, techniques = "VictoryRoadDeluxe.active_team.slot_9_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_10", pendant = "active_team_equipment_16", special = "active_team_equipment_21" },
+  { card = "VR.Character.William_Glass@IE1", slot = 11, techniques = "VictoryRoadDeluxe.active_team.slot_11_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_22", pendant = "active_team_equipment_17", special = "active_team_equipment_23" },
+  { card = "VR.Character.Bobby_Shearer@IE1", slot = 2, number = 13, techniques = "VictoryRoadDeluxe.active_team.slot_2_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_7", pendant = "active_team_equipment_2", special = "active_team_equipment_19" },
+  { card = "VR.Character.Jude_Sharp@IE1", slot = 8, number = 14, techniques = "VictoryRoadDeluxe.active_team.slot_8_moves", boots = "VR.Equipment.Raimon_Boots", bracelet = "active_team_equipment_24", pendant = "active_team_equipment_11", special = "active_team_equipment_20" },
+  { card = "VR.Character.Erik_Eagle@IE1", slot = 7, number = 15, techniques = "VictoryRoadDeluxe.active_team.slot_7_moves" },
+  { card = "VR.Character.Seymour_Hillman@IE1", slot = 19, number = 0, techniques = "VictoryRoadDeluxe.active_team.slot_19_moves" },
+]
+
+[[embed]]
+type = "VRFW.Game.Text"
+table = "team_text"
+
+[[embed.add]]
+id = "VictoryRoadDeluxe.battle_bay_active_team_description"
+kind = "text"
+text = {
+  en = "Play with your active team, no draft.",
+  es = "Juega con tu equipo activo, sin draft.",
+  fr = "Joue avec ton équipe active, sans draft.",
+  de = "Spiele mit deinem aktiven Team, ohne Draft.",
+  it = "Gioca con la tua squadra attiva, senza draft.",
+  pt = "Jogue com o seu time ativo, sem draft.",
+  ja = "アクティブチームでプレイ。ドラフトなし。",
+  zh_hans = "使用你的当前队伍比赛，无需选秀。",
+  zh_hant = "使用你的當前隊伍比賽，無需選秀。",
+}
+
+[[embed.add]]
+id = "VictoryRoadDeluxe.battle_bay_active_team_name"
+text = {
+  en = "Active team",
+  es = "Equipo activo",
+  fr = "Équipe active",
+  de = "Aktives Team",
+  it = "Squadra attiva",
+  pt = "Time ativo",
+  ja = "アクティブチーム",
+  zh_hans = "当前队伍",
+  zh_hant = "當前隊伍",
+}
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_0_moves"
+moves = ["VR.Technique.God_Hand", "VR.Technique.Majin_The_Hand", "VR.Technique.Fireball_Knuckle", "VR.Awakening.Keepers_Grit", 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 1, 1, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_3_moves"
+moves = ["VR.Technique.Flurry_Dash", "VR.Technique.Fire_Rooster", "VR.Awakening.Elemental_Catalyst", 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 1, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_1_moves"
+moves = ["VR.Technique.The_Wall", "VR.Technique.Mole_Fake", "VR.Awakening.Ironclad_Guardian", 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 1, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_12_moves"
+moves = ["VR.Technique.Coil_Turn", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_4_moves"
+moves = ["VR.Technique.Monkey_Turn", "VR.Technique.Run_Ball_Run", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_14_moves"
+moves = ["VR.Technique.Rolling_Kick", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_6_moves"
+moves = ["VR.Technique.Whirlwind_Twister", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_13_moves"
+moves = ["VR.Technique.Grenade_Shot", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_5_moves"
+moves = ["VR.Technique.Cross_Drive", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_10_moves"
+moves = ["VR.Technique.Fire_Tornado", "VR.Technique.Inazuma_1", "VR.Technique.Scorching_Tackle", "VR.Awakening.Burning_Overdrive", 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 1, 1, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_9_moves"
+moves = ["VR.Technique.Dragon_Crash", "VR.Technique.Dragon_Tornado", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_11_moves"
+moves = ["VR.Technique.Spectacle_Crash", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 0, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_2_moves"
+moves = ["VR.Technique.Killer_Slide", "VR.Technique.Spinning_Cut", 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 0, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_8_moves"
+moves = ["VR.Technique.Illusory_Ball", "VR.Technique.Emperor_Penguin_No_2", "VR.Technique.Twin_Boost_F", "VR.Technique.Inazuma_Break", "VR.Awakening.Instant_Burst", 0xFB997A80]
+levels = [1, 1, 1, 1, 1, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_7_moves"
+moves = ["VR.Technique.Spinning_Shot", "VR.Technique.Illusory_Ball", "VR.Technique.Spiral_Shot", 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [1, 1, 1, 0, 0, 0]
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.active_team.slot_19_moves"
+moves = [0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80, 0xFB997A80]
+levels = [0, 0, 0, 0, 0, 0]

@@ -1,84 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_2100_bb"
 name_text = "inazuma_legend_national"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s17g001"
+stadium_fallback = "VR.Stadium.Saints_Way_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s17g001", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_2100"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Inazuma_Legend_National"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "go2_2100_kit"
-emblem = "em050217"
-tactics = ["wht30020", "wht30220", "wht10080"]
+emblem = "VR.Crest.Inazuma_Legend_National"
+tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Virtuoso_Vulcano", "VR.Technique.Bond_Protocol"]
 skills = []
-stadium = "s17g001"
-
-[[add.member]]
-card = "c05024610"
-captain = true
-moves = { whk00010 = 1, whs02070 = 1, whk00850 = 1, whk01090 = 1, wsk000500 = 1, wap01002 = 1 }  # God Hand, Gigaton Head, God Hand V, Double God Hand, Dolmega Totem, Keeper's Grit
-
-[[add.member]]
-slot = 4
-card = "c05024650"
-number = 2
-moves = { who00020 = 1, whd00790 = 1, who00950 = 1, who00530 = 1, wkd00830 = 1 }  # Flurry Dash, Ozone Flayer, Tornado Tunnel, Wind God's Dance, Kukulkan
-
-[[add.member]]
-slot = 2
-card = "c05024630"
-moves = { whd00010 = 1, who00170 = 1, whd00850 = 1, whd01020 = 1, wkd00920 = 1 }  # The Wall, Mole Fake, Jumbo Sandwich, Jungle Jam, Raiden
-
-[[add.member]]
-slot = 10
-card = "c05024710"
-number = 10
-moves = { whs01180 = 1, whd01070 = 1, who01000 = 1, whs00030 = 1, wss000020 = 1 }  # Fireball Screw, Fire Drill, Plasma Cut, Fire Tornado, Wolf Totem
-
-[[add.member]]
-slot = 7
-card = "c05024680"
-number = 17
-moves = { whs00060 = 1, whs01500 = 1, who00840 = 1, whs01990 = 1, wks00050 = 1 }  # Dragon Crash, Katana Kick, Rising Dragon, Dragon Drive, Musashi
-
-[[add.member]]
-slot = 6
-card = "c05024670"
-number = 14
-moves = { who00040 = 1, whs01050 = 1, whs02010 = 1, whs00400 = 1, wkk00660 = 1, wap01004 = 1 }  # Illusory Ball, Emperor Penguin No. 3, Final Death Zone, Emperor Penguin No. 2, Cychr, Elemental Catalyst
-
-[[add.member]]
-slot = 1
-card = "c05024620"
-number = 16
-moves = { whs01480 = 1, whd01020 = 1, whs00400 = 1, whs00020 = 1, wsd000370 = 1 }  # Emperor Penguin 7, Jungle Jam, Emperor Penguin No. 2, Twin Boost, Dandrol Totem
-
-[[add.member]]
-slot = 8
-card = "c05024690"
-number = 18
-moves = { whs00510 = 1, whs01690 = 1, who00800 = 1, whs01100 = 1, wss000210 = 1 }  # Meteor Blade, Dark Energy Star, Ball Lightning, The Dawn, Doruga Totem
-
-[[add.member]]
-card = "c05024700"
-number = 9
-moves = { whs00440 = 1, whd00240 = 1, whs00600 = 1, whs00930 = 1, wks00080 = 1 }  # Eternal Blizzard, Land of Ice, Legendary Wolf, Northern Impact, Chione
-
-[[add.member]]
-slot = 5
-card = "c05024660"
-number = 8
-moves = { whd00020 = 1, whs01400 = 1, who00770 = 1, whs01050 = 1, wso000450 = 1 }  # Killer Slide, Doom Spear, Pyroclastic, Emperor Penguin No. 3, Moon Bear Totem
-
-[[add.member]]
-slot = 3
-card = "c05024640"
-moves = { whs00990 = 1, whd00750 = 1, whs02000 = 1, who01020 = 1, wsd000080 = 1 }  # The Typhoon, Whirlpool, Asteride, Black Tide Ride, Horned Owl Totem
+stadium = "VR.Stadium.Saints_Way_Stadium"
+captain = "VR.Character.Mark_Evans@GO1"
+members = [
+  { card = "VR.Character.Mark_Evans@GO1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Gigaton_Head" = 1, "VR.Technique.God_Hand_V" = 1, "VR.Technique.Double_God_Hand" = 1, "VR.Totem.Dolmega" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Nathan_Swift@GO2", slot = 4, number = 2, techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Tornado_Tunnel" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Keshin.Kukulkan" = 1 } },
+  { card = "VR.Character.Jack_Wallside@GO2", slot = 2, techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Jungle_Jam" = 1, "VR.Keshin.Raiden" = 1 } },
+  { card = "VR.Character.Axel_Blaze@GO2", slot = 10, number = 10, techniques = { "VR.Technique.Fireball_Screw" = 1, "VR.Technique.Fire_Drill" = 1, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Totem.Wolf" = 1 } },
+  { card = "VR.Character.Kevin_Dragonfly@GO2", slot = 7, number = 17, techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Katana_Kick" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Dragon_Drive" = 1, "VR.Keshin.Musashi" = 1 } },
+  { card = "VR.Character.Jude_Sharp@GO1", slot = 6, number = 14, techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1, "VR.Technique.Final_Death_Zone" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Keshin.Cychr" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.David_Samford@GO1", slot = 1, number = 16, techniques = { "VR.Technique.Emperor_Penguin_7" = 1, "VR.Technique.Jungle_Jam" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Totem.Dandrol" = 1 } },
+  { card = "VR.Character.Xavier_Schiller@GO2", slot = 8, number = 18, techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Dark_Energy_Star" = 1, "VR.Technique.Ball_Lightning" = 1, "VR.Technique.The_Dawn" = 1, "VR.Totem.Doruga" = 1 } },
+  { card = "VR.Character.Shawn_Froste@GO2", number = 9, techniques = { "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Legendary_Wolf" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Keshin.Chione" = 1 } },
+  { card = "VR.Character.Caleb_Stonewall@GO2", slot = 5, number = 8, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1, "VR.Totem.Moon_Bear" = 1 } },
+  { card = "VR.Character.Hurley_Kane@GO2", slot = 3, techniques = { "VR.Technique.The_Typhoon" = 1, "VR.Technique.Whirlpool" = 1, "VR.Technique.Asteride" = 1, "VR.Technique.Black_Tide_Ride" = 1, "VR.Totem.Horned_Owl" = 1 } },
+]

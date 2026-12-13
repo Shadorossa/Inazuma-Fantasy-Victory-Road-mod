@@ -1,3 +1,4 @@
+-- vrfw: memory_kb = 32768
 -- The player training commands (Features/Training/Code/training.toml): a working copy per player, committed to his record's trained points.
 
 local Rules = require "lib/training_rules"
@@ -22,7 +23,21 @@ local STATE_KEY = "VictoryRoadDeluxe.training_active"
 local RULES = nil         -- the config's rules; nil while the training is off
 local SESSIONS = {}       -- "<handle>:<card>" -> { handle, card, committed, working, pos, committed_pos }
 local LOADED = nil        -- { handle, player }: the last player a command read
-local STORE = nil         -- { slot, file }: the training file of the active slot
+local STORE = nil         -- { slot, file, unreadable }: the training file of the active slot; unreadable = why its read
+                          -- failed (file is then empty and is never written over the slot's file)
+
+-- The walk that brings the save's trained players to the capacity the rules in force give them, once per applied save.
+local FIT_JOB = "fit trained players"
+local FIT_STARTED = false  -- the walk of the save in memory started (the game's apply or the boot's slot load)
+-- The print of the capacity rules in force (Rules.rules_print, made at script load); a slot whose training file holds
+-- the same print was fitted to these rules already and is not walked. Nil: not made, every load walks.
+local PRINT = nil
+local PENDING_PRINT = nil  -- { slot, print }: the walk changed players; the print is written with the game's next save
+
+-- a reader of trained points runs the rest of the load's walk first, so no command sees a player above his capacity
+local function fit_now()
+  if VRFW.job.running(FIT_JOB) then VRFW.job.finish(FIT_JOB) end
+end
 
 local function integer(v) return VRFW.value.integer(v, nil) end
 
@@ -40,31 +55,24 @@ local function list_text(d)
   return "[" .. table.concat(t, ", ") .. "]"
 end
 
--- the slot load's warm-up (the training file of the slot), a job of the frames after the load
-local WARM_UP_JOB = "training.slot_warm_up"
-
--- a reader's warm-up: the rest of the slot load's warm-up runs now when it has not ended yet
-local function warmed()
-  if VRFW.job.running(WARM_UP_JOB) then VRFW.job.finish(WARM_UP_JOB) end
-end
-
--- the training file of the active slot (read on first use and after a slot change)
-local function read_store()
+-- the training file of the active slot, read by its first reader after a slot load or change (the training screen,
+-- the player page's luck, a match's luck, a miximax's stat transfer): its text is decoded, each player read on his use.
+-- A failed read leaves an empty file in memory (luck deltas read 0) and blocks every write of the slot's training file
+-- until a slot load reads it well: the file on disk is never replaced by the empty one.
+local function store()
   local slot = VRFW.slots.active()
   if not STORE or STORE.slot ~= slot then
     local file, why = Store.load(slot)
+    local unreadable = nil
     if not file then
-      err(string.format("slot %d: %s unreadable (%s): luck deltas start at 0 until the next commit writes it", slot, Store.DOCUMENT, tostring(why)))
+      unreadable = tostring(why)
+      err(string.format("slot %d: %s unreadable (%s): luck deltas read 0 and the file is not written until a load reads it",
+        slot, Store.DOCUMENT, unreadable))
       file = Store.empty()
     end
-    STORE = { slot = slot, file = file }
+    STORE = { slot = slot, file = file, unreadable = unreadable }
   end
   return STORE.file, STORE.slot
-end
-
-local function store()
-  warmed()
-  return read_store()
 end
 
 -- the main and sub position codes of a card (sub nil when he has none or it is his main), from the character index:
@@ -110,18 +118,20 @@ local function load_player(handle)
   if not p then return nil, why end
   local main = positions(p.card)
   if not main or not Rules.has_position(RULES, main) then return nil, "no training pairs for the card's position" end
-  local base, bonus = {}, {}
+  -- the rules read the stats without the equipment (owner 2026-12-10); its points are kept apart for the menus only
+  local base, bonus, equipment = {}, {}, {}
   for i = 0, Rules.GAME_STATS - 1 do
-    local b, sum = Player.param_stat(p, i)
+    local b, sum, own = Player.param_stat(p, i)
     if b == nil then return nil, "stats not readable" end
     base[i] = b
-    bonus[i] = math.max(sum, 1) - b
+    bonus[i] = math.max(own, 1) - b
+    equipment[i] = math.max(sum, 1) - math.max(own, 1)
   end
   base[Rules.LUCK] = Rules.card_luck(p.card, p.level, base)
-  bonus[Rules.LUCK] = 0
+  bonus[Rules.LUCK], equipment[Rules.LUCK] = 0, 0
   p.points = Player.trained_points(p)
   if not p.points then return nil, "trained points not readable" end
-  p.ctx = Rules.context(RULES, main, base, bonus, Rules.free_points(RULES, p.card, p.level, main, base))
+  p.ctx = Rules.context(RULES, main, base, bonus, Rules.free_points(RULES, p.card, p.level, main, base), equipment)
   return p
 end
 
@@ -129,6 +139,7 @@ local function forget_player() LOADED = nil end
 
 -- the player of `handle`, read again when `fresh` or another player was read last
 local function loaded_player(handle, fresh)
+  fit_now()
   if not fresh and LOADED and LOADED.handle == handle then return LOADED.player end
   local p, why = load_player(handle)
   VRFW.time.mark_step("training: player load")
@@ -142,6 +153,117 @@ local function committed_of(p)
   for i = 0, Rules.GAME_STATS - 1 do c[i] = p.points[i + 1] end
   c[Rules.LUCK] = Store.luck(store(), p.handle, p.card, p.points)
   return c
+end
+
+-- whether a record's trained points may hold training (unreadable counts: the player is read again in full)
+local function maybe_trained(points)
+  if type(points) ~= "table" then return true end
+  for i = 1, Rules.GAME_STATS do
+    if (points[i] or 0) ~= 0 then return true end
+  end
+  return false
+end
+
+-- Brings player `handle` to his capacity now: his record and the file's luck entry rewritten when his committed
+-- training passes it. Answers nil when he is within it, else the log text of the change and the points freed;
+-- false and the reason when he could not be read or written.
+local function fit_player(file, handle)
+  local p, why = load_player(handle)
+  if not p then return false, why end
+  local committed = committed_of(p)
+  local fitted, moved = Rules.fit(p.ctx, committed)
+  if not moved then return nil end
+  local points = {}
+  for i = 0, Rules.GAME_STATS - 1 do points[i + 1] = fitted[i] end
+  local pos = Store.position(file, handle, p.card, p.points)
+  local text = string.format("%s (card %s, level %d) %s -> %s", hex(handle), hex(p.card), p.level, list_text(committed), list_text(fitted))
+  if not Player.write_trained_points(p, points) then return false, text .. ": the record was not written" end
+  Store.record(file, handle, p.card, points, fitted[Rules.LUCK], pos)
+  return text, Rules.spent(committed) - Rules.spent(fitted)
+end
+
+-- writes training file `file` of slot `slot`: true, or false with an error line when it is not written (its read
+-- failed: the file on disk is kept, or the write failed)
+local function save_store(file, slot)
+  if STORE and STORE.slot == slot and STORE.unreadable then
+    err(string.format("slot %d: %s not written: its read failed (%s), the file on disk is kept", slot, Store.DOCUMENT,
+      STORE.unreadable))
+    return false
+  end
+  local saved, where = Store.save(file, slot)
+  if not saved then err(string.format("slot %d: %s not written: %s", slot, Store.DOCUMENT, tostring(where))) end
+  return saved == true
+end
+
+-- The load's walk, only when the rules changed since the slot's last fit (the print in its training file): every
+-- saved player who holds training (trained points in his record or an entry in the slot's training file) is brought
+-- to the capacity the rules in force give him (Rules.fit); one summary line per load. Not a save migration: a
+-- migration runs once per save version with data steps on files, while this runs whenever the rules' print changes (a
+-- mod or option change, no version bump), and each capacity comes from the rules in force and the player's record in
+-- game memory, written back through Player.write_trained_points.
+local function fit_saved_players()
+  if not RULES then return end
+  local slot = VRFW.slots.active()
+  local ok_locked, locked = pcall(VRFW.slots.locked)
+  if ok_locked and locked == slot then return end
+  local rules_now = PRINT
+  local file, file_slot = store()
+  if rules_now and file.rules == rules_now then
+    info(string.format("load fit: slot %d: fitted to these rules already (print %s): nothing to do", slot, rules_now))
+    return
+  end
+  local ok, cols = pcall(VRFW.character.saved_columns, { "handle", "addr" })
+  if not ok or type(cols) ~= "table" or type(cols.handle) ~= "table" then
+    warn(string.format("load fit: slot %d: the saved players were not read (%s)", slot, tostring(cols)))
+    return
+  end
+  local in_file = Store.handles(file)
+  local checked, freed, changed, failed = 0, 0, {}, {}
+  for k, raw in ipairs(cols.handle) do
+    local handle = unsigned(raw)
+    if in_file[handle] or maybe_trained(Player.trained_points_at(cols.addr[k])) then
+      checked = checked + 1
+      local text, points = fit_player(file, handle)
+      if text == false then
+        failed[#failed + 1] = hex(handle) .. " " .. tostring(points)
+      elseif text then
+        changed[#changed + 1] = text
+        freed = freed + points
+      end
+    end
+    VRFW.job.step()
+  end
+  -- the print says «fitted» only once the save holds the fitted players: at once when none changed, else with the
+  -- game's next save of the slot (a game closed unsaved keeps the old points, and the next load fits them again);
+  -- a player not read leaves it unset, so the next load tries him again
+  local done = #failed == 0 and rules_now or nil
+  if #changed > 0 then
+    forget_player()
+    SESSIONS = {}
+    PENDING_PRINT = done and { slot = file_slot, print = done } or nil
+    save_store(file, file_slot)
+  elseif done and file.rules ~= done then
+    file.rules = done
+    save_store(file, file_slot)
+  end
+  local line = string.format("load fit: slot %d: rules changed (print %s): %d trained player(s) checked, %d brought to their capacity (%d point(s) back to their Freedom)",
+    slot, tostring(rules_now), checked, #changed, freed)
+  if #changed > 0 then line = line .. ": " .. table.concat(changed, "; ") end
+  info(line)
+  if #failed > 0 then warn(string.format("load fit: slot %d: %d trained player(s) not checked: %s", slot, #failed, table.concat(failed, "; "))) end
+end
+
+-- starts the walk of the save the game holds now (a walk of the save before it is dropped)
+local function start_fit()
+  FIT_STARTED = true
+  VRFW.job.start(FIT_JOB, fit_saved_players)
+end
+
+-- drops the walk: the game's save in memory is about to change or is gone
+local function stop_fit()
+  FIT_STARTED = false
+  PENDING_PRINT = nil
+  VRFW.job.cancel(FIT_JOB)
 end
 
 local function session_key(handle, card) return hex(handle) .. ":" .. hex(card) end
@@ -196,7 +318,7 @@ function Training.Stat(handle, stat)
   local min, reach = Rules.range(c, s.working, i)
   local max = math.max(Rules.cap(c, s.working, i), reach)
   local partners = Rules.partners(c, i)
-  return true, Rules.value(c, s.working, i), c.base[i], c.bonus[i], s.working[i], s.committed[i], min, max,
+  return true, Rules.shown(c, s.working, i), c.base[i], c.bonus[i] + c.equipment[i], s.working[i], s.committed[i], min, max,
     partners[1] or -1, partners[2] or -1
 end
 
@@ -228,8 +350,7 @@ function Training.Commit(handle)
   local file, slot = store()
   local main = positions(p.card)
   if Store.record(file, handle, p.card, points, s.working[Rules.LUCK], s.pos ~= main and s.pos or nil) then
-    local ok, where = Store.save(file, slot)
-    if not ok then err(string.format("slot %d: %s not written: %s", slot, Store.DOCUMENT, tostring(where))) end
+    save_store(file, slot)
   end
   info(string.format("commit %s (card %s): %s -> %s, free points %d of %d, position %s", hex(handle), hex(p.card),
     list_text(s.committed), list_text(s.working), Rules.available(p.ctx, s.working), p.ctx.total, POSITION_KEY[s.pos]))
@@ -317,7 +438,7 @@ function Training.Points(handle)
 end
 
 --- CMND_VICTORYROADDELUXE_TRAINING_WRITE(handle, split "d0,...,d8", position | 0 = his main) -> true | false, reason: the split
---- goes to the record and the training file through the commit; a split the card cannot hold at its level now is refused.
+--- goes to the record and the training file through the commit; a split the card cannot hold now is fitted to him (training_rules.fit).
 function Training.Write(handle, text, pos)
   if not RULES then return false, "training off" end
   handle = handle_arg(handle)
@@ -329,16 +450,13 @@ function Training.Write(handle, text, pos)
   if code == 0 then code = positions(p.card) end
   if not index_of(allowed_positions(p.card), code) or not Rules.has_position(RULES, code) then return false, "position not allowed" end
   Rules.at_position(p.ctx, RULES, code)
-  local fits = Rules.available(p.ctx, d) >= 0
-  for i = 0, Rules.COUNT - 1 do
-    if d[i] < p.ctx.lo[i] or d[i] > p.ctx.hi[i] then fits = false end
+  -- a split saved under older rules is brought to what the card holds now, as at a load (owner 2026-12-10)
+  local fitted, moved = Rules.fit(p.ctx, d)
+  if moved then
+    info(string.format("write %s (card %s, level %d): split %s is above what the card holds now: %s worn", hex(handle), hex(p.card),
+      p.level, split_text(d), split_text(fitted)))
   end
-  if not fits then
-    Rules.at_position(p.ctx, RULES, s.pos)
-    warn(string.format("write %s (card %s): split %s does not fit the card now: kept %s", hex(handle), hex(p.card), split_text(d), list_text(s.committed)))
-    return false, "split does not fit"
-  end
-  s.working, s.pos = d, code
+  s.working, s.pos = fitted, code
   return Training.Commit(handle)
 end
 
@@ -353,6 +471,7 @@ function Training.LuckDelta(handle)
   if not RULES then return 0 end
   handle = handle_arg(handle)
   if handle == 0 then return 0 end
+  fit_now()
   local r = VRFW.character.record(handle)
   if type(r) ~= "table" or type(r.param) ~= "number" then return 0 end
   local rival = RivalTraining.view_luck(handle, r.param)
@@ -378,6 +497,7 @@ function Training.ShownStats(handle, split)
     d = split == "" and Rules.zeros() or split_of(split)
     if not d then return nil, "bad training split " .. split end
   end
+  fit_now()
   local p, why = Player.read(handle)
   if not p then return nil, why end
   local base, shown = {}, {}
@@ -422,6 +542,8 @@ local function start()
     return
   end
   RULES = rules
+  local print_made, why_not = Rules.rules_print(rules)
+  if print_made then PRINT = print_made else err("the capacity rules print was not made (every load checks the trained players): " .. tostring(why_not)) end
   -- the own stats of every card, read here at load (kept between starts by VRFW.character.stats) so that no command
   -- builds them inside a frame
   Rules.warm()
@@ -434,18 +556,52 @@ end
 VRFW.on("match:end", forget_player)
 VRFW.on("game:reset", forget_player)
 
-VRFW.on("save:slot_load", function()
+VRFW.on("match:start_request", function()
+  fit_now()
+  return nil
+end)
+
+VRFW.on("game:reset", stop_fit)
+-- the game saves the slot the walk fitted: its training file takes the print of the rules the players now fit
+VRFW.on("save:before", function()
+  local pending = PENDING_PRINT
+  if not pending or VRFW.slots.active() ~= pending.slot then return nil end
+  PENDING_PRINT = nil
+  local file, slot = store()
+  if slot ~= pending.slot then return nil end
+  file.rules = pending.print
+  save_store(file, slot)
+  return nil
+end)
+-- a framework restore replaced the game in memory: the records the walk listed may be gone
+VRFW.on("save:in_memory", function(ev)
+  local running = VRFW.job.running(FIT_JOB)
+  stop_fit()
+  if running and ev and (tonumber(ev.slot) or 0) ~= 0 then start_fit() end
+  return nil
+end)
+-- the game is about to apply a save, then has applied it: its trained players are fitted to the rules in force
+VRFW.on("save:loaded", function()
+  stop_fit()
+  return nil
+end)
+VRFW.on("save:loaded:post", function()
+  start_fit()
+  return nil
+end)
+
+VRFW.on("save:slot_load", function(ev)
   forget_player()
   SESSIONS = {}
   -- every load reads the training file of its slot again, a reload of the same slot too
   STORE = nil
-  if not RULES then return nil end
-  -- the slot's training file, read in the frames after the load instead of on the first training view; a command
-  -- before the job ends runs its rest first (warmed)
-  VRFW.job.start(WARM_UP_JOB, function()
-    local ok, e = pcall(read_store)
-    if not ok then warn("slot load: " .. Store.DOCUMENT .. ": " .. tostring(e)) end
-  end)
+  -- a switch fires before the game reads the slot (its apply starts the walk); the boot's load was applied before
+  -- the scripts ran, so its slot load starts the walk (a later load's apply already started it)
+  if ev and ev.after_load == true then
+    if not FIT_STARTED then start_fit() end
+  else
+    stop_fit()
+  end
   return nil
 end)
 

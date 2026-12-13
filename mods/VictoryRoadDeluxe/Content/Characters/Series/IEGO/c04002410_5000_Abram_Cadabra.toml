@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c04002410_5000"  # Abram Cadabra
+id = "VR.Character.Abram_Cadabra@GO1_2"
 
-moves = [
-  { move = "whk00800", level = 5 },                         # Shadow Catch
-  { move = "whk00620", level = 38 },                        # Colosseum Guard
-  { move = "whk00870", level = 64 },                        # Snakebite
-  { move = "who01020", level = 74 },                        # Black Tide Ride
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00170", level = 1 },                         # Lot
-]
+[edit.model]
+colours = { hair = "#37363B", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
 
-[[edit.cards]]
-id = "c04002410_5000"  # GK/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 230, control = 182, technique = 204, pressure = 250, physical = 292, intelligence = 205, agility = 167, freedom = 129 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04002410_5000"
-hair = "#37363B"
-face = "#BA8D6C"
-iris = ""
-skin = "#BA8D6C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Shadow_Catch" = 5,
+  "VR.Technique.Colosseum_Guard" = 38,
+  "VR.Technique.Snakebite" = 64,
+  "VR.Technique.Black_Tide_Ride" = 74,
+}
+spirit = { "VR.Keshin.Lot" = 1 }

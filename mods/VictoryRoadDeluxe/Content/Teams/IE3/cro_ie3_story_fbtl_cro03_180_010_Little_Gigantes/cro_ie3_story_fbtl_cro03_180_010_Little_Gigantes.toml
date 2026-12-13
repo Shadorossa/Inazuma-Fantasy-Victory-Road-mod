@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1800"
-key = "evt_te_897963"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_180_010"
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whk00530 = 1, whk00520 = 1, whs01330 = 1, whd00210 = 131 }  # God Hand X, Soul Hand, X Blast, Blade Attack
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00570 = 106, who00110 = 91, who00390 = 82, whd00680 = 140 }  # Ground Quake, Super Armadillo, Mole Shuffle, The Mountain
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00090 = 82, whd00390 = 91, who00260 = 82 }  # Shadow Stitch, Double Cyclone, Invisible Fake
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { who00590 = 106, who00010 = 91, whd00250 = 82, whs01120 = 136 }  # Air Ride, Clone Faker, Clone Defence, The Hurricane
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00250 = 82, whs00490 = 91, whd00410 = 133 }  # Deceptor Dribble, Rainbow Arc, Flame Dance
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00340 = 82, whs00550 = 91, whs00530 = 106, whs00590 = 133 }  # Armadillo Circus, Gyro Head, Kung Fu Fighting, Dual Strike
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00540 = 82, whd00330 = 96, whs00710 = 133 }  # Double Grenade, Fake Bomber, Leaping Thunder
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00370 = 82, whd00230 = 91, who00220 = 101, whk00080 = 131 }  # Lightning Bolt, Shooting Star, Dash Storm, Triple Defence
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00590 = 106, whs00750 = 82 }  # Air Ride, Gaia Break
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whs00030 = 82, who00070 = 109, whd00410 = 101 }  # Fire Tornado, Scorching Tackle, Flame Dance
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whs00060 = 131, who00590 = 106, whs01270 = 91 }  # Dragon Crash, Air Ride, Double Jaw
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00220 = 82, whk00530 = 1, whk00240 = 146 }  # Majin the Hand, God Hand X, Mugen the Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00500 = 82, whs00130 = 101, whk00640 = 139 }  # Whirlwind Force, Spinning Shot, Capoeira Grab
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00080 = 82, who00420 = 99, whs00340 = 136, whs00760 = 146 }  # Fake Ball, Meteor Shower, God Knows, Spectacle Crash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00440 = 82, who00080 = 101, who00530 = 139, whd00490 = 143 }  # Eternal Blizzard, Zigzag Spark, Wind God's Dance, Whale Guard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00460 = 1, whd00340 = 101, who00470 = 141 }  # Tsunami Boost, Volcano Cut, Water Veil
+based_on = "VR.Team.Little_Gigantes"
+changes = [
+  { card = "VR.Character.Hector_Helio@IE3_2", level = "+10", techniques = { "VR.Technique.God_Hand_X" = 1, "VR.Technique.Soul_Hand" = 1, "VR.Technique.X_Blast" = 1, "VR.Technique.Blade_Attack" = 131 } },
+  { card = "VR.Character.Walter_Mountain", level = "+2", techniques = { "VR.Technique.Ground_Quake" = 106, "VR.Technique.Super_Armadillo" = 91, "VR.Technique.Mole_Shuffle" = 82, "VR.Technique.The_Mountain" = 140 } },
+  { card = "VR.Character.Jimi_Gaines", level = "+2", techniques = { "VR.Technique.Shadow_Stitch" = 82, "VR.Technique.Double_Cyclone" = 91, "VR.Technique.Invisible_Fake" = 82 } },
+  { card = "VR.Character.Zephyr_Vitesse", level = "+4", techniques = { "VR.Technique.Air_Ride" = 106, "VR.Technique.Clone_Faker" = 91, "VR.Technique.Clone_Defence" = 82, "VR.Technique.The_Hurricane" = 136 } },
+  { card = "VR.Character.Ian_Ferrum", level = "+2", techniques = { "VR.Technique.Deceptor_Dribble" = 82, "VR.Technique.Rainbow_Arc" = 91, "VR.Technique.Flame_Dance" = 133 } },
+  { card = "VR.Character.Yasir_Haddad", level = "+2", techniques = { "VR.Technique.Armadillo_Circus" = 82, "VR.Technique.Gyro_Head" = 91, "VR.Technique.Kung_Fu_Fighting" = 106, "VR.Technique.Dual_Strike" = 133 } },
+  { card = "VR.Character.Keith_Ryan", level = "+2", techniques = { "VR.Technique.Double_Grenade" = 82, "VR.Technique.Fake_Bomber" = 96, "VR.Technique.Leaping_Thunder" = 133 } },
+  { card = "VR.Character.Quint_Hampton", level = "+2", techniques = { "VR.Technique.Lightning_Bolt" = 82, "VR.Technique.Shooting_Star" = 91, "VR.Technique.Dash_Storm" = 101, "VR.Technique.Triple_Defence" = 131 } },
+  { card = "VR.Character.Maximino_Cruz", level = "+2", techniques = { "VR.Technique.Air_Ride" = 106, "VR.Technique.Gaia_Break" = 82 } },
+  { card = "VR.Character.Gareth_Flare", level = "+8", techniques = { "VR.Technique.Fire_Tornado" = 82, "VR.Technique.Scorching_Tackle" = 109, "VR.Technique.Flame_Dance" = 101 } },
+  { card = "VR.Character.Drago_Hill", level = "+6", techniques = { "VR.Technique.Dragon_Crash" = 131, "VR.Technique.Air_Ride" = 106, "VR.Technique.Double_Jaw" = 91 } },
+  { card = "VR.Character.Keenan_Difortune", level = "+0", techniques = { "VR.Technique.Majin_The_Hand" = 82, "VR.Technique.God_Hand_X" = 1, "VR.Technique.Mugen_The_Hand" = 146 } },
+  { card = "VR.Character.Jarell_Mangrove", level = "+0", techniques = { "VR.Technique.Whirlwind_Force" = 82, "VR.Technique.Spinning_Shot" = 101, "VR.Technique.Capoeira_Grab" = 139 } },
+  { card = "VR.Character.Vic_Vitrum", level = "+0", techniques = { "VR.Technique.Fake_Ball" = 82, "VR.Technique.Meteor_Shower" = 99, "VR.Technique.God_Knows" = 136, "VR.Technique.Spectacle_Crash" = 146 } },
+  { card = "VR.Character.Li_Leung", level = "+0", techniques = { "VR.Technique.Eternal_Blizzard" = 82, "VR.Technique.Zigzag_Spark" = 101, "VR.Technique.Wind_Gods_Dance" = 139, "VR.Technique.Whale_Guard" = 143 } },
+  { card = "VR.Character.Jazzy_Hedgeer", level = "+0", techniques = { "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Volcano_Cut" = 101, "VR.Technique.Water_Veil" = 141 } },
+]

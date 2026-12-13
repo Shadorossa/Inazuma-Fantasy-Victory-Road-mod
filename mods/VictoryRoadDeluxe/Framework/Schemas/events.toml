@@ -1,13 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Event type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Event"
-label = "Run events"
-label_es = "Eventos de partida"
-doc = "The events a run can offer, each with choices that cost or give something."
-doc_es = "Los eventos que puede ofrecer una partida, cada uno con opciones que cuestan o dan algo."
+label = {
+  en = "Run events",
+  es = "Eventos de partida",
+}
+doc = {
+  en = "The events a run can offer, each with choices that cost or give something.",
+  es = "Los eventos que puede ofrecer una partida, cada uno con opciones que cuestan o dan algo.",
+}
 
 [add.entry.Event]
 entry_table = "event"

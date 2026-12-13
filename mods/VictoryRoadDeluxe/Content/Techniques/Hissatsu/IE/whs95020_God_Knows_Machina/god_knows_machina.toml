@@ -1,0 +1,54 @@
+type = "VRFW.Hissatsu"
+root_motion_bake = true
+read_order = "CrossSeries"
+language = "none"
+
+[[add]]
+id = "God_Knows_Machina"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.God_Knows"
+growth_type = "plus_y"
+order = 27
+name_text = 0x4F672F00
+description_text = 0x1AF1FD52
+manual = true
+element = "mountain"  # owner 2026-12-01: a mountain move (its base God Knows is wind); colorIdx follows the element
+name = {
+  en = "God Knows Machina",
+  es = "Sabiduría divina Machina",
+  fr = "Savoir suprême Machina",
+  de = "Göttliche Weisheit Machina",
+  it = "Colpo Supremo Machina",
+  pt = "Asas Celestiais Machina",
+  ja = "ゴッドノウズ・マキナ",
+  zh_hans = "神谕·机械",
+  zh_hant = "傾聽神諭·機械",
+}
+description = {
+  en = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  es = "Unas alas mecánicas elevan al tirador\ny su poder divino desciende sobre el balón.",
+  fr = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  de = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  it = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  pt = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  ja = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  zh_hans = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+  zh_hant = "Mechanical wings lift the shooter and\nhis divine power crashes down on the ball.",
+}
+# God Knows Machina's event ev60_95020 plays its Cross sound effects (Sounds/): the cue of its SE track
+# (ev80_k000060_me, a retail cue other moves keep) becomes ev60_95020_1_me in both commands of the track, SE_PLAY
+# (prepared) and VOICE_PLAY (played).
+
+[[add.event_command]]
+event = "ev60_95020"
+list = "snd"
+command = "CMD_BA67E844"  # SE_PLAY
+args = ["waza_se_150", 0, "ev80_k000060_me"]
+set = ["waza_se_150", 0, "ev60_95020_1_me"]
+
+[[add.event_command]]
+event = "ev60_95020"
+list = "snd"
+command = "CMD_3946657C"  # VOICE_PLAY
+args = ["waza_se_150", 0, "ev80_k000060_me"]
+set = ["waza_se_150", 0, "ev60_95020_1_me"]

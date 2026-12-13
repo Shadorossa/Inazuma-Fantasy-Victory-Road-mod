@@ -1,35 +1,54 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Judgement Ray (Moon) (Inazuma Eleven SD, ジャッジメント・レイ[月], SD move 171312000): Rayos del juicio (whd01360,
 # ジャッジメント・レイ) on the SD Moon move's moonlit night (Effects/judgement_ray_moon.toml): its magic circles turn
 # gold, its rays moon orange, and a full moon with clouds hangs in the night sky of both shots. Its numbers (power, TP,
 # recast, growth) are its base's; its element is the SD Moon move's (fire, SD attribute 2, the base's own) and its series
 # (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Judgement Ray (Moon) (Hissatsu/judgement_ray_moon.toml): ev62861360, Rayos del juicio's
+# ev62013600 with the Inazuma Eleven SD Moon move's look (171312000, clip 1312000, against the SD Judgement Ray 171311900,
+# clip 1311900), a frozen built asset beside this file listed in `_frozen_assets.tsv` beside the files (family `judgement_ray_moon`)
+# (scratch side: D:/agents/sdjudgement/build_sd.py with cfg_jr.json, and make_object.py; owner-approved preview
+# 2026-11-18). Rayos del juicio's meshes, clips and timing are kept. Each material takes the change the SD Moon move makes
+# to its SD renderer of the same name: the magic circles take the SD gold picture (moon_06), the rays the SD orange one
+# (moon_07), the night backdrop the SD space (moon_03), the back lights the SD moon tint (material colour and its keys,
+# at the game's brightness). The night backdrop is shown in the second shot too (owner 2026-11-18), and the SD moon
+# scenery is added: the full moon with its glow and three clouds, each placed where the SD camera frames it on the event
+# camera's picture and then still in the event's world, in both shots. Every texture is under its own name.
 [[add]]
-id = "judgement_ray_moon"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whd01360"
+id = "Judgement_Ray_Moon"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Judgment_Ray"
+growth_type = "go"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.judgement_ray_moon"
-name.en = "Judgment Ray (Moon)"
-name.es = "Rayos del juicio (Luna)"
-name.fr = "Rayon de la justice (Lune)"
-name.de = "Urteilsstrahlen (Mond)"
-name.it = "Raggio del Giudizio (Luna)"
-name.pt = "Raios do Julgamento (Lua)"
-name.ja = "ジャッジメント・レイ[月]"
-name.zh_hans = "审判光线（月）"
-name.zh_hant = "審判光線（月）"
-description.en = "Golden magic circles rise before a huge full moon\nand their rays of judgement stop the attacker cold."
-description.es = "Círculos mágicos dorados se alzan ante una enorme luna llena\ny sus rayos del juicio frenan en seco al rival."
-description.fr = "Des cercles magiques dorés s'élèvent devant une immense pleine lune\net leurs rayons de justice arrêtent net l'attaquant."
-description.de = "Goldene Zauberkreise steigen vor einem riesigen Vollmond auf\nund ihre Urteilsstrahlen stoppen den Angreifer."
-description.it = "Cerchi magici dorati si alzano davanti a un'enorme luna piena\ne i loro raggi del giudizio fermano l'attaccante."
-description.pt = "Círculos mágicos dourados surgem diante de uma enorme lua cheia\ne seus raios do julgamento detêm o atacante."
-description.ja = "満月の夜空に金色の魔法陣がうかび、\n裁きの光で相手を止める！"
-description.zh_hans = "金色魔法阵在巨大的满月前升起，\n审判之光将对手拦下。"
-description.zh_hant = "金色魔法陣在巨大的滿月前升起，\n審判之光將對手攔下。"
+event = "VictoryRoadDeluxe.Technique.Judgement_Ray_Moon"
+name = {
+  en = "Judgment Ray (Moon)",
+  es = "Rayos del juicio (Luna)",
+  fr = "Rayon de la justice (Lune)",
+  de = "Urteilsstrahlen (Mond)",
+  it = "Raggio del Giudizio (Luna)",
+  pt = "Raios do Julgamento (Lua)",
+  ja = "ジャッジメント・レイ[月]",
+  zh_hans = "审判光线（月）",
+  zh_hant = "審判光線（月）",
+}
+description = {
+  en = "Golden magic circles rise before a huge full moon\nand their rays of judgement stop the attacker cold.",
+  es = "Círculos mágicos dorados se alzan ante una enorme luna llena\ny sus rayos del juicio frenan en seco al rival.",
+  fr = "Des cercles magiques dorés s'élèvent devant une immense pleine lune\net leurs rayons de justice arrêtent net l'attaquant.",
+  de = "Goldene Zauberkreise steigen vor einem riesigen Vollmond auf\nund ihre Urteilsstrahlen stoppen den Angreifer.",
+  it = "Cerchi magici dorati si alzano davanti a un'enorme luna piena\ne i loro raggi del giudizio fermano l'attaccante.",
+  pt = "Círculos mágicos dourados surgem diante de uma enorme lua cheia\ne seus raios do julgamento detêm o atacante.",
+  ja = "満月の夜空に金色の魔法陣がうかび、\n裁きの光で相手を止める！",
+  zh_hans = "金色魔法阵在巨大的满月前升起，\n审判之光将对手拦下。",
+  zh_hant = "金色魔法陣在巨大的滿月前升起，\n審判之光將對手攔下。",
+}
+
+# The event loads it in place of Rayos del juicio's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev62013600"]
+set = ["ev62013600", "common/effect/event/ev62/ev62861360/ev62861360.objbin"]

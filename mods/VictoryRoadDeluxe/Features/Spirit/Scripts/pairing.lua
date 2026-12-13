@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- Pair rules of the Mix slot systems (miximax, change mode): which base and partner cards may pair, read from the
 -- `VictoryRoadDeluxe.Character.Pairing` declarations ([VictoryRoadDeluxe.PairRules.<system>]).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
@@ -127,22 +128,34 @@ function Pairing.SystemOfAuraType(aura_type)
   if not SYSTEM_OF_AURA_TYPE then
     SYSTEM_OF_AURA_TYPE = {}
     for system, lock in pairs(Pairing.Tables("PartnerLock")) do
-      local t = tonumber(lock.status_aura_type)
-      if t then SYSTEM_OF_AURA_TYPE[t] = system end
+      if lock.status_aura_type then SYSTEM_OF_AURA_TYPE[VRFW.aura_type(lock.status_aura_type)] = system end
     end
   end
   return SYSTEM_OF_AURA_TYPE[aura_type]
+end
+
+-- card `hdl`'s record as { hdl, param, chara, rarity }, nil without one; `in_memory`: only a record the game holds
+local function card_of(hdl, in_memory)
+  local ok, r = pcall(VRFW.character.record, hdl)
+  if not ok or type(r) ~= "table" or (in_memory and not r.addr) then return nil end
+  local param = u32(r.param)
+  if param == 0 then return nil end
+  return { hdl = hdl, param = param, chara = chara_of(param), rarity = tonumber(r.rarity) or 0 }
 end
 
 --- The saved card `hdl` as { hdl, param, chara, rarity }, or nil when it is not a saved card.
 function Pairing.Card(hdl)
   hdl = u32(hdl)
   if hdl == 0 or not SAVED_KINDS[band(rshift(hdl, 12), 0xF)] then return nil end
-  local ok, r = pcall(VRFW.character.record, hdl)
-  if not ok or type(r) ~= "table" or not r.addr then return nil end
-  local param = u32(r.param)
-  if param == 0 then return nil end
-  return { hdl = hdl, param = param, chara = chara_of(param), rarity = tonumber(r.rarity) or 0 }
+  return card_of(hdl, true)
+end
+
+--- Any card handle with a record (a saved card, or a player the user does not own: album, scout, a rival) in the same
+--- shape as Pairing.Card, nil without a record: who the card is, for the checks that do not need him saved.
+function Pairing.AnyCard(hdl)
+  hdl = u32(hdl)
+  if hdl == 0 then return nil end
+  return card_of(hdl, false)
 end
 
 -- the u32 values of `list` as a set
@@ -409,8 +422,10 @@ VRFW.on("menu:open:post", function()
 end)
 
 -- a game reset forgets the characters and the club index it read; the declarations and the rules stay (the mods' files
--- do not change while the game runs)
-VRFW.on("game:reset", function()
+-- do not change while the game runs). A reset that keeps the game (ev.game_kept = 1) loads the same club back and no
+-- save:slot_load follows: the index stays.
+VRFW.on("game:reset", function(ev)
+  if ev ~= nil and ev.game_kept == 1 then return end
   CHARA_OF_PARAM, INDEX, index_wanted = {}, nil, false
   VRFW.job.cancel(INDEX_JOB)
 end)

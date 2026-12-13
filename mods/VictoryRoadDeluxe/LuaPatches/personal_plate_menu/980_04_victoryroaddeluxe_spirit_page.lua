@@ -11,7 +11,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.spirit_card = VictoryRoadDeluxe.spirit_card or {}
 VictoryRoadDeluxe.spirit_card.SKILL_INFO = 2580586398       -- (skill, 13 aura type | 16 change skill | 11 cost)
 VictoryRoadDeluxe.spirit_card.MC_TYPE = 6
-VictoryRoadDeluxe.spirit_card.TEAM02 = 3964676290           -- #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx
+VictoryRoadDeluxe.spirit_card.TEAM02 = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx")
 VictoryRoadDeluxe.spirit_card.SP_RGB = {0.32, 0.72, 1.0}
 VictoryRoadDeluxe.spirit_card.TENS_RGB = {0.99, 0.51, 0.0}
 VictoryRoadDeluxe.spirit_card.PEG_RGB = {0.72, 0.42, 1.0}   -- the PEG gauge / label / number tint (the match HUD's PEG purple)
@@ -44,7 +44,7 @@ VictoryRoadDeluxe.spirit_card.BANDS = {
 }
 -- Aura-type icon of the band's left slot (icon_common.g4tx onto icon_fs_area_dmy01).
 VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = 1815339204, 4114264446, 2185069032, 310549625, 1703259375, 88220938, 1917130140}
-VictoryRoadDeluxe.spirit_card.TEX_T30 = 2815298114         -- #/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx
+VictoryRoadDeluxe.spirit_card.TEX_T30 = VRFW.crc32("#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx")
 
 -- Returns the band sprite of an aura skill.
 function VictoryRoadDeluxe.spirit_card.band(skill)
@@ -55,7 +55,7 @@ function VictoryRoadDeluxe.spirit_card.band(skill)
   end
   local ok, e = funcLuaCommand(VictoryRoadDeluxe.spirit_card.SKILL_INFO, skill, 7)
   if ok and e == 5 then
-    local okc, common = funcLuaCommand(800895612, skill)
+    local okc, common = funcLuaCommand(VRFW.commands.SKILL_IS_COMMON, skill)
     if okc and common then
       e = 6
     end
@@ -75,7 +75,7 @@ function VictoryRoadDeluxe.spirit_card.header(A, skill, name, inst)
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
   local icon = t ~= nil and VictoryRoadDeluxe.spirit_card.TYPE_ICON[t] or nil
   if icon ~= nil then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, 2320109963 --[[icon_common.g4tx]], icon, 4285917355, 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, VRFW.crc32(VRFW.atlases.ICON_COMMON), icon, 4285917355, 0, inst)
   end
   funcLuaMenuCommand(3405944500, A, 1605611365, icon ~= nil, inst)
   if type(name) == "string" then
@@ -90,7 +90,7 @@ function VictoryRoadDeluxe.spirit_card.desc(skill)
   if not ok or id == nil then
     return ""
   end
-  local okt, s = VRFW.host.try_command(4113915188, id)
+  local okt, s = VRFW.host.try_command(VRFW.commands.SKILL_TEXT, id)
   return (okt and type(s) == "string") and s or ""
 end
 
@@ -250,14 +250,14 @@ function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
   -- Keep the obsolete label transparent even if a parent show restores mesh visibility.
   VRFW.host.try_menu_command(2219773080, L, inst, CALC_CRC("_gtxt_tension01"), on and 0 or 1)
   VRFW.host.try_menu_command(2219773080, L, inst, CALC_CRC("_tension_off01"), on and 0 or 1)
-  VRFW.host.try_menu_command(855211291, L, inst, 3424269865 --[[number prim]], c[1], c[2], c[3])
+  VRFW.host.try_menu_command(855211291, L, inst, VRFW.card_prims.TENSION_NUMBER, c[1], c[2], c[3])
   -- the number field's placeholder _num_tension_dmy01 off after every show of _pos_tension01
   funcLuaMenuCommand(3405944500, L, CALC_CRC("_num_tension_dmy01"), false, inst)
 end
 
 function VictoryRoadDeluxe.spirit_card.peg_pool(L, peg)
   VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
-  VRFW.host.try_menu_command(855211291, L, 0, 2223127589, 1, 1, 1)
+  VRFW.host.try_menu_command(855211291, L, 0, VRFW.card_prims.PAGE1_NUMBER, 1, 1, 1)
 end
 
 function VictoryRoadDeluxe.spirit_card.steps(cost, scale)

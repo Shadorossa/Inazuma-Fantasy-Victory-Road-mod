@@ -1,10 +1,12 @@
 -- The grades the game reads follow the store: every skill_list the game builds, every saved list it rebuilds and every
 -- move a match installs takes the stored grade, never the rank the game counts from board copies (owner 2026-11-16:
--- retail levels are ignored; a move with no entry is at +0).
+-- retail levels are ignored; a move with no entry is at +0). A player's moves first take the grades his card starts them
+-- at (Store.take_starting), when his list is built, rebuilt or loaded: on signing, on learning and on a save's load.
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
 local Store = require("hissatsu_levels/store")
+local GradeTable = require("hissatsu_levels/grade_table")
 local Records = require("hissatsu_levels/records")
 local Rules = require("hissatsu_levels/rules")
 
@@ -80,14 +82,16 @@ function M.sync_saved(hdl, addr)
   local own = Records.saved_owner(hdl)
   -- a list of nobody with no rival rule keeps the game's grades
   if not own and not rival then return {} end
-  local card = rival and card_of(hdl) or nil
+  local card = card_of(own or hdl)
+  local entries = Records.list_entries(addr)
+  if own and card then Store.take_starting(st, own, card, entries) end
+  local grades = own and Store.grades_of(st, own) or nil
   local changes = {}
-  for _, e in ipairs(Records.list_entries(addr)) do
+  for _, e in ipairs(entries) do
     if Records.has_grades(e.skill) then
       local want = rival and M.move_grade(rival, card, e.skill) or nil
-      if want == nil and own then
-        local _, g = Store.get(st, own, e.skill)
-        want = g
+      if want == nil and grades then
+        want = grades[e.skill] or 0
       end
       -- a rival move no rule grades keeps the game's grade
       if want ~= nil then
@@ -107,14 +111,20 @@ function M.on_build(ev)
   local rec = Records.object_record(ev.args[1] or 0)
   local view = ev.args[2] or 0
   if not st or not rec or not Records.is_address(view) then return end
-  local hdl = Records.record_head(rec)
+  local hdl, card = Records.record_head(rec)
   if not Records.is_chara(hdl) then return end
   local own = Records.saved_owner(hdl)
   if not own then return end
-  for _, e in ipairs(Records.view_entries(view, Records.list_slots())) do
+  -- the native answer (hissatsu_levels.toml) takes the next builds once the slot's cards are read
+  GradeTable.ensure(st)
+  -- every entry takes the stored grade, +0 when the store holds none (the game's own rank from board copies is never
+  -- kept): the player's grades read once, a byte written only where it differs
+  local entries = Records.view_entries(view, Records.list_slots())
+  Store.take_starting(st, own, card, entries)
+  local grades = Store.grades_of(st, own)
+  for _, e in ipairs(entries) do
     if e.flag == 0 and Records.has_grades(e.skill) then
-      local _, g = Store.get(st, own, e.skill)
-      g = Records.grade_for(e.skill, g)
+      local g = Records.grade_for(e.skill, grades[e.skill] or 0)
       if g ~= e.rank then Records.write_entry_rank(e.at, g) end
     end
   end
@@ -230,8 +240,8 @@ local function note_install()
   local now = math.max(VRFW.now_ms(), 1)
   if last_install == 0 or now - last_install > S.match_gap_ms then
     match_epoch = match_epoch + 1
-    local off = Rules.state_on("no_rank_up_states")
-    if off then info("levels by use off this match while " .. off .. " is on (no_rank_up_states)") end
+    local off = Rules.no_rank_up()
+    if off then info("levels by use off this match while " .. off .. " is on (no_rank_up_modes / no_rank_up_states)") end
   end
   last_install = now
 end

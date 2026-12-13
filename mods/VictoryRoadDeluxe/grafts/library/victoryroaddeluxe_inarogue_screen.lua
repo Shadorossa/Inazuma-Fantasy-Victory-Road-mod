@@ -4,9 +4,7 @@
 --@section Header --- The header as INAROGUE's screens set it up (the game's mode plate 02).
 -- the header layer `layer` set up as the game's own screens do, with INAROGUE's mode plate
 local function SetupRogueHeader(layer)
-  SetupSoccerTopCommonHeaderLayerInfo(layer, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-  SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-  UpdateHeader(3586861540)
+  VRFW.top_header.setup(layer, "mode_base02", VRFW.top_header.SAVE_SCREEN_TITLE)
 end
 --@section RowAnchor --- The list item used as the input anchor, with its texts, plates and cursor trace off.
 -- instance `idx` of list item layer `layer` blanked: no texts, no plates, no cursor trace
@@ -153,4 +151,55 @@ local function LinkRogueTeams(ops)
     end
   end
   return n
+end
+--@section SaveWatch --- INAROGUE's slot saved: the request sent once no save or load job is pending, sent again when none ran.
+-- A save of INAROGUE's slot asked under `tag`, the one way its screens ask for one: watch.step() once a frame answers
+-- "waiting" until the save ran ("saved") or no save job came after SAVE_WATCH.TRIES requests ("gave up"). The request
+-- (VRFW.reset.save) waits while a save or load job is pending (CMND_VRFW_SLOT_BUSY); a loader without that command
+-- takes it at once ("sent"). watch.send() sends a request still waiting at once (a screen that closes).
+local SAVE_WATCH = {BUSY = @crc:CMND_VRFW_SLOT_BUSY@, FRAMES = 45, TRIES = 3}
+local function SaveWatch(tag, log)
+  local w = {sent = false, seen = false, frames = 0, tries = 0}
+  local function request()
+    w.tries = w.tries + 1
+    w.sent, w.seen, w.frames = true, false, 0
+    VRFW.reset.save()
+    log("save request", tag, w.tries)
+  end
+  function w.send()
+    if not w.sent then
+      request()
+    end
+  end
+  function w.step()
+    local busy = VRFW.host.command(SAVE_WATCH.BUSY)
+    if busy == nil then
+      w.send()
+      return "sent"
+    end
+    if not w.sent then
+      if busy ~= true then
+        request()
+      end
+      return "waiting"
+    end
+    if busy == true then
+      w.seen = true
+      return "waiting"
+    end
+    if w.seen then
+      log("save done", tag, w.tries)
+      return "saved"
+    end
+    w.frames = w.frames + 1
+    if w.frames >= SAVE_WATCH.FRAMES then
+      if w.tries >= SAVE_WATCH.TRIES then
+        log("save gave up: no save job came", tag, w.tries)
+        return "gave up"
+      end
+      w.sent = false
+    end
+    return "waiting"
+  end
+  return w
 end

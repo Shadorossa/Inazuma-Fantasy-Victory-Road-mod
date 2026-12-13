@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"], after = "battle_bay_difficulty.lua"
+-- The Campaign grid's settings (music, commentator) kept in the save slot, bound to the run they start and applied to
+-- each of its matches
 -- Victory Road Deluxe, Battle Bay part: the settings (Ajustes) of the Campaign grid, which a Campaign, Draft, Tournament
 -- or League takes at its start for all its matches. The level of the «Dificultad» row is battle_bay_difficulty.lua's
 -- (scope "run"); this script keeps the «Música» and «Comentarista» picks per save slot, makes the settings text a run

@@ -1,95 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ares_0400_bb"
 name_text = "brainwashing"
 card_moves = 6
-series = "ARES"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s22g001b"
+stadium_fallback = "VR.Stadium.Hopeful_Raimon_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_07", row = { copy = false, stadium = "s22g001b", image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx", image_name = "ev_bb_s22g001b_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "main", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Hopeful_Raimon_Stadium", image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx", image_name = "ev_bb_s22g001b_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_ares_0400"]
-roster = "exact"
 description = 0
-formation = "ie1_0300_formation"
-kit = "ARES_mikage"
-emblem = "em070006"
-tactics = ["wht30310", "wht10010", "wht30280"]
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Brainwashing_Ares"
+emblem = "VR.Crest.Brainwashing_Ares"
+tactics = ["VR.Technique.Grid_Guard", "VR.Technique.Bull_Horns", "VR.Technique.Royal_Runaround"]
 skills = []
-stadium = "s22g001b"
-
-[[add.member]]
-card = "c07060010"
-moves = { whk00040 = 1, whk00150 = 1, whk00660 = 1, whk00350 = 1 }  # Shot Pocket, Rocket Kobushi, Shot Trap, Double Rocket
-
-[[add.member]]
-slot = 4
-card = "c07060020"
-number = 2
-moves = { whd00140 = 1, whd00220 = 1, who00130 = 1 }  # Defence Scan, About Face, Attack Scan
-
-[[add.member]]
-slot = 3
-card = "c07060030"
-number = 3
-moves = { whd00140 = 1, who00130 = 1, whs00230 = 1 }  # Defence Scan, Attack Scan, Psycho Shot
-
-[[add.member]]
-slot = 1
-card = "c07060040"
-number = 4
-moves = { whd00140 = 1, whs00170 = 1, who00130 = 1, who00060 = 1, wap01005 = 1 }  # Defence Scan, Dynamite Shot, Attack Scan, Rolling Hell, Instant Burst
-
-[[add.member]]
-card = "c07060050"
-number = 5
-moves = { whd00140 = 1, who00130 = 1, whs00230 = 1 }  # Defence Scan, Attack Scan, Psycho Shot
-
-[[add.member]]
-slot = 7
-card = "c07060060"
-number = 6
-moves = { whs00230 = 1, who00130 = 1, whd01130 = 1, whs00280 = 1, wap01003 = 1 }  # Psycho Shot, Attack Scan, Electric Impedance, Reflect Buster, Ironclad Guardian
-
-[[add.member]]
-card = "c07060070"
-number = 7
-moves = { who00130 = 1, whs00230 = 1, whd00140 = 1 }  # Attack Scan, Psycho Shot, Defence Scan
-
-[[add.member]]
-slot = 6
-card = "c07060080"
-number = 8
-moves = { who00620 = 1, whd00140 = 1, who00580 = 1, whs00800 = 1, wap01005 = 1 }  # Sub-Terfuge, Defence Scan, Liar Shot, Security Shot, Instant Burst
-
-[[add.member]]
-slot = 9
-card = "c07060090"
-number = 9
-moves = { whs00230 = 1, who00130 = 1, whd00140 = 1 }  # Psycho Shot, Attack Scan, Defence Scan
-
-[[add.member]]
-slot = 5
-card = "c07060100"
-number = 10
-moves = { whd00140 = 1, whs00230 = 1, who00130 = 1, whs00020 = 1, wap01005 = 1 }  # Defence Scan, Psycho Shot, Attack Scan, Twin Boost, Instant Burst
-
-[[add.member]]
-slot = 10
-card = "c07060110"
-captain = true
-moves = { whs00180 = 1, who00130 = 1, whs00030 = 1, whd00140 = 1 }  # Patriot Shot, Attack Scan, Fire Tornado, Defence Scan
-
-[[add.member]]
-slot = 19
-card = "c11807080"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11807070"
-number = 0
+stadium = "VR.Stadium.Hopeful_Raimon_Stadium"
+captain = "VR.Character.Neil_Turner@Ares"
+members = [
+  { card = "VR.Character.Gideon_Poe", techniques = { "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.Shot_Trap" = 1, "VR.Technique.Double_Rocket" = 1 } },
+  { card = "VR.Character.Harry_Leading@Ares", slot = 4, number = 2, techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Attack_Scan" = 1 } },
+  { card = "VR.Character.Terry_Stronger@Ares", slot = 3, number = 3, techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Psycho_Shot" = 1 } },
+  { card = "VR.Character.Philip_Marvel@Ares", slot = 1, number = 4, techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Noel_Good@Ares", number = 5, techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Psycho_Shot" = 1 } },
+  { card = "VR.Character.Electra_Faraday", slot = 7, number = 6, techniques = { "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Francis_Tell@Ares", number = 7, techniques = { "VR.Technique.Attack_Scan" = 1, "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Defence_Scan" = 1 } },
+  { card = "VR.Character.Darren_Gouger", slot = 6, number = 8, techniques = { "VR.Technique.Sub_Terfuge" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Security_Shot" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Jonathan_Seller@Ares", slot = 9, number = 9, techniques = { "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Defence_Scan" = 1 } },
+  { card = "VR.Character.Victor_Kind@Ares", slot = 5, number = 10, techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Neil_Turner@Ares", slot = 10, techniques = { "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Defence_Scan" = 1 } },
+  { card = "VR.Character.Des_Pott", slot = 19, number = 0 },
+  { card = "VR.Character.Jethro_Mackin", slot = 16, number = 0 },
+]

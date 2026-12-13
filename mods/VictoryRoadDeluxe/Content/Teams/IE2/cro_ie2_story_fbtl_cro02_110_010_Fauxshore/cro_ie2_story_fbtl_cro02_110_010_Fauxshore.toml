@@ -1,91 +1,20 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie2_1100"
-key = "evt_te_680329"
-
-[[edit]]
-id = "cro_ie2_story_fbtl_cro02_110_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00480 = 1, whk00010 = 41, who00450 = 75, whk00240 = 140 }  # God Hand, God Hand, Big Fan, Mugen the Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00630 = 41, whd00110 = 41, who00070 = 75, whd00330 = 87 }  # Utter Gutsiness Club, Horn Train, Scorching Tackle, Fake Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00010 = 41, who00450 = 41, whk00130 = 73, whk00280 = 91 }  # The Wall, Big Fan, Wood Chopper, Table-Turner
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00230 = 41, whd00110 = 69, who00020 = 73, who00060 = 95 }  # Shooting Star, Horn Train, Flurry Dash, Rolling Hell
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00260 = 41, whd00030 = 68, who00450 = 86 }  # Circus Block, Coil Turn, Big Fan
-
-[[edit.member]]
-slot = 6
-patch = true
-level_offset = 0
-moves = { whs00120 = 41, whd00260 = 41, whs00360 = 69, whs00520 = 83 }  # Snake Shot, Circus Block, Dirt Ball, Acrobat Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00490 = 1, whs00270 = 41, who00450 = 41, whs00110 = 73, who00280 = 93 }  # Rainbow Arc, Utter Gutsiness Bat, Big Fan, Meteor Attack, Three-Legged Rush
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00540 = 41, who00240 = 69, who00450 = 79, whs00630 = 87 }  # Double Grenade, Magic, Big Fan, Utter Gutsiness Club
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00490 = 1, who00280 = 41, whs00170 = 81 }  # Rainbow Arc, Three-Legged Rush, Dynamite Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00050 = 41, who00340 = 41, whk00260 = 72, whk00290 = 88 }  # Quick Draw, Armadillo Circus, Fireball Head, Flame Breath
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00110 = 41, whk00030 = 41, whk00250 = 76, whk00060 = 92 }  # Toughness Block, Fireball Knuckle, Utter Gutsiness Catch, Counter Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00320 = 41, whs00070 = 68, whs00170 = 74, who00210 = 82 }  # Bubble Gum, Grenade Shot, Dynamite Shot, Foul Offence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00070 = 41, whs00490 = 200, whd00110 = 70, whd00330 = 85 }  # Grenade Shot, Rainbow Arc, Horn Train, Fake Bomber
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00190 = 1, whs00550 = 69, whs00020 = 80, who00280 = 94 }  # Spiral Shot, Gyro Head, Twin Boost, Three-Legged Rush
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00020 = 41, whk00260 = 41, whd00130 = 73, whd00230 = 89 }  # Power Shield, Fireball Head, Spinning Cut, Shooting Star
+based_on = "VR.Team.Fauxshore"
+changes = [
+  { card = "VR.Character.Darren_Lachance@IE2", level = "+2", techniques = { "VR.Technique.God_Hand_Forest" = 1, "VR.Technique.God_Hand" = 41, "VR.Technique.Big_Fan" = 75, "VR.Technique.Mugen_The_Hand" = 140 } },
+  { card = "VR.Character.Louis_Leave", level = "+0", techniques = { "VR.Technique.Utter_Gutsiness_Club" = 41, "VR.Technique.Horn_Train" = 41, "VR.Technique.Scorching_Tackle" = 75, "VR.Technique.Fake_Bomber" = 87 } },
+  { card = "VR.Character.Maurice_Badgame", level = "+0", techniques = { "VR.Technique.The_Wall" = 41, "VR.Technique.Big_Fan" = 41, "VR.Technique.Wood_Chopper" = 73, "VR.Technique.Table_Turner" = 91 } },
+  { card = "VR.Character.Mick_Mishap", level = "+0", techniques = { "VR.Technique.Shooting_Star" = 41, "VR.Technique.Horn_Train" = 69, "VR.Technique.Flurry_Dash" = 73, "VR.Technique.Rolling_Hell" = 95 } },
+  { card = "VR.Character.Drancis_Fake", level = "+0", techniques = { "VR.Technique.Circus_Block" = 41, "VR.Technique.Coil_Turn" = 68, "VR.Technique.Big_Fan" = 86 } },
+  { card = "VR.Character.Ulric_Richmen", level = "+0", techniques = { "VR.Technique.Snake_Shot" = 41, "VR.Technique.Circus_Block" = 41, "VR.Technique.Dirt_Ball" = 69, "VR.Technique.Acrobat_Bomber" = 83 } },
+  { card = "VR.Character.Joe_Poker", level = "+0", techniques = { "VR.Technique.Rainbow_Arc" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 41, "VR.Technique.Big_Fan" = 41, "VR.Technique.Meteor_Attack" = 73, "VR.Technique.Three_Legged_Rush" = 93 } },
+  { card = "VR.Character.Spencer_Duskplay", level = "+1", techniques = { "VR.Technique.Double_Grenade" = 41, "VR.Technique.Magic" = 69, "VR.Technique.Big_Fan" = 79, "VR.Technique.Utter_Gutsiness_Club" = 87 } },
+  { card = "VR.Character.Jonathan_Luckyman", level = "+2", techniques = { "VR.Technique.Rainbow_Arc" = 1, "VR.Technique.Three_Legged_Rush" = 41, "VR.Technique.Dynamite_Shot" = 81 } },
+  { card = "VR.Character.Cannon_Random", level = "+0", techniques = { "VR.Technique.Quick_Draw" = 41, "VR.Technique.Armadillo_Circus" = 41, "VR.Technique.Fireball_Head" = 72, "VR.Technique.Flame_Breath" = 88 } },
+  { card = "VR.Character.Wiley_Cracker", level = "+0", techniques = { "VR.Technique.Toughness_Block" = 41, "VR.Technique.Fireball_Knuckle" = 41, "VR.Technique.Utter_Gutsiness_Catch" = 76, "VR.Technique.Counter_Strike" = 92 } },
+  { card = "VR.Character.Mark_Failing", level = "+0", techniques = { "VR.Technique.Bubble_Gum" = 41, "VR.Technique.Grenade_Shot" = 68, "VR.Technique.Dynamite_Shot" = 74, "VR.Technique.Foul_Offence" = 82 } },
+  { card = "VR.Character.Alton_Cotts", level = "+0", techniques = { "VR.Technique.Grenade_Shot" = 41, "VR.Technique.Rainbow_Arc" = 200, "VR.Technique.Horn_Train" = 70, "VR.Technique.Fake_Bomber" = 85 } },
+  { card = "VR.Character.Mike_Passing", level = "+0", techniques = { "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Gyro_Head" = 69, "VR.Technique.Twin_Boost" = 80, "VR.Technique.Three_Legged_Rush" = 94 } },
+  { card = "VR.Character.Knowle_Bathers", level = "+0", techniques = { "VR.Technique.Power_Shield" = 41, "VR.Technique.Fireball_Head" = 41, "VR.Technique.Spinning_Cut" = 73, "VR.Technique.Shooting_Star" = 89 } },
+]

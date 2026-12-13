@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c04001100_5000"  # Maxim Millennium
+id = "VR.Character.Maxim_Millennium@GO1_2"
 
-moves = [
-  { move = "whs01510", level = 1 },                         # Bouncing Bomb
-  { move = "who00760", level = 27 },                        # Boomerang Bluff
-  { move = "whs01590", level = 56 },                        # Will-o'-the-Wisp Shot
-  { move = "whs00650", level = 56 },                        # Gungnir
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00140", level = 1 },                         # Trickster
-]
+[edit.model]
+colours = { hair = "#9D4754", face = "#F0CFB0", iris = "#743C6B", skin = "#F0CFB0" }
 
-[[edit.cards]]
-id = "c04001100_5000"  # FW/MF · forest
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 161, control = 269, technique = 336, pressure = 173, physical = 185, intelligence = 200, agility = 127, freedom = 107 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04001100_5000"
-hair = "#9D4754"
-face = "#F0CFB0"
-iris = "#743C6B"
-skin = "#F0CFB0"
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bomb" = 1,
+  "VR.Technique.Boomerang_Bluff" = 27,
+  "VR.Technique.Will_O_The_Wisp_Shot" = 56,
+  "VR.Technique.Gungnir" = 56,
+}
+spirit = { "VR.Keshin.Trickster" = 1 }

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hershel_Layton"
+tags = ["brain", "noble"]
+
+[edit.model]
+colours = { hair = "#81452B", face = "#E29A6A", iris = "#BF7652", skin = "#E29A6A" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 250, control = 248, technique = 252, pressure = 219, physical = 186, intelligence = 257, agility = 189, freedom = 131 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Defence_Equation" = 1,
+  "VR.Technique.Dinosaur_Roar" = 21,
+  "VR.Technique.Logicstical_Sync" = 32,
+  "VR.Technique.Heavens_Time" = 59,
+}
+
+[edit.passive]
+name = {
+  en = "The Professor's Deduction",
+  es = "Deducción del profesor",
+  fr = "Déduction du professeur",
+  de = "Die Schlussfolgerung des Professors",
+  it = "La deduzione del professore",
+  pt = "Dedução do professor",
+  ja = "教授の推理",
+  zh_hans = "教授的推理",
+  zh_hant = "教授的推理",
+}
+effects = { pressure = "+2%", if = { zone = "own_half" }, to = "team" }

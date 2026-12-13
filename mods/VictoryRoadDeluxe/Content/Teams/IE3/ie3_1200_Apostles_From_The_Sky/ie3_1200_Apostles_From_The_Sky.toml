@@ -1,80 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie3_1200_bb"
 name_text = "apostles_from_the_sky"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s59g001"
+stadium_fallback = "VR.Stadium.Celestial_Garden"
 stadium_image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx"
-tactics = ["wht30130", "wht10070", "wht30180"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "s59g001", image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx", image_name = "ev_ch_s59g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie3_1200"]
-roster = "exact"
+tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Flame_Fortress", "VR.Technique.Absolute_Barrier"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Celestial_Garden", image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx", image_name = "ev_ch_s59g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Apostles_From_The_Sky"]
 description = 0
-formation = "ie1_0300_formation"
-kit = "IE3_tenkuunoshito"
-emblem = "em030062"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Apostles_From_The_Sky"
+emblem = "VR.Crest.Apostles_From_The_Sky"
 skills = []
-stadium = "s59g001"
-
-[[add.member]]
-card = "c03034010"
-moves = { whk00710 = 1, who00200 = 1, whd00240 = 1, whk00550 = 1 }  # Celestial Zone, Heaven's Time, Land of Ice, God Catch
-
-[[add.member]]
-slot = 3
-card = "c03034020"
-number = 2
-moves = { whd00700 = 1, who00640 = 1, who00040 = 1, whd01130 = 1 }  # Dawnrise, Angel Ball, Illusory Ball, Electric Impedance
-
-[[add.member]]
-slot = 1
-card = "c03034030"
-number = 3
-moves = { whd00700 = 1, who00260 = 1, who00200 = 1, whd00610 = 1 }  # Dawnrise, Invisible Fake, Heaven's Time, Racing Flame
-
-[[add.member]]
-card = "c03034040"
-number = 4
-moves = { who00640 = 1, whd00550 = 1, whs01080 = 1, whd00240 = 1 }  # Angel Ball, Snow Angel, Heavenly Drive, Land of Ice
-
-[[add.member]]
-slot = 4
-card = "c03034050"
-moves = { whd00700 = 1, whs01040 = 1, who00570 = 1, who00640 = 1, wap01004 = 1 }  # Dawnrise, Gladius Arch, Echo Ball, Angel Ball, Elemental Catalyst
-
-[[add.member]]
-slot = 7
-card = "c03034060"
-number = 6
-moves = { who00640 = 1, who00630 = 1, whs00970 = 1 }  # Angel Ball, Ultra Moon, Excalibur
-
-[[add.member]]
-slot = 5
-card = "c03034070"
-number = 7
-moves = { who00640 = 1, whd00550 = 1, who00200 = 1, who00520 = 1 }  # Angel Ball, Snow Angel, Heaven's Time, The Ikaros
-
-[[add.member]]
-card = "c03034080"
-number = 9
-moves = { whd00700 = 1, who00640 = 1, whs01070 = 1, whd00470 = 1 }  # Dawnrise, Angel Ball, Odin Sword, Sleeping Dust
-
-[[add.member]]
-slot = 8
-card = "c03034090"
-number = 8
-moves = { who00640 = 1, whd00610 = 1, whs01270 = 1, who00570 = 1 }  # Angel Ball, Racing Flame, Double Jaw, Echo Ball
-
-[[add.member]]
-card = "c03034100"
-moves = { whs01080 = 1, who00520 = 1, who00330 = 1, whs00650 = 1, wap01004 = 1 }  # Heavenly Drive, The Ikaros, Prima Donna, Gungnir, Elemental Catalyst
-
-[[add.member]]
-card = "c03034110"
-captain = true
-moves = { whs01080 = 1, whs00970 = 1, who00630 = 1, whs01360 = 1, wap01001 = 1 }  # Heavenly Drive, Excalibur, Ultra Moon, Shadow Ray, Burning Overdrive
+stadium = "VR.Stadium.Celestial_Garden"
+captain = "VR.Character.Sanctus"
+members = [
+  { card = "VR.Character.Anorel", techniques = { "VR.Technique.Celestial_Zone" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.God_Catch" = 1 } },
+  { card = "VR.Character.Nenel", slot = 3, number = 2, techniques = { "VR.Technique.Dawnrise" = 1, "VR.Technique.Angel_Ball" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Electric_Impedance" = 1 } },
+  { card = "VR.Character.Genel", slot = 1, number = 3, techniques = { "VR.Technique.Dawnrise" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Racing_Flame" = 1 } },
+  { card = "VR.Character.Ekadel", number = 4, techniques = { "VR.Technique.Angel_Ball" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.Land_Of_Ice" = 1 } },
+  { card = "VR.Character.Lephiel", slot = 4, techniques = { "VR.Technique.Dawnrise" = 1, "VR.Technique.Gladius_Arch" = 1, "VR.Technique.Echo_Ball" = 1, "VR.Technique.Angel_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sachinel", slot = 7, number = 6, techniques = { "VR.Technique.Angel_Ball" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Excalibur" = 1 } },
+  { card = "VR.Character.Wenel", slot = 5, number = 7, techniques = { "VR.Technique.Angel_Ball" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.The_Ikaros" = 1 } },
+  { card = "VR.Character.Ientel", number = 9, techniques = { "VR.Technique.Dawnrise" = 1, "VR.Technique.Angel_Ball" = 1, "VR.Technique.Odin_Sword" = 1, "VR.Technique.Sleeping_Dust" = 1 } },
+  { card = "VR.Character.Nuel", slot = 8, number = 8, techniques = { "VR.Technique.Angel_Ball" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Double_Jaw" = 1, "VR.Technique.Echo_Ball" = 1 } },
+  { card = "VR.Character.Gaiel", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Prima_Donna" = 1, "VR.Technique.Gungnir" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sanctus", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.Excalibur" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Shadow_Ray" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

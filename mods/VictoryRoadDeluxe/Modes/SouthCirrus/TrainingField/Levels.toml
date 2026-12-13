@@ -1,19 +1,18 @@
 type = "VictoryRoadDeluxe.TrainingField.Level"
 read_order = "TrainingField"
-schema = 1
 # The Training Field levels, their matches and the reception robot's price (schema Framework/Schemas/training_levels.toml).
 
 [VictoryRoadDeluxe.TrainingMatch]
 friendly_game = "sbtl_rojiura_01"
 friendly = "training_field_friendly"
 friendly_active_team = "training_field_friendly_active_team"
-final_game = "fbtl_free_001"
+final_game = "VR.Match.Young_Inazuma"
 final = "training_field_final"
 difficulty = 1
 
 # What the reception's robot charges to open the door, once per entry from the board.
 [VictoryRoadDeluxe.TrainingEntry]
-item = "tk_bb000001"
+item = "VR.Currency.Passion_Points"
 price = 200
 # who stands at the counter of the walkable 3D reception (Menus/Scenes/training_field_walk.toml): a Football Museum
 # robot, VR's own robot model (chara_model 0xB9827DF7; the Chronicle part's card, docs/plans/mods/vrd-training-field-walk.md)
@@ -23,172 +22,172 @@ receptionist = "0xFFF7C4E2"  # FB-111X
 level = 1
 # IE3 practice Floor1; left out: Umbrella (no VR game)
 rivals = [
-  "fbtl_cro01_100_010",   # Farm
-  "fbtl_cro01_060_010",   # Otaku
-  "fbtl_cro01_090_010",   # Shuriken
-  "fbtl_cro02_130_010",   # Mary Times
-  "fbtl_cro01_040_010",   # Wild
-  "fbtl_cro01_050_010",   # Brainwashing
-  "fbtl_cro02_040_010",   # Alpine
-  "fbtl_cro01_030_010",   # Occult
-  "fbtl_cro02_060_010",   # Cloister Divinity
-  "fbtl_cro01_010_010",   # Royal Academy
-  "fbtl_cro02_110_010",   # Fauxshore
-  "fbtl_cro01_110_010",   # Kirkwood
+  "VR.Match.Farm",
+  "VR.Match.Otaku",
+  "VR.Match.Shuriken",
+  "VR.Match.Mary_Times",
+  "VR.Match.Wild",
+  "VR.Match.Brainwashing@IE1",
+  "VR.Match.Alpine@IE2",
+  "VR.Match.Occult",
+  "VR.Match.Cloister_Divinity",
+  "VR.Match.Royal_Academy_Is_Here",
+  "VR.Match.Fauxshore",
+  "VR.Match.Kirkwood@IE1",
 ]
 scout = { player = "0x3E8BFD8F" }  # Bash Lancer, Team Ogre
-final = "fbtl_cro01_130_010"
+final = "VR.Match.Team_Ogre"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 2
 # IE3 practice Floor2; left out: Team D, Royal Academy Rdx., Fallen Zeus (no VR game)
 rivals = [
-  "fbtl_cro01_120_010",   # Zeus
-  "fbtl_cro02_010_010",   # Gemini Storm
-  "fbtl_cro02_070_010",   # Epsilon
-  "fbtl_cro02_140_010",   # Advanced Epsilon
-  "fbtl_cro02_120_010",   # The Genesis
-  "fbtl_cro01_130_010",   # Team Ogre
+  "VR.Match.Zeus@IE1",
+  "VR.Match.Gemini_Storm_The_Aliens_Are_Here",
+  "VR.Match.Epsilon_First_Attack",
+  "VR.Match.Advanced_Epsilon",
+  "VR.Match.Genesis_Seismic_Earthquake",   # The Genesis
+  "VR.Match.Team_Ogre",
 ]
 scout = { player = "0xEF429E90" }  # Nathan Swift, Dark Emperors
-final = "fbtl_cro02_200_010"
+final = "VR.Match.Dark_Emperors"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 3
 # IE3 practice Floor0; left out: All-Girls, Adv.
 rivals = [
-  "fbtl_cro03_040_010",   # Neo National
-  "fbtl_cro03_020_010",   # Big Waves
-  "fbtl_cro03_030_010",   # Desert Lions
-  "fbtl_cro03_050_010",   # Fire Dragon
-  "fbtl_cro03_060_010",   # Knights of Queen
-  "fbtl_cro03_080_010",   # The Empire
-  "fbtl_cro03_090_010",   # Unicorn
-  "fbtl_cro03_110_010",   # Orpheus
-  "fbtl_cro03_150_010",   # The Kingdom
-  "fbtl_cro03_180_010",   # Little Gigantes
+  "VR.Match.Neo_National",
+  "VR.Match.Big_Waves@IE3",
+  "VR.Match.Desert_Lions",
+  "VR.Match.Fire_Dragon@IE3",
+  "VR.Match.Queens_Knights",   # Knights of Queen
+  "VR.Match.The_Empire",
+  "VR.Match.Unicorn",
+  "VR.Match.Orpheus_Mister_Ks_Football",
+  "VR.Match.The_Kingdom",
+  "VR.Match.Little_Gigantes",
 ]
 scout = { player = "0x49E7B83E" }  # Hector Helio, Little Gigantes
-final = "fbtl_cro03_190_010"
+final = "VR.Match.Graduation_Team_B"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 4
 rivals = [
-  "fbtl_cro04_010_010",
-  "fbtl_cro04_020_010",
-  "fbtl_cro04_030_010",
-  "fbtl_cro04_040_010",
-  "fbtl_cro04_050_010",
-  "fbtl_cro04_060_010",
-  "fbtl_cro04_070_010",
-  "fbtl_cro04_080_010",
-  "fbtl_cro04_090_010",
-  "fbtl_cro04_100_010",
-  "fbtl_cro04_110_010",
-  "fbtl_cro04_120_010",
-  "fbtl_cro04_130_010",
-  "fbtl_cro04_140_010",
-  "fbtl_cro04_150_010",
-  "fbtl_cro04_160_010",
-  "fbtl_cro04_170_010",
-  "fbtl_cro04_180_010",
-  "fbtl_cro04_190_010",
-  "fbtl_cro04_200_010",
-  "fbtl_cro04_210_010",
-  "fbtl_cro04_220_010",
+  "VR.Match.Black_Templars",
+  "VR.Match.Inazuma_Kids_FC@GO1",
+  "VR.Match.Prodigy_Grammar",
+  "VR.Match.Milky_Way_Charter",
+  "VR.Match.Almighty_Faith",
+  "VR.Match.Royal_Academy@GO1",
+  "VR.Match.Pirates_Cove",
+  "VR.Match.Golden_Oldies",
+  "VR.Match.Lunar_Sea",
+  "VR.Match.Alpine@GO1",
+  "VR.Match.Kirkwood@GO1",
+  "VR.Match.Eternal_Light",
+  "VR.Match.Ancient_Darkness",
+  "VR.Match.Team_Zero",
+  "VR.Match.Mirage",
+  "VR.Match.Revolutionaries",
+  "VR.Match.Universal",
+  "VR.Match.Mount_Olympus",
+  "VR.Match.Dragon_Link",
+  "VR.Match.Southern_Claw",
+  "VR.Match.Northern_Fang",
+  "VR.Match.Demons_Horn",
 ]
 scout = { player = "0x724CDC28" }  # Damien Blackloch
-final = "fbtl_cro04_220_010"
+final = "VR.Match.Demons_Horn"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 5
 rivals = [
-  "fbtl_cro05_010_010",
-  "fbtl_cro05_020_010",
-  "fbtl_cro05_030_010",
-  "fbtl_cro05_040_010",
-  "fbtl_cro05_050_010",
-  "fbtl_cro05_060_010",
-  "fbtl_cro05_070_010",
-  "fbtl_cro05_080_010",
-  "fbtl_cro05_090_010",
-  "fbtl_cro05_100_010",
-  "fbtl_cro05_110_010",
-  "fbtl_cro05_120_010",
-  "fbtl_cro05_130_010",
-  "fbtl_cro05_140_010",
-  "fbtl_cro05_150_010",
-  "fbtl_cro05_160_010",
-  "fbtl_cro05_170_010",
-  "fbtl_cro05_180_010",
-  "fbtl_cro05_190_010",
-  "fbtl_cro05_200_010",
-  "fbtl_cro05_210_010",
-  "fbtl_cro05_220_010",
-  "fbtl_cro05_230_010",
-  "fbtl_cro05_240_010",
+  "VR.Match.Protocol_Omega_Football_Lost",
+  "VR.Match.Protocol_Omega_Revive_Raimon",
+  "VR.Match.Protocol_Omega_Last_Football",
+  "VR.Match.Japan_United",
+  "VR.Match.Protocol_Omega_2_0",
+  "VR.Match.Mount_Shiroshika",
+  "VR.Match.Imagawas_Ire",
+  "VR.Match.Protocol_Omega_3_0",
+  "VR.Match.The_Terracotta_Army",
+  "VR.Match.Zanarks_Domain",
+  "VR.Match.Zanarks_Domain_The_Men_Who_Create_Eras",
+  "VR.Match.Perfect_Cascade_A_New_Assassin",
+  "VR.Match.Perfect_Cascade_Big_Beast_Valley_Showdown",
+  "VR.Match.Knights_Of_The_Round_Table",
+  "VR.Match.Perfect_Cascade_Terrifying_Mode_Change",
+  "VR.Match.Zan",
+  "VR.Match.Gihl",
+  "VR.Match.Gahl",
+  "VR.Match.Ragnah",
+  "VR.Match.Lunar_Howl",
+  "VR.Match.Nosfanatica",
+  "VR.Match.Children_Of_The_Night",
+  "VR.Match.Inazuma_Legend_National",
+  "VR.Match.The_Despairadoes",
 ]
 scout = { player = "0x277225C8" }  # Aster
-final = "fbtl_cro05_240_010"
+final = "VR.Match.The_Despairadoes"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 6
 rivals = [
-  "fbtl_cro06_010_010",
-  "fbtl_cro06_020_010",
-  "fbtl_cro06_030_010",
-  "fbtl_cro06_040_010",
-  "fbtl_cro06_050_010",
-  "fbtl_cro06_060_010",
-  "fbtl_cro06_070_010",
-  "fbtl_cro06_080_010",
-  "fbtl_cro06_090_010",
-  "fbtl_cro06_100_010",
-  "fbtl_cro06_110_010",
-  "fbtl_cro06_120_010",
-  "fbtl_cro06_130_010",
-  "fbtl_cro06_140_010",
-  "fbtl_cro06_150_010",
-  "fbtl_cro06_160_010",
+  "VR.Match.Royal_Academy@GO3",
+  "VR.Match.Fire_Dragon@GO3",
+  "VR.Match.Big_Waves@GO3",
+  "VR.Match.Shamshir",
+  "VR.Match.Muay_Tigers",
+  "VR.Match.Japanese_Resistance",
+  "VR.Match.Storm_Wolves",
+  "VR.Match.Silica_Eleven",
+  "VR.Match.Naiadi_Eleven",
+  "VR.Match.Magmavia_Eleven",
+  "VR.Match.Fertilia_Eleven",
+  "VR.Match.Falam_Medius",
+  "VR.Match.Ixar_Fleet",
+  "VR.Match.Big_Bang",
+  "VR.Match.Supernova",
+  "VR.Match.Space_Rankers",
 ]
 scout = { player = "0xBBBAAB8A" }  # Arculus Orbes, Supernova
-final = "fbtl_cro06_160_010"
+final = "VR.Match.Space_Rankers"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 7
 rivals = [
-  "fbtl_cro07_010_010",
-  "fbtl_cro07_020_010",
-  "fbtl_cro07_030_010",
-  "fbtl_cro07_040_010",
-  "fbtl_cro07_050_010",
-  "fbtl_cro07_060_010",
-  "fbtl_cro07_070_010",
-  "fbtl_cro07_080_010",
-  "fbtl_cro07_090_010",
-  "fbtl_cro07_100_010",
-  "fbtl_cro07_110_010",
-  "fbtl_cro07_120_010",
-  "fbtl_cro07_130_010",
+  "VR.Match.Barcelona_Orb",
+  "VR.Match.Polestar_Academy_Devil_Of_The_Pitch",
+  "VR.Match.Rampart_Junior_High",
+  "VR.Match.Kirkwood@Ares",
+  "VR.Match.Brainwashing@Ares",
+  "VR.Match.Royal_Academy@Ares",
+  "VR.Match.Polestar_Academy_The_Storm_Rages_On",
+  "VR.Match.Lunar_Prime_Academy_The_Emperor_Of_Moonlight",
+  "VR.Match.Zeus@Ares",
+  "VR.Match.Alpine@Ares",
+  "VR.Match.Alia_Academy",
+  "VR.Match.Everytown",
+  "VR.Match.Lunar_Prime_Academy_To_The_Top",
 ]
 scout = { player = "0x8F5639F9" }  # Kia Tanner
-final = "fbtl_cro07_130_010"
+final = "VR.Match.Lunar_Prime_Academy_To_The_Top"
 
 [[VictoryRoadDeluxe.TrainingLevel]]
 level = 8
 rivals = [
-  "fbtl_cro08_010_010",
-  "fbtl_cro08_020_010",
-  "fbtl_cro08_030_010",
-  "fbtl_cro08_040_010",
-  "fbtl_cro08_050_010",
-  "fbtl_cro08_060_010",
-  "fbtl_cro08_070_010",
-  "fbtl_cro08_080_010",
-  "fbtl_cro08_090_010",
-  "fbtl_cro08_100_010",
-  "fbtl_cro08_110_010",
-  "fbtl_cro08_120_010",
+  "VR.Match.Raging_Bulls",
+  "VR.Match.Fallen_Angels",
+  "VR.Match.Eternal_Dancers",
+  "VR.Match.Arabian_Firebirds",
+  "VR.Match.Avenging_Acrobats",
+  "VR.Match.Los_Invencibles",
+  "VR.Match.Ace_Invaders",
+  "VR.Match.Pitch_Perfectionists_Froy_Alone",
+  "VR.Match.The_Sambassadors",
+  "VR.Match.Guardians_Of_The_Queen",
+  "VR.Match.Pitch_Perfectionists_Marks_Of_Endless_Dominion",
+  "VR.Match.Orion_Eclipse",
 ]
 scout = { player = "0x3F7C59F7" }  # Jade Beor, Orion Eclipse
-final = "fbtl_cro08_120_010"
+final = "VR.Match.Orion_Eclipse"

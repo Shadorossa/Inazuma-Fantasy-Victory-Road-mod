@@ -1,95 +1,33 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_0800_bb"
 name_text = "silica_eleven"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s20g001"
+stadium_fallback = "VR.Stadium.Starship_Stadium_Planet_Silica"
 stadium_image = "ev_chronicle_img/ev_ch_s20g001_0501.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s20g001", image = "ev_chronicle_img/ev_ch_s20g001_0501.g4tx", image_name = "ev_ch_s20g001_0501", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_0800"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Starship_Stadium_Planet_Silica", image = "ev_chronicle_img/ev_ch_s20g001_0501.g4tx", image_name = "ev_ch_s20g001_0501", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Silica_Eleven"]
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "go3_0800_kit"
-emblem = "em060308"
-tactics = ["wht30260", "wht30450", "wht30030"]
+emblem = "VR.Crest.Silica_Eleven"
+tactics = ["VR.Technique.Sandstorm_Skid", "VR.Technique.Dust_Up", "VR.Technique.Box_Lock"]
 skills = []
-stadium = "s20g001"
-
-[[add.member]]
-card = "c06031410"
-moves = { whk01230 = 1, whd01300 = 1, whk00750 = 1 }  # Sand Blaster, Under Miner, Fingers of Gaia
-
-[[add.member]]
-card = "c06031420"
-moves = { whd01300 = 1, who01210 = 1, who00990 = 1, whd01290 = 1 }  # Under Miner, Major Miner, Bungee Ball Burst, Warsaw
-
-[[add.member]]
-slot = 4
-card = "c06031430"
-number = 3
-moves = { whd01300 = 1, whd00910 = 1 }  # Under Miner, Wall of Atlantis
-
-[[add.member]]
-slot = 2
-card = "c06031520"
-number = 4
-moves = { whd01350 = 1, who01180 = 1, whd01260 = 1, whd00670 = 1, wsd000170 = 1 }  # Rock Hammer, Desert Drift, Willy-Willy, Stone Prison, Gandoran Totem
-
-[[add.member]]
-slot = 5
-card = "c06031450"
-number = 5
-moves = { whd01300 = 1, who01150 = 1, whd01290 = 1 }  # Under Miner, Menacing Glare, Warsaw
-
-[[add.member]]
-slot = 3
-card = "c06031460"
-number = 6
-moves = { whd01300 = 1, who01210 = 1, whd01240 = 1 }  # Under Miner, Major Miner, Trina Tumble
-
-[[add.member]]
-slot = 7
-card = "c06031470"
-number = 7
-captain = true
-moves = { who01210 = 1, whs02520 = 1, whd01300 = 1, whs02110 = 1, wso000060 = 1 }  # Major Miner, Dust Javelin, Under Miner, Falling Planet, Dohma Totem
-
-[[add.member]]
-slot = 10
-card = "c06031480"
-number = 8
-moves = { whs02520 = 1, who01210 = 1, whs01750 = 1, whs00960 = 1 }  # Dust Javelin, Major Miner, Dragon's Tail, Tiger Drive
-
-[[add.member]]
-slot = 9
-card = "c06031490"
-number = 9
-moves = { whs02520 = 1, who01210 = 1, whs01530 = 1, whs02070 = 1, wss000070 = 1 }  # Dust Javelin, Major Miner, Warhead, Gigaton Head, Gooma Totem
-
-[[add.member]]
-slot = 6
-card = "c06031500"
-number = 10
-moves = { whs02520 = 1, who01210 = 1, whs00650 = 1, whs00430 = 1 }  # Dust Javelin, Major Miner, Gungnir, Dark Tornado
-
-[[add.member]]
-slot = 8
-card = "c06031510"
-number = 11
-moves = { whs02520 = 1, who01210 = 1, whs01600 = 1, whs02120 = 1 }  # Dust Javelin, Major Miner, Dinosaur Roar, Twin Sun Smash
-
-[[add.member]]
-slot = 11
-card = "c06031440"
-moves = { whd01300 = 1, whs02520 = 1, who01210 = 1, who00780 = 1 }  # Under Miner, Dust Javelin, Major Miner, Blast Mine
-
-[[add.member]]
-slot = 19
-card = "c11806040"
-number = 0
+stadium = "VR.Stadium.Starship_Stadium_Planet_Silica"
+captain = "VR.Character.K_Aran"
+members = [
+  { card = "VR.Character.B_Adaen", techniques = { "VR.Technique.Sand_Blaster" = 1, "VR.Technique.Under_Miner" = 1, "VR.Technique.Fingers_Of_Gaia" = 1 } },
+  { card = "VR.Character.G_Ob", techniques = { "VR.Technique.Under_Miner" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Warsaw" = 1 } },
+  { card = "VR.Character.A_Ddah", slot = 4, number = 3, techniques = { "VR.Technique.Under_Miner" = 1, "VR.Technique.Wall_Of_Atlantis" = 1 } },
+  { card = "VR.Character.Ogar_Circes", slot = 2, number = 4, techniques = { "VR.Technique.Rock_Hammer" = 1, "VR.Technique.Desert_Drift" = 1, "VR.Technique.Willy_Willy" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Totem.Gandoran" = 1 } },
+  { card = "VR.Character.A_Kra", slot = 5, number = 5, techniques = { "VR.Technique.Under_Miner" = 1, "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Warsaw" = 1 } },
+  { card = "VR.Character.N_Ameeb", slot = 3, number = 6, techniques = { "VR.Technique.Under_Miner" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Trina_Tumble" = 1 } },
+  { card = "VR.Character.K_Aran", slot = 7, number = 7, techniques = { "VR.Technique.Major_Miner" = 1, "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Under_Miner" = 1, "VR.Technique.Falling_Planet" = 1, "VR.Totem.Dohma" = 1 } },
+  { card = "VR.Character.K_Al", slot = 10, number = 8, techniques = { "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Dragons_Tail" = 1, "VR.Technique.Tiger_Drive" = 1 } },
+  { card = "VR.Character.S_Haha", slot = 9, number = 9, techniques = { "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Warhead" = 1, "VR.Technique.Gigaton_Head" = 1, "VR.Totem.Gooma" = 1 } },
+  { card = "VR.Character.S_Harqiyah", slot = 6, number = 10, techniques = { "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Gungnir" = 1, "VR.Technique.Dark_Tornado" = 1 } },
+  { card = "VR.Character.A_Tac", slot = 8, number = 11, techniques = { "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Twin_Sun_Smash" = 1 } },
+  { card = "VR.Character.R_Adji", slot = 11, techniques = { "VR.Technique.Under_Miner" = 1, "VR.Technique.Dust_Javelin" = 1, "VR.Technique.Major_Miner" = 1, "VR.Technique.Blast_Mine" = 1 } },
+  { card = "VR.Character.Zundar_Zand", slot = 19, number = 0 },
+]

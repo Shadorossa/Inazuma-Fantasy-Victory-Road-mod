@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Schemer_Guile"
+tags = ["trickster", "rebel"]
+
+[edit.model]
+colours = { hair = "#9590A6", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
+
+[edit.param]
+stats = { kick = 220, control = 290, technique = 215, pressure = 174, physical = 204, intelligence = 230, agility = 216, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Katana_Kick" = 1,
+  "VR.Technique.Whirlwind_Force" = 8,
+  "VR.Technique.Twin_Sun_Smash" = 45,
+  "VR.Technique.In_Line_Stampede" = 59,
+}
+
+[edit.passive]
+name = {
+  en = "Backstage Intrigue",
+  es = "Intriga de bambalinas",
+  fr = "Intrigue en coulisses",
+  de = "Intrige hinter den Kulissen",
+  it = "Intrigo dietro le quinte",
+  pt = "Intriga de bastidores",
+  ja = "舞台裏の陰謀",
+  zh_hans = "幕后阴谋",
+  zh_hant = "幕後陰謀",
+}
+effects = { technique_stat = "+4%", on = { event = "VR.Event.Technique_Won", by = "trickster", kind = "dribble" }, stack = { max = 3, per = "half" } }

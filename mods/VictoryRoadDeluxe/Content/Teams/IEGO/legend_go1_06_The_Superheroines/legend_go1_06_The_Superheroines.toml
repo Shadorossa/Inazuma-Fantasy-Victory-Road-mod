@@ -1,87 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go1_06_bb"
 name_text = "the_superheroines"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s26g001"
+stadium_fallback = "VR.Stadium.Breezy_Riverside_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "s26g001", image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx", image_name = "ev_ch_s26g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Breezy_Riverside_Pitch", image = "ev_chronicle_img/ev_ch_s26g001_0101.g4tx", image_name = "ev_ch_s26g001_0101", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_GO1_06"]
-roster = "exact"
 description = 0
 formation = 0x0A75FAB9
 kit = "legend_go1_06_kit"
-emblem = "em541104"
-tactics = ["wht10050", "wht10060", "wht30360"]
+emblem = "VR.Crest.The_Superheroines"
+tactics = ["VR.Technique.Waxing_Moon", "VR.Technique.Diamond_Defence", "VR.Technique.Veil_Of_Light"]
 skills = []
-stadium = "s26g001"
-
-[[add.member]]
-card = "c04013760"
-moves = { whk00790 = 1, who00040 = 1, whk00800 = 1, whk00900 = 1, wap01002 = 1 }  # Crystal Barrier, Illusory Ball, Shadow Catch, Gravity Point, Keeper's Grit
-grades = [1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-card = "c04013770"
-moves = { whd00720 = 1, whd00810 = 1, who00020 = 1, wap01003 = 1 }  # Mystifying Mist, Pancake Defence, Flurry Dash, Ironclad Guardian
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04004440"
-moves = { whd00730 = 1, whd00900 = 1, who00020 = 1, whs01720 = 1, wap01003 = 1 }  # Hunter's Net, Mystic Mist, Flurry Dash, Elemental Destroyer, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c04003850"
-number = 6
-moves = { whd00730 = 1, who00810 = 1, whd00720 = 1, wap01004 = 1 }  # Hunter's Net, Dance on Air, Mystifying Mist, Elemental Catalyst
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04012270"
-number = 7
-moves = { who00180 = 1, whd00500 = 1, wap01005 = 1 }  # Whirlwind Cut, Whirlwind Force, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04004290"
-number = 8
-moves = { who00740 = 1, who00760 = 1, who00870 = 1, wap01004 = 1 }  # Easy Breezy, Boomerang Bluff, Acrobatic Keep, Elemental Catalyst
-grades = [1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c04012840"
-moves = { whs01570 = 1, who00720 = 1, who00040 = 1, who00690 = 1, wap01005 = 1 }  # Fortissimo, Dragster, Illusory Ball, Big Ball Trick, Instant Burst
-
-[[add.member]]
-card = "c04004350"
-moves = { whs01560 = 1, whs01490 = 1, whd00170 = 1, whd00550 = 1, wap01003 = 1 }  # Optimal Trajectory, Jumping Jack , Bamboo Pattern, Snow Angel, Ironclad Guardian
-grades = [-1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c04011050"
-number = 9
-moves = { whs01640 = 1, who01010 = 1, whs00030 = 1, wap01001 = 1 }  # Flying Fish, Swallow Counter, Fire Tornado, Burning Overdrive
-grades = [2, 2, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c04004310"
-number = 10
-captain = true
-moves = { whs01560 = 1, whs01510 = 1, whs01580 = 1, whd00720 = 1, wap01001 = 1 }  # Optimal Trajectory, Bouncing Bomb, Doom Dive Drive, Mystifying Mist, Burning Overdrive
-grades = [-1, 3, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c04003910"
-moves = { who00040 = 1, whs01590 = 1, whd00840 = 1, whs01470 = 1, wap01001 = 1 }  # Illusory Ball, Will-o'-the-Wisp Shot, Spatial Portal, Doomsword Slash, Burning Overdrive
-grades = [1, -1, -1, 2, -1, -1]
+stadium = "VR.Stadium.Breezy_Riverside_Pitch"
+captain = "VR.Character.Elizabeth_Buble"
+members = [
+  { card = "VR.Character.Emilia_Odde", techniques = { "VR.Technique.Crystal_Barrier" = { level = 1, grade = 1 }, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Shadow_Catch" = { level = 1, grade = 1 }, "VR.Technique.Gravity_Point" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Alicia_Odde", techniques = { "VR.Technique.Mystifying_Mist" = { level = 1, grade = 1 }, "VR.Technique.Pancake_Defence" = { level = 1, grade = 1 }, "VR.Technique.Flurry_Dash" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Ashley_Silverwood", techniques = { "VR.Technique.Hunters_Net" = { level = 1, grade = 1 }, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Elemental_Destroyer" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Autumn_Leaf", slot = 6, number = 6, techniques = { "VR.Technique.Hunters_Net" = { level = 1, grade = 1 }, "VR.Technique.Dance_On_Air" = { level = 1, grade = 2 }, "VR.Technique.Mystifying_Mist" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Perla_Sizzors", number = 7, techniques = { "VR.Technique.Whirlwind_Cut" = { level = 1, grade = 1 }, "VR.Technique.Whirlwind_Force" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Keeley_Hall", number = 8, techniques = { "VR.Technique.Easy_Breezy" = { level = 1, grade = 1 }, "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Acrobatic_Keep" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Anthea_Tussore", slot = 3, techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Dragster" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Big_Ball_Trick" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Jacqueline_Rabbit", techniques = { "VR.Technique.Optimal_Trajectory" = 1, "VR.Technique.Jumping_Jack" = 1, "VR.Technique.Bamboo_Pattern" = { level = 1, grade = 1 }, "VR.Technique.Snow_Angel" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Philippa_Belle", slot = 9, number = 9, techniques = { "VR.Technique.Flying_Fish" = { level = 1, grade = 2 }, "VR.Technique.Swallow_Counter" = { level = 1, grade = 2 }, "VR.Technique.Fire_Tornado" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Elizabeth_Buble", slot = 5, number = 10, techniques = { "VR.Technique.Optimal_Trajectory" = 1, "VR.Technique.Bouncing_Bomb" = { level = 1, grade = 3 }, "VR.Technique.Doom_Dive_Drive" = { level = 1, grade = 2 }, "VR.Technique.Mystifying_Mist" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Sibylle_Equinox", slot = 10, techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Doomsword_Slash" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

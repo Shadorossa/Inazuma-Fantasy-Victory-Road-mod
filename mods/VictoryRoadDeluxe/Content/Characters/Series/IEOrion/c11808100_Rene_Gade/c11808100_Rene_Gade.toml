@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Rene_Gade"
+tags = ["striker", "rebel"]
+
+[edit.model]
+colours = { hair = "#F8F3F0", face = "#FDC7A1", iris = "#DD3E20", skin = "#FCC7A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 293, control = 219, technique = 167, pressure = 185, physical = 163, intelligence = 165, agility = 196, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Cannonball" = 13,
+  "VR.Technique.Sub_Terfuge" = 20,
+  "VR.Technique.Heel_Kick" = 30,
+  "VR.Technique.Doom_Rain" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Sub-Terfuge",
+  es = "Subterfugio",
+  fr = "Subterfuge",
+  de = "Täuschungsmanöver",
+  it = "Sotterfugio",
+  pt = "Subterfúgio",
+  ja = "サブテルフュージュ",
+  zh_hans = "障眼法",
+  zh_hant = "障眼法",
+}
+effects = { shot_power = "+4%", per = { who = "wall", side = "rival" } }

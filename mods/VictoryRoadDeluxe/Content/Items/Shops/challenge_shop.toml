@@ -5,32 +5,31 @@ read_order = "SuperVictoryRoad"
 # look of a card (40 tokens, owner 2026-11-30), and the game's Fabled Seed ex0010, which unlocks the Fabled look
 # (Content/Items/CardSkins/Cards/fabled_look.toml; 80 tokens, owner 2026-12-04; no other shop sells it). Its Market bar: the embed below (locked
 # while the package has no Super Victory Road). Here, not in Modes/SuperVictoryRoad, so the shop and its currency are in every package.
-schema = 2
 language = "es"
 
 [[add]]
-id = "challenge_shop"
-based_on = "0xB13B2BD5"  # Kizuna Shop, as the General Store: its header art
-currencies = ["VictoryRoadDeluxe.challenge_token"]
-name.es = "Tienda de desafíos"
-name.en = "Challenge Shop"
-name.fr = "Boutique des défis"
-name.de = "Herausforderungsladen"
-name.it = "Negozio delle sfide"
-name.pt = "Loja de desafios"
-name.ja = "チャレンジショップ"
-name.zh_hans = "挑战商店"
-name.zh_hant = "挑戰商店"
+id = "Challenge_Shop"
+based_on = "VR.Shop.Bond_Shop"  # Kizuna Shop, as the General Store: its header art
+currencies = ["VictoryRoadDeluxe.Currency.Challenge_Token"]
+name = {
+  en = "Challenge Shop",
+  es = "Tienda de desafíos",
+  fr = "Boutique des défis",
+  de = "Herausforderungsladen",
+  it = "Negozio delle sfide",
+  pt = "Loja de desafios",
+  ja = "チャレンジショップ",
+  zh_hans = "挑战商店",
+  zh_hant = "挑戰商店",
+}
 
-[[add.entry]]
-item = "VictoryRoadDeluxe.card_skin_token"
-price = 40
-currency = "VictoryRoadDeluxe.challenge_token"
+[[add.sell]]
+price = { "VictoryRoadDeluxe.Currency.Challenge_Token" = 40 }
+items = ["VictoryRoadDeluxe.Currency.Card_Skin_Token"]
 
-[[add.entry]]
-item = "ex0010"
-price = 80
-currency = "VictoryRoadDeluxe.challenge_token"
+[[add.sell]]
+price = { "VictoryRoadDeluxe.Currency.Challenge_Token" = 80 }
+items = ["VR.Item.Fabled_Seed"]
 
 # The Challenge Shop's bar in the Market, after the unified shops' bars (embedded in their shops' files), with the
 # art of the shop it is cloned from. Listed in every package (owner 2026-12-05); while the package has no Super Victory
@@ -40,11 +39,10 @@ currency = "VictoryRoadDeluxe.challenge_token"
 # build from the player's game files (recipes below) as two new sprites of the Market list's atlas.
 [[add.embed]]
 type = "VRFW.Shop.MarketBar"
-schema = 1
 
 [[add.embed.add]]
 id = "challenge_shop"
-shop = "VictoryRoadDeluxe.challenge_shop"
+shop = "VictoryRoadDeluxe.Shop.Challenge_Shop"
 background = "victoryroaddeluxe_challenge_bar"
 icon = "victoryroaddeluxe_challenge_icon"
 order = 40
@@ -55,24 +53,23 @@ text = "VictoryRoadDeluxe.ChallengeShopSoon"
 
 [[add.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.ChallengeShopSoon"
-text.en = "Coming soon"
-text.es = "Estará disponible próximamente"
-text.fr = "Bientôt disponible"
-text.de = "Bald verfügbar"
-text.it = "Sarà disponibile prossimamente"
-text.pt = "Estará disponível em breve"
-text.ja = "近日公開予定"
-text.zh_hans = "即将开放"
-text.zh_hant = "即將開放"
+text = {
+  en = "Coming soon",
+  es = "Estará disponible próximamente",
+  fr = "Bientôt disponible",
+  de = "Bald verfügbar",
+  it = "Sarà disponibile prossimamente",
+  pt = "Estará disponível em breve",
+  ja = "近日公開予定",
+  zh_hans = "即将开放",
+  zh_hant = "即將開放",
+}
 
 [[add.embed]]
 type = "VRFW.Image"
-schema = 1
 
 [[add.embed.VRFW.ImageRecipe]]
 id = "challenge_bar"

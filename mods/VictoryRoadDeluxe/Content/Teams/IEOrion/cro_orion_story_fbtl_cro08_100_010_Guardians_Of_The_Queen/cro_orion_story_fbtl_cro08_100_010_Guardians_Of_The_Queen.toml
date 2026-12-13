@@ -1,79 +1,22 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_orion_1000"
-key = "evt_te_723675"
-
-[[edit]]  # fbtl_cro08_100_010: retail Lv 32 + 42
-id = "cro_orion_story_fbtl_cro08_100_010"
-
-[[edit.member]]  # retail Lv 35 + 42
-patch = true
-moves = { whk01640 = 43, whk00120 = 43, whk00620 = 125, whk00560 = 130 }  # Maw-Ment of Truth, Full Power Shield, Colosseum Guard, Storm Rider
-
-[[edit.member]]  # retail Lv 33 + 42
-patch = true
-moves = { whd00340 = 43, whd00310 = 125, who00050 = 130, whd00780 = 135 }  # Volcano Cut, Dual Storm, Dash Accelerator, Cyclone Sprint
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { whd00480 = 43, whd00390 = 125, who00670 = 130, whd00780 = 135 }  # Ignited Steal, Double Cyclone, Pyrokinetic, Cyclone Sprint
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { whd00340 = 43, whd00310 = 125, who00050 = 130, whd00780 = 135 }  # Volcano Cut, Dual Storm, Dash Accelerator, Cyclone Sprint
-
-[[edit.member]]  # retail Lv 33 + 42
-patch = true
-moves = { who00050 = 43, whd00780 = 125, whd00340 = 135 }  # Dash Accelerator, Cyclone Sprint, Volcano Cut
-
-[[edit.member]]  # retail Lv 34 + 42
-patch = true
-moves = { who00050 = 43, whd00780 = 125, whd00340 = 130 }  # Dash Accelerator, Cyclone Sprint, Volcano Cut
-
-[[edit.member]]  # retail Lv 34 + 42
-patch = true
-moves = { who00050 = 43, whs01270 = 125, who00820 = 130 }  # Dash Accelerator, Double Jaw, Warp Step
-
-[[edit.member]]  # retail Lv 33 + 42
-patch = true
-moves = { who00050 = 43, whs00250 = 125, who00720 = 135 }  # Dash Accelerator, Run Ball Run, Dragster
-
-[[edit.member]]  # retail Lv 34 + 42
-patch = true
-moves = { whs03370 = 43, who00270 = 43, whs01000 = 130, who00050 = 135 }  # Twin Gallop, Gale Dash, Whirlwind Drop, Dash Accelerator
-
-[[edit.member]]  # retail Lv 35 + 42
-patch = true
-moves = { whs03370 = 43, who00270 = 43, whs00040 = 130, who00670 = 135 }  # Twin Gallop, Gale Dash, Wrath Shot, Pyrokinetic
-
-[[edit.member]]  # retail Lv 35 + 42
-patch = true
-moves = { whs03030 = 43, whs03290 = 43, who00270 = 43, who00820 = 130, whs01270 = 135 }  # Off-Balance Pisa Kick, Last Resort D, Gale Dash, Warp Step, Double Jaw
-
-[[edit.member]]  # retail Lv 34 + 42
-patch = true
-moves = { whk01580 = 43, whk00120 = 125, whk00560 = 130, whk00620 = 135 }  # Tricera Stops, Full Power Shield, Storm Rider, Colosseum Guard
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { whs00250 = 43, whd00780 = 125, who00820 = 135 }  # Run Ball Run, Cyclone Sprint, Warp Step
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { whd00340 = 43, who00050 = 130 }  # Volcano Cut, Dash Accelerator
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { who00050 = 43, whd00780 = 125, who00820 = 135 }  # Dash Accelerator, Cyclone Sprint, Warp Step
-
-[[edit.member]]  # retail Lv 32 + 42
-patch = true
-moves = { whd00340 = 43, who00050 = 130 }  # Volcano Cut, Dash Accelerator
+# fbtl_cro08_100_010: retail Lv 32 + 42
+based_on = "VR.Team.Guardians_Of_The_Queen"
+changes = [
+  { card = "VR.Character.Clorinda_Luzzago", techniques = { "VR.Technique.Maw_Ment_Of_Truth" = 43, "VR.Technique.Full_Power_Shield" = 43, "VR.Technique.Colosseum_Guard" = 125, "VR.Technique.Storm_Rider" = 130 } },  # retail Lv 35 + 42
+  { card = "VR.Character.Bellona_Orsini", techniques = { "VR.Technique.Volcano_Cut" = 43, "VR.Technique.Dual_Storm" = 125, "VR.Technique.Dash_Accelerator" = 130, "VR.Technique.Cyclone_Sprint" = 135 } },  # retail Lv 33 + 42
+  { card = "VR.Character.Camilla_Gonzaga", techniques = { "VR.Technique.Ignited_Steal" = 43, "VR.Technique.Double_Cyclone" = 125, "VR.Technique.Pyrokinetic" = 130, "VR.Technique.Cyclone_Sprint" = 135 } },  # retail Lv 32 + 42
+  { card = "VR.Character.Bellamante_Medici", techniques = { "VR.Technique.Volcano_Cut" = 43, "VR.Technique.Dual_Storm" = 125, "VR.Technique.Dash_Accelerator" = 130, "VR.Technique.Cyclone_Sprint" = 135 } },  # retail Lv 32 + 42
+  { card = "VR.Character.Dardinello_Foscari", techniques = { "VR.Technique.Dash_Accelerator" = 43, "VR.Technique.Cyclone_Sprint" = 125, "VR.Technique.Volcano_Cut" = 135 } },  # retail Lv 33 + 42
+  { card = "VR.Character.Medoro_Gritti", techniques = { "VR.Technique.Dash_Accelerator" = 43, "VR.Technique.Cyclone_Sprint" = 125, "VR.Technique.Volcano_Cut" = 130 } },  # retail Lv 34 + 42
+  { card = "VR.Character.Grandazzo_Corsini", techniques = { "VR.Technique.Dash_Accelerator" = 43, "VR.Technique.Double_Jaw" = 125, "VR.Technique.Warp_Step" = 130 } },  # retail Lv 34 + 42
+  { card = "VR.Character.Zerbino_Savelli", techniques = { "VR.Technique.Dash_Accelerator" = 43, "VR.Technique.Run_Ball_Run" = 125, "VR.Technique.Dragster" = 135 } },  # retail Lv 33 + 42
+  { card = "VR.Character.Brandimarte_Ruffo", techniques = { "VR.Technique.Twin_Gallop" = 43, "VR.Technique.Gale_Dash" = 43, "VR.Technique.Whirlwind_Drop" = 130, "VR.Technique.Dash_Accelerator" = 135 } },  # retail Lv 34 + 42
+  { card = "VR.Character.Domenico_Barberini", techniques = { "VR.Technique.Twin_Gallop" = 43, "VR.Technique.Gale_Dash" = 43, "VR.Technique.Wrath_Shot" = 130, "VR.Technique.Pyrokinetic" = 135 } },  # retail Lv 35 + 42
+  { card = "VR.Character.Orlando_Pacelli", techniques = { "VR.Technique.Off_Balance_Pisa_Kick" = 43, "VR.Technique.Last_Resort_D" = 43, "VR.Technique.Gale_Dash" = 43, "VR.Technique.Warp_Step" = 130, "VR.Technique.Double_Jaw" = 135 } },  # retail Lv 35 + 42
+  { card = "VR.Character.Oliviero_Albizzi", techniques = { "VR.Technique.Tricera_Stops" = 43, "VR.Technique.Full_Power_Shield" = 125, "VR.Technique.Storm_Rider" = 130, "VR.Technique.Colosseum_Guard" = 135 } },  # retail Lv 34 + 42
+  { card = "VR.Character.Fantaghiro_Petrucci", techniques = { "VR.Technique.Run_Ball_Run" = 43, "VR.Technique.Cyclone_Sprint" = 125, "VR.Technique.Warp_Step" = 135 } },  # retail Lv 32 + 42
+  { card = "VR.Character.Rinaldo_Torelli", techniques = { "VR.Technique.Volcano_Cut" = 43, "VR.Technique.Dash_Accelerator" = 130 } },  # retail Lv 32 + 42
+  { card = "VR.Character.Marfisa_Corsi", techniques = { "VR.Technique.Dash_Accelerator" = 43, "VR.Technique.Cyclone_Sprint" = 125, "VR.Technique.Warp_Step" = 135 } },  # retail Lv 32 + 42
+  { card = "VR.Character.Ruggiero_Spinola", techniques = { "VR.Technique.Volcano_Cut" = 43, "VR.Technique.Dash_Accelerator" = 130 } },  # retail Lv 32 + 42
+]

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Waddell_Homely"
+tags = ["wall", "veteran"]
+
+[edit.model]
+colours = { hair = "#4D3D3D", face = "#FEC6AD", iris = "#D89987", skin = "#FDC6AD" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 203, control = 211, technique = 204, pressure = 182, physical = 263, intelligence = 190, agility = 231, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Blazing_Knuckle" = 13,
+  "VR.Technique.Wood_Chopper" = 20,
+  "VR.Technique.Nitro_Slap" = 30,
+  "VR.Technique.Infinite_Wall" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Free Flight",
+  es = "Vuelo libre",
+  fr = "Vol libre",
+  de = "Freier Flug",
+  it = "Volo libero",
+  pt = "Voo livre",
+  ja = "自由飛行",
+  zh_hans = "自由飞翔",
+  zh_hant = "自由飛翔",
+}
+effects = { move_speed = "+2%", to = "team" }

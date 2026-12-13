@@ -1,9 +1,9 @@
 # Victory Road Deluxe points HUD, aura buff row: hung under the player icon of each aura entry
-# (soccer_team_buff_icon_list_menu), stacked, the PE bar while his miximax runs (CMND_VICTORYROADDELUXE_POINTS_STAMINA)
-# and the PEG bar while his PEG pool runs (keshin or armour; the SP look for a totem; CMND_VICTORYROADDELUXE_POINTS_PEG),
+# (soccer_team_buff_icon_list_menu), stacked, the PE bar while his miximax runs (menu feed VictoryRoadDeluxe.points_stamina)
+# and the PEG bar while his PEG pool runs (keshin or armour; the SP look for a totem; menu feed VictoryRoadDeluxe.points_pools),
 # each with the icon of its resource (PE, PEG or SP) on its left, icon and bar as wide as the face plate; while the PEG
-# or SP bar shows, the entry's aura ring on the icon's corner is hidden. A pool not running, or its part off (the command
-# answers false), draws nothing. A mode change entry gets the change mode bar (blue wait, red time left) instead of its
+# or SP bar shows, the entry's aura ring on the icon's corner is hidden. A pool not running, or its part off (no feed entry
+# for the player), draws nothing. A mode change entry gets the change mode bar (blue wait, red time left) instead of its
 # ring. Layers: mods/VictoryRoadDeluxe/Features/MatchResources/Menus/buff_bar.toml; data: buff_bar.toml
 # and the points HUD looks.
 name = "victoryroaddeluxe_points_buff_bar"
@@ -23,4 +23,4 @@ stem = "soccer_team_buff_icon_list_menu"
   source = "buff_bar.lua"
   marker = "victoryroaddeluxe points buff bar"
   include = { "@UPV@" = "../library/vrfw_upvalues.lua" }
-  tables = { "@BAR@" = "buff_bar.toml#bar", "@FRAME@" = "../victoryroaddeluxe_points_hud/points_hud.toml#frame", "@THIN@" = "../victoryroaddeluxe_points_hud/points_hud.toml#thin_bar", "@LOOKS@" = "../victoryroaddeluxe_points_hud/points_hud.toml#looks" }
+  tables = { "@BAR@" = "buff_bar.toml#bar", "@FRAME@" = "../../points_hud_geometry.toml#frame", "@THIN@" = "../../points_hud_geometry.toml#thin_bar", "@LOOKS@" = "../../points_hud_geometry.toml#looks" }

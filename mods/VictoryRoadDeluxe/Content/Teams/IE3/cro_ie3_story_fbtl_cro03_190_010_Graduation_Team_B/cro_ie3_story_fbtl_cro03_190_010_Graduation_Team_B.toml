@@ -1,59 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1900"
-key = "evt_te_687915"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_190_010"
-
-[[edit.member]]  # retail Lv 40 +85
-patch = true
-moves = { whk00480 = 86, whk00470 = 86, whk00240 = 86, whk00540 = 102, whk00080 = 169 }  # God Hand, Majin the Hand, Mugen the Hand, Fiend Hand, Triple Defence
-
-[[edit.member]]  # retail Lv 41 +85
-patch = true
-moves = { whd00240 = 86, whs00440 = 86, whs00600 = 86, whd00550 = 96, whs00930 = 164 }  # Land of Ice, Eternal Blizzard, Legendary Wolf, Snow Angel, Northern Impact
-
-[[edit.member]]  # retail Lv 39 +85
-patch = true
-moves = { whd00500 = 86, whs01000 = 159, who00030 = 164, whd00180 = 169 }  # Whirlwind Force, Whirlwind Drop, Whirlwind Twister, Harvest
-
-[[edit.member]]  # retail Lv 41 +85
-patch = true
-moves = { whd00020 = 86, whd00130 = 86, who00080 = 159, whs00320 = 164 }  # Killer Slide, Spinning Cut, Zigzag Spark, Back Tornado
-
-[[edit.member]]  # retail Lv 39 +85
-patch = true
-moves = { whs00460 = 86, whd00130 = 90, whs00990 = 90, whs01160 = 104, who00470 = 159 }  # Tsunami Boost, Spinning Cut, The Typhoon, The Tube, Water Veil
-
-[[edit.member]]  # retail Lv 41 +85
-patch = true
-moves = { whs00400 = 86, whs00380 = 86, whs00770 = 86, who00040 = 86, whs01050 = 100 }  # Emperor Penguin No. 2, Inazuma Break, Twin Boost F, Illusory Ball, Emperor Penguin No. 3
-
-[[edit.member]]  # retail Lv 39 +85
-patch = true
-moves = { whd00280 = 86, whs00730 = 159, whd00530 = 164, who00380 = 169 }  # The Tower, Butterfly Trance, Perfect Tower, Aikido
-
-[[edit.member]]  # retail Lv 41 +85
-patch = true
-moves = { whs00130 = 86, who00040 = 86, whs00190 = 88, whd00410 = 159, whs01200 = 164 }  # Spinning Shot, Illusory Ball, Spiral Shot, Flame Dance, Pegasus Shot
-
-[[edit.member]]  # retail Lv 40 +85
-patch = true
-moves = { whs00960 = 92, whs01020 = 96, whs01040 = 98, who00300 = 102, whs01320 = 169 }  # Tiger Drive, Tiger Storm, Gladius Arch, Double Touch, RC Shot
-
-[[edit.member]]  # retail Lv 39 +85
-patch = true
-moves = { whs00730 = 86, whs00620 = 159, who00280 = 164, whd00260 = 169 }  # Butterfly Trance, Bed of Roses, Three-Legged Rush, Circus Block
-
-[[edit.member]]  # retail Lv 40 +85
-patch = true
-moves = { whs00430 = 86, whd00090 = 159, who00040 = 164, whs00860 = 169 }  # Dark Tornado, Shadow Stitch, Illusory Ball, Dark Phoenix
+based_on = "VR.Team.Graduation_Team_B"
+changes = [
+  { card = "VR.Character.Darren_Lachance@IE2", techniques = { "VR.Technique.God_Hand_Forest" = 86, "VR.Technique.Majin_The_Hand_Forest" = 86, "VR.Technique.Mugen_The_Hand" = 86, "VR.Technique.Fiend_Hand" = 102, "VR.Technique.Triple_Defence" = 169 } },  # retail Lv 40 +85
+  { card = "VR.Character.Shawn_Froste@IE2_3", techniques = { "VR.Technique.Land_Of_Ice" = 86, "VR.Technique.Eternal_Blizzard" = 86, "VR.Technique.Legendary_Wolf" = 86, "VR.Technique.Snow_Angel" = 96, "VR.Technique.Northern_Impact" = 164 } },  # retail Lv 41 +85
+  { card = "VR.Character.Scott_Banyan@IE2", techniques = { "VR.Technique.Whirlwind_Force" = 86, "VR.Technique.Whirlwind_Drop" = 159, "VR.Technique.Whirlwind_Twister" = 164, "VR.Technique.Harvest" = 169 } },  # retail Lv 39 +85
+  { card = "VR.Character.Bobby_Shearer@IE1", techniques = { "VR.Technique.Killer_Slide" = 86, "VR.Technique.Spinning_Cut" = 86, "VR.Technique.Zigzag_Spark" = 159, "VR.Technique.Back_Tornado" = 164 } },  # retail Lv 41 +85
+  { card = "VR.Character.Hurley_Kane@IE2", techniques = { "VR.Technique.Tsunami_Boost" = 86, "VR.Technique.Spinning_Cut" = 90, "VR.Technique.The_Typhoon" = 90, "VR.Technique.The_Tube" = 104, "VR.Technique.Water_Veil" = 159 } },  # retail Lv 39 +85
+  { card = "VR.Character.Jude_Sharp@IE1", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 86, "VR.Technique.Inazuma_Break" = 86, "VR.Technique.Twin_Boost_F" = 86, "VR.Technique.Illusory_Ball" = 86, "VR.Technique.Emperor_Penguin_No_3" = 100 } },  # retail Lv 41 +85
+  { card = "VR.Character.Victoria_Vanguard@IE2", techniques = { "VR.Technique.The_Tower" = 86, "VR.Technique.Butterfly_Trance" = 159, "VR.Technique.Perfect_Tower" = 164, "VR.Technique.Aikido" = 169 } },  # retail Lv 39 +85
+  { card = "VR.Character.Erik_Eagle@IE1", techniques = { "VR.Technique.Spinning_Shot" = 86, "VR.Technique.Illusory_Ball" = 86, "VR.Technique.Spiral_Shot" = 88, "VR.Technique.Flame_Dance" = 159, "VR.Technique.Pegasus_Shot" = 164 } },  # retail Lv 41 +85
+  { card = "VR.Character.Austin_Hobbes@IE3", techniques = { "VR.Technique.Tiger_Drive" = 92, "VR.Technique.Tiger_Storm" = 96, "VR.Technique.Gladius_Arch" = 98, "VR.Technique.Double_Touch" = 102, "VR.Technique.RC_Shot" = 169 } },  # retail Lv 40 +85
+  { card = "VR.Character.Suzette_Hartland@IE2", techniques = { "VR.Technique.Butterfly_Trance" = 86, "VR.Technique.Bed_Of_Roses" = 159, "VR.Technique.Three_Legged_Rush" = 164, "VR.Technique.Circus_Block" = 169 } },  # retail Lv 39 +85
+  { card = "VR.Character.Shadow_Cimmerian@IE3", techniques = { "VR.Technique.Dark_Tornado" = 86, "VR.Technique.Shadow_Stitch" = 159, "VR.Technique.Illusory_Ball" = 164, "VR.Technique.Dark_Phoenix" = 169 } },  # retail Lv 40 +85
+]

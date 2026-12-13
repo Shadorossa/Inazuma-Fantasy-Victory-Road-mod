@@ -95,7 +95,7 @@ local function instances(layer)
   return type(n) == "number" and n or 0
 end
 
--- the menu has the layers of Interface/Menus/Chronicle/team_lineup.toml
+-- the menu has the layers of Modes/Chronicle/Menus/team_lineup.toml
 local function layers_ready()
   return instances(P.LAYER.PITCH) >= 1 and instances(P.LAYER.CARD) >= P.STARTERS and instances(P.LAYER.TEXT) >= 2
 end
@@ -673,7 +673,6 @@ O.CMD = {
   NODE_VISIBLE = VRFW.commands.NODE_VISIBLE,  -- (layer, locator, visible, instance)
   SET_SPRITE = VRFW.commands.SET_SPRITE,  -- (layer, atlas, sprite, texture slot, 0, instance)
   MESH_VISIBLE = 3405944500,  -- (layer, mesh, visible, instance)
-  CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,  -- (mod, path) -> a value of the mod's [config]
   NODE_COUNT = 1208701503,  -- () -> the [[VRFW.RouteNode]] count
   NODE_GET = 3986876567,  -- (i) -> piece, save slot, parents, difficulties csv, ...
   GET_CLEAR = 4034518619,  -- (slot, difficulty) -> won
@@ -713,9 +712,9 @@ function O.log(...)
   O.logger(...)
 end
 
--- A value of the part's [config] at `path`; nil when it is missing or empty.
+-- A value of the part's [config] at `path`; nil when it is empty, or missing (logged once by VRFW.host.config_or_warn).
 function O.config_value(path)
-  local v = VRFW.host.command(O.CMD.CONFIG_GET, O.MOD, path)
+  local v = VRFW.host.config_or_warn(O.MOD, path)
   if v == nil or v == "" then
     return nil
   end
@@ -1134,11 +1133,13 @@ end
 -- battle's in its own colours); nil = the retail circle. Read by VRFW 115_ranked_rows.lua.
 function K.row_circle(difficulty)
   local m = VRFW.match_difficulty ~= nil and VRFW.match_difficulty.of(K.context(), difficulty) or nil
-  return m ~= nil and VictoryRoadDeluxe.chronicle_orb_bar.config_value("row_art.level_circle." .. m.id) or nil
+  local O = VictoryRoadDeluxe.chronicle_orb_bar
+  local circle = m ~= nil and VRFW.host.config_optional(O.MOD, "row_art.level_circle." .. m.id, "string") or nil
+  return circle ~= "" and circle or nil
 end
 
 -- The art in the place of a ranked row's mark box and tick: the hexagon set of its difficulty (its RankBadge, the node
--- badge's own sprites, also in the row atlas: Interface/Images/vsroute01_16.toml) with its best rank, the
+-- badge's own sprites, also in the row atlas vsroute01_16) with its best rank, the
 -- empty hexagon before the first win, the hexagon with a tick for a win with no rank recorded (a win from before its
 -- rows were ranked). The second answer is false for a difficulty this part gives no hexagon set.
 function K.row_tick(difficulty, best)
@@ -1155,7 +1156,7 @@ end
 -- command menu shows two rows; once the Heroic battle is won the toggle key ([config.deluxe_fold] toggle_input, its
 -- glyph beside the row) swaps that row to the Deluxe battle and back; once the Deluxe battle is won the row opens on it.
 -- The Deluxe battle itself is unchanged: its match, its rewards and its rank. K.fold = the fold of the open menu (nil = none).
--- FUNCTION: the CMD_FUNCTION argument of the battle list's toggle row (Interface/Menus/deluxe_fold.toml: the menu's own input
+-- FUNCTION: the CMD_FUNCTION argument of the battle list's toggle row (Modes/Chronicle/Menus/deluxe_fold.toml: the menu's own input
 -- row, so the pad and the keyboard binding of the action both reach OnFunction).
 K.FOLD = {FUNCTION = 2076039535, SOUND = 2500047763}
 

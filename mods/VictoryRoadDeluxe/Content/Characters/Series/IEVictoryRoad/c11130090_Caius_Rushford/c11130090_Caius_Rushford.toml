@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Caius_Rushford"
+tags = ["striker", "beast"]
+
+[edit.model]
+colours = { hair = "#635670", face = "#D3A898", iris = "#AD6571", skin = "#D3A898" }
+
+[edit.param]
+stats = { kick = 258, control = 244, technique = 240, pressure = 184, physical = 208, intelligence = 219, agility = 178, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Runaway_Train" = 13,
+  "VR.Technique.Jumbo_Sandwich" = 20,
+  "VR.Technique.Slice_And_Dice" = 30,
+  "VR.Technique.Mega_Quake" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Gallop Across the Lot",
+  es = "Galope por el solar",
+  fr = "Galop à travers le terrain vague",
+  de = "Galopp über das Brachland",
+  it = "Galoppo nel terreno incolto",
+  pt = "Galope pelo Terreno Baldio",
+  ja = "空き地を駆ける",
+  zh_hans = "驰骋空地",
+  zh_hant = "馳騁空地",
+}
+effects = { kick = "+5%", per = { who = "royal_academy", side = "rival" } }

@@ -1,19 +1,10 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000910"
-model = "k000910"
-auras = ["wko00910"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00910"
-kind = "armour"
-owner = 0xABED7466
-source = { spirit = "wko00910" }
-users = { characters = [0xABED7466] }
+[[edit]]
+id = "VR.Keshin.Baihu"
+points = { max = 200, technique_cost = 40, atk = 150 }
+tags = ["VictoryRoadDeluxe.Tag.Four_Symbols"]
+effects = [
+  { agility = "+8%" },
+  { technique_power = "+2%", per = { active = "VictoryRoadDeluxe.Tag.Four_Symbols" }, to = "team" },
+]

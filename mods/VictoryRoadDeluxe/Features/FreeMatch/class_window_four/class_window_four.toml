@@ -1,0 +1,36 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Chronicle"
+# The class menu's window (vsroute01_20 `_list_base03`) at the game's own size, four class rows: the game's window
+# picture as it is (Images/vsroute01_20.toml cuts the window to three rows, the usual count). The class menu puts it on
+# the window when four classes are offered (Patches/soccer_vs_cpu_class_select_menu/290_free_match_class_window.lua).
+
+[[add]]
+id = "victoryroaddeluxe_class_window_four"
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+own_atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_class_window_four.g4tx"
+sprites = [
+    "victoryroaddeluxe_class_window_four",
+]
+
+[[add.embed]]
+type = "VRFW.Image"
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_class_window_four.g4tx"
+id = "victoryroaddeluxe_class_window_four"
+size = [560, 404]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_class_window_four"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+sprite = "list_base03"
+ops = [{ op = "crop", box = [0, 0, 560, 404] }]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/victoryroaddeluxe_own/victoryroaddeluxe_class_window_four.g4tx"
+id = "victoryroaddeluxe_class_window_four"
+texture = "victoryroaddeluxe_class_window_four"
+x = 0
+y = 0
+size = [560, 404]
+recipe = "victoryroaddeluxe_class_window_four"

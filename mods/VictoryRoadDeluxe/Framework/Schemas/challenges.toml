@@ -1,16 +1,36 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Challenge type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Challenge"
-label = "Run challenges"
-label_es = "Desafíos de partida"
-doc = "Optional challenges picked at the start of a run; completing them in a won run gives bonus points."
-doc_es = "Desafíos opcionales que se eligen al empezar una partida; completarlos al ganarla da puntos extra."
+label = {
+  en = "Run challenges",
+  es = "Desafíos de partida",
+}
+doc = {
+  en = "Optional challenges picked at the start of a run; completing them in a won run gives bonus points.",
+  es = "Desafíos opcionales que se eligen al empezar una partida; completarlos al ganarla da puntos extra.",
+}
 
 [add.entry.Challenge]
 entry_table = "challenge"
 key = { type = "string", required = true }
 points = { type = "int", required = true }
-rules = { type = "table", required = true }
+
+# The modifier keys lib/rogue/ascension.lua reads (numbers add up, `*_mult` multiply, flags turn on).
+[add.entry.Challenge.rules]
+type = "table"
+required = true
+
+[add.entry.Challenge.rules.fields]
+rival_levels = { type = "int", doc = "levels added to every rival" }
+boss_levels = { type = "int", doc = "levels added to every boss" }
+elite_weight = { type = "int", doc = "added to the weight of elite nodes on the map" }
+recruit_offers = { type = "int", doc = "added to the players offered after a win" }
+start_coins = { type = "int", doc = "added to the coins a run starts with" }
+coins_mult = { type = "number", min = 0, step = 0.05, doc = "coins won are multiplied by this" }
+price_mult = { type = "number", min = 0, step = 0.05, doc = "shop prices are multiplied by this" }
+no_shop = { type = "bool", doc = "no shop nodes" }
+no_recruit = { type = "bool", doc = "no players offered" }
+no_items = { type = "bool", doc = "no items" }
+elites_needed = { type = "int", min = 0, doc = "elites the run must beat for the challenge to count" }

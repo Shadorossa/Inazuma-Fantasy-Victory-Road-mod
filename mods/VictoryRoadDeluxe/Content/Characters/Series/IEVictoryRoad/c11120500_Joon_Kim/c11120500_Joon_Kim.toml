@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Joon_Kim"
+tags = ["wall", "rookie"]
+
+[edit.model]
+colours = { hair = "#C75A4F", face = "#FDC0A1", iris = "#E3B861", skin = "#FDC0A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 231, control = 200, technique = 194, pressure = 227, physical = 254, intelligence = 219, agility = 246, freedom = 145 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Combustion_Catch" = 13,
+  "VR.Technique.Burnout" = 20,
+  "VR.Technique.Crescent_Cross" = 38,
+  "VR.Technique.Dough_Ray_Me" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Main Course",
+  es = "Plato fuerte",
+  fr = "Plat de résistance",
+  de = "Hauptgang",
+  it = "Piatto forte",
+  pt = "Prato principal",
+  ja = "メインディッシュ",
+  zh_hans = "主菜",
+  zh_hant = "主菜",
+}
+effects = { catch_power = "+6%", if = { score = "winning" } }

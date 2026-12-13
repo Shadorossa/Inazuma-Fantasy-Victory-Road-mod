@@ -1,95 +1,41 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/DF · fire
+# hidden: owner 2026-12-08: the masked Axel of the VR story («Un antiguo goleador estrella de Raimon») leaves the album, the bank and its searches; owned copies and story use stay (docs/framework/card-filter.md)
 [[edit]]
-id = "c11500530"  # Axel Blaze
-hidden = true  # owner 2026-12-08: the masked Axel of the VR story («Un antiguo goleador estrella de Raimon») leaves the album, the bank and its searches; owned copies and story use stay (docs/framework/card-filter.md)
-VRFW.MoveGrades = [
-  { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
-]
-celebrations = ["VictoryRoadDeluxe.cross_goenji"]
-celebration_auto = "VictoryRoadDeluxe.cross_goenji"
-
-moves = [
-  { move = "whs00030", level = 13 },                        # Fire Tornado
-  { move = "whs01230", level = 20 },                        # Grand Fire
-  { move = "whs00450", level = 30 },                        # Fireball Storm
-  { move = "whs01180", level = 38 },                        # Fireball Screw
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00100", level = 1 },                         # Surtr
-]
-
-[[edit.cards]]
-id = "c11500530"  # FW/DF · fire
-growth = "normal"
-stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 119 }
-cells = { rogue_rarity = 5 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c11500530"
+id = "VR.Character.Axel_Blaze@Victory_Road"
+hidden = true
 tags = ["striker", "acrobat"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#FAD9AE", face = "#D8955E", iris = "#4B372C", skin = "#D8955E" }
 
-# Axel Blaze: Firestorm
-[[edit.embed.add]]
-id = "c11500530_firestorm"
-blocks = ["ievr_b_present_solaria_zeus_opponents", "ievr_b_techniquepower_self_shoot_8", "ievr_b_card_c11500530"]
-icon = "VictoryRoadDeluxe.passive_shoot_self_present"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 119 }
 
-[[edit.embed.VRFW.Character]]
-character = "c11500530"
-passive = "c11500530_firestorm"
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = { level = 13, grade = 1 },
+  "VR.Technique.Grand_Fire" = 20,
+  "VR.Technique.Fireball_Storm" = 30,
+  "VR.Technique.Fireball_Screw" = 38,
+}
+spirit = { "VR.Keshin.Surtr" = 1 }
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
+[edit.passive]
+name = {
+  en = "Firestorm",
+  es = "Tormenta de fuego",
+  fr = "Tempête de feu",
+  de = "Feuersturm",
+  it = "Tempesta di fuoco",
+  pt = "Tempestade de fogo",
+  ja = "炎の嵐",
+  zh_hans = "烈火风暴",
+  zh_hant = "烈火風暴",
+}
+effects = { shot_power = "+8%", if = { on_pitch = { who = "solaria_zeus", side = "rival" } } }
 
-[[edit.embed.VRFW.GamePassive]]
-id = "ievr_b_card_c11500530"
-passive = "signature_c11500530"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c11500530"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Firestorm[C]\\nWith an opponent from [CPASSIVE01]Zeus[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
-description.es = "[CPASSIVE01]Tormenta de fuego[C]\\nCon un rival de [CPASSIVE01]Zeus[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
-description.fr = "[CPASSIVE01]Tempête de feu[C]\\nAvec un adversaire de [CPASSIVE01]Zeus[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
-description.de = "[CPASSIVE01]Feuersturm[C]\\nMit einem Gegner von [CPASSIVE01]Zeus[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
-description.it = "[CPASSIVE01]Tempesta di fuoco[C]\\nCon un avversario di [CPASSIVE01]Zeus[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
-description.pt = "[CPASSIVE01]Tempestade de fogo[C]\\nCom um adversário de [CPASSIVE01]Colégio Zeus[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
-description.ja = "[CPASSIVE01]炎の嵐[C]\\n[CPASSIVE01]世宇子中[C]の相手がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
-description.zh_hans = "[CPASSIVE01]烈火风暴[C]\\n场上有[CPASSIVE01]世宇子[C]的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
-description.zh_hant = "[CPASSIVE01]烈火風暴[C]\\n場上有[CPASSIVE01]世宇子[C]的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11500530"
-hair = "#FAD9AE"
-face = "#D8955E"
-iris = "#4B372C"
-skin = "#D8955E"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"

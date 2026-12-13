@@ -1,0 +1,40 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Four_Magnificent"
+category = "duel"
+name = {
+  en = "The Magnificent Four",
+  es = "Los cuatro magníficos",
+  fr = "Les quatre magnifiques",
+  de = "Die vier Großartigen",
+  it = "I quattro magnifici",
+  pt = "Os quatro magníficos",
+  ja = "華麗なる四人",
+  zh_hans = "华丽四人组",
+  zh_hant = "華麗四人組",
+}
+requires = {
+    pool = [
+        "VR.Character.Ted_Autumn", "VR.Character.Alan_Sumner", "VR.Character.Verne_Spring",
+        "VR.Character.George_Winters",
+    ],
+    hint = {
+      en = "One of the four seasons players",
+      es = "Uno de los cuatro de las estaciones",
+      fr = "Un des quatre joueurs des saisons",
+      de = "Einer der vier Jahreszeiten-Spieler",
+      it = "Uno dei quattro delle stagioni",
+      pt = "Um dos quatro das estações",
+      ja = "四季の4人のうちの1人",
+      zh_hans = "四季四人组之一",
+      zh_hant = "四季四人組之一",
+    },
+}
+effects = {
+    main = [
+        { team_at = "+2%" },
+        { focus_at = "+3%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

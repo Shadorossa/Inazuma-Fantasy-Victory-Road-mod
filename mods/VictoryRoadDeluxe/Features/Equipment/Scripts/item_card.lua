@@ -1,5 +1,7 @@
+-- vrfw: read_order = "Equipment"
+-- The item card's data commands (Features/item_card.toml): every top-level .lua is an entry script.
 -- The item card's data (graft victoryroaddeluxe_player_page, parts/item_card*.lua): the effect page and the set page of an
--- equipment item, read from VRFW.item and the item's passive; texts in part.toml [text] (item_card_*).
+-- equipment item, read from VRFW.item and the item's passive; texts in equipment_keys.toml (item_card_*).
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.ItemCard = VictoryRoadDeluxe.ItemCard or {}
@@ -254,22 +256,31 @@ local function affinity_of(item, record, hdl)
     text = VRFW.text_fold.fill_template(T("item_card_chip_affinity"), shown, both) }
 end
 
+-- Ends a named step of the running command: its slow line (from 16 ms) lists the steps' times.
+local mark_step = VRFW.time.mark_step
+
 --- (item, charaStHdl) -> the effect page: { passive = chip, affinity = row, tiers = { { pieces, reward } }, page_names }.
 function ItemCard.Page(item, hdl)
   item, hdl = u32(tonumber(item) or 0), u32(tonumber(hdl) or 0)
   local out = { tiers = {},
     page_names = { stats = T("item_card_page_stats"), effect = T("item_card_page_effect"), set = T("item_card_page_set") } }
+  mark_step("page: names")
   if item == 0 then return out end
   local record = VRFW.item.equipment_bonus(item)
+  mark_step("page: bonus record")
   if record then
     out.passive = chip(record.passive)
+    mark_step("page: passive chip")
     out.affinity = affinity_of(item, record, hdl)
+    mark_step("page: affinity")
   end
   local _, set = sets_of(item, hdl)
+  mark_step("page: sets")
   for _, tier in ipairs(set and VRFW.item.set_tiers(set.name) or {}) do
     local reward = reward_of(tier)
     if reward then out.tiers[#out.tiers + 1] = { pieces = tier.pieces, reward = reward } end
   end
+  mark_step("page: set tiers")
   return out
 end
 

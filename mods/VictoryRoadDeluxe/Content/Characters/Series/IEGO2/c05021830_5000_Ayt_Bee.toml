@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · wind
 [[edit]]
-id = "c05021830_5000"  # Ayt Bee
+id = "VR.Character.Ayt_Bee@GO2_2"
 
-moves = [
-  { move = "whd01110", level = 8 },                         # Acrobotics
-  { move = "whd00820", level = 12 },                        # Slice and Dice
-  { move = "who00680", level = 30 },                        # Log Roll
-  { move = "whd00980", level = 48 },                        # Hyper-Swiper
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00722", level = 1 },                         # Plasma Shadow DF
-]
+[edit.model]
+colours = { hair = "#ACC1D2", face = "#F7E6CC", iris = "#000000", skin = "#F7E6CC" }
 
-[[edit.cards]]
-id = "c05021830_5000"  # DF/MF · wind
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 186, control = 197, technique = 154, pressure = 194, physical = 248, intelligence = 234, agility = 224, freedom = 107 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021830_5000"
-hair = "#ACC1D2"
-face = "#F7E6CC"
-iris = "#000000"
-skin = "#F7E6CC"
+[edit.skills]
+techniques = {
+  "VR.Technique.Acrobotics" = 8,
+  "VR.Technique.Slice_And_Dice" = 12,
+  "VR.Technique.Log_Roll" = 30,
+  "VR.Technique.Hyper_Swiper" = 48,
+}
+spirit = { "VR.Keshin.Plasma_Shadow_DF" = 1 }

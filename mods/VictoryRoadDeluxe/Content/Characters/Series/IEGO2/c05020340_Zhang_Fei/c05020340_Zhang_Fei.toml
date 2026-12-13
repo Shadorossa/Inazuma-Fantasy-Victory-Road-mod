@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Zhang_Fei"
+tags = ["beast", "striker"]
+
+[edit.model]
+colours = { hair = "#946E63", face = "#F1B67C", iris = "#449A37", skin = "#F1B67C" }
+
+[edit.param]
+stats = { kick = 387, control = 240, technique = 231, pressure = 196, physical = 197, intelligence = 205, agility = 138, freedom = 158 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Atomic_Flare" = 12,
+  "VR.Technique.Dragon_Crash" = 21,
+  "VR.Technique.Plasma_Cut" = 31,
+  "VR.Technique.Entropic_Arrows" = 53,
+}
+
+[edit.passive]
+name = {
+  en = "Third Brother's Roar",
+  es = "Rugido del tercer hermano",
+  fr = "Rugissement du troisième frère",
+  de = "Gebrüll des dritten Bruders",
+  it = "Ruggito del terzo fratello",
+  pt = "Rugido do terceiro irmão",
+  ja = "末弟の咆哮",
+  zh_hans = "三弟怒吼",
+  zh_hant = "三弟怒吼",
+}
+effects = { physical = "+4%", per = { who = "beast", side = "rival" } }

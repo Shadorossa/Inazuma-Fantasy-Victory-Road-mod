@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000030"
-model = "k000030"
-auras = ["wks00030"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00030"
-kind = "armour"
-owner = 0x034064FF
-source = { spirit = "wks00030" }
-users = { characters = [0x034064FF] }
+[[edit]]
+id = "VR.Keshin.Maestro"
+points = { max = 280, technique_cost = 70, atk = 20 }
+effects = [
+  { tension_cost = "-8%", to = "teammates" },
+]

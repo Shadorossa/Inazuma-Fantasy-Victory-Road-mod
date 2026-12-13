@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Professor_Apprentice"
+category = "duel"
+name = {
+  en = "The Professor and His Apprentice",
+  es = "El profesor y su aprendiz",
+  fr = "Le professeur et son apprenti",
+  de = "Der Professor und sein Schüler",
+  it = "Il professore e il suo apprendista",
+  pt = "O professor e o seu aprendiz",
+  ja = "[教授/きょうじゅ]と[弟子/でし]",
+  zh_hans = "教授与他的徒弟",
+  zh_hant = "教授與他的徒弟",
+}
+icon = "icon.toml"
+requires = { pool = ["VR.Character.Hershel_Layton", "VR.Character.Luke_Triton"] }
+effects = {
+    main = [
+        { focus_df = "+7%" },
+        { team_df = "+2%" },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

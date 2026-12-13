@@ -120,12 +120,14 @@ local function sold_moves()
     end
     for _, verb in ipairs({ "add", "edit" }) do
       for _, shop in ipairs(type(data[verb]) == "table" and data[verb] or {}) do
-        for _, entry in ipairs(type(shop) == "table" and type(shop.entry) == "table" and shop.entry or {}) do
-          local ref = type(entry) == "table" and entry.technique or nil
-          local id = ref and u32(VRFW.ids.technique(ref) or 0) or 0
-          -- a move one shop sells with no option needs none
-          if id ~= 0 and out[id] ~= false then
-            out[id] = gate
+        for _, group in ipairs(type(shop) == "table" and type(shop.sell) == "table" and shop.sell or {}) do
+          -- moves and other things in one list: the id of a thing that is no move is asked for by nobody
+          for _, ref in ipairs(type(group.items) == "table" and group.items or {}) do
+            local id = u32(VRFW.ids.technique(ref) or 0)
+            -- a move one shop sells with no option needs none
+            if id ~= 0 and out[id] ~= false then
+              out[id] = gate
+            end
           end
         end
       end

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Gyan_Cinquedea"
+tags = ["veteran", "wall"]
+
+[edit.model]
+colours = { hair = "#F2AEAB", face = "#BA8D6C", iris = "#657781", skin = "#BA8D6C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 209, control = 273, technique = 247, pressure = 193, physical = 205, intelligence = 254, agility = 190, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Touch" = 1,
+  "VR.Technique.Fireball_Screw" = 16,
+  "VR.Technique.Racing_Flame" = 22,
+  "VR.Technique.Ball_Lightning" = 58,
+}
+
+[edit.passive]
+name = {
+  en = "Lone Rampart",
+  es = "Muralla solitaria",
+  fr = "Rempart solitaire",
+  de = "Einsamer Wall",
+  it = "Muraglia solitaria",
+  pt = "Muralha solitária",
+  ja = "孤高の城壁",
+  zh_hans = "孤独城墙",
+  zh_hant = "孤獨城牆",
+}
+effects = { block_power = "+5%", if = { score = "winning" } }

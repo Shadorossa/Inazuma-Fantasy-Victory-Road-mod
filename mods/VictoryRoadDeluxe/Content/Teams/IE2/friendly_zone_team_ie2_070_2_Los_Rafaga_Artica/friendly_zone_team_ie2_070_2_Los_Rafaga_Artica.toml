@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 8
-roster = "exact"
 name = "Los Ráfaga Ártica"
-[[add.member]]
-card = "c01006190"
-loadout = 0  # Ken Sewer · GK
-[[add.member]]
-card = "c11700620"
-loadout = 0  # Cane Fangley · DF
-[[add.member]]
-card = "c01008980"
-loadout = 0  # Glen Garry · MF
-[[add.member]]
-card = "c11715020"
-loadout = 0  # Charlotte Graceslowe · MF
-[[add.member]]
-card = "c11700470"
-loadout = 0  # Kujira Torikawa · FW
+members = [
+  { card = "VR.Character.Ken_Sewer", techniques = "own" },
+  { card = "VR.Character.Cane_Fangley@Victory_Road", techniques = "own" },
+  { card = "VR.Character.Glen_Garry", techniques = "own" },
+  { card = "VR.Character.Charlotte_Graceslowe", techniques = "own" },
+  { card = "VR.Character.Kujira_Torikawa@Victory_Road", techniques = "own" },
+]

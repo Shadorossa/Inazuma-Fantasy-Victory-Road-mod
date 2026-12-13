@@ -1,6 +1,5 @@
 type = "VRFW.Game.Code"
 read_order = "Football"
-schema = 2
 
 [[VRFW.Global]]
 name = "friendly_party"
@@ -18,21 +17,6 @@ name = "CMND_VICTORYROADDELUXE_FRIENDLIES_INFO"
 handler = "VictoryRoadDeluxe.Friendlies.Info"
 needs = ["Party.LogicalToPhysical", "friendly_party", "friendly_play_data"]
 
-# CMND_VICTORYROADDELUXE_FRIENDLIES_SET(dock 2..12, -1 = none) -> ok, code
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_FRIENDLIES_SET"
-handler = "VictoryRoadDeluxe.Friendlies.Set"
-needs = ["Party.LogicalToPhysical", "friendly_party", "friendly_play_data"]
-
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_FRIENDLIES_CAPTAIN"
-handler = "VictoryRoadDeluxe.Friendlies.Captain"
-needs = ["Party.LogicalToPhysical", "friendly_party", "friendly_play_data"]
-
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_FRIENDLIES_NOTE"
-handler = "VictoryRoadDeluxe.Friendlies.Note"
-
 # CMND_VICTORYROADDELUXE_FRIENDLIES_FLAGS -> dock bits put back on 11v11 / 5v5 members (-1 = not ready)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_FRIENDLIES_FLAGS"
@@ -43,6 +27,25 @@ needs = ["Party.SetOrganizedFlagBit", "Party.LogicalToPhysical", "friendly_party
 name = "CMND_VICTORYROADDELUXE_FRIENDLIES_MIRROR"
 handler = "VictoryRoadDeluxe.Friendlies.Mirror"
 needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "friendly_party", "friendly_play_data"]
+
+# CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_CHANGED -> bit mask (bit = logical set) of the docks changed since their last
+# Pachanga link, -1 = not ready
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_CHANGED"
+handler = "VictoryRoadDeluxe.Friendlies.LinkChanged"
+needs = ["Party.LogicalToPhysical", "friendly_party"]
+
+# CMND_VICTORYROADDELUXE_FRIENDLIES_LINKED(dock, snapshot text) -> ok: keeps the dock's bytes and snapshot as linked
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLIES_LINKED"
+handler = "VictoryRoadDeluxe.Friendlies.Linked"
+needs = ["Party.LogicalToPhysical", "friendly_party"]
+
+# CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_SNAP(dock) -> the snapshot text of the dock's last link, nil = none
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_SNAP"
+handler = "VictoryRoadDeluxe.Friendlies.LinkSnap"
+needs = ["Party.LogicalToPhysical", "friendly_party"]
 
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_FRIENDLIES_TEAMSWAP"

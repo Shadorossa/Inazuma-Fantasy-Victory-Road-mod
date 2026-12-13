@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Dark_Angel"
+category = "mixed"
+name = {
+  en = "Dark Angels",
+  es = "Ángel oscuro",
+  fr = "Anges noirs",
+  de = "Dunkle Engel",
+  it = "Darkstar",
+  pt = "Anjos das Trevas",
+  ja = "ダークエンジェル",
+  zh_hans = "暗黑天使",
+  zh_hant = "闇黑天使",
+}
+icon = ["VR.Crest.Dark_Angels"]
+requires = { pool = ["VR.BelongTeam.Apostles_From_The_Sky", "VR.BelongTeam.Devil_Army_Z"] }
+effects = {
+    main = [
+        { team_at = "+2%" },
+        { tactic_recharge = "-5%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

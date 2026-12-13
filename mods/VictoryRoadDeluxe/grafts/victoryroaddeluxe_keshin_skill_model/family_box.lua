@@ -5,9 +5,10 @@
 -- VRFW.ui_plates.move_plate.row: element band, element icon, name, AT / DF and power), as many columns and rows as the
 -- box holds, none with a focus frame (the cursor stays on the move list, never on these cards; owner 2026-12-09). The
 -- cards are pages: every family of the move in order; L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
--- which zooms with them). With more than one page the title shows «· page/pages» across all families and the L2 / R2
--- key glyphs flank it ([family.glyphs]). Families: CMND_VICTORYROADDELUXE_MOVE_FAMILIES (VRFW.move_families, the
--- [[VRFW.HissatsuFamily]] declarations the family passive rules use; the command leaves out the override moves, the rows
+-- which zooms with them). With more than one page (pages across all families) a row of page dots shows under the cards
+-- (VRFW.page_dots, [family.dots]; owner 2026-12-09: the title no longer counts the pages) and the L2 / R2 key glyphs
+-- flank the title ([family.glyphs]). Families: CMND_VICTORYROADDELUXE_MOVE_FAMILIES (VRFW.move_families, the
+-- VRFW.Hissatsu.Family files the family passive rules use; the command leaves out the override moves, the rows
 -- of the override table: owner 2026-12-08); a variant with the same name shows once; a move
 -- without a family has no section.
 -- The card fill points the screen's move plate fill (personal_plate_inc SetSkillItemLayerName) at a card; the move
@@ -24,7 +25,6 @@ do
   local CARD = @CARD@
   local C = {
     FAMILIES = @crc:CMND_VICTORYROADDELUXE_MOVE_FAMILIES@, -- (move) -> { count, [i] = { key, text, icon, count, moves } }
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,               -- (layer, text node, string, instance)
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
@@ -34,9 +34,7 @@ do
     SE_PAGE = @crc:sy0027@,                               -- the retail detail page switch
     PREV = VRFW.crc32(G.paging.prev), NEXT = VRFW.crc32(G.paging.next),
   }
-  -- CMND_GET_SOCCER_SKILL_INFO fields: the name text, the power, the category (8 = an aura move: no power)
-  local INFO = { NAME = 4, POWER = 6, KIND = 9 }
-  local AURA_KIND = 8
+  local INFO = VictoryRoadDeluxe.skill_info
   local AXIS = { X = 0, Y = 1 }
   -- the box: its background (a copy showing only its plate) and its title layer (a copy showing the title row on its
   -- page joint `title_page` and the two key glyph texts on theirs)
@@ -49,6 +47,8 @@ do
   }
   local CARDS = G.cards
   local CARD_LAYER = VRFW.crc32(CARDS.layer)
+  local DOTS = G.dots
+  local DOT_LAYER = VRFW.crc32(DOTS.layer)
   -- the cards' paint after the move plate's: place, scale, draw priority and power
   local PAINT_PLACE = "VictoryRoadDeluxe.skill_family.place"
 
@@ -110,15 +110,11 @@ do
     local rows, seen = {}, {}
     for k = 1, tonumber(fam.count) or 0 do
       local move = fam.moves[k] ~= nil and VRFW.ids.unsigned(fam.moves[k]) or nil
-      local known, name = false, nil
-      if move ~= nil then
-        known, name = VRFW.host.command(C.SKILL_INFO, move, INFO.NAME)
-      end
-      if known == true and type(name) == "number" and name ~= 0 then
+      local name = move ~= nil and INFO.get(move, INFO.FIELD.name) or nil
+      if type(name) == "number" and name ~= 0 then
         if seen[name] == nil then
-          local _, power = VRFW.host.command(C.SKILL_INFO, move, INFO.POWER)
-          local _, kind = VRFW.host.command(C.SKILL_INFO, move, INFO.KIND)
-          local row = { move = move, power = tonumber(power) or 0, aura = kind == AURA_KIND, alt = { [move] = true } }
+          local power = INFO.get(move, INFO.FIELD.power)
+          local row = { move = move, power = tonumber(power) or 0, aura = INFO.is_aura(move), alt = { [move] = true } }
           seen[name] = row
           rows[#rows + 1] = row
         else
@@ -172,7 +168,7 @@ do
   --- The section's layout of move `move` in a box `width` x `height` px: [family.cards] `columns` cards side by side,
   --- `gap` px apart and `pad` px from the box's sides, at the largest scale that fits them (at most `scale`; `visible` px
   --- each at scale 1), as many rows as fit (at most the card layer's instances); nil without a family or without room
-  --- for one row. Made once per opening and move.
+  --- for one row. Made once per opening and move. The rows end [family.dots] room px over the box's bottom.
   function F.layout(move, width, height)
     local state = build()
     local known = state.layouts[move]
@@ -185,7 +181,7 @@ do
       local room = (width - 2 * CARDS.pad - (columns - 1) * CARDS.gap) / columns
       local scale = math.min(CARDS.scale, room / CARDS.visible[1])
       local card_w, card_h = scale * CARDS.visible[1], scale * CARDS.visible[2]
-      local rows = math.floor((height - CARDS.top - CARDS.pad + CARDS.row_gap) / (card_h + CARDS.row_gap))
+      local rows = math.floor((height - CARDS.top - DOTS.room + CARDS.row_gap) / (card_h + CARDS.row_gap))
       rows = math.min(rows, math.floor(CARDS.count / columns))
       if scale > 0 and rows >= 1 then
         known = { per_page = columns * rows, columns = columns, rows = rows, scale = scale, card_w = card_w,
@@ -281,8 +277,8 @@ do
     end
   end
 
-  -- Draws page `state.page` of the shown move: the title with the page count and the key glyphs when there are pages,
-  -- its cards (their columns centred in the box), the other instances off.
+  -- Draws page `state.page` of the shown move: the title (with the key glyphs when there are pages), its cards (their
+  -- columns centred in the box), the other instances off, and the page dots under them.
   local function draw(state)
     local move, box = state.move, state.box
     local fams, L = families_of(state, move), state.layouts[move]
@@ -293,11 +289,7 @@ do
     state.page = math.max(0, math.min(state.page, #pages - 1))
     local page = pages[state.page + 1]
     local fam = fams[page.family]
-    local title = VRFW.text_fold.fill_template(VRFW.host.text(G.key), fam.title)
-    if #pages > 1 then
-      title = VRFW.text_fold.fill_template(VRFW.host.text(G.paged_key), title, state.page + 1, #pages)
-    end
-    menu(C.TEXT, BOX_LAYER, TITLE, title, 0)
+    menu(C.TEXT, BOX_LAYER, TITLE, VRFW.text_fold.fill_template(VRFW.host.text(G.key), fam.title), 0)
     show_glyphs(state, #pages > 1)
     local priority = tonumber((menu(VRFW.commands.GET_DRAW_PRIORITY, BACK_LAYER, 0))) or 0
     priority = priority > 0 and priority + 1 or 0
@@ -314,6 +306,10 @@ do
         card_off(k)
       end
     end
+    -- the dot layer's origin is the card layer's: the row's centre in its screen px (y down), as POS takes it (y up)
+    local dx, dy = box.left + box.width / 2, box.top - box.height + DOTS.bottom
+    VRFW.page_dots.show(DOT_LAYER, #pages, state.page, CARD.centre[1] + dx, -(CARD.centre[2] - dy),
+      priority > 0 and priority or nil)
   end
 
   -- The page of move `move` that holds its own card (its first family's), 0 when none does.
@@ -361,6 +357,7 @@ do
     for k = 0, CARDS.count - 1 do
       card_off(k)
     end
+    VRFW.page_dots.hide(DOT_LAYER)
   end
 
   -- Turns the shown section's page by `dir` (wraps round); true when it turned.

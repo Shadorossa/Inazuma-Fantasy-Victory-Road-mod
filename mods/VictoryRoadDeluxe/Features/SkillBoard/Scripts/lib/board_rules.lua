@@ -5,10 +5,12 @@ local u32 = VRFW.ids.unsigned
 
 local M = {}
 
---- The six move slots, then the Spirit row and the Mix row (slot numbers of the board's commands).
-M.MOVE_SLOTS, M.SPIRIT_SLOT, M.MIX_SLOT = 6, 7, 8
+--- The move slots, then the Spirit row and the Mix row (slot numbers of the board's commands): the card loadout
+--- VictoryRoadDeluxe declares (Features/PlayerSets/card_loadout.toml, VRFW.CardLoadout).
+local LOADOUT = VRFW.card_loadout.required("VictoryRoadDeluxe skill board")
+M.MOVE_SLOTS, M.SPIRIT_SLOT, M.MIX_SLOT = LOADOUT.moves, LOADOUT.spirit_slot, LOADOUT.mix_slot
 --- The Spirit part's slot names of the Spirit and Mix rows (Features/Spirit/Scripts/spirit_slots.lua keeps both rows).
-M.ROW_OF_SLOT = { [7] = "spirit", [8] = "mix" }
+M.ROW_OF_SLOT = { [M.SPIRIT_SLOT] = "spirit", [M.MIX_SLOT] = "mix" }
 --- The source code the board answers in the skill set provider's aura_from and mix_from (the board's own rows).
 M.SKILL_SET_SOURCE = 1
 --- The reason a picker create entry is refused with: the board screen makes the pair instead (the Spirit part's create flows).

@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "npc0260"  # npc0260
+id = "npc0260"
 
-[edit.moves]
-who00930 = 13  # Heart Beat
-whs00300 = 20  # Shine Drive
-who00790 = 30  # Criss-Cross
-whs00980 = 30  # Hellfire
-
-[[edit.cards]]
-id = "npc0260"  # FW/MF · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 262, control = 248, technique = 227, pressure = 190, physical = 184, intelligence = 201, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Heart_Beat" = 13,
+  "VR.Technique.Shine_Drive" = 20,
+  "VR.Technique.Criss_Cross" = 30,
+  "VR.Technique.Hellfire" = 30,
+}

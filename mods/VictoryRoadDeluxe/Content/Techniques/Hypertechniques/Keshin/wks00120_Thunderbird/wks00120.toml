@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000120"
-model = "k000120"
-auras = ["wks00120"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00120"
-kind = "armour"
-owner = 0x8ACB2988
-source = { spirit = "wks00120" }
-users = { characters = [0x8ACB2988] }
+[[edit]]
+id = "VR.Keshin.Thunderbird"
+points = { max = 200, technique_cost = 60, atk = 20 }
+effects = [
+  { long_shot_power = "+15%" },
+]

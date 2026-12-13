@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_0500"
-key = "evt_te_059084"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_050_010"
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whk00040 = 1, whk00150 = 1, whk00210 = 34, whd00140 = 45 }  # Shot Pocket, Rocket Kobushi, Blazing Knuckle, Defence Scan
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00140 = 1, who00130 = 24, whs00230 = 29, whs00290 = 65 }  # Defence Scan, Attack Scan, Psycho Shot, Kung Fu Header
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00140 = 1, whd00220 = 29, who00130 = 80, whs00180 = 90 }  # Defence Scan, About Face, Attack Scan, Patriot Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00140 = 1, whs00170 = 20, who00130 = 85, who00060 = 92 }  # Defence Scan, Dynamite Shot, Attack Scan, Rolling Hell
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00140 = 1, who00130 = 30, whs00230 = 76, whd00040 = 90 }  # Defence Scan, Attack Scan, Psycho Shot, Earthquake
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00140 = 1, whs00230 = 1, who00130 = 26, whs00020 = 78 }  # Defence Scan, Psycho Shot, Attack Scan, Twin Boost
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00210 = 1, whs00180 = 1, whd00140 = 25, whs00280 = 88 }  # Foul Offence, Patriot Shot, Defence Scan, Reflect Buster
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00130 = 1, whs00170 = 1, whd00140 = 25, whs00280 = 92 }  # Attack Scan, Dynamite Shot, Defence Scan, Reflect Buster
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00130 = 1, whs00230 = 1, whd00140 = 75, whd00090 = 89 }  # Attack Scan, Psycho Shot, Defence Scan, Shadow Stitch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00230 = 1, who00130 = 1, whd00140 = 27, whs00030 = 85 }  # Psycho Shot, Attack Scan, Defence Scan, Fire Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whs00180 = 1, who00130 = 1, whs00030 = 1, whd00140 = 38 }  # Patriot Shot, Attack Scan, Fire Tornado, Defence Scan
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00130 = 26, whs00230 = 38, whd00140 = 50, whs00320 = 79 }  # Attack Scan, Psycho Shot, Defence Scan, Back Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00130 = 1, whs00110 = 27, whd00050 = 35, whs00200 = 47 }  # Attack Scan, Meteor Attack, Quick Draw, Freeze Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00230 = 1, who00020 = 20, whd00140 = 30, whs00180 = 65 }  # Psycho Shot, Flurry Dash, Defence Scan, Patriot Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00180 = 1, whd00020 = 24, who00210 = 36, whs00270 = 78 }  # Patriot Shot, Killer Slide, Foul Offence, Utter Gutsiness Bat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00100 = 1, whd00140 = 24, whs00180 = 33, whd00010 = 47 }  # Sumo Stomp, Defence Scan, Patriot Shot, The Wall
+based_on = "VR.Team.Brainwashing"
+changes = [
+  { card = "VR.Character.Thomas_Feldt@IE1", level = "+10", techniques = { "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.Blazing_Knuckle" = 34, "VR.Technique.Defence_Scan" = 45 } },
+  { card = "VR.Character.Terry_Stronger@IE1", level = "+0", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 24, "VR.Technique.Psycho_Shot" = 29, "VR.Technique.Kung_Fu_Header" = 65 } },
+  { card = "VR.Character.Harry_Leading@IE1", level = "+0", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.About_Face" = 29, "VR.Technique.Attack_Scan" = 80, "VR.Technique.Patriot_Shot" = 90 } },
+  { card = "VR.Character.Philip_Marvel@IE1", level = "+0", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Dynamite_Shot" = 20, "VR.Technique.Attack_Scan" = 85, "VR.Technique.Rolling_Hell" = 92 } },
+  { card = "VR.Character.Noel_Good@IE1", level = "+0", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 30, "VR.Technique.Psycho_Shot" = 76, "VR.Technique.Earthquake" = 90 } },
+  { card = "VR.Character.Victor_Kind@IE1", level = "+0", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = 26, "VR.Technique.Twin_Boost" = 78 } },
+  { card = "VR.Character.Tyron_Rock@IE1", level = "+0", techniques = { "VR.Technique.Foul_Offence" = 1, "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Defence_Scan" = 25, "VR.Technique.Reflect_Buster" = 88 } },
+  { card = "VR.Character.Samuel_Buster@IE1", level = "+0", techniques = { "VR.Technique.Attack_Scan" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Technique.Defence_Scan" = 25, "VR.Technique.Reflect_Buster" = 92 } },
+  { card = "VR.Character.Francis_Tell@IE1", level = "+0", techniques = { "VR.Technique.Attack_Scan" = 1, "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Defence_Scan" = 75, "VR.Technique.Shadow_Stitch" = 89 } },
+  { card = "VR.Character.Jonathan_Seller@IE1", level = "+0", techniques = { "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Defence_Scan" = 27, "VR.Technique.Fire_Tornado" = 85 } },
+  { card = "VR.Character.Neil_Turner@IE1", level = "+8", techniques = { "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Defence_Scan" = 38 } },
+  { card = "VR.Character.Reg_Underwood@IE1", level = "+0", techniques = { "VR.Technique.Attack_Scan" = 26, "VR.Technique.Psycho_Shot" = 38, "VR.Technique.Defence_Scan" = 50, "VR.Technique.Back_Tornado" = 79 } },
+  { card = "VR.Character.Patrick_Stiller@IE1", level = "+0", techniques = { "VR.Technique.Attack_Scan" = 1, "VR.Technique.Meteor_Attack" = 27, "VR.Technique.Quick_Draw" = 35, "VR.Technique.Freeze_Shot" = 47 } },
+  { card = "VR.Character.Charles_Oughtry@IE1", level = "+0", techniques = { "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Flurry_Dash" = 20, "VR.Technique.Defence_Scan" = 30, "VR.Technique.Patriot_Shot" = 65 } },
+  { card = "VR.Character.Clive_Mooney@IE1", level = "+0", techniques = { "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Killer_Slide" = 24, "VR.Technique.Foul_Offence" = 36, "VR.Technique.Utter_Gutsiness_Bat" = 78 } },
+  { card = "VR.Character.Neil_Waters@IE1", level = "+0", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Defence_Scan" = 24, "VR.Technique.Patriot_Shot" = 33, "VR.Technique.The_Wall" = 47 } },
+]

@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hiro_Hughes"
+tags = ["beast", "striker"]
+
+[edit.model]
+colours = { hair = "#3F4158", face = "#F7E6CC", iris = "#A6615A", skin = "#F7E6CC" }
+
+[edit.param]
+stats = { kick = 346, control = 235, technique = 242, pressure = 204, physical = 158, intelligence = 212, agility = 188, freedom = 121 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Big_Bang_Slash" = 1,
+  "VR.Technique.Plasma_Ball" = 22,
+  "VR.Technique.In_Line_Stampede" = 31,
+  "VR.Technique.Snowstorm_Leopard" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Beast's Key Position",
+  es = "Posición clave de bestia",
+  fr = "Position clé de la bête",
+  de = "Schlüsselposition der Bestie",
+  it = "Posizione chiave della bestia",
+  pt = "Posição-chave de fera",
+  ja = "野獣の要所",
+  zh_hans = "野兽的关键位置",
+  zh_hant = "野獸的關鍵位置",
+}
+effects = { shot_power = "+5%", if = { zone = "rival_half" } }

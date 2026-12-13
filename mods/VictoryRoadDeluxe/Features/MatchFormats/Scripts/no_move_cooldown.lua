@@ -1,3 +1,4 @@
+-- vrfw: read_order = "Football", budget = 5000000
 
 local info = VRFW.logger("no_move_cooldown")
 local logged = false

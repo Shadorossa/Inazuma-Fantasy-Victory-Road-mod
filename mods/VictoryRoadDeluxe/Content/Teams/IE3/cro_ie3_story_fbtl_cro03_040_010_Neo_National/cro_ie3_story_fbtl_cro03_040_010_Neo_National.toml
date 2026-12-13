@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_0400"
-key = "evt_te_074243"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_040_010"
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whk00310 = 1, whk00230 = 1 }  # Drill Smasher, Infinite Wall
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whd00040 = 91, whd00180 = 82, who00150 = 148 }  # Earthquake, Harvest, Boost Glider
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 82, whd00390 = 91, whd00510 = 146 }  # Killer Slide, Double Cyclone, Mad Express
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 82, who00040 = 82, who00570 = 143 }  # Killer Slide, Illusory Ball, Echo Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00390 = 91, whd00020 = 82, whs00640 = 126 }  # Double Cyclone, Killer Slide, Double Wrath Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00220 = 82, whs00090 = 91, whs00500 = 107, whs00080 = 134 }  # Teleport Shot, Phantom Shot, Astro Break, Death Zone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00650 = 1, whs00030 = 91, whs00450 = 200 }  # Gungnir, Fire Tornado, Fireball Storm
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00160 = 82, whd00250 = 91, whs00370 = 136 }  # Afterimage, Clone Defence, Fire Rooster
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { who00040 = 82, whs00340 = 1, who00220 = 82, whs00650 = 1 }  # Illusory Ball, God Knows, Dash Storm, Gungnir
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs00700 = 91, whd00190 = 121, whs00810 = 136 }  # Ganymede Ray, Divine Stamp, Supernova
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00700 = 82, whs00260 = 91, whs00280 = 82, whk00410 = 131 }  # Ganymede Ray, Triangle Z, Reflect Buster, Wormhole
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs00310 = 91, whd00020 = 82, whd00370 = 82, whs00900 = 161 }  # Divine Arrows, Killer Slide, Planet Shield, God Break
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00040 = 91, whd00320 = 82, whd00180 = 82, whk00230 = 200 }  # Earthquake, Supreme Spin, Harvest, Infinite Wall
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00300 = 91, who00420 = 82, whs00770 = 144 }  # Beast Fang, Meteor Shower, Twin Boost F
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whs00260 = 91, whs00320 = 82, whd00130 = 82, whs00870 = 146 }  # Triangle Z, Back Tornado, Spinning Cut, Triple Boost
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs00280 = 91, who00410 = 82, whs00310 = 139 }  # Reflect Buster, Warp Drive, Divine Arrows
+based_on = "VR.Team.Neo_National"
+changes = [
+  { card = "VR.Character.Joseph_King@IE1", level = "+5", techniques = { "VR.Technique.Drill_Smasher" = 1, "VR.Technique.Infinite_Wall" = 1 } },
+  { card = "VR.Character.Zack_Cummings", level = "+3", techniques = { "VR.Technique.Earthquake" = 91, "VR.Technique.Harvest" = 82, "VR.Technique.Boost_Glider" = 148 } },
+  { card = "VR.Character.Argie_Bargie", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 82, "VR.Technique.Double_Cyclone" = 91, "VR.Technique.Mad_Express" = 146 } },
+  { card = "VR.Character.Alan_Master@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 82, "VR.Technique.Illusory_Ball" = 82, "VR.Technique.Echo_Ball" = 143 } },
+  { card = "VR.Character.Daniel_Hatch@IE1", level = "+0", techniques = { "VR.Technique.Double_Cyclone" = 91, "VR.Technique.Killer_Slide" = 82, "VR.Technique.Double_Wrath_Shot" = 126 } },
+  { card = "VR.Character.Johan_Tassman", level = "+0", techniques = { "VR.Technique.Teleport_Shot" = 82, "VR.Technique.Phantom_Shot" = 91, "VR.Technique.Astro_Break" = 107, "VR.Technique.Death_Zone" = 134 } },
+  { card = "c90000490_card", instead_of = "VR.Character.Neil_Turner@IE1", level = "+0", techniques = { "VR.Technique.Gungnir" = 1, "VR.Technique.Fire_Tornado" = 91, "VR.Technique.Fireball_Storm" = 200 } },
+  { card = "VR.Character.Sail_Bluesea", level = "+2", techniques = { "VR.Technique.Afterimage" = 82, "VR.Technique.Clone_Defence" = 91, "VR.Technique.Fire_Rooster" = 136 } },
+  { card = "VR.Character.Dave_Quagmire@IE3", level = "+5", techniques = { "VR.Technique.Illusory_Ball" = 82, "VR.Technique.God_Knows" = 1, "VR.Technique.Dash_Storm" = 82, "VR.Technique.Gungnir" = 1 } },
+  { card = "VR.Character.Wilbur_Watkins", level = "+4", techniques = { "VR.Technique.Ganymede_Ray" = 91, "VR.Technique.Divine_Stamp" = 121, "VR.Technique.Supernova" = 136 } },
+  { card = "VR.Character.Zeke_Valanche@IE3", level = "+0", techniques = { "VR.Technique.Ganymede_Ray" = 82, "VR.Technique.Triangle_Z" = 91, "VR.Technique.Reflect_Buster" = 82, "VR.Technique.Wormhole" = 131 } },
+  { card = "VR.Character.Henry_House", level = "+4", techniques = { "VR.Technique.Divine_Arrows" = 91, "VR.Technique.Killer_Slide" = 82, "VR.Technique.Planet_Shield" = 82, "VR.Technique.God_Break" = 161 } },
+  { card = "VR.Character.Mark_Hillvalley", level = "+0", techniques = { "VR.Technique.Earthquake" = 91, "VR.Technique.Supreme_Spin" = 82, "VR.Technique.Harvest" = 82, "VR.Technique.Infinite_Wall" = 200 } },
+  { card = "VR.Character.Ethan_Whitering", level = "+4", techniques = { "VR.Technique.Beast_Fang" = 91, "VR.Technique.Meteor_Shower" = 82, "VR.Technique.Twin_Boost_F" = 144 } },
+  { card = "VR.Character.Tyler_Murdock@IE1", level = "+3", techniques = { "VR.Technique.Triangle_Z" = 91, "VR.Technique.Back_Tornado" = 82, "VR.Technique.Spinning_Cut" = 82, "VR.Technique.Triple_Boost" = 146 } },
+  { card = "VR.Character.Jonas_Demetrius@IE1", level = "+4", techniques = { "VR.Technique.Reflect_Buster" = 91, "VR.Technique.Warp_Drive" = 82, "VR.Technique.Divine_Arrows" = 139 } },
+]

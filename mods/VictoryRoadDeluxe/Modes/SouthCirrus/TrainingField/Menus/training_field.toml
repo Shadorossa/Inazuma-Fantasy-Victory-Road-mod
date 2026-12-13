@@ -1,6 +1,5 @@
 type = "VRFW.Menu.NodeMenu"
 read_order = "TrainingField"
-schema = 1
 
 [[add]]
 id = "training_field"
@@ -8,113 +7,128 @@ handler = "VictoryRoadDeluxe.TrainingField.open_level"
 nodes = ["training_field"]
 # Each level is listed once its series' Chronicle match is won (difficulty 1); game = the level's final (X key rates).
 rows = [
-  { text = "victoryroaddeluxe_training_field_floor_1", unlock = "fbtl_cro01_040_010", game = "fbtl_cro01_130_010", levels = [1, 30] },     # IE1 Wild
-  { text = "victoryroaddeluxe_training_field_floor_2", unlock = "fbtl_cro02_090_010", game = "fbtl_cro02_200_010", levels = [31, 50] },    # IE2 Triple C (Osaka)
-  { text = "victoryroaddeluxe_training_field_floor_3", unlock = "fbtl_cro03_060_010", game = "fbtl_cro03_190_010", levels = [51, 70] },    # IE3 Knights of Queen
-  { text = "victoryroaddeluxe_training_field_floor_4", unlock = "fbtl_cro04_060_010", game = "fbtl_cro04_220_010", levels = [71, 90] },    # GO Royal Academy
-  { text = "victoryroaddeluxe_training_field_floor_5", unlock = "fbtl_cro05_230_010", game = "fbtl_cro05_240_010", levels = [91, 110] },   # CS Inazuma Japan Legend
-  { text = "victoryroaddeluxe_training_field_floor_6", unlock = "fbtl_cro06_070_010", game = "fbtl_cro06_160_010", levels = [111, 130] },  # Galaxy Storm Wolves
-  { text = "victoryroaddeluxe_training_field_floor_7", unlock = "fbtl_cro07_070_010", game = "fbtl_cro07_130_010", levels = [131, 150] },  # Ares Polaris
-  { text = "victoryroaddeluxe_training_field_floor_8", unlock = "fbtl_cro08_020_010", game = "fbtl_cro08_120_010", levels = [151, 200] },  # Orion Fallen Angels
+  { text = "victoryroaddeluxe_training_field_floor_1", unlock = "VR.Match.Wild", game = "VR.Match.Team_Ogre", levels = [1, 30] },     # IE1 Wild
+  { text = "victoryroaddeluxe_training_field_floor_2", unlock = "VR.Match.Super_Triple_C", game = "VR.Match.Dark_Emperors", levels = [31, 50] },    # IE2 Triple C (Osaka)
+  { text = "victoryroaddeluxe_training_field_floor_3", unlock = "VR.Match.Queens_Knights", game = "VR.Match.Graduation_Team_B", levels = [51, 70] },    # IE3 Knights of Queen
+  { text = "victoryroaddeluxe_training_field_floor_4", unlock = "VR.Match.Royal_Academy@GO1", game = "VR.Match.Demons_Horn", levels = [71, 90] },    # GO Royal Academy
+  { text = "victoryroaddeluxe_training_field_floor_5", unlock = "VR.Match.Inazuma_Legend_National", game = "VR.Match.The_Despairadoes", levels = [91, 110] },   # CS Inazuma Japan Legend
+  { text = "victoryroaddeluxe_training_field_floor_6", unlock = "VR.Match.Storm_Wolves", game = "VR.Match.Space_Rankers", levels = [111, 130] },  # Galaxy Storm Wolves
+  { text = "victoryroaddeluxe_training_field_floor_7", unlock = "VR.Match.Polestar_Academy_The_Storm_Rages_On", game = "VR.Match.Lunar_Prime_Academy_To_The_Top", levels = [131, 150] },  # Ares Polaris
+  { text = "victoryroaddeluxe_training_field_floor_8", unlock = "VR.Match.Fallen_Angels", game = "VR.Match.Orion_Eclipse", levels = [151, 200] },  # Orion Fallen Angels
 ]
 
 [[add.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_1"
-text.en = "Floor 1"
-text.es = "Planta 1"
-text.fr = "Étage 1"
-text.de = "Etage 1"
-text.it = "Piano 1"
-text.pt = "Andar 1"
-text.ja = "1F"
-text.zh_hans = "1层"
-text.zh_hant = "1層"
+text = {
+  en = "Floor 1",
+  es = "Planta 1",
+  fr = "Étage 1",
+  de = "Etage 1",
+  it = "Piano 1",
+  pt = "Andar 1",
+  ja = "1F",
+  zh_hans = "1层",
+  zh_hant = "1層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_2"
-text.en = "Floor 2"
-text.es = "Planta 2"
-text.fr = "Étage 2"
-text.de = "Etage 2"
-text.it = "Piano 2"
-text.pt = "Andar 2"
-text.ja = "2F"
-text.zh_hans = "2层"
-text.zh_hant = "2層"
+text = {
+  en = "Floor 2",
+  es = "Planta 2",
+  fr = "Étage 2",
+  de = "Etage 2",
+  it = "Piano 2",
+  pt = "Andar 2",
+  ja = "2F",
+  zh_hans = "2层",
+  zh_hant = "2層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_3"
-text.en = "Floor 3"
-text.es = "Planta 3"
-text.fr = "Étage 3"
-text.de = "Etage 3"
-text.it = "Piano 3"
-text.pt = "Andar 3"
-text.ja = "3F"
-text.zh_hans = "3层"
-text.zh_hant = "3層"
+text = {
+  en = "Floor 3",
+  es = "Planta 3",
+  fr = "Étage 3",
+  de = "Etage 3",
+  it = "Piano 3",
+  pt = "Andar 3",
+  ja = "3F",
+  zh_hans = "3层",
+  zh_hant = "3層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_4"
-text.en = "Floor 4"
-text.es = "Planta 4"
-text.fr = "Étage 4"
-text.de = "Etage 4"
-text.it = "Piano 4"
-text.pt = "Andar 4"
-text.ja = "4F"
-text.zh_hans = "4层"
-text.zh_hant = "4層"
+text = {
+  en = "Floor 4",
+  es = "Planta 4",
+  fr = "Étage 4",
+  de = "Etage 4",
+  it = "Piano 4",
+  pt = "Andar 4",
+  ja = "4F",
+  zh_hans = "4层",
+  zh_hant = "4層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_5"
-text.en = "Floor 5"
-text.es = "Planta 5"
-text.fr = "Étage 5"
-text.de = "Etage 5"
-text.it = "Piano 5"
-text.pt = "Andar 5"
-text.ja = "5F"
-text.zh_hans = "5层"
-text.zh_hant = "5層"
+text = {
+  en = "Floor 5",
+  es = "Planta 5",
+  fr = "Étage 5",
+  de = "Etage 5",
+  it = "Piano 5",
+  pt = "Andar 5",
+  ja = "5F",
+  zh_hans = "5层",
+  zh_hant = "5層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_6"
-text.en = "Floor 6"
-text.es = "Planta 6"
-text.fr = "Étage 6"
-text.de = "Etage 6"
-text.it = "Piano 6"
-text.pt = "Andar 6"
-text.ja = "6F"
-text.zh_hans = "6层"
-text.zh_hant = "6層"
+text = {
+  en = "Floor 6",
+  es = "Planta 6",
+  fr = "Étage 6",
+  de = "Etage 6",
+  it = "Piano 6",
+  pt = "Andar 6",
+  ja = "6F",
+  zh_hans = "6层",
+  zh_hant = "6層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_7"
-text.en = "Floor 7"
-text.es = "Planta 7"
-text.fr = "Étage 7"
-text.de = "Etage 7"
-text.it = "Piano 7"
-text.pt = "Andar 7"
-text.ja = "7F"
-text.zh_hans = "7层"
-text.zh_hant = "7層"
+text = {
+  en = "Floor 7",
+  es = "Planta 7",
+  fr = "Étage 7",
+  de = "Etage 7",
+  it = "Piano 7",
+  pt = "Andar 7",
+  ja = "7F",
+  zh_hans = "7层",
+  zh_hant = "7層",
+}
 
 [[add.embed.add]]
 id = "victoryroaddeluxe_training_field_floor_8"
-text.en = "Floor 8"
-text.es = "Planta 8"
-text.fr = "Étage 8"
-text.de = "Etage 8"
-text.it = "Piano 8"
-text.pt = "Andar 8"
-text.ja = "8F"
-text.zh_hans = "8层"
-text.zh_hant = "8層"
+text = {
+  en = "Floor 8",
+  es = "Planta 8",
+  fr = "Étage 8",
+  de = "Etage 8",
+  it = "Piano 8",
+  pt = "Andar 8",
+  ja = "8F",
+  zh_hans = "8层",
+  zh_hant = "8層",
+}

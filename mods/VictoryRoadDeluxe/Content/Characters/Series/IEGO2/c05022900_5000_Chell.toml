@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · wind
 [[edit]]
-id = "c05022900_5000"  # Chell
+id = "VR.Character.Chell@GO2_2"
 
-moves = [
-  { move = "whs02330", level = 1 },                         # Double Helix
-  { move = "whs00930", level = 2 },                         # Northern Impact
-  { move = "who00020", level = 32 },                        # Flurry Dash
-  { move = "who00750", level = 60 },                        # Frosticle
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00910", level = 1 },                         # Baihu
-]
+[edit.model]
+colours = { hair = "#9DC8D9", face = "#F1B67C", iris = "#EEA9AE", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c05022900_5000"  # FW/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 298, control = 244, technique = 212, pressure = 181, physical = 178, intelligence = 197, agility = 200, freedom = 164 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05022900_5000"
-hair = "#9DC8D9"
-face = "#F1B67C"
-iris = "#EEA9AE"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Helix" = 1,
+  "VR.Technique.Northern_Impact" = 2,
+  "VR.Technique.Flurry_Dash" = 32,
+  "VR.Technique.Frosticle" = 60,
+}
+spirit = { "VR.Keshin.Baihu" = 1 }

@@ -1,101 +1,35 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_1100_bb"
 name_text = "orion_eclipse"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s85g001"
+stadium_fallback = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
 stadium_image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx"
-tactics = ["wht30310", "wht10080", "wht30360"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s85g001", image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx", image_name = "ev_ch_s85g001_0416", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_1100"]
-roster = "exact"
+tactics = ["VR.Technique.Grid_Guard", "VR.Technique.Bond_Protocol", "VR.Technique.Veil_Of_Light"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night", image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx", image_name = "ev_ch_s85g001_0416", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Orion_Eclipse"]
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "orion_1100_kit"
-emblem = "em080012"
+emblem = "VR.Crest.Orion_Eclipse"
 skills = []
-stadium = "s85g001"
-
-[[add.member]]
-card = "c08120110"
-moves = { whk01600 = 1, whk01040 = 1, whk01030 = 1, whk01020 = 1, wap01002 = 1 }  # Shadow Shield, Psychlone, Gyro-Blocker, Negative Feedback, Keeper's Grit
-
-[[add.member]]
-slot = 10
-card = "c08120010"
-moves = ["whs00500", "whs01260", "who00410", "whs01350", "whs00500"]
-
-[[add.member]]
-slot = 9
-card = "c08120020"
-captain = true
-moves = { whs03060 = 1, whs03220 = 1, whs00880 = 1, whs00890 = 1, wap01001 = 1 }  # Orion's Shade, Shadow Swarm, Neo Galaxy, Assault Shot, Burning Overdrive
-
-[[add.member]]
-slot = 8
-card = "c08120030"
-moves = { who00420 = 1, whs01260 = 1, whd00270 = 1, whs00500 = 1 }  # Meteor Shower, Astro Gate, Heavy Mettle, Astro Break
-
-[[add.member]]
-slot = 6
-card = "c08120040"
-number = 8
-moves = { who00420 = 1, whs01260 = 1, whd00370 = 1, whs00280 = 1 }  # Meteor Shower, Astro Gate, Planet Shield, Reflect Buster
-
-[[add.member]]
-slot = 5
-card = "c08120050"
-number = 7
-moves = { whd00840 = 1, who00100 = 1, whs00140 = 1, who00420 = 1, wap01004 = 1 }  # Spatial Portal, Black Magic, Comet Shot, Meteor Shower, Elemental Catalyst
-
-[[add.member]]
-slot = 7
-card = "c08120060"
-number = 6
-moves = { whd00640 = 1, whd01110 = 1, whs01710 = 1, who00420 = 1, wap01003 = 1 }  # Vac Attack, Acrobotics, Snowstorm Leopard, Meteor Shower, Ironclad Guardian
-
-[[add.member]]
-slot = 4
-card = "c08120070"
-moves = { whd01310 = 1, whd01110 = 1, whs00200 = 1, who00430 = 1, wap01003 = 1 }  # Waterfall, Acrobotics, Freeze Shot, Southern Cross, Ironclad Guardian
-
-[[add.member]]
-slot = 1
-card = "c08120080"
-number = 4
-moves = { whd00840 = 1, who00250 = 1, whd00420 = 1, whd00370 = 1 }  # Spatial Portal, Deceptor Dribble, Asteroid Belt, Planet Shield
-
-[[add.member]]
-card = "c08120090"
-moves = { whd00060 = 1, who00790 = 1, whd00970 = 1, whs01170 = 1, wap01003 = 1 }  # Spider Web, Criss-Cross, Fractal Repeller, Gunshot, Ironclad Guardian
-
-[[add.member]]
-card = "c08120100"
-number = 2
-moves = { whd01310 = 1, who00730 = 1, whd00970 = 1, whs00140 = 1, wap01003 = 1 }  # Waterfall, Hey Presto, Fractal Repeller, Comet Shot, Ironclad Guardian
-
-[[add.member]]
-slot = 11
-card = "c08120120"
-number = 14
-moves = { whd00270 = 1, who00250 = 1, whd00300 = 1, whd00370 = 1 }  # Heavy Mettle, Deceptor Dribble, Gravitation, Planet Shield
-
-[[add.member]]
-card = "c08120130"
-number = 17
-moves = { who00410 = 1, whd00300 = 1, who00250 = 1, whd00380 = 1 }  # Warp Drive, Gravitation, Deceptor Dribble, Sigma Zone
-
-[[add.member]]
-card = "c08120140"
-number = 15
-moves = { who00410 = 1, who00250 = 1, who00480 = 1, whd00270 = 1 }  # Warp Drive, Deceptor Dribble, Field of Force, Heavy Mettle
-
-[[add.member]]
-slot = 19
-card = "c11807230"
-number = 0
+stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
+captain = "VR.Character.Jade_Beor"
+members = [
+  { card = "VR.Character.Procyon", techniques = { "VR.Technique.Shadow_Shield" = 1, "VR.Technique.Psychlone" = 1, "VR.Technique.Gyro_Blocker" = 1, "VR.Technique.Negative_Feedback" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Betelgeuse", slot = 10, techniques = [{ "VR.Technique.Astro_Break" = 1 }, { "VR.Technique.Astro_Gate" = 1 }, { "VR.Technique.Warp_Drive" = 1 }, { "VR.Technique.Dark_Matter" = 1 }, { "VR.Technique.Astro_Break" = 1 }] },
+  { card = "VR.Character.Jade_Beor", slot = 9, techniques = { "VR.Technique.Orions_Shade" = 1, "VR.Technique.Shadow_Swarm" = 1, "VR.Technique.Neo_Galaxy" = 1, "VR.Technique.Assault_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Rigel", slot = 8, techniques = { "VR.Technique.Meteor_Shower" = 1, "VR.Technique.Astro_Gate" = 1, "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Astro_Break" = 1 } },
+  { card = "VR.Character.Bellatrix@Orion", slot = 6, number = 8, techniques = { "VR.Technique.Meteor_Shower" = 1, "VR.Technique.Astro_Gate" = 1, "VR.Technique.Planet_Shield" = 1, "VR.Technique.Reflect_Buster" = 1 } },
+  { card = "VR.Character.Mintaka", slot = 5, number = 7, techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Comet_Shot" = 1, "VR.Technique.Meteor_Shower" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Alnilam", slot = 7, number = 6, techniques = { "VR.Technique.Vac_Attack" = 1, "VR.Technique.Acrobotics" = 1, "VR.Technique.Snowstorm_Leopard" = 1, "VR.Technique.Meteor_Shower" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Alnitak", slot = 4, techniques = { "VR.Technique.Waterfall" = 1, "VR.Technique.Acrobotics" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Saiph", slot = 1, number = 4, techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Asteroid_Belt" = 1, "VR.Technique.Planet_Shield" = 1 } },
+  { card = "VR.Character.Meissa", techniques = { "VR.Technique.Spider_Web" = 1, "VR.Technique.Criss_Cross" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Gunshot" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Tabit", number = 2, techniques = { "VR.Technique.Waterfall" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Comet_Shot" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Sirius", slot = 11, number = 14, techniques = { "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Planet_Shield" = 1 } },
+  { card = "VR.Character.Hatysa", number = 17, techniques = { "VR.Technique.Warp_Drive" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Sigma_Zone" = 1 } },
+  { card = "VR.Character.Kappa", number = 15, techniques = { "VR.Technique.Warp_Drive" = 1, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Heavy_Mettle" = 1 } },
+  { card = "VR.Character.Ray_Dark@Ares", slot = 19, number = 0 },
+]

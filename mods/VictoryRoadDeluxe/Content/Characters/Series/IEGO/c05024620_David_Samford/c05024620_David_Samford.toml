@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.David_Samford@GO1"
+tags = ["striker", "veteran"]
+
+[edit.base]
+birthday = { month = 5, day = 8 }
+
+[edit.model]
+colours = { hair = "#C9E5D7", face = "#E4A363", iris = "#E08434", skin = "#E4A363" }
+
+[edit.param]
+stats = { kick = 323, control = 263, technique = 290, pressure = 198, physical = 154, intelligence = 225, agility = 177, freedom = 105 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Gale_Dash" = 1,
+  "VR.Technique.Emperor_Penguin_No_2" = 1,
+  "VR.Technique.Emperor_Penguin_No_1" = 60,
+  "VR.Technique.Space_Penguin" = 70,
+}
+
+[edit.passive]
+name = {
+  en = "Emperor Penguin",
+  es = "Pingüino emperador",
+  fr = "Manchot empereur",
+  de = "Kaiserpinguin",
+  it = "Pinguino imperatore",
+  pt = "Pinguim-imperador",
+  ja = "皇帝ペンギン",
+  zh_hans = "皇帝企鹅",
+  zh_hant = "皇帝企鵝",
+}
+element = "forest"
+effects = { technique_power = "+15%", if = { technique = "VR.Technique.Emperor_Penguin_No_2" } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Penguin_Dash"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Penguin_Dash"

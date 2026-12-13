@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Terrell_Brightley"
+tags = ["brain", "wall"]
+
+[edit.model]
+colours = { hair = "#ACACAC", face = "#F8BD9B", iris = "#212F32", skin = "#F8BD9B" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 211, control = 185, technique = 158, pressure = 234, physical = 277, intelligence = 255, agility = 203, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Attack_Scan" = 13,
+  "VR.Technique.Super_Elastico" = 30,
+  "VR.Technique.Inazuma_1" = 30,
+  "VR.Technique.Megaton_Head" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Scanner Mind",
+  es = "Cabeza de escáner",
+  fr = "Tête de scanner",
+  de = "Scanner-Kopf",
+  it = "Testa da scanner",
+  pt = "Cabeça de scanner",
+  ja = "スキャナー頭脳",
+  zh_hans = "扫描头脑",
+  zh_hant = "掃描頭腦",
+}
+effects = { block_power = "+6%", if = { ball = "brain" } }

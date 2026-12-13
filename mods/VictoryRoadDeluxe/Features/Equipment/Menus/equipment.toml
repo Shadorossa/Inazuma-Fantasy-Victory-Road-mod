@@ -1,6 +1,5 @@
 type = "VRFW.Menu.ItemFilterSection"
 read_order = "Equipment"
-schema = 1
 
 # The equipment picker's and the shop's filter windows: four tabs after the game's attribute tab. The rows are answered
 # by VRFW's equipment facts (docs/framework/equipment-bonus.md, «Filter tabs»); a row that needs the list's player is
@@ -56,8 +55,6 @@ id = "effect"
 window = "equipment"
 menus = ["equip_menu", "shop_menu"]
 text = "VictoryRoadDeluxe.filter_section_effect"
-icon = "icon_list_tab_filter08"
-symbol = "filter_symbol08"
 serve = "CMND_VRFW_EQUIPMENT_ITEM_FILTER"
 rows = [
   { name = "stat", text = "VictoryRoadDeluxe.filter_row_effect_stat", test = "passive_block:Stat" },

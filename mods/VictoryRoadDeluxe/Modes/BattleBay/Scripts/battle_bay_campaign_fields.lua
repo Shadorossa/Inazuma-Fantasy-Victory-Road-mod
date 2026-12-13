@@ -1,3 +1,5 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"], after = "battle_bay_run_settings.lua"
+-- The Campaign's special-conditions fields, their order kept in the save slot
 -- Victory Road Deluxe, Battle Bay part: the Campaign's seven matches are played on special-conditions fields, the maps of the
 -- game's stadium gimmick table. The order is drawn once per Campaign and kept in the save slot, so a retried or reloaded
 -- match keeps its field.

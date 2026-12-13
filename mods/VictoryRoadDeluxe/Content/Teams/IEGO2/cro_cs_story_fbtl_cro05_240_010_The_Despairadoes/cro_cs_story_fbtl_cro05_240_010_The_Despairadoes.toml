@@ -1,95 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_2200"
-key = "evt_te_284693"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_240_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01010 = 48, whk01000 = 200, whk01040 = 200 }  # White Hole, Breath Taker, Psychlone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, whd00010 = 200, whk00990 = 200, who01040 = 200 }  # Floral Fiesta, The Wall, Stomper Stopper, Format Disk
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, who00780 = 200 }  # Floral Fiesta, Blast Mine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, whd00020 = 200, whk00410 = 200, who00670 = 200 }  # Floral Fiesta, Killer Slide, Wormhole, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01040 = 48, whk00830 = 200, whk00020 = 200 }  # Format Disk, Power Spike, Power Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01040 = 48, whd01090 = 48, whs01630 = 200 }  # Format Disk, Floral Fiesta, Brimstone Rain
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01040 = 48, whk00870 = 200, whd00830 = 200, whs01400 = 200 }  # Format Disk, Snakebite, Pincer Pinch, Doom Spear
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01040 = 48, whs01470 = 200, who00670 = 200, whd01040 = 200 }  # Format Disk, Doomsword Slash, Pyrokinetic, Asterocks
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01040 = 48, whs00500 = 200, who00080 = 200, whd00640 = 200 }  # Format Disk, Astro Break, Zigzag Spark, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02020 = 1, whd01040 = 200, whs02130 = 200 }  # Dimensional Deluge, Asterocks, Solar Nexus
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02150 = 48, whd01090 = 64, whd01030 = 200 }  # Flower Plower, Floral Fiesta, Magnetism
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_240_010"
-
-[[edit.member]]
-patch = true
-moves = { whk01010 = 48, whk01000 = 200, whk01040 = 200 }  # White Hole, Breath Taker, Psychlone
-aura = "wkk00960"
-
-[[edit.member]]
-slot = 2
-patch = true
-moves = { whd01090 = 48, who00780 = 200 }  # Floral Fiesta, Blast Mine
-aura = "wkd00060"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs02020 = 1, whd01040 = 200, whs02130 = 200 }  # Dimensional Deluge, Asterocks, Solar Nexus
-aura = "wks00970"
-
-[[edit.member]]
-patch = true
-moves = { whs02150 = 48, whd01090 = 64, whd01030 = 200 }  # Flower Plower, Floral Fiesta, Magnetism
-aura = "wks00220"
+based_on = "VR.Team.The_Despairadoes"
+changes = [
+  { card = "VR.Character.Lotus@GO2", level = "+0", techniques = { "VR.Technique.White_Hole" = 48, "VR.Technique.Breath_Taker" = 200, "VR.Technique.Psychlone" = 200 }, spirit = "VR.Keshin.Vritra" },
+  { card = "VR.Character.Magnol", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.The_Wall" = 200, "VR.Technique.Stomper_Stopper" = 200, "VR.Technique.Format_Disk" = 200 } },
+  { card = "VR.Character.Tulip@GO2", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Blast_Mine" = 200 }, spirit = "VR.Keshin.Judge" },
+  { card = "VR.Character.Argyr", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Killer_Slide" = 200, "VR.Technique.Wormhole" = 200, "VR.Technique.Pyrokinetic" = 200 } },
+  { card = "VR.Character.Viol", level = "+0", techniques = { "VR.Technique.Format_Disk" = 48, "VR.Technique.Power_Spike" = 200, "VR.Technique.Power_Shield" = 200 } },
+  { card = "VR.Character.Chamomile", level = "+0", techniques = { "VR.Technique.Format_Disk" = 48, "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Brimstone_Rain" = 200 } },
+  { card = "VR.Character.Laven", level = "+0", techniques = { "VR.Technique.Format_Disk" = 48, "VR.Technique.Snakebite" = 200, "VR.Technique.Pincer_Pinch" = 200, "VR.Technique.Doom_Spear" = 200 } },
+  { card = "VR.Character.Dandy", level = "+0", techniques = { "VR.Technique.Format_Disk" = 48, "VR.Technique.Doomsword_Slash" = 200, "VR.Technique.Pyrokinetic" = 200, "VR.Technique.Asterocks" = 200 } },
+  { card = "VR.Character.Orchid", level = "+0", techniques = { "VR.Technique.Format_Disk" = 48, "VR.Technique.Astro_Break" = 200, "VR.Technique.Zigzag_Spark" = 200, "VR.Technique.Vac_Attack" = 200 } },
+  { card = "VR.Character.Aster@GO2", level = "+0", techniques = { "VR.Technique.Dimensional_Deluge" = 1, "VR.Technique.Asterocks" = 200, "VR.Technique.Solar_Nexus" = 200 }, spirit = "VR.Keshin.Ashtaroth" },
+  { card = "VR.Character.Gentian@GO2", level = "+0", techniques = { "VR.Technique.Flower_Plower" = 48, "VR.Technique.Floral_Fiesta" = 64, "VR.Technique.Magnetism" = 200 }, spirit = "VR.Keshin.White_Queen" },
+]

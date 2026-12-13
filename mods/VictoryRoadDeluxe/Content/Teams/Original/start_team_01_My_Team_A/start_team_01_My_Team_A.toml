@@ -1,97 +1,18 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # --- Team 1 (start_team_01): 4-3-3 Delta ----------------------------------------------------------------------
-[[edit]]
-id = "start_team_01"
 formation = 0x937CAB03
-
-[[edit.member]]  # Art Pendragon · GK
-card = "c01003490"
-
-[[edit.member]]  # Paul Peabody · DF left
-card = "c01010930"
-
-[[edit.member]]  # Duncan Jump · DF centre-left
-card = "c01004550"
-
-[[edit.member]]  # Saul Dowd · DF centre-right
-card = "c01006070"
-
-[[edit.member]]  # Miles Ryan · DF right
-card = "c01007240"
-
-[[edit.member]]  # Rory Boomer · MF left
-card = "c01003150"
-
-[[edit.member]]  # Nev Erin · MF centre
-card = "c01004240"
-
-[[edit.member]]  # Christian Dear · MF right
-card = "c01003210"
-
-[[edit.member]]  # Balt Decker · FW left
-card = "c01003690"
-
-[[edit.member]]  # Victorio Cryptix · FW centre
-card = "c11600010"
-captain = true
-
-[[edit.member]]  # Sagaminator · FW right
-card = "c01010960"
-
-[[edit]]
-id = "start_team_01"
-
-[[edit.member]]  # Art Pendragon
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Paul Peabody
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Duncan Jump
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Saul Dowd
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Miles Ryan
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Rory Boomer
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Nev Erin
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Christian Dear
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Balt Decker
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Victorio Cryptix
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Sagaminator
-patch = true
-equipment = ["eq_sh110001"]
+captain = "VR.Character.Victorio_Cryptix@Victory_Road"
+changes = [
+  { card = "VR.Character.Art_Pendragon", instead_of = "VR.Character.Max_Scara", new = true, boots = "VR.Equipment.Plain_Boots" },  # Art Pendragon
+  { card = "VR.Character.Paul_Peabody", instead_of = "VR.Character.Stu_Hoofer", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Paul Peabody · DF left
+  { card = "VR.Character.Duncan_Jump", instead_of = "VR.Character.Bane_Marie", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Duncan Jump · DF centre-left
+  { card = "VR.Character.Saul_Dowd", instead_of = "VR.Character.Jan_Jared", new = true, boots = "VR.Equipment.Plain_Boots" },  # Saul Dowd · DF centre-right
+  { card = "VR.Character.Miles_Ryan", instead_of = "VR.Character.Will_Lusion", new = true, boots = "VR.Equipment.Plain_Boots" },  # Miles Ryan · DF right
+  { card = "VR.Character.Rory_Boomer", instead_of = "VR.Character.Ophelio_Albans", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Rory Boomer · MF left
+  { card = "VR.Character.Nev_Erin", instead_of = "VR.Character.Toadie_Fauna", new = true, boots = "VR.Equipment.Plain_Boots" },  # Nev Erin · MF centre
+  { card = "VR.Character.Christian_Dear", instead_of = "VR.Character.Olivia_Baker", new = true, boots = "VR.Equipment.Plain_Boots" },  # Christian Dear · MF right
+  { card = "VR.Character.Balt_Decker", instead_of = "VR.Character.Des_Eving", new = true, boots = "VR.Equipment.Plain_Boots" },  # Balt Decker · FW left
+  { card = "VR.Character.Victorio_Cryptix@Victory_Road", instead_of = "VR.Character.Roland_Lex", new = true, boots = "VR.Equipment.Plain_Boots" },  # Victorio Cryptix · FW centre
+  { card = "VR.Character.Sagaminator", instead_of = "VR.Character.Macha_Green", new = true, boots = "VR.Equipment.Plain_Boots" },  # Sagaminator · FW right
+]

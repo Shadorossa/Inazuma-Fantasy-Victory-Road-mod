@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Darkness"
+name = {
+  en = "Darkness",
+  es = "Oscuridad",
+  fr = "Ténèbres",
+  de = "Finsternis",
+  it = "Oscurità",
+  pt = "Escuridão",
+  ja = "闇",
+  zh_hans = "黑暗",
+  zh_hant = "黑暗",
+}
+element = "forest"
+
+[[add.tier]]
+worn = 2
+stats = { technique = 8 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+4%", if = { technique = { element = "forest" } } } }

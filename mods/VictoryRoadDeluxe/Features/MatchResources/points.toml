@@ -1,7 +1,6 @@
 type = "VRFW.Game.Code"
 # The keshin, armour and totem pools (Scripts/spirit_pools.lua): the game records they read and the HUD commands (the free
 # start of a pool aura is the plates' own: points_rules.toml start_gate_applies, docs/framework/extra-slot.md §9).
-schema = 2
 
 # The game's match actor and match unit records, as the game profile lays them out.
 [[VRFW.Struct]]
@@ -21,15 +20,3 @@ handler = "VictoryRoadDeluxe.Points.Peg"
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_POINTS_PEG_INFO"
 handler = "VictoryRoadDeluxe.Points.PegInfo"
-
-# Takes no argument and answers ok, then whether the PEG, SP and PE parts are on.
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_POINTS_ACTIVE_PARTS"
-handler = "VictoryRoadDeluxe.Points.ActiveParts"
-
-# Takes no argument: true, then the crc of every match HUD layer to keep hidden (graft
-# victoryroaddeluxe_points_hyper_gauge hides them): `hidden_layers` of [config.hud_hidden_layers] while the PEG, SP and
-# PE parts all run, `no_hyper_layers` in a match without hyper states; false when none; nothing before the match start.
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_POINTS_HUD_HIDDEN_LAYERS"
-handler = "VictoryRoadDeluxe.Points.HudHiddenLayers"

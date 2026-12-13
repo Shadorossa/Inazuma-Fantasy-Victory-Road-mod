@@ -21,16 +21,18 @@ if VictoryRoadDeluxe.miximax_scene_skip == nil then
     return false
   end
 
-  -- frame-calls: loop left: asks the scene state (one VRFW command) each frame until a scene is skipped once; the keys are read only while a scene plays and only in a frame with input news
+  -- frame-calls: loop left: asks the scene state (one VRFW command) each frame; the keys are read only while a scene
+  -- plays and only in a frame with input news. `done` holds one skip per scene: it is cleared once no scene is pending,
+  -- so the next scene of the session can be skipped too (the menu VM, and this table, outlive one scene).
   VRFW.host.wrap_once("Step", "VictoryRoadDeluxe.miximax_scene_skip", function(previous, ...)
-    if not Skip.done then
-      local ok, pending = VRFW.host.try_command(Skip.STATE)
-      if ok and pending == true and pressed() then
-        Skip.done = true
-        local ok_skip, r = VRFW.host.try_menu_command(Skip.EVENT_SKIP)
-        logger = logger or VRFW.logger.new("VictoryRoadDeluxe")
-        logger("miximax scene", "A pressed: skip", tostring(ok_skip), tostring(r))
-      end
+    local ok, pending = VRFW.host.try_command(Skip.STATE)
+    if not (ok and pending == true) then
+      Skip.done = false
+    elseif not Skip.done and pressed() then
+      Skip.done = true
+      local ok_skip, r = VRFW.host.try_menu_command(Skip.EVENT_SKIP)
+      logger = logger or VRFW.logger.new("VictoryRoadDeluxe")
+      logger("miximax scene", "A pressed: skip", tostring(ok_skip), tostring(r))
     end
     return previous(...)
   end)

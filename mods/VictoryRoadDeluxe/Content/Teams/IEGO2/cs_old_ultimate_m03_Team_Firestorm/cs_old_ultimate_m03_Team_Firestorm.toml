@@ -1,105 +1,37 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Equipo Fuego (cs_07, 3DS team 3F3BAEFB; template tm_cro_legend_GO2_01)
-[[add]]
-based_on = "tm_cro_legend_GO2_01"
-level = 118
-series = "GO2"
-kit = "IE3_red_matador"  # Red Matador Kit: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "Team Firestorm", es = "Equipo Fuego", ja = "チームファイア" }
-short = { all = "Team Firestorm", es = "Equipo Fuego", ja = "チームファイア" }
-emblem = "VictoryRoadDeluxe.cs_old_ultimate_m03"
-
-[[add.member]]
-player = "c02020810"  # Grent
-number = 1
-moves = { whk00840 = 1, whk00760 = 1, whd00830 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c02027730"  # Mat Halled
-number = 2
-moves = { whd00740 = 1, whd01080 = 1, who01010 = 1 }
-
-[[add.member]]
-player = "c02024040"  # Hurley Kane
-number = 3
-moves = { whs00990 = 1, whd00750 = 1, whs01640 = 1, whd00800 = 1 }
-
-[[add.member]]
-player = "c02027650"  # Alan Sumner
-number = 4
-moves = { whd00850 = 1, whd00890 = 1 }
-
-[[add.member]]
-player = "c02022470"  # Lean
-number = 5
-moves = { whs01510 = 1, who00790 = 1 }
-
-[[add.member]]
-player = "c04017470"  # Ethan Whitering
-number = 6
-moves = { whs01510 = 1, who00870 = 1 }
-
-[[add.member]]
-player = "c02026320"  # Alexis Watchorn
-number = 7
-moves = { whs01460 = 1, whk00740 = 1, whs00990 = 1 }
-
-[[add.member]]
-player = "c02026990"  # Daryl Floor
-number = 8
-moves = { whs01510 = 1, who00740 = 1, whs01740 = 1, whd00240 = 1 }
-
-[[add.member]]
-player = "c02027780"  # Irving Gusher
-number = 9
-moves = { whs00270 = 1, whs01460 = 1, whs01750 = 1 }
-
-[[add.member]]
-player = "c02021510"  # Xene
-number = 10
-moves = { whs00510 = 1, who00770 = 1, who00430 = 1 }
-
-[[add.member]]
-player = "c01000100"  # Axel Blaze
-number = 11
-moves = { whs00030 = 1, whs01180 = 1 }
-
-[[add.member]]
-player = "c02025330"  # Cole Stoaker
-number = 12
-moves = { whk00760 = 1, whk01080 = 1, whd01080 = 1 }
-
-[[add.member]]
-player = "c02028510"  # Ted Autumn
-number = 13
-moves = { whk00760 = 1, whk01060 = 1 }
-
-[[add.member]]
-player = "c02026800"  # Beata Pummel
-number = 14
-moves = { whs01740 = 1, who00720 = 1, whs02110 = 1 }
-
-[[add.member]]
-player = "c02026250"  # Sable Tatter
-number = 15
-moves = { whs01600 = 1, who00170 = 1, who00300 = 1, whs02240 = 1 }
-
-[[add.member]]
-player = "c02026150"  # Flora Summars
-number = 16
-moves = { whs01570 = 1, who00970 = 1, whs02000 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "cs_old_ultimate_m03"
+based_on = "VR.Team.Owari_Allstars"
+level = 118
+kit = "VR.Kit.Red_Matador"  # Red Matador Kit: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
+name = {
+  all = "Team Firestorm",
+  es = "Equipo Fuego",
+  ja = "チームファイア",
+}
+short = {
+  all = "Team Firestorm",
+  es = "Equipo Fuego",
+  ja = "チームファイア",
+}
+captain = "VR.Character.Grent"
+members = [
+  { card = "VR.Character.Grent", techniques = { "VR.Technique.Shot_Stopper" = 1, "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Pincer_Pinch" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Mat_Halled", techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Swallow_Counter" = 1 } },
+  { card = "VR.Character.Hurley_Kane@IE2", techniques = { "VR.Technique.The_Typhoon" = 1, "VR.Technique.Whirlpool" = 1, "VR.Technique.Flying_Fish" = 1, "VR.Technique.Killer_Whale" = 1 } },
+  { card = "VR.Character.Alan_Sumner", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Great_Wall" = 1 } },
+  { card = "VR.Character.Lean", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Criss_Cross" = 1 } },
+  { card = "VR.Character.Ethan_Whitering", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Acrobatic_Keep" = 1 } },
+  { card = "VR.Character.Alexis_Watchorn", techniques = { "VR.Technique.Zephyr_Shot" = 1, "VR.Technique.Anchors_Aweigh" = 1, "VR.Technique.The_Typhoon" = 1 } },
+  { card = "VR.Character.Daryl_Floor", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Rainbow_Bubble_Burst" = 1, "VR.Technique.Land_Of_Ice" = 1 } },
+  { card = "VR.Character.Irving_Gusher", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Zephyr_Shot" = 1, "VR.Technique.Dragons_Tail" = 1 } },
+  { card = "VR.Character.Xene", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Southern_Cross" = 1 } },
+  { card = "VR.Character.Axel_Blaze@IE1", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Fireball_Screw" = 1 } },
+  { card = "VR.Character.Cole_Stoaker", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Dust_Devil" = 1, "VR.Technique.Overnight_Fortress" = 1 } },
+  { card = "VR.Character.Ted_Autumn", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Rotary_Sander" = 1 } },
+  { card = "VR.Character.Beata_Pummel", techniques = { "VR.Technique.Rainbow_Bubble_Burst" = 1, "VR.Technique.Dragster" = 1, "VR.Technique.Falling_Planet" = 1 } },
+  { card = "VR.Character.Sable_Tatter", techniques = { "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Dough_Ray_Me" = 1 } },
+  { card = "VR.Character.Flora_Summars", techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Asteride" = 1 } },
+]
 card_moves = 4

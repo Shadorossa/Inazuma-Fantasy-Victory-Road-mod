@@ -1,99 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie3_1500_bb"
 name_text = "the_kingdom"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s61g001"
+stadium_fallback = "VR.Stadium.Sea_Turtle_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s61g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "s61g001", image = "ev_chronicle_img/ev_ch_s61g001_0101.g4tx", image_name = "ev_ch_s61g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie3_1500"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Sea_Turtle_Stadium", image = "ev_chronicle_img/ev_ch_s61g001_0101.g4tx", image_name = "ev_ch_s61g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.The_Kingdom"]
 description = 0
 formation = 0x937CAB03
-kit = "IE3_the_kingdom"
-emblem = "em030055"
-tactics = ["wht30110", "wht30350", "wht30200"]
+kit = "VR.Kit.The_Kingdom"
+emblem = "VR.Crest.The_Kingdom"
+tactics = ["VR.Technique.Amazon_Wave", "VR.Technique.Line_Dancing", "VR.Technique.Upsy_Daisy"]
 skills = []
-stadium = "s61g001"
-
-[[add.member]]
-card = "c03031810"
-moves = { whk00640 = 1, whk00160 = 1, whs00330 = 1, who00390 = 1 }  # Capoeira Grab, Wild Claw, Tarzan Kick, Mole Shuffle
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03031820"
-moves = { whd00660 = 1, who00230 = 1, whd00410 = 1, who00630 = 1 }  # Rolling Slide, Moonsault, Flame Dance, Ultra Moon
-
-[[add.member]]
-card = "c03031830"
-moves = { whd00310 = 1, whs00520 = 1, whd00180 = 1, who00080 = 1 }  # Dual Storm, Acrobat Bomber, Harvest, Zigzag Spark
-
-[[add.member]]
-slot = 4
-card = "c03031840"
-number = 4
-moves = { whd00660 = 1, whd00210 = 1, whd00010 = 1, who00560 = 1 }  # Rolling Slide, Blade Attack, The Wall, Super Elastico
-
-[[add.member]]
-slot = 3
-card = "c03031850"
-number = 5
-moves = { who00280 = 1, whd00340 = 1, whs00320 = 1 }  # Three-Legged Rush, Volcano Cut, Back Tornado
-
-[[add.member]]
-slot = 5
-card = "c03031860"
-moves = { whd00660 = 1, who00080 = 1, who00530 = 1 }  # Rolling Slide, Zigzag Spark, Wind God's Dance
-
-[[add.member]]
-card = "c03031870"
-moves = { whs00300 = 1, who00260 = 1, who00450 = 1, whs00920 = 1 }  # Shine Drive, Invisible Fake, Big Fan, Steeple Shot
-
-[[add.member]]
-card = "c03031880"
-moves = { whs00300 = 1, who00560 = 1, who00050 = 1, whs00250 = 1 }  # Shine Drive, Super Elastico, Dash Accelerator, Run Ball Run
-
-[[add.member]]
-card = "c03031890"
-moves = { whs00780 = 1, who00560 = 1, who00430 = 1, whs00520 = 1 }  # Double Tornado, Super Elastico, Southern Cross, Acrobat Bomber
-
-[[add.member]]
-card = "c03031900"
-captain = true
-moves = { whs01090 = 1, who00560 = 1, whs00130 = 1, wap01004 = 1 }  # Samba Strike, Super Elastico, Spinning Shot, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03031910"
-moves = { whs00300 = 1, who00180 = 1, whs01090 = 1, who00560 = 1 }  # Shine Drive, Whirlwind Cut, Samba Strike, Super Elastico
-
-[[add.member]]
-card = "c03031920"
-moves = { whk00320 = 1, whk00260 = 1, whk00640 = 1, whk00250 = 1 }  # Clone Block, Fireball Head, Capoeira Grab, Utter Gutsiness Catch
-
-[[add.member]]
-card = "c03031930"
-moves = { whd00250 = 1, whd00140 = 1, whs00800 = 1 }  # Clone Defence, Defence Scan, Security Shot
-
-[[add.member]]
-card = "c03031940"
-moves = { whd00250 = 1, whd00290 = 1, whd00660 = 1, whd00190 = 1 }  # Clone Defence, Photon Crash, Rolling Slide, Divine Stamp
-
-[[add.member]]
-card = "c03031950"
-moves = { whs00780 = 1, who00280 = 1, who00070 = 1, whd00660 = 1 }  # Double Tornado, Three-Legged Rush, Scorching Tackle, Rolling Slide
-
-[[add.member]]
-card = "c03031960"
-moves = { whs00300 = 1, whs00550 = 1, who00320 = 1, who00560 = 1 }  # Shine Drive, Gyro Head, Bubble Gum, Super Elastico
-
-[[add.member]]
-slot = 19
-card = "c11803090"
-number = 0
+stadium = "VR.Stadium.Sea_Turtle_Stadium"
+captain = "VR.Character.Mac_Robingo"
+members = [
+  { card = "VR.Character.Falcao_Da_Silva", techniques = { "VR.Technique.Capoeira_Grab" = { level = 1, grade = 1 }, "VR.Technique.Wild_Claw" = 1, "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Mole_Shuffle" = 1 } },
+  { card = "VR.Character.Carlos_Lagarto", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Moonsault" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Antonio_Bagre", techniques = { "VR.Technique.Dual_Storm" = 1, "VR.Technique.Acrobat_Bomber" = 1, "VR.Technique.Harvest" = 1, "VR.Technique.Zigzag_Spark" = 1 } },
+  { card = "VR.Character.Monstro_Ximenes", slot = 4, number = 4, techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Super_Elastico" = 1 } },
+  { card = "VR.Character.Formiga_Clemens", slot = 3, number = 5, techniques = { "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Back_Tornado" = 1 } },
+  { card = "VR.Character.Presa_Passos", slot = 5, techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Borboleta_Barboza", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Steeple_Shot" = 1 } },
+  { card = "VR.Character.Coruja_Cerezo", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Run_Ball_Run" = 1 } },
+  { card = "VR.Character.Leonardo_Almeida", techniques = { "VR.Technique.Double_Tornado" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Acrobat_Bomber" = 1 } },
+  { card = "VR.Character.Mac_Robingo", techniques = { "VR.Technique.Samba_Strike" = { level = 1, grade = 1 }, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Spinning_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Gato_Carvalho", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Samba_Strike" = 1, "VR.Technique.Super_Elastico" = 1 } },
+  { card = "VR.Character.Xavier_Ribeiro", techniques = { "VR.Technique.Clone_Block" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Capoeira_Grab" = 1, "VR.Technique.Utter_Gutsiness_Catch" = 1 } },
+  { card = "VR.Character.Ulisses_Nogueira", techniques = { "VR.Technique.Clone_Defence" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Security_Shot" = 1 } },
+  { card = "VR.Character.Gervasio_Oliveira", techniques = { "VR.Technique.Clone_Defence" = 1, "VR.Technique.Photon_Crash" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Tigre_Mendes", techniques = { "VR.Technique.Double_Tornado" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Rolling_Slide" = 1 } },
+  { card = "VR.Character.Grillo_Santos", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Gyro_Head" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Super_Elastico" = 1 } },
+  { card = "VR.Character.Zoolan_Rice", slot = 19, number = 0 },
+]

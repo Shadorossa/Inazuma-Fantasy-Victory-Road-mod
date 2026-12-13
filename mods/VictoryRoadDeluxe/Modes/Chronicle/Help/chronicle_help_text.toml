@@ -1,0 +1,64 @@
+type = "VRFW.Game.Text"
+read_order = "Chronicle"
+# The texts of chronicle_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_chronicle_title"
+text = {
+  en = "Modes: Chronicle and Taisen Route",
+  es = "Modos: Crónica y Ruta Taisen",
+  fr = "Modes : Chronique et Route Taisen",
+  de = "Modi: Chronik und Taisen-Route",
+  it = "Modalità: Cronache e Rotta Taisen",
+  pt = "Modos: Crônica e Rota Taisen",
+  ja = "モード：クロニクルと対戦ルート",
+  zh_hans = "模式：编年史与对战路线",
+  zh_hant = "模式：編年史與對戰路線",
+}
+
+[[add]]
+id = "help_chronicle_body"
+variant = 0
+text = {
+  en = "A Taisen Route is a board of tiles inside Chronicle: matches and chests joined by paths.\nA tile opens when a tile joined to it is done. If you lose, just try again.\nYou open a route from a node of the Chronicle board.",
+  es = "Una Ruta Taisen es un tablero de casillas dentro de Crónica: partidos y cofres unidos por caminos.\nUna casilla se abre al completar otra unida a ella. Si pierdes, vuelve a intentarlo.\nUna ruta se abre desde un punto del tablero de Crónica.",
+  fr = "Une Route Taisen est un plateau de cases dans Chronique : matchs et coffres reliés par des chemins.\nUne case s'ouvre quand une case reliée est finie. Si tu perds, réessaie.\nUne route s'ouvre depuis un point du plateau de Chronique.",
+  de = "Eine Taisen-Route ist ein Feld aus Kacheln in der Chronik: Spiele und Truhen, durch Wege verbunden.\nEine Kachel öffnet sich, wenn eine verbundene erledigt ist. Verloren? Einfach nochmal.\nEine Route öffnest du an einem Punkt des Chronik-Bretts.",
+  it = "Una Rotta Taisen è un tabellone di caselle dentro le Cronache: partite e forzieri uniti da percorsi.\nUna casella si apre quando ne completi una collegata. Se perdi, riprova.\nUna rotta si apre da un punto del tabellone delle Cronache.",
+  pt = "Uma Rota Taisen é um tabuleiro de casas dentro da Crônica: partidas e baús ligados por caminhos.\nUma casa abre quando você completa outra ligada a ela. Se perder, tente de novo.\nUma rota abre a partir de um ponto do tabuleiro da Crônica.",
+  ja = "対戦ルートはクロニクルの中のマス目のボード。試合と宝箱が道でつながっている。\nつながったマスをクリアすると次のマスが開く。負けてもやり直せる。\nルートはクロニクルのボードの地点から開く。",
+  zh_hans = "对战路线是编年史里的格子棋盘：比赛和宝箱由道路相连。\n完成相连的格子后，下一格就会打开。输了可以再试。\n路线从编年史棋盘上的地点打开。",
+  zh_hant = "對戰路線是編年史裡的格子棋盤：比賽和寶箱由道路相連。\n完成相連的格子後，下一格就會打開。輸了可以再試。\n路線從編年史棋盤上的地點打開。",
+}
+
+[[add]]
+id = "help_chronicle_body"
+variant = 1
+text = {
+  en = "Each win gives a rank: S for 5 or more goals without conceding, A for 3 or more without conceding, B for any other win.\nThe route's rank is the average of its matches.\nA chest pays once per save; with a full bag it waits for later.",
+  es = "Cada victoria da un rango: S si marcas 5 o más sin encajar, A si marcas 3 o más sin encajar, B en otra victoria.\nEl rango de la ruta es la media de sus partidos.\nUn cofre paga una sola vez por partida guardada; con la bolsa llena se queda para más tarde.",
+  fr = "Chaque victoire donne un rang : S avec 5 buts ou plus sans en encaisser, A avec 3 ou plus sans en encaisser, B pour une autre victoire.\nLe rang de la route est la moyenne de ses matchs.\nUn coffre paie une seule fois par sauvegarde ; sac plein, il attend.",
+  de = "Jeder Sieg gibt einen Rang: S bei 5 oder mehr Toren ohne Gegentor, A bei 3 oder mehr ohne Gegentor, B bei jedem anderen Sieg.\nDer Rang der Route ist der Schnitt ihrer Spiele.\nEine Truhe zahlt einmal pro Spielstand; bei voller Tasche wartet sie.",
+  it = "Ogni vittoria dà un grado: S con 5 gol o più senza subirne, A con 3 o più senza subirne, B per le altre vittorie.\nIl grado della rotta è la media delle sue partite.\nUn forziere paga una sola volta per salvataggio; con la borsa piena aspetta.",
+  pt = "Cada vitória dá um rank: S com 5 gols ou mais sem sofrer, A com 3 ou mais sem sofrer, B em outra vitória.\nO rank da rota é a média das suas partidas.\nUm baú paga uma vez por save; com a bolsa cheia, ele espera.",
+  ja = "勝つとランクがつく。無失点で5点以上はS、無失点で3点以上はA、それ以外の勝ちはB。\nルートのランクは試合の平均。\n宝箱はセーブごとに1回だけ。バッグが満杯なら後で受け取れる。",
+  zh_hans = "每次胜利都有评级：零失球进5球以上为S，零失球进3球以上为A，其他胜利为B。\n路线评级是其比赛的平均。\n宝箱每个存档只给一次；背包满时会留到之后。",
+  zh_hant = "每次勝利都有評級：零失球進5球以上為S，零失球進3球以上為A，其他勝利為B。\n路線評級是其比賽的平均。\n寶箱每個存檔只給一次；背包滿時會留到之後。",
+}
+
+[[add]]
+id = "help_chronicle_body"
+variant = 2
+text = {
+  en = "Once you win a piece's Heroic battle, <CMD_FUNCR1:11> turns that row into the Deluxe battle: a level 100 rival.\nOn a Chronicle battle you have not won yet, «Auto-complete battle» counts it as won without playing, but gives no match rewards.",
+  es = "Cuando ganas la batalla heroica de una pieza, <CMD_FUNCR1:11> cambia esa fila a la batalla deluxe: un rival de nivel 100.\nEn una batalla de Crónica que aún no has ganado, «Autocompletar batalla» la da por ganada sin jugarla, pero sin los premios del partido.",
+  fr = "Une fois la bataille héroïque d'une pièce gagnée, <CMD_FUNCR1:11> change cette ligne en bataille deluxe : un rival de niveau 100.\nSur une bataille de Chronique pas encore gagnée, «Terminer le match automatiquement» la compte gagnée sans la jouer, mais sans les récompenses du match.",
+  de = "Hast du den Heldenkampf eines Teils gewonnen, macht <CMD_FUNCR1:11> die Zeile zum Deluxe-Kampf: ein Gegner auf Stufe 100.\nBei einem noch nicht gewonnenen Chronik-Kampf zählt «Kampf automatisch abschließen» ihn als gewonnen, aber ohne Spielbelohnungen.",
+  it = "Dopo aver vinto la battaglia eroica di un pezzo, <CMD_FUNCR1:11> cambia quella riga nella battaglia deluxe: un rivale di livello 100.\nSu una battaglia delle Cronache non ancora vinta, «Completa automaticamente» la conta vinta senza giocarla, ma senza i premi della partita.",
+  pt = "Depois de vencer a batalha heroica de uma peça, <CMD_FUNCR1:11> troca essa linha pela batalha deluxe: um rival de nível 100.\nNuma batalha da Crônica ainda não vencida, «Completar automaticamente» a conta como vencida sem jogar, mas sem os prêmios da partida.",
+  ja = "ピースのヒロイックバトルに勝つと、<CMD_FUNCR1:11>でその行がデラックスバトル（レベル100の相手）に切り替わる。\nまだ勝っていないクロニクルバトルは「試合を自動完了」で勝ち扱いにできるが、試合の報酬はもらえない。",
+  zh_hans = "赢下某个棋子的英雄对战后，<CMD_FUNCR1:11>可把该行切换为豪华对战：100级的对手。\n还没赢过的编年史对战可用“自动完成比赛”算作胜利，但没有比赛奖励。",
+  zh_hant = "贏下某個棋子的英雄對戰後，<CMD_FUNCR1:11>可把該行切換為豪華對戰：100級的對手。\n還沒贏過的編年史對戰可用「自動完成比賽」算作勝利，但沒有比賽獎勵。",
+}

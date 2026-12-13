@@ -1,4 +1,4 @@
--- lua_patch.scope: every (attaches its notice to the skill board at load)
+-- lua_patch.scope: menus (attaches its notice to the skill board at load)
 
 -- The «Mix partner left the club» notices (Features/Spirit/Scripts/partner_gone.lua): an OK window per forgotten Mix pair, shown once by the skill board or the team dock.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}

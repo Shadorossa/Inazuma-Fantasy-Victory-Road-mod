@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05020500_5000"  # Alpha
+id = "VR.Character.Alpha@GO2_2"
 
-moves = [
-  { move = "whs01950", level = 7 },                         # Spin Meister
-  { move = "who00780", level = 12 },                        # Blast Mine
-  { move = "whs02030", level = 36 },                        # Gaussian Goal
-  { move = "whs02280", level = 67 },                        # Omega Assault
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00610", level = 1 },                         # Feng Huang
-]
+[edit.model]
+colours = { hair = "#A87C8B", face = "#F8C79C", iris = "#5D504E", skin = "#F8C79C" }
 
-[[edit.cards]]
-id = "c05020500_5000"  # FW/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 302, control = 258, technique = 254, pressure = 213, physical = 158, intelligence = 232, agility = 193, freedom = 176 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05020500_5000"
-hair = "#A87C8B"
-face = "#F8C79C"
-iris = "#5D504E"
-skin = "#F8C79C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Spin_Meister" = 7,
+  "VR.Technique.Blast_Mine" = 12,
+  "VR.Technique.Gaussian_Goal" = 36,
+  "VR.Technique.Omega_Assault" = 67,
+}
+spirit = { "VR.Keshin.Feng_Huang" = 1 }

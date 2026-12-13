@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Night_Creatures"
+category = "zone"
+name = {
+  en = "Creatures of the Night",
+  es = "Criaturas de la noche",
+  fr = "Créatures de la nuit",
+  de = "Kreaturen der Nacht",
+  it = "Creature della notte",
+  pt = "Criaturas da noite",
+  ja = "[夜/よる]の[眷属/けんぞく]",
+  zh_hans = "暗夜生灵",
+  zh_hant = "暗夜生靈",
+}
+icon = ["VR.Crest.Lunar_Howl", "VR.Crest.Nosfanatica"]
+requires = { pool = ["VR.BelongTeam.Lunar_Howl", "VR.BelongTeam.Nosfanatica"] }
+effects = {
+    main = [
+        { focus_df = "+10%", if = { zone = "rival_half" } },
+        { team_at_df = "+2%", if = { half = 2 } },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

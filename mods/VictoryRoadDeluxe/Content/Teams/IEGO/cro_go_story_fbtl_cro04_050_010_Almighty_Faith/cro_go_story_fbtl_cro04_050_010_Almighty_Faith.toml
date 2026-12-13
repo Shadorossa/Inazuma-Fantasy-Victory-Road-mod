@@ -1,109 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0500"
-key = "evt_te_757706"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_050_010"
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00820 = 1, whk00790 = 43, whk00890 = 62 }  # Ultrasonic, Crystal Barrier, Bridge to Nowhere
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 1, whd00800 = 35 }  # Jumbo Sandwich, Killer Whale
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 1, whd00740 = 17, whd00010 = 62 }  # Jumbo Sandwich, Runaway Train, The Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 1, whd00730 = 39, who00690 = 56 }  # Jumbo Sandwich, Hunter's Net, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 1, who00760 = 17, whd00900 = 48 }  # Thief's Eye, Boomerang Bluff, Mystic Mist
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00760 = 1, whs01520 = 14, who00870 = 48 }  # Boomerang Bluff, Headbanger, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00760 = 1, whd00720 = 31, who00800 = 60 }  # Boomerang Bluff, Mystifying Mist, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00760 = 1, whs01510 = 12, whd00790 = 60 }  # Boomerang Bluff, Bouncing Bomb, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01510 = 1, who00760 = 27, whs01590 = 56 }  # Bouncing Bomb, Boomerang Bluff, Will-o'-the-Wisp Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01510 = 1, who00760 = 12, whs01460 = 31, who00800 = 60 }  # Bouncing Bomb, Boomerang Bluff, Zephyr Shot, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs01510 = 1, who00760 = 12, whs01620 = 60 }  # Bouncing Bomb, Boomerang Bluff, Entropic Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00760 = 4, who00670 = 27, whk00750 = 56 }  # Combustion Catch, Pyrokinetic, Fingers of Gaia
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01510 = 22, who00670 = 27 }  # Bouncing Bomb, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00760 = 15, who00870 = 48 }  # Boomerang Bluff, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00760 = 22, whd00780 = 35, who00820 = 60 }  # Boomerang Bluff, Cyclone Sprint, Warp Step
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 6, who00760 = 22, whd00830 = 52 }  # Thief's Eye, Boomerang Bluff, Pincer Pinch
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_050_010"
-
-[[edit.member]]
-patch = true
-moves = { whk00820 = 1, whk00790 = 43, whk00890 = 62 }  # Ultrasonic, Crystal Barrier, Bridge to Nowhere
-aura = "wkk00160"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { whs01510 = 1, who00760 = 27, whs01590 = 56 }  # Bouncing Bomb, Boomerang Bluff, Will-o'-the-Wisp Shot
-aura = "wks00140"
+based_on = "VR.Team.Almighty_Faith"
+changes = [
+  { card = "VR.Character.Aum_Nirvana@GO1", level = "+4", techniques = { "VR.Technique.Ultrasonic" = 1, "VR.Technique.Crystal_Barrier" = 43, "VR.Technique.Bridge_To_Nowhere" = 62 }, spirit = "VR.Keshin.Goliath" },
+  { card = "VR.Character.Adamant_Walhalla", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Killer_Whale" = 35 } },
+  { card = "VR.Character.Omega_Elysium", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Runaway_Train" = 17, "VR.Technique.The_Wall" = 62 } },
+  { card = "VR.Character.Furimmer_Jung", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Hunters_Net" = 39, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Zenith_Shangrila", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Boomerang_Bluff" = 17, "VR.Technique.Mystic_Mist" = 48 } },
+  { card = "VR.Character.Optimum_Limbo", level = "+0", techniques = { "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Headbanger" = 14, "VR.Technique.Acrobatic_Keep" = 48 } },
+  { card = "VR.Character.Panacea_Utopia", level = "+0", techniques = { "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Mystifying_Mist" = 31, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Acme_Rapture", level = "+0", techniques = { "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Bouncing_Bomb" = 12, "VR.Technique.Ozone_Flayer" = 60 } },
+  { card = "VR.Character.Maxim_Millennium@GO1", level = "+0", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Boomerang_Bluff" = 27, "VR.Technique.Will_O_The_Wisp_Shot" = 56 }, spirit = "VR.Keshin.Trickster" },
+  { card = "VR.Character.Ultima_Nextworld", level = "+0", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Boomerang_Bluff" = 12, "VR.Technique.Zephyr_Shot" = 31, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Infinity_Beyond", level = "+5", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Boomerang_Bluff" = 12, "VR.Technique.Entropic_Arrows" = 60 } },
+  { card = "VR.Character.Apex_Paradiso", level = "+0", techniques = { "VR.Technique.Combustion_Catch" = 4, "VR.Technique.Pyrokinetic" = 27, "VR.Technique.Fingers_Of_Gaia" = 56 } },
+  { card = "VR.Character.Pearl_Gates", level = "+0", techniques = { "VR.Technique.Bouncing_Bomb" = 22, "VR.Technique.Pyrokinetic" = 27 } },
+  { card = "VR.Character.Perpetuo_Xanadu", level = "+0", techniques = { "VR.Technique.Boomerang_Bluff" = 15, "VR.Technique.Acrobatic_Keep" = 48 } },
+  { card = "VR.Character.Sempiterno_Bliss", level = "+0", techniques = { "VR.Technique.Boomerang_Bluff" = 22, "VR.Technique.Cyclone_Sprint" = 35, "VR.Technique.Warp_Step" = 60 } },
+  { card = "VR.Character.Myriad_Arcadia", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 6, "VR.Technique.Boomerang_Bluff" = 22, "VR.Technique.Pincer_Pinch" = 52 } },
+]

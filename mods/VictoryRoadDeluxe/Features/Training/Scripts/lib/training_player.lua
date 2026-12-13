@@ -9,6 +9,9 @@ local M = {}
 
 -- the param block arrays the game sums for a shown stat, base first (profile struct CharaStatusParams)
 local PARAM_ARRAYS = { "Base", "Bonus1", "Bonus2", "Bonus3", "Beans" }
+-- the arrays the equipment fills (docs/framework/level-sync.md: Bonus1 the equipped items' stats, Bonus2 their
+-- abilities): never part of the training (owner 2026-12-10)
+local EQUIPMENT_ARRAYS = { Bonus1 = true, Bonus2 = true }
 -- The size of one i32 stat in an array, and the i32 range that the game's sum wraps around.
 local STAT_BYTES = 4
 local I32_SPAN, I32_TOP = 4294967296, 2147483648
@@ -56,32 +59,39 @@ function M.read(handle)
   return { handle = handle, card = VRFW.ids.unsigned(r.param), level = level, record = r.addr, params = params }
 end
 
---- Stat `i` of the player's param block: its base array value and the sum of every array, or nil.
+-- a sum of i32 stats wrapped as the game's i32 sum wraps
+local function wrap_i32(sum)
+  sum = sum % I32_SPAN
+  if sum >= I32_TOP then sum = sum - I32_SPAN end
+  return sum
+end
+
+--- Stat `i` of the player's param block: its base array value, the sum of every array and the sum of every array but
+--- the equipment's, or nil.
 function M.param_stat(player, i)
   local o = offsets()
   local base = read_memory("i32", player.params + o[1] + i * STAT_BYTES)
   if base == nil then return nil end
-  local sum = 0
+  local sum, own = 0, 0
   for k = 1, #PARAM_ARRAYS do
     local v = read_memory("i32", player.params + o[k] + i * STAT_BYTES)
     if v == nil then return nil end
     sum = sum + v
+    if not EQUIPMENT_ARRAYS[PARAM_ARRAYS[k]] then own = own + v end
   end
-  sum = sum % I32_SPAN
-  if sum >= I32_TOP then sum = sum - I32_SPAN end
-  return base, sum
+  return base, wrap_i32(sum), wrap_i32(own)
+end
+
+--- The trained points of the saved record at address `record` (index 1 = stat 0), or nil when unreadable.
+function M.trained_points_at(record)
+  local o = offsets()
+  if not o or type(record) ~= "number" then return nil end
+  return VRFW.memory.read_array("i32", record + o.trained, Rules.GAME_STATS)
 end
 
 --- The player's trained points (index 1 = stat 0), or nil when unreadable.
 function M.trained_points(player)
-  local o = offsets()
-  local points = {}
-  for i = 0, Rules.GAME_STATS - 1 do
-    local v = read_memory("i32", player.record + o.trained + i * STAT_BYTES)
-    if v == nil then return nil end
-    points[i + 1] = v
-  end
-  return points
+  return M.trained_points_at(player.record)
 end
 
 --- Writes the player's trained points and reads them back: true when the record holds them.

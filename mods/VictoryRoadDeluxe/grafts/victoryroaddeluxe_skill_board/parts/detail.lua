@@ -1,10 +1,9 @@
 -- The detail part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: a move row shows
 -- its move as a move row on the move panel (the retail move window keeps only its tags), the detail windows sit where
--- each view puts them, and the stat radar stays hidden but in the set preview's stats page. Layout:
+-- each view puts them, and the stat radar stays hidden. Layout:
 -- skill_board_layout.toml.
 local DETAIL = @SKILL_BOARD_LAYOUT@
 local move_panel = {shown = false, view = "compact"}    -- whether the move panel shows the focused move, and the view
-local radar_state = {shown = false}   -- whether a panel of the board (the set preview) shows the stat radar
 
 -- Shows (`on`) or hides the parts `parts` names on instance `instance` (default 0) of `layer`: its meshes, texts,
 -- locators and numbers.
@@ -182,7 +181,7 @@ function Board.training_active()
   return false
 end
 
---- Whether `layer` is a layer of the stat radar, which the board shows only in the set preview's stats page.
+--- Whether `layer` is a layer of the stat radar, which the board keeps hidden.
 function Board.is_radar_layer(layer)
   for _, radar in pairs(DETAIL.radar) do
     if radar == layer then
@@ -192,35 +191,17 @@ function Board.is_radar_layer(layer)
   return false
 end
 
--- Shows (`visible`) or hides every open instance of the stat radar's layers; the stat box beside the radar shows only
--- where the frame opened it (the story attack / defence plate).
-local function radar_visible(visible)
-  radar_state.shown = visible
-  for name, layer in pairs(DETAIL.radar) do
+--- Hides every instance of the stat radar's layers that is open.
+function Board.radar_hide()
+  for _, layer in pairs(DETAIL.radar) do
     if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, layer) then
-      local wanted = visible and (name ~= "stat_box" or rpg_params)
       local instance = 0
       while VRFW.host.layers.open(layer, instance) do
-        funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, layer, instance, wanted)
+        funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, layer, instance, false)
         instance = instance + 1
       end
     end
   end
-end
-
---- Hides every instance of the stat radar's layers that is open.
-function Board.radar_hide()
-  radar_visible(false)
-end
-
---- Shows the stat radar for the set preview's stats page, which draws the set's stats on it.
-function Board.radar_show()
-  radar_visible(true)
-end
-
---- Whether a panel of the board shows the stat radar now (the player page of the right page then leaves it alone).
-function Board.radar_shown()
-  return radar_state.shown
 end
 
 --- Whether the right page has its white card (the player page block's host of this screen); the training mode then

@@ -1,30 +1,22 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · mountain
 [[edit]]
-id = "c08030031"  # Seth Bael
+id = "VR.Character.Seth_Bael@Orion_2"
+
+[edit.base]
 birthday = { month = 6, day = 6 }
 
-[edit.moves]
-whs03130 = 1  # Time Trance
-who00230 = 20  # Moonsault
-who00690 = 30  # Big Ball Trick
-who00800 = 43  # Ball Lightning
+[edit.model]
+colours = { hair = "#AC0A08", face = "#FFDECD", iris = "#629EA5", skin = "#FFDDCD" }
 
-[[edit.cards]]
-id = "c08030031"  # MF/FW · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 294, control = 234, technique = 246, pressure = 186, physical = 167, intelligence = 216, agility = 178, freedom = 140 }
-cells = { rogue_rarity = 3 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c08030031"
-hair = "#AC0A08"
-face = "#FFDECD"
-iris = "#629EA5"
-skin = "#FFDDCD"
+[edit.skills]
+techniques = {
+  "VR.Technique.Time_Trance" = 1,
+  "VR.Technique.Moonsault" = 20,
+  "VR.Technique.Big_Ball_Trick" = 30,
+  "VR.Technique.Ball_Lightning" = 43,
+}

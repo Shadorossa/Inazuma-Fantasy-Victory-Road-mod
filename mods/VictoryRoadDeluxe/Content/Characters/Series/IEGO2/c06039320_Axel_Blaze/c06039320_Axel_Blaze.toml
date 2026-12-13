@@ -1,0 +1,39 @@
+type = "VRFW.Character"
+
+# FW/MF · fire
+[[edit]]
+id = "VR.Character.Axel_Blaze@GO2_3"
+tags = ["striker", "cannon"]
+
+[edit.model]
+colours = { hair = "#ECD5B3", face = "#BA8D6C", iris = "#2D2323", skin = "#BA8D6C" }
+
+[edit.param]
+stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = { level = 1, grade = 1 },
+  "VR.Technique.Fireball_Storm" = 1,
+  "VR.Technique.Grand_Fire" = 1,
+  "VR.Technique.Fireball_Screw" = 38,
+}
+spirit = { "VR.Keshin.Surtr" = 1 }
+
+[edit.passive]
+name = {
+  en = "El Dorado Fire",
+  es = "Fuego del Dorado",
+  fr = "Feu d'El Dorado",
+  de = "Feuer von El Dorado",
+  it = "Fuoco di El Dorado",
+  pt = "Fogo de El Dorado",
+  ja = "エルドラドの炎",
+  zh_hans = "黄金城之火",
+  zh_hant = "黃金城之火",
+}
+effects = { shot_power = "+3%", to = "VR.Series.IEGO2" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"

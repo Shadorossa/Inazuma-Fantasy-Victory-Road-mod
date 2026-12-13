@@ -2,19 +2,58 @@
 # layers (mods/VictoryRoadDeluxe/Features/SkillBoard/Menus/training_mode.toml), draw order, row and gauge geometry, the detail
 # card it draws, its keys and texts. The values are CharacterReforged's skill table training mode's.
 
+names = [
+  "layers",
+  "gauge",
+  "head",
+  "names",
+  "own",
+  "row",
+  "hidden_meshes",
+  "icon_mesh",
+  "icon_slot",
+  "orbs",
+  "touch",
+  "talent",
+  "sprite",
+  "key_rings",
+  "arrows",
+  "label_style",
+  "value_style",
+  "cap_style",
+  "plate",
+  "plate_slot",
+  "cell_tint",
+  "name_text",
+  "amount_text",
+  "hidden_texts",
+  "name_style",
+  "amount_style",
+  "shown_locators",
+  "band_sprite",
+  "band_slot",
+  "bands",
+  "card.name",
+  "flavor",
+  "white_card_atlas",
+  "white_card_sprite",
+  "hidden_locators",
+  "texts",
+]
+
 [layers]
-panel = { crc = "victoryroaddeluxe_training_panel" }
-row = { crc = "victoryroaddeluxe_training_row" }
-gauge = { crc = "victoryroaddeluxe_training_gauge" }
-talent = { crc = "victoryroaddeluxe_training_talent" }
-arrow = { crc = "victoryroaddeluxe_training_arrow" }
-keys = { crc = "victoryroaddeluxe_training_keys" }
-card = { crc = "victoryroaddeluxe_training_card" }
-head = { crc = "victoryroaddeluxe_training_head" }
-use_line = { crc = "victoryroaddeluxe_training_use_line" }
-orb = { crc = "victoryroaddeluxe_training_orb" }
+panel = "victoryroaddeluxe_training_panel"
+row = "victoryroaddeluxe_training_row"
+gauge = "victoryroaddeluxe_training_gauge"
+talent = "victoryroaddeluxe_training_talent"
+arrow = "victoryroaddeluxe_training_arrow"
+keys = "victoryroaddeluxe_training_keys"
+card = "victoryroaddeluxe_training_card"
+head = "victoryroaddeluxe_training_head"
+use_line = "victoryroaddeluxe_training_use_line"
+orb = "victoryroaddeluxe_training_orb"
 # The player page's content band (the card's box under the stat card's header): the header draws over its layer.
-page_band = { crc = "victoryroaddeluxe_page_band" }
+page_band = "victoryroaddeluxe_page_band"
 
 # Instances: row and gauge 0 are the position row (gauge 0 draws the column's backing instead), 1-8 the stat rows; an
 # arrow instance k is the raise of row k, arrow_rows + k its drain.
@@ -50,7 +89,7 @@ orb = 505          # the level orb icons
 slots = 9
 names = [
     493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166,   # the game's seven stat names
-    { crc = "VictoryRoadDeluxe.TrainingSpeed" }, { crc = "VictoryRoadDeluxe.TrainingLuck" },
+    "VictoryRoadDeluxe.TrainingSpeed", "VictoryRoadDeluxe.TrainingLuck",
 ]
 fallback_rows = [0, 1, 2, 3, 4, 5, 6, 8]
 # The radar: its seven axes are stats 0-6 (CHARA_STATUS field status_field + stat, without beans), its eighth entry is 0.
@@ -61,13 +100,13 @@ status_field = 14
 # The training position codes (1 GK, 2 FW, 3 MF, 4 DF) and their short names, as CharacterReforged showed them.
 [positions]
 names = [
-    { crc = "VictoryRoadDeluxe.TrainingPositionShortGK" }, { crc = "VictoryRoadDeluxe.TrainingPositionShortFW" },
-    { crc = "VictoryRoadDeluxe.TrainingPositionShortMF" }, { crc = "VictoryRoadDeluxe.TrainingPositionShortDF" },
+    "VictoryRoadDeluxe.TrainingPositionShortGK", "VictoryRoadDeluxe.TrainingPositionShortFW",
+    "VictoryRoadDeluxe.TrainingPositionShortMF", "VictoryRoadDeluxe.TrainingPositionShortDF",
 ]
 
 # The mod's own atlas (Images/training_mode): the column backing, the dark stat icons and the purple band.
 [atlas]
-own = { crc = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx" }
+own = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
 
 # The bar scale shared by the eight rows: the highest value plus headroom, rounded up to a step, never under floor; it
 # only grows while a player is shown.
@@ -80,12 +119,12 @@ step = 50
 # cut plate (owner 2026-11-28: the frame kept the full retail plate's size, 572 wide, and spanned over the value and
 # the +1 key), rows that are neither the focused stat nor its counterpart dimmed.
 [row]
-list_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]   # only the first shows
-hidden_meshes = [{ crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_icon_item_dmy01" }]
-focus = { crc = "_item_list_focus01" }
-text = { crc = "_text_item01" }
-style = { crc = "fs_32_k_lc_2d2_001" }    # grey with a white outline (the dark theme drops it: Themes/dark.toml [fonts] outline)
-plate = { crc = "_item_list_base01" }
+list_locators = ["_pos_list01", "_pos_list02", "_pos_list03"]   # only the first shows
+hidden_meshes = ["_icon_equip01", "_gtxt_item01", "_icon_item_dmy01"]
+focus = "_item_list_focus01"
+text = "_text_item01"
+style = "fs_32_k_lc_2d2_001"    # grey with a white outline (the dark theme drops it: Themes/dark.toml [fonts] outline)
+plate = "_item_list_base01"
 # The row card: the plate's box (x, top, width, height in row units, y up; x and top the retail plate's own place in
 # soccer11_08), cut to the name. The plate and the focus frame both take it.
 plate_box = [-283, 36, 303, 80]
@@ -106,8 +145,8 @@ space_width = 9
 char_width = 17
 arrow_left = "←"
 arrow_right = "→"
-icon_mesh = { crc = "_icon_item_dmy01" }
-icon_slot = { crc = "icon_item_dmy01" }
+icon_mesh = "_icon_item_dmy01"
+icon_slot = "icon_item_dmy01"
 
 # The level orbs (owner 2026-12-05): one icon per level-use item (VRFW.Item.LevelUse, CMND_VRFW_ITEM_LEVEL_USE_AT, fewest
 # levels first) in a row over the player's card, while he is below his level cap: the item's own game icon, how many
@@ -122,26 +161,26 @@ rise = 232
 pitch = 84
 icon = 64
 empty_alpha = 0.4
-icon_mesh = { crc = "_icon_item_dmy01" }
-icon_slot = { crc = "icon_item_dmy01" }
-focus = { crc = "_item_list_focus01" }
-focus_slot = { crc = "item_list_focus01" }
-focus_sprite = { crc = "victoryroaddeluxe_training_orb_focus" }
-count_text = { crc = "_text_item01" }
-count_style = { crc = "fs_22_w_rc_2d0_001" }
-shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
+icon_mesh = "_icon_item_dmy01"
+icon_slot = "icon_item_dmy01"
+focus = "_item_list_focus01"
+focus_slot = "item_list_focus01"
+focus_sprite = "victoryroaddeluxe_training_orb_focus"
+count_text = "_text_item01"
+count_style = "fs_22_w_rc_2d0_001"
+shown_locators = ["_pos_list01", "_pos_list02", "_pos_list03"]
 hidden_meshes = [
-    { crc = "_item_list_base01" }, { crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_item_list_base_outfit01" },
-    { crc = "_item_list_focus02" }, { crc = "_item_list_focus03" }, { crc = "_icon_title01" }, { crc = "_icon_item_dmy02" },
-    { crc = "_title_list_base01" },
+    "_item_list_base01", "_icon_equip01", "_gtxt_item01", "_item_list_base_outfit01",
+    "_item_list_focus02", "_item_list_focus03", "_icon_title01", "_icon_item_dmy02",
+    "_title_list_base01",
 ]
 
 # The touch boxes the engine tests the pointer against (VRFW.commands.POINTER_ON_TOUCH): a row's (the retail
 # equipment plate's _touch_list01) and a key ring's (its plate _btn_bar_base01); Menus/SkillBoard/training_mode.toml
 # gives both objects their MenuCollisionSetting.
 [touch]
-row = { crc = "_touch_list01" }
-key_ring = { crc = "_btn_bar_base01" }
+row = "_touch_list01"
+key_ring = "_btn_bar_base01"
 
 # A stat gauge (the retail bean gauge, team13_16): its numbers, its two bar rates, its icon. Gauge units: gauge x =
 # (row x - origin_x) / scale, same y as the row.
@@ -149,32 +188,32 @@ key_ring = { crc = "_btn_bar_base01" }
 number_current = 3484572139
 number_next = 1455097937
 number_max = 1533119290
-rate = { crc = "gauge01" }
-rate_lowered = { crc = "gauge01_red" }
-rate_group = { crc = "bar" }
-icon_mesh = { crc = "_icon_parameter_dmy01" }
-icon_slot = { crc = "icon_parameter_dmy01" }
-icon_atlas = { crc = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx" }
-origin = { crc = "_pos_base01" }
+rate = "gauge01"
+rate_lowered = "gauge01_red"
+rate_group = "bar"
+icon_mesh = "_icon_parameter_dmy01"
+icon_slot = "icon_parameter_dmy01"
+icon_atlas = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"
+origin = "_pos_base01"
 origin_x = 160
 scale = 0.78
 # The bar: the retail track (176 x 16 at -64, -13) stretched to bar_x and bar_height, its top bar_top under the row's centre.
-bar = { crc = "_pos_bar01" }
+bar = "_pos_bar01"
 track_size = [176, 16]
 track_at = [-64, -13]
 bar_x = [-69, 141]
 bar_height = 20
 bar_top = -10
-slash = { crc = "_beans_bar_slash01" }
-pill = { crc = "_beans_param_base01" }
-pill_slot = { crc = "beans_param_base01" }    # the pill's texture slot (the backing and the white card wear their sprite there)
+slash = "_beans_bar_slash01"
+pill = "_beans_param_base01"
+pill_slot = "beans_param_base01"    # the pill's texture slot (the backing and the white card wear their sprite there)
 # The nodes moved per row: the icon inside the row's plate (icon_pad from its left edge), the numbers above the bar.
 icon_pad = 8
 icon_y = 28
 moves = [
-    { node = { crc = "_pos_num_param01" }, at = [53, 32] },
-    { node = { crc = "_beans_bar_slash01" }, at = [53, 28] },
-    { node = { crc = "_pos_num_param02" }, at = [75, 26] },
+    { node = "_pos_num_param01", at = [53, 32] },
+    { node = "_beans_bar_slash01", at = [53, 28] },
+    { node = "_pos_num_param02", at = [75, 26] },
 ]
 
 # The carried Talents' part of a stat bar (owner 2026-11-28): the points the static stats add (VRFW static stats, the
@@ -185,11 +224,11 @@ moves = [
 # fill_at / fill_w: the masked fill's joint in the bar node (team13_16 _beans_bar01); height in the track's units
 # (16 = the bar's whole height), centred on it.
 [talent]
-atlas = { crc = "#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx" }
-sprite = { crc = "victoryroaddeluxe_page_gauge_talent" }
-quad = { crc = "_beans_bar_base01" }
-slot = { crc = "beans_bar_base01" }
-hidden = [{ crc = "_beans_param_base01" }, { crc = "_icon_parameter_dmy01" }, { crc = "_beans_bar_slash01" }, { crc = "_beans_bar01" }]
+atlas = "#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx"
+sprite = "victoryroaddeluxe_page_gauge_talent"
+quad = "_beans_bar_base01"
+slot = "beans_bar_base01"
+hidden = ["_beans_param_base01", "_icon_parameter_dmy01", "_beans_bar_slash01", "_beans_bar01"]
 fill_at = [-59, -13]
 fill_w = 166
 height = 16
@@ -199,7 +238,7 @@ height = 16
 [backing]
 x0 = 86
 x1 = 294
-sprite = { crc = "victoryroaddeluxe_training_column_backing" }
+sprite = "victoryroaddeluxe_training_column_backing"
 parked_x = -5000    # the backing instance's bar is parked off screen
 
 # The retail stat icons icon_parameter01-07 (the stat card's header icon): stats 0..retail_count-1 have one.
@@ -210,8 +249,8 @@ retail_count = 7
 # The focused row's -1 / +1 key rings (the long-press button: ring + key glyph), placed from the row's gauge origin.
 [key_rings]
 scale = 0.5
-text = { crc = "_text_btn01" }
-rate = { crc = "bar" }
+text = "_text_btn01"
+rate = "bar"
 left_dx = -80
 right_dx = 140
 dy = 0
@@ -220,14 +259,14 @@ glyph_right = 2378766013   # <CMD_RIGHT>
 
 # The trade arrows: the retail radar number layer with only one stack of chevrons shown, the raise green, the drain red.
 [arrows]
-up = { crc = "_pos_arrow_l_u01" }
-down = { crc = "_pos_arrow_l_d01" }
-sides = [{ crc = "_pos_arrow_l01" }, { crc = "_pos_arrow_r01" }]
-number = { crc = "_num_parameter01" }
+up = "_pos_arrow_l_u01"
+down = "_pos_arrow_l_d01"
+sides = ["_pos_arrow_l01", "_pos_arrow_r01"]
+number = "_num_parameter01"
 number_styles = [2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509]
-atlas = { crc = "#/menu/00_soccer/soccer11/soccer11_06_p1/soccer11_06_p1.g4tx" }
-up_sprite = [{ crc = "arrow_u02" }, { crc = "arrow_u01" }]      # [sprite, slot]
-down_sprite = [{ crc = "arrow_d02" }, { crc = "arrow_d01" }]
+atlas = "#/menu/00_soccer/soccer11/soccer11_06_p1/soccer11_06_p1.g4tx"
+up_sprite = ["arrow_u02", "arrow_u01"]      # [sprite, slot]
+down_sprite = ["arrow_d02", "arrow_d01"]
 
 # The header's texts (owner design 2026-11-30), in styles without an outline (`_2d0_`), the same in every theme (the
 # header is the mod's own sprite): `label` the light grey of «Total» and the cap, `value` the white of the total,
@@ -274,29 +313,29 @@ legend_square = 16
 legend_gap = 8
 legend_spacing = 24
 legend_w = 160
-legend_style = { crc = "fs_22_w_lc_2d0_001_nr" }
-legend_fit_style = { crc = "fs_22_w_lc_2d0_001_nr_sclw" }
-fill = { crc = "_item_list_base01" }
-fill_slot = { crc = "item_list_base01" }
-legend_mesh = { crc = "_title_list_base01" }
-legend_slot = { crc = "title_list_base01" }
-label_text = { crc = "_text_item01" }
-value_text = { crc = "_text_item02" }
-spare_text = { crc = "_text_item03" }
-atlas = { crc = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx" }
+legend_style = "fs_22_w_lc_2d0_001_nr"
+legend_fit_style = "fs_22_w_lc_2d0_001_nr_sclw"
+fill = "_item_list_base01"
+fill_slot = "item_list_base01"
+legend_mesh = "_title_list_base01"
+legend_slot = "title_list_base01"
+label_text = "_text_item01"
+value_text = "_text_item02"
+spare_text = "_text_item03"
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
 # A segment: its bar sprite and its legend square (the 40 x 40 colour block of the same style), its legend name.
 segments = [
-    { sprite = { crc = "victoryroaddeluxe_training_bar_base" }, square = { crc = "victoryroaddeluxe_training_bar_base_block" }, label = { crc = "VictoryRoadDeluxe.TrainingBarBase" } },
-    { sprite = { crc = "victoryroaddeluxe_training_bar_trained" }, square = { crc = "victoryroaddeluxe_training_bar_trained_block" }, label = { crc = "VictoryRoadDeluxe.TrainingBarTrained" } },
-    { sprite = { crc = "victoryroaddeluxe_training_bar_talent" }, square = { crc = "victoryroaddeluxe_training_bar_talent_block" }, label = { crc = "VictoryRoadDeluxe.TrainingBarTalent" } },
+    { sprite = "victoryroaddeluxe_training_bar_base", square = "victoryroaddeluxe_training_bar_base_block", label = "VictoryRoadDeluxe.TrainingBarBase" },
+    { sprite = "victoryroaddeluxe_training_bar_trained", square = "victoryroaddeluxe_training_bar_trained_block", label = "VictoryRoadDeluxe.TrainingBarTrained" },
+    { sprite = "victoryroaddeluxe_training_bar_talent", square = "victoryroaddeluxe_training_bar_talent_block", label = "VictoryRoadDeluxe.TrainingBarTalent" },
 ]
-track_sprite = { crc = "victoryroaddeluxe_training_bar_track" }
-preview_sprite = { crc = "victoryroaddeluxe_training_bar_preview" }
-shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
+track_sprite = "victoryroaddeluxe_training_bar_track"
+preview_sprite = "victoryroaddeluxe_training_bar_preview"
+shown_locators = ["_pos_list01", "_pos_list02", "_pos_list03"]
 hidden_meshes = [
-    { crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_icon_item_dmy01" }, { crc = "_item_list_focus01" },
-    { crc = "_item_list_focus02" }, { crc = "_icon_title01" }, { crc = "_item_list_focus03" }, { crc = "_icon_item_dmy02" },
-    { crc = "_title_list_base01" }, { crc = "_item_list_base_outfit01" },
+    "_icon_equip01", "_gtxt_item01", "_icon_item_dmy01", "_item_list_focus01",
+    "_item_list_focus02", "_icon_title01", "_item_list_focus03", "_icon_item_dmy02",
+    "_title_list_base01", "_item_list_base_outfit01",
 ]
 
 # The total on the header's right (the head layer's total instance, origin = the label's top-left at [x, y] from the
@@ -312,9 +351,9 @@ label_size = [150, 22]
 value_size = [150, 44]
 cap_size = [140, 28]
 cap_format = "/ %d"
-label_style = { crc = "fs_22_w_rc_2d0_001" }
-value_style = { crc = "fs_42_w_rc_2d0_001" }
-cap_style = { crc = "fs_24_w_lc_2d0_001" }
+label_style = "fs_22_w_rc_2d0_001"
+value_style = "fs_42_w_rc_2d0_001"
+cap_style = "fs_24_w_lc_2d0_001"
 
 # The focused stat's uses under the legend (VRFW.Character.StatUse declarations of every mod, CMND_VRFW_STAT_USE;
 # owner layout 2026-12-07, cells 2026-12-08): only the uses that add something at the stat's final value, in `columns`
@@ -337,21 +376,21 @@ rows = 3
 cell = [449, 44]
 gap = [13, 8]
 icon_at = [10, 8, 28, 28]
-plate = { crc = "_title_list_base01" }
-plate_slot = { crc = "title_list_base01" }
-cell_tint = { crc = "victoryroaddeluxe_training_use_cell_tint" }
-icon_mesh = { crc = "_icon_item_dmy01" }
-icon_slot = { crc = "icon_item_dmy01" }
-name_text = { crc = "_text_item01" }
-amount_text = { crc = "_text_item03" }
-hidden_texts = [{ crc = "_text_item02" }]
-name_style = { crc = "fs_24_w_lc_2d0_001_nr_sclw" }
-amount_style = { crc = "fs_24_w_rc_2d0_001" }
-shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
+plate = "_title_list_base01"
+plate_slot = "title_list_base01"
+cell_tint = "victoryroaddeluxe_training_use_cell_tint"
+icon_mesh = "_icon_item_dmy01"
+icon_slot = "icon_item_dmy01"
+name_text = "_text_item01"
+amount_text = "_text_item03"
+hidden_texts = ["_text_item02"]
+name_style = "fs_24_w_lc_2d0_001_nr_sclw"
+amount_style = "fs_24_w_rc_2d0_001"
+shown_locators = ["_pos_list01", "_pos_list02", "_pos_list03"]
 hidden_meshes = [
-    { crc = "_item_list_base01" }, { crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_item_list_base_outfit01" },
-    { crc = "_item_list_focus01" }, { crc = "_item_list_focus02" }, { crc = "_item_list_focus03" }, { crc = "_icon_title01" },
-    { crc = "_icon_item_dmy02" },
+    "_item_list_base01", "_icon_equip01", "_gtxt_item01", "_item_list_base_outfit01",
+    "_item_list_focus01", "_item_list_focus02", "_item_list_focus03", "_icon_title01",
+    "_icon_item_dmy02",
 ]
 decimals = 2      # the amount rounded to two decimals, trailing zeros dropped (+499,5, +19,98 %); the decimal mark is
                   # the language's ([texts] decimal_mark)
@@ -381,14 +420,14 @@ overhang_side = 8
 # box, as retail, never on it (owner 2026-12-08: the box started at the page top, so the header lay inside it).
 page_gap = 4
 # The header: the mod's purple header sprite (Features/Training/Images/training_mode.toml, a nine-slice).
-band_sprite = { crc = "victoryroaddeluxe_training_header" }
-band_slot = { crc = "sp_base01" }
-bands = [{ crc = "_sp_base01" }, { crc = "_wlv_base01" }]
-icon_mesh = { crc = "_icon_sp_area_dmy01" }
-icon_slot = { crc = "icon_sp_area_dmy01" }
-name = { crc = "_text_name01" }
+band_sprite = "victoryroaddeluxe_training_header"
+band_slot = "sp_base01"
+bands = ["_sp_base01", "_wlv_base01"]
+icon_mesh = "_icon_sp_area_dmy01"
+icon_slot = "icon_sp_area_dmy01"
+name = "_text_name01"
 name_at = [-261, 182, 240, 36]    # right of the icon, up to the bar (the window's own name style)
-flavor = { crc = "_text_flavor01" }
+flavor = "_text_flavor01"
 # The window's own joints (Menus/SkillBoard/menu.toml, victoryroaddeluxe_skill_board_move_detail), set back on exit.
 band_default = [-275, 200, 525, 128]
 icon_default = [78, 214, 170, 170]
@@ -398,17 +437,17 @@ flavor_default = [-335, 96, 911, 112]
 # x0, top and x1; else the card instance's pill, CharacterReforged's EVT_PPG_HOST.card, wearing the player page's
 # content band body over the card's width): its top `page_gap` under the header, its bottom the content's (the uses'
 # last row, else the legend row, else the header) plus `bottom_pad` (owner 2026-12-07: no row ever outside it).
-white_card_atlas = { crc = "#/menu/102_team/team11/team11_01/team11_01.g4tx" }
-white_card_sprite = { crc = "victoryroaddeluxe_page_band_body" }
+white_card_atlas = "#/menu/102_team/team11/team11_01/team11_01.g4tx"
+white_card_sprite = "victoryroaddeluxe_page_band_body"
 bottom_pad = 14
 # The move parts the card leaves out (shown again on exit).
-hidden_locators = [{ crc = "_pos_area01" }, { crc = "_pos_tension01" }, { crc = "_pos_at01" }]
+hidden_locators = ["_pos_area01", "_pos_tension01", "_pos_at01"]
 hidden_meshes = [
-    { crc = "_gtxt_cmd_at01" }, { crc = "_ai_use01" }, { crc = "_icon_sp_sub_dmy01" }, { crc = "_gtxt_longshoot01" },
-    { crc = "_gtxt_override01" }, { crc = "_icon_sp_area01_off" }, { crc = "_sp_win_base01" }, { crc = "_area_base01" },
-    { crc = "_item_win_line01" },
+    "_gtxt_cmd_at01", "_ai_use01", "_icon_sp_sub_dmy01", "_gtxt_longshoot01",
+    "_gtxt_override01", "_icon_sp_area01_off", "_sp_win_base01", "_area_base01",
+    "_item_win_line01",
 ]
-hidden_texts = [{ crc = "_text_area01" }]
+hidden_texts = ["_text_area01"]
 hidden_numbers = [2223127589, 3424269865]    # the AT power and the tension cost
 tension_format = "_tension_on%02d"
 tension_count = 10
@@ -446,32 +485,32 @@ off_reason = "training off"
 pool_rule = "pool"
 
 [texts]
-guide = { crc = "VictoryRoadDeluxe.TrainingModeGuide" }
-total_label = { crc = "VictoryRoadDeluxe.TrainingTotalLabel" }
-max_label = { crc = "VictoryRoadDeluxe.TrainingTotalMax" }
-use_label = { crc = "VictoryRoadDeluxe.TrainingUseLabel" }
-free_left = { crc = "VictoryRoadDeluxe.TrainingFreeLeft" }
-decimal_mark = { crc = "VictoryRoadDeluxe.TrainingDecimalMark" }
-no_trade = { crc = "VictoryRoadDeluxe.TrainingNoTrade" }
-floor_base = { crc = "VictoryRoadDeluxe.TrainingFloorBase" }
-floor = { crc = "VictoryRoadDeluxe.TrainingFloor" }
-cap = { crc = "VictoryRoadDeluxe.TrainingCap" }
-pool_empty = { crc = "VictoryRoadDeluxe.TrainingPoolEmpty" }
-position_label = { crc = "VictoryRoadDeluxe.TrainingPositionLabel" }
-position_guide = { crc = "VictoryRoadDeluxe.TrainingPositionGuide" }
-position_single = { crc = "VictoryRoadDeluxe.TrainingPositionSingle" }
-ask_position = { crc = "VictoryRoadDeluxe.TrainingAskPosition" }
-ask_discard = { crc = "VictoryRoadDeluxe.TrainingAskDiscard" }
-ask_switch = { crc = "VictoryRoadDeluxe.TrainingAskSwitch" }
-ask_reset = { crc = "VictoryRoadDeluxe.TrainingAskReset" }
-save_failed = { crc = "VictoryRoadDeluxe.TrainingSaveFailed" }
-saved = { crc = "VictoryRoadDeluxe.TrainingSaved" }
-no_loader = { crc = "VictoryRoadDeluxe.TrainingNoLoader" }
-no_data = { crc = "VictoryRoadDeluxe.TrainingNoData" }
-orb_count = { crc = "VictoryRoadDeluxe.TrainingOrbCount" }
-orb_level = { crc = "VictoryRoadDeluxe.TrainingOrbLevel" }
-orb_confirm = { crc = "VictoryRoadDeluxe.TrainingOrbConfirm" }
-orb_done = { crc = "VictoryRoadDeluxe.TrainingOrbDone" }
-orb_none = { crc = "VictoryRoadDeluxe.TrainingOrbNone" }
-orb_guide = { crc = "VictoryRoadDeluxe.TrainingOrbGuide" }
-ask_level = { crc = "VictoryRoadDeluxe.TrainingAskLevel" }
+guide = "VictoryRoadDeluxe.TrainingModeGuide"
+total_label = "VictoryRoadDeluxe.TrainingTotalLabel"
+max_label = "VictoryRoadDeluxe.TrainingTotalMax"
+use_label = "VictoryRoadDeluxe.TrainingUseLabel"
+free_left = "VictoryRoadDeluxe.TrainingFreeLeft"
+decimal_mark = "VictoryRoadDeluxe.TrainingDecimalMark"
+no_trade = "VictoryRoadDeluxe.TrainingNoTrade"
+floor_base = "VictoryRoadDeluxe.TrainingFloorBase"
+floor = "VictoryRoadDeluxe.TrainingFloor"
+cap = "VictoryRoadDeluxe.TrainingCap"
+pool_empty = "VictoryRoadDeluxe.TrainingPoolEmpty"
+position_label = "VictoryRoadDeluxe.TrainingPositionLabel"
+position_guide = "VictoryRoadDeluxe.TrainingPositionGuide"
+position_single = "VictoryRoadDeluxe.TrainingPositionSingle"
+ask_position = "VictoryRoadDeluxe.TrainingAskPosition"
+ask_discard = "VictoryRoadDeluxe.TrainingAskDiscard"
+ask_switch = "VictoryRoadDeluxe.TrainingAskSwitch"
+ask_reset = "VictoryRoadDeluxe.TrainingAskReset"
+save_failed = "VictoryRoadDeluxe.TrainingSaveFailed"
+saved = "VictoryRoadDeluxe.TrainingSaved"
+no_loader = "VictoryRoadDeluxe.TrainingNoLoader"
+no_data = "VictoryRoadDeluxe.TrainingNoData"
+orb_count = "VictoryRoadDeluxe.TrainingOrbCount"
+orb_level = "VictoryRoadDeluxe.TrainingOrbLevel"
+orb_confirm = "VictoryRoadDeluxe.TrainingOrbConfirm"
+orb_done = "VictoryRoadDeluxe.TrainingOrbDone"
+orb_none = "VictoryRoadDeluxe.TrainingOrbNone"
+orb_guide = "VictoryRoadDeluxe.TrainingOrbGuide"
+ask_level = "VictoryRoadDeluxe.TrainingAskLevel"

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_001_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_001_Formation"
 level = 26
-roster = "exact"
 name = "Submarinistas"
-[[add.member]]
-card = "c04010580"
-loadout = 0  # Otto Legge · GK
-[[add.member]]
-card = "c04010560"
-loadout = 0  # Douglas Fische · DF
-[[add.member]]
-card = "c04010590"
-loadout = 0  # Lucian Sunfish · MF
-[[add.member]]
-card = "c04010570"
-loadout = 0  # Pyro Nyah · FW
-[[add.member]]
-card = "c11700420"
-loadout = 0  # Randy Teastock · FW
+members = [
+  { card = "VR.Character.Otto_Legge", techniques = "own" },
+  { card = "VR.Character.Douglas_Fische", techniques = "own" },
+  { card = "VR.Character.Lucian_Sunfish", techniques = "own" },
+  { card = "VR.Character.Pyro_Nyah", techniques = "own" },
+  { card = "VR.Character.Randy_Teastock", techniques = "own" },
+]

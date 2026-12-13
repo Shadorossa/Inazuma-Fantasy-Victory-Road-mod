@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar13"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_14"
 
-[edit.moves]
-whs00030 = 1  # Fire Tornado
-whs02490 = 1  # Gusher Crusher
-whd00690 = 1  # Zigzag Flame
-who00770 = 36  # Pyroclastic
-
-[[edit.cards]]
-id = "edit_avatar13"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado" = 1,
+  "VR.Technique.Gusher_Crusher" = 1,
+  "VR.Technique.Zigzag_Flame" = 1,
+  "VR.Technique.Pyroclastic" = 36,
+}

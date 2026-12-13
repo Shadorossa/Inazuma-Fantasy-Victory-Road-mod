@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000790"
-model = "k000790"
-auras = ["wkk00790"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00790"
-kind = "armour"
-owner = 0x059B19CD
-source = { spirit = "wkk00790" }
-users = { characters = [0x059B19CD] }
+[[edit]]
+id = "VR.Keshin.Loverette"
+points = { max = 200, technique_cost = 50, atk = 100 }
+effects = [
+  { move_speed = "+6%", to = "df" },
+]

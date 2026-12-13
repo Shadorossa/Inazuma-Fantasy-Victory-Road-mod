@@ -1,98 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0600_bb"
 name_text = "los_invencibles"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s25g001"
+stadium_fallback = "VR.Stadium.Kazan_Castle_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx"
-tactics = ["wht10060", "wht30460", "wht30470"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s25g001", image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx", image_name = "ev_ch_s25g001_0116", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0600"]
-roster = "exact"
+tactics = ["VR.Technique.Diamond_Defence", "VR.Technique.Mine_Games", "VR.Technique.Aurora_Obscure"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Kazan_Castle_Stadium", image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx", image_name = "ev_ch_s25g001_0116", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Los_Invencibles"]
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "los_invencibles_kit"
-emblem = "em080007"
+emblem = "VR.Crest.Los_Invencibles"
 skills = []
-stadium = "s25g001"
-
-[[add.member]]
-card = "c07130110"
-moves = { whk01530 = 1, whk00170 = 1, whk00690 = 1, whk00860 = 1, wap01002 = 1 }  # Wetsuit, Gigant Wall, Omega Hand, All-Star, Keeper's Grit
-
-[[add.member]]
-slot = 8
-card = "c08070010"
-number = 8
-moves = { whd01560 = 1, who00550 = 1, whs02490 = 1, who00070 = 1, wap01004 = 1 }  # Formidable Fortress, Matador Feint, Gusher Crusher, Scorching Tackle, Elemental Catalyst
-
-[[add.member]]
-slot = 5
-card = "c08070020"
-number = 7
-moves = { who00290 = 1, whs00440 = 1, whs00930 = 1, whd00550 = 1, wap01005 = 1 }  # Aurora Dribble, Eternal Blizzard, Northern Impact, Snow Angel, Instant Burst
-
-[[add.member]]
-slot = 4
-card = "c08070030"
-number = 6
-moves = { who00040 = 1, whd00010 = 1, whs00590 = 1, whs00190 = 1 }  # Illusory Ball, The Wall, Dual Strike, Spiral Shot
-
-[[add.member]]
-slot = 6
-card = "c08070040"
-number = 5
-moves = { who00080 = 1, whd00050 = 1, who00490 = 1, whd01560 = 1 }  # Zigzag Spark, Quick Draw, Kangaroo Kick, Formidable Fortress
-
-[[add.member]]
-slot = 1
-card = "c08070050"
-number = 4
-moves = { whd01560 = 1, who00070 = 1, whd00010 = 1, whd00320 = 1 }  # Formidable Fortress, Scorching Tackle, The Wall, Supreme Spin
-
-[[add.member]]
-card = "c08070060"
-moves = { whd01560 = 1, who00070 = 1, who00590 = 1, whd00180 = 1 }  # Formidable Fortress, Scorching Tackle, Air Ride, Harvest
-
-[[add.member]]
-card = "c08070070"
-number = 2
-moves = { whd01560 = 1, whd00260 = 1, whd00670 = 1, who00550 = 1, wap01003 = 1 }  # Formidable Fortress, Circus Block, Stone Prison, Matador Feint, Ironclad Guardian
-
-[[add.member]]
-slot = 7
-card = "c07130010"
-number = 10
-captain = true
-moves = { whs03140 = 1, whs03000 = 1, whd01560 = 1, whs03005 = 1, wap01004 = 1 }  # Diamond Cutter, Diamond Ray, Formidable Fortress, Arced Diamond Ray, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c07130020"
-number = 11
-moves = { whs03160 = 1, whs01430 = 1, who00070 = 1, whs00980 = 1, wap01001 = 1 }  # Double-Trouble, Celestial Smash, Scorching Tackle, Hellfire, Burning Overdrive
-
-[[add.member]]
-card = "c07130030"
-number = 9
-moves = { whs03160 = 1, who00070 = 1, whs00590 = 1, whs00510 = 1, wap01001 = 1 }  # Double-Trouble, Scorching Tackle, Dual Strike, Meteor Blade, Burning Overdrive
-
-[[add.member]]
-card = "c08070080"
-number = 14
-moves = { who00040 = 1, who00070 = 1, whs00190 = 1, who00230 = 1 }  # Illusory Ball, Scorching Tackle, Spiral Shot, Moonsault
-
-[[add.member]]
-card = "c08070090"
-number = 15
-moves = { who00040 = 1, who00070 = 1, whs00190 = 1, who00230 = 1 }  # Illusory Ball, Scorching Tackle, Spiral Shot, Moonsault
-
-[[add.member]]
-slot = 19
-card = "c11808170"
-number = 0
+stadium = "VR.Stadium.Kazan_Castle_Stadium"
+captain = "VR.Character.Sergi_Hernandez"
+members = [
+  { card = "VR.Character.Salvador_Castell", techniques = { "VR.Technique.Wetsuit" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Omega_Hand" = 1, "VR.Technique.All_Star" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Chicho_Munoz", slot = 8, number = 8, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Technique.Gusher_Crusher" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jose_Mari_Gonzalez", slot = 5, number = 7, techniques = { "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Andres_Alonso", slot = 4, number = 6, techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Technique.Spiral_Shot" = 1 } },
+  { card = "VR.Character.Alvaro_Melendez", slot = 6, number = 5, techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Formidable_Fortress" = 1 } },
+  { card = "VR.Character.Miguel_Hontiveros", slot = 1, number = 4, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Supreme_Spin" = 1 } },
+  { card = "VR.Character.Dani_Ramos", techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Manuel_Gutierrez", number = 2, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Sergi_Hernandez", slot = 7, number = 10, techniques = { "VR.Technique.Diamond_Cutter" = 1, "VR.Technique.Diamond_Ray" = 1, "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Arced_Diamond_Ray" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Joan_Asensi", slot = 9, number = 11, techniques = { "VR.Technique.Double_Trouble" = 1, "VR.Technique.Celestial_Smash" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Hellfire" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Leo_Segarra", number = 9, techniques = { "VR.Technique.Double_Trouble" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Technique.Meteor_Blade" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Raul_Parejo", number = 14, techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Moonsault" = 1 } },
+  { card = "VR.Character.Marcos_Canales", number = 15, techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Moonsault" = 1 } },
+  { card = "VR.Character.Pepe_Ballester", slot = 19, number = 0 },
+]

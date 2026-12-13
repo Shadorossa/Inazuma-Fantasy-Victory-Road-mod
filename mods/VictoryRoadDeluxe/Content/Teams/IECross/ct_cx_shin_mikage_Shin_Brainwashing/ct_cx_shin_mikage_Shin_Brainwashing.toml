@@ -1,82 +1,35 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "ie1_0300_formation"
-kit = "IE1_mikage"
-emblem = "em995973"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Brainwashing"
+emblem = "VictoryRoadDeluxe.Crest.Shin_Brainwashing_Crest"
+captain = "VR.Character.Thomas_Feldt@IE1"
+members = [
+  { card = "VR.Character.Thomas_Feldt@IE1", techniques = "ct_cx_shin_mikage_loadout" },
+  { card = "VR.Character.Terry_Stronger@IE1", number = 3, techniques = "ct_cx_shin_mikage_loadout_2" },
+  { card = "VR.Character.Harry_Leading@IE1", number = 2, techniques = "ct_cx_shin_mikage_loadout_3" },
+  { card = "VR.Character.Philip_Marvel@IE1", techniques = "ct_cx_shin_mikage_loadout_4" },
+  { card = "VR.Character.Noel_Good@IE1", techniques = "ct_cx_shin_mikage_loadout_5" },
+  { card = "VR.Character.Victor_Kind@IE1", number = 10, techniques = "ct_cx_shin_mikage_loadout_6" },
+  { card = "VR.Character.Tyron_Rock@IE1", number = 6, techniques = "ct_cx_shin_mikage_loadout_7" },
+  { card = "VR.Character.Samuel_Buster@IE1", techniques = "ct_cx_shin_mikage_loadout_8" },
+  { card = "VR.Character.Francis_Tell@IE1", number = 7, techniques = "ct_cx_shin_mikage_loadout_9" },
+  { card = "VR.Character.Jonathan_Seller@IE1", number = 9, techniques = "ct_cx_shin_mikage_loadout_10" },
+  { card = "VR.Character.Neil_Turner@IE1", techniques = "ct_cx_shin_mikage_loadout_11" },
+  { card = "VR.Character.Reg_Underwood@IE1", techniques = "ct_cx_shin_mikage_loadout_12" },
+  { card = "VR.Character.Patrick_Stiller@IE1", techniques = "ct_cx_shin_mikage_loadout_13" },
+  { card = "VR.Character.Charles_Oughtry@IE1", techniques = "ct_cx_shin_mikage_loadout_14" },
+  { card = "VR.Character.Clive_Mooney@IE1", techniques = "ct_cx_shin_mikage_loadout_15" },
+  { card = "VR.Character.Neil_Waters@IE1", techniques = "ct_cx_shin_mikage_loadout_16" },
+]
 
-[[add.member]]  # Thomas Feldt · GK
-card = "c01000810"
-captain = true
-loadout = "ct_cx_shin_mikage_loadout"
-
-[[add.member]]  # Terry Stronger · DF
-card = "c01000830"
-number = 3
-loadout = "ct_cx_shin_mikage_loadout_2"
-
-[[add.member]]  # Harry Leading · DF
-card = "c01000820"
-number = 2
-loadout = "ct_cx_shin_mikage_loadout_3"
-
-[[add.member]]  # Philip Marvel · DF
-card = "c01000840"
-loadout = "ct_cx_shin_mikage_loadout_4"
-
-[[add.member]]  # Noel Good · DF
-card = "c01000850"
-loadout = "ct_cx_shin_mikage_loadout_5"
-
-[[add.member]]  # Victor Kind · MF
-card = "c01000900"
-number = 10
-loadout = "ct_cx_shin_mikage_loadout_6"
-
-[[add.member]]  # Tyron Rock · MF
-card = "c01000860"
-number = 6
-loadout = "ct_cx_shin_mikage_loadout_7"
-
-[[add.member]]  # Samuel Buster · MF
-card = "c01000880"
-loadout = "ct_cx_shin_mikage_loadout_8"
-
-[[add.member]]  # Francis Tell · MF
-card = "c01000870"
-number = 7
-loadout = "ct_cx_shin_mikage_loadout_9"
-
-[[add.member]]  # Jonathan Seller · FW
-card = "c01000890"
-number = 9
-loadout = "ct_cx_shin_mikage_loadout_10"
-
-[[add.member]]  # Neil Turner · FW
-card = "c01000910"
-loadout = "ct_cx_shin_mikage_loadout_11"
-
-[[add.member]]  # Reg Underwood · GK
-card = "c01000920"
-loadout = "ct_cx_shin_mikage_loadout_12"
-
-[[add.member]]  # Patrick Stiller · MF
-card = "c01000930"
-loadout = "ct_cx_shin_mikage_loadout_13"
-
-[[add.member]]  # Charles Oughtry · MF
-card = "c01000940"
-loadout = "ct_cx_shin_mikage_loadout_14"
-
-[[add.member]]  # Clive Mooney · FW
-card = "c01000950"
-loadout = "ct_cx_shin_mikage_loadout_15"
-
-[[add.member]]  # Neil Waters · DF
-card = "c01000960"
-loadout = "ct_cx_shin_mikage_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Shin_Mikage"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest"]

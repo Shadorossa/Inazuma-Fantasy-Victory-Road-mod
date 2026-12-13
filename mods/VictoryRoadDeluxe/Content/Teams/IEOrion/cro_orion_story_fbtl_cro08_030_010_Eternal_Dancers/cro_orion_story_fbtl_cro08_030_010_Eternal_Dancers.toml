@@ -1,67 +1,19 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_orion_0300"
-key = "evt_te_154933"
-
-[[edit]]  # fbtl_cro08_030_010: retail Lv 8 + 42
-id = "cro_orion_story_fbtl_cro08_030_010"
-
-[[edit.member]]  # retail Lv 9 + 42
-patch = true
-moves = { whk01670 = 43, whk00270 = 118, whk00810 = 123, whk00790 = 128 }  # Behind Bars, Aurora Curtain, Somersault Stamp, Crystal Barrier
-
-[[edit.member]]  # retail Lv 9 + 42
-patch = true
-moves = { whd00110 = 43, whd00850 = 118, whd00120 = 123 }  # Horn Train, Jumbo Sandwich, Hurricane Arrows
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { whd00850 = 43, whd00880 = 118, who00510 = 123, whd00110 = 128 }  # Jumbo Sandwich, Side Swipe, Bewilder Blast, Horn Train
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { whd00110 = 43, whd00850 = 118, whd00210 = 123 }  # Horn Train, Jumbo Sandwich, Blade Attack
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { whd00880 = 43, who00530 = 118, whd00130 = 123 }  # Side Swipe, Wind God's Dance, Spinning Cut
-
-[[edit.member]]  # retail Lv 10 + 42
-patch = true
-moves = { who00860 = 43, whd00110 = 118, whd00850 = 123 }  # Seal Matrix, Horn Train, Jumbo Sandwich
-
-[[edit.member]]  # retail Lv 10 + 42
-patch = true
-moves = { whs03300 = 43, who00820 = 118, who01310 = 123 }  # Hollow Blare, Warp Step, Diffusal Chord
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { who00510 = 118, who00580 = 123 }  # Bewilder Blast, Liar Shot
-
-[[edit.member]]  # retail Lv 10 + 42
-patch = true
-moves = { who00860 = 43, whd00110 = 118, whd00850 = 123, who00870 = 128 }  # Seal Matrix, Horn Train, Jumbo Sandwich, Acrobatic Keep
-
-[[edit.member]]  # retail Lv 10 + 42
-patch = true
-moves = { who00860 = 43, whd00850 = 118, whd00110 = 123 }  # Seal Matrix, Jumbo Sandwich, Horn Train
-
-[[edit.member]]  # retail Lv 9 + 42
-patch = true
-moves = { whs03300 = 43, who00820 = 118, who01310 = 123, whs00650 = 128 }  # Hollow Blare, Warp Step, Diffusal Chord, Gungnir
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { whs03300 = 43, who00590 = 118 }  # Hollow Blare, Air Ride
-
-[[edit.member]]  # retail Lv 8 + 42
-patch = true
-moves = { whd00110 = 43, who00320 = 118 }  # Horn Train, Bubble Gum
+# fbtl_cro08_030_010: retail Lv 8 + 42
+based_on = "VR.Team.Eternal_Dancers"
+changes = [
+  { card = "VR.Character.Bolero_Salimov", techniques = { "VR.Technique.Behind_Bars" = 43, "VR.Technique.Aurora_Curtain" = 118, "VR.Technique.Somersault_Stamp" = 123, "VR.Technique.Crystal_Barrier" = 128 } },  # retail Lv 9 + 42
+  { card = "VR.Character.Rumba_Mansurov", techniques = { "VR.Technique.Horn_Train" = 43, "VR.Technique.Jumbo_Sandwich" = 118, "VR.Technique.Hurricane_Arrows" = 123 } },  # retail Lv 9 + 42
+  { card = "VR.Character.Merengue_Muratov", techniques = { "VR.Technique.Jumbo_Sandwich" = 43, "VR.Technique.Side_Swipe" = 118, "VR.Technique.Bewilder_Blast" = 123, "VR.Technique.Horn_Train" = 128 } },  # retail Lv 8 + 42
+  { card = "VR.Character.Kizomba_Zakharov", techniques = { "VR.Technique.Horn_Train" = 43, "VR.Technique.Jumbo_Sandwich" = 118, "VR.Technique.Blade_Attack" = 123 } },  # retail Lv 8 + 42
+  { card = "VR.Character.Chacha_Goncharov", techniques = { "VR.Technique.Side_Swipe" = 43, "VR.Technique.Wind_Gods_Dance" = 118, "VR.Technique.Spinning_Cut" = 123 } },  # retail Lv 8 + 42
+  { card = "VR.Character.Polkan_Ismailov", techniques = { "VR.Technique.Seal_Matrix" = 43, "VR.Technique.Horn_Train" = 118, "VR.Technique.Jumbo_Sandwich" = 123 } },  # retail Lv 10 + 42
+  { card = "VR.Character.Samba_Sokolov", techniques = { "VR.Technique.Hollow_Blare" = 43, "VR.Technique.Warp_Step" = 118, "VR.Technique.Diffusal_Chord" = 123 } },  # retail Lv 10 + 42
+  { card = "VR.Character.Hulan_Nazarova", techniques = { "VR.Technique.Bewilder_Blast" = 118, "VR.Technique.Liar_Shot" = 123 } },  # retail Lv 8 + 42
+  { card = "VR.Character.Jazzar_Belikov", techniques = { "VR.Technique.Seal_Matrix" = 43, "VR.Technique.Horn_Train" = 118, "VR.Technique.Jumbo_Sandwich" = 123, "VR.Technique.Acrobatic_Keep" = 128 } },  # retail Lv 10 + 42
+  { card = "VR.Character.Limbo_Zakharov", techniques = { "VR.Technique.Seal_Matrix" = 43, "VR.Technique.Jumbo_Sandwich" = 118, "VR.Technique.Horn_Train" = 123 } },  # retail Lv 10 + 42
+  { card = "VR.Character.Tango_Ahmedov", techniques = { "VR.Technique.Hollow_Blare" = 43, "VR.Technique.Warp_Step" = 118, "VR.Technique.Diffusal_Chord" = 123, "VR.Technique.Gungnir" = 128 } },  # retail Lv 9 + 42
+  { card = "VR.Character.Cancan_Popov", techniques = { "VR.Technique.Hollow_Blare" = 43, "VR.Technique.Air_Ride" = 118 } },  # retail Lv 8 + 42
+  { card = "VR.Character.Bhangra_Makarov", techniques = { "VR.Technique.Horn_Train" = 43, "VR.Technique.Bubble_Gum" = 118 } },  # retail Lv 8 + 42
+]

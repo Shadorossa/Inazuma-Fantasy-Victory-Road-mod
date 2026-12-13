@@ -1,83 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie2_02_bb"
 name_text = "alius_a"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s09g001"
+stadium_fallback = "VR.Stadium.Destroyed_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_bb_s09g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "s09g001", image = "ev_chronicle_img/ev_bb_s09g001_01.g4tx", image_name = "ev_bb_s09g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Destroyed_Raimon_Junior_High", image = "ev_chronicle_img/ev_bb_s09g001_01.g4tx", image_name = "ev_bb_s09g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_IE2_02"]
-roster = "exact"
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_ie2_02_kit"
-emblem = "em520502"
-tactics = ["wht30270", "wht10050", "wht20070"]
+emblem = "VR.Crest.Alius_A"
+tactics = ["VR.Technique.Mark_Of_The_Berserker", "VR.Technique.Waxing_Moon", "VR.Technique.Star_Path"]
 skills = []
-stadium = "s09g001"
-
-[[add.member]]
-card = "c02021010"
-moves = { whk00390 = 1, whk00410 = 1, whk00310 = 1, whk00420 = 1, wap01002 = 1 }  # Black Hole, Wormhole, Drill Smasher, Temporal Wall, Keeper's Grit
-grades = [2, -1, 1, 1, -1, -1]
-
-[[add.member]]
-card = "c02021220"
-moves = { who00410 = 1, whd00270 = 1, whs00300 = 1, whd00420 = 1, wap01003 = 1 }  # Warp Drive, Heavy Mettle, Shine Drive, Asteroid Belt, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021040"
-moves = { whd00300 = 1, whs00700 = 1, whd00270 = 1, whs00540 = 1, wap01003 = 1 }  # Gravitation, Ganymede Ray, Heavy Mettle, Double Grenade, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021430"
-moves = { who00370 = 1, whd00300 = 1, whs01170 = 1, whd00210 = 1, wap01003 = 1 }  # Lightning Bolt, Gravitation, Gunshot, Blade Attack, Ironclad Guardian
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021060"
-moves = { whd00300 = 1, who00410 = 1, who00470 = 1, whd00270 = 1, wap01005 = 1 }  # Gravitation, Warp Drive, Water Veil, Heavy Mettle, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021260"
-moves = { who00420 = 1, whd00290 = 1, whd00330 = 1, whs00890 = 1, wap01004 = 1 }  # Meteor Shower, Photon Crash, Fake Bomber, Assault Shot, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021460"
-moves = { who00370 = 1, whs00220 = 1, who00630 = 1, whs00820 = 1, wap01004 = 1 }  # Lightning Bolt, Teleport Shot, Ultra Moon, Space Penguin, Elemental Catalyst
-grades = [2, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021470"
-moves = { who00430 = 1, whs00190 = 1, who00580 = 1, whd00380 = 1, wap01004 = 1 }  # Southern Cross, Spiral Shot, Liar Shot, Sigma Zone, Elemental Catalyst
-grades = [1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c02021090"
-number = 9
-moves = { whs00740 = 1, who00410 = 1, whd00230 = 1, whs00750 = 1, wap01005 = 1 }  # Cosmic Blast, Warp Drive, Shooting Star, Gaia Break, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c02021500"
-number = 10
-captain = true
-moves = { whs00500 = 1, who00550 = 1, who00560 = 1, whs01330 = 1, wap01001 = 1 }  # Astro Break, Matador Feint, Super Elastico, X Blast, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c02021310"
-moves = { whs00700 = 1, whs00280 = 1, whs00260 = 1, whs00750 = 1, wap01001 = 1 }  # Ganymede Ray, Reflect Buster, Triangle Z, Gaia Break, Burning Overdrive
-grades = [1, -1, -1, 2, -1, -1]
+stadium = "VR.Stadium.Destroyed_Raimon_Junior_High"
+captain = "VR.Character.Bellatrix@IE2"
+members = [
+  { card = "VR.Character.Galileo", techniques = { "VR.Technique.Black_Hole" = { level = 1, grade = 2 }, "VR.Technique.Wormhole" = 1, "VR.Technique.Drill_Smasher" = { level = 1, grade = 1 }, "VR.Technique.Temporal_Wall" = { level = 1, grade = 1 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Kenville@IE2", techniques = { "VR.Technique.Warp_Drive" = { level = 1, grade = 1 }, "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Asteroid_Belt" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Ganymede", techniques = { "VR.Technique.Gravitation" = { level = 1, grade = 1 }, "VR.Technique.Ganymede_Ray" = 1, "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Double_Grenade" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Kiburn", techniques = { "VR.Technique.Lightning_Bolt" = { level = 1, grade = 1 }, "VR.Technique.Gravitation" = { level = 1, grade = 2 }, "VR.Technique.Gunshot" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Pandora", techniques = { "VR.Technique.Gravitation" = { level = 1, grade = 1 }, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Heavy_Mettle" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Fedora@IE2", techniques = { "VR.Technique.Meteor_Shower" = { level = 1, grade = 1 }, "VR.Technique.Photon_Crash" = 1, "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Assault_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Kormer", techniques = { "VR.Technique.Lightning_Bolt" = { level = 1, grade = 2 }, "VR.Technique.Teleport_Shot" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Space_Penguin" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Kiwill", techniques = { "VR.Technique.Southern_Cross" = { level = 1, grade = 1 }, "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Sigma_Zone" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Rihm", slot = 9, number = 9, techniques = { "VR.Technique.Cosmic_Blast" = { level = 1, grade = 1 }, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Shooting_Star" = 1, "VR.Technique.Gaia_Break" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Bellatrix@IE2", slot = 8, number = 10, techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 1 }, "VR.Technique.Matador_Feint" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.X_Blast" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Zell@IE2", slot = 10, techniques = { "VR.Technique.Ganymede_Ray" = { level = 1, grade = 1 }, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Triangle_Z" = 1, "VR.Technique.Gaia_Break" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Cedric_Blossom"
+tags = ["cannon", "striker"]
+
+[edit.model]
+colours = { hair = "#BF838B", face = "#FECA88", iris = "#71B1BA", skin = "#FFCA88" }
+
+[edit.param]
+stats = { kick = 209, control = 254, technique = 224, pressure = 223, physical = 212, intelligence = 225, agility = 188, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Optimal_Trajectory" = 1,
+  "VR.Technique.Fortissimo" = 24,
+  "VR.Technique.Dual_Strike" = 30,
+  "VR.Technique.Tusk_Force" = 34,
+}
+
+[edit.passive]
+name = {
+  en = "Optimal Trajectory",
+  es = "Trayectoria óptima",
+  fr = "Trajectoire optimale",
+  de = "Optimale Flugbahn",
+  it = "Traiettoria ottimale",
+  pt = "Trajetória ótima",
+  ja = "最適軌道",
+  zh_hans = "最佳轨迹",
+  zh_hant = "最佳軌跡",
+}
+effects = { long_shot_power = "+8%", if = { ball = "brain" } }

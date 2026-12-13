@@ -1,3 +1,4 @@
+-- vrfw: read_order = "Chronicle"
 
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.FreeMatchShuffle = VictoryRoadDeluxe.FreeMatchShuffle or {}
@@ -13,7 +14,7 @@ local function row_words() return math.floor(VRFW.game.field("MemberRow") / 4) e
 local function slot_at() return VRFW.game.field("MemberRow.Slot") end
 local function param_at() return VRFW.game.field("MemberRow.Param") end
 local RATE_FLOATS = 8           -- stat rates at +0x00 (8 floats)
-local STARTER_SLOTS = 11
+local STARTER_SLOTS = TeamConfig.STARTER_COUNT   -- the game's starters of a team (VRFW.teams.config)
 local PREFIX = "chronicle_deluxe_fms_"
 local SOURCES = { [POS_GK] = "_as_gk", [POS_FW] = "_as_fw", [POS_MF] = "_as_mf", [POS_DF] = "_as_df" }
 local POS_NAME = { [POS_GK] = "GK", [POS_FW] = "FW", [POS_MF] = "MF", [POS_DF] = "DF" }

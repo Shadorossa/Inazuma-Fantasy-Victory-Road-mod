@@ -1,0 +1,43 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Victor_Blade@GO1"
+tags = ["striker", "rookie"]
+
+[edit.model]
+colours = { hair = "#2F456E", face = "#F1D5BD", iris = "#EEAF4B", skin = "#F1D5BD" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Bicycle_Slash" = 13,
+  "VR.Technique.Supernatural_Strike" = 20,
+}
+spirit = { "VR.Keshin.Lancelot" = 43 }
+miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }
+
+[edit.passive]
+name = {
+  en = "Striker's Blade",
+  es = "Hoja del delantero",
+  fr = "Lame de l'attaquant",
+  de = "Klinge des Stürmers",
+  it = "Lama dell'attaccante",
+  pt = "Lâmina do atacante",
+  ja = "ストライカーの刃",
+  zh_hans = "前锋之刃",
+  zh_hant = "前鋒之刃",
+}
+effects = { shot_power = "+5%", on = "VR.Event.Duel_Won", stack = { max = 2, seconds = 20 } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"
+
+[edit.cards.main.param]
+stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 103 }
+
+[edit.cards.main.skills]
+spirit = { "VR.Keshin.Lancelot" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }

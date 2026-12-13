@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # The Estadio BB Active team and Personal Teams tiles' native pieces (Scripts\battle_bay_active_team.lua, graft
 # victoryroaddeluxe_battle_bay_active_team): a match request whose player's team is a tile plays the player's own team set,
@@ -25,7 +24,7 @@ key = "VictoryRoadDeluxe.battle_bay_active_team.request_tile"
 
 # ------------------------------------------------------------------------------------------------ the match team set's name
 
-# TeamLookBuild(out, team record, …): a team the BattleBayTeamName table names plays under that name (out +0x60). The Draft
+# TeamLookBuild(out, team record, …): a team the BattleBayTeamName table names plays under that name (out + Team.LookName). The Draft
 # team takes the active team's name this way.
 [[VRFW.Hook]]
 name = "BattleBayTeamLook"
@@ -40,12 +39,12 @@ when = [
   { value = "[args[2]]:u32", in_table = "VictoryRoadDeluxe.BattleBayTeamName" },
 ]
 value = "lookup(VictoryRoadDeluxe.BattleBayTeamName, [args[2]]:u32)"
-write = "[args[1] + 0x60]:u64"
+write = "[args[1] + Team.LookName]:u64"
 
 # ------------------------------------------------------------------------------------------------ the tile's match request
 
-# Match.StartRequest(scene, request): a Battle Bay request (+0xA0 ExplicitTeams = 1) whose player's team (+0xA4) is a tile
-# plays team 0, the player's own team, from the tile's team set (+0xC0); the script's handler logs it.
+# Match.StartRequest(scene, request): a Battle Bay request (MatchStartRequest.ExplicitTeams = 1) whose PlayerTeam is a tile
+# plays team 0, the player's own team, from the tile's team set (TeamSet); the script's handler logs it.
 [[VRFW.Hook]]
 name = "BattleBayActiveTeamRequest"
 game = "Match.StartRequest"
@@ -54,8 +53,8 @@ kind = "function"
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [
-  { value = "[args[2] + 0xA0]:u8", equals = 1 },
-  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.PlayerTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
 ]
 value = "args[2]"
 write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_mark)]:u64"
@@ -68,29 +67,29 @@ write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_mark)]:u64"
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [
-  { value = "[args[2] + 0xA0]:u8", equals = 1 },
-  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.PlayerTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
 ]
-value = "[args[2] + 0xA4]:u32"
+value = "[args[2] + MatchStartRequest.PlayerTeam]"
 write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_tile)]:u64"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [
-  { value = "[args[2] + 0xA0]:u8", equals = 1 },
-  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.PlayerTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
 ]
-value = "lookup(VictoryRoadDeluxe.BattleBayActiveSet, [args[2] + 0xA4]:u32)"
-write = "[args[2] + 0xC0]:u8"
+value = "lookup(VictoryRoadDeluxe.BattleBayActiveSet, [args[2] + MatchStartRequest.PlayerTeam])"
+write = "[args[2] + MatchStartRequest.TeamSet]"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [
-  { value = "[args[2] + 0xA0]:u8", equals = 1 },
-  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.PlayerTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
 ]
 value = "0"
-write = "[args[2] + 0xA4]:u32"
+write = "[args[2] + MatchStartRequest.PlayerTeam]"
 
 # ------------------------------------------------------------------------------------------------ commands
 

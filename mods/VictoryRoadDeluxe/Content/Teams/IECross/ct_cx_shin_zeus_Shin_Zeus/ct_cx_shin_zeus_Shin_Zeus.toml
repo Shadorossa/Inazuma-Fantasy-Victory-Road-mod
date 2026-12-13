@@ -1,85 +1,35 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
 formation = 0xBA9D367C
-kit = "ct_cx_shin_zeus_kit"
-emblem = "em992074"
-roster = "exact"
+emblem = "VictoryRoadDeluxe.Crest.Shin_Zeus_Crest"
+belong_team = true
+captain = "VictoryRoadDeluxe.Character.Byron_Love_Card"
+members = [
+  { card = "VR.Character.Paul_Siddon", techniques = "ct_cx_shin_zeus_loadout" },
+  { card = "VR.Character.Lane_War@IE1", number = 4, techniques = "ct_cx_shin_zeus_loadout_2" },
+  { card = "VR.Character.Danny_Wood@IE1", number = 5, techniques = "ct_cx_shin_zeus_loadout_3" },
+  { card = "VR.Character.Apollo_Light@IE1", number = 2, techniques = "ct_cx_shin_zeus_loadout_4" },
+  { card = "VR.Character.Jeff_Iron", number = 3, techniques = "ct_cx_shin_zeus_loadout_5" },
+  { card = "VictoryRoadDeluxe.Character.Byron_Love_Card", number = 10, techniques = "ct_cx_shin_zeus_loadout_6" },
+  { card = "VR.Character.Arion_Matlock@IE1", techniques = "ct_cx_shin_zeus_loadout_7" },
+  { card = "VR.Character.Henry_House", number = 11, techniques = "ct_cx_shin_zeus_loadout_8" },
+  { card = "VR.Character.Artie_Mishman@IE1", number = 6, techniques = "ct_cx_shin_zeus_loadout_9" },
+  { card = "VR.Character.Wesley_Knox@IE1", number = 8, techniques = "ct_cx_shin_zeus_loadout_10" },
+  { card = "VR.Character.Jonas_Demetrius@IE1", number = 9, techniques = "ct_cx_shin_zeus_loadout_11" },
+  { card = "VR.Character.Iggy_Russ", techniques = "ct_cx_shin_zeus_loadout_12" },
+  { card = "VR.Character.Gus_Heeley", techniques = "ct_cx_shin_zeus_loadout_13" },
+  { card = "VR.Character.Harry_Closs", techniques = "ct_cx_shin_zeus_loadout_14" },
+  { card = "VR.Character.Andy_Chronic", techniques = "ct_cx_shin_zeus_loadout_15" },
+  { card = "VR.Character.Ned_Yousef", techniques = "ct_cx_shin_zeus_loadout_16" },
+]
 
-[[add.member]]  # Paul Siddon · GK
-card = "c01001810"
-loadout = "ct_cx_shin_zeus_loadout"
-
-[[add.member]]  # Lane War · DF
-card = "c01001840"
-number = 4
-loadout = "ct_cx_shin_zeus_loadout_2"
-
-[[add.member]]  # Danny Wood · DF
-card = "c01001850"
-number = 5
-loadout = "ct_cx_shin_zeus_loadout_3"
-
-[[add.member]]  # Apollo Light · DF
-card = "c01001820"
-number = 2
-loadout = "ct_cx_shin_zeus_loadout_4"
-
-[[add.member]]  # Jeff Iron · DF
-card = "c01001830"
-number = 3
-loadout = "ct_cx_shin_zeus_loadout_5"
-
-[[add.member]]  # Byron Love · MF
-card = "VictoryRoadDeluxe.byron_love_card"
-number = 10
-captain = true
-loadout = "ct_cx_shin_zeus_loadout_6"
-
-[[add.member]]  # Arion Matlock · MF
-card = "c01001870"
-loadout = "ct_cx_shin_zeus_loadout_7"
-
-[[add.member]]  # Henry House · MF
-card = "c01001910"
-number = 11
-loadout = "ct_cx_shin_zeus_loadout_8"
-
-[[add.member]]  # Artie Mishman · MF
-card = "c01001860"
-number = 6
-loadout = "ct_cx_shin_zeus_loadout_9"
-
-[[add.member]]  # Wesley Knox · MF
-card = "c01001880"
-number = 8
-loadout = "ct_cx_shin_zeus_loadout_10"
-
-[[add.member]]  # Jonas Demetrius · FW
-card = "c01001890"
-number = 9
-loadout = "ct_cx_shin_zeus_loadout_11"
-
-[[add.member]]  # Iggy Russ · GK
-card = "c01001920"
-loadout = "ct_cx_shin_zeus_loadout_12"
-
-[[add.member]]  # Gus Heeley · FW
-card = "c01001930"
-loadout = "ct_cx_shin_zeus_loadout_13"
-
-[[add.member]]  # Harry Closs · DF
-card = "c01001940"
-loadout = "ct_cx_shin_zeus_loadout_14"
-
-[[add.member]]  # Andy Chronic · DF
-card = "c01001950"
-loadout = "ct_cx_shin_zeus_loadout_15"
-
-[[add.member]]  # Ned Yousef · MF
-card = "c01001960"
-loadout = "ct_cx_shin_zeus_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Shin_Zeus"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.ura_zeus_kit"]

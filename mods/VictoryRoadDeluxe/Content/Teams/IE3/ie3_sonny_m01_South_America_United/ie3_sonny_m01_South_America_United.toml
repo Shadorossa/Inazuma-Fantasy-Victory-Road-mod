@@ -1,105 +1,39 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Ases Sudamericanos (ie3_07, wiki taisen IE3 Raimon Souichirou's route «Nanbei Daihyou»; template tm_cro_ie3_0820)
-[[add]]
-based_on = "tm_cro_ie3_0820"
-level = 121
-series = "IE3"
-kit = { home = "ie3_sonny_m01_home", flip = true }  # Nagumohara Shopkeepers Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "South America United", es = "Ases Sudamericanos", it = "Sud America United", ja = "南米代表" }
-short = { all = "South America United", es = "Ases Sudamericanos", it = "Sud America United", ja = "南米代表" }
-emblem = "VictoryRoadDeluxe.ie3_sonny_m01"
-
-[[add.member]]
-player = "c03031210"  # Jorge Ortega
-number = 1
-moves = { whk00630 = 1, who00610 = 1, whk00560 = 1, whk00230 = 1 }
-
-[[add.member]]
-player = "c03031230"  # Julio Acosta
-number = 2
-moves = { whd00080 = 1, whd00690 = 1, who00070 = 1, whd00180 = 1 }
-
-[[add.member]]
-player = "c03031250"  # Ramón Martínez
-number = 3
-moves = { whd00260 = 1, whs00710 = 1, whd00230 = 1, whs00520 = 1 }
-
-[[add.member]]
-player = "c03031290"  # Pablo Castillo
-number = 4
-moves = { whs00100 = 1, whk00260 = 1, whd00690 = 1, whs00260 = 1 }
-
-[[add.member]]
-player = "c03031280"  # Roberto Torres
-number = 5
-moves = { who00610 = 1, whd00070 = 1, whk00350 = 1, whd00620 = 1 }
-
-[[add.member]]
-player = "c03031220"  # Thiago Torres
-number = 6
-moves = { whd00690 = 1, whd00620 = 1, whd00480 = 1 }
-
-[[add.member]]
-player = "c03031300"  # Leone Badigo
-number = 7
-moves = { whs00980 = 1, whs00240 = 1, whs00720 = 1 }
-
-[[add.member]]
-player = "c03031270"  # Sergio Pérez
-number = 8
-moves = { who00320 = 1, who00160 = 1, who00080 = 1, who00360 = 1 }
-
-[[add.member]]
-player = "c03031900"  # Mac Robingo
-number = 9
-captain = true
-moves = { whs01090 = 1, who00560 = 1, whs00130 = 1 }
-
-[[add.member]]
-player = "c03031880"  # Coruja Cerezo
-number = 10
-moves = { whs00300 = 1, who00560 = 1, who00050 = 1, whs00250 = 1 }
-
-[[add.member]]
-player = "c03031910"  # Gato Carvalho
-number = 11
-moves = { whs00300 = 1, whk00260 = 1, who00180 = 1, whs01090 = 1 }
-
-[[add.member]]
-player = "c03031890"  # Leonardo Almeida
-number = 12
-moves = { whs00780 = 1, who00560 = 1, who00430 = 1 }
-
-[[add.member]]
-player = "c03031860"  # Presa Passos
-number = 13
-moves = { whd00660 = 1, who00080 = 1, who00530 = 1 }
-
-[[add.member]]
-player = "c03031850"  # Formiga Clemens
-number = 14
-moves = { who00280 = 1, whd00340 = 1, whs00320 = 1, whk00290 = 1 }
-
-[[add.member]]
-player = "c03031820"  # Carlos Lagarto
-number = 15
-moves = { whd00660 = 1, who00230 = 1, whd00410 = 1, who00630 = 1 }
-
-[[add.member]]
-player = "c03031810"  # Falcão Da Silva
-number = 16
-moves = { whk00640 = 1, whk00160 = 1, whs00330 = 1, who00390 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "ie3_sonny_m01"
+based_on = "VR.Team.The_Empire_2"
+level = 121
+kit = { home = "ie3_sonny_m01_home", flip = true }  # Nagumohara Shopkeepers Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
+name = {
+  all = "South America United",
+  es = "Ases Sudamericanos",
+  it = "Sud America United",
+  ja = "南米代表",
+}
+short = {
+  all = "South America United",
+  es = "Ases Sudamericanos",
+  it = "Sud America United",
+  ja = "南米代表",
+}
+captain = "VR.Character.Mac_Robingo"
+members = [
+  { card = "VR.Character.Jorge_Ortega", techniques = { "VR.Technique.Million_Hands" = 1, "VR.Technique.Dog_Run" = 1, "VR.Technique.Storm_Rider" = 1, "VR.Technique.Infinite_Wall" = 1 } },
+  { card = "VR.Character.Julio_Acosta", techniques = { "VR.Technique.Fake_Ball" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Ramon_Martinez", techniques = { "VR.Technique.Circus_Block" = 1, "VR.Technique.Leaping_Thunder" = 1, "VR.Technique.Shooting_Star" = 1, "VR.Technique.Acrobat_Bomber" = 1 } },
+  { card = "VR.Character.Pablo_Castillo", techniques = { "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Triangle_Z" = 1 } },
+  { card = "VR.Character.Roberto_Torres", techniques = { "VR.Technique.Dog_Run" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Double_Rocket" = 1, "VR.Technique.Iron_Wall" = 1 } },
+  { card = "VR.Character.Thiago_Torres", techniques = { "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Iron_Wall" = 1, "VR.Technique.Ignited_Steal" = 1 } },
+  { card = "VR.Character.Leone_Badigo", techniques = { "VR.Technique.Hellfire" = 1, "VR.Technique.Condor_Dive" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Sergio_Perez", techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Triple_Dash" = 1 } },
+  { card = "VR.Character.Mac_Robingo", techniques = { "VR.Technique.Samba_Strike" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Spinning_Shot" = 1 } },
+  { card = "VR.Character.Coruja_Cerezo", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Run_Ball_Run" = 1 } },
+  { card = "VR.Character.Gato_Carvalho", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Samba_Strike" = 1 } },
+  { card = "VR.Character.Leonardo_Almeida", techniques = { "VR.Technique.Double_Tornado" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Southern_Cross" = 1 } },
+  { card = "VR.Character.Presa_Passos", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Formiga_Clemens", techniques = { "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Flame_Breath" = 1 } },
+  { card = "VR.Character.Carlos_Lagarto", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Moonsault" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Falcao_Da_Silva", techniques = { "VR.Technique.Capoeira_Grab" = 1, "VR.Technique.Wild_Claw" = 1, "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Mole_Shuffle" = 1 } },
+]
 card_moves = 4

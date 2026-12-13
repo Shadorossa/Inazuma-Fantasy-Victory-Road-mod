@@ -1,32 +1,44 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "casanova"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Casanova"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff30"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Casanova"
-name.es = "Casanova"
-name.fr = "Casanova"
-name.de = "Casanova"
-name.it = "Casanova"
-name.pt = "Casanova"
-name.ja = "イケメンＵＰ！"
-name.zh_hans = "型男提升！"
-name.zh_hant = "型男提升！"
-description.en = "In duels against a girl, this player's dribbling and defence are stronger."
-description.es = "En los duelos contra una chica, el regate y la defensa de este jugador son más fuertes."
-description.fr = "En duel contre une fille, le dribble et la défense de ce joueur sont plus forts."
-description.de = "In Duellen gegen ein Mädchen sind Dribbling und Verteidigung dieses Spielers stärker."
-description.it = "Nei duelli contro una ragazza, il dribbling e la difesa di questo giocatore sono più forti."
-description.pt = "Nos duelos contra uma garota, o drible e a defesa deste jogador são mais fortes."
-description.ja = "女の子とのデュエルで、この選手のドリブルとディフェンスが強くなる"
-description.zh_hans = "与女生对决时，该球员的盘带和防守更强"
-description.zh_hant = "與女生對決時，該球員的盤帶和防守更強"
+power = { min = 0, max = 0 }
+name = {
+  en = "Casanova",
+  es = "Casanova",
+  fr = "Casanova",
+  de = "Casanova",
+  it = "Casanova",
+  pt = "Casanova",
+  ja = "イケメンＵＰ！",
+  zh_hans = "型男提升！",
+  zh_hant = "型男提升！",
+}
+description = {
+  en = "In duels against a girl, this player's dribbling and defence are stronger.",
+  es = "En los duelos contra una chica, el regate y la defensa de este jugador son más fuertes.",
+  fr = "En duel contre une fille, le dribble et la défense de ce joueur sont plus forts.",
+  de = "In Duellen gegen ein Mädchen sind Dribbling und Verteidigung dieses Spielers stärker.",
+  it = "Nei duelli contro una ragazza, il dribbling e la difesa di questo giocatore sono più forti.",
+  pt = "Nos duelos contra uma garota, o drible e a defesa deste jogador são mais fortes.",
+  ja = "女の子とのデュエルで、ドリブル・守備が強くなる",
+  zh_hans = "与女生对决时，该球员的盘带和防守更强",
+  zh_hant = "與女生對決時，該球員的盤帶和防守更強",
+}
+
+[[add.rule]]
+id = "talent_casanova_duel"
+on = "VR.Event.Duel_Power"
+when = { rival = { gender = "female" } }
+do = { power_mult = "${config.talents.casanova.power_mult}" }
+
+[[add.rule]]
+id = "talent_casanova_moves"
+effects = { block_and_dribble_power = "${config.talents.casanova.power_mult}", if = { opponent = "female" } }

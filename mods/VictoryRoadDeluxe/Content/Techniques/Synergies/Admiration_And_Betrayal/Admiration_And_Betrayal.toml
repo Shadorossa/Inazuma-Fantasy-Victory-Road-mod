@@ -1,0 +1,12 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Admiration_And_Betrayal"
+category = "zone"
+effects = {
+    main = [
+        { shot_at = "+6%", if = { zone = "own_half" } },
+        { technique_power = "+5%", if = { element = "wind" } },
+    ],
+    secondary = { focus_at = "+5%", if = { zone = "own_half" } },
+}

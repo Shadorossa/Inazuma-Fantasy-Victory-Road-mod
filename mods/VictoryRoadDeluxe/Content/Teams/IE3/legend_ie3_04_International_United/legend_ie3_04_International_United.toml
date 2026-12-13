@@ -1,100 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie3_04_bb"
 name_text = "international_united"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s15g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_legend_IE3_04"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.International_United"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_ie3_04_kit"
-emblem = "em530566"
-tactics = ["wht30060", "wht30100", "wht30120"]
+emblem = "VR.Crest.International_United"
+tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Catenaccio_Counter", "VR.Technique.Circular_Drive"]
 skills = []
-stadium = "s15g001"
-
-[[add.member]]
-card = "c03032210"
-captain = true
-moves = { whk00520 = 1, whs01330 = 1, whk00530 = 1, whd00210 = 1, wap01002 = 1 }  # Soul Hand, X Blast, God Hand X, Blade Attack, Keeper's Grit
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03030430"
-moves = { whs01190 = 1, who00510 = 1, whd00580 = 1, wap01003 = 1 }  # Mirage Shot, Bewilder Blast, Desert Blast, Ironclad Guardian
-grades = [-1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-card = "c03032820"
-moves = { whd00590 = 1, whd00670 = 1, whs01310 = 1, wap01003 = 1 }  # Am-Bush, Stone Prison, Emperor Penguin X, Ironclad Guardian
-
-[[add.member]]
-card = "c03033040"
-moves = { whd00270 = 1, who00270 = 1, who00580 = 1, wap01005 = 1 }  # Heavy Mettle, Gale Dash, Liar Shot, Instant Burst
-
-[[add.member]]
-card = "c03031220"
-moves = { whd00620 = 1, whd00690 = 1, whd00480 = 1, wap01003 = 1 }  # Iron Wall, Zigzag Flame, Ignited Steal, Ironclad Guardian
-
-[[add.member]]
-card = "c03030700"
-moves = { who00500 = 1, whs00580 = 1, whs00670 = 1, wap01004 = 1 }  # Heel Drop, Dragon Cannon, Land Dragon, Elemental Catalyst
-
-[[add.member]]
-card = "c03030290"
-moves = { whs01130 = 1, whs00460 = 1, whs01190 = 1, wap01001 = 1 }  # Megalodon, Tsunami Boost, Mirage Shot, Burning Overdrive
-
-[[add.member]]
-card = "c03031900"
-moves = { whs01090 = 1, who00560 = 1, whs00130 = 1, wap01004 = 1 }  # Samba Strike, Super Elastico, Spinning Shot, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c03031700"
-number = 9
-moves = { whs01070 = 1, who00300 = 1, whs00310 = 1, whs01540 = 1, wap01001 = 1 }  # Odin Sword, Double Touch, Divine Arrows, Ballista Barrage, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c03031490"
-number = 10
-moves = { whs01060 = 1, who00520 = 1, whs00680 = 1, whs01210 = 1, wap01001 = 1 }  # Grand Fenrir, The Ikaros, Tri-Pegasus, Unicorn Boost, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c03030900"
-moves = { whs00970 = 1, whs01140 = 1, who00630 = 1, wap01004 = 1 }  # Excalibur, Paladin Strike, Ultra Moon, Elemental Catalyst
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03032690"
-moves = { whs01290 = 1, who00620 = 1, who00010 = 1, wap01001 = 1 }  # Slingshot, Sub-Terfuge, Clone Faker, Burning Overdrive
-
-[[add.member]]
-card = "c03032470"
-moves = { whs00620 = 1, whd00290 = 1, whs00680 = 1, wap01004 = 1 }  # Bed of Roses, Photon Crash, Tri-Pegasus, Elemental Catalyst
-
-[[add.member]]
-card = "c01001900"
-moves = { whs00340 = 1, whs00900 = 1, who00520 = 1, who00200 = 1, wap01004 = 1 }  # God Knows, God Break, The Ikaros, Heaven's Time, Elemental Catalyst
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-card = "c03031610"
-moves = { whk00620 = 1, whd00040 = 1, whk00170 = 1, whk00750 = 1, wap01002 = 1 }  # Colosseum Guard, Earthquake, Gigant Wall, Fingers of Gaia, Keeper's Grit
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03032240"
-moves = { whd00090 = 1, whd00390 = 1, who00260 = 1, wap01003 = 1 }  # Shadow Stitch, Double Cyclone, Invisible Fake, Ironclad Guardian
+stadium = "VR.Stadium.Titanic_Stadium"
+captain = "VR.Character.Hector_Helio@IE3_2"
+members = [
+  { card = "VR.Character.Hector_Helio@IE3_2", techniques = { "VR.Technique.Soul_Hand" = { level = 1, grade = 1 }, "VR.Technique.X_Blast" = 1, "VR.Technique.God_Hand_X" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Bilal_Kalil@IE3", techniques = { "VR.Technique.Mirage_Shot" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Desert_Blast" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Alexander_Hausen", techniques = { "VR.Technique.Am_Bush" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Technique.Emperor_Penguin_X" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Masego_Molelo", techniques = { "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Thiago_Torres", techniques = { "VR.Technique.Iron_Wall" = 1, "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Changsu_Choi@IE3", techniques = { "VR.Technique.Heel_Drop" = 1, "VR.Technique.Dragon_Cannon" = 1, "VR.Technique.Land_Dragon" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Dolph_Hensen", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Mirage_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Mac_Robingo", techniques = { "VR.Technique.Samba_Strike" = { level = 1, grade = 1 }, "VR.Technique.Super_Elastico" = 1, "VR.Technique.Spinning_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Paolo_Bianchi", slot = 9, number = 9, techniques = { "VR.Technique.Odin_Sword" = { level = 1, grade = 1 }, "VR.Technique.Double_Touch" = 1, "VR.Technique.Divine_Arrows" = 1, "VR.Technique.Ballista_Barrage" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Mark_Krueger@IE3", slot = 8, number = 10, techniques = { "VR.Technique.Grand_Fenrir" = { level = 1, grade = 1 }, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Tri_Pegasus" = 1, "VR.Technique.Unicorn_Boost" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Edgar_Partinus", slot = 10, techniques = { "VR.Technique.Excalibur" = { level = 1, grade = 1 }, "VR.Technique.Paladin_Strike" = { level = 1, grade = 1 }, "VR.Technique.Ultra_Moon" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Miguel_Pereira", techniques = { "VR.Technique.Slingshot" = 1, "VR.Technique.Sub_Terfuge" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Julien_Rousseau", techniques = { "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Photon_Crash" = 1, "VR.Technique.Tri_Pegasus" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Byron_Love@IE1", techniques = { "VR.Technique.God_Knows" = 1, "VR.Technique.God_Break" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Heavens_Time" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Gigi_Blasi", techniques = { "VR.Technique.Colosseum_Guard" = { level = 1, grade = 1 }, "VR.Technique.Earthquake" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Fingers_Of_Gaia" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Jimi_Gaines", techniques = { "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+]

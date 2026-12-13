@@ -1,33 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c04003700_5100"  # Tezcat
+id = "VR.Character.Tezcat@GO1_3"
 
-moves = [
-  { move = "whs01730", level = 15 },                        # Black Ash
-  { move = "who00980", level = 30 },                        # Eye of the Storm
-  { move = "whd00880", level = 48 },                        # Side Swipe
-  { move = "whs01680", level = 74 },                        # Zero Magnum
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00280", level = 1 },                         # Black Butcher
-]
+[edit.model]
+colours = { hair = "#444854", face = "#E4A363", iris = "#2A2E2F", skin = "#E4A363" }
 
-[[edit.cards]]
-id = "c04003700_5100"  # FW/MF · forest
-growth = "normal"
+[edit.param]
 stats = { kick = 333, control = 254, technique = 279, pressure = 221, physical = 163, intelligence = 240, agility = 158, freedom = 101 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04003700_5100"
-hair = "#444854"
-face = "#E4A363"
-iris = "#2A2E2F"
-skin = "#E4A363"
+[edit.skills]
+techniques = {
+  "VR.Technique.Black_Ash" = 15,
+  "VR.Technique.Eye_Of_The_Storm" = 30,
+  "VR.Technique.Side_Swipe" = 48,
+  "VR.Technique.Zero_Magnum" = 74,
+}
+spirit = { "VR.Keshin.Black_Butcher" = 1 }

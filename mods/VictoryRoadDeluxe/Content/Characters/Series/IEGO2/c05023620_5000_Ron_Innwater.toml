@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · mountain
 [[edit]]
-id = "c05023620_5000"  # Ron Innwater
+id = "VR.Character.Ron_Innwater@GO2_2"
 
-moves = [
-  { move = "whd00910", level = 1 },                         # Wall of Atlantis
-  { move = "who00970", level = 47 },                        # Transporter Device
-  { move = "who01180", level = 52 },                        # Desert Drift
-  { move = "whd00790", level = 64 },                        # Ozone Flayer
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00920", level = 1 },                         # Raiden
-]
+[edit.model]
+colours = { hair = "#D8CCE2", face = "#B98D6B", iris = "#2D3239", skin = "#B98D6B" }
 
-[[edit.cards]]
-id = "c05023620_5000"  # DF/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 207, control = 207, technique = 161, pressure = 271, physical = 225, intelligence = 325, agility = 223, freedom = 107 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023620_5000"
-hair = "#D8CCE2"
-face = "#B98D6B"
-iris = "#2D3239"
-skin = "#B98D6B"
+[edit.skills]
+techniques = {
+  "VR.Technique.Wall_Of_Atlantis" = 1,
+  "VR.Technique.Transporter_Device" = 47,
+  "VR.Technique.Desert_Drift" = 52,
+  "VR.Technique.Ozone_Flayer" = 64,
+}
+spirit = { "VR.Keshin.Raiden" = 1 }

@@ -1,33 +1,41 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
-# Tiro estrecho (スリムレンジ): Rules/Behaviours/narrow_shot.toml
+# Tiro estrecho (スリムレンジ)
 [[add]]
-id = "narrow_shot"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Narrow_Shot"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff01"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Narrow Shot"
-name.es = "Tiro estrecho"
-name.fr = "Tir étroit"
-name.de = "Schmaler Schuss"
-name.it = "Tiro stretto"
-name.pt = "Chute estreito"
-name.ja = "スリムレンジ"
-name.zh_hans = "窄射程"
-name.zh_hant = "窄射程"
-description.en = "This player's shots travel on a narrower path: rivals block them less easily, but teammates also chain onto them less easily."
-description.es = "Los tiros de este jugador siguen una trayectoria más estrecha: a los rivales les cuesta más bloquearlos, pero a los compañeros también encadenarlos."
-description.fr = "Les tirs de ce joueur suivent une trajectoire plus étroite : les adversaires les bloquent plus difficilement, mais ses coéquipiers les enchaînent aussi plus difficilement."
-description.de = "Die Schüsse dieses Spielers fliegen auf einer schmaleren Bahn: Gegner blocken sie schwerer, aber Mitspieler können auch schwerer Schussketten bilden."
-description.it = "I tiri di questo giocatore seguono una traiettoria più stretta: gli avversari li bloccano con più difficoltà, ma anche i compagni li concatenano con più difficoltà."
-description.pt = "Os chutes deste jogador seguem uma trajetória mais estreita: os rivais os bloqueiam com mais dificuldade, mas os colegas também os encadeiam com mais dificuldade."
-description.ja = "シュートの軌道が狭まる。相手にブロックされにくいが、味方もチェインしにくい"  # two lines of the ja box
-description.zh_hans = "该球员的射门轨迹变窄：对手更难封堵，但队友也更难连锁射门"
-description.zh_hant = "該球員的射門軌跡變窄：對手更難封堵，但隊友也更難連鎖射門"
+power = { min = 0, max = 0 }
+name = {
+  en = "Narrow Shot",
+  es = "Tiro estrecho",
+  fr = "Tir étroit",
+  de = "Schmaler Schuss",
+  it = "Tiro stretto",
+  pt = "Chute estreito",
+  ja = "スリムレンジ",
+  zh_hans = "窄射程",
+  zh_hant = "窄射程",
+}
+description = {
+  en = "This player's shots travel on a narrower path: rivals block them less easily, but teammates also chain onto them less easily.",
+  es = "Tiros con trayectoria más estrecha: los rivales los bloquean peor, pero los compañeros también los encadenan peor.",
+  fr = "Tirs à trajectoire plus étroite : plus durs à bloquer pour l'adversaire, mais aussi à enchaîner pour les coéquipiers.",
+  de = "Die Schüsse dieses Spielers fliegen auf einer schmaleren Bahn: Gegner blocken sie schwerer, aber Mitspieler können auch schwerer Schussketten bilden.",
+  it = "Tiri con traiettoria più stretta: gli avversari li bloccano peggio, ma anche i compagni li concatenano peggio.",
+  pt = "Chutes com trajetória mais estreita: os rivais os bloqueiam pior, mas os colegas também os encadeiam pior.",
+  ja = "軌道が狭い：敵がブロックも味方がチェインもしにくい",  # two lines of the ja box
+  zh_hans = "轨迹变窄：对手难封堵，队友也难连锁",
+  zh_hant = "軌跡變窄：對手難封堵，隊友也難連鎖",
+}
+
+[[add.rule]]
+id = "talent_narrow_shot"
+during = "shot"
+# (the block range is a squared distance: -36% = 0.8 times the distance)
+do = { shot_block_range_squared = "-36%", shot_chain_range = "-20%" }

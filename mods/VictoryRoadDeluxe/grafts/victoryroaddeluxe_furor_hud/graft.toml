@@ -4,7 +4,7 @@
 # content\menus\furor_hud.toml, docs/game/mechanics/furor.md §2.4.1), placed by measurement from the
 # scoreboard's keeper bar locators, and the own phase (the furor button is the team momentum's start_action, read by
 # VRFW's team_momentum.lua in every match state). Value: the menu feed VRFW.team_momentum.<key> of the VRFW's team
-# momentum service (CMND_VRFW_TEAM_MOMENTUM until the first delivery or where no feed reaches); none (no match) =
+# momentum service (no gauge until its first delivery); none (no match) =
 # hidden. Wrapper only (UpdateScoreboardKeeperHp, every frame from
 # StepSoccerConstantMenu); nothing at chunk load but globals.
 name = "victoryroaddeluxe_furor_hud"
@@ -22,7 +22,8 @@ stem = "soccer_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "furor_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
+  tables = { "@GAUGE@" = "gauge_art.toml", "@BANNER_LOOK@" = "phase_banner.toml" }
   marker = "Furor hud"
 
 # 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same include)
@@ -32,5 +33,6 @@ stem = "soccer_battle_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "furor_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
+  tables = { "@GAUGE@" = "gauge_art.toml", "@BANNER_LOOK@" = "phase_banner.toml" }
   marker = "Furor hud"

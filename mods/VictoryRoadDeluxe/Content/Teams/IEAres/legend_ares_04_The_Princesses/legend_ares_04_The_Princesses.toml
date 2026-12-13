@@ -1,88 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ares_04_bb"
 name_text = "the_princesses"
-series = "ARES"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "s24g001", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ARES_04"]
-roster = "exact"
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "legend_ie2_03_kit"
-emblem = "em571022"
-tactics = ["wht20070", "wht10060", "wht30320"]
+emblem = "VR.Crest.The_Princesses"
+tactics = ["VR.Technique.Star_Path", "VR.Technique.Diamond_Defence", "VR.Technique.Puppet_Master"]
 skills = []
-stadium = "s24g001"
-
-[[add.member]]
-card = "c07010040"
-moves = { whk01400 = 1, whk01410 = 1, whk00360 = 1, whk00590 = 1, wap01002 = 1 }  # Maelstrom the Hand, Mermaid's Veil, Flower Power, Barrier Reef, Keeper's Grit
-grades = [3, 4, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11907070"
-moves = { who01320 = 1, whd01460 = 1, whd01570 = 1, wap01004 = 1 }  # Verdure Vortex, Twister Trap, Tornado Barrier, Elemental Catalyst
-grades = [2, -1, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c11807170"
-moves = { who00160 = 1, whd00840 = 1, whd00090 = 1, whd00540 = 1, wap01003 = 1 }  # Afterimage, Spatial Portal, Shadow Stitch, Diabolical Cut, Ironclad Guardian
-grades = [2, 2, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c11807120"
-moves = { whd00240 = 1, who00290 = 1, whs00200 = 1, who00230 = 1, wap01004 = 1 }  # Land of Ice, Aurora Dribble, Freeze Shot, Moonsault, Elemental Catalyst
-grades = [2, -1, 1, -1, -1, -1]
-
-[[add.member]]
-card = "c11807090"
-moves = { whd00130 = 1, whd00120 = 1, who00150 = 1, whd00080 = 1, wap01004 = 1 }  # Spinning Cut, Hurricane Arrows, Boost Glider, Fake Ball, Elemental Catalyst
-grades = [2, 1, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c07110120"
-number = 6
-moves = { who00490 = 1, whs02790 = 1, who00030 = 1, whs00590 = 1, wap01005 = 1 }  # Kangaroo Kick, Ninja Toad, Whirlwind Twister, Dual Strike, Instant Burst
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c07160080"
-number = 7
-moves = { whk00460 = 1, who00220 = 1, who00200 = 1, who00640 = 1, wap01004 = 1 }  # Ice Block, Dash Storm, Heaven's Time, Angel Ball, Elemental Catalyst
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c11807210"
-number = 8
-moves = { whd00470 = 1, whd00720 = 1, who00690 = 1, whs01250 = 1, wap01005 = 1 }  # Sleeping Dust, Mystifying Mist, Big Ball Trick, Chaos Break, Instant Burst
-grades = [2, 1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c11807010"
-number = 9
-moves = { whs01510 = 1, who00640 = 1, whs02890 = 1, who00850 = 1, wap01001 = 1 }  # Bouncing Bomb, Angel Ball, Royal Lancer, Athena's Anthem, Burning Overdrive
-grades = [1, 2, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c07090130"
-number = 10
-captain = true
-moves = { whs02940 = 1, who00290 = 1, whs01940 = 1, whd01090 = 1, wap01001 = 1 }  # Rabbit Run, Aurora Dribble, Bouncing Bunny, Floral Fiesta, Burning Overdrive
-grades = [3, 2, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c07100050"
-moves = { whs00500 = 1, who00420 = 1, whs00820 = 1, who00430 = 1, wap01001 = 1 }  # Astro Break, Meteor Shower, Space Penguin, Southern Cross, Burning Overdrive
-grades = [1, -1, 3, -1, -1, -1]
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
+captain = "VR.Character.Bunny_Cottontail"
+members = [
+  { card = "VR.Character.Sandra_Fischer@Ares", techniques = { "VR.Technique.Maelstrom_The_Hand" = { level = 1, grade = 3 }, "VR.Technique.Mermaids_Veil" = { level = 1, grade = 4 }, "VR.Technique.Flower_Power" = 1, "VR.Technique.Barrier_Reef" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Faith_Winter", techniques = { "VR.Technique.Verdure_Vortex" = { level = 1, grade = 2 }, "VR.Technique.Twister_Trap" = 1, "VR.Technique.Tornado_Barrier" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Bastiana_Chateau", techniques = { "VR.Technique.Afterimage" = { level = 1, grade = 2 }, "VR.Technique.Spatial_Portal" = { level = 1, grade = 2 }, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Diabolical_Cut" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Mila_Simmering", techniques = { "VR.Technique.Land_Of_Ice" = { level = 1, grade = 2 }, "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Freeze_Shot" = { level = 1, grade = 1 }, "VR.Technique.Moonsault" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Lynn_Tambelle", techniques = { "VR.Technique.Spinning_Cut" = { level = 1, grade = 2 }, "VR.Technique.Hurricane_Arrows" = { level = 1, grade = 1 }, "VR.Technique.Boost_Glider" = { level = 1, grade = 2 }, "VR.Technique.Fake_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Kia_Tanner@Ares", slot = 6, number = 6, techniques = { "VR.Technique.Kangaroo_Kick" = { level = 1, grade = 2 }, "VR.Technique.Ninja_Toad" = { level = 1, grade = 1 }, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Aveline_Morrin", number = 7, techniques = { "VR.Technique.Ice_Block" = { level = 1, grade = 1 }, "VR.Technique.Dash_Storm" = { level = 1, grade = 2 }, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Angel_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Aurelia_Dingle@Ares", slot = 5, number = 8, techniques = { "VR.Technique.Sleeping_Dust" = { level = 1, grade = 2 }, "VR.Technique.Mystifying_Mist" = { level = 1, grade = 1 }, "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Chaos_Break" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Regina_Mulgrave", slot = 9, number = 9, techniques = { "VR.Technique.Bouncing_Bomb" = { level = 1, grade = 1 }, "VR.Technique.Angel_Ball" = { level = 1, grade = 2 }, "VR.Technique.Royal_Lancer" = { level = 1, grade = 3 }, "VR.Technique.Athenas_Anthem" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Bunny_Cottontail", slot = 8, number = 10, techniques = { "VR.Technique.Rabbit_Run" = { level = 1, grade = 3 }, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 2 }, "VR.Technique.Bouncing_Bunny" = { level = 1, grade = 1 }, "VR.Technique.Floral_Fiesta" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Isabelle_Trick", slot = 10, techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 1 }, "VR.Technique.Meteor_Shower" = 1, "VR.Technique.Space_Penguin" = { level = 1, grade = 3 }, "VR.Technique.Southern_Cross" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

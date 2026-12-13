@@ -3,6 +3,7 @@ local pack, unpack = table.pack, table.unpack
 -- An include patch runs at the including menu's INCLUDE call, before that menu's patch files: VRFW.host and
 -- VRFW.commands do not exist yet there, so the wraps are queued (library/vrfw_early_wrap.lua) and the command ids are
 -- read at call time.
+--@lib vrfw_block_helpers.lua#HiddenLayer
 @EARLY_WRAP@
 local Cmd = setmetatable({}, {
   __index = function(_, name)
@@ -19,7 +20,7 @@ local Id = setmetatable({}, {
   end,
 })
 
--- The names this HUD draws with: its layers and sprites (Interface/Menus/points_hud.toml, Interface/Images/victoryroaddeluxe_points_hud) and retail ones.
+-- The names this HUD draws with: its layers and sprites (Features/MatchResources/Menus/points_hud.toml, Features/MatchResources/Images/victoryroaddeluxe_points_hud) and retail ones.
 local Names = {
   atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx",
   balloon = "soccer02_22_chara_face_balloon",
@@ -36,7 +37,7 @@ local Names = {
   log_tag = "victoryroaddeluxe_points_hud",
 }
 
--- The retail gauge frame, the thin bar, the bubble and duel layouts and the bars' looks: points_hud.toml.
+-- The retail gauge frame, the thin bar, the bubble and duel layouts and the bars' looks: ../../points_hud_geometry.toml.
 local Frame = @FRAME@
 Frame.left = Frame.centre_x - Frame.width / 2
 Frame.top = Frame.centre_y + Frame.height / 2
@@ -50,7 +51,7 @@ local SprintSprites = { fresh = "victoryroaddeluxe_points_pe_sprint_fill01", win
 -- hashed at their first use: this file loads at the include call, before the menu library defines VRFW.crc32.
 local function new_bar(layers)
   local bar = {
-    shown = {}, ready = {}, fill_look = nil, tag_look = nil, rate = nil, shine_rate = nil, shine_sprite = nil,
+    shown = {}, ready = {}, placed = {}, fill_look = nil, tag_look = nil, rate = nil, shine_rate = nil, shine_sprite = nil,
     shine_time = 0, sprint_sprite = nil,
   }
   return setmetatable(bar, {
@@ -75,22 +76,28 @@ local Bars = {
 
 -- The controlled player's face bubble as the retail update of this frame left it.
 local Bubble = { handle = 0, shown = false, x = nil, y = nil, scale = 1, on_screen = false, player_x = nil, player_y = nil }
-local Parts = { answered = false, asks = 0, stamina = false }
+local Parts = { stamina = false } -- the PE part on, from the points script's parts feed
 -- The graft log, made at the first failure because a logger is made only from a callback.
 local log = nil
 
+-- The layer units of one layout unit on each axis (LAYOUT_TO_LAYER_OFFSET is a fixed scale per menu), asked once.
+local LayerUnit = { x = nil, y = nil }
+
 -- Converts a layout offset to a layer position offset like the retail face bubble update does.
 local function to_position(dx, dy)
-  local _, x, y = VRFW.host.menu_command(1192474820 --[[layout offset to layer position offset]], dx, dy)
-  if type(x) == "number" and type(y) == "number" then
-    return x, y
+  if LayerUnit.x == nil then
+    local _, x, y = VRFW.host.menu_command(VRFW.commands.LAYOUT_TO_LAYER_OFFSET, 1, 1)
+    if type(x) ~= "number" or type(y) ~= "number" then
+      return dx, dy
+    end
+    LayerUnit.x, LayerUnit.y = x, y
   end
-  return dx, dy
+  return dx * LayerUnit.x, dy * LayerUnit.y
 end
 
 -- Returns whether a layer is suspended.
 local function is_suspended(layer)
-  return VRFW.host.menu_command(15180 --[[is the layer suspended]], layer) == true
+  return VRFW.host.menu_command(VRFW.commands.LAYER_SUSPENDED, layer) == true
 end
 
 -- Binds a rate setting of a layer so the HUD can set its value.
@@ -113,8 +120,13 @@ local function hide_mesh(layer, mesh)
   VRFW.host.menu_command(Cmd.SET_MESH_VISIBLE, layer, Id[mesh], false, 0)
 end
 
--- Places and scales a layer.
-local function place(layer, x, y, scale_x, scale_y)
+-- Places and scales a layer of a bar; a layer already at that place and scale gets no command.
+local function place(bar, layer, x, y, scale_x, scale_y)
+  local at = bar.placed[layer]
+  if at ~= nil and at[1] == x and at[2] == y and at[3] == scale_x and at[4] == scale_y then
+    return
+  end
+  bar.placed[layer] = { x, y, scale_x, scale_y }
   VRFW.host.menu_command(Cmd.SET_LAYER_LOCAL_SCALE, layer, scale_x, scale_y, 1, 0)
   VRFW.host.menu_command(Cmd.SET_LAYER_LOCAL_POS, layer, x, y, 0, 0)
 end
@@ -146,7 +158,7 @@ end
 -- Opens a layer once and returns whether it is loaded; `setup` runs once after each open.
 local function layer_ready(bar, layer, setup)
   if VRFW.host.layers.open(layer) ~= true then
-    bar.ready[layer], bar.shown[layer] = false, false
+    bar.ready[layer], bar.shown[layer], bar.placed[layer] = false, false, nil
     VRFW.host.menu_command(Cmd.OPEN_LAYER, layer)
     return false
   end
@@ -228,7 +240,7 @@ local function draw_tag(bar, look, x, y, scale_x, scale_y, gap)
   local tag_x, tag_y = width / Frame.width, height / Frame.height
   local dx, dy = to_position(Frame.left * scale_x - gap - width / 2 - Frame.centre_x * tag_x,
     Frame.visible_centre_y * scale_y - Frame.centre_y * tag_y)
-  place(bar.tag, x + dx, y + dy, tag_x, tag_y)
+  place(bar, bar.tag, x + dx, y + dy, tag_x, tag_y)
   show_layer(bar, bar.tag)
 end
 
@@ -256,7 +268,7 @@ local function draw_shine(bar, rate, x, y, scale_x, scale_y, glossy)
     bar.shine_rate = rate
     set_rate(bar.shine, Names.rate_bar, rate)
   end
-  place(bar.shine, x, y, scale_x, scale_y)
+  place(bar, bar.shine, x, y, scale_x, scale_y)
   show_layer(bar, bar.shine)
 end
 
@@ -271,7 +283,7 @@ local function draw_bar(bar, look, rate, x, y, scale_x, scale_y, tag_gap, glossy
     bar.fill_look = look
     swap_sprite(bar.fill, look.fill, Names.slot_fill)
   end
-  place(bar.fill, x, y, scale_x, scale_y)
+  place(bar, bar.fill, x, y, scale_x, scale_y)
   if bar.rate == nil or math.abs(bar.rate - rate) > Layout.rate_step or math.abs(bar.trail - trail) > Layout.rate_step then
     bar.rate, bar.trail = rate, trail
     set_rate(bar.fill, Names.rate_bar, rate)
@@ -303,7 +315,7 @@ local function draw_sprint(bar, sprint, winded, x, y, scale_x, scale_y)
   local segment_x = Frame.fill_width * sprint * scale_x / Frame.width
   local segment_y = Frame.fill_height * scale_y / Frame.height
   local dx, dy = to_position(Frame.fill_x * scale_x - Frame.left * segment_x, Frame.fill_y * scale_y - Frame.top * segment_y)
-  place(bar.sprint, x + dx, y + dy, segment_x, segment_y)
+  place(bar, bar.sprint, x + dx, y + dy, segment_x, segment_y)
   show_layer(bar, bar.sprint)
 end
 
@@ -341,26 +353,16 @@ local function bar_position(slot)
   return Bubble.x + dx - centre_x, Bubble.y + dy - centre_y, scale_x, scale_y
 end
 
--- Returns whether the PE part is on; the parts command is asked until it answers (a busy script answers nothing).
-local function stamina_part_on()
-  if not Parts.answered and Parts.asks < Layout.parts_asks then
-    Parts.asks = Parts.asks + 1
-    local ok, _, _, stamina = VRFW.host.command(Cmd.VICTORYROADDELUXE_POINTS_ACTIVE_PARTS)
-    if ok ~= nil then
-      Parts.answered = true
-      Parts.stamina = ok == true and (stamina == 1 or stamina == true)
-    end
-  end
-  return Parts.stamina
-end
-
 -- The scripts' menu feeds (docs/framework/menu-event.md «Menu feeds»): the PE bars of the pitch players
 -- (stamina_points.lua, in the steps this bar is drawn in) and the pools that run (spirit_pools.lua). The bars are drawn
 -- from the last delivery; nothing is asked each frame.
-local Fed = { listened = false, steps_given = false, steps_asks = 0, stamina = {}, pools = {}, duel = {} }
-local FEED_STAMINA, FEED_POOLS = "VRFW.feed:VictoryRoadDeluxe.points_stamina_bars", "VRFW.feed:VictoryRoadDeluxe.points_pools"
+local Fed = { listened = false, stamina = {}, pools = {}, duel = {} }
+local FEED_STAMINA, FEED_POOLS = "VictoryRoadDeluxe.points_stamina_bars", "VictoryRoadDeluxe.points_pools"
+-- The HUD parts the points script runs this match (Scripts/spirit_pools.lua PARTS_FEED): PEG, SP, PE on (1 / 0),
+-- then layers.
+local FEED_PARTS = "VictoryRoadDeluxe.points_hud_parts"
 -- The facing bars of an aura duel (Rust, aura_duel.rs BARS_FEED): user fill, user trail, rival fill, rival trail.
-local FEED_DUEL = "VRFW.feed:VRFW.aura_duel.bars"
+local FEED_DUEL = "VRFW.aura_duel.bars"
 
 local function heard_stamina(...)
   local stamina, list = {}, { ... }
@@ -368,6 +370,10 @@ local function heard_stamina(...)
     stamina[list[i]] = { share = list[i + 1], multiplier = list[i + 2], sprint = list[i + 3], winded = list[i + 4] == 1 }
   end
   Fed.stamina = stamina
+end
+
+local function heard_parts(_, _, stamina)
+  Parts.stamina = stamina == 1
 end
 
 local function heard_duel(...)
@@ -380,32 +386,25 @@ local function heard_pools(...)
   Fed.pools = pools
 end
 
--- Subscribes this VM to both feeds once (a refusal is logged: no feed, no bars).
+-- Subscribes this VM to the feeds once (a refusal is logged: no feed, no bars; no parts feed, no PE part).
 local function listen()
   Fed.listened = true
-  local events = VRFW.menu_event
-  if events == nil then
-    return
-  end
-  local owner = Names.log_tag .. "@" .. tostring(Fed):gsub("^table: ", "")
-  for _, f in ipairs({ { FEED_STAMINA, ".stamina", heard_stamina }, { FEED_POOLS, ".pools", heard_pools }, { FEED_DUEL, ".duel", heard_duel } }) do
-    local ok, why = events.on(f[1], 0, owner .. f[2], f[3])
-    if not ok and why ~= events.LATER then
+  local feeds = { { FEED_STAMINA, ".stamina", heard_stamina }, { FEED_POOLS, ".pools", heard_pools }, { FEED_DUEL, ".duel", heard_duel },
+    { FEED_PARTS, ".parts", heard_parts } }
+  for _, f in ipairs(feeds) do
+    if not VRFW.menu_event.listen(f[1], Names.log_tag .. f[2], f[3]) then
       log = log or VRFW.logger.new(Names.log_tag)
-      log.once("no_feed" .. f[2], "no menu feed reaches this menu (" .. tostring(why) .. "): no " .. f[2]:sub(2) .. " bar")
+      log.once("no_feed" .. f[2], "no menu feed reaches this menu: no " .. f[2]:sub(2) .. " bar")
     end
   end
 end
 
--- Gives the PE script the steps the thin bar's fill is drawn in (its width in layout units, points_hud.toml [frame] and
--- [thin_bar]); asked until the script answers (a busy script answers nothing).
-local function give_steps()
-  if Fed.steps_given or Fed.steps_asks >= Layout.parts_asks then
-    return
+-- Returns whether the PE part is on, from the parts feed (false until its delivery of the match).
+local function stamina_part_on()
+  if not Fed.listened then
+    listen()
   end
-  Fed.steps_asks = Fed.steps_asks + 1
-  local steps = math.ceil(Frame.fill_width * Thin.width / Frame.width)
-  Fed.steps_given = VRFW.host.command(Cmd.VICTORYROADDELUXE_POINTS_BAR_STEPS, steps) == true
+  return Parts.stamina
 end
 
 -- Returns the PE fill share, whether it shines, the sprint share (nil = none) and whether the player is winded.
@@ -475,7 +474,6 @@ local function draw()
   if not Fed.listened then
     listen()
   end
-  give_steps()
   draw_duel()
   local stamina_rate, stamina_glossy, sprint, winded, spirit_rate, spirit_look
   if bubble_visible() then
@@ -551,14 +549,16 @@ local function control_icon_step(retail_control_icon, handle, on_screen, player_
   return unpack(result, 1, result.n)
 end
 
--- The team dash ring is replaced by the PE bar while the PE part is on.
+-- The team dash ring is replaced by the PE bar while the PE part is on: kept hidden by the framework's KeepLayerHidden
+-- (every show request, open and set-up of the ring), made at the first update and hidden once then.
+local dash_ring_keeper = nil
 local function dash_meter_step(retail_dash_meter, ...)
   if not stamina_part_on() then
     return retail_dash_meter(...)
   end
-  local ring = Id[Names.dash_ring]
-  if VRFW.host.layers.open(ring) == true then
-    VRFW.host.menu_command(Cmd.SET_LAYER_VISIBLE, ring, 0, false)
+  if dash_ring_keeper == nil then
+    dash_ring_keeper = KeepLayerHidden(Names.log_tag .. ".dash_ring", Id[Names.dash_ring], { when = stamina_part_on })
+    dash_ring_keeper()
   end
 end
 

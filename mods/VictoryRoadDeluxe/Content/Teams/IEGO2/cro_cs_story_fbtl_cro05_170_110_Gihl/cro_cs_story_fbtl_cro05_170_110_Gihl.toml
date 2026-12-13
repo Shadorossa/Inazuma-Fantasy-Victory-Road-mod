@@ -1,129 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_1500"
-key = "evt_te_343418"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_170_110"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 48, whk00040 = 200, whk00410 = 200, whk00860 = 101 }  # Rejection, Shot Pocket, Wormhole, All-Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00500 = 48, whd00720 = 200, whd00840 = 99 }  # Whirlwind Force, Mystifying Mist, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00830 = 48, whd00740 = 200, whd00870 = 96 }  # Pincer Pinch, Runaway Train, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, whd00900 = 200, whd00840 = 99 }  # Floral Fiesta, Mystic Mist, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00850 = 200, who00840 = 106 }  # Decoy Deploy, Jumbo Sandwich, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00980 = 200, who00720 = 200, whd00240 = 94 }  # Decoy Deploy, Hyper-Swiper, Dragster, Land of Ice
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02320 = 1, who00530 = 200, whd00280 = 200, whd00790 = 106 }  # No Future, Wind God's Dance, The Tower, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00970 = 200, who00870 = 200 }  # Decoy Deploy, Fractal Repeller, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02320 = 1, whd00840 = 200, who00790 = 200, whd01040 = 103 }  # No Future, Spatial Portal, Criss-Cross, Asterocks
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 48, whs00930 = 200, who00020 = 200, who00750 = 104 }  # Double Helix, Northern Impact, Flurry Dash, Frosticle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 48, whs00790 = 200, who00930 = 200, who00790 = 105 }  # Double Helix, Atomic Flare, Heart Beat, Criss-Cross
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 48, whk00360 = 200, whk00830 = 200 }  # Rejection, Flower Power, Power Spike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, whd00280 = 200, whd00640 = 94 }  # Floral Fiesta, The Tower, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00740 = 200, whs00030 = 200, who00200 = 99 }  # Decoy Deploy, Runaway Train, Fire Tornado, Heaven's Time
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whs01460 = 200, whd00820 = 200, who00990 = 92 }  # Decoy Deploy, Zephyr Shot, Slice and Dice, Bungee Ball Burst
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 48, whs01650 = 200, who00870 = 200 }  # Double Helix, Sidewinder, Acrobatic Keep
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_170_110"
-
-[[edit.member]]
-patch = true
-moves = { whk01130 = 48, whk00040 = 200, whk00410 = 200, whk00860 = 101 }  # Rejection, Shot Pocket, Wormhole, All-Star
-aura = "wkk00460"
-
-[[edit.member]]
-slot = 6
-patch = true
-moves = { whs02320 = 1, who00530 = 200, whd00280 = 200, whd00790 = 106 }  # No Future, Wind God's Dance, The Tower, Ozone Flayer
-aura = "wks00780"
-
-[[edit.member]]
-patch = true
-moves = { who01070 = 48, whd00970 = 200, who00870 = 200 }  # Decoy Deploy, Fractal Repeller, Acrobatic Keep
-aura = "wko00070"
-
-[[edit.member]]
-patch = true
-moves = { whs02320 = 1, whd00840 = 200, who00790 = 200, whd01040 = 103 }  # No Future, Spatial Portal, Criss-Cross, Asterocks
-aura = "wks00980"
-
-[[edit.member]]
-patch = true
-moves = { whs02330 = 48, whs00930 = 200, who00020 = 200, who00750 = 104 }  # Double Helix, Northern Impact, Flurry Dash, Frosticle
-aura = "wko00910"
-
-[[edit.member]]
-patch = true
-moves = { whs02330 = 48, whs00790 = 200, who00930 = 200, who00790 = 105 }  # Double Helix, Atomic Flare, Heart Beat, Criss-Cross
-aura = "wks00100"
+based_on = "VR.Team.Gihl"
+changes = [
+  { card = "VR.Character.Bhufa@GO2", level = "+0", techniques = { "VR.Technique.Rejection" = 48, "VR.Technique.Shot_Pocket" = 200, "VR.Technique.Wormhole" = 200, "VR.Technique.All_Star" = 101 }, spirit = "VR.Keshin.Gargantua" },
+  { card = "VR.Character.Zohtan", level = "+0", techniques = { "VR.Technique.Whirlwind_Force" = 48, "VR.Technique.Mystifying_Mist" = 200, "VR.Technique.Spatial_Portal" = 99 } },
+  { card = "VR.Character.Mustah", level = "+0", techniques = { "VR.Technique.Pincer_Pinch" = 48, "VR.Technique.Runaway_Train" = 200, "VR.Technique.Solar_Surprise" = 96 } },
+  { card = "VR.Character.Mohrir", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Mystic_Mist" = 200, "VR.Technique.Spatial_Portal" = 99 } },
+  { card = "VR.Character.Ghimus", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Jumbo_Sandwich" = 200, "VR.Technique.Rising_Dragon" = 106 } },
+  { card = "VR.Character.Miehd", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Hyper_Swiper" = 200, "VR.Technique.Dragster" = 200, "VR.Technique.Land_Of_Ice" = 94 } },
+  { card = "VR.Character.Mehr@GO2", level = "+0", techniques = { "VR.Technique.No_Future" = 1, "VR.Technique.Wind_Gods_Dance" = 200, "VR.Technique.The_Tower" = 200, "VR.Technique.Ozone_Flayer" = 106 }, spirit = "VR.Keshin.The_Lovers_Female" },
+  { card = "VR.Character.Tzeikh@GO2", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Fractal_Repeller" = 200, "VR.Technique.Acrobatic_Keep" = 200 }, spirit = "VR.Keshin.Leon" },
+  { card = "VR.Character.Ghiris@GO2", level = "+0", techniques = { "VR.Technique.No_Future" = 1, "VR.Technique.Spatial_Portal" = 200, "VR.Technique.Criss_Cross" = 200, "VR.Technique.Asterocks" = 103 }, spirit = "VR.Keshin.The_Lovers_Male" },
+  { card = "VR.Character.Chell@GO2", level = "+0", techniques = { "VR.Technique.Double_Helix" = 48, "VR.Technique.Northern_Impact" = 200, "VR.Technique.Flurry_Dash" = 200, "VR.Technique.Frosticle" = 104 }, spirit = "VR.Keshin.Baihu" },
+  { card = "VR.Character.Zetoh@GO2", level = "+0", techniques = { "VR.Technique.Double_Helix" = 48, "VR.Technique.Atomic_Flare" = 200, "VR.Technique.Heart_Beat" = 200, "VR.Technique.Criss_Cross" = 105 }, spirit = "VR.Keshin.Surtr" },
+  { card = "VR.Character.Enimaux", level = "+0", techniques = { "VR.Technique.Rejection" = 48, "VR.Technique.Flower_Power" = 200, "VR.Technique.Power_Spike" = 200 } },
+  { card = "VR.Character.Darehn", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.The_Tower" = 200, "VR.Technique.Vac_Attack" = 94 } },
+  { card = "VR.Character.Mabhi", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Runaway_Train" = 200, "VR.Technique.Fire_Tornado" = 200, "VR.Technique.Heavens_Time" = 99 } },
+  { card = "VR.Character.Nahrje", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Zephyr_Shot" = 200, "VR.Technique.Slice_And_Dice" = 200, "VR.Technique.Bungee_Ball_Burst" = 92 } },
+  { card = "VR.Character.Veneth", level = "+0", techniques = { "VR.Technique.Double_Helix" = 48, "VR.Technique.Sidewinder" = 200, "VR.Technique.Acrobatic_Keep" = 200 } },
+]

@@ -1,0 +1,27 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Challenger"
+name = {
+  en = "Challenger",
+  es = "Desafío",
+  fr = "Défi",
+  de = "Herausforderer",
+  it = "Sfida",
+  pt = "Desafio",
+  ja = "挑戦者",
+  zh_hans = "挑战者",
+  zh_hant = "挑戰者",
+}
+
+[[add.tier]]
+worn = 2
+stats = { pressure = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { kick = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension = "+3", on = "VR.Event.Duel_Won" } }

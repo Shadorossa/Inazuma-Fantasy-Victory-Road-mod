@@ -1,120 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0600"
-key = "evt_te_616447"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_060_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00020 = 91, whk00840 = 111, whk01110 = 146 }  # Power Shield, Shot Stopper, Crescent Cross
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00880 = 101, who00590 = 119, whd00640 = 152 }  # Side Swipe, Air Ride, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00240 = 90, who00940 = 113, who00590 = 132, whs00440 = 156 }  # Land of Ice, Spin Out, Air Ride, Eternal Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01540 = 92, who00800 = 106, whd00130 = 128, whs02140 = 151 }  # Ballista Barrage, Ball Lightning, Spinning Cut, Holy Roller
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 90, who00700 = 99, who00930 = 129, whs02220 = 141 }  # Headbanger, Grand Slam, Heart Beat, Chrysanthemum Katana
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01590 = 90, who00040 = 109, whd00060 = 125, whs02080 = 153 }  # Will-o'-the-Wisp Shot, Illusory Ball, Spider Web, Disaster Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01550 = 90, who01170 = 100, who00870 = 137, whd01100 = 153 }  # Triangle ZZ, Z Slash, Acrobatic Keep, Okehazama Ravine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01710 = 90, who00750 = 104, whs02670 = 150 }  # Snowstorm Leopard, Frosticle, Black Dawn
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01670 = 101, who00820 = 115, whs01990 = 134, whs01680 = 156 }  # White Hurricane, Warp Step, Dragon Drive, Zero Magnum
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01610 = 90, whs01970 = 104, whs00600 = 113, who01020 = 127 }  # Sonic Shot, Plasma Ball, Legendary Wolf, Black Tide Ride
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01640 = 90, who00530 = 109, whd00790 = 136, whs02140 = 141 }  # Flying Fish, Wind God's Dance, Ozone Flayer, Holy Roller
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_060_010"
-
-[[edit.member]]
-patch = true
-moves = { whk00020 = 91, whk00840 = 111, whk01110 = 146 }  # Power Shield, Shot Stopper, Crescent Cross
-aura = "wkk00230"
-
-[[edit.member]]
-patch = true
-moves = { whd00880 = 101, who00590 = 119, whd00640 = 152 }  # Side Swipe, Air Ride, Vac Attack
-aura = "wks00220"
-
-[[edit.member]]
-patch = true
-moves = { whd00240 = 90, who00940 = 113, who00590 = 132, whs00440 = 156 }  # Land of Ice, Spin Out, Air Ride, Eternal Blizzard
-aura = "wkd00420"
-
-[[edit.member]]
-patch = true
-moves = { whs01540 = 92, who00800 = 106, whd00130 = 128, whs02140 = 151 }  # Ballista Barrage, Ball Lightning, Spinning Cut, Holy Roller
-aura = "wks00100"
-
-[[edit.member]]
-slot = 5
-patch = true
-moves = { whs01590 = 90, who00040 = 109, whd00060 = 125, whs02080 = 153 }  # Will-o'-the-Wisp Shot, Illusory Ball, Spider Web, Disaster Strike
-aura = "wko00150"
-
-[[edit.member]]
-patch = true
-moves = { whs01550 = 90, who01170 = 100, who00870 = 137, whd01100 = 153 }  # Triangle ZZ, Z Slash, Acrobatic Keep, Okehazama Ravine
-aura = "wko00070"
-
-[[edit.member]]
-patch = true
-moves = { whs01710 = 90, who00750 = 104, whs02670 = 150 }  # Snowstorm Leopard, Frosticle, Black Dawn
-aura = "wks00080"
-
-[[edit.member]]
-patch = true
-moves = { whs01670 = 101, who00820 = 115, whs01990 = 134, whs01680 = 156 }  # White Hurricane, Warp Step, Dragon Drive, Zero Magnum
-aura = "wks00290"
-
-[[edit.member]]
-slot = 10
-patch = true
-moves = { whs01640 = 90, who00530 = 109, whd00790 = 136, whs02140 = 141 }  # Flying Fish, Wind God's Dance, Ozone Flayer, Holy Roller
-aura = "wks00130"
+based_on = "VR.Team.Japanese_Resistance"
+changes = [
+  { card = "VR.Character.Quentin_Cinquedea@GO1", level = "+0", techniques = { "VR.Technique.Power_Shield" = 91, "VR.Technique.Shot_Stopper" = 111, "VR.Technique.Crescent_Cross" = 146 }, spirit = "VR.Keshin.White_King" },
+  { card = "VR.Character.Aime_Quintet@GO1", level = "+0", techniques = { "VR.Technique.Side_Swipe" = 101, "VR.Technique.Air_Ride" = 119, "VR.Technique.Vac_Attack" = 152 }, spirit = "VR.Keshin.White_Queen" },
+  { card = "VR.Character.Iggie_Loo@GO1", level = "+0", techniques = { "VR.Technique.Land_Of_Ice" = 90, "VR.Technique.Spin_Out" = 113, "VR.Technique.Air_Ride" = 132, "VR.Technique.Eternal_Blizzard" = 156 }, spirit = "VR.Keshin.Berserker" },
+  { card = "VR.Character.Cronus_Fourseasons@GO1", level = "+0", techniques = { "VR.Technique.Ballista_Barrage" = 92, "VR.Technique.Ball_Lightning" = 106, "VR.Technique.Spinning_Cut" = 128, "VR.Technique.Holy_Roller" = 151 }, spirit = "VR.Keshin.Surtr" },
+  { card = "VR.Character.Jimmy_Kyrk", level = "+0", techniques = { "VR.Technique.Headbanger" = 90, "VR.Technique.Grand_Slam" = 99, "VR.Technique.Heart_Beat" = 129, "VR.Technique.Chrysanthemum_Katana" = 141 } },
+  { card = "VR.Character.Harrold_Houdini@GO1", level = "+0", techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 90, "VR.Technique.Illusory_Ball" = 109, "VR.Technique.Spider_Web" = 125, "VR.Technique.Disaster_Strike" = 153 }, spirit = "VR.Keshin.Phantasma" },
+  { card = "VR.Character.Bay_Laurel@GO1", level = "+0", techniques = { "VR.Technique.Triangle_Zz" = 90, "VR.Technique.Z_Slash" = 100, "VR.Technique.Acrobatic_Keep" = 137, "VR.Technique.Okehazama_Ravine" = 153 }, spirit = "VR.Keshin.Leon" },
+  { card = "VR.Character.Njord_Snio@GO1", level = "+0", techniques = { "VR.Technique.Snowstorm_Leopard" = 90, "VR.Technique.Frosticle" = 104, "VR.Technique.Black_Dawn" = 150 }, spirit = "VR.Keshin.Chione" },
+  { card = "VR.Character.Bailong@GO1", level = "+0", techniques = { "VR.Technique.White_Hurricane" = 101, "VR.Technique.Warp_Step" = 115, "VR.Technique.Dragon_Drive" = 134, "VR.Technique.Zero_Magnum" = 156 }, spirit = "VR.Keshin.White_Wyvern" },
+  { card = "VR.Character.Doug_Mcarthur", level = "+0", techniques = { "VR.Technique.Sonic_Shot" = 90, "VR.Technique.Plasma_Ball" = 104, "VR.Technique.Legendary_Wolf" = 113, "VR.Technique.Black_Tide_Ride" = 127 } },
+  { card = "VR.Character.Davy_Jones@GO1", level = "+0", techniques = { "VR.Technique.Flying_Fish" = 90, "VR.Technique.Wind_Gods_Dance" = 109, "VR.Technique.Ozone_Flayer" = 136, "VR.Technique.Holy_Roller" = 141 }, spirit = "VR.Keshin.Poseidon" },
+]

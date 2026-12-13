@@ -1,67 +1,19 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_orion_0600"
-key = "evt_te_795191"
-
-[[edit]]  # fbtl_cro08_060_010: retail Lv 19 + 42
-id = "cro_orion_story_fbtl_cro08_060_010"
-
-[[edit.member]]  # retail Lv 21 + 42
-patch = true
-moves = { whk00170 = 43, whk01530 = 43, whk00690 = 126, whk00810 = 126, whk00860 = 131 }  # Gigant Wall, Wetsuit, Omega Hand, Somersault Stamp, All-Star
-
-[[edit.member]]  # retail Lv 19 + 42
-patch = true
-moves = { whd01560 = 43, who00070 = 121, whd00010 = 126 }  # Formidable Fortress, Scorching Tackle, The Wall
-
-[[edit.member]]  # retail Lv 20 + 42
-patch = true
-moves = { whd01560 = 43, who00070 = 121, whd00010 = 126, whd00180 = 131 }  # Formidable Fortress, Scorching Tackle, The Wall, Harvest
-
-[[edit.member]]  # retail Lv 20 + 42
-patch = true
-moves = { whd01560 = 43, who00530 = 121, whd00180 = 126 }  # Formidable Fortress, Wind God's Dance, Harvest
-
-[[edit.member]]  # retail Lv 20 + 42
-patch = true
-moves = { who00040 = 43, whd00010 = 121, whs00590 = 126, whs00190 = 131 }  # Illusory Ball, The Wall, Dual Strike, Spiral Shot
-
-[[edit.member]]  # retail Lv 20 + 42
-patch = true
-moves = { who00040 = 43, whd00750 = 121, whs00310 = 126, whs00190 = 131 }  # Illusory Ball, Whirlpool, Divine Arrows, Spiral Shot
-
-[[edit.member]]  # retail Lv 19 + 42
-patch = true
-moves = { who00080 = 43, whd00050 = 121 }  # Zigzag Spark, Quick Draw
-
-[[edit.member]]  # retail Lv 22 + 42
-patch = true
-moves = { whs03000 = 43, whs03140 = 43, whd01560 = 43, whs03005 = 43, whs03240 = 131 }  # Diamond Ray, Diamond Cutter, Formidable Fortress, Arced Diamond Ray, Perseus Strike
-
-[[edit.member]]  # retail Lv 20 + 42
-patch = true
-moves = { who00080 = 43, whd00180 = 121 }  # Zigzag Spark, Harvest
-
-[[edit.member]]  # retail Lv 21 + 42
-patch = true
-moves = { whs03160 = 43, whs01430 = 121, who00070 = 126, whs00980 = 131 }  # Double-Trouble, Celestial Smash, Scorching Tackle, Hellfire
-
-[[edit.member]]  # retail Lv 21 + 42
-patch = true
-moves = { whs03160 = 43, who00070 = 121, whs00590 = 126, whs00510 = 126 }  # Double-Trouble, Scorching Tackle, Dual Strike, Meteor Blade
-
-[[edit.member]]  # retail Lv 19 + 42
-patch = true
-moves = { who00040 = 43, who00070 = 121, whs00190 = 126 }  # Illusory Ball, Scorching Tackle, Spiral Shot
-
-[[edit.member]]  # retail Lv 19 + 42
-patch = true
-moves = { who00040 = 43, who00070 = 121, whs00190 = 126 }  # Illusory Ball, Scorching Tackle, Spiral Shot
+# fbtl_cro08_060_010: retail Lv 19 + 42
+based_on = "VR.Team.Los_Invencibles"
+changes = [
+  { card = "VR.Character.Salvador_Castell", techniques = { "VR.Technique.Gigant_Wall" = 43, "VR.Technique.Wetsuit" = 43, "VR.Technique.Omega_Hand" = 126, "VR.Technique.Somersault_Stamp" = 126, "VR.Technique.All_Star" = 131 } },  # retail Lv 21 + 42
+  { card = "VR.Character.Miguel_Hontiveros", techniques = { "VR.Technique.Formidable_Fortress" = 43, "VR.Technique.Scorching_Tackle" = 121, "VR.Technique.The_Wall" = 126 } },  # retail Lv 19 + 42
+  { card = "VR.Character.Dani_Ramos", techniques = { "VR.Technique.Formidable_Fortress" = 43, "VR.Technique.Scorching_Tackle" = 121, "VR.Technique.The_Wall" = 126, "VR.Technique.Harvest" = 131 } },  # retail Lv 20 + 42
+  { card = "VR.Character.Manuel_Gutierrez", techniques = { "VR.Technique.Formidable_Fortress" = 43, "VR.Technique.Wind_Gods_Dance" = 121, "VR.Technique.Harvest" = 126 } },  # retail Lv 20 + 42
+  { card = "VR.Character.Andres_Alonso", techniques = { "VR.Technique.Illusory_Ball" = 43, "VR.Technique.The_Wall" = 121, "VR.Technique.Dual_Strike" = 126, "VR.Technique.Spiral_Shot" = 131 } },  # retail Lv 20 + 42
+  { card = "VR.Character.Jose_Mari_Gonzalez", techniques = { "VR.Technique.Illusory_Ball" = 43, "VR.Technique.Whirlpool" = 121, "VR.Technique.Divine_Arrows" = 126, "VR.Technique.Spiral_Shot" = 131 } },  # retail Lv 20 + 42
+  { card = "VR.Character.Alvaro_Melendez", techniques = { "VR.Technique.Zigzag_Spark" = 43, "VR.Technique.Quick_Draw" = 121 } },  # retail Lv 19 + 42
+  { card = "VR.Character.Sergi_Hernandez", techniques = { "VR.Technique.Diamond_Ray" = 43, "VR.Technique.Diamond_Cutter" = 43, "VR.Technique.Formidable_Fortress" = 43, "VR.Technique.Arced_Diamond_Ray" = 43, "VR.Technique.Perseus_Strike" = 131 } },  # retail Lv 22 + 42
+  { card = "VR.Character.Chicho_Munoz", techniques = { "VR.Technique.Zigzag_Spark" = 43, "VR.Technique.Harvest" = 121 } },  # retail Lv 20 + 42
+  { card = "VR.Character.Joan_Asensi", techniques = { "VR.Technique.Double_Trouble" = 43, "VR.Technique.Celestial_Smash" = 121, "VR.Technique.Scorching_Tackle" = 126, "VR.Technique.Hellfire" = 131 } },  # retail Lv 21 + 42
+  { card = "VR.Character.Leo_Segarra", techniques = { "VR.Technique.Double_Trouble" = 43, "VR.Technique.Scorching_Tackle" = 121, "VR.Technique.Dual_Strike" = 126, "VR.Technique.Meteor_Blade" = 126 } },  # retail Lv 21 + 42
+  { card = "VR.Character.Raul_Parejo", techniques = { "VR.Technique.Illusory_Ball" = 43, "VR.Technique.Scorching_Tackle" = 121, "VR.Technique.Spiral_Shot" = 126 } },  # retail Lv 19 + 42
+  { card = "VR.Character.Marcos_Canales", techniques = { "VR.Technique.Illusory_Ball" = 43, "VR.Technique.Scorching_Tackle" = 121, "VR.Technique.Spiral_Shot" = 126 } },  # retail Lv 19 + 42
+]

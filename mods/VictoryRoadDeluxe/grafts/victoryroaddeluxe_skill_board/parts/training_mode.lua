@@ -1774,7 +1774,7 @@ local function training_mode_part()
   end
 
   -- Accept / click on orb `k`: the level picker (VRFW.level_picker, its pick window with the orb's icon on the cost
-  -- row) offers from one orb up to what the bag holds and what the player needs to reach his level cap (the last orb
+  -- row, stepped with L1 / R1 as the move level items' question) offers from one orb up to what the bag holds and what the player needs to reach his level cap (the last orb
   -- may pass it: he stops at the cap); unsaved training is saved or dropped first, as a player switch asks. The levels
   -- are the inventory's own (VRFW.item_level_use.give, the retail EXP grant), the orbs leave the bag.
   local function use_orb(k)
@@ -1807,7 +1807,7 @@ local function training_mode_part()
         label = text(TL.texts.orb_level, math.min(M.level + units * orb.levels, M.level_cap))}
     end
     Board.sound("DECIDE")
-    local units = VRFW.level_picker.ask({steps = steps, item_name = item_name, cost_form = "icons",
+    local units = VRFW.level_picker.ask({steps = steps, item_name = item_name, level_keys = "shoulder", cost_form = "icons",
       overlay = {move = 0, chara = M.handle}, message = function(values)
         return text(TL.texts.orb_confirm, values.items, M.name, values.before, from, values.target, values.after,
           values.cost)
@@ -1834,7 +1834,7 @@ local function training_mode_part()
   end
 
   -- -------------------------------------------------------------------------------------------------------- the mode
-  -- The mode's layers are in the screen (without them the button opens the training window).
+  -- The mode's layers are in the screen (without them the mode does not open and the log says why).
   local function layers_ready()
     for _, layer in ipairs({L.panel, L.row, L.gauge, L.head}) do
       if not exists(layer) then
@@ -2047,6 +2047,15 @@ local function training_mode_part()
 
   function Board.training_active()
     return M.on
+  end
+
+  --- Runs the training mode as the board's action when an opener asked for it (VictoryRoadDeluxe.training_keys.TRAINING);
+  --- without the mode's layers the board stays as it is and the log says why.
+  function Board.training_open()
+    Board.log("opened in the training mode", VRFW.ids.hex_text(Board.chara()))
+    if not Board.training_run() then
+      VRFW.logger.new("skill board screen").warn("training mode not opened: its layers are not in the screen")
+    end
   end
 
   -- The mode's layers open with the board (its layer group) and start hidden at their draw order; they draw while

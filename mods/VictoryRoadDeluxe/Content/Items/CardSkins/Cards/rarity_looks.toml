@@ -2,7 +2,6 @@ type = "VRFW.Card.Skin"
 # The three Hero looks as card skins (docs/plans/mods/card-skins.md §5.1, docs/framework/card-skins.md; the Fabled look:
 # fabled_look.toml): no rarity gives stats (owner 2026-11-28: the rarities are gone, the skins stay), and any owned card
 # can wear the retail Hero or Fabled look. Only a look: the card keeps its stats, passives and experience.
-schema = 1
 # The Skin Token (Content/Items/CardSkins/card_skin_token/card_skin_token.toml, named by its key: a key_id item): one token unlocks one skin with
 # `token = true` of this file on one card. The Fabled look takes the game's own Fabled Seed instead (fabled_look.toml).
 token_item = "tk_vrd_skin01"
@@ -11,7 +10,6 @@ token_cost = 1
 
 [[add]]
 id = "hero"
-label = "card_skin_hero"
 look_rarity = "hero"
 token = true
 # an owned card of saved Hero rarity (a Hero card migration 1302 turned into its first normal card) unlocks the look of

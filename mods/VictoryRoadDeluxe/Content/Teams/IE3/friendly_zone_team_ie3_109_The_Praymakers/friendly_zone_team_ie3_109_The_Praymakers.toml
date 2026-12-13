@@ -1,28 +1,23 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 14
-roster = "exact"
-name = { all = "Oradores Goleadores", en = "The Praymakers", fr = "Les Orateurs Buteurs", de = "Die Betenden Torjäger", it = "Gli Oratori Goleador", ja = "祈りのゴールメーカーズ", zh_hans = "祈祷射手", zh_hant = "祈禱射手" }
-[[add.member]]
-card = "c01008050"
-loadout = 0  # Pip Goodweather · GK
-[[add.member]]
-card = "c02025750"
-loadout = 0  # Mia Pitchford · DF
-[[add.member]]
-card = "c02027010"
-loadout = 0  # Langley Span · DF
-[[add.member]]
-card = "c02028320"
-loadout = 0  # Marg Shuttle · MF
-[[add.member]]
-card = "c03037230"
-loadout = 0  # Kandhul Lai · FW
+name = {
+  all = "Oradores Goleadores",
+  en = "The Praymakers",
+  fr = "Les Orateurs Buteurs",
+  de = "Die Betenden Torjäger",
+  it = "Gli Oratori Goleador",
+  ja = "祈りのゴールメーカーズ",
+  zh_hans = "祈祷射手",
+  zh_hant = "祈禱射手",
+}
+members = [
+  { card = "VR.Character.Pip_Goodweather", techniques = "own" },
+  { card = "VR.Character.Mia_Pitchford", techniques = "own" },
+  { card = "VR.Character.Langley_Span", techniques = "own" },
+  { card = "VR.Character.Marg_Shuttle", techniques = "own" },
+  { card = "VR.Character.Kandhul_Lai", techniques = "own" },
+]

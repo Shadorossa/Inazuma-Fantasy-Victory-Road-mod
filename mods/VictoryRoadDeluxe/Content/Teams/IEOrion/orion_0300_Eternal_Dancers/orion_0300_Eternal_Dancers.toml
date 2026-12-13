@@ -1,98 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0300_bb"
 name_text = "eternal_dancers"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001b"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-tactics = ["wht30060", "wht30260", "wht30430"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s24g001b", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0300"]
-roster = "exact"
+tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Sandstorm_Skid", "VR.Technique.Great_Wall_Of_No_End"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Eternal_Dancers"]
 description = 0
 formation = 0x0A75FAB9
 kit = "orion_0300_kit"
-emblem = "em080004"
+emblem = "VR.Crest.Eternal_Dancers"
 skills = []
-stadium = "s24g001b"
-
-[[add.member]]
-card = "c08040010"
-moves = { whk01670 = 1, whk00270 = 1, whk00810 = 1, whk00790 = 1, wap01002 = 1 }  # Behind Bars, Aurora Curtain, Somersault Stamp, Crystal Barrier, Keeper's Grit
-
-[[add.member]]
-slot = 3
-card = "c08040020"
-number = 2
-moves = { whd00110 = 1, whd00850 = 1, whd00210 = 1, whd00630 = 1 }  # Horn Train, Jumbo Sandwich, Blade Attack, Power Charge
-
-[[add.member]]
-slot = 1
-card = "c08040030"
-number = 3
-moves = { whd00110 = 1, whd00850 = 1, whd00120 = 1, whd00630 = 1 }  # Horn Train, Jumbo Sandwich, Hurricane Arrows, Power Charge
-
-[[add.member]]
-card = "c08040040"
-number = 4
-moves = { whd00850 = 1, whd00880 = 1, who00510 = 1, whd00110 = 1 }  # Jumbo Sandwich, Side Swipe, Bewilder Blast, Horn Train
-
-[[add.member]]
-slot = 4
-card = "c08040050"
-moves = { whd00880 = 1, who00530 = 1, whd00130 = 1, whd00120 = 1 }  # Side Swipe, Wind God's Dance, Spinning Cut, Hurricane Arrows
-
-[[add.member]]
-slot = 7
-card = "c08040060"
-number = 6
-moves = { who00510 = 1, who00580 = 1, whd00880 = 1 }  # Bewilder Blast, Liar Shot, Side Swipe
-
-[[add.member]]
-slot = 5
-card = "c08040070"
-number = 7
-moves = { who00860 = 1, whd00110 = 1, whd00850 = 1 }  # Seal Matrix, Horn Train, Jumbo Sandwich
-
-[[add.member]]
-slot = 8
-card = "c08040080"
-number = 8
-moves = { who00860 = 1, whd00110 = 1, whd00850 = 1, who00870 = 1 }  # Seal Matrix, Horn Train, Jumbo Sandwich, Acrobatic Keep
-
-[[add.member]]
-card = "c08040090"
-number = 9
-moves = { who00860 = 1, whd00850 = 1, whd00110 = 1 }  # Seal Matrix, Jumbo Sandwich, Horn Train
-
-[[add.member]]
-slot = 6
-card = "c08040100"
-number = 10
-captain = true
-moves = { whs03300 = 1, who00820 = 1, who01310 = 1, who00830 = 1, wap01004 = 1 }  # Hollow Blare, Warp Step, Diffusal Chord, Fugue Wave, Elemental Catalyst
-
-[[add.member]]
-slot = 10
-card = "c08040110"
-moves = { whs03300 = 1, who00820 = 1, who01310 = 1, whs00650 = 1, wap01004 = 1 }  # Hollow Blare, Warp Step, Diffusal Chord, Gungnir, Elemental Catalyst
-
-[[add.member]]
-card = "c08040120"
-number = 14
-moves = { whs03300 = 1, who00590 = 1, who00320 = 1, whs02440 = 1, wap01001 = 1 }  # Hollow Blare, Air Ride, Bubble Gum, Parkour Power, Burning Overdrive
-
-[[add.member]]
-card = "c08040130"
-number = 16
-moves = { whd00110 = 1, who00320 = 1, who00590 = 1 }  # Horn Train, Bubble Gum, Air Ride
-
-[[add.member]]
-slot = 19
-card = "c11808040"
-number = 0
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
+captain = "VR.Character.Samba_Sokolov"
+members = [
+  { card = "VR.Character.Bolero_Salimov", techniques = { "VR.Technique.Behind_Bars" = 1, "VR.Technique.Aurora_Curtain" = 1, "VR.Technique.Somersault_Stamp" = 1, "VR.Technique.Crystal_Barrier" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Kizomba_Zakharov", slot = 3, number = 2, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Power_Charge" = 1 } },
+  { card = "VR.Character.Rumba_Mansurov", slot = 1, number = 3, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Hurricane_Arrows" = 1, "VR.Technique.Power_Charge" = 1 } },
+  { card = "VR.Character.Merengue_Muratov", number = 4, techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Horn_Train" = 1 } },
+  { card = "VR.Character.Chacha_Goncharov", slot = 4, techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Hurricane_Arrows" = 1 } },
+  { card = "VR.Character.Hulan_Nazarova", slot = 7, number = 6, techniques = { "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Side_Swipe" = 1 } },
+  { card = "VR.Character.Polkan_Ismailov", slot = 5, number = 7, techniques = { "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Jumbo_Sandwich" = 1 } },
+  { card = "VR.Character.Jazzar_Belikov", slot = 8, number = 8, techniques = { "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Acrobatic_Keep" = 1 } },
+  { card = "VR.Character.Limbo_Zakharov", number = 9, techniques = { "VR.Technique.Seal_Matrix" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Horn_Train" = 1 } },
+  { card = "VR.Character.Samba_Sokolov", slot = 6, number = 10, techniques = { "VR.Technique.Hollow_Blare" = 1, "VR.Technique.Warp_Step" = 1, "VR.Technique.Diffusal_Chord" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Tango_Ahmedov", slot = 10, techniques = { "VR.Technique.Hollow_Blare" = 1, "VR.Technique.Warp_Step" = 1, "VR.Technique.Diffusal_Chord" = 1, "VR.Technique.Gungnir" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Cancan_Popov", number = 14, techniques = { "VR.Technique.Hollow_Blare" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Parkour_Power" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Bhangra_Makarov", number = 16, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Air_Ride" = 1 } },
+  { card = "VR.Character.Ballet_Burkhanov", slot = 19, number = 0 },
+]

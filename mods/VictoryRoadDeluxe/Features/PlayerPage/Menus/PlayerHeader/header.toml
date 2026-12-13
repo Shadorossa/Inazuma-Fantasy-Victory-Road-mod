@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 # The one-row player header on every screen that shows the player header plate (soccer11_04*_chara_status): name,
 # element, position, gender, level, dorsal and rarity title in a 64 px band. The free strip x 1570..1682 is the host
 # VictoryRoadDeluxe.header (Features/PlayerPage/Menus/PlayerHeader/extension_points.toml); written by the scratch repo's player page
@@ -170,12 +169,11 @@ from = "common/menu/00_soccer/soccer11/soccer11_04pp/soccer11_04pp.g4pkm"
 joint = "_basara_avatar01"
 translate = [-5000.0, -47.0, 0.0]
 
-[[VRFW.MenuLayout]]  # seasonal frame = the band
+[[VRFW.MenuLayout]]  # seasonal frame (gone: the card border the game draws round a Diamond / seasonal plate, owner 2026-12-10)
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_04pp/soccer11_04pp.g4pkm"
 joint = "_seasonal_frame01"
-translate = [-969.0, 103.0, 0.0]
-scale = [968.0, 64.0, 1.0]
+translate = [-5000.0, 103.0, 0.0]
 
 [[VRFW.MenuLayout]]  # title plate at (961, 237)
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm"
@@ -194,8 +192,10 @@ joint = "_icon_chr_status_base01"
 scale = [0.01, 0.01, 1.0]
 
 # The header plate on the one-row layout copy, without the retail object's effect block (the Diamond waves made for the
-# retail 968 x 196 plate cannot follow the 64 px band); the Diamond look stays on the band through the rarity sprite and
-# the seasonal frame mesh. Other features add their attach rows with a [[VRFW.MenuObjectSet]] on this object.
+# retail 968 x 196 plate cannot follow the 64 px band); the Diamond look stays on the band through the rarity sprite
+# (status_chr_base01_s10). The seasonal frame mesh, the thin card border the game puts round a Diamond plate, is moved
+# off screen above: on the slanted 64 px band it stood out as an outline (owner 2026-12-10). Other features add their
+# attach rows with a [[VRFW.MenuObjectSet]] on this object.
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_soccer11_04pp_header"
 from = "soccer11_04pp_chara_status_info"

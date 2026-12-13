@@ -10,14 +10,9 @@
     PLAY = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE@,              -- (base) -> ok, event, map, partner, final event, effects
     END = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_END@,           -- (why)
     STATE = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE@,       -- () -> pending, base handle, seconds
-    LIVE_RUN = @crc:CMND_VRFW_ANIM_LIVE_RUN@,                       -- (reservation, event) -> true, slot | false, why
-    LIVE_TICK = @crc:CMND_VRFW_ANIM_LIVE_TICK@,                     -- () -> phase, frame, total
-    LIVE_CTL = @crc:CMND_VRFW_ANIM_LIVE_CTL@,                       -- (op, n): "hold" 0 plays into the end
-    LIVE_WINDOW = @crc:CMND_VRFW_ANIM_LIVE_WINDOW@,                 -- (x, y, w, h, muted): w 0 is the full screen
-    LIVE_VIEW = @crc:CMND_VRFW_ANIM_LIVE_VIEW@,                     -- (zoom, pan x, pan y): 1, 0, 0 is the event's framing
+    LIVE_TICK = @crc:CMND_VRFW_ANIM_LIVE_TICK@,                     -- () -> phase (the live player answers: it is there)
     FORM_MODEL = @crc:CMND_VRFW_FORM_MODEL@,                        -- (handle, form) -> look model id (0 none)
     FORM_CLEAR = @crc:CMND_VRFW_FORM_CLEAR@,                        -- ()
-    RESERVE_EVENT = @crc:CMND_RESERVE_EVENT@,
     BGM_PAUSE = @crc:CMND_BGM_PAUSE@, BGM_STOP = @crc:CMND_BGM_STOP@, BGM_RESUME = @crc:CMND_BGM_RESUME@,
     BRIGHT_IS_FADE = @crc:CMND_BRIGHT_IS_FADE@,
     CRAFT_OBJ = @crc:CMND_EXEC_CRAFT_OBJ_ID@,
@@ -60,8 +55,7 @@
   -- The motion the partner's model takes in the model-only view before its model change.
   -- (its command, VRFW.commands.MODEL_PLAY_MOTION, is read where it plays: VRFW.commands is built after the chunk loads)
   local SCENE_MOTION = {STANDING = 2263925137}
-  local SCENE_FPS = 60
-  local SCENE_MAX_FRAMES = SCENE_FPS * 180    -- the menus come back after 3 minutes whatever the player says
+  local SCENE_MAX_SECONDS = 180               -- the menus come back after 3 minutes whatever the player says
   local SCENE_PRELOAD_STEPS = 240             -- coroutine steps the partner's model may take to load
   local SCENE_MODEL_MIN_STEPS = 4             -- steps a loaded model is waited before it counts as built
   local SCENE_FADE_OUT, SCENE_FADE_IN = 0.5, 0.3
@@ -95,27 +89,6 @@
   -- Calls the function at path `name` in the script of menu `menu` (the retail cross-menu call).
   local function call_in(menu, name, ...)
     return VRFW.host.try_command(VRFW.commands.CROSS_CALL, menu, name, ...)
-  end
-
-  -- Runs the reserved event `event` full screen, played into its end: ok, run, info.
-  local function live_run(reserved, event)
-    VRFW.host.try_command(SCENE.LIVE_WINDOW, 0, 0, 0, 0, 0)
-    VRFW.host.try_command(SCENE.LIVE_VIEW, 1, 0, 0)
-    local ok, run, info = VRFW.host.try_command(SCENE.LIVE_RUN, reserved, event)
-    if ok and run == true then
-      VRFW.host.try_command(SCENE.LIVE_CTL, "hold", 0)
-    end
-    return ok, run, info
-  end
-
-  -- The live player's state: ok, phase, seconds played, seconds in all.
-  local function live_tick()
-    local ok, phase, frame, total = VRFW.host.try_command(SCENE.LIVE_TICK)
-    return ok, phase, type(frame) == "number" and frame / SCENE_FPS or nil, type(total) == "number" and total / SCENE_FPS or nil
-  end
-
-  local function scene_running(phase)
-    return phase == "starting" or phase == "running"
   end
 
   -- Where the board is open: "root", "hub" or "inside" (the dock under another menu with no field behind), or nil and why.
@@ -262,32 +235,11 @@
     return id
   end
 
-  -- Plays event `event` to its end (the screen goes black just before the end): the last phase. The live player
-  -- sends menu scripts no end signal, so its tick (a framework read, no game call) is read once a frame.
-  local function play_to_end(reserved, event)
-    local ok, run, info = live_run(reserved, event)
-    scene_log("run", event, tostring(ok), tostring(run), tostring(info))
-    if not ok or run ~= true then
-      return "run refused"
-    end
-    local frames, phase, black = 0, "starting", false
-    while frames < SCENE_MAX_FRAMES do
-      coroutine.yield()
-      frames = frames + 1
-      local ok_tick, now, seconds, total = live_tick()
-      phase = ok_tick and now or "error"
-      if not scene_running(phase) then
-        break
-      end
-      if not black and phase == "running" and type(seconds) == "number" and type(total) == "number" and total > 0
-          and seconds >= total - SCENE_END_BLACK then
-        black = true
-        funcLuaCommand(VRFW.commands.FADE, FADE_OUT, SCENE_END_FADE)
-      end
-    end
-    if not black then
-      funcLuaCommand(VRFW.commands.FADE, FADE_OUT, 0)
-    end
+  -- Plays event `event` full screen to its end under the board's own black (the screen goes black just before the
+  -- end, VRFW.event_scene): the last phase.
+  local function play_to_end(event)
+    local _, phase, frames = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
+      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event})
     scene_log("back", event, phase, frames)
     return phase
   end
@@ -303,12 +255,7 @@
     VRFW.host.try_menu_command(VRFW.commands.MENU_SUSPEND, Board.MENU)
     -- The board drew its button guide again while it was resumed for the look.
     r.bars = scene_bars(true)
-    local ok_reserve, reserved = VRFW.host.try_command(SCENE.RESERVE_EVENT, CALC_CRC(event))
-    if not ok_reserve then
-      r.phase = "reserve failed"
-      return r
-    end
-    r.phase = play_to_end(reserved, event)
+    r.phase = play_to_end(event)
     return r
   end
 
@@ -372,7 +319,7 @@
       scene_log("skipped", why)
       return false
     end
-    local ok_tick, phase = live_tick()
+    local ok_tick, phase = VRFW.host.try_command(SCENE.LIVE_TICK)
     if not ok_tick or type(phase) ~= "string" then
       scene_log("skipped", "no live scene player")
       return false
@@ -395,23 +342,19 @@
     -- Without a final event the fused look goes on the board's model under the black.
     local fused = two and 0 or fused_look()
     local preloaded = preload_partner(partner)
-    local ok_reserve, reserved = VRFW.host.try_command(SCENE.RESERVE_EVENT, CALC_CRC(event))
-    local played, main, final = false, "not run", "-"
-    local hidden, hidden_only, bars = {}, {}, {}
-    if ok_reserve then
-      hidden, hidden_only = hide_menus()
-      bars = scene_bars(true)
-      if context ~= "inside" then
-        funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
-      end
-      main = play_to_end(reserved, event)
-      played = main == "done"
-      if played and two then
-        local r = play_final(final_event)
-        fused, final = r.look, r.phase
-        for _, bar in ipairs(r.bars) do
-          bars[#bars + 1] = bar
-        end
+    local final = "-"
+    local hidden, hidden_only = hide_menus()
+    local bars = scene_bars(true)
+    if context ~= "inside" then
+      funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
+    end
+    local main = play_to_end(event)
+    local played = main == "done"
+    if played and two then
+      local r = play_final(final_event)
+      fused, final = r.look, r.phase
+      for _, bar in ipairs(r.bars) do
+        bars[#bars + 1] = bar
       end
     end
     scene_log("summary", "partner model ready", tostring(preloaded), "main", main, "final", final,

@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 39
-roster = "exact"
-name = { all = "The Country Club", es = "Los Burros Cazurros", fr = "Les Ânes Têtus", de = "Die Sturen Esel", it = "Gli Asini Testardi", pt = "Os Burros Teimosos", ja = "頑固なロバたち", zh_hans = "倔驴队", zh_hant = "倔驢隊" }
-[[add.member]]
-card = "c03036040"
-loadout = 0  # Balen Straw · GK
-[[add.member]]
-card = "c03036100"
-loadout = 0  # Manny Pickles · DF
-[[add.member]]
-card = "c03036080"
-loadout = 0  # Rebus Stumper · MF
-[[add.member]]
-card = "c03036070"
-loadout = 0  # Chip Tatum · MF
-[[add.member]]
-card = "c03036960"
-loadout = 0  # Fez Monkton · FW
+name = {
+  all = "The Country Club",
+  es = "Los Burros Cazurros",
+  fr = "Les Ânes Têtus",
+  de = "Die Sturen Esel",
+  it = "Gli Asini Testardi",
+  pt = "Os Burros Teimosos",
+  ja = "頑固なロバたち",
+  zh_hans = "倔驴队",
+  zh_hant = "倔驢隊",
+}
+members = [
+  { card = "VR.Character.Balen_Straw", techniques = "own" },
+  { card = "VR.Character.Manny_Pickles", techniques = "own" },
+  { card = "VR.Character.Rebus_Stumper", techniques = "own" },
+  { card = "VR.Character.Chip_Tatum", techniques = "own" },
+  { card = "VR.Character.Fez_Monkton", techniques = "own" },
+]

@@ -347,9 +347,11 @@ do
   end, "VictoryRoadDeluxe.ird_dock_guide", {menu = true})
 
   -- Keeps the guide line blank while the dock list has the focus (the cards and tactics keep their retail help).
-  -- frame-calls: IsTeamDockTop / IsSubMenuBusy (Lua of the dock) are read each frame; the guide line is written once when
-  -- the dock comes back to the top (its later writes are blanked by the command hook above); the fade, the autoplay and the
-  -- back run once
+  -- IsTeamDockTop / IsSubMenuBusy (Lua of the dock) are read again only after menu news (VRFW.menu.presence.version: a
+  -- sub-menu opened or closed, and its settle frames) or input news (VRFW.input_news: a page of the dock itself); the
+  -- guide line is written once when the dock comes back to the top (its later writes are blanked by the command hook
+  -- above); the fade, the autoplay and the back run once
+  local top_menu_news, top_input_news, top_running = nil, nil, nil
   IRD.after("Step", function()
     if IRD.on then
       IRD.frames = IRD.frames + 1
@@ -380,6 +382,11 @@ do
           FuncOnBack()
         end
       else
+        local menu_news, input_news, running = VRFW.menu.presence.version(), VRFW.input_news.version(), IRD.co ~= nil
+        if menu_news ~= nil and menu_news == top_menu_news and input_news == top_input_news and running == top_running then
+          return
+        end
+        top_menu_news, top_input_news, top_running = menu_news, input_news, running
         local at_top = IRD.co == nil and (type(IsTeamDockTop) ~= "function" or IsTeamDockTop())
             and not (type(IsSubMenuBusy) == "function" and IsSubMenuBusy())
         if at_top and IRD.was_top == false then

@@ -1,3 +1,5 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"], after = "battle_bay_campaign_trophy.lua"
+-- The Active team and Personal Teams tiles: their team mirrored onto the tile, their match request and level sync
 -- Victory Road Deluxe, Battle Bay part: the Active team and Personal Teams tiles of the Estadio BB grid. The Active team tile
 -- plays the player's active team as it is (the team the game uses outside the Battle Bay); each Personal Teams tile plays one
 -- of the player's team docks, or a saved team template when a mod offers them (VRFW.team_templates). The menu graft
@@ -18,8 +20,28 @@ local SET_TABLE = "VictoryRoadDeluxe.BattleBayActiveSet"
 local NAME_TABLE = "VictoryRoadDeluxe.BattleBayTeamName"
 local REQUEST_MARK_KEY = "VictoryRoadDeluxe.battle_bay_active_team.request_mark"
 local REQUEST_TILE_KEY = "VictoryRoadDeluxe.battle_bay_active_team.request_tile"
--- The save document that keeps the template each picked Personal Teams tile plays ("team:template,...").
+-- The save document that keeps the template each picked Personal Teams tile plays ("team:template,...", read as
+-- team -> template).
 local RUN_DOCUMENT = "battle_bay_personal_run"
+local RUN_STORE = VRFW.save.doc.new(RUN_DOCUMENT, {
+  text = true, aside = false, log = "VictoryRoadDeluxe.BattleBayPersonalRun",
+  default = function() return {} end,
+  decode = function(text)
+    local map = {}
+    for team, template in text:gmatch("(%d+):(%d+)") do
+      map[tonumber(team)] = tonumber(template)
+    end
+    return map
+  end,
+  encode = function(map)
+    local parts = {}
+    for tile, kept in pairs(map) do
+      parts[#parts + 1] = string.format("%.0f:%d", tile, kept)
+    end
+    table.sort(parts)
+    return table.concat(parts, ",")
+  end,
+})
 -- The team sets the game holds: a set number runs from 0 to this count - 1.
 local TEAM_SETS = VRFW.game.field("Party.TeamSetCount")
 -- The bytes of a match team name block (its last byte ends the text).
@@ -57,7 +79,8 @@ local function set_tile_set(team, set)
 end
 
 -- Writes the tile tables of the native answers; a tile whose tables are not written plays its placeholders and is refused.
-local function set_up_tiles()
+-- Run by a job after the first slot load (TILES_JOB), or at once by the first use that comes before it ends.
+local function write_tiles()
   if set_up then
     return
   end
@@ -88,6 +111,7 @@ local function set_up_tiles()
     else
       warn("Personal Teams tile " .. tile.id .. " is off: its team or the hook's tables")
     end
+    VRFW.job.step()
   end
   table.sort(DOCK_LIST)
   local mark = VRFW.memory.buffer("battle_bay_active_request_mark", 8)
@@ -103,6 +127,20 @@ local function set_up_tiles()
     warn("the request's tile is not recorded: a Personal Teams tile turned by the native answer plays the active team set")
   end
 end
+
+-- The tiles' teams read the team catalogue (the team_rosters prebuilt and the team table): until 2026-12-11 the first
+-- Battle Bay screen paid it in its frame (BattleBayPersonalDocks 48.1 ms: decode 18.9, team table 14.7, owner log
+-- 21:44:27). A job writes the tiles over the frames after the first slot load; its table reads wait on a worker thread.
+local TILES_JOB = "battle bay tiles"
+local function set_up_tiles()
+  -- a job between two tiles has set_up already: its rest runs now
+  if VRFW.job.running(TILES_JOB) then VRFW.job.finish(TILES_JOB) end
+  write_tiles()
+end
+VRFW.on("save:slot_load", function()
+  if not set_up and not VRFW.job.running(TILES_JOB) then VRFW.job.start(TILES_JOB, write_tiles) end
+  return nil
+end)
 
 -- True for the Active team tile and every Personal Teams tile.
 local function is_tile(team)
@@ -467,9 +505,8 @@ end)
 
 -- The kept document as team -> template, and its entry count.
 local function tile_templates(slot)
-  local map, count = {}, 0
-  for team, template in tostring(VRFW.save.doc.read_text(RUN_DOCUMENT, slot) or ""):gmatch("(%d+):(%d+)") do
-    map[tonumber(team)] = tonumber(template)
+  local map, count = RUN_STORE:get(slot), 0
+  for _ in pairs(map) do
     count = count + 1
   end
   return map, count
@@ -493,12 +530,13 @@ function VictoryRoadDeluxe.BattleBayTileRun()
   -- only the saved Campaign's tile stays in the document: the other picks were single matches
   if template == nil and count > 0 then
     local ok, why = VRFW.save.doc.set_aside(RUN_DOCUMENT, slot)
+    RUN_STORE:forget()
     if not ok then
       warn("personal run: tile templates no saved Campaign plays not set aside (" .. tostring(why) .. ")")
     end
     info("personal run: " .. count .. " tile template(s) no saved Campaign plays dropped")
   elseif template ~= nil and count > 1 then
-    VRFW.save.doc.write_text(RUN_DOCUMENT, string.format("%.0f:%d", team, template), slot)
+    RUN_STORE:put({[team] = template}, slot)
     info("personal run: " .. (count - 1) .. " tile template(s) no saved Campaign plays dropped")
   end
   if template == nil then
@@ -526,13 +564,9 @@ function VictoryRoadDeluxe.BattleBayTilePlays(team, set, template)
   end
   DOCK_OF[team] = set
   local slot = VRFW.save.doc.slot()
-  local map, parts = tile_templates(slot), {}
+  local map = tile_templates(slot)
   map[team] = template
-  for tile, kept in pairs(map) do
-    parts[#parts + 1] = string.format("%.0f:%d", tile, kept)
-  end
-  table.sort(parts)
-  local ok, why = VRFW.save.doc.write_text(RUN_DOCUMENT, table.concat(parts, ","), slot)
+  local ok, why = RUN_STORE:put(map, slot)
   if not ok then
     warn("personal tile " .. VRFW.ids.hex_text(team) .. ": template " .. template .. " not kept for the Campaign (" .. tostring(why) .. ")")
   end

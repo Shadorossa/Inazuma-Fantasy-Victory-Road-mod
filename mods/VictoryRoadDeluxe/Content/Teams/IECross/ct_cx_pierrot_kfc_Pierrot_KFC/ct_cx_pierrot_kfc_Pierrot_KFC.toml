@@ -1,83 +1,35 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "active_team_formation"
-kit = "ct_cx_pierrot_chaos_kit"
-emblem = "em999322"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VictoryRoadDeluxe.Kit.Chaos_Circus"
+emblem = "VictoryRoadDeluxe.Crest.Pierrot_Kfc_Crest"
+captain = "VR.Character.Millie_Moonlight@IE1"
+members = [
+  { card = "VR.Character.Herman_Muller", techniques = "ct_cx_pierrot_kfc_loadout" },
+  { card = "VR.Character.Keth_Claus", techniques = "ct_cx_pierrot_kfc_loadout_2" },
+  { card = "VR.Character.Robert_Silver", techniques = "ct_cx_pierrot_kfc_loadout_3" },
+  { card = "VR.Character.Izzy_Island", techniques = "ct_cx_pierrot_kfc_loadout_4" },
+  { card = "VR.Character.Sothern_Newman", techniques = "ct_cx_pierrot_kfc_loadout_5" },
+  { card = "VR.Character.Irwin_Hall", techniques = "ct_cx_pierrot_kfc_loadout_6" },
+  { card = "VR.Character.Taylor_Higgins", techniques = "ct_cx_pierrot_kfc_loadout_7" },
+  { card = "VR.Character.Jamie_Cool", techniques = "ct_cx_pierrot_kfc_loadout_8" },
+  { card = "VR.Character.Michael_Riverside", number = 10, techniques = "ct_cx_pierrot_kfc_loadout_9" },
+  { card = "VR.Character.Hans_Randall", number = 9, techniques = "ct_cx_pierrot_kfc_loadout_10" },
+  { card = "VR.Character.Millie_Moonlight@IE1", techniques = "ct_cx_pierrot_kfc_loadout_11" },
+  { card = "VR.Character.Karl_Blue", number = 13, techniques = "ct_cx_pierrot_kfc_loadout_12" },
+  { card = "VR.Character.Theakston_Plank", number = 14, techniques = "ct_cx_pierrot_kfc_loadout_13" },
+  { card = "VR.Character.Ken_Cake", number = 15, techniques = "ct_cx_pierrot_kfc_loadout_14" },
+  { card = "VR.Character.Mitch_Grumble", number = 16, techniques = "ct_cx_pierrot_kfc_loadout_15" },
+  { card = "VR.Character.Bart_Grantham", number = 12, techniques = "ct_cx_pierrot_kfc_loadout_16" },
+]
 
-[[add.member]]  # Herman Muller · GK
-card = "c01002010"
-loadout = "ct_cx_pierrot_kfc_loadout"
-
-[[add.member]]  # Keth Claus · DF
-card = "c01002020"
-loadout = "ct_cx_pierrot_kfc_loadout_2"
-
-[[add.member]]  # Robert Silver · DF
-card = "c01002030"
-loadout = "ct_cx_pierrot_kfc_loadout_3"
-
-[[add.member]]  # Izzy Island · DF
-card = "c01002040"
-loadout = "ct_cx_pierrot_kfc_loadout_4"
-
-[[add.member]]  # Sothern Newman · DF
-card = "c01002050"
-loadout = "ct_cx_pierrot_kfc_loadout_5"
-
-[[add.member]]  # Irwin Hall · MF
-card = "c01002060"
-loadout = "ct_cx_pierrot_kfc_loadout_6"
-
-[[add.member]]  # Taylor Higgins · MF
-card = "c01002070"
-loadout = "ct_cx_pierrot_kfc_loadout_7"
-
-[[add.member]]  # Jamie Cool · MF
-card = "c01002080"
-loadout = "ct_cx_pierrot_kfc_loadout_8"
-
-[[add.member]]  # Michael Riverside · MF
-card = "c01002100"
-number = 10
-loadout = "ct_cx_pierrot_kfc_loadout_9"
-
-[[add.member]]  # Hans Randall · FW
-card = "c01002090"
-number = 9
-loadout = "ct_cx_pierrot_kfc_loadout_10"
-
-[[add.member]]  # Millie Moonlight · FW
-card = "c01002110"
-captain = true
-loadout = "ct_cx_pierrot_kfc_loadout_11"
-
-[[add.member]]  # Karl Blue · MF
-card = "c01002120"
-number = 13
-loadout = "ct_cx_pierrot_kfc_loadout_12"
-
-[[add.member]]  # Theakston Plank · FW
-card = "c01002130"
-number = 14
-loadout = "ct_cx_pierrot_kfc_loadout_13"
-
-[[add.member]]  # Ken Cake · FW
-card = "c01002140"
-number = 15
-loadout = "ct_cx_pierrot_kfc_loadout_14"
-
-[[add.member]]  # Mitch Grumble · MF
-card = "c01002150"
-number = 16
-loadout = "ct_cx_pierrot_kfc_loadout_15"
-
-[[add.member]]  # Bart Grantham · GK
-card = "c01002160"
-number = 12
-loadout = "ct_cx_pierrot_kfc_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Pierrot_Kfc"
+win = [
+    "VR.Item.Custom_Passive_9", "VR.Item.Custom_Passive_10", "VR.Item.Custom_Passive_11", "VR.Item.Custom_Passive_12", "VR.Item.Custom_Passive_13",
+    "VR.Item.Custom_Passive_14", "VR.Item.Custom_Passive_15", "VR.Item.Custom_Passive_16", "VR.Item.Custom_Passive_17", "VR.Item.Custom_Passive_18",
+    { item = "VR.Currency.Victory_Star", amount = 23 },
+]
+win_if_missing = ["rival_crest"]

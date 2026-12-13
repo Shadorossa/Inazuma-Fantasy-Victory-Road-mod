@@ -1,19 +1,9 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000940"
-model = "k000940"
-auras = ["wkk00940"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wak00940"
-kind = "armour"
-owner = 0x061FCDA3
-source = { spirit = "wkk00940" }
-users = { characters = [0x061FCDA3] }
+[[edit]]
+id = "VR.Keshin.Arges"
+points = { max = 240, technique_cost = 60, atk = 50 }
+effects = [
+  { spirit_cost = "-25%" },
+  { spirit_time = "+15", on = "VR.Event.Spirit_Out" },
+]

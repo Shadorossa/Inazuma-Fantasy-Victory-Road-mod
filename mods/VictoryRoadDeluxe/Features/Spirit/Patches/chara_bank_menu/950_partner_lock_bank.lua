@@ -3,20 +3,17 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
   local STEM = VRFW.host.stem()   -- this folder's menu: the team dock's player bank
   local ID = "VictoryRoadDeluxe.partner_lock_bank"
-  local LOCKS = VRFW.commands.VICTORYROADDELUXE_PARTNER_LOCKS   -- () -> { { card, base, sprite, textId, text, set }, ... }
   -- (card) -> base (0 = free), notice text id, revoke button text id, revoke command (base) -> ok (0, 0 = none), panel
   local NOTICE = VRFW.commands.VICTORYROADDELUXE_PARTNER_LOCK_NOTICE
   -- the pair panel the general window draws over the notice (general_window/950_pair_panel.lua M.PANEL)
   local PAIR_PANEL = VRFW.crc32("VictoryRoadDeluxe.miximax_pair_panel")
   local TRAIN_BUTTON, REVOKE_BUTTON = 0, 1              -- VRFW.question.ask's first and second buttons
-  -- The training window (Features/Training) opened on the locked set (owner 2026-12-05: the locked set is opened only to
-  -- be trained, never placed): its «Train» text, its commands and the parameter that turns off its dock walk.
+  -- The skill board's training mode (Features/SkillBoard, parts/training_mode.lua) opened on the locked set (owner
+  -- 2026-12-05: the locked set is opened only to be trained, never placed): its «Train» text and its commands.
   local TRAINING = {
-    MENU = "victoryroaddeluxe_training_menu",
+    MENU = "victoryroaddeluxe_skill_board_menu",
     BUTTON_TEXT = VRFW.crc32("VictoryRoadDeluxe.SkillBoardTrainingButton"),
     INFO = VRFW.commands.VICTORYROADDELUXE_TRAINING_INFO,   -- (handle, fresh) -> true, ... | false, why
-    DOCK_OK = VRFW.crc32("VictoryRoadDeluxe.training_dock_ok"),
-    NO_DOCK = 0,
   }
   -- The bank's multi-select «quick release» list mode (its local n18): a locked partner may still leave the club there.
   local QUICK_RELEASE_MODE = 5
@@ -34,17 +31,10 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
     if lock.map ~= nil then
       return lock.map
     end
-    local list = VRFW.host.command(LOCKS)
-    if type(list) ~= "table" then
+    local map, count = VictoryRoadDeluxe.partner_locks.read()
+    if map == nil then
       lock.missed = true
       return nil
-    end
-    local map, count = {}, 0
-    for _, e in pairs(list) do
-      if type(e) == "table" and type(e[1]) == "number" and e[1] ~= 0 then
-        map[e[1]] = { base = e[2] or 0, set = type(e[6]) == "number" and e[6] or 0 }
-        count = count + 1
-      end
     end
     lock.map = map
     log("locks", count)
@@ -66,9 +56,7 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
 
   -- the bank's list mode, nil while the framework host cannot read it
   local function list_mode()
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
-    local ok, mode = pcall(function() return host.L.n18 end)
-    return ok and mode or nil
+    return VRFW.host.local_value(STEM, "n18")
   end
 
   -- The lock notice of `card`: { text (the partner's and the base's names filled in), base, revoke_text, revoke, panel },
@@ -105,12 +93,13 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
     end
   end
 
-  -- True when the training window can train player `card` (the training is on and reads him).
+  -- True when the training mode can train player `card` (the training is on and reads him).
   local function trainable(card)
     return TRAINING.INFO ~= nil and VRFW.host.command(TRAINING.INFO, card, 1) == true
   end
 
-  -- The training window over the bank for player `card` wearing his locked set `set` (0 = his own card): what is trained
+  -- The skill board's training mode over the bank for player `card` alone (no dock walk) wearing his locked set `set`
+  -- (0 = his own card): what is trained
   -- there goes into that set when the wear ends (VRFW.team_loadout.set_wear), so the pair's stats follow it.
   local function train_locked_set(card, set)
     local TL = VRFW.team_loadout
@@ -122,12 +111,13 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
         return
       end
     end
+    local K = VictoryRoadDeluxe.training_keys
     local opened = VRFW.menu_over.run({ menu = TRAINING.MENU, screen = VRFW.crc32(STEM),
-      params = { { VictoryRoadDeluxe.training_keys.CHARA, card }, { TRAINING.DOCK_OK, TRAINING.NO_DOCK } } })
+      params = { { K.PLAYER, card }, { K.MEMBER_LIST, false }, { K.TRAINING, true } } })
     if set ~= 0 then
       TL.set_wear(card, nil)
     end
-    log("train", VRFW.ids.hex_text(card), "set", set, opened and "done" or "window never came up")
+    log("train", VRFW.ids.hex_text(card), "set", set, opened and "done" or "skill board never came up")
   end
 
   -- The notice window of `card` (inside the notice coroutine): the first button trains the locked set (Back closes),

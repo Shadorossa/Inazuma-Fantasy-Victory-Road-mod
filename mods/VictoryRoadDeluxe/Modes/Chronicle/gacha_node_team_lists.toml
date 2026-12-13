@@ -2,40 +2,38 @@ type = "VRFW.Team"
 
 read_order = "Chronicle"
 
-schema = 3
-
-language = "en"
-
 
 
 
 [[VRFW.RouteNode]]
 Name = "galaxy_kizuna_gacha"
 Slot = 304
-After = "fbtl_cro06_080_010"
+After = "VR.Match.Silica_Eleven"
 AfterWon = [1]
 Dir = "RD"
 Pos = [6.3, -23.4]
 Via = [[6.85, -22.85]]  # map-right (RD) first, then map-left (LD)
-Team = "VictoryRoadDeluxe.gacha_no_rival"
+Team = "VictoryRoadDeluxe.Team.Gacha_No_Rival"
                                        # drop-rate list's players are only the pool's (the spirit table of [[VRFW.GameDrops]])
-TemplateGame = "fbtl_cro06_080_010"
+TemplateGame = "VR.Match.Silica_Eleven"
 Difficulties = [1]  # never played: the gacha answers the piece
 Scripts = false
 Icon = "gacha_kizuna_coin.png"
-Title.es = "Gacha de Estrellas de vínculo"
-Title.en = "Bond Star Gacha"
-Title.fr = "Gacha des Étoiles de lien"
-Title.de = "Bindungsstern-Gacha"
-Title.it = "Gacha delle Stelle Legame"
-Title.pt = "Gacha de Estrelas de Vínculo"
-Title.ja = "キズナスターガチャ"
-Title.zh_hans = "友情辉星扭蛋"
-Title.zh_hant = "閃緣之星扭蛋"
+Title = {
+  en = "Bond Star Gacha",
+  es = "Gacha de Estrellas de vínculo",
+  fr = "Gacha des Étoiles de lien",
+  de = "Bindungsstern-Gacha",
+  it = "Gacha delle Stelle Legame",
+  pt = "Gacha de Estrelas de Vínculo",
+  ja = "キズナスターガチャ",
+  zh_hans = "友情辉星扭蛋",
+  zh_hant = "閃緣之星扭蛋",
+}
 
 [[VRFW.GameDrops]]
 Game = "vrfw_node_galaxy_kizuna_gacha"
 SpiritChara = "0xFB0DB9DF"
 SpiritDrop = "0xE4231C6F"
 SpiritDrop2 = "0xE523407A"  # the game's empty spirit table
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"

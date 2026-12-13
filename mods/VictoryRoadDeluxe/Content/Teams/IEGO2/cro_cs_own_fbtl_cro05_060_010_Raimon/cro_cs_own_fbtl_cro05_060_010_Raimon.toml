@@ -1,79 +1,17 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie5_06"
-key = "evt_te_045462"
-
-[[edit]]
-id = "cro_cs_own_fbtl_cro05_060_010"
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whk00760 = 48, whk01070 = 56, whd00810 = 68, whk00240 = 94 }  # Combustion Catch, Jumping Whack, Pancake Defence, Mugen the Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01080 = 48, who00140 = 68, whs01720 = 98 }  # Overnight Fortress, Bewildered, Elemental Destroyer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01080 = 48, who00300 = 72, whs00270 = 77, whs01650 = 96 }  # Overnight Fortress, Double Touch, Utter Gutsiness Bat, Sidewinder
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00300 = 63, who00680 = 70, who00740 = 76, who00760 = 91 }  # Double Touch, Log Roll, Easy Breezy, Boomerang Bluff
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00140 = 63, who00170 = 69, who00860 = 86 }  # Bewildered, Mole Fake, Seal Matrix
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01570 = 48, who00730 = 64, whs01050 = 92, who00850 = 99 }  # Fortissimo, Hey Presto, Emperor Penguin No. 3, Athena's Anthem
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01940 = 48, who00810 = 55, whd00790 = 86, whs02190 = 94 }  # Bouncing Bunny, Dance on Air, Ozone Flayer, Splitting Hares
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00870 = 48, whs01500 = 72, who00840 = 91 }  # Acrobatic Keep, Katana Kick, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00930 = 1, whd00980 = 1, who00950 = 87, whs02140 = 109, who00740 = 48, whs01460 = 48 }  # Heart Beat, Hyper-Swiper, Tornado Tunnel, Holy Roller, Easy Breezy, Zephyr Shot
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01470 = 48, whs01580 = 64, whs01760 = 94, whs02180 = 109 }  # Doomsword Slash, Doom Dive Drive, Fire Tornado DD, Great Blaster
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd01080 = 48, who00140 = 70, who00530 = 80, whd01100 = 101 }  # Overnight Fortress, Bewildered, Wind God's Dance, Okehazama Ravine
-
-[[edit]]  # fbtl_cro05_060_010: 3DS match order 12
-id = "cro_cs_own_fbtl_cro05_060_010"
-
-[[edit.member]]
-slot = 6
-patch = true
-moves = { whs01940 = 48, who00810 = 55, whd00790 = 86, whs02190 = 94 }  # Bouncing Bunny, Dance on Air, Ozone Flayer, Splitting Hares
-mix = "wmm00010"
+# fbtl_cro05_060_010: 3DS match order 12
+based_on = "VR.Team.Raimon_58"
+changes = [
+  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+1", techniques = { "VR.Technique.Combustion_Catch" = 48, "VR.Technique.Jumping_Whack" = 56, "VR.Technique.Pancake_Defence" = 68, "VR.Technique.Mugen_The_Hand" = 94 } },
+  { card = "VR.Character.Gorota", level = "+0", techniques = { "VR.Technique.Overnight_Fortress" = 48, "VR.Technique.Bewildered" = 68, "VR.Technique.Elemental_Destroyer" = 98 } },
+  { card = "VR.Character.Shishimaru", level = "+0", techniques = { "VR.Technique.Overnight_Fortress" = 48, "VR.Technique.Double_Touch" = 72, "VR.Technique.Utter_Gutsiness_Bat" = 77, "VR.Technique.Sidewinder" = 96 } },
+  { card = "VR.Character.Ichimasa", level = "+0", techniques = { "VR.Technique.Double_Touch" = 63, "VR.Technique.Log_Roll" = 70, "VR.Technique.Easy_Breezy" = 76, "VR.Technique.Boomerang_Bluff" = 91 } },
+  { card = "VR.Character.Jingo", level = "+0", techniques = { "VR.Technique.Bewildered" = 63, "VR.Technique.Mole_Fake" = 69, "VR.Technique.Seal_Matrix" = 86 } },
+  { card = "VR.Character.Riccardo_Di_Rigo@GO1", level = "+2", techniques = { "VR.Technique.Fortissimo" = 48, "VR.Technique.Hey_Presto" = 64, "VR.Technique.Emperor_Penguin_No_3" = 92, "VR.Technique.Athenas_Anthem" = 99 } },
+  { card = "VR.Character.Fei_Rune@GO2", level = "+2", techniques = { "VR.Technique.Bouncing_Bunny" = 48, "VR.Technique.Dance_On_Air" = 55, "VR.Technique.Ozone_Flayer" = 86, "VR.Technique.Splitting_Hares" = 94 }, miximax = "VR.Miximax.Mix_N_Match_T_Rex" },
+  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+1", techniques = { "VR.Technique.Acrobatic_Keep" = 48, "VR.Technique.Katana_Kick" = 72, "VR.Technique.Rising_Dragon" = 91 } },
+  { card = "VR.Character.Arion_Sherwind@GO1", level = "+2", techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Hyper_Swiper" = 1, "VR.Technique.Tornado_Tunnel" = 87, "VR.Technique.Holy_Roller" = 109, "VR.Technique.Easy_Breezy" = 48, "VR.Technique.Zephyr_Shot" = 48 } },
+  { card = "VR.Character.Victor_Blade@GO1", level = "+2", techniques = { "VR.Technique.Doomsword_Slash" = 48, "VR.Technique.Doom_Dive_Drive" = 64, "VR.Technique.Fire_Tornado_DD" = 94, "VR.Technique.Great_Blaster" = 109 } },
+  { card = "VR.Character.Tasuke", level = "+1", techniques = { "VR.Technique.Overnight_Fortress" = 48, "VR.Technique.Bewildered" = 70, "VR.Technique.Wind_Gods_Dance" = 80, "VR.Technique.Okehazama_Ravine" = 101 } },
+]

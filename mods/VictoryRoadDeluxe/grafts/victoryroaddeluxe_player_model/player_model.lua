@@ -365,7 +365,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   end
 
   -- the kit: a team member named through VRFW.plate_member wears his own team's kit (src "member"); else as the team dock's view: the page's team (SetShowTeamDockNo), else the
-  -- active team; uniform = CMND_GET_TEAM_SET_INFO(team, 0, 7), else DEFAULT_UNIFORM_CRC; number = the member's; flags =
+  -- active team; uniform = CMND_GET_TEAM_SET_INFO(team, 0, 7), else M.KIT.default; number = the member's; flags =
   -- keeper 2 (VictoryRoadDeluxe.page_model.keeper_look) + captain 8; a player (no staff flags) wears his worn outfit, else his
   -- switched-on card look (VRFW.worn_look, src "outfit" / "card look"). loader.log "PageModel kit <chara> <team> <uniform>
   -- <number> <flags> <src>" per build.
@@ -434,7 +434,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       u = nil
     end
     if u == nil then
-      u = type(DEFAULT_UNIFORM_CRC) == "number" and DEFAULT_UNIFORM_CRC or 623698195
+      u = M.KIT.default
     end
     local number, flags = 10, 0
     if type(hdl) == "number" and hdl ~= 0 then
@@ -497,6 +497,8 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- The form cycle: CMND_VRFW_FORM_LIST(hdl) -> n, forms in cycle order; CMND_VRFW_FORM_MODEL(hdl, form) -> model id.
   -- The form policy (armour and fused forms, the slots each form needs, sounds, the fallback key): player_model_forms.toml.
   M.FORMS = @FORMS@
+  -- The kit when no team holds one: player_model_forms.toml [kit].
+  M.KIT = @KIT@
   M.ARMOUR_FORMS = M.FORMS.armour
   M.FUSED_FORMS = M.FORMS.fused
   M.FORM_SLOTS = M.FORMS.slots
@@ -581,11 +583,6 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return VRFW.key_hosts.glyph_for(M.FORM_PRESS)
   end
 
-  -- True while a key host runs the form press on this menu.
-  function M.declared_key()
-    return M.form_key_glyph() ~= nil
-  end
-
   -- A form press was taken: the key acts again after [forms] repeat_frames (frames at 60 fps, timed in real time by
   -- VRFW.key_repeat.wait: the same pace at any frame rate).
   function M.form_pressed()
@@ -623,12 +620,14 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return true
   end
 
-  -- The fallback key: the screen's R3 row relayed by the player page block (VictoryRoadDeluxe.on_plate_key), taken only
-  -- while no «Cambiar forma» declaration covers this menu and the form page shows a player with more than one form;
-  -- true = the key is taken (the screen's move detail does not open too).
+  -- The game's R3: the screen's retail R3 row (CMD_FUNC6 -> CMD_FUNCTION 3108586762, the move detail key) relayed by
+  -- the player page block (VictoryRoadDeluxe.on_plate_key), taken while the form page shows a player with more than one
+  -- form, also when the «Cambiar forma» key host covers this menu: that key's default pad button is R3 too, and on the
+  -- screens of the plate the retail R3 row sits first on the same layers, so only the retail row ever hears the pad press
+  -- (owner 2026-12-10, «no funciona RS del mando»). On other pages R3 keeps opening the move detail. true = the key is
+  -- taken (the screen's move detail does not open too).
   function M.form_key()
-    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true or (#M.forms <= 1 and M.locked_forms == 0)
-        or M.declared_key() then
+    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true or (#M.forms <= 1 and M.locked_forms == 0) then
       return false
     end
     M.form_press("R3")

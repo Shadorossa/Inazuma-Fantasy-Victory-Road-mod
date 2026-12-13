@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Thunder_And_Blaze"
+category = "mixed"
+name = {
+  en = "Thunder and Blaze",
+  es = "Trueno y Llamarada",
+  fr = "Tonnerre et Flamme",
+  de = "Donner und Flamme",
+  it = "Tuono e Fiammata",
+  pt = "Trovão e Labareda",
+  ja = "[雷/かみなり]と[炎/ほのお]",
+  zh_hans = "雷霆与烈焰",
+  zh_hant = "雷霆與烈焰",
+}
+icon = "icon.toml"
+requires = { pool = ["VR.Character.Bailong@GO1", "VR.Character.Sol_Daystar@GO1"] }
+effects = {
+    main = [
+        { shot_at = "+4%", if = { zone = "rival_half" } },
+        { focus_at = "+3%" },
+    ],
+    secondary = { affinity = "+5%" },
+}

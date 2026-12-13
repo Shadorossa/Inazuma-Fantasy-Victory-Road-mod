@@ -1,5 +1,4 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Liebre blanca / Rabbit Run (whs02940, retail cut-in ev60_02940): its cut-in is replaced by LegendaryAd's version
 # from the community mod NeuvasTecnicas («Liebre blanca triple», owner 2026-12-05: «Mete la liebre blanca sustituyendo
 # la animación de la liebre blanca vanilla»). No new move: the retail move plays the new event ev60_82940, a copy of
@@ -8,13 +7,14 @@ schema = 3
 # Triple Blizzard's two teammates (seats s01, s02) are hidden in that cut: only the shooter shows (owner 2026-12-06).
 # Its sound is the spliced cue ev60_82940_me (whs02940_Rabbit_Run.sounds.toml); Triple Blizzard's effect object is
 # swapped for a copy with seven textures cleared and the ball is hidden in c0020-c0040
-# (Effects/whs02940_Rabbit_Run.effects.toml); in c0020-c0040 the shooter's eyes and mouth use the cells of Rabbit
-# Run's visible final shot (eyes 3, mouth 3, `faces`). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md.
+# (Effects/whs02940.toml). The shooter's faces are Rabbit Run's own: the clone repeats the first retail cut's
+# set-up at its new start (c0020), so no face cells are forced. Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md.
 
-[[edit]]
-id = "whs02940"
+power = 380
+recast = 60
+family = "VictoryRoadDeluxe.Family.Bunny"
 
-[edit.animation]
+[animation]
 name = "white_hare"
 from = "ev60_02940"
 id = "ev60_82940"
@@ -26,8 +26,28 @@ cuts = [
   "c0030",
   "c0040",
 ]
-faces = [
-  { cut = "c0020", actor = "s00", eyes = 3, mouth = 3 },
-  { cut = "c0030", actor = "s00", eyes = 3, mouth = 3 },
-  { cut = "c0040", actor = "s00", eyes = 3, mouth = 3 },
-]
+
+[effect]
+object = "ev60029500"
+id = "ev600295yz"
+events = []
+
+[effect.colors]
+piece = { image = "Effects/textures/ev60029500_01.png", pieces = ["ev60029500_01", "ev60029500_05", "ev60029500_08", "ev60029500_29"] }
+piece_2 = { image = "Effects/textures/ev60029500_02.png", pieces = ["ev60029500_02", "ev60029500_22"] }
+# Liebre blanca's cut-in (ev60_82940, LegendaryAd's NeuvasTecnicas): the opening's Triple Blizzard object ev60029500 is
+# swapped for its copy ev600295yz with seven textures cleared (textures/, transparent pictures), and the event ball is
+# hidden in c0020-c0040 (only the ball's ACTOR_VISIBLE commands; the character's are left alone).
+
+[[event_command]]
+args = ["ev60029500"]
+command = "CMD_799A1EBA"
+list = "eff"
+set = ["ev60029500", "common/effect/event/ev60/ev600295yz/ev600295yz.objbin"]
+
+[[event_command]]
+args = ["b000001_s00_p<VARIATION>", 1]
+command = "CMD_AFE3804D"
+cuts = ["c0020", "c0030", "c0040"]
+list = "evt"
+set = ["b000001_s00_p<VARIATION>", 0]

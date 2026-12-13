@@ -1,32 +1,55 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "anti_spirit"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Anti_Spirit"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff22"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Anti-Spirit"
-name.es = "Antiespíritu"
-name.fr = "Anti-Esprit Guerrier"
-name.de = "Anti-Kampfgeist"
-name.it = "Anti-Spirito guerriero"
-name.pt = "Anti-Espírito Guerreiro"
-name.ja = "アンチ化身"
-name.zh_hans = "反化身"
-name.zh_hant = "反化身"
-description.en = "Slightly weakens the rival keshin techniques this player faces, and those of a keshin armour even less."
-description.es = "Debilita un poco las técnicas de Keshin rivales a las que se enfrenta este jugador, y aún menos las de armadura de Keshin."
-description.fr = "Affaiblit un peu les techniques de Keshin adverses que ce joueur affronte, et encore moins celles d'armure."
-description.de = "Schwächt gegnerische Keshin-Techniken, gegen die dieser Spieler antritt, ein wenig, die der Keshin-Rüstung noch weniger."
-description.it = "Indebolisce un po' le tecniche dei Keshin rivali che affronta questo giocatore, e ancora meno quelle dell'armatura."
-description.pt = "Enfraquece um pouco as técnicas de Keshin rivais que este jogador enfrenta, e ainda menos as de armadura."
-description.ja = "この選手が受ける相手の化身技の威力を少し下げる。化身アームドの技はさらに少しだけ下げる"
-description.zh_hans = "略微削弱该球员面对的对手化身招式，对化身武装的招式削弱更少"
-description.zh_hant = "略微削弱該球員面對的對手化身招式，對化身武裝的招式削弱更少"
+power = { min = 0, max = 0 }
+name = {
+  en = "Anti-Spirit",
+  es = "Antiespíritu",
+  fr = "Anti-Esprit Guerrier",
+  de = "Anti-Kampfgeist",
+  it = "Anti-Spirito guerriero",
+  pt = "Anti-Espírito Guerreiro",
+  ja = "アンチ化身",
+  zh_hans = "反化身",
+  zh_hant = "反化身",
+}
+description = {
+  en = "Slightly weakens the rival keshin techniques this player faces, and those of a keshin armour even less.",
+  es = "Debilita un poco las técnicas de Keshin rivales a las que se enfrenta este jugador, y aún menos las de armadura de Keshin.",
+  fr = "Affaiblit un peu les techniques de Keshin adverses que ce joueur affronte, et encore moins celles d'armure.",
+  de = "Schwächt gegnerische Keshin-Techniken, gegen die dieser Spieler antritt, ein wenig, die der Keshin-Rüstung noch weniger.",
+  it = "Indebolisce un po' le tecniche dei Keshin rivali che affronta questo giocatore, e ancora meno quelle dell'armatura.",
+  pt = "Enfraquece um pouco as técnicas de Keshin rivais que este jogador enfrenta, e ainda menos as de armadura.",
+  ja = "受ける化身技を少し弱める。アームド技はさらに少し",
+  zh_hans = "稍削弱所受化身招式，武装招式削弱更少",
+  zh_hant = "稍削弱所受化身招式，武裝招式削弱更少",
+}
+
+# «Antiespíritu»: the same four rules with the milder tunables.
+[[add.rule]]
+id = "talent_anti_spirit_keshin"
+effects = { technique_power = "${config.talents.anti_spirit.keshin_power_mult}", if = { opponent = { carries = "VictoryRoadDeluxe.Technique.Anti_Spirit" }, technique = { kind = "keshin" } } }
+
+[[add.rule]]
+id = "talent_anti_spirit_armour"
+effects = { technique_power = "${config.talents.anti_spirit.armour_power_mult}", if = { opponent = { carries = "VictoryRoadDeluxe.Technique.Anti_Spirit" }, technique = { kind = "armour" } } }
+
+[[add.rule]]
+id = "talent_anti_spirit_keeper_keshin"
+on = "VR.Event.Keeper_Duel"
+when = { rival = { move_kind = ["keshin"] } }
+do = { power_mult = "${config.talents.anti_spirit.keshin_power_mult}" }
+
+[[add.rule]]
+id = "talent_anti_spirit_keeper_armour"
+on = "VR.Event.Keeper_Duel"
+when = { rival = { move_kind = ["armour"] } }
+do = { power_mult = "${config.talents.anti_spirit.armour_power_mult}" }

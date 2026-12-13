@@ -4,17 +4,15 @@ read_order = "Injuries"
 # rule flag of VRFW.passives.grant_flag = the number of injuries, 1-3), drawn on the match HUD's red plate. Its levels
 # must cover [config.injuries] max_injuries.
 if_option = "injuries"
-schema = 1
 
 [[add]]
-id = "injury"
+id = "Injury"
 blocks = ["injury_stats", "injury_speed"]
 grant = true
 hud_plate = "malus"
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # every match stat, in % of the base, per injury level
 [[add.embed.VRFW.Stat]]

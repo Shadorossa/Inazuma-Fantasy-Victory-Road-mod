@@ -1,95 +1,78 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_427"  # index number 427, retail row c11500830
-template = "stan_proud"
-icon = "c11500830"
-gender = "female"
-row = "c91500830"
-voice = "none"
+id = "Npc_Face_427"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_52"
 short_name_text = "VictoryRoadDeluxe.chara_face_52"
 upper_name_text = "VictoryRoadDeluxe.chara_face_52"
 model = "c11500830"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11500830"
+colours = { hair = "#8495C1", face = "#FED8C1", iris = "#24416B", skin = "#FED8C1", zones = { face = "c11500830_face.png", hair = "c11500830_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_427_card"
-from = "c02023370"
+from = "VR.Character.Shawn_Froste@IE2_2"
 rank = 3
 element = "wind"
 position = "fw"
 sub_position = "fw"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91500830"  # npc_face_427
-hair = "#8495C1"
-face = "#FED8C1"
-iris = "#24416B"
-skin = "#FED8C1"
-zones = { face = "c11500830_face.png", hair = "c11500830_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_52"
-text.en = "South Cirrus (Past) N"
-text.es = "South Cirrus (pasado) N"
-text.fr = "Nagumohara (passé) N"
-text.de = "South Cirrus (früher) N"
-text.it = "South Cirrus (passato) N"
-text.pt = "Nagumohara (passado) N"
-text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｎ"
-text.zh_hans = "过去的南云原N"
-text.zh_hant = "過去的南雲原N"
+text = {
+  en = "South Cirrus (Past) N",
+  es = "South Cirrus (pasado) N",
+  fr = "Nagumohara (passé) N",
+  de = "South Cirrus (früher) N",
+  it = "South Cirrus (passato) N",
+  pt = "Nagumohara (passado) N",
+  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｎ",
+  zh_hans = "过去的南云原N",
+  zh_hant = "過去的南雲原N",
+}
 
 # South Cirrus Past N: own stats and own passive Southern Gale (owner 2026-12-03): with a wind teammate: his shot power +6 %
+# cards.stats: own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 agility, -8 pressure, -8 intelligence)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_427"
+id = "VictoryRoadDeluxe.Character.Npc_Face_427"
+tags = ["striker", "veteran"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_427_card"
-growth = "normal"
-stats = { kick = 323, control = 242, technique = 259, pressure = 239, physical = 161, intelligence = 244, agility = 161, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 agility, -8 pressure, -8 intelligence)
+[edit.param]
+stats = { kick = 323, control = 242, technique = 259, pressure = 239, physical = 161, intelligence = 244, agility = 161, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "southern_gale"
-name.en = "Southern Gale"
-name.es = "Vendaval del sur"
-name.fr = "Bourrasque du Sud"
-name.de = "Südsturm"
-name.it = "Burrasca del sud"
-name.pt = "Vendaval do sul"
-name.ja = "南の疾風"
-name.zh_hans = "南方疾风"
-name.zh_hant = "南方疾風"
-icon = "VictoryRoadDeluxe.passive_shoot_self_present"
-when = "with:wind"
-shot_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_427"
-tags = ["striker", "veteran"]
+name = {
+  en = "Southern Gale",
+  es = "Vendaval del sur",
+  fr = "Bourrasque du Sud",
+  de = "Südsturm",
+  it = "Burrasca del sud",
+  pt = "Vendaval do sul",
+  ja = "南の疾風",
+  zh_hans = "南方疾风",
+  zh_hant = "南方疾風",
+}
+effects = { shot_power = "+6%", if = { on_pitch = "wind" } }

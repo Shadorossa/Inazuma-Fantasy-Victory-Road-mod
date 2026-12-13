@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Alexander_Allegrov@Orion"
+tags = ["captain", "noble"]
+
+[edit.base]
+birthday = { month = 6, day = 12 }
+
+[edit.model]
+colours = { hair = "#E5EBF7", face = "#FECAA2", iris = "#92EBF3", skin = "#FECAA2" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Divine_Drive" = 13,
+  "VR.Technique.Regal_Eagle" = 20,
+  "VR.Technique.Tornado_Tunnel" = 30,
+  "VR.Technique.Moonsault" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Eagle of the Court",
+  es = "Águila de la corte",
+  fr = "Aigle de la cour",
+  de = "Adler des Hofes",
+  it = "Aquila di corte",
+  pt = "Águia da corte",
+  ja = "宮廷の鷲",
+  zh_hans = "宫廷之鹰",
+  zh_hant = "宮廷之鷹",
+}
+effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "pitch_perfectionists" } }
+
+[edit.cards.main.param]
+stats = { kick = 294, control = 252, technique = 270, pressure = 185, physical = 163, intelligence = 243, agility = 171, freedom = 139 }

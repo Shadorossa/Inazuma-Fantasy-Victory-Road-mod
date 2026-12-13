@@ -1,104 +1,37 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Trinidad Raimon (go_06, 3DS team DC28CF1D; template tm_cro_legend_GO1_01)
-[[add]]
-based_on = "tm_cro_legend_GO1_01"
-level = 61
-series = "GO1"
-kit = { home = "ARES_seishou", flip = true }  # Polestar Kit worn with its away model: the closest Victory Road kit to the original Raimon's second team (away) (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "Raimon Trinity", es = "Trinidad Raimon", ja = "スリーライモンズ" }
-short = { all = "Raimon Trinity", es = "Trinidad Raimon", ja = "スリーライモンズ" }
-emblem = "VictoryRoadDeluxe.go_vladimir_m01"
-
-[[add.member]]
-player = "c04000320"  # Adarn Shame
-number = 1
-moves = { whk00010 = 1, whk00780 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c04010800"  # Bjorn Thiswey
-number = 2
-moves = { whk00780 = 1, whd00780 = 1, whd00500 = 1 }
-
-[[add.member]]
-player = "c04000330"  # Ota Shape
-number = 3
-moves = { whd00850 = 1 }
-
-[[add.member]]
-player = "c04013730"  # Larga Thanlyfe
-number = 4
-
-[[add.member]]
-player = "c04000140"  # Sven Johansson
-number = 5
-moves = { who00710 = 1 }
-
-[[add.member]]
-player = "c04000340"  # Nogo Sarikid
-number = 6
-moves = { who00740 = 1 }
-
-[[add.member]]
-player = "c04010830"  # Riff Ormd
-number = 7
-moves = { who00710 = 1, who00700 = 1, who00680 = 1 }
-
-[[add.member]]
-player = "c04000120"  # Lars Dijkstra
-number = 8
-moves = { who00670 = 1 }
-
-[[add.member]]
-player = "c04000100"  # Victor Blade
-number = 9
-moves = { whs01470 = 1, whs01580 = 1 }
-
-[[add.member]]
-player = "c04000110"  # Michael Ballzack
-number = 10
-moves = { whs01650 = 1, who00760 = 1, who00870 = 1 }
-
-[[add.member]]
-player = "c04000130"  # Doug McArthur
-number = 11
-moves = { whs01610 = 1, who00780 = 1, whs00440 = 1 }
-
-[[add.member]]
-player = "c04000210"  # Montaña Tábano
-number = 12
-moves = { whk00780 = 1 }
-
-[[add.member]]
-player = "c04013670"  # Devin Hornes
-number = 13
-moves = { whs01520 = 1, who00670 = 1, whd00780 = 1 }
-
-[[add.member]]
-player = "c04014590"  # Rhys Eller
-number = 14
-moves = { whd00890 = 1, who00730 = 1 }
-
-[[add.member]]
-player = "c04013740"  # Scally Wagg
-number = 15
-moves = { who00700 = 1, whs01650 = 1, whd00800 = 1 }
-
-[[add.member]]
-player = "c04013720"  # Rumer ReVeale
-number = 16
-moves = { whs01510 = 1, who00670 = 1, whd00890 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "go_vladimir_m01"
+based_on = "VR.Team.Ivy_Selective"
+level = 61
+kit = { home = "VR.Kit.Polestar", flip = true }  # Polestar Kit worn with its away model: the closest Victory Road kit to the original Raimon's second team (away) (research/build/taisen_route_kits.tsv).
+name = {
+  all = "Raimon Trinity",
+  es = "Trinidad Raimon",
+  ja = "スリーライモンズ",
+}
+short = {
+  all = "Raimon Trinity",
+  es = "Trinidad Raimon",
+  ja = "スリーライモンズ",
+}
+captain = "VR.Character.Adarn_Shame"
+members = [
+  { card = "VR.Character.Adarn_Shame", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Whip_Crack" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Bjorn_Thiswey", techniques = { "VR.Technique.Whip_Crack" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Whirlwind_Force" = 1 } },
+  { card = "VR.Character.Ota_Shape", techniques = { "VR.Technique.Jumbo_Sandwich" = 1 } },
+  "VR.Character.Larga_Thanlyfe",
+  { card = "VR.Character.Sven_Johansson", techniques = { "VR.Technique.Future_Eye" = 1 } },
+  { card = "VR.Character.Nogo_Sarikid", techniques = { "VR.Technique.Easy_Breezy" = 1 } },
+  { card = "VR.Character.Riff_Ormd", techniques = { "VR.Technique.Future_Eye" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Log_Roll" = 1 } },
+  { card = "VR.Character.Lars_Dijkstra", techniques = { "VR.Technique.Pyrokinetic" = 1 } },
+  { card = "VR.Character.Victor_Blade@GO1", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Doom_Dive_Drive" = 1 } },
+  { card = "VR.Character.Michael_Ballzack", techniques = { "VR.Technique.Sidewinder" = 1, "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Acrobatic_Keep" = 1 } },
+  { card = "VR.Character.Doug_Mcarthur", techniques = { "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Eternal_Blizzard" = 1 } },
+  { card = "VR.Character.Montana_Tabano", techniques = { "VR.Technique.Whip_Crack" = 1 } },
+  { card = "VR.Character.Devin_Hornes", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Rhys_Eller", techniques = { "VR.Technique.Great_Wall" = 1, "VR.Technique.Hey_Presto" = 1 } },
+  { card = "VR.Character.Scally_Wagg", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Sidewinder" = 1, "VR.Technique.Killer_Whale" = 1 } },
+  { card = "VR.Character.Rumer_Reveale", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Great_Wall" = 1 } },
+]
 card_moves = 4

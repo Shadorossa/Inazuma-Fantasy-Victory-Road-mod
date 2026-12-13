@@ -3704,16 +3704,19 @@ do
     FLAGS = 2781390521,
     EXISTS = VRFW.commands.PARAM_HAS, GET = VRFW.commands.PARAM_GET, DEL = VRFW.commands.PARAM_DELETE, PUT = VRFW.commands.PARAM_SET,   -- menu parameter store
     KEY_KIND = VRFW.menu_keys.LINEUP_TEAM_TYPE,          -- team kind of the dock / its children (0 = 11v11, 1 = 5v5)
-    KEY_PLATE_KIND = 2419482555,     -- personal_plate_menu: 1 = 5v5 formation state
+    KEY_PLATE_KIND = VRFW.menu_keys.PLATE_TEAM_KIND,     -- personal_plate_menu: 1 = 5v5 formation state
     KEY_MODE = 1919491488,        -- type the next dock opens with (value + 1)
     KEY_DOCK = 3616347073,
     UPVAL = 1518124106,     -- (fn, expect, value, ...) -> upvalues changed (-1 = not available)
     MIRROR = 4184778719,
+    LINK_CHANGED = 2654898360,   -- -> bit mask of the docks changed since their link
+    LINKED = 892426617,               -- (dock, snapshot text): the dock is linked now
+    LINK_SNAP = 2169832352,         -- (dock) -> the snapshot text of its last link
     FORM_BOX = 3286546665,
     KEY_PF = {2856881315, 812389362},   -- formation screen VMs: 5v5 mode for dock (pachanga_formation)
     KEY_PF11 = {3190491265, 1697379108},
     KEY_BANK = 501662733,    -- the bank's 5v5 view (graft pachanga_bank), value = dock
-    KEY_ACTIVE_DOCK = 700666421,
+    KEY_ACTIVE_DOCK = VRFW.menu_keys.ACTIVE_DOCK,
     PLATE_MENU = 1427722143,
     PLATE_KIND_EVENT = "VictoryRoadDeluxe.plate_kind",   -- menu event (kind, dock) to the open player plate (graft pachanga_plate)
     BUILD_MENU = 1621705485,           -- build a menu object (menu, menu)
@@ -3732,7 +3735,7 @@ do
     LIST = 3367997069,
     GUIDE_LINE = 3078308064, GUIDE_NODE = 378156699, SET_TEXT = 1083631230,
     MENU_ID = 937147172,
-    SET_HEADER = 2865764598, TEXT_HEADER = 1923260944,
+    SET_HEADER = VRFW.commands.SET_HEADER_TEXT, TEXT_HEADER = VRFW.menu_keys.TEXT_TEAM_ROSTER,
     SOUND = 1917805374, SE_OK = 3848881948, SE_NG = 2086672038,
     NAME_FRAME = 1922851874, -- (OnEnter: the retail team name edit)
     T = {
@@ -3742,7 +3745,7 @@ do
       HEADER = 3893139407,
       KIND_11 = 3191672246, KIND_7 = 3491001168, KIND_5 = 1041896060,
       KIND_3 = 3615078217, KIND_LOCKED = 1606657840,
-      NAME_MATCH = 2223863259,
+      NAME_MATCH = VRFW.menu_keys.TEXT_KIND_MATCH,
       NAME_FIVE_A_SIDE = 3893139407,
     },
     active = -1, loader = false, start = nil, logs = 0,
@@ -3750,10 +3753,7 @@ do
 
   -- The retail script's own state is written through the VRFW menu host's locals of the team dock.
   function PT.set_retail(name, value)
-    local menu_host = VRFW.host.hosts["soccer_team_dock_menu"]
-    if menu_host ~= nil then
-      menu_host.L[name] = value
-    end
+    VRFW.host.set_local("soccer_team_dock_menu", name, value)
   end
 
   VictoryRoadDeluxe.friendly_dock = PT
@@ -3770,15 +3770,24 @@ do
     end
   end
 
+-- global `name` becomes make(previous) (VRFW.host.chain) unless it already is a wrapper listed in `mine`; true when wrapped
+local function PachangaWrapOnce(mine, name, make)
+  local current = rawget(_ENV, name)
+  if type(current) ~= "function" or mine[current] then
+    return false
+  end
+  return VRFW.host.chain(name, function(previous)
+    local wrapper = make(previous)
+    mine[wrapper] = true
+    return wrapper
+  end)
+end
+-- true while the game plays its story mode (CMND_GET_PLAY_GAME_MODE answers the story's play mode, Game.PlayModeStory)
+local function PachangaStoryPlay()
+  return VRFW.host.command(3004482920) == 2
+end
   function PT.wrap(name, make)
-    local cur = _ENV[name]
-    if type(cur) ~= "function" or VictoryRoadDeluxe.friendly_dock_wrapped[cur] then
-      return false
-    end
-    local w = make(cur)
-    VictoryRoadDeluxe.friendly_dock_wrapped[w] = true
-    _ENV[name] = VRFW.host.record_wrapper(w, cur)
-    return true
+    return PachangaWrapOnce(VictoryRoadDeluxe.friendly_dock_wrapped, name, make)
   end
 
   function PT.text(key, ...)
@@ -3848,8 +3857,8 @@ do
     return type(VRFW.team_dock) == "table" and VRFW.team_dock.is_owned()
   end
 
-  -- the type can be switched here? (true | false, reason)
-  function PT.can_switch()
+  -- the type can be switched here? (true | false, reason), asked of the game and the dock owners
+  local function switch_check()
     if not VictoryRoadDeluxe.friendly_dock_on then
       return false, "off"
     elseif PT.ask("type_switch_allowed") == true then
@@ -3860,12 +3869,34 @@ do
       return false, "not standalone"
     elseif funcLuaMenuCommand(2231168902, 3902542018) == true then
       return false, "chronicle"
-    elseif funcLuaCommand(3004482920) == 2 then
+    elseif PachangaStoryPlay() then
       return false, "story"
     elseif type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
       return false, "online"
     end
     return true
+  end
+
+  -- The last switch_check answer and what it was asked under: the row's greyed() asks every frame, and every input
+  -- (the chronicle menu, the dock owners' claims and answers, the play mode) changes only when a menu opens or closes
+  -- (VRFW.menu.presence.version), the row is switched or flag4 changes. A nil version (no menu news) asks fresh.
+  local switch_memo = {}
+
+  -- the type can be switched here? (true | false, reason), kept until a menu opens or closes or the row changes
+  function PT.can_switch()
+    local version = VRFW.menu.presence.version()
+    local m = switch_memo
+    if version == nil or m.version ~= version or m.on ~= VictoryRoadDeluxe.friendly_dock_on or m.flag4 ~= flag4 then
+      local ok, why = switch_check()
+      switch_memo = { version = version, on = VictoryRoadDeluxe.friendly_dock_on, flag4 = flag4, ok = ok, why = why }
+      return ok, why
+    end
+    return m.ok, m.why
+  end
+
+  -- Drops the kept switch answer (a switch or a link changed what the dock owners answer).
+  function PT.forget_switch()
+    switch_memo = {}
   end
 
   function PT.message(s)
@@ -4476,6 +4507,7 @@ do
     VRFW.menu_input.set(PT.MENU_ID, false)
     local ok, e = pcall(PT.rebuild, to)
     PT.busy = false
+    PT.forget_switch()
     if not ok then
       PT.log("switch error", tostring(e))
     end
@@ -4491,10 +4523,9 @@ do
     VictoryRoadDeluxe.friendly_dock_link_snap = {}
   end
   PT.L = {
-    DIRECTOR = 1108596907,           -- (set, team, director id): the coach id of the team (+0x288)
+    DIRECTOR = VRFW.commands.TEAM_DIRECTOR,          -- (set, team, director id): the coach id of the team (+0x288)
     TEAM_UNIFORM = 3577549271,      -- CMND_VRFW_TEAM_UNIFORM (set, team [, uniformId]) -> ok, uniformId
     TACTIC_INFO = 2774302575,        -- CMND_GET_SPECIAL_TACTICS_INFO (id, 10) -> ok, refused in a 5v5 team
-    PLAY_MODE = 3004482920,
     BANK = 16, COACH = 19, MEMBERS = {16, 17, 18, 19}, SLOTS = 4, ENTRIES = 29,
     logs = 0,
   }
@@ -4511,7 +4542,7 @@ do
     if not VictoryRoadDeluxe.friendly_dock_on or not VictoryRoadDeluxe.friendly_dock_link or PT.dock_claimed() then
       return false
     end
-    return VRFW.host.command(PT.L.PLAY_MODE) ~= 2
+    return not PachangaStoryPlay()
   end
 
   function PT.num(ok, v)
@@ -4540,6 +4571,72 @@ do
 
   function PT.member_link(set)
     return PT.loader == true and set >= 3 and set <= 12
+  end
+
+  -- A link snapshot as text, kept by the friendlies script between the dock's menu VMs: one field per part, "=value" for
+  -- a field both teams agreed on, "" for one they did not (the snapshot has no value there).
+  PT.SNAP_SEP = "\31"
+  function PT.snap_text(snap)
+    local function put(v)
+      return v ~= nil and ("=" .. tostring(v)) or ""
+    end
+    local f = {put(snap.name), put(snap.emblem), snap.kit and ("=" .. tostring(snap.kit[1]) .. ":" .. tostring(snap.kit[2])) or ""}
+    for i = 1, PT.L.SLOTS do
+      f[#f + 1] = put(snap.tac[i])
+    end
+    for _, p in ipairs(PT.L.MEMBERS) do
+      f[#f + 1] = put(snap.mem[p])
+    end
+    return table.concat(f, PT.SNAP_SEP)
+  end
+
+  -- The snapshot of `text` (PT.snap_text), nil when it is not one.
+  function PT.snap_read(text)
+    local f = {}
+    for v in (text .. PT.SNAP_SEP):gmatch("(.-)" .. PT.SNAP_SEP) do
+      f[#f + 1] = v
+    end
+    if #f ~= 3 + PT.L.SLOTS + #PT.L.MEMBERS then
+      return nil
+    end
+    local function value(v)
+      return v:sub(1, 1) == "=" and v:sub(2) or nil
+    end
+    local function number(v)
+      local x = value(v)
+      return x and tonumber(x)
+    end
+    local snap = {tac = {}, mem = {}, name = value(f[1]), emblem = number(f[2])}
+    local kit = value(f[3])
+    if kit then
+      local uid, inv = kit:match("^([^:]*):(.*)$")
+      snap.kit = {tonumber(uid), tonumber(inv)}
+    end
+    for i = 1, PT.L.SLOTS do
+      snap.tac[i] = number(f[3 + i])
+    end
+    for k, p in ipairs(PT.L.MEMBERS) do
+      snap.mem[p] = number(f[3 + PT.L.SLOTS + k])
+    end
+    return snap
+  end
+
+  -- The snapshot of dock `set`'s last link: this VM's, else the one the friendlies script kept from an earlier VM.
+  function PT.snap(set)
+    local snap = VictoryRoadDeluxe.friendly_dock_link_snap[set]
+    if snap == nil and PT.loader then
+      local text = VRFW.host.command(PT.LINK_SNAP, set)
+      snap = type(text) == "string" and PT.snap_read(text) or nil
+    end
+    return snap or {tac = {}, mem = {}}
+  end
+
+  -- Keeps dock `set`'s link snapshot here and in the friendlies script, with the dock's bytes as the linked state.
+  function PT.snap_put(set, snap)
+    VictoryRoadDeluxe.friendly_dock_link_snap[set] = snap
+    if PT.loader then
+      VRFW.host.command(PT.LINKED, set, PT.snap_text(snap))
+    end
   end
 
   -- Reads the identity of template t.
@@ -4705,7 +4802,7 @@ do
     if not PT.is_dock(set) or not PT.can_link() then
       return false
     end
-    local snap = VictoryRoadDeluxe.friendly_dock_link_snap[set] or {tac = {}, mem = {}}
+    local snap = PT.snap(set)
     local a, b = PT.read_id(set, 0), PT.read_id(set, 1)
     local did = {}
     local function note(what, side)
@@ -4773,7 +4870,7 @@ do
     for _, p in ipairs(PT.L.MEMBERS) do
       if a.mem[p] ~= nil and same(a.mem[p], b.mem[p]) then new.mem[p] = a.mem[p] end
     end
-    VictoryRoadDeluxe.friendly_dock_link_snap[set] = new
+    PT.snap_put(set, new)
     if #did > 0 then
       PT.llog("dock", string.format("%02d", set - 1), table.concat(did, " "))
       return true
@@ -4781,24 +4878,42 @@ do
     return false
   end
 
-  -- Links every dock.
+  -- Whether dock `set` changed since its last link: the friendlies script compares the dock's bytes; every dock when the
+  -- script cannot tell.
+  function PT.changed_docks()
+    local mask = PT.loader and VRFW.host.command(PT.LINK_CHANGED) or nil
+    if type(mask) ~= "number" or mask < 0 then
+      return function()
+        return true
+      end
+    end
+    return function(set)
+      return math.floor(mask / 2 ^ set) % 2 == 1
+    end
+  end
+
+  -- Links every dock changed since its last link (opening, leaving, a page swap).
   function PT.link_all(why)
     if not PT.can_link() then
       return 0
     end
-    local n = 0
+    local changed = PT.changed_docks()
+    local n, read = 0, 0
     for set = 2, 12 do
-      local ok, r = pcall(PT.link, set)
-      if not ok then
-        PT.llog("error", set, tostring(r))
-      elseif r then
-        n = n + 1
+      if changed(set) then
+        read = read + 1
+        local ok, r = pcall(PT.link, set)
+        if not ok then
+          PT.llog("error", set, tostring(r))
+        elseif r then
+          n = n + 1
+        end
       end
     end
     if n > 0 then
       PT.flags()
     end
-    PT.llog(why or "all", "docks changed", n)
+    PT.llog(why or "all", "docks read", read, "changed", n)
     return n
   end
 
@@ -5123,12 +5238,12 @@ do
       end
       local ok, at, df = funcLuaCommand(1033065575, a1, 1, 14)
       local L = 859123864
-      local p = funcLuaMenuCommand(1927054058, L, 0, 3699456408)
+      local p = funcLuaMenuCommand(1927054058, L, 0, VRFW.menu_keys.PRIM_TEAM_ATTACK)
       funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, at)
-      p = funcLuaMenuCommand(1927054058, L, 0, 4110270132)
+      p = funcLuaMenuCommand(1927054058, L, 0, VRFW.menu_keys.PRIM_TEAM_DEFENCE)
       funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, df)
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 3699456408, true)
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 4110270132, true)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, VRFW.menu_keys.PRIM_TEAM_ATTACK, true)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, VRFW.menu_keys.PRIM_TEAM_DEFENCE, true)
     end
   end)
 
@@ -5147,7 +5262,7 @@ do
       else
         m = a3
       end
-      funcLuaMenuCommand(4108281619, m, a2, a1, a2 == PT.active)
+      funcLuaMenuCommand(VRFW.commands.HEADER_DOCK_VISIBLE, m, a2, a1, a2 == PT.active)
     end
   end)
 

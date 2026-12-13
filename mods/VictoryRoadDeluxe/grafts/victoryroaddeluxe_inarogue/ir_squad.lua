@@ -21,7 +21,7 @@ local DK = {
   GET_INFO = @crc:CMND_GET_TEAM_SET_INFO@, SET_INFO = @crc:CMND_SET_TEAM_SET_INFO@,   -- CMND_GET / SET_TEAM_SET_INFO (set, team, field, ...)
   UNIFORM = @crc:CMND_VRFW_TEAM_UNIFORM@,       -- CMND_VRFW_TEAM_UNIFORM (set, team) -> ok, uniformId
   ADD_ITEM = @crc:CMND_ADD_ITEM_ONLY@,       -- CMND_ADD_ITEM_ONLY (item, n)
-  KIT_ITEM = 2621380092, KIT_UNIFORM = 2665184252, EMBLEM = 3485768072, NAME = "INAROGUE",
+  KIT_ITEM = 2621380092, KIT_UNIFORM = 2665184252, EMBLEM = @crc:em900001@, NAME = "INAROGUE",
   TT = {
     SAVED = {@crc:inarogue_ir_team_saved@},
     FIX = {@crc:inarogue_ir_team_fix@},

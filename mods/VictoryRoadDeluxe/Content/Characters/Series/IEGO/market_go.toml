@@ -1,394 +1,384 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 [[add]]
-id = "tsunoda_keigo"  # Tsunoda Keigo
-template = "c04017260"
+id = "Tsunoda_Keigo"
+template = "VR.Character.Ton_Nino@GO1"
+
+[add.base]
 name = "Tsunoda Keigo"
 short = "Keigo"
-description = { all = """
+description = {
+  en = """
 The Shitennou of the East. His dribbling, honed in the bustling city,
-has given him an exceptional ability to keep possession of the ball!""", es = """
+has given him an exceptional ability to keep possession of the ball!""",
+  es = """
 El Shitennou del Este. Su regate, perfeccionado en la bulliciosa ciudad,
-¡le ha dado una habilidad excepcional para mantener la posesión del balón!""", fr = """
+¡le ha dado una habilidad excepcional para mantener la posesión del balón!""",
+  fr = """
 Le Shitennou de l'Est. Son dribble, affiné dans la ville animée,
-lui a donné une capacité exceptionnelle à conserver la possession du ballon !""", de = """
+lui a donné une capacité exceptionnelle à conserver la possession du ballon !""",
+  de = """
 Der Shitennou des Ostens. Sein Dribbling, verfeinert in der geschäftigen Stadt,
-verleiht ihm eine außergewöhnliche Fähigkeit, den Ballbesitz zu behalten!""", it = """
+verleiht ihm eine außergewöhnliche Fähigkeit, den Ballbesitz zu behalten!""",
+  it = """
 Lo Shitennou dell'Est. Il suo dribbling, affinato nella città frenetica,
-gli ha dato una capacità eccezionale di mantenere il possesso del pallone!""", pt = """
+gli ha dato una capacità eccezionale di mantenere il possesso del pallone!""",
+  pt = """
 O Shitennou do Leste. Seu drible, aprimorado na cidade movimentada,
-lhe deu uma habilidade excepcional de manter a posse de bola!""", ja = """
+lhe deu uma habilidade excepcional de manter a posse de bola!""",
+  ja = """
 東の四天王。都会の雑踏で鍛えたドリブルで
-ボールを持ち続ける力はずば抜けている！""", zh_hans = """
+ボールを持ち続ける力はずば抜けている！""",
+  zh_hans = """
 东方四天王。在繁华都市磨练出的盘带，
-让他拥有出众的控球能力！""", zh_hant = """
+让他拥有出众的控球能力！""",
+  zh_hant = """
 東方四天王。在繁華都市磨練出的盤帶，
-讓他擁有出眾的控球能力！""" }
+讓他擁有出眾的控球能力！""",
+}
 row = "c04016010"
-voice = "none"
-
-[add.base_row]
+voice = false
 name_text = 0x6F4D1218
 short_name_text = 0x469B363C
 upper_name_text = 0x469B363C
 model = 0x4AB5FEDA
 description_text = 0x51142260
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#394C38", face = "#F9BB72", iris = "#D59159", skin = "#F9BB72" }
+
+[add.param]
 id = "market_go_tsunoda_keigo_card"
-from = "c05028040"
-growth_pattern = 1
-cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+from = "VR.Character.Riccardo_Di_Rigo@GO2"
+growth_pattern = "specialist"
+c6 = 9
+performance_genre = "sina_yuis_performance_genre"
 
-[add.cards.moves]
-whd00520 = 1  # Frozen Steal
-who00780 = 13  # Blast Mine
-who00690 = 20  # Big Ball Trick
-whd00080 = 30  # Fake Ball
-whs00110 = 38  # Meteor Attack
-whd00500 = 43  # Whirlwind Force
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c04016010"
-hair = "#394C38"
-face = "#F9BB72"
-iris = "#D59159"
-skin = "#F9BB72"
+[add.skills]
+techniques = {
+  "VR.Technique.Frozen_Steal" = 1,
+  "VR.Technique.Blast_Mine" = 13,
+  "VR.Technique.Big_Ball_Trick" = 20,
+  "VR.Technique.Fake_Ball" = 30,
+  "VR.Technique.Meteor_Attack" = 38,
+  "VR.Technique.Whirlwind_Force" = 43,
+}
 
 [[add]]
-id = "tsutsui_ryouta"  # Tsutsui Ryouta
-template = "c04017260"
+id = "Tsutsui_Ryouta"
+template = "VR.Character.Ton_Nino@GO1"
+
+[add.base]
 name = "Tsutsui Ryouta"
 short = "Ryouta"
-description = { all = """
+description = {
+  en = """
 The Shitennou of the West. A striker who delivers
-magnificent shots. He shows off his Naniwa spirit!""", es = """
+magnificent shots. He shows off his Naniwa spirit!""",
+  es = """
 El Shitennou del Oeste. Un delantero que lanza
-disparos magníficos. ¡Demuestra su espíritu de Naniwa!""", fr = """
+disparos magníficos. ¡Demuestra su espíritu de Naniwa!""",
+  fr = """
 Le Shitennou de l'Ouest. Un attaquant qui décoche
-des tirs magnifiques. Il fait preuve de son esprit de Naniwa !""", de = """
+des tirs magnifiques. Il fait preuve de son esprit de Naniwa !""",
+  de = """
 Der Shitennou des Westens. Ein Stürmer, der
-prächtige Schüsse abgibt. Er zeigt seinen Naniwa-Geist!""", it = """
+prächtige Schüsse abgibt. Er zeigt seinen Naniwa-Geist!""",
+  it = """
 Lo Shitennou dell'Ovest. Un attaccante che sferra
-tiri magnifici. Dimostra il suo spirito di Naniwa!""", pt = """
+tiri magnifici. Dimostra il suo spirito di Naniwa!""",
+  pt = """
 O Shitennou do Oeste. Um atacante que desfere
-chutes magníficos. Ele demonstra o seu espírito de Naniwa!""", ja = """
+chutes magníficos. Ele demonstra o seu espírito de Naniwa!""",
+  ja = """
 西の四天王。豪快なシュートを放つ
-ストライカー。浪速魂を見せつける！""", zh_hans = """
+ストライカー。浪速魂を見せつける！""",
+  zh_hans = """
 西方四天王。射出精彩射门的
-前锋。尽显浪速之魂！""", zh_hant = """
+前锋。尽显浪速之魂！""",
+  zh_hant = """
 西方四天王。射出精彩射門的
-前鋒。盡顯浪速之魂！""" }
+前鋒。盡顯浪速之魂！""",
+}
 row = "c04016020"
-voice = "none"
-
-[add.base_row]
+voice = false
 name_text = 0x26FE8EF4
 short_name_text = 0x3DC550DF
 upper_name_text = 0x3DC550DF
 model = 0x6198AD19
 description_text = 0x1F8C3245
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#662222", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67A" }
+
+[add.param]
 id = "market_go_tsutsui_ryouta_card"
-from = "c01000100_5"
+from = "VR.Character.Axel_Blaze@IE1#5"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+c6 = 9
+flag_36 = 0
+performance_genre = "sina_yuis_performance_genre"
 
-[add.cards.moves]
-whd00520 = 1  # Frozen Steal
-whs00440 = 13  # Eternal Blizzard
-whs00510 = 20  # Meteor Blade
-whd00550 = 30  # Snow Angel
-who00420 = 38  # Meteor Shower
-whd00500 = 43  # Whirlwind Force
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c04016020"
-hair = "#662222"
-face = "#F1B67C"
-iris = "#CD8D61"
-skin = "#F1B67A"
+[add.skills]
+techniques = {
+  "VR.Technique.Frozen_Steal" = 1,
+  "VR.Technique.Eternal_Blizzard" = 13,
+  "VR.Technique.Meteor_Blade" = 20,
+  "VR.Technique.Snow_Angel" = 30,
+  "VR.Technique.Meteor_Shower" = 38,
+  "VR.Technique.Whirlwind_Force" = 43,
+}
 
 [[add]]
-id = "okumura_tatsuya"  # Okumura Tatsuya
-template = "c04017260"
+id = "Okumura_Tatsuya"
+template = "VR.Character.Ton_Nino@GO1"
+
+[add.base]
 name = "Okumura Tatsuya"
 short = "Tatsuya"
-description = { all = """
+description = {
+  en = """
 The Shitennou of the South.
-With his passionate heart, he'll stop any opponent!""", es = """
+With his passionate heart, he'll stop any opponent!""",
+  es = """
 El Shitennou del Sur.
-¡Con su corazón apasionado, detendrá a cualquier rival!""", fr = """
+¡Con su corazón apasionado, detendrá a cualquier rival!""",
+  fr = """
 Le Shitennou du Sud.
-Avec son cœur passionné, il arrêtera n'importe quel adversaire !""", de = """
+Avec son cœur passionné, il arrêtera n'importe quel adversaire !""",
+  de = """
 Der Shitennou des Südens.
-Mit seinem leidenschaftlichen Herzen wird er jeden Gegner aufhalten!""", it = """
+Mit seinem leidenschaftlichen Herzen wird er jeden Gegner aufhalten!""",
+  it = """
 Lo Shitennou del Sud.
-Con il suo cuore appassionato, fermerà qualsiasi avversario!""", pt = """
+Con il suo cuore appassionato, fermerà qualsiasi avversario!""",
+  pt = """
 O Shitennou do Sul.
-Com seu coração apaixonado, ele deterá qualquer oponente!""", ja = """
+Com seu coração apaixonado, ele deterá qualquer oponente!""",
+  ja = """
 南の四天王。
-熱いハートでどんな相手も止めてみせる！""", zh_hans = """
+熱いハートでどんな相手も止めてみせる！""",
+  zh_hans = """
 南方四天王。
-凭着一颗火热的心，任何对手都能拦下！""", zh_hant = """
+凭着一颗火热的心，任何对手都能拦下！""",
+  zh_hant = """
 南方四天王。
-憑著一顆火熱的心，任何對手都能攔下！""" }
+憑著一顆火熱的心，任何對手都能攔下！""",
+}
 row = "c04016030"
-voice = "none"
-
-[add.base_row]
+voice = false
 name_text = 0x694116A6
 short_name_text = 0x1A93D05E
 upper_name_text = 0x1A93D05E
 model = 0x78839C58
 description_text = 0x2EA9FB88
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#413E39", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67A" }
+
+[add.param]
 id = "market_go_okumura_tatsuya_card"
-from = "c01000010_5"
+from = "VR.Character.Mark_Evans@IE1#5"
 position = "df"
 sub_position = "mf"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+c6 = 9
+flag_36 = 0
+performance_genre = "sina_yuis_performance_genre"
 
-[add.cards.moves]
-whd00520 = 1  # Frozen Steal
-whd00810 = 13  # Pancake Defence
-whd00730 = 20  # Hunter's Net
-who00740 = 30  # Easy Breezy
-whd00910 = 38  # Wall of Atlantis
-whd00500 = 43  # Whirlwind Force
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c04016030"
-hair = "#413E39"
-face = "#F1B67C"
-iris = "#CD8D61"
-skin = "#F1B67A"
+[add.skills]
+techniques = {
+  "VR.Technique.Frozen_Steal" = 1,
+  "VR.Technique.Pancake_Defence" = 13,
+  "VR.Technique.Hunters_Net" = 20,
+  "VR.Technique.Easy_Breezy" = 30,
+  "VR.Technique.Wall_Of_Atlantis" = 38,
+  "VR.Technique.Whirlwind_Force" = 43,
+}
 
 [[add]]
-id = "satou_seiji"  # Satou Seiji
-template = "c04017260"
+id = "Satou_Seiji"
+template = "VR.Character.Ton_Nino@GO1"
+
+[add.base]
 name = "Satou Seiji"
 short = "Seiji"
-description = { all = """
+description = {
+  en = """
 The Shitennou of the North. With his willpower forged in the harshness of winter,
-he'll hold firm, no matter the circumstances!""", es = """
+he'll hold firm, no matter the circumstances!""",
+  es = """
 El Shitennou del Norte. Con su voluntad forjada en el rigor del invierno,
-¡se aferrará con firmeza, sean cuales sean las circunstancias!""", fr = """
+¡se aferrará con firmeza, sean cuales sean las circunstancias!""",
+  fr = """
 Le Shitennou du Nord. Avec sa volonté forgée dans la rigueur de l'hiver,
-il s'accrochera fermement, quelles que soient les circonstances !""", de = """
+il s'accrochera fermement, quelles que soient les circonstances !""",
+  de = """
 Der Shitennou des Nordens. Mit seinem im strengen Winter geschmiedeten Willen
-wird er festhalten, egal unter welchen Umständen!""", it = """
+wird er festhalten, egal unter welchen Umständen!""",
+  it = """
 Lo Shitennou del Nord. Con la sua volontà forgiata nel rigore dell'inverno,
-si aggrapperà con fermezza, qualunque siano le circostanze!""", pt = """
+si aggrapperà con fermezza, qualunque siano le circostanze!""",
+  pt = """
 O Shitennou do Norte. Com sua vontade forjada no rigor do inverno,
-ele agarrará com firmeza, sejam quais forem as circunstâncias!""", ja = """
+ele agarrará com firmeza, sejam quais forem as circunstâncias!""",
+  ja = """
 北の四天王。厳しい冬に鍛えられた意志で
-どんな状況でも踏みとどまる！""", zh_hans = """
+どんな状況でも踏みとどまる！""",
+  zh_hans = """
 北方四天王。凭着严冬磨练出的意志，
-无论何种情况都能坚守到底！""", zh_hant = """
+无论何种情况都能坚守到底！""",
+  zh_hant = """
 北方四天王。憑著嚴冬磨練出的意志，
-無論何種情況都能堅守到底！""" }
+無論何種情況都能堅守到底！""",
+}
 row = "c04016040"
-voice = "none"
-
-[add.base_row]
+voice = false
 name_text = 0x4A2AE8AD
 short_name_text = 0x0B4BCCCB
 upper_name_text = 0x0B4BCCCB
 model = 0x37C20A9F
 description_text = 0x3A98A71A
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#3C3B6A", face = "#F8C89A", iris = "#D39B79", skin = "#F8C89A" }
+
+[add.param]
 id = "market_go_satou_seiji_card"
-from = "c01000010_5"
+from = "VR.Character.Mark_Evans@IE1#5"
 element = "wind"
 sub_position = "df"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+c6 = 9
+flag_36 = 0
+performance_genre = "sina_yuis_performance_genre"
 
-[add.cards.moves]
-whd00520 = 1  # Frozen Steal
-whk00790 = 13  # Crystal Barrier
-whk00770 = 20  # Close Counter
-who00380 = 30  # Aikido
-who00220 = 38  # Dash Storm
-whd00500 = 43  # Whirlwind Force
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c04016040"
-hair = "#3C3B6A"
-face = "#F8C89A"
-iris = "#D39B79"
-skin = "#F8C89A"
+[add.skills]
+techniques = {
+  "VR.Technique.Frozen_Steal" = 1,
+  "VR.Technique.Crystal_Barrier" = 13,
+  "VR.Technique.Close_Counter" = 20,
+  "VR.Technique.Aikido" = 30,
+  "VR.Technique.Dash_Storm" = 38,
+  "VR.Technique.Whirlwind_Force" = 43,
+}
 
 [[edit]]
-id = "c11904040"  # Vladimir Blade
-base_row = { voice_bank = "c05020120" }
+id = "VR.Character.Vladimir_Blade@GO1"
 
-[[edit.cards]]
+[edit.base]
+voice = "c05020120"
+
+[edit.cards.market_go_c11904040_card.param]
 id = "market_go_c11904040_card"
-from = "c05020120"
-moves = [
-    { move = "whs01470", level = 1 },
-    { move = "who00020", level = 13 },
-    { move = "whs01580", level = 20 },
-    { move = "whs01180", level = 30 },
-    { move = "who00300", level = 38 },
-    { move = "who00070", level = 43 },
-    { move = 0x00000000, level = 0 },
-    { move = "wks00540", level = 1 },
-  ]
+from = "VR.Character.Vladimir_Blade@GO2"
 
+[edit.cards.market_go_c11904040_card.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Flurry_Dash" = 13,
+  "VR.Technique.Doom_Dive_Drive" = 20,
+  "VR.Technique.Fireball_Screw" = 30,
+  "VR.Technique.Double_Touch" = 38,
+  "VR.Technique.Scorching_Tackle" = 43,
+}
+spirit = { "VR.Keshin.Pendragon" = 1 }
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.tsunoda_keigo"
+id = "VictoryRoadDeluxe.Character.Tsunoda_Keigo"
+tags = ["trickster"]
 
-[[edit.cards]]
-id = "market_go_tsunoda_keigo_card"
-growth = "normal"
+[edit.param]
 stats = { kick = 219, control = 251, technique = 346, pressure = 161, physical = 173, intelligence = 208, agility = 151, freedom = 140 }
+rank = 0
 
 # own passive City Dribble (owner 2026-12-03): in the opponent's half: his dribble power +6 %
 [edit.passive]
-id = "city_dribble"
-name.en = "City Dribble"
-name.es = "Regate urbano"
-name.fr = "Dribble urbain"
-name.de = "Stadtdribbling"
-name.it = "Dribbling urbano"
-name.pt = "Drible urbano"
-name.ja = "都会のドリブル"
-name.zh_hans = "都市盘带"
-name.zh_hant = "都市盤帶"
+name = {
+  en = "City Dribble",
+  es = "Regate urbano",
+  fr = "Dribble urbain",
+  de = "Stadtdribbling",
+  it = "Dribbling urbano",
+  pt = "Drible urbano",
+  ja = "都会のドリブル",
+  zh_hans = "都市盘带",
+  zh_hant = "都市盤帶",
+}
+effects = { dribble_power = "+6%", if = { zone = "rival_half" } }
 icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
-when = "opponent_half"
-dribble_power = "+6%"
 
 # archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.tsunoda_keigo"
-tags = ["trickster"]
-
 [[edit]]
-id = "VictoryRoadDeluxe.tsutsui_ryouta"
+id = "VictoryRoadDeluxe.Character.Tsutsui_Ryouta"
+tags = ["striker", "cannon"]
 
-[[edit.cards]]
-id = "market_go_tsutsui_ryouta_card"
-growth = "normal"
+[edit.param]
 stats = { kick = 396, control = 246, technique = 166, pressure = 163, physical = 171, intelligence = 186, agility = 192, freedom = 140 }
+rank = 0
 
 # own passive Naniwa Spirit (owner 2026-12-03): in the opponent's half: his shot power +6 %
 [edit.passive]
-id = "naniwa_spirit"
-name.en = "Naniwa Spirit"
-name.es = "Espíritu de Naniwa"
-name.fr = "Esprit de Naniwa"
-name.de = "Naniwa-Geist"
-name.it = "Spirito di Naniwa"
-name.pt = "Espírito de Naniwa"
-name.ja = "浪花魂"
-name.zh_hans = "浪速之魂"
-name.zh_hant = "浪速之魂"
-icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
-when = "opponent_half"
-shot_power = "+6%"
+name = {
+  en = "Naniwa Spirit",
+  es = "Espíritu de Naniwa",
+  fr = "Esprit de Naniwa",
+  de = "Naniwa-Geist",
+  it = "Spirito di Naniwa",
+  pt = "Espírito de Naniwa",
+  ja = "浪花魂",
+  zh_hans = "浪速之魂",
+  zh_hant = "浪速之魂",
+}
+effects = { shot_power = "+6%", if = { zone = "rival_half" } }
 
 # archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.tsutsui_ryouta"
-tags = ["striker", "cannon"]
-
 [[edit]]
-id = "VictoryRoadDeluxe.okumura_tatsuya"
+id = "VictoryRoadDeluxe.Character.Okumura_Tatsuya"
+tags = ["wall"]
 
-[[edit.cards]]
-id = "market_go_okumura_tatsuya_card"
-growth = "normal"
+[edit.param]
 stats = { kick = 113, control = 192, technique = 109, pressure = 306, physical = 258, intelligence = 321, agility = 220, freedom = 140 }
+rank = 0
 
 # own passive Southern Passion (owner 2026-12-03): 2nd half: his block power +6 %
 [edit.passive]
-id = "southern_passion"
-name.en = "Southern Passion"
-name.es = "Pasión del sur"
-name.fr = "Passion du Sud"
-name.de = "Leidenschaft des Südens"
-name.it = "Passione del sud"
-name.pt = "Paixão do sul"
-name.ja = "南の情熱"
-name.zh_hans = "南方热情"
-name.zh_hant = "南方熱情"
+name = {
+  en = "Southern Passion",
+  es = "Pasión del sur",
+  fr = "Passion du Sud",
+  de = "Leidenschaft des Südens",
+  it = "Passione del sud",
+  pt = "Paixão do sul",
+  ja = "南の情熱",
+  zh_hans = "南方热情",
+  zh_hant = "南方熱情",
+}
+effects = { block_power = "+6%", if = { half = 2 } }
 icon = "VictoryRoadDeluxe.passive_block_self_clock"
-when = "second_half"
-block_power = "+6%"
 
 # archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.okumura_tatsuya"
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Satou_Seiji"
 tags = ["wall"]
 
-[[edit]]
-id = "VictoryRoadDeluxe.satou_seiji"
-
-[[edit.cards]]
-id = "market_go_satou_seiji_card"
-growth = "normal"
+[edit.param]
 stats = { kick = 146, control = 225, technique = 166, pressure = 197, physical = 220, intelligence = 216, agility = 306, freedom = 140 }
+rank = 0
 
 # own passive Winter Will (owner 2026-12-03): last third of each half: his block power +6 %
 [edit.passive]
-id = "winter_will"
-name.en = "Winter Will"
-name.es = "Voluntad invernal"
-name.fr = "Volonté d'hiver"
-name.de = "Winterwille"
-name.it = "Volontà d'inverno"
-name.pt = "Vontade de inverno"
-name.ja = "冬の意志"
-name.zh_hans = "寒冬意志"
-name.zh_hant = "寒冬意志"
-icon = "VictoryRoadDeluxe.passive_block_self_clock"
-when = "last_third"
-block_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.satou_seiji"
-tags = ["wall"]
+name = {
+  en = "Winter Will",
+  es = "Voluntad invernal",
+  fr = "Volonté d'hiver",
+  de = "Winterwille",
+  it = "Volontà d'inverno",
+  pt = "Vontade de inverno",
+  ja = "冬の意志",
+  zh_hans = "寒冬意志",
+  zh_hant = "寒冬意志",
+}
+effects = { block_power = "+6%", if = { third = "last" } }

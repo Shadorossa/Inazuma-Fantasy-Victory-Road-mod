@@ -1,36 +1,26 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · forest
 [[edit]]
-id = "c04000090_5100"  # Riccardo Di Rigo
-celebrations = ["VictoryRoadDeluxe.cross_shindo"]
-celebration_auto = "VictoryRoadDeluxe.cross_shindo"
+id = "VR.Character.Riccardo_Di_Rigo@GO1_3"
 
-moves = [
-  { move = "whd01270", level = 1 },                         # Maestro's Call
-  { move = "whs01570", level = 1 },                         # Fortissimo
-  { move = "who00730", level = 1 },                         # Hey Presto
-  { move = "who00850", level = 52 },                        # Athena's Anthem
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00030", level = 1 },                         # Maestro
-]
+[edit.model]
+colours = { hair = "#837471", face = "#F8C79C", iris = "#874D3F", skin = "#F8C79C" }
 
-[[edit.cards]]
-id = "c04000090_5100"  # MF/DF · forest
-growth_pattern = 1
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, freedom = 107 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+[edit.skills]
+techniques = {
+  "VR.Technique.Maestros_Call" = 1,
+  "VR.Technique.Fortissimo" = 1,
+  "VR.Technique.Hey_Presto" = 1,
+  "VR.Technique.Athenas_Anthem" = 52,
+}
+spirit = { "VR.Keshin.Maestro" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_Nobunaga" = 43 }
 
-[[edit.embed.add]]
-character = "c04000090_5100"
-hair = "#837471"
-face = "#F8C79C"
-iris = "#874D3F"
-skin = "#F8C79C"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Conductor"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Conductor"

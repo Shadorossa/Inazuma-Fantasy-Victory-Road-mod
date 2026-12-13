@@ -27,8 +27,7 @@ type = "VRFW.Menu"
 #       item, its icon, its count and the focus frame; the retail equipment plate on its own layout with a touch box
 #   (owner sketch v2 2026-12-03, box 2026-12-08; values in training_mode_layout.toml [head] / [total] / [uses] /
 #   [palette]; the mode sizes and places the plates, the layouts below place the text boxes)
-# Without the panel, row, gauge or head layer the button opens the training window instead.
-schema = 2
+# Without the panel, row, gauge or head layer the mode does not open and the log says why.
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
@@ -96,51 +95,51 @@ set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/cr_trn_panel/cr_trn_panel.g4pkm" } },
 ]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row00" }, { crc = "_atc_trnrow01" }, { crc = "victoryroaddeluxe_training_row" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge00" }, { crc = "_atc_trngau01" }, { crc = "victoryroaddeluxe_training_gauge" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent00" }, { crc = "_atc_trngau01" }, { crc = "victoryroaddeluxe_training_talent" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row01" }, { crc = "_atc_trnrow02" }, { crc = "victoryroaddeluxe_training_row" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge01" }, { crc = "_atc_trngau02" }, { crc = "victoryroaddeluxe_training_gauge" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent01" }, { crc = "_atc_trngau02" }, { crc = "victoryroaddeluxe_training_talent" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row02" }, { crc = "_atc_trnrow03" }, { crc = "victoryroaddeluxe_training_row" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge02" }, { crc = "_atc_trngau03" }, { crc = "victoryroaddeluxe_training_gauge" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent02" }, { crc = "_atc_trngau03" }, { crc = "victoryroaddeluxe_training_talent" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row03" }, { crc = "_atc_trnrow04" }, { crc = "victoryroaddeluxe_training_row" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge03" }, { crc = "_atc_trngau04" }, { crc = "victoryroaddeluxe_training_gauge" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent03" }, { crc = "_atc_trngau04" }, { crc = "victoryroaddeluxe_training_talent" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row04" }, { crc = "_atc_trnrow05" }, { crc = "victoryroaddeluxe_training_row" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge04" }, { crc = "_atc_trngau05" }, { crc = "victoryroaddeluxe_training_gauge" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent04" }, { crc = "_atc_trngau05" }, { crc = "victoryroaddeluxe_training_talent" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row05" }, { crc = "_atc_trnrow06" }, { crc = "victoryroaddeluxe_training_row" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge05" }, { crc = "_atc_trngau06" }, { crc = "victoryroaddeluxe_training_gauge" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent05" }, { crc = "_atc_trngau06" }, { crc = "victoryroaddeluxe_training_talent" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row06" }, { crc = "_atc_trnrow07" }, { crc = "victoryroaddeluxe_training_row" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge06" }, { crc = "_atc_trngau07" }, { crc = "victoryroaddeluxe_training_gauge" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent06" }, { crc = "_atc_trngau07" }, { crc = "victoryroaddeluxe_training_talent" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row07" }, { crc = "_atc_trnrow08" }, { crc = "victoryroaddeluxe_training_row" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge07" }, { crc = "_atc_trngau08" }, { crc = "victoryroaddeluxe_training_gauge" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent07" }, { crc = "_atc_trngau08" }, { crc = "victoryroaddeluxe_training_talent" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row08" }, { crc = "_atc_trnrow09" }, { crc = "victoryroaddeluxe_training_row" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge08" }, { crc = "_atc_trngau09" }, { crc = "victoryroaddeluxe_training_gauge" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent08" }, { crc = "_atc_trngau09" }, { crc = "victoryroaddeluxe_training_talent" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow00" }, { crc = "_atc_trnup01" }, { crc = "victoryroaddeluxe_training_arrow" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow01" }, { crc = "_atc_trnup02" }, { crc = "victoryroaddeluxe_training_arrow" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow02" }, { crc = "_atc_trnup03" }, { crc = "victoryroaddeluxe_training_arrow" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow03" }, { crc = "_atc_trnup04" }, { crc = "victoryroaddeluxe_training_arrow" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow04" }, { crc = "_atc_trnup05" }, { crc = "victoryroaddeluxe_training_arrow" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow05" }, { crc = "_atc_trnup06" }, { crc = "victoryroaddeluxe_training_arrow" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow06" }, { crc = "_atc_trnup07" }, { crc = "victoryroaddeluxe_training_arrow" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow07" }, { crc = "_atc_trnup08" }, { crc = "victoryroaddeluxe_training_arrow" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow08" }, { crc = "_atc_trnup09" }, { crc = "victoryroaddeluxe_training_arrow" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow09" }, { crc = "_atc_trndn01" }, { crc = "victoryroaddeluxe_training_arrow" }, 9] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow10" }, { crc = "_atc_trndn02" }, { crc = "victoryroaddeluxe_training_arrow" }, 10] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow11" }, { crc = "_atc_trndn03" }, { crc = "victoryroaddeluxe_training_arrow" }, 11] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow12" }, { crc = "_atc_trndn04" }, { crc = "victoryroaddeluxe_training_arrow" }, 12] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow13" }, { crc = "_atc_trndn05" }, { crc = "victoryroaddeluxe_training_arrow" }, 13] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow14" }, { crc = "_atc_trndn06" }, { crc = "victoryroaddeluxe_training_arrow" }, 14] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow15" }, { crc = "_atc_trndn07" }, { crc = "victoryroaddeluxe_training_arrow" }, 15] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow16" }, { crc = "_atc_trndn08" }, { crc = "victoryroaddeluxe_training_arrow" }, 16] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow17" }, { crc = "_atc_trndn09" }, { crc = "victoryroaddeluxe_training_arrow" }, 17] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row00", "_atc_trnrow01", "victoryroaddeluxe_training_row", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge00", "_atc_trngau01", "victoryroaddeluxe_training_gauge", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent00", "_atc_trngau01", "victoryroaddeluxe_training_talent", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row01", "_atc_trnrow02", "victoryroaddeluxe_training_row", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge01", "_atc_trngau02", "victoryroaddeluxe_training_gauge", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent01", "_atc_trngau02", "victoryroaddeluxe_training_talent", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row02", "_atc_trnrow03", "victoryroaddeluxe_training_row", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge02", "_atc_trngau03", "victoryroaddeluxe_training_gauge", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent02", "_atc_trngau03", "victoryroaddeluxe_training_talent", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row03", "_atc_trnrow04", "victoryroaddeluxe_training_row", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge03", "_atc_trngau04", "victoryroaddeluxe_training_gauge", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent03", "_atc_trngau04", "victoryroaddeluxe_training_talent", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row04", "_atc_trnrow05", "victoryroaddeluxe_training_row", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge04", "_atc_trngau05", "victoryroaddeluxe_training_gauge", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent04", "_atc_trngau05", "victoryroaddeluxe_training_talent", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row05", "_atc_trnrow06", "victoryroaddeluxe_training_row", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge05", "_atc_trngau06", "victoryroaddeluxe_training_gauge", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent05", "_atc_trngau06", "victoryroaddeluxe_training_talent", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row06", "_atc_trnrow07", "victoryroaddeluxe_training_row", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge06", "_atc_trngau07", "victoryroaddeluxe_training_gauge", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent06", "_atc_trngau07", "victoryroaddeluxe_training_talent", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row07", "_atc_trnrow08", "victoryroaddeluxe_training_row", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge07", "_atc_trngau08", "victoryroaddeluxe_training_gauge", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent07", "_atc_trngau08", "victoryroaddeluxe_training_talent", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_row08", "_atc_trnrow09", "victoryroaddeluxe_training_row", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_gauge08", "_atc_trngau09", "victoryroaddeluxe_training_gauge", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_talent08", "_atc_trngau09", "victoryroaddeluxe_training_talent", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow00", "_atc_trnup01", "victoryroaddeluxe_training_arrow", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow01", "_atc_trnup02", "victoryroaddeluxe_training_arrow", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow02", "_atc_trnup03", "victoryroaddeluxe_training_arrow", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow03", "_atc_trnup04", "victoryroaddeluxe_training_arrow", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow04", "_atc_trnup05", "victoryroaddeluxe_training_arrow", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow05", "_atc_trnup06", "victoryroaddeluxe_training_arrow", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow06", "_atc_trnup07", "victoryroaddeluxe_training_arrow", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow07", "_atc_trnup08", "victoryroaddeluxe_training_arrow", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow08", "_atc_trnup09", "victoryroaddeluxe_training_arrow", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow09", "_atc_trndn01", "victoryroaddeluxe_training_arrow", 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow10", "_atc_trndn02", "victoryroaddeluxe_training_arrow", 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow11", "_atc_trndn03", "victoryroaddeluxe_training_arrow", 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow12", "_atc_trndn04", "victoryroaddeluxe_training_arrow", 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow13", "_atc_trndn05", "victoryroaddeluxe_training_arrow", 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow14", "_atc_trndn06", "victoryroaddeluxe_training_arrow", 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow15", "_atc_trndn07", "victoryroaddeluxe_training_arrow", 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow16", "_atc_trndn08", "victoryroaddeluxe_training_arrow", 16] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_training_arrow17", "_atc_trndn09", "victoryroaddeluxe_training_arrow", 17] },
 ]
 
 # A stat row: the retail equipment plate with the screen's cursor (cmn05_01_cursor) on _pos_atc_cur01, as the board's
@@ -155,7 +154,7 @@ add_block = [
     { block = "MenuCollisionSetting", values = [0], after = "CMenuAnimation" },
 ]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "cursor" }, { crc = "_pos_atc_cur01" }, { crc = "cmn05_01_cursor" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cursor", "_pos_atc_cur01", "cmn05_01_cursor", 0] },
     { block = "MenuCollisionSetting", parameter = "_touch_list01", values = [0, 1, 1] },
 ]
 
@@ -255,7 +254,7 @@ name = "victoryroaddeluxe_training_use_line"
 from = "soccer11_08_formation_chara_equip_item"
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_training_use_cell_tint", values = [{ crc = "title_list_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_training_use_cell_tint", values = ["title_list_base01_mat_01"] },
 ]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm" } },

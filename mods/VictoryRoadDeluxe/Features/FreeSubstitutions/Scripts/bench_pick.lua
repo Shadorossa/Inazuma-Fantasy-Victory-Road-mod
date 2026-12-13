@@ -1,3 +1,5 @@
+-- vrfw: switch = "free_substitutions"
+-- acts while the row «Free substitutions» acts in the match (options.toml; never in story)
 -- Free substitutions (row free_substitutions, docs/mods/victoryroaddeluxe-free-substitutions.md): the CPU's own bench
 -- pick passes over a player it took off while he rests (VRFW.ai.resting: SubstituteReturn of cpu_return.toml). The
 -- hook runs once per bench slot of a CPU substitution choice (a dead ball or half time), never per frame.

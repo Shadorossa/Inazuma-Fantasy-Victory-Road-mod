@@ -1,3 +1,8 @@
+-- vrfw: allow = ["save"]
+-- Player cards («Ficha de jugador», docs/mods/victoryroaddeluxe-player-cards.md): the scout armed at each kick-off,
+-- the cards a won match drops, kept in the slot store, and the cards whose player joined the club another way.
+-- Memory: VRFW.character.owned_of_character (the club's players of a character), granted by the mod's own `memory`
+-- permission in mod.toml (`allow` names only effects, save, flags).
 -- Player cards («Ficha de jugador», owner 2026-12-06, docs/mods/victoryroaddeluxe-player-cards.md).
 -- At each kick-off this script picks one scout of the rival team's season (the scout_pachangas builder's scouts,
 -- PlayerCardScouts.toml) that the club does not hold and whose card the slot does not keep, and arms the
@@ -17,7 +22,6 @@ local u32 = VRFW.ids.unsigned
 
 local RULE = "VictoryRoadDeluxe.player_card"
 local SCOUT_TYPE = "VictoryRoadDeluxe.PlayerCardScout"
-local SCHEMA_VERSION = 1
 local CONFIG = "player_cards"
 -- slot store keys: the kept cards (a list, oldest first), the converted cards ({ { n, card, points } }, oldest first)
 -- and the number of the last one
@@ -26,7 +30,7 @@ local HELD_KEY, CONVERTED_KEY, CONVERTED_SEQ_KEY = "player_cards.held", "player_
 local CONVERTED_KEEP = 200
 
 local SCOUTS = nil   -- series -> { card, ... }, read at the first kick-off
-local BANK_TABS = nil   -- series type -> the declared series of a bank tab (its belong team and its teams' cards)
+local BANK_TABS = nil   -- series type -> the declared series of a bank tab (its belong team, series id, team series)
 local CONFIG_T = nil
 local check_club = false   -- a player joined the club since the last check
 
@@ -72,25 +76,20 @@ end
 local function scouts()
   if SCOUTS ~= nil then return SCOUTS end
   SCOUTS = {}
-  local ok, files = pcall(VRFW.files.declarations, SCOUT_TYPE)
+  local files, notes = VRFW.declarations.tables(SCOUT_TYPE, "PlayerCardScouts")
+  for _, line in ipairs(notes) do warn(line) end
   local n, unknown = 0, 0
-  for _, file in ipairs(ok and type(files) == "table" and files or {}) do
-    local data = type(file.data) == "table" and file.data or {}
-    local own = type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe.PlayerCardScouts or nil
-    if data.type ~= SCOUT_TYPE or tonumber(data.schema) ~= SCHEMA_VERSION or type(own) ~= "table" then
-      warn(string.format("mods/%s/%s: not a %s file of schema %d: left out", tostring(file.mod), tostring(file.file),
-        SCOUT_TYPE, SCHEMA_VERSION))
-    else
-      for _, c in ipairs(type(own.cards) == "table" and own.cards or {}) do
-        local card = u32(tonumber(c) or 0)
-        local s = card ~= 0 and series_of(card) or nil
-        if s == nil then
-          unknown = unknown + 1
-        else
-          SCOUTS[s] = SCOUTS[s] or {}
-          table.insert(SCOUTS[s], card)
-          n = n + 1
-        end
+  for _, file in ipairs(files) do
+    local own = file.value
+    for _, c in ipairs(type(own.cards) == "table" and own.cards or {}) do
+      local card = u32(tonumber(c) or 0)
+      local s = card ~= 0 and series_of(card) or nil
+      if s == nil then
+        unknown = unknown + 1
+      else
+        SCOUTS[s] = SCOUTS[s] or {}
+        table.insert(SCOUTS[s], card)
+        n = n + 1
       end
     end
   end
@@ -234,47 +233,52 @@ VRFW.on("save:slot_load", function()
 end)
 
 -- The declared series with a bank tab (a belong team or teams, docs/framework/series.md §3) by series type: the tabs
--- the spirit list adds after the game's (VRFW.bank_tabs), each with the set of its teams' cards.
+-- the spirit list adds after the game's (VRFW.bank_tabs), each with its belong team (0 = none), its chara_series id
+-- and whether it is a team series (its tab lists its teams' cards, as the bank's card filter decides).
 local function bank_tabs()
   if BANK_TABS ~= nil then return BANK_TABS end
   BANK_TABS = {}
   local ok, list = pcall(VRFW.character.declared_series)
   for _, d in ipairs(ok and type(list) == "table" and list or {}) do
     local team = u32(tonumber(d.team) or 0)
-    local cards = {}
-    for _, t in ipairs(type(d.teams) == "table" and d.teams or {}) do
-      for _, c in ipairs(type(t.cards) == "table" and t.cards or {}) do cards[u32(c)] = true end
-    end
-    if (team ~= 0 or next(cards) ~= nil) and tonumber(d.type) ~= nil then
-      BANK_TABS[math.floor(d.type)] = { team = team, cards = cards }
+    local teams = type(d.teams) == "table" and #d.teams > 0
+    if (team ~= 0 or teams) and tonumber(d.type) ~= nil then
+      BANK_TABS[math.floor(d.type)] = { team = team, series = u32(tonumber(d.series) or 0), teams = teams }
     end
   end
   return BANK_TABS
 end
 
--- Whether card `card` is listed by the bank tab of `tab`, as the bank lists it: a card of its teams, or one whose
--- character belongs to its belong team.
-local function in_bank_tab(card, tab)
-  if tab.cards[card] then return true end
-  if tab.team == 0 then return false end
+-- Whether the character of card `card` belongs to team `team` (the bank's team filter of a belong team's tab).
+local function in_team(card, team)
   local base = VRFW.character.base_of(card)
   local ch = base and VRFW.character.character(base) or nil
   for _, t in ipairs(ch and type(ch.teams) == "table" and ch.teams or {}) do
-    if u32(t) == tab.team then return true end
+    if u32(t) == team then return true end
   end
   return false
 end
 
+-- Whether the series tab of series type `series` lists card `card`, as the bank lists it: the bank's card filter
+-- decides its own rules (an exclusive series' card out of a game series' tab, a team series' tab its cards only:
+-- VRFW.character.bank_tab_lists), then the game's own test: the card's season for a game series, the belong team
+-- for a declared series' tab.
+local function in_tab(card, series)
+  if series == 0 then return true end
+  local tab = bank_tabs()[series]
+  if not VRFW.character.bank_tab_lists(card, series, tab and tab.series or 0) then return false end
+  if tab == nil then return series_of(card) == series end
+  return tab.teams or in_team(card, tab.team)
+end
+
 --- CMND_VICTORYROADDELUXE_PLAYER_CARDS ([series]) -> the kept cards, oldest first; with a series type (not 0) only
---- the cards of that season (series_of: the spirit list's series tab), or of that declared series' bank tab.
+--- the cards the bank lists under that series' tab (in_tab: the spirit list's series tab).
 function PC.List(series)
   series = math.floor(tonumber(series) or 0)
-  local tab = series ~= 0 and bank_tabs()[series] or nil
   local out = {}
   for _, c in ipairs(held()) do
     local card = u32(c)
-    local shown = series == 0 or (tab ~= nil and in_bank_tab(card, tab)) or (tab == nil and series_of(card) == series)
-    if shown then out[#out + 1] = card end
+    if in_tab(card, series) then out[#out + 1] = card end
   end
   return out
 end

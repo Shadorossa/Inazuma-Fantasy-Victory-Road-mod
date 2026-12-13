@@ -1,0 +1,7 @@
+type = "VictoryRoadDeluxe.HissatsuLevelRules"
+# Special move uses in Battle Bay count nothing toward their levels (owner 2026-12-11: «Que no cuenten en Battle Bay»);
+# the other modes keep counting (Features/TechniqueRules/Scripts/hissatsu_levels/rules.lua).
+
+[[add]]
+id = "battle_bay"
+no_rank_up_modes = ["battle_bay"]

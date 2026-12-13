@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 25
-roster = "exact"
-name = { all = "The Inkredibles", es = "Pringados Tatuados", fr = "Les Tatoués", de = "Die Tätowierten", it = "I Tatuati", pt = "Os Tatuados", ja = "タトゥーズ", zh_hans = "纹身队", zh_hant = "紋身隊" }
-[[add.member]]
-card = "c03036350"
-loadout = 0  # Inke Marks · GK
-[[add.member]]
-card = "c03036360"
-loadout = 0  # Gary Baldi · DF
-[[add.member]]
-card = "c01010410"
-loadout = 0  # Cam Lensman · MF
-[[add.member]]
-card = "c03036370"
-loadout = 0  # Bobby Peeler · MF
-[[add.member]]
-card = "c03036380"
-loadout = 0  # Mark Brand · FW
+name = {
+  all = "The Inkredibles",
+  es = "Pringados Tatuados",
+  fr = "Les Tatoués",
+  de = "Die Tätowierten",
+  it = "I Tatuati",
+  pt = "Os Tatuados",
+  ja = "タトゥーズ",
+  zh_hans = "纹身队",
+  zh_hant = "紋身隊",
+}
+members = [
+  { card = "VR.Character.Inke_Marks", techniques = "own" },
+  { card = "VR.Character.Gary_Baldi", techniques = "own" },
+  { card = "VR.Character.Cam_Lensman", techniques = "own" },
+  { card = "VR.Character.Bobby_Peeler", techniques = "own" },
+  { card = "VR.Character.Mark_Brand", techniques = "own" },
+]

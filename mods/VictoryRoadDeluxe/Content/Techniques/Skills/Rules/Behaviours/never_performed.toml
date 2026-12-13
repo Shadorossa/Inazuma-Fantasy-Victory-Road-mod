@@ -5,10 +5,9 @@ read_order = "Talents"
 # teams. The framework already keeps them out of the match command pages (docs/internal/types/technique.md 2.0c);
 # this rule is the policy that no player, human or CPU, ever performs one. Their effects are their own rules, which
 # hold while the Talent sits in a slot.
-schema = 1
 
 [[add]]
 id = "talent_never_performed"
-on = "match:move_check"
+on = "VR.Event.Technique_Check"
 when = { move_kind = ["passive"] }
 do = { block = true }

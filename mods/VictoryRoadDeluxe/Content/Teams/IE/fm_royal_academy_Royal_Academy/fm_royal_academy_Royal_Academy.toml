@@ -1,91 +1,24 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-key = "tm_cro_ie1_0700_flat"  # the free-match copy of tm_cro_ie1_0700 (framework naming)
-based_on = "tm_cro_ie1_0700"  # Royal Academy, Football Frontier (fbtl_cro01_070_010)
-series = "IE1"
-[[add.member]]  # coach: Ray Dark
-player = "c11801020"
-slot = 19
-number = 0
-level_offset = 0
-[[add.member]]  # manager: Stephen Black, the game's coach of this team
-player = "c11801030"
-slot = 16
-number = 0
-level_offset = 0
-
 # Every player of the line-up at level offset 0 (the rows keep their cards, moves and equipment).
-[[edit]]
-id = "VictoryRoadDeluxe.fm_royal_academy"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
+based_on = "VR.Team.Royal_Academy_6"  # Royal Academy, Football Frontier (fbtl_cro01_070_010)
+changes = [
+  { card = "VR.Character.Ray_Dark@IE1", instead_of = "VR.Character.Stephen_Black", new = true, number = 0, level = "+0" },  # coach: Ray Dark
+  { card = "VR.Character.Stephen_Black", slot = 16, new = true, number = 0, level = "+0" },  # manager: Stephen Black, the game's coach of this team
+  { card = "VR.Character.Joseph_King@IE1", level = "+0" },
+  { card = "VR.Character.Peter_Drent@IE1", level = "+0" },
+  { card = "VR.Character.Ben_Simmons@IE1", level = "+0" },
+  { card = "VR.Character.Alan_Master@IE1", level = "+0" },
+  { card = "VR.Character.Gus_Martin@IE1", level = "+0" },
+  { card = "VR.Character.Herman_Waldon@IE1", level = "+0" },
+  { card = "VR.Character.John_Bloom@IE1", level = "+0" },
+  { card = "VR.Character.Derek_Swing@IE1", level = "+0" },
+  { card = "VR.Character.Jude_Sharp@IE1", level = "+0" },
+  { card = "VR.Character.Daniel_Hatch@IE1", level = "+0" },
+  { card = "VR.Character.David_Samford@IE1", level = "+0" },
+  { card = "VR.Character.Bob_Carlton@IE1", level = "+0" },
+  { card = "VR.Character.Cliff_Tomlinson", level = "+0" },
+  { card = "VR.Character.Jim_Lawrenson", level = "+0" },
+  { card = "VR.Character.Barry_Potts@IE1", level = "+0" },
+  { card = "VR.Character.Steve_Ingham", level = "+0" },
+]

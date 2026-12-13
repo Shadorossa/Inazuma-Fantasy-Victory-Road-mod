@@ -1,3 +1,5 @@
+-- vrfw: read_order = "Critical"
+-- The critical hit and the «Crítico» build's charge (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md): every top-level .lua is an entry script.
 -- The critical hit of special moves and the «Crítico» team build that replaces «Brecha» (the game's build 0): the
 -- chance, power and cap every special move answers at the critical stage, and the build's charge rank in a match.
 -- Tunables: options.toml [config.critical] (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).
@@ -26,16 +28,11 @@ local SETTING_TYPES = {
 
 -- Reads [config.critical] once; nil (and one warning per bad key) when a tunable is missing or of the wrong type.
 local function read_settings()
-  local c, ok = {}, true
-  for key, kind in pairs(SETTING_TYPES) do
-    local v = VRFW.config("critical." .. key)
-    if type(v) ~= kind then
-      warn("options.toml [config.critical] " .. key .. " is " .. type(v) .. ", not a " .. kind .. ": no critical rule runs")
-      ok = false
-    end
-    c[key] = v
+  local c, problems = VRFW.settings.section("critical", SETTING_TYPES)
+  if c == nil then
+    for _, why in ipairs(problems) do warn(why .. ": no critical rule runs") end
+    return nil
   end
-  if not ok then return nil end
   if c.multiplier < 0 then
     warn("[config.critical] multiplier " .. tostring(c.multiplier) .. " is below 0: no critical rule runs")
     return nil

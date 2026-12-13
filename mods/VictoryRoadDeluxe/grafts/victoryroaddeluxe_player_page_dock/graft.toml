@@ -1,5 +1,5 @@
 # The player page's part in the menus that open the plate (team dock, Plantilla, formation): the page declarations,
-# the start on PERFIL, the move rows and the pointer page steps.
+# the start on PERFIL, the move rows, the pointer page steps and the plate's subject news (plate_subject.lua).
 name = "victoryroaddeluxe_player_page_dock"
 mod = "VictoryRoadDeluxe"
 order = 975
@@ -15,7 +15,7 @@ stem = "team_dock_formation_menu"
 
   [[files.ops]]
   type = "append_block"
-  source = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  source = "../victoryroaddeluxe_player_page/player_page_common_install.lua"
   marker = "victoryroaddeluxe_player_page common"
 
   [[files.ops]]
@@ -24,12 +24,17 @@ stem = "team_dock_formation_menu"
   marker = "victoryroaddeluxe_player_page pointer"
   vars = { "@POINTER_MENU@" = "team_dock_formation_menu", "@POINTER_BANK@" = "false" }
 
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/plate_subject.lua"
+  marker = "victoryroaddeluxe_player_page subject"
+
 [[files]]
 stem = "soccer_team_dock_menu"
 
   [[files.ops]]
   type = "append_block"
-  source = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  source = "../victoryroaddeluxe_player_page/player_page_common_install.lua"
   marker = "victoryroaddeluxe_player_page common"
 
   [[files.ops]]
@@ -38,12 +43,17 @@ stem = "soccer_team_dock_menu"
   marker = "victoryroaddeluxe_player_page pointer"
   vars = { "@POINTER_MENU@" = "soccer_team_dock_menu", "@POINTER_BANK@" = "false" }
 
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/plate_subject.lua"
+  marker = "victoryroaddeluxe_player_page subject"
+
 [[files]]
 stem = "soccer_formation_menu"
 
   [[files.ops]]
   type = "append_block"
-  source = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  source = "../victoryroaddeluxe_player_page/player_page_common_install.lua"
   marker = "victoryroaddeluxe_player_page common"
 
   [[files.ops]]
@@ -51,3 +61,8 @@ stem = "soccer_formation_menu"
   source = "../victoryroaddeluxe_player_page/pointer_listen.lua"
   marker = "victoryroaddeluxe_player_page pointer"
   vars = { "@POINTER_MENU@" = "soccer_formation_menu", "@POINTER_BANK@" = "false" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/plate_subject.lua"
+  marker = "victoryroaddeluxe_player_page subject"

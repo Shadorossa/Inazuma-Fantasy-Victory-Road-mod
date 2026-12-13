@@ -2,14 +2,14 @@
     SLOT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@,         -- () -> rogueSlot, active, returnSlot, rogueHasGame
     OWNED = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_FORM_OWNED@,     -- (formId) -> locked, owned, rarity, ownedCount, total
     FORM_INFO = @crc:CMND_GET_SOCCER_FORMATION_INFO@,
-    LIST = 3873858080,                  -- win05_01_general_sub_list_formation (focus layer of the list)
+    LIST = @crc:win05_01_general_sub_list_formation@,                  -- win05_01_general_sub_list_formation (focus layer of the list)
     ITEM = @crc:win05_02_general_sub_list_item@,                  -- win05_02_general_sub_list_item (one instance per visible row)
     LIST_IDX = 1335605971,              -- () -> focused data index
-    T_ON = 808187266, T_OFF = 3180095505,
+    T_ON = @crc:_text_list_base01_on@, T_OFF = @crc:_text_list_base01_off@,
     GRAY_BASE = @crc:_list_base01_gray@,
     MESH = @crc:CMND_SET_MESH_VISIBLE@,                  -- CMND_SET_MESH_VISIBLE (layer, mesh, visible, inst)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,                  -- CMND_SET_MENU_TEXT_STRING (layer, node, text, inst)
-    INFO = 2021684813, INFO_DESC = 3237700098, -- the formation panel and its description text
+    INFO = @crc:soccer11_13_formation_explanation_base@, INFO_DESC = @crc:_text_formation02@, -- the formation panel and its description text
     SE = @crc:CMND_SND_PLAY_SE@, SE_NG = @crc:sy0003@,
     GET_VS = @crc:CMND_GET_VS_USE_TEAM_SET@,                -- CMND_GET_VS_USE_TEAM_SET
     GET_SET = @crc:CMND_GET_TEAM_SET_INFO@,               -- CMND_GET_TEAM_SET_INFO (set, team, 4) -> ok, formId

@@ -1,6 +1,6 @@
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.master_seal = VictoryRoadDeluxe.master_seal or {
-  KEY = @crc:ke000900@,
+  KEY = "VictoryRoadDeluxe.Item.Master_Seal",
   TEXT = @crc:victory_road_deluxe_master_seal_obtained@,           -- menu_text
   SE = @crc:CMND_SND_PLAY_SE@, SE_GET = @crc:sy0003@,   -- the board's message sound
   PENDING = "victory_road_deluxe_master_seal_pending", -- the game parameter that holds an unshown notice; it outlives a board re-created before the notice shows (an open event's map change, a trigger's event)

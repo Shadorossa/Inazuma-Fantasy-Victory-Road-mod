@@ -1,105 +1,37 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Volcánicos (cs_08, 3DS team 7EE3EC98; template tm_cro_legend_GO2_01)
-[[add]]
-based_on = "tm_cro_legend_GO2_01"
-level = 150
-series = "GO2"
-kit = "zanark_s_outsiders_kit"  # Zanark's Outsiders Kit: the closest Victory Road kit to the original Algorithm Wear (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "Vesuvian Kings", es = "Volcánicos", ja = "キングボルケイノ" }
-short = { all = "Vesuvian Kings", es = "Volcánicos", ja = "キングボルケイノ" }
-emblem = "VictoryRoadDeluxe.cs_hidden_m02"
-
-[[add.member]]
-player = "c04010610"  # Martin Fleet
-number = 1
-moves = { whk00810 = 1, whk00040 = 1, whk01030 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c04012040"  # Jack Alltrade
-number = 2
-moves = { who00300 = 1, who00760 = 1, whd00780 = 1 }
-
-[[add.member]]
-player = "c05026940"  # Élise la Transe
-number = 3
-moves = { whd00740 = 1, whd00820 = 1, who00930 = 1, whd01070 = 1 }
-
-[[add.member]]
-player = "c05027810"  # Fae Grimm
-number = 4
-moves = { whd01000 = 1, who00970 = 1, whd01030 = 1, who00940 = 1 }
-
-[[add.member]]
-player = "c04012140"  # Bill Sye
-number = 5
-moves = { whd00500 = 1, whd00240 = 1, whs01950 = 1 }
-
-[[add.member]]
-player = "c05027190"  # Konomi Kodawara
-number = 6
-moves = { who00700 = 1, whd01080 = 1, who01010 = 1, whs01590 = 1 }
-
-[[add.member]]
-player = "c05027530"  # Chomo Ba
-number = 7
-moves = { who00300 = 1, whs00790 = 1, who00990 = 1, who01050 = 1 }
-
-[[add.member]]
-player = "c02028530"  # Hank Ershef
-number = 8
-moves = { who00710 = 1, who00170 = 1, who00870 = 1 }
-
-[[add.member]]
-player = "c04010700"  # Penn Manship
-number = 9
-moves = { who00740 = 1, who00300 = 1, whs01590 = 1, who00940 = 1 }
-
-[[add.member]]
-player = "c04010450"  # Gerda Dogge
-number = 10
-moves = { who00730 = 1, whs00500 = 1, whs01940 = 1 }
-
-[[add.member]]
-player = "c03036500"  # Snezhana White
-number = 11
-moves = { whs01490 = 1, whs01570 = 1, whs02320 = 1 }
-
-[[add.member]]
-player = "c05027130"  # Pyon Pyon
-number = 12
-moves = { whk00990 = 1, whk01070 = 1, whk00870 = 1 }
-
-[[add.member]]
-player = "c04012370"  # Cara Mass
-number = 13
-moves = { whk00760 = 1, whd00780 = 1 }
-
-[[add.member]]
-player = "c04011890"  # Fritzy Flaps
-number = 14
-moves = { whd00770 = 1, who00700 = 1 }
-
-[[add.member]]
-player = "c04010160"  # Frankie Boulder
-number = 15
-moves = { whs00270 = 1, who00970 = 1, whs02090 = 1, whs00500 = 1 }
-
-[[add.member]]
-player = "c04011520"  # Spike Echidna
-number = 16
-moves = { who00700 = 1, whs01590 = 1, whs00030 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "cs_hidden_m02"
+based_on = "VR.Team.Owari_Allstars"
+level = 150
+kit = "zanark_s_outsiders_kit"  # Zanark's Outsiders Kit: the closest Victory Road kit to the original Algorithm Wear (research/build/taisen_route_kits.tsv).
+name = {
+  all = "Vesuvian Kings",
+  es = "Volcánicos",
+  ja = "キングボルケイノ",
+}
+short = {
+  all = "Vesuvian Kings",
+  es = "Volcánicos",
+  ja = "キングボルケイノ",
+}
+captain = "VR.Character.Martin_Fleet"
+members = [
+  { card = "VR.Character.Martin_Fleet", techniques = { "VR.Technique.Somersault_Stamp" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Gyro_Blocker" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Jack_Alltrade", techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Elise_La_Transe", techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Technique.Fire_Drill" = 1 } },
+  { card = "VR.Character.Fae_Grimm", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Magnetism" = 1, "VR.Technique.Spin_Out" = 1 } },
+  { card = "VR.Character.Bill_Sye", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Spin_Meister" = 1 } },
+  { card = "VR.Character.Konomi_Kodawara", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1 } },
+  { card = "VR.Character.Chomo_Ba", techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Atomic_Flare" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.In_Line_Stampede" = 1 } },
+  { card = "VR.Character.Hank_Ershef", techniques = { "VR.Technique.Future_Eye" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Acrobatic_Keep" = 1 } },
+  { card = "VR.Character.Penn_Manship", techniques = { "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Spin_Out" = 1 } },
+  { card = "VR.Character.Gerda_Dogge", techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Astro_Break" = 1, "VR.Technique.Bouncing_Bunny" = 1 } },
+  { card = "VR.Character.Snezhana_White", techniques = { "VR.Technique.Jumping_Jack" = 1, "VR.Technique.Fortissimo" = 1, "VR.Technique.No_Future" = 1 } },
+  { card = "VR.Character.Pyon_Pyon", techniques = { "VR.Technique.Stomper_Stopper" = 1, "VR.Technique.Jumping_Whack" = 1, "VR.Technique.Snakebite" = 1 } },
+  { card = "VR.Character.Cara_Mass", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Fritzy_Flaps", techniques = { "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Grand_Slam" = 1 } },
+  { card = "VR.Character.Frankie_Boulder", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Accelerator_Gears" = 1, "VR.Technique.Astro_Break" = 1 } },
+  { card = "VR.Character.Spike_Echidna", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Fire_Tornado" = 1 } },
+]
 card_moves = 4

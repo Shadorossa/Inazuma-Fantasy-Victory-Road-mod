@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000820"
-model = "k000820"
-auras = ["wko00820"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00820"
-kind = "armour"
-owner = 0xC9CFEF77
-source = { spirit = "wko00820" }
-users = { characters = [0xC9CFEF77] }
+[[edit]]
+id = "VR.Keshin.Glenr"
+points = { max = 180, technique_cost = 60, atk = 150 }
+effects = [
+  { tension = "+2", on = { event = "VR.Event.Technique_Won", kind = "dribble" } },
+]

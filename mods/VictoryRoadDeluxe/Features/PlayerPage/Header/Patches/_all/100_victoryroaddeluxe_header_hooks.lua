@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the status plate fill, the layer callbacks and Step at load in the VMs that draw the player header)
+-- lua_patch.scope: wraps UpdateCharaStatusPlateInfoByCharaStHdl
 
 -- The one-row player header's hooks (100_victoryroaddeluxe_header.lua is its library, loaded at the first call): in a VM
 -- whose script fills the status plate, the game's fill, its layer callbacks and its frame step call the header.
@@ -18,17 +18,18 @@ if type(rawget(_ENV, "UpdateCharaStatusPlateInfoByCharaStHdl")) == "function" th
       end, original)
     end
   end
+  -- The pieces' layers declared before the screen sets them up, from the start of OnInit: the pieces are the host's
+  -- [[entry]] rows, which only the engine's commands list, and those answer inside callbacks only (at this file's
+  -- load funcLuaCommand does not exist yet: owner log 2026-12-04, «attempt to call (a nil value)» on every screen).
+  -- Through the OnInit wrap, not a host point: the story team dock's scripts (team_dock_menu_rpg_battle /
+  -- _soccer_battle) have no framework host, and there the energy plate's copies kept the game's look (owner 2026-12-10).
+  VRFW.host.install_at_init(function()
+    pcall(VictoryRoadDeluxe.header.declare)
+  end)
   local host = VRFW.host
   local script = type(VRFW.patch) == "table" and VRFW.patch.script or nil
   local stem = type(script) == "string" and script:gsub("_%d+%.%d+%.%d+[%.%d]*$", "") or nil
   if type(stem) == "string" and type(host) == "table" and type(host.on) == "function" then
-    -- The pieces' layers declared before the screen sets them up, from the start of OnInit: the pieces are the host's
-    -- [[entry]] rows, which only the engine's commands list, and those answer inside callbacks only (at this file's
-    -- load funcLuaCommand does not exist yet: owner log 2026-12-04, «attempt to call (a nil value)» on every screen).
-    pcall(host.on, stem, "OnInit", {id = "VictoryRoadDeluxe.header_declare", phase = "before", create = true,
-      fn = function()
-        pcall(VictoryRoadDeluxe.header.declare)
-      end})
     for _, point in ipairs({"OnSetupLayer", "OnOpenLayer"}) do
       pcall(host.on, stem, point, {id = "VictoryRoadDeluxe.header_title_" .. point, phase = "before",
         fn = function(layer, inst)

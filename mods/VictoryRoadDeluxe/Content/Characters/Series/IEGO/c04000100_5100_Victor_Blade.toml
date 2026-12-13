@@ -1,35 +1,25 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c04000100_5100"  # Victor Blade
-celebrations = ["VictoryRoadDeluxe.cross_tsurugi"]
-celebration_auto = "VictoryRoadDeluxe.cross_tsurugi"
+id = "VR.Character.Victor_Blade@GO1_3"
 
-moves = [
-  { move = "whs01470", level = 1 },                         # Doomsword Slash
-  { move = "whs01580", level = 1 },                         # Doom Dive Drive
-  { move = "whs02480", level = 13 },                        # Bicycle Slash
-  { move = "whs01660", level = 20 },                        # Supernatural Strike
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00020", level = 1 },                         # Lancelot
-]
+[edit.model]
+colours = { hair = "#2F456E", face = "#F1D5BD", iris = "#EEAF4B", skin = "#F1D5BD" }
 
-[[edit.cards]]
-id = "c04000100_5100"  # FW/MF · fire
-growth = "normal"
+[edit.param]
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 103 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+[edit.skills]
+techniques = {
+  "VR.Technique.Doomsword_Slash" = 1,
+  "VR.Technique.Doom_Dive_Drive" = 1,
+  "VR.Technique.Bicycle_Slash" = 13,
+  "VR.Technique.Supernatural_Strike" = 20,
+}
+spirit = { "VR.Keshin.Lancelot" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }
 
-[[edit.embed.add]]
-character = "c04000100_5100"
-hair = "#2F456E"
-face = "#F1D5BD"
-iris = "#EEAF4B"
-skin = "#F1D5BD"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"

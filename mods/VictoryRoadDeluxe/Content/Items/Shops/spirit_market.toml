@@ -1,145 +1,89 @@
 type = "VRFW.Shop"
-schema = 2
 # Every row VictoryRoadDeluxe sells in the game's Spirit Market (synergies for cards of their members;
 # the unified shops send it to the General Store),
 # in the order the items are read (owner 2026-12-06: shop rows live in the shop's file, never in what they sell).
 
 [[edit]]
-id = "0x5B032CEA"
-# In the retail synergy shop 0x5B032CEA for 10 cards of each of Philip Star + Lucas Star.
-[[edit.entry]]
-item = "bond_of_the_stars"
+id = "VR.Shop.Spirit_Market"
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Philip_Star_Card" = 10, "VictoryRoadDeluxe.Currency.Lucas_Star_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "philip_star_card", count = 10 },
-    { currency = "lucas_star_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Byron Love + Thaddeus Bellefax).
-[[edit.entry]]
-item = "born_of_the_divine"
+items = ["VictoryRoadDeluxe.Synergy.Bond_Of_The_Stars"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Byron_Love_Card" = 10, "VictoryRoadDeluxe.Currency.Thaddeus_Bellefax_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "byron_love_card", count = 10 },
-    { currency = "thaddeus_bellefax_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Diamond Dust + Prominence).
-[[edit.entry]]
-item = "chaos"
+items = ["VictoryRoadDeluxe.Synergy.Born_Of_The_Divine"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Gazelle_Card" = 10, "VictoryRoadDeluxe.Currency.Torch_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "gazelle_card", count = 10 },
-    { currency = "torch_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards each of the white King, Queen, Rook and Knight (at most 4 costs).
-[[edit.entry]]
-item = "chess_board"
+items = ["VictoryRoadDeluxe.Synergy.Chaos"]
+
+# four of its members: a card shop takes at most 4 costs
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Quentin_Cinquedea_Card" = 10, "VictoryRoadDeluxe.Currency.Aime_Quintet_Card" = 10, "VictoryRoadDeluxe.Currency.Eljas_Viisi_Card" = 10, "VictoryRoadDeluxe.Currency.Ferdinand_Delafunfe_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "quentin_cinquedea_card", count = 10 },
-    { currency = "aime_quintet_card", count = 10 },
-    { currency = "eljas_viisi_card", count = 10 },
-    { currency = "ferdinand_delafunfe_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each of Arion, Sol Daystar and Bai Long Miximax.
-[[edit.entry]]
-item = "chrono_storm"
+items = ["VictoryRoadDeluxe.Synergy.Chess_Board"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Arion_Miximax_Card" = 10, "VictoryRoadDeluxe.Currency.Sol_Daystar_Miximax_Card" = 10, "VictoryRoadDeluxe.Currency.Bai_Long_Miximax_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "arion_miximax_card", count = 10 },
-    { currency = "sol_daystar_miximax_card", count = 10 },
-    { currency = "bai_long_miximax_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Sky Team + Dark Team).
-[[edit.entry]]
-item = "dark_angel"
+items = ["VictoryRoadDeluxe.Synergy.Chrono_Storm"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Sael_Card" = 10, "VictoryRoadDeluxe.Currency.Destra_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "sael_card", count = 10 },
-    { currency = "destra_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of Van Yamano and 10 of Hiro Hughes.
-[[edit.entry]]
-item = "double_ray_wing"
+items = ["VictoryRoadDeluxe.Synergy.Dark_Angel"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Van_Yamano_Card" = 10, "VictoryRoadDeluxe.Currency.Hiro_Hughes_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "van_yamano_card", count = 10 },
-    { currency = "hiro_hughes_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each of the four eldest brothers (at most 4 costs).
-[[edit.entry]]
-item = "five_blackley_brothers"
+items = ["VictoryRoadDeluxe.Synergy.Double_Ray_Wing"]
+
+# four of its members: a card shop takes at most 4 costs
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Uno_Blackley_Card" = 10, "VictoryRoadDeluxe.Currency.Due_Blackley_Card" = 10, "VictoryRoadDeluxe.Currency.Tre_Blackley_Card" = 10, "VictoryRoadDeluxe.Currency.Quattro_Blackley_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "uno_blackley_card", count = 10 },
-    { currency = "due_blackley_card", count = 10 },
-    { currency = "tre_blackley_card", count = 10 },
-    { currency = "quattro_blackley_card", count = 10 },
-  ]
-[[edit.entry]]
-item = "five_whitely_brothers"
+items = ["VictoryRoadDeluxe.Synergy.Five_Blackley_Brothers"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Eins_Whitely_Card" = 10, "VictoryRoadDeluxe.Currency.Zwei_Whitely_Card" = 10, "VictoryRoadDeluxe.Currency.Drei_Whitely_Card" = 10, "VictoryRoadDeluxe.Currency.Vier_Whitely_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "eins_whitely_card", count = 10 },
-    { currency = "zwei_whitely_card", count = 10 },
-    { currency = "drei_whitely_card", count = 10 },
-    { currency = "vier_whitely_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each of the four members.
-[[edit.entry]]
-item = "four_magnificent"
+items = ["VictoryRoadDeluxe.Synergy.Five_Whitely_Brothers"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Season_Autumn_Card" = 10, "VictoryRoadDeluxe.Currency.Season_Summer_Card" = 10, "VictoryRoadDeluxe.Currency.Season_Spring_Card" = 10, "VictoryRoadDeluxe.Currency.Season_Winter_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "season_autumn_card", count = 10 },
-    { currency = "season_summer_card", count = 10 },
-    { currency = "season_spring_card", count = 10 },
-    { currency = "season_winter_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Aullido Lunar + Nosfanáticos).
-[[edit.entry]]
-item = "night_creatures"
+items = ["VictoryRoadDeluxe.Synergy.Four_Magnificent"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Wolfram_Vulpeen_Card" = 10, "VictoryRoadDeluxe.Currency.Desmodus_Drakul_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "wolfram_vulpeen_card", count = 10 },
-    { currency = "desmodus_drakul_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Bash Lancer + Escavan Malice + Mystral Callous).
-[[edit.entry]]
-item = "ogre_vanguard"
+items = ["VictoryRoadDeluxe.Synergy.Night_Creatures"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Bash_Lancer_Card" = 10, "VictoryRoadDeluxe.Currency.Escavan_Malice_Card" = 10, "VictoryRoadDeluxe.Currency.Mystral_Callous_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "bash_lancer_card", count = 10 },
-    { currency = "escavan_malice_card", count = 10 },
-    { currency = "mystral_callous_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Hershel Layton + Luke Triton).
-[[edit.entry]]
-item = "professor_apprentice"
+items = ["VictoryRoadDeluxe.Synergy.Ogre_Vanguard"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Hershel_Layton_Card" = 10, "VictoryRoadDeluxe.Currency.Luke_Triton_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "hershel_layton_card", count = 10 },
-    { currency = "luke_triton_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of Fei and 10 of Zanark.
-[[edit.entry]]
-item = "second_stage_children"
+items = ["VictoryRoadDeluxe.Synergy.Professor_Apprentice"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Fei_Card" = 10, "VictoryRoadDeluxe.Currency.Zanark_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "fei_card", count = 10 },
-    { currency = "zanark_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of Dave Quagmire and 10 of Caleb Stonewall.
-[[edit.entry]]
-item = "shadow_japan"
+items = ["VictoryRoadDeluxe.Synergy.Second_Stage_Children"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Neo_Japan_Captain_Card" = 10, "VictoryRoadDeluxe.Currency.Japan_Resistance_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "neo_japan_captain_card", count = 10 },
-    { currency = "japan_resistance_card", count = 10 },
-  ]
-# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Bai Long + Sol Daystar).
-[[edit.entry]]
-item = "thunder_and_blaze"
+items = ["VictoryRoadDeluxe.Synergy.Shadow_Japan"]
+
+[[edit.sell]]
+price = { "VictoryRoadDeluxe.Currency.Bai_Long_Card" = 10, "VictoryRoadDeluxe.Currency.Sol_Daystar_Card" = 10 }
 stock = 1
-costs = [
-    { currency = "bai_long_card", count = 10 },
-    { currency = "sol_daystar_card", count = 10 },
-  ]
+items = ["VictoryRoadDeluxe.Synergy.Thunder_And_Blaze"]

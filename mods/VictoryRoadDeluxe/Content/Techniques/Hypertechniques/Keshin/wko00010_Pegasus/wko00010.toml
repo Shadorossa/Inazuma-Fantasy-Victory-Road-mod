@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000010"
-model = "k000010"
-auras = ["wko00010"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00010"
-kind = "armour"
-owner = 0x1A5B55BE
-source = { spirit = "wko00010" }
-users = { characters = [0x1A5B55BE] }
+[[edit]]
+id = "VR.Keshin.Pegasus"
+points = { max = 200, technique_cost = 60, atk = 90 }
+effects = [
+  { move_speed = "+15%", on = "VR.Event.Sprint", stack = { max = 1, seconds = 2 } },
+]

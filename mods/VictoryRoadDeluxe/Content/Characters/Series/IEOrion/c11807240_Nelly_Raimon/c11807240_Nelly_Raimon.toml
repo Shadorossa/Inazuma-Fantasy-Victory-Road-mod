@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Nelly_Raimon@Orion"
+tags = ["striker", "noble"]
+
+[edit.model]
+colours = { hair = "#A55038", face = "#F4CBAE", iris = "#592116", skin = "#F4CBAE" }
+
+[edit.param]
+stats = { kick = 369, control = 238, technique = 227, pressure = 192, physical = 162, intelligence = 207, agility = 173, freedom = 182 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bed_Of_Roses" = 13,
+  "VR.Technique.Matador_Feint" = 20,
+  "VR.Technique.Cupids_Arrow" = 30,
+  "VR.Technique.The_Earth" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Cupid's Arrow",
+  es = "Flecha de Cupido",
+  fr = "Flèche de Cupidon",
+  de = "Amors Pfeil",
+  it = "Freccia di Cupido",
+  pt = "Flecha do Cupido",
+  ja = "キューピッドの矢",
+  zh_hans = "丘比特之箭",
+  zh_hant = "邱比特之箭",
+}
+effects = { shot_power = "+5%", per = "raimon_rosters" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Chairwoman"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Chairwoman"

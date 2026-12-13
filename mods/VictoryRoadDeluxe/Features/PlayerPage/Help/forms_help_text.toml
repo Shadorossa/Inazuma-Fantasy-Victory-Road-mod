@@ -1,0 +1,33 @@
+type = "VRFW.Game.Text"
+# The texts of forms_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_forms_title"
+text = {
+  en = "Players: forms",
+  es = "Jugadores: formas",
+  fr = "Joueurs : formes",
+  de = "Spieler: Formen",
+  it = "Giocatori: forme",
+  pt = "Jogadores: formas",
+  ja = "選手：フォーム",
+  zh_hans = "球员：形态",
+  zh_hant = "球員：形態",
+}
+
+[[add]]
+id = "help_forms_body"
+variant = 0
+text = {
+  en = "<CMD_BASICQOL_VIEW_FORMS:11> «Change form» changes the form you see of the player: Normal, Miximax, Armour and Miximax Armour.\nIt works on the player page and on the team formation.\nThe Armour comes from the Keshin in his Spirit slot of the skill board; the Miximax from his Mix slot.",
+  es = "<CMD_BASICQOL_VIEW_FORMS:11> «Cambiar forma» cambia la forma que ves del jugador: Normal, Miximax, Armadura y Armadura Miximax.\nFunciona en la ficha del jugador y en la formación del equipo.\nLa Armadura sale del Keshin de su hueco Espíritu en la tabla de habilidades; el Miximax, de su hueco Mix.",
+  fr = "<CMD_BASICQOL_VIEW_FORMS:11> «Changer de forme» change la forme affichée du joueur : Normale, Miximax, Armure Keshin et Armure Keshin Miximax.\nCela marche sur la fiche du joueur et sur la formation.\nL'Armure Keshin vient du Keshin de son emplacement Esprit du tableau des compétences ; le Miximax, de son emplacement Mix.",
+  de = "<CMD_BASICQOL_VIEW_FORMS:11> «Form wechseln» wechselt die gezeigte Form: Normal, Miximax, Keshin-Rüstung und Miximax-Rüstung.\nDas geht auf der Spielerseite und in der Formation.\nDie Keshin-Rüstung kommt vom Keshin im Geist-Platz der Fähigkeitentafel, das Miximax vom Mix-Platz.",
+  it = "<CMD_BASICQOL_VIEW_FORMS:11> «Cambia forma» cambia la forma del giocatore che vedi: Normale, Miximax, Armatura Keshin e Armatura Keshin Miximax.\nFunziona nella pagina del giocatore e nella formazione.\nL'Armatura Keshin viene dal Keshin nello slot Spirito della tabella delle abilità; il Miximax dallo slot Mix.",
+  pt = "<CMD_BASICQOL_VIEW_FORMS:11> «Mudar forma» troca a forma que você vê do jogador: Normal, Miximax, Armadura de Keshin e Armadura de Keshin Miximax.\nFunciona na página do jogador e na formação do time.\nA Armadura vem do Keshin do espaço Animus da tabela de habilidades; o Miximax, do espaço Mix.",
+  ja = "<CMD_BASICQOL_VIEW_FORMS:11>「フォーム切り替え」で表示する姿を変える：ノーマル、ミキシマックス、化身アームド、ミキシマックスの化身アームド。\n選手ページとフォーメーションで使える。\n化身アームドはスキルボードのスピリット枠の化身から、ミキシマックスはミックス枠から。",
+  zh_hans = "<CMD_BASICQOL_VIEW_FORMS:11>“切换形态”切换球员的显示形态：普通、极限合体、化身武装和极限合体化身武装。\n可在球员页面和阵型中使用。\n化身武装来自技能板斗魂格中的化身；极限合体来自合体格。",
+  zh_hant = "<CMD_BASICQOL_VIEW_FORMS:11>「切換形態」切換球員的顯示形態：普通、極限合體、化身武裝和極限合體化身武裝。\n可在球員頁面和陣型中使用。\n化身武裝來自技能板魂格中的化身；極限合體來自合體格。",
+}

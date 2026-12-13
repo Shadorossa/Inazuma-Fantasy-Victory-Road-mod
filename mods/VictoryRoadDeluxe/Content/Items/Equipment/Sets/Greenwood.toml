@@ -1,0 +1,25 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Greenwood"
+name = {
+  en = "Greenwood",
+  es = "Verdor",
+  fr = "Verdure",
+  de = "Grünwald",
+  it = "Verde bosco",
+  pt = "Verdura",
+  ja = "新緑",
+  zh_hans = "翠绿",
+  zh_hant = "翠綠",
+}
+element = "forest"
+
+[[add.tier]]
+worn = 2
+stats = { physical = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { agility = 5 }
+passive = { effects = { technique_power = "+3%", if = { technique = { element = "forest" } } } }

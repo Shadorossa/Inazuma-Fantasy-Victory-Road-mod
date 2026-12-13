@@ -1,106 +1,36 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Inazuma '13 (gx_05, 3DS team 780E1E20; template tm_cro_legend_GO3_01)
-[[add]]
-based_on = "tm_cro_legend_GO3_01"
-level = 104
-series = "GO3"
-kit = "go2_1100_kit"  # Perfect Cascade Kit: the closest Victory Road kit to the original Ash Wear (away) (research/build/taisen_route_kits.tsv).
-formation = "f_raimon"  # F-Raimon (F-Raimon)
-roster = "exact"
-name = { all = "Inazuma '13", ja = "イナズマ '１３" }
-short = { all = "Inazuma '13", ja = "イナズマ '１３" }
-emblem = "VictoryRoadDeluxe.gx_earth_space_m15"
-
-[[add.member]]
-player = "c06032810"  # Phobos Quasar
-number = 1
-moves = { whk01290 = 1, whd01360 = 1, whk00900 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c06036150"  # Golgi Tai
-number = 2
-moves = { whd01130 = 1, whs02480 = 1, who01050 = 1 }
-
-[[add.member]]
-player = "c06032830"  # Meteo Garnet
-number = 3
-moves = { whd01360 = 1, who00830 = 1, whd01140 = 1 }
-
-[[add.member]]
-player = "c06036700"  # Ken Park
-number = 4
-moves = { whd00760 = 1, whs02510 = 1, whs02490 = 1 }
-
-[[add.member]]
-player = "c01006840"  # Walter Poseur
-number = 5
-moves = { whd01000 = 1, who00020 = 1, whd00990 = 1, whs00340 = 1 }
-
-[[add.member]]
-player = "c06031640"  # Tinkel Urmia
-number = 6
-moves = { who01220 = 1, whd01310 = 1, whs02530 = 1 }
-
-[[add.member]]
-player = "c06035970"  # Morr Fauche
-number = 7
-moves = { who00960 = 1, whs02330 = 1, who01240 = 1 }
-
-[[add.member]]
-player = "c06032650"  # Selenia Mund
-number = 8
-moves = { who01250 = 1, whs02560 = 1, whd01090 = 1 }
-
-[[add.member]]
-player = "c06035740"  # Ewano Bee
-number = 9
-moves = { whd00780 = 1, whd00810 = 1, whs01080 = 1 }
-
-[[add.member]]
-player = "c06038020"  # Falco Flashman
-number = 10
-moves = { whs02440 = 1, whs00430 = 1, whs02670 = 1 }
-
-[[add.member]]
-player = "c06030120"  # Zack Avalon
-number = 11
-moves = { whs02600 = 1, who00980 = 1, whs02340 = 1 }
-
-[[add.member]]
-player = "c06035280"  # Catro Corydoras
-number = 12
-moves = { who00530 = 1, whs02510 = 1, whs02140 = 1, whd00620 = 1 }
-
-[[add.member]]
-player = "c06035290"  # Tetrae Charlong
-number = 13
-moves = { who00040 = 1, whd00470 = 1, who01250 = 1 }
-
-[[add.member]]
-player = "c06036050"  # Dioxily Bocca
-number = 14
-moves = { who00670 = 1, who00990 = 1, who01230 = 1 }
-
-[[add.member]]
-player = "c06035840"  # Aurora Sorker
-number = 15
-moves = { whs02060 = 1, whs01630 = 1, whs01350 = 1 }
-
-[[add.member]]
-player = "c06035870"  # Kierry Reese
-number = 16
-moves = { whs01470 = 1, whs00650 = 1, whs02550 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "gx_earth_space_m15"
+based_on = "VR.Team.Battle_Band_Brothers"
+level = 104
+kit = "go2_1100_kit"  # Perfect Cascade Kit: the closest Victory Road kit to the original Ash Wear (away) (research/build/taisen_route_kits.tsv).
+formation = "VictoryRoadDeluxe.Formation.F_Raimon"  # F-Raimon (F-Raimon)
+name = {
+  all = "Inazuma '13",
+  ja = "イナズマ '１３",
+}
+short = {
+  all = "Inazuma '13",
+  ja = "イナズマ '１３",
+}
+captain = "VR.Character.Phobos_Quasar"
+members = [
+  { card = "VR.Character.Phobos_Quasar", techniques = { "VR.Technique.Goal_Gobbler" = 1, "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Gravity_Point" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Golgi_Tai", techniques = { "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Bicycle_Slash" = 1, "VR.Technique.In_Line_Stampede" = 1 } },
+  { card = "VR.Character.Meteo_Garnet", techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Particle_Accelerator" = 1 } },
+  { card = "VR.Character.Ken_Park", techniques = { "VR.Technique.Card_Shark" = 1, "VR.Technique.Gold_Rush" = 1, "VR.Technique.Gusher_Crusher" = 1 } },
+  { card = "VR.Character.Walter_Poseur", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Pterrordactyl_Swoop" = 1, "VR.Technique.God_Knows" = 1 } },
+  { card = "VR.Character.Tinkel_Urmia", techniques = { "VR.Technique.Hydro_Flow" = 1, "VR.Technique.Waterfall" = 1, "VR.Technique.Bubble_Trouble" = 1 } },
+  { card = "VR.Character.Morr_Fauche", techniques = { "VR.Technique.Guided_Collide" = 1, "VR.Technique.Double_Helix" = 1, "VR.Technique.Mushroom_Hop" = 1 } },
+  { card = "VR.Character.Selenia_Mund", techniques = { "VR.Technique.Holograb" = 1, "VR.Technique.Overclock_Spiral" = 1, "VR.Technique.Floral_Fiesta" = 1 } },
+  { card = "VR.Character.Ewano_Bee", techniques = { "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Heavenly_Drive" = 1 } },
+  { card = "VR.Character.Falco_Flashman@GO3_2", techniques = { "VR.Technique.Parkour_Power" = 1, "VR.Technique.Dark_Tornado" = 1, "VR.Technique.Black_Dawn" = 1 } },
+  { card = "VR.Character.Zack_Avalon", techniques = { "VR.Technique.Kabuki_Break" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.I_Am_The_Almighty" = 1 } },
+  { card = "VR.Character.Catro_Corydoras", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Gold_Rush" = 1, "VR.Technique.Holy_Roller" = 1, "VR.Technique.Iron_Wall" = 1 } },
+  { card = "VR.Character.Tetrae_Charlong", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Holograb" = 1 } },
+  { card = "VR.Character.Dioxily_Bocca", techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Magmire" = 1 } },
+  { card = "VR.Character.Aurora_Sorker", techniques = { "VR.Technique.Cupids_Arrow" = 1, "VR.Technique.Brimstone_Rain" = 1, "VR.Technique.Dark_Matter" = 1 } },
+  { card = "VR.Character.Kierry_Reese", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Gungnir" = 1, "VR.Technique.Giant_Beanstalk" = 1 } },
+]
 card_moves = 4

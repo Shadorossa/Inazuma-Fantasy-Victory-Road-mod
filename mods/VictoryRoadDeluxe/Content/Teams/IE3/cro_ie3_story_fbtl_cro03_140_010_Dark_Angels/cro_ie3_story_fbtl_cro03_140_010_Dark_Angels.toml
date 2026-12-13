@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1400"
-key = "evt_te_100524"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_140_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00720 = 82, who00600 = 82, whk00600 = 156 }  # The End, Foul Offence 3, Giant Spider
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00710 = 82, who00400 = 82, whd00300 = 153 }  # Duskfall, Dark Whirlwind, Gravitation
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00700 = 82, who00640 = 124, who00040 = 132 }  # Dawnrise, Angel Ball, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00710 = 82, whd00300 = 118, who00510 = 128, whd00560 = 137 }  # Duskfall, Gravitation, Bewilder Blast, Barbarian Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00700 = 82, whs01040 = 139, who00570 = 143, whk00710 = 151 }  # Dawnrise, Gladius Arch, Echo Ball, Celestial Zone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01350 = 82, whd00560 = 118, who00400 = 124, whs00860 = 141 }  # Dark Matter, Barbarian Shield, Dark Whirlwind, Dark Phoenix
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01080 = 82, who00520 = 82, who00330 = 124, whs00650 = 141 }  # Heavenly Drive, The Ikaros, Prima Donna, Gungnir
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00650 = 82, whd00540 = 129, who00350 = 153 }  # Devil Ball, Diabolical Cut, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00640 = 82, who00200 = 156, whd00550 = 131, who00520 = 142 }  # Angel Ball, Heaven's Time, Snow Angel, The Ikaros
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01350 = 82, whs00980 = 156, whd00300 = 113, whs01360 = 141 }  # Dark Matter, Hellfire, Gravitation, Shadow Ray
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01080 = 82, whs00970 = 156, who00630 = 141, whs01360 = 141 }  # Heavenly Drive, Excalibur, Ultra Moon, Shadow Ray
+based_on = "VR.Team.Dark_Angels"
+changes = [
+  { card = "VR.Character.Astaroth", level = "+0", techniques = { "VR.Technique.The_End" = 82, "VR.Technique.Foul_Offence_3" = 82, "VR.Technique.Giant_Spider" = 156 } },
+  { card = "VR.Character.Bael", level = "+0", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Dark_Whirlwind" = 82, "VR.Technique.Gravitation" = 153 } },
+  { card = "VR.Character.Nenel", level = "+0", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Angel_Ball" = 124, "VR.Technique.Illusory_Ball" = 132 } },
+  { card = "VR.Character.Behemoth", level = "+0", techniques = { "VR.Technique.Duskfall" = 82, "VR.Technique.Gravitation" = 118, "VR.Technique.Bewilder_Blast" = 128, "VR.Technique.Barbarian_Shield" = 137 } },
+  { card = "VR.Character.Lephiel", level = "+0", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Gladius_Arch" = 139, "VR.Technique.Echo_Ball" = 143, "VR.Technique.Celestial_Zone" = 151 } },
+  { card = "VR.Character.Thanatos", level = "+0", techniques = { "VR.Technique.Dark_Matter" = 82, "VR.Technique.Barbarian_Shield" = 118, "VR.Technique.Dark_Whirlwind" = 124, "VR.Technique.Dark_Phoenix" = 141 } },
+  { card = "VR.Character.Gaiel", level = "+0", techniques = { "VR.Technique.Heavenly_Drive" = 82, "VR.Technique.The_Ikaros" = 82, "VR.Technique.Prima_Donna" = 124, "VR.Technique.Gungnir" = 141 } },
+  { card = "VR.Character.Malphas", level = "+0", techniques = { "VR.Technique.Devil_Ball" = 82, "VR.Technique.Diabolical_Cut" = 129, "VR.Technique.Foul_Offence_2" = 153 } },
+  { card = "VR.Character.Wenel", level = "+0", techniques = { "VR.Technique.Angel_Ball" = 82, "VR.Technique.Heavens_Time" = 156, "VR.Technique.Snow_Angel" = 131, "VR.Technique.The_Ikaros" = 142 } },
+  { card = "VR.Character.Destra@IE3", level = "+0", techniques = { "VR.Technique.Dark_Matter" = 82, "VR.Technique.Hellfire" = 156, "VR.Technique.Gravitation" = 113, "VR.Technique.Shadow_Ray" = 141 } },
+  { card = "VR.Character.Sanctus", level = "+0", techniques = { "VR.Technique.Heavenly_Drive" = 82, "VR.Technique.Excalibur" = 156, "VR.Technique.Ultra_Moon" = 141, "VR.Technique.Shadow_Ray" = 141 } },
+]

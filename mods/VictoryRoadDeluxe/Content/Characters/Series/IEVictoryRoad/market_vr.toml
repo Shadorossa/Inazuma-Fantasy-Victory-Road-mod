@@ -1,43 +1,49 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 [[edit]]
-id = "c11600070"  # Master Goverm
-base_row = { flag_31 = 0 }
+id = "VR.Character.Master_Goverm@Victory_Road"
 
-[[edit.cards]]
+[edit.base]
+flag_31 = 0
+
+[edit.cards.market_vr_c11600070_card.param]
 id = "market_vr_c11600070_card"
-from = "c11110510"
+from = "VR.Character.Melissa_Hivewood"
 rank = 3
-cells = { c6 = 14, performance_genre = "c11600070_performance_genre" }
-moves = [
-    { move = 0x00000000, level = 0 },
-    { move = "whd01060", level = 13 },
-    { move = "whs01760", level = 20 },
-    { move = "who00810", level = 30 },
-    { move = "whs02240", level = 38 },
-    { move = "whs02160", level = 43 },
-    { move = 0x00000000, level = 0 },
-    { move = "wkd00700", level = 1 },
-  ]
+c6 = 14
+performance_genre = "c11600070_performance_genre"
+
+[edit.cards.market_vr_c11600070_card.skills]
+techniques = {
+  "VR.Technique.Goopy_Gloopy_Goo" = 13,
+  "VR.Technique.Fire_Tornado_DD" = 20,
+  "VR.Technique.Dance_On_Air" = 30,
+  "VR.Technique.Dough_Ray_Me" = 38,
+  "VR.Technique.Fire_Tornado_Tc" = 43,
+}
+spirit = { "VR.Keshin.Amaterasu" = 1 }
 
 [[edit]]
-id = "c11600080"  # Master Goverm
-base_row = { voice_bank = "c11600070", flag_31 = 0 }
+id = "VR.Character.Master_Goverm@Victory_Road_2"
 
-[[edit.cards]]
+[edit.base]
+voice = "c11600070"
+flag_31 = 0
+
+[edit.cards.market_vr_c11600080_card.param]
 id = "market_vr_c11600080_card"
-from = "c11110510"
+from = "VR.Character.Melissa_Hivewood"
 rank = 3
-cells = { c6 = 14, performance_genre = "c11600070_performance_genre" }
-moves = [
-    { move = "whd01060", level = 13 },
-    { move = "whs01760", level = 20 },
-    { move = "who00810", level = 30 },
-    { move = "whs02240", level = 38 },
-    { move = "whs02160", level = 43 },
-    { move = 0x00000000, level = 0 },
-    { move = "wkd00700", level = 1 },
-  ]
+c6 = 14
+performance_genre = "c11600070_performance_genre"
+
+[edit.cards.market_vr_c11600080_card.skills]
+techniques = {
+  "VR.Technique.Goopy_Gloopy_Goo" = 13,
+  "VR.Technique.Fire_Tornado_DD" = 20,
+  "VR.Technique.Dance_On_Air" = 30,
+  "VR.Technique.Dough_Ray_Me" = 38,
+  "VR.Technique.Fire_Tornado_Tc" = 43,
+}
+spirit = { "VR.Keshin.Amaterasu" = 1 }

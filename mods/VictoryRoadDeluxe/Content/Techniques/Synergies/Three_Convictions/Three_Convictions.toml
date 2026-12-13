@@ -1,0 +1,22 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Three_Convictions"
+category = "zone"
+requires = {
+    pool = [
+        "VR.Character.Mark_Evans@IE1", "c90529460", "VR.Character.Jude_Sharp@IE1", "VR.Character.Axel_Blaze@IE1",
+        "c90529470", "VR.Character.Arion_Sherwind@GO1", "VR.Character.Riccardo_Di_Rigo@GO1",
+        "VR.Character.Victor_Blade@GO1", "c90529410", "c90529440", "VR.Character.Sonny_Wright",
+        "VR.Character.Heath_Moore@Ares", "VR.Character.Elliot_Ember", "VR.Character.Destin_Billows@Victory_Road",
+        "VR.Character.Briar_Bloomhurst@Victory_Road", "VR.Character.Harper_Evans@Victory_Road",
+    ],
+    min = 3,
+}
+effects = {
+    main = [
+        { focus_at = "+10%", if = { zone = "own_half" } },
+        { team_at_df = "+2%", if = { half = 2 } },
+    ],
+    secondary = { shot_at = "+3%", if = { zone = "own_half" } },
+}

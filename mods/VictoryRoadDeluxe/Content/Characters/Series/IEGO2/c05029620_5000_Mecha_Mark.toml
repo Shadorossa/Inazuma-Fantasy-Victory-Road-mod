@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c05029620_5000"  # Mecha-Mark
+id = "VR.Character.Mecha_Mark@GO2_2"
 
-moves = [
-  { move = "whk00010", level = 1 },                         # God Hand
-  { move = "whk01120", level = 1 },                         # Penguin the Hand
-  { move = "whk00220", level = 38 },                        # Majin the Hand
-  { move = "whk00850", level = 53 },                        # God Hand V
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00850", level = 1 },                         # The Stationer
-]
+[edit.model]
+colours = { hair = "#323931", face = "#9EA1A8", iris = "#000000", skin = "#9EA1A8" }
 
-[[edit.cards]]
-id = "c05029620_5000"  # GK/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 185, control = 220, technique = 163, pressure = 228, physical = 177, intelligence = 236, agility = 262, freedom = 182 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05029620_5000"
-hair = "#323931"
-face = "#9EA1A8"
-iris = "#000000"
-skin = "#9EA1A8"
+[edit.skills]
+techniques = {
+  "VR.Technique.God_Hand" = 1,
+  "VR.Technique.Penguin_The_Hand" = 1,
+  "VR.Technique.Majin_The_Hand" = 38,
+  "VR.Technique.God_Hand_V" = 53,
+}
+spirit = { "VR.Keshin.The_Stationer" = 1 }

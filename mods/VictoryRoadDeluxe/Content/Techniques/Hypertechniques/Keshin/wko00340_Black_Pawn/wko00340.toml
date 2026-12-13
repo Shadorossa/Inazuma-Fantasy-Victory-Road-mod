@@ -1,19 +1,10 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000340"
-model = "k000340"
-auras = ["wko00340"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00342"
-kind = "armour"
-owner = 0x887F4E43
-source = { spirit = "wko00340" }
-users = { cards = [0x218B4031] }
+[[edit]]
+id = "VR.Keshin.Black_Pawn"
+points = { max = 120, technique_cost = 30, atk = 80 }
+tags = ["VictoryRoadDeluxe.Tag.Chess"]
+effects = [
+  { technique_power = "+5%", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } },
+  { technique_power = "+1%", per = { active = "VictoryRoadDeluxe.Tag.Chess" } },
+]

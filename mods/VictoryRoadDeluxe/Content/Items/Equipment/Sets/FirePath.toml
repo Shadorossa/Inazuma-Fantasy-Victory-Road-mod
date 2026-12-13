@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "FirePath"
+name = {
+  en = "Path of Fire",
+  es = "Senda del fuego",
+  fr = "Voie du feu",
+  de = "Pfad des Feuers",
+  it = "Via del fuoco",
+  pt = "Senda do fogo",
+  ja = "火の道",
+  zh_hans = "火之道",
+  zh_hant = "火之道",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 8 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+4%", if = { technique = { element = "fire" } } } }

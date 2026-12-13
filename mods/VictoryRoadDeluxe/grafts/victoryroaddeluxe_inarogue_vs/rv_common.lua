@@ -16,17 +16,14 @@
     },
     -- Class plate over the VS banner (retail icon_class.g4tx of the game's language).
     CLASS_TEX = 1103995203 --[[#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx]],                   -- #/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx
-    CLASS_NODE = 4535128,                     -- icon_class_dmy01
+    CLASS_NODE = @crc:icon_class_dmy01@,                     -- icon_class_dmy01
     CLASS = {[3] = @crc:gtxt_class02@, [7] = @crc:gtxt_class03@, [8] = @crc:gtxt_class03@, [9] = @crc:gtxt_class02@},
     CLASS_DEFAULT = @crc:gtxt_class01@,
   }
 
   -- A main-chunk local of the retail screen `stem` (n, n2 ... flag), written through its VRFW menu host.
   function rogue_vs.set_retail(stem, name, value)
-    local menu_host = VRFW.host.hosts[stem]
-    if menu_host ~= nil then
-      menu_host.L[name] = value
-    end
+    VRFW.host.set_local(stem, name, value)
   end
 
   function rogue_vs.log(...)

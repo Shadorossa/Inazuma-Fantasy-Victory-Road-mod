@@ -1,0 +1,43 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Shadow_Japan"
+category = "duel"
+name = {
+  en = "Japan in the Shadows",
+  es = "Japón en la sombra",
+  fr = "Le Japon de l'ombre",
+  de = "Japan im Schatten",
+  it = "Il Giappone nell'ombra",
+  pt = "Japão nas sombras",
+  ja = "影の日本代表",
+  zh_hans = "暗影中的日本队",
+  zh_hant = "暗影中的日本隊",
+}
+requires = {
+    pool = [
+        "VR.BelongTeam.Neo_National",
+        [
+            "VR.BelongTeam.Japanese_Resistance", "VR.Team.Japanese_Resistance", "VR.Team.Japanese_Resistance_2",
+        ],
+        "VR.Team.Neo_National_War_God",
+    ],
+    hint = {
+      en = "A player from Neo National War God",
+      es = "Un jugador de Neo Japón Implacable",
+      fr = "Un joueur de Dieu guerrier Néo Japon",
+      de = "Ein Spieler von Neo Japan Kriegsgott",
+      it = "Un giocatore di Neo Japan Divina",
+      pt = "Um jogador de Bravos do Novo Japão",
+      ja = "戦神ネオジャパンの選手",
+      zh_hans = "战神新生日本的球员",
+      zh_hant = "戰神新生日本的球員",
+    },
+}
+effects = {
+    main = [
+        { team_at = "+2%" },
+        { focus_at = "+3%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 1 } },
+}

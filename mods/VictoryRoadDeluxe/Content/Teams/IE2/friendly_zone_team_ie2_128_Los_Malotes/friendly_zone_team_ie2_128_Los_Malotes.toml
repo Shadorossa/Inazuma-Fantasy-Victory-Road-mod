@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 22
-roster = "exact"
 name = "Los Malotes"
-[[add.member]]
-card = "c01010030"
-loadout = 0  # Les Tarrant · GK
-[[add.member]]
-card = "c11703060"
-loadout = 0  # Cid Drewend · DF
-[[add.member]]
-card = "c01009850"
-loadout = 0  # Barry Sterr · MF
-[[add.member]]
-card = "c01009820"
-loadout = 0  # Owen Greenfield · MF
-[[add.member]]
-card = "c01009830"
-loadout = 0  # Charlie Krelborn · FW
+members = [
+  { card = "VR.Character.Les_Tarrant", techniques = "own" },
+  { card = "VR.Character.Cid_Drewend", techniques = "own" },
+  { card = "VR.Character.Barry_Sterr", techniques = "own" },
+  { card = "VR.Character.Owen_Greenfield", techniques = "own" },
+  { card = "VR.Character.Charlie_Krelborn", techniques = "own" },
+]

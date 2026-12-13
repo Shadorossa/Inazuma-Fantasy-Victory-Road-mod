@@ -1,16 +1,14 @@
 type = "VRFW.Item"
-schema = 2
-language = "en"
 
-# Alternate styles sold as outfits: each is worn by one player, who shows the retail variant of his head while wearing it.
+# Alternate styles sold as outfits: Edwin's and Axel Blaze's are worn by their own player, who shows the retail variant
+# of his head while wearing it; their clothes alone are two more outfits, worn with the wearer's own head. Celia Hills's
+# style is clothes only.
 
 [[VRFW.Outfit]]
 Name = "edwin_alternate_style"
-Kit = { Uniform = "victoryroaddeluxe_uni_edwin_style" }
+Kit = { Uniform = "VictoryRoadDeluxe.Kit.Edwin_Style" }
 IconKey = "cos_vrd_edwin_style"
-Who = ["c11010500"]  # Edwin
-Price = 28
-Currency = "tk_bb000001"
+Who = ["VR.Character.Edwin_Grove@Victory_Road"]
 [VRFW.Outfit.Text.es]
 Name = "Estilo alternativo de Edwin"
 Description = "El estilo alternativo de Edwin.\nSolo lo puede llevar Edwin."
@@ -41,11 +39,9 @@ Description = "長夢的另類造型。\n只有長夢可以穿。"
 
 [[VRFW.Outfit]]
 Name = "axel_blaze_alternate_style"
-Kit = { Uniform = "victoryroaddeluxe_uni_axel_blaze_style" }
+Kit = { Uniform = "VictoryRoadDeluxe.Kit.Axel_Blaze_Style" }
 IconKey = "cos_vrd_axel_blaze_style"
-Who = ["c11500530"]  # Axel Blaze
-Price = 28
-Currency = "tk_bb000001"
+Who = ["VR.Character.Axel_Blaze@Victory_Road"]
 [VRFW.Outfit.Text.es]
 Name = "Estilo alternativo de Axel Blaze"
 Description = "El estilo alternativo de Axel Blaze.\nSolo lo puede llevar Axel Blaze."
@@ -74,14 +70,81 @@ Description = "豪炎寺 修也的另类造型。\n只有豪炎寺 修也可以�
 Name = "豪炎寺 修也的另類造型"
 Description = "豪炎寺 修也的另類造型。\n只有豪炎寺 修也可以穿。"
 
+# The clothes of the two styles alone (owner 2026-12-13, «Haz uno nuevo de solo ropa»): the same kit, no look, so the
+# wearer keeps his own skin and head (no cap, mask, glasses or hairstyle); any player whose body group the clothes have
+# a mesh for may wear them, as the other outfits.
+[[VRFW.Outfit]]
+Name = "axel_blaze_alternate_style_clothes"
+Kit = { Uniform = "VictoryRoadDeluxe.Kit.Axel_Blaze_Style" }
+IconKey = "cos_vrd_axel_style_clothes"
+Who = { Body = [4] }
+[VRFW.Outfit.Text.es]
+Name = "Ropa del estilo alternativo de Axel Blaze"
+Description = "La ropa del estilo alternativo de Axel Blaze, sin la gorra ni la mascarilla.\nSolo para los tipos de cuerpo compatibles."
+[VRFW.Outfit.Text.en]
+Name = "Axel Blaze's alternate style clothes"
+Description = "The clothes of Axel Blaze's alternate style, without the cap or the mask.\nOnly for compatible body types."
+[VRFW.Outfit.Text.fr]
+Name = "Tenue du style alternatif de Axel Blaze"
+Description = "La tenue du style alternatif de Axel Blaze, sans la casquette ni le masque.\nRéservé aux morphologies compatibles."
+[VRFW.Outfit.Text.de]
+Name = "Kleidung des alternativen Stils von Axel Blaze"
+Description = "Die Kleidung des alternativen Stils von Axel Blaze, ohne Kappe und Maske.\nNur für passende Körpertypen."
+[VRFW.Outfit.Text.it]
+Name = "Abiti dello stile alternativo di Axel Blaze"
+Description = "Gli abiti dello stile alternativo di Axel Blaze, senza berretto né mascherina.\nSolo per le corporature compatibili."
+[VRFW.Outfit.Text.pt]
+Name = "Roupa do estilo alternativo de Axel Blaze"
+Description = "A roupa do estilo alternativo de Axel Blaze, sem o boné nem a máscara.\nSó para tipos de corpo compatíveis."
+[VRFW.Outfit.Text.ja]
+Name = "[豪炎寺/ごうえんじ] [修也/しゅうや]の[別/べつ]スタイルの[服/ふく]"
+Description = "[豪炎寺/ごうえんじ] [修也/しゅうや]の[別/べつ]スタイルの[服/ふく]。[帽子/ぼうし]とマスクはなし。\n[対応/たいおう]する[体型/たいけい]のみ[着用/ちゃくよう][可能/かのう]。"
+[VRFW.Outfit.Text.zh_hans]
+Name = "豪炎寺 修也的另类造型服装"
+Description = "豪炎寺 修也另类造型的服装，不含帽子和口罩。\n仅限对应体型穿着。"
+[VRFW.Outfit.Text.zh_hant]
+Name = "豪炎寺 修也的另類造型服裝"
+Description = "豪炎寺 修也另類造型的服裝，不含帽子和口罩。\n僅限對應體型穿著。"
+
+[[VRFW.Outfit]]
+Name = "edwin_alternate_style_clothes"
+Kit = { Uniform = "VictoryRoadDeluxe.Kit.Edwin_Style" }
+IconKey = "cos_vrd_edwin_style_clothes"
+Who = { Body = [0] }
+[VRFW.Outfit.Text.es]
+Name = "Ropa del estilo alternativo de Edwin"
+Description = "La ropa del estilo alternativo de Edwin, sin el peinado ni las gafas.\nSolo para los tipos de cuerpo compatibles."
+[VRFW.Outfit.Text.en]
+Name = "Edwin's alternate style clothes"
+Description = "The clothes of Edwin's alternate style, without the hairstyle or the glasses.\nOnly for compatible body types."
+[VRFW.Outfit.Text.fr]
+Name = "Tenue du style alternatif de Edwin"
+Description = "La tenue du style alternatif de Edwin, sans la coiffure ni les lunettes.\nRéservé aux morphologies compatibles."
+[VRFW.Outfit.Text.de]
+Name = "Kleidung des alternativen Stils von Edwin"
+Description = "Die Kleidung des alternativen Stils von Edwin, ohne Frisur und Brille.\nNur für passende Körpertypen."
+[VRFW.Outfit.Text.it]
+Name = "Abiti dello stile alternativo di Edwin"
+Description = "Gli abiti dello stile alternativo di Edwin, senza acconciatura né occhiali.\nSolo per le corporature compatibili."
+[VRFW.Outfit.Text.pt]
+Name = "Roupa do estilo alternativo de Edwin"
+Description = "A roupa do estilo alternativo de Edwin, sem o penteado nem os óculos.\nSó para tipos de corpo compatíveis."
+[VRFW.Outfit.Text.ja]
+Name = "[長夢/おさむ]の[別/べつ]スタイルの[服/ふく]"
+Description = "[長夢/おさむ]の[別/べつ]スタイルの[服/ふく]。[髪型/かみがた]とメガネはなし。\n[対応/たいおう]する[体型/たいけい]のみ[着用/ちゃくよう][可能/かのう]。"
+[VRFW.Outfit.Text.zh_hans]
+Name = "长梦的另类造型服装"
+Description = "长梦另类造型的服装，不含发型和眼镜。\n仅限对应体型穿着。"
+[VRFW.Outfit.Text.zh_hant]
+Name = "長夢的另類造型服裝"
+Description = "長夢另類造型的服裝，不含髮型和眼鏡。\n僅限對應體型穿著。"
+
 # The retail dress exists only for body group 1, so every player of that group can wear it.
 [[VRFW.Outfit]]
 Name = "celia_hills_alternate_style"
-Kit = { Uniform = "victoryroaddeluxe_uni_celia_hills_style" }
+Kit = { Uniform = "VictoryRoadDeluxe.Kit.Celia_Hills_Style" }
 IconKey = "cos_vrd_celia_hills_style"
 Who = { Body = [1] }
-Price = 28
-Currency = "tk_bb000001"
 [VRFW.Outfit.Text.es]
 Name = "Estilo alternativo de Celia Hills"
 Description = "El estilo alternativo de Celia Hills.\nSolo para los tipos de cuerpo compatibles."
@@ -112,10 +175,14 @@ Description = "音無春奈的另類造型。\n僅限對應體型穿著。"
 
 [[edit]]
 id = "VictoryRoadDeluxe.edwin_alternate_style"
-equips_transformation = "edwin_alternate_style"
+
+[edit.equipment]
+transformation = "edwin_alternate_style"
 equip_limit = false  # the outfit's Who already lists only this player
 
 [[edit]]
 id = "VictoryRoadDeluxe.axel_blaze_alternate_style"
-equips_transformation = "axel_blaze_alternate_style"
+
+[edit.equipment]
+transformation = "axel_blaze_alternate_style"
 equip_limit = false  # the outfit's Who already lists only this player

@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar08"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_9"
 
-[edit.moves]
-whs01370 = 1  # Maximum Fire
-who00420 = 1  # Meteor Shower
-whs02560 = 13  # Overclock Spiral
-whd01590 = 23  # Last Lion of Defence
-
-[[edit.cards]]
-id = "edit_avatar08"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Maximum_Fire" = 1,
+  "VR.Technique.Meteor_Shower" = 1,
+  "VR.Technique.Overclock_Spiral" = 13,
+  "VR.Technique.Last_Lion_Of_Defence" = 23,
+}

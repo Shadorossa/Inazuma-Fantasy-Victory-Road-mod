@@ -60,13 +60,9 @@ do
     FIELD5_MESH = 2881929121,     -- fr_bank5_field's field
     -- Team-data commands (set, team, and so on).
     TEAMCMDS = {[1033065575] = true, [1506470613] = true, [1720957768] = true, [VRFW.commands.TEAM_POSITION_MEMBER] = true,
-                [2113285063] = true, [1108596907] = true, [748531447] = true,
-                [2595549521] = true},
-    FRAME_LABELS = {721783728, 2987186698, 3305892508, 1534033727, 745033641, 3043040787, 3261476485, 1389966100,
-                    635306882, 1159301735, 840874737, 3782874155, 2020820369, 259290375, 2433802404, 3860320306,
-                    736745326, 3001059028, 3320297026, 1271038294, 3536572652, 2781667450, 1000895961, 1286554959,
-                    3584431349, 2728469603, 840841714, 1159268708, 635338881, 1389998103, 3419464109, 3168260411,
-                    582173848, 1437889550, 3434948020, 3149534498, 721750195, 1543649317, 1105693035, 2223394934},
+                [2113285063] = true, [VRFW.commands.TEAM_DIRECTOR] = true,
+                [VRFW.commands.TEAM_AI_ROLE] = true, [VRFW.commands.TEAM_BUILD_TYPE] = true},
+    FRAME_LABELS = VRFW.menu_keys.FORMATION_FRAME_LABELS,
     HIDE = {[3966159602] = true,     -- soccer11_40_synergy_attachment_button_pillar
             [212184996] = true},     -- soccer11_40_synergy_attachment_button_flag
     REFUSE = {[2722879973] = true, [3966159602] = true, [212184996] = true},
@@ -118,23 +114,36 @@ do
     VRFW.host.menu_command(4231609516, PB.LAYER, 0, 0, 1)
   end
 
+-- the layers of set `layers` stay hidden and out of focus while on() answers true; after the game updates the synergy
+-- button of one of them, hide() runs again; hooks named `owner`_layer_visible, _layer_focus and _synergy_button
+local function PachangaKeepHidden(owner, layers, on, hide)
+  local menu = {menu = true}
+  VRFW.host.hook_command(711242136, function(nxt, id, layer, index, visible, ...)
+    if visible and layers[layer] and on() then
+      return nxt(id, layer, index, false, ...)
+    end
+    return nxt(id, layer, index, visible, ...)
+  end, owner .. "_layer_visible", menu)
+  VRFW.host.hook_command(3518307824, function(nxt, id, layer, enabled, ...)
+    if enabled and layers[layer] and on() then
+      return nxt(id, layer, false, ...)
+    end
+    return nxt(id, layer, enabled, ...)
+  end, owner .. "_layer_focus", menu)
+  VRFW.host.hook_command({1195645349, VRFW.commands.SYNERGY_BUTTON_REFRESH}, function(nxt, id, layer, ...)
+    local r = table.pack(nxt(id, layer, ...))
+    if layers[layer] and on() then
+      hide()
+    end
+    return table.unpack(r, 1, r.n)
+  end, owner .. "_synergy_button", menu)
+end
   function PB.guard()
     if type(VRFW.host) ~= "table" or type(VRFW.host.hook_command) ~= "function" then
       return
     end
     local menu = {menu = true}
-    VRFW.host.hook_command(711242136, function(nxt, id, layer, index, visible, ...)
-      if PB.on and PB.HIDE[layer] and visible then
-        return nxt(id, layer, index, false, ...)
-      end
-      return nxt(id, layer, index, visible, ...)
-    end, "VictoryRoadDeluxe.bank_layer_visible", menu)
-    VRFW.host.hook_command(3518307824, function(nxt, id, layer, enabled, ...)
-      if PB.on and PB.HIDE[layer] and enabled then
-        return nxt(id, layer, false, ...)
-      end
-      return nxt(id, layer, enabled, ...)
-    end, "VictoryRoadDeluxe.bank_layer_focus", menu)
+    PachangaKeepHidden("VictoryRoadDeluxe.bank", PB.HIDE, function() return PB.on end, PB.hide)
     VRFW.host.hook_command(3405944500, function(nxt, id, layer, mesh, visible, ...)
       if PB.on and layer == PB.FRAME and mesh == PB.FIELD_MESH then
         return nxt(id, layer, mesh, false, ...)
@@ -150,13 +159,6 @@ do
       end
       return nxt(id, layer, index, a3, alpha, ...)
     end, "VictoryRoadDeluxe.bank_field_alpha", menu)
-    VRFW.host.hook_command({1195645349, 3964547760}, function(nxt, id, layer, ...)
-      local r = table.pack(nxt(id, layer, ...))
-      if PB.on and PB.HIDE[layer] then
-        PB.hide()
-      end
-      return table.unpack(r, 1, r.n)
-    end, "VictoryRoadDeluxe.bank_synergy_button", menu)
   end
 
   function PB.free_slot(set)
@@ -173,17 +175,26 @@ do
     return -1
   end
 
-  -- Global `name` becomes make(previous) once per function, recorded by VRFW.host.chain.
+-- global `name` becomes make(previous) (VRFW.host.chain) unless it already is a wrapper listed in `mine`; true when wrapped
+local function PachangaWrapOnce(mine, name, make)
+  local current = rawget(_ENV, name)
+  if type(current) ~= "function" or mine[current] then
+    return false
+  end
+  return VRFW.host.chain(name, function(previous)
+    local wrapper = make(previous)
+    mine[wrapper] = true
+    return wrapper
+  end)
+end
+-- true while the game plays its story mode (CMND_GET_PLAY_GAME_MODE answers the story's play mode, Game.PlayModeStory)
+local function PachangaStoryPlay()
+  return VRFW.host.command(3004482920) == 2
+end
+  VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
+  -- Global `name` becomes make(previous) once per function.
   local function wrapcb(name, make)
-    local f = rawget(_ENV, name)
-    if type(f) == "function" and not (VictoryRoadDeluxe.friendly_bank_wrapped or {})[f] then
-      VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
-      VRFW.host.chain(name, function(previous)
-        local w = make(previous)
-        VictoryRoadDeluxe.friendly_bank_wrapped[w] = true
-        return w
-      end)
-    end
+    PachangaWrapOnce(VictoryRoadDeluxe.friendly_bank_wrapped, name, make)
   end
   -- fn runs at `phase` ("before": fn(...); "after": fn(results, ...)) of the bank's function `name`.
   local function on(name, phase, fn)
@@ -197,7 +208,7 @@ do
         if VRFW.param.has(PB.KEY) then
           PB.dock = VRFW.param.get(PB.KEY)
           VRFW.param.clear(PB.KEY)
-          PB.on = type(PB.dock) == "number" and funcLuaCommand(3004482920) ~= 2
+          PB.on = type(PB.dock) == "number" and not PachangaStoryPlay()
         end
       end)
       if PB.on then
@@ -277,7 +288,7 @@ do
   on("UpdateTeamDockNoCommon", "after", function(_, a1, a2)
     if PB.on and type(a1) == "number" and type(a2) == "number" then
       pcall(function()
-        local p = funcLuaMenuCommand(1927054058, PB.FRAME, 0, 2160862211)
+        local p = funcLuaMenuCommand(1927054058, PB.FRAME, 0, VRFW.menu_keys.PRIM_DOCK_NUMBER)
         funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, PB.FRAME, 0, p, a1 - a2 + 1)
       end)
     end

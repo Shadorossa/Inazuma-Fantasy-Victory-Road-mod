@@ -1,3 +1,4 @@
+-- vrfw: memory_kb = 32768
 -- What luck does in a match: a keeper's critical catch rate and a special move's critical chance (options.toml [config.stat_effects]).
 
 local Rules = require "lib/training_rules"
@@ -19,15 +20,14 @@ local SETTINGS = nil       -- the config values, read once (false when one is mi
 local LUCK = {}            -- character handle -> luck, this match
 local LUCK_UNREAD = {}     -- actor handle -> true once his failed reading was logged, this match
 
--- the [config.stat_effects] values: the script name, the config key and the lowest value it takes
+-- the config values: the script name, the config key and the lowest value it takes (the luck cap of the critical
+-- chance is [config.critical]'s, beside the chance's base, multiplier and overall cap)
 local SETTING_KEYS = {
-  { "catch_base", "critical_catch_base_percent", 1 },
-  { "catch_per_luck", "critical_catch_per_luck", 0 },
-  { "catch_cap", "critical_catch_cap_percent", 0 },
-  { "crit_base", "move_critical_base_percent", 0 },
-  { "crit_per_luck", "move_critical_per_luck", 0 },
-  { "crit_cap", "move_critical_cap_percent", 0 },
-  { "crit_mult", "move_critical_power_multiplier", 0 },
+  { "catch_base", "stat_effects.critical_catch_base_percent", 1 },
+  { "catch_per_luck", "stat_effects.critical_catch_per_luck", 0 },
+  { "catch_cap", "stat_effects.critical_catch_cap_percent", 0 },
+  { "crit_per_luck", "stat_effects.move_critical_per_luck", 0 },
+  { "crit_luck_cap", "critical.luck_cap", 0 },
 }
 
 -- the config values, or nil when one is missing or out of range (logged once)
@@ -36,9 +36,9 @@ local function settings()
     SETTINGS = {}
     for _, k in ipairs(SETTING_KEYS) do
       local name, key, lowest = k[1], k[2], k[3]
-      local v = VRFW.config("stat_effects." .. key)
+      local v = VRFW.config(key)
       if type(v) ~= "number" or v ~= v or v < lowest then
-        warn(string.format("[config.stat_effects] %s = %s is missing or below %s: luck has no match effect", key, tostring(v), tostring(lowest)))
+        warn(string.format("[config] %s = %s is missing or below %s: luck has no match effect", key, tostring(v), tostring(lowest)))
         SETTINGS = false
         break
       end
@@ -125,13 +125,13 @@ VRFW.on("match:catch_check", function(ev)
   return { catch_mult = catch_percent(s, a.handle) / s.catch_base }
 end)
 
--- The critical stage of a special move's execution (docs/framework/rules.md section 3.7): the chance grows with the player's luck.
+-- The critical stage of a special move's execution (docs/framework/rules.md section 3.7): the player's luck adds chance
+-- points (Features/CriticalArchetype/Scripts/critical.lua answers the base, the multiplier and the overall cap).
 VRFW.on("match:crit_check", function(ev)
   local s = settings()
   local a = ev.actor
   if not s or not a or not a.handle then return nil end
-  local chance = math.max(0, math.min(s.crit_cap, s.crit_base + luck_of(a.handle) * s.crit_per_luck))
-  return { crit_chance = chance, crit_mult = s.crit_mult }
+  return { crit_chance = math.max(0, math.min(s.crit_luck_cap, luck_of(a.handle) * s.crit_per_luck)) }
 end)
 
 -- the own stats of every card, read here at load (kept between starts by VRFW.character.stats) so that the first catch or

@@ -1,32 +1,42 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "max_pe_plus"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Max_Pe_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff15"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "PE+"
-name.es = "PE+"
-name.fr = "PE+"
-name.de = "GP+"
-name.it = "PE+"
-name.pt = "PE+"
-name.ja = "ＧＰプラス"
-name.zh_hans = "GP+"
-name.zh_hant = "GP+"
-description.en = "Raises this player's max PE by 15%."
-description.es = "Aumenta un 15 % los PE máximos de este jugador."
-description.fr = "Augmente de 15 % les PE max. de ce joueur."
-description.de = "Erhöht die max. GP dieses Spielers um 15 %."
-description.it = "Aumenta del 15% i PE massimi di questo giocatore."
-description.pt = "Aumenta em 15% os PE máximos deste jogador."
-description.ja = "この選手の最大GPが１５％アップする"
-description.zh_hans = "该球员的最大GP提升15%"
-description.zh_hant = "該球員的最大GP提升15%"
+power = { min = 0, max = 0 }
+name = {
+  en = "PE+",
+  es = "PE+",
+  fr = "PE+",
+  de = "GP+",
+  it = "PE+",
+  pt = "PE+",
+  ja = "ＧＰプラス",
+  zh_hans = "GP+",
+  zh_hant = "GP+",
+}
+description = {
+  en = "Raises this player's max PE by 15%.",
+  es = "Aumenta un 15 % los PE máximos de este jugador.",
+  fr = "Augmente de 15 % les PE max. de ce joueur.",
+  de = "Erhöht die max. GP dieses Spielers um 15 %.",
+  it = "Aumenta del 15% i PE massimi di questo giocatore.",
+  pt = "Aumenta em 15% os PE máximos deste jogador.",
+  ja = "この選手の最大GPが１５％アップする",
+  zh_hans = "该球员的最大GP提升15%",
+  zh_hant = "該球員的最大GP提升15%",
+}
+
+# PE+
+[[add.rule]]
+if_option = "stamina_points"
+id = "talent_max_pe_plus"
+on = "VR.Event.Player_Tick"
+cooldown_s = 1
+do = { resource_max = { key = "VRFW.stamina", mult = "${config.talents.stat_books.mult}" } }

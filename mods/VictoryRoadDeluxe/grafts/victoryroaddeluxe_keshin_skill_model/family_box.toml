@@ -7,7 +7,7 @@
 # boxes' title row (the keshin card's `title_row` with text `title` on its page joint `title_page`, in style
 # `title_style`), its top left `title_at` px from the box's top left (x right, y up; the passive box's place against
 # its plate). Title texts (Keshin/Menus/family_box_texts.toml): `key` = «Familia: {1}» ({1} = the family's name, after
-# its icon), `paged_key` = «{1} · {2}/{3}» while there is more than one page (pages across every family).
+# its icon); the page shows by the dots under the cards ([family.dots]), not in the title (owner 2026-12-09).
 [family]
 description_gap = 10
 description = 120
@@ -21,7 +21,6 @@ title = "_text_page_title01"
 title_style = "fs_26_w_lc_2d0_001"
 title_at = [20, -12]
 key = "VictoryRoadDeluxe.SkillFamilyTitle"
-paged_key = "VictoryRoadDeluxe.SkillFamilyTitlePaged"
 
 # The L2 / R2 key glyphs beside the title while there is more than one page (owner 2026-12-08: «pon el L2 y R2 a la
 # izquierda y derecha de la familia»): the game's key glyph texts (VRFW.menu_keys GLYPH_FUNCL2 / GLYPH_FUNCR2) on the
@@ -55,6 +54,14 @@ pad = 14
 gap = 14
 row_gap = 10
 centre = [-9, 18.6]
+
+# The page dots under the cards while there is more than one page (owner 2026-12-09, mockup; VRFW.page_dots, its look
+# VRFW's [config.page_dots]): layer `layer` (object vrfw_page_dot, `count` instances: the ring and the dots), its row
+# centred in the box, `bottom` px over the box's bottom; the cards' rows keep `room` px free over the box's bottom for it.
+[family.dots]
+layer = "victoryroaddeluxe_skill_family_dots"
+room = 30
+bottom = 18
 
 # L2 / R2 turn the pages (input rows Keshin/Menus/family_box.toml, CMD_FUNCTION with argument `prev` / `next`).
 [family.paging]

@@ -1,0 +1,42 @@
+type = "VRFW.Character"
+
+# MF/FW · wind
+[[edit]]
+id = "VR.Character.Jude_Sharp@GO1"
+tags = ["brain", "veteran"]
+
+[edit.base]
+birthday = { month = 4, day = 14 }
+
+[edit.model]
+colours = { hair = "#947D47", face = "#F1B67C", iris = "#9D3234", skin = "#F1B67C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 289, control = 265, technique = 286, pressure = 213, physical = 169, intelligence = 274, agility = 173, freedom = 107 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Illusory_Ball" = 1,
+  "VR.Technique.Twin_Boost" = 1,
+  "VR.Technique.Inazuma_Break" = 1,
+  "VR.Technique.Death_Zone_2" = 55,
+}
+
+[edit.passive]
+name = {
+  en = "Voice on the Pitch",
+  es = "Voz en el campo",
+  fr = "Voix sur le terrain",
+  de = "Stimme auf dem Platz",
+  it = "Voce in campo",
+  pt = "Voz em campo",
+  ja = "フィールドの声",
+  zh_hans = "场上之声",
+  zh_hant = "場上之聲",
+}
+effects = { intelligence = "+2%", to = "team" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Strategist"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Strategist"

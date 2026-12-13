@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Nikolai_Gagarin"
+tags = ["captain", "speedster"]
+
+[edit.model]
+colours = { hair = "#B4B190", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
+
+[edit.param]
+stats = { kick = 270, control = 252, technique = 223, pressure = 176, physical = 182, intelligence = 198, agility = 205, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Frosticle" = 20,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Eternal_Blizzard" = 30,
+  "VR.Technique.Air_Ride" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Icy Breath",
+  es = "Aliento helado",
+  fr = "Souffle glacé",
+  de = "Eisiger Atem",
+  it = "Alito gelido",
+  pt = "Hálito gelado",
+  ja = "凍てつく吐息",
+  zh_hans = "冰冷吐息",
+  zh_hant = "冰冷吐息",
+}
+effects = { move_speed = "+5%", per = "storm_wolves" }

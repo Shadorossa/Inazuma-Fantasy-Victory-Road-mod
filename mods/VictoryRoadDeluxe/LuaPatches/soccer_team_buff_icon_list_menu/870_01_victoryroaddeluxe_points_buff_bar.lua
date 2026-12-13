@@ -121,7 +121,7 @@ end
 
 -- The drawing state of one layer (one instance per aura entry): what each instance was last sent.
 local function new_part(layer)
-  return { layer = layer, ready = {}, shown = {}, sprite = {}, rate = {}, slot = {} }
+  return { layer = layer, ready = {}, shown = {}, sprite = {}, rate = {}, slot = {}, loaded_at = {}, loaded = {} }
 end
 
 local BuffBar = {
@@ -188,24 +188,12 @@ local function aura_entries()
   return BuffBar.entries
 end
 
-local function share_of(current, max)
-  if type(current) ~= "number" or type(max) ~= "number" or max <= 0 then
-    return nil
-  end
-  local share = current / max
-  if share ~= share or share < 0 then
-    share = 0
-  end
-  return math.min(share, 1)
-end
-
 -- The pools' and the PE's menu feeds (VRFW.menu_feed, docs/framework/menu-event.md «Menu feeds»): the scripts send the
--- shares that run when they move, so a Step asks nobody. Taken at the first Step; nil = no feed reaches this VM (the
--- commands are asked instead).
-local FEED_POOLS, FEED_STAMINA = "VRFW.feed:VictoryRoadDeluxe.points_pools", "VRFW.feed:VictoryRoadDeluxe.points_stamina"
+-- shares that run when they move, so a Step asks nobody. Taken at the first Step; no feed: no pool or PE bar.
+local FEED_POOLS, FEED_STAMINA = "VictoryRoadDeluxe.points_pools", "VictoryRoadDeluxe.points_stamina"
 -- The Mix swap's waits (crates/vrfw/gameplay/matches/src/events/extra_slot/plates/swap.rs WAIT_FEED): handle, share.
-local FEED_WAIT = "VRFW.feed:VRFW.xslot.change_wait"
-local fed = nil                      -- { pools = { [handle] = { share, totem } }, stamina = { [handle] = share } }
+local FEED_WAIT = "VRFW.xslot.change_wait"
+local fed = { pools = {}, stamina = {} } -- { pools = { [handle] = { share, totem } }, stamina = { [handle] = share } }
 local waits = {}                     -- [handle] = the share of the wait done (1 = ready), from FEED_WAIT
 
 local function heard_pools(...)
@@ -229,53 +217,27 @@ end
 local function listen()
   if BuffBar.listened then return end
   BuffBar.listened = true
-  local events = VRFW.menu_event
-  if events == nil then return end
-  fed = { pools = {}, stamina = {} }
-  local owner = "VictoryRoadDeluxe.points_buff_bar@" .. tostring(fed):gsub("^table: ", "")
-  -- LATER: the subscription is kept and made once the loader's commands run (not a refusal)
-  local ok_pools, why_pools = events.on(FEED_POOLS, 0, owner .. ".pools", heard_pools)
-  local ok_stamina, why_stamina = events.on(FEED_STAMINA, 0, owner .. ".stamina", heard_stamina)
-  if not ((ok_pools or why_pools == events.LATER) and (ok_stamina or why_stamina == events.LATER)) then
-    fed = nil
-    log("no menu feed reaches this menu: the pools are asked every Step")
+  local events, tag = VRFW.menu_event, "VictoryRoadDeluxe.points_buff_bar"
+  local pools = events.listen(FEED_POOLS, tag .. ".pools", heard_pools)
+  if not (events.listen(FEED_STAMINA, tag .. ".stamina", heard_stamina) and pools) then
+    log("no menu feed reaches this menu: no pool or PE bar")
   end
-  local ok_wait, why_wait = events.on(FEED_WAIT, 0, owner .. ".waits", heard_waits)
-  if not (ok_wait or why_wait == events.LATER) then
-    log("no change wait feed (" .. tostring(why_wait) .. "): the change mode bar's blue half shows full")
+  if not events.listen(FEED_WAIT, tag .. ".waits", heard_waits) then
+    log("no change wait feed: the change mode bar's blue half shows full")
   end
 end
 
--- The PEG (or SP) pool's share and its resource look while it runs on the player, or nil: the pool answers whether it
--- is a totem's.
+-- The PEG (or SP) pool's share and its resource look while it runs on the player, from the pools' feed, or nil: the
+-- pool says whether it is a totem's.
 local function pool_of(handle)
-  if fed ~= nil then
-    local v = fed.pools[handle]
-    if v == nil then return nil end
-    return v.share, v.totem and BuffBar.looks.sp or BuffBar.looks.peg
-  end
-  local ok, current, max, active, _, _, _, totem = VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_POINTS_PEG, handle)
-  if ok ~= true or active ~= 1 then
-    return nil
-  end
-  local share = share_of(current, max)
-  if share == nil then
-    return nil
-  end
-  return share, totem == 1 and BuffBar.looks.sp or BuffBar.looks.peg
+  local v = fed.pools[handle]
+  if v == nil then return nil end
+  return v.share, v.totem and BuffBar.looks.sp or BuffBar.looks.peg
 end
 
--- The PE share while his miximax runs, or nil.
+-- The PE share while his miximax runs, from the PE feed, or nil.
 local function stamina_of(handle)
-  if fed ~= nil then
-    return fed.stamina[handle]
-  end
-  local command = VRFW.commands.VICTORYROADDELUXE_POINTS_STAMINA
-  local ok, current, max, _, on, _, _, _, _, _, miximax = VRFW.host.command(command, handle)
-  if ok ~= true or on ~= 1 or miximax ~= 1 then
-    return nil
-  end
-  return share_of(current, max)
+  return fed.stamina[handle]
 end
 
 -- The layer states come from the kept layer answers (VRFW.host.layers: asked once, again only after a layer command,
@@ -283,22 +245,40 @@ end
 -- IS_LAYER_VISIBLE every Step (owner rule 2026-11-29: no menu call loops).
 local layers = nil                   -- VRFW.host.layers, taken at the first Step (the graft loads before the host)
 
--- Opens a layer once; true once it is loaded. A loaded layer is not asked again until the kept answers change.
-local function layer_open(part)
-  if not layers.open(part.layer) then
-    part.ready, part.shown, part.sprite, part.rate, part.slot = {}, {}, {}, {}, {}
-    part.loaded_at = nil
-    menu(VRFW.commands.OPEN_LAYER, part.layer)
+-- What instance `instance` of `part` was last sent is forgotten (every instance when `instance` is not a number): the
+-- next Step sets it up and draws it again, once.
+local function forget_drawn(part, instance)
+  local kept = { part.ready, part.shown, part.sprite, part.rate, part.slot }
+  for _, list in ipairs(kept) do
+    if type(instance) == "number" then
+      list[instance] = nil
+    else
+      for k in pairs(list) do list[k] = nil end
+    end
+  end
+end
+
+-- Opens instance `instance` of a layer once; true once it is loaded. Each aura entry's instance is opened on its own:
+-- CMND_OPEN_LAYER without an instance opens only the first, so before 2026-12-10 only the first face got its bars
+-- (owner: two players with a summon, one PEG bar). A loaded instance is not asked again until a layer may have opened,
+-- closed or loaded (VRFW.host.layers.open_version): a show or hide does not count, and the game's Step hides its
+-- special tactics and technical combo tiles every frame, so keyed by VRFW.host.layers.version this asked
+-- CMND_IS_LOADING_LAYER for every part of every entry on every frame (~1,200 a second, owner log 2026-12-11).
+local function layer_open(part, instance)
+  if not layers.open(part.layer, instance) then
+    forget_drawn(part, instance)
+    part.loaded_at[instance] = nil
+    menu(VRFW.commands.OPEN_LAYER, part.layer, instance)
     return false
   end
-  local version = layers.version()
-  if version ~= nil and part.loaded_at == version then
+  local version = layers.open_version()
+  if version ~= nil and part.loaded_at[instance] == version then
     return true
   end
-  if menu(VRFW.commands.IS_LOADING_LAYER, part.layer) == true then
+  if menu(VRFW.commands.IS_LOADING_LAYER, part.layer, instance) == true then
     return false
   end
-  part.loaded_at = version
+  part.loaded_at[instance] = version
   return true
 end
 
@@ -473,40 +453,27 @@ local function rows()
   return BuffBar.rows
 end
 
--- True once every row's layers are loaded. A row's other layers (its icon, the change bar's red half) open and close
--- with its bar (one layer group, the same flags), so only the bars are asked each Step; another layer is asked again
--- only after its bar was found not ready.
-local function rows_open(all)
+-- True once instance `instance` of every row's layers is loaded. A row's other layers (its icon, the change bar's red
+-- half) open and close with its bar (one layer group, the same flags), so only the bars are asked each Step; another
+-- layer is asked again only after its bar was found not ready.
+local function rows_open(all, instance)
   local open = true
   for _, row in pairs(all) do
-    local bar_open = layer_open(row.bar)
+    local bar_open = layer_open(row.bar, instance)
     open = open and bar_open
     for key, part in pairs(row) do
       if key ~= "bar" then
         if not bar_open then
-          part.loaded = false
+          part.loaded[instance] = false
         end
-        if not part.loaded then
-          part.loaded = layer_open(part)
-          open = open and part.loaded
+        if not part.loaded[instance] then
+          part.loaded[instance] = layer_open(part, instance)
+          open = open and part.loaded[instance]
         end
       end
     end
   end
   return open
-end
-
--- What instance `instance` of `part` was last sent is forgotten (every instance when `instance` is not a number): the
--- next Step sets it up and draws it again, once.
-local function forget_drawn(part, instance)
-  local kept = { part.ready, part.shown, part.sprite, part.rate, part.slot }
-  for _, list in ipairs(kept) do
-    if type(instance) == "number" then
-      list[instance] = nil
-    else
-      for k in pairs(list) do list[k] = nil end
-    end
-  end
 end
 
 -- A layer id as an unsigned CRC-32 (the callbacks and the graft tables may give either sign), or nil.
@@ -602,6 +569,24 @@ local function listen_layers()
   end, "VictoryRoadDeluxe.points_buff_bar", { menu = true })
 end
 
+-- Draws the bars of aura entry `entry` on instance `instance` of the rows' layers.
+local function step_entry(all, entry, instance)
+  local L, looks = BuffBar.L, BuffBar.looks
+  local handle = entry and entry.auraCharaHdl or 0
+  local stamina, pool, pool_look, wait, time
+  if handle ~= 0 and layers.open(L.portrait_layer, instance) and layers.shown(L.portrait_layer, instance) then
+    stamina = stamina_of(handle)
+    pool, pool_look = pool_of(handle)
+    if entry.auraAttr == L.mode_change_attr then
+      wait, time = waits[handle] or 1, BuffBar.time_left[handle] or 1
+    end
+  end
+  local slot = draw_row(all.pe, instance, 0, stamina, looks.pe, L.pe_atlas, L.fill_pe)
+  slot = draw_row(all.peg, instance, slot, pool, pool_look, L.atlas, pool_look and pool_look.fill_sprite)
+  draw_change(all.change, instance, slot, wait, time)
+  draw_ring(instance, handle, pool ~= nil or wait ~= nil)
+end
+
 local function step()
   if BuffBar.failed then
     return
@@ -613,26 +598,12 @@ local function step()
   if entries == nil then
     return
   end
-  local L, looks, all = BuffBar.L, BuffBar.looks, rows()
-  if not rows_open(all) then
-    return
-  end
-  local count = layers.count(all.peg.bar.layer)
-  for instance = 0, count - 1 do
-    local entry = entries[instance + 1]
-    local handle = entry and entry.auraCharaHdl or 0
-    local stamina, pool, pool_look, wait, time
-    if handle ~= 0 and layers.open(L.portrait_layer, instance) and layers.shown(L.portrait_layer, instance) then
-      stamina = stamina_of(handle)
-      pool, pool_look = pool_of(handle)
-      if entry.auraAttr == L.mode_change_attr then
-        wait, time = waits[handle] or 1, BuffBar.time_left[handle] or 1
-      end
+  local all = rows()
+  -- one instance of every part per aura entry of the game's list (its icon instance carries it)
+  for instance = 0, #entries - 1 do
+    if rows_open(all, instance) then
+      step_entry(all, entries[instance + 1], instance)
     end
-    local slot = draw_row(all.pe, instance, 0, stamina, looks.pe, L.pe_atlas, L.fill_pe)
-    slot = draw_row(all.peg, instance, slot, pool, pool_look, L.atlas, pool_look and pool_look.fill_sprite)
-    draw_change(all.change, instance, slot, wait, time)
-    draw_ring(instance, handle, pool ~= nil or wait ~= nil)
   end
 end
 

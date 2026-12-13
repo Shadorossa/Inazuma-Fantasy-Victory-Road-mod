@@ -1,3 +1,6 @@
+-- vrfw: budget = 2000000, memory_kb = 32768
+-- The player page's script: its settings, the Luck it shows and the match model's capture binding (player_page.lua).
+-- player_page.lua reads the own stats of every card at load (VRFW.character.stats): more than the default 8 MB.
 -- The player page's script commands (Features/PlayerPage/player_page.toml): the page settings of the mod's options.toml
 -- [config.player_page], the Luck the ATRIBUTOS page shows and the binding of the match model's capture quad.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}

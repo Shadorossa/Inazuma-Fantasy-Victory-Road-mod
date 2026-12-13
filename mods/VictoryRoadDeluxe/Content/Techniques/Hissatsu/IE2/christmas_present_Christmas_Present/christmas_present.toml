@@ -1,34 +1,37 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Regalo de Navidad / Christmas Present (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
 # who00390, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/christmas_present.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
 [[add]]
-id = "christmas_present"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "who00390"
+id = "Christmas_Present"
+base = "VR.Technique.Mole_Shuffle"
+growth_type = "plus_x"
 manual = true
 element = "wind"
-name.en = "Christmas Present"
-name.es = "Regalo de Navidad"
-name.fr = "Cadeau de Noël"
-name.de = "Weihnachtsgeschenk"
-name.it = "Regalo di Natale"
-name.pt = "Presente de Natal"
-name.ja = "クリスマスプレゼント"
-name.zh_hans = "圣诞礼物"
-name.zh_hant = "聖誕禮物"
-description.en = "Hide the ball among Christmas presents\nand hop away happily with it."
-description.es = "Esconde el balón entre regalos de Navidad\ny escápate dando saltitos de alegría."
-description.fr = "Cache le ballon parmi les cadeaux de Noël\net file en sautillant de joie."
-description.de = "Versteck den Ball zwischen Geschenken\nund hüpf fröhlich davon."
-description.it = "Nascondi il pallone tra i regali di Natale\ne scappa saltellando di gioia."
-description.pt = "Esconda a bola entre presentes de Natal\ne fuja dando pulinhos de alegria."
-description.ja = "プレゼントの中にボールを隠し\n楽しく跳ねながら抜き去る！"
-description.zh_hans = "把球藏进圣诞礼物中，\n欢快地蹦跳着突破。"
-description.zh_hant = "把球藏進聖誕禮物中，\n歡快地蹦跳著突破。"
+name = {
+  en = "Christmas Present",
+  es = "Regalo de Navidad",
+  fr = "Cadeau de Noël",
+  de = "Weihnachtsgeschenk",
+  it = "Regalo di Natale",
+  pt = "Presente de Natal",
+  ja = "クリスマスプレゼント",
+  zh_hans = "圣诞礼物",
+  zh_hant = "聖誕禮物",
+}
+description = {
+  en = "Hide the ball among Christmas presents\nand hop away happily with it.",
+  es = "Esconde el balón entre regalos de Navidad\ny escápate dando saltitos de alegría.",
+  fr = "Cache le ballon parmi les cadeaux de Noël\net file en sautillant de joie.",
+  de = "Versteck den Ball zwischen Geschenken\nund hüpf fröhlich davon.",
+  it = "Nascondi il pallone tra i regali di Natale\ne scappa saltellando di gioia.",
+  pt = "Esconda a bola entre presentes de Natal\ne fuja dando pulinhos de alegria.",
+  ja = "プレゼントの中にボールを隠し\n楽しく跳ねながら抜き去る！",
+  zh_hans = "把球藏进圣诞礼物中，\n欢快地蹦跳着突破。",
+  zh_hant = "把球藏進聖誕禮物中，\n歡快地蹦跳著突破。",
+}
 
 [add.animation]
 telop = "christmas_present"
@@ -45,3 +48,22 @@ id = "ev61_80953"
 clips = [
   { cut = "c0050", actor = "s01", glb = "./Animations/christmas_present/c000101.glb", action = "happy_hop", armature = "c000101", fit = "hold" },
 ]
+
+[[add.effect]]
+
+[add.effect.colors]
+eff_101380_46 = { brightness = 0.1, colorize = 0.8, contrast = 3.0, gamma = 3.0, hue = 215.0, saturation = 2.0 }
+eff_101380_47 = { gradient = [[0.0, 0.02, 0.1, 0.3], [0.55, 0.35, 0.75, 1.0], [1.0, 0.92, 0.98, 1.0]], value = 0.6 }
+keeperhit = { gradient = [[0.0, 0.02, 0.1, 0.3], [0.55, 0.35, 0.75, 1.0], [1.0, 0.92, 0.98, 1.0]], pieces = ["eff_101380_26", "KeeperHit_00", "KeeperHit_01", "KeeperHit_02"] }
+
+[[add.effect]]
+object = "data/common/chr/_waza/ev61_00390/ev61_00390.objbin"
+id = "ev61_003nz"
+
+[add.effect.mesh]
+glb = "Effects/meshes/ev61_00390.glb"
+scale = 1.5
+up = "z"
+
+[add.effect.colors]
+spm = { image = "Effects/textures/ev61_00390_10.png", pieces = ["texture:ev61_00390_10", "ev61_00390_10spm"] }

@@ -1,3 +1,5 @@
+-- vrfw: read_order = "MoveCard"
+-- The move card's data commands (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md): every top-level .lua is an entry script.
 -- The move card's data (graft victoryroaddeluxe_move_card): the technique families of a move and the sentences of the
 -- technique passive rules that describe it, read from the started rules (VRFW.rule_texts: a new move that takes its
 -- base's rules gets their sentences; docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).

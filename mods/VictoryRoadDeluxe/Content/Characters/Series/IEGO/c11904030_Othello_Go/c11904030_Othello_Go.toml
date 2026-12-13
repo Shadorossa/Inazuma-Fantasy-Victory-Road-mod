@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Othello_Go"
+tags = ["rebel", "veteran"]
+
+[edit.model]
+colours = { hair = "#484783", face = "#F1B67C", iris = "", skin = "#F1B67C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 252, control = 254, technique = 235, pressure = 192, physical = 178, intelligence = 198, agility = 161, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dark_Tornado" = 13,
+  "VR.Technique.Elemental_Destroyer" = 20,
+  "VR.Technique.Warp_Step" = 30,
+  "VR.Technique.Zero_Magnum" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Silk Cape",
+  es = "Capa de seda",
+  fr = "Cape de soie",
+  de = "Seidenumhang",
+  it = "Mantello di seta",
+  pt = "Capa de seda",
+  ja = "絹のマント",
+  zh_hans = "丝绸斗篷",
+  zh_hant = "絲綢斗篷",
+}
+effects = { dribble_power = "+5%", if = { score = "winning" } }

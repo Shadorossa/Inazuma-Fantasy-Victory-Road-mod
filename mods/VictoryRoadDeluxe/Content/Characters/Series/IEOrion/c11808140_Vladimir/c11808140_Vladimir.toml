@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Vladimir"
+tags = ["wall", "veteran"]
+
+[edit.model]
+colours = { hair = "#484349", face = "#FDC7A1", iris = "#5B6A6F", skin = "#FDC7A1" }
+
+[edit.param]
+stats = { kick = 217, control = 170, technique = 155, pressure = 239, physical = 203, intelligence = 234, agility = 205, freedom = 144 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ozone_Flayer" = 13,
+  "VR.Technique.Frosticle" = 20,
+  "VR.Technique.Off_Balance_Pisa_Kick" = 30,
+  "VR.Technique.Phalanx" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Sentinel of the Realm",
+  es = "Centinela del reino",
+  fr = "Sentinelle du royaume",
+  de = "Wächter des Reiches",
+  it = "Sentinella del regno",
+  pt = "Sentinela do reino",
+  ja = "王国の番人",
+  zh_hans = "王国哨兵",
+  zh_hant = "王國哨兵",
+}
+effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

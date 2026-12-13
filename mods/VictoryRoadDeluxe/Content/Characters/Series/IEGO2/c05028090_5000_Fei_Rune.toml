@@ -1,31 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "c05028090_5000"
+id = "VR.Character.Fei_Rune@GO2_5"
 
-[[edit.cards]]
-id = "c05028090_5000"
+[edit.model]
+colours = { hair = "#3089EF", face = "#C9966B", iris = "#2A98A9", skin = "#C9966B" }
 
-moves = [
-    { move = "whs01940", level = 7 },                       # Bouncing Bunny
-    { move = "who00810", level = 13 },                      # Dance on Air
-    { move = "whd00790", level = 40 },                      # Ozone Flayer
-    { move = "whs02190", level = 52 },                      # Splitting Hares
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = "wks00760", level = 1 },                       # Sir Rabby
-  ]
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05028090_5000"
-hair = "#3089EF"
-face = "#C9966B"
-iris = "#2A98A9"
-skin = "#C9966B"
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bunny" = 7,
+  "VR.Technique.Dance_On_Air" = 13,
+  "VR.Technique.Ozone_Flayer" = 40,
+  "VR.Technique.Splitting_Hares" = 52,
+}
+spirit = { "VR.Keshin.Sir_Rabby" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }

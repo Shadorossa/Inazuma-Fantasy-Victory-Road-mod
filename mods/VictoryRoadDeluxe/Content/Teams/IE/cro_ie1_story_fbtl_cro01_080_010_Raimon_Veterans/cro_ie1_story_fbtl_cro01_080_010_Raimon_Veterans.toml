@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_0800"
-key = "evt_te_497803"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_080_010"
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whk00010 = 1, whk00210 = 1, whk00220 = 88, whs00380 = 99 }  # God Hand, Blazing Knuckle, Majin the Hand, Inazuma Break
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whs00370 = 1, whd00070 = 1, who00080 = 1, whs00230 = 45, whs00010 = 60 }  # Fire Rooster, Cyclone, Zigzag Spark, Psycho Shot, Inazuma Drop
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00130 = 1, whs00290 = 39, whs00370 = 200, whs00120 = 72 }  # Spinning Cut, Kung Fu Header, Fire Rooster, Snake Shot
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00070 = 1, whs00270 = 42, whs00060 = 200, whs00350 = 65 }  # Cyclone, Utter Gutsiness Bat, Dragon Crash, Dragon Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00210 = 1, whd00140 = 1, whs00070 = 37, who00010 = 68 }  # Blade Attack, Defence Scan, Grenade Shot, Clone Faker
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00080 = 1, whs00270 = 1, whd00210 = 34, whk00150 = 49 }  # Zigzag Spark, Utter Gutsiness Bat, Blade Attack, Rocket Kobushi
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00210 = 1, whd00130 = 34, whs00020 = 38, whd00190 = 88 }  # Cross Drive, Spinning Cut, Twin Boost, Divine Stamp
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00240 = 1, whs00210 = 1, whk00040 = 40, who00040 = 61 }  # Magic, Cross Drive, Shot Pocket, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { who00080 = 1, whs00170 = 1, who00210 = 44, whd00220 = 72 }  # Zigzag Spark, Dynamite Shot, Foul Offence, About Face
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00090 = 1, whs00010 = 1, whd00050 = 45, whs00310 = 79 }  # Phantom Shot, Inazuma Drop, Quick Draw, Divine Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whd00010 = 1, whs00370 = 1, whs00030 = 1, who00070 = 38 }  # The Wall, Fire Rooster, Fire Tornado, Scorching Tackle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00210 = 1, who00100 = 34, who00130 = 51, whd00090 = 80 }  # Blade Attack, Black Magic, Attack Scan, Shadow Stitch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00210 = 1, whs00290 = 34, whs00160 = 46, whk00130 = 72 }  # Blade Attack, Kung Fu Header, Clone Shot, Wood Chopper
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00030 = 1, whs00360 = 38, who00170 = 49, who00150 = 75 }  # Whirlwind Twister, Dirt Ball, Mole Fake, Boost Glider
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00210 = 34, whd00220 = 54, who00120 = 70 }  # Killer Slide, Foul Offence, About Face, Poison Fog
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00080 = 1, whd00030 = 1, whd00110 = 42, whk00190 = 69 }  # Zigzag Spark, Coil Turn, Horn Train, Killer Blade
+based_on = "VR.Team.Raimon_Veterans"
+changes = [
+  { card = "VR.Character.Seymour_Hillman@IE1", level = "+10", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Majin_The_Hand" = 88, "VR.Technique.Inazuma_Break" = 99 } },
+  { card = "VR.Character.Charles_Island@IE1", level = "+8", techniques = { "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Psycho_Shot" = 45, "VR.Technique.Inazuma_Drop" = 60 } },
+  { card = "VR.Character.Garret_Hairtown@IE1", level = "+0", techniques = { "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Kung_Fu_Header" = 39, "VR.Technique.Fire_Rooster" = 200, "VR.Technique.Snake_Shot" = 72 } },
+  { card = "VR.Character.Arthur_Sweet@IE1", level = "+0", techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 42, "VR.Technique.Dragon_Crash" = 200, "VR.Technique.Dragon_Tornado" = 65 } },
+  { card = "VR.Character.Peter_Mildred@IE1", level = "+0", techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Grenade_Shot" = 37, "VR.Technique.Clone_Faker" = 68 } },
+  { card = "VR.Character.Josh_Nathaniel@IE1", level = "+0", techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Blade_Attack" = 34, "VR.Technique.Rocket_Kobushi" = 49 } },
+  { card = "VR.Character.Edward_Gladstone@IE1", level = "+0", techniques = { "VR.Technique.Cross_Drive" = 1, "VR.Technique.Spinning_Cut" = 34, "VR.Technique.Twin_Boost" = 38, "VR.Technique.Divine_Stamp" = 88 } },
+  { card = "VR.Character.Tyler_Thomas@IE1", level = "+0", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.Cross_Drive" = 1, "VR.Technique.Shot_Pocket" = 40, "VR.Technique.Illusory_Ball" = 61 } },
+  { card = "VR.Character.Ian_Suffolk@IE1", level = "+6", techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Technique.Foul_Offence" = 44, "VR.Technique.About_Face" = 72 } },
+  { card = "VR.Character.Joseph_Yosemite@IE1", level = "+0", techniques = { "VR.Technique.Phantom_Shot" = 1, "VR.Technique.Inazuma_Drop" = 1, "VR.Technique.Quick_Draw" = 45, "VR.Technique.Divine_Arrows" = 79 } },
+  { card = "VR.Character.Constant_Builder@IE1", level = "+8", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Scorching_Tackle" = 38 } },
+  { card = "VR.Character.Ted_Poe", level = "+0", techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Black_Magic" = 34, "VR.Technique.Attack_Scan" = 51, "VR.Technique.Shadow_Stitch" = 80 } },
+  { card = "VR.Character.Marshall_Heart", level = "+0", techniques = { "VR.Technique.Blade_Attack" = 1, "VR.Technique.Kung_Fu_Header" = 34, "VR.Technique.Clone_Shot" = 46, "VR.Technique.Wood_Chopper" = 72 } },
+  { card = "VR.Character.Dom_Foreman", level = "+0", techniques = { "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Dirt_Ball" = 38, "VR.Technique.Mole_Fake" = 49, "VR.Technique.Boost_Glider" = 75 } },
+  { card = "VR.Character.Slot_Machines", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Foul_Offence" = 34, "VR.Technique.About_Face" = 54, "VR.Technique.Poison_Fog" = 70 } },
+  { card = "VR.Character.Bill_Steakspear", level = "+0", techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Coil_Turn" = 1, "VR.Technique.Horn_Train" = 42, "VR.Technique.Killer_Blade" = 69 } },
+]

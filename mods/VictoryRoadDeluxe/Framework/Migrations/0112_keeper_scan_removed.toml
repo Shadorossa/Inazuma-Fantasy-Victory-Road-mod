@@ -5,8 +5,7 @@ type = "VRFW.Framework.Migration"
 # `VictoryRoadDeluxe.keeper_scan#key`: each stored copy becomes 0, an empty usable slot and no learned move.
 # The registry keeps the number, so the id is never given to another move.
 # Builds and dock records hold moves inside encoded texts, which no step rewrites; the skill board's sweep of moves that
-# no longer exist empties them at the next save. A copy of its manual still in the bag names no move now.
-schema = 1
+# no longer exist empties them at the next save. Its manual leaves the bag in 0113 (game save).
 number = 112
 id = "VictoryRoadDeluxe.keeper_scan_removed"
 description = "The removed move Keeper Scan leaves the skill boards: its move slots are empty again and it is no longer learned"

@@ -1,93 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_1700_bb"
 name_text = "ragnah"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s19g001"
+stadium_fallback = "VR.Stadium.Ragnarok_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx"
-tactics = ["wht30160", "wht30210", "wht30130"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s19g001", image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx", image_name = "ev_bb_s19g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_1700"]
-roster = "exact"
+tactics = ["VR.Technique.Twin_Wings", "VR.Technique.3D_Reflector", "VR.Technique.Dark_Thunder"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Ragnarok_Stadium", image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx", image_name = "ev_bb_s19g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Ragnah"]
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "go2_1700_kit"
-emblem = "em050213"
+emblem = "VR.Crest.Ragnah"
 skills = []
-stadium = "s19g001"
-
-[[add.member]]
-card = "c05023210"
-moves = { whk01020 = 1, whd00820 = 1, whk00880 = 1, wkk00940 = 1 }  # Negative Feedback, Slice and Dice, Capable Hands, Arges
-
-[[add.member]]
-card = "c05023220"
-moves = { whd01140 = 1, whs02480 = 1, whd00010 = 1, whd00910 = 1, wkd00920 = 1 }  # Particle Accelerator, Bicycle Slash, The Wall, Wall of Atlantis, Raiden
-
-[[add.member]]
-card = "c05023230"
-moves = { whd01140 = 1, whd01000 = 1, who00960 = 1, whd00730 = 1, wkd00270 = 1 }  # Particle Accelerator, Tesla Coil, Guided Collide, Hunter's Net, Trigger
-
-[[add.member]]
-card = "c05023240"
-moves = { whd01140 = 1, whd00500 = 1, who00720 = 1, wkd00710 = 1 }  # Particle Accelerator, Whirlwind Force, Dragster, Jagwarrior
-
-[[add.member]]
-card = "c05023250"
-moves = { who00980 = 1, who01190 = 1, whs02530 = 1, who00970 = 1, wko00900 = 1 }  # Eye of the Storm, Low Scythe Slice, Bubble Trouble, Transporter Device, Qinglong
-
-[[add.member]]
-slot = 7
-card = "c05023260"
-number = 6
-moves = { who00980 = 1, whd01270 = 1, whs02060 = 1, who00770 = 1, wko00470 = 1 }  # Eye of the Storm, Maestro's Call, Cupid's Arrow, Pyroclastic, Sirena
-
-[[add.member]]
-slot = 5
-card = "c05023270"
-number = 7
-moves = { who00980 = 1, whs00030 = 1, whs01180 = 1, who00430 = 1, wko00680 = 1 }  # Eye of the Storm, Fire Tornado, Fireball Screw, Southern Cross, Lycaon
-
-[[add.member]]
-card = "c05022880"
-number = 8
-moves = { whs02320 = 1, who00530 = 1, whd00280 = 1, whd00790 = 1, wks00780 = 1 }  # No Future, Wind God's Dance, The Tower, Ozone Flayer, The Lovers♀
-
-[[add.member]]
-slot = 8
-card = "c05022890"
-moves = { whs02320 = 1, whd00840 = 1, who00790 = 1, whd01040 = 1, wks00980 = 1 }  # No Future, Spatial Portal, Criss-Cross, Asterocks, The Lovers♂
-
-[[add.member]]
-card = "c05023300"
-captain = true
-moves = { whs02230 = 1, who01070 = 1, who00980 = 1, whs01700 = 1, wks00800 = 1, wmm00180 = 1 }  # Shell Burst, Decoy Deploy, Eye of the Storm, Triple Threat, Evera, Mix 'n' Match: S Gene
-
-[[add.member]]
-card = "c05023310"
-moves = { whs01400 = 1, who00940 = 1, whs01710 = 1, whs00930 = 1, wko00930 = 1 }  # Doom Spear, Spin Out, Snowstorm Leopard, Northern Impact, Khmet
-
-[[add.member]]
-card = "c05023320"
-moves = { whk01020 = 1, whk00780 = 1, whk01210 = 1, whk00750 = 1, wkk00770 = 1 }  # Negative Feedback, Whip Crack, Burnout Burst, Fingers of Gaia, Atlanticus
-
-[[add.member]]
-card = "c05023330"
-moves = { whd01140 = 1, who00680 = 1, whd00780 = 1, whd00750 = 1, wkd00670 = 1 }  # Particle Accelerator, Log Roll, Cyclone Sprint, Whirlpool, Xuanwu
-
-[[add.member]]
-card = "c05023340"
-moves = { who00980 = 1, who01230 = 1, whs02060 = 1, who00800 = 1, wko00810 = 1 }  # Eye of the Storm, Magmire, Cupid's Arrow, Ball Lightning, Dire Wolf
-
-[[add.member]]
-card = "c05023350"
-moves = { who00980 = 1, whs01950 = 1, whd00240 = 1, who00750 = 1, wko00640 = 1, wap01004 = 1 }  # Eye of the Storm, Spin Meister, Land of Ice, Frosticle, Sickle Weasel, Elemental Catalyst
-
-[[add.member]]
-card = "c05023360"
-moves = { whs02070 = 1, whs02460 = 1, whd00890 = 1, whs01650 = 1 }  # Gigaton Head, Driving Header, Great Wall, Sidewinder
+stadium = "VR.Stadium.Ragnarok_Stadium"
+captain = "VR.Character.Simeon_Ayp@GO2"
+members = [
+  { card = "VR.Character.Hippos_Kohlt@GO2", techniques = { "VR.Technique.Negative_Feedback" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Capable_Hands" = 1, "VR.Keshin.Arges" = 1 } },
+  { card = "VR.Character.Anas_Eidah", techniques = { "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Bicycle_Slash" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Keshin.Raiden" = 1 } },
+  { card = "VR.Character.Djung_Hamstah@GO2", techniques = { "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Guided_Collide" = 1, "VR.Technique.Hunters_Net" = 1, "VR.Keshin.Trigger" = 1 } },
+  { card = "VR.Character.Ewa_Mouton", techniques = { "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Dragster" = 1, "VR.Keshin.Jagwarrior" = 1 } },
+  { card = "VR.Character.Sus_Swihn", techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.Bubble_Trouble" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Keshin.Qinglong" = 1 } },
+  { card = "VR.Character.Katya_Felis@GO2", slot = 7, number = 6, techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Maestros_Call" = 1, "VR.Technique.Cupids_Arrow" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Keshin.Sirena" = 1 } },
+  { card = "VR.Character.Macah_Psitta", slot = 5, number = 7, techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Fireball_Screw" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Keshin.Lycaon" = 1 } },
+  { card = "VR.Character.Mehr@GO2", number = 8, techniques = { "VR.Technique.No_Future" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.The_Tower" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Keshin.The_Lovers_Female" = 1 } },
+  { card = "VR.Character.Ghiris@GO2", slot = 8, techniques = { "VR.Technique.No_Future" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Criss_Cross" = 1, "VR.Technique.Asterocks" = 1, "VR.Keshin.The_Lovers_Male" = 1 } },
+  { card = "VR.Character.Simeon_Ayp@GO2", techniques = { "VR.Technique.Shell_Burst" = 1, "VR.Technique.Decoy_Deploy" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Triple_Threat" = 1, "VR.Keshin.Evera" = 1, "VR.Miximax.Mix_N_Match_S_Gene" = 1 } },
+  { card = "VR.Character.Kyon_Canis@GO2", techniques = { "VR.Technique.Doom_Spear" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Snowstorm_Leopard" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Keshin.Khmet" = 1 } },
+  { card = "VR.Character.Siid_Sinapis", techniques = { "VR.Technique.Negative_Feedback" = 1, "VR.Technique.Whip_Crack" = 1, "VR.Technique.Burnout_Burst" = 1, "VR.Technique.Fingers_Of_Gaia" = 1, "VR.Keshin.Atlanticus" = 1 } },
+  { card = "VR.Character.Pelta_Chincha", techniques = { "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Log_Roll" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Whirlpool" = 1, "VR.Keshin.Xuanwu" = 1 } },
+  { card = "VR.Character.Folie_Vora", techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Magmire" = 1, "VR.Technique.Cupids_Arrow" = 1, "VR.Technique.Ball_Lightning" = 1, "VR.Keshin.Dire_Wolf" = 1 } },
+  { card = "VR.Character.Lieva_Snoshu", techniques = { "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Technique.Spin_Meister" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Frosticle" = 1, "VR.Keshin.Sickle_Weasel" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Russo_Rosmarus", techniques = { "VR.Technique.Gigaton_Head" = 1, "VR.Technique.Driving_Header" = 1, "VR.Technique.Great_Wall" = 1, "VR.Technique.Sidewinder" = 1 } },
+]

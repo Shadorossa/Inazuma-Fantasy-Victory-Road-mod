@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000
+-- The special move levels: uses, the level items and the grades the match plays (the files of hissatsu_levels\ are its libraries).
+-- one chara:moves_written call queues every list the book's walk after a load wrote (thousands of players): the widest budget
 -- Special move levels, always on: moves gain grades only by uses (performed or won, by family) and by the level items (never by
 -- board copies, retail levels ignored), never on the vanilla slot, and the grades reach the saved lists and the match (docs/plans/mods/victoryroaddeluxe-hissatsu-port.md).
 
@@ -46,23 +49,24 @@ function VictoryRoadDeluxe.HissatsuLevels.Banner(skill)
   return true, g
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS() -> raise item, last grade item, last grade by use, last grade, retired raise item
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS() -> raise item, last grade item, last grade by use, last grade
 function VictoryRoadDeluxe.HissatsuLevels.Items()
-  if not Grades then return 0, 0, 0, 0, 0 end
-  return S.raise_item, S.last_grade_item, Grades.use_cap(), S.rank_max, S.retired_raise_item
+  if not Grades then return 0, 0, 0, 0 end
+  return S.raise_item, S.last_grade_item, Grades.use_cap(), S.rank_max
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, item, apply) -> answer, old grade, new grade, items it takes
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, item, apply) -> answer, old grade, new grade, items it takes,
+-- the move's uses before
 function VictoryRoadDeluxe.HissatsuLevels.UseItem(hdl, skill, item, apply)
-  if not Levels then return NOT_READY, 0, 0, 0 end
+  if not Levels then return NOT_READY, 0, 0, 0, 0 end
   return Levels.use_item(hdl, skill, item, apply)
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(item, grade) -> answer, new grade, items it takes: what the item does to a
--- move at that grade
-function VictoryRoadDeluxe.HissatsuLevels.ItemAt(item, grade)
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(item, grade[, uses]) -> answer, new grade, items it takes: what the item
+-- does to a move at that grade with that many uses (none: the grade's threshold)
+function VictoryRoadDeluxe.HissatsuLevels.ItemAt(item, grade, uses)
   if not Levels then return NOT_READY, 0, 0 end
-  return Levels.item_target(u32(tonumber(item) or 0), tonumber(grade) or 0)
+  return Levels.item_target(u32(tonumber(item) or 0), tonumber(grade) or 0, tonumber(uses))
 end
 
 -- CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR(grade) -> r, g, b 0..255, nil when none is declared
@@ -78,7 +82,8 @@ end
 -- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, kind, value, text, shown, item, cost } },
 -- lowest level first (level = grade, 0..5); kind "recast" (the recast growth in percent) or "cutin" (from that grade on
 -- the move plays move `value`'s cut-in); on the recast row, item = the level item that gives that grade and cost = how
--- many of it the level-up takes (levels.lua item_of / item_cost, what the skill board spends)
+-- many of it the level-up takes from the grade before's threshold (levels.lua item_of / item_cost; the skill board
+-- spends only the uses a move still misses)
 function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
   move = u32(tonumber(move) or 0)
   local out = { count = 0 }
@@ -159,8 +164,8 @@ local function start()
     Store.on_save()
     return nil
   end)
-  info(string.format("on: levels by use (performed or won, by family) up to +%d, last grade +%d by item; uses count nothing while [%s]; last grade in a match while [%s]",
-    Grades.use_cap(), S.rank_max, Rules.describe("no_rank_up_states"), Rules.describe("max_grade_states")))
+  info(string.format("on: levels by use (performed or won, by family) up to +%d, last grade +%d by item; uses count nothing in [%s] and while [%s]; last grade in a match while [%s]",
+    Grades.use_cap(), S.rank_max, Rules.describe("no_rank_up_modes"), Rules.describe("no_rank_up_states"), Rules.describe("max_grade_states")))
 end
 
 if not S then
@@ -168,6 +173,8 @@ if not S then
 elseif Records.missing then
   err("special move levels off: the game profile has no " .. tostring(Records.missing))
 else
+  -- the levels keep every grade, the cards' starting grades too (store.lua take_starting): the framework raises none
+  VRFW.move_grades.take_over()
   VRFW.auras.load()
   start()
 end

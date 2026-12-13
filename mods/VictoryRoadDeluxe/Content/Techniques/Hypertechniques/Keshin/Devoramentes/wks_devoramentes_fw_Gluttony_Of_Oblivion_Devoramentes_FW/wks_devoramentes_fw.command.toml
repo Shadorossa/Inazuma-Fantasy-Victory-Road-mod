@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+# The FW variant of Devoramentes: its command (a copy of the Plasma Shadow variant of its position); its armour transform
+# is wks_devoramentes_fw.toml beside this file, its technique, banners and events ../techniques.toml.
+# aura_chara = me000010 (its chara_base and chara_model rows are the game's); no owner: it gets a manual item.
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wks_devoramentes_fw"
+from = "VR.Keshin.Plasma_Shadow_Sh"  # Plasma Shadow TI
+manual = true
+technique = "VictoryRoadDeluxe.Technique.Devoramentes_Abyss"
+name = {
+  en = "Gluttony of Oblivion, Devoramentes",
+  es = "Gula del olvido, Devoramentes",
+  fr = "Gloutonnerie de l'oubli, Devoramentes",
+  de = "Gefräßigkeit des Vergessens, Devoramentes",
+  it = "Gola dell'oblio, Devoramentes",
+  pt = "Gula do esquecimento, Devoramentes",
+  ja = "忘却の暴食、デヴォラメンテ",
+  zh_hans = "遗忘的暴食，噬心者",
+  zh_hant = "遺忘的暴食，噬心者",
+}
+description = {
+  en = "A spirit of darkness hungry for goals.\nIts flames devour the path to the net.",
+  es = "Un espíritu de tinieblas con hambre de goles.\nSus llamas devoran el camino hasta la portería.",
+  fr = "Un esprit des ténèbres affamé de buts.\nSes flammes dévorent le chemin du but.",
+  de = "Ein Geist der Finsternis, hungrig nach Toren.\nSeine Flammen verschlingen den Weg zum Tor.",
+  it = "Uno spirito delle tenebre affamato di gol.\nLe sue fiamme divorano la strada verso la porta.",
+  pt = "Um espírito das trevas faminto de gols.\nAs suas chamas devoram o caminho até o gol.",
+  ja = "ゴールに飢えた　闇の化身。\nほのおでゴールへの道をくらいつくす。",
+  zh_hans = "渴求进球的黑暗化身。\n以烈焰吞噬通往球门的道路。",
+  zh_hant = "渴求進球的黑暗化身。\n以烈焰吞噬通往球門的道路。",
+}
+cells = { aura_chara = "me000010", order = 108 }
+charas = []

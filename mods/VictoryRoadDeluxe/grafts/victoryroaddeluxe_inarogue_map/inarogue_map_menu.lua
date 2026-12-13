@@ -4,21 +4,7 @@ INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")   -- header helpers (soccer top inc)
 --@lib victoryroaddeluxe_inarogue_art.lua#Art
 local TXT = {
   -- Atlas sprites (DrawTitle).
-  KIND = {
-    [0] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_start@},
-    [1] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_5v5@},
-    [2] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_11v11@},
-    [3] = {@crc:inarogue_ird_kindboss@},
-    [4] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_chest@},
-    [5] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_event@},
-    [6] = {@crc:VictoryRoadDeluxe.InaRogue.map.kind_signing@},
-    [7] = {@crc:inarogue_ird_kindelite@},
-    [8] = {@crc:inarogue_ird_kindepic@},
-    [9] = {@crc:inarogue_ird_kindgate@},
-  },
-  CONTENT = {
-    [5] = {@crc:VictoryRoadDeluxe.InaRogue.map.event_pending@},
-  },
+  EVENT_PENDING = {@crc:VictoryRoadDeluxe.InaRogue.map.event_pending@},
   NO_MATCH = {@crc:VictoryRoadDeluxe.InaRogue.map.no_match@},
   RECRUIT_ASK_ONE = {@crc:VictoryRoadDeluxe.InaRogue.map.recruit_ask_one@},
   RECRUIT_ASK = {@crc:VictoryRoadDeluxe.InaRogue.map.recruit_ask@},
@@ -35,11 +21,6 @@ local TXT = {
   GACHA_NEW = {@crc:VictoryRoadDeluxe.InaRogue.map.gacha_new@},
   GACHA_DUPE = {@crc:VictoryRoadDeluxe.InaRogue.map.gacha_dupe@},
   GACHA_NONE = {@crc:VictoryRoadDeluxe.InaRogue.map.gacha_none@},
-  LINE = {
-    [1] = {@crc:VictoryRoadDeluxe.InaRogue.map.line_shop@},
-    [2] = {@crc:VictoryRoadDeluxe.InaRogue.map.line_gacha@},
-    [3] = {@crc:VictoryRoadDeluxe.InaRogue.map.line_slot@},
-  },
   PENDING = {@crc:VictoryRoadDeluxe.InaRogue.map.pending@},
   BOSS_DONE = {@crc:VictoryRoadDeluxe.InaRogue.map.boss_done@},
   ASK_QUIT = {@crc:VictoryRoadDeluxe.InaRogue.map.ask_quit@},
@@ -70,6 +51,9 @@ local RL = {
   -- Offer command returns ok and the closing text.
   OFFER = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OFFER@,
   EMBLEM = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_EMBLEM@,
+  KIND = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_MAP_KIND@,     -- (-1) -> kinds, lines; (i) -> the node kind i
+  LINE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_MAP_LINE@,     -- (i) -> the line event i
+  SCREEN = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_MAP_SCREEN@, -- () -> the screen's layout
 }
 local PL = {
   GET_VS = @crc:CMND_GET_VS_USE_TEAM_SET@,
@@ -79,13 +63,16 @@ local PL = {
 local CMD_CHARA_INFO = @crc:CMND_GET_CHARA_INFO@   -- (param, 0) -> ok, name
 local ST_ARRIVED, ST_NODE, ST_MATCH = 1, 2, 3   -- stages of the node in progress (run file; audit A19)
 local ST_LOCKED, ST_NEXT, ST_CLEAR, ST_CUR, ST_VISITED = 0, 1, 2, 3, 4
-local K_START, K_SMALL, K_FULL, K_BOSS = 0, 1, 2, 3
-local K_EPIC, K_GATE = 8, 9
+-- The node kinds and line events of Rogue/map_nodes.toml (RL.KIND / RL.LINE), read once when the map first opens:
+-- KIND_OF[number] = the kind's row, K.<id> = its number; LINE_OF[road number] = the line event, LINE.<id> = its number.
+local KIND_OF, K, LINE_OF, LINE = nil, {}, {}, {}
 local function IsMatchKind(k)
-  return k == K_SMALL or k == K_FULL or k == K_BOSS or k == 7 or k == K_EPIC or k == K_GATE
+  local x = KIND_OF ~= nil and KIND_OF[k] or nil
+  return x ~= nil and x.match
 end
 local function AlwaysShown(k)
-  return k == K_BOSS or k == K_EPIC or k == K_GATE
+  local x = KIND_OF ~= nil and KIND_OF[k] or nil
+  return x ~= nil and x.always
 end
 
 local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (1 instance: the input anchor, off screen)
@@ -96,12 +83,12 @@ local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  -- mainmenu01_06_base
 local L_BTN = @crc:mainmenu01_07_button_guide@           -- mainmenu01_07_button_guide
 local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01_10_return_arrow_button_guide
 local L_BG = @crc:inarogue_map_bg@
-local L_LINE = 1975273829
+local L_LINE = @crc:inarogue_map_line@
 local L_PLAT = @crc:inarogue_map_plat@
-local L_PIECE = 761815328
+local L_PIECE = @crc:inarogue_map_piece@
 local L_TAG = @crc:inarogue_map_tag@
-local L_HERE = 364083723
-local L_LEV = 1717133019         -- line-event icons (Tienda / Gacha / Tragaperras)
+local L_HERE = @crc:inarogue_map_here@
+local L_LEV = @crc:inarogue_map_lev@         -- line-event icons (Tienda / Gacha / Tragaperras)
 local L_EMB = @crc:inarogue_map_emb@
 local N_LEV = 24
 local L_HINT = @crc:inarogue_map_hint@       -- 2 instances: "more map" arrows (0 left, 1 right)
@@ -127,21 +114,21 @@ local PIECE_HERE = 3760256869                   -- piece objbin label: the desti
 local FN = {QUIT = 251892872, UP = 2864407055, DOWN = 1347867430,
             LEFT = 919512181, RIGHT = 3615535246}
 local G_ACCEPT, G_QUIT = 1847312674 --[[Aceptar]], 1330251112 --[[Abandonar]]
-local G_ACT = {fight = 2962151918 --[[inarogue_rm_act_fight: Enfrentarte]], open = 3833703658 --[[inarogue_rm_act_open: Abrir]],
-               enter = 676617686 --[[inarogue_rm_act_enter: Entrar]], talk = 3755342581 --[[inarogue_rm_act_talk: Hablar]]}
 local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
 local K_ENTER, K_FUNC2 = @crc:CMD_ENTER@, @crc:CMD_FUNC2@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
 
 -- art
-local TEX_PIECE = 933907036     -- #/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx
+local TEX_PIECE = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx"
 -- Texture of the runner (rogue_map_marker_build.py).
 local NODE_EMBLEM, MESH_EMBLEM = @crc:icon_em_dmy01@, @crc:_icon_em_dmy01@
-local MESH_BASE = 2181755403
-local MESH_RING = 3992580706
-local PIECE_HIDE = {4033576563, 431580479, 564911402, 2438876636,
-                    139926630, 2869361241, 503243207, 2230825085, 3321580}
+local MESH_BASE = @crc:_route_base01@
+local MESH_RING = @crc:_vsroute_focus_ring01@    -- the piece's «next node» ring mesh (name not known)
+-- the piece's effect meshes the map hides; the numbers are meshes of vsroute00_05_town_map_piece whose names are not known
+local PIECE_HIDE = {@crc:_vsroute_focus_shadow01@, @crc:_eff_close_add01@, @crc:_icon_em_dmy01_add@, @crc:_eff_ring01@,
+                    @crc:_eff_ring02@, @crc:_eff_line01@, @crc:_eff_par01@, @crc:_eff_par02@, @crc:_eff_light01@}
+local SPR_START, SPR_FOG = @crc:icon_vsroute_start01@, @crc:icon_vsroute_unknown02@
 -- Uses the atlas sprite when the board has that emblem, else the team's own small emblem texture.
 local crest_of = {}
 local seeded_of = {}            -- pick -> seeded board sprite name ("" none)
@@ -160,16 +147,10 @@ local LOOT = {
   ADD = @crc:CMND_ADD_ITEM_ONLY@,                   -- CMND_ADD_ITEM_ONLY (item, n)
   SALT_COFRE = 1,
 }
-local G = {CY = 540, DX = 234, DY = 72, X0 = 200, FOCUS_X = 700, REVEAL = 3,
-           SW = 1920, TAG_DY = 50, PAD = 12, Q = 36, PW = 160,
-           PH = 86, PDY = 11, TW = 150, TH = 38, HW = 64,
-           HH = 112, PS = 0.8, LEV = 72, EMB = 76, EMB_DY = -12,
-           -- Widths and gap word to number.
-           TY = 112, TH = 64, TWW = 140, TWA = 103, TDW = 60, TGAP = 13}
-local TITLE_ADV = {29, 23, 29, 29, 30, 29, 29, 29, 29, 29}
+local G = {}                     -- the screen's layout ([config.inarogue.map_screen], names in capitals; ReadScreen)
+local TITLE_ADV = {}            -- the advance of the title's digits 0 .. 9
 local TITLE_I0, TITLE_DIGITS = 2, 3
 local MODE_ICON_NODE = @crc:mode_base01@
-local CONTENT_NAME = {[4] = "cofre", [5] = "evento", [6] = "fichaje", [7] = "elite"}
 local GACHA = {
   [1] = {3470114373, {@crc:VictoryRoadDeluxe.InaRogue.map.constellation_01@}},
   [2] = {2306196629, {@crc:VictoryRoadDeluxe.InaRogue.map.constellation_02@}},
@@ -203,9 +184,8 @@ local GACHA = {
   [30] = {1965155675, {@crc:VictoryRoadDeluxe.InaRogue.map.constellation_30@}},
 }
 local PU = {DRAW = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_GACHA_DRAW@,
-            RESULT_MENU = 2721949403, COUNT_KEY = 1872993680, PRE_RESULT = 2490454692,
+            RESULT_MENU = @crc:chara_pack_result_menu@, COUNT_KEY = 1872993680, PRE_RESULT = 2490454692,
             GRANT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_GACHA_GRANT@, TRIES = 20}
-local LEV_NAME = {[1] = "tienda", [2] = "gacha", [3] = "tragaperras"}
 
 local has_loader = false
 local run = nil
@@ -243,6 +223,9 @@ local FX = {
   BLUE = {0.28, 0.6, 1.0},
 }
 local anim_k, anim_t = -1, 0   -- platform instance being animated, frame counter
+-- platform instance -> its pointer box {x, y, w, h, sure}: asked of the game when the platform is drawn and once more the
+-- frame after (sure = the two answers matched), never again until it is drawn anew (DrawNode, Layout)
+local plat_box = {}
 -- Platform text constants.
 local RN = {
   BOX = 96, FOOT = 93,          -- cell box (3x of 32) and its feet line
@@ -279,7 +262,7 @@ local function WorldX(col)
 end
 
 local function XY(n)
-  return WorldX(n.col) - cam, G.CY + (n.slot - 4) * G.DY
+  return WorldX(n.col) - cam, G.CY + n.slot * G.DY
 end
 
 local board = {fog = true, reveal_boss = true}
@@ -292,7 +275,7 @@ end
 -- Returns whether the platform has no rival.
 local function Hidden(i)
   local n = nodes[i]
-  if n == nil or n.kind == K_START or not IsMatchKind(n.kind) then
+  if n == nil or n.kind == K.start or not IsMatchKind(n.kind) then
     return false
   end
   if not board.fog then
@@ -301,7 +284,7 @@ local function Hidden(i)
   if n.state == ST_CLEAR or n.state == ST_CUR or n.state == ST_VISITED then
     return false
   end
-  if n.kind == K_BOSS and board.reveal_boss then
+  if n.kind == K.boss and board.reveal_boss then
     return false
   end
   if pending == 0 then
@@ -336,6 +319,47 @@ local function Quad(layer, idx, sprite, x, y, w, h)
   Kit.textured_quad(layer, idx, CRC32(ART.map), CRC32(sprite), x, y, w, h)
 end
 
+-- Reads the screen's layout once (the mod's data: it does not change while the game runs).
+local function ReadScreen()
+  if next(G) ~= nil then
+    return
+  end
+  local s = Call(RL.SCREEN)
+  if type(s) ~= "table" or type(s.g) ~= "table" or type(s.title_advance) ~= "table" then
+    Log("no map screen layout")
+    return
+  end
+  for k, v in pairs(s.g) do
+    G[string.upper(k)] = v
+  end
+  TITLE_ADV = s.title_advance
+end
+
+-- Reads the node kinds and line events once (they come from the mod's data and do not change while the game runs).
+local function ReadKinds()
+  if KIND_OF ~= nil then
+    return
+  end
+  KIND_OF = {}
+  local nk, nl = Call(RL.KIND, -1)
+  for i = 0, Int(nk) - 1 do
+    local ok, id, code, match, always, plat, tag, icon, title, action = Call(RL.KIND, i)
+    if ok == true then
+      KIND_OF[Int(code)] = {id = id, match = match == true, always = always == true, plat = plat or "", tag = tag or "",
+                            icon = icon or "", title = title, action = action}
+      K[id] = Int(code)
+    end
+  end
+  for i = 0, Int(nl) - 1 do
+    local ok, id, road, sprite, title = Call(RL.LINE, i)
+    if ok == true then
+      LINE_OF[Int(road)] = {sprite = sprite or "", title = title}
+      LINE[id] = Int(road)
+    end
+  end
+  Log("map nodes", Int(nk), "kinds", Int(nl), "line events")
+end
+
 local function ReadRun()
   run, nodes, edges, reach, n_nodes, n_edges = nil, {}, {}, {}, 0, 0
   local api, mods = Call(RL.VERSION)
@@ -343,6 +367,7 @@ local function ReadRun()
   if not has_loader then
     return
   end
+  ReadKinds()
   local exists, phase, cols, nn, ne, cur, curCol, seed, _, budget, _, stage, _, _, _, fog, rboss = Call(RL.INFO)
   if exists ~= true then
     local code, s = Call(RL.START, 0)
@@ -465,7 +490,7 @@ end
 
 local function Dead(i)
   local n = nodes[i]
-  return n ~= nil and not alive[i] and n.kind ~= K_START and n.state ~= ST_CLEAR and n.state ~= ST_CUR and
+  return n ~= nil and not alive[i] and n.kind ~= K.start and n.state ~= ST_CLEAR and n.state ~= ST_CUR and
       n.state ~= ST_VISITED
 end
 
@@ -476,6 +501,7 @@ end
 
 local function Layout()
   inst_node, node_inst, line_edge, lev_edge = {}, {}, {}, {}
+  plat_box = {}
   if run == nil then
     return
   end
@@ -598,14 +624,15 @@ end
 
 local function DrawLev(li)
   local e = edges[lev_edge[li] or -1]
-  if run == nil or e == nil or LEV_NAME[e.ev] == nil then
+  local line = e ~= nil and LINE_OF[e.ev] or nil
+  if run == nil or line == nil or line.sprite == "" then
     Kit.hide_off_screen(L_LEV, li)
     return
   end
   local xa, ya = XY(nodes[e.from])
   local xb, yb = XY(nodes[e.to])
-  local sprite = "rogue_map_lev_" .. LEV_NAME[e.ev]
-  if e.ev == 2 and GACHA[e.coin] ~= nil then
+  local sprite = "rogue_map_lev_" .. line.sprite
+  if e.ev == LINE.gacha and GACHA[e.coin] ~= nil then
     sprite = string.format("rogue_map_coin_%02d", e.coin)      -- the constellation's coin
   end
   Quad(L_LEV, li, sprite, (xa + xb) / 2, (ya + yb) / 2, G.LEV, G.LEV)
@@ -617,23 +644,27 @@ local function InProgress(n)
   return n.state == ST_CUR and pending > 0
 end
 
+-- The node's own art word (Rogue/map_nodes.toml `plat` / `tag` / `icon`; "" = none).
+local function Art(n, field)
+  local x = KIND_OF ~= nil and KIND_OF[n.kind] or nil
+  return x ~= nil and x[field] or ""
+end
+
 local function PlatSprite(n)
-  if n.kind == K_START then
-    return "rogue_map_plat_start"
-  elseif n.kind == K_BOSS then
-    return "rogue_map_plat_boss"
-  elseif n.kind == K_EPIC and not (n.state == ST_CLEAR or n.state == ST_VISITED) then
-    return "rogue_map_plat_epic"
-  elseif n.kind == K_GATE and not (n.state == ST_CLEAR or n.state == ST_VISITED) then
-    return "rogue_map_plat_gate"
+  local own = Art(n, "plat")
+  local done = n.state == ST_CLEAR or n.state == ST_VISITED
+  if own ~= "" and (n.kind == K.start or n.kind == K.boss) then
+    return "rogue_map_plat_" .. own
+  elseif own ~= "" and (n.kind == K.epic or n.kind == K.gate) and not done then
+    return "rogue_map_plat_" .. own
   elseif InProgress(n) then
-    return n.kind == 7 and "rogue_map_plat_elite" or "rogue_map_plat_next"
-  elseif n.state == ST_CLEAR or n.state == ST_CUR or n.state == ST_VISITED then
+    return n.kind == K.elite and own ~= "" and "rogue_map_plat_" .. own or "rogue_map_plat_next"
+  elseif done or n.state == ST_CUR then
     return "rogue_map_plat_clear"
   elseif Fogged(n) then
     return "rogue_map_plat_fog"
-  elseif n.kind == 7 then
-    return "rogue_map_plat_elite"
+  elseif n.kind == K.elite and own ~= "" then
+    return "rogue_map_plat_" .. own
   elseif n.state == ST_NEXT then
     return "rogue_map_plat_next"
   end
@@ -641,18 +672,13 @@ local function PlatSprite(n)
 end
 
 local function TagSprite(n)
-  if n.kind == K_START then
-    return "rogue_map_tag_exit"
-  elseif n.state == ST_CLEAR or (n.state == ST_CUR and n.kind ~= K_START and not InProgress(n)) then
+  local own = Art(n, "tag")
+  if n.kind == K.start then
+    return own ~= "" and "rogue_map_tag_" .. own or nil
+  elseif n.state == ST_CLEAR or (n.state == ST_CUR and not InProgress(n)) then
     return "rogue_map_tag_clear"
-  elseif n.kind == K_BOSS then
-    return "rogue_map_tag_boss"
-  elseif n.kind == K_EPIC then
-    return "rogue_map_tag_epic"
-  elseif n.kind == K_GATE then
-    return "rogue_map_tag_gate"
-  elseif CONTENT_NAME[n.kind] ~= nil and not Fogged(n) then
-    return "rogue_map_tag_" .. CONTENT_NAME[n.kind]
+  elseif own ~= "" and (AlwaysShown(n.kind) or not Fogged(n)) then
+    return "rogue_map_tag_" .. own
   end
   return nil
 end
@@ -687,6 +713,7 @@ end
 
 -- draw piece / plat / tag instance k
 local function DrawNode(k)
+  plat_box[k] = nil
   local i = inst_node[k]
   local n = i ~= nil and nodes[i] or nil
   SetHit(k, run ~= nil and n ~= nil and ReachOf(k) ~= nil)
@@ -703,17 +730,17 @@ local function DrawNode(k)
   Quad(L_PLAT, k, PlatSprite(n), x, y + G.PDY, G.PW, G.PH)
   local walk = ReachOf(k) ~= nil or InProgress(n)
   local tint = walk and FX.WALK or ((n.state == ST_CLEAR or n.state == ST_CUR or n.state == ST_VISITED or
-      n.kind == K_START) and FX.CLEARED or (Dead(i) and FX.DEAD or FX.LOCKED))
+      n.kind == K.start) and FX.CLEARED or (Dead(i) and FX.DEAD or FX.LOCKED))
   Kit.colour(L_PLAT, k, tint)
   Kit.colour(L_EMB, k, tint)
   -- What the platform shows is drawn on the mod's quad layer in the normal pass, because the backdrop quad covered the retail piece (emblem, INICIO, focus ring).
   local hid = Hidden(i)
-  if n.kind ~= K_START and (hid or AlwaysShown(n.kind) or not Fogged(n)) then
+  if n.kind ~= K.start and (hid or AlwaysShown(n.kind) or not Fogged(n)) then
     local ex, ey = x, y + G.EMB_DY
     if hid then
       Kit.textured_quad(L_EMB, k, CRC32(ART.marker), RN.UNKNOWN, ex, ey, G.EMB, G.EMB)
-    elseif n.kind >= 4 and n.kind <= 6 then
-      Quad(L_EMB, k, "rogue_map_icon_" .. CONTENT_NAME[n.kind], ex, ey, G.EMB, G.EMB)
+    elseif Art(n, "icon") ~= "" then
+      Quad(L_EMB, k, "rogue_map_icon_" .. Art(n, "icon"), ex, ey, G.EMB, G.EMB)
     else
       local etex, esprite = Emblem(n)
       if etex ~= nil then
@@ -735,11 +762,11 @@ local function DrawNode(k)
   end
   funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_RING, n.state == ST_NEXT or InProgress(n), k)
   -- The piece is drawn in the normal pass.
-  if n.kind == K_START then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, TEX_PIECE, 1487269733, NODE_EMBLEM, 0, k)
+  if n.kind == K.start then
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, CRC32(TEX_PIECE), SPR_START, NODE_EMBLEM, 0, k)
     funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, true, k)
   elseif Fogged(n) and not hid and not AlwaysShown(n.kind) then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, TEX_PIECE, 1180773247, NODE_EMBLEM, 0, k)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, CRC32(TEX_PIECE), SPR_FOG, NODE_EMBLEM, 0, k)
     funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, true, k)
   else
     funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, false, k)
@@ -783,7 +810,8 @@ local function UpdateButtonGuide()
     local act = G_ACCEPT
     local n = nodes[run.cur]
     if pending > 0 and n ~= nil then
-      act = (n.kind == 4 and G_ACT.open) or (n.kind == 5 and G_ACT.enter) or (n.kind == 6 and G_ACT.talk) or G_ACT.fight
+      local x = KIND_OF ~= nil and KIND_OF[n.kind] or nil
+      act = (x ~= nil and type(x.action) == "number" and x.action ~= 0) and x.action or G_ACCEPT
     end
     texts, icons, offs, cmds = {G_QUIT, act}, {I_FUNC2, I_ENTER}, {0, 18}, {K_FUNC2, K_ENTER}
   end
@@ -840,7 +868,7 @@ local function Animate()
   Kit.set(L_PLAT, k, "sc", C.SCALE, L_PLAT, G.PW * s / G.Q, G.PH * s / G.Q, 1, k)   -- the scale the kit's quads use
   local c = 0.86 + 0.14 * (0.5 + 0.5 * w)
   Kit.colour(L_PLAT, k, {c, c, 1})
-  if n.kind ~= K_START and (Hidden(node) or AlwaysShown(n.kind) or not Fogged(n)) then
+  if n.kind ~= K.start and (Hidden(node) or AlwaysShown(n.kind) or not Fogged(n)) then
     Kit.place(L_EMB, k, x, y + G.EMB_DY - FX.BOB * w)
   end
 end
@@ -860,7 +888,7 @@ local function RunnerAt(i)
   if n == nil then
     return nil
   end
-  return WorldX(n.col) + RN.OFF_X, G.CY + (n.slot - 4) * G.DY + RN.OFF_Y
+  return WorldX(n.col) + RN.OFF_X, G.CY + n.slot * G.DY + RN.OFF_Y
 end
 
 local function RunnerHide()
@@ -979,6 +1007,10 @@ local function ItemGet(id)
   VRFW.menu_input.set(MENU, true)
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#SaveWatch
+
+local save_watch = nil   -- the pending save of INAROGUE's slot (SaveWatch), run by Step
+
 local function Cofre()
   local kind, id, tier, name, owned, total = Call(LOOT.CMD, run.cur, LOOT.SALT_COFRE)
   kind = Int(kind)
@@ -993,7 +1025,8 @@ local function Cofre()
       return
     end
     Call(LOOT.ADD, id, 1)
-    Call(@crc:CMND_SYSTEM_AUTO_SAVE@ --[[CMND_SYSTEM_AUTO_SAVE: the item is in the INAROGUE save before the node counts as cleared]])
+    save_watch = SaveWatch("chest item", Log)   -- the item is in the INAROGUE save before the node counts as cleared
+    save_watch.step()
     funcLuaCommand(C.SE, SE_OK)
     ItemGet(id)
     Message(RTx(kind == 1 and RT.USE_GEAR or RT.USE_MOVE))
@@ -1020,13 +1053,14 @@ local function OpenOffer(what)
 end
 
 local function LineEvent(ev, coin)
-  if ev == 2 and GACHA[coin] ~= nil then
+  local line = LINE_OF[ev]
+  if ev == LINE.gacha and GACHA[coin] ~= nil then
     GachaPull(coin)
-  elseif (ev == 1 and OpenOffer(OFFER_SHOP)) or (ev == 3 and OpenOffer(OFFER_SLOT)) then
+  elseif (ev == LINE.shop and OpenOffer(OFFER_SHOP)) or (ev == LINE.slot_machine and OpenOffer(OFFER_SLOT)) then
     Log("line event", ev, "offer done")
-  elseif TXT.LINE[ev] ~= nil then
+  elseif line ~= nil and type(line.title) == "number" and line.title ~= 0 then
     Log("line event", ev)
-    Message(RTx(TXT.LINE[ev]))
+    Message(RTx({line.title}))
   end
 end
 
@@ -1210,18 +1244,19 @@ local function NodeEffect(n)
   if IsMatchKind(k) then
     return PlayMatch(n)
   end
-  if k == 6 then
+  if k == K.recruit then
     Recruit()
-  elseif k == 4 then
-    if not OpenOffer(OFFER_CHEST) then        -- v2: a relic to choose; older runs: the loot table
+  elseif k == K.chest then
+    if not OpenOffer(OFFER_CHEST) then        -- a relic to choose; else the loot table
       Cofre()
     end
-  elseif k == 5 and OpenOffer(OFFER_EVENT) then
+  elseif k == K.event and OpenOffer(OFFER_EVENT) then
     Log("event node done")
-  elseif TXT.CONTENT[k] ~= nil then
-    Message(RTx(TXT.CONTENT[k]))
+  elseif k == K.event then
+    Message(RTx(TXT.EVENT_PENDING))
   else
-    Message(RTx(TXT.PENDING, TXT.KIND[k] ~= nil and RTx(TXT.KIND[k]) or "?"))
+    local x = KIND_OF ~= nil and KIND_OF[k] or nil
+    Message(RTx(TXT.PENDING, (x ~= nil and type(x.title) == "number" and x.title ~= 0) and RTx({x.title}) or "?"))
   end
   local c2, boss = Call(RL.CLEAR)
   Log("clear", run.cur, "code", Int(c2), "boss", tostring(boss))
@@ -1409,6 +1444,22 @@ local function HoverFocus(k)
   DrawPathLines()
 end
 
+-- the pointer box of platform instance k: kept once two frames answered the same place
+local function PlatformBox(k)
+  local box = plat_box[k]
+  if box ~= nil and box.sure then
+    return box
+  end
+  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_PLAT, k)
+  if type(gx) ~= "number" or type(gy) ~= "number" then
+    plat_box[k] = nil
+    return nil
+  end
+  local x, y = gx - MS.HIT_W, -gy - MS.HIT_UP
+  plat_box[k] = {x = x, y = y, sure = box ~= nil and box.x == x and box.y == y}
+  return plat_box[k]
+end
+
 local function DeclarePlatforms()
   Ptr.begin()
   if run == nil then
@@ -1416,11 +1467,9 @@ local function DeclarePlatforms()
   end
   for _, i in ipairs(reach) do
     local k = node_inst[i]
-    if k ~= nil then
-      local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_PLAT, k)
-      if type(gx) == "number" and type(gy) == "number" then
-        Ptr.rect(gx - MS.HIT_W, -gy - MS.HIT_UP, 2 * MS.HIT_W, MS.HIT_UP + MS.HIT_DOWN, k)
-      end
+    local box = k ~= nil and PlatformBox(k) or nil
+    if box ~= nil then
+      Ptr.rect(box.x, box.y, 2 * MS.HIT_W, MS.HIT_UP + MS.HIT_DOWN, k)
     end
   end
 end
@@ -1454,6 +1503,7 @@ function OnInit()
   VRFW.param.clear(KEY_RESULT)
   funcLuaMenuCommand(C.LOAD_TEX, ART.map)
   funcLuaMenuCommand(C.LOAD_TEX, ART.marker)
+  ReadScreen()
   focus, shown = 1, -1
   rn, rn_ready = nil, false
   ReadRun()
@@ -1585,7 +1635,7 @@ local function DecideAt(k)
   StartCo(Go)
 end
 
--- Polls the pointer every frame.
+-- Reads the pointer (VRFW.pointer asks the game only in a frame with input news); the platform boxes are kept between draws.
 local function PollPointer()
   DeclarePlatforms()
   local ev = Ptr.poll()
@@ -1658,6 +1708,9 @@ end
 -- frame-calls: own screen: the pointer is read on input news (VRFW.pointer); loop left: the focused platform's pulse and the runner's walk are drawn frame by frame. The platform pulses scale, prim colour and the emblem's place together: VRFW.layer_pulse writes only the scale, and the prim colour goes through the CMenuCreatePrimitiveComponent getter 0xAE7B0, one of ~110 identical template getters with no unique pattern, so the pulse stays here
 function Step()
   ResumeCo("inarogue_map_menu")
+  if save_watch ~= nil and save_watch.step() ~= "waiting" then
+    save_watch = nil
+  end
   PollPointer()
   decided = false
   if vrfw_co == nil then

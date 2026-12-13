@@ -1,18 +1,11 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000380"
-model = "k000380"
-auras = ["wks00380"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00380"
-kind = "armour"
-source = { spirit = "wks00380" }
-users = { anyone = true }
+[[edit]]
+id = "VR.Keshin.Black_Queen"
+points = { max = 160, technique_cost = 80, atk = 100 }
+tags = ["VictoryRoadDeluxe.Tag.Chess"]
+armour = "kaev0380"
+effects = [
+  { dribble_power = "-6%", to = "rival" },
+  { dribble_power = "-2%", per = { active = "VictoryRoadDeluxe.Tag.Chess" }, to = "rival" },
+]

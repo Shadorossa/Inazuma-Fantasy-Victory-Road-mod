@@ -1,32 +1,43 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "passion_plus"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Passion_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff17"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Passion+"
-name.es = "Pasión+"
-name.fr = "Passion+"
-name.de = "Leidenschaft+"
-name.it = "Passione+"
-name.pt = "Paixão+"
-name.ja = "情熱+"
-name.zh_hans = "热情+"
-name.zh_hant = "熱情+"
-description.en = "Raises the Passion Points the team earns. Stacks with other players who have it."
-description.es = "Aumenta los Puntos de pasión que gana el equipo. Se acumula con otros jugadores que lo tengan."
-description.fr = "Augmente les Points de passion que gagne l'équipe. Se cumule avec les autres joueurs qui l'ont."
-description.de = "Erhöht die Leidenschaftspunkte, die das Team verdient. Addiert sich mit anderen Spielern, die es haben."
-description.it = "Aumenta i Punti passione guadagnati dalla squadra. Si somma con altri giocatori che lo hanno."
-description.pt = "Aumenta os Pontos de paixão que o time ganha. Acumula com outros jogadores que o tenham."
-description.ja = "チームが獲得する情熱ポイントが増える。持っている選手が多いほど効果が重なる"
-description.zh_hans = "提升球队获得的热情点数，可与其他拥有它的球员叠加"
-description.zh_hant = "提升球隊獲得的熱情點數，可與其他擁有它的球員疊加"
+power = { min = 0, max = 0 }
+name = {
+  en = "Passion+",
+  es = "Pasión+",
+  fr = "Passion+",
+  de = "Leidenschaft+",
+  it = "Passione+",
+  pt = "Paixão+",
+  ja = "情熱+",
+  zh_hans = "热情+",
+  zh_hant = "熱情+",
+}
+description = {
+  en = "Raises the Passion Points the team earns. Stacks with other players who have it.",
+  es = "Aumenta los Puntos de pasión que gana el equipo. Se acumula con otros jugadores que lo tengan.",
+  fr = "Augmente les Points de passion que gagne l'équipe. Se cumule avec les autres joueurs qui l'ont.",
+  de = "Erhöht die Leidenschaftspunkte, die das Team verdient. Addiert sich mit anderen Spielern, die es haben.",
+  it = "Aumenta i Punti passione guadagnati dalla squadra. Si somma con altri giocatori che lo hanno.",
+  pt = "Aumenta os Pontos de paixão que o time ganha. Acumula com outros jogadores que o tenham.",
+  ja = "チームが得る情熱ポイントが増える。複数で重複する",
+  zh_hans = "提升球队获得的热情点数，可叠加",
+  zh_hant = "提升球隊獲得的熱情點數，可疊加",
+}
+
+# Pasión+ (Hissatsu/match_talents.toml): each player of the user's side who carries it in the match adds 25 % to the
+# Passion Points rows of that match (additive: 1 carrier x1.25, 2 x1.5, 3 x1.75), once per player and match.
+[[add.rule]]
+id = "talent_passion_plus_drops"
+on = "VR.Event.Player_Tick"
+once_per_match = true
+when = { team = "user" }
+do = { drop_boost = { item = "VR.Currency.Passion_Points", add = 0.25 } }

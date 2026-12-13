@@ -17,7 +17,7 @@ local NUMBERS = {
     "name_size", "level_size", "diamond_size", "diamond_spacing", "line_gap", "rival_label_size", "rival_label_gap",
     "cutin_window_s" },
   totem_level_pop = { "appear_s", "hold_s", "out_s", "max_age_s", "queue_size", "body_height", "tail_height", "lift",
-    "text_scale", "pad_x", "fallback_aura_type", "passive_aura_type", "char_width", "text_offset_y", "rise" },
+    "text_scale", "pad_x", "text_offset_y", "rise" },
 }
 
 -- The carousel layout keys the reel screen reads, in its own short names.
@@ -78,7 +78,9 @@ function M.read()
   table.sort(widths)
   pop.widths = widths
   pop.aura_types = {}
-  for _, t in ipairs(Value.list(pop.bubble_aura_types, {})) do pop.aura_types[t] = true end
+  for _, t in ipairs(VRFW.aura_types(Value.list(pop.bubble_aura_types, {}))) do pop.aura_types[t] = true end
+  pop.fallback_aura_type = VRFW.aura_type(pop.fallback_aura_type)
+  pop.passive_aura_type = VRFW.aura_type(pop.passive_aura_type)
   if type(pop.text_markup) ~= "string" or not pop.text_markup:find("{1}", 1, true) then pop.text_markup = "{1}" end
   return { levels = levels, reel = reel, pop = pop }
 end

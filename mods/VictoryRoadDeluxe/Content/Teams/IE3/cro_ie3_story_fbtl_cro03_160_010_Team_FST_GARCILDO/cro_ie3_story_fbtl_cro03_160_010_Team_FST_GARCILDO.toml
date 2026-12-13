@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1600"
-key = "evt_te_753133"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_160_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00600 = 83, whk00190 = 126, who00420 = 126 }  # Giant Spider, Killer Blade, Meteor Shower
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { who00600 = 82, whd00540 = 91, who00200 = 131 }  # Foul Offence 3, Diabolical Cut, Heaven's Time
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00350 = 82, whd00460 = 101, whk00600 = 139 }  # Foul Offence 2, Road Roller, Giant Spider
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00350 = 82, whd00540 = 91, who00500 = 111, whd00090 = 126 }  # Foul Offence 2, Diabolical Cut, Heel Drop, Shadow Stitch
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00040 = 82, whd00420 = 111, who00380 = 126, who00280 = 146 }  # Illusory Ball, Asteroid Belt, Aikido, Three-Legged Rush
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00400 = 82, whd00270 = 101, whk00110 = 82, whd00430 = 82 }  # Dark Whirlwind, Heavy Mettle, Toughness Block, Body Shield
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00350 = 101, whd00300 = 82, whk00420 = 150 }  # Foul Offence 2, Gravitation, Temporal Wall
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00600 = 101, whs00100 = 82, who00420 = 126, whd00230 = 136 }  # Foul Offence 3, Hawk Shot, Meteor Shower, Shooting Star
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00540 = 82, whs00080 = 101, who00060 = 126, whs01310 = 146 }  # Diabolical Cut, Death Zone, Rolling Hell, Emperor Penguin X
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00430 = 106, whs01170 = 1, who00120 = 82, whd00270 = 131 }  # Dark Tornado, Gunshot, Poison Fog, Heavy Mettle
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00860 = 116, who00220 = 82, who00010 = 125, whs00700 = 139 }  # Dark Phoenix, Dash Storm, Clone Faker, Ganymede Ray
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00600 = 111, whd00020 = 82, whk00370 = 111, whd00370 = 141 }  # Giant Spider, Killer Slide, Swan Dive, Planet Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00600 = 111, whd00150 = 82, whd00060 = 82, whd00300 = 121 }  # Giant Spider, Ghost Pull, Spider Web, Gravitation
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00600 = 106, whd00160 = 82, whs01170 = 200, whs00220 = 116, who00060 = 131 }  # Foul Offence 3, Doppelganger, Gunshot, Teleport Shot, Rolling Hell
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00430 = 106, who00410 = 82, whs01170 = 200, whd00580 = 119, who00350 = 123 }  # Dark Tornado, Warp Drive, Gunshot, Desert Blast, Foul Offence 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00540 = 91, whs00230 = 82, whd00420 = 126, whk00460 = 143 }  # Diabolical Cut, Psycho Shot, Asteroid Belt, Ice Block
+based_on = "VR.Team.Team_FST_Garcildo"
+changes = [
+  { card = "VR.Character.Cyril_Fox", level = "+2", techniques = { "VR.Technique.Giant_Spider" = 83, "VR.Technique.Killer_Blade" = 126, "VR.Technique.Meteor_Shower" = 126 } },
+  { card = "VR.Character.Phil_A_Minion@IE3", level = "+8", techniques = { "VR.Technique.Foul_Offence_3" = 82, "VR.Technique.Diabolical_Cut" = 91, "VR.Technique.Heavens_Time" = 131 } },
+  { card = "VR.Character.Buddy_Plains", level = "+1", techniques = { "VR.Technique.Foul_Offence_2" = 82, "VR.Technique.Road_Roller" = 101, "VR.Technique.Giant_Spider" = 139 } },
+  { card = "VR.Character.Jacques_Allemand", level = "+2", techniques = { "VR.Technique.Foul_Offence_2" = 82, "VR.Technique.Diabolical_Cut" = 91, "VR.Technique.Heel_Drop" = 111, "VR.Technique.Shadow_Stitch" = 126 } },
+  { card = "VR.Character.Dean_Goddard", level = "+1", techniques = { "VR.Technique.Illusory_Ball" = 82, "VR.Technique.Asteroid_Belt" = 111, "VR.Technique.Aikido" = 126, "VR.Technique.Three_Legged_Rush" = 146 } },
+  { card = "VR.Character.Seth_Hedges", level = "+1", techniques = { "VR.Technique.Dark_Whirlwind" = 82, "VR.Technique.Heavy_Mettle" = 101, "VR.Technique.Toughness_Block" = 82, "VR.Technique.Body_Shield" = 82 } },
+  { card = "VR.Character.Niccolo_Mantegna", level = "+1", techniques = { "VR.Technique.Foul_Offence_2" = 101, "VR.Technique.Gravitation" = 82, "VR.Technique.Temporal_Wall" = 150 } },
+  { card = "VR.Character.Cecil_Crowley", level = "+1", techniques = { "VR.Technique.Foul_Offence_3" = 101, "VR.Technique.Hawk_Shot" = 82, "VR.Technique.Meteor_Shower" = 126, "VR.Technique.Shooting_Star" = 136 } },
+  { card = "VR.Character.Damien_Crawford", level = "+1", techniques = { "VR.Technique.Diabolical_Cut" = 82, "VR.Technique.Death_Zone" = 101, "VR.Technique.Rolling_Hell" = 126, "VR.Technique.Emperor_Penguin_X" = 146 } },
+  { card = "VR.Character.Avinash_Chowdhury", level = "+1", techniques = { "VR.Technique.Dark_Tornado" = 106, "VR.Technique.Gunshot" = 1, "VR.Technique.Poison_Fog" = 82, "VR.Technique.Heavy_Mettle" = 131 } },
+  { card = "VR.Character.Sedgley_Scofield", level = "+1", techniques = { "VR.Technique.Dark_Phoenix" = 116, "VR.Technique.Dash_Storm" = 82, "VR.Technique.Clone_Faker" = 125, "VR.Technique.Ganymede_Ray" = 139 } },
+  { card = "VR.Character.Grizzler_Bruin", level = "+4", techniques = { "VR.Technique.Giant_Spider" = 111, "VR.Technique.Killer_Slide" = 82, "VR.Technique.Swan_Dive" = 111, "VR.Technique.Planet_Shield" = 141 } },
+  { card = "VR.Character.Ian_C_Wincy", level = "+0", techniques = { "VR.Technique.Giant_Spider" = 111, "VR.Technique.Ghost_Pull" = 82, "VR.Technique.Spider_Web" = 82, "VR.Technique.Gravitation" = 121 } },
+  { card = "VR.Character.Bandy_Horsman", level = "+0", techniques = { "VR.Technique.Foul_Offence_3" = 106, "VR.Technique.Doppelganger" = 82, "VR.Technique.Gunshot" = 200, "VR.Technique.Teleport_Shot" = 116, "VR.Technique.Rolling_Hell" = 131 } },
+  { card = "VR.Character.Ali_Caiman", level = "+0", techniques = { "VR.Technique.Dark_Tornado" = 106, "VR.Technique.Warp_Drive" = 82, "VR.Technique.Gunshot" = 200, "VR.Technique.Desert_Blast" = 119, "VR.Technique.Foul_Offence_2" = 123 } },
+  { card = "VR.Character.Chris_Ellis", level = "+0", techniques = { "VR.Technique.Diabolical_Cut" = 91, "VR.Technique.Psycho_Shot" = 82, "VR.Technique.Asteroid_Belt" = 126, "VR.Technique.Ice_Block" = 143 } },
+]

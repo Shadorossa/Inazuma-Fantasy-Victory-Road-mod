@@ -1,32 +1,44 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "ultratecnica"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Ultratecnica"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff24"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Ultra Technique"
-name.es = "Ultratécnica"
-name.fr = "Ultratechnique"
-name.de = "Ultratechnik"
-name.it = "Ultratecnica"
-name.pt = "Ultratécnica"
-name.ja = "ウルトラテクニック"
-name.zh_hans = "超级技巧"
-name.zh_hant = "超級技巧"
-description.en = "Raises a technique's power by 20% and its cost by 10% (not keshin techniques)"
-description.es = "Aumenta un 20% el poder de una técnica y un 10% su coste (no las de Keshin)"
-description.fr = "Augmente de 20 % la puissance d'une technique et de 10 % son coût (sauf celles de Keshin)"
-description.de = "Erhöht die Kraft einer Technik um 20 % und ihre Kosten um 10 % (nicht die des Keshin)"
-description.it = "Aumenta del 20% la potenza di una tecnica e del 10% il suo costo (non quelle dei Keshin)"
-description.pt = "Aumenta em 20% o poder de uma técnica e em 10% o seu custo (exceto as de Keshin)"
-description.ja = "必殺技の威力が２０％、消費が１０％アップする（化身の技は除く）"
-description.zh_hans = "必杀技的威力提升20%，消耗增加10%（化身的招式除外）"
-description.zh_hant = "必殺技的威力提升20%，消耗增加10%（化身的招式除外）"
+power = { min = 0, max = 0 }
+name = {
+  en = "Ultra Technique",
+  es = "Ultratécnica",
+  fr = "Ultratechnique",
+  de = "Ultratechnik",
+  it = "Ultratecnica",
+  pt = "Ultratécnica",
+  ja = "ウルトラテクニック",
+  zh_hans = "超级技巧",
+  zh_hant = "超級技巧",
+}
+description = {
+  en = "Raises a technique's power by 20% and its cost by 10% (not keshin techniques)",
+  es = "Aumenta un 20% el poder de una técnica y un 10% su coste (no las de Keshin)",
+  fr = "Augmente de 20 % la puissance d'une technique et de 10 % son coût (sauf celles de Keshin)",
+  de = "Erhöht die Kraft einer Technik um 20 % und ihre Kosten um 10 % (nicht die des Keshin)",
+  it = "Aumenta del 20% la potenza di una tecnica e del 10% il suo costo (non quelle dei Keshin)",
+  pt = "Aumenta em 20% o poder de uma técnica e em 10% o seu custo (exceto as de Keshin)",
+  ja = "必殺技の威力２０％・消費１０％アップ（化身技以外）",
+  zh_hans = "必杀技威力+20%，消耗+10%（化身除外）",
+  zh_hant = "必殺技威力+20%，消耗+10%（化身除外）",
+}
+
+[[add.rule]]
+id = "talent_ultratecnica_power"
+effects = { technique_power = "${config.talents.ultra_technique.power_mult}", if = { not = { technique = { kind = "keshin" } } } }
+
+[[add.rule]]
+id = "talent_ultratecnica_cost"
+on = "VR.Event.Tension_Pay:skill"
+when = { not_move_kind = ["keshin"] }
+do = { cost_mult = "${config.talents.ultra_technique.cost_mult}" }

@@ -1,3 +1,4 @@
+-- vrfw: switch = "pressing"
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.Pressing = VictoryRoadDeluxe.Pressing or {}
 local P = VictoryRoadDeluxe.Pressing
@@ -66,7 +67,7 @@ local function release_coverer(team, presser, entry, why)
   entry.coverer = nil
 end
 
--- A run (no sprint) as long as one press order; refreshed every frame like the press.
+-- A run (no sprint) as long as one press order; refreshed at each press step (every order_ms / 2) like the press.
 local function run_order()
   return { sprint = false, ms = P.settings and P.settings.order_ms }
 end
@@ -158,6 +159,8 @@ end
 
 -- One frame of a defending team: `pressing` is the set of its pressers, (bx, bz) the ball's press point.
 function Cover.frame(team, bx, bz, pressing, now)
+  -- nobody presses and no cover runs: nothing to start, follow or release (no pitch or player read)
+  if next(pressing) == nil and next(covers[team]) == nil then return end
   local direction, goal_z = goal_direction(team, bz)
   if not direction then
     Cover.stop(team, "no pitch data")

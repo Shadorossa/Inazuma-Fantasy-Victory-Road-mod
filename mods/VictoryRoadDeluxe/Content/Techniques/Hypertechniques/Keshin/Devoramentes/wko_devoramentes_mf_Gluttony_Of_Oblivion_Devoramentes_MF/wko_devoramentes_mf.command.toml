@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+# The MF variant of Devoramentes: its command (a copy of the Plasma Shadow variant of its position); its armour transform
+# is wko_devoramentes_mf.toml beside this file, its technique, banners and events ../techniques.toml.
+# aura_chara = me000010 (its chara_base and chara_model rows are the game's); no owner: it gets a manual item.
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wko_devoramentes_mf"
+from = "VR.Keshin.Plasma_Shadow_At"  # Plasma Shadow RE
+manual = true
+technique = "VictoryRoadDeluxe.Technique.Devoramentes_Tendrils"
+name = {
+  en = "Gluttony of Oblivion, Devoramentes",
+  es = "Gula del olvido, Devoramentes",
+  fr = "Gloutonnerie de l'oubli, Devoramentes",
+  de = "Gefräßigkeit des Vergessens, Devoramentes",
+  it = "Gola dell'oblio, Devoramentes",
+  pt = "Gula do esquecimento, Devoramentes",
+  ja = "忘却の暴食、デヴォラメンテ",
+  zh_hans = "遗忘的暴食，噬心者",
+  zh_hant = "遺忘的暴食，噬心者",
+}
+description = {
+  en = "A spirit of darkness that rules the midfield.\nFirm as a mountain, it devours all who block its way.",
+  es = "Un espíritu de tinieblas dueño del centro del campo.\nFirme como una montaña, devora a quien le corta el paso.",
+  fr = "Un esprit des ténèbres maître du milieu de terrain.\nInébranlable comme la montagne, il dévore ses rivaux.",
+  de = "Ein Geist der Finsternis, Herr des Mittelfelds.\nFest wie ein Berg verschlingt er jeden Gegner.",
+  it = "Uno spirito delle tenebre che domina il centrocampo.\nSaldo come la montagna, divora chi gli sbarra la strada.",
+  pt = "Um espírito das trevas que domina o meio-campo.\nFirme como a montanha, devora quem lhe barra o caminho.",
+  ja = "中盤を支配する　闇の化身。\n山のようにゆるがず　行く手をはばむ者をくらう。",
+  zh_hans = "支配中场的黑暗化身。\n稳如山岳，吞噬一切拦路之人。",
+  zh_hant = "支配中場的黑暗化身。\n穩如山岳，吞噬一切攔路之人。",
+}
+cells = { aura_chara = "me000010", order = 109 }
+charas = []

@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+# FW/MF · mountain
+[[edit]]
+id = "VR.Character.Zanark_Avalonic@Victory_Road_2"
+tags = ["striker", "captain"]
+
+[edit.model]
+colours = { hair = "#0A414E", face = "#C77454", iris = "#A40035", skin = "#C77454" }
+
+[edit.param]
+stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ultra_Moon" = 13,
+  "VR.Technique.Dough_Ray_Me" = 20,
+  "VR.Technique.Disaster_Strike" = 30,
+  "VR.Technique.Bungee_Ball_Burst" = 30,
+}
+spirit = { "VR.Keshin.Zodiac" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_Zeta" = 43 }
+
+[edit.passive]
+name = {
+  en = "King of the Outcasts",
+  es = "Rey de los marginados",
+  fr = "Roi des laissés-pour-compte",
+  de = "König der Ausgestoßenen",
+  it = "Re degli emarginati",
+  pt = "Rei dos Marginalizados",
+  ja = "はぐれ者たちの王",
+  zh_hans = "被遗弃者之王",
+  zh_hant = "被遺棄者之王",
+}
+effects = { kick = "+5%", per = "zanark_outsiders" }

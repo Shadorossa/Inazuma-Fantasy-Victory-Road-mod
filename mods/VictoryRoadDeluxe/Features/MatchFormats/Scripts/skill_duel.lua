@@ -1,3 +1,4 @@
+-- vrfw: read_order = "Football", budget = 5000000
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.SkillDuel = VictoryRoadDeluxe.SkillDuel or {}

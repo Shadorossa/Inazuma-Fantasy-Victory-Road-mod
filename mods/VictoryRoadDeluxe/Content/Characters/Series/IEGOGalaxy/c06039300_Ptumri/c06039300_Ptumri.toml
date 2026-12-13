@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Ptumri"
+tags = ["wall", "mystic"]
+
+[edit.model]
+colours = { hair = "#0D60A2", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
+
+[edit.param]
+stats = { kick = 252, control = 219, technique = 240, pressure = 204, physical = 215, intelligence = 231, agility = 242, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Wormhole" = 20,
+  "VR.Technique.Temporal_Wall" = 30,
+  "VR.Technique.Shadow_Catch" = 38,
+  "VR.Technique.We_Have_Liftoff" = 47,
+}
+
+[edit.passive]
+name = {
+  en = "Fine Touch",
+  es = "Toque fino",
+  fr = "Toucher fin",
+  de = "Feine Ballberührung",
+  it = "Tocco fine",
+  pt = "Toque fino",
+  ja = "繊細なタッチ",
+  zh_hans = "细腻触球",
+  zh_hant = "細膩觸球",
+}
+effects = { technique_stat = "+2%", to = "team" }

@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Justin_Shipwood"
+tags = ["wall", "rookie"]
+
+[edit.model]
+colours = { hair = "#A5937B", face = "#FFE1B2", iris = "#030303", skin = "#FFE1B2" }
+
+[edit.param]
+stats = { kick = 259, control = 173, technique = 265, pressure = 252, physical = 188, intelligence = 201, agility = 205, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Stomper_Stopper" = 1,
+  "VR.Technique.Shadow_Catch" = 24,
+  "VR.Technique.Capoeira_Grab" = 35,
+  "VR.Technique.Gravity_Point" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Firewall",
+  es = "Cortafuegos",
+  fr = "Pare-feu",
+  de = "Brandschneise",
+  it = "Tagliafuoco",
+  pt = "Corta-fogo",
+  ja = "ファイアウォール",
+  zh_hans = "防火墙",
+  zh_hant = "防火牆",
+}
+effects = { tension_gain = "-5%", to = "rival" }

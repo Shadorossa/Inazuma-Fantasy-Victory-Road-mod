@@ -1,7 +1,5 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # Retail legendary battle teams as plain Chronicle pieces of their saga (owner 2026-11-25; the Victory Road legend
 # teams are a Taisen Route instead, Teams/chain_vr_legend): each one a side node at its saga's story point, the game's
@@ -14,25 +12,27 @@ language = "en"
 Name = "ie3_brocken_brigade"
 WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_brocken_briga"]  # its former Taisen Route tile: a save that won it there has this node won
 Slot = 341  # extended slot (framework save, route-board.md §6)
-After = "fbtl_cro03_060_010"
+After = "VR.Match.Queens_Knights"
 Dir = "RU"  # a free side of the piece
 Team = "tm_cro_legend_IE3_06"  # Brocken Brigade
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro03_legend_IE3_06"  # its retail legend battle
+DropsFrom = "VR.Match.Brocken_Brigade"  # its retail legend battle
 Scripts = false  # no per-game match scripts
-Title.es = "¡Partido contra Brocken Brigade!"
-Title.en = "Match against Brocken Brigade!"
-Title.fr = "Match contre Brocken Bogue !"
-Title.de = "Spiel gegen Brocken Brigade!"
-Title.it = "Partita contro Brigata Brocken!"
-Title.pt = "Jogo contra Brigada de Brocken!"
-Title.ja = "ブロッケンボーグと対決！"
-Title.zh_hans = "对决布罗肯堡！"
-Title.zh_hant = "對決布洛肯要塞！"
+Title = {
+  en = "Match against Brocken Brigade!",
+  es = "¡Partido contra Brocken Brigade!",
+  fr = "Match contre Brocken Bogue !",
+  de = "Spiel gegen Brocken Brigade!",
+  it = "Partita contro Brigata Brocken!",
+  pt = "Jogo contra Brigada de Brocken!",
+  ja = "ブロッケンボーグと対決！",
+  zh_hans = "对决布罗肯堡！",
+  zh_hant = "對決布洛肯要塞！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 102
-OwnTeam = "cro_ie3_own_fbtl_cro03_060_010"  # the Inazuma Japan line-up of the piece before it
+OwnTeam = "VictoryRoadDeluxe.Team.Cro_IE3_Own_Fbtl_Cro03_060_010"  # the Inazuma Japan line-up of the piece before it
 OwnLevel = 101  # its VictoryRoadDeluxe level there
 
 # Rose Griffons (FFI group B, original level 45): after Team K.
@@ -40,25 +40,27 @@ OwnLevel = 101  # its VictoryRoadDeluxe level there
 Name = "ie3_rose_griffons"
 WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.sn_m02"]  # its former Taisen Route tile: a save that won it there has this node won
 Slot = 342  # extended slot (framework save, route-board.md §6)
-After = "fbtl_cro03_070_010"
+After = "VR.Match.Team_D"
 Dir = "RU"  # a free side of the piece
-Team = "tm_cro_legend_IE3_05"  # Rose Griffons
+Team = "VR.Team.Rose_Griffons"
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro03_legend_IE3_05"  # its retail legend battle
+DropsFrom = "VR.Match.Rose_Griffons"  # its retail legend battle
 Scripts = false  # no per-game match scripts
-Title.es = "¡Partido contra Grifos de Rosa!"
-Title.en = "Match against Rose Griffons!"
-Title.fr = "Match contre Roses Griffons !"
-Title.de = "Spiel gegen Rosane Greifen!"
-Title.it = "Partita contro Grifoni della Rosa!"
-Title.pt = "Jogo contra Grifo das Rosas!"
-Title.ja = "ローズグリフォンと対決！"
-Title.zh_hans = "对决玫瑰狮鹫！"
-Title.zh_hant = "對決玫瑰葛利芬！"
+Title = {
+  en = "Match against Rose Griffons!",
+  es = "¡Partido contra Grifos de Rosa!",
+  fr = "Match contre Roses Griffons !",
+  de = "Spiel gegen Rosane Greifen!",
+  it = "Partita contro Grifoni della Rosa!",
+  pt = "Jogo contra Grifo das Rosas!",
+  ja = "ローズグリフォンと対決！",
+  zh_hans = "对决玫瑰狮鹫！",
+  zh_hant = "對決玫瑰葛利芬！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 105
-OwnTeam = "cro_ie3_own_fbtl_cro03_070_010"  # the Inazuma Japan line-up of the piece before it
+OwnTeam = "VictoryRoadDeluxe.Team.Cro_IE3_Own_Fbtl_Cro03_070_010"  # the Inazuma Japan line-up of the piece before it
 OwnLevel = 104  # its VictoryRoadDeluxe level there
 
 # Cape Crusaders (FFI group B, original level 52): after Unicorn.
@@ -66,25 +68,27 @@ OwnLevel = 104  # its VictoryRoadDeluxe level there
 Name = "ie3_cape_crusaders"
 WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_cape_crusader"]  # its former Taisen Route tile: a save that won it there has this node won
 Slot = 343  # extended slot (framework save, route-board.md §6)
-After = "fbtl_cro03_090_010"
+After = "VR.Match.Unicorn"
 Dir = "RU"  # a free side of the piece
-Team = "tm_cro_legend_IE3_07"  # The Cape Crusaders
+Team = "VR.Team.The_Cape_Crusaders"
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
-DropsFrom = "fbtl_cro03_legend_IE3_07"  # its retail legend battle
+DropsFrom = "VR.Match.The_Cape_Crusaders"  # its retail legend battle
 Scripts = false  # no per-game match scripts
-Title.es = "¡Partido contra Caimanes del Cabo!"
-Title.en = "Match against The Cape Crusaders!"
-Title.fr = "Match contre Antilopes !"
-Title.de = "Spiel gegen Cape Crusaders!"
-Title.it = "Partita contro The Great Horn!"
-Title.pt = "Jogo contra O Grande Chifre!"
-Title.ja = "ザ・グレイトホーンと対決！"
-Title.zh_hans = "对决蛮角巨兽！"
-Title.zh_hant = "對決雄偉巨角！"
+Title = {
+  en = "Match against The Cape Crusaders!",
+  es = "¡Partido contra Caimanes del Cabo!",
+  fr = "Match contre Antilopes !",
+  de = "Spiel gegen Cape Crusaders!",
+  it = "Partita contro The Great Horn!",
+  pt = "Jogo contra O Grande Chifre!",
+  ja = "ザ・グレイトホーンと対決！",
+  zh_hans = "对决蛮角巨兽！",
+  zh_hant = "對決雄偉巨角！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 112
-OwnTeam = "cro_ie3_own_fbtl_cro03_090_010"  # the Inazuma Japan line-up of the piece before it
+OwnTeam = "VictoryRoadDeluxe.Team.Cro_IE3_Own_Fbtl_Cro03_090_010"  # the Inazuma Japan line-up of the piece before it
 OwnLevel = 113  # its VictoryRoadDeluxe level there
 
 # Young Inazuma (the tutorial team, owner 2026-11-25): an IE2 node that opens with IE2 itself, beside IE2's first match,
@@ -96,27 +100,29 @@ Name = "ie2_young_inazuma"
 WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_young_inazuma", "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.m01"]  # its former Taisen Route tiles (David Evans's board, the coaches' board): a save that won one of them has this node won
 WinFlag = "VictoryRoadDeluxe.NodeWin.ie2_young_inazuma"  # set once the node is cleared: the free match fbtl_free_001 waits for it (Tables/soccer_opponent_info.toml)
 Slot = 344  # extended slot (framework save, route-board.md §6)
-After = "fbtl_cro01_120_010"  # Zeus (the IE1 final): the win that opens IE2 on the retail map
-Beside = "fbtl_cro02_010_010"  # Gemini Storm, IE2's first match
+After = "VR.Match.Zeus@IE1"  # Zeus (the IE1 final): the win that opens IE2 on the retail map
+Beside = "VR.Match.Gemini_Storm_The_Aliens_Are_Here"  # Gemini Storm, IE2's first match
 Dir = "RU"  # a free side of the piece
 Team = "tm_tutorial_002"  # Young Inazuma
-TemplateGame = "fbtl_cro02_010_010"  # rows, AI, rewards, stadium
+TemplateGame = "VR.Match.Gemini_Storm_The_Aliens_Are_Here"  # rows, AI, rewards, stadium
 Difficulties = [1, 4]
 ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 Scripts = false  # no per-game match scripts
-Field = "fbtl_cro02_010_010"
-Title.es = "¡Partido contra Jóvenes Inazuma!"
-Title.en = "Match against Young Inazuma!"
-Title.fr = "Match contre Jeunes Inazuma !"
-Title.de = "Spiel gegen Inazuma-Jugend!"
-Title.it = "Partita contro Giovani Inazuma!"
-Title.pt = "Jogo contra Jovens Super Onze!"
-Title.ja = "ヤングイナズマと対決！"
-Title.zh_hans = "对决少年闪电！"
-Title.zh_hant = "對決少年閃電！"
+Field = "VR.Match.Gemini_Storm_The_Aliens_Are_Here"
+Title = {
+  en = "Match against Young Inazuma!",
+  es = "¡Partido contra Jóvenes Inazuma!",
+  fr = "Match contre Jeunes Inazuma !",
+  de = "Spiel gegen Inazuma-Jugend!",
+  it = "Partita contro Giovani Inazuma!",
+  pt = "Jogo contra Jovens Super Onze!",
+  ja = "ヤングイナズマと対決！",
+  zh_hans = "对决少年闪电！",
+  zh_hant = "對決少年閃電！",
+}
 [VRFW.RouteNode.Cronica]
 Level = 44  # Gemini Storm (45) - 1
-OwnTeam = "cro_ie2_own_fbtl_cro02_010_010"  # the Raimon line-up of the Gemini Storm match
+OwnTeam = "VictoryRoadDeluxe.Team.Cro_IE2_Own_Fbtl_Cro02_010_010"  # the Raimon line-up of the Gemini Storm match
 OwnLevel = 41  # its VictoryRoadDeluxe level there
 
 # Player spirits: the rival roster only (no extra players).
@@ -135,3 +141,22 @@ SpiritChara = "0"
 [[VRFW.GameDrops]]
 Game = "vrfw_node_ie2_young_inazuma"
 SpiritChara = "0"
+
+# What these matches give besides what every match of the Chronicle does. Their heroic battle gave no crest and no kit until 2026-12-12 (owner): every
+# win gives them while the player has none, so who had already won it gets them too.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.IE3_Brocken_Brigade"
+heroic = { win_if_missing = ["rival_crest", "rival_kit"] }
+
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Rose_Griffons"
+heroic = { win_if_missing = ["rival_crest", "rival_kit"] }
+
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Cape_Crusaders"
+heroic = { win_if_missing = ["rival_crest", "rival_kit"] }
+
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Young_Inazuma"
+normal = { first_win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.TM_Tutorial_002"] }
+heroic = { win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.TM_Tutorial_002"] }

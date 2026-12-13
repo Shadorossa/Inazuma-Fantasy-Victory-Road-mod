@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie2_1600"
-key = "evt_te_725002"
-
-[[edit]]
-id = "cro_ie2_story_fbtl_cro02_160_010"
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whk00460 = 41, whd00070 = 41, whk00100 = 100, whd00520 = 110 }  # Ice Block, Cyclone, Tornado Catch, Frozen Steal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00520 = 41, whs00930 = 200, whd00140 = 102, whk00460 = 115 }  # Frozen Steal, Northern Impact, Defence Scan, Ice Block
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00290 = 41, who00470 = 41, whk00410 = 100, whk00460 = 115 }  # Photon Crash, Water Veil, Wormhole, Ice Block
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00370 = 41, whd00460 = 99, whd00100 = 104, whd00520 = 112 }  # Planet Shield, Road Roller, Sumo Stomp, Frozen Steal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00520 = 41, who00290 = 99 }  # Frozen Steal, Aurora Dribble
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00470 = 41, whd00130 = 99, whd00290 = 102, whs00530 = 108 }  # Water Veil, Spinning Cut, Photon Crash, Kung Fu Fighting
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00470 = 41, whd00050 = 100, who00020 = 105, whs00740 = 110 }  # Water Veil, Quick Draw, Flurry Dash, Cosmic Blast
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00710 = 41, whs00930 = 200, who00370 = 41, whs00190 = 100 }  # Leaping Thunder, Northern Impact, Lightning Bolt, Spiral Shot
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whs00930 = 1, who00470 = 41, whs00850 = 117 }  # Northern Impact, Water Veil, Fire Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs00500 = 41, who00470 = 41, whd00030 = 99, whs00930 = 200 }  # Astro Break, Water Veil, Coil Turn, Northern Impact
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00500 = 41, whs00310 = 99, who00470 = 108, whs00810 = 120 }  # Astro Break, Divine Arrows, Water Veil, Supernova
+based_on = "VR.Team.Diamond_Dust"
+changes = [
+  { card = "VR.Character.Beluga", level = "+3", techniques = { "VR.Technique.Ice_Block" = 41, "VR.Technique.Cyclone" = 41, "VR.Technique.Tornado_Catch" = 100, "VR.Technique.Frozen_Steal" = 110 } },
+  { card = "VR.Character.Arkew", level = "+0", techniques = { "VR.Technique.Frozen_Steal" = 41, "VR.Technique.Northern_Impact" = 200, "VR.Technique.Defence_Scan" = 102, "VR.Technique.Ice_Block" = 115 } },
+  { card = "VR.Character.Clear", level = "+2", techniques = { "VR.Technique.Photon_Crash" = 41, "VR.Technique.Water_Veil" = 41, "VR.Technique.Wormhole" = 100, "VR.Technique.Ice_Block" = 115 } },
+  { card = "VR.Character.Gocker", level = "+0", techniques = { "VR.Technique.Planet_Shield" = 41, "VR.Technique.Road_Roller" = 99, "VR.Technique.Sumo_Stomp" = 104, "VR.Technique.Frozen_Steal" = 112 } },
+  { card = "VR.Character.Icer", level = "+0", techniques = { "VR.Technique.Frozen_Steal" = 41, "VR.Technique.Aurora_Dribble" = 99 } },
+  { card = "VR.Character.Balen", level = "+1", techniques = { "VR.Technique.Water_Veil" = 41, "VR.Technique.Spinning_Cut" = 99, "VR.Technique.Photon_Crash" = 102, "VR.Technique.Kung_Fu_Fighting" = 108 } },
+  { card = "VR.Character.Droll", level = "+0", techniques = { "VR.Technique.Water_Veil" = 41, "VR.Technique.Quick_Draw" = 100, "VR.Technique.Flurry_Dash" = 105, "VR.Technique.Cosmic_Blast" = 110 } },
+  { card = "VR.Character.Rhine", level = "+0", techniques = { "VR.Technique.Leaping_Thunder" = 41, "VR.Technique.Northern_Impact" = 200, "VR.Technique.Lightning_Bolt" = 41, "VR.Technique.Spiral_Shot" = 100 } },
+  { card = "VR.Character.Gazelle", level = "+3", techniques = { "VR.Technique.Northern_Impact" = 1, "VR.Technique.Water_Veil" = 41, "VR.Technique.Fire_Blizzard" = 117 } },
+  { card = "VR.Character.Blown", level = "+2", techniques = { "VR.Technique.Astro_Break" = 41, "VR.Technique.Water_Veil" = 41, "VR.Technique.Coil_Turn" = 99, "VR.Technique.Northern_Impact" = 200 } },
+  { card = "VR.Character.Frost", level = "+1", techniques = { "VR.Technique.Astro_Break" = 41, "VR.Technique.Divine_Arrows" = 99, "VR.Technique.Water_Veil" = 108, "VR.Technique.Supernova" = 120 } },
+]

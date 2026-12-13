@@ -1,29 +1,29 @@
 type = "VRFW.Team"
 read_order = "TrainingField"
-schema = 3
-language = "en"
 
 [[VRFW.RouteNode]]
 Name = "training_field"
 Slot = 313
-After = "fbtl_cro01_050_010"  # Brain
+After = "VR.Match.Brainwashing@IE1"  # Brain
 AfterWon = [1]
 Beside = "0xDA8BC6DD"  # the station
 Dir = "LD"
 Pos = [-1.0, 0.0]  # one step left of the station, at the portals' distance
-Team = "tm_cro_ie1_1300"
-TemplateGame = "fbtl_cro01_130_010"
+Team = "VR.Team.Team_Ogre"
+TemplateGame = "VR.Match.Team_Ogre"
 Difficulties = [1]
 Scripts = false
 List = false
 TitleBalloon = true
 Icon = "training_field.png"
-Title.es = "Campo Centella"
-Title.en = "Spark Field"
-Title.fr = "Terrain Éclair"
-Title.de = "Funkenfeld"
-Title.it = "Campo Scintilla"
-Title.pt = "Campo Centelha"
-Title.ja = "修練場"
-Title.zh_hans = "修炼场"
-Title.zh_hant = "修練場"
+Title = {
+  en = "Spark Field",
+  es = "Campo Centella",
+  fr = "Terrain Éclair",
+  de = "Funkenfeld",
+  it = "Campo Scintilla",
+  pt = "Campo Centelha",
+  ja = "修練場",
+  zh_hans = "修炼场",
+  zh_hant = "修練場",
+}

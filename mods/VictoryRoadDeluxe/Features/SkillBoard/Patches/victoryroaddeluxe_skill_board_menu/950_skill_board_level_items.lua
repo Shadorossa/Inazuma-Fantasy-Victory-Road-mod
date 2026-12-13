@@ -1,15 +1,15 @@
 -- The technique level items used from the skill board (Features/SkillBoard/Menus/level_item_action.toml): the row action of a move
 -- row uses the raise item, or the last grade item when the move is one grade below the last. The question is the VRFW
 -- level picker: it offers every grade the bag pays for (L1 / R1) and the chosen grades are raised one at a time, each
--- taking as many items as the runtime says (owner 2026-12-08: the number its level cell shows).
+-- taking as many items as the runtime says (owner 2026-12-13: the uses the move still misses for that grade).
 -- The items, the grades and the refusals are the level runtime's (Features/TechniqueRules/Scripts/hissatsu_levels.lua); the texts are
 -- Features/SkillBoard/Texts/hissatsu_levels.toml.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 local COMMAND = {
   ITEMS = VRFW.commands.VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS,   -- () -> raise item, last grade item, last grade by use, last grade
-  USE = VRFW.commands.VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM,      -- (chara, move, item, apply) -> answer, old, new grade, items
-  ITEM_AT = VRFW.commands.VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT, -- (item, grade) -> answer, new grade, items it takes
+  USE = VRFW.commands.VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM,      -- (chara, move, item, apply) -> answer, old, new grade, items, uses
+  ITEM_AT = VRFW.commands.VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT, -- (item, grade[, uses]) -> answer, new grade, items it takes
   STOCK = VRFW.commands.GET_ITEM_NUM,                             -- (item, false) -> how many the bag holds
   TAKE = VRFW.commands.DELETE_ITEM,                               -- (item, count)
   ITEM_PARAM = VRFW.commands.GET_ITEM_PARAM,                      -- (item, field)
@@ -92,31 +92,32 @@ local function grade_label(screen, move, grade)
   return sentence(screen, "LEVEL", grade + 1)
 end
 
--- What `item` would do to the move: the answer, the old and the new grade and how many items it takes; `apply` sets
--- the grade.
+-- What `item` would do to the move: the answer, the old and the new grade, how many items it takes and the move's
+-- uses; `apply` sets the grade.
 local function ask_runtime(chara, move, item, apply)
   if item == 0 then
     return nil
   end
-  local answer, old, new, cost = VRFW.host.command(COMMAND.USE, chara, move, item, apply == true)
+  local answer, old, new, cost, uses = VRFW.host.command(COMMAND.USE, chara, move, item, apply == true)
   if type(answer) ~= "number" then
     return nil
   end
-  return answer, tonumber(old) or 0, tonumber(new) or 0, tonumber(cost) or 0
+  return answer, tonumber(old) or 0, tonumber(new) or 0, tonumber(cost) or 0, tonumber(uses) or 0
 end
 
 -- The item that fits the move's grade and what it does, with the refusal text name when it cannot be used.
 local function plan_for(ctx)
   local raise, last = level_items()
   local item = raise
-  local answer, old, new, cost = ask_runtime(ctx.chara, ctx.move, raise, false)
+  local answer, old, new, cost, uses = ask_runtime(ctx.chara, ctx.move, raise, false)
   if answer == ANSWER_CAPPED then
-    local last_answer, last_old, last_new, last_cost = ask_runtime(ctx.chara, ctx.move, last, false)
+    local last_answer, last_old, last_new, last_cost, last_uses = ask_runtime(ctx.chara, ctx.move, last, false)
     if last_answer ~= nil then
-      answer, old, new, cost, item = last_answer, last_old, last_new, last_cost, last
+      answer, old, new, cost, uses, item = last_answer, last_old, last_new, last_cost, last_uses, last
     end
   end
-  local plan = {chara = ctx.chara, move = ctx.move, item = item, answer = answer, old = old or 0, new = new or 0}
+  local plan = {chara = ctx.chara, move = ctx.move, item = item, answer = answer, old = old or 0, new = new or 0,
+    uses = uses or 0}
   plan.values = {move = move_name(ctx.move), item = item_name(item), count = stock(item), cost = cost or 0,
     old = grade_label(ctx.screen, ctx.move, plan.old), new = grade_label(ctx.screen, ctx.move, plan.new)}
   if answer ~= ANSWER_OK then
@@ -130,14 +131,20 @@ local function plan_for(ctx)
 end
 
 -- Each next grade the level items can give the move from the planned grade on: {item, count, label, grade} in order;
--- each grade takes `count` of the raise item, or of the last grade item where the raise item stops (the runtime's cost).
+-- each grade takes `count` of the raise item, or of the last grade item where the raise item stops (the runtime's cost:
+-- the first from the move's own uses, each later one from the threshold the step before reaches).
 local function next_steps(ctx, plan)
   local raise, last = level_items()
-  local steps, grade = {}, plan.old
+  local steps, grade, uses = {}, plan.old, plan.uses
   while true do
     local item, new, count = nil, nil, nil
     for _, candidate in ipairs({raise, last}) do
-      local answer, want, cost = VRFW.host.command(COMMAND.ITEM_AT, candidate, grade)
+      local answer, want, cost
+      if uses ~= nil then
+        answer, want, cost = VRFW.host.command(COMMAND.ITEM_AT, candidate, grade, uses)
+      else
+        answer, want, cost = VRFW.host.command(COMMAND.ITEM_AT, candidate, grade)
+      end
       cost = tonumber(cost) or 0
       if candidate ~= 0 and answer == ANSWER_OK and type(want) == "number" and want > grade and cost >= 1 then
         item, new, count = candidate, want, cost
@@ -148,7 +155,7 @@ local function next_steps(ctx, plan)
       return steps
     end
     steps[#steps + 1] = {item = item, count = count, grade = new, label = grade_label(ctx.screen, ctx.move, new)}
-    grade = new
+    grade, uses = new, nil
   end
 end
 

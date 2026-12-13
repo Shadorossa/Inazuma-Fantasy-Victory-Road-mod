@@ -1,0 +1,12 @@
+type = "VRFW.Menu"
+# Avatar editor › Estadísticas: no «Tipo de configuración» row (owner 2026-12-10, «Quita el tipo de configuración»: the
+# BasicQOL passive system and VRD's three player passives take the place of the same-type team bonus). The retail rows
+# of the screen (chara_edit_parts_menu_status) are the instances of avatar01_50_text_item: 0 main position,
+# 1 secondary position, 2 the configuration type. Two instances keep the positions; the type row is never made, so it
+# takes no focus and never shows its help text in the memo box (avatar01_46_memo_text_3_line, the focused row's
+# help). Patches/chara_edit_parts_menu_status/300_no_build_type.lua moves the memo box up into the freed row.
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_parts_menu_status"
+layer = "avatar01_50_text_item"
+count = 2

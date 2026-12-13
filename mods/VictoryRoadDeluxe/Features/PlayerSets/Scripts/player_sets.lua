@@ -19,10 +19,17 @@ end
 -- The per-player file of the slot (versions 1-4: each player's sets for every team; version 5: moved into the store).
 local OLD_SETS_FILE = "ss_player_sets.json"
 local OLD_SETS_DONE_VERSION = 5
-local PASSIVE_SLOTS = 5
+-- The slots of a set: the card loadout VictoryRoadDeluxe declares (Features/PlayerSets/card_loadout.toml). The commands'
+-- positional values below are written for it (6 moves, Spirit, 5 equipment, 5 passives): another loadout needs a new
+-- wire format of those commands, so a different one stops here.
+local LOADOUT = VRFW.card_loadout.required("VictoryRoadDeluxe player sets")
+assert(LOADOUT.moves == 6 and LOADOUT.equipment == 5 and LOADOUT.passives == 5,
+  "VictoryRoadDeluxe player sets: the commands' values are written for 6 moves, 5 equipment and 5 passives, not the card loadout " .. tostring(LOADOUT.key))
+local MOVE_SLOTS, EQUIP_SLOTS_COUNT, PASSIVE_SLOTS = LOADOUT.moves, LOADOUT.equipment, LOADOUT.passives
 local NAME_MAX = 40
--- The values after `handle, name` in ENCODE: 6 moves, Spirit, 5 equipment, custom passive, 5 passives, 5 configured, role.
-local ENCODE_VALUES = 6 + 1 + 5 + 1 + PASSIVE_SLOTS * 2 + 1
+-- The values after `handle, name` in ENCODE: the moves, Spirit, the equipment, custom passive, the passives, the configured
+-- passives, role.
+local ENCODE_VALUES = MOVE_SLOTS + 1 + EQUIP_SLOTS_COUNT + 1 + PASSIVE_SLOTS * 2 + 1
 -- The roles a set keeps: 0 none, 1 coach, 2 manager.
 local ROLE_LAST = 2
 local FILE_KIND = "character"
@@ -130,9 +137,9 @@ local function set_from_json(j)
   if type(j) ~= "table" then return nil, 0 end
   local set = {
     name = type(j.name) == "string" and j.name or "",
-    moves = id_list(j.moves, 6),
+    moves = id_list(j.moves, MOVE_SLOTS),
     spirit = u32(tonumber(j.hiper) or 0),
-    equip = id_list(j.equip, 5),
+    equip = id_list(j.equip, EQUIP_SLOTS_COUNT),
     sixsense = u32(tonumber(j.sixsense) or 0),
     mix = u32(tonumber(j.mix) or 0),
   }

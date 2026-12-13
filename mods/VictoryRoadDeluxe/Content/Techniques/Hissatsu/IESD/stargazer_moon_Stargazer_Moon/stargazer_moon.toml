@@ -1,34 +1,53 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Stargazer (Moon) (Inazuma Eleven SD, スターゲイザー[月], SD move 171125700): Stargazer (whs02590, スターゲイザー) under the
 # SD Moon move's full moon (Effects/stargazer_moon.toml): its stars, star falls and ball aura turn moon yellow, a full
 # moon hangs in the sky of the space flight and pampas grass stands against the moonlit sky of the last shot. Its
 # numbers (power, TP, recast, growth) and its element (wind, SD attribute 0) are its base's; only the series (Inazuma
 # Eleven SD) is its own. Nobody learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Stargazer (Moon) (Hissatsu/stargazer_moon.toml): ev60862590, Stargazer's ev60025900 with the
+# Inazuma Eleven SD Moon move's look (171125700, clip 1125700, against the SD Stargazer 171125600, clip 1125600), a
+# frozen built asset beside this file listed in `_frozen_assets.tsv` beside the files (family `stargazer_moon`) (scratch side:
+# D:/agents/stargazer/build_moon.py, moon_tuning.json and make_object.py, owner-approved preview 2026-11-17).
+# Stargazer's meshes, clips and timing are kept. Each game material takes the change the SD Moon move makes to its SD
+# renderer: the star sparkles, star falls and star-gazer strips, the rings and the ball's aura and tail take the SD moon
+# textures, the dust the white glow, the back light and the space backdrop the SD colours. The SD moon scenery is added:
+# the full moon with its glow in the sky of the space flight, the moon, pampas grass and the black ground in the last
+# shot, each where the SD camera frames it on the event camera's picture and then still in the event's world; the grass
+# stands on the game's planet rim, behind the goal. The particle file stays Stargazer's (ev60025900.ptlb).
 [[add]]
-id = "stargazer_moon"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs02590"
+id = "Stargazer_Moon"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Stargazer"
+growth_type = "go"
 manual = true
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.stargazer_moon"
-name.en = "Stargazer (Moon)"
-name.es = "Tormenta estelar (Luna)"
-name.fr = "Tempête stellaire (Lune)"
-name.de = "Sternenblick (Mond)"
-name.it = "Pioggia di Stelle (Luna)"
-name.pt = "Contemplação Estelar (Lua)"
-name.ja = "スターゲイザー[月]"
-name.zh_hans = "星辰之雨（月）"
-name.zh_hant = "星辰之雨（月）"
-description.en = "Soar past a huge full moon among the stars and\nrain shooting stars on the goal over the pampas grass."
-description.es = "Vuela ante una enorme luna llena entre las estrellas\ny haz llover estrellas fugaces sobre la portería."
-description.fr = "Vole devant une immense pleine lune parmi les étoiles\net fais pleuvoir des étoiles filantes sur le but."
-description.de = "Flieg an einem riesigen Vollmond vorbei durch die Sterne\nund lass Sternschnuppen aufs Tor regnen."
-description.it = "Vola davanti a un'enorme luna piena tra le stelle\ne fai piovere stelle cadenti sulla porta."
-description.pt = "Voe diante de uma enorme lua cheia entre as estrelas\ne faça chover estrelas cadentes sobre o gol."
-description.ja = "星空に浮かぶ満月の前を舞い、\nすすきの野に流れ星をふらせてゴールをうばう！"
-description.zh_hans = "在星空中掠过巨大的满月，\n让流星雨落向球门。"
-description.zh_hant = "在星空中掠過巨大的滿月，\n讓流星雨落向球門。"
+event = "VictoryRoadDeluxe.Technique.Stargazer_Moon"
+name = {
+  en = "Stargazer (Moon)",
+  es = "Tormenta estelar (Luna)",
+  fr = "Tempête stellaire (Lune)",
+  de = "Sternenblick (Mond)",
+  it = "Pioggia di Stelle (Luna)",
+  pt = "Contemplação Estelar (Lua)",
+  ja = "スターゲイザー[月]",
+  zh_hans = "星辰之雨（月）",
+  zh_hant = "星辰之雨（月）",
+}
+description = {
+  en = "Soar past a huge full moon among the stars and\nrain shooting stars on the goal over the pampas grass.",
+  es = "Vuela ante una enorme luna llena entre las estrellas\ny haz llover estrellas fugaces sobre la portería.",
+  fr = "Vole devant une immense pleine lune parmi les étoiles\net fais pleuvoir des étoiles filantes sur le but.",
+  de = "Flieg an einem riesigen Vollmond vorbei durch die Sterne\nund lass Sternschnuppen aufs Tor regnen.",
+  it = "Vola davanti a un'enorme luna piena tra le stelle\ne fai piovere stelle cadenti sulla porta.",
+  pt = "Voe diante de uma enorme lua cheia entre as estrelas\ne faça chover estrelas cadentes sobre o gol.",
+  ja = "星空に浮かぶ満月の前を舞い、\nすすきの野に流れ星をふらせてゴールをうばう！",
+  zh_hans = "在星空中掠过巨大的满月，\n让流星雨落向球门。",
+  zh_hant = "在星空中掠過巨大的滿月，\n讓流星雨落向球門。",
+}
+
+# The event loads it in place of Stargazer's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60025900"]
+set = ["ev60025900", "common/effect/event/ev60/ev60862590/ev60862590.objbin"]

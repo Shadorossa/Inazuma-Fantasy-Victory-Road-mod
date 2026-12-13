@@ -5,7 +5,7 @@ do
   VictoryRoadDeluxe.training_beans = VictoryRoadDeluxe.training_beans or {}
   local Beans = VictoryRoadDeluxe.training_beans
   Beans.BEANS_OFF = @crc:CMND_VICTORYROADDELUXE_TRAINING_BEANS_OFF@
-  Beans.MESSAGE = @crc:VictoryRoadDeluxe.TrainingBeansOff@  -- menu_text row of Framework/Texts/Training/training.toml
+  Beans.MESSAGE = @crc:VictoryRoadDeluxe.TrainingBeansOff@  -- menu_text row of Features/Training/training.toml
   Beans.BOARD_MENU = @crc:ability_learning_board_menu@
   Beans.BOARD_NOTICE = 1340085986
   Beans.NOTICE_SET_DONE = 7

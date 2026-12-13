@@ -1,31 +1,10 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000200"
-model = "k000200"
-auras = ["wkd00200"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00200"
-kind = "armour"
-owner = 0xA7DF6132
-source = { spirit = "wkd00200" }
-users = { cards = [0x0E2B6F40] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00201"
-kind = "armour"
-owner = 0xBEC45073
-source = { spirit = "wkd00200" }
-users = { cards = [0x17305E01] }
+[[edit]]
+id = "VR.Keshin.White_Bishop"
+points = { max = 210, technique_cost = 40, atk = 100 }
+tags = ["VictoryRoadDeluxe.Tag.Chess"]
+effects = [
+  { tension_cost = "-8%", to = "df" },
+  { tension_cost = "-2%", per = { active = "VictoryRoadDeluxe.Tag.Chess" }, to = "df" },
+]

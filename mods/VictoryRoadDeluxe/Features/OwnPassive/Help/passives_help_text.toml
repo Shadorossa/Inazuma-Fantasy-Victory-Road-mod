@@ -1,0 +1,49 @@
+type = "VRFW.Game.Text"
+read_order = "OwnPassives"
+# The texts of passives_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_passives_title"
+text = {
+  en = "Players: passives",
+  es = "Jugadores: pasivas",
+  fr = "Joueurs : passifs",
+  de = "Spieler: Passive",
+  it = "Giocatori: passive",
+  pt = "Jogadores: passivas",
+  ja = "選手：パッシブ",
+  zh_hans = "球员：被动技能",
+  zh_hant = "球員：被動技能",
+}
+
+[[add]]
+id = "help_passives_body"
+variant = 0
+text = {
+  en = "Every player has 3 archetype passives and, apart, his own passive.\nThe own passive is only his and cannot be changed.\nYou change the 3 archetype passives in «Passive Settings».",
+  es = "Cada jugador tiene 3 pasivas de arquetipo y, aparte, su pasiva propia.\nLa pasiva propia es solo suya y no se puede cambiar.\nLas 3 de arquetipo se cambian en «Configuración de pasivas».",
+  fr = "Chaque joueur a 3 passifs d'archétype et, à part, son passif exclusif.\nLe passif exclusif n'est qu'à lui et ne se change pas.\nLes 3 passifs d'archétype se changent dans «Réglage des passifs».",
+  de = "Jeder Spieler hat 3 Archetyp-Passive und dazu seine persönliche Passive.\nDie persönliche Passive gehört nur ihm und lässt sich nicht ändern.\nDie 3 Archetyp-Passive änderst du in «Passiv-Einstellungen».",
+  it = "Ogni giocatore ha 3 passive di archetipo e, a parte, la sua passiva esclusiva.\nLa passiva esclusiva è solo sua e non si può cambiare.\nLe 3 di archetipo si cambiano in «Impostazione passive».",
+  pt = "Cada jogador tem 3 passivas de arquétipo e, à parte, sua passiva própria.\nA passiva própria é só dele e não pode ser trocada.\nAs 3 de arquétipo se trocam em «Configurar Passivas».",
+  ja = "選手は全員、アーキタイプのパッシブ3つと、それとは別に固有パッシブを持つ。\n固有パッシブはその選手だけのもので、変更できない。\nアーキタイプの3つは「パッシブ設定」で変えられる。",
+  zh_hans = "每名球员有3个原型被动技能，另外还有专属被动技能。\n专属被动技能只属于他，无法更改。\n3个原型被动技能在“被动技能设定”中更改。",
+  zh_hant = "每名球員有3個原型被動技能，另外還有專屬被動技能。\n專屬被動技能只屬於他，無法更改。\n3個原型被動技能在「被動技能設定」中更改。",
+}
+
+[[add]]
+id = "help_passives_body"
+variant = 1
+text = {
+  en = "Substitutes help too: their own passive works at half strength from the bench.\nWith «Special move passives», special moves have their own effects and families give team bonuses.\nWith «Spirit passives», a Keshin summoned without armour carries a passive.",
+  es = "Los suplentes también ayudan: su pasiva propia funciona a media fuerza desde el banquillo.\nCon «Pasivas de supertécnicas», las supertécnicas tienen efectos propios y las familias dan bonus de equipo.\nCon «Pasivas de espíritu», un Keshin sacado sin armadura lleva una pasiva.",
+  fr = "Les remplaçants aident aussi : leur passif exclusif marche à moitié depuis le banc.\nAvec «Passifs des techniques spéciales», les techniques ont leurs propres effets et les familles donnent des bonus d'équipe.\nAvec «Passifs d'esprit», un Keshin invoqué sans armure porte un passif.",
+  de = "Auch Ersatzspieler helfen: Ihre persönliche Passive wirkt von der Bank mit halber Stärke.\nMit «Passive der Spezialtechniken» haben Techniken eigene Effekte und Familien geben Teamboni.\nMit «Geist-Passivfähigkeiten» trägt ein Keshin ohne Rüstung eine Passive.",
+  it = "Anche le riserve aiutano: la loro passiva esclusiva vale metà dalla panchina.\nCon «Passive delle tecniche speciali», le tecniche hanno effetti propri e le famiglie danno bonus di squadra.\nCon «Abilità passive degli spiriti», un Keshin evocato senza armatura porta una passiva.",
+  pt = "Os reservas também ajudam: a passiva própria deles funciona com metade da força no banco.\nCom «Passivas das técnicas especiais», as técnicas têm efeitos próprios e as famílias dão bônus de time.\nCom «Passivas de espírito», um Keshin invocado sem armadura leva uma passiva.",
+  ja = "控えの選手も役に立つ。固有パッシブがベンチから半分の強さで効く。\n「必殺技のパッシブ」をオンにすると、必殺技に固有の効果がつき、ファミリーがチームボーナスを与える。\n「化身パッシブ」をオンにすると、アームドなしで出した化身がパッシブを持つ。",
+  zh_hans = "替补也有用：他们的专属被动技能在替补席上以一半效果生效。\n开启“必杀技被动”后，必杀技有自己的效果，系列会给队伍加成。\n开启“化身被动技能”后，未武装召唤的化身带有被动技能。",
+  zh_hant = "替補也有用：他們的專屬被動技能在替補席上以一半效果生效。\n開啟「必殺技被動」後，必殺技有自己的效果，系列會給隊伍加成。\n開啟「化身被動技能」後，未武裝召喚的化身帶有被動技能。",
+}

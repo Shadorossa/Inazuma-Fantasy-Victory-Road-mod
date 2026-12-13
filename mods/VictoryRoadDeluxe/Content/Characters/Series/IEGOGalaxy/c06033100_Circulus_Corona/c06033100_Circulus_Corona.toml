@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Circulus_Corona@GO3"
+tags = ["captain", "striker"]
+
+[edit.model]
+colours = { hair = "#FFE0A7", face = "#F7E6CC", iris = "#47535A", skin = "#F7E5CB" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Loyal_Heart_Shot" = 12,
+  "VR.Technique.Atlas_Sword" = 25,
+  "VR.Technique.Big_Bang" = 47,
+  "VR.Technique.Galactic_Gigafall" = 75,
+}
+totem = { "VR.Totem.Gryphbang" = 43 }
+
+[edit.passive]
+name = {
+  en = "Loyal Heart",
+  es = "Corazón leal",
+  fr = "Cœur loyal",
+  de = "Treues Herz",
+  it = "Cuore leale",
+  pt = "Coração leal",
+  ja = "忠義の心",
+  zh_hans = "忠诚之心",
+  zh_hant = "忠誠之心",
+}
+effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "big_bang" }, stack = { max = 2, per = "half" } }
+
+[edit.cards.main.param]
+stats = { kick = 356, control = 265, technique = 269, pressure = 190, physical = 166, intelligence = 234, agility = 177, freedom = 170 }
+
+[edit.cards.main.skills]
+totem = { "VR.Totem.Gryphbang" = 20 }

@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · forest
 [[edit]]
-id = "kt000035"  # kt000035
+id = "kt000035"
 
-[edit.moves]
-whd01000 = 1  # Tesla Coil
-whd00710 = 1  # Duskfall
-who00250 = 1  # Deceptor Dribble
-whs01440 = 60  # Clone Death Zone
-
-[[edit.cards]]
-id = "kt000035"  # DF/MF · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 186, control = 194, technique = 190, pressure = 227, physical = 235, intelligence = 262, agility = 197, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Tesla_Coil" = 1,
+  "VR.Technique.Duskfall" = 1,
+  "VR.Technique.Deceptor_Dribble" = 1,
+  "VR.Technique.Clone_Death_Zone" = 60,
+}

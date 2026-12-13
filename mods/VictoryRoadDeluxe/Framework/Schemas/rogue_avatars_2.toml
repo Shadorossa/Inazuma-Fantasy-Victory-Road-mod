@@ -1,43 +1,27 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Avatar type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Avatar"
 version = 2
 
 [add.entry.Tier]
+doc = "what an avatar of a tier costs, and the phase a run must have reached to buy it"
 entry_table = "tier"
 tier = { type = "int", required = true }
-label = { type = "string", required = true }
 price = { type = "int", required = true }
 captain_price = { type = "int", required = true }
 best_phase = { type = "int", required = true }
 
-[add.entry.Team]
-entry_table = "team"
-id = { type = "int", required = true }
-name = { type = "string", required = true }
-tier = { type = "int", required = true }
-captain = { type = "string", required = true }
-captain_rule = { type = "string", required = true }
-crest = { type = "bool", required = true }
-
 [add.entry.Avatar]
-entry_table = "avatar"
-id = { type = "name", required = true }
+doc = "a team of the shop with its avatars, in the shop's order"
+entry_table = "team"
+id = { type = "int", required = true, doc = "the team's number: the saves hold it in its avatars' ids. 0: the players without a team" }
 name = { type = "string", required = true }
-team = { type = "string", required = true, ref = "team" }
-ie3_team = { type = "int", required = true }
-texture = { type = "string", required = true }
-prefix = { type = "string", required = true }
-unit = { type = "int", required = true }
-kit_palette = { type = "int", required = true }
-body = { type = "int", required = true }
-tier = { type = "int", required = true }
-captain = { type = "bool", required = true }
-price = { type = "int", required = true }
-best_phase = { type = "int", required = true }
+tier = { type = "int", doc = "the tier of its avatars" }
+crest = { type = "bool", default = false, doc = "it has a picture of its crest" }
+hidden = { type = "bool", default = false, doc = "the shop does not show it" }
+avatars = { type = "records", required = true, doc = "one line per avatar", fields = { character = { type = "string", doc = "who it is: his name in the game's language is the avatar's" }, name = { type = "string", doc = "the name, when no character has it" }, unit = { type = "int", required = true, doc = "his number in the pictures" }, kit = { type = "int", doc = "the uniform's number in the pictures" }, body = { type = "int", doc = "the body's number in the pictures" }, sheet = { type = "int", doc = "the number of the file with his picture (rogue_av_NNN)" }, captain = { type = "bool", default = false }, id = { type = "name", doc = "the id the saves hold, when it is not the one of his team and unit" }, tier = { type = "int", doc = "when it is not his team's" }, price = { type = "int", doc = "when it is not his tier's" }, texture = { type = "string", doc = "the picture's file, for one that is in no sheet" }, prefix = { type = "string", doc = "the picture's name in that file" } } }
 
 [add.entry.File]
 file_root = true

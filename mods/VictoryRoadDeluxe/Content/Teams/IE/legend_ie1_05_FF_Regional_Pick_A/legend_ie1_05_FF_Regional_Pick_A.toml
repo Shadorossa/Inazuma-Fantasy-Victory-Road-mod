@@ -1,85 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie1_05_bb"
 name_text = "ff_regional_pick_a"
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_01", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ie1_05"]
-roster = "exact"
 description = 0
 formation = 0x0A75FAB9
 kit = "legend_ie1_05_kit"
-emblem = "em520510"
-tactics = ["wht30310", "wht10010", "wht30280"]
+emblem = "VR.Crest.FF_Regional_Pick_A"
+tactics = ["VR.Technique.Grid_Guard", "VR.Technique.Bull_Horns", "VR.Technique.Royal_Runaround"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c01000410"
-moves = { whk00190 = 1, whk00050 = 1, whk00610 = 1, whk00290 = 1, wap01002 = 1 }  # Killer Blade, Warp Space, Galatyn, Flame Breath, Keeper's Grit
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01000420"
-captain = true
-moves = { whd00150 = 1, whs00090 = 1, who00100 = 1, whs01040 = 1, wap01004 = 1 }  # Ghost Pull, Phantom Shot, Black Magic, Gladius Arch, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01001030"
-moves = { whs00270 = 1, whd00080 = 1, whd00490 = 1, who00050 = 1 }  # Utter Gutsiness Bat, Fake Ball, Whale Guard, Dash Accelerator
-grades = [-1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01000840"
-moves = { whd00140 = 1, whs00170 = 1, who00130 = 1, whd00510 = 1, wap01003 = 1 }  # Defence Scan, Dynamite Shot, Attack Scan, Mad Express, Ironclad Guardian
-
-[[add.member]]
-card = "c01000250"
-moves = { whd00020 = 1, who00010 = 1, who00130 = 1, whd00380 = 1, wap01003 = 1 }  # Killer Slide, Clone Faker, Attack Scan, Sigma Zone, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01000910"
-moves = { whs00650 = 1, whs00030 = 1, whs00450 = 1, whs00180 = 1, wap01004 = 1 }  # Gungnir, Fire Tornado, Fireball Storm, Patriot Shot, Elemental Catalyst
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c01000670"
-number = 7
-moves = { whs00240 = 1, whs00100 = 1, who00180 = 1, whs00720 = 1 }  # Condor Dive, Hawk Shot, Whirlwind Cut, Eagle Buster
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c01000680"
-number = 8
-moves = { who00190 = 1, whs00330 = 1, who00490 = 1, who00230 = 1, wap01005 = 1 }  # Monkey Turn, Tarzan Kick, Kangaroo Kick, Moonsault, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c01000290"
-number = 9
-moves = { whd00020 = 1, whd00390 = 1, whs00640 = 1, whs00040 = 1, wap01001 = 1 }  # Killer Slide, Double Cyclone, Double Wrath Shot, Wrath Shot, Burning Overdrive
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c01000880"
-moves = { who00350 = 1, who00130 = 1, whs00700 = 1, whs00170 = 1, wap01005 = 1 }  # Foul Offence 2, Attack Scan, Ganymede Ray, Dynamite Shot, Instant Burst
-
-[[add.member]]
-slot = 8
-card = "c01001040"
-number = 11
-moves = { whd00080 = 1, whs00140 = 1, whs00170 = 1, wap01001 = 1 }  # Fake Ball, Comet Shot, Dynamite Shot, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Russell_Walk"
+members = [
+  { card = "VR.Character.Nathan_Jones", techniques = { "VR.Technique.Killer_Blade" = { level = 1, grade = 2 }, "VR.Technique.Warp_Space" = { level = 1, grade = 1 }, "VR.Technique.Galatyn" = 1, "VR.Technique.Flame_Breath" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Russell_Walk", techniques = { "VR.Technique.Ghost_Pull" = { level = 1, grade = 1 }, "VR.Technique.Phantom_Shot" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Gladius_Arch" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Light_Nobel", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Fake_Ball" = { level = 1, grade = 1 }, "VR.Technique.Whale_Guard" = 1, "VR.Technique.Dash_Accelerator" = 1 } },
+  { card = "VR.Character.Philip_Marvel@IE1", techniques = { "VR.Technique.Defence_Scan" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Mad_Express" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Gus_Martin@IE1", techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 1 }, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Sigma_Zone" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Neil_Turner@IE1", techniques = { "VR.Technique.Gungnir" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Fireball_Storm" = 1, "VR.Technique.Patriot_Shot" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Steve_Eagle", slot = 7, number = 7, techniques = { "VR.Technique.Condor_Dive" = { level = 1, grade = 1 }, "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Bruce_Monkey", slot = 6, number = 8, techniques = { "VR.Technique.Monkey_Turn" = { level = 1, grade = 1 }, "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Moonsault" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Daniel_Hatch@IE1", slot = 10, number = 9, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Wrath_Shot" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Samuel_Buster@IE1", slot = 9, techniques = { "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Ganymede_Ray" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Walter_Valiant", slot = 8, number = 11, techniques = { "VR.Technique.Fake_Ball" = { level = 1, grade = 1 }, "VR.Technique.Comet_Shot" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

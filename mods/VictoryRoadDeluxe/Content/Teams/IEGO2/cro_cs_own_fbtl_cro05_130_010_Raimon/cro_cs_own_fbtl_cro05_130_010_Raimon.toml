@@ -1,96 +1,18 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie5_13"
-key = "evt_te_746619"
-
-[[edit]]
-id = "cro_cs_own_fbtl_cro05_130_010"
-
-[[edit.member]]  # Lv 85 (retail 28)
-patch = true
-level_offset = 1
-moves = { whd00810 = 1, whk00760 = 1, whk01070 = 1, wmm00150 = 1 }  # Pancake Defence, Combustion Catch, Jumping Whack, Mix 'n' Match: Liu Bei
-
-[[edit.member]]  # Lv 85 (retail 28)
-patch = true
-level_offset = 1
-moves = { who00870 = 1, wkd00710 = 1, wmm00140 = 1, wad00710 = 200 }  # Acrobatic Keep, Jagwarrior, Mix 'n' Match: Pa, Jagwarrior
-
-[[edit.member]]  # Lv 85 (retail 28)
-patch = true
-level_offset = 1
-moves = { whd00720 = 1, whd00900 = 1, wmm00110 = 1, wad00650 = 200 }  # Mystifying Mist, Mystic Mist, Mix 'n' Match: Joan, Brynhildr
-
-[[edit.member]]  # Lv 85 (retail 28)
-patch = true
-level_offset = 1
-moves = { whd01060 = 1, wkd00700 = 1, wmm00120 = 200, whs02240 = 200, wad00700 = 200 }  # Goopy Gloopy Goo, Amaterasu, Mix 'n' Match: Q. Dragons, Dough Ray Me, Amaterasu
-
-[[edit.member]]  # Lv 86 (retail 29)
-patch = true
-level_offset = 2
-moves = { whs01570 = 1, who00730 = 1, wmm00040 = 1 }  # Fortissimo, Hey Presto, Mix 'n' Match: Nobunaga
-
-[[edit.member]]  # Lv 84 (retail 27)
-patch = true
-level_offset = 0
-moves = { who00720 = 1 }  # Dragster
-
-[[edit.member]]  # Lv 84 (retail 27)
-patch = true
-level_offset = 0
-moves = { who00870 = 1, whs01500 = 1, was00050 = 1 }  # Acrobatic Keep, Katana Kick, Musashi
-
-[[edit.member]]  # Lv 86 (retail 29)
-patch = true
-level_offset = 2
-moves = { whs01460 = 1, was00330 = 1, who00930 = 1, wmm00100 = 200, whs02350 = 200 }  # Zephyr Shot, Arch Pegasus, Heart Beat, Mix 'n' Match: King Arthur, Ultimate Eleven Assault
-
-[[edit.member]]  # Lv 86 (retail 29)
-patch = true
-level_offset = 2
-moves = { whs01940 = 1, who00810 = 1, whs02190 = 1, wks00760 = 1, was00760 = 1, wmm00070 = 1 }  # Bouncing Bunny, Dance on Air, Splitting Hares, Sir Rabby, Sir Rabby, Mix 'n' Match: Big
-
-[[edit.member]]  # Lv 86 (retail 29)
-patch = true
-level_offset = 2
-moves = { whs01470 = 1, whs01660 = 1, whs01760 = 1, wmm00060 = 1 }  # Doomsword Slash, Supernatural Strike, Fire Tornado DD, Mix 'n' Match: <FLC:OKITA>
-
-[[edit.member]]  # Lv 85 (retail 28)
-patch = true
-level_offset = 1
-moves = { whd00870 = 1, wmm00050 = 1, was00040 = 200 }  # Solar Surprise, Mix 'n' Match: Zhuge Liang, Apollo
-
-[[edit.member]]  # Lv 84 (retail 27)
-patch = true
-level_offset = 0
-moves = { whd00730 = 1 }  # Hunter's Net
-
-[[edit]]  # fbtl_cro05_130_010: 3DS match order 29.5
-id = "cro_cs_own_fbtl_cro05_130_010"
-
-[[edit.member]]  # Gabriel Garcia: Brunilda (keshin)
-slot = 2
-patch = true
-moves = { whd00720 = 1, whd00900 = 1, wmm00110 = 1, wad00650 = 200 }  # Mystifying Mist, Mystic Mist, Mix 'n' Match: Joan, Brynhildr
-aura = "wkd00650"
-
-[[edit.member]]
-slot = 6
-patch = true
-moves = { who00870 = 1, whs01500 = 1, was00050 = 1 }  # Acrobatic Keep, Katana Kick, Musashi
-mix = "wmm00090"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { whs01940 = 1, who00810 = 1, whs02190 = 1, wks00760 = 1, was00760 = 1 }  # Bouncing Bunny, Dance on Air, Splitting Hares, Sir Rabby, Sir Rabby
-mix = "wmm00010"
+# fbtl_cro05_130_010: 3DS match order 29.5
+based_on = "VR.Team.Raimon_68"
+changes = [
+  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+1", techniques = { "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Jumping_Whack" = 1, "VR.Miximax.Mix_N_Match_Liu_Bei" = 1 } },  # Lv 85 (retail 28)
+  { card = "VR.Character.Sor@GO2", level = "+1", techniques = { "VR.Technique.Acrobatic_Keep" = 1, "VR.Keshin.Jagwarrior" = 1, "VR.Miximax.Mix_N_Match_Pa" = 1, "VR.Armour.Jagwarrior" = 200 } },  # Lv 85 (retail 28)
+  { card = "VR.Character.Gabriel_Garcia@GO1", level = "+1", techniques = { "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Miximax.Mix_N_Match_Joan" = 1, "VR.Armour.Brynhildr_Gabriel_Garcia" = 200 }, spirit = "VR.Keshin.Brynhildr" },  # Lv 85 (retail 28)
+  { card = "VR.Character.Goldie_Lemmon@GO2", level = "+1", techniques = { "VR.Technique.Goopy_Gloopy_Goo" = 1, "VR.Keshin.Amaterasu" = 1, "VR.Miximax.Mix_N_Match_Q_Dragons" = 200, "VR.Technique.Dough_Ray_Me" = 200, "VR.Armour.Amaterasu_Goldie" = 200 } },  # Lv 85 (retail 28)
+  { card = "VR.Character.Riccardo_Di_Rigo@GO1", level = "+2", techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Miximax.Mix_N_Match_Nobunaga" = 1 } },  # Lv 86 (retail 29)
+  { card = "VR.Character.Eugene_Peabody", level = "+0", techniques = { "VR.Technique.Dragster" = 1 } },  # Lv 84 (retail 27)
+  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+0", techniques = { "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Katana_Kick" = 1, "VR.Armour.Musashi_Ryoma_Nishiki" = 1 }, miximax = "VR.Miximax.Mix_N_Match_FLC_Sakamoto" },  # Lv 84 (retail 27)
+  { card = "VR.Character.Arion_Sherwind@GO1", level = "+2", techniques = { "VR.Technique.Zephyr_Shot" = 1, "VR.Armour.Arch_Pegasus_Arion" = 1, "VR.Technique.Heart_Beat" = 1, "VR.Miximax.Mix_N_Match_King_Arthur" = 200, "VR.Technique.Ultimate_Eleven_Assault" = 200 } },  # Lv 86 (retail 29)
+  { card = "VR.Character.Fei_Rune@GO2", level = "+2", techniques = { "VR.Technique.Bouncing_Bunny" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Splitting_Hares" = 1, "VR.Keshin.Sir_Rabby" = 1, "VR.Armour.Sir_Rabby_Fei" = 1 }, miximax = "VR.Miximax.Mix_N_Match_T_Rex" },  # Lv 86 (retail 29)
+  { card = "VR.Character.Victor_Blade@GO1", level = "+2", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Supernatural_Strike" = 1, "VR.Technique.Fire_Tornado_DD" = 1, "VR.Miximax.Mix_N_Match_FLC_Okita" = 1 } },  # Lv 86 (retail 29)
+  { card = "VR.Character.Sol_Daystar@GO1", level = "+1", techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar" = 1, "VR.Armour.Apollo_Sol" = 200 } },  # Lv 85 (retail 28)
+  { card = "VR.Character.Aitor_Cazador@GO1", level = "+0", techniques = { "VR.Technique.Hunters_Net" = 1 } },  # Lv 84 (retail 27)
+]

@@ -1,0 +1,31 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Dark_Bloodline"
+category = "resource"
+requires = {
+    nexus = ["VR.Character.Ray_Dark@IE1", "VR.Character.Mister_D", "VR.Character.Astero_Black"],
+    pool = [
+        "VR.BelongTeam.Royal_Academy", "VR.BelongTeam.Zeus", "VR.BelongTeam.Royal_Academy_Redux", "VR.BelongTeam.Team_K", "VR.BelongTeam.Orpheus",
+        "VR.BelongTeam.Orion_Eclipse", "VR.BelongTeam.Earth_Eleven",
+    ],
+    min = 2,
+    hint = {
+      en = "From Royal, Zeus, Orpheus, Eclipse, Team D or Earth Eleven",
+      es = "De Royal, Zeus, Orfeo, Eclipse, Equipo D o Earth Eleven",
+      fr = "De Royal, Zeus, Orphée, Éclipse, Équipe D ou Onze terrestre",
+      de = "Aus Royal, Zeus, Orpheus, Eclipse, Team D, Earth Eleven",
+      it = "Da Royal, Zeus, Orfeo, Eclipse, Squadra D o Earth Eleven",
+      pt = "Do Royal, Zeus, Orfeu, Eclipse, Time D ou Onze da Terra",
+      ja = "[帝国/ていこく]・[世宇子/ぜうす]・オルフェウス・シャドウ・チームＫ・アースイレブン",
+      zh_hans = "帝国／世宇子／奥尔菲斯／猎户座之影／K队／地球十一人",
+      zh_hant = "帝國／世宇子／奧爾菲斯／獵戶座之影／K隊／地球十一人",
+    },
+}
+effects = {
+    main = [
+        { team_df = "+4%" },
+        { tactic_recharge = "-5%" },
+    ],
+    secondary = { kp = "+2%" },
+}

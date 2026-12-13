@@ -1,115 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_1600"
-key = "evt_te_878180"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_170_010"
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whk00860 = 1, whk00850 = 62, whk00750 = 200 }  # All-Star, God Hand V, Fingers of Gaia
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00830 = 1, who00720 = 20, whs01530 = 44 }  # Fugue Wave, Dragster, Warhead
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00870 = 1, who00530 = 35, who00870 = 48 }  # Solar Surprise, Wind God's Dance, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00870 = 1, whd00770 = 13 }  # Solar Surprise, Thief's Eye
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00870 = 1, whd00240 = 43, who00800 = 60 }  # Solar Surprise, Land of Ice, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00870 = 1, who00740 = 19, whd00750 = 31, whd00900 = 48 }  # Solar Surprise, Easy Breezy, Whirlpool, Mystic Mist
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { who00830 = 1, whs01570 = 19, whd00900 = 48 }  # Fugue Wave, Fortissimo, Mystic Mist
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs00510 = 1, who00730 = 26, whs01710 = 48 }  # Meteor Blade, Hey Presto, Snowstorm Leopard
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whs00510 = 1, who00770 = 36, whs00030 = 60 }  # Meteor Blade, Pyroclastic, Fire Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00830 = 1, who00730 = 26, whd00720 = 31 }  # Fugue Wave, Hey Presto, Mystifying Mist
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs00510 = 1, who00730 = 16, whd00870 = 38 }  # Meteor Blade, Hey Presto, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00010 = 1, whk00860 = 58 }  # God Hand, All-Star
-
-[[edit.member]]
-patch = true
-level_offset = 3
-moves = { whs01650 = 15, who00760 = 27, whs01500 = 48 }  # Sidewinder, Boomerang Bluff, Katana Kick
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01480 = 26, who00720 = 35, whd00870 = 58 }  # Emperor Penguin 7, Dragster, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00750 = 19, whd00500 = 39 }  # Whirlpool, Whirlwind Force
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01510 = 15, who00670 = 22, whd00740 = 27 }  # Bouncing Bomb, Pyrokinetic, Runaway Train
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_170_010"
-
-[[edit.member]]
-patch = true
-moves = { whk00860 = 1, whk00850 = 62, whk00750 = 200 }  # All-Star, God Hand V, Fingers of Gaia
-aura = "wkk00460"
-
-[[edit.member]]
-slot = 7
-patch = true
-moves = { whs00510 = 1, who00730 = 26, whs01710 = 48 }  # Meteor Blade, Hey Presto, Snowstorm Leopard
-aura = "wks00450"
-
-[[edit.member]]  # Sol Daystar: Apolo (keshin) (chara_param col 16, kick-off)
-slot = 10
-patch = true
-moves = { whs00510 = 1, who00730 = 16, whd00870 = 38 }  # Meteor Blade, Hey Presto, Solar Surprise
-aura = "wks00040"
+based_on = "VR.Team.Universal"
+changes = [
+  { card = "VR.Character.Ringo_Saturn@GO1", level = "+5", techniques = { "VR.Technique.All_Star" = 1, "VR.Technique.God_Hand_V" = 62, "VR.Technique.Fingers_Of_Gaia" = 200 }, spirit = "VR.Keshin.Gargantua" },
+  { card = "VR.Character.Nix_Pluto", level = "+0", techniques = { "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Dragster" = 20, "VR.Technique.Warhead" = 44 } },
+  { card = "VR.Character.Terran_Gaea", level = "+0", techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Wind_Gods_Dance" = 35, "VR.Technique.Acrobatic_Keep" = 48 } },
+  { card = "VR.Character.Auberon_Ouranos", level = "+1", techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Thiefs_Eye" = 13 } },
+  { card = "VR.Character.Manning_Moon", level = "+0", techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Land_Of_Ice" = 43, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Crateris_Mercury", level = "+0", techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Easy_Breezy" = 19, "VR.Technique.Whirlpool" = 31, "VR.Technique.Mystic_Mist" = 48 } },
+  { card = "VR.Character.Neith_Venus", level = "+3", techniques = { "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Fortissimo" = 19, "VR.Technique.Mystic_Mist" = 48 } },
+  { card = "VR.Character.Triton_Nettuno@GO1", level = "+1", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Hey_Presto" = 26, "VR.Technique.Snowstorm_Leopard" = 48 }, spirit = "VR.Keshin.Neptune" },
+  { card = "VR.Character.Deimos_Mars", level = "+4", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Pyroclastic" = 36, "VR.Technique.Fire_Tornado" = 60 } },
+  { card = "VR.Character.Callis_Jove", level = "+0", techniques = { "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Hey_Presto" = 26, "VR.Technique.Mystifying_Mist" = 31 } },
+  { card = "VR.Character.Sol_Daystar@GO1", level = "+5", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Hey_Presto" = 16, "VR.Technique.Solar_Surprise" = 38 }, spirit = "VR.Keshin.Apollo" },  # Sol Daystar: Apolo (keshin) (chara_param col 16, kick-off)
+  { card = "VR.Character.Astro_Ceres", level = "+0", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.All_Star" = 58 } },
+  { card = "VR.Character.Chiron_Vestal", level = "+3", techniques = { "VR.Technique.Sidewinder" = 15, "VR.Technique.Boomerang_Bluff" = 27, "VR.Technique.Katana_Kick" = 48 } },
+  { card = "VR.Character.Xeno_Eris", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_7" = 26, "VR.Technique.Dragster" = 35, "VR.Technique.Solar_Surprise" = 58 } },
+  { card = "VR.Character.Namak_Haumea", level = "+2", techniques = { "VR.Technique.Whirlpool" = 19, "VR.Technique.Whirlwind_Force" = 39 } },
+  { card = "VR.Character.Mac_Emake", level = "+0", techniques = { "VR.Technique.Bouncing_Bomb" = 15, "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Runaway_Train" = 27 } },
+]

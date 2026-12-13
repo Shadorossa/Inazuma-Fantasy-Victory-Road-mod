@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 # The engine entries of the special move levels: move use, the skill list build, the match install, the board's
 # "may this item go here" check, the move banner, and the commands the menus call.
 
@@ -20,10 +19,30 @@ base = "game_root"
 chain = ["Game.RootMatch"]
 
 # BuildSkillListFromBoard(CharaObject* obj, SkillListView* list, u8, u8).
+# The menus build lists 117-236 times a second: each entry of a saved player's list takes his stored grade natively,
+# from the native table the levels script fills (hissatsu_levels/grade_table.lua). The script's own handler runs only
+# while the active slot's table is not filled yet (Ready).
 [[VRFW.Hook]]
 name = "VictoryRoadDeluxe.BuildSkillList"
 game = "Technique.BuildSkillListFromBoard"
 kind = "function"
+post_when = { value = "slot", not_in_table = "VictoryRoadDeluxe.HissatsuGrades.Ready" }
+
+# Every entry the build listed (at most Chara.SkillListSlots) that the board placed (SkillListEntry.Flag 0) and whose move
+# has grades (no aura, no spirit move: Ungraded) takes the stored grade of the list's saved player, +0 when none is
+# stored. The player is the head of the object's record: himself when saved, else the owner of his match copy
+# (owner_weak, a live record: Records.saved_owner); a character of nobody keeps the game's grades.
+[[VRFW.Hook.answer]]
+phase = "post"
+each = { count = "[args[2] + SkillListView.Count]", max = "Chara.SkillListSlots" }
+when = [
+  { value = "slot", in_table = "VictoryRoadDeluxe.HissatsuGrades.Ready" },
+  { value = "record(owner_weak([[args[1] + CharaObject.Record] + CharaData.Handle]))", not = 0 },
+  { value = "[[args[2] + SkillListView.Entries] + i * size(SkillListEntry) + SkillListEntry.Flag]", equals = 0 },
+  { value = "[[args[2] + SkillListView.Entries] + i * size(SkillListEntry) + SkillListEntry.Skill]", not_in_table = "VictoryRoadDeluxe.HissatsuGrades.Ungraded" },
+]
+value = "lookup_or(VictoryRoadDeluxe.HissatsuGrades, 0, slot, owner_weak([[args[1] + CharaObject.Record] + CharaData.Handle]), [[args[2] + SkillListView.Entries] + i * size(SkillListEntry) + SkillListEntry.Skill])"
+write = "[[args[2] + SkillListView.Entries] + i * size(SkillListEntry) + SkillListEntry.Rank]"
 
 # bool MatchSkillInstall(MatchUnit* unit, u8 slot, const u32* skill, const InstallArgs* args).
 [[VRFW.Hook]]
@@ -41,15 +60,15 @@ name = "CMND_VICTORYROADDELUXE_HISSATSU_BANNER"  # (move) -> pending, grade: the
 handler = "VictoryRoadDeluxe.HissatsuLevels.Banner"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS"  # () -> raise item, last grade item, last grade by use, last grade, retired raise item
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS"  # () -> raise item, last grade item, last grade by use, last grade
 handler = "VictoryRoadDeluxe.HissatsuLevels.Items"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade, items it takes
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade, items it takes, the move's uses
 handler = "VictoryRoadDeluxe.HissatsuLevels.UseItem"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade) -> result, new grade, items it takes: what the item does to a move at that grade
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade[, uses]) -> result, new grade, items it takes: what the item does to a move at that grade with those uses (none: the grade's threshold)
 handler = "VictoryRoadDeluxe.HissatsuLevels.ItemAt"
 
 [[VRFW.Command]]

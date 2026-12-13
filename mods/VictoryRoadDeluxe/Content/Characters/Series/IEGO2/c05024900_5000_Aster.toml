@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/DF · fire
 [[edit]]
-id = "c05024900_5000"  # Aster
+id = "VR.Character.Aster@GO2_2"
 
-moves = [
-  { move = "whs02020", level = 1 },                         # Dimensional Deluge
-  { move = "whd01040", level = 1 },                         # Asterocks
-  { move = "whs01550", level = 38 },                        # Triangle ZZ
-  { move = "whs02130", level = 64 },                        # Solar Nexus
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00970", level = 1 },                         # Ashtaroth
-]
+[edit.model]
+colours = { hair = "#EFDCBE", face = "#F0B57B", iris = "#B76426", skin = "#F0B57B" }
 
-[[edit.cards]]
-id = "c05024900_5000"  # FW/DF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 328, control = 259, technique = 282, pressure = 167, physical = 150, intelligence = 204, agility = 198, freedom = 105 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05024900_5000"
-hair = "#EFDCBE"
-face = "#F0B57B"
-iris = "#B76426"
-skin = "#F0B57B"
+[edit.skills]
+techniques = {
+  "VR.Technique.Dimensional_Deluge" = 1,
+  "VR.Technique.Asterocks" = 1,
+  "VR.Technique.Triangle_Zz" = 38,
+  "VR.Technique.Solar_Nexus" = 64,
+}
+spirit = { "VR.Keshin.Ashtaroth" = 1 }

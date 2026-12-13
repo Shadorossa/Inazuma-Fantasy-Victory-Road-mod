@@ -1,112 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie3_0500_bb"
 name_text = "fire_dragon"
-series = "IE3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie3_0500"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Fire_Dragon_2"]
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "f_dragon_wear"
-emblem = "em030021"
-tactics = ["wht30060", "wht10070", "wht30220"]
+emblem = "VR.Crest.Fire_Dragon"
+tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Flame_Fortress", "VR.Technique.Virtuoso_Vulcano"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c03030610"
-moves = { whk00580 = 1, whk00290 = 1, whk00450 = 1, whk00340 = 1 }  # Nitro Slap, Flame Breath, Burnout, Dual Smash
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c03030620"
-number = 2
-moves = { whd00610 = 1, whd00020 = 1, whd00070 = 1, whd00230 = 1 }  # Racing Flame, Killer Slide, Cyclone, Shooting Star
-
-[[add.member]]
-slot = 1
-card = "c03030630"
-number = 3
-moves = { whd00340 = 1, whd00610 = 1, whd00020 = 1, who00090 = 1 }  # Volcano Cut, Racing Flame, Killer Slide, Rodeo Clown
-
-[[add.member]]
-card = "c03030640"
-number = 4
-moves = { whd00610 = 1, whd00410 = 1, whd00020 = 1, whs00310 = 1 }  # Racing Flame, Flame Dance, Killer Slide, Divine Arrows
-
-[[add.member]]
-slot = 4
-card = "c03030650"
-moves = { whd00610 = 1, whd00050 = 1, who00010 = 1, whs00270 = 1 }  # Racing Flame, Quick Draw, Clone Faker, Utter Gutsiness Bat
-
-[[add.member]]
-slot = 7
-card = "c03030660"
-number = 6
-moves = { whd00610 = 1, who00460 = 1, who00070 = 1, whs00720 = 1 }  # Racing Flame, Flame Veil, Scorching Tackle, Eagle Buster
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c03030680"
-number = 8
-moves = { who00500 = 1, who00460 = 1, who00060 = 1, who00070 = 1 }  # Heel Drop, Flame Veil, Rolling Hell, Scorching Tackle
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c03030700"
-number = 7
-captain = true
-moves = { who00500 = 1, whs00580 = 1, whs00670 = 1, wap01004 = 1 }  # Heel Drop, Dragon Cannon, Land Dragon, Elemental Catalyst
-
-[[add.member]]
-slot = 11
-card = "c03030720"
-moves = { whk00580 = 1, whk00210 = 1, whk00450 = 1 }  # Nitro Slap, Blazing Knuckle, Burnout
-
-[[add.member]]
-card = "c03030730"
-moves = { whd00610 = 1, whd00020 = 1, whd00420 = 1, whd00630 = 1 }  # Racing Flame, Killer Slide, Asteroid Belt, Power Charge
-
-[[add.member]]
-card = "c03030740"
-moves = { who00500 = 1, whd00060 = 1, who00060 = 1, who00350 = 1 }  # Heel Drop, Spider Web, Rolling Hell, Foul Offence 2
-
-[[add.member]]
-card = "c03030750"
-moves = { who00460 = 1, who00030 = 1, whs00720 = 1, whs00280 = 1 }  # Flame Veil, Whirlwind Twister, Eagle Buster, Reflect Buster
-
-[[add.member]]
-card = "c03030760"
-moves = { who00500 = 1, who00060 = 1, whd00140 = 1, whs00760 = 1 }  # Heel Drop, Rolling Hell, Defence Scan, Spectacle Crash
-
-[[add.member]]
-slot = 8
-card = "c01001900"
-moves = { whs00340 = 1, whs00900 = 1, who00520 = 1, who00200 = 1, wap01004 = 1 }  # God Knows, God Break, The Ikaros, Heaven's Time, Elemental Catalyst
-grades = [1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c03030690"
-moves = { who00460 = 1, whs00790 = 1, whs00850 = 1, whs01250 = 1 }  # Flame Veil, Atomic Flare, Fire Blizzard, Chaos Break
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c03030710"
-moves = { whs00930 = 1, whs00850 = 1, who00470 = 1, whs01250 = 1 }  # Northern Impact, Fire Blizzard, Water Veil, Chaos Break
-grades = [-1, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11803030"
-number = 0
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Changsu_Choi@IE3"
+members = [
+  { card = "VR.Character.Jeongsu_Cho", techniques = { "VR.Technique.Nitro_Slap" = { level = 1, grade = 1 }, "VR.Technique.Flame_Breath" = 1, "VR.Technique.Burnout" = 1, "VR.Technique.Dual_Smash" = 1 } },
+  { card = "VR.Character.Umi_Hwang", slot = 3, number = 2, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Shooting_Star" = 1 } },
+  { card = "VR.Character.Dooyoon_Hong", slot = 1, number = 3, techniques = { "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Rodeo_Clown" = 1 } },
+  { card = "VR.Character.Minho_Cho", number = 4, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Divine_Arrows" = 1 } },
+  { card = "VR.Character.Songhwan_Ko", slot = 4, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1 } },
+  { card = "VR.Character.Paekyeong_Park", slot = 7, number = 6, techniques = { "VR.Technique.Racing_Flame" = { level = 1, grade = 1 }, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Eunyeong_Kim", slot = 6, number = 8, techniques = { "VR.Technique.Heel_Drop" = { level = 1, grade = 1 }, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Scorching_Tackle" = 1 } },
+  { card = "VR.Character.Changsu_Choi@IE3", slot = 5, number = 7, techniques = { "VR.Technique.Heel_Drop" = 1, "VR.Technique.Dragon_Cannon" = 1, "VR.Technique.Land_Dragon" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Chi_Won_Ho", slot = 11, techniques = { "VR.Technique.Nitro_Slap" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Burnout" = 1 } },
+  { card = "VR.Character.Dong_Hyun_Seul", techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Asteroid_Belt" = 1, "VR.Technique.Power_Charge" = 1 } },
+  { card = "VR.Character.Jung_Hoon_Yi", techniques = { "VR.Technique.Heel_Drop" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Foul_Offence_2" = 1 } },
+  { card = "VR.Character.Sung_Jin_Noh", techniques = { "VR.Technique.Flame_Veil" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Eagle_Buster" = 1, "VR.Technique.Reflect_Buster" = 1 } },
+  { card = "VR.Character.Joon_Ho_Ja", techniques = { "VR.Technique.Heel_Drop" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Spectacle_Crash" = 1 } },
+  { card = "VR.Character.Byron_Love@IE1", slot = 8, techniques = { "VR.Technique.God_Knows" = { level = 1, grade = 1 }, "VR.Technique.God_Break" = 1, "VR.Technique.The_Ikaros" = 1, "VR.Technique.Heavens_Time" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Claude_Beacons@IE3", techniques = { "VR.Technique.Flame_Veil" = { level = 1, grade = 1 }, "VR.Technique.Atomic_Flare" = 1, "VR.Technique.Fire_Blizzard" = 1, "VR.Technique.Chaos_Break" = 1 } },
+  { card = "VR.Character.Bryce_Whitingale@IE3", techniques = { "VR.Technique.Northern_Impact" = 1, "VR.Technique.Fire_Blizzard" = 1, "VR.Technique.Water_Veil" = { level = 1, grade = 1 }, "VR.Technique.Chaos_Break" = 1 } },
+  { card = "VR.Character.Lee_Ji_Seong", slot = 19, number = 0 },
+]

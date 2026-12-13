@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aquilina_Schiller@GO1"
+tags = ["striker", "noble"]
+
+[edit.model]
+colours = { hair = "#394A42", face = "#FCC6A1", iris = "#5F8AA0", skin = "#FBC5A1" }
+
+[edit.param]
+stats = { kick = 265, control = 250, technique = 250, pressure = 243, physical = 126, intelligence = 247, agility = 230, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Astro_Break" = 1,
+  "VR.Technique.The_Tower" = 21,
+  "VR.Technique.Southern_Cross" = 32,
+  "VR.Technique.The_Earth_Infinity" = 59,
+}
+
+[edit.passive]
+name = {
+  en = "Coach's Aura",
+  es = "Aura de entrenadora",
+  fr = "Aura de l'entraîneuse",
+  de = "Aura der Trainerin",
+  it = "Aura dell'allenatrice",
+  pt = "Aura de treinadora",
+  ja = "監督のオーラ",
+  zh_hans = "教练的气场",
+  zh_hant = "教練的氣場",
+}
+effects = { shot_power = "+6%", if = { score = "winning" } }

@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save", "flags"], after = "battle_bay_draft.lua"
+-- The Tournament and the League: the run (draw, rounds, simulated matches, standings) kept in the save slot, its matches
+-- played on the Campaign's fields, the options and team picks of the grid and the League team's line-up
 -- Victory Road Deluxe, Battle Bay part: the Tournament (knockout, or groups then knockout) and the League (round robin) of
 -- the Estadio BB. A run is armed from the grid's mode selector or the Modes hub, drawn when the Campaign grid's start is
 -- decided, and its matches are played on the Campaign's fields (lent and given back); the rounds the player does not play are

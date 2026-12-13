@@ -1,0 +1,28 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Occult"
+name = {
+  en = "Occult",
+  es = "Ocultismo",
+  fr = "Occulte",
+  de = "Okkult",
+  it = "Occulto",
+  pt = "Oculto",
+  ja = "オカルト",
+  zh_hans = "神秘",
+  zh_hant = "神秘",
+}
+element = "forest"
+
+[[add.tier]]
+worn = 2
+stats = { technique = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { intelligence = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { technique_power = "+3%", if = { technique = { element = "forest" } } } }

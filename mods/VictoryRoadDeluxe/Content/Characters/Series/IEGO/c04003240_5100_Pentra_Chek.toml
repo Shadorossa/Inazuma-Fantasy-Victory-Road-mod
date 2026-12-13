@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · mountain
 [[edit]]
-id = "c04003240_5100"  # Pentra Chek
+id = "VR.Character.Pentra_Chek@GO1_2"
 
-moves = [
-  { move = "who00820", level = 12 },                        # Warp Step
-  { move = "whs01960", level = 45 },                        # Jurassic Jaws
-  { move = "whs01540", level = 50 },                        # Ballista Barrage
-  { move = "who00840", level = 60 },                        # Rising Dragon
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00200", level = 1 },                         # White Bishop
-]
+[edit.model]
+colours = { hair = "#C8D2D4", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
 
-[[edit.cards]]
-id = "c04003240_5100"  # MF/FW · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 235, control = 194, technique = 266, pressure = 200, physical = 238, intelligence = 180, agility = 165, freedom = 164 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04003240_5100"
-hair = "#C8D2D4"
-face = "#AC8864"
-iris = "#000000"
-skin = "#AC8864"
+[edit.skills]
+techniques = {
+  "VR.Technique.Warp_Step" = 12,
+  "VR.Technique.Jurassic_Jaws" = 45,
+  "VR.Technique.Ballista_Barrage" = 50,
+  "VR.Technique.Rising_Dragon" = 60,
+}
+spirit = { "VR.Keshin.White_Bishop" = 1 }

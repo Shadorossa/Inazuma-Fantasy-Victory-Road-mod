@@ -1,120 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_1000"
-key = "evt_te_495847"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_110_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01060 = 48, whk00410 = 89, whk00890 = 103 }  # Rotary Sander, Wormhole, Bridge to Nowhere
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01070 = 48, whs00960 = 81, who00840 = 99 }  # Fire Drill, Tiger Drive, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01070 = 48, whs00790 = 200, whd00870 = 102 }  # Fire Drill, Atomic Flare, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01070 = 48, whd00010 = 200, whd01040 = 98 }  # Fire Drill, The Wall, Asterocks
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 48, who00080 = 200 }  # Bungee Ball Burst, Zigzag Spark
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 48, whd01030 = 81 }  # Bungee Ball Burst, Magnetism
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 48, whs01960 = 200, whd00500 = 200, whs01550 = 101 }  # Bungee Ball Burst, Jurassic Jaws, Whirlwind Force, Triangle ZZ
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 48, whd01030 = 200, whs00960 = 200, who00790 = 96 }  # Bungee Ball Burst, Magnetism, Tiger Drive, Criss-Cross
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02220 = 200, who01010 = 96, whs01700 = 110 }  # Chrysanthemum Katana, Swallow Counter, Triple Threat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02110 = 48, whs01690 = 200, who00700 = 200, whs00510 = 100 }  # Falling Planet, Dark Energy Star, Grand Slam, Meteor Blade
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02080 = 48, who00990 = 65, whd01070 = 94 }  # Disaster Strike, Bungee Ball Burst, Fire Drill
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02110 = 48, whd00640 = 200, whs01670 = 109 }  # Falling Planet, Vac Attack, White Hurricane
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01060 = 48, whk00820 = 200, whk00800 = 101 }  # Rotary Sander, Ultrasonic, Shadow Catch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01070 = 48, whk01060 = 79, who00990 = 200, whs02110 = 93 }  # Fire Drill, Rotary Sander, Bungee Ball Burst, Falling Planet
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 48, whd00500 = 200, whs01970 = 200 }  # Bungee Ball Burst, Whirlwind Force, Plasma Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02110 = 48, who00990 = 60, whs01590 = 200 }  # Falling Planet, Bungee Ball Burst, Will-o'-the-Wisp Shot
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_110_010"
-
-[[edit.member]]
-patch = true
-moves = { whk01060 = 48, whk00410 = 89, whk00890 = 103 }  # Rotary Sander, Wormhole, Bridge to Nowhere
-aura = "wkk00110"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs02110 = 48, whs01690 = 200, who00700 = 200, whs00510 = 100 }  # Falling Planet, Dark Energy Star, Grand Slam, Meteor Blade
-aura = "wks00400"
-
-[[edit.member]]
-patch = true
-moves = { whs02080 = 48, who00990 = 65, whd01070 = 94 }  # Disaster Strike, Bungee Ball Burst, Fire Drill
-aura = "wkd00670"
-mix = "wmm00130"
-
-[[edit.member]]
-patch = true
-moves = { whs02110 = 48, whd00640 = 200, whs01670 = 109 }  # Falling Planet, Vac Attack, White Hurricane
-aura = "wks00410"
+based_on = "VR.Team.FST_Zanark_S_Domain_2"
+changes = [
+  { card = "VR.Character.Eka@GO2", level = "+0", techniques = { "VR.Technique.Rotary_Sander" = 48, "VR.Technique.Wormhole" = 89, "VR.Technique.Bridge_To_Nowhere" = 103 }, spirit = "VR.Keshin.Gigante" },
+  { card = "VR.Character.Dva", level = "+0", techniques = { "VR.Technique.Fire_Drill" = 48, "VR.Technique.Tiger_Drive" = 81, "VR.Technique.Rising_Dragon" = 99 } },
+  { card = "VR.Character.Tyrah", level = "+0", techniques = { "VR.Technique.Fire_Drill" = 48, "VR.Technique.Atomic_Flare" = 200, "VR.Technique.Solar_Surprise" = 102 } },
+  { card = "VR.Character.Catvari", level = "+0", techniques = { "VR.Technique.Fire_Drill" = 48, "VR.Technique.The_Wall" = 200, "VR.Technique.Asterocks" = 98 } },
+  { card = "VR.Character.Panca@GO2", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 48, "VR.Technique.Zigzag_Spark" = 200 } },
+  { card = "VR.Character.Sas", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 48, "VR.Technique.Magnetism" = 81 } },
+  { card = "VR.Character.Sapta@GO2", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 48, "VR.Technique.Jurassic_Jaws" = 200, "VR.Technique.Whirlwind_Force" = 200, "VR.Technique.Triangle_Zz" = 101 } },
+  { card = "VR.Character.Asta", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 48, "VR.Technique.Magnetism" = 200, "VR.Technique.Tiger_Drive" = 200, "VR.Technique.Criss_Cross" = 96 } },
+  { card = "VR.Character.Soji_Okita", level = "+0", techniques = { "VR.Technique.Chrysanthemum_Katana" = 200, "VR.Technique.Swallow_Counter" = 96, "VR.Technique.Triple_Threat" = 110 } },
+  { card = "VR.Character.Dasan@GO2", level = "+0", techniques = { "VR.Technique.Falling_Planet" = 48, "VR.Technique.Dark_Energy_Star" = 200, "VR.Technique.Grand_Slam" = 200, "VR.Technique.Meteor_Blade" = 100 }, spirit = "VR.Keshin.Firebird" },
+  { card = "VR.Character.Zanark_Avalonic@GO2", level = "+0", techniques = { "VR.Technique.Disaster_Strike" = 48, "VR.Technique.Bungee_Ball_Burst" = 65, "VR.Technique.Fire_Drill" = 94 }, spirit = "VR.Keshin.Xuanwu", miximax = "VR.Miximax.Mix_N_Match_Cao_Cao" },
+  { card = "VR.Character.Navan@GO2", level = "+0", techniques = { "VR.Technique.Falling_Planet" = 48, "VR.Technique.Vac_Attack" = 200, "VR.Technique.White_Hurricane" = 109 }, spirit = "VR.Keshin.Roc" },
+  { card = "VR.Character.Sata", level = "+0", techniques = { "VR.Technique.Rotary_Sander" = 48, "VR.Technique.Ultrasonic" = 200, "VR.Technique.Shadow_Catch" = 101 } },
+  { card = "VR.Character.Sahasra", level = "+0", techniques = { "VR.Technique.Fire_Drill" = 48, "VR.Technique.Rotary_Sander" = 79, "VR.Technique.Bungee_Ball_Burst" = 200, "VR.Technique.Falling_Planet" = 93 } },
+  { card = "VR.Character.Ayuta", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 48, "VR.Technique.Whirlwind_Force" = 200, "VR.Technique.Plasma_Ball" = 200 } },
+  { card = "VR.Character.Niyuta", level = "+0", techniques = { "VR.Technique.Falling_Planet" = 48, "VR.Technique.Bungee_Ball_Burst" = 60, "VR.Technique.Will_O_The_Wisp_Shot" = 200 } },
+]

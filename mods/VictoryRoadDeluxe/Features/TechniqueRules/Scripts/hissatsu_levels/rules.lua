@@ -1,12 +1,13 @@
--- The level rules declared as data (VictoryRoadDeluxe.HissatsuLevelRules): the mode states in which uses count nothing
--- (modes not played with the user's real team, such as BattleBay) or moves play at their last grade.
+-- The level rules declared as data (VictoryRoadDeluxe.HissatsuLevelRules): the modes and mode states in which uses count
+-- nothing (modes not played with the user's real team, such as BattleBay: Modes/BattleBay/hissatsu_level_rules.toml) or
+-- moves play at their last grade.
 
 local _, warn = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
 
 local M = {}
 
 local TYPE = "VictoryRoadDeluxe.HissatsuLevelRules"
-local LISTS = { "no_rank_up_states", "max_grade_states" }
+local LISTS = { "no_rank_up_states", "no_rank_up_modes", "max_grade_states" }
 
 local STATES = nil   -- { [list] = { state keys } }
 
@@ -40,7 +41,22 @@ function M.state_on(list)
   return nil
 end
 
---- The state keys of list `list`, joined for the log.
+--- The first mode of list `list` that is the current one (VRFW.mode_is), nil when none is.
+function M.mode_on(list)
+  for _, k in ipairs(load()[list] or {}) do
+    local ok, on = pcall(VRFW.mode_is, k)
+    if ok and on == true then return k end
+  end
+  return nil
+end
+
+--- Why a use counts nothing now: the first current mode of no_rank_up_modes or state of no_rank_up_states that is on;
+--- nil when a use counts.
+function M.no_rank_up()
+  return M.mode_on("no_rank_up_modes") or M.state_on("no_rank_up_states")
+end
+
+--- The keys of list `list`, joined for the log.
 function M.describe(list)
   return table.concat(load()[list] or {}, ", ")
 end

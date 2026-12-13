@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Judy_Scarriot"
+tags = ["striker", "acrobat"]
+
+[edit.model]
+colours = { hair = "#9B6160", face = "#FFE1B2", iris = "#D9AF8B", skin = "#FFE1B1" }
+
+[edit.param]
+stats = { kick = 254, control = 219, technique = 230, pressure = 197, physical = 198, intelligence = 184, agility = 216, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Zephyr_Shot" = 1,
+  "VR.Technique.Hoopsie_Daisy" = 16,
+  "VR.Technique.Mermaid_Smash" = 37,
+  "VR.Technique.Butterfly_Trance" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Siren's Arrow",
+  es = "Flecha de sirena",
+  fr = "Flèche de sirène",
+  de = "Sirenenpfeil",
+  it = "Freccia della sirena",
+  pt = "Flecha de sereia",
+  ja = "セイレーンの矢",
+  zh_hans = "海妖之箭",
+  zh_hant = "海妖之箭",
+}
+effects = { shot_power = "+5%", per = { who = "mountain", max = 2 } }

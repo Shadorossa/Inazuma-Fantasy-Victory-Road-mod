@@ -1,100 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie2_0600_bb"
 name_text = "cloister_divinity"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s47g001"
+stadium_fallback = "VR.Stadium.Cloister_Divinity_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s47g001_0101.g4tx"
-tactics = ["wht30440", "wht30170", "wht30420"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "s47g001", image = "ev_chronicle_img/ev_ch_s47g001_0101.g4tx", image_name = "ev_ch_s47g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie2_0600"]
-roster = "exact"
+tactics = ["VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Track_Cycling", "VR.Technique.Bounce_And_Trounce"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Cloister_Divinity_Pitch", image = "ev_chronicle_img/ev_ch_s47g001_0101.g4tx", image_name = "ev_ch_s47g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Cloister_Divinity"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "ie2_0600_kit"
-emblem = "em020037"
+emblem = "VR.Crest.Cloister_Divinity"
 skills = []
-stadium = "s47g001"
-
-[[add.member]]
-card = "c02023410"
-captain = true
-moves = { whk00290 = 1, whk00320 = 1, whk00440 = 1, whk00130 = 1, wap01002 = 1 }  # Flame Breath, Clone Block, Fist of Justice, Wood Chopper, Keeper's Grit
-
-[[add.member]]
-card = "c02023420"
-moves = { whd00060 = 1, whd00250 = 1, who00160 = 1, whd00190 = 1 }  # Spider Web, Clone Defence, Afterimage, Divine Stamp
-
-[[add.member]]
-card = "c02023430"
-moves = { who00120 = 1, whs00530 = 1, who00400 = 1, who00010 = 1 }  # Poison Fog, Kung Fu Fighting, Dark Whirlwind, Clone Faker
-
-[[add.member]]
-card = "c02023440"
-moves = { who00030 = 1, whd00250 = 1, whs00530 = 1, whd00190 = 1, wap01003 = 1 }  # Whirlwind Twister, Clone Defence, Kung Fu Fighting, Divine Stamp, Ironclad Guardian
-
-[[add.member]]
-card = "c02023450"
-moves = { whd00100 = 1, whd00360 = 1, whd00610 = 1, who00170 = 1 }  # Sumo Stomp, Super Sumo Stomp, Racing Flame, Mole Fake
-
-[[add.member]]
-card = "c02023460"
-moves = { who00400 = 1, whd00090 = 1, whs00160 = 1, who00300 = 1, wap01004 = 1 }  # Dark Whirlwind, Shadow Stitch, Clone Shot, Double Touch, Elemental Catalyst
-
-[[add.member]]
-card = "c02023470"
-moves = { who00010 = 1, who00140 = 1, who00060 = 1, whd00100 = 1, wap01004 = 1 }  # Clone Faker, Bewildered, Rolling Hell, Sumo Stomp, Elemental Catalyst
-
-[[add.member]]
-card = "c02023480"
-moves = { whs00290 = 1, whs00160 = 1, whd00160 = 1, who00180 = 1, wap01004 = 1 }  # Kung Fu Header, Clone Shot, Doppelganger, Whirlwind Cut, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c02023490"
-number = 9
-moves = { whs00530 = 1, who00030 = 1, whs00450 = 1, whs00590 = 1, wap01004 = 1 }  # Kung Fu Fighting, Whirlwind Twister, Fireball Storm, Dual Strike, Elemental Catalyst
-
-[[add.member]]
-slot = 8
-card = "c02023500"
-number = 10
-moves = { who00300 = 1, whs00060 = 1, whs00910 = 1, whs00670 = 1, wap01004 = 1 }  # Double Touch, Dragon Crash, Megaton Head, Land Dragon, Elemental Catalyst
-
-[[add.member]]
-slot = 10
-card = "c02023510"
-moves = { whs00580 = 1, who00270 = 1, whd00500 = 1, whs00530 = 1, wap01001 = 1 }  # Dragon Cannon, Gale Dash, Whirlwind Force, Kung Fu Fighting, Burning Overdrive
-
-[[add.member]]
-card = "c02023520"
-moves = { whd00500 = 1, whd00220 = 1, who00270 = 1, whd00180 = 1, wap01005 = 1 }  # Whirlwind Force, About Face, Gale Dash, Harvest, Instant Burst
-
-[[add.member]]
-card = "c02023530"
-moves = { whk00100 = 1, whk00260 = 1, whk00290 = 1, whk00280 = 1 }  # Tornado Catch, Fireball Head, Flame Breath, Table-Turner
-
-[[add.member]]
-card = "c02023540"
-number = 15
-moves = { whd00150 = 1, who00100 = 1, whs00220 = 1, whd00170 = 1 }  # Ghost Pull, Black Magic, Teleport Shot, Bamboo Pattern
-
-[[add.member]]
-card = "c02023550"
-number = 16
-moves = { who00190 = 1, who00070 = 1, whs00980 = 1, whd00340 = 1 }  # Monkey Turn, Scorching Tackle, Hellfire, Volcano Cut
-
-[[add.member]]
-card = "c02023560"
-number = 14
-moves = { whs00220 = 1, whs00290 = 1, whd00500 = 1, whs00580 = 1 }  # Teleport Shot, Kung Fu Header, Whirlwind Force, Dragon Cannon
-
-[[add.member]]
-slot = 19
-card = "c11802020"
-number = 0
+stadium = "VR.Stadium.Cloister_Divinity_Pitch"
+captain = "VR.Character.Crane_Kik"
+members = [
+  { card = "VR.Character.Crane_Kik", techniques = { "VR.Technique.Flame_Breath" = 1, "VR.Technique.Clone_Block" = 1, "VR.Technique.Fist_Of_Justice" = 1, "VR.Technique.Wood_Chopper" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Parry_Waxon", techniques = { "VR.Technique.Spider_Web" = 1, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Bri_Spark", techniques = { "VR.Technique.Poison_Fog" = 1, "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Clone_Faker" = 1 } },
+  { card = "VR.Character.Max_Fortune", techniques = { "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Technique.Divine_Stamp" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Brendan_Water", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Mole_Fake" = 1 } },
+  { card = "VR.Character.Junior_Fardream", techniques = { "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Clone_Shot" = 1, "VR.Technique.Double_Touch" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Ian_Telektual", techniques = { "VR.Technique.Clone_Faker" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Rolling_Hell" = 1, "VR.Technique.Sumo_Stomp" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Lee_Dinglite", techniques = { "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Clone_Shot" = 1, "VR.Technique.Doppelganger" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Marshall_Artz", slot = 9, number = 9, techniques = { "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Fireball_Storm" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Tyke_Wando", slot = 8, number = 10, techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Megaton_Head" = 1, "VR.Technique.Land_Dragon" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Dirk_Artz", slot = 10, techniques = { "VR.Technique.Dragon_Cannon" = 1, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Kung_Fu_Fighting" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Scott_Banyan@IE2", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Gale_Dash" = 1, "VR.Technique.Harvest" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Earnest_Bookworm", techniques = { "VR.Technique.Tornado_Catch" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Flame_Breath" = 1, "VR.Technique.Table_Turner" = 1 } },
+  { card = "VR.Character.Ollie_Gami", number = 15, techniques = { "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Teleport_Shot" = 1, "VR.Technique.Bamboo_Pattern" = 1 } },
+  { card = "VR.Character.Roman_Kandel", number = 16, techniques = { "VR.Technique.Monkey_Turn" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Hellfire" = 1, "VR.Technique.Volcano_Cut" = 1 } },
+  { card = "VR.Character.Don_Ation", number = 14, techniques = { "VR.Technique.Teleport_Shot" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Dragon_Cannon" = 1 } },
+  { card = "VR.Character.Isaias_Setik", slot = 19, number = 0 },
+]

@@ -1,0 +1,24 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Double_Ray_Wing"
+category = "zone"
+name = {
+  en = "Double Ray Wing",
+  es = "Double Ray Wing",
+  fr = "Double Ray Wing",
+  de = "Double Ray Wing",
+  it = "Double Ray Wing",
+  pt = "Double Ray Wing",
+  ja = "Double Ray Wing",
+  zh_hans = "Double Ray Wing",
+  zh_hant = "Double Ray Wing",
+}
+requires = { pool = ["VR.Character.Van_Yamano", "VR.Character.Hiro_Hughes"] }
+effects = {
+    main = [
+        { team_at_df = "+4%", if = { half = 1 } },
+        { team_at_df = "+2%", if = { half = 2 } },
+    ],
+    secondary = { shot_at = "+2%", if = { zone = "rival_half" } },
+}

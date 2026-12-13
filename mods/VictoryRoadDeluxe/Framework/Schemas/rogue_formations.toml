@@ -1,13 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Formation type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Formation"
-label = "Formations"
-label_es = "Formaciones"
-doc = "The basic formations of a new profile and the formations a run can give as loot."
-doc_es = "Las formaciones básicas de un perfil nuevo y las que una partida puede dar como botín."
+label = {
+  en = "Formations",
+  es = "Formaciones",
+}
+doc = {
+  en = "The basic formations of a new profile and the formations a run can give as loot.",
+  es = "Las formaciones básicas de un perfil nuevo y las que una partida puede dar como botín.",
+}
 
 [add.entry.Basic]
 entry_table = "basic"

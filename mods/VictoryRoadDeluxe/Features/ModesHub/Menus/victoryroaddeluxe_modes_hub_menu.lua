@@ -45,22 +45,12 @@ local L_BUTTON_GUIDE = 1138543975
 local L_KEY_GUIDES = {[9396745] = true, [2005383485] = true}
 local CURSOR_LOCATOR = 3313461902
 local WINDOW_ARROW = 3186689458       -- the retail arrow of the window base, not used here
--- the attach labels of the first three windows (names of the slot screen's window base, VRFW's Interface/Menus/save_slots.toml)
+-- the attach labels of the first three windows (names of the slot screen's window base, VRFW's Features/MenuEngine/Menus/save_slots.toml)
 local WINDOW_LABELS = {1743182552, 482811290, 1807756556, 4121213103,
   1619730113, 4186066811}
--- The header as the game's own screens set it up: one title on the bar and the framework screens' mode plate, no
--- retail big title (the header's dummy sprites stand in for it).
-local HEADER = {
-  atlas = 4153539961,                           -- #/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx
-  title = 253801632, main_icon = 3969848060, sub_icon = 1144161661,
-  mode_base = 3293713115, main_icon_node = 1152304044, sub_icon_node = 305955024,
-  mode_base_node = 3007971317,
-  mode_plate = 758233070,               -- the plate of the framework's own screens (the slot screen's)
-  kind = 3586861540,                            -- the header kind the game's save screen gives UpdateHeader
-}
 -- the menu sounds ([config.modes_hub] sound_<kind>), read in OnInit: kind -> the sound's id
 local SOUND_KINDS = {"move", "pick", "back", "refused"}
--- the OnFunction ids of the row's keys (Interface/Menus/ModesHub/menu.toml)
+-- the OnFunction ids of the row's keys (Features/ModesHub/Menus/menu.toml)
 local FN_PREVIOUS, FN_NEXT, FN_ACCEPT = 1586467418, 2501942926, 1876106790
 local FN_TAB_PREVIOUS, FN_TAB_NEXT = 2199769411, 3870110143
 local FN_WHEEL_UP, FN_WHEEL_DOWN = 974713225, 1418313398
@@ -74,7 +64,7 @@ local VERSION_TAG = "{version}"
 local UPDATE_CLAUSE = "^update (.+)$"
 
 -- A page: up to three places side by side, each a full card or a column of wide and short cards ([config.modes_hub]
--- stack_*), at most CARD_LIMIT cards in all (the screen's window instances: Interface/Menus/ModesHub/menu.toml; band instances
+-- stack_*), at most CARD_LIMIT cards in all (the screen's window instances: Features/ModesHub/Menus/menu.toml; band instances
 -- 0 .. CARD_LIMIT - 1 are the cards' bands). The full cards draw on instances 0 .. STACK_FIRST - 1, the cards of a
 -- column on STACK_FIRST .. CARD_LIMIT - 1, laid out wide and short once when the scene opens, so a page holds at most
 -- that many cards in columns (VRFW.card_pages stack_limit). Distances in px from the cards' attach point (y up), as on
@@ -86,7 +76,7 @@ local STACK_FIRST = PAGE_SIZE
 local PAGE = {                                               -- (one card's centre to the next: [config.modes_hub] page_pitch)
   slide = 240, frames = 8,                                   -- a new page comes in from this far, in this many frames
 }
--- Band instances past the cards (the screen has BAND_INSTANCES: Interface/Menus/ModesHub/menu.toml): the two arrows (at the pictures'
+-- Band instances past the cards (the screen has BAND_INSTANCES: Features/ModesHub/Menus/menu.toml): the two arrows (at the pictures'
 -- middle, their place and size [config.modes_hub] arrow_*), the L1 and R1 prompts at the ends of the tab row (their
 -- glyph texts), the shown group's name, then the group tabs ([config.modes_hub] tab_limit of them, from TAB_FIRST).
 -- Under each arrow, on band instances icon_first and icon_first + 1, the icon of the group the arrow leads to.
@@ -99,6 +89,10 @@ local PROMPTS = {first = 8, glyphs = {}}
 -- the last band instances: the options of a card's own question, top to bottom (the group tabs end before the arrows'
 -- icons, which come before them); `veil` is the band of the dark veil drawn over the cards while the question stands
 local CHOICE = {first = 24, limit = 3, veil = 33}
+-- the page dots above the cards (owner 2026-12-09: a section of 2 or more pages shows one dot per page): band instance
+-- `ring` is the current dot's light outline, drawn under it; the dots are band instances first .. first + limit - 1
+-- (their row, sizes and colours: VRFW.page_dots.plan, VRFW's [config.page_dots])
+local DOTS = {ring = 34, first = 35, limit = 8, warned = false}
 local TAB_FIRST = 12
 -- the lock row of a locked card («padlock | Update X»: the [config.modes_hub] lock_icon sprite, then lock_separator and
 -- its mode's lock reason), one band per card instance: a band of its own drawn over the card's picture, since a text
@@ -109,8 +103,8 @@ local LOCK_STACK_FIRST = 30
 -- the tab row is moved onto the header bar's centre line by reading where its first tab is drawn: up to FIT_TRIES times,
 -- FIT_WAIT frames after each move, until it is within FIT_TOLERANCE px of the bar's line
 local FIT_TRIES, FIT_WAIT, FIT_TOLERANCE = 8, 2, 1
-local BAND_INSTANCES = 34
--- The band's joints a tab and a prompt lay out again (VRFW's Interface/Menus/save_slots.toml lays them out for a card's band): the
+local BAND_INSTANCES = 43
+-- The band's joints a tab and a prompt lay out again (VRFW's Features/MenuEngine/Menus/save_slots.toml lays them out for a card's band): the
 -- plates, the icon dummies, the title texts and the touch area.
 local BAND_JOINTS = {
   plates = {"_list_base_s01_on", "_list_base_s01_off", "_list_base_s01_ol", "_list_base_s01_ok"},
@@ -119,7 +113,7 @@ local BAND_JOINTS = {
   touch = "_touch_list01",
   cursor = "_pos_atc_cur",
 }
--- the window's joints a card lays out again: the picture (VRFW's Interface/Menus/save_slots.toml `_save_info_base01`) and
+-- the window's joints a card lays out again: the picture (VRFW's Features/MenuEngine/Menus/save_slots.toml `_save_info_base01`) and
 -- the focus frame, drawn on the window's story picture (`_savedata_story_img01_dmy`, a plain quad drawn over the
 -- picture), so it takes the picture's own place, size and scale (docs/framework/modes-hub.md §51)
 local WINDOW_JOINTS = {body = "_save_info_base01", frame = "_savedata_story_img01_dmy"}
@@ -187,8 +181,8 @@ end
 local function ReadSounds()
   sounds = {}
   for _, kind in ipairs(SOUND_KINDS) do
-    local name = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe", "modes_hub.sound_" .. kind)
-    if type(name) == "string" and name ~= "" then
+    local name = VRFW.host.config_or_warn("VictoryRoadDeluxe", "modes_hub.sound_" .. kind, "string")
+    if name ~= nil and name ~= "" then
       sounds[kind] = VRFW.ids.crc32(name)
     else
       Log.warn("VictoryRoadDeluxe options.toml [config.modes_hub] has no sound_" .. kind, ": that sound stays silent")
@@ -213,9 +207,8 @@ end
 local function IconAspect(sprite)
   local key = sprite or ""
   if look.aspects[key] == nil then
-    local aspect = sprite ~= nil and VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe",
-      "modes_hub_icon_aspect." .. sprite) or nil
-    if type(aspect) ~= "number" or aspect <= 0 then
+    local aspect = sprite ~= nil and VRFW.host.config_optional("VictoryRoadDeluxe", "modes_hub_icon_aspect." .. sprite, "number") or nil
+    if aspect == nil or aspect <= 0 then
       Log.warn("VictoryRoadDeluxe options.toml [config.modes_hub_icon_aspect] has no", tostring(sprite), ": drawn square")
       aspect = 1
     end
@@ -229,8 +222,7 @@ end
 local function IconTint(sprite)
   local key = sprite or ""
   if look.keep[key] == nil then
-    look.keep[key] = sprite ~= nil and VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe",
-      "modes_hub_icon_keep_colours." .. sprite) == true
+    look.keep[key] = sprite ~= nil and VRFW.host.config_optional("VictoryRoadDeluxe", "modes_hub_icon_keep_colours." .. sprite, "boolean") == true
   end
   return look.keep[key] and {1, 1, 1} or look.rgb
 end
@@ -239,8 +231,8 @@ end
 -- id), else the mode's own icon
 local function CardIcon(m)
   local id = tostring(m.key):match("([^.]+)$")
-  local reference = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe", "modes_hub_card_icon." .. id)
-  if type(reference) == "string" and reference ~= "" then
+  local reference = VRFW.host.config_optional("VictoryRoadDeluxe", "modes_hub_card_icon." .. id, "string")
+  if reference ~= nil and reference ~= "" then
     return reference
   end
   return m.icon
@@ -271,18 +263,16 @@ local function SceneLayout()
     "frame_height", "frame_colour_key", "frame_colour_row", "name_bar_sprite", "name_bar_lift", "name_bar_scale",
     "stack_name_bar_scale", "lock_line", "stack_frame_sprite", "stack_frame_height",
     "card_icon_dx", "stack_icon_dx", "cursor_gap", "lock_icon", "lock_icon_height", "lock_icon_gap", "lock_separator",
-    "stack_locked_label_y", "stack_lock_scale", "stack_height"}
+    "stack_locked_label_y", "stack_lock_scale", "stack_height", "dot_lift"}
   for _, key in ipairs(keys) do
-    read[key] = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe", "modes_hub." .. key)
+    read[key] = VRFW.host.config_or_warn("VictoryRoadDeluxe", "modes_hub." .. key)
     if read[key] == nil then
-      Log.warn("VictoryRoadDeluxe options.toml [config.modes_hub] has no", key, ": no group tabs")
       return nil
     end
   end
-  read.band_height = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "slot_card.band_height")
-  read.card_height = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "slot_card.height")
-  if type(read.band_height) ~= "number" or type(read.card_height) ~= "number" then
-    Log.warn("VRFW options.toml [config.slot_card] has no band_height or height: no group tabs")
+  read.band_height = VRFW.host.config_or_warn("VRFW", "slot_card.band_height", "number")
+  read.card_height = VRFW.host.config_or_warn("VRFW", "slot_card.height", "number")
+  if read.band_height == nil or read.card_height == nil then
     return nil
   end
   read.tab_limit = math.min(read.tab_limit, ARROWS.icon_first - TAB_FIRST)
@@ -946,7 +936,7 @@ local function CursorShown(visible)
 end
 
 -- puts the cursor attach of card band `i` halfway down its picture, at the card's left edge where the slot screen's
--- layout puts it (VRFW's Interface/Menus/save_slots.toml `_pos_atc_cur`), so the cursor follows the card as it slides and scales
+-- layout puts it (VRFW's Features/MenuEngine/Menus/save_slots.toml `_pos_atc_cur`), so the cursor follows the card as it slides and scales
 local function CardCursor(i)
   local node = VRFW.ids.crc32(BAND_JOINTS.cursor)
   -- outside the slanted picture's left edge: half the card's width and cursor_gap px further left
@@ -1171,6 +1161,68 @@ local function ShowArrows()
   end
 end
 
+-- The page dots' bands: the plain circle on the band's icon dummies (as the arrows), the ring under the dots; all hidden
+-- until a page shows them (DOTS.show).
+function DOTS.setup()
+  if layout == nil then
+    return
+  end
+  local priority = funcLuaMenuCommand(VRFW.commands.GET_DRAW_PRIORITY, L_ROW, 0) or 0
+  for i = DOTS.ring, DOTS.first + DOTS.limit - 1 do
+    Card.bare_band(i)
+    BlankPlates(i)
+    Card.band_icons_visible(i, true)
+    Card.band_icon(i, Texture(VRFW.screen_art.PLAIN), VRFW.ids.crc32("vrfw_plain_circle"), VRFW.ids.crc32("vrfw_plain_circle"))
+    funcLuaMenuCommand(VRFW.commands.SET_DRAW_PRIORITY, L_ROW, i, priority + (i == DOTS.ring and 1 or 2), true)
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_SCALE, L_ROW, 1, 1, 1, i)
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, i, false)
+  end
+end
+
+-- dot band `i`: a circle `size` px wide in colour `rgb` at (x, y)
+function DOTS.paint(i, size, rgb, x, y)
+  LayOutTabBand(i, size, size, size)
+  for _, material in ipairs(MATERIALS.icons) do
+    funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, material, rgb[1], rgb[2], rgb[3])
+  end
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L_ROW, x, y, 0, i)
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, i, true)
+end
+
+-- The dots of the shown section: one per page of the shown page's group (VRFW.page_dots.plan), in a row centred
+-- dot_lift px above the pictures' top. A section of one page shows none. Called when a page is shown (a page turn, a
+-- section switch, the opening).
+function DOTS.show()
+  local count, current = 0, 0
+  if layout ~= nil then
+    local group = pages:group()
+    for page = 0, pages:pages() - 1 do
+      if pages:group(page) == group then
+        if page == pages:page() then
+          current = count
+        end
+        count = count + 1
+      end
+    end
+  end
+  if count > DOTS.limit and not DOTS.warned then
+    DOTS.warned = true
+    Log.warn("a section has", count, "pages, dots for the first", DOTS.limit)
+  end
+  local y = PictureCentreY() + (layout ~= nil and layout.picture_height / 2 + layout.dot_lift or 0)
+  local drawn = {}
+  for _, d in ipairs(VRFW.page_dots.plan(count, current, DOTS.limit)) do
+    local i = d.dot == "ring" and DOTS.ring or DOTS.first + d.dot
+    drawn[i] = true
+    DOTS.paint(i, d.size, d.colour, d.x, y)
+  end
+  for i = DOTS.ring, DOTS.first + DOTS.limit - 1 do
+    if not drawn[i] then
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, i, false)
+    end
+  end
+end
+
 -- the arrows' look and place: arrow_x px from the cards' centre at the pictures' middle, arrow_height px tall and as
 -- wide as the sprite's aspect makes it, in the theme's colour of the icons. An arrow is drawn on the band's icon dummies
 -- (plain sprite targets), never on its plates: the plates are three-slice and squeeze a sprite's ends (§51)
@@ -1303,6 +1355,7 @@ local function ShowPage(direction)
   FocusChanged()
   PlaceCards(slide.frame > 0 and slide.direction * PAGE.slide or 0, slide.frame > 0 and 0 or 1)
   ShowArrows()
+  DOTS.show()
 end
 
 -- one frame of a page's slide: the cards ease out to their places, as the slot screen's carousel does
@@ -1331,14 +1384,16 @@ local function RepaintBandIcons()
 end
 
 -- lays the scene over the cards, the focus on card `item` (0-based)
-local function ShowCards(item)
+-- lists the cards on item `item`'s page; `direction` (1 / -1) slides them in from that side, nil shows them at once
+local function ShowCards(item, direction)
   pages:open(#cards, item, sizes, stacks)
   shown.focus = nil
   SetupArrows()
+  DOTS.setup()
   SetupTabs()
   SetupLockLines()
   SetButtonGuide()
-  ShowPage(nil)
+  ShowPage(direction)
   Log("groups", #groups, "cards", #cards, "pages", pages:pages(), "page", pages:page() + 1, "focus", pages:item() + 1)
 end
 
@@ -1488,15 +1543,13 @@ end
 
 -- the header as the scene sets it up: its title, the framework screens' mode plate
 function SetupHeader()
-  SetupSoccerTopCommonHeaderLayerInfo(L_HEADER, HEADER.atlas, HEADER.title, HEADER.main_icon, HEADER.sub_icon, HEADER.mode_base,
-    HEADER.title, HEADER.main_icon_node, HEADER.sub_icon_node, HEADER.mode_base_node)
-  SwapSoccerTopCommonHeaderMenuModeIconTexture(HEADER.mode_plate)
-  UpdateHeader(HEADER.kind)
+  VRFW.top_header.setup(L_HEADER, "mode_base07", VRFW.top_header.SAVE_SCREEN_TITLE)
   funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, L_HEADER, L_HEADER_TEXT, Text(T_TITLE), 0)
 end
 
 -- runs the focused card's mode (its row's question answered with `option`, if any); when it ends here the scene lists
--- the cards again (one may have been switched off)
+-- the cards again (one may have been switched off), sliding in as a page does (owner 2026-12-13: no cards popping back
+-- after a mode over the scene)
 local function Enter(card, option)
   local item = pages:item()
   Start(card.mode, card.host, item, option)
@@ -1505,10 +1558,10 @@ local function Enter(card, option)
     Log.warn("no mode is on on", HOST)
     return Leave()
   end
-  ShowCards(item)
+  ShowCards(item, 1)
 end
 
--- The shortcut bar's gate on this scene (Interface/Menus/ModesHub/top_bar.toml): shown once the scene is open, while no mode
+-- The shortcut bar's gate on this scene (Features/ModesHub/Menus/top_bar.toml): shown once the scene is open, while no mode
 -- starts and no question stands over a card.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.modes_hub_screen = {bar_shown = function()
@@ -1712,7 +1765,7 @@ local function MoveColumn(direction)
   end
 end
 
--- the row's keys (CMD_FUNCTION ids of Interface/Menus/ModesHub/menu.toml): previous / next card, Accept, previous / next group
+-- the row's keys (CMD_FUNCTION ids of Features/ModesHub/Menus/menu.toml): previous / next card, Accept, previous / next group
 -- tab, the wheel's page turns and up / down in a column of cards
 local KEY_MOVES = {[FN_PREVIOUS] = {Move, -1}, [FN_NEXT] = {Move, 1}, [FN_ACCEPT] = {Accept},
   [FN_TAB_PREVIOUS] = {SwitchTab, -1}, [FN_TAB_NEXT] = {SwitchTab, 1},

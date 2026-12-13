@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 9
-roster = "exact"
-name = { all = "The Edited Highlights", es = "Los Sobresalientes", fr = "Les Meilleurs Moments", de = "Die Highlights", it = "I Momenti Migliori", pt = "Os Melhores Momentos", ja = "ハイライツ", zh_hans = "精彩集锦", zh_hant = "精彩集錦" }
-[[add.member]]
-card = "c03037850"
-loadout = 0  # Rich Fowler · GK
-[[add.member]]
-card = "c03037840"
-loadout = 0  # Earle Humble · DF
-[[add.member]]
-card = "c03037860"
-loadout = 0  # Rio Shoring · DF
-[[add.member]]
-card = "c03037880"
-loadout = 0  # Haydn Woe · MF
-[[add.member]]
-card = "c03037830"
-loadout = 0  # Aidull Wanabi · FW
+name = {
+  all = "The Edited Highlights",
+  es = "Los Sobresalientes",
+  fr = "Les Meilleurs Moments",
+  de = "Die Highlights",
+  it = "I Momenti Migliori",
+  pt = "Os Melhores Momentos",
+  ja = "ハイライツ",
+  zh_hans = "精彩集锦",
+  zh_hant = "精彩集錦",
+}
+members = [
+  { card = "VR.Character.Rich_Fowler", techniques = "own" },
+  { card = "VR.Character.Earle_Humble", techniques = "own" },
+  { card = "VR.Character.Rio_Shoring", techniques = "own" },
+  { card = "VR.Character.Haydn_Woe", techniques = "own" },
+  { card = "VR.Character.Aidull_Wanabi", techniques = "own" },
+]

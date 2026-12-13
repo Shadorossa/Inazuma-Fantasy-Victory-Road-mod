@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Lucy_Wongfu"
+tags = ["martial", "brain"]
+
+[edit.model]
+colours = { hair = "#706286", face = "#FFC9A3", iris = "#EBEE9D", skin = "#FFC9A3" }
+
+[edit.param]
+stats = { kick = 239, control = 230, technique = 207, pressure = 188, physical = 157, intelligence = 198, agility = 188, freedom = 142 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Comet_Shot" = 13,
+  "VR.Technique.Avenging_Eagle" = 20,
+  "VR.Technique.Southern_Cross" = 30,
+  "VR.Technique.Sigma_Zone" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Sister's Flight",
+  es = "Vuelo de hermana",
+  fr = "Envol de la sœur",
+  de = "Flug der Schwester",
+  it = "Volo della sorella",
+  pt = "Voo da irmã",
+  ja = "妹の飛翔",
+  zh_hans = "妹妹的飞翔",
+  zh_hant = "妹妹的飛翔",
+}
+effects = { technique_stat = "+8%", if = { on_pitch = "avenging_acrobats" } }

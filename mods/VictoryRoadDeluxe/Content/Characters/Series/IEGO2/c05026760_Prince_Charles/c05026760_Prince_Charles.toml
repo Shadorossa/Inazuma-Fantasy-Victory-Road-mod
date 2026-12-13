@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Prince_Charles"
+tags = ["noble"]
+
+[edit.model]
+colours = { hair = "#E8E8E8", face = "#FFE1B2", iris = "#000000", skin = "#FFE1B2" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 88, control = 243, technique = 171, pressure = 246, physical = 170, intelligence = 344, agility = 201, freedom = 162 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = 1,
+  "VR.Technique.Big_Ball_Trick" = 8,
+  "VR.Technique.Mystic_Mist" = 20,
+  "VR.Technique.Spatial_Portal" = 57,
+}
+
+[edit.passive]
+name = {
+  en = "A Prince's Bearing, a King's Spirit",
+  es = "Porte de príncipe, ánimo de rey",
+  fr = "Allure de prince, cœur de roi",
+  de = "Haltung eines Prinzen, Mut eines Königs",
+  it = "Portamento da principe, animo da re",
+  pt = "Porte de príncipe, ânimo de rei",
+  ja = "王子の風格、王の気概",
+  zh_hans = "王子风范，君王气魄",
+  zh_hant = "王子風範，君王氣魄",
+}
+effects = { tension = "+5", on = "VR.Event.Half_Start" }
+caps = ["own_total", "own_open"]

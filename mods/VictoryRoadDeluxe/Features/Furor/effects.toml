@@ -2,237 +2,94 @@ type = "VRFW.Effect"
 read_order = "Furor"
 if_option = "furor"
 # Furor › the furor phase's fire look.
-schema = 1
-
-# ---------------------------------------------------------------- ega0550a (the body flames, first attach point)
-
-# the flame tongues and the materials' colour: red-orange
-[[VRFW.EffectRecolor]]
-effect = "ega0550a"
-copy = "egr0550a"
-textures = ["01"]
-materials = "all"
-hue = 18
-mode = "set"
-saturation = 1.1
-
-# the colour ramps: yellow, orange, red
-[[VRFW.EffectRecolor]]
-object = "egr0550a"
-textures = ["02"]
-materials = "none"
-hue = 48
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egr0550a"
-textures = ["07"]
-materials = "none"
-hue = 28
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egr0550a"
-textures = ["12"]
-materials = "none"
-hue = 6
-mode = "set"
-saturation = 1.1
-
-# ---------------------------------------------------------------- ega0551a / ega0553a (the flames of the other points)
-
-[[VRFW.EffectRecolor]]
-effect = "ega0551a"
-copy = "egr0551a"
-textures = ["01"]
-materials = "all"
-hue = 22
-mode = "set"
-saturation = 1.1
-
-[[VRFW.EffectRecolor]]
-object = "egr0551a"
-textures = ["02"]
-materials = "none"
-hue = 50
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egr0551a"
-textures = ["07"]
-materials = "none"
-hue = 10
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-effect = "ega0553a"
-copy = "egr0553a"
-textures = ["01"]
-materials = "all"
-hue = 14
-mode = "set"
-saturation = 1.1
-
-[[VRFW.EffectRecolor]]
-object = "egr0553a"
-textures = ["02"]
-materials = "none"
-hue = 45
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egr0553a"
-textures = ["07"]
-materials = "none"
-hue = 30
-mode = "set"
-
-# ---------------------------------------------------------------- ega0552a (the sparks): golden yellow
-
-[[VRFW.EffectRecolor]]
-effect = "ega0552a"
-copy = "egr0552a"
-hue = 42
-mode = "set"
-saturation = 1.1
-
-# ---------------------------------------------------------------- ega0550a
-[[VRFW.EffectRecolor]]
-effect = "ega0550a"
-copy = "egb0550a"
-textures = ["01"]
-materials = "all"
-hue = 219
-mode = "set"
-saturation = 1.1
-
-[[VRFW.EffectRecolor]]
-object = "egb0550a"
-textures = ["02"]
-materials = "none"
-hue = 197
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egb0550a"
-textures = ["07"]
-materials = "none"
-hue = 212
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egb0550a"
-textures = ["12"]
-materials = "none"
-hue = 228
-mode = "set"
-saturation = 1.1
-
-# ---------------------------------------------------------------- ega0551a / ega0553a
-[[VRFW.EffectRecolor]]
-effect = "ega0551a"
-copy = "egb0551a"
-textures = ["01"]
-materials = "all"
-hue = 216
-mode = "set"
-saturation = 1.1
-
-[[VRFW.EffectRecolor]]
-object = "egb0551a"
-textures = ["02"]
-materials = "none"
-hue = 195
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egb0551a"
-textures = ["07"]
-materials = "none"
-hue = 225
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-effect = "ega0553a"
-copy = "egb0553a"
-textures = ["01"]
-materials = "all"
-hue = 222
-mode = "set"
-saturation = 1.1
-
-[[VRFW.EffectRecolor]]
-object = "egb0553a"
-textures = ["02"]
-materials = "none"
-hue = 199
-mode = "set"
-
-[[VRFW.EffectRecolor]]
-object = "egb0553a"
-textures = ["07"]
-materials = "none"
-hue = 210
-mode = "set"
-
-# ---------------------------------------------------------------- ega0552a (the sparks)
-[[VRFW.EffectRecolor]]
-effect = "ega0552a"
-copy = "egb0552a"
-hue = 201
-mode = "set"
-saturation = 1.1
 
 [[VRFW.EffectCharacterTrigger]]
 id = "furor_phase_fire"
-like = "0x9627F4F7"
-effects = { ega0550a = "furor_fire_0", ega0551a = "furor_fire_1", ega0552a = "furor_fire_2", ega0553a = "furor_fire_3" }
-body_auras = { ega0550a = "0x293ACB8C" }
+like = "VR.Effect.Awakening"
+effects = { "VR.Effect.Awakening_Lightning" = "furor_fire_0", "VR.Effect.Awakening_Flame" = "furor_fire_1", "VR.Effect.Awakening_Sparks" = "furor_fire_2", "VR.Effect.Awakening_Flicker" = "furor_fire_3" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "0x293ACB8C" }
 
 [[VRFW.EffectCharacterTrigger]]
 id = "furor_phase_fire_ally"
-like = "0x9627F4F7"
-effects = { ega0550a = "furor_fire_ally_0", ega0551a = "furor_fire_ally_1", ega0552a = "furor_fire_ally_2", ega0553a = "furor_fire_ally_3" }
-body_auras = { ega0550a = "0x4921B981" }
+like = "VR.Effect.Awakening"
+effects = { "VR.Effect.Awakening_Lightning" = "furor_fire_ally_0", "VR.Effect.Awakening_Flame" = "furor_fire_ally_1", "VR.Effect.Awakening_Sparks" = "furor_fire_ally_2", "VR.Effect.Awakening_Flicker" = "furor_fire_ally_3" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "0x4921B981" }
 
 # ---------------------------------------------------------------- the new pooled effects and the trigger
 
+# ega0550a (the body flames, first attach point) the flame tongues and the materials' colour: red-orange
+# the colour ramps: yellow, orange, red
 [[add]]
-id = "furor_fire_0"
-base = "ega0550a"
-object = "egr0550a"
+id = "Furor_Fire_0"
+base = "VR.Effect.Awakening_Lightning"
+
+[add.colors]
+ega = { hue = 18.0, pieces = ["ega0550a_01", "materials"], saturation = 1.1 }
+ega0550a_02 = { hue = 48.0 }
+ega0550a_07 = { hue = 28.0 }
+ega0550a_12 = { hue = 6.0, saturation = 1.1 }
+
+# ega0551a / ega0553a (the flames of the other points)
+[[add]]
+id = "Furor_Fire_1"
+base = "VR.Effect.Awakening_Flame"
+
+[add.colors]
+ega = { hue = 22.0, pieces = ["ega0551a_01", "materials"], saturation = 1.1 }
+ega0551a_02 = { hue = 50.0 }
+ega_2 = { hue = 10.0, pieces = ["ega0551a_07", "ega0551a_08"] }
+
+# ega0552a (the sparks): golden yellow
+[[add]]
+id = "Furor_Fire_2"
+base = "VR.Effect.Awakening_Sparks"
+
+[add.colors]
+effect = { hue = 42.0, pieces = ["ega0552a_01", "Effect_T1_01"], saturation = 1.1 }
 
 [[add]]
-id = "furor_fire_1"
-base = "ega0551a"
-object = "egr0551a"
+id = "Furor_Fire_3"
+base = "VR.Effect.Awakening_Flicker"
+
+[add.colors]
+ega = { hue = 14.0, pieces = ["ega0553a_01", "materials"], saturation = 1.1 }
+ega0553a_02 = { hue = 45.0 }
+ega_2 = { hue = 30.0, pieces = ["ega0553a_07", "ega0553a_08"] }
+
+# ega0550a
+[[add]]
+id = "Furor_Fire_Ally_0"
+base = "VR.Effect.Awakening_Lightning"
+
+[add.colors]
+ega = { hue = 219.0, pieces = ["ega0550a_01", "materials"], saturation = 1.1 }
+ega0550a_02 = { hue = 197.0 }
+ega0550a_07 = { hue = 212.0 }
+ega0550a_12 = { hue = 228.0, saturation = 1.1 }
+
+# ega0551a / ega0553a
+[[add]]
+id = "Furor_Fire_Ally_1"
+base = "VR.Effect.Awakening_Flame"
+
+[add.colors]
+ega = { hue = 216.0, pieces = ["ega0551a_01", "materials"], saturation = 1.1 }
+ega0551a_02 = { hue = 195.0 }
+ega_2 = { hue = 225.0, pieces = ["ega0551a_07", "ega0551a_08"] }
+
+# ega0552a (the sparks)
+[[add]]
+id = "Furor_Fire_Ally_2"
+base = "VR.Effect.Awakening_Sparks"
+
+[add.colors]
+effect = { hue = 201.0, pieces = ["ega0552a_01", "Effect_T1_01"], saturation = 1.1 }
 
 [[add]]
-id = "furor_fire_2"
-base = "ega0552a"
-object = "egr0552a"
+id = "Furor_Fire_Ally_3"
+base = "VR.Effect.Awakening_Flicker"
 
-[[add]]
-id = "furor_fire_3"
-base = "ega0553a"
-object = "egr0553a"
-
-[[add]]
-id = "furor_fire_ally_0"
-base = "ega0550a"
-object = "egb0550a"
-
-[[add]]
-id = "furor_fire_ally_1"
-base = "ega0551a"
-object = "egb0551a"
-
-[[add]]
-id = "furor_fire_ally_2"
-base = "ega0552a"
-object = "egb0552a"
-
-[[add]]
-id = "furor_fire_ally_3"
-base = "ega0553a"
-object = "egb0553a"
+[add.colors]
+ega = { hue = 222.0, pieces = ["ega0553a_01", "materials"], saturation = 1.1 }
+ega0553a_02 = { hue = 199.0 }
+ega_2 = { hue = 210.0, pieces = ["ega0553a_07", "ega0553a_08"] }

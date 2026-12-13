@@ -1,70 +1,31 @@
 type = "VRFW.Team"
-schema = 3
+
 # Inazuma Best Eleven: the fans' vote team of the anime's 5th anniversary (key evt_ct_ft_inazuma_best_eleven); F-Dot Prison, slot 11 bench, 16 manager, 19 coach.
 # Kit: Raimon's kit with the team's own shirts (Kits/best_eleven.toml); crest: the red and gold «5th» crest.
-
-[[add]]
+free_match = { order = 1 }  # the first row of the Strikers tab
 level = 1
-formation = "f_dot_prison"  # F-Dot Prison
-kit = "strikers_uni_best_eleven"  # Raimon's kit with its own shirts (Kits/best_eleven.toml)
-roster = "exact"
-name = { all = "Inazuma Best Eleven", ja = "イナズマ・ベストイレブン", zh_hans = "闪电最佳十一人", zh_hant = "閃電最佳十一人" }
-
-[[add.member]]  # Mark Evans (c01000010) · GK
-card = "c01000010"
-number = 1
-captain = true
-
-[[add.member]]  # Nathan Swift (c01000020) · DF
-card = "c01000020"
-number = 2
-
-[[add.member]]  # Gabriel Garcia (c04000030) · DF
-card = "c04000030"
-number = 3
-
-[[add.member]]  # Goldie Lemmon (c05020140) · DF
-card = "c05020140"
-number = 78
-
-[[add.member]]  # Jude Sharp (c01000300) · MF
-card = "c01000300"
-number = 14
-
-[[add.member]]  # Byron Love (c01001900) · MF
-card = "c01001900"
-number = 7
-
-[[add.member]]  # Arion Sherwind (c04000080) · MF
-card = "c04000080"
-number = 8
-
-[[add.member]]  # Tezcat (c04003700) · FW
-card = "c04003700"
-number = 12
-
-[[add.member]]  # Riccardo Di Rigo (c04000090) · MF
-card = "c04000090"
-number = 9
-
-[[add.member]]  # Axel Blaze (c01000100) · FW
-card = "c01000100"
-number = 10
-
-[[add.member]]  # Victor Blade (c04000100) · FW
-card = "c04000100"
-number = 11
-
-[[add.member]]  # Canon Evans (c02024700) · FW
-card = "c02024700"
-number = 20
-
-[[add.member]]  # Seymour Hillman (c01002610) · coach
-card = "c01002610"
-slot = 19
-number = 0
-
-[[add.member]]  # Silvia Woods (c02024750) · manager
-card = "c02024750"
-slot = 16
-number = 0
+formation = "VictoryRoadDeluxe.Formation.F_Dot_Prison"  # F-Dot Prison
+name = {
+  all = "Inazuma Best Eleven",
+  ja = "イナズマ・ベストイレブン",
+  zh_hans = "闪电最佳十一人",
+  zh_hant = "閃電最佳十一人",
+}
+captain = "VR.Character.Mark_Evans@IE1"
+members = [
+  "VR.Character.Mark_Evans@IE1",
+  "VR.Character.Nathan_Swift@IE1",
+  "VR.Character.Gabriel_Garcia@GO1",
+  { card = "VR.Character.Goldie_Lemmon@GO2", number = 78 },
+  { card = "VR.Character.Jude_Sharp@IE1", number = 14 },
+  { card = "VR.Character.Byron_Love@IE1", number = 7 },
+  { card = "VR.Character.Arion_Sherwind@GO1", number = 8 },
+  { card = "VR.Character.Tezcat@GO1", number = 12 },
+  "VR.Character.Riccardo_Di_Rigo@GO1",
+  "VR.Character.Axel_Blaze@IE1",
+  "VR.Character.Victor_Blade@GO1",
+  { card = "VR.Character.Canon_Evans", number = 20 },
+  { card = "VR.Character.Seymour_Hillman@IE1", slot = 19, number = 0 },  # Seymour Hillman (c01002610) · coach
+  { card = "VR.Character.Silvia_Woods@IE1", slot = 16, number = 0 },  # Silvia Woods (c02024750) · manager
+]
+emblem = { catalog = "unique" }

@@ -1,59 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_1300"
-key = "evt_te_326240"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_130_010"
-
-[[edit.member]]  # retail Lv 28 +5
-patch = true
-moves = { whk00680 = 6, whk00730 = 6, whk00700 = 6 }  # High Voltage, Needle Hammer, Electric Trap
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whd00380 = 29, whd00970 = 29, whd00820 = 43 }  # Sigma Zone, Fractal Repeller, Slice and Dice
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whd00540 = 6, whd00820 = 29, whd00830 = 43, whd00340 = 65 }  # Diabolical Cut, Slice and Dice, Pincer Pinch, Volcano Cut
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whd00340 = 29, whk00700 = 29, whd00740 = 43, whd00850 = 65 }  # Volcano Cut, Electric Trap, Runaway Train, Jumbo Sandwich
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whd00340 = 6, who00040 = 6, who00600 = 43 }  # Volcano Cut, Illusory Ball, Foul Offence 3
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whs01390 = 6, whd00300 = 6, who00480 = 43 }  # Doom Rain, Gravitation, Field of Force
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { who00600 = 6, whd00300 = 6, whs01400 = 43, whs00650 = 65 }  # Foul Offence 3, Gravitation, Doom Spear, Gungnir
-
-[[edit.member]]  # retail Lv 27 +5
-patch = true
-moves = { whd00380 = 6, whd00740 = 29, whd00830 = 43 }  # Sigma Zone, Runaway Train, Pincer Pinch
-
-[[edit.member]]  # retail Lv 29 +5
-patch = true
-moves = { whs01400 = 6, whs01410 = 6, who00600 = 6 }  # Doom Spear, Doom Break, Foul Offence 3
-
-[[edit.member]]  # retail Lv 28 +5
-patch = true
-moves = { whs01390 = 29, who00640 = 29, whs01410 = 43 }  # Doom Rain, Angel Ball, Doom Break
-
-[[edit.member]]  # retail Lv 28 +5
-patch = true
-moves = { whs01400 = 6, whs01390 = 6, who00650 = 6 }  # Doom Spear, Doom Rain, Devil Ball
+based_on = "VR.Team.Team_Ogre"
+changes = [
+  { card = "VR.Character.Lars_Luceafar@IE3", techniques = { "VR.Technique.High_Voltage" = 6, "VR.Technique.Needle_Hammer" = 6, "VR.Technique.Electric_Trap" = 6 } },  # retail Lv 28 +5
+  { card = "VR.Character.Bump_Trungus", techniques = { "VR.Technique.Sigma_Zone" = 29, "VR.Technique.Fractal_Repeller" = 29, "VR.Technique.Slice_And_Dice" = 43 } },  # retail Lv 27 +5
+  { card = "VR.Character.Lump_Trungus", techniques = { "VR.Technique.Diabolical_Cut" = 6, "VR.Technique.Slice_And_Dice" = 29, "VR.Technique.Pincer_Pinch" = 43, "VR.Technique.Volcano_Cut" = 65 } },  # retail Lv 27 +5
+  { card = "VR.Character.Radd_Ischer", techniques = { "VR.Technique.Volcano_Cut" = 29, "VR.Technique.Electric_Trap" = 29, "VR.Technique.Runaway_Train" = 43, "VR.Technique.Jumbo_Sandwich" = 65 } },  # retail Lv 27 +5
+  { card = "VR.Character.Jynx_Jenkins", techniques = { "VR.Technique.Volcano_Cut" = 6, "VR.Technique.Illusory_Ball" = 6, "VR.Technique.Foul_Offence_3" = 43 } },  # retail Lv 27 +5
+  { card = "VR.Character.Ichabod_Stark", techniques = { "VR.Technique.Doom_Rain" = 6, "VR.Technique.Gravitation" = 6, "VR.Technique.Field_Of_Force" = 43 } },  # retail Lv 27 +5
+  { card = "VR.Character.Oni_Triumvir", techniques = { "VR.Technique.Foul_Offence_3" = 6, "VR.Technique.Gravitation" = 6, "VR.Technique.Doom_Spear" = 43, "VR.Technique.Gungnir" = 65 } },  # retail Lv 27 +5
+  { card = "VR.Character.Drachen_Gunther", techniques = { "VR.Technique.Sigma_Zone" = 6, "VR.Technique.Runaway_Train" = 29, "VR.Technique.Pincer_Pinch" = 43 } },  # retail Lv 27 +5
+  { card = "VR.Character.Bash_Lancer@IE3", techniques = { "VR.Technique.Doom_Spear" = 6, "VR.Technique.Doom_Break" = 6, "VR.Technique.Foul_Offence_3" = 6 } },  # retail Lv 29 +5
+  { card = "VR.Character.Escavan_Malice", techniques = { "VR.Technique.Doom_Rain" = 29, "VR.Technique.Angel_Ball" = 29, "VR.Technique.Doom_Break" = 43 } },  # retail Lv 28 +5
+  { card = "VR.Character.Mystral_Callous", techniques = { "VR.Technique.Doom_Spear" = 6, "VR.Technique.Doom_Rain" = 6, "VR.Technique.Devil_Ball" = 6 } },  # retail Lv 28 +5
+]

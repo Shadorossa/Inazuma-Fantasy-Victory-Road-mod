@@ -1,0 +1,63 @@
+type = "VRFW.Game.Text"
+# The texts of battle_bay_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_battle_bay_title"
+text = {
+  en = "Modes: BB Stadium",
+  es = "Modos: Estadio BB",
+  fr = "Modes : Stade BB",
+  de = "Modi: BB-Stadion",
+  it = "Modalità: Stadio BB",
+  pt = "Modos: Estádio BB",
+  ja = "モード：ＢＢスタジアム",
+  zh_hans = "模式：BB竞技馆",
+  zh_hant = "模式：BB競技館",
+}
+
+[[add]]
+id = "help_battle_bay_body"
+variant = 0
+text = {
+  en = "The BB Stadium is a tab of «Game modes».\nIt has Campaign, Tournament, League, One on One and Multiplayer.\nIn the BB Stadium every player of both teams plays at level 40.",
+  es = "El Estadio BB es una pestaña de «Modos de juego».\nTiene Campaña, Torneo, Liga, Uno contra uno y Multijugador.\nEn el Estadio BB todos los jugadores de los dos equipos juegan a nivel 40.",
+  fr = "Le Stade BB est un onglet de «Modes de jeu».\nIl a Campagne, Tournoi, Championnat, Un contre un et Multijoueur.\nAu Stade BB, tous les joueurs des deux équipes jouent au niveau 40.",
+  de = "Das BB-Stadion ist ein Reiter der «Spielmodi».\nEs hat Kampagne, Turnier, Liga, Eins gegen eins und Mehrspieler.\nIm BB-Stadion spielen alle Spieler beider Teams auf Stufe 40.",
+  it = "Lo Stadio BB è una scheda di «Modalità di gioco».\nHa Campagna, Torneo, Campionato, Uno contro uno e Multigiocatore.\nNello Stadio BB tutti i giocatori delle due squadre giocano al livello 40.",
+  pt = "O Estádio BB é uma aba de «Modos de jogo».\nTem Campanha, Torneio, Campeonato, Um contra um e Multijogador.\nNo Estádio BB todos os jogadores dos dois times jogam no nível 40.",
+  ja = "ＢＢスタジアムは「ゲームモード」のタブのひとつ。\nキャンペーン、トーナメント、リーグ、1対1、マルチプレイがある。\nＢＢスタジアムでは両チームの全選手がレベル40で戦う。",
+  zh_hans = "BB竞技馆是“游戏模式”的一个页签。\n有战役、锦标赛、联赛、1对1和多人游戏。\n在BB竞技馆，双方所有球员都以40级比赛。",
+  zh_hant = "BB競技館是「遊戲模式」的一個頁籤。\n有戰役、錦標賽、聯賽、1對1和多人遊戲。\n在BB競技館，雙方所有球員都以40級比賽。",
+}
+
+[[add]]
+id = "help_battle_bay_body"
+variant = 1
+text = {
+  en = "Campaign, Tournament and League each keep their own saved run: starting one never deletes another.\nWith a saved run, the card asks «Continue» or «New game».\nThe «Daily challenge» is the Campaign card's third choice: it plays the match of the day.",
+  es = "Campaña, Torneo y Liga guardan cada uno su propia partida: empezar uno no borra los otros.\nSi hay una partida guardada, la tarjeta pregunta «Continuar» o «Nueva partida».\nEl «Reto diario» es la tercera opción de la Campaña: juega el partido del día.",
+  fr = "Campagne, Tournoi et Championnat gardent chacun leur partie : en commencer un n'efface pas les autres.\nAvec une partie en cours, la carte demande «Continuer» ou «Nouvelle partie».\nLe «Défi du jour» est le troisième choix de la Campagne : il joue le match du jour.",
+  de = "Kampagne, Turnier und Liga speichern je einen eigenen Lauf: ein neuer löscht die anderen nicht.\nMit gespeichertem Lauf fragt die Karte «Fortsetzen» oder «Neue Partie».\nDie «Tägliche Herausforderung» ist die dritte Wahl der Kampagne: das Spiel des Tages.",
+  it = "Campagna, Torneo e Campionato hanno ognuno la sua partita salvata: iniziarne uno non cancella gli altri.\nCon una partita salvata, la carta chiede «Continua» o «Nuova partita».\nLa «Sfida del giorno» è la terza scelta della Campagna: gioca la partita del giorno.",
+  pt = "Campanha, Torneio e Campeonato guardam cada um sua própria partida: começar um não apaga os outros.\nCom uma partida salva, a carta pergunta «Continuar» ou «Nova partida».\nO «Desafio diário» é a terceira opção da Campanha: joga a partida do dia.",
+  ja = "キャンペーン、トーナメント、リーグはそれぞれ別に保存される。新しく始めても他は消えない。\n保存があるとカードが「つづきから」か「新しいゲーム」かを聞く。\n「デイリーチャレンジ」はキャンペーンの3つ目の選択肢で、その日の試合を遊ぶ。",
+  zh_hans = "战役、锦标赛、联赛各自保存进度：开始一个不会删除其他的。\n有存档时，卡片会问“继续”还是“新游戏”。\n“每日挑战”是战役的第三个选项：进行当天的比赛。",
+  zh_hant = "戰役、錦標賽、聯賽各自保存進度：開始一個不會刪除其他的。\n有存檔時，卡片會問「繼續」還是「新遊戲」。\n「每日挑戰」是戰役的第三個選項：進行當天的比賽。",
+}
+
+[[add]]
+id = "help_battle_bay_body"
+variant = 2
+text = {
+  en = "On the Campaign team choice, <CMD_FUNC3:11> opens «Settings»: difficulty, music and commentator.\nThe difficulty you pick counts for every match of that run.",
+  es = "En la elección de equipo de la Campaña, <CMD_FUNC3:11> abre «Ajustes»: dificultad, música y comentarista.\nLa dificultad elegida vale para todos los partidos de esa partida.",
+  fr = "Au choix d'équipe de la Campagne, <CMD_FUNC3:11> ouvre «Réglages» : difficulté, musique et commentateur.\nLa difficulté choisie vaut pour tous les matchs de cette partie.",
+  de = "Bei der Teamwahl der Kampagne öffnet <CMD_FUNC3:11> die «Optionen»: Schwierigkeit, Musik und Kommentator.\nDie gewählte Schwierigkeit gilt für alle Spiele dieses Laufs.",
+  it = "Nella scelta della squadra della Campagna, <CMD_FUNC3:11> apre «Opzioni»: difficoltà, musica e telecronista.\nLa difficoltà scelta vale per tutte le partite di quella partita salvata.",
+  pt = "Na escolha de time da Campanha, <CMD_FUNC3:11> abre «Ajustes»: dificuldade, música e narrador.\nA dificuldade escolhida vale para todas as partidas dessa campanha.",
+  ja = "キャンペーンのチーム選択で<CMD_FUNC3:11>を押すと「設定」：難易度、音楽、実況。\n選んだ難易度はそのプレイの全試合に使われる。",
+  zh_hans = "在战役的选队画面，<CMD_FUNC3:11>打开“设置”：难度、音乐和解说。\n所选难度适用于这次战役的所有比赛。",
+  zh_hant = "在戰役的選隊畫面，<CMD_FUNC3:11>打開「設定」：難度、音樂和解說。\n所選難度適用於這次戰役的所有比賽。",
+}

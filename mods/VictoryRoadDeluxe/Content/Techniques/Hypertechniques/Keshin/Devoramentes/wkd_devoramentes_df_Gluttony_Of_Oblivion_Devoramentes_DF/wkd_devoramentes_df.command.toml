@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+# The DF variant of Devoramentes: its command (a copy of the Plasma Shadow variant of its position); its armour transform
+# is wkd_devoramentes_df.toml beside this file, its technique, banners and events ../techniques.toml.
+# aura_chara = me000010 (its chara_base and chara_model rows are the game's); no owner: it gets a manual item.
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wkd_devoramentes_df"
+from = "VR.Keshin.Plasma_Shadow_DF"
+manual = true
+technique = "VictoryRoadDeluxe.Technique.Devoramentes_Eclipse"
+name = {
+  en = "Gluttony of Oblivion, Devoramentes",
+  es = "Gula del olvido, Devoramentes",
+  fr = "Gloutonnerie de l'oubli, Devoramentes",
+  de = "Gefräßigkeit des Vergessens, Devoramentes",
+  it = "Gola dell'oblio, Devoramentes",
+  pt = "Gula do esquecimento, Devoramentes",
+  ja = "忘却の暴食、デヴォラメンテ",
+  zh_hans = "遗忘的暴食，噬心者",
+  zh_hant = "遺忘的暴食，噬心者",
+}
+description = {
+  en = "A spirit of darkness that guards the back line.\nLike a ravenous wind, it devours rival attacks.",
+  es = "Un espíritu de tinieblas que guarda la defensa.\nComo un viento voraz, devora los ataques rivales.",
+  fr = "Un esprit des ténèbres qui garde la défense.\nTel un vent vorace, il dévore les attaques adverses.",
+  de = "Ein Geist der Finsternis, der die Abwehr hütet.\nWie ein gieriger Wind verschlingt er jeden Angriff.",
+  it = "Uno spirito delle tenebre che custodisce la difesa.\nCome un vento vorace, divora gli attacchi avversari.",
+  pt = "Um espírito das trevas que guarda a defesa.\nComo um vento voraz, devora os ataques rivais.",
+  ja = "守備をかためる　闇の化身。\nどんよくな風が　相手の攻撃をくらいつくす。",
+  zh_hans = "镇守后防的黑暗化身。\n如贪婪之风，吞噬对手的进攻。",
+  zh_hant = "鎮守後防的黑暗化身。\n如貪婪之風，吞噬對手的進攻。",
+}
+cells = { aura_chara = "me000010", order = 110 }
+charas = []

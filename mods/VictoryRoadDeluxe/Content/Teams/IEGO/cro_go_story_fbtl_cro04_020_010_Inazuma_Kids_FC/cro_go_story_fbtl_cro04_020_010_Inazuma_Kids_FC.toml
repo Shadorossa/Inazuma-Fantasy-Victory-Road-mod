@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0200"
-key = "evt_te_205961"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_020_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00760 = 3, whk00010 = 16 }  # Combustion Catch, God Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 22, whd00010 = 62 }  # Jumbo Sandwich, The Wall
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00730 = 24, who00020 = 62 }  # Hunter's Net, Flurry Dash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00680 = 22, who00820 = 60 }  # Log Roll, Warp Step
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 12, whs00510 = 58 }  # Headbanger, Meteor Blade
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00680 = 22, who00750 = 48 }  # Log Roll, Frosticle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00740 = 15, whd00850 = 22 }  # Runaway Train, Jumbo Sandwich
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00780 = 35, who00040 = 52 }  # Cyclone Sprint, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs01560 = 6, whs01510 = 22, whs01580 = 36 }  # Optimal Trajectory, Bouncing Bomb, Doom Dive Drive
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00670 = 22, who00840 = 48 }  # Pyrokinetic, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00740 = 12, who00760 = 27, who00870 = 48 }  # Easy Breezy, Boomerang Bluff, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00780 = 3, whk00820 = 22, whk00860 = 58 }  # Whip Crack, Ultrasonic, All-Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00780 = 35, whd00010 = 62 }  # Cyclone Sprint, The Wall
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00760 = 22, whd00720 = 36 }  # Boomerang Bluff, Mystifying Mist
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01560 = 6, whs01490 = 36 }  # Optimal Trajectory, Jumping Jack 
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 6, who00850 = 62 }  # Thief's Eye, Athena's Anthem
+based_on = "VR.Team.Inazuma_Kids_FC"
+changes = [
+  { card = "VR.Character.Vivian_Doosley", level = "+0", techniques = { "VR.Technique.Combustion_Catch" = 3, "VR.Technique.God_Hand" = 16 } },
+  { card = "VR.Character.Sean_Muller", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.The_Wall" = 62 } },
+  { card = "VR.Character.Abe_Roof", level = "+1", techniques = { "VR.Technique.Hunters_Net" = 24, "VR.Technique.Flurry_Dash" = 62 } },
+  { card = "VR.Character.Felix_Higgins", level = "+0", techniques = { "VR.Technique.Log_Roll" = 22, "VR.Technique.Warp_Step" = 60 } },
+  { card = "VR.Character.Warren_Cool", level = "+0", techniques = { "VR.Technique.Headbanger" = 12, "VR.Technique.Meteor_Blade" = 58 } },
+  { card = "VR.Character.Walt_Riverside", level = "+0", techniques = { "VR.Technique.Log_Roll" = 22, "VR.Technique.Frosticle" = 48 } },
+  { card = "VR.Character.Buck_Tucker", level = "+0", techniques = { "VR.Technique.Runaway_Train" = 15, "VR.Technique.Jumbo_Sandwich" = 22 } },
+  { card = "VR.Character.Edward_Headwood", level = "+0", techniques = { "VR.Technique.Cyclone_Sprint" = 35, "VR.Technique.Illusory_Ball" = 52 } },
+  { card = "VR.Character.Elizabeth_Buble", level = "+1", techniques = { "VR.Technique.Optimal_Trajectory" = 6, "VR.Technique.Bouncing_Bomb" = 22, "VR.Technique.Doom_Dive_Drive" = 36 } },
+  { card = "VR.Character.Ricky_Shea", level = "+0", techniques = { "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Rising_Dragon" = 48 } },
+  { card = "VR.Character.Keeley_Hall", level = "+0", techniques = { "VR.Technique.Easy_Breezy" = 12, "VR.Technique.Boomerang_Bluff" = 27, "VR.Technique.Acrobatic_Keep" = 48 } },
+  { card = "VR.Character.Titch_Allhare", level = "+0", techniques = { "VR.Technique.Whip_Crack" = 3, "VR.Technique.Ultrasonic" = 22, "VR.Technique.All_Star" = 58 } },
+  { card = "VR.Character.Puck_Fishley", level = "+0", techniques = { "VR.Technique.Cyclone_Sprint" = 35, "VR.Technique.The_Wall" = 62 } },
+  { card = "VR.Character.Reed_Maind", level = "+1", techniques = { "VR.Technique.Boomerang_Bluff" = 22, "VR.Technique.Mystifying_Mist" = 36 } },
+  { card = "VR.Character.Jacqueline_Rabbit", level = "+0", techniques = { "VR.Technique.Optimal_Trajectory" = 6, "VR.Technique.Jumping_Jack" = 36 } },
+  { card = "VR.Character.Bert_Trapper", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 6, "VR.Technique.Athenas_Anthem" = 62 } },
+]

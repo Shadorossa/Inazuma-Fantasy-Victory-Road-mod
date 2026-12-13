@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_1000"
-key = "evt_te_791713"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_100_010"
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whk00130 = 1, whk00230 = 1, whk00180 = 1, whd00220 = 68 }  # Wood Chopper, Infinite Wall, Mistral, About Face
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00180 = 1, who00060 = 39, whk00230 = 200, whd00100 = 58 }  # Harvest, Rolling Hell, Infinite Wall, Sumo Stomp
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00180 = 1, whs00070 = 37, whk00230 = 200, whd00220 = 49 }  # Harvest, Grenade Shot, Infinite Wall, About Face
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00220 = 1, whd00170 = 1, who00020 = 40, whs00290 = 80 }  # About Face, Bamboo Pattern, Flurry Dash, Kung Fu Header
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00220 = 1, whs00290 = 37, who00030 = 44, whs00250 = 73 }  # About Face, Kung Fu Header, Whirlwind Twister, Run Ball Run
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00180 = 1, whd00180 = 1, whd00130 = 39, whk00190 = 78 }  # Whirlwind Cut, Harvest, Spinning Cut, Killer Blade
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00290 = 1, who00180 = 1, whk00160 = 48, whk00120 = 89 }  # Kung Fu Header, Whirlwind Cut, Wild Claw, Full Power Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00170 = 1, whs00300 = 1, whd00020 = 1, whd00130 = 48 }  # Mole Fake, Shine Drive, Killer Slide, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00170 = 1, whs00250 = 1, whd00030 = 42, whd00210 = 71 }  # Mole Fake, Run Ball Run, Coil Turn, Blade Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00250 = 1, who00030 = 1, who00170 = 50, whs00300 = 75 }  # Run Ball Run, Whirlwind Twister, Mole Fake, Shine Drive
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00300 = 1, who00180 = 1, who00020 = 42, whd00220 = 53 }  # Shine Drive, Whirlwind Cut, Flurry Dash, About Face
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, whd00220 = 1, who00110 = 40, whs00290 = 78 }  # Killer Slide, About Face, Super Armadillo, Kung Fu Header
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00170 = 1, whd00130 = 40, whd00220 = 62, who00180 = 90 }  # Mole Fake, Spinning Cut, About Face, Whirlwind Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00050 = 1, whd00220 = 42, who00190 = 67, whd00070 = 85 }  # Quick Draw, About Face, Monkey Turn, Cyclone
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00100 = 1, whd00110 = 33, who00120 = 48, whd00180 = 76 }  # Sumo Stomp, Horn Train, Poison Fog, Harvest
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00220 = 1, whd00140 = 39, whs00330 = 48, who00180 = 56 }  # Teleport Shot, Defence Scan, Tarzan Kick, Whirlwind Cut
+based_on = "VR.Team.Farm"
+changes = [
+  { card = "VR.Character.Albert_Green", level = "+10", techniques = { "VR.Technique.Wood_Chopper" = 1, "VR.Technique.Infinite_Wall" = 1, "VR.Technique.Mistral" = 1, "VR.Technique.About_Face" = 68 } },
+  { card = "VR.Character.Mark_Hillvalley", level = "+4", techniques = { "VR.Technique.Harvest" = 1, "VR.Technique.Rolling_Hell" = 39, "VR.Technique.Infinite_Wall" = 200, "VR.Technique.Sumo_Stomp" = 58 } },
+  { card = "VR.Character.Herb_Sherman", level = "+4", techniques = { "VR.Technique.Harvest" = 1, "VR.Technique.Grenade_Shot" = 37, "VR.Technique.Infinite_Wall" = 200, "VR.Technique.About_Face" = 49 } },
+  { card = "VR.Character.Kent_Work", level = "+4", techniques = { "VR.Technique.About_Face" = 1, "VR.Technique.Bamboo_Pattern" = 1, "VR.Technique.Flurry_Dash" = 40, "VR.Technique.Kung_Fu_Header" = 80 } },
+  { card = "VR.Character.Seward_Hayseed", level = "+4", techniques = { "VR.Technique.About_Face" = 1, "VR.Technique.Kung_Fu_Header" = 37, "VR.Technique.Whirlwind_Twister" = 44, "VR.Technique.Run_Ball_Run" = 73 } },
+  { card = "VR.Character.Joe_Small", level = "+0", techniques = { "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Harvest" = 1, "VR.Technique.Spinning_Cut" = 39, "VR.Technique.Killer_Blade" = 78 } },
+  { card = "VR.Character.Orville_Newman", level = "+0", techniques = { "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Wild_Claw" = 48, "VR.Technique.Full_Power_Shield" = 89 } },
+  { card = "VR.Character.Ike_Steiner", level = "+0", techniques = { "VR.Technique.Mole_Fake" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Spinning_Cut" = 48 } },
+  { card = "VR.Character.Daniel_Dawson", level = "+0", techniques = { "VR.Technique.Mole_Fake" = 1, "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Coil_Turn" = 42, "VR.Technique.Blade_Attack" = 71 } },
+  { card = "VR.Character.Tom_Walters", level = "+0", techniques = { "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Mole_Fake" = 50, "VR.Technique.Shine_Drive" = 75 } },
+  { card = "VR.Character.Stuart_Racoonfur", level = "+0", techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Whirlwind_Cut" = 1, "VR.Technique.Flurry_Dash" = 42, "VR.Technique.About_Face" = 53 } },
+  { card = "VR.Character.Lorne_Mower", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Super_Armadillo" = 40, "VR.Technique.Kung_Fu_Header" = 78 } },
+  { card = "VR.Character.Homer_Grower", level = "+0", techniques = { "VR.Technique.Mole_Fake" = 1, "VR.Technique.Spinning_Cut" = 40, "VR.Technique.About_Face" = 62, "VR.Technique.Whirlwind_Cut" = 90 } },
+  { card = "VR.Character.Rolf_Howells", level = "+0", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.About_Face" = 42, "VR.Technique.Monkey_Turn" = 67, "VR.Technique.Cyclone" = 85 } },
+  { card = "VR.Character.Luke_Lively", level = "+0", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Horn_Train" = 33, "VR.Technique.Poison_Fog" = 48, "VR.Technique.Harvest" = 76 } },
+  { card = "VR.Character.Ben_Nevis", level = "+0", techniques = { "VR.Technique.Teleport_Shot" = 1, "VR.Technique.Defence_Scan" = 39, "VR.Technique.Tarzan_Kick" = 48, "VR.Technique.Whirlwind_Cut" = 56 } },
+]

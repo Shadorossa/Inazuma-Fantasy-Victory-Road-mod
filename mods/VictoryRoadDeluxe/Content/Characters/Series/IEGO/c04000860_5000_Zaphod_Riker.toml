@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · wind
 [[edit]]
-id = "c04000860_5000"  # Zaphod Riker
+id = "VR.Character.Zaphod_Riker@GO1_2"
 
-moves = [
-  { move = "who00700", level = 1 },                         # Grand Slam
-  { move = "who00750", level = 43 },                        # Frosticle
-  { move = "who00670", level = 43 },                        # Pyrokinetic
-  { move = "whd00790", level = 60 },                        # Ozone Flayer
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00120", level = 1 },                         # Thunderbird
-]
+[edit.model]
+colours = { hair = "#864F77", face = "#ECB990", iris = "#1A1A1A", skin = "#ECB990" }
 
-[[edit.cards]]
-id = "c04000860_5000"  # MF/DF · wind
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 262, control = 217, technique = 266, pressure = 200, physical = 207, intelligence = 203, agility = 162, freedom = 135 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04000860_5000"
-hair = "#864F77"
-face = "#ECB990"
-iris = "#1A1A1A"
-skin = "#ECB990"
+[edit.skills]
+techniques = {
+  "VR.Technique.Grand_Slam" = 1,
+  "VR.Technique.Frosticle" = 43,
+  "VR.Technique.Pyrokinetic" = 43,
+  "VR.Technique.Ozone_Flayer" = 60,
+}
+spirit = { "VR.Keshin.Thunderbird" = 1 }

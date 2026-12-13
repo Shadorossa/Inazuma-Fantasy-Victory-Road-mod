@@ -12,7 +12,7 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   ROWS = @crc:vs01_21_room_setting_button@,
   BUTTON = @crc:vs01_49_soccer_game_option_list_button@,
   BLACKBG = @crc:cmn02_01_blackbg@,
-  HIDDEN_UNDER_LISTS = 2296367164 --[[the layer the retail settings hide while one of their lists is open]],
+  HIDDEN_UNDER_LISTS = @crc:cmn05_01_cursor@ --[[the layer the retail settings hide while one of their lists is open]],
   SUB_WINDOW = @crc:sub_window@,
   GUIDE = @crc:mainmenu01_06_base_button_guide_right@,
   -- functions of the menu's input rows (enjoy_team_select_menu_setting)
@@ -20,13 +20,13 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   FN_CLOSE = 147259571 --[[the settings rows' Back]],
   -- the rows: 0 difficulty, 1 music, 2 commentator (the window copy holds three; the layer's fourth instance stays hidden)
   ROW_DIFFICULTY = 0, ROW_MUSIC = 1, ROW_COMMENTATOR = 2, ROW_COUNT = 3,
-  ROW_TRACES = { 3035072717, 770627959, 1525279201 } --[[the window's attach rows of rows 0-2 (win05_43)]],
-  ROW_ATLAS = 4231227197, ICON_MESH = 162950643, TITLE_MESH = 1065353421, HIDDEN_ICON_MESH = 4171977300,
-  ROW_SPRITES = { [0] = { title = 895231887 }, [1] = { icon = 261636109, title = 1814078644 }, [2] = { icon = 3650338596, title = 3486411817 } },
+  ROW_TRACES = { @crc:atc_list01@, @crc:atc_list02@, 1525279201 } --[[the window's attach rows of rows 0-2 (win05_43)]],
+  ROW_ATLAS = 4231227197, ICON_MESH = @crc:icon_stadium01@, TITLE_MESH = @crc:gtxt_stadium01@, HIDDEN_ICON_MESH = @crc:_icon_list01@,
+  ROW_SPRITES = { [0] = { title = @crc:gtxt_difficulty01@ }, [1] = { icon = @crc:icon_bgm01@, title = @crc:gtxt_bgm01@ }, [2] = { icon = @crc:icon_commentator01@, title = @crc:gtxt_commentator01@ } },
   TEXT_ON = @crc:_text_list01_on@, TEXT_OFF = @crc:_text_list01_off@,
-  TEXT_SHOWN = 4203144987 --[[the rows' text param the retail settings set off at setup]],
+  TEXT_SHOWN = @crc:_pos_arrow01@ --[[the rows' text param the retail settings set off at setup]],
   CURSOR = @crc:cursor@, FOCUS_ANIME = @crc:Focus@, FOCUS_STYLE = @crc:button@,
-  BUTTON_TEXTS = { [931545948] = 2194252467, [3705682548] = 2194252467, [35543929] = 838342969, [2547086891] = 1467851134 } --[[node -> text id of the top bar button (retail «Ajustes» and its key)]],
+  BUTTON_TEXTS = { [@crc:_text_list01_on@] = 2194252467, [@crc:_text_list01_off@] = 2194252467, [@crc:_text_btn01_on@] = 838342969, [@crc:_text_btn01_off@] = 1467851134 } --[[node -> text id of the top bar button (retail «Ajustes» and its key)]],
   -- draw priorities of the retail settings
   PRIORITY_ROWS = 841, PRIORITY_BUTTON = 845, PRIORITY_DIM = 839, PRIORITY_DIM_LIST = 842,
   ROW_PRIORITY = 2628464193 --[[(layer, instance, priority): a row's draw priority]],
@@ -37,17 +37,17 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   LIST_ROW_TEXT = 2315959435 --[[(row, text): a sub window row's text]], LIST_CHECK = 628044124 --[[(row, on): a row's check mark]],
   LIST_CHECK_ROW = 3497892782 --[[(locator, row, sub window) -> the row's check index]],
   WINDOWS = {
-    difficulty = { size = nil, kind = 12, title = 895231887, x = 1282, y = -373, locator = 118161610, checks = 224873246 },
-    list = { size = 9, kind = 15, x = 1189, y = -217, locator = 3620912440, checks = 3307470771 },
+    difficulty = { size = nil, kind = 12, title = @crc:gtxt_difficulty01@, x = 1282, y = -373, locator = @crc:win05_11_sub_list_locator_15@, checks = @crc:win05_02_sub_list_item15@ },
+    list = { size = 9, kind = 15, x = 1189, y = -217, locator = @crc:win05_29_sub_list_locator@, checks = @crc:win05_30_sub_list_item@ },
   },
   -- the game's option lists (GetSoccerGameOptionBgmList / ...CommentatorList of the 1 vs 1 settings)
   OPTION_LIST = 1728212244, OPTION_LIST_LAYER = @crc:vs01_41_enjoy_team_select_background@, LIST_MUSIC = 0, LIST_COMMENTATOR = 2,
   BGM_PARAM = 3719107796 --[[(0, BGM id) -> ok, its name param]], BGM_NAME = 3936989877 --[[(name param) -> the BGM's name]],
-  BGM_DEFAULT_NAME = 240662384 --[[the name param of «the stadium's music»]],
+  BGM_DEFAULT_NAME = @crc:bgm_name_default@ --[[the name param of «the stadium's music»]],
   COMMENTATOR_PARTS = 4140810648 --[[(0 / 1 / 2, id) -> the commentator's people]], PERSON_NAME = 523676951,
   COMMENTATOR_RANDOM_TEXT = 1901043752,
   MUSIC_RANDOM_TEXT = "VictoryRoadDeluxe.battle_bay_run_music_random",
-  CLOSE_SOUND = 202039849, SE_REFUSED = @crc:sy0003@,
+  CLOSE_SOUND = @crc:sy0006@, SE_REFUSED = @crc:sy0003@,
   SETTINGS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS@,
   SETTINGS_SET = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_SET@,
   TAKE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_TAKE@,
@@ -428,22 +428,11 @@ function VictoryRoadDeluxe.battle_bay_run_settings_button(on)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, VictoryRoadDeluxe.battle_bay_run_settings.BUTTON, 0, on)
 end
 
+-- The key guide shows no «Ajustes» (owner 2026-12-09: the Campaign, Tournament and League team pick keeps the game's
+-- own guide); Y / V and the top bar button still open the window.
 if VRFW.footer_prompts ~= nil then
-  VRFW.footer_prompts.add({
-    name = "VictoryRoadDeluxe.battle_bay_run_settings",
-    menu = "enjoy_team_select_menu_campaign",
-    text = VictoryRoadDeluxe.battle_bay_run_settings.BUTTON_TEXTS[931545948],
-    icon = VRFW.menu_keys.GLYPH_FUNC3,
-    command = @crc:CMD_FUNC3@,
-    order = 90,
-    mouse = false,   -- the mouse clicks the button on the top bar itself
-    when = function()
-      local roster = VictoryRoadDeluxe.battle_bay_roster
-      return VictoryRoadDeluxe.battle_bay_run_settings_free() and (roster == nil or roster.guide_on == true)
-    end,
-  })
-  -- The mouse row of the team pick drops the game's Accept too: a click on a crest picks it. In mouse mode the row's
-  -- buttons are wider and the right-aligned row grew over the screen's own line (docs/framework/footer-prompts.md §6.5).
+  -- The mouse row of the team pick drops the game's Accept: a click on a crest picks it, and the right-aligned row stays
+  -- clear of the hint on its left (docs/framework/footer-prompts.md §6.5).
   VRFW.footer_prompts.mouse_skip({
     name = "VictoryRoadDeluxe.battle_bay_team_pick_accept",
     menu = "enjoy_team_select_menu_campaign",

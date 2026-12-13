@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Neil_Turner@Victory_Road"
+tags = ["striker", "cannon"]
+
+[edit.base]
+birthday = { month = 11, day = 20 }
+
+[edit.model]
+colours = { hair = "#D18A81", face = "#F2C5A6", iris = "#000000", skin = "#F2C5A6" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 250, control = 286, technique = 293, pressure = 165, physical = 193, intelligence = 225, agility = 171, freedom = 38 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Touch" = 13,
+  "VR.Technique.RC_Shot" = 20,
+  "VR.Technique.Utter_Gutsiness_Bat" = 30,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Frozen Fire Tornado",
+  es = "Tornado de fuego helado",
+  fr = "Tornade de feu glacé",
+  de = "Eisfeuer-Tornado",
+  it = "Tornado di fuoco gelido",
+  pt = "Tornado de fogo gelado",
+  ja = "氷炎の竜巻",
+  zh_hans = "冰焰龙卷",
+  zh_hant = "冰焰龍捲",
+}
+effects = { kick = "+6%", if = { ball = { element = "fire", tag = "striker" } } }

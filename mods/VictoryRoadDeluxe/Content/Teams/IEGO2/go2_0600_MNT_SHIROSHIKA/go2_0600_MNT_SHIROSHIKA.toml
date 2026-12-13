@@ -1,92 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_0600_bb"
 name_text = "mnt_shiroshika"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s69g001b"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s69g001b", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_0600"]
-roster = "exact"
+stadium_fallback = "VR.Stadium.Paddy_Ridge_2"
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Paddy_Ridge_2", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Mnt_Shiroshika"]
 description = 0
-formation = "ie1_0900_formation"
-kit = "GO2_shiroshikagumi"
-emblem = "em050204"
-tactics = ["wht30180", "wht30190", "wht30210"]
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
+kit = "VR.Kit.White_Deer"
+emblem = "VR.Crest.White_Deer"
+tactics = ["VR.Technique.Absolute_Barrier", "VR.Technique.Trinity_Force", "VR.Technique.3D_Reflector"]
 skills = []
-stadium = "s69g001b"
+stadium = "VR.Stadium.Paddy_Ridge_2"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
-
-[[add.member]]
-card = "c05021010"
-moves = { whk01080 = 1, whk01070 = 1, whk00800 = 1, wkk00170 = 1 }  # Dust Devil, Jumping Whack, Shadow Catch, Lot
-
-[[add.member]]
-card = "c05021020"
-moves = { whd01100 = 1, whd00500 = 1, who01010 = 1, whd00640 = 1 }  # Okehazama Ravine, Whirlwind Force, Swallow Counter, Vac Attack
-
-[[add.member]]
-card = "c05021030"
-moves = { whd01100 = 1, who00170 = 1, whs02090 = 1 }  # Okehazama Ravine, Mole Fake, Accelerator Gears
-
-[[add.member]]
-card = "c05021040"
-moves = { whd01100 = 1, whs02500 = 1, whs02050 = 1, whs00270 = 1 }  # Okehazama Ravine, Tusk Force, Matchlock Bullet, Utter Gutsiness Bat
-
-[[add.member]]
-card = "c05021050"
-moves = { who01010 = 1, whd00720 = 1, whd01080 = 1 }  # Swallow Counter, Mystifying Mist, Overnight Fortress
-
-[[add.member]]
-card = "c05021060"
-moves = { who01010 = 1, whd00500 = 1, who00020 = 1, who00530 = 1 }  # Swallow Counter, Whirlwind Force, Flurry Dash, Wind God's Dance
-
-[[add.member]]
-card = "c05021070"
-moves = { who01010 = 1, whs02040 = 1, whd01080 = 1, whs02050 = 1 }  # Swallow Counter, Ephemeral Boost, Overnight Fortress, Matchlock Bullet
-
-[[add.member]]
-card = "c05021080"
-moves = { who01010 = 1, whd00740 = 1, who01160 = 1, whs01500 = 1 }  # Swallow Counter, Runaway Train, Burning Bomb, Katana Kick
-
-[[add.member]]
-card = "c05021090"
-moves = { who01010 = 1, whs02050 = 1, who00670 = 1, who00140 = 1 }  # Swallow Counter, Matchlock Bullet, Pyrokinetic, Bewildered
-
-[[add.member]]
-card = "c05021100"
-captain = true
-moves = { whs02050 = 1, who01010 = 1, whd00500 = 1, whs01720 = 1, wko00640 = 1 }  # Matchlock Bullet, Swallow Counter, Whirlwind Force, Elemental Destroyer, Sickle Weasel
-
-[[add.member]]
-card = "c05021110"
-moves = { whs02050 = 1, whs01500 = 1, whs02220 = 1 }  # Matchlock Bullet, Katana Kick, Chrysanthemum Katana
-
-[[add.member]]
-card = "c05021120"
-moves = { whk01080 = 1, who00140 = 1, whs01670 = 1, whk00130 = 1 }  # Dust Devil, Bewildered, White Hurricane, Wood Chopper
-
-[[add.member]]
-card = "c05021130"
-moves = { who01010 = 1, whd01080 = 1, whd01100 = 1 }  # Swallow Counter, Overnight Fortress, Okehazama Ravine
-
-[[add.member]]
-card = "c05021140"
-moves = { who00020 = 1, whd00500 = 1, whd00640 = 1 }  # Flurry Dash, Whirlwind Force, Vac Attack
-
-[[add.member]]
-card = "c05021150"
-moves = { whs02050 = 1, who00140 = 1, who01010 = 1 }  # Matchlock Bullet, Bewildered, Swallow Counter
-
-[[add.member]]
-card = "c05021160"
-moves = { whs02050 = 1, who00020 = 1, whd00500 = 1, who00840 = 1 }  # Matchlock Bullet, Flurry Dash, Whirlwind Force, Rising Dragon
-
-[[add.member]]
-slot = 19
-card = "c11805010"
-number = 0
+captain = "VR.Character.Taian_Inaba@GO2"
+members = [
+  { card = "VR.Character.Norimaru_Gazen@GO2", techniques = { "VR.Technique.Dust_Devil" = 1, "VR.Technique.Jumping_Whack" = 1, "VR.Technique.Shadow_Catch" = 1, "VR.Keshin.Lot" = 1 } },
+  { card = "VR.Character.Sokichi_Kitagami", techniques = { "VR.Technique.Okehazama_Ravine" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Vac_Attack" = 1 } },
+  { card = "VR.Character.Hoichiro_Ashiguro", techniques = { "VR.Technique.Okehazama_Ravine" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Hanbee_Yabe", techniques = { "VR.Technique.Okehazama_Ravine" = 1, "VR.Technique.Tusk_Force" = 1, "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1 } },
+  { card = "VR.Character.Ikkatsu_Kano", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Overnight_Fortress" = 1 } },
+  { card = "VR.Character.Denbee_Asama", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Ginji_Santetsu", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Ephemeral_Boost" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Matchlock_Bullet" = 1 } },
+  { card = "VR.Character.Denrai_Ochimura", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Runaway_Train" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Katana_Kick" = 1 } },
+  { card = "VR.Character.Senji_Kudo", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bewildered" = 1 } },
+  { card = "VR.Character.Taian_Inaba@GO2", techniques = { "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Elemental_Destroyer" = 1, "VR.Keshin.Sickle_Weasel" = 1 } },
+  { card = "VR.Character.Korin_Maebayashi", techniques = { "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Katana_Kick" = 1, "VR.Technique.Chrysanthemum_Katana" = 1 } },
+  { card = "VR.Character.Mikimaru_Ujiki", techniques = { "VR.Technique.Dust_Devil" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.White_Hurricane" = 1, "VR.Technique.Wood_Chopper" = 1 } },
+  { card = "VR.Character.Doshin_Yomoyama", techniques = { "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Okehazama_Ravine" = 1 } },
+  { card = "VR.Character.Tenkei_Yazu", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Vac_Attack" = 1 } },
+  { card = "VR.Character.Hokuro_Ayabe", techniques = { "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Swallow_Counter" = 1 } },
+  { card = "VR.Character.Kaburo_Hayama", techniques = { "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Rising_Dragon" = 1 } },
+  { card = "VR.Character.Bete_Noire@GO2", slot = 19, number = 0 },
+]

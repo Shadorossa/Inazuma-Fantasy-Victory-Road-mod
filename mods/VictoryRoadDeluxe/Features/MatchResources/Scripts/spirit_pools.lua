@@ -214,6 +214,9 @@ local function reset_match()
   Records.flush()
 end
 
+-- The sender of the HUD parts' feed (defined with the feed below); start() calls it once the pools know their parts.
+local publish_parts
+
 -- Starts the pools once the services answer; true when they run.
 local function start()
   if started then return Pools.any() end
@@ -224,6 +227,7 @@ local function start()
     return false
   end
   started = true
+  publish_parts()
   if not Pools.any() then
     info("keshin and totem points are off: keshin, armours and totems run on the game's time")
     return false
@@ -457,19 +461,6 @@ function VictoryRoadDeluxe.Points.PegInfo(aura)
   return true, Pools.is_totem(pool_aura) and 2 or 1, math.floor(pool.max + 0.5), math.floor(pool.move_cost + 0.5), armour_moves_free and 1 or 0
 end
 
--- Whether the PEG, SP and PE pools run.
-local function active_parts()
-  start()
-  local ok, stamina = pcall(VRFW.resource.max, VRFW.resource.ROLES.stamina)
-  return Pools.on(Pools.KESHIN), Pools.on(Pools.TOTEM), ok and stamina ~= nil
-end
-
--- Command: which pools run: ok, PEG, SP, PE.
-function VictoryRoadDeluxe.Points.ActiveParts()
-  local peg, sp, pe = active_parts()
-  return true, peg and 1 or 0, sp and 1 or 0, pe and 1 or 0
-end
-
 -- The crc of every layer name of [config.hud_hidden_layers] list `key`, read once per list.
 local layer_lists = {}
 local function layer_ids(key)
@@ -485,26 +476,23 @@ local function layer_ids(key)
   return layer_lists[key]
 end
 
--- The match without hyper states (row «Hipertécnicas» off): the flag Rules/Behaviours/no_hyper.toml sets at each
--- match start. Known once this script saw the match start (before it, the flag of the match is not decided yet).
+-- The match without hyper states (row «Hipertécnicas» off): the flag Content/Techniques/Hypertechniques/no_hyper.toml sets at each
+-- match start (its rules run before this script's handlers of the same trigger).
 local NO_HYPER_FLAG = "VictoryRoadDeluxe.no_hyper"
 local match_seen = false
-VRFW.on("match:start", function()
-  match_seen = true
-  return nil
-end)
-VRFW.on("match:end", function()
-  match_seen = false
-  return nil
-end)
 
--- Command: the match HUD layers to keep hidden, as true and their crcs; false when none. While the three pools all
--- run, the hyper gauge layers (they pay every cost it paid); in a match without hyper states, the layers of
--- `no_hyper_layers` too (the hyper gauge and the aura slot guide: no form starts). Nothing (ask again) until the
--- match start decided the match's flag.
-function VictoryRoadDeluxe.Points.HudHiddenLayers()
-  if not match_seen then return nil end
-  local out, seen = {}, {}
+-- The menu feed of the match HUD's parts (VRFW.menu_feed, docs/framework/menu-event.md «Menu feeds»): PEG, SP and PE
+-- on (1 / 0), then the crc of every match HUD layer to keep hidden (graft victoryroaddeluxe_points_hyper_gauge): the
+-- hyper gauge layers of `hidden_layers` while the three pools all run (they pay every cost it paid), the layers of
+-- `no_hyper_layers` too in a match without hyper states (no form starts). Sent once per match, when the match started
+-- and the pools know which parts run; cleared at the match end.
+local PARTS_FEED = "VictoryRoadDeluxe.points_hud_parts"
+
+publish_parts = function()
+  if not (match_seen and started) then return end
+  local ok, stamina = pcall(VRFW.resource.max, VRFW.resource.ROLES.stamina)
+  local peg, sp, pe = Pools.on(Pools.KESHIN), Pools.on(Pools.TOTEM), ok and stamina ~= nil
+  local out, seen = { peg and 1 or 0, sp and 1 or 0, pe and 1 or 0 }, {}
   local function add(ids)
     for _, id in ipairs(ids) do
       if not seen[id] then
@@ -513,12 +501,21 @@ function VictoryRoadDeluxe.Points.HudHiddenLayers()
       end
     end
   end
-  local peg, sp, pe = active_parts()
   if peg and sp and pe then add(layer_ids("hidden_layers")) end
   if (tonumber(VRFW.flag(NO_HYPER_FLAG)) or 0) ~= 0 then add(layer_ids("no_hyper_layers")) end
-  if #out == 0 then return false end
-  return true, table.unpack(out)
+  pcall(VRFW.menu_feed.set, PARTS_FEED, out)
 end
+
+VRFW.on("match:start", function()
+  match_seen = true
+  if started then publish_parts() else start() end
+  return nil
+end)
+VRFW.on("match:end", function()
+  match_seen = false
+  pcall(VRFW.menu_feed.set, PARTS_FEED, nil)
+  return nil
+end)
 
 -- An aura's own move that no running pool pays (a keshin's with the PEG off, a totem's with the SP off, the move a
 -- miximax gives) pays the team's tension through the game's own pay instead of the hyper gauge or nothing

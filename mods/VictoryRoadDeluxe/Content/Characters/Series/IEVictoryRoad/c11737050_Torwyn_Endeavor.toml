@@ -1,90 +1,34 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "torwyn_endeavor"  # Torwyn Endeavor
-
-[edit.moves]
-whd00770 = 13  # Thief's Eye
-who00630 = 30  # Ultra Moon
-who00480 = 38  # Field of Force
-whd00710 = 38  # Duskfall
-
-[[edit.cards]]
-id = "c11737050"  # MF/DF · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
-stats = { kick = 216, control = 242, technique = 234, pressure = 174, physical = 217, intelligence = 201, agility = 188, freedom = 141 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c11737050"
+id = "VR.Character.Torwyn_Endeavor"
 tags = ["brain", "trickster"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#7BC8DA", face = "#FDC0A1", iris = "#1E1F24", skin = "#FDC0A1" }
 
-[[edit.embed.add]]
-id = "c11737050_peripheral_vision"
-blocks = ["ievr_a_holder_forest_team", "ievr_a_stat_self_technique_6", "ievr_a_card_c11737050"]
-icon = "VictoryRoadDeluxe.passive_technique_self_ball"
-caps = ["own_total"]
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 216, control = 242, technique = 234, pressure = 174, physical = 217, intelligence = 201, agility = 188, freedom = 141 }
 
-[[edit.embed.VRFW.Character]]
-character = "c11737050"
-passive = "c11737050_peripheral_vision"
+[edit.skills]
+techniques = {
+  "VR.Technique.Thiefs_Eye" = 13,
+  "VR.Technique.Ultra_Moon" = 30,
+  "VR.Technique.Field_Of_Force" = 38,
+  "VR.Technique.Duskfall" = 38,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.Holder]]
-id = "ievr_a_holder_forest_team"
-trait = "ievr_a_trait_forest"
-side = "team"
-others = false
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ievr_a_card_c11737050"
-passive = "signature_c11737050"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c11737050"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Peripheral Vision[C]\\nWhile a Forest teammate has the ball:\\ntechnique [CPASSIVE01]+6%[C]"
-description.es = "[CPASSIVE01]Visión periférica[C]\\nCuando un compañero de bosque tiene el balón:\\ntécnica [CPASSIVE01]+6 %[C]"
-description.fr = "[CPASSIVE01]Vision Périphérique[C]\\nQuand un coéquipier Forêt a le ballon :\\ntechnique [CPASSIVE01]+6 %[C]"
-description.de = "[CPASSIVE01]Peripheres Sehen[C]\\nWenn ein Wald-Mitspieler den Ball hat:\\nTechnik [CPASSIVE01]+6 %[C]"
-description.it = "[CPASSIVE01]Visione Periferica[C]\\nQuando un compagno Foresta ha palla: tecnica [CPASSIVE01]+6%[C]"
-description.pt = "[CPASSIVE01]Visão Periférica[C]\\nQuando um colega de Floresta tem a bola:\\ntécnica [CPASSIVE01]+6%[C]"
-description.ja = "[CPASSIVE01]周辺視野[C]\\n林属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
-description.zh_hans = "[CPASSIVE01]周边视野[C]\\n林属性的队友持球时：技术[CPASSIVE01]+6%[C]"
-description.zh_hant = "[CPASSIVE01]周邊視野[C]\\n林屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11737050"
-hair = "#7BC8DA"
-face = "#FDC0A1"
-iris = "#1E1F24"
-skin = "#FDC0A1"
+[edit.passive]
+name = {
+  en = "Peripheral Vision",
+  es = "Visión periférica",
+  fr = "Vision Périphérique",
+  de = "Peripheres Sehen",
+  it = "Visione Periferica",
+  pt = "Visão Periférica",
+  ja = "周辺視野",
+  zh_hans = "周边视野",
+  zh_hant = "周邊視野",
+}
+effects = { technique_stat = "+6%", if = { ball = "forest" } }

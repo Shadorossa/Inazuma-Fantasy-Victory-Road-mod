@@ -24,9 +24,6 @@ local STATUS = { OK = 1, REFUSED = 0, BAD_ARGUMENTS = -1, NOT_READY = -2, EXCEPT
 local ROLE = { NONE = 0, COACH = 1, MANAGER = 2, OTHER = 3 }
 -- The badge items of the two roles.
 local BADGE_ITEM = { [ROLE.COACH] = VRFW.crc32("abl_000002"), [ROLE.MANAGER] = VRFW.crc32("abl_000003") }
--- The record's attribute bits of a player created as coach or manager (the game sets them from the place it creates
--- him in, 0xEADE70: 19 coach, 16-18 manager); read only, never written.
-local NATIVE_COACH, NATIVE_MANAGER = 0x10, 0x20
 -- The role medal thresholds (VRFW, docs/framework/role-medal.md): matches a player needs before a medal, and the same
 -- for a player created as staff.
 local MATCHES_REQUIRED = "VRFW.role_medal.matches_required"
@@ -53,7 +50,9 @@ local function layout()
   if fields == nil then
     local found, missing = VRFW.game.fields({
       handle = "CharaData.Handle", attribute = "CharaData.Attribute", badge = "CharaData.Badge",
-      play_count = "CharaData.PlayCount", item = "InventoryRecord.Item", equipped = "InventoryRecord.Equipped",
+      play_count = "CharaData.PlayCount", item = "InventoryRecord.Item",
+      -- the attribute bits of a player created as coach or manager; read only, never written
+      coach = "CharaData.AttributeCoach", manager = "CharaData.AttributeManager",
     })
     if not found then warn("the game profile has no field " .. tostring(missing) .. ": no role can change") end
     fields = found or false
@@ -100,8 +99,9 @@ local function role_of_badge(badge, item)
 end
 
 local function native_role(attribute)
-  if band(attribute, NATIVE_COACH) ~= 0 then return ROLE.COACH end
-  if band(attribute, NATIVE_MANAGER) ~= 0 then return ROLE.MANAGER end
+  local F = layout()
+  if band(attribute, F.coach) ~= 0 then return ROLE.COACH end
+  if band(attribute, F.manager) ~= 0 then return ROLE.MANAGER end
   return ROLE.NONE
 end
 
@@ -121,7 +121,8 @@ local function matches_missing(p, badge, plays, attribute)
     local ok, value = pcall(VRFW.state.get, key)
     return ok and tonumber(value) or 0
   end
-  local native = band(attribute, NATIVE_COACH + NATIVE_MANAGER) ~= 0
+  local F = layout()
+  local native = band(attribute, F.coach + F.manager) ~= 0
   local need = threshold(native and MATCHES_REQUIRED_CREATED or MATCHES_REQUIRED)
   return math.max(0, need - plays)
 end
@@ -157,19 +158,6 @@ local function equip_badge(hdl, item)
   return engine(BADGE_EQUIP, hdl, item)
 end
 
--- Takes badge `badge` off by hand when the engine left it on (its equipped count down by one).
-local function release_by_hand(record, badge)
-  local F = layout()
-  local p = inventory_record(badge)
-  if p then
-    local item, equipped = read("u32", p + F.item), read("u32", p + F.equipped)
-    if (item == BADGE_ITEM[ROLE.COACH] or item == BADGE_ITEM[ROLE.MANAGER]) and equipped and equipped > 0 then
-      write("u32", p + F.equipped, equipped - 1)
-    end
-  end
-  write("u32", record + F.badge, 0)
-end
-
 -- The role of `hdl` after the change, or nil and the status that stopped it. `missing_out` nil: the matches a medal
 -- needs are not asked (the role a team slot gives).
 local function change(hdl, role, missing_out)
@@ -186,8 +174,9 @@ local function change(hdl, role, missing_out)
     local record, left = state(hdl)
     if not record then return nil, STATUS.NO_RECORD end
     if left ~= 0 then
-      warn(string.format("SET_ROLE(%s): the engine left badge %s (item %s); released by hand", hex(hdl), hex(left), hex(item)))
-      release_by_hand(record, left)
+      -- the save is written only through the engine: a medal it kept on stays, and the change is refused
+      warn(string.format("SET_ROLE(%s): the engine left badge %s (item %s) on; role not changed", hex(hdl), hex(left), hex(item)))
+      return nil, STATUS.EXCEPTION
     end
   end
   if p.equip and not equip_badge(hdl, p.equip) then return nil, STATUS.EXCEPTION end
@@ -428,7 +417,9 @@ VRFW.on("match:start_request", function(ev)
   in_match = true
 end)
 
-for _, event in ipairs({ "match:end", "mode:leave", "game:reset", "save:slot_load" }) do
+-- save:in_memory: a framework restore replaced the game in memory (a team dock session's end drops its temporary
+-- players, the career's club among them): the medals read before it belong to players who may be gone.
+for _, event in ipairs({ "match:end", "mode:leave", "game:reset", "save:slot_load", "save:in_memory" }) do
   VRFW.on(event, function()
     in_match = false
     if event ~= "match:end" then staffed = nil end

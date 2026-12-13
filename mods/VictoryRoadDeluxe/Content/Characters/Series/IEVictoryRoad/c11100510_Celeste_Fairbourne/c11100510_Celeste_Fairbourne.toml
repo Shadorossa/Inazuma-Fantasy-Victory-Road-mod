@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Celeste_Fairbourne"
+tags = ["striker", "divine"]
+
+[edit.model]
+colours = { hair = "#EAE2A4", face = "#FEE1D1", iris = "#9C887D", skin = "#FDE1D1" }
+
+[edit.param]
+stats = { kick = 266, control = 244, technique = 212, pressure = 176, physical = 211, intelligence = 182, agility = 182, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Divine_Arrows" = 20,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Dance_On_Air" = 30,
+  "VR.Technique.Angel_Ball" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Feathers of the Sky",
+  es = "Plumas del cielo",
+  fr = "Plumes du Ciel",
+  de = "Federn des Himmels",
+  it = "Piume del Cielo",
+  pt = "Penas do Céu",
+  ja = "天の羽根",
+  zh_hans = "天空之羽",
+  zh_hant = "天空之羽",
+}
+element = "wind"
+effects = { technique_power = "+12%", if = { technique = ["VR.Technique.Angel_Ball", "VR.Technique.Divine_Arrows"], third = "last" } }

@@ -1,6 +1,5 @@
 type = "VRFW.Game.Table"
 read_order = "Chronicle"
-schema = 1
 game_path = "gamedata/soccer/soccer_opponent_info"
 
 [[VRFW.Game.TableKeyed]]
@@ -9,68 +8,68 @@ key_columns = ["battleId"]
 
 [[VRFW.Game.TableKeyed.add]]  # Umbrella, after Inazuma Kids FC
 key = "vrfw_node_ie1_umbrella"
-from = "fbtl_cro01_020_010"
-after = "fbtl_cro01_020_010"
+from = "VR.Match.Inazuma_Kids_FC@IE1"
+after = "VR.Match.Inazuma_Kids_FC@IE1"
 
 [[VRFW.Game.TableKeyed.add]]  # Street Sally's, after Brain
 key = "vrfw_node_ie1_sallys"
-from = "fbtl_cro01_050_010"
-after = "fbtl_cro01_050_010"
+from = "VR.Match.Brainwashing@IE1"
+after = "VR.Match.Brainwashing@IE1"
 
 [[VRFW.Game.TableKeyed.add]]  # Mar de Árboles, a copy of Emperadores Oscuros's row
 key = "vrfw_node_ie2_forest"
-from = "fbtl_cro02_200_010"
-after = "fbtl_cro02_200_010"
+from = "VR.Match.Dark_Emperors"
+after = "VR.Match.Dark_Emperors"
 
 [[VRFW.Game.TableKeyed.set]]  # Jovenes Inazuma: listed once its route node ie2_young_inazuma is cleared (the list has no piece rule for this game)
-key = "fbtl_free_001"  # GetGlobalBitFlag(VictoryRoadDeluxe.NodeWin.ie2_young_inazuma) == 1: route node ie2_young_inazuma cleared (its WinFlag; until 2026-11-25 the stale crc of ChronicleDeluxe.ChainWin.ie2_marytimes.m01, never set)
+key = "VR.Match.Young_Inazuma"  # GetGlobalBitFlag(VictoryRoadDeluxe.NodeWin.ie2_young_inazuma) == 1: route node ie2_young_inazuma cleared (its WinFlag; until 2026-11-25 the stale crc of ChronicleDeluxe.ChainWin.ie2_marytimes.m01, never set)
 cells = { cond1 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond2 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond3 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond4 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=" }
 
 [[VRFW.Game.TableKeyed.delete]]  # Royal Academy, the first match
-key = "fbtl_cro01_010_010"
+key = "VR.Match.Royal_Academy_Is_Here"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro02_140_010"  # (teams/90_rules/free_match.toml [[VRFW.FreeMatchRival]])
+key = "VR.Match.Advanced_Epsilon"  # (teams/90_rules/free_match.toml [[VRFW.FreeMatchRival]])
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro03_010_010"
+key = "VR.Match.Team_Jude"
 
 [[VRFW.Game.TableKeyed.delete]]  # IE3: Raimon equipo B
-key = "fbtl_cro03_190_010"
+key = "VR.Match.Graduation_Team_B"
 
 [[VRFW.Game.TableKeyed.delete]]  # Victory Road: Tormenta cortante
-key = "fbtl_cro12_040_020"
+key = "VR.Match.Tearing_Tempest_Free_Match"
 
 [[VRFW.Game.TableKeyed.delete]]  # Victory Road: Hojas espinosas
-key = "fbtl_cro12_050_020"
+key = "VR.Match.Leaf_Lacerators_Free_Match"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro12_060_020"
+key = "VR.Match.Molten_Maelstrom_Free_Match"
 
 [[VRFW.Game.TableKeyed.delete]]  # Victory Road: Aplastarocas
-key = "fbtl_cro12_070_020"
+key = "VR.Match.Stone_Smashers_Free_Match"
 
   # the IE2 tab keeps only the new Raimon at its top
 [[VRFW.Game.TableKeyed.delete]]  # IE2: Raimon (the retail game in the middle of the tab)
-key = "fbtl_cro02_170_010"
+key = "VR.Match.Raimon@IE2"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro05_040_010"
+key = "VR.Match.Japan_United"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro05_070_010"
+key = "VR.Match.Imagawas_Ire"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro05_110_010"
+key = "VR.Match.Zanarks_Domain_The_Men_Who_Create_Eras"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro05_140_010"
+key = "VR.Match.Knights_Of_The_Round_Table"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro05_150_010"
+key = "VR.Match.Perfect_Cascade_Terrifying_Mode_Change"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro06_010_010"
+key = "VR.Match.Royal_Academy@GO3"
 
 [[VRFW.Game.TableKeyed.delete]]
-key = "fbtl_cro07_020_010"
+key = "VR.Match.Polestar_Academy_Devil_Of_The_Pitch"

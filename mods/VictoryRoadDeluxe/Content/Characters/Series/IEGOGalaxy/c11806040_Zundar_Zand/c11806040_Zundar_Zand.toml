@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Zundar_Zand"
+tags = ["captain", "cannon"]
+
+[edit.model]
+colours = { hair = "#AAAEB5", face = "#D2C3A5", iris = "#645B56", skin = "#D2C3A5" }
+
+[edit.param]
+stats = { kick = 282, control = 240, technique = 216, pressure = 197, physical = 185, intelligence = 205, agility = 207, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ozone_Flayer" = 1,
+  "VR.Technique.Spinning_Shot" = 13,
+  "VR.Technique.Sonic_Shot" = 30,
+  "VR.Technique.Plasma_Ball" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Step by Step",
+  es = "Paso a paso",
+  fr = "Pas à pas",
+  de = "Schritt für Schritt",
+  it = "Passo dopo passo",
+  pt = "Passo a passo",
+  ja = "一歩ずつ",
+  zh_hans = "步步为营",
+  zh_hant = "步步為營",
+}
+effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "teammate" }, stack = { max = 3, per = "half" } }
+caps = ["own_total", "own_open"]

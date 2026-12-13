@@ -1,29 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c11200010"  # Mary Times Eleven
+id = "VR.Character.Mary_Times_Eleven@Victory_Road"
 
-[edit.moves]
-whk00750 = 1  # Fingers of Gaia
-whk00570 = 1  # Flash Upper
-whk00510 = 42  # Hammer of Fury
-whk01720 = 52  # Super God Hand
+[edit.model]
+colours = { hair = "#D5E58A", face = "#C38C77", iris = "#66947D", skin = "#C38C77" }
 
-[[edit.cards]]
-id = "c11200010"  # GK/MF · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 228, control = 198, technique = 194, pressure = 197, physical = 282, intelligence = 192, agility = 238, freedom = 146 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11200010"
-hair = "#D5E58A"
-face = "#C38C77"
-iris = "#66947D"
-skin = "#C38C77"
+[edit.skills]
+techniques = {
+  "VR.Technique.Fingers_Of_Gaia" = 1,
+  "VR.Technique.Flash_Upper" = 1,
+  "VR.Technique.Hammer_Of_Fury" = 42,
+  "VR.Technique.Super_God_Hand" = 52,
+}

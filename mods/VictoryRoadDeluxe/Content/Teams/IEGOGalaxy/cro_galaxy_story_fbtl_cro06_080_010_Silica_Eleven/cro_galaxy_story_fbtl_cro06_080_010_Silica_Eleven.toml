@@ -1,96 +1,17 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0800"
-key = "evt_te_916857"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_080_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01230 = 90, whd01300 = 114, whk00750 = 141 }  # Sand Blaster, Under Miner, Fingers of Gaia
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01300 = 96, who01210 = 114, who00990 = 128, whd01290 = 140 }  # Under Miner, Major Miner, Bungee Ball Burst, Warsaw
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01350 = 92, who01180 = 132 }  # Rock Hammer, Desert Drift
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01300 = 92, who01210 = 105, whd01240 = 137 }  # Under Miner, Major Miner, Trina Tumble
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01300 = 97, whk01230 = 114, whd00910 = 134 }  # Under Miner, Sand Blaster, Wall of Atlantis
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01300 = 97, who01150 = 119, whd01290 = 140 }  # Under Miner, Menacing Glare, Warsaw
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02520 = 92, who01210 = 100, whs00650 = 116, whs00430 = 132 }  # Dust Javelin, Major Miner, Gungnir, Dark Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01210 = 95, whs02520 = 107, whd01300 = 130, whs02110 = 143 }  # Major Miner, Dust Javelin, Under Miner, Falling Planet
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02520 = 94, who01210 = 104, whs01600 = 117, whs02120 = 139 }  # Dust Javelin, Major Miner, Dinosaur Roar, Twin Sun Smash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02520 = 97, who01210 = 107, whs01530 = 115, whs02070 = 131 }  # Dust Javelin, Major Miner, Warhead, Gigaton Head
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02520 = 95, who01210 = 99, whs01750 = 116, whs00960 = 135 }  # Dust Javelin, Major Miner, Dragon's Tail, Tiger Drive
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01300 = 95, whs02520 = 114, who01210 = 130, who00780 = 139 }  # Under Miner, Dust Javelin, Major Miner, Blast Mine
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_080_010"
-
-[[edit.member]]
-slot = 2
-patch = true
-moves = { whd01350 = 92, who01180 = 132 }  # Rock Hammer, Desert Drift
-aura = "wsd000170"
-
-[[edit.member]]
-slot = 7
-patch = true
-moves = { who01210 = 95, whs02520 = 107, whd01300 = 130, whs02110 = 143 }  # Major Miner, Dust Javelin, Under Miner, Falling Planet
-aura = "wso000060"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs02520 = 97, who01210 = 107, whs01530 = 115, whs02070 = 131 }  # Dust Javelin, Major Miner, Warhead, Gigaton Head
-aura = "wss000070"
+based_on = "VR.Team.Silica_Eleven"
+changes = [
+  { card = "VR.Character.B_Adaen", level = "+0", techniques = { "VR.Technique.Sand_Blaster" = 90, "VR.Technique.Under_Miner" = 114, "VR.Technique.Fingers_Of_Gaia" = 141 } },
+  { card = "VR.Character.G_Ob", level = "+0", techniques = { "VR.Technique.Under_Miner" = 96, "VR.Technique.Major_Miner" = 114, "VR.Technique.Bungee_Ball_Burst" = 128, "VR.Technique.Warsaw" = 140 } },
+  { card = "VR.Character.Ogar_Circes", level = "+0", techniques = { "VR.Technique.Rock_Hammer" = 92, "VR.Technique.Desert_Drift" = 132 }, totem = "VR.Totem.Gandoran" },
+  { card = "VR.Character.N_Ameeb", level = "+0", techniques = { "VR.Technique.Under_Miner" = 92, "VR.Technique.Major_Miner" = 105, "VR.Technique.Trina_Tumble" = 137 } },
+  { card = "VR.Character.A_Ddah", level = "+0", techniques = { "VR.Technique.Under_Miner" = 97, "VR.Technique.Sand_Blaster" = 114, "VR.Technique.Wall_Of_Atlantis" = 134 } },
+  { card = "VR.Character.A_Kra", level = "+0", techniques = { "VR.Technique.Under_Miner" = 97, "VR.Technique.Menacing_Glare" = 119, "VR.Technique.Warsaw" = 140 } },
+  { card = "VR.Character.S_Harqiyah", level = "+0", techniques = { "VR.Technique.Dust_Javelin" = 92, "VR.Technique.Major_Miner" = 100, "VR.Technique.Gungnir" = 116, "VR.Technique.Dark_Tornado" = 132 } },
+  { card = "VR.Character.K_Aran", level = "+0", techniques = { "VR.Technique.Major_Miner" = 95, "VR.Technique.Dust_Javelin" = 107, "VR.Technique.Under_Miner" = 130, "VR.Technique.Falling_Planet" = 143 }, totem = "VR.Totem.Dohma" },
+  { card = "VR.Character.A_Tac", level = "+0", techniques = { "VR.Technique.Dust_Javelin" = 94, "VR.Technique.Major_Miner" = 104, "VR.Technique.Dinosaur_Roar" = 117, "VR.Technique.Twin_Sun_Smash" = 139 } },
+  { card = "VR.Character.S_Haha", level = "+0", techniques = { "VR.Technique.Dust_Javelin" = 97, "VR.Technique.Major_Miner" = 107, "VR.Technique.Warhead" = 115, "VR.Technique.Gigaton_Head" = 131 }, totem = "VR.Totem.Gooma" },
+  { card = "VR.Character.K_Al", level = "+0", techniques = { "VR.Technique.Dust_Javelin" = 95, "VR.Technique.Major_Miner" = 99, "VR.Technique.Dragons_Tail" = 116, "VR.Technique.Tiger_Drive" = 135 } },
+  { card = "VR.Character.R_Adji", level = "+0", techniques = { "VR.Technique.Under_Miner" = 95, "VR.Technique.Dust_Javelin" = 114, "VR.Technique.Major_Miner" = 130, "VR.Technique.Blast_Mine" = 139 } },
+]

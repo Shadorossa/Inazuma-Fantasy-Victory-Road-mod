@@ -1,20 +1,22 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 [[edit]]
-id = "c11908010"  # Martemeli Prestov
-base_row = { voice_bank = "c08090140" }
+id = "VR.Character.Martemeli_Prestov@Orion_2"
 
-[[edit.cards]]
+[edit.base]
+voice = "c08090140"
+
+[edit.cards.market_orion_c11908010_card.param]
 id = "market_orion_c11908010_card"
-from = "c08090140"
+from = "VR.Character.Martemeli_Prestov@Orion"
 rank = 3
 
-[edit.cards.moves]
-whs03040 = 13  # Divine Drive
-whs03120 = 20  # One for All
-who00750 = 30  # Frosticle
-who00630 = 38  # Ultra Moon
-whd00520 = 43  # Frozen Steal
+[edit.cards.market_orion_c11908010_card.skills]
+techniques = {
+  "VR.Technique.Divine_Drive" = 13,
+  "VR.Technique.One_For_All" = 20,
+  "VR.Technique.Frosticle" = 30,
+  "VR.Technique.Ultra_Moon" = 38,
+  "VR.Technique.Frozen_Steal" = 43,
+}

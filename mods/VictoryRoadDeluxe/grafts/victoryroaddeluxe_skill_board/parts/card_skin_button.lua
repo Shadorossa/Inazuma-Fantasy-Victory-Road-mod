@@ -8,7 +8,7 @@
 -- (VRFW.card_skin_menu.open) as the board's action. Its three layers
 -- (the glyph, the label, the small card) hang on the large card with the medal, so their places are in the card's pixels
 -- and the engine carries them with the card. Layout: player_sets_layout.toml [card_skin_button]; layers:
--- Interface/Menus/SkillBoard/player_sets.toml.
+-- Features/SkillBoard/Menus/player_sets.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function card_skin_button_part()
   local S = Board.SETS

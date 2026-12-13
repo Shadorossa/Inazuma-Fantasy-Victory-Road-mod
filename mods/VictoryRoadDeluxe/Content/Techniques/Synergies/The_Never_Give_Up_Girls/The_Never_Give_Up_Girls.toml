@@ -1,0 +1,23 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Never_Give_Up_Girls"
+category = "zone"
+requires = {
+    pool = [
+        "VR.Character.Daisy_Fields@IE2", "VR.Character.Joaquine_Downtown@IE2", "VR.Character.Alexia_Sand",
+        "VR.Character.Rose_Pinkpetal", "VR.Character.Amy_Spires", "VR.Character.Dora_Delight",
+        "VR.Character.Victoria_Vanguard@IE2", "VR.Character.Kerry_Bootgaiter@IE2", "VR.Character.Bela_Bluebells",
+        "VR.Character.Suzette_Hartland@IE2", "VR.Character.Sue_Sparrow", "VR.Character.Dell_Closeout",
+        "VR.Character.Coral_Talent", "VR.Character.Marge_Fielding", "VR.Character.Samantha_Moonlight",
+        "VR.Character.Millie_Moonlight@IE1",
+    ],
+    min = 2,
+}
+effects = {
+    main = [
+        { focus_df = "+8%", if = { zone = "own_half" } },
+        { focus_df = "+3%" },
+    ],
+    secondary = { tension_loss = "-5%" },
+}

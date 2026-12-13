@@ -1,94 +1,77 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_022"  # index number 22, retail row c11908330_notplayer
-template = "stan_proud"
-row = "c91908330"
-voice = "none"
+id = "Npc_Face_022"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_38"
 short_name_text = "VictoryRoadDeluxe.chara_face_38"
 upper_name_text = "VictoryRoadDeluxe.chara_face_38"
 model = "c11908330_notplayer"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#50526B", face = "#FEC6AD", iris = "#BF876D", skin = "#FEC6AD", zones = { face = "c11908330_face.png", hair = "c11908330_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_022_card"
-from = "c01009560"
+from = "VR.Character.Neville_List"
 rank = 3
 element = "forest"
 position = "df"
 sub_position = "df"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91908330"  # npc_face_022
-hair = "#50526B"
-face = "#FEC6AD"
-iris = "#BF876D"
-skin = "#FEC6AD"
-zones = { face = "c11908330_face.png", hair = "c11908330_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_38"
-text.en = "Unknown Man"
-text.es = "Hombre desconocido"
-text.fr = "Inconnu"
-text.de = "Unbekannter"
-text.it = "Sconosciuto"
-text.pt = "Desconhecido"
-text.ja = "[謎/なぞ]の[男/おとこ]"
-text.zh_hans = "神秘男子"
-text.zh_hant = "神秘男子"
+text = {
+  en = "Unknown Man",
+  es = "Hombre desconocido",
+  fr = "Inconnu",
+  de = "Unbekannter",
+  it = "Sconosciuto",
+  pt = "Desconhecido",
+  ja = "[謎/なぞ]の[男/おとこ]",
+  zh_hans = "神秘男子",
+  zh_hant = "神秘男子",
+}
 
 # Unknown Man: own stats and own passive Unknown Pressure (owner 2026-12-03): in his own half: the rival team's move speed -3 %
+# cards.stats: own stats: the VRD stats of its template card c01009560 with its own shift (+8 pressure, +8 physical, -8 technique, -8 kick)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_022"
+id = "VictoryRoadDeluxe.Character.Npc_Face_022"
+tags = ["mystic"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_022_card"
-growth = "normal"
-stats = { kick = 109, control = 208, technique = 193, pressure = 212, physical = 286, intelligence = 248, agility = 190, freedom = 141 }  # own stats: the VRD stats of its template card c01009560 with its own shift (+8 pressure, +8 physical, -8 technique, -8 kick)
+[edit.param]
+stats = { kick = 109, control = 208, technique = 193, pressure = 212, physical = 286, intelligence = 248, agility = 190, freedom = 141 }
+rank = 0
 
 [edit.passive]
-id = "unknown_pressure"
-name.en = "Unknown Pressure"
-name.es = "Presión desconocida"
-name.fr = "Pression inconnue"
-name.de = "Unbekannter Druck"
-name.it = "Pressione ignota"
-name.pt = "Pressão desconhecida"
-name.ja = "謎の威圧感"
-name.zh_hans = "未知的逼抢"
-name.zh_hant = "未知的逼搶"
-icon = "VictoryRoadDeluxe.passive_speed_rival_zone"
-when = "own_half"
-move_speed = "-3%"
-target = "opponents"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_022"
-tags = ["mystic"]
+name = {
+  en = "Unknown Pressure",
+  es = "Presión desconocida",
+  fr = "Pression inconnue",
+  de = "Unbekannter Druck",
+  it = "Pressione ignota",
+  pt = "Pressão desconhecida",
+  ja = "謎の威圧感",
+  zh_hans = "未知的逼抢",
+  zh_hant = "未知的逼搶",
+}
+effects = { move_speed = "-3%", if = { zone = "own_half" }, to = "rival" }
+caps = ["own_total"]

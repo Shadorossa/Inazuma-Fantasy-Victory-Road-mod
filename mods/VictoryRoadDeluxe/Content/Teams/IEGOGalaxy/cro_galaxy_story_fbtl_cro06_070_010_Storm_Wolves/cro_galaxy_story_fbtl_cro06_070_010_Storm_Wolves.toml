@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0700"
-key = "evt_te_138367"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_070_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01190 = 90, whk00860 = 112, whk00640 = 138 }  # Twist 'n' Clout, All-Star, Capoeira Grab
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01290 = 90, whs00570 = 109, whs00650 = 124 }  # Warsaw, Heel Kick, Gungnir
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01290 = 90, who01200 = 108, whd00730 = 134 }  # Warsaw, Silk Road, Hunter's Net
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01290 = 90, whk01190 = 111, whd00130 = 135 }  # Warsaw, Twist 'n' Clout, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01290 = 90, whd00850 = 119, who00780 = 132 }  # Warsaw, Jumbo Sandwich, Blast Mine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01200 = 90, whd01290 = 108, whs02510 = 125 }  # Silk Road, Warsaw, Gold Rush
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01200 = 90, whd00820 = 113, who00830 = 126, who00080 = 140 }  # Silk Road, Slice and Dice, Fugue Wave, Zigzag Spark
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01200 = 90, whs02510 = 108, who00670 = 123, whs00270 = 133 }  # Silk Road, Gold Rush, Pyrokinetic, Utter Gutsiness Bat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02510 = 90, who01200 = 100, whs02080 = 143 }  # Gold Rush, Silk Road, Disaster Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02510 = 90, whs02460 = 109, whs01510 = 122, whs01630 = 136 }  # Gold Rush, Driving Header, Bouncing Bomb, Brimstone Rain
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02510 = 90, whs01610 = 110, whs02440 = 125, whs00510 = 139 }  # Gold Rush, Sonic Shot, Parkour Power, Meteor Blade
+based_on = "VR.Team.Storm_Wolves"
+changes = [
+  { card = "VR.Character.Aleksei_Karimov", level = "+0", techniques = { "VR.Technique.Twist_N_Clout" = 90, "VR.Technique.All_Star" = 112, "VR.Technique.Capoeira_Grab" = 138 } },
+  { card = "VR.Character.Mitya_Eremin", level = "+0", techniques = { "VR.Technique.Warsaw" = 90, "VR.Technique.Heel_Kick" = 109, "VR.Technique.Gungnir" = 124 } },
+  { card = "VR.Character.Yuri_Avelin", level = "+0", techniques = { "VR.Technique.Warsaw" = 90, "VR.Technique.Silk_Road" = 108, "VR.Technique.Hunters_Net" = 134 } },
+  { card = "VR.Character.Sergei_Chernov", level = "+0", techniques = { "VR.Technique.Warsaw" = 90, "VR.Technique.Twist_N_Clout" = 111, "VR.Technique.Spinning_Cut" = 135 } },
+  { card = "VR.Character.Kenja_Jo_Rayev", level = "+0", techniques = { "VR.Technique.Warsaw" = 90, "VR.Technique.Jumbo_Sandwich" = 119, "VR.Technique.Blast_Mine" = 132 } },
+  { card = "VR.Character.Ruslan_Kashimov", level = "+0", techniques = { "VR.Technique.Silk_Road" = 90, "VR.Technique.Warsaw" = 108, "VR.Technique.Gold_Rush" = 125 } },
+  { card = "VR.Character.Leonid_Mirzayev", level = "+0", techniques = { "VR.Technique.Silk_Road" = 90, "VR.Technique.Slice_And_Dice" = 113, "VR.Technique.Fugue_Wave" = 126, "VR.Technique.Zigzag_Spark" = 140 } },
+  { card = "VR.Character.Aaron_Gachinsky", level = "+0", techniques = { "VR.Technique.Silk_Road" = 90, "VR.Technique.Gold_Rush" = 108, "VR.Technique.Pyrokinetic" = 123, "VR.Technique.Utter_Gutsiness_Bat" = 133 } },
+  { card = "VR.Character.Domitri_Sobirov", level = "+0", techniques = { "VR.Technique.Gold_Rush" = 90, "VR.Technique.Silk_Road" = 100, "VR.Technique.Disaster_Strike" = 143 } },
+  { card = "VR.Character.Maxim_Adrov", level = "+0", techniques = { "VR.Technique.Gold_Rush" = 90, "VR.Technique.Driving_Header" = 109, "VR.Technique.Bouncing_Bomb" = 122, "VR.Technique.Brimstone_Rain" = 136 } },
+  { card = "VR.Character.Zafar_Malayev", level = "+0", techniques = { "VR.Technique.Gold_Rush" = 90, "VR.Technique.Sonic_Shot" = 110, "VR.Technique.Parkour_Power" = 125, "VR.Technique.Meteor_Blade" = 139 } },
+]

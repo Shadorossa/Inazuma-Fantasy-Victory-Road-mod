@@ -1,0 +1,6 @@
+type = "VRFW.Hissatsu"
+if_option = "technique_passives"
+
+# The GO version (mountain, no learners in v7.1.2): the same rule if a player gets it.
+
+VRFW.MoveEffect.OnUse = { CooldownRefund = 0.25, Filter = { Team = "own", Element = "same_as_move" } }

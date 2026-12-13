@@ -1,45 +1,15 @@
 type = "VRFW.Team"
-schema = 3
-# The team Equipo de Mister Yi (bb_26_team_zhaojinyun) in every match.
 
-[[edit]]
-id = "bb_26_team_zhaojinyun"
-[[edit.member]]
-patch = true
-moves = { whk01720 = 1, whk01560 = 1, whk01700 = 1, whk01550 = 1, whk01680 = 1, whs03110 = 1 }  # Super God Hand, Diamond Hand, Diamond Arm, Diamond Knuckle, God Hand of Friendship, Super Megaton Head
-[[edit.member]]
-patch = true
-moves = { whs03040 = 1, whs02760 = 1, who01400 = 1, whs03120 = 1 }  # Divine Drive, Golden Gull, Flash Dash, One for All
-[[edit.member]]
-slot = 3
-player = "c08090010"
-number = 9
-loadout = "bb_26_team_zhaojinyun_loadout"
-[[edit.member]]
-patch = true
-moves = { whs03340 = 1, whs03350 = 1, whs03120 = 1, who00630 = 1 }  # Avenging Eagle, Crack Shot, One for All, Ultra Moon
-[[edit.member]]
-patch = true
-moves = { who01400 = 1, whs02770 = 1, whs02760 = 1, whs03090 = 1, whs03280 = 1 }  # Flash Dash, Polar Bear No. 2, Golden Gull, Solar Flex, Last Resort Σ
-[[edit.member]]
-slot = 8
-player = "c07050010"
-number = 10
-loadout = "bb_26_team_zhaojinyun_loadout_2"
-[[edit.member]]
-patch = true
-moves = { whs02880 = 1, whs03250 = 1, whs03100 = 1, whs02870 = 1, whs03330 = 1 }  # Perfect Penguin, Penguin Reckoning, Shark Shooter, Penguin Volley, Emperor Penguin No. 2 feat. Shark
-[[edit.member]]
-player = "c07130010"
-number = 18
-loadout = "bb_26_team_zhaojinyun_loadout_3"
-[[edit.member]]
-slot = 12
-player = "c07070110"
-number = 3
-moves = { whd00020 = 1, who00480 = 1, whs03260 = 1, whs03180 = 1, whs03330 = 1 }  # Killer Slide, Field of Force, Flurry-Go-Round, Beyond the Death Zone, Emperor Penguin No. 2 feat. Shark
-[[edit.member]]
-slot = 15
-player = "c07080010"
-number = 16
-loadout = "bb_26_team_zhaojinyun_loadout_4"
+# The team Equipo de Mister Yi (bb_26_team_zhaojinyun) in every match.
+changes = [
+  { card = "VR.Character.Mark_Evans@Ares", techniques = { "VR.Technique.Super_God_Hand" = 1, "VR.Technique.Diamond_Hand" = 1, "VR.Technique.Diamond_Arm" = 1, "VR.Technique.Diamond_Knuckle" = 1, "VR.Technique.God_Hand_Of_Friendship" = 1, "VR.Technique.Super_Megaton_Head" = 1 } },
+  { card = "VR.Character.Martemeli_Prestov@Orion", techniques = { "VR.Technique.Divine_Drive" = 1, "VR.Technique.Golden_Gull" = 1, "VR.Technique.Flash_Dash" = 1, "VR.Technique.One_For_All" = 1 } },
+  { card = "VR.Character.Alexander_Allegrov@Orion", instead_of = "VR.Character.Byron_Love@Ares", new = true, number = 9, techniques = "bb_26_team_zhaojinyun_loadout" },
+  { card = "VR.Character.Jimmy_Wongfu", techniques = { "VR.Technique.Avenging_Eagle" = 1, "VR.Technique.Crack_Shot" = 1, "VR.Technique.One_For_All" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Sonny_Wright", techniques = { "VR.Technique.Flash_Dash" = 1, "VR.Technique.Polar_Bear_No_2" = 1, "VR.Technique.Golden_Gull" = 1, "VR.Technique.Solar_Flex" = 1, "VR.Technique.Last_Resort_Sigma" = 1 } },
+  { card = "VR.Character.Axel_Blaze@Ares", instead_of = "VR.Character.Caleb_Stonewall@Ares", new = true, number = 10, techniques = "bb_26_team_zhaojinyun_loadout_2" },
+  { card = "VR.Character.Elliot_Ember", techniques = { "VR.Technique.Perfect_Penguin" = 1, "VR.Technique.Penguin_Reckoning" = 1, "VR.Technique.Shark_Shooter" = 1, "VR.Technique.Penguin_Volley" = 1, "VR.Technique.Emperor_Penguin_No_2_Feat_Shark" = 1 } },
+  { card = "VR.Character.Sergi_Hernandez", instead_of = "VR.Character.Alexander_Allegrov@Orion", new = true, number = 18, techniques = "bb_26_team_zhaojinyun_loadout_3" },
+  { card = "VR.Character.Caleb_Stonewall@Ares", instead_of = "VR.Character.Axel_Blaze@Ares", new = true, number = 3, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Flurry_Go_Round" = 1, "VR.Technique.Beyond_The_Death_Zone" = 1, "VR.Technique.Emperor_Penguin_No_2_Feat_Shark" = 1 } },
+  { card = "VR.Character.Byron_Love@Ares", instead_of = "VR.Character.Sergi_Hernandez", new = true, number = 16, techniques = "bb_26_team_zhaojinyun_loadout_4" },
+]

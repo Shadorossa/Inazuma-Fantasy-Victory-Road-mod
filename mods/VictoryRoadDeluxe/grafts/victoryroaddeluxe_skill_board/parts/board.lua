@@ -2,14 +2,18 @@
 -- pickers and the keys. The board itself is the mod's runtime (CMND_VICTORYROADDELUXE_BOARD_*); this part only shows and asks it.
 Board.MENU = @crc:victoryroaddeluxe_skill_board_menu@
 Board.STEM = "victoryroaddeluxe_skill_board_menu"
--- Row 0 is the Spirit / Mix row, rows 1-6 are the six match moves.
-Board.ROWS = 7
-Board.SPIRIT_SLOT = 7
-Board.MIX_SLOT = 8
+-- The card loadout VictoryRoadDeluxe declares (Features/PlayerSets/card_loadout.toml, VRFW.CardLoadout), written in at
+-- build: its last [[add]] entry. Row 0 is the Spirit / Mix row, rows 1..moves are the match moves; SPIRIT_SLOT and
+-- MIX_SLOT are the board slots of the Spirit and the Mix.
+Board.LOADOUT = @CARD_LOADOUT@
+Board.LOADOUT = Board.LOADOUT[#Board.LOADOUT]
+Board.ROWS = Board.LOADOUT.moves + 1
+Board.SPIRIT_SLOT = Board.LOADOUT.spirit_slot
+Board.MIX_SLOT = Board.LOADOUT.mix_slot
 Board.closing = false
 
 local BOARD = {
-  READ = @crc:CMND_VICTORYROADDELUXE_BOARD_READ@,              -- (handle) -> true, open slots, move 1..6, aura, mix | false, reason
+  READ = @crc:CMND_VICTORYROADDELUXE_BOARD_READ@,              -- (handle) -> true, open slots, move 1..moves, aura, mix | false, reason
   SLOT_LEVEL = @crc:CMND_VICTORYROADDELUXE_BOARD_SLOT_LEVEL@,  -- (handle, slot 1..6) -> the player level that opens it
   PLACE = @crc:CMND_VICTORYROADDELUXE_BOARD_PLACE@,            -- (handle, slot 1..8, move | 0) -> ok, reason, the limit the reason names
   RESET = @crc:CMND_VICTORYROADDELUXE_BOARD_RESET@,            -- (handle, slot 1..8) -> ok, reason
@@ -23,7 +27,7 @@ local PICK = {
   -- Set by the list when it hands back a create entry: it stays open, stopped, as the cover of the creation flow.
   COVER = @crc:VictoryRoadDeluxe.board_pick_cover@,
 }
--- The CMD_FUNCTION arguments of the board's keys (Interface/Menus/SkillBoard/menu.toml).
+-- The CMD_FUNCTION arguments of the board's keys (Features/SkillBoard/Menus/menu.toml).
 local KEY = {
   HALF_LEFT = @crc:VictoryRoadDeluxe.board_half_left@,
   HALF_RIGHT = @crc:VictoryRoadDeluxe.board_half_right@,
@@ -133,17 +137,18 @@ local function read_board()
   local answer = table.pack(VRFW.host.command(BOARD.READ, chara))
   shown.chara = chara
   shown.ok = answer[1] == true
-  for i = 1, 6 do
+  local moves = Board.LOADOUT.moves
+  for i = 1, moves do
     shown.moves[i] = shown.ok and unsigned(answer[2 + i] or 0) or 0
   end
-  shown.spirit = shown.ok and unsigned(answer[9] or 0) or 0
-  shown.mix = shown.ok and unsigned(answer[10] or 0) or 0
+  shown.spirit = shown.ok and unsigned(answer[3 + moves] or 0) or 0
+  shown.mix = shown.ok and unsigned(answer[4 + moves] or 0) or 0
   shown.level = tonumber((funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0))) or 0
-  for slot = 1, 6 do
+  for slot = 1, moves do
     shown.levels[slot] = tonumber((VRFW.host.command(BOARD.SLOT_LEVEL, chara, slot))) or 0
   end
   local listed, learn_moves = VRFW.host.command(@crc:CMND_VRFW_CHARACTER_LEARNSET@, chara)
-  for slot = 1, 6 do
+  for slot = 1, moves do
     shown.learned[slot] = listed == true and type(learn_moves) == "table" and unsigned(learn_moves[slot] or 0) or 0
   end
   local halves_read, halves = pcall(Board.spirit_row_halves, chara, shown.level, shown.spirit, shown.mix)
@@ -562,7 +567,7 @@ end
 function Board.medal_moved()
 end
 
--- The layers hung on the large card's free attach point (Interface/Menus/SkillBoard/player_sets.toml [[VRFW.MenuPatch]] attach):
+-- The layers hung on the large card's free attach point (Features/SkillBoard/Menus/player_sets.toml [[VRFW.MenuPatch]] attach):
 -- each attach row's trace is its layer's name, turned on again at every setup of the card.
 local card_pieces = {}
 
@@ -854,8 +859,8 @@ function Board.open_layer(layer, instance)
     -- a row plate shows once it is filled and while its list row shows
     sync_plate(layer, instance)
     return true
-  elseif Board.is_radar_layer(layer) and not Board.radar_shown() then
-    -- the stat radar shows only while the set preview shows it
+  elseif Board.is_radar_layer(layer) then
+    -- the stat radar stays hidden
     funcLuaMenuCommand(MENU_COMMAND.LAYER_VISIBLE, layer, instance, false)
     return true
   elseif layer == GUIDE.LINE_LAYER then
@@ -867,7 +872,7 @@ end
 
 -- The layers hung on the list rows that the script opens itself: the move plates and the Mix half's level lock (row 0
 -- only). Plate instance 0 is the Spirit half's level lock (parts/spirit_row.lua), the other plates are the move rows'.
--- The second and third badge slots over the plates (Interface/Menus/SkillBoard/move_badge_slots.toml) open and close
+-- The second and third badge slots over the plates (Features/SkillBoard/Menus/move_badge_slots.toml) open and close
 -- with the screen (their layer group): opened here by hand they stayed outside the screen's close (2026-12-04).
 local ROW_HUNG_LAYERS = {
   {layer = L_PLATE, first = 0},

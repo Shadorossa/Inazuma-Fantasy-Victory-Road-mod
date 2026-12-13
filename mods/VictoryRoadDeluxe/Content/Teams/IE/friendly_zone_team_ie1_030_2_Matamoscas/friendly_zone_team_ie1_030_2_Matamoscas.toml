@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 2
-roster = "exact"
 name = "Matamoscas"
-[[add.member]]
-card = "c01003540"
-loadout = 0  # Ace Server · GK
-[[add.member]]
-card = "c01008480"
-loadout = 0  # Scot Chopper · DF
-[[add.member]]
-card = "c01008460"
-loadout = 0  # Hale Quinn · DF
-[[add.member]]
-card = "c01003980"
-loadout = 0  # Francis Paine · MF
-[[add.member]]
-card = "c01007650"
-loadout = 0  # Gaston Berry · FW
+members = [
+  { card = "VR.Character.Ace_Server", techniques = "own" },
+  { card = "VR.Character.Scot_Chopper", techniques = "own" },
+  { card = "VR.Character.Hale_Quinn", techniques = "own" },
+  { card = "VR.Character.Francis_Paine", techniques = "own" },
+  { card = "VR.Character.Gaston_Berry", techniques = "own" },
+]

@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Kevin_Dragonfly@GO2"
+tags = ["striker", "beast"]
+
+[edit.base]
+birthday = { month = 5, day = 24 }
+
+[edit.model]
+colours = { hair = "#E28F89", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
+
+[edit.param]
+stats = { kick = 315, control = 277, technique = 290, pressure = 136, physical = 224, intelligence = 192, agility = 165, freedom = 101 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dragon_Crash" = { level = 1, grade = 1 },
+  "VR.Technique.Dragon_Slayer" = 1,
+  "VR.Technique.Wyvern_Crash" = { level = 18, grade = 1 },
+  "VR.Technique.Wyvern_Blizzard" = 32,
+}
+spirit = { "VR.Keshin.Musashi" = 1 }
+
+[edit.passive]
+name = {
+  en = "Wings of the Grown Dragon",
+  es = "Alas del dragón maduro",
+  fr = "Ailes du dragon mûr",
+  de = "Flügel des reifen Drachen",
+  it = "Ali del drago maturo",
+  pt = "Asas do dragão maduro",
+  ja = "成熟した龍の翼",
+  zh_hans = "成龙之翼",
+  zh_hant = "成龍之翼",
+}
+effects = { shot_power = "+4%", per = { who = "VR.Series.IE", max = 4 } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Steady_Stride"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Steady_Stride"

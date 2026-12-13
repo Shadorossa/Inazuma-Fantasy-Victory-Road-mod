@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 2
-roster = "exact"
-name = { all = "The Toe-Pokes", es = "Los Virgueros", fr = "Les Bout-de-Pied", de = "Die Spitzenschützen", it = "I Punta di Piede", pt = "Os Chuteiros", ja = "つま先キッカーズ", zh_hans = "脚尖队", zh_hant = "腳尖隊" }
-[[add.member]]
-card = "c01003860"
-loadout = 0  # Dex Territy · GK
-[[add.member]]
-card = "c03037060"
-loadout = 0  # Preston Digitator · DF
-[[add.member]]
-card = "c03037110"
-loadout = 0  # Cole Tivator · DF
-[[add.member]]
-card = "c01004400"
-loadout = 0  # Peter Malus · MF
-[[add.member]]
-card = "c01004870"
-loadout = 0  # Carl Gnu · FW
+name = {
+  all = "The Toe-Pokes",
+  es = "Los Virgueros",
+  fr = "Les Bout-de-Pied",
+  de = "Die Spitzenschützen",
+  it = "I Punta di Piede",
+  pt = "Os Chuteiros",
+  ja = "つま先キッカーズ",
+  zh_hans = "脚尖队",
+  zh_hant = "腳尖隊",
+}
+members = [
+  { card = "VR.Character.Dex_Territy", techniques = "own" },
+  { card = "VR.Character.Preston_Digitator", techniques = "own" },
+  { card = "VR.Character.Cole_Tivator", techniques = "own" },
+  { card = "VR.Character.Peter_Malus", techniques = "own" },
+  { card = "VR.Character.Carl_Gnu", techniques = "own" },
+]

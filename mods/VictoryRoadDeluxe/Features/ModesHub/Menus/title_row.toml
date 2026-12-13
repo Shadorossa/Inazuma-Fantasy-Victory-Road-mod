@@ -3,7 +3,6 @@ type = "VRFW.Menu"
 # docs/framework/title-row.md). The scene is the way into the game's Competition, Battle Bay and Kizuna Station modes:
 # their cards open them and their sub-entries open their rows, so the main menu's own three buttons for them leave the
 # row and the row closes up around the others.
-schema = 2
 
 [[edit]]
 id = "title_menu_2.upper/vs_mode"
@@ -36,17 +35,17 @@ players = 1
 
 [[add.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.GameModesFlavor"
-text.en = "The game modes your mods add."
-text.es = "Los modos de juego que añaden tus mods."
-text.fr = "Les modes de jeu ajoutés par tes mods."
-text.de = "Die Spielmodi, die deine Mods hinzufügen."
-text.it = "Le modalità di gioco aggiunte dalle tue mod."
-text.pt = "Os modos de jogo que os seus mods adicionam."
-text.ja = "MODで追加されたゲームモード。"
-text.zh_hans = "你的模组添加的游戏模式。"
-text.zh_hant = "你的模組新增的遊戲模式。"
+text = {
+  en = "The game modes your mods add.",
+  es = "Los modos de juego que añaden tus mods.",
+  fr = "Les modes de jeu ajoutés par tes mods.",
+  de = "Die Spielmodi, die deine Mods hinzufügen.",
+  it = "Le modalità di gioco aggiunte dalle tue mod.",
+  pt = "Os modos de jogo que os seus mods adicionam.",
+  ja = "MODで追加されたゲームモード。",
+  zh_hans = "你的模组添加的游戏模式。",
+  zh_hant = "你的模組新增的遊戲模式。",
+}

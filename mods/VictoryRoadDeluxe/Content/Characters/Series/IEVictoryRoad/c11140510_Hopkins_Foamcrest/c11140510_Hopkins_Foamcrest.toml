@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Hopkins_Foamcrest"
+tags = ["wall", "speedster"]
+
+[edit.model]
+colours = { hair = "#395F5F", face = "#DB8E62", iris = "#789797", skin = "#DB8E62" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 209, control = 203, technique = 194, pressure = 223, physical = 258, intelligence = 216, agility = 246, freedom = 146 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Tsunami_Wall" = 13,
+  "VR.Technique.Barrier_Reef" = 20,
+  "VR.Technique.Combustion_Catch" = 30,
+  "VR.Technique.Table_Turner" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Cheering Wall",
+  es = "Muro que anima",
+  fr = "Mur qui encourage",
+  de = "Anfeuernde Mauer",
+  it = "Muro che incoraggia",
+  pt = "Muro que anima",
+  ja = "励ます壁",
+  zh_hans = "鼓舞之墙",
+  zh_hant = "鼓舞之牆",
+}
+effects = { tension = "+2", on = "VR.Event.Save" }
+caps = ["own_total", "own_open"]

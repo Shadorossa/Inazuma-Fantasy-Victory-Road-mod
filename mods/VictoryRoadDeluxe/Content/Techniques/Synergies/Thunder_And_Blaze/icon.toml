@@ -1,0 +1,155 @@
+type = "VRFW.Image"
+atlas = "#/menu/200_icon/30_icon_synergy/icon_synergy_own.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_flame"
+game = "#/menu/200_icon/08_icon_teambuff/icon_teambuff.g4tx"
+sprite = "icon_teambuff08"
+ops = [
+  { op = "alpha_crop" },
+  { op = "fit", box = [46, 46] },
+  { op = "fill", rgb = [238, 92, 28] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_bolt"
+game = "#/menu/200_icon/08_icon_teambuff/icon_teambuff.g4tx"
+sprite = "icon_teambuff15"
+ops = [
+  { op = "alpha_crop" },
+  { op = "fit", box = [26, 26] },
+  { op = "fill", rgb = [255, 222, 40] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_flame_rim"
+from = "syn_thunder_flame"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_flame_ink"
+from = "syn_thunder_flame"
+ops = [{ op = "fill", rgb = [28, 26, 44] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_bolt_ink"
+from = "syn_thunder_bolt"
+ops = [{ op = "fill", rgb = [28, 26, 44] }]
+
+[[VRFW.ImageRecipe]]
+id = "syn_thunder_and_blaze_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [25.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [25.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [25.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 25.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [27.0, 31.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 25.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 31.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 25.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [29.0, 31.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [31.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [31.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [31.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [24.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [24.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [24.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [25.0, 25.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [25.0, 31.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 24.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [26.0, 32.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 24.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [28.0, 32.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 24.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [30.0, 32.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [31.0, 25.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [31.0, 31.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [32.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [32.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_rim", centre = [32.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_thunder_flame_ink", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_thunder_flame", centre = [28.0, 28.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 32.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [28.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [28.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 32.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [26.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [26.0, 32.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [26.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [27.0, 34.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [28.0, 34.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [29.0, 34.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [30.0, 31.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [30.0, 32.0] },
+  { op = "paste", image = "syn_thunder_bolt_ink", centre = [30.0, 33.0] },
+  { op = "paste", image = "syn_thunder_bolt", centre = [28.0, 32.0] },
+]
+
+[[VRFW.ImageTexture]]
+id = "sf11007_picture"
+recipe = "syn_thunder_and_blaze_icon"
+size = [56, 56]
+sprites = [{ id = "sf11007", size = [56, 56] }]

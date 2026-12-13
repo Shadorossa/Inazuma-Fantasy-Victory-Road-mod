@@ -1,0 +1,31 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Scars_Of_Royal_Redux"
+category = "duel"
+name = {
+  en = "Imperial Sovereignty",
+  es = "Soberanía imperial",
+  fr = "Souveraineté impériale",
+  de = "Kaiserliche Souveränität",
+  it = "Sovranità imperiale",
+  pt = "Soberania imperial",
+  ja = "帝国の主権",
+  zh_hans = "帝国主权",
+  zh_hant = "帝國主權",
+}
+requires = {
+    nexus = [
+        "VR.Character.Jude_Sharp@IE1", "VR.Character.Caleb_Stonewall@IE2", "VR.Character.Rex_Remington@GO1",
+        "VR.Character.Joseph_King@Ares", "VR.Character.Syd_Faircrest",
+    ],
+    pool = ["VR.BelongTeam.Royal_Academy", "VR.BelongTeam.Royal_Academy_Redux"],
+    min = 2,
+}
+effects = {
+    main = [
+        { team_df = "+4%" },
+        { team_at_df = "+2%", if = { half = 1 } },
+    ],
+    secondary = { kp = "+2%" },
+}

@@ -1,126 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_1600"
-key = "evt_te_521698"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_180_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 1, whk01070 = 200, whk00800 = 200, whk00900 = 109 }  # Rejection, Jumping Whack, Shadow Catch, Gravity Point
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00640 = 48, who00760 = 200, whd01100 = 99 }  # Vac Attack, Boomerang Bluff, Okehazama Ravine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 48, whd00500 = 200, whd00790 = 98 }  # Whirlpool, Whirlwind Force, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, who00860 = 200, whd01060 = 99 }  # Floral Fiesta, Seal Matrix, Goopy Gloopy Goo
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00720 = 200, who00960 = 200, who00830 = 95 }  # Decoy Deploy, Mystifying Mist, Guided Collide, Fugue Wave
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whs01530 = 200, who00770 = 102 }  # Decoy Deploy, Warhead, Pyroclastic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 89, who00740 = 200, whs01070 = 200, who00850 = 106 }  # Decoy Deploy, Easy Breezy, Odin Sword, Athena's Anthem
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01940 = 1, who00810 = 55, whd00790 = 86, whs02190 = 94 }  # Bouncing Bunny, Dance on Air, Ozone Flayer, Splitting Hares
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whd00970 = 200, whs01540 = 98 }  # Decoy Deploy, Fractal Repeller, Ballista Barrage
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 48, who00960 = 200, whs01630 = 108 }  # Double Helix, Guided Collide, Brimstone Rain
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00600 = 48, whs02330 = 89, who01070 = 70, whd00240 = 92, whs01670 = 114 }  # Legendary Wolf, Double Helix, Decoy Deploy, Land of Ice, White Hurricane
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 1, whk01050 = 200, whk00750 = 94 }  # Rejection, Fist Beam, Fingers of Gaia
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01090 = 48, whk00360 = 200, who00860 = 200, whd01040 = 103 }  # Floral Fiesta, Flower Power, Seal Matrix, Asterocks
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, who00760 = 200, whd00850 = 200, whs01960 = 94 }  # Decoy Deploy, Boomerang Bluff, Jumbo Sandwich, Jurassic Jaws
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, who00170 = 200, who00960 = 200, who00730 = 91 }  # Decoy Deploy, Mole Fake, Guided Collide, Hey Presto
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 48, who00680 = 200, whd00780 = 90, whs00600 = 95 }  # Double Helix, Log Roll, Cyclone Sprint, Legendary Wolf
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_180_010"
-
-[[edit.member]]
-patch = true
-moves = { whk01130 = 1, whk01070 = 200, whk00800 = 200, whk00900 = 109 }  # Rejection, Jumping Whack, Shadow Catch, Gravity Point
-aura = "wkk00790"
-
-[[edit.member]]
-slot = 6
-patch = true
-moves = { who01070 = 89, who00740 = 200, whs01070 = 200, who00850 = 106 }  # Decoy Deploy, Easy Breezy, Odin Sword, Athena's Anthem
-aura = "wkd00420"
-
-[[edit.member]]
-patch = true
-moves = { whs01940 = 1, who00810 = 55, whd00790 = 86, whs02190 = 94 }  # Bouncing Bunny, Dance on Air, Ozone Flayer, Splitting Hares
-aura = "wks00760"
-mix = "wmm00070"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs02330 = 48, who00960 = 200, whs01630 = 108 }  # Double Helix, Guided Collide, Brimstone Rain
-aura = "wko00900"
-
-[[edit.member]]
-patch = true
-moves = { whs00600 = 48, whs02330 = 89, who01070 = 70, whd00240 = 92, whs01670 = 114 }  # Legendary Wolf, Double Helix, Decoy Deploy, Land of Ice, White Hurricane
-aura = "wks00080"
+based_on = "VR.Team.Gahl"
+changes = [
+  { card = "VR.Character.Chitoh@GO2", level = "+0", techniques = { "VR.Technique.Rejection" = 1, "VR.Technique.Jumping_Whack" = 200, "VR.Technique.Shadow_Catch" = 200, "VR.Technique.Gravity_Point" = 109 }, spirit = "VR.Keshin.Loverette" },
+  { card = "VR.Character.Kazach", level = "+0", techniques = { "VR.Technique.Vac_Attack" = 48, "VR.Technique.Boomerang_Bluff" = 200, "VR.Technique.Okehazama_Ravine" = 99 } },
+  { card = "VR.Character.Fumh", level = "+0", techniques = { "VR.Technique.Whirlpool" = 48, "VR.Technique.Whirlwind_Force" = 200, "VR.Technique.Ozone_Flayer" = 98 } },
+  { card = "VR.Character.Gumille", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Seal_Matrix" = 200, "VR.Technique.Goopy_Gloopy_Goo" = 99 } },
+  { card = "VR.Character.Rokah", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Mystifying_Mist" = 200, "VR.Technique.Guided_Collide" = 200, "VR.Technique.Fugue_Wave" = 95 } },
+  { card = "VR.Character.Pinoh", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Warhead" = 200, "VR.Technique.Pyroclastic" = 102 } },
+  { card = "VR.Character.Yurkeh@GO2", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 89, "VR.Technique.Easy_Breezy" = 200, "VR.Technique.Odin_Sword" = 200, "VR.Technique.Athenas_Anthem" = 106 }, spirit = "VR.Keshin.Berserker" },
+  { card = "VR.Character.Fei_Rune@GO2", level = "+0", techniques = { "VR.Technique.Bouncing_Bunny" = 1, "VR.Technique.Dance_On_Air" = 55, "VR.Technique.Ozone_Flayer" = 86, "VR.Technique.Splitting_Hares" = 94 }, spirit = "VR.Keshin.Sir_Rabby", miximax = "VR.Miximax.Mix_N_Match_Big" },
+  { card = "VR.Character.Tahk", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Fractal_Repeller" = 200, "VR.Technique.Ballista_Barrage" = 98 } },
+  { card = "VR.Character.Dekih@GO2", level = "+0", techniques = { "VR.Technique.Double_Helix" = 48, "VR.Technique.Guided_Collide" = 200, "VR.Technique.Brimstone_Rain" = 108 }, spirit = "VR.Keshin.Qinglong" },
+  { card = "VR.Character.Yuh@GO2", level = "+0", techniques = { "VR.Technique.Legendary_Wolf" = 48, "VR.Technique.Double_Helix" = 89, "VR.Technique.Decoy_Deploy" = 70, "VR.Technique.Land_Of_Ice" = 92, "VR.Technique.White_Hurricane" = 114 }, spirit = "VR.Keshin.Chione" },
+  { card = "VR.Character.Bhabass", level = "+0", techniques = { "VR.Technique.Rejection" = 1, "VR.Technique.Fist_Beam" = 200, "VR.Technique.Fingers_Of_Gaia" = 94 } },
+  { card = "VR.Character.Sheenai", level = "+0", techniques = { "VR.Technique.Floral_Fiesta" = 48, "VR.Technique.Flower_Power" = 200, "VR.Technique.Seal_Matrix" = 200, "VR.Technique.Asterocks" = 103 } },
+  { card = "VR.Character.Tessell", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Boomerang_Bluff" = 200, "VR.Technique.Jumbo_Sandwich" = 200, "VR.Technique.Jurassic_Jaws" = 94 } },
+  { card = "VR.Character.Chikka", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Mole_Fake" = 200, "VR.Technique.Guided_Collide" = 200, "VR.Technique.Hey_Presto" = 91 } },
+  { card = "VR.Character.Mahrsa", level = "+0", techniques = { "VR.Technique.Double_Helix" = 48, "VR.Technique.Log_Roll" = 200, "VR.Technique.Cyclone_Sprint" = 90, "VR.Technique.Legendary_Wolf" = 95 } },
+]

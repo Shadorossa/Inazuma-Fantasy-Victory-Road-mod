@@ -1,107 +1,41 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Solely Goalies (IE3 «Lucia's Ultimate Tournament», Team Ogre team 647): roster, kit and crest of the archived Chronicles Deluxe team.
 # Left out (no VR card): Ooiwa Kurando (the archive's stand-in dropped)
-[[add]]
-based_on = "tm_cro_ie3_0520"
-kit = { home = "GO1_arakumo", flip = true }  # Universal Kit worn with its away model: the closest Victory Road kit to the original Hirameki Wear (research/build/taisen_route_kits.tsv).
-formation = "f_phalanx"  # F-Phalanx
-level = 65
-series = "IE3"
-roster = "exact"
-name = { all = "Solely Goalies", es = "Porteros Delanteros", it = "Portieri in esubero", ja = "キーパースターズ" }
-short = { all = "Solely Goalies", es = "Porteros Delanteros", it = "Portieri in esubero", ja = "キーパースターズ" }
-emblem = "VictoryRoadDeluxe.ct_wk_keeper_stars"
-
-[[add.member]]
-card = "c01002610"  # Seymour Hillman
-number = 1
-captain = true
-moves = { whk00010 = 1, whk00210 = 1, whk00220 = 1, whk00440 = 1 }
-
-[[add.member]]
-card = "c01001810"  # Paul Siddon
-number = 2
-moves = { whk00200 = 1, whk00170 = 1, whd00670 = 1 }
-
-[[add.member]]
-player = "c02020810"  # Grent
-number = 3
-moves = { whk00450 = 1, whk00210 = 1, whd00480 = 1 }
-
-[[add.member]]
-card = "c02024750"  # Silvia Woods
-number = 4
-moves = { whk00030 = 1, whs01200 = 1, whk00240 = 1 }
-
-[[add.member]]
-card = "c02023010"  # Ken Ironwall
-number = 5
-moves = { whk00400 = 1, whk00150 = 1, whd00010 = 1, whd00620 = 1 }
-
-[[add.member]]
-card = "c03031120"  # Grigio Quarzo
-number = 6
-moves = { whk00020 = 1, whk00170 = 1, whs00490 = 1, whd00150 = 1 }
-
-[[add.member]]
-card = "c03030100"  # Hector Helio
-number = 7
-moves = { whk00520 = 1, whs01330 = 1, whk00530 = 1, whd00210 = 1 }
-
-[[add.member]]
-card = "c03030070"  # Dave Quagmire
-number = 8
-moves = { whk00410 = 1, whk00310 = 1, whs00650 = 1, whs00700 = 1 }
-
-[[add.member]]
-card = "c06037140"  # Zeke Valanche
-number = 9
-moves = { whs00700 = 1, whs00750 = 1, whk00310 = 1, whk00450 = 1 }
-
-[[add.member]]
-card = "c03031520"  # Alex Hawke
-number = 10
-moves = { whk00060 = 1, whs00100 = 1, who00160 = 1, whs00720 = 1 }
-
-[[add.member]]
-card = "c03031810"  # Falcão Da Silva
-number = 11
-moves = { whk00640 = 1, whk00160 = 1, whs00330 = 1, who00390 = 1 }
-
-[[add.member]]
-card = "c02023610"  # Joseph King
-number = 12
-moves = { whk00230 = 1, whk00310 = 1 }
-
-[[add.member]]
-card = "c03030210"  # Gene Whalon
-number = 13
-moves = { whk00590 = 1, whk00200 = 1, who00490 = 1 }
-
-[[add.member]]
-card = "c03032520"  # Émile Lazare
-number = 14
-moves = { whk00650 = 1, whk00510 = 1, whs00620 = 1, whk00040 = 1 }
-
-[[add.member]]
-card = "c03031610"  # Gigi Blasi
-number = 15
-moves = { whk00620 = 1, whd00040 = 1, whk00170 = 1 }
-
-[[add.member]]
-card = "c07160010"  # Griffit Valiance
-number = 16
-moves = { whk00460 = 1, whk00410 = 1, whd00520 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "ct_wk_keeper_stars"
+based_on = "VR.Team.Fire_Dragon_3"
+kit = { home = "VR.Kit.Universal", flip = true }  # Universal Kit worn with its away model: the closest Victory Road kit to the original Hirameki Wear (research/build/taisen_route_kits.tsv).
+formation = "VictoryRoadDeluxe.Formation.F_Phalanx"  # F-Phalanx
+level = 65
+name = {
+  all = "Solely Goalies",
+  es = "Porteros Delanteros",
+  it = "Portieri in esubero",
+  ja = "キーパースターズ",
+}
+short = {
+  all = "Solely Goalies",
+  es = "Porteros Delanteros",
+  it = "Portieri in esubero",
+  ja = "キーパースターズ",
+}
+captain = "VR.Character.Seymour_Hillman@IE1"
+members = [
+  { card = "VR.Character.Seymour_Hillman@IE1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Fist_Of_Justice" = 1 } },
+  { card = "VR.Character.Paul_Siddon", techniques = { "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Stone_Prison" = 1 } },
+  { card = "VR.Character.Grent", techniques = { "VR.Technique.Burnout" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Ignited_Steal" = 1 } },
+  { card = "VR.Character.Silvia_Woods@IE1", techniques = { "VR.Technique.Fireball_Knuckle" = 1, "VR.Technique.Pegasus_Shot" = 1, "VR.Technique.Mugen_The_Hand" = 1 } },
+  { card = "VR.Character.Ken_Ironwall", techniques = { "VR.Technique.Safety_First" = 1, "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Iron_Wall" = 1 } },
+  { card = "VR.Character.Grigio_Quarzo", techniques = { "VR.Technique.Power_Shield" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Rainbow_Arc" = 1, "VR.Technique.Ghost_Pull" = 1 } },
+  { card = "VR.Character.Hector_Helio@IE3", techniques = { "VR.Technique.Soul_Hand" = 1, "VR.Technique.X_Blast" = 1, "VR.Technique.God_Hand_X" = 1, "VR.Technique.Blade_Attack" = 1 } },
+  { card = "VR.Character.Dave_Quagmire@IE3", techniques = { "VR.Technique.Wormhole" = 1, "VR.Technique.Drill_Smasher" = 1, "VR.Technique.Gungnir" = 1, "VR.Technique.Ganymede_Ray" = 1 } },
+  { card = "VR.Character.Zeke_Valanche@IE3", techniques = { "VR.Technique.Ganymede_Ray" = 1, "VR.Technique.Gaia_Break" = 1, "VR.Technique.Drill_Smasher" = 1, "VR.Technique.Burnout" = 1 } },
+  { card = "VR.Character.Alex_Hawke@IE3", techniques = { "VR.Technique.Counter_Strike" = 1, "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Eagle_Buster" = 1 } },
+  { card = "VR.Character.Falcao_Da_Silva", techniques = { "VR.Technique.Capoeira_Grab" = 1, "VR.Technique.Wild_Claw" = 1, "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Mole_Shuffle" = 1 } },
+  { card = "VR.Character.Joseph_King@IE2", techniques = { "VR.Technique.Infinite_Wall" = 1, "VR.Technique.Drill_Smasher" = 1 } },
+  { card = "VR.Character.Gene_Whalon", techniques = { "VR.Technique.Barrier_Reef" = 1, "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Kangaroo_Kick" = 1 } },
+  { card = "VR.Character.Emile_Lazare", techniques = { "VR.Technique.The_Stinger" = 1, "VR.Technique.Hammer_Of_Fury" = 1, "VR.Technique.Bed_Of_Roses" = 1, "VR.Technique.Shot_Pocket" = 1 } },
+  { card = "VR.Character.Gigi_Blasi", techniques = { "VR.Technique.Colosseum_Guard" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Gigant_Wall" = 1 } },
+  { card = "VR.Character.Griffit_Valiance", techniques = { "VR.Technique.Ice_Block" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.Frozen_Steal" = 1 } },
+]
 card_moves = 4

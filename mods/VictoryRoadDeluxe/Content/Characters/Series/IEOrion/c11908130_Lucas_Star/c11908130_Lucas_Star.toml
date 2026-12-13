@@ -1,0 +1,38 @@
+type = "VRFW.Character"
+
+# MF/FW · wind
+[[edit]]
+id = "VR.Character.Lucas_Star@Orion_2"
+tags = ["striker", "astral"]
+
+[edit.base]
+birthday = { month = 1, day = 23 }
+
+[edit.model]
+colours = { hair = "#45506C", face = "#F7BB9F", iris = "#362E2C", skin = "#F7BB9F" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 302, control = 236, technique = 250, pressure = 194, physical = 162, intelligence = 228, agility = 173, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Defence_Scan" = 13,
+  "VR.Technique.Hey_Presto" = 20,
+  "VR.Technique.Asteride" = 38,
+  "VR.Technique.Leaping_Thunder" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Little Brother's Spark",
+  es = "Chispa de hermano menor",
+  fr = "Étincelle du petit frère",
+  de = "Funke des kleinen Bruders",
+  it = "Scintilla del fratellino",
+  pt = "Faísca do irmão mais novo",
+  ja = "弟の火花",
+  zh_hans = "弟弟的火花",
+  zh_hant = "弟弟的火花",
+}
+effects = { shot_power = "+8%", if = { on_pitch = { position = "fw", same_team = true, tag = "astral" } } }

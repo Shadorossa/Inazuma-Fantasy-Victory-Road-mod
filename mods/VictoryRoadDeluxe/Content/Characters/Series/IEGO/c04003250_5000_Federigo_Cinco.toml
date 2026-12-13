@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · forest
 [[edit]]
-id = "c04003250_5000"  # Federigo Cinco
+id = "VR.Character.Federigo_Cinco@GO1_2"
 
-moves = [
-  { move = "who00730", level = 1 },                         # Hey Presto
-  { move = "whs00650", level = 22 },                        # Gungnir
-  { move = "whd01270", level = 53 },                        # Maestro's Call
-  { move = "whd01100", level = 61 },                        # Okehazama Ravine
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00200", level = 1 },                         # White Bishop
-]
+[edit.model]
+colours = { hair = "#C7D1D3", face = "#F0B57B", iris = "#000000", skin = "#EFB57A" }
 
-[[edit.cards]]
-id = "c04003250_5000"  # MF/DF · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 240, control = 198, technique = 270, pressure = 208, physical = 208, intelligence = 193, agility = 173, freedom = 162 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04003250_5000"
-hair = "#C7D1D3"
-face = "#F0B57B"
-iris = "#000000"
-skin = "#EFB57A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Hey_Presto" = 1,
+  "VR.Technique.Gungnir" = 22,
+  "VR.Technique.Maestros_Call" = 53,
+  "VR.Technique.Okehazama_Ravine" = 61,
+}
+spirit = { "VR.Keshin.White_Bishop" = 1 }

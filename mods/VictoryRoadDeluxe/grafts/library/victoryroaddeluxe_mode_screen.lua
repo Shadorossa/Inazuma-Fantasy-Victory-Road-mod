@@ -1,20 +1,12 @@
 -- VictoryRoadDeluxe's mode screens (the Tower of Karma, Super Victory Road): the pieces their screens share, taken with
 -- --@lib victoryroaddeluxe_mode_screen.lua#<Section>. A section uses the including screen's own locals (Kit, L, layout,
 -- state, CMD, T, WHITE, KEY_MOVES, L_KEY_GUIDES), so it is placed where the screen declared them.
---@section ScreenRows --- The list item's parts the screens hide on their anchors and text lines, and the header's parts.
+--@section ScreenRows --- The list item's parts the screens hide on their anchors and text lines.
 -- The list item's plates, icons and texts: hidden on the anchor and the text lines (a text line shows its `on` text).
 local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@,
   @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_icon_dmy_s01_ok@}
 local TEXT_ON, TEXT_OFF = @crc:_text_list01_on@, @crc:_text_list01_off@
 local CURSOR_LOCATOR = @crc:cursor@
--- The header as the game's own screens set it up (the modes scene's): one title on the bar, the framework's mode plate.
-local HEADER = {
-  atlas = "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
-  title = @crc:_header_gtxt_title02_01@, main_icon = @crc:icon_header_main_dmy01@, sub_icon = @crc:icon_header_sub_dmy01@,
-  mode_base = @crc:mode_base01@, main_icon_node = @crc:_icon_header_main_dmy01@, sub_icon_node = @crc:_icon_header_sub_dmy01@,
-  mode_base_node = @crc:_mode_base_dmy01@, mode_plate = @crc:mode_base07@,
-  kind = 3586861540,                            -- the header kind the game's save screen gives UpdateHeader
-}
 local SE = {move = @crc:sy0000@, decide = @crc:sy0010@, back = @crc:sy0006@, buzzer = @crc:sy0003@}
 --@section TextOf --- The text of a text key.
 -- the text of key `key` (a text key string), or ""
@@ -81,10 +73,7 @@ local function Line(text, x, y, scale, room, centred)
 end
 --@section Header --- The header set up as the game's own screens do (its title on the bar, the framework's mode plate).
 local function SetupHeader()
-  SetupSoccerTopCommonHeaderLayerInfo(L.header, VRFW.ids.crc32(HEADER.atlas), HEADER.title, HEADER.main_icon,
-    HEADER.sub_icon, HEADER.mode_base, HEADER.title, HEADER.main_icon_node, HEADER.sub_icon_node, HEADER.mode_base_node)
-  SwapSoccerTopCommonHeaderMenuModeIconTexture(HEADER.mode_plate)
-  UpdateHeader(HEADER.kind)
+  VRFW.top_header.setup(L.header, "mode_base07", VRFW.top_header.SAVE_SCREEN_TITLE)
   funcLuaMenuCommand(CMD.text, L.header, L.header_text, Kit.text(T.title), 0)
 end
 --@section Busy --- Whether the screen takes no input: not ready yet, or closing.

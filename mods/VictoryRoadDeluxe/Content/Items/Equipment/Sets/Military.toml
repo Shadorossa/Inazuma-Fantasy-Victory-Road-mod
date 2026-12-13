@@ -1,0 +1,23 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Military"
+name = {
+  en = "Military",
+  es = "Militar",
+  fr = "Militaire",
+  de = "Militär",
+  it = "Militare",
+  pt = "Militar",
+  ja = "ミリタリー",
+  zh_hans = "军装",
+  zh_hant = "軍裝",
+}
+
+[[add.tier]]
+worn = 2
+stats = { physical = 4, pressure = 4 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { tension = "+2", on = "VR.Event.Duel_Won" } }

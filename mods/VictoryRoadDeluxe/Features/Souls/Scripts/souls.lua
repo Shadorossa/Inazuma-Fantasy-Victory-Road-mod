@@ -1,3 +1,8 @@
+-- vrfw: read_order = "SpiritSoul", budget = 5000000
+-- The read key of the Spirit and Mix slot scripts (Features/Spirit/Scripts) plus a word: script folders
+-- run by read key, then walk order, so this folder runs right after that one, as when souls.lua was its last entry.
+-- The souls' levels and reel (docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5): souls.lua and its library lib/souls.
+-- The budget of the Spirit scripts folder, which ran this script before.
 -- Totem levels and the totem reel (plan docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5). The level of a totem lives
 -- only inside the match: level 1 at each kick-off, nothing saved. While a player has a totem out it gains level points
 -- from live play, focus duels won, goals and its own move (lib/souls/levels); a level raises its SP bar's max, or its
@@ -27,7 +32,9 @@ local Live = VRFW.match.live
 -- The game records the totems read (bound to the game profile in Features/souls.toml).
 local ACTOR, UNIT, CONTROL = "TotemActor", "TotemUnit", "TotemReleaseControl"
 -- The two sides of a match (team bytes 0 and 1).
-local SIDES = { [0] = true, [1] = true }
+local SIDES = State.SIDES
+-- The kind word of a totem in match:aura_change's argument (`<kind>:<from>`).
+local TOTEM_CHANGE = "^totem:"
 -- The frame time counted for a frame without a valid time step, and the longest step taken as valid (seconds).
 local FALLBACK_DT, LONGEST_DT = 1 / 60, 1
 -- The answer of a release request that is refused.
@@ -82,16 +89,36 @@ local function clear_match()
   undecided, actor_records = 0, {}
 end
 
+-- The forms an actor runs: VRFW.aura_end.running is a function of its three numbers only, so each answer is kept by
+-- them (a walk asks once per player; most players repeat the same few states).
+local RUNNING = {}
+local function running(attr, summon_state, meta_state)
+  local key = attr * 65536 + summon_state * 256 + meta_state
+  local run = RUNNING[key]
+  if run == nil then
+    run = VRFW.aura_end.running(attr, summon_state, meta_state)
+    RUNNING[key] = run
+  end
+  return run
+end
+
+-- Player `p`'s totem is over (`why` names the cause in the log): the results that last while it is out end with it.
+local function totem_over(p, why)
+  local act = p.active
+  info(string.format("actor %s T%d: totem %s over at Lv%d (%s)", hex(p.hdl), p.team, Auras.key(act.aura), p.levels[act.aura].level, why))
+  Effects.totem_over(p)
+  if not act.mode then undecided = undecided - 1 end
+  p.active = nil
+end
+
 -- One player's totem this walk: its start, its end, its mode and the live play since the last walk.
 local function step_player(p, a, unit)
-  local run = VRFW.aura_end.running(unit.Attr or 0, a.SummonState, a.MetaState)
+  local run = running(unit.Attr or 0, a.SummonState, a.MetaState)
   local T = run.totem and Levels.totem_of(a.SummonSkill) or nil
   local act = p.active
   if act and (not T or act.aura ~= a.SummonSkill) then
-    info(string.format("actor %s T%d: totem %s over at Lv%d", hex(p.hdl), p.team, Auras.key(act.aura), p.levels[act.aura].level))
-    Effects.totem_over(p)
-    if not act.mode then undecided = undecided - 1 end
-    p.active, act = nil, nil
+    totem_over(p, T and "another totem" or "its summon machine")
+    act = nil
   end
   if T and counts(p) then
     local aura = a.SummonSkill
@@ -113,21 +140,44 @@ local function step_player(p, a, unit)
   end
 end
 
--- Walks the players on the pitch: each one's summon machine and the totem it runs.
+-- The fields a walk reads: one read of each struct for every player at once (Memory.read_struct_columns), not two
+-- whole records per player.
+local ACTOR_FIELDS = { "Hdl", "SummonState", "MetaState", "SummonSkill", "SummonFull", "InPlay" }
+local UNIT_FIELDS = { "Attr" }
+local walk_entries, walk_actors, walk_units = {}, {}, {}
+local unit_view = {}
+
+-- Walks the watched players on the pitch (State.watch: a totem started on them this match): each one's summon machine
+-- and the totem it runs. No other player is read: a totem starts only with a match:aura_change of kind totem.
 local function walk()
+  if next(State.watched) == nil then return end
   local list, base = VRFW.players.frame()
   if base == nil then return end
+  local n = 0
   for _, entry in ipairs(list) do
-    if SIDES[entry.team] then
+    if SIDES[entry.team] and State.watched[entry.handle] then
       local p = State.player(entry.handle)
-      p.team, p.actor, p.seen = entry.team, entry.address, State.match.frame
-      local a = Memory.read_struct(ACTOR, entry.address, actor_records[entry.index])
-      local unit_address = a and VRFW.players.unit_of(entry.address)
-      local unit = unit_address and Memory.read_struct(UNIT, unit_address)
-      if a and unit and a.Hdl == entry.handle then
-        actor_records[entry.index] = a
-        step_player(p, a, unit)
+      p.team, p.actor = entry.team, entry.address
+      local unit_address = VRFW.players.unit_of(entry.address)
+      if unit_address then
+        n = n + 1
+        walk_entries[n], walk_actors[n], walk_units[n] = entry, entry.address, unit_address
       end
+    end
+  end
+  for i = #walk_entries, n + 1, -1 do walk_entries[i], walk_actors[i], walk_units[i] = nil, nil, nil end
+  if n == 0 then return end
+  local ac = Memory.read_struct_columns(ACTOR, walk_actors, ACTOR_FIELDS)
+  local uc = Memory.read_struct_columns(UNIT, walk_units, UNIT_FIELDS)
+  if not (ac and uc) then return end
+  for i = 1, n do
+    local entry = walk_entries[i]
+    if ac.Hdl[i] == entry.handle and uc.Attr[i] ~= false then
+      local a = actor_records[entry.index] or {}
+      actor_records[entry.index] = a
+      for _, field in ipairs(ACTOR_FIELDS) do a[field] = ac[field][i] end
+      unit_view.Attr = uc.Attr[i]
+      step_player(State.player(entry.handle), a, unit_view)
     end
   end
 end
@@ -147,7 +197,6 @@ VRFW.on("frame:tick", function(ev)
   if match.scan_seconds >= C.levels.scan_s or undecided > 0 then
     match.scan_seconds = 0
     match.step_live, match.live_seconds = match.live_seconds, 0
-    match.frame = match.frame + 1
     walk()
   end
   Reel.land_due()
@@ -179,6 +228,15 @@ end)
 VRFW.on("match:end", function()
   if data then Levels.log_end() end
   clear_match()
+  return nil
+end)
+
+-- A player gains a totem (his unit's totem bit, however it started): his summon machine is read at every scan until he
+-- loses it (match:aura_lost).
+VRFW.on("match:aura_change", function(ev)
+  local h = ev.actor and ev.actor.handle
+  if not State.match.on or h == nil or type(ev.arg) ~= "string" or not ev.arg:find(TOTEM_CHANGE) then return nil end
+  State.watch(u32(h))
   return nil
 end)
 
@@ -284,9 +342,15 @@ VRFW.on("match:possession", function()
   return nil
 end)
 
-VRFW.on("match:move_speed", function(ev)
-  local m = Effects.speed_multiplier(ev.actor and ev.actor.handle)
-  if m and m ~= 1 then return { speed_mult = m } end
+-- A player loses his totem (his unit's totem bit goes off, however it ended): it is over now, and his summon machine is
+-- no longer read. The knocked-down players' run speed is VRFW's speed multiplier (lib/souls/effects), not a handler.
+VRFW.on("match:aura_lost", function(ev)
+  local h = ev.actor and ev.actor.handle
+  if not State.match.on or h == nil or ev.arg ~= "totem" then return nil end
+  h = u32(h)
+  State.unwatch(h)
+  local p = State.players[h]
+  if p and p.active then totem_over(p, "aura lost") end
   return nil
 end)
 

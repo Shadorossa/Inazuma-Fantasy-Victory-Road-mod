@@ -1,145 +1,39 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_original_07_bb"
 name_text = "solaria_zeus"
 card_moves = 6
-series = "ORIGINAL"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s11g001b"
+stadium_fallback = "VR.Stadium.Zeus_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "s11g001b", image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx", image_name = "ev_bb_s11g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Zeus_Stadium_2", image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx", image_name = "ev_bb_s11g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ORIGINAL_07"]
-roster = "exact"
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "solaria_zeus_kit"
-emblem = "em110015"
-tactics = ["wht10020", "wht30470", "wht30140"]
+emblem = "VR.Crest.Solaria_Zeus"
+tactics = ["VR.Technique.Claymore", "VR.Technique.Aurora_Obscure", "VR.Technique.Virtuoso"]
 skills = []
-stadium = "s11g001b"
-
-[[add.member]]
-card = "c11150100"
-moves = { whk00550 = 1, whk00130 = 1, whk01090 = 1, whk00170 = 1, wap01002 = 1 }  # God Catch, Wood Chopper, Double God Hand, Gigant Wall, Keeper's Grit
-grades = [2, 0, 0, 3, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c11150140"
-moves = ["whd00910", "whd00600", "whd00180", "whd00190", "wap01003", 0x82DEAC80]
-grades = [0, 0, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c11150010"
-moves = ["whd00700", "who01060", "whd00540", "whd00290", "wap01003", 0x82DEAC80]
-grades = [0, 1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c11150090"
-moves = ["whs00310", "whd00810", "whd00430", "whd01140", "wap01003", 0x82DEAC80]
-grades = [1, 1, 0, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c11150070"
-moves = ["whs02060", "who00200", "whd00200", "whd00700", "wap01003", 0x82DEAC80]
-grades = [4, 4, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c11150130"
-moves = ["whs01570", "whs01380", "who00480", "who00290", "wap01005", 0x82DEAC80]
-grades = [0, 2, 0, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c11150050"
-moves = ["who00520", "who00850", "who00530", "who00330", "wap01004", 0x82DEAC80]
-grades = [0, 0, 0, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c11150020"
-moves = ["whs02140", "who01060", "who00530", "who00640", "wap01004", 0x82DEAC80]
-grades = [0, 2, 0, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c11150160"
-moves = ["whd00820", "who00070", "who00560", "whd01050", "wap01005", 0x82DEAC80]
-grades = [0, 0, 0, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c11150120"
-number = 10
-captain = true
-moves = { whs00340 = 1, whs00900 = 1, whs00700 = 1, who00690 = 1, mode_change_c11150120_legend = 1 }  # God Knows, God Break, Ganymede Ray, Big Ball Trick, Lord Aphrody Mode
-grades = [4, 4, 4, 4, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c11150030"
-number = 11
-moves = { who00200 = 1, whs01640 = 1, whs01710 = 1, whs02110 = 1, wap01001 = 1 }  # Heaven's Time, Flying Fish, Snowstorm Leopard, Falling Planet, Burning Overdrive
-grades = [4, 4, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 11
-card = "c11150150"
-moves = { who00790 = 1, whd00970 = 1, who01030 = 1, who00420 = 1, wap01004 = 1 }  # Criss-Cross, Fractal Repeller, Sword of the King, Meteor Shower, Elemental Catalyst
-grades = [0, 0, 0, 0, -1, -1]
-
-[[add.member]]
-card = "c11150080"
-moves = { whk00740 = 1, whk00130 = 1, whk00870 = 1, whk00170 = 1, wap01002 = 1 }  # Anchors Aweigh, Wood Chopper, Snakebite, Gigant Wall, Keeper's Grit
-grades = [1, 0, 0, -1, -1, -1]
-
-[[add.member]]
-card = "c11150040"
-moves = { whs01080 = 1, who00500 = 1, who00480 = 1, who00220 = 1, wap01005 = 1 }  # Heavenly Drive, Heel Drop, Field of Force, Dash Storm, Instant Burst
-grades = [0, 1, 0, 0, -1, -1]
-
-[[add.member]]
-card = "c11150110"
-moves = { whd00530 = 1, whd00260 = 1, whd00200 = 1, whd00670 = 1, wap01003 = 1 }  # Perfect Tower, Circus Block, Mega Quake, Stone Prison, Ironclad Guardian
-grades = [0, 0, 0, -1, -1, -1]
-
-[[add.member]]
-card = "c11150060"
-moves = { who00800 = 1, whs01040 = 1, whs01970 = 1, whs01070 = 1, wap01001 = 1 }  # Ball Lightning, Gladius Arch, Plasma Ball, Odin Sword, Burning Overdrive
-grades = [0, 0, 0, 0, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11150500"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11150510"
-number = 0
-
-# Moves of these slots: an [[edit]], because the team's `card_moves` above replaces the loadouts of its own rows.
-[[edit]]
-id = "VictoryRoadDeluxe.legend_original_07"
-[[edit.member]]
-slot = 9
-patch = true
-moves_from = "c11150030"
-[[edit.member]]
-patch = true
-moves_from = "c11150120"
-[[edit.member]]
-slot = 13
-patch = true
-moves = { whs01080 = 1, who00500 = 1, who00480 = 1, who00220 = 1 }  # Heavenly Drive, Heel Drop, Field of Force, Dash Storm
-[[edit.member]]
-patch = true
-moves = { whd00530 = 1, whd00260 = 1, whd00200 = 1, whd00670 = 1 }  # Perfect Tower, Circus Block, Mega Quake, Stone Prison
+stadium = "VR.Stadium.Zeus_Stadium_2"
+captain = "VR.Character.Thaddeus_Bellefax"
+members = [
+  { card = "VR.Character.Garci_Stormdale", techniques = { "VR.Technique.God_Catch" = { level = 1, grade = 2 }, "VR.Technique.Wood_Chopper" = { level = 1, grade = 0 }, "VR.Technique.Double_God_Hand" = { level = 1, grade = 0 }, "VR.Technique.Gigant_Wall" = { level = 1, grade = 3 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Kenard_Montemar", slot = 4, techniques = { "VR.Technique.Wall_Of_Atlantis" = { level = 1, grade = 0 }, "VR.Technique.Gravestone" = { level = 1, grade = 0 }, "VR.Technique.Harvest" = { level = 1, grade = 2 }, "VR.Technique.Divine_Stamp" = 1, "VR.Awakening.Ironclad_Guardian" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Patrie_Ambrosia", slot = 1, techniques = { "VR.Technique.Dawnrise" = { level = 1, grade = 0 }, "VR.Technique.Easy_Breezy_Kid" = { level = 1, grade = 1 }, "VR.Technique.Diabolical_Cut" = { level = 1, grade = 1 }, "VR.Technique.Photon_Crash" = 1, "VR.Awakening.Ironclad_Guardian" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Sampa_Eonius", slot = 3, techniques = { "VR.Technique.Divine_Arrows" = { level = 1, grade = 1 }, "VR.Technique.Pancake_Defence" = { level = 1, grade = 1 }, "VR.Technique.Body_Shield" = { level = 1, grade = 0 }, "VR.Technique.Particle_Accelerator" = 1, "VR.Awakening.Ironclad_Guardian" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Garrick_Loventhal", slot = 2, techniques = { "VR.Technique.Cupids_Arrow" = { level = 1, grade = 4 }, "VR.Technique.Heavens_Time" = { level = 1, grade = 4 }, "VR.Technique.Mega_Quake" = { level = 1, grade = 4 }, "VR.Technique.Dawnrise" = 1, "VR.Awakening.Ironclad_Guardian" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Harald_Monet", slot = 7, techniques = { "VR.Technique.Fortissimo" = { level = 1, grade = 0 }, "VR.Technique.Prime_Legend" = { level = 1, grade = 2 }, "VR.Technique.Field_Of_Force" = { level = 1, grade = 0 }, "VR.Technique.Aurora_Dribble" = 1, "VR.Awakening.Instant_Burst" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Revea_Ristair", slot = 6, techniques = { "VR.Technique.The_Ikaros" = { level = 1, grade = 0 }, "VR.Technique.Athenas_Anthem" = { level = 1, grade = 0 }, "VR.Technique.Wind_Gods_Dance" = { level = 1, grade = 0 }, "VR.Technique.Prima_Donna" = 1, "VR.Awakening.Elemental_Catalyst" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Atol_Lasalle", slot = 5, techniques = { "VR.Technique.Holy_Roller" = { level = 1, grade = 0 }, "VR.Technique.Easy_Breezy_Kid" = { level = 1, grade = 2 }, "VR.Technique.Wind_Gods_Dance" = { level = 1, grade = 0 }, "VR.Technique.Angel_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Ciro_Zealon", slot = 8, techniques = { "VR.Technique.Slice_And_Dice" = { level = 1, grade = 0 }, "VR.Technique.Scorching_Tackle" = { level = 1, grade = 0 }, "VR.Technique.Super_Elastico" = { level = 1, grade = 0 }, "VR.Technique.La_Flamme" = 1, "VR.Awakening.Instant_Burst" = 1, 0x82DEAC80 = 1 } },
+  { card = "VR.Character.Thaddeus_Bellefax", slot = 10, number = 10, techniques_of = "VR.Character.Thaddeus_Bellefax" },
+  { card = "VR.Character.Riza_Nagivar", slot = 9, number = 11, techniques_of = "VR.Character.Riza_Nagivar" },
+  { card = "VR.Character.Cate_Heckel", slot = 11, techniques = { "VR.Technique.Criss_Cross" = { level = 1, grade = 0 }, "VR.Technique.Fractal_Repeller" = { level = 1, grade = 0 }, "VR.Technique.Sword_Of_The_King" = { level = 1, grade = 0 }, "VR.Technique.Meteor_Shower" = { level = 1, grade = 0 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Iskandar_Tarusian", techniques = { "VR.Technique.Anchors_Aweigh" = { level = 1, grade = 1 }, "VR.Technique.Wood_Chopper" = { level = 1, grade = 0 }, "VR.Technique.Snakebite" = { level = 1, grade = 0 }, "VR.Technique.Gigant_Wall" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Orisa_Namir", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Dash_Storm" = 1 } },
+  { card = "VR.Character.Burke_Forzane", techniques = { "VR.Technique.Perfect_Tower" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Stone_Prison" = 1 } },
+  { card = "VR.Character.Kazimir_Stormblade", techniques = { "VR.Technique.Ball_Lightning" = { level = 1, grade = 0 }, "VR.Technique.Gladius_Arch" = { level = 1, grade = 0 }, "VR.Technique.Plasma_Ball" = { level = 1, grade = 0 }, "VR.Technique.Odin_Sword" = { level = 1, grade = 0 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Malik_Keos", slot = 19, number = 0 },
+  { card = "VR.Character.Mera_Henderson", slot = 16, number = 0 },
+]

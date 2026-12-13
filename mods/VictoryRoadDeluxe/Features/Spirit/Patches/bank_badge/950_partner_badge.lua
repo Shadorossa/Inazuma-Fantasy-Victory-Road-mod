@@ -7,7 +7,6 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     logged = {} }
   VictoryRoadDeluxe.partner_badge[stem] = Badge
   local ID = "VictoryRoadDeluxe.partner_badge"
-  local LOCKS = VRFW.commands.VICTORYROADDELUXE_PARTNER_LOCKS      -- () -> { { card, base, sprite, textId, text, set }, ... }
   local USES = VRFW.commands.VICTORYROADDELUXE_PARTNER_USES        -- () -> { { card, status, order, isPartner, system, statusInTeam }, ... }
   local MIX_BADGE = VRFW.commands.VICTORYROADDELUXE_MIX_BADGE      -- (card) -> status, statusInTeam
   local SYSTEM_BADGE = VRFW.commands.VICTORYROADDELUXE_SYSTEM_BADGE -- (system) -> status, statusInTeam
@@ -47,10 +46,7 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
   -- locks, 0 = his own card; asked again from Step until it answers)
   local function locks()
     if Badge.map == nil then
-      Badge.map = rows_by_card(LOCKS, function(e)
-        return { base = e[2] or 0, sprite = e[3] or 0, text_id = e[4] or 0, text = e[5],
-          set = type(e[6]) == "number" and e[6] or 0 }
-      end)
+      Badge.map = VictoryRoadDeluxe.partner_locks.read()
       Badge.missed = Badge.map == nil
     end
     return Badge.map

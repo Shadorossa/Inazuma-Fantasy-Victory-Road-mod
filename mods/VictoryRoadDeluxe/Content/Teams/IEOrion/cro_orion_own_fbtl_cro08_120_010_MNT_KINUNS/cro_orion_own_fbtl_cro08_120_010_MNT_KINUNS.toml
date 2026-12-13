@@ -1,105 +1,23 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie8_12"
-key = "evt_te_980120"
-
-[[edit]]
-id = "cro_orion_own_fbtl_cro08_120_010"
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { whk00010 = 1, whk01560 = 1, whk01700 = 1, whk01550 = 1, whk01680 = 1, whs03110 = 1 }  # God Hand, Diamond Hand, Diamond Arm, Diamond Knuckle, God Hand of Friendship, Super Megaton Head
-
-[[edit.member]]  # Lv 83 (retail 41)
-patch = true
-level_offset = 1
-moves = { who00020 = 1, whd01570 = 1, whs03330 = 1 }  # Flurry Dash, Tornado Barrier, Emperor Penguin No. 2 feat. Shark
-
-[[edit.member]]  # Lv 84 (retail 42)
-patch = true
-level_offset = 2
-moves = { whs03150 = 1, whs03120 = 1 }  # Regal Eagle, One for All
-
-[[edit.member]]  # Lv 83 (retail 41)
-patch = true
-level_offset = 1
-moves = { whs03340 = 1, whs03350 = 1, whs03120 = 1 }  # Avenging Eagle, Crack Shot, One for All
-
-[[edit.member]]  # Lv 84 (retail 42)
-patch = true
-level_offset = 2
-moves = { whs03040 = 1, who01400 = 1, whs02760 = 1 }  # Divine Drive, Flash Dash, Golden Gull
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { who01400 = 1, whs02770 = 1, whs02760 = 1, whs03090 = 1, whs03280 = 1 }  # Flash Dash, Polar Bear No. 2, Golden Gull, Solar Flex, Last Resort Σ
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { whs02890 = 1, who00810 = 1, whs03320 = 1 }  # Royal Lancer, Dance on Air, Crescent Kick
-
-[[edit.member]]  # Lv 84 (retail 42)
-patch = true
-level_offset = 2
-moves = { who00040 = 1, whs03330 = 1, whs02875 = 1, whs03180 = 1, whs03380 = 1 }  # Illusory Ball, Emperor Penguin No. 2 feat. Shark, Penguin Volley, Beyond the Death Zone, Inazuma Break CG
-
-[[edit.member]]  # Lv 84 (retail 42)
-patch = true
-level_offset = 2
-moves = { whs03000 = 1, whs03140 = 1, whd01560 = 1, whs03240 = 1, who00550 = 1 }  # Diamond Ray, Diamond Cutter, Formidable Fortress, Perseus Strike, Matador Feint
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { whs00030 = 1, whs10190 = 1, who00070 = 1, whs03270 = 1 }  # Fire Tornado, Fireball Storm, Scorching Tackle, Last Resort
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { whs03040 = 1, whs03150 = 1, whs03120 = 1, who00370 = 1 }  # Divine Drive, Regal Eagle, One for All, Lightning Bolt
-
-[[edit.member]]  # Lv 83 (retail 41)
-patch = true
-level_offset = 1
-moves = { who00200 = 1, whs02900 = 1, whs03020 = 1 }  # Heaven's Time, God Alone Knows, Triple G Strike
-
-[[edit.member]]  # Lv 83 (retail 41)
-patch = true
-level_offset = 1
-moves = { whd00020 = 1, who00480 = 1, whs03260 = 1, whs03180 = 1 }  # Killer Slide, Field of Force, Flurry-Go-Round, Beyond the Death Zone
-
-[[edit.member]]  # Lv 84 (retail 42)
-patch = true
-level_offset = 2
-moves = { whs00410 = 1, whs03240 = 1, whs00130 = 1, who00040 = 1, whs00190 = 1 }  # The Phoenix, Perseus Strike, Spinning Shot, Illusory Ball, Spiral Shot
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { who00430 = 1, whd00780 = 1, who01450 = 1, whs03240 = 1, whs03230 = 1 }  # Southern Cross, Cyclone Sprint, Starstruck, Perseus Strike, Starstriker
-
-[[edit.member]]  # Lv 85 (retail 43)
-patch = true
-level_offset = 3
-moves = { whs02880 = 1, whs03250 = 1, whs03100 = 1 }  # Perfect Penguin, Penguin Reckoning, Shark Shooter
-
-[[edit.member]]  # Lv 82 (retail 40)
-patch = true
-level_offset = 0
-moves = { rho10010 = 1, whd00470 = 1, whd00720 = 1, who00690 = 1, whs01250 = 1, wap01004 = 200 }  # Dust Kick, Sleeping Dust, Mystifying Mist, Big Ball Trick, Chaos Break, Elemental Catalyst
-
-[[edit.member]]  # Lv 82 (retail 40)
-patch = true
-level_offset = 0
-moves = { rhk10020 = 1, whk00760 = 1, whk00360 = 1, whk00350 = 1, whk00120 = 1, wap01002 = 200 }  # Power Catch, Combustion Catch, Flower Power, Double Rocket, Full Power Shield, Keeper's Grit
+based_on = "VR.Team.Kinuns"
+changes = [
+  { card = "VR.Character.Mark_Evans@Ares", level = "+3", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Diamond_Hand" = 1, "VR.Technique.Diamond_Arm" = 1, "VR.Technique.Diamond_Knuckle" = 1, "VR.Technique.God_Hand_Of_Friendship" = 1, "VR.Technique.Super_Megaton_Head" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Nathan_Swift@Ares", level = "+1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Tornado_Barrier" = 1, "VR.Technique.Emperor_Penguin_No_2_Feat_Shark" = 1 } },  # Lv 83 (retail 41)
+  { card = "VR.Character.Oleg_Animatov", level = "+2", techniques = { "VR.Technique.Regal_Eagle" = 1, "VR.Technique.One_For_All" = 1 } },  # Lv 84 (retail 42)
+  { card = "VR.Character.Jimmy_Wongfu", level = "+1", techniques = { "VR.Technique.Avenging_Eagle" = 1, "VR.Technique.Crack_Shot" = 1, "VR.Technique.One_For_All" = 1 } },  # Lv 83 (retail 41)
+  { card = "VR.Character.Martemeli_Prestov@Orion", level = "+2", techniques = { "VR.Technique.Divine_Drive" = 1, "VR.Technique.Flash_Dash" = 1, "VR.Technique.Golden_Gull" = 1 } },  # Lv 84 (retail 42)
+  { card = "VR.Character.Sonny_Wright", level = "+3", techniques = { "VR.Technique.Flash_Dash" = 1, "VR.Technique.Polar_Bear_No_2" = 1, "VR.Technique.Golden_Gull" = 1, "VR.Technique.Solar_Flex" = 1, "VR.Technique.Last_Resort_Sigma" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Heath_Moore@Ares", level = "+3", techniques = { "VR.Technique.Royal_Lancer" = 1, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Crescent_Kick" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Jude_Sharp@Ares", level = "+2", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Emperor_Penguin_No_2_Feat_Shark" = 1, "VR.Technique.Penguin_Volley_Forest" = 1, "VR.Technique.Beyond_The_Death_Zone" = 1, "VR.Technique.Inazuma_Break_CG" = 1 } },  # Lv 84 (retail 42)
+  { card = "VR.Character.Sergi_Hernandez", level = "+2", techniques = { "VR.Technique.Diamond_Ray" = 1, "VR.Technique.Diamond_Cutter" = 1, "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Perseus_Strike" = 1, "VR.Technique.Matador_Feint" = 1 } },  # Lv 84 (retail 42)
+  { card = "VR.Character.Axel_Blaze@Ares", level = "+3", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Fireball_Storm_Victory_Road" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Last_Resort" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Alexander_Allegrov@Orion", level = "+3", techniques = { "VR.Technique.Divine_Drive" = 1, "VR.Technique.Regal_Eagle" = 1, "VR.Technique.One_For_All" = 1, "VR.Technique.Lightning_Bolt" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Byron_Love@Ares", level = "+1", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.God_Alone_Knows" = 1, "VR.Technique.Triple_G_Strike" = 1 } },  # Lv 83 (retail 41)
+  { card = "VR.Character.Caleb_Stonewall@Ares", level = "+1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Flurry_Go_Round" = 1, "VR.Technique.Beyond_The_Death_Zone" = 1 } },  # Lv 83 (retail 41)
+  { card = "VR.Character.Erik_Eagle@Ares", level = "+2", techniques = { "VR.Technique.The_Phoenix" = 1, "VR.Technique.Perseus_Strike" = 1, "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spiral_Shot" = 1 } },  # Lv 84 (retail 42)
+  { card = "VR.Character.Lucas_Star@Orion", level = "+3", techniques = { "VR.Technique.Southern_Cross" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Starstruck" = 1, "VR.Technique.Perseus_Strike" = 1, "VR.Technique.Starstriker" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Elliot_Ember", level = "+3", techniques = { "VR.Technique.Perfect_Penguin" = 1, "VR.Technique.Penguin_Reckoning" = 1, "VR.Technique.Shark_Shooter" = 1 } },  # Lv 85 (retail 43)
+  { card = "VR.Character.Aurelia_Dingle@Ares", level = "+0", techniques = { "VR.Technique.Dust_Kick" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Chaos_Break" = 1, "VR.Awakening.Elemental_Catalyst" = 200 } },  # Lv 82 (retail 40)
+  { card = "VR.Character.Regina_Mulgrave", level = "+0", techniques = { "VR.Technique.Power_Catch" = 1, "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Flower_Power" = 1, "VR.Technique.Double_Rocket" = 1, "VR.Technique.Full_Power_Shield" = 1, "VR.Awakening.Keepers_Grit" = 200 } },  # Lv 82 (retail 40)
+]

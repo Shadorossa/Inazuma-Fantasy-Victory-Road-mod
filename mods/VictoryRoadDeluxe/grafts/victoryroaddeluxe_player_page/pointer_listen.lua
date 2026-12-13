@@ -1,5 +1,5 @@
 -- This menu steps its own pages when the plate's pointer names it (VRFW.menu_event VictoryRoadDeluxe.PointerPage), and
--- relays its R3 and L3 rows to the plate (VictoryRoadDeluxe.plate_key, player_page_common.lua).
+-- relays its R3 and L3 rows to the plate (VictoryRoadDeluxe.plate_key, Patches/all/101_player_page_part_common.lua).
 VRFW.host.install_at_init(function()
   local menu = VRFW.crc32("@POINTER_MENU@")
   local bank = "@POINTER_BANK@" == "true"

@@ -1,0 +1,44 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Chrono_Storm"
+category = "mixed"
+name = {
+  en = "Chrono Storm",
+  es = "Chrono Storm",
+  fr = "Chrono Storm",
+  de = "Chrono Storm",
+  it = "Chrono Storm",
+  pt = "Tempestade Crono",
+  ja = "クロノストーム",
+  zh_hans = "时空风暴",
+  zh_hant = "時空風暴",
+}
+icon = ["VR.Crest.Chrono_Storm"]
+requires = {
+    pool = [
+        "VR.Character.Arion_Sherwind@GO2_2", "VR.Character.Riccardo_Di_Rigo@GO2", "VR.Character.Victor_Blade@GO2",
+        "VR.Character.Fei_Rune@GO2_4", "VR.Character.Jean_Pierre_Lapin@GO2", "VR.Character.Gabriel_Garcia@GO2",
+        "VR.Character.Ryoma_Nishiki@GO2", "VR.Character.Goldie_Lemmon@GO2_3", "VR.Character.Sor@GO2_3",
+        "VR.Character.Sol_Daystar@GO2", "VR.Character.Zanark_Avalonic@GO2_5", "VR.Character.Bailong@GO2",
+    ],
+    min = 3,
+    hint = {
+      en = "A Chrono Storm player in Mixi Max",
+      es = "Un jugador de Chrono Storm en Mixi Max",
+      fr = "Un joueur de Chrono Storm en Mixi Max",
+      de = "Ein Chrono-Storm-Spieler im Mixi Max",
+      it = "Un giocatore della Chrono Storm in Mixi Max",
+      pt = "Um jogador da Tempestade Crono em Mixi Max",
+      ja = "ミキシマックスしたクロノストームの選手",
+      zh_hans = "极限合体的时空风暴球员",
+      zh_hant = "極限合體的時空風暴球員",
+    },
+}
+effects = {
+    main = [
+        { focus_at = "+7%" },
+        { affinity = "+5%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

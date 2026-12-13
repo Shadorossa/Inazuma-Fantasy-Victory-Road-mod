@@ -1,77 +1,60 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "npc_face_010"  # index number 10, retail row c11500940
-template = "stan_proud"
-icon = "c11500940"
-row = "c91500940"
-voice = "none"
+id = "Npc_Face_010"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = 0x0B90A1F5
 short_name_text = 0x0BA40179
 upper_name_text = 0
 model = "c11500940"
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+icon = "c11500940"
+colours = { hair = "#AE171C", face = "", iris = "", skin = "#FECBB8", zones = { hair = "c11500940_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_010_card"
-from = "c01000100_5"
+from = "VR.Character.Axel_Blaze@IE1#5"
 rank = 3
 element = "fire"
 position = "fw"
 sub_position = "fw"
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91500940"  # npc_face_010
-hair = "#AE171C"
-face = ""
-iris = ""
-skin = "#FECBB8"
-zones = { hair = "c11500940_hair.png" }
-
 # PsyRed: own stats and own passive Psychic Red (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+# cards.stats: own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 technique, +8 kick, -8 pressure, -8 physical)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_010"
+id = "VictoryRoadDeluxe.Character.Npc_Face_010"
+tags = ["mystic", "striker"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_010_card"
-growth = "normal"
-stats = { kick = 336, control = 244, technique = 266, pressure = 176, physical = 200, intelligence = 205, agility = 185, freedom = 138 }  # own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 technique, +8 kick, -8 pressure, -8 physical)
+[edit.param]
+stats = { kick = 336, control = 244, technique = 266, pressure = 176, physical = 200, intelligence = 205, agility = 185, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "psychic_red"
-name.en = "Psychic Red"
-name.es = "Rojo psíquico"
-name.fr = "Rouge psychique"
-name.de = "Psychisches Rot"
-name.it = "Rosso psichico"
-name.pt = "Vermelho psíquico"
-name.ja = "サイコレッド"
-name.zh_hans = "念力赤红"
-name.zh_hant = "念力赤紅"
+name = {
+  en = "Psychic Red",
+  es = "Rojo psíquico",
+  fr = "Rouge psychique",
+  de = "Psychisches Rot",
+  it = "Rosso psichico",
+  pt = "Vermelho psíquico",
+  ja = "サイコレッド",
+  zh_hans = "念力赤红",
+  zh_hant = "念力赤紅",
+}
+effects = { technique_power = "+5%", if = { half = 2 } }
 icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
-when = "second_half"
-technique_power = "+5%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_010"
-tags = ["mystic", "striker"]

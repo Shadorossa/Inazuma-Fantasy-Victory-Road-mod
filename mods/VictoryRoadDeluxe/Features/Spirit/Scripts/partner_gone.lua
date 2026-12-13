@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- A Mix pair (miximax or change mode) whose partner card left the club by another path (transfer, story, release):
 -- the pair is forgotten, the base's Mix slot is emptied and a notice waits for the menus
 -- (CMND_VICTORYROADDELUXE_MIX_NOTICE, shown by the skill board and the team dock through VRFW.pending_notice). Checked

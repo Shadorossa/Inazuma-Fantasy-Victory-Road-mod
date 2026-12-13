@@ -1,29 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c11200030"  # Mary Times Eleven
+id = "VR.Character.Mary_Times_Eleven@Victory_Road_3"
 
-[edit.moves]
-whk00160 = 1  # Wild Claw
-whk00750 = 1  # Fingers of Gaia
-whk00870 = 1  # Snakebite
-whk01640 = 11  # Maw-Ment of Truth
+[edit.model]
+colours = { hair = "#201D48", face = "#B3775D", iris = "#27AEA0", skin = "#B3775D" }
 
-[[edit.cards]]
-id = "c11200030"  # GK/MF · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 230, control = 197, technique = 194, pressure = 193, physical = 282, intelligence = 189, agility = 239, freedom = 146 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c11200030"
-hair = "#201D48"
-face = "#B3775D"
-iris = "#27AEA0"
-skin = "#B3775D"
+[edit.skills]
+techniques = {
+  "VR.Technique.Wild_Claw" = 1,
+  "VR.Technique.Fingers_Of_Gaia" = 1,
+  "VR.Technique.Snakebite" = 1,
+  "VR.Technique.Maw_Ment_Of_Truth" = 11,
+}

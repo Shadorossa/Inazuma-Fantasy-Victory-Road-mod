@@ -1,7 +1,9 @@
 -- Victory Road Deluxe points HUD (soccer_menu, soccer_battle_menu): on each side whose hyper gauge the points HUD hides
 -- (the PEG, SP and PE parts all on), the kizuna % plate moves up right under the TENSION bar, its right end on the
--- bar's slant. Each PostStep reads the global positions of the meshes _tension_bar_base01 and _kizuna_base01 and moves
--- the kizuna layer so the plate's top meets the bar's bottom; with the hyper gauge on screen nothing moves.
+-- bar's slant. After a layer change of the menu (VRFW.host.layers.version) it follows the HUD for follow_frames frames
+-- (its slide): it reads the global positions of the meshes _tension_bar_base01 and _kizuna_base01 and moves the kizuna
+-- layer so the plate's top meets the bar's bottom; between changes a frame costs no engine call. With the hyper gauge on
+-- screen nothing moves.
 -- Tunables: mods/VictoryRoadDeluxe/options.toml [config.hud_hidden_layers]; names: kizuna_under_tension.toml.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
@@ -10,6 +12,8 @@ local KizunaUnderTension = {
   MESHES = @MESHES@,
   SIDES = @SIDES@,
   moves = {},      -- corrections made per kizuna layer in this menu
+  version = nil,   -- VRFW.host.layers.version() the last follow started at
+  follow = 0,      -- frames left to follow the HUD after a layer change
   config = nil,
   logger = nil,
 }
@@ -22,10 +26,9 @@ local function read_tunables()
     return KizunaUnderTension.config or nil
   end
   local values = {}
-  for _, key in ipairs({ "tension_bar_height", "kizuna_slant_dx", "kizuna_moves_max", "kizuna_snap" }) do
-    local ok, value = VRFW.host.try_command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe",
-      "hud_hidden_layers." .. key)
-    if not ok or type(value) ~= "number" then
+  for _, key in ipairs({ "tension_bar_height", "kizuna_slant_dx", "kizuna_moves_max", "kizuna_snap", "follow_frames" }) do
+    local value = VRFW.host.config_or_warn("VictoryRoadDeluxe", "hud_hidden_layers." .. key, "number")
+    if value == nil then
       log("options.toml [config.hud_hidden_layers]", key, "missing: the kizuna plates stay")
       KizunaUnderTension.config = false
       return nil
@@ -77,6 +80,15 @@ local function step()
   if c == nil then
     return
   end
+  local version = VRFW.host.layers.version()
+  if version == nil or version ~= KizunaUnderTension.version then
+    KizunaUnderTension.version = version
+    KizunaUnderTension.follow = c.follow_frames
+  end
+  if KizunaUnderTension.follow <= 0 then
+    return
+  end
+  KizunaUnderTension.follow = KizunaUnderTension.follow - 1
   for _, side in ipairs(KizunaUnderTension.SIDES) do
     if hidden.set[side.hyper] then
       move_side(side, c)
@@ -84,7 +96,7 @@ local function step()
   end
 end
 
--- frame-calls: loop left: while the hyper gauge hides the bars it measures the TENSION bar and the kizuna plate each frame, so the plate follows the HUD's slide (no layer event tells when they moved)
+-- frame-calls: measures the TENSION bar and the kizuna plate only for follow_frames frames after a layer change (the HUD's slide); idle frames call nothing
 VRFW.host.wrap_once("PostStep", "VictoryRoadDeluxe.kizuna_under_tension", function(previous, ...)
   local result = table.pack(previous(...))
   local ok, err = pcall(step)

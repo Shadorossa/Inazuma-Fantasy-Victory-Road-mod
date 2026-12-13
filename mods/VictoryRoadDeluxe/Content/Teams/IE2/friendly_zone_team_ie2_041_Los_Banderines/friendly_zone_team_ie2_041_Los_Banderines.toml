@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 3
-roster = "exact"
 name = "Los Banderines"
-[[add.member]]
-card = "c01005160"
-loadout = 0  # Parker Leaper · GK
-[[add.member]]
-card = "c01004090"
-loadout = 0  # Jack Mate · DF
-[[add.member]]
-card = "c01005140"
-loadout = 0  # Sid Parting · DF
-[[add.member]]
-card = "c01005190"
-loadout = 0  # Trey Spotter · MF
-[[add.member]]
-card = "c01006080"
-loadout = 0  # Kit Chapman · FW
+members = [
+  { card = "VR.Character.Parker_Leaper", techniques = "own" },
+  { card = "VR.Character.Jack_Mate", techniques = "own" },
+  { card = "VR.Character.Sid_Parting", techniques = "own" },
+  { card = "VR.Character.Trey_Spotter", techniques = "own" },
+  { card = "VR.Character.Kit_Chapman", techniques = "own" },
+]

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Steve_Grim@GO1"
+tags = ["speedster", "veteran"]
+
+[edit.model]
+colours = { hair = "#5C4F3F", face = "#F0B57B", iris = "#CC8C60", skin = "#F1B67C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 235, control = 277, technique = 238, pressure = 169, physical = 185, intelligence = 239, agility = 221, freedom = 131 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Zigzag_Spark" = 1,
+  "VR.Technique.Rolling_Kick" = 12,
+  "VR.Technique.Shooting_Star" = 30,
+  "VR.Technique.Odin_Sword" = 66,
+}
+
+[edit.passive]
+name = {
+  en = "Shooting-Star Wish",
+  es = "Deseo fugaz",
+  fr = "Vœu filant",
+  de = "Sternschnuppenwunsch",
+  it = "Desiderio fugace",
+  pt = "Desejo fugaz",
+  ja = "流れ星の願い",
+  zh_hans = "流星之愿",
+  zh_hant = "流星之願",
+}
+effects = { tension_gain = "+6%", if = { score = "losing" } }

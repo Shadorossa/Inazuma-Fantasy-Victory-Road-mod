@@ -14,7 +14,6 @@ VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.skill_move_prompt = VictoryRoadDeluxe.skill_move_prompt or {}
 local SP = VictoryRoadDeluxe.skill_move_prompt
 
-SP.CMND_CONFIG = 1517091621
 SP.CMND_OPTION = 4082322029
 -- The game's guide, its copy, the action plates (SetupBaseCmdInfo gives each its action; «Pase» is action 9) and the
 -- cluster the plates stand in.
@@ -29,8 +28,6 @@ SP.NODE_BASE = 1517329426
 SP.NODE_ICON = 3659811407
 SP.ICON_SLOT = 377617583
 SP.NODE_TEXT = 950238781
--- Local units of the one probe move that measures the copy's local unit on screen.
-SP.PROBE_STEP = 100
 -- Frames a pending measure may wait for a readable screen place before it gives up until the next ask.
 SP.MEASURE_FRAMES = 10
 
@@ -40,7 +37,7 @@ SP.look = SP.look or {}        -- key -> {id, args...}: the guide's last look co
 SP.layer_pos = SP.layer_pos or nil -- {x, y, z}: the guide's last local place (nil = the layout's)
 SP.copy_x = SP.copy_x or 0     -- the copy's local x
 SP.unit = SP.unit or nil       -- screen units per local unit of the copy (measured once per layer set-up)
-SP.probe = SP.probe or nil     -- the copy's screen x before the probe move
+SP.probe = SP.probe or nil     -- the copy's unit probe (VRFW.unit_probe, x only) while it measures
 SP.shown = SP.shown or false   -- the copy is shown (VRFW.attach_guide says)
 SP.pending = SP.pending or false -- a place to measure at the next PostStep
 SP.waited = SP.waited or 0     -- frames the pending measure found no screen place
@@ -63,14 +60,13 @@ local function LogOnce(msg)
   end
 end
 
--- A value of options.toml [config.skill_move_prompt], read once (nil with one line when missing).
+-- A value of options.toml [config.skill_move_prompt], read once (nil, logged once by VRFW.host.config_or_warn, when missing).
 local function Config(key)
   SP.config = SP.config or {}
   local v = SP.config[key]
   if v == nil then
-    v = VRFW.host.command(SP.CMND_CONFIG, "VictoryRoadDeluxe", "skill_move_prompt." .. key)
-    if v == nil or v == false then
-      Log("options.toml [config.skill_move_prompt] " .. key .. " missing")
+    v = VRFW.host.config_or_warn("VictoryRoadDeluxe", "skill_move_prompt." .. key)
+    if v == nil then
       return nil
     end
     SP.config[key] = v
@@ -151,11 +147,34 @@ local function Ask()
   end
 end
 
--- One step of the measure (PostStep, only while a place is pending): first the copy's screen unit (two frames, once per
--- set-up), then the mirror of the guide's locator across «Pase»'s: x' = 2 * pass - guide, the guide's height.
+-- One step of the measure (PostStep, only while a place is pending): first the copy's screen unit (VRFW.unit_probe on
+-- x, once per set-up), then the mirror of the guide's locator across «Pase»'s: x' = 2 * pass - guide, the guide's height.
 local function Measure()
   if not SP.shown or SP.pass_index == nil then
     SP.pending = false
+    return
+  end
+  if SP.unit == nil then
+    if SP.probe == nil then
+      local base = SP.copy_x
+      SP.probe = VRFW.unit_probe.new({
+        axes = "x",
+        read_frames = SP.MEASURE_FRAMES,
+        place = function(dx) SP.copy_x = base + dx; PlaceCopy() end,
+        read = function() return GlobalX(SP.COPY, 0, SP.NODE_BASE) end,
+      })
+    end
+    local result, why = SP.probe:step()
+    if result == nil then
+      return
+    end
+    SP.probe = nil
+    if result == false then
+      LogOnce("the copy's screen unit cannot be measured (" .. why .. "): not placed")
+      SP.pending = false
+      return
+    end
+    SP.unit = result.unit_x
     return
   end
   local own = GlobalX(SP.COPY, 0, SP.NODE_BASE)
@@ -165,25 +184,6 @@ local function Measure()
       LogOnce("the copy's screen place cannot be read: not placed")
       SP.pending = false
     end
-    return
-  end
-  if SP.unit == nil then
-    if SP.probe == nil then
-      SP.probe = own
-      SP.copy_x = SP.copy_x + SP.PROBE_STEP
-      PlaceCopy()
-      return
-    end
-    local unit = (own - SP.probe) / SP.PROBE_STEP
-    SP.probe = nil
-    SP.copy_x = SP.copy_x - SP.PROBE_STEP
-    PlaceCopy()
-    if math.abs(unit) < 0.05 then
-      LogOnce("the copy did not move on the probe: not placed")
-      SP.pending = false
-      return
-    end
-    SP.unit = unit
     return
   end
   local guide = GlobalX(SP.GUIDE, 0, SP.NODE_BASE)

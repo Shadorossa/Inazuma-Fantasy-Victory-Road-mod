@@ -1,13 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Rank type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Rank"
-label = "Rival ranks"
-label_es = "Rangos de rivales"
-doc = "The strength ranks of rivals and the rank band each phase of a run draws its rivals from."
-doc_es = "Los rangos de fuerza de los rivales y la banda de rango de la que cada fase de una partida elige sus rivales."
+label = {
+  en = "Rival ranks",
+  es = "Rangos de rivales",
+}
+doc = {
+  en = "The strength ranks of rivals and the rank band each phase of a run draws its rivals from.",
+  es = "Los rangos de fuerza de los rivales y la banda de rango de la que cada fase de una partida elige sus rivales.",
+}
 
 [add.entry.Band]
 entry_table = "band"

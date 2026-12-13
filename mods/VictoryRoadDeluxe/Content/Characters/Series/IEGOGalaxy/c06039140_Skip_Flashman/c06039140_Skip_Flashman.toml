@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Skip_Flashman"
+tags = ["speedster", "brain"]
+
+[edit.model]
+colours = { hair = "#523D2E", face = "#F1B67B", iris = "#C3B39A", skin = "#F1B67A" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 208, control = 193, technique = 169, pressure = 182, physical = 227, intelligence = 213, agility = 211, freedom = 170 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Hyper_Swiper" = 11,
+  "VR.Technique.Spin_Out" = 30,
+  "VR.Technique.Whirlwind_Force" = 32,
+  "VR.Technique.Tornado_Tunnel" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Quick Step",
+  es = "Paso ligero",
+  fr = "Pas léger",
+  de = "Leichter Schritt",
+  it = "Passo leggero",
+  pt = "Passo ligeiro",
+  ja = "軽い足取り",
+  zh_hans = "轻快步伐",
+  zh_hant = "輕快步伐",
+}
+effects = { move_speed = "+2%", to = "team" }

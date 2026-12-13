@@ -1,23 +1,20 @@
--- soccer_team_dock_menu: the «Training» row of the team command list opens the training window on the selected dock.
+-- soccer_team_dock_menu: the «Training» row of the team command list opens the skill board in its training mode
+-- (graft victoryroaddeluxe_skill_board, parts/training_mode.lua) on the selected dock.
 local ROW = 6                          -- row index of "Entrenamiento" (after the 6 retail rows 0..5)
 local TEXT = @crc:VictoryRoadDeluxe.TrainingTitleNoName@
-local MENU = @crc:victoryroaddeluxe_training_menu@
+local MENU = @crc:victoryroaddeluxe_skill_board_menu@
 local LOADER_VERSION = @crc:CMND_VRFW_LOADER_VERSION@
-local KEY_DOCK_OK = @crc:VictoryRoadDeluxe.training_dock_ok@
-local KEY_DOCK_NO = @crc:VictoryRoadDeluxe.training_dock_no@
-local KEY_DOCK_TYPE = @crc:VictoryRoadDeluxe.training_dock_type@
+local TEAM_DOCK = 0                    -- the board's dock type of a team dock
 -- the text ids of the six retail rows of the team command list
 local IDS = {3845375161, 150149707, 4260689898, 22372728, 2344649719, 3924033091}
 -- Rows shown for "Entrenamiento".
 local SHOW = {0, 1, 4}
-local SIZE_BY_ROWS = {[1] = 0, [2] = 0, [3] = 1, [4] = 2, [5] = 6, [6] = 3}
 
 local host = VRFW.host
 local STEM = host.stem()   -- soccer_team_dock_menu: the stem folder of this hooks file
 
 local function locals()
-  local h = type(host) == "table" and type(host.hosts) == "table" and host.hosts[STEM] or nil
-  return h ~= nil and h.L or nil
+  return type(host) == "table" and host.locals(STEM) or nil
 end
 
 -- Maps a visible row (0-based) to the retail row.
@@ -49,10 +46,6 @@ local function available()
   return type(api) == "number"            -- the loader's Lua bridge answers
 end
 
-local function set_param(key, v)
-  VRFW.param.clear(key)
-  VRFW.param.set(key, v)
-end
 
 -- Opens soccer_formation_menu_inc OpenSelectTeamMemberControlSubWindowCore with a 7th row.
 local function open_core(a1, a2)
@@ -82,7 +75,7 @@ local function open_core(a1, a2)
     focus = 0
   end
   funcLuaCommand(2040257363, false)
-  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, SIZE_BY_ROWS[#ids] or 3, 3934778541 --[[gtxt_command01]], shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
+  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, (VRFW.list_rows.size_code(#ids)), 3934778541 --[[gtxt_command01]], shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
   waitFalse(function()
     return funcLuaCommand(VRFW.commands.IS_OPENING_MENU_OBJECT, @crc:sub_window@)
   end)
@@ -98,20 +91,17 @@ local function training_coroutine()
   local L = locals()
   funcLuaMenuCommand(@crc:CMND_SET_INPUT_ENABLE_MENU_OBJECT@, @crc:soccer_team_dock_menu@, false)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, @crc:cmn05_01_cursor@, 0, false, @crc:soccer_team_dock_menu@)
-  set_param(VictoryRoadDeluxe.training_keys.CHARA, 0)
-  set_param(KEY_DOCK_OK, 1)
-  set_param(KEY_DOCK_NO, L.n5)
-  set_param(KEY_DOCK_TYPE, 0)
-  VRFW.logger.new("VictoryRoadDeluxe")("training: team dock -> victoryroaddeluxe_training_menu", "dock", L.n5)
+  local K = VictoryRoadDeluxe.training_keys
+  VRFW.param.replace(K.CHARA, 0)
+  VRFW.param.replace(K.DOCK_NUMBER, L.n5)
+  VRFW.param.replace(K.DOCK_TYPE, TEAM_DOCK)
+  VRFW.param.replace(K.TRAINING, true)
+  VRFW.logger.new("VictoryRoadDeluxe")("training: team dock -> skill board training mode", "dock", L.n5)
   funcLuaCommand(@crc:CMND_OPEN_MENU_OBJECT@, MENU)
-  local n = 0
-  while not VRFW.menu.presence.ask(@crc:CMND_IS_EXIST_MENU@, MENU) and n < 180 do
-    coroutine.yield()
-    n = n + 1
+  local opened = VRFW.menu_over.wait(MENU)
+  if not opened then
+    VRFW.logger.new("VictoryRoadDeluxe").warn("training: the skill board never came up over the team dock")
   end
-  waitFalse(function()
-    return funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, MENU)
-  end)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, @crc:cmn05_01_cursor@, 0, true, @crc:soccer_team_dock_menu@)
   funcLuaMenuCommand(@crc:CMND_SET_INPUT_ENABLE_MENU_OBJECT@, @crc:soccer_team_dock_menu@, true)
   UpdateFormationInfo()

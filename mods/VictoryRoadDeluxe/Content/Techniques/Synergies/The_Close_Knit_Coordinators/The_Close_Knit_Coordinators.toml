@@ -1,0 +1,33 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Close_Knit_Coordinators"
+category = "duel"
+requires = {
+    pool = [
+        "VR.Character.Nelly_Raimon@IE1", "VR.Character.Celia_Hills@IE1", "VR.Character.Silvia_Woods@IE1",
+        "VR.Character.Camellia_Travis@IE3", "VR.Character.Meina_Maiden", "VR.Character.Regina_Mulgrave",
+        "VR.Character.Lanny_Tern", "VR.Character.Flammie_Gonzalez", "VR.Character.Lynn_Tambelle",
+        "VR.Character.Mila_Simmering", "VR.Character.Bastiana_Chateau", "VR.Character.Aurelia_Dingle@Ares",
+        "VR.Character.Lucy_Wongfu",
+    ],
+    min = 3,
+    hint = {
+      en = "Manager from IE1-IE3, Ares or Orion",
+      es = "Gerente de IE1-IE3, Ares u Orión",
+      fr = "Manager d'IE1-IE3, Ares ou Orion",
+      de = "Managerin aus IE1-IE3, Ares, Orion",
+      it = "Manager di IE1-IE3, Ares o Orion",
+      pt = "Gerente de IE1-IE3, Ares ou Orion",
+      ja = "IE1～IE3・アレス・オリオンのマネージャー",
+      zh_hans = "IE1-IE3、阿瑞斯、猎户座的经理",
+      zh_hant = "IE1-IE3、阿瑞斯、獵戶座的經理",
+    },
+}
+effects = {
+    main = [
+        { wall_df = "+10%" },
+        { focus_df = "+3%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 1 } },
+}

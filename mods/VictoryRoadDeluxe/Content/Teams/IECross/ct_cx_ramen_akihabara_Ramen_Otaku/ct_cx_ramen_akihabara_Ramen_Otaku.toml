@@ -1,88 +1,34 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "active_team_formation"
-kit = "ct_cx_ramen_akihabara_kit"
-emblem = "em992340"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+emblem = "VictoryRoadDeluxe.Crest.Ramen_Crest"
+captain = "VR.Character.Light_Nobel"
+members = [
+  { card = "VR.Character.Sam_Idol", techniques = "ct_cx_ramen_akihabara_loadout" },
+  { card = "VR.Character.Spencer_Gates", number = 5, techniques = "ct_cx_ramen_akihabara_loadout_2" },
+  { card = "VR.Character.Marcus_Train", number = 2, techniques = "ct_cx_ramen_akihabara_loadout_3" },
+  { card = "VR.Character.A_Woodbridge", number = 8, techniques = "ct_cx_ramen_akihabara_loadout_4" },
+  { card = "VR.Character.Light_Nobel", number = 3, techniques = "ct_cx_ramen_akihabara_loadout_5" },
+  { card = "VR.Character.Mark_Gambling", number = 10, techniques = "ct_cx_ramen_akihabara_loadout_6" },
+  { card = "VR.Character.Gaby_Farmer", techniques = "ct_cx_ramen_akihabara_loadout_7" },
+  { card = "VR.Character.Josh_Spear", number = 6, techniques = "ct_cx_ramen_akihabara_loadout_8" },
+  { card = "VR.Character.Walter_Valiant", number = 4, techniques = "ct_cx_ramen_akihabara_loadout_9" },
+  { card = "VR.Character.Theodore_Master", number = 11, techniques = "ct_cx_ramen_akihabara_loadout_10" },
+  { card = "VR.Character.Gus_Gamer", number = 9, techniques = "ct_cx_ramen_akihabara_loadout_11" },
+  { card = "VR.Character.Ham_Signalman", number = 13, techniques = "ct_cx_ramen_akihabara_loadout_12" },
+  { card = "VR.Character.Bill_Formby", number = 14, techniques = "ct_cx_ramen_akihabara_loadout_13" },
+  { card = "VR.Character.Grant_Eldorado", number = 12, techniques = "ct_cx_ramen_akihabara_loadout_14" },
+  { card = "VR.Character.Mike_Vox", techniques = "ct_cx_ramen_akihabara_loadout_15" },
+  { card = "VR.Character.Ollie_Webb", techniques = "ct_cx_ramen_akihabara_loadout_16" },
+]
 
-[[add.member]]  # Sam Idol · GK
-card = "c01001010"
-loadout = "ct_cx_ramen_akihabara_loadout"
-
-[[add.member]]  # Spencer Gates · DF
-card = "c01001050"
-number = 5
-loadout = "ct_cx_ramen_akihabara_loadout_2"
-
-[[add.member]]  # Marcus Train · DF
-card = "c01001020"
-number = 2
-loadout = "ct_cx_ramen_akihabara_loadout_3"
-
-[[add.member]]  # A. Woodbridge · MF
-card = "c01001080"
-number = 8
-loadout = "ct_cx_ramen_akihabara_loadout_4"
-
-[[add.member]]  # Light Nobel · MF
-card = "c01001030"
-number = 3
-captain = true
-loadout = "ct_cx_ramen_akihabara_loadout_5"
-
-[[add.member]]  # Mark Gambling · FW
-card = "c01001100"
-number = 10
-loadout = "ct_cx_ramen_akihabara_loadout_6"
-
-[[add.member]]  # Gaby Farmer · FW
-card = "c01001070"
-loadout = "ct_cx_ramen_akihabara_loadout_7"
-
-[[add.member]]  # Josh Spear · FW
-card = "c01001060"
-number = 6
-loadout = "ct_cx_ramen_akihabara_loadout_8"
-
-[[add.member]]  # Walter Valiant · MF
-card = "c01001040"
-number = 4
-loadout = "ct_cx_ramen_akihabara_loadout_9"
-
-[[add.member]]  # Theodore Master · FW
-card = "c01001110"
-number = 11
-loadout = "ct_cx_ramen_akihabara_loadout_10"
-
-[[add.member]]  # Gus Gamer · FW
-card = "c01001090"
-number = 9
-loadout = "ct_cx_ramen_akihabara_loadout_11"
-
-[[add.member]]  # Ham Signalman · MF
-card = "c01001120"
-number = 13
-loadout = "ct_cx_ramen_akihabara_loadout_12"
-
-[[add.member]]  # Bill Formby · DF
-card = "c01001130"
-number = 14
-loadout = "ct_cx_ramen_akihabara_loadout_13"
-
-[[add.member]]  # Grant Eldorado · GK
-card = "c01001140"
-number = 12
-loadout = "ct_cx_ramen_akihabara_loadout_14"
-
-[[add.member]]  # Mike Vox · DF
-card = "c01001150"
-loadout = "ct_cx_ramen_akihabara_loadout_15"
-
-[[add.member]]  # Ollie Webb · DF
-card = "c01001160"
-loadout = "ct_cx_ramen_akihabara_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Ramen_Akihabara"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.ramen_kit"]

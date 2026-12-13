@@ -5,9 +5,9 @@ type = "VRFW.Menu"
 # and the L2 / R2 glyph texts), both placed on the move cards' anchor like the panel's other boxes (no opening group,
 # flags[1] = 0: only the graft opens them), the family's move cards (the skill board's move plate, the retail soccer11_09
 # row, filled by the retail fill; they join the screen's common layer group with the default flags, so the screen opens
-# and closes them, each instance hidden at its setup until the graft shows it: Patches/ability_list_menu) and L2 / R2 on
+# and closes them, each instance hidden at its setup until the graft shows it: Patches/ability_list_menu), the page dots
+# under them (VRFW.page_dots: the ring and 8 dots, the same group and hiding; the plain circle's atlas) and L2 / R2 on
 # the list's layers (CMD_FUNCTION with the page arguments of [family.paging], taken in OnFunction).
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
@@ -27,6 +27,11 @@ attach = [{ layer = "victoryroaddeluxe_skill_family_back", joint = "_atc_spwin02
 menu = "ability_list_menu"
 add_layer = { name = "victoryroaddeluxe_skill_family_card", object = "victoryroaddeluxe_move_card_plate", count = 8, align = [1, 8], scale = 0.2, after = "victoryroaddeluxe_skill_family_box", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }
 resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_family_dots", object = "vrfw_page_dot", count = 9, align = [1, 8], scale = 0.2, after = "victoryroaddeluxe_skill_family_card", groups = [{ group = "common", after = "victoryroaddeluxe_skill_family_card" }] }
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
 
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"

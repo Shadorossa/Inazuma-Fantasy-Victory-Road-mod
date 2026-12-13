@@ -1,75 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_2000_bb"
 name_text = "children_of_the_night"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s14g001"
+stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s14g001", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_2000"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Children_Of_The_Night"]
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "children_of_the_night_kit"
-emblem = "em050216"
-tactics = ["wht30130", "wht30470", "wht30010"]
+emblem = "VR.Crest.Children_Of_The_Night"
+tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Aurora_Obscure", "VR.Technique.Ghost_Lock"]
 skills = []
-stadium = "s14g001"
-
-[[add.member]]
-card = "c05023410"
-moves = { whk00880 = 1, whd00820 = 1, whk00890 = 1, rhk10010 = 1, wkk00500 = 1 }  # Capable Hands, Slice and Dice, Bridge to Nowhere, Strong Punch, Koro-Koro-Gon
-
-[[add.member]]
-card = "c05023630"
-number = 3
-moves = { whd00870 = 1, who00990 = 1, whd00910 = 1, wkd00270 = 1 }  # Solar Surprise, Bungee Ball Burst, Wall of Atlantis, Trigger
-
-[[add.member]]
-card = "c05023620"
-number = 4
-moves = { whd00910 = 1, who01180 = 1, whd00790 = 1, who00970 = 1, wkd00920 = 1 }  # Wall of Atlantis, Desert Drift, Ozone Flayer, Transporter Device, Raiden
-
-[[add.member]]
-card = "c05023420"
-number = 2
-moves = { whd00790 = 1, who01000 = 1, whd00870 = 1, rhd10040 = 1, wkd00830 = 1 }  # Ozone Flayer, Plasma Cut, Solar Surprise, Cunning Pull, Kukulkan
-
-[[add.member]]
-card = "c05023430"
-moves = { whd00790 = 1, who00530 = 1, whd01320 = 1, whd01040 = 1, wkd00320 = 1 }  # Ozone Flayer, Wind God's Dance, Volcanic Flight, Asterocks, Dragoon
-
-[[add.member]]
-card = "c05023690"
-number = 9
-captain = true
-moves = { whs02300 = 1, who00200 = 1, whs02140 = 1, whs02310 = 1, wko00820 = 1 }  # Bloodsucker Bite, Heaven's Time, Holy Roller, Nocturne, Glenr
-
-[[add.member]]
-card = "c05023490"
-number = 6
-moves = { whs00380 = 1, who01000 = 1, whs01400 = 1, whs02020 = 1, wko00150 = 1 }  # Inazuma Break, Plasma Cut, Doom Spear, Dimensional Deluge, Phantasma
-
-[[add.member]]
-card = "c05023660"
-number = 7
-moves = { who00750 = 1, whd00640 = 1, who01020 = 1, rho10040 = 1, wko00480 = 1 }  # Frosticle, Vac Attack, Black Tide Ride, Nutmeg, Tachyon
-
-[[add.member]]
-card = "c05023500"
-number = 10
-moves = { whs02290 = 1, who01040 = 1, whs02250 = 1, whs02310 = 1, wko00810 = 1 }  # Werewolf Howl, Format Disk, Fangtasmagoria, Nocturne, Dire Wolf
-
-[[add.member]]
-card = "c05023510"
-number = 8
-moves = { whs01580 = 1, who00840 = 1, whs01400 = 1, whs02290 = 1, wks00860 = 1 }  # Doom Dive Drive, Rising Dragon, Doom Spear, Werewolf Howl, Asura
-
-[[add.member]]
-card = "c05023710"
-moves = { whs01480 = 1, who01050 = 1, whs02200 = 1, whs02080 = 1, wks00880 = 1 }  # Emperor Penguin 7, In-Line Stampede, Atomic Spin, Disaster Strike, Argentia
+stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
+captain = "VR.Character.Desmodus_Drakul@GO2"
+members = [
+  { card = "VR.Character.Lee_Canthrup@GO2", techniques = { "VR.Technique.Capable_Hands" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Bridge_To_Nowhere" = 1, "VR.Technique.Strong_Punch" = 1, "VR.Keshin.Koro_Koro_Gon" = 1 } },
+  { card = "VR.Character.Holly_Waters", number = 3, techniques = { "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Keshin.Trigger" = 1 } },
+  { card = "VR.Character.Ron_Innwater@GO2", number = 4, techniques = { "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Desert_Drift" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Keshin.Raiden" = 1 } },
+  { card = "VR.Character.Gerald_Fuss@GO2", number = 2, techniques = { "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Cunning_Pull" = 1, "VR.Keshin.Kukulkan" = 1 } },
+  { card = "VR.Character.Kym_Errer@GO2", techniques = { "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Volcanic_Flight" = 1, "VR.Technique.Asterocks" = 1, "VR.Keshin.Dragoon" = 1 } },
+  { card = "VR.Character.Desmodus_Drakul@GO2", number = 9, techniques = { "VR.Technique.Bloodsucker_Bite" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Holy_Roller" = 1, "VR.Technique.Nocturne" = 1, "VR.Keshin.Glenr" = 1 } },
+  { card = "VR.Character.Terri_Ann_Thrope@GO2", number = 6, techniques = { "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Technique.Dimensional_Deluge" = 1, "VR.Keshin.Phantasma" = 1 } },
+  { card = "VR.Character.Dave_Walker@GO2", number = 7, techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Technique.Black_Tide_Ride" = 1, "VR.Technique.Nutmeg" = 1, "VR.Keshin.Tachyon" = 1 } },
+  { card = "VR.Character.Wolfram_Vulpeen@GO2", number = 10, techniques = { "VR.Technique.Werewolf_Howl" = 1, "VR.Technique.Format_Disk" = 1, "VR.Technique.Fangtasmagoria" = 1, "VR.Technique.Nocturne" = 1, "VR.Keshin.Dire_Wolf" = 1 } },
+  { card = "VR.Character.Luke_Kayon@GO2", number = 8, techniques = { "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Technique.Werewolf_Howl" = 1, "VR.Keshin.Asura" = 1 } },
+  { card = "VR.Character.Nora_Flexion@GO2", techniques = { "VR.Technique.Emperor_Penguin_7" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Atomic_Spin" = 1, "VR.Technique.Disaster_Strike" = 1, "VR.Keshin.Argentia" = 1 } },
+]

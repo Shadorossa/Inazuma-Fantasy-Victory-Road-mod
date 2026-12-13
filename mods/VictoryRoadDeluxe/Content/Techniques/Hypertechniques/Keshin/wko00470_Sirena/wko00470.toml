@@ -1,31 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000470"
-model = "k000470"
-auras = ["wko00470"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00470"
-kind = "armour"
-owner = 0x495E5B64
-source = { spirit = "wko00470" }
-users = { cards = [0xE0AA5516] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00471"
-kind = "armour"
-owner = 0x966DD7DE
-source = { spirit = "wko00470" }
-users = { cards = [0x3F99D9AC] }
+[[edit]]
+id = "VR.Keshin.Sirena"
+points = { max = 170, technique_cost = 30, atk = 80 }
+effects = [
+  { pressure = "-10%", to = { who = "rival", metres = 8 } },
+]

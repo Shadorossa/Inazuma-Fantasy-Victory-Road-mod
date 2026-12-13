@@ -1,0 +1,55 @@
+type = "VRFW.Hissatsu"
+root_motion_bake = true
+read_order = "CrossSeries"
+language = "none"
+
+[[add]]
+id = "Goopy_Gloopy_Goo_Fireworks"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Goopy_Gloopy_Goo"
+growth_type = "plus_x"
+order = 36
+name_text = 0x35E8E44B
+description_text = 0x607E3619
+manual = true
+event = "ev62_95110_1"
+fail_event = "ev62_95110_2"
+telop = "none"
+power = { min = 60, max = 380 }
+tp = 60
+name = {
+  en = "Goopy Gloopy Goo (Fireworks)",
+  es = "Grumo pegapasta (fuegos artificiales)",
+  fr = "Pâte gluante (feu d'artifice)",
+  de = "Eierkuchen-Falle (Feuerwerk)",
+  it = "Impasto di Goldie (Fuochi d'artificio)",
+  pt = "Boleadeira de Mochi (Fogos)",
+  ja = "もちもち黄粉餅（花火）",
+  zh_hans = "软糯糯黄豆粉年糕（烟花）",
+  zh_hant = "黏呼呼麻糬（煙火）",
+}
+description = {
+  en = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  es = "El Grumo pegapasta en versión de\nfestival, entre fuegos artificiales.",
+  fr = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  de = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  it = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  pt = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  ja = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  zh_hans = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+  zh_hant = "The Goopy Gloopy Goo in its festival\nversion, among fireworks.",
+}
+
+# the ball aura lights: pale yellow in Cross (white in retail)
+[add.effect]
+object = "ev62010600"
+id = "ev62951100"
+events = []
+
+[add.effect.colors]
+ballaura = { color = [0.9838, 1.0, 0.7704], pieces = ["Effect_BallAura1_01", "Effect_BallAura1_03", "Effect_BallAura1_04", "Effect_BallAura1_06", "Effect_BallAura1_08"] }
+
+[[add.event_effect]]
+event = "ev62_95110_1"
+object = "Effects/ev62951101/ev62951101.objbin"
+cuts = ["c0011", "c0021", "c0031"]

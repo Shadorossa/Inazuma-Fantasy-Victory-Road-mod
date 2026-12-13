@@ -1,116 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0700"
-key = "evt_te_212683"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_070_010"
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00740 = 1, whk00780 = 19, whk00790 = 48 }  # Anchors Aweigh, Whip Crack, Crystal Barrier
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00800 = 1, who00530 = 20, whs01520 = 29 }  # Killer Whale, Wind God's Dance, Headbanger
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00800 = 1, whd00750 = 16, whd00830 = 52 }  # Killer Whale, Whirlpool, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00800 = 1, who00680 = 12, whd00840 = 56 }  # Killer Whale, Log Roll, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00680 = 1, whd00750 = 16, whd00820 = 44 }  # Log Roll, Whirlpool, Slice and Dice
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whd00800 = 1, who00770 = 56 }  # Killer Whale, Pyroclastic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00530 = 1, whs01640 = 20, who00680 = 27 }  # Wind God's Dance, Flying Fish, Log Roll
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whs01610 = 1, whd00800 = 20, who00790 = 31, whs00440 = 48 }  # Sonic Shot, Killer Whale, Criss-Cross, Eternal Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00530 = 1, whd00800 = 20, whs01510 = 27, who00800 = 60 }  # Wind God's Dance, Killer Whale, Bouncing Bomb, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs01640 = 1, who00530 = 20, whd00790 = 55, whs00400 = 62 }  # Flying Fish, Wind God's Dance, Ozone Flayer, Emperor Penguin No. 2
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { whs01640 = 1, who00530 = 20, whs01650 = 35, who00830 = 58 }  # Flying Fish, Wind God's Dance, Sidewinder, Fugue Wave
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00820 = 1, whk00740 = 20, whk00790 = 48 }  # Ultrasonic, Anchors Aweigh, Crystal Barrier
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01640 = 5, whs01520 = 19, who00530 = 35 }  # Flying Fish, Headbanger, Wind God's Dance
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 5, who00700 = 19, whd00800 = 35 }  # Whirlpool, Grand Slam, Killer Whale
-
-[[edit.member]]
-patch = true
-level_offset = -1
-moves = { whd00750 = 19, whd00890 = 22, whd00800 = 35, who00840 = 48 }  # Whirlpool, Great Wall, Killer Whale, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01640 = 10, who00760 = 22, whs00400 = 57, who00810 = 62 }  # Flying Fish, Boomerang Bluff, Emperor Penguin No. 2, Dance on Air
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_070_010"
-
-[[edit.member]]
-slot = 2
-patch = true
-moves = { whd00800 = 1, whd00750 = 16, whd00830 = 52 }  # Killer Whale, Whirlpool, Pincer Pinch
-aura = "wko00180"
-
-[[edit.member]]
-slot = 7
-patch = true
-moves = { whs01610 = 1, whd00800 = 20, who00790 = 31, whs00440 = 48 }  # Sonic Shot, Killer Whale, Criss-Cross, Eternal Blizzard
-aura = "wko00090"
-
-[[edit.member]]
-slot = 9
-patch = true
-moves = { whs01640 = 1, who00530 = 20, whd00790 = 55, whs00400 = 62 }  # Flying Fish, Wind God's Dance, Ozone Flayer, Emperor Penguin No. 2
-aura = "wks00130"
+based_on = "VR.Team.Pirates_Cove"
+changes = [
+  { card = "VR.Character.Ishmael_Ahab", level = "+4", techniques = { "VR.Technique.Anchors_Aweigh" = 1, "VR.Technique.Whip_Crack" = 19, "VR.Technique.Crystal_Barrier" = 48 } },
+  { card = "VR.Character.Sinbad_Saylor", level = "+0", techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Wind_Gods_Dance" = 20, "VR.Technique.Headbanger" = 29 } },
+  { card = "VR.Character.Octavus_Kraken@GO1", level = "+2", techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Whirlpool" = 16, "VR.Technique.Pincer_Pinch" = 52 }, spirit = "VR.Keshin.White_Pawn" },
+  { card = "VR.Character.Roger_Jolly", level = "+2", techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Log_Roll" = 12, "VR.Technique.Spatial_Portal" = 56 } },
+  { card = "VR.Character.Cheung_Po", level = "+0", techniques = { "VR.Technique.Log_Roll" = 1, "VR.Technique.Whirlpool" = 16, "VR.Technique.Slice_And_Dice" = 44 } },
+  { card = "VR.Character.Rob_Crusoe", level = "+1", techniques = { "VR.Technique.Killer_Whale" = 1, "VR.Technique.Pyroclastic" = 56 } },
+  { card = "VR.Character.William_Kidd", level = "+0", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Flying_Fish" = 20, "VR.Technique.Log_Roll" = 27 } },
+  { card = "VR.Character.Dakkar_Nemo@GO1", level = "+2", techniques = { "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Killer_Whale" = 20, "VR.Technique.Criss_Cross" = 31, "VR.Technique.Eternal_Blizzard" = 48 }, spirit = "VR.Keshin.Scramjet" },
+  { card = "VR.Character.Santelmo_Phyre", level = "+1", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Killer_Whale" = 20, "VR.Technique.Bouncing_Bomb" = 27, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Davy_Jones@GO1", level = "+5", techniques = { "VR.Technique.Flying_Fish" = 1, "VR.Technique.Wind_Gods_Dance" = 20, "VR.Technique.Ozone_Flayer" = 55, "VR.Technique.Emperor_Penguin_No_2" = 62 }, spirit = "VR.Keshin.Poseidon" },
+  { card = "VR.Character.Calico_Corsair", level = "+1", techniques = { "VR.Technique.Flying_Fish" = 1, "VR.Technique.Wind_Gods_Dance" = 20, "VR.Technique.Sidewinder" = 35, "VR.Technique.Fugue_Wave" = 58 } },
+  { card = "VR.Character.Nick_Tofobia", level = "+0", techniques = { "VR.Technique.Ultrasonic" = 1, "VR.Technique.Anchors_Aweigh" = 20, "VR.Technique.Crystal_Barrier" = 48 } },
+  { card = "VR.Character.Marley_Hookson", level = "+0", techniques = { "VR.Technique.Flying_Fish" = 5, "VR.Technique.Headbanger" = 19, "VR.Technique.Wind_Gods_Dance" = 35 } },
+  { card = "VR.Character.Bart_Black", level = "+0", techniques = { "VR.Technique.Whirlpool" = 5, "VR.Technique.Grand_Slam" = 19, "VR.Technique.Killer_Whale" = 35 } },
+  { card = "VR.Character.Frank_Drake@GO1", level = "-1", techniques = { "VR.Technique.Whirlpool" = 19, "VR.Technique.Great_Wall" = 22, "VR.Technique.Killer_Whale" = 35, "VR.Technique.Rising_Dragon" = 48 } },
+  { card = "VR.Character.Barnabas_Rossa", level = "+0", techniques = { "VR.Technique.Flying_Fish" = 10, "VR.Technique.Boomerang_Bluff" = 22, "VR.Technique.Emperor_Penguin_No_2" = 57, "VR.Technique.Dance_On_Air" = 62 } },
+]

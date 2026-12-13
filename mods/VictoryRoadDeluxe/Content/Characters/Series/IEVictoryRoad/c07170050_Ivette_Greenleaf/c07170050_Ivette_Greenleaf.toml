@@ -1,118 +1,105 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "face_13"  # sheet number 13, head c07170050
-template = "stan_proud"
-gender = "female"
-row = "c07170050"
-voice = "none"
+id = "Face_13"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_13"
 short_name_text = "VictoryRoadDeluxe.chara_face_13_short"
 upper_name_text = "VictoryRoadDeluxe.chara_face_13_upper"
 model = 0x7E46589A
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#F3CAD8", face = "#FEDACA", iris = "#8C0057", skin = "#FFDACA", zones = { face = "c07170050_face.png" } }
+
+[add.param]
 id = "unused_faces_face_13_card"
-from = "c05028040"
+from = "VR.Character.Riccardo_Di_Rigo@GO2"
 rank = 3
 element = "forest"
 position = "mf"
 sub_position = "mf"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c07170050"  # face_13
-hair = "#F3CAD8"
-face = "#FEDACA"
-iris = "#8C0057"
-skin = "#FFDACA"
-zones = { face = "c07170050_face.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_13"
-text.en = "Ivette Greenleaf"
-text.es = "Ivette Greenleaf"
-text.fr = "Ivette Greenleaf"
-text.de = "Ivette Greenleaf"
-text.it = "Ivette Greenleaf"
-text.pt = "Ivette Greenleaf"
-text.ja = "[若苗/わかなえ] [翠/みどり]"
-text.zh_hans = "若苗 翠"
-text.zh_hant = "若苗 翠"
+text = {
+  en = "Ivette Greenleaf",
+  es = "Ivette Greenleaf",
+  fr = "Ivette Greenleaf",
+  de = "Ivette Greenleaf",
+  it = "Ivette Greenleaf",
+  pt = "Ivette Greenleaf",
+  ja = "[若苗/わかなえ] [翠/みどり]",
+  zh_hans = "若苗 翠",
+  zh_hant = "若苗 翠",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_13_short"
-text.en = "Ivette"
-text.es = "Ivette"
-text.fr = "Ivette"
-text.de = "Ivette"
-text.it = "Ivette"
-text.pt = "Ivette"
-text.ja = "[若苗/わかなえ]"
-text.zh_hans = "若苗"
-text.zh_hant = "若苗"
+text = {
+  en = "Ivette",
+  es = "Ivette",
+  fr = "Ivette",
+  de = "Ivette",
+  it = "Ivette",
+  pt = "Ivette",
+  ja = "[若苗/わかなえ]",
+  zh_hans = "若苗",
+  zh_hant = "若苗",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_13_upper"
-text.en = "IVETTE"
-text.es = "IVETTE"
-text.fr = "IVETTE"
-text.de = "IVETTE"
-text.it = "IVETTE"
-text.pt = "IVETTE"
-text.ja = "WAKANAE"
-text.zh_hans = "WAKANAE"
-text.zh_hant = "WAKANAE"
+text = {
+  en = "IVETTE",
+  es = "IVETTE",
+  fr = "IVETTE",
+  de = "IVETTE",
+  it = "IVETTE",
+  pt = "IVETTE",
+  ja = "WAKANAE",
+  zh_hans = "WAKANAE",
+  zh_hant = "WAKANAE",
+}
 
 # Ivette Greenleaf: own stats and own passive Evergreen (owner 2026-12-03): last third of each half: his tension cost -6 %
+# cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 control, +8 intelligence, -8 kick, -8 physical)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.face_13"
+id = "VictoryRoadDeluxe.Character.Face_13"
+tags = ["brain"]
 
-[[edit.cards]]
-id = "unused_faces_face_13_card"
-growth = "normal"
-stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 control, +8 intelligence, -8 kick, -8 physical)
+[edit.param]
+stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 194, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "evergreen"
-name.en = "Evergreen"
-name.es = "Hoja perenne"
-name.fr = "Feuille persistante"
-name.de = "Immergrün"
-name.it = "Sempreverde"
-name.pt = "Sempre-verde"
-name.ja = "常緑の葉"
-name.zh_hans = "常青之叶"
-name.zh_hant = "常青之葉"
-icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
-when = "last_third"
-tension_cost = "-6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.face_13"
-tags = ["brain"]
+name = {
+  en = "Evergreen",
+  es = "Hoja perenne",
+  fr = "Feuille persistante",
+  de = "Immergrün",
+  it = "Sempreverde",
+  pt = "Sempre-verde",
+  ja = "常緑の葉",
+  zh_hans = "常青之叶",
+  zh_hant = "常青之葉",
+}
+effects = { tension_cost = "-6%", if = { third = "last" } }

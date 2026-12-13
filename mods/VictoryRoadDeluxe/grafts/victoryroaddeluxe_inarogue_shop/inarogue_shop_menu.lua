@@ -34,8 +34,6 @@ local RL = {
   ITEM_NUM = @crc:CMND_GET_ITEM_NUM@,     -- CMND_GET_ITEM_NUM (item, false) -> count
   ADD_ITEM = @crc:CMND_ADD_ITEM_ONLY@,     -- CMND_ADD_ITEM_ONLY (item, n, window)
   DEL_ITEM = @crc:CMND_DELETE_ITEM@,      -- CMND_DELETE_ITEM (item, n)
-  SAVE = @crc:CMND_SYSTEM_AUTO_SAVE@,         -- CMND_SYSTEM_AUTO_SAVE
-  SAVE_BUSY = @crc:CMND_VRFW_SLOT_BUSY@,    -- CMND_VRFW_SLOT_BUSY
   SHOP_TAB = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_SHOP_TAB@,
 }
 
@@ -50,7 +48,7 @@ local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01
 local L_TABBAR = @crc:cmn06_01_list_tab_attach@
 local L_PILL = @crc:shop01_04d_token_item_5dig@       -- shop01_04d_token_item_5dig  x1 (retail currency pill of shop_menu)
 local L_TABITEM = @crc:cmn06_20_list_tab_item@
-local TAB_SLOTS = 9
+local TAB_SLOTS = 9             -- the cmn06_20_list_tab_item instances of Menus/rogue_shop.toml (count = 9)
 local L_HEX = @crc:inarogue_map_plat@        -- inarogue_map_plat   x per       (455) hexagons
 local L_SHADOW = @crc:inarogue_map_emb@      -- inarogue_map_emb    x per       (457) shadows
 local L_PRICE = @crc:inarogue_map_tag@
@@ -69,20 +67,20 @@ local TB = {
   BASE = @crc:list_tab_base01@,   -- list_tab_base01 (node)
   TEX = "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx",   -- the tab plate atlas (hashed where it is drawn)
   SPR = @crc:list_tab_base02@,   -- shop_menu's plate
-  STYLE = 2896964141,  -- shop_menu's tab text style
-  GAIJI_L = 3734986708, GAIJI_R = 613442231,   -- system texts: the L1 / R1 key glyphs of the active device (Z / C)
+  STYLE = 2896964141,  -- shop_menu's tab text style (its name is not known)
+  GAIJI_L = 3734986708, GAIJI_R = 613442231,   -- system text ids (no names): the L1 / R1 key glyphs of the active device (Z / C)
   -- The page keys.
   KEY_L2 = "<CMD_FUNCL2>", KEY_R2 = "<CMD_FUNCR2>",
   ICON_BASE = @crc:_icon_base01@,
   PLAY_ANIM = @crc:CMND_PLAY_ANIME_TYPE@, ANIM_FOCUS = @crc:Focus@, ANIM_SET_BUTTON = @crc:button@, ANIM_IN = 0, ANIM_OUT = 2,
-  PLATE_MESH = 4025857287,
+  PLATE_MESH = @crc:_list_tab_base01@,
   GLYPH_L = {181, 246}, GLYPH_R = {699, 246},    -- centres of _text_btn_l01 / _r01 (38 px boxes) in the layout
 }
 local PILL = {
-  ICON_TEX = 3352331282 --[[#/menu/200_icon/02_icon_item/icon_item10.g4tx]],  -- #/menu/200_icon/02_icon_item/icon_item10.g4tx
-  ICON = 4269249000,      -- tk_rg000001 (the Rogue points icon, items\rogue_points.toml)
+  ICON_TEX = "#/menu/200_icon/02_icon_item/icon_item10.g4tx",   -- hashed where it is drawn
+  ICON = @crc:tk_rg000001@,      -- the Rogue points icon (items\rogue_points.toml)
   ICON_NODE = @crc:icon_token_dmy01@, -- icon_token_dmy01
-  NUM_PRIM = 112229990,   -- the pill's number primitive
+  NUM_PRIM = 112229990,   -- the pill's number primitive (name not known; VRFW's menu_graphic_number_config row 0x06B07E66)
 }
 
 local C = {
@@ -159,7 +157,7 @@ local LEVEL_GUARD = 30
 local CLICK_GUARD = 30          -- frames at 60 fps of real time a decided click ignores the next clicks
 local click_guard = nil         -- VRFW.key_repeat.wait while it runs
 local anim = {}
-local save_req = nil
+local save_watch = nil          -- the pending save of INAROGUE's slot (SaveWatch)
 local vrfw_co = nil
 local Kit, Ptr, Call, Log       -- set in OnInit
 
@@ -331,8 +329,11 @@ local function ReadList()
   Layout()
 end
 
-local function RequestSave()
-  save_req = {frames = 0, sent = false}
+--@lib victoryroaddeluxe_inarogue_screen.lua#SaveWatch
+
+-- a save of INAROGUE's slot, asked under `tag` (Step runs it while no coroutine of the screen runs)
+local function RequestSave(tag)
+  save_watch = SaveWatch(tag or "shop", Log)
 end
 
 local function FlushPoints()
@@ -351,7 +352,7 @@ local function FlushPoints()
   local added = math.max(0, Int(Call(RL.ITEM_NUM, id, false)) - before)
   if added > 0 then
     Call(RL.GIVEN, added)
-    RequestSave()
+    RequestSave("points handed over")
   end
   Log("points handed over", added, "of", pending)
   return added
@@ -787,7 +788,7 @@ local function Unlock(a)
     return
   end
   Equip(a)
-  RequestSave()
+  RequestSave("bought")
   Refresh()
   Message(Text(TXT.UNLOCKED, a.name))
 end
@@ -809,7 +810,7 @@ local function Decide(src)
   end
   if a.owned then
     if not a.current and Equip(a) then
-      RequestSave()
+      RequestSave("equipped")
       Refresh()
     end
     return
@@ -959,7 +960,7 @@ local function ReadTabs()
       if PAGES[id] and #tabs < TAB_SLOTS then
         tabs[#tabs + 1] = {id = id, text = text, icon = type(icon) == "number" and icon or nil}
       else
-        Log("shop tab without a page here", id)
+        Log("shop tab without a page here or past the screen's tabs", id)
       end
     end
   end
@@ -978,7 +979,7 @@ function OnInit()
   funcLuaMenuCommand(C.LOAD_TEX, TEX_UI)
   funcLuaMenuCommand(C.LOAD_TEX, ART.map)
   funcLuaMenuCommand(C.LOAD_TEX, ART.marker)
-  funcLuaMenuCommand(C.LOAD_TEX, "#/menu/200_icon/02_icon_item/icon_item10.g4tx")   -- the pill's icon
+  funcLuaMenuCommand(C.LOAD_TEX, PILL.ICON_TEX)   -- the pill's icon
   funcLuaMenuCommand(C.LOAD_TEX, "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx")   -- the tab icons
   ReadTabs()
   lit_tab = nil
@@ -1038,7 +1039,7 @@ function OnSetupLayer(a1, a2)
     Kit.hide_off_screen(a1, a2)
   elseif a1 == L_PILL then
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, CUR, false)
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, PILL.ICON_TEX, PILL.ICON, PILL.ICON_NODE, 0, a2)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.crc32(PILL.ICON_TEX), PILL.ICON, PILL.ICON_NODE, 0, a2)
     Kit.hide_off_screen(a1, a2)
   elseif a1 == L_GUIDE_LINE then
     UpdateGuideLine()
@@ -1128,25 +1129,18 @@ function OnBack(a1)
     return 1
   end
   funcLuaCommand(C.SE, SE_BACK)
-  if save_req ~= nil and not save_req.sent then
-    Call(RL.SAVE)
+  if save_watch ~= nil then
+    save_watch.send()
   end
   Close(0)
   return 1
 end
 
+-- one frame of the pending save
 local function SaveStep()
-  local s = save_req
-  if s == nil or s.sent then
-    return
+  if save_watch ~= nil and save_watch.step() ~= "waiting" then
+    save_watch = nil
   end
-  s.frames = s.frames + 1
-  if Call(RL.SAVE_BUSY) == true and s.frames < 300 then
-    return
-  end
-  s.sent = true
-  Call(RL.SAVE)
-  Log("save request")
 end
 
 -- frame-calls: own screen: the mouse is read only in a frame with input news (VRFW.pointer); its zones are laid each frame without a game call; loop left: the breathing idle of the shown sprites is drawn frame by frame (no layer animation plays it yet); the save and the draws run only when due

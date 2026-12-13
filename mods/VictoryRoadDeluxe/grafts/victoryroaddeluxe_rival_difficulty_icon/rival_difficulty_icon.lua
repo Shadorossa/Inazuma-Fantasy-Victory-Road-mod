@@ -47,12 +47,11 @@ local Id = setmetatable({}, {
   end,
 })
 
--- The configuration values, read at their first use; a missing key is logged once and reads nil.
+-- The configuration values, read at their first use; a missing key is logged once (VRFW.host.config_or_warn) and reads nil.
 local Config = setmetatable({}, {
   __index = function(values, key)
-    local value = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, Names.config_mod, Names.config_section .. key)
-    if value == false or value == nil then
-      Log("config_" .. key, "options.toml [config.rival_difficulty_icon] " .. key .. " is missing")
+    local value = VRFW.host.config_or_warn(Names.config_mod, Names.config_section .. key)
+    if value == nil then
       return nil
     end
     rawset(values, key, value)

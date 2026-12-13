@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Melvin_Moodry"
+tags = ["speedster", "wall"]
+
+[edit.model]
+colours = { hair = "#494C31", face = "#F2C5A6", iris = "#8C8CC2", skin = "#F2C5A6" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 213, control = 189, technique = 180, pressure = 215, physical = 266, intelligence = 244, agility = 193, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Clone_Defence" = 13,
+  "VR.Technique.Double_Cyclone" = 20,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Hurricane_Arrows" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Storm on the Pier",
+  es = "Tormenta en el muelle",
+  fr = "Tempête sur le quai",
+  de = "Sturm am Pier",
+  it = "Tempesta sul molo",
+  pt = "Tempestade no cais",
+  ja = "桟橋の嵐",
+  zh_hans = "码头风暴",
+  zh_hant = "碼頭風暴",
+}
+effects = { block_power = "+3%", to = { element = "wind", position = "df" } }

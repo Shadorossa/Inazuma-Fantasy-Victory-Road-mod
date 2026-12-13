@@ -22,7 +22,7 @@ VictoryRoadDeluxe.InaRogue.welcome = {
     MSG = {@crc:inarogue_ir_welcome_msg@},
     TITLE = {@crc:inarogue_ir_welcome_title@},
     SUB = {@crc:inarogue_ir_welcome_sub@},
-    STAR_ON = {1175946280 --[[`inarogue_ir_star_on`]]},
+    STAR_ON = {@crc:inarogue_ir_star_on@ --[[`inarogue_ir_star_on`]]},
     STAR_OFF = {@crc:inarogue_ir_star_off@},
   },
   open = false,

@@ -1,35 +1,51 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Space Sunrise (Inazuma Eleven SD, スペースサンライズ, SD move 171311700): Photon Crash (whd00290) with the
 # SD move's cut-in, the duel carried to the Moon under the rising sun (Animations/space_sunrise/space_sunrise.toml,
 # Effects/space_sunrise.toml). Its numbers (power, TP, recast, growth) are its base's after the rebalance; its element is
 # mountain, the SD move's attribute (the base is fire); its series (Inazuma Eleven SD) is its own. Nobody learns it: it
 # is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Space Sunrise (Hissatsu/space_sunrise.toml): ev62860290, the Inazuma Eleven SD Space Sunrise
+# pieces (171311700: the lunar ground, the Moon, the Earth, the sun, the skyline streaks and the whiteout, 38 pieces with
+# their own SD materials and curves) with one clip per shot, a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `space_sunrise`) (scratch side: D:/agents/spacesunrise/build_sunrise.py and
+# make_object.py, owner-approved preview). Photon Crash's own object is hidden in every shot.
 [[add]]
-id = "space_sunrise"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whd00290"
+id = "Space_Sunrise"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Photon_Crash"
+growth_type = "plus_x"
 manual = true
 element = "mountain"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.space_sunrise"
-name.en = "Space Sunrise"
-name.es = "Amanecer espacial"
-name.fr = "Aube spatiale"
-name.de = "Sonnenaufgang im All"
-name.it = "Alba spaziale"
-name.pt = "Amanhecer espacial"
-name.ja = "スペースサンライズ"
-name.zh_hans = "太空日出"
-name.zh_hant = "太空日出"
-description.en = "Carry the duel up to the Moon and take the ball\nas the sun rises behind the Earth."
-description.es = "Lleva el duelo hasta la Luna y roba el balón\nmientras el sol sale tras la Tierra."
-description.fr = "Emmène le duel jusqu'à la Lune et prends le ballon\npendant que le soleil se lève derrière la Terre."
-description.de = "Trage das Duell bis zum Mond und hol dir den Ball,\nwährend hinter der Erde die Sonne aufgeht."
-description.it = "Porta il duello fino alla Luna e ruba il pallone\nmentre il sole sorge dietro la Terra."
-description.pt = "Leve o duelo até à Lua e roube a bola\nenquanto o sol nasce atrás da Terra."
-description.ja = "月面まで勝負を持ちこみ、\n地球の向こうから昇る太陽とともにボールを奪う！"
-description.zh_hans = "把对决带到月球之上，\n在地球后升起的朝阳中夺下球。"
-description.zh_hant = "把對決帶到月球之上，\n在地球後升起的朝陽中奪下球。"
+event = "VictoryRoadDeluxe.Technique.Space_Sunrise"
+name = {
+  en = "Space Sunrise",
+  es = "Amanecer espacial",
+  fr = "Aube spatiale",
+  de = "Sonnenaufgang im All",
+  it = "Alba spaziale",
+  pt = "Amanhecer espacial",
+  ja = "スペースサンライズ",
+  zh_hans = "太空日出",
+  zh_hant = "太空日出",
+}
+description = {
+  en = "Carry the duel up to the Moon and take the ball\nas the sun rises behind the Earth.",
+  es = "Lleva el duelo hasta la Luna y roba el balón\nmientras el sol sale tras la Tierra.",
+  fr = "Emmène le duel jusqu'à la Lune et prends le ballon\npendant que le soleil se lève derrière la Terre.",
+  de = "Trage das Duell bis zum Mond und hol dir den Ball,\nwährend hinter der Erde die Sonne aufgeht.",
+  it = "Porta il duello fino alla Luna e ruba il pallone\nmentre il sole sorge dietro la Terra.",
+  pt = "Leve o duelo até à Lua e roube a bola\nenquanto o sol nasce atrás da Terra.",
+  ja = "月面まで勝負を持ちこみ、\n地球の向こうから昇る太陽とともにボールを奪う！",
+  zh_hans = "把对决带到月球之上，\n在地球后升起的朝阳中夺下球。",
+  zh_hant = "把對決帶到月球之上，\n在地球後升起的朝陽中奪下球。",
+}
+
+# It plays in the three shots, attached like Photon Crash's object.
+[[add.event_effect]]
+event = "ev62_86029"
+object = "effect/event/ev62/ev62860290/ev62860290.objbin"
+actor = "ev62860290"
+cuts = ["c0010", "c0020", "c0030"]
+attach = { point = "point_eff", locator = "evp_eff01" }

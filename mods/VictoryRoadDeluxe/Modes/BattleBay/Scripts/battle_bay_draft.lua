@@ -1,3 +1,8 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save", "flags", "effects"], after = "battle_bay_active_team.lua"
+-- The Draft: the Draft tile's 16 picks written over its member rows (with «Random special moves», each with a drawn set
+-- of moves), the drafted squad kept in the save slot while its Campaign runs, and the Draft tile's decide in the free
+-- match; it tells the Tournament script when a run's drafted squad is lost (a signal); in «Chaos mode» it gives each
+-- drafted player his drawn element, position, passives and spirit in the match (effects: the spirit slot's set_move)
 -- Victory Road Deluxe, Battle Bay part: the Estadio BB Draft. The Draft tile's 16 places are filled one at a time, each from
 -- five candidates of the Battle Bay squads (and of the persons in no squad); the picks are written over the Draft tile's
 -- member rows in memory, so the drafted squad plays the Campaign (kept in the save slot while it runs) or a free match.

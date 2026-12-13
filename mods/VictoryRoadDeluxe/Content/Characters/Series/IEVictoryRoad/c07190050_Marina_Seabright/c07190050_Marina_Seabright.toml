@@ -1,118 +1,105 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "face_20"  # sheet number 20, head c07190050
-template = "stan_proud"
-gender = "female"
-row = "c07190050"
-voice = "none"
+id = "Face_20"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_20"
 short_name_text = "VictoryRoadDeluxe.chara_face_20_short"
 upper_name_text = "VictoryRoadDeluxe.chara_face_20_upper"
 model = 0xC176E6FB
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#FFF0ED", face = "#FFDFCE", iris = "#968EE1", skin = "#FFDECD", zones = { face = "c07190050_face.png", hair = "c07190050_hair.png" } }
+
+[add.param]
 id = "unused_faces_face_20_card"
-from = "c02023370"
+from = "VR.Character.Shawn_Froste@IE2_2"
 rank = 3
 element = "wind"
 position = "fw"
 sub_position = "fw"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c07190050"  # face_20
-hair = "#FFF0ED"
-face = "#FFDFCE"
-iris = "#968EE1"
-skin = "#FFDECD"
-zones = { face = "c07190050_face.png", hair = "c07190050_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_20"
-text.en = "Marina Seabright"
-text.es = "Marina Seabright"
-text.fr = "Marina Seabright"
-text.de = "Marina Seabright"
-text.it = "Marina Seabright"
-text.pt = "Marina Seabright"
-text.ja = "[汐見/しおみ] [渚/なぎさ]"
-text.zh_hans = "汐见 渚"
-text.zh_hant = "汐見 渚"
+text = {
+  en = "Marina Seabright",
+  es = "Marina Seabright",
+  fr = "Marina Seabright",
+  de = "Marina Seabright",
+  it = "Marina Seabright",
+  pt = "Marina Seabright",
+  ja = "[汐見/しおみ] [渚/なぎさ]",
+  zh_hans = "汐见 渚",
+  zh_hant = "汐見 渚",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_20_short"
-text.en = "Marina"
-text.es = "Marina"
-text.fr = "Marina"
-text.de = "Marina"
-text.it = "Marina"
-text.pt = "Marina"
-text.ja = "[汐見/しおみ]"
-text.zh_hans = "汐见"
-text.zh_hant = "汐見"
+text = {
+  en = "Marina",
+  es = "Marina",
+  fr = "Marina",
+  de = "Marina",
+  it = "Marina",
+  pt = "Marina",
+  ja = "[汐見/しおみ]",
+  zh_hans = "汐见",
+  zh_hant = "汐見",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_20_upper"
-text.en = "MARINA"
-text.es = "MARINA"
-text.fr = "MARINA"
-text.de = "MARINA"
-text.it = "MARINA"
-text.pt = "MARINA"
-text.ja = "SHIOMI"
-text.zh_hans = "SHIOMI"
-text.zh_hant = "SHIOMI"
+text = {
+  en = "MARINA",
+  es = "MARINA",
+  fr = "MARINA",
+  de = "MARINA",
+  it = "MARINA",
+  pt = "MARINA",
+  ja = "SHIOMI",
+  zh_hans = "SHIOMI",
+  zh_hant = "SHIOMI",
+}
 
 # Marina Seabright: own stats and own passive Bright Tide (owner 2026-12-03): with a wind teammate: his shot power +6 %
+# cards.stats: own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 control, -8 pressure, -8 physical)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.face_20"
+id = "VictoryRoadDeluxe.Character.Face_20"
+tags = ["striker"]
 
-[[edit.cards]]
-id = "unused_faces_face_20_card"
-growth = "normal"
-stats = { kick = 323, control = 250, technique = 259, pressure = 239, physical = 153, intelligence = 252, agility = 153, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 control, -8 pressure, -8 physical)
+[edit.param]
+stats = { kick = 323, control = 250, technique = 259, pressure = 239, physical = 153, intelligence = 252, agility = 153, freedom = 138 }
+rank = 0
 
 [edit.passive]
-id = "bright_tide"
-name.en = "Bright Tide"
-name.es = "Marea brillante"
-name.fr = "Marée scintillante"
-name.de = "Glitzernde Flut"
-name.it = "Marea lucente"
-name.pt = "Maré brilhante"
-name.ja = "輝く潮"
-name.zh_hans = "闪耀潮汐"
-name.zh_hant = "閃耀潮汐"
-icon = "VictoryRoadDeluxe.passive_shoot_self_present"
-when = "with:wind"
-shot_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.face_20"
-tags = ["striker"]
+name = {
+  en = "Bright Tide",
+  es = "Marea brillante",
+  fr = "Marée scintillante",
+  de = "Glitzernde Flut",
+  it = "Marea lucente",
+  pt = "Maré brilhante",
+  ja = "輝く潮",
+  zh_hans = "闪耀潮汐",
+  zh_hant = "閃耀潮汐",
+}
+effects = { shot_power = "+6%", if = { on_pitch = "wind" } }

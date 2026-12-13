@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Wilder_Bigfoot"
+tags = ["veteran", "beast"]
+
+[edit.model]
+colours = { hair = "#5F3E2D", face = "#E1AB7F", iris = "#000000", skin = "#E1AB7F" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 182, control = 252, technique = 231, pressure = 176, physical = 211, intelligence = 196, agility = 171, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Great_Wall" = 13,
+  "VR.Technique.Acrobatic_Keep" = 20,
+  "VR.Technique.Acrobotics" = 30,
+  "VR.Technique.Sword_Of_The_King" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Tundra Yeti",
+  es = "Yeti de la tundra",
+  fr = "Yéti de la toundra",
+  de = "Tundra-Yeti",
+  it = "Yeti della tundra",
+  pt = "Yeti da tundra",
+  ja = "ツンドラのイエティ",
+  zh_hans = "冻原雪人",
+  zh_hant = "凍原雪人",
+}
+effects = { all_stats = "+4%", if = { on_pitch = "rookie" } }

@@ -1,32 +1,50 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "spirit_saver"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Spirit_Saver"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff17"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Spirit Saver"
-name.es = "Ahorro de EG"
-name.fr = "Économie d'Esprit"
-name.de = "Kampfgeist-Sparer"
-name.it = "Risparmio di Spirito"
-name.pt = "Poupança de EG"
-name.ja = "化身セーブ"
-name.zh_hans = "化身节约"
-name.zh_hant = "化身節約"
-description.en = "Reduces by 20% the Keshin points spent by his Keshin and its techniques."
-description.es = "Reduce un 20% el gasto de puntos de Keshin de su Keshin y sus técnicas."
-description.fr = "Réduit de 20 % les points de Keshin dépensés par son Keshin et ses techniques."
-description.de = "Senkt um 20 % die Keshin-Punkte, die sein Keshin und dessen Techniken verbrauchen."
-description.it = "Riduce del 20% i punti Keshin spesi dal suo Keshin e dalle sue tecniche."
-description.pt = "Reduz em 20% o gasto de pontos de Keshin do seu Keshin e das suas técnicas."
-description.ja = "化身と化身技が使うFSPを２０％減らす"
-description.zh_hans = "化身及其招式消耗的FSP减少20%"
-description.zh_hant = "化身及其招式消耗的FSP減少20%"
+power = { min = 0, max = 0 }
+name = {
+  en = "Spirit Saver",
+  es = "Ahorro de EG",
+  fr = "Économie d'Esprit",
+  de = "Kampfgeist-Sparer",
+  it = "Risparmio di Spirito",
+  pt = "Poupança de EG",
+  ja = "化身セーブ",
+  zh_hans = "化身节约",
+  zh_hant = "化身節約",
+}
+description = {
+  en = "Reduces by 20% the Keshin points spent by his Keshin and its techniques.",
+  es = "Reduce un 20% el gasto de puntos de Keshin de su Keshin y sus técnicas.",
+  fr = "Réduit de 20 % les points de Keshin dépensés par son Keshin et ses techniques.",
+  de = "Senkt um 20 % die Keshin-Punkte, die sein Keshin und dessen Techniken verbrauchen.",
+  it = "Riduce del 20% i punti Keshin spesi dal suo Keshin e dalle sue tecniche.",
+  pt = "Reduz em 20% o gasto de pontos de Keshin do seu Keshin e das suas técnicas.",
+  ja = "化身と化身技が使うFSPを２０％減らす",
+  zh_hans = "化身及其招式消耗的FSP减少20%",
+  zh_hant = "化身及其招式消耗的FSP減少20%",
+}
+
+# Every PEG he spends × the tunable: the spend multiplier of his PEG pools (the keshin's own move, the moves paid in PEG
+# while a keshin is out, the armour's drain), asserted again every second so a pool made after the rule fired takes it.
+[[add.rule]]
+if_option_off = "keshin_points"
+id = "talent_spirit_saver_peg"
+on = "VR.Event.Player_Tick"
+cooldown_s = 1
+do = { resource_mult = { key = "VictoryRoadDeluxe.keshin_points", mult = "-20%" } }
+
+# When he gains an aura, the time of his running keshin, armour, miximax or totem × the tunable, once per run of it.
+[[add.rule]]
+if_option_off = "keshin_points"
+id = "talent_spirit_saver_time"
+on = "VR.Event.Aura_Change"
+do = { aura_time = { mult = "+20%", auras = ["keshin", "armour", "miximax", "totem"] } }

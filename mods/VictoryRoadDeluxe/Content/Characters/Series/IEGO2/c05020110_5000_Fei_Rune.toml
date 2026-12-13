@@ -1,35 +1,25 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c05020110_5000"  # Fei Rune
-celebrations = ["VictoryRoadDeluxe.cross_fei"]
-celebration_auto = "VictoryRoadDeluxe.cross_fei"
+id = "VR.Character.Fei_Rune@GO2_2"
 
-moves = [
-  { move = "whs01940", level = 7 },                         # Bouncing Bunny
-  { move = "who00810", level = 13 },                        # Dance on Air
-  { move = "whd00790", level = 40 },                        # Ozone Flayer
-  { move = "whs02190", level = 52 },                        # Splitting Hares
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00760", level = 1 },                         # Sir Rabby
-]
+[edit.model]
+colours = { hair = "#A5F3B9", face = "#FFE0B1", iris = "#0AC0A9", skin = "#FFE1B3" }
 
-[[edit.cards]]
-id = "c05020110_5000"  # FW/MF · forest
-growth = "normal"
+[edit.param]
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 154 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bunny" = 7,
+  "VR.Technique.Dance_On_Air" = 13,
+  "VR.Technique.Ozone_Flayer" = 40,
+  "VR.Technique.Splitting_Hares" = 52,
+}
+spirit = { "VR.Keshin.Sir_Rabby" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }
 
-[[edit.embed.add]]
-character = "c05020110_5000"
-hair = "#A5F3B9"
-face = "#FFE0B1"
-iris = "#0AC0A9"
-skin = "#FFE1B3"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Time_Acrobat"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Time_Acrobat"

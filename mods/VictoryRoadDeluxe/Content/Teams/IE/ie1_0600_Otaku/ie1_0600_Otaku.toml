@@ -1,121 +1,39 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie1_0600_bb"
 name_text = "otaku"
 card_moves = 6
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s45g001"
+stadium_fallback = "VR.Stadium.Otaku_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s45g001_0101.g4tx"
-tactics = ["wht30010", "wht30130", "wht30040"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "s45g001", image = "ev_chronicle_img/ev_ch_s45g001_0101.g4tx", image_name = "ev_ch_s45g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie1_0600"]
-roster = "exact"
+tactics = ["VR.Technique.Ghost_Lock", "VR.Technique.Dark_Thunder", "VR.Technique.Dual_Typhoon"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Otaku_Pitch", image = "ev_chronicle_img/ev_ch_s45g001_0101.g4tx", image_name = "ev_ch_s45g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Otaku"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "ie1_0600_kit"
-emblem = "em010006"
+emblem = "VR.Crest.Otaku"
 skills = []
-stadium = "s45g001"
-
-[[add.member]]
-card = "c01001010"
-moves = { whk00070 = 1, whk00250 = 1, whk00500 = 1, whk00110 = 1, wap01002 = 1 }  # Sliding Goal, Utter Gutsiness Catch, Dimensional Hand, Toughness Block, Keeper's Grit
-
-[[add.member]]
-slot = 2
-card = "c01001020"
-number = 2
-moves = { whd00080 = 1, whs00230 = 1, who00080 = 1, whd00510 = 1, wap01003 = 1 }  # Fake Ball, Psycho Shot, Zigzag Spark, Mad Express, Ironclad Guardian
-
-[[add.member]]
-slot = 4
-card = "c01001030"
-number = 3
-captain = true
-moves = { whs00270 = 1, whd00080 = 1, whd00490 = 1, who00050 = 1, wap01005 = 1 }  # Utter Gutsiness Bat, Fake Ball, Whale Guard, Dash Accelerator, Instant Burst
-
-[[add.member]]
-slot = 8
-card = "c01001040"
-number = 4
-moves = { whd00080 = 1, whs00140 = 1, whs00170 = 1, wap01001 = 1 }  # Fake Ball, Comet Shot, Dynamite Shot, Burning Overdrive
-
-[[add.member]]
-slot = 1
-card = "c01001050"
-number = 5
-moves = { whs00270 = 1, whd00360 = 1, who00580 = 1, whd00080 = 1 }  # Utter Gutsiness Bat, Super Sumo Stomp, Liar Shot, Fake Ball
-
-[[add.member]]
-slot = 7
-card = "c01001060"
-number = 6
-moves = { who00140 = 1, whd00140 = 1, who00130 = 1, whd00580 = 1 }  # Bewildered, Defence Scan, Attack Scan, Desert Blast
-
-[[add.member]]
-slot = 6
-card = "c01001070"
-moves = { who00210 = 1, who00140 = 1, whd00070 = 1, whs00200 = 1, wap01005 = 1 }  # Foul Offence, Bewildered, Cyclone, Freeze Shot, Instant Burst
-
-[[add.member]]
-slot = 3
-card = "c01001080"
-number = 8
-moves = { who00140 = 1, whs00270 = 1, whd00030 = 1, whs00020 = 1 }  # Bewildered, Utter Gutsiness Bat, Coil Turn, Twin Boost
-
-[[add.member]]
-slot = 10
-card = "c01001090"
-number = 9
-moves = { whs00270 = 1, who00140 = 1, whd00330 = 1, whs00300 = 1 }  # Utter Gutsiness Bat, Bewildered, Fake Bomber, Shine Drive
-
-[[add.member]]
-slot = 5
-card = "c01001100"
-number = 10
-moves = { who00140 = 1, whs00630 = 1, whd00160 = 1, whs01140 = 1, wap01001 = 1 }  # Bewildered, Utter Gutsiness Club, Doppelganger, Paladin Strike, Burning Overdrive
-
-[[add.member]]
-slot = 9
-card = "c01001110"
-number = 11
-moves = { who00140 = 1, whs00210 = 1, whs00270 = 1, whs00140 = 1 }  # Bewildered, Cross Drive, Utter Gutsiness Bat, Comet Shot
-
-[[add.member]]
-slot = 11
-card = "c01001120"
-number = 13
-moves = { who00140 = 1, whd00030 = 1, whd00670 = 1, whs00180 = 1 }  # Bewildered, Coil Turn, Stone Prison, Patriot Shot
-
-[[add.member]]
-card = "c01001130"
-number = 14
-moves = { whd00160 = 1, whd00060 = 1, whs00590 = 1 }  # Doppelganger, Spider Web, Dual Strike
-
-[[add.member]]
-card = "c01001140"
-number = 12
-moves = { whk00370 = 1, whs00060 = 1, whk00090 = 1, whk00570 = 1 }  # Swan Dive, Dragon Crash, Pressure Punch, Flash Upper
-
-[[add.member]]
-card = "c01001150"
-moves = { whd00080 = 1, who00020 = 1, who00130 = 1, who00570 = 1 }  # Fake Ball, Flurry Dash, Attack Scan, Echo Ball
-
-[[add.member]]
-card = "c01001160"
-moves = { who00130 = 1, who00100 = 1, whd00270 = 1, whs00210 = 1 }  # Attack Scan, Black Magic, Heavy Mettle, Cross Drive
-
-[[add.member]]
-slot = 19
-card = "c11801080"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11801090"
-number = 0
+stadium = "VR.Stadium.Otaku_Pitch"
+captain = "VR.Character.Light_Nobel"
+members = [
+  { card = "VR.Character.Sam_Idol", techniques = { "VR.Technique.Sliding_Goal" = 1, "VR.Technique.Utter_Gutsiness_Catch" = 1, "VR.Technique.Dimensional_Hand" = 1, "VR.Technique.Toughness_Block" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Marcus_Train", slot = 2, number = 2, techniques = { "VR.Technique.Fake_Ball" = 1, "VR.Technique.Psycho_Shot" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Mad_Express" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Light_Nobel", slot = 4, number = 3, techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Fake_Ball" = 1, "VR.Technique.Whale_Guard" = 1, "VR.Technique.Dash_Accelerator" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Walter_Valiant", slot = 8, number = 4, techniques = { "VR.Technique.Fake_Ball" = 1, "VR.Technique.Comet_Shot" = 1, "VR.Technique.Dynamite_Shot" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Spencer_Gates", slot = 1, number = 5, techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Fake_Ball" = 1 } },
+  { card = "VR.Character.Josh_Spear", slot = 7, number = 6, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Desert_Blast" = 1 } },
+  { card = "VR.Character.Gaby_Farmer", slot = 6, techniques = { "VR.Technique.Foul_Offence" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.A_Woodbridge", slot = 3, number = 8, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Coil_Turn" = 1, "VR.Technique.Twin_Boost" = 1 } },
+  { card = "VR.Character.Gus_Gamer", slot = 10, number = 9, techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Fake_Bomber" = 1, "VR.Technique.Shine_Drive" = 1 } },
+  { card = "VR.Character.Mark_Gambling", slot = 5, number = 10, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Utter_Gutsiness_Club" = 1, "VR.Technique.Doppelganger" = 1, "VR.Technique.Paladin_Strike" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Theodore_Master", slot = 9, number = 11, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Cross_Drive" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Comet_Shot" = 1 } },
+  { card = "VR.Character.Ham_Signalman", slot = 11, number = 13, techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Coil_Turn" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Technique.Patriot_Shot" = 1 } },
+  { card = "VR.Character.Bill_Formby", number = 14, techniques = { "VR.Technique.Doppelganger" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Dual_Strike" = 1 } },
+  { card = "VR.Character.Grant_Eldorado", number = 12, techniques = { "VR.Technique.Swan_Dive" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Pressure_Punch" = 1, "VR.Technique.Flash_Upper" = 1 } },
+  { card = "VR.Character.Mike_Vox", techniques = { "VR.Technique.Fake_Ball" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Echo_Ball" = 1 } },
+  { card = "VR.Character.Ollie_Webb", techniques = { "VR.Technique.Attack_Scan" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Cross_Drive" = 1 } },
+  { card = "VR.Character.Manny_Artic", slot = 19, number = 0 },
+  { card = "VR.Character.Meina_Maiden", slot = 16, number = 0 },
+]

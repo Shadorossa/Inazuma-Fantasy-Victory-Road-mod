@@ -1,23 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Album type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Album"
-label = "Rogue album"
-label_es = "Álbum roguelite"
+label = {
+  en = "Rogue album",
+  es = "Álbum roguelite",
+}
 
 [add.entry.Team]
-entry_table = "team"
-id = { type = "int", required = true }
+doc = "a team's pages of the album, in the album's order"
+id = { type = "int", required = true, doc = "the team's number" }
 name = { type = "string", required = true }
-emblem = { type = "int", required = true }
-first = { type = "int", required = true }
-count = { type = "int", required = true }
-
-[add.entry.Cards]
-entry_table = "cards"
-single = true
-members = { type = "ints" }
-clubs = { type = "ints" }
-variants = { type = "ints" }
+emblem = { type = "string", doc = "its crest; none when left out" }
+cards = { type = "records", required = true, doc = "its players, in the pages' order", fields = { card = { type = "card", required = true }, key = { type = "int", required = true, doc = "the player's number: the saves hold it" }, also = { type = "cards", doc = "his other cards, which also count as this player" }, club = { type = "string", doc = "the crest beside him when it is not his team's (\"\": none)" } } }

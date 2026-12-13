@@ -1,118 +1,105 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "face_16"  # sheet number 16, head c07180020
-template = "stan_proud"
-row = "c07180020"
-voice = "none"
+id = "Face_16"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_16"
 short_name_text = "VictoryRoadDeluxe.chara_face_16_short"
 upper_name_text = "VictoryRoadDeluxe.chara_face_16_upper"
 model = 0xB357598C
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#392A25", face = "#A3765F", iris = "#8B0015", skin = "#A3765F", zones = { face = "c07180020_face.png" } }
+
+[add.param]
 id = "unused_faces_face_16_card"
-from = "c05023690"
+from = "VR.Character.Desmodus_Drakul@GO2"
 rank = 3
 element = "mountain"
 position = "mf"
 sub_position = "mf"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c07180020"  # face_16
-hair = "#392A25"
-face = "#A3765F"
-iris = "#8B0015"
-skin = "#A3765F"
-zones = { face = "c07180020_face.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_16"
-text.en = "Ridge Calloway"
-text.es = "Ridge Calloway"
-text.fr = "Ridge Calloway"
-text.de = "Ridge Calloway"
-text.it = "Ridge Calloway"
-text.pt = "Ridge Calloway"
-text.ja = "[峰岸/みねぎし] [拓海/たくみ]"
-text.zh_hans = "峰岸 拓海"
-text.zh_hant = "峰岸 拓海"
+text = {
+  en = "Ridge Calloway",
+  es = "Ridge Calloway",
+  fr = "Ridge Calloway",
+  de = "Ridge Calloway",
+  it = "Ridge Calloway",
+  pt = "Ridge Calloway",
+  ja = "[峰岸/みねぎし] [拓海/たくみ]",
+  zh_hans = "峰岸 拓海",
+  zh_hant = "峰岸 拓海",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_16_short"
-text.en = "Ridge"
-text.es = "Ridge"
-text.fr = "Ridge"
-text.de = "Ridge"
-text.it = "Ridge"
-text.pt = "Ridge"
-text.ja = "[峰岸/みねぎし]"
-text.zh_hans = "峰岸"
-text.zh_hant = "峰岸"
+text = {
+  en = "Ridge",
+  es = "Ridge",
+  fr = "Ridge",
+  de = "Ridge",
+  it = "Ridge",
+  pt = "Ridge",
+  ja = "[峰岸/みねぎし]",
+  zh_hans = "峰岸",
+  zh_hant = "峰岸",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_16_upper"
-text.en = "RIDGE"
-text.es = "RIDGE"
-text.fr = "RIDGE"
-text.de = "RIDGE"
-text.it = "RIDGE"
-text.pt = "RIDGE"
-text.ja = "MINEGISHI"
-text.zh_hans = "MINEGISHI"
-text.zh_hant = "MINEGISHI"
+text = {
+  en = "RIDGE",
+  es = "RIDGE",
+  fr = "RIDGE",
+  de = "RIDGE",
+  it = "RIDGE",
+  pt = "RIDGE",
+  ja = "MINEGISHI",
+  zh_hans = "MINEGISHI",
+  zh_hant = "MINEGISHI",
+}
 
 # Ridge Calloway: own stats and own passive Ridge Line (owner 2026-12-03): in his own half: the rival team's move speed -3 %
+# cards.stats: own stats: the VRD stats of its template card c05023690 with its own shift (+8 pressure, +8 physical, -8 kick, -8 agility)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.face_16"
+id = "VictoryRoadDeluxe.Character.Face_16"
+tags = ["wall"]
 
-[[edit.cards]]
-id = "unused_faces_face_16_card"
-growth = "normal"
-stats = { kick = 300, control = 254, technique = 321, pressure = 228, physical = 155, intelligence = 265, agility = 145, freedom = 137 }  # own stats: the VRD stats of its template card c05023690 with its own shift (+8 pressure, +8 physical, -8 kick, -8 agility)
+[edit.param]
+stats = { kick = 300, control = 254, technique = 321, pressure = 228, physical = 155, intelligence = 265, agility = 145, freedom = 137 }
+rank = 0
 
 [edit.passive]
-id = "ridge_line"
-name.en = "Ridge Line"
-name.es = "Línea de cresta"
-name.fr = "Ligne de crête"
-name.de = "Gratlinie"
-name.it = "Linea di cresta"
-name.pt = "Linha de cume"
-name.ja = "尾根の壁"
-name.zh_hans = "山脊防线"
-name.zh_hant = "山脊防線"
-icon = "VictoryRoadDeluxe.passive_speed_rival_zone"
-when = "own_half"
-move_speed = "-3%"
-target = "opponents"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.face_16"
-tags = ["wall"]
+name = {
+  en = "Ridge Line",
+  es = "Línea de cresta",
+  fr = "Ligne de crête",
+  de = "Gratlinie",
+  it = "Linea di cresta",
+  pt = "Linha de cume",
+  ja = "尾根の壁",
+  zh_hans = "山脊防线",
+  zh_hant = "山脊防線",
+}
+effects = { move_speed = "-3%", if = { zone = "own_half" }, to = "rival" }
+caps = ["own_total"]

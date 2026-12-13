@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · void
 [[edit]]
-id = "an000150"  # Josephine
+id = "VR.Character.Josephine@Story"
 
-[edit.moves]
-who00080 = 13  # Zigzag Spark
-whs00270 = 20  # Utter Gutsiness Bat
-who01070 = 30  # Decoy Deploy
-who00950 = 38  # Tornado Tunnel
-
-[[edit.cards]]
-id = "an000150"  # FW/MF · void
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 262, control = 248, technique = 227, pressure = 190, physical = 184, intelligence = 201, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Zigzag_Spark" = 13,
+  "VR.Technique.Utter_Gutsiness_Bat" = 20,
+  "VR.Technique.Decoy_Deploy" = 30,
+  "VR.Technique.Tornado_Tunnel" = 38,
+}

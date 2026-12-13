@@ -4,6 +4,9 @@ local M = {}
 
 -- The team byte of a player of neither side, and the user team before the first frame names it.
 M.NO_TEAM = 0xFF
+-- The two sides of a match (team bytes 0 and 1).
+M.SIDES = { [0] = true, [1] = true }
+local SIDES = M.SIDES
 -- A percent value is this many hundredths.
 M.PERCENT = 100
 
@@ -20,9 +23,21 @@ end
 -- Forgets every player: a new match starts, or none runs. `running`: a match runs (its clock, its scenes and the level
 -- pops count); `on`: the totem levels run in it too.
 function M.reset()
-  M.match = { running = false, on = false, user = M.NO_TEAM, frame = 0, clock = 0, live_seconds = 0, step_live = 0,
+  M.match = { running = false, on = false, user = M.NO_TEAM, clock = 0, live_seconds = 0, step_live = 0,
     scan_seconds = nil, scene = false }
   M.players = {}
+  M.watched = {}
+end
+
+-- Watches player `hdl` from now until he loses his totem: his summon machine is read at every scan (a totem started on
+-- him: match:aura_change).
+function M.watch(hdl)
+  M.watched[hdl] = true
+end
+
+-- Stops watching player `hdl` (he lost his totem: match:aura_lost).
+function M.unwatch(hdl)
+  M.watched[hdl] = nil
 end
 
 -- The match clock: the frame time in seconds since kick-off (advanced by the tick).
@@ -56,11 +71,27 @@ function M.is_rival(p)
   return M.match.user ~= M.NO_TEAM and p.team ~= M.match.user
 end
 
--- The players of team `team` seen in the last walk over the pitch.
+-- The records of the players on the pitch now (VRFW.players.frame), each with his team and actor; asked only when a
+-- reel result needs them, not every frame.
+function M.pitch()
+  local out = {}
+  local list, base = VRFW.players.frame()
+  if base == nil then return out end
+  for _, entry in ipairs(list) do
+    if SIDES[entry.team] then
+      local p = M.player(entry.handle)
+      p.team, p.actor = entry.team, entry.address
+      out[#out + 1] = p
+    end
+  end
+  return out
+end
+
+-- The players of team `team` on the pitch now.
 function M.on_pitch(team)
   local out = {}
-  for _, q in pairs(M.players) do
-    if q.team == team and q.seen == M.match.frame then out[#out + 1] = q end
+  for _, q in ipairs(M.pitch()) do
+    if q.team == team then out[#out + 1] = q end
   end
   return out
 end

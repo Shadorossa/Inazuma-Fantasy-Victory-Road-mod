@@ -1,9 +1,9 @@
 -- The player sets part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the «Player
--- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1), with the
--- export and import row under them; while card builds run it lists the player's dock slots instead (build slot N = team
+-- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1); while card
+-- builds run it lists the player's dock slots instead (build slot N = team
 -- dock N, two cells a row with the team crests, then the saved builds; section «the dock slots»). A set keeps the six moves, the Spirit and the Mix, the five equipment items, the
 -- custom passive, the configured passives and the team kit (a set saved before 2026-11-30 may keep a staff role: it is
--- read and kept, never put on the player, since the team slot gives the role). Runtime: Framework/Scripts/PlayerSets/player_sets.lua
+-- read and kept, never put on the player, since the team slot gives the role). Runtime: Features/PlayerSets/Scripts/player_sets.lua
 -- and the team loadout store; layout: player_sets_layout.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function player_sets_part()
@@ -185,8 +185,7 @@ local function player_sets_part()
     return {text = text_id, glyph = glyph, input = input, act = act}
   end
 
-  -- Up / Down skip the padding rows; Left / Right move between export and import on the last row and
-  -- turn the set preview's page on a saved set (L2 / R2 too).
+  -- Up / Down skip the padding rows.
   local function vertical(list, selected, direction)
     local to = selected + direction
     while list[to + 1] ~= nil and list[to + 1].kind == "pad" do
@@ -196,48 +195,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the keyboard
-  -- The game keyboard as the save slot screen's rename opens it; the name, nil when cancelled, false when it never opened.
+  -- The game keyboard (VRFW.question.name) with the set name's title as its guide line; the name, nil when cancelled,
+  -- false when it never opened. A name only in the keyboard's live buffer is kept when the player confirms it.
   local function ask_name(initial)
-    local KB = S.keyboard
-    if funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true then
-      funcLuaCommand(KB.force_end, "")
-      coroutine.yield()
-    end
-    local opened = false
-    for _ = 1, KB.open_tries do
-      funcLuaCommand(VRFW.commands.KEYBOARD_OPEN, 0, initial or "", TEXT.NAME_TITLE, 0, KB.max_length, 0, 0, 0, 0, 0, 0,
-        true, true, 2, text(TEXT.NAME_TITLE), 0, false, false)
-      for _ = 1, KB.open_wait_frames do
-        if funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true then
-          opened = true
-          break
-        end
-        coroutine.yield()
-      end
-      if opened then
-        break
-      end
-    end
-    if not opened then
-      return false
-    end
-    local live = ""
-    while funcLuaCommand(VRFW.commands.KEYBOARD_BUSY) == true do
-      local typed = funcLuaCommand(VRFW.commands.KEYBOARD_TEXT)   -- the live buffer: the final text is not reliable
-      if type(typed) == "string" and typed ~= "" then
-        live = typed
-      end
-      coroutine.yield()
-    end
-    local typed = funcLuaCommand(VRFW.commands.KEYBOARD_TEXT)
-    local cancelled = funcLuaCommand(KB.cancelled) == true
-    if (type(typed) ~= "string" or typed == "") and live ~= "" then
-      return VRFW.question.ask(text(TEXT.ASK_NAME, live)) and live or nil
-    end
-    if cancelled or type(typed) ~= "string" or typed == "" or funcLuaCommand(KB.only_spaces, typed) == true then
-      return nil
-    end
-    return typed
+    return VRFW.question.name(initial, {title = TEXT.NAME_TITLE, guide = TEXT.NAME_TITLE,
+      confirm = function(live) return VRFW.question.ask(text(TEXT.ASK_NAME, live)) end})
   end
 
   -- -------------------------------------------------------------------------------------------- loading a set
@@ -442,7 +404,7 @@ local function player_sets_part()
         Board.sound("REFUSED")
         VRFW.question.notice(text(TEXT.KEYBOARD_FAILED))
       elseif name ~= nil then
-        Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.keyboard.name_cut)) and "DECIDE" or "REFUSED")
+        Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.set_name.cut)) and "DECIDE" or "REFUSED")
       end
     elseif action == "delete" then
       if VRFW.question.ask(text(TEXT.ASK_DELETE, index + 1)) then
@@ -710,7 +672,7 @@ local function player_sets_part()
       return true
     end
     P.mode = mode
-    Board.sets_preview_reset()
+    Board.sets_preview_hide()
     local view = Board.detail_view_current()
     Board.detail_view(S.summary.detail_view)   -- the summary's window, up under the player plate
     Board.sets_list(list, init, mode)

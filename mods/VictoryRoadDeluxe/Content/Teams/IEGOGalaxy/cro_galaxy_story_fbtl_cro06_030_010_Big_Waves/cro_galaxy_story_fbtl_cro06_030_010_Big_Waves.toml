@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0300"
-key = "evt_te_012413"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_030_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01200 = 90, whk00040 = 105, whk00740 = 130 }  # Crocodile Crush, Shot Pocket, Anchors Aweigh
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01260 = 90, whk00780 = 114, who00780 = 127 }  # Willy-Willy, Whip Crack, Blast Mine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01260 = 90, who00020 = 107, who00590 = 129 }  # Willy-Willy, Flurry Dash, Air Ride
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01260 = 90, whd00720 = 104, whk00800 = 125 }  # Willy-Willy, Mystifying Mist, Shadow Catch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01260 = 90, who00730 = 103, whs01090 = 131 }  # Willy-Willy, Hey Presto, Samba Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00490 = 90, whs01130 = 200, whd01260 = 96 }  # Kangaroo Kick, Megalodon, Willy-Willy
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00490 = 90, whd00060 = 106, who00830 = 132 }  # Kangaroo Kick, Spider Web, Fugue Wave
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01130 = 1, who00490 = 90, who00080 = 138 }  # Megalodon, Kangaroo Kick, Zigzag Spark
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00490 = 90, whd00470 = 123, who00810 = 140 }  # Kangaroo Kick, Sleeping Dust, Dance on Air
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01130 = 1, whs00570 = 105, whs01580 = 131 }  # Megalodon, Heel Kick, Doom Dive Drive
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01130 = 1, whs01640 = 104, whs00990 = 130 }  # Megalodon, Flying Fish, The Typhoon
+based_on = "VR.Team.Big_Waves"
+changes = [
+  { card = "VR.Character.Jude_Gordon", level = "+0", techniques = { "VR.Technique.Crocodile_Crush" = 90, "VR.Technique.Shot_Pocket" = 105, "VR.Technique.Anchors_Aweigh" = 130 } },
+  { card = "VR.Character.Whaly_Walker", level = "+0", techniques = { "VR.Technique.Willy_Willy" = 90, "VR.Technique.Whip_Crack" = 114, "VR.Technique.Blast_Mine" = 127 } },
+  { card = "VR.Character.Sunny_Fishton", level = "+0", techniques = { "VR.Technique.Willy_Willy" = 90, "VR.Technique.Flurry_Dash" = 107, "VR.Technique.Air_Ride" = 129 } },
+  { card = "VR.Character.Owe_Noyster", level = "+0", techniques = { "VR.Technique.Willy_Willy" = 90, "VR.Technique.Mystifying_Mist" = 104, "VR.Technique.Shadow_Catch" = 125 } },
+  { card = "VR.Character.Clem_Chowdry", level = "+0", techniques = { "VR.Technique.Willy_Willy" = 90, "VR.Technique.Hey_Presto" = 103, "VR.Technique.Samba_Strike" = 131 } },
+  { card = "VR.Character.Oscar_Squidows", level = "+0", techniques = { "VR.Technique.Kangaroo_Kick" = 90, "VR.Technique.Megalodon" = 200, "VR.Technique.Willy_Willy" = 96 } },
+  { card = "VR.Character.Marsha_Ark", level = "+0", techniques = { "VR.Technique.Kangaroo_Kick" = 90, "VR.Technique.Spider_Web" = 106, "VR.Technique.Fugue_Wave" = 132 } },
+  { card = "VR.Character.Cole_Reef", level = "+0", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Kangaroo_Kick" = 90, "VR.Technique.Zigzag_Spark" = 138 } },
+  { card = "VR.Character.Amanda_Ray", level = "+0", techniques = { "VR.Technique.Kangaroo_Kick" = 90, "VR.Technique.Sleeping_Dust" = 123, "VR.Technique.Dance_On_Air" = 140 } },
+  { card = "VR.Character.Lob_Stark", level = "+0", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Heel_Kick" = 105, "VR.Technique.Doom_Dive_Drive" = 131 } },
+  { card = "VR.Character.Octavius_Parson", level = "+0", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Flying_Fish" = 104, "VR.Technique.The_Typhoon" = 130 } },
+]

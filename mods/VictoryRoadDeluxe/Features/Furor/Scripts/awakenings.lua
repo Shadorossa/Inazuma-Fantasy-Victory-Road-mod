@@ -1,15 +1,15 @@
+-- vrfw: read_order = "Furor", if_option = "furor"
 -- Furor > the awakenings on the furor gauge: each running awakening drains its team's gauge at a share of the phase's drain,
 -- the team's furor phase ends the awakenings of that team, and a save by a keeper who runs the save awakening adds furor (match-resource.md §7c; the start gate and cost are data in
 -- gauge.toml [add.form], the refusal during the phase is Furor/awakenings.toml; the awakenings' own effects hold with Furor
--- on or off: Spirit/Rules/Behaviours/awakening_effects.toml).
+-- on or off: Awakening/awakening_effects.toml).
 
 local GAUGE = "VictoryRoadDeluxe.furor_gauge"
 local PREFIX = "match:resource:" .. GAUGE .. ":"
-local clamp = VRFW.value.clamp   -- a config number with a default, kept inside its range
-local RAW = VRFW.config("furor_awakenings", {})
-local DIVISOR = clamp(RAW.drain_divisor, 11, 1, 1000)
-local SAVE_AURA = type(RAW.save_aura) == "string" and RAW.save_aura or ""
-local SAVE_FUROR = clamp(RAW.save_furor, 0, 0, 100)
+local setting = VRFW.settings.of_type   -- options.toml [config.furor_awakenings], an error when missing
+local DIVISOR = setting("furor_awakenings.drain_divisor", "number", 1, 1000)
+local SAVE_AURA = setting("furor_awakenings.save_aura", "string")
+local SAVE_FUROR = setting("furor_awakenings.save_furor", "number", 0, 100)
 
 local running = {}   -- actor handle -> the awakening (aura id) he runs on the gauge this match
 local save_aura_id = nil   -- the id of SAVE_AURA, read once the aura tables load (false = none)

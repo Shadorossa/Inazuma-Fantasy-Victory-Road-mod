@@ -1,0 +1,23 @@
+type = "VRFW.Progression"
+
+[level]
+max = 200
+exp = { base = 124072, linear = 3700, square = 20 }   # EXP de los niveles por encima de 100
+
+[stats]
+start_ratio = 0.10
+growth = { slow = { exponent = 1.6, factor = 1.50 }, normal = { exponent = 1.0, factor = 1.35 }, fast = { exponent = 0.6, factor = 1.25 } }
+past_cap_exponent = 0.7
+cap_scale = 0.5
+plain_card = { gain = 0.35, shape = 2.0 }
+run_speed = { band = 0.05, npc = true }
+
+[learn]
+by_power = { 200 = 1, 300 = 5, 360 = 12, 440 = 22, 540 = 32, 640 = 42, 720 = 52, 800 = 62, 880 = 75 }
+unused_slots = [7]
+free_slots = [5, 6]
+# Slot 9: the Spirit row's aura; slot 8: the Mix row's (Features/SkillBoard seeds both rows from them)
+aura_slots = [
+  { slot = 9, kinds = ["VR.Aura.Keshin", "VR.Aura.Totem", "VR.Aura.Awakening_Power", "VR.Aura.Awakening_Change", "VR.Aura.Armour", "VR.Aura.Bond"] },
+  { slot = 8, kinds = ["VR.Aura.Miximax", "VR.Aura.Mode_Change"] },
+]

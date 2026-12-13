@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+# DF/MF · wind
+[[edit]]
+id = "VR.Character.Sor@GO2"
+tags = ["speedster", "trickster"]
+
+[edit.model]
+colours = { hair = "#295850", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 224, control = 182, technique = 198, pressure = 244, physical = 244, intelligence = 271, agility = 231, freedom = 115 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Jumbo_Sandwich" = 1,
+  "VR.Technique.Jungle_Jam" = 11,
+  "VR.Technique.Acrobatic_Keep" = 18,
+  "VR.Technique.Zigzag_Spark" = 53,
+}
+spirit = { "VR.Keshin.Jagwarrior" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_Pa" = 43 }
+
+[edit.passive]
+name = {
+  en = "Jungle Leap",
+  es = "Salto de la selva",
+  fr = "Bond de la jungle",
+  de = "Dschungelsprung",
+  it = "Balzo della giungla",
+  pt = "Salto da selva",
+  ja = "ジャングルの跳躍",
+  zh_hans = "丛林飞跃",
+  zh_hant = "叢林飛躍",
+}
+effects = { dribble_power = "+4%", on = { event = "VR.Event.Sprint", by = "speedster" }, stack = { max = 3, per = "half" } }

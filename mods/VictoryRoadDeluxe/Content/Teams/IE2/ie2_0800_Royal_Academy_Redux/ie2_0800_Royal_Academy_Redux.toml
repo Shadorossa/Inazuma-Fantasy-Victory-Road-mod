@@ -1,112 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie2_0800_bb"
 name_text = "royal_academy_redux"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s48g001"
+stadium_fallback = "VR.Stadium.Royal_Academy_Redux"
 stadium_image = "ev_chronicle_img/ev_ch_s48g001_0201.g4tx"
-tactics = ["wht10040", "wht10090", "wht30280"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "s48g001", image = "ev_chronicle_img/ev_ch_s48g001_0201.g4tx", image_name = "ev_ch_s48g001_0201", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie2_0800"]
-roster = "exact"
+tactics = ["VR.Technique.Sideline_Spears", "VR.Technique.Three_Pronged_Attack", "VR.Technique.Royal_Runaround"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Royal_Academy_Redux", image = "ev_chronicle_img/ev_ch_s48g001_0201.g4tx", image_name = "ev_ch_s48g001_0201", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Royal_Academy_Redux"]
 description = 0
-formation = "ie1_0300_formation"
-kit = "IE2_shinteikoku"
-emblem = "em020038"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
 skills = []
-stadium = "s48g001"
-
-[[add.member]]
-slot = 4
-card = "c02023620"
-number = 2
-moves = { whd00070 = 1, whd00390 = 1, whs00320 = 1, whs00780 = 1 }  # Cyclone, Double Cyclone, Back Tornado, Double Tornado
-
-[[add.member]]
-slot = 3
-card = "c02023630"
-number = 3
-moves = { whd00020 = 1, who00350 = 1, whd00220 = 1, who00010 = 1 }  # Killer Slide, Foul Offence 2, About Face, Clone Faker
-
-[[add.member]]
-slot = 2
-card = "c02023640"
-number = 4
-moves = { whd00020 = 1, whd00390 = 1, whd00510 = 1, whd00180 = 1, wap01003 = 1 }  # Killer Slide, Double Cyclone, Mad Express, Harvest, Ironclad Guardian
-
-[[add.member]]
-slot = 1
-card = "c02023650"
-number = 5
-moves = { whd00030 = 1, who00350 = 1, whd00130 = 1, who00370 = 1 }  # Coil Turn, Foul Offence 2, Spinning Cut, Lightning Bolt
-
-[[add.member]]
-slot = 6
-card = "c02023660"
-number = 6
-moves = { whs00640 = 1, whd00140 = 1, who00130 = 1, who00260 = 1, wap01004 = 1 }  # Double Wrath Shot, Defence Scan, Attack Scan, Invisible Fake, Elemental Catalyst
-
-[[add.member]]
-slot = 8
-card = "c02023670"
-number = 7
-moves = { whd00150 = 1, who00040 = 1, who00400 = 1, whd00270 = 1 }  # Ghost Pull, Illusory Ball, Dark Whirlwind, Heavy Mettle
-
-[[add.member]]
-slot = 7
-card = "c02023680"
-moves = { whs00320 = 1, who00420 = 1, whd00310 = 1, who00480 = 1, wap01004 = 1 }  # Back Tornado, Meteor Shower, Dual Storm, Field of Force, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c02023690"
-number = 9
-moves = { whs00040 = 1, whs00640 = 1, whd00260 = 1, whs00080 = 1 }  # Wrath Shot, Double Wrath Shot, Circus Block, Death Zone
-
-[[add.member]]
-slot = 5
-card = "c02023700"
-number = 10
-captain = true
-moves = { whs00870 = 1, who00350 = 1, whd00650 = 1, whd00020 = 1, wap01005 = 1 }  # Triple Boost, Foul Offence 2, Yo-Yo Ball, Killer Slide, Instant Burst
-
-[[add.member]]
-slot = 11
-card = "c02023720"
-moves = { whd00020 = 1, whk00040 = 1, whs01290 = 1, whk00610 = 1 }  # Killer Slide, Shot Pocket, Slingshot, Galatyn
-
-[[add.member]]
-card = "c02023730"
-moves = { who00090 = 1, whs00090 = 1, who00040 = 1, who00340 = 1 }  # Rodeo Clown, Phantom Shot, Illusory Ball, Armadillo Circus
-
-[[add.member]]
-card = "c02023740"
-moves = { whd00050 = 1, whd00140 = 1, who00080 = 1, whd00190 = 1 }  # Quick Draw, Defence Scan, Zigzag Spark, Divine Stamp
-
-[[add.member]]
-card = "c02023750"
-moves = { whs00270 = 1, whs00630 = 1, who00550 = 1, who00050 = 1 }  # Utter Gutsiness Bat, Utter Gutsiness Club, Matador Feint, Dash Accelerator
-
-[[add.member]]
-card = "c02023760"
-moves = { who00240 = 1, whd00360 = 1, who00390 = 1, whd00020 = 1 }  # Magic, Super Sumo Stomp, Mole Shuffle, Killer Slide
-
-[[add.member]]
-slot = 0
-card = "c02023610"
-moves = { whk00300 = 1, whk00020 = 1, whk00120 = 1, whk00310 = 1, wap01002 = 1 }  # Beast Fang, Power Shield, Full Power Shield, Drill Smasher, Keeper's Grit
-
-[[add.member]]
-slot = 10
-card = "c02023710"
-moves = { whs00610 = 1, who00500 = 1, whs00400 = 1, whs00080 = 1, wap01001 = 1 }  # Emperor Penguin No. 1, Heel Drop, Emperor Penguin No. 2, Death Zone, Burning Overdrive
-
-[[add.member]]
-slot = 19
-card = "c11801020"
-number = 0
+stadium = "VR.Stadium.Royal_Academy_Redux"
+captain = "VR.Character.Caleb_Stonewall@IE2"
+members = [
+  { card = "VR.Character.Rowan_Beltzer", slot = 4, number = 2, techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Double_Tornado" = 1 } },
+  { card = "VR.Character.Blade_Healen", slot = 3, number = 3, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Clone_Faker" = 1 } },
+  { card = "VR.Character.Argie_Bargie", slot = 2, number = 4, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Mad_Express" = 1, "VR.Technique.Harvest" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Lee_Bamboo", slot = 1, number = 5, techniques = { "VR.Technique.Coil_Turn" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Lightning_Bolt" = 1 } },
+  { card = "VR.Character.Eton_Messer", slot = 6, number = 6, techniques = { "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Attack_Scan" = 1, "VR.Technique.Invisible_Fake" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jonah_Spark", slot = 8, number = 7, techniques = { "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Heavy_Mettle" = 1 } },
+  { card = "VR.Character.Sue_Sparrow", slot = 7, techniques = { "VR.Technique.Back_Tornado" = 1, "VR.Technique.Meteor_Shower" = 1, "VR.Technique.Dual_Storm" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Riley_Jamm", slot = 9, number = 9, techniques = { "VR.Technique.Wrath_Shot" = 1, "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Death_Zone" = 1 } },
+  { card = "VR.Character.Caleb_Stonewall@IE2", slot = 5, number = 10, techniques = { "VR.Technique.Triple_Boost" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Jimbo_Cellar", slot = 11, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Slingshot" = 1, "VR.Technique.Galatyn" = 1 } },
+  { card = "VR.Character.Zenn_Wildhorse", techniques = { "VR.Technique.Rodeo_Clown" = 1, "VR.Technique.Phantom_Shot" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Armadillo_Circus" = 1 } },
+  { card = "VR.Character.Dawson_Little", techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Divine_Stamp" = 1 } },
+  { card = "VR.Character.Cosimo_Beck", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Utter_Gutsiness_Club" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Technique.Dash_Accelerator" = 1 } },
+  { card = "VR.Character.Maston_Color", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Mole_Shuffle" = 1, "VR.Technique.Killer_Slide" = 1 } },
+  { card = "VR.Character.Joseph_King@IE2", slot = 0, techniques = { "VR.Technique.Beast_Fang" = 1, "VR.Technique.Power_Shield" = 1, "VR.Technique.Full_Power_Shield" = 1, "VR.Technique.Drill_Smasher" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.David_Samford@IE2", slot = 10, techniques = { "VR.Technique.Emperor_Penguin_No_1" = 1, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Death_Zone" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Ray_Dark@IE1", slot = 19, number = 0 },
+]

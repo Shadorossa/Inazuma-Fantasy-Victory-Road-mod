@@ -1,123 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go1_03_bb"
 name_text = "elemental_masters"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s68g001"
+stadium_fallback = "VR.Stadium.Sanctum_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s68g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "s68g001", image = "ev_chronicle_img/ev_bb_s68g001_01.g4tx", image_name = "ev_bb_s68g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_legend_GO1_03"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Sanctum_Stadium", image = "ev_chronicle_img/ev_bb_s68g001_01.g4tx", image_name = "ev_bb_s68g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Elemental_Masters"]
 description = 0
 formation = 0xEDCDD7BE
-kit = "GO1_zero"
-emblem = "em541056"
-tactics = ["wht10070", "wht30040", "wht10030"]
+kit = "VR.Kit.Team_Zero"
+emblem = "VR.Crest.Elemental_Masters"
+tactics = ["VR.Technique.Flame_Fortress", "VR.Technique.Dual_Typhoon", "VR.Technique.Mount_Fuji"]
 skills = []
-stadium = "s68g001"
-
-[[add.member]]
-card = "c04012740"
-moves = { whd00910 = 1, whk01230 = 1, whk00750 = 1, whk00870 = 1, wap01002 = 1 }  # Wall of Atlantis, Sand Blaster, Fingers of Gaia, Snakebite, Keeper's Grit
-grades = [-1, -1, 4, 2, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c04012720"
-number = 2
-moves = { whd00280 = 1, who01260 = 1, whs01670 = 1, whd00790 = 1, wkd00840 = 1 }  # The Tower, Jackknife, White Hurricane, Ozone Flayer, Eris
-grades = [-1, -1, -1, 4, -1, -1]
-
-[[add.member]]
-card = "c04012820"
-number = 3
-moves = { whd00730 = 1, whd00900 = 1, whd00840 = 1, who00690 = 1, wap01004 = 1 }  # Hunter's Net, Mystic Mist, Spatial Portal, Big Ball Trick, Elemental Catalyst
-grades = [3, 3, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c04004440"
-number = 4
-moves = { whd00280 = 1, whd00900 = 1, who01240 = 1, whs01720 = 1, wap01004 = 1 }  # The Tower, Mystic Mist, Mushroom Hop, Elemental Destroyer, Elemental Catalyst
-grades = [-1, 3, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c04012750"
-number = 5
-moves = { whd00770 = 1, whd00840 = 1, whs01730 = 1, whd00900 = 1, wap01004 = 1 }  # Thief's Eye, Spatial Portal, Black Ash, Mystic Mist, Elemental Catalyst
-grades = [3, 3, 2, 2, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c04004410"
-number = 6
-captain = true
-moves = { whs01720 = 1, who00840 = 1, whd00870 = 1, whd00910 = 1, wap01004 = 1 }  # Elemental Destroyer, Rising Dragon, Solar Surprise, Wall of Atlantis, Elemental Catalyst
-grades = [4, 4, 3, 3, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c04012730"
-number = 7
-moves = { who01240 = 1, who00850 = 1, who00830 = 1, who00690 = 1, wap01004 = 1 }  # Mushroom Hop, Athena's Anthem, Fugue Wave, Big Ball Trick, Elemental Catalyst
-grades = [-1, 3, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c04004420"
-number = 8
-moves = { whs01580 = 1, who00870 = 1, who01000 = 1, whs01720 = 1, wko00810 = 1 }  # Doom Dive Drive, Acrobatic Keep, Plasma Cut, Elemental Destroyer, Dire Wolf
-grades = [4, 3, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c04004430"
-number = 9
-moves = { whs01720 = 1, who00530 = 1, whd00870 = 1, whd00800 = 1, wap01004 = 1 }  # Elemental Destroyer, Wind God's Dance, Solar Surprise, Killer Whale, Elemental Catalyst
-grades = [4, 3, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c04012800"
-number = 10
-moves = { who00930 = 1, whs02290 = 1, who00800 = 1, whs01660 = 1, wap01004 = 1 }  # Heart Beat, Werewolf Howl, Ball Lightning, Supernatural Strike, Elemental Catalyst
-grades = [-1, -1, 3, 4, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c04012770"
-number = 11
-moves = { whs01520 = 1, who00670 = 1, whs01760 = 1, whs01550 = 1, wap01004 = 1 }  # Headbanger, Pyrokinetic, Fire Tornado DD, Triangle ZZ, Elemental Catalyst
-grades = [4, 3, -1, 3, -1, -1]
-
-[[add.member]]
-slot = 11
-card = "c04012760"
-moves = { whk00010 = 1, whk00850 = 1, wap01002 = 1 }  # God Hand, God Hand V, Keeper's Grit
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04012790"
-moves = { who00530 = 1, whk00890 = 1, whk00810 = 1, wap01002 = 1 }  # Wind God's Dance, Bridge to Nowhere, Somersault Stamp, Keeper's Grit
-grades = [-1, 2, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c04012780"
-moves = { whd00750 = 1, who00750 = 1, wap01004 = 1 }  # Whirlpool, Frosticle, Elemental Catalyst
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04012810"
-moves = { who00840 = 1, whs01700 = 1, wap01004 = 1 }  # Rising Dragon, Triple Threat, Elemental Catalyst
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04012710"
-moves = { who01230 = 1, whs02320 = 1, who00770 = 1, whs01760 = 1, wap01004 = 1 }  # Magmire, No Future, Pyroclastic, Fire Tornado DD, Elemental Catalyst
-grades = [-1, -1, 2, 2, -1, -1]
+stadium = "VR.Stadium.Sanctum_Stadium"
+captain = "VR.Character.Pinkus_Mountbatten"
+members = [
+  { card = "VR.Character.Richard_Roake", techniques = { "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Sand_Blaster" = 1, "VR.Technique.Fingers_Of_Gaia" = { level = 1, grade = 4 }, "VR.Technique.Snakebite" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Gale_Mistral", slot = 3, number = 2, techniques = { "VR.Technique.The_Tower" = 1, "VR.Technique.Jackknife" = 1, "VR.Technique.White_Hurricane" = 1, "VR.Technique.Ozone_Flayer" = { level = 1, grade = 4 }, "VR.Keshin.Eris" = 1 } },
+  { card = "VR.Character.Seb_Rosa", number = 3, techniques = { "VR.Technique.Hunters_Net" = { level = 1, grade = 3 }, "VR.Technique.Mystic_Mist" = { level = 1, grade = 3 }, "VR.Technique.Spatial_Portal" = { level = 1, grade = 2 }, "VR.Technique.Big_Ball_Trick" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Ashley_Silverwood", slot = 2, number = 4, techniques = { "VR.Technique.The_Tower" = 1, "VR.Technique.Mystic_Mist" = { level = 1, grade = 3 }, "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Elemental_Destroyer" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Tortus_Northe", slot = 8, number = 5, techniques = { "VR.Technique.Thiefs_Eye" = { level = 1, grade = 3 }, "VR.Technique.Spatial_Portal" = { level = 1, grade = 3 }, "VR.Technique.Black_Ash" = { level = 1, grade = 2 }, "VR.Technique.Mystic_Mist" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Pinkus_Mountbatten", slot = 7, number = 6, techniques = { "VR.Technique.Elemental_Destroyer" = { level = 1, grade = 4 }, "VR.Technique.Rising_Dragon" = { level = 1, grade = 4 }, "VR.Technique.Solar_Surprise" = { level = 1, grade = 3 }, "VR.Technique.Wall_Of_Atlantis" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Rihanna_Lin", slot = 1, number = 7, techniques = { "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Athenas_Anthem" = { level = 1, grade = 3 }, "VR.Technique.Fugue_Wave" = { level = 1, grade = 3 }, "VR.Technique.Big_Ball_Trick" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Flint_Charcoal", slot = 5, number = 8, techniques = { "VR.Technique.Doom_Dive_Drive" = { level = 1, grade = 4 }, "VR.Technique.Acrobatic_Keep" = { level = 1, grade = 3 }, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Elemental_Destroyer" = 1, "VR.Keshin.Dire_Wolf" = 1 } },
+  { card = "VR.Character.Glaucous_Gull", slot = 10, number = 9, techniques = { "VR.Technique.Elemental_Destroyer" = { level = 1, grade = 4 }, "VR.Technique.Wind_Gods_Dance" = { level = 1, grade = 3 }, "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jon_Himmel", slot = 6, number = 10, techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Werewolf_Howl" = 1, "VR.Technique.Ball_Lightning" = { level = 1, grade = 3 }, "VR.Technique.Supernatural_Strike" = { level = 1, grade = 4 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Phoenix_Southers", slot = 9, number = 11, techniques = { "VR.Technique.Headbanger" = { level = 1, grade = 4 }, "VR.Technique.Pyrokinetic" = { level = 1, grade = 3 }, "VR.Technique.Fire_Tornado_DD" = 1, "VR.Technique.Triangle_Zz" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Taiga_West", slot = 11, techniques = { "VR.Technique.God_Hand" = { level = 1, grade = 2 }, "VR.Technique.God_Hand_V" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Johann_Storm", techniques = { "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Bridge_To_Nowhere" = { level = 1, grade = 2 }, "VR.Technique.Somersault_Stamp" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Drakaina_Eastwick", techniques = { "VR.Technique.Whirlpool" = { level = 1, grade = 2 }, "VR.Technique.Frosticle" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Val_Cano", techniques = { "VR.Technique.Rising_Dragon" = { level = 1, grade = 2 }, "VR.Technique.Triple_Threat" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Sal_Hughes", techniques = { "VR.Technique.Magmire" = 1, "VR.Technique.No_Future" = 1, "VR.Technique.Pyroclastic" = { level = 1, grade = 2 }, "VR.Technique.Fire_Tornado_DD" = { level = 1, grade = 2 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+]

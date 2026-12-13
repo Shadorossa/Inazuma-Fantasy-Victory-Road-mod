@@ -1,6 +1,5 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Rose Splash (Fire) (Inazuma Eleven SD, ローズスプラッシュ（火）, SD move 171125200): Lecho de rosas (whs00620,
 # ローズスプラッシュ) with the look of InazumaFantasy's Lecho de rosas F (owner 2026-12-05) and the SD fire move's
 # sparks round the ball in the last shot (Effects/rose_splash_fire.toml).
@@ -9,29 +8,66 @@ schema = 3
 # rosas F (2026-12-05): Sera learns it, the advent calendar gives it, and it is sold in the Special Moves shop
 # (Content/Items/Shops/technique_shop.toml).
 
+# The effect objects of Rose Splash (Fire) (Hissatsu/rose_splash_fire.toml). Owner 2026-12-05: it looks exactly like
+# InazumaFantasy's Lecho de rosas F (whs90001, object ev60900010: Lecho de rosas's object in orange and fire, with an
+# orange point light), except the fire sparks of the last shot (c0300), which are the SD fire Rose Splash's.
+# Both are frozen built assets beside this file, listed in the `_frozen_assets.tsv` of their folders (family
+# `rose_splash_fire`):
+# - ev60860621: Lecho de rosas F's object as InazumaFantasy ships it (same bytes, its stem renamed). It keeps the retail
+#   texture names, so the event loads its copy ev60860622 (built at install, every texture under the copy's name).
+# - ev60860620: Lecho de rosas's ev60006200 recoloured as the Inazuma Eleven SD fire Rose Splash (171125200) with the SD
+#   fire move's five spark particle systems ported to VR emitters (ev60860620.ptlb, owner 2026-11-18; scratch side:
+#   D:/agents/sdjudgement/build_sd.py, sd_particles.py, make_object.py). Here every mesh is hidden and it plays in the
+#   last shot only, so of it only the sparks of that shot show (fire_3_1 and fire_3, on joints that follow the ball as
+#   the SD systems do).
 [[add]]
-id = "rose_splash_fire"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00620"
+id = "Rose_Splash_Fire"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Bed_Of_Roses"
+growth_type = "infinity_s"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.rose_splash_fire"
-name.en = "Bed of Roses (Fire)"
-name.es = "Lecho de rosas (Fuego)"
-name.fr = "Tir de la rose (Feu)"
-name.de = "Rosenwirbel (Feuer)"
-name.it = "Petali di Rosa (Fuoco)"
-name.pt = "Chuva de Rosas (Fogo)"
-name.ja = "ローズスプラッシュ（火）"
-name.zh_hans = "玫瑰飞射（火）"
-name.zh_hant = "玫瑰飛射（火）"
-description.en = "Wrap the ball in burning thorns and fiery petals\nand let a blazing rose bloom on the shot."
-description.es = "Envuelve el balón en espinas ardientes y pétalos de fuego\ny haz florecer una rosa en llamas en el tiro."
-description.fr = "Enveloppe le ballon d'épines brûlantes et de pétales de feu\net fais éclore une rose ardente sur le tir."
-description.de = "Hülle den Ball in brennende Dornen und feurige Blütenblätter\nund lass beim Schuss eine glühende Rose erblühen."
-description.it = "Avvolgi la palla in spine ardenti e petali di fuoco\ne fai sbocciare una rosa infuocata nel tiro."
-description.pt = "Envolve a bola em espinhos ardentes e pétalas de fogo\ne faz desabrochar uma rosa em chamas no chute."
-description.ja = "燃えるイバラと炎の花びらでボールをつつみ、\n灼熱のバラをさかせてシュート！"
-description.zh_hans = "以燃烧的荆棘与火焰花瓣包裹足球，\n让炽热的玫瑰在射门中绽放。"
-description.zh_hant = "以燃燒的荊棘與火焰花瓣包裹足球，\n讓熾熱的玫瑰在射門中綻放。"
+event = "VictoryRoadDeluxe.Technique.Rose_Splash_Fire"
+name = {
+  en = "Bed of Roses (Fire)",
+  es = "Lecho de rosas (Fuego)",
+  fr = "Tir de la rose (Feu)",
+  de = "Rosenwirbel (Feuer)",
+  it = "Petali di Rosa (Fuoco)",
+  pt = "Chuva de Rosas (Fogo)",
+  ja = "ローズスプラッシュ（火）",
+  zh_hans = "玫瑰飞射（火）",
+  zh_hant = "玫瑰飛射（火）",
+}
+description = {
+  en = "Wrap the ball in burning thorns and fiery petals\nand let a blazing rose bloom on the shot.",
+  es = "Envuelve el balón en espinas ardientes y pétalos de fuego\ny haz florecer una rosa en llamas en el tiro.",
+  fr = "Enveloppe le ballon d'épines brûlantes et de pétales de feu\net fais éclore une rose ardente sur le tir.",
+  de = "Hülle den Ball in brennende Dornen und feurige Blütenblätter\nund lass beim Schuss eine glühende Rose erblühen.",
+  it = "Avvolgi la palla in spine ardenti e petali di fuoco\ne fai sbocciare una rosa infuocata nel tiro.",
+  pt = "Envolve a bola em espinhos ardentes e pétalas de fogo\ne faz desabrochar uma rosa em chamas no chute.",
+  ja = "燃えるイバラと炎の花びらでボールをつつみ、\n灼熱のバラをさかせてシュート！",
+  zh_hans = "以燃烧的荆棘与火焰花瓣包裹足球，\n让炽热的玫瑰在射门中绽放。",
+  zh_hant = "以燃燒的荊棘與火焰花瓣包裹足球，\n讓熾熱的玫瑰在射門中綻放。",
+}
+
+# the look: Lecho de rosas F's object under textures of its own
+[add.effect]
+object = "ev60860621"
+id = "ev60860622"
+events = []
+
+# It plays its last-shot clip in the last shot (the copy's cut c0030 = Lecho de rosas's c0300), on the point the main
+# object hangs on.
+[[add.event_effect]]
+object = "effect/event/ev60/ev60860620/ev60860620.objbin"
+actor = "ev60860620"
+cuts = ["c0030"]
+clips = { c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The event loads it in place of Lecho de rosas's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60006200"]
+set = ["ev60006200", "common/effect/event/ev60/ev60860622/ev60860622.objbin"]

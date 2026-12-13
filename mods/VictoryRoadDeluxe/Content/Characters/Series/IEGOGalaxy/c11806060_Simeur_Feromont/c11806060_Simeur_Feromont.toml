@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Simeur_Feromont"
+tags = ["captain", "speedster"]
+
+[edit.model]
+colours = { hair = "#EFE7DA", face = "#F9E4F7", iris = "", skin = "#F9E4F7" }
+
+[edit.param]
+stats = { kick = 213, control = 198, technique = 194, pressure = 217, physical = 232, intelligence = 271, agility = 217, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Spinning_Cut" = 13,
+  "VR.Technique.Eternal_Blizzard" = 20,
+  "VR.Technique.Ozone_Flayer" = 30,
+  "VR.Technique.Dawnrise" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Collective Kick",
+  es = "Patada colectiva",
+  fr = "Frappe collective",
+  de = "Gemeinsamer Schuss",
+  it = "Calcio collettivo",
+  pt = "Pontapé coletivo",
+  ja = "全員のキック",
+  zh_hans = "集体脚力",
+  zh_hant = "集體腳力",
+}
+effects = { kick = "+2%", to = "team" }

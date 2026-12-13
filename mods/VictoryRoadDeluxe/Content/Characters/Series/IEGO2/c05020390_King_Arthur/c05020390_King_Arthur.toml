@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.King_Arthur"
+tags = ["noble", "divine"]
+
+[edit.model]
+colours = { hair = "#C0B894", face = "#FFE1B2", iris = "#816F7B", skin = "#FFE1B2" }
+
+[edit.param]
+stats = { kick = 298, control = 255, technique = 234, pressure = 230, physical = 185, intelligence = 244, agility = 173, freedom = 105 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sword_Of_The_King" = 15,
+  "VR.Technique.Fire_Tornado" = 25,
+  "VR.Technique.Odin_Sword" = 70,
+  "VR.Technique.Fugue_Wave" = 75,
+}
+
+# King Arthur: Excalibur's Legacy (owner 2026-12-05): Sword of the King (who01030) and Excalibur (whs00970, and its SD
+# copy Excalibur (White Rose)) +10 % power for every «Noble» or «Divine» player of his team, himself included.
+[edit.passive]
+name = {
+  en = "Excalibur's Legacy",
+  es = "Legado de Excalibur",
+  fr = "Héritage d'Excalibur",
+  de = "Excaliburs Vermächtnis",
+  it = "Eredità di Excalibur",
+  pt = "Legado de Excalibur",
+  ja = "エクスカリバーの遺産",
+  zh_hans = "王者之剑的遗产",
+  zh_hant = "誓約勝利之劍的遺產",
+}
+effects = { technique_power = "+10%", if = { technique = ["VR.Technique.Sword_Of_The_King", "VR.Technique.Excalibur", "VictoryRoadDeluxe.Technique.Excalibur_White_Rose"] }, to = ["noble", "divine"] }
+icon = "VictoryRoadDeluxe.passive_shoot_team"

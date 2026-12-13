@@ -1,124 +1,39 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_original_02_bb"
 name_text = "nippon_mythos"
 card_moves = 6
-series = "ORIGINAL"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "b50g001"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "b50g001", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+stadium_fallback = "VR.Stadium.Odaiba_Gardens_Lodging_Area"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Odaiba_Gardens_Lodging_Area", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ORIGINAL_02"]
-roster = "exact"
 description = 0
-formation = "ie1_0900_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "legend_original_02_kit"
-emblem = "em900006"
-tactics = ["wht30440", "wht30420", "wht10030"]
+emblem = "VR.Crest.Dual_Blades"
+tactics = ["VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Mount_Fuji"]
 skills = []
-stadium = "b50g001"
+stadium = "VR.Stadium.Odaiba_Gardens_Lodging_Area"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
-
-[[add.member]]
-card = "c11010030"
-captain = true
-moves = { whk10010 = 1, whk10090 = 1, whk00790 = 1, whk10050 = 1, wap01002 = 1 }  # Icy Grace, Divine Deflectors, Crystal Barrier, Silent Inkstroke, Keeper's Grit
-grades = [3, 2, 1, -1, -1, -1]
-
-[[add.member]]
-card = "c11070020"
-moves = { who10070 = 1, whd00250 = 1, whd00150 = 1, whd00840 = 1 }  # Ghoulish Glare, Clone Defence, Ghost Pull, Spatial Portal
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c11010150"
-number = 3
-moves = { who10130 = 1, whd00090 = 1, who00290 = 1, whd00790 = 1, wap01003 = 1 }  # Frost Finesse, Shadow Stitch, Aurora Dribble, Ozone Flayer, Ironclad Guardian
-grades = [2, -1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c11010100"
-number = 4
-moves = { whd10130 = 1, whd00720 = 1, whd00090 = 1, who00010 = 1, wap01004 = 1 }  # Dramatic Swipe, Mystifying Mist, Shadow Stitch, Clone Faker, Elemental Catalyst
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c11708040"
-moves = { whs01500 = 1, who01010 = 1, who00610 = 1, who00520 = 1 }  # Katana Kick, Swallow Counter, Dog Run, The Ikaros
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11070150"
-moves = { who10070 = 1, who00040 = 1, whd00250 = 1, whs01590 = 1, wap01004 = 1 }  # Ghoulish Glare, Illusory Ball, Clone Defence, Will-o'-the-Wisp Shot, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11160010"
-moves = { whd00150 = 1, whs00090 = 1, who00250 = 1, whs01590 = 1 }  # Ghost Pull, Phantom Shot, Deceptor Dribble, Will-o'-the-Wisp Shot
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c11700420"
-number = 8
-moves = { who00250 = 1, whs02790 = 1, whs02990 = 1, whs00700 = 1 }  # Deceptor Dribble, Ninja Toad, Heavenly Tianlong, Ganymede Ray
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c11070060"
-number = 9
-moves = { whd00050 = 1, whs00250 = 1, who00690 = 1, whd00170 = 1 }  # Quick Draw, Run Ball Run, Big Ball Trick, Bamboo Pattern
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c11030130"
-moves = { whs00210 = 1, who00380 = 1, whs02050 = 1, who00040 = 1, wap01005 = 1 }  # Cross Drive, Aikido, Matchlock Bullet, Illusory Ball, Instant Burst
-grades = [-1, 1, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c11100010"
-moves = { whs00040 = 1, who01010 = 1, whs02050 = 1, whs01500 = 1, wap01001 = 1 }  # Wrath Shot, Swallow Counter, Matchlock Bullet, Katana Kick, Burning Overdrive
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11110020"
-moves = { whs00220 = 1, whs00370 = 1, who00400 = 1, whs00980 = 1, wap01001 = 1 }  # Teleport Shot, Fire Rooster, Dark Whirlwind, Hellfire, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11715010"
-moves = { whk01080 = 1, whk00840 = 1, whk00830 = 1, whk00630 = 1, wap01002 = 1 }  # Dust Devil, Shot Stopper, Power Spike, Million Hands, Keeper's Grit
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11714030"
-moves = { who00180 = 1, whd00790 = 1, whd00440 = 1, whd00530 = 1 }  # Whirlwind Cut, Ozone Flayer, Perimeter Zone, Perfect Tower
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11700410"
-moves = { who00380 = 1, whd00500 = 1, whd00440 = 1, whd00700 = 1 }  # Aikido, Whirlwind Force, Perimeter Zone, Dawnrise
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11700100"
-moves = { whd01080 = 1, whk00570 = 1, whk01070 = 1, whk00550 = 1 }  # Overnight Fortress, Flash Upper, Jumping Whack, God Catch
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11070500"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11070510"
-number = 0
+captain = "VR.Character.Alix_La_Fontaine@Victory_Road"
+members = [
+  { card = "VR.Character.Alix_La_Fontaine@Victory_Road", techniques = { "VR.Technique.Icy_Grace" = { level = 1, grade = 3 }, "VR.Technique.Divine_Deflectors" = { level = 1, grade = 2 }, "VR.Technique.Crystal_Barrier" = { level = 1, grade = 1 }, "VR.Technique.Silent_Inkstroke" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Kaz_Bloomfield", techniques = { "VR.Technique.Ghoulish_Glare" = { level = 1, grade = 2 }, "VR.Technique.Clone_Defence" = { level = 1, grade = 1 }, "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Marisol_Cavallo@Victory_Road", slot = 3, number = 3, techniques = { "VR.Technique.Frost_Finesse" = { level = 1, grade = 2 }, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 1 }, "VR.Technique.Ozone_Flayer" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Charis_Benzaie@Victory_Road", slot = 2, number = 4, techniques = { "VR.Technique.Dramatic_Swipe" = { level = 1, grade = 2 }, "VR.Technique.Mystifying_Mist" = { level = 1, grade = 1 }, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jerome_Knight", slot = 4, techniques = { "VR.Technique.Katana_Kick" = { level = 1, grade = 1 }, "VR.Technique.Swallow_Counter" = 1, "VR.Technique.Dog_Run" = 1, "VR.Technique.The_Ikaros" = 1 } },
+  { card = "VR.Character.Volk_Lorius", techniques = { "VR.Technique.Ghoulish_Glare" = { level = 1, grade = 1 }, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jorna_Privinski", techniques = { "VR.Technique.Ghost_Pull" = { level = 1, grade = 1 }, "VR.Technique.Phantom_Shot" = { level = 1, grade = 1 }, "VR.Technique.Deceptor_Dribble" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1 } },
+  { card = "VR.Character.Randy_Teastock", slot = 8, number = 8, techniques = { "VR.Technique.Deceptor_Dribble" = { level = 1, grade = 1 }, "VR.Technique.Ninja_Toad" = { level = 1, grade = 2 }, "VR.Technique.Heavenly_Tianlong" = 1, "VR.Technique.Ganymede_Ray" = 1 } },
+  { card = "VR.Character.Elijah_Singleton", slot = 7, number = 9, techniques = { "VR.Technique.Quick_Draw" = { level = 1, grade = 1 }, "VR.Technique.Run_Ball_Run" = { level = 1, grade = 1 }, "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Bamboo_Pattern" = 1 } },
+  { card = "VR.Character.Hugh_Pronghorn", slot = 9, techniques = { "VR.Technique.Cross_Drive" = 1, "VR.Technique.Aikido" = { level = 1, grade = 1 }, "VR.Technique.Matchlock_Bullet" = { level = 1, grade = 2 }, "VR.Technique.Illusory_Ball" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Vashan_Morell", techniques = { "VR.Technique.Wrath_Shot" = { level = 1, grade = 1 }, "VR.Technique.Swallow_Counter" = { level = 1, grade = 2 }, "VR.Technique.Matchlock_Bullet" = 1, "VR.Technique.Katana_Kick" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Clarisse_Luxe", techniques = { "VR.Technique.Teleport_Shot" = { level = 1, grade = 1 }, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Dark_Whirlwind" = 1, "VR.Technique.Hellfire" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Brandan_Broomdorf", techniques = { "VR.Technique.Dust_Devil" = { level = 1, grade = 1 }, "VR.Technique.Shot_Stopper" = 1, "VR.Technique.Power_Spike" = 1, "VR.Technique.Million_Hands" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Ruy_Roosalot", techniques = { "VR.Technique.Whirlwind_Cut" = { level = 1, grade = 1 }, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Perimeter_Zone" = 1, "VR.Technique.Perfect_Tower" = 1 } },
+  { card = "VR.Character.Carlisle_Laimlight", techniques = { "VR.Technique.Aikido" = { level = 1, grade = 1 }, "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Perimeter_Zone" = 1, "VR.Technique.Dawnrise" = 1 } },
+  { card = "VR.Character.Stouton_Savant", techniques = { "VR.Technique.Overnight_Fortress" = { level = 1, grade = 1 }, "VR.Technique.Flash_Upper" = 1, "VR.Technique.Jumping_Whack" = 1, "VR.Technique.God_Catch" = 1 } },
+  { card = "VR.Character.Wythers_Moonridge", slot = 19, number = 0 },
+  { card = "VR.Character.Mirela_Delisle", slot = 16, number = 0 },
+]

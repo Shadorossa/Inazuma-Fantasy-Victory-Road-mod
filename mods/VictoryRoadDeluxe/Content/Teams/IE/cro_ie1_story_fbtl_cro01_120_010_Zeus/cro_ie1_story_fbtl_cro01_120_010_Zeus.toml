@@ -1,95 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie1_1200"
-key = "evt_te_715296"
-
-[[edit]]
-id = "cro_ie1_story_fbtl_cro01_120_010"
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whk00200 = 1, whk00170 = 1, whd00010 = 1, whd00100 = 80 }  # Tsunami Wall, Gigant Wall, The Wall, Sumo Stomp
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00190 = 1, whd00150 = 45, who00210 = 55, who00060 = 79 }  # Divine Stamp, Ghost Pull, Foul Offence, Rolling Hell
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00200 = 1, who00080 = 1, whd00040 = 60, whs00280 = 80 }  # Mega Quake, Zigzag Spark, Earthquake, Reflect Buster
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whd00190 = 1, whs00300 = 56, who00240 = 60, who00220 = 80 }  # Divine Stamp, Shine Drive, Magic, Dash Storm
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { who00220 = 1, whs00230 = 41, whs00030 = 58, whs00370 = 80 }  # Dash Storm, Psycho Shot, Fire Tornado, Fire Rooster
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { who00200 = 1, whs00340 = 1, whd00190 = 50, whs00310 = 80 }  # Heaven's Time, God Knows, Divine Stamp, Divine Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00200 = 1, whd00190 = 1, whd00070 = 53, whk00140 = 80 }  # Heaven's Time, Divine Stamp, Cyclone, Whirlwind
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00310 = 1, whs00280 = 1, whd00020 = 44, who00210 = 64 }  # Divine Arrows, Reflect Buster, Killer Slide, Foul Offence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00200 = 1, whs00310 = 45, who00040 = 56, whd00160 = 79 }  # Heaven's Time, Divine Arrows, Illusory Ball, Doppelganger
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { who00220 = 1, whs00280 = 1, whd00140 = 45, who00130 = 65 }  # Dash Storm, Reflect Buster, Defence Scan, Attack Scan
-
-[[edit.member]]
-patch = true
-level_offset = 6
-moves = { whs00280 = 1, who00220 = 1, whs00310 = 58, whd00110 = 79 }  # Reflect Buster, Dash Storm, Divine Arrows, Horn Train
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00100 = 1, who00030 = 1, whd00130 = 50, who00200 = 78 }  # Hawk Shot, Whirlwind Twister, Spinning Cut, Heaven's Time
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00100 = 1, whd00210 = 1, whd00190 = 57, whs00310 = 68 }  # Black Magic, Blade Attack, Divine Stamp, Divine Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00100 = 1, whd00040 = 45, who00210 = 53, whd00200 = 78 }  # Sumo Stomp, Earthquake, Foul Offence, Mega Quake
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00200 = 1, whs00290 = 1, who00040 = 46, who00050 = 59 }  # Heaven's Time, Kung Fu Header, Illusory Ball, Dash Accelerator
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00120 = 1, whd00060 = 1, who00060 = 44, whs00200 = 60 }  # Snake Shot, Spider Web, Rolling Hell, Freeze Shot
+based_on = "VR.Team.Zeus"
+changes = [
+  { card = "VR.Character.Paul_Siddon", level = "+8", techniques = { "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Sumo_Stomp" = 80 } },
+  { card = "VR.Character.Lane_War@IE1", level = "+2", techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Ghost_Pull" = 45, "VR.Technique.Foul_Offence" = 55, "VR.Technique.Rolling_Hell" = 79 } },
+  { card = "VR.Character.Danny_Wood@IE1", level = "+0", techniques = { "VR.Technique.Mega_Quake" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Earthquake" = 60, "VR.Technique.Reflect_Buster" = 80 } },
+  { card = "VR.Character.Apollo_Light@IE1", level = "+2", techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Shine_Drive" = 56, "VR.Technique.Magic" = 60, "VR.Technique.Dash_Storm" = 80 } },
+  { card = "VR.Character.Jeff_Iron", level = "+8", techniques = { "VR.Technique.Dash_Storm" = 1, "VR.Technique.Psycho_Shot" = 41, "VR.Technique.Fire_Tornado" = 58, "VR.Technique.Fire_Rooster" = 80 } },
+  { card = "VR.Character.Byron_Love@IE1", level = "+10", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.God_Knows" = 1, "VR.Technique.Divine_Stamp" = 50, "VR.Technique.Divine_Arrows" = 80 } },
+  { card = "VR.Character.Arion_Matlock@IE1", level = "+0", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Cyclone" = 53, "VR.Technique.Whirlwind" = 80 } },
+  { card = "VR.Character.Henry_House", level = "+0", techniques = { "VR.Technique.Divine_Arrows" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Killer_Slide" = 44, "VR.Technique.Foul_Offence" = 64 } },
+  { card = "VR.Character.Artie_Mishman@IE1", level = "+0", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.Divine_Arrows" = 45, "VR.Technique.Illusory_Ball" = 56, "VR.Technique.Doppelganger" = 79 } },
+  { card = "VR.Character.Wesley_Knox@IE1", level = "+5", techniques = { "VR.Technique.Dash_Storm" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Defence_Scan" = 45, "VR.Technique.Attack_Scan" = 65 } },
+  { card = "VR.Character.Jonas_Demetrius@IE1", level = "+6", techniques = { "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Dash_Storm" = 1, "VR.Technique.Divine_Arrows" = 58, "VR.Technique.Horn_Train" = 79 } },
+  { card = "VR.Character.Iggy_Russ", level = "+0", techniques = { "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Spinning_Cut" = 50, "VR.Technique.Heavens_Time" = 78 } },
+  { card = "VR.Character.Gus_Heeley", level = "+0", techniques = { "VR.Technique.Black_Magic" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Divine_Stamp" = 57, "VR.Technique.Divine_Arrows" = 68 } },
+  { card = "VR.Character.Harry_Closs", level = "+0", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Earthquake" = 45, "VR.Technique.Foul_Offence" = 53, "VR.Technique.Mega_Quake" = 78 } },
+  { card = "VR.Character.Andy_Chronic", level = "+0", techniques = { "VR.Technique.Heavens_Time" = 1, "VR.Technique.Kung_Fu_Header" = 1, "VR.Technique.Illusory_Ball" = 46, "VR.Technique.Dash_Accelerator" = 59 } },
+  { card = "VR.Character.Ned_Yousef", level = "+0", techniques = { "VR.Technique.Snake_Shot" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Rolling_Hell" = 44, "VR.Technique.Freeze_Shot" = 60 } },
+]

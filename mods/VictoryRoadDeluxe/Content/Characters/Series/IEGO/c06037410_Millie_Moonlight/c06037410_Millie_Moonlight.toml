@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# FW/MF · forest
+[[edit]]
+id = "VR.Character.Millie_Moonlight@GO1"
+tags = ["acrobat", "veteran"]
+
+[edit.model]
+colours = { hair = "#BA9A85", face = "#F8C89A", iris = "#86645B", skin = "#F8C89A" }
+
+[edit.param]
+stats = { kick = 360, control = 220, technique = 261, pressure = 181, physical = 153, intelligence = 182, agility = 184, freedom = 109 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Comet_Shot" = 1,
+  "VR.Technique.Rodeo_Clown" = 7,
+  "VR.Technique.Southern_Cross" = 21,
+  "VR.Technique.Space_Penguin" = 60,
+}
+spirit = { "VR.Keshin.Metis" = 43 }
+
+[edit.passive]
+name = {
+  en = "Circus Tightrope Walker",
+  es = "Equilibrista del circo",
+  fr = "Équilibriste du cirque",
+  de = "Zirkusseiltänzer",
+  it = "Equilibrista del circo",
+  pt = "Equilibrista do circo",
+  ja = "サーカスの綱渡り",
+  zh_hans = "马戏团走钢丝",
+  zh_hant = "馬戲團走鋼絲",
+}
+effects = { tension_cost = "-8%", if = { on_pitch = "Penguin" } }

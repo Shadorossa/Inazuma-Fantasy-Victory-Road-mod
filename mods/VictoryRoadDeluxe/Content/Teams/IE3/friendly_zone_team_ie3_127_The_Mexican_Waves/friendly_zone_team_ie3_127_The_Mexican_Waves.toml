@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 39
-roster = "exact"
-name = { all = "The Mexican Waves", es = "El Sueño Hawaiano", fr = "Le Rêve Hawaïen", de = "Der Hawaii-Traum", it = "Il Sogno Hawaiano", pt = "O Sonho Havaiano", ja = "ハワイアン・ドリーム", zh_hans = "夏威夷之梦", zh_hant = "夏威夷之夢" }
-[[add.member]]
-card = "c01006310"
-loadout = 0  # Mark Perfect · GK
-[[add.member]]
-card = "c03037570"
-loadout = 0  # Leighton Bolt · DF
-[[add.member]]
-card = "c02026380"
-loadout = 0  # Lewis Brownie · DF
-[[add.member]]
-card = "c03037310"
-loadout = 0  # Fanella Waftgood · MF
-[[add.member]]
-card = "c03036010"
-loadout = 0  # Percy Verens · FW
+name = {
+  all = "The Mexican Waves",
+  es = "El Sueño Hawaiano",
+  fr = "Le Rêve Hawaïen",
+  de = "Der Hawaii-Traum",
+  it = "Il Sogno Hawaiano",
+  pt = "O Sonho Havaiano",
+  ja = "ハワイアン・ドリーム",
+  zh_hans = "夏威夷之梦",
+  zh_hant = "夏威夷之夢",
+}
+members = [
+  { card = "VR.Character.Mark_Perfect", techniques = "own" },
+  { card = "VR.Character.Leighton_Bolt", techniques = "own" },
+  { card = "VR.Character.Lewis_Brownie", techniques = "own" },
+  { card = "VR.Character.Fanella_Waftgood", techniques = "own" },
+  { card = "VR.Character.Percy_Verens", techniques = "own" },
+]

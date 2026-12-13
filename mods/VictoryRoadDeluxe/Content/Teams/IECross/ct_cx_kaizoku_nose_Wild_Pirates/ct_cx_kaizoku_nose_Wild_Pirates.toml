@@ -1,86 +1,34 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "ie1_0400_formation"
-kit = "ct_cx_kaizoku_nose_kit"
-emblem = "em997991"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
+emblem = "VictoryRoadDeluxe.Crest.Pirates_Crest"
+captain = "VR.Character.Hugo_Tallgeese"
+members = [
+  { card = "VR.Character.Charlie_Boardfield", techniques = "ct_cx_kaizoku_nose_loadout" },
+  { card = "VR.Character.Wilson_Fishman", number = 3, techniques = "ct_cx_kaizoku_nose_loadout_2" },
+  { card = "VR.Character.Peter_Johnson", number = 4, techniques = "ct_cx_kaizoku_nose_loadout_3" },
+  { card = "VR.Character.Hugo_Tallgeese", number = 2, techniques = "ct_cx_kaizoku_nose_loadout_4" },
+  { card = "VR.Character.Leonard_O_Shea", techniques = "ct_cx_kaizoku_nose_loadout_5" },
+  { card = "VR.Character.Cham_Lion", techniques = "ct_cx_kaizoku_nose_loadout_6" },
+  { card = "VR.Character.Steve_Eagle", techniques = "ct_cx_kaizoku_nose_loadout_7" },
+  { card = "VR.Character.Bruce_Monkey", techniques = "ct_cx_kaizoku_nose_loadout_8" },
+  { card = "VR.Character.Gary_Lancaster", techniques = "ct_cx_kaizoku_nose_loadout_9" },
+  { card = "VR.Character.Adrian_Speed", number = 11, techniques = "ct_cx_kaizoku_nose_loadout_10" },
+  { card = "VR.Character.Harry_Snake", number = 10, techniques = "ct_cx_kaizoku_nose_loadout_11" },
+  { card = "VR.Character.Alan_Coe", number = 13, techniques = "ct_cx_kaizoku_nose_loadout_12" },
+  { card = "VR.Character.Philip_Anders", number = 14, techniques = "ct_cx_kaizoku_nose_loadout_13" },
+  { card = "VR.Character.Rocky_Rackham", number = 15, techniques = "ct_cx_kaizoku_nose_loadout_14" },
+  { card = "VR.Character.Matt_Mouseman", number = 16, techniques = "ct_cx_kaizoku_nose_loadout_15" },
+  { card = "VR.Character.Chad_Bullford", number = 12, techniques = "ct_cx_kaizoku_nose_loadout_16" },
+]
 
-[[add.member]]  # Charlie Boardfield · GK
-card = "c01000610"
-loadout = "ct_cx_kaizoku_nose_loadout"
-
-[[add.member]]  # Wilson Fishman · DF
-card = "c01000630"
-number = 3
-loadout = "ct_cx_kaizoku_nose_loadout_2"
-
-[[add.member]]  # Peter Johnson · DF
-card = "c01000640"
-number = 4
-loadout = "ct_cx_kaizoku_nose_loadout_3"
-
-[[add.member]]  # Hugo Tallgeese · MF
-card = "c01000620"
-number = 2
-captain = true
-loadout = "ct_cx_kaizoku_nose_loadout_4"
-
-[[add.member]]  # Leonard O'Shea · DF
-card = "c01000650"
-loadout = "ct_cx_kaizoku_nose_loadout_5"
-
-[[add.member]]  # Cham Lion · MF
-card = "c01000660"
-loadout = "ct_cx_kaizoku_nose_loadout_6"
-
-[[add.member]]  # Steve Eagle · MF
-card = "c01000670"
-loadout = "ct_cx_kaizoku_nose_loadout_7"
-
-[[add.member]]  # Bruce Monkey · MF
-card = "c01000680"
-loadout = "ct_cx_kaizoku_nose_loadout_8"
-
-[[add.member]]  # Gary Lancaster · FW
-card = "c01000690"
-loadout = "ct_cx_kaizoku_nose_loadout_9"
-
-[[add.member]]  # Adrian Speed · FW
-card = "c01000710"
-number = 11
-loadout = "ct_cx_kaizoku_nose_loadout_10"
-
-[[add.member]]  # Harry Snake · FW
-card = "c01000700"
-number = 10
-loadout = "ct_cx_kaizoku_nose_loadout_11"
-
-[[add.member]]  # Alan Coe · MF
-card = "c01000720"
-number = 13
-loadout = "ct_cx_kaizoku_nose_loadout_12"
-
-[[add.member]]  # Philip Anders · FW
-card = "c01000730"
-number = 14
-loadout = "ct_cx_kaizoku_nose_loadout_13"
-
-[[add.member]]  # Rocky Rackham · DF
-card = "c01000740"
-number = 15
-loadout = "ct_cx_kaizoku_nose_loadout_14"
-
-[[add.member]]  # Matt Mouseman · MF
-card = "c01000750"
-number = 16
-loadout = "ct_cx_kaizoku_nose_loadout_15"
-
-[[add.member]]  # Chad Bullford · GK
-card = "c01000760"
-number = 12
-loadout = "ct_cx_kaizoku_nose_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Kaizoku_Nose"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.pirate_kit"]

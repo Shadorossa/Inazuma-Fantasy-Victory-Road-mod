@@ -1,18 +1,17 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/DF · wind
 [[edit]]
-id = "npc0405"  # npc0405
+id = "npc0405"
 
-[edit.moves]
-whd00780 = 13  # Cyclone Sprint
-who00380 = 20  # Aikido
-who01060 = 30  # Easy Breezy Kid
-whd00530 = 38  # Perfect Tower
-
-[[edit.cards]]
-id = "npc0405"  # MF/DF · wind
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 216, control = 248, technique = 251, pressure = 190, physical = 184, intelligence = 224, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Cyclone_Sprint" = 13,
+  "VR.Technique.Aikido" = 20,
+  "VR.Technique.Easy_Breezy_Kid" = 30,
+  "VR.Technique.Perfect_Tower" = 38,
+}

@@ -51,7 +51,10 @@ do
     GUIDE_ENTER_TEXT = 3790324331,   -- the retail Accept guide text of this list
     GUIDE_ENTER_GLYPH = VRFW.menu_keys.GLYPH_ENTER,  -- the retail Accept guide glyph
   }
-  local FIRST_SLOT, MIX_SLOT = 1, 8
+  -- the board slots a pick may fill: the first move slot to the Mix of the card loadout VictoryRoadDeluxe declares
+  -- (Features/PlayerSets/card_loadout.toml, VRFW.CardLoadout; written in at build, its last [[add]] entry)
+  local LOADOUTS = {{id = "card_builds", moves = 6, spirit_slot = 7, mix_slot = 8, equipment = 5, passives = 5}}
+  local FIRST_SLOT, MIX_SLOT = 1, LOADOUTS[#LOADOUTS].mix_slot
   -- A create entry's row is a button that starts a creation, never a stock: its count boxes and numbers are hidden (and
   -- shown again when the list reuses that row for an item).
   local CREATE_ROW = {
@@ -101,6 +104,8 @@ do
 
   local function Start(slot, chara)
     Pick.slot, Pick.chara = slot, chara
+    -- other mods follow the pick and refuse its rows through VRFW (docs/framework/ability-list-pick.md)
+    VRFW.ability_list_pick.start("VictoryRoadDeluxe.skill_board", { chara = chara, slot = slot })
     VRFW.move_badges.list_player(UI.ITEM, chara)          -- the rows' badges show his shout
     Pick.allowed, Pick.explained, Pick.rows, Pick.detail, Pick.refused = {}, {}, {}, 0, {}
     Pick.create, Pick.dressed = {}, {}
@@ -123,6 +128,7 @@ do
   local function Finish()
     LogRefusals()
     Pick.slot = 0
+    VRFW.ability_list_pick.stop()
     VRFW.move_badges.list_player(UI.ITEM, nil)
     SetTabWindow("")
   end
@@ -135,6 +141,9 @@ do
     local ok = Pick.allowed[move]
     if ok == nil then
       local placed, why, _, explained = VRFW.host.command(C.CAN_PLACE, Pick.chara, Pick.slot, move)
+      -- another mod's refusal of the row (VRFW.ability_list_pick.refused), asked after the board's own test
+      local refused = placed == true and VRFW.ability_list_pick.refused(move) or nil
+      if refused ~= nil then placed, why, explained = false, refused, false end
       ok = placed == true
       Pick.allowed[move] = ok
       Pick.explained[move] = not ok and explained == true
@@ -376,6 +385,7 @@ do
         Log("pick for slot", slot)
       else
         Pick.slot = 0
+        VRFW.ability_list_pick.stop()
       end
       -- the list builds its tabs from the window inside the game's OnInit
       SetSlotTabWindow(Pick.slot)

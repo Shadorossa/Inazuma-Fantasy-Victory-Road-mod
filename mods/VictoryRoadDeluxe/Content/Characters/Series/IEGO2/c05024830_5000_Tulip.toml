@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# DF/MF · mountain
 [[edit]]
-id = "c05024830_5000"  # Tulip
+id = "VR.Character.Tulip@GO2_2"
 
-moves = [
-  { move = "whd01090", level = 3 },                         # Floral Fiesta
-  { move = "whd00680", level = 30 },                        # The Mountain
-  { move = "who00780", level = 33 },                        # Blast Mine
-  { move = "whd00200", level = 38 },                        # Mega Quake
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkd00060", level = 1 },                         # Judge
-]
+[edit.model]
+colours = { hair = "#F4DEAF", face = "#DAC5A8", iris = "#FE8919", skin = "#DAC5A8" }
 
-[[edit.cards]]
-id = "c05024830_5000"  # DF/MF · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 166, control = 196, technique = 151, pressure = 255, physical = 252, intelligence = 294, agility = 224, freedom = 145 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05024830_5000"
-hair = "#F4DEAF"
-face = "#DAC5A8"
-iris = "#FE8919"
-skin = "#DAC5A8"
+[edit.skills]
+techniques = {
+  "VR.Technique.Floral_Fiesta" = 3,
+  "VR.Technique.The_Mountain" = 30,
+  "VR.Technique.Blast_Mine" = 33,
+  "VR.Technique.Mega_Quake" = 38,
+}
+spirit = { "VR.Keshin.Judge" = 1 }

@@ -34,14 +34,12 @@ do
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
     MESH = @crc:CMND_SET_MESH_VISIBLE@,                   -- (layer, mesh, on, instance)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,               -- (layer, text node, string, instance)
-    SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
     EFFECT_INFO = @crc:CMND_GET_COMMAND_EFFECT_INFO@,     -- (effect, field[, index]) -> known, value
     SLOTS = @crc:CMND_VICTORYROADDELUXE_TOTEM_SLOTS@,     -- (move) -> one line per reel slot: label, TAB, what it gives
     ATLAS_CARD = VRFW.crc32("#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx"),
     ATLAS_BUFF = VRFW.crc32("#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"),
   }
-  -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type, its effect row.
-  local INFO = { KIND = 9, AURA = 13, EFFECT = 22 }
+  local INFO = VictoryRoadDeluxe.skill_info
   -- CMND_GET_COMMAND_EFFECT_INFO fields: the description text, the buff icon type, its kind, the VALUE.
   local EFFECT = { DESC = 1, ICON = 2, KIND = 3, VALUE = 25 }
   local BUFF_BASES = { @crc:passive_teambuff_base01@, @crc:passive_teambuff_base02@ }
@@ -78,8 +76,6 @@ do
   end
   -- A line break in a game text: the escape the text tables carry, or a real one.
   local LINE_BREAKS = { "\\n", "\n" }
-  -- one character of a UTF-8 text
-  local CHAR = "[%z\1-\127\194-\244][\128-\191]*"
   local AXIS = { X = 0, Y = 1 }
   -- TEMP diagnostics (owner's next log, 2026-12-06): one line per distinct message, at most LOG_LINES a session, so
   -- the totem tab's lines are not crowded out by the keshin tab's.
@@ -103,15 +99,6 @@ do
 
   local function menu(cmd, ...)
     return VRFW.host.menu_command(cmd, ...)
-  end
-
-  -- Field `field` of move `move`, or nil.
-  local function info(move, field)
-    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
-    if ok and known == true then
-      return value
-    end
-    return nil
   end
 
   -- Field `field` of effect row `effect` (and its value `index`), or nil. Asked with exactly the retail card's arguments:
@@ -200,53 +187,32 @@ do
   end
 
   --- Sets plain text `text` (B.plain_text) on text node `node` of `layer` in at most `spec.lines` lines each under
-  --- `spec.width` px: its own lines when they are few enough and each fits, else wrapped by words, in the first style
-  --- of `spec.styles` ({ style, line }) where it fits; else in the last style, its lines filled up to the last one,
-  --- which takes the rest cut with `spec.ellipsis`. Answers that style entry, the line count and true when it was cut.
-  --- Without `spec.styles` the node keeps its own style (answered false); with `spec.send` the lines go to
-  --- spec.send(text) instead of CMND_SET_MENU_TEXT_STRING (a command hook passing them on to the game).
+  --- `spec.width` px: its own lines when they are few enough and each fits, else broken between words and Japanese /
+  --- Chinese characters (VRFW.text_fold.measured_lines), in the first style of `spec.styles` ({ style, line }) where it
+  --- fits; else in the last style, its lines filled up to the last one, which takes the rest cut with `spec.ellipsis`.
+  --- Answers that style entry, the line count and true when it was cut. Without `spec.styles` the node keeps its own
+  --- style (answered false); with `spec.send` the lines go to spec.send(text) instead of CMND_SET_MENU_TEXT_STRING (a
+  --- command hook passing them on to the game).
   function B.set_lines(layer, node, text, spec)
+    -- the drawn width of `line` in the node's current style (CMND_GET_MENU_TEXT_RECT_SIZE)
+    local function width(line)
+      return tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, line))) or 0
+    end
     local function fits(line)
-      return (tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, line))) or 0) < spec.width
+      return width(line) < spec.width
     end
-    -- the words from word `from` on as lines that fit, at most `max`; the lines and the first word left (nil: none)
-    local function fill_lines(words, from, max)
-      local lines, i = {}, from
-      while i <= #words and #lines < max do
-        local line = words[i]
-        i = i + 1
-        if not fits(line) then
-          return lines, i - 1                      -- a word wider than the box: left to the cut
-        end
-        while i <= #words and fits(line .. " " .. words[i]) do
-          line = line .. " " .. words[i]
-          i = i + 1
-        end
-        lines[#lines + 1] = line
+    -- the text broken into at most spec.lines lines in the current style; the last cut with the ellipsis when `cut`
+    local function broken(cut)
+      local measured = VRFW.text_fold.measured_lines(text, spec.width, {width = width,
+        space = math.max(1, width("x x") - width("xx")), most = spec.lines, ellipsis = cut and spec.ellipsis or nil})
+      local out, over = {}, false
+      for i, line in ipairs(measured) do
+        out[i] = VRFW.text_fold.line_text(line)
+        over = over or line.w > spec.width
       end
-      return lines, i <= #words and i or nil
+      return out, over, measured[#measured] ~= nil and measured[#measured].cut == true
     end
-    -- the most characters of `rest` that fit with the ellipsis after them
-    local function cut(rest)
-      local chars = {}
-      for char in rest:gmatch(CHAR) do
-        chars[#chars + 1] = char
-      end
-      local low, high = 0, #chars
-      while low < high do
-        local mid = math.ceil((low + high) / 2)
-        if fits(table.concat(chars, "", 1, mid) .. spec.ellipsis) then
-          low = mid
-        else
-          high = mid - 1
-        end
-      end
-      return (table.concat(chars, "", 1, low):gsub(" $", "")) .. spec.ellipsis
-    end
-    local words, own = {}, {}
-    for word in text:gmatch("%S+") do
-      words[#words + 1] = word
-    end
+    local own = {}
     for line in (text .. "\n"):gmatch("([^\n]*)\n") do
       own[#own + 1] = line
     end
@@ -264,19 +230,15 @@ do
         lines = own
         break
       end
-      local wrapped, left = fill_lines(words, 1, spec.lines)
-      if left == nil then
+      local wrapped, over = broken(false)
+      if not over then
         lines = wrapped
         break
       end
     end
-    local cut_off = lines == nil
-    if cut_off then
-      local left
-      lines, left = fill_lines(words, 1, spec.lines - 1)
-      if left ~= nil then
-        lines[#lines + 1] = cut(table.concat(words, " ", left))
-      end
+    local cut_off = false
+    if lines == nil then
+      lines, _, cut_off = broken(true)
     end
     if spec.send ~= nil then
       spec.send(table.concat(lines, "\n"))
@@ -407,7 +369,7 @@ do
 
   -- The passive of keshin move `move` as { icon type, effect kind, columns = { description } }, or nil and why not.
   local function passive_of(move)
-    local effect = info(move, INFO.EFFECT)
+    local effect = INFO.get(move, INFO.FIELD.effect)
     if type(effect) ~= "number" or effect == 0 then
       return nil, "no effect row (" .. tostring(effect) .. ")"
     end
@@ -463,16 +425,12 @@ do
   -- The [passive.kinds] entry of move `move` and what its box shows, or nil and why not (logged: a keshin whose
   -- passive never showed, build train 27).
   local function content_of(move)
-    if info(move, INFO.KIND) ~= G.aura_category then
-      return nil, nil, "not an aura"
-    end
-    local aura = info(move, INFO.AURA)
-    if type(aura) ~= "number" then
-      return nil, nil, "no aura type"
+    local aura = INFO.aura(move)
+    if aura == nil then
+      return nil, nil, "not an aura or no aura type"
     end
     for name, kind in pairs(G.kinds) do
-      local test = rawget(_ENV, kind.test)
-      if type(test) == "function" and test(aura) == true then
+      if INFO.passes(kind.test, aura) then
         local source = SOURCES[kind.source]
         if source == nil then
           return nil, nil, name .. ": no source " .. tostring(kind.source)

@@ -1,122 +1,39 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_victory_0405_bb"
 name_text = "stormridge"
 card_moves = 6
-series = "VICTORY"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s01g001"
+stadium_fallback = "VR.Stadium.Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s01g001_01.g4tx"
-tactics = ["wht10030", "wht30420", "wht30440"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "s01g001", image = "ev_chronicle_img/ev_bb_s01g001_01.g4tx", image_name = "ev_bb_s01g001_01", bgm = 0x6C1E6CDD } }]
+tactics = ["VR.Technique.Mount_Fuji", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Shaolin_Flashstep_Formation"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s01g001_01.g4tx", image_name = "ev_bb_s01g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_victory_0405"]
-roster = "exact"
 description = 0
-formation = "legend_go1_08_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_GO1_08_Formation"
 kit = "stormridge_kit"
-emblem = "em110007"
-skills = ["whs10090", "who10070", "whd10050", "whk10050"]
-stadium = "s01g001"
-
-[[add.member]]
-slot = 5
-card = "c11070010"
-number = 5
-moves = { who10070 = 1, whd00150 = 1, whd00840 = 1, whs00090 = 1, wap01004 = 1 }  # Ghoulish Glare, Ghost Pull, Spatial Portal, Phantom Shot, Elemental Catalyst
-
-[[add.member]]
-slot = 1
-card = "c11070020"
-number = 3
-moves = { who10070 = 1, whd00250 = 1, whd00150 = 1, whd00840 = 1 }  # Ghoulish Glare, Clone Defence, Ghost Pull, Spatial Portal
-
-[[add.member]]
-card = "c11070030"
-number = 4
-moves = { who10070 = 1, rhd10020 = 1, wkd02040 = 1 }  # Ghoulish Glare, Shoulder Tackle, Warborg
-
-[[add.member]]
-slot = 9
-card = "c11070040"
-moves = { who10070 = 1, whd00840 = 1, rhs10050 = 1, wks02020 = 1 }  # Ghoulish Glare, Spatial Portal, Low Drive, Clearbunny
-
-[[add.member]]
-slot = 6
-card = "c11070050"
-number = 6
-moves = { whd00840 = 1, who00480 = 1 }  # Spatial Portal, Field of Force
-
-[[add.member]]
-slot = 4
-card = "c11070060"
-number = 7
-captain = true
-moves = { whd00050 = 1, whs00250 = 1, who00690 = 1, whd00170 = 1 }  # Quick Draw, Run Ball Run, Big Ball Trick, Bamboo Pattern
-
-[[add.member]]
-slot = 0
-card = "c11070070"
-moves = { whk10050 = 1, whk00800 = 1 }  # Silent Inkstroke, Shadow Catch
-
-[[add.member]]
-slot = 3
-card = "c11070080"
-number = 2
-moves = { whd00150 = 1, whs00090 = 1 }  # Ghost Pull, Phantom Shot
-
-[[add.member]]
-slot = 8
-card = "c11070090"
-number = 8
-moves = { whd00840 = 1, whd00040 = 1 }  # Spatial Portal, Earthquake
-
-[[add.member]]
-slot = 10
-card = "c11070100"
-moves = { whs01590 = 1, who00480 = 1 }  # Will-o'-the-Wisp Shot, Field of Force
-
-[[add.member]]
-slot = 7
-card = "c11070110"
-number = 9
-moves = { who10070 = 1, whd00880 = 1 }  # Ghoulish Glare, Side Swipe
-
-[[add.member]]
-slot = 11
-card = "c11070140"
-number = 14
-moves = { who10070 = 1, whd00840 = 1 }  # Ghoulish Glare, Spatial Portal
-
-[[add.member]]
-card = "c11070130"
-number = 15
-moves = { whd00150 = 1 }  # Ghost Pull
-
-[[add.member]]
-card = "c11070120"
-number = 16
-moves = { whk00150 = 1, whk00870 = 1 }  # Rocket Kobushi, Snakebite
-
-[[add.member]]
-card = "c11070160"
-number = 12
-moves = { whd00850 = 1 }  # Jumbo Sandwich
-
-[[add.member]]
-card = "c11070150"
-number = 13
-moves = { who10070 = 1, who00040 = 1, whd00250 = 1, whs01590 = 1, wap01004 = 1 }  # Ghoulish Glare, Illusory Ball, Clone Defence, Will-o'-the-Wisp Shot, Elemental Catalyst
-
-[[add.member]]
-slot = 19
-card = "c11070500"
-number = 0
-
-[[add.member]]
-slot = 16
-card = "c11070510"
-number = 0
+emblem = "VR.Crest.Stormridge"
+skills = ["VR.Technique.Shadow_Empress", "VR.Technique.Ghoulish_Glare", "VR.Technique.Fortress_Of_Despair", "VR.Technique.Silent_Inkstroke"]
+stadium = "VR.Stadium.Football_Frontier_Stadium"
+captain = "VR.Character.Elijah_Singleton"
+members = [
+  { card = "VR.Character.Floramira_Pagotta", slot = 5, number = 5, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Phantom_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Kaz_Bloomfield", slot = 1, number = 3, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Govin_Castlehoven", number = 4, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Shoulder_Tackle" = 1, "VR.Keshin.Warborg" = 1 } },
+  { card = "VR.Character.Blaine_Westbrook", slot = 9, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Low_Drive" = 1, "VR.Keshin.Clearbunny" = 1 } },
+  { card = "VR.Character.Alistar_Montero", slot = 6, number = 6, techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Field_Of_Force" = 1 } },
+  { card = "VR.Character.Elijah_Singleton", slot = 4, number = 7, techniques = { "VR.Technique.Quick_Draw" = 1, "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Bamboo_Pattern" = 1 } },
+  { card = "VR.Character.Kiona_Blackwell", slot = 0, techniques = { "VR.Technique.Silent_Inkstroke" = 1, "VR.Technique.Shadow_Catch" = 1 } },
+  { card = "VR.Character.Lennox_Portsman", slot = 3, number = 2, techniques = { "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Phantom_Shot" = 1 } },
+  { card = "VR.Character.Rohan_Snatchett", slot = 8, number = 8, techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Earthquake" = 1 } },
+  { card = "VR.Character.Marinus_Courier", slot = 10, techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Field_Of_Force" = 1 } },
+  { card = "VR.Character.Umbren_Lightwood", slot = 7, number = 9, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Side_Swipe" = 1 } },
+  { card = "VR.Character.Dawsey_Geistfeld", slot = 11, number = 14, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Rael_Abbeybogy", number = 15, techniques = { "VR.Technique.Ghost_Pull" = 1 } },
+  { card = "VR.Character.Zelane_Whitlow", number = 16, techniques = { "VR.Technique.Rocket_Kobushi" = 1, "VR.Technique.Snakebite" = 1 } },
+  { card = "VR.Character.Drexel_Kixley", number = 12, techniques = { "VR.Technique.Jumbo_Sandwich" = 1 } },
+  { card = "VR.Character.Volk_Lorius", number = 13, techniques = { "VR.Technique.Ghoulish_Glare" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Clone_Defence" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Wythers_Moonridge", slot = 19, number = 0 },
+  { card = "VR.Character.Mirela_Delisle", slot = 16, number = 0 },
+]

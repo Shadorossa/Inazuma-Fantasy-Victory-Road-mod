@@ -6,7 +6,6 @@ local floor = math.floor
 local NONE = Shared.NONE
 local COMPLETE = Shared.COMPLETE
 local CAMPAIGN = Shared.CAMPAIGN
-local BLOB = Shared.BLOB
 local KEY_PHASE = Shared.KEY_PHASE
 local info = Shared.info
 local warn = Shared.warn
@@ -387,7 +386,7 @@ function D.slot_roster(slot)
   local has = false
   local n = slot or VRFW.slots.active()
   SLOT_DONE = n
-  has = type(VRFW.save.doc.read_text(BLOB, n)) == "string"
+  has = Shared.ROSTER_STORE:get(n) ~= nil
   if not has and Shared.RT == nil then
     return
   end

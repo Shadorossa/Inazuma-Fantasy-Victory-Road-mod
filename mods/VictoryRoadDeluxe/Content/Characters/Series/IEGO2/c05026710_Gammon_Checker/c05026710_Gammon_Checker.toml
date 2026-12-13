@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+# GK/DF · wind
+[[edit]]
+id = "VR.Character.Gammon_Checker@GO2"
+tags = ["wall", "trickster"]
+
+[edit.model]
+colours = { hair = "#3D2B24", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
+
+[edit.param]
+stats = { kick = 150, control = 200, technique = 181, pressure = 247, physical = 279, intelligence = 219, agility = 255, freedom = 182 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Whip_Crack" = 2,
+  "VR.Technique.Anchors_Aweigh" = 23,
+  "VR.Technique.Negative_Feedback" = 30,
+  "VR.Technique.Bridge_To_Nowhere" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Anchor of Good Fortune",
+  es = "Ancla de buen augurio",
+  fr = "Ancre de bon augure",
+  de = "Anker des guten Omens",
+  it = "Ancora di buon auspicio",
+  pt = "Âncora de bom agouro",
+  ja = "吉兆の錨",
+  zh_hans = "吉兆之锚",
+  zh_hant = "吉兆之錨",
+}
+effects = { shot_power = "+2%", if = { score = "not_losing" }, to = "team" }

@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# FW/DF · wind
+[[edit]]
+id = "VR.Character.Yekaterina_Stronov@Orion"
+tags = ["striker", "mystic"]
+
+[edit.model]
+colours = { hair = "#D3E2FF", face = "#FEE8D0", iris = "#BBACD5", skin = "#FEE8D0" }
+
+[edit.param]
+stats = { kick = 342, control = 238, technique = 231, pressure = 184, physical = 159, intelligence = 196, agility = 174, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Frosticle" = 13,
+  "VR.Technique.Dark_Tornado" = 20,
+  "VR.Technique.Aurora_Dribble" = 30,
+  "VR.Technique.Divine_Drive" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Dark Tornado",
+  es = "Tornado oscuro",
+  fr = "Tornade obscure",
+  de = "Dunkler Tornado",
+  it = "Tornado oscuro",
+  pt = "Tornado sombrio",
+  ja = "闇の竜巻",
+  zh_hans = "黑暗龙卷",
+  zh_hant = "黑暗龍捲",
+}
+element = "forest"
+effects = { technique_power = "+15%", if = { technique = "VR.Technique.Dark_Tornado", zone = "rival_half" } }

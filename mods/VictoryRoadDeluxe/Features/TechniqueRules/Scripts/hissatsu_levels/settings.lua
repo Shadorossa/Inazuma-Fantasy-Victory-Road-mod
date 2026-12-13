@@ -78,7 +78,6 @@ local function load()
     banner_queue = setting("banner_queue", 16, 1, 64),
     raise_item = item_id("raise_item"),
     last_grade_item = item_id("last_grade_item"),
-    retired_raise_item = item_id("retired_raise_item"),
     grade_colors = setting("grade_colors", {}),
     match_gap_ms = setting("match_gap_seconds", 30, 1, 600) * MS_PER_SECOND,
     log_lines = setting("log_lines", 24, 0, 1000),

@@ -1,3 +1,4 @@
+-- the birthday cards: the framework's prebuilt table card_birthdays, published once at start
 -- Player birthdays: the cards whose character has a birthday (the `birthday` field of his VRFW.Character [[edit]] block,
 -- in any mod; the framework's prebuilt table card_birthdays), published once at start for the menus (Features/Birthdays/Patches/all/100_victoryroaddeluxe_player_birthdays.lua) and the match stats
 -- (Features/Birthdays/player_birthdays.toml). Both tables are always published: the live-switch row «player_birthdays»

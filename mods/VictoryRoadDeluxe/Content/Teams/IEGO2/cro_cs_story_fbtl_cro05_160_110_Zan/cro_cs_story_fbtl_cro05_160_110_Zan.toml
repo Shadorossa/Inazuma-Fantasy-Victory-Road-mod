@@ -1,124 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_1400"
-key = "evt_te_324090"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_160_110"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 48, whk00830 = 70, whk00020 = 92, whk00890 = 114 }  # Rejection, Power Spike, Power Shield, Bridge to Nowhere
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00820 = 48, who00670 = 68, whd00870 = 108 }  # Slice and Dice, Pyrokinetic, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00020 = 48, who00700 = 65, whd00730 = 104 }  # Killer Slide, Grand Slam, Hunter's Net
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 48, whd00830 = 85, whd00640 = 102 }  # Jumbo Sandwich, Pincer Pinch, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, who00020 = 63, who00530 = 96 }  # Decoy Deploy, Flurry Dash, Wind God's Dance
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, who00780 = 61, who00840 = 99 }  # Decoy Deploy, Blast Mine, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, who00700 = 59, who00670 = 90, who01000 = 102 }  # Decoy Deploy, Grand Slam, Pyrokinetic, Plasma Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whs02330 = 1, who00670 = 90, whs01180 = 103 }  # Decoy Deploy, Double Helix, Pyrokinetic, Fireball Screw
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01070 = 48, whs02330 = 1, who00080 = 93, who00750 = 102 }  # Decoy Deploy, Double Helix, Zigzag Spark, Frosticle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00650 = 48, whd00820 = 71, who00780 = 96, whs01540 = 108 }  # Gungnir, Slice and Dice, Blast Mine, Ballista Barrage
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00990 = 65, whd01070 = 94, whs02080 = 1 }  # Bungee Ball Burst, Fire Drill, Disaster Strike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01130 = 48, whk00010 = 59, whk00750 = 81, whk00870 = 96 }  # Rejection, God Hand, Fingers of Gaia, Snakebite
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00010 = 48, whd00020 = 60, whd00820 = 83, whk00830 = 98 }  # The Wall, Killer Slide, Slice and Dice, Power Spike
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00020 = 48, who01070 = 61, who00530 = 94 }  # Flurry Dash, Decoy Deploy, Wind God's Dance
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00030 = 48, whs01180 = 59, whs01760 = 96 }  # Fire Tornado, Fireball Screw, Fire Tornado DD
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02330 = 1, whs00650 = 58, who00670 = 71, whs00510 = 86 }  # Double Helix, Gungnir, Pyrokinetic, Meteor Blade
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_160_110"
-
-[[edit.member]]
-patch = true
-moves = { whk01130 = 48, whk00830 = 70, whk00020 = 92, whk00890 = 114 }  # Rejection, Power Spike, Power Shield, Bridge to Nowhere
-aura = "wkk00770"
-
-[[edit.member]]
-patch = true
-moves = { whd00820 = 48, who00670 = 68, whd00870 = 108 }  # Slice and Dice, Pyrokinetic, Solar Surprise
-aura = "wkd00890"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { who01070 = 48, whs02330 = 1, who00080 = 93, who00750 = 102 }  # Decoy Deploy, Double Helix, Zigzag Spark, Frosticle
-aura = "wks00130"
-
-[[edit.member]]
-patch = true
-moves = { whs00650 = 48, whd00820 = 71, who00780 = 96, whs01540 = 108 }  # Gungnir, Slice and Dice, Blast Mine, Ballista Barrage
-aura = "wks00310"
-
-[[edit.member]]
-patch = true
-moves = { who00990 = 65, whd01070 = 94, whs02080 = 1 }  # Bungee Ball Burst, Fire Drill, Disaster Strike
-aura = "wks00690"
+based_on = "VR.Team.Zan"
+changes = [
+  { card = "VR.Character.Feduhm@GO2", level = "+0", techniques = { "VR.Technique.Rejection" = 48, "VR.Technique.Power_Spike" = 70, "VR.Technique.Power_Shield" = 92, "VR.Technique.Bridge_To_Nowhere" = 114 }, spirit = "VR.Keshin.Atlanticus" },
+  { card = "VR.Character.Tsync@GO2", level = "+0", techniques = { "VR.Technique.Slice_And_Dice" = 48, "VR.Technique.Pyrokinetic" = 68, "VR.Technique.Solar_Surprise" = 108 }, spirit = "VR.Keshin.Zhuque" },
+  { card = "VR.Character.Driss", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 48, "VR.Technique.Grand_Slam" = 65, "VR.Technique.Hunters_Net" = 104 } },
+  { card = "VR.Character.Ludeau", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 48, "VR.Technique.Pincer_Pinch" = 85, "VR.Technique.Vac_Attack" = 102 } },
+  { card = "VR.Character.Grigham", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Flurry_Dash" = 63, "VR.Technique.Wind_Gods_Dance" = 96 } },
+  { card = "VR.Character.Dios", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Blast_Mine" = 61, "VR.Technique.Rising_Dragon" = 99 } },
+  { card = "VR.Character.Zatang", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Grand_Slam" = 59, "VR.Technique.Pyrokinetic" = 90, "VR.Technique.Plasma_Cut" = 102 } },
+  { card = "VR.Character.Djibz", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Double_Helix" = 1, "VR.Technique.Pyrokinetic" = 90, "VR.Technique.Fireball_Screw" = 103 } },
+  { card = "VR.Character.Rodh@GO2", level = "+0", techniques = { "VR.Technique.Decoy_Deploy" = 48, "VR.Technique.Double_Helix" = 1, "VR.Technique.Zigzag_Spark" = 93, "VR.Technique.Frosticle" = 102 }, spirit = "VR.Keshin.Poseidon" },
+  { card = "VR.Character.Garreau@GO2", level = "+0", techniques = { "VR.Technique.Gungnir" = 48, "VR.Technique.Slice_And_Dice" = 71, "VR.Technique.Blast_Mine" = 96, "VR.Technique.Ballista_Barrage" = 108 }, spirit = "VR.Keshin.Corvus" },
+  { card = "VR.Character.Zanark_Avalonic@GO2", level = "+0", techniques = { "VR.Technique.Bungee_Ball_Burst" = 65, "VR.Technique.Fire_Drill" = 94, "VR.Technique.Disaster_Strike" = 1 }, spirit = "VR.Keshin.Zodiac" },
+  { card = "VR.Character.Steiyah", level = "+0", techniques = { "VR.Technique.Rejection" = 48, "VR.Technique.God_Hand" = 59, "VR.Technique.Fingers_Of_Gaia" = 81, "VR.Technique.Snakebite" = 96 } },
+  { card = "VR.Character.Mhadoor", level = "+0", techniques = { "VR.Technique.The_Wall" = 48, "VR.Technique.Killer_Slide" = 60, "VR.Technique.Slice_And_Dice" = 83, "VR.Technique.Power_Spike" = 98 } },
+  { card = "VR.Character.Heyze", level = "+0", techniques = { "VR.Technique.Flurry_Dash" = 48, "VR.Technique.Decoy_Deploy" = 61, "VR.Technique.Wind_Gods_Dance" = 94 } },
+  { card = "VR.Character.Kuhrach", level = "+0", techniques = { "VR.Technique.Fire_Tornado" = 48, "VR.Technique.Fireball_Screw" = 59, "VR.Technique.Fire_Tornado_DD" = 96 } },
+  { card = "VR.Character.Torhm", level = "+0", techniques = { "VR.Technique.Double_Helix" = 1, "VR.Technique.Gungnir" = 58, "VR.Technique.Pyrokinetic" = 71, "VR.Technique.Meteor_Blade" = 86 } },
+]

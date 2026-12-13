@@ -16,7 +16,7 @@ do
   M.KEY = "super_victory_road.%s.%s"                  -- a level's save value: level id, then the value's name
   M.NO_SLOT = -1                                      -- the pending match's opener slot: no Chronicle node
   M.MISSION = {clear = "clear", conceded = "conceded_at_most", scored = "scored_at_least", boss = "boss_won_by"}
-  -- what the last match did to its run (M.outcome, shown once by the screen)
+  -- what the last match did to its run (M.outcome, shown once by the screen: a cleared run opens its result page)
   M.OUTCOME = {won = "won", cleared = "cleared", lost = "lost"}
   M.NODE = {cleared = "cleared", current = "current", locked = "locked"}
   -- the game parameter (kept across a reset) that names the level whose run the screen opens on when the team dock's
@@ -35,8 +35,8 @@ do
     return type(value) == "table" and value or {}
   end
 
-  -- The levels, the difficulties, the coming levels, the screen's layout, the token item and the Challenge Shop's key
-  -- (Scripts/super_victory_road.lua), read once per VM.
+  -- The levels, the difficulties, the coming levels, the screen's layout, the token item, the Challenge Shop's key and
+  -- its entries ({ item, price }) (Scripts/super_victory_road.lua), read once per VM.
   function M.screen()
     if M.cache ~= nil then
       return M.cache
@@ -47,7 +47,8 @@ do
       got = {}
     end
     M.cache = {levels = List(got.levels), difficulties = List(got.difficulties), upcoming = List(got.upcoming),
-      layout = List(got.layout), token_item = tostring(got.token_item or ""), shop = tostring(got.shop or "")}
+      layout = List(got.layout), token_item = tostring(got.token_item or ""), shop = tostring(got.shop or ""),
+      shop_entries = List(got.shop_entries)}
     return M.cache
   end
 
@@ -264,17 +265,6 @@ do
     return math.max(0, next - 1), #M.order(level).matches
   end
 
-  -- the highest-ranked difficulty `level` was cleared on (its record), or nil
-  function M.best(level)
-    local best = nil
-    for _, d in ipairs(M.screen().difficulties) do
-      if M.cleared(level, d.id) and (best == nil or d.rank > best.rank) then
-        best = d
-      end
-    end
-    return best
-  end
-
   -- the rival level of `level`: the highest level of its matches
   function M.rival_level(level)
     local most = 0
@@ -314,27 +304,8 @@ do
     return M.captains[level.id] or 0
   end
 
-  -- The captain card of each match team of `level`, in run order (0 = none), asked once per VM and level
-  -- (CMND_VICTORYROADDELUXE_SVR_CAPTAINS): the rival half of the VS poster.
-  function M.rival_captains(level)
-    M.rival_cards = M.rival_cards or {}
-    if M.rival_cards[level.id] == nil then
-      local teams = {}
-      for k, match in ipairs(M.order(level).matches) do
-        teams[k] = match.team or 0
-      end
-      local got = List(VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_SVR_CAPTAINS, table.unpack(teams)))
-      local cards = {}
-      for k = 1, #teams do
-        cards[k] = math.floor(tonumber(got[k]) or 0)
-      end
-      M.rival_cards[level.id] = cards
-    end
-    return M.rival_cards[level.id]
-  end
-
-  -- The rival card of each match of `level`, in run order: { element, keys = { card... } } (the `count` best starters;
-  -- CMND_VICTORYROADDELUXE_SVR_DOSSIER), asked once per VM and level.
+  -- The rival chips of each match of `level`, in run order: { element, formation, keys = { card... } } (the `count`
+  -- best starters; CMND_VICTORYROADDELUXE_SVR_DOSSIER), asked once per VM and level.
   function M.dossier(level, count)
     M.dossiers = M.dossiers or {}
     if M.dossiers[level.id] == nil then
@@ -346,27 +317,146 @@ do
       local out = {}
       for k = 1, #teams do
         local d = List(got[k])
-        out[k] = {element = math.floor(tonumber(d.element) or 0), keys = List(d.keys)}
+        out[k] = {element = math.floor(tonumber(d.element) or 0), formation = VRFW.ids.unsigned(tonumber(d.formation) or 0),
+          keys = List(d.keys)}
       end
       M.dossiers[level.id] = out
     end
     return M.dossiers[level.id]
   end
 
-  -- The player's own side of the VS poster: the active 11-a-side team's { captain = card, captain_handle, name,
-  -- crest = emblem key, uniform } (VRFW.team.active; a team set the game does not answer gives nil). Asked again on every call: the team
-  -- dock may change it.
-  function M.own()
-    local team = VRFW.team.active(0)
-    if team == nil then
+  -- ---- «Preparar equipo»: the active team against the squad rule of the run's next match ----------------------------
+
+  -- the match the run of `level` plays next (its first one with no run), or nil
+  function M.next_match(level)
+    return M.order(level).matches[math.max(1, M.run(level).next)]
+  end
+
+  -- `players` ({ card, level, rarity, place (nil = off the starter places), avatar }) judged by the squad rule of the
+  -- run's next match of `level`: ok, the set of the indices (1-based) of the players who break it
+  local function Judge(level, players)
+    local match = M.next_match(level)
+    if match == nil then
+      return true, {}
+    end
+    return VRFW.match_challenge.judge_players(match.game, match.difficulty, players, false)
+  end
+
+  -- every player of the club (VRFW.recruit.roster) by handle; empty when the club cannot be read
+  local function Club()
+    local by_handle = {}
+    for _, p in ipairs(VRFW.recruit.roster() or {}) do
+      by_handle[p.handle] = p
+    end
+    return by_handle
+  end
+
+  -- The active 11-a-side team (VRFW.team.active and its members, VRFW.match_challenge.players) judged for the run's next
+  -- match of `level`: { set, formation, uniform, captain_handle, members = { { handle, card, level, rarity, avatar,
+  -- position (its dock place: the starters, then the bench), place (its starter place's position: 1 GK, 2 FW, 3 MF,
+  -- 4 DF; nil off the starter places), own (the card's own position), offender } }, offenders (how many), ok }; nil
+  -- when no team set is active. Asked again on every call: a swap or the team dock changes it.
+  function M.team(level)
+    local active = VRFW.team.active(0)
+    if active == nil then
       return nil
     end
-    local crest = ""
-    if team.emblem ~= nil then
-      crest = tostring(VRFW.host.command(VRFW.commands.VRFW_EMBLEM_KEY, team.emblem) or "")
+    local club = Club()
+    local got, formation = VRFW.host.command(VRFW.commands.GET_TEAM_SET_INFO, active.set, 0,
+      M.screen().layout.formation_field)
+    local members = {}
+    for _, p in ipairs(VRFW.match_challenge.players("squad", 0)) do
+      members[#members + 1] = {handle = p.hdl, card = p.card, level = p.level, rarity = p.rarity, avatar = p.avatar,
+        position = p.pos, place = p.place, own = club[p.hdl] ~= nil and club[p.hdl].position or 0}
     end
-    return {captain = team.captain or 0, captain_handle = team.captain_handle, name = team.name or "", crest = crest,
-      uniform = team.uniform}
+    local ok, bad = Judge(level, members)
+    local offenders = 0
+    for k, m in ipairs(members) do
+      m.offender = bad[k] == true
+      offenders = offenders + (m.offender and 1 or 0)
+    end
+    return {set = active.set, formation = got == true and formation or 0, uniform = active.uniform or 0,
+      captain_handle = active.captain_handle, members = members, offenders = offenders, ok = ok and offenders == 0}
+  end
+
+  -- The club's players off `team` (M.team), judged off the starter places against the squad rule of the run's next
+  -- match of `level`: { { handle, card, level, position (1 GK, 2 FW, 3 MF, 4 DF), valid } }, highest level first; only
+  -- the valid ones unless `all`.
+  function M.bank(level, team, all)
+    local taken = {}
+    for _, m in ipairs(team.members) do
+      taken[m.handle] = true
+    end
+    local list, judged = {}, {}
+    for _, p in pairs(Club()) do
+      if not taken[p.handle] then
+        local card = VRFW.ids.unsigned(p.param)
+        list[#list + 1] = {handle = p.handle, card = card, level = p.level, position = p.position}
+        judged[#judged + 1] = {card = card, level = p.level, rarity = p.rarity,
+          avatar = VRFW.host.command(VRFW.commands.GET_IS_AVATAR_CHARA, p.param) == true}
+      end
+    end
+    local _, bad = Judge(level, judged)
+    local out = {}
+    for k, p in ipairs(list) do
+      p.valid = bad[k] ~= true
+      if all or p.valid then
+        out[#out + 1] = p
+      end
+    end
+    table.sort(out, function(a, z)
+      if a.level ~= z.level then
+        return a.level > z.level
+      end
+      return a.handle < z.handle
+    end)
+    return out
+  end
+
+  -- Puts the club player `handle` into dock place `position` of `team` (the game's own swap: the player there goes back
+  -- to the club); answers true, or false, why.
+  function M.swap(team, position, handle)
+    local club = M.screen().layout.club_set
+    local ok, code = VRFW.host.command(VRFW.commands.TEAM_PLACE_CHECK, handle, team.set, position, club, 0)
+    if ok ~= true then
+      M.log("swap refused: place", position, "player", handle, "code", tostring(code))
+      return false, tostring(code)
+    end
+    VRFW.host.command(VRFW.commands.TEAM_PLACE, team.set, position, club, handle, 0)
+    M.log("swap: place", position, "takes player", handle)
+    return true
+  end
+
+  -- Every place of an offender of `team` takes the valid club player of that place's position (a bench place: the
+  -- offender's own position) with the highest level, each player once; a place with none keeps its player. Answers
+  -- how many places changed.
+  function M.auto_fill(level, team)
+    local bank, used, changed = M.bank(level, team, false), {}, 0
+    for _, m in ipairs(team.members) do
+      local want = m.place or m.own
+      for k, p in ipairs(m.offender and bank or {}) do
+        if not used[k] and p.position == want then
+          used[k] = true
+          if M.swap(team, m.position, p.handle) then
+            changed = changed + 1
+          end
+          break
+        end
+      end
+    end
+    M.log("auto fill:", changed, "of", team.offenders, "place(s) changed")
+    return changed
+  end
+
+  -- the strength of `team` measured as the rivals' (CMND_VICTORYROADDELUXE_SVR_CARD_STRENGTH on its starters' cards)
+  function M.strength(team)
+    local cards = {}
+    for _, m in ipairs(team.members) do
+      if m.place ~= nil then
+        cards[#cards + 1] = m.card
+      end
+    end
+    return tonumber((VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_SVR_CARD_STRENGTH, table.unpack(cards)))) or 0
   end
 
   -- What the run of `level` has done for `mission`: { done = paid before, now, target, failed = the run can no
@@ -402,7 +492,8 @@ do
 
   -- ---- a run's start, its matches and its result -------------------------------------------------------------------
 
-  -- starts a run of `level` at difficulty `id` (from its first match)
+  -- starts a run of `level` at difficulty `id` (from its first match); a run going on at another difficulty goes back
+  -- to its first match too (the screen warns first)
   function M.start_run(level, id)
     ClearScores(level)
     SetRun(level, {next = 1, difficulty = id, scored = 0, conceded = 0})
@@ -434,18 +525,40 @@ do
     return false
   end
 
-  -- pays every mission of `level` the cleared `run` meets and was not paid yet; answers the paid missions
+  -- Gives the tokens of `mission`; answers true, or false, why. The add answers the new stack's handle, 0 when
+  -- refused; a rise of the held count also counts as given, so tokens are never given twice.
+  local function GiveTokens(item, mission)
+    if item == 0 then
+      return false, "no token item is set"
+    end
+    local before = M.tokens_held()
+    local ok, answer = pcall(funcLuaCommand, VRFW.commands.ADD_ITEM_ONLY, item, mission.tokens)
+    if ok and answer ~= nil and answer ~= false and answer ~= 0 then
+      return true
+    end
+    local after = M.tokens_held()
+    if after > before then
+      return true
+    end
+    return false, string.format("%s, held %d -> %d", ok and ("answered " .. tostring(answer)) or tostring(answer),
+      before, after)
+  end
+
+  -- pays every mission of `level` the cleared `run` meets and was not paid yet; answers the paid missions. A mission
+  -- is marked paid only once its tokens were given: one the game refuses stays payable for the next clear.
   local function Settle(level, run, margin)
     Set(level, "cleared." .. run.difficulty, 1)
     local item, paid = M.token_item(), {}
     for _, mission in ipairs(level.missions) do
       if not M.paid(level, mission) and Meets(mission, run, margin) then
-        if item ~= 0 then
-          pcall(funcLuaCommand, VRFW.commands.ADD_ITEM_ONLY, item, mission.tokens)
+        local given, why = GiveTokens(item, mission)
+        if given then
+          Set(level, "mission." .. mission.id, 1)
+          paid[#paid + 1] = mission
+          M.log("level", level.id, "mission", mission.id, "paid", mission.tokens, "token(s)")
+        else
+          M.warn("level", level.id, "mission", mission.id, "not paid, stays payable:", why)
         end
-        Set(level, "mission." .. mission.id, 1)
-        paid[#paid + 1] = mission
-        M.log("level", level.id, "mission", mission.id, "paid", mission.tokens, "token(s)")
       end
     end
     return paid
@@ -488,8 +601,12 @@ do
           M.log("level", level.id, "match won", goals_for, goals_against, "next", run.next)
           return
         end
+        local before = M.tokens_held()
         local paid = Settle(level, run, goals_for - goals_against)
-        M.outcome = {kind = M.OUTCOME.cleared, level = level.id, difficulty = run.difficulty, paid = paid}
+        -- the run as it ended, kept before abandon() clears it: the result page shows it
+        M.outcome = {kind = M.OUTCOME.cleared, level = level.id, difficulty = run.difficulty, paid = paid,
+          matches = #view.matches, scored = run.scored, conceded = run.conceded, boss_for = goals_for,
+          boss_against = goals_against, tokens_before = before, tokens_after = M.tokens_held()}
         M.log("level", level.id, "cleared at", run.difficulty, "scored", run.scored, "conceded", run.conceded)
         M.abandon(level)
         return

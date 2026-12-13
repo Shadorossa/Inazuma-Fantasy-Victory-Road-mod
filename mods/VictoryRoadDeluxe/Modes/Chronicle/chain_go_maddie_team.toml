@@ -1,41 +1,41 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # Maddie's Match Taisen Route: the original chains go_02 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
 [[VRFW.RouteNode]]
 Name = "go_chain_maddie"
 Slot = 330
-After = "fbtl_cro04_060_010"  # WHEN: Royal Academy, the anchor of its own series: its win opens the node
-Beside = "fbtl_cro04_010_010"  # WHERE: Raimon Junior High indoor field (3DS mr01i21), GO «Estadio Raimon revolucionario»
+After = "VR.Match.Royal_Academy@GO1"  # WHEN: Royal Academy, the anchor of its own series: its win opens the node
+Beside = "VR.Match.Black_Templars"  # WHERE: Raimon Junior High indoor field (3DS mr01i21), GO «Estadio Raimon revolucionario»
 Dir = "RD"  # RU of the Raimon piece holds the story road (piece 0x0E7C09D3, loader.log 2026-11-21) and LU the go_special node: the free RD side
 Pos = [6.0, 4.0]  # a short RD road from the Raimon piece (about 2.1 steps)
 Team = "tm_cro_legend_GO1_10"  # only gives the piece a game (never played)
-TemplateGame = "fbtl_cro04_060_010"
+TemplateGame = "VR.Match.Royal_Academy@GO1"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_go_maddie.png"  # Millie Moonlight (VR c06037410) gold bust (chain_icon_build.py --vr-bust c06037410 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_go_maddie/chain_go_maddie.png"  # Millie Moonlight (VR c06037410) gold bust (chain_icon_build.py --vr-bust c06037410 --era-kit)
 Chain = "go_maddie"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Cadena de partidos de Maddie"
-Title.en = "Maddie's Match Taisen Route"
-Title.fr = "Chaîne de matchs de Maddie"
-Title.de = "Maddies Spielkette"
-Title.it = "Catena di partite di Maddie"
-Title.pt = "Cadeia de partidas da Maddie"
-Title.ja = "まこのエクストラ対戦ルート"
-Title.zh_hans = "真子的额外对战路线"
-Title.zh_hant = "真子的額外對戰路線"
+Title = {
+  en = "Maddie's Match Taisen Route",
+  es = "Cadena de partidos de Maddie",
+  fr = "Chaîne de matchs de Maddie",
+  de = "Maddies Spielkette",
+  it = "Catena di partite di Maddie",
+  pt = "Cadeia de partidas da Maddie",
+  ja = "まこのエクストラ対戦ルート",
+  zh_hans = "真子的额外对战路线",
+  zh_hant = "真子的額外對戰路線",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro04_060_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.Royal_Academy@GO1"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c06037410"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Millie_Moonlight@GO1"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 5.85  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
@@ -45,21 +45,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "go_maddie"
-TemplateGame = "fbtl_cro04_060_010"
+TemplateGame = "VR.Match.Royal_Academy@GO1"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Cadena de partidos de Maddie"
-Title.en = "Maddie's Match Taisen Route"
-Title.fr = "Chaîne de matchs de Maddie"
-Title.de = "Maddies Spielkette"
-Title.it = "Catena di partite di Maddie"
-Title.pt = "Cadeia de partidas da Maddie"
-Title.ja = "まこのエクストラ対戦ルート"
-Title.zh_hans = "真子的额外对战路线"
-Title.zh_hant = "真子的額外對戰路線"
+Title = {
+  en = "Maddie's Match Taisen Route",
+  es = "Cadena de partidos de Maddie",
+  fr = "Chaîne de matchs de Maddie",
+  de = "Maddies Spielkette",
+  it = "Catena di partite di Maddie",
+  pt = "Cadeia de partidas da Maddie",
+  ja = "まこのエクストラ対戦ルート",
+  zh_hans = "真子的额外对战路线",
+  zh_hant = "真子的額外對戰路線",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 Cols = 5
@@ -88,23 +90,23 @@ Pos = [2, 1]
 Links = ["m02", "c17"]
 Team = "tm_cro_legend_GO1_10"
 Level = 16
-[[VRFW.Chain.Tile.Drop]]  # «Koala Diverman Doll» (original drop)
-Item = "ke000984"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Koala_Diverman_Doll"
 Chance = 50
-[[VRFW.Chain.Tile.Drop]]  # «Endless Summer Ukulele» (original drop)
-Item = "ke000985"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Everlasting_Summer_Ukulele"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Reserve gloves» (original drop)
 Item = "eq_mi9309280"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (drop of a team not on the board)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 20
-[[VRFW.Chain.Tile.Drop]]  # «Gentle Hair Dryer» (drop of a team not on the board)
-Item = "ke000954"
+[[VRFW.Chain.Tile.Drop]]  # drop of a team not on the board
+Item = "VictoryRoadDeluxe.Item.Gentle_Hair_Dryer"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (a move this team plays)
-Item = "whk00740"
+Item = "VR.Technique.Anchors_Aweigh"
 Chance = 15
 
   # 2: Ultramegahiedra (go_02, original level 25; vanilla team)
@@ -113,25 +115,25 @@ Id = "m02"
 Kind = "match"
 Pos = [3, 2]
 Links = ["m03", "c15"]
-Team = "tm_cro_legend_GO1_01"
+Team = "VR.Team.Ivy_Selective"
 Level = 21
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Ivy Selective Boots» (original drop)
-Item = "eq_sh045601"
+Item = "VR.Equipment.Ivy_Selective_Boots"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Ivy Selective gloves» (original drop)
 Item = "eq_mi9161489"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Triangle ZZ» (drop of a team not on the board)
-Item = "whs01550"
+Item = "VR.Technique.Triangle_Zz"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Jumbo Sandwich» (drop of a team not on the board)
-Item = "whd00850"
+Item = "VR.Technique.Jumbo_Sandwich"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Somersault Stamp» (a move this team plays)
-Item = "whk00810"
+Item = "VR.Technique.Somersault_Stamp"
 Chance = 15
 
   # 3: Reservas A (go_02, original level 27; new team)
@@ -140,25 +142,25 @@ Id = "m03"
 Kind = "match"
 Pos = [4, 1]
 Links = ["m04", "c23"]
-Team = "VictoryRoadDeluxe.go_maddie_m03"
+Team = "VictoryRoadDeluxe.Team.Go_Maddie_M03"
 Level = 23
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
-Item = "whd00740"
+Item = "VR.Technique.Runaway_Train"
 Chance = 45
 [[VRFW.Chain.Tile.Drop]]  # «Waterproof boots» (original drop)
 Item = "eq_sh9898746"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Active bracelet» (original drop)
 Item = "eq_mi9680638"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (original drop)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin No. 3» (original drop)
-Item = "whs01050"
+Item = "VR.Technique.Emperor_Penguin_No_3"
 Chance = 5
 
   # 4: Reservas D (go_02, original level 29; new team)
@@ -167,25 +169,25 @@ Id = "m04"
 Kind = "match"
 Pos = [5, 2]
 Links = ["m05", "c14"]
-Team = "VictoryRoadDeluxe.go_maddie_m04"
+Team = "VictoryRoadDeluxe.Team.Go_Maddie_M04"
 Level = 25
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (original drop)
-Item = "whk00740"
+Item = "VR.Technique.Anchors_Aweigh"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Elemental Destroyer» (original drop)
-Item = "whs01720"
+Item = "VR.Technique.Elemental_Destroyer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cosmic Bracelet» (original drop)
-Item = "eq_mi0106601"
+Item = "VR.Equipment.Cosmic_Bracelet"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Pyroclastic» (original drop)
-Item = "who00770"
+Item = "VR.Technique.Pyroclastic"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Shot Stopper» (original drop)
-Item = "whk00840"
+Item = "VR.Technique.Shot_Stopper"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Loyal Heart Shot» (original drop)
-Item = "whs02610"
+Item = "VR.Technique.Loyal_Heart_Shot"
 Chance = 10
 
   # 5: Selección CI (go_02, original level 30; vanilla team)
@@ -196,19 +198,19 @@ Pos = [4, 2]
 Team = "tm_cro_legend_GO1_04"
 Level = 26
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 50
 [[VRFW.Chain.Tile.Drop]]  # «Great Wall» (original drop)
-Item = "whd00890"
+Item = "VR.Technique.Great_Wall"
 Chance = 35
 [[VRFW.Chain.Tile.Drop]]  # «Chain Pendant» (original drop)
-Item = "eq_ac0100801"
+Item = "VR.Equipment.Chain_Pendant"
 Chance = 35
-[[VRFW.Chain.Tile.Drop]]  # «Tattered Football Magazine» (original drop)
-Item = "ke000968"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Tattered_Football_Magazine"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (original drop)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Royal gloves» (drop of a team not on the board)
 Item = "eq_mi9466832"
@@ -222,41 +224,41 @@ Id = "c14"
 Kind = "chest"
 Pos = [5, 3]  # go_02 cell 14: «Goliat»; moved so that no chest stands beside the start (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 [[VRFW.Chain.Tile]]
 Id = "c15"
 Kind = "chest"
 Pos = [3, 3]  # go_02 cell 15: «Cuervo»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 [[VRFW.Chain.Tile]]
 Id = "c17"
 Kind = "chest"
 Pos = [3, 1]  # go_02 cell 17: «Barron»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 [[VRFW.Chain.Tile]]
 Id = "c22"
 Kind = "chest"
 Pos = [4, 4]  # go_02 cell 22: «Triángulo ZZ»
 [[VRFW.Chain.Tile.Reward]]
-Item = 0xB9A6C82E  # manual of the VR skill of the same name
+Item = "VR.Technique.Triangle_Zz"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "c23"
 Kind = "chest"
 Pos = [5, 1]  # go_02 cell 23: «Trampa fuera de juego»
 [[VRFW.Chain.Tile.Reward]]
-Item = "ht10010"  # stand-in for «supertáctica»
+Item = "VR.Tactic.Bull_Horns"  # stand-in for «supertáctica»
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
@@ -271,30 +273,30 @@ PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

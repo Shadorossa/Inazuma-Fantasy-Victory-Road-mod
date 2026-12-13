@@ -1,76 +1,20 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_2700"
-key = "evt_te_202966"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_220_010"
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whk00750 = 16, whs01540 = 16, whk00870 = 16 }  # Fingers of Gaia, Ballista Barrage, Snakebite
-
-[[edit.member]]  # retail Lv 45 +16
-patch = true
-moves = { who00790 = 16, who00930 = 16, whd01050 = 16 }  # Criss-Cross, Heart Beat, La Flamme
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { who00720 = 16 }  # Dragster
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whd00720 = 16, who00970 = 16, whd00640 = 16 }  # Mystifying Mist, Transporter Device, Vac Attack
-
-[[edit.member]]  # retail Lv 46 +16
-slot = 5
-patch = true
-moves = { whs01960 = 16, whs01980 = 16 }  # Jurassic Jaws, Fission and Fusion
-
-[[edit.member]]  # retail Lv 45 +16
-patch = true
-moves = { whd00820 = 16 }  # Slice and Dice
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { who00790 = 16, whs01960 = 16, who00780 = 16 }  # Criss-Cross, Jurassic Jaws, Blast Mine
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whd01080 = 16 }  # Overnight Fortress
-
-[[edit.member]]  # retail Lv 47 +16
-patch = true
-moves = { whs01710 = 16 }  # Snowstorm Leopard
-
-[[edit.member]]  # retail Lv 47 +16
-patch = true
-moves = { whs00340 = 16, whs01690 = 16 }  # God Knows, Dark Energy Star
-
-[[edit.member]]  # retail Lv 45 +16
-patch = true
-moves = { whd00020 = 16, whd01000 = 16 }  # Killer Slide, Tesla Coil
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whd00740 = 16, whs01960 = 16, who00020 = 16 }  # Runaway Train, Jurassic Jaws, Flurry Dash
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whk00640 = 16, whk01020 = 16 }  # Capoeira Grab, Negative Feedback
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whd00890 = 16, whs01470 = 16, whs00060 = 16 }  # Great Wall, Doomsword Slash, Dragon Crash
-
-[[edit.member]]  # retail Lv 46 +16
-patch = true
-moves = { whd00610 = 16, who00930 = 16, who00170 = 16 }  # Racing Flame, Heart Beat, Mole Fake
+based_on = "VR.Team.Demons_Horn"
+changes = [
+  { card = "VR.Character.Xavier_Shotwell", techniques = { "VR.Technique.Fingers_Of_Gaia" = 16, "VR.Technique.Ballista_Barrage" = 16, "VR.Technique.Snakebite" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Locke_Saflowe", techniques = { "VR.Technique.Criss_Cross" = 16, "VR.Technique.Heart_Beat" = 16, "VR.Technique.La_Flamme" = 16 } },  # retail Lv 45 +16
+  { card = "VR.Character.Crimson_Wiseman", techniques = { "VR.Technique.Dragster" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Linder_Loper", techniques = { "VR.Technique.Mystifying_Mist" = 16, "VR.Technique.Transporter_Device" = 16, "VR.Technique.Vac_Attack" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Romeo_Fitzroy", techniques = { "VR.Technique.Jurassic_Jaws" = 16, "VR.Technique.Fission_And_Fusion" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Sandy_Dryhill", techniques = { "VR.Technique.Slice_And_Dice" = 16 } },  # retail Lv 45 +16
+  { card = "VR.Character.Harry_Dwind", techniques = { "VR.Technique.Criss_Cross" = 16, "VR.Technique.Jurassic_Jaws" = 16, "VR.Technique.Blast_Mine" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Dryden_Zephyr", techniques = { "VR.Technique.Overnight_Fortress" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Bracknell_Forge", techniques = { "VR.Technique.Snowstorm_Leopard" = 16 } },  # retail Lv 47 +16
+  { card = "VR.Character.Damien_Blackloch", techniques = { "VR.Technique.God_Knows" = 16, "VR.Technique.Dark_Energy_Star" = 16 } },  # retail Lv 47 +16
+  { card = "VR.Character.Linden_Haregrove", techniques = { "VR.Technique.Killer_Slide" = 16, "VR.Technique.Tesla_Coil" = 16 } },  # retail Lv 45 +16
+  { card = "VR.Character.Keith_Wellington", techniques = { "VR.Technique.Runaway_Train" = 16, "VR.Technique.Jurassic_Jaws" = 16, "VR.Technique.Flurry_Dash" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Brutus_Nastion", techniques = { "VR.Technique.Capoeira_Grab" = 16, "VR.Technique.Negative_Feedback" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Nate_Gobby", techniques = { "VR.Technique.Great_Wall" = 16, "VR.Technique.Doomsword_Slash" = 16, "VR.Technique.Dragon_Crash" = 16 } },  # retail Lv 46 +16
+  { card = "VR.Character.Reggie_Alldark", techniques = { "VR.Technique.Racing_Flame" = 16, "VR.Technique.Heart_Beat" = 16, "VR.Technique.Mole_Fake" = 16 } },  # retail Lv 46 +16
+]

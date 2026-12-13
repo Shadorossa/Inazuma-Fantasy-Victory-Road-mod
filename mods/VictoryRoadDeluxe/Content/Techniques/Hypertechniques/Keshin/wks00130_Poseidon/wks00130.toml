@@ -1,31 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000130"
-model = "k000130"
-auras = ["wks00130"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00130"
-kind = "armour"
-owner = 0x6868B953
-source = { spirit = "wks00130" }
-users = { cards = [0xC19CB721] }
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "was00131"
-kind = "armour"
-owner = 0x6CF57A38
-source = { spirit = "wks00130" }
-users = { cards = [0xC501744A] }
+[[edit]]
+id = "VR.Keshin.Poseidon"
+points = { max = 150, technique_cost = 50, atk = 70 }
+effects = [
+  { shot_power = "+12%", if = { score = "losing" } },
+]

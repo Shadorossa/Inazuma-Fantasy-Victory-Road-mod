@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save", "flags"], after = "battle_bay_tournament.lua"
+-- The daily challenge: the day's team and rivals drawn from the day (the same for every player), its run played on the
+-- Campaign's fields (lent and given back) and the day's best result kept in the save slot
 -- Victory Road Deluxe, Battle Bay part: the daily challenge of the Estadio BB. Each UTC day draws one player team and its
 -- rivals from the Battle Bay teams (the same draw for every player: VRFW.daily.seed of the day); a run plays them in order
 -- on the Campaign's fields (lent and given back, lib/battle_bay/campaign_block), a lost match is played again, and the day

@@ -105,21 +105,16 @@ local function filters_load()
   for _, k in ipairs(FILTER_ROWS) do
     FILTERS[k] = FILTER_CHOICES[k][1]
   end
-  local b = VRFW.save.doc.read_text(FILTER_BLOB, n)
-  if type(b) == "string" then
-    local doc = VRFW.json.decode(b)
-    if type(doc) == "table" then
-      for _, k in ipairs(FILTER_ROWS) do
-        if type(doc[k]) == "number" then
-          FILTERS[k] = doc[k]
-        end
-      end
+  local doc = Shared.FILTER_STORE:get(n)
+  for _, k in ipairs(FILTER_ROWS) do
+    if type(doc[k]) == "number" then
+      FILTERS[k] = doc[k]
     end
   end
 end
 
 local function filters_save()
-  local ok, why = VRFW.save.doc.write_text(FILTER_BLOB, VRFW.json.encode(FILTERS, true), VRFW.save.doc.slot())
+  local ok, why = Shared.FILTER_STORE:put(FILTERS)
   if not ok then
     warn(FILTER_BLOB .. " not written: " .. tostring(why))
   end

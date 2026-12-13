@@ -1,0 +1,13 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Sacred_Warriors"
+category = "zone"
+requires = { pool = ["VR.BelongTeam.Ancient_Darkness", "VR.BelongTeam.Eternal_Light"] }
+effects = {
+    main = [
+        { shot_at = "+4%", if = { zone = "rival_half" } },
+        { move_speed = "+5%" },
+    ],
+    secondary = { team_at_df = "+2%", if = { half = 2 } },
+}

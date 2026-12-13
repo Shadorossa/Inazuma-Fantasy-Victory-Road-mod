@@ -1,32 +1,39 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "void_plus"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Void_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff16"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Void+"
-name.es = "Neutro+"
-name.fr = "Néant+"
-name.de = "Neutral+"
-name.it = "Neutro+"
-name.pt = "Neutro+"
-name.ja = "無属性+"
-name.zh_hans = "无属性+"
-name.zh_hant = "無屬性+"
-description.en = "Raises the power of his Void techniques by 15%"
-description.es = "Aumenta un 15% el poder de sus técnicas de tipo neutro"
-description.fr = "Augmente de 15 % la puissance de ses techniques du néant"
-description.de = "Erhöht die Kraft seiner Neutral-Techniken um 15 %"
-description.it = "Aumenta del 15% la potenza delle sue tecniche di tipo Neutro"
-description.pt = "Aumenta em 15% o poder das suas técnicas do tipo Neutro"
-description.ja = "無属性の必殺技の威力が１５％アップする"
-description.zh_hans = "无属性必杀技的威力提升15%"
-description.zh_hant = "無屬性必殺技的威力提升15%"
+power = { min = 0, max = 0 }
+name = {
+  en = "Void+",
+  es = "Neutro+",
+  fr = "Néant+",
+  de = "Neutral+",
+  it = "Neutro+",
+  pt = "Neutro+",
+  ja = "無属性+",
+  zh_hans = "无属性+",
+  zh_hant = "無屬性+",
+}
+description = {
+  en = "Raises the power of his Void techniques by 15%",
+  es = "Aumenta un 15% el poder de sus técnicas de tipo neutro",
+  fr = "Augmente de 15 % la puissance de ses techniques du néant",
+  de = "Erhöht die Kraft seiner Neutral-Techniken um 15 %",
+  it = "Aumenta del 15% la potenza delle sue tecniche di tipo Neutro",
+  pt = "Aumenta em 15% o poder das suas técnicas do tipo Neutro",
+  ja = "無属性の必殺技の威力が１５％アップする",
+  zh_hans = "无属性必杀技的威力提升15%",
+  zh_hant = "無屬性必殺技的威力提升15%",
+}
+
+# Neutro+
+[[add.rule]]
+id = "talent_void_plus_power"
+effects = { technique_power = "+15%", if = { technique = { element = "void" } } }

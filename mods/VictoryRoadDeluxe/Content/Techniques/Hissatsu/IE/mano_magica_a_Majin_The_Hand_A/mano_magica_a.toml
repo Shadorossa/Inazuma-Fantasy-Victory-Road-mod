@@ -1,22 +1,33 @@
 type = "VRFW.Hissatsu"
 read_order = "Chronicle"
-schema = 3
 # Mano Mágica (A): retail Mano Mágica (whk00220: element, power, TP, cut-ins) with the blue and yellow Raijin of Megamanos mágicas.
 
 [[add]]
-id = "mano_magica_a"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk00220"
+id = "Mano_Magica_A"
+series = "VR.Series.IE"
+base = "VR.Technique.Majin_The_Hand"
+growth_type = "plus_y"
 manual = true
-event = "VictoryRoadDeluxe.mano_magica_a"
+event = "VictoryRoadDeluxe.Technique.Mano_Magica_A"
 fail_event = "VictoryRoadDeluxe.mano_magica_a_fail"
 description_text = "base"
-name.es = "Mano Mágica (A)"
-name.en = "Majin the Hand (A)"
-name.fr = "Main magique (A)"
-name.de = "Magische Hand (A)"
-name.it = "Mano del Colosso (A)"
-name.pt = "Mão Demoníaca (A)"
-name.ja = "マジン・ザ・ハンド（Ａ）"
-name.zh_hans = "魔神之手(A)"
-name.zh_hant = "魔神之手(A)"
+name = {
+  en = "Majin the Hand (A)",
+  es = "Mano Mágica (A)",
+  fr = "Main magique (A)",
+  de = "Magische Hand (A)",
+  it = "Mano del Colosso (A)",
+  pt = "Mão Demoníaca (A)",
+  ja = "マジン・ザ・ハンド（Ａ）",
+  zh_hans = "魔神之手(A)",
+  zh_hant = "魔神之手(A)",
+}
+
+# Mano Mágica (A): the cut-ins' effect object (ev63002200: flames, lightning, flash) as a copy in the blue of Raijin
+# (the blue and yellow spirit of Megamanos mágicas).
+[add.effect]
+
+[add.effect.colors]
+
+[add.effect.colors.in.ev63002200]
+piece = { hue = 205.0, keep_whites = 0.85, pieces = ["textures", "materials", "particles"] }

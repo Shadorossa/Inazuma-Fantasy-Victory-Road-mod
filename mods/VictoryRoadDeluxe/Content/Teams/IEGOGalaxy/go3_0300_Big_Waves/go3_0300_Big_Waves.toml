@@ -1,78 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_0300_bb"
 name_text = "big_waves"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s17g001b"
+stadium_fallback = "VR.Stadium.Saints_Way_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s17g001b", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_0300"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium_2", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Big_Waves"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "go3_0300_kit"
-emblem = "em060303"
-tactics = ["wht30250", "wht30030", "wht30110"]
+emblem = "VR.Crest.Big_Waves_Go_3"
+tactics = ["VR.Technique.Suction_Vortex", "VR.Technique.Box_Lock", "VR.Technique.Amazon_Wave"]
 skills = []
-stadium = "s17g001b"
-
-[[add.member]]
-card = "c06030610"
-moves = { whk01200 = 1, whk00040 = 1, whk00740 = 1 }  # Crocodile Crush, Shot Pocket, Anchors Aweigh
-
-[[add.member]]
-slot = 3
-card = "c06030620"
-number = 2
-moves = { whd01260 = 1, whd00720 = 1 }  # Willy-Willy, Mystifying Mist
-
-[[add.member]]
-slot = 1
-card = "c06030630"
-number = 3
-moves = { whd01260 = 1, who00780 = 1 }  # Willy-Willy, Blast Mine
-
-[[add.member]]
-card = "c06030640"
-number = 4
-moves = { whd01260 = 1, who00020 = 1, who00590 = 1 }  # Willy-Willy, Flurry Dash, Air Ride
-
-[[add.member]]
-slot = 4
-card = "c06030650"
-moves = { whd01260 = 1, who00730 = 1, whs01090 = 1 }  # Willy-Willy, Hey Presto, Samba Strike
-
-[[add.member]]
-card = "c06030660"
-moves = { who00490 = 1, whs01130 = 1, whd01260 = 1 }  # Kangaroo Kick, Megalodon, Willy-Willy
-
-[[add.member]]
-card = "c06030670"
-moves = { who00490 = 1, whd00060 = 1, who00830 = 1 }  # Kangaroo Kick, Spider Web, Fugue Wave
-
-[[add.member]]
-card = "c06030680"
-captain = true
-moves = { who00490 = 1, whs01130 = 1, who00080 = 1, wap01005 = 1 }  # Kangaroo Kick, Megalodon, Zigzag Spark, Instant Burst
-
-[[add.member]]
-card = "c06030690"
-moves = { who00490 = 1, whd00470 = 1, who00810 = 1 }  # Kangaroo Kick, Sleeping Dust, Dance on Air
-
-[[add.member]]
-card = "c06030700"
-moves = { whs01130 = 1, whs00570 = 1, whs01580 = 1 }  # Megalodon, Heel Kick, Doom Dive Drive
-
-[[add.member]]
-card = "c06030710"
-moves = { whs01130 = 1, whs01640 = 1, whs00990 = 1 }  # Megalodon, Flying Fish, The Typhoon
-
-[[add.member]]
-slot = 19
-card = "c11806010"
-number = 0
+stadium = "VR.Stadium.Saints_Way_Stadium_2"
+captain = "VR.Character.Cole_Reef"
+members = [
+  { card = "VR.Character.Jude_Gordon", techniques = { "VR.Technique.Crocodile_Crush" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Anchors_Aweigh" = 1 } },
+  { card = "VR.Character.Owe_Noyster", slot = 3, number = 2, techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Mystifying_Mist" = 1 } },
+  { card = "VR.Character.Whaly_Walker", slot = 1, number = 3, techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Blast_Mine" = 1 } },
+  { card = "VR.Character.Sunny_Fishton", number = 4, techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Air_Ride" = 1 } },
+  { card = "VR.Character.Clem_Chowdry", slot = 4, techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Samba_Strike" = 1 } },
+  { card = "VR.Character.Oscar_Squidows", techniques = { "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Megalodon" = 1, "VR.Technique.Willy_Willy" = 1 } },
+  { card = "VR.Character.Marsha_Ark", techniques = { "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Fugue_Wave" = 1 } },
+  { card = "VR.Character.Cole_Reef", techniques = { "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Megalodon" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Amanda_Ray", techniques = { "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Dance_On_Air" = 1 } },
+  { card = "VR.Character.Lob_Stark", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Heel_Kick" = 1, "VR.Technique.Doom_Dive_Drive" = 1 } },
+  { card = "VR.Character.Octavius_Parson", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Flying_Fish" = 1, "VR.Technique.The_Typhoon" = 1 } },
+  { card = "VR.Character.Orlando_Sherman", slot = 19, number = 0 },
+]

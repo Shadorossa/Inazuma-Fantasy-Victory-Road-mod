@@ -4,9 +4,9 @@
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 do
   local PQ = {
-    KEYS = {{3357163798, 4081600465}, {2371475758, 2898803562}},   -- (dock, kind) param pairs
-    CMDS = {[1506470613] = true, [1033065575] = true, [3577549271] = true,
-      [3577549271] = true},  -- SET / GET_TEAM_SET_INFO, EVT_TEAM_UNIFORM, VRFW_TEAM_UNIFORM
+    KEYS = {{VRFW.menu_keys.LINEUP_TEAM_SET, VRFW.menu_keys.LINEUP_TEAM_TYPE}, {VRFW.menu_keys.DOCK_CHILD_TEAM_SET, VRFW.menu_keys.DOCK_CHILD_TEAM_TYPE}},   -- (dock, kind) param pairs
+    -- SET / GET_TEAM_SET_INFO and VRFW_TEAM_UNIFORM (the old EVT_TEAM_UNIFORM is this same command since the evt prefix went away)
+    CMDS = {[1506470613] = true, [1033065575] = true, [3577549271] = true},
     dock = nil, on = false, logs = 0,
   }
   VictoryRoadDeluxe.friendly_equip = PQ
@@ -35,32 +35,43 @@ do
     return nxt(h, ...)
   end, "VictoryRoadDeluxe.pachanga_equip_team_commands")
 
-  local init = rawget(_ENV, "OnInit")
-  if type(init) == "function" and not (VictoryRoadDeluxe.friendly_equip_wrapped or {})[init] then
-    VRFW.host.chain("OnInit", function(previous)
-      local w = function(...)
-        PQ.on, PQ.dock = false, nil
-        local ok = pcall(function()
-          if funcLuaCommand(3004482920) == 2 then
+-- global `name` becomes make(previous) (VRFW.host.chain) unless it already is a wrapper listed in `mine`; true when wrapped
+local function PachangaWrapOnce(mine, name, make)
+  local current = rawget(_ENV, name)
+  if type(current) ~= "function" or mine[current] then
+    return false
+  end
+  return VRFW.host.chain(name, function(previous)
+    local wrapper = make(previous)
+    mine[wrapper] = true
+    return wrapper
+  end)
+end
+-- true while the game plays its story mode (CMND_GET_PLAY_GAME_MODE answers the story's play mode, Game.PlayModeStory)
+local function PachangaStoryPlay()
+  return VRFW.host.command(3004482920) == 2
+end
+  VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
+  PachangaWrapOnce(VictoryRoadDeluxe.friendly_equip_wrapped, "OnInit", function(previous)
+    return function(...)
+      PQ.on, PQ.dock = false, nil
+      local ok = pcall(function()
+        if PachangaStoryPlay() then
+          return
+        end
+        for _, k in ipairs(PQ.KEYS) do
+          if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
+            PQ.dock = VRFW.param.get(k[1])
+            PQ.on = type(PQ.dock) == "number"
             return
           end
-          for _, k in ipairs(PQ.KEYS) do
-            if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
-              PQ.dock = VRFW.param.get(k[1])
-              PQ.on = type(PQ.dock) == "number"
-              return
-            end
-          end
-        end)
-        if ok and PQ.on then
-          PQ.log("5v5 team of dock", PQ.dock)
         end
-        return previous(...)
+      end)
+      if ok and PQ.on then
+        PQ.log("5v5 team of dock", PQ.dock)
       end
-      VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
-      VictoryRoadDeluxe.friendly_equip_wrapped[w] = true
-      return w
-    end)
-  end
+      return previous(...)
+    end
+  end)
 end
 -- ===== EVT pachanga equip END =====

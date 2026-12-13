@@ -1,96 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_0600"
-key = "evt_te_318594"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_060_010"
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whk00610 = 82, whk00400 = 95, who00260 = 113, whk00390 = 128 }  # Galatyn, Safety First, Invisible Fake, Black Hole
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00670 = 82, who00040 = 97, who00210 = 115, whs00400 = 138 }  # Stone Prison, Illusory Ball, Foul Offence, Emperor Penguin No. 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00670 = 82, whs00210 = 102, whk00610 = 113, whs00970 = 200 }  # Stone Prison, Cross Drive, Galatyn, Excalibur
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00670 = 82, whd00400 = 82, who00070 = 110, whd00080 = 144 }  # Stone Prison, No Escape, Scorching Tackle, Fake Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00670 = 91, whd00130 = 111, whk00190 = 82, whd00640 = 130 }  # Stone Prison, Spinning Cut, Killer Blade, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00630 = 82, whd00030 = 86, who00250 = 107, whd00670 = 122 }  # Ultra Moon, Coil Turn, Deceptor Dribble, Stone Prison
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01140 = 1, whs00120 = 89, whs00280 = 109, who00370 = 130 }  # Paladin Strike, Snake Shot, Reflect Buster, Lightning Bolt
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00630 = 82, who00130 = 98, whs00170 = 118, who00570 = 143 }  # Ultra Moon, Attack Scan, Dynamite Shot, Echo Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00630 = 82, who00080 = 92, whd00070 = 114, who00570 = 140 }  # Ultra Moon, Zigzag Spark, Cyclone, Echo Ball
-
-[[edit.member]]
-patch = true
-level_offset = 10
-moves = { whs00970 = 1, whs01140 = 1, who00630 = 82 }  # Excalibur, Paladin Strike, Ultra Moon
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs01140 = 1, who00370 = 111, whs00970 = 200, who00040 = 106, who00270 = 143 }  # Paladin Strike, Lightning Bolt, Excalibur, Illusory Ball, Gale Dash
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00610 = 96, whk00190 = 111, whk00310 = 124 }  # Galatyn, Killer Blade, Drill Smasher
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00630 = 96, who00050 = 87, whd00330 = 108, whs01210 = 149 }  # Ultra Moon, Dash Accelerator, Fake Bomber, Unicorn Boost
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = ["whs01140", "who00370", "whs01140", "whs00970", "who00240", "whs00700"]
-levels = [1, 82, 200, 200, 109, 122]
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00630 = 82, whd00090 = 126, whd00630 = 155 }  # Ultra Moon, Shadow Stitch, Power Charge
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00670 = 82, who00260 = 109, whk00010 = 118, whk00570 = 152 }  # Stone Prison, Invisible Fake, God Hand, Flash Upper
+based_on = "VR.Team.Queens_Knights"
+changes = [
+  { card = "VR.Character.Freddy_Mcqueen", level = "+4", techniques = { "VR.Technique.Galatyn" = 82, "VR.Technique.Safety_First" = 95, "VR.Technique.Invisible_Fake" = 113, "VR.Technique.Black_Hole" = 128 } },
+  { card = "VR.Character.David_Buckingham", level = "+0", techniques = { "VR.Technique.Stone_Prison" = 82, "VR.Technique.Illusory_Ball" = 97, "VR.Technique.Foul_Offence" = 115, "VR.Technique.Emperor_Penguin_No_2" = 138 } },
+  { card = "VR.Character.Lance_Rawton", level = "+0", techniques = { "VR.Technique.Stone_Prison" = 82, "VR.Technique.Cross_Drive" = 102, "VR.Technique.Galatyn" = 113, "VR.Technique.Excalibur" = 200 } },
+  { card = "VR.Character.Jonny_Gascoigne", level = "+4", techniques = { "VR.Technique.Stone_Prison" = 82, "VR.Technique.No_Escape" = 82, "VR.Technique.Scorching_Tackle" = 110, "VR.Technique.Fake_Ball" = 144 } },
+  { card = "VR.Character.Edge_Ripper", level = "+0", techniques = { "VR.Technique.Stone_Prison" = 91, "VR.Technique.Spinning_Cut" = 111, "VR.Technique.Killer_Blade" = 82, "VR.Technique.Vac_Attack" = 130 } },
+  { card = "VR.Character.Gary_Mane", level = "+0", techniques = { "VR.Technique.Ultra_Moon" = 82, "VR.Technique.Coil_Turn" = 86, "VR.Technique.Deceptor_Dribble" = 107, "VR.Technique.Stone_Prison" = 122 } },
+  { card = "VR.Character.Eric_Purpleton", level = "+0", techniques = { "VR.Technique.Paladin_Strike" = 1, "VR.Technique.Snake_Shot" = 89, "VR.Technique.Reflect_Buster" = 109, "VR.Technique.Lightning_Bolt" = 130 } },
+  { card = "VR.Character.Peter_Cole", level = "+0", techniques = { "VR.Technique.Ultra_Moon" = 82, "VR.Technique.Attack_Scan" = 98, "VR.Technique.Dynamite_Shot" = 118, "VR.Technique.Echo_Ball" = 143 } },
+  { card = "VR.Character.Paul_Appleton", level = "+0", techniques = { "VR.Technique.Ultra_Moon" = 82, "VR.Technique.Zigzag_Spark" = 92, "VR.Technique.Cyclone" = 114, "VR.Technique.Echo_Ball" = 140 } },
+  { card = "VR.Character.Edgar_Partinus", level = "+10", techniques = { "VR.Technique.Excalibur" = 1, "VR.Technique.Paladin_Strike" = 1, "VR.Technique.Ultra_Moon" = 82 } },
+  { card = "VR.Character.Phillip_Owen", level = "+5", techniques = { "VR.Technique.Paladin_Strike" = 1, "VR.Technique.Lightning_Bolt" = 111, "VR.Technique.Excalibur" = 200, "VR.Technique.Illusory_Ball" = 106, "VR.Technique.Gale_Dash" = 143 } },
+  { card = "VR.Character.Servilius_Jeeves", level = "+0", techniques = { "VR.Technique.Galatyn" = 96, "VR.Technique.Killer_Blade" = 111, "VR.Technique.Drill_Smasher" = 124 } },
+  { card = "VR.Character.Martin_Squall", level = "+0", techniques = { "VR.Technique.Ultra_Moon" = 96, "VR.Technique.Dash_Accelerator" = 87, "VR.Technique.Fake_Bomber" = 108, "VR.Technique.Unicorn_Boost" = 149 } },
+  { card = "VR.Character.Nick_Woodgate", level = "+0", techniques = [{ "VR.Technique.Paladin_Strike" = 1 }, { "VR.Technique.Lightning_Bolt" = 82 }, { "VR.Technique.Paladin_Strike" = 200 }, { "VR.Technique.Excalibur" = 200 }, { "VR.Technique.Magic" = 109 }, { "VR.Technique.Ganymede_Ray" = 122 }] },
+  { card = "VR.Character.Mikey_Richards", level = "+0", techniques = { "VR.Technique.Ultra_Moon" = 82, "VR.Technique.Shadow_Stitch" = 126, "VR.Technique.Power_Charge" = 155 } },
+  { card = "VR.Character.Sirius_Pounding@IE3", level = "+0", techniques = { "VR.Technique.Stone_Prison" = 82, "VR.Technique.Invisible_Fake" = 109, "VR.Technique.God_Hand" = 118, "VR.Technique.Flash_Upper" = 152 } },
+]

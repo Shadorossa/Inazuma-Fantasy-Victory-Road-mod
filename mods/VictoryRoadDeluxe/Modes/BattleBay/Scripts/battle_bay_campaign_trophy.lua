@@ -1,3 +1,5 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["flags"], after = "battle_bay_campaign_fields.lua"
+-- The champions' celebration after the Campaign's last match (the signal VRFW.trophy)
 -- Victory Road Deluxe, Battle Bay part: the champions' celebration of the Campaign. A match that starts with the Campaign at
 -- its last match remembers that match's rival; once the result is in, a match against that rival asks for the trophy lift
 -- (VRFW.trophy, docs/framework/trophy.md, played only when the player won) with the Campaign's name on the photo's plate.

@@ -1,18 +1,23 @@
 type = "VRFW.Framework.DeclSchema"
-# Schema of the special move level rules: the mode states in which uses count nothing (modes not played with the user's
-# real team) or moves play at their last grade (Features/TechniqueRules/Scripts/hissatsu_levels/rules.lua).
-schema = 1
+# Schema of the special move level rules: the modes and mode states in which uses count nothing (modes not played with
+# the user's real team) or moves play at their last grade (Features/TechniqueRules/Scripts/hissatsu_levels/rules.lua).
+# Declared by Modes/BattleBay/hissatsu_level_rules.toml.
 
 [[add]]
 id = "VictoryRoadDeluxe.HissatsuLevelRules"
 version = 1
-label = "Special move level rules"
-label_es = "Reglas de nivel de supertécnicas"
-doc = "The mode states (VRFW.state keys) in which special move uses count nothing, or moves play at their last grade."
-doc_es = "Los estados de modo (claves de VRFW.state) en los que los usos de supertécnicas no cuentan, o las supertécnicas juegan a su último nivel."
+label = {
+  en = "Special move level rules",
+  es = "Reglas de nivel de supertécnicas",
+}
+doc = {
+  en = "The modes (VRFW.mode_is keys) and mode states (VRFW.state keys) in which special move uses count nothing, or moves play at their last grade.",
+  es = "Los modos (claves de VRFW.mode_is) y estados de modo (claves de VRFW.state) en los que los usos de supertécnicas no cuentan, o las supertécnicas juegan a su último nivel.",
+}
 
 [add.entry.HissatsuLevelRules]
-doc = "one set of states; the states of every declaration add up"
+doc = "one set of modes and states; those of every declaration add up"
+no_rank_up_modes = { type = "strings", doc = "while the current mode is one of these (VRFW.mode_is keys: battle_bay, free_match...), a use counts nothing" }
 no_rank_up_states = { type = "strings", doc = "while any of these mode states is on (a mode without the user's real team), a use counts nothing" }
 max_grade_states = { type = "strings", doc = "while any of these states is on, the user's moves play at their last grade in a match" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
@@ -21,4 +26,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

@@ -1,0 +1,107 @@
+type = "VRFW.Game.Text"
+# The texts of settings_keys_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
+# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+table = "help_list_text"
+
+[[add]]
+id = "help_settings_title"
+text = {
+  en = "Settings: where to change things",
+  es = "Ajustes: dónde cambiar las cosas",
+  fr = "Réglages : où changer les choses",
+  de = "Optionen: wo du etwas änderst",
+  it = "Opzioni: dove cambiare le cose",
+  pt = "Ajustes: onde mudar as coisas",
+  ja = "設定：変更する場所",
+  zh_hans = "设置：在哪里更改",
+  zh_hant = "設定：在哪裡更改",
+}
+
+[[add]]
+id = "help_settings_body"
+variant = 0
+text = {
+  en = "The mod settings are in the «Mods» button of the main menu, «Settings» tab.\nThey come in sections: Match, Gameplay, Special moves and spirits, Players, Difficulty, Modes, Cheats…\nDuring the game they are also in Options › «Mod options».",
+  es = "Los ajustes de los mods están en el botón «Mods» del menú principal, pestaña «Ajustes».\nVan por secciones: Partido, Jugabilidad, Supertécnicas y espíritus, Jugadores, Dificultad, Modos, Trucos…\nDentro del juego también están en Opciones › «Opciones de mods».",
+  fr = "Les réglages des mods sont dans le bouton «Mods» du menu principal, onglet «Réglages».\nIls sont rangés par sections : Match, Jouabilité, Techniques spéciales et esprits, Joueurs, Difficulté, Modes, Astuces…\nEn jeu, ils sont aussi dans Options › «Options des mods».",
+  de = "Die Mod-Optionen findest du unter «Mods» im Hauptmenü, Reiter «Optionen».\nSie sind in Bereiche geteilt: Spiel, Gameplay, Spezialtechniken und Geister, Spieler, Schwierigkeit, Modi, Cheats…\nIm Spiel auch unter Optionen › «Mod-Optionen».",
+  it = "Le opzioni delle mod sono nel pulsante «Mod» del menu principale, scheda «Opzioni».\nSono divise in sezioni: Partita, Gameplay, Tecniche speciali e spiriti, Giocatori, Difficoltà, Modalità, Trucchi…\nIn gioco sono anche in Opzioni › «Opzioni delle mod».",
+  pt = "Os ajustes dos mods ficam no botão «Mods» do menu principal, aba «Ajustes».\nVêm por seções: Jogo, Jogabilidade, Técnicas Especiais e espíritos, Jogadores, Dificuldade, Modos, Truques…\nDurante o jogo também estão em Opções › «Opções dos mods».",
+  ja = "MODの設定はメインメニューの「MOD」ボタン、「設定」タブにある。\n項目ごとに分かれている：試合、ゲームプレイ、必殺技と化身、選手、難易度、モード、チート…\nゲーム中はオプション›「Modオプション」からも変えられる。",
+  zh_hans = "模组的设置在主菜单的“模组”按钮，“设置”页签里。\n按分区排列：比赛、玩法、必杀技与化身、球员、难度、模式、作弊…\n游戏中也可以在选项›“模组选项”里更改。",
+  zh_hant = "模組的設定在主選單的「模組」按鈕，「設定」頁籤裡。\n按分區排列：比賽、玩法、必殺技與化身、球員、難度、模式、作弊…\n遊戲中也可以在選項›「模組選項」裡更改。",
+}
+
+[[add]]
+id = "help_settings_body"
+variant = 1
+text = {
+  en = "<CMD_FUNC3:11> puts the chosen row back as it came; <CMD_FUNC4:11> does it for the whole mod; L3 does it for its section after asking.\n«Settings profile» picks «Original game» or «VRD recommended».",
+  es = "<CMD_FUNC3:11> deja la fila elegida como venía; <CMD_FUNC4:11> lo hace con todo el mod; L3 lo hace con su sección, tras preguntarte.\n«Perfil de ajustes» elige entre «Original del juego» y «Recomendado VRD».",
+  fr = "<CMD_FUNC3:11> remet la ligne choisie comme au départ ; <CMD_FUNC4:11> le fait pour tout le mod ; L3 le fait pour sa section, après confirmation.\n«Profil de réglages» choisit entre «Original du jeu» et «Recommandé VRD».",
+  de = "<CMD_FUNC3:11> setzt die gewählte Zeile zurück; <CMD_FUNC4:11> den ganzen Mod; L3 ihren Bereich, nach einer Frage.\n«Einstellungsprofil» wählt zwischen «Original des Spiels» und «VRD-Empfehlung».",
+  it = "<CMD_FUNC3:11> riporta la riga scelta com'era; <CMD_FUNC4:11> lo fa per tutta la mod; L3 per la sua sezione, dopo una domanda.\n«Profilo impostazioni» sceglie tra «Originale del gioco» e «Consigliato VRD».",
+  pt = "<CMD_FUNC3:11> volta a linha escolhida ao padrão; <CMD_FUNC4:11> faz isso no mod inteiro; L3 na seção dela, depois de perguntar.\n«Perfil de ajustes» escolhe entre «Original do jogo» e «Recomendado VRD».",
+  ja = "<CMD_FUNC3:11>で選んだ行を元に戻す。<CMD_FUNC4:11>はMOD全体、L3は確認のあと、その項目全体を戻す。\n「設定プロファイル」で「ゲーム本来」か「VRD推奨」を選べる。",
+  zh_hans = "<CMD_FUNC3:11>把所选的行恢复默认；<CMD_FUNC4:11>恢复整个模组；L3确认后恢复该分区。\n“设置方案”可选“游戏原版”或“VRD推荐”。",
+  zh_hant = "<CMD_FUNC3:11>把所選的行恢復預設；<CMD_FUNC4:11>恢復整個模組；L3確認後恢復該分區。\n「設定方案」可選「遊戲原版」或「VRD推薦」。",
+}
+
+[[add]]
+id = "help_new_keys_title"
+text = {
+  en = "Settings: new keys",
+  es = "Ajustes: teclas nuevas",
+  fr = "Réglages : nouvelles touches",
+  de = "Optionen: neue Tasten",
+  it = "Opzioni: nuovi tasti",
+  pt = "Ajustes: novos botões",
+  ja = "設定：新しいボタン",
+  zh_hans = "设置：新按键",
+  zh_hant = "設定：新按鍵",
+}
+
+[[add]]
+id = "help_new_keys_body"
+variant = 0
+text = {
+  en = "In the main menu, <CMD_FUNC3:11> opens this help and <CMD_VRFW_TOPBAR_OPEN:11> opens the shortcuts at the top.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> change the tab and <CMD_FUNCL2:11> <CMD_FUNCR2:11> the page: in the bank, the album, the Market and the crest and kit pickers.",
+  es = "En el menú principal, <CMD_FUNC3:11> abre esta ayuda y <CMD_VRFW_TOPBAR_OPEN:11> abre los accesos directos de arriba.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambian de pestaña y <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página: en el banco, el álbum, el Mercado y los selectores de escudo y equipación.",
+  fr = "Au menu principal, <CMD_FUNC3:11> ouvre cette aide et <CMD_VRFW_TOPBAR_OPEN:11> ouvre les raccourcis du haut.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> changent d'onglet et <CMD_FUNCL2:11> <CMD_FUNCR2:11> de page : dans la banque, l'album, le Marché et les choix d'écusson et de tenue.",
+  de = "Im Hauptmenü öffnet <CMD_FUNC3:11> diese Hilfe und <CMD_VRFW_TOPBAR_OPEN:11> den Schnellzugriff oben.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> wechseln den Reiter, <CMD_FUNCL2:11> <CMD_FUNCR2:11> die Seite: in der Bank, im Album, im Markt und bei Wappen- und Trikotwahl.",
+  it = "Nel menu principale, <CMD_FUNC3:11> apre questo aiuto e <CMD_VRFW_TOPBAR_OPEN:11> apre le scorciatoie in alto.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambiano scheda e <CMD_FUNCL2:11> <CMD_FUNCR2:11> pagina: nella banca, nell'album, nel Mercato e nella scelta di stemma e divisa.",
+  pt = "No menu principal, <CMD_FUNC3:11> abre esta ajuda e <CMD_VRFW_TOPBAR_OPEN:11> abre os atalhos do topo.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> trocam de aba e <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página: no banco, no álbum, no Mercado e na escolha de escudo e uniforme.",
+  ja = "メインメニューで<CMD_FUNC3:11>を押すとこのヘルプ、<CMD_VRFW_TOPBAR_OPEN:11>で上のショートカット。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>でタブ、<CMD_FUNCL2:11> <CMD_FUNCR2:11>でページ：バンク、アルバム、マーケット、エンブレムとユニフォームの選択で使える。",
+  zh_hans = "在主菜单，<CMD_FUNC3:11>打开本帮助，<CMD_VRFW_TOPBAR_OPEN:11>打开上方的快捷方式。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切换页签，<CMD_FUNCL2:11> <CMD_FUNCR2:11>翻页：在球员库、图鉴、市场以及队徽和球衣选择中可用。",
+  zh_hant = "在主選單，<CMD_FUNC3:11>打開本說明，<CMD_VRFW_TOPBAR_OPEN:11>打開上方的快捷方式。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切換頁籤，<CMD_FUNCL2:11> <CMD_FUNCR2:11>翻頁：在球員庫、圖鑑、市場以及隊徽和球衣選擇中可用。",
+}
+
+[[add]]
+id = "help_new_keys_body"
+variant = 1
+text = {
+  en = "<CMD_BASICQOL_VIEW_FORMS:11> changes the player's form.\n<CMD_BASICQOL_TECH_PREVIEW:11> shows a special move's preview.\n<CMD_VRFW_CARD_SKIN:11> opens the card look on the skill board.",
+  es = "<CMD_BASICQOL_VIEW_FORMS:11> cambia la forma del jugador.\n<CMD_BASICQOL_TECH_PREVIEW:11> muestra la vista previa de una supertécnica.\n<CMD_VRFW_CARD_SKIN:11> abre el aspecto de carta en la tabla de habilidades.",
+  fr = "<CMD_BASICQOL_VIEW_FORMS:11> change la forme du joueur.\n<CMD_BASICQOL_TECH_PREVIEW:11> montre l'aperçu d'une technique.\n<CMD_VRFW_CARD_SKIN:11> ouvre l'apparence de carte sur le tableau des compétences.",
+  de = "<CMD_BASICQOL_VIEW_FORMS:11> wechselt die Form des Spielers.\n<CMD_BASICQOL_TECH_PREVIEW:11> zeigt die Vorschau einer Technik.\n<CMD_VRFW_CARD_SKIN:11> öffnet das Kartendesign auf der Fähigkeitentafel.",
+  it = "<CMD_BASICQOL_VIEW_FORMS:11> cambia la forma del giocatore.\n<CMD_BASICQOL_TECH_PREVIEW:11> mostra l'anteprima di una tecnica.\n<CMD_VRFW_CARD_SKIN:11> apre l'aspetto della carta nella tabella delle abilità.",
+  pt = "<CMD_BASICQOL_VIEW_FORMS:11> troca a forma do jogador.\n<CMD_BASICQOL_TECH_PREVIEW:11> mostra a prévia de uma técnica.\n<CMD_VRFW_CARD_SKIN:11> abre o visual da carta na tabela de habilidades.",
+  ja = "<CMD_BASICQOL_VIEW_FORMS:11>で選手のフォームを切り替える。\n<CMD_BASICQOL_TECH_PREVIEW:11>で必殺技のプレビュー。\n<CMD_VRFW_CARD_SKIN:11>でスキルボードのカードスキンを開く。",
+  zh_hans = "<CMD_BASICQOL_VIEW_FORMS:11>切换球员形态。\n<CMD_BASICQOL_TECH_PREVIEW:11>显示必杀技预览。\n<CMD_VRFW_CARD_SKIN:11>在技能板打开卡牌外观。",
+  zh_hant = "<CMD_BASICQOL_VIEW_FORMS:11>切換球員形態。\n<CMD_BASICQOL_TECH_PREVIEW:11>顯示必殺技預覽。\n<CMD_VRFW_CARD_SKIN:11>在技能板打開卡牌外觀。",
+}
+
+[[add]]
+id = "help_new_keys_body"
+variant = 2
+text = {
+  en = "In the BB Stadium, <CMD_FUNC3:11> opens «Settings» and <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> the squad.\nYou can change these keys in the game's controls settings.",
+  es = "En el Estadio BB, <CMD_FUNC3:11> abre «Ajustes» y <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> la plantilla.\nPuedes cambiar estas teclas en la configuración de controles del juego.",
+  fr = "Au Stade BB, <CMD_FUNC3:11> ouvre «Réglages» et <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> l'effectif.\nTu peux changer ces touches dans les réglages des commandes du jeu.",
+  de = "Im BB-Stadion öffnet <CMD_FUNC3:11> die «Optionen» und <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> den Kader.\nDiese Tasten änderst du in der Steuerungseinstellung des Spiels.",
+  it = "Nello Stadio BB, <CMD_FUNC3:11> apre «Opzioni» e <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> la rosa.\nPuoi cambiare questi tasti nelle impostazioni dei comandi del gioco.",
+  pt = "No Estádio BB, <CMD_FUNC3:11> abre «Ajustes» e <CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11> o elenco.\nVocê pode trocar esses botões nas configurações de controle do jogo.",
+  ja = "ＢＢスタジアムでは<CMD_FUNC3:11>で「設定」、<CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11>でメンバー。\nこれらのボタンはゲームの操作設定で変更できる。",
+  zh_hans = "在BB竞技馆，<CMD_FUNC3:11>打开“设置”，<CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11>打开阵容。\n这些按键可以在游戏的操作设置中更改。",
+  zh_hant = "在BB競技館，<CMD_FUNC3:11>打開「設定」，<CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH:11>打開陣容。\n這些按鍵可以在遊戲的操作設定中更改。",
+}

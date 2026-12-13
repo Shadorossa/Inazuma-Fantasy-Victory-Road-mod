@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · wind
 [[edit]]
-id = "c05023110_5000"  # Yuh
+id = "VR.Character.Yuh@GO2_2"
 
-moves = [
-  { move = "whs00600", level = 1 },                         # Legendary Wolf
-  { move = "who01070", level = 23 },                        # Decoy Deploy
-  { move = "whd00240", level = 51 },                        # Land of Ice
-  { move = "whs00930", level = 63 },                        # Northern Impact
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00080", level = 1 },                         # Chione
-]
+[edit.model]
+colours = { hair = "#F4F9FC", face = "#F7E6CC", iris = "#F9EC90", skin = "#F7E6CC" }
 
-[[edit.cards]]
-id = "c05023110_5000"  # FW/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 332, control = 236, technique = 243, pressure = 200, physical = 169, intelligence = 213, agility = 184, freedom = 103 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05023110_5000"
-hair = "#F4F9FC"
-face = "#F7E6CC"
-iris = "#F9EC90"
-skin = "#F7E6CC"
+[edit.skills]
+techniques = {
+  "VR.Technique.Legendary_Wolf" = 1,
+  "VR.Technique.Decoy_Deploy" = 23,
+  "VR.Technique.Land_Of_Ice" = 51,
+  "VR.Technique.Northern_Impact" = 63,
+}
+spirit = { "VR.Keshin.Chione" = 1 }

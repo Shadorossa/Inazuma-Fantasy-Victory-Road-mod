@@ -8,7 +8,6 @@ type = "VRFW.Image"
 # drawn by the focused card's own window and tinted there with the menus' contrast colour (docs/framework/modes-hub.md
 # §51, §59). The «???» card keeps its own picture (its window above the padlock baked into it). The shape
 # numbers match [config.modes_hub] shape_* of options.toml; each mode's [add.card] wide_image names its sprite.
-schema = 1
 atlas = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx"
 
 [[VRFW.ImageRecipe]]
@@ -126,27 +125,6 @@ ops = [{ op = "crop", box = [0, 477, 3840, 1682] }, { op = "resize", size = [560
 id = "battle_bay"
 game = "dx11/menu/220_img/gallery_img2/img_story_ev08_main_0160.g4tx"
 texture = "img_story_ev08_main_0160"
-ops = [{ op = "crop", box = [0, 477, 3840, 1682] }, { op = "resize", size = [560, 176] },
-    { op = "gradient", from = 0.5, rgb = [8, 10, 16], alpha = 215, power = 1.3 }, { op = "slant", lean = 21 }]
-
-[[VRFW.ImageRecipe]]
-id = "story"
-game = "dx11/menu/220_img/gallery_img2/img_other_promotion_0011.g4tx"
-texture = "img_other_promotion_0011"
-ops = [{ op = "crop", box = [0, 477, 3840, 1682] }, { op = "resize", size = [560, 176] },
-    { op = "gradient", from = 0.5, rgb = [8, 10, 16], alpha = 215, power = 1.3 }, { op = "slant", lean = 21 }]
-
-[[VRFW.ImageRecipe]]
-id = "chronicle"
-game = "dx11/menu/220_img/gallery_img2/img_chronicle_artwork_0030.g4tx"
-texture = "img_chronicle_artwork_0030"
-ops = [{ op = "crop", box = [0, 477, 3840, 1682] }, { op = "resize", size = [560, 176] },
-    { op = "gradient", from = 0.5, rgb = [8, 10, 16], alpha = 215, power = 1.3 }, { op = "slant", lean = 21 }]
-
-[[VRFW.ImageRecipe]]
-id = "victory_road"
-game = "dx11/menu/220_img/gallery_img2/img_other_promotion_0070.g4tx"
-texture = "img_other_promotion_0070"
 ops = [{ op = "crop", box = [0, 477, 3840, 1682] }, { op = "resize", size = [560, 176] },
     { op = "gradient", from = 0.5, rgb = [8, 10, 16], alpha = 215, power = 1.3 }, { op = "slant", lean = 21 }]
 
@@ -294,32 +272,6 @@ recipe = "battle_bay"
 id = "victoryroaddeluxe_battle_bay_wide"
 size = [560, 176]
 
-[[VRFW.ImageTexture]]
-id = "victoryroaddeluxe_story_wide"
-size = [560, 176]
-recipe = "story"
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_story_wide"
-size = [560, 176]
-
-[[VRFW.ImageTexture]]
-id = "victoryroaddeluxe_chronicle_wide"
-size = [560, 176]
-recipe = "chronicle"
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_chronicle_wide"
-size = [560, 176]
-
-[[VRFW.ImageTexture]]
-id = "victoryroaddeluxe_victory_road_wide"
-size = [560, 176]
-recipe = "victory_road"
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_victory_road_wide"
-size = [560, 176]
 [[VRFW.ImageTexture]]
 id = "victoryroaddeluxe_kizuna_wide"
 size = [560, 176]

@@ -1,48 +1,46 @@
 type = "VRFW.Passive.Block"
 read_order = "OwnPassives"
 if_option = "own_passives"
-schema = 1
 # The effect blocks that several own passives of orion_other share; a block of one passive sits in its character's block (Characters/Roster).
 
 [[VRFW.Trigger]]
 id = "orion_other_when_goal_by_teammate"
-on = "match:goal"
+on = "VR.Event.Goal"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_half_start_by_self"
-on = "half_start"
-by = "self"
+on = "VR.Event.Half_Start"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_duel_won_by_teammate"
-on = "match:duel_won"
+on = "VR.Event.Duel_Won"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_dash_by_teammate"
-on = "match:dash"
+on = "VR.Event.Sprint"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_goal_by_team"
-on = "match:goal"
+on = "VR.Event.Goal"
 by = "team"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_block_won_by_teammate"
-on = "match:block_won"
+on = "VR.Event.Block_Won"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "orion_other_when_technique_result_won_by_teammate"
-on = "match:hissatsu_result"
+on = "VR.Event.Technique_Result"
 arg = "won"
 by = "teammate"
 
 [[VRFW.Trait]]
 id = "orion_other_trait_orion"
-series = ["orion"]
+series = ["VR.Series.IEOrion"]
 
 [[VRFW.Trait]]
 id = "orion_other_trait_astral"
@@ -277,234 +275,159 @@ duration_s = 60
 id = "orion_other_techniquepower_self_shoot_4"
 value = 4
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_team_block_2"
 value = 2
 kinds = ["block"]
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_shoot_5"
 value = 5
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_dribble_4"
 value = 4
 kinds = ["dribble"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_5"
 value = 5
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_15"
 value = 15
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_block_8"
 value = 8
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_block_5"
 value = 5
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_catch_5"
 value = 5
 kinds = ["catch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_block_2"
 value = 2
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_shoot_block_4"
 value = 4
 kinds = ["shoot_block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_chain_shoot_4"
 value = 4
 kinds = ["chain_shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_team_10"
 value = 10
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_team_6"
 value = 6
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_team_8"
 value = 8
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_shoot_6"
 value = 6
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_dribble_6"
 value = 6
 kinds = ["dribble"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_block_4"
 value = 4
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "orion_other_techniquepower_self_shoot_8"
 value = 8
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.Count]]
 id = "orion_other_count_trickster_team_max4"
 trait = "orion_other_trait_trickster"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_striker_opponents_max3"
 trait = "orion_other_trait_striker"
 side = "opponents"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_fire_team_max3"
 trait = "orion_other_trait_fire"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_fallen_angels_team_max3"
 trait = "orion_other_trait_fallen_angels"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_mountain_team_max3"
 trait = "orion_other_trait_mountain"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_marked_by_orion_team_max3"
 trait = "orion_other_trait_marked_by_orion"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_acrobat_team_max3"
 trait = "orion_other_trait_acrobat"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_arabian_firebirds_team_max3"
 trait = "orion_other_trait_arabian_firebirds"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_ace_invaders_team_max3"
 trait = "orion_other_trait_ace_invaders"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_wall_opponents_max3"
 trait = "orion_other_trait_wall"
 side = "opponents"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_noble_team_max3"
 trait = "orion_other_trait_noble"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_guardians_of_the_queen_team_max3"
 trait = "orion_other_trait_guardians_of_the_queen"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_speedster_opponents_max3"
 trait = "orion_other_trait_speedster"
 side = "opponents"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_orion_eclipse_team_max3"
 trait = "orion_other_trait_orion_eclipse"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "orion_other_count_star_spangled_unicorns_team_max3"
 trait = "orion_other_trait_star_spangled_unicorns"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Stat]]
 id = "orion_other_stat_opponents_control_minus1"
@@ -518,7 +441,6 @@ id = "orion_other_stat_self_pressure_4"
 value = 4
 mode = "percent"
 stats = ["pressure"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_team_intelligence_2"
@@ -539,14 +461,12 @@ id = "orion_other_stat_self_kick_5"
 value = 5
 mode = "percent"
 stats = ["kick"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_self_agility_4"
 value = 4
 mode = "percent"
 stats = ["agility"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_team_pressure_2"
@@ -560,7 +480,6 @@ id = "orion_other_stat_self_technique_3"
 value = 3
 mode = "percent"
 stats = ["technique"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_opponents_agility_minus1"
@@ -581,7 +500,6 @@ id = "orion_other_stat_self_technique_8"
 value = 8
 mode = "percent"
 stats = ["technique"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_team_control_2"
@@ -595,27 +513,22 @@ id = "orion_other_stat_self_physical_4"
 value = 4
 mode = "percent"
 stats = ["physical"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_self_kick_4"
 value = 4
 mode = "percent"
 stats = ["kick"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "orion_other_stat_self_technique_5"
 value = 5
 mode = "percent"
 stats = ["technique"]
-target = "self"
 
 [[VRFW.Holder]]
 id = "orion_other_holder_arabian_firebirds_team"
 trait = "orion_other_trait_arabian_firebirds"
-side = "team"
-others = false
 
 [[VRFW.Tension]]
 id = "orion_other_tension_5"
@@ -635,7 +548,6 @@ team = "carrier"
 [[VRFW.MoveSpeed]]
 id = "orion_other_movespeed_self_4"
 percent = 4
-target = "self"
 
 [[VRFW.MoveSpeed]]
 id = "orion_other_movespeed_opponents_minus2"
@@ -650,20 +562,18 @@ target = "team"
 [[VRFW.MoveSpeed]]
 id = "orion_other_movespeed_self_3"
 percent = 3
-target = "self"
 
 [[VRFW.Move]]
 id = "orion_other_move_whs00790"
-moves = ["whs00790"]
+moves = ["VR.Technique.Atomic_Flare"]
 
 [[VRFW.Move]]
 id = "orion_other_move_whd00230_whs00140_whs01380_whs02590"
-moves = ["whd00230", "whs00140", "whs01380", "whs02590"]
+moves = ["VR.Technique.Shooting_Star", "VR.Technique.Comet_Shot", "VR.Technique.Prime_Legend", "VR.Technique.Stargazer"]
 
 [[VRFW.Zone]]
 id = "orion_other_zone_opponent_half"
 z = [0.0, 200.0]
-frame = "team"
 
 [[VRFW.MoveKind]]
 id = "orion_other_move_kind_dribble"

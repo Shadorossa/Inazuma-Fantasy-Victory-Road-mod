@@ -1,35 +1,21 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · mountain
 [[edit]]
-id = "c05021890_5000"  # Ar Ecks
+id = "VR.Character.Ar_Ecks@GO2_2"
 
-moves = [
-  { move = "who01050", level = 3 },                         # In-Line Stampede
-  { move = "whs02120", level = 22 },                        # Twin Sun Smash
-  { move = "whs01970", level = 30 },                        # Plasma Ball
-  { move = "whs01690", level = 57 },                        # Dark Energy Star
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00721", level = 1 },                         # Plasma Shadow AT
-]
+[edit.model]
+colours = { hair = "#B2A4A4", face = "#F6E5CB", iris = "#00A997", skin = "#F4E4CD" }
 
-[[edit.cards]]
-id = "c05021890_5000"  # MF/FW · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 316, control = 261, technique = 254, pressure = 184, physical = 213, intelligence = 239, agility = 174, freedom = 141 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021890_5000"
-hair = "#B2A4A4"
-face = "#F6E5CB"
-iris = "#00A997"
-skin = "#F4E4CD"
+[edit.skills]
+techniques = {
+  "VR.Technique.In_Line_Stampede" = 3,
+  "VR.Technique.Twin_Sun_Smash" = 22,
+  "VR.Technique.Plasma_Ball" = 30,
+  "VR.Technique.Dark_Energy_Star" = 57,
+}
+spirit = { "VR.Keshin.Plasma_Shadow_At" = 1 }

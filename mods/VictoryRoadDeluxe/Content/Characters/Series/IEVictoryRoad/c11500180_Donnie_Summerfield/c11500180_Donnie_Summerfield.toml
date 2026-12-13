@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Donnie_Summerfield"
+tags = ["brain", "speedster"]
+
+[edit.model]
+colours = { hair = "#61463E", face = "#F2C5A6", iris = "#92715E", skin = "#F2C5A6" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 258, control = 246, technique = 255, pressure = 182, physical = 193, intelligence = 219, agility = 176, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Inazuma_1" = 13,
+  "VR.Technique.Echo_Ball" = 20,
+  "VR.Technique.Inazuma_Break" = 38,
+  "VR.Technique.Fugue_Wave" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Opening Jump",
+  es = "Salto inicial",
+  fr = "Saut initial",
+  de = "Startsprung",
+  it = "Salto iniziale",
+  pt = "Salto inicial",
+  ja = "最初の跳躍",
+  zh_hans = "起跳",
+  zh_hant = "起跳",
+}
+effects = { tension = "+5", on = "VR.Event.Half_Start" }
+caps = ["own_total", "own_open"]

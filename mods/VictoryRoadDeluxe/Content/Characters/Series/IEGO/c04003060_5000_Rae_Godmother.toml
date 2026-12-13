@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · fire
 [[edit]]
-id = "c04003060_5000"  # Rae Godmother
+id = "VR.Character.Rae_Godmother@GO1_2"
 
-moves = [
-  { move = "who00800", level = 12 },                        # Ball Lightning
-  { move = "whs01550", level = 18 },                        # Triangle ZZ
-  { move = "who01010", level = 55 },                        # Swallow Counter
-  { move = "who01230", level = 67 },                        # Magmire
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00470", level = 1 },                         # Sirena
-]
+[edit.model]
+colours = { hair = "#D8D399", face = "#FFE1B2", iris = "#A68A6A", skin = "#FFE1B2" }
 
-[[edit.cards]]
-id = "c04003060_5000"  # MF/FW · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 217, control = 221, technique = 274, pressure = 228, physical = 189, intelligence = 227, agility = 158, freedom = 139 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04003060_5000"
-hair = "#D8D399"
-face = "#FFE1B2"
-iris = "#A68A6A"
-skin = "#FFE1B2"
+[edit.skills]
+techniques = {
+  "VR.Technique.Ball_Lightning" = 12,
+  "VR.Technique.Triangle_Zz" = 18,
+  "VR.Technique.Swallow_Counter" = 55,
+  "VR.Technique.Magmire" = 67,
+}
+spirit = { "VR.Keshin.Sirena" = 1 }

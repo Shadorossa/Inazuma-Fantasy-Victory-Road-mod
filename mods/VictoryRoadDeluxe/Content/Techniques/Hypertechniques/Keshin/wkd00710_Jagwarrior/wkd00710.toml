@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000710"
-model = "k000710"
-auras = ["wkd00710"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00710"
-kind = "armour"
-owner = 0x72801910
-source = { spirit = "wkd00710" }
-users = { characters = [0x72801910] }
+[[edit]]
+id = "VR.Keshin.Jagwarrior"
+points = { max = 190, technique_cost = 50, atk = 130 }
+effects = [
+  { move_speed = "+15%", on = "VR.Event.Block_Won", stack = { max = 1, seconds = 5 } },
+]

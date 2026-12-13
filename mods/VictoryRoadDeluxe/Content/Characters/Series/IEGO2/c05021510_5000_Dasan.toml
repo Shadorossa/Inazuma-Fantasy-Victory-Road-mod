@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "c05021510_5000"  # Dasan
+id = "VR.Character.Dasan@GO2_2"
 
-moves = [
-  { move = "whs02110", level = 15 },                        # Falling Planet
-  { move = "whs01690", level = 20 },                        # Dark Energy Star
-  { move = "who01160", level = 22 },                        # Burning Bomb
-  { move = "who00700", level = 27 },                        # Grand Slam
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00400", level = 1 },                         # Firebird
-]
+[edit.model]
+colours = { hair = "#604886", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
 
-[[edit.cards]]
-id = "c05021510_5000"  # FW/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 269, control = 242, technique = 204, pressure = 185, physical = 197, intelligence = 193, agility = 205, freedom = 182 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021510_5000"
-hair = "#604886"
-face = "#F8C89A"
-iris = "#000000"
-skin = "#F8C89A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Falling_Planet" = 15,
+  "VR.Technique.Dark_Energy_Star" = 20,
+  "VR.Technique.Burning_Bomb" = 22,
+  "VR.Technique.Grand_Slam" = 27,
+}
+spirit = { "VR.Keshin.Firebird" = 1 }

@@ -1,84 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie1_1300_bb"
 name_text = "team_ogre"
-series = "IE1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s41g001"
+stadium_fallback = "VR.Stadium.Ogre_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s41g001_0501.g4tx"
 shot_music = "auto"
-tactics = ["wht10020", "wht30130", "wht30120"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "s41g001", image = "ev_chronicle_img/ev_ch_s41g001_0501.g4tx", image_name = "ev_ch_s41g001_0501", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie1_1300"]
-roster = "exact"
+tactics = ["VR.Technique.Claymore", "VR.Technique.Dark_Thunder", "VR.Technique.Circular_Drive"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Ogre_Stadium", image = "ev_chronicle_img/ev_ch_s41g001_0501.g4tx", image_name = "ev_ch_s41g001_0501", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Team_Ogre"]
 description = 0
-formation = "active_team_formation"
-kit = "IE3_ogre"
-emblem = "em030029"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VR.Kit.Team_Ogre"
+emblem = "VR.Crest.Team_Ogre"
 skills = []
-stadium = "s41g001"
-
-[[add.member]]
-card = "c03033610"
-moves = { whk00680 = 1, whk00730 = 1, whk00700 = 1 }  # High Voltage, Needle Hammer, Electric Trap
-
-[[add.member]]
-slot = 2
-card = "c03033620"
-number = 2
-moves = { whd00540 = 1, whd00510 = 1, whd00340 = 1, whd00570 = 1 }  # Diabolical Cut, Mad Express, Volcano Cut, Ground Quake
-
-[[add.member]]
-slot = 1
-card = "c03033630"
-number = 3
-moves = { whd00570 = 1, who00510 = 1, whd00630 = 1, whd00380 = 1 }  # Ground Quake, Bewilder Blast, Power Charge, Sigma Zone
-
-[[add.member]]
-slot = 6
-card = "c03033640"
-number = 6
-moves = { who00600 = 1, whd00300 = 1, whs01400 = 1, whd00630 = 1 }  # Foul Offence 3, Gravitation, Doom Spear, Power Charge
-
-[[add.member]]
-card = "c03033650"
-number = 7
-moves = { whd00380 = 1, who00510 = 1, whd00630 = 1, whd00740 = 1 }  # Sigma Zone, Bewilder Blast, Power Charge, Runaway Train
-
-[[add.member]]
-slot = 10
-card = "c03033660"
-moves = { whs01400 = 1, whs01390 = 1, who00350 = 1, who00650 = 1, wap01001 = 1 }  # Doom Spear, Doom Rain, Foul Offence 2, Devil Ball, Burning Overdrive
-
-[[add.member]]
-slot = 3
-card = "c03033670"
-moves = { whd00630 = 1, whd00340 = 1, whd00740 = 1, whd00850 = 1 }  # Power Charge, Volcano Cut, Runaway Train, Jumbo Sandwich
-
-[[add.member]]
-slot = 9
-card = "c04018060"
-number = 9
-moves = { whs01580 = 1, whs01620 = 1, who00770 = 1, whs01390 = 1, wap01001 = 1 }  # Doom Dive Drive, Entropic Arrows, Pyroclastic, Doom Rain, Burning Overdrive
-
-[[add.member]]
-slot = 8
-card = "c03033690"
-number = 10
-captain = true
-moves = { whs01410 = 1, whs01400 = 1, who00480 = 1, who00600 = 1 }  # Doom Break, Doom Spear, Field of Force, Foul Offence 3
-
-[[add.member]]
-slot = 5
-card = "c03033700"
-number = 8
-moves = { whs01390 = 1, whd00300 = 1, who00510 = 1, who00480 = 1 }  # Doom Rain, Gravitation, Bewilder Blast, Field of Force
-
-[[add.member]]
-slot = 4
-card = "c03033710"
-moves = { whd00340 = 1, whd00630 = 1, who00040 = 1, who00600 = 1 }  # Volcano Cut, Power Charge, Illusory Ball, Foul Offence 3
+stadium = "VR.Stadium.Ogre_Stadium"
+captain = "VR.Character.Bash_Lancer@IE3"
+members = [
+  { card = "VR.Character.Lars_Luceafar@IE3", techniques = { "VR.Technique.High_Voltage" = 1, "VR.Technique.Needle_Hammer" = 1, "VR.Technique.Electric_Trap" = 1 } },
+  { card = "VR.Character.Lump_Trungus", slot = 2, number = 2, techniques = { "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Mad_Express" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Ground_Quake" = 1 } },
+  { card = "VR.Character.Bump_Trungus", slot = 1, number = 3, techniques = { "VR.Technique.Ground_Quake" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Sigma_Zone" = 1 } },
+  { card = "VR.Character.Oni_Triumvir", slot = 6, number = 6, techniques = { "VR.Technique.Foul_Offence_3" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Technique.Power_Charge" = 1 } },
+  { card = "VR.Character.Drachen_Gunther", number = 7, techniques = { "VR.Technique.Sigma_Zone" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Runaway_Train" = 1 } },
+  { card = "VR.Character.Mystral_Callous", slot = 10, techniques = { "VR.Technique.Doom_Spear" = 1, "VR.Technique.Doom_Rain" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Devil_Ball" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Radd_Ischer", slot = 3, techniques = { "VR.Technique.Power_Charge" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Runaway_Train" = 1, "VR.Technique.Jumbo_Sandwich" = 1 } },
+  { card = "VR.Character.Escavan_Malice", slot = 9, number = 9, techniques = { "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Entropic_Arrows" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Doom_Rain" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Bash_Lancer@IE3", slot = 8, number = 10, techniques = { "VR.Technique.Doom_Break" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Foul_Offence_3" = 1 } },
+  { card = "VR.Character.Ichabod_Stark", slot = 5, number = 8, techniques = { "VR.Technique.Doom_Rain" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Field_Of_Force" = 1 } },
+  { card = "VR.Character.Jynx_Jenkins", slot = 4, techniques = { "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Power_Charge" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Foul_Offence_3" = 1 } },
+]

@@ -1,87 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_ie2_04_bb"
 name_text = "neo_royal"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s33g001"
+stadium_fallback = "VR.Stadium.Seasoned_Royal_Academy"
 stadium_image = "ev_chronicle_img/ev_bb_s33g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "s33g001", image = "ev_chronicle_img/ev_bb_s33g001_01.g4tx", image_name = "ev_bb_s33g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Seasoned_Royal_Academy", image = "ev_chronicle_img/ev_bb_s33g001_01.g4tx", image_name = "ev_bb_s33g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_IE2_04"]
-roster = "exact"
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "legend_ie2_04_kit"
-emblem = "em520500"
-tactics = ["wht10040", "wht10090", "wht30280"]
+emblem = "VR.Crest.Neo_Royal"
+tactics = ["VR.Technique.Sideline_Spears", "VR.Technique.Three_Pronged_Attack", "VR.Technique.Royal_Runaround"]
 skills = []
-stadium = "s33g001"
-
-[[add.member]]
-card = "c02023610"
-moves = { whk00300 = 1, whk00020 = 1, whk00120 = 1, whk00310 = 1, wap01002 = 1 }  # Beast Fang, Power Shield, Full Power Shield, Drill Smasher, Keeper's Grit
-grades = [-1, 2, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c01000220"
-moves = { whd00320 = 1, whd00040 = 1, whs00280 = 1, whd00570 = 1, wap01003 = 1 }  # Supreme Spin, Earthquake, Reflect Buster, Ground Quake, Ironclad Guardian
-grades = [-1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02023640"
-moves = { whd00020 = 1, whd00390 = 1, whd00510 = 1, whd00180 = 1, wap01003 = 1 }  # Killer Slide, Double Cyclone, Mad Express, Harvest, Ironclad Guardian
-
-[[add.member]]
-card = "c02023630"
-moves = { whd00020 = 1, who00350 = 1, whd00220 = 1, who00010 = 1 }  # Killer Slide, Foul Offence 2, About Face, Clone Faker
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02023620"
-moves = { whd00070 = 1, whd00390 = 1, whs00320 = 1, whs00780 = 1 }  # Cyclone, Double Cyclone, Back Tornado, Double Tornado
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02023700"
-captain = true
-moves = { whs00870 = 1, who00350 = 1, whd00650 = 1, whd00020 = 1, wap01005 = 1 }  # Triple Boost, Foul Offence 2, Yo-Yo Ball, Killer Slide, Instant Burst
-grades = [-1, -1, -1, 2, -1, -1]
-
-[[add.member]]
-card = "c01000260"
-moves = { whd00020 = 1, who00350 = 1, whs00200 = 1, whs01040 = 1, wap01005 = 1 }  # Killer Slide, Foul Offence 2, Freeze Shot, Gladius Arch, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c01000280"
-moves = { who00320 = 1, who00010 = 1, whd00020 = 1, whs00080 = 1, wap01004 = 1 }  # Bubble Gum, Clone Faker, Killer Slide, Death Zone, Elemental Catalyst
-grades = [-1, 1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c01000290"
-number = 9
-moves = { whd00020 = 1, whd00390 = 1, whs00640 = 1, whs00040 = 1, wap01001 = 1 }  # Killer Slide, Double Cyclone, Double Wrath Shot, Wrath Shot, Burning Overdrive
-grades = [-1, -1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c01000300"
-number = 10
-moves = { who00040 = 1, whs00020 = 1, who00480 = 1, whs00080 = 1, wap01004 = 1 }  # Illusory Ball, Twin Boost, Field of Force, Death Zone, Elemental Catalyst
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 10
-card = "c02023710"
-moves = { whs00610 = 1, who00500 = 1, whs00400 = 1, whs00080 = 1, wap01001 = 1 }  # Emperor Penguin No. 1, Heel Drop, Emperor Penguin No. 2, Death Zone, Burning Overdrive
-grades = [-1, -1, 2, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11801020"
-number = 0
+stadium = "VR.Stadium.Seasoned_Royal_Academy"
+captain = "VR.Character.Caleb_Stonewall@IE2"
+members = [
+  { card = "VR.Character.Joseph_King@IE2", techniques = { "VR.Technique.Beast_Fang" = 1, "VR.Technique.Power_Shield" = { level = 1, grade = 2 }, "VR.Technique.Full_Power_Shield" = { level = 1, grade = 2 }, "VR.Technique.Drill_Smasher" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Peter_Drent@IE1", techniques = { "VR.Technique.Supreme_Spin" = 1, "VR.Technique.Earthquake" = { level = 1, grade = 1 }, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Argie_Bargie", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Mad_Express" = 1, "VR.Technique.Harvest" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Blade_Healen", techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 1 }, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Clone_Faker" = 1 } },
+  { card = "VR.Character.Rowan_Beltzer", techniques = { "VR.Technique.Cyclone" = { level = 1, grade = 1 }, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Back_Tornado" = 1, "VR.Technique.Double_Tornado" = 1 } },
+  { card = "VR.Character.Caleb_Stonewall@IE2", techniques = { "VR.Technique.Triple_Boost" = 1, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Killer_Slide" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Herman_Waldon@IE1", techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 1 }, "VR.Technique.Foul_Offence_2" = 1, "VR.Technique.Freeze_Shot" = 1, "VR.Technique.Gladius_Arch" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Derek_Swing@IE1", techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Clone_Faker" = { level = 1, grade = 1 }, "VR.Technique.Killer_Slide" = { level = 1, grade = 1 }, "VR.Technique.Death_Zone" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Daniel_Hatch@IE1", slot = 9, number = 9, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Double_Wrath_Shot" = 1, "VR.Technique.Wrath_Shot" = { level = 1, grade = 1 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Jude_Sharp@IE1", slot = 8, number = 10, techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }, "VR.Technique.Twin_Boost" = { level = 1, grade = 1 }, "VR.Technique.Field_Of_Force" = 1, "VR.Technique.Death_Zone" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.David_Samford@IE2", slot = 10, techniques = { "VR.Technique.Emperor_Penguin_No_1" = 1, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Emperor_Penguin_No_2" = { level = 1, grade = 2 }, "VR.Technique.Death_Zone" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Ray_Dark@IE1", slot = 19, number = 0 },
+]

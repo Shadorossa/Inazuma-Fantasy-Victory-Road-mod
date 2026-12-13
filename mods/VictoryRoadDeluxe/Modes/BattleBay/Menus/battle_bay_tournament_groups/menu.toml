@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The overlay's layers below join the top menu's layer group with the default flags: the menu opens and closes them,
 # the graft keeps them hidden until it draws them (VRFW.paint.hidden). Opened by hand outside the group, an open one was
@@ -56,15 +55,15 @@ add_commands = [
     { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_ENTER", command = "CMD_ENTER" },
     { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
     { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_BACK", command = "CMD_BACK" },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0xFF21828B },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x8091F091 },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0xB0456789 },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0x630D857A },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0xD3DFA332 },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = 0xD6DD10DA },
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = 0x6D31324E },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_tournament_prev" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.battle_bay_tournament_next" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_left" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_right" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_up" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_down" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_click" },
     # the League hub's «Simular» (victoryroaddeluxe_battle_bay_league_sim): Y, as the career's next match
-    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xB688A9E1 },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_league_sim" },
 ]
 
 [[VRFW.MenuPatch]]
@@ -187,7 +186,7 @@ priority = 552
 name = "victoryroaddeluxe_battle_bay_tournament_opts_locator"
 from = "win05_17_sub_list_locator_lr"
 set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/10_win/win05/win05_17/win05_17.g4pkm" }, values = { 1 = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm" } }]
-copy = [{ parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -1906936314, 2 = 2003145093, 4 = 2 } }]
+copy = [{ parameter = "NullLayerName", match = { 3 = "win05_08_sub_list_item_lr", 4 = 1 }, values = { 1 = "list04", 2 = "_list04", 4 = 2 } }]
 
 # the league's options have FOUR rows (+ «Sin selecciones nacionales»): a 4-row copy of win05_17.
 [[VRFW.MenuObject]]
@@ -195,8 +194,8 @@ name = "victoryroaddeluxe_battle_bay_tournament_opts4_locator"
 from = "win05_17_sub_list_locator_lr"
 set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/10_win/win05/win05_17/win05_17.g4pkm" }, values = { 1 = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm" } }]
 copy = [
-    { parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -1906936314, 2 = 2003145093, 4 = 2 } },
-    { parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -112114032, 2 = 6463763, 4 = 3 } },
+    { parameter = "NullLayerName", match = { 3 = "win05_08_sub_list_item_lr", 4 = 1 }, values = { 1 = "list04", 2 = "_list04", 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = "win05_08_sub_list_item_lr", 4 = 1 }, values = { 1 = "list05", 2 = "_list05", 4 = 3 } },
 ]
 
 [[VRFW.MenuObject]]
@@ -220,11 +219,11 @@ from = "vs11_02_next_enemy_telop_on_loading"
 set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/107_vs/vs11/vs11_02/vs11_02.g4pkm" }, values = { 1 = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm" } }]
 add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/107_vs/vs11/vs11_02/vs11_02.g4tx"] }]
 copy = [
-    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -1368342511, 2 = -1368342511, 4 = 7 } },
-    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -646451065, 2 = -646451065, 4 = 8 } },
-    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -1179616926, 2 = -1179616926, 4 = 9 } },
-    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -826848780, 2 = -826848780, 4 = 10 } },
-    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = 1472075854, 2 = 1472075854, 4 = 11 } },
+    { parameter = "NullLayerName", match = { 3 = "vs01_43_enjoy_team_select_emblem_icon", 4 = 6 }, values = { 1 = "_atc_list08", 2 = "_atc_list08", 4 = 7 } },
+    { parameter = "NullLayerName", match = { 3 = "vs01_43_enjoy_team_select_emblem_icon", 4 = 6 }, values = { 1 = "_atc_list09", 2 = "_atc_list09", 4 = 8 } },
+    { parameter = "NullLayerName", match = { 3 = "vs01_43_enjoy_team_select_emblem_icon", 4 = 6 }, values = { 1 = "_atc_list10", 2 = "_atc_list10", 4 = 9 } },
+    { parameter = "NullLayerName", match = { 3 = "vs01_43_enjoy_team_select_emblem_icon", 4 = 6 }, values = { 1 = "_atc_list11", 2 = "_atc_list11", 4 = 10 } },
+    { parameter = "NullLayerName", match = { 3 = "vs01_43_enjoy_team_select_emblem_icon", 4 = 6 }, values = { 1 = "_atc_list12", 2 = "_atc_list12", 4 = 11 } },
 ]
 
 [[VRFW.MenuLayout]]

@@ -2,11 +2,19 @@
 # card's place (card_place.lua, @CARD@) and the aura model in the middle (keshin_skill_model.lua, @MODEL@): which aura
 # moves show their model, where it stands and how long the focus rests before it is built.
 
+names = ["stand", "body_stand"]
+
 # The narrow list (owner 2026-12-04 layout «A», 2026-12-05 on every tab): the tab bar (with its title and Z / C keys),
 # the list, its rows, the cursor and the empty-list mark are drawn at `scale`, so the model has the middle of the screen
 # and the list's 18 rows (Keshin/Menus/ability_list_rows.toml) reach down to the button guide.
 # Owner 2026-12-06 (sketch approved, then «un poco más bajo, una fila menos solo»): the type section (tab strip and the
 # «L1 · Keshin · R1» header) goes up and the list starts one row higher, showing one row more ([layout.strip], `lift`).
+# The move facts every block reads (skill_info.lua, VictoryRoadDeluxe.skill_info): the CMND_GET_SOCCER_SKILL_INFO field
+# numbers by name, and the field `kind` value of an aura move (the retail list's test before its aura windows).
+[skill_info]
+aura_category = 8
+fields = { name = 4, desc = 5, power = 6, element = 7, kind = 9, aura = 13, growth = 16, chara = 17, effect = 22 }
+
 [layout]
 # The share of the retail size the left block is drawn at (names, element, «E n» and price shrink with it, nothing cut).
 scale = 0.66
@@ -176,7 +184,7 @@ text = "_text_area01"
 # only its «Usuarios» page): every aura card fill of a listed kind is asked for `page` (the fill's page argument, so the
 # V key's page turn shows the same page), then its page dots `dots` and the page key's guide layer `guide` («V/Y
 # Habilidad pasiva», «Usuarios») are hidden. `test` = the retail aura-type test (a global of the screen's script) on
-# CMND_GET_SOCCER_SKILL_INFO field 13 of an aura move (field 9 = `aura_category`); `layer` = the kind's card. Every
+# the aura type of an aura move ([skill_info]); `layer` = the kind's card. Every
 # listed kind draws its technique page in the one «Supertécnica» box under the band ([card.technique], [card.top]);
 # `technique` = the fill's page is another one, so the technique page is shown again after it (miximax); `body` =
 # false: nothing is left on the card body, its plate is hidden while the band floats and the box under the card
@@ -192,7 +200,6 @@ text = "_text_area01"
 # miximax card ([card.fallback]: the game's mode change card is not on this screen), so its kind is the miximax one,
 # «Usuarios» page and all, with its own box title and bars.
 [card.single_page]
-aura_category = 8
 guide = "team00_40_change_page_guide"
 dots = ["_pos_list01", "_pos_list02"]
 kinds = [{ test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false },
@@ -317,15 +324,17 @@ width = 832
 styles = [{ style = "fs_26_w_cc_2d1_001", line = 33 }, { style = "fs_22_w_cc_2d1_001", line = 28 }]
 ellipsis = "…"
 
-# «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png; effects_box.lua): on the card of an awakening
-# (retail aura test `test`) while the name band floats, a box (layer `layer`, a copy of the passive box's card with its
-# plate, Keshin/Menus/passive_box.toml) `width` px wide, its bottom `gap` px over the card's plate ([card.banner]
-# plate_top), `pad` px (x, y) inside: its title `title` on the card's title row (joint `title_page`, placed at
+# «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png; effects_box.lua) and «Efectos del Miximax»
+# (owner 2026-12-09): on the card of an awakening or a miximax (`boxes`) while the name band floats, a box (layer
+# `layer`, a copy of the passive box's card with its plate, Keshin/Menus/passive_box.toml) `width` px wide, its bottom
+# `gap` px over the card's plate ([card.banner] plate_top), `pad` px (x, y) inside: its box's title on the card's title row (joint `title_page`, placed at
 # `title_row` = x, and y under the box's top; `title_height` px), then one line per effect ([card.effects.lines]). The
-# box is as tall as its title, its lines and its pads (owner 2026-12-08: «que no se corte el texto»).
+# box is as tall as its title, its lines and its pads (owner 2026-12-08: «que no se corte el texto»), plus `plate_trim`
+# px: the plate draws inside the size it gets (owner shot 2026-12-10: 224 px given, about 200 px seen, about 11 px off
+# each end), so the last line keeps a margin over the box's bottom edge.
 # The effects: CMND_VRFW_RULE_EFFECTS(awakening), the behaviour rules that name it in `running` (the actor runs it,
 # side "actor") or `rival.running` (side "rival"); those rules hold with Furor on or off (owner 2026-12-08,
-# Spirit/Rules/Behaviours/awakening_effects.toml). `rows`: the (trigger, effect, side) of a rule effect a line shows,
+# Awakening/awakening_effects.toml). `rows`: the (trigger, effect, side) of a rule effect a line shows,
 # its name `text` (a text key), `kind_text` when the rule names move kinds (`{kind}` = the game's name of the kind),
 # `stat` = the name is the game's stat name of the changed stat; its value a multiplier shown as a percent (text
 # `percent`), `add` = an added amount; `lower` = a lower value helps the player; its icon (owner 2026-12-08: «Y para
@@ -339,14 +348,13 @@ ellipsis = "…"
 # MENU_DEF.GetStatusParamIconName(type).
 [card.effects]
 layer = "victoryroaddeluxe_awakening_effects"
-test = "IsAuraSkillAwakeningPower"
-title = "VictoryRoadDeluxe.AwakeningEffectsTitle"
 title_page = "_pos_page01"
 title_row = [-440, -12]
 title_height = 40
 width = 576
 gap = 16
 pad = [20, 12]
+plate_trim = 12
 percent = "VictoryRoadDeluxe.AwakeningEffectPercent"
 seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds"
 separator = " · "
@@ -367,16 +375,26 @@ rows = [
 
 # The box's lines (owner 2026-12-08 «Con iconos»): one layer per line (`layers`, the box's most lines;
 # Keshin/Menus/passive_box.toml), each a copy of the box's card without its plate showing only its page joints `pages`,
-# the icon quad `node` and the text node of `text`: one line `line` px high, its top left at the box's content left
-# `left` (card px), under the title. The icon `size` px square on the line's left, centred on it, drawing sprite slot
-# `slot`; the text `gap` px right of it in style `style`, its page joint scaled down to fit the box's inner width less
-# `margin` px (never under `min_scale`; owner 2026-12-08: nothing cut). The text node: `text` placed by its page joint
-# `page` (`at` its top left there, `box` its layout box: it draws vertically centred on it).
+# the icon quad `node` and the text node of `text`: `line` px per row, its top left at the box's content left `left`
+# (card px), under the title. The icon `size` px square on the line's left, centred on its first row, drawing sprite
+# slot `slot`; the text `gap` px right of it in style `style` (the box's one text size, owner 2026-12-10: never shrunk),
+# at most the box's inner width less `margin` px wide: a longer line wraps by words onto at most `rows` rows (its value
+# stays on the last row) and the box grows by those rows. The text node: `text` placed by its page joint `page` (`at`
+# its layout box's top left there, `box` its size); a text draws centred on its layout box (as the top card's
+# description), so the joint puts the box's centre on the middle of the line's rows.
 # Atlases (resources of the menu, Keshin/Menus/passive_box.toml): a stat's icon from `common` (the game's common
 # icons), an element's too (`elements`, element 1..4; the element rows show the element of the player the card's
 # model shows, the slot holder else the captain, [model.kinds.awakening]; none known, no icon); a position icon from
 # `position_atlas` (`positions` in category order: the player cards' FW, MF, DF, GK icons of the game, icon_cmd_position,
 # letters per language); a team buff icon from `buff`. Sprites are sent after the layer shows.
+# The boxes (owner 2026-12-09: the miximax gets the same box): the first entry whose retail aura test `test` (a global
+# of the screen's script) passes on the shown move's aura type shows, titled `title`; `source` = what it lists
+# (`awakening`: the rule effects and the furor row; `miximax`: the stat gains of [card.effects.miximax], then the rule
+# effects). The mode change fills the miximax card but is not a miximax (IsAuraSkillMixiMax is false for it).
+boxes = [
+  { test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", source = "awakening" },
+  { test = "IsAuraSkillMixiMax", title = "VictoryRoadDeluxe.MiximaxEffectsTitle", source = "miximax" }]
+
 [card.effects.lines]
 layers = ["victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2",
   "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4",
@@ -385,15 +403,15 @@ layers = ["victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakeni
   "victoryroaddeluxe_awakening_effect_row_9"]
 pages = ["_pos_page02", "_pos_page03"]
 left = -440
-line = 34
+line = 40
+rows = 2
 node = "_passive_teambuff_icon_dmy01"
 slot = "passive_teambuff_icon_dmy01"
 size = 30
 gap = 8
 margin = 12
-min_scale = 0.5
 text = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
-style = "fs_22_w_lc_2d0_001"
+style = "fs_26_w_lc_2d0_001"
 common = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
 position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx"
 buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"
@@ -404,6 +422,16 @@ positions = ["icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03"
 # awakenings.lua, part of the furor system, not a rule): shown on that awakening only while option `option` is on, from
 # the script's config (mod `mod`, keys `aura` and `value`), as an added amount; its icon the team buff icon `buff` (TP
 # recovery 38: a gauge filled, the closest game icon).
+# The miximax box's stat lines: CMND_VICTORYROADDELUXE_MIXIMAX_GAINS answers the gains in engine stat order (`stats`,
+# VRFW.character.stats INDEX; "" = speed, the game's retired stat: not shown); a stat of [card.effects] `stats` takes
+# the game's name and icon, another its text in `names` (luck: the training's word). Its max PE line: text `pe`,
+# team buff icon `pe_buff` (TP recovery 38, as the furor gauge).
+[card.effects.miximax]
+stats = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility", "", "luck"]
+names = { luck = "VictoryRoadDeluxe.TrainingLuck" }
+pe = "VictoryRoadDeluxe.MiximaxEffectMaxPe"
+pe_buff = "icon_teambuff38"
+
 [card.effects.furor]
 option = "VictoryRoadDeluxe.furor"
 mod = "VictoryRoadDeluxe"
@@ -413,11 +441,9 @@ text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave"
 buff = "icon_teambuff38"
 
 [model]
-# CMND_GET_SOCCER_SKILL_INFO field 9 of an aura move (the retail list's test before its aura windows).
-aura_category = 8
-# Steps the focus rests on a move whose model is not cached before it is built (scrolling through the list builds
-# nothing); a cached model (the focused move's neighbours are preloaded) shows the next step.
-settle_steps = 12
+# Seconds the focus rests on a move whose model is not cached before it is built (scrolling through the list builds
+# nothing); a cached model (the focused move's neighbours are preloaded) shows the next step. (Was 12 frames at 60 fps.)
+settle_seconds = 0.2
 # The model cache (owner 2026-12-06: «Sí, precarga», 2-3 models more in memory on this screen): one model layer each
 # (Keshin/Menus/skill_model.toml adds them; the capacity is their count). The focused move's model and its two
 # neighbours' (the rows above and below it) are kept; a new model reuses the least recently shown layer outside them.
@@ -432,10 +458,11 @@ park = [0.0, -100.0, 0.0]
 reveal_scale = 0.001
 # A strict kind's model ([model.kinds] `strict`; owner 2026-12-08: «nunca la pose por defecto», hidden while it loads,
 # then a short fade-in): it stays hidden until its own clip is confirmed playing and its loop's box is in the bounds
-# cache, then fades in over `fade_steps` steps (CMND_SET_LAYER_MODEL_ALPHA on its layer) after its full-size place. Its
-# clip is sent again once at half `play_wait_steps`; unconfirmed after them (or its loop's pack failed) it stays hidden.
-fade_steps = 8
-play_wait_steps = 60
+# cache, then fades in over `fade_seconds` (CMND_SET_LAYER_MODEL_ALPHA on its layer) after its full-size place. Its
+# clip is sent again once at half `play_wait_seconds`; unconfirmed after them (or its loop's pack failed) it stays
+# hidden. (Were 8 and 60 frames at 60 fps.)
+fade_seconds = 0.133
+play_wait_seconds = 1.0
 # One framing rule for every model (owner 2026-12-08, «Hay keshins muy pequeños y otros muy grandes … Guiverno blanco
 # … la cola debería estar pegada el final al borde de la pantalla»; rule of Scratch/keshinfit/informe.md approved with
 # the floor at the screen's edge). A model is framed by the shape it fills over every frame of the clip it plays (its
@@ -493,12 +520,12 @@ screen_centre = [960, 540]
 # kind may show a player built from body parts (a character whose model file has no bounds), fitted by his height and
 # playing this body clip; without it such a character shows nothing. `speed`: the rate the kind's clips play at (1 =
 # the clips' own speed; owner 2026-12-06: keshin and totem at half speed); without it the clips play at their own speed.
-# `strict`: the kind's model shows only playing its own clip, sized and faded in ([model] fade_steps; owner 2026-12-08,
+# `strict`: the kind's model shows only playing its own clip, sized and faded in ([model] fade_seconds; owner 2026-12-08,
 # Keshin tab only).
 [model.kinds.keshin]
 test = "IsAuraSkillKeshin"
 strict = true
-stand = { crc = "化身立ち1L" }
+stand = "化身立ち1L"
 speed = 0.5
 
 # The soul beast (the aura's character), as the old B10 screen showed it: its model's own first motion.
@@ -510,7 +537,7 @@ speed = 0.5
 # player built from body parts plays the body stand clip; a character with a model of its own its first motion.
 [model.kinds.miximax]
 test = "IsAuraSkillMixiMax"
-body_stand = { crc = "立ち1L" }
+body_stand = "立ち1L"
 
 # The mode change (owner 2026-12-05): the player who owns it (the aura's character) in his mode form, the card the
 # game's character/chara_mode_change pairs turn him into (e.g. Abel Eden into «Divinity Unleashed», c90800170), read by
@@ -518,11 +545,11 @@ body_stand = { crc = "立ち1L" }
 [model.kinds.mode_change]
 test = "IsAuraSkillModeChange"
 shows = "form"
-body_stand = { crc = "立ち1L" }
+body_stand = "立ち1L"
 
 # The awakening (owner 2026-12-06, option B1): the player who carries it in his Spirit or Mix slot (read by
 # CMND_VICTORYROADDELUXE_SLOT_HOLDER, Spirit/Scripts/spirit_slots.lua); nobody carries it (`fallback = "captain"`): the
-# active team's captain, else its first starter ([model.team]). He stands in the body stand clip and wears the
+# active team's captain, else its first player (VRFW.team.captain). He stands in the body stand clip and wears the
 # awakening's look (`look`, [model.look]): the coloured flames the match plays on that awakening, no body layer. He
 # wears the active team's kit (`kit = "team"`, owner 2026-12-06: «el jugador debe portar la equipación
 # correspondiente al equipo»), dressed as the player page dresses him ([model.team]).
@@ -532,7 +559,7 @@ shows = "holder"
 fallback = "captain"
 look = true
 kit = "team"
-body_stand = { crc = "立ち1L" }
+body_stand = "立ち1L"
 
 # The keshin's armour on Y (owner 2026-12-07: «En la pestaña de keshin, al pulsar Y debe mostrarse el modelo de la
 # armadura de ese keshin en vez del keshin, alternando»; choice a): on a move of kind `kind`, Y (input action
@@ -556,7 +583,7 @@ form = 2
 kit = "team"
 glyph = "VictoryRoadDeluxe.KeshinArmourKey"
 order = 210
-body_stand = { crc = "立ち1L" }
+body_stand = "立ち1L"
 
 # An awakening's look on its model (owner 2026-12-06, option B1: «solo las llamas de color»): the character effect
 # trigger the match plays on that awakening for the player's element (CMND_VRFW_AWAKENING_LOOK: VictoryRoadDeluxe's
@@ -575,18 +602,12 @@ root_bone = "c_global_0_0"
 scale_with_model = true
 sections = { first = "", loop = "loop", last = "", mode = 1 }
 
-# The active team's members (the team dock's set, CMND_GET_VS_USE_TEAM_SET): `slots` member slots of a team set,
-# positions 0 to `last_starter` are on the pitch, CMND_GET_TEAM_SET_INFO field `captain_field` (set, 0, field, card
-# handle) answers whether a card is the captain (retail IsCaptainChara). The kit of a kind with `kit = "team"`: the
-# set's uniform (field `kit_field`), plus look flag `keeper_flag` (keeper shirt) for a starter in the formation's
+# The active team (VRFW.team.active: its captain, else its first player, and its uniform). The kit of a kind with
+# `kit = "team"`: the team's uniform, plus look flag `keeper_flag` (keeper shirt) for a starter in the formation's
 # goalkeeper place (VRFW.team_starter_keeper), for anyone else when his best position (retail
 # GetSoccerCharaBestPositionTypeByStHdl) is `keeper_position`, and `captain_flag` (captain's band) for the captain, as
 # the player page passes them to SetupCharaModel.
 [model.team]
-slots = 29
-last_starter = 10
-captain_field = 8
-kit_field = 7
 keeper_position = 1
 keeper_flag = 2
 captain_flag = 8
@@ -598,14 +619,13 @@ captain_flag = 8
 # while it shows (card_place.lua). Places in the card's own px, y up from its centre (the plate's top at 190): `title`
 # = the title row's top left; `icon` and `icon_base` = the buff icon and its base ([x, side]), left of the text, their
 # tops on the first line's top. Compact panel (owner 2026-12-06): 576 px wide, 16 px under the box above.
-# Only aura moves (`aura_category` = [model]'s).
+# Only aura moves ([skill_info] aura_category).
 # A content-sized plate (owner 2026-12-07: «margen inferior igual al superior»): the plate sprite (Keshin/Images/
 # skill_panel) draws its body `inset` px inside its quad on every side, so the quad is as high as the content (from
 # the plate's top `top`, the `_fs_win_base01` joint of team00_30's skeleton, which NODE_SIZE keeps, down to the last
 # text line, the buff icon or the reel's grid) plus `margin` px of body under it (the same as over the title: its
 # letters start about 10 px under the body's top on the owner's shot) plus the bottom inset.
 [passive]
-aura_category = 8
 gap = 16
 top = 190
 inset = 20
@@ -765,8 +785,11 @@ value_fit = { lines = 3, ellipsis = "…", styles = [{ style = "fs_22_w_cc_2d0_0
 # («Cuaderno de evolución definitiva»), else the raise item («Mejora de supertécnica»)
 # (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `item`).
 # Right of the icon, `count_gap` px after it and centred on its middle, how many of it the level-up takes (owner
-# 2026-12-08: CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `cost`, the number the skill board spends: the
-# [config.hissatsu_levels] thresholds for the raise item); a level that takes one item shows the icon alone. The
+# 2026-12-13, per player): on the skill board's pickers the level after the player's grade shows what the board would
+# take from him, the uses his move still misses (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT with his uses); every
+# other level shows the raise item's uses from threshold to threshold of [config.hissatsu_levels]
+# (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `cost`: 10 / 15 / 25 / 70); a level that takes one item shows the icon
+# alone. The
 # number: text node `count.text` placed by its page joint `count.page` (`at` its top left there, `box` its layout box:
 # it draws vertically centred on it), in style `count_style`; the icon and the number centred together in the rectangle.
 [levels.icon]

@@ -1,104 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go1_0400"
-key = "evt_te_796170"
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_040_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00780 = 1, whk00770 = 47, whk00840 = 60 }  # Whip Crack, Close Counter, Shot Stopper
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 1, whd00800 = 35, who00800 = 60 }  # Grand Slam, Killer Whale, Ball Lightning
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00850 = 22, whd00740 = 30, whd00890 = 42 }  # Jumbo Sandwich, Runaway Train, Great Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 26, who00730 = 31, whd00840 = 56 }  # Whirlpool, Hey Presto, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { who00700 = 1, who00670 = 22, who00750 = 43, whd00790 = 60 }  # Grand Slam, Pyrokinetic, Frosticle, Ozone Flayer
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 1, who00770 = 56 }  # Grand Slam, Pyroclastic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 1, whd00810 = 35, who00810 = 62 }  # Grand Slam, Pancake Defence, Dance on Air
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 1, who00700 = 5, whs01550 = 52 }  # Headbanger, Grand Slam, Triangle ZZ
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 1, who00700 = 19, who00670 = 27 }  # Headbanger, Grand Slam, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 1, who00700 = 19, who00690 = 56 }  # Headbanger, Grand Slam, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 5
-moves = { whs01520 = 1, who00670 = 27, whs00510 = 58 }  # Headbanger, Pyrokinetic, Meteor Blade
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00780 = 1, whk00770 = 52 }  # Whip Crack, Close Counter
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 1, whd00850 = 32 }  # Thief's Eye, Jumbo Sandwich
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00770 = 1, whd00780 = 35, whs01620 = 60 }  # Thief's Eye, Cyclone Sprint, Entropic Arrows
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00700 = 19, whd00890 = 27, whd00840 = 56 }  # Grand Slam, Great Wall, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01520 = 1, who00700 = 24, whd00870 = 58 }  # Headbanger, Grand Slam, Solar Surprise
-
-[[edit]]
-id = "cro_go_story_fbtl_cro04_040_010"
-
-[[edit.member]]
-slot = 4
-patch = true
-moves = { who00700 = 1, who00670 = 22, who00750 = 43, whd00790 = 60 }  # Grand Slam, Pyrokinetic, Frosticle, Ozone Flayer
-aura = "wks00120"
+based_on = "VR.Team.Milky_Way_Charter"
+changes = [
+  { card = "VR.Character.Starbuck_Rogers", level = "+0", techniques = { "VR.Technique.Whip_Crack" = 1, "VR.Technique.Close_Counter" = 47, "VR.Technique.Shot_Stopper" = 60 } },
+  { card = "VR.Character.Scotty_O_Brien", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Killer_Whale" = 35, "VR.Technique.Ball_Lightning" = 60 } },
+  { card = "VR.Character.Worff_Chewback", level = "+0", techniques = { "VR.Technique.Jumbo_Sandwich" = 22, "VR.Technique.Runaway_Train" = 30, "VR.Technique.Great_Wall" = 42 } },
+  { card = "VR.Character.Dart_H_Cylon", level = "+0", techniques = { "VR.Technique.Whirlpool" = 26, "VR.Technique.Hey_Presto" = 31, "VR.Technique.Spatial_Portal" = 56 } },
+  { card = "VR.Character.Zaphod_Riker@GO1", level = "+4", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Pyrokinetic" = 22, "VR.Technique.Frosticle" = 43, "VR.Technique.Ozone_Flayer" = 60 }, spirit = "VR.Keshin.Thunderbird" },
+  { card = "VR.Character.Billy_Lee_Adarma", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Pyroclastic" = 56 } },
+  { card = "VR.Character.Cyber_Dalekman", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 1, "VR.Technique.Pancake_Defence" = 35, "VR.Technique.Dance_On_Air" = 62 } },
+  { card = "VR.Character.Jimmy_Kyrk", level = "+0", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 5, "VR.Technique.Triangle_Zz" = 52 } },
+  { card = "VR.Character.Lucas_Skywalk", level = "+0", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 19, "VR.Technique.Pyrokinetic" = 27 } },
+  { card = "VR.Character.Harkness_Torchwood", level = "+0", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 19, "VR.Technique.Big_Ball_Trick" = 56 } },
+  { card = "VR.Character.Jean_Luc_Janeway", level = "+5", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Pyrokinetic" = 27, "VR.Technique.Meteor_Blade" = 58 } },
+  { card = "VR.Character.Wesley_Sheridan", level = "+0", techniques = { "VR.Technique.Whip_Crack" = 1, "VR.Technique.Close_Counter" = 52 } },
+  { card = "VR.Character.Sithri_Peon", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Jumbo_Sandwich" = 32 } },
+  { card = "VR.Character.Isaac_Binks", level = "+0", techniques = { "VR.Technique.Thiefs_Eye" = 1, "VR.Technique.Cyclone_Sprint" = 35, "VR.Technique.Entropic_Arrows" = 60 } },
+  { card = "VR.Character.Carl_Rissian", level = "+0", techniques = { "VR.Technique.Grand_Slam" = 19, "VR.Technique.Great_Wall" = 27, "VR.Technique.Spatial_Portal" = 56 } },
+  { card = "VR.Character.Robert_Affett", level = "+0", techniques = { "VR.Technique.Headbanger" = 1, "VR.Technique.Grand_Slam" = 24, "VR.Technique.Solar_Surprise" = 58 } },
+]

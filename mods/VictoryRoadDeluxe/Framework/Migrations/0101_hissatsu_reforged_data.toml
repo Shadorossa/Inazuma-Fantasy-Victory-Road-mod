@@ -1,5 +1,4 @@
 type = "VRFW.Framework.Migration"
-schema = 1
 # Hissatsu numbers start at 101 so the parts of VictoryRoadDeluxe never share a migration number.
 number = 101
 id = "VictoryRoadDeluxe.hissatsu_reforged_data"
@@ -20,7 +19,7 @@ from = "HissatsuReforged"
 to = "VictoryRoadDeluxe"
 if_target = "keep_target"
 
-# The evolved moves took plain names: the grade is data of their evolution now (Content/Techniques/Rules/Evolutions).
+# The evolved moves took plain names: the grade is data of their evolution now (the moves' <move>.evolutions.toml files).
 [[VRFW.Framework.MigrationStep]]
 kind = "rename_id_keep_number"
 space = "all"

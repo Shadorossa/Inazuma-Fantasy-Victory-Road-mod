@@ -1,0 +1,54 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+language = "none"
+
+[[add]]
+id = "Dough_Ray_Me_Fireworks"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Dough_Ray_Me"
+growth_type = "plus_x"
+order = 32
+name_text = 0x25BA242A
+description_text = 0x702CF678
+manual = true
+event = "ev60_95130"
+telop = "none"
+power = { min = 75, max = 480 }
+tp = 75
+name = {
+  en = "Dough Ray Me (Fireworks)",
+  es = "Tiro amasado (fuegos artificiales)",
+  fr = "Tir pétri (feu d'artifice)",
+  de = "Eierkuchen-Knaller (Feuerwerk)",
+  it = "Tiro Impastato (Fuochi d'artificio)",
+  pt = "Bolinho de Chuva (Fogos)",
+  ja = "やきもちスクリュー（花火）",
+  zh_hans = "烤年糕螺旋（烟花）",
+  zh_hant = "烤麻糬螺旋（煙火）",
+}
+description = {
+  en = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  es = "El Tiro amasado en versión de\nfestival, entre fuegos artificiales.",
+  fr = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  de = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  it = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  pt = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  ja = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  zh_hans = "The Dough Ray Me in its festival\nversion, among fireworks.",
+  zh_hant = "The Dough Ray Me in its festival\nversion, among fireworks.",
+}
+
+# Dough Ray Me (Fireworks) whs95130 / ev60_95130 (Cross ev60_91003): retail Dough Ray Me's ev60022400
+# flash ring: orange in Cross (white in retail)
+[add.effect]
+object = "ev60022400"
+id = "ev60951300"
+events = []
+
+[add.effect.colors]
+MA_c00_aura_tamaY_02 = { color = [0.0126, 0.0045, 0.0045] }
+MA_flash_ring_ALP1 = { color = [1.0, 0.7038, 0.0] }
+
+[[add.event_effect]]
+object = "Effects/ev60951301/ev60951301.objbin"
+cuts = ["c0100", "c0200", "c0300", "c0400"]

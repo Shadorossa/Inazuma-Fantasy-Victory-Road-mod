@@ -8,7 +8,7 @@ VictoryRoadDeluxe.battle_bay_tournament.START_BTN = @crc:cmn03_05_cmn_button_b_g
 VictoryRoadDeluxe.battle_bay_tournament.GRID_MENU = @crc:enjoy_team_select_menu@
 VictoryRoadDeluxe.battle_bay_tournament_grid = { co = nil, frames = 0, fmt = 0, size = 16, filter = 0, double = 0, national = 0,
   -- the Tournament script's state feed (battle_bay_tournament.lua STATE_FEED): news of armed / configured / pending / failed
-  STATE_FEED = "VRFW.feed:VictoryRoadDeluxe.battle_bay_tournament_state" }
+  STATE_FEED = "VictoryRoadDeluxe.battle_bay_tournament_state" }
 -- The group-stage menu never belongs over this grid
 VictoryRoadDeluxe.battle_bay_tournament.GROUPS_MENU = @crc:victoryroaddeluxe_battle_bay_groups_menu@
 -- Option rows per mode, top to bottom, and the start button's text key.
@@ -561,9 +561,9 @@ do
       -- Refresh the tournament state for the decides (scripts may be busy then)
       G.frames = G.frames + 1
       if G.listening == nil then
-        G.listening = VRFW.menu_event.on(G.STATE_FEED, 0, "VictoryRoadDeluxe.battle_bay_tournament_grid", function()
+        G.listening = VRFW.menu_event.listen(G.STATE_FEED, "VictoryRoadDeluxe.battle_bay_tournament_grid", function()
           G.stale = true
-        end) == true
+        end)
       end
       local info = VictoryRoadDeluxe.battle_bay_tournament_last_info or {}
       local every = (info.armed and info.configured) and 10 or 30

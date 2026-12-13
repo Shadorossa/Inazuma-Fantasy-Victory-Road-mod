@@ -1,432 +1,144 @@
 type = "VRFW.Shop"
-schema = 2
 # This mod's rows in its Special Moves shop: the manuals of the moves it adds and its Talents, in the order the
 # shop lists them. A move with no `price` costs the shop's power curve at its final top power
 # (shops.toml, [add.price.power]); the Talents cost a flat price. A Talent that works only while an option row is on
 # sells only then (its embed below, gated on that row like its rules).
 
 [[edit]]
-id = "VictoryRoadDeluxe.technique_shop"
+id = "VictoryRoadDeluxe.Shop.Technique_Shop"
 
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.brown_tornado"  # Tornado marrón: mountain shot, base Dark Tornado (the opening of ev60_03020)
-currency = "tk_bb000001"
+# The special move level items, with no limit (owner 2026-12-05 and 2026-12-08): the `technique_books` category of
+# shops.toml gives their price.
+[[edit.sell]]
+items = [
+    "VR.Item.New_Possibilities", "VictoryRoadDeluxe.Item.Ultimate_Evolution_Manual",
+]
 
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.cheerful_dribble"  # Regate alegre: dribble, base Clone Faker
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.clear_shield"  # Escudo nítido: keeper move, base Full Power Shield (the zip's look of the retail move)
-currency = "tk_bb000001"
-
-# the only way to get Fire Tornado X (nobody learns it)
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.fire_tornado_x"  # Tornado de Fuego X: shot, its base's power (Tornado de fuego)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.halloween_scare"  # Susto de Halloween: mountain defence move, base Fake Ball
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.matrix_shield"  # Escudo matrix: forest keeper move, base Full Power Shield
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.phantom_attack"  # Ataque fantasma: dribble, base Black Magic
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.christmas_belt"  # Cinto navideño: defence move, base Asteroid Belt
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.christmas_present"  # Regalo de Navidad: wind dribble, base Mole Shuffle
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.southern_cross_ares"  # Cruz del Sur (A): dribble, base Southern Cross
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.storm_bolt"  # Rayo tormentoso: shot, base Zigzag Zoom
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.cherry_blossom_kick"  # Chut cerezado: fire shot, base Katana Kick
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.white_blue_magnum"  # Magnum blanco y azul: shot, base Zero Magnum
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.penguin_drill_hand"  # Mano de pingüinos taladro: keeper
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.wave_surf"  # Surfeo sobre olas: wind dribble, base Desert Drift
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.pink_swirl_shot"  # Tiro rotatorio rosa: shot, base Swirly Shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.final_phoenix"  # Fénix final: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.mano_magica_a"  # Mano Mágica (A): catch
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whd95100"  # Blue Cyclone: block
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "who95100"  # Samurai Feint: dribble
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95000"  # Inferno Penguin: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95020"  # God Knows Machina: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95100"  # Samurai Penguin No. 2: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95110"  # Samurai Shot: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95140"  # Clone Penguin (Halloween): shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whd95120"  # Diabolical Cut (Halloween): block
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "who95120"  # Wind God's Dance (Halloween): dribble
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95010"  # Ocean Birth: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "who95110"  # Dance on Air (Fireworks): dribble
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whd95110"  # Goopy Gloopy Goo (Fireworks): block
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95030"  # Chaos Illusion: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95120"  # Bouncing Bunny (Fireworks): shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "whs95130"  # Dough Ray Me (Fireworks): shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.blue_stardust_halloween"  # Fulgor fugaz (Halloween): dribble
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.buttobi_jet"  # Plancha a reacción: catch
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.cat_flash"  # Destello de gato: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.excalibur_white_rose"  # Excalibur (Rosa Blanca): shot, top power 580 (its base's, Excalibur, rebalanced)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.extend_zone"  # Zona extendida: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.freeze_punch"  # Despeje helado: punch, its base's top power (Despeje de fuego, 320 at the time of writing)
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.gekika"  # Vendaval floral: dribble, top power 480 (its base's, Guided Collide, after the rebalance)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.infinite_hands_sakura"  # Manos infinitas (Sakura): catch, top power 640 (its base's, Manos infinitas, rebalanced)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.judgement_ray_moon"  # Rayos del juicio (Luna): block, its base's power (Rayos del juicio)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.koori_no_yari_halloween"  # Lanza polar (Halloween): shot, its base's power (Lanza polar)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.lion_tackle"  # Entrada de león: dribble
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.odin_sword_white_rose"  # Espada de Odín (Rosa Blanca): shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.ouke_no_tate_halloween"  # Escudo lunar (Halloween): catch, its base's power (Escudo lunar)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.rose_ground"  # Paisaje de rosas: block
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.rose_splash_fire"  # Lecho de rosas (Fuego): shot, its base's power (Lecho de rosas)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.senpuujin_sakura"  # Campo torbellino (Sakura): block, top power 320 (its base's, Campo torbellino, rebalanced)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.shadow_burst"  # Estallido sombrío: shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.space_sunrise"  # Amanecer espacial: block, top power 480 (its base's, Photon Crash, after the rebalance)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.stargazer_moon"  # Tormenta estelar (Luna): shot, top power 640 (its base's, Tormenta estelar)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.taiga"  # Defensa fluvial: block, top power 480 (its base's, Photon Crash, after the rebalance)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.tenkuu_otoshi_rainy"  # Descenso estelar (Lluvia): shot, top power 640 (its base's, Descenso estelar, rebalanced)
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.tsunami_boost_sea"  # Remate tsunami (Mar): shot
-currency = "tk_bb000001"
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.anti_affinity"  # Anti afinidades: Talent
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.anti_critical"  # Anti crítico: Talent
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.anti_spirit"  # Antiespíritu: Talent
-
-[[edit.entry]]
-technique = "VictoryRoadDeluxe.anti_spirit_x"  # Antiespíritu X: Talent
+[[edit.sell]]
+items = [
+    "VictoryRoadDeluxe.Technique.Brown_Tornado",
+    "VictoryRoadDeluxe.Technique.Cheerful_Dribble",
+    "VictoryRoadDeluxe.Technique.Clear_Shield",
+    # the only way to get Fire Tornado X (nobody learns it)
+    "VictoryRoadDeluxe.Technique.Fire_Tornado_X",
+    "VictoryRoadDeluxe.Technique.Halloween_Scare",
+    "VictoryRoadDeluxe.Technique.Matrix_Shield",
+    "VictoryRoadDeluxe.Technique.Phantom_Attack",
+    "VictoryRoadDeluxe.Technique.Christmas_Belt",
+    "VictoryRoadDeluxe.Technique.Christmas_Present",
+    "VictoryRoadDeluxe.Technique.Southern_Cross_Ares",
+    "VictoryRoadDeluxe.Technique.Storm_Bolt",
+    "VictoryRoadDeluxe.Technique.Cherry_Blossom_Kick",
+    "VictoryRoadDeluxe.Technique.White_Blue_Magnum",
+    "VictoryRoadDeluxe.Technique.Penguin_Drill_Hand",
+    "VictoryRoadDeluxe.Technique.Wave_Surf",
+    "VictoryRoadDeluxe.Technique.Pink_Swirl_Shot",
+    "VictoryRoadDeluxe.Technique.Final_Phoenix",
+    "VictoryRoadDeluxe.Technique.Mano_Magica_A",
+    "VictoryRoadDeluxe.Technique.Blue_Cyclone",
+    "VictoryRoadDeluxe.Technique.Samurai_Feint",
+    "VictoryRoadDeluxe.Technique.Inferno_Penguin",
+    "VictoryRoadDeluxe.Technique.God_Knows_Machina",
+    "VictoryRoadDeluxe.Technique.Samurai_Penguin_No_2",
+    "VictoryRoadDeluxe.Technique.Samurai_Shot",
+    "VictoryRoadDeluxe.Technique.Clone_Penguin_Halloween",
+    "VictoryRoadDeluxe.Technique.Diabolical_Cut_Halloween",
+    "VictoryRoadDeluxe.Technique.Wind_Gods_Dance_Halloween",
+    "VictoryRoadDeluxe.Technique.Ocean_Birth",
+    "VictoryRoadDeluxe.Technique.Dance_On_Air_Fireworks",
+    "VictoryRoadDeluxe.Technique.Goopy_Gloopy_Goo_Fireworks",
+    "VictoryRoadDeluxe.Technique.Chaos_Illusion",
+    "VictoryRoadDeluxe.Technique.Bouncing_Bunny_Fireworks",
+    "VictoryRoadDeluxe.Technique.Dough_Ray_Me_Fireworks",
+    "VictoryRoadDeluxe.Technique.Blue_Stardust_Halloween",
+    "VictoryRoadDeluxe.Technique.Buttobi_Jet",
+    "VictoryRoadDeluxe.Technique.Cat_Flash",
+    "VictoryRoadDeluxe.Technique.Excalibur_White_Rose",
+    "VictoryRoadDeluxe.Technique.Extend_Zone",
+    "VictoryRoadDeluxe.Technique.Freeze_Punch",
+    "VictoryRoadDeluxe.Technique.Gekika",
+    "VictoryRoadDeluxe.Technique.Infinite_Hands_Sakura",
+    "VictoryRoadDeluxe.Technique.Judgement_Ray_Moon",
+    "VictoryRoadDeluxe.Technique.Koori_No_Yari_Halloween",
+    "VictoryRoadDeluxe.Technique.Lion_Tackle",
+    "VictoryRoadDeluxe.Technique.Odin_Sword_White_Rose",
+    "VictoryRoadDeluxe.Technique.Ouke_No_Tate_Halloween",
+    "VictoryRoadDeluxe.Technique.Rose_Ground",
+    "VictoryRoadDeluxe.Technique.Rose_Splash_Fire",
+    "VictoryRoadDeluxe.Technique.Senpuujin_Sakura",
+    "VictoryRoadDeluxe.Technique.Shadow_Burst",
+    "VictoryRoadDeluxe.Technique.Space_Sunrise",
+    "VictoryRoadDeluxe.Technique.Stargazer_Moon",
+    "VictoryRoadDeluxe.Technique.Taiga",
+    "VictoryRoadDeluxe.Technique.Tenkuu_Otoshi_Rainy",
+    "VictoryRoadDeluxe.Technique.Tsunami_Boost_Sea",
+    "VictoryRoadDeluxe.Technique.Anti_Affinity",
+    "VictoryRoadDeluxe.Technique.Anti_Critical",
+    "VictoryRoadDeluxe.Technique.Anti_Spirit",
+    "VictoryRoadDeluxe.Technique.Anti_Spirit_X",
+]
 
 [[edit.embed]]
 type = "VRFW.Shop"
 if_option = "stamina_points"
-schema = 2
 
 [[edit.embed.edit]]
-id = "VictoryRoadDeluxe.technique_shop"
+id = "VictoryRoadDeluxe.Shop.Technique_Shop"
 
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.better_guarantee"  # Mejor garantía: Talent
+[[edit.embed.edit.sell]]
+items = ["VictoryRoadDeluxe.Technique.Better_Guarantee"]
 
 [[edit.embed]]
 type = "VRFW.Shop"
-schema = 2
 
 [[edit.embed.edit]]
-id = "VictoryRoadDeluxe.technique_shop"
+id = "VictoryRoadDeluxe.Shop.Technique_Shop"
 
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.block_plus"  # Presión+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.block_sense"  # Sentido defensivo: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.casanova"  # Casanova: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.catch_plus"  # Inteligencia+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.critical_strike"  # Lance crítico: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.dribble_plus"  # Control+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.elemental_charge"  # Carga elemental: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.eternal_armour"  # Armadura eterna: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.fair_play"  # Juego limpio: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.femme_fatale"  # Femme fatale: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.fire_plus"  # Fuego+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.forest_plus"  # Bosque+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.friendship_plus"  # Amistad+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.full_throttle"  # A toda máquina: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.giant_killer"  # Cazagigantes: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.hard_worker"  # Currante: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.keshin_ultratecnica"  # Ultratécnica de EG: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.kick_plus"  # Potencia+: Talent
+[[edit.embed.edit.sell]]
+items = [
+    "VictoryRoadDeluxe.Technique.Block_Plus", "VictoryRoadDeluxe.Technique.Block_Sense", "VictoryRoadDeluxe.Technique.Casanova",
+    "VictoryRoadDeluxe.Technique.Catch_Plus", "VictoryRoadDeluxe.Technique.Critical_Strike", "VictoryRoadDeluxe.Technique.Dribble_Plus",
+    "VictoryRoadDeluxe.Technique.Elemental_Charge", "VictoryRoadDeluxe.Technique.Eternal_Armour", "VictoryRoadDeluxe.Technique.Fair_Play",
+    "VictoryRoadDeluxe.Technique.Femme_Fatale", "VictoryRoadDeluxe.Technique.Fire_Plus", "VictoryRoadDeluxe.Technique.Forest_Plus",
+    "VictoryRoadDeluxe.Technique.Friendship_Plus", "VictoryRoadDeluxe.Technique.Full_Throttle", "VictoryRoadDeluxe.Technique.Giant_Killer",
+    "VictoryRoadDeluxe.Technique.Hard_Worker", "VictoryRoadDeluxe.Technique.Keshin_Ultratecnica", "VictoryRoadDeluxe.Technique.Kick_Plus",
+]
 
 [[edit.embed]]
 type = "VRFW.Shop"
 if_option = "stamina_points"
-schema = 2
 
 [[edit.embed.edit]]
-id = "VictoryRoadDeluxe.technique_shop"
+id = "VictoryRoadDeluxe.Shop.Technique_Shop"
 
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.max_pe_plus"  # PE+: Talent
+[[edit.embed.edit.sell]]
+items = ["VictoryRoadDeluxe.Technique.Max_Pe_Plus"]
 
 [[edit.embed]]
 type = "VRFW.Shop"
-schema = 2
 
 [[edit.embed.edit]]
-id = "VictoryRoadDeluxe.technique_shop"
+id = "VictoryRoadDeluxe.Shop.Technique_Shop"
 
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.mountain_plus"  # Montaña+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.narrow_shot"  # Tiro estrecho: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.never_give_up"  # Siempre a muerte: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.offensive_force"  # Fuerza ofensiva: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.passion_plus"  # Pasión+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.recovery"  # Recobro: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.review"  # Repaso: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.saving"  # Ahorro: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.shock_absorber"  # Amortiguador: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.shot_blocker"  # Bloqueatiros: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.shot_chainer"  # Encadenatiros: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.shot_force"  # Fuerza de tiro: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.speed_plus"  # Agilidad+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.spirit_breaker"  # Supraespíritu: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.spirit_breaker_x"  # Supraespíritu X: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.spirit_hunter"  # Cazaespíritus: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.spirit_saver"  # Ahorro de EG: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.stamina_plus"  # Físico+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.technique_plus"  # Técnica+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.tension_plus"  # Tensión+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.ultratecnica"  # Ultratécnica: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.unfair_advantage"  # Ventaja injusta: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.void_plus"  # Neutro+: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.wide_shot"  # Tiro ancho: Talent
-
-[[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.wind_plus"  # Viento+: Talent
-
-# The special move level items in the unified shops (owner 2026-11-16: sold in the Special Moves shop). The upgrade book
-# (abl_000001) is also a game shop row, so its price is the technique_books category's fixed price in
-# Content/Items/Shops/shops.toml (9 Passion Points); the Ultimate Evolution Notebook, sold in this shop alone, costs the
-# same category's fixed price there (500, owner 2026-12-07).
-[[edit.embed]]
-type = "VRFW.Shop.Merge"
-schema = 1
-
-[[edit.embed.add]]
-id = "technique_books"
-merge = "VictoryRoadDeluxe.shops"
-# no buy limit on either row (stock 0): the notebook's (an extra item row is limited to 1 by default, owner 2026-12-05)
-# and the upgrade book's (its game shop row sells 20 at a time, owner 2026-12-08)
-extra_items = [{ item = "abl_000001", stock = 0 }, { item = "VictoryRoadDeluxe.ultimate_evolution_manual", stock = 0 }]
+[[edit.embed.edit.sell]]
+items = [
+    "VictoryRoadDeluxe.Technique.Mountain_Plus", "VictoryRoadDeluxe.Technique.Narrow_Shot", "VictoryRoadDeluxe.Technique.Never_Give_Up",
+    "VictoryRoadDeluxe.Technique.Offensive_Force", "VictoryRoadDeluxe.Technique.Passion_Plus", "VictoryRoadDeluxe.Technique.Recovery",
+    "VictoryRoadDeluxe.Technique.Review", "VictoryRoadDeluxe.Technique.Saving", "VictoryRoadDeluxe.Technique.Shock_Absorber",
+    "VictoryRoadDeluxe.Technique.Shot_Blocker", "VictoryRoadDeluxe.Technique.Shot_Chainer", "VictoryRoadDeluxe.Technique.Shot_Force",
+    "VictoryRoadDeluxe.Technique.Speed_Plus", "VictoryRoadDeluxe.Technique.Spirit_Breaker", "VictoryRoadDeluxe.Technique.Spirit_Breaker_X",
+    "VictoryRoadDeluxe.Technique.Spirit_Hunter", "VictoryRoadDeluxe.Technique.Spirit_Saver", "VictoryRoadDeluxe.Technique.Stamina_Plus",
+    "VictoryRoadDeluxe.Technique.Technique_Plus", "VictoryRoadDeluxe.tension_plus", "VictoryRoadDeluxe.Technique.Ultratecnica",
+    "VictoryRoadDeluxe.Technique.Unfair_Advantage", "VictoryRoadDeluxe.Technique.Void_Plus", "VictoryRoadDeluxe.Technique.Wide_Shot",
+    "VictoryRoadDeluxe.Technique.Wind_Plus",
+]
 
 # the shop's bar at the top of the Market (the BB Market's art)
 [[edit.embed]]
 type = "VRFW.Shop.MarketBar"
-schema = 1
 
 [[edit.embed.add]]
 id = "technique_shop"
-shop = "VictoryRoadDeluxe.technique_shop"
-art = "0x471559B5"  # BB Market
+shop = "VictoryRoadDeluxe.Shop.Technique_Shop"
+art = "VR.Shop.BB_Mart"  # BB Market
 order = 30

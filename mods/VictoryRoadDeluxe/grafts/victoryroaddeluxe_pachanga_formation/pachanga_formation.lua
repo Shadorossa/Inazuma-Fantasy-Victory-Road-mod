@@ -6,7 +6,7 @@ do
     KEY = VictoryRoadDeluxe.friendly_formation_key,
     KEY11 = VictoryRoadDeluxe.friendly_formation_key11,            -- set by the dock in Partido: victoryroaddeluxe_pachanga_formation11_menu / victoryroaddeluxe_pf11_group
     UPVAL = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_UPVAL@,
-    SELECT = 2438617231,
+    SELECT = VRFW.menu_keys.FORMATION_SELECT,
     NO5 = {[@crc:soccer11_40_synergy_attachment_button_pillar@] = true,      -- soccer11_40_synergy_attachment_button_pillar (castle)
            [@crc:soccer11_40_synergy_attachment_button_flag@] = true},      -- soccer11_40_synergy_attachment_button_flag (flag)
     STEM = "@STEM@",                                              -- the menu this copy of the block runs in
@@ -24,43 +24,19 @@ do
       VRFW.host.menu_command(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, L, false)
     end
   end
+--@lib victoryroaddeluxe_pachanga_kit.lua#KeepHidden
   function PF.guard()
     if type(VRFW.host) ~= "table" or type(VRFW.host.hook_command) ~= "function" then
       return
     end
-    local menu = {menu = true}
-    VRFW.host.hook_command(@crc:CMND_SET_LAYER_VISIBLE@, function(nxt, id, layer, index, visible, ...)
-      if PF.on and PF.NO5[layer] and visible then
-        return nxt(id, layer, index, false, ...)
-      end
-      return nxt(id, layer, index, visible, ...)
-    end, "VictoryRoadDeluxe.formation_layer_visible", menu)
-    VRFW.host.hook_command(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, function(nxt, id, layer, enabled, ...)
-      if PF.on and PF.NO5[layer] and enabled then
-        return nxt(id, layer, false, ...)
-      end
-      return nxt(id, layer, enabled, ...)
-    end, "VictoryRoadDeluxe.formation_layer_focus", menu)
-    VRFW.host.hook_command({@crc:CMND_UPDATE_SYNERGY_BUTTON@, 3964547760}, function(nxt, id, layer, ...)
-      local r = table.pack(nxt(id, layer, ...))
-      if PF.on and PF.NO5[layer] then
-        PF.hide()
-      end
-      return table.unpack(r, 1, r.n)
-    end, "VictoryRoadDeluxe.formation_synergy_button", menu)
+    PachangaKeepHidden("VictoryRoadDeluxe.formation", PF.NO5, function() return PF.on end, PF.hide)
   end
-  -- Global `name` becomes make(previous) once per function (VRFW.host.chain records the wrapper, so the menu host
-  -- knows its dispatcher still runs under it and does not hook the point again).
+--@lib victoryroaddeluxe_pachanga_kit.lua#WrapOnce
+--@lib victoryroaddeluxe_pachanga_kit.lua#StoryPlay
+  VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
+  -- Global `name` becomes make(previous) once per function.
   local function wrapcb(name, make)
-    local f = rawget(_ENV, name)
-    if type(f) == "function" and not (VictoryRoadDeluxe.friendly_formation_wrapped or {})[f] then
-      VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
-      VRFW.host.chain(name, function(previous)
-        local w = make(previous)
-        VictoryRoadDeluxe.friendly_formation_wrapped[w] = true
-        return w
-      end)
-    end
+    PachangaWrapOnce(VictoryRoadDeluxe.friendly_formation_wrapped, name, make)
   end
   -- fn(results, ...) runs after the menu's function `name`.
   local function after(name, fn)
@@ -72,7 +48,7 @@ do
     end
   end)
   -- The formation picker (native MenuListViewSoccerFormation in win05_01).
-  PF.LIST, PF.ITEM, PF.COUNT = 3873858080, @crc:win05_02_general_sub_list_item@, 5
+  PF.LIST, PF.ITEM, PF.COUNT = @crc:win05_01_general_sub_list_formation@, @crc:win05_02_general_sub_list_item@, 5
   function PF.rows()
     return PF.COUNT
   end
@@ -120,7 +96,7 @@ do
         sel = VRFW.param.has(PF.SELECT)
       end)
       local r = table.pack(init(...))
-      if type(dock) == "number" and funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) ~= 2
+      if type(dock) == "number" and not PachangaStoryPlay()
           and type(OnInitFormationCommon) == "function" then
         local got, fid = VRFW.host.command(@crc:CMND_GET_TEAM_SET_INFO@, dock, 1, 4)
         local e = select(2, pcall(OnInitFormationCommon, got and fid or nil, nil, dock,

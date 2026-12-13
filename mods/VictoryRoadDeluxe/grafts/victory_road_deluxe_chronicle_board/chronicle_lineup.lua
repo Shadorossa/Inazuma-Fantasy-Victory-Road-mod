@@ -91,7 +91,7 @@ local function instances(layer)
   return type(n) == "number" and n or 0
 end
 
--- the menu has the layers of Interface/Menus/Chronicle/team_lineup.toml
+-- the menu has the layers of Modes/Chronicle/Menus/team_lineup.toml
 local function layers_ready()
   return instances(P.LAYER.PITCH) >= 1 and instances(P.LAYER.CARD) >= P.STARTERS and instances(P.LAYER.TEXT) >= 2
 end

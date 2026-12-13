@@ -1,103 +1,35 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0100_bb"
 name_text = "raging_bulls"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001b"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-tactics = ["wht30060", "wht30260", "wht30430"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s24g001b", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0100"]
-roster = "exact"
+tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Sandstorm_Skid", "VR.Technique.Great_Wall_Of_No_End"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Raging_Bulls"]
 description = 0
 formation = 0x0A75FAB9
 kit = "orion_0100_kit"
-emblem = "em080002"
+emblem = "VR.Crest.Raging_Bulls"
 skills = []
-stadium = "s24g001b"
-
-[[add.member]]
-card = "c08020110"
-moves = { whk01590 = 1, whk00840 = 1, whk00660 = 1 }  # Burning Bulwark, Shot Stopper, Shot Trap
-
-[[add.member]]
-slot = 10
-card = "c08020010"
-number = 10
-moves = { whs03310 = 1, whs03200 = 1, whd00110 = 1, whs02470 = 1, wap01001 = 1 }  # Bullseye Blaze, Bull Rush, Horn Train, Rapid Fire, Burning Overdrive
-
-[[add.member]]
-slot = 5
-card = "c08020020"
-number = 11
-moves = { whs03200 = 1, whd00110 = 1, who00770 = 1, who00780 = 1 }  # Bull Rush, Horn Train, Pyroclastic, Blast Mine
-
-[[add.member]]
-slot = 8
-card = "c08020030"
-moves = { whd00110 = 1, who00670 = 1, whs03200 = 1, who00770 = 1 }  # Horn Train, Pyrokinetic, Bull Rush, Pyroclastic
-
-[[add.member]]
-slot = 7
-card = "c08020050"
-number = 7
-moves = { whd00110 = 1, who00320 = 1, whs03200 = 1, who01460 = 1 }  # Horn Train, Bubble Gum, Bull Rush, Bull Steam Ahead
-
-[[add.member]]
-slot = 6
-card = "c08020040"
-number = 8
-captain = true
-moves = { whd00110 = 1, who00070 = 1, who00040 = 1, whs03310 = 1, wap01004 = 1 }  # Horn Train, Scorching Tackle, Illusory Ball, Bullseye Blaze, Elemental Catalyst
-
-[[add.member]]
-slot = 9
-card = "c08020060"
-number = 6
-moves = { who00320 = 1, whd00140 = 1, who00680 = 1, who01460 = 1 }  # Bubble Gum, Defence Scan, Log Roll, Bull Steam Ahead
-
-[[add.member]]
-slot = 4
-card = "c08020100"
-number = 2
-moves = { whd00070 = 1, who00220 = 1, who00310 = 1, who01460 = 1 }  # Cyclone, Dash Storm, Dual Pass, Bull Steam Ahead
-
-[[add.member]]
-slot = 3
-card = "c08020070"
-number = 5
-moves = { whd00850 = 1, whd00570 = 1, whd00110 = 1, whd00610 = 1 }  # Jumbo Sandwich, Ground Quake, Horn Train, Racing Flame
-
-[[add.member]]
-slot = 2
-card = "c08020090"
-moves = { whd00610 = 1, who00310 = 1, who01460 = 1 }  # Racing Flame, Dual Pass, Bull Steam Ahead
-
-[[add.member]]
-slot = 1
-card = "c08020080"
-number = 4
-moves = { whd00610 = 1, whd00310 = 1, who00460 = 1, whd00340 = 1, wap01003 = 1 }  # Racing Flame, Dual Storm, Flame Veil, Volcano Cut, Ironclad Guardian
-
-[[add.member]]
-slot = 11
-card = "c08020120"
-moves = { whs03200 = 1, whd00110 = 1, who00460 = 1, whs01540 = 1 }  # Bull Rush, Horn Train, Flame Veil, Ballista Barrage
-
-[[add.member]]
-card = "c08020130"
-moves = { whd00110 = 1, who00460 = 1, who01460 = 1, whs03200 = 1 }  # Horn Train, Flame Veil, Bull Steam Ahead, Bull Rush
-
-[[add.member]]
-card = "c08020140"
-moves = { whd00450 = 1, who00510 = 1, who01460 = 1 }  # Mega Wall, Bewilder Blast, Bull Steam Ahead
-
-[[add.member]]
-slot = 19
-card = "c11808010"
-number = 0
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
+captain = "VR.Character.Seok_Tel_Bull"
+members = [
+  { card = "VR.Character.Park_Gom_Bull", techniques = { "VR.Technique.Burning_Bulwark" = 1, "VR.Technique.Shot_Stopper" = 1, "VR.Technique.Shot_Trap" = 1 } },
+  { card = "VR.Character.Baek_Bull_Wo", slot = 10, number = 10, techniques = { "VR.Technique.Bullseye_Blaze" = 1, "VR.Technique.Bull_Rush" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Rapid_Fire" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Lee_San_Bull", slot = 5, number = 11, techniques = { "VR.Technique.Bull_Rush" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Blast_Mine" = 1 } },
+  { card = "VR.Character.Shin_Bull_Kot", slot = 8, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bull_Rush" = 1, "VR.Technique.Pyroclastic" = 1 } },
+  { card = "VR.Character.Lee_Bull_Gae", slot = 7, number = 7, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Bull_Rush" = 1, "VR.Technique.Bull_Steam_Ahead" = 1 } },
+  { card = "VR.Character.Seok_Tel_Bull", slot = 6, number = 8, techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Bullseye_Blaze" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Yeon_Bull_Say", slot = 9, number = 6, techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Log_Roll" = 1, "VR.Technique.Bull_Steam_Ahead" = 1 } },
+  { card = "VR.Character.Hwang_Bull_Gim", slot = 4, number = 2, techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Dash_Storm" = 1, "VR.Technique.Dual_Pass" = 1, "VR.Technique.Bull_Steam_Ahead" = 1 } },
+  { card = "VR.Character.Han_Bull_Dang", slot = 3, number = 5, techniques = { "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Racing_Flame" = 1 } },
+  { card = "VR.Character.Kim_Bull_Bit", slot = 2, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Dual_Pass" = 1, "VR.Technique.Bull_Steam_Ahead" = 1 } },
+  { card = "VR.Character.Suna_Bey_Bull", slot = 1, number = 4, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Dual_Storm" = 1, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Ho_Bull_Tong", slot = 11, techniques = { "VR.Technique.Bull_Rush" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Ballista_Barrage" = 1 } },
+  { card = "VR.Character.Son_Bull_Gong", techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.Flame_Veil" = 1, "VR.Technique.Bull_Steam_Ahead" = 1, "VR.Technique.Bull_Rush" = 1 } },
+  { card = "VR.Character.Harh_Bull_Gull", techniques = { "VR.Technique.Mega_Wall" = 1, "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Bull_Steam_Ahead" = 1 } },
+  { card = "VR.Character.An_Min_Su", slot = 19, number = 0 },
+]

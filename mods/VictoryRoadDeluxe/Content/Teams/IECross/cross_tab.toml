@@ -1,6 +1,5 @@
 type = "VRFW.Team"
 read_order = "CrossSeries"
-schema = 3
 # The «Inazuma Eleven Cross» tab of «Competir contra bots».
 
 [[VRFW.TeamList]]
@@ -10,15 +9,17 @@ piece = "cross_piece"
 template_game = "evt_cm_cx_shin_zeus"
 level = 200
 format = "11v11"
-label.es = "Inazuma Eleven Cross"
-label.en = "Inazuma Eleven Cross"
-label.fr = "Inazuma Eleven Cross"
-label.de = "Inazuma Eleven Cross"
-label.it = "Inazuma Eleven Cross"
-label.pt = "Inazuma Eleven Cross"
-label.ja = "イナズマイレブン クロス"
-label.zh_hans = "闪电十一人 Cross"
-label.zh_hant = "閃電十一人 Cross"
+label = {
+  en = "Inazuma Eleven Cross",
+  es = "Inazuma Eleven Cross",
+  fr = "Inazuma Eleven Cross",
+  de = "Inazuma Eleven Cross",
+  it = "Inazuma Eleven Cross",
+  pt = "Inazuma Eleven Cross",
+  ja = "イナズマイレブン クロス",
+  zh_hans = "闪电十一人 Cross",
+  zh_hant = "閃電十一人 Cross",
+}
 condition = [{ call = "GetGlobalByteFlag", args = ["FOOTBALL_REFORGED_OFFICE_MODE"], value = 0 }]  # listed while the office (Oficina de fichajes) is off
 description = "The Cross tab of the free match (Competir contra bots)"
 # Tab order (team_order.py (old Inazuma Fantasy tool, removed 2026-11-12) CROSS_ORDER).

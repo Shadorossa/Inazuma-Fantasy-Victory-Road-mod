@@ -1,33 +1,39 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Cinto navideño / Christmas Belt (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a defence move on
 # whd00420, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/christmas_belt.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
+# Cinto navideño's cut-in (Asteroid Belt's event ev62_00420_1 copied as ev62_87949_1): the asteroid ring ev62004200 in
+# Christmas red and white (ev620042zl), and the finished candy cane object ev62879491 (shipped whole beside this file)
+# taking over the ring actor's tracks in every cut.
 [[add]]
-id = "christmas_belt"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whd00420"
+id = "Christmas_Belt"
+base = "VR.Technique.Asteroid_Belt"
+growth_type = "plus_z"
 manual = true
-name.en = "Christmas Belt"
-name.es = "Cinto navideño"
-name.fr = "Ceinture de Noël"
-name.de = "Weihnachtsgürtel"
-name.it = "Cintura natalizia"
-name.pt = "Cinturão Natalino"
-name.ja = "クリスマスベルト"
-name.zh_hans = "圣诞环带"
-name.zh_hant = "聖誕環帶"
-description.en = "Surround the rival with Christmas candy canes\nand take the ball away."
-description.es = "Rodea al rival con bastones de caramelo\nnavideños y quítale el balón."
-description.fr = "Encercle l'adversaire de sucres d'orge\nde Noël et vole-lui le ballon."
-description.de = "Umzingle den Gegner mit Zuckerstangen\nund schnapp dir den Ball."
-description.it = "Circonda l'avversario di bastoncini di zucchero\nnatalizi e rubagli il pallone."
-description.pt = "Cerque o rival com bengalas doces de Natal\ne roube a bola dele."
-description.ja = "クリスマスのキャンディケインで\n相手を囲み ボールを奪う！"
-description.zh_hans = "用圣诞拐杖糖包围对手，\n趁机夺走足球。"
-description.zh_hant = "用聖誕拐杖糖包圍對手，\n趁機奪走足球。"
+name = {
+  en = "Christmas Belt",
+  es = "Cinto navideño",
+  fr = "Ceinture de Noël",
+  de = "Weihnachtsgürtel",
+  it = "Cintura natalizia",
+  pt = "Cinturão Natalino",
+  ja = "クリスマスベルト",
+  zh_hans = "圣诞环带",
+  zh_hant = "聖誕環帶",
+}
+description = {
+  en = "Surround the rival with Christmas candy canes\nand take the ball away.",
+  es = "Rodea al rival con bastones de caramelo\nnavideños y quítale el balón.",
+  fr = "Encercle l'adversaire de sucres d'orge\nde Noël et vole-lui le ballon.",
+  de = "Umzingle den Gegner mit Zuckerstangen\nund schnapp dir den Ball.",
+  it = "Circonda l'avversario di bastoncini di zucchero\nnatalizi e rubagli il pallone.",
+  pt = "Cerque o rival com bengalas doces de Natal\ne roube a bola dele.",
+  ja = "クリスマスのキャンディケインで\n相手を囲み ボールを奪う！",
+  zh_hans = "用圣诞拐杖糖包围对手，\n趁机夺走足球。",
+  zh_hant = "用聖誕拐杖糖包圍對手，\n趁機奪走足球。",
+}
 
 [add.animation]
 telop = "christmas_belt"
@@ -42,3 +48,101 @@ cuts = [
 ]
 from = "ev62_00420_1"
 id = "ev62_87949_1"
+
+[add.effect]
+object = "ev62004200"
+id = "ev620042zl"
+events = []
+
+[add.effect.colors]
+Effect_T1M1Flow_03 = { color = [1.0, 0.0, 0.0] }
+Effect_T1_08 = { color = [1.0, 1.0, 1.0] }
+Effect_T1_11 = { color = [1.0, 0.505, 0.505] }
+Effect_T1_12 = { color = [1.0, 0.404, 0.404] }
+Effect_T1_38 = { color = [1.0, 0.545, 0.545] }
+eff102410_15 = { colorize = 0.8, hue = 2.0 }
+eff102410_16 = { gradient = [[0.0, 0.0, 0.0, 0.0], [0.6, 0.3, 0.05, 0.45], [1.0, 0.75, 0.45, 1.0]] }
+eff102410_24 = { colorize = 0.75, hue = 120.0, value = 0.9 }
+eff102410_37 = { colorize = 0.8, hue = 2.0 }
+effect = { color = [1.0, 0.45, 0.45], pieces = ["Effect_T1_05", "Effect_T1_07", "Effect_T1_10", "Effect_T1M1Flow_01"] }
+fakeparticle = { color = [1.0, 0.631, 0.631], pieces = ["Effect_FakeParticle_01", "Effect_FakeParticle_02"] }
+
+[[add.event_command]]
+args = ["ev62004200"]
+command = "CMD_799A1EBA"
+list = "eff"
+set = ["ev62004200", "common/effect/event/ev62/ev620042zl/ev620042zl.objbin"]
+
+# A private scene actor, with the original tracks redirected to the finished candy model.
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_799A1EBA"
+args = ["ev62004200"]
+set = ["ev62879491", "common/effect/event/ev62/ev62879491/ev62879491.objbin", 1, 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_8B9492DD"
+args = ["ev62004200"]
+set = ["ev62879491"]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_C5C98AD3"
+args = ["ev62004200", 0]
+set = ["ev62879491", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0010", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0010", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_AFE3804D"
+args = ["ev62004200", 1]
+set = ["ev62879491", 1]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_AFE3804D"
+args = ["ev62004200", 0]
+set = ["ev62879491", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0020", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0020", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0030", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0030", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0041", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0041", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0050", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0050", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0060", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0060", 272, 0, 0, "NONE", 0]
+
+[[add.event_command]]
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0071", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0071", 272, 0, 0, "NONE", 0]

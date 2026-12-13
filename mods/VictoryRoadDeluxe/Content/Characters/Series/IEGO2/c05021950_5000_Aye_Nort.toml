@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · mountain
 [[edit]]
-id = "c05021950_5000"  # Aye Nort
+id = "VR.Character.Aye_Nort@GO2_2"
 
-moves = [
-  { move = "whs00500", level = 1 },                         # Astro Break
-  { move = "whs01610", level = 10 },                        # Sonic Shot
-  { move = "whs02120", level = 44 },                        # Twin Sun Smash
-  { move = "who01210", level = 53 },                        # Major Miner
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00720", level = 1 },                         # Plasma Shadow SH
-]
+[edit.model]
+colours = { hair = "#CBC9BD", face = "#F7E6CC", iris = "#B09933", skin = "#F7E6CC" }
 
-[[edit.cards]]
-id = "c05021950_5000"  # FW/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 203, control = 254, technique = 227, pressure = 147, physical = 166, intelligence = 167, agility = 223, freedom = 115 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021950_5000"
-hair = "#CBC9BD"
-face = "#F7E6CC"
-iris = "#B09933"
-skin = "#F7E6CC"
+[edit.skills]
+techniques = {
+  "VR.Technique.Astro_Break" = 1,
+  "VR.Technique.Sonic_Shot" = 10,
+  "VR.Technique.Twin_Sun_Smash" = 44,
+  "VR.Technique.Major_Miner" = 53,
+}
+spirit = { "VR.Keshin.Plasma_Shadow_Sh" = 1 }

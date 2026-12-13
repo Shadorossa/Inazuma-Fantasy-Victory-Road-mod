@@ -6,7 +6,7 @@
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
--- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
+-- Features/SkillBoard/Menus/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function key_hints_part()
   local S = Board.SETS

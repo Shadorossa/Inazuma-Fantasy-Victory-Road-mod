@@ -1,10 +1,10 @@
+-- The era kits: the kit of his era for each Ídolo / Diamond card (Features/EraKits/era_kit.toml, Teams/EraKits).
 -- The era kits: each declared card (the Moment cards) without a moment kit of its own gets the kit his team wore in his era.
 -- The rules are the declarations of type VictoryRoadDeluxe.Team.EraKit (Teams/EraKits); the answer is the native table
 -- VictoryRoadDeluxe.EraKit (chara_param id -> uniform id) the card look «era_kit» reads (Features/EraKits/era_kit.toml).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
 local RULE_TYPE = "VictoryRoadDeluxe.Team.EraKit"
-local RULE_SCHEMA = 1
 local NATIVE_TABLE = "VictoryRoadDeluxe.EraKit"
 local PARAM_TABLE, BASE_TABLE, SERIES_TABLE, TEAM_TABLE, UNIFORM_TABLE = "character/chara_param", "character/chara_base",
   "character/chara_series", "character/belong_team", "character/uniform"
@@ -19,23 +19,20 @@ local state = { published = false, kits = {} }
 --- The rules of every active mod, merged: a later file replaces the lists it writes and adds its eras and team kits.
 local function merged_rules()
   local rules = { cards = {}, team_columns = {}, eras = {}, era_order = {}, any_era = true, team_kits = {} }
-  for _, file in ipairs(VRFW.files.declarations(RULE_TYPE)) do
-    local data = type(file.data) == "table" and file.data or {}
-    local declared = type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe.EraKit or nil
-    if data.type ~= RULE_TYPE or tonumber(data.schema) ~= RULE_SCHEMA then
-      warn(string.format("mods/%s/%s: not %s schema %d: file left out", tostring(file.mod), tostring(file.file), RULE_TYPE, RULE_SCHEMA))
-    elseif type(declared) == "table" then
-      if type(declared.cards) == "table" then rules.cards = declared.cards end
-      if type(declared.team_columns) == "table" then rules.team_columns = declared.team_columns end
-      if type(declared.era_order) == "table" then rules.era_order = declared.era_order end
-      if type(declared.any_era) == "boolean" then rules.any_era = declared.any_era end
-      for series_type, kit_column in pairs(type(declared.eras) == "table" and declared.eras or {}) do
-        rules.eras[tonumber(series_type) or -1] = kit_column
-      end
-      for team, kit_team in pairs(type(declared.team_kits) == "table" and declared.team_kits or {}) do
-        local from, to = VRFW.ids.parse(team), VRFW.ids.parse(kit_team)
-        if from and to then rules.team_kits[from] = to end
-      end
+  local files, notes = VRFW.declarations.tables(RULE_TYPE, "EraKit")
+  for _, line in ipairs(notes) do warn(line) end
+  for _, file in ipairs(files) do
+    local declared = file.value
+    if type(declared.cards) == "table" then rules.cards = declared.cards end
+    if type(declared.team_columns) == "table" then rules.team_columns = declared.team_columns end
+    if type(declared.era_order) == "table" then rules.era_order = declared.era_order end
+    if type(declared.any_era) == "boolean" then rules.any_era = declared.any_era end
+    for series_type, kit_column in pairs(type(declared.eras) == "table" and declared.eras or {}) do
+      rules.eras[tonumber(series_type) or -1] = kit_column
+    end
+    for team, kit_team in pairs(type(declared.team_kits) == "table" and declared.team_kits or {}) do
+      local from, to = VRFW.ids.parse(team), VRFW.ids.parse(kit_team)
+      if from and to then rules.team_kits[from] = to end
     end
   end
   rules.card_set = {}

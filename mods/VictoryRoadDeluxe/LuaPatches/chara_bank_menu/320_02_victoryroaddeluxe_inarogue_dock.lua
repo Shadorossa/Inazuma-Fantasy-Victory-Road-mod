@@ -310,10 +310,14 @@ do
     end
   end)
 
+  -- the points are counted again after a frame with input news (VRFW.input_news: a pick, a swap, a menu change), the
+  -- only times the bank changes the team; a quiet frame reads nothing
+  local points_news = nil
   IRD.after("Step", function()
     if IRD.on then
-      IRD.frames = IRD.frames + 1
-      if IRD.frames % 30 == 0 then
+      local news = VRFW.input_news.version()
+      if news ~= points_news then
+        points_news = news
         refresh()
       end
     end

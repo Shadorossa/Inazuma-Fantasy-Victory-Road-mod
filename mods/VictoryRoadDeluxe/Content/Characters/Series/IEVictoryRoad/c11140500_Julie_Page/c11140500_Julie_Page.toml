@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Julie_Page"
+tags = ["speedster", "acrobat"]
+
+[edit.model]
+colours = { hair = "#CFAD85", face = "#FECBB8", iris = "#6F8DCF", skin = "#FECBB8" }
+
+[edit.param]
+stats = { kick = 266, control = 246, technique = 209, pressure = 170, physical = 211, intelligence = 177, agility = 182, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Water_Veil" = 13,
+  "VR.Technique.Cyclone_Sprint" = 20,
+  "VR.Technique.Air_Ride" = 38,
+  "VR.Technique.Frosticle" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Crest of the Wave",
+  es = "Cresta de la ola",
+  fr = "Crête de la vague",
+  de = "Wellenkamm",
+  it = "Cresta dell'onda",
+  pt = "Crista da onda",
+  ja = "波の頂",
+  zh_hans = "浪尖",
+  zh_hant = "浪尖",
+}
+effects = { move_speed = "+6%", if = { third = "last" } }

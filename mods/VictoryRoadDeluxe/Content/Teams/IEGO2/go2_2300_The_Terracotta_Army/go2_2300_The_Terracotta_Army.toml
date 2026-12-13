@@ -1,67 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go2_2300_bb"
 name_text = "the_terracotta_army"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s71g001"
+stadium_fallback = "VR.Stadium.Zhuges_Fort_Terracotta_Hall"
 stadium_image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "s71g001", image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx", image_name = "ev_ch_s71g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go2_2300"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Zhuges_Fort_Terracotta_Hall", image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx", image_name = "ev_ch_s71g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.The_Terracotta_Army"]
 description = 0
-formation = "legend_ie3_11_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
 kit = "go2_2300_kit"
-emblem = "em050206"
-tactics = ["wht30430", "wht20090", "wht30030"]
+emblem = "VR.Crest.The_Terracotta_Army"
+tactics = ["VR.Technique.Great_Wall_Of_No_End", "VR.Technique.Titan_Wall", "VR.Technique.Box_Lock"]
 skills = []
-stadium = "s71g001"
-
-[[add.member]]
-card = "c05024010"
-captain = true
-moves = { whk01050 = 1, whd01130 = 1, whk00770 = 1, who00970 = 1, wap01003 = 1 }  # Fist Beam, Electric Impedance, Close Counter, Transporter Device, Ironclad Guardian
-
-[[add.member]]
-card = "c05024020"
-moves = { whd01130 = 1, whd00780 = 1, who00970 = 1, whs02090 = 1 }  # Electric Impedance, Cyclone Sprint, Transporter Device, Accelerator Gears
-
-[[add.member]]
-card = "c05024030"
-moves = { whd01130 = 1, who00970 = 1, whs02090 = 1 }  # Electric Impedance, Transporter Device, Accelerator Gears
-
-[[add.member]]
-card = "c05024040"
-moves = { whd01130 = 1, who00670 = 1, whd00900 = 1, who00970 = 1 }  # Electric Impedance, Pyrokinetic, Mystic Mist, Transporter Device
-
-[[add.member]]
-card = "c05024050"
-moves = { who00970 = 1, whs02090 = 1 }  # Transporter Device, Accelerator Gears
-
-[[add.member]]
-card = "c05024060"
-moves = { who00970 = 1, whd01130 = 1, whs02090 = 1, wko00340 = 1 }  # Transporter Device, Electric Impedance, Accelerator Gears, Black Pawn
-
-[[add.member]]
-card = "c05024070"
-moves = { who00970 = 1, whd00780 = 1, who00530 = 1, whs02090 = 1 }  # Transporter Device, Cyclone Sprint, Wind God's Dance, Accelerator Gears
-
-[[add.member]]
-card = "c05024080"
-moves = { who00970 = 1, who00080 = 1, whs02090 = 1, wko00340 = 1 }  # Transporter Device, Zigzag Spark, Accelerator Gears, Black Pawn
-
-[[add.member]]
-card = "c05024090"
-moves = { who00970 = 1, whd01130 = 1, whs02090 = 1 }  # Transporter Device, Electric Impedance, Accelerator Gears
-
-[[add.member]]
-card = "c05024100"
-moves = { who00970 = 1, whd00820 = 1, who01000 = 1, whs02090 = 1, wko00340 = 1 }  # Transporter Device, Slice and Dice, Plasma Cut, Accelerator Gears, Black Pawn
-
-[[add.member]]
-card = "c05024110"
-moves = { whs02090 = 1, who00970 = 1, whs02220 = 1, wks00350 = 1 }  # Accelerator Gears, Transporter Device, Chrysanthemum Katana, Black Knight
+stadium = "VR.Stadium.Zhuges_Fort_Terracotta_Hall"
+captain = "VR.Character.Terracotta_Warrior_1"
+members = [
+  { card = "VR.Character.Terracotta_Warrior_1", techniques = { "VR.Technique.Fist_Beam" = 1, "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Close_Counter" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_2", techniques = { "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_3", techniques = { "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_4", techniques = { "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Transporter_Device" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_5", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_6", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Accelerator_Gears" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_7", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_8", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Accelerator_Gears" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_9", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Electric_Impedance" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_10", techniques = { "VR.Technique.Transporter_Device" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Accelerator_Gears" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_11", techniques = { "VR.Technique.Accelerator_Gears" = 1, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Chrysanthemum_Katana" = 1, "VR.Keshin.Black_Knight" = 1 } },
+]

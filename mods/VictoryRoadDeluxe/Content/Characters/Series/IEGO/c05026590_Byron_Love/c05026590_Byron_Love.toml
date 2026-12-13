@@ -1,0 +1,42 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Byron_Love@GO1"
+tags = ["divine", "noble"]
+
+[edit.base]
+birthday = { month = 5, day = 17 }
+
+[edit.model]
+colours = { hair = "#C8CB92", face = "#F8C79C", iris = "#B52D03", skin = "#F8C79C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 301, control = 277, technique = 279, pressure = 166, physical = 151, intelligence = 263, agility = 154, freedom = 125 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Heavens_Time" = 1,
+  "VR.Technique.God_Knows" = 1,
+  "VR.Technique.God_Break" = 50,
+  "VR.Technique.The_Ikaros" = 66,
+}
+
+[edit.passive]
+name = {
+  en = "Divine Aura",
+  es = "Aura divina",
+  fr = "Aura divine",
+  de = "Göttliche Aura",
+  it = "Aura divina",
+  pt = "Aura divina",
+  ja = "神のオーラ",
+  zh_hans = "神圣灵气",
+  zh_hant = "神聖靈氣",
+}
+effects = { technique_power = "+2%", per = "divine", to = "divine" }
+icon = "VictoryRoadDeluxe.passive_all_moves_team_count"
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Heavenly_Descent"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Heavenly_Descent"

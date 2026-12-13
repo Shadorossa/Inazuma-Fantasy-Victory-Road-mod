@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Raz_Pond"
+tags = ["speedster", "brain"]
+
+[edit.model]
+colours = { hair = "#514861", face = "#FDC0A1", iris = "#B6B4FE", skin = "#FDC0A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 239, control = 231, technique = 198, pressure = 201, physical = 211, intelligence = 213, agility = 194, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Hyper_Swiper" = 1,
+  "VR.Technique.Dash_Storm" = 20,
+  "VR.Technique.Frosticle" = 30,
+  "VR.Technique.Wind_Gods_Dance" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Hot Start",
+  es = "Arranque en caliente",
+  fr = "Démarrage à chaud",
+  de = "Heißstart",
+  it = "Partenza a caldo",
+  pt = "Arranque a quente",
+  ja = "ホットスタート",
+  zh_hans = "热启动",
+  zh_hant = "熱啟動",
+}
+effects = { tension = "+5", on = "VR.Event.Half_Start" }
+caps = ["own_total", "own_open"]

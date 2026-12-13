@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · wind
 [[edit]]
-id = "c05021410_5000"  # Eka
+id = "VR.Character.Eka@GO2_2"
 
-moves = [
-  { move = "whk01060", level = 1 },                         # Rotary Sander
-  { move = "whk01200", level = 37 },                        # Crocodile Crush
-  { move = "whk00410", level = 42 },                        # Wormhole
-  { move = "whk00890", level = 56 },                        # Bridge to Nowhere
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00110", level = 1 },                         # Gigante
-]
+[edit.model]
+colours = { hair = "#DAD1A6", face = "#AC8864", iris = "#E19216", skin = "#AC8864" }
 
-[[edit.cards]]
-id = "c05021410_5000"  # GK/MF · wind
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 221, control = 193, technique = 174, pressure = 235, physical = 248, intelligence = 216, agility = 254, freedom = 182 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05021410_5000"
-hair = "#DAD1A6"
-face = "#AC8864"
-iris = "#E19216"
-skin = "#AC8864"
+[edit.skills]
+techniques = {
+  "VR.Technique.Rotary_Sander" = 1,
+  "VR.Technique.Crocodile_Crush" = 37,
+  "VR.Technique.Wormhole" = 42,
+  "VR.Technique.Bridge_To_Nowhere" = 56,
+}
+spirit = { "VR.Keshin.Gigante" = 1 }

@@ -1,3 +1,4 @@
+-- vrfw: read_order = "TrainingField"
 -- The Training Field part, script side: the rooms, mazes and levels of Rooms/, Mazes/ and Levels/, the player's spot
 -- and progress in the mod's save data, and the commands the field menu (Menus/training_field) and the board node call.
 
@@ -26,17 +27,16 @@ local ROOMS, MAZES, LEVELS, MATCH = nil, nil, nil, nil
 
 -- Every [[VictoryRoadDeluxe.<kind>]] entry of the files of one declaration type is handed to `take`.
 local function read_declarations(type_name, kind, take)
-  local ok, files = pcall(VRFW.files.declarations, type_name)
-  if not ok then
-    warn(type_name .. " could not be read (" .. tostring(files) .. ")")
+  local schema, why = VRFW.declarations.schema(type_name)
+  if not schema then
+    warn(type_name .. " could not be read (" .. tostring(why) .. ")")
     return
   end
-  for _, file in ipairs(type(files) == "table" and files or {}) do
-    local root = type(file.data) == "table" and file.data.VictoryRoadDeluxe or nil
-    if type(root) == "table" then
-      for _, entry in ipairs(type(root[kind]) == "table" and root[kind] or {}) do
-        take(entry, file, root)
-      end
+  local files, notes = VRFW.declarations.tables(type_name)
+  for _, note in ipairs(notes) do warn(note) end
+  for _, file in ipairs(files) do
+    for _, entry in ipairs(type(file.value[kind]) == "table" and file.value[kind] or {}) do
+      take(entry, file, file.value)
     end
   end
 end

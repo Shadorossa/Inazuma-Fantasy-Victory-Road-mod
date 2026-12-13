@@ -1,109 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_ie2_1300_bb"
 name_text = "mary_times"
-series = "IE2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s52g001"
+stadium_fallback = "VR.Stadium.Mary_Times_Pitch"
 stadium_image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx"
-tactics = ["wht30020", "wht30250", "wht30470"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "s52g001", image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx", image_name = "ev_bb_s52g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_ie2_1300"]
-roster = "exact"
+tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Suction_Vortex", "VR.Technique.Aurora_Obscure"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Mary_Times_Pitch", image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx", image_name = "ev_bb_s52g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Mary_Times"]
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "ie2_1300_kit"
-emblem = "em020040"
+emblem = "VR.Crest.Mary_Times"
 skills = []
-stadium = "s52g001"
-
-[[add.member]]
-card = "c02024010"
-moves = { whk00280 = 1, whk00200 = 1, whk00590 = 1 }  # Table-Turner, Tsunami Wall, Barrier Reef
-
-[[add.member]]
-slot = 4
-card = "c02024020"
-number = 2
-moves = { whd00030 = 1, who00470 = 1, who00450 = 1, whd00330 = 1 }  # Coil Turn, Water Veil, Big Fan, Fake Bomber
-
-[[add.member]]
-slot = 3
-card = "c02024030"
-number = 3
-moves = { whd00400 = 1, whd00100 = 1 }  # No Escape, Sumo Stomp
-
-[[add.member]]
-slot = 1
-card = "c02024040"
-number = 4
-captain = true
-moves = { whs00460 = 1, whd00490 = 1, whs00990 = 1, whd00530 = 1, wap01005 = 1 }  # Tsunami Boost, Whale Guard, The Typhoon, Perfect Tower, Instant Burst
-
-[[add.member]]
-card = "c02024050"
-number = 5
-moves = { who00070 = 1, whd00660 = 1, whd00400 = 1, whd00020 = 1 }  # Scorching Tackle, Rolling Slide, No Escape, Killer Slide
-
-[[add.member]]
-slot = 6
-card = "c02024060"
-number = 6
-moves = { whs00090 = 1, whd00210 = 1, whd00490 = 1, whd00070 = 1, wap01005 = 1 }  # Phantom Shot, Blade Attack, Whale Guard, Cyclone, Instant Burst
-
-[[add.member]]
-slot = 8
-card = "c02024070"
-number = 7
-moves = { whd00410 = 1, who00320 = 1, who00570 = 1, whs01090 = 1 }  # Flame Dance, Bubble Gum, Echo Ball, Samba Strike
-
-[[add.member]]
-slot = 7
-card = "c02024080"
-moves = { who00320 = 1, whd00490 = 1, whs01120 = 1, who00570 = 1, wap01005 = 1 }  # Bubble Gum, Whale Guard, The Hurricane, Echo Ball, Instant Burst
-
-[[add.member]]
-slot = 9
-card = "c02024090"
-number = 9
-moves = { whs00720 = 1, whs00100 = 1, whs00570 = 1, who00190 = 1, wap01001 = 1 }  # Eagle Buster, Hawk Shot, Heel Kick, Monkey Turn, Burning Overdrive
-
-[[add.member]]
-slot = 5
-card = "c02024100"
-number = 10
-moves = { who00050 = 1, who00470 = 1, who00320 = 1, who00230 = 1 }  # Dash Accelerator, Water Veil, Bubble Gum, Moonsault
-
-[[add.member]]
-slot = 10
-card = "c02024110"
-moves = { whs00300 = 1, who00080 = 1, whs00210 = 1, whs01130 = 1 }  # Shine Drive, Zigzag Spark, Cross Drive, Megalodon
-
-[[add.member]]
-card = "c02024120"
-moves = { whk00370 = 1, who00030 = 1, whk00200 = 1, whk00460 = 1 }  # Swan Dive, Whirlwind Twister, Tsunami Wall, Ice Block
-
-[[add.member]]
-card = "c02024130"
-moves = { who00190 = 1, who00240 = 1, whs00360 = 1, whd00400 = 1 }  # Monkey Turn, Magic, Dirt Ball, No Escape
-
-[[add.member]]
-card = "c02024140"
-moves = { whs00330 = 1, whs00240 = 1, whd00410 = 1, who00390 = 1 }  # Tarzan Kick, Condor Dive, Flame Dance, Mole Shuffle
-
-[[add.member]]
-card = "c02024150"
-moves = { whs00190 = 1, who00110 = 1, whd00040 = 1, whd00340 = 1 }  # Spiral Shot, Super Armadillo, Earthquake, Volcano Cut
-
-[[add.member]]
-card = "c02024160"
-moves = { whs00040 = 1, who00300 = 1, whs00300 = 1, whs00730 = 1 }  # Wrath Shot, Double Touch, Shine Drive, Butterfly Trance
-
-[[add.member]]
-slot = 19
-card = "c11802050"
-number = 0
+stadium = "VR.Stadium.Mary_Times_Pitch"
+captain = "VR.Character.Hurley_Kane@IE2"
+members = [
+  { card = "VR.Character.Rocky_Black", techniques = { "VR.Technique.Table_Turner" = 1, "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Barrier_Reef" = 1 } },
+  { card = "VR.Character.Chad_Taylor", slot = 4, number = 2, techniques = { "VR.Technique.Coil_Turn" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Big_Fan" = 1, "VR.Technique.Fake_Bomber" = 1 } },
+  { card = "VR.Character.Victor_Hills", slot = 3, number = 3, techniques = { "VR.Technique.No_Escape" = 1, "VR.Technique.Sumo_Stomp" = 1 } },
+  { card = "VR.Character.Hurley_Kane@IE2", slot = 1, number = 4, techniques = { "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Whale_Guard" = 1, "VR.Technique.The_Typhoon" = 1, "VR.Technique.Perfect_Tower" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Hector_Redding", number = 5, techniques = { "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Rolling_Slide" = 1, "VR.Technique.No_Escape" = 1, "VR.Technique.Killer_Slide" = 1 } },
+  { card = "VR.Character.Mackenzie_Fordline", slot = 6, number = 6, techniques = { "VR.Technique.Phantom_Shot" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Whale_Guard" = 1, "VR.Technique.Cyclone" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Cadence_Soundtown@IE2", slot = 8, number = 7, techniques = { "VR.Technique.Flame_Dance" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Echo_Ball" = 1, "VR.Technique.Samba_Strike" = 1 } },
+  { card = "VR.Character.Dora_Delight", slot = 7, techniques = { "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Whale_Guard" = 1, "VR.Technique.The_Hurricane" = 1, "VR.Technique.Echo_Ball" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Tom_Contented", slot = 9, number = 9, techniques = { "VR.Technique.Eagle_Buster" = 1, "VR.Technique.Hawk_Shot" = 1, "VR.Technique.Heel_Kick" = 1, "VR.Technique.Monkey_Turn" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Joston_Easton", slot = 5, number = 10, techniques = { "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Water_Veil" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Moonsault" = 1 } },
+  { card = "VR.Character.Spring_Millpond", slot = 10, techniques = { "VR.Technique.Shine_Drive" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Cross_Drive" = 1, "VR.Technique.Megalodon" = 1 } },
+  { card = "VR.Character.Gaston_Cooley", techniques = { "VR.Technique.Swan_Dive" = 1, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Ice_Block" = 1 } },
+  { card = "VR.Character.Bevan_Breakfast", techniques = { "VR.Technique.Monkey_Turn" = 1, "VR.Technique.Magic" = 1, "VR.Technique.Dirt_Ball" = 1, "VR.Technique.No_Escape" = 1 } },
+  { card = "VR.Character.Jack_Griddle", techniques = { "VR.Technique.Tarzan_Kick" = 1, "VR.Technique.Condor_Dive" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Mole_Shuffle" = 1 } },
+  { card = "VR.Character.Stan_Andagi", techniques = { "VR.Technique.Spiral_Shot" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Volcano_Cut" = 1 } },
+  { card = "VR.Character.Coral_Talent", techniques = { "VR.Technique.Wrath_Shot" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Shine_Drive" = 1, "VR.Technique.Butterfly_Trance" = 1 } },
+  { card = "VR.Character.Jambo_Reemoth", slot = 19, number = 0 },
+]

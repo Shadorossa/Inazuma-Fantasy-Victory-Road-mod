@@ -1,119 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_original_03_bb"
 name_text = "ocean_buddies"
-series = "ORIGINAL"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "b20g001"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "b20g001", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+stadium_fallback = "VR.Stadium.Cove_Beach_Pitch"
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Cove_Beach_Pitch", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_ORIGINAL_03"]
-roster = "exact"
 description = 0
 formation = 0x937CAB03
 kit = "legend_original_03_kit"
-emblem = "em900014"
-tactics = ["wht30250", "wht30200", "wht30040"]
+emblem = "VR.Crest.Dolphin"
+tactics = ["VR.Technique.Suction_Vortex", "VR.Technique.Upsy_Daisy", "VR.Technique.Dual_Typhoon"]
 skills = []
-stadium = "b20g001"
+stadium = "VR.Stadium.Cove_Beach_Pitch"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
-
-[[add.member]]
-card = "c11140510"
-moves = { whk00200 = 1, whk00590 = 1, whk00760 = 1, whk00280 = 1 }  # Tsunami Wall, Barrier Reef, Combustion Catch, Table-Turner
-grades = [2, 1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 2
-card = "c11010070"
-number = 2
-moves = { whd10010 = 1, whd10080 = 1, who00220 = 1, who00950 = 1, wmm11010230 = 1, wap01003 = 1 }  # Twirling Turtle, Kraken Seaquake, Dash Storm, Tornado Tunnel, Mix 'n' Match: Raika, Ironclad Guardian
-grades = [2, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11020070"
-number = 3
-moves = { whs00460 = 1, who00680 = 1, whd00790 = 1, whd00700 = 1, wap01003 = 1 }  # Tsunami Boost, Log Roll, Ozone Flayer, Dawnrise, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 1
-card = "c11060080"
-number = 4
-moves = { whd00080 = 1, who10060 = 1, who00810 = 1, whd00260 = 1 }  # Fake Ball, Niagara Falls, Dance on Air, Circus Block
-grades = [2, 1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 4
-card = "c11140110"
-moves = { whd00720 = 1, who00680 = 1, whs01640 = 1, who00750 = 1 }  # Mystifying Mist, Log Roll, Flying Fish, Frosticle
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11030090"
-moves = { whd00750 = 1, who00080 = 1, whd00180 = 1, whd00300 = 1, wap01004 = 1 }  # Whirlpool, Zigzag Spark, Harvest, Gravitation, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c11060060"
-number = 7
-moves = { whs00130 = 1, who00810 = 1, whd10040 = 1, who00520 = 1, wap01005 = 1 }  # Spinning Shot, Dance on Air, Deep Diver, The Ikaros, Instant Burst
-grades = [-1, 1, 2, 1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c11010220"
-number = 8
-captain = true
-moves = { whs10150 = 1, who00680 = 1, who00590 = 1, whs00460 = 1, wap01004 = 1 }  # Flying Marlin, Log Roll, Air Ride, Tsunami Boost, Elemental Catalyst
-grades = [3, 1, -1, 1, -1, -1]
-
-[[add.member]]
-slot = 8
-card = "c11140030"
-moves = { whs01640 = 1, whs00460 = 1, who00300 = 1, whs10080 = 1 }  # Flying Fish, Tsunami Boost, Double Touch, Sniper Shot
-grades = [1, 1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11140010"
-moves = { who00680 = 1, whs01740 = 1, who00640 = 1, whs00340 = 1 }  # Log Roll, Rainbow Bubble Burst, Angel Ball, God Knows
-grades = [-1, 1, 2, -1, -1, -1]
-
-[[add.member]]
-card = "c11700270"
-moves = { who00370 = 1, whs03100 = 1, whs02530 = 1, whs02060 = 1, wap01001 = 1 }  # Lightning Bolt, Shark Shooter, Bubble Trouble, Cupid's Arrow, Burning Overdrive
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11700590"
-moves = { who00720 = 1, whs01130 = 1, whs01640 = 1, whs00560 = 1 }  # Dragster, Megalodon, Flying Fish, Revolution V
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11700520"
-moves = { who00740 = 1, whs01000 = 1, whs00990 = 1, whs00560 = 1 }  # Easy Breezy, Whirlwind Drop, The Typhoon, Revolution V
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11700760"
-moves = { who00110 = 1, whs01640 = 1, whs01490 = 1, whs02530 = 1 }  # Super Armadillo, Flying Fish, Jumping Jack , Bubble Trouble
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11736010"
-moves = { whk00460 = 1, whd00280 = 1, whd00120 = 1, whd00700 = 1 }  # Ice Block, The Tower, Hurricane Arrows, Dawnrise
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c11100090"
-moves = { whd00050 = 1, whd00070 = 1, whd00210 = 1, who00630 = 1 }  # Quick Draw, Cyclone, Blade Attack, Ultra Moon
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c11500870"
-number = 0
+captain = "VR.Character.Florent_Shorleigh@Victory_Road"
+members = [
+  { card = "VR.Character.Hopkins_Foamcrest", techniques = { "VR.Technique.Tsunami_Wall" = { level = 1, grade = 2 }, "VR.Technique.Barrier_Reef" = { level = 1, grade = 1 }, "VR.Technique.Combustion_Catch" = { level = 1, grade = 1 }, "VR.Technique.Table_Turner" = 1 } },
+  { card = "VR.Character.Cade_Shelby@Victory_Road", slot = 2, number = 2, techniques = { "VR.Technique.Twirling_Turtle" = { level = 1, grade = 2 }, "VR.Technique.Kraken_Seaquake" = { level = 1, grade = 2 }, "VR.Technique.Dash_Storm" = 1, "VR.Technique.Tornado_Tunnel" = 1, "VR.Miximax.Mix_N_Match_Raika" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Clement_Mariner", number = 3, techniques = { "VR.Technique.Tsunami_Boost" = { level = 1, grade = 1 }, "VR.Technique.Log_Roll" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Dawnrise" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Judie_Cassios", slot = 1, number = 4, techniques = { "VR.Technique.Fake_Ball" = { level = 1, grade = 2 }, "VR.Technique.Niagara_Falls" = { level = 1, grade = 1 }, "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Circus_Block" = 1 } },
+  { card = "VR.Character.Seon_Gulliver", slot = 4, techniques = { "VR.Technique.Mystifying_Mist" = { level = 1, grade = 1 }, "VR.Technique.Log_Roll" = 1, "VR.Technique.Flying_Fish" = 1, "VR.Technique.Frosticle" = 1 } },
+  { card = "VR.Character.Everett_Shipman", techniques = { "VR.Technique.Whirlpool" = { level = 1, grade = 1 }, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Harvest" = 1, "VR.Technique.Gravitation" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Maribelle_Flanmir", slot = 7, number = 7, techniques = { "VR.Technique.Spinning_Shot" = 1, "VR.Technique.Dance_On_Air" = { level = 1, grade = 1 }, "VR.Technique.Deep_Diver" = { level = 1, grade = 2 }, "VR.Technique.The_Ikaros" = { level = 1, grade = 1 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Florent_Shorleigh@Victory_Road", slot = 6, number = 8, techniques = { "VR.Technique.Flying_Marlin" = { level = 1, grade = 3 }, "VR.Technique.Log_Roll" = { level = 1, grade = 1 }, "VR.Technique.Air_Ride" = 1, "VR.Technique.Tsunami_Boost" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Kean_Aimes", slot = 8, techniques = { "VR.Technique.Flying_Fish" = { level = 1, grade = 1 }, "VR.Technique.Tsunami_Boost" = { level = 1, grade = 1 }, "VR.Technique.Double_Touch" = 1, "VR.Technique.Sniper_Shot" = 1 } },
+  { card = "VR.Character.Asuna_Sugami", techniques = { "VR.Technique.Log_Roll" = 1, "VR.Technique.Rainbow_Bubble_Burst" = { level = 1, grade = 1 }, "VR.Technique.Angel_Ball" = { level = 1, grade = 2 }, "VR.Technique.God_Knows" = 1 } },
+  { card = "VR.Character.Kye_Sendon", techniques = { "VR.Technique.Lightning_Bolt" = { level = 1, grade = 1 }, "VR.Technique.Shark_Shooter" = { level = 1, grade = 2 }, "VR.Technique.Bubble_Trouble" = 1, "VR.Technique.Cupids_Arrow" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Kohara_Staley", techniques = { "VR.Technique.Dragster" = { level = 1, grade = 1 }, "VR.Technique.Megalodon" = 1, "VR.Technique.Flying_Fish" = 1, "VR.Technique.Revolution_V" = 1 } },
+  { card = "VR.Character.Finley_Brooks", techniques = { "VR.Technique.Easy_Breezy" = { level = 1, grade = 1 }, "VR.Technique.Whirlwind_Drop" = 1, "VR.Technique.The_Typhoon" = 1, "VR.Technique.Revolution_V" = 1 } },
+  { card = "VR.Character.Ballmer_Netting", techniques = { "VR.Technique.Super_Armadillo" = { level = 1, grade = 1 }, "VR.Technique.Flying_Fish" = 1, "VR.Technique.Jumping_Jack" = 1, "VR.Technique.Bubble_Trouble" = 1 } },
+  { card = "VR.Character.Jella_Fisker", techniques = { "VR.Technique.Ice_Block" = { level = 1, grade = 1 }, "VR.Technique.The_Tower" = 1, "VR.Technique.Hurricane_Arrows" = 1, "VR.Technique.Dawnrise" = 1 } },
+  { card = "VR.Character.Susen_Faircourt", techniques = { "VR.Technique.Quick_Draw" = { level = 1, grade = 1 }, "VR.Technique.Cyclone" = 1, "VR.Technique.Blade_Attack" = 1, "VR.Technique.Ultra_Moon" = 1 } },
+  { card = "VR.Character.Serina_Shelby", slot = 19, number = 0 },
+]

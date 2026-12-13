@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Lumina"
+tags = ["divine", "wall"]
+
+[edit.model]
+colours = { hair = "#E5DE90", face = "#FECBB8", iris = "#229D33", skin = "#FECBB8" }
+
+[edit.param]
+stats = { kick = 266, control = 216, technique = 243, pressure = 213, physical = 238, intelligence = 235, agility = 211, freedom = 144 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Aurora_Curtain" = 13,
+  "VR.Technique.Crystal_Barrier" = 20,
+  "VR.Technique.White_Hole" = 30,
+  "VR.Technique.Force_Shield" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Curtain of Light",
+  es = "Cortina de luz",
+  fr = "Rideau de lumière",
+  de = "Lichtvorhang",
+  it = "Sipario di luce",
+  pt = "Cortina de luz",
+  ja = "光のカーテン",
+  zh_hans = "光之帷幕",
+  zh_hant = "光之帷幕",
+}
+effects = { catch_power = "+6%", if = { score = "winning" } }

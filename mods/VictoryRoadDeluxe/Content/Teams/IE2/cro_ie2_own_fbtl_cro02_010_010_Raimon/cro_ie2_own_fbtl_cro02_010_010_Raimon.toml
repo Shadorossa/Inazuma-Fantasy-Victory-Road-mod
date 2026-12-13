@@ -1,91 +1,20 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie2_01"
-key = "evt_te_909165"
-
-[[edit]]
-id = "cro_ie2_own_fbtl_cro02_010_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00010 = 41, whk00220 = 1, whk00440 = 140, whs00480 = 140 }  # God Hand, Majin the Hand, Fist of Justice, The Earth
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00010 = 41, who00110 = 56, who00170 = 72, whd00350 = 140 }  # The Wall, Super Armadillo, Mole Fake, Stone Wall
-
-[[edit.member]]
-patch = true
-level_offset = -1
-moves = { whd00030 = 41, whd00220 = 62, whd00090 = 74, whd00170 = 100 }  # Coil Turn, About Face, Shadow Stitch, Bamboo Pattern
-
-[[edit.member]]
-patch = true
-level_offset = 1
-moves = { who00020 = 41, who00010 = 65, whd00250 = 78, whs00370 = 85 }  # Flurry Dash, Clone Faker, Clone Defence, Fire Rooster
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00190 = 47, whs00140 = 55, whs00270 = 68, who00340 = 80 }  # Monkey Turn, Comet Shot, Utter Gutsiness Bat, Armadillo Circus
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { who00040 = 41, whs00380 = 1, whd00130 = 41, whs00020 = 41, whs00870 = 95 }  # Illusory Ball, Inazuma Break, Spinning Cut, Twin Boost, Triple Boost
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00030 = 41, whs00550 = 58, whs00530 = 75, whd00250 = 88 }  # Whirlwind Twister, Gyro Head, Kung Fu Fighting, Clone Defence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00050 = 41, who00040 = 60, who00220 = 78 }  # Quick Draw, Illusory Ball, Dash Storm
-
-[[edit.member]]
-patch = true
-level_offset = -1
-moves = { whs00070 = 41, who00140 = 54, whd00080 = 63, whs00010 = 77 }  # Grenade Shot, Bewildered, Fake Ball, Inazuma Drop
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00080 = 41, whs00150 = 52, whd00230 = 70 }  # Zigzag Spark, Rolling Kick, Shooting Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00060 = 1, whs00350 = 64, whs00830 = 140, whs00840 = 92 }  # Dragon Crash, Dragon Tornado, Wyvern Crash, Wyvern Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = -2
-moves = { who00100 = 70, who00130 = 115, whs00900 = 139 }  # Black Magic, Attack Scan, God Break
-
-[[edit.member]]
-slot = 16
-patch = true
-level_offset = 0
-moves = { whs00090 = 41, whs00620 = 71, whs00480 = 115 }  # Phantom Shot, Bed of Roses, The Earth
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00130 = 41, whd00130 = 67, whs00470 = 110 }  # Attack Scan, Spinning Cut, Death Zone 2
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00030 = 41, whk00010 = 63, whk00440 = 110 }  # Fireball Knuckle, God Hand, Fist of Justice
+based_on = "VR.Team.Raimon_15"
+changes = [
+  { card = "VR.Character.Mark_Evans@IE1", level = "+2", techniques = { "VR.Technique.God_Hand" = 41, "VR.Technique.Majin_The_Hand" = 1, "VR.Technique.Fist_Of_Justice" = 140, "VR.Technique.The_Earth" = 140 } },
+  { card = "VR.Character.Jack_Wallside@IE1", level = "+0", techniques = { "VR.Technique.The_Wall" = 41, "VR.Technique.Super_Armadillo" = 56, "VR.Technique.Mole_Fake" = 72, "VR.Technique.Stone_Wall" = 140 } },
+  { card = "VR.Character.Jim_Wraith@IE1", level = "-1", techniques = { "VR.Technique.Coil_Turn" = 41, "VR.Technique.About_Face" = 62, "VR.Technique.Shadow_Stitch" = 74, "VR.Technique.Bamboo_Pattern" = 100 } },
+  { card = "VR.Character.Nathan_Swift@IE1", level = "+1", techniques = { "VR.Technique.Flurry_Dash" = 41, "VR.Technique.Clone_Faker" = 65, "VR.Technique.Clone_Defence" = 78, "VR.Technique.Fire_Rooster" = 85 } },
+  { card = "VR.Character.Tod_Ironside@IE1", level = "+0", techniques = { "VR.Technique.Monkey_Turn" = 47, "VR.Technique.Comet_Shot" = 55, "VR.Technique.Utter_Gutsiness_Bat" = 68, "VR.Technique.Armadillo_Circus" = 80 } },
+  { card = "VR.Character.Jude_Sharp@IE1", level = "+2", techniques = { "VR.Technique.Illusory_Ball" = 41, "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Spinning_Cut" = 41, "VR.Technique.Twin_Boost" = 41, "VR.Technique.Triple_Boost" = 95 } },
+  { card = "VR.Character.Tim_Saunders@IE1", level = "+0", techniques = { "VR.Technique.Whirlwind_Twister" = 41, "VR.Technique.Gyro_Head" = 58, "VR.Technique.Kung_Fu_Fighting" = 75, "VR.Technique.Clone_Defence" = 88 } },
+  { card = "VR.Character.Maxwell_Carson@IE1", level = "+0", techniques = { "VR.Technique.Quick_Draw" = 41, "VR.Technique.Illusory_Ball" = 60, "VR.Technique.Dash_Storm" = 78 } },
+  { card = "VR.Character.Sam_Kincaid@IE1", level = "-1", techniques = { "VR.Technique.Grenade_Shot" = 41, "VR.Technique.Bewildered" = 54, "VR.Technique.Fake_Ball" = 63, "VR.Technique.Inazuma_Drop" = 77 } },
+  { card = "VR.Character.Steve_Grim@IE1", level = "+0", techniques = { "VR.Technique.Zigzag_Spark" = 41, "VR.Technique.Rolling_Kick" = 52, "VR.Technique.Shooting_Star" = 70 } },
+  { card = "VR.Character.Kevin_Dragonfly@IE1", level = "+0", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Dragon_Tornado" = 64, "VR.Technique.Wyvern_Crash" = 140, "VR.Technique.Wyvern_Blizzard" = 92 } },
+  { card = "VR.Character.William_Glass@IE1", level = "-2", techniques = { "VR.Technique.Black_Magic" = 70, "VR.Technique.Attack_Scan" = 115, "VR.Technique.God_Break" = 139 } },
+  { card = "VR.Character.Nelly_Raimon@IE1", level = "+0", techniques = { "VR.Technique.Phantom_Shot" = 41, "VR.Technique.Bed_Of_Roses" = 71, "VR.Technique.The_Earth" = 115 } },
+  { card = "VR.Character.Celia_Hills@IE1", level = "+0", techniques = { "VR.Technique.Attack_Scan" = 41, "VR.Technique.Spinning_Cut" = 67, "VR.Technique.Death_Zone_2" = 110 } },
+  { card = "VR.Character.Silvia_Woods@IE1", level = "+0", techniques = { "VR.Technique.Fireball_Knuckle" = 41, "VR.Technique.God_Hand" = 63, "VR.Technique.Fist_Of_Justice" = 110 } },
+]

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 10
-roster = "exact"
 name = "Los Cañoneros"
-[[add.member]]
-card = "c01004840"
-loadout = 0  # Pay Chance · GK
-[[add.member]]
-card = "c01009760"
-loadout = 0  # Rocky Rollans · DF
-[[add.member]]
-card = "c01004860"
-loadout = 0  # Tosh Coach · DF
-[[add.member]]
-card = "c01004880"
-loadout = 0  # Paul Sapp · MF
-[[add.member]]
-card = "c01004890"
-loadout = 0  # Macky Valley · FW
+members = [
+  { card = "VR.Character.Pay_Chance", techniques = "own" },
+  { card = "VR.Character.Rocky_Rollans", techniques = "own" },
+  { card = "VR.Character.Tosh_Coach", techniques = "own" },
+  { card = "VR.Character.Paul_Sapp", techniques = "own" },
+  { card = "VR.Character.Macky_Valley", techniques = "own" },
+]

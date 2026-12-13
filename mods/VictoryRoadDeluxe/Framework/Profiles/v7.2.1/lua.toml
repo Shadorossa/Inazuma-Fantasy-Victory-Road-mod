@@ -13,7 +13,6 @@
 #                  the main-chunk locals it serves (upvalues of the `global:` functions), `unreachable` = locals no function reaches
 # [[command]]      a retail Lua command (funcLuaCommand / funcLuaMenuCommand id) the grafts call
 type = "VRFW.GameProfile"
-schema = 1
 
 [[point]]
 name = "common_skill_telop.SetupCommonSkillTelop.HissatsuLevelBanner"
@@ -1648,36 +1647,6 @@ source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
 [[lua_function]]
 name = "fade_menu_encount.Step"
 stem = "fade_menu_encount"
-fingerprint = "fnv1a64:f183a3bcb6e672ef"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
-
-[[lua_function]]
-name = "game_over_menu.OnDecideFocus"
-stem = "game_over_menu"
-fingerprint = "fnv1a64:73fc6ce298b7c98e"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
-
-[[lua_function]]
-name = "game_over_menu.OnInit"
-stem = "game_over_menu"
-fingerprint = "fnv1a64:5748fce32f372879"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
-
-[[lua_function]]
-name = "game_over_menu.OnOpenLayer"
-stem = "game_over_menu"
-fingerprint = "fnv1a64:b3b0bd5e9e8f40e1"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
-
-[[lua_function]]
-name = "game_over_menu.OnSetupLayer"
-stem = "game_over_menu"
-fingerprint = "fnv1a64:3a651cca419cc685"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
-
-[[lua_function]]
-name = "game_over_menu.Step"
-stem = "game_over_menu"
 fingerprint = "fnv1a64:f183a3bcb6e672ef"
 source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
 
@@ -3327,7 +3296,7 @@ source = ["promotes:victoryroaddeluxe_inarogue_vs"]
 
 [[command]]
 name = "CMND_ADD_ITEM_ONLY"
-source = ["crc:0x711fe46a", "grafts:6"]
+source = ["crc:0x711fe46a", "grafts:5"]
 
 [[command]]
 name = "CMND_BGM_STOP"
@@ -3359,11 +3328,11 @@ source = ["crc:0x8a8491fb", "grafts:1"]
 
 [[command]]
 name = "CMND_CLOSE_MENU_OBJECT"
-source = ["crc:0x13193de3", "grafts:15"]
+source = ["crc:0x13193de3", "grafts:14"]
 
 [[command]]
 name = "CMND_DELETE_ITEM"
-source = ["crc:0x195e1fd9", "grafts:2"]
+source = ["crc:0x195e1fd9", "grafts:1"]
 
 [[command]]
 name = "CMND_EXEC_CRAFT_OBJ_ID"
@@ -3376,10 +3345,6 @@ source = ["crc:0xe8491b82", "grafts:1"]
 [[command]]
 name = "CMND_GET_CHARA_INFO"
 source = ["crc:0xf2048eb0", "grafts:6"]
-
-[[command]]
-name = "CMND_GET_CHARA_TEAM_PASSIVE_INFO"
-source = ["crc:0xf3483ce9", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_CHRONICLE_CLEAR_STATUS"
@@ -3395,7 +3360,7 @@ source = ["crc:0x4612788b", "grafts:7"]
 
 [[command]]
 name = "CMND_GET_DRAW_PRIORITY"
-source = ["crc:0x3cb1c712", "grafts:3"]
+source = ["crc:0x3cb1c712", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_GLOBAL_BIT_FLAG"
@@ -3407,15 +3372,15 @@ source = ["crc:0xa50c0747", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_GROUP_INDEX"
-source = ["crc:0x06b19aff", "grafts:2"]
+source = ["crc:0x06b19aff", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_ITEM_NUM"
-source = ["crc:0x77e5f9c8", "grafts:3"]
+source = ["crc:0x77e5f9c8", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_ITEM_PARAM"
-source = ["crc:0x70453ceb", "grafts:2"]
+source = ["crc:0x70453ceb", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_LAYER_LOCAL_POS"
@@ -3427,11 +3392,11 @@ source = ["crc:0x21fbc555", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_MENU_TEXT_RECT_SIZE"
-source = ["crc:0xd391b271", "grafts:5"]
+source = ["crc:0xd391b271", "grafts:4"]
 
 [[command]]
 name = "CMND_GET_MESH_GLOBAL_POSITION"
-source = ["crc:0x1dc2454a", "grafts:6"]
+source = ["crc:0x1dc2454a", "grafts:4"]
 
 [[command]]
 name = "CMND_GET_MESH_POSE"
@@ -3439,15 +3404,11 @@ source = ["crc:0x8d7494c2", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_PASSIVE_EFFECT_INFO"
-source = ["crc:0x20e64c3f", "grafts:2"]
+source = ["crc:0x20e64c3f", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_PASSIVE_SKILL_INFO"
 source = ["crc:0x565a1235", "grafts:1"]
-
-[[command]]
-name = "CMND_GET_PLAY_GAME_MODE"
-source = ["crc:0xb314c568", "grafts:4"]
 
 [[command]]
 name = "CMND_GET_SCN_CHARA_POS"
@@ -3463,7 +3424,7 @@ source = ["crc:0x3af6df1b", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_SOCCER_SKILL_INFO"
-source = ["crc:0x99d09f9e", "grafts:6"]
+source = ["crc:0x99d09f9e", "grafts:5"]
 
 [[command]]
 name = "CMND_GET_SPECIAL_TACTICS_INFO"
@@ -3479,11 +3440,11 @@ source = ["crc:0x7df62bc7", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_TEAM_SET_INFO"
-source = ["crc:0x3d935467", "grafts:16"]
+source = ["crc:0x3d935467", "grafts:14"]
 
 [[command]]
 name = "CMND_GET_VS_USE_TEAM_SET"
-source = ["crc:0xdd5c4cd4", "grafts:11"]
+source = ["crc:0xdd5c4cd4", "grafts:9"]
 
 [[command]]
 name = "CMND_IS_CLOSE_MENU_OBJECT"
@@ -3507,11 +3468,11 @@ source = ["crc:0x0fa7dbff", "grafts:5"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU"
-source = ["crc:0x0fc9e076", "grafts:6"]
+source = ["crc:0x0fc9e076", "grafts:5"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU_OBJECT"
-source = ["crc:0x84fcef86", "grafts:10"]
+source = ["crc:0x84fcef86", "grafts:9"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
@@ -3519,7 +3480,7 @@ source = ["crc:0x4b438a8f", "grafts:9"]
 
 [[command]]
 name = "CMND_IS_LOADING_LAYER"
-source = ["crc:0xb641d667", "grafts:7"]
+source = ["crc:0xb641d667", "grafts:6"]
 
 [[command]]
 name = "CMND_IS_MESH_VISIBLE"
@@ -3543,7 +3504,7 @@ source = ["crc:0x2581dc5c", "grafts:15"]
 
 [[command]]
 name = "CMND_OPEN_LAYER_ARRAY"
-source = ["crc:0x804acf1a", "grafts:5"]
+source = ["crc:0x804acf1a", "grafts:4"]
 
 [[command]]
 name = "CMND_OPEN_MENU_OBJECT"
@@ -3563,7 +3524,7 @@ source = ["crc:0xd4814c29", "grafts:1"]
 
 [[command]]
 name = "CMND_SEARCH_PRIM_INDEX"
-source = ["crc:0x72dc82ea", "grafts:10"]
+source = ["crc:0x72dc82ea", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_CHARA_MODEL_SHADOW"
@@ -3583,7 +3544,7 @@ source = ["crc:0x16c1c4c0", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_DRAW_PRIORITY"
-source = ["crc:0x58e879a0", "grafts:9"]
+source = ["crc:0x58e879a0", "grafts:7"]
 
 [[command]]
 name = "CMND_SET_ENABLE_CTRL_FOCUS"
@@ -3603,19 +3564,19 @@ source = ["crc:0x69c9f55c", "grafts:15"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_POS"
-source = ["crc:0x52d91057", "grafts:17"]
+source = ["crc:0x52d91057", "grafts:15"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
-source = ["crc:0xe13a9cb1", "grafts:15"]
+source = ["crc:0xe13a9cb1", "grafts:14"]
 
 [[command]]
 name = "CMND_SET_LAYER_MODEL_ALPHA"
-source = ["crc:0xfc393cac", "grafts:6"]
+source = ["crc:0xfc393cac", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_LAYER_VISIBLE"
-source = ["crc:0x2a64b198", "grafts:29"]
+source = ["crc:0x2a64b198", "grafts:27"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_ALPHA"
@@ -3623,7 +3584,7 @@ source = ["crc:0x432a2ba7", "grafts:3"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_STRING"
-source = ["crc:0x4096e67e", "grafts:25"]
+source = ["crc:0x4096e67e", "grafts:23"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_VISIBLE"
@@ -3631,7 +3592,7 @@ source = ["crc:0x59b7a7b2", "grafts:13"]
 
 [[command]]
 name = "CMND_SET_MESH_VISIBLE"
-source = ["crc:0xcb0296b4", "grafts:27"]
+source = ["crc:0xcb0296b4", "grafts:25"]
 
 [[command]]
 name = "CMND_SET_ON_CHANGE_FOCUS_MOUSE"
@@ -3647,7 +3608,7 @@ source = ["crc:0x844f0c98", "grafts:3"]
 
 [[command]]
 name = "CMND_SET_PRIM_COLOR"
-source = ["crc:0x32f97d1b", "grafts:6"]
+source = ["crc:0x32f97d1b", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_SCN_CHARA_REGIST_TYPE"
@@ -3670,10 +3631,6 @@ name = "CMND_STOP_ANIME"
 source = ["crc:0x14016f35", "grafts:2"]
 
 [[command]]
-name = "CMND_SYSTEM_AUTO_SAVE"
-source = ["crc:0xdaf88496", "grafts:4"]
-
-[[command]]
 name = "CMND_TEXT_CONVERT"
 source = ["crc:0x30ebe5a1", "grafts:2"]
 
@@ -3687,8 +3644,8 @@ source = ["crc:0xc491114f", "grafts:1"]
 
 [[command]]
 name = "CMND_UPDATE_SYNERGY_BUTTON"
-source = ["crc:0x474419a5", "grafts:3"]
+source = ["crc:0x474419a5", "grafts:1"]
 
 [[command]]
 name = "CMND_UPDATE_TEXT_PLATE"
-source = ["crc:0x45e9070a", "grafts:2"]
+source = ["crc:0x45e9070a", "grafts:1"]

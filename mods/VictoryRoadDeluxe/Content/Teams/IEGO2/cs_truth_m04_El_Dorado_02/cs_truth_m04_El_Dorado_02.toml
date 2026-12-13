@@ -1,105 +1,38 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # El Dorado Equipo 02 (cs_05, 3DS team 94AE609A; template tm_cro_legend_GO2_02)
-[[add]]
-based_on = "tm_cro_legend_GO2_02"
-level = 116
-series = "GO2"
-kit = "GO2_giru"  # Gihl Kit: the closest Victory Road kit to the original Giru (away) (research/build/taisen_route_kits.tsv).
-emblem = "em050238"  # the game's crest of this team (em050238, El Dorado 02; owner 2026-11-24); the roster stays the Chrono Stone line-up
-roster = "exact"
-name = { all = "El Dorado 02", es = "El Dorado Equipo 02", ja = "エルドラドチーム０２" }
-short = { all = "El Dorado 02", es = "El Dorado Equipo 02", ja = "エルドラドチーム０２" }
-
-[[add.member]]
-player = "c05029620"  # Mecha-Mark
-number = 1
-moves = { whk00010 = 1, whk01120 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c05021820"  # Dee Vee
-number = 2
-moves = { whd01110 = 1, who01050 = 1, whd00820 = 1 }
-
-[[add.member]]
-player = "c05020430"  # Echo
-number = 3
-moves = { whd01000 = 1, whk00040 = 1, whd01130 = 1 }
-
-[[add.member]]
-player = "c05020630"  # Kilo
-number = 4
-moves = { whd01000 = 1, who00670 = 1, whd01030 = 1 }
-
-[[add.member]]
-player = "c04000020"  # Subaru Honda
-number = 5
-moves = { whd00740 = 1, whs00270 = 1, whd00830 = 1 }
-
-[[add.member]]
-player = "c04000090"  # Riccardo Di Rigo
-number = 6
-moves = { whs01570 = 1, who00730 = 1, whs01050 = 1, who00850 = 1 }
-
-[[add.member]]
-player = "c05020510"  # Mike
-number = 7
-moves = { whs02030 = 1, whs01970 = 1 }
-
-[[add.member]]
-player = "c05021500"  # Zanark Avalonic
-number = 8
-moves = { whs02080 = 1, who00990 = 1, whd01070 = 1 }
-
-[[add.member]]
-player = "c05020500"  # Alpha
-number = 9
-moves = { whs01950 = 1, who00780 = 1, whs02030 = 1 }
-
-[[add.member]]
-player = "c05020700"  # Beta
-number = 10
-moves = { whs01980 = 1, who00940 = 1 }
-
-[[add.member]]
-player = "c05020800"  # Gamma
-number = 11
-moves = { whs02200 = 1, who01040 = 1 }
-
-[[add.member]]
-player = "c05020710"  # Romeo
-number = 12
-moves = { whk01030 = 1, whk00410 = 1 }
-
-[[add.member]]
-player = "c05021870"  # Kay Zirro
-number = 13
-moves = { who01050 = 1, whd00820 = 1, whs01510 = 1, who00700 = 1 }
-
-[[add.member]]
-player = "c04000290"  # Hugues Baudet
-number = 14
-moves = { who00530 = 1 }
-
-[[add.member]]
-player = "c04000260"  # Shunsuke Aoyama
-number = 15
-moves = { who00730 = 1 }
-
-[[add.member]]
-player = "c05021960"  # Ji Tenn
-number = 16
-moves = { whs00440 = 1, whs01610 = 1, whd00980 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "cs_truth_m04"
+based_on = "VR.Team.Omega_Elite"
+level = 116
+kit = "VR.Kit.Gihl"  # Gihl Kit: the closest Victory Road kit to the original Giru (away) (research/build/taisen_route_kits.tsv).
+emblem = "VR.Crest.El_Dorado_02"  # the game's crest of this team (em050238, El Dorado 02; owner 2026-11-24); the roster stays the Chrono Stone line-up
+name = {
+  all = "El Dorado 02",
+  es = "El Dorado Equipo 02",
+  ja = "エルドラドチーム０２",
+}
+short = {
+  all = "El Dorado 02",
+  es = "El Dorado Equipo 02",
+  ja = "エルドラドチーム０２",
+}
+captain = "VR.Character.Mecha_Mark@GO2"
+members = [
+  { card = "VR.Character.Mecha_Mark@GO2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Penguin_The_Hand" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Dee_Vee@GO2", techniques = { "VR.Technique.Acrobotics" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Slice_And_Dice" = 1 } },
+  { card = "VR.Character.Echo", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Shot_Pocket" = 1, "VR.Technique.Electric_Impedance" = 1 } },
+  { card = "VR.Character.Kilo@GO2", techniques = { "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Magnetism" = 1 } },
+  { card = "VR.Character.Subaru_Honda", techniques = { "VR.Technique.Runaway_Train" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Pincer_Pinch" = 1 } },
+  { card = "VR.Character.Riccardo_Di_Rigo@GO1", techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1, "VR.Technique.Athenas_Anthem" = 1 } },
+  { card = "VR.Character.Mike@GO2", techniques = { "VR.Technique.Gaussian_Goal" = 1, "VR.Technique.Plasma_Ball" = 1 } },
+  { card = "VR.Character.Zanark_Avalonic@GO2", techniques = { "VR.Technique.Disaster_Strike" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Fire_Drill" = 1 } },
+  { card = "VR.Character.Alpha@GO2", techniques = { "VR.Technique.Spin_Meister" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Gaussian_Goal" = 1 } },
+  { card = "VR.Character.Beta@GO2", techniques = { "VR.Technique.Fission_And_Fusion" = 1, "VR.Technique.Spin_Out" = 1 } },
+  { card = "VR.Character.Gamma@GO2", techniques = { "VR.Technique.Atomic_Spin" = 1, "VR.Technique.Format_Disk" = 1 } },
+  { card = "VR.Character.Romeo@GO2", techniques = { "VR.Technique.Gyro_Blocker" = 1, "VR.Technique.Wormhole" = 1 } },
+  { card = "VR.Character.Kay_Zirro@GO2", techniques = { "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Grand_Slam" = 1 } },
+  { card = "VR.Character.Hugues_Baudet", techniques = { "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Shunsuke_Aoyama", techniques = { "VR.Technique.Hey_Presto" = 1 } },
+  { card = "VR.Character.Ji_Tenn@GO2", techniques = { "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Hyper_Swiper" = 1 } },
+]
 card_moves = 4

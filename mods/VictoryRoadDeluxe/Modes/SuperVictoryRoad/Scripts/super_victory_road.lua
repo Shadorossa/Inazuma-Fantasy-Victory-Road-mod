@@ -1,3 +1,8 @@
+-- vrfw: read_order = "SuperVictoryRoad", budget = 5000000, memory_kb = 32768
+-- Super Victory Road's commands (Modes/SuperVictoryRoad/features.toml): the levels, the rivals' strength and the boss
+-- team's roster. The strength reads the team roster table and the cards' own stats once (VRFW.character.stats, the
+-- derived table character_own_stats): a wider budget, and the memory every own-stats reader takes (the default 8 MB runs
+-- out while the table is read: every rival's strength came out 0, loader.log 2026-12-01).
 -- Super Victory Road, script side (docs/plans/mods/victoryroaddeluxe-super-victory-road.md): the levels, their rivals,
 -- the difficulties, the missions and the coming levels every active mod declares (type VictoryRoadDeluxe.SuperVictoryRoad),
 -- the screen's layout ([config.super_victory_road.screen]), the rivals' strength, the boss team's roster and the
@@ -20,7 +25,7 @@ local CONFIG = {screen = "super_victory_road.screen", token_item = "super_victor
 local DECLARED = nil   -- { levels, difficulties, upcoming }, each sorted by `order` then id, read once per session
 
 local function records(schema, file, entry)
-  return VRFW.declarations.records(schema, file.data, entry) or {}
+  return VRFW.declarations.records(schema, file, entry) or {}
 end
 
 local function where_of(file)
@@ -43,7 +48,7 @@ local function level_of(file, r)
     return nil
   end
   return {id = r.id, order = int(r.order), title = tostring(r.title or ""), name = tostring(r.name or ""),
-    chain = r.chain, boss_tile = r.boss_tile, rivals = {}, missions = {}, where = where_of(file)}
+    subtitle = tostring(r.subtitle or ""), chain = r.chain, boss_tile = r.boss_tile, rivals = {}, missions = {}, where = where_of(file)}
 end
 
 local function difficulty_of(file, r)
@@ -52,7 +57,7 @@ local function difficulty_of(file, r)
     return nil
   end
   return {id = r.id, order = int(r.order), rank = int(r.rank), title = r.title, friendly = r.friendly,
-    hint = tostring(r.hint or "")}
+    hint = tostring(r.hint or ""), letter = tostring(r.letter or "")}
 end
 
 local function upcoming_of(file, r)
@@ -120,13 +125,119 @@ local function load_declared()
   return DECLARED
 end
 
---- Advanced: CMND_VICTORYROADDELUXE_SVR_SCREEN: the levels (rivals, missions), the difficulties, the coming levels, the
---- screen's layout, the token item's key and the Challenge Shop's key.
+-- The id of an item reference of a shop: a mod item `<mod>.<name>` is the number its declaration got; an item
+-- key (a game item, or a mod item with key_id) is its crc32. nil when a `<mod>.<name>` has no number.
+local function item_id(ref)
+  if type(ref) ~= "string" or ref == "" then return nil end
+  if ref:find(".", 1, true) then return (VRFW.ids.resolve("item", ref)) end
+  return VRFW.ids.unsigned(VRFW.crc32(ref))
+end
+
+-- What shop `key` (`<mod>.<shop id>`, a VRFW.Shop of any active mod) sells, in its file's order: { { item, price } }
+-- (an item with no id is left out with a warning; each costs one currency). Read once.
+local SHOP_ENTRIES = nil
+local function shop_entries(key)
+  if SHOP_ENTRIES ~= nil then return SHOP_ENTRIES end
+  SHOP_ENTRIES = {}
+  local ok, files = pcall(VRFW.files.declarations, "VRFW.Shop")
+  if not ok or type(files) ~= "table" then
+    warn("the shop files could not be read (" .. tostring(files) .. "): the result page lists no shop entry")
+    return SHOP_ENTRIES
+  end
+  for _, file in ipairs(files) do
+    for _, shop in ipairs(type(file.data) == "table" and type(file.data.add) == "table" and file.data.add or {}) do
+      if type(shop) == "table" and tostring(file.mod) .. "." .. tostring(shop.id) == key then
+        for _, group in ipairs(type(shop.sell) == "table" and shop.sell or {}) do
+          local _, amount = next(type(group.price) == "table" and group.price or {})
+          for _, name in ipairs(type(group.items) == "table" and group.items or {}) do
+            local item = item_id(name)
+            if item ~= nil then
+              SHOP_ENTRIES[#SHOP_ENTRIES + 1] = {item = item, price = int(amount)}
+            else
+              warn(where_of(file) .. ": shop " .. key .. ": " .. tostring(name) .. " has no item id: not listed")
+            end
+          end
+        end
+      end
+    end
+  end
+  return SHOP_ENTRIES
+end
+
+-- The team id of a squad reference of a squad rule (as the rule's build reads it): a number, a mod team `<mod>.<name>`
+-- (the number its declaration got) or a game team key (its crc32). nil when a `<mod>.<name>` has no number.
+local function team_id(ref)
+  if type(ref) == "number" then return VRFW.ids.unsigned(ref) end
+  if type(ref) ~= "string" or ref == "" then return nil end
+  if tonumber(ref) ~= nil then return VRFW.ids.unsigned(tonumber(ref)) end
+  if ref:find(".", 1, true) then return (VRFW.ids.resolve("team", ref)) end
+  return VRFW.ids.unsigned(VRFW.crc32(ref))
+end
+
+-- every `Squads` reference an `Every` condition of require list `list` names, nested AnyOf / AllOf groups too
+local function squads_of(list, out)
+  for _, r in ipairs(type(list) == "table" and list or {}) do
+    local squads = type(r.Every) == "table" and r.Every.Squads or nil
+    for _, s in ipairs(type(squads) == "table" and squads or {squads}) do
+      out[#out + 1] = s
+    end
+    squads_of(r.AnyOf, out)
+    squads_of(r.AllOf, out)
+  end
+  return out
+end
+
+-- The crests (emblem keys, once each, in the rule's order) of the teams whose players the squad rule of chain `chain`
+-- (`<mod>.<name>`) lets the player field: its challenge's `Every = { Squads }` teams. Read from the team files that
+-- declare the chain and its challenge ([[VRFW.Chain]] Challenge, [[VRFW.MatchChallenge]] Require).
+local function allowed_crests(chain)
+  local ok, files = pcall(VRFW.files.declarations, "VRFW.Team")
+  if not ok or type(files) ~= "table" then
+    warn("the team files could not be read (" .. tostring(files) .. "): no crest of who may play")
+    return {}
+  end
+  local function declared(file, kind)
+    local vrfw = type(file.data) == "table" and file.data.VRFW or nil
+    return type(vrfw) == "table" and type(vrfw[kind]) == "table" and vrfw[kind] or {}
+  end
+  local challenge = nil
+  for _, file in ipairs(files) do
+    for _, c in ipairs(declared(file, "Chain")) do
+      if tostring(file.mod) .. "." .. tostring(c.Name) == chain then challenge = c.Challenge end
+    end
+  end
+  local refs = {}
+  for _, file in ipairs(challenge ~= nil and files or {}) do
+    for _, c in ipairs(declared(file, "MatchChallenge")) do
+      if c.Name == challenge then squads_of(c.Require, refs) end
+    end
+  end
+  local out, seen = {}, {}
+  for _, ref in ipairs(refs) do
+    local id = team_id(ref)
+    local key = id ~= nil and VRFW.catalogue.emblem_key(VRFW.catalogue.match_team_crest(id)) or nil
+    if key ~= nil and key ~= "" and not seen[key] then
+      seen[key] = true
+      out[#out + 1] = key
+    elseif key == nil then
+      warn("chain " .. chain .. ": squad team " .. tostring(ref) .. " has no crest: not shown")
+    end
+  end
+  return out
+end
+
+--- Advanced: CMND_VICTORYROADDELUXE_SVR_SCREEN: the levels (rivals, missions, `allowed`: the crests of the teams whose
+--- players the level's squad rule lets the player field), the difficulties, the coming levels, the screen's layout,
+--- the token item's key, the Challenge Shop's key and its entries ({ item, price }).
 function P.Screen()
   local d = load_declared()
+  for _, level in ipairs(d.levels) do
+    level.allowed = level.allowed or allowed_crests(level.chain)
+  end
+  local shop = VRFW.config(CONFIG.shop, "")
   return {levels = d.levels, difficulties = d.difficulties, upcoming = d.upcoming,
-    layout = VRFW.config(CONFIG.screen, {}), token_item = VRFW.config(CONFIG.token_item, ""),
-    shop = VRFW.config(CONFIG.shop, "")}
+    layout = VRFW.config(CONFIG.screen, {}), token_item = VRFW.config(CONFIG.token_item, ""), shop = shop,
+    shop_entries = shop_entries(shop)}
 end
 
 -- a card's own stat total at the reference level (speed left out, as the training budget counts it); nil without
@@ -151,18 +262,28 @@ local function players(team)
   return out
 end
 
--- a team's strength: the mean own stat total of its starters (slots under STARTER_COUNT) that have own stats; 0 none
-local function strength(team)
+-- the mean own stat total of `cards` that have own stats; nil when none has
+local function mean_total(cards)
   local sum, n = 0, 0
-  for _, m in ipairs(players(team)) do
-    local total = m.slot < Slots.STARTER_COUNT and card_total(m.card) or nil
+  for _, card in ipairs(cards) do
+    local total = card_total(card)
     if total ~= nil then sum, n = sum + total, n + 1 end
   end
-  if n == 0 then
+  return n > 0 and sum / n or nil
+end
+
+-- a team's strength: the mean own stat total of its starters (slots under STARTER_COUNT) that have own stats; 0 none
+local function strength(team)
+  local cards = {}
+  for _, m in ipairs(players(team)) do
+    if m.slot < Slots.STARTER_COUNT then cards[#cards + 1] = m.card end
+  end
+  local s = mean_total(cards)
+  if s == nil then
     warn(string.format("team 0x%08X: no starter with own stats: strength 0", VRFW.ids.unsigned(team)))
     return 0
   end
-  return sum / n
+  return s
 end
 
 --- Advanced: CMND_VICTORYROADDELUXE_SVR_STRENGTH(team...): { strength of each team, in the order given }.
@@ -172,14 +293,20 @@ function P.Strength(...)
   return out
 end
 
+--- Advanced: CMND_VICTORYROADDELUXE_SVR_CARD_STRENGTH(card...): the strength of the given cards as a team's is measured
+--- (the mean own stat total of those with own stats; 0 none): the player's own team on «Preparar equipo».
+function P.CardStrength(...)
+  return mean_total({...}) or 0
+end
+
 -- the element of a card (VRFW.character.card), 0 when unknown
 local function element_of(card)
   local ok, c = pcall(VRFW.character.card, card)
   return ok and type(c) == "table" and int(c.element) or 0
 end
 
--- a team's rival card: its starters' most common element (the lowest element on a tie; 0 none) and its `count` best
--- starters (highest own stat total first)
+-- a team's rival card: its starters' most common element (the lowest element on a tie; 0 none), its formation (the
+-- team table's, 0 none) and its `count` best starters (highest own stat total first)
 local function dossier(team, count)
   local counts, best = {}, {}
   for _, m in ipairs(players(team)) do
@@ -200,11 +327,12 @@ local function dossier(team, count)
   end)
   local keys = {}
   for i = 1, math.min(count, #best) do keys[i] = best[i].card end
-  return {element = element, keys = keys}
+  return {element = element, formation = VRFW.catalogue.match_team_formation(team), keys = keys}
 end
 
---- Advanced: CMND_VICTORYROADDELUXE_SVR_DOSSIER(count, team...): { { element, keys = { card... } } of each team, in the
---- order given }: the rival card of the screen's VS poster (its starters' most common element, its `count` best starters).
+--- Advanced: CMND_VICTORYROADDELUXE_SVR_DOSSIER(count, team...): { { element, formation, keys = { card... } } of each
+--- team, in the order given }: the route panel's rival chips (its starters' most common element, its formation, its
+--- `count` best starters).
 function P.Dossier(count, ...)
   local out = {}
   for i, team in ipairs({...}) do out[i] = dossier(team, math.max(0, int(count))) end

@@ -1,109 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go2_0100"
-key = "evt_te_693513"
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_020_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00990 = 48, whk01030 = 68, whk00020 = 101 }  # Stomper Stopper, Gyro-Blocker, Power Shield
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01000 = 48, who00940 = 55, whk00990 = 73, who00670 = 90 }  # Tesla Coil, Spin Out, Stomper Stopper, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01000 = 48, whk01000 = 72, whs01650 = 91, whd01030 = 108 }  # Tesla Coil, Breath Taker, Sidewinder, Magnetism
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01000 = 48, whk00040 = 59, whd01130 = 98 }  # Tesla Coil, Shot Pocket, Electric Impedance
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00940 = 48, whd01000 = 54, whs02060 = 83 }  # Spin Out, Tesla Coil, Cupid's Arrow
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00940 = 48, whd00850 = 61, whd01030 = 75, who00670 = 98 }  # Spin Out, Jumbo Sandwich, Magnetism, Pyrokinetic
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00940 = 48, whs01520 = 61, who00700 = 85, whs01530 = 96 }  # Spin Out, Headbanger, Grand Slam, Warhead
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00940 = 48, who00960 = 64, whs01650 = 99 }  # Spin Out, Guided Collide, Sidewinder
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01950 = 48, who00780 = 63, whs02030 = 85, whs02280 = 111 }  # Spin Meister, Blast Mine, Gaussian Goal, Omega Assault
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02030 = 48, whs01970 = 57, whs02330 = 106 }  # Gaussian Goal, Plasma Ball, Double Helix
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02030 = 48, whs01970 = 74, who00750 = 106 }  # Gaussian Goal, Plasma Ball, Frosticle
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00990 = 48, whk00040 = 66, whk00410 = 70, whk01060 = 91 }  # Stomper Stopper, Shot Pocket, Wormhole, Rotary Sander
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01000 = 48, who00940 = 78 }  # Tesla Coil, Spin Out
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00940 = 48, whd01000 = 58, whs01980 = 96 }  # Spin Out, Tesla Coil, Fission and Fusion
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01950 = 48, whd01000 = 61, who00940 = 79, whs00500 = 99 }  # Spin Meister, Tesla Coil, Spin Out, Astro Break
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01950 = 48, whd00830 = 73 }  # Spin Meister, Pincer Pinch
-
-[[edit]]
-id = "cro_cs_story_fbtl_cro05_020_010"
-
-[[edit.member]]
-slot = 7
-patch = true
-moves = { who00940 = 48, who00960 = 64, whs01650 = 99 }  # Spin Out, Guided Collide, Sidewinder
-aura = "wko00090"
-
-[[edit.member]]
-patch = true
-moves = { whs01950 = 48, who00780 = 63, whs02030 = 85, whs02280 = 111 }  # Spin Meister, Blast Mine, Gaussian Goal, Omega Assault
-aura = "wks00610"
+based_on = "VR.Team.Protocol_Omega"
+changes = [
+  { card = "VR.Character.Hotel@GO2", level = "+0", techniques = { "VR.Technique.Stomper_Stopper" = 48, "VR.Technique.Gyro_Blocker" = 68, "VR.Technique.Power_Shield" = 101 } },
+  { card = "VR.Character.Golf", level = "+0", techniques = { "VR.Technique.Tesla_Coil" = 48, "VR.Technique.Spin_Out" = 55, "VR.Technique.Stomper_Stopper" = 73, "VR.Technique.Pyrokinetic" = 90 } },
+  { card = "VR.Character.Oscar@GO2", level = "+0", techniques = { "VR.Technique.Tesla_Coil" = 48, "VR.Technique.Breath_Taker" = 72, "VR.Technique.Sidewinder" = 91, "VR.Technique.Magnetism" = 108 } },
+  { card = "VR.Character.Echo", level = "+0", techniques = { "VR.Technique.Tesla_Coil" = 48, "VR.Technique.Shot_Pocket" = 59, "VR.Technique.Electric_Impedance" = 98 } },
+  { card = "VR.Character.India", level = "+0", techniques = { "VR.Technique.Spin_Out" = 48, "VR.Technique.Tesla_Coil" = 54, "VR.Technique.Cupids_Arrow" = 83 } },
+  { card = "VR.Character.Bravo", level = "+0", techniques = { "VR.Technique.Spin_Out" = 48, "VR.Technique.Jumbo_Sandwich" = 61, "VR.Technique.Magnetism" = 75, "VR.Technique.Pyrokinetic" = 98 } },
+  { card = "VR.Character.Charlie", level = "+0", techniques = { "VR.Technique.Spin_Out" = 48, "VR.Technique.Headbanger" = 61, "VR.Technique.Grand_Slam" = 85, "VR.Technique.Warhead" = 96 } },
+  { card = "VR.Character.Lima@GO2", level = "+0", techniques = { "VR.Technique.Spin_Out" = 48, "VR.Technique.Guided_Collide" = 64, "VR.Technique.Sidewinder" = 99 }, spirit = "VR.Keshin.Scramjet" },
+  { card = "VR.Character.Alpha@GO2", level = "+0", techniques = { "VR.Technique.Spin_Meister" = 48, "VR.Technique.Blast_Mine" = 63, "VR.Technique.Gaussian_Goal" = 85, "VR.Technique.Omega_Assault" = 111 }, spirit = "VR.Keshin.Feng_Huang" },
+  { card = "VR.Character.Mike@GO2", level = "+0", techniques = { "VR.Technique.Gaussian_Goal" = 48, "VR.Technique.Plasma_Ball" = 57, "VR.Technique.Double_Helix" = 106 } },
+  { card = "VR.Character.Juliet@GO2", level = "+0", techniques = { "VR.Technique.Gaussian_Goal" = 48, "VR.Technique.Plasma_Ball" = 74, "VR.Technique.Frosticle" = 106 } },
+  { card = "VR.Character.Uniform", level = "+0", techniques = { "VR.Technique.Stomper_Stopper" = 48, "VR.Technique.Shot_Pocket" = 66, "VR.Technique.Wormhole" = 70, "VR.Technique.Rotary_Sander" = 91 } },
+  { card = "VR.Character.Tango", level = "+0", techniques = { "VR.Technique.Tesla_Coil" = 48, "VR.Technique.Spin_Out" = 78 } },
+  { card = "VR.Character.Zulu", level = "+0", techniques = { "VR.Technique.Spin_Out" = 48, "VR.Technique.Tesla_Coil" = 58, "VR.Technique.Fission_And_Fusion" = 96 } },
+  { card = "VR.Character.X_Ray", level = "+0", techniques = { "VR.Technique.Spin_Meister" = 48, "VR.Technique.Tesla_Coil" = 61, "VR.Technique.Spin_Out" = 79, "VR.Technique.Astro_Break" = 99 } },
+  { card = "VR.Character.Delta", level = "+0", techniques = { "VR.Technique.Spin_Meister" = 48, "VR.Technique.Pincer_Pinch" = 73 } },
+]

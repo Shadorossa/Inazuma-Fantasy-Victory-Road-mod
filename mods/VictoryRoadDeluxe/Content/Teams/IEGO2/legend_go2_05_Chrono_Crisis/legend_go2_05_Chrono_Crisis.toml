@@ -1,89 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go2_05_bb"
 name_text = "chrono_crisis"
-series = "GO2"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s19g001"
+stadium_fallback = "VR.Stadium.Ragnarok_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "s19g001", image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx", image_name = "ev_bb_s19g001_01", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Ragnarok_Stadium", image = "ev_chronicle_img/ev_bb_s19g001_01.g4tx", image_name = "ev_bb_s19g001_01", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_GO2_05"]
-roster = "exact"
 description = 0
-formation = "legend_ie3_11_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
 kit = "legend_go2_05_kit"
-emblem = "em551053"
-tactics = ["wht30160", "wht30210", "wht30130"]
+emblem = "VR.Crest.Chrono_Crisis"
+tactics = ["VR.Technique.Twin_Wings", "VR.Technique.3D_Reflector", "VR.Technique.Dark_Thunder"]
 skills = []
-stadium = "s19g001"
-
-[[add.member]]
-card = "c05023010"
-moves = { whk01130 = 1, whk01070 = 1, whk00800 = 1, whk00900 = 1, wkk00790 = 1 }  # Rejection, Jumping Whack, Shadow Catch, Gravity Point, Loverette
-grades = [4, -1, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c05024010"
-moves = { whd01130 = 1, who00970 = 1, whs02090 = 1, wap01003 = 1 }  # Electric Impedance, Transporter Device, Accelerator Gears, Ironclad Guardian
-grades = [4, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c05021890"
-moves = { who01050 = 1, whs02120 = 1, whs01690 = 1, whs01970 = 1, wko00721 = 1 }  # In-Line Stampede, Twin Sun Smash, Dark Energy Star, Plasma Ball, Plasma Shadow AT
-grades = [4, 4, 3, -1, -1, -1]
-
-[[add.member]]
-card = "c05022880"
-moves = { whs02320 = 1, who00530 = 1, whd00280 = 1, whd00790 = 1, wks00780 = 1 }  # No Future, Wind God's Dance, The Tower, Ozone Flayer, The Lovers♀
-grades = [4, 4, 4, -1, -1, -1]
-
-[[add.member]]
-card = "c05021100"
-moves = { whs02050 = 1, who01010 = 1, whd00500 = 1, whs01720 = 1, wko00640 = 1 }  # Matchlock Bullet, Swallow Counter, Whirlwind Force, Elemental Destroyer, Sickle Weasel
-grades = [4, 3, 3, 3, -1, -1]
-
-[[add.member]]
-card = "c11905050"
-moves = { whs01980 = 1, who00940 = 1, whs02280 = 1, whs01950 = 1, wks00630 = 1 }  # Fission and Fusion, Spin Out, Omega Assault, Spin Meister, Athene
-grades = [4, 3, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c05020500"
-number = 7
-moves = { whs01950 = 1, who00780 = 1, whs02030 = 1, whs02280 = 1, wks00610 = 1 }  # Spin Meister, Blast Mine, Gaussian Goal, Omega Assault, Feng-Huang
-grades = [4, 3, 4, 4, -1, -1]
-
-[[add.member]]
-card = "c05020800"
-number = 8
-moves = { whs02200 = 1, who01040 = 1, whs02280 = 1, whs01950 = 1, wko00680 = 1 }  # Atomic Spin, Format Disk, Omega Assault, Spin Meister, Lycaon
-grades = [4, 3, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c05022890"
-number = 9
-moves = { whs02320 = 1, whd00840 = 1, who00790 = 1, whd01040 = 1, wks00980 = 1 }  # No Future, Spatial Portal, Criss-Cross, Asterocks, The Lovers♂
-grades = [4, 3, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c05023300"
-captain = true
-moves = { whs02230 = 1, who01070 = 1, whs01990 = 1, whs01460 = 1, wks00800 = 1, wmm00180 = 1 }  # Shell Burst, Decoy Deploy, Dragon Drive, Zephyr Shot, Evera, Mix 'n' Match: S Gene
-grades = [4, 4, 4, -1, -1, -1]
-
-[[add.member]]
-card = "c05021500"
-moves = { whs02080 = 1, who00990 = 1, whd01070 = 1, whs02340 = 1, wks00690 = 1, wmm00080 = 1 }  # Disaster Strike, Bungee Ball Burst, Fire Drill, I Am the Almighty, Zodiac, Mix 'n' Match: Zeta
-grades = [4, 4, 4, -1, -1, -1]
-
-[[add.member]]
-slot = 19
-card = "c06039100"
-number = 0
+stadium = "VR.Stadium.Ragnarok_Stadium"
+captain = "VR.Character.Simeon_Ayp@GO2"
+members = [
+  { card = "VR.Character.Chitoh@GO2", techniques = { "VR.Technique.Rejection" = { level = 1, grade = 4 }, "VR.Technique.Jumping_Whack" = 1, "VR.Technique.Shadow_Catch" = { level = 1, grade = 4 }, "VR.Technique.Gravity_Point" = { level = 1, grade = 4 }, "VR.Keshin.Loverette" = 1 } },
+  { card = "VR.Character.Terracotta_Warrior_1", techniques = { "VR.Technique.Electric_Impedance" = { level = 1, grade = 4 }, "VR.Technique.Transporter_Device" = 1, "VR.Technique.Accelerator_Gears" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Ar_Ecks@GO2", techniques = { "VR.Technique.In_Line_Stampede" = { level = 1, grade = 4 }, "VR.Technique.Twin_Sun_Smash" = { level = 1, grade = 4 }, "VR.Technique.Dark_Energy_Star" = { level = 1, grade = 3 }, "VR.Technique.Plasma_Ball" = 1, "VR.Keshin.Plasma_Shadow_At" = 1 } },
+  { card = "VR.Character.Mehr@GO2", techniques = { "VR.Technique.No_Future" = { level = 1, grade = 4 }, "VR.Technique.Wind_Gods_Dance" = { level = 1, grade = 4 }, "VR.Technique.The_Tower" = { level = 1, grade = 4 }, "VR.Technique.Ozone_Flayer" = 1, "VR.Keshin.The_Lovers_Female" = 1 } },
+  { card = "VR.Character.Taian_Inaba@GO2", techniques = { "VR.Technique.Matchlock_Bullet" = { level = 1, grade = 4 }, "VR.Technique.Swallow_Counter" = { level = 1, grade = 3 }, "VR.Technique.Whirlwind_Force" = { level = 1, grade = 3 }, "VR.Technique.Elemental_Destroyer" = { level = 1, grade = 3 }, "VR.Keshin.Sickle_Weasel" = 1 } },
+  { card = "VR.Character.Beta@GO2_3", techniques = { "VR.Technique.Fission_And_Fusion" = { level = 1, grade = 4 }, "VR.Technique.Spin_Out" = { level = 1, grade = 3 }, "VR.Technique.Omega_Assault" = { level = 1, grade = 4 }, "VR.Technique.Spin_Meister" = 1, "VR.Keshin.Athene" = 1 } },
+  { card = "VR.Character.Alpha@GO2", slot = 7, number = 7, techniques = { "VR.Technique.Spin_Meister" = { level = 1, grade = 4 }, "VR.Technique.Blast_Mine" = { level = 1, grade = 3 }, "VR.Technique.Gaussian_Goal" = { level = 1, grade = 4 }, "VR.Technique.Omega_Assault" = { level = 1, grade = 4 }, "VR.Keshin.Feng_Huang" = 1 } },
+  { card = "VR.Character.Gamma@GO2", number = 8, techniques = { "VR.Technique.Atomic_Spin" = { level = 1, grade = 4 }, "VR.Technique.Format_Disk" = { level = 1, grade = 3 }, "VR.Technique.Omega_Assault" = { level = 1, grade = 4 }, "VR.Technique.Spin_Meister" = 1, "VR.Keshin.Lycaon" = 1 } },
+  { card = "VR.Character.Ghiris@GO2", slot = 6, number = 9, techniques = { "VR.Technique.No_Future" = { level = 1, grade = 4 }, "VR.Technique.Spatial_Portal" = { level = 1, grade = 3 }, "VR.Technique.Criss_Cross" = { level = 1, grade = 3 }, "VR.Technique.Asterocks" = 1, "VR.Keshin.The_Lovers_Male" = 1 } },
+  { card = "VR.Character.Simeon_Ayp@GO2", slot = 9, techniques = { "VR.Technique.Shell_Burst" = { level = 1, grade = 4 }, "VR.Technique.Decoy_Deploy" = { level = 1, grade = 4 }, "VR.Technique.Dragon_Drive" = { level = 1, grade = 4 }, "VR.Technique.Zephyr_Shot" = 1, "VR.Keshin.Evera" = 1, "VR.Miximax.Mix_N_Match_S_Gene" = 1 } },
+  { card = "VR.Character.Zanark_Avalonic@GO2", techniques = { "VR.Technique.Disaster_Strike" = { level = 1, grade = 4 }, "VR.Technique.Bungee_Ball_Burst" = { level = 1, grade = 4 }, "VR.Technique.Fire_Drill" = { level = 1, grade = 4 }, "VR.Technique.I_Am_The_Almighty" = 1, "VR.Keshin.Zodiac" = 1, "VR.Miximax.Mix_N_Match_Zeta" = 1 } },
+  { card = "VR.Character.Adrastus_Argos", slot = 19, number = 0 },
+]

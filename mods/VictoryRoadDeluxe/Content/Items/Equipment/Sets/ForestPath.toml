@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "ForestPath"
+name = {
+  en = "Path of the Forest",
+  es = "Senda del bosque",
+  fr = "Voie de la forêt",
+  de = "Pfad des Waldes",
+  it = "Via della foresta",
+  pt = "Senda da floresta",
+  ja = "林の道",
+  zh_hans = "林之道",
+  zh_hant = "林之道",
+}
+element = "forest"
+
+[[add.tier]]
+worn = 2
+stats = { technique = 8 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+4%", if = { technique = { element = "forest" } } } }

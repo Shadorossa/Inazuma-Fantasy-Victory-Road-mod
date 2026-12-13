@@ -1,105 +1,37 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Héroes de L5 (cs_14, 3DS team 7A0AFCEF; template trial_player)
-[[add]]
-based_on = "trial_player"
-level = 112
-series = "GO2"
-kit = { home = "IE1_raimon", flip = true }  # Raimon Kit worn with its away model: the closest Victory Road kit to the original Raimon Wear (away) (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "L5 Heroes", es = "Héroes de L5", ja = "Ｌ５ヒーローズ" }
-short = { all = "L5 Heroes", es = "Héroes de L5", ja = "Ｌ５ヒーローズ" }
-emblem = "VictoryRoadDeluxe.cs_old_ultimate_m12"
-
-[[add.member]]
-player = "c05024610"  # Mark Evans
-number = 1
-moves = { whk00010 = 1, whs00380 = 1, whk01090 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "VictoryRoadDeluxe.remi_altava"  # VictoryRoadDeluxe.remi_altava
-number = 2
-moves = { whs00030 = 1, who00870 = 1, whs01550 = 1 }
-
-[[add.member]]
-player = "c05029710"  # Hershel Layton
-number = 3
-moves = { who00300 = 1, whs01600 = 1, whk00900 = 1, who00200 = 1 }
-
-[[add.member]]
-player = "c05029720"  # Luke Triton
-number = 4
-moves = { whd00500 = 1, who00680 = 1, whs01480 = 1 }
-
-[[add.member]]
-player = "c04000090"  # Riccardo Di Rigo
-number = 5
-moves = { whs01570 = 1, who00730 = 1, whs01050 = 1, who00850 = 1 }
-
-[[add.member]]
-player = "c04000080"  # Arion Sherwind
-number = 6
-moves = { who00950 = 1, whs02140 = 1, who00740 = 1, whs01460 = 1 }
-
-[[add.member]]
-player = "c01010970"  # Jude Sharp
-number = 7
-moves = { who00040 = 1, whd00790 = 1, whs00380 = 1, whs02010 = 1 }
-
-[[add.member]]
-player = "c04000100"  # Victor Blade
-number = 8
-moves = { whs01470 = 1, whs01580 = 1, whs01760 = 1, whs02180 = 1 }
-
-[[add.member]]
-player = "c01000100"  # Axel Blaze
-number = 9
-moves = { whs00030 = 1, whs01180 = 1, whs01550 = 1 }
-
-[[add.member]]
-player = "c05029510"  # Van Yamano
-number = 10
-moves = { whs02260 = 1, whs01070 = 1, who01070 = 1 }
-
-[[add.member]]
-player = "c05029520"  # Hiro Hughes
-number = 11
-moves = { whs02270 = 1, whs01970 = 1, who01050 = 1 }
-
-[[add.member]]
-player = "c05026570"  # Chester Horse Sr
-number = 12
-moves = { whk01000 = 1, whk01080 = 1, whd00010 = 1, whk00870 = 1 }
-
-[[add.member]]
-player = "c04004450"  # Gus Martin
-number = 13
-moves = { whd00020 = 1, who00710 = 1, whs02010 = 1 }
-
-[[add.member]]
-player = "c05026710"  # Gammon Checker
-number = 14
-moves = { whk00780 = 1, whk00740 = 1, whd00750 = 1 }
-
-[[add.member]]
-player = "c05029620"  # Mecha-Mark
-number = 15
-moves = { whk00010 = 1, whk01120 = 1, whk00850 = 1 }
-
-[[add.member]]
-player = "c04000350"  # Spotter
-number = 16
-moves = { whd00780 = 1, whs02250 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "cs_old_ultimate_m12"
+based_on = "VR.Team.Inazuma_All_Stars"
+level = 112
+kit = { home = "VR.Kit.Raimon", flip = true }  # Raimon Kit worn with its away model: the closest Victory Road kit to the original Raimon Wear (away) (research/build/taisen_route_kits.tsv).
+name = {
+  all = "L5 Heroes",
+  es = "Héroes de L5",
+  ja = "Ｌ５ヒーローズ",
+}
+short = {
+  all = "L5 Heroes",
+  es = "Héroes de L5",
+  ja = "Ｌ５ヒーローズ",
+}
+captain = "VR.Character.Mark_Evans@GO1"
+members = [
+  { card = "VR.Character.Mark_Evans@GO1", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Double_God_Hand" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VictoryRoadDeluxe.Character.Remi_Altava", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Triangle_Zz" = 1 } },
+  { card = "VR.Character.Hershel_Layton", techniques = { "VR.Technique.Double_Touch" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Gravity_Point" = 1, "VR.Technique.Heavens_Time" = 1 } },
+  { card = "VR.Character.Luke_Triton", techniques = { "VR.Technique.Whirlwind_Force" = 1, "VR.Technique.Log_Roll" = 1, "VR.Technique.Emperor_Penguin_7" = 1 } },
+  { card = "VR.Character.Riccardo_Di_Rigo@GO1", techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1, "VR.Technique.Athenas_Anthem" = 1 } },
+  { card = "VR.Character.Arion_Sherwind@GO1", techniques = { "VR.Technique.Tornado_Tunnel" = 1, "VR.Technique.Holy_Roller" = 1, "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Zephyr_Shot" = 1 } },
+  { card = "VR.Character.Jude_Sharp@IE1_2", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Ozone_Flayer" = 1, "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Final_Death_Zone" = 1 } },
+  { card = "VR.Character.Victor_Blade@GO1", techniques = { "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Fire_Tornado_DD" = 1, "VR.Technique.Great_Blaster" = 1 } },
+  { card = "VR.Character.Axel_Blaze@IE1", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Fireball_Screw" = 1, "VR.Technique.Triangle_Zz" = 1 } },
+  { card = "VR.Character.Van_Yamano", techniques = { "VR.Technique.Majestic_Radiance" = 1, "VR.Technique.Odin_Sword" = 1, "VR.Technique.Decoy_Deploy" = 1 } },
+  { card = "VR.Character.Hiro_Hughes", techniques = { "VR.Technique.Big_Bang_Slash" = 1, "VR.Technique.Plasma_Ball" = 1, "VR.Technique.In_Line_Stampede" = 1 } },
+  { card = "VR.Character.Chester_Horse_Sr@GO1", techniques = { "VR.Technique.Breath_Taker" = 1, "VR.Technique.Dust_Devil" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Snakebite" = 1 } },
+  { card = "VR.Character.Gus_Martin@GO1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Future_Eye" = 1, "VR.Technique.Final_Death_Zone" = 1 } },
+  { card = "VR.Character.Gammon_Checker@GO2", techniques = { "VR.Technique.Whip_Crack" = 1, "VR.Technique.Anchors_Aweigh" = 1, "VR.Technique.Whirlpool" = 1 } },
+  { card = "VR.Character.Mecha_Mark@GO2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Penguin_The_Hand" = 1, "VR.Technique.God_Hand_V" = 1 } },
+  { card = "VR.Character.Spotter", techniques = { "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Fangtasmagoria" = 1 } },
+]
 card_moves = 4

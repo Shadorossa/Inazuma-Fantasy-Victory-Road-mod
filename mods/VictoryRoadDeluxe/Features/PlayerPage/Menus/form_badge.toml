@@ -1,6 +1,5 @@
 type = "VRFW.Menu"
-schema = 2
-# The player page's form badge (graft victoryroaddeluxe_player_page parts/forms.lua): the chosen form's glyph tiles and
+# The player page's form badge (graft victoryroaddeluxe_player_page Patches/all/101_player_page_part_forms.lua): the chosen form's glyph tiles and
 # the form key's plate (three gauge copies showing the sprites of Features/PlayerPage/Images/form_badges.toml) and the key's
 # glyph (the text of a copy of the game's page change guide, its plate hidden), hung at the page's _pos_base01.
 
@@ -31,8 +30,8 @@ add_layer = { name = "victoryroaddeluxe_page_form_key_glyph", object = "victoryr
 [[VRFW.MenuObjectSet]]
 object = "victoryroaddeluxe_team11_01_personal_plate"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x68A4CE6A, 0x5A709C12, 0x7617E2C4, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x1FA3FEFC, 0x5A709C12, 0x7617E2C4, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x86AAAF46, 0x5A709C12, 0x7617E2C4, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3467EAEB, 0x5A709C12, 0x3467EAEB, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_form_badge0", "_pos_base01", "victoryroaddeluxe_page_form_badge", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_form_badge1", "_pos_base01", "victoryroaddeluxe_page_form_badge", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_form_badge2", "_pos_base01", "victoryroaddeluxe_page_form_badge", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["victoryroaddeluxe_page_form_key_glyph", "_pos_base01", "victoryroaddeluxe_page_form_key_glyph", 0] },
 ]

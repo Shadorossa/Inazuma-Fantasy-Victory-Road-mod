@@ -1,0 +1,28 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "The_Rebels"
+category = "archetype"
+name = {
+  en = "The Rebels",
+  es = "Los rebeldes",
+  fr = "Les rebelles",
+  de = "Die Rebellen",
+  it = "I ribelli",
+  pt = "Os rebeldes",
+  ja = "[反逆者/はんぎゃくしゃ]たち",
+  zh_hans = "叛逆者们",
+  zh_hant = "叛逆者們",
+}
+icon = [
+    "VR.Character.Kevin_Dragonfly@IE1", "VR.Character.Joseph_King@IE1", "VR.Character.Caleb_Stonewall@IE3",
+    "VR.Character.Judas_Deathcap",
+]
+requires = { pool = ["VictoryRoadDeluxe.Tag.Rebel"], min = 3 }
+effects = {
+    main = [
+        { foul_rate = "-20%", if = { archetype = "VR.Archetype.Rough_Play" } },
+        { tension = "+2", on = "VR.Event.Foul_Suffered" },
+    ],
+    secondary = { focus_at = "+3%" },
+}

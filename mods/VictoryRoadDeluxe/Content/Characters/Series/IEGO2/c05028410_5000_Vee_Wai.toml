@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/DF · forest
 [[edit]]
-id = "c05028410_5000"  # Vee Wai
+id = "VR.Character.Vee_Wai@GO2_4"
 
-moves = [
-  { move = "whk01110", level = 10 },                        # Crescent Cross
-  { move = "whk01190", level = 18 },                        # Twist 'n' Clout
-  { move = "whk00480", level = 39 },                        # God Hand
-  { move = "whk01280", level = 53 },                        # Claw de Force
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00723", level = 1 },                         # Plasma Shadow GK
-]
+[edit.model]
+colours = { hair = "#9B8587", face = "#F6E5CB", iris = "", skin = "#F6E5CB" }
 
-[[edit.cards]]
-id = "c05028410_5000"  # GK/DF · forest
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 184, control = 215, technique = 196, pressure = 262, physical = 176, intelligence = 252, agility = 240, freedom = 202 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05028410_5000"
-hair = "#9B8587"
-face = "#F6E5CB"
-iris = ""
-skin = "#F6E5CB"
+[edit.skills]
+techniques = {
+  "VR.Technique.Crescent_Cross" = 10,
+  "VR.Technique.Twist_N_Clout" = 18,
+  "VR.Technique.God_Hand_Forest" = 39,
+  "VR.Technique.Claw_De_Force" = 53,
+}
+spirit = { "VR.Keshin.Plasma_Shadow_GK" = 1 }

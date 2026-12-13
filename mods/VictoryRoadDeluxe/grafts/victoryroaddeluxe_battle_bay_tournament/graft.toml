@@ -1,7 +1,7 @@
 # VictoryRoadDeluxe part BattleBay: the Estadio BB Tournament (knockout, or groups then knockout) and League (round robin)
 # on the Campaign's matches (one Modes hub card each, no mode selector), the bracket / groups / table overlays, the League hub, the
-# options panels on the Campaign grid, the round results after a match, the encounter telop and the end and game over
-# windows of a run. top.lua and its top_*.lua parts form one chunk with shared locals; order 346 runs after
+# options panels on the Campaign grid, the round results after a match, the encounter telop and the end window of a run
+# (a run still going after a lost match skips the game over: Patches/soccer_result_menu_item). top.lua and its top_*.lua parts form one chunk with shared locals; order 346 runs after
 # victoryroaddeluxe_battle_bay_draft (345), whose options panel and sub window it reuses. Script:
 # mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_tournament.lua (commands
 # CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_* and _LEAGUE_*, Framework/Features/battle_bay_tournament.toml).
@@ -118,11 +118,3 @@ stem = "sub_window_group"
   type = "append_block"
   source = "sub_window.lua"
   marker = "victoryroaddeluxe_battle_bay_tournament sub window"
-
-[[files]]
-stem = "game_over_menu"
-
-  [[files.ops]]
-  type = "append_block"
-  source = "game_over.lua"
-  marker = "victoryroaddeluxe_battle_bay_tournament game over"

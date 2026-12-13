@@ -1,110 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0100"
-key = "evt_te_034748"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_010_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00830 = 90, whk01120 = 141 }  # Power Spike, Penguin the Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 90, whd00010 = 104, whd01280 = 151 }  # Whirlpool, The Wall, Center Scythe Slice
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 106, whd01320 = 133 }  # Criss-Cross, Volcanic Flight
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 90, whs02500 = 110, who00960 = 120 }  # Whirlpool, Tusk Force, Guided Collide
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00750 = 90, who00790 = 105, whs02440 = 122, whd01100 = 138 }  # Whirlpool, Criss-Cross, Parkour Power, Okehazama Ravine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 100, whd01250 = 114, who00930 = 129 }  # Criss-Cross, Copy Cut, Heart Beat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 99, whd01070 = 124, whs01550 = 133 }  # Criss-Cross, Fire Drill, Triangle ZZ
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00740 = 90, whd00970 = 109, who01000 = 120, whd00830 = 141 }  # Runaway Train, Fractal Repeller, Plasma Cut, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 96, whs01560 = 102, whd01230 = 145 }  # Criss-Cross, Optimal Trajectory, Fancy-Footwork
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00400 = 90, whd00610 = 102, who00670 = 116, whs01050 = 139 }  # Emperor Penguin No. 2, Racing Flame, Pyrokinetic, Emperor Penguin No. 3
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01480 = 97, who00870 = 132 }  # Emperor Penguin 7, Acrobatic Keep
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01180 = 108, whk01200 = 114, whk01090 = 125 }  # Wild Dunk, Crocodile Crush, Double God Hand
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01480 = 108, who00790 = 111, whs00440 = 137 }  # Emperor Penguin 7, Criss-Cross, Eternal Blizzard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00720 = 106, who00690 = 124 }  # Mystifying Mist, Big Ball Trick
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01470 = 93, whs00570 = 111, whd00730 = 133 }  # Doomsword Slash, Heel Kick, Hunter's Net
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00790 = 100, who00490 = 124, who00810 = 132 }  # Criss-Cross, Kangaroo Kick, Dance on Air
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_010_010"
-
-[[edit.member]]
-slot = 4
-patch = true
-moves = { whd00750 = 90, who00790 = 105, whs02440 = 122, whd01100 = 138 }  # Whirlpool, Criss-Cross, Parkour Power, Okehazama Ravine
-aura = "wkd00320"
-
-[[edit.member]]
-slot = 10
-patch = true
-moves = { whs01480 = 97, who00870 = 132 }  # Emperor Penguin 7, Acrobatic Keep
-aura = "wks00310"
+based_on = "VR.Team.Royal_Academy_4"
+changes = [
+  { card = "VR.Character.Preston_Princeton", level = "+0", techniques = { "VR.Technique.Power_Spike" = 90, "VR.Technique.Penguin_The_Hand" = 141 } },
+  { card = "VR.Character.Duke_Dartmouth", level = "+0", techniques = { "VR.Technique.Whirlpool" = 90, "VR.Technique.The_Wall" = 104, "VR.Technique.Center_Scythe_Slice" = 151 } },
+  { card = "VR.Character.Baron_Oxford@GO1", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 106, "VR.Technique.Volcanic_Flight" = 133 } },
+  { card = "VR.Character.Cameron_Cambridge", level = "+0", techniques = { "VR.Technique.Whirlpool" = 90, "VR.Technique.Tusk_Force" = 110, "VR.Technique.Guided_Collide" = 120 } },
+  { card = "VR.Character.Dracon_Yale@GO1", level = "+0", techniques = { "VR.Technique.Whirlpool" = 90, "VR.Technique.Criss_Cross" = 105, "VR.Technique.Parkour_Power" = 122, "VR.Technique.Okehazama_Ravine" = 138 }, spirit = "VR.Keshin.Dragoon" },
+  { card = "VR.Character.Caesar_Cornell", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 100, "VR.Technique.Copy_Cut" = 114, "VR.Technique.Heart_Beat" = 129 } },
+  { card = "VR.Character.Hampton_Harvard", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 99, "VR.Technique.Fire_Drill" = 124, "VR.Technique.Triangle_Zz" = 133 } },
+  { card = "VR.Character.Earl_Eton", level = "+0", techniques = { "VR.Technique.Runaway_Train" = 90, "VR.Technique.Fractal_Repeller" = 109, "VR.Technique.Plasma_Cut" = 120, "VR.Technique.Pincer_Pinch" = 141 } },
+  { card = "VR.Character.Sterling_Stanford", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 96, "VR.Technique.Optimal_Trajectory" = 102, "VR.Technique.Fancy_Footwork" = 145 } },
+  { card = "VR.Character.Colby_Columbia", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 90, "VR.Technique.Racing_Flame" = 102, "VR.Technique.Pyrokinetic" = 116, "VR.Technique.Emperor_Penguin_No_3" = 139 } },
+  { card = "VR.Character.Rex_Remington@GO1", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_7" = 97, "VR.Technique.Acrobatic_Keep" = 132 }, spirit = "VR.Keshin.Corvus" },
+  { card = "VR.Character.Fred_Featherstonhaugh", level = "+0", techniques = { "VR.Technique.Wild_Dunk" = 108, "VR.Technique.Crocodile_Crush" = 114, "VR.Technique.Double_God_Hand" = 125 } },
+  { card = "VR.Character.Arthur_Ascot", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_7" = 108, "VR.Technique.Criss_Cross" = 111, "VR.Technique.Eternal_Blizzard" = 137 } },
+  { card = "VR.Character.Stuart_St_John", level = "+0", techniques = { "VR.Technique.Mystifying_Mist" = 106, "VR.Technique.Big_Ball_Trick" = 124 } },
+  { card = "VR.Character.Wenceslas_Wales", level = "+0", techniques = { "VR.Technique.Doomsword_Slash" = 93, "VR.Technique.Heel_Kick" = 111, "VR.Technique.Hunters_Net" = 133 } },
+  { card = "VR.Character.Yorick_York", level = "+0", techniques = { "VR.Technique.Criss_Cross" = 100, "VR.Technique.Kangaroo_Kick" = 124, "VR.Technique.Dance_On_Air" = 132 } },
+]

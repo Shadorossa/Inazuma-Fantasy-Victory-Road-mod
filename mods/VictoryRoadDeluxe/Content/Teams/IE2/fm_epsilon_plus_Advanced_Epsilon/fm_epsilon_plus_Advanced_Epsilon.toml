@@ -1,68 +1,17 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-key = "tm_cro_ie2_1400_flat"  # the free-match copy of tm_cro_ie2_1400 (framework naming)
-based_on = "tm_cro_ie2_1400"  # Épsilon Plus
-series = "IE2"
-
-[[edit]]
-id = "VictoryRoadDeluxe.fm_epsilon_plus"
-
-[[edit.member]]
-patch = true
-card = "c11902310"
-loadout = "victoryroaddeluxe_fm_epsilon_plus_loadout"
-number = 11
-captain = false
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-card = "c11902210"
-loadout = "victoryroaddeluxe_fm_epsilon_plus_loadout_2"
-number = 1
-captain = true
-level_offset = 0
-
-[[edit.member]]
-patch = true
-level_offset = 0
+based_on = "VR.Team.Advanced_Epsilon"  # Épsilon Plus
+captain = "VR.Character.Dvalin@IE2_2"
+changes = [
+  { card = "VR.Character.Zell@IE2_2", instead_of = "VR.Character.Dvalin@IE2_2", number = 11, level = "+0", techniques = "victoryroaddeluxe_fm_epsilon_plus_loadout" },
+  { card = "VR.Character.Kayson@IE2_2", level = "+0" },
+  { card = "VR.Character.Tytan@IE2_2", level = "+0" },
+  { card = "VR.Character.Mole@IE2_2", level = "+0" },
+  { card = "VR.Character.Kenville@IE2_2", level = "+0" },
+  { card = "VR.Character.Metron@IE2_2", level = "+0" },
+  { card = "VR.Character.Fedora@IE2_2", level = "+0" },
+  { card = "VR.Character.Sworm@IE2_2", level = "+0" },
+  { card = "VR.Character.Krypto@IE2_2", level = "+0" },
+  { card = "VR.Character.Dvalin@IE2_2", instead_of = "VR.Character.Zell@IE2_2", number = 1, level = "+0", techniques = "victoryroaddeluxe_fm_epsilon_plus_loadout_2" },
+  { card = "VR.Character.Mercury@IE2_2", level = "+0" },
+]

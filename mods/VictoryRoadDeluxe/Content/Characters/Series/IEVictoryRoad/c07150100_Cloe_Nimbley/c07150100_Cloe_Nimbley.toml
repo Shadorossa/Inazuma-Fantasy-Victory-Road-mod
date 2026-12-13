@@ -1,118 +1,105 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
-id = "face_10"  # sheet number 10, head c07150100
-template = "stan_proud"
-gender = "female"
-row = "c07150100"
-voice = "none"
+id = "Face_10"
+template = "VR.Character.Stan_Proud"
 
-[add.base_row]
+[add.base]
+gender = "female"
+voice = false
 name_text = "VictoryRoadDeluxe.chara_face_10"
 short_name_text = "VictoryRoadDeluxe.chara_face_10_short"
 upper_name_text = "VictoryRoadDeluxe.chara_face_10_upper"
 model = 0x78339588
 description_text = 0
-series = "chara_series_victory"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
+series = "VR.Series.IEVictoryRoad"
+team_1 = 0x2B7F33B4
 in_go2 = 0
 in_victory_road = 1
 
-[[add.cards]]
+[add.model]
+colours = { hair = "#476BA7", face = "#FECAA5", iris = "#000000", skin = "#FECAA5", zones = { face = "c07150100_face.png", hair = "c07150100_hair.png" } }
+
+[add.param]
 id = "unused_faces_face_10_card"
-from = "c03033360"
+from = "VR.Character.Maasa_Sudou"
 rank = 3
 element = "wind"
 position = "mf"
 sub_position = "mf"
 
 [[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c07150100"  # face_10
-hair = "#476BA7"
-face = "#FECAA5"
-iris = "#000000"
-skin = "#FECAA5"
-zones = { face = "c07150100_face.png", hair = "c07150100_hair.png" }
-
-[[add.embed]]
 type = "VRFW.Game.Text"
 table = "chara_text"
-schema = 2
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_10"
-text.en = "Cloe Nimbley"
-text.es = "Cloe Nimbley"
-text.fr = "Cloe Nimbley"
-text.de = "Cloe Nimbley"
-text.it = "Cloe Nimbley"
-text.pt = "Cloe Nimbley"
-text.ja = "[雲井/くもい] [日和/ひより]"
-text.zh_hans = "云井 日和"
-text.zh_hant = "雲井 日和"
+text = {
+  en = "Cloe Nimbley",
+  es = "Cloe Nimbley",
+  fr = "Cloe Nimbley",
+  de = "Cloe Nimbley",
+  it = "Cloe Nimbley",
+  pt = "Cloe Nimbley",
+  ja = "[雲井/くもい] [日和/ひより]",
+  zh_hans = "云井 日和",
+  zh_hant = "雲井 日和",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_10_short"
-text.en = "Cloe"
-text.es = "Cloe"
-text.fr = "Cloe"
-text.de = "Cloe"
-text.it = "Cloe"
-text.pt = "Cloe"
-text.ja = "[雲井/くもい]"
-text.zh_hans = "云井"
-text.zh_hant = "雲井"
+text = {
+  en = "Cloe",
+  es = "Cloe",
+  fr = "Cloe",
+  de = "Cloe",
+  it = "Cloe",
+  pt = "Cloe",
+  ja = "[雲井/くもい]",
+  zh_hans = "云井",
+  zh_hant = "雲井",
+}
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_10_upper"
-text.en = "CLOE"
-text.es = "CLOE"
-text.fr = "CLOE"
-text.de = "CLOE"
-text.it = "CLOE"
-text.pt = "CLOE"
-text.ja = "KUMOI"
-text.zh_hans = "KUMOI"
-text.zh_hant = "KUMOI"
+text = {
+  en = "CLOE",
+  es = "CLOE",
+  fr = "CLOE",
+  de = "CLOE",
+  it = "CLOE",
+  pt = "CLOE",
+  ja = "KUMOI",
+  zh_hans = "KUMOI",
+  zh_hant = "KUMOI",
+}
 
 # Cloe Nimbley: own stats and own passive Nimble Feet (owner 2026-12-03): first third of each half: his dribble power +6 %
+# cards.stats: own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 technique, -8 physical, -8 pressure)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.face_10"
+id = "VictoryRoadDeluxe.Character.Face_10"
+tags = ["speedster", "trickster"]
 
-[[edit.cards]]
-id = "unused_faces_face_10_card"
-growth = "normal"
-stats = { kick = 240, control = 244, technique = 260, pressure = 196, physical = 159, intelligence = 234, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 technique, -8 physical, -8 pressure)
+[edit.param]
+stats = { kick = 240, control = 244, technique = 260, pressure = 196, physical = 159, intelligence = 234, agility = 193, freedom = 140 }
+rank = 0
 
 [edit.passive]
-id = "nimble_feet"
-name.en = "Nimble Feet"
-name.es = "Pies ágiles"
-name.fr = "Pieds agiles"
-name.de = "Flinke Füße"
-name.it = "Piedi agili"
-name.pt = "Pés ágeis"
-name.ja = "身軽なステップ"
-name.zh_hans = "轻盈步伐"
-name.zh_hant = "輕盈步伐"
-icon = "VictoryRoadDeluxe.passive_dribble_self_clock"
-when = "first_third"
-dribble_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.face_10"
-tags = ["speedster", "trickster"]
+name = {
+  en = "Nimble Feet",
+  es = "Pies ágiles",
+  fr = "Pieds agiles",
+  de = "Flinke Füße",
+  it = "Piedi agili",
+  pt = "Pés ágeis",
+  ja = "身軽なステップ",
+  zh_hans = "轻盈步伐",
+  zh_hant = "輕盈步伐",
+}
+effects = { dribble_power = "+6%", if = { third = "first" } }

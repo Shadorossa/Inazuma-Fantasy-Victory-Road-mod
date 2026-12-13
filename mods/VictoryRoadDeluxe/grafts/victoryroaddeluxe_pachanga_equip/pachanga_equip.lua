@@ -2,9 +2,9 @@
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 do
   local PQ = {
-    KEYS = {{3357163798, 4081600465}, {2371475758, 2898803562}},   -- (dock, kind) param pairs
-    CMDS = {[@crc:CMND_SET_TEAM_SET_INFO@] = true, [@crc:CMND_GET_TEAM_SET_INFO@] = true, [@crc:CMND_VRFW_TEAM_UNIFORM@] = true,
-      [@crc:CMND_VRFW_TEAM_UNIFORM@] = true},  -- SET / GET_TEAM_SET_INFO, EVT_TEAM_UNIFORM, VRFW_TEAM_UNIFORM
+    KEYS = {{VRFW.menu_keys.LINEUP_TEAM_SET, VRFW.menu_keys.LINEUP_TEAM_TYPE}, {VRFW.menu_keys.DOCK_CHILD_TEAM_SET, VRFW.menu_keys.DOCK_CHILD_TEAM_TYPE}},   -- (dock, kind) param pairs
+    -- SET / GET_TEAM_SET_INFO and VRFW_TEAM_UNIFORM (the old EVT_TEAM_UNIFORM is this same command since the evt prefix went away)
+    CMDS = {[@crc:CMND_SET_TEAM_SET_INFO@] = true, [@crc:CMND_GET_TEAM_SET_INFO@] = true, [@crc:CMND_VRFW_TEAM_UNIFORM@] = true},
     dock = nil, on = false, logs = 0,
   }
   VictoryRoadDeluxe.friendly_equip = PQ
@@ -33,31 +33,28 @@ do
     return nxt(h, ...)
   end, "VictoryRoadDeluxe.pachanga_equip_team_commands")
 
-  local init = rawget(_ENV, "OnInit")
-  if type(init) == "function" and not (VictoryRoadDeluxe.friendly_equip_wrapped or {})[init] then
-    VRFW.host.chain("OnInit", function(previous)
-      local w = function(...)
-        PQ.on, PQ.dock = false, nil
-        local ok = pcall(function()
-          if funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) == 2 then
+--@lib victoryroaddeluxe_pachanga_kit.lua#WrapOnce
+--@lib victoryroaddeluxe_pachanga_kit.lua#StoryPlay
+  VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
+  PachangaWrapOnce(VictoryRoadDeluxe.friendly_equip_wrapped, "OnInit", function(previous)
+    return function(...)
+      PQ.on, PQ.dock = false, nil
+      local ok = pcall(function()
+        if PachangaStoryPlay() then
+          return
+        end
+        for _, k in ipairs(PQ.KEYS) do
+          if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
+            PQ.dock = VRFW.param.get(k[1])
+            PQ.on = type(PQ.dock) == "number"
             return
           end
-          for _, k in ipairs(PQ.KEYS) do
-            if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
-              PQ.dock = VRFW.param.get(k[1])
-              PQ.on = type(PQ.dock) == "number"
-              return
-            end
-          end
-        end)
-        if ok and PQ.on then
-          PQ.log("5v5 team of dock", PQ.dock)
         end
-        return previous(...)
+      end)
+      if ok and PQ.on then
+        PQ.log("5v5 team of dock", PQ.dock)
       end
-      VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
-      VictoryRoadDeluxe.friendly_equip_wrapped[w] = true
-      return w
-    end)
-  end
+      return previous(...)
+    end
+  end)
 end

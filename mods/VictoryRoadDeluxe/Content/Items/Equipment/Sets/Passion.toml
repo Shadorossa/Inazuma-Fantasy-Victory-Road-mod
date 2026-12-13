@@ -1,0 +1,25 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Passion"
+name = {
+  en = "Passion",
+  es = "Pasión",
+  fr = "Passion",
+  de = "Leidenschaft",
+  it = "Passione",
+  pt = "Paixão",
+  ja = "情熱",
+  zh_hans = "热情",
+  zh_hant = "熱情",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { physical = 5 }
+passive = { effects = { technique_power = "+3%", if = { technique = { element = "fire" } } } }

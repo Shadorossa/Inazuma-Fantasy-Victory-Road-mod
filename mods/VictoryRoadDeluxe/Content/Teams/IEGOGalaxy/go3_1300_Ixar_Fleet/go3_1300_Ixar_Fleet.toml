@@ -1,77 +1,31 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_1300_bb"
 name_text = "ixar_fleet"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s21g001"
+stadium_fallback = "VR.Stadium.Grand_Celesta_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s21g001", image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx", image_name = "ev_ch_s21g001_0502", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_1300"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Grand_Celesta_Stadium", image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx", image_name = "ev_ch_s21g001_0502", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Ixar_Fleet"]
 description = 0
-formation = "legend_ie3_11_formation"
+formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
 kit = "go3_1300_kit"
-emblem = "em060313"
-tactics = ["wht30270", "wht30300", "wht20070"]
+emblem = "VR.Crest.Ixar_Fleet"
+tactics = ["VR.Technique.Mark_Of_The_Berserker", "VR.Technique.Omega_Maelstrom", "VR.Technique.Star_Path"]
 skills = []
-stadium = "s21g001"
-
-[[add.member]]
-card = "c06032810"
-moves = { whk01290 = 1, whd01360 = 1, whk00900 = 1, wsk000300 = 1 }  # Goal Gobbler, Judgment Ray, Gravity Point, Gigiras Totem
-
-[[add.member]]
-card = "c06032820"
-moves = { whd01360 = 1, whd01270 = 1, whd01390 = 1, whd00840 = 1, wsd000290 = 1 }  # Judgment Ray, Maestro's Call, Logicstical Sync, Spatial Portal, Kulupe Totem
-
-[[add.member]]
-card = "c06032830"
-moves = { whd01360 = 1, who00830 = 1, whd01140 = 1, wso000280 = 1 }  # Judgment Ray, Fugue Wave, Particle Accelerator, Redio Totem
-
-[[add.member]]
-card = "c06032840"
-moves = { whd01360 = 1, whd01230 = 1, whd00870 = 1, wsd000290 = 1 }  # Judgment Ray, Fancy-Footwork, Solar Surprise, Kulupe Totem
-
-[[add.member]]
-slot = 5
-card = "c06032850"
-number = 5
-moves = { whd01360 = 1, who00940 = 1, whd00990 = 1, wsd000290 = 1 }  # Judgment Ray, Spin Out, Pterrordactyl Swoop, Kulupe Totem
-
-[[add.member]]
-card = "c06032860"
-number = 6
-moves = { whd01360 = 1, whd00240 = 1, who01300 = 1, whd01110 = 1, wso000280 = 1 }  # Judgment Ray, Land of Ice, Look! UFO, Acrobotics, Redio Totem
-
-[[add.member]]
-slot = 4
-card = "c06032870"
-number = 7
-moves = { who01270 = 1, whd01230 = 1, who00790 = 1, wss000270 = 1 }  # Shiny Feathers, Fancy-Footwork, Criss-Cross, Begiran Totem
-
-[[add.member]]
-slot = 7
-card = "c06032880"
-moves = { who01270 = 1, who00720 = 1, who01050 = 1, who00980 = 1, wso000280 = 1 }  # Shiny Feathers, Dragster, In-Line Stampede, Eye of the Storm, Redio Totem
-
-[[add.member]]
-card = "c06032890"
-moves = { whs02580 = 1, who00530 = 1, whs01080 = 1, wss000270 = 1 }  # Magic Amp, Wind God's Dance, Heavenly Drive, Begiran Totem
-
-[[add.member]]
-slot = 10
-card = "c06032900"
-number = 10
-captain = true
-moves = { whs02590 = 1, who01270 = 1, whd01360 = 1, wss000260 = 1 }  # Stargazer, Shiny Feathers, Judgment Ray, Ixaal Totem
-
-[[add.member]]
-slot = 9
-card = "c06032910"
-number = 11
-moves = { whs02580 = 1, who00990 = 1, whs01350 = 1, wss000270 = 1 }  # Magic Amp, Bungee Ball Burst, Dark Matter, Begiran Totem
+stadium = "VR.Stadium.Grand_Celesta_Stadium"
+captain = "VR.Character.Ozrock_Boldar"
+members = [
+  { card = "VR.Character.Phobos_Quasar", techniques = { "VR.Technique.Goal_Gobbler" = 1, "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Gravity_Point" = 1, "VR.Totem.Gigiras" = 1 } },
+  { card = "VR.Character.Aegir_Cepheid", techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Maestros_Call" = 1, "VR.Technique.Logicstical_Sync" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Totem.Kulupe" = 1 } },
+  { card = "VR.Character.Meteo_Garnet", techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Particle_Accelerator" = 1, "VR.Totem.Redio" = 1 } },
+  { card = "VR.Character.Deimos_Lepton", techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Fancy_Footwork" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Totem.Kulupe" = 1 } },
+  { card = "VR.Character.Ymir_Catena", slot = 5, number = 5, techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Pterrordactyl_Swoop" = 1, "VR.Totem.Kulupe" = 1 } },
+  { card = "VR.Character.Sinope_Linea", number = 6, techniques = { "VR.Technique.Judgment_Ray" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Look_UFO" = 1, "VR.Technique.Acrobotics" = 1, "VR.Totem.Redio" = 1 } },
+  { card = "VR.Character.Tarvos_Boson", slot = 4, number = 7, techniques = { "VR.Technique.Shiny_Feathers" = 1, "VR.Technique.Fancy_Footwork" = 1, "VR.Technique.Criss_Cross" = 1, "VR.Totem.Begiran" = 1 } },
+  { card = "VR.Character.Dione_Bolide", slot = 7, techniques = { "VR.Technique.Shiny_Feathers" = 1, "VR.Technique.Dragster" = 1, "VR.Technique.In_Line_Stampede" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Totem.Redio" = 1 } },
+  { card = "VR.Character.Despina_Lux", techniques = { "VR.Technique.Magic_Amp" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Heavenly_Drive" = 1, "VR.Totem.Begiran" = 1 } },
+  { card = "VR.Character.Ozrock_Boldar", slot = 10, number = 10, techniques = { "VR.Technique.Stargazer" = 1, "VR.Technique.Shiny_Feathers" = 1, "VR.Technique.Judgment_Ray" = 1, "VR.Totem.Ixaal" = 1 } },
+  { card = "VR.Character.Loge_Colles", slot = 9, number = 11, techniques = { "VR.Technique.Magic_Amp" = 1, "VR.Technique.Bungee_Ball_Burst" = 1, "VR.Technique.Dark_Matter" = 1, "VR.Totem.Begiran" = 1 } },
+]

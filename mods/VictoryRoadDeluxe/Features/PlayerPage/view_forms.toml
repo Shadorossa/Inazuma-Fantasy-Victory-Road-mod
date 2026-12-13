@@ -1,10 +1,11 @@
 type = "VRFW.Menu"
 if_mod = "BasicQOL"
-schema = 2
 # The player page's form key: an entry of the «Cambiar forma» key host (VRFW.key_hosts, docs/framework/key-hosts.md;
 # default RS / G, rebindable) cycles the 3D model's forms (Normal, Miximax, armour, Miximax armour) on the form pages. Read only while
-# BasicQOL is loaded (`if_mod`); without it the model graft reads R3 itself
-# (mods/VictoryRoadDeluxe/Features/PlayerPage/Graft/victoryroaddeluxe_player_model/player_model_forms.toml).
+# BasicQOL is loaded (`if_mod`). The model graft also takes the screen's own R3 (the retail move detail row, relayed to
+# the plate) on the form pages, with or without BasicQOL: that row sits first on the same layers and the key's default
+# pad button is R3, so the pad press never reaches this key's row there (owner 2026-12-10; M.form_key of
+# Graft/victoryroaddeluxe_player_model/player_model.lua).
 # The key reaches the game as an input row of the screens that show the plate, on the layers of their R3 row (as
 # Menus/plate_keys.toml): CMD_BASICQOL_VIEW_FORMS -> CMD_FUNCTION BasicQOL.view_forms, which the key host takes in the
 # screen's OnFunction (OnFunctionCommon on the formation screens) and hands to the plate's script; a press the model

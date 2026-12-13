@@ -1,0 +1,38 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Celia_Hills@GO1"
+tags = ["brain", "veteran"]
+
+[edit.model]
+colours = { hair = "#565562", face = "#F5B78E", iris = "#000000", skin = "#F5B78E" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 219, control = 252, technique = 292, pressure = 204, physical = 182, intelligence = 244, agility = 154, freedom = 119 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Defence_Scan" = 1,
+  "VR.Technique.Illusory_Ball" = 1,
+  "VR.Technique.Field_Of_Force" = 50,
+  "VR.Technique.Death_Zone_2" = 70,
+}
+
+[edit.passive]
+name = {
+  en = "Order and Harmony",
+  es = "Orden y concierto",
+  fr = "Ordre et harmonie",
+  de = "Ordnung und Einklang",
+  it = "Ordine e armonia",
+  pt = "Ordem e harmonia",
+  ja = "秩序と調和",
+  zh_hans = "秩序与和谐",
+  zh_hant = "秩序與和諧",
+}
+effects = { control = "+2%", to = "team" }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Leap_Of_Joy"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Leap_Of_Joy"

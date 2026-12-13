@@ -1,12 +1,15 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies, the data the South Cirrus scout pachangas take their stadium, music, level and kit from (the scout_pachangas builder). `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
-label = "Friendly zones"
-label_es = "Zonas de pachangas"
-doc = "Friendly zones and their 5v5 friendlies: the stadium, music, levels and kits of the South Cirrus scout pachangas (the scout_pachangas builder reads them; Features/FriendlyZones/Scripts/friendly_zones.lua reads the zones, music and level rule)."
-doc_es = "Zonas de pachangas y sus pachangas 5 contra 5: el estadio, la música, los niveles y las equipaciones de las pachangas de ojeo de South Cirrus (las lee el builder scout_pachangas; Features/FriendlyZones/Scripts/friendly_zones.lua lee las zonas, la música y la regla de niveles)."
+label = {
+  en = "Friendly zones",
+  es = "Zonas de pachangas",
+}
+doc = {
+  en = "Friendly zones and their 5v5 friendlies: the stadium, music, levels and kits of the South Cirrus scout pachangas (the scout_pachangas builder reads them; Features/FriendlyZones/Scripts/friendly_zones.lua reads the zones, music and level rule).",
+  es = "Zonas de pachangas y sus pachangas 5 contra 5: el estadio, la música, los niveles y las equipaciones de las pachangas de ojeo de South Cirrus (las lee el builder scout_pachangas; Features/FriendlyZones/Scripts/friendly_zones.lua lee las zonas, la música y la regla de niveles).",
+}
 id = "VictoryRoadDeluxe.FriendlyZone"
 version = 1
 kind_folder = "Zones"
@@ -16,7 +19,7 @@ doc = "a friendly zone: its friendlies show together once its Chronicle game is 
 game = { type = "string", required = true, values = ["ie1", "ie2", "ie3", "go", "cs", "galaxy"], doc = "the saga the zone belongs to (its music)" }
 after = { type = "string", required = true, doc = "the Chronicle board game (soccer_game_config name) whose win shows the zone's friendlies" }
 after_won = { type = "ints", required = true, doc = "the difficulties of `after` whose win counts (any one of them)" }
-title = { type = "string", required = true, ref = "text_key", doc = "the menu_text row id of the zone's name" }
+title = { type = "text", required = true, ref = "text_key", doc = "the menu_text row id of the zone's name" }
 stadium = { type = "string", required = true, ref = "stadium", doc = "the map the zone's friendlies are played on" }
 
 [add.entry.FriendlyZone.id]

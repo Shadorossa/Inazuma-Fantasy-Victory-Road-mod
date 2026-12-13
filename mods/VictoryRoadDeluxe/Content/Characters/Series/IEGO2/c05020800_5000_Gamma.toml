@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c05020800_5000"  # Gamma
+id = "VR.Character.Gamma@GO2_2"
 
-moves = [
-  { move = "whs02200", level = 10 },                        # Atomic Spin
-  { move = "who01040", level = 38 },                        # Format Disk
-  { move = "whs02120", level = 38 },                        # Twin Sun Smash
-  { move = "whs02280", level = 67 },                        # Omega Assault
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wko00680", level = 1 },                         # Lycaon
-]
+[edit.model]
+colours = { hair = "#CED2D3", face = "#F7E6CC", iris = "#8197AC", skin = "#F7E6CC" }
 
-[[edit.cards]]
-id = "c05020800_5000"  # FW/MF · forest
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 305, control = 289, technique = 242, pressure = 167, physical = 163, intelligence = 242, agility = 182, freedom = 105 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c05020800_5000"
-hair = "#CED2D3"
-face = "#F7E6CC"
-iris = "#8197AC"
-skin = "#F7E6CC"
+[edit.skills]
+techniques = {
+  "VR.Technique.Atomic_Spin" = 10,
+  "VR.Technique.Format_Disk" = 38,
+  "VR.Technique.Twin_Sun_Smash" = 38,
+  "VR.Technique.Omega_Assault" = 67,
+}
+spirit = { "VR.Keshin.Lycaon" = 1 }

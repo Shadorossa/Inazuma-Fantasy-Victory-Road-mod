@@ -1,100 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go1_1900_bb"
 name_text = "dragon_link"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s18g001"
+stadium_fallback = "VR.Stadium.Zenith_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx"
-tactics = ["wht10020", "wht30130", "wht30120"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s18g001", image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx", image_name = "ev_ch_s18g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go1_1900"]
-roster = "exact"
+tactics = ["VR.Technique.Claymore", "VR.Technique.Dark_Thunder", "VR.Technique.Circular_Drive"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Zenith_Stadium", image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx", image_name = "ev_ch_s18g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Dragon_Link"]
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "go1_1900_kit"
-emblem = "em040016"
+emblem = "VR.Crest.Dragon_Link"
 skills = []
-stadium = "s18g001"
-
-[[add.member]]
-slot = 1
-card = "c04003220"
-moves = { whd00880 = 1, who00590 = 1, whd00640 = 1, who00530 = 1, wks00220 = 1 }  # Side Swipe, Air Ride, Vac Attack, Wind God's Dance, White Queen
-
-[[add.member]]
-card = "c04003230"
-moves = { whd00880 = 1, whs02460 = 1, who01190 = 1, whd00280 = 1, wkd00210 = 1 }  # Side Swipe, Driving Header, Low Scythe Slice, The Tower, White Rook
-
-[[add.member]]
-card = "c04003240"
-moves = { who00820 = 1, whs01960 = 1, who00840 = 1, whd00880 = 1, wkd00200 = 1 }  # Warp Step, Jurassic Jaws, Rising Dragon, Side Swipe, White Bishop
-
-[[add.member]]
-card = "c04003250"
-moves = { who00730 = 1, whs00650 = 1, whd01270 = 1, whd01100 = 1, wkd00200 = 1 }  # Hey Presto, Gungnir, Maestro's Call, Okehazama Ravine, White Bishop
-
-[[add.member]]
-card = "c04003260"
-moves = { who00840 = 1, whs00270 = 1, who00770 = 1, whd01100 = 1, wks00190 = 1 }  # Rising Dragon, Utter Gutsiness Bat, Pyroclastic, Okehazama Ravine, White Knight
-
-[[add.member]]
-slot = 7
-card = "c04003270"
-number = 7
-moves = { whs01620 = 1, whs02000 = 1, who01000 = 1, whs01460 = 1, wko00180 = 1 }  # Entropic Arrows, Asteride, Plasma Cut, Zephyr Shot, White Pawn
-
-[[add.member]]
-card = "c04003280"
-number = 8
-moves = { who00820 = 1, whs02440 = 1, whs02150 = 1, whs00280 = 1, wko00180 = 1 }  # Warp Step, Parkour Power, Flower Plower, Reflect Buster, White Pawn
-
-[[add.member]]
-slot = 6
-card = "c04003290"
-number = 9
-moves = { who00820 = 1, whd00590 = 1, whs01630 = 1, who00730 = 1, wks00190 = 1 }  # Warp Step, Am-Bush, Brimstone Rain, Hey Presto, White Knight
-
-[[add.member]]
-slot = 9
-card = "c04003300"
-moves = { whs01620 = 1, whs02070 = 1, whd01000 = 1, whs01540 = 1, wko00180 = 1 }  # Entropic Arrows, Gigaton Head, Tesla Coil, Ballista Barrage, White Pawn
-
-[[add.member]]
-card = "c04003310"
-moves = { whs01620 = 1, whs01600 = 1, whd01040 = 1, whs00280 = 1, wko00180 = 1 }  # Entropic Arrows, Dinosaur Roar, Asterocks, Reflect Buster, White Pawn
-
-[[add.member]]
-card = "c04003320"
-moves = { whk00010 = 1, whk01210 = 1, whk00840 = 1, wkk00390 = 1 }  # God Hand, Burnout Burst, Shot Stopper, Black King
-
-[[add.member]]
-card = "c04003330"
-moves = { who00840 = 1, whs01470 = 1, whs01970 = 1, wko00340 = 1 }  # Rising Dragon, Doomsword Slash, Plasma Ball, Black Pawn
-
-[[add.member]]
-card = "c04003340"
-moves = { whs01510 = 1, whs01740 = 1, whs01980 = 1, who00070 = 1, wks00350 = 1 }  # Bouncing Bomb, Rainbow Bubble Burst, Fission and Fusion, Scorching Tackle, Black Knight
-
-[[add.member]]
-card = "c04003350"
-moves = { who00810 = 1, whs01470 = 1, who00770 = 1, whs01540 = 1, wko00340 = 1 }  # Dance on Air, Doomsword Slash, Pyroclastic, Ballista Barrage, Black Pawn
-
-[[add.member]]
-card = "c04003360"
-moves = { who00730 = 1, whs00060 = 1, whd00640 = 1, wkd00360 = 1 }  # Hey Presto, Dragon Crash, Vac Attack, Black Bishop
-
-[[add.member]]
-slot = 0
-card = "c04003210"
-captain = true
-moves = { whk00020 = 1, whk00840 = 1, whk01110 = 1, whk00900 = 1, wkk00230 = 1 }  # Power Shield, Shot Stopper, Crescent Cross, Gravity Point, White King
-
-[[add.member]]
-slot = 19
-card = "c06039060"
-number = 0
+stadium = "VR.Stadium.Zenith_Stadium"
+captain = "VR.Character.Quentin_Cinquedea@GO1"
+members = [
+  { card = "VR.Character.Aime_Quintet@GO1", slot = 1, techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Keshin.White_Queen" = 1 } },
+  { card = "VR.Character.Eljas_Viisi@GO1", techniques = { "VR.Technique.Side_Swipe" = 1, "VR.Technique.Driving_Header" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.The_Tower" = 1, "VR.Keshin.White_Rook" = 1 } },
+  { card = "VR.Character.Pentra_Chek@GO1", techniques = { "VR.Technique.Warp_Step" = 1, "VR.Technique.Jurassic_Jaws" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Keshin.White_Bishop" = 1 } },
+  { card = "VR.Character.Federigo_Cinco@GO1", techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Gungnir" = 1, "VR.Technique.Maestros_Call" = 1, "VR.Technique.Okehazama_Ravine" = 1, "VR.Keshin.White_Bishop" = 1 } },
+  { card = "VR.Character.Ferdinand_Delafunfe@GO1", techniques = { "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Okehazama_Ravine" = 1, "VR.Keshin.White_Knight" = 1 } },
+  { card = "VR.Character.Quinque_Flores@GO1", slot = 7, number = 7, techniques = { "VR.Technique.Entropic_Arrows" = 1, "VR.Technique.Asteride" = 1, "VR.Technique.Plasma_Cut" = 1, "VR.Technique.Zephyr_Shot" = 1, "VR.Keshin.White_Pawn" = 1 } },
+  { card = "VR.Character.Jacques_Cinquini@GO1", number = 8, techniques = { "VR.Technique.Warp_Step" = 1, "VR.Technique.Parkour_Power" = 1, "VR.Technique.Flower_Plower" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Keshin.White_Pawn" = 1 } },
+  { card = "VR.Character.Fivier_Saviola@GO1", slot = 6, number = 9, techniques = { "VR.Technique.Warp_Step" = 1, "VR.Technique.Am_Bush" = 1, "VR.Technique.Brimstone_Rain" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Keshin.White_Knight" = 1 } },
+  { card = "VR.Character.David_Quintola@GO1", slot = 9, techniques = { "VR.Technique.Entropic_Arrows" = 1, "VR.Technique.Gigaton_Head" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Ballista_Barrage" = 1, "VR.Keshin.White_Pawn" = 1 } },
+  { card = "VR.Character.Erik_Pentona@GO1", techniques = { "VR.Technique.Entropic_Arrows" = 1, "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Asterocks" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Keshin.White_Pawn" = 1 } },
+  { card = "VR.Character.Leonidas_Epsilon", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Burnout_Burst" = 1, "VR.Technique.Shot_Stopper" = 1, "VR.Keshin.Black_King" = 1 } },
+  { card = "VR.Character.George_Wu", techniques = { "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Plasma_Ball" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Geert_Vandevijf", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Rainbow_Bubble_Burst" = 1, "VR.Technique.Fission_And_Fusion" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Keshin.Black_Knight" = 1 } },
+  { card = "VR.Character.Folke_Fem", techniques = { "VR.Technique.Dance_On_Air" = 1, "VR.Technique.Doomsword_Slash" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Ballista_Barrage" = 1, "VR.Keshin.Black_Pawn" = 1 } },
+  { card = "VR.Character.Naji_Khamsa", techniques = { "VR.Technique.Hey_Presto" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Vac_Attack" = 1, "VR.Keshin.Black_Bishop" = 1 } },
+  { card = "VR.Character.Quentin_Cinquedea@GO1", slot = 0, techniques = { "VR.Technique.Power_Shield" = 1, "VR.Technique.Shot_Stopper" = 1, "VR.Technique.Crescent_Cross" = 1, "VR.Technique.Gravity_Point" = 1, "VR.Keshin.White_King" = 1 } },
+  { card = "VR.Character.Gyan_Cinquedea", slot = 19, number = 0 },
+]

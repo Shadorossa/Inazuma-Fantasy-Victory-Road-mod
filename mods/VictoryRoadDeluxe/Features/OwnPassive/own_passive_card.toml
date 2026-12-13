@@ -1,11 +1,10 @@
 type = "VRFW.Menu"
 read_order = "OwnPassives"
 if_option = "own_passives"
-schema = 2
 # The own passive card on the player page's sixth sense page: the player's face on a slanted card in the colour of his
 # card frame, a band in the colour of his element with the element icon and the passive's name, his team's crest at the
 # band's right end, and the passive's icon on its tile before the effect text (the icon of the series its player traits
-# name, else its element's or its own). The player page graft draws it (parts/own_passive_card.lua, numbers in
+# name, else its element's or its own). The player page graft draws it (Patches/all/101_player_page_part_own_passive_card.lua, numbers in
 # player_page_layout.toml [plate.own_passive_card]); a player without an own passive keeps the game's page.
 #   victoryroaddeluxe_own_passive_card        the game's custom passive window (team00_26) on a layout with its parts
 #                                             moved into the card (victoryroaddeluxe_own_passive_card.g4pkm)
@@ -150,7 +149,7 @@ from = "soccer20_09_team_level_diff_bonus"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_own_passive_card_value/victoryroaddeluxe_own_passive_card_value.g4pkm" } },
     { parameter = "m_drawPriority", match = { 1 = 201 }, values = { 1 = 701 } },
-    { parameter = "_text_bonus01", match = { 1 = 0x4D0759D7 }, values = { 1 = 0x206CC783 } },   # fs_22_k_cc_2d0_001_nr_sclw
+    { parameter = "_text_bonus01", match = { 1 = 0x4D0759D7 }, values = { 1 = "fs_22_k_cc_2d0_001_nr_sclw" } },
 ]
 
 # The layers below are in the screen's layer group with the default flags: the screen opens and closes them, and the
@@ -168,7 +167,7 @@ add_layer = { name = "victoryroaddeluxe_own_passive_card_face", object = "victor
 menu = "personal_plate_menu"
 add_layer = { name = "victoryroaddeluxe_own_passive_card_value", object = "victoryroaddeluxe_own_passive_card_value", count = 1, after = "victoryroaddeluxe_own_passive_card", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_own_passive_card" }] }
 
-# The level panel of a levels passive (the graft's parts/own_passive_levels.lua): gauge copies as tiles (the name's line,
+# The level panel of a levels passive (the graft's Patches/all/101_player_page_part_own_passive_levels.lua): gauge copies as tiles (the name's line,
 # the icon's tile and icon, the level bars and their icons) and value line cells as its texts (the name, the bars'
 # counts and effects, the column titles and rows), placed in the page's frame over the window. The graft reads the
 # counts from the layers: a passive with more levels or rows than they hold shows the first ones.

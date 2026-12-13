@@ -1,6 +1,5 @@
 type = "VRFW.Animation"
 read_order = "SDSeries"
-schema = 2
 owner = "match"
 # The cut-ins of Freeze Punch. The save is the Inazuma Eleven SD Freeze Punch (171402800, clip 1402803) as the SD plays
 # it, at its own pace (one SD frame = two event frames): its shots, its cameras, its ball and its effects (owner:
@@ -41,7 +40,7 @@ owner = "match"
 
 [[add]]
 id = "freeze_punch"
-base = "whk00030"
+base = "VR.Technique.Fireball_Knuckle"
 game_id = "ev63_80030"
 # The move sound effect is Despeje de fuego's spliced to the four shots (Sounds/freeze_punch.toml).
 sound_cue = "ev63_80030_me"
@@ -55,7 +54,7 @@ cuts = [
 
 [[add]]
 id = "freeze_punch_fail"
-base = "whk00030"
+base = "VR.Technique.Fireball_Knuckle"
 base_event = "fail"
 game_id = "ev63_80031"
 # The move sound effect is Despeje de fuego's miss sound spliced to the four shots (Sounds/freeze_punch.toml).
@@ -69,25 +68,25 @@ cuts = [
 ]
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.freeze_punch"
+event = "VictoryRoadDeluxe.Technique.Freeze_Punch"
 cut = "c0010"
 glb = "cameras.glb"
 action = "camera:c0010"
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.freeze_punch"
+event = "VictoryRoadDeluxe.Technique.Freeze_Punch"
 cut = "c0020"
 glb = "cameras.glb"
 action = "camera:c0020"
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.freeze_punch"
+event = "VictoryRoadDeluxe.Technique.Freeze_Punch"
 cut = "c0030"
 glb = "cameras.glb"
 action = "camera:c0030"
 
 [[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.freeze_punch"
+event = "VictoryRoadDeluxe.Technique.Freeze_Punch"
 cut = "c0040"
 glb = "cameras.glb"
 action = "camera:c0040"

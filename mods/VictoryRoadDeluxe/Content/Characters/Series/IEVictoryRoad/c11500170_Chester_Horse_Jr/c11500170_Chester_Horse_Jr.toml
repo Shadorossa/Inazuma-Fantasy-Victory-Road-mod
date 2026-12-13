@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Chester_Horse_Jr@Victory_Road"
+tags = ["brain", "veteran"]
+
+[edit.model]
+colours = { hair = "#4B5263", face = "#F2C5A6", iris = "#CD9981", skin = "#F2C5A6" }
+
+[edit.param]
+stats = { kick = 192, control = 266, technique = 297, pressure = 189, physical = 203, intelligence = 257, agility = 201, freedom = 20 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bewildered" = 13,
+  "VR.Technique.Monkey_Turn" = 20,
+  "VR.Technique.Defence_Scan" = 30,
+  "VR.Technique.Utter_Gutsiness_Bat" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Vision of the Pitch",
+  es = "Visión de campo",
+  fr = "Vision du jeu",
+  de = "Spielübersicht",
+  it = "Visione di gioco",
+  pt = "Visão de campo",
+  ja = "視野の広さ",
+  zh_hans = "全场视野",
+  zh_hant = "全場視野",
+}
+effects = { technique_stat = "+2%", if = { ball = "self" }, to = "team" }

@@ -1,0 +1,42 @@
+type = "VRFW.Character"
+# Destin Billows in the South Cirrus school uniform (c11010012, the game's card 0x073A8B76) is a normal player of
+# Victory Road Deluxe (owner 2026-11-29): bank, office, card sources, random teams and team docks list him. Only the
+# player album leaves him out (`album_hidden`, docs/framework/card-filter.md §5.3): the story protagonist's card
+# (c11010010, 0xC19FE60C) is the album's Destin Billows.
+
+# MF/FW · forest
+[[edit]]
+id = "VR.Character.Destin_Billows@Victory_Road_2"
+hidden = "album"
+tags = ["captain", "striker"]
+
+[edit.model]
+colours = { hair = "#52FBDE", face = "#FECBB8", iris = "#4A6C9C", skin = "#FECBB8" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 289, control = 247, technique = 297, pressure = 194, physical = 193, intelligence = 248, agility = 165, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fugue_Wave" = 1,
+  "VR.Technique.Black_Ash" = 1,
+  "VR.Technique.Killer_Slide" = 1,
+  "VR.Technique.Look_A_Rice_Ball" = 11,
+}
+
+# Destin Billows: The secret weapon (owner 2026-12-05): a substitute who comes on in the 2nd half (a half-time change
+# included) gets all parameters +10 %; starters and 1st-half substitutes get nothing.
+[edit.passive]
+name = {
+  en = "The secret weapon",
+  es = "El arma secreta",
+  fr = "L'arme secrète",
+  de = "Die Geheimwaffe",
+  it = "L'arma segreta",
+  pt = "A arma secreta",
+  ja = "秘密兵器",
+  zh_hans = "秘密武器",
+  zh_hant = "秘密武器",
+}
+effects = { all_stats = "+10%", if = { entered = 2 } }

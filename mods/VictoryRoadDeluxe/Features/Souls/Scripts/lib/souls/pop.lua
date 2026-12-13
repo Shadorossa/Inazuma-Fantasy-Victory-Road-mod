@@ -77,7 +77,7 @@ function M.queue_passive(hdl, user, from, to, text)
 end
 
 -- The oldest pop newer than `seen` and at most max_age_s old: seq, scene, hdl, text, bubbles, appear, hold, out, body,
--- tail, lift, rise, text scale, side room, char width, text offset; seq 0 and the scene flag alone when none.
+-- tail, lift, rise, text scale, side room, text offset; seq 0 and the scene flag alone when none.
 function M.next(seen)
   seen = tonumber(seen) or 0
   if seen > seq then seen = 0 end
@@ -86,7 +86,7 @@ function M.next(seen)
   for _, q in ipairs(queue) do
     if q.seq > seen and now - q.at <= C.max_age_s then
       return q.seq, scene, q.hdl, q.text, q.bubbles, C.appear_s, C.hold_s, C.out_s, C.body_height, C.tail_height, C.lift,
-        C.rise, C.text_scale, C.pad_x, C.char_width, C.text_offset_y
+        C.rise, C.text_scale, C.pad_x, C.text_offset_y
     end
   end
   return 0, scene

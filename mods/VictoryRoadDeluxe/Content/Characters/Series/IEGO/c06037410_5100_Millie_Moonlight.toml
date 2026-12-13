@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · forest
 [[edit]]
-id = "c06037410_5100"  # Millie Moonlight
+id = "VR.Character.Millie_Moonlight@GO1_2"
 
-moves = [
-  { move = "whs00140", level = 1 },                         # Comet Shot
-  { move = "who00090", level = 7 },                         # Rodeo Clown
-  { move = "who00430", level = 21 },                        # Southern Cross
-  { move = "whs00820", level = 60 },                        # Space Penguin
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00870", level = 1 },                         # Metis
-]
+[edit.model]
+colours = { hair = "#BA9A85", face = "#F8C89A", iris = "#86645B", skin = "#F8C89A" }
 
-[[edit.cards]]
-id = "c06037410_5100"  # FW/MF · forest
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 360, control = 220, technique = 261, pressure = 181, physical = 153, intelligence = 182, agility = 184, freedom = 109 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c06037410_5100"
-hair = "#BA9A85"
-face = "#F8C89A"
-iris = "#86645B"
-skin = "#F8C89A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Comet_Shot" = 1,
+  "VR.Technique.Rodeo_Clown" = 7,
+  "VR.Technique.Southern_Cross" = 21,
+  "VR.Technique.Space_Penguin" = 60,
+}
+spirit = { "VR.Keshin.Metis" = 1 }

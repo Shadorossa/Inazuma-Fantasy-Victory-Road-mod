@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 56
-roster = "exact"
 name = "Dark Team"
-[[add.member]]
-card = "c05029600"
-loadout = 0  # Breeze Skyler · GK
-[[add.member]]
-card = "c05029580"
-loadout = 0  # Peachy Keen · DF
-[[add.member]]
-card = "c04016100"
-loadout = 0  # Abuelo Danger · DF
-[[add.member]]
-card = "c11701070"
-loadout = 0  # Ravyn Grooves · MF
-[[add.member]]
-card = "c05029590"
-loadout = 0  # Brick DeVille · FW
+members = [
+  { card = "VR.Character.Breeze_Skyler", techniques = "own" },
+  { card = "VR.Character.Peachy_Keen", techniques = "own" },
+  { card = "VR.Character.Grandpa_Danger", techniques = "own" },
+  { card = "VR.Character.Ravyn_Grooves", techniques = "own" },
+  { card = "VR.Character.Brick_Deville", techniques = "own" },
+]

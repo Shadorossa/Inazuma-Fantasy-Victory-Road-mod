@@ -1,0 +1,24 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "WindPath"
+name = {
+  en = "Path of Wind",
+  es = "Senda del viento",
+  fr = "Voie du vent",
+  de = "Pfad des Windes",
+  it = "Via del vento",
+  pt = "Senda do vento",
+  ja = "風の道",
+  zh_hans = "风之道",
+  zh_hant = "風之道",
+}
+element = "wind"
+
+[[add.tier]]
+worn = 2
+stats = { agility = 8 }
+
+[[add.tier]]
+worn = 3
+passive = { effects = { technique_power = "+4%", if = { technique = { element = "wind" } } } }

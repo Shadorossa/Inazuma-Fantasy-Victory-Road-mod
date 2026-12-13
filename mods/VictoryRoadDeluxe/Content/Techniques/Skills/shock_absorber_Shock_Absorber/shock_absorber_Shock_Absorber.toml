@@ -1,33 +1,40 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
-# Amortiguador (シビレヒーリング): Rules/Behaviours/shock_absorber.toml
+# Amortiguador (シビレヒーリング)
 [[add]]
-id = "shock_absorber"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Shock_Absorber"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff14"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Shock Absorber"
-name.es = "Amortiguador"
-name.fr = "Amortisseur"
-name.de = "Stoßdämpfer"
-name.it = "Ammortizzatore"
-name.pt = "Amortecedor"
-name.ja = "シビレヒーリング"
-name.zh_hans = "缓冲器"
-name.zh_hant = "緩衝器"
-description.en = "As goalkeeper, the shots he receives drain his gauge less. The shots keep their power."
-description.es = "Como portero, los tiros que recibe le gastan menos la barra. Los tiros no pierden potencia."
-description.fr = "En tant que gardien, les tirs qu'il reçoit vident moins sa jauge. Les tirs gardent leur puissance."
-description.de = "Als Torwart leeren die Schüsse, die er abbekommt, seine Leiste weniger. Die Schüsse behalten ihre Stärke."
-description.it = "Da portiere, i tiri che riceve gli consumano meno la barra. I tiri mantengono la loro potenza."
-description.pt = "Como goleiro, os chutes que recebe gastam menos a barra dele. Os chutes mantêm a potência."
-description.ja = "キーパーとして受けたシュートでゲージが減りにくくなる。シュートの威力は変わらない"
-description.zh_hans = "担任守门员时，受到射门时能量槽减少得更少。射门威力不变"
-description.zh_hant = "擔任守門員時，受到射門時能量槽減少得更少。射門威力不變"
+power = { min = 0, max = 0 }
+name = {
+  en = "Shock Absorber",
+  es = "Amortiguador",
+  fr = "Amortisseur",
+  de = "Stoßdämpfer",
+  it = "Ammortizzatore",
+  pt = "Amortecedor",
+  ja = "シビレヒーリング",
+  zh_hans = "缓冲器",
+  zh_hant = "緩衝器",
+}
+description = {
+  en = "As goalkeeper, the shots he receives drain his gauge less. The shots keep their power.",
+  es = "Como portero, los tiros que recibe le gastan menos la barra. Los tiros no pierden potencia.",
+  fr = "En tant que gardien, les tirs qu'il reçoit vident moins sa jauge. Les tirs gardent leur puissance.",
+  de = "Als Torwart leeren die Schüsse, die er abbekommt, seine Leiste weniger. Die Schüsse behalten ihre Stärke.",
+  it = "Da portiere, i tiri che riceve gli consumano meno la barra. I tiri mantengono la loro potenza.",
+  pt = "Como goleiro, os chutes que recebe gastam menos a barra dele. Os chutes mantêm a potência.",
+  ja = "キーパー時ゲージがシュートで減りにくい。威力は不変",
+  zh_hans = "守门时受射门能量槽减少更少，威力不变",
+  zh_hant = "守門時受射門能量槽減少更少，威力不變",
+}
+
+[[add.rule]]
+id = "talent_shock_absorber_gauge"
+on = "VR.Event.Keeper_Duel"
+do = { gauge_damage = "-30%" }

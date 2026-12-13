@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Born_Of_The_Divine"
+category = "mixed"
+name = {
+  en = "Born of the Divine",
+  es = "Nacido de lo divino",
+  fr = "Né du divin",
+  de = "Vom Göttlichen geboren",
+  it = "Nato dal divino",
+  pt = "Nascido do divino",
+  ja = "[神/かみ]より[生/う]まれし[者/もの]",
+  zh_hans = "生于神明",
+  zh_hant = "生於神明",
+}
+icon = ["VR.Crest.Zeus", "VR.Crest.Solaria_Zeus"]
+requires = { pool = ["VR.Character.Byron_Love@IE1", "VR.Character.Thaddeus_Bellefax"] }
+effects = {
+    main = [
+        { focus_at = "+7%" },
+        { shot_at = "+2%", if = { zone = "rival_half" } },
+    ],
+    secondary = { affinity = "+5%" },
+}

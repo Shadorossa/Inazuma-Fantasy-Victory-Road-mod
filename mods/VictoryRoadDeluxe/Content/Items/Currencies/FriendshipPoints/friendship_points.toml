@@ -2,63 +2,63 @@ type = "VRFW.Item"
 # Friendship Points: the game's tk_hr000008 under that name, the currency of the album signings (Features/AlbumSigning,
 # read while Basic QOL is loaded). Every match pays it, a Chronicle chain match too (the drops embedded below), and every
 # other shop currency a drop would give becomes it (the drop filters below).
-schema = 2
-language = "en"
 
 [[edit]]
-id = "tk_hr000008"
-icon_png = "tk_hr000008.png"
+id = "VR.Currency.Victory_Star"
+
+[edit.base]
 max_stack = 999999
-name.en = "Friendship Points"
-name.es = "Puntos de amistad"
-name.fr = "Points d'amitié"
-name.de = "Freundschaftspunkte"
-name.it = "Punti Carisma"
-name.pt = "Pontos de amizade"
-name.ja = "友情ポイント"
-name.zh_hans = "友情点数"
-name.zh_hant = "友情點數"
+name = {
+  en = "Friendship Points",
+  es = "Puntos de amistad",
+  fr = "Points d'amitié",
+  de = "Freundschaftspunkte",
+  it = "Punti Carisma",
+  pt = "Pontos de amizade",
+  ja = "友情ポイント",
+  zh_hans = "友情点数",
+  zh_hant = "友情點數",
+}
 
 # A goal's drop of them is held and paid at the end of the match.
 [VRFW.EndOfMatchRewards]
-HeldDrops = ["tk_hr000008"]
+HeldDrops = ["VR.Currency.Victory_Star"]
 
 # An in-match drop of a game shop currency gives Friendship Points instead (same count and weight); Passion Points
 # (../PassionPoints/passion_points.toml) stay.
 [[VRFW.DropFilter]]
 Exclude = "shop_currencies"
-Keep = ["tk_hr000008", "tk_bb000001"]
-ReplaceWith = "tk_hr000008"
+Keep = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"]
+ReplaceWith = "VR.Currency.Victory_Star"
 
 # A chest's game shop currency gives Friendship Points too.
 [[VRFW.DropFilter]]
 Sources = ["chests"]
 Exclude = "shop_currencies"
-Keep = ["tk_hr000008", "tk_bb000001"]
-Fallback = "tk_hr000008"
+Keep = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"]
+Fallback = "VR.Currency.Victory_Star"
 
 # A chain match of the Chronicle part pays Friendship Points by its rank, on top of every match's payout (the next
 # embed).
 [[edit.embed]]
 type = "VRFW.Match.Drop"
-schema = 1
 read_order = "Chronicle"
 
 [[edit.embed.add]]
-id = "tk_hr000008"
-item = "tk_hr000008"
+id = "VR.Currency.Victory_Star"
+item = "VR.Currency.Victory_Star"
 chains = ["VictoryRoadDeluxe.*"]
 [edit.embed.add.difficulty]  # the multiplier by the played difficulty (declared Ids)
-Cronica = 1.0
+Normal = 1.0
 GateBattle = 1.25  # difficulty 2: the gate battle (the route-unlock battle RouteOpen is disabled, options.toml)
 RareItems = 1.5
-Heroica = 1.75
-HeroicaPlus = 2.0
-Legendaria = 2.5
-Class1 = 1.0  # free match Lv 50
-Class2 = 1.5  # Lv 99
-Class3 = 2.0
-Class4 = 2.5  # Lv 200
+Heroic = 1.75
+HeroicPlus = 2.0
+Legendary = 2.5
+Inazuma = 1.0  # free match Lv 50
+LethalZone = 1.5  # Lv 99
+DivineRank = 2.0
+LegendaryHero = 2.5  # Lv 200
 [[edit.embed.add.rank]]
 Id = "A"
 Bonus = 5
@@ -72,11 +72,10 @@ PerExtraGoal = 2
 # are their one source.
 [[edit.embed]]
 type = "VRFW.Match.Drop"
-schema = 1
 
 [[edit.embed.add]]
 id = "friendship_points"
-item = "tk_hr000008"
+item = "VR.Currency.Victory_Star"
 win = 12
 draw = 6
 loss = 0
@@ -90,13 +89,13 @@ rank_multiplier = true
 difficulty_default = 1.0
 # the multiplier by the played difficulty (the VRFW match difficulty ids)
 [edit.embed.add.difficulty]
-Cronica = 1.0
+Normal = 1.0
 GateBattle = 1.25  # difficulty 2: the gate battle (the route-unlock battle RouteOpen is disabled, options.toml)
 RareItems = 1.5
-Heroica = 1.75
-HeroicaPlus = 2.0  # the Deluxe battle (Lv 100, the Chronicle folders (`<kind>/Chronicle/`))
-Legendaria = 2.5
-Class1 = 1.0  # free match Lv 50
-Class2 = 1.5  # Lv 99
-Class3 = 2.0
-Class4 = 2.5  # Lv 200
+Heroic = 1.75
+HeroicPlus = 2.0  # the Deluxe battle (Lv 100, the Chronicle folders (`<kind>/Chronicle/`))
+Legendary = 2.5
+Inazuma = 1.0  # free match Lv 50
+LethalZone = 1.5  # Lv 99
+DivineRank = 2.0
+LegendaryHero = 2.5  # Lv 200

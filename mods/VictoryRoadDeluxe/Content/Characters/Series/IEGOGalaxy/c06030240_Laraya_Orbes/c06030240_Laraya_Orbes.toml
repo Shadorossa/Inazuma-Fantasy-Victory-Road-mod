@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+# MF/DF · mountain
+[[edit]]
+id = "VR.Character.Laraya_Orbes@GO3"
+tags = ["acrobat", "mystic"]
+
+[edit.model]
+colours = { hair = "#62415E", face = "#F6E5CB", iris = "#69C3BA", skin = "#F6E5CB" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 265, control = 259, technique = 279, pressure = 163, physical = 196, intelligence = 224, agility = 169, freedom = 195 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Cupids_Arrow" = 21,
+  "VR.Technique.Psychic_Lift" = 30,
+  "VR.Technique.Floral_Fiesta" = 42,
+  "VR.Technique.Oglitteration" = 55,
+}
+
+[edit.passive]
+name = {
+  en = "Gala Shine",
+  es = "Brillo de gala",
+  fr = "Éclat de gala",
+  de = "Galaglanz",
+  it = "Splendore di gala",
+  pt = "Brilho de gala",
+  ja = "晴れ舞台の輝き",
+  zh_hans = "盛装光辉",
+  zh_hant = "盛裝光輝",
+}
+effects = { dribble_power = "+5%", if = { ball = "wind" } }

@@ -1,33 +1,40 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
-# A toda máquina (瞬発力): Rules/Behaviours/full_throttle.toml
+# A toda máquina (瞬発力)
 [[add]]
-id = "full_throttle"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Full_Throttle"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff35"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Full Throttle"
-name.es = "A toda máquina"
-name.fr = "À plein régime"
-name.de = "Volle Kraft"
-name.it = "A tutta birra"
-name.pt = "A todo o gás"
-name.ja = "瞬発力"
-name.zh_hans = "爆发力"
-name.zh_hant = "爆發力"
-description.en = "This player runs faster on the pitch, to win the ball back or catch up with rivals."
-description.es = "Este jugador corre más rápido en el campo, para recuperar el balón o alcanzar a los rivales."
-description.fr = "Ce joueur court plus vite sur le terrain, pour récupérer le ballon ou rattraper les adversaires."
-description.de = "Dieser Spieler läuft auf dem Platz schneller, um den Ball zurückzuerobern oder Gegner einzuholen."
-description.it = "Questo giocatore corre più veloce in campo, per recuperare il pallone o raggiungere gli avversari."
-description.pt = "Este jogador corre mais depressa em campo, para recuperar a bola ou alcançar os rivais."
-description.ja = "フィールドでの走る速さが上がり、ボールを奪い返したり相手に追いついたりしやすい"  # two lines of the ja box
-description.zh_hans = "该球员在场上跑得更快，更容易夺回球或追上对手"
-description.zh_hant = "該球員在場上跑得更快，更容易奪回球或追上對手"
+power = { min = 0, max = 0 }
+name = {
+  en = "Full Throttle",
+  es = "A toda máquina",
+  fr = "À plein régime",
+  de = "Volle Kraft",
+  it = "A tutta birra",
+  pt = "A todo o gás",
+  ja = "瞬発力",
+  zh_hans = "爆发力",
+  zh_hant = "爆發力",
+}
+description = {
+  en = "This player runs faster on the pitch, to win the ball back or catch up with rivals.",
+  es = "Este jugador corre más rápido en el campo, para recuperar el balón o alcanzar a los rivales.",
+  fr = "Ce joueur court plus vite sur le terrain, pour récupérer le ballon ou rattraper les adversaires.",
+  de = "Dieser Spieler läuft auf dem Platz schneller, um den Ball zurückzuerobern oder Gegner einzuholen.",
+  it = "Questo giocatore corre più veloce in campo, per recuperare il pallone o raggiungere gli avversari.",
+  pt = "Este jogador corre mais depressa em campo, para recuperar a bola ou alcançar os rivais.",
+  ja = "走る速さが上がり、ボール奪回や追いつきがしやすい",  # two lines of the ja box
+  zh_hans = "跑得更快，更易夺回球或追上对手",
+  zh_hant = "跑得更快，更易奪回球或追上對手",
+}
+
+[[add.rule]]
+id = "talent_full_throttle_speed"
+on = "VR.Event.Move_Speed"
+do = { speed = "+10%" }

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 8
-roster = "exact"
 name = "Los Ráfaga Ártica"
-[[add.member]]
-card = "c01008360"
-loadout = 0  # Benny Factor · GK
-[[add.member]]
-card = "c11702070"
-loadout = 0  # Nivea Etoile · DF
-[[add.member]]
-card = "c02027820"
-loadout = 0  # Conrad Jacket · MF
-[[add.member]]
-card = "c01003580"
-loadout = 0  # Heath Rower · MF
-[[add.member]]
-card = "c01003420"
-loadout = 0  # Bob Whittle · FW
+members = [
+  { card = "VR.Character.Benny_Factor", techniques = "own" },
+  { card = "VR.Character.Nivea_Etoile", techniques = "own" },
+  { card = "VR.Character.Conrad_Jacket", techniques = "own" },
+  { card = "VR.Character.Heath_Rower", techniques = "own" },
+  { card = "VR.Character.Bob_Whittle", techniques = "own" },
+]

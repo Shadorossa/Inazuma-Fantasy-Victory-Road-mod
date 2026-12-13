@@ -1,0 +1,10 @@
+type = "VRFW.Rule.Behaviour"
+# The generic effect of a keshin armour (../generic_aura_effects.toml takes the game's away): while
+# a player wears his armour, every special move he pays for (tension_pay of a move, his keshin's techniques included)
+# costs 20 % less. Multiplicative with every other cost modifier.
+
+[[add]]
+id = "armour_tension_cost"
+on = "VR.Event.Tension_Pay:skill"
+when = { aura = ["armour"] }
+do = { cost = "-20%" }

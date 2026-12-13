@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+# The green aura a player wears while he is in his change mode partner's form (Scripts/change_mode.lua).
+
+[[VRFW.EffectCharacterTrigger]]
+id = "change_mode_aura"
+like = "VR.Effect.Bond"
+effects = { "VR.Effect.Bond_Light" = "change_mode_aura_a", "VR.Effect.Bond_Flame" = "change_mode_aura_b" }
+
+[[add]]
+id = "Change_Mode_Aura_A"
+base = "VR.Effect.Bond_Light"
+
+[add.colors]
+piece = { hue = 125.0, pieces = ["textures", "materials"] }
+
+[[add]]
+id = "Change_Mode_Aura_B"
+base = "VR.Effect.Bond_Flame"
+
+[add.colors]
+piece = { hue = 125.0, pieces = ["textures", "materials"] }

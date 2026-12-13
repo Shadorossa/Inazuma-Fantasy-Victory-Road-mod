@@ -123,6 +123,17 @@ local function describe(card, pos, level, base, d, card_pos)
   return string.format("%s %s Lv %d: %s", VRFW.ids.hex_text(card), plays, level, table.concat(parts, ", "))
 end
 
+-- the training a rival's team member row asks for (stat indices, first to last; speed and repeats left out), or nil
+local function own_wish(list)
+  local stats, set = {}, {}
+  for _, i in ipairs(list or {}) do
+    if i ~= Rules.SPEED and not set[i] then
+      stats[#stats + 1], set[i] = i, true
+    end
+  end
+  return #stats > 0 and { stats = stats, set = set, spread = "priority" } or nil
+end
+
 -- trains the rivals that VRFW's rival players rule set up for a match whose difficulty has the key Trained and answers
 -- with its signal: each one's stats are his archetype's, else the rule's training_stats, else the settings' own list
 -- of his position ([config.rival_training])
@@ -154,7 +165,7 @@ local function train_rival_players()
       local values = Stats.has(card) and base_of(card, level) or nil
       known[card] = values
       local place = rival.place
-      rows[#rows + 1] = { card = card, pos = POSITION_KEY[place] and place or own, own = own, base = values }
+      rows[#rows + 1] = { card = card, pos = POSITION_KEY[place] and place or own, own = own, base = values, wish = rival.training }
     end
   end
   VRFW.time.mark_step("training: cards and base stats")
@@ -166,7 +177,8 @@ local function train_rival_players()
     local pick = picks[card]
     if pick then VRFW.rival_players.set_training(card, pick.index) end
     local st = (pick and pick.stats[pos]) or (rp and rp.training.stats[pos])
-    local wanted = st and { stats = st.list, set = st.set, spread = "priority" }
+    -- his team member row's own list (member key `training`) first, then his archetype's, the rule's, the settings'
+    local wanted = own_wish(row.wish) or (st and { stats = st.list, set = st.set, spread = "priority" })
       or (s[pos] and { stats = s[pos].stats, set = s[pos].set, spread = s.spread }) or nil
     if wanted and #wanted.stats > 0 then
       local d, why, base, lowest = train(card, pos, level, wanted, known[card])

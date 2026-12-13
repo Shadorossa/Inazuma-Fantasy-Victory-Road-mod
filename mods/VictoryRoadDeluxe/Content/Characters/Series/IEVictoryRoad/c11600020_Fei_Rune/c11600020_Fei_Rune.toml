@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+
+# FW/MF · forest
+[[edit]]
+id = "VR.Character.Fei_Rune@Victory_Road"
+tags = ["divine", "striker"]
+
+[edit.model]
+colours = { hair = "#8ECE89", face = "#FECBB8", iris = "#19D9C0", skin = "#FECBB8" }
+
+[edit.param]
+stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 154 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bouncing_Bunny" = 13,
+  "VR.Technique.Dance_On_Air" = 30,
+  "VR.Technique.Decoy_Deploy" = 30,
+  "VR.Technique.Splitting_Hares" = 38,
+}
+spirit = { "VR.Keshin.Sir_Rabby_Victory_Road" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }
+
+[edit.passive]
+name = {
+  en = "Lucky Rabbit",
+  es = "Conejo de la suerte",
+  fr = "Lapin porte-bonheur",
+  de = "Glückshase",
+  it = "Coniglio portafortuna",
+  pt = "Coelho da sorte",
+  ja = "幸運のウサギ",
+  zh_hans = "幸运兔",
+  zh_hant = "幸運兔",
+}
+effects = { kick = "+6%", if = { on_pitch = "with_keshin" } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Time_Acrobat"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Time_Acrobat"

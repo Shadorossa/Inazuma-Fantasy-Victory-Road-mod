@@ -1,166 +1,18 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[edit]]
-id = "cro_galaxy_raimon"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00580 = 99, whk00750 = 110, whk00880 = 131, whk00530 = 155, whk00760 = 90 }  # Nitro Slap, Fingers of Gaia, Capable Hands, God Hand X, Combustion Catch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00740 = 90, whs00270 = 103, whd00830 = 126 }  # Runaway Train, Utter Gutsiness Bat, Pincer Pinch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00890 = 90, whd00850 = 104, whd00910 = 126 }  # Great Wall, Jumbo Sandwich, Wall of Atlantis
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00720 = 90, whd00900 = 110, who00430 = 120, whd01020 = 135 }  # Mystifying Mist, Mystic Mist, Southern Cross, Jungle Jam
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00730 = 90, who00780 = 114, whd00840 = 152 }  # Hunter's Net, Blast Mine, Spatial Portal
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00530 = 111, whd00640 = 139 }  # Wind God's Dance, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00720 = 90, who00080 = 118, whd00640 = 130 }  # Dragster, Zigzag Spark, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00680 = 90, who00320 = 104, whs01640 = 116, whd00750 = 137 }  # Log Roll, Bubble Gum, Flying Fish, Whirlpool
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00870 = 90, whs01500 = 114, who00840 = 123 }  # Acrobatic Keep, Katana Kick, Rising Dragon
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs00400 = 93, who01200 = 126, whs01690 = 137 }  # Emperor Penguin No. 2, Silk Road, Dark Energy Star
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs01650 = 90, who00170 = 104, who00870 = 119, whs02190 = 134 }  # Sidewinder, Mole Fake, Acrobatic Keep, Splitting Hares
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk00760 = 90, whk01070 = 98, whk00240 = 119, whk01320 = 189, whd00810 = 90 }  # Combustion Catch, Jumping Whack, Mugen the Hand, We Have Liftoff!, Pancake Defence
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00730 = 99, whs00400 = 128 }  # Hey Presto, Emperor Penguin No. 2
-
-[[add]]
-based_on = "bb_08_team_raimon_go"  # Raimon (GO)
-roster = "exact"
-
-[[add.member]]  # Samguk Han · GK
-card = "c04000010"
-number = 1
-loadout = 0
-
-[[add.member]]  # Subaru Honda · DF
-card = "c04000020"
-number = 2
-loadout = 0
-
-[[add.member]]  # Wanli Changcheng · DF
-card = "c04000040"
-number = 4
-loadout = 0
-
-[[add.member]]
-card = "c04000030"
-number = 3
-loadout = 0
-
-[[add.member]]  # Aitor Cazador · DF
-card = "c04000150"
-number = 15
-loadout = 0
-
-[[add.member]]  # Hugues Baudet · MF
-card = "c04000290"
-number = 13
-loadout = 0
-
-[[add.member]]  # Eugene Peabody · MF
-card = "c04000070"
-number = 7
-loadout = 0
-
-[[add.member]]
-card = "c04000060"
-number = 6
-loadout = 0
-
-[[add.member]]  # Ryoma Nishiki · MF
-card = "c04000160"
-number = 14
-loadout = 0
-
-[[add.member]]  # Lucian Dark · FW
-card = "c04000170"
-number = 16
-loadout = 0
-
-[[add.member]]  # Michael Ballzack · FW
-card = "c04000110"
-number = 11
-loadout = 0
-
-[[add.member]]  # Jean-Pierre Lapin · GK
-card = "c04000050"
-number = 20
-loadout = 0
-
-[[add.member]]  # Shunsuke Aoyama · MF
-card = "c04000260"
-number = 12
-loadout = 0
-
-[[edit]]
-id = "cro_galaxy_raimon"
-
-[[edit.member]]
-slot = 3
-patch = true
-moves = { whd00720 = 90, whd00900 = 110, who00430 = 120, whd01020 = 135 }  # Mystifying Mist, Mystic Mist, Southern Cross, Jungle Jam
-aura = "wkd00650"
-
-[[edit.member]]
-slot = 8
-patch = true
-moves = { who00870 = 90, whs01500 = 114, who00840 = 123 }  # Acrobatic Keep, Katana Kick, Rising Dragon
-aura = "wks00050"
-
-[[edit.member]]
-slot = 11
-patch = true
-moves = { whk00760 = 90, whk01070 = 98, whk00240 = 119, whk01320 = 189, whd00810 = 90 }  # Combustion Catch, Jumping Whack, Mugen the Hand, We Have Liftoff!, Pancake Defence
-aura = "wkk00250"
+based_on = "VR.Team.Revolutionary_Raimon"  # Raimon (GO)
+members = [
+  { card = "VR.Character.Samguk_Han", techniques = { "VR.Technique.Nitro_Slap" = 99, "VR.Technique.Fingers_Of_Gaia" = 110, "VR.Technique.Capable_Hands" = 131, "VR.Technique.God_Hand_X" = 155, "VR.Technique.Combustion_Catch" = 90 }, level = "+0" },
+  { card = "VR.Character.Subaru_Honda", techniques = { "VR.Technique.Runaway_Train" = 90, "VR.Technique.Utter_Gutsiness_Bat" = 103, "VR.Technique.Pincer_Pinch" = 126 }, level = "+0" },
+  { card = "VR.Character.Wanli_Changcheng", number = 4, techniques = { "VR.Technique.Great_Wall" = 90, "VR.Technique.Jumbo_Sandwich" = 104, "VR.Technique.Wall_Of_Atlantis" = 126 }, level = "+0" },
+  { card = "VR.Character.Gabriel_Garcia@GO1", number = 3, techniques = { "VR.Technique.Mystifying_Mist" = 90, "VR.Technique.Mystic_Mist" = 110, "VR.Technique.Southern_Cross" = 120, "VR.Technique.Jungle_Jam" = 135 }, level = "+0", spirit = "VR.Keshin.Brynhildr" },
+  { card = "VR.Character.Aitor_Cazador@GO1", number = 15, techniques = { "VR.Technique.Hunters_Net" = 90, "VR.Technique.Blast_Mine" = 114, "VR.Technique.Spatial_Portal" = 152 }, level = "+0" },
+  { card = "VR.Character.Hugues_Baudet", number = 13, techniques = { "VR.Technique.Wind_Gods_Dance" = 111, "VR.Technique.Vac_Attack" = 139 }, level = "+0" },
+  { card = "VR.Character.Eugene_Peabody", techniques = { "VR.Technique.Dragster" = 90, "VR.Technique.Zigzag_Spark" = 118, "VR.Technique.Vac_Attack" = 130 }, level = "+0" },
+  { card = "VR.Character.Ade_Kebe", number = 6, techniques = { "VR.Technique.Log_Roll" = 90, "VR.Technique.Bubble_Gum" = 104, "VR.Technique.Flying_Fish" = 116, "VR.Technique.Whirlpool" = 137 }, level = "+0" },
+  { card = "VR.Character.Ryoma_Nishiki@GO1", number = 14, techniques = { "VR.Technique.Acrobatic_Keep" = 90, "VR.Technique.Katana_Kick" = 114, "VR.Technique.Rising_Dragon" = 123 }, level = "+0", spirit = "VR.Keshin.Musashi" },
+  { card = "VR.Character.Lucian_Dark", number = 16, techniques = { "VR.Technique.Emperor_Penguin_No_2" = 93, "VR.Technique.Silk_Road" = 126, "VR.Technique.Dark_Energy_Star" = 137 }, level = "+0" },
+  { card = "VR.Character.Michael_Ballzack", techniques = { "VR.Technique.Sidewinder" = 90, "VR.Technique.Mole_Fake" = 104, "VR.Technique.Acrobatic_Keep" = 119, "VR.Technique.Splitting_Hares" = 134 }, level = "+0" },
+  { card = "VR.Character.Jean_Pierre_Lapin@GO1", number = 20, techniques = { "VR.Technique.Combustion_Catch" = 90, "VR.Technique.Jumping_Whack" = 98, "VR.Technique.Mugen_The_Hand" = 119, "VR.Technique.We_Have_Liftoff" = 189, "VR.Technique.Pancake_Defence" = 90 }, level = "+0", spirit = "VR.Keshin.Atlas" },
+  { card = "VR.Character.Shunsuke_Aoyama", number = 12, techniques = { "VR.Technique.Hey_Presto" = 99, "VR.Technique.Emperor_Penguin_No_2" = 128 }, level = "+0" },
+]

@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Chaos"
+category = "zone"
+name = {
+  en = "Chaos",
+  es = "Caos",
+  fr = "Chaos",
+  de = "Chaos",
+  it = "Caos",
+  pt = "Caos",
+  ja = "カオス",
+  zh_hans = "混沌纪元",
+  zh_hant = "混沌紀元",
+}
+icon = ["VR.Crest.Chaos"]
+requires = { pool = ["VR.BelongTeam.Diamond_Dust", "VR.BelongTeam.Prominence"] }
+effects = {
+    main = [
+        { shot_at = "+4%", if = { zone = "rival_half" } },
+        { affinity = "+5%" },
+    ],
+    secondary = { focus_at = "+4%", if = { zone = "rival_half" } },
+}

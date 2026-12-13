@@ -1,26 +1,32 @@
--- lua_patch.scope: used
+-- lua_patch.scope: lazy
 -- Card builds (docs/plans/mods/victoryroaddeluxe-card-builds.md): build slot N of a card is what he wears in team dock N
 -- (moves, Spirit, Mix, equipment with the outfit, custom passive, configured passives, training split, card look), kept by itself in the team
 -- loadout field "VictoryRoadDeluxe.build"; the card's library keeps the builds of no dock («Guardadas»). Move levels are
--- never part of a build: they belong to the card and the move (owner 2026-11-27). Online too (owner 2026-12-09). B.MENUS names the menus
--- that switch teams or edit builds, so the loader runs this file in them.
+-- never part of a build: they belong to the card and the move (owner 2026-11-27). Online too (owner 2026-12-09). This
+-- library loads on first use; the field registration and the switch notice live in
+-- 100_victoryroaddeluxe_card_builds_setup.lua (VictoryRoadDeluxe.card_builds_setup), which calls B.field and B.show_notes.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.card_builds == nil then
-  local B = {
-    FIELD = "VictoryRoadDeluxe.build",               -- the team loadout field of a dock's live build
+  local S = VictoryRoadDeluxe.card_builds_setup
+  -- The slots of a build: the card loadout VictoryRoadDeluxe declares (Features/PlayerSets/card_loadout.toml,
+  -- VRFW.CardLoadout), asked from the script host once, at the first read of B.MOVE_SLOTS, EQUIP_SLOTS, PASSIVE_SLOTS,
+  -- SPIRIT_SLOT or MIX_SLOT (no command at load); SPIRIT_SLOT / MIX_SLOT are the board slots of the Spirit and Mix rows
+  -- (BOARD_PLACE / BOARD_RESET).
+  local LOADOUT_FIELDS = { MOVE_SLOTS = true, EQUIP_SLOTS = true, PASSIVE_SLOTS = true, SPIRIT_SLOT = true, MIX_SLOT = true }
+  local B = setmetatable({
+    FIELD = S.FIELD,                                 -- the team loadout field of a dock's live build
     VANILLA = "vanilla",                             -- the field value of a dock with the vanilla build
-    MOVE_SLOTS = 6, EQUIP_SLOTS = 5, PASSIVE_SLOTS = 5,
-    SPIRIT_SLOT = 7, MIX_SLOT = 8,                   -- the board slots of the Spirit and Mix rows (BOARD_PLACE / BOARD_RESET)
     SLOT_CLOSED = "locked",                          -- BOARD_CAN_PLACE's reason for a move slot his level has not opened
     ENCODE_VALUES = 30,                              -- the positional values of PLAYER_SET_ENCODE after handle and name
     BOARD_ROW_VALUES = 3,                            -- BOARD_ROWS answers move, start move and opening level per slot
     EQUIPPED_COUNT = 556568075,                      -- retail command: (inventory handle) -> the copies worn
-    SWITCH_SCREENS = { "soccer_team_dock_menu", "soccer_battle_setting_flow_formation_menu" },  -- screens whose switch shows a notice
-    MENUS = { "soccer_team_dock_menu", "soccer_battle_setting_flow_formation_menu", "team_dock_formation_menu",
-              "victoryroaddeluxe_skill_board_menu", "vrfw_skill_slot_menu", "soccer_vs_mydock_menu", "sub_window_group",
-              "chara_bank_menu", "enjoy_team_select_menu_campaign", "enjoy_team_select_menu_offline", "bb_stadium_top_menu",
-              "soccer_top_menu" },             -- the Battle Bay tiles and hub play a team's sets (TL.play)
-  }
+  }, { __index = function(t, k)
+    if not LOADOUT_FIELDS[k] then return nil end
+    local has, moves, spirit, mix, equipment, passives = VRFW.host.command(VRFW.commands.VRFW_CARD_LOADOUT)
+    if has ~= true then error("VictoryRoadDeluxe card builds: no active mod declares a VRFW.CardLoadout") end
+    t.MOVE_SLOTS, t.SPIRIT_SLOT, t.MIX_SLOT, t.EQUIP_SLOTS, t.PASSIVE_SLOTS = moves, spirit, mix, equipment, passives
+    return rawget(t, k)
+  end })
   --- Card builds of Victory Road Deluxe: the build of a player, writing one, the vanilla build and the build library.
   VictoryRoadDeluxe.card_builds = B
   -- The field's value in a record text ("<field key>=<value>" lines), matched on the text after a line break.
@@ -205,8 +211,10 @@ if VictoryRoadDeluxe.card_builds == nil then
     if TL == nil or VRFW.dock_slots == nil then
       return nil
     end
-    TL.keep_gone_teams(B.FIELD, B.VANILLA)
-    local read = TL.dock_slots(handle, B.FIELD)
+    -- the team source's list read once for both (999 templates take milliseconds to list)
+    local teams = TL.teams_now()
+    TL.keep_gone_teams(B.FIELD, B.VANILLA, teams)
+    local read = TL.dock_slots(handle, B.FIELD, teams)
     if read == nil then
       return nil
     end
@@ -229,8 +237,8 @@ if VictoryRoadDeluxe.card_builds == nil then
   -- Extra builds (docs/framework/build-store.md): builds from slot [config.limits] extra_build_first up, one per fusion
   -- partner, usable in any team; made by a miximax or a change mode (player builds v2 phase 3 calls these).
 
-  --- The text key of the automatic name of an extra build of each kind («Miximax: <PARTNER>», «Modo cambio: <PARTNER>»).
-  B.EXTRA_NAMES = { miximax = "VictoryRoadDeluxe.CardBuildMiximaxName", change = "VictoryRoadDeluxe.CardBuildChangeName" }
+  --- The text key of the automatic name of an extra build of each kind (the setup declares them).
+  B.EXTRA_NAMES = S.EXTRA_NAMES
 
   --- Makes the extra build of kind `kind` ("miximax" / "change") of player `handle` with partner card `partner`, copied
   --- from what he wears now (owner 2026-11-28: the new build starts as the base's). Answers its slot and "made" /
@@ -814,14 +822,14 @@ if VictoryRoadDeluxe.card_builds == nil then
   --- Puts note `text` of player `handle` among the notes of this switch (nil drops his): a player written again in the
   --- same switch keeps one note, his last.
   function B.note(handle, text)
-    B.notes = B.notes or {}
-    for i, entry in ipairs(B.notes) do
+    S.notes = S.notes or {}
+    for i, entry in ipairs(S.notes) do
       if entry.handle == handle then
-        if text == nil then table.remove(B.notes, i) else entry.text = text end
+        if text == nil then table.remove(S.notes, i) else entry.text = text end
         return
       end
     end
-    if text ~= nil then B.notes[#B.notes + 1] = { handle = handle, text = text } end
+    if text ~= nil then S.notes[#S.notes + 1] = { handle = handle, text = text } end
   end
 
   local function apply(_, member, value, team)
@@ -878,42 +886,22 @@ if VictoryRoadDeluxe.card_builds == nil then
     B.vanilla(member.handle)
   end
 
-  -- The parts a dock switch left out are shown once the screen steps again (the switch runs inside the game's hooks).
-  local function show_notes(screen)
-    if B.notes == nil or #B.notes == 0 or B.notice_co ~= nil then
+  --- Shows the parts this switch left out (the setup's notes) as one notice on screen `screen`; the setup's Step
+  --- resumes it (VictoryRoadDeluxe.card_builds_setup.notice_co).
+  function B.show_notes(screen)
+    if S.notes == nil or #S.notes == 0 or S.notice_co ~= nil then
       return
     end
     local lines = {}
-    for _, entry in ipairs(B.notes) do lines[#lines + 1] = entry.text end
-    B.notes = nil
-    B.notice_co = coroutine.create(function()
+    for _, entry in ipairs(S.notes) do lines[#lines + 1] = entry.text end
+    S.notes = nil
+    S.notice_co = coroutine.create(function()
       VRFW.menu_input.while_off(VRFW.crc32(screen), VRFW.question.notice,
         B.text("VictoryRoadDeluxe.CardBuildLeftOut", table.concat(lines, "\n")))
     end)
   end
 
-  for _, screen in ipairs(VRFW.host ~= nil and B.SWITCH_SCREENS or {}) do
-    VRFW.host.on(screen, "Step", { id = "VictoryRoadDeluxe.card_builds_notes", phase = "after", fn = function()
-      show_notes(screen)
-      if B.notice_co == nil then return end
-      local ok, err = coroutine.resume(B.notice_co)
-      if not ok then log("notice failed:", tostring(err)) end
-      if not ok or coroutine.status(B.notice_co) == "dead" then B.notice_co = nil end
-    end })
-  end
-
-  local function register(TL)
-    TL.extra_names(B.EXTRA_NAMES)
-    local ok, why = TL.field(B.FIELD, { collect = collect, collect_many = collect_many, apply = apply, default = default,
-      leave = leave,
-      begin = function() reads = {} end, finish = function() reads = nil end })
-    if not ok then log("team loadout field not registered:", tostring(why)) end
-  end
-
-  if VRFW.team_loadout ~= nil then
-    register(VRFW.team_loadout)
-  else
-    VRFW.team_loadout_queue = VRFW.team_loadout_queue or {}
-    table.insert(VRFW.team_loadout_queue, register)
-  end
+  --- The callbacks of the team loadout field B.FIELD (the setup registers them and calls them through this table).
+  B.field = { collect = collect, collect_many = collect_many, apply = apply, default = default, leave = leave,
+    begin = function() reads = {} end, finish = function() reads = nil end }
 end

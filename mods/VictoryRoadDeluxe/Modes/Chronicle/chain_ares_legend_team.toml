@@ -1,41 +1,42 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
 language = "es"
 
 [[VRFW.RouteNode]]
 Name = "ares_chain_legend"
 Slot = 311
-After = "fbtl_cro07_130_010"
+After = "VR.Match.Lunar_Prime_Academy_To_The_Top"
 AfterWon = [1]  # its Cronica battle won
-Beside = "fbtl_cro07_130_010"  # Lunar Prime Academy (piece (-21, 3)): its road starts at that pad
+Beside = "VR.Match.Lunar_Prime_Academy_To_The_Top"  # Lunar Prime Academy (piece (-21, 3)): its road starts at that pad
 Dir = "LD"  # the pad's free side: the stadium lies RD, the gate RU, the road to (-23, 3) LU
 Pos = [-22.5, 1.5]  # 1.5 steps down-left of the pad, over the trees between the flats and the car park, clear of the stadium
 Team = "tm_cro_ares_0900"
-TemplateGame = "fbtl_cro07_130_010"
+TemplateGame = "VR.Match.Lunar_Prime_Academy_To_The_Top"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_ares_legend.png"  # Seymour Hillman (VR c11807270) gold bust in his IE tracksuit (chain_icon_build.py --vr-bust c11807270 --kit u01002610)
+Icon = ":Content/Teams/Chronicle/chain_ares_legend/chain_ares_legend.png"  # Seymour Hillman (VR c11807270) gold bust in his IE tracksuit (chain_icon_build.py --vr-bust c11807270 --kit u01002610)
 Chain = "ares_legend"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Leyendas de Ares"
-Title.en = "Ares Legends"
-Title.fr = "Légendes d'Ares"
-Title.de = "Ares-Legenden"
-Title.it = "Leggende di Ares"
-Title.pt = "Lendas de Ares"
-Title.ja = "アレスの伝説の対戦"
-Title.zh_hans = "阿瑞斯传说"
-Title.zh_hant = "阿瑞斯傳說"
+Title = {
+  en = "Ares Legends",
+  es = "Leyendas de Ares",
+  fr = "Légendes d'Ares",
+  de = "Ares-Legenden",
+  it = "Leggende di Ares",
+  pt = "Lendas de Ares",
+  ja = "アレスの伝説の対戦",
+  zh_hans = "阿瑞斯传说",
+  zh_hant = "阿瑞斯傳說",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro07_130_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.Lunar_Prime_Academy_To_The_Top"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c11807270"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Seymour_Hillman@Ares"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 7.91  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
@@ -45,21 +46,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "ares_legend"
-TemplateGame = "fbtl_cro07_130_010"
+TemplateGame = "VR.Match.Lunar_Prime_Academy_To_The_Top"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Leyendas de Ares"
-Title.en = "Ares Legends"
-Title.fr = "Légendes d'Ares"
-Title.de = "Ares-Legenden"
-Title.it = "Leggende di Ares"
-Title.pt = "Lendas de Ares"
-Title.ja = "アレスの伝説の対戦"
-Title.zh_hans = "阿瑞斯传说"
-Title.zh_hant = "阿瑞斯傳說"
+Title = {
+  en = "Ares Legends",
+  es = "Leyendas de Ares",
+  fr = "Légendes d'Ares",
+  de = "Ares-Legenden",
+  it = "Leggende di Ares",
+  pt = "Lendas de Ares",
+  ja = "アレスの伝説の対戦",
+  zh_hans = "阿瑞斯传说",
+  zh_hant = "阿瑞斯傳說",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO); its row and column links stay neighbours
 Cols = 6
@@ -90,22 +93,22 @@ Team = "tm_cro_legend_ARES_03"
 Level = 99
 Challenge = "VictoryRoadDeluxe.GirlsOnly"
 [[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
-Item = "whk00110"
+Item = "VR.Technique.Toughness_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Burnout» (a move this team plays)
-Item = "whk00450"
+Item = "VR.Technique.Burnout"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (a move this team plays)
-Item = "whk00760"
+Item = "VR.Technique.Combustion_Catch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (a usual drop of the same game)
-Item = "btl_re000003"
+Item = "VR.Item.Energy_Drink"
 Chance = 40
 [[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
-Item = "who00040"
+Item = "VR.Technique.Illusory_Ball"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_02: The Princesses (tm_cro_legend_ARES_04), no kit
@@ -118,22 +121,22 @@ Team = "tm_cro_legend_ARES_04"
 Level = 99
 Challenge = "VictoryRoadDeluxe.BoysOnly"
 [[VRFW.Chain.Tile.Drop]]  # «Maelstrom the Hand» (a move this team plays)
-Item = "whk01400"
+Item = "VR.Technique.Maelstrom_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mermaid's Veil» (a move this team plays)
-Item = "whk01410"
+Item = "VR.Technique.Mermaids_Veil"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flower Power» (a move this team plays)
-Item = "whk00360"
+Item = "VR.Technique.Flower_Power"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Barrier Reef» (a move this team plays)
-Item = "whk00590"
+Item = "VR.Technique.Barrier_Reef"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hey Presto» (a usual drop of the same game)
-Item = "who00730"
+Item = "VR.Technique.Hey_Presto"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Whirlwind Force» (a usual drop of the same game)
-Item = "whd00500"
+Item = "VR.Technique.Whirlwind_Force"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_03: Green Hill (tm_cro_legend_ARES_05), own kit «Green Hill Kit»
@@ -151,22 +154,22 @@ Rival = "kit"
 Rank = "S"
 Rival = "emblem"
 [[VRFW.Chain.Tile.Drop]]  # «Tarzan Kick» (a move this team plays)
-Item = "whs00330"
+Item = "VR.Technique.Tarzan_Kick"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hammer of Fury» (a move this team plays)
-Item = "whk00510"
+Item = "VR.Technique.Hammer_Of_Fury"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Song of the Three Kingdoms» (a move this team plays)
-Item = "whk01100"
+Item = "VR.Technique.Song_Of_The_Three_Kingdoms"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Snakebite» (a move this team plays)
-Item = "whk00870"
+Item = "VR.Technique.Snakebite"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Boomerang Bluff» (a usual drop of the same game)
-Item = "who00760"
+Item = "VR.Technique.Boomerang_Bluff"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Bouncing Bomb» (a usual drop of the same game)
-Item = "whs01510"
+Item = "VR.Technique.Bouncing_Bomb"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_04: Spec Pantheon (tm_cro_legend_ARES_06), kit «Zeus Kit (Ares)» is not its own
@@ -178,22 +181,22 @@ Links = ["m05"]
 Team = "tm_cro_legend_ARES_06"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Southern Cross» (a move this team plays)
-Item = "who00430"
+Item = "VR.Technique.Southern_Cross"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hunter's Net» (a move this team plays)
-Item = "whd00730"
+Item = "VR.Technique.Hunters_Net"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Matador Feint» (a move this team plays)
-Item = "who00550"
+Item = "VR.Technique.Matador_Feint"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Field of Force» (a move this team plays)
-Item = "who00480"
+Item = "VR.Technique.Field_Of_Force"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Log Roll» (a usual drop of the same game)
-Item = "who00680"
+Item = "VR.Technique.Log_Roll"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (a usual drop of the same game)
-Item = "whd00770"
+Item = "VR.Technique.Thiefs_Eye"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_05: Frostflame (tm_cro_legend_ARES_07), no kit
@@ -205,22 +208,22 @@ Links = ["m06"]
 Team = "tm_cro_legend_ARES_07"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Wormhole» (a move this team plays)
-Item = "whk00410"
+Item = "VR.Technique.Wormhole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Drill Smasher» (a move this team plays)
-Item = "whk00310"
+Item = "VR.Technique.Drill_Smasher"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shot Stopper» (a move this team plays)
-Item = "whk00840"
+Item = "VR.Technique.Shot_Stopper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gravity Point» (a move this team plays)
-Item = "whk00900"
+Item = "VR.Technique.Gravity_Point"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (a usual drop of the same game)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dragster» (a usual drop of the same game)
-Item = "who00720"
+Item = "VR.Technique.Dragster"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_06: Ares Vanguard (tm_cro_legend_ARES_08), no kit
@@ -232,22 +235,22 @@ Links = ["m07"]
 Team = "tm_cro_legend_ARES_08"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Maelstrom the Hand» (a move this team plays)
-Item = "whk01400"
+Item = "VR.Technique.Maelstrom_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mermaid's Veil» (a move this team plays)
-Item = "whk01410"
+Item = "VR.Technique.Mermaids_Veil"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flower Power» (a move this team plays)
-Item = "whk00360"
+Item = "VR.Technique.Flower_Power"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Barrier Reef» (a move this team plays)
-Item = "whk00590"
+Item = "VR.Technique.Barrier_Reef"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blast Mine» (a usual drop of the same game)
-Item = "who00780"
+Item = "VR.Technique.Blast_Mine"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Pyrokinetic» (a usual drop of the same game)
-Item = "who00670"
+Item = "VR.Technique.Pyrokinetic"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_07: True Lunar Prime Academy (tm_cro_legend_ARES_10), no kit
@@ -259,22 +262,22 @@ Links = ["m08"]
 Team = "tm_cro_legend_ARES_10"  # the retail team of its legend game (owner rule: vanilla teams first)
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Royal Lancer» (a move this team plays)
-Item = "whs02890"
+Item = "VR.Technique.Royal_Lancer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Dance on Air» (a move this team plays)
-Item = "who00810"
+Item = "VR.Technique.Dance_On_Air"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (a move this team plays)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hey Presto» (a move this team plays)
-Item = "who00730"
+Item = "VR.Technique.Hey_Presto"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mystifying Mist» (a usual drop of the same game)
-Item = "whd00720"
+Item = "VR.Technique.Mystifying_Mist"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Grand Slam» (a usual drop of the same game)
-Item = "who00700"
+Item = "VR.Technique.Grand_Slam"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_08: Little Stars (tm_cro_legend_ARES_01), no kit
@@ -286,22 +289,22 @@ Links = ["m09"]
 Team = "tm_cro_legend_ARES_01"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a move this team plays)
-Item = "whd00020"
+Item = "VR.Technique.Killer_Slide"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Foul Offence» (a move this team plays)
-Item = "who00210"
+Item = "VR.Technique.Foul_Offence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone» (a move this team plays)
-Item = "whd00070"
+Item = "VR.Technique.Cyclone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (a move this team plays)
-Item = "whd00790"
+Item = "VR.Technique.Ozone_Flayer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Frosticle» (a usual drop of the same game)
-Item = "who00750"
+Item = "VR.Technique.Frosticle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wind God's Dance» (a usual drop of the same game)
-Item = "who00530"
+Item = "VR.Technique.Wind_Gods_Dance"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_09: Giga Boys (tm_cro_legend_ARES_02), no kit
@@ -313,22 +316,22 @@ Links = ["m10"]
 Team = "tm_cro_legend_ARES_02"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
-Item = "whk00110"
+Item = "VR.Technique.Toughness_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Rocket Kobushi» (a move this team plays)
-Item = "whk00150"
+Item = "VR.Technique.Rocket_Kobushi"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
-Item = "whk00170"
+Item = "VR.Technique.Gigant_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (a move this team plays)
-Item = "whk00760"
+Item = "VR.Technique.Combustion_Catch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (a usual drop of the same game)
-Item = "whs01570"
+Item = "VR.Technique.Fortissimo"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone Sprint» (a usual drop of the same game)
-Item = "whd00780"
+Item = "VR.Technique.Cyclone_Sprint"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_10: <FUL:KINUN>'s Starforce (tm_cro_legend_ARES_09), no kit
@@ -340,22 +343,22 @@ Links = ["m11"]
 Team = "tm_cro_legend_ARES_09"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Mistral» (a move this team plays)
-Item = "whk00180"
+Item = "VR.Technique.Mistral"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Utter Gutsiness Catch» (a move this team plays)
-Item = "whk00250"
+Item = "VR.Technique.Utter_Gutsiness_Catch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
-Item = "whk00110"
+Item = "VR.Technique.Toughness_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Blade» (a usual drop of the same game)
-Item = "whs00510"
+Item = "VR.Technique.Meteor_Blade"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flying Fish» (a usual drop of the same game)
-Item = "whs01640"
+Item = "VR.Technique.Flying_Fish"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_11: Backwater (tm_cro_legend_ARES_11), own kit «Backwater Kit»
@@ -364,7 +367,7 @@ Id = "m11"
 Kind = "match"
 Pos = [2, 3]
 Links = ["m12"]
-Team = "tm_cro_legend_ARES_11"
+Team = "VR.Team.Backwater_Island"
 Level = 99
 [[VRFW.Chain.Tile.RankReward]]
 Rank = "A"
@@ -373,22 +376,22 @@ Rival = "kit"
 Rank = "S"
 Rival = "emblem"
 [[VRFW.Chain.Tile.Drop]]  # «Maelstrom the Hand» (a move this team plays)
-Item = "whk01400"
+Item = "VR.Technique.Maelstrom_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mermaid's Veil» (a move this team plays)
-Item = "whk01410"
+Item = "VR.Technique.Mermaids_Veil"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flower Power» (a move this team plays)
-Item = "whk00360"
+Item = "VR.Technique.Flower_Power"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Barrier Reef» (a move this team plays)
-Item = "whk00590"
+Item = "VR.Technique.Barrier_Reef"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Big Ball Trick» (a usual drop of the same game)
-Item = "who00690"
+Item = "VR.Technique.Big_Ball_Trick"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Sonic Shot» (a usual drop of the same game)
-Item = "whs01610"
+Item = "VR.Technique.Sonic_Shot"
 Chance = 15
 
   # fbtl_cro07_legend_ARES_12: Toad (tm_cro_legend_ARES_12), no kit
@@ -399,22 +402,22 @@ Pos = [3, 3]
 Team = "tm_cro_legend_ARES_12"
 Level = 99
 [[VRFW.Chain.Tile.Drop]]  # «Heavenly Tianlong» (a move this team plays)
-Item = "whs02990"
+Item = "VR.Technique.Heavenly_Tianlong"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gale Dash» (a move this team plays)
-Item = "who00270"
+Item = "VR.Technique.Gale_Dash"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a move this team plays)
-Item = "who00010"
+Item = "VR.Technique.Clone_Faker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land Dragon» (a move this team plays)
-Item = "whs00670"
+Item = "VR.Technique.Land_Dragon"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Pancake Defence» (a usual drop of the same game)
-Item = "whd00810"
+Item = "VR.Technique.Pancake_Defence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Criss-Cross» (a usual drop of the same game)
-Item = "who00790"
+Item = "VR.Technique.Criss_Cross"
 Chance = 15
 
   # a new lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -432,7 +435,7 @@ Id = "c_new1"
 Kind = "chest"
 Pos = [6, 2]
 [[VRFW.Chain.Tile.Reward]]  # supertechnique upgrade (an ability manual or a move VR lacks)
-Item = "abl_000001"
+Item = "VR.Item.New_Possibilities"
 
   # a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
 [[VRFW.Chain.Tile]]
@@ -449,9 +452,9 @@ Id = "c_new2"
 Kind = "chest"
 Pos = [5, 3]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.BoysOnly"
@@ -465,19 +468,20 @@ Every = { Gender = "male" }
 [[VRFW.MatchChallenge.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.MatchChallenge.embed.add]]
 id = "chronicle_deluxe_mc_boys_only"
-text.en = "Boys-only team"
-text.es = "Equipo solo de chicos"
-text.fr = "Équipe uniquement masculine"
-text.de = "Nur Jungen im Team"
-text.it = "Squadra di soli ragazzi"
-text.pt = "Time só de garotos"
-text.ja = "男子だけのチーム"
-text.zh_hans = "仅限男生队伍"
-text.zh_hant = "僅限男生隊伍"
+text = {
+  en = "Boys-only team",
+  es = "Equipo solo de chicos",
+  fr = "Équipe uniquement masculine",
+  de = "Nur Jungen im Team",
+  it = "Squadra di soli ragazzi",
+  pt = "Time só de garotos",
+  ja = "男子だけのチーム",
+  zh_hans = "仅限男生队伍",
+  zh_hant = "僅限男生隊伍",
+}
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.GirlsOnly"
@@ -491,25 +495,26 @@ Every = { Gender = "female" }
 [[VRFW.MatchChallenge.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.MatchChallenge.embed.add]]
 id = "chronicle_deluxe_mc_girls_only"
-text.en = "Girls-only team"
-text.es = "Equipo solo de chicas"
-text.fr = "Équipe uniquement féminine"
-text.de = "Nur Mädchen im Team"
-text.it = "Squadra di sole ragazze"
-text.pt = "Time só de garotas"
-text.ja = "女子だけのチーム"
-text.zh_hans = "仅限女生队伍"
-text.zh_hant = "僅限女生隊伍"
+text = {
+  en = "Girls-only team",
+  es = "Equipo solo de chicas",
+  fr = "Équipe uniquement féminine",
+  de = "Nur Mädchen im Team",
+  it = "Squadra di sole ragazze",
+  pt = "Time só de garotas",
+  ja = "女子だけのチーム",
+  zh_hans = "仅限女生队伍",
+  zh_hant = "僅限女生隊伍",
+}
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
 [[VRFW.GameRival]]
 Game = "vrfw_chain_match_ares_legend_01"
 Difficulties = [1]
-OwnTeam = "tm_cro_legend_IE2_03"
+OwnTeam = "VR.Team.The_Ice_Queens"
 OwnLevel = 99
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
@@ -522,72 +527,72 @@ OwnLevel = 99
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_11"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ares_legend_12"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

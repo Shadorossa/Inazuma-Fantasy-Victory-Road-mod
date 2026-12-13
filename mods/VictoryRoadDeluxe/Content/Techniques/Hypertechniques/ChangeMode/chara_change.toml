@@ -1,0 +1,25 @@
+type = "VRFW.Game.Table"
+game_path = "gamedata/character/chara_change"
+# The mode change pairs of the part's own mode changes (each character's mode change folder, <id>_<Name>/<id>.toml in his folder): each card -> the card of its mode form.
+
+[[VRFW.Game.TableKeyed]]
+table = "character/chara_mode_change"
+
+# Dvalin of Epsilon (c02021210) -> Dvalin of Advanced Epsilon (c11902210), card by card of the same rarity
+[[VRFW.Game.TableKeyed.add]]
+key = "VR.Character.Dvalin@IE2#1"
+cells = { to_param = "VR.Character.Dvalin@IE2_2#1" }
+[[VRFW.Game.TableKeyed.add]]
+key = "VR.Character.Dvalin@IE2#Hero5"
+cells = { to_param = "VR.Character.Dvalin@IE2_2#Hero5" }
+[[VRFW.Game.TableKeyed.add]]
+key = "VR.Character.Dvalin@IE2#Hero7"
+cells = { to_param = "VR.Character.Dvalin@IE2_2#Hero7" }
+[[VRFW.Game.TableKeyed.add]]
+key = "VR.Character.Dvalin@IE2#Fabled"
+cells = { to_param = "VR.Character.Dvalin@IE2_2#Fabled" }
+
+# Zell of Epsilon (c02021310) -> Zell of Advanced Epsilon (c11902310): his normal card (the game has one Advanced Epsilon card of him)
+[[VRFW.Game.TableKeyed.add]]
+key = "VR.Character.Zell@IE2#1"
+cells = { to_param = "VR.Character.Zell@IE2_2#1" }

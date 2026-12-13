@@ -1,1259 +1,920 @@
 type = "VRFW.Rule.Behaviour"
 if_option = "technique_passives"
-schema = 1
 
 [[add]]
 id = "te_whd00170"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00170"
-when = { technique = ["whd00170", "whd00170_or"], near = { who = "teammates", radius_m = 15.0, count = { min = 2 } } }
-do = { power_mult = 1.15 }
+technique = ["VR.Technique.Bamboo_Pattern", "VR.Technique.Bamboo_Pattern_Override"]
+effects = { technique_power = "+15%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 } } }
 
 # Sentencia final (whd00940)
 [[add]]
 id = "te_whd00940"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00940"
-when = { technique = ["whd00940"], half = 2, half_fraction_from = "2/3" }
-do = { power_mult = 1.18 }
+technique = "VR.Technique.Grand_Finale"
+effects = { technique_power = "+18%", if = { half = 2, third = "last" } }
 
 # Fortaleza desesperada (whd10050)
 [[add]]
 id = "te_whd10050"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd10050"
-when = { technique = ["whd10050"], half = 2, score = "trailing" }
-do = { power_mult = 1.18 }
+technique = "VR.Technique.Fortress_Of_Despair"
+effects = { technique_power = "+18%", if = { half = 2, score = "losing" } }
 
 # Jugarreta (rhd10040)
 [[add]]
 id = "te_rhd10040"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_rhd10040"
-when = { technique = ["rhd10040"], score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Cunning_Pull"
+effects = { technique_power = "+12%", if = { score = "losing" } }
 
 # Regate disimulado (rhd10010)
 [[add]]
 id = "te_rhd10010"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_rhd10010"
-when = { technique = ["rhd10010"], near = { who = "opponents", radius_m = 8.0, count = { min = 2 } } }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Feint_Play"
+effects = { technique_power = "+15%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
 
 # Robo rodante (rhd10050)
 [[add]]
 id = "te_rhd10050"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_rhd10050"
-when = { technique = ["rhd10050"], zone = { z = [0.0, 55.0], frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Rolling_Steal"
+effects = { technique_power = "+12%", if = { zone = "rival_half" } }
 
 [[add]]
 id = "te_whd00540"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00540"
-when = { technique = ["whd00540"], half = 2 }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Diabolical_Cut"
+effects = { technique_power = "+12%", if = { half = 2 } }
 
 # Parada en arco (rhd10030)
 [[add]]
 id = "te_rhd10030"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_rhd10030"
-when = { technique = ["rhd10030"], rival = { special = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Curving_Cut"
+effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
 
 # Carga de hombro (rhd10020)
 [[add]]
 id = "te_rhd10020"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_rhd10020"
-when = { technique = ["rhd10020"], half = 1 }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Shoulder_Tackle"
+effects = { technique_power = "+12%", if = { half = 1 } }
 
 # Salto dimensional (whd00880)
 [[add]]
 id = "te_whd00880"
 online_policy = "mirror"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00880"
-when = { technique = ["whd00880"], chance = 0.25 }
-do = { power_mult = 1.2 }
+technique = "VR.Technique.Side_Swipe"
+effects = { technique_power = "+20%", chance = "25%" }
 
 # Torre perfecta (whd00530)
 [[add]]
 id = "te_whd00530"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00530"
-when = { technique = ["whd00530"], score_margin = { min = 2 } }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Perfect_Tower"
+effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
 
 # Megaterremoto (whd00200)
 [[add]]
 id = "te_whd00200"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00200"
-when = { technique = ["whd00200"], zone = { x = [-20.0, 20.0], z = [-55.0, -38.0], frame = "team" } }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Mega_Quake"
+effects = { technique_power = "+15%", if = { zone = "own_box" } }
 
 # Proyectil de ozono (whd00790)
 [[add]]
 id = "te_whd00790"
-on = "match:shot_through"
+on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00790"
-when = { technique = ["whd00790"] }
-do = { power_mult = 0.9 }
+when = { technique = ["VR.Technique.Ozone_Flayer"] }
+do = { power = "-10%" }
 
 # Gran torbellino (whd00750)
 [[add]]
 id = "te_whd00750"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00750"
-when = { technique = ["whd00750"], uses = { scope = "half", result = "won", count = { min = 1 } } }
-do = { power_mult = 1.04 }
-
-[[add]]
-id = "te_whd00750_2"
-on = "match:move_power"
-when = { technique = ["whd00750"], uses = { scope = "half", result = "won", count = { min = 2 } } }
-do = { power_mult = 1.04 }
-
-[[add]]
-id = "te_whd00750_3"
-on = "match:move_power"
-when = { technique = ["whd00750"], uses = { scope = "half", result = "won", count = { min = 3 } } }
-do = { power_mult = 1.04 }
+technique = "VR.Technique.Whirlpool"
+effects = { technique_power = "+4%", per = { event = "VR.Event.Technique_Won", max = 3, per = "half" } }
 
 [[add]]
 id = "te_whd00060"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00060"
-when = { technique = ["whd00060"], element = "forest" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Spider_Web"
+effects = { technique_power = "+12%", if = { element = "forest" } }
 
 # Barrido defensivo (whd00020)
 [[add]]
 id = "te_whd00020"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00020"
-when = { technique = ["whd00020"], near = { who = "teammates", radius_m = 8.0, count = { min = 1 } } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Killer_Slide"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 } } }
 
 # Segadora (whd00180)
 [[add]]
 id = "te_whd00180"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00180"
-when = { technique = ["whd00180"], partners = { count = 1, radius_m = 15.0 } }
-do = { power_mult = 1.05 }
+technique = "VR.Technique.Harvest"
+effects = { technique_power = "+5%", if = { partners = { min = 1, metres = 15 } } }
 
 [[add]]
 id = "te_whd00250"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00250"
-when = { technique = ["whd00250"], half_fraction_from = "2/3" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Clone_Defence"
+effects = { technique_power = "+12%", if = { third = "last" } }
 
 # Escudo corporal (whd00430)
 [[add]]
 id = "te_whd00430"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00430"
-when = { technique = ["whd00430"], zone = { z = [-55.0, 0.0], frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Body_Shield"
+effects = { technique_power = "+12%", if = { zone = "own_half" } }
 
 # Corte giratorio (whd00130)
 [[add]]
 id = "te_whd00130"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00130"
-when = { technique = ["whd00130"], rival = { long = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Spinning_Cut"
+effects = { technique_power = "+12%", if = { opponent = { technique = "long_shot" } } }
 
 # Portal dimensional (whd00840)
 [[add]]
 id = "te_whd00840"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00840"
-when = { technique = ["whd00840", "whd00840_mm"], near = { who = "teammates", radius_m = 12.0, count = 0 } }
-do = { power_mult = 1.15 }
+technique = ["VR.Technique.Spatial_Portal", "VR.Technique.Spatial_Portal_Miximax"]
+effects = { technique_power = "+15%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 # Entrada rodante (whd00660)
 [[add]]
 id = "te_whd00660"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00660"
-when = { technique = ["whd00660"], half = 2, half_fraction_from = "2/3" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Rolling_Slide"
+effects = { technique_power = "+12%", if = { half = 2, third = "last" } }
 
 # Voltereta circense (whd00260)
 [[add]]
 id = "te_whd00260"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00260"
-when = { technique = ["whd00260"], zone = { z = [-20.0, 20.0], frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Circus_Block"
+effects = { technique_power = "+12%", if = { zone = "midfield" } }
 
 # Picadora (whd00820)
 [[add]]
 id = "te_whd00820"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00820"
-when = { technique = ["whd00820"], partners = { count = 1 } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Slice_And_Dice"
+effects = { technique_power = "+12%", if = { partners = 1 } }
 
 # Emboscada defensiva (whd00400)
 [[add]]
 id = "te_whd00400"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00400"
-when = { technique = ["whd00400"], score_margin = { min = 2 } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.No_Escape"
+effects = { technique_power = "+12%", if = { score = "winning_by_2" } }
 
 [[add]]
 id = "te_whd00900"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00900"
-when = { technique = ["whd00900", "whd00900_mm"], score_margin = { max = -2 } }
-do = { power_mult = 1.12 }
+technique = ["VR.Technique.Mystic_Mist", "VR.Technique.Mystic_Mist_Miximax"]
+effects = { technique_power = "+12%", if = { score = "losing_by_2" } }
 
 [[add]]
 id = "te_whd00050"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00050"
-when = { technique = ["whd00050"], half = 2, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Quick_Draw"
+effects = { technique_power = "+12%", if = { half = 2, score = "losing" } }
 
 # Muro de hierro (whd00620)
 [[add]]
 id = "te_whd00620"
-on = "match:shot_through"
+on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00620"
-when = { technique = ["whd00620"] }
-do = { power_mult = 0.92 }
+when = { technique = ["VR.Technique.Iron_Wall"] }
+do = { power = "-8%" }
 
 [[add]]
 id = "te_whd01110"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01110"
-when = { technique = ["whd01110"], half = 2, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Acrobotics"
+effects = { technique_power = "+12%", if = { half = 2, score = "drawing" } }
 
 # Red de caza (whd00730)
 [[add]]
 id = "te_whd00730"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00730"
-when = { technique = ["whd00730", "whd00730_mm"], half = 1, score = "level" }
-do = { power_mult = 1.12 }
+technique = ["VR.Technique.Hunters_Net", "VR.Technique.Hunters_Net_Miximax"]
+effects = { technique_power = "+12%", if = { half = 1, score = "drawing" } }
 
 # Mirada ladrona (whd00770)
 [[add]]
 id = "te_whd00770"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00770"
-when = { technique = ["whd00770"], score_margin = { max = -2 } }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Thiefs_Eye"
+effects = { technique_power = "+15%", if = { score = "losing_by_2" } }
 
 # Zona de seguridad (whd00440)
 [[add]]
 id = "te_whd00440"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00440"
-when = { technique = ["whd00440"], zone = { x = [-40.0, -20.0], both_sides = true, frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Perimeter_Zone"
+effects = { technique_power = "+12%", if = { zone = "wings" } }
 
 # Flash de fotones (whd00290)
 [[add]]
 id = "te_whd00290"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00290"
-when = { technique = ["whd00290"], half = 1, score = "leading" }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Photon_Crash"
+effects = { technique_power = "+15%", if = { half = 1, score = "winning" } }
 
 # Torre inexpugnable (whd00280)
 [[add]]
 id = "te_whd00280"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00280"
-when = { technique = ["whd00280"], half = 1, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.The_Tower"
+effects = { technique_power = "+12%", if = { half = 1, score = "winning" } }
 
 # Defensa propulsada (whd00810)
 [[add]]
 id = "te_whd00810"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00810"
-when = { technique = ["whd00810"], partners = { count = 1 } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Pancake_Defence"
+effects = { tension_cost = "-20%", if = { partners = 1 } }
 
 # Pinzas cortantes (whd00830)
 [[add]]
 id = "te_whd00830"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00830"
-when = { technique = ["whd00830"], zone = { x = [-20.0, 20.0], z = [-55.0, -38.0], frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Pincer_Pinch"
+effects = { technique_power = "+12%", if = { zone = "own_box" } }
 
 # Bola falsa (whd00080)
 [[add]]
 id = "te_whd00080"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00080"
-when = { technique = ["whd00080"], half = 2, score = "level" }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Fake_Ball"
+effects = { technique_power = "+15%", if = { half = 2, score = "drawing" } }
 
 [[add]]
 id = "te_whd00640"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00640"
-when = { technique = ["whd00640"], zone = { x = [-10.0, 10.0], frame = "team" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Vac_Attack"
+effects = { technique_power = "+12%", if = { zone = "centre_lane" } }
 
 # Carga de elefantes (whd00850)
 [[add]]
 id = "te_whd00850"
-on = "match:knockdown"
+on = "VR.Event.Knockdown"
 text = "VictoryRoadDeluxe.te_whd00850"
-when = { technique = ["whd00850"] }
-do = { down_mult = 1.2 }
+when = { technique = ["VR.Technique.Jumbo_Sandwich"] }
+do = { down = "+20%" }
 
 [[add]]
 id = "te_whd01100"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01100"
-when = { technique = ["whd01100"], rival = { element = "fire" } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Okehazama_Ravine"
+effects = { technique_power = "+12%", if = { opponent = { technique_element = "fire" } } }
 
 [[add]]
 id = "te_whd00300"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00300"
-when = { technique = ["whd00300"], rival = { zone = { z = [-55.0, 37.9], frame = "team" } } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Gravitation"
+effects = { technique_power = "+12%", if = { opponent = { zone = "outside_rival_box" } } }
 
 # Sismo (whd00040)
 [[add]]
 id = "te_whd00040"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00040"
-when = { technique = ["whd00040"], near = { who = "teammates", radius_m = 12.0, count = 0 } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Earthquake"
+effects = { technique_power = "+12%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 [[add]]
 id = "te_whd00100"
 online_policy = "mirror"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00100"
-when = { technique = ["whd00100"], chance = 0.25 }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Sumo_Stomp"
+effects = { technique_power = "+12%", chance = "25%" }
 
 # La niebla (whd00720)
 [[add]]
 id = "te_whd00720"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00720"
-when = { rival = { technique = ["whd00720"] } }
-do = { power_mult = 0.92 }
+technique = "VR.Technique.Mystifying_Mist"
+effects = { rival_power = "-8%" }
 
 # Giro bobina (whd00030)
 [[add]]
 id = "te_whd00030"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00030"
-when = { technique = ["whd00030"], element = "forest" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Coil_Turn"
+effects = { technique_power = "+12%", if = { element = "forest" } }
 
 [[add]]
 id = "te_whd00740"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00740"
-when = { technique = ["whd00740"], element = "wind" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Runaway_Train"
+effects = { technique_power = "+12%", if = { element = "wind" } }
 
 # Zona sigma (whd00380)
 [[add]]
 id = "te_whd00380"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00380"
-when = { technique = ["whd00380"], element = "fire" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Sigma_Zone"
+effects = { technique_power = "+12%", if = { element = "fire" } }
 
 # Grumo pegapasta (whd01060)
 [[add]]
 id = "te_whd01060"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01060"
-when = { technique = ["whd01060"], element = "mountain" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Goopy_Gloopy_Goo"
+effects = { technique_power = "+12%", if = { element = "mountain" } }
 
 [[add]]
 id = "te_whd00980"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00980"
-when = { technique = ["whd00980"], element = "void" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Hyper_Swiper"
+effects = { technique_power = "+12%", if = { element = "void" } }
 
 # Cinto astral (whd00420)
 [[add]]
 id = "te_whd00420"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00420"
-when = { technique = ["whd00420"], half = 2, half_fraction_from = "2/3" }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Asteroid_Belt"
+effects = { technique_power = "+15%", if = { half = 2, third = "last" } }
 
 # Presa fractal (whd00970)
 [[add]]
 id = "te_whd00970"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00970"
-when = { technique = ["whd00970"], half = 1, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Fractal_Repeller"
+effects = { technique_power = "+12%", if = { half = 1, score = "winning" } }
 
 [[add]]
 id = "te_whd00360"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00360"
-when = { technique = ["whd00360"], half = 2, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Super_Sumo_Stomp"
+effects = { technique_power = "+12%", if = { half = 2, score = "winning" } }
 
 # Gran catarata (whd01310)
 [[add]]
 id = "te_whd01310"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01310"
-when = { technique = ["whd01310"], half_fraction_to = "1/3", score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Waterfall"
+effects = { technique_power = "+12%", if = { score = "winning", third = "first" } }
 
 # Sorpresa (whd00220)
 [[add]]
 id = "te_whd00220"
 online_policy = "mirror"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00220"
-when = { technique = ["whd00220"], chance = 0.35 }
-do = { power_mult = 1.18 }
+technique = "VR.Technique.About_Face"
+effects = { technique_power = "+18%", chance = "35%" }
 
 # Magnetismo (whd01030)
 [[add]]
 id = "te_whd01030"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01030"
-when = { technique = ["whd01030"], half_fraction_from = "2/3", score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Magnetism"
+effects = { technique_power = "+12%", if = { score = "winning", third = "last" } }
 
 [[add]]
 id = "te_whd00140"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00140"
-when = { technique = ["whd00140"], half = 2, half_fraction_from = "2/3", score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Defence_Scan"
+effects = { technique_power = "+12%", if = { half = 2, score = "winning", third = "last" } }
 
 [[add]]
 id = "te_whd00990"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00990"
-when = { technique = ["whd00990", "whd00990_mm"], rival = { element = "wind" } }
-do = { power_mult = 1.12 }
+technique = ["VR.Technique.Pterrordactyl_Swoop", "VR.Technique.Pterrordactyl_Swoop_Miximax"]
+effects = { technique_power = "+12%", if = { opponent = { technique_element = "wind" } } }
 
 # Fiesta floral (whd01090)
 [[add]]
 id = "te_whd01090"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01090"
-when = { technique = ["whd01090"], zone = { z = [0.0, 55.0], frame = "team" }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Floral_Fiesta"
+effects = { technique_power = "+12%", if = { score = "winning", zone = "rival_half" } }
 
 # Embestida (whd00110)
 [[add]]
 id = "te_whd00110"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00110"
-when = { technique = ["whd00110"], zone = { x = [-10.0, 10.0], frame = "team" }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Horn_Train"
+effects = { technique_power = "+12%", if = { score = "winning", zone = "centre_lane" } }
 
 [[add]]
 id = "te_whd01010"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01010"
-when = { technique = ["whd01010", "whd01010_mm"], half = 2, score = "trailing" }
-do = { power_mult = 1.15 }
+technique = ["VR.Technique.Oglitteration", "VR.Technique.Oglitteration_Miximax"]
+effects = { technique_power = "+15%", if = { half = 2, score = "losing" } }
 
 # La flamme (whd01050)
 [[add]]
 id = "te_whd01050"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01050"
-when = { technique = ["whd01050", "whd01050_mm"], zone = { x = [-40.0, -20.0], both_sides = true, frame = "team" }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = ["VR.Technique.La_Flamme", "VR.Technique.La_Flamme_Miximax"]
+effects = { technique_power = "+12%", if = { score = "winning", zone = "wings" } }
 
 # Robo sigiloso (whd01340)
 [[add]]
 id = "te_whd01340"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01340"
-when = { technique = ["whd01340"], near = { who = "opponents", radius_m = 8.0, count = { min = 2 } }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Stealth_Step"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "winning" } }
 
 # Campo minado (whd01140)
 [[add]]
 id = "te_whd01140"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01140"
-when = { technique = ["whd01140"], near = { who = "teammates", radius_m = 8.0, count = { min = 1 } }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Particle_Accelerator"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 }, score = "winning" } }
 
 # Tuneladora (whd01300)
 [[add]]
 id = "te_whd01300"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01300"
-when = { technique = ["whd01300"], near = { who = "teammates", radius_m = 15.0, count = { min = 2 } }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Under_Miner"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "winning" } }
 
 [[add]]
 id = "te_whd00650"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00650"
-when = { technique = ["whd00650"], near = { who = "teammates", radius_m = 12.0, count = 0 }, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Yo_Yo_Ball"
+effects = { technique_power = "+12%", if = { score = "winning", not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 # Defensa radial (whd01290)
 [[add]]
 id = "te_whd01290"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01290"
-when = { technique = ["whd01290"], half_fraction_to = "1/3", score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Warsaw"
+effects = { technique_power = "+12%", if = { score = "drawing", third = "first" } }
 
 [[add]]
 id = "te_whd01490"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01490"
-when = { technique = ["whd01490"], half_fraction_from = "2/3", score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Containment_Field"
+effects = { technique_power = "+12%", if = { score = "drawing", third = "last" } }
 
 [[add]]
 id = "te_whd10030"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd10030"
-when = { technique = ["whd10030"], half = 2, half_fraction_from = "2/3", score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Foil_Formula"
+effects = { technique_power = "+12%", if = { half = 2, score = "drawing", third = "last" } }
 
 # Fortaleza nocturna (whd01080)
 [[add]]
 id = "te_whd01080"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01080"
-when = { technique = ["whd01080"], half = 2, half_fraction_from = "2/3" }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Overnight_Fortress"
+effects = { technique_power = "+15%", if = { half = 2, third = "last" } }
 
 # Presa de zarcillo (whd01330)
 [[add]]
 id = "te_whd01330"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01330"
-when = { technique = ["whd01330"], zone = { z = [-55.0, 0.0], frame = "team" }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Bindweed"
+effects = { technique_power = "+12%", if = { score = "drawing", zone = "own_half" } }
 
 # Olor embriagador (whd00470)
 [[add]]
 id = "te_whd00470"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00470"
-when = { technique = ["whd00470"], zone = { z = [0.0, 55.0], frame = "team" }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Sleeping_Dust"
+effects = { technique_power = "+12%", if = { score = "drawing", zone = "rival_half" } }
 
 # Remolino polvoriento (whd01260)
 [[add]]
 id = "te_whd01260"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01260"
-when = { technique = ["whd01260"], zone = { x = [-10.0, 10.0], frame = "team" }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Willy_Willy"
+effects = { technique_power = "+12%", if = { score = "drawing", zone = "centre_lane" } }
 
 # Bloqueo ballena (whd00490)
 [[add]]
 id = "te_whd00490"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00490"
-when = { technique = ["whd00490"], zone = { x = [-40.0, -20.0], both_sides = true, frame = "team" }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Whale_Guard"
+effects = { technique_power = "+12%", if = { score = "drawing", zone = "wings" } }
 
 [[add]]
 id = "te_whd01250"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01250"
-when = { technique = ["whd01250"], near = { who = "opponents", radius_m = 8.0, count = { min = 2 } }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Copy_Cut"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "drawing" } }
 
 # Siega central (whd01280)
 [[add]]
 id = "te_whd01280"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01280"
-when = { technique = ["whd01280"], partners = { count = 1, distinct_elements = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Center_Scythe_Slice"
+effects = { technique_power = "+12%", if = { partners = { min = 1, different = "element" } } }
 
 # Bombazo (whd00330)
 [[add]]
 id = "te_whd00330"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00330"
-when = { technique = ["whd00330"], near = { who = "teammates", radius_m = 15.0, count = { min = 2 } }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Fake_Bomber"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "drawing" } }
 
 [[add]]
 id = "te_whd01370"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01370"
-when = { technique = ["whd01370"], near = { who = "teammates", radius_m = 12.0, count = 0 }, score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Phalanx"
+effects = { technique_power = "+12%", if = { score = "drawing", not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 [[add]]
 id = "te_whd01380"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01380"
-when = { technique = ["whd01380"], half = 1, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Psychic_Lift"
+effects = { technique_power = "+12%", if = { half = 1, score = "losing" } }
 
 [[add]]
 id = "te_whd01560"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01560"
-when = { technique = ["whd01560"], half = 2, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Formidable_Fortress"
+effects = { technique_power = "+12%", if = { half = 2, score = "losing" } }
 
 [[add]]
 id = "te_whd00560"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00560"
-when = { technique = ["whd00560"], half_fraction_to = "1/3", score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Barbarian_Shield"
+effects = { technique_power = "+12%", if = { score = "losing", third = "first" } }
 
 [[add]]
 id = "te_whd01390"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01390"
-when = { technique = ["whd01390"], half_fraction_from = "2/3", score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Logicstical_Sync"
+effects = { technique_power = "+12%", if = { score = "losing", third = "last" } }
 
 # Jungla profunda (whd01020)
 [[add]]
 id = "te_whd01020"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01020"
-when = { technique = ["whd01020"], half = 2, half_fraction_from = "2/3", score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Jungle_Jam"
+effects = { technique_power = "+12%", if = { half = 2, score = "losing", third = "last" } }
 
 # Bola de hojas (whd01240)
 [[add]]
 id = "te_whd01240"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01240"
-when = { technique = ["whd01240"], zone = { z = [-55.0, 0.0], frame = "team" }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Trina_Tumble"
+effects = { technique_power = "+12%", if = { score = "losing", zone = "own_half" } }
 
 # El fuerte (whd10060)
 [[add]]
 id = "te_whd10060"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd10060"
-when = { technique = ["whd10060"], rival = { special = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.The_Stronghold"
+effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
 
 # Orca peligrosa (whd00800)
 [[add]]
 id = "te_whd00800"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00800"
-when = { technique = ["whd00800"], zone = { x = [-10.0, 10.0], frame = "team" }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Killer_Whale"
+effects = { technique_power = "+12%", if = { score = "losing", zone = "centre_lane" } }
 
 # Juego de piernas (whd01230)
 [[add]]
 id = "te_whd01230"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01230"
-when = { technique = ["whd01230"], zone = { x = [-40.0, -20.0], both_sides = true, frame = "team" }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Fancy_Footwork"
+effects = { technique_power = "+12%", if = { score = "losing", zone = "wings" } }
 
 # Clave de sol (whd01270)
 [[add]]
 id = "te_whd01270"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01270"
-when = { technique = ["whd01270"], near = { who = "opponents", radius_m = 8.0, count = { min = 2 } }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Maestros_Call"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "losing" } }
 
 # Tortuga danzarina (whd10010)
 [[add]]
 id = "te_whd10010"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd10010"
-when = { technique = ["whd10010"], near = { who = "teammates", radius_m = 8.0, count = { min = 1 } }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Twirling_Turtle"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 }, score = "losing" } }
 
 # Gravedad grave (whd00270)
 [[add]]
 id = "te_whd00270"
-on = "match:shot_through"
+on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00270"
-when = { technique = ["whd00270"] }
-do = { power_mult = 0.92 }
+when = { technique = ["VR.Technique.Heavy_Mettle"] }
+do = { power = "-8%" }
 
 # Placaje extremo (whd00630)
 [[add]]
 id = "te_whd00630"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00630"
-when = { technique = ["whd00630"], near = { who = "teammates", radius_m = 15.0, count = { min = 2 } }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Power_Charge"
+effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "losing" } }
 
 # Maremoto umibozu (whd10080)
 [[add]]
 id = "te_whd10080"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd10080"
-when = { technique = ["whd10080"], near = { who = "teammates", radius_m = 12.0, count = 0 }, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Kraken_Seaquake"
+effects = { technique_power = "+12%", if = { score = "losing", not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 [[add]]
 id = "te_whd00570"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00570"
-when = { technique = ["whd00570"], score = "level" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Ground_Quake"
+effects = { tension_cost = "-20%", if = { score = "drawing" } }
 
 [[add]]
 id = "te_whd01220"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01220"
-when = { technique = ["whd01220"], score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Defence_Equation"
+effects = { tension_cost = "-20%", if = { score = "winning" } }
 
 # Nudo atrapaosos (whd01540)
 [[add]]
 id = "te_whd01540"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01540"
-when = { technique = ["whd01540"], score = "trailing" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Ursa_Binder"
+effects = { tension_cost = "-20%", if = { score = "losing" } }
 
 # Submarinismo salvaje (whd10040)
 [[add]]
 id = "te_whd10040"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd10040"
-when = { technique = ["whd10040"], half = 1 }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Deep_Diver"
+effects = { tension_cost = "-20%", if = { half = 1 } }
 
 # Robo planetario (whd00370)
 [[add]]
 id = "te_whd00370"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00370"
-when = { technique = ["whd00370"], half = 2 }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Planet_Shield"
+effects = { tension_cost = "-20%", if = { half = 2 } }
 
 # Emboscada (whd00590)
 [[add]]
 id = "te_whd00590"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00590"
-when = { technique = ["whd00590"], half_fraction_to = "1/3" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Am_Bush"
+effects = { tension_cost = "-20%", if = { third = "first" } }
 
 # Jaula gravitatoria (whd01470)
 [[add]]
 id = "te_whd01470"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01470"
-when = { technique = ["whd01470"], half_fraction_from = "2/3" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Gravity_Cage"
+effects = { tension_cost = "-20%", if = { third = "last" } }
 
 # Doppelgänger (whd00160)
 [[add]]
 id = "te_whd00160"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00160"
-when = { technique = ["whd00160"], half = 2, half_fraction_from = "2/3" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Doppelganger"
+effects = { tension_cost = "-20%", if = { half = 2, third = "last" } }
 
 # Aplanadora (whd00460)
 [[add]]
 id = "te_whd00460"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00460"
-when = { technique = ["whd00460"], half = 2, half_fraction_from = "2/3" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Road_Roller"
+effects = { tension_cost = "-20%", if = { half = 2, third = "last" } }
 
 [[add]]
 id = "te_whd01520"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01520"
-when = { technique = ["whd01520"], score_margin = { min = 2 } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Easter_Island_Header"
+effects = { tension_cost = "-20%", if = { score = "winning_by_2" } }
 
 # Superpeonza (whd00320)
 [[add]]
 id = "te_whd00320"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00320"
-when = { technique = ["whd00320"], score_margin = { max = -2 } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Supreme_Spin"
+effects = { tension_cost = "-20%", if = { score = "losing_by_2" } }
 
 # Coleccionista de cartas (whd00760)
 [[add]]
 id = "te_whd00760"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00760"
-when = { technique = ["whd00760"], half = 2, score = "trailing" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Card_Shark"
+effects = { tension_cost = "-20%", if = { half = 2, score = "losing" } }
 
 # Frankendefensa (whd01510)
 [[add]]
 id = "te_whd01510"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01510"
-when = { technique = ["whd01510"], half = 2, score = "level" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Frankenstun"
+effects = { tension_cost = "-20%", if = { half = 2, score = "drawing" } }
 
 [[add]]
 id = "te_whd01590"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01590"
-when = { technique = ["whd01590"], half = 1, score = "level" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Last_Lion_Of_Defence"
+effects = { tension_cost = "-20%", if = { half = 1, score = "drawing" } }
 
 [[add]]
 id = "te_whd10090"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd10090"
-when = { technique = ["whd10090"], half = 1, score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Vigorous_Stomp"
+effects = { tension_cost = "-20%", if = { half = 1, score = "winning" } }
 
 [[add]]
 id = "te_whd10100"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd10100"
-when = { technique = ["whd10100"], half = 2, half_fraction_from = "2/3", score = "trailing" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Runaway_Bull"
+effects = { tension_cost = "-20%", if = { half = 2, score = "losing", third = "last" } }
 
 [[add]]
 id = "te_whd10110"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd10110"
-when = { technique = ["whd10110"], element = "mountain" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Metal_Hammer"
+effects = { tension_cost = "-20%", if = { element = "mountain" } }
 
 # Robo teatral (whd10130)
 [[add]]
 id = "te_whd10130"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd10130"
-when = { technique = ["whd10130"], zone = { z = [-55.0, 0.0], frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Dramatic_Swipe"
+effects = { tension_cost = "-20%", if = { zone = "own_half" } }
 
 # Tren loco (whd00510)
 [[add]]
 id = "te_whd00510"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00510"
-when = { technique = ["whd00510"], zone = { z = [0.0, 55.0], frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Mad_Express"
+effects = { tension_cost = "-20%", if = { zone = "rival_half" } }
 
 # Lanza tornado (whd00920)
 [[add]]
-id = "te_whd00920_family_1"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00920"
-when = { technique = ["whd00920"], team_family = { family = "VictoryRoadDeluxe.Dragon", count = { min = 1 } } }
-do = { power_mult = 1.04 }
-
-[[add]]
-id = "te_whd00920_family_2"
-on = "match:move_power"
-when = { technique = ["whd00920"], team_family = { family = "VictoryRoadDeluxe.Dragon", count = { min = 2 } } }
-do = { power_mult = 1.04 }
-
-[[add]]
-id = "te_whd00920_family_3"
-on = "match:move_power"
-when = { technique = ["whd00920"], team_family = { family = "VictoryRoadDeluxe.Dragon", count = { min = 3 } } }
-do = { power_mult = 1.04 }
+id = "te_whd00920_family"
+technique = "VR.Technique.Dragon_Storm"
+effects = { technique_power = "+4%", per = "Dragon" }
 
 [[add]]
 id = "te_whd00930"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00930"
-when = { technique = ["whd00930"], zone = { x = [-20.0, 20.0], z = [-55.0, -38.0], frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Titanic_Slam"
+effects = { tension_cost = "-20%", if = { zone = "own_box" } }
 
 [[add]]
 id = "te_whd00950"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00950"
-when = { technique = ["whd00950"], zone = { x = [-10.0, 10.0], frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Scattershot"
+effects = { tension_cost = "-20%", if = { zone = "centre_lane" } }
 
 # Pirueta rascacielos (whd01120)
 [[add]]
 id = "te_whd01120"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01120"
-when = { technique = ["whd01120"], uses = { scope = "half", count = 0 } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Skytree_Hop"
+effects = { technique_power = "+12%", if = { uses = { is = 0, per = "half" } } }
 
 # Estandarte de valquiria (whd01150)
 [[add]]
 id = "te_whd01150"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01150"
-when = { technique = ["whd01150"], zone = { x = [-40.0, -20.0], both_sides = true, frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Valkyries_Signal"
+effects = { tension_cost = "-20%", if = { zone = "wings" } }
 
 [[add]]
 id = "te_whd01160"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01160"
-when = { technique = ["whd01160"], zone = { z = [-20.0, 20.0], frame = "team" } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Tortoise_Shield"
+effects = { tension_cost = "-20%", if = { zone = "midfield" } }
 
 [[add]]
 id = "te_whd01170"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01170"
-when = { technique = ["whd01170"], near = { who = "opponents", radius_m = 8.0, count = { min = 2 } } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Aurora_Arrow"
+effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
 
 # Lanza de cazador (whd01180)
 [[add]]
 id = "te_whd01180"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01180"
-when = { technique = ["whd01180"], near = { who = "teammates", radius_m = 8.0, count = { min = 1 } } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Hunters_Spear"
+effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", metres = 8 } } }
 
 # Danza de plumas (whd01200)
 [[add]]
 id = "te_whd01200"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01200"
-when = { technique = ["whd01200"], near = { who = "teammates", radius_m = 15.0, count = { min = 2 } } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Feather_Duster"
+effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 } } }
 
 # Espinas insidiosas (whd01210)
 [[add]]
 id = "te_whd01210"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01210"
-when = { technique = ["whd01210"], near = { who = "teammates", radius_m = 12.0, count = 0 } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Sordid_Thorns"
+effects = { tension_cost = "-20%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
 # Espejismo de zorro (whd01400)
 [[add]]
 id = "te_whd01400"
 online_policy = "mirror"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01400"
-when = { technique = ["whd01400"], chance = 0.25 }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Fox_Mirage"
+effects = { tension_cost = "-20%", chance = "25%" }
 
 [[add]]
 id = "te_whd01410"
 online_policy = "mirror"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01410"
-when = { technique = ["whd01410"], chance = 0.35 }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Owl_Swipe"
+effects = { tension_cost = "-20%", chance = "35%" }
 
 [[add]]
 id = "te_whd01411"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01411"
-when = { technique = ["whd01411"], element = "forest" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Horned_Owl_Swipe"
+effects = { tension_cost = "-20%", if = { element = "forest" } }
 
 [[add]]
 id = "te_whd01420"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01420"
-when = { technique = ["whd01420"], element = "fire" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Ratel_Claw"
+effects = { tension_cost = "-20%", if = { element = "fire" } }
 
 [[add]]
 id = "te_whd01421"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01421"
-when = { technique = ["whd01421"], element = "wind" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Kulupe_Claw"
+effects = { tension_cost = "-20%", if = { element = "wind" } }
 
 # Garra de Giorom (whd01422)
 [[add]]
 id = "te_whd01422"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01422"
-when = { technique = ["whd01422"], element = "mountain" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Gyorom_Claw"
+effects = { tension_cost = "-20%", if = { element = "mountain" } }
 
 [[add]]
 id = "te_whd01430"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01430"
-when = { technique = ["whd01430"], element = "void" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Buffalo_Crusher"
+effects = { tension_cost = "-20%", if = { element = "void" } }
 
 # Cornada de Gandoran (whd01431)
 [[add]]
 id = "te_whd01431"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01431"
-when = { technique = ["whd01431"], half = 1, score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Gandoran_Crusher"
+effects = { tension_cost = "-20%", if = { half = 1, score = "winning" } }
 
 # Cornada de Dandor (whd01432)
 [[add]]
 id = "te_whd01432"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01432"
-when = { technique = ["whd01432"], half = 2, score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Dandrol_Crusher"
+effects = { tension_cost = "-20%", if = { half = 2, score = "winning" } }
 
 # Zambullida de Dolfinus (whd01440)
 [[add]]
 id = "te_whd01440"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01440"
-when = { technique = ["whd01440"], half_fraction_to = "1/3", score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Dolphanus_Splash"
+effects = { tension_cost = "-20%", if = { score = "winning", third = "first" } }
 
 # Rebote de Garius (whd01450)
 [[add]]
 id = "te_whd01450"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01450"
-when = { technique = ["whd01450"], half_fraction_from = "2/3", score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Garius_Bounce"
+effects = { tension_cost = "-20%", if = { score = "winning", third = "last" } }
 
 # Rebote de Guirius (whd01451)
 [[add]]
 id = "te_whd01451"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01451"
-when = { technique = ["whd01451"], half = 2, half_fraction_from = "2/3", score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Gyrius_Bounce"
+effects = { tension_cost = "-20%", if = { half = 2, score = "winning", third = "last" } }
 
 # Entrada deslumbrante (whd01500)
 [[add]]
 id = "te_whd01500"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01500"
-when = { technique = ["whd01500"], zone = { z = [-55.0, 0.0], frame = "team" }, score = "leading" }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Dynamic_Dash"
+effects = { tension_cost = "-20%", if = { score = "winning", zone = "own_half" } }
 
 [[add]]
 id = "te_whd00120"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00120"
-when = { technique = ["whd00120"], rival = { special = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Hurricane_Arrows"
+effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
 
 # Ataque afilado (whd00210)
 [[add]]
 id = "te_whd00210"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00210"
-when = { technique = ["whd00210"], rival = { special = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Blade_Attack"
+effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
 
 # Estrella fugaz (whd00230)
 [[add]]
 id = "te_whd00230"
-on = "match:shot_through"
+on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00230"
-when = { technique = ["whd00230"] }
-do = { power_mult = 0.88 }
+when = { technique = ["VR.Technique.Shooting_Star"] }
+do = { power = "-12%" }
 
 # Paisaje helado (whd00240)
 [[add]]
 id = "te_whd00240"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00240"
-when = { technique = ["whd00240"], rival = { special = true } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Land_Of_Ice"
+effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
 
 [[add]]
 id = "te_whd00310"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00310"
-when = { technique = ["whd00310"], element = "forest" }
-do = { power_mult = 1.1 }
+technique = "VR.Technique.Dual_Storm"
+effects = { technique_power = "+10%", if = { element = "forest" } }
 
 [[add]]
 id = "te_whd00340"
-on = "match:shot_through"
+on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00340"
-when = { technique = ["whd00340"] }
-do = { power_mult = 0.85 }
+when = { technique = ["VR.Technique.Volcano_Cut"] }
+do = { power = "-15%" }
 
 # Cortafuegos (whd00480)
 [[add]]
 id = "te_whd00480"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00480"
-when = { technique = ["whd00480"], half_fraction_to = "1/3", half = 1, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Ignited_Steal"
+effects = { technique_power = "+12%", if = { half = 1, score = "winning", third = "first" } }
 
 # Tormenta de arena (whd00580)
 [[add]]
-id = "te_whd00580_1"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00580"
-when = { technique = ["whd00580"], uses = { scope = "half", result = "any", count = { min = 1 } } }
-do = { power_mult = 1.03 }
-[[add]]
-id = "te_whd00580_2"
-on = "match:move_power"
-when = { technique = ["whd00580"], uses = { scope = "half", result = "any", count = { min = 2 } } }
-do = { power_mult = 1.03 }
-[[add]]
-id = "te_whd00580_3"
-on = "match:move_power"
-when = { technique = ["whd00580"], uses = { scope = "half", result = "any", count = { min = 3 } } }
-do = { power_mult = 1.03 }
+id = "te_whd00580"
+technique = "VR.Technique.Desert_Blast"
+effects = { technique_power = "+3%", per = { event = "VR.Event.Technique_Performed", max = 3, per = "half" } }
 
 # Dientes de roca (whd00600)
 [[add]]
 id = "te_whd00600"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00600"
-when = { technique = ["whd00600"], rival = { special = false } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Gravestone"
+effects = { technique_power = "+12%", if = { opponent = { technique = "none" } } }
 
 [[add]]
 id = "te_whd00610"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd00610"
-when = { technique = ["whd00610"], half_fraction_to = "1/3", half = 1, score = "leading" }
-do = { cost_mult = 0.85 }
+technique = "VR.Technique.Racing_Flame"
+effects = { tension_cost = "-15%", if = { half = 1, score = "winning", third = "first" } }
 
 # Zigzag de fuego (whd00690)
 [[add]]
 id = "te_whd00690"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00690"
-when = { technique = ["whd00690"], half_fraction_from = "2/3", score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Zigzag_Flame"
+effects = { technique_power = "+12%", if = { score = "winning", third = "last" } }
 
 [[add]]
 id = "te_whd00700"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00700"
-when = { technique = ["whd00700"], uses = { scope = "match", count = 0 } }
-do = { power_mult = 1.15 }
+technique = "VR.Technique.Dawnrise"
+effects = { technique_power = "+15%", if = { uses = { is = 0 } } }
 
 [[add]]
 id = "te_whd00710"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00710"
-when = { technique = ["whd00710"], uses = { scope = "match", result = "lost", count = { min = 1 } } }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Duskfall"
+effects = { technique_power = "+12%", if = { losses = 1 } }
 
 [[add]]
 id = "te_whd00780"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00780"
-when = { technique = ["whd00780"], half_fraction_from = "2/3", score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Cyclone_Sprint"
+effects = { technique_power = "+12%", if = { score = "drawing", third = "last" } }
 
 # Luz cegadora (whd00870)
 [[add]]
 id = "te_whd00870"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00870"
-when = { technique = ["whd00870"], half_fraction_to = "1/3", half = 1 }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Solar_Surprise"
+effects = { technique_power = "+12%", if = { half = 1, third = "first" } }
 
 # Espacio oscuro (whd00960)
 [[add]]
 id = "te_whd00960"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd00960"
-when = { technique = ["whd00960"], uses = { scope = "half", result = "lost", count = { min = 1 } } }
-do = { power_mult = 1.1 }
+technique = "VR.Technique.Dark_Space"
+effects = { technique_power = "+10%", if = { losses = { min = 1, per = "half" } } }
 
 [[add]]
 id = "te_whd01000"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01000"
-when = { technique = ["whd01000"], half_fraction_to = "1/3" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Tesla_Coil"
+effects = { technique_power = "+12%", if = { third = "first" } }
 
 # Estrella de roca (whd01040)
 [[add]]
 id = "te_whd01040"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01040"
-when = { technique = ["whd01040"], uses = { scope = "match", result = "won", count = { min = 2 } } }
-do = { cost_mult = 0.8 }
+technique = "VR.Technique.Asterocks"
+effects = { tension_cost = "-20%", if = { wins = 2 } }
 
 [[add]]
 id = "te_whd01130"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01130"
-when = { technique = ["whd01130"], half_fraction_to = "1/3", score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Electric_Impedance"
+effects = { technique_power = "+12%", if = { score = "winning", third = "first" } }
 
 [[add]]
 id = "te_whd01190"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01190"
-when = { technique = ["whd01190"], half_fraction_from = "2/3", half = 2, score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Shadow_Guard"
+effects = { technique_power = "+12%", if = { half = 2, score = "losing", third = "last" } }
 
 [[add]]
 id = "te_whd01320"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01320"
-when = { technique = ["whd01320"], half_fraction_from = "2/3", score = "leading" }
-do = { cost_mult = 0.85 }
+technique = "VR.Technique.Volcanic_Flight"
+effects = { tension_cost = "-15%", if = { score = "winning", third = "last" } }
 
 # Maza rocosa (whd01350)
 [[add]]
 id = "te_whd01350"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01350"
-when = { technique = ["whd01350"], half_fraction_to = "1/3", half = 2, score = "leading" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Rock_Hammer"
+effects = { technique_power = "+12%", if = { half = 2, score = "winning", third = "first" } }
 
 [[add]]
 id = "te_whd01360"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01360"
-when = { technique = ["whd01360"], half_fraction_to = "1/3", score = "level" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Judgment_Ray"
+effects = { technique_power = "+12%", if = { score = "drawing", third = "first" } }
 
 # Torbellino interceptor (whd01460)
 [[add]]
 id = "te_whd01460"
-on = "match:move_power"
-text = "VictoryRoadDeluxe.te_whd01460"
-when = { technique = ["whd01460"], half_fraction_from = "2/3", score = "trailing" }
-do = { power_mult = 1.12 }
+technique = "VR.Technique.Twister_Trap"
+effects = { technique_power = "+12%", if = { score = "losing", third = "last" } }
 
 [[add]]
 id = "te_whd01570"
-on = "match:tension_pay"
-text = "VictoryRoadDeluxe.te_whd01570"
-when = { technique = ["whd01570"], half_fraction_from = "2/3" }
-do = { cost_mult = 0.85 }
+technique = "VR.Technique.Tornado_Barrier"
+effects = { tension_cost = "-15%", if = { third = "last" } }
 
 # Meteorito ardiente (whd01580)
 [[add]]
 id = "te_whd01580"
-on = "match:knockdown"
+on = "VR.Event.Knockdown"
 text = "VictoryRoadDeluxe.te_whd01580"
-when = { technique = ["whd01580"], score = "trailing" }
-do = { down_mult = 1.25 }
+when = { technique = ["VR.Technique.Red_Hot_Shower"], score = "trailing" }
+do = { down = "+25%" }

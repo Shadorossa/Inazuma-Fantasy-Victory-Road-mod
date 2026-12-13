@@ -1,3 +1,4 @@
+-- «Sin rarezas»: fills the effective rarity table from the option row and the part's data.
 -- No rarities: every saved rarity of [config.no_rarities] flattened is used as its used_rarity for passives through
 -- VRFW's effective rarity table; the save keeps every real rarity (docs/plans/mods/victoryroaddeluxe-no-rarities-port.md).
 

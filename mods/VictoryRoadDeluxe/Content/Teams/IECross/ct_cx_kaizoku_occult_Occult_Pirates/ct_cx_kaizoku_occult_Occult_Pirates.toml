@@ -1,85 +1,34 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
-schema = 3
-language = "en"
 
-[[add]]
 level = 1
-formation = "ie1_0300_formation"
-kit = "ct_cx_kaizoku_occult_kit"
-emblem = "em997991"
-roster = "exact"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
+emblem = "VictoryRoadDeluxe.Crest.Pirates_Crest"
+captain = "VR.Character.Johan_Tassman"
+members = [
+  { card = "VR.Character.Nathan_Jones", techniques = "ct_cx_kaizoku_occult_loadout" },
+  { card = "VR.Character.Jerry_Fulton", number = 5, techniques = "ct_cx_kaizoku_occult_loadout_2" },
+  { card = "VR.Character.Ken_Furan", number = 4, techniques = "ct_cx_kaizoku_occult_loadout_3" },
+  { card = "VR.Character.Russell_Walk", number = 2, techniques = "ct_cx_kaizoku_occult_loadout_4" },
+  { card = "VR.Character.Jason_Jones", number = 3, techniques = "ct_cx_kaizoku_occult_loadout_5" },
+  { card = "VR.Character.Ray_Mannings", techniques = "ct_cx_kaizoku_occult_loadout_6" },
+  { card = "VR.Character.Troy_Moon", number = 10, techniques = "ct_cx_kaizoku_occult_loadout_7" },
+  { card = "VR.Character.Robert_Mayer", number = 7, techniques = "ct_cx_kaizoku_occult_loadout_8" },
+  { card = "VR.Character.Alexander_Brave", number = 8, techniques = "ct_cx_kaizoku_occult_loadout_9" },
+  { card = "VR.Character.Burt_Wolf", number = 11, techniques = "ct_cx_kaizoku_occult_loadout_10" },
+  { card = "VR.Character.Johan_Tassman", number = 9, techniques = "ct_cx_kaizoku_occult_loadout_11" },
+  { card = "VR.Character.Rob_Crombie", techniques = "ct_cx_kaizoku_occult_loadout_12" },
+  { card = "VR.Character.Chuck_Dollman", techniques = "ct_cx_kaizoku_occult_loadout_13" },
+  { card = "VR.Character.Uxley_Allen", techniques = "ct_cx_kaizoku_occult_loadout_14" },
+  { card = "VR.Character.Phil_Noir", techniques = "ct_cx_kaizoku_occult_loadout_15" },
+  { card = "VR.Character.Mick_Askley", techniques = "ct_cx_kaizoku_occult_loadout_16" },
+]
 
-[[add.member]]  # Nathan Jones · GK
-card = "c01000410"
-loadout = "ct_cx_kaizoku_occult_loadout"
-
-[[add.member]]  # Jerry Fulton · DF
-card = "c01000450"
-number = 5
-loadout = "ct_cx_kaizoku_occult_loadout_2"
-
-[[add.member]]  # Ken Furan · DF
-card = "c01000440"
-number = 4
-loadout = "ct_cx_kaizoku_occult_loadout_3"
-
-[[add.member]]  # Russell Walk · DF
-card = "c01000420"
-number = 2
-loadout = "ct_cx_kaizoku_occult_loadout_4"
-
-[[add.member]]  # Jason Jones · DF
-card = "c01000430"
-number = 3
-loadout = "ct_cx_kaizoku_occult_loadout_5"
-
-[[add.member]]  # Ray Mannings · MF
-card = "c01000460"
-loadout = "ct_cx_kaizoku_occult_loadout_6"
-
-[[add.member]]  # Troy Moon · MF
-card = "c01000500"
-number = 10
-loadout = "ct_cx_kaizoku_occult_loadout_7"
-
-[[add.member]]  # Robert Mayer · MF
-card = "c01000470"
-number = 7
-loadout = "ct_cx_kaizoku_occult_loadout_8"
-
-[[add.member]]  # Alexander Brave · MF
-card = "c01000480"
-number = 8
-loadout = "ct_cx_kaizoku_occult_loadout_9"
-
-[[add.member]]  # Burt Wolf · MF
-card = "c01000510"
-number = 11
-loadout = "ct_cx_kaizoku_occult_loadout_10"
-
-[[add.member]]  # Johan Tassman · FW
-card = "c01000490"
-number = 9
-captain = true
-loadout = "ct_cx_kaizoku_occult_loadout_11"
-
-[[add.member]]  # Rob Crombie · GK
-card = "c01000520"
-loadout = "ct_cx_kaizoku_occult_loadout_12"
-
-[[add.member]]  # Chuck Dollman · FW
-card = "c01000530"
-loadout = "ct_cx_kaizoku_occult_loadout_13"
-
-[[add.member]]  # Uxley Allen · FW
-card = "c01000540"
-loadout = "ct_cx_kaizoku_occult_loadout_14"
-
-[[add.member]]  # Phil Noir · FW
-card = "c01000550"
-loadout = "ct_cx_kaizoku_occult_loadout_15"
-
-[[add.member]]  # Mick Askley · MF
-card = "c01000560"
-loadout = "ct_cx_kaizoku_occult_loadout_16"
+# What its match gives.
+[[rewards]]
+match = "VictoryRoadDeluxe.Match.Kaizoku_Occult"
+win = [
+    "VR.Item.Custom_Passive_1", "VR.Item.Custom_Passive_2", "VR.Item.Custom_Passive_3", "VR.Item.Custom_Passive_4", "VR.Item.Custom_Passive_5",
+    "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
+    { item = "VR.Currency.Victory_Star", amount = 18 },
+]
+win_if_missing = ["rival_crest", "VictoryRoadDeluxe.pirate_kit"]

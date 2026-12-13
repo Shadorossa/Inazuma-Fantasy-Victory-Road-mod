@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0500"
-key = "evt_te_716926"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_050_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01220 = 90, whk00780 = 107, whk00170 = 133 }  # Menace Elbow, Whip Crack, Gigant Wall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01280 = 90, whk01220 = 108, who00670 = 118, whs00270 = 128 }  # Center Scythe Slice, Menace Elbow, Pyrokinetic, Utter Gutsiness Bat
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01280 = 90, who00690 = 120, whd00870 = 142 }  # Center Scythe Slice, Big Ball Trick, Solar Surprise
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01280 = 90, who01190 = 107, whd00850 = 117, who00780 = 130 }  # Center Scythe Slice, Low Scythe Slice, Jumbo Sandwich, Blast Mine
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, who00320 = 106, whs01490 = 131 }  # Low Scythe Slice, Bubble Gum, Jumping Jack 
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, whd01280 = 97, whs01510 = 124 }  # Low Scythe Slice, Center Scythe Slice, Bouncing Bomb
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, whd01280 = 96, whs02500 = 112 }  # Low Scythe Slice, Center Scythe Slice, Tusk Force
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, who00730 = 105, whd00470 = 116, whs00430 = 129 }  # Low Scythe Slice, Hey Presto, Sleeping Dust, Dark Tornado
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, whs02500 = 98, whs00570 = 105, whs01510 = 123 }  # Low Scythe Slice, Tusk Force, Heel Kick, Bouncing Bomb
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01190 = 90, whs02500 = 99, who01150 = 119, whs02070 = 129 }  # Low Scythe Slice, Tusk Force, Menacing Glare, Gigaton Head
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02500 = 90, who01190 = 94, whs01590 = 115, whs00960 = 133 }  # Tusk Force, Low Scythe Slice, Will-o'-the-Wisp Shot, Tiger Drive
+based_on = "VR.Team.Muay_Tigers"
+changes = [
+  { card = "VR.Character.Udom_Kaochuea", level = "+0", techniques = { "VR.Technique.Menace_Elbow" = 90, "VR.Technique.Whip_Crack" = 107, "VR.Technique.Gigant_Wall" = 133 } },
+  { card = "VR.Character.Yuth_Poonlarp", level = "+0", techniques = { "VR.Technique.Center_Scythe_Slice" = 90, "VR.Technique.Menace_Elbow" = 108, "VR.Technique.Pyrokinetic" = 118, "VR.Technique.Utter_Gutsiness_Bat" = 128 } },
+  { card = "VR.Character.Napa_Rattana", level = "+0", techniques = { "VR.Technique.Center_Scythe_Slice" = 90, "VR.Technique.Big_Ball_Trick" = 120, "VR.Technique.Solar_Surprise" = 142 } },
+  { card = "VR.Character.Naid_Sirisukha", level = "+0", techniques = { "VR.Technique.Center_Scythe_Slice" = 90, "VR.Technique.Low_Scythe_Slice" = 107, "VR.Technique.Jumbo_Sandwich" = 117, "VR.Technique.Blast_Mine" = 130 } },
+  { card = "VR.Character.Solada_Kulkit", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Bubble_Gum" = 106, "VR.Technique.Jumping_Jack" = 131 } },
+  { card = "VR.Character.Suchart_Chaowarat", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Center_Scythe_Slice" = 97, "VR.Technique.Bouncing_Bomb" = 124 } },
+  { card = "VR.Character.Naowarat_Rahman", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Center_Scythe_Slice" = 96, "VR.Technique.Tusk_Force" = 112 } },
+  { card = "VR.Character.Mei_Chaptri", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Hey_Presto" = 105, "VR.Technique.Sleeping_Dust" = 116, "VR.Technique.Dark_Tornado" = 129 } },
+  { card = "VR.Character.Bhak_Sepakroh", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Tusk_Force" = 98, "VR.Technique.Heel_Kick" = 105, "VR.Technique.Bouncing_Bomb" = 123 } },
+  { card = "VR.Character.Klaharn_Sangsorn", level = "+0", techniques = { "VR.Technique.Low_Scythe_Slice" = 90, "VR.Technique.Tusk_Force" = 99, "VR.Technique.Menacing_Glare" = 119, "VR.Technique.Gigaton_Head" = 129 } },
+  { card = "VR.Character.Tamgan_Jaa", level = "+0", techniques = { "VR.Technique.Tusk_Force" = 90, "VR.Technique.Low_Scythe_Slice" = 94, "VR.Technique.Will_O_The_Wisp_Shot" = 115, "VR.Technique.Tiger_Drive" = 133 } },
+]

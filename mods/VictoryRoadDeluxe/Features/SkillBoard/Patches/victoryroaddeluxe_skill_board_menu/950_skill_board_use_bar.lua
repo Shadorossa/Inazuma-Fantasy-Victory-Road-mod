@@ -1,9 +1,11 @@
 -- The use bar of the skill board's move detail (the move panel, or the retail move window without it: the
 -- screen's detail_layer): under the tension row, a bar of the move's uses towards its next level («12 ━━━━ 30»)
--- with the grade marks at its ends, and «Max.» on a full bar when uses raise the move no further. The uses, the
--- grades and the grade colours are the level runtime's (Features/TechniqueRules/Scripts/hissatsu_levels.lua); the layers are
--- victoryroaddeluxe_skill_board_use_bar and victoryroaddeluxe_skill_board_use_label of Features/SkillBoard/Menus/menu.toml;
--- the text is Features/SkillBoard/Texts/hissatsu_levels.toml. The layers open and close with the screen (default group
+-- with the grade marks at its ends, and in its place the max badge (IE3's orange «Cap. MÁX», in the game's language:
+-- Features/SkillBoard/Images/hissatsu_max_icon) when uses raise the move no further. The uses, the grades and the grade
+-- colours are the level runtime's (Features/TechniqueRules/Scripts/hissatsu_levels.lua); the layers are
+-- victoryroaddeluxe_skill_board_use_bar (its last instance draws the badge) and victoryroaddeluxe_skill_board_use_label of
+-- Features/SkillBoard/Menus/menu.toml; the texts are Features/SkillBoard/Texts/hissatsu_levels.toml. The layers open
+-- and close with the screen (default group
 -- flags) and stay hidden until a move detail shows them (VRFW.paint.hidden / show, docs/framework/paint.md §5).
 -- On the bar's row, left of its use count (owner 2026-12-08, approved mockup: never over the AT number), the move's
 -- recast at this player's grade («● 90 s  12 ━━━━ 30»; owner 2026-12-08: «en el menú del jugador con nivel del
@@ -56,8 +58,13 @@ do
   -- The screen's layers of the bar: the retail training gauge, stacked for the colour fade, and three text labels.
   local L_BAR, L_LABEL = crc("victoryroaddeluxe_skill_board_use_bar"), crc("victoryroaddeluxe_skill_board_use_label")
   local SEGMENTS = 8
-  local LABEL_MAX, LABEL_GRADE_NOW, LABEL_GRADE_NEXT, LABEL_CLOCK, LABEL_RECAST = 0, 1, 2, 3, 4
-  local INSTANCES = {[L_BAR] = SEGMENTS, [L_LABEL] = 5}
+  local LABEL_GRADE_NOW, LABEL_GRADE_NEXT, LABEL_CLOCK, LABEL_RECAST = 0, 1, 2, 3
+  -- The max badge: the gauge instance after the segments, its fill drawn as the badge sprite of the language atlas, as
+  -- wide as the bar and as high as the badge's 80 x 12 picture keeps it.
+  local BADGE = {INSTANCE = SEGMENTS, SPRITE = crc("victoryroaddeluxe_hissatsu_max"),
+    ATLAS = crc("#/menu/00_soccer/soccer11/victoryroaddeluxe_hissatsu_max/<LG>/victoryroaddeluxe_hissatsu_max.g4tx"),
+    ASPECT = 80 / 12}
+  local INSTANCES = {[L_BAR] = SEGMENTS + 1, [L_LABEL] = 4}
   -- The recast row: the clock glyph, the seconds' text ({1} = the seconds), their colour (0xRRGGBB, the «TENSIÓN»
   -- label's orange), the gaps (window units) between the row's leftmost part and the seconds (20: the approved mockup's
   -- gap to a one-digit count) and between seconds and glyph.
@@ -80,7 +87,6 @@ do
   -- NUMBER_WIDTH holds three digits of DIGIT_WIDTH each (a «2» measured 16.4 units wide on the owner's 2026-12-08 shot).
   local ROW = {PITCH = 40, BAR_WIDTH = 160, BAR_HEIGHT = 20, GAP = 10, NUMBER_WIDTH = 48, NUMBER_DIGITS = 3, DIGIT_HEIGHT = 24}
   ROW.DIGIT_WIDTH = ROW.NUMBER_WIDTH / ROW.NUMBER_DIGITS
-  local MAX_TEXT = crc("VictoryRoadDeluxe.HissatsuUseBarMax")
   local WHITE = {1, 1, 1}
 
   local function exists(layer)
@@ -202,24 +208,31 @@ do
     return left
   end
 
-  -- Gauge `instance` on the row, filled to `rate` in colour `rgb`; instance 0 also draws the track and the two numbers.
-  local function draw_segment(instance, x, middle_y, unit, rate, rgb, priority, numbers)
+  -- Gauge `instance` with its left edge at screen x on the line middle_y: a fill of `size` (width, height in window
+  -- units) drawn as `picture` (atlas, sprite, colour rgb), filled to `rate`, over the track when `track`.
+  local function shape_gauge(instance, x, middle_y, unit, size, picture, rate, priority, track)
     if priority > 0 then
       menu(COMMAND.SET_PRIORITY, L_BAR, instance, priority, true)
     end
     for _, mesh in ipairs(GAUGE.HIDDEN) do
       menu(COMMAND.MESH_VISIBLE, L_BAR, mesh, false, instance)
     end
-    menu(COMMAND.MESH_VISIBLE, L_BAR, GAUGE.TRACK, instance == 0, instance)
+    menu(COMMAND.MESH_VISIBLE, L_BAR, GAUGE.TRACK, track, instance)
     menu(COMMAND.SCALE, L_BAR, unit, unit, 1, instance)
     menu(COMMAND.POSITION, L_BAR, x, middle_y, 0, instance)
-    local scale_x, scale_y = ROW.BAR_WIDTH / GAUGE.BAR_WIDTH, ROW.BAR_HEIGHT / GAUGE.BAR_HEIGHT
-    place_node(L_BAR, instance, GAUGE.BAR_NODE, -GAUGE.BAR_X * scale_x, ROW.BAR_HEIGHT / 2 - GAUGE.BAR_TOP * scale_y)
+    local scale_x, scale_y = size.width / GAUGE.BAR_WIDTH, size.height / GAUGE.BAR_HEIGHT
+    place_node(L_BAR, instance, GAUGE.BAR_NODE, -GAUGE.BAR_X * scale_x, size.height / 2 - GAUGE.BAR_TOP * scale_y)
     menu(COMMAND.NODE_SIZE, L_BAR, instance, GAUGE.BAR_NODE, scale_x, scale_y)
-    menu(COMMAND.SPRITE, L_BAR, GAUGE.ATLAS, GAUGE.FILL_SPRITE, GAUGE.FILL, 0, instance)
-    menu(COMMAND.PRIM_COLOR, L_BAR, instance, GAUGE.FILL, rgb[1], rgb[2], rgb[3])
+    menu(COMMAND.SPRITE, L_BAR, picture.atlas, picture.sprite, GAUGE.FILL, 0, instance)
+    menu(COMMAND.PRIM_COLOR, L_BAR, instance, GAUGE.FILL, picture.rgb[1], picture.rgb[2], picture.rgb[3])
     menu(COMMAND.GROUP_RATE, L_BAR, GAUGE.RATE, 0, rate, instance, false, GAUGE.GROUP)
     menu(COMMAND.GROUP_RATE, L_BAR, GAUGE.RATE_RED, 0, rate, instance, false, GAUGE.GROUP)
+  end
+
+  -- Gauge `instance` on the row, filled to `rate` in colour `rgb`; instance 0 also draws the track and the two numbers.
+  local function draw_segment(instance, x, middle_y, unit, rate, rgb, priority, numbers)
+    shape_gauge(instance, x, middle_y, unit, {width = ROW.BAR_WIDTH, height = ROW.BAR_HEIGHT},
+      {atlas = GAUGE.ATLAS, sprite = GAUGE.FILL_SPRITE, rgb = rgb}, rate, priority, instance == 0)
     local shown = instance == 0 and numbers ~= nil
     if shown then
       local value_scale, max_scale = ROW.DIGIT_HEIGHT / GAUGE.VALUE_HEIGHT, ROW.DIGIT_HEIGHT / GAUGE.MAX_HEIGHT
@@ -232,6 +245,17 @@ do
     set_number(instance, GAUGE.NUMBER_VALUE, shown and numbers.uses or nil, shown)
     set_number(instance, GAUGE.NUMBER_MAX, shown and numbers.next_at or nil, shown)
     VRFW.paint.show(L_BAR, instance, true)
+  end
+
+  -- The max badge in the bar's place on row `place`, its centre on the bar's centre.
+  local function draw_badge(place, priority)
+    local height = ROW.BAR_WIDTH / BADGE.ASPECT
+    shape_gauge(BADGE.INSTANCE, place.x, place.middle_y, place.unit, {width = ROW.BAR_WIDTH, height = height},
+      {atlas = BADGE.ATLAS, sprite = BADGE.SPRITE, rgb = WHITE}, 1, priority, false)
+    for _, number in ipairs({GAUGE.NUMBER_VALUE_UP, GAUGE.NUMBER_VALUE, GAUGE.NUMBER_MAX}) do
+      set_number(BADGE.INSTANCE, number, nil, false)
+    end
+    VRFW.paint.show(L_BAR, BADGE.INSTANCE, true)
   end
 
   -- Where the row goes on the screen: its left edge, its centre line, the screen px of one window unit and the
@@ -253,11 +277,13 @@ do
     local function above(steps)
       return place.priority > 0 and place.priority + steps or 0
     end
-    local at_max = next_at <= 0
-    local from = grade_color(grade)
-    local to = at_max and from or grade_color(grade + 1)
-    local rate = at_max and 1 or math.max(0, math.min(1, uses / next_at))
-    local numbers = not at_max and {uses = uses, next_at = next_at} or nil
+    if next_at <= 0 then
+      draw_badge(place, above(1))
+      return place.x
+    end
+    local from, to = grade_color(grade), grade_color(grade + 1)
+    local rate = math.max(0, math.min(1, uses / next_at))
+    local numbers = {uses = uses, next_at = next_at}
     -- Instance i fills up to (SEGMENTS - i) / SEGMENTS in the colour of its slice; the shorter ones draw above.
     for instance = 0, SEGMENTS - 1 do
       local stop = (SEGMENTS - instance) / SEGMENTS
@@ -265,11 +291,6 @@ do
       draw_segment(instance, place.x, place.middle_y, place.unit, math.min(rate, stop), rgb, above(1 + instance), numbers)
     end
     local label_priority = above(SEGMENTS + 1)
-    if at_max then
-      draw_label(LABEL_MAX, VRFW.host.text(MAX_TEXT), place.x + ROW.BAR_WIDTH / 2 * place.unit, place.middle_y,
-        place.unit, "centre", label_priority)
-      return place.x
-    end
     local edge = (ROW.GAP * 2 + ROW.NUMBER_WIDTH) * place.unit
     draw_label(LABEL_GRADE_NEXT, grade_mark(move, grade + 1), place.x + ROW.BAR_WIDTH * place.unit + edge, place.middle_y,
       place.unit, "left", label_priority)

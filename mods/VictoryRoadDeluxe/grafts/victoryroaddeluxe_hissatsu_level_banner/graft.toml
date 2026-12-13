@@ -1,8 +1,8 @@
 # Victory Road Deluxe's level-up banner: when a move gains a level by use, the level runtime reopens the move's title
-# (Framework/Scripts/hissatsu_levels/banner.lua) and SetupCommonSkillTelop adds the text VictoryRoadDeluxe.HissatsuLevelUpSuffix
-# («levels up to Lv.N», Framework/Texts/SkillBoard/hissatsu_levels.toml) to the move's name. The level comes from
+# (Features/TechniqueRules/Scripts/hissatsu_levels/banner.lua) and SetupCommonSkillTelop adds the text VictoryRoadDeluxe.HissatsuLevelUpSuffix
+# («levels up to Lv.N», Features/SkillBoard/Texts/hissatsu_levels.toml) to the move's name. The level comes from
 # CMND_VICTORYROADDELUXE_HISSATSU_BANNER, which answers once per level-up; with no level waiting the title is retail.
-# The same place turns a save's stock of the retired raise item into the raise item. Nothing at chunk load but definitions.
+# Nothing at chunk load but definitions.
 name = "victoryroaddeluxe_hissatsu_level_banner"
 mod = "VictoryRoadDeluxe"
 order = 100
@@ -23,7 +23,4 @@ stem = "common_skill_telop"
   [[files.ops]]
   type = "insert_before"
   point = "common_skill_telop.SetupCommonSkillTelop.HissatsuLevelBanner"
-  text = '''
-    ret = VictoryRoadDeluxe.hissatsu_level_banner.title(ret, n)
-'''
   crc = "none"

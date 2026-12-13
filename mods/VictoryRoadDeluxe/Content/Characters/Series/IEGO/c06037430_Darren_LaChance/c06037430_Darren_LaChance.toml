@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Darren_Lachance@GO1"
+tags = ["wall", "veteran"]
+
+[edit.base]
+birthday = { month = 10, day = 2 }
+
+[edit.model]
+colours = { hair = "#77622A", face = "#FDC7A1", iris = "#3C537D", skin = "#FDC7A1" }
+
+[edit.param]
+stats = { kick = 236, control = 231, technique = 177, pressure = 200, physical = 216, intelligence = 232, agility = 261, freedom = 172 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.God_Hand_Forest" = 1,
+  "VR.Technique.Majin_The_Hand_Forest" = 1,
+  "VR.Technique.Mugen_The_Hand" = { level = 1, grade = 1 },
+  "VR.Technique.Fiend_Hand" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Magic Hands",
+  es = "Manos mágicas",
+  fr = "Mains magiques",
+  de = "Magische Hände",
+  it = "Mani magiche",
+  pt = "Mãos mágicas",
+  ja = "魔法の手",
+  zh_hans = "魔法之手",
+  zh_hant = "魔法之手",
+}
+effects = { catch_power = "+3%", per = { who = "same_group", max = 4, group = "side_characters" } }
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Iron_Guard"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Iron_Guard"

@@ -14,27 +14,30 @@ do
     FLAGS = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_FLAGS@,
     EXISTS = VRFW.commands.PARAM_HAS, GET = VRFW.commands.PARAM_GET, DEL = VRFW.commands.PARAM_DELETE, PUT = VRFW.commands.PARAM_SET,   -- menu parameter store
     KEY_KIND = VRFW.menu_keys.LINEUP_TEAM_TYPE,          -- team kind of the dock / its children (0 = 11v11, 1 = 5v5)
-    KEY_PLATE_KIND = 2419482555,     -- personal_plate_menu: 1 = 5v5 formation state
+    KEY_PLATE_KIND = VRFW.menu_keys.PLATE_TEAM_KIND,     -- personal_plate_menu: 1 = 5v5 formation state
     KEY_MODE = @crc:victoryroaddeluxe_friendlies_mode@,        -- type the next dock opens with (value + 1)
     KEY_DOCK = @crc:pachanga_dock@,
     UPVAL = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_UPVAL@,     -- (fn, expect, value, ...) -> upvalues changed (-1 = not available)
     MIRROR = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_MIRROR@,
+    LINK_CHANGED = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_CHANGED@,   -- -> bit mask of the docks changed since their link
+    LINKED = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_LINKED@,               -- (dock, snapshot text): the dock is linked now
+    LINK_SNAP = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_LINK_SNAP@,         -- (dock) -> the snapshot text of its last link
     FORM_BOX = @crc:team00_12_formation_style@,
     KEY_PF = {@crc:victoryroaddeluxe_pachanga_formation_menu@, @crc:victoryroaddeluxe_pf_group@},   -- formation screen VMs: 5v5 mode for dock (pachanga_formation)
     KEY_PF11 = {@crc:victoryroaddeluxe_pachanga_formation11_menu@, @crc:victoryroaddeluxe_pf11_group@},
     KEY_BANK = @crc:victoryroaddeluxe_pb_dock@,    -- the bank's 5v5 view (graft pachanga_bank), value = dock
-    KEY_ACTIVE_DOCK = 700666421,
+    KEY_ACTIVE_DOCK = VRFW.menu_keys.ACTIVE_DOCK,
     PLATE_MENU = @crc:personal_plate_menu@,
     PLATE_KIND_EVENT = "VictoryRoadDeluxe.plate_kind",   -- menu event (kind, dock) to the open player plate (graft pachanga_plate)
     BUILD_MENU = @crc:CMND_BUILD_MENU_OBJECT@,           -- build a menu object (menu, menu)
     NO5 = {[@crc:team00_17_synergy_attachment_button_pillar@] = true,      -- team00_17_synergy_attachment_button_pillar (castle)
            [@crc:team00_17_synergy_attachment_button_flag@] = true},      -- team00_17_synergy_attachment_button_flag (flag)
-    TACTICS = {2579693296,
+    TACTICS = {@crc:team00_10_tactics_base@,
                @crc:soccer08_12_tactics_cmd@, -- (x3)
                @crc:team00_11_p1_tactics_focus@},          -- team00_11_p1_tactics_focus (x3, opens the tactics picker)
     GET_INFO = @crc:CMND_GET_TEAM_SET_INFO@, SET_INFO = @crc:CMND_SET_TEAM_SET_INFO@,   -- CMND_GET / SET_TEAM_SET_INFO (set, team, field, ...)
     -- Default formation of a 5v5 team when it has none of the 5v5 formations (VRFW.formation).
-    FORM5_DEFAULT = 712431653,
+    FORM5_DEFAULT = @crc:btl_fm0105@,
     CAN_ACTIVE = VRFW.commands.TEAM_CAN_BE_ACTIVE,
     GET_VS = @crc:CMND_GET_VS_USE_TEAM_SET@, SET_VS = @crc:CMND_SET_VS_USE_TEAM_SET@,
     EQUIP_ALL = 10,
@@ -42,7 +45,7 @@ do
     LIST = @crc:team01_02_list_item@,
     GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@, GUIDE_NODE = @crc:_text_guide01@, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
     MENU_ID = @crc:soccer_team_dock_menu@,
-    SET_HEADER = 2865764598, TEXT_HEADER = 1923260944,
+    SET_HEADER = VRFW.commands.SET_HEADER_TEXT, TEXT_HEADER = VRFW.menu_keys.TEXT_TEAM_ROSTER,
     SOUND = @crc:CMND_SND_PLAY_SE@, SE_OK = @crc:sy0000@, SE_NG = @crc:sy0003@,
     NAME_FRAME = @crc:team01_04_p1_team_name_frame@, -- (OnEnter: the retail team name edit)
     T = {
@@ -52,7 +55,7 @@ do
       HEADER = @crc:victoryroaddeluxe_pt_header@,
       KIND_11 = @crc:victoryroaddeluxe_pt_kind_11@, KIND_7 = @crc:victoryroaddeluxe_pt_kind_7@, KIND_5 = @crc:victoryroaddeluxe_pt_kind_5@,
       KIND_3 = @crc:victoryroaddeluxe_pt_kind_3@, KIND_LOCKED = @crc:victoryroaddeluxe_pt_kind_locked@,
-      NAME_MATCH = 2223863259,
+      NAME_MATCH = VRFW.menu_keys.TEXT_KIND_MATCH,
       NAME_FIVE_A_SIDE = @crc:victoryroaddeluxe_pt_header@,
     },
     active = -1, loader = false, start = nil, logs = 0,
@@ -60,10 +63,7 @@ do
 
   -- The retail script's own state is written through the VRFW menu host's locals of the team dock.
   function PT.set_retail(name, value)
-    local menu_host = VRFW.host.hosts["soccer_team_dock_menu"]
-    if menu_host ~= nil then
-      menu_host.L[name] = value
-    end
+    VRFW.host.set_local("soccer_team_dock_menu", name, value)
   end
 
   VictoryRoadDeluxe.friendly_dock = PT
@@ -80,15 +80,10 @@ do
     end
   end
 
+--@lib victoryroaddeluxe_pachanga_kit.lua#WrapOnce
+--@lib victoryroaddeluxe_pachanga_kit.lua#StoryPlay
   function PT.wrap(name, make)
-    local cur = _ENV[name]
-    if type(cur) ~= "function" or VictoryRoadDeluxe.friendly_dock_wrapped[cur] then
-      return false
-    end
-    local w = make(cur)
-    VictoryRoadDeluxe.friendly_dock_wrapped[w] = true
-    _ENV[name] = VRFW.host.record_wrapper(w, cur)
-    return true
+    return PachangaWrapOnce(VictoryRoadDeluxe.friendly_dock_wrapped, name, make)
   end
 
   function PT.text(key, ...)
@@ -158,8 +153,8 @@ do
     return type(VRFW.team_dock) == "table" and VRFW.team_dock.is_owned()
   end
 
-  -- the type can be switched here? (true | false, reason)
-  function PT.can_switch()
+  -- the type can be switched here? (true | false, reason), asked of the game and the dock owners
+  local function switch_check()
     if not VictoryRoadDeluxe.friendly_dock_on then
       return false, "off"
     elseif PT.ask("type_switch_allowed") == true then
@@ -170,12 +165,34 @@ do
       return false, "not standalone"
     elseif funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, @crc:chronicle_mode_top_menu@) == true then
       return false, "chronicle"
-    elseif funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) == 2 then
+    elseif PachangaStoryPlay() then
       return false, "story"
     elseif type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
       return false, "online"
     end
     return true
+  end
+
+  -- The last switch_check answer and what it was asked under: the row's greyed() asks every frame, and every input
+  -- (the chronicle menu, the dock owners' claims and answers, the play mode) changes only when a menu opens or closes
+  -- (VRFW.menu.presence.version), the row is switched or flag4 changes. A nil version (no menu news) asks fresh.
+  local switch_memo = {}
+
+  -- the type can be switched here? (true | false, reason), kept until a menu opens or closes or the row changes
+  function PT.can_switch()
+    local version = VRFW.menu.presence.version()
+    local m = switch_memo
+    if version == nil or m.version ~= version or m.on ~= VictoryRoadDeluxe.friendly_dock_on or m.flag4 ~= flag4 then
+      local ok, why = switch_check()
+      switch_memo = { version = version, on = VictoryRoadDeluxe.friendly_dock_on, flag4 = flag4, ok = ok, why = why }
+      return ok, why
+    end
+    return m.ok, m.why
+  end
+
+  -- Drops the kept switch answer (a switch or a link changed what the dock owners answer).
+  function PT.forget_switch()
+    switch_memo = {}
   end
 
   function PT.message(s)
@@ -786,6 +803,7 @@ do
     VRFW.menu_input.set(PT.MENU_ID, false)
     local ok, e = pcall(PT.rebuild, to)
     PT.busy = false
+    PT.forget_switch()
     if not ok then
       PT.log("switch error", tostring(e))
     end
@@ -801,10 +819,9 @@ do
     VictoryRoadDeluxe.friendly_dock_link_snap = {}
   end
   PT.L = {
-    DIRECTOR = 1108596907,           -- (set, team, director id): the coach id of the team (+0x288)
+    DIRECTOR = VRFW.commands.TEAM_DIRECTOR,          -- (set, team, director id): the coach id of the team (+0x288)
     TEAM_UNIFORM = @crc:CMND_VRFW_TEAM_UNIFORM@,      -- CMND_VRFW_TEAM_UNIFORM (set, team [, uniformId]) -> ok, uniformId
     TACTIC_INFO = @crc:CMND_GET_SPECIAL_TACTICS_INFO@,        -- CMND_GET_SPECIAL_TACTICS_INFO (id, 10) -> ok, refused in a 5v5 team
-    PLAY_MODE = @crc:CMND_GET_PLAY_GAME_MODE@,
     BANK = 16, COACH = 19, MEMBERS = {16, 17, 18, 19}, SLOTS = 4, ENTRIES = 29,
     logs = 0,
   }
@@ -821,7 +838,7 @@ do
     if not VictoryRoadDeluxe.friendly_dock_on or not VictoryRoadDeluxe.friendly_dock_link or PT.dock_claimed() then
       return false
     end
-    return VRFW.host.command(PT.L.PLAY_MODE) ~= 2
+    return not PachangaStoryPlay()
   end
 
   function PT.num(ok, v)
@@ -850,6 +867,72 @@ do
 
   function PT.member_link(set)
     return PT.loader == true and set >= 3 and set <= 12
+  end
+
+  -- A link snapshot as text, kept by the friendlies script between the dock's menu VMs: one field per part, "=value" for
+  -- a field both teams agreed on, "" for one they did not (the snapshot has no value there).
+  PT.SNAP_SEP = "\31"
+  function PT.snap_text(snap)
+    local function put(v)
+      return v ~= nil and ("=" .. tostring(v)) or ""
+    end
+    local f = {put(snap.name), put(snap.emblem), snap.kit and ("=" .. tostring(snap.kit[1]) .. ":" .. tostring(snap.kit[2])) or ""}
+    for i = 1, PT.L.SLOTS do
+      f[#f + 1] = put(snap.tac[i])
+    end
+    for _, p in ipairs(PT.L.MEMBERS) do
+      f[#f + 1] = put(snap.mem[p])
+    end
+    return table.concat(f, PT.SNAP_SEP)
+  end
+
+  -- The snapshot of `text` (PT.snap_text), nil when it is not one.
+  function PT.snap_read(text)
+    local f = {}
+    for v in (text .. PT.SNAP_SEP):gmatch("(.-)" .. PT.SNAP_SEP) do
+      f[#f + 1] = v
+    end
+    if #f ~= 3 + PT.L.SLOTS + #PT.L.MEMBERS then
+      return nil
+    end
+    local function value(v)
+      return v:sub(1, 1) == "=" and v:sub(2) or nil
+    end
+    local function number(v)
+      local x = value(v)
+      return x and tonumber(x)
+    end
+    local snap = {tac = {}, mem = {}, name = value(f[1]), emblem = number(f[2])}
+    local kit = value(f[3])
+    if kit then
+      local uid, inv = kit:match("^([^:]*):(.*)$")
+      snap.kit = {tonumber(uid), tonumber(inv)}
+    end
+    for i = 1, PT.L.SLOTS do
+      snap.tac[i] = number(f[3 + i])
+    end
+    for k, p in ipairs(PT.L.MEMBERS) do
+      snap.mem[p] = number(f[3 + PT.L.SLOTS + k])
+    end
+    return snap
+  end
+
+  -- The snapshot of dock `set`'s last link: this VM's, else the one the friendlies script kept from an earlier VM.
+  function PT.snap(set)
+    local snap = VictoryRoadDeluxe.friendly_dock_link_snap[set]
+    if snap == nil and PT.loader then
+      local text = VRFW.host.command(PT.LINK_SNAP, set)
+      snap = type(text) == "string" and PT.snap_read(text) or nil
+    end
+    return snap or {tac = {}, mem = {}}
+  end
+
+  -- Keeps dock `set`'s link snapshot here and in the friendlies script, with the dock's bytes as the linked state.
+  function PT.snap_put(set, snap)
+    VictoryRoadDeluxe.friendly_dock_link_snap[set] = snap
+    if PT.loader then
+      VRFW.host.command(PT.LINKED, set, PT.snap_text(snap))
+    end
   end
 
   -- Reads the identity of template t.
@@ -1015,7 +1098,7 @@ do
     if not PT.is_dock(set) or not PT.can_link() then
       return false
     end
-    local snap = VictoryRoadDeluxe.friendly_dock_link_snap[set] or {tac = {}, mem = {}}
+    local snap = PT.snap(set)
     local a, b = PT.read_id(set, 0), PT.read_id(set, 1)
     local did = {}
     local function note(what, side)
@@ -1083,7 +1166,7 @@ do
     for _, p in ipairs(PT.L.MEMBERS) do
       if a.mem[p] ~= nil and same(a.mem[p], b.mem[p]) then new.mem[p] = a.mem[p] end
     end
-    VictoryRoadDeluxe.friendly_dock_link_snap[set] = new
+    PT.snap_put(set, new)
     if #did > 0 then
       PT.llog("dock", string.format("%02d", set - 1), table.concat(did, " "))
       return true
@@ -1091,24 +1174,42 @@ do
     return false
   end
 
-  -- Links every dock.
+  -- Whether dock `set` changed since its last link: the friendlies script compares the dock's bytes; every dock when the
+  -- script cannot tell.
+  function PT.changed_docks()
+    local mask = PT.loader and VRFW.host.command(PT.LINK_CHANGED) or nil
+    if type(mask) ~= "number" or mask < 0 then
+      return function()
+        return true
+      end
+    end
+    return function(set)
+      return math.floor(mask / 2 ^ set) % 2 == 1
+    end
+  end
+
+  -- Links every dock changed since its last link (opening, leaving, a page swap).
   function PT.link_all(why)
     if not PT.can_link() then
       return 0
     end
-    local n = 0
+    local changed = PT.changed_docks()
+    local n, read = 0, 0
     for set = 2, 12 do
-      local ok, r = pcall(PT.link, set)
-      if not ok then
-        PT.llog("error", set, tostring(r))
-      elseif r then
-        n = n + 1
+      if changed(set) then
+        read = read + 1
+        local ok, r = pcall(PT.link, set)
+        if not ok then
+          PT.llog("error", set, tostring(r))
+        elseif r then
+          n = n + 1
+        end
       end
     end
     if n > 0 then
       PT.flags()
     end
-    PT.llog(why or "all", "docks changed", n)
+    PT.llog(why or "all", "docks read", read, "changed", n)
     return n
   end
 
@@ -1433,12 +1534,12 @@ do
       end
       local ok, at, df = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, a1, 1, 14)
       local L = @crc:mainmenu04_06_team_atdf@
-      local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, 3699456408)
+      local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, VRFW.menu_keys.PRIM_TEAM_ATTACK)
       funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, at)
-      p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, 4110270132)
+      p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, VRFW.menu_keys.PRIM_TEAM_DEFENCE)
       funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, df)
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 3699456408, true)
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 4110270132, true)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, VRFW.menu_keys.PRIM_TEAM_ATTACK, true)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, VRFW.menu_keys.PRIM_TEAM_DEFENCE, true)
     end
   end)
 
@@ -1457,7 +1558,7 @@ do
       else
         m = a3
       end
-      funcLuaMenuCommand(4108281619, m, a2, a1, a2 == PT.active)
+      funcLuaMenuCommand(VRFW.commands.HEADER_DOCK_VISIBLE, m, a2, a1, a2 == PT.active)
     end
   end)
 

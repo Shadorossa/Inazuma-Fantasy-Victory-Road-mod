@@ -1,4 +1,4 @@
--- lua_patch.scope: every (the formation include asks the game's staff slot rule in about 45 menus)
+-- lua_patch.scope: menus (the formation include asks the game's staff slot rule in about 45 menus)
 -- The role follows the team slot of the team the game checks (Features/PlayerSets/Scripts/board_role.lua): before the
 -- game's staff slot rule answers for a player of a team (CMND_CHECK_TEAM_CHARA_ORGANIZATION, asked for each card a
 -- formation screen draws and for its error line), the player takes the role of his slot in that team, so the answer and

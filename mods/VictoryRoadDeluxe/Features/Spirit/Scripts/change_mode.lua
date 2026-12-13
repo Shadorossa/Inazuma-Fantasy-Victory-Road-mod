@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- The change mode of the Mix slot: a base card has at most one change partner; while his Mix slot holds the change
 -- carrier, a press in the match swaps him into the partner card (look, stats, moves) until the next press. The pairs
 -- live in the save's `mode_change.json`; the match reads them from the native table the swap declaration names.

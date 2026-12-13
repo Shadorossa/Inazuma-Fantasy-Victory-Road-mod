@@ -1,70 +1,16 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_ie3_1200"
-key = "evt_te_333167"
-
-[[edit]]
-id = "cro_ie3_story_fbtl_cro03_120_010"
-
-[[edit.member]]
-patch = true
-level_offset = 2
-moves = { whk00710 = 82, who00200 = 82, whd00240 = 129, whk00550 = 153 }  # Celestial Zone, Heaven's Time, Land of Ice, God Catch
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00700 = 82, who00260 = 119, who00200 = 130, whd00610 = 156 }  # Dawnrise, Invisible Fake, Heaven's Time, Racing Flame
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00640 = 82, whd00550 = 133, whs01080 = 200, whd00240 = 148 }  # Angel Ball, Snow Angel, Heavenly Drive, Land of Ice
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00700 = 82, who00640 = 124, who00040 = 132 }  # Dawnrise, Angel Ball, Illusory Ball
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd00700 = 82, whs01040 = 139, who00570 = 143, whk00710 = 151 }  # Dawnrise, Gladius Arch, Echo Ball, Celestial Zone
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { who00640 = 82, who00200 = 156, whd00550 = 131, who00520 = 142 }  # Angel Ball, Heaven's Time, Snow Angel, The Ikaros
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { whd00700 = 82, who00640 = 132, whd00470 = 156, whs01070 = 149 }  # Dawnrise, Angel Ball, Sleeping Dust, Odin Sword
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who00640 = 82, who00630 = 156, whs00970 = 138 }  # Angel Ball, Ultra Moon, Excalibur
-
-[[edit.member]]
-patch = true
-level_offset = 4
-moves = { who00640 = 82, whd00610 = 82, whs01270 = 142, who00570 = 150 }  # Angel Ball, Racing Flame, Double Jaw, Echo Ball
-
-[[edit.member]]
-patch = true
-level_offset = 8
-moves = { whs01080 = 1, who00520 = 82, who00330 = 124, whs00650 = 141 }  # Heavenly Drive, The Ikaros, Prima Donna, Gungnir
-
-[[edit.member]]
-patch = true
-level_offset = 12
-moves = { whs01080 = 1, whs00970 = 156, who00630 = 141, whs01360 = 141 }  # Heavenly Drive, Excalibur, Ultra Moon, Shadow Ray
+based_on = "VR.Team.Apostles_From_The_Sky"
+changes = [
+  { card = "VR.Character.Anorel", level = "+2", techniques = { "VR.Technique.Celestial_Zone" = 82, "VR.Technique.Heavens_Time" = 82, "VR.Technique.Land_Of_Ice" = 129, "VR.Technique.God_Catch" = 153 } },
+  { card = "VR.Character.Genel", level = "+0", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Invisible_Fake" = 119, "VR.Technique.Heavens_Time" = 130, "VR.Technique.Racing_Flame" = 156 } },
+  { card = "VR.Character.Ekadel", level = "+0", techniques = { "VR.Technique.Angel_Ball" = 82, "VR.Technique.Snow_Angel" = 133, "VR.Technique.Heavenly_Drive" = 200, "VR.Technique.Land_Of_Ice" = 148 } },
+  { card = "VR.Character.Nenel", level = "+0", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Angel_Ball" = 124, "VR.Technique.Illusory_Ball" = 132 } },
+  { card = "VR.Character.Lephiel", level = "+0", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Gladius_Arch" = 139, "VR.Technique.Echo_Ball" = 143, "VR.Technique.Celestial_Zone" = 151 } },
+  { card = "VR.Character.Wenel", level = "+8", techniques = { "VR.Technique.Angel_Ball" = 82, "VR.Technique.Heavens_Time" = 156, "VR.Technique.Snow_Angel" = 131, "VR.Technique.The_Ikaros" = 142 } },
+  { card = "VR.Character.Ientel", level = "+4", techniques = { "VR.Technique.Dawnrise" = 82, "VR.Technique.Angel_Ball" = 132, "VR.Technique.Sleeping_Dust" = 156, "VR.Technique.Odin_Sword" = 149 } },
+  { card = "VR.Character.Sachinel", level = "+0", techniques = { "VR.Technique.Angel_Ball" = 82, "VR.Technique.Ultra_Moon" = 156, "VR.Technique.Excalibur" = 138 } },
+  { card = "VR.Character.Nuel", level = "+4", techniques = { "VR.Technique.Angel_Ball" = 82, "VR.Technique.Racing_Flame" = 82, "VR.Technique.Double_Jaw" = 142, "VR.Technique.Echo_Ball" = 150 } },
+  { card = "VR.Character.Gaiel", level = "+8", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.The_Ikaros" = 82, "VR.Technique.Prima_Donna" = 124, "VR.Technique.Gungnir" = 141 } },
+  { card = "VR.Character.Sanctus", level = "+12", techniques = { "VR.Technique.Heavenly_Drive" = 1, "VR.Technique.Excalibur" = 156, "VR.Technique.Ultra_Moon" = 141, "VR.Technique.Shadow_Ray" = 141 } },
+]

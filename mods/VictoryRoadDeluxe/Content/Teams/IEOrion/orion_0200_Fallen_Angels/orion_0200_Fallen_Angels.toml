@@ -1,95 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0200_bb"
 name_text = "fallen_angels"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001b"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s24g001b", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0200"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Fallen_Angels"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "orion_0200_kit"
-emblem = "em080003"
-tactics = ["wht30340", "wht30130", "wht30470"]
+emblem = "VR.Crest.Fallen_Angels"
+tactics = ["VR.Technique.Into_Thin_Air", "VR.Technique.Dark_Thunder", "VR.Technique.Aurora_Obscure"]
 skills = []
-stadium = "s24g001b"
-
-[[add.member]]
-card = "c08030110"
-moves = { whk01650 = 1, whk01300 = 1, whk01010 = 1, whk00560 = 1 }  # Raiser Blade, Bastion Block, White Hole, Storm Rider
-
-[[add.member]]
-slot = 9
-card = "c08030010"
-moves = { whs01600 = 1, who00500 = 1, who00650 = 1, whs03200 = 1, wap01001 = 1 }  # Dinosaur Roar, Heel Drop, Devil Ball, Bull Rush, Burning Overdrive
-
-[[add.member]]
-card = "c08030020"
-moves = { whs01600 = 1, who00610 = 1, who00780 = 1, whs02020 = 1 }  # Dinosaur Roar, Dog Run, Blast Mine, Dimensional Deluge
-
-[[add.member]]
-slot = 8
-card = "c08030032"
-captain = true
-moves = { whs03130 = 1, whd00710 = 1, who00650 = 1, whs02020 = 1, mode_change_c08030032_legend = 1, wap01001 = 1 }  # Time Trance, Duskfall, Devil Ball, Dimensional Deluge, Graceful Guise Mode, Burning Overdrive
-
-[[add.member]]
-slot = 6
-card = "c08030040"
-number = 8
-moves = { who00610 = 1, whd00540 = 1, who00650 = 1 }  # Dog Run, Diabolical Cut, Devil Ball
-
-[[add.member]]
-slot = 5
-card = "c08030050"
-number = 7
-moves = { who00670 = 1, whd00820 = 1, who00780 = 1, who00400 = 1 }  # Pyrokinetic, Slice and Dice, Blast Mine, Dark Whirlwind
-
-[[add.member]]
-slot = 7
-card = "c08030060"
-number = 6
-moves = { who00670 = 1, whd00540 = 1, whd00820 = 1, who00700 = 1 }  # Pyrokinetic, Diabolical Cut, Slice and Dice, Grand Slam
-
-[[add.member]]
-slot = 3
-card = "c08030070"
-number = 5
-moves = { whd00650 = 1, whd00540 = 1, whs02510 = 1, whd00900 = 1, wap01003 = 1 }  # Yo-Yo Ball, Diabolical Cut, Gold Rush, Mystic Mist, Ironclad Guardian
-
-[[add.member]]
-slot = 1
-card = "c08030080"
-number = 4
-moves = { whd01070 = 1, who00670 = 1, whd00340 = 1, whd00480 = 1 }  # Fire Drill, Pyrokinetic, Volcano Cut, Ignited Steal
-
-[[add.member]]
-card = "c08030090"
-moves = { whd00540 = 1, whd00120 = 1, whd00650 = 1 }  # Diabolical Cut, Hurricane Arrows, Yo-Yo Ball
-
-[[add.member]]
-slot = 4
-card = "c08030100"
-number = 2
-moves = { whd00300 = 1, whd00540 = 1, whd00120 = 1 }  # Gravitation, Diabolical Cut, Hurricane Arrows
-
-[[add.member]]
-slot = 11
-card = "c08030120"
-moves = { whd00020 = 1, who00770 = 1, who00580 = 1, whs01170 = 1, wap01004 = 1 }  # Killer Slide, Pyroclastic, Liar Shot, Gunshot, Elemental Catalyst
-
-[[add.member]]
-card = "c08030130"
-moves = { whd00540 = 1, who00100 = 1, whd00150 = 1, who00800 = 1, wap01003 = 1 }  # Diabolical Cut, Black Magic, Ghost Pull, Ball Lightning, Ironclad Guardian
-
-[[add.member]]
-slot = 19
-card = "c11808020"
-number = 0
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
+captain = "VR.Character.Seth_Bael@Orion_3"
+members = [
+  { card = "VR.Character.Pazuza_Ross", techniques = { "VR.Technique.Raiser_Blade" = 1, "VR.Technique.Bastion_Block" = 1, "VR.Technique.White_Hole" = 1, "VR.Technique.Storm_Rider" = 1 } },
+  { card = "VR.Character.Serge_Atanas", slot = 9, techniques = { "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Heel_Drop" = 1, "VR.Technique.Devil_Ball" = 1, "VR.Technique.Bull_Rush" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Aster_Roth", techniques = { "VR.Technique.Dinosaur_Roar" = 1, "VR.Technique.Dog_Run" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Dimensional_Deluge" = 1 } },
+  { card = "VR.Character.Seth_Bael@Orion_3", slot = 8, techniques = { "VR.Technique.Time_Trance" = 1, "VR.Technique.Duskfall" = 1, "VR.Technique.Devil_Ball" = 1, "VR.Technique.Dimensional_Deluge" = 1, "VR.ModeChange.Graceful_Guise_Mode_Legend" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Ian_Qubus", slot = 6, number = 8, techniques = { "VR.Technique.Dog_Run" = 1, "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Devil_Ball" = 1 } },
+  { card = "VR.Character.Malik_Sinn", slot = 5, number = 7, techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Dark_Whirlwind" = 1 } },
+  { card = "VR.Character.Beel_Zebub", slot = 7, number = 6, techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Grand_Slam" = 1 } },
+  { card = "VR.Character.Dante_Dusias", slot = 3, number = 5, techniques = { "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Gold_Rush" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Mortam_Malius", slot = 1, number = 4, techniques = { "VR.Technique.Fire_Drill" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Ignited_Steal" = 1 } },
+  { card = "VR.Character.Damon_Gorgon", techniques = { "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Hurricane_Arrows" = 1, "VR.Technique.Yo_Yo_Ball" = 1 } },
+  { card = "VR.Character.Carlam_Buer", slot = 4, number = 2, techniques = { "VR.Technique.Gravitation" = 1, "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Hurricane_Arrows" = 1 } },
+  { card = "VR.Character.Lu_Jiver", slot = 11, techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Pyroclastic" = 1, "VR.Technique.Liar_Shot" = 1, "VR.Technique.Gunshot" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Zagan_Barbatos", techniques = { "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Black_Magic" = 1, "VR.Technique.Ghost_Pull" = 1, "VR.Technique.Ball_Lightning" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Grant_Grimoire", slot = 19, number = 0 },
+]

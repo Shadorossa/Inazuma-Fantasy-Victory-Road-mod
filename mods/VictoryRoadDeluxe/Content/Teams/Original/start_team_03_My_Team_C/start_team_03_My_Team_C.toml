@@ -1,97 +1,18 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # --- Team 3 (start_team_03): 4-3-3 Triangle -------------------------------------------------------------------
-[[edit]]
-id = "start_team_03"
-formation = "ie1_0400_formation"
-
-[[edit.member]]  # Rex George · GK
-card = "c01003560"
-
-[[edit.member]]  # Patrick Edie · DF centre-left
-card = "c01006780"
-
-[[edit.member]]  # Beau Fort · DF centre-right
-card = "c01006010"
-
-[[edit.member]]  # Sal Curie · DF left
-card = "c01004330"
-
-[[edit.member]]  # Jack Frosty · DF right
-card = "c01003650"
-
-[[edit.member]]  # Dash Dotter · MF centre, attacking
-card = "c01004820"
-
-[[edit.member]]  # Shemmy Ramis · MF left
-card = "c01006440"
-
-[[edit.member]]  # Fred Ferrell · MF right
-card = "c01006750"
-
-[[edit.member]]  # Victorio Cryptix · FW centre
-card = "c11600010"
-captain = true
-
-[[edit.member]]  # Ashley Fay · FW left
-card = "c01005840"
-
-[[edit.member]]  # Nick Yergrub · FW right
-card = "c01004350"
-
-[[edit]]
-id = "start_team_03"
-
-[[edit.member]]  # Rex George
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Patrick Edie
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Beau Fort
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Sal Curie
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Jack Frosty
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Dash Dotter
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Shemmy Ramis
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Fred Ferrell
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Victorio Cryptix
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Ashley Fay
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Nick Yergrub
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
+captain = "VR.Character.Victorio_Cryptix@Victory_Road"
+changes = [
+  { card = "VR.Character.Rex_George", instead_of = "VR.Character.Skip_Vinall", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Rex George
+  { card = "VR.Character.Patrick_Edie", instead_of = "VR.Character.Chip_Chisel", new = true, boots = "VR.Equipment.Plain_Boots" },  # Patrick Edie · DF centre-left
+  { card = "VR.Character.Beau_Fort", instead_of = "VR.Character.Walter_Trope", new = true, boots = "VR.Equipment.Plain_Boots" },  # Beau Fort · DF centre-right
+  { card = "VR.Character.Sal_Curie", instead_of = "VR.Character.Leila_Sway", new = true, boots = "VR.Equipment.Plain_Boots" },  # Sal Curie · DF left
+  { card = "VR.Character.Jack_Frosty", instead_of = "VR.Character.Zowie_Trope", new = true, boots = "VR.Equipment.Plain_Boots" },  # Jack Frosty · DF right
+  { card = "VR.Character.Dash_Dotter", instead_of = "VR.Character.Joe_Leggit", new = true, boots = "VR.Equipment.Plain_Boots" },  # Dash Dotter · MF centre, attacking
+  { card = "VR.Character.Shemmy_Ramis", instead_of = "VR.Character.Val_Cano", new = true, boots = "VR.Equipment.Plain_Boots" },  # Shemmy Ramis · MF left
+  { card = "VR.Character.Fred_Ferrell", instead_of = "VR.Character.Downtworth_Beyan", new = true, boots = "VR.Equipment.Plain_Boots" },  # Fred Ferrell · MF right
+  { card = "VR.Character.Victorio_Cryptix@Victory_Road", instead_of = "VR.Character.Scott_Amundsen", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Victorio Cryptix · FW centre
+  { card = "VR.Character.Ashley_Fay", instead_of = "VR.Character.Ben_Evolent", new = true, boots = "VR.Equipment.Plain_Boots" },  # Ashley Fay · FW left
+  { card = "VR.Character.Nick_Yergrub@IE1", instead_of = "VR.Character.Ruff_Weedon", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Nick Yergrub · FW right
+]

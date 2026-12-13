@@ -1,3 +1,6 @@
+-- vrfw: budget = 200000, memory_kb = 8192, allow = ["effects", "save", "flags"]
+-- The South Cirrus school's scripts: every top-level .lua of this folder (school_stalls.lua: the market stalls' data).
+-- The built-in values, kept over the mod's [defaults.script] (options.toml).
 -- The school hub's market stalls, script side: the stalls of stalls.toml and the shops the mods put in
 -- them ([[VictoryRoadDeluxe.SchoolStallShop]] of any mod's Stalls folder) for the field menus (CMND_VICTORYROADDELUXE_SCHOOL_STALLS,
 -- features.toml). Who sells and what opens is decided by the menu side (Modes/SouthCirrus/Patches/school_stalls); this
@@ -12,10 +15,9 @@ local STALL_KIND = "SchoolStall"
 local SHOP_KIND = "SchoolStallShop"
 local STALLS = nil
 
--- The entries of kind `kind` of one declaration file.
+-- The entries of kind `kind` of one declaration file (an answer of VRFW.declarations.tables).
 local function entries_of(file, kind)
-  local root = type(file.data) == "table" and file.data.VictoryRoadDeluxe or nil
-  return type(root) == "table" and type(root[kind]) == "table" and root[kind] or {}
+  return type(file.value[kind]) == "table" and file.value[kind] or {}
 end
 
 -- The stall places ({ id -> stall } and their ids in file order) and the shop of each stall ({ stall id -> shop }, the
@@ -49,12 +51,14 @@ end
 local function load_stalls()
   if STALLS ~= nil then return STALLS end
   STALLS = {}
-  local ok, files = pcall(VRFW.files.declarations, STALL_TYPE)
-  if not ok then
-    warn(STALL_TYPE .. " could not be read (" .. tostring(files) .. ")")
+  local schema, why = VRFW.declarations.schema(STALL_TYPE)
+  if not schema then
+    warn(STALL_TYPE .. " could not be read (" .. tostring(why) .. ")")
     return STALLS
   end
-  local places, order, shops = places_and_shops(type(files) == "table" and files or {})
+  local files, notes = VRFW.declarations.tables(STALL_TYPE)
+  for _, note in ipairs(notes) do warn(note) end
+  local places, order, shops = places_and_shops(files)
   for _, id in ipairs(order) do
     local place, shop = places[id], shops[id]
     if shop ~= nil then

@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Truman_Newton"
+tags = ["speedster", "striker"]
+
+[edit.model]
+colours = { hair = "#585453", face = "#E4A77B", iris = "#B8525F", skin = "#E4A77B" }
+
+[edit.param]
+stats = { kick = 279, control = 232, technique = 227, pressure = 188, physical = 167, intelligence = 212, agility = 184, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Flash_Dash" = 13,
+  "VR.Technique.Golden_Gull" = 20,
+  "VR.Technique.Solar_Flex" = 30,
+  "VR.Technique.Lightning_Bolt" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Solar Gull",
+  es = "Gaviota solar",
+  fr = "Mouette solaire",
+  de = "Sonnenmöwe",
+  it = "Gabbiano solare",
+  pt = "Gaivota solar",
+  ja = "太陽のカモメ",
+  zh_hans = "太阳海鸥",
+  zh_hant = "太陽海鷗",
+}
+effects = { shot_power = "+3%", on = { event = "VR.Event.Sprint", by = "VR.Series.IEOrion" }, stack = { max = 3, seconds = 20 } }

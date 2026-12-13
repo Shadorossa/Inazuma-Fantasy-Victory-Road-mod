@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Marsilio_Magno"
+tags = ["striker", "veteran"]
+
+[edit.model]
+colours = { hair = "#564702", face = "#DDA159", iris = "#71A89C", skin = "#DDA159" }
+
+[edit.param]
+stats = { kick = 267, control = 227, technique = 207, pressure = 176, physical = 171, intelligence = 186, agility = 182, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Off_Balance_Pisa_Kick" = 13,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Phalanx" = 38,
+  "VR.Technique.Last_Resort_D" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Marshal's Last Resort",
+  es = "Último recurso del mariscal",
+  fr = "Dernier recours du maréchal",
+  de = "Letzte Zuflucht des Marschalls",
+  it = "Ultima risorsa del maresciallo",
+  pt = "Último recurso do marechal",
+  ja = "元帥の最後の手段",
+  zh_hans = "元帅的最后手段",
+  zh_hant = "元帥的最後手段",
+}
+effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

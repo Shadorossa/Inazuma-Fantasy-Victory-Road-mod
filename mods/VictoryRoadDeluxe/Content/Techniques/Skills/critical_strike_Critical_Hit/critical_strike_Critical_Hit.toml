@@ -1,32 +1,39 @@
 type = "VRFW.Hissatsu"
 read_order = "Talents"
-schema = 3
 
 [[add]]
-id = "critical_strike"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00030"
+id = "Critical_Strike"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
 manual = true
 category = "passive"
 hud_icon = "icon_teambuff40"
 element = "neutral"
-power_min = 0
-power_max = 0
-name.en = "Critical Hit!"
-name.es = "Lance crítico"
-name.fr = "Coup critique !"
-name.de = "Volltreffer!"
-name.it = "Colpo critico!"
-name.pt = "Golpe crítico!"
-name.ja = "クリティカル！"
-name.zh_hans = "暴击！"
-name.zh_hant = "暴擊！"
-description.en = "Raises the chance that this player's special moves land a critical hit."
-description.es = "Aumenta la posibilidad de que las supertécnicas de este jugador consigan un golpe crítico."
-description.fr = "Augmente les chances que les techniques spéciales de ce joueur portent un coup critique."
-description.de = "Erhöht die Chance, dass die Spezialtechniken dieses Spielers kritisch treffen."
-description.it = "Aumenta la probabilità che le tecniche speciali di questo giocatore mettano a segno un colpo critico."
-description.pt = "Aumenta a probabilidade de as técnicas especiais deste jogador darem um golpe crítico."
-description.ja = "この選手の必殺技がクリティカルになりやすくなる"
-description.zh_hans = "提高该球员的必杀技打出暴击的几率"
-description.zh_hant = "提高該球員的必殺技打出暴擊的機率"
+power = { min = 0, max = 0 }
+name = {
+  en = "Critical Hit!",
+  es = "Lance crítico",
+  fr = "Coup critique !",
+  de = "Volltreffer!",
+  it = "Colpo critico!",
+  pt = "Golpe crítico!",
+  ja = "クリティカル！",
+  zh_hans = "暴击！",
+  zh_hant = "暴擊！",
+}
+description = {
+  en = "Raises the chance that this player's special moves land a critical hit.",
+  es = "Aumenta la posibilidad de que las supertécnicas de este jugador consigan un golpe crítico.",
+  fr = "Augmente les chances que les techniques spéciales de ce joueur portent un coup critique.",
+  de = "Erhöht die Chance, dass die Spezialtechniken dieses Spielers kritisch treffen.",
+  it = "Aumenta la probabilità che le tecniche speciali di questo giocatore mettano a segno un colpo critico.",
+  pt = "Aumenta a probabilidade de as técnicas especiais deste jogador darem um golpe crítico.",
+  ja = "この選手の必殺技がクリティカルになりやすくなる",
+  zh_hans = "提高该球员的必杀技打出暴击的几率",
+  zh_hant = "提高該球員的必殺技打出暴擊的機率",
+}
+
+[[add.rule]]
+id = "talent_critical_strike_chance"
+on = "VR.Event.Critical_Check"
+do = { crit_chance = 10 }

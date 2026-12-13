@@ -1,6 +1,5 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Blossom Burst (Inazuma Eleven SD, 激華, SD move 171204800): a dribble on the numbers of Guided Collide (who00960, the
 # source of its effect object's container) with the SD move's cut-in, a spinning leap through a storm of petals
 # (Animations/gekika/gekika.toml, Effects/gekika.toml). Its names are the game's own leftover names of the move (skill_text).
@@ -8,29 +7,47 @@ schema = 3
 # attribute; its series (Inazuma Eleven SD) is its own. Nobody learns it: it is sold in the Special Moves shop
 # (Content/Items/Shops/technique_shop.toml).
 
+# The effect object of Blossom Burst (Hissatsu/gekika.toml): ev61860310, the Inazuma Eleven SD Gekika pieces (171204800:
+# the 40 petals, the besieging trails, the emblem and its glow, the ground attack and the dark ground of the first shot,
+# with their own SD materials and curves) in the container of Guided Collide's object ev61009600, one clip per shot, the
+# dark ground widened for the wide screen, a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `gekika`) (scratch side: D:/agents/taiga/gekika/build/build_sunrise.py,
+# make_object.py and D:/agents/taiga/gekika/widescreen.json, owner-approved preview).
 [[add]]
-id = "gekika"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "who00960"
+id = "Gekika"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Guided_Collide"
+growth_type = "infinity_a"
 manual = true
 element = "fire"
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.gekika"
-name.en = "Blossom Burst"
-name.es = "Vendaval floral"
-name.fr = "Volée de pétales"
-name.de = "Blütenhagel"
-name.it = "Vortice Fiorito"
-name.pt = "Tormenta das Pétalas"
-name.ja = "[激華/げきか]"
-name.zh_hans = "激华"
-name.zh_hant = "激華"
-description.en = "Spin into the air through a storm of petals\nand leave the rival flat on the ground."
-description.es = "Gira en el aire entre una tormenta de pétalos\ny deja al rival tendido en el suelo."
-description.fr = "Tourbillonne dans les airs parmi une tempête de pétales\net laisse l'adversaire à terre."
-description.de = "Wirble durch einen Sturm aus Blüten\nund lass den Gegner am Boden liegen."
-description.it = "Vortica in aria tra una tempesta di petali\ne lascia l'avversario a terra."
-description.pt = "Gire no ar entre uma tempestade de pétalas\ne deixe o rival estendido no chão."
-description.ja = "花びらの嵐の中を回転しながら舞い、\n相手を地面にたたき伏せる！"
-description.zh_hans = "在花瓣风暴中旋转腾空，\n让对手倒在地上。"
-description.zh_hant = "在花瓣風暴中旋轉騰空，\n讓對手倒在地上。"
+event = "VictoryRoadDeluxe.Technique.Gekika"
+name = {
+  en = "Blossom Burst",
+  es = "Vendaval floral",
+  fr = "Volée de pétales",
+  de = "Blütenhagel",
+  it = "Vortice Fiorito",
+  pt = "Tormenta das Pétalas",
+  ja = "[激華/げきか]",
+  zh_hans = "激华",
+  zh_hant = "激華",
+}
+description = {
+  en = "Spin into the air through a storm of petals\nand leave the rival flat on the ground.",
+  es = "Gira en el aire entre una tormenta de pétalos\ny deja al rival tendido en el suelo.",
+  fr = "Tourbillonne dans les airs parmi une tempête de pétales\net laisse l'adversaire à terre.",
+  de = "Wirble durch einen Sturm aus Blüten\nund lass den Gegner am Boden liegen.",
+  it = "Vortica in aria tra una tempesta di petali\ne lascia l'avversario a terra.",
+  pt = "Gire no ar entre uma tempestade de pétalas\ne deixe o rival estendido no chão.",
+  ja = "花びらの嵐の中を回転しながら舞い、\n相手を地面にたたき伏せる！",
+  zh_hans = "在花瓣风暴中旋转腾空，\n让对手倒在地上。",
+  zh_hant = "在花瓣風暴中旋轉騰空，\n讓對手倒在地上。",
+}
+
+# It plays in the four shots, attached at the event's effect point.
+[[add.event_effect]]
+event = "ev61_86031"
+object = "effect/event/ev61/ev61860310/ev61860310.objbin"
+actor = "ev61860310"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+attach = { point = "point_eff", locator = "evp_eff01" }

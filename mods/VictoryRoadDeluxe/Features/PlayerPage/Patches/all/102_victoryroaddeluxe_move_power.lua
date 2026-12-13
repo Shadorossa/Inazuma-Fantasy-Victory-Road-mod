@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the game's move row power and move detail card fills in every menu that has them)
+-- lua_patch.scope: wraps SetupSkillItemPowerPrim SetupPersonalPlateSkillDetailInfo
 -- VictoryRoadDeluxe › move power (docs/framework/static-move-power.md): every move row and move detail card of a player
 -- shows his own power of the move as every match starts it, not the move's table power: the game's answer (the move at
 -- his level) through VRFW's static move power (CMND_VRFW_RULE_STATIC_MOVE_POWER: the Talents' move power rules, the

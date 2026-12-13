@@ -1,35 +1,22 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · mountain
 [[edit]]
-id = "c04000160_5000"  # Ryoma Nishiki
+id = "VR.Character.Ryoma_Nishiki@GO1_2"
 
-moves = [
-  { move = "who00870", level = 1 },                         # Acrobatic Keep
-  { move = "whs01500", level = 25 },                        # Katana Kick
-  { move = "whs00580", level = 30 },                        # Dragon Cannon
-  { move = "who00840", level = 34 },                        # Rising Dragon
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00050", level = 1 },                         # Musashi
-]
+[edit.model]
+colours = { hair = "#1C1817", face = "#BB8652", iris = "#58483E", skin = "#BB8652" }
 
-[[edit.cards]]
-id = "c04000160_5000"  # MF/FW · mountain
-growth_pattern = 1
-rank = 3
-growth = "normal"
+[edit.param]
+growth_pattern = "specialist"
 stats = { kick = 286, control = 257, technique = 251, pressure = 194, physical = 208, intelligence = 244, agility = 140, freedom = 186 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04000160_5000"
-hair = "#1C1817"
-face = "#BB8652"
-iris = "#58483E"
-skin = "#BB8652"
+[edit.skills]
+techniques = {
+  "VR.Technique.Acrobatic_Keep" = 1,
+  "VR.Technique.Katana_Kick" = 25,
+  "VR.Technique.Dragon_Cannon" = 30,
+  "VR.Technique.Rising_Dragon" = 34,
+}
+spirit = { "VR.Keshin.Musashi" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_FLC_Sakamoto" = 43 }

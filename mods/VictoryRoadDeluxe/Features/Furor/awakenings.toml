@@ -3,44 +3,18 @@ read_order = "Furor"
 if_option = "furor"
 # Furor › the awakenings run on their team's furor gauge (gauge.toml [add.form]): no awakening starts while its team's
 # furor phase runs (the phase also ends the running ones: Scripts/awakenings.lua). Each awakening's own effect holds
-# with Furor on or off (owner 2026-12-08): Spirit/Rules/Behaviours/awakening_effects.toml.
-schema = 1
+# with Furor on or off (owner 2026-12-08): Awakening/awakening_effects.toml.
 
 # ---------------------------------------------------------------- no awakening during its team's furor phase
-# (aura_start arg = the aura attribute bit: 32 awakening power, 128 awakening change)
 
 [[add]]
-id = "awakening_power_refused_in_phase_user"
-on = "match:aura_start:32"
-[add.when]
-team = "user"
-flag = "VictoryRoadDeluxe.furor_gauge.user.phase"
-[add.do]
-block = true
+id = "awakening_power_refused_in_phase"
+on = "VR.Event.Aura_Start:awakening_power"
+when = { team = "{side}", flag = "VictoryRoadDeluxe.furor_gauge.{side}.phase" }
+do = { block = true }
 
 [[add]]
-id = "awakening_power_refused_in_phase_rival"
-on = "match:aura_start:32"
-[add.when]
-team = "rival"
-flag = "VictoryRoadDeluxe.furor_gauge.rival.phase"
-[add.do]
-block = true
-
-[[add]]
-id = "awakening_change_refused_in_phase_user"
-on = "match:aura_start:128"
-[add.when]
-team = "user"
-flag = "VictoryRoadDeluxe.furor_gauge.user.phase"
-[add.do]
-block = true
-
-[[add]]
-id = "awakening_change_refused_in_phase_rival"
-on = "match:aura_start:128"
-[add.when]
-team = "rival"
-flag = "VictoryRoadDeluxe.furor_gauge.rival.phase"
-[add.do]
-block = true
+id = "awakening_change_refused_in_phase"
+on = "VR.Event.Aura_Start:awakening_change"
+when = { team = "{side}", flag = "VictoryRoadDeluxe.furor_gauge.{side}.phase" }
+do = { block = true }

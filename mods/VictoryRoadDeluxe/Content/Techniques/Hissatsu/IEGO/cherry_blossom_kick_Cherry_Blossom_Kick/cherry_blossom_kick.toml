@@ -1,34 +1,41 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Chut cerezado / Cherry Blossom Kick (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a shot move on
 # whs01500, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/cherry_blossom_kick.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
+# Chut cerezado's cut-in (Katana Kick's event ev60_01500 copied as ev60_88453): the katana effect ev60015000 and the
+# shot glow ega0001 shifted to cherry pink (ev600150qt, ega00as), the ball aura recoloured to match, the night sky of
+# its first two cuts (moon, stars and moving cloud layers: five effect objects shipped whole beside this file, placed
+# as event actors) and the night lighting of those cuts (Content/Techniques/Hissatsu/IEGO/cherry_blossom_kick_Cherry_Blossom_Kick/Tables/cherry_blossom_kick_moon_light).
 [[add]]
-id = "cherry_blossom_kick"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs01500"
+id = "Cherry_Blossom_Kick"
+base = "VR.Technique.Katana_Kick"
+growth_type = "plus_y"
 manual = true
 element = "fire"
-name.en = "Cherry Blossom Kick"
-name.es = "Chut cerezado"
-name.fr = "Tir cerisier"
-name.de = "Kirschblütenschuss"
-name.it = "Tiro dei ciliegi"
-name.pt = "Chute Cerejeira"
-name.ja = "チェリーブロッサムキック"
-name.zh_hans = "樱花射门"
-name.zh_hant = "櫻花射門"
-description.en = "Draw the ancestral blade under the full moon\nand cut the night with a cherry blossom shot."
-description.es = "Desenvaina el sable ancestral bajo la luna llena\ny corta la noche con un tiro de flor de cerezo."
-description.fr = "Dégaine le sabre ancestral sous la pleine lune\net tranche la nuit d'un tir en fleurs de cerisier."
-description.de = "Zieh das Ahnenschwert unter dem Vollmond\nund zerschneide die Nacht mit Kirschblüten."
-description.it = "Sfodera la spada ancestrale sotto la luna piena\ne fendi la notte con un tiro di fiori di ciliegio."
-description.pt = "Desembainhe a espada ancestral sob a lua cheia\ne corte a noite com um chute de flor de cerejeira."
-description.ja = "満月の下で伝来の刀を抜き\n桜の一撃で夜を切り裂く！"
-description.zh_hans = "在满月下拔出传承宝刀，\n以樱花之击斩开夜空。"
-description.zh_hant = "在滿月下拔出傳承寶刀，\n以櫻花之擊斬開夜空。"
+name = {
+  en = "Cherry Blossom Kick",
+  es = "Chut cerezado",
+  fr = "Tir cerisier",
+  de = "Kirschblütenschuss",
+  it = "Tiro dei ciliegi",
+  pt = "Chute Cerejeira",
+  ja = "チェリーブロッサムキック",
+  zh_hans = "樱花射门",
+  zh_hant = "櫻花射門",
+}
+description = {
+  en = "Draw the ancestral blade under the full moon\nand cut the night with a cherry blossom shot.",
+  es = "Desenvaina el sable ancestral bajo la luna llena\ny corta la noche con un tiro de flor de cerezo.",
+  fr = "Dégaine le sabre ancestral sous la pleine lune\net tranche la nuit d'un tir en fleurs de cerisier.",
+  de = "Zieh das Ahnenschwert unter dem Vollmond\nund zerschneide die Nacht mit Kirschblüten.",
+  it = "Sfodera la spada ancestrale sotto la luna piena\ne fendi la notte con un tiro di fiori di ciliegio.",
+  pt = "Desembainhe a espada ancestral sob a lua cheia\ne corte a noite com um chute de flor de cerejeira.",
+  ja = "満月の下で伝来の刀を抜き\n桜の一撃で夜を切り裂く！",
+  zh_hans = "在满月下拔出传承宝刀，\n以樱花之击斩开夜空。",
+  zh_hant = "在滿月下拔出傳承寶刀，\n以櫻花之擊斬開夜空。",
+}
 
 [add.animation]
 telop = "cherry_blossom_kick"
@@ -39,3 +46,122 @@ cuts = [
 ]
 from = "ev60_01500"
 id = "ev60_88453"
+
+[add.effect]
+
+[add.effect.colors]
+whs = { pieces = ["whs0008_ef_01", "whs0008_ef_17", "whs0008_ef_18", "whs0008_ef_20", "whs0008_ef_23", "whs0008_ef_27", "whs0008_ef_34", "whs0008_ef_35", "whs0008_ef_37", "whs0008_ef_40", "whs0008_ef_42", "whs0008_ef_43", "whs0008_ef_44", "whs0008_ef_45", "whs0008_ef_46", "whs0008_ef_50", "whs0008_ef_53", "whs0008_ef_54", "whs0008_ef_55", "whs0008_ef_91_parColor", "whs0008_ef_91_parPos", "whs0008_ef_91_parRotZPat", "whs0008_ef_93_parColor", "whs0008_ef_93_parPos", "whs0023_ef_92_parColor", "whs0023_ef_92_parPos", "whs0023_ef_92_parRotZPat", "materials", "meshes"], turn = -65.0 }
+whs0008_ef_19 = { contrast = 1.15, saturation = 0.0 }
+whs0008_ef_28 = { alpha_times = 1.2, brightness = 0.5, colorize = 0.8, contrast = 3.0, gamma = 0.95, hue = 284.0, saturation = 2.0, value = 2.0 }
+
+[[add.aura]]
+based_on = "ball_aura_out5_01"
+color = [[0.0, 2.0, 1.0, 1.483, 0.0]]
+rim = [[0.0, 5.0, 1.5, 3.292, 1.0]]
+turn = -65.0
+
+# World-space sky, moon, stars and moving cloud layers.
+
+[[add.event_effect]]
+object = "ev60884531"
+actor = "ev60884531_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+object = "ev60884532"
+actor = "ev60884532_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+object = "ev60884533"
+actor = "ev60884533_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_right"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [20.0, 2.0, -2.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_upper"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [9.0, 8.0, -3.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_high0"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [-18.0, 15.0, -3.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_high1"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [0.0, 19.0, -5.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_high2"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [20.0, 16.0, -2.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_high3"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [10.0, 27.0, -6.0] }
+
+[[add.event_effect]]
+object = "ev60884535"
+actor = "ev60884535_clouds_high4"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [-12.0, 30.0, -8.0] }
+
+[[add.event_effect]]
+object = "ev60884536"
+actor = "ev60884536_lower_night_fade"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_command]]
+args = ["VR.Effect.Speed_Lines"]
+command = "CMD_36E5B708"
+list = "eff"
+set = ["ega00as"]
+
+# Private map-only night tint; normal light settings in view 3.
+[[add.event_command]]
+list = "evt"
+command = "CMD_A8C45AA2"
+args = ["common\\event\\ev60/ev60_88453\\ev60_88453_light\\light_list.cfg.bin"]
+set = ["common/event/ev60/ev60_88453/ev60_88453_moon_light/light_list.cfg.bin"]
+
+[[add.new_effect]]
+base = "VR.Effect.Speed_Lines"
+id = "ega00as"
+
+[add.new_effect.colors]
+all = { turn = -65.0 }

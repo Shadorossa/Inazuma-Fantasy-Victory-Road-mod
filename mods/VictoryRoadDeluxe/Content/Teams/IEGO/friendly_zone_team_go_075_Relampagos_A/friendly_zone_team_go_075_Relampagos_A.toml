@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_006_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
 level = 32
-roster = "exact"
 name = "Relámpagos A"
-[[add.member]]
-card = "c04012980"
-loadout = 0  # Una Lightning · GK
-[[add.member]]
-card = "c04013010"
-loadout = 0  # Dri Lightning · DF
-[[add.member]]
-card = "c04013000"
-loadout = 0  # Deece Lightning · MF
-[[add.member]]
-card = "c04012970"
-loadout = 0  # Ocho Lightning · MF
-[[add.member]]
-card = "c04012990"
-loadout = 0  # Kyu Lightning · FW
+members = [
+  { card = "VR.Character.Una_Lightning", techniques = "own" },
+  { card = "VR.Character.Dri_Lightning", techniques = "own" },
+  { card = "VR.Character.Deece_Lightning", techniques = "own" },
+  { card = "VR.Character.Ocho_Lightning", techniques = "own" },
+  { card = "VR.Character.Kyu_Lightning", techniques = "own" },
+]

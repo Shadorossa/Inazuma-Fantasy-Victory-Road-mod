@@ -1,0 +1,38 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Rondula_Flehl"
+tags = ["captain", "acrobat"]
+
+[edit.model]
+colours = { hair = "#91D5D8", face = "#F6E5CB", iris = "#72B6C5", skin = "#F6E5CB" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Jackknife" = 5,
+  "VR.Technique.Heavens_Time" = 30,
+  "VR.Technique.Aikido" = 38,
+  "VR.Technique.Holy_Roller" = 39,
+}
+totem = { "VR.Totem.Phoenichias" = 43 }
+
+[edit.passive]
+name = {
+  en = "Quick Recharge",
+  es = "Recarga rápida",
+  fr = "Recharge rapide",
+  de = "Schnelles Aufladen",
+  it = "Ricarica rapida",
+  pt = "Recarga rápida",
+  ja = "クイックリチャージ",
+  zh_hans = "快速充能",
+  zh_hant = "快速充能",
+}
+effects = { recast_time = "-3%", to = "team" }
+
+[edit.cards.main.param]
+growth_pattern = "specialist"
+stats = { kick = 285, control = 254, technique = 286, pressure = 184, physical = 188, intelligence = 248, agility = 189, freedom = 170 }
+
+[edit.cards.main.skills]
+totem = { "VR.Totem.Phoenichias" = 20 }

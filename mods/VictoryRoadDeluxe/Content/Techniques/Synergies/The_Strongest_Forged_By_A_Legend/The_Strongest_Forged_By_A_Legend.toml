@@ -1,0 +1,28 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.The_Strongest_Forged_By_A_Legend"
+category = "resource"
+name = {
+  en = "Apprentice of the Legend",
+  es = "Aprendiz de la Leyenda",
+  fr = "Apprenti de la Légende",
+  de = "Lehrling der Legende",
+  it = "Apprendista della Leggenda",
+  pt = "Aprendiz da Lenda",
+  ja = "伝説の弟子",
+  zh_hans = "传说的弟子",
+  zh_hant = "傳說的弟子",
+}
+requires = {
+    nexus = ["VR.Character.David_Evans@GO2", "VR.Character.David_Arrows"],
+    pool = ["VR.BelongTeam.Chrono_Storm", "VR.Character.Hector_Helio@IE3", "VR.Character.Mark_Evans@IE1", "c90529460"],
+    min = 1,
+}
+effects = {
+    main = [
+        { kp = "+4%" },
+        { technique_power = "+5%", if = { element = "mountain" } },
+    ],
+    secondary = { wall_df = "+5%" },
+}

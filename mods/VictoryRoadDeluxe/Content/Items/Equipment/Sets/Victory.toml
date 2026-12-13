@@ -1,0 +1,28 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Victory"
+name = {
+  en = "Victory",
+  es = "Victoria",
+  fr = "Victoire",
+  de = "Sieg",
+  it = "Vittoria",
+  pt = "Vitória",
+  ja = "勝利",
+  zh_hans = "胜利",
+  zh_hant = "勝利",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { kick = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { control = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { tension = "+5", on = "VR.Event.Goal" } }

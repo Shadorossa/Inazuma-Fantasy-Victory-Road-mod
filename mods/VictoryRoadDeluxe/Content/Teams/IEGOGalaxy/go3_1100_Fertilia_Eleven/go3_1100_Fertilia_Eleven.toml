@@ -1,100 +1,35 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_1100_bb"
 name_text = "fertilia_eleven"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s20g001d"
+stadium_fallback = "VR.Stadium.Starship_Stadium_Planet_Fertilia"
 stadium_image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx"
-tactics = ["wht30010", "wht30260", "wht30270"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s20g001d", image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx", image_name = "ev_ch_s20g001d_0501", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_1100"]
-roster = "exact"
+tactics = ["VR.Technique.Ghost_Lock", "VR.Technique.Sandstorm_Skid", "VR.Technique.Mark_Of_The_Berserker"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Starship_Stadium_Planet_Fertilia", image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx", image_name = "ev_ch_s20g001d_0501", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Fertilia_Eleven"]
 description = 0
-formation = "active_team_formation"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "go3_1100_kit"
-emblem = "em060311"
+emblem = "VR.Crest.Fertilia_Eleven"
 skills = []
-stadium = "s20g001d"
-
-[[add.member]]
-card = "c06032010"
-moves = { whk01260 = 1, whd01330 = 1, wsk000230 = 1 }  # Venus Balltrap, Bindweed, Mossfii Totem
-
-[[add.member]]
-card = "c06032020"
-moves = { whd01330 = 1, who00960 = 1, whd00590 = 1 }  # Bindweed, Guided Collide, Am-Bush
-
-[[add.member]]
-card = "c06032030"
-moves = { whd01330 = 1, who01240 = 1, whd01000 = 1, whd00730 = 1 }  # Bindweed, Mushroom Hop, Tesla Coil, Hunter's Net
-
-[[add.member]]
-slot = 6
-card = "c06032040"
-number = 4
-moves = { who01240 = 1, who00960 = 1, whd00590 = 1 }  # Mushroom Hop, Guided Collide, Am-Bush
-
-[[add.member]]
-slot = 3
-card = "c06032050"
-number = 5
-moves = { who01240 = 1, whd01330 = 1, whd01270 = 1, who00690 = 1 }  # Mushroom Hop, Bindweed, Maestro's Call, Big Ball Trick
-
-[[add.member]]
-card = "c06032060"
-number = 6
-moves = { who01240 = 1, whd01330 = 1, whd00470 = 1 }  # Mushroom Hop, Bindweed, Sleeping Dust
-
-[[add.member]]
-slot = 11
-card = "c06032070"
-number = 13
-moves = { whs02550 = 1, who01170 = 1, who00830 = 1, whs02440 = 1 }  # Giant Beanstalk, Z Slash, Fugue Wave, Parkour Power
-
-[[add.member]]
-slot = 5
-card = "c06032080"
-number = 8
-moves = { whs02550 = 1, who01240 = 1, whd01330 = 1, wso000220 = 1 }  # Giant Beanstalk, Mushroom Hop, Bindweed, Gusfii Totem
-
-[[add.member]]
-slot = 8
-card = "c06032090"
-captain = true
-moves = { whs02550 = 1, who01240 = 1, whd01330 = 1, who00980 = 1, wso000220 = 1 }  # Giant Beanstalk, Mushroom Hop, Bindweed, Eye of the Storm, Gusfii Totem
-
-[[add.member]]
-slot = 7
-card = "c06032100"
-number = 7
-moves = { who01240 = 1, whs02550 = 1, whs00060 = 1, whs02030 = 1 }  # Mushroom Hop, Giant Beanstalk, Dragon Crash, Gaussian Goal
-
-[[add.member]]
-slot = 12
-card = "c06032110"
-number = 12
-moves = { whs02550 = 1, who00040 = 1, who01170 = 1, whs01400 = 1, wso000220 = 1 }  # Giant Beanstalk, Illusory Ball, Z Slash, Doom Spear, Gusfii Totem
-
-[[add.member]]
-slot = 9
-card = "c06032120"
-moves = { whs02640 = 1, who00040 = 1, whs00430 = 1, wss000410 = 1 }  # Scream of Eden, Illusory Ball, Dark Tornado, Pelion Totem
-
-[[add.member]]
-card = "c06032130"
-moves = { whs02640 = 1, who01190 = 1, whs01400 = 1, wss000410 = 1 }  # Scream of Eden, Low Scythe Slice, Doom Spear, Pelion Totem
-
-[[add.member]]
-slot = 13
-card = "c06035800"
-moves = { whd01250 = 1, whs00060 = 1 }  # Copy Cut, Dragon Crash
-
-[[add.member]]
-slot = 19
-card = "c11806060"
-number = 0
+stadium = "VR.Stadium.Starship_Stadium_Planet_Fertilia"
+captain = "VR.Character.Lucan_Stag"
+members = [
+  { card = "VR.Character.Ceram_Longicorn", techniques = { "VR.Technique.Venus_Balltrap" = 1, "VR.Technique.Bindweed" = 1, "VR.Totem.Mossfii" = 1 } },
+  { card = "VR.Character.Romborina_Drohn", techniques = { "VR.Technique.Bindweed" = 1, "VR.Technique.Guided_Collide" = 1, "VR.Technique.Am_Bush" = 1 } },
+  { card = "VR.Character.Heterocera_Mothlin", techniques = { "VR.Technique.Bindweed" = 1, "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Tesla_Coil" = 1, "VR.Technique.Hunters_Net" = 1 } },
+  { card = "VR.Character.Formica_Anz", slot = 6, number = 4, techniques = { "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Guided_Collide" = 1, "VR.Technique.Am_Bush" = 1 } },
+  { card = "VR.Character.Mantodea_Mantus", slot = 3, number = 5, techniques = { "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Bindweed" = 1, "VR.Technique.Maestros_Call" = 1, "VR.Technique.Big_Ball_Trick" = 1 } },
+  { card = "VR.Character.Lepidoptera_Flutterby", number = 6, techniques = { "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Bindweed" = 1, "VR.Technique.Sleeping_Dust" = 1 } },
+  { card = "VR.Character.Vespa_Hornest", slot = 11, number = 13, techniques = { "VR.Technique.Giant_Beanstalk" = 1, "VR.Technique.Z_Slash" = 1, "VR.Technique.Fugue_Wave" = 1, "VR.Technique.Parkour_Power" = 1 } },
+  { card = "VR.Character.Caelif_Hopper", slot = 5, number = 8, techniques = { "VR.Technique.Giant_Beanstalk" = 1, "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Bindweed" = 1, "VR.Totem.Gusfii" = 1 } },
+  { card = "VR.Character.Lucan_Stag", slot = 8, techniques = { "VR.Technique.Giant_Beanstalk" = 1, "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Bindweed" = 1, "VR.Technique.Eye_Of_The_Storm" = 1, "VR.Totem.Gusfii" = 1 } },
+  { card = "VR.Character.Banda_Crix", slot = 7, number = 7, techniques = { "VR.Technique.Mushroom_Hop" = 1, "VR.Technique.Giant_Beanstalk" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Gaussian_Goal" = 1 } },
+  { card = "VR.Character.Schisto_Locus", slot = 12, number = 12, techniques = { "VR.Technique.Giant_Beanstalk" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Z_Slash" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Totem.Gusfii" = 1 } },
+  { card = "VR.Character.Ruger_Baran", slot = 9, techniques = { "VR.Technique.Scream_Of_Eden" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Dark_Tornado" = 1, "VR.Totem.Pelion" = 1 } },
+  { card = "VR.Character.Gandares_Baran", techniques = { "VR.Technique.Scream_Of_Eden" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.Doom_Spear" = 1, "VR.Totem.Pelion" = 1 } },
+  { card = "VR.Character.Theraphos_Tranchla", slot = 13, techniques = { "VR.Technique.Copy_Cut" = 1, "VR.Technique.Dragon_Crash" = 1 } },
+  { card = "VR.Character.Simeur_Feromont", slot = 19, number = 0 },
+]

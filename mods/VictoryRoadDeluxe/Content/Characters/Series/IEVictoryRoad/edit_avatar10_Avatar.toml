@@ -1,17 +1,18 @@
 type = "VRFW.Character"
-schema = 3
 
+# FW/MF · fire
 [[edit]]
-id = "edit_avatar10"  # Avatar
+id = "VR.Character.Avatar@Victory_Road_11"
 
-[edit.moves]
-whs00980 = 1  # Hellfire
-whd01060 = 1  # Goopy Gloopy Goo
-whs02870 = 11  # Penguin Volley
-who10050 = 21  # Grand Glow
-
-[[edit.cards]]
-id = "edit_avatar10"  # FW/MF · fire
-growth_pattern = 1
+[edit.param]
+growth_pattern = "specialist"
 rank = 3
 growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Hellfire" = 1,
+  "VR.Technique.Goopy_Gloopy_Goo" = 1,
+  "VR.Technique.Penguin_Volley" = 11,
+  "VR.Technique.Grand_Glow" = 21,
+}

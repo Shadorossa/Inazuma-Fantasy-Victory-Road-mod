@@ -1,0 +1,32 @@
+type = "VRFW.Synergy"
+
+[[edit]]
+id = "VR.Synergy.Heart_Of_Raimon_Kings"
+category = "archetype"
+requires = {
+    nexus = [
+        "VR.Character.Mark_Evans@IE1", "VR.Character.Riccardo_Di_Rigo@GO1", "VR.Character.Maxime_Dassier",
+        "VR.Character.Sonny_Wright", "VR.Character.Darian_Moonward",
+    ],
+    pool = ["VR.BelongTeam.Raimon", "VR.BelongTeam.Raimon_First_Squad", "VR.BelongTeam.Backwater_Island"],
+    min = 2,
+    without = ["VR.Character.Percival_Travis@GO1"],
+    hint = {
+      en = "A player from Raimon",
+      es = "Un jugador de Raimon",
+      fr = "Un joueur de Raimon",
+      de = "Ein Spieler von Raimon",
+      it = "Un giocatore di Raimon",
+      pt = "Um jogador de Raimon",
+      ja = "[雷門中/らいもんちゅう]の選手",
+      zh_hans = "雷门中学的球员",
+      zh_hant = "雷門中學的球員",
+    },
+}
+effects = {
+    main = [
+        { critical_chance = "+6%", if = { archetype = "VR.Archetype.Critical" } },
+        { shot_at = "+2%", if = { zone = "rival_half" } },
+    ],
+    secondary = { focus_at = "+3%" },
+}

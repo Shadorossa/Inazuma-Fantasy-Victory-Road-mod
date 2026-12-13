@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000810"
-model = "k000810"
-auras = ["wko00810"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wao00810"
-kind = "armour"
-owner = 0x1A4BEA67
-source = { spirit = "wko00810" }
-users = { characters = [0x1A4BEA67] }
+[[edit]]
+id = "VR.Keshin.Dire_Wolf"
+points = { max = 180, technique_cost = 60, atk = 150 }
+effects = [
+  { shot_power = "+15%", on = { event = "VR.Event.Technique_Won", kind = "dribble" }, stack = { max = 1, seconds = 8 } },
+]

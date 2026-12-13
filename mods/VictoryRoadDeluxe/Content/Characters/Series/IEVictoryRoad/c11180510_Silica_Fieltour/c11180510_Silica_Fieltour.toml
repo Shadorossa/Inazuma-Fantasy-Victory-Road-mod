@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Silica_Fieltour"
+tags = ["wall", "brain"]
+
+[edit.model]
+colours = { hair = "#B7C9D7", face = "#FEE0D6", iris = "#DC98D5", skin = "#FEE0D6" }
+
+[edit.param]
+stats = { kick = 200, control = 207, technique = 174, pressure = 193, physical = 261, intelligence = 192, agility = 250, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ice_Block" = 13,
+  "VR.Technique.Frozen_Steal" = 20,
+  "VR.Technique.Crystal_Barrier" = 30,
+  "VR.Technique.Snakebite" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Morale Vault",
+  es = "Cámara blindada de ánimos",
+  fr = "Chambre Forte du Moral",
+  de = "Moraltresor",
+  it = "Camera Blindata del Morale",
+  pt = "Cofre Blindado de Ânimo",
+  ja = "士気の金庫室",
+  zh_hans = "士气金库",
+  zh_hant = "士氣金庫",
+}
+effects = { tension = "+1", on = { event = "VR.Event.Save", by = "team" }, stack = { max = 3, per = "half" } }
+caps = ["own_total", "own_open"]

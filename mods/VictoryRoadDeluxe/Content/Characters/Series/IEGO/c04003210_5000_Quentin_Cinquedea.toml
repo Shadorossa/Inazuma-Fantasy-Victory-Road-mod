@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · fire
 [[edit]]
-id = "c04003210_5000"  # Quentin Cinquedea
+id = "VR.Character.Quentin_Cinquedea@GO1_2"
 
-moves = [
-  { move = "whk00020", level = 2 },                         # Power Shield
-  { move = "whk00840", level = 22 },                        # Shot Stopper
-  { move = "whk01110", level = 57 },                        # Crescent Cross
-  { move = "whk00900", level = 62 },                        # Gravity Point
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00230", level = 1 },                         # White King
-]
+[edit.model]
+colours = { hair = "#DF7C77", face = "#BA8D6C", iris = "#667981", skin = "#BA8D6C" }
 
-[[edit.cards]]
-id = "c04003210_5000"  # GK/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 251, control = 221, technique = 184, pressure = 242, physical = 250, intelligence = 257, agility = 252, freedom = 105 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04003210_5000"
-hair = "#DF7C77"
-face = "#BA8D6C"
-iris = "#667981"
-skin = "#BA8D6C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Power_Shield" = 2,
+  "VR.Technique.Shot_Stopper" = 22,
+  "VR.Technique.Crescent_Cross" = 57,
+  "VR.Technique.Gravity_Point" = 62,
+}
+spirit = { "VR.Keshin.White_King" = 1 }

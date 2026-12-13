@@ -4,10 +4,9 @@ type = "VRFW.Menu.Scene"
 # from the main menu's «South Cirrus school» entry (Menus/title_row.toml): a mode of its own, never the main menu's
 # default. The map's own story NPCs are gone: your active team stands near the club room, the pachangas' players (the
 # people source of Menus/school_pachangas.toml) and the club's bank players on the other retail NPC places of
-# the school and its rooms (school_hub_spots_<map>.toml, built at run time: people_block); the map and its rooms
+# the school and its rooms (school_hub_spots_<map>.toml, built at run time); the map and its rooms
 # look as when the story is completed, and their story files are served empty while the hub runs (talks, triggers,
 # chests, encounters: the rows below). Not checked in game.
-schema = 1
 
 [[add]]
 id = "school_hub"
@@ -19,8 +18,6 @@ selectable = true
 # The layout point at (0, 0, 48) facing 180 degrees (w10_layout, first row): in front of the main gate, the arrival
 # of the fast-travel point «In front of the main gate». To be checked in game; entry_x / z are the same place.
 entry_point = "0x2320FEED"
-entry_x = 0.0
-entry_y = 0.0
 entry_z = 48.0
 entry_rot = 180.0
 walk = true
@@ -69,7 +66,6 @@ walk_overhead_config = "school_overhead"
 # town change (L / R) visits the three towns, every area of a walk map shows, every warp spot on a walk map travels.
 # The pick jumps like a door.
 walk_travel_requests = ["rpg_area_map_menu"]
-walk_travel_menu = "map_menu"
 # straight on the flat map of the walker's school (no 3D preview of the town view); Back closes it, L / R change school
 # (the walker's own school on its flat map again, the others on their town view: A opens their flat map)
 walk_travel_view = "area"
@@ -90,7 +86,6 @@ walk_travel_hide_layers = [
 hide_layers = ["title02_00_title_bg_2"]
 # the field HUD and its pop-ups: gauges, button guide, minimap, the day / time telop (hidden while walking too)
 close_menus = ["rpg_info_window", "talk_icon", "notification_log", "activity_telop_menu"]
-title_play_mode = 6  # what the game's own title start writes
 # PC-tuned waits of the black load (entry and Back to walking): 10 field frames with the map up, then the walk starts
 # at once (owner 2026-11-21: «que el nuevo hub cargue rápido»): the arrival never waits for the people's NPC update,
 # the people come in as their models load (the NPC reloads below), as the story's people further than the spawn
@@ -107,16 +102,12 @@ walk_npc_reload_frames = [10, 40, 120, 300]
 walk_late_people_seconds = 0.25
 timeout_seconds = 20  # w10 is a large field map: its load takes longer than a room
 people = "bank"
-people_kit = "team"
-people_max = 0  # 0 = one per spot (every map's spots); fewer: the first spots (each map nearest its arrival first)
 # the player's «People on screen in walk modes» (options.toml walk_people): the most people on each map, the pachanga
 # points first, then the team, then the bank (the engine spawns at most 320 NPC entries a map: w10 had 600 rows)
 people_per_map_option = "VictoryRoadDeluxe.walk_people"
 # the people are built at run time (docs/framework/menu-scene.md, «People built at run time», «Livelier people»): each
-# copies the retail NPC block of his spot (walkers, sitters, talking groups: school_hub_people.toml); a spot without
-# one plays the retail standing idle block w10 NPC_CFG 0x3A25D315 (the one the free walk's NPCs use); one npc_setting
-# per walk map with spots
-people_block = "w10:3a25d315"
+# stands in for the retail NPC of his spot (walkers, sitters, talking groups: school_hub_people.toml); on a spot
+# without one he plays a retail standing idle (the framework's people_block); one npc_setting per walk map with spots
 # character objects kept free on each map for the walker and the rest of the scene (a map holds at most 640)
 people_reserve = 40
 # the active team's players on the spots nearest the football club room's door (w10_layout PS_w10i020c_to_w10__1, by
@@ -153,34 +144,36 @@ notice = "VictoryRoadDeluxe.SchoolHubOnlineSoon"
 
 [[add.embed]]
 type = "VRFW.Game.Text"
-table = "menu_text"
-schema = 2
 
 # the online tab (an entry point only for now: docs/plans/mods/school-walk-online.md)
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.SchoolHubTabOnline"
-text.en = "Online"
-text.es = "En línea"
-text.fr = "En ligne"
-text.de = "Online"
-text.it = "Online"
-text.pt = "Online"
-text.ja = "オンライン"
-text.zh_hans = "在线"
-text.zh_hant = "線上"
+text = {
+  en = "Online",
+  es = "En línea",
+  fr = "En ligne",
+  de = "Online",
+  it = "Online",
+  pt = "Online",
+  ja = "オンライン",
+  zh_hans = "在线",
+  zh_hant = "線上",
+}
 
 # the online tab's notice (closes with A or B)
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.SchoolHubOnlineSoon"
-text.en = "Online mode is coming soon."
-text.es = "El modo en línea llegará pronto."
-text.fr = "Le mode en ligne arrive bientôt."
-text.de = "Der Online-Modus kommt bald."
-text.it = "La modalità online arriverà presto."
-text.pt = "O modo online chega em breve."
-text.ja = "オンラインモードは近日公開予定です。"
-text.zh_hans = "在线模式即将推出。"
-text.zh_hant = "線上模式即將推出。"
+text = {
+  en = "Online mode is coming soon.",
+  es = "El modo en línea llegará pronto.",
+  fr = "Le mode en ligne arrive bientôt.",
+  de = "Der Online-Modus kommt bald.",
+  it = "La modalità online arriverà presto.",
+  pt = "O modo online chega em breve.",
+  ja = "オンラインモードは近日公開予定です。",
+  zh_hans = "在线模式即将推出。",
+  zh_hant = "線上模式即將推出。",
+}
 
 # The story files of every walk map, emptied while the hub runs (docs/formats/cfgbin.md §2.5; the rows name no maps:
 # every walk map of school_hub_maps.toml). A map's npc_setting is the people's when the map has spots (built at run

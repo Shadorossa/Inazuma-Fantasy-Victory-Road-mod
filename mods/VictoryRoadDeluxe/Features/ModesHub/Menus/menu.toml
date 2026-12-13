@@ -4,9 +4,8 @@ type = "VRFW.Menu"
 # group's entries. The cards are the slot screen's: the band and window objects of VRFW's Menus/save_slots.toml
 # (`vrfw_save01_*`), with the same instance counts. Band and window instances 0..2 are the full cards and 3..5 the
 # wide and short cards of a column; band instances 6..7 are the arrows, 8..9 the L1 / R1 prompts of the tab row, 12..21 the group tabs, 22..23 the icons under the arrows, 24..26 the options of a question asked over a card and 27..29 the lock rows
-# of the full cards 0..2, 30..32 the lock rows of the column cards 3..5, 33 the dark veil under a question (the focus frame is drawn by the card's own window; each window carries its name bar, layer victoryroaddeluxe_modes_hub_card_name) (the scene's own actions stand in the shortcut bar: Features/ModesHub/Menus/top_bar.toml). Its script is the graft
+# of the full cards 0..2, 30..32 the lock rows of the column cards 3..5, 33 the dark veil under a question, 34 the ring of the current page dot and 35..42 the page dots above the cards (the focus frame is drawn by the card's own window; each window carries its name bar, layer victoryroaddeluxe_modes_hub_card_name) (the scene's own actions stand in the shortcut bar: Features/ModesHub/Menus/top_bar.toml). Its script is the graft
 # Features/ModesHub/Graft/victoryroaddeluxe_modes_hub.
-schema = 2
 
 [[VRFW.MenuScreen]]
 name = "victoryroaddeluxe_modes_hub_menu"
@@ -17,7 +16,7 @@ script = "victoryroaddeluxe_modes_hub_menu.lua"   # the graft's whole script, pl
 [VRFW.MenuScreen.rows]
 layer = [
     { layer = "save01_01_list_attach_base", object = "vrfw_save01_01_slot_base" },
-    { layer = "save01_02_list_item", object = "vrfw_save01_02_tab", count = 34 },
+    { layer = "save01_02_list_item", object = "vrfw_save01_02_tab", count = 43 },
     { layer = "save01_03_detail_window_attach_base", object = "vrfw_save01_03_slot_base" },
     { layer = "save01_04_savedata_detail_window", object = "vrfw_save01_04_card", count = 6 },
     # the name bar of each card window (Menus/card_name_bar.toml)
@@ -81,7 +80,7 @@ group = [
     { group = "victoryroaddeluxe_modes_hub_menu", flags = [1], slice = [3, 10] },   # every group_base layer after common
 ]
 focus_base = [
-    [0x3A06AC3D, 0, 0],  # button
+    ["button", 0, 0],
 ]
 focus_group = [
     { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },

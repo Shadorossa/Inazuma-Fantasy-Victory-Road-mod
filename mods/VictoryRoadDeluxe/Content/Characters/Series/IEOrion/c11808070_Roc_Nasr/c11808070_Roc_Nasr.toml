@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Roc_Nasr"
+tags = ["wall", "brain"]
+
+[edit.model]
+colours = { hair = "#57362D", face = "#E4A77B", iris = "#348868", skin = "#E4A77A" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 235, control = 196, technique = 169, pressure = 185, physical = 213, intelligence = 170, agility = 225, freedom = 150 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sun_Block" = 13,
+  "VR.Technique.Double_Rocket" = 20,
+  "VR.Technique.Sand_Blaster" = 30,
+  "VR.Technique.Close_Counter" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Sandstorm",
+  es = "Tormenta de arena",
+  fr = "Tempête de sable",
+  de = "Sandsturm",
+  it = "Tempesta di sabbia",
+  pt = "Tempestade de areia",
+  ja = "砂嵐",
+  zh_hans = "沙暴",
+  zh_hant = "沙暴",
+}
+effects = { control = "-2%", per = "arabian_firebirds", to = "rival" }

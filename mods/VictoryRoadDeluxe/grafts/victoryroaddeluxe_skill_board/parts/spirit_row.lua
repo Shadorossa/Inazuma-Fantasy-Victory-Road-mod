@@ -1,6 +1,6 @@
 -- The Spirit / Mix row of victoryroaddeluxe_skill_board_menu as two pieces side by side, ported from CharacterReforged's
 -- two Hiper slots: the Spirit half on the row's own plate tinted purple, the Mix half on the row's spare title set
--- tinted orange (Interface/Images/skill_board_half_plates), each with its portrait (the Spirit's aura face, the Mix partner's
+-- tinted orange (Features/SkillBoard/Images/skill_board_half_plates.toml), each with its portrait (the Spirit's aura face, the Mix partner's
 -- face) and its name, and the focus frame on the selected half. A half the player has not reached yet shows the learn
 -- list move it gets later, its name greyed and the move rows' padlock with the learn level over its portrait. Left /
 -- Right (the board's keys), the pointer's hover and a click on a plate select the half; leaving the row selects the
@@ -19,7 +19,7 @@ local SPIRIT_ROW = {
   FOCUS_SPRITE = 3319891473 --[[item_list_focus01: the plain frame]], FOCUS2_SLOT = 1558763435 --[[item_list_focus02]],
   ICON_SLOT1 = @crc:icon_item_dmy01@, ICON_SLOT2 = 3047759730 --[[icon_title01]],
   ROW_ATLAS = 1676671618 --[[#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx]],
-  -- The half plates (Interface/Images/skill_board_half_plates, loaded by the menu's resources).
+  -- The half plates (Features/SkillBoard/Images/skill_board_half_plates.toml, loaded by the menu's resources).
   PLATE_ATLAS = 3554781258 --[[#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx]],
   PLATE_SPIRIT = @crc:victoryroaddeluxe_half_plate_spirit@,
   PLATE_MIX = @crc:victoryroaddeluxe_half_plate_mix@,

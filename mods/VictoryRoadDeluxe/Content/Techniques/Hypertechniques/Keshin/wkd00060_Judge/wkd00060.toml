@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000060"
-model = "k000060"
-auras = ["wkd00060"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00060"
-kind = "armour"
-owner = 0xA469124E
-source = { spirit = "wkd00060" }
-users = { characters = [0xA469124E] }
+[[edit]]
+id = "VR.Keshin.Judge"
+points = { max = 200, technique_cost = 60, atk = 160 }
+effects = [
+  { rival_tension_max = "-5", on = { event = "VR.Event.Foul", by = "rival" } },
+]

@@ -1,13 +1,12 @@
 -- lua_patch.scope: every (registers watched flags at load)
 
--- Saga weeks (the SagaWeeks folders (`<kind>/SagaWeeks/`)): VictoryRoadDeluxe.saga_weeks.active() answers the saga weeks of a UTC day, and each active week's «Información» banner flag (Menus/NewsEntries/saga_weeks.toml) is kept on while the week runs.
+-- Saga weeks (the SagaWeeks folders (`<kind>/SagaWeeks/`)): VictoryRoadDeluxe.saga_weeks.active() answers the saga weeks of a UTC day, and each active week's «Información» banner flag (Features/SagaWeeks/saga_weeks.toml) is kept on while the week runs.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.saga_weeks == nil then
   local S = {
     DAYS = "saga_weeks.days",                         -- [config.saga_weeks] days: the length of a week
-    FLAG = "VictoryRoadDeluxe.SagaWeek.",             -- + id: the week's banner flag (Framework/Flags/saga_weeks.toml)
+    FLAG = "VictoryRoadDeluxe.SagaWeek.",             -- + id: the week's banner flag (Features/SagaWeeks/saga_weeks.toml)
     WEEKS = VRFW.commands.VICTORYROADDELUXE_SAGA_WEEKS,
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,
   }
 
   -- The declared weeks { id, month, day }, read once per VM.
@@ -35,7 +34,7 @@ if VictoryRoadDeluxe.saga_weeks == nil then
 
   -- The weeks on UTC day `day` (nil = today), read from the game.
   local function read_all(day)
-    local out, days = {}, VRFW.host.command(S.CONFIG_GET, "VictoryRoadDeluxe", S.DAYS)
+    local out, days = {}, VRFW.host.config_or_warn("VictoryRoadDeluxe", S.DAYS, "number")
     for _, week in ipairs(weeks()) do
       local window = window_of(week, days, day)
       local active = window ~= nil and window.active == true

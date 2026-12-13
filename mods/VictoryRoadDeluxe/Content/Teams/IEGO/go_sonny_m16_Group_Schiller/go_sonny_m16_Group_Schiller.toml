@@ -1,80 +1,32 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # Schilleros (go_07, 3DS team 0BA26257; template tm_cro_ares_0820)
-[[add]]
-based_on = "tm_cro_ares_0820"
-level = 89
-series = "GO1"
-kit = { home = "go1_1300_kit", flip = true }  # Ancient Darkness Kit worn with its away model: the closest Victory Road kit to the original Ancient Wear (away) (research/build/taisen_route_kits.tsv).
-roster = "exact"
-name = { all = "Group Schiller", es = "Schilleros", ja = "キラリレーテッズ" }
-short = { all = "Group Schiller", es = "Schilleros", ja = "キラリレーテッズ" }
-emblem = "VictoryRoadDeluxe.go_sonny_m16"
-
-[[add.member]]
-player = "c02022610"  # Beluga
-number = 1
-moves = { whd00240 = 1, whk00790 = 1, whk00860 = 1 }
-captain = true  # the first player of the original line-up (the sources name no captain)
-
-[[add.member]]
-player = "c04000150"  # Aitor Cazador
-number = 2
-moves = { whd00730 = 1, who00780 = 1, who00040 = 1, whd00840 = 1 }
-
-[[add.member]]
-player = "c02021430"  # Kiburn
-number = 3
-moves = { who00670 = 1, whd00730 = 1, whs01540 = 1 }
-
-[[add.member]]
-player = "c07100050"  # Isabelle Trick
-number = 4
-moves = { whs01480 = 1, who00730 = 1, who00820 = 1 }
-
-[[add.member]]
-player = "c04017470"  # Ethan Whitering
-number = 5
-moves = { whs01510 = 1, who00870 = 1, whk00870 = 1 }
-
-[[add.member]]
-player = "c05026610"  # Jordan Greenway
-number = 6
-moves = { whs01570 = 1, whd00900 = 1, who00820 = 1 }
-
-[[add.member]]
-player = "c05026620"  # Dave Quagmire
-number = 7
-moves = { whd00820 = 1, whs01550 = 1, who00040 = 1, whs01540 = 1 }
-
-[[add.member]]
-player = "c11902340"  # Xavier Foster
-number = 8
-moves = { whs00510 = 1, who00800 = 1 }
-
-[[add.member]]
-player = "c04000310"  # Friedrich Schiller
-number = 9
-moves = { whs01510 = 1, who00790 = 1, whs00510 = 1 }
-
-[[add.member]]
-player = "c03030690"  # Claude Beacons
-number = 10
-moves = { who00770 = 1, whs00030 = 1, whs01630 = 1 }
-
-[[add.member]]
-player = "c03030710"  # Bryce Whitingale
-number = 11
-moves = { whs00440 = 1, who00750 = 1, whs01630 = 1 }
-
 # each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
-[[edit]]
-id = "go_sonny_m16"
+based_on = "VR.Team.Alia_Academy"
+level = 89
+kit = { home = "go1_1300_kit", flip = true }  # Ancient Darkness Kit worn with its away model: the closest Victory Road kit to the original Ancient Wear (away) (research/build/taisen_route_kits.tsv).
+name = {
+  all = "Group Schiller",
+  es = "Schilleros",
+  ja = "キラリレーテッズ",
+}
+short = {
+  all = "Group Schiller",
+  es = "Schilleros",
+  ja = "キラリレーテッズ",
+}
+captain = "VR.Character.Beluga"
+members = [
+  { card = "VR.Character.Beluga", techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Crystal_Barrier" = 1, "VR.Technique.All_Star" = 1 } },  # the first player of the original line-up (the sources name no captain)
+  { card = "VR.Character.Aitor_Cazador@GO1", techniques = { "VR.Technique.Hunters_Net" = 1, "VR.Technique.Blast_Mine" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Kiburn", techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Hunters_Net" = 1, "VR.Technique.Ballista_Barrage" = 1 } },
+  { card = "VR.Character.Isabelle_Trick", techniques = { "VR.Technique.Emperor_Penguin_7" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Warp_Step" = 1 } },
+  { card = "VR.Character.Ethan_Whitering", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Snakebite" = 1 } },
+  { card = "VR.Character.Jordan_Greenway@GO1", techniques = { "VR.Technique.Fortissimo" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Warp_Step" = 1 } },
+  { card = "VR.Character.Dave_Quagmire@GO1", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Triangle_Zz" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Ballista_Barrage" = 1 } },
+  { card = "VR.Character.Xavier_Foster@IE2", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Ball_Lightning" = 1 } },
+  { card = "VR.Character.Friedrich_Schiller", techniques = { "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Criss_Cross" = 1, "VR.Technique.Meteor_Blade" = 1 } },
+  { card = "VR.Character.Claude_Beacons@IE3", techniques = { "VR.Technique.Pyroclastic" = 1, "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Brimstone_Rain" = 1 } },
+  { card = "VR.Character.Bryce_Whitingale@IE3", techniques = { "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.Brimstone_Rain" = 1 } },
+]
 card_moves = 4

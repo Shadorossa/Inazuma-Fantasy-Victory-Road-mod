@@ -1,75 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_orion_0800"
-key = "evt_te_636017"
-
-[[edit]]  # fbtl_cro08_080_010: retail Lv 26 + 42
-id = "cro_orion_story_fbtl_cro08_080_010"
-
-[[edit.member]]  # retail Lv 28 + 42
-patch = true
-moves = { whk01570 = 43, whk00270 = 43, whk00790 = 128, whk00610 = 133 }  # Pinch and Save, Aurora Curtain, Crystal Barrier, Galatyn
-
-[[edit.member]]  # retail Lv 27 + 42
-patch = true
-moves = { whd00790 = 43, who00560 = 128, whd00520 = 133 }  # Ozone Flayer, Super Elastico, Frozen Steal
-
-[[edit.member]]  # retail Lv 27 + 42
-patch = true
-moves = { whd00050 = 43, who00290 = 128, whd00680 = 133 }  # Quick Draw, Aurora Dribble, The Mountain
-
-[[edit.member]]  # retail Lv 26 + 42
-patch = true
-moves = { whd00790 = 43, who00560 = 128, whd00520 = 133 }  # Ozone Flayer, Super Elastico, Frozen Steal
-
-[[edit.member]]  # retail Lv 28 + 42
-patch = true
-moves = { who00370 = 43, whd00520 = 123, who00080 = 128 }  # Lightning Bolt, Frozen Steal, Zigzag Spark
-
-[[edit.member]]  # retail Lv 26 + 42
-patch = true
-moves = { who00370 = 43, whd00520 = 123, who00080 = 128 }  # Lightning Bolt, Frozen Steal, Zigzag Spark
-
-[[edit.member]]  # retail Lv 27 + 42
-patch = true
-moves = { who00730 = 43, whd00720 = 123, who00090 = 128 }  # Hey Presto, Mystifying Mist, Rodeo Clown
-
-[[edit.member]]  # retail Lv 29 + 42
-patch = true
-moves = { whs03040 = 43, who00370 = 43, whs00200 = 123, whd00550 = 128, whs03150 = 133 }  # Divine Drive, Lightning Bolt, Freeze Shot, Snow Angel, Regal Eagle
-
-[[edit.member]]  # retail Lv 27 + 42
-patch = true
-moves = { who00730 = 43, whd00720 = 123, who00290 = 128 }  # Hey Presto, Mystifying Mist, Aurora Dribble
-
-[[edit.member]]  # retail Lv 28 + 42
-patch = true
-moves = { whs00200 = 43, who00750 = 123, whs00300 = 128, whs03150 = 133 }  # Freeze Shot, Frosticle, Shine Drive, Regal Eagle
-
-[[edit.member]]  # retail Lv 28 + 42
-patch = true
-moves = { whs00200 = 43, who00290 = 123, whs00300 = 128, whs00930 = 133 }  # Freeze Shot, Aurora Dribble, Shine Drive, Northern Impact
-
-[[edit.member]]  # retail Lv 26 + 42
-patch = true
-moves = { whs00200 = 43, who00560 = 42, whs00300 = 133 }  # Freeze Shot, Super Elastico, Shine Drive
-
-[[edit.member]]  # retail Lv 26 + 42
-patch = true
-moves = { who00370 = 43, whd00720 = 128, who00290 = 133 }  # Lightning Bolt, Mystifying Mist, Aurora Dribble
-
-[[edit.member]]  # retail Lv 29 + 42
-patch = true
-moves = { who01400 = 43, whs02760 = 43, who00080 = 123, whs00190 = 128 }  # Flash Dash, Golden Gull, Zigzag Spark, Spiral Shot
-
-[[edit.member]]  # retail Lv 29 + 42
-patch = true
-moves = { whs03150 = 43, who00290 = 123, whs00200 = 128, whs00930 = 133 }  # Regal Eagle, Aurora Dribble, Freeze Shot, Northern Impact
+# fbtl_cro08_080_010: retail Lv 26 + 42
+based_on = "VR.Team.Pitch_Perfectionists"
+changes = [
+  { card = "VR.Character.Gregory_Fortin", techniques = { "VR.Technique.Pinch_And_Save" = 43, "VR.Technique.Aurora_Curtain" = 43, "VR.Technique.Crystal_Barrier" = 128, "VR.Technique.Galatyn" = 133 } },  # retail Lv 28 + 42
+  { card = "VR.Character.Leonid_Largov", techniques = { "VR.Technique.Ozone_Flayer" = 43, "VR.Technique.Super_Elastico" = 128, "VR.Technique.Frozen_Steal" = 133 } },  # retail Lv 27 + 42
+  { card = "VR.Character.Boris_Kaprichyov", techniques = { "VR.Technique.Quick_Draw" = 43, "VR.Technique.Aurora_Dribble" = 128, "VR.Technique.The_Mountain" = 133 } },  # retail Lv 27 + 42
+  { card = "VR.Character.Nikolai_Glisanderov", techniques = { "VR.Technique.Ozone_Flayer" = 43, "VR.Technique.Super_Elastico" = 128, "VR.Technique.Frozen_Steal" = 133 } },  # retail Lv 26 + 42
+  { card = "VR.Character.Dmitri_Pianov", techniques = { "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Frozen_Steal" = 123, "VR.Technique.Zigzag_Spark" = 128 } },  # retail Lv 28 + 42
+  { card = "VR.Character.Konstantin_Furyozov", techniques = { "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Frozen_Steal" = 123, "VR.Technique.Zigzag_Spark" = 128 } },  # retail Lv 26 + 42
+  { card = "VR.Character.Igor_Pitsikatov", techniques = { "VR.Technique.Hey_Presto" = 43, "VR.Technique.Mystifying_Mist" = 123, "VR.Technique.Rodeo_Clown" = 128 } },  # retail Lv 27 + 42
+  { card = "VR.Character.Alexander_Allegrov@Orion", techniques = { "VR.Technique.Divine_Drive" = 43, "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Freeze_Shot" = 123, "VR.Technique.Snow_Angel" = 128, "VR.Technique.Regal_Eagle" = 133 } },  # retail Lv 29 + 42
+  { card = "VR.Character.Mikhail_Vivachev", techniques = { "VR.Technique.Hey_Presto" = 43, "VR.Technique.Mystifying_Mist" = 123, "VR.Technique.Aurora_Dribble" = 128 } },  # retail Lv 27 + 42
+  { card = "VR.Character.Yuri_Dolchin", techniques = { "VR.Technique.Freeze_Shot" = 43, "VR.Technique.Frosticle" = 123, "VR.Technique.Shine_Drive" = 128, "VR.Technique.Regal_Eagle" = 133 } },  # retail Lv 28 + 42
+  { card = "VR.Character.Anton_Kolosalyov", techniques = { "VR.Technique.Freeze_Shot" = 43, "VR.Technique.Aurora_Dribble" = 123, "VR.Technique.Shine_Drive" = 128, "VR.Technique.Northern_Impact" = 133 } },  # retail Lv 28 + 42
+  { card = "VR.Character.Molev_Misterioski", techniques = { "VR.Technique.Freeze_Shot" = 43, "VR.Technique.Super_Elastico" = 42, "VR.Technique.Shine_Drive" = 133 } },  # retail Lv 26 + 42
+  { card = "VR.Character.Marat_Stakatov", techniques = { "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Mystifying_Mist" = 128, "VR.Technique.Aurora_Dribble" = 133 } },  # retail Lv 26 + 42
+  { card = "VR.Character.Serge_Riktov", techniques = { "VR.Technique.Flash_Dash" = 43, "VR.Technique.Golden_Gull" = 43, "VR.Technique.Zigzag_Spark" = 123, "VR.Technique.Spiral_Shot" = 128 } },  # retail Lv 29 + 42
+  { card = "VR.Character.Oleg_Animatov", techniques = { "VR.Technique.Regal_Eagle" = 43, "VR.Technique.Aurora_Dribble" = 123, "VR.Technique.Freeze_Shot" = 128, "VR.Technique.Northern_Impact" = 133 } },  # retail Lv 29 + 42
+]

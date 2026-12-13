@@ -1,42 +1,43 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
 language = "es"
 
 # Coach Routes: the chain ie2_marytimes (docs/plans/mods/chronicle-chain-merge.md; Rika's route ie2_rika has its own board again since 2026-11-25), laid out as three parallel roads inside the visible pitch (owner 2026-11-25); this node is ie2_marytimes's (its place, slot and road).
 [[VRFW.RouteNode]]
 Name = "ie2_chain_marytimes"
 Slot = 287
-After = "fbtl_cro02_200_010"  # Emperadores Oscuros (IE2): the unlock condition
+After = "VR.Match.Dark_Emperors"  # Emperadores Oscuros (IE2): the unlock condition
 AfterWon = [1]
-Beside = "fbtl_cro02_130_010"  # Mary Times (IE2): the move link
+Beside = "VR.Match.Mary_Times"  # Mary Times (IE2): the move link
 Dir = "RD"
 Pos = [18.7, -26.7]
 Team = "tm_cro_legend_IE2_04"  # only gives the piece a game (never played)
-TemplateGame = "fbtl_cro02_130_010"  # Mary Times (IE2)
+TemplateGame = "VR.Match.Mary_Times"  # Mary Times (IE2)
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_ie2_coach_routes.png"  # the Mary Times coach (VR c11802050) gold bust (chain_icon_build.py --vr-bust c11802050 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_ie2_coach_routes/chain_ie2_coach_routes.png"  # the Mary Times coach (VR c11802050) gold bust (chain_icon_build.py --vr-bust c11802050 --era-kit)
 Chain = "ie2_coach_routes"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Rutas de los entrenadores"
-Title.en = "Coach Routes"
-Title.fr = "Routes des entraîneurs"
-Title.de = "Trainer-Routen"
-Title.it = "Percorsi degli allenatori"
-Title.pt = "Rotas dos treinadores"
-Title.ja = "コーチたちのルート"
-Title.zh_hans = "教练之路"
-Title.zh_hant = "教練之路"
+Title = {
+  en = "Coach Routes",
+  es = "Rutas de los entrenadores",
+  fr = "Routes des entraîneurs",
+  de = "Trainer-Routen",
+  it = "Percorsi degli allenatori",
+  pt = "Rotas dos treinadores",
+  ja = "コーチたちのルート",
+  zh_hans = "教练之路",
+  zh_hant = "教練之路",
+}
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro02_130_010"  # Mary Times (IE2): its stadium_map and its map_environment's hour
+Game = "VR.Match.Mary_Times"  # Mary Times (IE2): its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c11802050"  # the Mary Times coach, the chain icon's character, in his own clothes (the icon's era kit)
+Npc = "VR.Character.Jambo_Reemoth"  # the Mary Times coach, the chain icon's character, in his own clothes (the icon's era kit)
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 5.53  # metres per column: both pages side by side over the pitch
@@ -46,21 +47,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "ie2_coach_routes"
-TemplateGame = "fbtl_cro02_130_010"
+TemplateGame = "VR.Match.Mary_Times"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Rutas de los entrenadores"
-Title.en = "Coach Routes"
-Title.fr = "Routes des entraîneurs"
-Title.de = "Trainer-Routen"
-Title.it = "Percorsi degli allenatori"
-Title.pt = "Rotas dos treinadores"
-Title.ja = "コーチたちのルート"
-Title.zh_hans = "教练之路"
-Title.zh_hant = "教練之路"
+Title = {
+  en = "Coach Routes",
+  es = "Rutas de los entrenadores",
+  fr = "Routes des entraîneurs",
+  de = "Trainer-Routen",
+  it = "Percorsi degli allenatori",
+  pt = "Rotas dos treinadores",
+  ja = "コーチたちのルート",
+  zh_hans = "教练之路",
+  zh_hant = "教練之路",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 Cols = 17
@@ -94,19 +97,19 @@ Level = 80
 Item = "eq_mi9204071"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Full Power Shield» (a move this team plays)
-Item = "whk00120"
+Item = "VR.Technique.Full_Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Drill Smasher» (a move this team plays)
-Item = "whk00310"
+Item = "VR.Technique.Drill_Smasher"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Infinite Wall» (a move this team plays)
-Item = "whk00230"
+Item = "VR.Technique.Infinite_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
-Item = "who00040"
+Item = "VR.Technique.Illusory_Ball"
 Chance = 15
 
   # Upper 2: Enmascarados B (DS tile 2, level 37, players Lv <= 50)
@@ -115,26 +118,26 @@ Id = "u02"
 Kind = "match"
 Pos = [9, 2]
 Links = ["u03"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_u02"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_U02"
 Level = 77
 Challenge = "VictoryRoadDeluxe.MaxLevel90"
 [[VRFW.Chain.Tile.Drop]]  # «Photon Crash» (a usual drop of the same game)
-Item = "whd00290"
+Item = "VR.Technique.Photon_Crash"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Scorching Tackle» (a usual drop of the same game)
-Item = "who00070"
+Item = "VR.Technique.Scorching_Tackle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Spinning Cut» (a usual drop of the same game)
-Item = "whd00130"
+Item = "VR.Technique.Spinning_Cut"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a usual drop of the same game)
-Item = "who00010"
+Item = "VR.Technique.Clone_Faker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flame Dance» (a usual drop of the same game)
-Item = "whd00410"
+Item = "VR.Technique.Flame_Dance"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shadow Stitch» (a usual drop of the same game)
-Item = "whd00090"
+Item = "VR.Technique.Shadow_Stitch"
 Chance = 15
 
   # Upper 3: Equipo Blaze (DS tile 3, level 55; IE2 Fire: Equipo Canon)
@@ -143,25 +146,25 @@ Id = "u03"
 Kind = "match"
 Pos = [10, 1]
 Links = ["u04"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_u03"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_U03"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Heel Drop» (a usual drop of the same game)
-Item = "who00500"
+Item = "VR.Technique.Heel_Drop"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone» (a usual drop of the same game)
-Item = "whd00070"
+Item = "VR.Technique.Cyclone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «The Ikaros» (a usual drop of the same game)
-Item = "who00520"
+Item = "VR.Technique.The_Ikaros"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Double Touch» (a usual drop of the same game)
-Item = "who00300"
+Item = "VR.Technique.Double_Touch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Reflect Buster» (a usual drop of the same game)
-Item = "whs00280"
+Item = "VR.Technique.Reflect_Buster"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a usual drop of the same game)
-Item = "whd00020"
+Item = "VR.Technique.Killer_Slide"
 Chance = 15
 
   # Upper 4: Alius A (DS tile 4 «A. Alius», level 58): VR's own legend team
@@ -173,22 +176,22 @@ Links = ["u05"]
 Team = "tm_cro_legend_IE2_02"
 Level = 98
 [[VRFW.Chain.Tile.Drop]]  # «Black Hole» (a move this team plays)
-Item = "whk00390"
+Item = "VR.Technique.Black_Hole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wormhole» (a move this team plays)
-Item = "whk00410"
+Item = "VR.Technique.Wormhole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Drill Smasher» (a move this team plays)
-Item = "whk00310"
+Item = "VR.Technique.Drill_Smasher"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Earthquake» (a move this team plays)
-Item = "whd00040"
+Item = "VR.Technique.Earthquake"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Defence» (a usual drop of the same game)
-Item = "whd00250"
+Item = "VR.Technique.Clone_Defence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a usual drop of the same game)
-Item = "whd00210"
+Item = "VR.Technique.Blade_Attack"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -196,25 +199,25 @@ Id = "m02"
 Kind = "match"
 Pos = [10, 3]
 Links = ["m03"]
-Team = "tm_cro_legend_IE2_03"
+Team = "VR.Team.The_Ice_Queens"
 Level = 110
 [[VRFW.Chain.Tile.Drop]]  # «Fake Ball» (a move this team plays)
-Item = "whd00080"
+Item = "VR.Technique.Fake_Ball"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a move this team plays)
-Item = "who00010"
+Item = "VR.Technique.Clone_Faker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Matador Feint» (a move this team plays)
-Item = "who00550"
+Item = "VR.Technique.Matador_Feint"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Field of Force» (a move this team plays)
-Item = "who00480"
+Item = "VR.Technique.Field_Of_Force"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (a usual drop of the same game)
-Item = "who00200"
+Item = "VR.Technique.Heavens_Time"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gravitation» (a usual drop of the same game)
-Item = "whd00300"
+Item = "VR.Technique.Gravitation"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -222,25 +225,25 @@ Id = "m03"
 Kind = "match"
 Pos = [11, 3]
 Links = ["m_chest", "benchers_4"]
-Team = "tm_cro_legend_IE2_08"
+Team = "VR.Team.Chaos_Returns"
 Level = 133
 [[VRFW.Chain.Tile.Drop]]  # «Ice Block» (a move this team plays)
-Item = "whk00460"
+Item = "VR.Technique.Ice_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wormhole» (a move this team plays)
-Item = "whk00410"
+Item = "VR.Technique.Wormhole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Crystal Barrier» (a move this team plays)
-Item = "whk00790"
+Item = "VR.Technique.Crystal_Barrier"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Frozen Steal» (a move this team plays)
-Item = "whd00520"
+Item = "VR.Technique.Frozen_Steal"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Southern Cross» (a usual drop of the same game)
-Item = "who00430"
+Item = "VR.Technique.Southern_Cross"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Divine Arrows» (a usual drop of the same game)
-Item = "whs00310"
+Item = "VR.Technique.Divine_Arrows"
 Chance = 15
 
   # Middle: the double chest (DS tile 22: «Gakushuu», not in VR / S «Wyvern Blizzard»)
@@ -249,7 +252,7 @@ Id = "m_chest"
 Kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
 Pos = [11, 4]  # beside m03; benchers_4 takes the road cell [12, 3] (owner 2026-12-01)
 [[VRFW.Chain.Tile.Reward]]  # Wyvern Blizzard (manual): the DS chest's S reward (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
-Item = 0x10D90D59
+Item = "VR.Technique.Wyvern_Blizzard"
 
   # Lower 1: Royal Claustro A (DS tile 5, level 40): VR's own legend team
 [[VRFW.Chain.Tile]]
@@ -260,22 +263,22 @@ Links = ["l02", "start"]
 Team = "tm_cro_legend_IE2_12"
 Level = 80
 [[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
-Item = "whk00020"
+Item = "VR.Technique.Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Full Power Shield» (a move this team plays)
-Item = "whk00120"
+Item = "VR.Technique.Full_Power_Shield"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Drill Smasher» (a move this team plays)
-Item = "whk00310"
+Item = "VR.Technique.Drill_Smasher"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Infinite Wall» (a move this team plays)
-Item = "whk00230"
+Item = "VR.Technique.Infinite_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (a usual drop of the same game)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shooting Star» (a usual drop of the same game)
-Item = "whd00230"
+Item = "VR.Technique.Shooting_Star"
 Chance = 15
 
   # Lower 2: Occult Plus (DS tile 6, level 45): this mod's own team (11_ie2/0011_occult_plus.toml)
@@ -284,25 +287,25 @@ Id = "l02"
 Kind = "match"
 Pos = [7, 4]
 Links = ["l03"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_l02"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L02"
 Level = 85
 [[VRFW.Chain.Tile.Drop]]  # «Dash Storm» (a usual drop of the same game)
-Item = "who00220"
+Item = "VR.Technique.Dash_Storm"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flurry Dash» (a usual drop of the same game)
-Item = "who00020"
+Item = "VR.Technique.Flurry_Dash"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Earthquake» (a usual drop of the same game)
-Item = "whd00040"
+Item = "VR.Technique.Earthquake"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Deceptor Dribble» (a usual drop of the same game)
-Item = "who00250"
+Item = "VR.Technique.Deceptor_Dribble"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Warp Drive» (a usual drop of the same game)
-Item = "who00410"
+Item = "VR.Technique.Warp_Drive"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Matador Feint» (a usual drop of the same game)
-Item = "who00550"
+Item = "VR.Technique.Matador_Feint"
 Chance = 15
 
   # Lower 3: Chiquis (DS tile 7, level 50, players Lv <= 50)
@@ -311,26 +314,26 @@ Id = "l03"
 Kind = "match"
 Pos = [6, 3]
 Links = ["l04"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_l03"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L03"
 Level = 90
 Challenge = "VictoryRoadDeluxe.MaxLevel90"
 [[VRFW.Chain.Tile.Drop]]  # «Volcano Cut» (a usual drop of the same game)
-Item = "whd00340"
+Item = "VR.Technique.Volcano_Cut"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shine Drive» (a usual drop of the same game)
-Item = "whs00300"
+Item = "VR.Technique.Shine_Drive"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Twin Boost» (a usual drop of the same game)
-Item = "whs00020"
+Item = "VR.Technique.Twin_Boost"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Meteor Shower» (a usual drop of the same game)
-Item = "who00420"
+Item = "VR.Technique.Meteor_Shower"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Double Cyclone» (a usual drop of the same game)
-Item = "whd00390"
+Item = "VR.Technique.Double_Cyclone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Asteroid Belt» (a usual drop of the same game)
-Item = "whd00420"
+Item = "VR.Technique.Asteroid_Belt"
 Chance = 15
 
   # Lower 4: Inazuma A (DS tile 8, level 52)
@@ -339,25 +342,25 @@ Id = "l04"
 Kind = "match"
 Pos = [5, 3]
 Links = ["l05"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_l04"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L04"
 Level = 92
 [[VRFW.Chain.Tile.Drop]]  # «Zigzag Spark» (a usual drop of the same game)
-Item = "who00080"
+Item = "VR.Technique.Zigzag_Spark"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Iron Wall» (a usual drop of the same game)
-Item = "whd00620"
+Item = "VR.Technique.Iron_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Stone Prison» (a usual drop of the same game)
-Item = "whd00670"
+Item = "VR.Technique.Stone_Prison"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Freeze Shot» (a usual drop of the same game)
-Item = "whs00200"
+Item = "VR.Technique.Freeze_Shot"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Ignited Steal» (a usual drop of the same game)
-Item = "whd00480"
+Item = "VR.Technique.Ignited_Steal"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gungnir» (a usual drop of the same game)
-Item = "whs00650"
+Item = "VR.Technique.Gungnir"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -368,22 +371,22 @@ Links = ["u06"]
 Team = "tm_cro_legend_ie1_07"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
-Item = "whk00140"
+Item = "VR.Technique.Whirlwind"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Warp Space» (a move this team plays)
-Item = "whk00050"
+Item = "VR.Technique.Warp_Space"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wood Chopper» (a move this team plays)
-Item = "whk00130"
+Item = "VR.Technique.Wood_Chopper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wormhole» (a move this team plays)
-Item = "whk00410"
+Item = "VR.Technique.Wormhole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flame Dance» (a usual drop of the same game)
-Item = "whd00410"
+Item = "VR.Technique.Flame_Dance"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Defence» (a usual drop of the same game)
-Item = "whd00250"
+Item = "VR.Technique.Clone_Defence"
 Chance = 15
 
   # Upper 6: Tarjeteros (DS tile 10, level 60): VR's legend Tarjeteros (its IE1 roster; the IE2 one is not in VR)
@@ -395,22 +398,22 @@ Links = ["u07"]
 Team = "tm_cro_legend_ie1_03"
 Level = 100
 [[VRFW.Chain.Tile.Drop]]  # «Flurry Dash» (a move this team plays)
-Item = "who00020"
+Item = "VR.Technique.Flurry_Dash"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Needle Hammer» (a move this team plays)
-Item = "whk00730"
+Item = "VR.Technique.Needle_Hammer"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Barrier Reef» (a move this team plays)
-Item = "whk00590"
+Item = "VR.Technique.Barrier_Reef"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fist of Justice» (a move this team plays)
-Item = "whk00440"
+Item = "VR.Technique.Fist_Of_Justice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone» (a usual drop of the same game)
-Item = "whd00070"
+Item = "VR.Technique.Cyclone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Heel Drop» (a usual drop of the same game)
-Item = "who00500"
+Item = "VR.Technique.Heel_Drop"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -421,22 +424,22 @@ Links = ["u08"]
 Team = "tm_cro_legend_IE2_10"
 Level = 105
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00010"
+Item = "VR.Technique.God_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
-Item = "whk00210"
+Item = "VR.Technique.Blazing_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fist of Justice» (a move this team plays)
-Item = "whk00440"
+Item = "VR.Technique.Fist_Of_Justice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Triple Defence» (a move this team plays)
-Item = "whk00080"
+Item = "VR.Technique.Triple_Defence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
-Item = "who00040"
+Item = "VR.Technique.Illusory_Ball"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Photon Crash» (a usual drop of the same game)
-Item = "whd00290"
+Item = "VR.Technique.Photon_Crash"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -446,22 +449,22 @@ Pos = [15, 1]
 Team = "tm_cro_legend_IE2_07"
 Level = 110
 [[VRFW.Chain.Tile.Drop]]  # «Tsunami Wall» (a move this team plays)
-Item = "whk00200"
+Item = "VR.Technique.Tsunami_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
-Item = "whk00170"
+Item = "VR.Technique.Gigant_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Sumo Stomp» (a move this team plays)
-Item = "whd00100"
+Item = "VR.Technique.Sumo_Stomp"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Colosseum Guard» (a move this team plays)
-Item = "whk00620"
+Item = "VR.Technique.Colosseum_Guard"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Scorching Tackle» (a usual drop of the same game)
-Item = "who00070"
+Item = "VR.Technique.Scorching_Tackle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Spinning Cut» (a usual drop of the same game)
-Item = "whd00130"
+Item = "VR.Technique.Spinning_Cut"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -478,25 +481,25 @@ Id = "l05"
 Kind = "match"
 Pos = [4, 3]
 Links = ["l06"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_l05"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L05"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a usual drop of the same game)
-Item = "who00010"
+Item = "VR.Technique.Clone_Faker"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flame Dance» (a usual drop of the same game)
-Item = "whd00410"
+Item = "VR.Technique.Flame_Dance"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shadow Stitch» (a usual drop of the same game)
-Item = "whd00090"
+Item = "VR.Technique.Shadow_Stitch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Heel Drop» (a usual drop of the same game)
-Item = "who00500"
+Item = "VR.Technique.Heel_Drop"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Cyclone» (a usual drop of the same game)
-Item = "whd00070"
+Item = "VR.Technique.Cyclone"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «The Ikaros» (a usual drop of the same game)
-Item = "who00520"
+Item = "VR.Technique.The_Ikaros"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -508,22 +511,22 @@ Team = "tm_cro_legend_ie1_02"
 Level = 90
 Challenge = "VictoryRoadDeluxe.MaxLevel90"
 [[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
-Item = "whk00110"
+Item = "VR.Technique.Toughness_Block"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
-Item = "whk00210"
+Item = "VR.Technique.Blazing_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
-Item = "whk00170"
+Item = "VR.Technique.Gigant_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Table-Turner» (a move this team plays)
-Item = "whk00280"
+Item = "VR.Technique.Table_Turner"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «The Ikaros» (a usual drop of the same game)
-Item = "who00520"
+Item = "VR.Technique.The_Ikaros"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «About Face» (a usual drop of the same game)
-Item = "whd00220"
+Item = "VR.Technique.About_Face"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -534,22 +537,22 @@ Links = ["l08"]
 Team = "tm_cro_legend_ie1_10"
 Level = 98
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
-Item = "whk00010"
+Item = "VR.Technique.God_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
-Item = "whk00030"
+Item = "VR.Technique.Fireball_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
-Item = "whk00210"
+Item = "VR.Technique.Blazing_Knuckle"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (a move this team plays)
-Item = "whk00220"
+Item = "VR.Technique.Majin_The_Hand"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Earthquake» (a usual drop of the same game)
-Item = "whd00040"
+Item = "VR.Technique.Earthquake"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Mole Fake» (a usual drop of the same game)
-Item = "who00170"
+Item = "VR.Technique.Mole_Fake"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -557,25 +560,25 @@ Id = "l08"
 Kind = "match"
 Pos = [2, 4]
 Links = ["l_new2"]
-Team = "VictoryRoadDeluxe.ie2_marytimes_l08"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L08"
 Level = 115
 [[VRFW.Chain.Tile.Drop]]  # «Double Touch» (a usual drop of the same game)
-Item = "who00300"
+Item = "VR.Technique.Double_Touch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Reflect Buster» (a usual drop of the same game)
-Item = "whs00280"
+Item = "VR.Technique.Reflect_Buster"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a usual drop of the same game)
-Item = "whd00020"
+Item = "VR.Technique.Killer_Slide"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Clone Defence» (a usual drop of the same game)
-Item = "whd00250"
+Item = "VR.Technique.Clone_Defence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a usual drop of the same game)
-Item = "whd00210"
+Item = "VR.Technique.Blade_Attack"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Ultra Moon» (a usual drop of the same game)
-Item = "who00630"
+Item = "VR.Technique.Ultra_Moon"
 Chance = 15
 
 [[VRFW.Chain.Tile]]
@@ -585,32 +588,32 @@ Pos = [4, 4]
 Links = ["l_new2"]
     # left out: the S «Handa Shinichi» (a Raimon player)
 [[VRFW.Chain.Tile.Reward]]  # Whale Guard (manual)
-Item = 0xB2BEB853
+Item = "VR.Technique.Whale_Guard"
 
   # Middle 4: Benchers 4 (the IE2 Hakuren coach's route, Lower 5, level 47): appended by plan docs/plans/mods/vrd-chronicle-ie-chains.md (rivals_ie2_marytimes_benchers_4.toml)
 [[VRFW.Chain.Tile]]
 Id = "benchers_4"
 Kind = "match"
 Pos = [12, 3]
-Team = "VictoryRoadDeluxe.ie2_marytimes_benchers_4"
+Team = "VictoryRoadDeluxe.Team.IE2_Marytimes_Benchers_4"
 Level = 87
 [[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (a usual drop of the same game)
-Item = "who00200"
+Item = "VR.Technique.Heavens_Time"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Gravitation» (a usual drop of the same game)
-Item = "whd00300"
+Item = "VR.Technique.Gravitation"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Southern Cross» (a usual drop of the same game)
-Item = "who00430"
+Item = "VR.Technique.Southern_Cross"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Divine Arrows» (a usual drop of the same game)
-Item = "whs00310"
+Item = "VR.Technique.Divine_Arrows"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (a usual drop of the same game)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shooting Star» (a usual drop of the same game)
-Item = "whd00230"
+Item = "VR.Technique.Shooting_Star"
 Chance = 15
 
   # a new lock before the chest u_chest: opens with a rival of another branch (benchers_4)
@@ -657,132 +660,133 @@ Every = { MaxLevel = 90 }
 [[VRFW.MatchChallenge.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.MatchChallenge.embed.add]]
 id = "chronicle_deluxe_mc_max_level_90"
-text.en = "Lv. 90 or lower players only"
-text.es = "Solo jugadores de Nv. 90 o menos"
-text.fr = "Seulement des joueurs de Niv. 90 ou moins"
-text.de = "Nur Spieler bis Lv. 90"
-text.it = "Solo giocatori di Liv. 90 o meno"
-text.pt = "Só jogadores de Nv. 90 ou menos"
-text.ja = "Lv.90以下の選手のみ"
-text.zh_hans = "仅限Lv.90以下球员"
-text.zh_hant = "僅限Lv.90以下球員"
+text = {
+  en = "Lv. 90 or lower players only",
+  es = "Solo jugadores de Nv. 90 o menos",
+  fr = "Seulement des joueurs de Niv. 90 ou moins",
+  de = "Nur Spieler bis Lv. 90",
+  it = "Solo giocatori di Liv. 90 o meno",
+  pt = "Só jogadores de Nv. 90 ou menos",
+  ja = "Lv.90以下の選手のみ",
+  zh_hans = "仅限Lv.90以下球员",
+  zh_hant = "僅限Lv.90以下球員",
+}
 
 # no in-match drops in this chain's matches (the rewards are the chests and the rank rewards above)
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_11"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_12"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_13"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_14"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_15"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_16"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_17"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_18"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie2_coach_routes_19"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 

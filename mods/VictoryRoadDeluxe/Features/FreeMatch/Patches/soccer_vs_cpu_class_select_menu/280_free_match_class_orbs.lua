@@ -1,6 +1,6 @@
 do
   local CARD = VRFW.ids.crc32("vsroute01_21_sub_list")           -- the class cards
-  local CARD_ATLAS = 3795985350     -- #/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx
+  local CARD_ATLAS = VRFW.ids.crc32("#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx")
   local TICK_SLOT = VRFW.ids.crc32("list_icon_state_comp01")
   local TICK_MESH = VRFW.ids.crc32("_list_icon_state_comp01")
   local SET_SPRITE = VRFW.image_spill.SET_SPRITE      -- (layer, atlas, sprite, slot, 0, item)

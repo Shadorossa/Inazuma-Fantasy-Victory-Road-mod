@@ -1,6 +1,5 @@
 type = "VRFW.Transform"
 if_option = "keshin_points"
-schema = 2
 
 # Team keshin summons: one [[aura_rule]] per keshin summoned by several players (how to add one:
 # animations.toml). Arthur and Griffin exist only as a group summon (their aura row plays the multi-seat event,
@@ -11,11 +10,11 @@ schema = 2
 
 # ---------------------------------------------------------------- Griffin (Grifo, wks00300): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00300"  # Griffin (Gryphon)
+aura = "VR.Keshin.Griffin"  # Griffin (Gryphon)
 carriers = 3
 components = [
-    ["wks00330", "wks00020", "wks00030"],  # Pegasus Arc + Lancelot + Maestro
-    ["wks00990", "wks00020", "wks00030"],  # Pegasus Arc R + Lancelot + Maestro
+    ["VR.Keshin.Arch_Pegasus", "VR.Keshin.Lancelot", "VR.Keshin.Maestro"],  # Pegasus Arc + Lancelot + Maestro
+    ["VR.Keshin.Arch_Pegasus_Red", "VR.Keshin.Lancelot", "VR.Keshin.Maestro"],  # Pegasus Arc R + Lancelot + Maestro
 ]
 all_can_use_move = true
 cost = "shared"
@@ -29,9 +28,9 @@ move_event = { from = "ev60_01900", to = "ev60_81900" }  # VictoryRoadDeluxe.fla
 
 # ---------------------------------------------------------------- Arthur (Arturo, wks00240): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00240"  # Arthur
+aura = "VR.Keshin.Arthur"
 carriers = 2
-components = [["wks00290", "wks00280"]]  # Shining Dragon + Dark Exodus
+components = [["VR.Keshin.White_Wyvern", "VR.Keshin.Black_Butcher"]]  # Shining Dragon + Dark Exodus
 all_can_use_move = true
 cost = "shared"
 cost_resource = "VictoryRoadDeluxe.keshin_points"  # each participant's PEG pool of the keshin
@@ -43,11 +42,11 @@ alone_option = "team_keshin_alone"  # row on: a carrier of Arthur itself without
 
 # ---------------------------------------------------------------- Great (Gran Genio, wkk00510): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wkk00510"  # Great
+aura = "VR.Keshin.Great_Genie"
 carriers = 3
 components = [
-    ["wkk00390", "wkk00460", "wkd00370"],  # KingBurnB + Gigadoon + RookB
-    ["wkk00230", "wkk00110", "wkd00210"],  # KingBurnW + Gigantes + RookW
+    ["VR.Keshin.Black_King", "VR.Keshin.Gargantua", "VR.Keshin.Black_Rook"],  # KingBurnB + Gigadoon + RookB
+    ["VR.Keshin.White_King", "VR.Keshin.Gigante", "VR.Keshin.White_Rook"],  # KingBurnW + Gigantes + RookW
 ]
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
@@ -58,9 +57,9 @@ cut_in = "ev80_80510"  # VictoryRoadDeluxe.great_trio (the 3 participants)
 
 # ---------------------------------------------------------------- Saia (wks00080): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00080"  # Saia
+aura = "VR.Keshin.Chione"  # Saia
 carriers = 2
-components = [["wks00120", "wkd00320"]]  # Falco + Tedis
+components = [["VR.Keshin.Thunderbird", "VR.Keshin.Dragoon"]]  # Falco + Tedis
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -70,9 +69,9 @@ cut_in = "ev80_80080"  # VictoryRoadDeluxe.saia_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Neptune (wks00450): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00450"  # Neptune
+aura = "VR.Keshin.Neptune"
 carriers = 2
-components = [["wko00480", "wkk00160"]]  # Maxim + Gareus
+components = [["VR.Keshin.Tachyon", "VR.Keshin.Goliath"]]  # Maxim + Gareus
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -82,9 +81,9 @@ cut_in = "ev80_80450"  # VictoryRoadDeluxe.neptune_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Poseidon (wks00130): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00130"  # Poseidon
+aura = "VR.Keshin.Poseidon"
 carriers = 2
-components = [["wko00090", "wkk00430"]]  # Varius + Baron
+components = [["VR.Keshin.Scramjet", "VR.Keshin.Behemoth"]]  # Varius + Baron
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -94,9 +93,9 @@ cut_in = "ev80_80130"  # VictoryRoadDeluxe.poseidon_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Queen Redia Black (wks00380): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00380"  # QueenRediaB
+aura = "VR.Keshin.Black_Queen"  # QueenRediaB
 carriers = 3
-components = [["wko00340", "wko00340", "wko00340"]]  # 3 x PawnB
+components = [["VR.Keshin.Black_Pawn", "VR.Keshin.Black_Pawn", "VR.Keshin.Black_Pawn"]]  # 3 x PawnB
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -106,9 +105,9 @@ cut_in = "ev80_80380"  # VictoryRoadDeluxe.queen_redia_black_trio (the 3 partici
 
 # ---------------------------------------------------------------- Queen Redia White (wks00220): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00220"  # QueenRediaW
+aura = "VR.Keshin.White_Queen"  # QueenRediaW
 carriers = 3
-components = [["wko00180", "wko00180", "wko00180"]]  # 3 x PawnW
+components = [["VR.Keshin.White_Pawn", "VR.Keshin.White_Pawn", "VR.Keshin.White_Pawn"]]  # 3 x PawnW
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -118,9 +117,9 @@ cut_in = "ev80_80220"  # VictoryRoadDeluxe.queen_redia_white_trio (the 3 partici
 
 # ---------------------------------------------------------------- Dream Uncle (wks00530): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00530"  # DreamUncle
+aura = "VR.Keshin.Sand_Man"  # DreamUncle
 carriers = 2
-components = [["wks00140", "wks00440"]]  # Purim + Phantam
+components = [["VR.Keshin.Trickster", "VR.Keshin.Jester"]]  # Purim + Phantam
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -130,9 +129,9 @@ cut_in = "ev80_80530"  # VictoryRoadDeluxe.dream_uncle_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Gazard (wks00100): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00100"  # Gazard
+aura = "VR.Keshin.Surtr"  # Gazard
 carriers = 3
-components = [["wks00720", "wks00720", "wks00720"]]  # 3 x PlasmaShadowSH
+components = [["VR.Keshin.Plasma_Shadow_Sh", "VR.Keshin.Plasma_Shadow_Sh", "VR.Keshin.Plasma_Shadow_Sh"]]  # 3 x PlasmaShadowSH
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -142,9 +141,9 @@ cut_in = "ev80_80100"  # VictoryRoadDeluxe.gazard_trio (the 3 participants)
 
 # ---------------------------------------------------------------- Metis (wks00870): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00870"  # Metis
+aura = "VR.Keshin.Metis"
 carriers = 2
-components = [["wks00630", "wks00400"]]  # Athena + MegaHawk
+components = [["VR.Keshin.Athene", "VR.Keshin.Firebird"]]  # Athena + MegaHawk
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -154,9 +153,9 @@ cut_in = "ev80_80870"  # VictoryRoadDeluxe.metis_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Asura (wks00860): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wks00860"  # Asura
+aura = "VR.Keshin.Asura"
 carriers = 2
-components = [["wks00610", "wks00310"]]  # Houou + Raven
+components = [["VR.Keshin.Feng_Huang", "VR.Keshin.Corvus"]]  # Houou + Raven
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -166,9 +165,9 @@ cut_in = "ev80_80860"  # VictoryRoadDeluxe.asura_duo (the 2 participants)
 
 # ---------------------------------------------------------------- Arios (wko00930): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wko00930"  # Arios
+aura = "VR.Keshin.Khmet"  # Arios
 carriers = 3
-components = [["wko00721", "wko00721", "wko00721"]]  # 3 x PlasmaShadowOF
+components = [["VR.Keshin.Plasma_Shadow_At", "VR.Keshin.Plasma_Shadow_At", "VR.Keshin.Plasma_Shadow_At"]]  # 3 x PlasmaShadowOF
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -178,9 +177,9 @@ cut_in = "ev80_80935"  # VictoryRoadDeluxe.arios_trio (the 3 participants)
 
 # ---------------------------------------------------------------- Jaggerwock (wkd00710): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wkd00710"  # Jaggerwock
+aura = "VR.Keshin.Jagwarrior"  # Jaggerwock
 carriers = 3
-components = [["wkd00722", "wkd00722", "wkd00722"]]  # 3 x PlasmaShadowDF
+components = [["VR.Keshin.Plasma_Shadow_DF", "VR.Keshin.Plasma_Shadow_DF", "VR.Keshin.Plasma_Shadow_DF"]]  # 3 x PlasmaShadowDF
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -190,9 +189,9 @@ cut_in = "ev80_80710"  # VictoryRoadDeluxe.jaggerwock_trio (the 3 participants)
 
 # ---------------------------------------------------------------- Gyrase (wkk00260): 3 players
 [[VRFW.TransformAuraRule]]
-aura = "wkk00260"  # Gyrase
+aura = "VR.Keshin.Demogorgon"  # Gyrase
 carriers = 3
-components = [["wkk00723", "wkk00723", "wkk00723"]]  # 3 x PlasmaShadowGK
+components = [["VR.Keshin.Plasma_Shadow_GK", "VR.Keshin.Plasma_Shadow_GK", "VR.Keshin.Plasma_Shadow_GK"]]  # 3 x PlasmaShadowGK
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
@@ -202,9 +201,9 @@ cut_in = "ev80_80260"  # VictoryRoadDeluxe.gyrase_trio (the 3 participants)
 
 # ---------------------------------------------------------------- Red Dice (wkk00520): 2 players
 [[VRFW.TransformAuraRule]]
-aura = "wkk00520"  # RedDice
+aura = "VR.Keshin.Serendipity"  # RedDice
 carriers = 2
-components = [["wkk00170", "wkk00490"]]  # Diceman + LastVega
+components = [["VR.Keshin.Lot", "VR.Keshin.Las_Vega"]]  # Diceman + LastVega
 solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"

@@ -1,13 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Boss type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Boss"
-label = "Bosses and special rivals"
-label_es = "Jefes y rivales especiales"
-doc = "The special rivals, elite and gate fights of a run and when they appear."
-doc_es = "Los rivales especiales y los combates de élite y de puerta de una partida, y cuándo aparecen."
+label = {
+  en = "Bosses and special rivals",
+  es = "Jefes y rivales especiales",
+}
+doc = {
+  en = "The special rivals, elite and gate fights of a run and when they appear.",
+  es = "Los rivales especiales y los combates de élite y de puerta de una partida, y cuándo aparecen.",
+}
 
 [add.entry.Boss]
 entry_table = "boss"
@@ -52,7 +55,6 @@ minor = { type = "strings" }
 entry_table = "special"
 id = { type = "name", required = true }
 team = { type = "string", required = true, ref = "team" }
-rival = { type = "string", required = true }
 emblem = { type = "int", required = true }
 roles = { type = "strings", required = true }
 tags = { type = "strings", required = true }
@@ -62,7 +64,8 @@ level_bonus = { type = "int" }
 rules = { type = "string", required = true }
 source = { type = "string", required = true }
 stadium = { type = "int" }
-requires_defeated = { type = "strings" }
+requires_defeated = { type = "strings", doc = "row names (inarogue_boss_<special id> or a match row) that must be beaten first" }
+same_as = { type = "strings", doc = "the match rows of the same team: they count as this boss for requires_defeated and lock with it" }
 
 [add.entry.File]
 file_root = true

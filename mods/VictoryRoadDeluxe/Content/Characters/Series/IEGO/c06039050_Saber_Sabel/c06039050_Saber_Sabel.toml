@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Saber_Sabel"
+tags = ["veteran", "captain"]
+
+[edit.model]
+colours = { hair = "#790123", face = "#F1B67C", iris = "#628BAB", skin = "#F1B67C" }
+
+[edit.param]
+stats = { kick = 228, control = 223, technique = 203, pressure = 234, physical = 216, intelligence = 328, agility = 194, freedom = 178 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = 1,
+  "VR.Technique.Doomsword_Slash" = 10,
+  "VR.Technique.Pyroclastic" = 26,
+  "VR.Technique.Supernatural_Strike" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Captain's Armband",
+  es = "Brazalete de capitán",
+  fr = "Brassard de capitaine",
+  de = "Kapitänsbinde",
+  it = "Fascia da capitano",
+  pt = "Braçadeira de capitão",
+  ja = "キャプテンマーク",
+  zh_hans = "队长袖标",
+  zh_hant = "隊長袖標",
+}
+effects = { tension_cost = "-3%", to = "team" }

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 2
-roster = "exact"
 name = "Sumokas esmirriados"
-[[add.member]]
-card = "c01003060"
-loadout = 0  # Den Hidden · GK
-[[add.member]]
-card = "c01007200"
-loadout = 0  # Al Urgy · DF
-[[add.member]]
-card = "c11710100"
-loadout = 0  # Coco Lajoie · DF
-[[add.member]]
-card = "c01004450"
-loadout = 0  # Alfonse Way · MF
-[[add.member]]
-card = "c01003600"
-loadout = 0  # Jay Archer · FW
+members = [
+  { card = "VR.Character.Den_Hidden", techniques = "own" },
+  { card = "VR.Character.Al_Urgy", techniques = "own" },
+  { card = "VR.Character.Coco_Lajoie", techniques = "own" },
+  { card = "VR.Character.Alfonse_Way", techniques = "own" },
+  { card = "VR.Character.Jay_Archer", techniques = "own" },
+]

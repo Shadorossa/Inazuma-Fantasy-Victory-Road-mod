@@ -1,103 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go1_1000_bb"
 name_text = "alpine"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s35g001b"
+stadium_fallback = "VR.Stadium.Ice_Palace_Arena_2"
 stadium_image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s35g001b", image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx", image_name = "ev_ch_s35g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go1_1000"]
-roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Ice_Palace_Arena_2", image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx", image_name = "ev_ch_s35g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Alpine"]
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "go1_1000_kit"
-emblem = "em040010"
-tactics = ["wht30180", "wht30050", "wht30200"]
+emblem = "VR.Crest.Alpine_Go"
+tactics = ["VR.Technique.Absolute_Barrier", "VR.Technique.Absolute_Knights", "VR.Technique.Upsy_Daisy"]
 skills = []
-stadium = "s35g001b"
-
-[[add.member]]
-card = "c04002010"
-captain = true
-moves = { whk00790 = 1, whk00860 = 1, whk00140 = 1, whk00150 = 1 }  # Crystal Barrier, All-Star, Whirlwind, Rocket Kobushi
-
-[[add.member]]
-card = "c04002020"
-moves = { whd00240 = 1, whd00750 = 1, whd00020 = 1, whd00910 = 1 }  # Land of Ice, Whirlpool, Killer Slide, Wall of Atlantis
-
-[[add.member]]
-slot = 4
-card = "c04002030"
-number = 3
-moves = { whd00240 = 1, who00590 = 1, whs02090 = 1 }  # Land of Ice, Air Ride, Accelerator Gears
-
-[[add.member]]
-slot = 3
-card = "c04002040"
-moves = { whd00240 = 1, who00960 = 1, whd01140 = 1, who00750 = 1 }  # Land of Ice, Guided Collide, Particle Accelerator, Frosticle
-
-[[add.member]]
-slot = 2
-card = "c04002050"
-number = 5
-moves = { whd00240 = 1, who00940 = 1, who00590 = 1, whs00440 = 1, wkd00420 = 1 }  # Land of Ice, Spin Out, Air Ride, Eternal Blizzard, Berserker
-
-[[add.member]]
-slot = 9
-card = "c04002060"
-number = 6
-moves = { who00750 = 1, whd00240 = 1, whs00930 = 1, who00020 = 1, wko00180 = 1 }  # Frosticle, Land of Ice, Northern Impact, Flurry Dash, White Pawn
-
-[[add.member]]
-slot = 6
-card = "c04002070"
-moves = { who00750 = 1, whs01590 = 1, whd01140 = 1 }  # Frosticle, Will-o'-the-Wisp Shot, Particle Accelerator
-
-[[add.member]]
-card = "c04002080"
-moves = { who00750 = 1, whs00440 = 1, who00740 = 1, whs00600 = 1 }  # Frosticle, Eternal Blizzard, Easy Breezy, Legendary Wolf
-
-[[add.member]]
-slot = 10
-card = "c04002090"
-number = 9
-moves = { who00750 = 1, whs01950 = 1, whd00800 = 1, whs00440 = 1 }  # Frosticle, Spin Meister, Killer Whale, Eternal Blizzard
-
-[[add.member]]
-slot = 8
-card = "c04002100"
-number = 10
-moves = { whs01710 = 1, who00750 = 1, whs02670 = 1, whs00440 = 1, wks00080 = 1 }  # Snowstorm Leopard, Frosticle, Black Dawn, Eternal Blizzard, Chione
-
-[[add.member]]
-slot = 5
-card = "c04002110"
-number = 11
-moves = { whs00440 = 1, whd00240 = 1, whs00600 = 1 }  # Eternal Blizzard, Land of Ice, Legendary Wolf
-
-[[add.member]]
-slot = 11
-card = "c04002120"
-moves = { who00760 = 1, whk01070 = 1, whk01230 = 1 }  # Boomerang Bluff, Jumping Whack, Sand Blaster
-
-[[add.member]]
-card = "c04002130"
-moves = { who00750 = 1, whd00970 = 1, whd00780 = 1 }  # Frosticle, Fractal Repeller, Cyclone Sprint
-
-[[add.member]]
-card = "c04002140"
-moves = { who00750 = 1, whs02510 = 1, whd01120 = 1, whd01140 = 1 }  # Frosticle, Gold Rush, Skytree Hop, Particle Accelerator
-
-[[add.member]]
-card = "c04002150"
-moves = { whd00130 = 1, who00750 = 1, whd00720 = 1, whs00600 = 1 }  # Spinning Cut, Frosticle, Mystifying Mist, Legendary Wolf
-
-[[add.member]]
-slot = 19
-card = "c11804060"
-number = 0
+stadium = "VR.Stadium.Ice_Palace_Arena_2"
+captain = "VR.Character.Wolfe_Whyte"
+members = [
+  { card = "VR.Character.Wolfe_Whyte", techniques = { "VR.Technique.Crystal_Barrier" = 1, "VR.Technique.All_Star" = 1, "VR.Technique.Whirlwind" = 1, "VR.Technique.Rocket_Kobushi" = 1 } },
+  { card = "VR.Character.Sascha_Kotch", techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Whirlpool" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Wall_Of_Atlantis" = 1 } },
+  { card = "VR.Character.Guy_L_Acier", slot = 4, number = 3, techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Accelerator_Gears" = 1 } },
+  { card = "VR.Character.Matther_Horne", slot = 3, techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Guided_Collide" = 1, "VR.Technique.Particle_Accelerator" = 1, "VR.Technique.Frosticle" = 1 } },
+  { card = "VR.Character.Iggie_Loo@GO1", slot = 2, number = 5, techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Spin_Out" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Keshin.Berserker" = 1 } },
+  { card = "VR.Character.Bob_Sled@GO1", slot = 9, number = 6, techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Flurry_Dash" = 1, "VR.Keshin.White_Pawn" = 1 } },
+  { card = "VR.Character.Blain_Chills", slot = 6, techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Particle_Accelerator" = 1 } },
+  { card = "VR.Character.Art_Tundra", techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Easy_Breezy" = 1, "VR.Technique.Legendary_Wolf" = 1 } },
+  { card = "VR.Character.Borel_Aurora", slot = 10, number = 9, techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Spin_Meister" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Technique.Eternal_Blizzard" = 1 } },
+  { card = "VR.Character.Njord_Snio@GO1", slot = 8, number = 10, techniques = { "VR.Technique.Snowstorm_Leopard" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.Black_Dawn" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Keshin.Chione" = 1 } },
+  { card = "VR.Character.Yule_Hoarfrost", slot = 5, number = 11, techniques = { "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Legendary_Wolf" = 1 } },
+  { card = "VR.Character.Suno_Aisu", slot = 11, techniques = { "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Jumping_Whack" = 1, "VR.Technique.Sand_Blaster" = 1 } },
+  { card = "VR.Character.Himesh_Himalaya", techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Blake_Wintry", techniques = { "VR.Technique.Frosticle" = 1, "VR.Technique.Gold_Rush" = 1, "VR.Technique.Skytree_Hop" = 1, "VR.Technique.Particle_Accelerator" = 1 } },
+  { card = "VR.Character.Fritz_Brisk", techniques = { "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.Mystifying_Mist" = 1, "VR.Technique.Legendary_Wolf" = 1 } },
+  { card = "VR.Character.Wilder_Bigfoot", slot = 19, number = 0 },
+]

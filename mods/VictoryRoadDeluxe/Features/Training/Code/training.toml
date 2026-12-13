@@ -1,6 +1,5 @@
 type = "VRFW.Game.Code"
 # The player training: its commands (Features/Training/Scripts/training.lua) and the trained points in the match copies.
-schema = 2
 
 # ------------------------------------------------------------------------------------------------ commands
 
@@ -58,7 +57,7 @@ name = "CMND_VICTORYROADDELUXE_TRAINING_POINTS"
 handler = "VictoryRoadDeluxe.Training.Points"
 needs = ["Chara.HumanGetLevel"]
 
-# (handle, split "d0,...,d8", position | 0) -> true | false, reason: committed as the training does; a split the card cannot hold now is refused
+# (handle, split "d0,...,d8", position | 0) -> true | false, reason: committed as the training does; a split the card cannot hold now is fitted to him first
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_TRAINING_WRITE"
 handler = "VictoryRoadDeluxe.Training.Write"
@@ -80,7 +79,7 @@ key = "VictoryRoadDeluxe.training_active"
 [[VRFW.Formula]]
 name = "VictoryRoadDeluxe.TrainedPoint"
 parameters = ["H", "I"]
-value = "[record(H) + 0x24 + I * 4]:i32"
+value = "[record(H) + CharaData.TrainedPoints + I * 4]:i32"
 
 # A match stat V with D added, kept between 1 and the stat curve's highest value.
 [[VRFW.Formula]]
@@ -96,7 +95,7 @@ kind = "training"
 when = [
   { state = "VictoryRoadDeluxe.training_active", equals = 1 },
   { value = "mask(args[2], 0xF000)", not = 0 },
-  { value = ["[record(args[2]) + 0x4]:u32"], in_table = "VRFW/VRFW.CharaStats.Card" },  # the card id his record holds (CharaData +0x4)
+  { value = ["[record(args[2]) + CharaData.Card]"], in_table = "VRFW/VRFW.CharaStats.Card" },  # the card id his record holds
 ]
 stat = "VictoryRoadDeluxe.TrainedStat(args[4], VictoryRoadDeluxe.TrainedPoint(args[2], i))"
 

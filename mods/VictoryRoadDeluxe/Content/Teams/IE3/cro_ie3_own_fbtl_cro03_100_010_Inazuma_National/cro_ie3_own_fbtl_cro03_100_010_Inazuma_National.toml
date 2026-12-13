@@ -1,110 +1,24 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "pltm_cro_ie3_10"
-key = "evt_te_175184"
-
-[[edit]]
-id = "cro_ie3_own_fbtl_cro03_100_010"
-
-[[edit.member]]  # Lv 115 (retail 23)
-patch = true
-level_offset = 2
-moves = { whk00010 = 1, whk00440 = 1, whs00910 = 1, whk00510 = 1, whk00500 = 1, whk00550 = 200 }  # God Hand, Fist of Justice, Megaton Head, Hammer of Fury, Dimensional Hand, God Catch
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { whs00460 = 1, whd00130 = 1, whs00990 = 1, whs01160 = 1 }  # Tsunami Boost, Spinning Cut, The Typhoon, The Tube
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00010 = 1, whd00680 = 1 }  # The Wall, The Mountain
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { whd00640 = 1 }  # Vac Attack
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { who00020 = 1, whs00370 = 1, who00530 = 1, whs01000 = 1, whs01120 = 1 }  # Flurry Dash, Fire Rooster, Wind God's Dance, Whirlwind Drop, The Hurricane
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00020 = 1, who00480 = 1 }  # Killer Slide, Field of Force
-
-[[edit.member]]  # Lv 115 (retail 23)
-patch = true
-level_offset = 2
-moves = { whs00400 = 1, whs00380 = 1, whs00770 = 1, who00040 = 1, whs01050 = 1 }  # Emperor Penguin No. 2, Inazuma Break, Twin Boost F, Illusory Ball, Emperor Penguin No. 3
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { whd00020 = 1, who00010 = 1 }  # Killer Slide, Clone Faker
-
-[[edit.member]]  # Lv 115 (retail 23)
-patch = true
-level_offset = 2
-moves = { whs00510 = 1, whd00290 = 1, whs01100 = 200, whs01430 = 200, whs01110 = 200 }  # Meteor Blade, Photon Crash, The Dawn, Celestial Smash, Big Bang
-
-[[edit.member]]  # Lv 115 (retail 23)
-patch = true
-level_offset = 2
-moves = { whs00030 = 1, who00070 = 1, whs00450 = 1, whs00950 = 1, whs01180 = 1, whs01230 = 1 }  # Fire Tornado, Scorching Tackle, Fireball Storm, Cross Fire, Fireball Screw, Grand Fire
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whs00060 = 1, whs00830 = 1, whs01030 = 1 }  # Dragon Crash, Wyvern Crash, Dragon Slayer
-
-[[edit.member]]  # Lv 115 (retail 23)
-patch = true
-level_offset = 2
-moves = { whd00240 = 1, whs00440 = 1, whs00600 = 1, whd00550 = 1 }  # Land of Ice, Eternal Blizzard, Legendary Wolf, Snow Angel
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { whd00500 = 1 }  # Whirlwind Force
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whs00960 = 1, whs01020 = 1, whs01040 = 1, who00300 = 1 }  # Tiger Drive, Tiger Storm, Gladius Arch, Double Touch
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whd00360 = 1, whs01010 = 1, whd00210 = 200 }  # Super Sumo Stomp, Thunder Beast, Blade Attack
-
-[[edit.member]]  # Lv 114 (retail 22)
-patch = true
-level_offset = 1
-moves = { whk00480 = 1, whk00470 = 1, whk00240 = 1, whk00540 = 1 }  # God Hand, Majin the Hand, Mugen the Hand, Fiend Hand
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { rho10050 = 1, who00040 = 1, whd00130 = 1, who00480 = 200, whs00470 = 200, wap01004 = 200 }  # Feint Dash, Illusory Ball, Spinning Cut, Field of Force, Death Zone 2, Elemental Catalyst
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { rhk10030 = 1, whk00010 = 1, whk00210 = 1, whk00440 = 200, whk00080 = 200, wap01002 = 200 }  # Mighty Save, God Hand, Blazing Knuckle, Fist of Justice, Triple Defence, Keeper's Grit
-
-[[edit.member]]  # Lv 113 (retail 21)
-patch = true
-level_offset = 0
-moves = { rho10030 = 1, who00330 = 1, whd00550 = 1, whs00050 = 200, whs00600 = 200, wap01003 = 200 }  # Heel Flick, Prima Donna, Snow Angel, Inazuma-1, Legendary Wolf, Ironclad Guardian
+based_on = "VR.Team.Inazuma_National_9"
+changes = [
+  { card = "VR.Character.Mark_Evans@IE1", level = "+2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Fist_Of_Justice" = 1, "VR.Technique.Megaton_Head" = 1, "VR.Technique.Hammer_Of_Fury" = 1, "VR.Technique.Dimensional_Hand" = 1, "VR.Technique.God_Catch" = 200 } },  # Lv 115 (retail 23)
+  { card = "VR.Character.Hurley_Kane@IE2", level = "+0", techniques = { "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.The_Typhoon" = 1, "VR.Technique.The_Tube" = 1 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Jack_Wallside@IE1", level = "+1", techniques = { "VR.Technique.The_Wall" = 1, "VR.Technique.The_Mountain" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Archer_Hawkins@IE3", level = "+0", techniques = { "VR.Technique.Vac_Attack" = 1 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Nathan_Swift@IE1", level = "+1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.Whirlwind_Drop" = 1, "VR.Technique.The_Hurricane" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Caleb_Stonewall@IE3", level = "+1", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Field_Of_Force" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Jude_Sharp@IE1", level = "+2", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Inazuma_Break" = 1, "VR.Technique.Twin_Boost_F" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1 } },  # Lv 115 (retail 23)
+  { card = "VR.Character.David_Samford@IE1", level = "+0", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Clone_Faker" = 1 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Xavier_Foster@IE3", level = "+2", techniques = { "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Photon_Crash" = 1, "VR.Technique.The_Dawn" = 200, "VR.Technique.Celestial_Smash" = 200, "VR.Technique.Big_Bang" = 200 } },  # Lv 115 (retail 23)
+  { card = "VR.Character.Axel_Blaze@IE1", level = "+2", techniques = { "VR.Technique.Fire_Tornado" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Fireball_Storm" = 1, "VR.Technique.Cross_Fire" = 1, "VR.Technique.Fireball_Screw" = 1, "VR.Technique.Grand_Fire" = 1 } },  # Lv 115 (retail 23)
+  { card = "VR.Character.Kevin_Dragonfly@IE1", level = "+1", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Dragon_Slayer" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Shawn_Froste@IE2_3", level = "+2", techniques = { "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Legendary_Wolf" = 1, "VR.Technique.Snow_Angel" = 1 } },  # Lv 115 (retail 23)
+  { card = "VR.Character.Scott_Banyan@IE2", level = "+0", techniques = { "VR.Technique.Whirlwind_Force" = 1 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Austin_Hobbes@IE3", level = "+1", techniques = { "VR.Technique.Tiger_Drive" = 1, "VR.Technique.Tiger_Storm" = 1, "VR.Technique.Gladius_Arch" = 1, "VR.Technique.Double_Touch" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Thor_Stoutberg", level = "+1", techniques = { "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Thunder_Beast" = 1, "VR.Technique.Blade_Attack" = 200 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Darren_Lachance@IE2", level = "+1", techniques = { "VR.Technique.God_Hand_Forest" = 1, "VR.Technique.Majin_The_Hand_Forest" = 1, "VR.Technique.Mugen_The_Hand" = 1, "VR.Technique.Fiend_Hand" = 1 } },  # Lv 114 (retail 22)
+  { card = "VR.Character.Celia_Hills@IE1", level = "+0", techniques = { "VR.Technique.Feint_Dash" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spinning_Cut" = 1, "VR.Technique.Field_Of_Force" = 200, "VR.Technique.Death_Zone_2" = 200, "VR.Awakening.Elemental_Catalyst" = 200 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Silvia_Woods@IE1", level = "+0", techniques = { "VR.Technique.Mighty_Save" = 1, "VR.Technique.God_Hand" = 1, "VR.Technique.Blazing_Knuckle" = 1, "VR.Technique.Fist_Of_Justice" = 200, "VR.Technique.Triple_Defence" = 200, "VR.Awakening.Keepers_Grit" = 200 } },  # Lv 113 (retail 21)
+  { card = "VR.Character.Camellia_Travis@IE3", level = "+0", techniques = { "VR.Technique.Heel_Flick" = 1, "VR.Technique.Prima_Donna" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Technique.Inazuma_1" = 200, "VR.Technique.Legendary_Wolf" = 200, "VR.Awakening.Ironclad_Guardian" = 200 } },  # Lv 113 (retail 21)
+]

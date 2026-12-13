@@ -1,16 +1,15 @@
 -- lua_patch.scope: every (registers watched flags at load)
 
--- Passion Day (the PassionDay folders (`<kind>/PassionDay/`)): its «Información» banner flag (Menus/NewsEntries/passion_day.toml) is kept on while today is the day [config.passion_day] schedules.
+-- Passion Day (the PassionDay folders (`<kind>/PassionDay/`)): its «Información» banner flag (Features/PassionDay/passion_day.toml) is kept on while today is the day [config.passion_day] schedules.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.passion_day_news == nil then
   local P = {
     CONFIG = "passion_day.",                          -- the [config.passion_day] keys: rule, seed
-    FLAG = "VictoryRoadDeluxe.PassionDay",            -- the banner flag (Framework/Flags/passion_day.toml)
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,
+    FLAG = "VictoryRoadDeluxe.PassionDay",            -- the banner flag (Features/PassionDay/passion_day.toml)
   }
 
   local function config_value(key)
-    return VRFW.host.command(P.CONFIG_GET, "VictoryRoadDeluxe", P.CONFIG .. key)
+    return VRFW.host.config_or_warn("VictoryRoadDeluxe", P.CONFIG .. key)
   end
 
   -- { [banner flag] = today is the Passion Day }.

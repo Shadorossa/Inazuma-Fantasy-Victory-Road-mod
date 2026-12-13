@@ -1,76 +1,21 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_orion_1200"
-key = "evt_te_436571"
-
-[[edit]]  # fbtl_cro08_110_010: retail Lv 36 + 42
-id = "cro_orion_story_fbtl_cro08_110_010"
-
-[[edit.member]]  # retail Lv 38 + 42
-patch = true
-moves = { whs00200 = 43, whk01570 = 43, whk00270 = 43, whk00610 = 131, whk00790 = 136 }  # Freeze Shot, Pinch and Save, Aurora Curtain, Galatyn, Crystal Barrier
-
-[[edit.member]]  # retail Lv 36 + 42
-patch = true
-moves = { whd00790 = 43, whd00010 = 131, who00290 = 136 }  # Ozone Flayer, The Wall, Aurora Dribble
-
-[[edit.member]]  # retail Lv 38 + 42
-patch = true
-moves = { whd00040 = 43, whd00010 = 131, who00290 = 136 }  # Earthquake, The Wall, Aurora Dribble
-
-[[edit.member]]  # retail Lv 37 + 42
-patch = true
-moves = { whd00790 = 43, whd00520 = 131, who00290 = 136 }  # Ozone Flayer, Frozen Steal, Aurora Dribble
-
-[[edit.member]]  # retail Lv 38 + 42
-patch = true
-moves = ["who00370", "whd00720", "who00370", "whs00200"]
-levels = [43, 126, 131, 136]
-
-[[edit.member]]  # retail Lv 38 + 42
-patch = true
-moves = { who00730 = 43, whd00550 = 126, whd00520 = 131 }  # Hey Presto, Snow Angel, Frozen Steal
-
-[[edit.member]]  # retail Lv 36 + 42
-patch = true
-moves = { who00730 = 43, whd00550 = 126, whd00720 = 131 }  # Hey Presto, Snow Angel, Mystifying Mist
-
-[[edit.member]]  # retail Lv 38 + 42
-patch = true
-moves = { whk01570 = 43, whk00270 = 43, who00370 = 43, whd00550 = 126, whs00300 = 131 }  # Pinch and Save, Aurora Curtain, Lightning Bolt, Snow Angel, Shine Drive
-
-[[edit.member]]  # retail Lv 39 + 42
-patch = true
-moves = { whs03150 = 43, who00290 = 126, whs00930 = 131, whd00720 = 136 }  # Regal Eagle, Aurora Dribble, Northern Impact, Mystifying Mist
-
-[[edit.member]]  # retail Lv 39 + 42
-patch = true
-moves = { whs03040 = 43, whs02760 = 43, who01400 = 43, whs00190 = 131, who00560 = 136 }  # Divine Drive, Golden Gull, Flash Dash, Spiral Shot, Super Elastico
-
-[[edit.member]]  # retail Lv 39 + 42
-patch = true
-moves = { whs03040 = 43, who00370 = 43, whs03150 = 43, whs00930 = 131, who00750 = 136 }  # Divine Drive, Lightning Bolt, Regal Eagle, Northern Impact, Frosticle
-
-[[edit.member]]  # retail Lv 37 + 42
-patch = true
-moves = { who00370 = 43, whd00720 = 126, whs00190 = 131 }  # Lightning Bolt, Mystifying Mist, Spiral Shot
-
-[[edit.member]]  # retail Lv 37 + 42
-patch = true
-moves = { whd00050 = 43, whd00520 = 131, who00290 = 136 }  # Quick Draw, Frozen Steal, Aurora Dribble
-
-[[edit.member]]  # retail Lv 36 + 42
-patch = true
-moves = { whd00790 = 43, whd00520 = 131, who00290 = 136 }  # Ozone Flayer, Frozen Steal, Aurora Dribble
-
-[[edit.member]]  # retail Lv 36 + 42
-patch = true
-moves = { who00370 = 43, whd00720 = 126, whs00190 = 131 }  # Lightning Bolt, Mystifying Mist, Spiral Shot
+# fbtl_cro08_110_010: retail Lv 36 + 42
+based_on = "VR.Team.Pitch_Perfectionists_2"
+changes = [
+  { card = "VR.Character.Yuri_Dolchin", techniques = { "VR.Technique.Freeze_Shot" = 43, "VR.Technique.Pinch_And_Save" = 43, "VR.Technique.Aurora_Curtain" = 43, "VR.Technique.Galatyn" = 131, "VR.Technique.Crystal_Barrier" = 136 } },  # retail Lv 38 + 42
+  { card = "VR.Character.Konstantin_Furyozov", techniques = { "VR.Technique.Ozone_Flayer" = 43, "VR.Technique.The_Wall" = 131, "VR.Technique.Aurora_Dribble" = 136 } },  # retail Lv 36 + 42
+  { card = "VR.Character.Anton_Kolosalyov", techniques = { "VR.Technique.Earthquake" = 43, "VR.Technique.The_Wall" = 131, "VR.Technique.Aurora_Dribble" = 136 } },  # retail Lv 38 + 42
+  { card = "VR.Character.Mikhail_Vivachev", techniques = { "VR.Technique.Ozone_Flayer" = 43, "VR.Technique.Frozen_Steal" = 131, "VR.Technique.Aurora_Dribble" = 136 } },  # retail Lv 37 + 42
+  { card = "VR.Character.Molev_Misterioski", techniques = [{ "VR.Technique.Lightning_Bolt" = 43 }, { "VR.Technique.Mystifying_Mist" = 126 }, { "VR.Technique.Lightning_Bolt" = 131 }, { "VR.Technique.Freeze_Shot" = 136 }] },  # retail Lv 38 + 42
+  { card = "VR.Character.Dmitri_Pianov", techniques = { "VR.Technique.Hey_Presto" = 43, "VR.Technique.Snow_Angel" = 126, "VR.Technique.Frozen_Steal" = 131 } },  # retail Lv 38 + 42
+  { card = "VR.Character.Nikolai_Glisanderov", techniques = { "VR.Technique.Hey_Presto" = 43, "VR.Technique.Snow_Angel" = 126, "VR.Technique.Mystifying_Mist" = 131 } },  # retail Lv 36 + 42
+  { card = "VR.Character.Gregory_Fortin", techniques = { "VR.Technique.Pinch_And_Save" = 43, "VR.Technique.Aurora_Curtain" = 43, "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Snow_Angel" = 126, "VR.Technique.Shine_Drive" = 131 } },  # retail Lv 38 + 42
+  { card = "VR.Character.Oleg_Animatov", techniques = { "VR.Technique.Regal_Eagle" = 43, "VR.Technique.Aurora_Dribble" = 126, "VR.Technique.Northern_Impact" = 131, "VR.Technique.Mystifying_Mist" = 136 } },  # retail Lv 39 + 42
+  { card = "VR.Character.Martemeli_Prestov@Orion", techniques = { "VR.Technique.Divine_Drive" = 43, "VR.Technique.Golden_Gull" = 43, "VR.Technique.Flash_Dash" = 43, "VR.Technique.Spiral_Shot" = 131, "VR.Technique.Super_Elastico" = 136 } },  # retail Lv 39 + 42
+  { card = "VR.Character.Alexander_Allegrov@Orion", techniques = { "VR.Technique.Divine_Drive" = 43, "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Regal_Eagle" = 43, "VR.Technique.Northern_Impact" = 131, "VR.Technique.Frosticle" = 136 } },  # retail Lv 39 + 42
+  { card = "VR.Character.Igor_Pitsikatov", techniques = { "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Mystifying_Mist" = 126, "VR.Technique.Spiral_Shot" = 131 } },  # retail Lv 37 + 42
+  { card = "VR.Character.Boris_Kaprichyov", techniques = { "VR.Technique.Quick_Draw" = 43, "VR.Technique.Frozen_Steal" = 131, "VR.Technique.Aurora_Dribble" = 136 } },  # retail Lv 37 + 42
+  { card = "VR.Character.Leonid_Largov", techniques = { "VR.Technique.Ozone_Flayer" = 43, "VR.Technique.Frozen_Steal" = 131, "VR.Technique.Aurora_Dribble" = 136 } },  # retail Lv 36 + 42
+  { card = "VR.Character.Marat_Stakatov", techniques = { "VR.Technique.Lightning_Bolt" = 43, "VR.Technique.Mystifying_Mist" = 126, "VR.Technique.Spiral_Shot" = 131 } },  # retail Lv 36 + 42
+]

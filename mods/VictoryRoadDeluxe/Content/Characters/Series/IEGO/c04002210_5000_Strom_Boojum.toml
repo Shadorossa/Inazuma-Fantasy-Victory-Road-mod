@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · mountain
 [[edit]]
-id = "c04002210_5000"  # Strom Boojum
+id = "VR.Character.Strom_Boojum@GO1_2"
 
-moves = [
-  { move = "whk00770", level = 1 },                         # Close Counter
-  { move = "whk00170", level = 30 },                        # Gigant Wall
-  { move = "whk00020", level = 38 },                        # Power Shield
-  { move = "whk00750", level = 58 },                        # Fingers of Gaia
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00430", level = 1 },                         # Behemoth
-]
+[edit.model]
+colours = { hair = "#76721B", face = "#F1B67B", iris = "#91222A", skin = "#F1B67A" }
 
-[[edit.cards]]
-id = "c04002210_5000"  # GK/MF · mountain
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 213, control = 176, technique = 198, pressure = 189, physical = 257, intelligence = 151, agility = 267, freedom = 109 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c04002210_5000"
-hair = "#76721B"
-face = "#F1B67B"
-iris = "#91222A"
-skin = "#F1B67A"
+[edit.skills]
+techniques = {
+  "VR.Technique.Close_Counter" = 1,
+  "VR.Technique.Gigant_Wall" = 30,
+  "VR.Technique.Power_Shield" = 38,
+  "VR.Technique.Fingers_Of_Gaia" = 58,
+}
+spirit = { "VR.Keshin.Behemoth" = 1 }

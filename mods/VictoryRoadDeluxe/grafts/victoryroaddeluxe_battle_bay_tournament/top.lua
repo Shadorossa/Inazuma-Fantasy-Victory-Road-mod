@@ -58,7 +58,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_open_grid_as_campaign()
 end
 VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT = @crc:CMND_VRFW_RULE_ENGINE_SELECT@
 VictoryRoadDeluxe.battle_bay_tournament.RULE_STATE = @crc:CMND_VRFW_RULE_ENGINE_STATE@
-VictoryRoadDeluxe.battle_bay_tournament.ROW_CAMPAIGN = 4154438766
+VictoryRoadDeluxe.battle_bay_tournament.ROW_CAMPAIGN = @crc:bb_stadium_campaign_top_menu@
 VictoryRoadDeluxe.battle_bay_tournament.LIST_MID = @crc:mainmenu90_11_list_item_middle@
 VictoryRoadDeluxe.battle_bay_tournament.LIST_SMALL = @crc:mainmenu90_12_list_item_small@
 VictoryRoadDeluxe.battle_bay_tournament.TOP = @crc:bb_stadium_top_menu@

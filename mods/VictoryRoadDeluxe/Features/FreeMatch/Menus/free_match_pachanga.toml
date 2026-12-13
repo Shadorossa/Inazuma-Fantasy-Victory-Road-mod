@@ -1,14 +1,13 @@
 type = "VRFW.Menu"
 read_order = "Chronicle"
-schema = 2
 # Victory Road Deluxe, Chronicle part: Select (CMD_FUNC2, Tab on the keyboard; free on this menu) switches the free match list between
 # Match and Pachanga (assets\lua\soccer_vs_cpu_list_menu\300_free_match_pachanga.lua).
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
 add_commands = [
-  { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = 0x48115DEA },   # chronicle_deluxe_free_match_mode
-  { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = 0x48115DEA },
+  { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
+  { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
 ]
 
 # The retail 5-a-side pitch of the team dock, for the team panel in Pachanga mode. The layer keeps the retail name: the
@@ -37,7 +36,7 @@ translate = [1366.0, -615.0, 0.0]
 name = "chronicle_deluxe_cpu_team_formation"
 from = "mainmenu90_34_cpu_team_formation"
 keep_name = true
-add = [{ block = "CMenuAttachLocator", parameter = "NullLayerName", values = [-776856363, 1626536010, -776856363, 0] }]
+add = [{ block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["mainmenu04_10_formation_base", "_pos_atc_chronicle_deluxe_pachanga_field", "mainmenu04_10_formation_base", 0] }]
 
 [[VRFW.MenuRedirect]]
 object = "mainmenu90_34_cpu_team_formation"

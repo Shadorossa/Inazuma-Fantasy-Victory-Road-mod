@@ -4,12 +4,12 @@ type = "VRFW.Menu.Redirect"
 # of the player's own teams, a reset into the Competition mode) and every script open of it opens the scene instead, on
 # the card the player came from. The scene's own cards still reach the real menu, unseen, as the parent of the screens
 # they open (VRFW.mode.open_direct).
-# The scene saves when it opens in its place, as the Competition menu does at its open (the game's save after a match).
-schema = 1
+# No save of its own at that open: every way the game reserves the VS root after a match saves first (the soccer state
+# 0x141E9A0 calls the game's autosave 0x9FF20 before its reservation 0x1430140), so the retail menu's second save at
+# its open wrote the same game again (docs/framework/modes-hub.md §48).
 
 [[add]]
 id = "competition_menu"
 from = "soccer_top_menu"
 to = "victoryroaddeluxe_modes_hub_menu"
 root = true
-save = true

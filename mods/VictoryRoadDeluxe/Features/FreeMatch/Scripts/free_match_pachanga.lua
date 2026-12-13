@@ -1,3 +1,5 @@
+-- vrfw: read_order = "Chronicle", allow = ["save"], after = "free_match_shuffle.lua"
+-- the pachangas of the free match list: the armed game and the won ones, kept in the save slot
 -- Victory Road Deluxe, Chronicle part: the pachangas of the free match list, script side. The list arms a pachanga against a free match
 -- game at a class (CMND_VICTORYROADDELUXE_FREE_MATCH_PACHANGA_ARM) and asks for the five-a-side team of a free match team
 -- (CMND_VICTORYROADDELUXE_FREE_MATCH_PACHANGA_FIVE, the [[VRFW.FormationFitTeams]] rule of a VRFW.Team file); a won match with this pachanga's tag marks that game
@@ -8,7 +10,6 @@ VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 local info, warn = VRFW.logger("VictoryRoadDeluxe.FreeMatchPachanga")
 
 local TYPE = "VictoryRoadDeluxe.FreeMatchPachanga"
-local SCHEMA_VERSION = 1
 local TEAM_TYPE = VRFW.teams.ids.TEAM_TYPE
 local RULE_KEY = "VRFW.FormationFitTeams"
 local FLAT_SUFFIX = VRFW.teams.ids.FLAT_TEAM_SUFFIX   -- the key suffix of the framework's free-match copy of a team (team engine fm_flat_team)
@@ -24,12 +25,11 @@ local function plan()
     return PLAN
   end
   PLAN = false
-  for _, file in ipairs(VRFW.files.declarations(TYPE)) do
-    local data = type(file.data) == "table" and file.data or {}
-    local root = type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe.FreeMatchPachanga or nil
-    if data.type ~= TYPE or tonumber(data.schema) ~= SCHEMA_VERSION then
-      warn(string.format("mods/%s/%s: type %s schema %s is not %s schema %d: file left out", tostring(file.mod), tostring(file.file), tostring(data.type), tostring(data.schema), TYPE, SCHEMA_VERSION))
-    elseif type(root) == "table" and type(root.friendly) == "string" and type(root.game) == "string" and type(root.tag) == "string" then
+  local files, notes = VRFW.declarations.tables(TYPE, "FreeMatchPachanga")
+  for _, line in ipairs(notes) do warn(line) end
+  for _, file in ipairs(files) do
+    local root = file.value
+    if type(root.friendly) == "string" and type(root.game) == "string" and type(root.tag) == "string" then
       PLAN = root
     else
       warn(string.format("mods/%s/%s: [VictoryRoadDeluxe.FreeMatchPachanga] needs friendly, game and tag", tostring(file.mod), tostring(file.file)))

@@ -1,28 +1,14 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 10
-roster = "exact"
 name = "Los Cañoneros"
-[[add.member]]
-card = "c01004700"
-loadout = 0  # Nick Orner · GK
-[[add.member]]
-card = "c11713090"
-loadout = 0  # Circe Roundella · DF
-[[add.member]]
-card = "c01008710"
-loadout = 0  # Fran Zimmer · DF
-[[add.member]]
-card = "c11500290"
-loadout = 0  # Matilde Pendlebury · MF
-[[add.member]]
-card = "c01004900"
-loadout = 0  # Troy Trucker · FW
+members = [
+  { card = "VR.Character.Nick_Orner", techniques = "own" },
+  { card = "VR.Character.Circe_Roundella", techniques = "own" },
+  { card = "VR.Character.Fran_Zimmer", techniques = "own" },
+  { card = "VR.Character.Matilde_Pendlebury", techniques = "own" },
+  { card = "VR.Character.Troy_Trucker", techniques = "own" },
+]

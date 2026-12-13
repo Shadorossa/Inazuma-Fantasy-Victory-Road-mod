@@ -1,28 +1,24 @@
 type = "VRFW.Team"
-
-schema = 3
-
 language = "es"
 
-
-[[add]]
-based_on = "tm_st_scbattle_0106"
-formation = "friendly_zone_team_ie1_002_formation"
+based_on = "VR.Team.Sumo_Club"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
 level = 8
-roster = "exact"
-name = { all = "The Arabian Knights", es = "Pichichis del Desierto", fr = "Les Chevaliers d'Arabie", de = "Die Arabischen Ritter", it = "I Cavalieri d'Arabia", pt = "Os Cavaleiros Árabes", ja = "アラビアンナイツ", zh_hans = "阿拉伯骑士", zh_hant = "阿拉伯騎士" }
-[[add.member]]
-card = "c03036730"
-loadout = 0  # Sahara Kalahari · GK
-[[add.member]]
-card = "c03037040"
-loadout = 0  # Kev Fiyah · DF
-[[add.member]]
-card = "c03036740"
-loadout = 0  # Fala Polaris · DF
-[[add.member]]
-card = "c03036790"
-loadout = 0  # Baron Blackgold · MF
-[[add.member]]
-card = "c03036910"
-loadout = 0  # Direm Ederi · FW
+name = {
+  all = "The Arabian Knights",
+  es = "Pichichis del Desierto",
+  fr = "Les Chevaliers d'Arabie",
+  de = "Die Arabischen Ritter",
+  it = "I Cavalieri d'Arabia",
+  pt = "Os Cavaleiros Árabes",
+  ja = "アラビアンナイツ",
+  zh_hans = "阿拉伯骑士",
+  zh_hant = "阿拉伯騎士",
+}
+members = [
+  { card = "VR.Character.Sahara_Kalahari", techniques = "own" },
+  { card = "VR.Character.Kev_Fiyah", techniques = "own" },
+  { card = "VR.Character.Fala_Polaris", techniques = "own" },
+  { card = "VR.Character.Baron_Blackgold", techniques = "own" },
+  { card = "VR.Character.Direm_Ederi", techniques = "own" },
+]

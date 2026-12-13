@@ -1,34 +1,53 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
-schema = 3
 # Odin Sword (White Rose) (Inazuma Eleven SD, オーディンソード[白バラ], SD move 171123900): Espada de Odín (whs01070,
 # オーディンソード) with the white roses the SD White Rose move adds (Effects/odin_sword_white_rose.toml); the SD move is
 # the SD Odin Sword otherwise unchanged. Its numbers (power, TP, recast, growth) and its element (mountain) are its
 # base's; only the series (Inazuma Eleven SD) is its own. Nobody learns it: it is sold in the Special Moves shop
 # (Content/Items/Shops/technique_shop.toml).
 
+# The white roses of Odin Sword (White Rose) (Hissatsu/odin_sword_white_rose.toml). The SD White Rose move (171123900)
+# is the SD Odin Sword (171123700) with the same meshes, textures and curves plus white roses: a wreath of roses and
+# leaves on the rim of the ground magic circle, petals strewn around it, petals rising round the kicker, a big rose that
+# blooms on the ball and bursts at the shot, a blast of petals with the shot and petals streaming along the ball's
+# flight. ev60861070 holds those pieces alone (a frozen built asset beside this file, built from the SD move's own
+# sprites, particle modules and curves in the scratch repository, D:/agents/odinsword/build_roses.py, owner-approved
+# preview v1): SD space is placed on the event by the two games' ground magic circles, SD time on its clip by the
+# circle's appearance, the kick and the clip's end. Espada de Odín's own object (ev60010700) plays untouched.
 [[add]]
-id = "odin_sword_white_rose"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs01070"
+id = "Odin_Sword_White_Rose"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Odin_Sword"
+growth_type = "plus_y"
 manual = true
-cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
-event = "VictoryRoadDeluxe.odin_sword_white_rose"
-name.en = "Odin Sword (White Rose)"
-name.es = "Espada de Odín (Rosa Blanca)"
-name.fr = "Épée d'Odin (Rose Blanche)"
-name.de = "Odins Schwert (Weiße Rose)"
-name.it = "Spada di Odino (Rosa Bianca)"
-name.pt = "Espada de Odin (Rosa Branca)"
-name.ja = "オーディンソード[白バラ]"
-name.zh_hans = "奥丁神剑（白玫瑰）"
-name.zh_hant = "奧丁神劍（白玫瑰）"
-description.en = "White roses bloom around a magic circle and\nOdin's sword pierces the goal in a storm of petals."
-description.es = "Brotan rosas blancas en torno a un círculo mágico\ny la Espada de Odín perfora la portería entre pétalos."
-description.fr = "Des roses blanches fleurissent autour d'un cercle magique\net l'épée d'Odin transperce le but dans une pluie de pétales."
-description.de = "Weiße Rosen erblühen um einen Bannkreis und\nOdins Schwert durchbohrt das Netz im Blütensturm."
-description.it = "Rose bianche sbocciano attorno al cerchio magico e\nla Spada di Odino trafigge la porta tra i petali."
-description.pt = "Rosas brancas florescem em volta de um selo místico\ne a Espada de Odin atravessa o gol entre pétalas."
-description.ja = "魔法陣のまわりに白バラが咲き誇り、\n花びらとともにオーディンソードがゴールを貫く！"
-description.zh_hans = "白玫瑰在魔法阵周围绽放，\n奥丁神剑伴着花瓣贯穿球门。"
-description.zh_hant = "白玫瑰在魔法陣周圍綻放，\n奧丁神劍伴著花瓣貫穿球門。"
+event = "VictoryRoadDeluxe.Technique.Odin_Sword_White_Rose"
+name = {
+  en = "Odin Sword (White Rose)",
+  es = "Espada de Odín (Rosa Blanca)",
+  fr = "Épée d'Odin (Rose Blanche)",
+  de = "Odins Schwert (Weiße Rose)",
+  it = "Spada di Odino (Rosa Bianca)",
+  pt = "Espada de Odin (Rosa Branca)",
+  ja = "オーディンソード[白バラ]",
+  zh_hans = "奥丁神剑（白玫瑰）",
+  zh_hant = "奧丁神劍（白玫瑰）",
+}
+description = {
+  en = "White roses bloom around a magic circle and\nOdin's sword pierces the goal in a storm of petals.",
+  es = "Brotan rosas blancas en torno a un círculo mágico\ny la Espada de Odín perfora la portería entre pétalos.",
+  fr = "Des roses blanches fleurissent autour d'un cercle magique\net l'épée d'Odin transperce le but dans une pluie de pétales.",
+  de = "Weiße Rosen erblühen um einen Bannkreis und\nOdins Schwert durchbohrt das Netz im Blütensturm.",
+  it = "Rose bianche sbocciano attorno al cerchio magico e\nla Spada di Odino trafigge la porta tra i petali.",
+  pt = "Rosas brancas florescem em volta de um selo místico\ne a Espada de Odin atravessa o gol entre pétalas.",
+  ja = "魔法陣のまわりに白バラが咲き誇り、\n花びらとともにオーディンソードがゴールを貫く！",
+  zh_hans = "白玫瑰在魔法阵周围绽放，\n奥丁神剑伴着花瓣贯穿球门。",
+  zh_hant = "白玫瑰在魔法陣周圍綻放，\n奧丁神劍伴著花瓣貫穿球門。",
+}
+
+# The roses play through the whole cut-in, in its one shot, on the point Espada de Odín's object hangs on.
+[[add.event_effect]]
+object = "effect/event/ev60/ev60861070/ev60861070.objbin"
+actor = "ev60861070"
+cuts = ["c0010"]
+clips = { c0010 = "c0100" }
+attach = { point = "point_eff", locator = "evp_eff01" }

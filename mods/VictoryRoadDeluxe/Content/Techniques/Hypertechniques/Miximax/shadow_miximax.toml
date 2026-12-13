@@ -1,0 +1,37 @@
+type = "VRFW.Transform"
+# The four Chrono Stone players the story fuses with a shadow (S Gene, W Gene, V Gene, Black Rose) are a perfect miximax with
+# any of the Sombras Terribles: the partner is any character of their belong team (the one their team makes), and
+# the fused look is the player's own retail miximax form (the variant of his retail miximax row).
+
+# the belong team of the Sombras Terribles (`belong_team` of their team, Content/Teams/IEGOGalaxy), by the number
+# the mod pins for it (Framework/NumberPins/belong_team.toml)
+[defaults.miximax]
+source = { partner_team = "VictoryRoadDeluxe.BelongTeam.Shadow_1_Team_1" }
+
+[[add]]
+id = "Simeon_X_Shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["VR.Character.Simeon_Ayp@GO2"] }
+look = { character = "VR.Character.Simeon_Ayp@GO2_3" }  # his S Gene form (retail wmm00180)
+
+[[add]]
+id = "Wolfram_X_Shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["VR.Character.Wolfram_Vulpeen@GO2"] }
+look = { character = "VR.Character.Wolfram_Vulpeen@GO2_3" }  # his W Gene form (retail wmm00290)
+
+[[add]]
+id = "Desmodus_X_Shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["VR.Character.Desmodus_Drakul@GO2"] }
+look = { character = "VR.Character.Desmodus_Drakul@GO2_3" }  # his V Gene form (retail wmm00300)
+
+[[add]]
+id = "Flora_X_Shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["VR.Character.Flora@GO2"] }
+look = { character = "VR.Character.Flora@GO2_3" }  # her Black Rose form (retail wmm00310)

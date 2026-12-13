@@ -28,7 +28,7 @@ if VRFW.host ~= nil then
     SAVED_TAB = VRFW.menu_keys.FREE_MATCH_TAB_BYTE, -- The screen keeps its tab in this temp byte.
     SE_OK = VRFW.ids.crc32("sy0000"),
     CLASS = VictoryRoadDeluxe.FreeMatchPachanga.CLASS_PARAM,   -- The parameter the class menu answers the chosen class in.
-    TOP_MENU_MATCH = 570346750,   -- the param that tells soccer_top_menu.OpenList a match starts
+    TOP_MENU_MATCH = VRFW.menu_keys.TOP_MENU_MATCH,   -- the param that tells soccer_top_menu.OpenList a match starts
     ARM = VRFW.commands.VICTORYROADDELUXE_FREE_MATCH_PACHANGA_ARM,
     FIVE = VRFW.commands.VICTORYROADDELUXE_FREE_MATCH_PACHANGA_FIVE,
     TEAM_LEVEL = VRFW.commands.VRFW_TEAM_LEVEL,                 -- (team, row, difficulty, level): re-levels a team
@@ -166,7 +166,7 @@ if VRFW.host ~= nil then
 
   -- the help line under the list: the pachanga hint in Pachanga mode, the retail line in Match mode
   local function draw_hint()
-    local s = P.mode() == "pachanga" and text(K.TEXT_HINT) or text(3822200449)
+    local s = P.mode() == "pachanga" and text(K.TEXT_HINT) or text(VRFW.free_match_tabs.RETAIL_GUIDE)
     if s ~= nil then
       VRFW.host.menu_command(VRFW.commands.SET_MENU_TEXT_STRING, K.GUIDE_LINE, K.GUIDE_TEXT, s, 0)
     end
@@ -231,7 +231,7 @@ if VRFW.host ~= nil then
     if ask_text == nil or ok ~= true or type(name) ~= "string" or name == "" then return true end
     VRFW.menu_input.set(K.MENU, false)
     local yes = VRFW.question.ask(VRFW.text_fold.fill_template(ask_text, name),
-      {on_open = function() funcLuaCommand(2529383714, 0, 1, 0) end})
+      {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 0, 1, 0) end})
     if not yes then VRFW.menu_input.set(K.MENU, true) end
     return yes
   end

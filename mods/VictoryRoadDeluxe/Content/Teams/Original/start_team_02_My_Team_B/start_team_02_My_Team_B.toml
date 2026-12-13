@@ -1,97 +1,18 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
 # --- Team 2 (start_team_02): 4-3-3 Delta ----------------------------------------------------------------------
-[[edit]]
-id = "start_team_02"
 formation = 0x937CAB03
-
-[[edit.member]]  # Ace Server · GK
-card = "c01003540"
-
-[[edit.member]]  # Lee Gleagle · DF left
-card = "c01004290"
-
-[[edit.member]]  # Ant Hophila · DF centre-left
-card = "c01005920"
-
-[[edit.member]]  # Burt Mocking · DF centre-right
-card = "c01005520"
-
-[[edit.member]]  # Winn deBreeze · DF right
-card = "c01006720"
-
-[[edit.member]]  # Heath Rower · MF left
-card = "c01003580"
-
-[[edit.member]]  # Hunter Glory · MF centre
-card = "c01005930"
-
-[[edit.member]]  # Pascal Richter · MF right
-card = "c01006000"
-
-[[edit.member]]  # Penfold Pulper · FW left
-card = "c01005300"
-
-[[edit.member]]  # Victorio Cryptix · FW centre
-card = "c11600010"
-captain = true
-
-[[edit.member]]  # Vinny Trioquist · FW right
-card = "c01006530"
-
-[[edit]]
-id = "start_team_02"
-
-[[edit.member]]  # Ace Server
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Lee Gleagle
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Ant Hophila
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Burt Mocking
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Winn deBreeze
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Heath Rower
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Hunter Glory
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Pascal Richter
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Penfold Pulper
-patch = true
-equipment = ["eq_sh110001"]
-
-[[edit.member]]  # Victorio Cryptix
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
-
-[[edit.member]]  # Vinny Trioquist
-patch = true
-equipment = ["eq_sh110001"]
-level_offset = 1
+captain = "VR.Character.Victorio_Cryptix@Victory_Road"
+changes = [
+  { card = "VR.Character.Ace_Server", instead_of = "VR.Character.Buddy_Arnolds", new = true, boots = "VR.Equipment.Plain_Boots" },  # Ace Server
+  { card = "VR.Character.Lee_Gleagle", instead_of = "VR.Character.Seb_Rosa", new = true, boots = "VR.Equipment.Plain_Boots" },  # Lee Gleagle · DF left
+  { card = "VR.Character.Ant_Hophila", instead_of = "VR.Character.Cinqua_Lightning", new = true, boots = "VR.Equipment.Plain_Boots" },  # Ant Hophila · DF centre-left
+  { card = "VR.Character.Burt_Mocking", instead_of = "VR.Character.Will_Stonehead", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Burt Mocking · DF centre-right
+  { card = "VR.Character.Winn_Debreeze", instead_of = "VR.Character.Saskia_Fresh", new = true, boots = "VR.Equipment.Plain_Boots" },  # Winn deBreeze · DF right
+  { card = "VR.Character.Heath_Rower", instead_of = "VR.Character.Taka_Tanaka", new = true, boots = "VR.Equipment.Plain_Boots" },  # Heath Rower · MF left
+  { card = "VR.Character.Hunter_Glory", instead_of = "VR.Character.Aston_Isher", new = true, boots = "VR.Equipment.Plain_Boots" },  # Hunter Glory · MF centre
+  { card = "VR.Character.Pascal_Richter", instead_of = "VR.Character.Luke_Severin", new = true, boots = "VR.Equipment.Plain_Boots" },  # Pascal Richter · MF right
+  { card = "VR.Character.Penfold_Pulper", instead_of = "VR.Character.Tsun_Derrey", new = true, boots = "VR.Equipment.Plain_Boots" },  # Penfold Pulper · FW left
+  { card = "VR.Character.Victorio_Cryptix@Victory_Road", instead_of = "VR.Character.Rio_Sands", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Victorio Cryptix · FW centre
+  { card = "VR.Character.Vinny_Trioquist", instead_of = "VR.Character.Bash_Beaton", new = true, level = "+1", boots = "VR.Equipment.Plain_Boots" },  # Vinny Trioquist · FW right
+]

@@ -1,92 +1,37 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go1_1500_bb"
 name_text = "mirage"
-series = "GO1"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s37g001"
+stadium_fallback = "VR.Stadium.Pinball_Adventure_Arena"
 stadium_image = "ev_chronicle_img/ev_ch_s37g001_0101.g4tx"
-tactics = ["wht30010", "wht30400", "wht20100"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "s37g001", image = "ev_chronicle_img/ev_ch_s37g001_0101.g4tx", image_name = "ev_ch_s37g001_0101", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go1_1500"]
-roster = "exact"
+tactics = ["VR.Technique.Ghost_Lock", "VR.Technique.Do_The_Jiangshi", "VR.Technique.Enchanted_Forest"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Pinball_Adventure_Arena", image = "ev_chronicle_img/ev_ch_s37g001_0101.g4tx", image_name = "ev_ch_s37g001_0101", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Mirage"]
 description = 0
-formation = "active_team_formation"
-kit = "GO1_geneigakuen"
-emblem = "em040012"
+formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
+kit = "VR.Kit.Mirage"
+emblem = "VR.Crest.Mirage"
 skills = []
-stadium = "s37g001"
-
-[[add.member]]
-card = "c04002410"
-moves = { whk00800 = 1, whk00870 = 1, whk00900 = 1, rhk10030 = 1, wkk00170 = 1 }  # Shadow Catch, Snakebite, Gravity Point, Mighty Save, Lot
-
-[[add.member]]
-card = "c04002420"
-moves = { whd00840 = 1, whd01280 = 1, who01190 = 1, who00530 = 1 }  # Spatial Portal, Center Scythe Slice, Low Scythe Slice, Wind God's Dance
-
-[[add.member]]
-card = "c04002430"
-moves = { whd00840 = 1, who01150 = 1, whd00010 = 1, who00760 = 1 }  # Spatial Portal, Menacing Glare, The Wall, Boomerang Bluff
-
-[[add.member]]
-card = "c04002440"
-moves = { who01210 = 1, who01150 = 1, who00490 = 1, who01180 = 1 }  # Major Miner, Menacing Glare, Kangaroo Kick, Desert Drift
-
-[[add.member]]
-card = "c04002450"
-moves = { whd01260 = 1, whs02460 = 1, who01180 = 1, whd00840 = 1 }  # Willy-Willy, Driving Header, Desert Drift, Spatial Portal
-
-[[add.member]]
-card = "c04002460"
-moves = { who00690 = 1, whd00980 = 1, who01200 = 1, whs01950 = 1 }  # Big Ball Trick, Hyper-Swiper, Silk Road, Spin Meister
-
-[[add.member]]
-card = "c04002470"
-moves = { who01150 = 1, whd01080 = 1, whs01950 = 1, who00690 = 1 }  # Menacing Glare, Overnight Fortress, Spin Meister, Big Ball Trick
-
-[[add.member]]
-card = "c04002480"
-moves = { who00690 = 1, whd00970 = 1, who00430 = 1, whd00840 = 1, wap01005 = 1 }  # Big Ball Trick, Fractal Repeller, Southern Cross, Spatial Portal, Instant Burst
-
-[[add.member]]
-card = "c04002490"
-captain = true
-moves = { whs01590 = 1, who00040 = 1, whd00060 = 1, whs02080 = 1, wko00150 = 1 }  # Will-o'-the-Wisp Shot, Illusory Ball, Spider Web, Disaster Strike, Phantasma
-
-[[add.member]]
-card = "c04002500"
-moves = { who00690 = 1, whs01510 = 1, whs00510 = 1, whs01530 = 1, wks00530 = 1 }  # Big Ball Trick, Bouncing Bomb, Meteor Blade, Warhead, Sand Man
-
-[[add.member]]
-card = "c04002510"
-moves = { who00690 = 1, whs00650 = 1, whd00900 = 1, whs00430 = 1, wks00440 = 1 }  # Big Ball Trick, Gungnir, Mystic Mist, Dark Tornado, Jester
-
-[[add.member]]
-card = "c04002520"
-moves = { whk00820 = 1, whk00800 = 1, whk00870 = 1, whk00900 = 1 }  # Ultrasonic, Shadow Catch, Snakebite, Gravity Point
-
-[[add.member]]
-card = "c04002530"
-moves = { who01150 = 1, whd01080 = 1, who00690 = 1, who00760 = 1 }  # Menacing Glare, Overnight Fortress, Big Ball Trick, Boomerang Bluff
-
-[[add.member]]
-card = "c04002540"
-moves = { whs01560 = 1, who00730 = 1, who00140 = 1, whd00780 = 1 }  # Optimal Trajectory, Hey Presto, Bewildered, Cyclone Sprint
-
-[[add.member]]
-card = "c04002550"
-moves = { who00940 = 1, whs01950 = 1, who01170 = 1, whs00600 = 1 }  # Spin Out, Spin Meister, Z Slash, Legendary Wolf
-
-[[add.member]]
-card = "c04002560"
-moves = { whs00270 = 1, who01190 = 1, whs01530 = 1, who00680 = 1 }  # Utter Gutsiness Bat, Low Scythe Slice, Warhead, Log Roll
-
-[[add.member]]
-slot = 19
-card = "c11804070"
-number = 0
+stadium = "VR.Stadium.Pinball_Adventure_Arena"
+captain = "VR.Character.Harrold_Houdini@GO1"
+members = [
+  { card = "VR.Character.Abram_Cadabra@GO1", techniques = { "VR.Technique.Shadow_Catch" = 1, "VR.Technique.Snakebite" = 1, "VR.Technique.Gravity_Point" = 1, "VR.Technique.Mighty_Save" = 1, "VR.Keshin.Lot" = 1 } },
+  { card = "VR.Character.Jaymes_Randie", techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Center_Scythe_Slice" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.Wind_Gods_Dance" = 1 } },
+  { card = "VR.Character.Daffyd_Blayne", techniques = { "VR.Technique.Spatial_Portal" = 1, "VR.Technique.Menacing_Glare" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Boomerang_Bluff" = 1 } },
+  { card = "VR.Character.Al_Kazam", techniques = { "VR.Technique.Major_Miner" = 1, "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Desert_Drift" = 1 } },
+  { card = "VR.Character.Sigfryd_Roi", techniques = { "VR.Technique.Willy_Willy" = 1, "VR.Technique.Driving_Header" = 1, "VR.Technique.Desert_Drift" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Dave_Coppfielder", techniques = { "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Hyper_Swiper" = 1, "VR.Technique.Silk_Road" = 1, "VR.Technique.Spin_Meister" = 1 } },
+  { card = "VR.Character.Launce_Berton", techniques = { "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Spin_Meister" = 1, "VR.Technique.Big_Ball_Trick" = 1 } },
+  { card = "VR.Character.Ledger_Demain", techniques = { "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Spatial_Portal" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Harrold_Houdini@GO1", techniques = { "VR.Technique.Will_O_The_Wisp_Shot" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Spider_Web" = 1, "VR.Technique.Disaster_Strike" = 1, "VR.Keshin.Phantasma" = 1 } },
+  { card = "VR.Character.Hocus_Sesame@GO1", techniques = { "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Meteor_Blade" = 1, "VR.Technique.Warhead" = 1, "VR.Keshin.Sand_Man" = 1 } },
+  { card = "VR.Character.Pocus_Sesame@GO1", techniques = { "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Gungnir" = 1, "VR.Technique.Mystic_Mist" = 1, "VR.Technique.Dark_Tornado" = 1, "VR.Keshin.Jester" = 1 } },
+  { card = "VR.Character.Pen_Teller", techniques = { "VR.Technique.Ultrasonic" = 1, "VR.Technique.Shadow_Catch" = 1, "VR.Technique.Snakebite" = 1, "VR.Technique.Gravity_Point" = 1 } },
+  { card = "VR.Character.Petey_Sorcar", techniques = { "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Overnight_Fortress" = 1, "VR.Technique.Big_Ball_Trick" = 1, "VR.Technique.Boomerang_Bluff" = 1 } },
+  { card = "VR.Character.Trump_Loyal", techniques = { "VR.Technique.Optimal_Trajectory" = 1, "VR.Technique.Hey_Presto" = 1, "VR.Technique.Bewildered" = 1, "VR.Technique.Cyclone_Sprint" = 1 } },
+  { card = "VR.Character.Daren_Blakh", techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Spin_Meister" = 1, "VR.Technique.Z_Slash" = 1, "VR.Technique.Legendary_Wolf" = 1 } },
+  { card = "VR.Character.Billy_Lingsoo", techniques = { "VR.Technique.Utter_Gutsiness_Bat" = 1, "VR.Technique.Low_Scythe_Slice" = 1, "VR.Technique.Warhead" = 1, "VR.Technique.Log_Roll" = 1 } },
+  { card = "VR.Character.Hans_Sleight", slot = 19, number = 0 },
+]

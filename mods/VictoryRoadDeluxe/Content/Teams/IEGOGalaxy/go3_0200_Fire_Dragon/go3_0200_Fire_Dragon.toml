@@ -1,88 +1,32 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_go3_0200_bb"
 name_text = "fire_dragon"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s17g001b"
+stadium_fallback = "VR.Stadium.Saints_Way_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-tactics = ["wht30060", "wht10070", "wht30220"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "s17g001b", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_go3_0200"]
-roster = "exact"
+tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Flame_Fortress", "VR.Technique.Virtuoso_Vulcano"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium_2", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Fire_Dragon"]
 description = 0
-formation = "ie1_0400_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
 kit = "go3_0200_kit"
-emblem = "em060302"
+emblem = "VR.Crest.Fire_Dragon_Go_3"
 skills = []
-stadium = "s17g001b"
-
-[[add.member]]
-card = "c06030410"
-moves = { whk00580 = 1, whk00830 = 1, whk01060 = 1 }  # Nitro Slap, Power Spike, Rotary Sander
-
-[[add.member]]
-slot = 3
-card = "c06030420"
-number = 2
-moves = { whd00610 = 1, whd00740 = 1, who01160 = 1, whd01230 = 1 }  # Racing Flame, Runaway Train, Burning Bomb, Fancy-Footwork
-
-[[add.member]]
-slot = 1
-card = "c06030430"
-number = 3
-moves = { whd00610 = 1, whd00020 = 1, who00670 = 1 }  # Racing Flame, Killer Slide, Pyrokinetic
-
-[[add.member]]
-card = "c06030440"
-number = 4
-moves = { whd00610 = 1, whd00830 = 1 }  # Racing Flame, Pincer Pinch
-
-[[add.member]]
-slot = 4
-card = "c06030450"
-moves = { whd00610 = 1, who01160 = 1, who00670 = 1 }  # Racing Flame, Burning Bomb, Pyrokinetic
-
-[[add.member]]
-slot = 6
-card = "c06030460"
-number = 6
-moves = { who01160 = 1, who00700 = 1, who00990 = 1 }  # Burning Bomb, Grand Slam, Bungee Ball Burst
-
-[[add.member]]
-slot = 5
-card = "c06030470"
-number = 7
-moves = { who01160 = 1, whd00610 = 1, whs02470 = 1 }  # Burning Bomb, Racing Flame, Rapid Fire
-
-[[add.member]]
-slot = 7
-card = "c06030480"
-moves = { who01160 = 1, who00320 = 1, who00860 = 1 }  # Burning Bomb, Bubble Gum, Seal Matrix
-
-[[add.member]]
-slot = 9
-card = "c06030490"
-number = 9
-moves = { whs02470 = 1, whs01510 = 1, whs02150 = 1 }  # Rapid Fire, Bouncing Bomb, Flower Plower
-
-[[add.member]]
-slot = 8
-card = "c06030500"
-number = 10
-captain = true
-moves = { whs02470 = 1, who00700 = 1, whs00430 = 1, wap01001 = 1 }  # Rapid Fire, Grand Slam, Dark Tornado, Burning Overdrive
-
-[[add.member]]
-slot = 10
-card = "c06030510"
-moves = { whs02470 = 1, whs01610 = 1, whs01510 = 1 }  # Rapid Fire, Sonic Shot, Bouncing Bomb
-
-[[add.member]]
-slot = 19
-card = "c11806070"
-number = 0
+stadium = "VR.Stadium.Saints_Way_Stadium_2"
+captain = "VR.Character.Jun_Yeong_Lee"
+members = [
+  { card = "VR.Character.Do_Hyeon_Nam", techniques = { "VR.Technique.Nitro_Slap" = 1, "VR.Technique.Power_Spike" = 1, "VR.Technique.Rotary_Sander" = 1 } },
+  { card = "VR.Character.Shinjae_Choi", slot = 3, number = 2, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Runaway_Train" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Fancy_Footwork" = 1 } },
+  { card = "VR.Character.Jun_Ho_Bae", slot = 1, number = 3, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Technique.Pyrokinetic" = 1 } },
+  { card = "VR.Character.Yongjin_Seo", number = 4, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Pincer_Pinch" = 1 } },
+  { card = "VR.Character.Ujin_Shin", slot = 4, techniques = { "VR.Technique.Racing_Flame" = 1, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Pyrokinetic" = 1 } },
+  { card = "VR.Character.Gunwoo_Yang", slot = 6, number = 6, techniques = { "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Bungee_Ball_Burst" = 1 } },
+  { card = "VR.Character.Jihun_Song", slot = 5, number = 7, techniques = { "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Rapid_Fire" = 1 } },
+  { card = "VR.Character.Minseo_Byun", slot = 7, techniques = { "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Bubble_Gum" = 1, "VR.Technique.Seal_Matrix" = 1 } },
+  { card = "VR.Character.Soyeon_Sim", slot = 9, number = 9, techniques = { "VR.Technique.Rapid_Fire" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Flower_Plower" = 1 } },
+  { card = "VR.Character.Jun_Yeong_Lee", slot = 8, number = 10, techniques = { "VR.Technique.Rapid_Fire" = 1, "VR.Technique.Grand_Slam" = 1, "VR.Technique.Dark_Tornado" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Joon_Ho_Hwang", slot = 10, techniques = { "VR.Technique.Rapid_Fire" = 1, "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Bouncing_Bomb" = 1 } },
+  { card = "VR.Character.Changsu_Choi@GO3", slot = 19, number = 0 },
+]

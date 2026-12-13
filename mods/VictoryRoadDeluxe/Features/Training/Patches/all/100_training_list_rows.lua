@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hides the team command window's bean rows through the list rows at load)
+-- lua_patch.scope: menus (hides the team command window's bean rows through the list rows at load)
 -- Hides the bean rows (equip, remove, auto-equip) of the team "COMMANDS" window through the framework's list rows.
 local function hide_bean_rows(Rows)
   Rows.hide(Rows.TEAM_COMMANDS, { id = "VictoryRoadDeluxe.beans_equip", row = Rows.TEAM_COMMAND.EQUIP_BEANS })

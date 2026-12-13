@@ -1,0 +1,28 @@
+type = "VRFW.EquipmentSet"
+
+[[add]]
+id = "Valiant"
+name = {
+  en = "Valiant",
+  es = "Del valiente",
+  fr = "Vaillance",
+  de = "Tapferkeit",
+  it = "Del valoroso",
+  pt = "Do valente",
+  ja = "勇者",
+  zh_hans = "勇者",
+  zh_hant = "勇者",
+}
+element = "fire"
+
+[[add.tier]]
+worn = 2
+stats = { pressure = 5 }
+
+[[add.tier]]
+worn = 3
+stats = { physical = 5 }
+
+[[add.tier]]
+worn = 4
+passive = { effects = { stats = { value = "+6%", of = ["kick", "technique"] }, if = { score = "losing" } } }

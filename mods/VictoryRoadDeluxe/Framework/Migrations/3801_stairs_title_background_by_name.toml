@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The stairs picture is one gallery folder now (Content/Galleries/Stairs_1st_Anniversary/): its title background is
+# named by the folder, so the chosen title background keeps its picture.
+number = 3801
+id = "VictoryRoadDeluxe.stairs_title_background_by_name"
+description = "The chosen stairs title background stays chosen under its folder's name"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{data}/mod_options/mod_options.json"]
+key = "values.title_background"
+from = "VictoryRoadDeluxe.stairs"
+to = "VictoryRoadDeluxe.stairs_1st_anniversary"

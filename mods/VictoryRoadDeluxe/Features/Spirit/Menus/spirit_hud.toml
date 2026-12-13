@@ -4,7 +4,6 @@ read_order = "Spirit"
 # CMND_VRFW_XSLOT_ENTRIES): one plate per entry with its portrait, input column and text layers, and the ring that shows the
 # entries' type icons. The plate, input and text objects and their layouts are frozen built files
 # (Features/Spirit/Menus/SpiritHud, `_frozen_assets.tsv` beside the files (family `spirit`)); their layer names are the ones the built objects name.
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
@@ -29,6 +28,23 @@ add_layer = { name = "cr_transform_pill", object = "cr_transform_caption", count
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
 add_layer = { name = "cr_transform_name", object = "cr_transform_name", count = 4, after = "cr_transform_pill", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+# The recast ring of a greyed plate (owner 2026-12-10), in the pill's place: a copy of the retail technique cooldown ring,
+# instance i on plate i through a copy of the pill's attach row (graft victoryroaddeluxe_spirit_hud, Hud.recast_ring).
+[[VRFW.MenuObject]]
+name = "vrd_aura_recast_ring"
+from = "soccer08_10_p3_recast_gauge"
+
+[[VRFW.MenuObjectSet]]
+object = "soccer08_10_cmd_act_hiper_slot"
+copy = [
+    # cr_transform_pill -> vrd_aura_recast_ring on the pill's joint
+    { parameter = "NullLayerIndexName", match = { 3 = "cr_transform_pill" }, values = { 1 = "vrd_aura_recast_ring01", 3 = "vrd_aura_recast_ring" } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_aura_recast_ring", object = "vrd_aura_recast_ring", count = 4, after = "cr_transform_name", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
 
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
@@ -86,18 +102,18 @@ name = "cr_transform_ring"
 from = "soccer08_14_tactics_screen_guide"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/cr_transform_ring/cr_transform_ring.g4pkm" } },
-    { parameter = "NullLayerName", match = { 1 = 0x4792EEED }, values = { 1 = 0xD19412B7, 2 = 0xB0D25E04, 3 = 0x1A7DB629, 4 = 0 } },
-    { parameter = "NullLayerName", match = { 1 = 0xDE9BBF57 }, values = { 1 = 0x489D430D, 2 = 0xB0D25E04, 3 = 0x1A7DB629, 4 = 1 } },
-    { parameter = "NullLayerName", match = { 1 = 0xA99C8FC1 }, values = { 1 = 0x3F9A739B, 2 = 0xB0D25E04, 3 = 0x1A7DB629, 4 = 2 } },
+    { parameter = "NullLayerName", match = { 1 = "gauge01" }, values = { 1 = "cr_transform_plate01", 2 = "_atc_plates01", 3 = "soccer08_10_cmd_act_hiper_slot", 4 = 0 } },
+    { parameter = "NullLayerName", match = { 1 = "gauge02" }, values = { 1 = "cr_transform_plate02", 2 = "_atc_plates01", 3 = "soccer08_10_cmd_act_hiper_slot", 4 = 1 } },
+    { parameter = "NullLayerName", match = { 1 = "gauge03" }, values = { 1 = "cr_transform_plate03", 2 = "_atc_plates01", 3 = "soccer08_10_cmd_act_hiper_slot", 4 = 2 } },
 ]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4tx"] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xA1FEE638, 0xB0D25E04, 0x1A7DB629, 3], after = { parameter = "NullLayerName", match = { 1 = 0x3F9A739B } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cr_transform_plate04", "_atc_plates01", "soccer08_10_cmd_act_hiper_slot", 3], after = { parameter = "NullLayerName", match = { 1 = "cr_transform_plate03" } } },
     { block = "CMenuChangeMaterialColor", parameter = "tactics_dmy04", values = [533560899] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xA95CFD82, 0xB0D25E04, 0xB05344C4, 0], after = { parameter = "NullLayerName", match = { 1 = 0x3F9A739B } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3055AC38, 0xB0D25E04, 0xB05344C4, 1], after = { parameter = "NullLayerName", match = { 1 = 0x3F9A739B } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x47529CAE, 0xB0D25E04, 0xB05344C4, 2], after = { parameter = "NullLayerName", match = { 1 = 0x3F9A739B } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xD936090D, 0xB0D25E04, 0xB05344C4, 3], after = { parameter = "NullLayerName", match = { 1 = 0x3F9A739B } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cr_transform_tactics01", "_atc_plates01", "cr_transform_tactics_plate", 0], after = { parameter = "NullLayerName", match = { 1 = "cr_transform_plate03" } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cr_transform_tactics02", "_atc_plates01", "cr_transform_tactics_plate", 1], after = { parameter = "NullLayerName", match = { 1 = "cr_transform_plate03" } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cr_transform_tactics03", "_atc_plates01", "cr_transform_tactics_plate", 2], after = { parameter = "NullLayerName", match = { 1 = "cr_transform_plate03" } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["cr_transform_tactics04", "_atc_plates01", "cr_transform_tactics_plate", 3], after = { parameter = "NullLayerName", match = { 1 = "cr_transform_plate03" } } },
 ]
 
 # The plates in the look of the retail super-tactics plate (soccer08_12: coloured plate, icon, name), drawn instead of the move-row

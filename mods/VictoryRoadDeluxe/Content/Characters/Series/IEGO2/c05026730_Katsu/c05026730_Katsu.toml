@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Katsu"
+tags = ["wall", "mystic"]
+
+[edit.model]
+colours = { hair = "#433741", face = "#ECB990", iris = "#1E1E1E", skin = "#ECB990" }
+
+[edit.param]
+stats = { kick = 88, control = 216, technique = 143, pressure = 238, physical = 212, intelligence = 298, agility = 197, freedom = 182 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Mystifying_Mist" = 1,
+  "VR.Technique.Mole_Fake" = 12,
+  "VR.Technique.Tesla_Coil" = 13,
+  "VR.Technique.Mystic_Mist" = 47,
+}
+
+[edit.passive]
+name = {
+  en = "Enchanted Forest Mist",
+  es = "Niebla del bosque encantado",
+  fr = "Brume de la forêt enchantée",
+  de = "Nebel des Zauberwaldes",
+  it = "Nebbia della foresta incantata",
+  pt = "Névoa da floresta encantada",
+  ja = "魔法の森の霧",
+  zh_hans = "魔法森林之雾",
+  zh_hant = "魔法森林之霧",
+}
+effects = { agility = "-1%", per = { who = "trickster", max = 4 }, to = "rival" }

@@ -1,0 +1,82 @@
+# The Furor gauges' art and geometry (furor_hud.lua reads it as @GAUGE@). The art is GO Strikers 2013's fire gauge, cut
+# into the atlases below; every sprite's name follows a pattern of `sprites` (its crc is the sprite id). Lengths are
+# layout units of the scoreboard; frames are Strikers frames (60 per second).
+
+# The fill is drawn in `steps` crop steps: step k shows k / steps of the fill art. Step k's crop is crop_first (per
+# side, below) + (k - 1) * crop_step wide: the crest-side gap plus k / steps of the fill art (the fill sits in the box
+# at side 0 (28, 5) px, side 1 (15, 6) px).
+steps = 48
+crop_step = 6.0
+
+# The atlases, and which atlas (place in `atlases`) holds each part; the stripes have one atlas per animation frame.
+atlases = [
+  "#/menu/02_btl/furor_gauge/furor_gauge.g4tx",
+  "#/menu/02_btl/furor_gauge_up/furor_gauge_up.g4tx",
+  "#/menu/02_btl/furor_gauge_up2/furor_gauge_up2.g4tx",
+  "#/menu/02_btl/furor_gauge_down/furor_gauge_down.g4tx",
+  "#/menu/02_btl/furor_gauge_down2/furor_gauge_down2.g4tx",
+]
+atlas_of = { max = 1, trough = 1, spark = 1, base = 1, glow = 1 }
+stripe_atlas = { up = [2, 2, 3, 3], down = [4, 4, 5, 5] }
+
+# Sprite names: %s = the side's letter, then the crop step (%02d, 1 .. steps); a stripe adds its look (up / down) and
+# its animation frame (1 .. the look's stripe_atlas entries).
+[sprites]
+max = "furor_gauge_%s_max"
+trough = "furor_gauge_%s_trough"
+spark = "furor_gauge_%s_spark"
+base = "furor_gauge_%s_base_%02d"
+glow = "furor_gauge_%s_glow_%02d"
+stripe = "furor_gauge_%s_%s%d_%02d"
+
+# Sizes of the Max flames, the trough's box (it holds every fill-type piece) and a sparkle.
+[sizes]
+max = [336.0, 66.0]
+box = [306.0, 42.0]
+spark = [24.0, 24.0]
+
+# Per side (0 = own, left; 1 = rival, right): its sprite letter; how far the Max flames and the box reach inward past
+# the bar's crest-side end (reach) and stand above its middle (rise); crop_first: the width of crop step 1;
+# max_to_crest: the sparkle x of the crest end.
+
+[side.0]
+letter = "l"
+reach = { max = 21.0, box = 7.5 }
+rise = { max = 0.0, box = -1.5 }
+crop_first = 13.5
+max_to_crest = 210
+
+[side.1]
+letter = "r"
+reach = { max = 19.5, box = 4.5 }
+rise = { max = 0.0, box = -1.5 }
+crop_first = 11.625
+max_to_crest = 211
+
+# The Strikers sparkles of a full gauge: unit = layout units per sparkle unit, middle = the sparkle y of the bar's
+# middle, slots = sparkle layer instances per side, life = frames a sparkle lives; each spark: its slot, its start frame
+# (of a 60-frame loop) and its path from (x0, y0) to (x1, y1) in sparkle units.
+[sparkle]
+unit = 1.5
+middle = 22
+slots = 13
+life = 30
+sparks = [
+  { slot = 1, start = 0, x0 = 192, y0 = 31, x1 = 192, y1 = -1 },
+  { slot = 2, start = 10, x0 = 184, y0 = 39, x1 = 176, y1 = 7 },
+  { slot = 3, start = 20, x0 = 192, y0 = 31, x1 = 184, y1 = -1 },
+  { slot = 1, start = 30, x0 = 176, y0 = 15, x1 = 160, y1 = -25 },
+  { slot = 4, start = 0, x0 = 160, y0 = 23, x1 = 152, y1 = -9 },
+  { slot = 5, start = 10, x0 = 208, y0 = 23, x1 = 208, y1 = -17 },
+  { slot = 6, start = 20, x0 = 200, y0 = 31, x1 = 200, y1 = 15 },
+  { slot = 4, start = 30, x0 = 136, y0 = 15, x1 = 128, y1 = -33 },
+  { slot = 7, start = 0, x0 = 64, y0 = 31, x1 = 56, y1 = -1 },
+  { slot = 8, start = 10, x0 = 88, y0 = 23, x1 = 88, y1 = -9 },
+  { slot = 9, start = 20, x0 = 120, y0 = 31, x1 = 120, y1 = 7 },
+  { slot = 7, start = 30, x0 = 96, y0 = 23, x1 = 72, y1 = -33 },
+  { slot = 10, start = 0, x0 = 32, y0 = 23, x1 = 16, y1 = -1 },
+  { slot = 11, start = 10, x0 = 48, y0 = 39, x1 = 48, y1 = 7 },
+  { slot = 12, start = 20, x0 = 32, y0 = 23, x1 = 24, y1 = -17 },
+  { slot = 10, start = 30, x0 = 16, y0 = 7, x1 = 8, y1 = -41 },
+  { slot = 13, start = 0, x0 = 136, y0 = 39, x1 = 128, y1 = -17 },
+]

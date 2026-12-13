@@ -1,0 +1,47 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Riccardo_Di_Rigo@GO1"
+tags = ["brain", "noble"]
+
+[edit.model]
+colours = { hair = "#837471", face = "#F8C79C", iris = "#874D3F", skin = "#F8C79C" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Maestros_Call" = 1,
+  "VR.Technique.Fortissimo" = 1,
+  "VR.Technique.Hey_Presto" = 1,
+  "VR.Technique.Athenas_Anthem" = 52,
+}
+spirit = { "VR.Keshin.Maestro" = 43 }
+miximax = { "VR.Miximax.Mix_N_Match_Nobunaga" = 43 }
+
+# Riccardo Di Rigo: Controller of middle field (owner 2026-12-05): each pass he completes (match:kizuna_gain, its rival = the
+# receiver) gives the receiver all parameters +8 % for 5 s (target event_rival, a 5 s stack).
+[edit.passive]
+name = {
+  en = "Controller of middle field",
+  es = "Controlador del medio campo",
+  fr = "Maître du milieu de terrain",
+  de = "Herrscher des Mittelfelds",
+  it = "Regista del centrocampo",
+  pt = "Controlador do meio-campo",
+  ja = "中盤の支配者",
+  zh_hans = "中场掌控者",
+  zh_hant = "中場掌控者",
+}
+effects = { all_stats = "+8%", on = "VR.Event.Bond_Gain", to = "opponent", stack = { max = 1, seconds = 5 } }
+icon = "VictoryRoadDeluxe.passive_all_stats_self_event"
+
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Conductor"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Conductor"
+
+[edit.cards.main.param]
+growth_pattern = "specialist"
+stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, freedom = 107 }
+
+[edit.cards.main.skills]
+spirit = { "VR.Keshin.Maestro" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_Nobunaga" = 43 }

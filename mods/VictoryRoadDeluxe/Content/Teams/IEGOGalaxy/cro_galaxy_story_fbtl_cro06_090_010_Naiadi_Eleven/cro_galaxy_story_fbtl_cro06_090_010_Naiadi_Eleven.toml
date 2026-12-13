@@ -1,100 +1,17 @@
 type = "VRFW.Team"
 
-read_order = "Chronicle"
-
-schema = 3
-
-language = "en"
-
-
-[[add]]
-based_on = "tm_cro_go3_0900"
-key = "evt_te_736953"
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_090_010"
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whk01240 = 90, whd01310 = 112, whk01280 = 140 }  # Hydro Breath, Waterfall, Claw de Force
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01310 = 94, whd00240 = 200, whd01390 = 139 }  # Waterfall, Land of Ice, Logicstical Sync
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whd01310 = 97, whk01240 = 200, who00940 = 123, whd00130 = 136 }  # Waterfall, Hydro Breath, Spin Out, Spinning Cut
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01220 = 90, whd01310 = 99, whs02530 = 121 }  # Hydro Flow, Waterfall, Bubble Trouble
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01220 = 90, who01260 = 200, whd01310 = 100 }  # Hydro Flow, Jackknife, Waterfall
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01220 = 94, whs02530 = 107, whd00640 = 134 }  # Hydro Flow, Bubble Trouble, Vac Attack
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01220 = 93, whs02530 = 106, who00440 = 120 }  # Hydro Flow, Bubble Trouble, Ribbon Shower
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01220 = 91, whs02530 = 97, whd00240 = 122, who00440 = 134 }  # Hydro Flow, Bubble Trouble, Land of Ice, Ribbon Shower
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02530 = 95, who01220 = 101, whs01710 = 135 }  # Bubble Trouble, Hydro Flow, Snowstorm Leopard
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02530 = 96, whd01310 = 112, whs00600 = 125, who01050 = 136 }  # Bubble Trouble, Waterfall, Legendary Wolf, In-Line Stampede
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { whs02530 = 99, whs01130 = 200, who00590 = 124, whs02660 = 137 }  # Bubble Trouble, Megalodon, Air Ride, Straight Counter
-
-[[edit.member]]
-patch = true
-level_offset = 0
-moves = { who01260 = 1, whs02140 = 128 }  # Jackknife, Holy Roller
-
-[[edit]]
-id = "cro_galaxy_story_fbtl_cro06_090_010"
-
-[[edit.member]]
-patch = true
-moves = { whk01240 = 90, whd01310 = 112, whk01280 = 140 }  # Hydro Breath, Waterfall, Claw de Force
-aura = "wsk000100"
-
-[[edit.member]]
-slot = 3
-patch = true
-moves = { who01220 = 90, whd01310 = 99, whs02530 = 121 }  # Hydro Flow, Waterfall, Bubble Trouble
-aura = "wsd000090"
-
-[[edit.member]]
-patch = true
-moves = { who01220 = 90, who01260 = 200, whd01310 = 100 }  # Hydro Flow, Jackknife, Waterfall
-aura = "wsd000090"
-
-[[edit.member]]
-slot = 11
-patch = true
-moves = { who01260 = 1, whs02140 = 128 }  # Jackknife, Holy Roller
-aura = "wso000180"
+based_on = "VR.Team.Naiadi_Eleven"
+changes = [
+  { card = "VR.Character.Van_Tarel", level = "+0", techniques = { "VR.Technique.Hydro_Breath" = 90, "VR.Technique.Waterfall" = 112, "VR.Technique.Claw_De_Force" = 140 }, totem = "VR.Totem.Delpinus" },
+  { card = "VR.Character.Squalcha_Nhess", level = "+0", techniques = { "VR.Technique.Waterfall" = 94, "VR.Technique.Land_Of_Ice" = 200, "VR.Technique.Logicstical_Sync" = 139 } },
+  { card = "VR.Character.Sog_Galily", level = "+0", techniques = { "VR.Technique.Waterfall" = 97, "VR.Technique.Hydro_Breath" = 200, "VR.Technique.Spin_Out" = 123, "VR.Technique.Spinning_Cut" = 136 } },
+  { card = "VR.Character.Tinkel_Urmia", level = "+0", techniques = { "VR.Technique.Hydro_Flow" = 90, "VR.Technique.Waterfall" = 99, "VR.Technique.Bubble_Trouble" = 121 }, totem = "VR.Totem.Dolphanus" },
+  { card = "VR.Character.Plink_Powai", level = "+0", techniques = { "VR.Technique.Hydro_Flow" = 90, "VR.Technique.Jackknife" = 200, "VR.Technique.Waterfall" = 100 }, totem = "VR.Totem.Dolphanus" },
+  { card = "VR.Character.Sploosh_Saroma", level = "+0", techniques = { "VR.Technique.Hydro_Flow" = 94, "VR.Technique.Bubble_Trouble" = 107, "VR.Technique.Vac_Attack" = 134 } },
+  { card = "VR.Character.Puddel_Khaspian", level = "+0", techniques = { "VR.Technique.Hydro_Flow" = 93, "VR.Technique.Bubble_Trouble" = 106, "VR.Technique.Ribbon_Shower" = 120 } },
+  { card = "VR.Character.Droplit_Turkana", level = "+0", techniques = { "VR.Technique.Hydro_Flow" = 91, "VR.Technique.Bubble_Trouble" = 97, "VR.Technique.Land_Of_Ice" = 122, "VR.Technique.Ribbon_Shower" = 134 } },
+  { card = "VR.Character.Serban_Bacha", level = "+0", techniques = { "VR.Technique.Bubble_Trouble" = 95, "VR.Technique.Hydro_Flow" = 101, "VR.Technique.Snowstorm_Leopard" = 135 } },
+  { card = "VR.Character.Plip_Batur", level = "+0", techniques = { "VR.Technique.Bubble_Trouble" = 96, "VR.Technique.Waterfall" = 112, "VR.Technique.Legendary_Wolf" = 125, "VR.Technique.In_Line_Stampede" = 136 } },
+  { card = "VR.Character.Plunk_Balkhash", level = "+0", techniques = { "VR.Technique.Bubble_Trouble" = 99, "VR.Technique.Megalodon" = 200, "VR.Technique.Air_Ride" = 124, "VR.Technique.Straight_Counter" = 137 } },
+  { card = "VR.Character.Rondula_Flehl", level = "+0", techniques = { "VR.Technique.Jackknife" = 1, "VR.Technique.Holy_Roller" = 128 }, totem = "VR.Totem.Phoenichias" },
+]

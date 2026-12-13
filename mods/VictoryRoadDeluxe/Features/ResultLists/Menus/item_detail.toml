@@ -4,7 +4,6 @@ type = "VRFW.Menu"
 # category (an own text node, filled by Patches/soccer_result_menu_item/100_result_lists.lua) over its description
 # (the game's balloon text, here in the grey zone: its balloon art moves out of the screen). Only on this page: the
 # other screens that show team00_21_item_detail keep the retail panel.
-schema = 2
 
 [[VRFW.MenuRedirect]]
 object = "team00_21_item_detail"
@@ -19,7 +18,7 @@ set = [
 ]
 # the category line (style: white, left, 26 px; no default text)
 add = [
-    { block = "MenuTextSetting", parameter = "_text_cate01", values = [{ crc = "fs2_26_w_lc_2d2_001_nr" }] },
+    { block = "MenuTextSetting", parameter = "_text_cate01", values = ["fs2_26_w_lc_2d2_001_nr"] },
 ]
 
 # Layout (local, y up; the bar is x -441..411, y 139..19; the grey zone y 19..-78)

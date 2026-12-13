@@ -1,18 +1,60 @@
 type = "VRFW.Shop.Gacha"
 read_order = "Chronicle"
-schema = 1
 
 [[VRFW.GachaPool]]
 id = "kizuna_coin_gacha"
 node = "galaxy_kizuna_gacha"
-command = "chronicle_deluxe_gacha_command"
+# the framework's fallback text of a command row without its own
+command = {
+  en = "Use Bond Stars",
+  es = "Usar Estrellas de vínculo",
+  fr = "Utiliser des Étoiles de lien",
+  de = "Bindungssterne einsetzen",
+  it = "Usa Stelle Legame",
+  pt = "Usar Estrelas de Vínculo",
+  ja = "キズナスターを使う",
+  zh_hans = "使用友情辉星",
+  zh_hant = "使用閃緣之星",
+}
 banner = "chronicle_deluxe_gacha_banner01"
-title = "chronicle_deluxe_gacha_title"
+# the pool's name where a player is told how to get a card (BasicQOL's album)
+title = {
+  en = "Bond Stars gacha",
+  es = "Gacha de Estrellas de vínculo",
+  fr = "Gacha des Étoiles de lien",
+  de = "Bindungssterne-Gacha",
+  it = "Gacha delle Stelle Legame",
+  pt = "Gacha das Estrelas de Vínculo",
+  ja = "キズナスターガチャ",
+  zh_hans = "友情辉星扭蛋",
+  zh_hant = "閃緣之星扭蛋",
+}
 draws = [1, 12]
 draw_commands = ["chronicle_deluxe_gacha_draw_1", "chronicle_deluxe_gacha_draw_12"]
-cost_item = "tk_st000001"
-no_cost_text = "chronicle_deluxe_gacha_no_stars"
-count_text = "chronicle_deluxe_gacha_stars"
+cost_item = "VR.Currency.Bond_Star"
+no_cost_text = {
+  en = "You don't have enough Bond Stars.",
+  es = "No tienes suficientes Estrellas de vínculo.",
+  fr = "Tu n'as pas assez d'Étoiles de lien.",
+  de = "Du hast nicht genug Bindungssterne.",
+  it = "Non hai abbastanza Stelle Legame.",
+  pt = "Você não tem Estrelas de Vínculo suficientes.",
+  ja = "キズナスターが足りません。",
+  zh_hans = "友情辉星不足。",
+  zh_hant = "閃緣之星不足。",
+}
+# the command row's second line: how many bond stars the player has ({1})
+count_text = {
+  en = "Bond Stars: {1}",
+  es = "Estrellas de vínculo: {1}",
+  fr = "Étoiles de lien : {1}",
+  de = "Bindungssterne: {1}",
+  it = "Stelle Legame: {1}",
+  pt = "Estrelas de Vínculo: {1}",
+  ja = "キズナスター：{1}",
+  zh_hans = "友情辉星：{1}",
+  zh_hant = "閃緣之星：{1}",
+}
 cost_count = 5
 level = 10
 extensible = true
@@ -96,7 +138,6 @@ cards = [
 [[VRFW.GachaPool.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.GachaPool.embed.add]]
 id = "chronicle_deluxe_gacha_draw_1"
@@ -105,54 +146,3 @@ text = "x1 - {1}[$gaiji_chronicle_deluxe_bond_star]"
 [[VRFW.GachaPool.embed.add]]
 id = "chronicle_deluxe_gacha_draw_12"
 text = "x12 - {1}[$gaiji_chronicle_deluxe_bond_star]"
-
-# the framework's fallback text of a command row without its own
-[[VRFW.GachaPool.embed.add]]
-id = "chronicle_deluxe_gacha_command"
-text.en = "Use Bond Stars"
-text.es = "Usar Estrellas de vínculo"
-text.fr = "Utiliser des Étoiles de lien"
-text.de = "Bindungssterne einsetzen"
-text.it = "Usa Stelle Legame"
-text.pt = "Usar Estrelas de Vínculo"
-text.ja = "キズナスターを使う"
-text.zh_hans = "使用友情辉星"
-text.zh_hant = "使用閃緣之星"
-
-# the pool's name where a player is told how to get a card (BasicQOL's album)
-[[VRFW.GachaPool.embed.add]]
-id = "chronicle_deluxe_gacha_title"
-text.en = "Bond Stars gacha"
-text.es = "Gacha de Estrellas de vínculo"
-text.fr = "Gacha des Étoiles de lien"
-text.de = "Bindungssterne-Gacha"
-text.it = "Gacha delle Stelle Legame"
-text.pt = "Gacha das Estrelas de Vínculo"
-text.ja = "キズナスターガチャ"
-text.zh_hans = "友情辉星扭蛋"
-text.zh_hant = "閃緣之星扭蛋"
-
-[[VRFW.GachaPool.embed.add]]
-id = "chronicle_deluxe_gacha_no_stars"
-text.en = "You don't have enough Bond Stars."
-text.es = "No tienes suficientes Estrellas de vínculo."
-text.fr = "Tu n'as pas assez d'Étoiles de lien."
-text.de = "Du hast nicht genug Bindungssterne."
-text.it = "Non hai abbastanza Stelle Legame."
-text.pt = "Você não tem Estrelas de Vínculo suficientes."
-text.ja = "キズナスターが足りません。"
-text.zh_hans = "友情辉星不足。"
-text.zh_hant = "閃緣之星不足。"
-
-# the command row's second line: how many bond stars the player has ({1})
-[[VRFW.GachaPool.embed.add]]
-id = "chronicle_deluxe_gacha_stars"
-text.en = "Bond Stars: {1}"
-text.es = "Estrellas de vínculo: {1}"
-text.fr = "Étoiles de lien : {1}"
-text.de = "Bindungssterne: {1}"
-text.it = "Stelle Legame: {1}"
-text.pt = "Estrelas de Vínculo: {1}"
-text.ja = "キズナスター：{1}"
-text.zh_hans = "友情辉星：{1}"
-text.zh_hant = "閃緣之星：{1}"

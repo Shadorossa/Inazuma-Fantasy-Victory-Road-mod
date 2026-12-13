@@ -1,98 +1,42 @@
 type = "VRFW.Character"
-schema = 3
 
+# MF/FW · wind
+# hidden: owner 2026-12-08: young Arion of the GO flashback (cap; story team 0x2B7F33B4 like the masked Axel) leaves the album, the bank and its searches; owned copies and story use stay (docs/framework/card-filter.md)
 [[edit]]
-id = "c06037460"  # Arion Sherwind
-hidden = true  # owner 2026-12-08: young Arion of the GO flashback (cap; story team 0x2B7F33B4 like the masked Axel) leaves the album, the bank and its searches; owned copies and story use stay (docs/framework/card-filter.md)
-celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
-celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
-
-moves = [
-  { move = "whs01460", level = 1 },                         # Zephyr Shot
-  { move = "who00740", level = 1 },                         # Easy Breezy
-  { move = "whd00980", level = 1 },                         # Hyper-Swiper
-  { move = "who00950", level = 40 },                        # Tornado Tunnel
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wks00330", level = 1 },                         # Arch Pegasus
-]
-
-[[edit.cards]]
-id = "c06037460"  # MF/FW · wind
-growth = "normal"
-stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 111 }
-cells = { rogue_rarity = 5 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c06037460"
+id = "VR.Character.Arion_Sherwind@GO1_6"
+hidden = true
 tags = ["captain", "rookie"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#9D5735", face = "#F1B67C", iris = "#656D82", skin = "#F1B67C" }
 
-[[edit.embed.add]]
-id = "c06037460_captain_s_heart"
-blocks = ["go_count_own_group_team_max4", "go_stat_self_technique_2", "go_card_c06037460"]
-icon = "VictoryRoadDeluxe.passive_technique_self_count"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 111 }
 
-[[edit.embed.VRFW.Character]]
-character = "c06037460"
-passive = "c06037460_captain_s_heart"
+[edit.skills]
+techniques = {
+  "VR.Technique.Zephyr_Shot" = 1,
+  "VR.Technique.Easy_Breezy" = 1,
+  "VR.Technique.Hyper_Swiper" = 1,
+  "VR.Technique.Tornado_Tunnel" = 40,
+}
+spirit = { "VR.Keshin.Arch_Pegasus" = 1 }
+miximax = { "VR.Miximax.Mix_N_Match_King_Arthur" = 43 }
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
+[edit.passive]
+name = {
+  en = "Captain's Heart",
+  es = "Corazón de capitán",
+  fr = "Cœur de capitaine",
+  de = "Herz des Kapitäns",
+  it = "Cuore da capitano",
+  pt = "Coração de capitão",
+  ja = "キャプテンの心",
+  zh_hans = "队长之心",
+  zh_hant = "隊長之心",
+}
+effects = { technique_stat = "+2%", per = { who = "same_group", max = 4, group = "side_characters" } }
 
-[[edit.embed.VRFW.Stat]]
-id = "go_stat_self_technique_2"
-value = 2
-mode = "percent"
-stats = ["technique"]
-target = "self"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "go_card_c06037460"
-passive = "signature_c06037460"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c06037460"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Captain's Heart[C]\\nPer teammate from [CPASSIVE01]Sub Character[C] on the pitch:\\ntechnique [CPASSIVE01]+2%[C] (max 4)"
-description.es = "[CPASSIVE01]Corazón de capitán[C]\\nPor cada compañero del equipo [CPASSIVE01]Personajes secundarios[C] en el campo:\\ntécnica [CPASSIVE01]+2 %[C] (máx. 4)"
-description.fr = "[CPASSIVE01]Cœur de capitaine[C]\\nPar coéquipier de [CPASSIVE01]Personnage secondaire[C] sur le terrain :\\ntechnique [CPASSIVE01]+2 %[C] (max 4)"
-description.de = "[CPASSIVE01]Herz des Kapitäns[C]\\nPro Mitspieler aus [CPASSIVE01]Nebencharakter[C] auf dem Platz:\\nTechnik [CPASSIVE01]+2 %[C] (max. 4)"
-description.it = "[CPASSIVE01]Cuore da capitano[C]\\nPer ogni compagno di [CPASSIVE01]Personaggi secondari[C] in campo:\\ntecnica [CPASSIVE01]+2%[C] (max 4)"
-description.pt = "[CPASSIVE01]Coração de capitão[C]\\nPor cada colega de [CPASSIVE01]Personagens Secundários[C] em campo:\\ntécnica [CPASSIVE01]+2%[C] (máx. 4)"
-description.ja = "[CPASSIVE01]キャプテンの心[C]\\nピッチ上の[CPASSIVE01]サブキャラクター[C]の味方1人につき：\\nテクニック[CPASSIVE01]+2％[C]（最大4人）"
-description.zh_hans = "[CPASSIVE01]队长之心[C]\\n场上每有1名[CPASSIVE01]次要角色[C]的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
-description.zh_hant = "[CPASSIVE01]隊長之心[C]\\n場上每有1名[CPASSIVE01]次要角色[C]的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c06037460"
-hair = "#9D5735"
-face = "#F1B67C"
-iris = "#656D82"
-skin = "#F1B67C"
+[edit.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Hurricane_Dribble"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Hurricane_Dribble"

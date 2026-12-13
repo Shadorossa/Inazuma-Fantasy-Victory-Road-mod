@@ -1,93 +1,34 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_orion_0400_bb"
 name_text = "arabian_firebirds"
-series = "ORION"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s24g001b"
+stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-tactics = ["wht30390", "wht30060", "wht30260"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "s24g001b", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
-same_as = ["tm_cro_orion_0400"]
-roster = "exact"
+tactics = ["VR.Technique.Searing_Pace", "VR.Technique.Perfect_Zone_Press", "VR.Technique.Sandstorm_Skid"]
+appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+same_as = ["VR.Team.Arabian_Firebirds"]
 description = 0
-formation = "ie1_0900_formation"
-kit = "ORION_arab"
-emblem = "em080005"
+formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
+kit = "VR.Kit.Arabian_Firebirds"
+emblem = "VR.Crest.Arabian_Firebirds"
 skills = []
-stadium = "s24g001b"
-
-[[add.member]]
-card = "c08050010"
-captain = true
-moves = { whk01540 = 1, whk00350 = 1, whk00830 = 1, whk00770 = 1, wap01002 = 1 }  # Sun Block, Double Rocket, Power Spike, Close Counter, Keeper's Grit
-
-[[add.member]]
-card = "c08050020"
-moves = { whd00910 = 1, whd00110 = 1, whd01580 = 1 }  # Wall of Atlantis, Horn Train, Red Hot Shower
-
-[[add.member]]
-card = "c08050030"
-moves = { who00800 = 1, whd01580 = 1, who00410 = 1, whd00480 = 1, wap01003 = 1 }  # Ball Lightning, Red Hot Shower, Warp Drive, Ignited Steal, Ironclad Guardian
-
-[[add.member]]
-card = "c08050040"
-moves = { whs00250 = 1, whs00570 = 1, who00490 = 1, who00090 = 1 }  # Run Ball Run, Heel Kick, Kangaroo Kick, Rodeo Clown
-
-[[add.member]]
-slot = 6
-card = "c08050050"
-number = 5
-moves = { who00800 = 1, whd01580 = 1, who00410 = 1 }  # Ball Lightning, Red Hot Shower, Warp Drive
-
-[[add.member]]
-card = "c08050060"
-number = 6
-moves = { who00580 = 1, whd00870 = 1, who00760 = 1 }  # Liar Shot, Solar Surprise, Boomerang Bluff
-
-[[add.member]]
-card = "c08050070"
-number = 7
-moves = { who00460 = 1, whd00270 = 1, who00270 = 1 }  # Flame Veil, Heavy Mettle, Gale Dash
-
-[[add.member]]
-slot = 5
-card = "c08050080"
-number = 8
-moves = { whd01580 = 1, who00410 = 1, who00800 = 1 }  # Red Hot Shower, Warp Drive, Ball Lightning
-
-[[add.member]]
-slot = 4
-card = "c08050090"
-number = 11
-moves = { whs00540 = 1, who00800 = 1, who00760 = 1, whd01580 = 1 }  # Double Grenade, Ball Lightning, Boomerang Bluff, Red Hot Shower
-
-[[add.member]]
-slot = 9
-card = "c08050100"
-number = 9
-moves = { whs00720 = 1, whs03190 = 1, whs00240 = 1, whd01580 = 1 }  # Eagle Buster, Flaming Firebird, Condor Dive, Red Hot Shower
-
-[[add.member]]
-card = "c08050110"
-number = 10
-moves = { whs03190 = 1, who00670 = 1, whs01510 = 1, whs00790 = 1, wap01001 = 1 }  # Flaming Firebird, Pyrokinetic, Bouncing Bomb, Atomic Flare, Burning Overdrive
-
-[[add.member]]
-card = "c08050120"
-number = 14
-moves = { whd01580 = 1, who00800 = 1, who00160 = 1, whs03190 = 1, wap01005 = 1 }  # Red Hot Shower, Ball Lightning, Afterimage, Flaming Firebird, Instant Burst
-
-[[add.member]]
-card = "c08050130"
-number = 16
-moves = { whd01580 = 1, who00410 = 1, who00160 = 1, whs03190 = 1, wap01004 = 1 }  # Red Hot Shower, Warp Drive, Afterimage, Flaming Firebird, Elemental Catalyst
-
-[[add.member]]
-slot = 19
-card = "c11808060"
-number = 0
+stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium_2"
+captain = "VR.Character.Falcon_Al_Saqir"
+members = [
+  { card = "VR.Character.Falcon_Al_Saqir", techniques = { "VR.Technique.Sun_Block" = 1, "VR.Technique.Double_Rocket" = 1, "VR.Technique.Power_Spike" = 1, "VR.Technique.Close_Counter" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Osprey_Al_Bahar", techniques = { "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Horn_Train" = 1, "VR.Technique.Red_Hot_Shower" = 1 } },
+  { card = "VR.Character.Merlin_Al_Yaman", techniques = { "VR.Technique.Ball_Lightning" = 1, "VR.Technique.Red_Hot_Shower" = 1, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Ignited_Steal" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Kestrel_Al_Sahir", techniques = { "VR.Technique.Run_Ball_Run" = 1, "VR.Technique.Heel_Kick" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Rodeo_Clown" = 1 } },
+  { card = "VR.Character.Buzzard_Al_Sahma", slot = 6, number = 5, techniques = { "VR.Technique.Ball_Lightning" = 1, "VR.Technique.Red_Hot_Shower" = 1, "VR.Technique.Warp_Drive" = 1 } },
+  { card = "VR.Character.Griffon_Al_Qahir", number = 6, techniques = { "VR.Technique.Liar_Shot" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Technique.Boomerang_Bluff" = 1 } },
+  { card = "VR.Character.Shrike_Al_Jazzar", number = 7, techniques = { "VR.Technique.Flame_Veil" = 1, "VR.Technique.Heavy_Mettle" = 1, "VR.Technique.Gale_Dash" = 1 } },
+  { card = "VR.Character.Hawke_Al_Bazzar", slot = 5, number = 8, techniques = { "VR.Technique.Red_Hot_Shower" = 1, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Ball_Lightning" = 1 } },
+  { card = "VR.Character.Robin_Al_Ahmar", slot = 4, number = 11, techniques = { "VR.Technique.Double_Grenade" = 1, "VR.Technique.Ball_Lightning" = 1, "VR.Technique.Boomerang_Bluff" = 1, "VR.Technique.Red_Hot_Shower" = 1 } },
+  { card = "VR.Character.Condor_Al_Kundur", slot = 9, number = 9, techniques = { "VR.Technique.Eagle_Buster" = 1, "VR.Technique.Flaming_Firebird" = 1, "VR.Technique.Condor_Dive" = 1, "VR.Technique.Red_Hot_Shower" = 1 } },
+  { card = "VR.Character.Perry_Al_Surah", number = 10, techniques = { "VR.Technique.Flaming_Firebird" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Bouncing_Bomb" = 1, "VR.Technique.Atomic_Flare" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Harris_Al_Suhra", number = 14, techniques = { "VR.Technique.Red_Hot_Shower" = 1, "VR.Technique.Ball_Lightning" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Flaming_Firebird" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Eagle_Al_Suhra", number = 16, techniques = { "VR.Technique.Red_Hot_Shower" = 1, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Afterimage" = 1, "VR.Technique.Flaming_Firebird" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Anqa_Qushchi", slot = 19, number = 0 },
+]

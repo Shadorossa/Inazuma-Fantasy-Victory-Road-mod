@@ -1,0 +1,25 @@
+type = "VRFW.Synergy"
+
+[[add]]
+id = "Bond_Of_The_Stars"
+category = "archetype"
+name = {
+  en = "The Bond of the Stars",
+  es = "El lazo de las estrellas",
+  fr = "Le lien des étoiles",
+  de = "Das Band der Sterne",
+  it = "Il legame delle stelle",
+  pt = "O laço das estrelas",
+  ja = "[星/ほし]のキズナ",
+  zh_hans = "星之友情",
+  zh_hant = "星之閃緣",
+}
+icon = "icon.toml"
+requires = { pool = ["VR.Character.Philip_Star@Orion", "VR.Character.Lucas_Star@Orion"] }
+effects = {
+    main = [
+        { affinity = "+16%", if = { archetype = "VR.Archetype.Bond" } },
+        { combination_power = "+5%" },
+    ],
+    secondary = { focus_df = "+3%" },
+}

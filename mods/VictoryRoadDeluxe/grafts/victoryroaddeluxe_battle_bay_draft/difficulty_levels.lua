@@ -9,7 +9,6 @@ VictoryRoadDeluxe.battle_bay_difficulty = {
   SET = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_SET@,
   OPTION_NEXT = @crc:CMND_VRFW_MATCH_OPTION_NEXT@,
   RIVAL_ROW = "VictoryRoadDeluxe.rival_difficulty", -- the row the level is a value of (options.toml)
-  SIZE_BY_ROWS = { [1] = 0, [2] = 0, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }, -- the window's size code per row count (sub_window_group getMaxParamNum)
 }
 
 function VictoryRoadDeluxe.battle_bay_difficulty_log(...)
@@ -65,11 +64,7 @@ function VictoryRoadDeluxe.battle_bay_difficulty_window(scope)
     end
     ids[i] = id
   end
-  local code = D.SIZE_BY_ROWS[#ids]
-  if code == nil then
-    error(#ids .. " levels: no window size for that many rows")
-  end
-  return #ids, ids, code, L.index, L.index
+  return #ids, ids, (VRFW.list_rows.size_code(#ids)), L.index, L.index
 end
 
 -- The next match plays level `name` on the row «Rival difficulty» (false / nil: the row's stored value again).

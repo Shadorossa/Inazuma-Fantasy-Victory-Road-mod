@@ -1,13 +1,16 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VictoryRoadDeluxe.Rogue.Item type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Item"
-label = "Run items"
-label_es = "Objetos de partida"
-doc = "The items a run can give or sell, with their rarity, price, effect and upgrades."
-doc_es = "Los objetos que puede dar o vender una partida, con su rareza, precio, efecto y mejoras."
+label = {
+  en = "Run items",
+  es = "Objetos de partida",
+}
+doc = {
+  en = "The items a run can give or sell, with their rarity, price, effect and upgrades.",
+  es = "Los objetos que puede dar o vender una partida, con su rareza, precio, efecto y mejoras.",
+}
 
 [add.entry.Inventory]
 entry_table = "inventory"
@@ -18,6 +21,7 @@ max_slots = { type = "int" }
 entry_table = "defaults"
 single = true
 icon = { type = "string" }
+icon_atlas = { type = "string", doc = "the icon sheet of the items' icons" }
 
 [add.entry.Rarity]
 entry_table = "rarity"

@@ -1,87 +1,70 @@
 type = "VRFW.Shop"
 read_order = "Equipment"
-schema = 2
 # Every row VictoryRoadDeluxe sells in the game's story Chronicle shop opened from a menu,
 # in the order the items are read (owner 2026-12-06: shop rows live in the shop's file, never in what they sell).
 # Each classic equipment item is sold where its closest retail item is, at that item's price.
 
 [[edit]]
-id = "0x61245112"
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.noble_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.muay_tigers_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0107001
-item = "VictoryRoadDeluxe.peasant_gloves"
-costs = [{ currency = "tk_hr000001", count = 1 }, { currency = "tk_hr000003", count = 30 }]
-[[edit.entry]]  # as eq_mi0107001
-item = "VictoryRoadDeluxe.ivy_selective_gloves"
-costs = [{ currency = "tk_hr000001", count = 1 }, { currency = "tk_hr000003", count = 30 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.despairado_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.echo_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0104701
-item = "VictoryRoadDeluxe.binary_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
-[[edit.entry]]  # as eq_mi0104701
-item = "VictoryRoadDeluxe.sandstorm_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.knights_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0104501
-item = "VictoryRoadDeluxe.terror_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
-[[edit.entry]]  # as eq_mi0104501
-item = "VictoryRoadDeluxe.lunar_sea_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
-[[edit.entry]]  # as eq_mi0104501
-item = "VictoryRoadDeluxe.royal_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
-[[edit.entry]]  # as eq_mi0104701
-item = "VictoryRoadDeluxe.warrior_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.wildfire_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.sunbeam_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.milky_way_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.bright_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0104501
-item = "VictoryRoadDeluxe.volcano_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.aristocrat_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_mi0104501
-item = "VictoryRoadDeluxe.magmavia_eleven_gloves"
-costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
-[[edit.entry]]  # as eq_mi0102001
-item = "VictoryRoadDeluxe.golden_oldies_gloves"
-costs = [{ currency = "tk_hr000005", count = 3 }]
-[[edit.entry]]  # as eq_ac0103801
-item = "VictoryRoadDeluxe.silver_pendant"
-costs = [{ currency = "tk_hr000003", count = 5 }]
-[[edit.entry]]  # as eq_sh070201
-item = "VictoryRoadDeluxe.current_boots"
-costs = [{ currency = "tk_hr000002", count = 10 }, { currency = "tk_hr000006", count = 10 }]
-[[edit.entry]]  # as eq_sh070201
-item = "VictoryRoadDeluxe.eternal_boots"
-costs = [{ currency = "tk_hr000002", count = 10 }, { currency = "tk_hr000006", count = 10 }]
-[[edit.entry]]  # as eq_sh070201
-item = "VictoryRoadDeluxe.devotion_boots"
-costs = [{ currency = "tk_hr000002", count = 10 }, { currency = "tk_hr000006", count = 10 }]
-[[edit.entry]]  # as eq_sh070201
-item = "VictoryRoadDeluxe.warrior_sandals"
-costs = [{ currency = "tk_hr000002", count = 10 }, { currency = "tk_hr000006", count = 10 }]
+id = "VR.Shop.Story_Chronicle_Shop"
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = ["VictoryRoadDeluxe.Equipment.Noble_Gloves", "VictoryRoadDeluxe.Equipment.Muay_Tigers_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Grandpas_Notebook_Page_Super_Moves" = 1, "VR.Currency.Practice_Is_Like_Rice_Balls" = 30 }
+items = ["VictoryRoadDeluxe.Equipment.Peasant_Gloves", "VictoryRoadDeluxe.Equipment.Ivy_Selective_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = ["VictoryRoadDeluxe.Equipment.Despairado_Gloves", "VictoryRoadDeluxe.Equipment.Echo_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 5, "VR.Currency.Coordinator_Silvias_Diary_Page" = 5 }
+items = ["VictoryRoadDeluxe.Equipment.Binary_Gloves", "VictoryRoadDeluxe.Equipment.Sandstorm_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = ["VictoryRoadDeluxe.Equipment.Knights_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 5, "VR.Currency.Under_The_Starry_Sky" = 10 }
+items = ["VictoryRoadDeluxe.Equipment.Terror_Gloves", "VictoryRoadDeluxe.Equipment.Lunar_Sea_Gloves", "VictoryRoadDeluxe.Equipment.Royal_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 5, "VR.Currency.Coordinator_Silvias_Diary_Page" = 5 }
+items = ["VictoryRoadDeluxe.Equipment.Warrior_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = [
+    "VictoryRoadDeluxe.Equipment.Wildfire_Gloves", "VictoryRoadDeluxe.Equipment.Sunbeam_Gloves", "VictoryRoadDeluxe.Equipment.Milky_Way_Gloves",
+    "VictoryRoadDeluxe.Equipment.Bright_Gloves",
+]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 5, "VR.Currency.Under_The_Starry_Sky" = 10 }
+items = ["VictoryRoadDeluxe.Equipment.Volcano_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = ["VictoryRoadDeluxe.Equipment.Aristocrat_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 5, "VR.Currency.Under_The_Starry_Sky" = 10 }
+items = ["VictoryRoadDeluxe.Equipment.Magmavia_Eleven_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Shadow_Plans_Page" = 3 }
+items = ["VictoryRoadDeluxe.Equipment.Golden_Oldies_Gloves"]
+
+[[edit.sell]]
+price = { "VR.Currency.Practice_Is_Like_Rice_Balls" = 5 }
+items = ["VictoryRoadDeluxe.Equipment.Silver_Pendant"]
+
+[[edit.sell]]
+price = { "VR.Currency.Inspirational_Quotes" = 10, "VR.Currency.Coordinator_Silvias_Diary_Page" = 10 }
+items = [
+    "VictoryRoadDeluxe.Equipment.Current_Boots", "VictoryRoadDeluxe.Equipment.Eternal_Boots", "VictoryRoadDeluxe.Equipment.Devotion_Boots",
+    "VictoryRoadDeluxe.Equipment.Warrior_Sandals",
+]

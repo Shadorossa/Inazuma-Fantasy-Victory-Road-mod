@@ -1,3 +1,4 @@
+-- vrfw: library = true
 -- Miximax in the Mix slot: the player picks a base and a partner card; the framework's miximax store keeps the fusion
 -- and builds the look from the palettes (a prebuilt pair wins); this script checks the pair, gives the stat transfer
 -- in the match and answers the create screens and the scene.

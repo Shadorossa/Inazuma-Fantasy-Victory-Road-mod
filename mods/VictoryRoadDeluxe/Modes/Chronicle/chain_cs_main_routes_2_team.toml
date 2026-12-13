@@ -1,42 +1,42 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # Chrono Stone Chains II: Hidden and Lost: the boards hd_, ls_ of the fused chain cs_main_routes, split off for one page each (owner 2026-11-21); the original node of cs_hidden.
 [[VRFW.RouteNode]]
 Name = "cs_chain_hidden"
 Slot = 337
-After = "fbtl_cro05_240_010"  # WHEN: The Despairadoes, the anchor of its own series: its win opens the node
-Beside = "fbtl_cro05_200_010"  # WHERE: the CS post-game area, beside «Aullido Lunar» (Lunar Howl), the last rival of the original Hidden Chain (2026-11-20; was the IE2 «Campo del Mary Times», Okinawa)
+After = "VR.Match.The_Despairadoes"  # WHEN: The Despairadoes, the anchor of its own series: its win opens the node
+Beside = "VR.Match.Lunar_Howl"  # WHERE: the CS post-game area, beside «Aullido Lunar» (Lunar Howl), the last rival of the original Hidden Chain (2026-11-20; was the IE2 «Campo del Mary Times», Okinawa)
 Dir = "RU"
 Pos = [-17.5, 40.5]
-Team = "VictoryRoadDeluxe.cs_hidden_m01"  # only gives the piece a game (never played)
-TemplateGame = "fbtl_cro05_240_010"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M01"  # only gives the piece a game (never played)
+TemplateGame = "VR.Match.The_Despairadoes"
 Difficulties = [4]  # cleared when every match of the chain is won
-Icon = "chain_cs_main_routes_2.png"  # Victoria Vanguard (VR c06037400) gold bust (chain_icon_build.py --vr-bust c06037400 --era-kit)
+Icon = ":Content/Teams/Chronicle/chain_cs_main_routes_2/chain_cs_main_routes_2.png"  # Victoria Vanguard (VR c06037400) gold bust (chain_icon_build.py --vr-bust c06037400 --era-kit)
 Chain = "cs_main_routes_2"
 Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
-Title.es = "Chrono Stone: cadenas secretas"
-Title.en = "Chrono Stone Secret taisen route"
-Title.fr = "Chaînes secrètes de Chrono Stone"
-Title.de = "Chrono-Stone: Geheimketten"
-Title.it = "Catene segrete di Chrono Stone"
-Title.pt = "Cadeias secretas de Chrono Stone"
-Title.ja = "クロノ・ストーンの秘密連戦"
-Title.zh_hans = "超时空之石秘密对战路线"
-Title.zh_hant = "超時空之石祕密對戰路線"
+Title = {
+  en = "Chrono Stone Secret taisen route",
+  es = "Chrono Stone: cadenas secretas",
+  fr = "Chaînes secrètes de Chrono Stone",
+  de = "Chrono-Stone: Geheimketten",
+  it = "Catene segrete di Chrono Stone",
+  pt = "Cadeias secretas de Chrono Stone",
+  ja = "クロノ・ストーンの秘密連戦",
+  zh_hans = "超时空之石秘密对战路线",
+  zh_hant = "超時空之石祕密對戰路線",
+}
 
 
 # The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
 # match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
 # the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
 [VRFW.RouteNode.Walk]
-Game = "fbtl_cro05_240_010"  # the node's match: its stadium_map and its map_environment's hour
+Game = "VR.Match.The_Despairadoes"  # the node's match: its stadium_map and its map_environment's hour
 Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
 Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
 Radius = 2.5  # the talk input works this close to him
-Npc = "c06037400"  # the chain icon's character, in his own clothes
+Npc = "VR.Character.Victoria_Vanguard@GO1"  # the chain icon's character, in his own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
 BoardSpacing = 5.9  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
@@ -46,21 +46,23 @@ Enter = false  # the node opens its chain board at once: the walk is only this p
 
 [[VRFW.Chain]]
 Name = "cs_main_routes_2"
-TemplateGame = "fbtl_cro05_240_010"
+TemplateGame = "VR.Match.The_Despairadoes"
 Difficulty = 4
 SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 RivalStats = "normal"
 Rules = "chronicle_deluxe_chain"
 FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
-Title.es = "Chrono Stone: cadenas secretas"
-Title.en = "Chrono Stone Secret taisen route"
-Title.fr = "Chaînes secrètes de Chrono Stone"
-Title.de = "Chrono-Stone: Geheimketten"
-Title.it = "Catene segrete di Chrono Stone"
-Title.pt = "Cadeias secretas de Chrono Stone"
-Title.ja = "クロノ・ストーンの秘密連戦"
-Title.zh_hans = "超时空之石秘密对战路线"
-Title.zh_hant = "超時空之石祕密對戰路線"
+Title = {
+  en = "Chrono Stone Secret taisen route",
+  es = "Chrono Stone: cadenas secretas",
+  fr = "Chaînes secrètes de Chrono Stone",
+  de = "Chrono-Stone: Geheimketten",
+  it = "Catene segrete di Chrono Stone",
+  pt = "Cadeias secretas de Chrono Stone",
+  ja = "クロノ・ストーンの秘密連戦",
+  zh_hans = "超时空之石秘密对战路线",
+  zh_hant = "超時空之石祕密對戰路線",
+}
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 Cols = 13
@@ -85,25 +87,25 @@ Pos = [7, 3]
 Id = "hd_m01"
 Kind = "match"
 Pos = [8, 1]
-Team = "VictoryRoadDeluxe.cs_hidden_m01"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M01"
 Level = 112
 [[VRFW.Chain.Tile.Drop]]  # «Wind God's Dance» (original drop)
-Item = "who00530"
+Item = "VR.Technique.Wind_Gods_Dance"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hunter's Net» (original drop)
-Item = "whd00730"
+Item = "VR.Technique.Hunters_Net"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Katana Kick» (drop of a team not on the board)
-Item = "whs01500"
+Item = "VR.Technique.Katana_Kick"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Acrobatic Keep» (drop of a team not on the board)
-Item = "who00870"
+Item = "VR.Technique.Acrobatic_Keep"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Great Wall» (a move this team plays)
-Item = "whd00890"
+Item = "VR.Technique.Great_Wall"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Flower Power» (a move this team plays)
-Item = "whk00360"
+Item = "VR.Technique.Flower_Power"
 Chance = 15
 
   # 2: Volcánicos (cs_08, original level 78; new team)
@@ -112,25 +114,25 @@ Id = "hd_m02"
 Kind = "match"
 Pos = [10, 1]
 Links = ["hd_m05"]
-Team = "VictoryRoadDeluxe.cs_hidden_m02"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M02"
 Level = 150
-[[VRFW.Chain.Tile.Drop]]  # «Rainbow Paint» (original drop)
-Item = "ke000975"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Rainbow_Paint"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Zigzag Spark» (original drop)
-Item = "who00080"
+Item = "VR.Technique.Zigzag_Spark"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Criss-Cross» (original drop)
-Item = "who00790"
+Item = "VR.Technique.Criss_Cross"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin 7» (original drop)
-Item = "whs01480"
+Item = "VR.Technique.Emperor_Penguin_7"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Pyroclastic» (original drop)
-Item = "who00770"
+Item = "VR.Technique.Pyroclastic"
 Chance = 5
 [[VRFW.Chain.Tile.Drop]]  # «Horn Train» (drop of a team not on the board)
-Item = "whd00110"
+Item = "VR.Technique.Horn_Train"
 Chance = 5
 
   # 3: Wind Eyes NN (cs_08, original level 70; new team)
@@ -139,25 +141,25 @@ Id = "hd_m03"
 Kind = "match"
 Pos = [5, 3]
 Links = ["hd_c00"]
-Team = "VictoryRoadDeluxe.cs_hidden_m03"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M03"
 Level = 142
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (original drop)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (original drop)
-Item = "whd00790"
+Item = "VR.Technique.Ozone_Flayer"
 Chance = 5
 [[VRFW.Chain.Tile.Drop]]  # «Jungle Jam» (drop of a team not on the board)
-Item = "whd01020"
+Item = "VR.Technique.Jungle_Jam"
 Chance = 5
 [[VRFW.Chain.Tile.Drop]]  # «Song of the Three Kingdoms» (drop of a team not on the board)
-Item = "whk01100"
+Item = "VR.Technique.Song_Of_The_Three_Kingdoms"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Ultrasonic» (a move this team plays)
-Item = "whk00820"
+Item = "VR.Technique.Ultrasonic"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Killer Whale» (a move this team plays)
-Item = "whd00800"
+Item = "VR.Technique.Killer_Whale"
 Chance = 15
 
   # 4: Brisa Oscura (cs_11, original level 46; new team)
@@ -166,25 +168,25 @@ Id = "hd_m04"
 Kind = "match"
 Pos = [8, 2]
 Links = ["hd_m05", "hd_start"]
-Team = "VictoryRoadDeluxe.cs_hidden_m04"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M04"
 Level = 112
 [[VRFW.Chain.Tile.Drop]]  # «Odin Sword» (drop of a team not on the board)
-Item = "whs01070"
+Item = "VR.Technique.Odin_Sword"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Song of the Three Kingdoms» (drop of a team not on the board)
-Item = "whk01100"
+Item = "VR.Technique.Song_Of_The_Three_Kingdoms"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Rotary Sander» (a move this team plays)
-Item = "whk01060"
+Item = "VR.Technique.Rotary_Sander"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Wormhole» (a move this team plays)
-Item = "whk00410"
+Item = "VR.Technique.Wormhole"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Jumbo Sandwich» (a move this team plays)
-Item = "whd00850"
+Item = "VR.Technique.Jumbo_Sandwich"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Acrobatic Keep» (a move this team plays)
-Item = "who00870"
+Item = "VR.Technique.Acrobatic_Keep"
 Chance = 15
 
   # 5: Relámpagos Nocturnos (cs_11, original level 78; new team)
@@ -192,25 +194,25 @@ Chance = 15
 Id = "hd_m05"
 Kind = "match"
 Pos = [9, 2]
-Team = "VictoryRoadDeluxe.cs_hidden_m05"
+Team = "VictoryRoadDeluxe.Team.Cs_Hidden_M05"
 Level = 144
-[[VRFW.Chain.Tile.Drop]]  # «Fussy Coffee Mill» (original drop)
-Item = "ke000948"
+[[VRFW.Chain.Tile.Drop]]  # original drop
+Item = "VictoryRoadDeluxe.Item.Fussy_Coffee_Mill"
 Chance = 30
 [[VRFW.Chain.Tile.Drop]]  # «Zigzag Spark» (original drop)
-Item = "who00080"
+Item = "VR.Technique.Zigzag_Spark"
 Chance = 25
 [[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin 7» (original drop)
-Item = "whs01480"
+Item = "VR.Technique.Emperor_Penguin_7"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Plasma Cut» (original drop)
-Item = "who01000"
+Item = "VR.Technique.Plasma_Cut"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Pyroclastic» (original drop)
-Item = "who00770"
+Item = "VR.Technique.Pyroclastic"
 Chance = 5
 [[VRFW.Chain.Tile.Drop]]  # «Odin Sword» (drop of a team not on the board)
-Item = "whs01070"
+Item = "VR.Technique.Odin_Sword"
 Chance = 15
 
 # The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
@@ -221,7 +223,7 @@ Id = "hd_c00"
 Kind = "chest"
 Pos = [4, 2]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0x02E93E49  # manual of the VR skill of the same name
+Item = "VR.Technique.Werewolf_Howl"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "hd_l14"
@@ -229,7 +231,7 @@ Kind = "blocked"
 Pos = [6, 2]
 Links = ["hd_m03", "hd_start"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000912"  # VictoryRoadDeluxe.cs_pass_hidden_2 «Tarjeta Oculta 2», owned after the win of cs_main_routes ou_m12 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Hidden_Ticket_2"
 
 [[VRFW.Chain.Tile]]
 Id = "hd_l17"
@@ -237,7 +239,7 @@ Kind = "blocked"
 Pos = [7, 2]
 Links = ["hd_m01", "hd_start"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000911"  # VictoryRoadDeluxe.cs_pass_hidden_1 «Tarjeta Oculta 1», owned after the win of cs_main_routes ou_m12 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Hidden_Ticket_1"
 
 [[VRFW.Chain.Tile]]
 Id = "hd_l28"
@@ -261,25 +263,25 @@ Id = "ls_m01"
 Kind = "match"
 Pos = [7, 4]
 Links = ["ls_m03", "hd_start"]
-Team = "VictoryRoadDeluxe.cs_lost_m01"
+Team = "VictoryRoadDeluxe.Team.Cs_Lost_M01"
 Level = 112
 [[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (drop of a team not on the board)
-Item = "whs01760"
+Item = "VR.Technique.Fire_Tornado_DD"
 Chance = 5
-[[VRFW.Chain.Tile.Drop]]  # «World Slopes Catalogue» (drop of a team not on the board)
-Item = "ke000981"
+[[VRFW.Chain.Tile.Drop]]  # drop of a team not on the board
+Item = "VictoryRoadDeluxe.Item.World_Slopes_Catalogue"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (a move this team plays)
-Item = "whk00760"
+Item = "VR.Technique.Combustion_Catch"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Jumping Whack» (a move this team plays)
-Item = "whk01070"
+Item = "VR.Technique.Jumping_Whack"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Pancake Defence» (a move this team plays)
-Item = "whd00810"
+Item = "VR.Technique.Pancake_Defence"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (a move this team plays)
-Item = "whd00770"
+Item = "VR.Technique.Thiefs_Eye"
 Chance = 15
 
   # 2: Multiorejas LL (cs_09, original level 38; new team)
@@ -288,25 +290,25 @@ Id = "ls_m02"
 Kind = "match"
 Pos = [9, 4]
 Links = ["ls_m04"]
-Team = "VictoryRoadDeluxe.cs_lost_m02"
+Team = "VictoryRoadDeluxe.Team.Cs_Lost_M02"
 Level = 115
 [[VRFW.Chain.Tile.Drop]]  # «Snakebite» (original drop)
-Item = "whk00870"
+Item = "VR.Technique.Snakebite"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Dragon Link Boots» (drop of a team not on the board)
-Item = "eq_sh041801"
+Item = "VR.Equipment.Dragon_Link_Boots"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Dragon Link gloves» (drop of a team not on the board)
 Item = "eq_mi9829717"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Stomper Stopper» (a move this team plays)
-Item = "whk00990"
+Item = "VR.Technique.Stomper_Stopper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (a move this team plays)
-Item = "whd00740"
+Item = "VR.Technique.Runaway_Train"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Hyper-Swiper» (a move this team plays)
-Item = "whd00980"
+Item = "VR.Technique.Hyper_Swiper"
 Chance = 15
 
   # 3: Intelectuales (cs_09, original level 52; new team)
@@ -315,25 +317,25 @@ Id = "ls_m03"
 Kind = "match"
 Pos = [6, 4]
 Links = ["ls_m05"]
-Team = "VictoryRoadDeluxe.cs_lost_m03"
+Team = "VictoryRoadDeluxe.Team.Cs_Lost_M03"
 Level = 129
 [[VRFW.Chain.Tile.Drop]]  # «Entropic Arrows» (drop of a team not on the board)
-Item = "whs01620"
+Item = "VR.Technique.Entropic_Arrows"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Shot Stopper» (drop of a team not on the board)
-Item = "whk00840"
+Item = "VR.Technique.Shot_Stopper"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (a move this team plays)
-Item = "whk00040"
+Item = "VR.Technique.Shot_Pocket"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (a move this team plays)
-Item = "whd00770"
+Item = "VR.Technique.Thiefs_Eye"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a move this team plays)
-Item = "whd00020"
+Item = "VR.Technique.Killer_Slide"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Future Eye» (a move this team plays)
-Item = "who00710"
+Item = "VR.Technique.Future_Eye"
 Chance = 15
 
   # 4: Era Glacial LL (cs_09, original level 61; new team)
@@ -341,25 +343,25 @@ Chance = 15
 Id = "ls_m04"
 Kind = "match"
 Pos = [10, 3]
-Team = "VictoryRoadDeluxe.cs_lost_m04"
+Team = "VictoryRoadDeluxe.Team.Cs_Lost_M04"
 Level = 138
 [[VRFW.Chain.Tile.Drop]]  # «Snowstorm Leopard» (original drop)
-Item = "whs01710"
+Item = "VR.Technique.Snowstorm_Leopard"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (original drop)
-Item = "whd00240"
+Item = "VR.Technique.Land_Of_Ice"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Mount Olympus Boots» (drop of a team not on the board)
-Item = "eq_sh041701"
+Item = "VR.Equipment.Mount_Olympus_Boots"
 Chance = 20
-[[VRFW.Chain.Tile.Drop]]  # «Rumbling Seashell» (drop of a team not on the board)
-Item = "ke000988"
+[[VRFW.Chain.Tile.Drop]]  # drop of a team not on the board
+Item = "VictoryRoadDeluxe.Item.Rumbling_Seashell"
 Chance = 20
 [[VRFW.Chain.Tile.Drop]]  # «Negative Feedback» (a move this team plays)
-Item = "whk01020"
+Item = "VR.Technique.Negative_Feedback"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Whip Crack» (a move this team plays)
-Item = "whk00780"
+Item = "VR.Technique.Whip_Crack"
 Chance = 15
 
   # 5: Danza de Guerra LL (cs_09, original level 68; new team)
@@ -367,25 +369,25 @@ Chance = 15
 Id = "ls_m05"
 Kind = "match"
 Pos = [5, 5]
-Team = "VictoryRoadDeluxe.cs_lost_m05"
+Team = "VictoryRoadDeluxe.Team.Cs_Lost_M05"
 Level = 145
 [[VRFW.Chain.Tile.Drop]]  # «Ballista Barrage» (original drop)
-Item = "whs01540"
+Item = "VR.Technique.Ballista_Barrage"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Floral Fiesta» (drop of a team not on the board)
-Item = "whd01090"
+Item = "VR.Technique.Floral_Fiesta"
 Chance = 10
 [[VRFW.Chain.Tile.Drop]]  # «Format Disk» (drop of a team not on the board)
-Item = "who01040"
+Item = "VR.Technique.Format_Disk"
 Chance = 5
 [[VRFW.Chain.Tile.Drop]]  # «Whip Crack» (a move this team plays)
-Item = "whk00780"
+Item = "VR.Technique.Whip_Crack"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (a move this team plays)
-Item = "whk00740"
+Item = "VR.Technique.Anchors_Aweigh"
 Chance = 15
 [[VRFW.Chain.Tile.Drop]]  # «Rotary Sander» (a move this team plays)
-Item = "whk01060"
+Item = "VR.Technique.Rotary_Sander"
 Chance = 15
 
 # The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
@@ -397,7 +399,7 @@ Kind = "chest"
 Pos = [3, 5]
 Links = ["ls_l02"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "eq_sh110001"  # stand-in for «botas»
+Item = "VR.Equipment.Plain_Boots"  # stand-in for «botas»
 
 [[VRFW.Chain.Tile]]
 Id = "ls_l02"
@@ -413,7 +415,7 @@ Kind = "chest"
 Pos = [7, 5]
 Links = ["ls_m03"]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0xC513565C  # manual of the VR skill of the same name
+Item = "VR.Technique.Doom_Spear"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "ls_c15"
@@ -421,7 +423,7 @@ Kind = "chest"
 Pos = [9, 5]
 Links = ["ls_m02"]
 [[VRFW.Chain.Tile.Reward]]
-Item = 0x141046AB  # manual of the VR skill of the same name
+Item = "VR.Technique.Overnight_Fortress"  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "ls_c17"
@@ -429,9 +431,9 @@ Kind = "chest"
 Pos = [8, 4]
 Links = ["ls_m01"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed/shop_collectibles.toml)
+Item = "VR.Currency.Victory_Star"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
+Item = "VR.Currency.Passion_Points"
 
 [[VRFW.Chain.Tile]]
 Id = "ls_l19"
@@ -439,7 +441,7 @@ Kind = "blocked"
 Pos = [8, 3]
 Links = ["ls_m02", "hd_start"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000913"  # VictoryRoadDeluxe.cs_pass_lost «Tarjeta Perdida», owned after the win of cs_main_routes hd_m05 (Items/chain_passes.toml)
+Item = "VictoryRoadDeluxe.Item.Lost_Ticket"
 
 [[VRFW.Chain.Tile]]
 Id = "ls_c22"
@@ -447,9 +449,9 @@ Kind = "chest"
 Pos = [11, 4]
 Links = ["ls_m04"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "eq_sh110001"  # stand-in for «botas»
+Item = "VR.Equipment.Plain_Boots"  # stand-in for «botas»
 [[VRFW.Chain.Tile.Reward]]  # from chest ls_c25: ls_m04 opened three chests (owner 2026-12-01: one chest per match)
-Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+Item = "VR.Item.New_Possibilities"  # stand-in for «cuaderno de supertécnica / habilidad»
 [[VRFW.Chain.Tile.Reward]]  # from chest ls_c31, whose rank S lock ls_l30 counted two matches (owner 2026-12-01)
 Item = "eq_ac9549452"  # same name (classic:Colgante destructor)
 
@@ -462,60 +464,60 @@ Links = ["hd_m01"]
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_01"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_02"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_03"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_04"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_05"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_06"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_07"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_08"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_09"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_10"
-ItemDrop = "0x399B2472"
+ItemDrop = "VictoryRoadDeluxe.no_item_drops"
 SpiritDrop = "0xE523407A"
 SpiritDrop2 = "0xE523407A"

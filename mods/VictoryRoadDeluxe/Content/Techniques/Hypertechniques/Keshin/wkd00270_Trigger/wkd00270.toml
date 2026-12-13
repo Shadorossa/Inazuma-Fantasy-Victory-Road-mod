@@ -1,19 +1,8 @@
-type = "VRFW.Menu.Loop"
-schema = 1
+type = "VRFW.Keshin"
 
-[[add]]
-id = "k000270"
-model = "k000270"
-auras = ["wkd00270"]
-
-[[add.embed]]
-type = "VRFW.Transform"
-read_order = "Spirit"
-schema = 2
-
-[[add.embed.add]]
-id = "wad00270"
-kind = "armour"
-owner = 0x3429AF21
-source = { spirit = "wkd00270" }
-users = { characters = [0x3429AF21] }
+[[edit]]
+id = "VR.Keshin.Trigger"
+points = { max = 180, technique_cost = 40, atk = 100 }
+effects = [
+  { shot_power = "+15%", on = "VR.Event.Block_Won", stack = { max = 1, seconds = 10 } },
+]

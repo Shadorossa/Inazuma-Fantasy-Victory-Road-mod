@@ -1,34 +1,37 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Escudo matrix / Matrix Shield (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a keeper move on
 # whk00120, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
 # with the effects of Effects/matrix_shield.toml. Nobody learns it: its manual is sold in the Special Moves shop
 # (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
 
 [[add]]
-id = "matrix_shield"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk00120"
+id = "Matrix_Shield"
+base = "VR.Technique.Full_Power_Shield"
+growth_type = "infinity_a"
 manual = true
 element = "forest"
-name.en = "Matrix Shield"
-name.es = "Escudo matrix"
-name.fr = "Bouclier matrix"
-name.de = "Matrixschild"
-name.it = "Scudo matrix"
-name.pt = "Escudo Matrix"
-name.ja = "マトリックスシールド"
-name.zh_hans = "矩阵屏障"
-name.zh_hant = "矩陣屏障"
-description.en = "Raise a shield of green light\nand stop the shot cold."
-description.es = "Levanta un escudo de luz verde\ny detén el disparo en seco."
-description.fr = "Dresse un bouclier de lumière verte\net arrête net le tir."
-description.de = "Errichte einen Schild aus grünem Licht\nund stopp den Schuss eiskalt."
-description.it = "Alza uno scudo di luce verde\ne ferma il tiro di colpo."
-description.pt = "Erga um escudo de luz verde\ne pare o chute na hora."
-description.ja = "緑の光の盾を張り\nシュートを完全に止める！"
-description.zh_hans = "展开绿光护盾，\n将射门牢牢挡下。"
-description.zh_hant = "展開綠光護盾，\n將射門牢牢擋下。"
+name = {
+  en = "Matrix Shield",
+  es = "Escudo matrix",
+  fr = "Bouclier matrix",
+  de = "Matrixschild",
+  it = "Scudo matrix",
+  pt = "Escudo Matrix",
+  ja = "マトリックスシールド",
+  zh_hans = "矩阵屏障",
+  zh_hant = "矩陣屏障",
+}
+description = {
+  en = "Raise a shield of green light\nand stop the shot cold.",
+  es = "Levanta un escudo de luz verde\ny detén el disparo en seco.",
+  fr = "Dresse un bouclier de lumière verte\net arrête net le tir.",
+  de = "Errichte einen Schild aus grünem Licht\nund stopp den Schuss eiskalt.",
+  it = "Alza uno scudo di luce verde\ne ferma il tiro di colpo.",
+  pt = "Erga um escudo de luz verde\ne pare o chute na hora.",
+  ja = "緑の光の盾を張り\nシュートを完全に止める！",
+  zh_hans = "展开绿光护盾，\n将射门牢牢挡下。",
+  zh_hant = "展開綠光護盾，\n將射門牢牢擋下。",
+}
 
 [add.animation]
 telop = "matrix_shield"
@@ -39,3 +42,35 @@ cuts = [
 ]
 from = "ev63_00120_1"
 id = "ev63_86894_1"
+
+[add.effect]
+
+[add.effect.colors]
+Effect_T1_33 = { color = [0.034, 0.445, 0.0] }
+KeeperHit_05 = { colorize = 0.75, hue = 120.0 }
+aura = { color = [0.0, 0.0, 0.0], pieces = ["MA_mat_aura_4", "MA_mat_aura_9"] }
+effect = { colorize = 0.75, hue = 120.0, pieces = ["ev63001200_15", "KeeperHit_00", "KeeperHit_04", "BallAura0010", "MA_Material18", "MA_Material1", "Effect_T3Threshold_05", "MA_mat_syougeki_1", "MA__25_hit_1", "MA__26_hit_2", "MA__27_hit__ring_6", "MA__27_hit__ring_7", "MA_mat_jimen_line1", "MA_mat_jimen_line2", "MA_mat_aura_bg", "Effect_ThresholdGrd_11", "MA_mat_aura_6", "MA_mat_aura_3", "MA_mat_aura_2", "MA_mat_aura_8", "Effect_ThresholdGrd_01", "MA_mat_aura_10", "Effect_FakeParticle_04", "Effect_T3Threshold_09", "Effect_T3Threshold_10", "MA__27_hit__ring_8", "MA__27_hit__ring_9", "Effect_T1_35", "Effect_ThresholdGrd_18", "Effect_ThresholdGrd_19", "Effect_T1_01", "Effect_ThresholdGrd_12", "Effect_ThresholdGrd_71", "Effect_ThresholdGrd_73", "Effect_ThresholdGrd_74", "Effect_T1_34", "Effect_ThresholdGrd_78", "Effect_T1_02", "Effect_ThresholdGrd_13", "Effect_ThresholdGrd_75", "Effect_ThresholdGrd_76", "Effect_ThresholdGrd_77", "Effect_T1_32", "Effect_T1_31", "Effect_T1_28", "Effect_T1_27", "Effect_T1_30", "Effect_T1_29", "meshes", "particles"] }
+effect_2 = { color = [1.0, 1.0, 1.0], pieces = ["Effect_BallAura1_07", "Effect_BallAura1_02", "Effect_BallAura1_03", "Effect_BallAura1_04", "Effect_BallAura1_11", "Effect_BallAura1_12", "Effect_T3Threshold_11"] }
+ev63001200_01 = { colorize = 0.75, hue = 120.0 }
+ev63001200_03 = { colorize = 0.75, hue = 120.0 }
+ev63001200_11 = { colorize = 0.75, hue = 120.0 }
+ev63001200_16 = { colorize = 0.75, hue = 120.0 }
+ev63001200_18 = { colorize = 0.75, hue = 120.0 }
+ev63001200_26 = { gradient = [[0.0, 0.25, 0.02, 0.0], [0.45, 0.95, 0.25, 0.02], [0.8, 1.0, 0.75, 0.15], [1.0, 1.0, 1.0, 0.85]] }
+ev63001200_28 = { contrast = 1.15, saturation = 0.0 }
+ev63001200_38 = { contrast = 1.15, saturation = 0.0, turn = 180.0, value = 2.0 }
+ev63001200_39 = { contrast = 1.15, saturation = 0.0 }
+ev63001200_42 = { colorize = 0.75, hue = 120.0 }
+keeperhit = { image = "Effects/textures/KeeperHit_03.png", pieces = ["ev63001200_44", "KeeperHit_03"] }
+
+[[add.aura]]
+based_on = "VR.Aura.Body_Full_Power_Shield"
+color = [[0.0, 0.9, 1.0, 0.9, 0.0]]
+colorize = 0.75
+hue = 120.0
+rim = [[0.0, 1.0, 2.0, 1.0, 1.0]]
+
+[[add.aura]]
+based_on = "ball_aura_out5_<BALL_AURA>"
+colorize = 0.75
+hue = 120.0

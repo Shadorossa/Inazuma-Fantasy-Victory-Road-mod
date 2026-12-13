@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Mabel_Greenwood"
+tags = ["wall", "trickster"]
+
+[edit.model]
+colours = { hair = "#6E544D", face = "#FEDACA", iris = "#91BFD6", skin = "#FFDACA" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 197, control = 186, technique = 166, pressure = 208, physical = 290, intelligence = 231, agility = 198, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.The_Wall" = 13,
+  "VR.Technique.Fake_Ball" = 20,
+  "VR.Technique.Body_Shield" = 30,
+  "VR.Technique.Black_Tide_Ride" = 30,
+}
+
+[edit.passive]
+name = {
+  en = "Hard Bark",
+  es = "Corteza dura",
+  fr = "Écorce dure",
+  de = "Harte Rinde",
+  it = "Corteccia dura",
+  pt = "Casca dura",
+  ja = "硬い樹皮",
+  zh_hans = "坚硬树皮",
+  zh_hant = "堅硬樹皮",
+}
+effects = { block_power = "+6%", if = { zone = "own_half" } }

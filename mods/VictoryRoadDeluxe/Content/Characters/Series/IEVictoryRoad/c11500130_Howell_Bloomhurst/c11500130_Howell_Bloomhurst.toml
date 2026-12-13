@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Howell_Bloomhurst"
+tags = ["brain", "striker"]
+
+[edit.model]
+colours = { hair = "#413139", face = "#B07D6C", iris = "#000000", skin = "#B07D6C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 289, control = 240, technique = 261, pressure = 197, physical = 209, intelligence = 232, agility = 167, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Force_Flash" = 13,
+  "VR.Technique.Triple_Boost" = 30,
+  "VR.Technique.Double_Cyclone" = 30,
+  "VR.Technique.Spring_Thunderclap" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Dress Rehearsal",
+  es = "Ensayo general",
+  fr = "Répétition générale",
+  de = "Generalprobe",
+  it = "Prova generale",
+  pt = "Ensaio geral",
+  ja = "リハーサル",
+  zh_hans = "彩排",
+  zh_hant = "彩排",
+}
+effects = { recast_time = "-3%", to = "team" }

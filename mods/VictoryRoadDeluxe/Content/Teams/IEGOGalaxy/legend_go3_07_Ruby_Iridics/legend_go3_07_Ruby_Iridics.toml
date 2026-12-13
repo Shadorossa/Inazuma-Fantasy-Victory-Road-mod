@@ -1,116 +1,36 @@
-type = "VRFW.Team"
 # Independent Battle Bay Deluxe data; edit this team's own declaration.
-schema = 3
+type = "VRFW.Team"
 
-[[add]]
-key = "battlebaydeluxe_legend_go3_07_bb"
 name_text = "ruby_iridics"
-series = "GO3"
 music = "auto"
 goal_jingle = "auto"
-stadium_fallback = "s20g001d"
+stadium_fallback = "VR.Stadium.Starship_Stadium_Planet_Fertilia"
 stadium_image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_06", row = { copy = false, stadium = "s20g001d", image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx", image_name = "ev_ch_s20g001d_0501", bgm = 0x6C1E6CDD } }]
+appears = [{ list = "bb_stadium", category = "secondary", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Starship_Stadium_Planet_Fertilia", image = "ev_chronicle_img/ev_ch_s20g001d_0501.g4tx", image_name = "ev_ch_s20g001d_0501", bgm = 0x6C1E6CDD } }]
 same_as = ["tm_cro_legend_GO3_07"]
-roster = "exact"
 description = 0
-formation = "ie1_0300_formation"
+formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "legend_go3_07_kit"
-emblem = "em561353"
-tactics = ["wht10070", "wht30220", "wht30300"]
+emblem = "VR.Crest.Ruby_Iridics"
+tactics = ["VR.Technique.Flame_Fortress", "VR.Technique.Virtuoso_Vulcano", "VR.Technique.Omega_Maelstrom"]
 skills = []
-stadium = "s20g001d"
-
-[[add.member]]
-card = "c06035540"
-moves = { whk00360 = 1, whd00470 = 1, whk00790 = 1, whk00140 = 1, wap01002 = 1 }  # Flower Power, Sleeping Dust, Crystal Barrier, Whirlwind, Keeper's Grit
-grades = [2, -1, -1, 1, -1, -1]
-
-[[add.member]]
-card = "c06035490"
-moves = { whd00980 = 1, who01140 = 1, wap01003 = 1 }  # Hyper-Swiper, Hoopsie-Daisy, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06035390"
-moves = { who00970 = 1, whs01740 = 1, whd00280 = 1, whd01240 = 1, wap01003 = 1 }  # Transporter Device, Rainbow Bubble Burst, The Tower, Trina Tumble, Ironclad Guardian
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 5
-card = "c06035290"
-number = 4
-moves = { who00040 = 1, whd00470 = 1, who01250 = 1, wap01005 = 1 }  # Illusory Ball, Sleeping Dust, Holograb, Instant Burst
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 3
-card = "c06035470"
-number = 5
-moves = { whs02090 = 1, who01150 = 1, whd01260 = 1, who01210 = 1, wap01004 = 1 }  # Accelerator Gears, Menacing Glare, Willy-Willy, Major Miner, Elemental Catalyst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06035480"
-number = 6
-moves = { who00490 = 1, whd00240 = 1, who00440 = 1, whd01090 = 1, wap01005 = 1 }  # Kangaroo Kick, Land of Ice, Ribbon Shower, Floral Fiesta, Instant Burst
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 6
-card = "c06035300"
-moves = { whs01610 = 1, whs00600 = 1, who00750 = 1, whs01670 = 1, wap01001 = 1 }  # Sonic Shot, Legendary Wolf, Frosticle, White Hurricane, Burning Overdrive
-grades = [2, 1, 1, -1, -1, -1]
-
-[[add.member]]
-slot = 9
-card = "c06035850"
-number = 8
-moves = { whs00730 = 1, whs01950 = 1, who01170 = 1, wap01001 = 1 }  # Butterfly Trance, Spin Meister, Z Slash, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06035870"
-number = 9
-captain = true
-moves = { whs01470 = 1, whs00650 = 1, whs02550 = 1, wap01001 = 1 }  # Doomsword Slash, Gungnir, Giant Beanstalk, Burning Overdrive
-grades = [1, -1, 3, -1, -1, -1]
-
-[[add.member]]
-slot = 7
-card = "c06036070"
-number = 10
-moves = { whs01960 = 1, whs01090 = 1, whs01070 = 1, wap01001 = 1 }  # Jurassic Jaws, Samba Strike, Odin Sword, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c06036390"
-number = 11
-moves = { whs01950 = 1, who00590 = 1, wap01001 = 1 }  # Spin Meister, Air Ride, Burning Overdrive
-grades = [1, 2, -1, -1, -1, -1]
-
-[[add.member]]
-slot = 11
-card = "c06036130"
-moves = { whk00820 = 1, whk00410 = 1, whk01270 = 1, wap01002 = 1 }  # Ultrasonic, Wormhole, Bounce Handler, Keeper's Grit
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02021410"
-moves = { whk00410 = 1, whk00890 = 1, whk00420 = 1, whk00430 = 1, wsk000520 = 1 }  # Wormhole, Bridge to Nowhere, Temporal Wall, Procyon Net, Kosfii Totem
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c05022620"
-moves = { whd00820 = 1, who01160 = 1, whd00870 = 1, wkd00890 = 1 }  # Slice and Dice, Burning Bomb, Solar Surprise, Zhuque
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c02026150"
-moves = { whs01570 = 1, who01140 = 1, whs02000 = 1, wap01001 = 1 }  # Fortissimo, Hoopsie-Daisy, Asteride, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
-
-[[add.member]]
-card = "c04012210"
-moves = { whs01570 = 1, whs02150 = 1, whs02640 = 1, wap01001 = 1 }  # Fortissimo, Flower Plower, Scream of Eden, Burning Overdrive
-grades = [1, -1, -1, -1, -1, -1]
+stadium = "VR.Stadium.Starship_Stadium_Planet_Fertilia"
+captain = "VR.Character.Kierry_Reese"
+members = [
+  { card = "VR.Character.Kanzan_Focho", techniques = { "VR.Technique.Flower_Power" = { level = 1, grade = 2 }, "VR.Technique.Sleeping_Dust" = 1, "VR.Technique.Crystal_Barrier" = 1, "VR.Technique.Whirlwind" = { level = 1, grade = 1 }, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Teodorus_Toxsin", techniques = { "VR.Technique.Hyper_Swiper" = { level = 1, grade = 1 }, "VR.Technique.Hoopsie_Daisy" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Menoh_Seaweed", techniques = { "VR.Technique.Transporter_Device" = { level = 1, grade = 1 }, "VR.Technique.Rainbow_Bubble_Burst" = 1, "VR.Technique.The_Tower" = 1, "VR.Technique.Trina_Tumble" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Tetrae_Charlong", slot = 5, number = 4, techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }, "VR.Technique.Sleeping_Dust" = { level = 1, grade = 2 }, "VR.Technique.Holograb" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Galiaf_Satonga", slot = 3, number = 5, techniques = { "VR.Technique.Accelerator_Gears" = { level = 1, grade = 1 }, "VR.Technique.Menacing_Glare" = 1, "VR.Technique.Willy_Willy" = 1, "VR.Technique.Major_Miner" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Eli_Mantary", number = 6, techniques = { "VR.Technique.Kangaroo_Kick" = { level = 1, grade = 1 }, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.Ribbon_Shower" = 1, "VR.Technique.Floral_Fiesta" = 1, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Guramki_Abantis", slot = 6, techniques = { "VR.Technique.Sonic_Shot" = { level = 1, grade = 2 }, "VR.Technique.Legendary_Wolf" = { level = 1, grade = 1 }, "VR.Technique.Frosticle" = { level = 1, grade = 1 }, "VR.Technique.White_Hurricane" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Skoll_Pion", slot = 9, number = 8, techniques = { "VR.Technique.Butterfly_Trance" = { level = 1, grade = 1 }, "VR.Technique.Spin_Meister" = 1, "VR.Technique.Z_Slash" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Kierry_Reese", number = 9, techniques = { "VR.Technique.Doomsword_Slash" = { level = 1, grade = 1 }, "VR.Technique.Gungnir" = 1, "VR.Technique.Giant_Beanstalk" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Mag_Nessium", slot = 7, number = 10, techniques = { "VR.Technique.Jurassic_Jaws" = { level = 1, grade = 1 }, "VR.Technique.Samba_Strike" = 1, "VR.Technique.Odin_Sword" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Maneuver_Gibbs", number = 11, techniques = { "VR.Technique.Spin_Meister" = { level = 1, grade = 1 }, "VR.Technique.Air_Ride" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Hemo_Globin", slot = 11, techniques = { "VR.Technique.Ultrasonic" = { level = 1, grade = 1 }, "VR.Technique.Wormhole" = 1, "VR.Technique.Bounce_Handler" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Nero", techniques = { "VR.Technique.Wormhole" = { level = 1, grade = 1 }, "VR.Technique.Bridge_To_Nowhere" = 1, "VR.Technique.Temporal_Wall" = 1, "VR.Technique.Procyon_Net" = 1, "VR.Totem.Kosfii" = 1 } },
+  { card = "VR.Character.Tsync@GO2", techniques = { "VR.Technique.Slice_And_Dice" = { level = 1, grade = 1 }, "VR.Technique.Burning_Bomb" = 1, "VR.Technique.Solar_Surprise" = 1, "VR.Keshin.Zhuque" = 1 } },
+  { card = "VR.Character.Flora_Summars", techniques = { "VR.Technique.Fortissimo" = { level = 1, grade = 1 }, "VR.Technique.Hoopsie_Daisy" = 1, "VR.Technique.Asteride" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+  { card = "VR.Character.Bianca_Snough", techniques = { "VR.Technique.Fortissimo" = { level = 1, grade = 1 }, "VR.Technique.Flower_Plower" = 1, "VR.Technique.Scream_Of_Eden" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
+]

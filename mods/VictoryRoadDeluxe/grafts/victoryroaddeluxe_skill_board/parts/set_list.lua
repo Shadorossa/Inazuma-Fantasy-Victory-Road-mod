@@ -1,6 +1,6 @@
 -- The set list part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: a list over the
--- board's left column (the blue backdrop, the technique list frame and its rows, the export and import buttons on the
--- sixth row, or two cells a row for the Builds screen's docks) that the player sets and the role picker run inside the
+-- board's left column (the blue backdrop, the technique list frame and its rows, or two cells a row
+-- for the Builds screen's docks) that the player sets and the role picker run inside the
 -- screen's action coroutine. The 3D player and his shadow make way while a list is open. Layers and values:
 -- player_sets_layout.toml.
 Board.SETS = @PLAYER_SETS_LAYOUT@
@@ -13,8 +13,8 @@ local function set_list_part()
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@, EXIST = @crc:CMND_IS_EXIST_LAYER@,
     OPEN = @crc:CMND_OPEN_LAYER@, CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@,
   }
-  -- The open list: its entries, first shown entry and selected entry, the mode drawing it, the export / import half (or
-  -- the column of a row of cells).
+  -- The open list: its entries, first shown entry and selected entry, the mode drawing it, the column of a row of
+  -- cells.
   local open_list = nil
   -- The rows shown as halves: { [row] = { layer, first instance, count of that layer's instances, halves (the
   -- instances of the row), shown = { [half] = whether that half shows } } }.
@@ -118,26 +118,6 @@ local function set_list_part()
     end
   end
 
-  --- Draws list row `k` as the export / import row: the row itself empty, the two buttons over it.
-  function Board.sets_file_row(k, names, selected, half)
-    Board.sets_row_base(L.row, k, {name = ""}, false)
-    split_rows[k] = {layer = L.file_button, first = 0, count = 2, halves = 2, shown = {[0] = true, [1] = true}}
-    funcLuaMenuCommand(CMD.MESH, L.row, LIST.plate_on, false, k)
-    funcLuaMenuCommand(CMD.MESH, L.row, LIST.plate_off, false, k)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.row, LIST.text_on, false, k)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.row, LIST.text_off, false, k)
-    local icons = S.file_icons
-    for h = 0, 1 do
-      local lit = selected and half == h
-      open_layer(L.file_button, h)
-      funcLuaMenuCommand(CMD.LAYER_VISIBLE, L.file_button, h, true)
-      Board.sets_row_base(L.file_button, h, {name = names[h + 1]}, lit)
-      local sprite = h == 0 and (lit and icons.export_lit or icons.export_dark) or (lit and icons.import_lit or icons.import_dark)
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.file_button, icons.atlas, sprite, LIST.icon_slot, 0, h)
-      funcLuaMenuCommand(CMD.MESH, L.file_button, LIST.icon_mesh, true, h)
-    end
-  end
-
   -- The crests of the cells: { [instance] = emblem }. A crest is the cell instance's paint (VRFW.paint): asked for once
   -- while it stays the same, when the instance is built, and again after every new build of it (the build puts the
   -- layout's defaults back); the slots are released when the list closes.
@@ -210,9 +190,9 @@ local function set_list_part()
     end
   end
 
-  -- Hides the halves of every split row layer (the export / import buttons, the cells).
+  -- Hides the halves of every split row layer (the cells).
   local function hide_split_layers()
-    for layer, count in pairs({[L.file_button] = 2, [L.cell] = LIST.rows * LIST.columns}) do
+    for layer, count in pairs({[L.cell] = LIST.rows * LIST.columns}) do
       for h = 0, count - 1 do
         if VRFW.host.layers.open(layer, h) then
           funcLuaMenuCommand(CMD.LAYER_VISIBLE, layer, h, false)
@@ -277,10 +257,6 @@ local function set_list_part()
     Board.sets_cover_changed(show)
   end
 
-  --- Hook for the screen's other parts: one frame of an open list.
-  function Board.sets_list_frame()
-  end
-
   --- Hook for the screen's other parts: the list covers the board (`show`) or no longer does.
   function Board.sets_cover_changed(_)
   end
@@ -321,7 +297,7 @@ local function set_list_part()
     Board.sets_guide_line(o.mode.guide)
   end
 
-  --- The half of the export / import row the keys act on: 0 export, 1 import.
+  --- The column of the row of cells the keys act on (0 the left one).
   function Board.sets_half()
     return open_list ~= nil and open_list.half or 0
   end
@@ -361,7 +337,7 @@ local function set_list_part()
   -- The mouse in an open list. The list holds the menu input off (its keys are read here), so the list asks the
   -- engine itself, the retail way of a screen that runs its own input (chara_bank_menu's Step, the stamp palette, the
   -- camera options): only when the pointer moved, the left button or the wheel fired, the engine answers which shown
-  -- row, export / import button or cell has the pointer on its touch box (LIST.touch). No box is measured here.
+  -- row or cell has the pointer on its touch box (LIST.touch). No box is measured here.
   local function on_touch(layer, instance)
     return VRFW.host.menu_command(VRFW.commands.POINTER_ON_TOUCH, Board.MENU, layer, instance, LIST.touch) and true or false
   end
@@ -489,7 +465,6 @@ local function set_list_part()
     local result, action = -1, nil
     while true do
       coroutine.yield()
-      Board.sets_list_frame()
       local o = open_list
       local pick = mouse_step()
       local key = pressed_key(pick)
@@ -711,9 +686,9 @@ local function set_list_part()
     Board.spirit_row_mouse_over(layer, instance)
   end
 
-  -- The list layers start hidden, above the board; the export / import half resets with each list.
+  -- The list layers start hidden, above the board.
   local own = {[L.back] = S.priority.back, [L.list] = S.priority.list, [L.row] = S.priority.row,
-    [L.file_button] = S.priority.file_button, [L.cell] = S.priority.cell, [L.build_plate] = S.priority.build_plate}
+    [L.cell] = S.priority.cell, [L.build_plate] = S.priority.build_plate}
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
     local priority = own[layer]

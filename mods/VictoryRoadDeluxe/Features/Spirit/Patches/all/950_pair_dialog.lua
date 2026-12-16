@@ -7,7 +7,8 @@
 -- params, and checks the screen's declaration against the contract below (docs/tools/catalog.md «Menu contract»).
 --
 -- The parts, each in the VM it runs in (this file runs in every VM that uses it or whose script it names):
--- * bank (chara_bank_menu, the team dock's; chara_bank_menu_for_search, the pick's): the panel's own display-only screen
+-- * host (chara_bank_menu, the team dock's bank; chara_bank_menu_for_search, the pick's; the skill board, whose shown
+--   player may be the partner of a pair himself): the panel's own display-only screen
 --   (Menus/pair_panel.toml, drawn by Menus/victoryroaddeluxe_pair_panel_menu.lua) opens with the bank when the bank can
 --   show a pair, and closes with it. Its layers set up there, while the bank loads, never at question time: opened for
 --   the question, the skill board's partner pick left three of its four layers «loading» for good (owner log install
@@ -79,7 +80,8 @@ if VictoryRoadDeluxe.pair_dialog == nil then
     READY = C.prefix .. ".ready",   -- panel -> window: it listens (a window that stands sends PLACE again)
   }
   D.WINDOW = VRFW.bank_pick.CONFIRM_WINDOW     -- the game's card window: the question over the base's card
-  D.STEMS = {DOCK_BANK = "chara_bank_menu", PICK_BANK = "chara_bank_menu_for_search", WINDOW = "general_window"}
+  D.STEMS = {DOCK_BANK = "chara_bank_menu", PICK_BANK = "chara_bank_menu_for_search",
+    BOARD = "victoryroaddeluxe_skill_board_menu", WINDOW = "general_window"}
 
   D.log = VRFW.logger.new("pair_dialog")
   local log = D.log
@@ -145,13 +147,13 @@ if VictoryRoadDeluxe.pair_dialog == nil then
 
   local script = VRFW.host.script()
 
-  -- The bank's part: the panel's screen opens with the bank (when it can show a pair) and closes with it.
-  if script == D.STEMS.DOCK_BANK or script == D.STEMS.PICK_BANK then
+  -- The host's part: the panel's screen opens with the bank or the board (when it can show a pair) and closes with it.
+  if script == D.STEMS.DOCK_BANK or script == D.STEMS.PICK_BANK or script == D.STEMS.BOARD then
     local STEM = script
     local bank = {opened = false, waiting = false}
 
     -- True when this bank can show a pair: the pick of a miximax (its confirmation names this dialog; its set grid shows
-    -- the lock notice), or the dock's bank while a partner lock exists (its lock notice). A lock read that does not
+    -- the lock notice), or the dock's bank and the skill board while a partner lock exists (their lock notice). A lock read that does not
     -- answer yet counts as a lock.
     local function shows_pairs()
       if STEM == D.STEMS.PICK_BANK then
@@ -180,6 +182,14 @@ if VictoryRoadDeluxe.pair_dialog == nil then
       VRFW.param.replace(D.K.OWNER, crc(STEM))
       VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, D.SCREEN)
       log("panel screen opening with the bank", STEM)
+    end
+
+    --- D.prepare(): a pair was made while this host is up: the panel's screen opens now when it is not up yet, so a
+    --- later lock notice finds its layers set up. Only in the VM of a host.
+    function D.prepare()
+      if not bank.opened and shows_pairs() then
+        open_screen()
+      end
     end
 
     VRFW.host.on(STEM, "OnInit", {id = C.prefix .. ".bank_open", phase = "after", fn = function()

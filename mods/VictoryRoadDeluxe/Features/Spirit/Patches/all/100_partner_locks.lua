@@ -115,7 +115,8 @@ if VictoryRoadDeluxe.partner_locks == nil then
   end
 
   --- The lock notice `n` (P.notice) of set `set` of `card` in bank `stem` (inside a window coroutine), the one dialog of
-  --- every bank (owner 2026-12-15: the team dock's bank and the partner pick of the skill board alike): the pair panel
+  --- every bank and of the skill board (owner 2026-12-15: the team dock's bank and the partner pick alike; 2026-12-16: the
+  --- board, for a player who is a partner himself): the pair panel
   --- over the text when its system shows one (VictoryRoadDeluxe.pair_dialog), «Train» (the locked set in the training
   --- mode) and «Revoke» (undoes the pair; `on_undone()` then draws the bank again); without either it is an OK notice.
   function P.show_notice(stem, card, set, n, on_undone)

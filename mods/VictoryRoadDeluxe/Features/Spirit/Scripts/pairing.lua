@@ -25,6 +25,8 @@ local CHECK = { ok = 0, no_base = 1, no_partner = 2, same_card = 3, same_charact
 -- him shows in the bank (partner_taken: the lock notice of the system that holds him)
 local REASON = { [CHECK.same_card] = "same_character", [CHECK.same_character] = "same_character",
   [CHECK.partner_rarity] = "partner_rarity", [CHECK.partner_taken] = "partner_taken", [CHECK.partner_is_base] = "partner_is_base" }
+-- the same for the base: the rule key notice_<reason> is what the board says when his own state refuses every partner
+local BASE_REASON = { [CHECK.base_is_partner] = "base_is_partner" }
 -- the run states of PairValidity
 local VALID = { ok = 0, partner_gone = 2, partner_claimed = 4, partner_rarity = 6 }
 
@@ -437,6 +439,12 @@ function Pairing.Refusals(system)
   end
   function R.add_check(code, hdl, base)
     R.add(REASON[code], hdl, base)
+  end
+  --- The check answer `code` refuses the base `hdl` himself (every partner alike): one group without cards, its sentence
+  --- with his name and the name of `other`, the base of the pair he is in. No group when the rules give no sentence.
+  function R.refuse_base(code, hdl, other)
+    local notice = BASE_REASON[code] and rules["notice_" .. BASE_REASON[code]]
+    if notice then group(notice, character(hdl), character(other)) end
   end
   function R.counts()
     local out = {}

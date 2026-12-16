@@ -10,6 +10,9 @@ local COLUMNS = { "skill_id", "category", "skill_effect_bit_flag", "consume_tp",
 -- The option rows of the skill table (`m_skillOptionInfoList`): a move's `cmd_opt_idx` (0-based) points at one; its
 -- `is_technic` marks the game's real skills (the grey `rh*` moves).
 local OPTION_TABLE, TECHNIC_COLUMN = "skill/skill_option_info", "is_technic"
+-- read on a worker thread from the first script that loads this library: the first miximax partner list of a session read
+-- it in its frame (233 ms of a 456 ms frame, owner log 2026-12-16)
+VRFW.table.read_ahead(OPTION_TABLE)
 
 --- Advanced: The name of the row list of the game's skill table.
 M.SKILL_LIST = "m_skillInfoList"

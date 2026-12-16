@@ -20,7 +20,7 @@ doc = {
 [add.entry.PairRules]
 single = true
 layered = true  # each system writes only what is its own
-doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, one_card_per_character, premade_any_version, notice_<reason> (the sentence a press on a partner refused for that reason shows in the bank: same_character, partner_is_base, partner_rarity, no_move, no_pair); a system writes only what differs from `default`"
+doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, one_card_per_character, premade_any_version, notice_<reason> (the sentence a press on a partner refused for that reason shows in the bank: same_character, partner_is_base, partner_rarity, no_move, no_pair; base_is_partner: what the board says when the base himself is in another pair); a system writes only what differs from `default`"
 default = { type = "table", fields = {
   same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
   one_partner_per_base = { type = "bool", doc = "a card is the partner of one base at most" },
@@ -34,6 +34,7 @@ default = { type = "table", fields = {
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
   notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_base_is_partner = { type = "string", doc = "what the board says when the base himself is the partner of another pair ({1} the base, {2} the base of that pair)" },
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },
@@ -51,6 +52,7 @@ miximax = { type = "table", fields = {
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
   notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_base_is_partner = { type = "string", doc = "what the board says when the base himself is the partner of another pair ({1} the base, {2} the base of that pair)" },
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },
@@ -68,6 +70,7 @@ change = { type = "table", fields = {
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
   notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_base_is_partner = { type = "string", doc = "what the board says when the base himself is the partner of another pair ({1} the base, {2} the base of that pair)" },
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },

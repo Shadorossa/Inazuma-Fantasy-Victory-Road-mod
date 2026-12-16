@@ -299,7 +299,7 @@ end
 --- CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES(base[, base set]) -> code, n, allowed, refused: the bank pick of the
 --- partner of base card `base`'s set (nil = the set he plays now) in one answer (Pairing.Pick): code 0 when some saved
 --- card may be his partner (else the Set code: 1, 11, 15, 19, 23, 24), the allowed handles and the refused ones grouped
---- by the sentence of their reason, packed. A card is never refused for what one set of his does (his set grid refuses
+--- by the sentence of their reason, packed (a code that refuses the base himself: his sentence, with no cards, and after it the set of his that was asked). A card is never refused for what one set of his does (his set grid refuses
 --- those sets, VictoryRoadDeluxe.Miximax.Sets). The base is read once, the partners come from the club index, the stored
 --- pairs are read once into one Pairing.Checker, the framework's rule is asked once for every character, and the skill
 --- board answers once which of the cards the pair check lets through can teach the base a move (SkillBoard.Teachers):
@@ -327,8 +327,9 @@ function VictoryRoadDeluxe.Miximax.Candidates(b, s)
   for _, row in ipairs(rows) do
     local check, other = checker({ hdl = row[1], param = row[2], chara = row[3], rarity = row[6] or 0 })
     if BASE_REFUSALS[10 + check] then
-      info(string.format("candidates %s: no miximax (code %d)", hex(base), 10 + check))
-      return 10 + check, 0, "", ""
+      info(string.format("candidates %s set %d: no miximax (code %d, pair of %s)", hex(base), base_set, 10 + check, hex(other)))
+      refusals.refuse_base(check, base, other)
+      return 10 + check, 0, "", refusals.packed(), base_set
     end
     if check ~= 0 then
       refusals.add_check(check, row[1], other)

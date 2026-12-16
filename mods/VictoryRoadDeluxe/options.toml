@@ -1145,40 +1145,6 @@ original = 0
 needs_folder = "Features/KeeperRecovery"
 order = 321
 
-# Reformulated formulas (owner 2026-12-15; Features/ReformulatedFormulas/reformulated_formulas.toml,
-# docs/framework/power-formula.md): shot power, keeper power and the keeper's bar from the players' stats, the technique's
-# tension cost and level, same element, critical and element advantage. Offline matches only. Read at each shot (no
-# restart). On by default (owner 2026-12-15). Numbers in [config.reformulated_formulas].
-[[add]]
-id = "reformulated_formulas"  # row key VictoryRoadDeluxe.reformulated_formulas; numbers in [config.reformulated_formulas]
-category_key = "mod_options.category_gameplay"
-label = {
-  en = "Reformulated formulas",
-  es = "Fórmulas reformuladas",
-  fr = "Formules repensées",
-  de = "Neue Formeln",
-  it = "Formule riformulate",
-  pt = "Fórmulas reformuladas",
-  ja = "新しい計算式",
-  zh_hans = "新计算公式",
-  zh_hant = "新計算公式",
-}
-help = {
-  en = "Shots and saves use new numbers: Kick and Control for the shooter; Agility, Physical and Pressure for the keeper. Special Moves count for much more, more with their level, their own element, a critical hit or an element advantage. A save wears the keeper's bar by how close the shot was to a goal. Offline matches only.",
-  es = "Los tiros y las paradas usan números nuevos: Potencia y Control para el que tira; Agilidad, Físico y Presión para el portero. Las supertécnicas cuentan mucho más, y más con su nivel, su mismo elemento, un crítico o la ventaja de elemento. Al parar, el portero pierde más barra cuanto más cerca estuvo el gol. Solo partidos sin conexión.",
-  fr = "Les tirs et les arrêts utilisent de nouveaux nombres : Frappe et Contrôle pour le tireur ; Agilité, Physique et Pression pour le gardien. Les techniques spéciales comptent beaucoup plus, encore plus avec leur niveau, leur propre élément, un coup critique ou l'avantage d'élément. Un arrêt use d'autant plus la barre du gardien que le tir était proche du but. Matchs hors ligne uniquement.",
-  de = "Schüsse und Paraden nutzen neue Zahlen: Schuss und Ballkontrolle für den Schützen; Agilität, Physis und Druck für den Torwart. Spezialtechniken zählen viel mehr, noch mehr mit ihrer Stufe, ihrem eigenen Element, einem kritischen Treffer oder dem Elementvorteil. Eine Parade kostet umso mehr von der Leiste des Torwarts, je näher der Schuss an einem Tor war. Nur Offline-Spiele.",
-  it = "Tiri e parate usano numeri nuovi: Calcio e Controllo per chi tira; Agilità, Forma e Pressione per il portiere. Le tecniche speciali contano molto di più, ancora di più con il loro livello, il loro stesso elemento, un colpo critico o il vantaggio di elemento. Una parata consuma la barra del portiere tanto più quanto il tiro era vicino al gol. Solo partite offline.",
-  pt = "Chutes e defesas usam números novos: Chute e Controle para quem chuta; Agilidade, Físico e Pressão para o goleiro. As técnicas especiais contam muito mais, ainda mais com seu nível, seu próprio elemento, um crítico ou a vantagem de elemento. Uma defesa gasta mais a barra do goleiro quanto mais perto do gol o chute esteve. Só jogos offline.",
-  ja = "シュートとセーブに新しい数値を使う。シュートはキックとコントロール、キーパーはアジリティ、フィジカル、プレッシャー。必殺技の価値が大きく上がり、レベル、同じ属性、クリティカル、属性の有利でさらに上がる。セーブしたシュートがゴールに近かったほど、キーパーのバーが大きく減る。オフラインの試合のみ。",
-  zh_hans = "射门和扑救使用新数值：射门者看脚力和控球；门将看敏捷、体格和逼抢。必杀技的作用大大提高，等级、同属性、暴击或属性克制会让它更强。扑救时，射门越接近进球，门将的能量条消耗越多。仅限离线比赛。",
-  zh_hant = "射門和撲救使用新數值：射門者看腳力和控球；門將看敏捷、體格和逼搶。必殺技的作用大大提高，等級、同屬性、暴擊或屬性克制會讓它更強。撲救時，射門越接近進球，門將的能量條消耗越多。僅限離線比賽。",
-}
-default = 1
-original = 0
-needs_folder = "Features/ReformulatedFormulas"
-order = 322
-
 # Switches the Pressing scripts and the L2 guide (Features/Pressing, `switch = "pressing"`): a live switch, read again at
 # every match setup, so the online host's value applies on both PCs.
 [[add]]
@@ -2336,30 +2302,6 @@ spirit = 95
 first_link = 0.75
 second_link = 0.5
 later_links = 0.3
-
-[config.reformulated_formulas]
-# Reformulated formulas (row reformulated_formulas; Features/ReformulatedFormulas/reformulated_formulas.toml,
-# docs/framework/power-formula.md; owner 2026-12-15, tuned first for level 40). Every number multiplies, no rounding
-# between steps: base x technique and level x same element x critical x element, then the mod's own bonuses.
-# the shooter's base (AT): each stat x its weight, summed
-shot = { kick = 2.0, control = 1.0 }
-# the keeper's full bar (KP max), the same way; his power (DF) starts from the KP he has left
-keeper = { agility = 4.0, physical = 3.0, pressure = 2.0 }
-# a technique adds its tension cost as a % (30 -> +30 %); from top_cost up it adds top_bonus % instead (250 -> +300 %)
-top_cost = 250
-top_bonus = 300
-# each technique level (0 to 5) adds this share of the technique's own bonus (linear)
-level_growth = 0.05
-# a technique of the player's own element (not plain shots or saves)
-same_element = 1.10
-# a critical hit (plain shots and saves too, with the techniques' chance)
-critical = 1.5
-# the player's element or the technique's element beats the other side's: one of them, both
-element_single = 1.2
-element_double = 1.4
-# a save takes (shot / keeper power) to this exponent of the KP the keeper has left: 1.0 = straight, higher = weak
-# shots wear him less (owner 2026-12-16)
-save_wear = 1.5
 
 [config.keeper_discount]
 # The keeper's cheaper save after a blocked shot (Features/TechniqueRules/keeper_discount.toml): his technique costs the

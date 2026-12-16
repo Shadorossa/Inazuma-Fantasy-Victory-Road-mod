@@ -201,13 +201,17 @@ function Change.Candidates(b)
   local refusals = VictoryRoadDeluxe.Pairing.Refusals(SYSTEM)
   local check = VictoryRoadDeluxe.Pairing.Checker(VictoryRoadDeluxe.Pairing.Rules(SYSTEM), VictoryRoadDeluxe.Pairing.Card(base),
     ctx.stored)
+  local base_refused = false
   local view = VictoryRoadDeluxe.Pairing.CandidateRows(SYSTEM, base, function(p)
     -- a change pair names no set: the partner's own card (set 0) is checked
     local answer, other = check(p, 0)
     if refusal_after_check(answer, ctx) == CODE.ok then return true end
-    -- a refusal of the base himself (the same for every card) needs no sentence: no card is left to pick
     if VictoryRoadDeluxe.Pairing.RefusesPartner(answer) then
       refusals.add_check(answer, p.hdl, other)
+    elseif not base_refused then
+      -- the base himself is refused (the same for every card): one sentence, no card is left to pick
+      base_refused = true
+      refusals.refuse_base(answer, base, other)
     end
     return false
   end)

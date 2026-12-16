@@ -68,6 +68,7 @@ if VRFW.host ~= nil then
   local active = TOKEN        -- the list that holds the control focus
   local filling = nil         -- the own list whose cell the game is filling (UpdateItem)
   local pending_pop = nil     -- the own name pop to show on the next frame (as the game shows its own)
+  local pending_focus = nil   -- the own list given the focus this frame: the engine answers it as focused from the next one
 
   local function locals()
     return VRFW.host.locals(STEM)
@@ -216,7 +217,7 @@ if VRFW.host ~= nil then
         L.flag9, L.n7 = true, 0
       end
     else
-      show_focus(to, entry)
+      pending_focus = to
     end
     update_page(to)
   end
@@ -292,7 +293,7 @@ if VRFW.host ~= nil then
 
   VRFW.host.on(STEM, "OnSetupLayer", {
     id = "VictoryRoadDeluxe.result_lists_setup", phase = "after",
-    fn = function(layer, instance)
+    fn = function(_, layer, instance)
       local def = by_list[layer]
       if def ~= nil then
         paint_header(def)
@@ -305,7 +306,7 @@ if VRFW.host ~= nil then
   -- an own name pop opens as the game's: its plate group reset, its base node hidden
   VRFW.host.on(STEM, "OnOpenLayer", {
     id = "VictoryRoadDeluxe.result_lists_name_pop", phase = "after",
-    fn = function(layer)
+    fn = function(_, layer)
       local def = by_layer[layer]
       if def == nil or layer ~= def.pop then
         return
@@ -354,14 +355,19 @@ if VRFW.host ~= nil then
     end,
   })
 
-  -- frame-calls: shows the own name pop one frame after its focus filled it, as the game's PreStep does for its own;
-  -- idle frames only test the pending flag and call nothing
+  -- frame-calls: one frame after an own list took the focus shows its focused item, and one frame after that its name
+  -- pop, as the game's PreStep does for its own; idle frames only test the pending flags and call nothing
   VRFW.host.on(STEM, "PreStep", {
     id = "VictoryRoadDeluxe.result_lists_name_pop_show", phase = "before",
     fn = function()
       if pending_pop ~= nil then
         M(C.SET_LAYER_VISIBLE, pending_pop, 0, true)
         pending_pop = nil
+      end
+      if pending_focus ~= nil then
+        local def = pending_focus
+        pending_focus = nil
+        show_focus(def, focused(def))
       end
     end,
   })
@@ -405,16 +411,20 @@ if VRFW.host ~= nil then
 
   VRFW.host.on(STEM, "OnListCtrlEvent", {
     id = "VictoryRoadDeluxe.result_lists_pages", phase = "after",
-    fn = function(layer)
+    fn = function(_, layer)
       local def = by_list[layer]
       if def ~= nil and not IsRunningManageCoroutine(2) then
+        if not def.retail then
+          show_focus(def, focused(def))
+        end
         update_page(def)
       end
     end,
   })
 
   -- The reward effect: the game reveals its two lists, then the own lists reveal theirs the same way, and the first
-  -- list that holds an entry takes the focus.
+  -- list that holds an entry takes the focus. As in the game's own effect the «next» button has no control focus until
+  -- that list has it: the only focusable layer takes the focus and keeps it, and no list could be entered again.
   local function reveal(def, skipped)
     local n = count(def)
     for i = 1, n do
@@ -448,6 +458,7 @@ if VRFW.host ~= nil then
         return L ~= nil and L.flag8 == true
       end
       M(C.SET_ENABLE_CTRL_FOCUS, ITEM_BASE, true)
+      M(C.SET_ENABLE_CTRL_FOCUS, BUTTON_GUIDE, false)
       for _, def in ipairs(LISTS) do
         M(C.SET_ENABLE_CTRL_FOCUS, def.list, false)
       end
@@ -466,12 +477,13 @@ if VRFW.host ~= nil then
       end
       active = first
       M(C.SET_ENABLE_CTRL_FOCUS, first.list, true)
+      M(C.SET_ENABLE_CTRL_FOCUS, BUTTON_GUIDE, true)
       local L = locals()
       if L ~= nil then
         L.n8 = first.list
       end
       if not first.retail then
-        show_focus(first, focused(first))
+        pending_focus = first
       end
       for _, def in ipairs(LISTS) do
         update_page(def)

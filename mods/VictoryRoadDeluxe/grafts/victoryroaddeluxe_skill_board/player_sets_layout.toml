@@ -186,7 +186,8 @@ footer = { glyph = "<CMD_FUNCR2>", key_node = "_text_btn01" }
 # screen, origin at its top left corner, y grows upward, so a point 423 px below the top is y = -423). rows: the move
 # rows' left and right edges, the first move row's (row 1) centre and the step to the next row (negative: the rows go
 # down the screen). level_icon: the next grade's evolution mark, centred dx from the row's left edge; level_key: the
-# level-up key glyph (the row action's key) on the icon's bottom edge (dy from its centre, negative = below); reset: the
+# level-up key glyph (the row action's key) on the icon's bottom edge (dy from its centre, negative = below). At the last
+# grade the L2 action's name stands in the icon's place, made smaller to fit level_icon.width, over level_key.side_glyph; reset: the
 # reset hint as the game's button guide (the key glyph in the glyph node, the game's Reset text in the words node, the
 # guide's pill plate_mesh shown behind them), its key glyph's centre dx right of the row's right edge (the pill starts
 # about 6 px right of the row).
@@ -195,8 +196,8 @@ rows = { left = 69, right = 584, first_y = -423, pitch = -72 }
 text_centre = [-104, 0]
 words_node = "_text_guide01"
 reset_text = 108624977          # the game's «Reset» text row (the training mode's footer uses it too)
-level_icon = { instance = 0, dx = -34, dy = 0 }
-level_key = { instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>" }
+level_icon = { instance = 0, dx = -34, dy = 0, width = 64 }
+level_key = { instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>", side_glyph = "<CMD_FUNCL2>" }
 reset = { instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = "_win_guide_base01" }
 
 # The card skin button right of the role medal (parts/card_skin_button.lua; VRFW card skins, docs/framework/card-skins.md),

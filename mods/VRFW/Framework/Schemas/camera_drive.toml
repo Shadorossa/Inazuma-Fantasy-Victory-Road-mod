@@ -15,7 +15,7 @@ doc = {
 }
 
 [add.entry.CameraDrive]
-window = { type = "string", doc = "the match window (the only one of /1, §2)" }
+window = { type = "string", doc = "when it drives the camera: shot | field | rival_penalty (the rival takes a penalty against the user's team)" }
 shots = { type = "string", default = "all", doc = "all | long | special_long" }
 preset = { type = "string", doc = "a match camera preset (camera.md §1): this mod's name, or a full key \"<mod>.<name>\"" }
 chain_preset = { type = "string", doc = "optional: the view while a shot can be chained (schema /3, frame_goal = true)" }
@@ -31,6 +31,9 @@ camera = { type = "string", doc = "the engine camera driven: its name (crc32 = t
 rails = { type = "string", doc = "<mod>\\<rails>\\*.json, else <loader data dir>\\<rails>\\" }
 default_follow = { type = "table", doc = "a map without a file (none: the engine's camera there)" }
 log = { type = "bool", doc = "the first camera writes" }
+behind_goal_m = { type = "number", doc = "window rival_penalty: metres the camera stands behind the goal line the user defends" }
+height_m = { type = "number", doc = "window rival_penalty: metres the camera stands above the ground" }
+look_ahead_m = { type = "number", doc = "window rival_penalty: it looks at the ground this many metres in front of that goal line" }
 
 [add.entry.CameraDrive.id]
 type = "name"

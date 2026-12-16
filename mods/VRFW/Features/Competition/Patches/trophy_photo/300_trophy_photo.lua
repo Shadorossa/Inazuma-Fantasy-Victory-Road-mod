@@ -50,7 +50,7 @@ do
       VRFW.host.on(stem, "OnInit", { id = "menu_engine.trophy_photo.init", phase = "before", create = true,
         fn = function() trophy, logged = nil, false end })
       VRFW.host.on(stem, "OnOpenLayer", { id = "menu_engine.trophy_photo.plates", phase = "after", create = true,
-        fn = function(layer, index) pcall(opened, layer, index) end })
+        fn = function(_, layer, index) pcall(opened, layer, index) end })
     end
   end
 end

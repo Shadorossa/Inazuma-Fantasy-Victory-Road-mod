@@ -1952,6 +1952,17 @@ function Board.add_row_guides(list, row, keys)
   end
 end
 
+--- The name of the action of `host` available on row `row` that the row shows beside it: its "guide" answers false, so the
+--- footer guide leaves it out. Nil when there is none.
+function Board.side_action(host, row)
+  local e, ctx = available_entry(host, row)
+  if e == nil or call(e, "guide", ctx) ~= false then
+    return nil
+  end
+  local text = entry_text(e)
+  return text ~= "" and text or nil
+end
+
 --- Runs the action of extension point `host` (Board.HOST.ROW, X or L2) available on row `row` as the screen's action.
 function Board.run_row_action(host, row)
   local e, ctx = available_entry(host, row)
@@ -2160,9 +2171,20 @@ local function refusals_of(answer)
   return out
 end
 
+-- Why a candidates answer refuses the shown player himself: the sentence of its group without cards, or nil.
+local function base_refusal_of(answer)
+  for _, group in ipairs(refusals_of(answer)) do
+    if #group.cards == 0 then
+      return group.text
+    end
+  end
+  return nil
+end
+
 -- The partner the player picks in the character bank among the candidates `command` allows for the shown player
 -- (one command answer, read once per pick): {hdl, chara, move}, false when he backs out, nil and the command's code
--- when there is none (PICK.FAILED when the command failed). A refused candidate says his reason when pressed.
+-- when there is none (PICK.FAILED when the command failed), with the sentence of a refusal of the shown player himself and the set
+-- of his it is about (0 = his own card). A refused candidate says his reason when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
 -- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
@@ -2177,7 +2199,7 @@ local function pick_partner(command, cover, step)
   local code, count = answer[1], tonumber(answer[2]) or 0
   if code ~= 0 or count == 0 then
     Board.close_cover(cover)
-    return nil, code
+    return nil, code, base_refusal_of(answer[4]), tonumber(answer[5]) or 0
   end
   local allowed, is_allowed = unpacked(answer[3]), {}
   for _, hdl in ipairs(allowed) do
@@ -2245,16 +2267,31 @@ local function store_miximax(partner)
   return code, base_set
 end
 
+-- The shown player can take no partner. He is the partner of another pair himself (`why`, the sentence; `set`, the set
+-- of his that pair locks): the lock notice of the banks with that sentence (both cards and «Revoke», which undoes the
+-- pair); any other reason: the OK notice `text`.
+local function refuse_pick(text, why, set)
+  local locks = VictoryRoadDeluxe.partner_locks
+  local notice = why and locks.notice(chara, set) or nil
+  if notice == nil then
+    refuse_with(why or text)
+    return
+  end
+  Board.sound("REFUSED")
+  notice.text = why
+  locks.show_notice(Board.STEM, chara, set, notice)
+end
+
 local function make_miximax(cover)
   -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there by
   -- the pair dialog (Spirit/Patches/all/950_pair_dialog.lua)
-  local partner, code = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
+  local partner, code, why, locked_set = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
     reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX,
     dialog = VictoryRoadDeluxe.pair_dialog.ID},
     sets = true})
   if partner == nil then
-    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
-      or SPIRIT_TEXT.REFUSED))
+    refuse_pick(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
+      or SPIRIT_TEXT.REFUSED), why, locked_set)
   end
   if not partner then
     return
@@ -2267,6 +2304,7 @@ local function make_miximax(cover)
     refuse_with(Board.text(SPIRIT_TEXT.REFUSED))
     return
   end
+  VictoryRoadDeluxe.pair_dialog.prepare()   -- the first pair of the save: the board can show a lock notice from now on
   Board.sound("DECIDE")
   Board.miximax_scene_play(base_set ~= 0 and base_set or nil)
   if base_set ~= 0 then
@@ -2276,9 +2314,9 @@ local function make_miximax(cover)
 end
 
 local function make_change(cover)
-  local partner, code = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
+  local partner, code, why, locked_set = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
   if partner == nil then
-    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or SPIRIT_TEXT.NO_PARTNER))
+    refuse_pick(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or SPIRIT_TEXT.NO_PARTNER), why, locked_set)
   end
   if not partner then
     return
@@ -3641,7 +3679,7 @@ end
 -- for the Builds screen's docks) that the player sets and the role picker run inside the
 -- screen's action coroutine. The 3D player and his shadow make way while a list is open. Layers and values:
 -- player_sets_layout.toml.
-Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, cell = 883, build_plate = 884}, list = {rows = 6, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, cell_crest = {mesh = 2164615260, texture = 566439826}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, set_name = {cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
+Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, cell = 883, build_plate = 884}, list = {rows = 6, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, cell_crest = {mesh = 2164615260, texture = 566439826}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0, width = 64}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>", side_glyph = "<CMD_FUNCL2>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, set_name = {cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function set_list_part()
   local S = Board.SETS
@@ -5447,7 +5485,8 @@ role_medal_part()
 -- the footer button's action, «Train»), where it
 -- covers no text of the footer guide line under the button. The glyphs are the game's key tags, so they follow the
 -- device (pad L2 / R2 or the keyboard's keys). The focused move row also gets, left of it, the evolution mark of the move's
--- NEXT grade with the level-up key's glyph on its bottom edge (hidden at the last grade and on an empty slot), and right
+-- NEXT grade with the level-up key's glyph on its bottom edge (at the last grade the L2 action's
+-- name and key stand there instead; hidden on an empty slot), and right
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
@@ -5460,6 +5499,7 @@ local function key_hints_part()
     LAYER_VISIBLE = 711242136,
     PRIORITY = 1491630496,
     LOCAL_POSITION = 1389957207,     -- (layer, x, y, z, instance)
+    LOCAL_SCALE = 3778714801,      -- (layer, x, y, z, instance)
     TEXT = 1083631230,
     MESH = 3405944500,
   }
@@ -5485,9 +5525,9 @@ local function key_hints_part()
   end
 
   -- Puts hint `hint` (instance `hint.instance` of `hint.layer`, the key hint layer by default) with its glyph centre at
-  -- (x, y), or hides it when x is nil.
-  local function put(hint, x, y, centre)
-    centre = centre or H.glyph_centre
+  -- (x, y), or hides it when x is nil. `scale`: the hint's size, 1 by default.
+  local function put(hint, x, y, centre, scale)
+    centre, scale = centre or H.glyph_centre, scale or 1
     local layer, i = hint.layer or L.key_hint, hint.instance
     if not ready(layer, i) then
       return
@@ -5495,10 +5535,11 @@ local function key_hints_part()
     local id = layer .. ":" .. i
     local visible = x ~= nil and not covered
     if visible then
-      local key = string.format("%.1f,%.1f", x, y)
+      local key = string.format("%.1f,%.1f,%.3f", x, y, scale)
       if placed[id] ~= key then
         placed[id] = key
-        funcLuaMenuCommand(CMD.LOCAL_POSITION, layer, x - centre[1], y - centre[2], 0, i)
+        funcLuaMenuCommand(CMD.LOCAL_SCALE, layer, scale, scale, 1, i)
+        funcLuaMenuCommand(CMD.LOCAL_POSITION, layer, x - centre[1] * scale, y - centre[2] * scale, 0, i)
       end
     end
     if shown[id] ~= visible then
@@ -5537,6 +5578,17 @@ local function key_hints_part()
     end
   end
 
+  -- The size the words `text` take left of the row (their width is read once, at full size: the node is not scaled yet).
+  local word_widths = {}
+  local function word_scale(text)
+    local width = word_widths[text]
+    if width == nil and ready(L.key_hint, H.level_icon.instance) then
+      width = VRFW.text_fold.measure(L.key_hint, H.level_icon.instance, H.words_node, text)
+      word_widths[text] = width
+    end
+    return width ~= nil and width > 0 and math.min(1, H.level_icon.width / width) or 1
+  end
+
   -- The focused move row's three hints; each one follows the focus and hides when it has nothing to say.
   local function place_row_hints()
     local row = Board.focused_row()
@@ -5544,11 +5596,14 @@ local function key_hints_part()
     local editable = row ~= nil and row >= 1 and not Board.read_only() and not Board.locked(row)
     local cy = editable and (R.first_y + (row - 1) * R.pitch) or nil
     local mark = editable and next_mark(row) or nil
+    local side = editable and mark == nil and Board.side_action(Board.HOST.L2, row) or nil
     local icon, key, reset = H.level_icon, H.level_key, H.reset
-    if mark ~= nil then
-      set_texts(icon.instance, "", mark)
-      put(icon, R.left + icon.dx, cy + icon.dy, H.text_centre)
-      set_texts(key.instance, key.glyph, "")
+    if mark ~= nil or side ~= nil then
+      local words = mark or side
+      local scale = side ~= nil and word_scale(side) or 1
+      set_texts(icon.instance, "", words)
+      put(icon, R.left + icon.dx, cy + icon.dy, H.text_centre, scale)
+      set_texts(key.instance, side ~= nil and key.side_glyph or key.glyph, "")
       put(key, R.left + key.dx, cy + key.dy)
     else
       put(icon, nil)

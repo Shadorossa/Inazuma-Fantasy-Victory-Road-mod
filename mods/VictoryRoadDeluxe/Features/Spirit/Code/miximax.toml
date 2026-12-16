@@ -72,7 +72,7 @@ handler = "VictoryRoadDeluxe.Miximax.SceneState"
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_END"
 handler = "VictoryRoadDeluxe.Miximax.SceneEnd"
 
-# (base[, base set]) -> code, n, allowed, refused: the partner bank pick in one answer (code 0 = some card allowed, else the Set code; the allowed handles and the refused ones grouped by the sentence of their reason, packed as 8 hex digits, Pairing.Pick / Pairing.Refusals)
+# (base[, base set]) -> code, n, allowed, refused: the partner bank pick in one answer (code 0 = some card allowed, else the Set code; the allowed handles and the refused ones grouped by the sentence of their reason, packed as 8 hex digits, Pairing.Pick / Pairing.Refusals; a code that refuses the base himself: his sentence with no cards, then the set asked)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES"
 handler = "VictoryRoadDeluxe.Miximax.Candidates"

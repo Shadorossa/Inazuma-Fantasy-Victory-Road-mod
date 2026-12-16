@@ -106,6 +106,17 @@ function Board.add_row_guides(list, row, keys)
   end
 end
 
+--- The name of the action of `host` available on row `row` that the row shows beside it: its "guide" answers false, so the
+--- footer guide leaves it out. Nil when there is none.
+function Board.side_action(host, row)
+  local e, ctx = available_entry(host, row)
+  if e == nil or call(e, "guide", ctx) ~= false then
+    return nil
+  end
+  local text = entry_text(e)
+  return text ~= "" and text or nil
+end
+
 --- Runs the action of extension point `host` (Board.HOST.ROW, X or L2) available on row `row` as the screen's action.
 function Board.run_row_action(host, row)
   local e, ctx = available_entry(host, row)

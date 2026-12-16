@@ -272,7 +272,7 @@ function VictoryRoadDeluxe.skill_board_technique_power(phase, ctx)
   if phase == "guide" then
     -- the action is usable on the focused row: the new-player guide explains it (Features/SkillBoard/Guide)
     VRFW.guide.moment("VictoryRoadDeluxe.skill_board.last_grade")
-    return nil
+    return false   -- the row shows it on its left, where the next grade's mark stood (parts/key_hints.lua)
   elseif phase == "available" then
     return last == true and #list > 0
   elseif phase ~= "press" or not last or #list == 0 then

@@ -2,7 +2,8 @@
 -- the footer button's action, «Train»), where it
 -- covers no text of the footer guide line under the button. The glyphs are the game's key tags, so they follow the
 -- device (pad L2 / R2 or the keyboard's keys). The focused move row also gets, left of it, the evolution mark of the move's
--- NEXT grade with the level-up key's glyph on its bottom edge (hidden at the last grade and on an empty slot), and right
+-- NEXT grade with the level-up key's glyph on its bottom edge (at the last grade the L2 action's
+-- name and key stand there instead; hidden on an empty slot), and right
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
@@ -15,6 +16,7 @@ local function key_hints_part()
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
     PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@,
     LOCAL_POSITION = @crc:CMND_SET_LAYER_LOCAL_POS@,     -- (layer, x, y, z, instance)
+    LOCAL_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,      -- (layer, x, y, z, instance)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
     MESH = @crc:CMND_SET_MESH_VISIBLE@,
   }
@@ -40,9 +42,9 @@ local function key_hints_part()
   end
 
   -- Puts hint `hint` (instance `hint.instance` of `hint.layer`, the key hint layer by default) with its glyph centre at
-  -- (x, y), or hides it when x is nil.
-  local function put(hint, x, y, centre)
-    centre = centre or H.glyph_centre
+  -- (x, y), or hides it when x is nil. `scale`: the hint's size, 1 by default.
+  local function put(hint, x, y, centre, scale)
+    centre, scale = centre or H.glyph_centre, scale or 1
     local layer, i = hint.layer or L.key_hint, hint.instance
     if not ready(layer, i) then
       return
@@ -50,10 +52,11 @@ local function key_hints_part()
     local id = layer .. ":" .. i
     local visible = x ~= nil and not covered
     if visible then
-      local key = string.format("%.1f,%.1f", x, y)
+      local key = string.format("%.1f,%.1f,%.3f", x, y, scale)
       if placed[id] ~= key then
         placed[id] = key
-        funcLuaMenuCommand(CMD.LOCAL_POSITION, layer, x - centre[1], y - centre[2], 0, i)
+        funcLuaMenuCommand(CMD.LOCAL_SCALE, layer, scale, scale, 1, i)
+        funcLuaMenuCommand(CMD.LOCAL_POSITION, layer, x - centre[1] * scale, y - centre[2] * scale, 0, i)
       end
     end
     if shown[id] ~= visible then
@@ -92,6 +95,17 @@ local function key_hints_part()
     end
   end
 
+  -- The size the words `text` take left of the row (their width is read once, at full size: the node is not scaled yet).
+  local word_widths = {}
+  local function word_scale(text)
+    local width = word_widths[text]
+    if width == nil and ready(L.key_hint, H.level_icon.instance) then
+      width = VRFW.text_fold.measure(L.key_hint, H.level_icon.instance, H.words_node, text)
+      word_widths[text] = width
+    end
+    return width ~= nil and width > 0 and math.min(1, H.level_icon.width / width) or 1
+  end
+
   -- The focused move row's three hints; each one follows the focus and hides when it has nothing to say.
   local function place_row_hints()
     local row = Board.focused_row()
@@ -99,11 +113,14 @@ local function key_hints_part()
     local editable = row ~= nil and row >= 1 and not Board.read_only() and not Board.locked(row)
     local cy = editable and (R.first_y + (row - 1) * R.pitch) or nil
     local mark = editable and next_mark(row) or nil
+    local side = editable and mark == nil and Board.side_action(Board.HOST.L2, row) or nil
     local icon, key, reset = H.level_icon, H.level_key, H.reset
-    if mark ~= nil then
-      set_texts(icon.instance, "", mark)
-      put(icon, R.left + icon.dx, cy + icon.dy, H.text_centre)
-      set_texts(key.instance, key.glyph, "")
+    if mark ~= nil or side ~= nil then
+      local words = mark or side
+      local scale = side ~= nil and word_scale(side) or 1
+      set_texts(icon.instance, "", words)
+      put(icon, R.left + icon.dx, cy + icon.dy, H.text_centre, scale)
+      set_texts(key.instance, side ~= nil and key.side_glyph or key.glyph, "")
       put(key, R.left + key.dx, cy + key.dy)
     else
       put(icon, nil)

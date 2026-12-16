@@ -8,6 +8,8 @@
 local M = {}
 
 local u32 = VRFW.ids.unsigned
+-- taken as this library loads: its option table is read ahead from then on, not in the first partner list's frame
+local real_skill = VRFW.move_kinds.real_skill
 
 --- The refusal codes of a partner move (0 = the base may learn it). The skill board's partner bank maps each nonzero
 --- code to its sentence (mods/VictoryRoadDeluxe/Features/SkillBoard/Graft/victoryroaddeluxe_skill_board/parts/spirit.lua, MOVE_REFUSAL_TEXT).
@@ -31,7 +33,7 @@ end
 function M.refusal(who, move, open)
   move = u32(move)
   if who.mine[move] then return M.KNOWN end
-  if VRFW.move_kinds.real_skill(move) then return M.REAL_SKILL end
+  if real_skill(move) then return M.REAL_SKILL end
   if open == false then return M.LOCKED end
   return M.ALLOWED
 end

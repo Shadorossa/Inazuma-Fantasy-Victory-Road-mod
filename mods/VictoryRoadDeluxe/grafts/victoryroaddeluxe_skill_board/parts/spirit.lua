@@ -101,9 +101,20 @@ local function refusals_of(answer)
   return out
 end
 
+-- Why a candidates answer refuses the shown player himself: the sentence of its group without cards, or nil.
+local function base_refusal_of(answer)
+  for _, group in ipairs(refusals_of(answer)) do
+    if #group.cards == 0 then
+      return group.text
+    end
+  end
+  return nil
+end
+
 -- The partner the player picks in the character bank among the candidates `command` allows for the shown player
 -- (one command answer, read once per pick): {hdl, chara, move}, false when he backs out, nil and the command's code
--- when there is none (PICK.FAILED when the command failed). A refused candidate says his reason when pressed.
+-- when there is none (PICK.FAILED when the command failed), with the sentence of a refusal of the shown player himself and the set
+-- of his it is about (0 = his own card). A refused candidate says his reason when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
 -- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
@@ -118,7 +129,7 @@ local function pick_partner(command, cover, step)
   local code, count = answer[1], tonumber(answer[2]) or 0
   if code ~= 0 or count == 0 then
     Board.close_cover(cover)
-    return nil, code
+    return nil, code, base_refusal_of(answer[4]), tonumber(answer[5]) or 0
   end
   local allowed, is_allowed = unpacked(answer[3]), {}
   for _, hdl in ipairs(allowed) do
@@ -186,16 +197,31 @@ local function store_miximax(partner)
   return code, base_set
 end
 
+-- The shown player can take no partner. He is the partner of another pair himself (`why`, the sentence; `set`, the set
+-- of his that pair locks): the lock notice of the banks with that sentence (both cards and «Revoke», which undoes the
+-- pair); any other reason: the OK notice `text`.
+local function refuse_pick(text, why, set)
+  local locks = VictoryRoadDeluxe.partner_locks
+  local notice = why and locks.notice(chara, set) or nil
+  if notice == nil then
+    refuse_with(why or text)
+    return
+  end
+  Board.sound("REFUSED")
+  notice.text = why
+  locks.show_notice(Board.STEM, chara, set, notice)
+end
+
 local function make_miximax(cover)
   -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there by
   -- the pair dialog (Spirit/Patches/all/950_pair_dialog.lua)
-  local partner, code = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
+  local partner, code, why, locked_set = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
     reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX,
     dialog = VictoryRoadDeluxe.pair_dialog.ID},
     sets = true})
   if partner == nil then
-    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
-      or SPIRIT_TEXT.REFUSED))
+    refuse_pick(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
+      or SPIRIT_TEXT.REFUSED), why, locked_set)
   end
   if not partner then
     return
@@ -208,6 +234,7 @@ local function make_miximax(cover)
     refuse_with(Board.text(SPIRIT_TEXT.REFUSED))
     return
   end
+  VictoryRoadDeluxe.pair_dialog.prepare()   -- the first pair of the save: the board can show a lock notice from now on
   Board.sound("DECIDE")
   Board.miximax_scene_play(base_set ~= 0 and base_set or nil)
   if base_set ~= 0 then
@@ -217,9 +244,9 @@ local function make_miximax(cover)
 end
 
 local function make_change(cover)
-  local partner, code = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
+  local partner, code, why, locked_set = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
   if partner == nil then
-    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or SPIRIT_TEXT.NO_PARTNER))
+    refuse_pick(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or SPIRIT_TEXT.NO_PARTNER), why, locked_set)
   end
   if not partner then
     return

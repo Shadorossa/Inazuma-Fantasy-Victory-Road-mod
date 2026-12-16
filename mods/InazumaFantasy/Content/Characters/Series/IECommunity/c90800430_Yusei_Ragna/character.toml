@@ -1,0 +1,125 @@
+type = "VRFW.Character"
+
+# Yusei Ragna: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as an avatar code (owner batch 2026-12-15). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, element, stats, moves and passive as the supporter sent them; the stats are the card's level-200
+# values. `stamina` (the PE) is the median of the five most similar players of the game, of his position and element;
+# `freedom` follows from the total. No description and no passive name came: both are ours.
+# The look is the avatar recipe baked like the game's own editor-made characters: the body type of the code, a head model
+# with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800430_Yusei_Ragna/Model, Models/h90800430N, c90800430_Yusei_Ragna.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+# base_row.team_3: the bank's Community tab
+# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 6)
+[[add]]
+id = "Yusei_Ragna"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  en = "Yusei Ragna",
+  es = "Yusei Ragna",
+  fr = "Yusei Ragna",
+  de = "Yusei Ragna",
+  it = "Yusei Ragna",
+  pt = "Yusei Ragna",
+  ja = "Yusei Ragna",
+  zh_hans = "Yusei Ragna",
+  zh_hant = "Yusei Ragna",
+}
+upper = "YUSEI RAGNA"
+description = {
+  en = """
+He says he learnt to shoot by watching the sky.
+His best goals seem to fall from it.""",
+  es = """
+Dice que aprendió a chutar mirando el cielo.
+Sus mejores goles parecen caer de él.""",
+  fr = """
+Il dit avoir appris à tirer en regardant le ciel.
+Ses plus beaux buts semblent en tomber.""",
+  de = """
+Er sagt, er habe das Schießen vom Himmel gelernt.
+Seine besten Tore scheinen von dort zu fallen.""",
+  it = """
+Dice di aver imparato a tirare guardando il cielo.
+I suoi gol più belli sembrano piovere da lì.""",
+  pt = """
+Diz que aprendeu a chutar olhando para o céu.
+Seus melhores gols parecem cair de lá.""",
+  ja = """
+空を見てシュートを覚えたという。
+最高のゴールは、空から降ってくるようだ。""",
+  zh_hans = """
+他说自己是望着天空学会射门的。
+他最精彩的进球仿佛从天而降。""",
+  zh_hant = """
+他說自己是望著天空學會射門的。
+他最精彩的進球彷彿從天而降。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAD01"
+
+[add.model]
+avatar_code = "Dx=u iVGX xXgG dNjY QepD cqD? D$-Y R#NB <F-f Pt+N Qs=R F<Jm 6J<d PaqD &5n* wr&D wi5< qene rpFa i"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800430/c90800430.g4tx"
+skin = "#FBD8C4"
+exmesh_1 = "h908004301"
+exmesh_2 = "h908004302"
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "wind"
+stats = { kick = 390, control = 300, technique = 300, pressure = 150, physical = 100, intelligence = 250, agility = 100, stamina = 211, freedom = 136 }
+
+[add.skills]
+techniques = {
+  "InazumaFantasy.Technique.Angel_Flight" = 1,
+  "VR.Technique.Dawnrise" = 20,
+  "InazumaFantasy.Technique.Celestial_Emperor_Penguin" = 38,
+  "VR.Technique.Heavens_Time" = 60,
+}
+
+# Yusei Ragna: Heaven's Wings — the power of his angel and heaven techniques +5 %
+[add.passive]
+name = {
+  en = "Heaven's Wings",
+  es = "Alas del cielo",
+  fr = "Ailes du ciel",
+  de = "Schwingen des Himmels",
+  it = "Ali del cielo",
+  pt = "Asas do Céu",
+  ja = "天空の翼",
+  zh_hans = "天空之翼",
+  zh_hant = "天空之翼",
+}
+description = {
+  en = "*Angel and heaven* techniques: power {value}",
+  es = "Técnicas de *ángeles y cielo*: poder {value}",
+  fr = "Techniques d'*anges et du ciel* : puissance {value}",
+  de = "*Engels- und Himmelstechniken*: Stärke {value}",
+  it = "Tecniche di *angeli e cielo*: potenza {value}",
+  pt = "Técnicas de *anjos e céu*: poder {value}",
+  ja = "*天使と天空*の必殺技：威力{value}",
+  zh_hans = "*天使与天空*必杀技：威力{value}",
+  zh_hant = "*天使與天空*必殺技：威力{value}",
+}
+effects = { technique_power = "+5%", if = { technique = [
+    "VR.Technique.God_Knows", "VR.Technique.God_Alone_Knows",
+    "VR.Technique.God_Break", "VR.Technique.Divine_Arrows",
+    "VR.Technique.Heavenly_Drive", "VR.Technique.Celestial_Saw",
+    "VR.Technique.Heavenly_Thunder", "VR.Technique.Holy_Roller",
+    "VR.Technique.Heavens_Time", "VR.Technique.Angel_Ball",
+    "VR.Technique.Divine_Dummy", "VR.Technique.Divine_Stamp",
+    "VR.Technique.Dawnrise", "VR.Technique.Celestial_Zone",
+    "InazumaFantasy.Technique.Angel_Flight", "InazumaFantasy.Technique.Celestial_Emperor_Penguin",
+    "InazumaFantasy.Technique.God_Strike", "VictoryRoadDeluxe.Technique.God_Knows_Machina",
+] } }
+icon = ""

@@ -1,0 +1,53 @@
+type = "VRFW.Menu.Input"
+if_option = "team_orders"
+# Team orders > the four directions (open play only: focus, zone, set pieces and Commander have their own controllers,
+# where the D-pad stays the game's) and Commander's button, which moves from the D-pad's down to Select in open play.
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.TeamOrderUp"
+command = "CMD_TEAM_ORDER_UP"
+ctrl = "PLAYER_SOCCER_CTRL"
+category = "match"
+label = "team_orders_button_up"
+pad = "UP"
+keyboard = "T"
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.TeamOrderDown"
+command = "CMD_TEAM_ORDER_DOWN"
+ctrl = "PLAYER_SOCCER_CTRL"
+category = "match"
+label = "team_orders_button_down"
+pad = "DOWN"
+keyboard = "G"
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.TeamOrderLeft"
+command = "CMD_TEAM_ORDER_LEFT"
+ctrl = "PLAYER_SOCCER_CTRL"
+category = "match"
+label = "team_orders_button_left"
+pad = "LEFT"
+keyboard = "F"
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.TeamOrderRight"
+command = "CMD_TEAM_ORDER_RIGHT"
+ctrl = "PLAYER_SOCCER_CTRL"
+category = "match"
+label = "team_orders_button_right"
+pad = "RIGHT"
+keyboard = "H"
+
+# Commander on Select: first, so the game's own guide draws this button.
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_CHANGE_COACH_MODE"
+pad = [0, 0]
+first = true
+
+# Tells Select apart from Commander's other buttons (online the game keeps its own).
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_TEAM_ORDERS_SELECT"
+pad = [0, 0]

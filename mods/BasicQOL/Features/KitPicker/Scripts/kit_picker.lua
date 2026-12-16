@@ -231,6 +231,20 @@ local function away_items()
   return found
 end
 
+--- The away kit items of the game updates (item id -> true), which the kit picker shows as their home kit's away look;
+--- nil and why when the kit list is not readable.
+function BasicQOL.away_kit_items()
+  local found, why = away_items()
+  if not found then
+    return nil, why
+  end
+  local out = {}
+  for item in pairs(found.by_item) do
+    out[item] = true
+  end
+  return out
+end
+
 --- Save adjust `remove_away_kits`: available while the game has away kit items of updates.
 function BasicQOL.SaveAdjust.can_remove_away_kits()
   local ok, found = pcall(away_items)

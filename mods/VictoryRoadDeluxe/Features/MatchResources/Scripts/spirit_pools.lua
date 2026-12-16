@@ -111,8 +111,10 @@ local function pool_size(pool_aura)
   return pool and pool.max or 0
 end
 
--- True when the running form's own move can be paid from its pool (shared with a group keshin's partners).
+-- True when the running form's own move can be paid from its pool (shared with a group keshin's partners), or when the
+-- match's script started the form and still needs it (it then costs what the pool has left).
 local function own_move_covered(p, form)
+  if VRFW.match.kept_aura(p.hdl) == form.aura then return true end
   local partners = aura_rule("shared_partners", p.hdl, form.pool_aura) or {}
   local share = form.move_cost / (1 + #partners)
   local v = Pools.get(p.hdl, form.pool_aura)
@@ -334,7 +336,8 @@ for _, key in ipairs({ Pools.KESHIN, Pools.TOTEM }) do
     if ev.actor and ev.skill and start() then on_form_empty(ev.actor.handle, ev.skill) end
     return nil
   end)
-  -- a drained or damaged pool moved a share step: what it covers and the HUD feed
+  -- a drained or damaged pool moved a share step, or the match's script started or stopped needing the form: what it
+  -- covers and the HUD feed
   VRFW.on(prefix .. "step", function(ev)
     local p = ev.actor and start() and players[ev.actor.handle]
     if p then settle(p, ev.skill) end

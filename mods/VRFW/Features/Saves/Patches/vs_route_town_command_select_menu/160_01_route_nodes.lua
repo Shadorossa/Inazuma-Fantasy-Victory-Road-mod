@@ -933,7 +933,7 @@ function VRFW.route_nodes.road_set(i, road, shown)
     return
   end
   local q = VRFW.route_nodes.ROAD_QUAD
-  pcall(funcLuaMenuCommand, 558735651, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
+  pcall(funcLuaMenuCommand, VRFW.commands.SET_SPRITE, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
   pcall(funcLuaMenuCommand, 1389957207, VRFW.route_nodes.ROAD_LAYER, road.x, road.y, 0, i)
   pcall(funcLuaMenuCommand, 3778714801, VRFW.route_nodes.ROAD_LAYER, road.w / q, road.h / q, 1, i)
   pcall(funcLuaMenuCommand, 711242136, VRFW.route_nodes.ROAD_LAYER, i, true)
@@ -1016,7 +1016,8 @@ VRFW.route_nodes.FIT = nil
 VRFW.route_nodes.EPS = 3
 
 function VRFW.route_nodes.layer_pos(idx)
-  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, 1731060169, idx)
+  local PIECE_POSITION = 1731060169   -- (piece) -> x, y on the board
+  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, PIECE_POSITION, idx)
   if ok and type(x) == "number" and type(y) == "number" then
     return x, y
   end

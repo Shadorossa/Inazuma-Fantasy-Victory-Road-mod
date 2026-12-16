@@ -1,0 +1,48 @@
+type = "VRFW.Game.Code"
+
+# Match balls (docs/framework/ball.md).
+
+# The game makes every object of a 3D scene here: (pool, handle out, request). The match's ball asks its model by the row
+# of the model table (kind 1); the ball of an event or a technique scene asks it by its character (kind 0), and a model
+# row written in the new object is drawn instead of that character's. `Ball.Model` holds both questions with the row of
+# the ball the team in use plays with, and is empty with the game's ball (Scripts/balls.lua): the game then draws its own.
+# Any other object passes unchanged. The hook is installed only when a mod declares a ball.
+[[VRFW.Hook]]
+name = "Ball.Create"
+game = "Scene.ObjectCreate"
+kind = "function"
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+apply = "script"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "Ball.Model"
+key = ["[args[3] + SceneCreateRequest.Model]:u32"]
+when = { value = "[args[3] + SceneCreateRequest.Kind]:u32", equals = 1 }
+write = "[args[3] + SceneCreateRequest.Model]:u32"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+table = "Ball.Model"
+key = ["[args[3] + SceneCreateRequest.Model]:u32"]
+when = [
+  { value = "[args[3] + SceneCreateRequest.Kind]:u32", equals = 0 },
+  { value = "[args[2]]:u32", not = 0 },
+]
+write = "[args[1] + Scene.CharaObjectBase + mask([args[2]]:u32, 0xFFFF) * Scene.CharaObjectSize + Scene.CharaObjectModel]:u32"
+
+# () -> { { key, item }, … }: the balls the mods declare, in list order
+[[VRFW.Command]]
+name = "CMND_VRFW_BALL_LIST"
+handler = "Balls.List"
+
+# (team set) -> the key of the ball that team plays with, "" = the game's
+[[VRFW.Command]]
+name = "CMND_VRFW_BALL_GET"
+handler = "Balls.Get"
+
+# (team set, key) -> ok: the team's ball ("" = the game's), saved in the slot's mod data
+[[VRFW.Command]]
+name = "CMND_VRFW_BALL_SET"
+handler = "Balls.Set"

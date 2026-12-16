@@ -19,13 +19,14 @@ tunables = "pass_scramble"
 default = "receive"
 default_mark = "receiver"
 
-  # A teammate's ring (the game's pass buttons): the passer's Technique against the rival's Intelligence; won = the
+  # A teammate's ring (the game's pass buttons): the receiver's Technique against the rival's Intelligence, like
+  # every ring (owner 2026-12-15: all three values are the receiver's, who is the one that plays the ball on); won = the
   # game's pass to him, lost = intercepted (always when the defender covers that teammate). Technique against
   # Intelligence is also the CPU passer's margin.
   [[add.choice]]
   id = "pass"
   ring = "target"
-  player = "passer"
+  player = "receiver"
   stat = "technique"
   rival_stats = ["intelligence"]
   won = "pass"

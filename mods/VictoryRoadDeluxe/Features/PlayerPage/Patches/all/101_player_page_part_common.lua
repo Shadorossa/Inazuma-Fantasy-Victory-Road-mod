@@ -41,7 +41,7 @@ VictoryRoadDeluxe.POINTER_PAGE_EVENT = "VictoryRoadDeluxe.PointerPage"
 -- adds); pointer_listen.lua relays both to the plate's script as the menu event PLATE_KEY_EVENT (payload: the function
 -- id), and a plate piece that acts on the key answers in the menu param PLATE_KEY_TAKEN.
 VictoryRoadDeluxe.PLATE_KEY_R3 = 3108586762
-VictoryRoadDeluxe.PLATE_KEY_L3 = 274527415 --[[victoryroaddeluxe_plate_l3]]
+VictoryRoadDeluxe.PLATE_KEY_L3 = VRFW.name_ids.victoryroaddeluxe_plate_l3
 VictoryRoadDeluxe.PLATE_KEYS = {[VictoryRoadDeluxe.PLATE_KEY_R3] = true, [VictoryRoadDeluxe.PLATE_KEY_L3] = true}
 VictoryRoadDeluxe.PLATE_KEY_EVENT = "VictoryRoadDeluxe.PlateKey"
 VictoryRoadDeluxe.PLATE_KEY_TAKEN = "VictoryRoadDeluxe.plate_key_taken"
@@ -75,6 +75,9 @@ function VictoryRoadDeluxe.on_plate_key(owner, key, fn)
     end)
 end
 
+-- The OnFunction id of the character banks' page keys (L2 / R2; its name is not known).
+VictoryRoadDeluxe.BANK_PAGE_FUNCTION = 3959000859
+
 -- A click on a page dot or the Q / E glyph asks the menu that owns the page index to step through its own Q/E path.
 function VictoryRoadDeluxe.player_page_pointer_page(target, dir, bank)
   local P = VRFW.player_pages
@@ -85,9 +88,9 @@ function VictoryRoadDeluxe.player_page_pointer_page(target, dir, bank)
   local ok, err = true, nil
   if type(OnFunction) == "function" then
     if bank == true then
-      ok, err = pcall(OnFunction, 3959000859, right and 70193212 --[[next]] or 3168962645 --[[prev]])
+      ok, err = pcall(OnFunction, VictoryRoadDeluxe.BANK_PAGE_FUNCTION, right and VRFW.name_ids.next or VRFW.name_ids.prev)
     else
-      ok, err = pcall(OnFunction, right and 3033167124 --[[right]] or 2053629800 --[[left]])
+      ok, err = pcall(OnFunction, right and VRFW.name_ids.right or VRFW.name_ids.left)
     end
   end
   if P ~= nil then
@@ -104,14 +107,14 @@ do
   local F = VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES
   F.GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL               -- (charaStHdl, list position 0..5) -> move (save skill_list)
   F.LEARNABLE = VRFW.commands.LEARNABLE_SKILLS              -- (charaStHdl) -> ok, {move per slot}, {unlock level per slot}
-  F.SKILL_INFO = 2580586398 --[[CMND_GET_SOCCER_SKILL_INFO]]             -- (move, 9) -> ok, category (8 = an aura)
+  F.SKILL_INFO = VRFW.commands.GET_SOCCER_SKILL_INFO             -- (move, 9) -> ok, category (8 = an aura)
   F.ROW_COUNT = 6
-  F.SKILL_SET = 640242939 --[[CMND_VRFW_SKILL_SET]]
-  F.BOARD_ROWS = 3374097820 --[[CMND_VICTORYROADDELUXE_BOARD_ROWS]]     -- (charaStHdl) -> true, {move, set move, opening level} per slot 1..6
+  F.SKILL_SET = VRFW.commands.VRFW_SKILL_SET
+  F.BOARD_ROWS = VRFW.commands.VICTORYROADDELUXE_BOARD_ROWS     -- (charaStHdl) -> true, {move, set move, opening level} per slot 1..6
   F.BOARD_ROW_VALUES = 3                -- the values the board answers per slot
-  F.FULL_SET = 2714539560 --[[CMND_VICTORYROADDELUXE_BOARD_FULL_SET]]   -- (card, owner handle | 0) -> true, {set move, learn level, learned} per slot 1..6
+  F.FULL_SET = VRFW.commands.VICTORYROADDELUXE_BOARD_FULL_SET   -- (card, owner handle | 0) -> true, {set move, learn level, learned} per slot 1..6
   F.FULL_SET_VALUES = 3                 -- the values the full set answers per slot
-  F.SET_OWNER = 497453498 --[[VRFW.plate_set_owner]]   -- param: the plate shows the card's whole set, learned by this saved copy (0 = none)
+  F.SET_OWNER = VRFW.crc32("VRFW.plate_set_owner")   -- param: the plate shows the card's whole set, learned by this saved copy (0 = none)
   F.STATUS_CARD = 4                     -- CHARA_STATUS field: the player's card
   F.STATUS_LEVEL = 0                    -- CHARA_STATUS field: the level the plate draws for the player
   F.STATUS_LOCK_GATE = 37               -- CHARA_STATUS field the retail fill reads before a padlock: not 0 draws the row blank
@@ -506,12 +509,12 @@ do
   -- Row instance command.
   F.AI_USE_GET = 232181607
   F.AI_USE_SET = 139872667              -- (charaStHdl, list position, allowed): writes the save
-  F.SET_SKILL = 2394267160 --[[CMND_SET_SKILL]]              -- (charaStHdl, move, list position): swap, writes the save
+  F.SET_SKILL = VRFW.commands.SET_SKILL              -- (charaStHdl, move, list position): swap, writes the save
   F.LIST_POSITION_OF = 26437624
   F.AI_TOGGLE_FUNCTION = 2941571381     -- OnFunctionCommon id of the AI-use toggle
   F.DETAIL_PAGE_FUNCTION = 678847225    -- OnFunctionCommon id of the move detail's next page
-  F.PLAY_SOUND = 1917805374 --[[CMND_SND_PLAY_SE]]
-  F.CANNOT_SOUND = 3791946501 --[[sy0004]]           -- sy0004
+  F.PLAY_SOUND = VRFW.commands.SND_PLAY_SE
+  F.CANNOT_SOUND = VRFW.name_ids.sy0004
 
   local function SkillLayer()
     local layer = g_useFormationCharaSkillLayer

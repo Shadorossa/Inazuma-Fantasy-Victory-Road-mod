@@ -1,0 +1,55 @@
+type = "VRFW.Game.Table"
+# The game has the Genesis crest twice: em020033 (`VR.Crest.Genesis_Player`), the one the player gets and wears, and
+# em020002 (`VR.Crest.Genesis`), the same picture, only worn by these rival teams. One drawing is one crest (owner
+# 2026-12-14): the rivals wear the player's, so the crest a match against them gives is that one, and
+# Content/Items/items.toml takes the other out of the game. The edit is of the game's table and not a retouch of each
+# team because the teams made from these (`based_on`) are built before the retouches and copy the crest too.
+game_path = "gamedata/team/team_config"
+
+[[VRFW.Game.TableKeyed]]
+table = "team/team"
+key_columns = ["id"]
+
+[[VRFW.Game.TableKeyed.set]]
+key = "VR.Team.Genesis"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "VR.Team.Genesis_2"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "tm_cro_ie2_1220"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "tm_cro_ie2_1920"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_enemy_02"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_enemy_02_god"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_enemy_02_death"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_enemy_02_inazuma"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_enemy_02_Legend"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "trial_teamdoc_06"
+cells = { emblem = "VR.Crest.Genesis_Player" }
+
+[[VRFW.Game.TableKeyed.set]]
+key = "tgs24_team01"
+cells = { emblem = "VR.Crest.Genesis_Player" }

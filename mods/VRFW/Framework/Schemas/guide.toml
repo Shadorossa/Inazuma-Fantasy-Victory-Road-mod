@@ -1,0 +1,63 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.Guide type (docs/framework/guide.md): the guide that shows a new player the mods'
+# menus. A stop ([[add]], the entry named like the type) belongs to the mod whose menu it explains; the tour ([[tour]]) asks whether to start and
+# names the host; the host ([[host]]) is who speaks.
+
+[[add]]
+id = "VRFW.Menu.Guide"
+version = 1
+label = {
+  en = "New player guide",
+  es = "Guía para jugadores nuevos",
+}
+doc = {
+  en = "The guide that shows a new player the mods' menus: who speaks and their pictures, the question that starts it, and its stops (a menu, the place they point at and what they say).",
+  es = "La guía que enseña los menús de los mods a un jugador nuevo: quién habla y sus imágenes, la pregunta que la empieza y sus paradas (un menú, el sitio que señala y lo que dice).",
+}
+
+[add.entry.Guide]
+doc = "one stop of the guide: shown once, the first time its menu (or its moment) comes up"
+menu = { type = "string", required = true, doc = "the menu it explains, by its script name (title_menu_2, shop_menu_buy…)" }
+on = { type = "string", default = "", doc = "the moment of that menu it waits for (the name its script gives VRFW.guide.moment); empty = the menu is on screen" }
+visit = { type = "int", min = 1, default = 1, doc = "the earliest visit to the menu it shows at (2 = not the first time the menu opens)" }
+order = { type = "int", default = 100, doc = "place among the stops of one menu: lower first" }
+find = { type = "string", default = "", doc = "a Lua function of the menu that answers the place pointed at, read from what the menu draws: left, top, width, height in px of the 1920x1080 screen (y down) and, for a slanted place, how far right its top edge stands from its bottom edge; empty = the stop points at nothing; it answers nothing while the place is not on screen, and the stop then waits for another visit" }
+arg = { type = "string", default = "", doc = "the text given to the `find` function" }
+lines = { type = "records", required = true, doc = "what the host says, a line at a time", fields = { pose = { type = "string", doc = "the host's pose on this line (a key of its `poses`); empty = the pose before" }, text = { type = "text", required = true, doc = "the line, in every language" } } }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the stop is left out" }
+
+[add.entry.Guide.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); the game remembers the stops seen by it: never rename a published one"
+
+[add.entry.Tour]
+entry_table = "tour"
+doc = "the question that starts the guide and who hosts it; with several, the one of the last mod in the load order is used"
+host = { type = "string", required = true, doc = "who speaks: the key <mod>.<name> of a [[host]]" }
+menu = { type = "string", required = true, doc = "the menu that asks the question, by its script name" }
+skip = { type = "string", default = "", doc = "a Lua function of that menu: when it answers true the player already knows the mods, so the question is never asked" }
+pose = { type = "string", default = "", doc = "the host's pose while asking (a key of its `poses`)" }
+after_pose = { type = "string", default = "", doc = "the host's pose on the line after a No" }
+ask = { type = "text", required = true, doc = "the question" }
+yes = { type = "text", required = true, doc = "the answer that starts the guide" }
+no = { type = "text", required = true, doc = "the answer that leaves it off" }
+after_no = { type = "text", required = true, doc = "the line said after a No" }
+
+[add.entry.Tour.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+
+[add.entry.Host]
+entry_table = "host"
+doc = "who speaks: the name on the plate and the pictures"
+name = { type = "text", required = true, doc = "the name on the plate" }
+poses = { type = "table", required = true, doc = "pose name -> its picture: { calm = \"#/menu/….g4tx\", … }, one atlas each, its sprite named as the file (a [[VRFW.ImageSet]] folder)" }
+size = { type = "ints", required = true, max_items = 2, doc = "[width, height] of every pose's picture in px, drawn at its own size" }
+margin = { type = "int", default = 0, doc = "the empty px round the drawing inside the picture (a glow added by the build)" }
+
+[add.entry.Host.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _): what a tour's `host` names"

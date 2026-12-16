@@ -24,7 +24,6 @@ if VRFW.story_sequence == nil then
     TALK_INDEX_WAIT = 1800,     -- frames (one build step each) the game's talk index may take to complete
     FADE = VRFW.commands.FADE,                         -- (1 covers | 0 uncovers, seconds)
     FADE_SECONDS = VRFW.reset.FADE_SECONDS,  -- the menu hand-off fade (one source: 004_reset.lua)
-    SKIP = VRFW.commands.EVENT_SKIP,
     OWNER = VRFW.chain.OWNER,   -- the framework's save values (the chain player's owner: a match step plays a chain tile)
     PENDING = "story.pending",  -- "<sequence key>|<step>|<replay 0/1>" of the match being played; written at once
     -- (set and cleared): a friendly that returns to the title loads the slot from its file, which drops unsaved mod data
@@ -157,6 +156,7 @@ if VRFW.story_sequence == nil then
     local has_lines
     local ran, phase, _, running = VRFW.event_scene.play(S.EVENT, {
       name = id, text = id, plain = true, kind = "talk", label = "talk " .. talk .. " " .. id, on_cover = on_cover,
+      hold_skip = true,
       on_running = function()
         local seen
         seen, has_lines = game_view(id)

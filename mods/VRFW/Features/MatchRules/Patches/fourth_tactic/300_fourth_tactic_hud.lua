@@ -18,9 +18,14 @@ do
     ICON_NODE = VRFW.crc32("_icon_tactics_dmy01"),
     ICON_MESH = VRFW.crc32("icon_tactics_dmy01"),
     GUIDE_POS = VRFW.crc32("_pos_sp_tactics01"),                  -- the guide's place of index 3
+    -- the super tactic's own art round that place: the gold plate with its shade and the two pulsing rings
+    GUIDE_SUPER_ART = {
+      VRFW.crc32("_tactics_base01"), VRFW.crc32("_tactics_sp_guide_base01"),
+      VRFW.crc32("_tactics_guide_eff01"), VRFW.crc32("_tactics_guide_eff02"),
+    },
   }
   local M = VRFW.fourth_tactic_hud
-  local cache = { tactic = nil, plays = false }
+  local cache = { tactic = nil, plays = false, drawn = false, super_drawn = false }   -- drawn: slot 3 holds a tactic with an icon
 
   -- Whether this match plays four special tactics, asked again when plate 3 shows another tactic.
   local function plays(tactic)
@@ -45,11 +50,18 @@ do
 
   local guide = SetupTacticsScreenGuide
   if type(guide) == "function" and M.guide ~= guide then
-    --- Internal: wrapped SetupTacticsScreenGuide(index): the fourth tactic's icon sits in the guide's index-3 place.
+    --- Internal: wrapped SetupTacticsScreenGuide(index): the fourth tactic's icon sits in the guide's index-3 place,
+    --- without the super tactic's gold plate and rings; a slot without a tactic or an icon leaves the place hidden (its
+    --- quad would show the layout's blank picture).
     M.guide = function(index, ...)
       local r = table.pack(guide(index, ...))
-      if index == 3 and cache.plays then
-        VRFW.host.menu_command(C.NODE, C.GUIDE, C.GUIDE_POS, true, 0)
+      if index == 3 then
+        if cache.plays then
+          VRFW.host.menu_command(C.NODE, C.GUIDE, C.GUIDE_POS, cache.drawn, 0)
+        end
+        for _, mesh in ipairs(C.GUIDE_SUPER_ART) do
+          VRFW.host.menu_command(C.MESH, C.GUIDE, mesh, cache.super_drawn, 0)
+        end
       end
       return table.unpack(r, 1, r.n)
     end
@@ -63,6 +75,8 @@ do
     M.setup = function(index, tactic, name, icon, state, guide_mode, ...)
       if index == 3 then
         plays(tactic or 0)
+        cache.drawn = (tactic or 0) ~= 0 and (icon or 0) ~= 0
+        cache.super_drawn = cache.drawn and not cache.plays
       end
       local r = table.pack(setup(index, tactic, name, icon, state, guide_mode, ...))
       if index == 3 and cache.plays and guide_mode ~= true then

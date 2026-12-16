@@ -130,7 +130,7 @@
   local function ArmourTag(skill, chara)
     Card.armour_mark(skill, chara, {layer = L.armour_tag,
       band = {HalfX(SPIRIT), G.band_top + G.page_dy, S.cut.band_width(), G.band_height},
-      prio = G.badge_priority, show = S.show_instance})
+      show = S.show_instance})
   end
 
   -- The miximax of card `chara` ({partner, move, chara, phdl, face, name, inactive}; inactive: the reason the match gives

@@ -20,6 +20,7 @@ play_mode = { type = "int", doc = "the play-mode byte while on, back at leave (3
 walker = { type = "string", default = "none", doc = "none | list (the party = the walker only) | avatar (the Kizuna avatar = the walker; needs play_mode = 3)" }
 block_autosave = { type = "bool", default = false, doc = "the map-entry autosaves and CMND_SYSTEM_AUTO_SAVE do not save" }
 menus = { type = "table", doc = "an input field menu (its name or \"0x…\") → what opens" }
+exit = { type = "string", default = "none", doc = "what an exit of the map he walks on does (VRFW.Map.Walk): none | board (back to the Chronicle board) | a field menu (its name or \"0x…\")" }
 keep_map = { type = "bool", default = false, doc = "Chronicle (play mode 4): the map is not unloaded after every event" }
 camera_lock = { type = "bool", default = false, doc = "the field camera rotation axes (CMD_CAMERA_MOVE_X / _Y) read 0" }
 clock = { type = "string", default = "game", doc = "game | local: the game clock reads the PC's local time while on (the light, the time zone, the map music, the wall clocks follow it); nothing is written, the save keeps the game's clock" }

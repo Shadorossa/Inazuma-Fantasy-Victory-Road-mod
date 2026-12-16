@@ -27,6 +27,48 @@ apply = "script"
 arguments = ["ptr", "ptr"]
 post_when = { value = "[args[2] + SynergyIconRequest.Item]", in_table = "SynergyCategories.Items" }
 
+# SynergyCardIconDraw(layer, request): post; the synergy marks over a player card of the team screens take the plate of
+# the category of the synergy each mark stands for (the game draws a flag or a tower).
+[[VRFW.Hook]]
+name = "SynergyCategories.CardIcon"
+game = "Menu.SynergyCardIconDraw"
+kind = "function"
+apply = "script"
+arguments = ["ptr", "ptr"]
+
+# Whether a player is a member of a synergy on his team: a team set's team, or a match team.
+[[VRFW.Function]]
+name = "SynergyCategories.Member"
+game = "Team.SynergyMember"
+arguments = ["u32", "ptr", "u8", "u8"]
+returns = "u8"
+
+[[VRFW.Function]]
+name = "SynergyCategories.MemberMatch"
+game = "Team.SynergyMemberMatch"
+arguments = ["u32", "ptr", "u8"]
+returns = "u8"
+
+# The card's request and a team's synergy slot (the teams that hold the slots are the shared TeamInfo and MatchTeam).
+[[VRFW.Struct]]
+name = "SynergyCardRequest"
+game = "SynergyCardRequest"
+
+[[VRFW.Struct]]
+name = "TeamSynergySlot"
+game = "TeamSynergySlot"
+
+# The party (team sets) and the match block ([[g_gameRoot] + Game.RootParty / Game.RootMatch]).
+[[VRFW.Global]]
+name = "SynergyCategories.Party"
+base = "game_root"
+chain = ["Game.RootParty"]
+
+[[VRFW.Global]]
+name = "SynergyCategories.MatchBlock"
+base = "game_root"
+chain = ["Game.RootMatch"]
+
 # SetLayerSprite(layer, sheet, sprite, texture slot, 0, 1): the plates are drawn with it (a mod's sprites reach their
 # atlas through its VRFW.Game.SpriteRedirect).
 [[VRFW.Function]]

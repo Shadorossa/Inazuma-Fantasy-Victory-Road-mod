@@ -1,0 +1,51 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Blood_Sweat_Tears"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff37"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Blood, Sweat and Tears",
+  es = "Sangre, sudor y llanto",
+  fr = "Sang, sueur et larmes",
+  de = "Blut, Schweiß und Tränen",
+  it = "Sangue, sudore e lacrime",
+  pt = "Sangue, suor e lágrimas",
+  ja = "不屈の精神",
+  zh_hans = "不屈的精神",
+  zh_hant = "不屈的精神",
+}
+description = {
+  en = "When this player has 30% of his PE or less, his Control and Pressure go up by 20%, so he wins more duels.",
+  es = "Cuando a este jugador le queda un 30 % de PE o menos, su Control y su Presión suben un 20 %, así gana más duelos.",
+  fr = "Quand il reste 30 % de PE ou moins à ce joueur, son Contrôle et sa Pression augmentent de 20 %, il gagne donc plus de duels.",
+  de = "Hat dieser Spieler 30 % seiner GP oder weniger, steigen seine Ballkontrolle und sein Druck um 20 %, so gewinnt er mehr Duelle.",
+  it = "Quando a questo giocatore resta il 30% di PE o meno, il suo Controllo e la sua Pressione aumentano del 20%, così vince più duelli.",
+  pt = "Quando este jogador tem 30% de PE ou menos, o seu Controle e a sua Pressão sobem 20%, assim ele vence mais duelos.",
+  ja = "ＧＰが３０％以下のときコントロールとプレッシャー２０％アップ",
+  zh_hans = "GP剩余30%以下时，控球和逼抢提升20%",
+  zh_hant = "GP剩餘30%以下時，控球和逼搶提升20%",
+}
+
+# «Sangre, sudor y llanto» (the 3DS 不屈の精神: duels won more often while the player sweats). Only with the PE option
+# on. The PE resource's state `tired` (Features/StaminaPoints/stamina.toml: 30 % or less, left above 35 %) starts the
+# boost and `tired_end` takes it back: Control (the dribbler's side of a duel) and Pressure (the tackler's side,
+# Features/ContactDuels/tackle_duel_stat_uses.toml) x1.2, held under the source of the first rule. The match's end
+# drops it with every set_stat change.
+[[add.rule]]
+if_option = "stamina_points"
+id = "talent_blood_sweat_tears_on"
+on = "VR.Event.Resource:VRFW.stamina:tired"
+do = { set_stat = { stat = ["control", "pressure"], mult = "+20%", source = "VictoryRoadDeluxe.talent_blood_sweat_tears" } }
+
+[[add.rule]]
+if_option = "stamina_points"
+id = "talent_blood_sweat_tears_off"
+on = "VR.Event.Resource:VRFW.stamina:tired_end"
+do = { set_stat = { stat = ["control", "pressure"], restore = true, source = "VictoryRoadDeluxe.talent_blood_sweat_tears" } }

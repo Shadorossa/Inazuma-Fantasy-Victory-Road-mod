@@ -54,30 +54,36 @@ target_z = -2.1
 fov = 42
 move_seconds = 0.0
 
-# «Play vs My Teams» over the stadium (docs/framework/modes-hub.md §66): the team photo stays as it is (the player's
-# captain in his place at the centre, owner 2026-12-13 after install143) and the rival's captain stands before it, to
-# the player's left (+x is the screen's left: the photo's kneeling rule, docs/plans/modes-hub-team-photo.md §1). The
-# camera moves right with him so both stand between the game's dock panel (left) and the rival's formation (right).
-# Every value is a first guess to tune in game.
+# «Play vs My Teams» over the stadium (docs/framework/modes-hub.md §66): the reverse shot (owner 2026-12-13 after
+# install145: «la espalda del jugador rival mirando al capitán del equipo del hub»). The team photo stays as it is, the
+# player's captain at (0, -0.9) facing +z; the rival stands on the camera's side of him, his back to the camera, facing
+# him; the camera stands behind the rival, looking -z as the photo shot does, so +x is the screen's right.
+# The framing is worked out, not guessed (vertical fov 30, 16:9; heights: 1.45 m for a player):
+# * the captain, 6.0 m ahead of the eye and 0.34 m to its right, stands at screen x +0.12 (1 = the right edge), his
+#   feet at screen y -0.73 and his head at +0.15 (1 = the top): whole, about 45 % of the screen's height;
+# * the rival, 1.82 m ahead and 0.26 m to the left, takes the lower left: his head's top at screen y -0.35 (the lower
+#   third), his 0.5 m back from screen x -0.59 to -0.01, so he never covers the captain (+0.03 .. +0.21);
+# * the eye is 1.8 m high (a little over the rival's head, so he stays low on screen) and looks 5.6 degrees down; the
+#   team behind the captain stays in the shot, smaller.
 [[VRFW.Menu.SceneShot]]
 scene = "modes_hub_stadium"
 id = "versus"
-eye_x = 0.6
-eye_y = 1.35
-eye_z = 4.8
-target_x = 0.6
-target_y = 1.1
-target_z = -1.0
-fov = 42
+eye_x = -0.34
+eye_y = 1.8
+eye_z = 5.1
+target_x = -0.34
+target_y = 1.21
+target_z = -0.9
+fov = 30
 move_seconds = 1.0
 
 [[VRFW.Menu.SceneDuel]]
 scene = "modes_hub_stadium"
 id = "my_teams"
 shot = "versus"
-x = 1.2
-z = 0.9
-rot = 0.0
+x = -0.6
+z = 3.28
+rot = 171.8   # facing the player's captain at (0, -0.9): atan2(0.6, -4.18)
 clip = "VS画面ポーズ1L"
 pack = "p010"
 

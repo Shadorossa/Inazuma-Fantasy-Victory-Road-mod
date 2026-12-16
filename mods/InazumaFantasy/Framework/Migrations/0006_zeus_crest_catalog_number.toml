@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The community Zeus crest is a VRFW.Emblem since a team wears it (Content/Series/IECommunity/crest_zeus.toml): the key
+# of its catalog number, the «obtained» mark of the saves, ends in `#emblem` as every such crest's. The number stays.
+number = 6
+id = "InazumaFantasy.zeus_crest_catalog_number"
+description = "The community Zeus crest keeps its catalog number under its new key"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item_catalog"
+from = "InazumaFantasy.crest_zeus"
+to = "InazumaFantasy.crest_zeus#emblem"
+if_target = "keep_target"

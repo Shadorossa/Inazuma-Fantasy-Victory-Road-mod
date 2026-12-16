@@ -1,0 +1,80 @@
+type = "VRFW.Character.Archetype"
+# «Toque corto»: the team that keeps the ball.
+
+[[add]]
+id = "Short_Passing"
+label = {
+  en = "Short Passing",
+  es = "Toque corto",
+  fr = "Passes courtes",
+  de = "Kurzpassspiel",
+  it = "Passaggi corti",
+  pt = "Toque curto",
+  ja = "ショートパス",
+  zh_hans = "短传",
+  zh_hant = "短傳",
+}
+description = {
+  en = "Keep the ball with short passes: the longer the move lasts\nwithout losing it, the stronger the team.",
+  es = "Mueve el balón con pases cortos: cuanto más dura la jugada\nsin perderlo, más fuerte es el equipo.",
+  fr = "Gardez le ballon en passes courtes : plus l'action dure\nsans le perdre, plus l'équipe est forte.",
+  de = "Halte den Ball mit kurzen Pässen: Je länger der Angriff\nohne Ballverlust dauert, desto stärker das Team.",
+  it = "Muovi palla con passaggi corti: più dura l'azione\nsenza perderla, più forte è la squadra.",
+  pt = "Toque a bola com passes curtos: quanto mais a jogada dura\nsem perdê-la, mais forte é o time.",
+  ja = "ショートパスでつなぐチーム。\nボールを失わずに回しつづけるほど強くなる。",
+  zh_hans = "以短传控球的队伍。\n不丢球的时间越长，队伍越强。",
+  zh_hant = "以短傳控球的隊伍。\n不丟球的時間越長，隊伍越強。",
+}
+rank_up_text = {
+  en = "Every 5 passes without losing the ball: rank +1",
+  es = "Cada 5 pases sin perder el balón: rango +1",
+  fr = "Toutes les 5 passes sans perdre le ballon : rang +1",
+  de = "Alle 5 Pässe ohne Ballverlust: Rang +1",
+  it = "Ogni 5 passaggi senza perdere palla: grado +1",
+  pt = "A cada 5 passes sem perder a bola: nível +1",
+  ja = "ボールを失わずにパス5本ごとにランク+1",
+  zh_hans = "不丢球每传球5次：等级+1",
+  zh_hant = "不丟球每傳球5次：等級+1",
+}
+up = { charge = "+1", on = { event = "VR.Event.Pass", by = "team", every = 5, without = { event = "VR.Event.Steal", by = "rival" } } }
+down = { charge = "-3", on = { event = "VR.Event.Steal", by = "rival" } }
+per_level = { duel_value = "+5%", to = "team" }
+
+[add.passive.Bond]
+effects = { affinity_effect = "+1.6%", on = "VR.Event.Pass", stack = { max = 1, seconds = 10 } }
+icon = "icon_teambuff30"
+
+[add.passive.Ten_Passes_Shot]
+effects = { shot_power = "+16%", on = { event = "VR.Event.Pass", by = "team", every = 10, without = { event = "VR.Event.Steal", by = "rival" } }, stack = 1, until = "VR.Event.Shot" }
+icon = "icon_teambuff30"
+text = {
+  en = "After 10 passes without losing the ball:\\nhis next shot's power [CPASSIVE01]+16%[C]",
+  es = "Tras 10 pases sin perder el balón:\\npoder de su siguiente tiro [CPASSIVE01]+16 %[C]",
+  fr = "Après 10 passes sans perdre le ballon :\\npuissance de son prochain tir [CPASSIVE01]+16 %[C]",
+  de = "Nach 10 Pässen ohne Ballverlust:\\nStärke seines nächsten Schusses [CPASSIVE01]+16 %[C]",
+  it = "Dopo 10 passaggi senza perdere palla:\\npotenza del suo prossimo tiro [CPASSIVE01]+16%[C]",
+  pt = "Após 10 passes sem perder a bola:\\npoder do seu próximo chute [CPASSIVE01]+16%[C]",
+  ja = "ボールを失わずにパス10本で\\n自身の次のシュート威力[CPASSIVE01]+16％[C]",
+  zh_hans = "不丢球连续传球10次后：\\n自身下一次射门威力[CPASSIVE01]+16%[C]",
+  zh_hant = "不丟球連續傳球10次後：\\n自身下一次射門威力[CPASSIVE01]+16%[C]",
+}
+
+[add.passive.Control]
+effects = { control = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Short_Passing" } }
+icon = "icon_teambuff30"
+
+[add.passive.Ten_Passes_Tension]
+effects = { tension = "+12", on = { event = "VR.Event.Pass", by = "team", every = 10, without = { event = "VR.Event.Steal", by = "rival" } } }
+icon = "icon_teambuff38"
+adds_up = false
+text = {
+  en = "Every 10 passes without losing the ball:\\nteam tension [CPASSIVE01]+12[C] (does not add up)",
+  es = "Cada 10 pases sin perder el balón:\\ntensión del equipo [CPASSIVE01]+12[C] (no se acumula)",
+  fr = "Toutes les 10 passes sans perdre le ballon :\\ntension de l'équipe [CPASSIVE01]+12[C] (non cumulable)",
+  de = "Alle 10 Pässe ohne Ballverlust:\\nTeamspannung [CPASSIVE01]+12[C] (nicht kumulativ)",
+  it = "Ogni 10 passaggi senza perdere palla:\\ntensione della squadra [CPASSIVE01]+12[C] (non cumulabile)",
+  pt = "A cada 10 passes sem perder a bola:\\ntensão do time [CPASSIVE01]+12[C] (não acumula)",
+  ja = "ボールを失わずにパス10本ごとに\\nチームのテンション[CPASSIVE01]+12[C]（重複しない）",
+  zh_hans = "不丢球每传球10次：\\n全队士气[CPASSIVE01]+12[C]（不叠加）",
+  zh_hant = "不丟球每傳球10次：\\n全隊士氣[CPASSIVE01]+12[C]（不疊加）",
+}

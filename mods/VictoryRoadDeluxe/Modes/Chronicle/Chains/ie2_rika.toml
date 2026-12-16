@@ -1,0 +1,356 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ie2_rika"` in chain_ie2_rika_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ie2_rika"
+game = "VR.Match.Super_Triple_C"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Suzette's Mother's Route",
+  es = "Ruta de la madre de Suzette",
+  fr = "Route de la mère de Suzette",
+  de = "Route von Suzettes Mutter",
+  it = "Percorso della madre di Suzette",
+  pt = "Rota da mãe da Suzette",
+  ja = "リカの母の対戦ルート",
+  zh_hans = "莉香妈妈的对战路线",
+  zh_hant = "莉香媽媽的對戰路線",
+}
+board = { layout = "hex", cols = 10, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# Upper 1: Masked Men A / Enmascarados A (Rika Upper #1, wiki level 35, players Lv ≤ 50)
+[[add.tile]]
+id = "rk_u01"
+at = [3, 3]
+links = ["rk_u03", "start"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_U01"
+level = 75
+challenge = "VictoryRoadDeluxe.MaxLevel90"
+drops = {
+  "VR.Technique.Dash_Storm" = 15,  # «Dash Storm» (a usual drop of the same game)
+  "VR.Technique.Flurry_Dash" = 15,  # «Flurry Dash» (a usual drop of the same game)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a usual drop of the same game)
+  "VR.Technique.Deceptor_Dribble" = 15,  # «Deceptor Dribble» (a usual drop of the same game)
+  "VR.Technique.Warp_Drive" = 15,  # «Warp Drive» (a usual drop of the same game)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a usual drop of the same game)
+}
+
+# Lower 4: Alius B (wiki Hakuren's Coach's route, level 50; DS PracticeGame1B).
+[[add.tile]]
+id = "rk_u02"
+at = [5, 4]
+links = ["rk_l07"]
+team = "VR.Team.Alius_B"
+level = 90
+drops = {
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (original drop)
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Gungnir" = 15,  # «Gungnir» (a move this team plays)
+  "VR.Technique.God_Knows" = 15,  # «God Knows» (a move this team plays)
+  "VR.Technique.Volcano_Cut" = 15,  # «Volcano Cut» (a usual drop of the same game)
+}
+
+# Upper 2: Strange Guys B / Sospechosos B (Rika Upper #3, wiki level 46)
+[[add.tile]]
+id = "rk_u03"
+at = [4, 2]
+links = ["rk_u04"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_U03"
+level = 86
+drops = {
+  "VR.Technique.Freeze_Shot" = 15,  # «Freeze Shot» (original drop)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a usual drop of the same game)
+  "VR.Technique.Twin_Boost" = 15,  # «Twin Boost» (a usual drop of the same game)
+  "VR.Technique.Meteor_Shower" = 15,  # «Meteor Shower» (a usual drop of the same game)
+  "VR.Technique.Double_Cyclone" = 15,  # «Double Cyclone» (a usual drop of the same game)
+  "VR.Technique.Asteroid_Belt" = 15,  # «Asteroid Belt» (a usual drop of the same game)
+}
+
+# Upper 3: Benchers 5 / Chupabanquillos 5 (Rika Upper #4, wiki level 47)
+[[add.tile]]
+id = "rk_u04"
+at = [5, 3]
+links = ["rk_u05"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_U04"
+level = 87
+drops = {
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (original drop)
+  "VR.Technique.Zigzag_Spark" = 15,  # «Zigzag Spark» (a usual drop of the same game)
+  "VR.Technique.Iron_Wall" = 15,  # «Iron Wall» (a usual drop of the same game)
+  "VR.Technique.Stone_Prison" = 15,  # «Stone Prison» (a usual drop of the same game)
+  "VR.Technique.Freeze_Shot" = 15,  # «Freeze Shot» (a usual drop of the same game)
+  "VR.Technique.Ignited_Steal" = 15,  # «Ignited Steal» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_u05"
+at = [6, 3]
+team = "VR.Team.National_Team_A"
+level = 95
+drops = {
+  "VR.Technique.Flame_Breath" = 15,  # «Flame Breath» (a move this team plays)
+  "VR.Technique.Wood_Chopper" = 15,  # «Wood Chopper» (a move this team plays)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+  "VR.Technique.Double_Rocket" = 15,  # «Double Rocket» (a move this team plays)
+  "VR.Technique.Gungnir" = 15,  # «Gungnir» (a usual drop of the same game)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_u06"
+at = [9, 1]
+links = ["rk_w_u03", "rk_w_u04"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_U06"
+level = 110
+drops = {
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a usual drop of the same game)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (a usual drop of the same game)
+}
+
+# Upper end: Rika's double chest (wiki clear reward «Tsuutenkaku Shoot», S-clear reward «Shishido Sakichi»: no card)
+[[add.tile]]
+id = "rk_u_chest"
+kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
+at = [10, 3]
+links = ["rk_l_new1"]
+rewards = [
+  { item = "VR.Technique.Steeple_Shot" },  # Steeple Shot (manual)
+]
+
+[[add.tile]]
+id = "rk_l01"
+at = [8, 2]
+links = ["rk_l02", "rk_l_new2"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_L01"
+level = 110
+drops = {
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+  "VR.Technique.Double_Touch" = 15,  # «Double Touch» (a usual drop of the same game)
+  "VR.Technique.Reflect_Buster" = 15,  # «Reflect Buster» (a usual drop of the same game)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a usual drop of the same game)
+}
+
+# Lower 7: Adult Team / Equipo de adultos (wiki Hakuren's Coach's route, level 65; DS PracticeGame1B).
+[[add.tile]]
+id = "rk_l02"
+at = [8, 3]
+links = ["rk_l03"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_L02"
+level = 105
+drops = {
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+  "VR.Technique.Ultra_Moon" = 15,  # «Ultra Moon» (a usual drop of the same game)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Gravitation" = 15,  # «Gravitation» (a usual drop of the same game)
+  "VR.Technique.Southern_Cross" = 15,  # «Southern Cross» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_l03"
+at = [8, 4]
+links = ["rk_l04"]
+team = "VR.Team.National_Team_B"
+level = 100
+drops = {
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Ice_Block" = 15,  # «Ice Block» (a move this team plays)
+  "VR.Technique.Crystal_Barrier" = 15,  # «Crystal Barrier» (a move this team plays)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a move this team plays)
+  "VR.Technique.Divine_Arrows" = 15,  # «Divine Arrows» (a usual drop of the same game)
+  "VR.Technique.Shooting_Star" = 15,  # «Shooting Star» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_l04"
+at = [7, 4]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_L04"
+level = 98
+challenge = "VictoryRoadDeluxe.OnlyBoys"
+drops = {
+  "VR.Technique.Dash_Storm" = 15,  # «Dash Storm» (a usual drop of the same game)
+  "VR.Technique.Flurry_Dash" = 15,  # «Flurry Dash» (a usual drop of the same game)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a usual drop of the same game)
+  "VR.Technique.Deceptor_Dribble" = 15,  # «Deceptor Dribble» (a usual drop of the same game)
+  "VR.Technique.Warp_Drive" = 15,  # «Warp Drive» (a usual drop of the same game)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_l05"
+at = [2, 3]
+links = ["rk_l06", "start"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_L05"
+level = 80
+drops = {
+  "VR.Technique.Volcano_Cut" = 15,  # «Volcano Cut» (a usual drop of the same game)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a usual drop of the same game)
+  "VR.Technique.Twin_Boost" = 15,  # «Twin Boost» (a usual drop of the same game)
+  "VR.Technique.Meteor_Shower" = 15,  # «Meteor Shower» (a usual drop of the same game)
+  "VR.Technique.Double_Cyclone" = 15,  # «Double Cyclone» (a usual drop of the same game)
+  "VR.Technique.Asteroid_Belt" = 15,  # «Asteroid Belt» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "rk_l06"
+at = [3, 4]
+links = ["rk_l07"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_L06"
+level = 90
+drops = {
+  "VR.Technique.The_Phoenix" = 15,  # «The Phoenix» (original drop)
+  "VR.Technique.Zigzag_Spark" = 15,  # «Zigzag Spark» (a usual drop of the same game)
+  "VR.Technique.Iron_Wall" = 15,  # «Iron Wall» (a usual drop of the same game)
+  "VR.Technique.Stone_Prison" = 15,  # «Stone Prison» (a usual drop of the same game)
+  "VR.Technique.Freeze_Shot" = 15,  # «Freeze Shot» (a usual drop of the same game)
+  "VR.Technique.Ignited_Steal" = 15,  # «Ignited Steal» (a usual drop of the same game)
+}
+
+# Lower 3: Ray Dark's All Stars (wiki Hakuren's Coach's route, level 40; DS PracticeGame1B).
+[[add.tile]]
+id = "rk_l07"
+at = [4, 4]
+team = "VR.Team.Reiji_S_All_Stars"
+level = 80
+drops = {
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+}
+
+# Lower end: Rika's double chest (wiki clear reward «Maize Spike»: not in VR, S-clear reward «Death Zone 2»)
+[[add.tile]]
+id = "rk_l_chest"
+kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
+at = [9, 3]
+links = ["rk_l_new2"]
+rewards = [
+  { item = "VR.Technique.Death_Zone_2" },  # Death Zone 2 (manual) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
+]
+
+# Upper 6: Glasses B / Gafitas B (warehouse Upper #3, wiki level 65, players without hissatsu: no VRFW filter)
+[[add.tile]]
+id = "rk_w_u02"
+at = [7, 1]
+links = ["rk_w_u04", "rk_w_u05"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_W_U02"
+level = 105
+drops = {
+  "VR.Technique.Gungnir" = 15,  # «Gungnir» (a usual drop of the same game)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a usual drop of the same game)
+}
+
+# Upper 9: Strange Guys A / Sospechosos A (warehouse Upper #4, wiki level 82)
+[[add.tile]]
+id = "rk_w_u03"
+at = [10, 1]
+links = ["rk_l_new1"]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_W_U03"
+level = 122
+drops = {
+  "VR.Technique.Hawk_Shot" = 15,  # «Hawk Shot» (original drop)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (a usual drop of the same game)
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+}
+
+# Upper 7: Benchers 6 / Chupabanquillos 6 (warehouse Upper #6, wiki level 68)
+[[add.tile]]
+id = "rk_w_u04"
+at = [8, 1]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_W_U04"
+level = 108
+drops = {
+  "VR.Technique.Double_Touch" = 15,  # «Double Touch» (a usual drop of the same game)
+  "VR.Technique.Reflect_Buster" = 15,  # «Reflect Buster» (a usual drop of the same game)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a usual drop of the same game)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+  "VR.Technique.Ultra_Moon" = 15,  # «Ultra Moon» (a usual drop of the same game)
+}
+
+# Upper 5: Team Inazuma B / Inazuma B (warehouse Upper #7, wiki level 60)
+[[add.tile]]
+id = "rk_w_u05"
+at = [6, 1]
+team = "VictoryRoadDeluxe.Team.IE2_Rika_W_U05"
+level = 100
+drops = {
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Gravitation" = 15,  # «Gravitation» (a usual drop of the same game)
+  "VR.Technique.Southern_Cross" = 15,  # «Southern Cross» (a usual drop of the same game)
+  "VR.Technique.Divine_Arrows" = 15,  # «Divine Arrows» (a usual drop of the same game)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a usual drop of the same game)
+  "VR.Technique.Shooting_Star" = 15,  # «Shooting Star» (a usual drop of the same game)
+}
+
+# Upper middle: the warehouse's double chest (wiki clear reward «Rock Wall Dam», S-clear reward «Perfect Tower»)
+[[add.tile]]
+id = "rk_w_u_chest"
+kind = "chest"  # a plain chest on the road: it opens once a linked tile is won and gives every reward at once (owner 2026-12-01)
+at = [6, 2]  # on the road between rk_u05 and rk_w_u05: its rank S lock rk_w_u_lock left (owner 2026-12-01: rank S only before a road's last chest)
+links = ["rk_u05", "rk_w_u05"]
+rewards = [
+  { item = "VR.Technique.Stone_Wall" },  # Stone Wall (manual)
+  { item = "VR.Technique.Perfect_Tower" },  # Perfect Tower (manual) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
+]
+
+[[add.tile]]
+id = "rk_w_l_chest"
+kind = "chest"  # a plain chest on the road: it opens once a linked tile is won and gives every reward at once (owner 2026-12-01)
+at = [6, 4]  # on the road between rk_u02 and rk_l04: its rank S lock rk_w_l_lock left (owner 2026-12-01: rank S only before a road's last chest)
+links = ["rk_u02", "rk_l04"]
+rewards = [
+  { item = "VR.Technique.Emperor_Penguin_No_1" },  # Emperor Penguin No. 1 (manual)
+]
+
+# a new lock before the chest rk_u_chest: opens with a rival of another branch (rk_l07)
+[[add.tile]]
+id = "rk_l_new1"
+kind = "lock"
+at = [10, 2]
+needs = { previous_rank = "S" }  # was Win = "tm_cro_legend_IE3_01": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# a new lock before the chest rk_l_chest: opens with a rival of another branch (rk_w_u05)
+[[add.tile]]
+id = "rk_l_new2"
+kind = "lock"
+at = [9, 2]
+needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.ie2_rika_w_u05": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# the start («Inicio»)
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [2, 2]

@@ -11,25 +11,25 @@ if VRFW.player_card == nil then
     NODE_VISIBLE = 2158717427,  -- (layer, node, on, idx)
     -- the layers created from the game's team00_01 card objbins (all menus)
     CARD_LAYERS = {
-      [1973487846] = true, [1658289671] = true,
-      [3241819447] = true, [1791816279] = true,
-      [1774956026] = true, [3003299608] = true, [3825623416] = true,
-      [2344757061] = true, [3940198160] = true,
-      [3578260017] = true, [1690405657] = true,
-      [2276833727] = true
+      [VRFW.name_ids.team00_01_chara_card_for_soccer] = true, [VRFW.name_ids.team00_01_chara_card_for_leader] = true,
+      [VRFW.name_ids.team00_01_chara_card_for_move] = true, [VRFW.name_ids.team00_01_chara_card_for_list] = true,
+      [VRFW.name_ids.team00_01_chara_card] = true, [VRFW.name_ids.team00_01_chara_card_left] = true, [VRFW.name_ids.team00_01_chara_card_right] = true,
+      [VRFW.name_ids.team00_01_chara_card_for_after_trade] = true, [VRFW.name_ids.team00_01_chara_card_for_paste_list] = true,
+      [VRFW.name_ids.team00_01_chara_card_for_arrangment_slot] = true, [VRFW.name_ids.team00_01_chara_card_soccer_battle] = true,
+      [VRFW.name_ids.team00_01_summon_chara_card_for_soccer] = true
     },
     -- the large card's body from the layer origin (layout px, y up): its height and centre
     BODY = { H = 132, CX = 0, CY = -6 },
     NAME = VRFW.name_ids._text_chr01,
     -- the parts never shown: card / lock icons, the focus frame, the grey-out, the EXP gauge
-    HIDE = { 2635558741 --[[_icon_card01]], 814224422 --[[_icon_lock01]], 3345942320 --[[_icon_chr_focus_l01]],
-      2942116298 --[[_icon_chr_grayout01]], 4280102433 --[[_gauge_exp_base_l01]], 3724093868 --[[_gauge_exp_l01]] },
-    HIDE_NODES = { 3442901805 --[[_pos_gauge_exp_l01]] },
+    HIDE = { VRFW.name_ids._icon_card01, VRFW.name_ids._icon_lock01, VRFW.name_ids._icon_chr_focus_l01,
+      VRFW.name_ids._icon_chr_grayout01, VRFW.name_ids._gauge_exp_base_l01, VRFW.name_ids._gauge_exp_l01 },
+    HIDE_NODES = { VRFW.name_ids._pos_gauge_exp_l01 },
     -- the level: its label and anchor meshes, its nodes and every number prim variant (plain, ?, grey, cap, basara)
-    LEVEL_MESHES = { 1343488901 --[[_gtxt_lv_l01]], 1198450632, 1451641049 --[[_num_chr_dmy_l01]], 1107078292 },
-    LEVEL_NODES = { 2265056496 --[[_num_chr_l01]], 504059210 --[[_num_chr_l02]] },
-    LEVEL_PRIMS = { 3653219854, 3469038147, 3883528262, 97120277, 3238733729, 1687159846, 1202218120, 3594422447,
-      3957043376, 1031695061 },
+    LEVEL_MESHES = { VRFW.name_ids._gtxt_lv_l01, VRFW.name_ids._gtxt_lv_s01, VRFW.name_ids._num_chr_dmy_l01, VRFW.name_ids._num_chr_dmy_s01 },
+    LEVEL_NODES = { VRFW.name_ids._num_chr_l01, VRFW.name_ids._num_chr_l02 },
+    LEVEL_PRIMS = { VRFW.name_ids.num_chr_l01, VRFW.name_ids.num_chr_s01, VRFW.name_ids.num_chr_l01_q, VRFW.name_ids.num_chr_s01_q, VRFW.name_ids.num_chr_l01_gray, VRFW.name_ids.num_chr_s01_gray, VRFW.name_ids.num_chr_l01_cup, VRFW.name_ids.num_chr_s01_cup,
+      VRFW.name_ids.num_chr_l01_basara, VRFW.name_ids.num_chr_s01_basara },
     -- the retail name setting of a soccer card: the game's card fills find the card's parts by these tags
     NAMES = {
       {"text_charaname", "_text_chr01"}, {"locator_base_pos_L", "_pos_base01"}, {"locator_base_pos_S", "_pos_base02"},

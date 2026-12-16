@@ -204,19 +204,64 @@ if VRFW.mode == nil then
   -- The host's screen (its menu crc32) steps aside while a mode that opens its menus in the host's scene runs
   -- (open_menu, command, lua): the mode's menu is a screen of its own, never drawn over the host's (owner 2026-11-19:
   -- the Karma Tower drawn inside «Game modes»). It comes back when the mode ends.
-  local function HostAway(run, away)
+  local function HostScreen(run)
     local screen = run.cb and run.cb.return_menu
     if type(screen) ~= "string" or screen == "" or type(VRFW.menu_over) ~= "table" then
-      return
+      return nil
     end
-    if away == (run.host_away == true) then
+    return screen
+  end
+
+  local function HostAway(run, away)
+    local screen = HostScreen(run)
+    if screen == nil or away == (run.host_away == true) then
       return
     end
     run.host_away = away
     VRFW.menu_over.away(VRFW.ids.crc32(screen), away)
   end
 
+  local function StopWaitingUp(run)
+    if run.up_owner ~= nil then
+      VRFW.menu_event.off(run.up_owner)
+      run.up_owner = nil
+    end
+  end
+
+  -- The host's screen steps aside once another menu is on screen (VRFW.menu.presence.UP_EVENT, sent at a menu's first
+  -- OnOpenEndLayer), not at the start: the mode's menu takes some frames to run its scripts and draw its layers, and a
+  -- host hidden at once left only the scene's map on screen meanwhile (owner 2026-12-14, «Competir contra mis equipos»:
+  -- ~250 ms of bare stadium before soccer_vs_mydock_menu). The host takes no key while the mode runs (VRFW.mode.busy).
+  -- A script that cannot hear menu events steps the host aside at once, as before.
+  local function HostAwayWhenUp(run)
+    local screen = HostScreen(run)
+    if screen == nil then
+      return
+    end
+    local presence = VRFW.menu ~= nil and VRFW.menu.presence or nil
+    if VRFW.menu_event == nil or presence == nil or presence.UP_EVENT == nil then
+      HostAway(run, true)
+      return
+    end
+    local owner = "VRFW.mode.host_away@" .. tostring(run):gsub("^table: ", "")
+    local ok, why = VRFW.menu_event.on(presence.UP_EVENT, 0, owner, function(stem)
+      if VRFW.mode.run ~= run or stem == screen then
+        return
+      end
+      StopWaitingUp(run)
+      note("host away", run.key, screen, "for", tostring(stem))
+      HostAway(run, true)
+    end)
+    if ok or why == VRFW.menu_event.LATER then
+      run.up_owner = owner
+    else
+      note("host away at once (no menu events)", run.key, screen)
+      HostAway(run, true)
+    end
+  end
+
   local function finish(run, cleared)
+    StopWaitingUp(run)
     HostAway(run, false)
     local ok, ret, to, focus, send = VRFW.host.command(VRFW.commands.VRFW_MODE_EXIT, run.key, cleared and 1 or 0)
     if type(send) == "string" and send ~= "" then
@@ -376,7 +421,7 @@ if VRFW.mode == nil then
   local function body(run)
     coroutine.yield()
     if run.action == "open_menu" or run.action == "command" or run.action == "lua" then
-      HostAway(run, true)
+      HostAwayWhenUp(run)
     end
     if run.action == "open_menu" then
       local m = VRFW.ids.crc32(run.arg)

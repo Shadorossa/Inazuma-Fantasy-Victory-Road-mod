@@ -4,11 +4,15 @@ type = "VRFW.Character"
 id = "VR.Character.Gigs"
 tags = ["beast", "wall"]
 
+# His Cross voice, which the game ships as the bank of Grengo's row (owner 2026-12-14); his own row names a generic one.
+[edit.base]
+voice = "c02021070"
+
 [edit.model]
 colours = { hair = "#9F1A1A", face = "#E19084", iris = "", skin = "#E19084" }
 
 [edit.param]
-stats = { kick = 198, control = 196, technique = 194, pressure = 235, physical = 242, intelligence = 281, agility = 200, freedom = 143 }
+stats = { kick = 198, control = 196, technique = 194, pressure = 235, physical = 242, intelligence = 281, agility = 200, stamina = 149 }
 
 [edit.skills]
 techniques = {
@@ -31,3 +35,13 @@ name = {
   zh_hant = "重力踐踏",
 }
 effects = { shot_block_power = "+8%", if = { ball = { who = "beast", side = "rival" } } }
+
+# The game ships that bank in Japanese only: with English voices it is his generic one under its name.
+[[edit.embed]]
+type = "VRFW.Sound"
+
+[[edit.embed.edit]]
+kind = "voice"
+bank = "c02021070"
+lang = "en"
+from = "scoutMAU02"

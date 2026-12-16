@@ -36,7 +36,7 @@ redirect_emptied_to = "general_store"
 [[add.rewarded_by]]
 difficulties = [4]
 kinds = ["FASHION", "EMBLEM"]
-chains = [":Content/Teams/Chronicle/chain_*/team.toml"]
+chains = [":Modes/Chronicle/Chains/*.toml"]
 
 [add.chronicle_rewards]
 kinds = ["EMBLEM"]
@@ -71,6 +71,7 @@ based_on = "VR.Shop.Chronicle_Department_Store"
 [[add.shop.category]]
 id = "shot"
 lock = "earned_rows"  # its rows wait to be earned (Locks/earned_rows.toml)
+lock_except = ["VR.Technique.Hot_Head"]  # Adriano Donati's Chronicle shot is sold open (owner 2026-12-15)
 kinds = ["SPECIAL_SKILL"]
 skill_kinds = [161]
 key_prefixes = ["wh"]

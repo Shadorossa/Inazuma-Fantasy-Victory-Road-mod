@@ -12,14 +12,12 @@ doc = {
   es = "Las formaciones básicas de un perfil nuevo y las que una partida puede dar como botín.",
 }
 
-[add.entry.Basic]
-entry_table = "basic"
-id = { type = "int", required = true }
-name = { type = "string", required = true }
-
-[add.entry.Loot]
+[add.entry.Formation]
 entry_table = "loot"
-id = { type = "int", required = true }
-row = { type = "int", required = true }
-rarity = { type = "int", required = true }
-name = { type = "string", required = true }
+doc = "the formations of one rarity a run can give"
+rarity = { type = "int", required = true, doc = "its stars, 1 to 4" }
+formations = { type = "ints", required = true, doc = "the game's numbers of the formations" }
+
+[add.entry.File]
+file_root = true
+basic = { type = "ints", required = true, doc = "the formations every profile has" }

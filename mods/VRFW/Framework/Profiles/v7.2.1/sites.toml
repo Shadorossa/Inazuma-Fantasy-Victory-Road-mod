@@ -991,6 +991,24 @@ returns = "u16"
 doc = "v7.2.1: the same call (0x1635062), its callee Chara.HumanGetLevel moved to 0xD8A5C0"
 
 [[site]]
+name = "Menu.CircleBuild"
+kind = "mid"
+pattern = "48 83 C0 60 48 03 C2 74 05 8B 40 78 EB 05 B8 07"
+offset = 0
+rva = 0x110F462
+steal = 7
+doc = "the controlled player's circle (soccer02_20): reads the build of side r14 at rax + rdx + 0x60 + 0x78 (rdx = the match teams); a build under 6 shows the gauge"
+
+[[site]]
+name = "Menu.CircleMarks"
+kind = "mid"
+pattern = "48 8B 74 24 40 32 DB 44 0F B6 E8 41 FF CD 66 90"
+offset = 0
+rva = 0x110F4E0
+steal = 5
+doc = "the circle's gauge: al = the rank of side r14's build, the number of marks lit"
+
+[[site]]
 name = "Menu.CharaCardLevelCall"
 kind = "call"
 pattern = "4C 89 74 24 20 C6 44 24 68 00 E8 ?? ?? ?? ?? 48 8B 4D 08 44 0F B7 E0"
@@ -1868,6 +1886,36 @@ pattern = "C7 44 24 60 31 D9 BC F5 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ?? 
 rva = 0xF96B5B
 
 [[site]]
+name = "Animation.MotionListsConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 6A E1 CB 59 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ??"
+rva = 0xF94ED6
+
+[[site]]
+name = "Animation.MaterialMotionsConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 62 25 56 7E BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ??"
+rva = 0xF94EF3
+
+[[site]]
+name = "Animation.OtherMotionsConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 C9 78 98 03 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ??"
+rva = 0xF94F10
+
+[[site]]
+name = "Animation.ListsCreate"
+kind = "code"
+pattern = "45 33 C9 41 B0 01 41 8B D4 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 33 FF 48 8D 35"
+rva = 0x5D10E5
+
+[[site]]
+name = "Menu.ResourcePairsConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 C9 24 58 39 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ??"
+rva = 0xF97243
+
+[[site]]
 name = "Menu.RegistryConfigRead"
 kind = "code"
 pattern = "C7 44 24 60 FA 89 83 B4 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ?? 89 05 ?? ?? ?? ??"
@@ -2605,6 +2653,168 @@ offset = 0xE
 rva = 0xD6DAF0
 expect = "4C 89 7C C5 10 49 83 C7 0C 8B 45 08 FF C0 89 45 08 3D 00 01 00 00 73 38"
 doc = "builder append: the 24 stolen bytes from +14 (mov [rbp+rax*8+10h],r15 … jae full)"
+
+[[site]]
+name = "NamePlateList.Create"
+kind = "code"
+pattern = "48 C7 44 24 30 F0 05 00 00"
+offset = 0x5
+rva = 0x32FCC4
+expect = "F0 05 00 00"
+doc = "creator: the allocation size (imm32 0x5F0)"
+
+[[site]]
+name = "NamePlateList.DeletingDtor"
+kind = "code"
+anchor = { class = "game::CMenuListViewUserNamePlate", slot = 0, slots = [79, 79], offset = 0x33, check = "F6 C2 01 74 0A BA F0 05 00 00 E8" }
+offset = 0x6
+rva = 0x32FBF3
+expect = "F0 05 00 00"
+doc = "deleting destructor: the sized free (imm32 0x5F0)"
+
+[[site]]
+name = "NamePlateList.CtorClear"
+kind = "code"
+pattern = "41 B8 00 04 00 00 48 8B CB E8 ?? ?? ?? ?? B8 80 00 00 00"
+offset = 0x2
+rva = 0x11D7975
+expect = "00 04 00 00"
+doc = "constructor: the bytes of the entries it clears (imm32 0x400)"
+
+[[site]]
+name = "NamePlateList.CtorLoop"
+kind = "code"
+pattern = "B8 80 00 00 00 33 C9 66 0F 1F 44 00 00"
+offset = 0x1
+rva = 0x11D7983
+expect = "80 00 00 00"
+doc = "constructor: the entries it makes (imm32 0x80)"
+
+[[site]]
+name = "NamePlateList.CtorCount"
+kind = "code"
+pattern = "48 89 8F E4 05 00 00"
+offset = 0x3
+rva = 0x11D79A6
+expect = "E4 05 00 00"
+doc = "constructor: the count and the focus (a qword at +0x5E4)"
+
+[[site]]
+name = "NamePlateList.FocusCount"
+kind = "code"
+pattern = "8B 89 E4 05 00 00"
+offset = 0x2
+rva = 0x11D7045
+expect = "E4 05 00 00"
+doc = "focus of a row by its plate: the count"
+
+[[site]]
+name = "NamePlateList.UpdateCount"
+kind = "code"
+pattern = "44 39 81 E4 05 00 00"
+offset = 0x3
+rva = 0x11D737E
+expect = "E4 05 00 00"
+doc = "UpdateItem: the count"
+
+[[site]]
+name = "NamePlateList.UpdateFocus"
+kind = "code"
+pattern = "89 BB E8 05 00 00 48 8B CB"
+offset = 0x2
+rva = 0x11D73DC
+expect = "E8 05 00 00"
+doc = "UpdateItem: the focused row"
+
+[[site]]
+name = "NamePlateList.RefreshFocus"
+kind = "code"
+pattern = "89 93 E8 05 00 00"
+offset = 0x2
+rva = 0x11D7553
+expect = "E8 05 00 00"
+doc = "an unreferenced refresh: the focused row"
+
+[[site]]
+name = "NamePlateList.ItemCount"
+kind = "code"
+anchor = { class = "game::CMenuListViewUserNamePlate", slot = 67, slots = [79, 79], check = "8B 81 E4 05 00 00 C3" }
+offset = 0x2
+rva = 0x11D7590
+expect = "E4 05 00 00"
+doc = "row count getter (vtable slot 67)"
+
+[[site]]
+name = "NamePlateList.BuildReset"
+kind = "code"
+pattern = "44 89 A1 E4 05 00 00"
+offset = 0x3
+rva = 0x11D75D9
+expect = "E4 05 00 00"
+doc = "list build (vtable slot 62): the count reset"
+
+[[site]]
+name = "NamePlateList.BuildGuardCount"
+kind = "code"
+pattern = "81 BE E4 05 00 00 80 00 00 00"
+offset = 0x2
+rva = 0x11D7640
+expect = "E4 05 00 00"
+doc = "list build: the count in its bound test"
+
+[[site]]
+name = "NamePlateList.BuildStoreId"
+kind = "code"
+pattern = "8B 8E E4 05 00 00 8B 03"
+offset = 0x2
+rva = 0x11D76C5
+expect = "E4 05 00 00"
+doc = "list build: the count before the plate id is stored"
+
+[[site]]
+name = "NamePlateList.BuildStoreSort"
+kind = "code"
+pattern = "8B 8E E4 05 00 00 0F B7 43 08"
+offset = 0x2
+rva = 0x11D76D4
+expect = "E4 05 00 00"
+doc = "list build: the count before the sort number is stored"
+
+[[site]]
+name = "NamePlateList.BuildAppend"
+kind = "code"
+pattern = "FF 86 E4 05 00 00"
+offset = 0x2
+rva = 0x11D76E6
+expect = "E4 05 00 00"
+doc = "list build: the count going up"
+
+[[site]]
+name = "NamePlateList.BuildSort"
+kind = "code"
+pattern = "8B 9E E4 05 00 00"
+offset = 0x2
+rva = 0x11D76F6
+expect = "E4 05 00 00"
+doc = "list build: the count the sort starts from"
+
+[[site]]
+name = "NamePlateList.BuildFocus"
+kind = "code"
+pattern = "44 89 A6 E8 05 00 00"
+offset = 0x3
+rva = 0x11D7810
+expect = "E8 05 00 00"
+doc = "list build: the focused row"
+
+[[site]]
+name = "NamePlateList.BuildGuard"
+kind = "code"
+pattern = "81 BE E4 05 00 00 80 00 00 00"
+offset = 0x6
+rva = 0x11D7640
+expect = "80 00 00 00"
+doc = "list build: the bound of the list (imm32 0x80)"
 
 [[site]]
 name = "ClearBits.Read1"
@@ -4679,3 +4889,75 @@ name = "Memory.ManagedHeapVtableStore"
 kind = "code"
 pattern = "48 8D 05 ?? ?? ?? ?? 48 89 02 48 8B C2 44 88 92 99 00 00 00 44 89 92 9C 00 00 00 C7 82 A0 00 00 00 10 00 00 00"
 rva = 0x2F07FB
+
+[[site]]
+name = "Resource.PackListCreate"
+kind = "code"
+pattern = "41 8B 96 40 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D02F7
+
+[[site]]
+name = "Resource.TextureListCreate"
+kind = "code"
+pattern = "41 8B 96 44 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D0347
+
+[[site]]
+name = "Resource.SkeletonListCreate"
+kind = "code"
+pattern = "41 8B 96 48 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D0397
+
+[[site]]
+name = "Resource.MeshListCreate"
+kind = "code"
+pattern = "41 8B 96 4C 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D03E7
+
+[[site]]
+name = "Resource.AnimeListCreate"
+kind = "code"
+pattern = "41 8B 96 50 01 00 00 4C 8D 15 ?? ?? ?? ?? 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 49 8B CA"
+rva = 0x5D0437
+
+[[site]]
+name = "Resource.RefAnimeListCreate"
+kind = "code"
+pattern = "41 8B 96 54 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D048A
+
+[[site]]
+name = "Resource.ObjectListCreate"
+kind = "code"
+pattern = "41 8B 96 64 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D05CA
+
+[[site]]
+name = "Resource.EffectListCreate"
+kind = "code"
+pattern = "41 8B 96 88 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D089A
+
+[[site]]
+name = "Resource.ParticleListCreate"
+kind = "code"
+pattern = "41 8B 96 8C 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0x5D08EA
+
+[[site]]
+name = "Menu.OpenWaitsResources"
+kind = "code"
+pattern = "8B 93 1C 01 00 00 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 75 ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??"
+rva = 0x53297E
+
+[[site]]
+name = "File.OpenLimitTest"
+kind = "code"
+pattern = "0F B7 05 ?? ?? ?? ?? 39 05 ?? ?? ?? ?? 0F 82 ?? ?? ?? ?? 80 3D ?? ?? ?? ?? 00"
+rva = 0x4BFF62
+
+[[site]]
+name = "File.CacheLimitTest"
+kind = "code"
+pattern = "8B BB 90 00 00 00 8B 15 ?? ?? ?? ?? 3B FA 7D ?? 8B 0D ?? ?? ?? ?? 03 CF"
+rva = 0x4C0423

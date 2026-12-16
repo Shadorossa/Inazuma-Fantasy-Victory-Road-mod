@@ -9,7 +9,7 @@ do
   }
   local ATLAS = 4109108046          -- #/menu/00_soccer/soccer00/soccer00_01/<LG>/soccer00_01.g4tx
   local DUMMY = 2834393702          -- gtxt_half01 (the label's mesh)
-  local PIC = {2822503542, 825404876}   -- gtxt_half_vrfw_et1 / _et2 (extra-time half 1 / 2)
+  local PIC = {VRFW.name_ids.gtxt_half_vrfw_et1, VRFW.name_ids.gtxt_half_vrfw_et2}   -- gtxt_half_vrfw_et1 / _et2 (extra-time half 1 / 2)
   local last = nil
 
   local prev = SwapLayerGamePhaseHalfIconTex

@@ -1,0 +1,213 @@
+# The match chain board of the Chronicle node that names it (`Chain = "gx_managers"` in chain_gx_managers_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "gx_managers"
+game = "VR.Match.Space_Rankers"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Managers' Routes",
+  es = "Rutas de las mánagers",
+  fr = "Routes des managers",
+  de = "Routen der Managerinnen",
+  it = "Percorsi delle manager",
+  pt = "Rotas das managers",
+  ja = "マネージャーの対戦ルート",
+  zh_hans = "经理的对战路线",
+  zh_hant = "經理的對戰路線",
+}
+board = { layout = "hex", cols = 9, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 2]
+links = ["m01"]
+
+# 1: Equipo de Niños (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m01"
+at = [2, 2]
+links = ["m02"]
+team = "VR.Team.Eleven_Younguns"
+level = 200
+drops = {
+  "VR.Technique.Overnight_Fortress" = 30,  # «Overnight Fortress» (original drop)
+  "VR.Technique.Easy_Breezy_Kid" = 20,  # «Easy Breezy Kid» (original drop)
+  "VR.Technique.La_Flamme" = 15,  # «La Flamme» (drop of a team not on the board)
+  "VR.Technique.Black_Tide_Ride" = 15,  # «Black Tide Ride» (drop of a team not on the board)
+  "VR.Technique.Bewildered" = 15,  # «Bewildered» (a move this team plays)
+  "VR.Technique.Wind_Gods_Dance" = 15,  # «Wind God's Dance» (a move this team plays)
+}
+
+# 2: Equipo de Damas (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m02"
+at = [3, 2]
+links = ["c21"]
+team = "VR.Team.Sisterhood_Eleven"
+level = 200
+drops = {
+  "VR.Technique.Floral_Fiesta" = 20,  # «Floral Fiesta» (original drop)
+  "VR.Technique.Butterfly_Trance" = 20,  # «Butterfly Trance» (original drop)
+  "VR.Technique.Song_Of_The_Three_Kingdoms" = 15,  # «Song of the Three Kingdoms» (drop of a team not on the board)
+  "VR.Technique.Oglitteration" = 10,  # «Oglitteration» (drop of a team not on the board)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+}
+
+# 3: Equipo Hermanado (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m03"
+at = [5, 2]
+links = ["m04"]
+team = "VR.Team.Battle_Band_Brothers"
+level = 200
+drops = {
+  "VR.Technique.Bridge_To_Nowhere" = 15,  # «Bridge to Nowhere» (original drop)
+  "eq_ac9611604" = 15,  # «Cross pendant» (original drop)
+  "VR.Technique.Psychlone" = 10,  # «Psychlone» (original drop)
+  "VR.Technique.Ultimate_Eleven_Assault" = 10,  # «Ultimate Eleven Assault» (drop of a team not on the board)
+  "VR.Equipment.Sherwinds_Boots" = 25,  # «<MNT:TENMAS> Boots» (drop of a team not on the board)
+  "VR.Technique.Hey_Presto" = 15,  # «Hey Presto» (a move this team plays)
+}
+
+# 4: Equipo Paterno (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m04"
+at = [6, 2]
+links = ["c10"]
+team = "VR.Team.Guardian_Parents"
+level = 200
+drops = {
+  "VR.Technique.Athenas_Anthem" = 15,  # «Athena's Anthem» (original drop)
+  "eq_mi9754844" = 20,  # «Sherwind gloves» (drop of a team not on the board)
+  "VR.Technique.Breath_Taker" = 45,  # «Breath Taker» (drop of a team not on the board)
+  "VR.Technique.Shot_Stopper" = 15,  # «Shot Stopper» (a move this team plays)
+  "VR.Technique.Gravity_Point" = 15,  # «Gravity Point» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+}
+
+# 5: Resistencia Mítica (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m05"
+at = [8, 2]
+links = ["m06"]
+team = "VR.Team.Resistance_Legends"
+level = 200
+drops = {
+  "VR.Technique.Fire_Tornado_DD" = 15,  # «Fire Tornado DD» (original drop)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (original drop)
+  "VR.Equipment.Protective_Pendant" = 10,  # «Protective Pendant» (original drop)
+  "VR.Technique.Bouncing_Bunny" = 40,  # «Bouncing Bunny» (drop of a team not on the board)
+  "eq_sh9207318" = 25,  # «National boots» (drop of a team not on the board)
+  "VR.Technique.God_Hand_Forest" = 15,  # «God Hand» (a move this team plays)
+}
+
+# 6: Corporación Imperial (gx_15, original level 99; vanilla team)
+[[add.tile]]
+id = "m06"
+at = [9, 2]
+links = ["c05"]
+team = "VR.Team.Coach_Command"
+level = 200
+drops = {
+  "VR.Technique.Gravity_Point" = 15,  # «Gravity Point» (original drop)
+  "VR.Technique.Final_Death_Zone" = 10,  # «Final Death Zone» (original drop)
+  "eq_mi9535266" = 20,  # «National gloves» (drop of a team not on the board)
+  "VR.Technique.Double_God_Hand" = 10,  # «Double God Hand» (drop of a team not on the board)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.God_Hand_V" = 15,  # «God Hand V» (a move this team plays)
+}
+
+# 7: Equipo Blade (gx_15, original level 99; new team)
+[[add.tile]]
+id = "m07"
+at = [8, 3]
+links = ["m08"]
+team = "VictoryRoadDeluxe.Team.Gx_Managers_M07"
+level = 200
+drops = {
+  "VR.Technique.Supernatural_Strike" = 20,  # «Supernatural Strike» (original drop)
+  "VR.Technique.Great_Blaster" = 15,  # «Great Blaster» (original drop)
+  "VR.Technique.Fire_Tornado_DD" = 15,  # «Fire Tornado DD» (original drop)
+  "VR.Technique.Fire_Tornado_Tc" = 10,  # «Fire Tornado TC» (drop of a team not on the board)
+  "VR.Technique.Twister_Tornado" = 10,  # «Twister Tornado» (drop of a team not on the board)
+  "VR.Technique.Bicycle_Slash" = 15,  # «Bicycle Slash» (a move this team plays)
+}
+
+# 8: Compañerismos (gx_15, original level 99; new team)
+[[add.tile]]
+id = "m08"
+at = [7, 3]
+links = ["l_s"]
+team = "VictoryRoadDeluxe.Team.Gx_Managers_M08"
+level = 200
+drops = {
+  "VR.Technique.Card_Shark" = 40,  # «Card Shark» (original drop)
+  "VR.Technique.Master_Stroke" = 20,  # «Master Stroke» (original drop)
+  "VR.Technique.Skytree_Hop" = 20,  # «Skytree Hop» (original drop)
+  "eq_ac9363502" = 15,  # «Inazuma pendant» (original drop)
+  "VR.Technique.Triple_Threat" = 10,  # «Triple Threat» (drop of a team not on the board)
+  "VR.Technique.Dough_Ray_Me" = 15,  # «Dough Ray Me» (drop of a team not on the board)
+}
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+[[add.tile]]
+id = "c02"
+kind = "chest"
+at = [5, 3]
+rewards = [
+  { item = "VR.Technique.Majestic_Radiance" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "c05"
+kind = "chest"
+at = [9, 3]
+links = ["m07"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+[[add.tile]]
+id = "c10"
+kind = "chest"
+at = [7, 2]
+links = ["m05"]
+rewards = [
+  { item = "VR.Technique.Diffusal_Chord" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "c21"
+kind = "chest"
+at = [4, 2]
+links = ["m03"]
+rewards = [
+  { item = "VR.Technique.Easy_Breezy_Kid" },  # manual of the VR skill of the same name
+]
+
+# the lock before the last chest c02: rank S on every match of the road (owner 2026-12-01)
+[[add.tile]]
+id = "l_s"
+kind = "lock"
+at = [6, 3]
+links = ["c02"]
+needs = { previous_rank = "S" }  # every earlier match of this board, derived from its road (owner 2026-12-01)

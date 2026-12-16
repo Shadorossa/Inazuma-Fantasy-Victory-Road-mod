@@ -18,15 +18,16 @@ doc = {
 [add.entry.EditorHair]
 entry_table = "editor_hair"
 doc = "one hair part: the head model it comes from, the editor list it joins and its icon"
-source = { type = "string", required = true, doc = "the head model's stem (c01000100): the game's chr/_face/<series>/<stem>/<stem>.g4md" }
+source = { type = "string", required = true, doc = "the character whose hair it is (VR.Character.Axel_Blaze@IE1): the game's chr/_face/<series>/<row>/<row>.g4md" }
 layer = { type = "string", required = true, doc = "the editor list: \"style\" (hair styles) or \"front\" (front hair); the framework's [defaults.editor_hair.layers]" }
 icon = { type = "string", required = true, doc = "the menu icon, a 256 x 256 PNG beside this file" }
-drop = { type = "ints", doc = "optional: piece numbers of the hair mesh to drop (pieces: largest first; vrfw report lists them)" }
+drop = { type = "ints", doc = "optional: piece numbers of the hair mesh to drop (from 0, the piece with most vertices first)" }
 keep = { type = "ints", doc = "optional: piece numbers to keep whatever the strip tests say" }
 face = { type = "bool", doc = "optional: drop the pieces lying on the face mesh (default: the framework's strip.face)" }
+front = { type = "table", doc = "optional, hair styles only: splits the hair in a back and a front that also joins the front hairs: { icon = its PNG, pieces = [its piece numbers], from = where the cut goes when a piece holds both: the front is what lies farther forward than this, in metres from the middle of the head }" }
 neck = { type = "bool", doc = "optional: drop the pieces weighted off the hair skeleton (default: the framework's strip.neck)" }
 
 [add.entry.EditorHair.id]
 type = "name"
 required = true
-doc = "key <mod>.<name> (a-z 0-9 _); the part's code value is pinned to it"
+doc = "the hair's name (Axel_Blaze); its number is the one of <mod>.<name> in Framework/NumberPins/editor_hair.toml"

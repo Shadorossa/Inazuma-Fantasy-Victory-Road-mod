@@ -10,7 +10,7 @@
   VRFW.route_nodes.roads() -- VRFW route_nodes
 
 --@section vs_route_town_menu.OnEnter.RouteNodes
-          local chronicle_lock_status = VRFW.route_nodes.refused(ret3, funcLuaCommand(3394595467 --[[CMND_GET_CHRONICLE_LOCK_STATUS]], ret3, 1)) -- VRFW route_nodes
+          local chronicle_lock_status = VRFW.route_nodes.refused(ret3, funcLuaCommand(VRFW.commands.GET_CHRONICLE_LOCK_STATUS, ret3, 1)) -- VRFW route_nodes
 
 --@section vs_route_town_menu.OnEnter.RouteNodesBefore
             s = VRFW.route_nodes.locked_text(ret3, s) -- VRFW route_nodes

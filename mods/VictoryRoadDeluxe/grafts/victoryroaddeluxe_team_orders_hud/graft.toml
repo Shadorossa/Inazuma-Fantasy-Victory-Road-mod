@@ -1,0 +1,30 @@
+# The team orders wheel on the match HUD, in open play: folded (the four groups' icons) or open on a group (its four orders as
+# tactics plates), and the notice of the last order. Everything it shows comes from the feed of VRFW's team_orders.lua
+# (docs/framework/team-orders.md §3). Layers: Features/TeamOrders/wheel.toml; places: options.toml [config.team_orders.wheel].
+name = "victoryroaddeluxe_team_orders_hud"
+mod = "VictoryRoadDeluxe"
+order = 110
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "OnSetupLayer", "PostStep", "SetupTacticsCmdInfo", "ResetTacticsCmdInfo"]
+description = "VictoryRoadDeluxe team orders: the D-pad wheel in the match HUD"
+
+[[files]]
+stem = "soccer_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "team_orders_hud.lua"
+  marker = "victoryroaddeluxe_team_orders_hud"
+  include = { "@TACTICS_HUD@" = "../library/vrfw_tactics_hud.lua" }
+
+# the twin a match runs when the game opens both (the layers are in the two menus' shared settings)
+[[files]]
+stem = "soccer_battle_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "team_orders_hud.lua"
+  marker = "victoryroaddeluxe_team_orders_hud"
+  include = { "@TACTICS_HUD@" = "../library/vrfw_tactics_hud.lua" }

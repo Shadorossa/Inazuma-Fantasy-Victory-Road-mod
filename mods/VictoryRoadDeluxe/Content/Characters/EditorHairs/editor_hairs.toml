@@ -1,0 +1,41 @@
+type = "VRFW.Character.EditorHair"
+# Hairs of the game's characters for the avatar editor (docs/framework/editor-hair.md; owner 2026-12-15). Each one's number
+# is in Framework/NumberPins/editor_hair.toml. The ones with a `front` are split: the style takes any front hair, and the
+# front is one more of the list of front hairs.
+
+# Spiky.
+[[add]]
+id = "Claude_Beacons"
+source = "VR.Character.Claude_Beacons@IE3"
+layer = "style"
+icon = "Claude_Beacons.png"
+
+# Long and loose.
+[[add]]
+id = "Byron_Love"
+source = "VR.Character.Byron_Love@IE1"
+layer = "style"
+icon = "Byron_Love.png"
+front = { icon = "Byron_Love_Front.png", pieces = [1, 2, 5, 27, 30, 31, 32, 34, 35, 36, 38, 42] }
+
+# Ponytail.
+[[add]]
+id = "Jordan_Greenway"
+source = "VR.Character.Jordan_Greenway@IE3"
+layer = "style"
+icon = "Jordan_Greenway.png"
+front = { icon = "Jordan_Greenway_Front.png", pieces = [1, 4, 5, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 21] }
+
+# White headband, tied behind.
+[[add]]
+id = "Archer_Hawkins"
+source = "VR.Character.Archer_Hawkins@GO1"
+layer = "style"
+icon = "Archer_Hawkins.png"
+
+# A fringe: worn over any of the game's hair styles that take one.
+[[add]]
+id = "Caleb_Stonewall"
+source = "VR.Character.Caleb_Stonewall@IE2"
+layer = "front"
+icon = "Caleb_Stonewall.png"

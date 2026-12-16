@@ -25,8 +25,6 @@ do
     CLOSE_MENU = 320421347,
     MENU_EXISTS = 2231168902,
     MENU_CLOSED = 1521844538,
-    SET_PRIM_COLOR = 855211291,                 -- (layer, instance, prim, r, g, b)
-    BASE_PRIM_COLOR = 3648327470,   -- (layer, instance, prim) -> r, g, b of the layout
     POINTER_INSIDE = VRFW.commands.POINTER_ON_TOUCH,    -- (menu, layer, instance, node) -> the pointer is inside the node
   }
   local UI = {
@@ -38,9 +36,6 @@ do
     FILTER_MENU = 4116121052,
     SORT_WINDOW = 968210065,
     TOUCH_NODE = 688754292,
-    COUNT_PRIMS = {3974820126, 3334923667},
-    NAME_TEXTS = {931545948, 3705682548},
-    GRAY_MATERIAL = 643056375,
     MENU_CTRL = 1332654303,
     ENTER = 1981080283,
     CLICK = 1651523701,
@@ -55,13 +50,11 @@ do
   -- (Features/PlayerSets/card_loadout.toml, VRFW.CardLoadout; written in at build, its last [[add]] entry)
   local LOADOUTS = {{id = "card_builds", moves = 6, spirit_slot = 7, mix_slot = 8, equipment = 5, passives = 5}}
   local FIRST_SLOT, MIX_SLOT = 1, LOADOUTS[#LOADOUTS].mix_slot
-  -- A create entry's row is a button that starts a creation, never a stock: its count boxes and numbers are hidden (and
-  -- shown again when the list reuses that row for an item).
+  -- A create entry's row is a button that starts a creation, never a stock: its kind icon and its counts
+  -- (VRFW.ability_list_rows.hide_counts) are hidden, and shown again when the list reuses that row for an item.
   local CREATE_ROW = {
     KIND = 3,
-    MESHES = {1255155594, 2172872396, 559600405, 1228576956,
-      1202991162, 2037408502, 1139638886},
-    LOCATORS = {442049775, 3426045766},
+    MESHES = {1255155594, 2172872396, 559600405},
   }
   -- The nodes of the retail miximax detail card (UpdateMixiMaxDetailInfo) a create entry's card hides: the four pages,
   -- their page marks, the partner's face and the page guide.
@@ -160,20 +153,6 @@ do
     return not Allowed(move) and Pick.explained[move] == true
   end
 
-  -- Shades a list row the way the retail board list greys a move that is not available.
-  local function Shade(layer, instance, shade)
-    for _, prim in ipairs(UI.COUNT_PRIMS) do
-      local r, g, b = VRFW.host.menu_command(C.BASE_PRIM_COLOR, layer, instance, prim)
-      if r ~= nil then
-        VRFW.host.menu_command(C.SET_PRIM_COLOR, layer, instance, prim, r * shade, g * shade, b * shade)
-      end
-    end
-    for _, node in ipairs(UI.NAME_TEXTS) do
-      VRFW.host.menu_command(VRFW.commands.TEXT_SHADE, layer, instance, node, 1 - shade)
-    end
-    VRFW.host.menu_command(VRFW.commands.MATERIAL_COLOR, layer, instance, UI.GRAY_MATERIAL, shade, shade, shade)
-  end
-
   -- True when `move` is a picker create entry (asked once per move while the list is open).
   local function IsCreateEntry(move)
     local known = Pick.create[move]
@@ -190,20 +169,15 @@ do
     return Pick.slot ~= 0 and type(move) == "number" and IsCreateEntry(VRFW.ids.unsigned(move))
   end
 
-  -- Hides (create entry) or shows again (an item on a row that held one) the count boxes and numbers of a list row.
+  -- Hides (create entry) or shows again (an item on a row that held one) the kind icon and the counts of a list row.
   local function DressCreateRow(layer, instance, create)
+    VRFW.ability_list_rows.hide_counts(layer, instance, "VictoryRoadDeluxe.create_entry", create and "all" or nil)
     if not create and not Pick.dressed[instance] then
       return
     end
     Pick.dressed[instance] = create or nil
     for _, mesh in ipairs(CREATE_ROW.MESHES) do
       VRFW.host.menu_command(VRFW.commands.SET_MESH_VISIBLE, layer, mesh, not create, instance)
-    end
-    for _, locator in ipairs(CREATE_ROW.LOCATORS) do
-      VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, layer, locator, not create, instance)
-    end
-    for _, prim in ipairs(UI.COUNT_PRIMS) do
-      VRFW.host.menu_command(VRFW.commands.PRIM_VISIBLE, layer, instance, prim, not create)
     end
   end
 
@@ -420,7 +394,7 @@ do
         local move = VRFW.ids.unsigned(VRFW.host.command(VRFW.commands.ITEM_TO_SKILL, inventory))
         Pick.rows[instance] = move
         DressCreateRow(layer, instance, IsCreateEntry(move))
-        Shade(layer, instance, (move ~= 0 and not Allowed(move)) and VRFW.skill_board_lock.GREY or 1)
+        VRFW.ability_list_rows.shade(layer, instance, move ~= 0 and not Allowed(move))
       end
     end})
 

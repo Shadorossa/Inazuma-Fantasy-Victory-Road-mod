@@ -370,7 +370,7 @@ if VRFW.host ~= nil then
           mt_chronicle_ms = nil
           local t = 0
           while t < wait / 1000 do
-            t = t + (VRFW.host.command(1549797111) or 0.016)
+            t = t + (VRFW.host.command(VRFW.commands.FRAME_SECONDS) or 0.016)
             coroutine.yield()
           end
         end
@@ -400,7 +400,7 @@ if VRFW.host ~= nil then
           MT_Clear(MT.STORY_WAIT)
           local t = 0
           while t < w / 1000 do
-            t = t + (VRFW.host.command(1549797111) or 0.016)
+            t = t + (VRFW.host.command(VRFW.commands.FRAME_SECONDS) or 0.016)
             coroutine.yield()
           end
           MT_Log("story submenu: entry", tostring(VRFW.param.get(MT.STORY_PICK)), "- 1 picked by the scene after", math.floor(w), "ms")
@@ -423,23 +423,25 @@ if VRFW.host ~= nil then
       end
       local t = 0
       while t < wait / 1000 do
-        t = t + (VRFW.host.command(1549797111) or 0.016)
+        t = t + (VRFW.host.command(VRFW.commands.FRAME_SECONDS) or 0.016)
         coroutine.yield()
       end
       if new_game then
         -- story_mode_top_menu "New game": the new game's data, its start chapter param
-        VRFW.host.command(2583455227)
-        MT_Clear(501194956)
-        VRFW.param.set(501194956, 23538565)
+        local START_NEW_GAME, START_CHAPTER = 2583455227, 501194956   -- a command and a menu parameter of the retail menu
+        VRFW.host.command(START_NEW_GAME)
+        MT_Clear(START_CHAPTER)
+        VRFW.param.set(START_CHAPTER, VRFW.name_ids.story_mode)
       end
       -- story_mode_top_menu "Continue" / "New game": not the Story+ start, the story start step, the board bit cleared
-      VRFW.host.command(VRFW.commands.SET_TEMP_BIT_FLAG, 1554597423, false)
-      VRFW.host.command(1665212515)
-      VRFW.host.command(VRFW.commands.SET_TEMP_BIT_FLAG, 1255964678, false)
-      VRFW.host.menu_command(3479138216, 0)
-      VRFW.host.command(419468738, false)
-      VRFW.host.command(1507811093, false)
-      MT_Clear(3288069995)
+      local STORY_PLUS_BIT, BACK_TO_BOARD_BIT, STORY_START_STEP = 1554597423, 1255964678, 1665212515
+      VRFW.host.command(VRFW.commands.SET_TEMP_BIT_FLAG, STORY_PLUS_BIT, false)
+      VRFW.host.command(STORY_START_STEP)
+      VRFW.host.command(VRFW.commands.SET_TEMP_BIT_FLAG, BACK_TO_BOARD_BIT, false)
+      VRFW.host.menu_command(VRFW.commands.NEXT_ROOT_MENU, 0)
+      VRFW.host.command(VRFW.commands.VS_MENU_STATE, false)
+      VRFW.host.command(VRFW.commands.VS_MENU_STATE_2, false)
+      MT_Clear(VRFW.menu_keys.HELP_TABS)
       if not new_game then g_isExistSaveData = true end
       local ok = pcall(function()
         L.n25 = new_game and MT.NEW_GAME or MT.CONTINUE

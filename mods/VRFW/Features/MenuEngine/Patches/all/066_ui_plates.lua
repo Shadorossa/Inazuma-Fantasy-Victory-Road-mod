@@ -7,7 +7,7 @@ if VRFW.ui_plates == nil then
     C = {
       EXIST = 262659071, OPEN = 629267548, IS_OPEN = 2640875187, VIS = 711242136, MESH = 3405944500,
       SPRITE = 558735651, NODE_VIS = 2158717427, NODE_POS = 2575768773, NODE_SCALE = 2885415772,
-      GET_TRANS = 2491463760, SET_TRANS = 1856671416, TEXT = 1083631230, TEXT_VIS = 1505208242,
+      GET_TRANS = VRFW.commands.GET_NODE_TRANSLATION, SET_TRANS = VRFW.commands.NODE_TRANSLATION, TEXT = 1083631230, TEXT_VIS = 1505208242,
       PRIM_VIS = 1233047821, PRIM_INDEX = 1927054058, PRIM_SET = 3609943765, SCALE = 3778714801, POS = 1389957207,
       FONT = 2333948100, ANIME = 3781155141,
       CHARA = 1131797651, SKILL_INFO = 2580586398, SKILL_POS = 26437624, COMMON_SKILL = 800895612,
@@ -62,20 +62,20 @@ if VRFW.ui_plates == nil then
     RARITY = {NODE = 1457835367 --[[_pos_rarity01]], MESH = 1052197874 --[[_player_rarity01]]},
     PORTRAIT = 2531809341,         -- _icon_chr_status01 (the portrait icon)
     -- the band strip (a soccer11_04 plate showing only its two band sprites and / or its description box)
-    BAND = {263290134, 2528652460},                                  -- _status_chr_base_s01 / _s02
-    LOCS = {44923504, 1457835367, 2488990471, 606505850, 16246407, 2641657029},
+    BAND = {VRFW.name_ids._status_chr_base_s01, VRFW.name_ids._status_chr_base_s02},
+    LOCS = {VRFW.name_ids._pos_lv01, VRFW.name_ids._pos_rarity01, VRFW.name_ids._pos_basara_offset01, VRFW.name_ids._pos_title01, 16246407, VRFW.name_ids._pos_name01},
     -- _pos_basara_offset01, _pos_title01, _pos_back01, _pos_name01
-    MESHES = {3562698908, 2531809341, 1670039012, 260772049, 1445889390, 859963845, 893160232, 2606302476,
-      3892654168, 2273809808, 1271316493},
+    MESHES = {VRFW.name_ids._icon_chr_status_base01, VRFW.name_ids._icon_chr_status_dmy01, VRFW.name_ids._icon_lock_status01, VRFW.name_ids._icon_build_dmy01, VRFW.name_ids._icon_position_status_dmy01, VRFW.name_ids._icon_type_base01, VRFW.name_ids._icon_type_status_dmy01, VRFW.name_ids._icon_body_dmy01,
+      VRFW.name_ids._icon_mark_dmy01, VRFW.name_ids._seasonal_frame01, VRFW.name_ids._status_name_base01},
     -- seasonal frame, nickname box
-    TEXTS = {1704438437, 4238277407, 1006587362, 1768688116},       -- _text_name01 / 02, _text_grade01, _text_title01
-    NUMS = {3434305008, 2189811683, 1894841872, 3984446132, 1372193137, 3589359157},   -- its 6 number settings
-    OFF = {2531809341, 3562698908, 3892654168},                     -- portrait icon / base, mark: off screen
+    TEXTS = {VRFW.name_ids._text_name01, VRFW.name_ids._text_name02, VRFW.name_ids._text_grade01, VRFW.name_ids._text_title01},
+    NUMS = {VRFW.name_ids.num_status_lv01, 2189811683, 1894841872, VRFW.name_ids.num_status_lv01_basara, 1372193137, 3589359157},   -- its 6 number settings
+    OFF = {VRFW.name_ids._icon_chr_status_dmy01, VRFW.name_ids._icon_chr_status_base01, VRFW.name_ids._icon_mark_dmy01},                     -- portrait icon / base, mark: off screen
     EXPLAIN_POS = 3145402165,      -- _pos_explain01
     EXPLAIN_TEXT = 499981750,      -- _text_explain01
     -- the archetype box (a btl06_13 gauge frame copy)
     TX_BTL0613 = 1191797350, SP_FRAME = 538967808,
-    BOX_HIDE = {1257514352, 2609329121, 2043683848},   -- _gtxt_stamina01, _hp_empty01, _hp_bar02
+    BOX_HIDE = {VRFW.name_ids._gtxt_stamina01, VRFW.name_ids._hp_empty01, VRFW.name_ids._hp_bar02},
     posvis = {},                   -- "layer:inst" -> last visibility of the position badge
     rolevis = {},
     moved = {},
@@ -441,11 +441,11 @@ if VRFW.ui_plates == nil then
     TEXT = 3359986143,             -- _text_sp01
     FONT_DEFAULT = 368140940,
     AREA = 2164615260,             -- _icon_sp_area_dmy01 (the category icon)
-    ICONS = {2164615260, 559600405, 1206374040},      -- category icon, sub icon, armed badge
+    ICONS = {VRFW.name_ids._icon_sp_area_dmy01, VRFW.name_ids._icon_sp_sub_dmy01, VRFW.name_ids._gtxt_cmd_armed01},      -- category icon, sub icon, armed badge
     LOCK_ANIME = 908051707, ANIME_SET = 753088835,
     SLOT_ARG = 1803124851,         -- SetSkillItemLayerName's 4th argument (every caller's)
     -- The meshes a lock badge hides: the plate, category icon, sub icon, armed badge and focus frame.
-    BADGE_HIDDEN = {4282364172 --[[_cmd_base_sp01]], 2164615260, 559600405, 1206374040, 148027488},
+    BADGE_HIDDEN = {VRFW.name_ids._cmd_base_sp01, VRFW.name_ids._icon_sp_area_dmy01, VRFW.name_ids._icon_sp_sub_dmy01, VRFW.name_ids._gtxt_cmd_armed01, VRFW.name_ids._sp_list_focus01},
   }
   --- Advanced: Move plate helper: draws a move's plate and its badges.
   U.move_plate = MP
@@ -849,8 +849,8 @@ if VRFW.ui_plates == nil then
   end
 
   MP.TENS = {
-    ON = {3023202814, 758855748, 1513883858, 3294141809, 3009392103, 710343773, 1565641931, 3454980442, 3135889868,
-      3660474409},                 -- _tension_on01..10
+    ON = {VRFW.name_ids._tension_on01, VRFW.name_ids._tension_on02, VRFW.name_ids._tension_on03, VRFW.name_ids._tension_on04, VRFW.name_ids._tension_on05, VRFW.name_ids._tension_on06, VRFW.name_ids._tension_on07, VRFW.name_ids._tension_on08, VRFW.name_ids._tension_on09,
+      VRFW.name_ids._tension_on10},                 -- _tension_on01..10
     LOC = 923022909,               -- _pos_tension01
     PRIM = VRFW.card_prims.TENSION_NUMBER,   -- the cost number's setting
     DMY = 661115862,

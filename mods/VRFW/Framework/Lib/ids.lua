@@ -161,6 +161,19 @@ function M.technique(ref, options)
   return resolved("technique", ref, options)
 end
 
+--- VRFW.ids.item(ref): the item id of an item reference: a number or its text; a mod's item by its key or name, the number its declaration got; a game item by its name or its key (item_config column 11, whose crc32 is the id). nil for a mod's item no active mod declares. Scripts only (not menu Lua). Call: at load or in a handler.
+function M.item(ref)
+  local written = M.parse(ref)
+  if written ~= nil or type(ref) ~= "string" or ref == "" then
+    return written
+  end
+  local id = VRFW.ids.resolve(VRFW.ids.kinds.item, ref) or VRFW.published_id(ref)
+  if id == nil and not ref:find(".", 1, true) then
+    id = VRFW.crc32(ref)
+  end
+  return id ~= nil and M.unsigned(id) or nil
+end
+
 --- VRFW.ids.per_card(per_character): the function of a card (chara_param id) that answers per_character(its character id), nil when the card is unknown. Call: at load or in a handler.
 function M.per_card(per_character)
   return function(card)

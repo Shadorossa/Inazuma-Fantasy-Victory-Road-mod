@@ -1,0 +1,72 @@
+type = "VRFW.Menu.Guide"
+
+# Stops of the new-player guide (docs/framework/guide.md) on the framework's own menus.
+
+# The original game's card of the slot screen.
+[[add]]
+id = "save_slots"
+menu = "vrfw_save_slot_menu"
+find = "VRFW.save_slots.original_card"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Your original game is in slot 1. It is never touched.",
+  es = "Tu partida original está en la ranura 1. Nunca se toca.",
+  fr = "Ta partie d'origine est dans l'emplacement 1. Personne n'y touche.",
+  de = "Dein ursprünglicher Spielstand liegt auf Platz 1. Er wird nie verändert.",
+  it = "La tua partita originale è nello slot 1. Non viene mai toccata.",
+  pt = "Seu jogo original está no slot 1. Ninguém mexe nele.",
+  ja = "元のデータはスロット1にあります。変更されることはありません。",
+  zh_hans = "你原来的存档在1号栏位，绝不会被改动。",
+  zh_hant = "你原來的存檔在1號欄位，絕不會被更動。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "You can copy it to go on with the mods, or start a new game.",
+  es = "Puedes duplicarla para seguirla con los mods, o empezar una nueva.",
+  fr = "Tu peux la copier pour la continuer avec les mods, ou en commencer une nouvelle.",
+  de = "Du kannst ihn kopieren und mit den Mods weiterspielen oder neu anfangen.",
+  it = "Puoi copiarla per continuarla con le mod, o iniziarne una nuova.",
+  pt = "Você pode copiá-lo para continuar com os mods, ou começar um novo.",
+  ja = "コピーしてMODで続きを遊ぶことも、新しく始めることもできます。",
+  zh_hans = "你可以复制它，带着模组继续玩，也可以重新开始。",
+  zh_hant = "你可以複製它，帶著模組繼續玩，也可以重新開始。",
+}
+
+# The options of the Mods screen.
+[[add]]
+id = "mods_settings"
+menu = "vrfw_mods_menu"
+find = "VRFW.mods_menu.place"
+arg = "options"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Here you change everything about the mods: difficulty, camera, match and more.",
+  es = "Aquí cambias todo lo de los mods: dificultad, cámara, partido y más.",
+  fr = "Ici, tu changes tout ce qui touche aux mods : difficulté, caméra, match et plus.",
+  de = "Hier änderst du alles an den Mods: Schwierigkeit, Kamera, Spiel und mehr.",
+  it = "Qui cambi tutto ciò che riguarda le mod: difficoltà, telecamera, partita e altro.",
+  pt = "Aqui você muda tudo dos mods: dificuldade, câmera, partida e mais.",
+  ja = "ここでは、難易度、カメラ、試合など、MODのすべてを変えられます。",
+  zh_hans = "在这里可以更改模组的一切：难度、镜头、比赛等等。",
+  zh_hant = "在這裡可以更改模組的一切：難度、鏡頭、比賽等等。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "There you can also turn this guide off, or see it again.",
+  es = "Ahí también puedes apagar esta guía o verla de nuevo.",
+  fr = "Tu peux aussi y couper ce guide ou le revoir.",
+  de = "Dort kannst du auch diese Einführung ausschalten oder noch einmal ansehen.",
+  it = "Lì puoi anche spegnere questa guida o rivederla.",
+  pt = "Lá você também pode desligar este guia ou vê-lo de novo.",
+  ja = "このガイドを切ったり、もう一度見たりもできます。",
+  zh_hans = "在那里也可以关闭这个引导，或者再看一遍。",
+  zh_hant = "在那裡也可以關閉這個導覽，或者再看一遍。",
+}

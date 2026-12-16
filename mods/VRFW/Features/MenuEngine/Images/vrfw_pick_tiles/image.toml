@@ -1,0 +1,85 @@
+type = "VRFW.Image"
+# The pick overlay's choice tiles (Features/MenuEngine/Patches/general_window/140_pick_overlay.lua, VRFW.question.tiles_line;
+# owner 2026-12-14, the technique power window): every picture is the game's own, cut or copied into the move plate's
+# atlas, which the pick window's technique card already loads.
+# * vrfw_pick_tile: the right end of the game's move plate (soccer11_09 cmd_base_power02), cut to its painted box
+#   (x 676..1027, y 16..119: its soft shadow stays out), so the tile's quad is the box the player sees.
+# * vrfw_pick_tile_focus: the game's turquoise focus frame (sp_list_focus04, its 4 px line at x 20..23 / 518..521 and
+#   y 2..5 / 58..61) cut to the shape of a tile of [config.pick_overlay] tile_w x tile_h: its four corners (60 x 26 px)
+#   and 12 px of its straight middle. Its line starts where the tile ends: the picture is the tile and 6 px on each side.
+# * vrfw_pick_tile_cube: the game's orange tension square (soccer08_10 cmd_tp_cube01, the match command plate's).
+atlas = "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "tile"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "cmd_base_power02"
+ops = [{ op = "crop", box = [676, 16, 1028, 120] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_top_left"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [18, 0, 78, 26] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_top_middle"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [78, 0, 90, 26] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_top_right"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [464, 0, 524, 26] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_bottom_left"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [18, 38, 78, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_bottom_middle"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [78, 38, 90, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "frame_bottom_right"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [464, 38, 524, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "focus"
+canvas = [132, 52]
+ops = [
+    { op = "paste", image = "frame_top_left", at = [0, 0] },
+    { op = "paste", image = "frame_top_middle", at = [60, 0] },
+    { op = "paste", image = "frame_top_right", at = [72, 0] },
+    { op = "paste", image = "frame_bottom_left", at = [0, 26] },
+    { op = "paste", image = "frame_bottom_middle", at = [60, 26] },
+    { op = "paste", image = "frame_bottom_right", at = [72, 26] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "cube"
+game = "#/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4tx"
+sprite = "cmd_tp_cube01"
+
+[[VRFW.ImageSprite]]
+id = "vrfw_pick_tile"
+recipe = "tile"
+size = [352, 104]
+
+[[VRFW.ImageSprite]]
+id = "vrfw_pick_tile_focus"
+recipe = "focus"
+size = [132, 52]
+
+[[VRFW.ImageSprite]]
+id = "vrfw_pick_tile_cube"
+recipe = "cube"
+size = [20, 20]

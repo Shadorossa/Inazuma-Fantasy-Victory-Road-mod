@@ -64,33 +64,33 @@ text = {
 }
 
 [[edit]]
-id = 0xB8413694
+id = 0xB8413694  # rank up: seconds without a breach or a save -> without a critical or a save (the game counts the saves itself)
 kind = "text"
 text = {
-  en = "No team Critical Hits for <VALUE> sec: Rank +<VALUE1>",
-  es = "Rango +<VALUE1> al no ocurrir críticos del equipo durante <VALUE> seg.",
-  fr = "Si aucun coup critique pendant <VALUE>s,\\nle rang augmente de <VALUE1> niveau(x).",
-  de = "Kein kritischer Treffer für <VALUE> Sek:\\nRang +<VALUE1>",
-  it = "Se non si verifica alcun colpo critico\\nper <VALUE> secondi, il grado aumenta di <VALUE1>",
-  pt = "Ranque +<VALUE1> após <VALUE>s sem golpe crítico\\ndo time",
-  ja = "<VALUE>[秒間/びょうかん]クリティカルが[発生/はっせい]していないと\\n<VALUE1>[段階/だんかい]ＵＰ",
-  zh_hans = "<VALUE>秒内未打出暴击时，提升<VALUE1>阶段",
-  zh_hant = "<VALUE>秒內未打出暴擊時，提升<VALUE1>階段",
+  en = "No team Critical Hits or Saves for <VALUE> sec:\\nRank +<VALUE1>",
+  es = "Rango +<VALUE1> sin críticos ni Paradas del equipo\\ndurante <VALUE> seg.",
+  fr = "Si ni coup critique ni Parade de l'équipe pendant <VALUE>s,\\nle rang augmente de <VALUE1> niveau(x).",
+  de = "Kein kritischer Treffer / keine Glanzparade des Teams\\nfür <VALUE> Sek: Rang +<VALUE1>",
+  it = "Se la squadra non fa colpi critici né Parate portentose\\nper <VALUE> secondi, il grado aumenta di <VALUE1>",
+  pt = "Ranque +<VALUE1> após <VALUE>s sem golpe crítico\\nnem Grande Defesa do time",
+  ja = "チームのクリティカル・きあいが<VALUE>[秒間/びょうかん]\\n[発生/はっせい]していないと<VALUE1>[段階/だんかい]ＵＰ",
+  zh_hans = "<VALUE>秒内本队未打出暴击也未触发必守时，\\n提升<VALUE1>阶段",
+  zh_hant = "<VALUE>秒內隊伍未打出暴擊也未觸發必守時，\\n提升<VALUE1>階段",
 }
 
 [[edit]]
-id = 0x7C089CF4  # rank down: breach or save -> a team critical
+id = 0x7C089CF4  # rank down: breach or save -> a team critical or a save
 kind = "text"
 text = {
-  en = "Critical Hit landed: Rank -<VALUE>",
-  es = "Rango -<VALUE> al lograr un crítico",
-  fr = "Si un coup critique a lieu,\\nle rang diminue de <VALUE> niveau(x).",
-  de = "Nach kritischem Treffer: Rang -<VALUE>",
-  it = "Se si verifica un colpo critico,\\nil grado diminuisce di <VALUE>",
-  pt = "Ranque -<VALUE> ao conseguir um golpe crítico",
-  ja = "クリティカルが[発動/はつどう]すると\\n<VALUE>[段階/だんかい]ＤＯＷＮ",
-  zh_hans = "打出暴击时，下降<VALUE>阶段",
-  zh_hant = "打出暴擊時，下降<VALUE>階段",
+  en = "Team Critical Hit or Save: Rank -<VALUE>",
+  es = "Rango -<VALUE> con cada crítico o Parada del equipo",
+  fr = "Si un coup critique ou une Parade de l'équipe a lieu,\\nle rang diminue de <VALUE> niveau(x).",
+  de = "Nach kritischem Treffer / Glanzparade des Teams:\\nRang -<VALUE>",
+  it = "Se la squadra fa un colpo critico o una Parata portentosa,\\nil grado diminuisce di <VALUE>",
+  pt = "Ranque -<VALUE> a cada golpe crítico\\nou Grande Defesa do time",
+  ja = "チームのクリティカル・きあいが[発動/はつどう]すると\\n<VALUE>[段階/だんかい]ＤＯＷＮ",
+  zh_hans = "本队打出暴击或触发必守时，下降<VALUE>阶段",
+  zh_hant = "隊伍打出暴擊或觸發必守時，下降<VALUE>階段",
 }
 
 [[edit]]

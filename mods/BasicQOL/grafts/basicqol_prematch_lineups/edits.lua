@@ -5,7 +5,7 @@
   if BasicQOL.prematch.on() and BasicQOL.prematch.reshow(a1) and flag5 == true then -- shown again after the editor: no skill telop
     flag5 = false
     funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, @crc:soccer08_12_tactics_cmd@, 3)
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, @crc:team00_10_tactics_base@, 0, @crc:Open@, 0, 312708591)
+    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, @crc:team00_10_tactics_base@, 0, @crc:Open@, 0, @crc:st@)
   end
 
 --@section soccer_battle_setting_flow_formation_menu.SeqFormationScreen.PrematchLineups2

@@ -1,0 +1,50 @@
+type = "VRFW.Character.Archetype"
+# «Remontada»: the team that grows when it is behind.
+
+[[add]]
+id = "Comeback"
+label = {
+  en = "Comeback",
+  es = "Remontada",
+  fr = "Remontée",
+  de = "Aufholjagd",
+  it = "Rimonta",
+  pt = "Virada",
+  ja = "カムバック",
+  zh_hans = "逆转",
+  zh_hant = "逆轉",
+}
+description = {
+  en = "A team that grows when it is losing: every blow it takes\nmakes its shots more dangerous.",
+  es = "Un equipo que crece cuando va perdiendo: cada golpe que recibe\nhace más peligrosos sus tiros.",
+  fr = "Une équipe qui grandit quand elle est menée : chaque coup reçu\nrend ses tirs plus dangereux.",
+  de = "Ein Team, das im Rückstand wächst: Jeder Rückschlag\nmacht seine Schüsse gefährlicher.",
+  it = "Una squadra che cresce quando è in svantaggio: ogni colpo subito\nrende i suoi tiri più pericolosi.",
+  pt = "Um time que cresce quando está perdendo: cada golpe sofrido\ndeixa seus chutes mais perigosos.",
+  ja = "負けているほど燃えるチーム。\n追いこまれるたびに、シュートが危険になる。",
+  zh_hans = "落后时越战越勇的队伍。\n每受一次打击，射门就更具威胁。",
+  zh_hant = "落後時越戰越勇的隊伍。\n每受一次打擊，射門就更具威脅。",
+}
+up = [
+  { charge = "+2", on = { event = "VR.Event.Goal", by = "rival" } },
+  { charge = "+1", on = { event = "VR.Event.Keeper_Shot", by = "team" } },
+]
+down = { charge = "-3", on = { event = "VR.Event.Goal", by = "team" } }
+per_level = { shot_power = "+5%", to = "team" }
+
+[add.passive.Cheap_Techniques]
+effects = { tension_cost = "-12%", if = { score = "losing" } }
+icon = "icon_teambuff38"
+
+[add.passive.Focus]
+effects = { focus_value = "+6%", if = { score = "losing" } }
+icon = "icon_teambuff30"
+
+[add.passive.Shot]
+effects = { shot_power = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Comeback" }, if = { score = "losing" } }
+icon = "icon_teambuff30"
+
+[add.passive.Equaliser]
+effects = { tension = "+20", on = { event = "VR.Event.Goal", by = "team" }, if = { score = "drawing" } }
+icon = "icon_teambuff38"
+adds_up = false

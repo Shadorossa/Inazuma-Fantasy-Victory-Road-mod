@@ -1,0 +1,29 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.ItemSet type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.ItemSet"
+label = {
+  en = "Item sets",
+  es = "Juegos de objetos",
+}
+doc = {
+  en = "Run items that give something more when the team carries several of them.",
+  es = "Objetos de la partida que dan algo más cuando el equipo lleva varios de ellos.",
+}
+
+[add.entry.ItemSet]
+entry_table = "item_set"
+id = { type = "string", required = true, doc = "a-z 0-9 _" }
+name = { type = "text", required = true }
+description = { type = "text", required = true, doc = "what each bonus gives: {1}, {2}... are the amounts of their effects, in the order written" }
+items = { type = "strings", required = true, doc = "the ids of its items" }
+
+[add.entry.ItemSet.bonus]
+type = "records"
+required = true
+doc = "each acts from its number of items up, together with the ones before"
+
+[add.entry.ItemSet.bonus.fields]
+items = { type = "int", required = true, min = 2, doc = "how many of its items it takes" }
+effects = { type = "effects", ref = "words:VictoryRoadDeluxe.Rogue.Item", required = true, doc = "what it gives, with the words of an item" }

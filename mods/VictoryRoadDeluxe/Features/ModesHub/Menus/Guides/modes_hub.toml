@@ -1,0 +1,133 @@
+type = "VRFW.Menu.Guide"
+
+# Stops of the new-player guide (docs/framework/guide.md): the main menu and the «Game modes» scene.
+
+# The main menu's «Game modes» button, once the title has its input.
+[[add]]
+id = "title_game_modes"
+menu = "title_menu_2"
+on = "VRFW.title_ready"
+order = 10
+find = "VRFW.title_row.place"
+arg = "VictoryRoadDeluxe.game_modes"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "This button is «Game modes». All of them are here together: Free Match, Kizuna Station, BB Stadium, etc.",
+  es = "Este botón es «Modos de juego». Aquí están todos juntos: Partido libre, Estación Kizuna, Estadio BB, etc.",
+  fr = "Ce bouton, c'est «Modes de jeu». Ils sont tous ici : Match libre, Station Kizuna, Stade BB, etc.",
+  de = "Dieser Knopf heißt «Spielmodi». Hier findest du alle: Freies Spiel, Kizuna-Station, BB-Stadion usw.",
+  it = "Questo pulsante è «Modalità di gioco». Sono tutte qui: Partita libera, Kizuna Station, Stadio BB, ecc.",
+  pt = "Este botão é «Modos de jogo». Estão todos aqui: Jogo livre, Estação Kizuna, Estádio BB, etc.",
+  ja = "このボタンは「ゲームモード」です。フリーマッチ、キズナステーション、ＢＢスタジアムなど、全部ここにあります。",
+  zh_hans = "这个按钮是“游戏模式”。自由比赛、友情驿站、BB竞技馆等等，全都在这里。",
+  zh_hant = "這個按鈕是「遊戲模式」。自由比賽、閃緣驛站、BB競技館等等，全都在這裡。",
+}
+
+# The second time the main menu opens: Help and the top bar.
+[[add]]
+id = "title_help"
+menu = "title_menu_2"
+on = "VRFW.title_ready"
+visit = 2
+order = 20
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "<CMD_FUNC3> opens Help. Its Mods tab explains everything, step by step.",
+  es = "Con <CMD_FUNC3> se abre la Ayuda. Su pestaña Mods lo explica todo paso a paso.",
+  fr = "<CMD_FUNC3> ouvre l'Aide. Son onglet Mods explique tout, pas à pas.",
+  de = "<CMD_FUNC3> öffnet die Hilfe. Der Reiter Mods erklärt alles Schritt für Schritt.",
+  it = "Con <CMD_FUNC3> si apre l'Aiuto. La scheda Mod spiega tutto passo dopo passo.",
+  pt = "<CMD_FUNC3> abre a Ajuda. A aba Mods explica tudo passo a passo.",
+  ja = "<CMD_FUNC3>でヘルプが開きます。「MOD」タブで、すべてを順番に説明しています。",
+  zh_hans = "按<CMD_FUNC3>打开帮助。“模组”标签会一步步讲解所有内容。",
+  zh_hant = "按<CMD_FUNC3>開啟說明。「模組」分頁會一步步講解所有內容。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "And <CMD_VRFW_TOPBAR_OPEN> takes you straight to other menus.",
+  es = "Y con <CMD_VRFW_TOPBAR_OPEN> vas directo a otros menús.",
+  fr = "Et <CMD_VRFW_TOPBAR_OPEN> t'emmène droit vers d'autres menus.",
+  de = "Und mit <CMD_VRFW_TOPBAR_OPEN> kommst du direkt in andere Menüs.",
+  it = "E con <CMD_VRFW_TOPBAR_OPEN> vai dritto ad altri menu.",
+  pt = "E com <CMD_VRFW_TOPBAR_OPEN> você vai direto a outros menus.",
+  ja = "<CMD_VRFW_TOPBAR_OPEN>を押すと、ほかのメニューへすぐに移動できます。",
+  zh_hans = "按<CMD_VRFW_TOPBAR_OPEN>可以直接前往其他菜单。",
+  zh_hant = "按<CMD_VRFW_TOPBAR_OPEN>可以直接前往其他選單。",
+}
+
+# The «Game modes» scene: its tabs.
+[[add]]
+id = "modes_hub_cards"
+menu = "victoryroaddeluxe_modes_hub_menu"
+order = 10
+find = "VictoryRoadDeluxe.modes_hub.tabs_place"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Each card is a mode. The tabs are at the top.",
+  es = "Cada tarjeta es un modo. Arriba están las pestañas.",
+  fr = "Chaque carte est un mode. Les onglets sont en haut.",
+  de = "Jede Karte ist ein Modus. Oben sind die Reiter.",
+  it = "Ogni carta è una modalità. In alto ci sono le schede.",
+  pt = "Cada cartão é um modo. As abas ficam em cima.",
+  ja = "カード1枚が1つのモードです。上にタブがあります。",
+  zh_hans = "每张卡片是一种模式。标签在上方。",
+  zh_hant = "每張卡片是一種模式。分頁在上方。",
+}
+
+[[add.lines]]
+pose = "surprise"
+text = {
+  en = "If a card has a padlock, the text below tells you how to open it.",
+  es = "Si una tarjeta tiene candado, debajo pone cómo abrirla.",
+  fr = "Si une carte a un cadenas, le texte dessous dit comment l'ouvrir.",
+  de = "Hat eine Karte ein Schloss, steht darunter, wie du sie öffnest.",
+  it = "Se una carta ha un lucchetto, sotto c'è scritto come aprirla.",
+  pt = "Se um cartão tem cadeado, embaixo diz como abri-lo.",
+  ja = "鍵のついたカードは、下に開け方が書いてあります。",
+  zh_hans = "带锁的卡片，下方会写明解锁方法。",
+  zh_hant = "帶鎖的卡片，下方會寫明解鎖方法。",
+}
+
+# The BB Stadium page of the «Game modes» scene.
+[[add]]
+id = "modes_hub_stadium"
+menu = "victoryroaddeluxe_modes_hub_menu"
+on = "VictoryRoadDeluxe.modes_hub:VictoryRoadDeluxe.battle_bay"
+order = 20
+find = "VictoryRoadDeluxe.modes_hub.cards_place"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "In the BB Stadium everybody plays at level 40.",
+  es = "En el Estadio BB todos juegan a nivel 40.",
+  fr = "Au Stade BB, tout le monde joue au niveau 40.",
+  de = "Im BB-Stadion spielen alle auf Stufe 40.",
+  it = "Nello Stadio BB tutti giocano al livello 40.",
+  pt = "No Estádio BB todos jogam no nível 40.",
+  ja = "ＢＢスタジアムでは、全員がレベル40で戦います。",
+  zh_hans = "在BB竞技馆，所有人都以40级比赛。",
+  zh_hant = "在BB競技館，所有人都以40級比賽。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "Campaign, Tournament and League each keep their own game.",
+  es = "Campaña, Torneo y Liga guardan cada uno su propia partida.",
+  fr = "Campagne, Tournoi et Ligue gardent chacun leur propre partie.",
+  de = "Kampagne, Turnier und Liga haben je einen eigenen Spielstand.",
+  it = "Campagna, Torneo e Lega salvano ognuno la propria partita.",
+  pt = "Campanha, Torneio e Liga guardam cada um o seu próprio jogo.",
+  ja = "キャンペーン、トーナメント、リーグは、それぞれ別に保存されます。",
+  zh_hans = "战役、锦标赛和联赛各自保存自己的进度。",
+  zh_hant = "戰役、錦標賽和聯賽各自保存自己的進度。",
+}

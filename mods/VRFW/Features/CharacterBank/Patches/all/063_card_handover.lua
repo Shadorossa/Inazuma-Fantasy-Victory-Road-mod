@@ -1,5 +1,5 @@
--- lua_patch.scope: menus (wraps Step at load: the first Step of a [config.recruit] obtained_menus menu hands the cards over; that menu list is data, no menu names it in its own patches)
--- menu_engine: the CARD HAND-OVER (docs/framework/card-handover.md): an owned copy of a card a mod's card replaces hands its record to that card, once per card.
+-- lua_patch.scope: lazy
+-- menu_engine: the CARD HAND-OVER (docs/framework/card-handover.md): an owned copy of a card a mod's card replaces hands its record to that card, once per card; the visit of VRFW.obtained_menus runs it.
 if VRFW.card_handover == nil then
   local H = {
     PENDING = VRFW.commands.VRFW_CARD_HANDOVER_PENDING,   -- () -> the owned cards to hand over {handle, identity, substitute, level, owner, note, blocked}
@@ -10,9 +10,6 @@ if VRFW.card_handover == nil then
   }
   --- Advanced: Namespace: the hand-over of owned cards to the cards that replace them.
   VRFW.card_handover = H
-
-  local script = type(VRFW.patch) == "table" and VRFW.patch.script or nil
-  local stem = type(script) == "string" and script:gsub("_%d+%.%d+%.%d+[%.%d]*$", "") or nil
 
   -- Lists the candidates that can go now and logs the reason of each one that waits.
   local function ready_candidates(where)
@@ -40,8 +37,8 @@ if VRFW.card_handover == nil then
     return true, false
   end
 
-  --- Advanced: Hands over every owned card that waits (not online, not in story play); answers how many were handed over.
-  function H.run(where)
+  --- Advanced: Hands over every owned card that waits (not online, not in story play); answers how many were handed over. The window that tells it goes to list `notices` ({ text }), shown by the caller.
+  function H.run(where, notices)
     if VRFW.online_play() or VRFW.host.command(VRFW.recruit.C.IN_STORY) == true then
       return 0
     end
@@ -69,27 +66,9 @@ if VRFW.card_handover == nil then
       VRFW.host.command(VRFW.recruit.C.AUTO_SAVE)
       local text = note and VRFW.host.command(H.TEXT_GET, VRFW.crc32(note)) or nil
       if type(text) == "string" and text ~= "" then
-        VRFW.question.notice(text)
+        notices[#notices + 1] = { text = text }
       end
     end
     return handed
   end
-
-  -- the first step of a menu of VRFW's [config.recruit] obtained_menus hands the waiting cards over
-  local checked = false
-  -- frame-calls: runs once, at the first step of the menu (checked); every later frame calls nothing
-  VRFW.host.wrap("Step", function(game_step)
-    return function(...)
-      if not checked then
-        checked = true
-        if stem ~= nil and VRFW.obtained_menus.has(stem) then
-          local ok, err = pcall(H.run, stem)
-          if not ok then
-            VRFW.recruit.log(stem, "the card hand-over failed:", tostring(err))
-          end
-        end
-      end
-      return game_step(...)
-    end
-  end, { id = H.OWNER .. ".run" })
 end

@@ -5,29 +5,13 @@ type = "VRFW.Passive"
 # the same pair of builds (ps10096 «Justicia»: affinity +8 % per rival foul; ps10090 «Juego sucio»: tension +4 % when
 # knocked down) and above VRD's 3.6 points per critical hit (critical_build.toml), a foul being rarer. Once per foul
 # however many carry it (unique_group).
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "Rough_Play_Foul_Tension"
-blocks = ["rough_play_foul_tension_fouled", "rough_play_foul_tension_rival_loss"]
+effects = { rival_tension = "-1", on = { event = "VR.Event.Foul_Suffered", by = "team" } }
 carried_by = ["victoryroaddeluxe_rough_play_foul_tension"]
 game_value = true
 unique_group = "rough_play_foul_tension"
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# a foul his team suffers (the fouled player is anyone of his team)
-[[add.embed.VRFW.Trigger]]
-id = "rough_play_foul_tension_fouled"
-on = "VR.Event.Foul_Suffered"
-by = "team"
-
-# - 1 tension point per point of the game passive's value for the other team
-[[add.embed.VRFW.Tension]]
-id = "rough_play_foul_tension_rival_loss"
-units = -1
-team = "carrier_opponent"
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]

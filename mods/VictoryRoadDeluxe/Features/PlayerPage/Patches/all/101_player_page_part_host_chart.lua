@@ -13,7 +13,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
   -- with (G.inkRgb, false = no theme); every chart fill and item card row asked it again before.
   function G.chart_ink_rgb()
     if G.inkRgb == nil then
-      local r, g, b = VRFW.host.command(1215391656 --[[CMND_VRFW_THEME_COLOR]], G.CHART_NUMBERS.ink)
+      local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, G.CHART_NUMBERS.ink)
       local ok = type(r) == "number" and type(g) == "number" and type(b) == "number"
       G.inkRgb = ok and {r / 255, g / 255, b / 255} or false
     end
@@ -44,7 +44,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
       for k = 0, 7 do
         if Opened(G.NUM, k) then
           for _, style in ipairs({N.style, N.gain_style}) do
-            VRFW.host.menu_command(855211291 --[[CMND_SET_PRIM_COLOR]], G.NUM, k, style, ink[1], ink[2], ink[3])
+            VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, G.NUM, k, style, ink[1], ink[2], ink[3])
           end
         end
       end
@@ -102,7 +102,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
       end
     end
     for k = 0, 7 do
-      local prim = Cmd(1927054058 --[[CMND_SEARCH_PRIM_INDEX]], G.NUM, k, style)
+      local prim = Cmd(VRFW.commands.SEARCH_PRIM_INDEX, G.NUM, k, style)
       Cmd(VRFW.commands.PRIM_VALUE, G.NUM, k, prim, G.override[k + 1] or 0)
       Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, k, style, true)
     end
@@ -147,7 +147,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
         Cmd(C.MESH, G.NUM, m, false, N.luck)
       end
       Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, N.luck, style == N.style and N.gain_style or N.style, false)
-      local prim = Cmd(1927054058 --[[CMND_SEARCH_PRIM_INDEX]], G.NUM, N.luck, style)
+      local prim = Cmd(VRFW.commands.SEARCH_PRIM_INDEX, G.NUM, N.luck, style)
       Cmd(VRFW.commands.PRIM_VALUE, G.NUM, N.luck, prim, value)
       Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, N.luck, style, true)
     end

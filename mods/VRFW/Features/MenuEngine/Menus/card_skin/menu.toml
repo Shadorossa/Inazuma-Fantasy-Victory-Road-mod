@@ -49,9 +49,8 @@ commands = [
     { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
 ]
 # the plain blank sprite of the item icon quads, the card bases and frames, the header, what the card draws (element
-# icons, level numbers, position badges) and the rarity banners. The item icon atlases of the token costs are the
-# resources of the mods whose skin files name the tokens (the game draws an item icon only from an atlas the menu
-# loads, as retail get_item_popup / shop_menu list theirs; docs/framework/card-skins.md «The skin screen»)
+# icons, level numbers, position badges) and the rarity banners. The atlases of the token costs' icons are
+# loaded by the kit's item_icon (docs/framework/paint.md)
 resources = [
     "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
     "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",

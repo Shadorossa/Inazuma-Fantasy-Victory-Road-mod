@@ -1,0 +1,43 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.PhaseTheme type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.PhaseTheme"
+label = {
+  en = "Themed phases",
+  es = "Fases temáticas",
+}
+doc = {
+  en = "The themes a whole phase may have: its rules, its map and its boss.",
+  es = "Los temas que puede tener una fase entera: sus reglas, su mapa y su jefe.",
+}
+
+[add.entry.PhaseTheme]
+entry_table = "phase_theme"
+id = { type = "string", required = true, doc = "a-z 0-9 _; saves keep it: never change one" }
+name = { type = "text", required = true }
+description = { type = "text", required = true, doc = "{1}, {2}... are the amounts of its effects; {items_max} its own number" }
+weight = { type = "int", required = true, min = 0, doc = "how often it comes out against the others; 0: never" }
+from_phase = { type = "int", min = 1, doc = "the first phase that may have it" }
+no_moves = { type = "bool", doc = "the player's team uses no special moves" }
+golden_goal = { type = "bool", doc = "the next goal ends the match" }
+items_max = { type = "int", min = 0, doc = "only so many items act in the match, the first ones" }
+effects = { type = "effects", ref = "words:VictoryRoadDeluxe.Rogue.Item", doc = "what acts while it lasts, with the words of an item" }
+prize = { type = "string", doc = "the id of the event (Rogue/events.toml) it opens when it is over: its boss is beaten" }
+boss = { type = "string", doc = "the id of its boss (Rogue/bosses.toml)" }
+length = { type = "int", min = 1, doc = "the columns of its map between the start and the boss; needs `width`" }
+width = { type = "int", min = 1, doc = "the nodes of a column; needs `length`" }
+more_spaces = { type = "int", min = 0, doc = "special spaces on top of the usual ones" }
+
+[add.entry.PhaseTheme.space_times]
+type = "records"
+doc = "special spaces that come more or less often"
+
+[add.entry.PhaseTheme.space_times.fields]
+space = { type = "string", required = true, doc = "the id of the node kind (Rogue/map_nodes.toml)" }
+times = { type = "number", required = true, min = 0, doc = "its weight times this; 0: never" }
+
+[add.entry.PhaseTheme.only_moves]
+type = "table"
+doc = "the only special moves the player's team may use"
+fields = { element = { type = "string", values = ["fire", "wind", "mountain", "forest"] }, category = { type = "string", values = ["shoot", "dribble", "block", "catch"] } }

@@ -14,11 +14,15 @@ if VRFW.team_loadout_setup == nil then
     STATE = VRFW.commands.VRFW_TEAM_LOADOUT_STATE,
     SHOW = VRFW.commands.VRFW_TEAM_LOADOUT_SHOW,
     SHOWN = VRFW.commands.VRFW_TEAM_LOADOUT_SHOWN,
+    PUBLISH = VRFW.commands.VRFW_TEAM_LOADOUT_PUBLISH,
     MENU_EXISTS = VRFW.commands.IS_EXIST_MENU_OBJECT,
     VS_TEAM = VRFW.commands.GET_VS_USE_TEAM_SET,
     MEMBERS = VRFW.commands.VRFW_TEAM_LOADOUT_MEMBERS,
   }
-  local LINEUP = VRFW.name_ids.team_dock_formation_menu -- the lineup screen: the players wear the team it shows
+  -- The lineup screen's menu object: the players wear the team it shows. The game opens soccer_formation_menu with the
+  -- script team_dock_formation_menu: asked by the script's name it never exists, so every menu that opened over a lineup
+  -- let the shown team go and the lineup's next step wore it again (owner log 2026-12-14: 46 switches in two minutes).
+  local LINEUP = VRFW.name_ids.soccer_formation_menu
 
   local logger
   local function log(...)
@@ -145,6 +149,11 @@ if VRFW.team_loadout_setup == nil then
     return (type(set) == "number" and set >= 0) and set or nil
   end
 
+  --- Internal: The menu object the screen script `stem` runs in (its own name, but the lineup's).
+  function R.menu_of(stem)
+    return stem == "team_dock_formation_menu" and LINEUP or VRFW.crc32(stem)
+  end
+
   --- Internal: True in the lineup screen's own script (set by its patch).
   R.in_lineup = false
 
@@ -218,6 +227,8 @@ if VRFW.team_loadout_setup == nil then
   -- online match played team set 12 with the builds of the team set 7 the dock made active last). `why` names the case.
   local active_news = nil
   local function follow_active(why)
+    -- the team set in use (VRFW.team_loadout.worn_set) follows the game's active team set whether or not builds are synced
+    call(C.PUBLISH)
     if next(R.fields) == nil then
       return
     end

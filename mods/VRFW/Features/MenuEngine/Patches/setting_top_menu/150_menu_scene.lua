@@ -26,7 +26,7 @@ local MO = {
   ARRIVE = VRFW.commands.VRFW_MENU_SCENE_ARRIVE,       -- CMND_VRFW_MENU_SCENE_ARRIVE (key, map) -> 1 | 0, why
 }
 
-local mo = { ours = false, co = nil, bg_ready = false, bg_idx = 0, open_end = nil, entered = false, hub = false }
+local scene = { ours = false, co = nil, bg_ready = false, bg_idx = 0, open_end = nil, entered = false, hub = false }
 
 local MO_Log = VRFW.logger.new("menu_scene, setting_top_menu")
 
@@ -50,18 +50,18 @@ end
 
 local function MO_Fail(why)
   MO_Log("FAILED:", why, "-> Options is shown (retail)")
-  if mo.entered then
+  if scene.entered then
     VRFW.host.command(MO.FIELD_LEAVE)
-    mo.entered = false
+    scene.entered = false
   end
   VRFW.host.command(MO.SET, "failed", "setting_top_menu: " .. tostring(why))
   if VRFW.param.has(MO.HUD_OFF) then
     MO_Clear(MO.HUD_OFF)
     VRFW.menu_event.emit("VRFW.menu_scene.hud")   -- the field HUD menus ask the hide param again (087_field_hud.lua)
   end
-  mo.ours = false
-  if mo.open_end ~= nil then
-    pcall(mo.open_end, MO.BG, mo.bg_idx)
+  scene.ours = false
+  if scene.open_end ~= nil then
+    pcall(scene.open_end, MO.BG, scene.bg_idx)
   else
     VRFW.host.command(MO.FADE, 0, 0.3)
   end
@@ -113,14 +113,14 @@ end
 local function MO_HubLeave()
   local sc = VRFW.menu_scene_hand_over(MO_Log)
   if sc == nil then return end
-  mo.ours = false
+  scene.ours = false
   VRFW.host.command(MO.CLOSE, MO.MENU, true)
   MO_Log("Start on the walkable scene", sc.key, ": hand-over asked, Options closed (never shown)")
 end
 
 local function MO_Enter()
   local k = 0
-  while not mo.bg_ready and k < 180 do
+  while not scene.bg_ready and k < 180 do
     k = k + 1
     coroutine.yield()
   end
@@ -176,7 +176,7 @@ local function MO_Enter()
     MO_Fail("field mode " .. sc.field_mode .. " not entered (code " .. tostring(code) .. ")")
     return
   end
-  mo.entered = true
+  scene.entered = true
   MO_Log("field mode", sc.field_mode, "on; map", sc.map, string.format("0x%08X", sc.map_id), "entry",
     (type(sc.entry_point) == "number" and sc.entry_point ~= 0) and string.format("layout point 0x%08X", sc.entry_point) or
     string.format("(%s, %s, %s) rot %s", tostring(sc.x), tostring(sc.y), tostring(sc.z), tostring(sc.rot)))
@@ -199,7 +199,7 @@ local function MO_Enter()
     MO_Fail("the map jump to " .. tostring(sc.map) .. " was refused")
     return
   end
-  mo.ours = false
+  scene.ours = false
   VRFW.host.command(MO.CLOSE, MO.MENU, true)
   VRFW.host.command(MO.FIELD_START, 0)
   VRFW.host.command(MO.CURSOR_RPG, true)
@@ -212,24 +212,24 @@ if VRFW.host ~= nil then
     id = MO.ID .. ".init",
     phase = "after",
     fn = function()
-      mo.ours, mo.co, mo.bg_ready, mo.bg_idx, mo.open_end, mo.entered, mo.hub = false, nil, false, 0, nil, false, false
+      scene.ours, scene.co, scene.bg_ready, scene.bg_idx, scene.open_end, scene.entered, scene.hub = false, nil, false, 0, nil, false, false
       local marked = VRFW.param.has(MO.OPTIONS)
       local status = VRFW.host.command(MO.STATE)
       if status == "walking" and not marked then
         -- Start on a walkable scene's field (its field mode routes Start here): kept black, never shown
-        mo.ours = true
-        mo.hub = true
-        mo.co = coroutine.create(MO_HubLeave)
+        scene.ours = true
+        scene.hub = true
+        scene.co = coroutine.create(MO_HubLeave)
         MO_Log("opened by Start on a walkable scene: never shown, the hand-over follows")
       elseif marked or status == "options" or status == nil then
         MO_Clear(MO.OPTIONS)
-        mo.ours = true
-        mo.co = coroutine.create(function()
+        scene.ours = true
+        scene.co = coroutine.create(function()
           if not marked and status == nil then
             status = MO_Ask(MO.STATE)
             if status ~= "options" then
-              mo.ours = false
-              if mo.open_end ~= nil then pcall(mo.open_end, MO.BG, mo.bg_idx) end
+              scene.ours = false
+              if scene.open_end ~= nil then pcall(scene.open_end, MO.BG, scene.bg_idx) end
               return
             end
           end
@@ -243,33 +243,33 @@ if VRFW.host ~= nil then
     id = MO.ID .. ".no_fade_in",
     phase = "around",
     fn = function(nxt, a1, a2, ...)
-      if mo.ours and a1 == MO.BG then
-        mo.bg_ready, mo.bg_idx, mo.open_end = true, a2 or 0, nxt
+      if scene.ours and a1 == MO.BG then
+        scene.bg_ready, scene.bg_idx, scene.open_end = true, a2 or 0, nxt
         return
       end
       return nxt(a1, a2, ...)
     end,
   })
-  -- frame-calls: steps the scene entry coroutine only while one runs (mo.co, made at OnInit for a menu scene); idle
+  -- frame-calls: steps the scene entry coroutine only while one runs (scene.co, made at OnInit for a menu scene); idle
   -- frames call nothing
   VRFW.host.on("setting_top_menu", "Step", {
     id = MO.ID .. ".step",
     phase = "after",
     fn = function()
-      if mo.co == nil then
+      if scene.co == nil then
         return
       end
-      local ok, err = coroutine.resume(mo.co)
+      local ok, err = coroutine.resume(scene.co)
       if not ok then
-        mo.co = nil
-        if mo.hub then
+        scene.co = nil
+        if scene.hub then
           MO_Log("FAILED: error " .. tostring(err) .. " while leaving a walkable scene -> the game's title")
           VRFW.host.command(MO.GAME_RESET)
         else
           MO_Fail("error " .. tostring(err))
         end
-      elseif coroutine.status(mo.co) == "dead" then
-        mo.co = nil
+      elseif coroutine.status(scene.co) == "dead" then
+        scene.co = nil
       end
     end,
   })

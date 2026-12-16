@@ -25,16 +25,16 @@ end
 
 function VRFW.boot_skip.warnings()
   local t = 0
-  if not funcLuaCommand(2259183189) then
-    funcLuaCommand(609722083, 1, 0.1)
-    while not funcLuaCommand(2259183189) and t < 3 do
-      t = t + funcLuaCommand(1549797111)
+  if not funcLuaCommand(VRFW.commands.FADE_DONE) then
+    funcLuaCommand(VRFW.commands.FADE, 1, 0.1)
+    while not funcLuaCommand(VRFW.commands.FADE_DONE) and t < 3 do
+      t = t + funcLuaCommand(VRFW.commands.FRAME_SECONDS)
       coroutine.yield()
     end
   end
   t = 0
-  while not funcLuaCommand(682363669) and t < 3 do
-    t = t + funcLuaCommand(1549797111)
+  while not funcLuaCommand(VRFW.commands.GENERAL_WINDOW_GONE) and t < 3 do
+    t = t + funcLuaCommand(VRFW.commands.FRAME_SECONDS)
     coroutine.yield()
   end
 end

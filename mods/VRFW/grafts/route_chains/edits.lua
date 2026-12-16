@@ -3,12 +3,12 @@
   if (VRFW.route_board ~= nil and VRFW.route_board.piece_open ~= nil) and VRFW.route_board.piece_open(a1) then -- VRFW route_board: the piece ran its own flow (a gacha node)
     vrfw_route_chain_menu = nil
   else
-    funcLuaCommand(433545986 --[[CMND_OPEN_MENU_OBJECT]], vrfw_route_chain_menu)
+    funcLuaCommand(VRFW.commands.OPEN_MENU_OBJECT, vrfw_route_chain_menu)
     VRFW.route_chains.parent_ui(vrfw_route_chain_menu, false)
   end
 
 --@section vs_route_town_menu.OpenCommandSelect.RouteChains2
-    return vrfw_route_chain_menu ~= nil and funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], vrfw_route_chain_menu) -- VRFW route_chains
+    return vrfw_route_chain_menu ~= nil and funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, vrfw_route_chain_menu) -- VRFW route_chains
 
 --@section vs_route_town_menu.OpenCommandSelect.RouteChainsBefore
   if (VRFW.route_board ~= nil and VRFW.route_board.menu_closed ~= nil) then
@@ -16,19 +16,19 @@
   end
   local vrfw_rch_g, vrfw_rch_d = VRFW.route_chains.picked(a1) -- VRFW route_chains
   if vrfw_rch_g ~= nil then
-    funcLuaMenuCommand(2171393651, 1138543975 --[[mainmenu01_06_base_button_guide]], false)
-    funcLuaMenuCommand(2323943931 --[[CMND_CLOSE_LAYER_ARRAY?]], 1423637364 --[[rpg00_05_menu_button_guide]])
-    funcLuaMenuCommand(2323943931 --[[CMND_CLOSE_LAYER_ARRAY?]], 9396745 --[[mainmenu01_07_button_guide]])
-    funcLuaMenuCommand(1273612389 --[[CMND_CLOSE_LAYER]], 3905678584)
-    funcLuaMenuCommand(1273612389 --[[CMND_CLOSE_LAYER]], 139522149)
+    funcLuaMenuCommand(VRFW.commands.LAYER_VISIBLE_ALL, VRFW.name_ids.mainmenu01_06_base_button_guide, false)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER_ARRAY, VRFW.name_ids.rpg00_05_menu_button_guide)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER_ARRAY, 9396745 --[[mainmenu01_07_button_guide]])
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER, VRFW.name_ids.vsroute00_03_area_name_plate)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER, VRFW.name_ids.vsroute02_03_gametitle)
     n7 = vrfw_rch_d
     n8 = 0
     n25 = vrfw_rch_g
-    funcLuaCommand(2565779025, 2437536560, n25)
-    funcLuaCommand(2565779025, 2950461036, n7)
-    funcLuaCommand(2565779025, 808875126, 0)
-    funcLuaCommand(2565779025, 514031480, 0)
-    funcLuaCommand(667984508 --[[CMND_SET_TEMP_BYTE_FLAG]], 3576447329, n8)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 2437536560, n25)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 2950461036, n7)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 808875126, 0)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 514031480, 0)
+    funcLuaCommand(VRFW.commands.SET_TEMP_BYTE_FLAG, 3576447329, n8)
     flag16 = true
     if n21 ~= 2 then
       n21 = 3

@@ -16,17 +16,30 @@ local Records = S and require("hissatsu_levels/records")
 -- the first answer of a command while the levels are off
 local NOT_READY = -2
 local EVOLUTION_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_evolution"
+local POWER_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_power"
 local RECAST_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_recast"
+local TP_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_tp"
+local BARRIER_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_barrier"
+local NO_PASSIVE_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_no_passive"
 
 -- the working pieces, nil while the levels are off
-local Grades, Levels, Banner, Sync = nil, nil, nil, nil
+local Grades, Levels, Banner, Sync, Powers = nil, nil, nil, nil, nil
 
--- the sentence of text key `key` with {1} = v ("" when the key has no text)
+-- the sentence of text key `key` with {1} = `v`, a number or its text ("" when the key has no text)
 local function level_text(key, v)
   local ok, s = pcall(VRFW.text, key)
   if not ok or type(s) ~= "string" then return "" end
-  local shown = type(v) == "number" and string.format("%g", v) or tostring(v)
-  return VRFW.text_fold.fill_template(s, shown)
+  if type(v) == "number" then v = string.format("%g", v) end
+  return v and VRFW.text_fold.fill_template(s, v) or s
+end
+
+-- How much `now` is above `base` in whole percent, signed: "+2", "−3" (a minus sign), "±0" when it rounds to the same.
+local function percent_change(now, base)
+  if base == nil or base <= 0 then return nil end
+  local share = (now - base) / base * 100
+  local whole = math.floor(math.abs(share) + 0.5)
+  if whole == 0 then return "±0" end
+  return (share > 0 and "+" or "−") .. tostring(whole)
 end
 
 -- CMND_VICTORYROADDELUXE_HISSATSU_USES(chara, move) -> uses, grade, uses of the next grade
@@ -36,7 +49,8 @@ function VictoryRoadDeluxe.HissatsuLevels.Uses(hdl, skill)
 end
 
 --- [[VRFW.Share.MemberInfo]] provider (exported, Features/TechniqueRules/share_member_info.toml): the levels of card `hdl`'s
---- moves for a team file, { { move, grade, uses[, key] } }; nil when none or while the levels are off. Never written back.
+--- moves for a team file, { { move, grade, uses[, key][, power] } }; nil when none or while the levels are off. Never
+--- written back.
 function VictoryRoadDeluxe.MoveLevels(hdl)
   if not Levels then return nil end
   return Levels.of_card(hdl)
@@ -49,24 +63,24 @@ function VictoryRoadDeluxe.HissatsuLevels.Banner(skill)
   return true, g
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS() -> raise item, last grade item, last grade by use, last grade
-function VictoryRoadDeluxe.HissatsuLevels.Items()
-  if not Grades then return 0, 0, 0, 0 end
-  return S.raise_item, S.last_grade_item, Grades.use_cap(), S.rank_max
+-- CMND_VICTORYROADDELUXE_HISSATSU_LAST_GRADE(move) -> the last grade of the move, 0 = it has none
+function VictoryRoadDeluxe.HissatsuLevels.LastGrade(move)
+  move = u32(tonumber(move) or 0)
+  return Grades and Records.levelable(move) and Grades.top(move) or 0
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, item, apply) -> answer, old grade, new grade, items it takes,
--- the move's uses before
-function VictoryRoadDeluxe.HissatsuLevels.UseItem(hdl, skill, item, apply)
-  if not Levels then return NOT_READY, 0, 0, 0, 0 end
-  return Levels.use_item(hdl, skill, item, apply)
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, apply) -> answer, old grade, new grade, the item, how many it
+-- takes, the move's uses before
+function VictoryRoadDeluxe.HissatsuLevels.UseItem(hdl, skill, apply)
+  if not Levels then return NOT_READY, 0, 0, 0, 0, 0 end
+  return Levels.use_item(hdl, skill, apply)
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(item, grade[, uses]) -> answer, new grade, items it takes: what the item
--- does to a move at that grade with that many uses (none: the grade's threshold)
-function VictoryRoadDeluxe.HissatsuLevels.ItemAt(item, grade, uses)
-  if not Levels then return NOT_READY, 0, 0 end
-  return Levels.item_target(u32(tonumber(item) or 0), tonumber(grade) or 0, tonumber(uses))
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(move, grade[, uses]) -> answer, new grade, the item, how many it takes:
+-- what takes the move from that grade with that many uses (none: the uses of the grade) to the next one
+function VictoryRoadDeluxe.HissatsuLevels.ItemAt(move, grade, uses)
+  if not Levels then return NOT_READY, 0, 0, 0 end
+  return Levels.next_item(u32(tonumber(move) or 0), tonumber(grade) or 0, tonumber(uses))
 end
 
 -- CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR(grade) -> r, g, b 0..255, nil when none is declared
@@ -79,42 +93,89 @@ function VictoryRoadDeluxe.HissatsuLevels.GradeColor(grade)
   return tonumber(r, 16), tonumber(g, 16), tonumber(b, 16)
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, kind, value, text, shown, item, cost } },
--- lowest level first (level = grade, 0..5); kind "recast" (the recast growth in percent) or "cutin" (from that grade on
--- the move plays move `value`'s cut-in); on the recast row, item = the level item that gives that grade and cost = how
--- many of it the level-up takes from the grade before's threshold (levels.lua item_of / item_cost; the skill board
--- spends only the uses a move still misses)
+-- The sentences of the passives move `move` has at grade `grade`, one per line ("" = none).
+local function passive_text(move, grade)
+  local parts = {}
+  for _, key in ipairs(VRFW.rule_texts(move, grade)) do
+    local ok, sentence = pcall(VRFW.text, key)
+    if ok and type(sentence) == "string" and sentence ~= "" then parts[#parts + 1] = sentence end
+  end
+  return table.concat(parts, "\n")
+end
+
+-- What a move has at grade `now` that it has not at the one before (`before`): the sentences with the final values,
+-- the recast as its change from the first grade's (`first`, owner 2026-12-15: «Recarga +2 %»). The power only where
+-- the file of the move names it: the others grow as the game does it.
+local function changes(now, before, first)
+  local out = {}
+  if now.writes.power then out[#out + 1] = level_text(POWER_TEXT, now.power) end
+  local recast = now.recast ~= before.recast and percent_change(now.recast, first.recast) or nil
+  if recast ~= nil then out[#out + 1] = level_text(RECAST_TEXT, recast) end
+  if now.tp ~= before.tp then out[#out + 1] = level_text(TP_TEXT, now.tp) end
+  if now.barrier_damage ~= before.barrier_damage then out[#out + 1] = level_text(BARRIER_TEXT, now.barrier_damage) end
+  return out
+end
+
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, item, cost, texts = { … } } }, lowest
+-- level first (level = grade, 1 to the move's last one): the item that gives the grade (0 = only uses do) and how many of
+-- it the level-up takes from the uses of the grade before (levels.lua item_cost; the skill board spends only the uses a
+-- move still misses); texts = what the move has from that grade on, with its final values: power, recast (as a percent
+-- of the first grade's), TP cost, barrier damage, its passive when it changes, and the cut-in of an evolution
 function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
   move = u32(tonumber(move) or 0)
   local out = { count = 0 }
-  if not Grades or not Records.levelable(move) then return out end
+  local states = Grades and Records.levelable(move) and VRFW.technique_grades.of(move) or nil
+  if not states then return out end
   local evolutions = {}
-  for _, e in ipairs(VRFW.hissatsu_evolutions.of(move)) do evolutions[e.rank] = e.plays end
-  for grade = 1, Grades.top() do
-    local level = grade
-    local pct = Grades.recast_percent(grade)
-    out.count = out.count + 1
-    out[out.count] = { level = level, kind = "recast", value = pct, text = level_text(RECAST_TEXT, pct),
-      shown = string.format("+%g %%", pct), item = Levels.item_of(grade), cost = Levels.item_cost(grade) }
-    if evolutions[grade] then
-      out.count = out.count + 1
-      out[out.count] = { level = level, kind = "cutin", value = evolutions[grade], text = level_text(EVOLUTION_TEXT, "") }
-    end
+  for _, e in ipairs(VRFW.hissatsu_evolutions.of(move)) do evolutions[e.rank] = true end
+  local passive = passive_text(move, 0)
+  for grade = 1, Grades.top(move) do
+    local texts = changes(states[grade], states[grade - 1], states[0])
+    local now = passive_text(move, grade)
+    if now ~= passive then texts[#texts + 1] = now ~= "" and now or level_text(NO_PASSIVE_TEXT) end
+    passive = now
+    if evolutions[grade] then texts[#texts + 1] = level_text(EVOLUTION_TEXT) end
+    out.count = grade
+    out[grade] = { level = grade, item = Grades.item_of(move, grade), cost = Levels.item_cost(move, grade), texts = texts }
   end
   return out
 end
 
--- CMND_VICTORYROADDELUXE_MOVE_RECAST(move[, chara]) -> the move's recast in seconds, 0 when it has none: without `chara`
--- the base recast (skill_config recastTime); with it, the recast at that player's stored grade (the base plus the
--- grades' recast growth, Grades.recast, what a match gives him), the base while the levels are off
-function VictoryRoadDeluxe.HissatsuLevels.MoveRecast(move, chara)
-  if not Records then return 0 end
-  local base = Records.base_recast(move) or 0
-  if base <= 0 or chara == nil or chara == 0 or not Levels then return base end
-  local _, grade = Levels.uses(chara, move)
-  grade = tonumber(grade) or 0
-  if grade <= 0 then return base end
-  return Grades.recast(base, grade)
+-- CMND_VICTORYROADDELUXE_MOVE_VALUES(move[, chara]) -> the move's recast in seconds (0 = none) and its TP cost (nil =
+-- unknown): at its first grade, or with `chara` at the grade he has it
+function VictoryRoadDeluxe.HissatsuLevels.MoveValues(move, chara)
+  if not Levels then return 0, nil end
+  move = u32(tonumber(move) or 0)
+  local grade = 0
+  if chara ~= nil and chara ~= 0 then grade = select(2, Levels.uses(chara, move)) end
+  local state = Grades.at(move, math.max(0, grade))
+  return state.recast or 0, state.tp
+end
+
+-- CMND_VICTORYROADDELUXE_HISSATSU_POWER(chara, move[, power]) -> answer, chosen power (0 = none), at the last grade,
+-- the choices "40;50;…", each choice's tension squares "1;1;…" ("" when the tension bar is unknown): with `power`
+-- (0 = none) chooses it first; answer 0 = ok (Powers.ANSWER). Then the chosen power as it plays for him at the last grade
+-- (0 = none) and each choice's, "360;450;…"
+function VictoryRoadDeluxe.HissatsuLevels.Power(hdl, skill, power)
+  if not Powers then return NOT_READY, 0, false, "", "", 0, "" end
+  local answer = 0
+  if power ~= nil then answer = Powers.choose(hdl, skill, power) end
+  local n, last = Powers.chosen(hdl, skill)
+  return answer, n, last, table.concat(S.power_choices, ";"), Powers.squares_text(), n > 0 and Powers.grown(hdl, n) or 0,
+    Powers.grown_text(hdl)
+end
+
+-- CMND_VICTORYROADDELUXE_HISSATSU_POWERS(chara[, powers "MOVE=N;…"]) -> true, the chosen powers "MOVE=N;…" | false,
+-- reason: a card build reads and writes them (with `powers`, they become those first)
+function VictoryRoadDeluxe.HissatsuLevels.Powers(hdl, text)
+  if not Powers then return false, "off" end
+  if text ~= nil then
+    local changed, why = Powers.set_card(hdl, text)
+    if not changed then return false, why end
+  end
+  local now = Powers.of_card(hdl)
+  if now == nil then return false, "no_record" end
+  return true, now
 end
 
 -- CMND_SET_SKILL (after): the player's saved list takes the stored grades
@@ -125,6 +186,7 @@ end
 
 -- loads the working pieces and listens to the game
 local function start()
+  VRFW.technique_grades.set_general(S.general)
   local Store = require("hissatsu_levels/store")
   local Rules = require("hissatsu_levels/rules")
   Grades = require("hissatsu_levels/grades")
@@ -132,8 +194,11 @@ local function start()
   Sync = require("hissatsu_levels/sync")
   Levels = require("hissatsu_levels/levels")
   local TopMoves = require("hissatsu_levels/top_moves")
+  Powers = require("hissatsu_levels/powers")
 
   VRFW.on("match:hissatsu_performed", Levels.on_performed)
+  VRFW.on("match:move_power", Powers.on_power)
+  VRFW.on("match:tension_pay:skill", Powers.on_pay)
   VRFW.on("match:hissatsu_result", Levels.on_result)
   VRFW.on("hook:VictoryRoadDeluxe.BuildSkillList:post", Sync.on_build)
   VRFW.on("hook:VictoryRoadDeluxe.MatchSkillInstall:post", Sync.on_install)
@@ -164,8 +229,8 @@ local function start()
     Store.on_save()
     return nil
   end)
-  info(string.format("on: levels by use (performed or won, by family) up to +%d, last grade +%d by item; uses count nothing in [%s] and while [%s]; last grade in a match while [%s]",
-    Grades.use_cap(), S.rank_max, Rules.describe("no_rank_up_modes"), Rules.describe("no_rank_up_states"), Rules.describe("max_grade_states")))
+  info(string.format("on: levels by use (performed or won, by family) and by item up to +%d; uses count nothing in [%s] and while [%s]; last grade in a match while [%s]",
+    S.rank_max, Rules.describe("no_rank_up_modes"), Rules.describe("no_rank_up_states"), Rules.describe("max_grade_states")))
 end
 
 if not S then

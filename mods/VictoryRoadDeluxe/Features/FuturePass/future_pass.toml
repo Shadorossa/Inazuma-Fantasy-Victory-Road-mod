@@ -1,0 +1,14 @@
+type = "VRFW.Match.FuturePass"
+# The future pass (row future_pass, docs/framework/future-pass.md): while the user's pass flies to a teammate, the pass
+# button stores that teammate's next pass, played at first touch. A tap = to the teammate in the stick's direction, a
+# hold = to the space that way; one pass is stored, a new press replaces it. Offline matches only. The numbers are the
+# [config.future_pass] table of options.toml.
+
+[[add]]
+id = "future_pass"
+option = "future_pass"
+tunables = "future_pass"
+press = "CMD_PASS_01"
+held = "CMD_PASS_HOLD_01"
+# B (nothing to do while the own pass flies) and the two kick buttons: the user wants something else now
+cancel = ["CMD_ZONE_ACTION", "CMD_KICK_01", "CMD_KICK_02"]

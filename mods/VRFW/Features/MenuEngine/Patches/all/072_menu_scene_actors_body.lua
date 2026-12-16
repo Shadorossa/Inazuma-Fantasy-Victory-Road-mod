@@ -16,6 +16,10 @@ function VRFW.menu_scene_actors.new(HERE)
     CREATE = VRFW.commands.CREATE_SCN_CHARA,
     KIT_CREATE = 3201418067,
                                  -- CMND_CREATE_SCN_CHARA arguments, the name's identity (14), ..., the uniform (18)
+    -- argument 15 of both creates: the chara_scale column (object +0x704, nie.exe 0x18165C0). Column 1 reads the row's
+    -- first scale, as 6 (the party-join event's value) does, but a 0 there falls back to the body's row, then 1.0;
+    -- column 6 keeps the 0, the model gets no size and the capsule build crashes (Romica Glimmerly's retail row)
+    SCALE_COLUMN = 1,
     LOOK_ID = VRFW.commands.PARAM_TO_CHARA,
     BUILDING = 72150831,         -- (handle) -> true while the character is still being built
     FADE = 2558183053,
@@ -166,7 +170,7 @@ function VRFW.menu_scene_actors.new(HERE)
           kit = worn
         end
       end
-      h = F(A.KIT_CREATE, g.base, st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, identity, 6, false, 255, kit,
+      h = F(A.KIT_CREATE, g.base, st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, identity, A.SCALE_COLUMN, false, 255, kit,
         0xFFFF, flags, false, 0, 0, false, false, true, own_costume)
       how = "kit " .. Hex(kit) .. " flags " .. flags .. (own_costume and " own costume first" or "")
     end
@@ -175,7 +179,7 @@ function VRFW.menu_scene_actors.new(HERE)
       local look = F(A.LOOK_ID, g.base, false)
       if look ~= nil and look ~= g.base then tries[#tries + 1] = { "look id", look } end
       for _, t in ipairs(tries) do
-        h = F(A.CREATE, t[2], st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, 0, 6)
+        h = F(A.CREATE, t[2], st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, 0, A.SCALE_COLUMN)
         how = t[1] .. (kit ~= 0 and " (the kit create gave nothing)" or "")
         if type(h) == "number" and h ~= 0 then break end
       end

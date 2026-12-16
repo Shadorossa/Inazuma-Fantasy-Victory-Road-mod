@@ -132,14 +132,11 @@ local function start()
         if r.sub_tab[sub] == nil then r.sub_tab[sub] = k end
       end
     end
-    if #r.tabs < 2 then
-      warn(string.format("shop %s: one tab declared for game tab %d: nothing to split", s, r.split))
-    else
-      local id = s:match("^%s*0[xX]%x+%s*$") and D.id_of(s) or nil
-      if id then BY_ID[id] = r else BY_KEY[s] = r end
-      SPLIT_SLOTS[u32(r.split)] = true
-      n = n + 1
-    end
+    -- one tab alone: the game tab keeps its place and its rows, with the declared icon and title
+    local id = s:match("^%s*0[xX]%x+%s*$") and D.id_of(s) or nil
+    if id then BY_ID[id] = r else BY_KEY[s] = r end
+    SPLIT_SLOTS[u32(r.split)] = true
+    n = n + 1
   end
   if n == 0 then
     info("off: no mod declares split shop tabs: the shops keep the game's tabs")

@@ -13,7 +13,7 @@ if VictoryRoadDeluxe.own_passive_page == nil then
     -- bar's text, the effect text, the state animation (frame 2 = an open slot) and the effect icon's slot.
     CONTENT = VRFW.crc32("_pos_base01"),
     EMPTY = VRFW.name_ids._pos_blank01,           -- _pos_blank01
-    TITLE = 4098766424,
+    TITLE = VRFW.name_ids._text_sixth01,
     EFFECT = VRFW.crc32("_text_flavor01"),
     STATE_ANIME = VRFW.crc32("lock"),
     OPEN_FRAME = 2,

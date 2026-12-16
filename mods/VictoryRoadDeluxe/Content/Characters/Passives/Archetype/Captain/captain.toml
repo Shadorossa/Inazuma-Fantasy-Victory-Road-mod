@@ -1,0 +1,64 @@
+type = "VRFW.Character.Archetype"
+# «Capitán»: the team that follows its captain.
+
+[[add]]
+id = "Captain"
+label = {
+  en = "Captain",
+  es = "Capitán",
+  fr = "Capitaine",
+  de = "Kapitän",
+  it = "Capitano",
+  pt = "Capitão",
+  ja = "キャプテン",
+  zh_hans = "队长",
+  zh_hant = "隊長",
+}
+description = {
+  en = "A team built around its captain: the better the captain plays,\nthe stronger everyone near becomes.",
+  es = "Un equipo hecho en torno a su capitán: cuanto mejor juega,\nmás fuertes son los que tiene cerca.",
+  fr = "Une équipe bâtie autour de son capitaine : mieux il joue,\nplus ceux qui l'entourent sont forts.",
+  de = "Ein Team rund um seinen Kapitän: Je besser er spielt,\ndesto stärker werden alle in seiner Nähe.",
+  it = "Una squadra costruita intorno al capitano: meglio gioca,\npiù forte è chi gli sta vicino.",
+  pt = "Um time feito em torno do capitão: quanto melhor ele joga,\nmais fortes ficam os que estão perto.",
+  ja = "キャプテンを中心に戦うチーム。\nキャプテンが活躍するほど、まわりの仲間も強くなる。",
+  zh_hans = "以队长为核心的队伍。\n队长表现越好，身边的队友就越强。",
+  zh_hant = "以隊長為核心的隊伍。\n隊長表現越好，身邊的隊友就越強。",
+}
+up = [
+  { charge = "+1", on = { event = "VR.Event.Duel_Won", by = "captain", self = true } },
+  { charge = "+2", on = { event = "VR.Event.Goal", by = "captain", self = true } },
+]
+down = { charge = "-3", on = { event = "VR.Event.Card_Shown", by = "captain", self = true } }
+per_level = { all_stats = "+4%", to = "captain" }
+
+[add.passive.Duel_Tension]
+effects = { tension = "+8", on = { event = "VR.Event.Duel_Won", by = "captain", self = true } }
+icon = "icon_teambuff38"
+adds_up = false
+
+[add.passive.Captain_Goal]
+effects = { shot_power = "+12%", on = { event = "VR.Event.Goal", by = "captain", self = true }, stack = { max = 1, seconds = 30 }, to = "team" }
+icon = "icon_teambuff30"
+max_percent = 60
+
+# he plays within ten metres of the captain
+[add.passive.At_His_Side]
+effects = { duel_power = "+1.5%", per = { archetype = "VictoryRoadDeluxe.Archetype.Captain" }, if = { on_pitch = { who = "captain", metres = 10 } } }
+icon = "icon_teambuff30"
+text = {
+  en = "For each rank, within 10 m of a Captain:\\nAT and DF [CPASSIVE01]+1.5%[C]",
+  es = "Por cada rango, a menos de 10 m de un Capitán:\\nAT y DF [CPASSIVE01]+1,5 %[C]",
+  fr = "Par rang, à moins de 10 m d'un Capitaine :\\nAT et DF [CPASSIVE01]+1,5 %[C]",
+  de = "Pro Rang, höchstens 10 m von einem Kapitän:\\nAT und DF [CPASSIVE01]+1,5 %[C]",
+  it = "Per ogni grado, entro 10 m da un Capitano:\\nAT e DF [CPASSIVE01]+1,5%[C]",
+  pt = "Por nível, a menos de 10 m de um Capitão:\\nAT e DF [CPASSIVE01]+1,5%[C]",
+  ja = "ランクごとに、キャプテンから10m以内で\\nATとDF[CPASSIVE01]+1.5％[C]",
+  zh_hans = "每级，在队长10米以内时：\\nAT和DF[CPASSIVE01]+1.5%[C]",
+  zh_hant = "每級，在隊長10公尺以內時：\\nAT和DF[CPASSIVE01]+1.5%[C]",
+}
+
+[add.passive.Captain_Recast]
+effects = { recast_time = "-12%", to = "captain" }
+icon = "icon_teambuff18"
+max_percent = 60

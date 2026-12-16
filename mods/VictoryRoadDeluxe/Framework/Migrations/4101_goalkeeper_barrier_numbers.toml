@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The Goalkeeper Barrier is a second bar beside the keeper's (owner 2026-12-14) and its [config.goalkeeper_barrier] has
+# other numbers: a player's config.toml overrides of the old ones mean nothing in the new one, so they go. The row keeps
+# its value.
+number = 4101
+id = "VictoryRoadDeluxe.goalkeeper_barrier_numbers"
+description = "The Goalkeeper Barrier's old numbers leave the player's config"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.goalkeeper_barrier"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.goalkeeper_barrier"

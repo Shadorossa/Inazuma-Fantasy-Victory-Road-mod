@@ -63,11 +63,9 @@ do
   local T = {
     screen = "soccer_team_dock_menu",
     LIST = 1242687117,       -- -> the templates that hold a team ("1,2,..."), their count
-    USE = 2519165795,         -- (template, owner, 1 = online squad) -> team set; nil, refusal code
     MENU = 1943806982,       -- (1 = the dock opened, 0 = it closed) -> ready
     OWNER = "team_dock",
-    STEPS = { [2053629800] = -1, [3033167124] = 1 },   -- its direction argument: left, right
-    WALK_RIGHT = 3033167124,
+    WALK_RIGHT = 3033167124,                           -- the direction argument of a jump and of a redraw
     DOCK_NUMBER = 1308042914,        -- team01_05_team_dock_no
     NUMBER_PRIMITIVES = { 409314241, 2171400827 },     -- its number: plain, active team
     PLAY_SOUND = 1917805374,
@@ -94,10 +92,7 @@ do
 
   -- the stored templates can be walked: the player's own offline docks and a save that has them
   local function ready()
-    if VRFW.team_dock.is_owned() or VRFW.team_dock.online() then
-      return false
-    end
-    local count = BasicQOL.template_bank.count()
+    local count = BasicQOL.template_walk.count()
     if count == nil then
       return false
     end
@@ -223,7 +218,8 @@ do
   end})
 
   VRFW.host.on(T.screen, "OnFunction", {id = "BasicQOL.team_templates.walk", phase = "around", fn = function(retail, id, direction, ...)
-    local step = id == VRFW.menu_keys.NEXT_DOCK and T.STEPS[direction] or nil
+    local W = BasicQOL.template_walk
+    local step = W.step(id, direction)
     local jump = step ~= nil and T.jump or nil
     local redraw = step ~= nil and T.redraw == true
     if step ~= nil then
@@ -244,27 +240,15 @@ do
       end
       return tracked(retail, id, direction, ...)
     end
+    local function set_shown(set) L.n5 = set end
     -- a redraw mounts nothing: retail steps back onto the shown dock and draws it again
     if redraw then
       VRFW.team_dock.emit("page_changing")
-      L.n5 = L.n5 - step
-      local results = table.pack(retail(id, direction, ...))
-      VRFW.team_dock.emit("page_changed")
-      return table.unpack(results, 1, results.n)
+      return W.draw(L.n5, step, set_shown, retail, id, direction, ...)
     end
     -- the template bank jumps straight to its pick; L1 / R1 step to the next or the previous template
-    local template = jump or (shown - 1 + step) % T.count + 1
-    VRFW.team_dock.emit("page_changing")
-    local team_set, code = VRFW.host.command(T.USE, template, T.OWNER, 0)
-    if type(team_set) ~= "number" then
-      BasicQOL.template_bank.refuse(template, code, T.MENU_ID)
-      return
-    end
-    -- retail steps one dock from the shown one and redraws the screen: it starts one dock before the template's
-    L.n5 = team_set - step
-    local results = table.pack(retail(id, direction, ...))
-    VRFW.team_dock.emit("page_changed")
-    return table.unpack(results, 1, results.n)
+    return W.show({owner = T.OWNER, menu = T.MENU_ID, step = step, set_shown = set_shown},
+      jump or W.beside(shown, step, T.count), retail, id, direction, ...)
   end})
 
   VRFW.host.on(T.screen, "OnEnter", {id = "BasicQOL.team_templates.flow", phase = "around", fn = tracked})

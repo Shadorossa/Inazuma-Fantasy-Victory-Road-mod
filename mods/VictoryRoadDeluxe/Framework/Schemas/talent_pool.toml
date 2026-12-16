@@ -14,12 +14,15 @@ doc = {
 
 [add.entry.Rarity]
 entry_table = "rarity"
-key = { type = "string", required = true, doc = "a rarity of the talents, in order: the n-th takes the n-th talent price ([config.inarogue.run] talent_price) and weight" }
+id = { type = "string", required = true, doc = "a rarity of the talents, in order: the n-th takes the n-th talent price ([config.inarogue.run] talent_price) and weight" }
+name = { type = "text", required = true, doc = "what its card says" }
 
 # the main entry, written [[add]]: named like the type's last word
 [add.entry.TalentPool]
 entry_table = "talent"
-key = { type = "string", required = true }
+id = { type = "string", required = true, doc = "saves keep it: never change one" }
+name = { type = "text", required = true }
+description = { type = "text", required = true }
 rarity = { type = "string", required = true }
 passive = { type = "string", ref = "passive", required = true }
 sources = { type = "strings", required = true }

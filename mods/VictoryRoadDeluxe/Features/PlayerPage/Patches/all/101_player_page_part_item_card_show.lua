@@ -13,14 +13,14 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
         return
       end
       if IC.text_on_icons then
-        Cmd(C.TEXT_VIS, IC.layer, 3138144965 --[[_text_parameter01]], false, 0)
+        Cmd(C.TEXT_VIS, IC.layer, VRFW.name_ids._text_parameter01, false, 0)
         G.try("item_card_page_icons")
         return
       end
       local body = G.icPages[G.icPage] or G.icBonus
-      Cmd(C.SET_TEXT, IC.layer, 3138144965 --[[_text_parameter01]], body, 0)
+      Cmd(C.SET_TEXT, IC.layer, VRFW.name_ids._text_parameter01, body, 0)
       -- The text node only on a page that writes in it (the game's bonus line never shows under the effect page).
-      Cmd(C.TEXT_VIS, IC.layer, 3138144965 --[[_text_parameter01]], body ~= "", 0)
+      Cmd(C.TEXT_VIS, IC.layer, VRFW.name_ids._text_parameter01, body ~= "", 0)
       G.try("item_card_page_icons")
     end
 
@@ -36,9 +36,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
       end
       local dir
       if IC.pager ~= nil and IC.pager.style == "ycycle" then
-        dir = Pressed(3421673595 --[[CMD_FUNC3]]) and 1 or 0
+        dir = Pressed(VRFW.name_ids.CMD_FUNC3) and 1 or 0
       else
-        dir = (Pressed(1970176280 --[[CMD_FUNCL2]]) and -1) or (Pressed(2704260807 --[[CMD_FUNCR2]]) and 1) or 0
+        dir = (Pressed(VRFW.name_ids.CMD_FUNCL2) and -1) or (Pressed(VRFW.name_ids.CMD_FUNCR2) and 1) or 0
       end
       if dir ~= 0 then
         G.item_card_turn_page(dir)
@@ -53,7 +53,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
     -- One page back (-1) or forward (1), wrapping, with the game's page switch sound.
     function G.item_card_turn_page(dir)
       G.icPage = (G.icPage - 1 + dir) % #G.icPages + 1
-      VRFW.host.command(1917805374 --[[CMND_SND_PLAY_SE]], 1228648509 --[[sy0027]])
+      VRFW.host.command(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0027)
       G.item_card()
       G.item_card_text()
     end
@@ -113,7 +113,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
 
     -- The equip slot 1..4 of an item by its category (nil: not equipment).
     function G.item_card_slot(item)
-      local category = VRFW.host.command(1883585771 --[[CMND_GET_ITEM_PARAM]], item, IC.item_param_category)
+      local category = VRFW.host.command(VRFW.commands.GET_ITEM_PARAM, item, IC.item_param_category)
       return IC.set_icons.slot_of_category[tonumber(category) or 0]
     end
 
@@ -126,7 +126,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
       G.icShown = item
       G.icWornSwap = base ~= nil and {from = base ~= 0 and base or nil, to = item} or nil
       if IC.prio_above_card and Exists(IC.layer) then
-        G.icPrioBase = tonumber((VRFW.host.menu_command(1018283794 --[[CMND_GET_DRAW_PRIORITY]], IC.layer, 0))) or G.icPrioBase
+        G.icPrioBase = tonumber((VRFW.host.menu_command(VRFW.commands.GET_DRAW_PRIORITY, IC.layer, 0))) or G.icPrioBase
       end
       if G.item_card_on() then
         G.try("item_card_pages", item)          -- after the fill: G.icBonus is the item's bonus row
@@ -142,7 +142,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_show(E)
     function G.item_card_hide()
       G.icPages, G.icShown, G.icWornSwap = {}, nil, nil
       if IC.text_on_icons and Exists(IC.layer) and Opened(IC.layer, 0) == true then
-        Cmd(C.TEXT_VIS, IC.layer, 3138144965 --[[_text_parameter01]], true, 0)   -- another item: the game's own line
+        Cmd(C.TEXT_VIS, IC.layer, VRFW.name_ids._text_parameter01, true, 0)   -- another item: the game's own line
       end
       if IC.rows ~= false then
         G.try("item_card_rows", nil)

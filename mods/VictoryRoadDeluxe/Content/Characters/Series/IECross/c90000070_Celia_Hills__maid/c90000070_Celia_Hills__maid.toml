@@ -1,0 +1,60 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Celia Hills in the maid outfit of Inazuma Eleven Cross: the Cross head c90000070 (with the headdress) and the maid outfit of the
+# game, Meina Maiden's u11801090, which is the mesh Cross dresses her in (its u90000060). Her names and voice are Celia's.
+# team_2: the Cross team of the player bank; team_3: her team of origin.
+# flag_38: the card she copies is a manager's; this one plays.
+[[add]]
+id = "Celia_Hills_Maid"
+template = "VR.Character.Celia_Hills@IE1"
+tags = ["trickster", "brain"]
+
+[add.base]
+team = "cross_raimon_belong_team"
+team_2 = "cross_belong_team"
+team_3 = "the_team_1_of_c02024740"
+
+[add.model]
+clothes = "u11801090"
+shoes = 0
+colours = { hair = "#565562", face = "#FEC19B", iris = "#5A6A5F", skin = "#FEC19B", zones = { face = "c90000070_face.png", hair = "c90000070_hair.png" } }
+
+# stats: Celia's of Inazuma Eleven with the look's shift (+8 control, +8 agility, -8 kick, -8 physical)
+[add.param]
+element = "wind"
+position = "mf"
+sub_position = "df"
+growth_pattern = "specialist"
+flag_38 = 0
+rank = 0
+stats = { kick = 249, control = 235, technique = 251, pressure = 223, physical = 157, intelligence = 231, agility = 194, stamina = 186 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Ribbon_Shower" = 1,
+  "VR.Technique.Snow_Angel" = 13,
+  "VR.Technique.Water_Veil" = 20,
+  "VR.Technique.Vac_Attack" = 30,
+  "VR.Technique.Shiny_Feathers" = 38,
+  "VR.Technique.Bubble_Trouble" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Leap_Of_Joy"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Leap_Of_Joy"
+
+# Spring Cleaning: each block she wins: her dribble power +4 % for 60 s (max 3)
+[add.passive]
+name = {
+  en = "Spring Cleaning",
+  es = "Limpieza a fondo",
+  fr = "Grand ménage",
+  de = "Frühjahrsputz",
+  it = "Pulizie di primavera",
+  pt = "Faxina completa",
+  ja = "ピカピカ大掃除",
+  zh_hans = "大扫除",
+  zh_hant = "大掃除",
+}
+effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

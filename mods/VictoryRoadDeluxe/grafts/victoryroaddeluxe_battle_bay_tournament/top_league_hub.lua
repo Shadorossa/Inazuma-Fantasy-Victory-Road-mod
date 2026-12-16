@@ -277,7 +277,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_guide(on)
   local G = VictoryRoadDeluxe.battle_bay_tournament.HUB.GUIDE
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, G, 0, true)
   VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, {
-    {text = 1847312674 --[[Accept]], icon = 2750714971 --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@, offset = 0},
+    {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_sim"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_sim"), command = @crc:CMD_FUNC3@, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_exit"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_back"), command = @crc:CMD_BACK@, offset = 0},
   }, {guide = G, declared = false})

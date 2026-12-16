@@ -41,6 +41,27 @@ if VRFW.screen_kit == nil then
 
   local kits = 0   -- the kits made in this script: each one waits for its textures under its own paint id
   local crest_keys = {}   -- emblem id -> its key name ("" unknown), asked once (CMND_VRFW_EMBLEM_KEY)
+  local icon_atlases = {} -- item id -> { the atlases its icon is drawn from }, asked once (CMND_VRFW_ITEM_ICON_ATLASES)
+
+  -- Runs fn() once every atlas of list `paths` from place `at` on is in (VRFW.paint.texture, wait `id`); now when all are.
+  local function with_atlases(paths, at, id, fn)
+    local path = paths[at]
+    if path == nil then return fn() end
+    VRFW.paint.texture(path, id, function() with_atlases(paths, at + 1, id, fn) end)
+  end
+
+  -- The atlases the icon of item `item` is drawn from: the game's sheet of its key, then the mod atlas that serves it.
+  local function atlases_of(item)
+    local paths = icon_atlases[item]
+    if paths == nil then
+      paths = {}
+      local sheet, own = VRFW.host.command(VRFW.commands.VRFW_ITEM_ICON_ATLASES, item)
+      if type(sheet) == "string" then paths[1] = sheet end
+      if type(own) == "string" then paths[#paths + 1] = own end
+      icon_atlases[item] = paths
+    end
+    return paths
+  end
 
   local function New(opts)
     opts = opts or {}
@@ -322,10 +343,11 @@ if VRFW.screen_kit == nil then
       return ok
     end
 
-    --- Shows the own icon of item `item` (an item id) on quad (layer, idx), centred on (x, y), w x h. The icon is asked
+    --- Shows the own icon of item `item` (an item id, of the game or of any mod) on quad (layer, idx), centred on (x, y),
+    --- w x h. The atlases it is drawn from are found from the item and loaded here: no menu lists them. The icon is asked
     --- once per quad and item, as retail asks one: at the quad's setup (now when it is set up) the quad gets the plain
-    --- blank sprite (the game puts an item icon only on a quad whose sprite is set), and once that instance finished
-    --- loading (VRFW.paint.loaded on CMND_IS_LOADING_LAYER, as retail waits) the game's item icon command; an icon
+    --- blank sprite (the game puts an item icon only on a quad whose sprite is set), and once its atlases are in and that
+    --- instance finished loading (VRFW.paint.loaded on CMND_IS_LOADING_LAYER, as retail waits) the game's item icon command; an icon
     --- asked on a still-loading instance never shows, and a sprite set again on the quad wipes the icon. A later setup asks it again; a later draw of the same item
     --- only places the quad. The quad must keep this item from draw to draw: a sprite drawn on it (K.textured_quad,
     --- K.quad, K.reset) drops the icon. The layer's object must carry the retail CMenuIconSwapComponent (VRFW's item
@@ -349,13 +371,16 @@ if VRFW.screen_kit == nil then
       VRFW.paint.on(layer, idx, icon_paint, function(l, i)
         local tex_crc, sprite_crc = VRFW.screen_art.plain("blank")
         Menu(C.SPRITE, l, tex_crc, sprite_crc, quad_slot, 0, i)
-        VRFW.paint.loaded(l, i, icon_load, function(l2, i2)
-          if Menu(VRFW.commands.SET_ITEM_ICON, l2, i2, quad_mesh, quad_slot, item) == false and not icon_refused[l2] then
-            icon_refused[l2] = true
-            Log("item icon refused on layer", VRFW.ids.hex_text(l2), "instance", i2, "item", VRFW.ids.hex_text(item),
-              ": its object lacks CMenuIconSwapComponent (use vrfw_pick_overlay, docs/framework/paint.md)")
-          end
-        end, VRFW.commands.IS_LOADING_LAYER)
+        with_atlases(atlases_of(item), 1, icon_load .. " " .. k, function()
+          if icons[k] == nil or icons[k][3] ~= item then return end   -- the quad shows something else by now
+          VRFW.paint.loaded(l, i, icon_load, function(l2, i2)
+            if Menu(VRFW.commands.SET_ITEM_ICON, l2, i2, quad_mesh, quad_slot, item) == false and not icon_refused[l2] then
+              icon_refused[l2] = true
+              Log("item icon refused on layer", VRFW.ids.hex_text(l2), "instance", i2, "item", VRFW.ids.hex_text(item),
+                ": its object lacks CMenuIconSwapComponent (use vrfw_pick_overlay, docs/framework/paint.md)")
+            end
+          end, VRFW.commands.IS_LOADING_LAYER)
+        end)
       end)
     end
 

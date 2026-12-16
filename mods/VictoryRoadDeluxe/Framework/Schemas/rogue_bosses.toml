@@ -12,7 +12,7 @@ doc = {
   es = "Los rivales especiales y los combates de élite y de puerta de una partida, y cuándo aparecen.",
 }
 
-[add.entry.Boss]
+[add.entry.Phase]
 entry_table = "boss"
 single = true
 special_chance = { type = "number" }
@@ -42,8 +42,7 @@ special_weight = { type = "number" }
 entry_table = "ladder"
 single = true
 levels = { type = "ints" }
-template_game = { type = "string" }
-stadium = { type = "int" }
+stadium = { type = "any", doc = "the free match's stadium" }
 
 [add.entry.Tags]
 entry_table = "tags"
@@ -51,19 +50,18 @@ single = true
 boss_only = { type = "strings" }
 minor = { type = "strings" }
 
-[add.entry.Special]
+[add.entry.Boss]
 entry_table = "special"
 id = { type = "name", required = true }
 team = { type = "string", required = true, ref = "team" }
-emblem = { type = "int", required = true }
+emblem = { type = "string", doc = "its crest (none: the mode draws one)" }
 roles = { type = "strings", required = true }
 tags = { type = "strings", required = true }
 min_phase = { type = "int", required = true }
 weight = { type = "number", required = true }
 level_bonus = { type = "int" }
-rules = { type = "string", required = true }
-source = { type = "string", required = true }
-stadium = { type = "int" }
+source = { type = "string", required = true, doc = "where the team comes from, for the author" }
+stadium = { type = "any", doc = "when it is not the one of [ladder]" }
 requires_defeated = { type = "strings", doc = "row names (inarogue_boss_<special id> or a match row) that must be beaten first" }
 same_as = { type = "strings", doc = "the match rows of the same team: they count as this boss for requires_defeated and lock with it" }
 

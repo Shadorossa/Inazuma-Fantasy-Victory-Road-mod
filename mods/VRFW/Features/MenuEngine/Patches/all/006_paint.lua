@@ -22,11 +22,14 @@ if VRFW.paint == nil then
     loads = {},     -- Layer -> instance -> {ids, fns} while the wait for the textures asked on that instance runs.
     hidden_layers = {},  -- Layer -> true: its screen opens it (layer group), each instance hidden at setup unless shown.
     shows = {},     -- Layer -> instance -> true while VRFW.paint.show has that instance of a hidden layer shown.
+    unshown = {},   -- Layer -> instance -> true: VRFW.paint.show changed the instance while it was not ready (P.open).
     stale = {},     -- Layer -> instance -> true: paints added or asked again while the instance was closed since its setup.
     overlay_layers = {},  -- The VRFW.paint.overlay layers of the VM, in declaration order (crcs, each once).
   }
   -- The every-setup paints of VRFW.paint.every, as {id, setup} in the order they were added.
   local providers = {}
+  -- The paints of VRFW.paint.before_setup, as {id, fn} in the order they were added.
+  local firsts = {}
   --- VRFW.paint: paints a layer instance once it is ready and a texture once it is in. Safe at load.
   VRFW.paint = P
 
@@ -171,6 +174,17 @@ if VRFW.paint == nil then
     providers[#providers + 1] = {id = id, setup = fn}
   end
 
+  --- VRFW.paint.before_setup(id, fn): fn(layer, inst) runs at the setup of every layer instance of this script, before the script's own setup, which then draws over it: the first picture of a texture slot a mod's layout adds (one left without a picture closes the game when the instance is drawn). A new fn under the same id replaces the old one. Safe at load.
+  function P.before_setup(id, fn)
+    for _, first in ipairs(firsts) do
+      if first.id == id then
+        first.fn = fn
+        return
+      end
+    end
+    firsts[#firsts + 1] = {id = id, fn = fn}
+  end
+
   --- VRFW.paint.hidden(layers): the layers of list `layers` (crcs or names) open and close with their screen (their layer group rows keep the default flags) and start hidden: each instance is hidden at its setup unless VRFW.paint.show has it shown. For a part shown on demand that a script would otherwise open by hand (CMND_OPEN_LAYER): an instance opened outside the screen's layer group is outside its close too, and holds the closing screen for ever (docs/framework/paint.md §5). Safe at load.
   function P.hidden(layers)
     for _, layer in ipairs(layers) do
@@ -232,7 +246,24 @@ if VRFW.paint == nil then
     by_inst[inst] = on or nil
     if P.ready(layer, inst) then
       apply_shown(layer, inst, on)
+    else
+      local unshown = P.unshown[layer]
+      if unshown == nil then
+        unshown = {}
+        P.unshown[layer] = unshown
+      end
+      unshown[inst] = true
     end
+  end
+
+  --- Internal: true once, when VRFW.paint.show changed the instance while it was not ready (the mark is dropped).
+  local function take_unshown(layer, inst)
+    local unshown = P.unshown[layer]
+    if unshown == nil or unshown[inst] ~= true then
+      return false
+    end
+    unshown[inst] = nil
+    return true
   end
 
   --- VRFW.paint.shown(layer, inst): true while VRFW.paint.show has instance `inst` of `layer` shown. Safe at load.
@@ -252,6 +283,7 @@ if VRFW.paint == nil then
     end
     by_inst[inst] = true
     take_stale(layer, inst)
+    take_unshown(layer, inst)
     if P.hidden_layers[layer] then
       apply_shown(layer, inst, P.shown(layer, inst))
     end
@@ -295,7 +327,10 @@ if VRFW.paint == nil then
   --- with the board's data and move window already new, until the screen was left). It is ready again and its
   --- every-setup paints run (they decide by layer: a badge slot hidden again); its own paints run only when one was
   --- added or asked again while it was closed (a row refilled under the child menu), since what they drew before the
-  --- close is still on it. Some layers close and open again every frame with no setup (retail title_menu_2 closes
+  --- close is still on it. A VRFW.paint.hidden instance shown or hidden while it was closed takes that state now: the
+  --- engine keeps the visibility it had at the close, so a page hidden under a child menu came back drawn over the next
+  --- page and no later hide reached it, the state being already «hidden» (owner 2026-12-15, the player page's Spirit
+  --- page over the formation's moves page after the skill board). Some layers close and open again every frame with no setup (retail title_menu_2 closes
   --- title02_04_version_ps in its own OnOpenLayer on PC; the team dock its team parameter guide; owner log 2026-12-05:
   --- 58,000 opens and two log commands each in 10 minutes): those run no command here. An instance that opens before
   --- its first setup is left to that setup.
@@ -306,6 +341,9 @@ if VRFW.paint == nil then
       return
     end
     by_inst[inst] = true
+    if take_unshown(layer, inst) then
+      apply_shown(layer, inst, P.shown(layer, inst))
+    end
     for _, provider in ipairs(providers) do
       run_one(provider.id, provider.setup, layer, inst)
     end
@@ -434,6 +472,9 @@ if VRFW.paint == nil then
   -- ready again before the script's own open runs, and every close drops the instance's pending waits.
   local function install_layer_events()
     VRFW.host.wrap_once("OnSetupLayer", "VRFW.paint", function(game_setup, layer, inst, ...)
+      for _, first in ipairs(firsts) do
+        run_one(first.id, first.fn, layer, inst or 0)
+      end
       local r = table.pack(game_setup(layer, inst, ...))
       P.setup(layer, inst)
       return table.unpack(r, 1, r.n)

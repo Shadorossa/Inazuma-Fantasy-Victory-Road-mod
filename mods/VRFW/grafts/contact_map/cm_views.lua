@@ -329,12 +329,12 @@ local function UpdateTitle()
   if VIEW_ALL.on and not VRFW_ContactMapPages.direct then
     title = title .. "  [" .. Kit.text(T.VIEW_MARK) .. "]"
   end
-  funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795 --[[_text_sub_title02]], title, 0)
+  funcLuaMenuCommand(C.TEXT, L_HEADER, VRFW.name_ids._text_sub_title02, title, 0)
 end
 
 local function UpdateButtonGuide()
   if false then                     -- no "Items" on the contact map (no hint, no X / Tab)
-    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.SHOP_BTN, G_ACCEPT}, {I_FUNC2, I_ENTER}, {0, 18}, {}, {})
+    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.SHOP_BTN, G_ACCEPT}, {VRFW.menu_keys.GLYPH_FUNC2, I_ENTER}, {0, 18}, {}, {})
     funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_FUNC2, K_ENTER})
   else
     local texts, icons, sizes, keys = {G_ACCEPT}, {I_ENTER}, {18}, {K_ENTER}

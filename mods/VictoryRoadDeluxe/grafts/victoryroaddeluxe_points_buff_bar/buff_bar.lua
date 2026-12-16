@@ -2,8 +2,9 @@
 -- aura entry, bars in the points HUD look, stacked: the PE bar while his miximax runs, then the PEG bar while his PEG
 -- pool runs (the SP look for a totem). Each bar has on its left the icon of the resource it spends (PE, PEG or SP: the
 -- points HUD's own resource sprites, the look the pool's data answers); icon and bar together are as wide as the face
--- plate, flush with its left edge. While an entry's PEG or SP bar shows, its aura ring (the retail recast gauge with the
--- aura type icon on the icon's corner) is hidden: the bar stands for the running aura. The entries' players are the
+-- plate, flush with its left edge. While an entry's PE, PEG or SP bar shows, its aura ring (the retail recast gauge with
+-- the aura type icon on the icon's corner; a miximax's shows the Hiper mark) is hidden: the bar stands for the running
+-- aura. The entries' players are the
 -- menu's own aura list (the retail table UpdateAuraBuffCharaIcon fills, found through its upvalues). Icon instance i
 -- carries bar and resource icon instance i (index attach rows of the icon object, as retail carries the aura ring) on
 -- the joint _atc_points_bar01 at the bottom-left corner of the icon's face plate (Features/MatchResources/Menus/buff_bar.toml):
@@ -15,10 +16,12 @@
 -- wait from the `VRFW.xslot.change_wait` feed, full when he has none), the red right half the changed form's time left
 -- as the game hands it to its own ring (UpdateAuraActiveTimeGauge: time left over the form's time, which holds full
 -- for a form that does not drain, such as the Mix swap's permanent change). The parts live and die with their icon:
--- the game closing or hiding an icon hides its parts in the same call (OnCloseLayer, SET_LAYER_VISIBLE), and a Step
--- shows them only while the icon is open and shown, so a bar never stays on screen without its icon. Data: buff_bar.toml and the points HUD's looks.
+-- the game closing or hiding an icon hides its parts in the same call (OnCloseLayer through FollowCarrier,
+-- SET_LAYER_VISIBLE), and a Step opens and draws them only while the game has the icon open (its open and close
+-- callbacks: drawn from the icon's open answer alone, the parts were opened and drawn again after the match HUD's hide
+-- for a cut-in, owner 2026-12-15) and shown, so a bar never stays on screen without its icon. Data: buff_bar.toml and the points HUD's looks.
 @UPV@
---@lib vrfw_block_helpers.lua#WrapAfter
+--@lib vrfw_block_helpers.lua#WrapAfter,FollowCarrier
 
 -- The drawing state of one layer (one instance per aura entry): what each instance was last sent.
 local function new_part(layer)
@@ -208,8 +211,12 @@ local function setup_icon(part, instance)
   part.ready[instance] = true
 end
 
+-- Shows or hides instance `instance` of `part` when its kept state differs. A forgotten state (nil, after the game set
+-- the layer up or opened it again) is unknown, not hidden: the reopened instance keeps what it showed before, so a
+-- hide is sent too. Counting nil as hidden left a bar of the entry's previous player on screen when the game's list
+-- moved its entries along after a cut-in (owner 2026-12-15: a PEG bar over a miximax player's PE bar).
 local function set_visible(part, instance, on)
-  if (part.shown[instance] == true) ~= on then
+  if part.shown[instance] ~= on then
     part.shown[instance] = on
     menu(VRFW.commands.SET_LAYER_VISIBLE, part.layer, instance, on)
   end
@@ -317,7 +324,8 @@ local function draw_change(row, instance, slot, wait, time)
   return slot + 1
 end
 
--- The entry's aura ring hidden while `hide` (its PEG or SP bar or its change mode bar shows). The retail update shows
+-- The entry's aura ring hidden while `hide` (its PE, PEG or SP bar or its change mode bar shows: a miximax rides the
+-- hyper slot, so its ring showed the retail Hiper mark next to its PE bar, owner 2026-12-15). The retail update shows
 -- the ring again whenever it sets the entry up (a new aura, the menu's layers set up again), so a wanted hide is
 -- checked against the layer; a ring this graft hid comes back when that bar goes and the same aura still runs.
 local function draw_ring(instance, handle, hide)
@@ -451,16 +459,7 @@ local function listen_layers()
     end
   end
   local portrait = unsigned(BuffBar.L.portrait_layer)
-  local ok, why = VRFW.host.wrap_once("OnCloseLayer", "VictoryRoadDeluxe.points_buff_bar", function(previous, layer, instance, ...)
-    local result = table.pack(previous(layer, instance, ...))
-    if unsigned(layer) == portrait then
-      carrier_gone(instance)
-    end
-    return table.unpack(result, 1, result.n)
-  end, { create = true })
-  if not ok then
-    log("no OnCloseLayer wrap (" .. tostring(why) .. "): bars leave a closed icon only at the next Step")
-  end
+  BuffBar.carrier = FollowCarrier("VictoryRoadDeluxe.points_buff_bar", portrait, { on_down = carrier_gone })
   VRFW.host.hook_command(VRFW.commands.SET_LAYER_VISIBLE, function(nxt, id, layer, instance, on, ...)
     local r = table.pack(nxt(id, layer, instance, on, ...))
     if on ~= true and unsigned(layer) == portrait then
@@ -485,7 +484,7 @@ local function step_entry(all, entry, instance)
   local slot = draw_row(all.pe, instance, 0, stamina, looks.pe, L.pe_atlas, L.fill_pe)
   slot = draw_row(all.peg, instance, slot, pool, pool_look, L.atlas, pool_look and pool_look.fill_sprite)
   draw_change(all.change, instance, slot, wait, time)
-  draw_ring(instance, handle, pool ~= nil or wait ~= nil)
+  draw_ring(instance, handle, stamina ~= nil or pool ~= nil or wait ~= nil)
 end
 
 local function step()
@@ -500,9 +499,10 @@ local function step()
     return
   end
   local all = rows()
-  -- one instance of every part per aura entry of the game's list (its icon instance carries it)
+  -- one instance of every part per aura entry of the game's list (its icon instance carries it), opened and drawn only
+  -- while the game has that icon open: a part the match HUD's hide closed stays closed until the icon opens again
   for instance = 0, #entries - 1 do
-    if rows_open(all, instance) then
+    if BuffBar.carrier.up(instance) and rows_open(all, instance) then
       step_entry(all, entries[instance + 1], instance)
     end
   end

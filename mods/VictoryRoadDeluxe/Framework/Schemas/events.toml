@@ -14,7 +14,59 @@ doc = {
 
 [add.entry.Event]
 entry_table = "event"
-key = { type = "string", required = true }
-weight = { type = "int", required = true }
-choice = { type = "records", fields = { cost = { type = "table" }, give = { type = "records", fields = { kind = { type = "string" }, tier = { type = "ints" }, value = { type = "int" } } }, chance = { type = "int" }, fail = { type = "records", fields = { kind = { type = "string" }, value = { type = "int" } } } }, required = true }
+id = { type = "string", required = true, doc = "saves keep it: never change one" }
+title = { type = "text", required = true }
+text = { type = "text", required = true }
+weight = { type = "int", required = true, min = 0, doc = "0: only another event leads to it" }
 from_stage = { type = "int" }
+spaces = { type = "strings", doc = "the ids of the node kinds (Rogue/map_nodes.toml) that open it: the event space when there is none" }
+many = { type = "bool", doc = "several of its options may be taken, each once; none of them has `each_item` then" }
+
+[add.entry.Event.choice]
+type = "records"
+required = true
+
+[add.entry.Event.choice.fields]
+text = { type = "text", required = true, doc = "{1}, {2}... are the numbers of `give` and then of `fail` (of each its value, its matches and its stars), {chance} the chance, {gift} the item given by its id, {item} and {right} the item of `each_item` and the one on its right" }
+each_item = { type = "bool", doc = "the option comes once for each item held: upgrade_item, swap_item, lose_item and fuse act on that one" }
+cost = { type = "table", fields = { coins = { type = "int", min = 0 } } }
+chance = { type = "int", min = 0, max = 100, doc = "percent that `give` happens instead of `fail`" }
+
+# what the run needs for the option to show: the words of an item's `if` that ask the run
+[add.entry.Event.choice.fields.if]
+type = "table"
+doc = "the option shows only when all of it holds"
+
+[add.entry.Event.choice.fields.if.fields]
+coins = { type = "int", min = 0, doc = "at least so many coins" }
+items = { type = "int", min = 1, doc = "at least so many items" }
+wins = { type = "int", min = 0, doc = "at least so many matches won in the run" }
+item = { type = "string", doc = "the id of an item held" }
+phase = { type = "ints", doc = "from and up to which phase" }
+last_match = { type = "string", values = ["clean_sheet", "big_win", "close_win"], doc = "how the last match was won" }
+
+[add.entry.Event.choice.fields.give]
+type = "records"
+doc = "what it gives or takes"
+
+[add.entry.Event.choice.fields.give.fields]
+kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "power", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
+value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share, power and stats (below 0: lost)" }
+tier = { type = "ints", doc = "recruit: the fewest and the most stars" }
+source = { type = "string", values = ["chest", "shop", "elite", "boss"], doc = "item: the items of that place" }
+item = { type = "string", doc = "item: the id of that very item, in place of `source`" }
+matches = { type = "int", min = 1, doc = "stats: how many matches" }
+event = { type = "string", doc = "event: the id of the event the next event space opens" }
+
+[add.entry.Event.choice.fields.fail]
+type = "records"
+doc = "what it gives or takes when `chance` fails"
+
+[add.entry.Event.choice.fields.fail.fields]
+kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "power", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
+value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share, power and stats (below 0: lost)" }
+tier = { type = "ints", doc = "recruit: the fewest and the most stars" }
+source = { type = "string", values = ["chest", "shop", "elite", "boss"], doc = "item: the items of that place" }
+item = { type = "string", doc = "item: the id of that very item, in place of `source`" }
+matches = { type = "int", min = 1, doc = "stats: how many matches" }
+event = { type = "string", doc = "event: the id of the event the next event space opens" }

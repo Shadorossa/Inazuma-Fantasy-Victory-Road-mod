@@ -9,7 +9,7 @@ local M = {}
 
 local Keys = VRFW.save.card_keys
 
-local R = VRFW.passive_config.rules
+local Rules = VRFW.passive_config.rules
 
 --- Advanced: The save document's name and format version.
 M.DOCUMENT = "passive_config.json"
@@ -20,7 +20,7 @@ M.PLAYER, M.STAFF = "player", "staff"
 
 --- Advanced: The store layout of card kind `card` (rules.STAFF -> staff, any other -> player).
 function M.layout_of(card)
-  return card == R.STAFF and M.STAFF or M.PLAYER
+  return card == Rules.STAFF and M.STAFF or M.PLAYER
 end
 
 local function other(layout)
@@ -90,7 +90,7 @@ end
 
 local function empty(slots)
   if slots == nil then return true end
-  for j = 1, R.N_SLOTS do
+  for j = 1, Rules.N_SLOTS do
     if slots[j] ~= 0 then return false end
   end
   return true
@@ -109,7 +109,7 @@ end
 --- when the store changed.
 function M.set(st, hdl, param, k, id, layout)
   local key = M.key(hdl)
-  if k < 1 or k > R.N_SLOTS or not key then return false end
+  if k < 1 or k > Rules.N_SLOTS or not key then return false end
   local field = layout == M.STAFF and M.STAFF or M.PLAYER
   local e = st.players[key]
   if not e or e.param ~= param then
@@ -164,7 +164,7 @@ end
 local function ids_of(list)
   if list == nil then return nil end
   local out = {}
-  for j = 1, R.N_SLOTS do out[j] = VRFW.ids.unsigned(tonumber(list[j]) or 0) end
+  for j = 1, Rules.N_SLOTS do out[j] = VRFW.ids.unsigned(tonumber(list[j]) or 0) end
   if empty(out) then return nil end
   return out
 end
@@ -223,7 +223,7 @@ end
 
 local function same_slots(a, b)
   if a == nil or b == nil then return a == b end
-  for j = 1, R.N_SLOTS do
+  for j = 1, Rules.N_SLOTS do
     if (a[j] or 0) ~= (b[j] or 0) then return false end
   end
   return true

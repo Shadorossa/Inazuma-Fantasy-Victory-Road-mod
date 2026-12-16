@@ -25,9 +25,9 @@ if VRFW.copies == nil then
     logger(...)
   end
 
-  --- Advanced: Forgets the cached answers, the slot and the hidden counters.
+  --- Advanced: Forgets the cached answers and the slot.
   function M.reset()
-    M.state, M.slot, M.hidden = {}, nil, nil
+    M.state, M.slot = {}, nil
     if VRFW.chronicle ~= nil then
       pcall(VRFW.chronicle.reset)
     end
@@ -69,45 +69,6 @@ if VRFW.copies == nil then
     return VRFW.host.command(M.OWNED, type(key) == "string" and key or u32(key)) == true
   end
 
-  --- Internal: mesh ids of a list row's bag box (the focus animation shows them again). Never the number's
-  --- placeholder `_num_have_dmy01`: the retail row keeps it hidden, and shown it draws a white block after the number.
-  M.STOCK_MESHES = {1228576956 --[[_base_have01]], 2037408502 --[[_icon_have01]]}
-
-  --- Advanced: Hides the bag counter of a list row (owner 2026-12-06: the «E» box with the equipped count stays).
-  function M.hide_counters(layer, inst)
-    funcLuaMenuCommand(2158717427, layer, 3426045766 --[[_pos_have01]], false, inst)
-    for _, m in ipairs(M.STOCK_MESHES) do
-      pcall(funcLuaMenuCommand, VRFW.commands.SET_MESH_VISIBLE, layer, m, false, inst)
-    end
-    funcLuaMenuCommand(1233047821 --[[number visible]], layer, inst, 3334923667 --[[num_have01]], false)
-  end
-
-  --- Internal: Shows the bag counter of a list row again.
-  function M.show_counters(layer, inst)
-    funcLuaMenuCommand(2158717427, layer, 3426045766 --[[_pos_have01]], true, inst)
-    funcLuaMenuCommand(1233047821 --[[number visible]], layer, inst, 3334923667 --[[num_have01]], true)
-    for _, m in ipairs(M.STOCK_MESHES) do
-      pcall(funcLuaMenuCommand, VRFW.commands.SET_MESH_VISIBLE, layer, m, true, inst)
-    end
-  end
-
-  --- Advanced: Sets up the bag counter of a list row for `item`; answers true when it is hidden: the item is unlimited
-  --- and owned (`owned` = false keeps it, nil = owned).
-  function M.list_row(layer, inst, item, owned)
-    if owned == false or not M.unlimited(item) then
-      if M.hidden ~= nil and M.hidden[layer .. ":" .. inst] then
-        M.hidden[layer .. ":" .. inst] = nil
-        M.show_counters(layer, inst)               -- a reused instance that held an unlimited row
-      end
-      return false
-    end
-    --- Internal: set of hidden layer and instance keys.
-    M.hidden = M.hidden or {}
-    M.hidden[layer .. ":" .. inst] = true
-    M.hide_counters(layer, inst)
-    return true
-  end
-
   --- Advanced: Hooks the move list of menu `stem` (rows on layer `item_layer`, UpdateListItem(layer, instance, entry,
   --- new, owned count, equipped count, ...); the entry is the row's item id, the retail row asks ITEM_TO_SKILL with it):
   --- each row filled or reused hides its bag counter while its item is unlimited and owned (the «E» box stays), a focus
@@ -124,7 +85,8 @@ if VRFW.copies == nil then
       end
       -- owned: a copy in the bag or worn (the row's two counters)
       local owned = (tonumber(have) or 0) + (tonumber(worn) or 0) > 0
-      local hidden = M.list_row(layer, inst, item, owned)
+      local hidden = owned and M.unlimited(item)
+      VRFW.ability_list_rows.hide_counts(layer, inst, id, hidden and "bag" or nil)
       -- TEMP (owner's next log, 2026-12-06): the first row of each opening, to confirm the entry is the item id
       if not M.row_logged then
         M.row_logged = true
@@ -133,15 +95,7 @@ if VRFW.copies == nil then
       end
     end })
     VRFW.host.on(stem, "OnChangeFocus", { id = id, phase = "after", fn = function()
-      if M.hidden == nil then
-        return
-      end
-      local prefix = item_layer .. ":"
-      for key in pairs(M.hidden) do
-        if key:sub(1, #prefix) == prefix then
-          M.hide_counters(item_layer, tonumber(key:sub(#prefix + 1)))
-        end
-      end
+      VRFW.ability_list_rows.hide_again(item_layer)
     end })
   end
 

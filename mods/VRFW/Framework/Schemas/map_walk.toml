@@ -1,0 +1,22 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the walk of a map (type VRFW.Map.Walk, `<Name>.map_walk.toml` in its stadium's folder): where the player who
+# walks on a map arrives, and the doors and exits he walks into (docs/framework/map-walk.md).
+
+[[add]]
+id = "VRFW.Map.Walk"
+version = 1
+label = {
+  en = "Walks on maps",
+  es = "Paseos por mapas",
+}
+doc = {
+  en = "Where the player who walks on a map arrives, its doors to other maps and its exits. They exist only while walking.",
+  es = "Dónde aparece quien camina por un mapa, sus puertas a otros mapas y sus salidas. Solo existen mientras se camina.",
+}
+
+[add.entry.MapWalk]
+doc = "the walk of one map; the files of one map add up"
+map = { type = "string", ref = "map", required = true, doc = "the map: a stadium by name (VR.Stadium.Wild_Pitch_2) or a map's code (s43g001b)" }
+entry = { type = "records", doc = "the places where the walker arrives; the first one is the map's usual place", fields = { name = { type = "string", required = true, doc = "its name, once per map: a door names it" }, at = { type = "numbers", required = true, doc = "x, y, z in metres" }, facing = { type = "number", default = 0, doc = "degrees the walker faces (0 = +z)" } } }
+door = { type = "records", doc = "the boxes that lead to a place of this map or of another one", fields = { name = { type = "string", doc = "what the mod calls it, in the log" }, at = { type = "numbers", required = true, doc = "the middle of its foot: x, y, z in metres" }, size = { type = "numbers", required = true, doc = "width, height and depth in metres" }, turn = { type = "number", default = 0, doc = "degrees it is turned about the vertical" }, to = { type = "string", ref = "map", required = true, doc = "the map it leads to" }, entry = { type = "string", doc = "the place there, by its name; left out, that map's usual place" } } }
+exit = { type = "records", doc = "the boxes that end the walk: what the field mode's `exit` says (the Chronicle board for a route node's walk)", fields = { name = { type = "string", doc = "what the mod calls it, in the log" }, at = { type = "numbers", required = true, doc = "the middle of its foot: x, y, z in metres" }, size = { type = "numbers", required = true, doc = "width, height and depth in metres" }, turn = { type = "number", default = 0, doc = "degrees it is turned about the vertical" } } }

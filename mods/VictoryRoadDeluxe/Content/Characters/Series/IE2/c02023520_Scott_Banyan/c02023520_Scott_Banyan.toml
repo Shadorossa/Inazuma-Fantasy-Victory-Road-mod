@@ -9,7 +9,7 @@ colours = { hair = "#435176", face = "#F1B67C", iris = "#D4790F", skin = "#F1B67
 
 [edit.param]
 growth_pattern = "specialist"
-stats = { kick = 151, control = 209, technique = 215, pressure = 236, physical = 216, intelligence = 297, agility = 174, freedom = 170 }
+stats = { kick = 151, control = 209, technique = 215, pressure = 236, physical = 216, intelligence = 297, agility = 174, stamina = 197 }
 rank = 3
 growth = "normal"
 
@@ -34,3 +34,7 @@ name = {
   zh_hant = "優等通過",
 }
 effects = { tension_cost = "-8%", to = "cloister_divinity" }
+
+# only his normal card has a mode form in the game (chara_mode_change)
+[edit.cards.main.skills]
+mode_change = { "VR.ModeChange.All_Out_Mode" = 20 }

@@ -47,9 +47,9 @@ if VRFW.match_challenge == nil then
       HEAD = 2317620035, REFUSED = 1303940226, EVERY = 3039376359, NONE = 1380443408, AT_LEAST = 2356225541,
       AT_MOST = 4270555599, BETWEEN = 1647389433, ANY_OF = 3050005278, ALL_OF = 2831980499, OFFENDERS = 2311040840,
       MORE = 2793740195, STARTERS = 1000104873, ANYONE = 296937077,
-      GENDER = {[1] = 1426515113, [2] = 3423581459},
-      ELEMENT = {[0] = 2593977113, [1] = 3986408335, [2] = 1955762741, [3] = 60138147, [4] = 2649831168},
-      POSITION = {[1] = 1807914029, [2] = 4073440663, [3] = 2244801793, [4] = 464019618},
+      GENDER = {[1] = VRFW.name_ids.vrfw_mc_gender_1, [2] = VRFW.name_ids.vrfw_mc_gender_2},
+      ELEMENT = {[0] = VRFW.name_ids.vrfw_mc_element_0, [1] = VRFW.name_ids.vrfw_mc_element_1, [2] = VRFW.name_ids.vrfw_mc_element_2, [3] = VRFW.name_ids.vrfw_mc_element_3, [4] = VRFW.name_ids.vrfw_mc_element_4},
+      POSITION = {[1] = VRFW.name_ids.vrfw_mc_position_1, [2] = VRFW.name_ids.vrfw_mc_position_2, [3] = VRFW.name_ids.vrfw_mc_position_3, [4] = VRFW.name_ids.vrfw_mc_position_4},
       F_SQUAD = "vrfw_mc_f_squad",   -- the text row's name (its id: VRFW.crc32)
       HINT = "vrfw_mc_hint", HINT_LEVEL = "vrfw_mc_hint_level", HINT_TEAM = "vrfw_mc_hint_team",   -- the warning's last line (names, as F_SQUAD)
       F_ELEMENT = 3685919861, F_POSITION = 970726332, F_SERIES = 2001861548, F_TEAM = 3863514637, F_CHARA = 2064652193,

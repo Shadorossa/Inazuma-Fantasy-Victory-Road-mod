@@ -14,3 +14,25 @@ doc = {
 id = "VictoryRoadDeluxe.TrainingField.Level"
 version = 1
 kind_folder = "Levels"
+
+[add.entry.TrainingLevel]
+unique = "level"
+level = { type = "int", min = 1, required = true, doc = "the level's number" }
+rivals = { type = "strings", required = true, doc = "the matches whose rivals appear in its rooms" }
+scout = { type = "table", doc = "the player of the scout's room", fields = { player = { type = "card" } } }
+final = { type = "string", doc = "the match whose rival is the last one" }
+
+[add.entry.TrainingMatch]
+single = true
+friendly_game = { type = "string", doc = "the game's match a room's rival is played on" }
+friendly = { type = "string", doc = "the friendly of a room's rival" }
+friendly_active_team = { type = "string", doc = "the same friendly, played with the active team" }
+final_game = { type = "string", doc = "the game's match the final is played on" }
+final = { type = "string", doc = "the friendly of the final" }
+difficulty = { type = "int", min = 1, doc = "the difficulty of these matches" }
+
+[add.entry.TrainingEntry]
+single = true
+item = { type = "string", ref = "item", doc = "what the robot of the reception charges" }
+price = { type = "int", min = 0, doc = "how many it charges for each entry" }
+receptionist = { type = "card", doc = "who stands at the counter" }

@@ -1,4 +1,5 @@
--- The special move level store of the loaded save slot: uses and grade per (player, move), kept in skill_uses.json.
+-- The special move level store of the loaded save slot: uses, grade and chosen power per (player, move), kept in
+-- skill_uses.json.
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
@@ -17,8 +18,9 @@ local HANDLES_VERSION = 2
 local USES_MAX = 4294967295
 local Keys = VRFW.save.card_keys
 
--- { slot, map = { [card id] = { [move key] = { uses, grade } } }, orphans, n, dirty, earned, ids }; move keys are
--- 8-digit hex texts. orphans: the version 2 players whose handle named no card at the migration (kept as read).
+-- { slot, map = { [card id] = { [move key] = { uses, grade[, power] } } }, orphans, n, dirty, earned, ids }; move keys are
+-- 8-digit hex texts; power: the technique power chosen for the last grade (skill board L2, powers.lua), absent when none.
+-- orphans: the version 2 players whose handle named no card at the migration (kept as read).
 -- dirty: the store differs from its slot's file; earned: player changes since that write; ids: handle -> card id read
 -- this load (a card keeps its handle until the next load; a joining card may take a freed one: ids are read again then).
 -- grades: card id -> { [move] = grade }, the stored grades of a player by move id, made on first read and dropped when
@@ -120,6 +122,13 @@ function M.grades_of(st, c)
   return g
 end
 
+--- Whether the store has a move of player `c` (a handle); nil for a character without a card id.
+function M.holds(st, c)
+  local p = player(st, c)
+  if not p then return nil end
+  return st.map[p] ~= nil and next(st.map[p]) ~= nil
+end
+
 --- Sets the uses and grade of move `s` of player `c` (nothing for a card without a card id).
 function M.put(st, c, s, uses, grade)
   local ck, sk = player(st, c), key(s)
@@ -127,10 +136,51 @@ function M.put(st, c, s, uses, grade)
   st.grades[ck] = nil
   local m = st.map[ck]
   if not m then m = {}; st.map[ck] = m end
-  if not m[sk] then st.n = st.n + 1 end
-  m[sk] = { uses, grade }
+  local old = m[sk]
+  if not old then st.n = st.n + 1 end
+  -- the chosen power stays with the move whatever its grade (ignored below the last grade, kept for when it is back)
+  m[sk] = { uses, grade, type(old) == "table" and old[3] or nil }
   st.dirty = true
   GradeTable.set(st, c, s, grade)
+end
+
+--- The technique power chosen for move `s` of player `c` (nil when none).
+function M.power(st, c, s)
+  local p = player(st, c)
+  local e = p and st.map[p] and st.map[p][key(s)]
+  local n = type(e) == "table" and tonumber(e[3]) or nil
+  return n
+end
+
+--- Every power chosen by player `c`: { [move] = power } (empty when none).
+function M.powers_of(st, c)
+  local out, p = {}, player(st, c)
+  for sk, e in pairs(p and st.map[p] or {}) do
+    local s, n = tonumber(sk, 16), type(e) == "table" and tonumber(e[3]) or nil
+    if s and n then out[s] = n end
+  end
+  return out
+end
+
+--- Sets the technique power chosen for move `s` of player `c` (nil = none, the game's own power and cost): true when
+--- it changed, false for a card without a card id.
+function M.set_power(st, c, s, n)
+  local ck, sk = player(st, c), key(s)
+  if not ck then return false end
+  local m = st.map[ck]
+  if not m then m = {}; st.map[ck] = m end
+  local e = m[sk]
+  if type(e) ~= "table" then
+    if n == nil then return false end
+    e = { 0, 0 }
+    m[sk] = e
+    st.n = st.n + 1
+  end
+  if e[3] == n then return false end
+  e[3] = n
+  st.dirty = true
+  st.earned = st.earned + 1
+  return true
 end
 
 --- The moves `entries` ({ { skill } }) of player `c`, whose card is `card`, are never below the grade the card starts them
@@ -141,7 +191,7 @@ function M.take_starting(st, c, card, entries)
   for _, e in ipairs(entries) do
     local start = Grades.clamp(starting[e.skill] or 0)
     local uses, grade = M.get(st, c, e.skill)
-    if start > grade then M.put(st, c, e.skill, math.max(uses, Grades.uses_for(start)), start) end
+    if start > grade then M.put(st, c, e.skill, math.max(uses, Grades.uses_for(e.skill, start)), start) end
   end
 end
 
@@ -149,7 +199,7 @@ end
 function M.add_use(st, c, s)
   local uses, old = M.get(st, c, s)
   uses = math.min(uses + 1, USES_MAX)
-  local g = Grades.clamp(math.max(old, Grades.of_uses(uses)))
+  local g = Grades.clamp(math.max(old, Grades.of_uses(s, uses)))
   M.put(st, c, s, uses, g)
   st.earned = st.earned + 1
   return uses, old, g

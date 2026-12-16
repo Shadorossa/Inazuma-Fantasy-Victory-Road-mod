@@ -2,26 +2,16 @@ type = "VRFW.Passive"
 # The synergy effects the game shows but does not apply (Tables/synergy_build_effects.toml, the clones without effect
 # data): each passive is granted (grant = true) to every player on the pitch of a team whose equipped synergy with the
 # effect is active, at the level of the effect's value in that synergy (VRFW [[VRFW.SynergyEffect]], embedded below;
-# docs/framework/synergy.md section 11). A block's value_by_level turns the level into the amount: level n = n.
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+# docs/framework/synergy.md section 11). The list of amounts turns the level into the amount: level n = n.
 
 # the team's build is Critical (0); his special moves' critical chance + the level, in points
 [[add]]
 id = "Synergy_Critical_Chance"
-blocks = ["synergy_build_critical", "synergy_critical_chance_points"]
+effects = { critical_chance = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], if = { archetype = "VR.Archetype.Critical" } }
 grant = true
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-[[add.embed.VRFW.Archetype]]
-id = "synergy_build_critical"
-archetype = "VR.Archetype.Critical"
-
-[[add.embed.VRFW.CriticalChance]]
-id = "synergy_critical_chance_points"
-percent = 1
-value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
 [[add.embed]]
 type = "VRFW.Synergy"
@@ -33,20 +23,11 @@ passive = "VictoryRoadDeluxe.Passive.Synergy_Critical_Chance"
 # the team's build is Tension (3); the tension he earns + the level, in %
 [[add]]
 id = "Synergy_Tension_Gain"
-blocks = ["synergy_build_tension", "synergy_tension_gain_percent"]
+effects = { tension_gain = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], if = { archetype = "VR.Archetype.Tension" } }
 grant = true
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-[[add.embed.VRFW.Archetype]]
-id = "synergy_build_tension"
-archetype = "VR.Archetype.Tension"
-
-[[add.embed.VRFW.TensionGain]]
-id = "synergy_tension_gain_percent"
-percent = 1
-value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
 [[add.embed]]
 type = "VRFW.Synergy"
@@ -58,21 +39,11 @@ passive = "VictoryRoadDeluxe.Passive.Synergy_Tension_Gain"
 # the team's build is Rough Play (4); his foul rate - the level, in %
 [[add]]
 id = "Synergy_Roughplay_Fouls"
-blocks = ["synergy_build_rough_play", "synergy_foul_rate_down"]
+effects = { foul_rate_down = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], if = { archetype = "VR.Archetype.Rough_Play" } }
 grant = true
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-[[add.embed.VRFW.Archetype]]
-id = "synergy_build_rough_play"
-archetype = "VR.Archetype.Rough_Play"
-
-[[add.embed.VRFW.GameEffect]]
-id = "synergy_foul_rate_down"
-effect = "foul_rate_down"
-percent = 1
-value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
 [[add.embed]]
 type = "VRFW.Synergy"
@@ -84,21 +55,11 @@ passive = "VictoryRoadDeluxe.Passive.Synergy_Roughplay_Fouls"
 # each foul he suffers: his team + the level in tension units
 [[add]]
 id = "Synergy_Fouled_Tension"
-blocks = ["synergy_fouled", "synergy_fouled_tension_units"]
+effects = { tension = [
+    "+1", "+2", "+3", "+4", "+5", "+6", "+7", "+8", "+9", "+10",
+    "+11", "+12", "+13", "+14", "+15", "+16", "+17", "+18", "+19", "+20",
+], on = "VR.Event.Foul_Suffered" }
 grant = true
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-[[add.embed.VRFW.Trigger]]
-id = "synergy_fouled"
-on = "VR.Event.Foul_Suffered"
-
-[[add.embed.VRFW.Tension]]
-id = "synergy_fouled_tension_units"
-units = 1
-value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
-team = "carrier"
 
 [[add.embed]]
 type = "VRFW.Synergy"

@@ -60,7 +60,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.GRAPH = G.H.graph                    -- the radar base (the 8-axis copy: object redirected on every host)
   G.RADAR = G.H.radar                    -- the radar polygon layer
   G.EXTRA = 1008264200   -- the Luck axis label layer
-  G.NUM = 732343773                      -- soccer11_06_p1_formation_status_graph_param_num
+  G.NUM = 732343773
   G.CHART_NUMBERS = {style = 2612831244, gain_style = 563832214, luck = 7, luck_arrows = {1180371782, 3746716412, 2824170090, 1539293697, 3266745275, 3048317741, 2576032421, 8549151, 2005222281, 2221927394, 493271640, 1784777422}, label_group = 3659653428, label_colour = {0.0784313725490196, 0.29411764705882354, 0.5098039215686274}, ink = "text", stats = {words = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, icons = {kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07"}, icon_atlas = 2077180352, icon_sprite = "victoryroaddeluxe_item_card_stat%s", luck = {stat = 8, atlas = 2138298518, sprite = 3513789197, plain_sprite = 608786871}}, rows = {icon_x = 0, icon_size = 24, gauge_x = 148, gauge_w = 156, gauge_h = 28, icon_mesh = 3653430537, icon_slot = 1677943612, talent = {sprite = 591388682, height = 28}}}      -- the numbers' style and the Luck axis (player_page_layout.toml [chart_numbers])
   if G.H.pages == false then
     -- The chart is the added layer victoryroaddeluxe_page_chart (placed by G.host_chart).
@@ -77,7 +77,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.M_BAND = 2233169001
   G.M_FLAVOR = 698230623
   G.M_PARAM = {62066836, 2595897646}
-  G.M_POLY = {3874402962, 2948969189}    -- soccer11_07: _graph01, _parameter_base_icon01
+  G.M_POLY = {3874402962, 2948969189}    -- soccer11_07
   G.SLANT = 3304757871
   -- The rarity banner mesh and node of the header layout on the slant copy (the framework's header row), kept out of reach.
   G.SLANT_RARITY, G.SLANT_RARITY_NODE = VRFW.ui_plates.header_row.RARITY.MESH, VRFW.ui_plates.header_row.RARITY.NODE
@@ -101,16 +101,16 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.hostHid = G.hostHid or false         -- the screen hid the plate: no player shown (G.host_subject)
   G.rateInit = {}
   -- Equipamiento (type 0).
-  G.EQUIP = 2994084190                   -- soccer11_08_formation_chara_equip_item
+  G.EQUIP = 2994084190
   -- the content band (page copy body, sprite swapped), the bars' sprite, the arrows
-  G.TX_T1101, G.SP_BODY = 3044635609, 228499307
+  G.TX_T1101, G.SP_BODY = VRFW.crc32("#/menu/102_team/team11/team11_01/team11_01.g4tx"), 228499307
   G.SP_BAND = 4216311846
   G.BAND_ON = {[9] = true, [5] = true, [0] = true, [1] = true, [2] = true, [3] = true, [6] = true}
   G.STAT_FILL = {"fw", "fw_mf", "df_mf", "gk", "gk_df", "gk_df", "fw_mf", "all"}
   G.N_SIDE, G.N_TOP = 2609329121, 1257514352
   G.TAG = 2583988012
   G.SP_SLANTBOX = 1072362269
-  G.BUILD_GUIDE = 634073741              -- mainmenu01_19_show_common_drop_chara_build_type_guide
+  G.BUILD_GUIDE = 634073741
   -- over the transfer office (its own model and description) none of ours
   G.SHOP_MENU = 3170360552               -- shop_menu
   G.SKILL, G.SKILL_BLANK = 1580043721, 3216046680                  -- soccer11_09 (+ _p1 blank) x 6
@@ -1090,10 +1090,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   if G.H.pages then
     function G.dock_offset(l, i)
-      local OFS, DEF = 902337421, 753088835       -- offset01, Default
-      local id = Cmd(1352645570, l, OFS, i)
+      local OFS, DEF = 902337421, 753088835
+      local id = Cmd(VRFW.commands.ANIME_INDEX, l, OFS, i)
       if Cmd(1914009721, l, id, DEF, 0, i) ~= true then   -- CMND_IS_END_ANIME of the state-0 clip
-        Cmd(1380315136, l, i, OFS, 0, DEF)
+        Cmd(VRFW.commands.PLAY_ANIME_ON_TRACK, l, i, OFS, 0, DEF)
         Cmd(335638325, l, id, DEF, i)                      -- CMND_STOP_ANIME
       end
       Cmd(3781155141, l, i, OFS, 2, DEF)                   -- CMND_PLAY_ANIME_TYPE offset01 state 2

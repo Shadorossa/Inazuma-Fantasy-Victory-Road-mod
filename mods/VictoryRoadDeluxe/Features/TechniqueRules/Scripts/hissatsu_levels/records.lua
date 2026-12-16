@@ -1,6 +1,5 @@
 -- The game memory the special move levels read and write: saved players' skill lists and boards, match units' move slots.
 
-local Grades = require("hissatsu_levels/grades")
 
 local Memory = VRFW.memory
 local read, write = Memory.read, Memory.write
@@ -16,8 +15,8 @@ local F, missing = VRFW.game.fields({
   view_entries = "SkillListView.Entries", view_count = "SkillListView.Count", object_record = "CharaObject.Record",
   unit_skills = "MatchUnit.S0", unit_chara = "MatchUnit.Chara", unit_handle = "Match.UnitHandle",
   unit_stride = "Match.UnitStride", unit_pool = "Match.UnitPoolSize", unit_slots = "Match.UnitSkillSlots",
-  unit_slot_stride = "MatchUnitSkill", slot_rank = "MatchUnitSkill.Rank", slot_recast = "MatchUnitSkill.Recast",
-  info_recast = "SkillInfo.Recast", user_team = "MatchInfo.UserTeam",
+  unit_slot_stride = "MatchUnitSkill", slot_rank = "MatchUnitSkill.Rank",
+  user_team = "MatchInfo.UserTeam",
 })
 --- The game profile name this module misses, nil when every one resolves.
 M.missing = F == nil and (missing or "?") or nil
@@ -26,9 +25,7 @@ M.missing = F == nil and (missing or "?") or nil
 local KIND_SHIFT, KIND_MASK = 12, 0xF
 -- characters: kinds below 0xD except 6 (the game's handle kinds)
 local CHARA_KIND_END, NOT_A_CHARA_KIND = 0xD, 6
-local SKILL_TABLE = "VictoryRoadDeluxe.skill_table"
 local MATCH_INFO = "VictoryRoadDeluxe.match_info"
-local INFO_BUFFER, ID_BUFFER, BUFFER_BYTES = "VictoryRoadDeluxe.info", "VictoryRoadDeluxe.id", 8
 -- a board slot holds one u32 inventory handle
 local HANDLE_BYTES = 4
 
@@ -175,41 +172,6 @@ function M.write_unit_rank(unit, slot, rank)
   return write("u8", M.unit_slot_at(unit, slot) + F.slot_rank, rank) == true
 end
 
-local info_out, id_buffer = nil, nil
-
--- the game's skill info entry of move `id` (SkillInfo), nil when the table or the move is missing
-local function skill_info(id)
-  local table_at = VRFW.game.global(SKILL_TABLE)
-  if not id or id == 0 or not table_at then return nil end
-  info_out = info_out or Memory.buffer(INFO_BUFFER, BUFFER_BYTES)
-  id_buffer = id_buffer or Memory.buffer(ID_BUFFER, BUFFER_BYTES)
-  write("ptr", info_out, 0)
-  write("u32", id_buffer, id)
-  if not pcall(VRFW.call, "Technique.SkillInfoFind", table_at, info_out, id_buffer) then return nil end
-  local found = read("ptr", info_out) or 0
-  return M.is_address(found) and found or nil
-end
-
---- The base recast of move `move` in seconds (skill_config recastTime, before levels), nil when unknown; 0 = no recast.
-function M.base_recast(move)
-  local found = skill_info(u32(tonumber(move) or 0))
-  return found and read("f32", found + F.info_recast) or nil
-end
-
---- Sets the recast of slot `slot` of match unit `unit` from its move's base recast and live rank: move, rank, old, new.
-function M.apply_recast(unit, slot)
-  local id, rank = M.unit_move(unit, slot)
-  if not rank then return nil end
-  local found = skill_info(id)
-  if not found then return nil end
-  local at = M.unit_slot_at(unit, slot)
-  local base, old = read("f32", found + F.info_recast), read("f32", at + F.slot_recast)
-  if not base or not old then return nil end
-  local new = Grades.recast(base, rank)
-  if old ~= new then write("f32", at + F.slot_recast, new) end
-  return id, rank, old, new
-end
-
 --- Every live match unit that plays saved player `hdl` or a copy of him.
 function M.units_of(hdl)
   local units = VRFW.game.global("Match.SoccerUnits")
@@ -282,9 +244,8 @@ end
 --- the partner's level, in the menus and in the match; its uses count for the partner). `own` itself when unknown.
 function M.level_owner(own, skill)
   if not own or own == 0 or skill == 0 or M.where(own, skill) then return own end
-  local mx = VictoryRoadDeluxe.Miximax
-  if type(mx) ~= "table" or type(mx.MoveLender) ~= "function" then return own end
-  local ok, partner = pcall(mx.MoveLender, own, skill)
+  -- the miximax script's own space holds the fusions; without it (its switch off) nobody lends a move
+  local ok, partner = pcall(VRFW.call_script, "VictoryRoadDeluxe.Miximax.MoveLender", own, skill)
   partner = ok and u32(tonumber(partner) or 0) or 0
   if partner == 0 then return own end
   return M.saved_owner(partner) or own

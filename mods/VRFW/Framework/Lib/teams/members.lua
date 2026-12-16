@@ -1,8 +1,8 @@
 -- VRFW.teams.members(ref): the new teams of the mods as the team build made them (VRFW.teams.records and the built
 -- team table, never a VRFW.Team file). `ref` = `<mod>.<name>`: that team; `ref` = a mod id: a list of every team of
 -- that mod the build made. A team is { id, key, internal key, formation, level, name_text, series ("" = none),
--- same_as = { team ids }, members = { { slot, card, number } } in row order }; nil, why when there is none. Call: at
--- load or in a handler.
+-- season (the Estadio BB season that lists it, "" = none), same_as = { team ids }, members = { { slot, card, number } }
+-- in row order }; nil, why when there is none. Call: at load or in a handler.
 
 -- the team table cells read, in this order (SOCCER_TEAM_INFO column names)
 local COLUMNS = { "id", "key", "formation", "level", "name_text" }
@@ -33,7 +33,7 @@ local function team(record)
   for _, other in ipairs(type(record.same_as) == "table" and record.same_as or {}) do same_as[#same_as + 1] = u32(other) end
   local out = { id = id, key = record.key, internal = r.key or r[2], formation = u32(r.formation or r[3] or 0),
                 level = math.floor(tonumber(r.level or r[4]) or 0), name_text = u32(r.name_text or r[5] or 0),
-                series = tostring(record.series or ""), same_as = same_as, members = {} }
+                series = tostring(record.series or ""), season = tostring(record.season or ""), same_as = same_as, members = {} }
   for _, m in ipairs(VRFW.catalogue.members(id)) do
     out.members[#out.members + 1] = { slot = m.slot, card = m.card, number = m.number }
   end

@@ -5,10 +5,10 @@ VRFW.trophy_board = VRFW.trophy_board or {}
 do
   local BOARD = {
     IMAGE = 3189473175,                -- soccer21_01_half_time_image
-    RANK_MESHES = { 364170841, 2361237475 },   -- _icon_rank_dmy01, _icon_rank_dmy02
+    RANK_MESHES = { VRFW.name_ids._icon_rank_dmy01, VRFW.name_ids._icon_rank_dmy02 },
     PLATES = {
-      [2781487712] = true,             -- soccer00_40_username
-      [2280287248] = true,             -- soccer00_43_user_title
+      [VRFW.name_ids.soccer00_40_username] = true,
+      [VRFW.name_ids.soccer00_43_user_title] = true,
     },
   }
 

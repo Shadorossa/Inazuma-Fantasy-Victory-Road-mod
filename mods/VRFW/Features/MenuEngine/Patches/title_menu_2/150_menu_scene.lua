@@ -64,7 +64,7 @@ local MS = {
   -- the mode's name: layer vrfw_ms_label (object vrfw_mp_label: the corner button's text node, its plates hidden)
   LABEL = 2134430854,        -- vrfw_ms_label
   LABEL_NODE = VRFW.name_ids._text_cmd_back01,
-  LABEL_MESHES = { 298211823, 2853207670 },   -- _cmd_back_base01, _cmd_back_base01_add
+  LABEL_MESHES = { VRFW.name_ids._cmd_back_base01, VRFW.name_ids._cmd_back_base01_add },
   LABEL_LEFT = -384,         -- the text node's left edge in its object (px)
   LABEL_MID_Y = 144,         -- its centre line
   LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM,    -- (layer) -> instances
@@ -123,7 +123,7 @@ local MS = {
 }
 
 -- per menu visit: phase ask | wait_ready | requested | handed | going_up | up | off
-local ms = { phase = "off", frames = 0, asks = 0, key = nil, timeout = 600, hide = {}, hidden = {}, close = {}, closed = 0, up_frames = 0,
+local scene = { phase = "off", frames = 0, asks = 0, key = nil, timeout = 600, hide = {}, hidden = {}, close = {}, closed = 0, up_frames = 0,
   counts = {}, hidden_set = {}, modes = false, mode_idx = nil, cursor_hidden = false, label = nil,
   home_shot = nil, home = false, home_restore = nil, home_leave = false, focus_wait = nil }
 
@@ -137,7 +137,7 @@ local function MS_TellTitle()
 end
 
 --- Advanced: Tells whether the menu scene is up; answers true or false.
-function VRFW.menu_scene.is_up() return ms.phase == "up" end
+function VRFW.menu_scene.is_up() return scene.phase == "up" end
 
 --- Internal: Root menu `menu` (a name) opens over a menu scene that declares it ([[VRFW.Menu.SceneRootMenu]]), without
 --- the reset, as the title's top menu (the title state and its map stay): over the scene up under this menu title_main
@@ -146,20 +146,20 @@ function VRFW.menu_scene.is_up() return ms.phase == "up" end
 --- when one of the two goes (the caller waits: this menu closes), false otherwise (the caller takes its own way: the
 --- straight reset).
 function VRFW.menu_scene.open_root(menu)
-  if ms.phase == "up" and ms.key then
-    local ok, why = VRFW.host.command(MS.HAND_TO, ms.key, menu)
+  if scene.phase == "up" and scene.key then
+    local ok, why = VRFW.host.command(MS.HAND_TO, scene.key, menu)
     if ok == 1 then
       VRFW.param.set(MS.ROOT_OPEN, 1)
       MS_TellTitle()
-      ms.phase = "off"
-      MS_Log("root menu", tostring(menu), "opens over", ms.key, "as the title's top menu (no reset)")
+      scene.phase = "off"
+      MS_Log("root menu", tostring(menu), "opens over", scene.key, "as the title's top menu (no reset)")
       return true
     end
-    MS_Log("root menu", tostring(menu), "over", ms.key, "refused (", tostring(why), "): the straight reset")
+    MS_Log("root menu", tostring(menu), "over", scene.key, "refused (", tostring(why), "): the straight reset")
     return false
   end
-  if ms.phase ~= "off" then
-    MS_Log("root menu", tostring(menu), ": the scene is at", ms.phase, ": the straight reset")
+  if scene.phase ~= "off" then
+    MS_Log("root menu", tostring(menu), ": the scene is at", scene.phase, ": the straight reset")
     return false
   end
   -- the active team's home stadium (VRFW.home_stadium providers; 0 = none): a scene with map_from = "home_stadium" loads it
@@ -168,12 +168,12 @@ function VRFW.menu_scene.open_root(menu)
     MS_Log("root menu", tostring(menu), ": no scene loads for it (", tostring(why), "): the straight reset")
     return false
   end
-  ms.phase, ms.frames, ms.asks = "ask", 0, 0
+  scene.phase, scene.frames, scene.asks = "ask", 0, 0
   MS_Log("root menu", tostring(menu), ": this title loads", key, "for it (no reset)")
   return true
 end
 --- Advanced: Tells whether the menu scene is up on the home shot; answers true or false.
-function VRFW.menu_scene.is_home() return ms.phase == "up" and ms.home == true end
+function VRFW.menu_scene.is_home() return scene.phase == "up" and scene.home == true end
 
 VRFW.menu_scene = VRFW.menu_scene or {}
 local ms_listeners = { mode_focused = {}, home_changed = {} }
@@ -215,11 +215,11 @@ end
 local function MS_Fail(why)
   MS_Log("FAILED:", why, "-> the retail main menu")
   MS_HudBack()
-  ms.home = false
+  scene.home = false
   VRFW.host.command(MS.SET, "failed", "title_menu_2: " .. tostring(why))
   MS_Clear(MS.GO)
   VRFW.host.command(MS.FADE, 0, 0.3)
-  ms.phase = "off"
+  scene.phase = "off"
 end
 
 -- the menu's opening coroutine is done and nothing is open over it
@@ -235,13 +235,13 @@ local function MS_Ready()
       return co == nil or (type(t12) == "table" and t12[4] == true)
     end
   end
-  return ms.frames >= 90       -- no locals: the opening coroutine's usual length
+  return scene.frames >= 90       -- no locals: the opening coroutine's usual length
 end
 
 -- the scene's hidden layers, every instance (counted again on `recount`: a row may grow)
 local function MS_Hide(recount)
-  for _, id in ipairs(ms.hide) do
-    local n = ms.counts[id]
+  for _, id in ipairs(scene.hide) do
+    local n = scene.counts[id]
     if n == nil or recount then
       n = 1
       for k = 1, 15 do
@@ -249,13 +249,13 @@ local function MS_Hide(recount)
         if has ~= true then break end
         n = k + 1
       end
-      ms.counts[id] = n
+      scene.counts[id] = n
     end
     for k = 0, n - 1 do
       VRFW.host.menu_command(MS.VISIBLE, id, k, false)
     end
-    if not ms.hidden[id] then
-      ms.hidden[id] = true
+    if not scene.hidden[id] then
+      scene.hidden[id] = true
       MS_Log("layer", id, "hidden (the map shows through)")
     end
   end
@@ -265,61 +265,61 @@ end
 -- walkable scene they stay open, every layer hidden by their own patches (the game param vrfw_menu_scene_hud_off): the
 -- field state comes back under them when Back walks on without the reset (CMND_VRFW_MENU_SCENE_RESUME).
 local function MS_CloseField()
-  ms.seen = ms.seen or {}
-  if ms.walk then
-    if not ms.seen.walk then
-      ms.seen.walk = true
+  scene.seen = scene.seen or {}
+  if scene.walk then
+    if not scene.seen.walk then
+      scene.seen.walk = true
       MS_Log("field menus kept open (hidden) over the walkable scene: Back walks on under them")
     end
-    if #ms.close > 0 then VRFW.host.command(MS.MINIMAP, false) end
+    if #scene.close > 0 then VRFW.host.command(MS.MINIMAP, false) end
     return
   end
-  for _, m in ipairs(ms.close) do
+  for _, m in ipairs(scene.close) do
     local a, b = VRFW.host.menu_command(MS.MENU_EXISTS, m), VRFW.host.command(MS.IS_MENU_OPEN, m)
-    if not ms.seen[m] then
-      ms.seen[m] = true
+    if not scene.seen[m] then
+      scene.seen[m] = true
       MS_Log("field menu", m, "exists:", tostring(a), "open:", tostring(b))
     end
     if a == true or b == true then
       VRFW.host.command(MS.CLOSE, m)
-      ms.closed = ms.closed + 1
-      if ms.closed <= 8 then
+      scene.closed = scene.closed + 1
+      if scene.closed <= 8 then
         MS_Log("field menu", m, "closed (the field HUD off under the main menu)")
       end
     end
   end
-  if #ms.close > 0 then
+  if #scene.close > 0 then
     VRFW.host.command(MS.MINIMAP, false)
   end
 end
 
 local function MS_ReportFocus()
-  if ms.phase ~= "up" or type(GetSelectItemLayerName) ~= "function" or type(GetTitleMenuItemId) ~= "function" then
+  if scene.phase ~= "up" or type(GetSelectItemLayerName) ~= "function" or type(GetTitleMenuItemId) ~= "function" then
     return
   end
-  if ms.home then
-    ms.focus = nil
+  if scene.home then
+    scene.focus = nil
     return
   end
   local okl, layer = pcall(GetSelectItemLayerName)
   if not okl or layer ~= MS.UPPER then
-    ms.focus = nil              -- off the mode row: the shot stays
+    scene.focus = nil              -- off the mode row: the shot stays
     return
   end
   local oki, idx = pcall(GetSelectItemIdx)
   if not oki or type(idx) ~= "number" then return end
-  local wait = ms.focus_wait
+  local wait = scene.focus_wait
   if wait then
     -- Just out of the home entry: the title's selection may still be the tile it sat on.
-    if idx ~= wait.idx and ms.up_frames <= wait.last then return end
-    ms.focus_wait = nil
+    if idx ~= wait.idx and scene.up_frames <= wait.last then return end
+    scene.focus_wait = nil
   end
   local okt, item = pcall(GetTitleMenuItemId, idx, true)
   if not okt or type(item) ~= "number" then return end
   item = VRFW.ids.unsigned_or(item, 0)
-  if item == ms.focus then return end
-  ms.focus = item
-  local shot = VRFW.host.command(MS.SHOT, ms.key, string.format("%.0f", item))
+  if item == scene.focus then return end
+  scene.focus = item
+  local shot = VRFW.host.command(MS.SHOT, scene.key, string.format("%.0f", item))
   MS_Log("focus: mode row tile", idx, string.format("%.0f", item), "-> shot", tostring(shot))
 end
 
@@ -328,9 +328,9 @@ local function MS_ModeFocused(index)
 end
 
 local function MS_SetHome(on, why)
-  if not ms.home_shot then return end
-  ms.home, ms.focus, ms.label = on, nil, nil
-  local r = VRFW.host.command(MS.HOME, ms.key, on and 1 or 0)
+  if not scene.home_shot then return end
+  scene.home, scene.focus, scene.label = on, nil, nil
+  local r = VRFW.host.command(MS.HOME, scene.key, on and 1 or 0)
   MS_Log("home entry", on and "on" or "off", "(", tostring(why), "): framework", tostring(r))
   MS_Emit("home_changed", on, why)            -- the "home_changed" event (VRFW.menu_scene.on)
 end
@@ -345,32 +345,32 @@ end
 
 -- the instances of vrfw_ms_label (0 = the menu has no such layer: the mod's menus TOML is not installed)
 local function MS_LabelCount()
-  if ms.label_count == nil then
+  if scene.label_count == nil then
     local n = VRFW.host.menu_command(MS.LAYER_NUM, MS.LABEL)
-    ms.label_count = type(n) == "number" and n or 0
-    ms.label_sent = {}
-    if ms.label_count == 0 then MS_Log("no layer vrfw_ms_label in this menu: no mode name, no hotspot texts") end
+    scene.label_count = type(n) == "number" and n or 0
+    scene.label_sent = {}
+    if scene.label_count == 0 then MS_Log("no layer vrfw_ms_label in this menu: no mode name, no hotspot texts") end
   end
-  return ms.label_count
+  return scene.label_count
 end
 
 -- A label's text, scale, place, alpha and visibility go to the menu only when they differ from the last ones sent
--- (ms.label_sent[k]; MS_TextWidth and a layer callback of the label forget them): a still label sends nothing.
+-- (scene.label_sent[k]; MS_TextWidth and a layer callback of the label forget them): a still label sends nothing.
 local function MS_Text(k, text, x, y, sx, sy, alpha)
   if k >= MS_LabelCount() then return false end
-  local sent = ms.label_sent[k]
+  local sent = scene.label_sent[k]
   if type(text) ~= "string" or text == "" then
     if VRFW.paint.shown(MS.LABEL, k) and (sent == nil or sent.shown ~= false) then
       VRFW.paint.show(MS.LABEL, k, false)
       VRFW.host.menu_command(MS.POS, MS.LABEL, -4000, 4000, 0, k)
-      ms.label_sent[k] = { shown = false }
+      scene.label_sent[k] = { shown = false }
     end
     return true
   end
   alpha = alpha or 1
   if sent == nil or sent.shown ~= true then
     sent = { shown = true }
-    ms.label_sent[k] = sent
+    scene.label_sent[k] = sent
     VRFW.host.menu_command(MS.NODE_SCALE, MS.LABEL, k, MS.LABEL_NODE, 1600, 76)   -- a box wider than any line: never squeezed
     for _, m in ipairs(MS.LABEL_MESHES) do VRFW.host.menu_command(MS.MESH_VISIBLE, MS.LABEL, m, false, k) end
   end
@@ -401,34 +401,34 @@ end
 local function MS_ModeFrame()
   local layer, idx = MS_Selected()
   if layer == MS.UPPER and type(idx) == "number" then
-    ms.mode_idx = idx
-    if not ms.cursor_hidden or ms.up_frames % 10 == 0 then
+    scene.mode_idx = idx
+    if not scene.cursor_hidden or scene.up_frames % 10 == 0 then
       VRFW.host.menu_command(MS.VISIBLE, MS.CURSOR, 0, false)
-      ms.cursor_hidden = true
+      scene.cursor_hidden = true
     end
-  elseif ms.cursor_hidden then
-    ms.cursor_hidden = false
+  elseif scene.cursor_hidden then
+    scene.cursor_hidden = false
     VRFW.host.menu_command(MS.VISIBLE, MS.CURSOR, 0, true)
   end
-  if ms.mode_idx == nil then return end
+  if scene.mode_idx == nil then return end
   local on_row = layer == MS.UPPER
-  local want = string.format("%d:%s:%s", ms.mode_idx, tostring(on_row), tostring(ms.home))
-  if want == ms.label then return end
-  ms.label = want
+  local want = string.format("%d:%s:%s", scene.mode_idx, tostring(on_row), tostring(scene.home))
+  if want == scene.label then return end
+  scene.label = want
   local name = ""
-  if ms.home then
-    if ms.label_on then MS_Text(0, "") end
+  if scene.home then
+    if scene.label_on then MS_Text(0, "") end
     MS_Log("mode: the home entry", on_row and "(focused)" or "(the lower row has the focus)")
     return
   end
   if type(GetTextItemName) == "function" then
-    local ok, t = pcall(GetTextItemName, ms.mode_idx, true)
+    local ok, t = pcall(GetTextItemName, scene.mode_idx, true)
     if ok and type(t) == "string" then name = t end
   end
-  if ms.label_on then
-    MS_Text(0, name, ms.label_x, ms.label_y, ms.label_scale, ms.label_scale, on_row and 1 or 0.6)
+  if scene.label_on then
+    MS_Text(0, name, scene.label_x, scene.label_y, scene.label_scale, scene.label_scale, on_row and 1 or 0.6)
   end
-  MS_Log("mode:", ms.mode_idx, name, on_row and "(focused)" or "(the lower row has the focus)")
+  MS_Log("mode:", scene.mode_idx, name, on_row and "(focused)" or "(the lower row has the focus)")
 end
 
 -- the previous (-1) / next (+1) mode: the mode row's focus moves there (from the lower row too)
@@ -436,12 +436,12 @@ local function MS_ModeStep(dir)
   local n = type(GetItemButtonNum) == "function" and GetItemButtonNum(true) or 0
   if type(n) ~= "number" or n < 1 then return end
   local layer, idx = MS_Selected()
-  local from = (layer == MS.UPPER and idx) or ms.mode_idx or 0
+  local from = (layer == MS.UPPER and idx) or scene.mode_idx or 0
   local to = (from + dir) % n
   -- with a home entry: true = into it (past the first / last mode; the hidden focus stays), false = out of it
   local home = nil
-  if ms.home_shot then
-    if ms.home then
+  if scene.home_shot then
+    if scene.home then
       to, home = (dir > 0 and 0 or n - 1), false
     elseif (dir > 0 and from == n - 1) or (dir < 0 and from == 0) then
       to, home = from, true
@@ -452,11 +452,11 @@ local function MS_ModeStep(dir)
     VRFW.host.menu_command(MS.CTRL_FOCUS, layer, false)
     VRFW.host.menu_command(MS.CTRL_FOCUS, MS.UPPER, true)
   end
-  local was_home = ms.home
+  local was_home = scene.home
   if home ~= nil then MS_SetHome(home, dir < 0 and "previous mode key" or "next mode key") end
-  if home == false then ms.focus_wait = { idx = to, last = ms.up_frames + MS.FOCUS_WAIT_FRAMES } end
+  if home == false then scene.focus_wait = { idx = to, last = scene.up_frames + MS.FOCUS_WAIT_FRAMES } end
   if not (layer == MS.UPPER and idx == to) then
-    ms.own_move = ms.up_frames
+    scene.own_move = scene.up_frames
     VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, to, true)
   end
   VRFW.host.command(MS.SOUND, MS.SOUND_MOVE)
@@ -466,21 +466,21 @@ end
 
 -- Advanced: A scene-reload host restores the mode through the same home/focus state used by navigation.
 function VRFW.menu_scene.focus_mode(index)
-  if ms.phase ~= "up" then return false end
+  if scene.phase ~= "up" then return false end
   index = tonumber(index)
   local n = type(GetItemButtonNum) == "function" and GetItemButtonNum(true) or 0
   if not index or index ~= math.floor(index) or index < -1 or index >= n then return false end
   if index < 0 then
-    if not ms.home_shot then return false end
+    if not scene.home_shot then return false end
     MS_SetHome(true, "restored after a scene reload")
     MS_ModeFocused(-1)
     return true
   end
   MS_SetHome(false, "restored after a scene reload")
-  ms.home_restore, ms.home_leave, ms.focus = nil, false, nil
-  ms.mode_idx = index
-  ms.focus_wait = { idx = index, last = ms.up_frames + MS.FOCUS_WAIT_FRAMES }
-  ms.own_move = ms.up_frames
+  scene.home_restore, scene.home_leave, scene.focus = nil, false, nil
+  scene.mode_idx = index
+  scene.focus_wait = { idx = index, last = scene.up_frames + MS.FOCUS_WAIT_FRAMES }
+  scene.own_move = scene.up_frames
   VRFW.host.menu_command(MS.CTRL_FOCUS, MS.UPPER, true)
   VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, index, true)
   MS_ModeFocused(index)
@@ -491,21 +491,21 @@ local function MS_HomeMove(old, new)
   local n = type(GetItemButtonNum) == "function" and GetItemButtonNum(true) or 0
   if type(n) ~= "number" or n < 1 then return false end
   local dir = ((new - old) % n) == 1 and 1 or -1
-  if ms.home then
+  if scene.home then
     local to = dir > 0 and 0 or n - 1
     if new == to then
       MS_SetHome(false, "left / right")
       return false
     end
-    ms.home_restore, ms.home_leave = to, true
+    scene.home_restore, scene.home_leave = to, true
   elseif (dir > 0 and old == n - 1) or (dir < 0 and old == 0) then
     MS_SetHome(true, "left / right")
-    ms.home_restore, ms.home_leave = old, false
+    scene.home_restore, scene.home_leave = old, false
   else
     return false
   end
   VRFW.host.command(MS.SOUND, MS.SOUND_MOVE)
-  MS_Log("left / right:", old, "->", new, ms.home_leave and ("out of the home entry to " .. tostring(ms.home_restore))
+  MS_Log("left / right:", old, "->", new, scene.home_leave and ("out of the home entry to " .. tostring(scene.home_restore))
     or "into the home entry")
   return true
 end
@@ -516,7 +516,7 @@ local MS_HotDirection
 -- up / down with the mode row hidden: true = handled here (the title's own move does not run)
 local function MS_ModeUpDown(dir)
   local layer, idx = MS_Selected()
-  local h = ms.hot
+  local h = scene.hot
   if h and h.active and h.keys == "direction" and layer == MS.UPPER and h.n > 1 then
     -- down with no hotspot below goes on to the lower row as the title's own down
     if MS_HotDirection(0, dir == MS.DIR_UP and -1 or 1) or dir == MS.DIR_UP then return true end
@@ -530,14 +530,14 @@ local function MS_ModeUpDown(dir)
       return true
     end
   end
-  if dir == MS.DIR_UP and layer == MS.LOWER and ms.mode_idx ~= nil then
+  if dir == MS.DIR_UP and layer == MS.LOWER and scene.mode_idx ~= nil then
     if VRFW.host.menu_command(MS.KEY_HELD, MS.KEY_UP) then return true end
     -- back to the mode on screen, not to the tile above
     VRFW.host.menu_command(MS.TRACE, layer, idx or 0, MS.CURSOR_LOCATOR, false)
     VRFW.host.menu_command(MS.CTRL_FOCUS, layer, false)
     VRFW.host.menu_command(MS.CTRL_FOCUS, MS.UPPER, true)
-    ms.own_move = ms.up_frames
-    VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, ms.mode_idx, true)
+    scene.own_move = scene.up_frames
+    VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, scene.mode_idx, true)
     VRFW.host.command(MS.SOUND, MS.SOUND_MOVE)
     return true
   end
@@ -548,7 +548,7 @@ local function MS_ModeUpDown(dir)
       local ok, t = pcall(GetNextFocusBannerLayerName, layer, idx or 0)
       target = ok and t or nil
     end
-    if target ~= nil and ms.hidden_set[target] then return true end
+    if target ~= nil and scene.hidden_set[target] then return true end
   end
   return false
 end
@@ -601,33 +601,33 @@ local function MS_TextOf(t, action)
 end
 
 local function MS_FrameCount()
-  if ms.frame_count == nil then
+  if scene.frame_count == nil then
     local n = VRFW.host.menu_command(MS.LAYER_NUM, MS.FRAME)
-    ms.frame_count = type(n) == "number" and n or 0
-    ms.frame_sent = {}
-    if ms.frame_count < 4 then MS_Log("no layer vrfw_ms_frame (4 instances) in this menu: no hotspot outline") end
+    scene.frame_count = type(n) == "number" and n or 0
+    scene.frame_sent = {}
+    if scene.frame_count < 4 then MS_Log("no layer vrfw_ms_frame (4 instances) in this menu: no hotspot outline") end
   end
-  return ms.frame_count
+  return scene.frame_count
 end
 
 -- Hides every label and outline instance (VRFW.paint keeps a shown state across the title's opens): a new title or
 -- a new scene starts with none shown.
 local function MS_HideOwn()
-  for k = 0, (ms.label_count or 0) - 1 do VRFW.paint.show(MS.LABEL, k, false) end
-  for k = 0, (ms.frame_count or 0) - 1 do VRFW.paint.show(MS.FRAME, k, false) end
+  for k = 0, (scene.label_count or 0) - 1 do VRFW.paint.show(MS.LABEL, k, false) end
+  for k = 0, (scene.frame_count or 0) - 1 do VRFW.paint.show(MS.FRAME, k, false) end
 end
 
 -- the outline's instances shown last frame (hidden again when not drawn)
 local function MS_FrameHide(from)
-  if not ms.frame_shown then return end
-  for k, on in pairs(ms.frame_shown) do
+  if not scene.frame_shown then return end
+  for k, on in pairs(scene.frame_shown) do
     if on and (from == nil or not from[k]) then
       VRFW.paint.show(MS.FRAME, k, false)
-      ms.frame_shown[k] = nil
-      if ms.frame_sent then ms.frame_sent[k] = nil end
+      scene.frame_shown[k] = nil
+      if scene.frame_sent then scene.frame_sent[k] = nil end
     end
   end
-  if from == nil then ms.frame_shown = false end
+  if from == nil then scene.frame_shown = false end
 end
 
 -- the parts of the segment a -> b (0..1 along it) outside the boxes { x0, y0, x1, y1, … } grown by `pad` (menu px)
@@ -688,8 +688,8 @@ local function MS_FrameDraw(outline, hidden)
     if k == MS.FLOOD_INSTANCE then k = k + 1 end
     if k >= MS_FrameCount() then break end
     local ax, ay, bx, by = piece[1], piece[2], piece[3], piece[4]
-    -- a still piece sends nothing (ms.frame_sent[k]: the last piece sent, forgotten when hidden)
-    local sent = ms.frame_sent[k]
+    -- a still piece sends nothing (scene.frame_sent[k]: the last piece sent, forgotten when hidden)
+    local sent = scene.frame_sent[k]
     if sent == nil then
       VRFW.host.menu_command(MS.SPRITE, MS.FRAME, MS.FRAME_ATLAS, MS.FRAME_SQUARE, MS.FRAME_SPRITE_NODE, 0, k)
       VRFW.screen_kit.tint(MS.FRAME, k, MS.FRAME_COLOUR[1], MS.FRAME_COLOUR[2], MS.FRAME_COLOUR[3])
@@ -699,21 +699,21 @@ local function MS_FrameDraw(outline, hidden)
       VRFW.host.menu_command(MS.ROTATE, MS.FRAME, 0, 0, math.atan2(-(by - ay), bx - ax), k)
       VRFW.host.menu_command(MS.POS, MS.FRAME, (ax + bx) / 2, -(ay + by) / 2, 0, k)
       if sent == nil then VRFW.paint.show(MS.FRAME, k, true) end
-      ms.frame_sent[k] = { ax, ay, bx, by }
+      scene.frame_sent[k] = { ax, ay, bx, by }
     end
     drawn[k] = true
     k, count = k + 1, count + 1
   end
-  if count < #pieces and not ms.frame_short_logged then
-    ms.frame_short_logged = true
+  if count < #pieces and not scene.frame_short_logged then
+    scene.frame_short_logged = true
     MS_Log("outline:", #pieces, "parts, vrfw_ms_frame draws", count, "(more instances needed)")
   end
-  if type(ms.frame_shown) == "table" then MS_FrameHide(drawn) end
-  ms.frame_shown = drawn
+  if type(scene.frame_shown) == "table" then MS_FrameHide(drawn) end
+  scene.frame_shown = drawn
 end
 
 local function MS_EdgeTo(slot)
-  local h = ms.hot
+  local h = scene.hot
   if (h.edge_shown or 0) == (slot or 0) then return end
   if VRFW.menu_scene and VRFW.menu_scene.actor_edge then
     if (h.edge_shown or 0) ~= 0 then VRFW.menu_scene.actor_edge(h.edge_shown, false) end
@@ -723,7 +723,7 @@ local function MS_EdgeTo(slot)
 end
 
 local function MS_HotHide()
-  local h = ms.hot
+  local h = scene.hot
   h.outline_on = nil
   MS_EdgeTo(0)
   MS_FrameHide()
@@ -753,17 +753,17 @@ local function MS_TileName(tile)
   return ok and type(t) == "string" and t or ""
 end
 
--- the hotspot of the shot that stands for the focused mode tile (ms.focus), nil = none
+-- the hotspot of the shot that stands for the focused mode tile (scene.focus), nil = none
 local function MS_HotOfFocus(h)
   for i = 1, h.n or 0 do
-    if h.list[i].tile ~= 0 and h.list[i].tile == ms.focus then return i end
+    if h.list[i].tile ~= 0 and h.list[i].tile == scene.focus then return i end
   end
   return nil
 end
 
 -- the hotspots of a shot that just came: each one's action (the first available), its text, the one selected
 local function MS_HotLoad(r)
-  local h = ms.hot
+  local h = scene.hot
   if r.shot ~= h.group_shot then h.group, h.group_shot = "", r.shot end   -- a new shot opens on its first group
   h.group = h.group or ""
   h.shot, h.list, h.sel = r.shot, {}, 1
@@ -805,7 +805,7 @@ end
 
 -- the text's width at scale 1 (the game's measure, else 13 px per character)
 local function MS_TextWidth(k, text)
-  if ms.label_sent then ms.label_sent[k] = nil end   -- it writes the label: the next MS_Text sends it whole
+  if scene.label_sent then scene.label_sent[k] = nil end   -- it writes the label: the next MS_Text sends it whole
   VRFW.host.menu_command(MS.NODE_SCALE, MS.LABEL, k, MS.LABEL_NODE, 1600, 76)
   VRFW.host.menu_command(MS.SCALE, MS.LABEL, 1, 1, 1, k)
   VRFW.host.menu_command(MS.TEXT, MS.LABEL, MS.LABEL_NODE, text, k)
@@ -815,13 +815,13 @@ local function MS_TextWidth(k, text)
 end
 
 local function MS_HotFrame()
-  local h = ms.hot
+  local h = scene.hot
   local layer = MS_Selected()
-  if ms.home then
+  if scene.home then
     h.active, h.shot = false, nil   -- the home entry: no hotspots (A does nothing there)
     return MS_HotHide()
   end
-  local r = VRFW.host.command(MS.HOTSPOTS, ms.key)
+  local r = VRFW.host.command(MS.HOTSPOTS, scene.key)
   if type(r) ~= "table" or r.settled ~= 1 or MS_LabelCount() < 2 then
     h.active = false
     if type(r) ~= "table" then h.shot = nil end
@@ -867,14 +867,14 @@ end
 
 --- Advanced: Reads the hotspot state; answers shot, selected index, selected name, count ("", 0, "", 0 when none).
 function VRFW.menu_scene.hotspot()
-  local h = ms.hot
+  local h = scene.hot
   if not h or not h.shot or (h.n or 0) == 0 then return "", 0, "", 0 end
   local d = h.list[h.sel]
   return h.shot, h.active and h.sel or 0, d and d.name or "", h.n
 end
 
 local function MS_ScreenHide()
-  for name, st in pairs(ms.screens or {}) do
+  for name, st in pairs(scene.screens or {}) do
     if st.shown then
       for _, layer in ipairs(st.layers or {}) do VRFW.host.menu_command(MS.VISIBLE, layer, 0, false) end
       st.shown, st.alpha, st.sent = false, 0, nil
@@ -885,11 +885,11 @@ end
 
 local function MS_TagFrame(all)
   local want, order = {}, {}
-  for _, t in ipairs(ms.tags or {}) do
+  for _, t in ipairs(scene.tags or {}) do
     if want[t[1]] == nil then order[#order + 1] = t[1] end
     want[t[1]] = t[2]
   end
-  local r = VRFW.host.command(MS.SHOT_TAGS, ms.key)
+  local r = VRFW.host.command(MS.SHOT_TAGS, scene.key)
   local shot = type(r) == "table" and r.shot or ""
   if type(r) == "table" then
     for _, pair in ipairs({ { r.on, true }, { r.off, false } }) do
@@ -900,33 +900,33 @@ local function MS_TagFrame(all)
     end
   end
   -- The hotspots' outline tags: only the selected hotspot's is on.
-  local selected = ms.hot and ms.hot.outline_on
-  for _, id in ipairs(ms.outline_tags or {}) do
+  local selected = scene.hot and scene.hot.outline_on
+  for _, id in ipairs(scene.outline_tags or {}) do
     if want[id] == nil then order[#order + 1] = id end
     want[id] = id == selected
   end
-  ms.tag_state = ms.tag_state or {}
+  scene.tag_state = scene.tag_state or {}
   for _, id in ipairs(order) do
-    if all or ms.tag_state[id] ~= want[id] then
+    if all or scene.tag_state[id] ~= want[id] then
       local ok = VRFW.host.try_command(MS.MAP_TAG, id, want[id])
-      if ms.tag_state[id] ~= want[id] then
+      if scene.tag_state[id] ~= want[id] then
         MS_Log(string.format("map tag 0x%08X %s for shot %s (%s)", VRFW.ids.unsigned_or(id, 0), want[id] and "on" or "off", shot, tostring(ok)))
       end
-      ms.tag_state[id] = want[id]
+      scene.tag_state[id] = want[id]
     end
   end
 end
 
 local function MS_ScreenFrame()
-  local r = VRFW.host.command(MS.SCREENS, ms.key)
+  local r = VRFW.host.command(MS.SCREENS, scene.key)
   if type(r) ~= "table" then return MS_ScreenHide() end
-  ms.screens = ms.screens or {}
+  scene.screens = scene.screens or {}
   for i = 1, tonumber(r.n) or 0 do
     local e = r[i]
-    local st = ms.screens[e.name]
+    local st = scene.screens[e.name]
     if not st then
       st = { alpha = 0, open = {}, shown = false, layers = e.layers }
-      ms.screens[e.name] = st
+      scene.screens[e.name] = st
     end
     local fade = tonumber(e.fade_ms) or 0
     local step = fade > 0 and (1000 / 60) / fade or 1
@@ -968,15 +968,15 @@ local function MS_ScreenFrame()
 end
 
 local function MS_FloodFrame()
-  local f = ms.flood
+  local f = scene.flood
   if not f or MS_FrameCount() <= MS.FLOOD_INSTANCE then return end
-  local elapsed = ms.up_frames - f.start
+  local elapsed = scene.up_frames - f.start
   local begin = f.total - f.length
   if elapsed < begin then return end
   local k = f.length > 0 and math.min(1, (elapsed - begin) / f.length) or 1
   k = k * k * (3 - 2 * k)
   local cx, cy, w, h = 960, 540, 0, 0
-  local r = VRFW.host.command(MS.HOTSPOTS, ms.key, f.shot)
+  local r = VRFW.host.command(MS.HOTSPOTS, scene.key, f.shot)
   local e = type(r) == "table" and r[f.index] or nil
   if type(e) == "table" and e.seen == 1 then cx, cy, w, h = e.x, e.y, e.w, e.h end
   -- from the rectangle to a little more than the screen
@@ -997,8 +997,8 @@ local function MS_FloodFrame()
 end
 
 local function MS_DoorFrame()
-  local d = ms.door
-  if not d or d.done or ms.up_frames - d.start < d.wait then return end
+  local d = scene.door
+  if not d or d.done or scene.up_frames - d.start < d.wait then return end
   d.done = true
   local registered, kind = VRFW.host.command(MS.DOOR_TYPE, d.id)
   if registered ~= true then
@@ -1013,7 +1013,7 @@ end
 
 -- left / right on the mode row while hotspots are shown: the selection moves, the row's own move is undone
 local function MS_HotMove(old, new)
-  local h = ms.hot
+  local h = scene.hot
   local n = type(GetItemButtonNum) == "function" and GetItemButtonNum(true) or 0
   local d = (n > 0) and ((new - old) % n) or (new - old)
   local dir = d == 1 and 1 or -1
@@ -1049,7 +1049,7 @@ end
 -- a direction key over hotspots with hotspot_keys = "direction": (dx, dy) of the key, the perpendicular key held makes it
 -- a diagonal; true = moved (a tile hotspot's tile takes the mode row's focus)
 function MS_HotDirection(dx, dy)
-  local h = ms.hot
+  local h = scene.hot
   if dx == 0 then
     if VRFW.host.menu_command(MS.KEY_HELD, MS.KEY_LEFT) then dx = -1 elseif VRFW.host.menu_command(MS.KEY_HELD, MS.KEY_RIGHT) then dx = 1 end
   else
@@ -1061,8 +1061,8 @@ function MS_HotDirection(dx, dy)
   local tile = h.list[to].tile
   local idx = tile ~= 0 and MS_TileIndex(tile) or nil
   if idx then
-    ms.own_move = ms.up_frames
-    ms.focus_wait = { idx = idx, last = ms.up_frames + MS.FOCUS_WAIT_FRAMES }
+    scene.own_move = scene.up_frames
+    scene.focus_wait = { idx = idx, last = scene.up_frames + MS.FOCUS_WAIT_FRAMES }
     VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, idx, true)
     MS_ModeFocused(idx)
   end
@@ -1073,7 +1073,7 @@ end
 
 -- A on the mode row while hotspots are shown: true = handled (the title's press then runs or not as returned)
 local function MS_HotEnter()
-  local h = ms.hot
+  local h = scene.hot
   local e = h.list[h.sel]
   if not e then return false end
   if not e.available then
@@ -1113,7 +1113,7 @@ local function MS_HotEnter()
     VRFW.param.set(MS.LEAVE_WHITE, 1)
   end
   -- Back from what the action opens comes to the title: it opens again on this mode
-  if e.back_to == "title" and ms.mode_idx ~= nil then VRFW.host.command(MS.COME_BACK, ms.key, ms.mode_idx) end
+  if e.back_to == "title" and scene.mode_idx ~= nil then VRFW.host.command(MS.COME_BACK, scene.key, scene.mode_idx) end
   if e.action == "chronicle_map" then
     VRFW.param.set(MS.CHRONICLE_WAIT, e.ms)
     MS_TellTitle()
@@ -1133,14 +1133,14 @@ local function MS_HotEnter()
     VRFW.param.set(MS.STORY_WAIT, e.ms)
   end
   if type(e.push_shot) == "string" and e.push_shot ~= "" then
-    VRFW.host.command(MS.SHOT, ms.key, e.push_shot)
+    VRFW.host.command(MS.SHOT, scene.key, e.push_shot)
   end
   if e.flood_ms > 0 then
-    ms.flood = { shot = h.shot, index = e.src or h.sel, start = ms.up_frames, total = e.ms * 60 / 1000,
+    scene.flood = { shot = h.shot, index = e.src or h.sel, start = scene.up_frames, total = e.ms * 60 / 1000,
       length = math.min(e.flood_ms, e.ms) * 60 / 1000, logged = false }
   end
   if e.door_id ~= 0 then
-    ms.door = { id = e.door_id, name = e.door, start = ms.up_frames, wait = e.door_ms * 60 / 1000, reverse = e.door_reverse,
+    scene.door = { id = e.door_id, name = e.door, start = scene.up_frames, wait = e.door_ms * 60 / 1000, reverse = e.door_reverse,
       done = false }
   end
   MS_Log("hotspot", e.name, ":", e.action, "after", e.ms, "ms (push", tostring(e.push_shot), ", light", e.flood_ms, "ms, door",
@@ -1159,60 +1159,60 @@ local function MS_GoUp(key)
   if ok ~= 1 then
     return false
   end
-  ms.key, ms.phase, ms.up_frames = key, "up", 0
+  scene.key, scene.phase, scene.up_frames = key, "up", 0
   VRFW.host.command(MS.FADE, 0, 0.3)
   VRFW.host.command(MS.FADE, 0, 0.3, 1)
   local sc = VRFW.host.command(MS.SCENE, key)
-  ms.hide = type(sc) == "table" and type(sc.hide_layers) == "table" and sc.hide_layers or {}
-  ms.close = type(sc) == "table" and type(sc.close_menus) == "table" and sc.close_menus or {}
-  ms.hidden_set = {}
-  for _, id in ipairs(ms.hide) do ms.hidden_set[id] = true end
-  ms.modes = type(sc) == "table" and sc.shots_select_modes == 1
-  ms.walk = type(sc) == "table" and sc.walk == 1
-  ms.label_on = not (type(sc) == "table" and sc.mode_label == 0)
-  ms.label_x = type(sc) == "table" and tonumber(sc.mode_label_x) or 64
-  ms.label_y = type(sc) == "table" and tonumber(sc.mode_label_y) or 880
-  ms.label_scale = type(sc) == "table" and tonumber(sc.mode_label_scale) or 0.75
+  scene.hide = type(sc) == "table" and type(sc.hide_layers) == "table" and sc.hide_layers or {}
+  scene.close = type(sc) == "table" and type(sc.close_menus) == "table" and sc.close_menus or {}
+  scene.hidden_set = {}
+  for _, id in ipairs(scene.hide) do scene.hidden_set[id] = true end
+  scene.modes = type(sc) == "table" and sc.shots_select_modes == 1
+  scene.walk = type(sc) == "table" and sc.walk == 1
+  scene.label_on = not (type(sc) == "table" and sc.mode_label == 0)
+  scene.label_x = type(sc) == "table" and tonumber(sc.mode_label_x) or 64
+  scene.label_y = type(sc) == "table" and tonumber(sc.mode_label_y) or 880
+  scene.label_scale = type(sc) == "table" and tonumber(sc.mode_label_scale) or 0.75
   MS_HideOwn()
-  ms.mode_idx, ms.label, ms.cursor_hidden, ms.label_count = nil, nil, false, nil
-  ms.frame_count, ms.frame_shown, ms.flood, ms.door = nil, false, nil, nil
-  ms.hot = { n = 0, list = {}, sel = 1 }
-  ms.screens = {}
+  scene.mode_idx, scene.label, scene.cursor_hidden, scene.label_count = nil, nil, false, nil
+  scene.frame_count, scene.frame_shown, scene.flood, scene.door = nil, false, nil, nil
+  scene.hot = { n = 0, list = {}, sel = 1 }
+  scene.screens = {}
   MS_Clear(MS.LEAVE_WHITE)
   for _, k in ipairs({ MS.PICK_LAYER, MS.PICK_INDEX, MS.PICK_WAIT }) do MS_Clear(k) end
-  ms.actions = {}
+  scene.actions = {}
   for _, a in ipairs(type(sc) == "table" and type(sc.actions) == "table" and sc.actions or {}) do
-    if type(a) == "table" and type(a.tile) == "number" then ms.actions[VRFW.ids.unsigned_or(a.tile, 0)] = a end
+    if type(a) == "table" and type(a.tile) == "number" then scene.actions[VRFW.ids.unsigned_or(a.tile, 0)] = a end
   end
-  MS_Log("opened over the map of", key, "(scene up):", #ms.hide, "layer(s) to hide,", #ms.close, "field menu(s) to close,",
-    ms.modes and "the shots select the modes" or "the mode row as the game's")
+  MS_Log("opened over the map of", key, "(scene up):", #scene.hide, "layer(s) to hide,", #scene.close, "field menu(s) to close,",
+    scene.modes and "the shots select the modes" or "the mode row as the game's")
   local okp, x, y, z = VRFW.host.command(MS.CAMERA_POS)
   MS_Log("field camera anchor (the walker):", tostring(okp), tostring(x), tostring(y), tostring(z))
   MS_CloseField()
   MS_Hide()
-  ms.tags, ms.tag_state = {}, {}
-  ms.outline_tags = type(sc) == "table" and type(sc.outline_tags) == "table" and sc.outline_tags or {}
+  scene.tags, scene.tag_state = {}, {}
+  scene.outline_tags = type(sc) == "table" and type(sc.outline_tags) == "table" and sc.outline_tags or {}
   for _, pair in ipairs({ { type(sc) == "table" and sc.map_tags_on, true }, { type(sc) == "table" and sc.map_tags_off, false } }) do
     for _, tag in ipairs(type(pair[1]) == "table" and pair[1] or {}) do
-      ms.tags[#ms.tags + 1] = { tag, pair[2] }
-      ms.tag_state = ms.tag_state or {}
-      ms.tag_state[tag] = pair[2]
+      scene.tags[#scene.tags + 1] = { tag, pair[2] }
+      scene.tag_state = scene.tag_state or {}
+      scene.tag_state[tag] = pair[2]
       local okt = VRFW.host.try_command(MS.MAP_TAG, tag, pair[2])
       MS_Log(string.format("map tag 0x%08X %s (%s)", VRFW.ids.unsigned_or(tag, 0), pair[2] and "on" or "off", tostring(okt)))
     end
   end
-  ms.focus, ms.home, ms.home_restore, ms.home_leave, ms.focus_wait = nil, false, nil, false, nil
-  ms.home_shot = ms.modes and type(sc) == "table" and type(sc.home_shot) == "string" and sc.home_shot ~= "" and sc.home_shot or nil
+  scene.focus, scene.home, scene.home_restore, scene.home_leave, scene.focus_wait = nil, false, nil, false, nil
+  scene.home_shot = scene.modes and type(sc) == "table" and type(sc.home_shot) == "string" and sc.home_shot ~= "" and sc.home_shot or nil
   -- A return to the title after an action that declared it (return = "title") opens on the mode it left from.
   local back = tonumber((VRFW.host.command(MS.COME_BACK, key))) or -1
   if back >= 0 and VRFW.menu_scene.focus_mode(back) then
     MS_Log("opened on mode", back, "(the return of the action it left by)")
-  elseif ms.home_shot then
+  elseif scene.home_shot then
     MS_SetHome(true, "the menu opens on it")
   end
   MS_ReportFocus()               -- the tile focused at the open
   local open_layer, open_idx = MS_Selected()
-  if ms.home then
+  if scene.home then
     MS_ModeFocused(-1)
   elseif open_layer == MS.UPPER and type(open_idx) == "number" then
     MS_ModeFocused(open_idx)
@@ -1223,20 +1223,20 @@ end
 local function MS_Ask()
   local state, key = VRFW.host.command(MS.STATE)
   if type(state) ~= "string" then
-    ms.asks = ms.asks + 1
-    if ms.asks > MS.ASK_FRAMES then
+    scene.asks = scene.asks + 1
+    if scene.asks > MS.ASK_FRAMES then
       MS_Log("the framework did not answer: the retail main menu")
-      ms.phase = "off"
+      scene.phase = "off"
     end
     return
   end
   if state == "switching" or state == "up" then
-    ms.phase = "going_up"
-    ms.key = key
+    scene.phase = "going_up"
+    scene.key = key
     local sc = VRFW.host.command(MS.SCENE, key)
-    ms.hide = type(sc) == "table" and type(sc.hide_layers) == "table" and sc.hide_layers or {}
+    scene.hide = type(sc) == "table" and type(sc.hide_layers) == "table" and sc.hide_layers or {}
     -- a walkable scene's main menu with walk_menu_fade_seconds = 0 comes over the live field: never held black
-    ms.seamless = type(sc) == "table" and sc.walk == 1 and tonumber(sc.walk_menu_fade_seconds) == 0
+    scene.seamless = type(sc) == "table" and sc.walk == 1 and tonumber(sc.walk_menu_fade_seconds) == 0
     MS_Hide()
     return
   end
@@ -1255,25 +1255,25 @@ local function MS_Ask()
   MS_HudBack()                 -- no scene up: the field HUD is the game's again
   local k = VRFW.host.command(MS.FOR, MS.MENU)
   if type(k) ~= "string" then
-    ms.asks = ms.asks + 1
-    if ms.asks > MS.ASK_FRAMES then ms.phase = "off" end
+    scene.asks = scene.asks + 1
+    if scene.asks > MS.ASK_FRAMES then scene.phase = "off" end
     return
   end
   if k == "" then
-    ms.phase = "off"
+    scene.phase = "off"
     return
   end
   if VRFW.host.command(MS.HAS_SAVE, 1) ~= true then
     MS_Log("scene", k, "skipped: no save data (the scene loads the save first)")
     VRFW.host.command(MS.SET, "uncover", "no save data")
-    ms.phase = "off"
+    scene.phase = "off"
     return
   end
   local sc = VRFW.host.command(MS.SCENE, k)
-  ms.timeout = type(sc) == "table" and tonumber(sc.timeout_ms) and math.floor(sc.timeout_ms / 1000 * 60) or 600
+  scene.timeout = type(sc) == "table" and tonumber(sc.timeout_ms) and math.floor(sc.timeout_ms / 1000 * 60) or 600
   -- a walkable scene never shows this menu on its way in: its request need not wait for the menu's opening
-  ms.walk_entry = type(sc) == "table" and sc.walk == 1
-  ms.key, ms.phase, ms.frames = k, "wait_ready", 0
+  scene.walk_entry = type(sc) == "table" and sc.walk == 1
+  scene.key, scene.phase, scene.frames = k, "wait_ready", 0
   VRFW.host.command(MS.FADE, 1, 0)
   MS_Log("scene", k, "declared for this menu: black, waiting for the menu to be ready")
 end
@@ -1282,19 +1282,19 @@ end
 -- field state comes back over the map it kept); refused, the reset walks again at the kept place. `why` names the
 -- press (Back, the scene's main menu entry). Answers true when one of the two went.
 local function MS_WalkOn(why)
-  local okr, whyr = VRFW.host.command(MS.RESUME, ms.key)
+  local okr, whyr = VRFW.host.command(MS.RESUME, scene.key)
   if okr == 1 then
     VRFW.param.set(MS.RESUME_PARAM, 1)
     MS_TellTitle()
-    ms.phase = "off"
+    scene.phase = "off"
     MS_Log(why, "on the walkable scene's main menu: walking on (no reset)")
     return true
   end
   MS_Log(why, "without the reset refused (", tostring(whyr), "): the reset walks again")
-  local ok, whyw = VRFW.host.command(MS.REWALK, ms.key)
+  local ok, whyw = VRFW.host.command(MS.REWALK, scene.key)
   if ok == 1 then
     VRFW.host.command(MS.FADE, 1, 0.3)
-    ms.phase = "off"
+    scene.phase = "off"
     MS_Log(why, "on the walkable scene's main menu: walking again")
     return true
   end
@@ -1307,108 +1307,108 @@ end
 --- now, with no reset ("ask": the framework made the scene this menu's); nil when this menu cannot go on (the caller
 --- resets).
 function VRFW.menu_scene.enter(key)
-  if ms.phase == "up" and ms.walk and ms.key == key then
+  if scene.phase == "up" and scene.walk and scene.key == key then
     return MS_WalkOn("the scene's entry") and "walk_on" or nil
   end
-  if ms.phase ~= "off" then return nil end
-  ms.phase, ms.frames, ms.asks = "ask", 0, 0
+  if scene.phase ~= "off" then return nil end
+  scene.phase, scene.frames, scene.asks = "ask", 0, 0
   MS_Log("scene", key, "asked by its main menu entry: this title asks for it (no reset)")
   return "ask"
 end
 
 --- Internal: Tells whether this menu is on a scene's way in (asking, waiting for the menu, the request sent or taken).
 function VRFW.menu_scene.entering()
-  return ms.phase == "ask" or ms.phase == "wait_ready" or ms.phase == "requested" or ms.phase == "handed"
+  return scene.phase == "ask" or scene.phase == "wait_ready" or scene.phase == "requested" or scene.phase == "handed"
 end
 
 local function MS_Step()
-  if ms.phase == "off" then
+  if scene.phase == "off" then
     return
   end
-  ms.frames = ms.frames + 1
-  if ms.phase == "ask" then
+  scene.frames = scene.frames + 1
+  if scene.phase == "ask" then
     MS_Ask()
-  elseif ms.phase == "wait_ready" then
+  elseif scene.phase == "wait_ready" then
     VRFW.host.command(MS.FADE, 1, 0)
     -- A walkable scene's way in is black and never shows this menu: its request goes as soon as title_main reads the
     -- menu's requests (TITLE_READY) with no window over the menu, without waiting for the menu's opening to end (about
     -- 0.7 s in the owner's log of 2026-11-21).
-    local early = ms.walk_entry and VRFW.param.has(MS.TITLE_READY)
+    local early = scene.walk_entry and VRFW.param.has(MS.TITLE_READY)
       and VRFW.host.command(MS.MSG_BUSY) ~= true and VRFW.host.command(MS.IS_MENU, MS.SHEET) ~= true
     if early or MS_Ready() then
-      local ok = VRFW.host.command(MS.SET, "requested", ms.key)
+      local ok = VRFW.host.command(MS.SET, "requested", scene.key)
       if ok == 1 then
         VRFW.host.command(MS.FADE, 1, 0)
         VRFW.param.set(MS.GO, 1)
         MS_TellTitle()
-        ms.phase, ms.frames = "requested", 0
-        MS_Log("black: Options requested from the title (it loads the save, then the map of", ms.key, "loads)",
+        scene.phase, scene.frames = "requested", 0
+        MS_Log("black: Options requested from the title (it loads the save, then the map of", scene.key, "loads)",
           early and "before the menu's opening ended" or "with the menu ready")
       elseif ok == 0 then
         MS_Fail("the framework refused the request")
       end
-    elseif ms.frames > MS.READY_FRAMES then
+    elseif scene.frames > MS.READY_FRAMES then
       MS_Log("the menu was not ready within", MS.READY_FRAMES, "frames: the retail main menu this time")
       VRFW.host.command(MS.SET, "uncover", "the menu was not ready")
       VRFW.host.command(MS.FADE, 0, 0.3)
-      ms.phase = "off"
+      scene.phase = "off"
     end
-  elseif ms.phase == "requested" then
+  elseif scene.phase == "requested" then
     VRFW.host.command(MS.FADE, 1, 0)    -- stay black until the title leaves
     if not VRFW.param.has(MS.GO) then
-      ms.phase = "handed"
-      MS_Log("title_main took the request after", ms.frames, "frame(s)")
-    elseif ms.frames > ms.timeout then
-      MS_Fail("title_main did not take the request within " .. ms.timeout .. " frames")
+      scene.phase = "handed"
+      MS_Log("title_main took the request after", scene.frames, "frame(s)")
+    elseif scene.frames > scene.timeout then
+      MS_Fail("title_main did not take the request within " .. scene.timeout .. " frames")
     end
-  elseif ms.phase == "going_up" then
+  elseif scene.phase == "going_up" then
     MS_Hide()
     -- Native title/menu opening animations may request their own fade-in.
-    if not ms.seamless then VRFW.host.command(MS.FADE, 1, 0) end
-    ms.wait_up = (ms.wait_up or 0) + 1
-    if (not MS_Ready() or not VRFW.param.has(MS.TITLE_READY)) and ms.wait_up < 300 then
+    if not scene.seamless then VRFW.host.command(MS.FADE, 1, 0) end
+    scene.wait_up = (scene.wait_up or 0) + 1
+    if (not MS_Ready() or not VRFW.param.has(MS.TITLE_READY)) and scene.wait_up < 300 then
       return
     end
-    if ms.wait_up >= 300 then MS_Log("the title did not report ready within 300 frames: up anyway") end
-    if not MS_GoUp(ms.key) and ms.wait_up > 300 + MS.ASK_FRAMES then
+    if scene.wait_up >= 300 then MS_Log("the title did not report ready within 300 frames: up anyway") end
+    if not MS_GoUp(scene.key) and scene.wait_up > 300 + MS.ASK_FRAMES then
       MS_Fail("the framework did not confirm the scene up")
     end
-  elseif ms.phase == "up" then
-    ms.up_frames = ms.up_frames + 1
-    if ms.home_restore ~= nil then
+  elseif scene.phase == "up" then
+    scene.up_frames = scene.up_frames + 1
+    if scene.home_restore ~= nil then
       -- a left / right into or out of the home entry: the row's focus to the tile it keeps
-      local to, leave = ms.home_restore, ms.home_leave
-      ms.home_restore, ms.home_leave = nil, false
+      local to, leave = scene.home_restore, scene.home_leave
+      scene.home_restore, scene.home_leave = nil, false
       if leave then
         MS_SetHome(false, "left / right")
-        ms.focus_wait = { idx = to, last = ms.up_frames + MS.FOCUS_WAIT_FRAMES }
+        scene.focus_wait = { idx = to, last = scene.up_frames + MS.FOCUS_WAIT_FRAMES }
       end
-      ms.own_move = ms.up_frames
+      scene.own_move = scene.up_frames
       VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, to, true)
     end
     MS_ReportFocus()
-    if ms.modes then
-      MS_Hide(ms.up_frames % 30 == 0)
-      if ms.hot.restore ~= nil then
+    if scene.modes then
+      MS_Hide(scene.up_frames % 30 == 0)
+      if scene.hot.restore ~= nil then
         -- a left / right between hotspots: the row's focus back on its mode
-        ms.own_move = ms.up_frames
-        VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, ms.hot.restore, true)
-        ms.hot.restore = nil
+        scene.own_move = scene.up_frames
+        VRFW.host.menu_command(MS.FOCUS_MARK, MS.UPPER, scene.hot.restore, true)
+        scene.hot.restore = nil
       end
       MS_ModeFrame()
       MS_HotFrame()
       MS_ScreenFrame()
       MS_DoorFrame()
       MS_FloodFrame()
-    elseif ms.up_frames % 30 == 0 then
+    elseif scene.up_frames % 30 == 0 then
       MS_Hide(true)
     end
-    MS_TagFrame(ms.up_frames % 30 == 0)
-    if ms.up_frames % 30 == 0 then
+    MS_TagFrame(scene.up_frames % 30 == 0)
+    if scene.up_frames % 30 == 0 then
       MS_CloseField()
     end
-    if ms.up_frames == 60 then
-      MS_Log("scene up for", ms.up_frames, "frames (", math.floor(ms.up_frames / 60), "s )")
+    if scene.up_frames == 60 then
+      MS_Log("scene up for", scene.up_frames, "frames (", math.floor(scene.up_frames / 60), "s )")
     end
   end
 end
@@ -1422,18 +1422,18 @@ if VRFW.host ~= nil then
     phase = "before",
     fn = function()
       MS_HideOwn()
-      ms.phase, ms.frames, ms.asks, ms.key, ms.hide, ms.hidden, ms.up_frames = "ask", 0, 0, nil, {}, {}, 0
-      ms.counts, ms.hidden_set, ms.modes, ms.mode_idx, ms.label, ms.cursor_hidden, ms.label_count = {}, {}, false, nil, nil, false, nil
-      ms.hot, ms.own_move, ms.screens = { n = 0, list = {}, sel = 1 }, false, {}
-      ms.frame_count, ms.frame_shown, ms.flood, ms.door = nil, false, nil, nil
+      scene.phase, scene.frames, scene.asks, scene.key, scene.hide, scene.hidden, scene.up_frames = "ask", 0, 0, nil, {}, {}, 0
+      scene.counts, scene.hidden_set, scene.modes, scene.mode_idx, scene.label, scene.cursor_hidden, scene.label_count = {}, {}, false, nil, nil, false, nil
+      scene.hot, scene.own_move, scene.screens = { n = 0, list = {}, sel = 1 }, false, {}
+      scene.frame_count, scene.frame_shown, scene.flood, scene.door = nil, false, nil, nil
       MS_Clear(MS.STORY_PICK)           -- A submenu pick never outlives the title it came from.
       MS_Clear(MS.CHRONICLE_WAIT)
       VRFW.host.command(MS.PENDING, "")           -- a title opened: no menu after a leave is waiting
-      ms.close, ms.closed, ms.seen, ms.wait_up = {}, 0, {}, 0
+      scene.close, scene.closed, scene.seen, scene.wait_up = {}, 0, {}, 0
       MS_Clear(MS.GO)    -- A request never outlives the title it came from.
       MS_Clear(MS.OPTIONS)
       MS_Clear(MS.TITLE_READY)          -- set again by this title's title_main once it reads requests
-      ms.home_shot, ms.home, ms.home_restore, ms.home_leave, ms.focus_wait = nil, false, nil, false, nil
+      scene.home_shot, scene.home, scene.home_restore, scene.home_leave, scene.focus_wait = nil, false, nil, false, nil
     end,
   })
   -- frame-calls: loop left: while the title's menu scene is up, MS_Step asks the scene's hotspots, screens and shot
@@ -1456,7 +1456,7 @@ if VRFW.host ~= nil then
     phase = "before",
     priority = -100,
     fn = function(a1)
-      if ms.phase == "up" and ms.home and a1 == MS.UPPER then
+      if scene.phase == "up" and scene.home and a1 == MS.UPPER then
         MS_Log("A on the home entry: nothing")
         return VRFW.host.HALT
       end
@@ -1466,14 +1466,14 @@ if VRFW.host ~= nil then
     id = MS.ID .. ".hotspot_group_back",
     phase = "around",
     fn = function(nxt, ...)
-      local h = ms.hot
-      if ms.phase == "up" and h and (h.group or "") ~= "" then
+      local h = scene.hot
+      if scene.phase == "up" and h and (h.group or "") ~= "" then
         MS_Log("hotspot group", h.group, "left (Back)")
         h.group, h.shot = "", nil
         VRFW.host.command(MS.SOUND, MS.SOUND_MOVE)
         return 1
       end
-      if ms.phase == "up" and ms.walk and MS_WalkOn("Back") then
+      if scene.phase == "up" and scene.walk and MS_WalkOn("Back") then
         return 1
       end
       return nxt(...)
@@ -1483,16 +1483,16 @@ if VRFW.host ~= nil then
     id = MS.ID .. ".tile_action",
     phase = "around",
     fn = function(nxt, a1, a2, ...)
-      if ms.phase == "up" and a1 == MS.UPPER and ms.hot and ms.hot.active then
+      if scene.phase == "up" and a1 == MS.UPPER and scene.hot and scene.hot.active then
         local ok, handled, press = pcall(MS_HotEnter)
         if ok and handled then
           if press then return nxt(a1, a2, ...) end
           return
         end
       end
-      if ms.phase == "up" and a1 == MS.UPPER and type(GetTitleMenuItemId) == "function" and ms.actions then
+      if scene.phase == "up" and a1 == MS.UPPER and type(GetTitleMenuItemId) == "function" and scene.actions then
         local ok, item = pcall(GetTitleMenuItemId, a2, true)
-        local act = ok and type(item) == "number" and ms.actions[VRFW.ids.unsigned_or(item, 0)] or nil
+        local act = ok and type(item) == "number" and scene.actions[VRFW.ids.unsigned_or(item, 0)] or nil
         MS_Clear(MS.LEAVE_WHITE)
         if act and act.leave_white == 1 then
           VRFW.param.set(MS.LEAVE_WHITE, 1)
@@ -1502,7 +1502,7 @@ if VRFW.host ~= nil then
           VRFW.param.set(MS.CHRONICLE_WAIT, tonumber(act.ms) or 800)
           MS_TellTitle()
           if type(act.shot) == "string" and act.shot ~= "" then
-            VRFW.host.command(MS.SHOT, ms.key, act.shot)
+            VRFW.host.command(MS.SHOT, scene.key, act.shot)
           end
           MS_Log("tile action chronicle_map: push-in", tostring(act.shot), tonumber(act.ms), "ms, then the Chronicle map")
         elseif act and act.action == "continue_story" then
@@ -1511,7 +1511,7 @@ if VRFW.host ~= nil then
             MS_Clear(MS.STORY_GO)
             VRFW.param.set(MS.STORY_GO, tonumber(act.ms) or 800)
             if type(act.shot) == "string" and act.shot ~= "" then
-              VRFW.host.command(MS.SHOT, ms.key, act.shot)
+              VRFW.host.command(MS.SHOT, scene.key, act.shot)
             end
             MS_Log("tile action continue_story: push-in", tostring(act.shot), tonumber(act.ms), "ms, then the story («Continuar»)")
           else
@@ -1527,7 +1527,7 @@ if VRFW.host ~= nil then
     id = MS.ID .. ".shot_keys",
     phase = "around",
     fn = function(nxt, a1, a2, ...)
-      if a1 == MS.FOCUS_MOVE and ms.phase == "up" and ms.modes then
+      if a1 == MS.FOCUS_MOVE and scene.phase == "up" and scene.modes then
         local ok, done = pcall(MS_ModeUpDown, a2)
         if ok and done then return end
         return nxt(a1, a2, ...)
@@ -1535,11 +1535,11 @@ if VRFW.host ~= nil then
       if a1 ~= MS.SHOT_PREV and a1 ~= MS.SHOT_NEXT then
         return nxt(a1, a2, ...)
       end
-      if ms.phase == "up" and ms.modes then
+      if scene.phase == "up" and scene.modes then
         local ok, err = pcall(MS_ModeStep, a1 == MS.SHOT_PREV and -1 or 1)
         if not ok then MS_Log("mode key error:", tostring(err)) end
-      elseif ms.phase == "up" then
-        local shot = VRFW.host.command(MS.SHOT_STEP, ms.key, a1 == MS.SHOT_PREV and -1 or 1)
+      elseif scene.phase == "up" then
+        local shot = VRFW.host.command(MS.SHOT_STEP, scene.key, a1 == MS.SHOT_PREV and -1 or 1)
         MS_Log("shot key", a1 == MS.SHOT_PREV and "previous" or "next", "-> shot", tostring(shot))
       end
     end,
@@ -1549,16 +1549,16 @@ if VRFW.host ~= nil then
     phase = "around",
     fn = function(nxt, a1, ...)
       -- (a move made here is reported within a few frames; an older mark is stale)
-      if ms.own_move and ms.up_frames - ms.own_move <= 5 then
-        ms.own_move = false
+      if scene.own_move and scene.up_frames - scene.own_move <= 5 then
+        scene.own_move = false
         local r = table.pack(nxt(a1, ...))
-        if ms.phase == "up" and ms.modes then MS_Hide() end
+        if scene.phase == "up" and scene.modes then MS_Hide() end
         return table.unpack(r, 1, r.n)
       end
-      if ms.phase == "up" and a1 == MS.UPPER and ms.hot and ms.hot.active and ms.hot.n > 1 then
+      if scene.phase == "up" and a1 == MS.UPPER and scene.hot and scene.hot.active and scene.hot.n > 1 then
         local new = VRFW.host.menu_command(MS.FOCUS_INDEX, MS.UPPER)
         local _, old = MS_Selected()
-        if type(new) == "number" and type(old) == "number" and new ~= old and ms.hot.keys == "direction" then
+        if type(new) == "number" and type(old) == "number" and new ~= old and scene.hot.keys == "direction" then
           local n = type(GetItemButtonNum) == "function" and GetItemButtonNum(true) or 0
           local step = (n > 0) and ((new - old) % n) or (new - old)
           local ok, err = pcall(MS_HotDirection, step == 1 and 1 or -1, 0)
@@ -1571,7 +1571,7 @@ if VRFW.host ~= nil then
           MS_Log("hotspot move error:", tostring(err))
         end
       end
-      if ms.phase == "up" and ms.modes and ms.home_shot and a1 == MS.UPPER then
+      if scene.phase == "up" and scene.modes and scene.home_shot and a1 == MS.UPPER then
         local new = VRFW.host.menu_command(MS.FOCUS_INDEX, MS.UPPER)
         local layer, old = MS_Selected()
         if layer == MS.UPPER and type(new) == "number" and type(old) == "number" and new ~= old then
@@ -1581,7 +1581,7 @@ if VRFW.host ~= nil then
         end
       end
       local r = table.pack(nxt(a1, ...))
-      if ms.phase == "up" and ms.modes then MS_Hide() end
+      if scene.phase == "up" and scene.modes then MS_Hide() end
       return table.unpack(r, 1, r.n)
     end,
   })
@@ -1590,15 +1590,15 @@ if VRFW.host ~= nil then
     phase = "after",
     fn = function(r, a1, a2)
       -- the title laid out one of the scene's own layers again: what was sent to it is sent whole next time
-      if a1 == MS.LABEL and ms.label_sent then ms.label_sent[a2 or 0] = nil end
-      if a1 == MS.FRAME and ms.frame_sent then ms.frame_sent[a2 or 0] = nil end
-      for _, st in pairs(ms.screens or {}) do
+      if a1 == MS.LABEL and scene.label_sent then scene.label_sent[a2 or 0] = nil end
+      if a1 == MS.FRAME and scene.frame_sent then scene.frame_sent[a2 or 0] = nil end
+      for _, st in pairs(scene.screens or {}) do
         if st.sent then st.sent[a1] = nil end
       end
-      if ms.phase ~= "up" and ms.phase ~= "going_up" then
+      if scene.phase ~= "up" and scene.phase ~= "going_up" then
         return
       end
-      for _, id in ipairs(ms.hide) do
+      for _, id in ipairs(scene.hide) do
         if a1 == id then
           VRFW.host.menu_command(MS.VISIBLE, a1, a2 or 0, false)
         end

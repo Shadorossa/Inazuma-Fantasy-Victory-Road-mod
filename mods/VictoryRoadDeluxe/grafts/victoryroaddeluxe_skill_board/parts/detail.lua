@@ -122,6 +122,7 @@ local function panel_row(move, team_info, open)
   end
   if VRFW.technique_looks.shows_tension(move) then
     local known, cost = funcLuaCommand(@crc:CMND_GET_SOCCER_SKILL_INFO@, move, DETAIL.panel.cost_field)
+    cost = VictoryRoadDeluxe.move_power.chosen(move, chara) or cost   -- the chosen technique power is its cost
     -- the plain tension look back on the gauge: the Spirit card (parts/spirit_panel.lua) gives it the PEG / SP look
     VRFW.ui_plates.move_plate.tension(L.panel, 0, (known and type(cost) == "number") and cost or nil,
       {teams = table.pack(team_info, 255), look = function(layer, inst)

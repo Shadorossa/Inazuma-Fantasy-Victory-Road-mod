@@ -200,7 +200,7 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     S.hint = text
     if on then
       menu(C.TEXT, BANNER, PART.TEXT, text, 0)
-      local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, BANNER, 0, PART.TEXT, text))) or 0
+      local wide = VRFW.text_fold.measure(BANNER, 0, PART.TEXT, text) or 0
       -- the text draws centred on its box: the box's centre at the text's middle
       menu(VRFW.commands.NODE_POSITION, BANNER, 0, PART.TEXT_PAGE, AXIS.X,
         cfg.hint_x + wide / 2 - (cfg.text_box_x + cfg.text_box_width / 2))
@@ -296,7 +296,7 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     end
   end })
 
-  -- a show or hide of the card after its fill (a locked row hides it, VRFW shop_locks; another kind of item)
+  -- a show or hide of the card after its fill (another kind of item)
   VRFW.host.hook_command(C.VISIBLE, function(nxt, id, layer, instance, on, ...)
     local r = table.pack(nxt(id, layer, instance, on, ...))
     if layer == CARD and (instance or 0) == 0 and (S.move ~= nil or S.shown) then

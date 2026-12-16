@@ -2,13 +2,12 @@
 -- 2026-12-08, approved mockup: 5 cells of equal width across the card). One rectangle per level of the focused move,
 -- lowest first: on top the level's logo, the game's own evolution mark of that grade as the move lists draw it
 -- (AppendEvoCodeToSkillName of the move's growth type; «Nivel n» for a move whose growth type has none), centred under
--- it what that level gives the move, read from CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS (Features/TechniqueRules
--- hissatsu_levels.lua: the recast growth of each grade and the evolution cut-in from its grade on), and at its bottom,
--- inside it, the own icon of the item that gives that level (the last grade's item, «Cuaderno de evolución definitiva»,
--- on the last grade, the raise item «Mejora de supertécnica» on the others) and how many of it the level-up takes (the
--- `item` and `cost` of CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, from threshold to threshold; [levels.icon]). Per
--- player (owner 2026-12-13): where a player is known, the level after his grade shows what the skill board would take
--- from him, the uses his move still misses (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT with his uses).
+-- it what that level gives the move, with its final values (the power, recast, TP cost, barrier damage, passive and
+-- evolution cut-in that change there), read from CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS (Features/TechniqueRules
+-- hissatsu_levels.lua), and at its bottom, inside it, the own icon of the item that gives that level and how many of it
+-- the level-up takes (its `item` and `cost`, from the uses of the level before; [levels.icon]). Per player (owner
+-- 2026-12-13): where a player is known, the level after his grade shows what the skill board would take from him, the
+-- uses his move still misses (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT with his uses).
 -- The move panel (skill_panel.lua) gives the row its box: its left, its top and its width. A move without levels
 -- (talents, auras, skills) has no row. Geometry in [levels] (keshin_skill_model.toml).
 -- Where a player is known (the skill board's move pickers, VictoryRoadDeluxe.board_pick) the rectangle of that player's
@@ -33,9 +32,9 @@ do
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,               -- (layer, text node, string, instance)
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
-    EFFECTS = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS@, -- (move) -> { count, [i] = { level, kind, value, text, shown } }
+    EFFECTS = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS@, -- (move) -> { count, [i] = { level, item, cost, texts } }
     USES = @crc:CMND_VICTORYROADDELUXE_HISSATSU_USES@,             -- (chara, move) -> uses, grade, uses of the next grade
-    ITEM_AT = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT@, -- (item, grade, uses) -> answer, new grade, items it takes
+    ITEM_AT = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT@, -- (move, grade, uses) -> answer, new grade, item, how many
   }
   local ITEM_OK = 0   -- the level item command's answer when the item applies (levels.lua M.ITEM.ok)
   local ICON = {
@@ -153,37 +152,13 @@ do
       return known or nil
     end
     local answer = VRFW.host.command(C.EFFECTS, move)
-    local by_level, levels, items, costs = {}, {}, {}, {}
-    if type(answer) == "table" then
-      for i = 1, tonumber(answer.count) or 0 do
-        local e = answer[i]
-        local level = type(e) == "table" and tonumber(e.level) or nil
-        if level ~= nil then
-          if tonumber(e.item) ~= nil then
-            items[level], costs[level] = tonumber(e.item), tonumber(e.cost)
-          end
-          local text = type(e.text) == "string" and e.text or ""
-          if type(e.shown) == "string" and e.shown ~= "" then
-            text = text ~= "" and (text .. " " .. e.shown) or e.shown
-          end
-          if by_level[level] == nil then
-            by_level[level] = {}
-            levels[#levels + 1] = level
-          end
-          if text ~= "" then
-            table.insert(by_level[level], text)
-          end
-        end
-      end
-    end
-    table.sort(levels)
     local growth = VictoryRoadDeluxe.skill_info.get(move, VictoryRoadDeluxe.skill_info.FIELD.growth)
     growth = type(growth) == "number" and growth or nil
     local rows = {}
-    for i = 1, math.min(#levels, #CELL_LAYERS) do
-      local level = levels[i]
-      rows[i] = { level = level, logo = logo_of(level, growth), value = table.concat(by_level[level], "\n"),
-        item = items[level] or 0, cost = costs[level] }
+    for i = 1, math.min(type(answer) == "table" and tonumber(answer.count) or 0, #CELL_LAYERS) do
+      local e = answer[i]
+      rows[i] = { level = e.level, logo = logo_of(e.level, growth), value = table.concat(e.texts, "\n"), item = e.item,
+        cost = e.cost }
     end
     state.rows[move] = #rows > 0 and rows or false
     return #rows > 0 and rows or nil
@@ -274,8 +249,9 @@ do
     local text = cost ~= nil and cost > 1 and tostring(cost) or ""
     local wide = 0
     if text ~= "" then
-      wide = ICON.COUNT_GAP + (tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, COUNT.text, text))) or 0)
+      wide = ICON.COUNT_GAP + (VRFW.text_fold.measure(layer, 0, COUNT.text, text) or 0)
       menu(C.TEXT, layer, COUNT.text, text, 0)
+      VRFW.ui_palette.ink(layer, 0, COUNT.text, G.text_role)
     end
     menu(VRFW.commands.TEXT_VISIBLE, layer, COUNT.text, text ~= "", 0)
     local left = (state.cell - ICON.SIZE - wide) / 2
@@ -290,13 +266,15 @@ do
     B.fit_style(layer, LOGO.text, row.logo, state.cell - 2 * G.pad, G.logo_styles)
     menu(C.TEXT, layer, LOGO.text, row.logo, 0)
     B.set_lines(layer, VALUE.text, row.value, state.fit)
+    VRFW.ui_palette.ink(layer, 0, LOGO.text, G.text_role)
+    VRFW.ui_palette.ink(layer, 0, VALUE.text, G.text_role)
     icon(state, i, row.item)
     requirement(state, i, cost)
   end
 
-  -- The grade and the uses of move `move` of the player the screen is for (the skill board's move picker), nil
-  -- without one.
-  local function player_level(move)
+  --- The grade and the uses of move `move` of the player the screen is for (the skill board's move picker), nil
+  --- without one.
+  function L.player_level(move)
     local pick = VictoryRoadDeluxe.board_pick
     if type(pick) ~= "table" or (tonumber(pick.slot) or 0) == 0 or pick.chara == nil or pick.chara == 0 then
       return nil
@@ -308,13 +286,13 @@ do
     return tonumber(grade), tonumber(uses) or 0
   end
 
-  -- What rectangle `row` costs the player at `grade` with `uses` uses: the runtime's cost on the level after his
-  -- grade, the move's own cost (threshold to threshold) on the others and without a player.
-  local function cost_for(row, grade, uses)
-    if grade == nil or row.level ~= grade + 1 or (row.item or 0) == 0 then
+  -- What rectangle `row` of move `move` costs the player at `grade` with `uses` uses: the runtime's cost on the level
+  -- after his grade, the move's own cost (from the uses of the level before) on the others and without a player.
+  local function cost_for(move, row, grade, uses)
+    if grade == nil or row.level ~= grade + 1 or row.item == 0 then
       return row.cost
     end
-    local answer, new, cost = VRFW.host.command(C.ITEM_AT, row.item, grade, uses)
+    local answer, new, _, cost = VRFW.host.command(C.ITEM_AT, move, grade, uses)
     if answer ~= ITEM_OK or new ~= row.level or tonumber(cost) == nil then
       return row.cost
     end
@@ -344,9 +322,9 @@ do
       return mark(state, 0)
     end
     place_row(state, top)
-    local grade, uses = player_level(move)
+    local grade, uses = L.player_level(move)
     for i, row in ipairs(rows) do
-      fill(state, i, row, cost_for(row, grade, uses))
+      fill(state, i, row, cost_for(move, row, grade, uses))
     end
     show(state, #rows)
     local cell = 0

@@ -7,23 +7,7 @@ if_option = "injuries"
 
 [[add]]
 id = "Injury"
-blocks = ["injury_stats", "injury_speed"]
+# per injury level
+effects = { all_stats = ["-10%", "-20%", "-30%"], move_speed = ["-8%", "-15%", "-25%"] }
 grant = true
 hud_plate = "malus"
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# every match stat, in % of the base, per injury level
-[[add.embed.VRFW.Stat]]
-id = "injury_stats"
-stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
-mode = "percent"
-value = -10
-value_by_level = [-10, -20, -30]
-
-# the move speed, in %, per injury level
-[[add.embed.VRFW.MoveSpeed]]
-id = "injury_speed"
-percent = -8
-value_by_level = [-8, -15, -25]

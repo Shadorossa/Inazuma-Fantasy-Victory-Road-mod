@@ -1,8 +1,9 @@
--- Locked skills on the move list's pickers (docs/mods/basicqol.md B10): while the move list (ability_list_menu) picks a
--- move for another screen (VRFW.ability_list_pick, docs/framework/ability-list-pick.md: a mod's skill board), it lists
--- every technique of the shown tab, the ones the bag does not hold greyed in the game's order (VRFW.ability_list_locked,
--- docs/framework/ability-list-locked.md). A locked row can be focused and its card read, but not placed: this file
--- refuses it through VRFW.ability_list_pick.refuse, so the picking screen greys it and refuses it with the game's sound.
+-- Locked skills of the move list (ability_list_menu; docs/mods/basicqol.md B10): the «Habilidades» screen and the
+-- pickers another screen opens on it (VRFW.ability_list_pick, docs/framework/ability-list-pick.md: a mod's skill board)
+-- list every technique of the shown tab, the ones the bag does not hold greyed in the game's order and without counts
+-- (VRFW.ability_list_locked, VRFW.ability_list_rows: docs/framework/ability-list-locked.md). A locked row can be focused
+-- and its card read. In a pick it cannot be placed: this file refuses it through VRFW.ability_list_pick.refuse, so the
+-- picking screen greys it and refuses it with the game's sound; outside a pick this file greys it.
 -- On while the option row BasicQOL.locked_skills is on and the «Mostrar bloqueadas» row of the filter's «Estado» tab is
 -- ticked (an option row: on by default, VRFW.technique_filter.option). The card of a focused locked row says how to get
 -- it in place of its description («Cómo conseguirla: …»: the picked player's learn level, a shop, Chronicle or Taisen
@@ -35,10 +36,12 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
       [VRFW.crc32("team00_30_aura_mode_change_detail_info")] = true,
     },
     REASON = "locked",
+    ROWS_ID = "BasicQOL.locked_skills",                                -- who hides the counts (VRFW.ability_list_rows)
   }
   -- on: the list adds the locked rows; moves: [move] = item of the locked rows drawn; focused: the focused row's move;
-  -- how: the card line of the focused locked row (nil = the game's description); sources: [item] = its card line
-  local L = { on = false, moves = {}, focused = 0, how = nil, sources = {} }
+  -- how: the card line of the focused locked row (nil = the game's description); sources: [item] = its card line;
+  -- card: the arguments the focused row's card was last filled with; over: the list is closing (its rows stay as drawn)
+  local L = { on = false, moves = {}, focused = 0, how = nil, sources = {}, card = nil, over = false }
   BasicQOL.locked_skills = L
 
   local Log = VRFW.logger.new("BasicQOL locked skills")
@@ -54,7 +57,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
   end
 
   local function Set(on)
-    L.on, L.moves, L.focused, L.how, L.sources = on, {}, 0, nil, {}
+    L.on, L.moves, L.focused, L.how, L.sources, L.card = on, {}, 0, nil, {}, nil
     VRFW.ability_list_locked.set(on)
   end
 
@@ -107,20 +110,12 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
 
   local Refuse -- the refusal of a locked row (below)
 
-  -- The locked rows follow the pick: set before the game's OnInit builds the list, whichever mod's OnInit wrapper runs
-  -- first (the picking mod starts its pick in its own; a pick already running is heard at once).
-  local function Follow(pick)
-    local want = pick ~= nil and Wanted()
-    if want ~= L.on then
-      Set(want)
-      Log("pick", pick and pick.owner or "ended", ": locked rows", want and "on" or "off")
-    end
-  end
-
+  -- set before the game's OnInit builds the list
   on("OnInit", function(nxt, ...)
-    Set(false)
+    L.over = false
+    Set(Wanted())
     VRFW.ability_list_pick.refuse("BasicQOL.locked_skills", Refuse)
-    VRFW.ability_list_pick.on_change("BasicQOL.locked_skills", Follow)
+    Log("locked rows", L.on and "on" or "off")
     return nxt(...)
   end)
 
@@ -128,31 +123,43 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
   -- the list's filter); a change rebuilds the list once.
   on("OnAfterReceiveFilterParam", function(nxt, ...)
     local r = table.pack(nxt(...))
-    if Picking() then
-      local want = Wanted()
-      if want ~= L.on then
-        Set(want)
-        Log("locked rows", want and "on" or "off", "(filter)")
-        Rebuild()
-      end
+    local want = Wanted()
+    if want ~= L.on then
+      Set(want)
+      Log("locked rows", want and "on" or "off", "(filter)")
+      Rebuild()
     end
     return table.unpack(r, 1, r.n)
   end)
 
-  -- A drawn row: its move is marked locked before the pick graft asks the board about it.
+  -- A drawn row: its move is marked locked before the pick graft asks the board about it; a locked row shows no counts
+  -- (it has no copies) and, outside a pick, is greyed here (a pick greys every row it refuses).
   on("UpdateListItem", function(nxt, layer, instance, inventory, ...)
-    if L.on and layer == K.ITEM then
-      local move = VRFW.ids.unsigned(VRFW.host.command(VRFW.commands.ITEM_TO_SKILL, inventory) or 0)
-      if move ~= 0 then
-        L.moves[move] = VRFW.ability_list_locked.is_locked(inventory) and inventory or nil
-      end
+    if layer ~= K.ITEM or L.over then
+      return nxt(layer, instance, inventory, ...)
     end
-    return nxt(layer, instance, inventory, ...)
+    local locked = L.on and VRFW.ability_list_locked.is_locked(inventory)
+    local move = L.on and VRFW.ids.unsigned(VRFW.host.command(VRFW.commands.ITEM_TO_SKILL, inventory) or 0) or 0
+    local news = locked and move ~= 0 and L.moves[move] == nil
+    if move ~= 0 then
+      L.moves[move] = locked and inventory or nil
+    end
+    local r = table.pack(nxt(layer, instance, inventory, ...))
+    VRFW.ability_list_rows.hide_counts(layer, instance, K.ROWS_ID, locked and "all" or nil)
+    if not Picking() then
+      VRFW.ability_list_rows.shade(layer, instance, locked)
+    end
+    -- the card was filled before its row was drawn: filled again, now that the row is known to be locked
+    if news and move == L.focused and L.card ~= nil then
+      UpdateSkillDetailWindow(table.unpack(L.card, 1, L.card.n))
+    end
+    return table.unpack(r, 1, r.n)
   end)
 
   -- The focused row's move, for the footer, and its card line when it is locked (set before the game fills the card).
   on("UpdateSkillDetailWindow", function(nxt, move, ...)
     L.focused = type(move) == "number" and VRFW.ids.unsigned(move) or 0
+    L.card = L.on and table.pack(move, ...) or nil
     local item = L.on and L.moves[L.focused] or nil
     L.how = nil
     if item ~= nil then
@@ -167,6 +174,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
   end)
 
   local function Finish()
+    L.over = true
     if L.on then
       Set(false)
     end
@@ -202,7 +210,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     return nxt(id, layer, node, text, ...)
   end, "BasicQOL.locked_skills", { menu = true })
 
-  -- Accept on a locked row says why (in place of the pick's Accept entry, VictoryRoadDeluxe order 0).
+  -- In a pick, Accept on a locked row says why (in place of the pick's Accept entry, VictoryRoadDeluxe order 0).
   if VRFW.footer_prompts ~= nil then
     VRFW.footer_prompts.add({
       name = "BasicQOL.locked_skill",
@@ -213,7 +221,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
       command = K.ENTER,
       order = 10,
       when = function()
-        return L.on and L.moves[L.focused] ~= nil
+        return L.on and Picking() and L.moves[L.focused] ~= nil
       end,
     })
     VRFW.footer_prompts.attach(STEM, "UpdateButtonGuide")

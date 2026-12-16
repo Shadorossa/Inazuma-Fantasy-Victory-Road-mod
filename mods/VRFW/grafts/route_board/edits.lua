@@ -1,7 +1,7 @@
 --@section vs_route_town_menu.OpenCommandSelect.RouteBoard
   elseif VRFW.route_board.is_command(n34) then -- VRFW route_board
     if not VRFW.route_board.command(n34, a1) then
-      funcLuaCommand(1917805374, 2086672038 --[[sy0003]])
+      funcLuaCommand(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0003)
       goto L0
     end
   else
@@ -16,7 +16,7 @@
 
 --@section vs_route_town_menu.PreStep.RouteBoardReplace
       if vrfw_c.wait then -- VRFW route_board
-      elseif not funcLuaCommand(4034518619 --[[CMND_GET_CHRONICLE_CLEAR_STATUS]], ret17, ret13) or vrfw_c.force then
+      elseif not funcLuaCommand(VRFW.commands.GET_CHRONICLE_CLEAR_STATUS, ret17, ret13) or vrfw_c.force then
 
 --@section vs_route_town_menu.PreStep.RouteBoard3
         VRFW.route_board.cleared(vrfw_c) -- VRFW route_board
@@ -26,12 +26,12 @@
           local game_difficulty_array_idx = GetGameDifficultyArrayIdx(ret13, town_map_resource_event4)
           local game_difficulty_array = GetGameDifficultyArray(town_map_resource_event4)
           if game_difficulty_array_idx < #game_difficulty_array then
-            funcLuaCommand(1778321182 --[[CMND_SET_CHRONICLE_LOCK_STATUS]], ret17, false, game_difficulty_array[game_difficulty_array_idx + 1])
+            funcLuaCommand(VRFW.commands.SET_CHRONICLE_LOCK_STATUS, ret17, false, game_difficulty_array[game_difficulty_array_idx + 1])
           end
 
 --@section vs_route_town_menu.PreStep.RouteBoard5
     if not vrfw_c.wait then -- VRFW route_board
-      funcLuaCommand(3964465990 --[[CMND_SET_TEMP_BIT_FLAG]], 2046383450, false)
+      funcLuaCommand(VRFW.commands.SET_TEMP_BIT_FLAG, 2046383450, false)
     end
 
 --@section vs_route_town_menu.UpdateClearEffect.RouteBoard

@@ -6,6 +6,7 @@ list = "evt"
 template = true
 commands = [
   [0, "CUT_DEFINE", "c0010", 0, 284, "NONE"],
+  # the camera stands 1.3 times nearer to the point between the players than the first build (owner pick «A, 1,3x»)
   [0, "LOAD_CAMERA", "common/event/ev99/ev99_97010/ev99_97010_camera.g4cm"],
   [0, "LOAD_ACTOR_RESOURCE", "point_eff", "common/event/ev_point/point_eff/point_eff.g4sk", 1, 0],
   [0, "LOAD_ACTOR_RESOURCE", "point_s00", "common/event/ev_point/point/point.g4sk", 1, 0],
@@ -73,13 +74,18 @@ commands = [
   [0, "LOAD_ACTOR_RESOURCE", "ev99970200", "common/effect/event/ev99/ev99970200/ev99970200.objbin", 1, 0],
   [0, "LOAD_ACTOR_RESOURCE", "ev99970300", "common/effect/event/ev99/ev99970300/ev99970300.objbin", 1, 0],
   [0, "LOAD_ACTOR_RESOURCE", "ev99970400", "common/effect/event/ev99/ev99970400/ev99970400.objbin", 1, 0],
-  [0, "LOAD_ACTOR_RESOURCE", "ev82000100", "common/effect/event/ev82/ev82000100/ev82000100.objbin", 1, 0],
+  [0, "LOAD_ACTOR_RESOURCE", "ev99970500", "common/effect/event/ev99/ev99970500/ev99970500.objbin", 1, 0],
   [0, "ACTOR_DECLARE", "ev99970100"],
   [0, "ACTOR_DECLARE", "ev99970200"],
   [0, "ACTOR_DECLARE", "ev99970300"],
   [0, "ACTOR_DECLARE", "ev99970400"],
-  [0, "ACTOR_DECLARE", "ev82000100"],
-  [0, "ACTOR_VISIBLE", "ev82000100", 0],
+  [0, "ACTOR_DECLARE", "ev99970500"],
+  [0, "ACTOR_VISIBLE", "ev99970500", 0],
+  [0, "ACTOR_ATTACH_POINT", "ev99970500", "point_eff", "evp_eff01", 0.0, 0.0, 0.0, 1],
+  [0, "ACTOR_ATTACH_ROTATION", "ev99970500", 0.0, 0.0, 0.0],
+  [0, "ACTOR_OPTION_A", "ev99970500", 0],
+  [0, "ACTOR_PLAY_ANIM", "ev99970500", "c0010", 272, 0, 0, "NONE", 0],
+  [0, "ACTOR_VISIBLE", "ev99970500", 1],
   [0, "ACTOR_VISIBLE", "ev99970100", 0],
   [0, "ACTOR_ATTACH_POINT", "ev99970100", "point_eff", "evp_eff01", 1.0883020162582397, 0.0, 0.0, 1],
   [0, "ACTOR_ATTACH_ROTATION", "ev99970100", 0.0, 0.0, 0.0],
@@ -102,18 +108,13 @@ commands = [
   [0, "ACTOR_ATTACH_ROTATION", "ev99970400", 0.0, 0.0, 0.0],
   [0, "ACTOR_OPTION_A", "ev99970400", 0],
   [0, "ACTOR_PLAY_ANIM", "ev99970400", "c0010", 272, 0, 0, "NONE", 0],
-  [104, "ACTOR_ATTACH_POINT", "ev82000100", "point_eff", "evp_eff01", 1.0883020162582397, 0.0, 0.0, 1],
-  [104, "ACTOR_ATTACH_ROTATION", "ev82000100", 0.0, 0.0, 0.0],
-  [104, "ACTOR_OPTION_A", "ev82000100", 0],
-  [104, "ACTOR_PLAY_ANIM", "ev82000100", "c0010", 272, 0, 0, "NONE", 0],
-  [104, "ACTOR_VISIBLE", "ev82000100", 1],
   [130, "ACTOR_VISIBLE", "ev99970100", 0],
   [130, "ACTOR_VISIBLE", "ev99970200", 1],
   [130, "ACTOR_VISIBLE", "ev99970300", 0],
   [130, "ACTOR_VISIBLE", "ev99970400", 1],
   [280, "ACTOR_VISIBLE", "ev99970200", 0],
   [280, "ACTOR_VISIBLE", "ev99970400", 0],
-  [280, "ACTOR_VISIBLE", "ev82000100", 0],
+  [280, "ACTOR_VISIBLE", "ev99970500", 0],
 ]
 
 [[VRFW.AnimationScript]]
@@ -201,6 +202,10 @@ game_path = "effect/event/ev99/ev99970300"
 [[VRFW.Game.File]]
 folder = "Event/ev99970400"
 game_path = "effect/event/ev99/ev99970400"
+
+[[VRFW.Game.File]]
+folder = "Event/ev99970500"
+game_path = "effect/event/ev99/ev99970500"
 
 [[VRFW.Game.File]]
 folder = "Event/ev99_97010"

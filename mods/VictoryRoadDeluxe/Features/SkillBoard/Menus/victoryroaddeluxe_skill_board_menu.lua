@@ -53,6 +53,24 @@ local OPEN_KEY = {
   GUIDE_ON_PARENT = 3308763177, RPG_PARAMS = 2719720834, DOCK_NUMBER = 3357163798, PLAYER = 1038144478,
   MEMBER_INDEX = 622145442, FORMATION = 813466851, BOARD_PLAYER = 4161869490,
 }
+-- Game commands and ids whose names are not known, as the retail equipment screen uses them.
+local GAME = {
+  CARD_IS_CAPTAIN = 562046683,        -- (card) -> true: the card wears the captain's band
+  TEAM_EMBLEM = 1187793486,           -- menu (team) -> its emblem
+  POSITION_KIND_IS = 252985896,       -- (position kind, 16) -> true for a goalkeeper
+  POSITION_KIND_OF = 2548972844,      -- (handle) -> his own position kind
+  STAFF_COSTUME = 2641567432,         -- (model, pose, uniform) -> found, the staff's costume for that uniform
+  UNIFORM_OF_ITEM = 845816129,        -- (item) -> has, the uniform or shoe model the item puts on
+  HIDES_SHOES = 3372444427,           -- (handle) -> true: his model wears no equipped shoes
+  SET_CAPTURE_CAMERA = 3986622543,    -- menu (layer, instance, slot, camera): the camera of a model
+  MODEL_CAMERA = 3505099195,          -- the equipment screen's camera
+  MODEL_POSE = 1553534011,            -- the pose set of CMND_UPDATE_CHARA_MODEL_POSE
+  SHADOW_SCALE = 324469031,           -- menu (0) -> found, the model shadow's scale
+  HIDE_AVATAR_FLAG = 908681340,       -- global bit flag: the avatar is left out of the story party
+  AVATAR_HANDLE = 2668676119,         -- (0) -> the avatar's handle
+  GUIDE_OPTION = 1432240275,          -- menu (menu, guide layer, on)
+  TEXT_PREVIOUS_KEY = 1406349308, TEXT_NEXT_KEY = 1681049711,   -- the key glyphs of the two arrows
+}
 local L_ROW = 4251697490
 local L_BTN = 503674375
 local L_BASE = 3560167285
@@ -60,7 +78,7 @@ local L_CURSOR = 2296367164
 local L_STATUS = 2917320188
 -- The status base's attaches the retail equipment screen switches with the stat radar's graph03: the plain ones are off
 -- over the main menu, the _rpg ones elsewhere (the training mode turns the plain ones on over the main menu).
-Board.STATUS_RADAR_ATTACHES = {plain = {162250999, 2091397827 --[[graph03]]}, rpg = {2810680323, 1707903547 --[[graph03_rpg]]}}
+Board.STATUS_RADAR_ATTACHES = {plain = {162250999, 2091397827}, rpg = {2810680323, 1707903547}}
 local L_SHADOW = 858725131
 -- The board's 3D model (its layer: the model draws in its own model menu, which a hide of the board does not reach) and
 -- its shadow layer: hidden under a menu opened over the board and given back after, never closed (the status base
@@ -137,7 +155,7 @@ function OnInit()
   -- while the board shows (skill_board_layout.toml [header]); OnBack shows the icon again.
   local header = {title = 2857559810, type = 5, text_call = "SwapSoccerTopCommonHeaderTextByHeaderType", icon_call = "SetVisibleSoccerTopCommonHeaderMainIconTexture", top_menus = {3902542018, 1385239856, 91676902, 811496143, 3653404168, 1917973090}}
   for _, top in ipairs(header.top_menus) do
-    if VRFW.host.menu_command(1038768528 --[[retail SearchRunnningTopMenu's running-menu test]], top) then
+    if VRFW.host.menu_command(1038768528, top) then
       Board.header = {top = top, text_call = header.text_call, type = header.type, icon_call = header.icon_call,
         title = VRFW.host.text(header.title)}
       Board.header_title(nil)
@@ -184,13 +202,13 @@ function OnSetupLayer(a1, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.plain) do
         funcLuaMenuCommand(1774843228, a1, a2, attach, false)
       end
-      funcLuaMenuCommand(1774843228, a1, a2, 703196151 --[[equip01]], false)
+      funcLuaMenuCommand(1774843228, a1, a2, 703196151, false)
     else
       funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, 1056264686, false, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.rpg) do
         funcLuaMenuCommand(1774843228, a1, a2, attach, false)
       end
-      funcLuaMenuCommand(1774843228, a1, a2, 1790849101 --[[equip01_rpg]], false)
+      funcLuaMenuCommand(1774843228, a1, a2, 1790849101, false)
     end
   elseif a1 == L_CARD_LARGE or a1 == L_CARD_SMALL then
     if a1 == L_CARD_LARGE then
@@ -226,26 +244,26 @@ function OnSetupLayer(a1, a2)
     for _, attach in ipairs(hidden) do
       funcLuaMenuCommand(1774843228, a1, a2, attach, false)
     end
-    funcLuaMenuCommand(1774843228, a1, a2, 4168479935 --[[chara02]], false)
+    funcLuaMenuCommand(1774843228, a1, a2, 4168479935, false)
     funcLuaMenuCommand(711242136, L_CARD_SMALL, 0, false)
     -- the plates and badge slots hung on the rows are open before the list makes its rows, so each row paints its
     -- plate in its own open (Board.open_row_layers)
     Board.open_row_layers()
     funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, L_ROW, Board.ROWS)
     if member_count > 1 then
-      funcLuaMenuCommand(3405944500, a1, 1821189452 --[[_arrow01_l01]], true, a2)
-      funcLuaMenuCommand(3405944500, a1, 2050337590 --[[_arrow01_r01]], true, a2)
-      funcLuaMenuCommand(1083631230, a1, 3853210161 --[[_text_btn01_l]], VRFW.host.text(1406349308), a2)
-      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 3853210161 --[[_text_btn01_l]], 1155652271)
-      funcLuaMenuCommand(1083631230, a1, 530870098 --[[_text_btn01_r]], VRFW.host.text(1681049711), a2)
-      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 530870098 --[[_text_btn01_r]], 1155652271)
+      funcLuaMenuCommand(3405944500, a1, 1821189452, true, a2)
+      funcLuaMenuCommand(3405944500, a1, 2050337590, true, a2)
+      funcLuaMenuCommand(1083631230, a1, 3853210161, VRFW.host.text(GAME.TEXT_PREVIOUS_KEY), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 3853210161, 1155652271)
+      funcLuaMenuCommand(1083631230, a1, 530870098, VRFW.host.text(GAME.TEXT_NEXT_KEY), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 530870098, 1155652271)
     end
     if guide_on_parent then
       Board.guide()
-      funcLuaMenuCommand(1432240275, parent_menu, 1138543975, false)
+      funcLuaMenuCommand(GAME.GUIDE_OPTION, parent_menu, 1138543975, false)
     end
   elseif a1 == L_PLATE_HEADER then
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, main_menu and 62066836 --[[_param_plate01]] or 2595897646 --[[_param_plate02]], false, a2)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, main_menu and 62066836 or 2595897646, false, a2)
     swap_plate_texture(chara)
     funcLuaMenuCommand(3781155141, a1, a2, 1493879504, 0, 2767879305)
     if rpg_params then
@@ -390,7 +408,7 @@ function update_chara_card()
   end
   local captain = false
   if card_type == 0 then
-    captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(562046683, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
+    captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(GAME.CARD_IS_CAPTAIN, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
   end
   local title = GetCharaTitleAttr(dock_number, dock_type, chara)
   funcLuaMenuCommand(VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, card_layer, 0, chara, true, director, position_kind, 0, 0, captain,
@@ -406,10 +424,10 @@ function update_chara_card()
       funcLuaMenuCommand(3405944500, card_layer, mesh, false, 0)
     end
   else
-    funcLuaMenuCommand(3405944500, card_layer, 1400751930 --[[_icon_personality_s_dmy01]], false, 0)
+    funcLuaMenuCommand(3405944500, card_layer, 1400751930, false, 0)
     funcLuaMenuCommand(3405944500, card_layer, 2942116298, false, 0)
     local at_cap = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0) >= funcLuaCommand(570148181)
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 4071435007 --[[_icon_lock_lv01]], at_cap)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 4071435007, at_cap)
   end
 end
 
@@ -435,7 +453,7 @@ function update_chara_status()
   local emblem = 0
   local ok, team = funcLuaCommand(1033065575, dock_number, dock_type, 7)
   if ok then
-    emblem = funcLuaMenuCommand(1187793486, team)
+    emblem = funcLuaMenuCommand(GAME.TEAM_EMBLEM, team)
   end
   local slot = -1
   if dock_type ~= 2 then
@@ -443,7 +461,7 @@ function update_chara_status()
     found, slot = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, member_index, 2)
     slot = found and slot or 0
   end
-  local captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(562046683, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
+  local captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(GAME.CARD_IS_CAPTAIN, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
   UpdateCharaStatusPlateInfoByCharaStHdl(L_CHARA_STATUS, 0, chara, emblem, slot, dock_type == 2 and 3 or 0, icon, false, nil,
     nil, nil, nil, nil, director, nil, nil, nil, nil, coordinator, nil, nil, nil, nil, nil, nil, nil, captain,
     GetCharaTitleAttr(dock_number, dock_type, chara), dock_number)
@@ -511,10 +529,10 @@ function setup_chara_model(a1, a2)
   local coordinator = has_ability(ABILITY_COORDINATOR)
   local in_formation = formation ~= 0
   local keeper = false
-  if not director and funcLuaCommand(252985896, position_kind, 16) == true then
+  if not director and funcLuaCommand(GAME.POSITION_KIND_IS, position_kind, 16) == true then
     keeper = true
   end
-  if not in_formation and funcLuaCommand(252985896, funcLuaCommand(2548972844, chara), 16) == true then
+  if not in_formation and funcLuaCommand(GAME.POSITION_KIND_IS, funcLuaCommand(GAME.POSITION_KIND_OF, chara), 16) == true then
     keeper = true
   end
   local _, captain = funcLuaCommand(1033065575, dock_number, dock_type, 8, chara)
@@ -534,7 +552,7 @@ function setup_chara_model(a1, a2)
     local _, formation_slot = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, member_index, 2)
     uniform, slot = team_uniform or 0, formation_slot or 0
     if director or coordinator then
-      local ok, own = funcLuaCommand(2641567432, model, pose, uniform)
+      local ok, own = funcLuaCommand(GAME.STAFF_COSTUME, model, pose, uniform)
       if ok == true and own ~= 0 then
         uniform = 0
       end
@@ -543,32 +561,32 @@ function setup_chara_model(a1, a2)
   local shoe_model = 0
   shoes = GetEquipShoesID(chara)
   if shoes ~= 0 then
-    local ok, id = funcLuaCommand(845816129, shoes)
+    local ok, id = funcLuaCommand(GAME.UNIFORM_OF_ITEM, shoes)
     shoe_model = ok and id or 0
   end
   if main_menu then
     costume = GetEquipCostumeID(chara)
     if costume ~= 0 then
-      local ok, id = funcLuaCommand(845816129, costume)
+      local ok, id = funcLuaCommand(GAME.UNIFORM_OF_ITEM, costume)
       if ok and id ~= 0 then
         uniform = id
       end
     end
   end
-  if funcLuaCommand(3372444427, chara) then
+  if funcLuaCommand(GAME.HIDES_SHOES, chara) then
     shoe_model = 0
   end
   -- his worn outfit, else his switched-on card look, wins over the kit (coaches and managers keep theirs)
   uniform = VRFW.worn_look(chara, uniform, pose)
   funcLuaMenuCommand(VRFW.commands.MODEL_KIT, a1, a2, uniform, slot, pose, 0, shoe_model)
-  funcLuaMenuCommand(3986622543, a1, a2, 0, 3505099195)
+  funcLuaMenuCommand(GAME.SET_CAPTURE_CAMERA, a1, a2, 0, GAME.MODEL_CAMERA)
   if main_menu then
     funcLuaMenuCommand(2232914067, a1, a2, 0, 9, 0, L_STATUS)
   else
     funcLuaMenuCommand(2232914067, a1, a2)
   end
   funcLuaMenuCommand(629267548, L_SHADOW, 0)
-  funcLuaMenuCommand(953552931, a1, a2, 1553534011)
+  funcLuaMenuCommand(953552931, a1, a2, GAME.MODEL_POSE)
   funcLuaMenuCommand(4219344099, a1, a2, L_SHADOW)
 end
 
@@ -579,7 +597,7 @@ function setup_chara_shadow(a1, a2)
     return
   end
   funcLuaMenuCommand(1389957207, a1, x, y, z, a2)
-  local scaled, scale = funcLuaMenuCommand(324469031, 0)
+  local scaled, scale = funcLuaMenuCommand(GAME.SHADOW_SCALE, 0)
   if scaled then
     funcLuaMenuCommand(3778714801, a1, scale, scale, scale, a2)
   end
@@ -587,8 +605,8 @@ function setup_chara_shadow(a1, a2)
 end
 
 function create_member_table(count)
-  local hide_avatar = funcLuaCommand(941426960, 908681340)
-  local avatar = funcLuaCommand(2668676119, 0)
+  local hide_avatar = funcLuaCommand(941426960, GAME.HIDE_AVATAR_FLAG)
+  local avatar = funcLuaCommand(GAME.AVATAR_HANDLE, 0)
   for i = 0, count - 1 do
     local found, handle = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, i, 0)
     if not found or hide_avatar and handle == avatar then
@@ -779,6 +797,7 @@ local function panel_row(move, team_info, open)
   end
   if VRFW.technique_looks.shows_tension(move) then
     local known, cost = funcLuaCommand(2580586398, move, DETAIL.panel.cost_field)
+    cost = VictoryRoadDeluxe.move_power.chosen(move, chara) or cost   -- the chosen technique power is its cost
     -- the plain tension look back on the gauge: the Spirit card (parts/spirit_panel.lua) gives it the PEG / SP look
     VRFW.ui_plates.move_plate.tension(L.panel, 0, (known and type(cost) == "number") and cost or nil,
       {teams = table.pack(team_info, 255), look = function(layer, inst)
@@ -937,6 +956,7 @@ local KEY = {
   RESET = 3302863547,
   ROW_ACTION = 3918588344,       -- CMD_FUNC1
   X_ACTION = 1141890006,         -- CMD_FUNC4
+  L2_ACTION = 350962689,
 }
 -- The footer guide: the key commands and their glyphs.
 local GUIDE = {
@@ -946,6 +966,7 @@ local GUIDE = {
   FUNC1 = {command = 637335895, icon = 203473330},
   FUNC3 = {command = 3421673595, icon = 3794706590},
   FUNC4 = {command = 1435897304, icon = 2085238077},
+  FUNCL2 = {command = 1970176280, icon = 619948187},
 }
 local TEXT = {
   MOVE_GUIDE = 1935539919,
@@ -967,12 +988,12 @@ local SOUND = {OK = 3848881948, MOVE = 541750771, DECIDE = 4235359837, BACK = 20
 local ROW_NODE = {
   TEXT = 456522680,
   FONT = 1254616204,
-  BASE = 970690259 --[[_item_list_base01]],
+  BASE = 970690259,
   ICON = 303536660,
-  KIND_ICON = 3515732558 --[[_icon_equip01]],
-  KIND_TEXT = 3830297508 --[[_gtxt_item01]],
+  KIND_ICON = 3515732558,
+  KIND_TEXT = 3830297508,
   SECOND_SET = 3571920478,
-  THIRD_SET = 2749374152 --[[_pos_list03]],
+  THIRD_SET = 2749374152,
 }
 local L_PLATE = 3952383793
 local PLATE_PRIORITY = 553        -- the list row draws at 552
@@ -985,7 +1006,7 @@ Board.PLATE_FOCUS_PAINT = "VictoryRoadDeluxe.skill_board.plate_focus"   -- the p
 -- inside its own OnOpenLayer and no later event comes before the first focus change, so it is not read for this.
 local row_open = {}         -- list row -> whether it has opened
 local rows_covered = false
-Board.ROW_FOCUS_MESH = 155463921    -- _item_list_focus01, the list row's plain focus rectangle
+Board.ROW_FOCUS_MESH = 155463921    -- the list row's plain focus rectangle
 Board.PLATE_FOCUS_MESH = 148027488   -- _sp_list_focus01, the move plate's own focus frame (VRFW_UI.MovePlate FOCUS)
 local L_DETAIL = 2628045944
 Board.MOVE_DETAIL_LAYER = L_DETAIL
@@ -1308,7 +1329,7 @@ local function show_level_lock(need, locked)
   open_layer(L_LEVEL_LOCK)
   funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 1517329426, locked, 0)
   funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3279539624, not locked, 0)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3335603165 --[[_pos_num01]], true, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3335603165, true, 0)
   for _, number in ipairs(LEVEL_LOCK_NUMBERS) do
     local index = funcLuaMenuCommand(MENU_COMMAND.PRIM_INDEX, L_LEVEL_LOCK, 0, number)
     if type(index) == "number" and index >= 0 then
@@ -1428,11 +1449,11 @@ function Board.guide()
   local list = {}
   local editable_row = row ~= nil and not Board.read_only() and not Board.locked(row)
   if editable_row or (row == nil and Board.button_entry() ~= nil) then
-    list[1] = entry(1847312674 --[[the game's «Accept»]], GUIDE.ENTER)
+    list[1] = entry(VRFW.menu_keys.TEXT_ACCEPT --[[the game's «Accept»]], GUIDE.ENTER)
   end
   if editable_row then
     -- Y (reset) and the level-up key are not in the guide line: the focused row shows them beside it (parts/key_hints.lua)
-    Board.add_row_guides(list, row, GUIDE.FUNC1, GUIDE.FUNC4)
+    Board.add_row_guides(list, row, {{Board.HOST.ROW, GUIDE.FUNC1}, {Board.HOST.X, GUIDE.FUNC4}, {Board.HOST.L2, GUIDE.FUNCL2}})
   end
   if list[1] ~= nil then
     list[1].offset = 0
@@ -1723,8 +1744,12 @@ function Board.on_function(key)
     if editable(row) then
       Board.run(change, row)
     end
-  elseif key == KEY.ROW_ACTION or key == KEY.X_ACTION then
-    Board.run_row_action(key == KEY.X_ACTION, row)
+  elseif key == KEY.ROW_ACTION then
+    Board.run_row_action(Board.HOST.ROW, row)
+  elseif key == KEY.X_ACTION then
+    Board.run_row_action(Board.HOST.X, row)
+  elseif key == KEY.L2_ACTION then
+    Board.run_row_action(Board.HOST.L2, row)
   end
 end
 
@@ -1737,7 +1762,7 @@ function Board.setup_layer(layer, instance)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_ROW, ROW_NODE.THIRD_SET, false, instance)
     funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L_ROW, instance, ROW_NODE.TEXT, ROW_NODE.FONT)
     if instance == 0 then
-      funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, layer, 3407457192 --[[CMD_FCS_BACK]], false)
+      funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, layer, 3407457192, false)
     end
     return true
   elseif plate_wanted[layer] ~= nil then
@@ -1818,12 +1843,13 @@ function Board.step()
 end
 
 -- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Features/SkillBoard/Menus/extension_points.toml).
--- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action or
--- an X action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
+-- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action,
+-- an X action or an L2 action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
 -- for a move detail entry, each time the move detail window changes (ctx.move is 0 when it is hidden).
 Board.HOST = {
   ROW = "VictoryRoadDeluxe.skill_board.row_action",
   X = "VictoryRoadDeluxe.skill_board.x_action",
+  L2 = "VictoryRoadDeluxe.skill_board.l2_action",
   BUTTON = "VictoryRoadDeluxe.skill_board.footer_button",
   MOVE_DETAIL = "VictoryRoadDeluxe.skill_board.move_detail",
 }
@@ -1913,9 +1939,9 @@ local function available_entry(host, row)
   return nil
 end
 
---- Adds the guide entries of the row action and the X action available on row `row`.
-function Board.add_row_guides(list, row, row_key, x_key)
-  for _, pair in ipairs({{Board.HOST.ROW, row_key}, {Board.HOST.X, x_key}}) do
+--- Adds the guide entries of the row actions available on row `row`: `keys` = { { host, guide key } } in guide order.
+function Board.add_row_guides(list, row, keys)
+  for _, pair in ipairs(keys) do
     local e, ctx = available_entry(pair[1], row)
     if e ~= nil and call(e, "guide", ctx) ~= false and type(e.text) ~= "nil" then
       local text = type(e.text) == "number" and e.text or VRFW.crc32(tostring(e.text))
@@ -1924,13 +1950,13 @@ function Board.add_row_guides(list, row, row_key, x_key)
   end
 end
 
---- Runs the row action (or the X action) available on row `row` as the screen's action.
-function Board.run_row_action(x_action, row)
-  local e, ctx = available_entry(x_action and Board.HOST.X or Board.HOST.ROW, row)
+--- Runs the action of extension point `host` (Board.HOST.ROW, X or L2) available on row `row` as the screen's action.
+function Board.run_row_action(host, row)
+  local e, ctx = available_entry(host, row)
   if e == nil then
     return
   end
-  Board.log(x_action and "x action" or "row action", e.key, "row", row)
+  Board.log("row action", host, e.key, "row", row)
   Board.run(function()
     call(e, "press", ctx)
   end)
@@ -2047,9 +2073,9 @@ local SPIRIT = {
   CHANGE_CLEAR = 83941991,              -- (base) -> ok
   MIXIMAX_CANDIDATES = 1577960578,  -- (base) -> code, n, allowed, refused (packed)
   MIXIMAX_MOVES = 4018156680,    -- (base, partner) -> n, n x (move, refusal) per row
-  MIXIMAX_SET = 1432129649,                -- (base, partner, move, 0, partner set) -> code (0 = made)
-  MIXIMAX_GET = 1316199389,                -- (base) -> partner handle, partner character
-  MIXIMAX_CLEAR = 3959014275,            -- (base) -> ok
+  MIXIMAX_SET = 1432129649,                -- (base, partner, move, 0, partner set[, base set]) -> code (0 = made)
+  MIXIMAX_GET = 1316199389,                -- (base) -> partner handle, partner character (the set he wears)
+  MIXIMAX_CLEAR = 3959014275,            -- (base) -> ok (the set he wears)
   CREATE_ENTRIES = 2172109078,          -- () -> create flag, n, n create entries
 }
 -- The game's item commands and the loader's UI flags the Mix picker's create entries need.
@@ -2068,24 +2094,25 @@ local SPIRIT_TEXT = {
   REFUSED = 4137888970,
   FAILED = 1487669810,
   ASK_UNDO = 3079665786,
+  NEW_SET = 3275341050,
 }
 -- The sentence of each refusal code MIXIMAX_MOVES answers for a partner move (Spirit/Scripts/lib/miximax_learnable.lua:
--- 1 the base has it, 2 a real skill).
+-- 1 the base has it, 2 a real skill, 3 locked at the partner's level).
 local MOVE_REFUSAL_TEXT = {
   [1] = 1154777231,
   [2] = 4199904088,
+  [3] = 2045060498,
 }
 -- The carrier kinds SLOT_OF answers.
 local CARRIER = {MIXIMAX = 1, CHANGE = 2}
--- MIXIMAX_CANDIDATES' code when no saved card can be the partner (Spirit/Scripts/miximax.lua).
-local MIXIMAX_NO_PARTNER = 23
--- The panel id of the miximax question in the partner bank (the general window draws the pair panel for it).
-local MIXIMAX_PANEL = 1344920211
+-- MIXIMAX_CANDIDATES' code when no saved card can be the partner, and MIXIMAX_SET's when the base wears his own card
+-- (a miximax belongs to a set of his, owner 2026-12-15) (Spirit/Scripts/miximax.lua).
+local MIXIMAX_NO_PARTNER, MIXIMAX_NO_BASE_SET = 23, 26
 -- The partner pick's values (in one table: the screen chunk is near Lua's 200 locals): the hex digits of one packed
--- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick) and the CHARA_STATUS field of a
--- card's character, and pick_partner's code when the candidates command itself failed (it answers false, never a code:
--- no pair rule refused anything, so the player is told the list could not be read, never «this pair cannot be made»).
-local PICK = {DIGITS = 8, CHARA_FIELD = 1, FAILED = -1}
+-- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick), the values before the cards of
+-- one of its refusal groups, the CHARA_STATUS field of a card's character, and pick_partner's code when the
+-- candidates command itself failed (it answers false, never a code: no pair rule refused anything, so the player is told the list could not be read, never «this pair cannot be made»).
+local PICK = {DIGITS = 8, GROUP_HEAD = 4, CHARA_FIELD = 1, FAILED = -1}
 
 local function unsigned(v)
   return VRFW.ids.unsigned(tonumber(v) or 0)
@@ -2114,10 +2141,26 @@ local function unpacked(text)
   return out
 end
 
+-- The refused cards of a candidates answer (Spirit/Scripts/pairing.lua Pairing.Refusals: per group the text id, the
+-- characters of {1} and {2}, the number of cards, the cards) as VRFW.bank_pick's `refusals`.
+local function refusals_of(answer)
+  local values, out, at = unpacked(answer), {}, 1
+  while values[at + PICK.GROUP_HEAD - 1] ~= nil do
+    local first, second, last = values[at + 1], values[at + 2], at + PICK.GROUP_HEAD - 1 + values[at + 3]
+    local cards = {}
+    for i = at + PICK.GROUP_HEAD, last do
+      cards[#cards + 1] = values[i]
+    end
+    out[#out + 1] = {text = Board.text(values[at], first ~= 0 and chara_name(first) or "", second ~= 0 and chara_name(second) or ""),
+      cards = cards}
+    at = last + 1
+  end
+  return out
+end
+
 -- The partner the player picks in the character bank among the candidates `command` allows for the shown player
 -- (one command answer, read once per pick): {hdl, chara, move}, false when he backs out, nil and the command's code
--- when there is none (PICK.FAILED when the command failed). A refused candidate with a refusal text of his own shows
--- that text when pressed.
+-- when there is none (PICK.FAILED when the command failed). A refused candidate says his reason when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
 -- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
@@ -2138,18 +2181,8 @@ local function pick_partner(command, cover, step)
   for _, hdl in ipairs(allowed) do
     is_allowed[hdl] = true
   end
-  local own, pairs_of = {}, unpacked(answer[4])
-  for i = 1, #pairs_of - 1, 2 do
-    local text = pairs_of[i]
-    own[text] = own[text] or {}
-    table.insert(own[text], pairs_of[i + 1])
-  end
-  local refusals = {}
-  for text, cards in pairs(own) do
-    refusals[#refusals + 1] = {text = Board.text(text), cards = cards}
-  end
   local pick, move, set = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
-    refusals = refusals, screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
+    refusals = refusals_of(answer[4]), screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
     moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets})
   -- the bank closed the cover once its card list was up: the board comes back now, after the bank
   Board.close_cover(cover)
@@ -2161,28 +2194,61 @@ local function pick_partner(command, cover, step)
     set = tonumber(set) or 0}
 end
 
--- Stores the miximax of the shown player with `partner` ({hdl, move, set}): the partner wears the set he was picked with
--- while the pair is checked and stored (its moves are the set's, docs/plans/bank-sets.md §5). Answers the Set code.
+-- Stores the miximax of the shown player with `partner` ({hdl, move, set}) in the set he wears. A miximax belongs to a
+-- set on both sides, never to the player himself (owner 2026-12-15): the partner picked with his own card (he has no
+-- set yet) gets a new set, a copy of what he wears; the base wearing his own card gets a new set «Miximax: <partner>»
+-- (his miximax extra build with that partner, a copy of what he wears). Each wears his set while the pair is checked
+-- and stored (the partner's moves are the set's, docs/plans/bank-sets.md §5; the base's Mix slot takes the carrier),
+-- then what he wore before. Answers the Set code and the base's new set (0 = none: the set he wears holds the pair).
 local function store_miximax(partner)
-  local TL = VRFW.team_loadout
-  if partner.set ~= 0 then
-    local worn, why = TL.set_wear(partner.hdl, partner.set)
-    if not worn then
-      Board.log("miximax partner set", partner.set, "not worn:", tostring(why))
-      return -1
+  local TL, B = VRFW.team_loadout, VictoryRoadDeluxe.card_builds
+  local partner_set, made_set = partner.set, false
+  if partner_set == 0 then
+    local slot, why = nil, "no card builds"
+    if B ~= nil then
+      slot, why = B.create_copy(partner.hdl)
+    end
+    if slot == nil then
+      Board.log("miximax partner: no new set:", tostring(why))
+      return -1, 0
+    end
+    partner_set, made_set = slot, true
+  end
+  local worn, why = TL.set_wear(partner.hdl, partner_set)
+  if not worn then
+    Board.log("miximax partner set", partner_set, "not worn:", tostring(why))
+    if made_set then TL.set_delete(partner.hdl, partner_set) end
+    return -1, 0
+  end
+  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set))) or -1
+  local base_set = 0
+  if code == MIXIMAX_NO_BASE_SET then
+    local slot, how = nil, "no card builds"
+    if B ~= nil then
+      slot, how = B.create_extra(chara, "miximax", partner.hdl)
+    end
+    local base_worn = slot ~= nil and TL.set_wear(chara, slot) == true
+    Board.log("miximax own card: new set", tostring(slot), tostring(how), base_worn and "worn" or "not worn")
+    if base_worn then
+      base_set = slot
+      code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, slot))) or -1
+      TL.set_wear(chara, nil)
     end
   end
-  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner.set))) or -1
-  if partner.set ~= 0 then
-    TL.set_wear(partner.hdl, nil)
+  TL.set_wear(partner.hdl, nil)
+  if code ~= 0 and made_set then
+    -- the pair was not stored: the set made for it goes again
+    TL.set_delete(partner.hdl, partner_set)
   end
-  return code
+  return code, base_set
 end
 
 local function make_miximax(cover)
-  -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there
+  -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there by
+  -- the pair dialog (Spirit/Patches/all/950_pair_dialog.lua)
   local partner, code = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
-    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX, panel = MIXIMAX_PANEL},
+    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX,
+    dialog = VictoryRoadDeluxe.pair_dialog.ID},
     sets = true})
   if partner == nil then
     refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
@@ -2191,15 +2257,20 @@ local function make_miximax(cover)
   if not partner then
     return
   end
-  code = store_miximax(partner)
-  Board.log("miximax", VRFW.ids.hex_text(chara), VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move), "set",
-    partner.set, "code", code)
+  local base_set
+  code, base_set = store_miximax(partner)
+  Board.log("miximax", VRFW.ids.hex_text(chara), "set", base_set, VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move),
+    "set", partner.set, "code", code)
   if code ~= 0 then
     refuse_with(Board.text(SPIRIT_TEXT.REFUSED))
     return
   end
   Board.sound("DECIDE")
-  Board.miximax_scene_play()
+  Board.miximax_scene_play(base_set ~= 0 and base_set or nil)
+  if base_set ~= 0 then
+    -- his own card stays as it was: the new set holds the pair (the set cards of the bank show it)
+    VRFW.question.notice(Board.text(SPIRIT_TEXT.NEW_SET, chara_name(partner.chara)))
+  end
 end
 
 local function make_change(cover)
@@ -2313,21 +2384,22 @@ end
 -- The miximax scene of victoryroaddeluxe_skill_board_menu: after a miximax is made the board plays the Spirit part's
 -- creation scene (CMND_VICTORYROADDELUXE_MIXIMAX_SCENE) through the framework's live event player, over the menus of the
 -- team dock, with the partner's model kept loaded in the one-model view menu and the fused look on the board's model
--- for the final shot. The menus' own parts are the graft victoryroaddeluxe_spirit_scene.
+-- for the final shot. The player skips it by holding the game's event skip button. The partner's model is loaded by the
+-- graft victoryroaddeluxe_spirit_scene.
 -- One function of its own: a do block's locals still count toward the screen chunk's 200 active locals while it runs,
 -- a function has its own limit and reaches the chunk's locals as upvalues.
 ;(function()
   -- The engine's commands; the framework's own (VRFW.commands) are read inside the functions, which run after the patch files fill them.
   local SCENE = {
-    PLAY = 3610369375,              -- (base) -> ok, event, map, partner, final event, effects
+    PLAY = 3610369375,              -- (base, set) -> ok, event, partner, final event, effects
     END = 333812115,           -- (why)
-    STATE = 2450735468,       -- () -> pending, base handle, seconds
+    STATE = 2450735468,       -- () -> pending, base handle, base set
     LIVE_TICK = 2209917010,                     -- () -> phase (the live player answers: it is there)
     FORM_MODEL = 1264240712,                        -- (handle, form) -> look model id (0 none)
     FORM_CLEAR = 2038320023,                        -- ()
     BGM_PAUSE = 214589648, BGM_STOP = 1382940092, BGM_RESUME = 52227211,
     BRIGHT_IS_FADE = 1215256347,
-    CRAFT_OBJ = 3048355248,
+    MENU_MUSIC = 3048355248,
     OPEN_MENU = 433545986, CLOSE_MENU = 320421347,
     EXIST_MENU = 2231168902,
     OPEN_LAYER = 629267548, CLOSE_LAYER = 1273612389,
@@ -2339,34 +2411,25 @@ end
     TOP = 811496143,
     DOCK_TOP = 91676902,
     MODEL_VIEW = 275734212,
+    BACKDROP = 47347753,
   }
-  -- Menus suspended and hidden while the scene plays (the board itself first).
+  -- Menus suspended and veiled while the scene plays (the board itself first).
   local SCENE_HIDE = {1490008260, 1981996040, 968210065,
     1427722143, 935586083, 2049316981, SCENE_MENU.DOCK,
     SCENE_MENU.DOCK_TOP, SCENE_MENU.TOP}
-  -- Menus only hidden: Chronicle's top menu, the board and its Start menu under the dock.
-  local SCENE_HIDE_ONLY = {3902542018, 3653404168, 364708540}
-  -- The menus whose header bars the scene hides (VRFW.menu_bars), the board's parent added at the hide, and those bars:
-  -- header, rank, doc item, tournament icon, guide lines, button guide and return arrow.
-  local SCENE_BAR_MENUS = {SCENE_MENU.DOCK_TOP, SCENE_MENU.TOP, 3902542018,
-    3653404168, SCENE_MENU.DOCK}
-  local SCENE_BARS = {575058101, 2750436121, 2279382105,
-    1699593684, 3078308064,
-    1611500684, 1138543975,
-    2005383485}
-  -- The name the scene hides the bars under (VRFW.menu_bars).
-  local SCENE_BAR_OWNER = "VictoryRoadDeluxe.miximax_scene"
-  local SCENE_GUIDE_LINE = 3078308064
+  -- Menus only veiled: Chronicle's top menu, the board and its Start menu under the dock, and the one-model view that
+  -- keeps the partner's model loaded (its layer is the menu wallpaper, which would cover the whole scene).
+  local SCENE_HIDE_ONLY = {SCENE_MENU.MODEL_VIEW, 3902542018, 3653404168, 364708540}
   local SCENE_TEXT_ASSIGNED = 698264241
   -- Modes with a playable field under the dock: the scene is not played there.
   local SCENE_FIELD_MODES = {"story", "free_walk", "match"}
-  -- The background object shown behind the scene when the dock is the root or the hub.
-  local SCENE_BACKGROUND = 623523592
+  -- The menu music, started again for the scene when the dock is the root or the hub.
+  local SCENE_MUSIC = 623523592
   -- The commands of setup_chara_model the model-only view must not repeat.
   local SCENE_MODEL_SKIP = {[SCENE.MODEL_SHADOW] = true, [SCENE.OPEN_LAYER] = true}
   -- The motion the partner's model takes in the model-only view before its model change.
   -- (its command, VRFW.commands.MODEL_PLAY_MOTION, is read where it plays: VRFW.commands is built after the chunk loads)
-  local SCENE_MOTION = {STANDING = 2263925137}
+  local SCENE_MOTION = {STANDING = VRFW.crc32("立ち1L")}
   local SCENE_MAX_SECONDS = 180               -- the menus come back after 3 minutes whatever the player says
   local SCENE_PRELOAD_STEPS = 240             -- coroutine steps the partner's model may take to load
   local SCENE_MODEL_MIN_STEPS = 4             -- steps a loaded model is waited before it counts as built
@@ -2374,7 +2437,7 @@ end
   local SCENE_BGM_STOP = 0.5
   local SCENE_END_BLACK, SCENE_END_FADE = 0.25, 0.15
   local SCENE_BACK_STEPS = 20                 -- steps the board's open animation takes before the notice
-  local FADE_OUT, FADE_IN = 1, 0
+  local FADE_OUT = 1
 
   local scene_view_opened = false
 
@@ -2420,25 +2483,6 @@ end
       return "root"
     end
     return "inside"
-  end
-
-  -- Hides the header bars of the dock's menus and of the board's parent once (VRFW.menu_bars) and answers the menus
-  -- covered; with `hide` false shows back what was hidden in `covered`.
-  local function scene_bars(hide, covered)
-    if not hide then
-      local count = VRFW.menu_bars.show(SCENE_BAR_OWNER, covered)
-      funcLuaMenuCommand(SCENE.LAYER_VISIBLE, SCENE_GUIDE_LINE, 0, true)
-      scene_log("bars shown", count)
-      return covered
-    end
-    funcLuaMenuCommand(SCENE.LAYER_VISIBLE, SCENE_GUIDE_LINE, 0, false)
-    local menus = {table.unpack(SCENE_BAR_MENUS)}
-    if parent_menu ~= nil and parent_menu ~= 0 then
-      menus[#menus + 1] = parent_menu
-    end
-    local menus_covered, count = VRFW.menu_bars.hide(SCENE_BAR_OWNER, menus, SCENE_BARS)
-    scene_log("bars hidden", count)
-    return menus_covered
   end
 
   -- The board's 3D model shows player `handle` (setup_chara_model reads the board's player).
@@ -2548,25 +2592,24 @@ end
   end
 
   -- Plays event `event` full screen to its end under the board's own black (the screen goes black just before the
-  -- end, VRFW.event_scene): the last phase.
+  -- end, VRFW.event_scene): the last phase, and true when the player skipped it.
   local function play_to_end(event)
-    local _, phase, frames = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
-      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event})
-    scene_log("back", event, phase, frames)
-    return phase
+    local _, phase, frames, _, skipped = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
+      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event,
+      hold_skip = true})
+    scene_log("back", event, phase, frames, skipped and "skipped" or "")
+    return phase, skipped
   end
 
   -- The final shot: the board puts the fused look on its model under a white screen, then the final event plays.
   local function play_final(event)
-    local r = {look = 0, phase = "not run", bars = {}}
+    local r = {look = 0, phase = "not run"}
     VRFW.host.try_command(VRFW.commands.WHITE_FADE, FADE_OUT, 0)
     VRFW.host.try_menu_command(VRFW.commands.MENU_RESUME, Board.MENU)
     local ok, id = pcall(fused_look)
     r.look = (ok and type(id) == "number") and id or 0
     VRFW.host.try_menu_command(SCENE.LAYER_VISIBLE, L_SHADOW, 0, false)
     VRFW.host.try_menu_command(VRFW.commands.MENU_SUSPEND, Board.MENU)
-    -- The board drew its button guide again while it was resumed for the look.
-    r.bars = scene_bars(true)
     r.phase = play_to_end(event)
     return r
   end
@@ -2582,6 +2625,29 @@ end
     scene_log("model restored", "ready", tostring(ready), "steps", steps)
   end
 
+  -- Opens the scene's backdrop screen after the veil (the game's menu background in the background pass, under the
+  -- actors, in the menus' interface colour) and waits until it is open: opened, steps. One read a step, only while the
+  -- screen is black before the scene.
+  local function open_backdrop()
+    funcLuaCommand(SCENE.OPEN_MENU, SCENE_MENU.BACKDROP)
+    local steps = 0
+    while steps < SCENE_PRELOAD_STEPS do
+      coroutine.yield()
+      steps = steps + 1
+      local ok, opening = VRFW.host.try_command(VRFW.commands.IS_OPENING_MENU_OBJECT, SCENE_MENU.BACKDROP)
+      if menu_exists(SCENE_MENU.BACKDROP) and not (ok and opening == true) then
+        return true, steps
+      end
+    end
+    return false, steps
+  end
+
+  local function close_backdrop()
+    if menu_exists(SCENE_MENU.BACKDROP) then
+      VRFW.host.try_command(SCENE.CLOSE_MENU, SCENE_MENU.BACKDROP)
+    end
+  end
+
   local function close_model_view()
     if scene_view_opened then
       VRFW.host.try_command(SCENE.CLOSE_MENU, SCENE_MENU.MODEL_VIEW)
@@ -2589,40 +2655,40 @@ end
     end
   end
 
-  -- Hides and suspends the menus under the scene: the suspended menus and the menus only hidden.
+  -- Takes the menus under the scene off the screen as one set (VRFW.menu_veil: every layer instance, the dock's
+  -- background, header and guides and the board's pages included; MENU_HIDE leaves those drawn) and suspends the
+  -- SCENE_HIDE ones: the suspended menus and the veiled set.
   local function hide_menus()
-    local hidden, hidden_only = {}, {}
+    local suspended, veiled = {}, {}
     for _, menu in ipairs(SCENE_HIDE) do
       if menu_exists(menu) then
         funcLuaMenuCommand(VRFW.commands.MENU_SUSPEND, menu)
-        funcLuaMenuCommand(VRFW.commands.MENU_HIDE, 1, menu)
-        hidden[#hidden + 1] = menu
+        suspended[#suspended + 1] = menu
+        veiled[#veiled + 1] = menu
       end
     end
     for _, menu in ipairs(SCENE_HIDE_ONLY) do
       if menu_exists(menu) then
-        funcLuaMenuCommand(VRFW.commands.MENU_HIDE, 1, menu)
-        hidden_only[#hidden_only + 1] = menu
+        veiled[#veiled + 1] = menu
       end
     end
-    return hidden, hidden_only
+    if parent_menu ~= nil and parent_menu ~= 0 then
+      veiled[#veiled + 1] = parent_menu
+    end
+    scene_log("menus veiled", VRFW.menu_veil.hide(veiled))
+    return suspended, veiled
   end
 
-  local function show_menus(hidden, hidden_only)
-    for i = #hidden_only, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_SHOW, hidden_only[i])
-    end
-    for i = #hidden, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_SHOW, hidden[i])
-    end
-    for i = #hidden, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_RESUME, hidden[i])
+  local function show_menus(suspended, veiled)
+    scene_log("menus unveiled", VRFW.menu_veil.show(veiled))
+    for i = #suspended, 1, -1 do
+      funcLuaMenuCommand(VRFW.commands.MENU_RESUME, suspended[i])
     end
   end
 
-  --- Plays the creation scene of the shown player's new miximax over the menus (inside the screen's action
-  --- coroutine): answers true when the scene played to its end.
-  function Board.miximax_scene_play()
+  --- Plays the creation scene of the shown player's new miximax, held by his set `set`, over the menus (inside the
+  --- screen's action coroutine): answers true when the scene played to its end.
+  function Board.miximax_scene_play(set)
     if chara == 0 then
       return false
     end
@@ -2636,8 +2702,8 @@ end
       scene_log("skipped", "no live scene player")
       return false
     end
-    local ok, go, event, map, partner, final_event, effects = VRFW.host.try_command(SCENE.PLAY, chara)
-    scene_log("start", context, tostring(ok), tostring(go), tostring(event), tostring(map), tostring(partner),
+    local ok, go, event, partner, final_event, effects = VRFW.host.try_command(SCENE.PLAY, chara, set)
+    scene_log("start", context, tostring(ok), tostring(go), tostring(event), tostring(partner),
       "final", tostring(final_event), "effects", tostring(effects))
     if not ok or go ~= true or type(event) ~= "string" then
       return false
@@ -2655,41 +2721,42 @@ end
     local fused = two and 0 or fused_look()
     local preloaded = preload_partner(partner)
     local final = "-"
-    local hidden, hidden_only = hide_menus()
-    local bars = scene_bars(true)
+    local suspended, veiled = hide_menus()
+    local backdrop, backdrop_steps = open_backdrop()
+    scene_log("backdrop", tostring(backdrop), "steps", backdrop_steps)
     if context ~= "inside" then
-      funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
+      funcLuaCommand(SCENE.MENU_MUSIC, SCENE_MUSIC)
     end
-    local main = play_to_end(event)
+    local main, skipped = play_to_end(event)
     local played = main == "done"
-    if played and two then
+    if skipped then
+      final = "skipped"   -- a skip ends the whole scene: no final shot
+    elseif played and two then
       local r = play_final(final_event)
       fused, final = r.look, r.phase
-      for _, bar in ipairs(r.bars) do
-        bars[#bars + 1] = bar
-      end
     end
     scene_log("summary", "partner model ready", tostring(preloaded), "main", main, "final", final,
       "look", VRFW.ids.hex_text(fused))
-    scene_bars(false, bars)
-    show_menus(hidden, hidden_only)
-    close_model_view()
+    close_model_view()   -- first, so its wallpaper never shows again
+    close_backdrop()
+    show_menus(suspended, veiled)
     restore_model(fused)
     VRFW.host.try_command(SCENE.END, played and "played over the menus" or "not played")
     VRFW.top_bar.hide(false)
     funcLuaCommand(SCENE.BGM_RESUME)
-    funcLuaCommand(VRFW.commands.FADE, FADE_IN, SCENE_FADE_IN)
+    funcLuaCommand(VRFW.commands.FADE_IN_ALL, SCENE_FADE_IN)   -- a fade a skipped event left on too
     wait_fade()
     return played
   end
 
-  -- The notice of a miximax made while the board was away (the scene took the player to another place).
-  local function back_notice()
+  -- The notice of a miximax made while the board was away (the scene took the player to another place), held by his
+  -- set `set`.
+  local function back_notice(set)
     for _ = 1, SCENE_BACK_STEPS do
       coroutine.yield()
     end
     wait_fade()
-    local _, partner_chara = VRFW.host.command(1316199389, chara)
+    local _, partner_chara = VRFW.host.command(1316199389, chara, set)
     local name = VRFW.host.command(VRFW.commands.CHARA_NAME, VRFW.ids.unsigned(tonumber(partner_chara) or 0))
     VRFW.menu_input.set(Board.MENU, false)
     VRFW.question.notice(Board.text(SCENE_TEXT_ASSIGNED, type(name) == "string" and name or ""))
@@ -2699,12 +2766,12 @@ end
   -- The board opened again on the player of a pending scene shows its notice; the pending scene ends either way.
   local board_init = Board.init
   function Board.init()
-    local ok, pending, base = VRFW.host.try_command(SCENE.STATE)
+    local ok, pending, base, set = VRFW.host.try_command(SCENE.STATE)
     VRFW.host.try_command(SCENE.END, "skill board opened")
     board_init()
     if ok and pending == true and type(base) == "number" and VRFW.ids.unsigned(base) == VRFW.ids.unsigned(chara) then
       scene_log("back on the card", VRFW.ids.hex_text(chara))
-      Board.run(back_notice)
+      Board.run(function() back_notice(set) end)
     end
   end
 end)()
@@ -2719,22 +2786,22 @@ end)()
 -- partner's nickname); an empty half shows its kind's aura type icon alone.
 local SPIRIT_ROW = {
   -- The row's nodes (the retail list row soccer11_08_equip_list_item).
-  BASE1 = ROW_NODE.BASE, BASE2 = 2583835390 --[[_title_list_base01]],
+  BASE1 = ROW_NODE.BASE, BASE2 = 2583835390,
   POS1 = 1307475940, POS2 = 3571920478,
-  FOCUS1 = 155463921 --[[_item_list_focus01]], FOCUS2 = 2420990283 --[[_item_list_focus02]],
+  FOCUS1 = 155463921, FOCUS2 = 2420990283,
   TEXT1 = ROW_NODE.TEXT, TEXT2 = 2185013762,
   ICON1 = ROW_NODE.ICON, ICON2 = 4025646555,
   TOUCH = 688754292,
   -- The sprite slots the meshes draw and the texture slots of the icon quads.
-  SLOT1 = 2417687399 --[[item_list_base01]], SLOT2 = 1453818910,
-  FOCUS_SPRITE = 3319891473 --[[item_list_focus01: the plain frame]], FOCUS2_SLOT = 1558763435 --[[item_list_focus02]],
-  ICON_SLOT1 = 1875672568, ICON_SLOT2 = 3047759730 --[[icon_title01]],
-  ROW_ATLAS = 1676671618 --[[#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx]],
+  SLOT1 = 2417687399, SLOT2 = 1453818910,
+  FOCUS_SPRITE = 3319891473 --[[the plain frame]], FOCUS2_SLOT = 1558763435,
+  ICON_SLOT1 = 1875672568, ICON_SLOT2 = 3047759730,
+  ROW_ATLAS = "#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx",   -- hashed where it is drawn
   -- The half plates (Features/SkillBoard/Images/skill_board_half_plates.toml, loaded by the menu's resources).
-  PLATE_ATLAS = 3554781258 --[[#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx]],
+  PLATE_ATLAS = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx",   -- hashed where it is drawn
   PLATE_SPIRIT = 1501888020,
   PLATE_MIX = 2189699017,
-  -- white, outlined, squeezed to its box (fs_32_w_lc_2d2_001_nr_sclw)
+  -- white, outlined, squeezed to its box
   TEXT_STYLE = 516729530,
   -- Geometry in row units (CharacterReforged's): plates span -283..-1 and 5..287, 80 tall at y 36.
   PLATE_SIZE = {568, 80}, HALF_WIDTH = 282, SECOND_SHIFT = 288, PLATE_X = -283, PLATE_Y = 36,
@@ -2974,7 +3041,7 @@ function Board.draw_spirit_halves(halves, half)
   row_node_position(R.BASE1, 0, R.PLATE_X + R.TEXT_SHIFT1)
   row_node_position(R.FOCUS1, 0, R.FOCUS_X + R.TEXT_SHIFT1)
   row_mesh(R.BASE1, true)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.PLATE_ATLAS, R.PLATE_SPIRIT, R.SLOT1, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.PLATE_ATLAS), R.PLATE_SPIRIT, R.SLOT1, 0, 0)
   row_node_size(R.BASE1, R.HALF_WIDTH, R.PLATE_SIZE[2])
   row_node_size(R.FOCUS1, R.FOCUS_HALF_WIDTH, R.FOCUS_SIZE[2])
   row_mesh(R.FOCUS1, half == 0)
@@ -2998,11 +3065,11 @@ function Board.draw_spirit_halves(halves, half)
   row_node_position(R.BASE2, 0, R.PLATE_X + R.TEXT_SHIFT2)
   row_node_position(R.FOCUS2, 0, R.FOCUS_X + R.TEXT_SHIFT2)
   row_mesh(R.BASE2, true)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.PLATE_ATLAS, R.PLATE_MIX, R.SLOT2, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.PLATE_ATLAS), R.PLATE_MIX, R.SLOT2, 0, 0)
   row_node_size(R.BASE2, R.HALF_WIDTH, R.PLATE_SIZE[2])
   row_node_position(R.BASE2, 1, R.PLATE_Y)
   set_touch(R.TOUCH_SPLIT)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.ROW_ATLAS, R.FOCUS_SPRITE, R.FOCUS2_SLOT, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.ROW_ATLAS), R.FOCUS_SPRITE, R.FOCUS2_SLOT, 0, 0)
   row_node_size(R.FOCUS2, R.FOCUS_HALF_WIDTH, R.FOCUS_SIZE[2])
   row_mesh(R.FOCUS2, half == 1)
   funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L_ROW, 0, R.TEXT2, R.TEXT_STYLE)
@@ -3046,6 +3113,20 @@ local function pointer_half()
     end
   end
   return nil
+end
+
+--- Advanced: Where the Spirit / Mix row stands on screen: left, top, width, height of its two plates (px of the 1920x1080
+--- screen, y down), from the row's place (row units = px, y up); nothing while the row is not placed. A guide stop's
+--- `find` (docs/framework/guide.md).
+VictoryRoadDeluxe.skill_board = VictoryRoadDeluxe.skill_board or {}
+function VictoryRoadDeluxe.skill_board.spirit_row_place()
+  local R = SPIRIT_ROW
+  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, 0)
+  if type(gx) ~= "number" or type(gy) ~= "number" then
+    return nil
+  end
+  local left, right = gx + R.HIT_X[1][1], gx + R.HIT_X[2][2]
+  return left, -(gy + R.HIT_Y[2]), right - left, R.HIT_Y[2] - R.HIT_Y[1]
 end
 
 --- A click (mouse button or Accept on the pointer) over a half plate selects that half before row 0 acts.
@@ -3355,8 +3436,8 @@ function VictoryRoadDeluxe.spirit_card.keshin_armour(skill, chara)
 end
 
 -- Shows the badge on rules.layer when `chara` can wear an armour with keshin `skill`, else hides it.
--- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1) and rules.prio
--- (draw priority, optional); rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
+-- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1);
+-- rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
 -- state: the layer opens with its screen). Returns the badge point {x, y} when shown, else nil.
 function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   local T = rules.layer
@@ -3374,9 +3455,6 @@ function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   funcLuaMenuCommand(3405944500, T, VictoryRoadDeluxe.spirit_card.ARMOUR_BADGE, true, 0)
   funcLuaMenuCommand(3778714801, T, k, k, 1, 0)
   funcLuaMenuCommand(1389957207, T, at[1], at[2], 0, 0)
-  if rules.prio ~= nil then
-    VRFW.host.try_menu_command(1491630496, T, 0, rules.prio, true)
-  end
   rules.show(T, 0, true)
   VictoryRoadDeluxe.spirit_card.log("armour badge", string.format("%08X", skill or 0), tostring(armour),
     string.format("%.1f", at[1]), string.format("%.1f", at[2]))
@@ -4395,15 +4473,11 @@ local function player_sets_part()
       tostring(marked))
   end
 
-  -- Saved set `index` of the shown player (his card's build, or his set in the active team); nil when the slot is empty.
+  -- Saved set `index` of the shown player (his card's build, or his set in the active team) and its stored text; nil
+  -- when the slot is empty.
   local function read(index)
     migrate_old_sets()
-    local stored, match = call(Builds.store().GET, chara, index)
-    local set = Builds.decode(stored, chara)
-    if set ~= nil then
-      set.match = type(match) == "string" and match or ""
-    end
-    return set
+    return Builds.build(chara, index)
   end
 
   -- The ENCODE / EXPORT values of `set` after the name: moves, Spirit, equipment, custom passive, passives, configured.
@@ -4771,8 +4845,8 @@ local function player_sets_part()
   end
 
   local function saved_cell(index, position)
-    local set = read(index)
-    return {kind = "saved", index = index, set = set, grey = set == nil, stored = call(Builds.store().GET, chara, index),
+    local set, stored = read(index)
+    return {kind = "saved", index = index, set = set, grey = set == nil, stored = stored,
       names = {move = move_name, item = item_name, equipment = equipment, locked = locked},
       name = text(TEXT.SAVED_ROW, position, set ~= nil and set.name or text(TEXT.EMPTY))}
   end
@@ -5394,7 +5468,7 @@ local function key_hints_part()
   -- The commands' names in VRFW.commands, read at call time: VRFW exists only once the patch files ran, after the chunk.
   local LEVEL = {
     USES = "VICTORYROADDELUXE_HISSATSU_USES",           -- (chara, move) -> uses, grade, uses for the next grade
-    ITEMS = "VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS",    -- () -> raise item, last grade item, last grade by use, last grade
+    LAST = "VICTORYROADDELUXE_HISSATSU_LAST_GRADE",      -- (move) -> its last grade, 0 = none
     INFO = "GET_SOCCER_SKILL_INFO",                      -- (move, field) -> known, value
     GROWTH = 16,
   }
@@ -5442,7 +5516,7 @@ local function key_hints_part()
     local chara = Board.chara()
     local commands = VRFW.commands
     local _, grade = VRFW.host.command(commands[LEVEL.USES], chara, move)
-    local _, _, _, last = VRFW.host.command(commands[LEVEL.ITEMS])
+    local last = VRFW.host.command(commands[LEVEL.LAST], move)
     local known, growth = VRFW.host.command(commands[LEVEL.INFO], move, LEVEL.GROWTH)
     if type(grade) ~= "number" or type(last) ~= "number" or grade >= last or not known or type(growth) ~= "number" then
       return nil
@@ -5849,7 +5923,7 @@ local function training_mode_part()
     EXIST = 262659071, IS_VISIBLE = 1262717583,
     LAYER_VISIBLE = 711242136, PRIORITY = 1491630496,
     MESH = 3405944500, IS_MESH = 2277921386, TEXT = 1083631230,
-    TEXT_WIDTH = 3549540977, MODEL_ALPHA = 4231609516,
+    MODEL_ALPHA = 4231609516,
     MESH_GLOBAL = 499270986, LOCAL_POS = 1389957207,
     LOCAL_SCALE = 3778714801, GROUP_INDEX = 112302847,
     PRIM_INDEX = 1927054058, CURSOR = 381797568,
@@ -6308,9 +6382,8 @@ local function training_mode_part()
       M.widths[kind] = known
     end
     if known[s] == nil then
-      local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, layer, instance, node, s)
-      width = ok and tonumber(width) or nil
-      if width == nil or width <= 0 then
+      local width = VRFW.text_fold.measure(layer, instance, node, s)
+      if width == nil then
         return nil
       end
       known[s] = width

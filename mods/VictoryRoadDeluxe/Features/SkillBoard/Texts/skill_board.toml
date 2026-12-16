@@ -194,15 +194,15 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardMovesRemoved"
 text = {
-  en = "Some special moves belong to a mod that is no longer installed: they were taken off your players' slots.",
-  es = "Algunas supertécnicas pertenecen a un mod que ya no está instalado: se han quitado de los huecos de tus jugadores.",
-  fr = "Certaines techniques spéciales appartiennent à un mod qui n'est plus installé : elles ont été retirées des emplacements de tes joueurs.",
-  de = "Einige Spezialtechniken gehören zu einer Mod, die nicht mehr installiert ist: Sie wurden aus den Plätzen deiner Spieler entfernt.",
-  it = "Alcune tecniche speciali appartengono a una mod non più installata: sono state tolte dagli slot dei tuoi giocatori.",
-  pt = "Algumas técnicas especiais pertencem a um mod que não está mais instalado: foram retiradas dos espaços dos seus jogadores.",
-  ja = "インストールされていないMODの必殺技があったため、選手の枠から外しました。",
-  zh_hans = "部分必杀技属于已不再安装的模组：已从你的球员栏位中移除。",
-  zh_hant = "部分必殺技屬於已不再安裝的模組：已從你的球員欄位中移除。",
+  en = "Some special moves belong to a mod that is no longer installed: they were taken off your players' slots. They come back when you install it again.",
+  es = "Algunas supertécnicas pertenecen a un mod que ya no está instalado: se han quitado de los huecos de tus jugadores. Volverán cuando lo instales de nuevo.",
+  fr = "Certaines techniques spéciales appartiennent à un mod qui n'est plus installé : elles ont été retirées des emplacements de tes joueurs. Elles reviendront quand tu le réinstalleras.",
+  de = "Einige Spezialtechniken gehören zu einer Mod, die nicht mehr installiert ist: Sie wurden aus den Plätzen deiner Spieler entfernt. Sie kommen zurück, wenn du sie wieder installierst.",
+  it = "Alcune tecniche speciali appartengono a una mod non più installata: sono state tolte dagli slot dei tuoi giocatori. Torneranno quando la reinstallerai.",
+  pt = "Algumas técnicas especiais pertencem a um mod que não está mais instalado: foram retiradas dos espaços dos seus jogadores. Elas voltam quando você o instalar de novo.",
+  ja = "インストールされていないMODの必殺技があったため、選手の枠から外しました。MODを入れ直すと元に戻ります。",
+  zh_hans = "部分必杀技属于已不再安装的模组：已从你的球员栏位中移除。重新安装该模组后会恢复。",
+  zh_hant = "部分必殺技屬於已不再安裝的模組：已從你的球員欄位中移除。重新安裝該模組後會恢復。",
 }
 
 # A press on a greyed card of the Mix partner pick in the character bank (a miximax or a change mode).
@@ -239,15 +239,15 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardMixPartnerNoMoves"
 text = {
-  en = "That player has no special moves to learn.",
-  es = "Ese jugador no tiene supertécnicas que aprender.",
-  fr = "Ce joueur n'a aucune technique spéciale à apprendre.",
-  de = "Dieser Spieler hat keine Spezialtechniken zum Lernen.",
-  it = "Quel giocatore non ha tecniche speciali da imparare.",
-  pt = "Esse jogador não tem técnicas especiais para aprender.",
-  ja = "その選手には覚えられる必殺技がありません。",
-  zh_hans = "该球员没有可学习的必杀技。",
-  zh_hant = "該球員沒有可學習的必殺技。",
+  en = "That player can't teach any special move yet.",
+  es = "Ese jugador aún no puede enseñar ninguna supertécnica.",
+  fr = "Ce joueur ne peut encore enseigner aucune technique spéciale.",
+  de = "Dieser Spieler kann noch keine Spezialtechnik beibringen.",
+  it = "Quel giocatore non può ancora insegnare nessuna tecnica speciale.",
+  pt = "Esse jogador ainda não pode ensinar nenhuma técnica especial.",
+  ja = "その選手はまだ必殺技を教えられません。",
+  zh_hans = "该球员还不能传授必杀技。",
+  zh_hant = "該球員還不能傳授必殺技。",
 }
 
 # The partner bank's move rows a miximax base may not learn: the sentence a press on one shows (refusal codes of
@@ -278,6 +278,20 @@ text = {
   ja = "リアルスキルです。",
   zh_hans = "真实技能。",
   zh_hant = "真實技能。",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.SkillBoardMixMoveLocked"
+text = {
+  en = "His level is too low to have this move yet.",
+  es = "Aún no tiene nivel para esta supertécnica.",
+  fr = "Son niveau est encore trop bas pour cette technique.",
+  de = "Sein Level reicht für diese Technik noch nicht aus.",
+  it = "Il suo livello è ancora troppo basso per questa tecnica.",
+  pt = "Ainda não tem nível para esta técnica.",
+  ja = "レベルが足りず、まだ使えない必殺技です。",
+  zh_hans = "等级不足，尚未掌握这个必杀技。",
+  zh_hant = "等級不足，尚未掌握這個必殺技。",
 }
 
 # The question before a miximax is made: {1} is the partner, {2} the move the player learns.
@@ -383,4 +397,19 @@ text = {
   ja = "ベストマッチ",
   zh_hans = "最佳匹配",
   zh_hant = "最佳匹配",
+}
+
+# a miximax made while the player wore his own card: a new set of his holds it (owner 2026-12-15)
+[[add]]
+id = "VictoryRoadDeluxe.SkillBoardMixNewSet"
+text = {
+  en = "This miximax lives in a new set: «Miximax: {1}». His own card stays as it was.",
+  es = "Este miximax va en un set nuevo: «Miximax: {1}». Su carta queda como estaba.",
+  fr = "Ce miximax va dans un nouveau set : «Miximax : {1}». Sa carte reste comme avant.",
+  de = "Dieser Miximorph liegt in einem neuen Set: «Miximorph: {1}». Seine Karte bleibt wie sie war.",
+  it = "Questo miximax va in un nuovo set: «Miximax: {1}». La sua carta resta com'era.",
+  pt = "Esta fusão vai para um novo conjunto: «Fusão Miximax: {1}». A carta dele fica como estava.",
+  ja = "このミキシトランスは新しいセット「ミキシトランス：{1}」に入ります。カードはそのままです。",
+  zh_hans = "此合体变身放在新套装「合体变身：{1}」中。他的卡片保持不变。",
+  zh_hant = "此合體變身放在新套裝「合體變身：{1}」中。他的卡片保持不變。",
 }

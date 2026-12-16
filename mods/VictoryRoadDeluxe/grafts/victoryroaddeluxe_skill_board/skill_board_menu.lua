@@ -48,8 +48,26 @@ local PLACE_ORDER = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1
 -- The parameter keys the openers write: the equipment screen's keys and the retail skill board's player key.
 local OPEN_KEY = {
   DOCK_TYPE = 4081600465, MEMBER_LIST = 2029825652, MAIN_MENU = 363718978, CARD_TYPE = 4145209998,
-  GUIDE_ON_PARENT = 3308763177, RPG_PARAMS = 2719720834, DOCK_NUMBER = 3357163798, PLAYER = 1038144478,
+  GUIDE_ON_PARENT = 3308763177, RPG_PARAMS = 2719720834, DOCK_NUMBER = @crc:SHOW_TEAMDOCK@, PLAYER = 1038144478,
   MEMBER_INDEX = 622145442, FORMATION = 813466851, BOARD_PLAYER = 4161869490,
+}
+-- Game commands and ids whose names are not known, as the retail equipment screen uses them.
+local GAME = {
+  CARD_IS_CAPTAIN = 562046683,        -- (card) -> true: the card wears the captain's band
+  TEAM_EMBLEM = 1187793486,           -- menu (team) -> its emblem
+  POSITION_KIND_IS = 252985896,       -- (position kind, 16) -> true for a goalkeeper
+  POSITION_KIND_OF = 2548972844,      -- (handle) -> his own position kind
+  STAFF_COSTUME = 2641567432,         -- (model, pose, uniform) -> found, the staff's costume for that uniform
+  UNIFORM_OF_ITEM = 845816129,        -- (item) -> has, the uniform or shoe model the item puts on
+  HIDES_SHOES = 3372444427,           -- (handle) -> true: his model wears no equipped shoes
+  SET_CAPTURE_CAMERA = 3986622543,    -- menu (layer, instance, slot, camera): the camera of a model
+  MODEL_CAMERA = 3505099195,          -- the equipment screen's camera
+  MODEL_POSE = 1553534011,            -- the pose set of CMND_UPDATE_CHARA_MODEL_POSE
+  SHADOW_SCALE = 324469031,           -- menu (0) -> found, the model shadow's scale
+  HIDE_AVATAR_FLAG = 908681340,       -- global bit flag: the avatar is left out of the story party
+  AVATAR_HANDLE = 2668676119,         -- (0) -> the avatar's handle
+  GUIDE_OPTION = 1432240275,          -- menu (menu, guide layer, on)
+  TEXT_PREVIOUS_KEY = 1406349308, TEXT_NEXT_KEY = 1681049711,   -- the key glyphs of the two arrows
 }
 local L_ROW = @crc:soccer11_08_equip_list_item@
 local L_BTN = @crc:cmn03_07_cmn_button_equip@
@@ -58,7 +76,7 @@ local L_CURSOR = @crc:cmn05_01_cursor@
 local L_STATUS = @crc:soccer11_05_equip_status_base@
 -- The status base's attaches the retail equipment screen switches with the stat radar's graph03: the plain ones are off
 -- over the main menu, the _rpg ones elsewhere (the training mode turns the plain ones on over the main menu).
-Board.STATUS_RADAR_ATTACHES = {plain = {162250999, 2091397827 --[[graph03]]}, rpg = {2810680323, 1707903547 --[[graph03_rpg]]}}
+Board.STATUS_RADAR_ATTACHES = {plain = {162250999, @crc:graph03@}, rpg = {2810680323, @crc:graph03_rpg@}}
 local L_SHADOW = @crc:mainmenu01_08_chara_3d_shadow@
 -- The board's 3D model (its layer: the model draws in its own model menu, which a hide of the board does not reach) and
 -- its shadow layer: hidden under a menu opened over the board and given back after, never closed (the status base
@@ -135,7 +153,7 @@ function OnInit()
   -- while the board shows (skill_board_layout.toml [header]); OnBack shows the icon again.
   local header = @HEADER@
   for _, top in ipairs(header.top_menus) do
-    if VRFW.host.menu_command(1038768528 --[[retail SearchRunnningTopMenu's running-menu test]], top) then
+    if VRFW.host.menu_command(@crc:CMND_IS_RUNNING_MENU_OBJECT@, top) then
       Board.header = {top = top, text_call = header.text_call, type = header.type, icon_call = header.icon_call,
         title = VRFW.host.text(header.title)}
       Board.header_title(nil)
@@ -182,13 +200,13 @@ function OnSetupLayer(a1, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.plain) do
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
       end
-      funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, 703196151 --[[equip01]], false)
+      funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, @crc:equip01@, false)
     else
       funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, @crc:_pos_equip01_rpg@, false, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.rpg) do
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
       end
-      funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, 1790849101 --[[equip01_rpg]], false)
+      funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, @crc:equip01_rpg@, false)
     end
   elseif a1 == L_CARD_LARGE or a1 == L_CARD_SMALL then
     if a1 == L_CARD_LARGE then
@@ -219,31 +237,31 @@ function OnSetupLayer(a1, a2)
     for _, mesh in ipairs((@BASE_HIDDEN@).hidden_meshes) do
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, mesh, false, a2)
     end
-    local hidden = main_menu and {703196151, 2967517773, 3353840347, 1501765496, 780414958}
-      or {1790849101, 756959901, 276718381, 2724118333, 2671679117, 3634293853, 482121444}
+    local hidden = main_menu and {@crc:equip01@, @crc:equip02@, @crc:equip03@, @crc:equip04@, @crc:equip05@}
+      or {@crc:equip01_rpg@, @crc:equip02_rpg@, @crc:equip03_rpg@, @crc:equip04_rpg@, @crc:equip05_rpg@, @crc:equip06_rpg@, 482121444}
     for _, attach in ipairs(hidden) do
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
     end
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, 4168479935 --[[chara02]], false)
+    funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, @crc:chara02@, false)
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, L_CARD_SMALL, 0, false)
     -- the plates and badge slots hung on the rows are open before the list makes its rows, so each row paints its
     -- plate in its own open (Board.open_row_layers)
     Board.open_row_layers()
     funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, L_ROW, Board.ROWS)
     if member_count > 1 then
-      funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, 1821189452 --[[_arrow01_l01]], true, a2)
-      funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, 2050337590 --[[_arrow01_r01]], true, a2)
-      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 3853210161 --[[_text_btn01_l]], VRFW.host.text(1406349308), a2)
-      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 3853210161 --[[_text_btn01_l]], 1155652271)
-      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 530870098 --[[_text_btn01_r]], VRFW.host.text(1681049711), a2)
-      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 530870098 --[[_text_btn01_r]], 1155652271)
+      funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, @crc:_arrow01_l01@, true, a2)
+      funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, @crc:_arrow01_r01@, true, a2)
+      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, @crc:_text_btn01_l@, VRFW.host.text(GAME.TEXT_PREVIOUS_KEY), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, @crc:_text_btn01_l@, @crc:fs_38_cc_2d0_btn@)
+      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, @crc:_text_btn01_r@, VRFW.host.text(GAME.TEXT_NEXT_KEY), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, @crc:_text_btn01_r@, @crc:fs_38_cc_2d0_btn@)
     end
     if guide_on_parent then
       Board.guide()
-      funcLuaMenuCommand(1432240275, parent_menu, @crc:mainmenu01_06_base_button_guide@, false)
+      funcLuaMenuCommand(GAME.GUIDE_OPTION, parent_menu, @crc:mainmenu01_06_base_button_guide@, false)
     end
   elseif a1 == L_PLATE_HEADER then
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, main_menu and 62066836 --[[_param_plate01]] or 2595897646 --[[_param_plate02]], false, a2)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, main_menu and @crc:_param_plate01@ or @crc:_param_plate02@, false, a2)
     swap_plate_texture(chara)
     funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:offset@, 0, @crc:param@)
     if rpg_params then
@@ -347,7 +365,7 @@ function Board.next_member(step)
     return
   end
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0004@)
-  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BASE, 0, step < 0 and 1203080170 or 3183130249, 0, @crc:arrow@)
+  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BASE, 0, step < 0 and @crc:Active_l@ or @crc:Active_r@, 0, @crc:arrow@)
   repeat
     sort_index = (sort_index + step) % member_count
     member_index = index_of_sort(sort_index)
@@ -388,7 +406,7 @@ function update_chara_card()
   end
   local captain = false
   if card_type == 0 then
-    captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(562046683, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
+    captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(GAME.CARD_IS_CAPTAIN, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
   end
   local title = GetCharaTitleAttr(dock_number, dock_type, chara)
   funcLuaMenuCommand(VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, card_layer, 0, chara, true, director, position_kind, 0, 0, captain,
@@ -404,10 +422,10 @@ function update_chara_card()
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, mesh, false, 0)
     end
   else
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, 1400751930 --[[_icon_personality_s_dmy01]], false, 0)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, @crc:_icon_personality_s_dmy01@, false, 0)
     funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, @crc:_icon_chr_grayout01@, false, 0)
     local at_cap = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0) >= funcLuaCommand(@crc:CMND_GET_LV_MAX@)
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 4071435007 --[[_icon_lock_lv01]], at_cap)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, @crc:_icon_lock_lv01@, at_cap)
   end
 end
 
@@ -433,7 +451,7 @@ function update_chara_status()
   local emblem = 0
   local ok, team = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, dock_number, dock_type, 7)
   if ok then
-    emblem = funcLuaMenuCommand(1187793486, team)
+    emblem = funcLuaMenuCommand(GAME.TEAM_EMBLEM, team)
   end
   local slot = -1
   if dock_type ~= 2 then
@@ -441,7 +459,7 @@ function update_chara_status()
     found, slot = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, member_index, 2)
     slot = found and slot or 0
   end
-  local captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(562046683, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
+  local captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(GAME.CARD_IS_CAPTAIN, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
   UpdateCharaStatusPlateInfoByCharaStHdl(L_CHARA_STATUS, 0, chara, emblem, slot, dock_type == 2 and 3 or 0, icon, false, nil,
     nil, nil, nil, nil, director, nil, nil, nil, nil, coordinator, nil, nil, nil, nil, nil, nil, nil, captain,
     GetCharaTitleAttr(dock_number, dock_type, chara), dock_number)
@@ -509,10 +527,10 @@ function setup_chara_model(a1, a2)
   local coordinator = has_ability(ABILITY_COORDINATOR)
   local in_formation = formation ~= 0
   local keeper = false
-  if not director and funcLuaCommand(252985896, position_kind, 16) == true then
+  if not director and funcLuaCommand(GAME.POSITION_KIND_IS, position_kind, 16) == true then
     keeper = true
   end
-  if not in_formation and funcLuaCommand(252985896, funcLuaCommand(2548972844, chara), 16) == true then
+  if not in_formation and funcLuaCommand(GAME.POSITION_KIND_IS, funcLuaCommand(GAME.POSITION_KIND_OF, chara), 16) == true then
     keeper = true
   end
   local _, captain = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, dock_number, dock_type, 8, chara)
@@ -532,7 +550,7 @@ function setup_chara_model(a1, a2)
     local _, formation_slot = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, member_index, 2)
     uniform, slot = team_uniform or 0, formation_slot or 0
     if director or coordinator then
-      local ok, own = funcLuaCommand(2641567432, model, pose, uniform)
+      local ok, own = funcLuaCommand(GAME.STAFF_COSTUME, model, pose, uniform)
       if ok == true and own ~= 0 then
         uniform = 0
       end
@@ -541,32 +559,32 @@ function setup_chara_model(a1, a2)
   local shoe_model = 0
   shoes = GetEquipShoesID(chara)
   if shoes ~= 0 then
-    local ok, id = funcLuaCommand(845816129, shoes)
+    local ok, id = funcLuaCommand(GAME.UNIFORM_OF_ITEM, shoes)
     shoe_model = ok and id or 0
   end
   if main_menu then
     costume = GetEquipCostumeID(chara)
     if costume ~= 0 then
-      local ok, id = funcLuaCommand(845816129, costume)
+      local ok, id = funcLuaCommand(GAME.UNIFORM_OF_ITEM, costume)
       if ok and id ~= 0 then
         uniform = id
       end
     end
   end
-  if funcLuaCommand(3372444427, chara) then
+  if funcLuaCommand(GAME.HIDES_SHOES, chara) then
     shoe_model = 0
   end
   -- his worn outfit, else his switched-on card look, wins over the kit (coaches and managers keep theirs)
   uniform = VRFW.worn_look(chara, uniform, pose)
   funcLuaMenuCommand(VRFW.commands.MODEL_KIT, a1, a2, uniform, slot, pose, 0, shoe_model)
-  funcLuaMenuCommand(3986622543, a1, a2, 0, 3505099195)
+  funcLuaMenuCommand(GAME.SET_CAPTURE_CAMERA, a1, a2, 0, GAME.MODEL_CAMERA)
   if main_menu then
     funcLuaMenuCommand(@crc:CMND_CHARA_MODEL_CHANGE@, a1, a2, 0, 9, 0, L_STATUS)
   else
     funcLuaMenuCommand(@crc:CMND_CHARA_MODEL_CHANGE@, a1, a2)
   end
   funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, L_SHADOW, 0)
-  funcLuaMenuCommand(@crc:CMND_UPDATE_CHARA_MODEL_POSE@, a1, a2, 1553534011)
+  funcLuaMenuCommand(@crc:CMND_UPDATE_CHARA_MODEL_POSE@, a1, a2, GAME.MODEL_POSE)
   funcLuaMenuCommand(@crc:CMND_SET_CHARA_MODEL_SHADOW@, a1, a2, L_SHADOW)
 end
 
@@ -577,7 +595,7 @@ function setup_chara_shadow(a1, a2)
     return
   end
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, a1, x, y, z, a2)
-  local scaled, scale = funcLuaMenuCommand(324469031, 0)
+  local scaled, scale = funcLuaMenuCommand(GAME.SHADOW_SCALE, 0)
   if scaled then
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, a1, scale, scale, scale, a2)
   end
@@ -585,8 +603,8 @@ function setup_chara_shadow(a1, a2)
 end
 
 function create_member_table(count)
-  local hide_avatar = funcLuaCommand(@crc:CMND_GET_GLOBAL_BIT_FLAG@, 908681340)
-  local avatar = funcLuaCommand(2668676119, 0)
+  local hide_avatar = funcLuaCommand(@crc:CMND_GET_GLOBAL_BIT_FLAG@, GAME.HIDE_AVATAR_FLAG)
+  local avatar = funcLuaCommand(GAME.AVATAR_HANDLE, 0)
   for i = 0, count - 1 do
     local found, handle = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, dock_number, dock_type, i, 0)
     if not found or hide_avatar and handle == avatar then

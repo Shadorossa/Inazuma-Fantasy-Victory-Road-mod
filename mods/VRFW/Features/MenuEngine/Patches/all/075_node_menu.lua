@@ -33,15 +33,15 @@ if VRFW.node_menu == nil then
     INFO_WINDOW = 1303149463,        -- team02_04_info_window (the flavour text under the panel)
     BANNER_ATLAS = 1503831295,
     BANNER_SLOT = 3668937361,        -- myteam_dmy01: the one-picture banner's texture slot
-    BANNER_SHOW = {1711801685},      -- _myteam_dmy01_b (vsroute01_17.g4pkm)
-    BANNER_HIDE = {447975417, 689040068, 13372060, 1546785142},
+    BANNER_SHOW = {VRFW.name_ids._myteam_dmy01_b},      -- _myteam_dmy01_b (vsroute01_17.g4pkm)
+    BANNER_HIDE = {VRFW.name_ids._gtxt_teamlevel01_b, VRFW.name_ids._num_lv01_b, 13372060, VRFW.name_ids._gtxt_myteam01},
     BANNER_NUMBERS = {2269507340, 508346038},
                                      -- ignores its locator's visibility, so it is hidden by itself
-    ROW_TEXTS = {808187266, 3180095505},   -- _text_list_base01_on / _off: the centred label
-    ROW_LABELS = {580803180, 4197192385},  -- _text_list_base02_on / _off: the left label
+    ROW_TEXTS = {VRFW.name_ids._text_list_base01_on, VRFW.name_ids._text_list_base01_off},   -- _text_list_base01_on / _off: the centred label
+    ROW_LABELS = {VRFW.name_ids._text_list_base02_on, VRFW.name_ids._text_list_base02_off},  -- _text_list_base02_on / _off: the left label
     ROW_NUMBERS = {861327194, 1146224588}, -- the row's team level numbers (on / off)
-    ROW_LEVEL_LABELS = {165487784, 1712215830},   -- _gtxt_teamlevel01_on / _off: the "team level" label
-    ROW_ICONS = {1928480906, 3004512670},  -- _icon_list01_on / _off: the row's left icon (hidden)
+    ROW_LEVEL_LABELS = {VRFW.name_ids._gtxt_teamlevel01_on, VRFW.name_ids._gtxt_teamlevel01_off},   -- _gtxt_teamlevel01_on / _off: the "team level" label
+    ROW_ICONS = {VRFW.name_ids._icon_list01_on, VRFW.name_ids._icon_list01_off},  -- _icon_list01_on / _off: the row's left icon (hidden)
     ROW_LEVEL = 3597743423,          -- _pos_team_lv01: the label and the numbers
     by_idx = {},                     -- board piece index -> {handler, node, key} or false (cached)
     declared = {},                   -- pieceId -> the declared rows' answer (cached)
@@ -318,8 +318,8 @@ if VRFW.node_menu == nil then
     if layer ~= N.BANNER or type(menu.banner) ~= "number" or menu.banner == 0 then
       return
     end
-    pcall(funcLuaMenuCommand, N.LOC_VISIBLE, layer, 4160160648 --[[`_pos_team01_a`]], false, inst)
-    pcall(funcLuaMenuCommand, N.LOC_VISIBLE, layer, 1862160946 --[[_pos_team01_b]], true, inst)
+    pcall(funcLuaMenuCommand, N.LOC_VISIBLE, layer, VRFW.name_ids._pos_team01_a, false, inst)
+    pcall(funcLuaMenuCommand, N.LOC_VISIBLE, layer, VRFW.name_ids._pos_team01_b, true, inst)
     pcall(funcLuaMenuCommand, N.SET_TEX, layer, N.BANNER_ATLAS, menu.banner, N.BANNER_SLOT, 0, inst)
     for _, m in ipairs(N.BANNER_SHOW) do
       pcall(funcLuaMenuCommand, N.MESH_VISIBLE, layer, m, true, inst)

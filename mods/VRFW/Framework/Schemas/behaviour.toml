@@ -11,15 +11,15 @@ label = {
 }
 
 [add.entry.Behaviour]
-doc = "one rule: when something happens (`on`, or `during` while it lasts) and its conditions hold (`when`), its effects act (`do`). What a technique or a talent does to power and tension cost is written with `pieces` instead of the three (docs/framework/rules.md sections 2.3 and 2.4)"
+doc = "one rule: when something happens (`on`, or `during` while it lasts) and its conditions hold (`when`), its effects act (`do`). What a technique or a talent does to power and tension cost is written with `effects` instead of the three (docs/framework/rules.md sections 2.3 and 2.4)"
 id = { type = "name", required = true }
-pieces = { type = "any", doc = "what the rule says, with the words of the passives: `[{ when = \"losing\" }, { technique_power = \"+12%\" }]`; the pieces a rule takes, with their holes and their names in each language: vrfw_base::mods::v2::piece_words, For::Rule" }
-technique = { type = "any", doc = "with `pieces`: the move or moves the rule is about; a talent's rule leaves it out and acts for the players who carry the talent" }
+effects = { type = "effects", ref = "rule", doc = "what the rule does, in lines, with the words of the passives: `{ technique_power = \"+12%\", if = \"losing\" }`; with `technique` they are about that move, with no `on` or `do`" }
+technique = { type = "any", doc = "with `effects`: the move or moves the rule is about; a talent's rule leaves it out and acts for the players who carry the talent" }
 on = { type = "string", doc = "the trigger, `<name>` or `<name>:<argument>`: the [[VRFW.RuleTrigger]] records, with the names of their numbers (`match:state_enter:shot_zone`)" }
 during = { type = "string", doc = "instead of `on`: the effects hold while this lasts and are taken back at its end: the [[VRFW.Rule.CatalogSpan]] records (`match`, `shot`, `event:<mod>.<set>.<event>`)" }
 when = { type = "table", doc = "the conditions, all of them: the [[VRFW.RuleCondition]] records; a zone by its name ([zone] of short_passive.toml)" }
 do = { type = "table", doc = "the effects: the [[VRFW.RuleEffect]] and [[VRFW.Rule.CatalogGameValue]] records; a multiplier as a percent with its sign (`speed = \"+8%\"`)" }
-text = { type = "any", doc = "what the player reads: a text key, the text in each language, or false for none; a rule with `pieces` and `technique` has its own when it is left out" }
+text = { type = "any", doc = "what the player reads: a text key, the text in each language, or false for none; a rule with `effects` and `technique` has its own when it is left out" }
 priority = { type = "int", doc = "order among the rules of a trigger, the lowest first; none = 0" }
 enabled = { type = "bool", doc = "false = declared but off" }
 cooldown_s = { type = "number", min = 0, doc = "seconds before the rule fires again for the same actor" }
@@ -49,4 +49,3 @@ sided = { type = "bool", doc = "it belongs to one of the teams" }
 online = { type = "bool", doc = "it may run in an online match" }
 half = { type = "int", min = 0, max = 2, doc = "the only half it is drawn in" }
 text = { type = "any", doc = "the text of its banner" }
-embed = { type = "any", doc = "declarations written in its place" }

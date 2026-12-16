@@ -23,8 +23,8 @@ end
   local inarogue_ir_rs, inarogue_ir_act = nil, nil -- EVT INAROGUE: INAROGUE's slot = black fade (no white flash)
   pcall(function() inarogue_ir_rs, inarogue_ir_act = funcLuaCommand(@crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@) end)
   if type(inarogue_ir_rs) == "number" and inarogue_ir_rs == inarogue_ir_act then
-    funcLuaCommand(609722083, 1, 0.3)
+    funcLuaCommand(VRFW.commands.FADE, 1, 0.3)
   else
-    funcLuaCommand(4011714927, 1, 0.3)
+    funcLuaCommand(VRFW.commands.WHITE_FADE, 1, 0.3)
   end
   n16 = 9

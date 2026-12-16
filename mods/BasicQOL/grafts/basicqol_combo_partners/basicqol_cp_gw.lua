@@ -30,10 +30,10 @@ do
   BasicQOL.combo_partner_card.GREY = {@crc:gray_out@, 0.55}
   -- menu commands: a card by a player's handle, a card's look mode, a face icon reset, a sprite into a texture slot,
   -- a material colour
-  BasicQOL.combo_partner_card.CMD = {CARD_BY_HANDLE = VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, CARD_MODE = VRFW.commands.CARD_LOOK_MODE, RESET_FACE = VRFW.commands.MODEL_SLOT_RESET,
+  BasicQOL.combo_partner_card.CMD = {CARD_BY_HANDLE = VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, CARD_MODE = VRFW.commands.CARD_EFFECT_PLANE, RESET_FACE = VRFW.commands.MODEL_SLOT_RESET,
     SET_SPRITE = VRFW.commands.SET_SPRITE, MATERIAL_COLOUR = VRFW.commands.MATERIAL_COLOR}
   -- the unknown-partner sprite in #/menu/200_icon/15_icon_common/icon_common.g4tx
-  BasicQOL.combo_partner_card.UNKNOWN = {tex = 2320109963,
+  BasicQOL.combo_partner_card.UNKNOWN = {tex = VRFW.crc32("#/menu/200_icon/15_icon_common/icon_common.g4tx"),
     spr = @crc:basicqol_cp_unknown@}
 
   function BasicQOL.combo_partner_card.log(...)

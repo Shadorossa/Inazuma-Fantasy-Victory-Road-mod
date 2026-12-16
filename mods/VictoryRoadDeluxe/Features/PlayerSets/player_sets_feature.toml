@@ -3,7 +3,7 @@ type = "VRFW.Game.Code"
 # team loadout store, per card (CMND_VRFW_PLAYER_BUILD_*); the commands below are their codec, their share files and
 # the import of the old per-player file; the role commands read and change the coach / manager medal.
 
-# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves, card look]) -> text, match
+# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves, card look, technique powers]) -> text, match
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Encode"
@@ -14,7 +14,7 @@ handler = "VictoryRoadDeluxe.PlayerSets.Encode"
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY"
 handler = "VictoryRoadDeluxe.PlayerSets.EncodeMany"
 
-# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil, card look | nil
+# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil, card look | nil, technique powers | nil
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Decode"

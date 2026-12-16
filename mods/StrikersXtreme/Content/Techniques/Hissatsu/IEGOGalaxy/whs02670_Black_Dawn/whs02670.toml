@@ -1,0 +1,19 @@
+type = "VRFW.Hissatsu"
+# Black Dawn: shot flight, one straight level line 1 m up.
+
+[[edit]]
+id = "VR.Technique.Black_Dawn"
+trajectory = { points = [[0.0, 1.0]] }
+
+# Black Dawn: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "black_dawn"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6267bd00/ev6267bd00.objbin"
+
+# The cut-in's black rocks torn off the grass under the ball: they go with it and open to the sides and back.
+[edit.shot_aura.ground_effect]
+base = "VR.Effect.Normal_Shot"
+object = "Effects/ev6267bg00/ev6267bg00.objbin"
+clips = { in = "in", loop = "loop", out = "out" }
+follow = true

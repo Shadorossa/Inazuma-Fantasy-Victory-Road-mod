@@ -173,8 +173,61 @@ local function target_words(set, template, blank)
   return words
 end
 
+-- The dock team set the kit design of a command's team belongs to: `set` for the team dock, the dock that holds
+-- template `template` for the template bank; nil when no dock holds it (a design is worn by a team set).
+local function design_set(set, template)
+  if template == nil then return int(set, -1) end
+  for dock = S.FIRST_DOCK, S.LAST_DOCK do
+    if Templates.OfDock(dock) == template then return dock end
+  end
+  return nil
+end
+
+-- The kit design (four kits in the player's colours, docs/framework/kit-colours.md) team set `set` wears, as the file
+-- keeps it: { name, looks = { [look] = kit reference with its `colours` } }; nil when it wears none.
+local function kit_design_to_file(needed, set)
+  if set == nil then return nil end
+  local ok, design = pcall(VRFW.call_export, "VRFW", "KitCombination.WornDesign", set)
+  if not ok then
+    info(string.format("kit design of team set %d not read: %s", set, tostring(design)))
+    return nil
+  end
+  if type(design) ~= "table" then return nil end
+  local looks = {}
+  for look, worn in pairs(design.looks) do
+    looks[look] = Files.reference(needed, "kit", "kits", worn.kit)
+    looks[look].colours = worn.colours
+  end
+  return { name = design.name, looks = looks }
+end
+
+-- The import notice of a kit design not worn, by the reason VRFW's KitCombination.WearFileDesign gives.
+local KIT_DESIGN_NOTICE = {
+  missing = "basicqol_team_file_import_kit_design_missing",
+  full = "basicqol_team_file_import_kit_design_full",
+}
+
+-- Team set `set` wears the file's kit design `source` (kits resolved in this game); a file without one changes nothing.
+-- The text key of the notice that tells the player the design was not worn; nil when there is nothing to tell.
+local function wear_file_kit_design(read, source, set)
+  if type(source) ~= "table" or type(source.looks) ~= "table" then return nil end
+  if set == nil then
+    info("the file's kit design is not worn: no dock holds the template")
+    return nil
+  end
+  local looks = {}
+  for look, reference in pairs(source.looks) do
+    if type(reference) == "table" then looks[look] = { kit = read.resolve("kit", reference), colours = reference.colours } end
+  end
+  local ok, worn, why, told = pcall(VRFW.call_export, "VRFW", "KitCombination.WearFileDesign", set, { name = source.name, looks = looks })
+  if ok and worn == true then return nil end
+  info(string.format("the file's kit design is not worn by team set %d: %s", set, tostring(ok and why or worn)))
+  return ok and KIT_DESIGN_NOTICE[told] or nil
+end
+
 --- CMND_BASICQOL_TEAM_FILE_EXPORT (team set[, save ticket[, the members' team records[, template]]]): true, file and
---- area (nil for a picked file); false and why. With `template` the file is that template's team, docked or not.
+--- area (nil for a picked file); false and why. With `template` the file is that template's team, docked or not. The
+--- kit design the team set wears goes with it.
 function TeamFile.Export(set, ticket, loadouts, template)
   local words, why = target_words(set, template)
   if not words then return false, tostring(why) end
@@ -187,7 +240,8 @@ function TeamFile.Export(set, ticket, loadouts, template)
   if #teams == 0 then return false, "empty" end
   return Files.write({
     kind = FILE_KIND,
-    body = { version = BODY_VERSION, members_per_team = S.MEMBERS, teams = teams },
+    body = { version = BODY_VERSION, members_per_team = S.MEMBERS, teams = teams,
+      kit_design = kit_design_to_file(needed, design_set(set, template)) },
     name = teams[1].name,
     file_stem = "team_" .. tostring(template or Templates.OfDock(int(set, -1)) or 0),
     needed = needed,
@@ -428,6 +482,8 @@ end
 --- their shown names (each once), fields kept and the notices of member information not applied ({ { text = text key,
 --- names } }); false and why. Of a member's data only what a provider's `apply` takes is written (the card look, when his
 --- card has it). With `template` the file goes into that template, docked or not, as a new team (its own stable id).
+--- The file's kit design is worn by the team set (the template's dock), kept in the slot's designs; the seventh result
+--- is the text key of the notice when it could not be worn (nil when worn or the file has none).
 function TeamFile.Apply(index, set, ticket, template)
   local read, why = read_file(index, ticket)
   if not read then return false, tostring(why) end
@@ -456,7 +512,8 @@ function TeamFile.Apply(index, set, ticket, template)
   end
   if not ok then return false, tostring(write_why) end
   local not_applied, refused = apply_member_info(placed)
+  local design_notice = wear_file_kit_design(read, read.body.kit_design, design_set(set, template))
   info(string.format("import %s into %s: %d member(s) placed, %d not owned, %d field(s) kept, %d member answer(s) not applied",
     read.file, template ~= nil and ("template " .. tostring(template)) or ("team set " .. tostring(set)), #placed, #skipped, kept, refused))
-  return true, #placed, #skipped, shown_names(skipped), kept, not_applied
+  return true, #placed, #skipped, shown_names(skipped), kept, not_applied, design_notice
 end

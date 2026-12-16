@@ -1,0 +1,160 @@
+-- The chosen technique power (owner 2026-12-14): a move at its last grade (the one only the last grade item gives) may
+-- take one of [config.hissatsu_levels] power_choices on the skill board (L2). The number is the move's tension cost and
+-- its technique power at level 1, which grows with the player's level and the last grade as the game's own (M.grown): the
+-- match's `power_base` / `cost_base` effects (docs/framework/rules.md), so the stats and every other rule still apply
+-- after. The choice belongs to the player and the move (store.lua), travels with his card
+-- builds (PlayerSets, the build's `powers`) and in team files (levels.lua of_card; a rival made from one plays it,
+-- sync.lua rival_power), and is ignored, never dropped, while the move is below the last grade.
+-- Without a choice the move keeps the game's power and cost.
+-- The power window shows under each choice the game's tension squares it costs: one per tenth of the team's tension bar
+-- (the game's own command plate rule, retail soccer_command_action_menu: cost / gauge maximum x 100, one per 10 %, owner
+-- 2026-12-14 without the plate's cap of 5). The bar is the game's CSoccerGlobalParam.maxTensionPower (a mod's
+-- VRFW.Params edit included), the one every team starts a match with.
+
+local S = require("hissatsu_levels/settings")
+local Store = require("hissatsu_levels/store")
+local Records = require("hissatsu_levels/records")
+local Sync = require("hissatsu_levels/sync")
+
+local info = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
+local u32, hex = VRFW.ids.unsigned, VRFW.ids.hex_text
+
+local M = {}
+
+--- Answers of the power commands.
+M.ANSWER = { ok = 0, not_last_grade = 1, not_a_choice = 2, bad_args = -1, off = -2 }
+
+-- whether `n` is one of the choices
+local function is_choice(n)
+  for _, c in ipairs(S.power_choices) do
+    if c == n then return true end
+  end
+  return false
+end
+
+-- the player whose level and choice move `skill` of `hdl` (a saved player or a match copy) follows, nil when none
+local function owner(hdl, skill)
+  return Records.level_owner(Records.saved_owner(hdl), skill)
+end
+
+--- The power chosen for move `skill` of `hdl` (0 = none) and whether the move is at its last grade now.
+function M.chosen(hdl, skill)
+  hdl, skill = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0)
+  local st = Store.current()
+  local own = st and hdl ~= 0 and skill ~= 0 and Records.levelable(skill) and owner(hdl, skill)
+  if not own then return 0, false end
+  local _, grade = Store.get(st, own, skill)
+  return Store.power(st, own, skill) or 0, grade == S.rank_max
+end
+
+--- Power `n` as it plays for character `hdl` (a saved player or a match copy) at the last grade, grown as the game grows
+--- a move's table power (the function the game's `Technique.Power` asks, v7.2.1 0xE4ED30): a straight line by his level
+--- from `n` at level 1, then the grade's share, and the fraction dropped.
+function M.grown(hdl, n)
+  local record = Records.record(u32(tonumber(hdl) or 0))
+  local level = math.max(1, record ~= nil and tonumber(record.level) or 1)
+  local by_level = 1 + (S.power_growth - 1) * (level - 1) / (S.power_full_level - 1)
+  return math.floor(n * by_level * (1 + S.power_per_grade * S.rank_max) + 0.0005)
+end
+
+--- Every choice as it plays for `hdl` at the last grade, in choice order: "360;450;…".
+function M.grown_text(hdl)
+  local out = {}
+  for i, n in ipairs(S.power_choices) do out[i] = string.format("%d", M.grown(hdl, n)) end
+  return table.concat(out, ";")
+end
+
+--- Chooses power `n` (0 = none: the game's power and cost) for move `skill` of saved player `hdl`: an ANSWER. Only a
+--- move at its last grade takes a choice.
+function M.choose(hdl, skill, n)
+  hdl, skill, n = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0), math.floor(tonumber(n) or -1)
+  local st = Store.current()
+  if not st then return M.ANSWER.off end
+  if hdl == 0 or skill == 0 or not Records.is_saved(hdl) or not Records.levelable(skill) then return M.ANSWER.bad_args end
+  if n ~= 0 and not is_choice(n) then return M.ANSWER.not_a_choice end
+  local own = owner(hdl, skill)
+  local _, grade = Store.get(st, own, skill)
+  if grade ~= S.rank_max then return M.ANSWER.not_last_grade end
+  if Store.set_power(st, own, skill, n ~= 0 and n or nil) then
+    info(string.format("chara %s move %s: technique power %s", hex(own), hex(skill), n ~= 0 and tostring(n) or "the game's"))
+  end
+  return M.ANSWER.ok
+end
+
+--- The powers player `hdl` chose, as a card build keeps them: "MOVE=N;MOVE=N" (hex moves, by move id), "" when none.
+function M.of_card(hdl)
+  hdl = u32(tonumber(hdl) or 0)
+  local st = Store.current()
+  if not st or not Records.is_saved(hdl) then return nil end
+  local all, moves = Store.powers_of(st, hdl), {}
+  for s in pairs(all) do moves[#moves + 1] = s end
+  table.sort(moves)
+  local out = {}
+  for _, s in ipairs(moves) do out[#out + 1] = string.format("%08X=%d", s, all[s]) end
+  return table.concat(out, ";")
+end
+
+--- Player `hdl`'s chosen powers become those of build text `text` ("MOVE=N;…"): a move the text leaves out has none.
+--- Answers how many changed, or nil and why.
+function M.set_card(hdl, text)
+  hdl = u32(tonumber(hdl) or 0)
+  local st = Store.current()
+  if not st then return nil, "off" end
+  if not Records.is_saved(hdl) then return nil, "no_record" end
+  if type(text) ~= "string" or not text:match("^[%x=;%d]*$") then return nil, "bad_powers" end
+  local want = {}
+  for m, n in text:gmatch("(%x+)=(%d+)") do
+    local s, v = u32(tonumber(m, 16)), tonumber(n)
+    if s ~= 0 and is_choice(v) then want[s] = v end
+  end
+  local changed = 0
+  for s in pairs(Store.powers_of(st, hdl)) do
+    if want[s] == nil and Store.set_power(st, hdl, s, nil) then changed = changed + 1 end
+  end
+  for s, v in pairs(want) do
+    if Store.set_power(st, hdl, s, v) then changed = changed + 1 end
+  end
+  return changed
+end
+
+-- the choice that plays for the event's actor and move, nil when none (no choice, or the move below its last grade)
+local function playing(ev)
+  local hdl = ev and ev.actor and ev.actor.handle
+  if not hdl then return nil end
+  if not Records.saved_owner(hdl) then
+    local n = Sync.rival_power(hdl, u32(tonumber(ev.skill) or 0))
+    return n and is_choice(n) and n or nil
+  end
+  local n, last = M.chosen(hdl, ev.skill)
+  if n == 0 or not last then return nil end
+  return n
+end
+
+--- The tension squares of each choice, in choice order: "1;1;2;…", "" when the game's tension bar cannot be read.
+function M.squares_text()
+  local bar, why = VRFW.game_param("CSoccerGlobalParam", "maxTensionPower")
+  bar = tonumber(bar)
+  if bar == nil or bar <= 0 then
+    info("no tension squares for the power choices: the tension bar maxTensionPower reads " .. tostring(why or bar))
+    return ""
+  end
+  local out = {}
+  for i, n in ipairs(S.power_choices) do out[i] = tostring(math.floor(n * 10 / bar)) end
+  return table.concat(out, ";")
+end
+
+--- `match:move_power`: the chosen power, grown, is the move's technique power (the stats and the other rules come after).
+function M.on_power(ev)
+  local n = playing(ev)
+  if not n then return nil end
+  return { power_base = M.grown(ev.actor.handle, n) }
+end
+
+--- `match:tension_pay:skill`: the chosen power is the tension the move costs (a price quote answers the same).
+function M.on_pay(ev)
+  local n = playing(ev)
+  if not n then return nil end
+  return { cost_base = n }
+end
+
+return M

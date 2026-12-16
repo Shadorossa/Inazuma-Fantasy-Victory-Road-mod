@@ -224,12 +224,18 @@ function M.slot_level(card, slot, hdl)
   return learned and learned[slot] or r.slot_levels[slot]
 end
 
+--- True when move slot `slot` (1..6) of card `card` is open at player level `level`: a move on a slot not open yet waits
+--- there and is no move of his until it opens.
+function M.slot_open(card, slot, level, hdl)
+  local need = M.slot_level(card, slot, hdl)
+  return need ~= nil and level >= need
+end
+
 --- How many of the six move slots of card `card` are open at player level `level`.
 function M.open_slots(card, level, hdl)
   local n = 0
   for slot = 1, M.MOVE_SLOTS do
-    local need = M.slot_level(card, slot, hdl)
-    if need and level >= need then n = n + 1 end
+    if M.slot_open(card, slot, level, hdl) then n = n + 1 end
   end
   return n
 end
@@ -419,24 +425,48 @@ function M.free_copy(copy)
   return (tonumber(copy.others) or 0) < copies
 end
 
---- Six slots `moves` and learned list `learned` cleaned: a move `exists` refuses (its mod is gone) leaves both, and when
---- `club_back` is true (a player who left the club) every club move leaves his slots too. Answers the six slots, the
---- learned list, how many missing moves were taken off and whether anything changed. Nothing is read or written.
-function M.clean_slots(moves, learned, club_back, exists)
-  local out, kept, missing, changed = {}, {}, 0, false
-  for _, m in ipairs(learned) do
-    if exists(m) then kept[#kept + 1] = m else missing, changed = missing + 1, true end
+--- What the rows of a book entry that keep the moves of a mod that is not installed are named: `away_<slot>` (the move
+--- of his slot) and `away_<eight hex digits>` (a learned move).
+local AWAY = "away_"
+
+--- Cleans a player's entry: a move `exists` refuses (its mod is not installed) leaves his slots and his learned moves and
+--- waits in the entry's rows (AWAY); one that waits and exists again goes back to the learned moves, and to its slot while
+--- that slot is empty. When `club_back` is true (a player who left the club) every club move leaves his slots too. Answers
+--- how many moves were put away, how many came back and whether anything changed.
+function M.clean_slots(entry, club_back, exists)
+  entry.rows = entry.rows or {}
+  local rows, learned, moves, away, back, changed = entry.rows, {}, {}, 0, 0, false
+  for _, m in ipairs(entry.learned) do
+    if exists(m) then
+      learned[#learned + 1] = m
+    else
+      rows[string.format("%s%08X", AWAY, m)], away, changed = m, away + 1, true
+    end
+  end
+  local slots = {}
+  for name, m in pairs(rows) do
+    local place = name:match("^" .. AWAY .. "(%x+)$")
+    if place and exists(m) then
+      rows[name], back, changed = nil, back + 1, true
+      if #place == 1 then
+        slots[tonumber(place)] = m
+      elseif not M.knows(learned, m) then
+        learned[#learned + 1] = m
+      end
+    end
   end
   for i = 1, M.MOVE_SLOTS do
-    local m = u32(moves[i] or 0)
+    local m = u32(entry.moves[i] or 0)
     if m ~= 0 and not exists(m) then
-      m, missing, changed = 0, missing + 1, true
-    elseif m ~= 0 and club_back and not M.knows(kept, m) then
-      m, changed = 0, true
+      rows[AWAY .. i], m, away, changed = m, 0, away + 1, true
+    elseif m == 0 and slots[i] and not M.knows(entry.moves, slots[i]) then
+      m = slots[i]
     end
-    out[i] = m
+    if m ~= 0 and club_back and not M.knows(learned, m) then m, changed = 0, true end
+    moves[i] = m
   end
-  return out, kept, missing, changed
+  entry.moves, entry.learned = moves, learned
+  return away, back, changed
 end
 
 --- True when a board slot of `board` (1..6 moves, 7 Spirit row, 8 Mix row; 0 or nil = empty) other than `slot` holds `move` (0 never counts).
@@ -455,8 +485,7 @@ function M.can_place(card, level, slot, move, board, hdl, copy)
   if not r then return false, "off" end
   move, board = u32(move), board or {}
   if slot >= 1 and slot <= M.MOVE_SLOTS then
-    local need = M.slot_level(card, slot)
-    if not need or level < need then return false, "locked" end
+    if not M.slot_open(card, slot, level, hdl) then return false, "locked" end
     if move == 0 then return true end
     if r.moves_refuse_auras and VRFW.auras.type(move) ~= nil then return false, "type" end
     if not M.exists(move) then return false, M.MISSING_REASON end

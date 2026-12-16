@@ -50,16 +50,16 @@ do
     -- unnamed menu commands: a mesh / a text of one row instance on or off, a number of one instance on or off,
     -- a sprite into a texture slot, a parameter of a menu node
     NODE_VISIBLE = VRFW.commands.NODE_VISIBLE, TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, PRIM_VISIBLE = VRFW.commands.PRIM_VISIBLE,
-    SET_SPRITE = VRFW.commands.SET_SPRITE, NODE_PARAMETER = 2311471971,
+    SET_SPRITE = VRFW.commands.SET_SPRITE, NODE_PARAMETER = VRFW.crc32("#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx"),
     -- Row-local geometry (top-left corner and size, y up).
     -- (the compact rows of Interface/Menus/combo_partners_list.toml: a row is 64 units tall, so a size is twice its y)
     FACE_AT = {8, 26, 52, 52}, ELEM_AT = {80, 20, 40, 40}, POS_AT = {128, 22, 56, 44},
     NAME_PAD = "\227\128\128\227\128\128",
     NAME_GAP = "\227\128\128",  -- one wide space between the name and the reason on a row
   }
-  BasicQOL.combo_partners.ICON_TEX = 2320109963 -- #/menu/200_icon/15_icon_common/icon_common.g4tx
-  BasicQOL.combo_partners.ICON_TEX_LG = 502529699
-  BasicQOL.combo_partners.POS_TEX = 2058213660 -- #/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx
+  BasicQOL.combo_partners.ICON_TEX = VRFW.crc32("#/menu/200_icon/15_icon_common/icon_common.g4tx")
+  BasicQOL.combo_partners.ICON_TEX_LG = VRFW.crc32("#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx")
+  BasicQOL.combo_partners.POS_TEX = VRFW.crc32("#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx")
   BasicQOL.combo_partners.ELEM_SPR = {3067828357, 802294079, 1490368937, 3333532682}
   BasicQOL.combo_partners.POS_SPR = {[0] = 410601462, [1] = 2250101333, [2] = 4045071043, [3] = 1746121593}
   BasicQOL.combo_partners.UNKNOWN_SPR = 2738659937
@@ -293,7 +293,7 @@ do
     local tex, sprite = VRFW.screen_art.plain("square")
     local w, h = P.right - P.left, P.bottom - P.top
     -- the sprite swap command (VRFW.screen_kit's SPRITE): (layer, texture, sprite, material slot, 0, instance)
-    VRFW.host.menu_command(558735651, L, tex, sprite, 1909474081, 0, 0)
+    VRFW.host.menu_command(VRFW.commands.SET_SPRITE, L, tex, sprite, 1909474081, 0, 0)
     VRFW.host.menu_command(3778714801, L, w / 36, h / 36, 1, 0)
     VRFW.host.menu_command(1389957207, L, P.left + w / 2, -(P.top + h / 2), 0, 0)
     local r, g, b = VRFW.ui_palette.rgb(P.role)

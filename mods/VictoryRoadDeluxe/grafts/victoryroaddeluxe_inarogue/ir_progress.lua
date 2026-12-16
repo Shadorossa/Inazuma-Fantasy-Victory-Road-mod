@@ -31,6 +31,9 @@ local function ProgressData()
   return nil
 end
 
+-- Game commands whose names are not known: (help page) -> true once seen; (help page): marks it seen.
+IRM.HELP_IS_SEEN, IRM.HELP_MARK_SEEN = 745587751, 1732256399
+
 -- Marks the help_list_config pages as seen (HELP_LIST_INFO, 269 ids = crc32("hlp_NNNN")).
 function IRM.MarkHelpsSeen()
   local _, own = ProgressData()
@@ -40,8 +43,8 @@ function IRM.MarkHelpsSeen()
   local HELP_IDS = own.HELP
   local n = 0
   for i, id in ipairs(HELP_IDS) do
-    if Call(745587751, id) == false then
-      Call(1732256399, id)
+    if Call(IRM.HELP_IS_SEEN, id) == false then
+      Call(IRM.HELP_MARK_SEEN, id)
       n = n + 1
     end
     if i % 60 == 0 then

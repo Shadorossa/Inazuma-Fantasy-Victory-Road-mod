@@ -58,6 +58,9 @@ function M.fill(st)
   return true
 end
 
+--- Whether the list builds take the stored grades of slot `slot` from the table now.
+function M.ready(slot) return ready_slot ~= nil and ready_slot == slot end
+
 --- Fills the table once store `st` can be Ready (its slot's cards were not read at the last fill).
 function M.ensure(st)
   if st and ready_slot ~= st.slot and not st.waiting and Keys.ready() then M.fill(st) end

@@ -1,20 +1,8 @@
--- The partner locks in the team dock's player bank (Scripts/partner_lock.lua): the lock is the partner's set the Mix pair was made with (owner 2026-12-02), so on the full bank he is free; on his set grid (VRFW.bank_set_grid) only that set's card is greyed and a press on it plays the refused sound and names his base and pairing system in a notice; «Add to an empty slot» finds no slot for that set. A system that declares `revoke` (miximax) gives the notice a second button right of «Yes» that undoes the pair (the partner is free at once, the bank drawn again), and with `notice_pair_panel` the notice is the game's card window with the pair panel over its text (general_window/950_pair_panel.lua: the base's card, the Mix-Max glyph, the partner's card and the pair's stats; CharacterReforged's look, owner 2026-12-02). Definitions only at load.
+-- The partner locks in the team dock's player bank (Scripts/partner_lock.lua): the lock is the partner's set the Mix pair was made with (owner 2026-12-02; one player may be the partner of several bases, each with another set, owner 2026-12-15), so on the full bank he is free; on his set grid (VRFW.bank_set_grid) only that set's card is greyed and a press on it plays the refused sound and names his base and pairing system in a notice; «Add to an empty slot» finds no slot for that set. The notice is the shared lock notice (Patches/all/100_partner_locks.lua show_notice: «Train», «Revoke» and the pair panel); a revoke draws the bank again. Definitions only at load.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
   local STEM = VRFW.host.stem()   -- this folder's menu: the team dock's player bank
   local ID = "VictoryRoadDeluxe.partner_lock_bank"
-  -- (card) -> base (0 = free), notice text id, revoke button text id, revoke command (base) -> ok (0, 0 = none), panel
-  local NOTICE = VRFW.commands.VICTORYROADDELUXE_PARTNER_LOCK_NOTICE
-  -- the pair panel the general window draws over the notice (general_window/950_pair_panel.lua M.PANEL)
-  local PAIR_PANEL = VRFW.crc32("VictoryRoadDeluxe.miximax_pair_panel")
-  local TRAIN_BUTTON, REVOKE_BUTTON = 0, 1              -- VRFW.question.ask's first and second buttons
-  -- The skill board's training mode (Features/SkillBoard, parts/training_mode.lua) opened on the locked set (owner
-  -- 2026-12-05: the locked set is opened only to be trained, never placed): its «Train» text and its commands.
-  local TRAINING = {
-    MENU = "victoryroaddeluxe_skill_board_menu",
-    BUTTON_TEXT = VRFW.crc32("VictoryRoadDeluxe.SkillBoardTrainingButton"),
-    INFO = VRFW.commands.VICTORYROADDELUXE_TRAINING_INFO,   -- (handle, fresh) -> true, ... | false, why
-  }
   -- The bank's multi-select «quick release» list mode (its local n18): a locked partner may still leave the club there.
   local QUICK_RELEASE_MODE = 5
   -- What SearchEmptyFormationPosition answers when there is no slot.
@@ -25,7 +13,7 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
 
   local log = VRFW.logger.new("VictoryRoadDeluxe partner lock bank")
 
-  -- card -> { base, set } (set: the build slot of his card the pair locks, 0 = his own card); nil while the locks are not
+  -- card -> { [set] = { base, base_set, ... } } (VictoryRoadDeluxe.partner_locks.read); nil while the locks are not
   -- answered yet (asked again from Step)
   local function locks()
     if lock.map ~= nil then
@@ -41,41 +29,22 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
     return map
   end
 
-  -- True when set grid entry `entry` ({ handle, set } / { handle, base = true }) is the locked set of its player.
+  -- The lock of set grid entry `entry` ({ handle, set } / { handle, base = true }), nil when that set is free.
+  local function lock_of(entry)
+    if entry == nil or type(entry.handle) ~= "number" or entry.handle == 0 then
+      return nil
+    end
+    return VictoryRoadDeluxe.partner_locks.of(locks(), entry.handle, entry)
+  end
+
+  -- True when set grid entry `entry` is a locked set of its player.
   local function locked(entry)
-    local map = entry ~= nil and type(entry.handle) == "number" and entry.handle ~= 0 and locks() or nil
-    local e = map ~= nil and map[entry.handle] or nil
-    if e == nil then
-      return false
-    end
-    if e.set == 0 then
-      return entry.base == true
-    end
-    return entry.set ~= nil and entry.set.slot == e.set
+    return lock_of(entry) ~= nil
   end
 
   -- the bank's list mode, nil while the framework host cannot read it
   local function list_mode()
     return VRFW.host.local_value(STEM, "n18")
-  end
-
-  -- The lock notice of `card`: { text (the partner's and the base's names filled in), base, revoke_text, revoke, panel },
-  -- or nil when the card is free or the text is missing.
-  local function notice_of(card)
-    local base, text_id, revoke_text, revoke, panel = VRFW.host.command(NOTICE, card)
-    if type(base) ~= "number" or base == 0 or type(text_id) ~= "number" or text_id == 0 then
-      return nil
-    end
-    local function name_of(holder)
-      local name = VRFW.host.command(VRFW.commands.GET_CHARA_NAME_TEXT, holder)
-      return type(name) == "string" and name or ""
-    end
-    local text = VRFW.text_fold.fill_template(VRFW.host.text(text_id), name_of(card), name_of(base))
-    if text == "" then
-      return nil
-    end
-    return { text = text, base = base, revoke_text = tonumber(revoke_text) or 0, revoke = tonumber(revoke) or 0,
-      panel = panel == true }
   end
 
   -- The pair is undone: every lock and badge of this bank is asked again and the cards drawn again.
@@ -93,78 +62,15 @@ if VictoryRoadDeluxe.partner_lock_bank == nil and VRFW.host.stem() ~= nil then
     end
   end
 
-  -- True when the training mode can train player `card` (the training is on and reads him).
-  local function trainable(card)
-    return TRAINING.INFO ~= nil and VRFW.host.command(TRAINING.INFO, card, 1) == true
-  end
-
-  -- The skill board's training mode over the bank for player `card` alone (no dock walk) wearing his locked set `set`
-  -- (0 = his own card): what is trained
-  -- there goes into that set when the wear ends (VRFW.team_loadout.set_wear), so the pair's stats follow it.
-  local function train_locked_set(card, set)
-    local TL = VRFW.team_loadout
-    if set ~= 0 then
-      local worn, why = TL.set_wear(card, set)
-      if worn ~= true then
-        log("train", VRFW.ids.hex_text(card), "set", set, "not worn:", tostring(why))
-        VRFW.host.command(VRFW.commands.SND_PLAY_SE, VRFW.crc32("sy0003"))
-        return
-      end
-    end
-    local K = VictoryRoadDeluxe.training_keys
-    local opened = VRFW.menu_over.run({ menu = TRAINING.MENU, screen = VRFW.crc32(STEM),
-      params = { { K.PLAYER, card }, { K.MEMBER_LIST, false }, { K.TRAINING, true } } })
-    if set ~= 0 then
-      TL.set_wear(card, nil)
-    end
-    log("train", VRFW.ids.hex_text(card), "set", set, opened and "done" or "skill board never came up")
-  end
-
-  -- The notice window of `card` (inside the notice coroutine): the first button trains the locked set (Back closes),
-  -- the revoke button undoes the pair; without either it is an OK notice.
-  local function show_notice(card, n)
-    local K = VRFW.bank_pick
-    local held = locks()
-    local set = held ~= nil and held[card] ~= nil and held[card].set or 0
-    local opts = nil
-    if n.panel then
-      K.show_pair(PAIR_PANEL, n.base, card, 0, set)
-      opts = { window = K.CONFIRM_WINDOW, object = n.base }
-    end
-    local train = trainable(card)
-    if n.revoke == 0 and not train then
-      VRFW.question.notice(n.text, opts)
-      if n.panel then K.show_pair(nil) end
-      return
-    end
-    opts = opts or {}
-    opts.buttons = {train and TRAINING.BUTTON_TEXT or nil, n.revoke ~= 0 and n.revoke_text or nil}
-    local _, chosen = VRFW.question.ask(n.text, opts)
-    if n.panel then K.show_pair(nil) end
-    if train and chosen == TRAIN_BUTTON then
-      train_locked_set(card, set)
-      return
-    end
-    if n.revoke == 0 or chosen ~= REVOKE_BUTTON then
-      return
-    end
-    local done = VRFW.host.command(n.revoke, n.base) == true
-    log("revoke", VRFW.ids.hex_text(n.base), VRFW.ids.hex_text(card), done and "done" or "REFUSED")
-    if done then
-      pair_undone()
-    else
-      VRFW.host.command(VRFW.commands.SND_PLAY_SE, VRFW.crc32("sy0003"))
-    end
-  end
-
-  -- A press on the locked set card (the grid played the refused sound): the lock notice.
+  -- A press on a locked set card (the grid played the refused sound): the lock notice of that set.
   local function locked_press(entry)
-    local card = entry.handle
-    local n = notice_of(card)
-    log("locked press", VRFW.ids.hex_text(card), n ~= nil and "notice" or "no notice text")
+    local card, e = entry.handle, lock_of(entry)
+    local set = e ~= nil and e.set or 0
+    local n = VictoryRoadDeluxe.partner_locks.notice(card, set)
+    log("locked press", VRFW.ids.hex_text(card), "set", set, n ~= nil and "notice" or "no notice text")
     if n ~= nil then
       VRFW.bank_set_grid.window(function()
-        show_notice(card, n)
+        VictoryRoadDeluxe.partner_locks.show_notice(STEM, card, set, n, pair_undone)
       end)
     end
   end

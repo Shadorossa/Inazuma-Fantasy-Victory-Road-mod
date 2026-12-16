@@ -29,7 +29,7 @@ do
   Lists.NUMBER_CHANGEABLE = 2573177663       -- (handle) -> true when his number may change
   Lists.NUMBER_WINDOW_DUPLICATE = 2821144936 -- (window, other handle, shown): the «already worn by» popup
   Lists.GET_AI_ROLE = 766740776              -- (team, type, index) -> role
-  Lists.SET_AI_ROLE = 748531447              -- (team, type, index, role)
+  Lists.SET_AI_ROLE = VRFW.commands.TEAM_AI_ROLE              -- (team, type, index, role)
   Lists.ROLE_TEXTS = {3547488057, 2081656054, 185908320, 2451434970, 3843743052}   -- menu_text rows: none, roles 0..3
 
   local function command(...)

@@ -7,8 +7,8 @@ do
   local WRAP_GUARD = VRFW.commands.KEY_HELD
   local SOUND = 1917805374              -- (sound)
   local SOUND_MOVE = VRFW.name_ids.sy0005
-  local KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT = 2819907090, 2153103634, 3872241217, 4142155561
-  local CMD_LEFT, CMD_RIGHT = 2765147006, 2075023265
+  local KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT = VRFW.name_ids.icon_up, VRFW.name_ids.icon_down, VRFW.name_ids.icon_left, VRFW.name_ids.icon_right
+  local CMD_LEFT, CMD_RIGHT = VRFW.name_ids.CMD_LEFT, VRFW.name_ids.CMD_RIGHT
   local cards = PLACES
 
   local init = OnInit

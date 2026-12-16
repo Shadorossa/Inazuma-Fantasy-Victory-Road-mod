@@ -1,0 +1,81 @@
+type = "VRFW.Menu.Guide"
+
+# Who shows a new player the mods' menus, and the question that starts the guide (docs/framework/guide.md). The host only
+# guides: no line tells anything about her. Another mod changes the host with its own [[tour]] and [[host]]. The stops
+# stand beside the menus they explain, in each mod's Menus/Guides.
+
+[[tour]]
+id = "new_player"
+host = "InazumaFantasy.rizna"
+menu = "vrfw_save_slot_menu"
+# a player slot already holds a modded game: not a new player, never asked
+skip = "VRFW.save_slots.modded_save"
+pose = "calm"
+after_pose = "calm"
+ask = {
+  en = "Is this your first time in Inazuma Fantasy?",
+  es = "¿Es tu primera vez en Inazuma Fantasy?",
+  fr = "C'est ta première fois dans Inazuma Fantasy ?",
+  de = "Spielst du Inazuma Fantasy zum ersten Mal?",
+  it = "È la tua prima volta in Inazuma Fantasy?",
+  pt = "É a sua primeira vez no Inazuma Fantasy?",
+  ja = "Inazuma Fantasyは初めてですか？",
+  zh_hans = "你是第一次玩Inazuma Fantasy吗？",
+  zh_hant = "你是第一次玩Inazuma Fantasy嗎？",
+}
+yes = {
+  en = "Yes, it is my first time",
+  es = "Sí, es mi primera vez",
+  fr = "Oui, c'est la première fois",
+  de = "Ja, zum ersten Mal",
+  it = "Sì, è la prima volta",
+  pt = "Sim, é a primeira vez",
+  ja = "はい、初めてです",
+  zh_hans = "是的，第一次",
+  zh_hant = "是的，第一次",
+}
+no = {
+  en = "No, I know it already",
+  es = "No, ya lo conozco",
+  fr = "Non, je connais déjà",
+  de = "Nein, ich kenne es schon",
+  it = "No, lo conosco già",
+  pt = "Não, já conheço",
+  ja = "いいえ、知っています",
+  zh_hans = "不，我已经熟悉了",
+  zh_hant = "不，我已經熟悉了",
+}
+after_no = {
+  en = "You can turn the guide on whenever you want in Mods › Settings.",
+  es = "Puedes encender la guía cuando quieras en Mods › Ajustes.",
+  fr = "Tu peux activer le guide quand tu veux dans Mods › Réglages.",
+  de = "Du kannst die Einführung jederzeit unter Mods › Einstellungen einschalten.",
+  it = "Puoi accendere la guida quando vuoi in Mod › Impostazioni.",
+  pt = "Você pode ligar o guia quando quiser em Mods › Ajustes.",
+  ja = "ガイドは「MOD › 設定」でいつでもオンにできます。",
+  zh_hans = "随时可以在“模组 › 设置”里打开引导。",
+  zh_hant = "隨時可以在「模組 › 設定」裡開啟導覽。",
+}
+
+[[host]]
+id = "rizna"
+name = {
+  en = "Rizna",
+  es = "Rizna",
+  fr = "Rizna",
+  de = "Rizna",
+  it = "Rizna",
+  pt = "Rizna",
+  ja = "リズナ",
+  zh_hans = "莉兹娜",
+  zh_hant = "莉茲娜",
+}
+# the pictures of Features/Guide/Pictures: 696 x 944 drawings with the glow of their image.toml round them
+size = [752, 1000]
+margin = 28
+
+[host.poses]
+calm = "#/menu/220_img/inazuma_fantasy_guide/inazuma_fantasy_guide_rizna_calm.g4tx"
+explain = "#/menu/220_img/inazuma_fantasy_guide/inazuma_fantasy_guide_rizna_explain.g4tx"
+worry = "#/menu/220_img/inazuma_fantasy_guide/inazuma_fantasy_guide_rizna_worry.g4tx"
+surprise = "#/menu/220_img/inazuma_fantasy_guide/inazuma_fantasy_guide_rizna_surprise.g4tx"

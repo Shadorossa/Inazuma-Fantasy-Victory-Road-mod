@@ -8,7 +8,6 @@
 do
   local P = {keys = {}}
   Pages[PAGE.team] = P
-  local CARD = VRFW.lineup.CARD
   local AREA = {team = "team", bank = "bank", play = "play"}
   -- the page's state: the judged team (SVR.team), the club's cards shown (SVR.bank), the team's strength, whether all
   -- cards are shown, the bank page, the focus (area, index), the team member picked for a swap (his dock place)
@@ -46,7 +45,7 @@ do
 
   -- where card instance `inst` stands on the screen (its root, screen px), or nil
   local function CardAt(inst)
-    local x, y = VRFW.host.menu_command(VRFW.commands.LAYER_GLOBAL_POSITION, CARD, inst)
+    local x, y = VRFW.host.menu_command(VRFW.commands.LAYER_GLOBAL_POSITION, VRFW.lineup.CARD, inst)
     if type(x) ~= "number" or type(y) ~= "number" then
       return nil
     end
@@ -84,7 +83,7 @@ do
       bench = {members = bench, x = layout.team_bench[1], y = -layout.team_bench[2], step = layout.team_bench_step,
         scale = layout.team_bench_scale}})
     for k, m in ipairs(Members()) do
-      VRFW.player_card.grey(CARD, m.position, m.offender)
+      VRFW.player_card.grey(VRFW.lineup.CARD, m.position, m.offender)
       local focused = tm.area == AREA.team and tm.i == k
       local colour = m.position == tm.picked and layout.colour_picked or focused and WHITE or nil
       Ring(m.position, layout.team_card_size, colour, "member:" .. k)
@@ -100,14 +99,14 @@ do
     for j = 1, layout.bank_count do
       local inst, p = layout.bank_first + j - 1, BankCard(j)
       local x, y = layout.bank_card[1] + (j - 1) * layout.bank_pitch, layout.bank_card[2]
-      if p ~= nil and VRFW.player_card.draw_owned(CARD, inst, p.handle, x, y, layout.bank_size, {main_member = false}) then
-        VRFW.player_card.grey(CARD, inst, not p.valid)
+      if p ~= nil and VRFW.player_card.draw_owned(VRFW.lineup.CARD, inst, p.handle, x, y, layout.bank_size, {main_member = false}) then
+        VRFW.player_card.grey(VRFW.lineup.CARD, inst, not p.valid)
         if tm.area == AREA.bank and tm.i == j then
           Art(L.glow, layout.ring, x, y, layout.bank_size * layout.ring_share, layout.bank_size * layout.ring_share)
         end
         Draw.zone("bank:" .. j, x - layout.bank_size / 2, y - layout.bank_size / 2, layout.bank_size, layout.bank_size)
       else
-        VRFW.paint.show(CARD, inst, false)
+        VRFW.paint.show(VRFW.lineup.CARD, inst, false)
       end
     end
     if #tm.bank == 0 then
@@ -315,7 +314,7 @@ do
 
   -- a lineup layer that opens lost its placement: the next Step draws the page again
   function P.lineup_opened(layer)
-    if layer == VRFW.lineup.FRAME or layer == CARD then
+    if layer == VRFW.lineup.FRAME or layer == VRFW.lineup.CARD then
       state.dirty = true
     end
   end

@@ -9,9 +9,9 @@ do
     TOURNAMENT_PLATE = VRFW.name_ids.vroad01_52_tournament_plate_big,
     TOURNAMENT_TEXT = VRFW.name_ids._text_tournament01,
     ONLINE_PLATES = {
-      [3546704442] = true,            -- soccer00_40_username_champion_photo
-      [2280287248] = true,            -- soccer00_43_user_title
-      [3351788064] = true,            -- cmn01_54_user_id_c
+      [VRFW.name_ids.soccer00_40_username_champion_photo] = true,
+      [VRFW.name_ids.soccer00_43_user_title] = true,
+      [VRFW.name_ids.cmn01_54_user_id_c] = true,
     },
     STEMS = { "victory_road_final_game_auto_photo_menu", "victory_road_final_game_manual_photo_menu" },
   }

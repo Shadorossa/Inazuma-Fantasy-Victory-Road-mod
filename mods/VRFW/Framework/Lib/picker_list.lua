@@ -115,6 +115,53 @@ function M.lead(list, handles, own)
   return #picked
 end
 
+--- Advanced: The first handle of the missing rows (VRFW.picker_list.missing): far above every inventory handle (they
+--- count up from 0) and below the lead rows' (they count down from 0xFFFFFFFF); MISSING_SPAN handles from it.
+M.MISSING_BASE, M.MISSING_SPAN = 0xFFF00000, 0x10000
+
+--- Internal: Adds a row per entry of `missing` ({ handle, item } in their order) to list `list`, as copies of record
+--- `template` (the record words of one of the picker's rows) with that handle (VRFW.picker_list.MISSING_BASE on) and
+--- item: the rows of the items the player does not have yet. With `rank` (item id -> its
+--- place in the picker's whole order) every row stands at its place in that order, the list's own rows keeping their
+--- built order among equals; without it the added rows follow the list's own. Answers the row count and the record
+--- words of the list's first row (the template of a later empty list); nil for no list, false and why for a full list,
+--- one not laid out as a picker's or not writable.
+function M.missing(list, missing, template, rank)
+  if type(list) ~= "number" or list == 0 then return nil end
+  local rows, why = M.read(list)
+  if rows == nil and why then return false, why end
+  rows = rows or { n = 0, words = {}, items = {} }
+  template = rows.words[1] or template
+  if template == nil then return false, "an empty list and no record to copy: no missing row" end
+  local count = rows.n + #missing
+  if count > MAX_ROWS then
+    return false, string.format("list 0x%X would hold %d rows (at most %d): no missing row", list, count, MAX_ROWS)
+  end
+  local order = {}
+  for i = 1, rows.n do order[i] = { at = i, item = rows.items[i] } end
+  for k, row in ipairs(missing) do
+    local words = {}
+    for w, v in ipairs(template) do words[w] = v end
+    words[HANDLE_WORD] = row.handle
+    words[ITEM_WORD] = row.item
+    rows.words[rows.n + k] = words
+    order[rows.n + k] = { at = rows.n + k, item = row.item }
+  end
+  if rank ~= nil then
+    local last = math.huge
+    table.sort(order, function(a, b)
+      local ra, rb = rank[a.item] or last, rank[b.item] or last
+      if ra ~= rb then return ra < rb end
+      return a.at < b.at
+    end)
+  end
+  local picked = {}
+  for i, row in ipairs(order) do picked[i] = row.at end
+  local ok, err = M.write(list, rows, picked)
+  if not ok then return false, err end
+  return count, template
+end
+
 --- Internal: The members the item build resolved for the picker tabs of `items_type` (`VRFW.Menu.KitTabItems`,
 --- `VRFW.Menu.EmblemTabItems`; docs/framework/kit-tabs.md): tab key -> { [item id] = true }, the set of the tab keys
 --- whose mod has every module mod switched off (`modules_off`: an empty tab the player chose, not a fault) and, for a

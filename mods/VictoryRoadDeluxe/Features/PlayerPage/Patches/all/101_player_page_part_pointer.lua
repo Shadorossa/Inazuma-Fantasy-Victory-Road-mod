@@ -10,9 +10,9 @@ function VictoryRoadDeluxe.player_page_part_pointer(E)
   --@lib vrfw_menu_kit.lua#Pointer
   G.PTR_DOT = {x0 = 1321, dx = 28, y = 895, h = 50}
   G.PTR_Q, G.PTR_E = {1258, 893, 62, 54}, {1551, 893, 56, 54}
-  G.BANKS = {1981996040 --[[chara_bank_menu_for_search]], 3358148956 --[[chara_bank_menu]]}
+  G.BANKS = {VRFW.name_ids.chara_bank_menu_for_search, VRFW.name_ids.chara_bank_menu}
   -- The screens that open the plate over their own page list: team_dock_formation_menu, soccer_formation_menu, soccer_team_dock_menu.
-  G.PARENTS = {935586083 --[[team_dock_formation_menu]], 2049316981 --[[soccer_formation_menu]], 937147172 --[[soccer_team_dock_menu]]}
+  G.PARENTS = {VRFW.name_ids.team_dock_formation_menu, VRFW.name_ids.soccer_formation_menu, VRFW.name_ids.soccer_team_dock_menu}
   function G.ptr_go(target, dir)
     local Lc = VRFW.host.command
     if type(target) == "number" then
@@ -25,7 +25,7 @@ function VictoryRoadDeluxe.player_page_part_pointer(E)
     local handler = nil
     for pass = 1, 2 do
       for _, m in ipairs(pass == 1 and G.BANKS or G.PARENTS) do
-        if handler == nil and VRFW.menu.presence.ask(264888438 --[[CMND_IS_EXIST_MENU]], m) then
+        if handler == nil and VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, m) then
           handler = m
         end
       end

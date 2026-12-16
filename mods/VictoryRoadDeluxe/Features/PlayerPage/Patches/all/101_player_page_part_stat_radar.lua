@@ -68,7 +68,7 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
   function R.set_hint(v)
     if v ~= R.hint then
       R.hint = v
-      VRFW.host.command(261257594 --[[CMND_VRFW_UI_FLAG_SET]], G.RADAR_SPEC.hint_flag, v)
+      VRFW.host.command(VRFW.commands.VRFW_UI_FLAG_SET, G.RADAR_SPEC.hint_flag, v)
     end
   end
 
@@ -103,7 +103,7 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
           Cmd(VRFW.commands.PRIM_VISIBLE, layer, inst, st, false)
         end
       end
-      local prim = Cmd(1927054058 --[[CMND_SEARCH_PRIM_INDEX]], layer, inst, style)
+      local prim = Cmd(VRFW.commands.SEARCH_PRIM_INDEX, layer, inst, style)
       Cmd(VRFW.commands.PRIM_VALUE, layer, inst, prim, (G.vals[g] or 0) + gain)
       Cmd(S.number_anim_off, layer, inst, false)
       Cmd(VRFW.commands.PRIM_VISIBLE, layer, inst, style, true)

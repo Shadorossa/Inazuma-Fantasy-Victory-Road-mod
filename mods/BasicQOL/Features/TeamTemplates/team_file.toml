@@ -44,7 +44,8 @@ handler = "BasicQOL.TeamFile.Seal"
 # Arguments: index, team set[, open ticket[, template]]. Results: true, the count of members placed, the count skipped, the skipped
 # names, the count of fields kept and the notices of member information not applied ({ { text = text key, names } });
 # or false and why. Of a member's data only what a [[VRFW.Share.MemberInfo]] `apply` takes is written (the card look,
-# when the importer's card has unlocked it).
+# when the importer's card has unlocked it). Seventh: the text key of the notice when the file's kit design could not be
+# worn (a kit not in this game, or 50 designs already), nil otherwise.
 [[VRFW.Command]]
 name = "CMND_BASICQOL_TEAM_FILE_APPLY"
 handler = "BasicQOL.TeamFile.Apply"

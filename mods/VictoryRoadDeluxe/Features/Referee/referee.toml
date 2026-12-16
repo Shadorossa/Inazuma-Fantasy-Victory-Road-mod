@@ -1,0 +1,20 @@
+type = "VRFW.Rule.Behaviour"
+# «Referee» (options.toml row referee, owner 2026-12-15): the card chance after a called foul for this match. The game
+# draws a card once per called foul with CSoccerGlobalParam.yellowCardRate (Match.FoulJudge 0x16A0530; a red only
+# comes from a second yellow), so one game_param write at kick-off scales every card, a red included; the game's value
+# comes back at the match's end. «Normal» (1) writes nothing. The chance of a foul is never touched. The match AI
+# reads the same member (foul_odds::card_chance), so its foul caution follows the chosen referee.
+
+[[add]]
+id = "referee_cards_lenient"
+online_policy = "off"
+on = "VR.Event.Match_Start"
+when = { option = { "VictoryRoadDeluxe.referee" = 0 } }
+do = { game_param = { class = "CSoccerGlobalParam", member = "yellowCardRate", mult = "${config.referee.lenient_card_mult}" } }
+
+[[add]]
+id = "referee_cards_strict"
+online_policy = "off"
+on = "VR.Event.Match_Start"
+when = { option = { "VictoryRoadDeluxe.referee" = 2 } }
+do = { game_param = { class = "CSoccerGlobalParam", member = "yellowCardRate", mult = "${config.referee.strict_card_mult}" } }

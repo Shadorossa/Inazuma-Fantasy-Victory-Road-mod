@@ -4,3 +4,20 @@ read_order = "Chronicle"
 [[add]]
 id = "VictoryRoadDeluxe.FreeMatchPachanga"
 version = 1
+label = {
+  en = "Pachanga of the free match list",
+  es = "Pachanga de la lista de partido libre",
+}
+doc = {
+  en = "The Pachanga mode of the free match list: the friendly it starts and the rivals it draws. Read by Features/FreeMatch/Scripts/free_match_pachanga.lua.",
+  es = "El modo Pachanga de la lista de partido libre: el amistoso que empieza y los rivales que sortea. Lo lee Features/FreeMatch/Scripts/free_match_pachanga.lua.",
+}
+
+[add.entry.FreeMatchPachanga]
+single = true
+friendly = { type = "string", required = true, doc = "the friendly it starts" }
+friendly_active_team = { type = "string", doc = "the friendly it starts with the active team" }
+game = { type = "string", required = true, doc = "the game's street battle it is played on" }
+difficulty = { type = "int", min = 1, doc = "the difficulty of that battle" }
+tag = { type = "string", required = true, doc = "the match tag its result is known by" }
+rivals = { type = "string", doc = "the rule with the rival teams of five (`<mod>.<Id>` of a VRFW.FormationFitTeams)" }

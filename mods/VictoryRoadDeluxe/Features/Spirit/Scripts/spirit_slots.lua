@@ -10,10 +10,12 @@ local Id = VRFW.ids
 local u32, hex = Id.unsigned, Id.hex_text
 local info, warn = VRFW.logger("spirit slots")
 
--- the per-slot save file (migration 0301 moves the 0.3.1 file here); version 2 keys the cards by card id
+-- the per-slot save file (migration 0301 moves the 0.3.1 file here); version 2 keys the cards by card id,
+-- version 3 has the game's mode changes filled in (fill_mode_changes)
 local STORE_FILE = "spirit_slots.json"
-local STORE_VERSION = 2
+local STORE_VERSION = 3
 local Keys = VRFW.save.card_keys
+local GameModeChange = require "lib/game_mode_change"
 -- the match slot declaration whose `source` names the slot rules and the two tables
 local EXTRA_SLOT_TYPE = "VRFW.Character.ExtraSlot"
 local SLOT_ID = "spirit_mix"
@@ -138,22 +140,58 @@ local function encode_map(map)
   return out
 end
 
+-- The chara_param id a card id names ("<param 8 hex>:<get order>"); nil for a personal avatar's.
+local function param_of_key(key) return tonumber(key:match("^(%x+):") or "", 16) end
+
+-- Puts the game's mode change of each card of `club` (handle -> card id) on its empty Mix row (owner 2026-12-15: the
+-- players recruited before their cards had it back); a row that holds a move is left alone. Answers how many it filled,
+-- nil while the game's tables cannot be read.
+local function fill_mode_changes(mix, spirit, club)
+  local filled = 0
+  for _, key in pairs(club) do
+    local param = decode_row(mix[key]) == nil and param_of_key(key) or nil
+    if param then
+      local move = GameModeChange.of(param)
+      if move == nil then return nil end
+      if move ~= 0 and decode_row(spirit[key]) ~= move then
+        mix[key] = string.format("%08X", move)
+        filled = filled + 1
+      end
+    end
+  end
+  return filled
+end
+
 -- Version 1 keyed the cards by handle: each row moves to its card id; a row of a handle the slot no longer knows is kept
--- in `orphans`, never dropped.
+-- in `orphans`, never dropped. Version 2 takes the mode changes of fill_mode_changes: the version the file has then is
+-- what keeps the fill from running again, so a Mix row emptied later stays empty.
 local function migrate(v, slot)
-  if tonumber(v.version) ~= 1 then return nil, "version " .. tostring(v.version) .. " is unknown" end
+  local from = tonumber(v.version)
+  if from ~= 1 and from ~= 2 then return nil, "version " .. tostring(v.version) .. " is unknown" end
   local club, why = Keys.club()
   if not club then
-    info(string.format("slot %s: %s version 1 waits for the slot's cards (%s)", tostring(slot), STORE_FILE, tostring(why)))
+    info(string.format("slot %s: %s version %d waits for the slot's cards (%s)", tostring(slot), STORE_FILE, from, tostring(why)))
     return nil, "waiting"
   end
-  local out = { version = STORE_VERSION, orphans = { spirit = {}, mix = {} } }
-  for _, kind in ipairs({ "spirit", "mix" }) do
-    local moved, lost
-    out[kind], moved, lost = Keys.rekey(v[kind], club, out.orphans[kind])
-    info(string.format("slot %s: %s version 1 -> 2: %s rows: %d keyed by card id, %d kept as orphans", tostring(slot),
-      STORE_FILE, kind, moved, lost))
+  local out = { version = STORE_VERSION, spirit = v.spirit, mix = v.mix, orphans = v.orphans }
+  if from == 1 then
+    out.orphans = { spirit = {}, mix = {} }
+    for _, kind in ipairs({ "spirit", "mix" }) do
+      local moved, lost
+      out[kind], moved, lost = Keys.rekey(v[kind], club, out.orphans[kind])
+      info(string.format("slot %s: %s version 1: %s rows: %d keyed by card id, %d kept as orphans", tostring(slot),
+        STORE_FILE, kind, moved, lost))
+    end
   end
+  out.spirit = type(out.spirit) == "table" and out.spirit or {}
+  out.mix = type(out.mix) == "table" and out.mix or {}
+  local filled = fill_mode_changes(out.mix, out.spirit, club)
+  if filled == nil then
+    info(string.format("slot %s: %s version %d waits for the game's mode changes", tostring(slot), STORE_FILE, from))
+    return nil, "waiting"
+  end
+  info(string.format("slot %s: %s version %d -> %d: %d empty Mix row(s) take the game's mode change of the card",
+    tostring(slot), STORE_FILE, from, STORE_VERSION, filled))
   return out
 end
 
@@ -273,7 +311,8 @@ local function own_row(card, id)
 end
 
 -- The move slot `slot` of saved card `card` holds in save slot `save_slot` (the active one when nil; a match copy reads
--- its owner's); 0 when empty or no longer that slot's kind.
+-- its owner's); 0 when empty or no longer that slot's kind (an aura of a mod that is not installed stays stored and shows
+-- again with its mod).
 local function get(slot, card, save_slot)
   local key = card_key(saved_card(card))
   local id = key and store(save_slot)[slot][key] or 0
@@ -410,36 +449,6 @@ function Slots.Holder(id)
   return card.chara or 0, best
 end
 
--- The armours of every keshin (keshin move -> armour moves, aura table order) and each armour's card (the
--- armoured variant card of its owner: aura_skill_config column 13), read once when the aura table is readable.
-local AURA_STEM = "data/common/gamedata/skill/aura_skill_config"
-local ARMOURS = nil
-local function armour_rows()
-  if ARMOURS ~= nil then return ARMOURS end
-  if not VRFW.auras.load() then return { of = {}, card = {} } end
-  local rows = { of = {}, card = {} }
-  -- VRFW.table.raw columns are 1-based and answered at their own index: 1 = the aura id, 14 = the variant card
-  local ok, list = pcall(VRFW.table.raw, VRFW.table_files.file_name(AURA_STEM), "AURA_CMD_INFO", { 1, 14 })
-  if ok and type(list) == "table" then
-    for _, r in ipairs(list) do
-      if type(r[1]) == "number" then rows.card[u32(r[1])] = u32(r[14] or 0) end
-    end
-  else
-    warn("keshin armours: no aura table: " .. tostring(list))
-  end
-  for _, id in ipairs(VRFW.auras.ids()) do
-    if VRFW.auras.type(id) == ARMOUR_TYPE then
-      local keshin = u32(VRFW.auras.spirit(id) or 0)
-      if keshin ~= 0 then
-        rows.of[keshin] = rows.of[keshin] or {}
-        table.insert(rows.of[keshin], u32(id))
-      end
-    end
-  end
-  ARMOURS = rows
-  return rows
-end
-
 --- The armour the «Habilidades» Keshin tab shows for keshin move `id` on Y (owner 2026-12-07): the armour the player
 --- who carries the keshin in his Spirit or Mix slot wears for it (VRFW.form.armour_for, as the match picks it), else
 --- the keshin's first armour; answers that armour move and its card (the armoured variant card), 0, 0 when the keshin
@@ -447,10 +456,9 @@ end
 function Slots.Armour(id)
   id = u32(id or 0)
   if id == 0 then return 0, 0 end
-  local rows = armour_rows()
-  local list = rows.of[id]
-  if list == nil or #list == 0 then return 0, 0 end
-  local armour = list[1]
+  if not VRFW.auras.load() then return 0, 0 end
+  local armour = VRFW.auras.armours_of(id)[1]
+  if armour == nil then return 0, 0 end
   local _, hdl = Slots.Holder(id)
   local card = hdl ~= 0 and VictoryRoadDeluxe.Pairing.Card(hdl) or nil
   if card ~= nil then
@@ -458,41 +466,8 @@ function Slots.Armour(id)
     worn = ok and u32(worn or 0) or 0
     if worn ~= 0 then armour = worn end
   end
-  return armour, rows.card[armour] or 0
-end
-
---- Takes every stored row whose move no longer fits its slot (an aura of a mod that is no longer installed) out of the
---- store of the active save slot, so the row is truly empty, and queues one notice: the number of rows taken out. Run at
---- the save, when the game's data is ready; nothing is taken out while the slot rules declare no aura type.
-function Slots.Sweep()
-  local r = rules()
-  if next(r.spirit) == nil and next(r.mix) == nil then return 0 end
-  local st, gone, total = store(), {}, 0
-  for _, slot in ipairs({ "spirit", "mix" }) do
-    for key, id in pairs(st[slot]) do
-      total = total + 1
-      if not fits(slot, id) then gone[#gone + 1] = { slot = slot, key = key, id = id } end
-    end
-  end
-  if #gone == 0 then return 0 end
-  -- every row refused at once is an aura table that could not be read, never a removed mod: nothing is taken out
-  if #gone == total and total > 1 then
-    warn(string.format("sweep: none of the %d stored rows fits its slot now: left as they are", total))
-    return 0
-  end
-  for _, g in ipairs(gone) do
-    st[g.slot][g.key] = nil
-    info(string.format("%s slot of %s: %s taken out (no such move now)", g.slot, g.key, hex(g.id)))
-  end
-  local removed = #gone
-  local ok, why = STORE:put(st, nil, true)
-  if not ok then
-    warn("rows of removed moves not saved (" .. tostring(why) .. ")")
-    return 0
-  end
-  publish()
-  if VictoryRoadDeluxe.PartnerGone then VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved() end
-  return removed
+  local row = VRFW.auras.row(armour)
+  return armour, row and row.card or 0
 end
 
 --- Writes slot `slot` ("spirit" or "mix") of saved card `card` (move or 0): ok, reason ("" ok, AcceptsFor's reasons,
@@ -589,10 +564,6 @@ VRFW.on("save:slot_load", function(ev)
 end)
 VRFW.on("game:reset", function()
   AURA_TYPE, ROW_OWNERS = {}, {}
-end)
-VRFW.on("save:before", function()
-  local ok, why = pcall(Slots.Sweep)
-  if not ok then warn("sweep failed: " .. tostring(why)) end
 end)
 
 --- The [exports] function SpiritSlots.Share(card) ([[VRFW.Share.MemberInfo]] of Features/Spirit/ShareMemberInfo/spirit_slots.toml):

@@ -6,12 +6,12 @@ if VRFW.host ~= nil then
     LAYER = 375144984,
     INSTANCE = 0,
     TEXT_NODE = 3180095505,      -- _text_list_base01_off
-    HIDE_TEXTS = {808187266 --[[`_text_list_base01_on`]]},
-    HIDE_MESHES = {688754292 --[[_touch_list01]], 1525181930 --[[`_list_base01_on`]], 4270801635 --[[_list_base01_off]],
-      3034975430 --[[_list_base01_ol]], 713202021 --[[_list_base01_ok]], 1409068817 --[[_list_base01_gray]],
-      1928480906 --[[`_icon_list01_on`]], 3004512670 --[[_icon_list01_off]]},
-    HIDE_NODES = {1849899120 --[[_pos_class01]], 44923504 --[[_pos_lv01]], 3597743423 --[[_pos_team_lv01]],
-      2442161064 --[[_pos_list_left01]]},
+    HIDE_TEXTS = {VRFW.name_ids._text_list_base01_on},
+    HIDE_MESHES = {VRFW.name_ids._touch_list01, VRFW.name_ids._list_base01_on, VRFW.name_ids._list_base01_off,
+      VRFW.name_ids._list_base01_ol, VRFW.name_ids._list_base01_ok, VRFW.name_ids._list_base01_gray,
+      VRFW.name_ids._icon_list01_on, VRFW.name_ids._icon_list01_off},
+    HIDE_NODES = {VRFW.name_ids._pos_class01, VRFW.name_ids._pos_lv01, VRFW.name_ids._pos_team_lv01,
+      VRFW.name_ids._pos_list_left01},
     C = {
       SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, POS = VRFW.commands.SET_LAYER_LOCAL_POS, GET_POS = VRFW.commands.GET_LAYER_LOCAL_POS,
       MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, TEXT = VRFW.commands.SET_MENU_TEXT_STRING, LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM,
@@ -31,7 +31,7 @@ if VRFW.host ~= nil then
     FACE_LAYER = 683908792, FACE_COUNT = 2, FACE_SIZE = 40,
     SERIES_LAYER = 3973112797, SERIES_COUNT = 2, SERIES_WIDTH = 48, SERIES_HEIGHT = 32, QUAD_SIDE = 36,
     QUAD_NODE = VRFW.name_ids.icon_new01 --[[icon_new01]], SPRITE = 558735651, SERIES_ICON = 817571471 --[[CMND_VRFW_SERIES_ICON]],
-    TEXT_SIZE = 3549540977 --[[CMND_GET_MENU_TEXT_RECT_SIZE]], GAP_CHAR = " ", ICON_PAD = 4, ICON_PRIORITY = 858,
+    GAP_CHAR = " ", ICON_PAD = 4, ICON_PRIORITY = 858,
     icons = {}, icon_drawn = {},
     shown = false, x = 0, y = 0,
   }
@@ -101,12 +101,7 @@ if VRFW.host ~= nil then
 
   -- the drawn width of s in the label's text node (nil = cannot be measured)
   local function measure(s)
-    local w = VRFW.host.menu_command(LABEL.TEXT_SIZE, LABEL.LAYER, LABEL.INSTANCE, LABEL.TEXT_NODE, s)
-    w = tonumber(w)
-    if w ~= nil and w > 0 and w < 4000 then
-      return w
-    end
-    return nil
+    return VRFW.text_fold.measure(LABEL.LAYER, LABEL.INSTANCE, LABEL.TEXT_NODE, s)
   end
 
   -- the menu opens and closes the label and icon layers with its group (match_challenge_banner.toml): each instance is

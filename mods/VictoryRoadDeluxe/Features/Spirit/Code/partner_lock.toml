@@ -13,17 +13,13 @@ handler = "VictoryRoadDeluxe.PartnerGone.Pending"
 name = "CMND_VICTORYROADDELUXE_MIX_NOTICE_TAKE"
 handler = "VictoryRoadDeluxe.PartnerGone.Take"
 
-# () -> { { card, base, sprite, textId, text, set }, ... } (set: the partner's set the pair locks, 0 = his own card)
+# () -> { { card, base, sprite, textId, text, set, baseSet, statusSprite, statusSpriteInTeam }, ... } of every locked
+# partner set (set: the partner's set the pair locks; baseSet: the base's set that holds the pair)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PARTNER_LOCKS"
 handler = "VictoryRoadDeluxe.PartnerLock.List"
 
-# () -> { { card, statusSprite, order, isPartner, system, statusSpriteInTeam }, ... }
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PARTNER_USES"
-handler = "VictoryRoadDeluxe.PartnerLock.Uses"
-
-# (card) -> statusSprite, statusSpriteInTeam of its Mix slot system
+# (card, move) -> statusSprite, statusSpriteInTeam of the system of `move` (a set's own Mix slot move)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MIX_BADGE"
 handler = "VictoryRoadDeluxe.PartnerLock.MixBadge"
@@ -33,13 +29,9 @@ handler = "VictoryRoadDeluxe.PartnerLock.MixBadge"
 name = "CMND_VICTORYROADDELUXE_SYSTEM_BADGE"
 handler = "VictoryRoadDeluxe.PartnerLock.SystemBadge"
 
-# (card) -> base (0 = free), sprite, textId, text
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK"
-handler = "VictoryRoadDeluxe.PartnerLock.Get"
-
-# (card) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a press),
-# text id of the notice's «undo the pair» button and the command that undoes it (0, 0 = one button), pair panel shown
+# (card, set) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a
+# press on that set), text id of the notice's «undo the pair» button and the command (base, base set) that undoes it
+# (0, 0 = one button), pair panel shown, the base's set that holds the pair
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK_NOTICE"
 handler = "VictoryRoadDeluxe.PartnerLock.Notice"

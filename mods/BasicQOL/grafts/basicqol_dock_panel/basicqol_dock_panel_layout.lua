@@ -53,6 +53,7 @@ layout.TEAM_SETTINGS = {
   {@crc:_pos_atc_free01@, -53.18, -93.93},
   {@crc:_pos_atc_flavor01@, -53.18, -50.04},
 }
+layout.TEAM_SETTINGS.icon = layout.TEAM_SETTINGS[5]   -- the build icon's row: the archetypes' icons go with it
 -- The kit in the header bar, and the nodes of its retail box that the header hides.
 layout.KIT_ICON = {
   {@crc:_icon_uniform_dmy01@, -106.0, -53.0, 84.0, 84.0},

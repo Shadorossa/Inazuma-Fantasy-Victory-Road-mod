@@ -1,0 +1,37 @@
+type = "VRFW.Series"
+# «Inazuma Eleven saga: Taisen Route»: the teams of the chains' match tiles (docs/framework/series.md). A series of its
+# free-match tab alone (tab `chain`, page 1 right of Strikers): its teams keep their own series, so it has no members and
+# no other tab. Its tab icons, icon.png and icon_off.png beside this file: two interlocked links after the Taisen Route
+# marker of the GO Chrono Stone / Galaxy field minimap (mm_icon.xa node mm_Troute), in the game's tab glyph style.
+
+[[add]]
+name = {
+  en = "Inazuma Eleven saga: Taisen Route",
+  es = "Inazuma Eleven saga: cadena de partidos",
+  fr = "Inazuma Eleven saga: chaîne de matchs",
+  de = "Inazuma Eleven saga: Spielkette",
+  it = "Inazuma Eleven saga: catena di partite",
+  pt = "Inazuma Eleven saga: cadeia de partidas",
+  ja = "Inazuma Eleven saga: Taisen Route",
+  zh_hans = "Inazuma Eleven saga: Taisen Route",
+  zh_hant = "Inazuma Eleven saga: Taisen Route",
+}
+order = 170  # after Strikers (160)
+
+[add.tabs]
+bank = false
+album = false
+kits = false
+emblems = false
+battle_bay = false
+
+# Every team of a chain's match tiles, listed once a tile against it is won: each chain names this tab (VRFW.Chain
+# free_match_tab = "chain"). The chains of Inazuma Eleven 1 to 3, Ares and Orion come first, then GO, Chrono Stone and Galaxy.
+# They have about 300 match tiles, more than the 256 rows one tab of the list keeps in retail (engine limit `opponent_tab`,
+# docs/framework/limits.md), so the mod raises `opponent_rows` (options.toml).
+[add.free_match]
+template = "VR.Match.Young_Inazuma"
+unlock = "VR.Match.Royal_Academy_Is_Here"  # the hidden piece is open from the start; each row waits for its tile's win flag
+# LB / RB jump 10 rows, Start (Alt) filters by saga (the Chronicle route of each chain), R3 shows only the rivals not
+# beaten in their legendary battle yet (owner 2026-11-19; docs/framework/free-match-tabs.md §15).
+list_tools = { jump_rows = 10, groups = true, remaining = true }

@@ -3,7 +3,7 @@ if VRFW.host ~= nil then
   local ENTRY_TABLES = {"t", "t2", "t3", "t4", "t5", "t8"}
   -- the entry tables of a row's sprites in shop01_21: t4 the background (mesh list_base_l01), t8 the icon (icon_list_l01)
   local BACKGROUND, ICON = "t4", "t8"
-  local ROW_CURSOR_LOCATORS = {3313461902, 993201699}   -- cursor (shop with tokens), the other cursor locator of a row
+  local ROW_CURSOR_LOCATORS = {VRFW.name_ids.cursor, VRFW.name_ids.cursor_02}   -- cursor (shop with tokens), the other cursor locator of a row
   local state = {bars = nil, extra = {}}
 
   local function unsigned(id)

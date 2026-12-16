@@ -35,6 +35,40 @@ help = {
   es = "Sale de las tiendas, los premios y el botín; quien lo tiene lo conserva.",
 }
 
+[add.field.drops]
+label = {
+  en = "Dropped in matches",
+  es = "Botín de partidos",
+}
+
+[add.field."drops.board"]
+label = {
+  en = "Mode",
+  es = "Modo",
+}
+
+[add.field."drops.difficulty"]
+label = {
+  en = "Difficulty",
+  es = "Dificultad",
+}
+
+[add.field."drops.rate"]
+label = {
+  en = "Chance per goal",
+  es = "Probabilidad por gol",
+}
+
+[add.field.unlimited_copies]
+label = {
+  en = "One copy for everyone",
+  es = "Una copia para todos",
+}
+help = {
+  en = "Who has this item needs one copy of these kinds of item for all the players.",
+  es = "Quien tiene este objeto necesita una sola copia de estos tipos de objeto para todos los jugadores.",
+}
+
 [add.field.if_mod]
 label = {
   en = "Only with the mod",
@@ -97,6 +131,16 @@ label = {
   es = "Imagen del escudo",
 }
 
+[add.field."base.plate"]
+label = {
+  en = "Name plate picture",
+  es = "Imagen de la placa",
+}
+help = {
+  en = "416x104, beside the file. Name plates only.",
+  es = "416x104, junto al fichero. Solo placas.",
+}
+
 [add.field."base.inventory_place"]
 label = {
   en = "Place in the inventory",
@@ -105,6 +149,16 @@ label = {
 help = {
   en = "\"last\": after the game's own. Empty: beside the one it copies. Kits and crests only.",
   es = "«last»: después de las del juego. Vacío: junto a la que copia. Solo equipaciones y escudos.",
+}
+
+[add.field."base.sub_kind"]
+label = {
+  en = "Kind inside the category",
+  es = "Clase dentro de la categoría",
+}
+help = {
+  en = "Where the shops and the bag list it. Empty: the one of the item it copies.",
+  es = "En qué sitio lo listan las tiendas y la mochila. Vacío: la del objeto que copia.",
 }
 
 [add.field."base.series"]
@@ -210,7 +264,7 @@ title = {
   en = "Item",
   es = "Objeto",
 }
-fields = ["base.name", "base.description", "base.category", "base.rarity", "base.max_stack", "based_on"]
+fields = ["base.name", "base.description", "base.category", "base.sub_kind", "base.rarity", "base.max_stack", "based_on"]
 
 [[add.section]]
 title = {
@@ -225,7 +279,7 @@ title = {
   es = "Imagen",
 }
 folded = true
-fields = ["base.icon", "base.icon_from", "base.crest", "equipment.model", "kit.uniform"]
+fields = ["base.icon", "base.icon_from", "base.crest", "base.plate", "equipment.model", "kit.uniform"]
 
 [[add.section]]
 title = {
@@ -233,4 +287,4 @@ title = {
   es = "Cuándo sale",
 }
 folded = true
-fields = ["base.shop_unlock", "base.series", "base.inventory_place", "key_item.owned_when", "hidden", "if_mod"]
+fields = ["base.shop_unlock", "base.series", "base.inventory_place", "key_item.owned_when", "drops", "unlimited_copies", "hidden", "if_mod"]

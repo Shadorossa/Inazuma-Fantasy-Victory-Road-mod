@@ -1,0 +1,55 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Francis Tell as Inazuma Eleven Cross shows him: the head of c01000870 without the machine wired to it (Cross c01000871). His
+# names, voice and clothes are those of the card he copies.
+# team_2: the Cross team of the player bank.
+[[add]]
+id = "Francis_Tell_Cross"
+template = "VR.Character.Francis_Tell@IE1"
+tags = ["brain"]
+
+[add.base]
+team = "VictoryRoadDeluxe.Team.Ct_Cx_Shin_Mikage"
+team_2 = "cross_belong_team"
+
+[add.model]
+colours = { hair = "#614F67", face = "#FEDAB8", iris = "#5D8486", skin = "#FEDAB8", zones = { face = "c90000210_face.png", hair = "c90000210_hair.png" } }
+
+# stats: those of his Inazuma Eleven card with the look's shift (+8 kick, +8 agility, -8 technique, -8 intelligence)
+[add.param]
+element = "forest"
+position = "mf"
+sub_position = "fw"
+growth_pattern = "specialist"
+rank = 0
+stats = { kick = 162, control = 252, technique = 240, pressure = 238, physical = 157, intelligence = 246, agility = 208, stamina = 161 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Psycho_Shot" = 1,
+  "VR.Technique.Future_Eye" = 13,
+  "VR.Technique.Shadow_Stitch" = 20,
+  "VR.Technique.Dark_Energy_Star" = 30,
+  "VR.Technique.Eye_Of_The_Storm" = 38,
+  "VR.Technique.Checkmate" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Strategist"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Strategist"
+
+# Own Judgement: in the opponent's half: the stat of his techniques +6 %
+[add.passive]
+name = {
+  en = "Own Judgement",
+  es = "Criterio propio",
+  fr = "Son propre jugement",
+  de = "Eigenes Urteil",
+  it = "Giudizio personale",
+  pt = "Critério próprio",
+  ja = "自分の判断",
+  zh_hans = "自己的判断",
+  zh_hant = "自己的判斷",
+}
+effects = { technique_stat = "+6%", if = { zone = "rival_half" } }

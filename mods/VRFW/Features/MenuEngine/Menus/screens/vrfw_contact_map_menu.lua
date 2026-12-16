@@ -123,11 +123,11 @@ local CUR = 3313461902
 local FN = {UP = 1986542592, DOWN = 1528655817, LEFT = 1032132762, RIGHT = 3879601371, SHOP = 3951604560,
             TRIAL = 659959792, RELEASE = 4113029826}   -- vrfw_cm_trial (CMD_FUNC3), vrfw_cm_release (CMD_FUNC4)
 local G_ACCEPT = 1847312674 --[[Accept]]
-local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
+local I_ENTER = 2750714971 --[[<CMD_ENTER>]]
 local K_ENTER, K_FUNC2 = 1981080283, 3170216173
 local SE_OK, SE_DECIDE, SE_BACK, SE_NG = 3848881948, 4235359837, 202039849, 2086672038
 local ROW_MESHES = {3025401186, 486732393, 376662541, 3232607807, 1516082254, 3292070381, 1712955010}
-local TEXT_ON, TEXT_OFF = 931545948 --[[`_text_list01_on`]], 3705682548 --[[_text_list01_off]]
+local TEXT_ON, TEXT_OFF = 931545948, 3705682548
 -- the list item's own plates (the list of maps as the game's menu rows)
 local ROW_PLATE = {OFF = 486732393 --[[_list_base_s01_off]], ON = 3025401186 --[[`_list_base_s01_on`]], used = {},
                    texts = {}}
@@ -303,10 +303,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
@@ -631,7 +631,7 @@ VRFW.chara_model = VRFW.chara_model or {}
 VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   opts = opts or {}
   local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false, ready = false,
-    SHADOW = opts.shadow or 858725131 --[[mainmenu01_08_chara_3d_shadow]], POSE = opts.pose or 2328706751,
+    SHADOW = opts.shadow or 858725131, POSE = opts.pose or 2328706751,
     SETTLE = opts.settle or 2, MIN = opts.min or 6, MAX = opts.max or 120, SLOT = opts.slot or 0}
   M.KEY = opts.key or M.SLOT
   local FREE_FRAMES = opts.free_frames or 2
@@ -659,16 +659,16 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
     end
   end
   local function Visible(on)
-    local h = MC(3895705890, layer, 0, M.SLOT)
+    local h = MC(VRFW.commands.MODEL_HANDLE, layer, 0, M.SLOT)
     if type(h) == "number" and h ~= 0 then
-      pcall(funcLuaCommand, 1890282463, h, on)
+      pcall(funcLuaCommand, VRFW.commands.MODEL_VISIBLE, h, on)
     end
   end
   local function Ready()
-    return MC(1583438030, layer, 0, M.SLOT) == true
+    return MC(VRFW.commands.MODEL_COMPLETE, layer, 0, M.SLOT) == true
   end
   local function Loading(chara)
-    local ok, l = pcall(funcLuaCommand, 2475005551, chara)
+    local ok, l = pcall(funcLuaCommand, VRFW.commands.MODEL_LOADING, chara)
     return ok and l == true
   end
   local function BuildDone()
@@ -676,7 +676,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   end
   -- Returns the character's body type, as retail shop_menu_buy passes it to SetupCharaModel.
   local function BodyType(chara)
-    local ok, has, v = pcall(funcLuaCommand, 4060384944 --[[CMND_GET_CHARA_INFO]], chara, 3, 0)
+    local ok, has, v = pcall(funcLuaCommand, 4060384944, chara, 3, 0)
     if ok and has == true and type(v) == "number" then
       return v
     end
@@ -693,13 +693,13 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   end
   local function Setup(chara, pid, motion, n, uniform, flags, model)
     Entry(model or 0)
-    MC(59611540, layer, 0, chara, M.SLOT)
-    MC(186863317 --[[CMND_SET_SCN_CHARA_REGIST_TYPE]], layer, 0, 4, M.SLOT)
-    MC(3290636356, layer, 0, uniform, motion, flags, M.SLOT)
-    MC(4219344099 --[[CMND_SET_CHARA_MODEL_SHADOW?]], layer, 0, M.SHADOW, M.SLOT, M.SLOT)
-    MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
+    MC(VRFW.commands.SET_MODEL_CHARA, layer, 0, chara, M.SLOT)
+    MC(186863317, layer, 0, 4, M.SLOT)
+    MC(VRFW.commands.MODEL_KIT, layer, 0, uniform, motion, flags, M.SLOT)
+    MC(4219344099, layer, 0, M.SHADOW, M.SLOT, M.SLOT)
+    MC(2232914067, layer, 0, 0, 9, M.SLOT, M.KEY)
     if opts.bodies ~= nil and opts.bodies[n] then   -- only a body type the pose lists (see CRASH GUARD above)
-      MC(2450020144, layer, 0, M.POSE, n, M.SLOT)
+      MC(VRFW.commands.MODEL_POSE, layer, 0, M.POSE, n, M.SLOT)
     end
   end
   local function BuildStep()
@@ -753,7 +753,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       Visible(false)
       return
     end
-    local h = MC(3895705890, layer, 0, M.SLOT)
+    local h = MC(VRFW.commands.MODEL_HANDLE, layer, 0, M.SLOT)
     if type(h) ~= "number" or h == 0 then
       h = nil
     end
@@ -860,9 +860,9 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   local function Free()
     Visible(false)
     Entry(0)
-    MC(59611540, layer, 0, 0, M.SLOT)
+    MC(VRFW.commands.SET_MODEL_CHARA, layer, 0, 0, M.SLOT)
     -- Clears the slot's own model key.
-    MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
+    MC(2232914067, layer, 0, 0, 9, M.SLOT, M.KEY)
     Log("released", M.pid)
     M.pid, M.chara, M.build, M.release_wanted, M.ready = nil, nil, nil, false, false
     M.free_frames = FREE_FRAMES
@@ -903,14 +903,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       end
       return
     end
-    local ok, chara = pcall(funcLuaCommand, 347353059 --[[chara of chara_param]], pid)
+    local ok, chara = pcall(funcLuaCommand, VRFW.commands.PARAM_TO_CHARA, pid)
     if not ok or type(chara) ~= "number" or chara == 0 then
       Log("none", pid)
       M.hide()
       return
     end
     local motion = 1
-    local ok2, has, v = pcall(funcLuaCommand, 4060384944 --[[CMND_GET_CHARA_INFO]], pid, 21)
+    local ok2, has, v = pcall(funcLuaCommand, 4060384944, pid, 21)
     if ok2 and has == true and type(v) == "number" and v ~= 0 then
       motion = v
     end
@@ -1578,7 +1578,7 @@ local function StatusPlate(card, level)
     -- Draws the description.
     HR.without_title(UpdateCharaStatusPlateInfoByCharaParamId, L_STATUS, 0, card, 0, 6, nil, nil, false, nil, nil, -1, -1, nil, nil,
       true)
-    pcall(funcLuaMenuCommand, 3781155141, L_STATUS, 0, 902337421 --[[offset01]], 0, 2892647586 --[[shop]])
+    pcall(funcLuaMenuCommand, 3781155141, L_STATUS, 0, 902337421, 0, 2892647586)
     HR.band(L_STATUS, 0, {explain = true})
     -- Hides the rarity banner on the card.
     for _, l in ipairs({L_PPROW, L_SLANT, L_STATUS}) do
@@ -1687,7 +1687,7 @@ local function RowIcon(k, ic, y, x, sz)
       Kit.art_quad(L_REQ, k, ic.role or "requirement_item", x, y, sz, sz)
     end
     if ic.item ~= nil then          -- the item's own icon (the game's item icon composite on the quad)
-      local ok, r = pcall(funcLuaMenuCommand, 3508889864 --[[item icon]], L_REQ, k, MESH_QUAD, NODE_QUAD, ic.item)
+      local ok, r = pcall(funcLuaMenuCommand, VRFW.commands.SET_ITEM_ICON, L_REQ, k, MESH_QUAD, NODE_QUAD, ic.item)
       if not INFO.logged then
         INFO.logged = true
         Log("card item icon", tostring(ic.item), tostring(ok), tostring(r))
@@ -2099,7 +2099,7 @@ function VRFW_ContactMapPages.place_form_layers()
   local mid = ((top + H) + (low - H)) / 2                  -- the lineup's centre, layer-local (y up)
   local tx, ty = (P.X0 + P.X1) / 2, -((P.Y0 + P.Y1) / 2)    -- the pitch area's centre, global (y up)
   for _, l in ipairs({F.BASE, F.FRAME}) do
-    local ok, gx, gy = pcall(funcLuaMenuCommand, 4002164178 --[[the instance's global position]], l, 0)
+    local ok, gx, gy = pcall(funcLuaMenuCommand, VRFW.commands.LAYER_GLOBAL_POSITION, l, 0)
     gx = (ok and type(gx) == "number") and gx or 0
     gy = (ok and type(gy) == "number") and gy or 0
     pcall(funcLuaMenuCommand, C.POS, l, tx - gx, ty - mid - gy, 0, 0)
@@ -2119,8 +2119,8 @@ function VRFW_ContactMapPages.setup_form_layer(a1, a2)
       pcall(funcLuaMenuCommand, C.NODE_VISIBLE, a1, HR.LEVEL_GROUP, false, a2 or 0)
     end
   elseif a1 == F.CARD or a1 == F.LEADER then
-    pcall(funcLuaMenuCommand, 4233535095, a1, a2, false)
-    pcall(funcLuaMenuCommand, 2628464193, a1, a2, 550)
+    pcall(funcLuaMenuCommand, VRFW.commands.ATTACH_CLEAR, a1, a2, false)
+    pcall(funcLuaMenuCommand, VRFW.commands.LAYER_ORDER, a1, a2, 550)
     -- Hides the seasonal shimmer frame.
     pcall(funcLuaMenuCommand, C.MESH_VISIBLE, a1, VRFW_ContactMapPages.CARD.SEASONAL_MESH, false, a2)
     pcall(funcLuaMenuCommand, C.MESH_VISIBLE, a1, VRFW_ContactMapPages.CARD.BORDER_MESH, false, a2)
@@ -2203,18 +2203,18 @@ function VRFW_ContactMapPages.lineup(z)
       pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.BLANK, i, false)
       pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.CARD, i, false)
     end
-    local _, form = funcLuaCommand(2151743654, team, 3)
+    local _, form = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 3)
     pcall(UpdateMainMemberIcomFormationPos, form or 0, true)
-    local _, uni = funcLuaCommand(2151743654, team, 4)
+    local _, uni = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 4)
     local kit = funcLuaMenuCommand(1187793486, uni or 0)
-    local okc, cnt = funcLuaCommand(2151743654, team, 8)
+    local okc, cnt = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 8)
     if type(SetDisableForceCharaInvalidUseTarget) == "function" then
       pcall(SetDisableForceCharaInvalidUseTarget)
     end
     F.coach = false
     for m = 0, ((okc and type(cnt) == "number") and cnt or 0) - 1 do
-      local okp, param = funcLuaCommand(34355761, team, m, 0)
-      local oks, slot = funcLuaCommand(34355761, team, m, 7)
+      local okp, param = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 0)
+      local oks, slot = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 7)
       if okp and oks and slot == 19 and VRFW_ContactMapPages.form_count(F.LEADER) > 0
           and type(UpdateLeaderCharaByCharaParamId) == "function" then
         -- Sets the coach.
@@ -2226,7 +2226,7 @@ function VRFW_ContactMapPages.lineup(z)
           sold[Int(param)] and 1 or VRFW_ContactMapPages.PITCH.GHOST_ALPHA)
         F.coach = true
       elseif okp and oks and type(slot) == "number" and slot < 19 and slot < ncard then
-        local _, num = funcLuaCommand(34355761, team, m, 9)
+        local _, num = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 9)
         pcall(UpdateMemberCharaIconInfoByChrParamId, param, slot, form, kit, lv[Int(param)] or 1, num, uni, 4)
         pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.CARD, slot, true)
         -- a member sold on another page (or not at all) stays on the lineup, translucent
@@ -2259,7 +2259,7 @@ end
 -- Returns the screen place of the lineup card of slot (the layer instance's position, y down).
 function VRFW_ContactMapPages.card_at(slot)
   local layer, idx = VRFW_ContactMapPages.card_of(slot)
-  local ok, gx, gy = pcall(funcLuaMenuCommand, 4002164178 --[[the instance's position]], layer, idx)
+  local ok, gx, gy = pcall(funcLuaMenuCommand, VRFW.commands.LAYER_GLOBAL_POSITION, layer, idx)
   if ok and type(gx) == "number" and type(gy) == "number" and (math.abs(gx) > 1 or math.abs(gy) > 1) then
     return gx, -gy
   end
@@ -2617,10 +2617,10 @@ function VRFW_ContactMapPages.guide_extra()
     return out
   end
   if VRFW_ContactMapPages.open_trial(n) ~= nil then
-    out[#out + 1] = {T.TRIAL_BTN, 2735202045 --[[<CMD_FUNC3>]], 3421673595 --[[CMD_FUNC3]]}
+    out[#out + 1] = {T.TRIAL_BTN, 2735202045 --[[<CMD_FUNC3>]], 3421673595}
   end
   if IsSigned(i) then
-    out[#out + 1] = {T.RELEASE_BTN, 950905002 --[[<CMD_FUNC4>]], 1435897304 --[[CMD_FUNC4]]}
+    out[#out + 1] = {T.RELEASE_BTN, 950905002 --[[<CMD_FUNC4>]], 1435897304}
   end
   return out
 end
@@ -3006,12 +3006,12 @@ local function UpdateTitle()
   if VIEW_ALL.on and not VRFW_ContactMapPages.direct then
     title = title .. "  [" .. Kit.text(T.VIEW_MARK) .. "]"
   end
-  funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795 --[[_text_sub_title02]], title, 0)
+  funcLuaMenuCommand(C.TEXT, L_HEADER, VRFW.name_ids._text_sub_title02, title, 0)
 end
 
 local function UpdateButtonGuide()
   if false then                     -- no "Items" on the contact map (no hint, no X / Tab)
-    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.SHOP_BTN, G_ACCEPT}, {I_FUNC2, I_ENTER}, {0, 18}, {}, {})
+    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.SHOP_BTN, G_ACCEPT}, {VRFW.menu_keys.GLYPH_FUNC2, I_ENTER}, {0, 18}, {}, {})
     funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_FUNC2, K_ENTER})
   else
     local texts, icons, sizes, keys = {G_ACCEPT}, {I_ENTER}, {18}, {K_ENTER}
@@ -3743,8 +3743,8 @@ function NET.view_step(free)
     end
     return NET[name] ~= nil and not NET[name]:over()
   end
-  local zoom = Held("lt", {3833829418 --[[CMD_FUNCL2_ON]], 1520574355 --[[CMD_FUNCL2_REPEAT]], 1970176280 --[[CMD_FUNCL2]]}) and -1
-    or Held("rt", {995340745 --[[CMD_FUNCR2_ON]], 1050707568 --[[CMD_FUNCR2_REPEAT]], 2704260807 --[[CMD_FUNCR2]]}) and 1
+  local zoom = Held("lt", {VRFW.name_ids.CMD_FUNCL2_ON, VRFW.name_ids.CMD_FUNCL2_REPEAT, VRFW.name_ids.CMD_FUNCL2}) and -1
+    or Held("rt", {VRFW.name_ids.CMD_FUNCR2_ON, VRFW.name_ids.CMD_FUNCR2_REPEAT, VRFW.name_ids.CMD_FUNCR2}) and 1
     or 0
   -- Reads the right stick (CMND_GET_ANALOG_VALUE 2 and 3, y above 0 means up).
   local okx, x = pcall(funcLuaCommand, KEYS.ANALOG, 2)
@@ -3773,7 +3773,7 @@ function NET.view_step(free)
     NET.pan(px_ * dt / NET.DT, py_ * dt / NET.DT)
   end
   -- Handles the mouse drag (left button held on empty space).
-  local held = Kit.key_pressed(749879980 --[[CMD_VRFW_MOUSE_LEFT]])
+  local held = Kit.key_pressed(VRFW.name_ids.CMD_VRFW_MOUSE_LEFT)
   local px, py = Ptr.pos()
   if held and px ~= nil then
     if NET.drag == nil then
@@ -3852,8 +3852,9 @@ function OnInit()
   end
   focus = {list = 1, zones = 1, grid = 1, network = 1, shop = 1}
   -- Reads the body types the model's pose has (the framework reads menu_chara_model_pose_config).
+  local SHOP_POSE = 2328706751   -- the retail shop's model pose
   local bodies = nil
-  local list = Call(2091146409, 2328706751 --[[the retail shop pose]])
+  local list = Call(2091146409, SHOP_POSE)
   if type(list) == "table" and #list > 0 then
     bodies = {}
     for _, b in ipairs(list) do
@@ -3867,13 +3868,13 @@ function OnInit()
     if type(team) ~= "number" or team == 0 then
       return nil
     end
-    local okc, cnt = funcLuaCommand(2151743654, team, 8)
+    local okc, cnt = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 8)
     for m = 0, ((okc and type(cnt) == "number") and cnt or 0) - 1 do
-      local okp, param = funcLuaCommand(34355761, team, m, 0)
+      local okp, param = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 0)
       if okp and Int(param) == Int(pid) then
-        local _, slot = funcLuaCommand(34355761, team, m, 7)
+        local _, slot = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 7)
         if type(slot) == "number" and slot < 16 then
-          local _, uni = funcLuaCommand(2151743654, team, 4)
+          local _, uni = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 4)
           if type(uni) == "number" and uni ~= 0 then
             return uni
           end
@@ -3895,10 +3896,10 @@ function OnInit()
     end
     return u, f
   end
-  Model = VRFW.chara_model.new(L_MODEL, {kit = Kit, shadow = L_SHADOW, log = Log, pose = 2328706751, bodies = bodies})
+  Model = VRFW.chara_model.new(L_MODEL, {kit = Kit, shadow = L_SHADOW, log = Log, pose = SHOP_POSE, bodies = bodies})
   -- (RS turned the 3D player)
   function Model.no_turn()
-    pcall(funcLuaMenuCommand, 1195674914 --[[chara model control]], L_MODEL, 0, false)
+    pcall(funcLuaMenuCommand, VRFW.commands.MODEL_TURN, L_MODEL, 0, false)
   end
   -- Places the model PANEL.MODEL_X metres right of where its build put it.
   function Model.place()
@@ -3961,7 +3962,7 @@ function OnInit()
   VRFW.recruit.refresh()                        -- the club counts of the element / position requirements, fresh
   VRFW_ContactMapPages.direct = nil
   VRFW_ContactMapPages.trail, VRFW_ContactMapPages.going, VRFW_ContactMapPages.all = {}, false, false
-  if VRFW.param.has(3811836272 --[[vrfw_contact_game]]) then
+  if VRFW.param.has(3811836272) then
     VRFW_ContactMapPages.direct = Int(VRFW.param.get(3811836272))
     VRFW.param.clear(3811836272)
     if VRFW_ContactMapPages.direct == 0 then

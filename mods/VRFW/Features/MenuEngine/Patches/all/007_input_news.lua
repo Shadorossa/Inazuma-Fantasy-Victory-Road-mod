@@ -107,8 +107,22 @@ if VRFW.input_news == nil then
   local MENU_CONTROLS = {VRFW.name_ids.MENU_CTRL, VRFW.name_ids.MENU_CTRL_WITH_ANALOG_MOVE_FOCUS}
   local answers, answers_at = {}, nil   -- controls -> command -> the game's answer, read at version answers_at
 
+  local held = nil                   -- busy() of VRFW.input_news.hold while a window over this menu has the keys
+
+  --- VRFW.input_news.hold(busy): while busy() answers true, `down` answers false for every key in this VM: a window over this menu has the keys. It lets go by itself the first time busy() answers false. Call only from OnInit, Step or another callback.
+  function N.hold(busy)
+    held = busy
+  end
+
   --- VRFW.input_news.down(command[, controls]): true while menu input `command` (a CMD_* hash) is on, on any of `controls` (a controller hash or a list of them; default both menu controllers). The game is asked only in a frame with input news; a quiet frame answers what the last read answered. Call only from OnInit, Step or another callback.
   function N.down(command, controls)
+    if held ~= nil then
+      if held() then
+        return false
+      end
+      held = nil
+      N.touch()
+    end
     local v = N.keys_version()
     if v ~= answers_at then
       answers, answers_at = {}, v

@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+
+# Miya: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as an avatar code (owner batch 2026-12-15). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, element, stats, moves and passive as the supporter sent them; the stats are the card's level-200
+# values. `stamina` (the PE) is the median of the five most similar players of the game, of her position and element;
+# `freedom` follows from the total. The description is the one the supporter sent.
+# The sixth move slot is free, as sent.
+# The look is the avatar recipe baked like the game's own editor-made characters: the body type of the code, a head model
+# with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800420_Miya/Model, Models/h90800420N, c90800420_Miya.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+# base_row.team_3: the bank's Community tab
+# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 53)
+[[add]]
+id = "Miya"
+template = "VR.Character.Derek_Swing@IE1"
+
+[add.base]
+name = {
+  en = "Miya",
+  es = "Miya",
+  fr = "Miya",
+  de = "Miya",
+  it = "Miya",
+  pt = "Miya",
+  ja = "Miya",
+  zh_hans = "Miya",
+  zh_hant = "Miya",
+}
+upper = "MIYA"
+description = {
+  en = """
+A random, energetic kid.""",
+  es = """
+Una chica espontánea y llena de energía.""",
+  fr = """
+Une gamine imprévisible et pleine d'énergie.""",
+  de = """
+Ein unberechenbares Mädchen voller Energie.""",
+  it = """
+Una ragazzina imprevedibile e piena di energia.""",
+  pt = """
+Uma garota imprevisível e cheia de energia.""",
+  ja = """
+気まぐれで元気いっぱいの子。""",
+  zh_hans = """
+随性又充满活力的孩子。""",
+  zh_hant = """
+隨性又充滿活力的孩子。""",
+}
+gender = "female"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAC02"
+
+[add.model]
+avatar_code = "D&?j 7DyX uN*H vNrh tf#X Y<JU 3htY mD<- GAgu 9=s4 B4yQ 56*p WGf5 x3=C Gvw> jWfD wdAU qECn rpFk V"
+body = "female"
+head_texture_path = "_face/20_EDIT/c90800420/c90800420.g4tx"
+skin = "#FBEAE3"
+exmesh_1 = "h908004201"
+exmesh_2 = "h908004202"
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "mf"
+element = "wind"
+stats = { kick = 300, control = 335, technique = 250, pressure = 154, physical = 161, intelligence = 250, agility = 180, stamina = 203, freedom = 138 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Excalibur" = 1,
+  "VR.Technique.Whirlwind_Cut" = 20,
+  "VR.Technique.Majestic_Radiance" = 38,
+  "VR.Technique.Shiny_Feathers" = 60,
+  "VR.Technique.Black_Dawn" = 80,
+}
+spirit = { "VR.Keshin.Poseidon" = 20 }
+
+# Miya: Super Position — each focus battle a teammate wins: the power of her Excalibur +4 %, up to +20 %
+[add.passive]
+name = {
+  en = "Super Position",
+  es = "Superposición",
+  fr = "Superposition",
+  de = "Superposition",
+  it = "Sovrapposizione",
+  pt = "Superposição",
+  ja = "スーパーポジション",
+  zh_hans = "叠加态",
+  zh_hant = "疊加態",
+}
+effects = { technique_power = "+4%", if = { technique = "VR.Technique.Excalibur" }, on = { event = "VR.Event.Duel_Won", by = "teammate" }, stack = 5 }
+icon = ""

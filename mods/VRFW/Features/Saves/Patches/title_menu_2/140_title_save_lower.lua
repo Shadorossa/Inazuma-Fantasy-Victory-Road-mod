@@ -230,7 +230,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     if a1 == SV.L_LOWER and SV_IsOurs(a2, false) then
       local pos = SV_RetailPos()
       if pos == nil then
-        funcLuaCommand(VRFW.commands.SND_PLAY_SE, 2086672038)     -- sy0003: buzzer
+        funcLuaCommand(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0003)     -- sy0003: buzzer
         return 1
       end
       return SV_Retail(nxt, SV.UPPER, pos)

@@ -1,9 +1,9 @@
--- lua_patch.scope: used
--- achievement_engine: the ACHIEVEMENT REWARDS, UNLOCKS AND NOTICES (docs/framework/achievements.md §2b, §2c): the first step of a menu of VRFW's [config.recruit] obtained_menus turns on the global bit flags the earned achievements unlock, gives the items of every achievement earned and not paid yet in the save slot (once each), then one OK window names the achievements earned since the last notice and one tells how many rewards were given. Defines functions only: no engine call at load time.
+-- lua_patch.scope: lazy
+-- achievement_engine: the ACHIEVEMENT REWARDS, UNLOCKS AND NOTICES (docs/framework/achievements.md §2b, §2c): the visit of VRFW.obtained_menus turns on the global bit flags the earned achievements unlock, gives the items of every achievement earned and not paid yet in the save slot (once each), then one OK window names the achievements earned since the last notice and one tells how many rewards were given. Defines functions only: no engine call at load time.
 if VRFW.achievement_rewards == nil then
   local M = {
-    PENDING = VRFW.commands.VRFW_ACHIEVEMENT_REWARDS,    -- () -> { { key, item, count, name } }: earned, not paid
-    PAID = VRFW.commands.VRFW_ACHIEVEMENT_REWARDED,      -- (key, item name): given, never again
+    PENDING = VRFW.commands.VRFW_ACHIEVEMENT_REWARDS,    -- () -> { { key, item, count, name } | { key, card, level, name } }: earned, not paid
+    PAID = VRFW.commands.VRFW_ACHIEVEMENT_REWARDED,      -- (key, item or card id): given, never again
     NEWS = VRFW.commands.VRFW_ACHIEVEMENT_NEWS,          -- () -> { { key, title } }: earned, notice not shown yet
     NOTICED = VRFW.commands.VRFW_ACHIEVEMENT_NOTICED,    -- (key): its notice was shown, never again
     UNLOCKS = VRFW.commands.VRFW_ACHIEVEMENT_UNLOCKS,    -- Returns the names of the flags that the earned achievements turn on.
@@ -16,9 +16,6 @@ if VRFW.achievement_rewards == nil then
   }
   --- Advanced: Namespace: the items achievements give, paid on a menu where a grant and the autosave are safe.
   VRFW.achievement_rewards = M
-
-  local script = type(VRFW.patch) == "table" and VRFW.patch.script or nil
-  local stem = type(script) == "string" and script:gsub("_%d+%.%d+%.%d+[%.%d]*$", "") or nil
 
   local logger
   local function log(...)
@@ -42,7 +39,7 @@ if VRFW.achievement_rewards == nil then
     local given = 0
     for _, r in ipairs(type(list) == "table" and list or {}) do
       if give(r) then
-        VRFW.host.command(M.PAID, r.key, r.name)
+        VRFW.host.command(M.PAID, r.key, r.item or r.card)
         given = given + 1
         log("given", r.key, r.name, r.count or ("level " .. tostring(r.level)))
       else
@@ -83,30 +80,28 @@ if VRFW.achievement_rewards == nil then
     return text_of(M.TEXT_EARNED_MANY, #news)
   end
 
-  -- frame-calls: pays out once, at the first step of the menu, then steps its notice while it is shown
-  VRFW.obtained_menus.on_first_step("VRFW.achievement_rewards.visit", stem, log, function()
+  --- Internal: One menu visit: pays the waiting rewards, turns on the unlocks, and adds to list `notices` ({ text[, shown] })
+  --- a window for the achievements earned since the last one and one for the rewards given. Call: in a handler.
+  function M.visit(notices)
     -- the payout first: its rewards list settles the slot's achievements the unlocks and the notice then read
     local ok, given = pcall(M.pay)
     if not ok then
-      log(stem, "the payout failed:", tostring(given))
+      log("the payout failed:", tostring(given))
       given = 0
     end
     local unlocked, why = pcall(M.unlock)
     if not unlocked then
-      log(stem, "the unlocks failed:", tostring(why))
+      log("the unlocks failed:", tostring(why))
     end
-    local listed, news = pcall(VRFW.host.command, M.NEWS)
-    news = listed and type(news) == "table" and news or {}
+    local news = VRFW.host.command(M.NEWS)
     local earned_text = M.news_text(news)
-    local paid_text = given > 0 and text_of(M.TEXT_PAID, given) or nil
-    if earned_text ~= nil or paid_text ~= nil then
-      return function()
-        if earned_text ~= nil then
-          VRFW.question.notice(earned_text)
-          for _, n in ipairs(news) do VRFW.host.command(M.NOTICED, n.key) end
-        end
-        if paid_text ~= nil then VRFW.question.notice(paid_text) end
-      end
+    if earned_text ~= nil then
+      notices[#notices + 1] = { text = earned_text, shown = function()
+        for _, n in ipairs(news) do VRFW.host.command(M.NOTICED, n.key) end
+      end }
     end
-  end)
+    if given > 0 then
+      notices[#notices + 1] = { text = text_of(M.TEXT_PAID, given) }
+    end
+  end
 end

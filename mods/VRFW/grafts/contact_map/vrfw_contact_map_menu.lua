@@ -34,11 +34,11 @@ local T = {
   REQ_SHORT = {team_level = 559733864, element = 3410057724, position = 3410057724, wins = 3355883171,
                goals = 2743560636},
   REQ_PLAYER_LEVEL = 4185569193, REQ_BEAT_MORE = 1292820146,
-  TRIAL = {1082028622, 3363525476, 2492399005},   -- vrfw_cm_trial_hold / _goals / _steals (by the objective's kind)
+  TRIAL = {@crc:vrfw_cm_trial_hold@, @crc:vrfw_cm_trial_goals@, @crc:vrfw_cm_trial_steals@},   -- vrfw_cm_trial_hold / _goals / _steals (by the objective's kind)
   TRIAL_BTN = 3837556680, TRIAL_ASK = 3654396889, TRIAL_FAIL = 3650311168, TRIAL_PASSED = 2195445266,
   RELEASE_BTN = 1399328150, RELEASE_Q = 3291638255, RELEASE_DONE = 3288151915, RELEASE_FAIL = 1442315401,
   RELEASE_BUSY = 474644034,
-  ELEM = {2663092405, 129155343, 1890972057, 4006700090, 2580960428}, POS = {889919200, 2885830490, 3674568652, 1164042863},
+  ELEM = {@crc:vrfw_cm_elem_1@, @crc:vrfw_cm_elem_2@, @crc:vrfw_cm_elem_3@, @crc:vrfw_cm_elem_4@, @crc:vrfw_cm_elem_5@}, POS = {@crc:vrfw_cm_pos_1@, @crc:vrfw_cm_pos_2@, @crc:vrfw_cm_pos_3@, @crc:vrfw_cm_pos_4@},
   VIEW_MARK = 2320547439,                          -- vrfw_reveal_all_mark "VIEW MODE" (config [debug] reveal_all)
   STORY_ONLY = 3991482902,
 }
@@ -121,11 +121,11 @@ local CUR = @crc:cursor@
 local FN = {UP = 1986542592, DOWN = 1528655817, LEFT = 1032132762, RIGHT = 3879601371, SHOP = 3951604560,
             TRIAL = 659959792, RELEASE = 4113029826}   -- vrfw_cm_trial (CMD_FUNC3), vrfw_cm_release (CMD_FUNC4)
 local G_ACCEPT = 1847312674 --[[Accept]]
-local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
-local K_ENTER, K_FUNC2 = 1981080283, 3170216173
-local SE_OK, SE_DECIDE, SE_BACK, SE_NG = 3848881948, 4235359837, 202039849, 2086672038
-local ROW_MESHES = {3025401186, 486732393, 376662541, 3232607807, 1516082254, 3292070381, 1712955010}
-local TEXT_ON, TEXT_OFF = 931545948 --[[`_text_list01_on`]], 3705682548 --[[_text_list01_off]]
+local I_ENTER = 2750714971 --[[<CMD_ENTER>]]
+local K_ENTER, K_FUNC2 = @crc:CMD_ENTER@, @crc:CMD_FUNC2@
+local SE_OK, SE_DECIDE, SE_BACK, SE_NG = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@, @crc:sy0003@
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
+local TEXT_ON, TEXT_OFF = @crc:_text_list01_on@, @crc:_text_list01_off@
 -- the list item's own plates (the list of maps as the game's menu rows)
 local ROW_PLATE = {OFF = 486732393 --[[_list_base_s01_off]], ON = 3025401186 --[[`_list_base_s01_on`]], used = {},
                    texts = {}}

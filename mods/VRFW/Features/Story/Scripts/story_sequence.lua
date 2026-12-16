@@ -6,7 +6,7 @@
 -- for one by key (CMND_VRFW_STORY_SEQUENCE_GET) and plays its steps. The progress is not here: it is a per-slot save
 -- value of the declaring mod, kept by the menu part.
 VRFW.story_sequences = VRFW.story_sequences or {}
-local P = VRFW.story_sequences
+local Sequences = VRFW.story_sequences
 
 local info, warn = VRFW.logger("VRFW.StorySequence")
 
@@ -97,7 +97,7 @@ end
 
 --- Advanced: CMND_VRFW_STORY_SEQUENCE_GET(key): the sequence `<mod>.<id>` ({ key, mod, chain, friendly, steps =
 --- { { kind, talk | tile, cleared_on_play, guests, level_sync } } }), or nil and why.
-function P.by_key(key)
+function Sequences.by_key(key)
   local seq = load_all()[tostring(key or "")]
   if seq == nil then return nil, "no story sequence " .. tostring(key) end
   return seq

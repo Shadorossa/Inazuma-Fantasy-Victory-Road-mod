@@ -19,7 +19,7 @@ if VRFW.host ~= nil then
         Log("hub", tostring(parent), "not yielded (none or the Mercado)")
         return
       end
-      local market = VRFW.host.command(VRFW.commands.IS_OPEN_MENU_OBJECT, MARKET, 717014739)
+      local market = VRFW.host.command(VRFW.commands.IS_OPEN_MENU_OBJECT, MARKET, VRFW.name_ids.shop01_00_background)
       if market then
         Log("hub", parent, "not yielded (over the Mercado)")
         return
@@ -31,7 +31,7 @@ if VRFW.host ~= nil then
     if HY.hub == nil then
       return
     end
-    local ok, n = pcall(funcLuaCommand, 830228314 --[[run a function in another menu's VM]], HY.hub, "VRFW_hub_yield", on, SHOP)
+    local ok, n = pcall(funcLuaCommand, VRFW.commands.CROSS_CALL --[[run a function in another menu's VM]], HY.hub, "VRFW_hub_yield", on, SHOP)
     Log(on and "yield" or "give back", "hub", HY.hub, tostring(ok), tostring(n))
     if not on then
       HY.hub = nil

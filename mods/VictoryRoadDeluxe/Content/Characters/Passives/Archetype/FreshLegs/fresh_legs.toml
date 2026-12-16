@@ -1,0 +1,49 @@
+type = "VRFW.Character.Archetype"
+# «Relevos»: the team that plays with its whole bench.
+
+[[add]]
+id = "Fresh_Legs"
+label = {
+  en = "Fresh Legs",
+  es = "Relevos",
+  fr = "Sang frais",
+  de = "Frische Beine",
+  it = "Forze fresche",
+  pt = "Pernas frescas",
+  ja = "フレッシュレッグ",
+  zh_hans = "生力军",
+  zh_hant = "生力軍",
+}
+description = {
+  en = "The bench wins matches: bring on fresh players\nand let the substitutes make the difference.",
+  es = "El banquillo gana partidos: saca jugadores frescos\ny deja que los suplentes marquen la diferencia.",
+  fr = "Le banc gagne les matchs : faites entrer du sang neuf\net laissez les remplaçants faire la différence.",
+  de = "Die Bank gewinnt Spiele: Bring frische Spieler\nund lass die Einwechslungen den Unterschied machen.",
+  it = "La panchina vince le partite: fai entrare giocatori freschi\ne lascia che le riserve facciano la differenza.",
+  pt = "O banco ganha jogos: coloque jogadores descansados\ne deixe os reservas fazerem a diferença.",
+  ja = "ベンチの力で勝つチーム。\n元気な選手を投入し、交代した選手で流れを変えよう。",
+  zh_hans = "靠替补取胜的队伍。\n换上体力充沛的球员，让替补改变战局。",
+  zh_hant = "靠替補取勝的隊伍。\n換上體力充沛的球員，讓替補改變戰局。",
+}
+up = { charge = "+2", on = { event = "VR.Event.Substitution", by = "team" } }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 300, without = { event = "VR.Event.Substitution", by = "team" } } }
+per_level = { all_stats = "+4%", to = "substitute" }
+
+# he himself comes on
+[add.passive.Comes_On]
+effects = { all_stats = "+8%", on = "VR.Event.Substitution", stack = { max = 1, seconds = 60 } }
+icon = "icon_teambuff30"
+
+[add.passive.Tension]
+effects = { tension = "+16", on = "VR.Event.Substitution" }
+icon = "icon_teambuff38"
+
+[add.passive.Speed]
+effects = { move_speed = "+1%", per = { archetype = "VictoryRoadDeluxe.Archetype.Fresh_Legs" }, to = "substitute" }
+icon = "icon_teambuff30"
+max_percent = 20
+
+[add.passive.Stamina]
+effects = { stamina_cost = "-12%", to = "substitute" }
+icon = "icon_teambuff18"
+max_percent = 60

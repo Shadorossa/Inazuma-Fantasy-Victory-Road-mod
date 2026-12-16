@@ -22,11 +22,6 @@ if VRFW.card_box_menu == nil then
     logger(...)
   end
 
-  local function shown(menu)
-    return VRFW.host.menu_command(Cmd.IS_EXIST_MENU_OBJECT, menu) == true
-      or VRFW.host.command(Cmd.IS_OPENING_MENU_OBJECT, menu) == true
-  end
-
   --- Advanced: True while a slot the box works on is loaded (a player slot, not the locked or a reserved one). Call: in a handler.
   function M.active()
     return VRFW.host.command(Cmd.VRFW_CARD_BOX_ACTIVE) == true
@@ -110,7 +105,7 @@ if VRFW.card_box_menu == nil then
       return false
     end
     local menu = VRFW.crc32(layout.menu)
-    if shown(menu) then
+    if VRFW.child_menu.shown(menu) then
       log("open: the box screen is already up")
       return false
     end
@@ -118,22 +113,14 @@ if VRFW.card_box_menu == nil then
       VRFW.host.command(Cmd.PARAM_DELETE, param[1])
       VRFW.host.command(Cmd.PARAM_SET, param[1], 0, param[2], 1)
     end
-    VRFW.host.command(Cmd.OPEN_MENU_OBJECT, menu)
-    local waited = 0
-    while not shown(menu) and waited < (tonumber(layout.open_wait) or 0) do
-      waited = waited + 1
-      coroutine.yield()
-    end
-    local opened = shown(menu)
-    if opened and type(spec.up) == "function" then
-      local ok, why = pcall(spec.up)
-      if not ok then
-        log("open: the up callback failed:", tostring(why))
+    local opened = VRFW.child_menu.open(menu, tonumber(layout.open_wait) or 0, function()
+      if type(spec.up) == "function" then
+        local ok, why = pcall(spec.up)
+        if not ok then
+          log("open: the up callback failed:", tostring(why))
+        end
       end
-    end
-    while shown(menu) do
-      coroutine.yield()
-    end
+    end)
     log("open", opened and "shown" or "never shown")
     return opened
   end

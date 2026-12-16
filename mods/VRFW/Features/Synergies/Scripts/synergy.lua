@@ -1019,9 +1019,32 @@ if #LIST > 0 then
 
   local TEAM_NAMES = {}
 
-  -- the name of a slot pool's (first) belong team in that language, "" when the pool names no team
+  -- the team a pool says: its first belong team's id, else the key of the first game team of its crests; nil for none
+  local function said_team(p)
+    if not p then return nil end
+    return p.team_list[1] or (p.crest_list[1] and p.crest_list[1].game_team)
+  end
+
+  -- a pool of one team and nobody else: its empty row is that team's crest, name and players, as a slot_members one
+  local function is_one_team(p)
+    if not p or p.any_chara or p.role or #p.tag_list > 0 then return false end
+    return #p.team_list == 1 or (#p.team_list == 0 and #p.roster_keys == 1 and #p.crest_list == 1)
+  end
+
+  -- the name text ids of the teams: a belong team's by its id (emblems()), a game team's by its key
+  local GAME_TEAM_TEXT = nil
+  local function team_text(team)
+    if type(team) == "number" then return TEAM_TEXT[team] end
+    if GAME_TEAM_TEXT == nil then
+      GAME_TEAM_TEXT = {}
+      for _, t in ipairs(Groups.team_captains()) do GAME_TEAM_TEXT[t.key] = t.text end
+    end
+    return GAME_TEAM_TEXT[team]
+  end
+
+  -- the name of the team a slot pool says (said_team) in that language, "" when it says none
   local function team_name(p, lang)
-    local t = p and p.team_list and p.team_list[1]
+    local t = said_team(p)
     if not t then return "" end
     local m = TEAM_NAMES[lang]
     if not m then
@@ -1031,15 +1054,16 @@ if #LIST > 0 then
         local ids, seen = {}, {}
         for _, d in ipairs(LIST) do
           for _, sp in ipairs(d.slots or { d.pool }) do
-            local text_id = sp.team_list and TEAM_TEXT[sp.team_list[1] or 0]
+            local team = said_team(sp)
+            local text_id = team and team_text(team)
             if text_id and not seen[text_id] then seen[text_id] = true; ids[#ids + 1] = text_id end
           end
         end
         local texts = GameText.texts("team_text", lang, ids)
         for _, d in ipairs(LIST) do
           for _, sp in ipairs(d.slots or { d.pool }) do
-            local team = sp.team_list and sp.team_list[1]
-            local s = team and texts[TEAM_TEXT[team] or 0]
+            local team = said_team(sp)
+            local s = team and texts[team_text(team) or 0]
             if s then m[team] = GameText.without_furigana(s) end
           end
         end
@@ -1106,7 +1130,7 @@ if #LIST > 0 then
     local rows = {}
     for r, row in ipairs(st.rows) do
       if r > MAX_PANEL_ROWS then break end   -- 4-6 rows: the menu patch draws them as a 2-column grid
-      local members = d.slot_members and row.pool ~= nil
+      local members = row.pool ~= nil and (d.slot_members or is_one_team(row.pool))
       rows[r] = { kind = KIND_NAME[row.kind], name = (row.kind ~= KIND_EMPTY) and name_of(row.base, lang) or "",
         hint = (row.pool and row.pool.hint) or d.hint,
         team_name = (row.kind == KIND_EMPTY) and team_name(row.pool, lang) or "",
@@ -1204,7 +1228,7 @@ if #LIST > 0 then
       for _, d in ipairs(LIST) do
         pcall(faces_of, d)
         for _, p in ipairs(d.slots or { d.pool }) do
-          if d.slot_members then pcall(members_faces, p, d) else pcall(candidate_faces, p, d, nil, lang) end
+          if d.slot_members or is_one_team(p) then pcall(members_faces, p, d) else pcall(candidate_faces, p, d, nil, lang) end
         end
       end
       info(string.format("panel face lists (%s) built at load in %d ms", lang, math.floor(VRFW.now_ms() - tf)))

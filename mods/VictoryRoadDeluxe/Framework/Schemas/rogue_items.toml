@@ -15,32 +15,246 @@ doc = {
 [add.entry.Inventory]
 entry_table = "inventory"
 single = true
-max_slots = { type = "int" }
-
-[add.entry.Defaults]
-entry_table = "defaults"
-single = true
-icon = { type = "string" }
-icon_atlas = { type = "string", doc = "the icon sheet of the items' icons" }
+max_slots = { type = "int", required = true, doc = "how many items the team carries" }
+sell_percent = { type = "int", required = true, doc = "the percent of the coins really paid for an item (its purchase and its upgrades) that selling it gives back" }
 
 [add.entry.Rarity]
 entry_table = "rarity"
-key = { type = "string", required = true }
-max_level = { type = "int", required = true }
-price = { type = "int", required = true }
+id = { type = "string", required = true }
+name = { type = "text", required = true }
+price = { type = "int", required = true, doc = "what the shop asks for an item of this rarity, before the run's discounts" }
+level_xp = { type = "ints", required = true, doc = "the experience that takes an item to each next level, the first one first: as many as upgrade_cost (what gives it: options.toml [config.inarogue.run.levels])" }
+upgrade_cost = { type = "ints", required = true, doc = "the coins of each upgrade, the first one first: an item has one level more than the costs written here" }
+colour = { type = "string", required = true, doc = "the colour of the rarity on the items screen, RRGGBB" }
+gift_value = { type = "int", required = true, doc = "the coins an item that was given (a chest, a boss, an event) adds to its sale" }
 
 [add.entry.Item]
 entry_table = "item"
-key = { type = "string", required = true }
+id = { type = "string", required = true, doc = "saves keep it: never change one" }
+name = { type = "text", required = true }
+description = { type = "text", required = true }
+icon = { type = "string", required = true, doc = "the atlas and the sprite of its icon, <atlas>:<sprite>: any of the game's or of a mod, e.g. \"#/menu/200_icon/02_icon_item/icon_item10.g4tx:tr000001\"" }
+effect_label = { type = "text", doc = "what its amount is of, as the items screen writes it before the amount (\"Kick of your forwards\"): for an item whose amount changes with its level or grows in the run; without one the screen shows the description" }
 rarity = { type = "string", required = true }
 scope = { type = "string", required = true }
 archetypes = { type = "strings" }
 sources = { type = "strings", required = true }
-effect = { type = "records", fields = { kind = { type = "string" }, action = { type = "string" }, mult = { type = "any" }, target = { type = "string" }, side = { type = "string" }, grade = { type = "string" }, duration_matches = { type = "int" }, stat = { type = "string" }, value = { type = "any" }, per_stack = { type = "number" }, count = { type = "table" }, element = { type = "any" }, moves = { type = "strings" }, category = { type = "string" }, resource = { type = "string" }, percent = { type = "int" }, who = { type = "string" }, on = { type = "string" }, when = { type = "records", fields = { kind = { type = "string" }, team = { type = "strings", ref = "team" } } }, players = { type = "table" }, chance = { type = "int" }, reward = { type = "string" }, position = { type = "string" } } }
-price = { type = "int" }
-upgrade_cost = { type = "ints" }
+effects = { type = "effects", ref = "words:VictoryRoadDeluxe.Rogue.Item", doc = "what it gives, with the words of a passive and the run's own (docs/framework/mod-layout-v2.md 9g, lib/rogue/effect_lines.lua); a list of amounts goes from level 1 to the top level; with no amount that changes the item has one level" }
 unlock = { type = "table" }
 kind = { type = "string" }
-v2_type = "VictoryRoadDeluxe.Rogue.Item"
-v2_kind_folder = "Rogue/Items"
-max_level = { type = "int" }
+
+# The words of the lines of `effects`, of these items and of the archetypes and coaches whose field says
+# `ref = "words:VictoryRoadDeluxe.Rogue.Item"`, as the ModManager offers them (docs/internal/modmanager.md): each named by
+# its place in a line. Scripts/lib/rogue/effect_lines.lua reads them: a word it learns needs its row here.
+[add.effect_words]
+"tension_cost" = { role = "effect", main = "value", takes = "percent", name = { en = "Tension cost", es = "Coste de tensión" }, holes = { kind = { takes = ["long_shot", "move"], name = { en = "Of what", es = "De qué" } } } }
+"recast_time" = { role = "effect", takes = "percent", name = { en = "Special move cooldown", es = "Espera de las supertécnicas" } }
+"pass_speed" = { role = "effect", takes = "percent", name = { en = "Pass speed (no effect in the game yet)", es = "Velocidad de pase (aún sin efecto en el juego)" } }
+"wall_reduction" = { role = "effect", main = "value", takes = "percent", name = { en = "Wall strength", es = "Fuerza de los muros" }, holes = { side = { takes = ["rival", "user"], name = { en = "Of which team", es = "De qué equipo" } } } }
+"technique_power" = { role = "effect", takes = "percent", name = { en = "Special move power", es = "Potencia de las supertécnicas" } }
+"technique_grade" = { role = "effect", takes = "text", name = { en = "Special move grade", es = "Grado de las supertécnicas" } }
+"technique_free" = { role = "effect", takes = "yes", name = { en = "Free special moves until one is beaten", es = "Supertécnicas gratis hasta perder un duelo con una" } }
+"all_stats" = { role = "effect", takes = "percent", name = { en = "Every stat", es = "Todas las estadísticas" } }
+"kick" = { role = "effect", takes = "percent", name = { en = "Kick", es = "Tiro" } }
+"control" = { role = "effect", takes = "percent", name = { en = "Control", es = "Control" } }
+"technique" = { role = "effect", takes = "percent", name = { en = "Technique", es = "Técnica" } }
+"pressure" = { role = "effect", takes = "percent", name = { en = "Pressure", es = "Presión" } }
+"physical" = { role = "effect", takes = "percent", name = { en = "Physical", es = "Físico" } }
+"agility" = { role = "effect", takes = "percent", name = { en = "Agility", es = "Agilidad" } }
+"intelligence" = { role = "effect", takes = "percent", name = { en = "Intelligence", es = "Inteligencia" } }
+"focus_at" = { role = "effect", takes = "percent", name = { en = "Focus AT (no effect in the game yet)", es = "AT de foco (aún sin efecto en el juego)" } }
+"focus_df" = { role = "effect", takes = "percent", name = { en = "Focus DF (no effect in the game yet)", es = "DF de foco (aún sin efecto en el juego)" } }
+"shot_at" = { role = "effect", takes = "percent", name = { en = "Shot AT (no effect in the game yet)", es = "AT de tiro (aún sin efecto en el juego)" } }
+"tension" = { role = "effect", takes = "units", name = { en = "Tension", es = "Tensión" } }
+"resource" = { role = "effect", main = "value", takes = "percent", name = { en = "Resource", es = "Recurso" }, holes = { id = { takes = "text", name = { en = "Which one", es = "Cuál" } } } }
+"coins" = { role = "effect", takes = "percent", name = { en = "Coins", es = "Monedas" } }
+"fragments" = { role = "effect", takes = "percent", name = { en = "Fragments", es = "Fragmentos" } }
+"points" = { role = "effect", takes = "percent", name = { en = "Points", es = "Puntos" } }
+"rewards" = { role = "effect", takes = "percent", name = { en = "Every reward", es = "Todas las recompensas" } }
+"shop_price" = { role = "effect", takes = "percent", name = { en = "Shop price", es = "Precio en la tienda" } }
+"give_coins" = { role = "effect", takes = "units", name = { en = "Gives coins (below 0: takes)", es = "Da monedas (por debajo de 0: quita)" } }
+"interest" = { role = "effect", main = "value", takes = "percent", name = { en = "Interest on the coins saved", es = "Interés de las monedas guardadas" }, holes = { max = { takes = "count", name = { en = "At most", es = "Como mucho" } } } }
+"give_fragments" = { role = "effect", takes = "units", name = { en = "Gives fragments to each player", es = "Da fragmentos a cada jugador" } }
+"give_points" = { role = "effect", takes = "units", name = { en = "Gives Rogue points", es = "Da puntos Rogue" } }
+"upgrade_item" = { role = "effect", takes = "count", name = { en = "An item goes up a level (how many times)", es = "Un objeto sube de nivel (cuántas veces)" } }
+"lose_item" = { role = "effect", takes = ["itself", "right", "random"], name = { en = "Breaks", es = "Se rompe" } }
+"multiply" = { role = "effect", main = "value", takes = "percent", name = { en = "Multiplies the whole total (+50 % = x1.5)", es = "Multiplica todo el total (+50 % = x1,5)" }, holes = { stat = { takes = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"], name = { en = "Only of", es = "Solo de" } } } }
+"run_power" = { role = "effect", takes = "percent", name = { en = "Multiplies the team for the rest of the run", es = "Multiplica al equipo el resto de la partida" } }
+"repeat_item" = { role = "effect", takes = ["left", "right", "sides", "all"], name = { en = "Repeats the effects of other items", es = "Repite los efectos de otros objetos" } }
+"item_xp" = { role = "effect", takes = "percent", name = { en = "Experience of every item", es = "Experiencia de todos los objetos" } }
+"no_coin_limit" = { role = "effect", takes = "yes", name = { en = "Items give coins without a limit", es = "Los objetos dan monedas sin límite" } }
+"no_rival_limit" = { role = "effect", takes = "yes", name = { en = "Items lower the rivals' levels without a limit", es = "Los objetos bajan el nivel de los rivales sin límite" } }
+"revive" = { role = "effect", takes = "yes", name = { en = "A lost match is played again (once, and the item is spent)", es = "Un partido perdido se repite (una vez, y el objeto se gasta)" } }
+"item_slots" = { role = "effect", takes = "units", name = { en = "Item slots", es = "Huecos para objetos" } }
+"item_offers" = { role = "effect", takes = "units", name = { en = "Items to pick from", es = "Objetos a elegir" } }
+"recruit_offers" = { role = "effect", takes = "units", name = { en = "Players to pick from", es = "Jugadores a elegir" } }
+"recruit_stars" = { role = "effect", takes = "units", name = { en = "Stars of the players offered", es = "Estrellas de los jugadores ofrecidos" } }
+"shop_items" = { role = "effect", takes = "units", name = { en = "Items in the shop", es = "Objetos en la tienda" } }
+"shop_players" = { role = "effect", takes = "units", name = { en = "Players in the shop", es = "Jugadores en la tienda" } }
+"rerolls" = { role = "effect", takes = "units", name = { en = "Free changes of each shop's goods", es = "Veces que se renueva gratis cada tienda" } }
+"rare_items" = { role = "effect", takes = "percent", name = { en = "Luck with rare items", es = "Suerte con objetos raros" } }
+"reveal_map" = { role = "effect", takes = "yes", name = { en = "The whole map is seen", es = "Se ve todo el mapa" } }
+"rival_levels" = { role = "effect", takes = "units", name = { en = "Levels of every rival", es = "Niveles de los rivales" } }
+"boss_levels" = { role = "effect", takes = "units", name = { en = "Levels of every boss", es = "Niveles de los jefes" } }
+"item" = { role = "effect", main = "value", takes = "text", name = { en = "Gives an item", es = "Da un objeto" }, holes = { rarity_max = { takes = ["common", "rare", "epic", "legendary"], name = { en = "Highest rarity", es = "Rareza máxima" } } } }
+"player.position" = { role = "effect", takes = ["gk", "df", "mf", "fw"], name = { en = "Gives a player of position", es = "Da un jugador de posición" } }
+"player.element" = { role = "effect", takes = ["fire", "wind", "mountain", "forest"], name = { en = "Gives a player of element", es = "Da un jugador de elemento" } }
+"player.stars" = { role = "effect", takes = "range", name = { en = "Gives a player of stars", es = "Da un jugador de estrellas" } }
+"start_points" = { role = "effect", takes = "count", name = { en = "Points at the start", es = "Puntos al empezar" } }
+"start_item" = { role = "effect", main = "value", takes = "text", name = { en = "Item at the start", es = "Objeto al empezar" }, holes = { count = { takes = "count", name = { en = "How many", es = "Cuántos" } } } }
+"nodes.chest" = { role = "effect", takes = "percent", name = { en = "More nodes: chest", es = "Más nodos de cofre" } }
+"nodes.shop" = { role = "effect", takes = "percent", name = { en = "More nodes: shop", es = "Más nodos de tienda" } }
+"nodes.event" = { role = "effect", takes = "percent", name = { en = "More nodes: event", es = "Más nodos de evento" } }
+"nodes.recruit" = { role = "effect", takes = "percent", name = { en = "More nodes: recruit", es = "Más nodos de fichaje" } }
+"nodes.elite" = { role = "effect", takes = "percent", name = { en = "More nodes: elite", es = "Más nodos de élite" } }
+"nodes.gacha" = { role = "effect", takes = "percent", name = { en = "More nodes: gacha", es = "Más nodos de gacha" } }
+"nodes.slot_machine" = { role = "effect", takes = "percent", name = { en = "More nodes: slot machine", es = "Más nodos de tragaperras" } }
+"if.score" = { takes = ["winning", "losing", "draw", "not_winning", "not_losing", "clean_sheet"], name = { en = "Score", es = "Marcador" } }
+"if.goals.ahead" = { takes = "count", name = { en = "Ahead by so many goals or more", es = "Ganando por tantos goles o más" } }
+"if.goals.behind" = { takes = "count", name = { en = "Behind by so many goals or more", es = "Perdiendo por tantos goles o más" } }
+"if.half" = { takes = "number", name = { en = "Match half (3 and 4: extra time)", es = "Parte del partido (3 y 4: prórroga)" } }
+"if.minute" = { takes = "range", name = { en = "Minutes", es = "Minutos" } }
+"if.node" = { takes = ["small", "full", "boss", "chest", "event", "recruit", "elite", "epic", "gate", "black_market", "forge", "altar", "casino", "training", "secret", "trial", "cursed"], many = true, name = { en = "Match kind", es = "Tipo de partido" } }
+"if.phase" = { takes = "range", name = { en = "Phases", es = "Fases" } }
+"if.coins" = { takes = "count", name = { en = "Coins, at least", es = "Monedas, al menos" } }
+"if.items" = { main = "min", takes = "count", name = { en = "Items, at least", es = "Objetos, al menos" }, holes = { rarity = { takes = ["common", "rare", "epic", "legendary"], name = { en = "Of rarity", es = "De rareza" } } } }
+"if.wins" = { takes = "count", name = { en = "Wins in the run, at least", es = "Victorias en la partida, al menos" } }
+"if.first_match" = { takes = "yes", name = { en = "The first match of the phase", es = "El primer partido de la fase" } }
+"if.last_match" = { takes = ["clean_sheet", "big_win", "close_win"], name = { en = "How the last match was won", es = "Cómo se ganó el último partido" } }
+"if.item" = { takes = "text", name = { en = "With the item", es = "Con el objeto" } }
+"if.archetype" = { main = "name", takes = "text", name = { en = "With the archetype", es = "Con el arquetipo" }, holes = { min = { takes = "count", name = { en = "Lowest rank", es = "Rango mínimo" } } } }
+"if.technique" = { main = "name", takes = "text", name = { en = "Special move", es = "Supertécnica" }, holes = { kind = { takes = ["shoot", "dribble", "block", "catch"], name = { en = "Kind", es = "Tipo" } }, element = { takes = ["fire", "wind", "mountain", "forest"], name = { en = "Element", es = "Elemento" } } } }
+"if.squad.position" = { takes = ["gk", "df", "mf", "fw"], name = { en = "Position", es = "Posición" } }
+"if.squad.element" = { takes = ["fire", "wind", "mountain", "forest"], name = { en = "Element", es = "Elemento" } }
+"if.squad.team" = { takes = "text", name = { en = "Home team", es = "Equipo de origen" } }
+"if.squad.stars" = { takes = "range", name = { en = "Stars", es = "Estrellas" } }
+"if.squad.place" = { takes = ["field", "bench"], name = { en = "Where they are", es = "Dónde están" } }
+"if.squad.min" = { takes = "count", name = { en = "How many players, at least", es = "Cuántos jugadores, al menos" } }
+"if.squad.max" = { takes = "count", name = { en = "How many players, at most", es = "Cuántos jugadores, como mucho" } }
+"on" = { main = "event", takes = ["VR.Event.Goal", "VR.Event.Rival_Goal", "VR.Event.Technique_Performed", "VR.Event.Block_Won", "VR.Event.Duel_Won", "VR.Event.Dribble_Won", "VR.Event.Pass", "VR.Event.Steal", "VR.Event.Save", "VR.Event.Foul_Suffered", "VR.Event.Duel_Lost", "VR.Event.Half_Start", "VictoryRoadDeluxe.Event.Run_Substitution", "VictoryRoadDeluxe.Event.Run_Match_Won", "VictoryRoadDeluxe.Event.Run_Phase_End", "VictoryRoadDeluxe.Event.Run_Boss_Defeated", "VictoryRoadDeluxe.Event.Run_Shop_Visit", "VictoryRoadDeluxe.Event.Run_Effect_Activated", "VictoryRoadDeluxe.Event.Run_Start", "VictoryRoadDeluxe.Event.Run_Node_Entered", "VictoryRoadDeluxe.Event.Run_Clean_Sheet", "VictoryRoadDeluxe.Event.Run_Big_Win", "VictoryRoadDeluxe.Event.Run_Close_Win", "VictoryRoadDeluxe.Event.Run_Comeback", "VictoryRoadDeluxe.Event.Run_Item_Gained", "VictoryRoadDeluxe.Event.Run_Item_Lost", "VictoryRoadDeluxe.Event.Run_Player_Signed", "VictoryRoadDeluxe.Event.Run_Purchase", "VR.Event.Interval"], holes = { node = { takes = ["small", "full", "boss", "chest", "event", "recruit", "elite", "epic", "gate", "black_market", "forge", "altar", "casino", "training", "secret", "trial", "cursed"], many = true, name = { en = "Which space", es = "Qué casilla" } }, seconds = { takes = "number", name = { en = "Seconds", es = "Segundos" } }, item = { takes = "text", name = { en = "Item", es = "Objeto" } }, technique = { takes = "text", name = { en = "Special move", es = "Supertécnica" } } } }
+"on.by.position" = { takes = ["gk", "df", "mf", "fw"], name = { en = "Position of who does it", es = "Posición de quien lo hace" } }
+"on.by.element" = { takes = ["fire", "wind", "mountain", "forest"], name = { en = "Element of who does it", es = "Elemento de quien lo hace" } }
+"stack" = { main = "max", takes = "count", holes = { every = { takes = "count", name = { en = "Every so many times", es = "Cada cuántas veces" } }, per = { takes = ["match", "phase", "run"], name = { en = "It lasts", es = "Dura" } }, charge = { takes = "yes", name = { en = "Spent when used", es = "Se gasta al usarse" } } } }
+"stack.until" = { takes = ["VR.Event.Goal", "VR.Event.Rival_Goal", "VR.Event.Technique_Performed", "VR.Event.Block_Won", "VR.Event.Duel_Won", "VR.Event.Dribble_Won", "VR.Event.Pass", "VR.Event.Steal", "VR.Event.Save", "VR.Event.Foul_Suffered", "VR.Event.Duel_Lost", "VR.Event.Half_Start", "VictoryRoadDeluxe.Event.Run_Substitution", "VictoryRoadDeluxe.Event.Run_Match_Won", "VictoryRoadDeluxe.Event.Run_Phase_End", "VictoryRoadDeluxe.Event.Run_Boss_Defeated", "VictoryRoadDeluxe.Event.Run_Shop_Visit", "VictoryRoadDeluxe.Event.Run_Effect_Activated", "VictoryRoadDeluxe.Event.Run_Start", "VictoryRoadDeluxe.Event.Run_Node_Entered", "VictoryRoadDeluxe.Event.Run_Clean_Sheet", "VictoryRoadDeluxe.Event.Run_Big_Win", "VictoryRoadDeluxe.Event.Run_Close_Win", "VictoryRoadDeluxe.Event.Run_Comeback", "VictoryRoadDeluxe.Event.Run_Item_Gained", "VictoryRoadDeluxe.Event.Run_Item_Lost", "VictoryRoadDeluxe.Event.Run_Player_Signed", "VictoryRoadDeluxe.Event.Run_Purchase", "VR.Event.Interval"], many = true, name = { en = "Back to zero", es = "Vuelve a cero" } }
+"per.run" = { takes = ["clean_sheets", "coins", "coins_spent", "empty_slots", "goals", "item_levels", "items", "items_lost", "phases", "spaces", "wins"], name = { en = "Of the run", es = "De la partida" } }
+"per.every" = { takes = "count", name = { en = "Every so many", es = "Cada cuántas" } }
+"per.position" = { takes = ["gk", "df", "mf", "fw"], name = { en = "Position", es = "Posición" } }
+"per.element" = { takes = ["fire", "wind", "mountain", "forest"], name = { en = "Element", es = "Elemento" } }
+"per.team" = { takes = "text", name = { en = "Home team", es = "Equipo de origen" } }
+"per.stars" = { takes = "range", name = { en = "Stars", es = "Estrellas" } }
+"per.place" = { takes = ["field", "bench"], name = { en = "Where they are", es = "Dónde están" } }
+"per.max" = { takes = "count", name = { en = "At most so many count", es = "Cuentan como mucho" } }
+"to" = { takes = ["team"] }
+"to.position" = { takes = ["gk", "df", "mf", "fw"], name = { en = "Position", es = "Posición" } }
+"to.element" = { takes = ["fire", "wind", "mountain", "forest"], name = { en = "Element", es = "Elemento" } }
+"to.team" = { takes = "text", name = { en = "Home team", es = "Equipo de origen" } }
+"to.stars" = { takes = "range", name = { en = "Stars", es = "Estrellas" } }
+"to.place" = { takes = ["field", "bench"], name = { en = "Where he is", es = "Dónde está" } }
+"chance" = { takes = "chance" }
+"matches" = { takes = "count" }
+
+# the names of the words their values are
+[add.effect_values]
+"team" = { en = "the team", es = "todo el equipo" }
+"long_shot" = { en = "long shots", es = "tiros lejanos" }
+"move" = { en = "special moves", es = "supertécnicas" }
+"rival" = { en = "the rival", es = "el rival" }
+"user" = { en = "your team", es = "tu equipo" }
+"common" = { en = "Common", es = "Común" }
+"rare" = { en = "Rare", es = "Rara" }
+"epic" = { en = "Epic", es = "Épica" }
+"legendary" = { en = "Legendary", es = "Legendaria" }
+"gk" = { en = "GK", es = "PR" }
+"df" = { en = "DF", es = "DF" }
+"mf" = { en = "MF", es = "MC" }
+"fw" = { en = "FW", es = "DL" }
+"fire" = { en = "Fire", es = "Fuego" }
+"wind" = { en = "Wind", es = "Viento" }
+"mountain" = { en = "Mountain", es = "Montaña" }
+"forest" = { en = "Forest", es = "Bosque" }
+"shoot" = { en = "Shot", es = "Tiro" }
+"dribble" = { en = "Offence", es = "Regate" }
+"block" = { en = "Defence", es = "Bloqueo" }
+"catch" = { en = "Goalkeeper", es = "Parada" }
+"winning" = { en = "winning", es = "ganando" }
+"left" = { en = "the one on the left", es = "el de la izquierda" }
+"right" = { en = "the one on the right", es = "el de la derecha" }
+"sides" = { en = "those on both sides", es = "los de los dos lados" }
+"all" = { en = "all the others", es = "todos los demás" }
+"kick" = { en = "Kick", es = "Tiro" }
+"control" = { en = "Control", es = "Control" }
+"technique" = { en = "Technique", es = "Técnica" }
+"pressure" = { en = "Pressure", es = "Presión" }
+"physical" = { en = "Physical", es = "Físico" }
+"agility" = { en = "Agility", es = "Agilidad" }
+"intelligence" = { en = "Intelligence", es = "Inteligencia" }
+"coins" = { en = "coins held", es = "monedas que tienes" }
+"coins_spent" = { en = "coins spent", es = "monedas gastadas" }
+"items" = { en = "items held", es = "objetos que llevas" }
+"item_levels" = { en = "levels of your items, added up", es = "niveles de tus objetos, sumados" }
+"items_lost" = { en = "items lost, broken or sold", es = "objetos perdidos, rotos o vendidos" }
+"empty_slots" = { en = "empty item slots", es = "huecos de objeto vacíos" }
+"phases" = { en = "phases reached", es = "fases alcanzadas" }
+"wins" = { en = "matches won", es = "partidos ganados" }
+"goals" = { en = "goals scored", es = "goles marcados" }
+"clean_sheets" = { en = "wins without conceding", es = "victorias sin encajar" }
+"spaces" = { en = "spaces entered", es = "casillas pisadas" }
+"losing" = { en = "losing", es = "perdiendo" }
+"draw" = { en = "level", es = "empate" }
+"small" = { en = "5 vs 5", es = "5 contra 5" }
+"full" = { en = "11 vs 11", es = "11 contra 11" }
+"boss" = { en = "Boss", es = "Jefe" }
+"chest" = { en = "Chest", es = "Cofre" }
+"event" = { en = "Event", es = "Evento" }
+"recruit" = { en = "Recruit", es = "Fichaje" }
+"elite" = { en = "Elite", es = "Élite" }
+"gate" = { en = "Gate", es = "Puerta" }
+"black_market" = { en = "Black market", es = "Mercado negro" }
+"forge" = { en = "Forge", es = "Forja" }
+"altar" = { en = "Altar", es = "Altar" }
+"casino" = { en = "Casino", es = "Casino" }
+"training" = { en = "Training", es = "Entrenamiento" }
+"secret" = { en = "Secret space", es = "Casilla secreta" }
+"trial" = { en = "Challenge", es = "Desafío" }
+"cursed" = { en = "Cursed rival", es = "Rival maldito" }
+"field" = { en = "on the pitch", es = "en el campo" }
+"bench" = { en = "on the bench", es = "en el banquillo" }
+"match" = { en = "the match", es = "el partido" }
+"phase" = { en = "the phase", es = "la fase" }
+"run" = { en = "the whole run", es = "toda la partida" }
+"VR.Event.Goal" = { en = "A goal is scored", es = "Marca tu equipo" }
+"VR.Event.Rival_Goal" = { en = "The rival scores", es = "Marca el rival" }
+"VR.Event.Technique_Performed" = { en = "A special move is used", es = "Se usa una supertécnica" }
+"VR.Event.Block_Won" = { en = "A block is won", es = "Se gana un bloqueo" }
+"VR.Event.Duel_Won" = { en = "A duel is won", es = "Se gana un duelo" }
+"VR.Event.Dribble_Won" = { en = "A dribble is won", es = "Sale bien un regate" }
+"VR.Event.Pass" = { en = "A pass arrives", es = "Llega un pase" }
+"VictoryRoadDeluxe.Event.Run_Substitution" = { en = "A player is substituted", es = "Se hace un cambio" }
+"VictoryRoadDeluxe.Event.Run_Match_Won" = { en = "A match is won", es = "Se gana un partido" }
+"VictoryRoadDeluxe.Event.Run_Phase_End" = { en = "A phase ends", es = "Acaba una fase" }
+"VictoryRoadDeluxe.Event.Run_Boss_Defeated" = { en = "A boss is beaten", es = "Se vence a un jefe" }
+"VictoryRoadDeluxe.Event.Run_Shop_Visit" = { en = "The shop is visited", es = "Se visita la tienda" }
+"VictoryRoadDeluxe.Event.Run_Effect_Activated" = { en = "An effect acts", es = "Actúa un efecto" }
+"VR.Event.Interval" = { en = "Every so many seconds", es = "Cada tantos segundos" }
+"not_winning" = { en = "not winning", es = "sin ir ganando" }
+"not_losing" = { en = "not losing", es = "sin ir perdiendo" }
+"clean_sheet" = { en = "without conceding", es = "sin encajar" }
+"big_win" = { en = "by 3 goals or more", es = "por 3 goles o más" }
+"close_win" = { en = "by one goal", es = "por un gol" }
+"itself" = { en = "this item", es = "este objeto" }
+"random" = { en = "one at random", es = "uno al azar" }
+"VR.Event.Steal" = { en = "The ball is stolen", es = "Se roba el balón" }
+"VR.Event.Save" = { en = "Your keeper saves", es = "Para tu portero" }
+"VR.Event.Foul_Suffered" = { en = "A foul is suffered", es = "Se recibe una falta" }
+"VR.Event.Duel_Lost" = { en = "A duel is lost", es = "Se pierde un duelo" }
+"VR.Event.Half_Start" = { en = "A half starts", es = "Empieza una parte" }
+"VictoryRoadDeluxe.Event.Run_Start" = { en = "The run starts (coaches only)", es = "Empieza la partida (solo entrenadores)" }
+"VictoryRoadDeluxe.Event.Run_Node_Entered" = { en = "A space is entered", es = "Se entra en una casilla" }
+"VictoryRoadDeluxe.Event.Run_Clean_Sheet" = { en = "A match is won without conceding", es = "Se gana sin encajar" }
+"VictoryRoadDeluxe.Event.Run_Big_Win" = { en = "A match is won by 3 or more", es = "Se gana por 3 goles o más" }
+"VictoryRoadDeluxe.Event.Run_Close_Win" = { en = "A match is won by one goal", es = "Se gana por un solo gol" }
+"VictoryRoadDeluxe.Event.Run_Comeback" = { en = "A match is won after being behind", es = "Se gana un partido remontando" }
+"VictoryRoadDeluxe.Event.Run_Item_Gained" = { en = "An item is obtained", es = "Se consigue un objeto" }
+"VictoryRoadDeluxe.Event.Run_Item_Lost" = { en = "An item is lost", es = "Se pierde un objeto" }
+"VictoryRoadDeluxe.Event.Run_Player_Signed" = { en = "A player is signed", es = "Se ficha a un jugador" }
+"VictoryRoadDeluxe.Event.Run_Purchase" = { en = "Something is bought", es = "Se compra algo" }

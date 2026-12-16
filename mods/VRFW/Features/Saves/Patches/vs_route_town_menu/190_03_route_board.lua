@@ -14,7 +14,8 @@ do -- no main-chunk local of the merged board script (its 200-local limit)
   local RW = VRFW.route_walk
   RW.FIELD_MODE = "VRFW.route_walk"
   RW.CMD = {
-    WALK = 2290201728,   -- (node index) -> map | 0, "x,y,z,facing", "x,z,radius", "hour", …, enter
+    WALK = 2290201728,   -- (node index) -> map | 0, "x,y,z,facing" | "", "x,z,radius", "hour", …, enter
+    MAP_ENTRY = 1178626490,    -- (map) -> x, y, z, facing: the map's usual place (VRFW.Map.Walk)
     ENTER = 3839029809,           -- (key, walker, map) -> ok, code
     LEAVE = 3323114127,           -- () -> true
     MAP_JUMP = 664962748,                          -- CMND_RESERVE_MAP_JUMP (map, x, y, z, facing, …, force)
@@ -52,6 +53,9 @@ do -- no main-chunk local of the merged board script (its 200-local limit)
       return nil
     end
     local e, p = VRFW.route_nodes.csv(entry), VRFW.route_nodes.csv(point)
+    if #e == 0 then -- the node names no arrival: the map's own
+      e = {VRFW.host.command(RW.CMD.MAP_ENTRY, map)}
+    end
     if #e < 4 or #p < 3 then
       return nil
     end
@@ -61,7 +65,7 @@ do -- no main-chunk local of the merged board script (its 200-local limit)
 
   -- Accept on board piece index `piece`: walks into its node's map; true when the walk started (the board closes).
   function RW.enter(piece)
-    local ok, slot = funcLuaCommand(126049514, piece, 6)
+    local ok, slot = funcLuaCommand(VRFW.commands.PIECE_INFO, piece, 6)
     if not ok or VRFW.route_nodes == nil then
       return false
     end

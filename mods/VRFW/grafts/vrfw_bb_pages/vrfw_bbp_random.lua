@@ -7,8 +7,8 @@
 VRFW.battle_bay_pages.random = {
   OWNER = "VRFW.battle_bay_pages.random",
   PREVIEW = @crc:CMND_VRFW_BB_RANDOM_PREVIEW@,
-  CARDS = {[true] = 3003299608 --[[team00_01_chara_card_left]], [false] = 3825623416 --[[team00_01_chara_card_right]]},
-  TACTICS = {[true] = 2312417854 --[[soccer08_12_tactics_cmd_left]], [false] = 909193856 --[[soccer08_12_tactics_cmd_right]]},
+  CARDS = {[true] = @crc:team00_01_chara_card_left@, [false] = @crc:team00_01_chara_card_right@},
+  TACTICS = {[true] = @crc:soccer08_12_tactics_cmd_left@, [false] = @crc:soccer08_12_tactics_cmd_right@},
   -- the pitch places of the panel and the card size the retail UpdateFormation fills them with (small)
   PITCH = 11, SIZE = 2,
   -- frames a late face texture load is looked after once the cards turned to «?» cards

@@ -1,0 +1,25 @@
+type = "VRFW.Game.Code"
+
+# Missing tiles of the equip pickers (logic Scripts/picker_missing.lua, docs/framework/emblem-grid.md «Missing items»):
+# the rows of the items the player does not have yet, made at the picker's list rebuild (VRFW.EquipPickerListBuilt).
+
+# (kind) -> the first missing row handle: from the next rebuild on, the list of picker `kind` ("kit", "emblem") holds the
+# items of its album the player lacks; "" ends it (0). The album comes from the export PickerMissing.Album.
+[[VRFW.Command]]
+name = "CMND_VRFW_PICKER_MISSING"
+handler = "PickerMissing.Show"
+
+# (all, series type...): the series the list's next rebuild allows (all = true: every series)
+[[VRFW.Command]]
+name = "CMND_VRFW_PICKER_MISSING_SERIES"
+handler = "PickerMissing.Series"
+
+# (handle) -> the item id of a missing row, 0 for any other handle
+[[VRFW.Command]]
+name = "CMND_VRFW_PICKER_MISSING_ITEM"
+handler = "PickerMissing.Item"
+
+# () -> the missing rows of the list's last rebuild
+[[VRFW.Command]]
+name = "CMND_VRFW_PICKER_MISSING_ROWS"
+handler = "PickerMissing.Rows"

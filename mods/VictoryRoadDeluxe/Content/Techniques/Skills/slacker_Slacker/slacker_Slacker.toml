@@ -1,0 +1,49 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Slacker"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff18"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Slacker",
+  es = "Vagancia",
+  fr = "Paresse",
+  de = "Faulenzer",
+  it = "Pigrizia",
+  pt = "Preguiça",
+  ja = "なまけもの",
+  zh_hans = "偷懒",
+  zh_hant = "偷懶",
+}
+description = {
+  en = "This player gets no EXP from matches; his teammates get 10% more instead.",
+  es = "Este jugador no gana experiencia en los partidos; a cambio, sus compañeros ganan un 10 % más.",
+  fr = "Ce joueur ne gagne pas d'EXP en match ; ses coéquipiers en gagnent 10 % de plus à la place.",
+  de = "Dieser Spieler bekommt in Spielen keine EP; dafür bekommen seine Mitspieler 10 % mehr.",
+  it = "Questo giocatore non ottiene EXP nelle partite; in cambio i suoi compagni ne ottengono il 10% in più.",
+  pt = "Este jogador não ganha EXP nas partidas; em troca, os seus companheiros ganham 10% a mais.",
+  ja = "試合の経験値を得られないが、味方の経験値が１０％アップ",
+  zh_hans = "自己在比赛中得不到经验值，队友的经验值提升10%",
+  zh_hant = "自己在比賽中得不到經驗值，隊友的經驗值提升10%",
+}
+
+# «Vagancia» (the 3DS book: his EXP is shared among the others). His team's players of the match result get +10 % EXP
+# while a carrier is on the pitch (one copy, however many carry it: team_carries); the carrier gets -110 %, so with
+# that +10 % he ends at 0 (exp_gain never goes below 0, rules.md §3.14). With ten teammates the +10 % each is about
+# the EXP he gives up.
+[[add.rule]]
+id = "talent_slacker_share"
+on = "VR.Event.Experience_Gain"
+when = { team_carries = ["VictoryRoadDeluxe.Technique.Slacker"] }
+do = { exp_percent = 10 }
+
+[[add.rule]]
+id = "talent_slacker_own"
+on = "VR.Event.Experience_Gain"
+do = { exp_percent = -110 }

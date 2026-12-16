@@ -47,7 +47,7 @@ local WORN_SET_STATE = "VRFW.team_loadout.worn_set"
 
 -- The address of the squad in use: the team set the players wear (a lineup shows it, else the active one), else the
 -- party's active squad; nil when none.
-local function squad_in_use(party, data, L)
+local function squad_in_use(party)
   local ok, worn = pcall(VRFW.state.get, WORN_SET_STATE)
   worn = ok and tonumber(worn) or -1
   if worn >= 0 then
@@ -55,8 +55,7 @@ local function squad_in_use(party, data, L)
     if squad ~= nil then return squad end
   end
   local active = VRFW.squads.active(party)
-  if active ~= nil and active < L.set_count then return data + active * L.set_size end
-  return nil
+  return active ~= nil and VRFW.squads.squad(active, party) or nil
 end
 
 --- Advanced: { [saved handle] = place } of every card in the save's squads: the place in the squad in use (the team
@@ -68,7 +67,7 @@ function M.squads()
   if party == nil or L == nil then return nil, why or "no party block" end
   local data = Memory.read_pointer(party + L.sets)
   if not Memory.is_pointer(data) then return nil, "no team sets" end
-  local in_use = squad_in_use(party, data, L)
+  local in_use = squad_in_use(party)
   local out = {}
   if in_use ~= nil then add_squad(out, in_use, false) end
   local others = {}
@@ -91,10 +90,10 @@ function M.active_changed()
   local party = VRFW.squads.party()
   local L = VRFW.squads.layout()
   if party == nil or L == nil then return false end
-  local data = Memory.read_pointer(party + L.sets)
   local active = VRFW.squads.active(party)
-  if not Memory.is_pointer(data) or active == nil or active >= L.set_count then return false end
-  local first = data + active * L.set_size + PLAYING_TEAM * L.team_size + L.members
+  local squad = active ~= nil and VRFW.squads.squad(active, party) or nil
+  if squad == nil then return false end
+  local first = squad + PLAYING_TEAM * L.team_size + L.members
   local handles = Memory.read_array("u32", first + L.member_handle, L.member_count, L.member_size)
   local positions = Memory.read_array("u8", first + L.member_position, L.member_count, L.member_size)
   if type(handles) ~= "table" or type(positions) ~= "table" then return false end

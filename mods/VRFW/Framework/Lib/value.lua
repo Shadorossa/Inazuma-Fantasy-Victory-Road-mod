@@ -34,6 +34,26 @@ function value.boolean(v, default)
   return v == true
 end
 
+--- VRFW.value.percent(v, default): the share of a percentage written as text ("85%" = 0.85, "+15%" = 0.15); a number is
+--- that share already; default when v is neither. Call: at load or in a handler.
+function value.percent(v, default)
+  local n = type(v) == "string" and tonumber(v:match("^%s*([%+%-]?[%d%.]+)%s*%%%s*$")) or nil
+  if n ~= nil then
+    return n / 100
+  end
+  return value.number(v, default)
+end
+
+--- VRFW.value.factor(v, default): what a change in percent multiplies by ("+15%" = 1.15, "-5%" = 0.95); default when v
+--- is no percentage. Call: at load or in a handler.
+function value.factor(v, default)
+  local n = type(v) == "string" and tonumber(v:match("^%s*([%+%-]?[%d%.]+)%s*%%%s*$")) or nil
+  if n == nil then
+    return default
+  end
+  return (100 + n) / 100
+end
+
 --- VRFW.value.list(v, default): v when it is a list, else default. Call: at load or in a handler.
 function value.list(v, default)
   if v == nil then

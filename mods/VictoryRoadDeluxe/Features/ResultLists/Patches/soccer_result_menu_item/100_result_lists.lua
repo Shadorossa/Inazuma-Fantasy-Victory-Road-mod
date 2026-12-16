@@ -17,7 +17,7 @@ if VRFW.host ~= nil then
   local ENTRY_CELL = 3497892782       -- (list, entry) -> the entry's cell instance
   local NAME_POP_REFRESH = 588955388  -- (name pop, instance, false): redraws the name pop
   local CURSOR_TRACE, NAME_POP_TRACE = 4078507330, 3123740017   -- the cell's two cursor locators (cursor, name pop)
-  local OPEN_ANIME_GROUP = 2547932707 -- the anime group of the cell's «Open»
+  local OPEN_ANIME_GROUP = VRFW.name_ids.pack -- the anime group of the cell's «Open»
 
   local ATLAS_PATH = "#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/<LG>/victoryroaddeluxe_result_lists.g4tx"
   local ATLAS = N[ATLAS_PATH]
@@ -153,7 +153,7 @@ if VRFW.host ~= nil then
     M(C.UPDATE_TEXT_PLATE, def.pop, 0, POP_TEXT)
     local shift, column = 0, entry % LINE
     if (def.column == 0 and column == 0) or (def.column == 1 and column == LINE - 1) then
-      local width = tonumber(M(C.GET_MENU_TEXT_RECT_SIZE, def.pop, 0, POP_TEXT, name)) or 0
+      local width = VRFW.text_fold.measure(def.pop, 0, POP_TEXT, name) or 0
       shift = (def.column == 0 and 1 or -1) * width / NAME_POP_SHIFT
     end
     M(C.NODE_POSITION, def.pop, 0, POP_OFFSET, 0, shift)

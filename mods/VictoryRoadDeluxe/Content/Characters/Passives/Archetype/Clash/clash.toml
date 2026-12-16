@@ -1,0 +1,49 @@
+type = "VRFW.Character.Archetype"
+# «Choque»: the team that wins by its strength.
+
+[[add]]
+id = "Clash"
+label = {
+  en = "Clash",
+  es = "Choque",
+  fr = "Choc",
+  de = "Wucht",
+  it = "Scontro",
+  pt = "Choque",
+  ja = "クラッシュ",
+  zh_hans = "冲撞",
+  zh_hant = "衝撞",
+}
+description = {
+  en = "For players who love the Rough Attack: win the ball by force\nand wear the rival down with strength.",
+  es = "Para quien busca el ataque duro: gana el balón por la fuerza\ny desgasta al rival a base de físico.",
+  fr = "Pour ceux qui aiment l'attaque brutale : gagnez le ballon en force\net usez l'adversaire par le physique.",
+  de = "Für Freunde des rauen Angriffs: Erobere den Ball mit Wucht\nund zermürbe den Gegner mit Körperkraft.",
+  it = "Per chi ama l'attacco impetuoso: conquista palla di forza\ne logora il rivale con il fisico.",
+  pt = "Para quem gosta do Ataque Bruto: ganhe a bola na força\ne desgaste o rival com o físico.",
+  ja = "ラフアタックで押すチーム。\n力でボールを奪い、フィジカルで相手を消耗させる。",
+  zh_hans = "擅长粗野进攻的队伍。\n用力量夺球，以身体消耗对手。",
+  zh_hant = "擅長粗野進攻的隊伍。\n用力量奪球，以身體消耗對手。",
+}
+up = [
+  { charge = "+1", on = { event = "VR.Event.Hard_Attack_Won", by = "team" } },
+  { charge = "+1", on = { event = "VR.Event.Hard_Block_Won", by = "team" } },
+]
+down = { charge = "-1", on = { event = "VR.Event.Hard_Attack_Lost", by = "team" } }
+per_level = { physical = "+5%", to = "team" }
+
+[add.passive.Speed]
+effects = { move_speed = "+8%", on = "VR.Event.Hard_Attack_Won", stack = { max = 1, seconds = 10 } }
+icon = "icon_teambuff30"
+
+[add.passive.Stamina]
+effects = { stamina_now = "+5%", on = "VR.Event.Hard_Block_Won" }
+icon = "icon_teambuff18"
+
+[add.passive.Techniques]
+effects = { block_and_dribble_power = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Clash" } }
+icon = "icon_teambuff30"
+
+[add.passive.Tension]
+effects = { tension = "+8", on = "VR.Event.Hard_Attack_Won" }
+icon = "icon_teambuff38"

@@ -39,7 +39,7 @@ effects = { technique_power = "+15%", if = { not = { on_pitch = { who = "anyone"
 [[add]]
 id = "te_whs00810"
 technique = "VR.Technique.Supernova"
-effects = { technique_power = "+18%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+18%", if = { goals = { behind = 2 } } }
 
 [[add]]
 id = "te_whs00380"
@@ -107,7 +107,7 @@ effects = { technique_power = "+12%", if = { zone = "rival_box" } }
 [[add]]
 id = "te_whs02340"
 technique = ["VR.Technique.I_Am_The_Almighty", "VR.Technique.I_Am_The_Almighty_Miximax"]
-effects = { technique_power = "+18%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+18%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whs03120"
@@ -148,7 +148,7 @@ effects = { technique_power = "+15%", if = { score = "winning" } }
 [[add]]
 id = "te_whs10160"
 technique = "VR.Technique.Meteoric_Fire_Tornado_V"
-effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { ahead = 2 } } }
 
 # Tiro rasante (rhs10050)
 [[add]]
@@ -183,13 +183,13 @@ effects = { technique_power = "+12%", if = { half = 2, third = "last" } }
 [[add]]
 id = "te_rhs10020"
 technique = "VR.Technique.Curve_Shot"
-effects = { technique_power = "+12%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { ahead = 2 } } }
 
 # Chut granada (whs00070)
 [[add]]
 id = "te_whs00070"
 technique = "VR.Technique.Grenade_Shot"
-effects = { technique_power = "+12%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { behind = 2 } } }
 
 # Cabezazo cohete (whs01530)
 [[add]]
@@ -437,7 +437,7 @@ effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 
 [[add]]
 id = "te_whs00190"
 technique = "VR.Technique.Spiral_Shot"
-effects = { technique_power = "+15%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { behind = 2 } } }
 
 # Pingüino espacial (whs00820)
 [[add]]
@@ -760,12 +760,12 @@ effects = { technique_power = "+12%", if = { zone = "outside_rival_box" } }
 [[add]]
 id = "te_whs02180"
 technique = ["VR.Technique.Great_Blaster", "VR.Technique.Great_Blaster_Miximax"]
-effects = { tension_cost = "-20%", if = { score = "winning_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whs03080"
 technique = "VR.Technique.Cannonball"
-effects = { tension_cost = "-20%", if = { score = "losing_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { behind = 2 } } }
 
 [[add]]
 id = "te_whs00670_family"
@@ -1305,12 +1305,12 @@ effects = { technique_power = "+15%", if = { uses = { is = 0, per = "half" } } }
 [[add]]
 id = "te_whs02370"
 technique = "VR.Technique.Athenian_Assault"
-effects = { technique_power = "+10%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+10%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whs02380"
 technique = "VR.Technique.Crimson_Prison"
-effects = { technique_power = "+10%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+10%", if = { goals = { behind = 2 } } }
 
 # Asalto mortal (whs02410)
 [[add]]

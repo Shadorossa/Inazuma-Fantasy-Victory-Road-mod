@@ -20,8 +20,8 @@ VRFW.battle_bay_pages = {
   SUBWIN = @crc:sub_window@ --[[sub_window]],
   LOCK = @crc:mainmenu90_30_lock_icon@ --[[mainmenu90_30_lock_icon]],
   PANEL_PITCH = {
-    [3003299608 --[[team00_01_chara_card_left]]] = 1324325467 --[[vs01_46_enjoy_team_select_formation_frame_left]],
-    [3825623416 --[[team00_01_chara_card_right]]] = 187604095 --[[vs01_46_enjoy_team_select_formation_frame_right]],
+    [@crc:team00_01_chara_card_left@] = @crc:vs01_46_enjoy_team_select_formation_frame_left@,
+    [@crc:team00_01_chara_card_right@] = @crc:vs01_46_enjoy_team_select_formation_frame_right@,
   },
   GET_PRIO = @crc:CMND_GET_DRAW_PRIORITY@,
   SET_PRIO = @crc:CMND_SET_DRAW_PRIORITY@,
@@ -399,7 +399,7 @@ end
 function VRFW.battle_bay_pages.release_spares()
   local B = VRFW.battle_bay_pages
   for i in pairs(B.spares) do
-    VRFW.host.menu_command(4176779611 --[[reset icon]], B.GRID, i, B.PRE_KEY)
+    VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, B.GRID, i, B.PRE_KEY)
   end
   B.spares = {}
 end
@@ -417,12 +417,12 @@ local function restore_marks(i)
       return (a[3] == true or a[4] == true) and "P" or "c"
     end
   end
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 3808539401 --[[_pos_enjoy_list01_p1]], false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 2047402675 --[[_pos_enjoy_list01_p2]], false, i)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.GRID, 2291119251 --[[_enjoy_list_p2_base02]], false, i)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.GRID, 100709232 --[[_enjoy_list_p1_base02]], false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 1061671357, false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 2790162439, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, @crc:_pos_enjoy_list01_p1@, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, @crc:_pos_enjoy_list01_p2@, false, i)
+  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.GRID, @crc:_enjoy_list_p2_base02@, false, i)
+  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.GRID, @crc:_enjoy_list_p1_base02@, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, @crc:_pos_1p01@, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, @crc:_pos_1p02@, false, i)
   return "f"
 end
 
@@ -441,7 +441,7 @@ function VRFW.battle_bay_pages.show_nodes(only)
     if only ~= nil and not only[i] then
       t[#t + 1] = "="
     elseif B.hidden_slots[i] ~= true then
-      funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, B.EMBLEM_NODE, true, i)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, B.EMBLEM_NODE, true, i)
       t[#t + 1] = VRFW.battle_bay_pages.restore_marks(i)
     else
       t[#t + 1] = "-"
@@ -619,13 +619,13 @@ function VRFW.battle_bay_pages.redraw(turn)
       end
       if show and not same then
         changed[i] = true
-        funcLuaMenuCommand(801406373, B.GRID, i, 643056375 --[[gray_out]], 1, 1, 1)
+        funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, B.GRID, i, @crc:gray_out@, 1, 1, 1)
         local kept = not turn and B.crests_kept == true and was and B.drawn[i] == team
         if (not turn or B.hidden_slots[i] == true) and not kept then
-          funcLuaMenuCommand(4176779611 --[[reset icon]], B.GRID, i, B.EMBLEM_TEX)
+          funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, B.GRID, i, B.EMBLEM_TEX)
         end
         SetupEmblemIcon(i, team, unlocked == true, check == true)
-        funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, B.EMBLEM_NODE, not turn, i)
+        funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, B.EMBLEM_NODE, not turn, i)
         if not turn then
           VRFW.battle_bay_pages.restore_marks(i)
         end
@@ -675,8 +675,8 @@ end
 function VRFW.battle_bay_pages.hint_off()
   local B = VRFW.battle_bay_pages
   if B.hint_lock ~= nil then
-    funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, false, B.hint_lock)
-    funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, false, B.hint_lock)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, false, B.hint_lock)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, false, B.hint_lock)
   end
   B.hint_lock = nil
   B.hint_key = nil
@@ -691,8 +691,8 @@ function VRFW.battle_bay_pages.guides_off(keep)
   end
   for k = 0, n - 1 do
     if k ~= keep then
-      funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, false, k)
-      funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, false, k)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, false, k)
+      funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, false, k)
     end
   end
 end
@@ -735,8 +735,8 @@ function VRFW.battle_bay_pages.hint()
   s = s:gsub("{chain}", function() return chain end)
   funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, B.LOCK, B.TEXT, s, lock)
   funcLuaMenuCommand(@crc:CMND_UPDATE_TEXT_PLATE@, B.LOCK, lock, B.TEXT)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, true, lock)
-  funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, true, lock)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, true, lock)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, true, lock)
   B.hint_lock = lock
   B.hint_key = key
 end
@@ -819,7 +819,7 @@ function VRFW.battle_bay_pages.turn(d, mode)
     VRFW.battle_bay_pages.load_info()   -- the categories of the new season (their count / names may differ)
     B.cat_cursor = {}
   end
-  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, 2500047763 --[[sy0005]])
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0005@)
   VRFW.battle_bay_pages.preload(string.format("s%d c%d p%d", B.season, B.cat, B.page))
   -- the cursor stays on its slot (a category turn: the slot left on that category), or the last filled one on a short page
   local to = cursor
@@ -832,8 +832,8 @@ function VRFW.battle_bay_pages.turn(d, mode)
   end
   if type(to) == "number" and to ~= cursor then
     local n = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, B.GRID) or 0
-    funcLuaMenuCommand(1778826357, B.GRID, to, true)
-    funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, B.GRID, 3313461902 --[[cursor]], to, n)
+    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, B.GRID, to, true)
+    funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, B.GRID, @crc:cursor@, to, n)
   end
   VRFW.battle_bay_pages.draw()
   VRFW.battle_bay_pages.log(string.format("turn mode %d %+d -> season %d/%d category %d/%d page %d/%d cursor %s 1P slot %s", mode, d,

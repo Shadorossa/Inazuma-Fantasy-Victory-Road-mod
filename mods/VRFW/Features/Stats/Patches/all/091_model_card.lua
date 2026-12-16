@@ -18,7 +18,7 @@ if VRFW.model_card == nil then
     OBJECT_OF = 117654406,         -- funcLuaCommand (model handle) -> ok, the character's scene object (0 = not live)
     IS_PLAYING = VRFW.commands.GET_IS_PLAY_MOTION,     -- funcLuaCommand (object, clip) -> the clip plays
     TO_MODEL = VRFW.commands.PARAM_TO_CHARA,          -- funcLuaCommand (chara_param) -> chara
-    TURN_CONTROL = 1195674914,     -- (layer, idx, on): the right stick turns the model
+    TURN_CONTROL = VRFW.commands.MODEL_TURN,     -- (layer, idx, on): the right stick turns the model
     ROT = 2463117189,              -- (layer, idx, rx, ry, rz)
   }
   local SETTLE, MAX_FRAMES, FREE_FRAMES = 2, 180, 2

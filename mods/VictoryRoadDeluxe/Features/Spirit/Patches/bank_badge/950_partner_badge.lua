@@ -1,14 +1,12 @@
--- The Mix pairs on the player bank's cards (Scripts/partner_lock.lua, Menus/partner_badge.toml): the partner's locked set wears its system's plate (on a player's set grid only that set's card; on the full bank his card only when the pair locks his own card, owner 2026-12-02), and in the team dock's bank a card of a pair wears its system's status badge on the card corner. On a player's set grid (VRFW.bank_set_grid) the corner is the set's own: only a set that is a miximax / change build wears its system's badge, his own card none (owner 2026-12-02). Definitions only at load.
+-- The Mix pairs on the player bank's cards (Scripts/partner_lock.lua, Menus/partner_badge.toml): a partner's locked set wears its system's plate (on a player's set grid only that set's card; on the full bank his card only when the pair locks his own card: the change mode, owner 2026-12-02), and in the team dock's bank a card wears a status badge on the card corner. On a player's set grid (VRFW.bank_set_grid) the corner is the set's own: a set a pair locks (its player is the partner, owner 2026-12-15) and a miximax / change build wear their system's badge, any other set the badge of the move on its own Mix slot, his own card none (owner 2026-12-02). On the full bank his card wears the badge of his Mix slot now, never a miximax one: a miximax belongs to his sets (owner 2026-12-15). Definitions only at load.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.partner_badge = type(VictoryRoadDeluxe.partner_badge) == "table" and VictoryRoadDeluxe.partner_badge or {}
 local stem = VRFW.host.stem()
 if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
-  local Badge = { map = nil, missed = false, uses = nil, uses_missed = false, statuses = {}, systems = {}, cornered = {},
-    logged = {} }
+  local Badge = { map = nil, missed = false, statuses = {}, systems = {}, cornered = {}, logged = {} }
   VictoryRoadDeluxe.partner_badge[stem] = Badge
   local ID = "VictoryRoadDeluxe.partner_badge"
-  local USES = VRFW.commands.VICTORYROADDELUXE_PARTNER_USES        -- () -> { { card, status, order, isPartner, system, statusInTeam }, ... }
-  local MIX_BADGE = VRFW.commands.VICTORYROADDELUXE_MIX_BADGE      -- (card) -> status, statusInTeam
+  local MIX_BADGE = VRFW.commands.VICTORYROADDELUXE_MIX_BADGE      -- (card[, move]) -> status, statusInTeam
   local SYSTEM_BADGE = VRFW.commands.VICTORYROADDELUXE_SYSTEM_BADGE -- (system) -> status, statusInTeam
   local CARD = VRFW.crc32("team00_01_chara_card_for_list")             -- the bank's list cards
   local PLATE = VRFW.crc32("victoryroaddeluxe_partner_badge")          -- the plate layer
@@ -27,23 +25,8 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
 
   local log = VRFW.logger.new("VictoryRoadDeluxe partner badge")
 
-  -- A list command's rows by card, each row read by `row_of`; nil while the command does not answer yet.
-  local function rows_by_card(command, row_of)
-    local list = VRFW.host.command(command)
-    if type(list) ~= "table" then
-      return nil
-    end
-    local map = {}
-    for _, e in pairs(list) do
-      if type(e) == "table" and type(e[1]) == "number" and e[1] ~= 0 then
-        map[e[1]] = row_of(e)
-      end
-    end
-    return map
-  end
-
-  -- card -> { base, sprite, text_id, text, set } of every locked partner (`set`: the build slot of his card the pair
-  -- locks, 0 = his own card; asked again from Step until it answers)
+  -- card -> { [set] = lock } of every locked partner set (VictoryRoadDeluxe.partner_locks.read; asked again from Step
+  -- until it answers)
   local function locks()
     if Badge.map == nil then
       Badge.map = VictoryRoadDeluxe.partner_locks.read()
@@ -52,55 +35,51 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     return Badge.map
   end
 
-  -- card -> { status, status_team } of every card of a stored pair, base or partner (asked again from Step until it answers)
-  local function uses()
-    if Badge.uses == nil then
-      Badge.uses = rows_by_card(USES, function(e)
-        return { status = type(e[2]) == "number" and e[2] or 0, status_team = type(e[6]) == "number" and e[6] or 0 }
-      end)
-      Badge.uses_missed = Badge.uses == nil
-    end
-    return Badge.uses
-  end
-
-  -- The status badge of a card: from a stored pair, else from the system of his Mix slot move (0, 0 = none).
+  -- The status badge of a card on the full bank: the one of the move on his Mix slot now (a miximax one never, Lock.MixBadge)
+  -- (0, 0 = none).
   local function status_of(card)
     if type(card) ~= "number" or card == 0 then
       return 0, 0
     end
     local known = Badge.statuses[card]
-    if known ~= nil then
-      return known[1], known[2]
-    end
-    local map = uses()
-    if map == nil then
-      return 0, 0
-    end
-    local status, status_team = 0, 0
-    if map[card] ~= nil then
-      status, status_team = map[card].status, map[card].status_team
-    else
+    if known == nil then
       local s, t = VRFW.host.command(MIX_BADGE, card)
-      status, status_team = type(s) == "number" and s or 0, type(t) == "number" and t or 0
+      known = { type(s) == "number" and s or 0, type(t) == "number" and t or 0 }
+      Badge.statuses[card] = known
     end
-    Badge.statuses[card] = { status, status_team }
-    return status, status_team
+    return known[1], known[2]
   end
 
-  -- The status badge of a set card of the set grid, from the set alone: a miximax / change build wears its system's
-  -- badge (its in-team form while a team plays the set); his own card, a plain set and «+» wear none (0, 0, false).
-  local function set_status(entry)
+  -- The status badge of a set card of the set grid, from the set alone (its in-team form while a team plays the set): a
+  -- set locked by a pair (`lock`, lock_on) wears the pair's system badge (the partner's side, as the base's set does), a
+  -- miximax / change build wears its system's badge, any other set the badge of the move on its own Mix slot (read from
+  -- the set, never from what the card wears now); his own card, a set with an empty Mix slot and «+» wear none
+  -- (0, 0, false).
+  local function set_status(entry, card, lock)
     local set = entry.set
-    if set == nil or not set.locked or type(set.kind) ~= "string" then
+    if set == nil then
       return 0, 0, false
     end
-    local known = Badge.systems[set.kind]
-    if known == nil then
-      local s, t = VRFW.host.command(SYSTEM_BADGE, set.kind)
-      known = { type(s) == "number" and s or 0, type(t) == "number" and t or 0 }
-      Badge.systems[set.kind] = known
+    local in_team = set.teams ~= nil and #set.teams > 0
+    if lock ~= nil and lock.status ~= 0 then
+      return lock.status, lock.status_team, in_team
     end
-    return known[1], known[2], set.teams ~= nil and #set.teams > 0
+    if set.locked and type(set.kind) == "string" then
+      local known = Badge.systems[set.kind]
+      if known == nil then
+        local s, t = VRFW.host.command(SYSTEM_BADGE, set.kind)
+        known = { type(s) == "number" and s or 0, type(t) == "number" and t or 0 }
+        Badge.systems[set.kind] = known
+      end
+      return known[1], known[2], in_team
+    end
+    local Builds = VictoryRoadDeluxe.card_builds
+    local build = Builds ~= nil and Builds.build(entry.handle, set.slot) or nil
+    if build == nil or build.mix == 0 then
+      return 0, 0, false
+    end
+    local s, t = VRFW.host.command(MIX_BADGE, card, build.mix)
+    return type(s) == "number" and s or 0, type(t) == "number" and t or 0, in_team
   end
 
   local function word(e)
@@ -116,25 +95,19 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     return nil
   end
 
-  -- The lock of `card` drawn on the card of set grid entry `entry` (nil on the full bank): the lock belongs to the set the
+  -- The lock of `card` drawn on the card of set grid entry `entry` (nil on the full bank): a lock belongs to the set the
   -- pair was made with (owner 2026-12-02), so only that set's card wears it; his own card on the grid never wears a mark
-  -- (owner 2026-12-02), his card on the full bank only when the pair still locks his own card. nil = no plate.
+  -- (owner 2026-12-02), his card on the full bank only when a pair locks his own card (the change mode). nil = no plate.
   local function lock_on(card, entry)
-    local map = type(card) == "number" and card ~= 0 and locks() or nil
-    local e = map ~= nil and map[card] or nil
-    if e == nil then
+    if entry ~= nil and entry.base == true then
       return nil
     end
-    if e.set == 0 then
-      return entry == nil and e or nil
-    end
-    return entry ~= nil and entry.set ~= nil and entry.set.slot == e.set and e or nil
+    return VictoryRoadDeluxe.partner_locks.of(locks(), card, entry)
   end
 
-  -- The plate on list card `instance` (set grid entry `entry`, nil on the full bank): hidden for a free card, a card of
-  -- another set or a system without a plate.
-  local function paint_plate(instance, card, entry)
-    local e = lock_on(card, entry)
+  -- The plate of lock `e` (lock_on) on list card `instance`: hidden for a free card, a card of another set (nil) or a
+  -- system without a plate.
+  local function paint_plate(instance, card, e)
     local shown = e ~= nil and e.sprite ~= 0
     if shown then
       VRFW.host.try_menu_command(SPRITE_SWAP, PLATE, PLATE_SHEET, e.sprite, PLATE_SLOT, 0, instance)
@@ -174,23 +147,20 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
   -- Every answer asked again (a pair undone in this bank: the caller draws the cards again; the painted corners stay
   -- known so the redraw clears the ones that no longer hold).
   function Badge.forget()
-    Badge.map, Badge.missed, Badge.uses, Badge.uses_missed = nil, false, nil, false
+    Badge.map, Badge.missed = nil, false
     Badge.statuses, Badge.systems, Badge.logged = {}, {}, {}
   end
   VRFW.host.on(stem, "OnInit", { id = ID .. ".init", phase = "before", fn = function()
     Badge.forget()
     Badge.cornered = {}
   end })
-  -- A list drawn before the locks or the pairs were answered is drawn again once they are; a filtered set grid is
-  -- drawn again through the grid (the game's UpdateList would rebuild the full bank and end the filter).
-  -- frame-calls: asks the uses and locks only while a list was drawn before they answered; idle frames call nothing
+  -- A list drawn before the locks were answered is drawn again once they are; a filtered set grid is drawn again
+  -- through the grid (the game's UpdateList would rebuild the full bank and end the filter).
+  -- frame-calls: asks the locks only while a list was drawn before they answered; idle frames call nothing
   VRFW.host.on(stem, "Step", { id = ID .. ".retry", phase = "after", fn = function()
     local redraw = false
-    if Badge.uses_missed and uses() ~= nil then
-      Badge.statuses, redraw = {}, true
-    end
     if Badge.missed and locks() ~= nil then
-      redraw = redraw or next(Badge.map) ~= nil
+      redraw = next(Badge.map) ~= nil
     end
     if not redraw then
       return
@@ -208,10 +178,11 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     end
     local grid = VRFW.bank_set_grid
     local entry = grid ~= nil and grid.card_at(instance) or nil
-    paint_plate(instance, card, entry)
+    local lock = lock_on(card, entry)
+    paint_plate(instance, card, lock)
     if corners then
       if entry ~= nil then
-        Badge.paint_corner(instance, card, set_status(entry))
+        Badge.paint_corner(instance, card, set_status(entry, card, lock))
       else
         Badge.paint_corner(instance, card, status_of(card))
       end

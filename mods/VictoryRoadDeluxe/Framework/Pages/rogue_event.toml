@@ -1,0 +1,460 @@
+# The form of an event of INAROGUE: its options, what they need, cost and give.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Event"
+
+[add.field.title]
+label = {
+  en = "Title",
+  es = "Título",
+}
+
+[add.field.text]
+label = {
+  en = "What happens",
+  es = "Qué pasa",
+}
+
+[add.field.weight]
+label = {
+  en = "How often it comes out",
+  es = "Con qué frecuencia sale",
+}
+help = {
+  en = "Against the other events. 0: only another event leads to it.",
+  es = "Frente a los demás eventos. 0: solo se llega desde otro evento.",
+}
+
+[add.field.from_stage]
+label = {
+  en = "From phase",
+  es = "Desde la fase",
+}
+
+[add.field.spaces]
+label = {
+  en = "Spaces that open it (ids)",
+  es = "Casillas que lo abren (ids)",
+}
+help = {
+  en = "Empty: the event space. Others: black_market, forge, altar, casino, training, secret.",
+  es = "Vacío: la casilla de evento. Otras: black_market, forge, altar, casino, training, secret.",
+}
+
+[add.field.many]
+label = {
+  en = "Several options may be taken",
+  es = "Se pueden coger varias opciones",
+}
+help = {
+  en = "Each one once.",
+  es = "Cada una, una vez.",
+}
+
+[add.field.choice]
+label = {
+  en = "Options",
+  es = "Opciones",
+}
+
+[add.field."choice.text"]
+label = {
+  en = "What it says",
+  es = "Qué dice",
+}
+help = {
+  en = "{1}, {2}... are the numbers of what it gives and then of what goes wrong; {chance} the chance; {item} and {right} the item it is about and the one on its right; {gift} the item it gives.",
+  es = "{1}, {2}... son los números de lo que da y luego de lo que sale mal; {chance} la probabilidad; {item} y {right} el objeto del que trata y el de su derecha; {gift} el objeto que da.",
+}
+
+[add.field."choice.each_item"]
+label = {
+  en = "Once for each item held",
+  es = "Una vez por cada objeto que llevas",
+}
+help = {
+  en = "The option is about that item: what raises, changes, fuses or breaks an item acts on it.",
+  es = "La opción trata de ese objeto: lo que sube, cambia, fusiona o rompe un objeto actúa sobre él.",
+}
+
+[add.field."choice.if"]
+label = {
+  en = "Only shown with",
+  es = "Solo sale si",
+}
+help = {
+  en = "The option shows only when all of it holds.",
+  es = "La opción solo aparece cuando se cumple todo.",
+}
+
+[add.field."choice.if.coins"]
+label = {
+  en = "At least these coins",
+  es = "Al menos estas monedas",
+}
+
+[add.field."choice.if.items"]
+label = {
+  en = "At least these items",
+  es = "Al menos estos objetos",
+}
+
+[add.field."choice.if.wins"]
+label = {
+  en = "At least these wins in the run",
+  es = "Al menos estas victorias en la partida",
+}
+
+[add.field."choice.if.item"]
+label = {
+  en = "This item (id)",
+  es = "Este objeto (id)",
+}
+
+[add.field."choice.if.phase"]
+label = {
+  en = "Phases (from, to)",
+  es = "Fases (de, a)",
+}
+
+[add.field."choice.if.last_match"]
+label = {
+  en = "The last win was",
+  es = "La última victoria fue",
+}
+[add.field."choice.if.last_match".value_labels]
+clean_sheet = {
+  en = "without conceding",
+  es = "sin encajar",
+}
+big_win = {
+  en = "by 3 goals or more",
+  es = "por 3 goles o más",
+}
+close_win = {
+  en = "by one goal",
+  es = "por un gol",
+}
+
+[add.field."choice.cost"]
+label = {
+  en = "It costs",
+  es = "Cuesta",
+}
+
+[add.field."choice.cost.coins"]
+label = {
+  en = "Coins",
+  es = "Monedas",
+}
+
+[add.field."choice.chance"]
+label = {
+  en = "Chance it works (%)",
+  es = "Probabilidad de que salga bien (%)",
+}
+help = {
+  en = "Empty: always.",
+  es = "Vacío: siempre.",
+}
+
+[add.field."choice.give"]
+label = {
+  en = "It gives",
+  es = "Da",
+}
+
+[add.field."choice.give.kind"]
+label = {
+  en = "What",
+  es = "Qué",
+}
+[add.field."choice.give.kind".value_labels]
+coins = {
+  en = "Coins",
+  es = "Monedas",
+}
+coins_share = {
+  en = "Part of the coins (%)",
+  es = "Parte de las monedas (%)",
+}
+recruit = {
+  en = "A player",
+  es = "Un jugador",
+}
+item = {
+  en = "An item",
+  es = "Un objeto",
+}
+upgrade_item = {
+  en = "An item goes up a level",
+  es = "Un objeto sube de nivel",
+}
+swap_item = {
+  en = "An item becomes a rarer one",
+  es = "Un objeto se cambia por otro más raro",
+}
+lose_item = {
+  en = "An item breaks",
+  es = "Se rompe un objeto",
+}
+fuse = {
+  en = "An item is fused with the one on its right",
+  es = "Un objeto se fusiona con el de su derecha",
+}
+power = {
+  en = "Power for the rest of the run (%)",
+  es = "Fuerza para el resto de la partida (%)",
+}
+rivals = {
+  en = "Levels more for the rivals, for good",
+  es = "Niveles de más para los rivales, para siempre",
+}
+frags = {
+  en = "Fragments for the squad",
+  es = "Fragmentos para la plantilla",
+}
+points = {
+  en = "Rogue points",
+  es = "Puntos Rogue",
+}
+talent = {
+  en = "A talent",
+  es = "Un talento",
+}
+stats = {
+  en = "Stats for some matches",
+  es = "Estadísticas durante unos partidos",
+}
+event = {
+  en = "The story goes on later",
+  es = "La historia sigue más adelante",
+}
+
+[add.field."choice.give.value"]
+label = {
+  en = "How much",
+  es = "Cuánto",
+}
+help = {
+  en = "Coins, points, fragments or levels; a percent for part of the coins, for power and for stats. Below 0 takes away.",
+  es = "Monedas, puntos, fragmentos o niveles; un porcentaje en «parte de las monedas», en fuerza y en estadísticas. Por debajo de 0, quita.",
+}
+
+[add.field."choice.give.tier"]
+label = {
+  en = "Stars (from, to)",
+  es = "Estrellas (de, a)",
+}
+help = {
+  en = "Only for a player.",
+  es = "Solo para un jugador.",
+}
+
+[add.field."choice.give.source"]
+label = {
+  en = "From the items of",
+  es = "De los objetos de",
+}
+help = {
+  en = "Only for an item.",
+  es = "Solo para un objeto.",
+}
+[add.field."choice.give.source".value_labels]
+chest = {
+  en = "Chest",
+  es = "Cofre",
+}
+shop = {
+  en = "Shop",
+  es = "Tienda",
+}
+elite = {
+  en = "Elite",
+  es = "Élite",
+}
+boss = {
+  en = "Boss",
+  es = "Jefe",
+}
+
+[add.field."choice.give.item"]
+label = {
+  en = "That very item (id)",
+  es = "Ese objeto en concreto (id)",
+}
+help = {
+  en = "In place of «From the items of».",
+  es = "En lugar de «De los objetos de».",
+}
+
+[add.field."choice.give.matches"]
+label = {
+  en = "For how many matches",
+  es = "Durante cuántos partidos",
+}
+help = {
+  en = "Only for stats.",
+  es = "Solo para estadísticas.",
+}
+
+[add.field."choice.give.event"]
+label = {
+  en = "Which event",
+  es = "Qué evento",
+}
+help = {
+  en = "The id of the event the next event space opens.",
+  es = "El id del evento que saldrá en la próxima casilla de evento.",
+}
+
+[add.field."choice.fail"]
+label = {
+  en = "If it goes wrong",
+  es = "Si sale mal",
+}
+
+[add.field."choice.fail.kind"]
+label = {
+  en = "What",
+  es = "Qué",
+}
+[add.field."choice.fail.kind".value_labels]
+coins = {
+  en = "Coins",
+  es = "Monedas",
+}
+coins_share = {
+  en = "Part of the coins (%)",
+  es = "Parte de las monedas (%)",
+}
+recruit = {
+  en = "A player",
+  es = "Un jugador",
+}
+item = {
+  en = "An item",
+  es = "Un objeto",
+}
+upgrade_item = {
+  en = "An item goes up a level",
+  es = "Un objeto sube de nivel",
+}
+swap_item = {
+  en = "An item becomes a rarer one",
+  es = "Un objeto se cambia por otro más raro",
+}
+lose_item = {
+  en = "An item breaks",
+  es = "Se rompe un objeto",
+}
+fuse = {
+  en = "An item is fused with the one on its right",
+  es = "Un objeto se fusiona con el de su derecha",
+}
+power = {
+  en = "Power for the rest of the run (%)",
+  es = "Fuerza para el resto de la partida (%)",
+}
+rivals = {
+  en = "Levels more for the rivals, for good",
+  es = "Niveles de más para los rivales, para siempre",
+}
+frags = {
+  en = "Fragments for the squad",
+  es = "Fragmentos para la plantilla",
+}
+points = {
+  en = "Rogue points",
+  es = "Puntos Rogue",
+}
+talent = {
+  en = "A talent",
+  es = "Un talento",
+}
+stats = {
+  en = "Stats for some matches",
+  es = "Estadísticas durante unos partidos",
+}
+event = {
+  en = "The story goes on later",
+  es = "La historia sigue más adelante",
+}
+
+[add.field."choice.fail.value"]
+label = {
+  en = "How much",
+  es = "Cuánto",
+}
+help = {
+  en = "Coins, points, fragments or levels; a percent for part of the coins, for power and for stats. Below 0 takes away.",
+  es = "Monedas, puntos, fragmentos o niveles; un porcentaje en «parte de las monedas», en fuerza y en estadísticas. Por debajo de 0, quita.",
+}
+
+[add.field."choice.fail.tier"]
+label = {
+  en = "Stars (from, to)",
+  es = "Estrellas (de, a)",
+}
+help = {
+  en = "Only for a player.",
+  es = "Solo para un jugador.",
+}
+
+[add.field."choice.fail.source"]
+label = {
+  en = "From the items of",
+  es = "De los objetos de",
+}
+help = {
+  en = "Only for an item.",
+  es = "Solo para un objeto.",
+}
+[add.field."choice.fail.source".value_labels]
+chest = {
+  en = "Chest",
+  es = "Cofre",
+}
+shop = {
+  en = "Shop",
+  es = "Tienda",
+}
+elite = {
+  en = "Elite",
+  es = "Élite",
+}
+boss = {
+  en = "Boss",
+  es = "Jefe",
+}
+
+[add.field."choice.fail.item"]
+label = {
+  en = "That very item (id)",
+  es = "Ese objeto en concreto (id)",
+}
+help = {
+  en = "In place of «From the items of».",
+  es = "En lugar de «De los objetos de».",
+}
+
+[add.field."choice.fail.matches"]
+label = {
+  en = "For how many matches",
+  es = "Durante cuántos partidos",
+}
+help = {
+  en = "Only for stats.",
+  es = "Solo para estadísticas.",
+}
+
+[add.field."choice.fail.event"]
+label = {
+  en = "Which event",
+  es = "Qué evento",
+}
+help = {
+  en = "The id of the event the next event space opens.",
+  es = "El id del evento que saldrá en la próxima casilla de evento.",
+}

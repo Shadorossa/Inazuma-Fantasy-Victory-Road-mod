@@ -1,0 +1,369 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ie3_ultimate_2"` in chain_ie3_ultimate_2_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ie3_ultimate_2"
+game = "VR.Match.Graduation_Team_B"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Dream Teams",
+  es = "Equipos de ensueño",
+  fr = "Équipes de rêve",
+  de = "Traumteams",
+  it = "Squadre da sogno",
+  pt = "Times dos sonhos",
+  ja = "夢のドリームチーム",
+  zh_hans = "梦幻之队",
+  zh_hant = "夢幻之隊",
+}
+board = { layout = "hex", cols = 13, rows = 3 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "dr_start"
+kind = "start"
+at = [7, 2]
+
+# 1: Atlético Alius (ie3_06 p1, original level 55; new team)
+[[add.tile]]
+id = "dr_m01"
+at = [8, 1]
+links = ["dr_m02", "dr_start"]
+team = "VictoryRoadDeluxe.Team.IE3_Dream_M01"
+level = 136
+drops = {
+  "VR.Technique.Meteor_Blade" = 30,  # «Meteor Blade» (original drop)
+  "VR.Technique.Dragon_Tornado" = 15,  # «Dragon Tornado» (original drop)
+  "VR.Technique.Procyon_Net" = 15,  # «Procyon Net» (a move this team plays)
+  "VR.Technique.Temporal_Wall" = 15,  # «Temporal Wall» (a move this team plays)
+  "VR.Technique.Gravitation" = 15,  # «Gravitation» (a move this team plays)
+  "VR.Technique.Super_Sumo_Stomp" = 15,  # «Super Sumo Stomp» (a move this team plays)
+}
+
+# 2: Los Voces de Oro (ie3_06 p1, original level 55; new team)
+[[add.tile]]
+id = "dr_m02"
+at = [9, 2]
+links = ["dr_m03"]
+team = "VictoryRoadDeluxe.Team.IE3_Dream_M02"
+level = 136
+drops = {
+  "VR.Technique.Dragon_Tornado" = 15,  # «Dragon Tornado» (original drop)
+  "VR.Technique.Flame_Breath" = 15,  # «Flame Breath» (a move this team plays)
+  "VR.Technique.Ignited_Steal" = 15,  # «Ignited Steal» (a move this team plays)
+  "VR.Technique.Burnout" = 15,  # «Burnout» (a move this team plays)
+  "VR.Technique.Double_Cyclone" = 15,  # «Double Cyclone» (a move this team plays)
+  "VR.Technique.Deceptor_Dribble" = 15,  # «Deceptor Dribble» (a usual drop of the same game)
+}
+
+# 3: Los Campeones (ie3_06 p1, original level 64; new team)
+[[add.tile]]
+id = "dr_m03"
+at = [10, 1]
+links = ["dr_m04"]
+team = "VictoryRoadDeluxe.Team.IE3_Dream_M03"
+level = 145
+drops = {
+  "VR.Technique.Air_Ride" = 15,  # «Air Ride» (original drop)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.Mugen_The_Hand" = 15,  # «Mugen the Hand» (a move this team plays)
+  "VR.Technique.Card_Slap" = 15,  # «Card Slap» (a move this team plays)
+  "VR.Technique.Twin_Boost" = 15,  # «Twin Boost» (a usual drop of the same game)
+}
+
+# 4: The Gangs of Four (ie3_06 p1, original level 60; new team)
+[[add.tile]]
+id = "dr_m04"
+at = [11, 2]
+links = ["dr_m05"]
+team = "VictoryRoadDeluxe.Team.IE3_Dream_M04"
+level = 141
+drops = {
+  "VR.Technique.Air_Ride" = 20,  # «Air Ride» (original drop)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Tiger_Drive" = 15,  # «Tiger Drive» (a move this team plays)
+  "VR.Technique.Fiend_Hand" = 15,  # «Fiend Hand» (a move this team plays)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a move this team plays)
+  "VR.Technique.Double_Cyclone" = 15,  # «Double Cyclone» (a usual drop of the same game)
+}
+
+# 5: Ángeles del Caos (ie3_06 p2, original level 70; vanilla team)
+[[add.tile]]
+id = "dr_m05"
+at = [11, 3]
+links = ["dr_m06"]
+team = "VR.Team.Chaos_Angels"
+level = 151
+drops = {
+  "VR.Technique.Shadow_Ray" = 15,  # «Shadow Ray» (original drop)
+  "VR.Technique.The_End" = 15,  # «The End» (a move this team plays)
+  "VR.Technique.Giant_Spider" = 15,  # «Giant Spider» (a move this team plays)
+  "VR.Technique.Temporal_Wall" = 15,  # «Temporal Wall» (a move this team plays)
+  "VR.Technique.Foul_Offence_3" = 15,  # «Foul Offence 3» (a move this team plays)
+  "VR.Technique.Echo_Ball" = 15,  # «Echo Ball» (a usual drop of the same game)
+}
+
+# 6: Ases de Inazuma 3 (ie3_06 p2, original level 55; new team)
+[[add.tile]]
+id = "dr_m06"
+at = [10, 3]
+links = ["sn_m01"]
+team = "VictoryRoadDeluxe.Team.IE3_Dream_M06"
+level = 136
+drops = {
+  "VR.Technique.Dragon_Tornado" = 20,  # «Dragon Tornado» (original drop)
+  "VR.Technique.The_Hurricane" = 3,  # «The Hurricane» (original drop)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a move this team plays)
+}
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+# 1: Ases Sudamericanos (ie3_07 p1, original level 40; new team)
+[[add.tile]]
+id = "sn_m01"
+at = [9, 3]
+links = ["sn_m03"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M01"
+level = 121
+drops = {
+  "VR.Technique.Capoeira_Grab" = 40,  # «Capoeira Grab» (original drop)
+  "VR.Item.Energy_Drink" = 3,  # «Energy Drink» (original drop)
+  "VR.Technique.Million_Hands" = 15,  # «Million Hands» (a move this team plays)
+  "VR.Technique.Dog_Run" = 15,  # «Dog Run» (a move this team plays)
+  "VR.Technique.Storm_Rider" = 15,  # «Storm Rider» (a move this team plays)
+  "VR.Technique.Infinite_Wall" = 15,  # «Infinite Wall» (a move this team plays)
+}
+
+# 2: Ases Europeos (ie3_07 p1, original level 55; new team)
+[[add.tile]]
+id = "sn_m03"
+at = [8, 3]
+links = ["sn_m04"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M03"
+level = 136
+drops = {
+  "VR.Technique.Dragon_Tornado" = 25,  # «Dragon Tornado» (original drop)
+  "VR.Technique.Matador_Feint" = 25,  # «Matador Feint» (original drop)
+  "VR.Technique.Slingshot" = 1,  # «Slingshot» (original drop)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+}
+
+# 3: Delanteros Relámpago (ie3_07 p1, original level 40; new team)
+[[add.tile]]
+id = "sn_m04"
+at = [7, 3]
+links = ["sn_m05"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M04"
+level = 121
+drops = {
+  "VR.Technique.Capoeira_Grab" = 10,  # «Capoeira Grab» (original drop)
+  "VR.Technique.Slingshot" = 1,  # «Slingshot» (original drop)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a move this team plays)
+  "VR.Technique.Fireball_Head" = 15,  # «Fireball Head» (a move this team plays)
+  "VR.Technique.Whirlwind_Cut" = 15,  # «Whirlwind Cut» (a move this team plays)
+  "VR.Technique.Samba_Strike" = 15,  # «Samba Strike» (a move this team plays)
+}
+
+# 4: Las Peques (ie3_07 p1, original level 43; new team)
+[[add.tile]]
+id = "sn_m05"
+at = [6, 2]
+links = ["sn_m06"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M05"
+level = 124
+drops = {
+  "VR.Technique.Black_Magic" = 15,  # «Black Magic» (original drop)
+  "VR.Technique.Flower_Power" = 15,  # «Flower Power» (a move this team plays)
+  "VR.Technique.Ribbon_Shower" = 15,  # «Ribbon Shower» (a move this team plays)
+  "VR.Technique.Galatyn" = 15,  # «Galatyn» (a move this team plays)
+  "VR.Technique.Mugen_The_Hand" = 15,  # «Mugen the Hand» (a move this team plays)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+}
+
+# 5: Rayo de Fuego (ie3_07 p1, original level 46; new team)
+[[add.tile]]
+id = "sn_m06"
+at = [6, 1]
+links = ["sn_m07"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M06"
+level = 127
+drops = {
+  "VR.Technique.Celestial_Zone" = 15,  # «Celestial Zone» (a move this team plays)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a move this team plays)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a move this team plays)
+  "VR.Technique.God_Catch" = 15,  # «God Catch» (a move this team plays)
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+}
+
+# 6: Mangapichichis (ie3_07 p1, original level 54; new team)
+[[add.tile]]
+id = "sn_m07"
+at = [5, 1]
+links = ["sn_m08"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M07"
+level = 135
+drops = {
+  "VR.Technique.Cross_Drive" = 10,  # «Cross Drive» (original drop)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Ultra_Moon" = 15,  # «Ultra Moon» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a usual drop of the same game)
+}
+
+# 7: Ases Africanos (ie3_07 p2, original level 65; new team)
+[[add.tile]]
+id = "sn_m08"
+at = [4, 1]
+links = ["sn_m09"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M08"
+level = 146
+drops = {
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Liar_Shot" = 5,  # «Liar Shot» (original drop)
+  "VR.Technique.Capoeira_Grab" = 15,  # «Capoeira Grab» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Power_Charge" = 15,  # «Power Charge» (a move this team plays)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a move this team plays)
+}
+
+# 8: Ases Internacionales (ie3_07 p2, original level 80; vanilla team)
+[[add.tile]]
+id = "sn_m09"
+at = [4, 2]
+links = ["sn_m10"]
+team = "VR.Team.International_United"
+level = 161
+drops = {
+  "VR.Technique.X_Blast" = 15,  # «X Blast» (original drop)
+  "VR.Technique.God_Hand_X" = 5,  # «God Hand X» (original drop)
+  "VR.Technique.Soul_Hand" = 15,  # «Soul Hand» (a move this team plays)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a move this team plays)
+  "VR.Technique.Megaton_Head" = 15,  # «Megaton Head» (a move this team plays)
+  "VR.Technique.Super_Elastico" = 15,  # «Super Elastico» (a move this team plays)
+}
+
+# 9: Los Caviar (ie3_07 p2, original level 60; new team)
+[[add.tile]]
+id = "sn_m10"
+at = [5, 3]
+links = ["sn_m11"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M10"
+level = 141
+drops = {
+  "VR.Technique.Air_Ride" = 15,  # «Air Ride» (original drop)
+  "VR.Technique.The_Stinger" = 15,  # «The Stinger» (a move this team plays)
+  "VR.Technique.Hammer_Of_Fury" = 15,  # «Hammer of Fury» (a move this team plays)
+  "VR.Technique.Bed_Of_Roses" = 15,  # «Bed of Roses» (a move this team plays)
+  "VR.Technique.Shot_Pocket" = 15,  # «Shot Pocket» (a move this team plays)
+  "VR.Technique.Dash_Storm" = 15,  # «Dash Storm» (a usual drop of the same game)
+}
+
+# 10: Medios Sorprendentes (ie3_07 p2, original level 67; new team)
+[[add.tile]]
+id = "sn_m11"
+at = [4, 3]
+links = ["sn_m12"]
+team = "VictoryRoadDeluxe.Team.IE3_Sonny_M11"
+level = 148
+drops = {
+  "VR.Technique.The_Stinger" = 25,  # «The Stinger» (original drop)
+  "VR.Technique.Liar_Shot" = 5,  # «Liar Shot» (original drop)
+  "VR.Technique.Echo_Ball" = 15,  # «Echo Ball» (a move this team plays)
+  "VR.Technique.Barbarian_Shield" = 15,  # «Barbarian Shield» (a move this team plays)
+  "VR.Technique.Heavy_Mettle" = 15,  # «Heavy Mettle» (a move this team plays)
+  "VR.Technique.Divine_Stamp" = 15,  # «Divine Stamp» (a move this team plays)
+}
+
+# 11: Astros del Firm. (ie3_07 p2, original level 70; vanilla team)
+[[add.tile]]
+id = "sn_m12"
+at = [3, 3]
+team = "VR.Team.The_Blastrologers"
+level = 151
+drops = {
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a move this team plays)
+  "VR.Technique.Nitro_Slap" = 15,  # «Nitro Slap» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+  "VR.Technique.Volcano_Cut" = 15,  # «Volcano Cut» (a usual drop of the same game)
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+}
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+# a new lock before the chest dr_c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "dr_l_new1"
+kind = "lock"
+at = [11, 1]
+links = ["dr_m03"]
+needs = { previous_rank = "S" }
+
+# a new chest: pendant of youth (an accessory VR lacks) (similar-value rule)
+[[add.tile]]
+id = "dr_c_new1"
+kind = "chest"
+at = [12, 1]
+links = ["dr_l_new1"]
+rewards = [
+  { item = "VR.Equipment.Pendant_Of_Youth" },  # pendant of youth (an accessory VR lacks)
+]
+
+# a new lock before the chest sn_c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "sn_l_new1"
+kind = "lock"
+at = [2, 3]
+links = ["sn_m12"]
+needs = { previous_rank = "S" }
+
+# a new chest: supertechnique upgrade (an ability manual or a move VR lacks) (similar-value rule)
+[[add.tile]]
+id = "sn_c_new1"
+kind = "chest"
+at = [1, 3]
+links = ["sn_l_new1"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+]
+
+# a new lock before the chest sn_c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "sn_l_new2"
+kind = "lock"
+at = [2, 2]
+links = ["sn_m12"]
+needs = { previous_rank = "S" }
+
+# a new chest: Friendship and Passion Points (similar-value rule)
+[[add.tile]]
+id = "sn_c_new2"
+kind = "chest"
+at = [2, 1]
+links = ["sn_l_new2"]
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]

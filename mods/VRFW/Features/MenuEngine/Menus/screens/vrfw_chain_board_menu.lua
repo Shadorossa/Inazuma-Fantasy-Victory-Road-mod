@@ -32,8 +32,7 @@ local T = {
   CARD_DCHEST = 160501078, DCHEST_RULE = 979975818, DCHEST_HALF = 2280379239, DCHEST_EMPTY = 4144261363,
   DCHEST_RULE_A = 1178752425, DCHEST_HALF_A = 1932131151, CARD_ACHEST_RULE = 42007469,
   -- Keys of a blocked tile.
-  CARD_BLOCKED = 1593703163, BLOCKED_RULE = 1769468095, BLOCKED_OPEN = 2346704855, BLOCKED_MSG = 2829757331,
-  BLOCKED_RULE_PREVIOUS_RANK = 3456255739,   -- crc32("vrfw_chain_blocked_rule_previous_rank")
+  CARD_BLOCKED = 1593703163, BLOCKED_OPEN = 2346704855, BLOCKED_MSG = 2829757331,
   -- Keys of a path tile.
   CARD_PATH = 1659274539, PATH_RULE = 2922719517, PATH_OPEN = 1285359221,
   REQ = {win = 2489642486, chain = 3845247950, team_level = 4057630989, player = 2669710775, item = 4068935912,
@@ -89,7 +88,6 @@ local C = {
   MSG_BUTTON_ACCEPT = 10, MSG_OPEN = 2289627655, MSG_KIND = 2351835063, MSG_RESULT = 1523741473, MSG_DONE = 682363669, MSG_BUSY = 898725220,
   TEXT_VISIBLE = 1505208242,
   ROTATE = 3476640154,
-  TEXT_SIZE = 3549540977,     -- CMND_GET_MENU_TEXT_RECT_SIZE (layer, idx, node) -> width, height
   DROP_PREVIEW = 1376251505,
   DROP_LIST_OF = 1446336384,
   ITEM_PARAM = 1883585771,          -- (item, 0) -> the item's name
@@ -99,12 +97,12 @@ local CUR = 3313461902
 local FN = {UP = 3555250086, DOWN = 2280944256, LEFT = 3781952979, RIGHT = 3907130610, HELP = 2475474455,
             PAGE_NEXT = 107610208 --[[vrfw_chain_page_next]], PAGE_PREV = 3198654473 --[[vrfw_chain_page_prev]]}
 local G_ACCEPT = 1847312674 --[[Accept]]
-local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
+local I_ENTER = 2750714971 --[[<CMD_ENTER>]]
 local K_ENTER, K_FUNC2 = 1981080283, 3170216173
 local SE_OK, SE_DECIDE, SE_BACK = 3848881948, 4235359837, 202039849
 local SE_NG = 2086672038 --[[sy0003]]
 local ROW_MESHES = {3025401186, 486732393, 376662541, 3232607807, 1516082254, 3292070381, 1712955010}
-local TEXT_ON, TEXT_OFF = 931545948 --[[`_text_list01_on`]], 3705682548 --[[_text_list01_off]]
+local TEXT_ON, TEXT_OFF = 931545948, 3705682548
 
 local ART_SCREEN = "chain_board"   -- VRFW.screen_art: the screen whose roles the mods declare
 -- Fallback look for a role nobody declares.
@@ -147,7 +145,7 @@ local TEXT_DX = 226
 -- Link colours of IE3's link pieces.
 local COLOUR = {DONE = {0.38, 0.84, 0.55}, OPEN = {0.32, 0.64, 1}, LOCKED = {0.8, 0.87, 0.93}, WHITE = {1, 1, 1}}
 
-local B = nil          -- the board (VRFW.chain.board)
+local board = nil          -- the board (VRFW.chain.board)
 local focus = 1        -- focused tile (1-based)
 local view = 0         -- first page on screen (0-based)
 local slide = 0        -- the page turn's offset (layout units), eased to 0 frame by frame (Step)
@@ -199,10 +197,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
@@ -463,7 +461,7 @@ end
 local Kit, Ptr                  -- set in OnInit
 
 local function Pages()
-  return math.max(1, #B.pages)
+  return math.max(1, #board.pages)
 end
 
 local function Shown(p)
@@ -472,7 +470,7 @@ local function Shown(p)
   end
   if p == view then
     return 1
-  elseif p == view + 1 and B.layout ~= "hex" then
+  elseif p == view + 1 and board.layout ~= "hex" then
     return 2
   end
   return nil
@@ -480,12 +478,12 @@ end
 
 -- Pages on screen: two square pages side by side; a hex page fills the screen (one at a time)
 local function OnScreen()
-  return (Pages() == 1 or B.layout == "hex") and 1 or 2
+  return (Pages() == 1 or board.layout == "hex") and 1 or 2
 end
 
 -- A hex page's width in layout units (cells)
 local function HexWidth()
-  return (B.cols - 1) * G.HEX_DX + 1
+  return (board.cols - 1) * G.HEX_DX + 1
 end
 
 -- The screen x of a hex page's left / right edge (the page turn's slide included)
@@ -496,17 +494,17 @@ end
 -- the left edge of the k-th page on screen (1 / 2)
 local function PageLeft(k)
   local n = OnScreen()
-  local w = (n * B.cols + (n - 1) * G.GAP) * cell
-  return G.CX - w / 2 + (k - 1) * (B.cols + G.GAP) * cell + slide
+  local w = (n * board.cols + (n - 1) * G.GAP) * cell
+  return G.CX - w / 2 + (k - 1) * (board.cols + G.GAP) * cell + slide
 end
 
 local function HexLayout()
-  cell = math.min(G.BOARD_W / HexWidth(), G.GRID_H / (B.rows + 0.5), G.CELL_MAX)
-  local left = G.CX - (B.cols - 1) * G.HEX_DX * cell / 2 + slide
+  cell = math.min(G.BOARD_W / HexWidth(), G.GRID_H / (board.rows + 0.5), G.CELL_MAX)
+  local left = G.CX - (board.cols - 1) * G.HEX_DX * cell / 2 + slide
   local n = 0
-  for t, tile in ipairs(B.tiles) do
+  for t, tile in ipairs(board.tiles) do
     if Shown(tile.page) ~= nil and n < N.TILE then
-      pos[t] = {left + tile.col * G.HEX_DX * cell, G.GRID_CY + (tile.row + (tile.col % 2) * 0.5 - B.rows / 2 + 0.25) * cell}
+      pos[t] = {left + tile.col * G.HEX_DX * cell, G.GRID_CY + (tile.row + (tile.col % 2) * 0.5 - board.rows / 2 + 0.25) * cell}
       slot_of[t] = n
       n = n + 1
     end
@@ -515,9 +513,9 @@ end
 
 -- A portal mini-map: every tile at its own screen point, one plate size.
 local function MapLayout()
-  cell = B.node_size / G.TILE
+  cell = board.node_size / G.TILE
   local n = 0
-  for t, tile in ipairs(B.tiles) do
+  for t, tile in ipairs(board.tiles) do
     if n < N.TILE then
       pos[t] = {tile.col, tile.row}
       slot_of[t] = n
@@ -546,9 +544,9 @@ local OVERLAY = {P = 2339267890 --[[crc32 vrfw_chain_overlay: the walking node's
 -- The overlay form's piece look of the board's mod ([config.chain_overlay], which a board's mod may leave out), or nil
 -- (the plain plates).
 local function OverlayLook()
-  local mod = B ~= nil and B.mod or ""
-  local function get(path)
-    return VRFW.host.config_optional(mod, path, "number")
+  local mod = board ~= nil and board.mod or ""
+  local function get(path, kind)
+    return VRFW.host.config_optional(mod, path, kind or "number")
   end
   if mod == "" then
     return nil
@@ -569,11 +567,11 @@ local function OverlayLook()
   end
   L.road_width, L.pad_width, L.pad_height, L.side_drop = r[1], r[2] * 2, r[3] * 2, r[4]
   L.road_top, L.road_side = {r[5] / 255, r[6] / 255, r[7] / 255}, {r[8] / 255, r[9] / 255, r[10] / 255}
-  local badge = get("chain_overlay.badge")
-  if type(badge) == "string" and badge ~= "" then
+  local badge = get("chain_overlay.badge", "string")
+  if badge ~= nil and badge ~= "" then
     L.badge = {}
     for _, k in ipairs(OVERLAY.BADGE_KEYS) do
-      L.badge[k] = tonumber(get(badge .. "." .. k))
+      L.badge[k] = get(badge .. "." .. k)
       if L.badge[k] == nil then
         Log("overlay", mod, badge .. "." .. k, "missing: no orb pill")
         L.badge = nil
@@ -625,22 +623,22 @@ local function OverlayLayout()
   o.screen, o.ground = screen, {}
   -- in cells: a column step (a hex column HEX_DX), a page's width; the pages on screen as on the 2D board (two square
   -- pages side by side, GAP apart; a hex page alone), the page arrows turning them
-  local hex = B.layout == "hex"
+  local hex = board.layout == "hex"
   local step = hex and G.HEX_DX or 1
-  local page_w = (B.cols - 1) * step + 1
+  local page_w = (board.cols - 1) * step + 1
   local width = OnScreen() * page_w + (OnScreen() - 1) * G.GAP
   o.mpc = o.spacing / step   -- metres per cell (BoardSpacing = metres per column step)
   local c0, c1 = screen(o.px, o.pz), screen(o.px + rx * o.mpc, o.pz + rz * o.mpc)
   -- no cap: the walk's View and BoardSpacing size the board on screen
   cell = (c0 ~= nil and c1 ~= nil) and math.sqrt((c1[1] - c0[1]) ^ 2 + (c1[2] - c0[2]) ^ 2) or G.CELL_MAX / 2
   local n = 0
-  for t, tile in ipairs(B.tiles) do
+  for t, tile in ipairs(board.tiles) do
     local k = Shown(tile.page)
     if k ~= nil and n < N.TILE then
       local u = ((k - 1) * (page_w + G.GAP) + tile.col * step + 0.5 - width / 2) * o.mpc
       -- a row step on the ground longer by 1 / sin(pitch): on screen the plates keep the 2D board's proportions
       local rv = hex and (tile.row + (tile.col % 2) * 0.5 + 0.25) or (tile.row + 0.5)
-      local v = (rv - B.rows / 2) * o.mpc / o.squash
+      local v = (rv - board.rows / 2) * o.mpc / o.squash
       o.ground[t] = {o.px + rx * u - fx * v, o.pz + rz * u - fz * v}
       pos[t] = screen(o.ground[t][1], o.ground[t][2]) or {G.CX, 540}
       slot_of[t] = n
@@ -654,18 +652,18 @@ local function PlaceTiles()
   if OVERLAY.on ~= nil then
     return OverlayLayout()
   end
-  if B.layout == "hex" then
+  if board.layout == "hex" then
     return HexLayout()
-  elseif B.layout == "map" then
+  elseif board.layout == "map" then
     return MapLayout()
   end
   local ns = OnScreen()
-  cell = math.min(G.BOARD_W / (ns * B.cols + (ns - 1) * G.GAP), G.GRID_H / B.rows, G.CELL_MAX)
+  cell = math.min(G.BOARD_W / (ns * board.cols + (ns - 1) * G.GAP), G.GRID_H / board.rows, G.CELL_MAX)
   local n = 0
-  for t, tile in ipairs(B.tiles) do
+  for t, tile in ipairs(board.tiles) do
     local k = Shown(tile.page)
     if k ~= nil and n < N.TILE then
-      pos[t] = {PageLeft(k) + (tile.col + 0.5) * cell, G.GRID_CY + (tile.row - (B.rows - 1) / 2) * cell}
+      pos[t] = {PageLeft(k) + (tile.col + 0.5) * cell, G.GRID_CY + (tile.row - (board.rows - 1) / 2) * cell}
       slot_of[t] = n
       n = n + 1
     end
@@ -677,7 +675,7 @@ local function Layout()
   PlaceTiles()
   mslot_of = {}
   local m = 0
-  for t, tile in ipairs(B.tiles) do
+  for t, tile in ipairs(board.tiles) do
     if slot_of[t] ~= nil and tile.kind == "match" and m < N.MATCH then
       mslot_of[t] = m
       m = m + 1
@@ -688,9 +686,9 @@ end
 -- Draws the background.
 local function DrawBackground()
   local a = VRFW.screen_art.role(ART_SCREEN, "background")
-  if B ~= nil and B.layout == "map" and B.image ~= "" then
+  if board ~= nil and board.layout == "map" and board.image ~= "" then
     -- a map board brings its own picture ("#/<atlas>.g4tx:<sprite>")
-    local atlas, sprite = string.match(B.image, "^(.-%.g4tx):(.+)$")
+    local atlas, sprite = string.match(board.image, "^(.-%.g4tx):(.+)$")
     if atlas ~= nil then
       a = {atlas = atlas, crc = CRC32(sprite)}
     end
@@ -711,9 +709,9 @@ local function DrawBackground()
     -- The walk's picture is logged once per opening: set when its atlas came in, a warning when it never did.
     pic.state = tc and "set" or "missing"
     if tc then
-      Log("board picture set for", B.key, ":", pic.atlas, "sprite crc", pic.crc)
+      Log("board picture set for", board.key, ":", pic.atlas, "sprite crc", pic.crc)
     else
-      Log.warn("board picture not set for", B.key, ": the atlas", pic.atlas, "did not load (not served by any image declaration?)")
+      Log.warn("board picture not set for", board.key, ": the atlas", pic.atlas, "did not load (not served by any image declaration?)")
     end
   end
   if tc then
@@ -749,23 +747,23 @@ end
 
 -- Returns a double chest's icon.
 local function DChestIcon(t)
-  local st = VRFW.chain.tile_state(B, t)
-  if VRFW.chain.d_chest_empty(B, t) then
+  local st = VRFW.chain.tile_state(board, t)
+  if VRFW.chain.d_chest_empty(board, t) then
     return "icon_chest_locked"
   elseif st == "o" then
     return "icon_chest_open"
   elseif st == "h" or st == "a" then
-    return VRFW.chain.d_chest_ready(B, t) and "icon_schest" or "icon_schest_locked"
+    return VRFW.chain.d_chest_ready(board, t) and "icon_schest" or "icon_schest_locked"
   end
-  return VRFW.chain.open(B, t) and "icon_chest" or "icon_chest_locked"
+  return VRFW.chain.open(board, t) and "icon_chest" or "icon_chest_locked"
 end
 
 local function DrawTile(t)
-  local tile, p, s = B.tiles[t], pos[t], slot_of[t]
+  local tile, p, s = board.tiles[t], pos[t], slot_of[t]
   local x, y = p[1], p[2]
   local ts, ic, bd = cell * G.TILE, cell * G.ICON, cell * G.BADGE
-  local open = VRFW.chain.open(B, t)
-  local st = VRFW.chain.tile_state(B, t)
+  local open = VRFW.chain.open(board, t)
+  local st = VRFW.chain.tile_state(board, t)
   local plate, icon
   if tile.kind == "start" then
     plate, icon = "tile_start", "icon_start"
@@ -810,7 +808,7 @@ local function DrawTile(t)
   end
   local ms = mslot_of[t]
   if ms ~= nil then
-    local rid = VRFW.chain.rank_id(B, t)
+    local rid = VRFW.chain.rank_id(board, t)
     local rdef = rid ~= nil and VRFW.match_rank ~= nil and VRFW.match_rank.by_id(rid) or nil
     RankBadge(L_TAG, ms, rdef, x + ts * 0.33, y + ts * 0.33, bd)
   end
@@ -842,11 +840,11 @@ end
 -- A tile of the overlay form drawn as a Chronicle board piece: its pad, its base, its crest or icon standing on it and,
 -- under a match, the orb pill (the orbs lit once won, the rank hexagon of its best rank).
 local function DrawNode(t)
-  local L, tile, p, s = OVERLAY.on.look, B.tiles[t], pos[t], slot_of[t]
+  local L, tile, p, s = OVERLAY.on.look, board.tiles[t], pos[t], slot_of[t]
   local k = cell / L.board_cell
   local x, y = p[1], p[2]
-  local st = VRFW.chain.tile_state(B, t)
-  local open = VRFW.chain.open(B, t)
+  local st = VRFW.chain.tile_state(board, t)
+  local open = VRFW.chain.open(board, t)
   Plain(NL.PSIDE, s, "circle", L.road_side, x, y + L.side_drop * k, L.pad_width * k, L.pad_height * k)
   Plain(NL.PTOP, s, "circle", L.road_top, x, y, L.pad_width * k, L.pad_height * k)
   Kit.art_quad(L_TILE, s, "node_base", x, y + L.base_dy * k, L.base_width * k, L.base_height * k)
@@ -875,7 +873,7 @@ local function DrawNode(t)
   end
   local bd = L.badge
   -- a SingleRanked chain: one difficulty per tile, the ranked one, so the rank hexagon alone (no orb pill)
-  local single = B.single_ranked
+  local single = board.single_ranked
   local ms = mslot_of[t]          -- only a match tile has one (tag, pill, orbs)
   if ms == nil then
     return
@@ -891,7 +889,7 @@ local function DrawNode(t)
     return
   end
   local py, left = y + L.pill_dy * k, -bd.pill_width / 2
-  local rid = VRFW.chain.rank_id(B, t)
+  local rid = VRFW.chain.rank_id(board, t)
   local role = rid ~= nil and ("node_rank_" .. string.lower(rid)) or "node_rank_none"
   if single then
     Kit.art_quad(L_TAG, ms, role, x, py, bd.rank_size * k, bd.rank_size * k)
@@ -928,7 +926,7 @@ local function DrawRoads()
   local half = L.road_width * o.mpc / L.board_cell / 2   -- half the road's width on the ground (m)
   local i, ai = 0, N.ARROW0
   page_arrows = {}
-  for a, tile in ipairs(B.tiles) do
+  for a, tile in ipairs(board.tiles) do
     for _, b in ipairs(tile.links) do
       local ga, gb = o.ground[a], o.ground[b]
       if a < b and (pos[a] == nil) ~= (pos[b] == nil) and ai < N.UI then
@@ -937,7 +935,7 @@ local function DrawRoads()
         if pos[u] == nil then
           u, v = b, a
         end
-        local right = B.tiles[v].page > B.tiles[u].page
+        local right = board.tiles[v].page > board.tiles[u].page
         local x = pos[u][1] + (right and 1 or -1) * cell * 0.75
         Kit.art_quad(L_UI, ai, right and "arrow_r" or "arrow_l", x, pos[u][2], G.ARROW, G.ARROW)
         page_arrows[#page_arrows + 1] = {x, pos[u][2], v}
@@ -974,9 +972,9 @@ local function DrawRoads()
 end
 
 local function LinkColour(a, b)
-  if VRFW.chain.done(B, a) and VRFW.chain.done(B, b) then
+  if VRFW.chain.done(board, a) and VRFW.chain.done(board, b) then
     return COLOUR.DONE
-  elseif VRFW.chain.open(B, a) and VRFW.chain.open(B, b) then
+  elseif VRFW.chain.open(board, a) and VRFW.chain.open(board, b) then
     return COLOUR.OPEN
   end
   return COLOUR.LOCKED
@@ -1016,7 +1014,7 @@ local function DrawLinks()
   local li, ai = 0, N.ARROW0
   page_arrows = {}
   -- a map board whose roads are painted in its picture draws no bars
-  local tiles = (B.layout == "map" and not B.lines) and {} or B.tiles
+  local tiles = (board.layout == "map" and not board.lines) and {} or board.tiles
   for a, tile in ipairs(tiles) do
     for _, b in ipairs(tile.links) do
       if a < b and (pos[a] ~= nil or pos[b] ~= nil) then
@@ -1029,9 +1027,9 @@ local function DrawLinks()
           if pos[u] == nil then
             u, v = b, a
           end
-          local right = B.tiles[v].page > B.tiles[u].page
-          local k = Shown(B.tiles[u].page)
-          local edge = B.layout == "hex" and HexEdge(right) or PageLeft(k) + (right and B.cols * cell or 0)
+          local right = board.tiles[v].page > board.tiles[u].page
+          local k = Shown(board.tiles[u].page)
+          local edge = board.layout == "hex" and HexEdge(right) or PageLeft(k) + (right and board.cols * cell or 0)
           li = Bar(li, pos[u][1], edge, pos[u][2], pos[u][2], c)
           if ai < N.UI then
             Kit.art_quad(L_UI, ai, right and "arrow_r" or "arrow_l", edge + (right and 30 or -30), pos[u][2], G.ARROW, G.ARROW)
@@ -1154,25 +1152,15 @@ local function RankLabel(id)
   return VRFW.match_rank ~= nil and VRFW.match_rank.label(id) or tostring(id)
 end
 
--- the requirement of tile that is a previous_rank, nil when it has none
-local function PreviousRankReq(tile)
-  for _, r in ipairs(tile.requires or {}) do
-    if r.kind == "previous_rank" then
-      return r
-    end
-  end
-  return nil
-end
-
 local function ReqText(tile)
   local parts = {}
   for _, r in ipairs(tile.requires or {}) do
     local row = T.REQ[r.kind]
     if row ~= nil then
       if r.kind == "team_level" then
-        parts[#parts + 1] = Kit.format(row, tonumber(r.value) or 0, VRFW.chain.req_have(r, B))
+        parts[#parts + 1] = Kit.format(row, tonumber(r.value) or 0, VRFW.chain.req_have(r, board))
       elseif r.kind == "previous_rank" then
-        parts[#parts + 1] = Kit.format(row, RankLabel(r.value), VRFW.chain.req_have(r, B), VRFW.chain.req_need(r))
+        parts[#parts + 1] = Kit.format(row, RankLabel(r.value), VRFW.chain.req_have(r, board), VRFW.chain.req_need(r))
       elseif r.kind == "item" then
         -- a pass: a mod's new item has no build-time name, the game names it
         local nm = r.name ~= "" and r.name or VRFW.chain.reward_name({kind = "item", id = tonumber(r.value) or 0})
@@ -1207,7 +1195,7 @@ end
 -- match tile t's rank rewards in rank order (the lower rank first), at most N.REWARD
 local function SortedRewards(t)
   local list = {}
-  for k, r in ipairs(VRFW.chain.rank_rewards ~= nil and VRFW.chain.rank_rewards(B, t) or {}) do
+  for k, r in ipairs(VRFW.chain.rank_rewards ~= nil and VRFW.chain.rank_rewards(board, t) or {}) do
     list[#list + 1] = {r = r, k = k, order = VRFW.match_rank ~= nil and VRFW.match_rank.order(r.rank) or 0}
   end
   table.sort(list, function(a, b)
@@ -1272,8 +1260,8 @@ end
 -- Returns a box line's width at text scale 1.
 local function LineWidth(i, s)
   Kit.scale(L_CARDTXT, i, 1, 1)
-  local ok, w = pcall(funcLuaMenuCommand, C.TEXT_SIZE, L_CARDTXT, i, TEXT_ON, s)
-  if ok and type(w) == "number" and w > 0 then
+  local w = VRFW.text_fold.measure(L_CARDTXT, i, TEXT_ON, s)
+  if w ~= nil then
     return w
   end
   local chars = string.gsub(s, "[\128-\191]", "")
@@ -1310,8 +1298,8 @@ end
 
 -- Draws match tile t's rewards box centred on cx.
 local function DrawRewardsBox(t, cx)
-  local tile = B.tiles[t]
-  local tile_drops = VRFW.chain.tile_drops ~= nil and VRFW.chain.tile_drops(B, t) or {}
+  local tile = board.tiles[t]
+  local tile_drops = VRFW.chain.tile_drops ~= nil and VRFW.chain.tile_drops(board, t) or {}
   local rewards, drops = SortedRewards(t), tile_drops
   if #tile_drops == 0 then
     drops = {}
@@ -1400,7 +1388,7 @@ end
 
 -- Draws the focused tile's card above the board.
 local function DrawCard()
-  local tile = B and B.tiles[focus]
+  local tile = board and board.tiles[focus]
   if tile == nil then
     Kit.hide_off_screen(L_CARD, 0)
     Kit.hide_off_screen(L_ICON, ICON_CREST)
@@ -1412,62 +1400,58 @@ local function DrawCard()
   end
   local cx = CARD.BOARD_CX
   Kit.art_quad(L_CARD, 0, "card", cx, CARD.CY, CARD.W, CARD.H)
-  local open = VRFW.chain.open(B, focus)
-  local st = VRFW.chain.tile_state(B, focus)
+  local open = VRFW.chain.open(board, focus)
+  local st = VRFW.chain.tile_state(board, focus)
   local lines, icon = {}, "icon_unknown"
   if tile.kind == "match" and open then
-    lines = {tile.rival, Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(B, focus))}
-    local r = VRFW.chain.rank_id(B, focus)
+    lines = {tile.rival, Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(board, focus))}
+    local r = VRFW.chain.rank_id(board, focus)
     if r ~= nil then
       lines[2] = lines[2] .. "  ·  " .. Kit.format(T.RANK, VRFW.match_rank.label(r))
     end
     -- Adds the tile's match challenge ([[VRFW.MatchChallenge]]).
-    local mc = VRFW.match_challenge and VRFW.match_challenge.title_of(tile.game, tile.difficulty, VRFW.chain.done(B, focus))
+    local mc = VRFW.match_challenge and VRFW.match_challenge.title_of(tile.game, tile.difficulty, VRFW.chain.done(board, focus))
     lines[2] = lines[2] .. "  |  " .. (mc ~= nil and Kit.format(T.CARD_REQ, mc) or Kit.text(T.CARD_REQ_NONE))
     -- the save's wins of this tile on this board alone (at least 1 once the tile is won)
-    lines[3] = Kit.format(T.CARD_WINS, VRFW.chain.wins_against(B, focus))
+    lines[3] = Kit.format(T.CARD_WINS, VRFW.chain.wins_against(board, focus))
     icon = nil
   elseif tile.kind == "match" then
-    lines = {Kit.text(T.CARD_UNKNOWN), Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(B, focus)), Kit.text(T.LOCKED)}
+    lines = {Kit.text(T.CARD_UNKNOWN), Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(board, focus)), Kit.text(T.LOCKED)}
   elseif tile.kind == "slot" then
     lines = {Kit.text(T.SLOT)}
   elseif tile.kind == "path" then
     lines = {Kit.text(T.CARD_PATH), Kit.text(st ~= "0" and T.PATH_OPEN or T.PATH_RULE)}
     icon = "icon_unblocked"
   elseif tile.kind == "blocked" then
-    local status
+    -- what opens it, and a second line only once that is met
+    lines = {Kit.text(T.CARD_BLOCKED), ReqText(tile)}
     if st ~= "0" then
-      status = Kit.text(T.BLOCKED_OPEN)
-    elseif VRFW.chain.unblocked(B, focus) then
-      status = Kit.text(T.LOCKED)                      -- met: it opens once a tile joined to it is won
-    elseif PreviousRankReq(tile) ~= nil then
-      status = Kit.format(T.BLOCKED_RULE_PREVIOUS_RANK, RankLabel(PreviousRankReq(tile).value))
-    else
-      status = Kit.text(T.BLOCKED_RULE)
+      lines[3] = Kit.text(T.BLOCKED_OPEN)
+    elseif VRFW.chain.unblocked(board, focus) then
+      lines[3] = Kit.text(T.LOCKED)                    -- it opens once a tile joined to it is won
     end
-    lines = {Kit.text(T.CARD_BLOCKED), Kit.format(T.CARD_REQ, ReqText(tile)), status}
     icon = st ~= "0" and "icon_unblocked" or "icon_blocked"
   elseif tile.kind == "schest" then
     lines = {Kit.text(T.CARD_SCHEST), st == "o" and Kit.text(T.CHEST_OPEN) or Kit.text(T.CARD_SCHEST_RULE)}
     icon = st == "o" and "icon_schest_open" or (open and "icon_schest" or "icon_schest_locked")
   elseif tile.kind == "dchest" then
     local status
-    if VRFW.chain.d_chest_empty(B, focus) then
+    if VRFW.chain.d_chest_empty(board, focus) then
       status = Kit.text(T.DCHEST_EMPTY)
     elseif st == "o" then
       status = Kit.text(T.CHEST_OPEN)
-    elseif VRFW.chain.d_chest_ready(B, focus) then
+    elseif VRFW.chain.d_chest_ready(board, focus) then
       status = Kit.text(T.CARD_CHEST)
     elseif st == "h" or st == "a" then
-      status = Kit.text(VRFW.chain.d_chest_waits(B, focus) == "a" and T.DCHEST_HALF_A or T.DCHEST_HALF)
+      status = Kit.text(VRFW.chain.d_chest_waits(board, focus) == "a" and T.DCHEST_HALF_A or T.DCHEST_HALF)
     elseif open then
       -- Handles a chest with no base reward.
-      status = Kit.text(VRFW.chain.d_chest_waits(B, focus) == "a" and T.CARD_ACHEST_RULE or T.CARD_SCHEST_RULE)
+      status = Kit.text(VRFW.chain.d_chest_waits(board, focus) == "a" and T.CARD_ACHEST_RULE or T.CARD_SCHEST_RULE)
     else
       status = Kit.text(T.LOCKED)
     end
     lines = {Kit.text(T.CARD_DCHEST), status}
-    if not VRFW.chain.d_chest_empty(B, focus) and st ~= "o" then
+    if not VRFW.chain.d_chest_empty(board, focus) and st ~= "o" then
       lines[3] = Kit.text((tile.areward or "") ~= "" and T.DCHEST_RULE_A or T.DCHEST_RULE)
     end
     icon = DChestIcon(focus)
@@ -1476,7 +1460,7 @@ local function DrawCard()
     icon = st == "o" and "icon_chest_open" or (open and "icon_chest" or "icon_chest_locked")
   else
     lines = {Kit.text(T.START)}
-    local avg = VRFW.chain.average(B)
+    local avg = VRFW.chain.average(board)
     if avg ~= nil then
       lines[2] = Kit.format(T.CHAIN_RANK, VRFW.match_rank.label(avg))
     end
@@ -1513,11 +1497,11 @@ local function DrawCard()
 end
 
 local function UpdateTitle()
-  local title = B and B.title or ""
+  local title = board and board.title or ""
   if mode == "list" then
     title = Kit.text(T.HUB_TITLE)
   end
-  funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795 --[[_text_sub_title02]], title, 0)
+  funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795, title, 0)
 end
 
 local function UpdateButtonGuide()
@@ -1525,7 +1509,7 @@ local function UpdateButtonGuide()
     funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {G_ACCEPT}, {I_ENTER}, {18}, {}, {})
     funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_ENTER})
   else
-    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.HELP_BTN, G_ACCEPT}, {I_FUNC2, I_ENTER}, {0, 18}, {}, {})
+    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {T.HELP_BTN, G_ACCEPT}, {VRFW.menu_keys.GLYPH_FUNC2, I_ENTER}, {0, 18}, {}, {})
     funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_FUNC2, K_ENTER})
   end
   funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
@@ -1586,12 +1570,12 @@ local function DeclareZones()
     for i, p in pairs(pos) do
       Ptr.box(p[1], p[2], LIST.W / 2, LIST.ROW / 2, i)
     end
-  elseif B ~= nil then
+  elseif board ~= nil then
     local hw, hh = cell / 2, cell / 2
-    if B.layout == "hex" then
+    if board.layout == "hex" then
       hw = cell * G.HEX_DX / 2
-    elseif B.layout == "map" then
-      hw, hh = B.node_size / 2, B.node_size / 2   -- free points: the plate itself (tiles may sit closer than a cell)
+    elseif board.layout == "map" then
+      hw, hh = board.node_size / 2, board.node_size / 2   -- free points: the plate itself (tiles may sit closer than a cell)
     end
     for t, p in pairs(pos) do
       if OVERLAY.on ~= nil then
@@ -1692,17 +1676,17 @@ local function SetHubFocus(i, sound)
 end
 
 local function FirstFocus()
-  for _, t in ipairs(VRFW.chain.sync(B)) do
-    Log("unblocked", B.key, B.tiles[t].id)
+  for _, t in ipairs(VRFW.chain.sync(board)) do
+    Log("unblocked", board.key, board.tiles[t].id)
   end
-  focus = B.start
-  for t, tile in ipairs(B.tiles) do
-    if tile.kind == "match" and VRFW.chain.open(B, t) and not VRFW.chain.done(B, t) then
+  focus = board.start
+  for t, tile in ipairs(board.tiles) do
+    if tile.kind == "match" and VRFW.chain.open(board, t) and not VRFW.chain.done(board, t) then
       focus = t
       break
     end
   end
-  view = math.max(0, math.min(B.tiles[focus].page, Pages() - OnScreen()))
+  view = math.max(0, math.min(board.tiles[focus].page, Pages() - OnScreen()))
 end
 
 local DrawAll   -- defined below (ShowBoard / ShowList call it)
@@ -1734,7 +1718,7 @@ end
 
 -- Shows the board of a hub.
 local function ShowBoard(b)
-  B = b
+  board = b
   mode = "board"
   help_open = false
   FirstFocus()
@@ -1748,7 +1732,7 @@ local function ShowBoard(b)
   UpdateTitle()
   UpdateButtonGuide()
   DrawAll()
-  Log("hub board", B.key, "state", VRFW.chain.state(B))
+  Log("hub board", board.key, "state", VRFW.chain.state(board))
 end
 
 local function ShowList()
@@ -1764,7 +1748,7 @@ DrawAll = function()
   if mode == "list" then
     return DrawList()
   end
-  if B == nil then
+  if board == nil then
     return
   end
   Kit.begin()
@@ -1835,7 +1819,7 @@ end
 
 -- Pays a chest that is declared or already paid.
 local function PayChest(t)
-  local given, why, skipped = VRFW.chain.pay(B, t)
+  local given, why, skipped = VRFW.chain.pay(board, t)
   if given == nil then
     if why == "full" or why == "bank_full" then
       funcLuaCommand(C.SE, SE_NG)
@@ -1856,8 +1840,8 @@ local function PayChest(t)
 end
 
 local function PayPending()
-  for _, t in ipairs(VRFW.chain.unpaid(B)) do
-    Log("chest pays late", B.key, B.tiles[t].id)
+  for _, t in ipairs(VRFW.chain.unpaid(board)) do
+    Log("chest pays late", board.key, board.tiles[t].id)
     if PayChest(t) == "waits" then
       break
     end
@@ -1865,9 +1849,9 @@ local function PayPending()
   if VRFW.chain.news == nil then
     return
   end
-  for _, t in ipairs(VRFW.chain.rank_unpaid(B)) do
-    Log("rank reward pays late", B.key, B.tiles[t].id)
-    local given, why = VRFW.chain.pay_rank(B, t, true)
+  for _, t in ipairs(VRFW.chain.rank_unpaid(board)) do
+    Log("rank reward pays late", board.key, board.tiles[t].id)
+    local given, why = VRFW.chain.pay_rank(board, t, true)
     if given == nil then
       if why == "full" then
         funcLuaCommand(C.SE, SE_NG)
@@ -1876,8 +1860,8 @@ local function PayPending()
       break
     end
   end
-  local news = VRFW.chain.news(B)
-  VRFW.chain.clear_news(B)
+  local news = VRFW.chain.news(board)
+  VRFW.chain.clear_news(board)
   for _, r in ipairs(news) do
     funcLuaCommand(C.SE, SE_DECIDE)
     ItemGet(r.id)
@@ -1888,7 +1872,7 @@ local function PayPending()
 end
 
 local function Decide()
-  local tile = B and B.tiles[focus]
+  local tile = board and board.tiles[focus]
   if tile == nil or tile.kind == "start" then
     funcLuaCommand(C.SE, SE_OK)
     return
@@ -1899,11 +1883,11 @@ local function Decide()
     return
   end
   if tile.kind == "path" then
-    funcLuaCommand(C.SE, VRFW.chain.done(B, focus) and SE_OK or SE_NG)
+    funcLuaCommand(C.SE, VRFW.chain.done(board, focus) and SE_OK or SE_NG)
     return
   end
   if tile.kind == "blocked" then
-    if VRFW.chain.done(B, focus) then
+    if VRFW.chain.done(board, focus) then
       funcLuaCommand(C.SE, SE_OK)
       return
     end
@@ -1912,27 +1896,27 @@ local function Decide()
     Message(Kit.format(T.BLOCKED_MSG, ReqText(tile)), C.MSG_BUTTON_ACCEPT)
     return
   end
-  if tile.kind == "dchest" and VRFW.chain.d_chest_empty(B, focus) then
+  if tile.kind == "dchest" and VRFW.chain.d_chest_empty(board, focus) then
     funcLuaCommand(C.SE, SE_NG)
     Log("dchest disabled", tile.id)
     Message(Kit.text(T.DCHEST_EMPTY), C.MSG_BUTTON_ACCEPT)
     return
   end
-  if not VRFW.chain.open(B, focus) then
+  if not VRFW.chain.open(board, focus) then
     funcLuaCommand(C.SE, SE_NG)
     Log("locked", tile.id)
     Message(Kit.text(tile.kind == "schest" and T.SCHEST or T.LOCKED_MSG), C.MSG_BUTTON_ACCEPT)
     return
   end
   if tile.kind == "dchest" then
-    local st = VRFW.chain.tile_state(B, focus)
+    local st = VRFW.chain.tile_state(board, focus)
     if st == "o" then
       funcLuaCommand(C.SE, SE_OK)
       return
     end
-    if not VRFW.chain.d_chest_ready(B, focus) then
+    if not VRFW.chain.d_chest_ready(board, focus) then
       funcLuaCommand(C.SE, SE_NG)
-      local waits = VRFW.chain.d_chest_waits(B, focus)
+      local waits = VRFW.chain.d_chest_waits(board, focus)
       Log("dchest waits for", waits, tile.id, st)
       if st == "h" or st == "a" then
         Message(Kit.text(waits == "a" and T.DCHEST_HALF_A or T.DCHEST_HALF), C.MSG_BUTTON_ACCEPT)
@@ -1942,7 +1926,7 @@ local function Decide()
       return
     end
     funcLuaCommand(C.SE, SE_DECIDE)
-    VRFW.chain.open_chest(B, focus)
+    VRFW.chain.open_chest(board, focus)
     DrawAll()
     if not PayChest(focus) then
       Message(Kit.text(T.CHEST_OPENED), C.MSG_BUTTON_ACCEPT)
@@ -1950,12 +1934,12 @@ local function Decide()
     return
   end
   if tile.kind == "chest" or tile.kind == "schest" then
-    if VRFW.chain.done(B, focus) then
+    if VRFW.chain.done(board, focus) then
       funcLuaCommand(C.SE, SE_OK)
       return
     end
     funcLuaCommand(C.SE, SE_DECIDE)
-    VRFW.chain.open_chest(B, focus)
+    VRFW.chain.open_chest(board, focus)
     DrawAll()
     if not PayChest(focus) then
       Message(Kit.text(T.CHEST_OPENED), C.MSG_BUTTON_ACCEPT)
@@ -1964,8 +1948,8 @@ local function Decide()
   end
   -- Checks the tile's match challenge.
   local challenge = VRFW.match_challenge
-  local beaten = VRFW.chain.done(B, focus)
-  local route = B and B.title or nil
+  local beaten = VRFW.chain.done(board, focus)
+  local route = board and board.title or nil
   local warning = challenge and challenge.warning(tile.game, 0, tile.difficulty, beaten, route)
   local supplied = false
   if warning ~= nil then
@@ -1986,11 +1970,11 @@ local function Decide()
     end
   end
   funcLuaCommand(C.SE, SE_DECIDE)
-  if not Ask(Kit.format(T.ASK, tile.rival, (VRFW.chain.rival_level(B, focus)))) then
+  if not Ask(Kit.format(T.ASK, tile.rival, (VRFW.chain.rival_level(board, focus)))) then
     Log("match declined", tile.id)
     return
   end
-  Log("match", B.key, tile.id, "game", tile.game, "difficulty", tile.difficulty, "level", tile.level)
+  Log("match", board.key, tile.id, "game", tile.game, "difficulty", tile.difficulty, "level", tile.level)
   if challenge ~= nil then
     -- the in-match half of the challenge: its aura and move rules (the supplied squad plays the row without them)
     challenge.arm_auras(tile.game, supplied and challenge.SUPPLY_ROW or tile.difficulty, beaten)
@@ -2001,20 +1985,20 @@ local function Decide()
   end
   VRFW.param.clear(KEY_PICK_CHAIN)
   if HUB ~= nil then
-    VRFW.param.set(KEY_PICK_CHAIN, B.i + 1)   -- the opener plays the tile of THIS chain
+    VRFW.param.set(KEY_PICK_CHAIN, board.i + 1)   -- the opener plays the tile of THIS chain
   end
   Close(focus)
 end
 
 local function SetFocus(t, sound)
-  if B == nil or t == nil or t < 1 or t > #B.tiles or t == focus then
+  if board == nil or t == nil or t < 1 or t > #board.tiles or t == focus then
     return
   end
   focus = t
   if sound then
     funcLuaCommand(C.SE, SE_OK)
   end
-  local p = B.tiles[t].page
+  local p = board.tiles[t].page
   if Shown(p) == nil then
     view = p < view and p or math.max(0, p - OnScreen() + 1)
     DrawAll()
@@ -2025,13 +2009,13 @@ local function SetFocus(t, sound)
 end
 
 local function BoardPlace(t)
-  local tile = B.tiles[t]
-  if B.layout == "map" then
+  local tile = board.tiles[t]
+  if board.layout == "map" then
     return tile.col, tile.row   -- screen points: only the direction between two tiles counts
-  elseif B.layout == "hex" then
+  elseif board.layout == "hex" then
     return tile.col * G.HEX_DX, tile.row + (tile.col % 2) * 0.5   -- the honeycomb's half rows
   end
-  return tile.page * (B.cols + G.GAP) + tile.col, tile.row
+  return tile.page * (board.cols + G.GAP) + tile.col, tile.row
 end
 
 -- two directions closer than this (as cosines) are a tie
@@ -2039,13 +2023,13 @@ local SAME_FIT = 0.000001
 
 -- Moves the focus the way an arrow follows the lines.
 local function MoveFocus(dx, dy)
-  if B == nil then
+  if board == nil then
     return
   end
   local x, y = BoardPlace(focus)
-  local min_fit = math.cos(B.direction_tolerance_degrees * math.pi / 180) - SAME_FIT
+  local min_fit = math.cos(board.direction_tolerance_degrees * math.pi / 180) - SAME_FIT
   local best, best_fit, best_side = nil, nil, nil
-  for _, j in ipairs(B.tiles[focus].links) do
+  for _, j in ipairs(board.tiles[focus].links) do
     local jx, jy = BoardPlace(j)
     local fit = ((jx - x) * dx + (jy - y) * dy) / math.sqrt((jx - x) ^ 2 + (jy - y) ^ 2)
     local side = dx ~= 0 and jy or jx
@@ -2074,7 +2058,7 @@ end
 
 -- Handles the wheel on a board of 3 or more pages.
 local function PageStep(d)
-  if B == nil or Pages() <= OnScreen() then
+  if board == nil or Pages() <= OnScreen() then
     return
   end
   local v = math.max(0, math.min(view + d, Pages() - OnScreen()))
@@ -2083,13 +2067,13 @@ local function PageStep(d)
   end
   view = v
   -- the new pages come in from the side they were turned to (Step eases the offset to 0)
-  slide = d * ((B.layout == "hex" and HexWidth() or B.cols) + G.GAP) * cell
-  if Shown(B.tiles[focus].page) == nil then
+  slide = d * ((board.layout == "hex" and HexWidth() or board.cols) + G.GAP) * cell
+  if Shown(board.tiles[focus].page) == nil then
     local into = d > 0 and view + 1 or view
-    local row, best, bd = B.tiles[focus].row, nil, nil
-    for t, tile in ipairs(B.tiles) do
+    local row, best, bd = board.tiles[focus].row, nil, nil
+    for t, tile in ipairs(board.tiles) do
       if tile.page == into then
-        local dist = math.abs(tile.row - row) * 100 + (d > 0 and tile.col or B.cols - tile.col)
+        local dist = math.abs(tile.row - row) * 100 + (d > 0 and tile.col or board.cols - tile.col)
         if bd == nil or dist < bd then
           best, bd = t, dist
         end
@@ -2164,7 +2148,7 @@ function OnInit()
   end
   ready = false
   open_guard = VRFW.key_repeat.wait(20)
-  B = nil
+  board = nil
   pay_check = nil
   local i = -1
   if VRFW.param.has(KEY_CHAIN) then
@@ -2180,7 +2164,7 @@ function OnInit()
   if VRFW.chain == nil then
     Log("error", "VRFW.chain missing (the menu part's lua\\_all\\030_chain.lua did not run in this VM)")
   else
-    B = VRFW.chain.board(i)
+    board = VRFW.chain.board(i)
     if hub_slot ~= nil and VRFW.chain.hub ~= nil then
       HUB = VRFW.chain.hub(hub_slot)
     end
@@ -2195,11 +2179,11 @@ function OnInit()
       end
     end
     htop = math.max(1, math.min(hfocus, #HUB - ListRows() + 1))
-    B = HUB[hfocus]
-    Log("open hub", hub_slot, "chains", #HUB, "focus", B.key)
+    board = HUB[hfocus]
+    Log("open hub", hub_slot, "chains", #HUB, "focus", board.key)
     return
   end
-  if B == nil then
+  if board == nil then
     Log("open", "chain", i, "no board: closing")
     return
   end
@@ -2208,7 +2192,7 @@ function OnInit()
   CardAt(CARD.HOME_CY)
   -- the walking node (param), else the node whose overhead walk has a picture of this board's view: the same form
   local walking = VRFW.param.has(OVERLAY.P)
-  local node = walking and Int(VRFW.param.get(OVERLAY.P)) - 1 or (B.walk_node or -1)
+  local node = walking and Int(VRFW.param.get(OVERLAY.P)) - 1 or (board.walk_node or -1)
   VRFW.param.clear(OVERLAY.P)
   if node >= 0 then
     local map, _, point, _, _, _, _, _, _, spacing, view, road, picture = funcLuaCommand(OVERLAY.WALK, node)
@@ -2239,7 +2223,7 @@ function OnInit()
       else
         reason = "the walk's point, view or board spacing does not read as numbers"
       end
-      Log.warn("board picture not set for", B.key, "node", node, ":", reason, "(the default background shows)")
+      Log.warn("board picture not set for", board.key, "node", node, ":", reason, "(the default background shows)")
     end
   end
   if VRFW.param.has(OVERLAY.P_AUTO) then
@@ -2247,7 +2231,7 @@ function OnInit()
     VRFW.param.clear(OVERLAY.P_AUTO)
     Log("auto-pick of tile", OVERLAY.auto, "(picked in the walk)")
   end
-  Log("open", B.key, "tiles", #B.tiles, "pages", Pages(), "state", VRFW.chain.state(B), "focus", B.tiles[focus].id, "rank", VRFW.chain.average(B))
+  Log("open", board.key, "tiles", #board.tiles, "pages", Pages(), "state", VRFW.chain.state(board), "focus", board.tiles[focus].id, "rank", VRFW.chain.average(board))
 end
 
 -- The tile plates keep no engine mouse zone.
@@ -2261,7 +2245,7 @@ end
 -- Links are roads in the overlay form with board pieces (DrawRoads), else lines (DrawLinks: one each, a link to another
 -- page one bar); orbs: `orbs` per match tile with board pieces (DrawNode), none otherwise.
 local function PoolsUsed()
-  local boards = HUB or {B}
+  local boards = HUB or {board}
   local rows = HUB ~= nil and LIST.ROWS or 0
   local tiles, matches, links = rows, rows, 0
   for _, b in ipairs(boards) do
@@ -2299,7 +2283,7 @@ local function ReadPools()
     return n
   end
   local tiles, matches, roads, lines, orbs = 0, 0, 0, 0, 0
-  if B ~= nil then
+  if board ~= nil then
     tiles, matches, roads, lines, orbs = PoolsUsed()
   end
   N.TILE = math.min(tiles, created(L_TILE), created(L_EMB), created(NL.PSIDE), created(NL.PTOP))
@@ -2398,7 +2382,7 @@ function OnOpenLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_ROW and a2 == 0 then
     Kit.open_list_anchor(a1, L_CURSOR, CUR)
-    if B == nil then
+    if board == nil then
       Close(0)
       return
     end
@@ -2520,10 +2504,10 @@ end
 -- frame-calls: own screen: polls the pointer each Step (no engine input event yet); draws only while a page slide
 -- eases or after an event, pays pending chests once per board.
 function Step()
-  if OVERLAY.auto ~= nil and B ~= nil then
+  if OVERLAY.auto ~= nil and board ~= nil then
     local t = OVERLAY.auto
     OVERLAY.auto = nil
-    Close(B.tiles[t] ~= nil and t or 0) -- a tile picked in the walk: the opener plays it as if picked here
+    Close(board.tiles[t] ~= nil and t or 0) -- a tile picked in the walk: the opener plays it as if picked here
     return
   end
   if vrfw_co ~= nil then
@@ -2545,10 +2529,10 @@ function Step()
     open_guard:start()
   end
   -- Pays chests that were opened but never paid (VRFW.chain.unpaid).
-  if ready and open_guard:over() and vrfw_co == nil and mode == "board" and B ~= nil and pay_check ~= B then
-    pay_check = B
-    local rank_due = VRFW.chain.news ~= nil and (#VRFW.chain.news(B) > 0 or #VRFW.chain.rank_unpaid(B) > 0)
-    if (VRFW.chain.unpaid ~= nil and #VRFW.chain.unpaid(B) > 0) or rank_due then
+  if ready and open_guard:over() and vrfw_co == nil and mode == "board" and board ~= nil and pay_check ~= board then
+    pay_check = board
+    local rank_due = VRFW.chain.news ~= nil and (#VRFW.chain.news(board) > 0 or #VRFW.chain.rank_unpaid(board) > 0)
+    if (VRFW.chain.unpaid ~= nil and #VRFW.chain.unpaid(board) > 0) or rank_due then
       StartCo(PayPending)
     end
   end
@@ -2556,7 +2540,7 @@ function Step()
     PollPointer()
   end
   -- Eases a page turn's slide.
-  if ready and slide ~= 0 and B ~= nil then
+  if ready and slide ~= 0 and board ~= nil then
     slide = slide * G.SLIDE_KEEP
     if math.abs(slide) < G.SLIDE_END then
       slide = 0

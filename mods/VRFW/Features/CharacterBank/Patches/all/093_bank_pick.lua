@@ -31,16 +31,10 @@ if VRFW.bank_pick == nil then
     PICKING = VRFW.crc32("VRFW.bank_pick_rows"),
     PICK_MASK = VRFW.crc32("VRFW.bank_pick_row_mask"),
     PICKED_ROW = VRFW.crc32("VRFW.bank_pick_row"),
-    -- The confirmation (spec.confirm): its question's text id and the panel id a window hook draws for it; while the
-    -- question is up, CONFIRM_SHOWN holds the panel id and CONFIRM_BASE / _CARD / _MOVE / _SET the pair it asks about
-    -- (_SET: the build of the card's the pair names, 0 = what he wears now).
+    -- The confirmation (spec.confirm): its question's text id and the id of the dialog that asks it (a mod's, registered
+    -- in the bank's VM with K.dialog; none = the plain question over the base's card).
     CONFIRM_TEXT = VRFW.crc32("VRFW.bank_pick_confirm_text"),
-    CONFIRM_PANEL = VRFW.crc32("VRFW.bank_pick_confirm_panel"),
-    CONFIRM_SHOWN = VRFW.crc32("VRFW.bank_pick_confirm_shown"),
-    CONFIRM_BASE = VRFW.crc32("VRFW.bank_pick_confirm_base"),
-    CONFIRM_CARD = VRFW.crc32("VRFW.bank_pick_confirm_card"),
-    CONFIRM_MOVE = VRFW.crc32("VRFW.bank_pick_confirm_move"),
-    CONFIRM_SET = VRFW.crc32("VRFW.bank_pick_confirm_set"),
+    CONFIRM_DIALOG = VRFW.crc32("VRFW.bank_pick_confirm_dialog"),
     CONFIRM_WINDOW = 191,        -- the game's card window: the question over the base's card
     -- The set step (spec.sets): on (1) or off, and the build the picked card wore for the move step (0 = his current
     -- build).
@@ -55,6 +49,8 @@ if VRFW.bank_pick == nil then
   end
   --- Advanced: State and keys of the bank pick.
   VRFW.bank_pick = K
+  -- dialog id -> fn(text, pair) -> yes: the confirmation dialogs mods registered in this VM (K.dialog)
+  K.dialogs = {}
 
   local logger
   local function log(...)
@@ -119,7 +115,7 @@ if VRFW.bank_pick == nil then
     local moves, confirm = spec ~= nil and spec.moves or nil, spec ~= nil and spec.confirm or nil
     put_param(K.MOVES, moves and moves.command)
     put_param(K.CONFIRM_TEXT, confirm and confirm.text)
-    put_param(K.CONFIRM_PANEL, confirm and confirm.panel)
+    put_param(K.CONFIRM_DIALOG, confirm and confirm.dialog)
     put_param(K.SETS, moves and spec.sets == true and 1 or nil)
     local reasons = moves and type(moves.reasons) == "table" and moves.reasons or {}
     for code = 1, K.REASON_CODES do
@@ -237,7 +233,7 @@ if VRFW.bank_pick == nil then
   --- command allows and a press there picks that move, a press on a refused row shows its sentence (Back: the card
   --- list again).
   --- spec.confirm: optional, with spec.moves {text = text id ({1} the picked card's name, {2} the move's),
-  --- panel = an id a window hook draws for the question (VRFW.bank_pick.confirmation)}: the yes / no question over the
+  --- dialog = optional, the id of a mod's dialog that asks it (VRFW.bank_pick.dialog)}: the yes / no question over the
   --- base's card ends the pick on yes; no goes back to the move rows.
   --- spec.sets: optional, with spec.moves, true: the set card pressed on the bank grid filtered on the player
   --- (VRFW.bank_set_grid; his own card when he has no set) is worn (VRFW.team_loadout.set_wear) while his move rows
@@ -266,32 +262,12 @@ if VRFW.bank_pick == nil then
     return picked
   end
 
-  --- VRFW.bank_pick.confirmation(panel): the pair the open confirmation of panel id `panel` asks about, as {base, card,
-  --- move, set}; nil when no such question is up (a window hook's read: the general window draws the panel from it).
-  function K.confirmation(panel)
-    if panel == nil or VRFW.param.get(K.CONFIRM_SHOWN) ~= panel then
-      return nil
-    end
-    return {base = card_of(VRFW.param.get(K.CONFIRM_BASE)), card = card_of(VRFW.param.get(K.CONFIRM_CARD)),
-      move = card_of(VRFW.param.get(K.CONFIRM_MOVE)), set = card_of(VRFW.param.get(K.CONFIRM_SET))}
-  end
-
-  --- VRFW.bank_pick.show_pair(panel, base, card[, move[, set]]): the pair the next card window asks about or names (`set`:
-  --- the build of the card's the pair names, 0 = what he wears now), for the
-  --- window hook of panel id `panel` (VRFW.bank_pick.confirmation); show_pair(nil) once that window has closed. The
-  --- confirmation of a request uses it, and any bank window that shows a pair (VRD's partner lock notice).
-  function K.show_pair(panel, base, card, move, set)
-    if panel == nil then
-      for _, key in ipairs({K.CONFIRM_SHOWN, K.CONFIRM_BASE, K.CONFIRM_CARD, K.CONFIRM_MOVE, K.CONFIRM_SET}) do
-        VRFW.param.clear(key)
-      end
-      return
-    end
-    VRFW.param.replace(K.CONFIRM_BASE, base or 0)
-    VRFW.param.replace(K.CONFIRM_CARD, card or 0)
-    VRFW.param.replace(K.CONFIRM_MOVE, move or 0)
-    VRFW.param.replace(K.CONFIRM_SET, set or 0)
-    VRFW.param.replace(K.CONFIRM_SHOWN, panel)
+  --- VRFW.bank_pick.dialog(id, fn): in the bank's VM, the dialog of id `id` (spec.confirm.dialog) asks the confirmation:
+  --- fn(text, pair) answers true on yes, inside the bank's window coroutine; pair = {base, card, move, set} (`set`: the
+  --- build of the card's the pick wears, 0 = his own). A confirmation without a dialog is the plain question over the
+  --- base's card.
+  function K.dialog(id, fn)
+    K.dialogs[id] = fn
   end
 
   --- VRFW.bank_pick.request(): the open request as {base, refusal, number, count}, nil when none is open (the bank's side).

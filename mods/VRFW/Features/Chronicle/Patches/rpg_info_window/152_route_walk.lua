@@ -10,7 +10,7 @@
 do
   local RW = {
     KEY = "VRFW.route_walk",                       -- the field mode (mods/VRFW/Features/FieldModes/field_modes.toml)
-    STATE = VRFW.commands.VRFW_FIELD_STATE,        -- () -> on, key, play mode, walker, map, seq
+    MAP = VRFW.commands.VRFW_MAP_WALK_MAP,         -- () -> the id of the map the field is on, 0 during a map jump
     RETURN = VRFW.commands.VRFW_FIELD_RETURN,      -- () -> true when the board is reserved (the field mode left)
     MENU_HOLD = VRFW.commands.VRFW_FIELD_MENU_HOLD, -- every frame of a question or the view: Start / Select wait
     WALK = VRFW.commands.VRFW_TEAM_ROUTE_NODE_WALK, -- (node index) -> map, entry, "x,z,radius", hour, map name, npc, kit, facing, overhead, spacing, view
@@ -27,6 +27,7 @@ do
     -- the host: a scene character (the menu scenes' actor path, menu-scene.md «Scene actors with the NPC pack»)
     CREATE = VRFW.commands.CREATE_SCN_CHARA, KIT_CREATE = 3201418067, BUILDING = 72150831, FADE = 2558183053,
     SHOW = 1890282463, MOTION = 3429940381, DELETE = 2054212170,
+    SCALE_COLUMN = 1,                              -- create argument 15, the chara_scale column with the game's fallbacks (072_menu_scene_actors_body.lua)
     MOTION_PACK = VRFW.commands.VRFW_SCN_CHARA_MOTION_PACK, MOTION_SET = VRFW.commands.VRFW_CHARA_MOTION_SET,
     HOST_CLIPS = { VRFW.crc32("NPC腕組み立ち1L"), VRFW.crc32("NPC立ち1L") }, -- his NPC pack's stand, the plain stand
     HOST_PACK = "p060",                            -- the NPC pack that holds HOST_CLIPS
@@ -45,14 +46,14 @@ do
     AIM_SETTLE_FRAMES = 20,                                   -- aiming frames before the chain board is laid over the view
     ARRIVAL = 30,                                  -- frames after the host shows before the view opens at the arrival
   }
-  local st = { walk = nil, armed = true, co = nil, frame = 0, host = nil, view = nil, at_arrival = false }
+  local st = { walk = nil, armed = true, co = nil, frame = 0, host = nil, view = nil, at_arrival = false, away = false }
   local log = VRFW.logger.new("route_walk")
 
   local function F(cmd, ...)
     return funcLuaCommand(cmd, ...)
   end
 
-  -- The walking node's walk: {node, x, z, r, map_name, npc, kit, facing, overhead, view = {pitch, yaw, fov, height}}, or nil.
+  -- The walking node's walk: {node, map, x, z, r, map_name, npc, kit, facing, overhead, view = {pitch, yaw, fov, height}}, or nil.
   local function walk_of()
     if not VRFW.param.has(RW.P_NODE) then return nil end
     local node = VRFW.param.get(RW.P_NODE)
@@ -61,7 +62,7 @@ do
     local x, z, r = string.match(p, "^([^,]+),([^,]+),([^,]+)$")
     x, z, r = tonumber(x), tonumber(z), tonumber(r)
     if x == nil or z == nil or r == nil then return nil end
-    local w = { node = node, x = x, z = z, r = r, map_name = tostring(name or ""), npc = tonumber(npc) or 0,
+    local w = { node = node, map = VRFW.ids.unsigned(map), x = x, z = z, r = r, map_name = tostring(name or ""), npc = tonumber(npc) or 0,
       kit = tonumber(kit) or 0, facing = tonumber(facing) or 180, overhead = overhead == true }
     local v = {}
     for n in string.gmatch(tostring(view or ""), "[^,]+") do v[#v + 1] = tonumber(n) end
@@ -78,12 +79,12 @@ do
     local rot = math.rad(w.facing)
     local h, how
     if w.kit ~= 0 then
-      h = F(RW.KIT_CREATE, w.npc, 1, w.x, 0, w.z, 0, rot, 0, 9, true, false, 0, false, 1, 6, false, 255, w.kit,
+      h = F(RW.KIT_CREATE, w.npc, 1, w.x, 0, w.z, 0, rot, 0, 9, true, false, 0, false, 1, RW.SCALE_COLUMN, false, 255, w.kit,
         0xFFFF, 0, false, 0, 0, false, false, true, false)
       how = string.format("kit 0x%08X", VRFW.ids.unsigned(w.kit))
     end
     if type(h) ~= "number" or h == 0 then
-      h = F(RW.CREATE, w.npc, 1, w.x, 0, w.z, 0, rot, 0, 9, true, false, 0, false, 0, 6)
+      h = F(RW.CREATE, w.npc, 1, w.x, 0, w.z, 0, rot, 0, 9, true, false, 0, false, 0, RW.SCALE_COLUMN)
       how = (how and how .. " gave nothing: " or "") .. "his own clothes"
     end
     if type(h) ~= "number" or h == 0 then
@@ -224,29 +225,26 @@ do
   local function reset()
     if st.view ~= nil then view_end("the walk ended") end
     host_drop()
-    st.walk, st.armed, st.co, st.frame, st.at_arrival = nil, true, nil, 0, false
+    st.walk, st.armed, st.co, st.frame, st.at_arrival, st.away = nil, true, nil, 0, false, false
   end
 
-  -- The menu presence version the field mode was last seen off at (nil = not off, or no menu news here): the mode is
-  -- entered only from a menu (VRFW_FIELD_ENTER, then a map jump), so off it is asked again only after a menu opened or
-  -- closed, not every frame of the field.
-  local off_at = nil
-  local function presence_version()
-    local presence = VRFW.menu and VRFW.menu.presence
-    return presence ~= nil and type(presence.version) == "function" and presence.version() or nil
+  -- Whether the walker is on another map than the node's (a door of VRFW.Map.Walk): the node's point and host wait there.
+  local function away(w)
+    if st.frame % RW.EVERY == 0 and st.view == nil then
+      local map = VRFW.ids.unsigned(VRFW.host.command(RW.MAP))
+      local was = st.away
+      if map ~= 0 then st.away = map ~= w.map end   -- 0: a map jump runs, the next look knows
+      if st.away and not was then host_drop() end
+    end
+    return st.away
   end
 
   local function step()
-    local version = presence_version()
-    if version ~= nil and version == off_at then return end
-    local on, key = VRFW.host.command(RW.STATE)
-    if on ~= true or key ~= RW.KEY then
+    if VRFW.field_walk.mode() ~= RW.KEY then
       if st.walk ~= nil or st.host ~= nil or st.view ~= nil then reset() end
       st.frame = 0
-      off_at = version
       return
     end
-    off_at = nil
     st.frame = st.frame + 1
     if st.co ~= nil then
       VRFW.host.command(RW.MENU_HOLD)
@@ -262,6 +260,7 @@ do
       VRFW.param.clear(RW.P_VIEW)
     end
     local w = st.walk
+    if away(w) then return end
     if w.overhead then host_step(w) end
     if st.view ~= nil then return view_step(w) end
     local x, y, z = funcLuaCommand(RW.POS)
@@ -291,7 +290,7 @@ do
     end
   end
 
-  -- frame-calls: off the route walk the field mode is asked only after a menu change (off_at); during the walk it
+  -- frame-calls: off the route walk the field mode is asked only after a menu change (VRFW.field_walk.mode); during the walk it
   -- follows the walker's place and the talk key each frame: no engine event for either
   VRFW.host.wrap("PostStep", function(post)
     return function(...)

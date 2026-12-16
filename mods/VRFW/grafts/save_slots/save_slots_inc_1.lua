@@ -153,7 +153,7 @@ function VRFW.save_slots.before_game_start(gamestartLayer)
   -- Reopens on cancel or failure.
   Reopen()
   funcLuaMenuCommand(VRFW_SS_G.MENU_ACTIVE, n, true)
-  funcLuaMenuCommand(VRFW_SS_G.ANIME, gamestartLayer, 0, 71445658 --[[Open]], 0, 2675529103 --[[start]])
+  funcLuaMenuCommand(VRFW_SS_G.ANIME, gamestartLayer, 0, @crc:Open@, 0, @crc:start@)
   funcLuaMenuCommand(VRFW_SS_G.FOCUS_ENABLE, gamestartLayer, true)
   return false
 end

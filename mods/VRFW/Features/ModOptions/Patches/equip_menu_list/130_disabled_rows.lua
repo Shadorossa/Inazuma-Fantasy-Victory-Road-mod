@@ -12,7 +12,7 @@ if VRFW.host ~= nil then
   local SE_CANNOT = 2086672038                     -- sy0003
   local TAB_LAYER = VRFW.name_ids.cmn06_20_list_tab_item
   local EQUIP = 4067673008                         -- OnFunction "equip"
-  local NAME_NODES = { 931545948, 3705682548 }     -- _text_list01_on, _text_list01_off
+  local NAME_NODES = { VRFW.name_ids._text_list01_on, VRFW.name_ids._text_list01_off }
   local SHADE = 0.5                                -- the game's shade of a row that cannot be chosen
   local NO_ROW = 2                                 -- CheckEnableEquip: nothing to equip (refusal sound, no window)
 

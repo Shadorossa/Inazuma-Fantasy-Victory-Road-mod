@@ -1,0 +1,280 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ares_legend"` in chain_ares_legend_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ares_legend"
+game = "VR.Match.Lunar_Prime_Academy_To_The_Top"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Ares Legends",
+  es = "Leyendas de Ares",
+  fr = "Légendes d'Ares",
+  de = "Ares-Legenden",
+  it = "Leggende di Ares",
+  pt = "Lendas de Ares",
+  ja = "アレスの伝説の対戦",
+  zh_hans = "阿瑞斯传说",
+  zh_hant = "阿瑞斯傳說",
+}
+board = { layout = "hex", cols = 6, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO); its row and column links stay neighbours
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 1]
+links = ["m01"]
+
+# fbtl_cro07_legend_ARES_01: The Princelings (tm_cro_legend_ARES_03), kit «Secret Service Away Kit» is not its own
+[[add.tile]]
+id = "m01"
+at = [2, 1]
+links = ["m02"]
+team = "VR.Team.The_Princelings"
+level = 99
+challenge = "VictoryRoadDeluxe.GirlsOnly"
+drops = {
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Burnout" = 15,  # «Burnout» (a move this team plays)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Combustion_Catch" = 15,  # «Combustion Catch» (a move this team plays)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (a usual drop of the same game)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_02: The Princesses (tm_cro_legend_ARES_04), no kit
+[[add.tile]]
+id = "m02"
+at = [3, 1]
+links = ["m03"]
+team = "VR.Team.The_Princesses"
+level = 99
+challenge = "VictoryRoadDeluxe.BoysOnly"
+drops = {
+  "VR.Technique.Maelstrom_The_Hand" = 15,  # «Maelstrom the Hand» (a move this team plays)
+  "VR.Technique.Mermaids_Veil" = 15,  # «Mermaid's Veil» (a move this team plays)
+  "VR.Technique.Flower_Power" = 15,  # «Flower Power» (a move this team plays)
+  "VR.Technique.Barrier_Reef" = 15,  # «Barrier Reef» (a move this team plays)
+  "VR.Technique.Hey_Presto" = 15,  # «Hey Presto» (a usual drop of the same game)
+  "VR.Technique.Whirlwind_Force" = 15,  # «Whirlwind Force» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_03: Green Hill (tm_cro_legend_ARES_05), own kit «Green Hill Kit»
+[[add.tile]]
+id = "m03"
+at = [4, 1]
+links = ["m04"]
+team = "VR.Team.Green_Hill"
+level = 99
+drops = {
+  "VR.Technique.Tarzan_Kick" = 15,  # «Tarzan Kick» (a move this team plays)
+  "VR.Technique.Hammer_Of_Fury" = 15,  # «Hammer of Fury» (a move this team plays)
+  "VR.Technique.Song_Of_The_Three_Kingdoms" = 15,  # «Song of the Three Kingdoms» (a move this team plays)
+  "VR.Technique.Snakebite" = 15,  # «Snakebite» (a move this team plays)
+  "VR.Technique.Boomerang_Bluff" = 15,  # «Boomerang Bluff» (a usual drop of the same game)
+  "VR.Technique.Bouncing_Bomb" = 15,  # «Bouncing Bomb» (a usual drop of the same game)
+}
+[[add.tile.rank_reward]]
+rank = "A"
+rival = "kit"
+[[add.tile.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# fbtl_cro07_legend_ARES_04: Spec Pantheon (tm_cro_legend_ARES_06), kit «Zeus Kit (Ares)» is not its own
+[[add.tile]]
+id = "m04"
+at = [5, 1]
+links = ["m05"]
+team = "VR.Team.Spec_Pantheon"
+level = 99
+drops = {
+  "VR.Technique.Southern_Cross" = 15,  # «Southern Cross» (a move this team plays)
+  "VR.Technique.Hunters_Net" = 15,  # «Hunter's Net» (a move this team plays)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a move this team plays)
+  "VR.Technique.Field_Of_Force" = 15,  # «Field of Force» (a move this team plays)
+  "VR.Technique.Log_Roll" = 15,  # «Log Roll» (a usual drop of the same game)
+  "VR.Technique.Thiefs_Eye" = 15,  # «Thief's Eye» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_05: Frostflame (tm_cro_legend_ARES_07), no kit
+[[add.tile]]
+id = "m05"
+at = [5, 2]
+links = ["m06"]
+team = "VR.Team.Frostflame"
+level = 99
+drops = {
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Shot_Stopper" = 15,  # «Shot Stopper» (a move this team plays)
+  "VR.Technique.Gravity_Point" = 15,  # «Gravity Point» (a move this team plays)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a usual drop of the same game)
+  "VR.Technique.Dragster" = 15,  # «Dragster» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_06: Ares Vanguard (tm_cro_legend_ARES_08), no kit
+[[add.tile]]
+id = "m06"
+at = [4, 2]
+links = ["m07"]
+team = "VR.Team.Ares_Vanguard"
+level = 99
+drops = {
+  "VR.Technique.Maelstrom_The_Hand" = 15,  # «Maelstrom the Hand» (a move this team plays)
+  "VR.Technique.Mermaids_Veil" = 15,  # «Mermaid's Veil» (a move this team plays)
+  "VR.Technique.Flower_Power" = 15,  # «Flower Power» (a move this team plays)
+  "VR.Technique.Barrier_Reef" = 15,  # «Barrier Reef» (a move this team plays)
+  "VR.Technique.Blast_Mine" = 15,  # «Blast Mine» (a usual drop of the same game)
+  "VR.Technique.Pyrokinetic" = 15,  # «Pyrokinetic» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_07: True Lunar Prime Academy (tm_cro_legend_ARES_10), no kit
+[[add.tile]]
+id = "m07"
+at = [3, 2]
+links = ["m08"]
+team = "VR.Team.True_Lunar_Prime_Academy"  # the retail team of its legend game (owner rule: vanilla teams first)
+level = 99
+drops = {
+  "VR.Technique.Royal_Lancer" = 15,  # «Royal Lancer» (a move this team plays)
+  "VR.Technique.Dance_On_Air" = 15,  # «Dance on Air» (a move this team plays)
+  "VR.Technique.Meteor_Blade" = 15,  # «Meteor Blade» (a move this team plays)
+  "VR.Technique.Hey_Presto" = 15,  # «Hey Presto» (a move this team plays)
+  "VR.Technique.Mystifying_Mist" = 15,  # «Mystifying Mist» (a usual drop of the same game)
+  "VR.Technique.Grand_Slam" = 15,  # «Grand Slam» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_08: Little Stars (tm_cro_legend_ARES_01), no kit
+[[add.tile]]
+id = "m08"
+at = [2, 2]
+links = ["m09"]
+team = "VR.Team.Starlings"
+level = 99
+drops = {
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a move this team plays)
+  "VR.Technique.Foul_Offence" = 15,  # «Foul Offence» (a move this team plays)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a move this team plays)
+  "VR.Technique.Ozone_Flayer" = 15,  # «Ozone Flayer» (a move this team plays)
+  "VR.Technique.Frosticle" = 15,  # «Frosticle» (a usual drop of the same game)
+  "VR.Technique.Wind_Gods_Dance" = 15,  # «Wind God's Dance» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_09: Giga Boys (tm_cro_legend_ARES_02), no kit
+[[add.tile]]
+id = "m09"
+at = [1, 2]
+links = ["m10"]
+team = "VR.Team.Giga_Boys"
+level = 99
+drops = {
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Rocket_Kobushi" = 15,  # «Rocket Kobushi» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Combustion_Catch" = 15,  # «Combustion Catch» (a move this team plays)
+  "VR.Technique.Fortissimo" = 15,  # «Fortissimo» (a usual drop of the same game)
+  "VR.Technique.Cyclone_Sprint" = 15,  # «Cyclone Sprint» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_10: <FUL:KINUN>'s Starforce (tm_cro_legend_ARES_09), no kit
+[[add.tile]]
+id = "m10"
+at = [1, 3]
+links = ["m11"]
+team = "VR.Team.Mister_Yis_Starforce"
+level = 99
+drops = {
+  "VR.Technique.Mistral" = 15,  # «Mistral» (a move this team plays)
+  "VR.Technique.Utter_Gutsiness_Catch" = 15,  # «Utter Gutsiness Catch» (a move this team plays)
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Meteor_Blade" = 15,  # «Meteor Blade» (a usual drop of the same game)
+  "VR.Technique.Flying_Fish" = 15,  # «Flying Fish» (a usual drop of the same game)
+}
+
+# fbtl_cro07_legend_ARES_11: Backwater (tm_cro_legend_ARES_11), own kit «Backwater Kit»
+[[add.tile]]
+id = "m11"
+at = [2, 3]
+links = ["m12"]
+team = "VR.Team.Backwater_Island"
+level = 99
+drops = {
+  "VR.Technique.Maelstrom_The_Hand" = 15,  # «Maelstrom the Hand» (a move this team plays)
+  "VR.Technique.Mermaids_Veil" = 15,  # «Mermaid's Veil» (a move this team plays)
+  "VR.Technique.Flower_Power" = 15,  # «Flower Power» (a move this team plays)
+  "VR.Technique.Barrier_Reef" = 15,  # «Barrier Reef» (a move this team plays)
+  "VR.Technique.Big_Ball_Trick" = 15,  # «Big Ball Trick» (a usual drop of the same game)
+  "VR.Technique.Sonic_Shot" = 15,  # «Sonic Shot» (a usual drop of the same game)
+}
+[[add.tile.rank_reward]]
+rank = "A"
+rival = "kit"
+[[add.tile.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# fbtl_cro07_legend_ARES_12: Toad (tm_cro_legend_ARES_12), no kit
+[[add.tile]]
+id = "m12"
+at = [3, 3]
+team = "VR.Team.Pop_Greens"
+level = 99
+drops = {
+  "VR.Technique.Heavenly_Tianlong" = 15,  # «Heavenly Tianlong» (a move this team plays)
+  "VR.Technique.Gale_Dash" = 15,  # «Gale Dash» (a move this team plays)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a move this team plays)
+  "VR.Technique.Land_Dragon" = 15,  # «Land Dragon» (a move this team plays)
+  "VR.Technique.Pancake_Defence" = 15,  # «Pancake Defence» (a usual drop of the same game)
+  "VR.Technique.Criss_Cross" = 15,  # «Criss-Cross» (a usual drop of the same game)
+}
+
+# a new lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "l_new1"
+kind = "lock"
+at = [6, 1]
+links = ["m04", "c_new1"]
+needs = { previous_rank = "S" }
+
+# a new chest: supertechnique upgrade (an ability manual or a move VR lacks) (similar-value rule)
+[[add.tile]]
+id = "c_new1"
+kind = "chest"
+at = [6, 2]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+]
+
+# a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "l_new2"
+kind = "lock"
+at = [4, 3]
+links = ["m12", "c_new2"]
+needs = { previous_rank = "S" }
+
+# a new chest: Friendship and Passion Points (similar-value rule)
+[[add.tile]]
+id = "c_new2"
+kind = "chest"
+at = [5, 3]
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]

@@ -405,6 +405,9 @@ pages = ["_pos_page02", "_pos_page03"]
 left = -440
 line = 40
 rows = 2
+# `text_role` = the VRFW UI palette role the lines is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
+# without it; owner 2026-12-14: no text of ours keeps a fixed white).
+text_role = "text"
 node = "_passive_teambuff_icon_dmy01"
 slot = "passive_teambuff_icon_dmy01"
 size = 30
@@ -713,6 +716,9 @@ gap = 14
 row_gap = 12
 line_gap = 4
 miss = ["fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"]
+# `text_role` = the VRFW UI palette role a miss and the value line is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
+# without it; owner 2026-12-14: no text of ours keeps a fixed white).
+text_role = "text"
 
 [passive.cells.label]
 text = "_text_flavor02"
@@ -755,8 +761,8 @@ styles = ["fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"]
 # its plate (layers `cells`, Keshin/Menus/passive_box.toml): `pad` px inside at the sides; `logo_top` px under its top
 # the level's mark (node `logo_node`, `line` px: the game's evolution mark of that grade, +1, +2, +3, the awakening
 # mark, +5; else text `label` in the totem labels' colour [passive.cells.label]; first of `logo_styles` that fits); at
-# its bottom, inside it, the requirement ([levels.icon]); between them, centred, what that level gives the move one
-# effect per line (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, Features/TechniqueRules hissatsu_levels.lua; node
+# its bottom, inside it, the requirement ([levels.icon]); between them, centred, what that level gives the move with its
+# final values, one per line (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, Features/TechniqueRules hissatsu_levels.lua; node
 # `value_node` fitted by VictoryRoadDeluxe.keshin_passive_box.set_lines with `value_fit`). Inside: logo_top 12 + logo
 # 34 + 3 value lines of 28
 # + the icon row (gap 4, icon 32, bottom 10) = 176 <= 180. The lines use centred (`cc`) styles; a text node keeps its
@@ -776,18 +782,21 @@ logo_node = { text = "_text_flavor01", page = "_pos_page02", at = [-285, 10], bo
 logo_styles = ["fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"]
 value_node = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
 value_fit = { lines = 3, ellipsis = "…", styles = [{ style = "fs_22_w_cc_2d0_001_nr", line = 28 }] }
+# `text_role` = the VRFW UI palette role the label, the value lines and the requirement's count is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
+# without it; owner 2026-12-14: no text of ours keeps a fixed white).
+text_role = "text"
 
 # The requirement of a level, inside its rectangle at the bottom, centred (owner 2026-12-08: «medal/manual icon + count
 # INSIDE the cell»): the own icon of the item that gives that level (the game's item icon command CMND_SET_ITEM_ICON,
 # the item's data; the cells' object carries the retail CMenuIconSwapComponent for it) on the copy's keshin buff icon
 # quad (mesh `mesh`, sprite slot `slot`, a part of page joint `_pos_page02`), `size` px square, its bottom `bottom` px
-# above the rectangle's bottom, `gap` px under the value lines. The item: the last grade item on the last grade
-# («Cuaderno de evolución definitiva»), else the raise item («Mejora de supertécnica»)
+# above the rectangle's bottom, `gap` px under the value lines. The item: the one the move's `grades` name there, else the
+# last grade item («Cuaderno de evolución definitiva») or the raise item («Mejora de supertécnica»)
 # (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `item`).
 # Right of the icon, `count_gap` px after it and centred on its middle, how many of it the level-up takes (owner
 # 2026-12-13, per player): on the skill board's pickers the level after the player's grade shows what the board would
 # take from him, the uses his move still misses (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT with his uses); every
-# other level shows the raise item's uses from threshold to threshold of [config.hissatsu_levels]
+# other level shows the raise item's uses from grade to grade
 # (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `cost`: 10 / 15 / 25 / 70); a level that takes one item shows the icon
 # alone. The
 # number: text node `count.text` placed by its page joint `count.page` (`at` its top left there, `box` its layout box:
@@ -868,6 +877,9 @@ page = "_pos_page05"
 at = [-411, -5]
 box = [832, 146]
 style = "fs_28_w_cc_2d0_001"
+# `text_role` = the VRFW UI palette role its text is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
+# without it; owner 2026-12-14: no text of ours keeps a fixed white).
+text_role = "text"
 
 # The preview key in the picture's bottom right corner (owner 2026-12-08), its centre `inset` px (x, y) inside that
 # corner: the glyph of the footer prompt of role `role` (VRFW.footer_prompts.shown_role; BasicQOL's R3 / keyboard P
@@ -927,6 +939,9 @@ icon_gap = 12
 icon_node = "_passive_teambuff_icon_dmy01"
 text = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
 fit = { style = "fs_22_w_lc_2d1_001", line = 28, min_scale = 0.6, ellipsis = "…" }
+# `text_role` = the VRFW UI palette role the description (on the band) is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
+# without it; owner 2026-12-14: no text of ours keeps a fixed white).
+text_role = "band_text"
 
 # A normal move's passive (owner 2026-12-07, main: field 22 is for auras only): the sentences of the technique passive
 # rules that name the move (CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, the old move card's «Habilidad pasiva» page,
@@ -1003,8 +1018,8 @@ sticks = { yaw = [0, 2], pitch = 3 }
 # The move's base cooldown on the plain card's tension row (owner 2026-12-08: «a la izquierda de tensión pon uno de icono
 # de reloj y el tiempo de recarga de esa técnica»; cooldown_row.lua): left of the card's «TENSIÓN» label, on its line,
 # the game's clock glyph `icon` (a gaiji of the game's font atlas gaiji_game: the green clock, owner's pick;
-# gaiji_vroad_time03 is the blue one) and the move's base recast (CMND_VICTORYROADDELUXE_MOVE_RECAST(move): skill_config
-# recastTime in seconds, before levels; this list shows moves, not a player's) in text `unit` ({1} = the seconds, one
+# gaiji_vroad_time03 is the blue one) and the move's base recast (CMND_VICTORYROADDELUXE_MOVE_VALUES(move): in
+# seconds, at its first grade; this list shows moves, not a player's) in text `unit` ({1} = the seconds, one
 # decimal at most), the number in the «TENSIÓN» label's own orange `colour` (r, g, b; the label's sprite: 255 135 0,
 # coordinator 2026-12-08; no font colour tag has it) set on its node by VRFW.commands.TEXT_COLOUR. The glyph sits on a
 # second node `node.icon` with no colour, so the green clock keeps its own colours. A move without a recast shows nothing.
@@ -1017,6 +1032,8 @@ sticks = { yaw = [0, 2], pitch = 3 }
 # +100): `right` = the widest (de), the number ends `gap` px left of it and the glyph `icon_gap` px left of the number.
 [panel.cooldown]
 layer = "victoryroaddeluxe_skill_cooldown"
+# a shot's barrier damage left of the clock: the same nodes on its own copy (look: VRFW's [config.barrier_badge])
+barrier_layer = "victoryroaddeluxe_skill_barrier_damage"
 node = { text = "_text_flavor02", page = "_pos_page03", icon = "_text_flavor05", icon_page = "_pos_page05", at = [-411, -5], box = [832, 146] }
 style = "fs_36_w_rc_2d0_001"
 right = -42

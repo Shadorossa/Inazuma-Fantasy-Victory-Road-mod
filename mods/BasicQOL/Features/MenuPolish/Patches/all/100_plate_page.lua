@@ -83,7 +83,7 @@ if BasicQOL.page == nil then
     return VRFW.text_fold.fit(s, px, size, Page.GLYPH_SHARE)
   end
 
-  -- The game's width of a text in a style at scale 1 (CMND_GET_MENU_TEXT_RECT_SIZE), style .. "\n" .. text -> px
+  -- The game's width of a text in a style at scale 1 (VRFW.text_fold.measure, pad glyphs as drawn), style .. "\n" .. text -> px
   -- (false when the game gave no answer); measured once per VM, on the first draw of that text.
   local measured = {}
 
@@ -93,18 +93,14 @@ if BasicQOL.page == nil then
     local key = style .. "\n" .. s
     local w = measured[key]
     if w == nil then
-      w = VRFW.host.menu_command(C.GET_MENU_TEXT_RECT_SIZE, layer, i, Page.TXT.NODE, s)
-      if type(w) ~= "number" or w <= 0 then
+      w = VRFW.text_fold.measure(layer, i, Page.TXT.NODE, s)
+      if w == nil then
         Page.logger("BasicQOL plate_page").once(key, "no text width from the game for", s, "in", style, "(estimated)")
         w = false
       end
       measured[key] = w
     end
-    local px = tonumber(string.match(style, "^fs_(%d+)_")) or 0
-    -- a lone key glyph tag («<CMD_FUNCL1>») is drawn about one glyph size wide while the game measures it far narrower
-    -- (owner shot 2026-12-08: the words placed after it ran over it), so it takes at least the style's glyph size
-    if string.match(s, "^<[^<>]+>$") then return math.max(w or 0, px) end
-    return w or Page.text_width(s, px)
+    return w or Page.text_width(s, tonumber(string.match(style, "^fs_(%d+)_")) or 0)
   end
 
   --- BasicQOL.page.text(kit, layer, style, s, x, y[, sc[, align]]): draws `s` on a free instance of `layer` with its

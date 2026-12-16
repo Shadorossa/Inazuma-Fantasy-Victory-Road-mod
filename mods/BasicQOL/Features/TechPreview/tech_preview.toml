@@ -1,5 +1,6 @@
 type = "VRFW.Game.Code"
-# Technique cut-in preview: the active squad read for the performers (logic scripts\tech_preview.lua).
+# Full-screen previews of special moves and goal celebrations (logic Scripts/tech_preview.lua): the active squad is read
+# for a move's performers.
 
 # The party block [[g_gameRoot]+ROOT_PARTY]: the squads and the active one.
 [[VRFW.Global]]
@@ -21,6 +22,14 @@ name = "CMND_BASICQOL_TECH_PREVIEW_CAST"
 handler = "BasicQOL.TechPreview.Cast"
 needs = ["Party.LogicalToPhysical", "basicqol_party"]
 
+[[VRFW.Command]]
+name = "CMND_BASICQOL_CELEBRATION_PREVIEW"
+handler = "BasicQOL.TechPreview.Celebration"
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_PREVIEW_MODELS"
+handler = "BasicQOL.TechPreview.Models"
+
 [[VRFW.Command.embed]]
 type = "VRFW.Menu.Input"
 
@@ -32,7 +41,7 @@ category = "basic"
 label = "basicqol_tech_preview_action"
 pad = "RS"
 keyboard = "P"
-screens = ["ability_list_menu", "ability_list_menu_on_bluebg", "shop_menu_buy"]  # graft basicqol_tech_preview
+screens = ["ability_list_menu", "ability_list_menu_on_bluebg", "shop_menu_buy", "sub_window_group"]
 # the list row: where a mod shows a model for the focused row (VictoryRoadDeluxe's aura tabs), the shared button opens
 # that model's viewer instead (VRFW.focus.acts; owner 2026-12-07: «Ver técnica en las técnicas, mover modelo donde hay modelo»)
 focus = "row"
@@ -60,6 +69,14 @@ add_commands = [
     { layer = "shop01_01_list_base", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
 ]
 
+# The same key on a player's goal celebration list, a sub window whose rows take the input
+# (Patches/sub_window_group/410_celebration_preview_key.lua).
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "sub_window"
+add_commands = [
+    { layer = "win05_02_sub_list_item15", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+]
+
 # The rest of the cast (partners, opponents, the ball, keshins) is held by instances of a copy of the carrier's model
 # layer: over the menus an event draws only a model a menu holds. No opening group (flags[1] = 0): the graft opens each
 # instance it fills and closes it after.
@@ -74,15 +91,15 @@ table = "menu_text"
 [[VRFW.Command.embed.add]]
 id = "basicqol_tech_preview_action"
 text = {
-  en = "Preview special move",
-  es = "Previsualizar supertécnica",
-  fr = "Aperçu de la technique spéciale",
-  de = "Spezialtechnik-Vorschau",
-  it = "Anteprima tecnica speciale",
-  pt = "Pré-visualizar técnica especial",
-  ja = "必殺技をプレビュー",
-  zh_hans = "预览必杀技",
-  zh_hant = "預覽必殺技",
+  en = "Preview moves and celebrations",
+  es = "Previsualizar técnicas y celebraciones",
+  fr = "Aperçu des techniques et célébrations",
+  de = "Vorschau: Techniken und Torjubel",
+  it = "Anteprima tecniche ed esultanze",
+  pt = "Pré-visualizar técnicas e comemorações",
+  ja = "必殺技・ゴールパフォーマンスをプレビュー",
+  zh_hans = "预览必杀技和庆祝动作",
+  zh_hant = "預覽必殺技與慶祝動作",
 }
 
 # the guide entry's glyph (its text id is the footer prompt's icon): the key tag of CMD_BASICQOL_TECH_PREVIEW.

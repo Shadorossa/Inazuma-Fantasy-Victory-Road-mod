@@ -1,5 +1,5 @@
--- lua_patch.scope: every (hooks the spirit-mark, bank retire and menu-open commands any menu may call, the Chronicle dock rows, and the first Step of the [config.recruit] obtained_menus, which no menu names in its own patches)
--- menu_engine: the SPIRIT POLICY of [VRFW.DropList.Spirits] (docs/framework/drops.md §5f): ToBank signs the noted spirits, HideSections hides the spirit screens, and a character select box stays unused while every spirit is refused.
+-- lua_patch.scope: every (hooks the spirit-mark, bank retire and menu-open commands any menu may call and the Chronicle dock rows)
+-- menu_engine: the SPIRIT POLICY of [VRFW.DropList.Spirits] (docs/framework/drops.md §5f): ToBank signs the noted spirits (the visit of VRFW.obtained_menus), HideSections hides the spirit screens, and a character select box stays unused while every spirit is refused.
 if VRFW.spirit_policy == nil then
   local P = {
     POLICY = VRFW.commands.VRFW_SPIRITS_POLICY,       -- ([menu]) -> to_bank, hide_sections, one_card_per_player, refuses_every_spirit for the loaded save
@@ -15,9 +15,6 @@ if VRFW.spirit_policy == nil then
   }
   --- Advanced: Namespace: the player-spirit policy of the loaded save ([VRFW.DropList.Spirits] ToBank / HideSections).
   VRFW.spirit_policy = P
-
-  local script = type(VRFW.patch) == "table" and VRFW.patch.script or nil
-  local stem = type(script) == "string" and script:gsub("_%d+%.%d+%.%d+[%.%d]*$", "") or nil
 
   -- The hide answer, kept until a menu opens or closes anywhere (VRFW.menu.presence: an option row or a save load
   -- happens in another menu): the new-spirit marks below ask it once per card row, ~66 commands per menu opening (owner
@@ -104,22 +101,4 @@ if VRFW.spirit_policy == nil then
       return shown
     end
   end, { id = P.OWNER .. ".chronicle_dock_rows" })
-
-  -- the first step of a menu of VRFW's [config.recruit] obtained_menus signs the noted spirits once (a duplicate copy it
-  -- signs is converted at the slot's next read: the card box's release rule, docs/framework/card-box.md §2c)
-  local checked = false
-  VRFW.host.wrap("Step", function(game_step)
-    return function(...)
-      if not checked then
-        checked = true
-        if stem ~= nil and VRFW.obtained_menus.has(stem) then
-          local ok, err = pcall(VRFW.recruit.sign_obtained, stem)
-          if not ok then
-            VRFW.recruit.log(stem, "signing the obtained players failed:", tostring(err))
-          end
-        end
-      end
-      return game_step(...)
-    end
-  end, { id = P.OWNER .. ".sign" })
 end

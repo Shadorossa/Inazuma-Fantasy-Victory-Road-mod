@@ -52,9 +52,10 @@ end
 local DATA = nil
 -- the passive schema's [grant] flag_prefix, read at the first grant_flag call
 local GRANT_PREFIX = nil
--- the events the interpreter makes itself (no behaviour-rule trigger): `carried`, `half_start`, `interval:<seconds>`
-local ENGINE_EVENTS = { carried = true, half_start = true, interval = true }
---- Internal: Set of the events the passive interpreter raises itself (carried, half_start, interval).
+-- the events the interpreter makes itself (no behaviour-rule trigger): `carried`, `half_start`, `interval:<seconds>`,
+-- `substitution`
+local ENGINE_EVENTS = { carried = true, half_start = true, interval = true, substitution = true }
+--- Internal: Set of the events the passive interpreter raises itself (carried, half_start, interval, substitution).
 M.ENGINE_EVENTS = ENGINE_EVENTS
 
 --- Advanced: the passive data of every active mod (blocks, passives, characters, spirits, caps, tags, pools, the event

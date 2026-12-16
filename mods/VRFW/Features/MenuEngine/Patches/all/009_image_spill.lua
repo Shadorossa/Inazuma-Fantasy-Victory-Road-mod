@@ -323,7 +323,7 @@ if VRFW.image_spill == nil then
     end
     report_own()
     if S.own_count > 0 then
-      pcall(funcLuaCommand, 3626744379 --[[CMND_VRFW_LOG_DEBUG]], string.format("VRFW sprite redirect: menu %s: %d of %d own atlas(es) loaded here (%d now held by the framework), %d resident already",
+      pcall(funcLuaCommand, VRFW.commands.VRFW_LOG_DEBUG, string.format("VRFW sprite redirect: menu %s: %d of %d own atlas(es) loaded here (%d now held by the framework), %d resident already",
         tostring(_ENV.__menuObjName or "?"), S.own_count, #rows, S.own_pinned, S.own_resident_count))
     end
     return true

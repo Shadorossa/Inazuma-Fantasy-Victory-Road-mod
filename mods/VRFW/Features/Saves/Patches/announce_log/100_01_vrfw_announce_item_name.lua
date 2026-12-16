@@ -5,7 +5,7 @@ function GetItemText(a1, a2, a3)
   s = funcLuaCommand(4074371074 --[[CMND_TEXT_GET]], a1)
   local s2 = ""
   s2 = funcLuaCommand(1883585771 --[[CMND_GET_ITEM_PARAM?]], a2, 0)
-  s = funcLuaCommand(762937651 --[[CMND_TEXT_LOCALIZE_CONVERT]], s, VRFW.item_name_convert_mode(a2, 0), a2, a3) -- VRFW vrfw_announce_item_name
+  s = funcLuaCommand(VRFW.commands.TEXT_LOCALIZE_CONVERT, s, VRFW.item_name_convert_mode(a2, 0), a2, a3) -- VRFW vrfw_announce_item_name
   return s
 end
 function GetItemNoRareText(a1, a2, a3)
@@ -13,7 +13,7 @@ function GetItemNoRareText(a1, a2, a3)
   s = funcLuaCommand(4074371074 --[[CMND_TEXT_GET]], a1)
   local s2 = ""
   s2 = funcLuaCommand(1883585771 --[[CMND_GET_ITEM_PARAM?]], a2, 0)
-  s = funcLuaCommand(762937651 --[[CMND_TEXT_LOCALIZE_CONVERT]], s, VRFW.item_name_convert_mode(a2, 1), a2, a3) -- VRFW vrfw_announce_item_name
+  s = funcLuaCommand(VRFW.commands.TEXT_LOCALIZE_CONVERT, s, VRFW.item_name_convert_mode(a2, 1), a2, a3) -- VRFW vrfw_announce_item_name
   return s
 end
 

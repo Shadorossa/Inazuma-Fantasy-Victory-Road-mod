@@ -14,7 +14,7 @@ do
 
   IRD.wrap("OnFunction", function(orig)
     return function(a1, a2, ...)
-      if IRD.on and a1 == 2294853123 then
+      if IRD.on and a1 == VRFW.menu_keys.NEXT_DOCK then
         funcLuaCommand(IRD.SE, IRD.SE_NG)
         return
       end

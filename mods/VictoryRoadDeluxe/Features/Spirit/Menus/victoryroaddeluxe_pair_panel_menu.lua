@@ -1,13 +1,19 @@
 -- The miximax pair panel's own screen (Menus/pair_panel.toml): while the bank asks «Miximax with <NAME>?» (or a bank
 -- notice shows a pair), both cards with the Mix-Max glyph between them, the Ideal / Normal word under it, the passed
--- move on the game's move plate, and a band with the eight stats and the PE the pair adds (base gauge, the gain in
+-- move on the game's move plate (a notice, which passes none: the crest and the name of the team that plays the pair, and
+-- how many more do), and a band with the eight stats and the PE the pair adds (base gauge, the gain in
 -- green, the new total and +gain; the favoured stats' names in green). The stats come from
 -- CMND_VICTORYROADDELUXE_MIXIMAX_PREVIEW; art: Images/pair_panel.
--- Display only (input priority 0: the window keeps the pad). The general window opens this screen for a pair question
--- and closes it with itself (Patches/general_window/950_pair_panel.lua); the link (Patches/all/950_pair_panel_link.lua)
--- carries where the window stands (event PLACE) and when the panel is drawn (event DRAWN), so the window is first seen
--- whole. Every instance is parked hidden at its setup and at its open; the panel is drawn once every instance is open
--- and the window has stood.
+-- Display only. The pair dialog (Patches/all/950_pair_dialog.lua: its contract holds the engine values this screen
+-- depends on) opens this screen with the bank, so its layers set up while the bank loads, and closes it with the bank;
+-- the general window tells where it stands (event PLACE: the pair of the dialog's params is drawn) and when it closes
+-- (HIDE: every instance parked). Every instance is parked hidden at its setup and at its open while no pair is shown;
+-- its layer group opens them with the screen (an instance that never opened is not drawn whatever its visibility), and
+-- the panel is drawn once more when opens came after its draw. Log «pair_dialog»: «drawn», or «stuck loading N
+-- layer(s)», with each layer's instances set up, opened, open now, loading and visible, then one «load state» of the
+-- panel and of the bank under it (what keeps a layer from being drawn).
+-- The panel comes in with the window (owner 2026-12-15): drawn as the window's band starts to open, the cards' half
+-- slides in from the left edge and the stats' half from the right one (M.SLIDE; place() keeps where each instance stands).
 -- The retail move plate fill (SetupCharaSkillItem) and the soccer helpers the move badges use.
 pcall(INCLUDE, "LUA_PERSONAL_PLATE_INC")
 
@@ -17,24 +23,28 @@ local log = nil
 -- The panel's names and layout; built at OnInit (VRFW exists only once the patch files ran, after this chunk loaded).
 local function Build()
   local crc = VRFW.crc32
-  local LINK = VictoryRoadDeluxe.pair_panel_link
-  M = {LINK = LINK}
-  M.OWNER = "VictoryRoadDeluxe.pair_panel@victoryroaddeluxe_pair_panel_menu"
-  M.PREVIEW = VRFW.commands.VICTORYROADDELUXE_MIXIMAX_PREVIEW         -- (base, partner, move, partner set) -> ok, mask, g0..g8, kind, pe, pe favoured, pe base
-  M.USES = VRFW.commands.VICTORYROADDELUXE_HISSATSU_USES               -- (chara, move) -> uses, grade, uses of the next grade
-  M.CHARA_STAT = 1938088826                                        -- (card, stat) -> the card's stat
+  local D = VictoryRoadDeluxe.pair_dialog
+  local C = D.CONTRACT
+  M = {D = D}
+  M.OWNER = C.prefix .. "@panel"
+  M.PREVIEW = VRFW.commands[C.command_preview]     -- (base, partner, move, partner set) -> ok, mask, g0..g8, kind, pe, pe favoured, pe base
+  M.USES = VRFW.commands[C.command_uses]           -- (chara, move) -> uses, grade, uses of the next grade
+  M.LOAD_STATE = crc("CMND_VRFW_MENU_LOAD_STATE")   -- (screen) -> why its layers are not set up, one line
+  M.CHARA_STAT = VRFW.commands.CHARACTERREFORGED_CHARA_STAT                                        -- (card, stat) -> the card's stat
   M.STAT_COUNT = 9
   M.L_CARD = crc("victoryroaddeluxe_pair_card")                    -- x2: the base's and the partner's card
-  M.L_QUAD = crc("victoryroaddeluxe_pair_quad")                    -- x38: band, glyph and gauges
+  M.L_QUAD = crc("victoryroaddeluxe_pair_quad")                    -- x40: band, glyph, gauges, crest and its line
   M.L_TEXT = crc("victoryroaddeluxe_pair_text")                    -- x28: the word, stat names, totals and gains
   M.L_PLATE = crc("victoryroaddeluxe_pair_plate")                  -- x1: the game's move plate
-  M.LAYERS = {M.L_CARD, M.L_QUAD, M.L_TEXT, M.L_PLATE}
+  M.L_TEAM = crc("victoryroaddeluxe_pair_team")                    -- x2: the team's name and «+N»
+  M.LAYERS = {M.L_CARD, M.L_QUAD, M.L_TEXT, M.L_PLATE, M.L_TEAM}
   M.PLATE_NAME_NODE = VRFW.name_ids._text_sp01
   M.C = {
     VIS = VRFW.commands.SET_LAYER_VISIBLE, POS = VRFW.commands.SET_LAYER_LOCAL_POS, SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE,
     PRIO = VRFW.commands.SET_DRAW_PRIORITY, TEXT_PRIO = VRFW.commands.SET_MENU_TEXT_PRIORITY, SPRITE = VRFW.commands.SET_SPRITE,
     MESH = VRFW.commands.SET_MESH_VISIBLE, TEXT = VRFW.commands.SET_MENU_TEXT_STRING, TEXT_VIS = VRFW.commands.SET_MENU_TEXT_VISIBLE, STYLE = VRFW.commands.TEXT_STYLE,
     CARD_FILL = VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, GPOS = VRFW.commands.LAYER_GLOBAL_POSITION,
+    LOADING = VRFW.commands.IS_LOADING_LAYER, SHOWN = VRFW.commands.IS_LAYER_VISIBLE,
   }
   -- the card parts the game's card window leaves out (retail general_window NotVisibleCharaCardInfo)
   M.CARD_HIDDEN = {VRFW.name_ids._icon_card01, VRFW.name_ids._icon_card02, VRFW.name_ids._icon_chr_focus_l01,
@@ -51,20 +61,21 @@ local function Build()
     GLYPH = crc("icon_sp_area07"),             -- the Mix-Max tab glyph
     BAND = crc("victoryroaddeluxe_pair_panel_band"),
     RULE = crc("victoryroaddeluxe_pair_panel_rule"),   -- the line between base and gain
+    DIVIDER = crc("victoryroaddeluxe_pair_panel_divider"),   -- the line between the crest and the team's name
     TRACK = crc("beans_bar_base01"),
     GAIN = crc("victoryroaddeluxe_page_gauge_gain"),
   }
   M.FILL = "victoryroaddeluxe_page_gauge_"     -- + a position colour: the ATRIBUTOS gauge fills
   M.STYLE = {
-    LABEL = 2696802276,            -- fs2_28_b_lc_2d0_001_sclw (the favoured ones with the green markup)
-    VALUE = 3964079179,            -- fs2_32_b_cc_2d0_001_sclw
-    GAIN = 322931125,              -- fs2_28_w_cc_2d2_001_sclw (+ the green markup)
-    TAG = 2001536506,              -- fs_22_b_cc_2d0_001_sclw (the Ideal / Normal word under the glyph)
+    LABEL = VRFW.name_ids.fs2_28_w_lc_2d2_001_sclw,            -- white, dark outline (the favoured ones with the green markup)
+    VALUE = VRFW.name_ids.fs2_32_w_cc_2d2_001_sclw,             -- white, dark outline
+    GAIN = VRFW.name_ids.fs2_28_w_cc_2d2_001_sclw,              -- with the green markup
+    TAG = VRFW.name_ids.fs_22_b_cc_2d0_001_sclw,              -- the Ideal / Normal word under the glyph
   }
   M.GREEN = "[CPASSIVE01]"
+  M.INK = {TEAM = 0xF0C37D, OTHERS = 0x9A9A9A}   -- the team's name (gold) and «+N» (grey), 0xRRGGBB
   M.MUTED = "[CGRAYOUT05]"         -- the game's grey-out text colour: the Ideal / Normal word
-  M.TX = {IDEAL = crc("VictoryRoadDeluxe.MixPairIdeal"), NORMAL = crc("VictoryRoadDeluxe.MixPairNormal"),
-    PE = crc("VictoryRoadDeluxe.MixPairPe")}
+  M.TX = {IDEAL = crc(C.text_ideal), NORMAL = crc(C.text_normal), PE = crc(C.text_pe)}
   M.PE_COL = "fw_mf"
   -- The stat columns: the stat, its name (the game's rows; Luck the mod's) and its gauge colour.
   M.COLS = {
@@ -75,27 +86,36 @@ local function Build()
     {stat = 3, text = 3740714941, col = "gk_df"},
     {stat = 6, text = 3773956166, col = "gk"},
     {stat = 4, text = 2851206955, col = "gk_df"},
-    {stat = 8, text = crc("VictoryRoadDeluxe.TrainingLuck"), col = "all"},
+    {stat = 8, text = crc(C.text_luck), col = "all"},
   }
   -- quad / text instances (the counts of Menus/pair_panel.toml)
-  M.QI = {BAND = 0, GLYPH = 1, TRACK = 2, BASE = 10, GAIN = 18, RULE = 26, PE = 34}   -- the PE row: track, base, gain, rule
-  M.NQ = 38
+  M.QI = {BAND = 0, GLYPH = 1, TRACK = 2, BASE = 10, GAIN = 18, RULE = 26, PE = 34,   -- the PE row: track, base, gain, rule
+    CREST = 38, DIVIDER = 39}
+  M.NQ = 40
   M.TI = {PILL = 0, LABEL = 1, VALUE = 9, GAIN = 17, PE = 25}
   M.NT = 28
-  -- layout in screen px, y down (window band y 220..860, question y 484..724, buttons y 772)
+  M.TEAM = {NAME = 0, OTHERS = 1}
+  -- layout in screen px, y down, as the owner's picture of 2026-12-15 (window band y 320..760, question
+  -- centre y 606, buttons y 691: everything stays over y 575)
   M.UI = {
-    CARD = {{330, 345}, {710, 345}},                 -- card origins (plate x -101..111, y -60..72; face up to -89)
-    GLYPH = {520, 336, 88},
-    PLATE = {520, 482},                              -- the move plate's centre
-    PILL = {520, 398},                               -- the Ideal / Normal word, centred under the glyph
-    PLATE_DX = 9, PLATE_SCALE = 1.15,                -- the game's plate (-266..247 around its origin) centred, ~590 wide
-    BAND = {1350, 400, 980, 296},
-    COL_X = {900, 1350}, ROW_Y = {290, 345, 400, 455}, PE_Y = 510, NAME_X = 0, NAME_W = 112, TRACK_X = 118, TRACK_W = 160,
+    CARD = {{330, 434}, {710, 434}},                 -- card origins (plate x -101..111, y -60..72; face up to -89)
+    GLYPH = {520, 416, 80},
+    PLATE = {520, 541},                              -- the move plate's centre
+    PILL = {520, 474},                               -- the Ideal / Normal word, centred under the glyph
+    PLATE_DX = 9, PLATE_SCALE = 0.9,                 -- the game's plate (-266..247 around its origin) centred, ~460 wide
+    BAND = {1350, 456, 980, 236},
+    -- the team's row, centred under the cards: the crest's side, the line, the name's box (its layout's width), gaps
+    TEAM = {520, 546}, CREST = 40, DIVIDER = {2, 34}, TEAM_NAME_W = 330, TEAM_GAP = 14,
+    COL_X = {900, 1350}, ROW_Y = {366, 410, 454, 498}, PE_Y = 542, NAME_X = 0, NAME_W = 112, TRACK_X = 118, TRACK_W = 160,
     TRACK_H = 18, FILL_X = 5, FILL_W = 151, RULE_W = 3, TOTAL_X = 330, GAIN_X = 394,
   }
   M.OFF = {-4000, 4000}
-  M.PRIO = {}
-  log = VRFW.logger.new("VictoryRoadDeluxe pair panel")
+  -- the slide in: its time, how far each half starts off its place, the x that parts the halves
+  M.SLIDE = {SECONDS = 0.22, DISTANCE = 1100, MIDDLE = 840}
+  M.PRIO = {BAND = C.prio_band, BACK = C.prio_back, FRONT = C.prio_front, CARD = C.prio_card, TEXT = C.prio_text}
+  M.LAYER_NAMES = {[M.L_CARD] = "card", [M.L_QUAD] = "quad", [M.L_TEXT] = "text", [M.L_PLATE] = "plate",
+    [M.L_TEAM] = "team"}
+  log = D.log
 end
 
 local function cmd(...)
@@ -107,9 +127,9 @@ local function text(id)
   return s ~= "" and s or nil
 end
 
--- The pair the bank asks about, with the base's stats and what the pair adds; nil when no such question is up.
+-- The pair the dialog shows, with the base's stats and what the pair adds; nil when no pair window is up.
 local function read()
-  local pair = VRFW.bank_pick.confirmation(M.LINK.PANEL)
+  local pair = M.D.pair()
   if pair == nil or pair.base == 0 or pair.card == 0 then
     return nil
   end
@@ -136,13 +156,22 @@ local function fav(d, stat)
   return math.floor(d.mask / 2 ^ stat) % 2 == 1
 end
 
+-- Puts an instance where it stands, `M.off` px short of it while the panel slides in.
+local function put(at)
+  local side = at.cx < M.SLIDE.MIDDLE and -1 or 1
+  cmd(M.C.POS, at.L, at.cx + M.dx + side * M.off, -(at.cy + M.dy), 0, at.i)
+end
+
 local function place(L, i, cx, cy, prio)
-  cmd(M.C.POS, L, cx + M.dx, -(cy + M.dy), 0, i)
+  local at = {L = L, i = i, cx = cx, cy = cy}
+  M.at[L .. ":" .. i] = at
+  put(at)
   cmd(M.C.PRIO, L, i, prio, true)
 end
 
 -- Hides an instance that is not drawn.
 local function park(L, i)
+  M.at[L .. ":" .. i] = nil
   cmd(M.C.VIS, L, i, false)
   cmd(M.C.POS, L, M.OFF[1], M.OFF[2], 0, i)
 end
@@ -159,8 +188,7 @@ local function quad(i, tex, spr, cx, cy, w, h, prio)
   cmd(M.C.VIS, L, i, true)
 end
 
-local function text_at(i, s, style, x, y)
-  local L = M.L_TEXT
+local function text_on(L, i, s, style, x, y)
   if s == nil or s == "" then
     park(L, i)
     return
@@ -176,6 +204,10 @@ local function text_at(i, s, style, x, y)
   place(L, i, x, y, M.PRIO.TEXT)
   cmd(M.C.TEXT_PRIO, L, i, M.TEXT_ON, M.PRIO.TEXT)
   cmd(M.C.VIS, L, i, true)
+end
+
+local function text_at(i, s, style, x, y)
+  text_on(M.L_TEXT, i, s, style, x, y)
 end
 
 -- A gauge on quads track + base + gain + rule, with `base` and `gain` against `top`.
@@ -288,6 +320,74 @@ local function draw_move()
   text_at(M.TI.PILL, word and (M.MUTED .. word .. "[C]") or nil, M.STYLE.TAG, U.PILL[1], U.PILL[2])
 end
 
+-- The crest of the team row on its quad, once its texture is in (the row keeps its place meanwhile).
+local function draw_crest(path, key, x, y)
+  if not VRFW.paint.texture_in(path) then
+    park(M.L_QUAD, M.QI.CREST)
+    return
+  end
+  local side = M.UI.CREST
+  quad(M.QI.CREST, VRFW.crc32(path), VRFW.crc32(key), x + side / 2, y, side, side, M.PRIO.FRONT)
+end
+
+-- The width text `s` takes on instance `i` of the team layer in `style`, at most its box.
+local function team_width(i, s, style)
+  cmd(M.C.STYLE, M.L_TEAM, i, M.TEXT_ON, style)
+  return math.min(VRFW.text_fold.measure(M.L_TEAM, i, M.TEXT_ON, s) or M.UI.TEAM_NAME_W, M.UI.TEAM_NAME_W)
+end
+
+-- The team that plays the pair (a notice): crest | name +N, the whole row centred under the cards; nothing without one.
+local function draw_team()
+  local team, U, L = M.team, M.UI, M.L_TEAM
+  if team == nil then
+    park(M.L_QUAD, M.QI.CREST)
+    park(M.L_QUAD, M.QI.DIVIDER)
+    park(L, M.TEAM.NAME)
+    park(L, M.TEAM.OTHERS)
+    return
+  end
+  local style, others = M.STYLE.LABEL, team.others > 0 and "+" .. team.others or nil
+  local name_w = team_width(M.TEAM.NAME, team.name, style)
+  local width = name_w
+  if team.crest ~= nil then
+    width = width + U.CREST + 2 * U.TEAM_GAP + U.DIVIDER[1]
+  end
+  if others ~= nil then
+    width = width + U.TEAM_GAP + team_width(M.TEAM.OTHERS, others, style)
+  end
+  local x, y = U.TEAM[1] - width / 2, U.TEAM[2]
+  if team.crest ~= nil then
+    draw_crest(team.crest, team.key, x, y)
+    x = x + U.CREST + U.TEAM_GAP
+    quad(M.QI.DIVIDER, M.TX_PANEL, M.SPR.DIVIDER, x + U.DIVIDER[1] / 2, y, U.DIVIDER[1], U.DIVIDER[2], M.PRIO.FRONT)
+    x = x + U.DIVIDER[1] + U.TEAM_GAP
+  else
+    park(M.L_QUAD, M.QI.CREST)
+    park(M.L_QUAD, M.QI.DIVIDER)
+  end
+  text_on(L, M.TEAM.NAME, team.name, style, x, y)
+  cmd(VRFW.commands.TEXT_COLOUR, L, M.TEAM.NAME, M.TEXT_ON, true, VRFW.text_colour(M.INK.TEAM))
+  text_on(L, M.TEAM.OTHERS, others, style, x + name_w + U.TEAM_GAP, y)
+  cmd(VRFW.commands.TEXT_COLOUR, L, M.TEAM.OTHERS, M.TEXT_ON, true, VRFW.text_colour(M.INK.OTHERS))
+end
+
+-- Keeps the team of the next notice and asks for its crest's texture: the row is drawn again when it comes in later.
+local function set_team(name, emblem, others)
+  local team = {name = tostring(name or ""), others = tonumber(others) or 0}
+  M.team = team
+  local id = tonumber(emblem) or 0
+  local key = id ~= 0 and VRFW.host.command(VRFW.commands.VRFW_EMBLEM_KEY, id) or nil
+  if type(key) ~= "string" or key == "" then
+    return
+  end
+  team.key, team.crest = key, VRFW.atlases.EMBLEM_FOLDER .. key .. ".g4tx"
+  VRFW.paint.texture(team.crest, M.OWNER .. ":crest", function()
+    if M.team == team and M.drawn then
+      draw_team()
+    end
+  end)
+end
+
 local function draw_pe()
   local d, U, Q, T = M.data, M.UI, M.QI, M.TI
   local name = text(M.TX.PE)
@@ -310,7 +410,7 @@ end
 local function draw_stats()
   local d, U, Q, T = M.data, M.UI, M.QI, M.TI
   if d.kind == 0 then                              -- no preview: no stats
-    for i = Q.BAND, M.NQ - 1 do
+    for i = Q.BAND, Q.PE + 3 do
       if i ~= Q.GLYPH then
         park(M.L_QUAD, i)
       end
@@ -340,20 +440,10 @@ local function draw_stats()
   draw_pe()
 end
 
--- True once every created instance of the panel's layers has opened (they open with the screen, their layer group).
-local function all_open()
-  if M.need == 0 then
-    for _, L in ipairs(M.LAYERS) do
-      M.need = M.need + (VRFW.host.layers.count(L) or 0)
-    end
-  end
-  return M.need > 0 and M.got >= M.need
-end
-
--- The plate moved onto its centre: each pass moves it by what it still lies off (its origin is not its centre).
+-- The plate moved onto its centre once the slide ended: each pass moves it by what it still lies off (its origin is not its centre).
 local function settle_plate()
   local U = M.UI
-  if M.plate_filled and not settle(M.L_PLATE, 0, U.PLATE[1] + U.PLATE_DX + M.dx, U.PLATE[2] + M.dy) then
+  if M.off == 0 and M.plate_filled and not settle(M.L_PLATE, 0, U.PLATE[1] + U.PLATE_DX + M.dx, U.PLATE[2] + M.dy) then
     draw_plate()
   end
 end
@@ -364,29 +454,93 @@ local function draw_parts()
   end
   draw_move()
   draw_stats()
+  draw_team()
   settle_plate()
 end
 
--- Draws the panel once the window has stood (PLACE) and every instance is open (an open parks its instance), then
--- tells the window (DRAWN), which shows itself whole; a failed draw tells it too, so the window never stays hidden.
+-- The layers with an instance not set up or still loading (count), and one entry per layer: its instances, the ones
+-- set up and opened so far (callbacks), then the ones the game answers open, still loading and visible now.
+local function layer_states()
+  local out, stuck = {}, 0
+  for k, L in ipairs(M.LAYERS) do
+    local all, open, loading, shown = VRFW.host.layers.count(L), 0, 0, 0
+    for i = 0, all - 1 do
+      open = open + (VRFW.host.layers.open(L, i) == true and 1 or 0)
+      loading = loading + (cmd(M.C.LOADING, L, i) == true and 1 or 0)
+      shown = shown + (cmd(M.C.SHOWN, L, i) == true and 1 or 0)
+    end
+    if loading > 0 or (M.set_up[L] or 0) < all then
+      stuck = stuck + 1
+    end
+    out[k] = string.format("%s %d: set up %d, opened %d, open now %d, loading %d, visible %d", M.LAYER_NAMES[L], all,
+      M.set_up[L] or 0, M.opened[L] or 0, open, loading, shown)
+  end
+  return stuck, table.concat(out, "; ")
+end
+
+-- One line of what the panel's and the bank's layers wait for, once per outcome.
+local function log_load_state()
+  local function load_state(menu)
+    return select(2, pcall(VRFW.host.real_command, M.LOAD_STATE, menu))
+  end
+  log("load state", load_state(M.D.SCREEN), "bank", load_state(VRFW.param.get(M.D.K.OWNER)))
+end
+
+-- The question's one outcome line: «drawn», or «stuck loading N layer(s)» while a layer is not set up (and «drawn» once
+-- more when it came later).
+local function tell()
+  local stuck, states = layer_states()
+  local d = M.data
+  if stuck > 0 then
+    if not M.stuck then
+      M.stuck = true
+      log("stuck loading", stuck, "layer(s)", VRFW.ids.hex_text(d.base), VRFW.ids.hex_text(d.partner), states)
+      log_load_state()
+    end
+  elseif M.stuck or not M.drawn then
+    log("drawn", M.stuck and "late" or "", VRFW.ids.hex_text(d.base), VRFW.ids.hex_text(d.partner),
+      VRFW.ids.hex_text(d.move), "kind", d.kind, "mask", d.mask, "pe", d.pe_s, d.pe_g, states)
+    log_load_state()
+    M.stuck = false
+  end
+end
+
+-- Draws the panel once the window has stood (PLACE); the window never waits for it.
 local function draw()
-  if M.data == nil or not M.placed or not all_open() then
+  if M.data == nil or not M.placed then
     return
+  end
+  if not M.drawn then
+    M.off, M.slide = M.SLIDE.DISTANCE, VRFW.key_repeat.wait_seconds(M.SLIDE.SECONDS)        -- Step starts the clock, so this draw's own time is not slide time
   end
   local ok, err = pcall(draw_parts)
   if not ok then
     log("draw failed", tostring(err))
+    return
   end
-  if not M.told then
-    M.told = true
-    VRFW.menu_event.emit(M.LINK.DRAWN)
-    log("panel drawn", VRFW.ids.hex_text(M.data.base), VRFW.ids.hex_text(M.data.partner), VRFW.ids.hex_text(M.data.move),
-      "kind", M.data.kind, "mask", M.data.mask, "pe", M.data.pe_s, M.data.pe_g)
+  tell()
+  if not M.drawn then
+    M.drawn = true
+    VRFW.param.replace(M.D.K.DRAWN, 1)
+  end
+end
+
+-- One frame of the slide in (it slows down towards its end); its last one settles the move plate.
+local function slide()
+  M.slide:start()
+  local over = M.slide:over()
+  M.off = over and 0 or M.SLIDE.DISTANCE * (1 - M.slide:progress()) ^ 3
+  for _, at in pairs(M.at) do
+    put(at)
+  end
+  if over then
+    M.slide = nil
+    settle_plate()
   end
 end
 
 local function ours(layer)
-  return layer == M.L_CARD or layer == M.L_QUAD or layer == M.L_TEXT or layer == M.L_PLATE
+  return layer == M.L_CARD or layer == M.L_QUAD or layer == M.L_TEXT or layer == M.L_PLATE or layer == M.L_TEAM
 end
 
 -- Every instance parked hidden (the window closes).
@@ -399,58 +553,67 @@ local function hide_all()
   VRFW.move_badges.sync_row(M.L_PLATE, 0)       -- the plate's badge slots hide with it
 end
 
+-- No pair shown: the next PLACE draws a new one (cards, plate and its place filled again).
+local function forget()
+  M.data, M.team, M.placed, M.drawn, M.again, M.stuck = nil, nil, false, false, false, false
+  M.plate_filled, M.plate_failed = false, false
+  M.fix, M.fixes, M.filled = {}, {}, {}
+  M.at, M.off, M.slide = {}, 0, nil
+  M.dx, M.dy = 0, 0
+end
+
 function OnInit()
   if M == nil then
     Build()
   end
-  M.data, M.placed, M.told = read(), false, false
-  M.plate_filled, M.plate_failed = false, false
-  M.fix, M.fixes, M.filled = {}, {}, {}
-  M.seen, M.got, M.need = {}, 0, 0
-  M.dx, M.dy = 0, 0
-  VRFW.menu_event.on(M.LINK.PLACE, M.LINK.SCREEN, M.OWNER .. ":place", function(dx, dy, window_prio)
-    M.dx, M.dy = tonumber(dx) or 0, tonumber(dy) or 0
-    local base = tonumber(window_prio) or M.LINK.WINDOW_PRIO
-    for key, over in pairs(M.LINK.OVER_WINDOW) do
-      M.PRIO[key] = base + over
+  forget()
+  M.set_up, M.opened = {}, {}
+  local D = M.D
+  VRFW.menu_event.on(D.EVENT.TEAM, D.SCREEN, M.OWNER .. ":team", set_team)
+  VRFW.menu_event.on(D.EVENT.PLACE, D.SCREEN, M.OWNER .. ":place", function(dx, dy)
+    if M.data == nil then
+      M.data = read()
     end
+    M.dx, M.dy = tonumber(dx) or 0, tonumber(dy) or 0
     M.placed = true
     draw()
   end)
-  VRFW.menu_event.on(M.LINK.HIDE, M.LINK.SCREEN, M.OWNER .. ":hide", function()
-    M.data = nil
+  VRFW.menu_event.on(D.EVENT.HIDE, D.SCREEN, M.OWNER .. ":hide", function()
+    forget()
     pcall(hide_all)
   end)
-  if M.data == nil then
-    log("no pair question up: nothing to draw")
-    M.told = true
-    VRFW.menu_event.emit(M.LINK.DRAWN)
-    return
-  end
-  VRFW.menu_event.emit(M.LINK.READY)
-  log("panel screen up", VRFW.ids.hex_text(M.data.base), VRFW.ids.hex_text(M.data.partner))
+  VRFW.menu_event.emit(D.EVENT.READY)
 end
 
 -- every panel instance parked off screen from its setup on (never drawn at its default place)
 function OnSetupLayer(layer, instance)
   if M ~= nil and ours(layer) then
+    M.set_up[layer] = (M.set_up[layer] or 0) + 1
     park(layer, instance or 0)
   end
 end
 
--- An instance opens parked; the last one to open draws the panel when the window already stood.
+-- An instance opens parked; those that open once the panel is drawn are drawn again together in the next Step.
 function OnOpenLayer(layer, instance)
   if M == nil or not ours(layer) then
     return
   end
-  park(layer, instance or 0)
-  local key = layer .. ":" .. (instance or 0)
-  if not M.seen[key] then
-    M.seen[key] = true
-    M.got = M.got + 1
-    if all_open() then
-      draw()
-    end
+  M.opened[layer] = (M.opened[layer] or 0) + 1
+  if M.drawn and M.data ~= nil then
+    M.again = true
+  else
+    park(layer, instance or 0)
+  end
+end
+
+-- frame-calls: the instances' places during the slide in (M.SLIDE.SECONDS); none to the game in a quiet frame (flags)
+function Step()
+  if M ~= nil and M.again then
+    M.again = false
+    draw()
+  end
+  if M ~= nil and M.slide ~= nil then
+    slide()
   end
 end
 

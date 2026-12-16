@@ -1,6 +1,6 @@
 type = "VRFW.Game.Code"
 
-# Team-build archetypes declared by mods (content\archetypes\*.toml, type VRFW.Character.Archetype, schema 1; run time scripts\archetype.lua).
+# The team archetypes (type VRFW.Character.Archetype, docs/framework/archetype.md; run time Scripts/archetype.lua).
 
 [[VRFW.Function]]
 name = "ArchPassiveId"
@@ -20,19 +20,22 @@ game = "Passive.RarityVersion"
 arguments = ["ptr", "ptr", "u32"]
 returns = "ptr"
 
-# ActorUnit(actor): unit of a match actor
 [[VRFW.Function]]
-name = "ArchActorUnit"
-game = "Match.ActorUnit"
-arguments = ["ptr"]
-returns = "ptr"
+name = "ArchChargeSteps"
+game = "Passive.ArchetypeSteps"
+arguments = ["ptr", "ptr", "ptr"]
+returns = "i32"
 
-# ------------------------------------------------------------------------------------------------ globals
+[[VRFW.Function]]
+name = "ArchCharge"
+game = "Passive.ArchetypeCharge"
+arguments = ["u8", "u32", "ptr"]
+returns = "u8"
 
-# match actor array (0 outside matches)
-[[VRFW.Global]]
-name = "arch_actors"
-game = "Match.SoccerActors.ViaSkillUsed"
+[[VRFW.Function]]
+name = "ArchTimerRestart"
+game = "Passive.ArchetypeTimerRestart"
+arguments = ["u8", "u32"]
 
 # ------------------------------------------------------------------------------------------------ team build pick
 
@@ -41,49 +44,34 @@ name = "ArchBuildSelector"
 game = "Passive.TeamBuildTypeSelector"
 kind = "mid"
 
-# Mid hook after the counts: adds declared archetypes' points and zeroes the six retail counts when one wins.
+# Mid hook after the counts: adds the mods' archetypes' points and leaves the game the count of the pick only.
 [[VRFW.Hook]]
 name = "ArchBuildCounts"
 game = "Passive.TeamBuildTypeCounts"
 kind = "mid"
 relocs = [{ at = 3, next = 7 }]
 
-# ShotAtBonus(hdl): shot AT bonus
+# ------------------------------------------------------------------------------- the game's archetypes, several at once
+# The rank of the game archetype a side has for its own: read after each change.
 [[VRFW.Hook]]
-name = "ArchShotAt"
-game = "Passive.ShotAtBonus"
+name = "ArchGameRank"
+game = "Passive.ArchetypeLevel"
 kind = "function"
-relocs = [{ at = 3, next = 7 }]
-arguments = ["u32"]
-returns = "f32"
+arguments = ["ptr", "u32"]
 
-[[VRFW.Hook.answer]]
-value = "ret + lookup(Archetype.ShotAt, args[1])"
-
-# FocusAtBonus(hdl): focus AT bonus
+# What counts for the game's charge rules, and what starts their clocks again: the other game archetypes of the side count it too.
 [[VRFW.Hook]]
-name = "ArchFocusAt"
-game = "Passive.DuelAtBonus"
+name = "ArchGameCharge"
+game = "Passive.ArchetypeCharge"
 kind = "function"
-relocs = [{ at = 3, next = 7 }]
-arguments = ["u32"]
-returns = "f32"
+arguments = ["u8", "u32", "ptr"]
+returns = "u8"
 
-[[VRFW.Hook.answer]]
-value = "ret + lookup(Archetype.Focus, args[1])"
-
-# FocusDfBonus(hdl): focus DF bonus
 [[VRFW.Hook]]
-name = "ArchFocusDf"
-game = "Passive.DuelDfBonus"
+name = "ArchGameTimer"
+game = "Passive.ArchetypeTimerRestart"
 kind = "function"
-# relocs cover the call and the rip-relative load so the entry fits the 5-byte jump
-relocs = [{ at = 8, next = 12 }, { at = 15, next = 19 }]
-arguments = ["u32"]
-returns = "f32"
-
-[[VRFW.Hook.answer]]
-value = "ret + lookup(Archetype.Focus, args[1])"
+arguments = ["u8", "u32"]
 
 [[VRFW.Hook]]
 name = "ArchIsTeamBuild"
@@ -95,19 +83,8 @@ fallback = 0
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [{ value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind]", in = [1, 3] }, { value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]", not = 0xC4DC849A }]
-value = "if(lookup(Archetype.Team, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team]) == if([[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind] == 3, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:f32, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:i32), 1, 0)"
-
-[[VRFW.Hook]]
-name = "ArchRankAtLeast"
-kind = "callback"
-arguments = ["ptr"]
-returns = "u8"
-fallback = 0
-
-[[VRFW.Hook.answer]]
-phase = "pre"
-when = [{ value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind]", in = [1, 3] }, { value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]", not = 0xC4DC849A }]
-value = "if(lookup(Archetype.Rank, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team]) >= if([[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind] == 3, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:f32, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:i32), 1, 0)"
+# (the keys: the side, and the number as the condition holds it, an integer or a float: archetype.lua writes both)
+value = "lookup(Archetype.Team, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team], [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:u32)"
 
 # ResolveExecCondition(id): shared resolver, called per condition row at table load.
 [[VRFW.Hook]]
@@ -116,7 +93,7 @@ game = "Passive.ResolveExecCondition"
 kind = "function"
 arguments = ["u32"]
 returns = "ptr"
-needs = ["ArchIsTeamBuild", "ArchRankAtLeast"]
+needs = ["ArchIsTeamBuild"]
 
 # 1. mods' exported checkers
 [[VRFW.Hook.answer]]
@@ -129,11 +106,6 @@ key = ["args[1]"]
 phase = "pre"
 when = { value = "args[1]", equals = 910 }
 value = "int(callback(ArchIsTeamBuild))"
-
-[[VRFW.Hook.answer]]
-phase = "pre"
-when = { value = "args[1]", equals = 911 }
-value = "int(callback(ArchRankAtLeast))"
 
 # GetTeamPassiveId: the engine's single reader of a player's passive slots.
 [[VRFW.Hook]]
@@ -294,6 +266,14 @@ name = "CMND_VRFW_ARCHETYPE_MATCH"
 handler = "Archetype.CmdMatch"
 
 [[VRFW.Command]]
+name = "CMND_VRFW_ARCHETYPE_TEAM_LIST"
+handler = "Archetype.CmdTeamList"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_ARCHETYPE_MATCH_LIST"
+handler = "Archetype.CmdMatchList"
+
+[[VRFW.Command]]
 name = "CMND_VRFW_ARCHETYPE_INFO"
 handler = "Archetype.CmdInfo"
 
@@ -301,11 +281,41 @@ handler = "Archetype.CmdInfo"
 name = "CMND_VRFW_ARCHETYPE_LIST"
 handler = "Archetype.CmdList"
 
+[[VRFW.Command]]
+name = "CMND_VRFW_ARCHETYPE_MOST"
+handler = "Archetype.CmdMost"
+
 [[VRFW.State]]
 key = "VRFW.archetype.team0"
 
 [[VRFW.State]]
 key = "VRFW.archetype.team1"
+
+# the second and the third archetype of a side that plays with more than one
+[[VRFW.State]]
+key = "VRFW.archetype.second0"
+
+[[VRFW.State]]
+key = "VRFW.archetype.second1"
+
+[[VRFW.State]]
+key = "VRFW.archetype.third0"
+
+[[VRFW.State]]
+key = "VRFW.archetype.third1"
+
+# the ranks, in the same order
+[[VRFW.State]]
+key = "VRFW.archetype.second_rank0"
+
+[[VRFW.State]]
+key = "VRFW.archetype.second_rank1"
+
+[[VRFW.State]]
+key = "VRFW.archetype.third_rank0"
+
+[[VRFW.State]]
+key = "VRFW.archetype.third_rank1"
 
 [[VRFW.State]]
 key = "VRFW.archetype.rank0"

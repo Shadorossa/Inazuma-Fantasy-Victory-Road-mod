@@ -1,0 +1,50 @@
+type = "VRFW.Framework.Migration"
+# The Ura-Zeus kit (uni_u912001, uniform 0x8088576A) was the same team's kit as Shin Zeus and was removed (owner
+# 2026-12-14). An owned copy becomes the Shin Zeus kit, one stack of one at most; every team and kit choice that wore it
+# wears Shin Zeus (uniform 0xB60649A2, the number its pin keeps). The Shin Zeus item's id is a number of the id registry
+# `item`: a player of the former IECross mod holds another than a new one (migration 0401), so the step reads it there.
+number = 3901
+id = "VictoryRoadDeluxe.ura_zeus_kit_removed"
+description = "The removed Ura-Zeus kit becomes the Shin Zeus kit in the inventory, the teams and the kit choices"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_merge_items"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+space = "item"
+registry_key = "VictoryRoadDeluxe.kit_shin_zeus"
+from = "uni_u912001"
+to = "0x########"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["uniformId"]
+from = "0x8088576A"
+to = "0xB60649A2"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# The docks store and the team templates.
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_team_stores_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+field = "TeamInfo.Uniform"
+from = "0x8088576A"
+to = "0xB60649A2"
+
+# The kits each team set combines, and the player's kit designs.
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{saves}/slot*/VRFW/vrfw_kit_combination.json"]
+from = "0x8088576A"
+to = "0xB60649A2"

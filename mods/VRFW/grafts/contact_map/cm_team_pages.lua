@@ -5,8 +5,8 @@ VRFW_ContactMapPages.FORM = {BASE = 3518110933 --[[mainmenu04_10_formation_base]
                 CARD = @crc:team00_01_chara_card_for_soccer@ --[[team00_01_chara_card_for_soccer]], LEADER = 1658289671 --[[`..._for_leader`]],
                 BLANK = 3571911991 --[[team00_01_p1_chara_card_blank]], BLANK_L = 2290394976 --[[`..._blank_for_leader`]],
                 filled = nil, shown = false}
-VRFW_ContactMapPages.FORM_LAYER = {[3518110933] = true, [3321884270] = true, [1973487846] = true, [1658289671] = true,
-                      [3571911991] = true, [2290394976] = true}
+VRFW_ContactMapPages.FORM_LAYER = {[@crc:mainmenu04_10_formation_base@] = true, [@crc:soccer11_02_formation_frame@] = true, [@crc:team00_01_chara_card_for_soccer@] = true, [@crc:team00_01_chara_card_for_leader@] = true,
+                      [@crc:team00_01_p1_chara_card_blank@] = true, [@crc:team00_01_p1_chara_card_blank_for_leader@] = true}
 VRFW_ContactMapPages.CARD = {HW = 104, HH = 80,      -- half the size of a lineup card on the screen (the hit box)
                 BORDER_MESH = 3345942320, SEASONAL_MESH = 960763094 --[[_seasonal_frame_l01]],
                 SMALL_MESH = 3491095421 --[[_icon_chr_focus_s01]],
@@ -18,7 +18,7 @@ VRFW_ContactMapPages.FOCUS = {ANIM = 2734777837 --[[Focus]], TYPE = 973515837, P
                  CURSOR_BIG = 945715707, CURSOR_SMALL = 1967169874, CURSOR_LOCATOR = @crc:CMND_SET_CURSOR_LOCATOR@,
                  cur = nil,
                  -- Dummies of the leader card's number primitives (_num_chr_dmy_l01, l02, s01, s02).
-                 NUMBERS = {1451641049, 3482261859, 1107078292, 3639999790}}
+                 NUMBERS = {@crc:_num_chr_dmy_l01@, @crc:_num_chr_dmy_l02@, @crc:_num_chr_dmy_s01@, @crc:_num_chr_dmy_s02@}}
 -- Locators of the frame that bound the lineup (the cards hang on the frame).
 VRFW_ContactMapPages.FORM_SPAN = {TOP = 3984567298 --[[_pos_formation01_lu]], BOTTOM = 2278526192 --[[_pos_formation01_ld]],
                      BENCH = 2517135446 --[[_pos_support_atc02]]}
@@ -46,7 +46,7 @@ function VRFW_ContactMapPages.place_form_layers()
   local mid = ((top + H) + (low - H)) / 2                  -- the lineup's centre, layer-local (y up)
   local tx, ty = (P.X0 + P.X1) / 2, -((P.Y0 + P.Y1) / 2)    -- the pitch area's centre, global (y up)
   for _, l in ipairs({F.BASE, F.FRAME}) do
-    local ok, gx, gy = pcall(funcLuaMenuCommand, 4002164178 --[[the instance's global position]], l, 0)
+    local ok, gx, gy = pcall(funcLuaMenuCommand, VRFW.commands.LAYER_GLOBAL_POSITION, l, 0)
     gx = (ok and type(gx) == "number") and gx or 0
     gy = (ok and type(gy) == "number") and gy or 0
     pcall(funcLuaMenuCommand, C.POS, l, tx - gx, ty - mid - gy, 0, 0)
@@ -66,8 +66,8 @@ function VRFW_ContactMapPages.setup_form_layer(a1, a2)
       pcall(funcLuaMenuCommand, C.NODE_VISIBLE, a1, HR.LEVEL_GROUP, false, a2 or 0)
     end
   elseif a1 == F.CARD or a1 == F.LEADER then
-    pcall(funcLuaMenuCommand, 4233535095, a1, a2, false)
-    pcall(funcLuaMenuCommand, 2628464193, a1, a2, 550)
+    pcall(funcLuaMenuCommand, VRFW.commands.ATTACH_CLEAR, a1, a2, false)
+    pcall(funcLuaMenuCommand, VRFW.commands.LAYER_ORDER, a1, a2, 550)
     -- Hides the seasonal shimmer frame.
     pcall(funcLuaMenuCommand, C.MESH_VISIBLE, a1, VRFW_ContactMapPages.CARD.SEASONAL_MESH, false, a2)
     pcall(funcLuaMenuCommand, C.MESH_VISIBLE, a1, VRFW_ContactMapPages.CARD.BORDER_MESH, false, a2)
@@ -150,18 +150,18 @@ function VRFW_ContactMapPages.lineup(z)
       pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.BLANK, i, false)
       pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.CARD, i, false)
     end
-    local _, form = funcLuaCommand(2151743654, team, 3)
+    local _, form = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 3)
     pcall(UpdateMainMemberIcomFormationPos, form or 0, true)
-    local _, uni = funcLuaCommand(2151743654, team, 4)
+    local _, uni = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 4)
     local kit = funcLuaMenuCommand(1187793486, uni or 0)
-    local okc, cnt = funcLuaCommand(2151743654, team, 8)
+    local okc, cnt = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 8)
     if type(SetDisableForceCharaInvalidUseTarget) == "function" then
       pcall(SetDisableForceCharaInvalidUseTarget)
     end
     F.coach = false
     for m = 0, ((okc and type(cnt) == "number") and cnt or 0) - 1 do
-      local okp, param = funcLuaCommand(34355761, team, m, 0)
-      local oks, slot = funcLuaCommand(34355761, team, m, 7)
+      local okp, param = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 0)
+      local oks, slot = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 7)
       if okp and oks and slot == 19 and VRFW_ContactMapPages.form_count(F.LEADER) > 0
           and type(UpdateLeaderCharaByCharaParamId) == "function" then
         -- Sets the coach.
@@ -173,7 +173,7 @@ function VRFW_ContactMapPages.lineup(z)
           sold[Int(param)] and 1 or VRFW_ContactMapPages.PITCH.GHOST_ALPHA)
         F.coach = true
       elseif okp and oks and type(slot) == "number" and slot < 19 and slot < ncard then
-        local _, num = funcLuaCommand(34355761, team, m, 9)
+        local _, num = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 9)
         pcall(UpdateMemberCharaIconInfoByChrParamId, param, slot, form, kit, lv[Int(param)] or 1, num, uni, 4)
         pcall(funcLuaMenuCommand, C.LAYER_VISIBLE, F.CARD, slot, true)
         -- a member sold on another page (or not at all) stays on the lineup, translucent
@@ -206,7 +206,7 @@ end
 -- Returns the screen place of the lineup card of slot (the layer instance's position, y down).
 function VRFW_ContactMapPages.card_at(slot)
   local layer, idx = VRFW_ContactMapPages.card_of(slot)
-  local ok, gx, gy = pcall(funcLuaMenuCommand, 4002164178 --[[the instance's position]], layer, idx)
+  local ok, gx, gy = pcall(funcLuaMenuCommand, VRFW.commands.LAYER_GLOBAL_POSITION, layer, idx)
   if ok and type(gx) == "number" and type(gy) == "number" and (math.abs(gx) > 1 or math.abs(gy) > 1) then
     return gx, -gy
   end
@@ -564,10 +564,10 @@ function VRFW_ContactMapPages.guide_extra()
     return out
   end
   if VRFW_ContactMapPages.open_trial(n) ~= nil then
-    out[#out + 1] = {T.TRIAL_BTN, 2735202045 --[[<CMD_FUNC3>]], 3421673595 --[[CMD_FUNC3]]}
+    out[#out + 1] = {T.TRIAL_BTN, 2735202045 --[[<CMD_FUNC3>]], @crc:CMD_FUNC3@}
   end
   if IsSigned(i) then
-    out[#out + 1] = {T.RELEASE_BTN, 950905002 --[[<CMD_FUNC4>]], 1435897304 --[[CMD_FUNC4]]}
+    out[#out + 1] = {T.RELEASE_BTN, 950905002 --[[<CMD_FUNC4>]], @crc:CMD_FUNC4@}
   end
   return out
 end

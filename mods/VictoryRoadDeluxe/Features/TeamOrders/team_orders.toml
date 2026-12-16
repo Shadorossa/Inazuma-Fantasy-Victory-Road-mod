@@ -1,0 +1,205 @@
+type = "VRFW.Match.TeamOrders"
+if_option = "team_orders"
+# Team orders > the groups, their orders and the buttons. Times in options.toml [config.team_orders]; what each order
+# does on the pitch in orders_ai.toml. Format: docs/framework/team-orders.md.
+
+[[add]]
+id = "team_orders"
+option = "VictoryRoadDeluxe.team_orders"
+numbers = "team_orders"
+up = "VictoryRoadDeluxe.TeamOrderUp"
+down = "VictoryRoadDeluxe.TeamOrderDown"
+left = "VictoryRoadDeluxe.TeamOrderLeft"
+right = "VictoryRoadDeluxe.TeamOrderRight"
+off_while = ["CMD_CHANGE_EXEC_CHARA_CMD_MODE", "CMD_CHANGE_SPECIAL_TACTICS_CMD_MODE"]  # RB / LB held
+
+# The game's own use of the D-pad in open play: Commander and the technique pages.
+[[VRFW.TeamOrderButton]]
+set = "team_orders"
+command = "CMD_CHANGE_COACH_MODE"
+with = "CMD_TEAM_ORDER_DOWN"
+
+[[VRFW.TeamOrderButton]]
+set = "team_orders"
+command = "CMD_UPDATE_CHARA_CMD_LIST_LEFT"
+with = "CMD_TEAM_ORDER_LEFT"
+
+[[VRFW.TeamOrderButton]]
+set = "team_orders"
+command = "CMD_UPDATE_CHARA_CMD_LIST_RIGHT"
+with = "CMD_TEAM_ORDER_RIGHT"
+
+# Online Select stays the game's.
+[[VRFW.TeamOrderButton]]
+set = "team_orders"
+command = "CMD_CHANGE_COACH_MODE"
+with = "CMD_TEAM_ORDERS_SELECT"
+during = "no_orders"
+
+# ------------------------------------------------------------------------------------------------ quick
+[[VRFW.TeamOrderGroup]]
+set = "team_orders"
+group = "quick"
+button = "down"
+kept = false
+layer = 30
+label = "team_orders_quick"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "quick"
+order = "offside_step"
+button = "down"
+profiles = ["VictoryRoadDeluxe.TeamOrders.OffsideStep"]
+offside_rule = true
+ball = "rival"
+label = "team_orders_offside_step"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "quick"
+order = "total_press"
+button = "up"
+profiles = ["VictoryRoadDeluxe.TeamOrders.TotalPress"]
+ball = "rival"
+label = "team_orders_total_press"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "quick"
+order = "all_back"
+button = "left"
+profiles = ["VictoryRoadDeluxe.TeamOrders.AllBack"]
+label = "team_orders_all_back"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "quick"
+order = "get_up"
+button = "right"
+profiles = ["VictoryRoadDeluxe.TeamOrders.GetUp"]
+ball = "own"
+label = "team_orders_get_up"
+
+# ------------------------------------------------------------------------------------------------ defence
+[[VRFW.TeamOrderGroup]]
+set = "team_orders"
+group = "defence"
+button = "left"
+kept = true
+layer = 10
+label = "team_orders_defence"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "defence"
+order = "high_line"
+button = "up"
+profiles = ["VictoryRoadDeluxe.TeamOrders.HighLine"]
+label = "team_orders_high_line"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "defence"
+order = "low_line"
+button = "down"
+profiles = ["VictoryRoadDeluxe.TeamOrders.LowLine"]
+label = "team_orders_low_line"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "defence"
+order = "man_marking"
+button = "left"
+profiles = ["VictoryRoadDeluxe.TeamOrders.ManMarking"]
+label = "team_orders_man_marking"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "defence"
+order = "defence_normal"
+button = "right"
+default = true
+label = "team_orders_defence_normal"
+
+# ------------------------------------------------------------------------------------------------ attack
+[[VRFW.TeamOrderGroup]]
+set = "team_orders"
+group = "attack"
+button = "right"
+kept = true
+layer = 20
+label = "team_orders_attack"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "attack"
+order = "long_balls"
+button = "up"
+profiles = ["VictoryRoadDeluxe.TeamOrders.LongBalls"]
+label = "team_orders_long_balls"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "attack"
+order = "short_passing"
+button = "down"
+profiles = ["VictoryRoadDeluxe.TeamOrders.ShortPassing"]
+label = "team_orders_short_passing"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "attack"
+order = "wings"
+button = "left"
+profiles = ["VictoryRoadDeluxe.TeamOrders.Wings"]
+label = "team_orders_wings"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "attack"
+order = "attack_normal"
+button = "right"
+default = true
+label = "team_orders_attack_normal"
+
+# ------------------------------------------------------------------------------------------------ mentality
+[[VRFW.TeamOrderGroup]]
+set = "team_orders"
+group = "mentality"
+button = "up"
+kept = true
+layer = 0
+label = "team_orders_mentality"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "mentality"
+order = "very_attacking"
+button = "up"
+profiles = ["VictoryRoadDeluxe.TeamOrders.VeryAttacking"]
+label = "team_orders_very_attacking"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "mentality"
+order = "very_defensive"
+button = "down"
+profiles = ["VictoryRoadDeluxe.TeamOrders.VeryDefensive"]
+label = "team_orders_very_defensive"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "mentality"
+order = "counter_attack"
+button = "left"
+profiles = ["VictoryRoadDeluxe.TeamOrders.CounterAttack"]
+label = "team_orders_counter_attack"
+
+[[VRFW.TeamOrder]]
+set = "team_orders"
+group = "mentality"
+order = "balanced"
+button = "right"
+default = true
+label = "team_orders_balanced"

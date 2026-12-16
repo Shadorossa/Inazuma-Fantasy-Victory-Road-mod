@@ -1,0 +1,33 @@
+type = "VRFW.Character.Archetype"
+# What each rank of the game's archetypes gives, as effect lines: the amounts of team_build_config 6.00.23. They count only
+# for a side that plays with several archetypes at once, each at its share (docs/framework/archetype.md section 2.1); a side
+# with one has what the game gives. The charge follows the game's own rows (Scripts/archetype.lua).
+
+[[add]]
+id = "Critical"
+per_level = [
+  { breach_rate = "+25%", to = "team" },
+  { save_rate = "+25%", to = { position = "gk" } },
+]
+
+[[add]]
+id = "Counter"
+effects = { df = "+60%", to = "team" }
+per_level = { df = "-15%", to = "team" }
+
+# a refund of the Bond Power its shots spend: one for the team, so its one holder has it
+[[add]]
+id = "Bond"
+per_level = { bond_refund = "+12.5%" }
+
+[[add]]
+id = "Tension"
+per_level = { tension = "+0.5", on = { event = "VR.Event.Interval", seconds = 1 } }
+
+[[add]]
+id = "Rough_Play"
+per_level = { rough_at = "+5%", rough_df = "+5%", to = "team" }
+
+[[add]]
+id = "Justice"
+per_level = { keeper_power = "+5%" }

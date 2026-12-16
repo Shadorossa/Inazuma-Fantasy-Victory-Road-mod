@@ -84,7 +84,7 @@ if VRFW.chain == nil then
     return out
   end
 
-  --- Internal: The chance drops of a match tile decoded from `enc` (`<item>:<count>:<chance>,…`, [[VRFW.Chain.Tile.Drop]]).
+  --- Internal: The chance drops of a match tile decoded from `enc` (`<item>:<count>:<chance>,…`, `drops` of a `VRFW.Chain` tile).
   function CH.parse_drops(enc)
     local out = {}
     for part in string.gmatch(enc or "", "[^,]+") do
@@ -164,20 +164,68 @@ if VRFW.chain == nil then
     return CH.board(i), slot
   end
 
-  --- Internal: The tile-state text of board b from the save.
-  function CH.state(b)
-    local s = VRFW.host.command(CH.SAVE_GET, CH.OWNER, "chain." .. b.key, "")
-    if type(s) ~= "string" then
-      if s ~= nil and not CH.bad_state[b.key] then
-        CH.bad_state[b.key] = true
-        CH.log("progress unreadable", b.key, "stored as", type(s), tostring(s), "-> not started")
+  -- A saved map of a board (its progress, `ranks`, `wins`): `<tile id>=<value>;…` (chain-board.md §2).
+  local ITEM_SEPARATOR, VALUE_SEPARATOR, NOT_DONE = ";", "=", "0"
+
+  --- Internal: The saved map text s as a table tile id -> value.
+  function CH.read_map(s)
+    local m = {}
+    for id, v in string.gmatch(type(s) == "string" and s or "", "([^" .. ITEM_SEPARATOR .. VALUE_SEPARATOR .. "]+)" .. VALUE_SEPARATOR .. "([^" .. ITEM_SEPARATOR .. "]*)") do
+      m[id] = v
+    end
+    return m
+  end
+
+  --- Internal: The saved text of map m (tile id -> value), sorted by tile id.
+  function CH.write_map(m)
+    local parts = {}
+    for id, v in pairs(m) do
+      parts[#parts + 1] = id .. VALUE_SEPARATOR .. v
+    end
+    table.sort(parts)
+    return table.concat(parts, ITEM_SEPARATOR)
+  end
+
+  -- Board b's tile number by tile id (made once per board).
+  local function tile_index(b)
+    if b.index == nil then
+      b.index = {}
+      for t, tile in ipairs(b.tiles) do
+        b.index[tile.id] = t
       end
-      s = ""
     end
-    if string.len(s) < #b.tiles then
-      s = s .. string.rep("0", #b.tiles - string.len(s))
+    return b.index
+  end
+
+  -- The saved map `suffix` of board b (`""` = its progress) by tile id; a saved tile the board no longer has is kept
+  -- and logged once.
+  local function saved_map(b, suffix)
+    local key = "chain." .. b.key .. (suffix ~= "" and ("." .. suffix) or "")
+    local s = VRFW.host.command(CH.SAVE_GET, CH.OWNER, key, "")
+    if type(s) ~= "string" then
+      if s ~= nil and not CH.bad_state[key] then
+        CH.bad_state[key] = true
+        CH.log("progress unreadable", key, "stored as", type(s), tostring(s), "-> not started")
+      end
+      return {}, key
     end
-    return s
+    local m = CH.read_map(s)
+    for id in pairs(m) do
+      if tile_index(b)[id] == nil and not CH.bad_state[key .. "|" .. id] then
+        CH.bad_state[key .. "|" .. id] = true
+        CH.log("saved tile not on the board: kept, not read", key, id)
+      end
+    end
+    return m, key
+  end
+
+  --- Internal: The tile-state text of board b from the save: one character per tile in tile order.
+  function CH.state(b)
+    local m, marks = saved_map(b, ""), {}
+    for t, tile in ipairs(b.tiles) do
+      marks[t] = m[tile.id] or NOT_DONE
+    end
+    return table.concat(marks)
   end
 
   --- Internal: The tiles whose saved mark joins the start through marked tiles, for progress text s.
@@ -212,10 +260,15 @@ if VRFW.chain == nil then
     return "0"
   end
 
+  -- Stores `value` for tile t in the saved map `suffix` of board b (`""` = its progress; a not-done mark is left out).
+  local function put_tile_value(b, suffix, t, value)
+    local m, key = saved_map(b, suffix)
+    m[b.tiles[t].id] = (suffix == "" and value == NOT_DONE) and nil or value
+    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, key, CH.write_map(m), 1)
+  end
+
   local function put(b, t, c)
-    local s = CH.state(b)
-    s = string.sub(s, 1, t - 1) .. c .. string.sub(s, t + 1)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key, s, 1)
+    put_tile_value(b, "", t, c)
   end
 
   --- Internal: True when tile t is no longer closed.
@@ -401,31 +454,19 @@ if VRFW.chain == nil then
     return false
   end
 
-  -- Save key suffixes of the per-tile maps of a board: chain.<chain key>.<suffix> = <tile>=<value>;...
+  -- Save key suffixes of the per-tile maps of a board: chain.<chain key>.<suffix> = <tile id>=<value>;...
   local RANKS, WINS = "ranks", "wins"
 
   -- The per-tile map `suffix` of board b from the save: tile number -> stored text.
   local function tile_map(b, suffix)
-    local s = VRFW.host.command(CH.SAVE_GET, CH.OWNER, "chain." .. b.key .. "." .. suffix, "")
     local m = {}
-    if type(s) == "string" then
-      for t, v in string.gmatch(s, "(%d+)=([^;]+)") do
-        m[tonumber(t)] = v
+    for id, v in pairs((saved_map(b, suffix))) do
+      local t = tile_index(b)[id]
+      if t ~= nil then
+        m[t] = v
       end
     end
     return m
-  end
-
-  -- Stores `value` for tile t in the per-tile map `suffix` of board b.
-  local function put_tile_value(b, suffix, t, value)
-    local m = tile_map(b, suffix)
-    m[t] = value
-    local parts = {}
-    for k, v in pairs(m) do
-      parts[#parts + 1] = k .. "=" .. v
-    end
-    table.sort(parts)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key .. "." .. suffix, table.concat(parts, ";"), 1)
   end
 
   local function rank_map(b)
@@ -1118,9 +1159,9 @@ if VRFW.chain == nil then
     return VRFW.match_rank.for_order(sum / #boards, nil, rounding)
   end
 
-  --- Internal: Stores the board tile and slot of the match about to start, and shows the board on Discord.
+  --- Internal: Stores the board tile (by its id) and slot of the match about to start, and shows the board on Discord.
   function CH.set_pending(b, t, slot)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, b.key .. "|" .. tostring(t) .. "|" .. tostring(slot or -1), 1)
+    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, b.key .. "|" .. b.tiles[t].id .. "|" .. tostring(slot or -1), 1)
     if b.matches > 0 and b.title ~= "" then
       -- Discord's Chronicle line: the board and the match played of its matches
       VRFW.discord.status("chronicle", "route", b.title, math.min(CH.won(b) + 1, b.matches), b.matches)
@@ -1133,11 +1174,13 @@ if VRFW.chain == nil then
     if type(s) ~= "string" or s == "" then
       return nil
     end
-    local k, t, slot = string.match(s, "^(.*)|(%d+)|(%-?%d+)$")
-    if k == nil then
+    local k, id, slot = string.match(s, "^(.*)|([^|]+)|(%-?%d+)$")
+    local b = k ~= nil and CH.by_key(k) or nil
+    local t = b ~= nil and tile_index(b)[id] or nil
+    if t == nil then
       return nil
     end
-    return k, tonumber(t), tonumber(slot)
+    return k, t, tonumber(slot)
   end
 
   --- Internal: Clears the stored pending match; a rival the level floor re-levelled for it gets its own levels back.

@@ -61,7 +61,7 @@ local function source_won(item)
     if VRFW.call_script("Chronicle.GameCleared", g[1], g[2]) == true then return true end
   end
   for _, t in ipairs(tiles) do
-    if chain_progress().tile_won(t[1], t[2] + 1) then return true end
+    if chain_progress().tile_won(t[1], t[2]) then return true end
   end
   return false
 end

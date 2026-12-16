@@ -1,5 +1,4 @@
--- Internal: list of extra buttons the mods menu adds for the changelog (fn, icon, cmd, key).
-
+-- The «News» button of the Mods screen: the «What's new» sheet on demand.
 
 local CLM = {
   SESSION = VRFW.commands.VRFW_CHANGELOG_SESSION,
@@ -11,13 +10,9 @@ local CLM = {
 
 local CLM_Call = VRFW.host.command
 
---- Internal: list of extra buttons the mods menu adds for the changelog (fn, icon, cmd, key).
+--- Internal: what the Mods screen's «News» button runs: {available = function() -> boolean, flow = function(menu)} per entry.
 VRFW.mods_menu_changelog = VRFW.mods_menu_changelog or {}
 VRFW.mods_menu_changelog[#VRFW.mods_menu_changelog + 1] = {
-  fn = VRFW.ids.crc32("vrfw_mm_extra3"),
-  icon = 3876168952,                  -- retail button guide icon of CMD_FUNC3
-  cmd = VRFW.ids.crc32("CMD_FUNC3"),
-  key = "changelog.news",             -- What's New (text.toml of the part, served by the text part)
   available = function()
     return CLM_Call(CLM.SESSION) ~= nil   -- the part answers
   end,

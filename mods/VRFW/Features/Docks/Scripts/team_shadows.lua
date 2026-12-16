@@ -89,14 +89,6 @@ local function auras_back(g, team, auras, made, where)
   end
 end
 
--- The shown (logical) number of physical team set `set`: the organized bit is kept per logical set.
-local function logical_of(g, set)
-  for logical = 0, g.L.set_count - 1 do
-    if Squads.physical_index(logical) == set then return logical end
-  end
-  return nil
-end
-
 -- Every member handle of every team of every team set, as a set.
 local function every_member(g, party)
   local held = {}
@@ -290,7 +282,7 @@ local function restore()
   local back, skipped, teams = 0, 0, 0
   for _, t in ipairs(saved or {}) do
     local team = team_address(g, party, t.set, t.info)
-    local logical = logical_of(g, t.set)
+    local logical = Squads.logical_index(t.set)   -- the organized bit is kept per logical set
     if team == nil or logical == nil then
       skipped = skipped + #t.places
       warn(string.format("slot %d: set %d team %d is not readable: %d shadow place(s) stay empty", slot, t.set, t.info, #t.places))

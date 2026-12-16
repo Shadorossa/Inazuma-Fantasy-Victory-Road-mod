@@ -418,7 +418,7 @@ function VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
   end
   local sc = rec.pos == B.POS_COACH and B.COACH_SCALE or B.SLOT_SCALE
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, layer, B.pos[k][1], B.pos[k][2], 0, i)
-  funcLuaMenuCommand(3362798188, layer, i, sc, sc)  -- the place's role label and the bench / managers counts (screen_loadout.lua; drawn only when they changed)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, layer, i, sc, sc)  -- the place's role label and the bench / managers counts (screen_loadout.lua; drawn only when they changed)
   VictoryRoadDeluxe.battle_bay_draft_side_marks(k)
 end
 
@@ -444,7 +444,7 @@ function VictoryRoadDeluxe.battle_bay_draft_draw_candidate(i)
   local P = VictoryRoadDeluxe.battle_bay_draft_pack
   local x, y = VictoryRoadDeluxe.battle_bay_draft_pack_spot(i, #B.cands)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.CARD, x, -y, 0, i)
-  funcLuaMenuCommand(3362798188, B.CARD, i, P.scale, P.scale)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.CARD, i, P.scale, P.scale)
 end
 
 -- Returns the retail formation focus label of the selected card.
@@ -519,7 +519,7 @@ function VictoryRoadDeluxe.battle_bay_draft_panel_hold()
   local B = VictoryRoadDeluxe.battle_bay_draft
   VictoryRoadDeluxe.battle_bay_draft_layer_visible(B.LEFT, 11, false)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.FRAME, B.PITCH_CX - B.FRAME_FIELD_CX, B.FRAME_DY, 0, 0)
-  funcLuaMenuCommand(3362798188, B.FRAME, 0, B.FRAME_SX, B.FRAME_SY)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.FRAME, 0, B.FRAME_SX, B.FRAME_SY)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.FRAME, 0, true)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.FRAME, B.M_FIELD, true, 0)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.TACTICS_BASE, 0, false)
@@ -593,7 +593,7 @@ function VictoryRoadDeluxe.battle_bay_draft_screen_off()
     B.panelClosed = false
   end
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.FRAME, 0, 0, 0, 0)
-  funcLuaMenuCommand(3362798188, B.FRAME, 0, 1, 1)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.FRAME, 0, 1, 1)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.TACTICS_BASE, 0, true)
   VictoryRoadDeluxe.battle_bay_draft_layer_visible(B.TACTICS_CMD, 3, true)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.TEAMINFO, B.M_TACTICS_LABEL, true, 0)

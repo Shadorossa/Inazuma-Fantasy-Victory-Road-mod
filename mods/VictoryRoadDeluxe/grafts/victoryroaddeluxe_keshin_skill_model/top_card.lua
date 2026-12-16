@@ -77,11 +77,11 @@ do
     ATLAS = VRFW.crc32(BARS.atlas), PLATE = VRFW.crc32(BARS.plate), NAME = VRFW.crc32(BARS.name),
     ICON_ATLAS = VRFW.crc32(BARS.icon_atlas), ICON = VRFW.crc32(BARS.icon), LABEL = VRFW.crc32(BARS.label),
     TITLE = VRFW.crc32(TECH.texts[2]), TITLE_ROW = @crc:_pos_page_title01@,
-    SPRITE = 558735651,                                   -- (layer, atlas, sprite, slot sprite, instance, 0)
+    SPRITE = VRFW.commands.SET_SPRITE,                                   -- (layer, atlas, sprite, slot sprite, instance, 0)
     PRIM = @crc:CMND_SEARCH_PRIM_INDEX@,                  -- (layer, instance, number) -> its primitive index
-    NUMBER = 3609943765,                                  -- (layer, instance, primitive, value): a number's value
-    NUMBER_VISIBLE = 1233047821,                          -- (layer, instance, number, on)
-    NAME_TEXT = 720417636,                                -- (technique name id) -> its text
+    NUMBER = VRFW.commands.PRIM_VALUE,                                  -- (layer, instance, primitive, value): a number's value
+    NUMBER_VISIBLE = VRFW.commands.PRIM_VISIBLE,                          -- (layer, instance, number, on)
+    NAME_TEXT = VRFW.commands.SKILL_NAME,                                -- (technique name id) -> its text
     PARTNER_MOVES = @crc:CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES@,  -- (character) -> n, move1..moveN
   }
 

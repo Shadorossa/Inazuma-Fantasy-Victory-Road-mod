@@ -1,0 +1,11 @@
+type = "VRFW.Game.Table"
+game_path = "gamedata/item/item_config"
+# The game keeps Shawn Froste's mode change item among its test moves (sub-kind 125). With the sub-kind of the game's other
+# eight mode changes it has their shop section, price, card and drops (owner 2026-12-15).
+
+[[VRFW.Game.TableKeyed]]
+table = "item/item_special_skill"
+
+[[VRFW.Game.TableKeyed.set]]
+key = "VR.ModeChange.Aspect_A_Mode"
+cells = { skill_kind = 178 }

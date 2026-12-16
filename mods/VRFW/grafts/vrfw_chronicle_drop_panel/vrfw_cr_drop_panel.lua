@@ -17,8 +17,8 @@ do
   D.SKILL = @crc:CMND_GET_SOCCER_SKILL_INFO@                              -- (item, n): 7 element, 13 aura type, 17 chara, 19 partner card
   D.FACE = 346643487
   D.ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@                              -- (layer, instance, 1, alpha, mesh)
-  D.ANALOG, D.CHECK, D.CTRL = @crc:CMND_GET_ANALOG_VALUE@, @crc:CMND_CHECK_INPUT_CMD@, 1332654303
-  D.W_UP, D.W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
+  D.ANALOG, D.CHECK, D.CTRL = @crc:CMND_GET_ANALOG_VALUE@, @crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@
+  D.W_UP, D.W_DOWN = @crc:CMD_VRFW_WHEEL_UP@, @crc:CMD_VRFW_WHEEL_DOWN@
   D.BANDS = {
     [0] = {@crc:fs_base01@, @crc:fs_base02@, @crc:fs_base03@, @crc:fs_base04@, @crc:fs_base05@},
     [1] = {@crc:fsa_base01@, @crc:fsa_base02@, @crc:fsa_base03@, @crc:fsa_base04@, @crc:fsa_base05@},
@@ -26,17 +26,17 @@ do
     [3] = {@crc:soul_base01@, @crc:soul_base02@, @crc:soul_base03@, @crc:soul_base04@, @crc:soul_base05@},
     [4] = {@crc:kizuna_base01@, @crc:kizuna_base02@, @crc:kizuna_base03@, @crc:kizuna_base04@, @crc:kizuna_base05@},
     [5] = {@crc:power_base01@, @crc:power_base02@, @crc:power_base03@, @crc:power_base04@, @crc:power_base05@},
-    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}    -- mode_base01-05
+    [6] = {@crc:mode_base01@, @crc:mode_base02@, @crc:mode_base03@, @crc:mode_base04@, @crc:mode_base05@}
   }
   D.N = {
     drop = 2873826273 --[[_pos_drop01]], chr = 2336812131 --[[_pos_chr01]], item = 3822464472 --[[_pos_item01]],
     part = 3165650336 --[[_pos_partition01]], boost = 4108315022 --[[_pos_boost01]], name = 1704438437 --[[_text_name01]],
     base = 4248781227 --[[_list_drop_base01]], plate = 837199438 --[[_item_base01]], dot = 45685608 --[[_num_universe_dot_dmy01]],
     icon = 303536660 --[[_icon_item_dmy01]], icon2 = 2334051246 --[[_icon_item_dmy02]],
-    band = {2913709463 --[[_list_drop_chr_rarity01]], 8, 36, 516, 72},
-    art = {3879379975 --[[_list_drop_chr_dmy01]], 10, 64, 128, 128},
-    percent = {2780643282 --[[_pos_percent01]], 539, 0},
-    pos_icon = {1550177077 --[[_pos_icon_item01]], 69, 0}
+    band = {@crc:_list_drop_chr_rarity01@, 8, 36, 516, 72},
+    art = {@crc:_list_drop_chr_dmy01@, 10, 64, 128, 128},
+    percent = {@crc:_pos_percent01@, 539, 0},
+    pos_icon = {@crc:_pos_icon_item01@, 69, 0}
   }
   D.AURA = {band = {23, 35, 724, 69}, art = {629, 64, 128, 128}, percent = {469, 0}, icon = {57, 0}}
   D.ART_DELAY = 6                                   -- frames the portrait stays hidden after its texture is set
@@ -44,10 +44,10 @@ do
   D.art_t, D.art_of, D.stick_beat = {}, {}, nil
 
   local function pos(L, k, n, x, y)
-    VRFW.host.menu_command(1856671416 --[[node translation]], L, k, n[1], x or n[2], y or n[3], 0)
+    VRFW.host.menu_command(VRFW.commands.NODE_TRANSLATION, L, k, n[1], x or n[2], y or n[3], 0)
   end
   local function size(L, k, n, w, h)
-    VRFW.host.menu_command(2885415772 --[[node scale]], L, k, n[1], w or n[4], h or n[5])
+    VRFW.host.menu_command(VRFW.commands.NODE_SIZE --[[node scale]], L, k, n[1], w or n[4], h or n[5])
   end
 
   local function pick_diff(game)
@@ -83,7 +83,7 @@ do
 
   local function place()
     local top = D.TOP
-    local _, y = VRFW.host.menu_command(2491463760 --[[node translation get]], D.WIN, 0, D.PRESENT)
+    local _, y = VRFW.host.menu_command(VRFW.commands.GET_NODE_TRANSLATION, D.WIN, 0, D.PRESENT)
     if type(y) == "number" then
       top = D.TOP - (y - 490)
     end
@@ -99,27 +99,29 @@ do
   local function draw_row(k, item, pct)
     local L, N, A = D.LAYER, D.N, D.AURA
     VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, L, k, true)
-    VRFW.host.menu_command(2158717427 --[[locator visible]], L, N.drop, true, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.drop, true, k)
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.drop, true, k)
-    VRFW.host.menu_command(2158717427, L, N.item, true, k)
-    VRFW.host.menu_command(2158717427, L, N.part, false, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.item, true, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.part, false, k)
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.part, false, k)
-    VRFW.host.menu_command(2158717427, L, N.boost, false, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.boost, false, k)
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.boost, false, k)
     local name = VRFW.host.command(@crc:CMND_GET_ITEM_PARAM@, item, 0)
     VRFW.host.menu_command(@crc:CMND_SET_MENU_TEXT_STRING@, L, N.name, (type(name) == "string") and name or "", k)
     VRFW.host.menu_command(@crc:CMND_SET_MENU_TEXT_VISIBLE@ --[[text visible]], L, N.name, true, k)
     VRFW.host.menu_command(125897167, L, k)
-    VRFW.host.menu_command(3508889864, L, k, N.icon, 1875672568 --[[icon_item_dmy01]], item)
-    VRFW.host.menu_command(3508889864, L, k, N.icon2, 4140117058 --[[icon_item_dmy02]], item)
+    VRFW.host.menu_command(VRFW.commands.SET_ITEM_ICON, L, k, N.icon, @crc:icon_item_dmy01@, item)
+    VRFW.host.menu_command(VRFW.commands.SET_ITEM_ICON, L, k, N.icon2, @crc:icon_item_dmy02@, item)
     VRFW.host.menu_command(D.ALPHA, L, k, 1, 1, N.icon)
     VRFW.host.menu_command(D.ALPHA, L, k, 1, 1, N.icon2)
-    -- the rate
-    VRFW.host.menu_command(1233047821, L, k, 611782757, true)
-    VRFW.host.menu_command(1233047821, L, k, 3396956489, false)
-    local prim = VRFW.host.menu_command(@crc:CMND_SEARCH_PRIM_INDEX@, L, k, 611782757)
+    -- the rate: one of the row's two number primitives
+    local RATE, OTHER_RATE = 611782757, 3396956489
+    local SET_PRIM_NUMBER = 36541260       -- (layer, instance, primitive index, value)
+    VRFW.host.menu_command(VRFW.commands.PRIM_VISIBLE, L, k, RATE, true)
+    VRFW.host.menu_command(VRFW.commands.PRIM_VISIBLE, L, k, OTHER_RATE, false)
+    local prim = VRFW.host.menu_command(@crc:CMND_SEARCH_PRIM_INDEX@, L, k, RATE)
     if prim ~= nil then
-      VRFW.host.menu_command(36541260, L, k, prim, pct)
+      VRFW.host.menu_command(SET_PRIM_NUMBER, L, k, prim, pct)
     end
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.dot, false, k)
     local oka, kind = VRFW.host.command(D.SKILL, item, 13)
@@ -127,10 +129,10 @@ do
       local oke, elem = VRFW.host.command(D.SKILL, item, 7)
       if not oke or type(elem) ~= "number" or elem < 1 then elem = 1 elseif elem > 5 then elem = 5 end
       local bands = D.BANDS[kind] or D.BANDS[0]
-      VRFW.host.menu_command(2158717427, L, N.chr, true, k)
+      VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.chr, true, k)
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.base, false, k)
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.plate, false, k)
-      VRFW.host.menu_command(558735651, L, D.T30, bands[elem], 94010567 --[[list_drop_chr_rarity01]], 0, k)
+      VRFW.host.menu_command(VRFW.commands.SET_SPRITE, L, D.T30, bands[elem], @crc:list_drop_chr_rarity01@, 0, k)
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.band[1], true, k)
       pos(L, k, N.band, A.band[1], A.band[2])
       size(L, k, N.band, A.band[3], A.band[4])
@@ -139,8 +141,8 @@ do
       local chara = DropAuraChara(item)
       if chara ~= 0 and D.art_of[k] ~= chara then
         VRFW.host.menu_command(D.ALPHA, L, k, 1, 0, N.art[1])
-        VRFW.host.menu_command(4176779611 --[[ResetFaceIcon]], L, k, 2605092343 --[[list_drop_chr_dmy01]])
-        local okp, drawn = pcall(DropAuraPortrait, D, L, k, N.art[1], 2605092343 --[[list_drop_chr_dmy01]], chara, kind)
+        VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, L, k, @crc:list_drop_chr_dmy01@)
+        local okp, drawn = pcall(DropAuraPortrait, D, L, k, N.art[1], @crc:list_drop_chr_dmy01@, chara, kind)
         if okp and drawn == true then
           D.art_of[k], D.art_t[k] = chara, D.ART_DELAY
         else
@@ -156,10 +158,10 @@ do
         D.art_of[k] = nil
       end
     else
-      VRFW.host.menu_command(2158717427, L, N.chr, false, k)
+      VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.chr, false, k)
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.base, true, k)
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, N.plate, true, k)
-      VRFW.host.menu_command(558735651, L, D.W38, 1868240048 --[[item_base01]], 1868240048, 0, k)
+      VRFW.host.menu_command(VRFW.commands.SET_SPRITE, L, D.W38, @crc:item_base01@, @crc:item_base01@, 0, k)
       pos(L, k, N.band)
       size(L, k, N.band)
       pos(L, k, N.percent)

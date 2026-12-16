@@ -82,9 +82,9 @@ VictoryRoadDeluxe.battle_bay_tournament.PRIO = { line = 549, box = 552 }
 -- A pool a host menu lacks (N[k] = 0) drawn on another pool at PRIO[k], e.g.
 VictoryRoadDeluxe.battle_bay_tournament.SHARE = {}
 VictoryRoadDeluxe.battle_bay_tournament.ROW_CHAMP = 32                 -- row_l instance of the champion's plate
-VictoryRoadDeluxe.battle_bay_tournament.ART = 2816727436 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx]]               -- crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx"): the mod's drawings
+VictoryRoadDeluxe.battle_bay_tournament.ART = VRFW.crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx")               -- the mod's drawings
 -- Score digits atlas (a g4tx holds at most 255 sprites)
-VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = 4021109445 --[[#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx]]
+VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = VRFW.crc32("#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx")
 VictoryRoadDeluxe.battle_bay_tournament.SPR_CROWN = @crc:victoryroaddeluxe_battle_bay_bracket_crown@
 -- Team strips in the order of config.toml [bracket_strips] names (a plate's .strip = 1-based index), drawn
 VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
@@ -93,7 +93,7 @@ VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
   @crc:victoryroaddeluxe_battle_bay_bracket_strip_black@, @crc:victoryroaddeluxe_battle_bay_bracket_strip_silver@,
 }
 VictoryRoadDeluxe.battle_bay_tournament.PLATE_SPRITE = @crc:list_base_xs01_off@
-VictoryRoadDeluxe.battle_bay_tournament.PLATE_ATLAS = 143680280
+VictoryRoadDeluxe.battle_bay_tournament.PLATE_ATLAS = VRFW.crc32("#/menu/102_team/team06/team06_02/team06_02.g4tx")
 VictoryRoadDeluxe.battle_bay_tournament.WHITE = { 1, 1, 1 }
 VictoryRoadDeluxe.battle_bay_tournament.NODE_QUAD = @crc:icon_new01@
 -- Score digit sizes.
@@ -154,7 +154,7 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
     if open then
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, GUIDE, 0, true)
       VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu,
-        { {text = 1847312674 --[[Accept]], icon = 2750714971 --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@} },
+        { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@} },
         {guide = GUIDE, declared = false})
     elseif type(UpdateButtonGuide) == "function" then
       UpdateButtonGuide(true)

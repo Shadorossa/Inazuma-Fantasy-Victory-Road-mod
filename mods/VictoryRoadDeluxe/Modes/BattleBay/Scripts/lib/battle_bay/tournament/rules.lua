@@ -81,9 +81,10 @@ T.league_schedule = Run.league_schedule
 -- The Tournament's match model: VRFW's strength model (`model` = VRFW.competition.model) between entrants a and b, its
 -- draws from the run's generator; the winner as an entrant (0 = drawn).
 function T.simulate(run, model, r, a, b, ko)
+  local own = (a == run.player and 1) or (b == run.player and 2) or nil
   local ga, gb, pa, pb, et, side = Competition.simulate(model, function()
     return unit(r)
-  end, run.str[a] or 0, run.str[b] or 0, ko)
+  end, run.str[a] or 0, run.str[b] or 0, ko, nil, own)
   local w = (side == 1 and a) or (side == 2 and b) or 0
   return ga, gb, pa, pb, et, w
 end

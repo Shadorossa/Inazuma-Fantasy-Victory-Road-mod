@@ -14,5 +14,6 @@ doc = {
 
 [add.entry.Archetype]
 entry_table = "archetype"
-key = { type = "string" }
+id = { type = "string", required = true }
 scope = { type = "string" }
+effects = { type = "effects", ref = "words:VictoryRoadDeluxe.Rogue.Item", doc = "what it gives, with the words of a passive and the run's own (docs/framework/mod-layout-v2.md 9g, lib/rogue/effect_lines.lua); a list of amounts goes from level 1 to the top level" }

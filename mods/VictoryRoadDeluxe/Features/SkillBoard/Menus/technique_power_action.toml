@@ -1,0 +1,75 @@
+type = "VRFW.Menu"
+# The chosen technique power on the skill board (owner 2026-12-14): L2 on a move row at its last grade opens the tile
+# window of the power choices (Features/SkillBoard/Patches/victoryroaddeluxe_skill_board_menu/950_skill_board_level_items.lua,
+# VictoryRoadDeluxe.skill_board_technique_power); the number is both its power and its tension cost. Under each choice the
+# game's tension squares it costs; L1 / R1 step the choice.
+
+[[add]]
+host = "VictoryRoadDeluxe.skill_board.l2_action"
+id = "technique_power"
+text = "VictoryRoadDeluxe.TechniquePowerGuide"
+order = 100
+action = { lua = "VictoryRoadDeluxe.skill_board_technique_power" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+
+# The guide entry on a move row at its last grade.
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.TechniquePowerGuide"
+text = {
+  en = "Power",
+  es = "Potencia",
+  fr = "Puissance",
+  de = "Stärke",
+  it = "Potenza",
+  pt = "Potência",
+  ja = "威力",
+  zh_hans = "威力",
+  zh_hant = "威力",
+}
+
+# The window's first line: {1} the move, {2} its last grade's mark.
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.TechniquePowerTitle"
+text = {
+  en = "{1} {2} · Choose its power",
+  es = "{1} {2} · Elige su potencia",
+  fr = "{1} {2} · Choisis sa puissance",
+  de = "{1} {2} · Wähle ihre Stärke",
+  it = "{1} {2} · Scegli la sua potenza",
+  pt = "{1} {2} · Escolhe a sua potência",
+  ja = "{1} {2}・威力を選ぶ",
+  zh_hans = "{1} {2}・选择威力",
+  zh_hant = "{1} {2}・選擇威力",
+}
+
+# The window's key line: accept and back (L1 / R1, which step the choice, stand beside the tile row).
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.TechniquePowerKeys"
+text = {
+  en = "<CMD_ENTER> Accept　<CMD_BACK> Back",
+  es = "<CMD_ENTER> Aceptar　<CMD_BACK> Volver",
+  fr = "<CMD_ENTER> Valider　<CMD_BACK> Retour",
+  de = "<CMD_ENTER> Bestätigen　<CMD_BACK> Zurück",
+  it = "<CMD_ENTER> Conferma　<CMD_BACK> Indietro",
+  pt = "<CMD_ENTER> Aceitar　<CMD_BACK> Voltar",
+  ja = "<CMD_ENTER> 決定　<CMD_BACK> 戻る",
+  zh_hans = "<CMD_ENTER> 确定　<CMD_BACK> 返回",
+  zh_hant = "<CMD_ENTER> 確定　<CMD_BACK> 返回",
+}
+
+# The notice after a choice: {1} the move, {2} the power (and tension) chosen.
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.TechniquePowerDone"
+text = {
+  en = "{1} now has power {2} and costs {2} tension.",
+  es = "{1} ahora tiene potencia {2} y gasta {2} de tensión.",
+  fr = "{1} a maintenant une puissance de {2} et coûte {2} de tension.",
+  de = "{1} hat jetzt Stärke {2} und kostet {2} Spannung.",
+  it = "{1} ora ha potenza {2} e costa {2} di tensione.",
+  pt = "{1} agora tem potência {2} e gasta {2} de tensão.",
+  ja = "{1}の威力が{2}になり、テンションを{2}使う。",
+  zh_hans = "{1}现在威力为{2}，消耗{2}气势。",
+  zh_hant = "{1}現在威力為{2}，消耗{2}氣勢。",
+}

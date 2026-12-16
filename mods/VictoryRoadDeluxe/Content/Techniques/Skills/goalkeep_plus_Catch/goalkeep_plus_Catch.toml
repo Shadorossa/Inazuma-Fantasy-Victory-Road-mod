@@ -1,0 +1,39 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Goalkeep_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff14"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Catch+",
+  es = "Parada+",
+  fr = "Arrêt+",
+  de = "Parade+",
+  it = "Parata+",
+  pt = "Defesa+",
+  ja = "キャッチ+",
+  zh_hans = "守门+",
+  zh_hant = "守門+",
+}
+description = {
+  en = "Raises the power of this player's goalkeeper techniques by 15%.",
+  es = "Aumenta un 15 % la fuerza de las técnicas de portero de este jugador.",
+  fr = "Augmente de 15 % la puissance des techniques de gardien de ce joueur.",
+  de = "Erhöht die Kraft der Torwarttechniken dieses Spielers um 15 %.",
+  it = "Aumenta del 15% la potenza delle tecniche da portiere di questo giocatore.",
+  pt = "Aumenta em 15% a força das técnicas de goleiro deste jogador.",
+  ja = "キーパー技の威力が１５％アップする",
+  zh_hans = "守门招式的威力提升15%",
+  zh_hant = "守門招式的威力提升15%",
+}
+
+# Parada+: his goalkeeper techniques (technique kind `catch`) +15 %, as the element Talents.
+[[add.rule]]
+id = "talent_goalkeep_plus_power"
+effects = { catch_power = "+15%" }

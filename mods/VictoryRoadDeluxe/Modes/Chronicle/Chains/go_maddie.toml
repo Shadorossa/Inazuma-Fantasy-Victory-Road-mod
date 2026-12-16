@@ -1,0 +1,174 @@
+# The match chain board of the Chronicle node that names it (`Chain = "go_maddie"` in chain_go_maddie_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "go_maddie"
+game = "VR.Match.Royal_Academy@GO1"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Maddie's Match Taisen Route",
+  es = "Cadena de partidos de Maddie",
+  fr = "Chaîne de matchs de Maddie",
+  de = "Maddies Spielkette",
+  it = "Catena di partite di Maddie",
+  pt = "Cadeia de partidas da Maddie",
+  ja = "まこのエクストラ対戦ルート",
+  zh_hans = "真子的额外对战路线",
+  zh_hant = "真子的額外對戰路線",
+}
+board = { layout = "hex", cols = 5, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 2]
+links = ["m01"]
+
+# 1: Equipo B del Raimon (go_02, original level 20; vanilla team)
+[[add.tile]]
+id = "m01"
+at = [2, 1]
+links = ["m02", "c17"]
+team = "VR.Team.Raimon_Second_Squad"
+level = 16
+drops = {
+  "VictoryRoadDeluxe.Item.Koala_Diverman_Doll" = 50,  # original drop
+  "VictoryRoadDeluxe.Item.Everlasting_Summer_Ukulele" = 30,  # original drop
+  "eq_mi9309280" = 20,  # «Reserve gloves» (original drop)
+  "VR.Technique.Meteor_Blade" = 20,  # «Meteor Blade» (drop of a team not on the board)
+  "VictoryRoadDeluxe.Item.Gentle_Hair_Dryer" = 30,  # drop of a team not on the board
+  "VR.Technique.Anchors_Aweigh" = 15,  # «Anchors Aweigh» (a move this team plays)
+}
+
+# 2: Ultramegahiedra (go_02, original level 25; vanilla team)
+[[add.tile]]
+id = "m02"
+at = [3, 2]
+links = ["m03", "c15"]
+team = "VR.Team.Ivy_Selective"
+level = 21
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Equipment.Ivy_Selective_Boots" = 40,  # «Ivy Selective Boots» (original drop)
+  "eq_mi9161489" = 35,  # «Ivy Selective gloves» (original drop)
+  "VR.Technique.Triangle_Zz" = 10,  # «Triangle ZZ» (drop of a team not on the board)
+  "VR.Technique.Jumbo_Sandwich" = 20,  # «Jumbo Sandwich» (drop of a team not on the board)
+  "VR.Technique.Somersault_Stamp" = 15,  # «Somersault Stamp» (a move this team plays)
+}
+
+# 3: Reservas A (go_02, original level 27; new team)
+[[add.tile]]
+id = "m03"
+at = [4, 1]
+links = ["m04", "c23"]
+team = "VictoryRoadDeluxe.Team.Go_Maddie_M03"
+level = 23
+drops = {
+  "VR.Technique.Runaway_Train" = 45,  # «Runaway Train» (original drop)
+  "eq_sh9898746" = 40,  # «Waterproof boots» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "eq_mi9680638" = 20,  # «Active bracelet» (original drop)
+  "VR.Technique.Power_Shield" = 10,  # «Power Shield» (original drop)
+  "VR.Technique.Emperor_Penguin_No_3" = 5,  # «Emperor Penguin No. 3» (original drop)
+}
+
+# 4: Reservas D (go_02, original level 29; new team)
+[[add.tile]]
+id = "m04"
+at = [5, 2]
+links = ["m05", "c14"]
+team = "VictoryRoadDeluxe.Team.Go_Maddie_M04"
+level = 25
+drops = {
+  "VR.Technique.Anchors_Aweigh" = 20,  # «Anchors Aweigh» (original drop)
+  "VR.Technique.Elemental_Destroyer" = 15,  # «Elemental Destroyer» (original drop)
+  "VR.Equipment.Cosmic_Bracelet" = 15,  # «Cosmic Bracelet» (original drop)
+  "VR.Technique.Pyroclastic" = 10,  # «Pyroclastic» (original drop)
+  "VR.Technique.Shot_Stopper" = 10,  # «Shot Stopper» (original drop)
+  "VR.Technique.Loyal_Heart_Shot" = 10,  # «Loyal Heart Shot» (original drop)
+}
+
+# 5: Selección CI (go_02, original level 30; vanilla team)
+[[add.tile]]
+id = "m05"
+at = [4, 2]
+team = "VR.Team.Saints_Way_Pick"
+level = 26
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Great_Wall" = 35,  # «Great Wall» (original drop)
+  "VR.Equipment.Chain_Pendant" = 35,  # «Chain Pendant» (original drop)
+  "VictoryRoadDeluxe.Item.Tattered_Football_Magazine" = 30,  # original drop
+  "VR.Technique.Meteor_Blade" = 10,  # «Meteor Blade» (original drop)
+  "eq_mi9466832" = 80,  # «Royal gloves» (drop of a team not on the board)
+}
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+[[add.tile]]
+id = "c14"
+kind = "chest"
+at = [5, 3]  # go_02 cell 14: «Goliat»; moved so that no chest stands beside the start (owner 2026-11-24)
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "c15"
+kind = "chest"
+at = [3, 3]  # go_02 cell 15: «Cuervo»
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "c17"
+kind = "chest"
+at = [3, 1]  # go_02 cell 17: «Barron»
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "c22"
+kind = "chest"
+at = [4, 4]  # go_02 cell 22: «Triángulo ZZ»
+rewards = [
+  { item = "VR.Technique.Triangle_Zz" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "c23"
+kind = "chest"
+at = [5, 1]  # go_02 cell 23: «Trampa fuera de juego»
+rewards = [
+  { item = "VR.Tactic.Bull_Horns" },  # stand-in for «supertáctica»
+]
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+# a rank S lock before the road's last chest `c22` (owner 2026-12-01: rank S guards a road's last chest only)
+[[add.tile]]
+id = "l_c22"
+kind = "lock"
+at = [4, 3]
+links = ["m05", "c22"]
+needs = { previous_rank = "S" }  # every earlier match of this road (owner 2026-12-01)

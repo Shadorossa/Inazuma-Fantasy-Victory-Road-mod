@@ -1,8 +1,6 @@
 -- vrfw: switch = "pressing"
 
-VictoryRoadDeluxe = VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.Pressing = VictoryRoadDeluxe.Pressing or {}
-local P = VictoryRoadDeluxe.Pressing
+local Cover = require "pressing_cover"
 local info = VRFW.logger("pressing")
 local function press_debug(line) VRFW.debug("pressing: " .. line) end
 
@@ -101,7 +99,7 @@ if type(RAW.cpu_rule) == "table" then
     end
   end
 end
-P.settings = SETTINGS
+Cover.order_ms = SETTINGS.order_ms
 
 -- The use meter of the press (owner 2026-12-05): each team spends at most max_use_s seconds of pressing in a row, gets
 -- regen_per_s back per second it does not press, and after emptying it presses again only from restart_min_s
@@ -485,20 +483,15 @@ end
 -- The cover of a defending team's pressers (pressing_cover.lua): its team press and its AI presses together.
 local NOBODY = {}   -- the pressers of a team that presses with nobody (read only)
 local function cover(team, bx, bz, now)
-  if not P.Cover then return end
   local t = State.team[team]
   if t.count == 0 and next(t.ai) == nil then
-    P.Cover.frame(team, bx, bz, NOBODY, now)
+    Cover.frame(team, bx, bz, NOBODY, now)
     return
   end
   local pressing = {}
   for hdl in pairs(t.pressers) do pressing[hdl] = true end
   for hdl in pairs(t.ai) do pressing[hdl] = true end
-  P.Cover.frame(team, bx, bz, pressing, now)
-end
-
-local function cover_stop(team, why)
-  if P.Cover then P.Cover.stop(team, why) end
+  Cover.frame(team, bx, bz, pressing, now)
 end
 
 local function stop_all(why)
@@ -508,8 +501,8 @@ local function stop_all(why)
   stop(1, why)
   ai_stop(0, why)
   ai_stop(1, why)
-  cover_stop(0, why)
-  cover_stop(1, why)
+  Cover.stop(0, why)
+  Cover.stop(1, why)
 end
 
 -- A loose or travelling ball (a pass, a clearance, a rebound): a press that runs goes on at the ball, for every
@@ -541,7 +534,7 @@ local function loose_frame(user, now)
       cover(team, bx, bz, now)
     else
       ai_stop(team, bx and "his team played the ball" or "no ball")
-      cover_stop(team, bx and "his team played the ball" or "no ball")
+      Cover.stop(team, bx and "his team played the ball" or "no ball")
     end
   end
 end
@@ -573,7 +566,7 @@ local function reset_match()
   State.gate, State.gate_at, State.ready_at, State.carrier = {}, 0, {}, nil
   if metered then VRFW.meter.reset(METER) end
   for team = 0, 1 do State.team[team].metering, State.team[team].meter_empty = nil, nil end
-  if P.Cover then P.Cover.reset() end
+  Cover.reset()
   if State.button then pcall(State.button.reset, State.button) end
   State.phase = "idle"
 end
@@ -624,7 +617,7 @@ VRFW.on("frame:tick", function(ev)
   meter_use(cteam, false)
   stop(cteam, "his team has the ball")
   ai_stop(cteam, "his team has the ball")
-  cover_stop(cteam, "his team has the ball")
+  Cover.stop(cteam, "his team has the ball")
   local team = 1 - cteam
   local new_carrier = State.carrier ~= carrier
   State.carrier = carrier

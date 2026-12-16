@@ -35,7 +35,7 @@ function VRFW.route_chains.of(idx)
   if idx == nil or idx < 0 then
     return nil
   end
-  local ok, sfi = funcLuaCommand(126049514, idx, 6)
+  local ok, sfi = funcLuaCommand(VRFW.commands.PIECE_INFO, idx, 6)
   if not ok then
     return nil
   end
@@ -75,9 +75,9 @@ function VRFW.route_chains.parent_ui(menu, show)
   else
     VRFW.route_chains.HIDDEN = false
   end
-  for _, l in ipairs({1138543975 --[[mainmenu01_06_base_button_guide]], 9396745 --[[mainmenu01_07_button_guide]],
-                      1423637364 --[[rpg00_05_menu_button_guide]], 139522149 --[[vsroute02_03_gametitle]]}) do
-    pcall(funcLuaMenuCommand, 2171393651 --[[layer visible, every instance]], l, show)
+  for _, l in ipairs({@crc:mainmenu01_06_base_button_guide@, 9396745 --[[mainmenu01_07_button_guide]],
+                      @crc:rpg00_05_menu_button_guide@, @crc:vsroute02_03_gametitle@}) do
+    pcall(funcLuaMenuCommand, VRFW.commands.LAYER_VISIBLE_ALL, l, show)
   end
   if not show then
     VRFW.route_chains.new_icon(false)
@@ -107,7 +107,7 @@ end
 
 -- An instance of the badge set up, opened or shown since the last pass: the next Step hides it again.
 function VRFW.route_chains.new_icon_touched(layer)
-  if layer == 2505232397 --[[cmn01_12_new_icon]] then
+  if layer == @crc:cmn01_12_new_icon@ then
     VRFW.route_chains.NEW_DUE = true
   end
 end
@@ -125,7 +125,7 @@ function VRFW.route_chains.new_icon_watch()
         VRFW.route_chains.new_icon_touched(layer)
       end})
   end
-  VRFW.host.hook_command({@crc:CMND_SET_LAYER_VISIBLE@, 2171393651 --[[layer visible, every instance]]},
+  VRFW.host.hook_command({@crc:CMND_SET_LAYER_VISIBLE@, VRFW.commands.LAYER_VISIBLE_ALL},
     function(nxt, id, layer, a, b, ...)
       local r = table.pack(nxt(id, layer, a, b, ...))
       local on = id == @crc:CMND_SET_LAYER_VISIBLE@ and b or a
@@ -231,12 +231,13 @@ function VRFW.route_chains.after_match()
     return
   end
   VRFW.chain.clear_pending()
-  local back = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, 1388584433)
-  local won = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, 2046383450)
+  local BACK_FROM_MATCH_BIT, MATCH_WON_BIT = 1388584433, 2046383450   -- the retail temp bits the match leaves
+  local back = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, BACK_FROM_MATCH_BIT)
+  local won = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, MATCH_WON_BIT)
   -- the result is the chain's, never the node piece's: the retail result handling after this call takes a set «won»
   -- bit as a win of the piece's row (its clear, VRFW.route_board.clear, the route rank), so it goes off before
   -- anything below can return or fail (owner log 2026-12-02: a chain tile's rank S cleared the node's Heroic row)
-  funcLuaCommand(@crc:CMND_SET_TEMP_BIT_FLAG@, 2046383450, false)
+  funcLuaCommand(@crc:CMND_SET_TEMP_BIT_FLAG@, MATCH_WON_BIT, false)
   local n = VRFW.route_chains.load()[slot]
   local b = (n ~= nil and n.board.key == key) and n.board or VRFW.chain.by_key(key)   -- a hub: the pending tile's chain
   if not back or b == nil or b.tiles[t] == nil then
@@ -340,7 +341,7 @@ function VRFW.route_chains.board_idle(slot)
   if BrightIsFade() or MenuIsFade() or n11 == nil or n11 < 0 or n11 ~= n14 then
     return false
   end
-  if VRFW.chain ~= nil and funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], VRFW.chain.MENU) then
+  if VRFW.chain ~= nil and funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, VRFW.chain.MENU) then
     return false
   end
   local n = VRFW.route_chains.of(n11)

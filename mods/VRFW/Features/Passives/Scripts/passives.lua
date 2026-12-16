@@ -1,7 +1,7 @@
 -- vrfw: order = 660
 
-local L = VRFW.passives
-local G = VRFW.teams.groups
+local PassivesLib = VRFW.passives
+local TeamGroups = VRFW.teams.groups
 local Actors = VRFW.players
 
 local info, warn = VRFW.logger("passives")
@@ -15,7 +15,7 @@ K.N_SLOTS = 5
 -- no event) are summed again (ms)
 K.POSITION_EVERY_MS = 500
 
-local DATA = L.data()
+local DATA = PassivesLib.data()
 -- the Rust passive engine (docs/internal/passive-engine.md) reads the same data on a background thread now: its compare
 -- mode reads its own player list beside this script's
 VRFW.passive_engine.prepare()
@@ -103,7 +103,7 @@ local function carried_of_chara(chara)
   local rarity = rec.rarity or 0
   local out = {}
   for k = 0, (slots_off() and 0 or K.N_SLOTS) - 1 do
-    local id, unlocked = L.slot_passive(chara, k, 1)
+    local id, unlocked = PassivesLib.slot_passive(chara, k, 1)
     if unlocked and id ~= 0 then
       local v = id
       VRFW.memory.write("u32", BUF_VERSION, id)
@@ -120,7 +120,7 @@ local function carried_of_chara(chara)
       if row then out[row] = v end
     end
   end
-  local own = L.own_passive(chara, K.SIGNATURE_ID_ONLY)
+  local own = PassivesLib.own_passive(chara, K.SIGNATURE_ID_ONLY)
   if own ~= 0 then out[own] = own end
   return out
 end
@@ -208,7 +208,7 @@ local function add_summon_time(h, seconds)
   info(string.format("actor 0x%X: summon time +%.1f s", h.handle, seconds))
 end
 
-local function grant_flag(p, hdl) return L.grant_flag(p.key, hdl, GRANT_PREFIX) end
+local function grant_flag(p, hdl) return PassivesLib.grant_flag(p.key, hdl, GRANT_PREFIX) end
 
 local BY_CHARACTER, BY_CARD = nil, nil
 
@@ -390,7 +390,7 @@ function CS.index_characters_step(budget)
       local c = Id.parse(e.card, { hash_names = true })
       if c and c ~= 0 then CS.indexed.by_card[c] = e.passives end
     else
-      local base = L.character_id(e.character)
+      local base = PassivesLib.character_id(e.character)
       if base and base ~= 0 then CS.indexed.building[base] = e.passives else warn(e.where .. ": no character " .. tostring(e.character)) end
     end
   end
@@ -572,6 +572,27 @@ function CS.compare_players(list)
   end
 end
 
+-- What both teams play with and their captains, from archetype.lua (a script has a space of its own, so it is asked):
+-- read again after its signals of a pick or a rank, and with each player list.
+CS.archetypes = nil
+function CS.archetypes_now()
+  if CS.archetypes == nil then
+    local ok, sides = pcall(VRFW.call_script, "Archetype.sides")
+    if not ok then warn("the archetypes of the teams were not read: " .. tostring(sides)) end
+    CS.archetypes = ok and type(sides) == "table" and sides or {}
+  end
+  return CS.archetypes
+end
+
+-- what team `team` has of archetype `number`: { number, rank, gained, share, gives }, nil when it does not play with it
+function CS.archetype_of(team, number)
+  local side = CS.archetypes_now()[team + 1]
+  for _, a in ipairs(side and side.list or K.NONE) do
+    if a.number == number then return a end
+  end
+  return nil
+end
+
 -- every player on the pitch and every carrying bench player: { handle, team, side, element (word), position (number),
 -- card, chara, passives, bench, share }
 local function players()
@@ -607,6 +628,7 @@ local function players()
   end
   local off_mode = slots_off()
   local out, pitch, benched = {}, {}, {}
+  local archetype_held = {}
   local squad = CS.bench_share > 0 and CS.squad_handles() or K.NONE
   CARRIED = {}
   local actors = Actors.list()
@@ -679,6 +701,14 @@ local function players()
             for _, p in ipairs(DATA.worn) do
               if worn_holds(p, entry) then base[#base + 1] = p end
             end
+          end
+        end
+        -- the passives of his team's archetypes: the first player of each team on the pitch holds them for it
+        if not bench and #DATA.of_archetype > 0 and not archetype_held[a.team] then
+          archetype_held[a.team] = true
+          for _, p in ipairs(DATA.of_archetype) do
+            local has_it = CS.archetype_of(a.team, p.archetype)
+            if has_it and has_it.gives then base[#base + 1] = p end
           end
         end
         local t_dynamic = clock()
@@ -806,7 +836,7 @@ local function tags_of(base)
   if TAGS_OF == nil then
     -- (the data's own tag lists, no set per character: a character has one to three tags, a scan of them is as quick)
     for _, e in ipairs(DATA.character_tags) do
-      local id = L.character_id(e.character)
+      local id = PassivesLib.character_id(e.character)
       if id and id ~= 0 then TAG_LIST[id] = e.tags end
     end
     TAGS_OF = TAG_LIST
@@ -902,11 +932,11 @@ function CS.trait_characters(t)
   if set then return set end
   local declared = {}
   for _, c in ipairs(t.v.characters or K.NONE) do
-    local id = L.character_id(c)
+    local id = PassivesLib.character_id(c)
     if id and id ~= 0 then declared[u32(id)] = true else warn("block " .. t.key .. ": no character " .. tostring(c)) end
   end
   set = {}
-  for _, b in ipairs(G.with_versions(declared)) do set[u32(b)] = true end
+  for _, b in ipairs(TeamGroups.with_versions(declared)) do set[u32(b)] = true end
   CS.trait_characters_of[t.key] = set
   return set
 end
@@ -938,7 +968,7 @@ local function trait_ok_uncached(t, h, e)
   if #v.team_groups > 0 then
     local ok = false
     for _, g in ipairs(v.team_groups) do
-      if G.members(g)[base] then ok = true end
+      if TeamGroups.members(g)[base] then ok = true end
     end
     if not ok then return false end
   end
@@ -952,6 +982,11 @@ local function trait_ok_uncached(t, h, e)
     if not ok and #v.moves > 0 then ok = shares(carried, moves_of(t)) end
     if not ok then return false end
   end
+  if v.captain then
+    local side = CS.archetypes_now()[e.team + 1]
+    if not side or side.captain == 0 or side.captain ~= e.static_key then return false end
+  end
+  if v.substitute and not CS.came_on[e.handle] then return false end
   if v.keshin or v.miximax then
     local keshin, miximax = plates_of(e)
     if (v.keshin and not keshin) or (v.miximax and not miximax) then return false end
@@ -962,7 +997,7 @@ local function trait_ok_uncached(t, h, e)
     if v.same_saga_as_holder and (holder.series == nil or holder.series ~= facts.series) then return false end
     local same_team = shares(holder.teams, facts.teams)
     if v.same_team_as_holder and not same_team then return false end
-    if v.same_team_group_as_holder and not same_team and not shares(G.groups_of(u32(h.chara or 0)), G.groups_of(base)) then
+    if v.same_team_group_as_holder and not same_team and not shares(TeamGroups.groups_of(u32(h.chara or 0)), TeamGroups.groups_of(base)) then
       return false
     end
   end
@@ -970,6 +1005,27 @@ local function trait_ok_uncached(t, h, e)
 end
 
 local TRAIT_MEMO = {}
+
+-- a Trait that asks what a player does now (his aura, his place, his stamina), not only who he is
+function CS.asks_state(t)
+  local v = t and t.v
+  return v ~= nil and (#v.auras > 0 or #v.areas > 0 or v.tired or v.sprinting)
+end
+
+-- player `e` is now as Trait block `t` asks
+function CS.state_ok(t, e)
+  local v = t.v
+  if #v.auras > 0 and bit32.band(CS.aura_of(e), CS.mask_of(t)) == 0 then return false end
+  if v.tired and not VRFW.resource.state(K.STAMINA, e.handle, "tired") then return false end
+  if v.sprinting and not VRFW.resource.dashing(e.handle) then return false end
+  if #v.areas == 0 then return true end
+  local a = CS.positioned_actor(e.handle)
+  if not a or not a.x then return false end
+  for _, area in ipairs(v.areas) do
+    if CS.in_area(area, a, e.team) then return true end
+  end
+  return false
+end
 
 -- trait_ok_uncached, kept per (trait, carrier, player) as the reading it was worked out on: +PLAYERS_AT holds, -PLAYERS_AT does not
 local function trait_ok(t, h, e)
@@ -985,11 +1041,11 @@ local function trait_ok(t, h, e)
     by_trait[h.handle] = by_carrier
   end
   local verdict = by_carrier[e.handle]
-  if verdict == PLAYERS_AT then return true end
-  if verdict == -PLAYERS_AT then return false end
-  local r = trait_ok_uncached(t, h, e)
-  by_carrier[e.handle] = r and PLAYERS_AT or -PLAYERS_AT
-  return r
+  if verdict ~= PLAYERS_AT and verdict ~= -PLAYERS_AT then
+    verdict = trait_ok_uncached(t, h, e) and PLAYERS_AT or -PLAYERS_AT
+    by_carrier[e.handle] = verdict
+  end
+  return verdict == PLAYERS_AT and (not CS.asks_state(t) or CS.state_ok(t, e))
 end
 
 -- player `e` is on `side` (team / opponents / any) seen from carrier `h`; with `others` the carrier himself is not
@@ -1080,7 +1136,7 @@ do
 
   local function index_trait(t)
     local v = t and t.v
-    return v ~= nil and #v.families == 0 and #v.moves == 0 and not v.keshin and not v.miximax
+    return v ~= nil and #v.families == 0 and #v.moves == 0 and not v.keshin and not v.miximax and not CS.asks_state(t)
   end
 
   function PassiveValue.CmdCurrent(id, hdl, lineup)
@@ -1283,8 +1339,8 @@ do
     for _, p in ipairs(DATA.grantable) do
       local level = tonumber(VRFW.flag(grant_flag(p, hdl))) or 0
       if level > 0 then
-        local seconds = tonumber(VRFW.flag(L.grant_seconds_flag(p.key, hdl, GRANT_PREFIX))) or 0
-        local sprite = tonumber(VRFW.flag(L.grant_icon_flag(p.key, hdl, GRANT_PREFIX))) or 0
+        local seconds = tonumber(VRFW.flag(PassivesLib.grant_seconds_flag(p.key, hdl, GRANT_PREFIX))) or 0
+        local sprite = tonumber(VRFW.flag(PassivesLib.grant_icon_flag(p.key, hdl, GRANT_PREFIX))) or 0
         local amount, percent = hud_amount(p, nil, level, player(hdl))
         n = n + 1
         local at = #out
@@ -1306,10 +1362,10 @@ do
     if not chara or chara == 0 then return 0 end
     local ids = {}
     for k = 0, (slots_off() and 0 or K.N_SLOTS) - 1 do
-      local id, unlocked = L.slot_passive(chara, k, 1)
+      local id, unlocked = PassivesLib.slot_passive(chara, k, 1)
       if unlocked and id ~= 0 then ids[#ids + 1] = id end
     end
-    local own = L.own_passive(chara, K.SIGNATURE_ID_ONLY)
+    local own = PassivesLib.own_passive(chara, K.SIGNATURE_ID_ONLY)
     if own ~= 0 then ids[#ids + 1] = own end
     local out = {}
     for _, id in ipairs(ids) do
@@ -1556,7 +1612,7 @@ do
     for _, list in ipairs({ p.triggers, p.conditions, p.counts, p.filters, p.effects }) do
       for _, b in ipairs(list or {}) do
         local v = b.trait and b.trait.v
-        for _, g in ipairs(v and v.team_groups or {}) do pcall(G.members, g) end
+        for _, g in ipairs(v and v.team_groups or {}) do pcall(TeamGroups.members, g) end
       end
     end
   end
@@ -1571,6 +1627,7 @@ end
 
 local BALL = { at = -1e12, handle = 0 }
 K.BALL_EVERY_MS = 100
+K.PIECE_END_MS = 500   -- a set piece still counts for an event this long after another player got the ball
 
 local function ball_owner()
   local now = VRFW.now_ms()
@@ -1581,7 +1638,7 @@ local function ball_owner()
   return BALL.handle
 end
 
-local STACKS = {}   -- [carrier handle][passive key] = { n, at, half }
+local STACKS = {}   -- [carrier handle][passive key] = { n, at, half, ends } (`ends`: when each stack of its own time ends, the first one first)
 local DIRTY = true
 local NEXT_EXPIRY = math.huge
 
@@ -1613,6 +1670,12 @@ local function start_stacks(p)
   return p.stack and p.stack.v.start or 0
 end
 
+-- the stacks `s`, each of its own time, without the ones that ended by `now`
+function CS.drop_ended(s, now)
+  while s.ends[1] and s.ends[1] <= now do table.remove(s.ends, 1) end
+  if #s.ends < s.n then s.n, DIRTY = #s.ends, true end
+end
+
 -- the stacks of the passive for carrier `h` (always 1 without a trigger), 0 = off; ended stacks go back to the start
 local function stacks(h, p, ev)
   if #p.triggers == 0 then return 1 end
@@ -1621,18 +1684,20 @@ local function stacks(h, p, ev)
   if s.n <= 0 then return 0 end
   local st = p.stack and p.stack.v
   local base = start_stacks(p)
-  if s.n ~= base and st and st.duration_s > 0 and VRFW.now_ms() - s.at > st.duration_s * 1000 then
+  if s.ends then
+    CS.drop_ended(s, VRFW.now_ms())
+  elseif s.n ~= base and st and st.duration_s > 0 and VRFW.now_ms() - s.at > st.duration_s * 1000 then
     s.n, DIRTY = base, true
     return base
   end
   if s.n ~= base and st and st.per_half and s.half ~= nil and current_half(ev) ~= s.half then
-    s.n, DIRTY = base, true
+    s.n, DIRTY, s.ends = base, true, s.ends and {}
     return base
   end
   return s.n
 end
 
--- the passive's strength for carrier `h`: its stacks × its SpiritsOut / Count counts, 0 = off
+-- the passive's strength for carrier `h`: its stacks × its counts, 0 = off
 local function level(h, p, ev)
   local n = stacks(h, p, ev)
   for _, b in ipairs(p.counts) do
@@ -1641,11 +1706,96 @@ local function level(h, p, ev)
       n = n * math.min(count_trait(b, h), b.v.max)
     elseif b.type == "ResourceSteps" then
       n = n * CS.resource_steps(b, h)
+    elseif b.type == "ArchetypeRanks" then
+      local number = CS.archetype_number(b.v.archetype)
+      local has_it = number and CS.archetype_of(h.team, number)
+      n = n * (has_it and has_it.gained or 0)
+    elseif b.type == "MatchSteps" then
+      n = n * CS.match_steps(b, h, ev)
     else
       n = n * spirits_out(h, b)
     end
   end
   return n
+end
+
+-- a team's Bond Power gauge in % of the full one; nil = unreadable
+function CS.bond_percent(team)
+  if type(team) ~= "number" then return nil end
+  local cur, max = VRFW.match.bond(team)
+  if type(cur) ~= "number" or (tonumber(max) or 0) <= 0 then return nil end
+  return cur * 100 / max
+end
+
+-- what the keeper of team `team` has now, in %: his gauge (`energy`) or his `barrier` (nil = no barrier in this match)
+function CS.keeper_percent(team, of)
+  local energy, barrier = VRFW.match.keeper(team)
+  if of == "barrier" then return barrier end
+  return energy
+end
+
+-- how much the keeper of carrier `h`'s team, or of the other, has lost of it
+function CS.keeper_lost(h, other, of)
+  local has = CS.keeper_percent(other and 1 - h.team or h.team, of)
+  return has and 100 - has or 0
+end
+
+-- what a MatchSteps block counts, for carrier `h`: one function per word of its `of`
+K.MATCH_NUMBERS = {
+  minutes = function(_, m) return type(m.clock) == "number" and m.clock / 60 or 0 end,
+  goals_behind = function(_, _, mine, theirs) return theirs - mine end,
+  goals_ahead = function(_, _, mine, theirs) return mine - theirs end,
+  goals_scored = function(_, _, mine) return mine end,
+  goals_conceded = function(_, _, _, theirs) return theirs end,
+  tension = function(h)
+    local cur, max = CS.tension_of(h.team)
+    return cur and max > 0 and cur * 100 / max or 0
+  end,
+  bond = function(h) return CS.bond_percent(h.team) or 0 end,
+  barrier_lost = function(h) return CS.keeper_lost(h, false, "barrier") end,
+  rival_barrier_lost = function(h) return CS.keeper_lost(h, true, "barrier") end,
+  keeper_energy_lost = function(h) return CS.keeper_lost(h, false, "energy") end,
+  rival_keeper_energy_lost = function(h) return CS.keeper_lost(h, true, "energy") end,
+}
+function CS.match_steps(b, h, ev)
+  local m = (ev and ev.match) or VRFW.match() or K.NO_EVENT
+  local s = type(m.score) == "table" and m.score or K.NONE
+  if type(h.team) ~= "number" then return 0 end
+  local number = K.MATCH_NUMBERS[b.v.of](h, m, tonumber(s[h.team + 1]) or 0, tonumber(s[2 - h.team]) or 0)
+  return math.max(0, math.min(math.floor(number / b.v.every + 1e-6), b.v.max))
+end
+
+-- what `work(h)` gives for player `h`, worked out once per frame
+function CS.once_a_frame(kept, h, work)
+  local c = kept[h.handle]
+  if c == nil then
+    c = { frame = -1 }
+    kept[h.handle] = c
+  end
+  if c.frame ~= FRAME or not CS.frames_counted then c.frame, c.value = FRAME, work(h) end
+  return c.value
+end
+
+-- the player on the pitch of carrier `h`'s team (himself too with `self`) or of the other with the lowest `score(e)`
+function CS.best_of(h, same_team, self, score)
+  local best, least = nil, math.huge
+  for _, e in ipairs(CS.pitch_players()) do
+    if (e.team == h.team) == same_team and (self or e.handle ~= h.handle) then
+      local n = score(e)
+      if n and n < least then best, least = e.handle, n end
+    end
+  end
+  return best
+end
+
+-- the nearest player to carrier `h`, of his team or of the other; nil on the bench or when no place is readable
+function CS.nearest(h, same_team)
+  local a = not h.bench and CS.positioned_actor(h.handle)
+  if not a or not a.x then return nil end
+  return CS.best_of(h, same_team, false, function(e)
+    local o = CS.positioned_actor(e.handle)
+    return o and o.x and (a.x - o.x) ^ 2 + (a.z - o.z) ^ 2
+  end)
 end
 
 -- the actor of a position condition (Zone / Near), read once per frame: each read is a new table
@@ -1703,8 +1853,10 @@ function CS.pitch_field()
   return kept.field
 end
 
--- `area` of a Zone / TargetZone block: the game's box (penalty box or goal area) at his team's own end or the end it attacks.
+-- `area` of a Zone / TargetZone block and `areas` of a Trait: the game's box (penalty box or goal area) at his team's own end
+-- or the end it attacks; without a `kind`, that half of the pitch.
 CS.ZONE_AREAS = {
+  own_half = { toward = -1 }, enemy_half = { toward = 1 },
   own_penalty_box = { kind = "penalty_box", toward = -1 }, own_goal_area = { kind = "goal_area", toward = -1 },
   enemy_penalty_box = { kind = "penalty_box", toward = 1 }, enemy_goal_area = { kind = "goal_area", toward = 1 },
 }
@@ -1712,8 +1864,9 @@ CS.ZONE_AREAS = {
 -- an actor of `team` stands in the box `area` names (false while the pitch or his team's direction is unknown)
 function CS.in_area(area, a, team)
   local rule = CS.ZONE_AREAS[area]
-  local _, sign = CS.team_axis(team)
+  local mid, sign = CS.team_axis(team)
   if rule == nil or sign == nil then return false end
+  if rule.kind == nil then return (a.z - mid) * sign * rule.toward >= 0 end
   local field = CS.pitch_field()
   return VRFW.match.pitch.inside(VRFW.match.pitch.box(field, sign * rule.toward, rule.kind), a.x, a.z)
 end
@@ -1737,7 +1890,7 @@ end
 function CS.all_conditions(p)
   local all = p.all_conditions
   if all == nil then
-    all = L.conditions_of(p)
+    all = PassivesLib.conditions_of(p)
     -- (kept for every passive at load: no new list when it holds nothing or just the passive's own conditions)
     local same = #all == #p.conditions
     for i = 1, same and #all or 0 do
@@ -1796,10 +1949,15 @@ local function gain(h, p, ev, b)
     s.n = math.min(max, s.n + step)
   end
   s.at, s.half = VRFW.now_ms(), current_half(ev)
+  local st = p.stack and p.stack.v
+  if st and st.own_time and st.duration_s > 0 then
+    s.ends = s.ends or {}
+    for _ = 1, step do s.ends[#s.ends + 1] = s.at + st.duration_s * 1000 end
+    while #s.ends > s.n do table.remove(s.ends, 1) end
+  end
   STACKS[h.handle][p.key] = s
   CS.note_event_rival(h, p, ev)
   DIRTY = true
-  local st = p.stack and p.stack.v
   if st and st.duration_s > 0 then NEXT_EXPIRY = math.min(NEXT_EXPIRY, s.at + st.duration_s * 1000) end
   CS.level_changed(h, p, from, s.n)
 end
@@ -1816,6 +1974,7 @@ local function reset(h, p, b)
     STACKS[h.handle][p.key] = s
   end
   s.n, DIRTY = to, true
+  while s.ends and #s.ends > to do table.remove(s.ends, 1) end
   CS.level_changed(h, p, from, to)
 end
 
@@ -1852,7 +2011,36 @@ K.TARGET = {
     local by_passive = p and CS.event_rivals[h.handle]
     return by_passive ~= nil and by_passive[p.key] == t.handle
   end,
+  nearest = function(h, t)
+    return t.team == h.team and CS.once_a_frame(CS.near_mate, h, function() return CS.nearest(h, true) end) == t.handle
+  end,
+  nearest_opponent = function(h, t)
+    return t.team ~= h.team and CS.once_a_frame(CS.near_rival, h, function() return CS.nearest(h, false) end) == t.handle
+  end,
+  -- the last player whose pass reached the carrier (CS.note_passer)
+  passer = function(h, t) return t.team == h.team and CS.passers[h.handle] == t.handle end,
+  same_position = function(h, t) return t.team == h.team and t.position == h.position end,
+  highest_level = function(h, t)
+    return t.team == h.team and CS.once_a_frame(CS.top_level, h, function()
+      return CS.best_of(h, true, true, function(e) return -(e.player_level or 1) end)
+    end) == t.handle
+  end,
+  lowest_level = function(h, t)
+    return t.team == h.team and CS.once_a_frame(CS.low_level, h, function()
+      return CS.best_of(h, true, true, function(e) return e.player_level or 1 end)
+    end) == t.handle
+  end,
 }
+-- the targets that follow where the players stand
+K.MOVING_TARGETS = { nearest = true, nearest_opponent = true }
+CS.near_mate, CS.near_rival, CS.top_level, CS.low_level, CS.passers, CS.shields = {}, {}, {}, {}, {}, {}
+
+-- the last player whose pass reached each one (match:kizuna_gain: the passer, the receiver)
+function CS.note_passer(ev)
+  local to, from = ev.rival and ev.rival.handle, ev.actor and ev.actor.handle
+  if not to or not from or CS.passers[u32(to)] == u32(from) then return end
+  CS.passers[u32(to)], DIRTY, ANSWER_EPOCH = u32(from), true, ANSWER_EPOCH + 1
+end
 
 -- remembers the rival of event `ev` as the event_rival target of carrier `h`'s passive `p` (an event without one keeps none)
 function CS.note_event_rival(h, p, ev)
@@ -1878,6 +2066,7 @@ local function is_target(h, v, t, p, b)
   if b and b.when and not CS.when_ok(b, h, p) then return false end
   local f = K.TARGET[v.target or "self"]
   if not f or not f(h, t, p) then return false end
+  if DATA.has_shield and t.team ~= h.team and CS.shielded(t) then return false end
   -- a team-only event player (a team's gain no player earned): only the side words hold
   if t.handle == 0 then
     return not (b and b.trait ~= nil) and #(p and p.filters or {}) == 0 and #(v.positions or {}) == 0 and #(v.elements or {}) == 0
@@ -1994,12 +2183,12 @@ function CS.aura_of(e)
   return bits
 end
 
--- the aura bits an AuraActive block asks
+-- the aura bits a block asks (`kinds`; `auras` of a Trait)
 function CS.mask_of(b)
   local m = CS.aura_mask[b.key]
   if m then return m end
   m = 0
-  for _, k in ipairs(b.v.kinds) do m = bit32.bor(m, tonumber(DATA.aura_bits[k]) or 0) end
+  for _, k in ipairs(b.v.auras or b.v.kinds) do m = bit32.bor(m, tonumber(DATA.aura_bits[k]) or 0) end
   CS.aura_mask[b.key] = m
   return m
 end
@@ -2084,16 +2273,136 @@ function CS.archetype_ok(v, h)
   if type(h.team) ~= "number" then return false end
   local want = CS.archetype_number(v.archetype)
   if not want then return false end
-  local side = v.side == "opponents" and 1 - h.team or h.team
-  local okb, build = pcall(VRFW.state.get, "VRFW.archetype.team" .. side)
-  if not okb or tonumber(build) ~= want then return false end
-  if v.min <= 0 and v.max <= 0 then return true end
-  local okr, rank = pcall(VRFW.state.get, "VRFW.archetype.rank" .. side)
-  rank = okr and tonumber(rank) or 0
-  return rank >= v.min and (v.max == 0 or rank <= v.max)
+  local has_it = CS.archetype_of(v.side == "opponents" and 1 - h.team or h.team, want)
+  return has_it ~= nil and has_it.rank >= v.min and (v.max == 0 or has_it.rank <= v.max)
+end
+
+-- the goal a team defends, its middle: x, z (nil = unreadable)
+CS.goals = {}
+function CS.goal_of(team)
+  local kept = CS.goals[team]
+  if kept == nil then
+    kept = { frame = -1 }
+    CS.goals[team] = kept
+  end
+  if kept.frame ~= FRAME or not CS.frames_counted then
+    kept.frame = FRAME
+    kept.x, kept.z = VRFW.ai.own_goal(team)
+  end
+  return kept.x, kept.z
+end
+
+-- who took the set piece `sp`, seen from carrier `h`
+K.TAKER = {
+  self = function(h, sp) return sp.handle == h.handle end,
+  team = function(h, sp) return sp.team == h.team end,
+  opponents = function(h, sp) return sp.team ~= nil and sp.team ~= h.team end,
+}
+
+-- what player `hdl` has of the stamina resource, in points (nil = no gauge)
+function CS.stamina_of(hdl)
+  local ok, r = pcall(VRFW.resource.get, K.STAMINA, hdl)
+  return ok and type(r) == "table" and tonumber(r.cur) or nil
+end
+
+-- the shot of event `ev` and the one its chain goes on from; nil when it goes on with none. The chain already holds a shot
+-- that was launched; the event of a shot being made says itself whether it is chained (`ev.chained`).
+function CS.chained_shot(ev)
+  if ev.chained == false then return nil end
+  local links = VRFW.match.shot_chain()
+  local last = links[1]
+  if last == nil then return nil end
+  if ev.chained == nil then
+    if not last.chained or links[2] == nil then return nil end
+    return last, links[2]
+  end
+  local who = ev.actor
+  if not who then return nil end
+  local own = { team = who.team, element = ev.move_element }
+  if u32(last.handle) ~= u32(who.handle) or u32(last.skill) ~= u32(ev.skill or 0) then return own, last end
+  if links[2] == nil then return nil end
+  own.element = own.element or last.element
+  return own, links[2]
+end
+
+-- the team a block's `side` names, seen from carrier `h` (nil = he has none)
+function CS.side_team(v, h)
+  if type(h.team) ~= "number" then return nil end
+  return v.side == "opponents" and 1 - h.team or h.team
 end
 
 local CONDITIONS = {
+  Chain = function(v, _, ev)
+    local shot, before = CS.chained_shot(ev)
+    if shot == nil then return false end
+    if v.after ~= "" and (shot.team == before.team) ~= (v.after == "own") then return false end
+    if #v.elements > 0 and not has(v.elements, before.element) then return false end
+    return not v.same_element or (shot.element ~= nil and shot.element == before.element)
+  end,
+  KeeperLevel = function(v, h)
+    local team = CS.side_team(v, h)
+    local percent = team and CS.keeper_percent(team, v.of)
+    return percent ~= nil and percent >= v.from_percent and percent <= v.to_percent
+  end,
+  WallUp = function(v, h)
+    local team = CS.side_team(v, h)
+    return team ~= nil and VRFW.match.walls(team) >= v.from
+  end,
+  BallKept = function(v, h)
+    local team = CS.side_team(v, h)
+    return team ~= nil and VRFW.match.kept_ball() == team
+  end,
+  Pressing = function(v, h)
+    local team = CS.side_team(v, h)
+    if team == nil then return false end
+    local pressers = VRFW.ai.pressers(team)
+    if not v.himself then return #pressers > 0 end
+    for _, hdl in ipairs(pressers) do
+      if u32(hdl) == h.handle then return true end
+    end
+    return false
+  end,
+  Granted = function(v, h)
+    for _, p in ipairs(h.passives) do
+      if p.key == v.passive then return true end
+    end
+    return false
+  end,
+  MoveGrade = function(v, h, ev)
+    if ev.skill == nil then return true end
+    local grade = VRFW.match.move_grade(h.handle, ev.skill)
+    return grade ~= nil and grade >= v.from and grade <= v.to
+  end,
+  BondLevel = function(v, h)
+    local team = CS.side_team(v, h)
+    local percent = team and CS.bond_percent(team)
+    return percent ~= nil and percent >= v.from_percent and percent <= v.to_percent
+  end,
+  Formation = function(v, h)
+    if type(h.team) ~= "number" then return false end
+    local now = VRFW.ai.formation(v.side == "opponents" and 1 - h.team or h.team)
+    return now ~= nil and u32(now) == Id.parse(v.formation, { hash_names = true })
+  end,
+  RivalState = function(v, h, ev, b)
+    local r = CS.event_rival(ev, h)
+    local e = r and player(r.handle)
+    if not e then return false end
+    local theirs, mine = e.player_level or 1, h.player_level or 1
+    if (v.level == "higher" and theirs <= mine) or (v.level == "lower" and theirs >= mine) then return false end
+    if v.stamina ~= "" then
+      local his, own = CS.stamina_of(r.handle), CS.stamina_of(h.handle)
+      if not his or not own or his == own or (his > own) ~= (v.stamina == "higher") then return false end
+    end
+    return #v.kinds == 0 or bit32.band(CS.aura_of(e), CS.mask_of(b)) ~= 0
+  end,
+  GoalDistance = function(v, h)
+    if type(h.team) ~= "number" then return false end
+    local a = CS.positioned_actor(h.handle)
+    local x, z = CS.goal_of(v.goal == "own" and h.team or 1 - h.team)
+    if not a or not a.x or type(x) ~= "number" then return false end
+    local metres = math.sqrt((a.x - x) ^ 2 + (a.z - z) ^ 2)
+    return metres >= v.from and (v.to == 0 or metres <= v.to)
+  end,
   Archetype = function(v, h) return CS.archetype_ok(v, h) end,
   MoveElement = function(v, h, ev)
     if ev.move_element == nil then return true end
@@ -2123,9 +2432,11 @@ local CONDITIONS = {
   CarrierElement = function(v, h) return has(v.elements, h.element) end,
   Present = function(v, h, _, b) return count_trait(b, h) >= v.min end,
   Absent = function(_, h, _, b) return count_trait(b, h) == 0 end,
-  SetPiece = function(v, h)
+  SetPiece = function(v, h, _, _, counting)
     local sp = SET_PIECE
-    return sp ~= nil and sp.handle == h.handle and has(v.kinds, sp.kind)
+    -- (the save of a set piece: the keeper may already have the ball)
+    if sp == nil and counting and CS.ended_piece and VRFW.now_ms() - CS.ended_piece.ended < K.PIECE_END_MS then sp = CS.ended_piece end
+    return sp ~= nil and K.TAKER[v.taker](h, sp) and has(v.kinds, sp.kind)
   end,
   Holder = function(v, h, _, b)
     local owner = ball_owner()
@@ -2159,7 +2470,12 @@ local CONDITIONS = {
     local a = VRFW.actor(h.handle)
     return (a ~= nil and a.has_ball == true) == (v.holds ~= false)
   end,
-  Zone = function(v, h) return CS.in_zone(v, CS.positioned_actor(h.handle), h.team) end,
+  -- the player of the event: where it says he stood (a pass: at its kick)
+  Zone = function(v, h, ev)
+    local a = ev and ev.actor
+    if not (a and a.x and u32(a.handle) == u32(h.handle)) then a = CS.positioned_actor(h.handle) end
+    return CS.in_zone(v, a, h.team)
+  end,
   Score = function(v, h, ev) return has(v.states, score_state(h, ev)) end,
   Half = function(v, _, ev) return has(v.halves, current_half(ev)) end,
   Entered = function(v, h)
@@ -2316,11 +2632,14 @@ local CONDITIONS = {
       if not e or not trait_ok(b.trait, h, e) then return false end
     end
     local special = r.skill ~= nil and r.skill ~= 0
+    if v.chained ~= "" and (r.chained == true) ~= (v.chained == "yes") then return false end
     if (v.special == "yes" and not special) or (v.special == "no" and special) then return false end
     if #v.kinds > 0 and not (special and move_kind_ok(v.kinds, r.skill)) then return false end
     if v.matchup ~= "" then
       local a = VRFW.actor(u32(r.handle))
-      local theirs, mine = a and a.element, ev.move_element or h.element
+      -- the side that meets him is the event's player: the carrier only when the event names nobody
+      local who = ev.actor and player(u32(ev.actor.handle)) or h
+      local theirs, mine = a and a.element, ev.move_element or who.element
       if not theirs or not mine then return false end
       if v.matchup == "same" then return mine == theirs end
       local w = CS.wheel_of()
@@ -2331,7 +2650,7 @@ local CONDITIONS = {
   end,
   EventCount = function(v, h, ev, b)
     local n = CS.event_count(h, b, ev)
-    return n >= v.from and (v.to == 0 or n <= v.to)
+    return n >= v.from and (v.to == 0 or n <= v.to) and n % v.every == 0
   end,
   Limit = function(v, h, ev, _, counting, p)
     if not counting or not p then return true end
@@ -2361,12 +2680,13 @@ local function about_event(b) return b.meta.needs == "move" or b.meta.needs == "
 K.NO_EVENT = {}   -- the event of a moment without one (read only)
 
 -- the conditions about the carrier's own place on the pitch: never true on the bench
-CS.bench_false = { Zone = true, HasBall = true, Near = true, Entered = true }
+CS.bench_false = { Zone = true, GoalDistance = true, HasBall = true, Near = true, Entered = true }
 
--- one condition block holds for carrier h of passive p (an event condition of a triggered passive: only when counting)
+-- one condition block holds for carrier h of passive p (an event condition of a triggered passive: only when counting;
+-- one about the technique of the effect, `of_effect`: only when the effect applies)
 function CS.cond_ok(b, h, ev, counting, p)
   if h.bench and CS.bench_false[b.type] then return false end
-  if not counting and #p.triggers > 0 and about_event(b) then return true end
+  if #p.triggers > 0 and about_event(b) and (counting == true) == (b.v.of_effect == true) then return true end
   local f = CONDITIONS[b.type]
   if not f then
     warn("block " .. b.key .. ": no rule for condition type " .. tostring(b.type))
@@ -2389,6 +2709,22 @@ function CS.when_ok(e, h, p, ev, counting)
     if not CS.cond_ok(c, h, ev, counting == true, p) then return false end
   end
   return true
+end
+
+-- a passive of player `t` keeps the other team's passives off him (Shield), worked out once per frame
+function CS.shielded(t)
+  return CS.once_a_frame(CS.shields, t, function()
+    for _, h in ipairs(players()) do
+      if h.team == t.team then
+        for _, p in ipairs(h.passives) do
+          for _, e in ipairs(p.effects) do
+            if e.meta.apply == "shield" and level(h, p, nil) > 0 and holds(p, h, nil, false) and is_target(h, e.v, t, p, e) then return true end
+          end
+        end
+      end
+    end
+    return false
+  end)
 end
 
 -- The compare mode of step 2a of the move to Rust (docs/internal/passive-engine.md): the condition types the Rust
@@ -2468,6 +2804,7 @@ function CS.event_facts(key, ev)
   return { trigger = key, skill = ev.skill and u32(ev.skill), arg = type(ev.arg) == "string" and ev.arg or nil,
     move_element = type(ev.move_element) == "string" and ev.move_element or nil, critical = ev.critical == true,
     actor = who and u32(who.handle or 0) or nil, actor_team = who and who.team or nil,
+    actor_x = who and who.x or nil, actor_z = who and who.z or nil,
     rival = r and { handle = r.handle and u32(r.handle) or nil, skill = r.skill and u32(r.skill) or nil, critical = r.critical == true } or nil }
 end
 
@@ -2507,8 +2844,9 @@ local function amount(b, n, h, p)
     v = per[math.min(math.max(lv, 1), #per)] or v
   end
   if p and p.game_value then v = v * CS.game_factor(p, h) end
-  -- (a carrier on the bench: his share of it, exact)
-  return v * n * (h and h.share or 1)
+  -- (a carrier on the bench: his share of it, exact; a passive of a team's archetype: the share of that archetype)
+  local has_it = p and p.archetype and h and CS.archetype_of(h.team, p.archetype)
+  return v * n * (h and h.share or 1) * (has_it and has_it.share or 1)
 end
 
 -- game_value passives: the value of the game passive that carries the passive for player `h` (the first of its
@@ -2553,6 +2891,60 @@ K.AT_ONCE = {
   tension_max_percent = function(_, b, h, _, p)
     local team = tension_team(b, h)
     if team then VRFW.add_tension_max_percent(amount(b, 1, h, p), team, b.v.ceiling) end
+  end,
+  -- a percent of the full Bond Power gauge, to the carrier's team or the other
+  bond_gain = function(_, b, h, _, p)
+    if type(h.team) ~= "number" then return end
+    local team = b.v.team == "carrier_opponent" and 1 - h.team or h.team
+    local _, max = VRFW.match.bond(team)
+    if type(max) ~= "number" then return end
+    local ok, why = VRFW.match.add_bond(team, max * amount(b, 1, h, p) / 100)
+    if not ok then warn("add_bond: " .. tostring(why)) end
+    DIRTY, ANSWER_EPOCH = true, ANSWER_EPOCH + 1
+  end,
+  -- a percent of the gauge or the barrier of the keeper of the carrier's team or of the other
+  keeper_gauge = function(_, b, h, _, p)
+    if type(h.team) ~= "number" then return end
+    local ok, why = VRFW.match.add_keeper(b.v.team == "carrier_opponent" and 1 - h.team or h.team, b.v.of, amount(b, 1, h, p))
+    if not ok then info(string.format("%s: the %s of the keeper stays: %s", p.key, b.v.of, tostring(why))) end
+    DIRTY, ANSWER_EPOCH = true, ANSWER_EPOCH + 1
+  end,
+  -- the other team loses it, and the carrier's gets what it had to lose
+  tension_steal = function(_, b, h, _, p)
+    if (h.side ~= "user" and h.side ~= "rival") or type(h.team) ~= "number" then return end
+    local units = math.min(amount(b, 1, h, p), CS.tension_of(1 - h.team) or 0)
+    if units <= 0 then return end
+    VRFW.add_tension(-units, h.side == "user" and "rival" or "user")
+    VRFW.add_tension(units, h.side)
+  end,
+  restore = function(_, b, h, _, p)
+    for _, t in ipairs(players()) do
+      if is_target(h, b.v, t, p, b) then
+        local ok, r = pcall(VRFW.resource.get, b.v.resource, t.handle)
+        if ok and type(r) == "table" and (tonumber(r.max) or 0) > 0 then
+          pcall(VRFW.resource.add, b.v.resource, t.handle, r.max * amount(b, 1, h, p) / 100)
+        end
+      end
+    end
+  end,
+  -- the passives of the target that add up go back to where they start
+  remove_boosts = function(_, b, h, _, p)
+    for _, t in ipairs(players()) do
+      if is_target(h, b.v, t, p, b) then
+        for _, own in ipairs(t.passives) do
+          if STACKS[t.handle] and STACKS[t.handle][own.key] then
+            on_dropped(t, own)
+            ANSWER_EPOCH = ANSWER_EPOCH + 1
+          end
+        end
+      end
+    end
+  end,
+  -- the charge of the archetype the passive is of (archetype.lua)
+  charge = function(_, b, h, _, p)
+    if not p.archetype then return end
+    local ok, why = pcall(VRFW.call_script, "Archetype.charge", h.team, p.archetype, b.v.units, p.key)
+    if not ok then warn(string.format("%s: the charge of archetype %d was not changed: %s", p.key, p.archetype, tostring(why))) end
   end,
   refuse = function(out, b, h, who) if who and u32(who.handle) == h.handle then out[b.meta.answer] = true end end,
   pool = function(_, b, h, _, p)
@@ -2708,16 +3100,28 @@ local function settle_caps(out)
   out.capped = nil
 end
 
+-- a percent of the answer `answer_key`: kept for the caps of a capped passive, else multiplied into it
+local function add_percent(out, answer_key, percent, p)
+  if #p.caps > 0 then
+    add_capped(out, answer_key, percent, p)
+  else
+    out[answer_key] = (out[answer_key] or 1) * math.max(0, 1 + percent / 100)
+  end
+end
+
+-- KeeperDamage: the trigger whose actor each side is, and the answers of what it takes from
+K.DAMAGE_TRIGGER = { taken = "match:keeper_duel", dealt = "match:keeper_shot" }
+K.DAMAGE_ANSWERS = { energy = { "energy_damage_mult" }, barrier = { "barrier_damage_mult" },
+  both = { "energy_damage_mult", "barrier_damage_mult" } }
+
 -- lasting, answered on a hook for its user `t`: one function per kind
 K.LASTING = {
   power = function(out, b, lvl, t, ev, h, p)
     if not is_target(h, b.v, t, p, b) or not move_kind_ok(b.v.kinds, ev.skill) then return end
     if b.v.mode == "flat" then
       out.power_add = (out.power_add or 0) + math.floor(amount(b, lvl, h, p) + 0.5)
-    elseif #p.caps > 0 then
-      add_capped(out, "power_mult", amount(b, lvl, h, p), p)
     else
-      out.power_mult = (out.power_mult or 1) * math.max(0, 1 + amount(b, lvl, h, p) / 100)
+      add_percent(out, "power_mult", amount(b, lvl, h, p), p)
     end
   end,
   rate = function(out, b, lvl, t, ev, h, p)
@@ -2727,11 +3131,7 @@ K.LASTING = {
     if b.v.sides and #b.v.sides > 0 and not has(b.v.sides, ev.arg) then return end
     if b.v.duels and #b.v.duels > 0 and not play_duel_ok(b.v.duels, ev.duel) then return end
     if b.v.tactics and #b.v.tactics > 0 and not CS.tactic_ok(b, ev.skill) then return end
-    if #p.caps > 0 then
-      add_capped(out, b.meta.answer, amount(b, lvl, h, p), p)
-    else
-      out[b.meta.answer] = (out[b.meta.answer] or 1) * math.max(0, 1 + amount(b, lvl, h, p) / 100)
-    end
+    add_percent(out, b.meta.answer, amount(b, lvl, h, p), p)
   end,
   -- points added to a chance the framework sums (crit_chance on crit_check): the target's moves of the block's kinds
   chance_add = function(out, b, lvl, t, ev, h, p)
@@ -2761,6 +3161,11 @@ K.LASTING = {
     if not roll(b.v.chance or 100) then return end
     out.power_mult = (out.power_mult or 1) * math.max(0, 1 + amount(b, lvl, h, p) / 100)
   end,
+  -- what a shot takes from a keeper: t = the keeper (side taken) or the shooter (side dealt)
+  keeper_damage = function(out, b, lvl, t, ev, h, p)
+    if ev.trigger ~= K.DAMAGE_TRIGGER[b.v.side] or not is_target(h, b.v, t, p, b) then return end
+    for _, answer_key in ipairs(K.DAMAGE_ANSWERS[b.v.of]) do add_percent(out, answer_key, amount(b, lvl, h, p), p) end
+  end,
   -- pool costs go through the cost flag (pool_flags_tick); a player without a pool pays tension: its cost here
   pool_cost = function(out, b, lvl, t, _, h, p)
     if not is_target(h, b.v, t, p, b) or pool_of(t) then return end
@@ -2785,7 +3190,7 @@ local function key_info(key)
   local k = KEY_INFO[key]
   if k == nil then
     -- base: the event key without its argument (`match:goal:user` -> `match:goal`; an engine event: its word)
-    local base = L.ENGINE_EVENTS[key:match("^[^:]+")] and key:match("^[^:]+") or key:match("^[^:]+:[^:]+") or key
+    local base = PassivesLib.ENGINE_EVENTS[key:match("^[^:]+")] and key:match("^[^:]+") or key:match("^[^:]+:[^:]+") or key
     k = { base = base, set_piece = base == "match:set_piece", possession = base == "match:possession",
       shot = base:match("^match:shot_") ~= nil }
     KEY_INFO[key] = k
@@ -2794,12 +3199,19 @@ local function key_info(key)
 end
 
 K.SHOOT_KIND = { "shoot" }
+K.STAMINA = "VRFW.stamina"   -- the match resource of the players' stamina
 
 K.CACHED_KEYS = { ["match:move_speed"] = true, ["match:recast"] = true, ["match:catch_check"] = true, ["match:move_power"] = "frame" }
 K.VOLATILE_MS = 100
 K.VOLATILE_TYPES = { Zone = true, Near = true, TargetZone = true, HasBall = true, Holder = true, Clock = true, SetPiece = true,
   Score = true, Half = true, ScoreMargin = true, TensionLevel = true, AuraActive = true, Resource = true, Flag = true, Critical = true,
-  MomentumPhase = true, Archetype = true, ResourceSteps = true }
+  MomentumPhase = true, Archetype = true, ArchetypeRanks = true, ResourceSteps = true, MatchSteps = true, BondLevel = true,
+  Formation = true, GoalDistance = true, KeeperLevel = true, WallUp = true, BallKept = true, Pressing = true, Chain = true }
+-- the states no event tells in full: the summed effects that ask them are read again with the positions
+K.QUIET_TYPES = { BondLevel = true, Formation = true, GoalDistance = true, KeeperLevel = true, WallUp = true, BallKept = true,
+  Pressing = true }
+K.QUIET_NUMBERS = { bond = true, barrier_lost = true, rival_barrier_lost = true, keeper_energy_lost = true,
+  rival_keeper_energy_lost = true }
 local ANSWER_CACHE = {}
 local PASSIVE_VOLATILE = {}
 local ANSWER_READ_VOLATILE = false   -- the answer being worked out read a volatile passive
@@ -2809,13 +3221,18 @@ local function passive_volatile(p)
   if v == nil then
     v = false
     for _, b in ipairs(CS.all_conditions(p)) do
-      if K.VOLATILE_TYPES[b.type] or CS.counts_near(b) then v = true end
+      if K.VOLATILE_TYPES[b.type] or CS.counts_near(b) or CS.asks_state(b.trait) then v = true end
     end
     for _, b in ipairs(p.counts) do
-      if CS.counts_near(b) or K.VOLATILE_TYPES[b.type] then v = true end
+      if CS.counts_near(b) or K.VOLATILE_TYPES[b.type] or CS.asks_state(b.trait) then v = true end
     end
     for _, b in ipairs(p.filters) do
-      if K.VOLATILE_TYPES[b.type] then v = true end
+      if K.VOLATILE_TYPES[b.type] or CS.asks_state(b.trait) then v = true end
+    end
+    for _, e in ipairs(p.effects) do
+      if CS.asks_state(e.trait) then v = true end
+      -- (a shield may hold or not at any moment: whoever another player's passive reaches is read again)
+      if K.MOVING_TARGETS[e.v.target] or (DATA.has_shield and (e.v.target or "self") ~= "self") then v = true end
     end
     PASSIVE_VOLATILE[p] = v
   end
@@ -2830,6 +3247,14 @@ function CS.count_event(key, who, ev, set)
     local seen = nil
     for _, p in ipairs(h.passives) do
       if set[p] then
+        -- an event that starts the seconds of an interval again
+        for _, b in ipairs(p.triggers) do
+          if b.v.without_on == key and CS.interval_time[h.handle] and (K.BY[b.v.without_by] or K.BY.self)(h, who)
+            and move_kind_ok(b.v.without_kinds, ev.skill)
+            and (b.v.without_tension_from == 0 or (ev.skill and VRFW.move_kinds.tension_cost(ev.skill) or 0) >= b.v.without_tension_from) then
+            CS.interval_time[h.handle][p.key .. ":" .. tostring(b.v.arg)] = 0
+          end
+        end
         for _, b in ipairs(CS.all_conditions(p)) do
           if b.type == "EventCount" and not (seen and seen[b]) then
             seen = seen or {}
@@ -2876,9 +3301,11 @@ local function answer(key, ev)
   -- the play of a set piece: its kicker until another player has the ball
   if NEED_SET_PIECE then
     if ki.set_piece and who then
-      SET_PIECE, ANSWER_EPOCH = { handle = u32(who.handle), kind = ev.arg }, ANSWER_EPOCH + 1
+      SET_PIECE, ANSWER_EPOCH = { handle = u32(who.handle), team = who.team, kind = ev.arg }, ANSWER_EPOCH + 1
+      CS.ended_piece = nil
     elseif ki.possession and SET_PIECE and (not who or u32(who.handle) ~= SET_PIECE.handle) then
-      SET_PIECE, ANSWER_EPOCH = nil, ANSWER_EPOCH + 1
+      SET_PIECE.ended = VRFW.now_ms()
+      CS.ended_piece, SET_PIECE, ANSWER_EPOCH = SET_PIECE, nil, ANSWER_EPOCH + 1
     end
   end
   if K.ANY_DYNAMIC then DYNAMIC_STALE = true end
@@ -2907,7 +3334,7 @@ local function answer(key, ev)
         if list[p] then
           for _, b in ipairs(p.resets) do
             local f = K.BY[b.v.by]
-            if L.event_key(b) == key and f and f(h, who) and move_kind_ok(b.v.kinds, ev.skill) then
+            if PassivesLib.event_key(b) == key and f and f(h, who) and move_kind_ok(b.v.kinds, ev.skill) then
               if b.v.after_effects then
                 late = late or {}
                 late[#late + 1] = { h = h, p = p, b = b }
@@ -2918,7 +3345,7 @@ local function answer(key, ev)
           end
           for _, b in ipairs(p.triggers) do
             local f = K.BY[b.v.by]
-            if L.event_key(b) == key and f and f(h, who) and holds(p, h, ev, true) and CS.when_ok(b, h, p, ev, true) and CS.group_first(once, p, h) then
+            if PassivesLib.event_key(b) == key and f and f(h, who) and holds(p, h, ev, true) and CS.when_ok(b, h, p, ev, true) and CS.group_first(once, p, h) then
               gain(h, p, ev, b)
               fired[#fired + 1] = { handle = h.handle, passive = p.key, trigger = b.key }
               for _, e in ipairs(p.effects) do
@@ -3001,7 +3428,7 @@ local function cached_answer(key, ev)
   local c = by_move[move]
   local frame_only = K.CACHED_KEYS[key] == "frame"
   if c and c.epoch == ANSWER_EPOCH and c.players_at == PLAYERS_AT and c.half == half and c.arg == ev.arg
-    and c.element == ev.move_element
+    and c.element == ev.move_element and c.chained == ev.chained
     and (not c.volatile or (frame_only and c.frame == FRAME) or (not frame_only and TICK_NOW - c.at < K.VOLATILE_MS)) then
     return c.out or nil
   end
@@ -3012,7 +3439,7 @@ local function cached_answer(key, ev)
     by_move[move] = c
   end
   c.epoch, c.players_at, c.half, c.arg, c.at = ANSWER_EPOCH, PLAYERS_AT, half, ev.arg, TICK_NOW
-  c.element, c.frame = ev.move_element, FRAME
+  c.element, c.chained, c.frame = ev.move_element, ev.chained, FRAME
   c.volatile, c.out = ANSWER_READ_VOLATILE, out or false
   return out
 end
@@ -3039,7 +3466,7 @@ on_carried = function(h, p) fire_engine_event(h, p, "carried") end
 
 local HALF_SEEN = nil
 local CLOCK_SEEN = nil      -- the clock at the last tick
-local INTERVAL_TIME = {}
+CS.interval_time = {}
 K.CLOCK_STEP_MAX = 5
 
 -- the half each player on the pitch is first seen in while the clock runs (condition Entered): starters in half 1, a
@@ -3078,10 +3505,10 @@ local function engine_events_tick(m)
       elseif step > 0 and b.v.on == "interval" then
         local every = tonumber(b.v.arg) or 0
         if every > 0 then
-          local times = INTERVAL_TIME[h.handle]
+          local times = CS.interval_time[h.handle]
           if times == nil then
             times = {}
-            INTERVAL_TIME[h.handle] = times
+            CS.interval_time[h.handle] = times
           end
           local acc = (times[it.key] or 0) + step
           if acc >= every then
@@ -3093,6 +3520,29 @@ local function engine_events_tick(m)
       end
     end
   end
+end
+
+CS.came_on = {}     -- [handle] = true: the players who came on in this match
+CS.coming_on = {}   -- the handles of those whose event `substitution` is not told yet
+
+-- the event `substitution` (its player = the one who came on), for those the lineup now has on the pitch
+function CS.substitutions_tick(m)
+  if #CS.coming_on == 0 then return end
+  local all, waiting = players(), {}
+  for _, hdl in ipairs(CS.coming_on) do
+    local who = nil
+    for _, e in ipairs(all) do
+      if e.handle == hdl and not e.bench then who = e end
+    end
+    if who then
+      info(string.format("team %d: player 0x%08X comes on", who.team, hdl))
+      answer("substitution", { match = m, trigger = "substitution", actor = { handle = hdl, team = who.team } })
+      DIRTY = true
+    else
+      waiting[#waiting + 1] = hdl
+    end
+  end
+  CS.coming_on = waiting
 end
 
 -- it ends: its stacks go
@@ -3437,6 +3887,47 @@ function CS.player_flags_tick(m)
   end
 end
 
+-- TeamRule: per rule of the match and team, the sum of the holding blocks (x the stacks), held while it holds. The same
+-- passive on several players of a team counts once, as its strongest: a wall stands one more shot, not one per carrier.
+CS.team_rules = {}   -- [rule|team] = { rule, team, value } held
+function CS.hold_team_rule(rule, team, value)
+  local ok, done, why = pcall(VRFW.match.team_rule, rule, team, value)
+  if not ok or not done then warn(string.format("team rule %s of team %d not held (%s)", rule, team, tostring(ok and why or done))) end
+  if value ~= 0 then info(string.format("team %d: %s %+g", team, rule, value)) end
+end
+function CS.team_rules_tick(m)
+  local ev, once, want = { match = m }, {}, {}
+  for _, h in ipairs(players()) do
+    for _, p in ipairs(h.passives) do
+      local lvl = type(h.team) == "number" and level(h, p, ev) or 0
+      if lvl > 0 then
+        local ok = nil
+        for _, e in ipairs(p.effects) do
+          if e.meta.apply == "team_rule" then
+            if ok == nil then ok = holds(p, h, ev, false) and CS.group_first(once, p, h) end
+            if ok then
+              local team = e.v.team == "carrier_opponent" and 1 - h.team or h.team
+              local k = e.v.rule .. "|" .. team
+              local w = want[k] or { rule = e.v.rule, team = team, value = 0, by = {} }
+              local before, now = w.by[e] or 0, amount(e, lvl, h, p)
+              if math.abs(now) > math.abs(before) then w.value, w.by[e] = w.value + now - before, now end
+              want[k] = w
+            end
+          end
+        end
+      end
+    end
+  end
+  for k, w in pairs(want) do
+    local held = CS.team_rules[k]
+    if not held or held.value ~= w.value then CS.hold_team_rule(w.rule, w.team, w.value) end
+  end
+  for k, held in pairs(CS.team_rules) do
+    if not want[k] then CS.hold_team_rule(held.rule, held.team, 0) end
+  end
+  CS.team_rules = want
+end
+
 -- AuraDuelDamage: per target, the product of the holding blocks' taken and given multipliers (VRFW.duel.aura_damage_mult)
 CS.duel_damage = {}   -- [handle] = "taken|given" written
 function CS.duel_damage_tick(m)
@@ -3483,7 +3974,8 @@ end
 function CS.forget_written()
   for k in pairs(CS.player_flags) do pcall(VRFW.clear_flag, k) end
   for hdl in pairs(CS.duel_damage) do pcall(VRFW.duel.aura_damage_mult, hdl, "passives", 1, 1) end
-  CS.player_flags, CS.duel_damage, CS.tension_paid = {}, {}, {}
+  for _, held in pairs(CS.team_rules) do CS.hold_team_rule(held.rule, held.team, 0) end
+  CS.player_flags, CS.duel_damage, CS.tension_paid, CS.team_rules = {}, {}, {}, {}
 end
 
 -- the drop shares this script holds (MatchDropBoost blocks): [passive:block@handle] = { item, handle, source, add }
@@ -3548,7 +4040,8 @@ local keys = {}
 for k in pairs(DATA.listen) do keys[k] = true end
 for k in pairs(DATA.hooks) do keys[k] = true end
 for k in pairs(DATA.counted) do keys[k] = true end
--- the engine's own events (no game trigger): the refresh answers `carried`, the tick `half_start` and `interval:<s>`
+-- the engine's own events (no game trigger): the refresh answers `carried`, the tick `half_start`,
+-- `interval:<s>` and `substitution`
 for _, p in pairs(DATA.passives) do
   for _, b in ipairs(CS.all_conditions(p)) do
     if b.type == "Entered" then CS.need_entered = true end
@@ -3556,7 +4049,8 @@ for _, p in pairs(DATA.passives) do
 end
 K.ENGINE_TICK = DATA.engine_events.half_start or DATA.engine_events.interval or CS.need_entered
 for k in pairs(keys) do
-  if L.ENGINE_EVENTS[k:match("^[^:]+")] then keys[k] = nil end
+  if k == "substitution" then CS.tells_substitution = true end
+  if PassivesLib.ENGINE_EVENTS[k:match("^[^:]+")] then keys[k] = nil end
 end
 -- The shot events have no player of their own: the last shoot move's shooter stands in.
 for k in pairs(keys) do
@@ -3571,7 +4065,7 @@ for _, st in ipairs(DATA.refresh.live_states or {}) do LIVE_STATES[st] = true en
 K.AURA_COMMAND = tonumber(DATA.refresh.aura_command)
 local STATE_SEEN = nil
 local function forget_players()
-  PLAYERS, DIRTY = nil, true
+  PLAYERS, CS.archetypes, DIRTY = nil, nil, true
   CS.rewrite_resources()
   -- (and the retail effects: the sink may have dropped the set at the match's start)
   CS.game_effect_sent.sig = nil
@@ -3592,6 +4086,17 @@ function CS.forget_form(ev)
   CHARA_STATIC[actor_chara(e.actor)] = nil
   forget_players()
 end
+-- a player comes on (the game's call says him: its second argument points at his handle): he is a substitute until the
+-- match ends, and the event `substitution` is told once the lineup read has him on the pitch (CS.substitutions_tick)
+function CS.note_substitution(ev)
+  local at = ev.args and ev.args[2]
+  local hdl = at and VRFW.memory.is_pointer(at) and u32(read("u32", at) or 0) or 0
+  if hdl ~= 0 then
+    CS.came_on[hdl] = true
+    if CS.tells_substitution then CS.coming_on[#CS.coming_on + 1] = hdl end
+  end
+  forget_players()
+end
 local function forget_dynamic(now)
   if not K.ANY_DYNAMIC then return end
   DYNAMIC_STALE, DYNAMIC_FORCE, DIRTY = true, true, true
@@ -3605,12 +4110,15 @@ K.INVALIDATE = {
     if not (before and st and LIVE_STATES[before] and LIVE_STATES[st]) then forget_players() end
   end,
   -- a substitution: who is on the pitch and who on the bench changed
-  ["match:substitution:post"] = forget_players,
+  ["match:substitution:post"] = CS.note_substitution,
   ["match:transform"] = CS.forget_form,
   ["script:signal:VRFW.passives.refresh"] = forget_characters,
   -- a granter changed a grant (VRFW.passives.grant): the granted passives are read again now
-  ["script:signal:" .. L.GRANTED_SIGNAL] = function() forget_dynamic(true) end,
+  ["script:signal:" .. PassivesLib.GRANTED_SIGNAL] = function() forget_dynamic(true) end,
   ["script:signal:VRFW.off_pitch.layout_done"] = forget_characters,
+  -- a team plays with other archetypes: their passives come and go
+  ["script:signal:VRFW.archetype.pick"] = forget_players,
+  ["script:signal:VRFW.archetype.rank"] = function() CS.archetypes, DIRTY = nil, true end,
   ["match:cutin_end"] = function() forget_dynamic(true) end,
   ["match:resource"] = function() forget_dynamic(true) end,
 }
@@ -3619,11 +4127,14 @@ if K.AURA_COMMAND then
 end
 -- TensionRefund: the tension each player pays for a move
 if DATA.has_tension_refund then K.INVALIDATE["match:tension_pay"] = CS.note_tension_paid end
+for _, b in pairs(DATA.blocks) do
+  if b.v.target == "passer" then K.INVALIDATE["match:kizuna_gain"] = CS.note_passer end
+end
 
 -- the inputs of the summed effects (Stat, PoolCost, StaminaRecovery, ResourceSpend, ResourceMax, BallWalls, GameEffect,
 -- MatchDropRate): one event each, no timer
 K.SUMMED = { stat = true, pool_cost = true, stamina_recovery = true, resource_spend = true, resource_max = true, ball_walls = true,
-  game_effect = true, drop_boost = true, player_flag = true, aura_duel_damage = true }
+  game_effect = true, drop_boost = true, player_flag = true, aura_duel_damage = true, team_rule = true, shield = true }
 local POSITIONAL = false
 local CLOCK_MARKS = {}
 local function mark_of_fraction(t)
@@ -3635,29 +4146,58 @@ end
 local function changed() DIRTY = true end
 CS.summed_keys = {}
 function CS.also_changed(key) CS.summed_keys[key] = true end
+function CS.tension_changes()
+  CS.also_changed("match:tension_gain")
+  CS.also_changed("match:tension_pay")
+end
+-- an aura starts or ends: a summon command, a cut-in's end, a form change, a knockdown, a restart (list read)
+function CS.aura_changes()
+  CS.also_changed("match:cutin_end")
+  CS.also_changed("match:transform")
+  CS.also_changed("match:knockdown")
+  CS.also_changed("match:resource")
+  if K.AURA_COMMAND then CS.also_changed("aura_command") end
+end
+K.LONGEST_HALF_S = 3600   -- no half of the match clock is longer: a minute after it needs no mark
 -- (a function: the scan's loop variables stay out of the chunk's 200 locals)
 ;(function()
+-- what tells a change of the state a block's Trait asks: an aura and the stamina have events, a place and a sprint are read
+-- again with the positions
+local function state_changes(blocks)
+  for _, b in ipairs(blocks) do
+    if CS.asks_state(b.trait) then
+      local v = b.trait.v
+      if #v.auras > 0 then CS.aura_changes() end
+      if v.tired then CS.also_changed("match:resource") end
+      if #v.areas > 0 or v.sprinting then POSITIONAL = true end
+    end
+  end
+end
 for _, p in pairs(DATA.passives) do
   local summed = false
   for _, e in ipairs(p.effects) do
     if K.SUMMED[e.meta.apply] then summed = true end
   end
   if summed then
+    state_changes(CS.all_conditions(p))
+    state_changes(p.counts)
+    state_changes(p.filters)
+    state_changes(p.effects)
     for _, b in ipairs(CS.all_conditions(p)) do
       if b.type == "Score" or b.type == "ScoreMargin" then
         CS.also_changed("match:goal")
       elseif b.type == "TensionLevel" then
-        CS.also_changed("match:tension_gain")
-        CS.also_changed("match:tension_pay")
+        CS.tension_changes()
       elseif b.type == "AuraActive" then
-        -- an aura starts or ends: a summon command, a cut-in's end, a form change, a knockdown, a restart (list read)
-        CS.also_changed("match:cutin_end")
-        CS.also_changed("match:transform")
-        CS.also_changed("match:knockdown")
-        CS.also_changed("match:resource")
-        if K.AURA_COMMAND then CS.also_changed("aura_command") end
+        CS.aura_changes()
       elseif b.type == "Resource" then
         CS.also_changed("match:resource")
+      elseif K.QUIET_TYPES[b.type] then
+        POSITIONAL = true
+        if b.type == "KeeperLevel" then CS.also_changed("match:keeper_barrier") end
+      elseif b.type == "Flag" then
+        -- (team_orders.lua signals each change of the orders' flags)
+        CS.also_changed("script:signal:VRFW.team_orders.changed")
       elseif b.type == "Archetype" then
         -- (archetype.lua signals each rank and pick change)
         CS.also_changed("script:signal:VRFW.archetype.rank")
@@ -3682,11 +4222,26 @@ for _, p in pairs(DATA.passives) do
       if b.type == "Near" or b.type == "TargetZone" then POSITIONAL = true end
     end
     for _, b in ipairs(p.counts) do
+      if b.type == "ArchetypeRanks" then CS.also_changed("script:signal:VRFW.archetype.rank") end
       -- (a ResourceSteps count follows its gauge: read again with the positions)
       if CS.counts_near(b) or b.type == "ResourceSteps" then POSITIONAL = true end
+      if b.type == "MatchSteps" then
+        if b.v.of == "minutes" then
+          for i = 1, b.v.max do
+            local second = math.floor(i * b.v.every * 60 + 0.5)
+            if second <= K.LONGEST_HALF_S then CLOCK_MARKS[tostring(second)] = true end
+          end
+        elseif b.v.of == "tension" then
+          CS.tension_changes()
+        elseif K.QUIET_NUMBERS[b.v.of] then
+          POSITIONAL = true
+        else
+          CS.also_changed("match:goal")
+        end
+      end
     end
     for _, e in ipairs(p.effects) do
-      if e.v.area ~= nil and e.v.area ~= "" then POSITIONAL = true end
+      if (e.v.area ~= nil and e.v.area ~= "") or K.MOVING_TARGETS[e.v.target] then POSITIONAL = true end
     end
   end
 end
@@ -3732,7 +4287,8 @@ local function summed_tick(m, now)
       for key, st in pairs(by) do
         local pp = DATA.passives[key]
         local d = pp and pp.stack and pp.stack.v.duration_s or 0
-        local ends = st.n > 0 and d > 0 and st.at + d * 1000 or math.huge
+        if st.ends then CS.drop_ended(st, now) end
+        local ends = st.ends and (st.ends[1] or math.huge) or st.n > 0 and d > 0 and st.at + d * 1000 or math.huge
         if ends > now then NEXT_EXPIRY = math.min(NEXT_EXPIRY, ends) end
       end
     end
@@ -3754,6 +4310,7 @@ local function summed_tick(m, now)
   if DATA.has_drop_boost then CS.drop_boost_tick(m) end
   if DATA.has_player_flag then CS.player_flags_tick(m) end
   if DATA.has_aura_duel_damage then CS.duel_damage_tick(m) end
+  if DATA.has_team_rule then CS.team_rules_tick(m) end
 end
 
 -- diagnosis (install 707: the first move_power took 18.6 ms; install 721: 71.7 ms with the warm-up done): the first call of
@@ -3777,7 +4334,7 @@ K.ANY_PASSIVE = next(DATA.passives) ~= nil
 -- the tick runs the engine events and the summed effects (it also counts the frames and numbers the answers' inputs)
 K.TICK_ON = DATA.has_stat or keys["frame:tick"] or K.ENGINE_TICK or DATA.has_pool_cost or DATA.has_stamina or DATA.has_resource_spend
   or DATA.has_resource_max or DATA.has_ball_walls or DATA.has_game_effect or DATA.has_drop_boost or K.ANY_DYNAMIC
-  or DATA.has_player_flag or DATA.has_aura_duel_damage
+  or DATA.has_player_flag or DATA.has_aura_duel_damage or DATA.has_team_rule or CS.tells_substitution
 CS.frames_counted = K.TICK_ON
 for key in pairs(keys) do
   local k = key
@@ -3816,7 +4373,7 @@ VRFW.on("match:start", function()
   if CS.bench then info(string.format("the bench carries %s of the own passives in this match (%s)", CS.bench_share, CS.bench.where)) end
   for hdl, old in pairs(POOL_FLAGS) do pcall(VRFW.clear_flag, string.format("%s.%d", old.flag, hdl)) end
   STACKS, APPLIED, CARRIED, PLAYERS, DIRTY, DYNAMIC, POOL_FLAGS, LAST_SHOT = {}, {}, {}, nil, true, {}, {}, nil
-  MOVES_OF, PLATES, HALF_SEEN, CLOCK_SEEN, INTERVAL_TIME = {}, nil, nil, nil, {}
+  MOVES_OF, PLATES, HALF_SEEN, CLOCK_SEEN, CS.interval_time = {}, nil, nil, nil, {}
   SET_PIECE, STATE_SEEN, DYNAMIC_STALE, NEXT_EXPIRY = nil, nil, false, math.huge
   CS.resource_written = CS.no_resource_written()
   CHARA_STATIC, BY_HANDLE, DYNAMIC_FORCE, WALLS_SENT = {}, {}, false, false
@@ -3824,7 +4381,9 @@ VRFW.on("match:start", function()
   WARM = nil
   CS.counts, CS.limits, CS.aura_bits, CS.clock_prev, CS.half.half = {}, {}, {}, nil, nil
   TRAIT_MEMO, CS.grant_flags, CS.positions, CS.drop_shares = {}, {}, {}, {}
-  CS.entered, CS.event_rivals = {}, {}
+  CS.entered, CS.event_rivals, CS.came_on, CS.coming_on = {}, {}, {}, {}
+  CS.near_mate, CS.near_rival, CS.top_level, CS.low_level, CS.passers, CS.shields = {}, {}, {}, {}, {}, {}
+  CS.ended_piece, CS.goals = nil, {}
   CS.forget_written()
   CS.rust_counters("clear_counters")
 end)
@@ -3838,6 +4397,7 @@ if K.TICK_ON then
     VRFW.time.mark_step("frame:tick answer")
     local m = ev.match or VRFW.match() or K.NO_EVENT
     if K.ENGINE_TICK then engine_events_tick(m) end
+    CS.substitutions_tick(m)
     VRFW.time.mark_step("engine events")
     -- the spirit / granted passives an answered event marked stale (kept answers do not read the list)
     if DYNAMIC_STALE and PLAYERS and TICK_NOW - DYNAMIC_AT >= K.DYNAMIC_EVERY_MS then players() end

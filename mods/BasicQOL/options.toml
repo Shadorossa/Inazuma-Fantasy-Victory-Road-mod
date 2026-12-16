@@ -215,40 +215,6 @@ order = 129
 restart = true  # posteffect_data and light_data are read at the start
 category_key = "mod_options.category_advanced"
 
-# Game optimizations: faster ways to get the same answers some slow game functions give, read at the start
-# (docs/framework/inventory-find.md: Inventory.FindStack reads the inventory records directly and compares its first answers with
-# the game's). Off = every one of them is the game's own.
-[[add]]
-id = "game_optimizations"
-visual = true  # the answers are the game's own: nothing a synced match could compare differs
-label = {
-  en = "Game optimizations",
-  es = "Optimizaciones del juego",
-  fr = "Optimisations du jeu",
-  de = "Spieloptimierungen",
-  it = "Ottimizzazioni del gioco",
-  pt = "Otimizações do jogo",
-  ja = "ゲームの最適化",
-  zh_hans = "游戏优化",
-  zh_hant = "遊戲最佳化",
-}
-help = {
-  en = "Faster ways to get the same results the game gives (for example, finding items in the inventory). Applies after a restart.",
-  es = "Formas más rápidas de obtener los mismos resultados que da el juego (por ejemplo, buscar objetos en el inventario). Se aplica tras reiniciar.",
-  fr = "Des façons plus rapides d'obtenir les mêmes résultats que le jeu (par exemple, chercher des objets dans l'inventaire). S'applique après un redémarrage.",
-  de = "Schnellere Wege zu denselben Ergebnissen wie im Spiel (zum Beispiel Gegenstände im Inventar finden). Gilt nach einem Neustart.",
-  it = "Modi più rapidi per ottenere gli stessi risultati del gioco (per esempio, cercare oggetti nell'inventario). Vale dopo un riavvio.",
-  pt = "Formas mais rápidas de obter os mesmos resultados do jogo (por exemplo, procurar itens no inventário). Aplica-se após reiniciar.",
-  ja = "ゲームと同じ結果をより速く得ます（例：インベントリのアイテム検索）。再起動後に反映されます。",
-  zh_hans = "用更快的方式得到与游戏相同的结果（例如在库存中查找物品）。重启后生效。",
-  zh_hant = "用更快的方式得到與遊戲相同的結果（例如在庫存中查找物品）。重新啟動後生效。",
-}
-parent = "mod_options.game_settings"
-default = 1
-order = 131
-restart = true  # Inventory.FindStack's detour is placed at the start
-category_key = "mod_options.category_advanced"
-
 # Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Features/Gameplay/Scripts/match_clock.lua).
 [[add]]
 id = "match_clock"
@@ -528,15 +494,15 @@ category_key = "mod_options.category_interface"
 id = "locked_skills"
 label = "locked_skills"
 help = {
-  en = "The Skill Board pickers also list the techniques you do not have, greyed. The filter row «Show locked» hides them.",
-  es = "Los selectores de la Tabla de habilidades también muestran en gris las técnicas que no tienes. La fila «Mostrar bloqueadas» del filtro las oculta.",
-  fr = "Les sélecteurs du Tableau des compétences montrent aussi en gris les techniques que tu n'as pas. La ligne « Afficher verrouillées » du filtre les masque.",
-  de = "Die Auswahllisten der Fähigkeitentafel zeigen auch die Techniken, die du nicht hast, ausgegraut. Die Filterzeile „Gesperrte zeigen“ blendet sie aus.",
-  it = "I selettori della Tabella delle abilità mostrano anche in grigio le tecniche che non hai. La riga «Mostra bloccate» del filtro le nasconde.",
-  pt = "Os seletores da Tabela de habilidades também mostram em cinza as técnicas que você não tem. A linha «Mostrar bloqueadas» do filtro as oculta.",
-  ja = "スキルボードの選択リストに、持っていない技もグレーで表示します。フィルターの「未取得も表示」で隠せます。",
-  zh_hans = "技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。",
-  zh_hant = "技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。",
+  en = "The Abilities screen and the Skill Board pickers also list the techniques you do not have, greyed. The filter row «Show locked» hides them.",
+  es = "El menú Habilidades y los selectores de la Tabla de habilidades también muestran en gris las técnicas que no tienes. La fila «Mostrar bloqueadas» del filtro las oculta.",
+  fr = "Le menu des techniques et les sélecteurs du Tableau des compétences montrent aussi en gris les techniques que tu n'as pas. La ligne « Afficher verrouillées » du filtre les masque.",
+  de = "Das Technikenmenü und die Auswahllisten der Fähigkeitentafel zeigen auch die Techniken, die du nicht hast, ausgegraut. Die Filterzeile „Gesperrte zeigen“ blendet sie aus.",
+  it = "Il menu delle tecniche e i selettori della Tabella delle abilità mostrano anche in grigio le tecniche che non hai. La riga «Mostra bloccate» del filtro le nasconde.",
+  pt = "O menu de técnicas e os seletores da Tabela de habilidades também mostram em cinza as técnicas que você não tem. A linha «Mostrar bloqueadas» do filtro as oculta.",
+  ja = "技の一覧とスキルボードの選択リストに、持っていない技もグレーで表示します。フィルターの「未取得も表示」で隠せます。",
+  zh_hans = "招式菜单和技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。",
+  zh_hant = "招式選單和技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。",
 }
 parent = "mod_options.game_settings"
 default = 1
@@ -1065,10 +1031,6 @@ name_plates_dy = 86.0
 icon_x = 344.0
 plain_x = 192.0
 
-[config.mods_screen]
-# Pixels (1920 x 1080, - = up) the Mods screen's tab row, tools row, list and info panel move under the compact header; the list gains the freed rows.
-top_offset = -56
-
 [config.sub_window]
 # A list sub window's panel quads: width and height at the layout's two rows, the panel those two rows show, and the
 # rows it grows to before it scrolls.
@@ -1139,6 +1101,17 @@ formation_scale = 1.0
 focused = [150, 948]
 worn = [760, 948]
 unlocked = [1300, 948]
+# The item tables that give items to the player, each with its item column (read with the mods' changes): a game emblem
+# none of them lists cannot be obtained, so the picker shows it only to a player who has it and leaves it out of the
+# «Desbloqueado: X / Y» totals (Scripts/emblem_picker.lua, BasicQOL.unobtainable_emblems). Shop goods, match prizes,
+# online tournament rewards and the common prize table: every game table that names an emblem as an item it gives.
+givers = [
+    { table = "shop/shop_item", column = "item" },
+    { table = "soccer/soccer_prize_itbl_items", column = "item" },
+    { table = "soccer/soccer_tournament_reward_item_data", column = "itemIdCrc" },
+    { table = "soccer/soccer_tournament_match_count_reward_item_data", column = "itemCrc" },
+    { table = "item/common_item_table_items", column = "item" },
+]
 
 [config.kit_picker]
 # The crest under the kit picker's four models (layer basicqol_kit_crest, Features/KitPicker/Pickers/kit.toml): its
@@ -1649,6 +1622,10 @@ off_with_menus = ["chronicle_mode_top_menu", "team_dock_menu_rpg_battle"]
 # Menus hidden while the cut-in plays; header layers hidden in bar_menus. rpg_info_window = the field HUD a menu scene
 # keeps under its menus (the day badge «MIÉ» rpg00_07_weekday_timezone_guide, the minimap and its button guides).
 hide_menus = ["ability_list_menu", "shop_menu", "market_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu", "rpg_info_window"]
+# The effects hung on a card (the moving frame of a Diamond / Fabled player, the avatar's) have a draw plane of their own,
+# which hiding the menu leaves as it was: in every menu of hide_menus, the card_effects of these layers go with the menu.
+card_effect_layers = ["team00_01_chara_card_for_soccer", "team00_01_chara_card_for_ability", "team00_01_chara_card_for_kizuna_link", "soccer11_04_formation_chara_status"]
+card_effects = ["ega1400a_1", "ega1400a_2", "ega1450a_1", "ega1450a_2", "ega1450a_3"]
 bar_menus = ["team_dock_common_top_menu", "soccer_top_menu", "soccer_team_dock_menu", "rpg_info_window"]
 bar_layers = ["mainmenu90_01_header", "mainmenu90_03_header_rank", "mainmenu90_31_doc_item", "mainmenu90_05_content_guide_line01", "mainmenu90_06_content_guide_line03", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "team00_40_change_page_guide", "rpg00_01_minimap", "rpg00_02_purpose", "rpg00_02s_purpose", "rpg00_03_progress_gauge", "rpg00_05_menu_button_guide", "rpg00_05t_kizuna_town_menu_button_guide", "rpg00_05tm_change_time_zone_menu_button_guide", "rpg00_05t_rpg_areamap_button_guide", "rpg00_07_weekday_timezone_guide", "rpg00_08_inacode_button_guide", "rpg10_02_talkicon_off_screen"]
 # Layers of the list screen hidden while the cut-in plays (every shown instance): the whole-menu hide leaves them drawn.
@@ -1673,6 +1650,14 @@ model_wait_seconds = 5
 max_seconds = 120
 # true = back (pad B / Back, keyboard Esc / Backspace) ends the cut-in at once; the list returns once the key is up.
 back_skips = true
+
+[config.celebration_preview]
+# Goal celebration preview (R3 on a player's celebration list): plays with the values of [config.tech_preview]; these
+# menus and layers join its lists, since the whole-menu hide leaves drawn what a screen keeps in a common layer group
+# (the formation's cursor, guides and background, the dock's cards and graphs).
+hide_menus = ["soccer_performance_change_menu", "team_dock_menu"]
+bar_menus = ["soccer_formation_menu", "team_dock_menu"]
+bar_layers = ["cmn05_01_cursor", "mainmenu01_06_base_button_guide_right", "win05_01_general_sub_list_formation", "win05_02_general_sub_list_item", "team14_04_team_dock_change_guide", "soccer11_01_formation_bg", "team02_03_skill_change_explanation", "team01_01_list_item_locator", "team01_02_list_item", "team01_04_team_name_bar", "team01_04_p1_team_name_frame", "team01_04_p2_deck_name_frame", "team01_05_team_dock_no", "team01_06_team_dock_active_team_mark", "team11_01_personal_plate", "soccer11_04_formation_chara_status", "soccer11_05_formation_status_base", "soccer11_06_formation_status_graph_base", "soccer11_06_p1_formation_status_graph_param_num", "soccer11_07_formation_status_graph", "soccer11_08_formation_chara_equip_item", "soccer11_16_rpg_attack_defense_param", "team11_03_seasonal_player_plate", "mainmenu04_06_team_atdf", "mainmenu04_05_story_soccer_start_button", "soccer00_40_username", "cmn01_12_new_icon_for_change_dock_arrow", "cmn01_10_new_icon_ability", "mainmenu90_00_background", "mainmenu90_00_p1_background", "vroad01_51_tournament_team_icon"]
 
 [config.shop_preview]
 # The shop's move card with the move's banner on top (Features/TechPreview/shop_preview.toml, its patch
@@ -1911,6 +1896,11 @@ show_row = "BasicQOL.card_level_name"
 badge_from_value = 1
 name_from_value = 2
 name_above_plate = 1
+
+# The scramble screen's portrait rings (Features/MenuPolish/scramble_portrait.toml): the corner radius, in texels of the
+# 122-texel square the game's grey disc was.
+[defaults.image.style.basicqol_scramble_portrait_corners]
+ops = [{ op = "round_corners", radius = 26 }]
 
 # BasicQOL's flat badge (docs/mods/basicqol.md): the skill board's level badge and the player level badge. Drawn at 4x
 # and shrunk: corners of radius 6, a shadow of 20 % two rows down, the lock glyph of the skill board badge.

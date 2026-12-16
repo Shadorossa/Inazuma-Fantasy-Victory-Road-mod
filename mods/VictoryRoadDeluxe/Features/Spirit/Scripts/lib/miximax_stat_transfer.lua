@@ -92,11 +92,14 @@ function M.Favoured(position, element, gender)
   return favoured
 end
 
--- The training split of build `set` of card `hdl` ("" = untrained), or nil and the reason.
+-- The training split of build `set` of card `hdl` ("" = untrained), or nil and the reason. The empty build (a set made
+-- with the bank's «+») is untrained: worn, it puts him on his card's defaults (card_builds B.vanilla). Until 2026-12-14
+-- it read as no build: the pair panel of a new set showed no stats and the pair gave none (owner).
 local function set_training(hdl, set)
   local okg, text = pcall(VRFW.call_export, "VRFW", BUILD_GET, hdl, set)
   if not okg then return nil, "team loadout store not reachable: " .. tostring(text) end
   if type(text) ~= "string" then return nil, string.format("partner set %d is not in the store", set) end
+  if text == "" then return "" end
   local okt, split = pcall(VRFW.call_script, BUILD_TRAINING, text, hdl)
   if not okt or type(split) ~= "string" then return nil, string.format("partner set %d holds no build of his", set) end
   return split

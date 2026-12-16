@@ -1,6 +1,6 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the series declarations (type VRFW.Series, schema 1, a mod's Series\<Section>\<Section>.toml, its tab icons
-# icon.png and icon_off.png beside it): the character series a mod adds (docs/framework/series.md). The series type builds them on the table map Framework/TableMaps/series; this
+# icon.png and icon_off.png beside it, unless it names one of the game's): the character series a mod adds (docs/framework/series.md). The series type builds them on the table map Framework/TableMaps/series; this
 # schema describes the same keys for the checker and the editors.
 
 [[add]]
@@ -26,7 +26,9 @@ belong_team = { type = "bool", doc = "true = its members come by a belong team t
 exclusive = { type = "bool", default = false, doc = "the members are listed in «All» and their own tab only" }
 album_page = { type = "int", default = 1, min = 1, doc = "the page of the player album's «Juego» bar its tab sits on" }
 album = { type = "table", doc = "its «Equipo» pages of the player album (BasicQOL): teams = [{ team = \"<Mod>.Team.<Name>\" (its full roster), belong = its belong team (the series' characters of it join the page; optional) }]; no teams = the series' new teams, every mod's, in build order" }
-free_match = { type = "table", doc = "its free-match tab (id: its section without IE, lower case; name, icons, order: the series'; teams: the series' new teams): template, unlock (Chronicle battle, default the template), pieces, page (default 1), difficulties = [{ difficulty, level }]" }
+free_match = { type = "table", doc = "its free-match tab, none without this table (id: its section without IE, lower case; name, icons, order: the series'; teams: the series' new teams): template, unlock (Chronicle battle, default the template), pieces, page (default 1), difficulties = [{ difficulty, level }], rank_badges = [\"<atlas>:<sprite>\"] (the badge of a row by the `rank` of its team's `free_match`, 1st first), list_tools = { jump_rows, groups, remaining } (block jumps, saga filter, only the rivals left to beat)" }
+game_icon = { type = "string", doc = "a tab icon of the game in place of icon.png and icon_off.png: the lit sprite of its tab atlas (icon_list_tab_vroad01); the unfocused one is the same name with _off" }
+tabs = { type = "table", doc = "the places that show its tab, each true unless written false: bank, album, kits, emblems, battle_bay (a place with nothing of the series to list shows none either way)" }
 
 [add.entry.Series.id]
 type = "string"

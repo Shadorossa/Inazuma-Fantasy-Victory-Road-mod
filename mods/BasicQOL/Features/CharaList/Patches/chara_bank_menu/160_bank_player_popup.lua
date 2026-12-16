@@ -54,6 +54,10 @@ if BasicQOL.bank_popup == nil then
     -- Parameters of the screens: the formation and the player of equip_menu.
     FORMATION = VRFW.menu_keys.FORMATION,
     EQUIPMENT_PLAYER = 1038144478,
+    -- The other parameters equip_menu_select reads (names not known): L1 / R1 walk the team, opened over the main menu,
+    -- the card's size, the opener shows the footer, the story attack / defence plate, the player's place in the team.
+    MEMBER_LIST = 2029825652, OVER_MAIN_MENU = 363718978, CARD_TYPE = 4145209998, GUIDE_ON_PARENT = 3308763177,
+    RPG_PARAMS = 2719720834, MEMBER_INDEX = 622145442,
     TEAM_TYPE_ELEVEN = 0,
     -- The team set field that holds the formation (CMND_GET_TEAM_SET_INFO).
     TEAM_SET_FORMATION = 4,
@@ -183,14 +187,14 @@ if BasicQOL.bank_popup == nil then
     local team_set, formation = versus_team()
     return {
       { Keys.LINEUP_TEAM_TYPE, P.TEAM_TYPE_ELEVEN, "plain" },
-      { 2029825652, false },          -- false: one player, no walk through the team
-      { 363718978, main_menu },
-      { 4145209998, 0 },
-      { 3308763177, false },
-      { 2719720834, main_menu },
+      { P.MEMBER_LIST, false },          -- false: one player, no walk through the team
+      { P.OVER_MAIN_MENU, main_menu },
+      { P.CARD_TYPE, 0 },
+      { P.GUIDE_ON_PARENT, false },
+      { P.RPG_PARAMS, main_menu },
       { P.EQUIPMENT_PLAYER, handle },
       { Keys.LINEUP_TEAM_SET, team_set },
-      { 622145442, 0 },
+      { P.MEMBER_INDEX, 0 },
       { P.FORMATION, formation },
     }
   end

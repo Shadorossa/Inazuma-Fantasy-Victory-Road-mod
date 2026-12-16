@@ -148,11 +148,14 @@ function EmblemTabs.Key(emblem)
   return Catalogue.emblem_key(emblem) or ""
 end
 
--- The rebuilt list keeps the rows of the active tab's emblems, in the built order (VRFW.picker_list).
+-- The rebuilt list keeps the rows of the active tab's emblems, in the built order (VRFW.picker_list), and gets the
+-- missing emblems (picker_missing.lua).
 local function on_built(ev)
   if Tabs.active ~= nil then
     Tabs:keep(ev.args[1], Catalogue.emblem_ids() or {})
   end
+  -- the missing rows are picker_missing.lua's: that script runs in its own VM, with the albums handed to it
+  VRFW.call_script("PickerMissing.apply", "emblem", ev.args[1], ev.args[2], Tabs.active and Tabs.active.set)
   return nil
 end
 

@@ -1,0 +1,126 @@
+type = "VRFW.Animation"
+owner = "match"
+# The story matches' own duel scenes as duel cut-ins: six plays, each with the carrier's win and the defender's.
+# The carrier sits on s00 and the defender on s01; a duel cut-in hands the winner over as s00, so the defender's wins swap the two.
+# `hide` drops the music stops the game fires from a few scenes in some story matches.
+
+# attacker wins: turns past the defender
+[[add]]
+id = "duel_atk_story_dribble"
+base = "BasicQOL.story_duel_010_1"
+cuts = [{ cut = "c0101" }]
+
+# defender wins: low shoulder tackle, the carrier goes flying
+[[add]]
+id = "duel_def_story_low_tackle"
+base = "BasicQOL.story_duel_010_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" }, hide = ["bg91040_stop_all", "bg30440_stop_all", "bg30461_stop_all", "bg92700_stop_all"] }]
+
+# attacker wins: jumps over the sliding tackle
+[[add]]
+id = "duel_atk_story_jump"
+base = "BasicQOL.story_duel_020_1"
+cuts = [{ cut = "c0101", hide = ["bg92650_stop_all"] }]
+
+# defender wins: sliding tackle from the side knocks the carrier over
+[[add]]
+id = "duel_def_story_slide"
+base = "BasicQOL.story_duel_020_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" }, hide = ["bg91020_stop_all", "bg90790_stop_all"] }]
+
+# attacker wins: wins the clash on the ball
+[[add]]
+id = "duel_atk_story_clash"
+base = "BasicQOL.story_duel_030_1"
+cuts = [{ cut = "c0101" }]
+
+# defender wins: wins the clash on the ball and stands on it
+[[add]]
+id = "duel_def_story_clash"
+base = "BasicQOL.story_duel_030_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" }, hide = ["bg93370_stop_all", "bg92700_stop_all"] }]
+
+# attacker wins: charges past, the defender ends on the ground
+[[add]]
+id = "duel_atk_story_charge"
+base = "BasicQOL.story_duel_040_1"
+cuts = [{ cut = "c0101" }]
+
+# defender wins: sliding tackle seen from behind the defender
+[[add]]
+id = "duel_def_story_slide_back"
+base = "BasicQOL.story_duel_040_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" }, hide = ["bg92450_stop_all", "bg92430_stop_all", "bg92970_stop_all"] }]
+
+# attacker wins: long run and a jump over the sliding tackle
+[[add]]
+id = "duel_atk_story_long_jump"
+base = "BasicQOL.story_duel_060_1"
+cuts = [{ cut = "c0101" }]
+
+# defender wins: long run stopped by a sliding tackle
+[[add]]
+id = "duel_def_story_long_slide"
+base = "BasicQOL.story_duel_060_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" } }]
+
+# attacker wins: long run that knocks the defender flat
+[[add]]
+id = "duel_atk_story_long_charge"
+base = "BasicQOL.story_duel_080_1"
+cuts = [{ cut = "c0101" }]
+
+# defender wins: long run stopped by a sliding tackle, second take
+[[add]]
+id = "duel_def_story_long_slide_hit"
+base = "BasicQOL.story_duel_080_2"
+cuts = [{ cut = "c0102", seats = { s00 = "s01", s01 = "s00" }, hide = ["bg30300_stop_all"] }]
+
+# stable keys for the game events this file clones (no game move or aura command owns them)
+[[VRFW.AnimationEventName]]
+id = "story_duel_010_1"
+event = "ev71_32010_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_010_2"
+event = "ev71_32010_2"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_020_1"
+event = "ev71_32020_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_020_2"
+event = "ev71_32020_2"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_030_1"
+event = "ev71_32030_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_030_2"
+event = "ev71_32030_2"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_040_1"
+event = "ev71_32040_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_040_2"
+event = "ev71_32040_2"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_060_1"
+event = "ev71_32060_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_060_2"
+event = "ev71_32060_2"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_080_1"
+event = "ev71_32080_1"
+
+[[VRFW.AnimationEventName]]
+id = "story_duel_080_2"
+event = "ev71_32080_2"

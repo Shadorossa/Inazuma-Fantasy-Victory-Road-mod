@@ -18,6 +18,21 @@ text = {
 
 # The page of the saved designs, what can be done with the one in focus and what is said about it. copy_name: {1} =
 # the name of the copied design; default_name: {1} = a number.
+# The tile of a kit the team wears in a design: Accept keeps the design.
+[[add]]
+id = "BasicQOL.kit_designs_keep"
+text = {
+  en = "Keep my design",
+  es = "Mantener mi diseño",
+  fr = "Garder mon design",
+  de = "Mein Design behalten",
+  it = "Tieni il mio design",
+  pt = "Manter meu design",
+  ja = "デザインをそのまま使う",
+  zh_hans = "保留我的设计",
+  zh_hant = "保留我的設計",
+}
+
 [[add]]
 id = "BasicQOL.kit_designs_title"
 text = {
@@ -212,6 +227,20 @@ text = {
   ja = "色の変更を保存しますか？",
   zh_hans = "保存颜色的更改吗？",
   zh_hant = "儲存顏色的更改嗎？",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_saved"
+text = {
+  en = "«{1}» saved. Your team wears it now.",
+  es = "«{1}» guardado. Tu equipo ya lo lleva.",
+  fr = "«{1}» enregistré. Ton équipe le porte.",
+  de = "«{1}» gespeichert. Dein Team trägt es jetzt.",
+  it = "«{1}» salvato. La tua squadra lo indossa.",
+  pt = "«{1}» salvo. Seu time já o usa.",
+  ja = "「{1}」を保存しました。チームが着ています。",
+  zh_hans = "已保存「{1}」。你的队伍已穿上。",
+  zh_hant = "已儲存「{1}」。你的隊伍已穿上。",
 }
 
 [[add]]
@@ -624,20 +653,6 @@ text = {
 }
 
 [[add]]
-id = "BasicQOL.kit_designs_key_tab"
-text = {
-  en = "Colours / Parts",
-  es = "Colores / Partes",
-  fr = "Couleurs / Parties",
-  de = "Farben / Teile",
-  it = "Colori / Parti",
-  pt = "Cores / Partes",
-  ja = "色 / 部分",
-  zh_hans = "颜色 / 部位",
-  zh_hant = "顏色 / 部位",
-}
-
-[[add]]
 id = "BasicQOL.kit_designs_key_doll"
 text = {
   en = "Change player",
@@ -650,6 +665,145 @@ text = {
   zh_hans = "切换球员",
   zh_hant = "切換球員",
 }
+
+[[add]]
+id = "BasicQOL.kit_designs_key_pick"
+text = {
+  en = "Choose colour",
+  es = "Elegir color",
+  fr = "Choisir la couleur",
+  de = "Farbe wählen",
+  it = "Scegli il colore",
+  pt = "Escolher cor",
+  ja = "色を選ぶ",
+  zh_hans = "选择颜色",
+  zh_hant = "選擇顏色",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_to_parts"
+text = {
+  en = "See parts",
+  es = "Ver partes",
+  fr = "Voir les parties",
+  de = "Teile zeigen",
+  it = "Vedi le parti",
+  pt = "Ver partes",
+  ja = "部分ごとに表示",
+  zh_hans = "按部位显示",
+  zh_hant = "按部位顯示",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_to_colours"
+text = {
+  en = "See colours",
+  es = "Ver colores",
+  fr = "Voir les couleurs",
+  de = "Farben zeigen",
+  it = "Vedi i colori",
+  pt = "Ver cores",
+  ja = "色ごとに表示",
+  zh_hans = "按颜色显示",
+  zh_hant = "按顏色顯示",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_hue"
+text = {
+  en = "Hue: which colour",
+  es = "Tono: qué color",
+  fr = "Teinte : quelle couleur",
+  de = "Farbton: welche Farbe",
+  it = "Tonalità: quale colore",
+  pt = "Tom: qual cor",
+  ja = "色相：色の種類",
+  zh_hans = "色相：哪种颜色",
+  zh_hant = "色相：哪種顏色",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_saturation"
+text = {
+  en = "Saturation: vivid or grey",
+  es = "Saturación: vivo o gris",
+  fr = "Saturation : vif ou gris",
+  de = "Sättigung: kräftig oder grau",
+  it = "Saturazione: vivo o grigio",
+  pt = "Saturação: viva ou cinza",
+  ja = "彩度：鮮やか／灰色",
+  zh_hans = "饱和度：鲜艳或灰",
+  zh_hant = "飽和度：鮮豔或灰",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_brightness"
+text = {
+  en = "Brightness: light or dark",
+  es = "Brillo: claro u oscuro",
+  fr = "Luminosité : clair ou foncé",
+  de = "Helligkeit: hell oder dunkel",
+  it = "Luminosità: chiaro o scuro",
+  pt = "Brilho: claro ou escuro",
+  ja = "明るさ：明るい／暗い",
+  zh_hans = "亮度：亮或暗",
+  zh_hant = "亮度：亮或暗",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_samples"
+text = {
+  en = "Samples",
+  es = "Muestras",
+  fr = "Échantillons",
+  de = "Farbmuster",
+  it = "Campioni",
+  pt = "Amostras",
+  ja = "見本",
+  zh_hans = "色样",
+  zh_hant = "色樣",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_use"
+text = {
+  en = "Use this colour",
+  es = "Usar este color",
+  fr = "Utiliser cette couleur",
+  de = "Diese Farbe nehmen",
+  it = "Usa questo colore",
+  pt = "Usar esta cor",
+  ja = "この色にする",
+  zh_hans = "使用此颜色",
+  zh_hant = "使用此顏色",
+}
+
+[[add]]
+id = "BasicQOL.kit_designs_key_code"
+text = {
+  en = "Type a code",
+  es = "Escribir código",
+  fr = "Saisir un code",
+  de = "Code eingeben",
+  it = "Scrivi un codice",
+  pt = "Escrever código",
+  ja = "コードを入力",
+  zh_hans = "输入代码",
+  zh_hant = "輸入代碼",
+}
+
+# Button guide glyphs (the game draws each tag as its button), two keys a glyph text.
+[[add]]
+id = "BasicQOL.kit_designs_glyph_left_right"
+text = "<CMD_LEFT><CMD_RIGHT>"
+
+[[add]]
+id = "BasicQOL.kit_designs_glyph_l1_r1"
+text = "<CMD_FUNCL1><CMD_FUNCR1>"
+
+[[add]]
+id = "BasicQOL.kit_designs_glyph_l2_r2"
+text = "<CMD_FUNCL2><CMD_FUNCR2>"
 
 # The parts of a kit, by the names its palette gives them (docs/framework/kit-colours.md). other: a part without a
 # name.

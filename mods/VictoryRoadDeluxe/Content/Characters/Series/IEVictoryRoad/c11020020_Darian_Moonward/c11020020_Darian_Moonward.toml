@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Darian_Moonward"
+tags = ["brain", "acrobat"]
+
+[edit.model]
+colours = { hair = "#385917", face = "#FDC0A1", iris = "#60B190", skin = "#F6BB9F" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 267, control = 252, technique = 278, pressure = 201, physical = 200, intelligence = 255, agility = 174, stamina = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bahamut_Crash" = 13,
+  "VR.Technique.Hey_Presto" = 20,
+  "VR.Technique.Heavens_Time" = 30,
+  "VR.Technique.Perfect_Tower" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Wave of Enthusiasm",
+  es = "Ola de entusiasmo",
+  fr = "Vague d'enthousiasme",
+  de = "Welle der Begeisterung",
+  it = "Ondata di entusiasmo",
+  pt = "Onda de entusiasmo",
+  ja = "熱意の波",
+  zh_hans = "热情浪潮",
+  zh_hant = "熱情浪潮",
+}
+effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "team" } }
+caps = ["own_total", "own_open"]

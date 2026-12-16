@@ -256,11 +256,9 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
   TP.wrap(F.screen, "OnFunction", function(orig)
     return function(key, ...)
       if key == F.MOVE_KEY and try_hold() then return 1 end
-      local before = key == TP.NEXT_DOCK and F.squad() or nil
       local r = table.pack(orig(key, ...))
-      if before ~= nil then
-        local set, ty = F.squad()
-        if set ~= before then pcall(TP.ghosts, set, ty) end
+      if key == TP.NEXT_DOCK then
+        pcall(TP.ghosts, F.squad())   -- the same dock may hold another template now
       end
       return table.unpack(r, 1, r.n)
     end

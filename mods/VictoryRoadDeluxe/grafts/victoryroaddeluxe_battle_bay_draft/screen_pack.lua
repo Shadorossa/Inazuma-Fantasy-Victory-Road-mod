@@ -276,7 +276,7 @@ Kinds.player = {
   place = function(c, x, y, sx, sy)
     local B = VictoryRoadDeluxe.battle_bay_draft
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.CARD, x, -y, 0, c.i)
-    funcLuaMenuCommand(3362798188, B.CARD, c.i, math.max(0.001, sx), math.max(0.001, sy))
+    funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.CARD, c.i, math.max(0.001, sx), math.max(0.001, sy))
   end,
   ready = function(c)
     local B = VictoryRoadDeluxe.battle_bay_draft
@@ -302,7 +302,7 @@ Kinds.tactic = {
     local B = VictoryRoadDeluxe.battle_bay_draft
     local i = B.TACTIC_PACK + c.i
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.TACTIC, x, -y, 0, i)
-    funcLuaMenuCommand(3362798188, B.TACTIC, i, math.max(0.001, sx), math.max(0.001, sy))
+    funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.TACTIC, i, math.max(0.001, sx), math.max(0.001, sy))
   end,
   ready = function(c)
     local B = VictoryRoadDeluxe.battle_bay_draft

@@ -4,11 +4,14 @@
 --   * SetupCommandActionSkillInfoCategoryIcon (soccer_common): the last step of every move row fill (move lists, the
 --     VRFW move plates, the skill board rows and panel), after the plate, the name, the tag and the power.
 --   * SetupPersonalPlateSkillDetailInfo (personal_plate_inc): the move detail card (team menu, Special Moves shop,
---     skill board); its layer and instance are the ones of its band's sprite call.
+--     skill board); its layer and instance are the ones of its band's sprite call, the move's grade the one the card
+--     asks its power at.
 -- Wrappers only (the game's call first, its results returned); no engine call at load.
 if VRFW.technique_look_hooks == nil then
   local BAND_SLOT = VRFW.name_ids.sp_base01      -- the detail card's band slot: its sprite call names the card
   local SET_SPRITE = VRFW.commands.SET_SPRITE
+  local MOVE_INFO = VRFW.commands.GET_SOCCER_SKILL_INFO
+  local POWER_FIELD = 6                          -- CMND_GET_SOCCER_SKILL_INFO (move, 6, chara, grade) -> known, power
   local logged = 0
 
   --- Advanced: Hooks of the technique looks (installed once per VM).
@@ -34,16 +37,22 @@ if VRFW.technique_look_hooks == nil then
 
   VRFW.host.wrap("SetupPersonalPlateSkillDetailInfo", function(game_card)
     return function(move, ...)
-      local card = nil
+      local card, grade = nil, 0
       local function watch(continue, c, layer, atlas, name, slot, z, inst, ...)
         if slot == BAND_SLOT then
           card = { layer, inst }
         end
         return continue(c, layer, atlas, name, slot, z, inst, ...)
       end
-      local r = table.pack(VRFW.host.with_commands({ menu = { [SET_SPRITE] = watch } }, game_card, move, ...))
+      local function watch_grade(continue, c, asked, field, chara, at, ...)
+        if field == POWER_FIELD and asked == move then
+          grade = tonumber(at) or 0
+        end
+        return continue(c, asked, field, chara, at, ...)
+      end
+      local r = table.pack(VRFW.host.with_commands({ [MOVE_INFO] = watch_grade, menu = { [SET_SPRITE] = watch } }, game_card, move, ...))
       if card ~= nil then
-        local ok, err = pcall(function() VRFW.technique_looks.dress_card(card[1], card[2], move) end)
+        local ok, err = pcall(function() VRFW.technique_looks.dress_card(card[1], card[2], move, grade) end)
         if not ok then
           note("card", err)
         end

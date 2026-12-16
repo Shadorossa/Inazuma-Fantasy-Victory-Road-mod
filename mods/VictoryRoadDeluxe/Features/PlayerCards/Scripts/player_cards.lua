@@ -232,7 +232,7 @@ VRFW.on("save:slot_load", function()
   return nil
 end)
 
--- The declared series with a bank tab (a belong team or teams, docs/framework/series.md §3) by series type: the tabs
+-- The declared series with a bank tab (a belong team or teams, and `[tabs] bank`, docs/framework/series.md §3) by series type: the tabs
 -- the spirit list adds after the game's (VRFW.bank_tabs), each with its belong team (0 = none), its chara_series id
 -- and whether it is a team series (its tab lists its teams' cards, as the bank's card filter decides).
 local function bank_tabs()
@@ -242,7 +242,7 @@ local function bank_tabs()
   for _, d in ipairs(ok and type(list) == "table" and list or {}) do
     local team = u32(tonumber(d.team) or 0)
     local teams = type(d.teams) == "table" and #d.teams > 0
-    if (team ~= 0 or teams) and tonumber(d.type) ~= nil then
+    if d.tabs.bank and (team ~= 0 or teams) and tonumber(d.type) ~= nil then
       BANK_TABS[math.floor(d.type)] = { team = team, series = u32(tonumber(d.series) or 0), teams = teams }
     end
   end

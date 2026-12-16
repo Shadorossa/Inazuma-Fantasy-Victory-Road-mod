@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the match balls: the ball a team plays with, seen on this PC only (docs/framework/ball.md).
+# A ball's own file writes the short form (its texts, its model, its pictures); the records below are what it makes.
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+
+[[add]]
+id = "VRFW.Ball"
+version = 1
+label = {
+  en = "Match balls",
+  es = "Balones",
+}
+doc = {
+  en = "A ball a team can play with: its item, sold in a shop, and its model. Only its look changes, and only on this PC.",
+  es = "Un balón con el que puede jugar un equipo: su objeto, que vende una tienda, y su modelo. Solo cambia el aspecto y solo en este PC.",
+}
+
+[add.entry.Ball]
+doc = "one match ball: the item that unlocks it and the model it is drawn with"
+item = { type = "string", ref = "item", required = true, doc = "the item whose owner may play with the ball (an item of this mod)" }
+model = { type = "string", required = true, doc = "its row of the game's model table (chara_model), by name" }
+order = { type = "int", default = 100, doc = "its place in the list of balls (lower first; ties keep the load order)" }
+
+[add.entry.Ball.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"

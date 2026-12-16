@@ -21,6 +21,8 @@ local BYTE_MASK = 0xFF
 
 local match_epoch, last_install = 1, 0
 local rival_logged, rival_listed = 0, {}
+-- the chosen powers of the rivals of the match `epoch`: [chara] = { [move] = power }
+local rival_powers = {}
 local request_rule = nil
 local install_logged = 0
 
@@ -58,6 +60,23 @@ end
 local function card_of(hdl)
   local ok, r = pcall(VRFW.character.record, hdl)
   return ok and type(r) == "table" and r.param and u32(r.param) or nil
+end
+
+--- The technique power rival `hdl` plays move `move` at: the one his team gives him for it (a team file carries the one
+--- its player chose, powers.lua), only while the match rule has that move at the last grade; nil when none. Read once per
+--- rival and match.
+function M.rival_power(hdl, move)
+  if rival_powers.epoch ~= match_epoch then rival_powers = { epoch = match_epoch } end
+  local mine = rival_powers[hdl]
+  if not mine then
+    mine = {}
+    rival_powers[hdl] = mine
+    local rule, card = M.rival_rule(), card_of(hdl)
+    for s, n in pairs(rule and rule.powers and rule.powers[card or 0] or {}) do
+      if M.move_grade(rule, card, s) == S.rank_max then mine[u32(s)] = n end
+    end
+  end
+  return mine[move]
 end
 
 -- the rule a non-saved character's list shows: the rival rule in a match, the requested match's rule before it
@@ -130,6 +149,27 @@ function M.on_build(ev)
   end
 end
 
+-- the store whose players' lists were all synced since it was read, nil when none. It outlives a game reset: a return to
+-- the menus keeps the store and the table, a slot load reads a new store
+local complete = nil
+
+-- Whether every list the game just rebuilt or a hold just wrote must be read. Not once all of them follow the store and
+-- the list builds take their grades from the native table (grade_table.lua): a player with no stored move is at +0
+-- there already (until 2026-12-15 each return to the menus read all 3564 again, 0 changed). Asked before the store:
+-- Store.current() fills the table of a slot that comes back.
+local function every_list()
+  local ready = GradeTable.ready(VRFW.slots.active())
+  local st = Store.current()
+  return not (ready and st ~= nil and st == complete)
+end
+
+-- whether the list of character `hdl` with card `card` may differ from a list at +0: he has stored moves or his card
+-- starts some at a grade; a character that is no saved player always
+local function may_differ(hdl, card)
+  local st = Store.current()
+  return st == nil or Store.holds(st, hdl) ~= false or next(VRFW.move_grades.starting(card)) ~= nil
+end
+
 -- the job that writes one line for the lists that took stored grades since the last line (VRFW.job)
 local WRITTEN_JOB = "hissatsu_levels written lists line"
 -- lists and grades changed since the last line, and the first character changed
@@ -180,10 +220,12 @@ end
 --- stored grades over the next frames, as after its own rebuild. A game save does not wait for them: the grades persist
 --- only in the store (skill_uses.json), and every load rebuilds the saved lists from the board and syncs them again.
 function M.on_moves_written(ev)
+  local all = every_list()
   for _, obj in ipairs(ev.objects or {}) do
     local rec = Records.object_record(obj)
-    local hdl = rec and Records.record_head(rec)
-    if hdl and not written_queued[hdl] then
+    local hdl, card
+    if rec then hdl, card = Records.record_head(rec) end
+    if hdl and not written_queued[hdl] and (all or may_differ(hdl, card)) then
       written_queued[hdl] = true
       written_queue[#written_queue + 1] = hdl
     end
@@ -194,19 +236,24 @@ end
 -- the job that brings the rebuilt lists of a save apply to the stored grades, a slice per frame (VRFW.job)
 local REBUILT_JOB = "hissatsu_levels rebuilt lists"
 
--- every list of `objects` (character objects) takes the stored grades, one list per job step
-local function sync_rebuilt(objects)
-  local players, moves = 0, 0
+-- every list of `objects` (character objects) takes the stored grades, one list per job step; `all` false = only the
+-- lists that may differ are read
+local function sync_rebuilt(objects, all)
+  local st = Store.current()
+  local players, moves, seen = 0, 0, 0
   for i = 1, #objects do
     local rec = Records.object_record(objects[i])
-    if rec then
-      local hdl = Records.record_head(rec)
+    local hdl, card
+    if rec then hdl, card = Records.record_head(rec) end
+    if hdl and (all or may_differ(hdl, card)) then
+      seen = seen + 1
       local changed = #M.sync_saved(hdl, Records.is_saved(hdl) and rec or nil)
       if changed > 0 then players, moves = players + 1, moves + changed end
     end
     VRFW.job.step()
   end
-  info(string.format("save apply: %d rebuilt list(s) follow the store (%d grade(s) changed on %d player(s))", #objects, moves, players))
+  if all and st ~= nil and st == Store.current() then complete = st end
+  info(string.format("save apply: %d rebuilt list(s) follow the store (%d read, %d grade(s) changed on %d player(s))", #objects, seen, moves, players))
 end
 
 --- Drops the rebuilt lists still to sync (a game reset frees their objects).
@@ -221,8 +268,8 @@ end
 --- save:before of the game's post-load fix-ups (Save.PostLoadFixup, no file written) comes before those frames and leaves
 --- the job alone: the fix-ups rebuild every list once more and this job restarts on that rebuild.
 function M.on_moves_rebuilt(ev)
-  local objects = ev.objects or {}
-  VRFW.job.start(REBUILT_JOB, function() sync_rebuilt(objects) end)
+  local objects, all = ev.objects or {}, every_list()
+  VRFW.job.start(REBUILT_JOB, function() sync_rebuilt(objects, all) end)
 end
 
 --- CMND_SET_SKILL wrote a move: the player's saved list takes the stored grades.
@@ -246,14 +293,14 @@ local function note_install()
   last_install = now
 end
 
--- the rival's move at `slot` of `unit` takes the match rule's grade and its recast, and his list the same once per match;
--- a rival with no rule keeps the game's grade and recast
+-- the rival's move at `slot` of `unit` takes the match rule's grade and what it gives, and his list the same once per match;
+-- a rival with no rule keeps the game's grade
 local function install_rival(unit, slot, chara, cur, id)
   local g = M.move_grade(M.rival_rule(), card_of(chara), id)
   if not g then return end
   g = Records.grade_for(id, g)
   if g ~= cur then Records.write_unit_rank(unit, slot, g) end
-  Records.apply_recast(unit, slot)
+  VRFW.technique_grades.apply(unit, slot)
   if chara == 0 then return end
   if rival_listed.epoch ~= match_epoch then rival_listed = { epoch = match_epoch } end
   if rival_listed[chara] then return end
@@ -262,7 +309,7 @@ local function install_rival(unit, slot, chara, cur, id)
   if #changes > 0 then info(string.format("match install: rival chara %s list follows the rule [%s]", hex(chara), table.concat(changes, ", "))) end
 end
 
---- A match installs a move in a unit: its live grade is the stored one (the last grade while a max grade state is on), its recast follows.
+--- A match installs a move in a unit: its live grade is the stored one (the last grade while a max grade state is on), its recast and TP cost follow.
 function M.on_install(ev)
   local st = Store.current()
   if not st then return end
@@ -289,7 +336,7 @@ function M.on_install(ev)
           info(string.format("match install: chara %s (owner %s) move %s live grade %d -> %d", hex(chara), hex(own), hex(id), cur, want))
         end
       end
-      Records.apply_recast(unit, slot)
+      VRFW.technique_grades.apply(unit, slot)
     end
   end
 end

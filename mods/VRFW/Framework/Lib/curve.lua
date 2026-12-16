@@ -21,13 +21,26 @@ function M.value_at(points, x, empty)
   return points[#points][2]
 end
 
---- Advanced: The curve points of configuration value `v` (`default` when it has none).
+--- Advanced: The curve points of configuration value `v` (`default` when it has none): a list of points
+--- (`[[0.5, 1.0], [1.0, 1.35]]`) or a table of values by number (`{ 40 = 20_000, 60 = 150_000 }`).
 function M.read_points(v, default)
   local out = {}
-  for _, p in ipairs(type(v) == "table" and v or {}) do
-    if type(p) == "table" and tonumber(p[1]) and tonumber(p[2]) then
-      out[#out + 1] = { tonumber(p[1]), tonumber(p[2]), tonumber(p[3]) }
+  if type(v) ~= "table" then
+    return default
+  end
+  if type(v[1]) == "table" then
+    for _, p in ipairs(v) do
+      if type(p) == "table" and tonumber(p[1]) and tonumber(p[2]) then
+        out[#out + 1] = { tonumber(p[1]), tonumber(p[2]), tonumber(p[3]) }
+      end
     end
+  else
+    for at, value in pairs(v) do
+      if tonumber(at) and tonumber(value) then
+        out[#out + 1] = { tonumber(at), tonumber(value) }
+      end
+    end
+    table.sort(out, function(a, b) return a[1] < b[1] end)
   end
   if #out > 0 then
     return out

@@ -169,6 +169,267 @@ function MenuInput.ObjectState(crc)
     close_holders(menu, L))
 end
 
+-- The records CMND_VRFW_MENU_LOAD_STATE reads besides LAYOUT_NAMES.
+local LOAD_NAMES = {
+  entries = "ResourceList.Entries", head = "ResourceList.Head", free = "ResourceList.Free",
+  nodes = "ResourceList.Nodes", capacity = "ResourceList.Capacity",
+  pair = "MenuResourcePair", pair_resource = "MenuResourcePair.Resource", pair_menu = "MenuResourcePair.Menu",
+  queued = "TextureLoadEntry", queued_texture = "TextureLoadEntry.Texture",
+  res_name = "GameResource.Name", res_request = "GameResource.Request", res_finished = "GameResource.Finished",
+  res_ready = "GameResourceVtable.Ready",
+  request = "FileRequest", request_path = "FileRequest.Path", request_state = "FileRequest.State",
+  components = "LayerObject.Components", model_link = "LayerObject.ModelLink",
+  comp_name = "MenuComponent.Name", comp_next = "MenuComponent.Next",
+  mc_next = "ModelComponent.Next", mc_enabled = "ModelComponent.Enabled", mc_build = "ModelComponent.BuildStep",
+  mc_link = "ModelComponent.ObjectLink", mc_model = "ModelComponent.Model", mc_list = "ModelComponentVtable.List",
+  ml_head = "ModelComponentList.Head", ml_phases = "ModelComponentList.Phases",
+  ml_build = "ModelComponentList.BuildPhases", ml_skipped = "ModelComponentList.Skipped",
+  pack = "Model.Pack", skeleton = "Model.Skeleton", meshes = "Model.Meshes", textures = "Model.Textures",
+  bones = "Model.Bones", texture_count = "Model.TextureCount", mesh_count = "Model.MeshCount",
+  meshes_pending = "Model.MeshesPending", pack_pending = "Model.PackPending",
+  layer_mask = "MenuLayer.HideMask",
+  motion_lists = "AnimationLists.Lists", motions = "AnimationLists.Motion", material_motions = "AnimationLists.Material",
+  pattern_motions = "AnimationLists.TexturePattern", visibility_motions = "AnimationLists.Visibility",
+  reference_motions = "AnimationLists.Reference",
+}
+local LOAD_LAYOUT = nil
+-- the engine's registries, {shown name, profile global}
+local REGISTRIES = {{"pack", "Resource.PackList"}, {"texture", "Resource.TextureList"},
+  {"skeleton", "Resource.SkeletonList"}, {"mesh", "Resource.MeshList"}, {"anime", "Resource.AnimeList"},
+  {"ref anime", "Resource.RefAnimeList"}, {"object", "Resource.ObjectList"}, {"menu", "Menu.RegistryPool"}}
+-- the engine's motion lists, {shown name, LOAD_NAMES key}
+local MOTION_LISTS = {{"motion lists", "motion_lists"}, {"motions", "motions"}, {"material motions", "material_motions"},
+  {"texture pattern motions", "pattern_motions"}, {"visibility motions", "visibility_motions"},
+  {"reference motions", "reference_motions"}}
+local ANIMATION = VRFW.crc32("CMenuAnimation")
+local REQUEST_GROUP = 0x80000000   -- GameResource.Request: a request group's id, not a request's
+local PATH_BYTES = 0x80
+local LIST_GUARD = 20000           -- components walked at most
+local SHOWN = 4                    -- resources named per kind
+local POINTER_BYTES = 8
+
+-- the value of type `kind` at the profile global `name`, or nil
+local function global_value(kind, name)
+  local at = VRFW.game.symbol(name)
+  return at and rd(kind, at) or nil
+end
+
+-- "free/capacity" of the fixed list at `list`
+local function list_room(list, R)
+  if list == nil or list == 0 then return "none" end
+  return string.format("%s/%s", tostring(rd("u16", list + R.free)), tostring(rd("u16", list + R.capacity)))
+end
+
+-- calls `visit(entry)` for each used entry (of `size` bytes) of the fixed list at `list`
+local function each_entry(list, size, L, R, visit)
+  if list == nil or list == 0 then return end
+  local base, nodes, capacity = rd("ptr", list + R.entries), rd("u32", list + R.nodes), rd("u16", list + R.capacity)
+  local index = rd("u16", list + R.head)
+  if base == nil or base == 0 or nodes == nil or capacity == nil then return end
+  local guard = 0
+  while index ~= nil and index < capacity and guard < capacity do
+    guard = guard + 1
+    visit(base + index * size)
+    index = rd("u16", base + nodes + index * L.node + L.node_next)
+  end
+end
+
+local function is_ready(resource, R)
+  local ok, ready = pcall(VRFW.call_vslot, resource, R.res_ready / POINTER_BYTES, "-> bool")
+  return ok and ready == true
+end
+
+-- "<crc>" of a resource with what it waits for: its file request's state and path, "in queue" (a texture waiting for
+-- its load) or "never asked for" (no request and not in the queue)
+local function resource_text(resource, R, queue)
+  local name, request = rd("u32", resource + R.res_name) or 0, rd("u32", resource + R.res_request) or 0
+  local wait = queue[resource] and "in queue" or "no request"
+  if request >= REQUEST_GROUP then
+    wait = string.format("request group %d", request - REQUEST_GROUP)
+  elseif request ~= 0 then
+    local array = global_value("ptr", "File.RequestArray")
+    local at = array and array + (request - 1) * R.request
+    local path = at and Memory.read_bytes(at + R.request_path, PATH_BYTES)
+    wait = string.format("request %d state %s %s", request, tostring(at and rd("i8", at + R.request_state)),
+      path and path:match("^[^\0]*") or "?")
+  end
+  return string.format("%08X %s", name, wait)
+end
+
+-- "ok" | "none" | the resource's text when it is not ready
+local function part_text(resource, R, queue)
+  if resource == nil or resource == 0 then return "none" end
+  return is_ready(resource, R) and "ok" or resource_text(resource, R, queue)
+end
+
+-- the unfinished textures of `model` (0x512A30: loading, or no end noted and not ready), the failed ones and the empty
+-- slots (a texture the game let go of), then how many of them draw nothing
+local function texture_text(model, R, queue)
+  local list, count = rd("ptr", model + R.textures) or 0, rd("u8", model + R.texture_count) or 0
+  if list == 0 then count = 0 end
+  local waits, failed, empty = {}, 0, 0
+  for i = 0, count - 1 do
+    local texture = rd("ptr", list + i * POINTER_BYTES) or 0
+    if texture == 0 then
+      empty = empty + 1
+    elseif not is_ready(texture, R) then
+      if (rd("u32", texture + R.res_request) or 0) == 0 and (rd("u8", texture + R.res_finished) or 0) ~= 0 then
+        failed = failed + 1
+      else
+        waits[#waits + 1] = resource_text(texture, R, queue)
+      end
+    end
+  end
+  return string.format("textures %d pending %d failed %d empty %d%s", count, #waits, failed, empty,
+    #waits > 0 and " [" .. table.concat(waits, ", ", 1, math.min(#waits, SHOWN)) .. "]" or ""), #waits + failed + empty
+end
+
+-- the set of components the list updates and "listed N skipped S phases P build phases B" of it
+local function component_list(component, R, seen)
+  local ok, list = pcall(VRFW.call_vslot, component, R.mc_list / POINTER_BYTES, "-> ptr")
+  if not ok or type(list) ~= "number" or list == 0 then return {}, "no update list" end
+  if seen[list] == nil then
+    local members, count = {}, 0
+    local at = rd("ptr", list + R.ml_head) or 0
+    while at ~= 0 and count < LIST_GUARD and not members[at] do
+      members[at], count = true, count + 1
+      at = rd("ptr", at + R.mc_next) or 0
+    end
+    seen[list] = {members, string.format("model list: %d components, skipped %s, phases %s, build phases %s", count,
+      tostring(rd("u8", list + R.ml_skipped)), tostring(rd("u8", list + R.ml_phases)),
+      tostring(rd("u8", list + R.ml_build)))}
+  end
+  return seen[list][1], seen[list][2]
+end
+
+-- what keeps one layer instance's setup (0x5552C0) back
+local function layer_wait(object, R, queue, seen)
+  if object == 0 then return "no object yet" end
+  local component, guard = rd("ptr", object + R.components) or 0, 0
+  while component ~= 0 and rd("u32", component + R.comp_name) ~= ANIMATION and guard < PATH_BYTES do
+    component, guard = rd("ptr", component + R.comp_next) or 0, guard + 1
+  end
+  local animation = component ~= 0 and "" or "no CMenuAnimation, "
+  local link = rd("ptr", object + R.model_link) or 0
+  if link == 0 then return animation .. "no model component" end
+  local owner = link - R.mc_link
+  local model = owner + R.mc_model
+  local members, list = component_list(owner, R, seen)
+  local textures, undrawn = texture_text(model, R, queue)
+  local meshes = rd("ptr", model + R.meshes) or 0
+  local first = meshes ~= 0 and rd("ptr", meshes) or 0
+  return string.format("%spack %s (pending %s), skeleton %s (bones %s), %s, meshes %s pending %X first %s, enabled %s "
+    .. "build step %s updated %s", animation, part_text(rd("ptr", model + R.pack), R, queue),
+    tostring(rd("u8", model + R.pack_pending)), part_text(rd("ptr", model + R.skeleton), R, queue),
+    tostring(rd("u16", model + R.bones)), textures, tostring(rd("u8", model + R.mesh_count)),
+    rd("u8", model + R.meshes_pending) or 0, part_text(first, R, queue), tostring(rd("u8", owner + R.mc_enabled)),
+    tostring(rd("u8", owner + R.mc_build)), tostring(members[owner] == true)), list, undrawn
+end
+
+-- CMND_VRFW_MENU_LOAD_STATE(menu crc32) -> one line, or "gone": why the layers of an open menu object are not set up:
+-- its update's fields, the condition that holds it, the resources its load group still loads, what each layer still
+-- loading waits for (equal ones counted), the free/capacity of the engine's registries and lists, and the file
+-- requests. Walks the game's lists: once per finding, never per frame (docs/framework/diagnostics.md «Menu load state»).
+function MenuInput.LoadState(crc)
+  crc = tonumber(crc)
+  if crc == nil then
+    return "no menu named"
+  end
+  local okf, menu = pcall(VRFW.call, "MenuFind", crc % 0x100000000)
+  if not okf or type(menu) ~= "number" or menu == 0 then
+    return "gone"
+  end
+  local L, missing = layout(), nil
+  if LOAD_LAYOUT == nil then
+    LOAD_LAYOUT, missing = VRFW.game.fields(LOAD_NAMES)
+  end
+  local R = LOAD_LAYOUT
+  if L == nil or R == nil then
+    return "no layout in the game profile: " .. tostring(missing)
+  end
+  -- the textures waiting for their load
+  local queue = {}
+  local queue_list = global_value("ptr", "Image.TextureLoadQueue")
+  each_entry(queue_list, R.queued, L, R, function(entry)
+    local texture = rd("ptr", entry + R.queued_texture) or 0
+    if texture ~= 0 then
+      queue[texture] = true
+    end
+  end)
+  -- the menu's load group (0x58B510)
+  local group, total, loading = rd("u32", menu + L.load_group), 0, {}
+  local pairs_list = global_value("ptr", "Menu.ResourcePairs")
+  each_entry(pairs_list, R.pair, L, R, function(entry)
+    local resource = rd("ptr", entry + R.pair_resource) or 0
+    if resource ~= 0 and rd("u32", entry + R.pair_menu) == group then
+      total = total + 1
+      if (rd("u32", resource + R.res_request) or 0) ~= 0 then
+        loading[#loading + 1] = resource_text(resource, R, queue)
+      end
+    end
+  end)
+  -- the layers still loading, the set up ones with a texture that draws nothing and the hide masks; equal ones counted
+  local order, counts, seen, lists, stuck, undrawn = {}, {}, {}, {}, 0, 0
+  local function count(text)
+    if counts[text] == nil then
+      order[#order + 1], counts[text] = text, 0
+    end
+    counts[text] = counts[text] + 1
+  end
+  each_layer(menu, L, function(record)
+    local loading_layer = (rd("u8", record + L.layer_opening) or 0) ~= 0
+    local wait, list, missing_art = layer_wait(rd("ptr", record + L.layer_object) or 0, R, queue, seen)
+    local name, mask = rd("u32", record + L.layer_name) or 0, rd("u32", record + R.layer_mask) or 0
+    if mask ~= 0 then
+      count(string.format("%08X hide mask %X", name, mask))
+    end
+    if loading_layer or (missing_art or 0) > 0 then
+      stuck = stuck + (loading_layer and 1 or 0)
+      undrawn = undrawn + (loading_layer and 0 or 1)
+      count(string.format("%08X %s", name, wait))
+      if list ~= nil and not lists[list] then
+        lists[list] = true
+        lists[#lists + 1] = list
+      end
+    end
+  end)
+  for i, text in ipairs(order) do
+    order[i] = counts[text] .. "x " .. text
+  end
+  local state = rd("u8", menu + L.state)
+  local holds = "nothing read here"
+  if #loading > 0 then
+    holds = "its load group"
+  elseif stuck > 0 then
+    holds = "layers still loading"
+  elseif rd("u8", menu + L.build_only) ~= 0 then
+    holds = "build_only"
+  elseif rd("u8", menu + L.open_held) ~= 0 then
+    holds = "open_held"
+  end
+  local room = {}
+  for i, r in ipairs(REGISTRIES) do
+    room[i] = r[1] .. " " .. list_room(VRFW.game.symbol(r[2]), R)
+  end
+  local motion_lists = VRFW.game.symbol("Animation.Lists")
+  for _, m in ipairs(MOTION_LISTS) do
+    room[#room + 1] = m[1] .. " " .. list_room(motion_lists and motion_lists + R[m[2]], R)
+  end
+  room[#room + 1] = "menu resource pairs " .. list_room(pairs_list, R)
+  room[#room + 1] = "texture queue " .. list_room(queue_list, R)
+  return string.format("state %s build_only %s open_held %s open_phase %s, held by %s; load group %08X: %d of %d loading"
+    .. "%s; layers loading %d, set up without some texture %d: %s; %s; free/capacity: %s; "
+    .. "file requests %s of %s, open files %s of "
+    .. "%s, file cache %s of %s bytes", tostring(state), tostring(rd("u8", menu + L.build_only)),
+    tostring(rd("u8", menu + L.open_held)), tostring(rd("i32", menu + L.open_phase)), holds, group or 0, #loading, total,
+    #loading > 0 and " [" .. table.concat(loading, ", ", 1, math.min(#loading, SHOWN)) .. "]" or "", stuck, undrawn,
+    #order > 0 and table.concat(order, " | ") or "none", #lists > 0 and table.concat(lists, " | ") or "no model list",
+    table.concat(room, ", "), tostring(global_value("u16", "File.RequestPending")),
+    tostring(global_value("u16", "File.RequestCapacity")), tostring(global_value("u32", "File.OpenCount")),
+    tostring(global_value("u16", "File.OpenLimit")), tostring(global_value("u32", "File.CacheUsed")),
+    tostring(global_value("u32", "File.CacheLimit")))
+end
+
 -- TEMP (careerteam, 2026-12-06): CMND_VRFW_TRACE_SUB_WINDOW() -> the sub_window object's state and the gates of its
 -- Step (MenuSubWindow in structs.toml): "params_pending P resources R script S script+8 S8 | <ObjectState>", or
 -- "gone". Read by the team page's sub window trace (Docks/Patches/all/139_sub_window_trace.lua).

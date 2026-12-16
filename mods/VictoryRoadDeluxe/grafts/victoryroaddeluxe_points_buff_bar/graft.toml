@@ -1,10 +1,12 @@
 # Victory Road Deluxe points HUD, aura buff row: hung under the player icon of each aura entry
 # (soccer_team_buff_icon_list_menu), stacked, the PE bar while his miximax runs (menu feed VictoryRoadDeluxe.points_stamina)
 # and the PEG bar while his PEG pool runs (keshin or armour; the SP look for a totem; menu feed VictoryRoadDeluxe.points_pools),
-# each with the icon of its resource (PE, PEG or SP) on its left, icon and bar as wide as the face plate; while the PEG
-# or SP bar shows, the entry's aura ring on the icon's corner is hidden. A pool not running, or its part off (no feed entry
+# each with the icon of its resource (PE, PEG or SP) on its left, icon and bar as wide as the face plate; while the PE,
+# PEG or SP bar shows, the entry's aura ring on the icon's corner is hidden. A pool not running, or its part off (no feed entry
 # for the player), draws nothing. A mode change entry gets the change mode bar (blue wait, red time left) instead of its
-# ring. Layers: mods/VictoryRoadDeluxe/Features/MatchResources/Menus/buff_bar.toml; data: buff_bar.toml
+# ring. An entry's parts are opened and drawn only while the game has its icon open (library FollowCarrier): the match
+# HUD's hide for a cut-in or a scene takes them away until the icon opens again. Layers:
+# mods/VictoryRoadDeluxe/Features/MatchResources/Menus/buff_bar.toml; data: buff_bar.toml
 # and the points HUD looks.
 name = "victoryroaddeluxe_points_buff_bar"
 mod = "VictoryRoadDeluxe"

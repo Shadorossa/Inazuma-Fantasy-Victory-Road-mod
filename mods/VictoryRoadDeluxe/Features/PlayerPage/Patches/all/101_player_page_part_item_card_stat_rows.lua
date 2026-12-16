@@ -24,7 +24,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
       if it == nil or it == 0 then
         return 0
       end
-      local has, v = VRFW.host.command(2207870782 --[[CMND_GET_EQUIP_PARAM]], it, si)
+      local has, v = VRFW.host.command(VRFW.commands.GET_EQUIP_PARAM, it, si)
       return has ~= false and G.signed_stat(v) or 0
     end
 
@@ -160,9 +160,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
             tint = R.colour[c > 0 and "raise" or "lower"]
           end
           if tint ~= nil then
-            VRFW.host.menu_command(855211291 --[[CMND_SET_PRIM_COLOR]], G.NUM, g - 1, G.CHART_NUMBERS.style, tint[1], tint[2], tint[3])
+            VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, G.NUM, g - 1, G.CHART_NUMBERS.style, tint[1], tint[2], tint[3])
           end
-          local prim = Cmd(1927054058 --[[CMND_SEARCH_PRIM_INDEX]], G.NUM, g - 1, G.CHART_NUMBERS.style)
+          local prim = Cmd(VRFW.commands.SEARCH_PRIM_INDEX, G.NUM, g - 1, G.CHART_NUMBERS.style)
           Cmd(VRFW.commands.PRIM_VALUE, G.NUM, g - 1, prim, value)
           Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, g - 1, G.CHART_NUMBERS.style, true)
           G.rowMarkKey[g] = key
@@ -253,7 +253,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
           if v ~= nil and n ~= nil then
             -- The bonus part starts right after the own part.
             local text = Signed(v)
-            local w = tonumber((VRFW.host.menu_command(3549540977 --[[CMND_GET_MENU_TEXT_RECT_SIZE]], IC.layer, 0, st.node, text)))
+            local w = VRFW.text_fold.measure(IC.layer, 0, st.node, text)
             if w == nil or w <= 0 then
               w = #text * st.char_px
             end
@@ -287,7 +287,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
       if key == G.boxKey then
         return
       end
-      local E = IC.effect
+      local FX = IC.effect
       local list, width = {}, 0
       for g = 1, 8 do
         local v = total ~= nil and total[g] or nil
@@ -312,7 +312,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
           -- The plate draws under the icon and the number (the same layer: the draw priority orders them).
           done = Slot(k, x, top, "sprite", {P.atlas, P.sprite, b.w, B.h, under = true}) and done
           done = Slot(k + 1, x + B.pad, top + (B.h - B.overlap - B.icon) / 2, "sprite",
-            {E.atlas, CALC_CRC(string.format(G.CHART_NUMBERS.stats.icon_sprite, b.icon)), B.icon, B.icon}) and done
+            {FX.atlas, CALC_CRC(string.format(G.CHART_NUMBERS.stats.icon_sprite, b.icon)), B.icon, B.icon}) and done
           done = Slot(k + 2, x + B.pad + B.icon + B.gap, top + (B.h - B.overlap) / 2, "text",
             {text = b.text, style = "white", scale = B.text_scale}) and done
           k = k + 3

@@ -5496,16 +5496,16 @@ name = "CMND_ADD_TEMP_CHARA"
 source = ["crc:0xc97f4bbd", "grafts:1"]
 
 [[command]]
+name = "CMND_CHARA_MODEL_CHANGE"
+source = ["crc:0x85179093", "grafts:1"]
+
+[[command]]
 name = "CMND_CHECK_INPUT_CMD"
 source = ["crc:0xfe429d08", "grafts:2"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER"
-source = ["crc:0x4be9c865", "grafts:3"]
-
-[[command]]
-name = "CMND_CLOSE_LAYER_ARRAY"
-source = ["crc:0x8a8491fb", "grafts:1"]
+source = ["crc:0x4be9c865", "grafts:2"]
 
 [[command]]
 name = "CMND_CLOSE_MENU_OBJECT"
@@ -5517,7 +5517,7 @@ source = ["crc:0xe8491b82", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_CHARA_INFO"
-source = ["crc:0xf2048eb0", "grafts:2"]
+source = ["crc:0xf2048eb0", "grafts:3"]
 
 [[command]]
 name = "CMND_GET_CHARA_SERIES_INFO"
@@ -5525,7 +5525,7 @@ source = ["crc:0x39849bba", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_CHRONICLE_CLEAR_STATUS"
-source = ["crc:0xf079de5b", "grafts:4"]
+source = ["crc:0xf079de5b", "grafts:3"]
 
 [[command]]
 name = "CMND_GET_CHRONICLE_LOCK_STATUS"
@@ -5557,7 +5557,7 @@ source = ["crc:0xa8f326bf", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_MENU_TEXT_RECT_SIZE"
-source = ["crc:0xd391b271", "grafts:3"]
+source = ["crc:0xd391b271", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_MESH_POSE"
@@ -5637,15 +5637,19 @@ source = ["crc:0x804acf1a", "grafts:2"]
 
 [[command]]
 name = "CMND_OPEN_MENU_OBJECT"
-source = ["crc:0x19d76302", "grafts:2"]
+source = ["crc:0x19d76302", "grafts:1"]
 
 [[command]]
 name = "CMND_PLAY_ANIME_TYPE"
-source = ["crc:0xe15fd945", "grafts:3"]
+source = ["crc:0xe15fd945", "grafts:4"]
 
 [[command]]
 name = "CMND_SEARCH_PRIM_INDEX"
 source = ["crc:0x72dc82ea", "grafts:3"]
+
+[[command]]
+name = "CMND_SET_CHARA_MODEL_SHADOW"
+source = ["crc:0xfb7e14e3", "grafts:1"]
 
 [[command]]
 name = "CMND_SET_CHRONICLE_CLEAR_STATUS"
@@ -5653,7 +5657,7 @@ source = ["crc:0x70bf13fd", "grafts:2"]
 
 [[command]]
 name = "CMND_SET_CHRONICLE_LOCK_STATUS"
-source = ["crc:0x69ff071e", "grafts:3"]
+source = ["crc:0x69ff071e", "grafts:2"]
 
 [[command]]
 name = "CMND_SET_CURSOR_LOCATOR"
@@ -5685,11 +5689,11 @@ source = ["crc:0x69c9f55c", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_POS"
-source = ["crc:0x52d91057", "grafts:7"]
+source = ["crc:0x52d91057", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
-source = ["crc:0xe13a9cb1", "grafts:7"]
+source = ["crc:0xe13a9cb1", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_LAYER_MODEL_ALPHA"
@@ -5697,7 +5701,7 @@ source = ["crc:0xfc393cac", "grafts:4"]
 
 [[command]]
 name = "CMND_SET_LAYER_VISIBLE"
-source = ["crc:0x2a64b198", "grafts:20"]
+source = ["crc:0x2a64b198", "grafts:19"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_ALPHA"
@@ -5709,7 +5713,7 @@ source = ["crc:0x4096e67e", "grafts:12"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_VISIBLE"
-source = ["crc:0x59b7a7b2", "grafts:6"]
+source = ["crc:0x59b7a7b2", "grafts:7"]
 
 [[command]]
 name = "CMND_SET_MESH_VISIBLE"
@@ -5720,12 +5724,12 @@ name = "CMND_SET_ON_CHANGE_FOCUS_MOUSE"
 source = ["crc:0x838b3427", "grafts:2"]
 
 [[command]]
-name = "CMND_SET_TEMP_BIT_FLAG"
-source = ["crc:0xec4cf346", "grafts:2"]
+name = "CMND_SET_SCN_CHARA_REGIST_TYPE"
+source = ["crc:0x0b234ed5", "grafts:1"]
 
 [[command]]
-name = "CMND_SET_TEMP_BYTE_FLAG"
-source = ["crc:0x27d0a27c", "grafts:1"]
+name = "CMND_SET_TEMP_BIT_FLAG"
+source = ["crc:0xec4cf346", "grafts:1"]
 
 [[command]]
 name = "CMND_SYSTEM_AUTO_SAVE"
@@ -5734,10 +5738,6 @@ source = ["crc:0xdaf88496", "grafts:1"]
 [[command]]
 name = "CMND_TEXT_GET"
 source = ["crc:0xf2d9f802", "grafts:7"]
-
-[[command]]
-name = "CMND_TEXT_LOCALIZE_CONVERT"
-source = ["crc:0x2d798133", "grafts:1"]
 
 [[command]]
 name = "CMND_UPDATE_CHARA_MODEL_POSE"

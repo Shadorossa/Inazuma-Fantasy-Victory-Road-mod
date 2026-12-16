@@ -1,0 +1,105 @@
+type = "VRFW.Game.SpriteRedirect"
+# The 10-tab bands of the shop tab bar (140_shop_tabs.lua): the retail 9-tab bands list_tab_base02 (green) and
+# list_tab_base04 (shop type 2) with their coloured part 40 px longer on each side, the shape of the retail 10-tab band
+# list_tab_base01_02. Built from the player's game files: five pieces of the retail band side by side, the end caps
+# keep their outer ends. Served under the bar's retail atlas.
+
+[[add]]
+id = "shop_tab_bands"
+atlas = "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx"
+own_atlas = "#/menu/20_cmn/vrfw_own/vrfw_shop_tab_bands.g4tx"
+sprites = ["vrfw_list_tab_base02_10", "vrfw_list_tab_base04_10"]
+
+[[add.embed]]
+type = "VRFW.Image"
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/20_cmn/vrfw_own/vrfw_shop_tab_bands.g4tx"
+id = "vrfw_shop_tab_bands"
+size = [1036, 152]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/20_cmn/vrfw_own/vrfw_shop_tab_bands.g4tx"
+id = "vrfw_list_tab_base02_10"
+texture = "vrfw_shop_tab_bands"
+x = 0
+y = 0
+recipe = "vrfw_list_tab_base02_10"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/20_cmn/vrfw_own/vrfw_shop_tab_bands.g4tx"
+id = "vrfw_list_tab_base04_10"
+texture = "vrfw_shop_tab_bands"
+x = 0
+y = 76
+recipe = "vrfw_list_tab_base04_10"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02"
+game = "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx"
+sprite = "list_tab_base02"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02_1"
+from = "list_tab_base02"
+ops = [{ op = "crop", box = [0, 0, 60, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02_2"
+from = "list_tab_base02"
+ops = [{ op = "crop", box = [100, 0, 518, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02_3"
+from = "list_tab_base02"
+ops = [{ op = "crop", box = [478, 0, 558, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02_4"
+from = "list_tab_base02"
+ops = [{ op = "crop", box = [518, 0, 930, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base02_5"
+from = "list_tab_base02"
+ops = [{ op = "crop", box = [970, 0, 1036, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "vrfw_list_tab_base02_10"
+canvas = [1036, 76]
+ops = [{ op = "paste", image = "list_tab_base02_1", at = [0, 0] }, { op = "paste", image = "list_tab_base02_2", at = [60, 0] }, { op = "paste", image = "list_tab_base02_3", at = [478, 0] }, { op = "paste", image = "list_tab_base02_4", at = [558, 0] }, { op = "paste", image = "list_tab_base02_5", at = [970, 0] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04"
+game = "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx"
+sprite = "list_tab_base04"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04_1"
+from = "list_tab_base04"
+ops = [{ op = "crop", box = [0, 0, 60, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04_2"
+from = "list_tab_base04"
+ops = [{ op = "crop", box = [100, 0, 518, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04_3"
+from = "list_tab_base04"
+ops = [{ op = "crop", box = [478, 0, 558, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04_4"
+from = "list_tab_base04"
+ops = [{ op = "crop", box = [518, 0, 930, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "list_tab_base04_5"
+from = "list_tab_base04"
+ops = [{ op = "crop", box = [970, 0, 1036, 76] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "vrfw_list_tab_base04_10"
+canvas = [1036, 76]
+ops = [{ op = "paste", image = "list_tab_base04_1", at = [0, 0] }, { op = "paste", image = "list_tab_base04_2", at = [60, 0] }, { op = "paste", image = "list_tab_base04_3", at = [478, 0] }, { op = "paste", image = "list_tab_base04_4", at = [558, 0] }, { op = "paste", image = "list_tab_base04_5", at = [970, 0] }]

@@ -81,6 +81,8 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "NUM_WINDOW_ITEM", 3694408893)   -- (item, 0, have, false): sent after an amount window opens, as the bag's crate count window does
   rawset(VRFW.commands, "FADE", 609722083)               -- (cover, seconds): the black screen fade, 1 covers and 0 uncovers
   rawset(VRFW.commands, "WHITE_FADE", 4011714927)        -- (cover, seconds): the white screen fade
+  rawset(VRFW.commands, "FADE_IN_ALL", 710521758)        -- (seconds): every fade layer and transition off (nie.exe 0xC84CC0; retail scene_archive_menu after an event)
+  rawset(VRFW.commands, "EVENT_SKIP_SOUND", 155728325)   -- (): the sound of a skipped event (retail event_menu)
   rawset(VRFW.commands, "SET_SPRITE", 558735651)         -- menu (layer, atlas, sprite, mesh, 0, instance): a mesh's sprite
   rawset(VRFW.commands, "TEMP_VALUE_SET", 2565779025)    -- (key, value): sets a temporary value of the running game
   rawset(VRFW.commands, "TEMP_VALUE_GET", 3185911119)    -- (key) -> a temporary value of the running game
@@ -163,6 +165,7 @@ if rawget(VRFW.commands, "SET_FOCUS") == nil then
   rawset(VRFW.commands, "FIRST_DOCK_SET", 4017866835)     -- () -> the team set of the first team dock
   rawset(VRFW.commands, "IS_OPENING_MENU_OBJECT", 667479479) -- (menu object) -> true while it opens
   rawset(VRFW.commands, "MATERIAL_COLOR", 801406373)     -- menu (layer, instance, colour preset of the object, r, g, b)
+  rawset(VRFW.commands, "BASE_PRIM_COLOR", 3648327470)   -- menu (layer, instance, prim) -> r, g, b: the colour the object gives a primitive
   rawset(VRFW.commands, "TEXT_SHADE", 2484004035)        -- menu (layer, instance, text node, shade): greys a text
   rawset(VRFW.commands, "TEXT_COLOUR", 2055142375)       -- menu (layer, instance, text node, on, VRFW.text_colour(0xRRGGBB)): a text's colour; on false = its own
   rawset(VRFW.commands, "LIST_REFRESH", 4114514990)       -- (list) -> redraws the rows on screen
@@ -182,7 +185,7 @@ if rawget(VRFW.commands, "FILL_PLAYER_CARD") == nil then
   rawset(VRFW.commands, "SET_ICON_TEXTURE", 3190452549)  -- menu (layer, instance, mesh, texture slot, crest / icon id, 0 / 1): an icon on a mesh
   rawset(VRFW.commands, "FILL_PLAYER_CARD", 2339877830)  -- menu (layer, instance, chara, true, false, position, 0, level, ...): fills a formation player card
   rawset(VRFW.commands, "FILL_PLAYER_CARD_BY_STATUS", 3837561292) -- menu (layer, instance, status handle, ...): the same card from an owned player
-  rawset(VRFW.commands, "CARD_LOOK_MODE", 2692063727)   -- menu (layer, instance, card part, mode): the look mode of one part of a player card
+  rawset(VRFW.commands, "CARD_EFFECT_PLANE", 2692063727) -- menu (layer, instance, effect, plane, 0, menu): the draw plane of an effect hung on a card (2 = its own, 3 = with the windows)
   rawset(VRFW.commands, "BOARD_NODE_INFO", 4147077179)  -- menu (node index) -> the ability learning board node's fields (layer, position, move, chosen move, category, cost, can learn, learned, locked)
   rawset(VRFW.commands, "FILL_PLAYER_CARD_BY_TABLE", 2329292196)  -- menu (table): the same card from named fields
   rawset(VRFW.commands, "FILL_LEADER_CARD_BY_SOCCER_HANDLE", 1000031904) -- menu (layer, instance, soccer handle, ...): a match team's coach card
@@ -202,6 +205,19 @@ if rawget(VRFW.commands, "FILL_PLAYER_CARD") == nil then
   rawset(VRFW.commands, "CHARA_EDIT_PARTS_DONE", 437368529) -- menu () -> true once UPDATE_CHARA_EDIT_PARTS_PARAM has written the saved editor entry (retail chara_edit_recipe_menu OpenCharaCodeWindow)
   rawset(VRFW.commands, "CHARA_EDIT_CODE", 998518131)    -- menu (edit mode id) -> ok, the avatar code text of the saved editor entry (handler 0xCD9420, docs/formats/avatar-code.md)
   rawset(VRFW.commands, "TEAM_TENSION", 3339985041)      -- (team) -> ok, the team's tension points now (retail soccer_menu_inc UpdateTeamTpRate)
+end
+
+-- Retail commands whose CMND_ names are unknown: the way to the title, the list windows and the menu models.
+if rawget(VRFW.commands, "NEXT_ROOT_MENU") == nil then
+  rawset(VRFW.commands, "NEXT_ROOT_MENU", 3479138216)    -- menu (menu or 0): the root menu of the next state
+  rawset(VRFW.commands, "VS_MENU_STATE", 419468738)      -- (on): the next state is the title's VS menu (retail SetupNextStateVsMenu sends both)
+  rawset(VRFW.commands, "VS_MENU_STATE_2", 1507811093)   -- (on): its second flag
+  rawset(VRFW.commands, "MENUS_SETTLED", 3050482496)     -- menu () -> false while a menu opens or closes
+  rawset(VRFW.commands, "LIST_CHECK", 628044124)         -- (row, on): the check mark of a list window's row
+  rawset(VRFW.commands, "LIST_FOCUS", 3647847018)        -- (row, list locator): the focused row of a list window
+  rawset(VRFW.commands, "MODEL_TURN", 1195674914)        -- menu (layer, instance, on): the right stick turns the model
+  rawset(VRFW.commands, "MODEL_POSE", 2450020144)        -- menu (layer, instance, pose, body type, slot)
+  rawset(VRFW.commands, "GET_NODE_TRANSLATION", 2491463760) -- menu (layer, instance, node) -> x, y: a node's translation
 end
 
 -- OnFunction keys, menu parameters and text ids of the game's menus whose names are not known (VRFW.menu_keys.<NAME>).
@@ -274,7 +290,7 @@ if rawget(VRFW.commands, "FADE_DONE") == nil then
   rawset(VRFW.commands, "ATTACH_CLEAR", 4233535095)      -- menu (layer, instance, false): every attach row of an instance off
   rawset(VRFW.commands, "LAYER_TEXTURE_LOADING", 1277042906) -- menu (layer, instance) -> true while the instance's texture loads (only VRFW.paint reads it)
   rawset(VRFW.commands, "RESOURCES_BUILT", 2787787510)    -- menu (layer, instance) -> true once a retail model or list layer is built: the retail waits read it; it never answers true for a 2D layer a script paints (VRFW.paint.on)
-  rawset(VRFW.commands, "MENU_HIDE", 1670867360)         -- (1, menu): the whole menu is not drawn
+  rawset(VRFW.commands, "MENU_HIDE", 1670867360)         -- (1, menu): the whole menu goes behind the scene, not drawn (3 = with the windows); effects on its cards stay (CARD_EFFECT_PLANE)
   rawset(VRFW.commands, "MENU_SHOW", 3257327861)         -- (menu): the menu is drawn again
   rawset(VRFW.commands, "MENU_SUSPEND", 369172623)       -- (menu or layer group): its input and steps stop while another menu runs
   rawset(VRFW.commands, "MENU_RESUME", 66378409)         -- (menu or layer group): its input and steps run again
@@ -290,6 +306,7 @@ if rawget(VRFW.commands, "FADE_DONE") == nil then
   rawset(VRFW.commands, "ITEM_OF_INVENTORY", 2662166687) -- (inventory handle, 0) -> the item id
   rawset(VRFW.commands, "INVENTORY_OF_SLOT", 128658370)  -- (handle, equipment slot) -> the inventory handle worn there
   rawset(VRFW.commands, "PLATE_SET", 1101551215)         -- menu (param, level, rarity, false): the player page shows that player
+  rawset(VRFW.commands, "MENU_CAMERA_SET", 3496771025)   -- (framing): the shared menu camera takes that row of external_camera_config (made when there is none)
   rawset(VRFW.commands, "CAMERA_EYE", 2225733338)        -- (camera) -> has, x, y, z: the menu camera's eye
   rawset(VRFW.commands, "ITEM_PARAM", 1883585771)        -- (item, field) -> a field of the item: 0 its name, 2 its category
   rawset(VRFW.commands, "TOUCH_ENABLE", 3404096044)      -- menu (layer, instance, touch node, on): a touch box takes pointer clicks

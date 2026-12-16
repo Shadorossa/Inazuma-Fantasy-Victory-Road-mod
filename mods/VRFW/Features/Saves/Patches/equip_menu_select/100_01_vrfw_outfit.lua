@@ -1107,8 +1107,8 @@ do
     local info = GetEquipListItemInfo(VRFW.outfit.TYPE)
     VRFW.outfit.row_bones(i)
     funcLuaMenuCommand(VRFW.outfit.SET_FONT, VRFW.outfit.L_ROW, i, info.itemTextName, info.fontStyle)
-    funcLuaMenuCommand(VRFW.outfit.SET_SKIN, VRFW.outfit.L_ROW, 1676671618, 3264784393, 1536293299, 0, i)
-    funcLuaMenuCommand(VRFW.outfit.SET_SKIN, VRFW.outfit.L_ROW, 1676671618, 1558763435, 3319891473, 0, i)
+    funcLuaMenuCommand(VRFW.outfit.SET_SKIN, VRFW.outfit.L_ROW, VRFW.crc32("#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx"), 3264784393, 1536293299, 0, i)
+    funcLuaMenuCommand(VRFW.outfit.SET_SKIN, VRFW.outfit.L_ROW, VRFW.crc32("#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx"), 1558763435, 3319891473, 0, i)
   end
 
   -- The screen's state for other mods' grafts of equip_menu_select. This patch file owns the script's promoted locals

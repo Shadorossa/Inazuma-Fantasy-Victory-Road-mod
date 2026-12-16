@@ -5,7 +5,7 @@ type = "VRFW.Match.FieldMode"
 # The Kizuna field setup (play mode 3): the save's avatar walks alone (no story party); the map stays loaded after
 # events (Chronicle play mode 4 would unload it); nothing autosaves the stadium as the current place; the party
 # rebuilds of the fade back keep that setup until the board opens. Start, Select and every other field menu go back
-# to the Chronicle board.
+# to the Chronicle board, and so do the exits of the map (VRFW.Map.Walk).
 [[add]]
 id = "route_walk"
 keep_map = true
@@ -13,6 +13,7 @@ play_mode = 3
 walker = "avatar"
 block_autosave = true
 keep_until_board = true
+exit = "board"
 [add.menus]
 main_menu = "board"
 default = "board"

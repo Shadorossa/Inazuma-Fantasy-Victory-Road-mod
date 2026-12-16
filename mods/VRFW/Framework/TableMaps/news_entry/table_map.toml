@@ -1,7 +1,7 @@
 type = "VRFW.Framework.TableMap"
-# Maps [[news_entry]] (Interface/Menus/NewsEntries/**/*.toml) to the game's «Información» banners (post/post_notice_config):
-# one banner background row (the entry's picture), one badge row, one icon row, one banner picture row and one notice row, listed first, shown
-# while the entry's global bit flag is on (docs/framework/news-entry.md).
+# Maps the notices of «Información» (Menus/NewsEntries/**/*.toml) to post/post_notice_config: [[news_entry]] is a new notice
+# (a picture, a badge, an icon, a banner and a notice row, listed first), [[edit]] changes a notice and [[remove]] takes one
+# out of the list (docs/framework/news-entry.md).
 
 # The banner background: the picture `#/menu/220_img/banner_img/<image>.g4tx` (a 664x248 texture the mod builds).
 [[VRFW.Framework.TableMapMap]]
@@ -28,7 +28,7 @@ mode = "append"
 key = "key"
 row_key = { crc32 = "{mod}.news.{key}.badge" }
 [VRFW.Framework.TableMapMap.fields]
-badge = { type = "string", check = "name", default = "badge01" }  # the star sprite `info_banner_<badge>`
+badge = { type = "string", check = "name", default = "badge01" }  # the star sprite `info_banner_<badge>`; none: no star
 [VRFW.Framework.TableMapMap.derive]
 banner_badge_texture_name_crc = { crc32 = "info_banner_{badge}" }
 
@@ -55,10 +55,26 @@ key = "key"
 row_key = { crc32 = "{mod}.news.{key}.picture" }
 [VRFW.Framework.TableMapMap.derive]
 banner_bg_id_crc = { crc32 = "{mod}.news.{key}.background" }
-banner_badge_id_crc = { crc32 = "{mod}.news.{key}.badge" }
+banner_badge_id_crc = { lua = "news_entry.lua:badge" }
 banner_icon_id_crc = { crc32 = "{mod}.news.{key}.icon" }
 
-# The notice: first in the list, shown while `flag` is on; its title on the banner (unless `banner_title = false`) and in the detail window.
+# The lettering over the picture: `#/menu/220_img/banner_img/<LG>/<lettering>.g4tx`, one texture for each language.
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_banner_graphics_text_info"
+mode = "append"
+key = "key"
+when = "lettering"
+row_key = { crc32 = "{mod}.news.{key}.lettering" }
+[VRFW.Framework.TableMapMap.fields]
+lettering = { type = "string", check = "name" }  # the texture's name
+[VRFW.Framework.TableMapMap.derive]
+banner_graphics_text_texture_name_crc = { crc32 = "{lettering}" }
+banner_graphics_text_texture_path_crc = { crc32 = "#/menu/220_img/banner_img/<LG>/{lettering}.g4tx" }
+banner_graphics_text_texture_path = "#/menu/220_img/banner_img/<LG>/{lettering}.g4tx"
+
+# The notice: first in the list, shown while `flag` is on (always without one); its title on the banner (unless
+# `banner_title = false` or it has a `banner` text) and in the detail window.
 # The mods' notices are listed by their `kind`, in the order of `order_rank` (owner 2026-12-10: event days, then mod
 # updates, then event weeks, then the rest); inside a kind the newer one first (a later mod, then a later file), then
 # the file's own order. The list is the same whichever mod is applied last.
@@ -67,7 +83,7 @@ entry = "news_entry"
 table = "post/post_notice_info"
 mode = "append"
 key = "key"
-row_key = { crc32 = "{mod}.news.{key}" }
+row_key = { crc32 = "{mod}.{key}" }  # what the name `<Mod>.Notice.<Key>` stands for
 first = true
 order = "kind"
 order_rank = ["event_day", "update", "event_week", "other"]
@@ -75,32 +91,153 @@ unique = true
 count = "news entries"
 [VRFW.Framework.TableMapMap.fields]
 kind = { type = "string", check = "name", default = "other" }  # event_day (a one-day event), update (a mod's release or update news), event_week (a week-long event), other
-flag = { type = "string", required = true }  # the global bit flag (a VRFW.Framework.Flag the mod declares and sets)
+flag = { type = "string" }  # the global bit flag (a VRFW.Framework.Flag the mod declares and sets)
 flag_no = { column = "flag_no", type = "int", required = true }  # the notice's read mark: a number no other notice uses (docs/framework/news-entry.md §2)
 title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text", required = true }
+body = { text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text", required = true }
+banner = { text = "post_text", text_id = "{mod}.news.{key}.banner", text_field = "text" }
+summary = { text = "post_text", text_id = "{mod}.news.{key}.summary", text_field = "text" }
+footer = { text = "post_text", text_id = "{mod}.news.{key}.footer", text_field = "text" }
 banner_title = { type = "bool", default = true }  # false: the title shows only in the detail window (a picture that carries its own lettering)
 overview_title = { type = "bool", default = false }  # true: the title shows in the banner's two-line overview place, as the game's update news lay it out (with banner_title = false)
-body = { column = "detail_window_main_txt_id_crc", text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text", required = true }
+advance = { type = "bool" }  # true: the notice tells of something to come
+from = { type = "string" }  # when it starts to show, "2026-12-24 18:00" in UTC
+until = { type = "string" }  # when it stops showing, in UTC
+without = { type = "list" }  # what it goes without: banner, summary, footer, title, body, lettering, flag, from, until
 [VRFW.Framework.TableMapMap.derive]
-is_advance_notice = false
 banner_img_id_crc = { crc32 = "{mod}.news.{key}.picture" }
-banner_title_text_id_crc = { lua = "news_entry.lua:banner_title" }
-banner_graphics_text_id_crc = 729228751  # the game's empty text overlay (banner02_0001.g4tx), as its titled notices use
 banner_title_text_font_style_type = 2  # the titled notices' style
-banner_overview_two_line_text_id_crc = { lua = "news_entry.lua:overview_title" }
 banner_overview_two_line_text_font_style_type = 1
-banner_overview_one_line_text_id_crc = 0
 banner_overview_one_line_text_font_style_type = 4
-detail_window_title_txt_id_crc = { crc32 = "{mod}.news.{key}.title" }
 is_use_utc = true
-start_enable_time_0 = 0
-start_enable_time_1 = 0
-start_enable_time_2 = 0
-start_enable_time_3 = 0
-start_enable_time_4 = 0
-end_enable_time_0 = 0
-end_enable_time_1 = 0
-end_enable_time_2 = 0
-end_enable_time_3 = 0
-end_enable_time_4 = 0
-valid_cond = { flag_condition = "{flag}" }
+is_advance_notice = { lua = "news_entry.lua:advance" }
+banner_title_text_id_crc = { lua = "news_entry.lua:banner" }
+banner_overview_two_line_text_id_crc = { lua = "news_entry.lua:summary" }
+banner_overview_one_line_text_id_crc = { lua = "news_entry.lua:footer" }
+detail_window_title_txt_id_crc = { lua = "news_entry.lua:title" }
+detail_window_main_txt_id_crc = { lua = "news_entry.lua:body" }
+banner_graphics_text_id_crc = { lua = "news_entry.lua:lettering" }
+start_enable_time_0 = { lua = "news_entry.lua:from_1" }
+start_enable_time_1 = { lua = "news_entry.lua:from_2" }
+start_enable_time_2 = { lua = "news_entry.lua:from_3" }
+start_enable_time_3 = { lua = "news_entry.lua:from_4" }
+start_enable_time_4 = { lua = "news_entry.lua:from_5" }
+end_enable_time_0 = { lua = "news_entry.lua:until_1" }
+end_enable_time_1 = { lua = "news_entry.lua:until_2" }
+end_enable_time_2 = { lua = "news_entry.lua:until_3" }
+end_enable_time_3 = { lua = "news_entry.lua:until_4" }
+end_enable_time_4 = { lua = "news_entry.lua:until_5" }
+valid_cond = { lua = "news_entry.lua:condition" }
+
+# [[edit]] with an `image`: the new picture's rows, as a new notice's.
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_banner_bg_info"
+mode = "append"
+key = "target"
+when = "image"
+row_key = { crc32 = "{mod}.news.{key}.background" }
+[VRFW.Framework.TableMapMap.fields]
+image = { type = "string", check = "name" }  # the banner texture's name
+[VRFW.Framework.TableMapMap.derive]
+banner_bg_texture_name_crc = { crc32 = "{image}" }
+banner_bg_texture_path_crc = { crc32 = "#/menu/220_img/banner_img/{image}.g4tx" }
+banner_bg_texture_path = "#/menu/220_img/banner_img/{image}.g4tx"
+
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_banner_badge_info"
+mode = "append"
+key = "target"
+when = "image"
+row_key = { crc32 = "{mod}.news.{key}.badge" }
+[VRFW.Framework.TableMapMap.fields]
+badge = { type = "string", check = "name", default = "badge01" }  # the star sprite `info_banner_<badge>`; none: no star
+[VRFW.Framework.TableMapMap.derive]
+banner_badge_texture_name_crc = { crc32 = "info_banner_{badge}" }
+
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_banner_icon_info"
+mode = "append"
+key = "target"
+when = "image"
+row_key = { crc32 = "{mod}.news.{key}.icon" }
+[VRFW.Framework.TableMapMap.fields]
+icon = { type = "string", check = "name", default = "icon01" }  # the icon sprite `info_banner_<icon>`
+[VRFW.Framework.TableMapMap.derive]
+banner_icon_texture_name_crc = { crc32 = "info_banner_{icon}" }
+
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_banner_img_info"
+mode = "append"
+key = "target"
+when = "image"
+row_key = { crc32 = "{mod}.news.{key}.picture" }
+[VRFW.Framework.TableMapMap.derive]
+banner_bg_id_crc = { crc32 = "{mod}.news.{key}.background" }
+banner_badge_id_crc = { lua = "news_entry.lua:badge" }
+banner_icon_id_crc = { crc32 = "{mod}.news.{key}.icon" }
+
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_banner_graphics_text_info"
+mode = "append"
+key = "target"
+when = "lettering"
+row_key = { crc32 = "{mod}.news.{key}.lettering" }
+[VRFW.Framework.TableMapMap.fields]
+lettering = { type = "string", check = "name" }  # the texture's name
+[VRFW.Framework.TableMapMap.derive]
+banner_graphics_text_texture_name_crc = { crc32 = "{lettering}" }
+banner_graphics_text_texture_path_crc = { crc32 = "#/menu/220_img/banner_img/<LG>/{lettering}.g4tx" }
+banner_graphics_text_texture_path = "#/menu/220_img/banner_img/<LG>/{lettering}.g4tx"
+
+# [[edit]]: the cells the entry gives; the notice keeps the others.
+[[VRFW.Framework.TableMapMap]]
+entry = "edit"
+table = "post/post_notice_info"
+mode = "edit"
+key = "target"
+count = "news edits"
+[VRFW.Framework.TableMapMap.fields]
+flag = { type = "string" }
+title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text" }
+body = { text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text" }
+banner = { text = "post_text", text_id = "{mod}.news.{key}.banner", text_field = "text" }
+summary = { text = "post_text", text_id = "{mod}.news.{key}.summary", text_field = "text" }
+footer = { text = "post_text", text_id = "{mod}.news.{key}.footer", text_field = "text" }
+advance = { type = "bool" }  # true: the notice tells of something to come
+from = { type = "string" }  # when it starts to show, "2026-12-24 18:00" in UTC
+until = { type = "string" }  # when it stops showing, in UTC
+without = { type = "list" }  # what it goes without: banner, summary, footer, title, body, lettering, flag, from, until
+shown = { type = "bool" }  # true: the notice stays in the list although another mod takes it out (news_entry.rs)
+[VRFW.Framework.TableMapMap.derive]
+banner_img_id_crc = { lua = "news_entry.lua:picture" }
+is_advance_notice = { lua = "news_entry.lua:advance" }
+banner_title_text_id_crc = { lua = "news_entry.lua:banner" }
+banner_overview_two_line_text_id_crc = { lua = "news_entry.lua:summary" }
+banner_overview_one_line_text_id_crc = { lua = "news_entry.lua:footer" }
+detail_window_title_txt_id_crc = { lua = "news_entry.lua:title" }
+detail_window_main_txt_id_crc = { lua = "news_entry.lua:body" }
+banner_graphics_text_id_crc = { lua = "news_entry.lua:lettering" }
+start_enable_time_0 = { lua = "news_entry.lua:from_1" }
+start_enable_time_1 = { lua = "news_entry.lua:from_2" }
+start_enable_time_2 = { lua = "news_entry.lua:from_3" }
+start_enable_time_3 = { lua = "news_entry.lua:from_4" }
+start_enable_time_4 = { lua = "news_entry.lua:from_5" }
+end_enable_time_0 = { lua = "news_entry.lua:until_1" }
+end_enable_time_1 = { lua = "news_entry.lua:until_2" }
+end_enable_time_2 = { lua = "news_entry.lua:until_3" }
+end_enable_time_3 = { lua = "news_entry.lua:until_4" }
+end_enable_time_4 = { lua = "news_entry.lua:until_5" }
+valid_cond = { lua = "news_entry.lua:condition" }
+
+# [[remove]]: the notice leaves the list.
+[[VRFW.Framework.TableMapMap]]
+entry = "remove"
+table = "post/post_notice_info"
+mode = "remove"
+key = "target"
+count = "news removed"

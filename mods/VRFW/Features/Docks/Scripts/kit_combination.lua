@@ -38,6 +38,8 @@ local TABLE = "KitCombination"
 
 -- The most designs a slot keeps, and the most characters of a design's name.
 local MAX_DESIGNS, MAX_NAME = 50, 24
+-- options.toml [config.kit_combination] worn: false = the saved combinations and designs are kept but not worn
+local WORN = VRFW.config("kit_combination.worn", true) ~= false
 
 local ROSTER_SIGNAL = "script:signal:VRFW.team_roster"
 
@@ -213,9 +215,11 @@ local function kits_of(d)
   return c
 end
 
--- The combination the players of team set `set` wear now: the preview's, else the saved one or its design's; nil = none.
+-- The combination the players of team set `set` wear now: the preview's, else the saved one or its design's (none
+-- while they are not worn, WORN); nil = none.
 local function shown(set)
   if preview ~= nil and preview.set == set then return preview.combination end
+  if not WORN then return nil end
   local f = STORE:get()
   local worn = type(f) == "table" and f.sets[set_key(set)] or nil
   if worn == nil or worn.design == nil then return worn end
@@ -231,7 +235,7 @@ local function wear_colours(set)
     VRFW.kit_colours.wear(preview.looks)
     return
   end
-  local f = set >= 0 and STORE:get() or nil
+  local f = WORN and set >= 0 and STORE:get() or nil
   local worn = type(f) == "table" and f.sets[set_key(set)] or nil
   local d = worn ~= nil and worn.design ~= nil and find_design(f, worn.design) or nil
   if d == nil then
@@ -266,6 +270,14 @@ local function publish(why)
   end
   local text = ""
   if #words > 0 then text = string.format("%s:%s:%s", set_key(set), combination_text(c), table.concat(words, ",")) end
+  if why == "match start" then
+    -- what the match dresses, said at every match (the line below only follows a change)
+    local f = set >= 0 and STORE:get() or nil
+    local worn = type(f) == "table" and f.sets[set_key(set)] or nil
+    info(string.format("match start: team set %d (-1 = none in use), %s, kits %s, %d player(s) listed", set,
+      (worn == nil or not WORN) and "its own kit" or worn.design ~= nil and ("design " .. tostring(worn.design)) or "a combination",
+      c ~= nil and combination_text(c) or "-", #words))
+  end
   if text == published then return end
   local ok, e = pcall(VRFW.native.table_replace, TABLE, nil, entries)
   if not ok then
@@ -364,8 +376,16 @@ end
 --- CMND_VRFW_KIT_SECTIONS (kit, look) -> the sections a player can colour of the kit in look 1 to 4 (home player, home
 --- keeper, away player, away keeper): { { id, name, colour } }, empty for a kit without a palette; nil while they are
 --- read (the menu feed "VRFW.kit_sections" tells when they are there).
+local refused_sections = {}
 function KitCombination.Sections(kit, look)
-  if kit_of(kit) == nil or LOOKS[look] == nil then return {} end
+  if kit_of(kit) == nil or LOOKS[look] == nil then
+    local key = tostring(kit) .. "/" .. tostring(look)
+    if not refused_sections[key] then
+      refused_sections[key] = true
+      warn(string.format("sections of kit %s, look %s: not a kit id and a look 1-4: none", tostring(kit), tostring(look)))
+    end
+    return {}
+  end
   return VRFW.kit_colours.sections(kit, look)
 end
 
@@ -450,6 +470,55 @@ function KitCombination.WearDesign(set, id)
   if type(set) ~= "number" or set < 0 or type(f) ~= "table" or find_design(f, id) == nil then return false end
   f.sets[set_key(set)] = { design = id }
   return keep_designs(f, string.format("%d worn by team set %s", id, set_key(set)))
+end
+
+--- The design team set `set` wears, for a team file (mod.toml [exports] functions; docs/framework/share-files.md «Team
+--- files»): { name, looks = { [look] = { kit, colours } } } (colours nil = the kit's own); nil when it wears none.
+function KitCombination.WornDesign(set)
+  local f = STORE:get()
+  local worn = type(set) == "number" and type(f) == "table" and f.sets[set_key(set)] or nil
+  local d = worn ~= nil and worn.design ~= nil and find_design(f, worn.design) or nil
+  if d == nil then return nil end
+  return { name = d.name, looks = d.looks }
+end
+
+-- True when designs `a` and `b` have the same kits in the same colours.
+local function same_looks(a, b)
+  for _, look in ipairs(LOOKS) do
+    local x, y = a.looks[look], b.looks[look]
+    if x.kit ~= y.kit or x.colours ~= y.colours then return false end
+  end
+  return true
+end
+
+--- A team file's design put on team set `set` (its import; mod.toml [exports] functions): `design` as
+--- KitCombination.WornDesign answers it, its kits as this game's ids. The slot's design with the same kits and colours
+--- is worn when there is one, else the design is added. true; false, why and what the player is told: "missing" (a kit
+--- of the design is not in this game), "full" (the slot has MAX_DESIGNS designs) or nil (nothing for him).
+function KitCombination.WearFileDesign(set, design)
+  local f = STORE:get()
+  if type(set) ~= "number" or set < 0 or type(f) ~= "table" then return false, "no team set or no save document" end
+  local want = design_of({ id = f.last_design + 1, name = type(design) == "table" and design.name,
+    looks = type(design) == "table" and design.looks })
+  if want == nil then return false, "not a design, or one of its kits is not in this game", "missing" end
+  local worn = nil
+  for _, d in ipairs(f.designs) do
+    if same_looks(d, want) then
+      worn = d
+      break
+    end
+  end
+  if worn == nil then
+    if #f.designs >= MAX_DESIGNS then return false, string.format("the slot has %d designs already", MAX_DESIGNS), "full" end
+    f.designs[#f.designs + 1] = want
+    f.last_design = want.id
+    worn = want
+  end
+  f.sets[set_key(set)] = { design = worn.id }
+  if not keep_designs(f, string.format("%d «%s» worn by team set %s from a team file", worn.id, worn.name, set_key(set))) then
+    return false, "the save document was not written"
+  end
+  return true
 end
 
 VRFW.on(ROSTER_SIGNAL, function()

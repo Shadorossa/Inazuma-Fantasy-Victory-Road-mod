@@ -7,7 +7,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
   local G, IC, C, Exists, Opened, Ready, PlayerPageWrap, Cmd, Pack = E.G, E.IC, E.C, E.Exists, E.Opened, E.Ready, E.PlayerPageWrap, E.Cmd, E.Pack
 -- Player page block (player_page.lua): the item card's added layers, the body, the icon instances and the pager.
-    G.EQ_ICON = 2410657334 --[[victoryroaddeluxe_item_card_icons]]
+    G.EQ_ICON = VRFW.name_ids.victoryroaddeluxe_item_card_icons
     table.insert(G.HOST_LAYERS, G.EQ_ICON)
     G.icReady = {}
     G.icLook = {}                                          -- layer:instance -> the look IconSlot last sent (LookKey)
@@ -18,7 +18,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       if key == nil then
         return nil
       end
-      local r, g, b = VRFW.host.command(1215391656 --[[CMND_VRFW_THEME_COLOR]], key)
+      local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, key)
       if type(r) ~= "number" or type(g) ~= "number" or type(b) ~= "number" then
         return nil
       end
@@ -29,13 +29,13 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       return l .. ":" .. k
     end
 
-    G.EQ_ICON_MESHES = {2511236049 --[[_win_item01]], 2885220123 --[[_win_item_base01]], 303536660 --[[_icon_item_dmy01]], 2334051246 --[[_icon_item_dmy02]],
-      2203859798 --[[_icon_position_dmy01]], 441805548 --[[_icon_position_dmy02]], 1202991162 --[[_base_equip01]], 1139638886 --[[_gtxt_equip01]],
-      1087832946 --[[_num_equip_dmy01]], 1228576956 --[[_base_have01]], 2037408502 --[[_icon_have01]], 132349475 --[[_num_have_dmy01]], 2634282032 --[[_item_chr_base01]],
-      2787359195 --[[_item_chr_dmy01]]}
-    G.EQ_ICON_TEXTS = {456522680 --[[_text_item01]], 3138144965 --[[_text_parameter01]]}
-    G.EQ_ICON_PRIMS = {3974820126 --[[num_equip01]], 3334923667 --[[num_have01]]}           -- the card's E / stock numbers
-    local M_SLOT, M_ITEM = 2885220123 --[[_win_item_base01]], 303536660 --[[_icon_item_dmy01]]
+    G.EQ_ICON_MESHES = {VRFW.name_ids._win_item01, VRFW.name_ids._win_item_base01, VRFW.name_ids._icon_item_dmy01, VRFW.name_ids._icon_item_dmy02,
+      VRFW.name_ids._icon_position_dmy01, VRFW.name_ids._icon_position_dmy02, VRFW.name_ids._base_equip01, VRFW.name_ids._gtxt_equip01,
+      VRFW.name_ids._num_equip_dmy01, VRFW.name_ids._base_have01, VRFW.name_ids._icon_have01, VRFW.name_ids._num_have_dmy01, VRFW.name_ids._item_chr_base01,
+      VRFW.name_ids._item_chr_dmy01}
+    G.EQ_ICON_TEXTS = {VRFW.name_ids._text_item01, VRFW.name_ids._text_parameter01}
+    G.EQ_ICON_PRIMS = {VRFW.name_ids.num_equip01, VRFW.name_ids.num_have01}           -- the card's E / stock numbers
+    local M_SLOT, M_ITEM = VRFW.name_ids._win_item_base01, VRFW.name_ids._icon_item_dmy01
 
     -- One text for what IconSlot sends: the same text means the instance already wears that look.
     local function LookKey(x, y, kind, value, worn, scale, prio)
@@ -89,15 +89,15 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       for _, t in ipairs(G.EQ_ICON_TEXTS) do
         Cmd(C.TEXT_VIS, L, t, false, k)
       end
-      local E = IC.effect
-      local under, over = E.prio_under, E.prio_over
+      local FX = IC.effect
+      local under, over = FX.prio_under, FX.prio_over
       if G.icPrioBase ~= nil then
         under, over = G.icPrioBase + 2, G.icPrioBase + 4
       end
-      Cmd(1491630496 --[[CMND_SET_DRAW_PRIORITY]], L, k, (type(value) == "table" and value.under) and under or over, true)
+      Cmd(VRFW.commands.SET_DRAW_PRIORITY, L, k, (type(value) == "table" and value.under) and under or over, true)
       if kind == "text" then
         -- The text centred vertically on y.
-        local st = E.styles[value.style] or E.styles.white
+        local st = FX.styles[value.style] or FX.styles.white
         local sc = value.scale or 1
         Cmd(C.SCALE, L, sc, sc, 1, k)
         local top = y - st.box_h * sc / 2 + (st.dy or 0) * sc
@@ -137,7 +137,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
         Cmd(C.MESH, L, M_SLOT, true, k)
       else
         local n = S.size * scale
-        VRFW.host.menu_command(IC.commands.item_icon, L, k, M_ITEM, 1875672568 --[[icon_item_dmy01]], value)
+        VRFW.host.menu_command(IC.commands.item_icon, L, k, M_ITEM, VRFW.name_ids.icon_item_dmy01, value)
         Cmd(C.NODE_POS, L, k, M_ITEM, 0, 0)
         Cmd(C.NODE_POS, L, k, M_ITEM, 1, 0)
         Cmd(C.NODE_SCALE, L, k, M_ITEM, n, n)
@@ -149,9 +149,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
     G.item_card_icon_slot = IconSlot
 
     -- The pager's layers: the page dots and, on the item-only screens, the page guide pill.
-    G.EQ_DOTS = 4093788019 --[[victoryroaddeluxe_item_card_dots]]
+    G.EQ_DOTS = VRFW.name_ids.victoryroaddeluxe_item_card_dots
     table.insert(G.HOST_LAYERS, G.EQ_DOTS)
-    G.EQ_YPAGE = 3860335914 --[[victoryroaddeluxe_item_card_page_guide]]
+    G.EQ_YPAGE = VRFW.name_ids.victoryroaddeluxe_item_card_page_guide
     if IC.pager ~= nil and IC.pager.style == "ycycle" then
       table.insert(G.HOST_LAYERS, G.EQ_YPAGE)
     end
@@ -190,7 +190,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       if placed and IC.pager.pill_shift ~= nil then
         Cmd(C.POS, G.EQ_YPAGE, IC.pager.pill_shift[1], IC.pager.pill_shift[2], 0, 0)
         if G.icPrioBase ~= nil then
-          Cmd(1491630496 --[[CMND_SET_DRAW_PRIORITY]], G.EQ_YPAGE, 0, G.icPrioBase + 6, true)
+          Cmd(VRFW.commands.SET_DRAW_PRIORITY, G.EQ_YPAGE, 0, G.icPrioBase + 6, true)
         end
       end
       return placed
@@ -280,9 +280,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       return done
     end
 
-    -- The width in px of `text` in the card's bonus box (CMND_GET_MENU_TEXT_RECT_SIZE), nil without an answer.
+    -- The width in px of `text` in the card's bonus box (VRFW.text_fold.measure), nil without an answer.
     function G.item_card_text_width(text)
-      local w = tonumber((VRFW.host.menu_command(3549540977 --[[CMND_GET_MENU_TEXT_RECT_SIZE]], IC.layer, 0, 3138144965 --[[_text_parameter01]], text)))
+      local w = VRFW.text_fold.measure(IC.layer, 0, VRFW.name_ids._text_parameter01, text)
       return (w ~= nil and w > 0) and w or nil
     end
 end

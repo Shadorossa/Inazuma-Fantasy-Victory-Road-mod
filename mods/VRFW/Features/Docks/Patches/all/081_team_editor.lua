@@ -38,9 +38,9 @@ if VRFW.team_editor == nil then
     TOP = VRFW.name_ids.soccer_top_menu,
     SCREEN_TOP = 91676902,
     -- the top menus that give the dock its background (the list of the retail SetActiveDockBackground)
-    SCREEN_TOPS = { 3902542018, 91676902, 811496143, 3653404168, 1385239856, 1917973090 },
+    SCREEN_TOPS = { VRFW.name_ids.chronicle_mode_top_menu, VRFW.name_ids.team_dock_common_top_menu, VRFW.name_ids.soccer_top_menu, VRFW.name_ids.kizuna_town_mainmenu, VRFW.name_ids.kizuna_town_top_menu, VRFW.name_ids.victory_road_top_menu },
     -- mainmenu90_00_background, mainmenu90_01_header: a host's own, hidden under SCREEN_TOP
-    HOST_CHROME = { 367379312, 575058101 },
+    HOST_CHROME = { VRFW.name_ids.mainmenu90_00_background, VRFW.name_ids.mainmenu90_01_header },
     MENU_HIDE = VRFW.commands.MENU_HIDE,
     MENU_SHOW = VRFW.commands.MENU_SHOW,          -- (menu): drawn again
     BANK = 16,
@@ -87,7 +87,7 @@ if VRFW.team_editor == nil then
     STATUS = VRFW.commands.CHARA_STATUS,             -- (handle, 4) -> chara_param
     KIND_TEST = 1,                   -- session kind: image + discarded saves only
     END_RESTORE = 0, END_RELOADED = 3,
-    FORMATION = VRFW.name_ids.team_dock_formation_menu,           -- team_dock_formation_menu (the dock's own child)
+    FORMATION = VRFW.name_ids.soccer_formation_menu,   -- the dock's lineup screen (its script: team_dock_formation_menu)
     OPEN_WAIT = 300,                 -- frames for the dock to come up
     JOB_WAIT = 600,                  -- frames for a load job of the in-place reload
   }
@@ -655,10 +655,10 @@ if VRFW.team_editor == nil then
   end
 
   local SWAP_CHECKS = {
-    [1730898405] = true,
+    [VRFW.commands.TEAM_PLACE_CHECK] = true,
     [99793139] = true,               -- the same check of the other swap kind
   }
-  local GUIDE_COLUMNS, GUIDE_INPUTS = 2209673388, 452337289   -- the guide's columns, then its input commands
+  local GUIDE_COLUMNS, GUIDE_INPUTS = 2209673388, VRFW.commands.GUIDE_KEYS   -- the guide's columns, then its input commands
   local CMD_ENTER = 1981080283                                -- the guide's Accept input
   --- Internal: Sets the team editor view-only; answers whether it applied.
   function E.view_only(spec)

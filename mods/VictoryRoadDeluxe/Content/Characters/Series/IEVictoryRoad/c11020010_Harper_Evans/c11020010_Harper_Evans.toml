@@ -1,0 +1,47 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Harper_Evans@Victory_Road"
+tags = ["captain", "striker"]
+
+[edit.model]
+colours = { hair = "#56392E", face = "#FDC0A1", iris = "#2C1A10", skin = "#FDC0A1" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Unify" = 1,
+  "VR.Technique.Meteoric_Fire_Tornado" = 13,
+  "VR.Technique.Inazuma_Break" = 30,
+  "VR.Technique.Scorching_Tackle" = 38,
+}
+spirit = { "VR.Keshin.Victory_Genie" = 43 }
+
+[edit.passive]
+name = {
+  en = "Spark of a New Beginning",
+  es = "Chispa de un nuevo comienzo",
+  fr = "Étincelle d'un nouveau départ",
+  de = "Funke eines Neuanfangs",
+  it = "Scintilla di un nuovo inizio",
+  pt = "Faísca de um novo começo",
+  ja = "新たな始まりの火花",
+  zh_hans = "新开始的火花",
+  zh_hant = "新開始的火花",
+}
+effects = { shot_power = "+5%", on = { event = "VR.Event.Goal", by = "raimon_rosters" }, stack = { max = 3, per = "half" } }
+
+[edit.cards.main.param]
+growth_pattern = "specialist"
+stats = { kick = 354, control = 240, technique = 238, pressure = 196, physical = 217, intelligence = 216, agility = 176, stamina = 165 }
+
+[edit.cards.main.skills]
+spirit = { "VR.Keshin.Victory_Genie" = 20 }
+
+[edit.cards.hero7.param]
+stats = { stamina = 170 }
+
+[edit.cards.hero5.param]
+stats = { stamina = 153 }
+
+[edit.cards.fabled.param]
+stats = { stamina = 215 }

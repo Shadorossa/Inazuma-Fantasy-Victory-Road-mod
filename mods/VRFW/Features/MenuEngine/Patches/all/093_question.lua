@@ -162,13 +162,11 @@ if VRFW.question == nil then
           coroutine.yield()
         end
         if cancelled == true or VRFW.param.has(Q.CANCELLED) then
-          VRFW.param.clear(Q.CANCELLED)
           return -1
         end
         return chosen
       end
       if up and (cancelled == true or (gone and not busy)) then
-        VRFW.param.clear(Q.CANCELLED)
         return -1
       end
       if not up and f > Q.UP_WAIT then
@@ -192,7 +190,7 @@ if VRFW.question == nil then
   end
 
   -- show_window with opts.buttons = {first, second} as the buttons' texts (nil keeps that button's game text), the
-  -- texts and the window type cleared once the window is gone (no later window is taken for this one)
+  -- texts, the window type and the Back mark cleared once the window is gone (no later window is taken for this one)
   local function show(text, kind, opts, wrapped)
     local labels = opts ~= nil and opts.buttons or nil
     if labels ~= nil then
@@ -209,6 +207,7 @@ if VRFW.question == nil then
       end
     end
     VRFW.param.clear(Q.WINDOW_TYPE)
+    VRFW.param.clear(Q.CANCELLED)
     return chosen
   end
 
@@ -239,6 +238,22 @@ if VRFW.question == nil then
     return "<VRFW_ICON" .. tostring(n) .. ">"
   end
 
+  --- VRFW.question.tiles_line(values, at, line[, lines, opts]): the overlay line of a pick message that draws the choice tiles: one tile per whole number of `values` (at most [config.pick_overlay] tile_count) on the game's move plate end, tile `at` in the game's focus frame, the row centred on the message's lines `line` .. `line + lines - 1` (counted after the overlay line; the message leaves them blank for the row). opts.cubes: per tile, how many of the game's tension squares go under it (whole numbers; one row under the tile). opts.shoulder: the L1 / R1 key glyphs left and right of the row (a pick with keys = "shoulder").
+  function Q.tiles_line(values, at, line, lines, opts)
+    opts = opts or {}
+    local fields = {}
+    for index, value in ipairs(values) do
+      fields[#fields + 1] = "tile" .. index .. "=" .. string.format("%d", value)
+      local cubes = opts.cubes ~= nil and tonumber(opts.cubes[index]) or nil
+      if cubes ~= nil then
+        fields[#fields + 1] = "cubes" .. index .. "=" .. string.format("%d", math.max(0, cubes))
+      end
+    end
+    fields[#fields + 1] = string.format("tile_at=%d;tile_line=%d;tile_lines=%d;tile_keys=%d", at, line, lines or 1,
+      opts.shoulder and 1 or 0)
+    return Q.OVERLAY_MARK .. table.concat(fields, ";")
+  end
+
   --- VRFW.question.pick_mark([keys]): the first line of a pick window's text, naming the key set that steps it: `keys` ("arrows", the default, "shoulder" or "vertical"); the window reads the key set from the mark.
   function Q.pick_mark(keys)
     if keys == nil or keys == "arrows" then
@@ -248,6 +263,8 @@ if VRFW.question == nil then
   end
   -- The menu parameter that holds the shown message of a pick window (1-based), shared with the general window.
   Q.PICK_PARAM = "VRFW.question.pick"
+  --- Internal: the menu parameter that tells the pick window to hide its yes / no buttons (VRFW.question.pick opts.plain).
+  Q.PICK_PLAIN_PARAM = "VRFW.question.pick_plain"
 
   -- The general window holds its text in a 4096-byte field (nie.exe 0x1085520 copies 0x1000 bytes to the window's +0x240,
   -- the text SetupGeneralWindow is called with): a longer text is cut. Every message of a pick window travels in that
@@ -405,7 +422,7 @@ if VRFW.question == nil then
     return texts, mode
   end
 
-  --- VRFW.question.pick(texts[, chosen, opts]): a yes / no window showing one of `texts`, changed with the step keys (left / right, L1 / R1 with opts.keys = "shoulder", Up / Down with "vertical"), the wheel or a click beside the message; starts on `chosen` (default 1). Returns the shown index for yes, nil for no. Call only from OnInit, Step or another callback.
+  --- VRFW.question.pick(texts[, chosen, opts]): a yes / no window showing one of `texts`, changed with the step keys (left / right, L1 / R1 with opts.keys = "shoulder", Up / Down with "vertical"), the wheel or a click beside the message; starts on `chosen` (default 1). opts.plain: the yes / no buttons stay hidden and either of them picks, so Accept always picks and only Back closes without a pick (for a message whose own key line names both). Returns the shown index for yes, nil for no. Call only from OnInit, Step or another callback.
   function Q.pick(texts, chosen, opts)
     local count = #texts
     if count == 0 then return nil end
@@ -418,10 +435,14 @@ if VRFW.question == nil then
         Q.WINDOW_TEXT_BYTES, ": the window cuts it")
     end
     VRFW.param.replace(Q.PICK_PARAM, chosen)
+    VRFW.param.replace(Q.PICK_PLAIN_PARAM, opts ~= nil and opts.plain and 1 or 0)
     local answer = show(packed, 2, opts, true)
+    local plain = VRFW.param.take(Q.PICK_PLAIN_PARAM) == 1
     local shown = tonumber(VRFW.param.take(Q.PICK_PARAM)) or chosen
-    log("picked", answer == 0 and shown or "none", "of", count)
-    if answer ~= 0 or shown < 1 or shown > count then return nil end
+    -- a plain pick shows no buttons: Accept on the second one (1) is a yes too. Back is never a button (-1).
+    local accepted = answer == 0 or (plain and answer == 1)
+    log("picked", accepted and shown or "none", "of", count, "answer", tostring(answer))
+    if not accepted or shown < 1 or shown > count then return nil end
     return math.floor(shown)
   end
 

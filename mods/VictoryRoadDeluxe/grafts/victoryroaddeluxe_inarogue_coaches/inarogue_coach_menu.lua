@@ -45,7 +45,7 @@ local C = {
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
 }
 local CUR = @crc:cursor@
-local FN = {UP = 2864407055, DOWN = 1347867430, LEFT = 919512181, RIGHT = 3615535246}
+local FN = {UP = @crc:rogue_map_up@, DOWN = @crc:rogue_map_down@, LEFT = @crc:rogue_map_left@, RIGHT = @crc:rogue_map_right@}
 local K_ENTER = @crc:CMD_ENTER@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 local SE_NG = SE_BACK
@@ -148,7 +148,7 @@ end
 
 local function UpdateTitle()
   funcLuaMenuCommand(C.TEXT, L_HEADER, @crc:_text_sub_title02@, Text(TXT.TITLE), 0)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, VRFW.crc32("#/menu/220_img/rogue/rogue_mode.g4tx"), @crc:rogue_mode_plate@ --[[INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
 end
 
 --@lib victoryroaddeluxe_inarogue_screen.lua#ButtonGuide

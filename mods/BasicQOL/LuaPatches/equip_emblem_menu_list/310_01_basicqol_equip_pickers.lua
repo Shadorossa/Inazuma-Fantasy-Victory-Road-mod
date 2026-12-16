@@ -27,6 +27,20 @@ function Pickers.rules(own)
   return rules
 end
 
+--- The items of picker `kind` ("kit", "emblem") the player does not have yet show as dimmed tiles (VRFW.equip_grid
+--- rules.missing): the picker's album is handed to VRFW once (Scripts/picker_album.lua); before the retail OnInit.
+function Pickers.ask_album(kind)
+  VRFW.host.command(2048755599, kind)
+end
+
+--- The retail screen (its UpdateItemEquipMenu, `retail`) lets go of the item it holds, for a tile of an item the player
+--- does not have yet. Its call with no item means an empty list and shows the list's empty mark (the big folder behind
+--- the grid): hidden again at once, the list is not empty.
+function Pickers.release_item(retail)
+  retail(0)
+  VRFW.host.menu_command(711242136, 3082153440, 0, false)
+end
+
 --- The dock the screen equips (0 when the parameter is not set); read before the retail OnInit.
 function Pickers.dock()
   if VRFW.host.command(VRFW.commands.PARAM_HAS, VRFW.menu_keys.LINEUP_TEAM_SET) then
@@ -89,6 +103,8 @@ Emblem.RULES = BasicQOL.equip_pickers.rules({
   -- A tile's emblem is asked for again only when its emblem changes: the engine applies it once its texture is in, and
   -- every tile asked again every frame (owner log 2026-12-05: ~27,000 traced emblem requests).
   keep_icons = true,
+  -- The emblems the player does not have yet are tiles too, dimmed at their place (Scripts/picker_album.lua).
+  missing = "emblem",
 })
 
 function Emblem.RULES.draw_icon(layer, instance, emblem)
@@ -101,8 +117,9 @@ function Emblem.RULES.is_worn(emblem)
 end
 
 Emblem.screen = VRFW.equip_grid.attach(Emblem.OWNER, Emblem.RULES, function()
+  BasicQOL.equip_pickers.ask_album(Emblem.RULES.missing)
   Emblem.dock = BasicQOL.equip_pickers.dock()
-  Emblem.line = nil
+  Emblem.line, Emblem.missing_focus = nil, nil
 end)
 
 local function menu_command(...)
@@ -198,7 +215,12 @@ function Emblem.update_line(handle)
   -- the same emblem is named again in another tab: a mod's tab may give it other names
   if handle ~= line.focused or picker.current ~= line.named_tab then
     line.focused, line.named_tab = handle, picker.current
-    local emblem = handle ~= 0 and VRFW.host.command(VRFW.equip_grid.C.ITEM_ID, handle, 0) or 0
+    local emblem = picker:item_of(handle)
+    if picker:missing_item(handle) ~= nil then
+      -- an emblem the player does not have yet: the retail code drew none, its icon is drawn here
+      menu_command(Emblem.C.VISIBLE, Emblem.INFO, Emblem.FOCUSED, true)
+      menu_command(Emblem.C.EMBLEM, Emblem.INFO, Emblem.FOCUSED, Emblem.ICON_MESH, Emblem.ICON_SLOT, emblem, 1)
+    end
     if emblem ~= 0 then
       local team, series = names_of(emblem, picker.current)
       menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.NAME_TEXT, team, Emblem.FOCUSED)
@@ -219,7 +241,8 @@ function Emblem.update_line(handle)
     menu_command(Emblem.C.EMBLEM, Emblem.INFO, Emblem.WORN, Emblem.ICON_MESH, Emblem.ICON_SLOT, worn, 1)
     menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.NAME_TEXT, (names_of(worn)), Emblem.WORN)
   end
-  local shown = VRFW.host.menu_command(VRFW.equip_grid.C.LIST_COUNT, Emblem.RULES.list) or 0
+  -- the player's own emblems: the list's rows less the ones he does not have yet
+  local shown = (VRFW.host.menu_command(VRFW.equip_grid.C.LIST_COUNT, Emblem.RULES.list) or 0) - picker:missing_rows()
   if shown ~= line.shown or picker.current ~= line.tab then
     line.shown, line.tab = shown, picker.current
     local unlocked = filled(Emblem.TEXT_UNLOCKED, shown, tab_total(picker.current))
@@ -227,9 +250,20 @@ function Emblem.update_line(handle)
   end
 end
 
--- The retail code fills instance 0 of the info card on every focus; the info line follows it.
+-- The retail code fills instance 0 of the info card on every focus; the info line follows it. An emblem the player does
+-- not have yet is no inventory item: the retail code lets go of the one it held once, when the focus reaches it, and the
+-- info line names it (the engine calls this on every frame the focus rests).
 VRFW.host.wrap_once("UpdateItemEquipMenu", Emblem.OWNER, function(retail, handle)
-  retail(handle)
+  local picker = Emblem.screen.picker
+  if picker ~= nil and picker:missing_item(handle) ~= nil then
+    if handle ~= Emblem.missing_focus then
+      Emblem.missing_focus = handle
+      BasicQOL.equip_pickers.release_item(retail)
+    end
+  else
+    Emblem.missing_focus = nil
+    retail(handle)
+  end
   Emblem.update_line(handle)
 end)
 -- ===== EVT basicqol_equip_pickers_emblem END =====

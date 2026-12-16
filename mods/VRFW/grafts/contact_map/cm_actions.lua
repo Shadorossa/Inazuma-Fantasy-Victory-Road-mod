@@ -187,8 +187,8 @@ function NET.view_step(free)
     end
     return NET[name] ~= nil and not NET[name]:over()
   end
-  local zoom = Held("lt", {3833829418 --[[CMD_FUNCL2_ON]], 1520574355 --[[CMD_FUNCL2_REPEAT]], 1970176280 --[[CMD_FUNCL2]]}) and -1
-    or Held("rt", {995340745 --[[CMD_FUNCR2_ON]], 1050707568 --[[CMD_FUNCR2_REPEAT]], 2704260807 --[[CMD_FUNCR2]]}) and 1
+  local zoom = Held("lt", {VRFW.name_ids.CMD_FUNCL2_ON, VRFW.name_ids.CMD_FUNCL2_REPEAT, VRFW.name_ids.CMD_FUNCL2}) and -1
+    or Held("rt", {VRFW.name_ids.CMD_FUNCR2_ON, VRFW.name_ids.CMD_FUNCR2_REPEAT, VRFW.name_ids.CMD_FUNCR2}) and 1
     or 0
   -- Reads the right stick (CMND_GET_ANALOG_VALUE 2 and 3, y above 0 means up).
   local okx, x = pcall(funcLuaCommand, KEYS.ANALOG, 2)
@@ -217,7 +217,7 @@ function NET.view_step(free)
     NET.pan(px_ * dt / NET.DT, py_ * dt / NET.DT)
   end
   -- Handles the mouse drag (left button held on empty space).
-  local held = Kit.key_pressed(749879980 --[[CMD_VRFW_MOUSE_LEFT]])
+  local held = Kit.key_pressed(VRFW.name_ids.CMD_VRFW_MOUSE_LEFT)
   local px, py = Ptr.pos()
   if held and px ~= nil then
     if NET.drag == nil then

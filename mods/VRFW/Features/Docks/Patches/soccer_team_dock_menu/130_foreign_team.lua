@@ -12,8 +12,8 @@ if VRFW.host ~= nil then
     BANK_COUNT = 3925006528,
     CHANGE_GUIDE = VRFW.name_ids.team14_04_team_dock_change_guide,
     KEEP_ROWS = { [0] = true },      -- when the caller offers none
-    BLOCKED_FUNCTIONS = { [2294853123] = true, [4219711668] = true, [3620553157] = true, [2237843578] = true },
-    BLOCKED_INPUTS = { [3966226594] = true, [942075773] = true, [3421673595] = true, [3147328756] = true },
+    BLOCKED_FUNCTIONS = { [VRFW.menu_keys.NEXT_DOCK] = true, [VRFW.menu_keys.SET_ACTIVE_TEAM] = true, [3620553157] = true, [2237843578] = true },
+    BLOCKED_INPUTS = { [VRFW.name_ids.CMD_FUNCL1] = true, [VRFW.name_ids.CMD_FUNCR1] = true, [VRFW.name_ids.CMD_FUNC3] = true, [VRFW.name_ids.CMD_FUNC6] = true },
     PAGE_INPUT = 3421673595,
     PAGE_TEXT = "vrfw_team_editor_player_page",
     MENU_INPUT = 1558704558,         -- (menu, on)
@@ -22,9 +22,9 @@ if VRFW.host ~= nil then
     SOUND = VRFW.commands.SND_PLAY_SE, SE_NO = 2086672038,   -- sy0003
     NEXT_DOCK = VRFW.menu_keys.NEXT_DOCK,          -- OnFunction: L1 / R1 (a2 = left / right)
     LEFT = VRFW.name_ids.left,               -- its a2 for L1
-    PAGE_INPUTS = { [3966226594] = true, [942075773] = true },   -- CMD_FUNCL1 / CMD_FUNCR1: kept in the team page mode
+    PAGE_INPUTS = { [VRFW.name_ids.CMD_FUNCL1] = true, [VRFW.name_ids.CMD_FUNCR1] = true },   -- CMD_FUNCL1 / CMD_FUNCR1: kept in the team page mode
     -- the team page's layout
-    HEADER_LAYERS = { 1044086265, 1922851874, 3926241346, 2781487712, 2280287248 },   -- team01_04_team_name_bar, its
+    HEADER_LAYERS = { VRFW.name_ids.team01_04_team_name_bar, VRFW.name_ids.team01_04_p1_team_name_frame, VRFW.name_ids.team01_04_p2_deck_name_frame, VRFW.name_ids.soccer00_40_username, VRFW.name_ids.soccer00_43_user_title },   -- team01_04_team_name_bar, its
                                      -- team name and player plates (p1 / p2 frames), the user name and title
     BAR = 1044086265,
     BAR_BASE = VRFW.name_ids._pos_base01,           -- its _pos_base01 locator
@@ -40,14 +40,14 @@ if VRFW.host ~= nil then
     BG_LOOK = 692638191,
     BG_ANIMATION = 3903979878,
     IS_OPEN_LAYER = VRFW.commands.IS_OPEN_LAYER,          -- (layer, index[, menu]) -> open
-    BG_PARENTS = { 3902542018, 91676902, 811496143, 3653404168, 1385239856, 1917973090 },
+    BG_PARENTS = { VRFW.name_ids.chronicle_mode_top_menu, VRFW.name_ids.team_dock_common_top_menu, VRFW.name_ids.soccer_top_menu, VRFW.name_ids.kizuna_town_mainmenu, VRFW.name_ids.kizuna_town_top_menu, VRFW.name_ids.victory_road_top_menu },
     LIST_OFF_X = -4000,
     ICON = 330027688,                -- vrfw_team_icon
     ICON_ATLAS = 4153539961,
     ICON_SLOT = 1248982129,          -- icon_synergy_dmy01 (the icon mesh's sprite slot)
     ICON_MESH = 3937907647,          -- _icon_synergy_dmy01
     FOCUS_RANGE = VRFW.commands.FOCUS_COUNT,
-    ICON_HIDE = { 3439741810, 2904004604, 3541433305, 3788460933 },
+    ICON_HIDE = { VRFW.name_ids._synergy_top_blank01, VRFW.name_ids._synergy_active01, VRFW.name_ids._synergy_icon_base01, VRFW.name_ids._synergy_icon_base01_sdw },
                                      -- _synergy_icon_base01 and its _sdw (the synergy item's own art)
     SWAP = 558735651,                -- (layer, atlas, sprite, slot sprite, 0, index)
     MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, -- (layer, mesh, on, index)
@@ -69,8 +69,8 @@ if VRFW.host ~= nil then
     CHOICE_TEXTS = { emblems = "vrfw_team_editor_next_crest", kits = "vrfw_team_editor_next_kit" },
   }
   local DECIDE_LAYERS = { [K.LIST] = true, [K.CARDS] = true, [K.FORMATION_BOX] = true, [K.ATTACH_FORMATION] = true }
-  local IDENTITY_LAYERS = { [1044086265] = true, [1922851874] = true, [3822105360] = true }
-  local CHOICE_LAYERS = { [1044086265] = "emblems", [3822105360] = "kits" }
+  local IDENTITY_LAYERS = { [VRFW.name_ids.team01_04_team_name_bar] = true, [VRFW.name_ids.team01_04_p1_team_name_frame] = true, [VRFW.name_ids.team00_13_uniform_icon] = true }
+  local CHOICE_LAYERS = { [VRFW.name_ids.team01_04_team_name_bar] = "emblems", [VRFW.name_ids.team00_13_uniform_icon] = "kits" }
   local S = { choices = {}, guide_kind = nil, on = false, tab = false, opened = false, rows = nil, banks = nil, keep = K.KEEP_ROWS, layout = nil, moved = {},
     icons = {}, row_co = nil }
 

@@ -3,32 +3,13 @@ type = "VRFW.Passive"
 # team's full tension gauge by the % its game row holds, of the maximum the team started the match with (game_value:
 # the row's value, the number its text shows, is the one source). Carriers add: team maximum = starting maximum
 # × (1 + the sum of their values). The gauge's base is the game's maxTensionPower; VRFW sets no upper limit.
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "Tension_Plus"
-blocks = ["tension_plus_at_half_start", "tension_plus_once_per_match", "tension_plus_team_max"]
+# at the first half start he plays (a substitute: the next half start on the pitch)
+effects = { tension_max = "+1%", on = { event = "VR.Event.Half_Start", per_match = 1 } }
 carried_by = ["victoryroaddeluxe_tension_plus"]
 game_value = true
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# the first half start he plays (a substitute: the next half start on the pitch), once per match
-[[add.embed.VRFW.Trigger]]
-id = "tension_plus_at_half_start"
-on = "VR.Event.Half_Start"
-
-[[add.embed.VRFW.Limit]]
-id = "tension_plus_once_per_match"
-per_match = 1
-
-# his team's full tension gauge: + 1 % of its starting maximum per point of the game passive's value (the passive is
-# game_value: the number lives only in its game row, the VRFW.HissatsuPassive below); carriers add, never compound
-[[add.embed.VRFW.TensionMaxPercent]]
-id = "tension_plus_team_max"
-percent = 1
-team = "carrier"
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]

@@ -5,13 +5,13 @@ if VRFW_hub_yield == nil then
   local Y = {
     LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM, VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, IS_VISIBLE = VRFW.commands.IS_LAYER_VISIBLE, LOG = VRFW.commands.VRFW_LOG,
     LAYERS = {
-      575058101,    -- mainmenu90_01_header (title, mode icon, currency counters)
-      1138543975,   -- mainmenu01_06_base_button_guide (the prompt row)
+      VRFW.name_ids.mainmenu90_01_header,    -- mainmenu90_01_header (title, mode icon, currency counters)
+      VRFW.name_ids.mainmenu01_06_base_button_guide,   -- mainmenu01_06_base_button_guide (the prompt row)
       9396745,      -- mainmenu01_07_button_guide
-      2005383485,   -- mainmenu01_10_return_arrow_button_guide
-      3078308064,   -- mainmenu90_05_content_guide_line01 (the help band)
-      3347475721,   -- shop01_03_token_list (the Mercado's COLECCIONABLES panel)
-      3286690296,   -- shop01_04d_token_item_5dig (its currency pills)
+      VRFW.name_ids.mainmenu01_10_return_arrow_button_guide,
+      VRFW.name_ids.mainmenu90_05_content_guide_line01,   -- mainmenu90_05_content_guide_line01 (the help band)
+      VRFW.name_ids.shop01_03_token_list,   -- shop01_03_token_list (the Mercado's COLECCIONABLES panel)
+      VRFW.name_ids.shop01_04d_token_item_5dig,   -- shop01_04d_token_item_5dig (its currency pills)
     },
     hidden = nil,   -- {{layer, idx}, ...} hidden by the last yield
   }

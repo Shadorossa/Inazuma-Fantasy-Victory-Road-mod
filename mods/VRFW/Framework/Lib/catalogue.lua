@@ -215,8 +215,19 @@ local function emblem_table()
   return EMBLEMS
 end
 
---- Advanced: Every emblem id, as a set (emblem id -> true); nil when the emblem table is not readable.
-function M.emblem_ids() return emblem_table().ids end
+--- Advanced: Every emblem the player can have, as a set (emblem id -> true), without the ones the mods take out of the
+--- game (VRFW.item.hidden); nil when the emblem table is not readable.
+function M.emblem_ids()
+  local t = emblem_table()
+  if t.ids and not t.shown then
+    local hidden = VRFW.item.hidden_set()
+    t.shown = {}
+    for id in pairs(t.ids) do
+      if not hidden[id] then t.shown[id] = true end
+    end
+  end
+  return t.shown
+end
 --- Advanced: The key name of emblem `emblem`; nil when unknown.
 function M.emblem_key(emblem) return emblem_table().keys[u32(emblem)] end
 
@@ -437,19 +448,22 @@ function M.sagas()
 end
 
 --- Advanced: The rank of every move in the move lists' default order (docs/framework/move-list-order.md), smaller
---- first: the place of its saga in `M.sagas().list` (a move of no saga after every saga), then a game move before a
---- mod's move. { [move id] = rank }.
+--- first: the place of its saga in `M.sagas().list` (a move of no saga after every saga), then the place of its row in
+--- the served skill table. The game's own rows keep the game's catalogue order (its manuals are numbered in row order)
+--- and come before the mods' rows, which follow in the order the build adds them (load order, then `order`, then
+--- name). { [move id] = rank }.
 function M.move_order()
   local s = M.sagas()
   local place = {}
   for i, g in ipairs(s.list) do place[g.key] = i end
-  local owners = technique_owners()
+  local rows = rows_of("skill/skill")
+  local band = #rows + 1
   local out = {}
-  for _, r in ipairs(rows_of("skill/skill")) do
+  for i, r in ipairs(rows) do
     local id = u32(col(r, "skill_id", "skillID"))
     if id ~= 0 then
       local p = s.of[id] ~= nil and place[s.of[id]] or #s.list + 1
-      out[id] = p * 2 + (owners[id] and 1 or 0)
+      out[id] = p * band + i
     end
   end
   return out

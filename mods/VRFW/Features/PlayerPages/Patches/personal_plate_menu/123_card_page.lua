@@ -7,7 +7,7 @@ if VRFW.host ~= nil then
     SOUND = VRFW.commands.SND_PLAY_SE,    -- (sound)
     SE_BACK = VRFW.name_ids.sy0006,             -- the retail back sound
     -- OnFunction ids the retail plate sends to OnFunctionCommonLeftAndRight (the previous / next player of its list)
-    SWITCH = { [3033167124] = true, [2053629800] = true },
+    SWITCH = { [VRFW.name_ids.right] = true, [VRFW.name_ids.left] = true },
   }
   local S = { host = nil, closing = false }
 

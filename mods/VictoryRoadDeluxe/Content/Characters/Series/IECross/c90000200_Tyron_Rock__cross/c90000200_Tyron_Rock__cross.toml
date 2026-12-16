@@ -1,0 +1,54 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Tyron Rock as Inazuma Eleven Cross shows him: the head of c01000860 without the machine wired to it (Cross c01000861). His
+# names, voice and clothes are those of the card he copies.
+# team_2: the Cross team of the player bank.
+[[add]]
+id = "Tyron_Rock_Cross"
+template = "VR.Character.Tyron_Rock@IE1"
+tags = ["cannon"]
+
+[add.base]
+team = "VictoryRoadDeluxe.Team.Ct_Cx_Shin_Mikage"
+team_2 = "cross_belong_team"
+
+[add.model]
+colours = { hair = "#747239", face = "#FEDAB8", iris = "#425D4F", skin = "#FEDAB8", zones = { face = "c90000200_face.png", hair = "c90000200_hair.png" } }
+
+# stats: those of his Inazuma Eleven card with the look's shift (+8 kick, +8 pressure, -8 intelligence, -8 agility)
+[add.param]
+element = "fire"
+position = "mf"
+sub_position = "fw"
+rank = 0
+stats = { kick = 243, control = 288, technique = 311, pressure = 159, physical = 142, intelligence = 219, agility = 124, stamina = 165 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Patriot_Shot" = 1,
+  "VR.Technique.Flame_Veil" = 13,
+  "VR.Technique.Photon_Crash" = 20,
+  "VR.Technique.Heart_Beat" = 30,
+  "VR.Technique.Overclock_Spiral" = 38,
+  "VR.Technique.Solar_Nexus" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Blazing_Impact"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Blazing_Impact"
+
+# Unplugged: each duel he wins: his shot power +4 % (max 3 per half)
+[add.passive]
+name = {
+  en = "Unplugged",
+  es = "Sin cables",
+  fr = "Débranché",
+  de = "Ausgestöpselt",
+  it = "Senza cavi",
+  pt = "Sem cabos",
+  ja = "ケーブルオフ",
+  zh_hans = "拔掉线缆",
+  zh_hant = "拔掉線纜",
+}
+effects = { shot_power = "+4%", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

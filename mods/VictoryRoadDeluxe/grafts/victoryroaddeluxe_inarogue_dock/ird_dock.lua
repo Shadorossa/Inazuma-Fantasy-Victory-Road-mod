@@ -5,15 +5,15 @@ VictoryRoadDeluxe.InaRogue = VictoryRoadDeluxe.InaRogue or {}
 do
 @COMMON@
   VictoryRoadDeluxe.InaRogue.dock = IRD
-  local BLOCKED = {[2294853123] = true, [4219711668] = true, [3620553157] = true}  -- L1/R1, active team, tournament
+  local BLOCKED = {[VRFW.menu_keys.NEXT_DOCK] = true, [VRFW.menu_keys.SET_ACTIVE_TEAM] = true, [3620553157] = true}  -- L1/R1, active team, tournament
   local GUIDE_LINE, GUIDE_NODE = @crc:mainmenu90_05_content_guide_line01@, @crc:_text_guide01@   -- mainmenu90_05_content_guide_line01 / _text_guide01
-  local SET_HEADER, HEADER_TEXT = 2865764598, 1923260944 -- retail header text "Plantilla de equipo"
+  local SET_HEADER, HEADER_TEXT = VRFW.commands.SET_HEADER_TEXT, VRFW.menu_keys.TEXT_TEAM_ROSTER -- retail header text "Plantilla de equipo"
   local DOCK_SWITCH_KEYS = {@crc:CMD_FUNCL1@, @crc:CMD_FUNCR1@, @crc:CMD_FUNC3@}   -- the guide entries of the team switch and the active team
   local DOCK_MENU, COMMON_TOP = @crc:soccer_team_dock_menu@, @crc:team_dock_common_top_menu@      -- soccer_team_dock_menu / team_dock_common_top_menu
-  local KEY_KIND = 4081600465                            -- retail team kind the dock opens with (1 = 5v5)
+  local KEY_KIND = VRFW.menu_keys.LINEUP_TEAM_TYPE                            -- retail team kind the dock opens with (1 = 5v5)
   local PLAYED = 23
   local M = {
-    RESULT = @crc:VictoryRoadDeluxe.InaRogue.result@, GF = @crc:VictoryRoadDeluxe.InaRogue.goals_for@, GA = @crc:VictoryRoadDeluxe.InaRogue.goals_against@, PROBE = @crc:VictoryRoadDeluxe.InaRogue.probe@, STATE = @crc:VictoryRoadDeluxe.InaRogue.state@,
+    STATE = @crc:VictoryRoadDeluxe.InaRogue.state@,
     PRE_MATCH = @crc:CMND_SET_PRE_MATCH_SOCCER_GAME_ID@,      -- CMND_SET_PRE_MATCH_SOCCER_GAME_ID (game)
     RESERVE = @crc:CMND_RESERVE_SOCCER@,        -- CMND_RESERVE_SOCCER (game, stadium, difficulty)
     RETURN = @crc:CMND_VRFW_BATTLE_RETURN@,
@@ -163,9 +163,6 @@ do
     if type(rule) == "string" and rule ~= "" then
       local built, team, _, _, why = VRFW.host.command(@crc:CMND_VRFW_RANDOM_TEAM_BUILD@, rule, seed, key, stage, slot)
       IRD.log("random rival", rule, "->", tostring(built), tostring(team), tostring(why))
-    end
-    for _, f in ipairs({M.RESULT, M.GF, M.GA, M.PROBE}) do
-      call(IRD.SET_BYTE, f, 0)
     end
     call(IRD.SET_BYTE, M.STATE, 2)
     if type(VRFW.friendly_match) ~= "table" then

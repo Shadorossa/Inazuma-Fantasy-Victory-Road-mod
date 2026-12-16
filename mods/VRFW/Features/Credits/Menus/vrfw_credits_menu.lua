@@ -67,7 +67,7 @@ local S = {
   model_key = nil,         -- the player and kit the model card was last asked for ("" = none)
   finalize_wrapped = false,
 }
-local L = nil              -- [config.credits_menu] (CMND_VRFW_CREDITS_MENU)
+local config = nil              -- [config.credits_menu] (CMND_VRFW_CREDITS_MENU)
 local Kit, Ptr, Log = nil, nil, nil
 
 local function Menu(cmd, ...)
@@ -154,7 +154,7 @@ end
 
 -- The cells of a page.
 local function PageSize()
-  return L.grid_cols * L.grid_rows
+  return config.grid_cols * config.grid_rows
 end
 
 -- The flat quad pool's parts in order and the first quad of each, made in OnInit (VRFW.screen_art is there then): the
@@ -194,11 +194,11 @@ local function Names()
     meshes[i] = crc(name)
   end
   local cover = {}
-  for i, name in ipairs(L.cover_layers) do
+  for i, name in ipairs(config.cover_layers) do
     cover[i] = crc(tostring(name))
   end
   return {
-    menu = crc(L.menu),
+    menu = crc(config.menu),
     anchor = crc("save01_02_list_item"), header = crc("mainmenu90_01_header"),
     background = crc("mainmenu90_00_background"), backdrop = crc("vrfw_credits_backdrop"),
     model = crc("vrfw_credits_model"), cover = cover,
@@ -218,12 +218,12 @@ end
 -- Reads the layout and the tabs; false when one is missing (the screen then closes).
 local function Load()
   local served = VRFW.host.command(VRFW.commands.VRFW_CREDITS_MENU)
-  L = type(served) == "table" and served.layout or nil
-  if type(L) ~= "table" or type(L.menu) ~= "string" then
+  config = type(served) == "table" and served.layout or nil
+  if type(config) ~= "table" or type(config.menu) ~= "string" then
     Log("open: [config.credits_menu] is not served: closing")
     return false
   end
-  local missing = MissingLayout(L)
+  local missing = MissingLayout(config)
   if missing ~= nil then
     Log("open: [config.credits_menu] lacks", missing, ": closing")
     return false
@@ -266,7 +266,7 @@ local function Width(idx, text)
   local w = S.widths[text]
   if w == nil then
     Kit.scale(S.N.text, idx, 1, 1)
-    w = VRFW.text_fold.measure(S.N.text, idx, S.N.text_on, text) or VRFW.text_fold.units(text) * L.char_w
+    w = VRFW.text_fold.measure(S.N.text, idx, S.N.text_on, text) or VRFW.text_fold.units(text) * config.char_w
     S.widths[text] = w
   end
   return w
@@ -276,17 +276,17 @@ end
 -- nil; 0 = shrunk as far as it takes, never cut), then the text cut with an ellipsis to the longest cut whose measured
 -- width fits; answers the text, its scale and its drawn width.
 local function Fit(idx, text, scale, room, min_scale)
-  room = math.max(room, L.char_w)
+  room = math.max(room, config.char_w)
   local w = Width(idx, text)
   if w * scale <= room then
     return text, scale, w * scale
   end
-  local fitted = math.max(min_scale or L.fit_min_scale, room / w)
+  local fitted = math.max(min_scale or config.fit_min_scale, room / w)
   if w * fitted <= room then
     return text, fitted, w * fitted
   end
   -- the cut measured, not guessed from char_w (a guess let «GalaxyDivini…» run past its cell, owner 2026-12-11)
-  local units = math.floor(room / (L.char_w * fitted))
+  local units = math.floor(room / (config.char_w * fitted))
   local cut = VRFW.text_fold.cut(text, units)
   while units > 1 and Width(idx, cut) * fitted > room do
     units = units - 1
@@ -308,8 +308,8 @@ local function Line(idx, text, x, y, scale, lit, colour)
     local rgb = math.floor(colour[1]) * 65536 + math.floor(colour[2]) * 256 + math.floor(colour[3])
     Kit.set(N.text, idx, "colour", VRFW.commands.TEXT_COLOUR, N.text, idx, N.text_on, true, VRFW.text_colour(rgb))
   end
-  Priority(N.text, idx, L.priority_text)
-  Kit.place(N.text, idx, x - L.text_node_x * scale, y)
+  Priority(N.text, idx, config.priority_text)
+  Kit.place(N.text, idx, x - config.text_node_x * scale, y)
 end
 
 -- Text line `idx` with `text` centred across on cx, fitted to `room` px (Fit, down to `min_scale`); hidden when the
@@ -377,7 +377,7 @@ end
 
 -- `card`'s profile picture on picture slot `slot`.
 local function Pfp(card, slot, x, y, size)
-  Picture(S.N.pfp, slot, card.pfp_atlas or "", card.pfp_sprite, x, y, size, L.priority_pfp, true)
+  Picture(S.N.pfp, slot, card.pfp_atlas or "", card.pfp_sprite, x, y, size, config.priority_pfp, true)
 end
 
 -- The width of tab t: its role icon (tab_icon_size) with half a tab height of box on each side, or, for a tab with no
@@ -388,17 +388,17 @@ local function TabSize(t)
   local atlas = section.icon_atlas or ""
   local has_icon = atlas ~= "" and not S.refused[atlas]
   local name = has_icon and "" or KeyText(section.text)
-  local inner = has_icon and L.tab_icon_size or Width(t - 1, name) * L.tab_scale
-  return inner + L.tab_h, has_icon, name
+  local inner = has_icon and config.tab_icon_size or Width(t - 1, name) * config.tab_scale
+  return inner + config.tab_h, has_icon, name
 end
 
 -- A tab key's glyph (TAB_KEYS `side`: the game's button tag of L1 / R1, drawn as the pad's own button) with its left
 -- edge at x, at tab_scale, tab_key_w wide at scale 1 (the game measures a glyph tag narrower than it draws); its
 -- pointer zone in zones[side]. Answers its width.
 local function DrawTabKey(zones, side, x)
-  local w = L.tab_key_w * L.tab_scale
-  Line(ScreenLine(TAB_KEYS[side]), KeyText(TEXT[side]), x, L.tab_y, L.tab_scale, false)
-  zones[side] = {x = x + w / 2, y = L.tab_y, hw = w / 2, hh = L.tab_h / 2}
+  local w = config.tab_key_w * config.tab_scale
+  Line(ScreenLine(TAB_KEYS[side]), KeyText(TEXT[side]), x, config.tab_y, config.tab_scale, false)
+  zones[side] = {x = x + w / 2, y = config.tab_y, hw = w / 2, hh = config.tab_h / 2}
   return w
 end
 
@@ -412,11 +412,11 @@ local function DrawTabs(zones)
   local sizes, row = {}, 0
   for t = 1, count do
     sizes[t] = {TabSize(t)}
-    row = row + sizes[t][1] + (t > 1 and L.tab_gap or 0)
+    row = row + sizes[t][1] + (t > 1 and config.tab_gap or 0)
   end
-  local left = L.tab_row_centre_x - (2 * (L.tab_key_w * L.tab_scale + L.tab_key_gap) + row) / 2
-  local x, y = left + DrawTabKey(zones, "previous", left) + L.tab_key_gap, L.tab_y
-  local tab_tint, lit_tint = Tint(L.tab_colour), Tint(L.tab_lit_colour)
+  local left = config.tab_row_centre_x - (2 * (config.tab_key_w * config.tab_scale + config.tab_key_gap) + row) / 2
+  local x, y = left + DrawTabKey(zones, "previous", left) + config.tab_key_gap, config.tab_y
+  local tab_tint, lit_tint = Tint(config.tab_colour), Tint(config.tab_lit_colour)
   local box = VRFW.screen_art.ROUND_BOX_QUADS
   for t = 1, TABS do
     local first, icon = QUAD_FIRST.tab_boxes + (t - 1) * box, QUAD_FIRST.tab_icons + t - 1
@@ -428,24 +428,24 @@ local function DrawTabs(zones)
       local section = S.sections[t]
       local w, has_icon, name = sizes[t][1], sizes[t][2], sizes[t][3]
       local lit = t == S.tab
-      RoundBox(first, x, y - L.tab_h / 2, w, L.tab_h, L.corner_radius, lit and lit_tint or tab_tint, L.priority_card)
+      RoundBox(first, x, y - config.tab_h / 2, w, config.tab_h, config.corner_radius, lit and lit_tint or tab_tint, config.priority_card)
       if has_icon then
         -- while its atlas loads nothing shows in the box (the kit draws again once it is in); a refused sprite is
         -- logged by Picture and the next drawing shows the name
-        if Picture(N.quad, icon, section.icon_atlas, section.icon_sprite, x + w / 2, y, L.tab_icon_size,
-          L.priority_pfp, false) then
+        if Picture(N.quad, icon, section.icon_atlas, section.icon_sprite, x + w / 2, y, config.tab_icon_size,
+          config.priority_pfp, false) then
           Kit.colour(N.quad, icon, WHITE)
         end
         Kit.hide_off_screen(N.text, t - 1)
       else
         Kit.hide_off_screen(N.quad, icon)
-        Line(t - 1, name, x + L.tab_h / 2, y, L.tab_scale, lit)
+        Line(t - 1, name, x + config.tab_h / 2, y, config.tab_scale, lit)
       end
-      zones[-t] = {x = x + w / 2, y = y, hw = w / 2, hh = L.tab_h / 2}
-      x = x + w + L.tab_gap
+      zones[-t] = {x = x + w / 2, y = y, hw = w / 2, hh = config.tab_h / 2}
+      x = x + w + config.tab_gap
     end
   end
-  DrawTabKey(zones, "next", x - L.tab_gap + L.tab_key_gap)
+  DrawTabKey(zones, "next", x - config.tab_gap + config.tab_key_gap)
 end
 
 -- The gold frame round the picture of the card under the cursor (centred on (cx, cy), `size` px): a rounded box
@@ -456,9 +456,9 @@ local function DrawFrame(cx, cy, size)
     HideQuads(first, box)
     return
   end
-  local b = L.lit_frame_w
-  RoundBox(first, cx - size / 2 - b, cy - size / 2 - b, size + 2 * b, size + 2 * b, L.corner_radius + b,
-    Tint(L.lit_frame_colour), L.priority_card)
+  local b = config.lit_frame_w
+  RoundBox(first, cx - size / 2 - b, cy - size / 2 - b, size + 2 * b, size + 2 * b, config.corner_radius + b,
+    Tint(config.lit_frame_colour), config.priority_card)
 end
 
 -- The grid: the shown page's cards, one cell each: the picture and the name under it (cut with «…» to the cell, never
@@ -474,18 +474,18 @@ local function DrawGrid(zones)
       Kit.hide_off_screen(N.pfp, t)
       Kit.hide_off_screen(N.text, CellLine(t))
     else
-      local col, row = t % L.grid_cols, math.floor(t / L.grid_cols)
-      local x = L.grid_left + col * (L.tile_w + L.tile_gap)
-      local y = L.grid_top + row * (L.tile_h + L.tile_gap)
-      local cx, lit = x + L.tile_w / 2, i == S.sel
-      Pfp(card, t, cx, y + L.tile_pfp_dy, L.tile_pfp_size)
+      local col, row = t % config.grid_cols, math.floor(t / config.grid_cols)
+      local x = config.grid_left + col * (config.tile_w + config.tile_gap)
+      local y = config.grid_top + row * (config.tile_h + config.tile_gap)
+      local cx, lit = x + config.tile_w / 2, i == S.sel
+      Pfp(card, t, cx, y + config.tile_pfp_dy, config.tile_pfp_size)
       if lit then
-        DrawFrame(cx, y + L.tile_pfp_dy, L.tile_pfp_size)
+        DrawFrame(cx, y + config.tile_pfp_dy, config.tile_pfp_size)
         framed = true
       end
       -- the name keeps its size and is cut with «…» to its cell (owner 2026-12-13)
-      CentredLine(CellLine(t), card.name, cx, y + L.tile_name_dy, L.tile_name_scale, L.tile_w, lit, L.tile_name_scale)
-      zones[i] = {x = cx, y = y + L.tile_h / 2, hw = L.tile_w / 2, hh = L.tile_h / 2}
+      CentredLine(CellLine(t), card.name, cx, y + config.tile_name_dy, config.tile_name_scale, config.tile_w, lit, config.tile_name_scale)
+      zones[i] = {x = cx, y = y + config.tile_h / 2, hw = config.tile_w / 2, hh = config.tile_h / 2}
     end
   end
   if not framed then
@@ -497,28 +497,28 @@ end
 local function DrawPages()
   local N = S.N
   local page, pages = Page()
-  local cx = L.grid_left + (L.grid_cols * (L.tile_w + L.tile_gap) - L.tile_gap) / 2
+  local cx = config.grid_left + (config.grid_cols * (config.tile_w + config.tile_gap) - config.tile_gap) / 2
   local dots = (pages > 1 and pages <= QUAD.dots) and pages or 0
-  local dots_w = dots > 0 and dots * L.dot_size + (dots - 1) * L.dot_gap or 0
+  local dots_w = dots > 0 and dots * config.dot_size + (dots - 1) * config.dot_gap or 0
   local line = pages > 1 and Text(TEXT.page, page, pages) or ""
   local idx = ScreenLine(SCREEN_LINE.page)
-  local line_w = line ~= "" and Width(idx, line) * L.page_scale or 0
-  local gap = (dots > 0 and line ~= "") and L.page_gap or 0
+  local line_w = line ~= "" and Width(idx, line) * config.page_scale or 0
+  local gap = (dots > 0 and line ~= "") and config.page_gap or 0
   local x = cx - (dots_w + gap + line_w) / 2
-  local dot_tint, lit_tint = Tint(L.dot_colour), Tint(L.dot_lit_colour)
+  local dot_tint, lit_tint = Tint(config.dot_colour), Tint(config.dot_lit_colour)
   for d = 1, QUAD.dots do
     local slot = QUAD_FIRST.dots + d - 1
     if d > dots then
       Kit.hide_off_screen(N.quad, slot)
     else
-      local dx = x + (d - 1) * (L.dot_size + L.dot_gap) + L.dot_size / 2
-      Flat(slot, "square", dx, L.dots_y, L.dot_size, L.dot_size, d == page and lit_tint or dot_tint, L.priority_card)
+      local dx = x + (d - 1) * (config.dot_size + config.dot_gap) + config.dot_size / 2
+      Flat(slot, "square", dx, config.dots_y, config.dot_size, config.dot_size, d == page and lit_tint or dot_tint, config.priority_card)
     end
   end
   if line == "" then
     Kit.hide_off_screen(N.text, idx)
   else
-    Line(idx, line, x + dots_w + gap, L.dots_y, L.page_scale, false)
+    Line(idx, line, x + dots_w + gap, config.dots_y, config.page_scale, false)
   end
 end
 
@@ -528,10 +528,10 @@ local function BadgeInk(role)
   local function luminance(c)
     return 0.2126 * c[1] + 0.7152 * c[2] + 0.0722 * c[3]
   end
-  if (luminance(role.start) + luminance(role.finish)) / 2 > L.badge_dark_above then
-    return L.badge_text_dark_colour
+  if (luminance(role.start) + luminance(role.finish)) / 2 > config.badge_dark_above then
+    return config.badge_text_dark_colour
   end
-  return L.badge_text_colour
+  return config.badge_text_colour
 end
 
 -- Whether the role's icon is drawn on its badge.
@@ -542,8 +542,8 @@ end
 -- The width of the badge for `role` with its name `name`: what it holds, measured: badge_pad, the icon and its gap
 -- when it has one, the name's measured width, badge_pad again (never fitted: the name is never cut; owner 2026-12-13).
 local function BadgeWidth(role, name)
-  local icon = BadgeHasIcon(role) and L.badge_icon_size + L.badge_icon_gap or 0
-  return 2 * L.badge_pad + icon + Width(ScreenLine(SCREEN_LINE.badge), name) * L.badge_text_scale
+  local icon = BadgeHasIcon(role) and config.badge_icon_size + config.badge_icon_gap or 0
+  return 2 * config.badge_pad + icon + Width(ScreenLine(SCREEN_LINE.badge), name) * config.badge_text_scale
 end
 
 -- The badge of the card: `role` (a VRFW.Menu.CreditRole served by credits.lua) named `name`, with its left
@@ -551,7 +551,7 @@ end
 -- side in `finish`, the plain fade in `finish` over its middle), the role icon and the role's name (BadgeInk); nil
 -- `role` hides it.
 local function DrawBadge(role, name, x, y)
-  local N, h = S.N, L.badge_h
+  local N, h = S.N, config.badge_h
   local first, box = QUAD_FIRST.badge, VRFW.screen_art.ROUND_BOX_QUADS
   local fade, icon = QUAD_FIRST.fade, QUAD_FIRST.icon
   local line = ScreenLine(SCREEN_LINE.badge)
@@ -562,20 +562,20 @@ local function DrawBadge(role, name, x, y)
     Kit.hide_off_screen(N.text, line)
     return
   end
-  local w, r = BadgeWidth(role, name), L.corner_radius
+  local w, r = BadgeWidth(role, name), config.corner_radius
   local right_side = x + w - r
-  RoundBox(first, x, y - h / 2, w, h, r, role.start, L.priority_card,
+  RoundBox(first, x, y - h / 2, w, h, r, role.start, config.priority_card,
     function(q) return q.cx >= right_side and role.finish or role.start end)
-  Flat(fade, "fade", x + w / 2, y, math.max(0, w - 2 * r), h, role.finish, L.priority_badge)
-  local text_x = x + L.badge_pad
+  Flat(fade, "fade", x + w / 2, y, math.max(0, w - 2 * r), h, role.finish, config.priority_badge)
+  local text_x = x + config.badge_pad
   if BadgeHasIcon(role) and Picture(N.quad, icon, role.icon_atlas, role.icon_sprite,
-      text_x + L.badge_icon_size / 2, y, L.badge_icon_size, L.priority_pfp, false) then
+      text_x + config.badge_icon_size / 2, y, config.badge_icon_size, config.priority_pfp, false) then
     Kit.colour(N.quad, icon, WHITE)
-    text_x = text_x + L.badge_icon_size + L.badge_icon_gap
+    text_x = text_x + config.badge_icon_size + config.badge_icon_gap
   else
     Kit.hide_off_screen(N.quad, icon)
   end
-  Line(line, name, text_x, y, L.badge_text_scale, true, BadgeInk(role))
+  Line(line, name, text_x, y, config.badge_text_scale, true, BadgeInk(role))
 end
 
 -- The model the screen wants for `card`: from the waist up inside model_box (his height from the waist part
@@ -586,9 +586,9 @@ local function ModelWant(card)
   if (tonumber(card.card) or 0) == 0 then
     return nil
   end
-  local box = L.model_box
-  local tall = 1 / (1 - L.model_waist_part)
-  return {card = card.card, team = 0, uniform = card.uniform, clips = L.model_clips, centre = L.model_centre,
+  local box = config.model_box
+  local tall = 1 / (1 - config.model_waist_part)
+  return {card = card.card, team = 0, uniform = card.uniform, clips = config.model_clips, centre = config.model_centre,
     height = tall, feet = tall, box = {x = box[1], y = box[2], w = box[3], h = box[4]}}
 end
 
@@ -599,23 +599,23 @@ end
 -- want).
 local function DrawCard()
   local card = Cards()[S.sel]
-  local pad, size = L.card_pad, L.card_pfp_size
+  local pad, size = config.card_pad, config.card_pfp_size
   local description = KeyText(card.description)
-  local h = 2 * pad + size + (description ~= "" and L.card_description_gap + L.card_description_h or 0)
-  local left, top = L.card_left, L.card_hip_y - h / 2
-  RoundBox(QUAD_FIRST.card, left, top, L.card_w, h, L.corner_radius, Tint(L.card_colour), L.priority_panel, nil,
-    L.card_alpha)
+  local h = 2 * pad + size + (description ~= "" and config.card_description_gap + config.card_description_h or 0)
+  local left, top = config.card_left, config.card_hip_y - h / 2
+  RoundBox(QUAD_FIRST.card, left, top, config.card_w, h, config.corner_radius, Tint(config.card_colour), config.priority_panel, nil,
+    config.card_alpha)
   Pfp(card, CELLS, left + pad + size / 2, top + pad + size / 2, size)
-  local text_x = left + pad + size + L.card_text_gap
-  local name_y = top + pad + L.card_name_dy
+  local text_x = left + pad + size + config.card_text_gap
+  local name_y = top + pad + config.card_name_dy
   local idx = ScreenLine(SCREEN_LINE.name)
-  local name, scale = Fit(idx, card.name, L.card_name_scale, left + L.card_w - pad - text_x)
+  local name, scale = Fit(idx, card.name, config.card_name_scale, left + config.card_w - pad - text_x)
   Line(idx, name, text_x, name_y, scale, true)
   local role = type(card.role) == "table" and card.role or nil
-  DrawBadge(role, role ~= nil and KeyText(role.text) or "", text_x, name_y + L.card_role_dy)
-  CentredLine(ScreenLine(SCREEN_LINE.description), description, left + L.card_w / 2,
-    top + pad + size + L.card_description_gap + L.card_description_h / 2, L.card_description_scale,
-    L.card_w - 2 * pad, false)
+  DrawBadge(role, role ~= nil and KeyText(role.text) or "", text_x, name_y + config.card_role_dy)
+  CentredLine(ScreenLine(SCREEN_LINE.description), description, left + config.card_w / 2,
+    top + pad + size + config.card_description_gap + config.card_description_h / 2, config.card_description_scale,
+    config.card_w - 2 * pad, false)
   local want = ModelWant(card)
   local key = want and string.format("%s:%s", tostring(want.card), tostring(want.uniform)) or ""
   if key ~= S.model_key then
@@ -672,7 +672,7 @@ local function ButtonGuide()
     for c, glyph in ipairs(entry.glyphs) do
       texts[#texts + 1] = crc(c == #entry.glyphs and TEXT[entry.text] or TEXT.blank)
       glyphs[#glyphs + 1] = crc(glyph)
-      gaps[#gaps + 1] = c == 1 and L.guide_offset or 0
+      gaps[#gaps + 1] = c == 1 and config.guide_offset or 0
       keys[#keys + 1] = N.keys[entry.key]
     end
   end
@@ -682,7 +682,7 @@ end
 
 -- The game's header: its look, no main or sub icon, the screen's title in the sub title line (retail UpdateHeader).
 local function SetupHeader()
-  VRFW.top_header.setup(S.N.header, L.header_mode_icon, VRFW.crc32(TEXT.title))
+  VRFW.top_header.setup(S.N.header, config.header_mode_icon, VRFW.crc32(TEXT.title))
   Header()
 end
 
@@ -692,7 +692,7 @@ local function Select(i)
     return
   end
   S.sel = i
-  Sound(L.sound_move)
+  Sound(config.sound_move)
   Draw()
 end
 
@@ -704,20 +704,20 @@ local function ShowTab(t)
     return
   end
   S.tab, S.sel = t, 1
-  Sound(L.sound_tab)
+  Sound(config.sound_tab)
   Draw()
 end
 
 -- Moves the cursor `step` rows of the grid down (up when negative): to the cell under (over) it, or to the tab's last
 -- card when the row below is shorter; nothing past the first or last row.
 local function MoveRow(step)
-  local target = S.sel + step * L.grid_cols
+  local target = S.sel + step * config.grid_cols
   local last = #Cards()
   if target < 1 then
     return
   end
   if target > last then
-    if math.ceil(S.sel / L.grid_cols) >= math.ceil(last / L.grid_cols) then
+    if math.ceil(S.sel / config.grid_cols) >= math.ceil(last / config.grid_cols) then
       return
     end
     target = last
@@ -743,11 +743,11 @@ end
 
 -- Asks the menus below to hide their layers and scene actors (on) or to show them back (off), once each way.
 local function CoverBelow(on)
-  if S.cover_sent == on or L == nil then
+  if S.cover_sent == on or config == nil then
     return
   end
   S.cover_sent = on
-  Log("cover below", on and "on" or "off", ":", VRFW.menu_event.emit(L.cover_event, on), "menu(s) heard it")
+  Log("cover below", on and "on" or "off", ":", VRFW.menu_event.emit(config.cover_event, on), "menu(s) heard it")
 end
 
 -- Undoes every cover, once: the parent's bars and the menus below (any way the screen closes).
@@ -762,7 +762,7 @@ end
 -- The background: over every layer of the menus below (the model card hides it and shows the backdrop while a player
 -- shows).
 local function SetupBackground(layer, idx)
-  Priority(layer, idx, L.priority_background)
+  Priority(layer, idx, config.priority_background)
 end
 
 local function CloseNow()
@@ -833,7 +833,7 @@ end
 
 function OnInit()
   Log = VRFW.logger.new("credits_menu")
-  S.ready, S.closing, S.close_frames, L = false, false, 0, nil
+  S.ready, S.closing, S.close_frames, config = false, false, 0, nil
   S.covered, S.cover_sent, S.news, S.refused, S.model_busy, S.model_key = nil, false, nil, {}, false, nil
   S.widths = {}
   WrapFinalize()
@@ -867,7 +867,7 @@ function OnSetupLayer(layer, idx)
   if layer == N.background then
     SetupBackground(layer, idx)
   elseif layer == N.header then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
     SetupHeader()
     OpenPools()
   elseif layer == N.anchor or layer == N.text then
@@ -877,10 +877,10 @@ function OnSetupLayer(layer, idx)
   elseif layer == N.guide_line then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false)
   elseif layer == N.button_guide then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
     ButtonGuide()
   elseif layer == N.button or layer == N.back_arrow then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
   end
 end
 
@@ -966,7 +966,7 @@ end
 
 function OnBack()
   if S.ready then
-    Sound(L.sound_back)
+    Sound(config.sound_back)
     S.ready, S.closing, S.close_frames = false, true, 0
     S.model.hide()
     S.model_busy = true
@@ -995,7 +995,7 @@ function Step()
   end
   if S.closing then
     S.close_frames = S.close_frames + 1
-    if S.model.released() or S.close_frames >= L.close_frames then
+    if S.model.released() or S.close_frames >= config.close_frames then
       if not S.model.released() then
         Log("close: the model was not freed after", S.close_frames, "frames: closing anyway")
       end

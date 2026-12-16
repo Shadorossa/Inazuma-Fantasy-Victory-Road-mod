@@ -30,11 +30,27 @@ remove_block = [
 # The PEG / SP gauge layer hangs where cr_ph_tension instance 0 hangs on the card (one attach row per instance).
 [[VRFW.MenuObjectSet]]
 object = "cr_ph_skill_detail_info"
+set = [{ parameter = "m_drawPriority", match = { 1 = 570 }, values = { 1 = 302 } }]
 copy = [
   { parameter = "NullLayerName", match = { 3 = "cr_ph_tension", 4 = 0 }, values = { 3 = "victoryroaddeluxe_spirit_peg_pool", 4 = 0 }, optional = true },
   { parameter = "NullLayerName", match = { 3 = "cr_ph_tension", 4 = 0 }, values = { 3 = "victoryroaddeluxe_spirit_peg_pool", 4 = 1 }, optional = true },
   { parameter = "NullLayerName", match = { 3 = "cr_ph_tension", 4 = 0 }, values = { 3 = "victoryroaddeluxe_spirit_peg_pool", 4 = 2 }, optional = true },
 ]
+
+# Draw priorities: the page's layers sit with the rest of the player page (301-307), never at the 570 of the game's move
+# windows their objects were built from. The bank opens the plate with 400 added to every layer (personal_plate_menu
+# OnOpenPersonalPlateLayerCommon): 570 became 970, over the bank's own windows (the player filter is at 880).
+[[VRFW.MenuObjectSet]]
+object = "cr_ph_face"
+set = [{ parameter = "m_drawPriority", match = { 1 = 570 }, values = { 1 = 303 } }]
+
+[[VRFW.MenuObjectSet]]
+object = "cr_ph_tension"
+set = [{ parameter = "m_drawPriority", match = { 1 = 570 }, values = { 1 = 303 } }]
+
+[[VRFW.MenuObjectSet]]
+object = "cr_ph_armour_tag"
+set = [{ parameter = "m_drawPriority", match = { 1 = 580 }, values = { 1 = 304 } }]
 
 # ---- personal_plate_menu
 [[VRFW.MenuPatch]]

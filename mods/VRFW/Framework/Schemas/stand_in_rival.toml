@@ -18,7 +18,7 @@ doc = {
 
 [add.entry.StandInRival]
 doc = "a free-match game whose rival is a slot team standing in for a team of a pool: drawn once, or again every period (`refresh`); the slot team's own name and crest show in the list, its players hidden or not, and a win can pay a reward and send a signal once per period"
-game = { type = "string", required = true, doc = "the free-match game (its SOCCER_GAME_INFO name: the `Game` of its [[VRFW.FreeMatchTab]] Teams entry)" }
+game = { type = "string", required = true, doc = "the free-match game (its SOCCER_GAME_INFO name: the `game` of its team's `free_match`)" }
 slot = { type = "string", required = true, doc = "the slot team (its game key, `evt_…`): an ordinary team with its own player rows and staff, the game's rival; it plays as the drawn team (CMND_VRFW_TEAM_STAND_IN)" }
 class = { type = "int", min = 1, max = 255, required = true, doc = "the difficulty row (class) of `game` that plays the drawn team; its win counts" }
 pool_class = { type = "int", min = 1, max = 255, doc = "the pool: every free-match team of this class (VRFW.catalogue.free_match_teams); default `class`" }

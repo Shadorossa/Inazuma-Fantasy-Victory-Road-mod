@@ -32,7 +32,7 @@ handler = "VRFW.achievements.categories"
 name = "CMND_VRFW_ACHIEVEMENT_ENTRIES"
 handler = "VRFW.achievements.entries"
 
-# () -> the rewards earned and not paid yet: { { key, item, count, name } } (the menu side pays them, achievements.md §2b).
+# () -> the rewards earned and not paid yet: { { key, item, count, name } | { key, card, level, name } } (the menu side pays them, achievements.md §2b).
 [[VRFW.Command]]
 name = "CMND_VRFW_ACHIEVEMENT_REWARDS"
 handler = "VRFW.achievements.rewards"
@@ -47,7 +47,7 @@ handler = "VRFW.achievements.claim"
 name = "CMND_VRFW_ACHIEVEMENT_CLAIM_ALL"
 handler = "VRFW.achievements.claim_all"
 
-# (key, item name) -> true: that reward was given; never paid again in the slot.
+# (key, item or card id) -> true: that reward was given; kept by its id, never paid again in the slot.
 [[VRFW.Command]]
 name = "CMND_VRFW_ACHIEVEMENT_REWARDED"
 handler = "VRFW.achievements.rewarded"

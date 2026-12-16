@@ -13,7 +13,7 @@ local info, warn = VRFW.logger("synergy_categories")
 local SLOT_KINDS_HIGH = 0x300
 -- SynergyIconDraw's request: the active overlay's flag; the texture slots it sets.
 local REQ_ITEM, REQ_ACTIVE = 4, 0xA
-local SLOT_PLATE, SLOT_ACTIVE = 0xAF69D229, 0x4D6E248   -- synergy_icon_base01 / synergy_active01
+local SLOT_PLATE, SLOT_ACTIVE = VRFW.crc32("synergy_icon_base01"), VRFW.crc32("synergy_active01")
 
 local ON = Categories.rule_on()
 
@@ -133,16 +133,91 @@ local function on_icon(ev)
   return nil
 end
 
+-- The player card's synergy marks: its two texture slots, the request's offsets and the teams' synergy slots.
+local CARD_SLOTS = {}
+for i, name in ipairs({ "icon_synergy01", "icon_synergy02" }) do CARD_SLOTS[i] = u32(Id.parse(name, { hash_names = true })) end
+local Memory = VRFW.memory
+-- A profile number (a struct field's offset, a struct's size, a field), nil when the profile lacks it.
+local function known(read, ...)
+  local ok, v = pcall(read, ...)
+  return ok and type(v) == "number" and v or nil
+end
+local CARD = {}
+for _, f in ipairs({ "Chara", "TeamSet", "TeamType", "ByTeamNo", "TeamNo" }) do CARD[f] = known(Memory.field_of, "SynergyCardRequest", f) end
+local TEAM_SLOTS = known(Memory.field_of, "TeamInfo", "Synergies")
+local MATCH_SLOTS = known(Memory.field_of, "MatchTeam", "Synergies")
+local SLOT_SIZE = known(Memory.size_of, "TeamSynergySlot")
+local MATCH_RECORDS = known(VRFW.game.field, "Match.TeamRecords")
+local MATCH_STRIDE = known(VRFW.game.field, "Match.TeamStride")
+local MATCH_TEAMS = known(VRFW.game.field, "Match.TeamCount")
+-- The card marks run only when the profile gives every number they read.
+local CARD_READY = CARD.Chara and CARD.TeamSet and CARD.TeamType and CARD.ByTeamNo and CARD.TeamNo and TEAM_SLOTS
+  and MATCH_SLOTS and SLOT_SIZE and MATCH_RECORDS and MATCH_STRIDE and MATCH_TEAMS and true or false
+local item_buffer = nil
+
+-- The address of the first synergy slot of the card's team, or nil.
+local function card_team_slots(request)
+  if (rd("u8", request + CARD.ByTeamNo) or 0) == 1 then
+    local no, block = rd("u8", request + CARD.TeamNo) or MATCH_TEAMS, VRFW.game["SynergyCategories.MatchBlock"]()
+    if no >= MATCH_TEAMS or not block then return nil end
+    return block + MATCH_RECORDS + no * MATCH_STRIDE + MATCH_SLOTS
+  end
+  local party = VRFW.game["SynergyCategories.Party"]()
+  if not party then return nil end
+  local ok, team = pcall(VRFW.call, "Team.SetStruct", party, rd("u8", request + CARD.TeamSet) or 0,
+    rd("u8", request + CARD.TeamType) or 0)
+  if not ok or not Memory.is_pointer(team) then return nil end
+  return team + TEAM_SLOTS
+end
+
+-- Whether the card's player is a member of synergy `item` on the card's team.
+local function card_member(request, item)
+  item_buffer = item_buffer or Memory.buffer("synergy_card_item", 4)
+  Memory.write("u32", item_buffer, item)
+  local chara = rd("u32", request + CARD.Chara) or 0
+  local ok, member
+  if (rd("u8", request + CARD.ByTeamNo) or 0) == 1 then
+    ok, member = pcall(VRFW.call, "SynergyCategories.MemberMatch", chara, item_buffer, rd("u8", request + CARD.TeamNo) or 0)
+  else
+    ok, member = pcall(VRFW.call, "SynergyCategories.Member", chara, item_buffer, rd("u8", request + CARD.TeamSet) or 0,
+      rd("u8", request + CARD.TeamType) or 0)
+  end
+  return ok and member == 1
+end
+
+-- A drawn player card: each synergy mark takes the plate of its synergy's category, in the game's order (the first
+-- mark stands for the first synergy he is in, the second for the second slot's when he is in both).
+local function on_card_icon(ev)
+  local layer, request = ev.args[1], ev.args[2]
+  if not Memory.is_pointer(request) then return nil end
+  local slots = card_team_slots(request)
+  if not slots then return nil end
+  local mark = 0
+  for i = 1, #CARD_SLOTS do
+    local item = rd("u32", slots + (i - 1) * SLOT_SIZE) or 0
+    if item ~= 0 and card_member(request, item) then
+      mark = mark + 1
+      local c = Categories.of(item)
+      if c then pcall(VRFW.call, "SynergyCategories.SetLayerSprite", layer, c.sheet, c.plate, CARD_SLOTS[mark], 0, 1) end
+    end
+  end
+  return nil
+end
+
 VRFW.on("hook:SynergyCategories.ListFill", on_list_fill)
 VRFW.on("hook:VRFW.EquipPickerListBuilt:post", function(ev)
   if not ON then return nil end
   return on_built(ev)
 end)
 VRFW.on("hook:SynergyCategories.Icon:post", on_icon)
+VRFW.on("hook:SynergyCategories.CardIcon:post", on_card_icon)
 
 if ON then
   local applied = {}
-  for _, name in ipairs({ "SynergyCategories.ListFill", "SynergyCategories.Icon" }) do
+  local hooks = { "SynergyCategories.ListFill", "SynergyCategories.Icon" }
+  if CARD_READY then hooks[#hooks + 1] = "SynergyCategories.CardIcon"
+  else warn("card synergy marks left as the game draws them: the profile lacks an offset of SynergyCardRequest, TeamInfo, MatchTeam or TeamSynergySlot") end
+  for _, name in ipairs(hooks) do
     local ok, r, why = pcall(VRFW.hook.apply, name)
     applied[#applied + 1] = name .. ((ok and r) and " on" or (" OFF (" .. tostring(ok and why or r) .. ")"))
   end

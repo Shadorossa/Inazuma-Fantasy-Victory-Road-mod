@@ -135,8 +135,8 @@ local function publish_root_load()
   pcall(VRFW.native.table_clear, K.ROOT_LOAD_TABLE)
   if not on then return end
   for _, s in ipairs(scenes) do
-    for name in pairs(s.root_menus) do
-      pcall(VRFW.native.table_set, K.ROOT_LOAD_TABLE, Id.unsigned(D.id_of(name) or 0), 1)
+    for name, rm in pairs(s.root_menus) do
+      if not rm.on_request then pcall(VRFW.native.table_set, K.ROOT_LOAD_TABLE, Id.unsigned(D.id_of(name) or 0), 1) end
     end
   end
 end
@@ -796,10 +796,10 @@ local function start()
         if id then hide[#hide + 1] = id else warn(string.format("%s: root menu %s: hide_layers item %d: not a name or an id", d.where, d.v.menu, i)) end
       end
       s.root_menus[d.v.menu] = { menu = d.v.menu, shot = d.v.shot or "", hide_layers = hide, play_mode = d.v.play_mode,
-        photo = d.v.photo or "" }
+        photo = d.v.photo or "", on_request = d.v.on_request == true }
       info(string.format("scene %s: root menu %s opens over it without a reset (shot %s, %d layer(s) hidden, play mode %d%s)",
         s.key, d.v.menu, d.v.shot ~= "" and d.v.shot or "kept", #hide, d.v.play_mode,
-        (d.v.photo or "") ~= "" and (", photo " .. d.v.photo) or ""))
+        ((d.v.photo or "") ~= "" and (", photo " .. d.v.photo) or "") .. (d.v.on_request == true and ", only when it asks" or "")))
     elseif d.entry == "MenuScenePhoto" and s then
       s.photos = s.photos or {}
       if #d.v.rows ~= #d.v.row_z or #d.v.rows == 0 then
@@ -3164,6 +3164,15 @@ function Duel.actors(s, du, photo)
     captain = p.captain, away = p.away, face = s.actor_face, hold_face = s.actor_hold_face,
     slot = Duel.SLOT, x = d.x, y = d.y or 0, z = d.z, rot = d.rot, clip = clip, clip_list = { clip }, clips = d.clip }
   out.sig = (photo.sig or "") .. "," .. id
+  if du.logged ~= out.sig then
+    du.logged = out.sig
+    local cap = nil
+    for i = 1, photo.n do
+      if photo[i].photo == "captain" then cap = photo[i] end
+    end
+    info(string.format("face-off %s actors: person at (%.2f, %.2f, %.2f) rot %.1f; photo captain %s", du.id, d.x, d.y or 0,
+      d.z, d.rot, cap and string.format("at (%.2f, %.2f, %.2f) rot %.1f", cap.x, cap.y or 0, cap.z, cap.rot or 0) or "none"))
+  end
   return out
 end
 
@@ -4681,15 +4690,19 @@ function MenuScene.RootClosed(menu)
   return 1
 end
 
--- CMND_VRFW_MENU_SCENE_HOSTS(menu) -> true | false: a menu scene may be drawn under menu `menu`: the menu of a scene
--- (its own, or one a main menu entry selected) or a root menu a scene declares ([[VRFW.Menu.SceneRootMenu]]).
+-- CMND_VRFW_MENU_SCENE_HOSTS(menu) -> hosts, loads: hosts = a menu scene may be drawn under menu `menu`: the menu of a
+-- scene (its own, or one a main menu entry selected) or a root menu a scene declares ([[VRFW.Menu.SceneRootMenu]]);
+-- loads = that scene comes at every open of the menu (false for a root menu declared only with `on_request`).
 function MenuScene.Hosts(menu)
   menu = tostring(menu or "")
-  if by_menu[menu] or selected[menu] then return true end
+  if by_menu[menu] or selected[menu] then return true, true end
+  local hosts = false
   for _, s in ipairs(scenes) do
-    if s.menu == menu or s.root_menus[menu] then return true end
+    local rm = s.root_menus[menu]
+    if s.menu == menu or rm and not rm.on_request then return true, true end
+    hosts = hosts or rm ~= nil
   end
-  return false
+  return hosts, false
 end
 
 -- The game's map names by id (map_data m_MapInfoList): "%08X" of the map id -> map name. Kept between starts
@@ -4757,7 +4770,8 @@ end
 -- back into a scene's root menu»): ROOT_WAY.hand_over = the open root menu hands over to it now (no reset: the run is at
 -- `options` at once), ROOT_WAY.reset = the carried game's straight reset opens it (the run goes to `options` at that
 -- reset); none = the title loads the scene (it reads the save). MenuScene.Travel("cancel") takes a straight way back.
-function MenuScene.RootEnter(menu, home, way)
+-- `asked` = true: the menu itself asks for its scene; a root menu declared with `on_request` is refused without it.
+function MenuScene.RootEnter(menu, home, way, asked)
   local wanted = tonumber(menu)
   menu = tostring(menu or "")
   if run.failed or not live then return "", "the menu scenes are off this session" end
@@ -4769,7 +4783,7 @@ function MenuScene.RootEnter(menu, home, way)
         if Id.unsigned(D.id_of(name) or 0) == Id.unsigned(wanted) then rm, menu = r, name end
       end
     end
-    if rm then
+    if rm and (asked == true or not rm.on_request) then
       apply_map_from(s, home)
       selected[s.menu], root_entry = s.key, { key = s.key, rm = rm, at_reset = way == ROOT_WAY.reset }
       local covered = entry_cover_hold(s.key)
@@ -4785,7 +4799,7 @@ function MenuScene.RootEnter(menu, home, way)
       return s.key
     end
   end
-  return "", "no scene declares root menu " .. menu
+  return "", "no scene loads for root menu " .. menu .. " now"
 end
 
 -- CMND_VRFW_MENU_SCENE_ROOT_MENU(menu) -> table | "": the root menu `menu` the title opened over the scene as its top menu
@@ -4826,7 +4840,7 @@ function MenuScene.RootMenu(menu)
   for i, id in ipairs(rm.hide_layers) do hide[i] = id end
   for i, id in ipairs(s.close_menus) do close[i] = id end
   return { key = s.key, hide_layers = hide, close_menus = close, people = people and 1 or 0,
-    room_fade_seconds = people and s.actor_fade_seconds or 0 }
+    room_fade_seconds = people and s.actor_fade_seconds or 0, on_request = rm.on_request }
 end
 
 -- The states of an entry that are black (the title closed, the field not handed over yet).

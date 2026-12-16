@@ -69,6 +69,11 @@ name = "basicqol_picker_tile"
 from = "vs01_43_enjoy_team_select_emblem_icon"
 priority = 551
 set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/107_vs/vs01/vs01_43/vs01_43.g4pkm" }, values = { 1 = "common/menu/102_team/team06/basicqol_picker_tile/basicqol_picker_tile.g4pkm" } }]
+# The retail tile's colour preset gray_out holds only its picture: both plates join it, so a missing item's whole tile dims.
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["enjoy_list_p1_base01_mat_01"] },
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["enjoy_list_p2_base01_mat_01"] },
+]
 
 # The bar's atlas: the retail object names none and these menus never load it (the bar and sort icon stay undrawn).
 [[VRFW.MenuObject]]

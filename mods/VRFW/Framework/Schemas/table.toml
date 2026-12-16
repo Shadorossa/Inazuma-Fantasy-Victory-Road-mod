@@ -14,23 +14,26 @@ doc = {
   es = "Añade, cambia o borra filas de una tabla del juego.",
 }
 
-[add.entry.Add]
-entry_table = "add"
-key = { type = "any", required = true }
-from = { type = "any", required = true }
-cells = { type = "table", required = true }
+[add.entry.TableEdit]
+doc = "a new row of the table"
+id = { type = "any", required = true, doc = "the key of the new row: a number, a game name, or the values of the key columns" }
+from = { type = "any", required = true, doc = "the row it starts as a copy of" }
+cells = { type = "table", required = true, doc = "its other values, by column" }
 
-[add.entry.Delete]
-entry_table = "delete"
-key = { type = "int", required = true }
+[add.entry.Edit]
+entry_table = "edit"
+doc = "new values of a row the table has"
+id = { type = "any", required = true, doc = "the key of the row" }
+cells = { type = "table", required = true, doc = "the values that change, by column" }
 
-[add.entry.Set]
-entry_table = "set"
-key = { type = "string" }
-cells = { type = "table" }
+[add.entry.Remove]
+entry_table = "remove"
+doc = "a row that leaves the table"
+id = { type = "any", required = true, doc = "the key of the row" }
 
 [add.entry.File]
 file_root = true
+game_path = { type = "string", required = true, doc = "the game file that holds the table, from its data folder: `common/gamedata/post/post_notice_config`" }
 list = { type = "string" }
 table = { type = "string" }
 key_columns = { type = "strings" }

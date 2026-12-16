@@ -80,10 +80,38 @@ if VRFW.list_screen == nil then
       end)
     end
 
+    --- Draws the next plate of the pool as plain shape `shape` (VRFW.screen_art.plain) in `colour`: a plain colour
+    --- ({r, g, b}, 0..1), or a VRFW UI palette role (VRFW.ui_palette.rgb: the dark theme's or the light mode's), so the
+    --- shape follows the mode in force.
+    function B.shape(shape, colour, x, y, w, h, priority, alpha)
+      local rgb = type(colour) == "table" and colour or {VRFW.ui_palette.rgb(colour)}
+      if rgb[1] == nil then
+        return
+      end
+      NextPlate(priority, alpha, function(layer, idx)
+        kit.tinted_quad(layer, idx, shape, rgb, x, y, w, h)
+      end)
+    end
+
     --- Draws the next plate of the pool as a square of the plain colour `rgb` ({r, g, b}, 0..1).
     function B.swatch(rgb, x, y, w, h, priority, alpha)
+      B.shape("square", rgb, x, y, w, h, priority, alpha)
+    end
+
+    --- Draws the next plate of the pool as a square of VRFW UI palette role `role`'s colour.
+    function B.fill(role, x, y, w, h, priority, alpha)
+      B.shape("square", role, x, y, w, h, priority, alpha)
+    end
+
+    --- Draws the next plate of the pool as sprite `sprite` of atlas `atlas`, of the game or of any mod. The atlas is
+    --- loaded here: the screen draws again once it is in (the kit's `redraw`).
+    function B.sprite(atlas, sprite, x, y, w, h, priority, alpha)
+      local texture = kit.texture(atlas)
+      if not texture then
+        return
+      end
       NextPlate(priority, alpha, function(layer, idx)
-        kit.tinted_quad(layer, idx, "square", rgb, x, y, w, h)
+        kit.textured_quad(layer, idx, texture, VRFW.crc32(sprite), x, y, w, h)
       end)
     end
 
@@ -98,8 +126,9 @@ if VRFW.list_screen == nil then
       return widths[text] ~= nil and widths[text] * L.text_scale * (scale or 1) or nil
     end
 
-    --- Draws the next text line of the pool, its left edge at x and its middle at y, `scale` times the layout's size.
-    function B.line(text, x, y, scale)
+    --- Draws the next text line of the pool, its left edge at x and its middle at y, `scale` times the layout's size, in
+    --- VRFW UI palette role `role`'s colour (VRFW.ui_palette.hex), or the text style's own colour without one.
+    function B.line(text, x, y, scale, role)
       local idx = used.text
       if idx >= size.text then
         return
@@ -109,6 +138,9 @@ if VRFW.list_screen == nil then
       kit.show(N.text, idx)
       kit.scale(N.text, idx, size, size)
       Menu(VRFW.commands.SET_MENU_TEXT_STRING, N.text, N.text_on, text, idx)
+      local rgb = role ~= nil and VRFW.ui_palette.hex(role) or nil
+      kit.set(N.text, idx, "ink", VRFW.commands.TEXT_COLOUR, N.text, idx, N.text_on, rgb ~= nil,
+        rgb ~= nil and VRFW.text_colour(rgb) or 0)
       Menu(VRFW.commands.SET_MENU_TEXT_VISIBLE, N.text, N.text_on, true, idx)
       Menu(VRFW.commands.SET_MENU_TEXT_VISIBLE, N.text, N.text_off, false, idx)
       kit.set(N.text, idx, "prio", VRFW.screen_kit.C.SET_PRIO, N.text, idx, L.priority_text, true)

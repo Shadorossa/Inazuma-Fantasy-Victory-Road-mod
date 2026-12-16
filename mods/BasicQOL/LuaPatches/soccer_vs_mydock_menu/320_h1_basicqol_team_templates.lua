@@ -12,10 +12,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.

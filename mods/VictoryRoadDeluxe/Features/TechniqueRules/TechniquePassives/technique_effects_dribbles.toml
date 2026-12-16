@@ -146,12 +146,12 @@ effects = { technique_power = "+15%", if = { zone = "rival_box" } }
 [[add]]
 id = "te_who00600"
 technique = ["VR.Technique.Foul_Offence_3", "VR.Technique.Foul_Offence_3_Override"]
-effects = { technique_power = "+12%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_who00590"
 technique = "VR.Technique.Air_Ride"
-effects = { technique_power = "+12%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { behind = 2 } } }
 
 # Cruce explosivo (who00790)
 [[add]]
@@ -473,7 +473,7 @@ effects = { technique_power = "+12%", if = { score = "losing", zone = "own_half"
 [[add]]
 id = "te_who00450"
 technique = "VR.Technique.Big_Fan"
-effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { ahead = 2 } } }
 
 # Carrera afanosa (who10040)
 [[add]]
@@ -534,7 +534,7 @@ effects = { tension_cost = "-20%", if = { score = "winning" } }
 [[add]]
 id = "te_who10070"
 technique = "VR.Technique.Ghoulish_Glare"
-effects = { technique_power = "+15%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { behind = 2 } } }
 
 [[add]]
 id = "te_who10080"
@@ -579,13 +579,13 @@ do = { down = "+20%" }
 [[add]]
 id = "te_who00100"
 technique = "VR.Technique.Black_Magic"
-effects = { tension_cost = "-20%", if = { score = "winning_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { ahead = 2 } } }
 
 # Choque directo (who00960)
 [[add]]
 id = "te_who00960"
 technique = "VR.Technique.Guided_Collide"
-effects = { tension_cost = "-20%", if = { score = "losing_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { behind = 2 } } }
 
 # Plumas brillantes (who01270)
 [[add]]

@@ -80,7 +80,7 @@ local PILL = {
   ICON_TEX = "#/menu/200_icon/02_icon_item/icon_item10.g4tx",   -- hashed where it is drawn
   ICON = @crc:tk_rg000001@,      -- the Rogue points icon (items\rogue_points.toml)
   ICON_NODE = @crc:icon_token_dmy01@, -- icon_token_dmy01
-  NUM_PRIM = 112229990,   -- the pill's number primitive (name not known; VRFW's menu_graphic_number_config row 0x06B07E66)
+  NUM_PRIM = @crc:num_token01_04@,   -- the pill's number primitive (VRFW's menu_graphic_number_config)
 }
 
 local C = {
@@ -100,7 +100,7 @@ local MS = {
   HIT_TAB_W = 46, HIT_TAB_H = 26,   -- half the tab item's 92 x 52 plate
 }
 local CUR = @crc:cursor@
-local FN = {UP = 2864407055, DOWN = 1347867430, LEFT = 919512181, RIGHT = 3615535246,
+local FN = {UP = @crc:rogue_map_up@, DOWN = @crc:rogue_map_down@, LEFT = @crc:rogue_map_left@, RIGHT = @crc:rogue_map_right@,
             TAB_PREV = @crc:inarogue_shop_tab_prev@, TAB_NEXT = @crc:inarogue_shop_tab_next@,
             PAGE_PREV = @crc:inarogue_shop_page_prev@, PAGE_NEXT = @crc:inarogue_shop_page_next@}
 local K_ENTER = @crc:CMD_ENTER@
@@ -671,7 +671,7 @@ local function UpdateTitle()
     title = title .. " · " .. (list[1].team or "")
   end
   funcLuaMenuCommand(C.TEXT, L_HEADER, @crc:_text_sub_title02@, title, 0)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, VRFW.crc32("#/menu/220_img/rogue/rogue_mode.g4tx"), @crc:rogue_mode_plate@ --[[INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
 end
 
 --@lib victoryroaddeluxe_inarogue_screen.lua#ButtonGuide

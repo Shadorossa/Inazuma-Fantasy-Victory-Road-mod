@@ -1,0 +1,27 @@
+type = "VRFW.Menu"
+
+# The skip guide of a game event played over the menus (VRFW.event_scene option `hold_skip`): the game's own «hold to
+# skip» guide, its layers and places copied from event_menu, which only the field and the match open (no menu scene
+# does). Display only: input priority 0 and no input row; VRFW.event_scene reads the key, opens the screen while the
+# event runs and closes it (script vrfw_event_skip_menu.lua beside this file).
+[[VRFW.MenuScreen]]
+name = "vrfw_event_skip_menu"
+like = "event_menu"
+set = { priority = 0 }
+base = "event_menu"
+script = "vrfw_event_skip_menu.lua"
+
+# The guide hangs on the locator (the locator object's attach row names the guide's layer); both open with the screen.
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "soccer01_31_replay_button_guide_locator" },
+    { layer = "soccer01_32_replay_button_guide" },
+]
+commands = []
+group_base = [
+    { layer = "soccer01_31_replay_button_guide_locator", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "soccer01_32_replay_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+]
+group = [
+    { group = "vrfw_event_skip_menu", flags = [1], slice = [0, 2] },
+]

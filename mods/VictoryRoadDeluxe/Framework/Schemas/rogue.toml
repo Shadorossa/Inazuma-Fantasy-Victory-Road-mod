@@ -4,3 +4,40 @@ type = "VRFW.Framework.DeclSchema"
 id = "VictoryRoadDeluxe.Rogue"
 version = 1
 kind_folder = "Rogue"
+label = {
+  en = "Welcome draw of INAROGUE",
+  es = "Sorteo de bienvenida de INAROGUE",
+}
+doc = {
+  en = "The draw of players of the first entry to INAROGUE: its scene and the summary screen. Read by Modes/InaRogue/Scripts/lib/rogue/welcome_gacha.lua.",
+  es = "El sorteo de jugadores de la primera entrada a INAROGUE: su escena y la pantalla de resumen. Lo lee Modes/InaRogue/Scripts/lib/rogue/welcome_gacha.lua.",
+}
+
+[add.entry.File]
+file_root = true
+
+[add.entry.File.welcome_gacha]
+type = "table"
+doc = "the draw"
+
+[add.entry.File.welcome_gacha.fields]
+event = { type = "string", doc = "the event that plays the draw" }
+orbs = { type = "int", min = 1, doc = "how many orbs the scene shows" }
+empty_orb = { type = "int", min = 0, doc = "the orb look of a place without a player" }
+orb_by_stars = { type = "ints", doc = "the orb look of a player, by his stars (1 to 5)" }
+bustups = { type = "int", min = 0, doc = "how many of the best players the scene shows up close" }
+scene_max_seconds = { type = "int", min = 1, doc = "the longest the scene may last" }
+
+[add.entry.File.welcome_gacha.fields.summary]
+type = "table"
+doc = "the summary screen with the drawn cards"
+
+[add.entry.File.welcome_gacha.fields.summary.fields]
+rows = { type = "ints", doc = "how many cards each row holds" }
+tile = { type = "number", doc = "the size of a card, in pixels" }
+gap = { type = "number", doc = "the space between cards, in pixels" }
+centre_y = { type = "numbers", doc = "the height of the middle of each row, in pixels" }
+offset = { type = "numbers", doc = "how far the cards move from their place (x, y)" }
+scale = { type = "number", doc = "the size of the card drawing" }
+hide_meshes = { type = "strings", doc = "the pieces of the game's card that are not drawn" }
+hide_texts = { type = "strings", doc = "the texts of the game's card that are not drawn" }

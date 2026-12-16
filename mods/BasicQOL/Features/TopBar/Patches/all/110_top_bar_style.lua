@@ -95,7 +95,7 @@ if BasicQOL.top_bar == nil then
     end
     local s = 1
     if type(maxw) == "number" and maxw > 0 then
-      local w = VRFW.host.menu_command(C.GET_MENU_TEXT_RECT_SIZE, TB.LABEL_LAYER, 0, Page.TXT.NODE, text)
+      local w = VRFW.text_fold.measure(TB.LABEL_LAYER, 0, Page.TXT.NODE, text)
       if type(w) == "number" and w > maxw then s = maxw / w end
     end
     label(TB.LABEL_LAYER, idx, text, x, y, s)

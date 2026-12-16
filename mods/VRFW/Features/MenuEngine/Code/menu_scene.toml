@@ -95,12 +95,12 @@ handler = "MenuScene.Resume"
 name = "CMND_VRFW_MENU_SCENE_HAND_TO"
 handler = "MenuScene.HandTo"
 
-# (menu) -> true | false: a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors.
+# (menu) -> hosts, loads: hosts = a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors; loads = the scene comes at every open of the menu (false: every root menu declaration of it has on_request = true).
 [[VRFW.Command]]
 name = "CMND_VRFW_MENU_SCENE_HOSTS"
 handler = "MenuScene.Hosts"
 
-# (menu[, home stadium map id]) -> key | "", why: with no scene up the main menu loads the scene that declares root menu `menu` for it: the field hands over to the title, which opens that menu as its top menu. A scene with map_from = "home_stadium" loads the given home stadium (0 = its declared map). A third argument opens the scene loader (Options) without the title: "hand_over" = the open root menu hands over to it now (the run at options at once), "reset" = the carried game's straight reset opens it (the run at options at that reset).
+# (menu[, home stadium map id]) -> key | "", why: with no scene up the main menu loads the scene that declares root menu `menu` for it: the field hands over to the title, which opens that menu as its top menu. A scene with map_from = "home_stadium" loads the given home stadium (0 = its declared map). A third argument opens the scene loader (Options) without the title: "hand_over" = the open root menu hands over to it now (the run at options at once), "reset" = the carried game's straight reset opens it (the run at options at that reset). A fourth argument true = the menu asks for its scene itself: without it a root menu declared with on_request = true is refused.
 [[VRFW.Command]]
 name = "CMND_VRFW_MENU_SCENE_ROOT_ENTER"
 handler = "MenuScene.RootEnter"

@@ -12,13 +12,12 @@ label = {
 
 [add.entry.Context]
 entry_table = "context"
-key = { type = "string", required = true }
+id = { type = "string", required = true }
 enter_menus = { type = "strings", required = true }
 leave_menus = { type = "strings", required = true }
 
-[add.entry.Rule]
-entry_table = "rule"
-key = { type = "string", required = true }
+[add.entry.GameMode]
+id = { type = "string", required = true }
 order = { type = "int", required = true }
 state = { type = "string" }
 state_is = { type = "int" }

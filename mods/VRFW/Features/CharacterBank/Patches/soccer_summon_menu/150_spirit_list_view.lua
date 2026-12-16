@@ -30,13 +30,14 @@ if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
   -- The button guide's inputs of the refused actions in the list's normal state (retail UpdateButtonGuide, state 0):
   -- Accept opens the card (upgrade), FUNC3 / FUNC4 select and toggle the list, FUNC5 the bean trade. The dock switch
   -- guide shows only in the selection, which is refused.
-  local GUIDE_KEYS = { 1981080283 --[[CMD_ENTER]], 3421673595 --[[CMD_FUNC3]], 1435897304 --[[CMD_FUNC4]], 579943758 --[[CMD_FUNC5]] }
+  local GUIDE_KEYS = { VRFW.name_ids.CMD_ENTER, VRFW.name_ids.CMD_FUNC3, VRFW.name_ids.CMD_FUNC4, VRFW.name_ids.CMD_FUNC5 }
   -- OnFunction ids the view refuses: the upgrade screen, selection, the list toggle, the bean trade, the filter (sort and
   -- status pages stay; L2 / R2 turn the tab pages while the bar has more than one, the game's L2 / R2 actions then run
   -- from their free key: VRFW.tab_pages)
+  local SELECT, TOGGLE_LIST, BEANS_TRADE = 4048164086, 1708665184, 2694762824
   local REFUSED_FUNCTIONS = {
-    [4048164086] = true, [1708665184] = true,
-    [2694762824] = true, [2143575837] = true, [2294853123] = true,
+    [SELECT] = true, [TOGGLE_LIST] = true,
+    [BEANS_TRADE] = true, [VRFW.name_ids.filter] = true, [VRFW.menu_keys.NEXT_DOCK] = true,
   }
 
   local log = VRFW.logger.new("VRFW.spirit_list_view")

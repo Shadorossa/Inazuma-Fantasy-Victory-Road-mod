@@ -278,7 +278,7 @@ local function Leave(result)
   HubYield(false)
   HEADROW.free()
   if Model ~= nil and Model.cam then        -- the shared menu model camera back (Model.place's fallback)
-    pcall(funcLuaCommand, 284729675, 1752770328, 0, 0, 0)
+    pcall(funcLuaCommand, 284729675, @crc:MenuCamera@, 0, 0, 0)
     Model.cam = nil
   end
   Close(result)

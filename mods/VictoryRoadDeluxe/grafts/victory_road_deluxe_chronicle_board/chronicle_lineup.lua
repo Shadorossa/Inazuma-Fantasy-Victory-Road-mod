@@ -73,8 +73,8 @@ P.SPRITE_CARD = {
     @crc:_pos_gauge_exp_s01@, @crc:_pos_ai_role02@, @crc:_num_chr_s01@,
     @crc:_num_chr_s02@},
   MESHES_OFF = {@crc:_icon_chr_gradation_s01@, @crc:_seasonal_frame_s01@, @crc:_avatar_frame_s01@, @crc:_icon_chr_focus_s01@, @crc:_icon_chr_position_dmy_s01@, @crc:_icon_base_s01@, @crc:_icon_chr_type_dmy_s01@, @crc:_icon_captain02@,
-    @crc:_icon_teamdock01@, @crc:_icon_ai_role_dmy02@, @crc:_gtxt_lv_s01@, @crc:_icon_chr_def01_s@, @crc:_icon_chr_grayout01_s@, @crc:_basara_avatar_s01@, @crc:_num_chr_dmy_s01@, @crc:_num_chr_dmy_s02@, 3899116140,
-    3397635553, @crc:_icon_synergy_s01@, @crc:_icon_synergy_s02@},
+    @crc:_icon_teamdock01@, @crc:_icon_ai_role_dmy02@, @crc:_gtxt_lv_s01@, @crc:_icon_chr_def01_s@, @crc:_icon_chr_grayout01_s@, @crc:_basara_avatar_s01@, @crc:_num_chr_dmy_s01@, @crc:_num_chr_dmy_s02@, @crc:_gauge_exp_base_s01@,
+    @crc:_gauge_exp_s01@, @crc:_icon_synergy_s01@, @crc:_icon_synergy_s02@},
 }
 
 local function reset()

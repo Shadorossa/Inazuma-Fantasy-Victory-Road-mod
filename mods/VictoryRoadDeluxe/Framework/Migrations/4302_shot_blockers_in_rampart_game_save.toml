@@ -1,0 +1,24 @@
+type = "VRFW.Framework.Migration"
+# Migration 4301 in the game's own saves: a player's five team passives (teamPassiveInfo idCrc) and his board's passive
+# draws and overwrites. The card builds of VictoryRoadDeluxe read their passives through these pairs too
+# (docs/framework/item-successors.md).
+number = 4302
+id = "VictoryRoadDeluxe.shot_blockers_in_rampart_game_save"
+description = "The passives of the removed archetype Shot Blockers become Rampart's in the game saves"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["idCrc", "lotPassiveSkillID", "overWritePassiveSkillID"]
+pairs = [
+  ["victoryroaddeluxe_shot_blockers_keeper", "victoryroaddeluxe_rampart_keeper"],
+  ["victoryroaddeluxe_shot_blockers_rival_tension", "victoryroaddeluxe_rampart_after_block"],
+  ["victoryroaddeluxe_shot_blockers_against_chains", "victoryroaddeluxe_rampart_own_box"],
+  ["victoryroaddeluxe_shot_blockers_recast", "victoryroaddeluxe_rampart_sturdy_walls"],
+  ["victoryroaddeluxe_rampart_quick_walls", "victoryroaddeluxe_rampart_sturdy_walls"],
+]
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

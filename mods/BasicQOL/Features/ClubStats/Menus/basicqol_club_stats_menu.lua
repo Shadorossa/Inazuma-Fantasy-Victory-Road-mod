@@ -32,7 +32,7 @@ local function Names()
   -- the kit minifaces' nodes
   MINI = { MESH = VRFW.crc32("_icon_chr_dmy01"), SLOT = VRFW.crc32("icon_chr_dmy01"), PX = 64, CX = 63,
     TEXT = VRFW.crc32("_text_name01"), TEXT_VISIBLE = VRFW.commands.SET_MENU_TEXT_VISIBLE,
-    HIDE = { VRFW.crc32("_icon_check_box01"), VRFW.crc32("_icon_check01"), VRFW.crc32("_chr_line01"), VRFW.crc32("_icon_series_dmy01"), 1504513272, 782908526, VRFW.crc32("_chr_base01") } }
+    HIDE = { VRFW.crc32("_icon_check_box01"), VRFW.crc32("_icon_check01"), VRFW.crc32("_chr_line01"), VRFW.crc32("_icon_series_dmy01"), VRFW.crc32("_icon_series_dmy02"), VRFW.crc32("_icon_series_dmy03"), VRFW.crc32("_chr_base01") } }
 end
 
 -- retail text rules: no outline (2d0); white for the open tab and the bands, grey (k) for the other tab, headings,

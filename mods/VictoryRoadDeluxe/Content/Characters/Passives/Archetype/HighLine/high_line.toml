@@ -1,0 +1,60 @@
+type = "VRFW.Character.Archetype"
+# «Línea adelantada»: the team whose defence catches the rival offside.
+
+[[add]]
+id = "High_Line"
+label = {
+  en = "High Line",
+  es = "Línea adelantada",
+  fr = "Ligne haute",
+  de = "Hohe Linie",
+  it = "Linea alta",
+  pt = "Linha alta",
+  ja = "ハイライン",
+  zh_hans = "高位防线",
+  zh_hant = "高位防線",
+}
+description = {
+  en = "The defence plays far from its goal: push up together,\ncatch the rival offside and close the spaces.",
+  es = "La defensa juega lejos de su portería: adelantaos juntos,\ndejad al rival en fuera de juego y cerrad espacios.",
+  fr = "La défense joue loin de son but : montez ensemble,\nprenez l'adversaire au hors-jeu et fermez les espaces.",
+  de = "Die Abwehr steht weit vor dem Tor: Rückt gemeinsam auf,\nstellt den Gegner ins Abseits und macht die Räume eng.",
+  it = "La difesa gioca lontano dalla porta: salite insieme,\nmettete il rivale in fuorigioco e chiudete gli spazi.",
+  pt = "A defesa joga longe do gol: subam juntos,\ndeixem o rival impedido e fechem os espaços.",
+  ja = "高い位置で守るチーム。\nラインを上げてオフサイドをとり、スペースを消そう。",
+  zh_hans = "防线远离球门的队伍。\n一起压上，制造越位，封锁空间。",
+  zh_hant = "防線遠離球門的隊伍。\n一起壓上，製造越位，封鎖空間。",
+}
+up = { charge = "+2", on = { event = "VR.Event.Rival_Offside", by = "team" } }
+down = { charge = "-3", on = { event = "VR.Event.Goal", by = "rival" } }
+per_level = { pressure = "+5%", to = "df" }
+
+[add.passive.Speed]
+effects = { move_speed = "+8%", on = { event = "VR.Event.Rival_Offside", by = "team" }, stack = { max = 1, seconds = 15 }, to = "team" }
+icon = "icon_teambuff30"
+max_percent = 40
+text = {
+  en = "When the rival is caught offside:\\nteam speed [CPASSIVE01]+8%[C] for 15 s",
+  es = "Cuando el rival cae en fuera de juego:\\nvelocidad del equipo [CPASSIVE01]+8 %[C] durante 15 s",
+  fr = "Quand l'adversaire est hors-jeu :\\nvitesse de l'équipe [CPASSIVE01]+8 %[C] pendant 15 s",
+  de = "Wenn der Gegner im Abseits steht:\\nTeamtempo [CPASSIVE01]+8 %[C] für 15 s",
+  it = "Quando il rivale è in fuorigioco:\\nvelocità della squadra [CPASSIVE01]+8%[C] per 15 s",
+  pt = "Quando o rival fica impedido:\\nvelocidade do time [CPASSIVE01]+8%[C] por 15 s",
+  ja = "相手がオフサイドになると\\n15秒間チームの移動速度[CPASSIVE01]+8％[C]",
+  zh_hans = "对手越位时：\\n全队移动速度[CPASSIVE01]+8%[C]，持续15秒",
+  zh_hant = "對手越位時：\\n全隊移動速度[CPASSIVE01]+8%[C]，持續15秒",
+}
+
+[add.passive.Far_From_Goal]
+effects = { block_power = "+14%", if = { zone = "outside_own_box", self = "df" } }
+icon = "icon_teambuff30"
+
+[add.passive.Defenders_Focus]
+effects = { focus_value = "+1.5%", per = { archetype = "VictoryRoadDeluxe.Archetype.High_Line" }, to = "df" }
+icon = "icon_teambuff30"
+max_percent = 30
+
+[add.passive.Tension]
+effects = { tension = "+12", on = { event = "VR.Event.Rival_Offside", by = "team" } }
+icon = "icon_teambuff38"
+adds_up = false

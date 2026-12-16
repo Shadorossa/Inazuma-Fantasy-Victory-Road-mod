@@ -889,7 +889,7 @@ function O.fit_fold(layer, instance, lay, c, orbs, hex_locator, has_alternate, s
   return true
 end
 
--- The chain board of every chain node by save slot (a [[VRFW.RouteNode]] whose piece opens a [[VRFW.Chain]] board or a
+-- The chain board of every chain node by save slot (a [[VRFW.RouteNode]] whose piece opens a VRFW.Chain board or a
 -- chain hub), read once from the engine's node table.
 function O.chain_boards()
   if O.chains ~= nil then

@@ -1,0 +1,65 @@
+type = "VRFW.Menu"
+
+# The new-player guide's window vrfw_guide_menu (its script vrfw_guide_menu.lua beside this file;
+# docs/framework/guide.md): the host speaks in a talk box over the menu that is explained, drawn like a visual novel.
+# Plates are cmn01_10 quads (vrfw_pc_plate), every text line a save list item (save01_02_list_item). The layers share one
+# anchor (left, rate 0.2), so the window keeps its inner places at 16:9 and 21:9. The footer's layers belong to the
+# list screen preset and stay hidden: the window writes its two prompts in its own box.
+
+[[VRFW.MenuScreen]]
+name = "vrfw_guide_menu"
+like = "language_option_menu"
+# input priority 240 as VRFW's list panel: above the menu it opens over, under the question windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_guide_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "vrfw_guide_plate", object = "vrfw_pc_plate", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_guide_text", object = "save01_02_list_item", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# Accept writes the line whole, then goes to the next one (on the question: takes the answer); Back held leaves the
+# guide (on the question: not now); up and down move between the two answers.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "vrfw_guide_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "vrfw_guide_down", flag = 1 },
+]
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_guide_plate", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "vrfw_guide_text", flags = [0, 1, 1, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_guide_menu", flags = [1], slice = [3, 8] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

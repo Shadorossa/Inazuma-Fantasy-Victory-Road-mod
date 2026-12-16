@@ -324,8 +324,8 @@ function VRFW.route_maps.setup_tiles(layer, inst)
     for i2 = 0, VRFW.route_maps.TILES - 1 do
       local pic = map.tiles[i .. "," .. i2] or map.filler
       local gridPath = string.format("#/menu/220_img/vsroute_map/grid_map%d%d.g4tx", i, i2)
-      funcLuaMenuCommand(558735651, layer, CALC_CRC(gridPath), CALC_CRC(string.format("grid_map%d%d", i, i2)), CALC_CRC(string.format("dmy_grid_map%d%d", i, i2)), 0, inst)
-      funcLuaMenuCommand(558735651, layer, CALC_CRC(pic[1]), CALC_CRC(pic[2]), CALC_CRC(string.format("dmy_route_map%d%d", i, i2)), 0, inst)
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, CALC_CRC(gridPath), CALC_CRC(string.format("grid_map%d%d", i, i2)), CALC_CRC(string.format("dmy_grid_map%d%d", i, i2)), 0, inst)
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, CALC_CRC(pic[1]), CALC_CRC(pic[2]), CALC_CRC(string.format("dmy_route_map%d%d", i, i2)), 0, inst)
     end
   end
   VRFW.route_maps.log("tiles: map type", map.type, "layer", layer, "instance", tostring(inst), "own tiles", map.tileCount, "filler", map.filler[1], map.filler[2])
@@ -1043,7 +1043,7 @@ function VRFW.route_nodes.road_set(i, road, shown)
     return
   end
   local q = VRFW.route_nodes.ROAD_QUAD
-  pcall(funcLuaMenuCommand, 558735651, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
+  pcall(funcLuaMenuCommand, VRFW.commands.SET_SPRITE, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
   pcall(funcLuaMenuCommand, 1389957207, VRFW.route_nodes.ROAD_LAYER, road.x, road.y, 0, i)
   pcall(funcLuaMenuCommand, 3778714801, VRFW.route_nodes.ROAD_LAYER, road.w / q, road.h / q, 1, i)
   pcall(funcLuaMenuCommand, 711242136, VRFW.route_nodes.ROAD_LAYER, i, true)
@@ -1126,7 +1126,8 @@ VRFW.route_nodes.FIT = nil
 VRFW.route_nodes.EPS = 3
 
 function VRFW.route_nodes.layer_pos(idx)
-  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, 1731060169, idx)
+  local PIECE_POSITION = 1731060169   -- (piece) -> x, y on the board
+  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, PIECE_POSITION, idx)
   if ok and type(x) == "number" and type(y) == "number" then
     return x, y
   end
@@ -1589,8 +1590,8 @@ VRFW.route_board.BADGE_TEX = 2855820778 --[[crc32("#/menu/30_vsroute/vsroute01/v
 VRFW.route_board.BADGE_TEXREF = 516486421 --[[clear_icon08: the picture of both Legendaria dots]]
 -- Badge dots per eventType of the piece.
 VRFW.route_board.BADGE_DOT = {
-  [0] = {pos = 2027773323 --[[_pos_clear08_01]], hide = {760159382 --[[_clear_icon08_01_add01]], 3024506156 --[[_clear_icon08_01_add02]], 3008808285 --[[_clear_ring08_01]]}},
-  [5] = {pos = 3788770353 --[[_pos_clear08_02]], hide = {480708107 --[[_clear_icon08_02_add01]], 2242795441 --[[_clear_icon08_02_add02]], 710907111 --[[_clear_ring08_02]]}}
+  [0] = {pos = 2027773323 --[[_pos_clear08_01]], hide = {760159382, 3024506156, 3008808285}},
+  [5] = {pos = 3788770353 --[[_pos_clear08_02]], hide = {480708107, 2242795441, 710907111}}
 }
 
 function VRFW.route_board.badge(a1, a2, a3)
@@ -1602,7 +1603,7 @@ function VRFW.route_board.badge(a1, a2, a3)
   if dot == nil then
     return
   end
-  local ok, sfi = funcLuaCommand(126049514, a3, 6)
+  local ok, sfi = funcLuaCommand(VRFW.commands.PIECE_INFO, a3, 6)
   if not ok then
     return
   end
@@ -1616,9 +1617,9 @@ function VRFW.route_board.badge(a1, a2, a3)
   if sprite == nil then
     return
   end
-  funcLuaMenuCommand(558735651, a1, VRFW.route_board.BADGE_TEX, sprite, VRFW.route_board.BADGE_TEXREF, 0, a2)
-  funcLuaMenuCommand(1856671416 --[[node translation]], a1, a2, dot.pos, VRFW.route_board.BADGE_POS.x, VRFW.route_board.BADGE_POS.y, 0)
-  funcLuaMenuCommand(2158717427, a1, dot.pos, true, a2)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.route_board.BADGE_TEX, sprite, VRFW.route_board.BADGE_TEXREF, 0, a2)
+  funcLuaMenuCommand(VRFW.commands.NODE_TRANSLATION, a1, a2, dot.pos, VRFW.route_board.BADGE_POS.x, VRFW.route_board.BADGE_POS.y, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, dot.pos, true, a2)
   for i = 1, #dot.hide do
     funcLuaMenuCommand(3405944500, a1, dot.hide[i], false, a2)
   end
@@ -1930,7 +1931,7 @@ end
 
 function VRFW.route_board.invite_check()
   local _, main = coroutine.running()
-  if main == false or funcLuaCommand(682363669) then
+  if main == false or funcLuaCommand(VRFW.commands.GENERAL_WINDOW_GONE) then
     return CheckAndReserveGeneralWindowForInviteNotJoined()
   end
   return false
@@ -1975,7 +1976,7 @@ function OnSetupLayer(a1, a2)
     UpdatePieceClearIcon(a1, a2, -1)
   elseif a1 == 1632548965 then
     UpdatePieceAtcBalloon(a1, a2, -1)
-  elseif a1 == 283637042 --[[vsroute00_01_01_route_map]] and VRFW.route_maps.active() ~= nil then -- VRFW route_maps
+  elseif a1 == VRFW.name_ids.vsroute00_01_01_route_map and VRFW.route_maps.active() ~= nil then -- VRFW route_maps
     VRFW.route_maps.setup_tiles(a1, a2)
   elseif a1 == VRFW.route_nodes.ROAD_LAYER then -- VRFW route_nodes
     VRFW.route_nodes.road_setup(a2)
@@ -2060,7 +2061,7 @@ function OnEnter(a1, a2)
       if IsSoccerBattle(town_map_resource_event2) then
         local ret2, ret3 = funcLuaCommand(126049514, n11, 6)
         if ret2 then
-          local chronicle_lock_status = VRFW.route_nodes.refused(ret3, funcLuaCommand(3394595467 --[[CMND_GET_CHRONICLE_LOCK_STATUS]], ret3, 1)) -- VRFW route_nodes
+          local chronicle_lock_status = VRFW.route_nodes.refused(ret3, funcLuaCommand(VRFW.commands.GET_CHRONICLE_LOCK_STATUS, ret3, 1)) -- VRFW route_nodes
           if chronicle_lock_status then
             local ret4, ret5 = funcLuaCommand(126049514, n11, 13)
             local ret6, ret7 = funcLuaMenuVSRouteTownCommand(3069531246, n14)
@@ -2282,7 +2283,7 @@ function PreStep()
     VRFW.route_board.clear(vrfw_c)
     if ret16 then
       if vrfw_c.wait then -- VRFW route_board
-      elseif not funcLuaCommand(4034518619 --[[CMND_GET_CHRONICLE_CLEAR_STATUS]], ret17, ret13) or vrfw_c.force then
+      elseif not funcLuaCommand(VRFW.commands.GET_CHRONICLE_CLEAR_STATUS, ret17, ret13) or vrfw_c.force then
         funcLuaCommand(1891570685 --[[CMND_SET_CHRONICLE_CLEAR_STATUS?]], ret17, true, ret13)
         VRFW.route_board.cleared(vrfw_c) -- VRFW route_board
         ClearNewRouteEffect(ret14)
@@ -2290,7 +2291,7 @@ function PreStep()
           local game_difficulty_array_idx = GetGameDifficultyArrayIdx(ret13, town_map_resource_event4)
           local game_difficulty_array = GetGameDifficultyArray(town_map_resource_event4)
           if game_difficulty_array_idx < #game_difficulty_array then
-            funcLuaCommand(1778321182 --[[CMND_SET_CHRONICLE_LOCK_STATUS]], ret17, false, game_difficulty_array[game_difficulty_array_idx + 1])
+            funcLuaCommand(VRFW.commands.SET_CHRONICLE_LOCK_STATUS, ret17, false, game_difficulty_array[game_difficulty_array_idx + 1])
           end
         end
         n21 = 6
@@ -2306,7 +2307,7 @@ function PreStep()
       funcLuaCommand(3933486105, 0, true)
     end
     if not vrfw_c.wait then -- VRFW route_board
-      funcLuaCommand(3964465990 --[[CMND_SET_TEMP_BIT_FLAG]], 2046383450, false)
+      funcLuaCommand(VRFW.commands.SET_TEMP_BIT_FLAG, 2046383450, false)
     end
   elseif n21 == 4 then
     if not funcLuaCommand(3500708916) then
@@ -2851,7 +2852,7 @@ function ResetButtonGuide(a1, a2)
 end
 function SetupTownMap(a1, a2)
   VRFW.route_nodes.roads() -- VRFW route_nodes
-  if a1 == 283637042 --[[vsroute00_01_01_route_map]] then -- VRFW route_maps
+  if a1 == VRFW.name_ids.vsroute00_01_01_route_map then -- VRFW route_maps
     VRFW.route_maps.setup_tiles(a1, a2)
   end
   n10 = funcLuaMenuCommand(1175615627 --[[CMND_GET_CREATE_LAYER_NUM?]], 4002479583)
@@ -3844,7 +3845,7 @@ function VRFW.route_chains.of(idx)
   if idx == nil or idx < 0 then
     return nil
   end
-  local ok, sfi = funcLuaCommand(126049514, idx, 6)
+  local ok, sfi = funcLuaCommand(VRFW.commands.PIECE_INFO, idx, 6)
   if not ok then
     return nil
   end
@@ -3884,9 +3885,9 @@ function VRFW.route_chains.parent_ui(menu, show)
   else
     VRFW.route_chains.HIDDEN = false
   end
-  for _, l in ipairs({1138543975 --[[mainmenu01_06_base_button_guide]], 9396745 --[[mainmenu01_07_button_guide]],
-                      1423637364 --[[rpg00_05_menu_button_guide]], 139522149 --[[vsroute02_03_gametitle]]}) do
-    pcall(funcLuaMenuCommand, 2171393651 --[[layer visible, every instance]], l, show)
+  for _, l in ipairs({1138543975, 9396745 --[[mainmenu01_07_button_guide]],
+                      1423637364, 139522149}) do
+    pcall(funcLuaMenuCommand, VRFW.commands.LAYER_VISIBLE_ALL, l, show)
   end
   if not show then
     VRFW.route_chains.new_icon(false)
@@ -3916,7 +3917,7 @@ end
 
 -- An instance of the badge set up, opened or shown since the last pass: the next Step hides it again.
 function VRFW.route_chains.new_icon_touched(layer)
-  if layer == 2505232397 --[[cmn01_12_new_icon]] then
+  if layer == 2505232397 then
     VRFW.route_chains.NEW_DUE = true
   end
 end
@@ -3934,7 +3935,7 @@ function VRFW.route_chains.new_icon_watch()
         VRFW.route_chains.new_icon_touched(layer)
       end})
   end
-  VRFW.host.hook_command({711242136, 2171393651 --[[layer visible, every instance]]},
+  VRFW.host.hook_command({711242136, VRFW.commands.LAYER_VISIBLE_ALL},
     function(nxt, id, layer, a, b, ...)
       local r = table.pack(nxt(id, layer, a, b, ...))
       local on = id == 711242136 and b or a
@@ -4040,12 +4041,13 @@ function VRFW.route_chains.after_match()
     return
   end
   VRFW.chain.clear_pending()
-  local back = funcLuaCommand(2283097588, 1388584433)
-  local won = funcLuaCommand(2283097588, 2046383450)
+  local BACK_FROM_MATCH_BIT, MATCH_WON_BIT = 1388584433, 2046383450   -- the retail temp bits the match leaves
+  local back = funcLuaCommand(2283097588, BACK_FROM_MATCH_BIT)
+  local won = funcLuaCommand(2283097588, MATCH_WON_BIT)
   -- the result is the chain's, never the node piece's: the retail result handling after this call takes a set «won»
   -- bit as a win of the piece's row (its clear, VRFW.route_board.clear, the route rank), so it goes off before
   -- anything below can return or fail (owner log 2026-12-02: a chain tile's rank S cleared the node's Heroic row)
-  funcLuaCommand(3964465990, 2046383450, false)
+  funcLuaCommand(3964465990, MATCH_WON_BIT, false)
   local n = VRFW.route_chains.load()[slot]
   local b = (n ~= nil and n.board.key == key) and n.board or VRFW.chain.by_key(key)   -- a hub: the pending tile's chain
   if not back or b == nil or b.tiles[t] == nil then
@@ -4149,7 +4151,7 @@ function VRFW.route_chains.board_idle(slot)
   if BrightIsFade() or MenuIsFade() or n11 == nil or n11 < 0 or n11 ~= n14 then
     return false
   end
-  if VRFW.chain ~= nil and funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], VRFW.chain.MENU) then
+  if VRFW.chain ~= nil and funcLuaMenuCommand(2231168902, VRFW.chain.MENU) then
     return false
   end
   local n = VRFW.route_chains.of(n11)
@@ -4225,10 +4227,10 @@ function OpenCommandSelect(a1)
     DisableMapControl()
     local vrfw_rm_from = n14
     n14 = vrfw_rm_to
-    funcLuaCommand(3363400568, 2864399934)
-    funcLuaCommand(3860611758, 2864399934, 0, vrfw_rm_to_type, 1)
-    funcLuaCommand(3363400568, 3043789489)
-    funcLuaCommand(3860611758, 3043789489, 0, vrfw_rm_from_type, 1)
+    funcLuaCommand(VRFW.commands.PARAM_DELETE, 2864399934)
+    funcLuaCommand(VRFW.commands.PARAM_SET, 2864399934, 0, vrfw_rm_to_type, 1)
+    funcLuaCommand(VRFW.commands.PARAM_DELETE, 3043789489)
+    funcLuaCommand(VRFW.commands.PARAM_SET, 3043789489, 0, vrfw_rm_from_type, 1)
     StartWarpPiece(vrfw_rm_from, false)
     WaitFrame(GetWarpFadeOutDelayTime())
     StartMapChange(false)
@@ -4254,13 +4256,13 @@ function OpenCommandSelect(a1)
   if (VRFW.route_board ~= nil and VRFW.route_board.piece_open ~= nil) and VRFW.route_board.piece_open(a1) then -- VRFW route_board: the piece ran its own flow (a gacha node)
     vrfw_route_chain_menu = nil
   else
-    funcLuaCommand(433545986 --[[CMND_OPEN_MENU_OBJECT]], vrfw_route_chain_menu)
+    funcLuaCommand(VRFW.commands.OPEN_MENU_OBJECT, vrfw_route_chain_menu)
     VRFW.route_chains.parent_ui(vrfw_route_chain_menu, false)
   end
   funcLuaMenuCommand(2171393651, 1423637364 --[[rpg00_05_menu_button_guide]], false)
   coroutine.yield()
   waitFalse(function()
-    return vrfw_route_chain_menu ~= nil and funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], vrfw_route_chain_menu) -- VRFW route_chains
+    return vrfw_route_chain_menu ~= nil and funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, vrfw_route_chain_menu) -- VRFW route_chains
   end)
   coroutine.yield()
   if (VRFW.route_board ~= nil and VRFW.route_board.menu_closed ~= nil) then
@@ -4268,19 +4270,19 @@ function OpenCommandSelect(a1)
   end
   local vrfw_rch_g, vrfw_rch_d = VRFW.route_chains.picked(a1) -- VRFW route_chains
   if vrfw_rch_g ~= nil then
-    funcLuaMenuCommand(2171393651, 1138543975 --[[mainmenu01_06_base_button_guide]], false)
-    funcLuaMenuCommand(2323943931 --[[CMND_CLOSE_LAYER_ARRAY?]], 1423637364 --[[rpg00_05_menu_button_guide]])
-    funcLuaMenuCommand(2323943931 --[[CMND_CLOSE_LAYER_ARRAY?]], 9396745 --[[mainmenu01_07_button_guide]])
-    funcLuaMenuCommand(1273612389 --[[CMND_CLOSE_LAYER]], 3905678584)
-    funcLuaMenuCommand(1273612389 --[[CMND_CLOSE_LAYER]], 139522149)
+    funcLuaMenuCommand(VRFW.commands.LAYER_VISIBLE_ALL, VRFW.name_ids.mainmenu01_06_base_button_guide, false)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER_ARRAY, VRFW.name_ids.rpg00_05_menu_button_guide)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER_ARRAY, 9396745 --[[mainmenu01_07_button_guide]])
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER, VRFW.name_ids.vsroute00_03_area_name_plate)
+    funcLuaMenuCommand(VRFW.commands.CLOSE_LAYER, VRFW.name_ids.vsroute02_03_gametitle)
     n7 = vrfw_rch_d
     n8 = 0
     n25 = vrfw_rch_g
-    funcLuaCommand(2565779025, 2437536560, n25)
-    funcLuaCommand(2565779025, 2950461036, n7)
-    funcLuaCommand(2565779025, 808875126, 0)
-    funcLuaCommand(2565779025, 514031480, 0)
-    funcLuaCommand(667984508 --[[CMND_SET_TEMP_BYTE_FLAG]], 3576447329, n8)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 2437536560, n25)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 2950461036, n7)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 808875126, 0)
+    funcLuaCommand(VRFW.commands.TEMP_VALUE_SET, 514031480, 0)
+    funcLuaCommand(VRFW.commands.SET_TEMP_BYTE_FLAG, 3576447329, n8)
     flag16 = true
     if n21 ~= 2 then
       n21 = 3
@@ -4325,7 +4327,7 @@ function OpenCommandSelect(a1)
     goto L0
   elseif VRFW.route_board.is_command(n34) then -- VRFW route_board
     if not VRFW.route_board.command(n34, a1) then
-      funcLuaCommand(1917805374, 2086672038 --[[sy0003]])
+      funcLuaCommand(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0003)
       goto L0
     end
   else

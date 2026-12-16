@@ -47,9 +47,8 @@ local Names = {
 
 -- Commands of the game without a known name.
 local Game = {
-  chara_info = 3748253003,       -- (handle, 10) -> has, x, y, z: the player's head
+  chara_info = @crc:CMND_GET_SOCCER_CHARA_INFO@,       -- (handle, 10) -> has, x, y, z: the player's head
   world_to_screen = 4235687578,  -- (x, y, z, true) -> screen x, y
-  layout_to_position = 1192474820, -- (dx, dy) -> ok, x, y: a layout offset as a layer position offset
 }
 
 local Pop = {
@@ -162,7 +161,7 @@ end
 local function Conversion()
   if S.conv == nil then
     local probe = Pop.probe_step
-    local ok, x, y = Menu(Game.layout_to_position, probe, probe)
+    local ok, x, y = Menu(VRFW.commands.LAYOUT_TO_LAYER_OFFSET, probe, probe)
     if ok and type(x) == "number" and type(y) == "number" and x ~= 0 and y ~= 0 then
       S.conv = { x = x / probe, y = y / probe }
     else
@@ -244,7 +243,7 @@ end
 
 -- The text's width at scale 1 (layout units): the game's measure, or nil (logged) when it gives none.
 local function TextWidth(i, pop)
-  local w = Menu(Cmd.GET_MENU_TEXT_RECT_SIZE, Id[Names.layer], i, Id[Names.text], pop.text)
+  local w = VRFW.text_fold.measure(Id[Names.layer], i, Id[Names.text], pop.text)
   if type(w) == "number" and w > Pop.measure_min and w < Pop.measure_max then return w end
   Log("the game gave no width for", pop.text, "(", tostring(w), "): the pop is not shown")
   return nil

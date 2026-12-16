@@ -1,0 +1,110 @@
+type = "VRFW.Character"
+
+# Akira Izumi: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as an avatar code (owner, December 2026 submission). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, element, stats, moves, spirit and description as the supporter sent them; the stats are the card's
+# level-200 values. `stamina` (the PE) is the median of the five most similar players of the game, of his position and
+# element; `freedom` follows from the total.
+# The look is the avatar recipe baked like the game's own editor-made characters: the body type of the code, a head model
+# with the face texture baked from the code and the hair as an extra mesh
+# (Content/Characters/Series/IECommunity/c90800440_Akira_Izumi/Model, Models/h908004401,
+# c90800440_Akira_Izumi.looks.toml; vrfw character from-player, docs/tools/character.md).
+# base_row.team_3: the bank's Community tab
+# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 24)
+[[add]]
+id = "Akira_Izumi"
+template = "VR.Character.Derek_Swing@IE1"
+
+[add.base]
+name = {
+  en = "Akira Izumi",
+  es = "Akira Izumi",
+  fr = "Akira Izumi",
+  de = "Akira Izumi",
+  it = "Akira Izumi",
+  pt = "Akira Izumi",
+  ja = "Akira Izumi",
+  zh_hans = "Akira Izumi",
+  zh_hant = "Akira Izumi",
+}
+upper = "AKIRA IZUMI"
+description = {
+  en = """
+Talks twice before he thinks. He dreams of making
+his sister's name known to the whole world.""",
+  es = """
+Habla dos veces antes de pensar. Sueña con que
+el mundo entero conozca el nombre de su hermana.""",
+  fr = """
+Il parle deux fois avant de réfléchir. Il rêve de
+faire connaître le nom de sa sœur au monde entier.""",
+  de = """
+Er redet zweimal, bevor er denkt. Er träumt davon,
+den Namen seiner Schwester weltbekannt zu machen.""",
+  it = """
+Parla due volte prima di pensare. Sogna di far
+conoscere il nome di sua sorella a tutto il mondo.""",
+  pt = """
+Fala duas vezes antes de pensar. Sonha em fazer
+o mundo inteiro conhecer o nome da sua irmã.""",
+  ja = """
+考えるより先に、二度は口が動く。
+夢は、妹の名を世界中に知らしめること。""",
+  zh_hans = """
+想都没想，话已经说了两遍。
+梦想是让全世界都知道妹妹的名字。""",
+  zh_hant = """
+想都沒想，話已經說了兩遍。
+夢想是讓全世界都知道妹妹的名字。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAM01"
+
+[add.model]
+avatar_code = "Dx#c 35Jq <nqG qLfV DcpD cqD? 5d$X rUwx 3AMq tnwk LpjG 5<Ap WGBh JVwJ Livn SDpD wi56 eBBM rpFs m"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800440/c90800440.g4tx"
+skin = "#F7BD9A"
+exmesh_1 = "h908004401"
+exmesh_2 = 0
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "mf"
+element = "mountain"
+stats = { kick = 291, control = 360, technique = 400, pressure = 295, physical = 299, intelligence = 395, agility = 301, stamina = 194, freedom = 127 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Bullseye_Blaze" = 1,
+  "VictoryRoadDeluxe.Technique.Fire_Tornado_X" = 20,
+  "InazumaFantasy.Technique.Divine_Spiral" = 38,
+  "VR.Technique.Warp_Step" = 60,
+  "VR.Technique.Ursa_Binder" = 80,
+  "VR.Technique.Racing_Flame" = 100,
+}
+spirit = { "VR.Keshin.Feng_Huang" = 20 }
+
+# Each pass of his from the rival half gives one charge, up to 3; the next shot of his team spends them all, and only a
+# fire shot gains from them (owner 2026-12-15).
+[add.passive]
+name = {
+  en = "Unfading Promise",
+  es = "Promesa imperecedera",
+  fr = "Promesse impérissable",
+  de = "Unvergängliches Versprechen",
+  it = "Promessa imperitura",
+  pt = "Promessa imperecível",
+  ja = "色あせぬ約束",
+  zh_hans = "永不褪色的约定",
+  zh_hant = "永不褪色的約定",
+}
+effects = { shot_power = "+7%", on = { event = "VR.Event.Bond_Gain", if = { zone = "rival_half" } }, if = { technique = { element = "fire" } }, stack = 3, until = "VR.Event.Shot", to = "team" }
+# without the 8 % of the passives of a whole team, which would hold the three charges (21 %) at 8
+caps = ["VictoryRoadDeluxe.own_total"]
+icon = ""

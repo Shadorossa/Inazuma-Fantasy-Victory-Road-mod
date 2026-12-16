@@ -2,7 +2,7 @@ type = "VRFW.Framework.DeclSchema"
 # Tower of Karma › the declaration schema of a tower (type VictoryRoadDeluxe.KarmaTower, Towers/*.toml; docs/mods/victoryroaddeluxe-game-modes.md).
 # A floor is either a story sequence (VRFW.Story.Sequence: its talks, its match and its rewards, played in order; its
 # progress per save slot) or, for a floor with no talks (an IE Cross event), one match tile; the matches and the reward
-# chest are tiles of one [[VRFW.Chain]] board (team type). This type only adds what the tower screen shows: the formats
+# chest are tiles of one VRFW.Chain board. This type only adds what the tower screen shows: the formats
 # (its tabs) and their groups (sub-tabs), the towers' cards and stars, the order of the floors, their card art and
 # backgrounds, and the coming towers («coming soon» cards).
 
@@ -29,7 +29,7 @@ title = { type = "text", default = "", doc = "the text key of the card's small t
 name = { type = "text", default = "", doc = "the text key of the card's name (empty: the chain's title)" }
 art = { type = "string", default = "", doc = "the card's picture, `<atlas>:<sprite>` (empty: the crest)" }
 art_small = { type = "string", default = "", doc = "the small card's picture, a cut of the art at the small card's aspect, `<atlas>:<sprite>` (empty: the art)" }
-chain = { type = "string", required = true, doc = "the key of the tower's [[VRFW.Chain]] board (<mod>.<name>): its match tiles are the floors' matches, its title is the tower's format name" }
+chain = { type = "string", required = true, doc = "the key of the tower's VRFW.Chain board (<mod>.<name>): its match tiles are the floors' matches, its title is the tower's format name" }
 star = { type = "card", required = true, doc = "the card (its readable id, c01000100, or chara_param id) the star shows until the reward is earned: his base look, no spoiler" }
 star_unlocked = { type = "card", default = 0, doc = "the card (readable id or chara_param id) the star shows once the reward is earned (the special version); 0: the first player the reward chest gives" }
 crest = { type = "string", required = true, doc = "the crest the card shows when it declares no art: an emblem key of the star's team (em010010)" }

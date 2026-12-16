@@ -15,7 +15,7 @@ if STEMS[HERE] then
   local C = {
     LOG = crc("CMND_VRFW_LOG"), IS_OPEN = crc("CMND_IS_OPEN_LAYER"), VISIBLE = crc("CMND_SET_LAYER_VISIBLE"),
     POS = crc("CMND_SET_LAYER_LOCAL_POS"), SCALE = crc("CMND_SET_LAYER_LOCAL_SCALE"), PRIORITY = crc("CMND_SET_DRAW_PRIORITY"),
-    SET_TEXT = crc("CMND_SET_MENU_TEXT_STRING"), TEXT_SIZE = crc("CMND_GET_MENU_TEXT_RECT_SIZE"),
+    SET_TEXT = crc("CMND_SET_MENU_TEXT_STRING"),
     TEXT_STYLE = VRFW.commands.TEXT_STYLE, SPRITE = VRFW.commands.SET_SPRITE,
   }
   local ATLAS = crc("#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx")
@@ -90,7 +90,7 @@ if STEMS[HERE] then
     menu(C.PRIORITY, layer, 0, priority, true)
     menu(C.TEXT_STYLE, layer, 0, TEXT.NODE, TEXT.STYLE)
     menu(C.SCALE, layer, 1, 1, 1, 0)
-    local width = menu(C.TEXT_SIZE, layer, 0, TEXT.NODE, text)
+    local width = VRFW.text_fold.measure(layer, 0, TEXT.NODE, text)
     if type(width) ~= "number" or width <= 1 or width > 4000 then width = #text * TEXT.CHAR_WIDTH * TEXT.STYLE_HEIGHT end
     local x = left or (centre - width * scale / 2)
     menu(C.SET_TEXT, layer, TEXT.NODE, text, 0)

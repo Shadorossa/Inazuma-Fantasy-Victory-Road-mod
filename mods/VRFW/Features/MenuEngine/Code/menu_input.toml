@@ -21,6 +21,13 @@ name = "CMND_VRFW_MENU_OBJECT_STATE"
 handler = "MenuInput.ObjectState"
 needs = ["MenuFind"]
 
+# (menu crc32) -> one line | "gone": why the layers of an open menu object are not set up: the condition that holds it, the
+# resources still pending, the room in the engine's registries, the file requests. Walks the game's lists: never per frame.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_LOAD_STATE"
+handler = "MenuInput.LoadState"
+needs = ["MenuFind"]
+
 # TEMP (careerteam, 2026-12-06): () -> "params_pending P resources R script S script+8 S8 | <object state>" | "gone":
 # the sub_window object and the gates of its Step (the team page's sub window trace, 139_sub_window_trace.lua)
 [[VRFW.Command]]

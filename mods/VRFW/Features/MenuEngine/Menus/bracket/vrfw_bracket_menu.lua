@@ -75,7 +75,7 @@ local NODE_QUAD = "icon_new01"
 local WHITE = { 1, 1, 1 }
 
 -- the geometry, screen px (y down) of the 1920 x 1080 menu camera
-local G = {
+local GEOMETRY = {
   W = 1920, TOP = 136, BOTTOM = 1004, MARGIN = 34, CX = 960, PLATE_W = 520, PLATE_H = 72, FILL = 0.84,
   SCALE_MAX = 1.0, GAP = 16, Q = 36, LINE = 6, LINE_LIT = 10, CHAMP_Y = 176, CHAMP_S = 0.85, CROWN_W = 72,
   CROWN_H = 54, DIM = 0.5,
@@ -232,7 +232,7 @@ local function Quad(k, spr, x, y, w, h, col, prio, atlas)
     end
   end
   M("VISIBLE", layer, i, true)
-  M("SCALE", layer, w / G.Q, h / G.Q, 1, i)
+  M("SCALE", layer, w / GEOMETRY.Q, h / GEOMETRY.Q, 1, i)
   funcLuaMenuCommand(N_CMD.SPRITE, layer, atlas or ART, type(spr) == "string" and Crc(spr) or spr, Crc(NODE_QUAD), 0, i)
   M("POS", layer, x, -y, 0, i)
   VRFW.screen_kit.tint(layer, i, col[1], col[2], col[3])
@@ -241,8 +241,8 @@ end
 
 local function RoundedTurn(xs, xj, y, toward, right, t, look)
   local half = t / 2
-  local sprite_w = math.floor(G.TURN_LEN + half)
-  local sprite_h = math.floor(half + G.TURN_R)
+  local sprite_w = math.floor(GEOMETRY.TURN_LEN + half)
+  local sprite_h = math.floor(half + GEOMETRY.TURN_R)
   local w = math.abs(xj - xs) * sprite_w / (sprite_w - half)
   local cx = right and (xs - w / 2) or (xs + w / 2)
   local cy = toward == "down" and (y - half + sprite_h / 2) or (y + half - sprite_h / 2)
@@ -252,7 +252,7 @@ end
 
 local function Run(spr, vertical, c0, c1, pos, t)
   local lo, hi = math.min(c0, c1), math.max(c0, c1)
-  local n = math.max(1, math.ceil((hi - lo) / G.CHUNK))
+  local n = math.max(1, math.ceil((hi - lo) / GEOMETRY.CHUNK))
   local step = (hi - lo) / n
   local overlap = n > 1 and math.ceil(step / 32) or 0
   for k = 0, n - 1 do
@@ -267,7 +267,7 @@ local function Run(spr, vertical, c0, c1, pos, t)
 end
 
 local function Seg(x0, y0, x1, y1, lit, st, shape)
-  local t = lit and G.LINE_LIT or G.LINE
+  local t = lit and GEOMETRY.LINE_LIT or GEOMETRY.LINE
   local look = st or (lit and "lit" or "plain")
   if shape and shape.toward then
     return RoundedTurn(x0, x1, y0, shape.toward, shape.right, t, look)
@@ -279,8 +279,8 @@ local function Seg(x0, y0, x1, y1, lit, st, shape)
     return Run(spr, false, x0 - t / 2 * dir, x1 + t / 2 * dir, y0, t)
   end
   local dir = y1 > y0 and 1 or -1
-  local a = y0 - (shape and shape.trim == "start" and G.CORNER_OVERLAP or t / 2) * dir
-  local b = y1 + (shape and shape.trim == "end" and G.CORNER_OVERLAP or t / 2) * dir
+  local a = y0 - (shape and shape.trim == "start" and GEOMETRY.CORNER_OVERLAP or t / 2) * dir
+  local b = y1 + (shape and shape.trim == "end" and GEOMETRY.CORNER_OVERLAP or t / 2) * dir
   local spr = halo and halo.v or SPR[look] or SPR.line
   Run(spr, true, a, b, x0, t)
 end
@@ -332,7 +332,7 @@ local function Plate(p, x, y, s, right, champ, fixed)
   M("TEXT", l, Crc(TXT_OFF), white and "" or name, i)
   M("TEXT_VISIBLE", l, Crc(TXT_ON), white, i)
   M("TEXT_VISIBLE", l, Crc(TXT_OFF), not white, i)
-  local c = (p.out and not champ) and G.DIM or 1
+  local c = (p.out and not champ) and GEOMETRY.DIM or 1
   M("PRIM_COLOR", l, i, Crc(PLATE[look]), c, c, c)
   M("PRIM_COLOR", l, i, Crc(MESH_EMBLEM), c, c, c)
   Alpha(l, i, (p.out and not champ) and ADV.OUT_ALPHA or 1)
@@ -341,8 +341,8 @@ end
 
 -- the player's gold frame behind his plate (left edge x, centre y, scale s)
 local function Focus(x, y, s)
-  local w, h = G.PLATE_W * s, G.PLATE_H * s
-  Quad("box", SPR.frame, x + w / 2, y, w * FRAME_GROW.w, h * FRAME_GROW.h, WHITE, G.PRIO_BACK)
+  local w, h = GEOMETRY.PLATE_W * s, GEOMETRY.PLATE_H * s
+  Quad("box", SPR.frame, x + w / 2, y, w * FRAME_GROW.w, h * FRAME_GROW.h, WHITE, GEOMETRY.PRIO_BACK)
 end
 
 -- the score digits of the screen (sprites vrfw_bracket_d_<style>_<digit> of vrfw_bracket_num.g4tx)
@@ -377,7 +377,7 @@ local function TreeScore(m, xj, ym, right, pitch, lead)
   local dy = (h + h * NUM.GAP / NUM.H) / 2
   local function x_of(off, w)
     local c = xj + off + w / 2
-    return right and (2 * G.CX - c) or c
+    return right and (2 * GEOMETRY.CX - c) or c
   end
   local space = NUM.SPACE * h / NUM.H
   local used = (lead or 0) + space
@@ -406,16 +406,16 @@ local function FinalScore(m, ymid, pitch)
     return
   end
   local h = math.max(NUM.H_MIN, math.min(NUM.H_MAX, pitch * NUM.HEIGHT)) * NUM.FINAL_S
-  local y = ymid + G.LINE_LIT + h / 2
+  local y = ymid + GEOMETRY.LINE_LIT + h / 2
   local off = NUM.W * h / NUM.H
   local sa, sb = m.w == 1 and "gold" or "blue", m.w == 2 and "gold" or "blue"
-  Glyphs(NumParts({}, sc.ga or 0, sa, h), G.CX - off, y)
-  Glyphs(NumParts({}, sc.gb or 0, sb, h), G.CX + off, y)
+  Glyphs(NumParts({}, sc.ga or 0, sa, h), GEOMETRY.CX - off, y)
+  Glyphs(NumParts({}, sc.gb or 0, sb, h), GEOMETRY.CX + off, y)
   if (sc.pa or 0) + (sc.pb or 0) > 0 then
     local hp = h * NUM.PEN_S
     local yp = y + h / 2 + hp * 0.7
-    Glyphs(NumParts({}, sc.pa or 0, sa, hp, true), G.CX - off, yp)
-    Glyphs(NumParts({}, sc.pb or 0, sb, hp, true), G.CX + off, yp)
+    Glyphs(NumParts({}, sc.pa or 0, sa, hp, true), GEOMETRY.CX - off, yp)
+    Glyphs(NumParts({}, sc.pb or 0, sb, hp, true), GEOMETRY.CX + off, yp)
   end
 end
 
@@ -483,21 +483,21 @@ local function DrawTree(v)
   if R < 1 or type(v.leaves) ~= "table" or type(v.matches) ~= "table" then
     return
   end
-  local top = S.top > 0 and S.top or G.TOP
-  local dy = top - G.TOP
-  local champ_y = G.CHAMP_Y + dy
+  local top = S.top > 0 and S.top or GEOMETRY.TOP
+  local dy = top - GEOMETRY.TOP
+  local champ_y = GEOMETRY.CHAMP_Y + dy
   local leaves = v.leaves
   local NL = 2 ^ R
   local half = NL / 2
-  local pitch = (G.BOTTOM - top) / half
-  local s = math.min(G.SCALE_MAX, pitch * G.FILL / G.PLATE_H)
-  local edge = G.MARGIN + G.PLATE_W * s
-  local xe = edge + G.GAP
+  local pitch = (GEOMETRY.BOTTOM - top) / half
+  local s = math.min(GEOMETRY.SCALE_MAX, pitch * GEOMETRY.FILL / GEOMETRY.PLATE_H)
+  local edge = GEOMETRY.MARGIN + GEOMETRY.PLATE_W * s
+  local xe = edge + GEOMETRY.GAP
   local function jx(r)
-    return xe + (G.CX - xe) * r / R
+    return xe + (GEOMETRY.CX - xe) * r / R
   end
   local function mx(x, right)
-    return right and (2 * G.CX - x) or x
+    return right and (2 * GEOMETRY.CX - x) or x
   end
   -- the byes: first-round matches with exactly one team (bye[match] = the leaf of that team)
   local bye = {}
@@ -515,7 +515,7 @@ local function DrawTree(v)
     ys[t] = y
     own[t] = t
     local p = leaves[t]
-    local x = right and (G.W - G.MARGIN - G.PLATE_W * s) or G.MARGIN
+    local x = right and (GEOMETRY.W - GEOMETRY.MARGIN - GEOMETRY.PLATE_W * s) or GEOMETRY.MARGIN
     at[t] = { x + (right and ADV.CREST_X_R or ADV.CREST_X) * s, y }
     if p and (p.team or 0) ~= 0 and not bye[math.floor((t + 1) / 2)] then
       if p.me then
@@ -534,8 +534,8 @@ local function DrawTree(v)
     segs[#segs + 1] = { x0, y0, x1, y1, st, p.me == true, shape }
   end
   local crests = {}
-  local ymid = (top + G.BOTTOM) / 2
-  local cpw = G.PLATE_W * G.CHAMP_S
+  local ymid = (top + GEOMETRY.BOTTOM) / 2
+  local cpw = GEOMETRY.PLATE_W * GEOMETRY.CHAMP_S
   for r = 1, R do
     local row = v.matches[r] or {}
     local cnt = NL / 2 ^ r
@@ -558,7 +558,7 @@ local function DrawTree(v)
         -- a bye: the team's plate ends at the first-round joint, where the next round's line starts
         local right = t > cnt / 2
         local xj = jx(r)
-        local x = right and mx(xj, true) or (xj - G.PLATE_W * s)
+        local x = right and mx(xj, true) or (xj - GEOMETRY.PLATE_W * s)
         local p = leaves[by]
         if p.me then
           Focus(x, ym, s)
@@ -571,11 +571,11 @@ local function DrawTree(v)
         local xj = jx(r)
         seg(mx(xc, right), ya, mx(xj, right), ya, la, played, w == 1, { toward = "down", right = right })
         seg(mx(xc, right), yb, mx(xj, right), yb, lb, played, w == 2, { toward = "up", right = right })
-        seg(mx(xj, right), ya + G.TURN_R, mx(xj, right), ym, la, played, w == 1, { trim = "start" })
-        seg(mx(xj, right), ym, mx(xj, right), yb - G.TURN_R, lb, played, w == 2, { trim = "end" })
+        seg(mx(xj, right), ya + GEOMETRY.TURN_R, mx(xj, right), ym, la, played, w == 1, { trim = "start" })
+        seg(mx(xj, right), ym, mx(xj, right), yb - GEOMETRY.TURN_R, lb, played, w == 2, { trim = "end" })
         local nxt = (v.matches[r + 1] or {})[math.floor((t + 1) / 2)] or {}
         local stays = win ~= 0 and (nxt.w or 0) == 0
-        local big = BigCrest(r, pitch, (G.CX - xe) / R)
+        local big = BigCrest(r, pitch, (GEOMETRY.CX - xe) / R)
         TreeScore(m, xj, ym, right, pitch, big / 2)
         if win ~= 0 and from then
           local rest = { mx(xj, right), ym }
@@ -584,17 +584,17 @@ local function DrawTree(v)
             joint = { mx(xj, right), ym }, path = { from, { mx(xj, right), yw }, { mx(xj, right), ym }, rest } }
         end
       else
-        seg(xc, ya, G.CX, ya, la, played, w == 1)
-        seg(mx(xc, true), yb, G.CX, yb, lb, played, w == 2)
+        seg(xc, ya, GEOMETRY.CX, ya, la, played, w == 1)
+        seg(mx(xc, true), yb, GEOMETRY.CX, yb, lb, played, w == 2)
         -- with the retail trophy the stem stops at the cup's lower edge; without it, at the champion's plate
-        local stem_top = S.trophy and (G.TROPHY_Y + dy + G.TROPHY_CUP_BOTTOM) or (champ_y + G.PLATE_H * G.CHAMP_S / 2)
-        seg(G.CX, stem_top, G.CX, ymid, win, played, true)
+        local stem_top = S.trophy and (GEOMETRY.TROPHY_Y + dy + GEOMETRY.TROPHY_CUP_BOTTOM) or (champ_y + GEOMETRY.PLATE_H * GEOMETRY.CHAMP_S / 2)
+        seg(GEOMETRY.CX, stem_top, GEOMETRY.CX, ymid, win, played, true)
         FinalScore(m, ymid, pitch)
         if win ~= 0 and from then
-          local rest = { G.CX - cpw / 2 + ADV.CREST_X * G.CHAMP_S, champ_y }
-          local fs = BigCrest(R, pitch, (G.CX - xe) / R) / ADV.CREST_W
-          crests[#crests + 1] = { leaf = win, round = r, rest = rest, s = fs, s1 = G.CHAMP_S, final = true,
-            stays = false, path = { from, { G.CX, yw }, { G.CX, champ_y }, rest } }
+          local rest = { GEOMETRY.CX - cpw / 2 + ADV.CREST_X * GEOMETRY.CHAMP_S, champ_y }
+          local fs = BigCrest(R, pitch, (GEOMETRY.CX - xe) / R) / ADV.CREST_W
+          crests[#crests + 1] = { leaf = win, round = r, rest = rest, s = fs, s1 = GEOMETRY.CHAMP_S, final = true,
+            stays = false, path = { from, { GEOMETRY.CX, yw }, { GEOMETRY.CX, champ_y }, rest } }
         end
       end
     end
@@ -616,22 +616,22 @@ local function DrawTree(v)
   end
   S.crests = crests
   -- the star glow at the joint each waiting crest stands at (shown when its crest gets there)
-  local star = math.max(G.STAR_MIN, math.min(G.STAR_MAX, pitch * G.STAR))
+  local star = math.max(GEOMETRY.STAR_MIN, math.min(GEOMETRY.STAR_MAX, pitch * GEOMETRY.STAR))
   for _, c in ipairs(crests) do
     if c.stays then
-      c.star = Quad("box", SPR.star, c.joint[1], c.joint[2], star, star, WHITE, G.PRIO_BACK)
+      c.star = Quad("box", SPR.star, c.joint[1], c.joint[2], star, star, WHITE, GEOMETRY.PRIO_BACK)
       c.i = Crest(c, c.rest[1], c.rest[2], c.s)
     end
   end
   -- the champion: a cyan plate above the final with the crown over it (a tree without the retail trophy)
   local champ = (v.champion or 0) ~= 0
-  local cy = champ_y - G.PLATE_H * G.CHAMP_S / 2 - G.CROWN_H / 2 + 6
-  local cc = champ and 1 or G.DIM
+  local cy = champ_y - GEOMETRY.PLATE_H * GEOMETRY.CHAMP_S / 2 - GEOMETRY.CROWN_H / 2 + 6
+  local cc = champ and 1 or GEOMETRY.DIM
   if not S.trophy then
-    Quad("icon", SPR.crown, G.CX, cy, G.CROWN_W, G.CROWN_H, { cc, cc, cc })
+    Quad("icon", SPR.crown, GEOMETRY.CX, cy, GEOMETRY.CROWN_W, GEOMETRY.CROWN_H, { cc, cc, cc })
   end
   if champ then
-    Plate({ team = v.champion }, G.CX - G.PLATE_W * G.CHAMP_S / 2, champ_y, G.CHAMP_S, false, true, ROW_CHAMP)
+    Plate({ team = v.champion }, GEOMETRY.CX - GEOMETRY.PLATE_W * GEOMETRY.CHAMP_S / 2, champ_y, GEOMETRY.CHAMP_S, false, true, ROW_CHAMP)
   end
 end
 
@@ -677,7 +677,7 @@ local function TrophyPlace(alone, dy)
   for _, mesh in ipairs(GlowMeshes()) do
     M("MESH_VISIBLE", RL.base, mesh, not alone, 0)
   end
-  M("POS", RL.base, 0, alone and (RETAIL.TROPHY_NODE_Y - (G.TROPHY_Y + dy)) or -dy, 0, 0)
+  M("POS", RL.base, 0, alone and (RETAIL.TROPHY_NODE_Y - (GEOMETRY.TROPHY_Y + dy)) or -dy, 0, 0)
   if alone then
     M("VISIBLE", RL.base, 0, true)
     M("VISIBLE", RL.trophy, 0, true)
@@ -756,9 +756,9 @@ end
 
 local function DrawRetail(v)
   local leaves = v.leaves
-  local dy = S.top > 0 and (S.top - G.TOP) or 0
+  local dy = S.top > 0 and (S.top - GEOMETRY.TOP) or 0
   local s = RETAIL.PLATE_S
-  local pw = G.PLATE_W * s
+  local pw = GEOMETRY.PLATE_W * s
   local last = 0
   for r = 1, RETAIL.ROUNDS do
     for _, m in pairs(v.matches[r] or {}) do
@@ -806,7 +806,7 @@ local function DrawRetail(v)
   end
   local cur = RetailPanel(v)
   if (v.champion or 0) ~= 0 then
-    Plate({ team = v.champion }, G.CX - G.PLATE_W * G.CHAMP_S / 2, RETAIL.CHAMP_Y + dy, G.CHAMP_S, false, true, ROW_CHAMP)
+    Plate({ team = v.champion }, GEOMETRY.CX - GEOMETRY.PLATE_W * GEOMETRY.CHAMP_S / 2, RETAIL.CHAMP_Y + dy, GEOMETRY.CHAMP_S, false, true, ROW_CHAMP)
   end
   S.crests = {}
   S.retail = { rates = rates, prev = prev, last = last }
@@ -856,7 +856,7 @@ local function DrawStadium(v)
   local i = Take(l)
   M("VISIBLE", l, i, true)
   M("SCALE", l, 1, 1, 1, i)
-  M("POS", l, G.CX, -STADIUM.Y, 0, i)
+  M("POS", l, GEOMETRY.CX, -STADIUM.Y, 0, i)
   for node, s in pairs({ [RETAIL.TXT_ROUND] = Text("final_stadium"), [RETAIL.TXT_NEXT] = name, [RETAIL.TXT_PLAYED] = "",
     [RETAIL.TXT_SPARE] = "" }) do
     M("TEXT", l, Crc(node), s, i)
@@ -864,7 +864,7 @@ local function DrawStadium(v)
   end
   local pic = StadiumPicture(fs.map)
   if pic.st == 2 then
-    Quad("box", pic.sprite, G.CX - STADIUM.PANEL_W / 2 - STADIUM.PAD - STADIUM.THUMB_W / 2, STADIUM.Y, STADIUM.THUMB_W,
+    Quad("box", pic.sprite, GEOMETRY.CX - STADIUM.PANEL_W / 2 - STADIUM.PAD - STADIUM.THUMB_W / 2, STADIUM.Y, STADIUM.THUMB_W,
       STADIUM.THUMB_H, WHITE, nil, pic.tex)
   end
   local key = fs.map .. ":" .. pic.st
@@ -1087,7 +1087,7 @@ local function Draw()
   end
   S.trophy = tree and not retail and RetailReady()
   if RetailReady() then
-    pcall(TrophyPlace, S.trophy, S.top > 0 and (S.top - G.TOP) or 0)
+    pcall(TrophyPlace, S.trophy, S.top > 0 and (S.top - GEOMETRY.TOP) or 0)
   end
   local note = ""
   local okd, err = pcall(function()

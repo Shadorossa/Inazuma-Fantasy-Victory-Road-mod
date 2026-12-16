@@ -1,85 +1,18 @@
--- The Chronicle top menu: no «Universo del jugador» row (VictoryRoadDeluxe uses no Players Universe, owner
--- 2026-12-10). The row is the last big one, so the list is one shorter, the row cannot be entered and the layers under
--- it move up by one row.
+-- The Chronicle top menu: no «Universo del jugador» (VictoryRoadDeluxe uses no Players Universe, owner 2026-12-10):
+-- neither its row, nor the red reservation mark that hangs on it, nor the event that opens the screen by itself.
 if VRFW.host ~= nil then
-  local MIDDLE_LIST = VRFW.crc32("mainmenu90_11_chronicle_top_list_item_middle")
-  local SMALL_LIST = VRFW.chronicle_top.SMALL_LIST
-  local UNIVERSE_MENU = VRFW.crc32("players_universe_menu")
-  local GET_LOCAL_POS = VRFW.commands.GET_LAYER_LOCAL_POS          -- (layer, instance) -> x, y, z
-  local SET_LOCAL_POS = VRFW.commands.SET_LAYER_LOCAL_POS          -- (layer, x, y, z, instance)
-  local ROW_PITCH = 108                     -- layout px between two big rows
+  VRFW.chronicle_rows.hide("players_universe_menu")
 
-  local function is_universe_row(layer, index)
-    local ok, info = pcall(GetLitItemInfo, layer, index)
-    return ok and type(info) == "table" and info.menuObjectName == UNIVERSE_MENU
-  end
+  -- A game command without a known name: whether a Players Universe reservation waits. The menu asks it only to show the
+  -- mark (cmn01_17_menu_signal_icon), which without its row stays over the small rows (owner 2026-12-14).
+  local HAS_RESERVATION = 0x805D7E89
+  VRFW.host.hook_command(HAS_RESERVATION, function()
+    return false
+  end, "VictoryRoadDeluxe.players_universe_row")
 
-  VRFW.host.wrap("GetNumUsedButtons", function(count_rows)
-    return function(layer, ...)
-      local count = count_rows(layer, ...)
-      if layer == MIDDLE_LIST and type(count) == "number" and count > 1 and is_universe_row(layer, count - 1) then
-        return count - 1
-      end
-      return count
-    end
-  end, { id = "VictoryRoadDeluxe.players_universe_row.GetNumUsedButtons" })
-
-  VRFW.host.wrap("OnDecideFocus", function(decide_focus)
-    return function(layer, index, ...)
-      if (layer == MIDDLE_LIST or layer == SMALL_LIST) and is_universe_row(layer, index) then
-        return
-      end
-      return decide_focus(layer, index, ...)
-    end
-  end, { id = "VictoryRoadDeluxe.players_universe_row.OnDecideFocus" })
-
-  VRFW.host.wrap("OnEnter", function(enter)
-    return function(layer, index, ...)
-      if layer == MIDDLE_LIST and is_universe_row(layer, index) then
-        return
-      end
-      return enter(layer, index, ...)
-    end
-  end, { id = "VictoryRoadDeluxe.players_universe_row.OnEnter" })
-
-  -- A reserved Players Universe event would open the screen by itself.
-  VRFW.host.wrap("IsReservedPlayersUniverseEvent", function(is_reserved)
+  VRFW.host.wrap("IsReservedPlayersUniverseEvent", function()
     return function()
       return false
     end
   end, { id = "VictoryRoadDeluxe.players_universe_row.IsReservedPlayersUniverseEvent" })
-
-  -- The rows under the big rows move up: the retail small list, or the layer a mod draws them on (VRFW.chronicle_top).
-  local function moves_up(layer)
-    return layer == VRFW.chronicle_top.lower_rows()
-  end
-
-  local retail_position = {}                -- layer .. ":" .. instance -> {x, y, z}
-
-  local function close_gap(layer, instance)
-    if type(instance) ~= "number" or not moves_up(layer) then
-      return
-    end
-    local key = layer .. ":" .. instance
-    local position = retail_position[key]
-    if position == nil then
-      local x, y, z = VRFW.host.menu_command(GET_LOCAL_POS, layer, instance)
-      if type(x) ~= "number" or type(y) ~= "number" then
-        return
-      end
-      position = {x, y, type(z) == "number" and z or 0}
-      retail_position[key] = position
-    end
-    VRFW.host.menu_command(SET_LOCAL_POS, layer, position[1], position[2] + ROW_PITCH, position[3], instance)
-  end
-
-  for _, point in ipairs({"OnSetupLayer", "OnOpenLayer"}) do
-    VRFW.host.wrap(point, function(retail)
-      return function(layer, instance, ...)
-        local results = table.pack(retail(layer, instance, ...))
-        close_gap(layer, instance)
-        return table.unpack(results, 1, results.n)
-      end
-    end, { id = "VictoryRoadDeluxe.players_universe_row." .. point })
-  end
 end

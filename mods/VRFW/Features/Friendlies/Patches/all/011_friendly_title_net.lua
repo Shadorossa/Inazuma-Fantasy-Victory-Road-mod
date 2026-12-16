@@ -38,7 +38,7 @@ do
     end
     way_back_clear()
     if type(mode) == "number" and mode >= 0 then
-      pcall(funcLuaCommand, 3718253404 --[[set play mode]], mode)
+      pcall(funcLuaCommand, VRFW.commands.SET_TITLE_MODE, mode)
     end
     local P = VRFW.friendly_match
     if type(P) == "table" and type(P.back) == "function" then
@@ -69,10 +69,10 @@ do
     log("friendly " .. tostring(id) ..
       ": its way back to the title was lost after the match; going to the title now (try " .. tostring(try) .. ")")
     pcall(funcLuaCommand, FADE, 1, 0)                 -- black at once: no frame of the wiped menus
-    pcall(funcLuaMenuCommand, 3479138216, 0)          -- the same calls as the top bar's reset to the title
-    pcall(funcLuaCommand, 937976662, true)
-    pcall(funcLuaCommand, 419468738, false)
-    pcall(funcLuaCommand, 1507811093, false)
+    pcall(funcLuaMenuCommand, VRFW.commands.NEXT_ROOT_MENU, 0)          -- the same calls as the top bar's reset to the title
+    pcall(funcLuaCommand, VRFW.commands.SKIP_PRESS_START, true)
+    pcall(funcLuaCommand, VRFW.commands.VS_MENU_STATE, false)
+    pcall(funcLuaCommand, VRFW.commands.VS_MENU_STATE_2, false)
     pcall(funcLuaCommand, GAME_RESET)
   end
 

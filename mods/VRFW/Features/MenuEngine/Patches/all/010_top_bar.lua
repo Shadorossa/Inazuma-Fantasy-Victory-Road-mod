@@ -34,7 +34,7 @@ if VRFW.top_bar == nil then
   --- Internal: State of the top bar: icon strip with drop-downs drawn on menu screens.
   VRFW.top_bar = TB
 
-  local L_ICON, L_PLATE = 2854477426 --[[vrfw_topbar_icon]], 3730537440 --[[vrfw_topbar_plate]]
+  local L_ICON, L_PLATE = VRFW.name_ids.vrfw_topbar_icon, VRFW.name_ids.vrfw_topbar_plate
   local L_BACK = 2725852830 --[[vrfw_topbar_back: the glass strip of a standalone row]]
   local L_DPLATE = 2487596098 --[[vrfw_topbar_drop_plate: instance 0 the dropdown's panel, 1 the row highlight]]
   local L_DICON = 1799961878 --[[vrfw_topbar_drop_icon: the dropdown's row icons]]
@@ -73,7 +73,7 @@ if VRFW.top_bar == nil then
   C.LAYER_EXISTS = VRFW.commands.IS_EXIST_LAYER --[[CMND_IS_EXIST_LAYER (layer)]]
   C.PLAY_ANIME = VRFW.commands.PLAY_ANIME_TYPE --[[CMND_PLAY_ANIME_TYPE (layer, idx, type, state, set)]]
   C.ATTACH_TRACE = VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE --[[CMND_SET_LAYER_ATTACH_LOCATOR_TRACE (layer, idx, locator, on)]]
-  C.ANIME_FOCUS, C.ANIME_SET_BUTTON = 2734777837 --[[Focus]], 973515837 --[[button]]
+  C.ANIME_FOCUS, C.ANIME_SET_BUTTON = VRFW.name_ids.Focus, VRFW.name_ids.button
   C.LOCATOR_CURSOR = 3313461902 --[[cursor]]
   C.PAD, C.VKEY = VRFW.commands.VRFW_INPUT_PAD, VRFW.commands.VRFW_INPUT_KEY
   C.DEV = {
@@ -94,7 +94,7 @@ if VRFW.top_bar == nil then
   --- Internal: The parameter that exists while a shortcut is in flight (VRFW.menu.busy reads it).
   TB.BUSY_KEY = K.BUSY
   local TT = {known = false, go = nil, box = nil, item = nil, clear = {}, session = {}}
-  local BLOCK_MENUS = {968210065 --[[sub_window]]}
+  local BLOCK_MENUS = {VRFW.name_ids.sub_window}
   local TITLE = "title_menu_2"
 
   local logger
@@ -629,7 +629,7 @@ if VRFW.top_bar == nil then
 end
 
 if VRFW.top_bar.step == nil then
-  local TARGET, STEP = 2566540065 --[[vrfw_top_bar_target]], 229413441 --[[vrfw_top_bar_step]]
+  local TARGET, STEP = VRFW.name_ids.vrfw_top_bar_target, VRFW.name_ids.vrfw_top_bar_step
   local function U32(v) return VRFW.ids.unsigned_or(v, v) end
   local function Get(k)
     if not VRFW.param.has(k) then return nil end

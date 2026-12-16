@@ -434,7 +434,7 @@ do
       KGATE = {2390087011},
     },
     -- Class plate over the VS banner (retail icon_class.g4tx of the game's language).
-    CLASS_TEX = 1103995203 --[[#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx]],                   -- #/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx
+    CLASS_TEX = VRFW.crc32("#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx"),
     CLASS_NODE = 4535128,                     -- icon_class_dmy01
     CLASS = {[3] = 4104498666, [7] = 2208472444, [8] = 2208472444, [9] = 4104498666},
     CLASS_DEFAULT = 1840053328,

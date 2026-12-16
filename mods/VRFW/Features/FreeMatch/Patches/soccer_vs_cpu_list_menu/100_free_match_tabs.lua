@@ -10,7 +10,6 @@ local FMT = {
   TABS = VRFW.commands.VRFW_FM_TABS,         -- CMND_VRFW_FM_TABS () -> extra, total
   TAB = VRFW.commands.VRFW_FM_TAB,
   BAR = VRFW.commands.VRFW_FM_BAR,          -- CMND_VRFW_FM_BAR (total) -> bar sprite, attach rows...
-  TEXT_GET = VRFW.commands.TEXT_GET,     -- CMND_TEXT_GET
   SERIES_INFO = VRFW.commands.GET_CHARA_SERIES_INFO,   -- CMND_GET_CHARA_SERIES_INFO
   SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,     -- CMND_SET_MENU_TEXT_STRING
   LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, -- CMND_SET_LAYER_VISIBLE
@@ -76,8 +75,8 @@ local function FMT_All()
   for i = 1, n do
     local r = table.pack(VRFW.host.command(FMT.TAB, i))
     if type(r[1]) == "number" then
-      FMT.tabs[#FMT.tabs + 1] = {index = r[1], id = r[2], text = r[3], series = r[4], atlas = r[5], icon = r[6],
-        off = r[7], itype = r[8], page = type(r[9]) == "number" and r[9] or 1, slot = type(r[10]) == "number" and r[10] or r[1]}
+      FMT.tabs[#FMT.tabs + 1] = {index = r[1], id = r[2], series = r[3], atlas = r[4], icon = r[5],
+        off = r[6], page = type(r[7]) == "number" and r[7] or 1, slot = type(r[8]) == "number" and r[8] or r[1]}
     else
       break
     end
@@ -159,13 +158,10 @@ local function FMT_Bar(orig, total, layer)
   end
 end
 
--- instance `inst` of `layer` shows tab t's icon (its sprite pair, or a retail icon type through `setup`)
-local function FMT_SetIcon(layer, inst, t, setup)
+-- instance `inst` of `layer` shows tab t's icon (its sprite pair)
+local function FMT_SetIcon(layer, inst, t)
   if t == nil then
     return
-  end
-  if t.icon == 0 and type(t.itype) == "number" and t.itype >= 0 then
-    return setup(layer, inst, t.itype, true)
   end
   if t.icon ~= 0 then
     funcLuaMenuCommand(FMT.SET_SPRITE, layer, t.atlas, t.icon, FMT.DMY_ON, 0, inst)
@@ -186,7 +182,7 @@ local function FMT_Icon(orig, a1, a2, ...)
     funcLuaMenuCommand(FMT.LAYER_VISIBLE, a1, a2, false)
     return
   end
-  return FMT_SetIcon(a1, a2, t, orig)
+  return FMT_SetIcon(a1, a2, t)
 end
 
 local function FMT_Name(t)
@@ -194,12 +190,6 @@ local function FMT_Name(t)
   if t.series ~= 0 then
     local okc, s = VRFW.host.menu_command(FMT.SERIES_INFO, 1, t.series)
     if okc then
-      name = s
-    end
-  end
-  if (type(name) ~= "string" or name == "") and t.text ~= 0 then
-    local s = VRFW.host.command(FMT.TEXT_GET, t.text)
-    if s ~= nil then
       name = s
     end
   end
@@ -278,13 +268,13 @@ local function FMT_ApplySlot(slot)
         LISTVIEW.SetupTabIcon(table.unpack(call, 1, call.n))
       end
     else
-      FMT_SetIcon(FMT.TAB_ITEM, slot, FMT_Tab(slot), LISTVIEW.SetupTabIcon)
+      FMT_SetIcon(FMT.TAB_ITEM, slot, FMT_Tab(slot))
     end
     return
   end
   local t = FMT_PageTabs(p)[slot + 1]
   if t ~= nil then
-    FMT_SetIcon(FMT.TAB_ITEM, slot, t, LISTVIEW.SetupTabIcon)
+    FMT_SetIcon(FMT.TAB_ITEM, slot, t)
   end
 end
 
@@ -347,7 +337,7 @@ local function FMT_ApplyTabStates(slot, force)
     FMT_SlotLook(s, s == slot)
   end
   if FMT.states_key ~= key then
-    VRFW.host.command(3626744379 --[[CMND_VRFW_LOG_DEBUG]], "VRFW fm_tabs tab states page " .. tostring(FMT.page or 1) .. " selected "
+    VRFW.host.command(VRFW.commands.VRFW_LOG_DEBUG, "VRFW fm_tabs tab states page " .. tostring(FMT.page or 1) .. " selected "
       .. tostring(slot) .. " of " .. tostring(shown))
   end
   FMT.states_key = key
@@ -384,6 +374,13 @@ local function FMT_CapSpec()
     end
   end
   return spec
+end
+
+--- Advanced: Where the rivals' tab bar stands on screen (VRFW.tab_bar_caps.place): left, top, width, height of its tabs.
+--- A guide stop's `find` (docs/framework/guide.md).
+VRFW.free_match = VRFW.free_match or {}
+function VRFW.free_match.tabs_place()
+  return VRFW.tab_bar_caps.place(FMT_CapSpec())
 end
 
 local function FMT_OpenKeys()

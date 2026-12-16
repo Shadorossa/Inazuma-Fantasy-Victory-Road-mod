@@ -1,0 +1,44 @@
+type = "VRFW.Series"
+# «Team Tournament»: the teams of the community's Discord vote (docs/framework/series.md). A series of its free-match tab
+# alone (tab `tournament`, page 2 after Community): its teams keep their own series, so it has no members and no other tab.
+
+[[add]]
+name = {
+  en = "Team Tournament",
+  es = "Torneo de Equipos",
+  fr = "Tournoi d'équipes",
+  de = "Teamturnier",
+  it = "Torneo a squadre",
+  pt = "Torneio de Equipes",
+  ja = "チームトーナメント",
+  zh_hans = "团队锦标赛",
+  zh_hant = "團隊錦標賽",
+}
+order = 220  # after Community
+game_icon = "icon_list_tab_vroad01"  # the game's Victory Road tab icon
+
+[add.tabs]
+bank = false
+album = false
+kits = false
+emblems = false
+battle_bay = false
+
+# Each team says its row itself, in its own file: `free_match = { tab = "tournament", rank = <its place>, author = "<its
+# author>" }` (a new one: a loose file Content/Teams/IEFantasy/ct_ft_tournament_<name>_<Team_Name>.toml with its .vrmod
+# file of the same name beside it as `export`). Every team is a new game copied from the generic free match and listed from
+# the start (the first Chronicle piece opens it); classes INAZUMA (6), LETHAL ZONE (7) and LEGENDARY HERO (9).
+[add.free_match]
+template = "VR.Match.Young_Inazuma"
+unlock = "VR.Match.Royal_Academy_Is_Here"
+page = 2
+rank_badges = [
+  "#/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4tx:icon_trophy01",  # 1st: the Victory Road tournament notice's trophy
+  "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx:icon_rank02",  # 2nd: the reward ranking's silver medal
+  "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx:icon_rank03",  # 3rd: the reward ranking's bronze medal
+]
+difficulties = [
+  { difficulty = 6, level = 50 },
+  { difficulty = 7, level = 99 },
+  { difficulty = 9, level = 200 },
+]

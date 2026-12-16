@@ -9,7 +9,6 @@ do
   D.TEXT_GET = 4074371074                            -- (textId) -> text
   D.SET_TEXT = 1083631230                            -- (layer, text node, string, instance)
   D.TEXT_VISIBLE = 1505208242                        -- (layer, text node, on, instance)
-  D.TEXT_RECT = 3549540977                           -- (layer, instance, text node, string) -> w, h
   D.MESH_VISIBLE = 3405944500                        -- (layer, mesh, on, instance)
   D.LOC_VISIBLE = 2158717427                         -- (layer, locator, on, instance)
   D.NODE_POS = 1856671416                            -- (layer, instance, node, x, y, z)
@@ -25,13 +24,13 @@ do
   D.HEADER = 3948576367 --[[vrfw_gtxt_auras01]]      -- VRFW image: the "AURAS" label in the "Items" style
   -- nodes and their retail layout {node, x, y, w, h}
   D.N = {
-    name = {1704438437 --[[_text_name01]], 131, 27},
-    pill = {802624838 --[[_gtxt_spirits01]], 0, 18, 104, 36},
-    line = {1428028149 --[[_offer_partition_line01]], 113, 2, 630, 4},
-    band = {2913709463 --[[_list_drop_chr_rarity01]], 8, 36, 516, 72},
-    art = {3879379975 --[[_list_drop_chr_dmy01]], 10, 64, 128, 128},
-    percent = {2780643282 --[[_pos_percent01]], 539, 0},
-    icon = {1550177077 --[[_pos_icon_item01]], 69, 0}
+    name = {1704438437, 131, 27},
+    pill = {802624838, 0, 18, 104, 36},
+    line = {1428028149, 113, 2, 630, 4},
+    band = {2913709463, 8, 36, 516, 72},
+    art = {3879379975, 10, 64, 128, 128},
+    percent = {2780643282, 539, 0},
+    icon = {1550177077, 69, 0}
   }
   D.BASE = 4248781227 --[[_list_drop_base01]]
   D.BOOST = 4108315022 --[[_pos_boost01]]
@@ -53,7 +52,7 @@ do
     [3] = {2619781135, 87024053, 1915277603, 3964421248, 2605413398},
     [4] = {1514509020, 3276587878, 3024876528, 707749459, 1562924741},
     [5] = {4250578944, 1683218874, 324325676, 2368750735, 4197938201},
-    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}    -- mode_base01-05
+    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}
   }
   D.styled = {}   -- instance -> "aura" / "header" (its nodes moved)
   D.ART_DELAY = 6
@@ -100,7 +99,7 @@ do
 
   -- The "AURAS" header = the game's own header row (the "Items" pill, its size and place, the partition line).
   function D.header(L, i, pic)
-    VRFW.host.menu_command(D.SET_TEX, L, D.W38, pic or D.HEADER, 4088285385 --[[gtxt_spirits01]], 0, i)
+    VRFW.host.menu_command(D.SET_TEX, L, D.W38, pic or D.HEADER, 4088285385, 0, i)
   end
 
 --- The character an aura item's art shows: its own (info 17), or the one of its partner card (info 19).
@@ -111,7 +110,7 @@ local function DropAuraChara(item)
   end
   local has_card, card = VRFW.host.command(2580586398, item, 19)
   if has_card and type(card) == "number" and card ~= 0 then
-    local partner = VRFW.host.command(347353059, card)
+    local partner = VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, card)
     if type(partner) == "number" then
       return partner
     end
@@ -122,7 +121,7 @@ end
 --- Draws the aura's portrait on (mesh, slot) as the game's aura windows do (VRFW.face_icon.AURA_ART); `screen` holds FACE.
 local function DropAuraPortrait(screen, layer, instance, mesh, slot, chara, kind)
   local art = VRFW.face_icon.AURA_ART[kind] or VRFW.face_icon.AURA_ART[0]
-  if art == 12 and VRFW.host.menu_command(2208175668 --[[has Mix-Max face art]], chara) ~= true then
+  if art == 12 and VRFW.host.menu_command(VRFW.commands.HAS_MIX_ART, chara) ~= true then
     art = nil
   end
   if art ~= nil then
@@ -130,7 +129,7 @@ local function DropAuraPortrait(screen, layer, instance, mesh, slot, chara, kind
     if ok and drawn ~= false then
       return true
     end
-    VRFW.host.menu_command(4176779611 --[[ResetFaceIcon]], layer, instance, slot)
+    VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, layer, instance, slot)
   end
   return VRFW.face_icon.request(layer, instance, chara, mesh, slot)
 end
@@ -144,7 +143,7 @@ end
     if tail == nil or tail == "" then
       return
     end
-    local w = VRFW.host.menu_command(D.TEXT_RECT, L, i, D.N.name[1], name)
+    local w = VRFW.text_fold.measure(L, i, D.N.name[1], name)
     if type(w) == "number" and w <= D.NAME_ROOM then
       return
     end

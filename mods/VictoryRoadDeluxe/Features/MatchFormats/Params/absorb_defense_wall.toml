@@ -3,9 +3,11 @@ if_option = "absorb_defense_wall"
 read_order = "Football"
 # The keeper absorbs the Castle Walls («Muro defensivo»): the demo build had this zone mechanic on, retail v7.2.1 ships
 # the code with the switch at 0. On a keeper's special move (isAbsorbDefenseWallSkillOnly = 1, retail), every wall
-# within GameScaleGlobalParam.zoneAbsorbableDefenseWallLen2 = 50 (about 7 m) walks to the keeper and gives him
-# defenseWallAbsorbAddMaxKPRate = 0.3 of extra max KP; every other value stays retail.
+# within GameScaleGlobalParam.zoneAbsorbableDefenseWallLen2 = 50 (x globalParamScale², about 8.5 m) walks to the keeper
+# and adds its Castle Wall DF to his catch power, all walls together at most defenseWallAbsorbAddMaxKPRate = 0.3 of the
+# keeper bar now; every other value stays retail.
 # Read only while the row absorb_defense_wall («El portero absorbe los muros», Jugabilidad, on by default) is on; off,
-# the switch keeps the game's 0. Untested in game: docs/mods/victoryroaddeluxe-absorb-defense-wall.md.
+# the switch keeps the game's 0. Proof in a match: the keeper_walls lines of loader.log
+# (docs/mods/victoryroaddeluxe-absorb-defense-wall.md).
 [edit.game_param.SoccerZoneGlobalParam]
 isEnableAbsorbDefenseWall = 1

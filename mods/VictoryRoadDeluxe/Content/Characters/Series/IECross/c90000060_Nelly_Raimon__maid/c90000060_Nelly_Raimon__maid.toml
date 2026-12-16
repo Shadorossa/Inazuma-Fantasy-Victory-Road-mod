@@ -1,0 +1,60 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Nelly Raimon in the maid outfit of Inazuma Eleven Cross: the Cross head c90000060 (with the headdress) and the maid outfit of the
+# game, Meina Maiden's u11801090, which is the mesh Cross dresses her in (its u90000060). Her names and voice are Nelly's.
+# team_2: the Cross team of the player bank; team_3: her team of origin.
+# flag_38: the card she copies is a manager's; this one plays.
+[[add]]
+id = "Nelly_Raimon_Maid"
+template = "VR.Character.Nelly_Raimon@IE1"
+tags = ["brain", "trickster"]
+
+[add.base]
+team = "cross_raimon_belong_team"
+team_2 = "cross_belong_team"
+team_3 = "the_team_1_of_c02024740"
+
+[add.model]
+clothes = "u11801090"
+shoes = 0
+colours = { hair = "#A55038", face = "#F4CBAE", iris = "#AC402B", skin = "#F4CBAE", zones = { face = "c90000060_face.png", hair = "c90000060_hair.png" } }
+
+# stats: Nelly's of Inazuma Eleven with the look's shift (+8 kick, +8 technique, -8 pressure, -8 physical)
+[add.param]
+element = "fire"
+position = "fw"
+sub_position = "mf"
+growth_pattern = "specialist"
+flag_38 = 0
+rank = 0
+stats = { kick = 341, control = 265, technique = 251, pressure = 192, physical = 169, intelligence = 238, agility = 163, stamina = 188 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Heel_Kick" = 1,
+  "VR.Technique.Prima_Donna" = 13,
+  "VR.Technique.Menacing_Glare" = 20,
+  "VR.Technique.Dough_Ray_Me" = 30,
+  "VR.Technique.Flower_Plower" = 38,
+  "VR.Technique.Loyal_Heart_Shot" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.The_Chairwoman"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.The_Chairwoman"
+
+# Victory Tea: each goal of a teammate: her shot power +4 % (max 3 per half)
+[add.passive]
+name = {
+  en = "Victory Tea",
+  es = "Té de la victoria",
+  fr = "Thé de la victoire",
+  de = "Siegestee",
+  it = "Tè della vittoria",
+  pt = "Chá da vitória",
+  ja = "勝利のティータイム",
+  zh_hans = "胜利下午茶",
+  zh_hant = "勝利下午茶",
+}
+effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

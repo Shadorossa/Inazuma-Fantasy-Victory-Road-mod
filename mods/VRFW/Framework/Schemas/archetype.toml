@@ -1,5 +1,7 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VRFW.Character.Archetype type, schema 1 (content\archetypes\**\*.toml; docs/framework/archetype.md): [[VRFW.Archetype]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
+# Declaration schema of the VRFW.Character.Archetype type (docs/framework/archetype.md). It lists the keys of a file, so
+# `vrfw check` validates the files and the ModManager draws their forms from it. The last keys (`number`, `passives`) are
+# those of the record the walk makes of a file's one: no file writes them.
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
@@ -7,22 +9,53 @@ id = "VRFW.Character.Archetype"
 version = 1
 
 [add.entry.Archetype]
-number = { type = "int", doc = "the build number: 7..63 (0-5 the game's, 6 «Libertad»); unique over the mods" }
-label = { type = "string", doc = "name: a text key (the game's id = crc32 of it) or an id (\"0x…\")" }
-description = { type = "string", doc = "the explanation (dock balloon)" }
+label = { type = "text", doc = "its name" }
+up = { type = "effects", doc = "what puts its charge up: lines that give `charge` on an event, `{ charge = \"+1\", on = { event = \"VR.Event.Shot_Blocked\", by = \"team\" } }`" }
+down = { type = "effects", doc = "what puts its charge down, written as `up`: `{ charge = \"-3\", on = { event = \"VR.Event.Goal\", by = \"rival\" } }`" }
+per_level = { type = "effects", doc = "what the team gets for each rank gained since kick-off: `{ wall_df = \"+5%\", to = \"team\" }`" }
+effects = { type = "effects", doc = "what else the team has while it plays with the archetype, with `if = { archetype = … }` at the ranks it is for" }
+passive = { type = "any", doc = "the passives its players carry, each one its own table: [add.passive.<Name>] with `effects`, and when needed `icon` (a game sprite or a mod's icon), `max_percent` (the most the ones of a team add up to for one player), `adds_up = false` (several players with it give it once), `text` and `total` (its texts when the effects cannot say them). Each carrier of one counts one point for the archetype" }
+description = { type = "text", doc = "what the team is about and how it is played, for the player (dock balloon, explanation window): never its rules or numbers, which the window writes under it; left out: none" }
+rank_up_text = { type = "text", doc = "explanation window: when its rank goes up; left out: what `up` says" }
+rank_down_text = { type = "text", doc = "explanation window: when its rank goes down; left out: what `down` says" }
+effects_text = { type = "text", doc = "explanation window: what each rank gives; left out: what `per_level` says" }
 pick_state = { type = "string" }
 pick_value = { type = "int" }
 rank_state = { type = "string" }
-charge_resource = { type = "string", doc = "a per = \"team\" match resource key: the charge is that team gauge's value of the side (e.g. a team's PEG / SP spent, [team] feed), within 0..the last rank_charges; charge rules may be left out" }
-icon = { type = "string", doc = "small sprite of the build icon atlases (name = crc32, or an id)" }
-icon_large = { type = "string", doc = "large sprite (icon_common: dock plate, team guide, «Bonificaciones»)" }
-gauge_icon = { type = "string", doc = "the controlled player's circle in a match" }
-passives = { type = "strings", ref = "passive", doc = "passive keys (or ids): each carrier of one = 1 point" }
-rank_charges = { type = "ints", doc = "the charge each rank needs (ascending); max charge = the last" }
+charge_resource = { type = "string", doc = "a per = \"team\" match resource key: the charge is that team gauge's value of the side (e.g. a team's PEG / SP spent, [team] feed), within 0..the last rank_charges; `up` and `down` are left out" }
+icon = { type = "string", doc = "small sprite of the build icon atlases; left out: <mod>_icon_build_<id>" }
+icon_large = { type = "string", doc = "large sprite (icon_common: dock plate, team guide, «Bonificaciones»); left out: <mod>_icon_build_l_<id>" }
+gauge_icon = { type = "string", doc = "the controlled player's circle in a match; left out: <mod>_icon_build_gauge_<id>" }
+rank_charges = { type = "ints", doc = "the charge each rank needs (ascending); the last is the most it holds. Left out: 0, 1, 2, 3, 4 (rank 1 at kick-off, one more per point)" }
 start_charge = { type = "int", default = 0, doc = "at kick-off" }
-charge = { type = "records", fields = { on = { type = "string", doc = "shot_on_target | goal | conceded | shot | no_shot" }, add = { type = "int", doc = "+ / − charge" }, every_s = { type = "int", doc = "no_shot: each `every_s` live seconds without a shot of the side" } } }
+number = { type = "int", doc = "made: the build number of the game, 7..63 (0-5 the game's, 6 «Libertad»), from Framework/NumberPins/archetype.toml" }
+passives = { type = "strings", ref = "passive", doc = "made: the game passives of `passive`" }
 
 [add.entry.Archetype.id]
 type = "name"
 required = true
-doc = "key <mod>.siege (a-z 0-9 _)"
+doc = "its name (`Rampart`)"
+
+[add.entry.ArchetypePassives]
+doc = {
+  en = "more passives for one of the game's archetypes",
+  es = "más pasivas para uno de los arquetipos del juego",
+}
+entry_table = "edit"
+passive = { type = "any", required = true, doc = "the passives, written as those of a new archetype: [edit.passive.<Name>]" }
+
+[add.entry.ArchetypePassives.id]
+type = "string"
+required = true
+doc = "the game's archetype: `VR.Archetype.Tension`"
+
+[add.entry.ArchetypeRules]
+doc = {
+  en = "how many archetypes a team plays with at once, in matches off line; one mod's only",
+  es = "con cuántos arquetipos juega un equipo a la vez, en los partidos sin conexión; solo los de un mod",
+}
+most = { type = "int", default = 1, min = 1, max = 3, doc = "at most so many; each one gives its team effect divided by how many there are" }
+least_points = { type = "int", default = 1, min = 1, max = 99, doc = "the points a second or a third one needs" }
+least_part = { type = "number", default = 0, min = 0, max = 1, doc = "and the part of the first one's points (0.5 = half)" }
+captain_points = { type = "number", default = 1, min = 1, max = 10, doc = "what each archetype passive of the captain counts; his archetype also wins a tie" }
+option = { type = "string", default = "", doc = "the mod's option row that switches it; empty = always" }

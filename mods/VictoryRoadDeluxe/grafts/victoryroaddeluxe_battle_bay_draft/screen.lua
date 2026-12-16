@@ -92,7 +92,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
   NODE_POS = VRFW.commands.NODE_POSITION --[[(layer, idx, node, axis 0/1/2, value): local node translation]],
   NODE_SCALE = VRFW.commands.NODE_SIZE --[[(layer, idx, node, sx, sy): local node scale]],
   -- Sprite swap command 558735651 takes (layer, texture file, sprite, material texture, 0, idx).
-  TEX_NUM = 1677382518 --[[#/menu/200_icon/100_num/num_menu01.g4tx (MENU_RES of this menu)]],
+  TEX_NUM = VRFW.crc32("#/menu/200_icon/100_num/num_menu01.g4tx") --[[MENU_RES of this menu]],
   SPR_GREY = @crc:icon_chr_grayout01_s@ --[[icon_chr_grayout01_s: the small card's grey (136 x 100)]],
   SPR_GREY_L = @crc:icon_chr_base01_type_gray01@ --[[icon_chr_base01_type_gray01: the large card's grey (212 x 132), the pack's backs]],
   SPR_Q = @crc:num_menu01_01_q@,
@@ -191,7 +191,7 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   QUAD = @crc:victoryroaddeluxe_battle_bay_draft_pack_quad@,
   TXT = @crc:victoryroaddeluxe_battle_bay_draft_pack_text@,
   CREST = @crc:victoryroaddeluxe_battle_bay_draft_pack_crest@,
-  ART = 3231088235 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx]],
+  ART = VRFW.crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx"),
   -- The game's art of the effects: the card shines of the cards' atlas (VRFW.atlases.CARD_BASES) and two four-point
   -- stars (Modes/BattleBay/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
   ART_CARD = nil, ART_STAR = nil, ART_STAR_BEST = nil,

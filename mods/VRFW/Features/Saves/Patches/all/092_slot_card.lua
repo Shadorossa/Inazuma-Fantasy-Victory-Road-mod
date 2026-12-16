@@ -18,8 +18,8 @@ if VRFW.slot_card == nil then
   --- Advanced: Nodes and meshes of the window.
   K.NODES = {
     TITLE = 3034079643,
-    CAT = {713023922, 3010899976, 3295772830, 1511331133, 756164011, 3021698065},
-    SUB = {3220414085, 653971263, 1375600553},
+    CAT = {VRFW.name_ids._text_category_title01, VRFW.name_ids._text_category_title02, VRFW.name_ids._text_category_title03, VRFW.name_ids._text_category_title04, VRFW.name_ids._text_category_title05, VRFW.name_ids._text_category_title06},
+    SUB = {VRFW.name_ids._text_category_sub01, VRFW.name_ids._text_category_sub02, VRFW.name_ids._text_category_sub03},
     TIME = 3482937866,           -- _text_category_sub04: the value of the play-time row (row 4, as the other rows' values)
     DATE = 1259583259,
     STORY_IMG = 3518571570,
@@ -27,13 +27,13 @@ if VRFW.slot_card == nil then
     CH_IMG = 2041544085,
     CH_IMG_NODE = 799111224,     -- savedata_ch_img01_dmy (texture slot)
     STORY_STAR = 4023127831,
-    CH_STARS = {2046236296, 3774760754, 2549708708, 161341959, 2124075665, 3885204267, 2425664445, 2862636, 1999412922},
-    FACES = {616408107, 3182753169, 3400779015, 1423397028, 600858674, 3134796168, 3453878558, 1566645391, 711339033, 1252107772},
-    PLATFORM = {4063249485, 2766120397, 1037497463, 1255261409, 3568652610},
-    PLATFORM_NODES = {3110032234, 2201512143, 439433589, 1832258019, 4082277440},
-    MODE_PLATES = {2824491253, 827523407},
-    COLONS = {2607508411, 1633965784},
-    VICTORY_MESH = {1177874785, 3542215152},
+    CH_STARS = {VRFW.name_ids._clear_ch_star01, VRFW.name_ids._clear_ch_star02, VRFW.name_ids._clear_ch_star03, VRFW.name_ids._clear_ch_star04, VRFW.name_ids._clear_ch_star05, VRFW.name_ids._clear_ch_star06, VRFW.name_ids._clear_ch_star07, 2862636, VRFW.name_ids._clear_ch_star09},
+    FACES = {VRFW.name_ids._icon_face01, VRFW.name_ids._icon_face02, VRFW.name_ids._icon_face03, VRFW.name_ids._icon_face04, VRFW.name_ids._icon_face05, VRFW.name_ids._icon_face06, VRFW.name_ids._icon_face07, VRFW.name_ids._icon_face08, VRFW.name_ids._icon_face09, VRFW.name_ids._icon_face10},
+    PLATFORM = {VRFW.name_ids._save_info_platform_dmy01, VRFW.name_ids._save_info_platform_sub_dmy01, VRFW.name_ids._save_info_platform_sub_dmy02, VRFW.name_ids._save_info_platform_sub_dmy03, VRFW.name_ids._save_info_platform_sub_dmy04},
+    PLATFORM_NODES = {VRFW.name_ids.save_info_platform_dmy01, VRFW.name_ids.save_info_platform_sub_dmy01, VRFW.name_ids.save_info_platform_sub_dmy02, VRFW.name_ids.save_info_platform_sub_dmy03, VRFW.name_ids.save_info_platform_sub_dmy04},
+    MODE_PLATES = {VRFW.name_ids._save_mode_base01, VRFW.name_ids._save_mode_base02},
+    COLONS = {VRFW.name_ids._save_info_totaltime_colon01_r, VRFW.name_ids._save_info_totaltime_colon01_l},
+    VICTORY_MESH = {VRFW.name_ids._count_v_base02, VRFW.name_ids._gtxt_victory01},
     BASE_NODE = 3786803635,      -- save_info_base01 (the body sprite target)
   }
   --- Advanced: Number primitives of the window.
@@ -53,7 +53,7 @@ if VRFW.slot_card == nil then
     text_on = 931545948, text_off = 3705682548,               -- _text_list01_on / _text_list01_off
     plate_on = 496140502, plate_off = 3517400201,             -- list_base_s01_on / list_base_s01_off (node and sprite names)
     icon_on = 2880627768, icon_ok = 3688370359, icon_off = 2527308690,   -- list_icon_dmy_s01_on / _ok / _off (nodes)
-    icon_meshes = {376662541, 1712955010, 3232607807},        -- _list_icon_dmy_s01_on / _ok / _off (meshes)
+    icon_meshes = {VRFW.name_ids._list_icon_dmy_s01_on, VRFW.name_ids._list_icon_dmy_s01_ok, VRFW.name_ids._list_icon_dmy_s01_off},        -- _list_icon_dmy_s01_on / _ok / _off (meshes)
   }
   --- Advanced: The retail row icons of the «Save» list (save01_02.g4tx), used unchanged on the bands.
   K.RETAIL_ICONS = {

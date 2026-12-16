@@ -24,6 +24,7 @@ local TXT = {
   MATCH_WON_BOSS = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_won_boss@},
   MATCH_LOST = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_lost@},
   MATCH_AGAIN = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_again@},
+  MATCH_REVIVED = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_revived@},
   MATCH_NO_RESULT = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_no_result@},
   MATCH_DRAW = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_draw@},
   MATCH_ERROR = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_error@},
@@ -75,8 +76,6 @@ local MT = {
   PRE_MATCH = @crc:CMND_SET_PRE_MATCH_SOCCER_GAME_ID@,      -- CMND_SET_PRE_MATCH_SOCCER_GAME_ID (game)
   RESERVE = @crc:CMND_RESERVE_SOCCER@,        -- CMND_RESERVE_SOCCER (game, stadium, difficulty)
   SET_BYTE = @crc:CMND_SET_GLOBAL_BYTE_FLAG@, GET_BYTE = @crc:CMND_GET_GLOBAL_BYTE_FLAG@,
-  F_RESULT = @crc:VictoryRoadDeluxe.InaRogue.result@,
-  F_GF = @crc:VictoryRoadDeluxe.InaRogue.goals_for@, F_GA = @crc:VictoryRoadDeluxe.InaRogue.goals_against@, F_PROBE = @crc:VictoryRoadDeluxe.InaRogue.probe@,   -- bytes 620 / 621 / 629 (trigger loaded 11, full time 12)
   F_STATE = @crc:VictoryRoadDeluxe.InaRogue.state@,        -- VictoryRoadDeluxe.InaRogue.state (byte 600): 2 = match pending (mirror of the run file)
 }
 local KEY_RESULT = 3558246415
@@ -130,10 +129,6 @@ local SIGNAL_LABEL = @crc:signal@
 local G_ACCEPT, I_ENTER, K_ENTER = 1847312674 --[[Aceptar]], 2750714971 --[[<CMD_ENTER>]], @crc:CMD_ENTER@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 
--- list item sprites (retail chronicle_mode_top_menu t3 table)
-local TEX_MID = {tex = 2791184640 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx]],
-                 on = @crc:list_icon_dmy_m01_on@, ok = 3791942492, off = @crc:list_icon_dmy_m01_off@}
-
 -- 2.
 local GRID = {
   {id = "album", pic = "album"},
@@ -143,8 +138,6 @@ local GRID = {
 local SHOP_LABEL = {@crc:inarogue_ir_shop_label@}
 local ITEMS = {}
 local ITEM_DEFS = {}
-local TEX_SMALL = {tex = 2405639780 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx]],
-                   on = @crc:list_icon_dmy_s01_on@, ok = @crc:list_icon_dmy_s01_ok@, off = @crc:list_icon_dmy_s01_off@}
 
 local ARC = {
   CX = 960, ROW_W = 1280, GAP = 22, SLANT = 14 * (874 / 524) / 85,
@@ -164,7 +157,7 @@ local ARC = {
   UI_TEX = "#/menu/220_img/rogue/rogue_menu_ui.g4tx",
   SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,          -- CMND_SET_LAYER_LOCAL_SCALE (layer, sx, sy, sz, idx)
   HIT = @crc:CMND_SET_MENU_COLLISION_HIT_ALL@,             -- (layer, idx, bool): the mouse hit area of one instance
-  BG_TEX = 3903144974 --[[#/menu/220_img/rogue/rogue_menu_bg.g4tx]], BG_SPRITE = @crc:rogue_ir_menu_bg@,
+  BG_TEX = "#/menu/220_img/rogue/rogue_menu_bg.g4tx", BG_SPRITE = @crc:rogue_ir_menu_bg@,
   BG_W = 2640,
   NODE_QUAD = @crc:icon_new01@,      -- icon_new01 (the cmn01_10 quad: 36 px, centred on the origin)
   NODE_TEXT = @crc:_text_guide01@,
@@ -503,7 +496,7 @@ end
 local function DrawBg()
   funcLuaMenuCommand(C.LAYER_VISIBLE, L_BG, 0, true)
   funcLuaMenuCommand(ARC.SCALE, L_BG, ARC.BG_W / 36, 1080 / 36, 1, 0)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_BG, ARC.BG_TEX, ARC.BG_SPRITE, ARC.NODE_QUAD, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_BG, VRFW.crc32(ARC.BG_TEX), ARC.BG_SPRITE, ARC.NODE_QUAD, 0, 0)
   funcLuaMenuCommand(LAYOUT.POS, L_BG, 960, -540, 0, 0)
 end
 
@@ -821,7 +814,7 @@ function OnSetupLayer(a1, a2)
   end
   if a1 == L_HEADER then
     SetupRogueHeader(a1)
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.crc32("#/menu/220_img/rogue/rogue_mode.g4tx"), @crc:rogue_mode_plate@ --[[INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
     funcLuaMenuCommand(C.TEXT, a1, @crc:_text_sub_title02@, TXT.HEADER)
   elseif a1 == L_BG then
     DrawBg()

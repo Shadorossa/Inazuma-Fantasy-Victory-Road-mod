@@ -15,16 +15,10 @@ if VRFW.team_warning == nil then
     logger(...)
   end
 
-  local function shown(menu)
-    local Cmd = VRFW.commands
-    return VRFW.host.menu_command(Cmd.IS_EXIST_MENU_OBJECT, menu) == true
-      or VRFW.host.command(Cmd.IS_OPENING_MENU_OBJECT, menu) == true
-  end
-
   -- The bars a window that did not wait hid, shown again by the first menu change after the window has gone.
   local pending = nil              -- {menu = the window, bars = {{layer, instance}}}
   local function restore_pending()
-    if pending ~= nil and not shown(pending.menu) then
+    if pending ~= nil and not VRFW.child_menu.shown(pending.menu) then
       VRFW.bottom_bars.show(pending.bars)
       pending = nil
     end
@@ -139,7 +133,7 @@ if VRFW.team_warning == nil then
       return false
     end
     local menu = VRFW.crc32(L.menu)
-    if shown(menu) then
+    if VRFW.child_menu.shown(menu) then
       log("show: the window is already up")
       return false
     end
@@ -153,23 +147,15 @@ if VRFW.team_warning == nil then
       restore_pending()
       bars = VRFW.bottom_bars.hide(spec.guides or VRFW.bottom_bars.guides())
     end
-    VRFW.host.command(Cmd.OPEN_MENU_OBJECT, menu)
     log("show:", #(spec.lines or {}), "rule line(s), marks", #(spec.marks or {}), spec.wait and "waiting" or "",
       "bars hidden", #bars)
     if not waits then
+      VRFW.host.command(Cmd.OPEN_MENU_OBJECT, menu)
       pending = #bars > 0 and {menu = menu, bars = bars} or nil
       return true
     end
     -- the caller's coroutine stays parked while the window is up, as the game's own message window parks it
-    local waited = 0
-    while not shown(menu) and waited < (tonumber(L.open_wait) or 0) do
-      waited = waited + 1
-      coroutine.yield()
-    end
-    local opened = shown(menu)
-    while shown(menu) do
-      coroutine.yield()
-    end
+    local opened = VRFW.child_menu.open(menu, tonumber(L.open_wait) or 0)
     VRFW.bottom_bars.show(bars)
     log("show", opened and "closed" or "never shown")
     return opened

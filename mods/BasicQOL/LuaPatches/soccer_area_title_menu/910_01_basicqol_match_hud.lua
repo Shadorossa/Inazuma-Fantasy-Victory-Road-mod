@@ -10,7 +10,7 @@ hud_config.SCREEN_W = 1920
 hud_config.SCREEN_H = 1080
 hud_config.CMDR_GAP = 57
 -- The crc of the soccer08_08 atlas path (#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx).
-local HUD_ATLAS_0808 = 1822283221
+local HUD_ATLAS_0808 = VRFW.crc32("#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx")
 if getmetatable(hud_config) == nil then
   setmetatable(hud_config, {
     __index = function(t, name)
@@ -38,7 +38,7 @@ local HLA_ZONE_TYPE = 3
 local HLA_CMND_POS = 1389957207
 local HLA_CMND_SCALE = 3778714801
 local HLA_CMND_SWAP = VRFW.commands.SET_SPRITE
-local HLA_ATLAS_15 = 1215532632 --[[#/menu/00_soccer/soccer00/soccer00_15/<LG>/soccer00_15.g4tx]]
+local HLA_ATLAS_15 = VRFW.crc32("#/menu/00_soccer/soccer00/soccer00_15/<LG>/soccer00_15.g4tx")
 local HLA_ZONE_SPRITE = 437059094
 local HLA_SLOT = 2491981732 --[[slot of _mode_title01]]
 local hla_type = 0

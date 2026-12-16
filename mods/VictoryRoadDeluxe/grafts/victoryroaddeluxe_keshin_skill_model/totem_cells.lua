@@ -110,10 +110,10 @@ do
     return LABEL.colour.open .. text .. LABEL.colour.close
   end
 
-  -- The px text `text` takes on text node `node` of `layer` in style `style` (CMND_GET_MENU_TEXT_RECT_SIZE).
+  -- The px text `text` takes on text node `node` of `layer` in style `style` (VRFW.text_fold.measure).
   local function measure(layer, node, style, text)
     menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(style))
-    return tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, text))) or 0
+    return VRFW.text_fold.measure(layer, 0, node, text) or 0
   end
 
   -- Sets the label line's name and level styles: the first pair (label style i, level style i) in which name, gap and
@@ -144,6 +144,7 @@ do
       label_style, label_wide = fit(layer, LABEL.text, slot.label, WIDTH, G.miss)
       put(layer, LABEL, centred(label_wide), -HEIGHT / 2)
       menu(C.TEXT, layer, LABEL.text, slot.label, 0)
+      VRFW.ui_palette.ink(layer, 0, LABEL.text, G.text_role)
       menu(C.TEXT, layer, VALUE.text, "", 0)
     else
       local level_left
@@ -158,6 +159,8 @@ do
       local value_style, value_wide = fit(layer, VALUE.text, slot.terms, WIDTH, VALUE.styles)
       put(layer, VALUE, centred(value_wide), -(LABEL.line + G.line_gap + VALUE.line / 2))
       menu(C.TEXT, layer, VALUE.text, slot.terms, 0)
+      VRFW.ui_palette.ink(layer, 0, LABEL.text, nil)
+      VRFW.ui_palette.ink(layer, 0, VALUE.text, G.text_role)
       log("value", slot.terms, value_style, value_wide, "of", WIDTH)
     end
     menu(VRFW.commands.TEXT_VISIBLE, layer, VALUE.text, not miss, 0)

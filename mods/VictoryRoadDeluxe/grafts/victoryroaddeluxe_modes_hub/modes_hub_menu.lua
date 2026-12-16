@@ -73,6 +73,7 @@ local CARD_LIMIT = 6
 local STACK_FIRST = PAGE_SIZE
 local PAGE = {                                               -- (one card's centre to the next: [config.modes_hub] page_pitch)
   slide = 240, frames = 8,                                   -- a new page comes in from this far, in this many frames
+  moment = "VictoryRoadDeluxe.modes_hub:",                   -- and its group's key: the page is on screen (VRFW.guide.moment)
 }
 -- Band instances past the cards (the screen has BAND_INSTANCES: Features/ModesHub/Menus/menu.toml): the two arrows (at the pictures'
 -- middle, their place and size [config.modes_hub] arrow_*), the L1 and R1 prompts at the ends of the tab row (their
@@ -873,6 +874,54 @@ local function PlaceCards(shift, alpha)
   ShowFrame(shown.focus)
 end
 
+VictoryRoadDeluxe = VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.modes_hub = VictoryRoadDeluxe.modes_hub or {}
+
+--- Advanced: Where the shown page's cards stand on screen: left, top, width, height round their pictures (px of the
+--- 1920x1080 screen, y down), read from each card's band where the carousel put it; nothing while no card is placed.
+--- A guide stop's `find` (docs/framework/guide.md).
+function VictoryRoadDeluxe.modes_hub.cards_place()
+  if layout == nil then
+    return nil
+  end
+  local off = PictureCentreY() - layout.row_y   -- the picture's centre from its band's origin (y up)
+  local l, t, r, b
+  for i = 0, CARD_LIMIT - 1 do
+    local k = CardAt(i)
+    local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, i)
+    if k ~= nil and type(gx) == "number" and type(gy) == "number" then
+      local s = CardScale(k)
+      local hw = layout.shape_width * s / 2
+      local hh = (i >= STACK_FIRST and layout.stack_height or layout.picture_height) * s / 2
+      local cx, cy = gx, -(gy + off * s)
+      l, r = math.min(l or cx - hw, cx - hw), math.max(r or cx + hw, cx + hw)
+      t, b = math.min(t or cy - hh, cy - hh), math.max(b or cy + hh, cy + hh)
+    end
+  end
+  if l == nil then
+    return nil
+  end
+  return l, t, r - l, b - t
+end
+
+--- Advanced: Where the group tab row stands on screen: left, top, width, height from the L1 prompt to the R1 prompt
+--- (px of the 1920x1080 screen, y down), the row's plan (PlanTabRow) put where its first tab is drawn; nothing without
+--- a tab row. A guide stop's `find` (docs/framework/guide.md).
+function VictoryRoadDeluxe.modes_hub.tabs_place()
+  if layout == nil or shown.tabs == 0 or tab_row.xs[1] == nil then
+    return nil
+  end
+  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, TAB_FIRST)
+  if type(gx) ~= "number" or type(gy) ~= "number" then
+    return nil
+  end
+  local centre = gx - tab_row.xs[1]
+  local left = centre + tab_row.prompt_xs[1] - layout.prompt_width / 2
+  local right = centre + tab_row.prompt_xs[2] + layout.prompt_width / 2
+  local h = layout.tab_icon_height * layout.tab_scale
+  return left, -gy - h / 2, right - left, h
+end
+
 local function FocusedCard()
   return cards[pages:item() + 1]
 end
@@ -1354,6 +1403,7 @@ local function ShowPage(direction)
   PlaceCards(slide.frame > 0 and slide.direction * PAGE.slide or 0, slide.frame > 0 and 0 or 1)
   ShowArrows()
   DOTS.show()
+  VRFW.guide.moment(PAGE.moment .. tostring(groups[pages:group() + 1].key))
 end
 
 -- one frame of a page's slide: the cards ease out to their places, as the slot screen's carousel does

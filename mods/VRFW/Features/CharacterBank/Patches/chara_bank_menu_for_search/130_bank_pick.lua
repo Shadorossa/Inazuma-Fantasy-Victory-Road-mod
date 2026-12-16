@@ -126,6 +126,23 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
     return table.unpack(r, 1, r.n)
   end
 
+  -- One log line with the state of the card list's own layer (the dark panel behind the cards, its scroll bar and the
+  -- player count are its art; the cards are layers of their own): the panel was missing in some pickers (owner
+  -- 2026-12-14) and no earlier log tells why. `when`: the moment of the pick.
+  local PANEL_MESH = VRFW.crc32("_bank_list_base01")
+  local OTHER_BANK = VRFW.crc32("chara_bank_menu")
+  local function log_panel(when)
+    local C = VRFW.commands
+    local function ask(id, ...)
+      local answer = VRFW.host.menu_command(id, ...)
+      return tostring(answer)
+    end
+    log("list panel", when, "layer visible", ask(C.IS_LAYER_VISIBLE, LIST, 0), "open", ask(C.IS_OPEN_LAYER, LIST, 0),
+      "loading", ask(C.IS_LOADING_LAYER, LIST, 0), "draw priority", ask(C.GET_DRAW_PRIORITY, LIST, 0),
+      "mesh visible", ask(C.IS_MESH_VISIBLE, LIST, PANEL_MESH, 0), "mesh x", ask(C.GET_MESH_GLOBAL_POSITION, LIST, 0, PANEL_MESH),
+      "dock bank up", ask(C.IS_EXIST_MENU_OBJECT, OTHER_BANK))
+  end
+
   -- Closes the request's cover: the bank is the only menu the pick shows.
   local function close_cover(why)
     if side.cover == 0 then
@@ -349,7 +366,7 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
   end
 
   -- The request's question over the base's card for `card` (wearing build `set`, 0 = his own) and `move`: true on yes
-  -- (true at once without one).
+  -- (true at once without one). The request's dialog (spec.confirm.dialog, a mod's VRFW.bank_pick.dialog) asks it.
   function step.confirm(card, move, set)
     local K = VRFW.bank_pick
     local text_id = VRFW.param.get(K.CONFIRM_TEXT)
@@ -362,11 +379,19 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
     text = VRFW.text_fold.fill_template(type(text) == "string" and text or "", type(name) == "string" and name or "",
       VRFW.ui_plates.move_plate.name(move))
     UpdatePersonalPlate(base)                        -- the base's card behind the question
-    K.show_pair(VRFW.param.get(K.CONFIRM_PANEL) or 0, base, card, move, set)
+    local dialog_id = VRFW.param.get(K.CONFIRM_DIALOG)
+    local dialog = dialog_id ~= nil and K.dialogs[dialog_id] or nil
+    if dialog_id ~= nil and dialog == nil then
+      log("confirm: dialog", VRFW.ids.hex_text(dialog_id), "is registered in no file of this bank: the plain question")
+    end
     question_footer(true)
-    local yes = step.window(VRFW.question.ask, text, {window = K.CONFIRM_WINDOW, object = base})
+    local yes
+    if dialog ~= nil then
+      yes = step.window(dialog, text, {base = base, card = card, move = move, set = set or 0}) == true
+    else
+      yes = step.window(VRFW.question.ask, text, {window = K.CONFIRM_WINDOW, object = base})
+    end
     question_footer(false)
-    K.show_pair(nil)
     return yes
   end
 
@@ -389,6 +414,7 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
       local move = step.pick_move(card, rows, mask)
       if move == nil then
         log("move step: back")
+        log_panel("back from the move step")
         return false
       end
       if step.confirm(card, move, set) then
@@ -437,18 +463,18 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
     end
   end
 
-  -- A press on a greyed card of the list: the refused sound and the card's sentence (answers true when handled). The
-  -- set grid's example card (greyed, his own card once he has a set) is the grid's own refusal: no sentence.
+  -- A press on a greyed card of the list: the refused sound and the card's sentence (answers true when handled). On the
+  -- set grid of a player the pick allows, a greyed card is one set of his: the grid answers it (its rules' notice).
   local function refused_press(layer)
     if side.request == nil or layer ~= LIST then
       return false
     end
     local grid = VRFW.bank_set_grid
     local entry = grid ~= nil and grid.focused() or nil
-    if entry ~= nil and entry.example then
+    local card = GetSelectedCharaStHdlInList()
+    if entry ~= nil and (entry.example or not refused(card)) then
       return false
     end
-    local card = GetSelectedCharaStHdlInList()
     if type(card) ~= "number" or card == 0 or not (refused(card) or IsGrayOutBankChara(card)) then
       return false
     end
@@ -478,6 +504,7 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
   VRFW.host.on(STEM, "OnOpenEndLayer", {id = ID .. ".shown", phase = "after", fn = function(_, layer, instance)
     if side.request ~= nil and layer == CARD and instance == 0 and not side.listed then
       side.listed = true
+      log_panel("card list opened")
       close_cover("the card list opened")
       VRFW.param.replace(VRFW.bank_pick.SHOWN, side.request.number)
       open_plate(CARD)
@@ -490,6 +517,7 @@ if VRFW.bank_pick ~= nil and VRFW.bank_pick.bank_side == nil and VRFW.host.stem(
 
   VRFW.host.on(STEM, "CloseMenu", {id = ID .. ".keep_plate", phase = "around", fn = function(nxt, ...)
     if side.request ~= nil then
+      log_panel("bank closing")
       step.reset()
     end
     return close_keeping_plate(nxt, ...)

@@ -1,21 +1,27 @@
 type = "VRFW.Menu"
 # Recoverable keeper damage and the keeper barrier on the scoreboard (rows keeper_recovery and goalkeeper_barrier;
-# docs/framework/keeper-recovery.md): four copies of the retail keeper bar layer soccer00_01_kp_scoreboard_kp, only its
-# fills shown (_keeper_hp_gauge01_s own, _keeper_hp_gauge02_s rival), each over the one before:
-# - trail (301): tinted red, the permanent part of a hit draining to the new level in 0.3 s;
+# docs/framework/keeper-recovery.md). Recoverable damage: three copies of the retail keeper bar layer
+# soccer00_01_kp_scoreboard_kp, only its fills shown (_keeper_hp_gauge01_s own, _keeper_hp_gauge02_s rival), each over the one before:
+# - trail (301): red, the permanent part of a hit draining to the new level in 0.3 s;
 # - solid (302): the bar at its level again, so the trail shows only above it;
-# - soft (303): at 50 % alpha, the bar level plus the recoverable part;
-# - base (304): plain, up to the barrier line while a side's barrier stands (the retail fill, solid and soft of that
-#   side are tinted bronze then, so the bronze shows only between the line and the bar).
+# - soft (303): at 50 % alpha, the bar level plus the recoverable part.
 # The copies keep the retail anchoring (the retail layer is anchored, not attached) and drop the attach locators (the
-# retail layer hangs the kp2 icons on them). The graft victoryroaddeluxe_keeper_recovery_hud draws them from the menu
-# feed VRFW.keeper_recovery.
+# retail layer hangs the kp2 icons on them). The barrier: one sprite layer, an instance per side, at the outer end of the
+# bar's row (the bar is shortened for it: the [[VRFW.MenuLayout]] rows below). The graft
+# victoryroaddeluxe_keeper_recovery_hud draws them from the menu feed VRFW.keeper_recovery.
 
+# The trail's colours: CMND_MATERIAL_COLOR tints a layer only through a colour preset of its object, and the retail bar
+# has none: one preset per side.
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_keeper_recovery_trail"
 from = "soccer00_01_kp_scoreboard_kp"
 priority = 301
 remove_block = ["CMenuAttachLocator"]
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_keeper_trail_own", values = ["keeper_hp_gauge01_s_mat_01"] },
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_keeper_trail_rival", values = ["keeper_hp_gauge02_s_mat_01"] },
+]
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_keeper_recovery_solid"
@@ -50,15 +56,53 @@ add_layer = { name = "victoryroaddeluxe_keeper_recovery_soft", object = "victory
     { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
 ] }
 
+# Room for the barrier in the keeper's row (owner 2026-12-15: «justo debajo de la tarjeta azul, cortando un poco la
+# barra de PP para que quepan en la misma longitud que la de PP»): the barrier and the keeper bar share the 364 units
+# the retail bar spans under the team plate (retail cell x -182..182 from its locator, 24 high, top 12 above it). The
+# bar takes the inner 288 and the barrier what is left, its cell reaching past the retail bar's end and 4 into the bar's
+# cell (keeper_barrier_art.toml `width`, `gap`, `outward`): both cells end in empty slants, so about 8 units show between
+# the two pictures (owner 2026-12-15: «reduce la distancia»). The fill quad (_keeper_hp_gauge0N_s) gets the frame's size, so its rate still runs over
+# the whole (shorter) bar: it is scaled, not cut. The own bar's outer end is its left one (translate x -182 + 76 = -106),
+# the rival's its right one (translate x stays -182, the cell ends at 106). Every copy of the bar layer (the recovery
+# trail, solid and soft above) draws with this layout too. keeper_barrier_hud.lua reads the bar's new end from the
+# layout and puts the barrier just outside it.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer00/soccer00_01_kp/soccer00_01_kp.g4pkm"
+joint = "_keeper_hp_base01_s"
+translate = [-106.0, 12.0, 0.0]
+scale = [288.0, 24.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer00/soccer00_01_kp/soccer00_01_kp.g4pkm"
+joint = "_keeper_hp_gauge01_s"
+translate = [-106.0, 12.0, 0.0]
+scale = [288.0, 24.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer00/soccer00_01_kp/soccer00_01_kp.g4pkm"
+joint = "_keeper_hp_base02_s"
+scale = [288.0, 24.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer00/soccer00_01_kp/soccer00_01_kp.g4pkm"
+joint = "_keeper_hp_gauge02_s"
+scale = [288.0, 24.0, 1.0]
+
+# The barrier's bars (instance 0 own, 1 rival): a copy of the retail stamina gauge on VRFW's frame-only layout, its
+# frame quad draws the sprite (Images/keeper_barrier).
 [[VRFW.MenuObject]]
-name = "victoryroaddeluxe_keeper_recovery_base"
-from = "soccer00_01_kp_scoreboard_kp"
-priority = 304
-remove_block = ["CMenuAttachLocator"]
+name = "victoryroaddeluxe_keeper_barrier"
+from = "btl06_13_stamina_gauge"
+priority = 301
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]  # frame-only layout (VRFW hud_frame_layout.toml)
 
 [[VRFW.MenuPatch]]
 menu = "soccer_constant_menu"
-add_layer = { name = "victoryroaddeluxe_keeper_recovery_base", object = "victoryroaddeluxe_keeper_recovery_base", count = 1, after = "victoryroaddeluxe_keeper_recovery_soft", groups = [
+add_layer = { name = "victoryroaddeluxe_keeper_barrier", object = "victoryroaddeluxe_keeper_barrier", count = 2, after = "victoryroaddeluxe_keeper_recovery_soft", groups = [
     { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
     { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
 ] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+resources = ["#/menu/02_btl/victoryroaddeluxe_keeper_barrier/victoryroaddeluxe_keeper_barrier.g4tx"]

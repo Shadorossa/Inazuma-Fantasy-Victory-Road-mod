@@ -1,0 +1,46 @@
+type = "VRFW.Character.Archetype"
+# «Filigranas»: the team that dribbles past everyone.
+
+[[add]]
+id = "Showboats"
+label = {
+  en = "Showboats",
+  es = "Filigranas",
+  fr = "Virtuoses",
+  de = "Ballkünstler",
+  it = "Giocolieri",
+  pt = "Firulas",
+  ja = "テクニシャン",
+  zh_hans = "花式球员",
+  zh_hant = "花式球員",
+}
+description = {
+  en = "Pure skill on the ball: take rivals on one by one\nand shoot right after leaving them behind.",
+  es = "Pura habilidad con el balón: encara a los rivales uno a uno\ny tira nada más dejarlos atrás.",
+  fr = "Le talent balle au pied : défiez les adversaires un par un\net tirez juste après les avoir passés.",
+  de = "Reines Können am Ball: Nimm es einzeln mit Gegnern auf\nund schieß, sobald du an ihnen vorbei bist.",
+  it = "Pura abilità palla al piede: affronta i rivali uno a uno\ne tira appena li hai superati.",
+  pt = "Pura habilidade com a bola: encare os rivais um a um\ne chute logo após deixá-los para trás.",
+  ja = "ドリブルで魅せるチーム。\n一人ずつ相手をぬき、ぬいた直後にシュートを打とう。",
+  zh_hans = "球技华丽的队伍。\n逐一过掉对手，甩开后立刻射门。",
+  zh_hant = "球技華麗的隊伍。\n逐一過掉對手，甩開後立刻射門。",
+}
+up = { charge = "+1", on = { event = "VR.Event.Dribble_Won", by = "team" } }
+down = { charge = "-1", on = { event = "VR.Event.Block_Won", by = "rival" } }
+per_level = { dribble_power = "+5%", to = "team" }
+
+[add.passive.Shot]
+effects = { shot_power = "+12%", on = "VR.Event.Dribble_Won", stack = { max = 1, seconds = 10 } }
+icon = "icon_teambuff30"
+
+[add.passive.Tension]
+effects = { tension = "+8", on = "VR.Event.Dribble_Won" }
+icon = "icon_teambuff38"
+
+[add.passive.Ball_Speed]
+effects = { dribble_speed = "+1%", per = { archetype = "VictoryRoadDeluxe.Archetype.Showboats" } }
+icon = "icon_teambuff30"
+
+[add.passive.Cheap_Dribble]
+effects = { tension_cost = { value = "-12%", kind = "dribble" } }
+icon = "icon_teambuff38"

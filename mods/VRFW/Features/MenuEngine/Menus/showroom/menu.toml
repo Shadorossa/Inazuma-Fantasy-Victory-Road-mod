@@ -8,7 +8,8 @@ type = "VRFW.Menu"
 # painter's order of [config.showroom.layout] priority). The pools hold [config.showroom] plate_pool and text_pool. The
 # player cards an entry gives are the game's card on the layer vrfw_showroom_card (VRFW's list panel card object, the
 # formation card), [config.showroom] card_pool instances; the layer is a place of the card surface card_view
-# (Menus/card_layout.toml), so a mod's card layout gives it that mod's card.
+# (Menus/card_layout.toml), so a mod's card layout gives it that mod's card. The items an entry gives are the game's item
+# icons on the layer vrfw_showroom_icon (VRFW's item icon quad vrfw_pick_overlay), [config.showroom] icon_pool instances.
 # The game's background and button guide are hidden: the screen draws its own ground and hint bar; the header stays
 # (the title, and the top bar's shortcuts on its right).
 [[VRFW.MenuScreen]]
@@ -26,6 +27,7 @@ layer = [
     { layer = "mainmenu90_00_background" },
     { layer = "vrfw_showroom_plate", object = "vrfw_pc_plate", count = 170, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_showroom_text", object = "save01_02_list_item", count = 170, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_showroom_icon", object = "vrfw_pick_overlay", count = 6, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_showroom_card", object = "vrfw_view_card", count = 3 },
     { layer = "mainmenu90_01_header" },
     { layer = "mainmenu90_05_content_guide_line01" },
@@ -52,9 +54,9 @@ commands = [
     { layer = "save01_02_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "VRFW.showroom_popup", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "VRFW.showroom_next_claim", flag = 1 },
 ]
-# the plain shapes, the header, the button glyphs of the texts, the reward icons, the tab icons and what a reward card
-# draws (card bases and frames, element icons, level numbers, rarity logos); a declaration's own
-# art (the room, the figures, the bases) is loaded by the script on demand
+# the plain shapes, the header, the button glyphs of the texts, the tab icons and what a reward card draws (card bases
+# and frames, element icons, level numbers, rarity logos); a declaration's own art (the room, the figures, the bases) and
+# the atlases of the reward items' icons (Kit.item_icon) are loaded by the script on demand
 resources = [
     "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
     "#/menu/100_mainmenu/mainmenu90/mainmenu90_00/mainmenu90_00.g4tx",
@@ -63,7 +65,6 @@ resources = [
     "#/menu/200_icon/15_icon_common/icon_common.g4tx",
     "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
     "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx",
-    "#/menu/200_icon/02_icon_item/icon_item10.g4tx",
     "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",
     "#/menu/200_icon/100_num/num_menu01.g4tx",
     "#/menu/200_icon/05_icon_rarity/<LG>/icon_rarity.g4tx",
@@ -81,11 +82,12 @@ group_base = [
     { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
     { layer = "vrfw_showroom_plate", flags = [0, 0, 0, 0, 1, 0] },
     { layer = "vrfw_showroom_text", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_showroom_icon", flags = [0, 0, 0, 0, 1, 0] },
     { layer = "vrfw_showroom_card", flags = [0, 0, 0, 0, 1, 0] },
 ]
 group = [
     { group = "common", slice = [0, 3] },
-    { group = "vrfw_showroom_menu", flags = [1], slice = [3, 9] },
+    { group = "vrfw_showroom_menu", flags = [1], slice = [3, 10] },
 ]
 focus_group = [
     { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },

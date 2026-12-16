@@ -159,8 +159,7 @@ if VRFW.card_style == nil then
   -- option and the skin screen all run in other menus: VRFW.menu.presence.on_change) or a skin command of this VM runs.
   -- A bank open drew each card's facts again per card fill, with a clock read per fill (owner log 2026-12-03).
   local function NewFacts()
-    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, staff_role = {},
-      flattening = nil}
+    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, flattening = nil}
   end
 
   local function Forget()
@@ -172,8 +171,8 @@ if VRFW.card_style == nil then
     end
   end
 
-  --- Advanced: Drops the kept card facts of this VM (saved rarities, positions, abilities, the card a handle holds, staff
-  --- roles) and the skin looks: call it when a handle may hold another card without a menu opening or closing (the
+  --- Advanced: Drops the kept card facts of this VM (saved rarities, positions, abilities, the card a handle holds)
+  --- and the skin looks: call it when a handle may hold another card without a menu opening or closing (the
   --- players-universe plate re-creates its temporary member on the freed handle for each player it shows).
   function S.forget_facts()
     Forget()
@@ -692,10 +691,7 @@ if VRFW.card_style == nil then
     if id == nil then
       return nil
     end
-    -- VRFW.character is a script VM table: a menu VM asks the script VM (CMND_VRFW_CARD_STAFF_ROLE)
-    return Fact("staff_role", id, function()
-      return VRFW.host.command(Cmd.VRFW_CARD_STAFF_ROLE, id)
-    end) or nil
+    return VRFW.staff_roles.of(id)
   end
 
   -- The team slot of a team set's member (TEAM_SET_MEMBER field), and its playing team.

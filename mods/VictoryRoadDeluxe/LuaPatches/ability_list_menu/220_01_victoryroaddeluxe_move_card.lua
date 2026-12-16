@@ -101,7 +101,7 @@ do
     ARMED = 1206374040,
     SUB = 559600405,
     AT_DMY = 365666709,
-    TX_BADGES = 1111829486,           -- #/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx (own atlas)
+    TX_BADGES = VRFW.crc32("#/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx"),           -- own atlas
     LINE = 656425078,                  -- the grey quote bar left of the description (not on a family page)
     NAME_BASE = 2074792205,
     BADGE_SLOT = 1144424366,          -- area_base01_atl (the badge's texture slot)

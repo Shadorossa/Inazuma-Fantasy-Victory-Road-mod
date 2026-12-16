@@ -313,9 +313,9 @@ do
   -- between words and Japanese / Chinese characters, its value glued to the last word (never split from it), at most
   -- LINES.rows rows (the last takes the rest: TEMP log when it is wider). Answers the rows joined by "\n" and their count.
   local function rows_of(layer, line)
-    -- the drawn width of `text` in the line's style (CMND_GET_MENU_TEXT_RECT_SIZE)
+    -- the drawn width of `text` in the line's style (VRFW.text_fold.measure)
     local function width(text)
-      return tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, LINE.TEXT, text))) or 0
+      return VRFW.text_fold.measure(layer, 0, LINE.TEXT, text) or 0
     end
     local rows = VRFW.text_fold.measured_lines(line.name, TEXT_ROOM, {width = width,
       space = math.max(1, width("x x") - width("xx")), tail = line.value, most = LINES.rows})
@@ -336,6 +336,7 @@ do
     local t = LINES.text
     local text, rows = rows_of(layer, line)
     menu(C.TEXT, layer, LINE.TEXT, text, 0)
+    VRFW.ui_palette.ink(layer, 0, LINE.TEXT, LINES.text_role)
     menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.X, TEXT_LEFT - t.at[1])
     menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.Y,
       -rows * LINES.line / 2 - (t.at[2] - t.box[2] / 2))

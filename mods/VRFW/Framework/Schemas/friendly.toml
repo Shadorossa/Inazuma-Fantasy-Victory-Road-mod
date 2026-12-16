@@ -26,6 +26,7 @@ return = { type = "string", required = true }
 before = { type = "records", fields = { op = { type = "string" }, frames = { type = "int" }, menu = { type = "string" }, secs = { type = "number" }, key = { type = "string" }, value = { type = "int" } }, required = true }
 game = { type = "string" }
 ruleset = { type = "string" }
+options = { type = "table", doc = "the values of options this match is played with, by the name of the option: `{ \"VictoryRoadDeluxe.rival_difficulty\" = \"rival_difficulty_hell\" }`" }
 kit_from_11 = { type = "bool" }
 challenge = { type = "string" }
 pass = { type = "string" }

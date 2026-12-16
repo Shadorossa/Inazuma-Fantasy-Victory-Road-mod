@@ -44,7 +44,7 @@ if VRFW.match_panel == nil then
   local NODE_QUAD = VRFW.name_ids.icon_new01         -- icon_new01 (the cmn01_10 quad's sprite node)
   local Q = 36                         -- cmn01_10 quad size
   local TEXT_NODE = VRFW.name_ids._text_cmd_back01
-  local TEXT_MESHES = {298211823 --[[_cmd_back_base01]], 2853207670 --[[_cmd_back_base01_add]]}
+  local TEXT_MESHES = {VRFW.name_ids._cmd_back_base01, VRFW.name_ids._cmd_back_base01_add}
   local P_PANEL = 0                     -- and P_PANEL + 1
   local P_ROW0 = 2                      -- rows 1 .. ROWS_MAX
   local P_TITLE = MP.ROWS_MAX + 2

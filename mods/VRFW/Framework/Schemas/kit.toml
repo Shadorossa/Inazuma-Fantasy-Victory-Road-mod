@@ -30,7 +30,6 @@ item = { type = "table", doc = "its item: the [[add]] record of a VRFW.Item (id,
 outfit = { type = "table", doc = "the outfit that wears it: the [[VRFW.Outfit]] record of a VRFW.Item (Price, Currency, Who, IconPng, Text); Name and Kit default to the kit's own" }
 variant_of = { type = "string", doc = "the kit of the game it is a variant of (VR.Kit.Royal_Ares): the kit picker switches the two with X (docs/framework/kit-variants.md); needs group" }
 group = { type = "string", doc = "its group of kit variants: a VRFW.Team.KitVariant of the mod (Features/KitVariants/<Group>.toml) with the prompts of X" }
-embed = { type = "records", doc = "whole declarations of other types the kit owns (its shop rows, an icon atlas): mod-layout-v2.md section 9b" }
 
 [add.entry.Kit.id]
 type = "name"
@@ -50,4 +49,3 @@ mesh = { type = "records" }
 game_file = { type = "records" }
 item = { type = "table", doc = "an [[edit]] record of a VRFW.Item: `id` names the game item, the kit's own when left out" }
 icon_from = { type = "string", doc = "the kit of the game whose item's icon the item of this kit takes (VR.Kit.Team_Ogre), for a game kit whose item has none" }
-embed = { type = "records" }

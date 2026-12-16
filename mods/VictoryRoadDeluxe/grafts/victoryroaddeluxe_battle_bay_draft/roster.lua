@@ -77,7 +77,7 @@ VictoryRoadDeluxe.battle_bay_roster = {
                  @crc:_chr_change01@, @crc:_chr_change_s01@},
   M_BLANK_MARK = @crc:_icon_blank_mark01@, M_BLANK_MARK_SMALL = @crc:_icon_blank_mark_s01@,
   M_BLANK_CHARA = @crc:_icon_blank_chr01@, M_BLANK_CHARA_SMALL = @crc:_icon_blank_chr_s01@,
-  TEX_BLANK = 551387117 --[[#/menu/102_team/team00/team00_01_p1/<LG>/team00_01_p1.g4tx]],
+  TEX_BLANK = VRFW.crc32("#/menu/102_team/team00/team00_01_p1/<LG>/team00_01_p1.g4tx"),
   SPR_MARK_COACH = @crc:icon_blank_mark01@, SPR_MARK_MANAGER_SMALL = @crc:icon_blank_mark_s02@,
   MAT_MARK = @crc:icon_blank_mark01@, MAT_MARK_SMALL = @crc:icon_blank_mark_s01@,
   TITLE_X = 434, TITLE_Y = 113,
@@ -385,7 +385,7 @@ end
 local function place(layer, i, x, y, scale, prio)
   funcLuaMenuCommand(@crc:CMND_SET_DRAW_PRIORITY@, layer, i, prio, true)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, layer, x, -y, 0, i)
-  funcLuaMenuCommand(3362798188, layer, i, scale, scale)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, layer, i, scale, scale)
 end
 
 -- Hides the card and the focus frame (only the focused card shows it).

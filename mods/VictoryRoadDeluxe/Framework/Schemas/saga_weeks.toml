@@ -3,3 +3,16 @@ type = "VRFW.Framework.DeclSchema"
 [[add]]
 id = "VictoryRoadDeluxe.SagaWeek"
 version = 1
+label = {
+  en = "Saga weeks",
+  es = "Semanas de saga",
+}
+doc = {
+  en = "The week of each saga of the series: the day of the year it starts. Read by Features/SagaWeeks/Scripts/saga_weeks.lua.",
+  es = "La semana de cada saga de la serie: el día del año en que empieza. La lee Features/SagaWeeks/Scripts/saga_weeks.lua.",
+}
+
+[add.entry.SagaWeek]
+unique = "id"
+id = { type = "name", required = true, doc = "the saga's name; the player reads the text VictoryRoadDeluxe.saga_week_<id>" }
+start = { type = "string", required = true, doc = "the day it starts each year, month-day (UTC): `08-22`" }

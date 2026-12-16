@@ -51,22 +51,15 @@ FW = [["kick", "technique"], ["control", "pressure"], ["agility", "luck"], ["int
 MF = [["kick", "agility"], ["control", "technique"], ["pressure", "luck"], ["intelligence", "physical"]]
 DF = [["kick", "agility"], ["control", "luck"], ["pressure", "technique"], ["intelligence", "physical"]]
 
-# The Freedom (the free points a player trains with), in Chrono Stone sense (owner 2026-12-03,
-# docs/plans/mods/victoryroaddeluxe-freedom.md): each card's own `freedom` (his stats block, value at the reference
-# level) on the stat curve. Those values are the source games' freedom at level `source_level` times
-# reference_level / source_level of the stat curve, made offline (sources and factors: docs/plans/mods/victoryroaddeluxe-freedom.md).
-# A card without own stats (the avatar) takes the fit of his position: Chrono Stone freedom = intercept + slope *
-# (untrained total, speed left out, at the reference level) * scale, kept between lo and hi, on the `growth` curve.
+# The Freedom (the free points a player trains with; owner 2026-12-15, docs/plans/mods/victoryroaddeluxe-freedom.md), at
+# level 200: base + (best - the sum of his seven stats) x share, never under base. The worse the player, the more points he
+# has: the best one gets base, and half of what another is behind him comes back as free points. It follows the player's
+# own growth to his level. Luck does not count. A player whose file writes `freedom` keeps that value.
 [config.training.freedom]
-source_level = 99
-growth = "normal"
-# Linear fit of freedom on the 8-stat total of the Chrono Stone players of each position (r: GK -0.11, FW -0.07,
-# MF -0.07, DF -0.01; 240 / 412 / 455 / 437 players); scale = median Chrono Stone total / VictoryRoadDeluxe total of
-# the cards matched to a Chrono Stone player (276 / 523 / 535 / 477 cards); lo / hi = the position's Chrono Stone range.
-GK = { intercept = 92.4025, slope = -0.0596, scale = 0.1932, lo = 50, hi = 100 }
-FW = { intercept = 78.6414, slope = -0.0313, scale = 0.1982, lo = 50, hi = 130 }
-MF = { intercept = 80.8074, slope = -0.0342, scale = 0.1957, lo = 49, hi = 130 }
-DF = { intercept = 72.4162, slope = -0.0043, scale = 0.1935, lo = 50, hi = 100 }
+base = 130
+best = 1699    # Aurelia Dingle, the highest sum of Victory Road Deluxe's players
+share = 0.5
+growth = "normal"    # the growth of who has no stats of his own (the avatar)
 
 # ---------------------------------------------------------------- rival training (Features/Training/Scripts/lib/rival_training.lua)
 [config.rival_training]
@@ -106,6 +99,7 @@ critical_catch_cap_percent = 25
 move_critical_per_luck = 0.04
 
 # Special move levels (Features/TechniqueRules/Scripts/hissatsu_levels.lua): author settings, not shown to the player.
+# What every move takes; a move whose file has `grades` changes its own (docs/framework/mod-layout-v2.md section 9n).
 [config.hissatsu_levels]
 # the uses that reach each grade from +1 on, strictly increasing (the 0.3.1 numbers, owner 2026-11-16); the last
 # grade (+5) comes only from the last grade item
@@ -116,7 +110,8 @@ families = { shot = ["shoot", "long_shoot", "chain_shoot"], dribble = ["dribble"
 # when a use of each family counts (owner 2026-11-16): "performed" (the move is performed, whatever happens next) or
 # "won" (the move wins its duel); a move of no family never counts
 count_on = { shot = "performed", dribble = "won", defence = "won", block = "performed", keeper = "performed" }
-# the recast of a move grows this fraction per grade (0.025 = +2.5 % per grade)
+# the recast of a move without `grades` grows this fraction per grade (0.025 = +2.5 % per grade); with `grades`, only what
+# they say changes it
 recast_per_grade = 0.025
 # the level-up banner in the match (the move title followed by "levels up to Lv.N")
 banner = true
@@ -124,9 +119,20 @@ banner = true
 banner_seconds = 8
 banner_queue = 16
 # the item that raises a move one grade (up to the grade before the last; a raise to grade +n takes as many as the n-th
-# threshold, owner 2026-12-08) and the item that gives the last grade (one; item keys)
+# threshold, owner 2026-12-08) and the item that gives the last grade (one; item names)
 raise_item = "VR.Item.New_Possibilities"
-last_grade_item = "abl_ue000001"
+last_grade_item = "VictoryRoadDeluxe.Item.Ultimate_Evolution_Manual"
+# the technique powers a move at the last grade may take on the skill board (L2, owner 2026-12-14): the number is its
+# tension cost and its technique power at level 1, which grows like the game's own (the stats and the other rules still
+# apply); strictly increasing, at most 8
+power_choices = [40, 50, 60, 75, 90, 120, 150, 250]
+# how a chosen power grows, as the game grows a move's table power (skill_config power_min to power_max, in a straight
+# line by the player's level, then each grade): at power_full_level it is power_growth times the number (the game's own
+# moves go from x5.7 to x6.4: 50 -> 300, 60 -> 360, 120 -> 720), and each grade adds power_per_grade of it (the game's
+# addRatePerSkillRank_SkillPower)
+power_growth = 6
+power_full_level = 99
+power_per_grade = 0.1
 # the colour of each grade from the first (+0) to the last (+5), "#RRGGBB": the skill table's use bar fades between them
 # (grades +1 to +5 sampled from the game's evolution icons gaiji_wlv101..105)
 grade_colors = ["#C8CDD7", "#F7742C", "#6EB4F2", "#DF49BA", "#F5CB3A", "#E85308"]
@@ -1040,11 +1046,42 @@ original = 0
 order = 310
 restart = true
 
-# Goalkeeper Barrier (owner 2026-12-11, back after its 2026-12-09 removal): the top of each keeper's bar is a bronze
-# barrier; while it stands the shots he faces lose power; the first hit below its line breaks it for the rest of the
-# match and from then on the bar never goes above the line (keeper recovery and the game's goal refill included). Declared on the keeper recovery
-# (Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md); read at each shot (no restart).
-# Numbers in [config.goalkeeper_barrier].
+# Team orders with the D-pad (owner 2026-12-15): Features/TeamOrders/, docs/framework/team-orders.md. Numbers in
+# [config.team_orders]. Offline matches only.
+[[add]]
+id = "team_orders"
+category_key = "mod_options.category_gameplay"
+label = {
+  en = "D-pad orders",
+  es = "Órdenes con la cruceta",
+  fr = "Ordres à la croix",
+  de = "Steuerkreuz-Befehle",
+  it = "Ordini con la croce",
+  pt = "Ordens no direcional",
+  ja = "十字キーで指示",
+  zh_hans = "方向键指令",
+  zh_hant = "方向鍵指令",
+}
+help = {
+  en = "In offline matches the D-pad (T F G H) gives your team orders: one press opens a group, the next picks. Commander moves to Select (U).",
+  es = "En partidos sin conexión, la cruceta (T F G H) da órdenes a tu equipo: una pulsación abre un grupo y otra elige. Comandante pasa a Select (U).",
+  fr = "Hors ligne, la croix (T F G H) donne des ordres à ton équipe : un appui ouvre un groupe, un autre choisit. Commandant passe sur Select (U).",
+  de = "Offline gibt das Steuerkreuz (T F G H) deinem Team Befehle: einmal drücken öffnet eine Gruppe, nochmal wählt. Kommandant liegt auf Select (U).",
+  it = "Offline la croce (T F G H) dà ordini alla squadra: una pressione apre un gruppo, un'altra sceglie. Comandante passa a Select (U).",
+  pt = "Offline, o direcional (T F G H) dá ordens à equipe: um toque abre um grupo, outro escolhe. Comandante passa para Select (U).",
+  ja = "オフラインの試合で十字キー（T F G H）からチームに指示。1回目でグループを開き、2回目で選択。コマンダーはSelect（U）に移動。",
+  zh_hans = "离线比赛中用方向键（T F G H）向球队下指令：第一次打开分组，第二次选择。指挥官改为Select（U）。",
+  zh_hant = "離線比賽中用方向鍵（T F G H）向球隊下指令：第一次打開分組，第二次選擇。指揮官改為Select（U）。",
+}
+default = 1
+original = 0
+order = 314
+restart = true
+
+# Goalkeeper Barrier (owner 2026-12-14): every keeper has a second bar beside his own. While some of it is left he has
+# more power, each shot takes its own barrier damage from it, and empty he takes more damage until it starts to come
+# back. Declared on the keeper recovery (Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md);
+# read at each shot (no restart). Numbers in [config.goalkeeper_barrier].
 [[add]]
 id = "goalkeeper_barrier"  # row key VictoryRoadDeluxe.goalkeeper_barrier; numbers in [config.goalkeeper_barrier]
 category_key = "mod_options.category_gameplay"
@@ -1060,15 +1097,15 @@ label = {
   zh_hant = "門將屏障",
 }
 help = {
-  en = "The top 15 % of each keeper's bar is a bronze barrier: while it holds, the shots he faces lose 20 % power. The first shot that takes his bar below it breaks it for the rest of the match. From then on his bar never refills above it, not even after a goal.",
-  es = "El 15 % superior de la barra de cada portero es una barrera de bronce: mientras aguanta, los tiros que recibe pierden un 20 % de fuerza. El primer tiro que deja su barra por debajo la rompe para el resto del partido. Desde entonces su barra nunca se rellena por encima, ni siquiera tras un gol.",
-  fr = "Les 15 % du haut de la barre de chaque gardien sont une barrière de bronze : tant qu'elle tient, les tirs qu'il reçoit perdent 20 % de force. Le premier tir qui fait passer sa barre en dessous la brise pour le reste du match. Ensuite, sa barre ne remonte jamais au-dessus, même après un but.",
-  de = "Die oberen 15 % der Leiste jedes Torwarts sind eine Bronzebarriere: Solange sie hält, verlieren Schüsse auf ihn 20 % Kraft. Der erste Schuss, der seine Leiste darunter drückt, bricht sie für den Rest des Spiels. Danach füllt sich seine Leiste nie mehr darüber auf, auch nicht nach einem Tor.",
-  it = "Il 15 % alto della barra di ogni portiere è una barriera di bronzo: finché regge, i tiri che subisce perdono il 20 % di potenza. Il primo tiro che porta la barra sotto la rompe per il resto della partita. Da allora la sua barra non si ricarica mai oltre, nemmeno dopo un gol.",
-  pt = "Os 15 % de cima da barra de cada goleiro são uma barreira de bronze: enquanto aguenta, os chutes que ele recebe perdem 20 % de força. O primeiro chute que deixa a barra abaixo dela a quebra pelo resto da partida. A partir daí a barra nunca volta a encher acima dela, nem depois de um gol.",
-  ja = "各キーパーのバーの上位15%が銅色のバリア。持ちこたえている間は受けるシュートの威力が20%下がる。バーをその下まで減らした最初のシュートで、試合終了まで壊れたままになる。以後、ゴール後もバーはその上まで回復しない。",
-  zh_hans = "每名门将能量条最上方15%是铜色屏障：屏障未破时，他面对的射门威力降低20%。第一次让能量条低于屏障的射门会将其击破，直到比赛结束。此后即使失球，能量条也不会恢复到屏障以上。",
-  zh_hant = "每名門將能量條最上方15%是銅色屏障：屏障未破時，他面對的射門威力降低20%。第一次讓能量條低於屏障的射門會將其擊破，直到比賽結束。此後即使失球，能量條也不會恢復到屏障以上。",
+  en = "Each keeper has a second bar, the barrier. Full, it gives him up to 10 % more power. Every shot wears it down; if it breaks, he takes 5 % more damage and it takes twice as long to come back. A keeper who lets a goal in gets it back full.",
+  es = "Cada portero tiene una segunda barra, la barrera. Llena, le da hasta un 10 % más de poder. Cada tiro la gasta; si se rompe, recibe un 5 % más de daño y tarda el doble en volver. El portero que encaja un gol la recupera entera.",
+  fr = "Chaque gardien a une deuxième barre, la barrière. Pleine, elle lui donne jusqu'à 10 % de puissance en plus. Chaque tir l'use ; si elle casse, il subit 5 % de dégâts en plus et elle met deux fois plus de temps à revenir. Le gardien qui encaisse un but la récupère pleine.",
+  de = "Jeder Torwart hat eine zweite Leiste, die Barriere. Voll gibt sie ihm bis zu 10 % mehr Kraft. Jeder Schuss nutzt sie ab; bricht sie, erleidet er 5 % mehr Schaden und sie braucht doppelt so lange. Kassiert er ein Tor, ist sie wieder voll.",
+  it = "Ogni portiere ha una seconda barra, la barriera. Piena, gli dà fino al 10 % di potenza in più. Ogni tiro la consuma; se si rompe, subisce il 5 % di danni in più e torna nel doppio del tempo. Il portiere che subisce un gol la riottiene piena.",
+  pt = "Cada goleiro tem uma segunda barra, a barreira. Cheia, dá a ele até 10 % mais poder. Cada chute a gasta; se quebrar, ele recebe 5 % mais dano e ela demora o dobro para voltar. O goleiro que sofre um gol a recupera cheia.",
+  ja = "キーパーに2本目のバー「バリア」がつく。満タンならパワーが最大10%上がる。シュートを受けるたびに減り、壊れると受けるダメージが5%増え、戻るまでの時間も2倍になる。失点したキーパーのバリアは全回復する。",
+  zh_hans = "每名门将多一条“屏障”条。满时他的力量最多提高10%。每次射门都会消耗它；被击破后他受到的伤害增加5%，恢复时间也加倍。失球的门将会将其补满。",
+  zh_hant = "每名門將多一條「屏障」條。滿時他的力量最多提高10%。每次射門都會消耗它；被擊破後他受到的傷害增加5%，恢復時間也加倍。失球的門將會將其補滿。",
 }
 default = 1
 original = 0
@@ -1107,6 +1144,40 @@ default = 0
 original = 0
 needs_folder = "Features/KeeperRecovery"
 order = 321
+
+# Reformulated formulas (owner 2026-12-15; Features/ReformulatedFormulas/reformulated_formulas.toml,
+# docs/framework/power-formula.md): shot power, keeper power and the keeper's bar from the players' stats, the technique's
+# tension cost and level, same element, critical and element advantage. Offline matches only. Read at each shot (no
+# restart). On by default (owner 2026-12-15). Numbers in [config.reformulated_formulas].
+[[add]]
+id = "reformulated_formulas"  # row key VictoryRoadDeluxe.reformulated_formulas; numbers in [config.reformulated_formulas]
+category_key = "mod_options.category_gameplay"
+label = {
+  en = "Reformulated formulas",
+  es = "Fórmulas reformuladas",
+  fr = "Formules repensées",
+  de = "Neue Formeln",
+  it = "Formule riformulate",
+  pt = "Fórmulas reformuladas",
+  ja = "新しい計算式",
+  zh_hans = "新计算公式",
+  zh_hant = "新計算公式",
+}
+help = {
+  en = "Shots and saves use new numbers: Kick and Control for the shooter; Agility, Physical and Pressure for the keeper. Special Moves count for much more, more with their level, their own element, a critical hit or an element advantage. A save takes the shot's power from the keeper's bar. Offline matches only.",
+  es = "Los tiros y las paradas usan números nuevos: Potencia y Control para el que tira; Agilidad, Físico y Presión para el portero. Las supertécnicas cuentan mucho más, y más con su nivel, su mismo elemento, un crítico o la ventaja de elemento. Al parar, el portero pierde de su barra lo que valía el tiro. Solo partidos sin conexión.",
+  fr = "Les tirs et les arrêts utilisent de nouveaux nombres : Frappe et Contrôle pour le tireur ; Agilité, Physique et Pression pour le gardien. Les techniques spéciales comptent beaucoup plus, encore plus avec leur niveau, leur propre élément, un coup critique ou l'avantage d'élément. Un arrêt retire la puissance du tir de la barre du gardien. Matchs hors ligne uniquement.",
+  de = "Schüsse und Paraden nutzen neue Zahlen: Schuss und Ballkontrolle für den Schützen; Agilität, Physis und Druck für den Torwart. Spezialtechniken zählen viel mehr, noch mehr mit ihrer Stufe, ihrem eigenen Element, einem kritischen Treffer oder dem Elementvorteil. Eine Parade zieht die Kraft des Schusses von der Leiste des Torwarts ab. Nur Offline-Spiele.",
+  it = "Tiri e parate usano numeri nuovi: Calcio e Controllo per chi tira; Agilità, Forma e Pressione per il portiere. Le tecniche speciali contano molto di più, ancora di più con il loro livello, il loro stesso elemento, un colpo critico o il vantaggio di elemento. Una parata toglie la potenza del tiro dalla barra del portiere. Solo partite offline.",
+  pt = "Chutes e defesas usam números novos: Chute e Controle para quem chuta; Agilidade, Físico e Pressão para o goleiro. As técnicas especiais contam muito mais, ainda mais com seu nível, seu próprio elemento, um crítico ou a vantagem de elemento. Uma defesa tira a força do chute da barra do goleiro. Só jogos offline.",
+  ja = "シュートとセーブに新しい数値を使う。シュートはキックとコントロール、キーパーはアジリティ、フィジカル、プレッシャー。必殺技の価値が大きく上がり、レベル、同じ属性、クリティカル、属性の有利でさらに上がる。セーブするとシュートの威力の分だけキーパーのバーが減る。オフラインの試合のみ。",
+  zh_hans = "射门和扑救使用新数值：射门者看脚力和控球；门将看敏捷、体格和逼抢。必杀技的作用大大提高，等级、同属性、暴击或属性克制会让它更强。扑救时门将的能量条会减少射门的力量。仅限离线比赛。",
+  zh_hant = "射門和撲救使用新數值：射門者看腳力和控球；門將看敏捷、體格和逼搶。必殺技的作用大大提高，等級、同屬性、暴擊或屬性克制會讓它更強。撲救時門將的能量條會減少射門的力量。僅限離線比賽。",
+}
+default = 1
+original = 0
+needs_folder = "Features/ReformulatedFormulas"
+order = 322
 
 # Switches the Pressing scripts and the L2 guide (Features/Pressing, `switch = "pressing"`): a live switch, read again at
 # every match setup, so the online host's value applies on both PCs.
@@ -1189,15 +1260,15 @@ label = {
   zh_hant = "門將吸收防守牆",
 }
 help = {
-  en = "On: when the keeper stops a shot with a special move, he absorbs the nearby defensive walls and gains max KP. Off: as in the base game.",
-  es = "Activado: si el portero para un tiro con una supertécnica, absorbe los muros defensivos cercanos y gana KP máximos. Desactivado: como en el juego base.",
-  fr = "Activé : si le gardien arrête un tir avec une technique spéciale, il absorbe les murs défensifs proches et gagne des KP max. Désactivé : comme le jeu de base.",
-  de = "An: Hält der Torwart einen Schuss mit einer Spezialtechnik, nimmt er die nahen Abwehrmauern auf und erhält mehr max. KP. Aus: wie im Grundspiel.",
-  it = "Attivo: se il portiere para un tiro con una tecnica speciale, assorbe i muri difensivi vicini e ottiene KP massimi in più. Disattivo: come nel gioco base.",
-  pt = "Ligado: se o goleiro defende um chute com uma técnica especial, absorve as barreiras defensivas próximas e ganha KP máximo. Desligado: como no jogo base.",
-  ja = "オン：キーパーが必殺技でシュートを止めると、近くの守備の壁を吸収して最大KPが増える。オフ：元のゲームと同じ。",
-  zh_hans = "开启：门将用必杀技挡下射门时，会吸收附近的防守墙并提高KP上限。关闭：与原版游戏相同。",
-  zh_hant = "開啟：門將用必殺技擋下射門時，會吸收附近的防守牆並提高KP上限。關閉：與原版遊戲相同。",
+  en = "On: when the keeper meets a shot with a special move, the nearby defensive walls join him and add their power to his catch. Off: as in the base game.",
+  es = "Activado: si el portero para un tiro con una supertécnica, los muros defensivos cercanos se unen a él y suman su poder a su parada. Desactivado: como en el juego base.",
+  fr = "Activé : si le gardien arrête un tir avec une technique spéciale, les murs défensifs proches le rejoignent et ajoutent leur puissance à son arrêt. Désactivé : comme le jeu de base.",
+  de = "An: Hält der Torwart einen Schuss mit einer Spezialtechnik, kommen die nahen Abwehrmauern zu ihm und geben ihre Kraft seiner Parade dazu. Aus: wie im Grundspiel.",
+  it = "Attivo: se il portiere para un tiro con una tecnica speciale, i muri difensivi vicini lo raggiungono e aggiungono la loro potenza alla sua parata. Disattivo: come nel gioco base.",
+  pt = "Ligado: se o goleiro defende um chute com uma técnica especial, as barreiras defensivas próximas se juntam a ele e somam sua força à defesa. Desligado: como no jogo base.",
+  ja = "オン：キーパーが必殺技でシュートを止めるとき、近くの守備の壁が集まり、その力をキャッチに加える。オフ：元のゲームと同じ。",
+  zh_hans = "开启：门将用必杀技挡射门时，附近的防守墙会聚到他身边，把力量加到他的扑救上。关闭：与原版游戏相同。",
+  zh_hant = "開啟：門將用必殺技擋射門時，附近的防守牆會聚到他身邊，把力量加到他的撲救上。關閉：與原版遊戲相同。",
 }
 default = 1
 original = 0
@@ -1328,6 +1399,71 @@ values = [{ value = 0, name = "pass_scramble_vanilla", text = "Vanilla" }, { val
 default = 1
 original = 0
 order = 375
+
+# The future pass (Features/FuturePass/future_pass.toml, docs/framework/future-pass.md). Read at every pass, so a change
+# applies from the next one (no restart). Offline matches only. Numbers in [config.future_pass].
+[[add]]
+id = "future_pass"  # row key VictoryRoadDeluxe.future_pass
+category_key = "mod_options.category_gameplay"
+label = {
+  en = "Pass ahead",
+  es = "Pase adelantado",
+  fr = "Passe anticipée",
+  de = "Vorausgeplanter Pass",
+  it = "Passaggio anticipato",
+  pt = "Passe antecipado",
+  ja = "先行パス",
+  zh_hans = "预先传球",
+  zh_hant = "預先傳球",
+}
+help = {
+  en = "Offline: press pass again while your pass is in the air and the receiver plays it first time: tap = to a teammate, hold = into space.",
+  es = "Sin conexión: pulsa pase otra vez con tu pase en el aire y quien recibe la suelta al primer toque: toque = a un compañero, mantener = al hueco.",
+  fr = "Hors ligne : appuie encore sur passe pendant que ta passe vole et le receveur joue en une touche : appui bref = coéquipier, maintenu = espace.",
+  de = "Offline: Drücke erneut Pass, während dein Pass fliegt, und der Empfänger spielt direkt weiter: kurz = Mitspieler, halten = freier Raum.",
+  it = "Offline: premi di nuovo passaggio mentre la palla è in volo e chi riceve la gioca di prima: tocco = compagno, tieni premuto = spazio.",
+  pt = "Offline: carrega em passe outra vez com o teu passe no ar e quem recebe joga de primeira: toque = colega, manter = espaço.",
+  ja = "オフライン：味方へのパス中にもう一度パスを押すと、受け手がワンタッチでつなぐ。短押し＝味方へ、長押し＝スペースへ。",
+  zh_hans = "离线：传球在空中时再按一次传球，接球者会一脚出球。短按＝传给队友，长按＝传向空当。",
+  zh_hant = "離線：傳球在空中時再按一次傳球，接球者會一腳出球。短按＝傳給隊友，長按＝傳向空檔。",
+}
+default = 1
+original = 0
+order = 374
+
+# «Referee» (owner 2026-12-15): how often a called foul gets a card. The game draws one card chance per called foul
+# (CSoccerGlobalParam.yellowCardRate, retail 0.2; a red only comes from a second yellow), so the row scales that one
+# number for the match (Features/Referee/referee.toml: a game_param rule at kick-off, the row read at each match
+# start). It never changes whether a contact is called a foul. Numbers in [config.referee].
+[[add]]
+id = "referee"  # row key VictoryRoadDeluxe.referee; numbers in [config.referee]
+category_key = "mod_options.category_gameplay"
+label = {
+  en = "Referee",
+  es = "Árbitro",
+  fr = "Arbitre",
+  de = "Schiedsrichter",
+  it = "Arbitro",
+  pt = "Árbitro",
+  ja = "審判",
+  zh_hans = "裁判",
+  zh_hant = "裁判",
+}
+help = {
+  en = "How often a foul gets a yellow card (two yellows make a red). Normal: as in the game. Does not change how many fouls are called.",
+  es = "Cuántas veces una falta lleva tarjeta amarilla (dos amarillas son una roja). Normal: como en el juego. No cambia cuántas faltas se pitan.",
+  fr = "À quelle fréquence une faute vaut un carton jaune (deux jaunes font un rouge). Normal : comme dans le jeu. Ne change pas le nombre de fautes sifflées.",
+  de = "Wie oft ein Foul Gelb gibt (zweimal Gelb ist Rot). Normal: wie im Spiel. Ändert nicht, wie viele Fouls gepfiffen werden.",
+  it = "Quanto spesso un fallo vale un cartellino giallo (due gialli fanno un rosso). Normale: come nel gioco. Non cambia quanti falli vengono fischiati.",
+  pt = "Com que frequência uma falta leva cartão amarelo (dois amarelos são um vermelho). Normal: como no jogo. Não muda quantas faltas são marcadas.",
+  ja = "ファウルでイエローカードが出る頻度（イエロー２枚でレッド）。ノーマル：ゲームのまま。ファウルの判定数は変わらない。",
+  zh_hans = "犯规时出示黄牌的频率（两张黄牌即红牌）。普通：与游戏相同。不改变判罚犯规的次数。",
+  zh_hant = "犯規時出示黃牌的頻率（兩張黃牌即紅牌）。普通：與遊戲相同。不改變判罰犯規的次數。",
+}
+values = [{ value = 0, name = "referee_lenient", text = "Less strict" }, { value = 1, name = "referee_normal", text = "Normal" }, { value = 2, name = "referee_strict", text = "Stricter" }]
+default = 1
+original = 1
+order = 377
 
 # Real skill draw: the extra slot of Features/RealSkill/real_skill_draw.toml and the button under «Pase» (graft
 # victoryroaddeluxe_real_skill_button), read every frame (no restart). Numbers in [config.real_skill_draw].
@@ -1520,6 +1656,39 @@ order = 395
 restart = false
 live_switch = true
 not_in_match_modes = ["story", "story_small"]
+
+# «Several archetypes»: a team plays with up to three archetypes at once (docs/framework/archetype.md section 2.1; the
+# numbers are in Features/SeveralArchetypes/several_archetypes.toml). Read at each pick (team menu, match preparation);
+# never in an online match.
+[[add]]
+id = "several_archetypes"  # row key VictoryRoadDeluxe.several_archetypes
+category_key = "mod_options.category_match"
+label = {
+  en = "Several archetypes",
+  es = "Varios arquetipos",
+  fr = "Plusieurs archétypes",
+  de = "Mehrere Archetypen",
+  it = "Più archetipi",
+  pt = "Vários arquétipos",
+  ja = "複数のアーキタイプ",
+  zh_hans = "多种流派",
+  zh_hant = "多種流派",
+}
+help = {
+  en = "A team can play with up to 3 archetypes at once and shares their team effect equally. The captain's archetype passives count double. The rival too. Offline only. Off: one archetype.",
+  es = "Un equipo puede jugar con hasta 3 arquetipos a la vez y se reparten su efecto de equipo. Las pasivas de arquetipo del capitán cuentan el doble. El rival también. Solo sin conexión. Desactivado: un arquetipo.",
+  fr = "Une équipe peut jouer avec 3 archétypes à la fois, qui se partagent leur effet d'équipe. Les passifs d'archétype du capitaine comptent double. L'adversaire aussi. Hors ligne seulement. Désactivé : un archétype.",
+  de = "Ein Team kann mit bis zu 3 Archetypen zugleich spielen, die sich ihren Teameffekt teilen. Die Archetyp-Passiven des Kapitäns zählen doppelt. Auch beim Gegner. Nur offline. Aus: ein Archetyp.",
+  it = "Una squadra può giocare con un massimo di 3 archetipi insieme, che si dividono il loro effetto di squadra. Le passive di archetipo del capitano contano il doppio. Anche l'avversario. Solo offline. Disattivo: un archetipo.",
+  pt = "Um time pode jogar com até 3 arquétipos ao mesmo tempo, que dividem seu efeito de equipe. As passivas de arquétipo do capitão contam em dobro. O rival também. Só offline. Desligado: um arquétipo.",
+  ja = "チームは最大3つのアーキタイプを同時に使い、チーム効果を等分する。キャプテンのアーキタイプのパッシブは2倍に数える。相手も同じ。オフライン専用。オフ：1つだけ。",
+  zh_hans = "队伍最多可同时使用3种流派，并平分其队伍效果。队长的流派被动技能按双倍计算。对手也一样。仅限离线。关闭：只有一种流派。",
+  zh_hant = "隊伍最多可同時使用3種流派，並平分其隊伍效果。隊長的流派被動技能按雙倍計算。對手也一樣。僅限離線。關閉：只有一種流派。",
+}
+default = 1
+original = 0
+order = 396
+restart = false
 
 # «Fourth tactic»: the special tactic slot 3, kept by the game for the random super tactic, holds a fourth special tactic
 # of your own (docs/framework/fourth-tactic.md, docs/plans/vrd-fourth-tactic.md). On: the team dock's fourth tactic row is
@@ -1893,10 +2062,10 @@ empty_below = 0.001
 
 # Author settings of the PE (Features/Energy/Scripts/stamina_points.lua), not shown to the player.
 [config.stamina]
-# the PE drain × these while the forms run: a miximax, an armour, both, an awakening (owner 2026-11-16)
-miximax_stamina_multiplier = 1.25
-armour_stamina_multiplier = 1.05
-miximax_armour_stamina_multiplier = 1.30
+# the PE drain × these while the forms run: a miximax, an awakening (owner 2026-11-16); while a keshin or an armour is
+# out the PE does not drain, under a miximax too (Chrono Stone rule, owner 2026-12-15). The miximax drains half as fast as a soul or a bond (owner 2026-12-15: ×6.4, then «la mitad de
+# rápido»: ×3.2; the soul keeps the 1 + `transformed` of Features/StaminaPoints/stamina.toml)
+miximax_stamina_multiplier = 3.2
 awakening_stamina_multiplier = 1.05
 # true: a miximax runs untimed and ends only when the PE is drained
 miximax_untimed = true
@@ -1904,8 +2073,6 @@ miximax_untimed = true
 # the hyper gauge while the PE row is on, for both teams (owner 2026-11-30; Features/MatchResources/points_rules.toml start_free);
 # the PE still refuses a miximax at 0 (stamina.toml state drained), the change mode keeps its cooldown
 free_start_aura_types = ["miximax", "mode_change"]
-# true: the PE does not drain while a keshin or an armour is out; false (owner 2026-11-16): it keeps draining.
-stamina_free_while_out = false
 # the Chrono Stone end charge of a keshin run: share of the PE, its physical factor, the armour's extra, and whether it follows the level
 end_stamina_factor = 0.3
 end_stat_factor = 0.00133
@@ -2058,6 +2225,33 @@ down_s = 1.5
 # the duel's ruling with the game's own reaction
 clip_min_level_gap = 100
 
+[config.future_pass]
+# The future pass (row future_pass; Features/FuturePass/future_pass.toml, docs/framework/future-pass.md).
+# the pass button held this long (s) = a pass into space; shorter = to a teammate
+hold_s = 0.25
+# a teammate counts when he stands within this angle of the stick (degrees, to each side), at least min_m from the
+# receiver; far_m: being this far away (m) costs as much as standing at the edge of the cone
+cone_deg = 60
+min_m = 2.5
+far_m = 45
+# a held press moves the aim with the stick, at the game's own speed, from the teammate of the tap; with no teammate
+# that way it starts this far from the receiver (m)
+space_m = 14
+# the stored pass shows the game's own pass line and circle; this is the line's colour (red, green, blue, opacity):
+# the game's own colour, half as strong, so it does not look like the pass being aimed
+line_colour = [0.3, 1.0, 1.0, 0.5]
+# the ball's mean speed (m/s) that leads a running teammate
+lead_mps = 18
+# how far a first-touch pass may miss (m): always miss_m; up to miss_rival_m more with a rival at the receiver's feet
+# (nothing from rival_m away); up to miss_technique_m more at Technique 0 (nothing from `technique` on)
+miss_m = 0.3
+miss_rival_m = 1.2
+rival_m = 5
+miss_technique_m = 1.0
+technique = 200
+# the receiver has this long (s) after the ball reaches him; later the stored pass is dropped
+late_s = 0.6
+
 [config.pass_scramble]
 # The pass scramble (row pass_scramble; Features/PassScrambles/pass_scramble.toml, docs/framework/pass-scramble.md).
 # an option decides on the stats when the higher value is at least this much above the lower one (0.25 = 25 %);
@@ -2075,6 +2269,9 @@ cpu_miss_rates = [0.2]
 # the CPU defender marks the player the passer side plays to at this rate, the same at every level (likewise);
 # otherwise another mark
 cpu_read_rates = [0.35]
+# a read choice still wins when the passer side's value is at least the rival's x this (owner 2026-12-15: «Que cuenten
+# las stats»: 1.5 = 50 % more, stricter than decisive_margin's 25 % without a read); else the rival takes the ball
+read_overpower = 1.5
 # the losing team's tension of the game's scramble result, written into the game's AddTensionPowerVal_Scramble_Lose at
 # kick-off while the row is on offline (the winner's: the game's own AddTensionPowerVal_Scramble_Win); the game's own
 # scramble (row on Vanilla, online) keeps its retail value
@@ -2104,18 +2301,67 @@ pressure_share = 0.5
 rebound_s = 2.0
 
 [config.goalkeeper_barrier]
-# Goalkeeper Barrier (row goalkeeper_barrier; Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md).
-# the top share of each keeper's bar that is the barrier (owner 2026-12-11: 15 %, line at 85 %)
-share = 0.15
-# a shot's power against the keeper while his barrier stands (owner 2026-12-11: 20 % less; was ÷ 1.40)
-power_mult = 0.80
-# a block move makes the same team's next keeper move cost this share less tension (0 = off), and lets it be used
-# while the tension covers that lower price; discount_expire_s = seconds it waits for that move (0 = until it comes)
-block_discount = 0.30
-discount_expire_s = 0.0
-# the skill_category keys (schemas/enums.toml) of a block move and of a keeper move
-block_category = "defense"
-keeper_category = "keeper"
+# Goalkeeper Barrier (row goalkeeper_barrier; Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md;
+# owner 2026-12-14). Its size: this share of the keeper's bar, never less than min nor more than max
+share = 0.20
+min = 100
+max = 400
+# the keeper's extra power with a full barrier (half full = half of it)
+keeper_power = 0.10
+# the extra damage to the keeper's own bar while the barrier is empty
+broken_damage = 0.05
+# in-play seconds without a shot before it starts to fill, and the seconds from empty to full
+regen_delay_s = 10.0
+regen_full_s = 30.0
+# both times x this once it broke, until it is full again
+broken_slowdown = 2.0
+
+# What a shot takes from the barrier (0 to 200). A shot of two kinds takes the higher one; a technique with its own
+# `barrier_damage` takes that. The numbers are Galaxy's damage to the keeper (5 to 60) on a straight line from 10 to 200,
+# and each kind has the one its shots share there; normal shots go from 10 to 200, so most have their own (owner 2026-12-14)
+[config.goalkeeper_barrier.shot_damage]
+# a shot without a technique, and one with a technique of no kind below
+basic = 10
+normal = 25
+# a chain shot, a long shot, a shot of several players, a shot with a keshin, its armour or a totem
+chain = 10
+long = 10
+combined = 25
+spirit = 95
+
+[config.shot_chain]
+# Shot chains lose power link by link (Features/TechniqueRules/shot_chain_power.toml; owner 2026-12-15). The first shot
+# keeps its power; the power each chained shot adds to the ball (kick + control and technique) x this, by its place in
+# the chain: the first chained shot, the second one, and the third and every later one. Both teams.
+first_link = 0.75
+second_link = 0.5
+later_links = 0.3
+
+[config.reformulated_formulas]
+# Reformulated formulas (row reformulated_formulas; Features/ReformulatedFormulas/reformulated_formulas.toml,
+# docs/framework/power-formula.md; owner 2026-12-15, tuned first for level 40). Every number multiplies, no rounding
+# between steps: base x technique and level x same element x critical x element, then the mod's own bonuses.
+# the shooter's base (AT): each stat x its weight, summed
+shot = { kick = 2.0, control = 1.0 }
+# the keeper's full bar (KP max), the same way; his power (DF) starts from the KP he has left
+keeper = { agility = 4.0, physical = 3.0, pressure = 2.0 }
+# a technique adds its tension cost as a % (30 -> +30 %); from top_cost up it adds top_bonus % instead (250 -> +300 %)
+top_cost = 250
+top_bonus = 300
+# each technique level (0 to 5) adds this share of the technique's own bonus (linear)
+level_growth = 0.05
+# a technique of the player's own element (not plain shots or saves)
+same_element = 1.10
+# a critical hit (plain shots and saves too, with the techniques' chance)
+critical = 1.5
+# the player's element or the technique's element beats the other side's: one of them, both
+element_single = 1.2
+element_double = 1.4
+
+[config.keeper_discount]
+# The keeper's cheaper save after a blocked shot (Features/TechniqueRules/keeper_discount.toml): his technique costs the
+# tension x this (0.70 = 30 % less)
+cost_mult = 0.70
 
 [config.kit_dirt]
 # Dirty kits (row kit_dirt; Features/KitDirt, docs/framework/kit-dirt.md). Read at the game's start.
@@ -2949,6 +3195,7 @@ power_mult = 1.2
 [config.talents.needs_option]
 "VictoryRoadDeluxe.Technique.Better_Guarantee" = "stamina_points"
 "VictoryRoadDeluxe.Technique.Max_Pe_Plus" = "stamina_points"
+"VictoryRoadDeluxe.Technique.Blood_Sweat_Tears" = "stamina_points"
 
 
 # «Ventaja injusta»: his dribble and defence in a duel x this against a rival
@@ -3583,10 +3830,7 @@ luck_cap = 25
 archetype_build = 0
 # the skill table category of the keepers' moves (keeper_levels / keeper_per_rank apply to them)
 keeper_move_category = 4
-# The build's charge, for the whole team while its build is «Crítico»: rank 1 at kick-off, +1 per rank_up_seconds
-# without a team critical, -rank_down_on_crit on each one.
-rank_up_seconds = 15
-rank_down_on_crit = 4
+# The build's rank is the game's: +1 every 15 s without a team critical or «Parada», -4 on each one (team_build_config).
 # per rank 1-5: the team's critical chance × (1 + this %)
 levels = [0, 10, 20, 30, 40]
 # per rank 1-5: its keepers' moves, the chance × (1 + this %) more
@@ -3667,7 +3911,7 @@ strikers_xtreme = ["strikers"]  # Strikers 2012 Xtreme and GO Strikers 2013: the
 inazuma_eleven_123 = ["ie1", "ie2", "ie3"]
 ares = ["ares"]
 orion = ["orion"]
-cross = ["cross"]  # the Cross tab of VictoryRoadDeluxe (Content/Series/IECross/free_match_tab.toml)
+cross = ["cross"]  # the Cross tab of VictoryRoadDeluxe (Content/Series/IECross)
 victory_road = ["victory_road"]
 
 # The free match's class menu window (vsroute01_20 `_list_base03`, cut to three class rows by
@@ -4102,19 +4346,8 @@ Text = "chronicle_deluxe_rank_help_b"
 # Taisen Route (hand-made; the owner keeps it as it is) and Sonny's premium route (perfect as it is, per the owner).
 # The GO Special Tournaments II board follows the rules again (owner 2026-12-01).
 [defaults.team.chain]
-# Super Victory Road's level boards (Modes/SuperVictoryRoad/Teams/*.toml) are never drawn: the mode's rounds screen
-# draws its own diagonal of nodes, so the board only holds the match tiles in a plain snake. The Tower of Karma's boards
-# (Modes/KarmaTower/Teams) are never drawn either: the tower screen shows its floors, so the board rules (where locks
-# stand, a road's last chest behind a rank lock) do not apply to them.
-layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny",
-    "VictoryRoadDeluxe.svr_postgame",
-    "VictoryRoadDeluxe.karma_cross", "VictoryRoadDeluxe.karma_cross_ch1", "VictoryRoadDeluxe.karma_cross_ch2",
-    "VictoryRoadDeluxe.karma_cross_ch3", "VictoryRoadDeluxe.karma_cross_ch4", "VictoryRoadDeluxe.karma_cross_ch6",
-    "VictoryRoadDeluxe.karma_cross_gve", "VictoryRoadDeluxe.karma_cross_vr", "VictoryRoadDeluxe.karma_ev_chaos",
-    "VictoryRoadDeluxe.karma_ev_gemini", "VictoryRoadDeluxe.karma_ev_genesis", "VictoryRoadDeluxe.karma_ev_go1",
-    "VictoryRoadDeluxe.karma_ev_hallow", "VictoryRoadDeluxe.karma_ev_launch", "VictoryRoadDeluxe.karma_ev_oden",
-    "VictoryRoadDeluxe.karma_ev_summer", "VictoryRoadDeluxe.karma_ev_szeus", "VictoryRoadDeluxe.karma_ev_vroad",
-    "VictoryRoadDeluxe.karma_ev_zeus"]
+# Super Victory Road's and the Tower of Karma's boards are `line` boards (Modes/*/Chains): no board rules apply to them.
+layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny"]
 
 [defaults.team.route_node_styles.chain]
 fit = true
@@ -4130,7 +4363,7 @@ fit = false
 road_cap = "Modes/Chronicle/Gates/gate_platform.png"
 
 # The free match tab of the chains holds about 300 teams, more than the 256 rows of one tab of the CPU opponent list
-# (Teams/chain_free_match_tab.toml, docs/framework/limits.md).
+# (Content/Series/Chain, docs/framework/limits.md).
 [defaults.limits.limits]
 opponent_rows = 400
 # A fourth tactic row in the team dock (docs/plans/vrd-fourth-tactic.md): a normal tactic row while the row
@@ -4178,7 +4411,18 @@ attack_read_react_s = 0.15
 [config.destin_must_lose_levels.from.destin_must_lose.charge]
 chance_per_opponent = 0.15
 slide_steal_chance = 0.225
-mult = { values = [0.35, 0.4, 0.5, 0.55, 0.6, 0.65] }
+# the share of its plays with a charge; half of the earlier [0.35, 0.4, 0.5, 0.55, 0.6, 0.65] (owner 2026-12-15:
+# the rival charges half as often, every level)
+mult = { values = [0.175, 0.2, 0.25, 0.275, 0.3, 0.325] }
+
+[config.destin_must_lose_levels.from.destin_must_lose.duel_avoid]
+react_s = 0.9
+
+[config.destin_must_lose_levels.from.destin_must_lose.duel_seek]
+react_s = 0.9
+
+[config.destin_must_lose_levels.from.destin_must_lose.slide_tackle]
+chance = 0.15
 
 [config.destin_must_lose_levels.from.destin_must_lose.slide_dodge]
 chance = { values = [0.35, 0.48, 0.61, 0.74, 0.87, 1.0] }
@@ -4263,7 +4507,11 @@ wall_guards_extra = 0.6
 
 [config.destin_must_lose_levels.from.destin_must_lose.moves]
 best_move_chance = 0.3
-move_cost_weight = 0.15
+
+[config.destin_must_lose_levels.from.destin_must_lose.reads]
+stick_react_s = { values = [0.18, 0.16, 0.14, 0.12, 0.0, 0.0] }
+stick_noise_deg = { values = [25.0, 18.0, 12.0, 7.0, 3.0, 0.0] }
+pad_read_delay_s = { values = [0.18, 0.16, 0.14, 0.12, 0.0, 0.0] }
 
 [config.destin_must_lose_levels.from.destin_must_lose.stamina]
 sprint_above = 0.105
@@ -4283,7 +4531,6 @@ no_waste_half_max = 0.6
 
 [config.destin_must_lose_levels.from.destin_must_lose.retail_ai.class_rates]
 passEnableRate = 0.6
-slidingEnableRate = 0.8
 normalDashEnableRate = 0.2
 attackDashEnableRate = 0.0
 allCourtJustAvoidRate = 1.0
@@ -4405,7 +4652,6 @@ autoRunShootIntervalMax = "retail"
 
 [config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_dribbles_often]
 uPressCharaNumMax = "retail"
-slidingEnableRate = 0.8
 
 [config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_passes_often]
 uNoStopPressCharaNumMax = "retail"
@@ -4459,7 +4705,6 @@ tacticsPassEvaluationSuccessRateWeight = "retail"
 passNearEnemyNumSuccessRateRatio = "retail"
 passEnableRate = 0.6
 normalDashEnableRate = 0.2
-attackDashEnableRate = 0.0
 
 [config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_carrier_behind_line]
 uPressCharaNumMax = "retail"
@@ -4554,10 +4799,21 @@ slide_steal_chance = 0.75
 # 1 = a charging ball carrier still dodges your slides (the slide dodge below decides); 0 = he never does (0 / 1);
 # default 1 (owner 2026-12-08: it always dodges your plain slides)
 dodge_slides = 1
-# the share of its charges that go ahead (0..1; 1 = all): both the game's own draw («this run is a charge») and the
-# draw above; a charge taken back leaves the run the game drew (he still runs, from his stamina). Per level in
-# [config.destin_must_lose_levels] (owner 2026-12-11: half the charges at Professional, fewer below, more above); default 1
-mult = 0.65
+# the share of its plays with a charge (0..1; 1 = every charge drawn), decided once per play: a play lasts while the
+# ball stays with its team and has one charge at most (owner 2026-12-15);
+# a charge taken back leaves the run the game drew (he still runs, from his stamina). Per level in
+# [config.destin_must_lose_levels] (owner 2026-12-11: half the charges at Professional, fewer below, more above;
+# owner 2026-12-15: half of that again at every level, 0.65 -> 0.325); default 1
+mult = 0.325
+# foul caution (owner 2026-12-15): the carrier knows his foul chance for a charge now (the referee's own number) and
+# charges less while it is above the lowest one he had this match: each rough contact of his side raises it by 0.1
+# over the charge's 0.4, a foul of his side resets it. The share of charges that go ahead is then
+# 1 / (1 + foul_caution x (1 + card_caution x card chance) x rise), never under caution_floor, where rise = his chance
+# now / his lowest chance - 1. With the referee at «Normal» (card 0.2): one rough contact (rise 0.25) -> 73 %,
+# two -> 57 %, four -> 40 %; «Stricter» (0.3) a little lower, «Less strict» (0.12) a little higher. 0 = off
+foul_caution = 1.0
+card_caution = 2.5
+caution_floor = 0.25
 
 # ------------------------------------------------------------------------------------------------ the rival dodges your slides (owner 2026-12-08)
 # ------------------------------------------------------------------------------------------------ the rival answers your charges (owner 2026-12-11)
@@ -4565,6 +4821,47 @@ mult = 0.65
 # when one of your players charges its ball carrier (a dash attack) this close (m), he opens the game's focus field
 # (CMD_CATCH_BOMB, the field your L2 opens off the ball), so the charge becomes a focus duel; default 4
 near_m = 4.0
+
+# ------------------------------------------------------------------------------------------------ the rival plays focuses (owner 2026-12-15)
+[config.destin_must_lose.duel_avoid]
+# how far its ball carrier looks for the player of yours who reaches him first (m); default 8
+look_m = 8
+# and how soon that player must arrive (s); default 0.7
+look_s = 0.7
+# the focus's reach (m; canDefenseActionLen2_mult above 0.64 = 4 m); default 4
+reach_m = 4
+# how long he takes to judge the duel (s); default 0.2
+react_s = 0.2
+# his chance to pass out of a duel he would lose (0..1); default 1
+pass_rate = 1.0
+# with the ball still at his feet he steps away from a duel he would lose at this distance (m); default 3
+dodge_m = 3
+[config.destin_must_lose.duel_seek]
+# how far from your ball carrier its players compare their duel with him (m); default 10
+look_m = 10
+# the focus's reach (m); default 4
+reach_m = 4
+# how long they take to judge the duel (s); default 0.2
+react_s = 0.2
+# how many of the ones who win go at your carrier at once (0..10); default 1
+seekers = 1
+# a player who would lose stays this far from your carrier (m; 0 = he keeps pressing); default 0
+stand_off_m = 0
+# 1 = with a player who would lose it still opens focuses at its usual chance, 0 = never (0 / 1); default 1
+lost_open = 1
+# its slides: one decision each time its nearest player comes this close to your carrier
+[config.destin_must_lose.slide_tackle]
+# the chance of that decision (0..1); default 0.25
+chance = 0.25
+# how close (m); default 3
+slide_m = 3
+# 1 = also from the front (0 / 1); default 1
+front = 1
+# the chance from the side and from behind, x the one above (0..1); default 1 and 0 (never from behind)
+side = 1.0
+behind = 0.0
+# how long he is that close before he decides (s); default 0.1
+react_s = 0.1
 
 [config.destin_must_lose.slide_dodge]
 # the chance its ball carrier dodges one plain sliding tackle of your team (a special move's slide is left to the game),
@@ -4942,13 +5239,9 @@ wall_hold = true
 
 # ------------------------------------------------------------------------------------------------ the rival's move choice (duels, shots, keepers, auras)
 [config.destin_must_lose.moves]
-# chance a move choice takes the best move instead of the game's pick (0..1); default 1.0
+# share of its move choices made by the power choice; the others keep the game's own pick (0..1); default 1.0
 best_move_chance = 1.0
-# always pick a move whose element beats yours when one is usable (true / false); default true
-element_counter = true
-# best move = power / cost ^ this (0 = strongest, 1 = most power per tension point; 0..2); default 0.5
-move_cost_weight = 0.5
-# remember the elements of your moves and expect the most used one (true / false); default true
+# count your duel sides, passes out of a duel and possessions this match (true / false); default true
 learn_user_moves = true
 # a move wins when its power >= yours x this; default 1.05
 power_aware_margin = 1.05
@@ -4960,6 +5253,21 @@ power_aware_force = 1
 power_aware_strongest_shot_when_stopped = 1
 # an aura choice takes the aura whose element beats most of your players (true / false); default true
 aura_element_counter = true
+
+# ------------------------------------------------------------------------------------------------ the rival reads your pad
+[config.destin_must_lose.reads]
+# your stick (StickRead, FocusAttackRead): seconds late (0 = the same frame it moves); default 0
+stick_react_s = 0.0
+# its aim error on your stick (degrees); default 0
+stick_noise_deg = 0.0
+# seconds between two new reads of your stick; default 0.05
+stick_decide_s = 0.05
+# your buttons (PadRead): seconds late; default 0
+pad_read_delay_s = 0.0
+# in a duel its defender covers the side your stick goes to from this much sideways stick (0..1); default 0.2
+duel_stick_min = 0.2
+# a straight duel move is shifted this many metres to the side it covers; default 1.2
+duel_stick_shift_m = 1.2
 
 # ------------------------------------------------------------------------------------------------ the rival's sprints and substitutions
 [config.destin_must_lose.stamina]
@@ -5010,8 +5318,8 @@ no_waste_half_fraction = 0.85
 [config.destin_must_lose.retail_ai.class_rates]
 # chance to pass when a pass is possible (0..1); default 0.6
 passEnableRate = 0.6
-# chance to slide-tackle (0..1); default 0.8
-slidingEnableRate = 0.8
+# chance to slide-tackle (0..1); its slides are decided by [config.destin_must_lose.slide_tackle]; default 0.25
+slidingEnableRate = 0.25
 # chance to sprint in open play (0..1); default 1.0
 normalDashEnableRate = 1.0
 # chance to use the dash attack (0..1); default 1.0
@@ -5143,8 +5451,8 @@ autoRunFocusBtlProbabilityMax = 80
 autoRunFocusBtlIntervalMin = 2.0
 # seconds after which a duel start is forced (0..120); default 15.0
 autoRunFocusBtlIntervalMax = 15.0
-# seconds between two duel-start rolls (0..60); default 2.0
-autoRunFocusBtlLotIntervalTime = 2.0
+# seconds between two duel-start rolls (0..60); default 1.0 (owner 2026-12-15: more focuses)
+autoRunFocusBtlLotIntervalTime = 1.0
 # percent: the team starts a shoot zone (each roll) (0..100); default 100
 autoRunZoneProbabilityMax = 100
 # seconds before the team may start a zone (0..60; 0 = as soon as its carrier is in the zone area: no standing with the ball); default 0.0
@@ -5218,8 +5526,9 @@ throuthPassTargetLengthAdjustRate = 3.0
 
 # ------------------------------------------------------------------------------------------------ both teams: the game's defensive action range
 [config.destin_must_lose.retail_ai.field_range]
-# squared distance (m2) from the ball owner at which a defender's action is possible (25 = 5 m) (0..400), a factor on the game's value; default 0.25
-canDefenseActionLen2_mult = 0.25
+# squared distance (m2) from the ball owner at which a defender's action is possible (25 = 5 m) (0..400), a factor on the game's value; default 0.64 = 4 m
+# (owner 2026-12-15: more focuses; it was 2.5 m)
+canDefenseActionLen2_mult = 0.64
 
 # ------------------------------------------------------------------------------------------------ situation opponent_received_pass_within
 # A situation of the rival (a player of the other side received a pass from a teammate less than Value seconds ago (he still holds the ball)): while it holds, these values replace the ones above.
@@ -5258,8 +5567,6 @@ autoRunShootIntervalMax = 0.6
 value = 0.6
 # players that press the ball owner at once (0..11); default 8
 uPressCharaNumMax = 8
-# chance to slide-tackle (0..1); default 0.95
-slidingEnableRate = 0.95
 
 # ------------------------------------------------------------------------------------------------ situation opponent_passes_often
 # A situation of the rival (more than Value of the other side's possessions end in a pass to a teammate (LearnUserMoves)): while it holds, these values replace the ones above.
@@ -5404,8 +5711,8 @@ passNearEnemyNumSuccessRateRatio = 0.4
 passEnableRate = 1.0
 # chance to sprint in open play (0..1); default 1.0
 normalDashEnableRate = 1.0
-# chance to use the dash attack (0..1); default 1.0
-attackDashEnableRate = 1.0
+# chance to use the dash attack (0..1); default 0.0 (owner 2026-12-15: pressed, it plays the focus or passes)
+attackDashEnableRate = 0.0
 
 # ------------------------------------------------------------------------------------------------ situation opponent_carrier_behind_line
 # A situation of the rival (your carrier behind its last outfield player, see [behind_line]): while it holds, these values replace the ones above.
@@ -5479,7 +5786,7 @@ play_mode = 1
 [config.career.teams]
 sources = ["VictoryRoadDeluxe"]
 # the Lua pattern of the team keys of the source mods that are clubs (the Battle Bay teams, wherever their files sit);
-# empty = every team of a source mod; a team a [[Career.Club]] record of Careers/clubs.toml names is a club too
+# empty = every team of a source mod; a team a record of Modes/CareerMode/Careers/clubs.toml names is a club too
 source_key_pattern = "^battlebaydeluxe_"
 level = 40
 require = ["series"]
@@ -5505,11 +5812,6 @@ series_tags = [
     { series = "VR.Series.IEAres", tag = "Ares" },
     { series = "VR.Series.IEOrion", tag = "Orion" },
     { series = "VR.Series.IEVictoryRoad", tag = "Victory Road" },
-]
-career_exclude = [
-    "battlebaydeluxe_go2_2100_bb",
-    "battlebaydeluxe_original_0200_bb",    # Zanark Outsiders
-    "battlebaydeluxe_ie2_2000_bb",         # Emperadores Oscuros
 ]
 
 [config.career.emblem_colours]
@@ -5581,9 +5883,8 @@ skill_text_table = "skill_text"
 # the mode's money is shown as this game item: its icon (sprite currency_item of the atlas currency_atlas) and its name.
 currency_item = "VR.Currency.Passion_Points"
 currency_atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
-unit = 1000000
-value_curve = [[0.0, 0.1], [0.5, 0.4], [0.9, 1.2], [1.0, 2.5]]
-start_budget_by_rank = [[0.0, 3.0], [0.5, 1.5], [1.0, 0.6]]
+value_by_share = [[0.0, 100_000], [0.5, 400_000], [0.9, 1_200_000], [1.0, 2_500_000]]
+start_budget_by_rank = [[0.0, 3_000_000], [0.5, 1_500_000], [1.0, 600_000]]
 # Prices (Scripts/lib/market.lua).
 ask_star = 1.6
 star_count = 3
@@ -5595,15 +5896,15 @@ need_ask = 1.25
 free_agent_fee = 0.25
 card_flag_height = 60
 card_flag_gap = 12
-price_round = [[0, 1000], [100000, 5000], [1000000, 25000], [10000000, 100000]]
+price_round = { 0 = 1000, 100000 = 5000, 1000000 = 25_000, 10000000 = 100_000 }
 price_batch = 1200
 work_ms = 8
-income_per_round = 0.05
+income_per_round = 50_000
 ai_deals_per_round = 6
 ai_spend_share = 0.5
 ai_sample = 40
 ai_buyers_tried = 24
-need_by_position = [2, 4, 5, 5]
+need_by_position = { gk = 2, fw = 4, mf = 5, df = 5 }
 bid_chance = 0.35
 bid_range = [[0.0, 0.85], [1.0, 1.15]]
 unlisted_bid_chance = 0.04
@@ -5631,7 +5932,8 @@ talk_accept_gap = 0.04
 talk_floor_star = 0.95
 talk_floor_starter = 0.85
 talk_floor_reserve = 0.75
-talk_poor_units = 1.0
+# a club with less money than this gives way less in the talks
+talk_poor_money = 1_000_000
 talk_poor_floor = 0.9
 talk_first_offer = 0.85
 talk_step_share = 0.02
@@ -5640,6 +5942,10 @@ talk_bid_max = 1.2
 talk_reply_days = [1, 3]
 talk_sell_give = [[0.0, 0.6], [0.5, 0.45], [1.0, 0.25]]
 talk_sell_jitter = 0.15
+
+[config.career.coach_pick]
+# how many of the club's own coaches the new career's coach page recommends (the page has room for 5)
+recommended = 5
 
 [config.career.setup]
 market_default = true
@@ -5803,12 +6109,12 @@ table_min_played = 3
 [config.career.economy.merch]
 shirt_price = 60
 club_share = 0.35
-base_by_level = [[50, 5], [60, 20], [70, 80], [80, 300], [85, 900], [90, 1800], [94, 3000], [99, 5000]]
+base_by_level = { 50 = 5, 60 = 20, 70 = 80, 80 = 300, 85 = 900, 90 = 1800, 94 = 3000, 99 = 5000 }
 fame_by_reputation = [[0.0, 0.6], [0.5, 1.0], [1.0, 1.6]]
 played_weight = 0.6
 goal_weight = 0.12
 goal_cap = 5
-form_factor = [[-3, 0.8], [0, 1.0], [3, 1.25]]
+form_factor = { -3 = 0.8, 0 = 1.0, 3 = 1.25 }
 results_factor = [[0.0, 0.85], [0.5, 1.0], [1.0, 1.2]]
 star_level = 85
 star_bonus = 1.2
@@ -5830,7 +6136,7 @@ draw_rate = 0.2
 qualify_probability = [[0.0, 0.97], [0.8, 0.75], [1.0, 0.5], [1.3, 0.2], [2.0, 0.02]]
 frontier_entry = [[0.0, 0.9], [0.5, 0.5], [1.0, 0.15]]
 frontier_by_league_place = [[0.0, 0.97], [0.3, 0.7], [0.5, 0.45], [1.0, 0.05]]
-reward_probability = [[-6, 0.97], [0, 0.6], [3, 0.2], [6, 0.03]]
+reward_probability = { -6 = 0.97, 0 = 0.6, 3 = 0.2, 6 = 0.03 }
 
 [config.career.economy.costs]
 running_share = 0.3
@@ -5843,7 +6149,7 @@ reputation_drop = 0.03
 win = 0.010
 superliga_place = [[0.0, 0.20], [0.1, 0.10], [0.5, 0.03], [1.0, 0.0]]
 superliga_qualify = 0.05
-league_place = [[1, 0.40], [2, 0.25], [3, 0.15], [6, 0.08], [14, 0.0]]
+league_place = { 1 = 0.4, 2 = 0.25, 3 = 0.15, 6 = 0.08, 14 = 0.0 }
 frontier_round = { Playoff = 0.03, Round32 = 0.05, Round16 = 0.10, Quarter = 0.18, Semi = 0.30, Final = 0.50, Champion = 0.90 }
 
 # The board's rewards (every club: the AI clubs get their own objectives from [board] by their rating rank).
@@ -5968,17 +6274,20 @@ club_rows = 3
 [config.career.fitness]
 # the match resource carried over
 resource = "VRFW.stamina"
-# PE share regained per day; the match day itself gives nothing
+# PE share regained per day, x the value of the club's training centre level (Careers/facilities.toml), every club alike;
+# the match day itself gives nothing
 regen_per_day = 0.12
 # a player never starts a match under this share
 floor_start = 0.25
-# PE share spent in 90 simulated minutes, by position: goalkeeper, forward, midfielder, defender
-sim_spend_by_position = [0.6, 1.1, 1.15, 1.0]
+# PE share spent in 90 simulated minutes, by position
+sim_spend_by_position = { gk = 0.6, fw = 1.1, mf = 1.15, df = 1.0 }
 # a simulated club rests outfield players under this share while it keeps sim_min_players
 sim_rest_below = 0.35
 sim_min_players = 14
 # with fewer players able to play, the club fields those back soonest
 min_available = 11
+# a player under this share is marked as tired on the squad lists and on his card (only the mark: he plays the same)
+tired_below = 0.5
 # chance of an injury in 90 minutes, multiplied by the curve of [end PE share, multiplier]
 injury_base = 0.006
 injury_by_pe = [[0.0, 4.0], [0.2, 2.0], [0.4, 1.0], [1.0, 0.6]]
@@ -6019,8 +6328,7 @@ yellow_ban = 1
 [config.career.discipline.sim]
 yellows_per_match = 1.6
 red_share = 0.04
-# goalkeeper, forward, midfielder, defender
-position_weight = [0.2, 0.8, 1.0, 1.2]
+position_weight = { gk = 0.2, fw = 0.8, mf = 1.0, df = 1.2 }
 
 # the simulated matches use VRFW's strength model ([defaults.competition_model] of mods/VRFW/options.toml, the one Battle
 # Bay and InaRogue use): a team's strength is the average career level of its best [ratings] count players, a club in
@@ -6034,6 +6342,7 @@ user_team = "evt_career_user"
 rival_team = "evt_career_rival"
 friendly = "career_match"
 friendly_knockout = "career_knockout_match"
+friendly_final = "career_final_match"
 game = "fbtl_bb_stadium_00"
 difficulty = 1
 trophy_signal = "VRFW.trophy"
@@ -6041,6 +6350,29 @@ squad_size = 16
 keepers = 2
 called_up = 16
 level_base = 0
+
+# Game scenes the hub plays over its menus, in order, when a competition of the player's club starts (VRFW.event_scene):
+# `start` for every competition, unless [config.career.scenes.start_of] names its own list (superliga, frontier, worldcup,
+# club_world_cup; an empty list = none). `start_wait`: the most seconds a scene may take to load; past them it is left out.
+# `stadium`: true = the scenes of `stadium_scenes` play over the Football Frontier Stadium, with some seconds more of black
+# before and after (its map: Modes/CareerMode/Menus/career_stadium.toml); false = over nothing, as the others. A stadium
+# that does not load leaves the scene to play without it.
+[config.career.scenes]
+start = ["ev04_03200", "ev72_04010"]
+start_wait = 40
+stadium = true
+stadium_scenes = ["ev07_02310"]
+
+# The Football Frontier has the parade of its eight teams (ev07_02310) between the opening ceremony and the presentation.
+[config.career.scenes.start_of]
+frontier = ["ev04_03200", "ev07_02310", "ev72_04010"]
+
+# The scenes the player's club takes part in: the actors (their names in the event) its people play. The goalkeeper, the
+# other players in lineup order (the first places are the ones seen closest), the coach. Places left over stay empty.
+[config.career.scenes.club_in.ev07_02310]
+keeper = "c11010030"
+players = ["c11010020", "c11010050", "c11010060", "c11010070", "c11010040", "c11030010", "c11030020", "c00000100", "c00000101", "c00000102", "c00000103", "c00000104"]
+coach = "c11010010"
 
 # Club families: the team names of this language tell two versions of one club apart («… A» / «… B»)
 [config.career.family]
@@ -6056,15 +6388,15 @@ loss = 0
 [config.career.rating]
 stats = [0, 1, 2, 3, 4, 5, 6]
 starter_places = 11
-attack = [2]
-midfield = [3]
-defence = [4]
-goalkeeper = [1]
+attack = ["fw"]
+midfield = ["mf"]
+defence = ["df"]
+goalkeeper = ["gk"]
 stars_min = 1.0
 stars_max = 5.0
 stars_step = 0.5
 best_players = 5
-stars_by_rating = [[62, 1.0], [67, 2.0], [72, 3.0], [77, 4.0], [83, 5.0]]
+stars_by_rating = { 62 = 1.0, 67 = 2.0, 72 = 3.0, 77 = 4.0, 83 = 5.0 }
 
 [config.career.careers]
 slots = 4
@@ -6099,13 +6431,27 @@ zones = [
     { parts = 3, tint = "win" },
 ]
 
+# The hub's own times, in real seconds.
+[config.career.screen]
+# «Continuar» / «Ir al partido» walk the days one at a time: what each day takes.
+day_step_seconds = 0.4
+# A page slides in when the screen or the tab changes: from how far (px) and for how long.
+page_slide_px = 220
+page_slide_seconds = 0.22
+news_slide_seconds = 0.2
+player_view_seconds = 0.2
+# The club drawn from a pot: its card's whole time and its fade in and out.
+pot_card_seconds = 0.75
+pot_card_fade_seconds = 0.2
+# The most the hub waits for its 3D model: before it fades in without it, and before it closes with it.
+model_open_seconds = 1.5
+model_release_seconds = 2.0
+# The most the hub stays black over a scene's stadium with no scene to play before it goes back without it.
+stadium_idle_seconds = 10.0
+
 [config.career.hub]
 # tabs: `text` = the tab bar's short label (at most 8 letters, 4 wide characters: with more than 8 tabs the bar drops the icons).
-rows_per_page = 10
-table_rows = 18
 form_matches = 10
-# «Continuar» / «Ir al partido» walk the days one at a time: the frames each day takes (about 0.4 s at 24)
-day_step_frames = 24
 tabs = [
     { id = "home", text = "TabBarHome", icon = "icon_list_tab_town01" },
     { id = "calendar", text = "TabBarCalendar", icon = "icon_list_tab_history01" },
@@ -6160,9 +6506,6 @@ rank_cap = 3
 talent_shape = [1.5, 3]
 # the potential's extra: up to this many points x talent x (1 - fame share) on top of potential_margin (new careers)
 talent_potential_bonus = 8
-# the start level's weights when the game tables give the talent model fewer than two quality points
-fallback_quality_weights = { rank = 0.55, fame = 0.20, stats = 0.25 }
-rank_max = 5
 fame_cap = 4
 start_curve = [[0.0, 60], [0.50, 67], [0.80, 74], [0.93, 81], [0.98, 87], [0.995, 91], [1.0, 94]]
 potential_margin = [[0.0, 3, 12], [0.80, 3, 9], [0.98, 2, 6]]
@@ -6172,7 +6515,7 @@ apply_in_match = true
 squad_level = "level"
 
 growth_list = "m_growthTableMainList"
-position_stats = [["Ag", "Ps"], ["Kc", "Cr"], ["Tc", "Cr"], ["Pr", "Ps"]]
+position_stats = { gk = ["Ag", "Ps"], fw = ["Kc", "Cr"], mf = ["Tc", "Cr"], df = ["Pr", "Ps"] }
 stat_mod_columns = { Kc = 29, Cr = 30, Tc = 31, Pr = 32, Ps = 33, It = 34, Ag = 35 }
 position_column = 3
 pattern_column = 7
@@ -6217,15 +6560,15 @@ score_cap = 1.5
 starters = 11
 sim_bench_subs = 3
 sub_minutes = 30
-sim_goal_weights = [0, 5, 3, 1]
-sim_noise_by_position = [0.2, 0.4, 0.4, 0.3]
+sim_goal_weights = { gk = 0, fw = 5, mf = 3, df = 1 }
+sim_noise_by_position = { gk = 0.2, fw = 0.4, mf = 0.4, df = 0.3 }
 # The chance that a simulated goal has an assist.
 sim_assist_chance = 0.7
-# Who gives a simulated assist, by position: goalkeeper, forward, midfielder, defender.
-sim_assist_weights = [0, 3, 5, 2]
+# Who gives a simulated assist, by position.
+sim_assist_weights = { gk = 0, fw = 3, mf = 5, df = 2 }
 
 [config.career.levels.value]
-value_curve = [[40, 0.02], [50, 0.05], [60, 0.15], [65, 0.28], [70, 0.5], [75, 0.85], [80, 1.5], [85, 3.0], [88, 4.2], [90, 5.0], [94, 7.0], [99, 12.0]]
+by_level = { 40 = 20_000, 50 = 50_000, 60 = 150_000, 65 = 280_000, 70 = 500_000, 75 = 850_000, 80 = 1_500_000, 85 = 3_000_000, 88 = 4_200_000, 90 = 5_000_000, 94 = 7_000_000, 99 = 12_000_000 }
 pot_weight = 0.04
 pot_cap = 1.5
 form_weight = 0.05
@@ -6233,11 +6576,11 @@ trend_weight = 0.04
 trend_min = 0.8
 trend_max = 1.3
 trend_months = 3
-position = [0.85, 1.15, 1.05, 0.95]
+by_position = { gk = 0.85, fw = 1.15, mf = 1.05, df = 0.95 }
 
 # career years of a player: the base monthly growth's share by years, and a monthly decline after that many years (0 = off)
 [config.career.levels.season]
-growth_by_years = [[0, 1.0], [3, 0.7], [6, 0.4], [9, 0.0]]
+growth_by_years = { 0 = 1.0, 3 = 0.7, 6 = 0.4, 9 = 0.0 }
 decline_after_years = 0
 decline_per_month = 0.2
 
@@ -6352,14 +6695,12 @@ ai_min_cash_after_share = 0.30
 # what the AI clubs consider, the first wins a tie on cost
 ai_priority = ["stadium", "training", "academy"]
 
-# Derbies (Scripts/lib/rivalries.lua; the pairs in Careers/rivalries.toml). One value per intensity 1 to 3.
+# Derbies (Scripts/lib/rivalries.lua; the pairs in Modes/CareerMode/Careers), by the intensity of the pair:
+# gate = the crowd of the match, board_weight = the board's confidence change of the result.
 [config.career.rivalries]
-# x the crowd of the match
-gate = [1.15, 1.30, 1.50]
-# morale points of a derby win; a defeat takes them away
-morale_win = [2, 4, 6]
-# x the board's confidence change of the result
-board_weight = [1.5, 2.0, 3.0]
+mild = { gate = "+15%", board_weight = "+50%" }
+strong = { gate = "+30%", board_weight = "+100%" }
+fierce = { gate = "+50%", board_weight = "+200%" }
 
 # Simulate to a date (Scripts/career/simulate.lua, design: docs\game\mods\career-wave2.md section 10).
 [config.career.simulate]
@@ -6392,7 +6733,7 @@ ai_precontract_chance = 0.15
 ai_precontract_tries = 3
 ai_precontracts_per_club = 2
 wage_premium_per_year = 0.04
-ask_by_morale = [[0, 1.4], [45, 1.15], [70, 1.0], [101, 0.95]]
+ask_by_morale = { 0 = 1.4, 45 = 1.15, 70 = 1.0, 101 = 0.95 }
 refuse_below_morale = 20
 signing_bonus_share = 0.5
 free_outside_window = true
@@ -6434,7 +6775,7 @@ recall_after_matches = 6
 [config.career.scouting]
 slots = 2
 days = 7
-days_by_level = [[60, 0.8], [80, 1.0], [90, 1.3]]
+days_by_level = { 60 = 0.8, 80 = 1.0, 90 = 1.3 }
 # Per training centre level 1 to 5.
 slots_by_facility = [0, 0, 1, 1, 2]
 speed_by_facility = [1.0, 1.0, 0.9, 0.8, 0.7]
@@ -6469,7 +6810,7 @@ break_chance = 0.35
 termination_share = 0.30
 fallback_after_days = 30
 own_brand_weight = 4.0
-size_by_reputation = [[0, 0.8], [50, 1.0], [100, 1.3]]
+size_by_reputation = { 0 = 0.8, 50 = 1.0, 100 = 1.3 }
 size_spread = [0.92, 1.18]
 length_seasons = [1, 2]
 season_offers = 2
@@ -6525,6 +6866,8 @@ champion = 0.15
 
 # The mailbox (design: docs\game\mods\career-seasons-mail-palmares.md section M1).
 [config.career.mail]
+# The newest mails the home page shows under the news.
+panel_rows = 2
 keep = 60
 keep_seasons = 2
 
@@ -6540,7 +6883,7 @@ months_per_year = 12
 [config.career.morale]
 start = 60
 window_matches = 5
-expected_share_by_rank = [[1, 0.85], [11, 0.6], [14, 0.3], [18, 0.1]]
+expected_share_by_rank = { 1 = 0.85, 11 = 0.6, 14 = 0.3, 18 = 0.1 }
 win_bonus = 1
 loss_malus = -1
 monthly_drift_to = 60
@@ -6678,8 +7021,8 @@ to_keeper_extra = 20
 stat_engine_order = ["Kc", "Cr", "Tc", "Pr", "Ps", "It", "Ag"]
 formation_table = "formation/formation"
 placement_table = "formation/formation_soccer_form_placement_info"
-# [up to this placement position id, career position]: 1 keeper, 2-3 defender, 4-7 midfielder, 8-10 forward.
-role_by_position_id = [[1, 1], [3, 4], [7, 3], [10, 2]]
+# the last of the formation table's places each position takes
+places_up_to = { gk = 1, df = 3, mf = 7, fw = 10 }
 
 [config.career.training.technique]
 skill_table = "skill/skill"
@@ -6687,9 +7030,11 @@ item_table = "item/item_special_skill"
 card_table = "character/chara_param"
 learn_columns = ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "alt_skill_1", "alt_skill_2", "alt_skill_3"]
 categories = [1, 2, 3, 4]
+# a technique whose key ends like this is never trained (a Training record of it says otherwise)
+not_trained_suffixes = ["_or"]
 learned_move_level = 1
-days_by_power = [[100, 10], [360, 18], [440, 25], [640, 40], [900, 60]]
-cost_points_by_power = [[100, 10], [440, 35], [640, 60], [900, 100]]
+days_by_power = { 100 = 10, 360 = 18, 440 = 25, 640 = 40, 900 = 60 }
+cost_points_by_power = { 100 = 10, 440 = 35, 640 = 60, 900 = 100 }
 match_points = 1.5
 pair_factor = 1.6
 trio_factor = 2.2
@@ -6711,12 +7056,12 @@ min_adaptability = 55
 surplus_above = 4
 star_count = 5
 min_affinity = 0.5
-power_by_rating = [[0, 360], [40, 440], [60, 540], [80, 640], [100, 900]]
+power_by_rating = { 0 = 360, 40 = 440, 60 = 540, 80 = 640, 100 = 900 }
 news_power = 640
 
 # The rows and settings of CrazyRules.
 # Crazy Rules' settings (docs/mods/victoryroaddeluxe-game-modes.md): the event scheduler's tunables, read by the timed
-# event set of Modes/CrazyRules/rules.toml through its config references.
+# event set of Modes/CrazyRules/timed_events.toml through its config references.
 
 # The event scheduler (docs/framework/timed-events.md). Seconds are seconds of play: the clock's stops do not count.
 [config.crazy_rules]
@@ -6803,16 +7148,15 @@ dy = 72
 x0 = 200
 focus_x = 700
 reveal = 3
-# the screen's width, the tag's drop under its node, the edge padding, a quad's unit
+# the screen's width, the sign's drop under its node, the edge padding, a quad's unit
 sw = 1920
 tag_dy = 50
 pad = 12
 q = 36
-# the node platform: width, height, drop; the tag width; the tag and title height
+# the node platform: width, height, drop; the title's height
 pw = 160
 ph = 86
 pdy = 11
-tw = 150
 th = 64
 # the hint box, the platform scale, the level step, the crest size and its drop
 hw = 64
@@ -6821,6 +7165,14 @@ ps = 0.8
 lev = 72
 emb = 76
 emb_dy = -12
+# a sign (a space's name on its plate, rogue_sign_<width> of Images/rogue_spaces): the plate's height, the text's size, the
+# least room at each end of the plate, how far right of its origin the list item draws its text, and the colour of the
+# sign of a space already played (its text: VictoryRoadDeluxe.InaRogue.map.sign_clear)
+sign_h = 36
+sign_scale = 0.95
+sign_pad = 12
+sign_node_x = 226
+sign_clear = 0xFFE26E
 # the «Fase N» title: its y, the word's width and advance, a digit's width, the gap between word and digits
 ty = 112
 tww = 140
@@ -6829,6 +7181,45 @@ tdw = 60
 tgap = 13
 # the advance of the title's digit sprites rogue_map_title_d0 .. d9
 title_advance = [29, 23, 29, 29, 30, 29, 29, 29, 29, 29]
+
+# The items screen (inarogue_items_menu, Modes/InaRogue/Menus/items), over the route map. Screen px of a 1920 x 1080
+# screen, y down; a box is [left, top, width, height]. veil = what covers the map between the header and the footer;
+# heading = the line over the rows (its middle); row = the first row, row_step apart, rows_shown in sight, the focused one
+# focus_shift px longer; detail = the box of the focused item; hint = the line under them. text_scale = the text lines'
+# size; text_node_x = how far right of its origin the save list item draws its text; text_box = the width of that text
+# node at scale 1 (a wider line is drawn in pieces); char_w = a character's width at scale 1 while the game cannot
+# measure; line_h = the step of a text's lines; least_scale = how small a line that does not fit gets before it is cut.
+# most_pips = an item with more levels shows its level's number instead of a mark per level. priority_* = the draw
+# priorities, over the map and under the game's message window (its dim 875).
+[config.inarogue.items_screen]
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_panel = 862
+priority_row = 864
+priority_part = 866
+priority_mark = 868
+priority_text = 871
+veil = [-400, 70, 2720, 916]
+heading = [40, 178, 820]
+coins = [1530, 92, 310, 62]
+row = [0, 232, 884, 102]
+row_step = 116
+rows_shown = 6
+focus_shift = 34
+most_pips = 5
+detail = [976, 222, 880, 688]
+hint = [0, 926, 1180, 52]
+sound_move = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+sound_sell = "sy0010"
+# the frames the screen may take to appear
+open_wait = 60
 
 [config.inarogue.formations]
 enabled = true
@@ -6874,6 +7265,40 @@ shop = 3
 event = 3
 other = 3
 
+# The items of a run go up levels with what it gets through: the experience of a won match (win), more for an elite, for a
+# boss (and the gate and epic rivals) and for how it was won, and that of a finished phase. The experience of each level is
+# the rarity's `level_xp` (Modes/InaRogue/Rogue/items.toml). A level above an item's own asks above_xp times the
+# experience, and above_cost times the coins, of the one before.
+[config.inarogue.run.levels]
+win = 10
+elite = 10
+boss = 20
+phase = 10
+clean_sheet = 4
+big_win = 4
+close_win = 0
+above_xp = 1.25
+above_cost = 1.5
+
+# What a run's effects multiply goes first into the match's stats and, past what they hold, into the power itself.
+[config.inarogue.run.power]
+# a stat of the match holds at most this times its own value, and this much added (the game's own top is 9999)
+stat_times = 4.0
+stat_plus = 4000
+# the rest multiplies the power of shots, special moves, duels and saves, at most this times (the power itself shows up to
+# 999999)
+most = 1000000
+# past this times more power the special moves also cost less tension, rest less, and the shots wear the keeper more
+spills_from = 100
+
+# the stats each action is made of, with their weights (an action is a move kind, or a plain duel)
+[config.inarogue.run.power.weights]
+shoot = { kick = 2, control = 1 }
+dribble = { technique = 1, control = 1 }
+block = { technique = 1, intelligence = 1, physical = 1, pressure = 1 }
+catch = { agility = 4, physical = 3, pressure = 2 }
+duel = { control = 1, technique = 1, intelligence = 1, physical = 1, pressure = 1 }
+
 [config.inarogue.run]
 stages = 10
 endless = true
@@ -6900,6 +7325,10 @@ shop_players = 2
 shop_items = 2
 item_price_scale = 1.0
 item_offers = 3
+# the most coins the items' effects may give in one stage (interest and fixed amounts; events and wins are apart)
+item_coins_per_stage = 40
+# the most levels the items' effects may take off the rivals and off the bosses, all of them together
+item_rival_drop = 3
 slot_bet = 10
 slot_odds = [50, 35, 12, 3]
 rogue_points_won = 50
@@ -6907,6 +7336,12 @@ rogue_points_per_ascension = 10
 weekly_challenges = 2
 # starter budget points added per won run (PokeRogue starter points; [rogue] budget_max caps the total)
 budget_per_win = 2
+# how many special spaces (Rogue/map_nodes.toml `weight`) the map of each phase has: the last number repeats
+special_spaces = [1, 2, 2, 3, 3, 3, 4]
+# how many trials (Rogue/trials.toml) a trial space lets choose from
+trial_offers = 3
+# percent of the phases from the second on with a theme (Rogue/themes.toml)
+theme_chance = 35
 
 talent_price = [25, 40, 60]
 shop_talents = 1
@@ -7727,3 +8162,499 @@ side = "defence"
 [[defaults.synergy.effect]]
 line = { tension = "+", on = "VR.Event.Foul_Suffered" }
 id = "vrd_synergy_fouled_tension"
+
+# ------------------------------------------------------------------------------------------------ the referee (owner 2026-12-15)
+[config.referee]
+# the card chance after a called foul x this, per value of the row «Referee» (Normal keeps the game's 0.2):
+# «Stricter» x1.5 = 0.30 (a player who fouls twice gets a red: 4 % -> 9 %);
+# «Less strict» x0.6 = 0.12 (4 % -> 1.4 %)
+strict_card_mult = 1.5
+lenient_card_mult = 0.6
+
+# ------------------------------------------------------------------------------------------------ team orders with the D-pad (owner 2026-12-15)
+[config.team_orders]
+# the open wheel folds by itself after this long without a choice (s); default 2.5
+menu_s = 2.5
+# how long the notice of an order stays (s); default 1.5
+notice_s = 1.5
+
+# the wheel on the match HUD: places in the 1920 x 1080 layout, from the top left corner; the plates from the wheel's centre
+[config.team_orders.wheel]
+# centre of the folded wheel (px); default 230
+folded_x = 230
+# the same while the super-tactics widget (LB) is on screen, whose right end is at 202 (px); default 286
+folded_x_beside = 286
+# centre of the open wheel: room for its left plate; the super-tactics widget hides meanwhile (px); default 410
+open_x = 410
+# height of the centre, folded and open (px); default 890
+centre_y = 890
+# size of the plates: 1 = 326 x 52; default 0.82
+plate_scale = 0.82
+# the left and right plates stand this far from the centre (px); default 198
+side_x = 198
+# the up and down plates stand this far from the centre (px); default 80
+up_y = 80
+# the notice stands this far above the folded wheel's centre (px); default 98
+notice_y = 98
+
+# offside step: the defenders go up together past the rival's most advanced forward, hold, then go back to their job
+[config.team_orders.offside_step]
+# how long it lasts (s); default 6
+duration_s = 6
+# wait before it can be given again (s); default 30
+cooldown_s = 30
+[config.team_orders.offside_step.move_defenders]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 3
+from = 3
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 1.5
+at_m = 1.5
+# while your team has the ball (1 = on, 0 = off); default 0
+with_ball = 0
+# while the rival has the ball (1 = on, 0 = off); default 1
+without_ball = 1
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 0
+only = 0
+# once all are there the line is held this long (s; 0 = the whole order); default 2
+hold_s = 2
+# never nearer than this to a goal line (m); default 12
+goal_gap_m = 12
+
+# total press: everyone near the ball goes at the rival's carrier and his passes are cut
+[config.team_orders.total_press]
+# how long it lasts (s); default 8
+duration_s = 8
+# wait before it can be given again (s); default 30
+cooldown_s = 30
+[config.team_orders.total_press.press_carrier]
+# your forwards take part (1 = on, 0 = off); default 1
+forwards = 1
+# your midfielders take part (1 = on, 0 = off); default 1
+midfielders = 1
+# your defenders take part (1 = on, 0 = off); default 1
+defenders = 1
+# only players within this take part (m); default 60
+range_m = 60
+# most chasers at once (players); default 5
+max = 5
+# their run speed x this; default 1.15
+speed_mult = 1.15
+# a chaser keeps the job unless another is this much nearer (m); default 3
+keep_m = 3
+# they run to where the carrier will be this much later (s); default 0.5
+lead_s = 0.5
+# of them, players who stand goal side of the carrier (players); default 1
+cover = 1
+[config.team_orders.total_press.pass_lane_cut]
+# pass lanes cut when the rival presses pass (players); default 3
+receivers = 3
+# point of the lane (0 = the passer, 1 = the receiver); default 0.5
+at = 0.5
+# how long the cut lasts (s); default 1.0
+seconds = 1.0
+# only players within this take part (m); default 30
+range_m = 30
+
+# everybody back: the whole team drops in front of its own box
+[config.team_orders.all_back]
+# how long it lasts (s); default 8
+duration_s = 8
+# wait before it can be given again (s); default 30
+cooldown_s = 30
+[config.team_orders.all_back.move_defenders]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 1
+from = 1
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 11
+at_m = 11
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 1
+without_ball = 1
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default -1
+only = -1
+[config.team_orders.all_back.move_midfielders]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 1
+from = 1
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 21
+at_m = 21
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 1
+without_ball = 1
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default -1
+only = -1
+[config.team_orders.all_back.move_forwards]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 1
+from = 1
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 32
+at_m = 32
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 1
+without_ball = 1
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default -1
+only = -1
+
+# get up to finish: forwards and midfielders run into the rival's box, two defenders stay
+[config.team_orders.get_up]
+# how long it lasts (s); default 8
+duration_s = 8
+# wait before it can be given again (s); default 30
+cooldown_s = 30
+[config.team_orders.get_up.move_forwards]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 2
+from = 2
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default -8
+at_m = -8
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 1
+across = 1
+# the channels' gap, or the distance to the touchline or to the ball (m); default 8
+across_m = 8
+[config.team_orders.get_up.move_midfielders]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 2
+from = 2
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default -15
+at_m = -15
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 1
+across = 1
+# the channels' gap, or the distance to the touchline or to the ball (m); default 12
+across_m = 12
+[config.team_orders.get_up.move_defenders]
+# players sent (players); default 2
+count = 2
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 2
+from = 2
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default -28
+at_m = -28
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+
+# high line: the back line plays near halfway and steps up as the rival is about to pass
+[config.team_orders.high_line.shape]
+# a player keeps his job at least this long (s); default 0.5
+hold_s = 0.5
+# without the ball the back line stands this far behind it (m); default 12
+line_behind_ball_m = 12
+# the back line stays at least this far from your goal line (m); default 26
+line_min_m = 26
+# the gap between the back, middle and front lines (m); default 10
+line_gap_m = 10
+# with the ball this many defenders stay back (players); default 2
+rest_defence = 2
+# they stay this far behind the ball (m); default 16
+rest_gap_m = 16
+[config.team_orders.high_line.offside_trap]
+# defenders holding the line (players); default 4
+defenders = 4
+# the line stands this far behind the rival's most advanced attacker (m); default 0.5
+level_m = 0.5
+# how far the line steps up when the rival is about to pass (m); default 3.5
+step_m = 3.5
+# how long that step lasts (s); default 0.7
+step_s = 0.7
+# delay before the step (s); default 0.3
+reaction_s = 0.3
+# off while the carrier is within this of the line (m); default 10
+min_distance_m = 10
+# off while the carrier is within this of your goal line (m); default 25
+box_m = 25
+# a pass lane counts as open with none of your players within this (m); default 2.5
+lane_m = 2.5
+# only players within this take part (m); default 20
+range_m = 20
+# no new step for this long (s); default 2.5
+cooldown_s = 2.5
+# only while the carrier is between halfway and this part of the pitch into your half (0 = anywhere); default 0
+zone_fraction = 0
+
+# low line: the whole team waits in its own half, close together
+[config.team_orders.low_line.low_block]
+# seconds after losing the ball before the team drops; default 1
+after_lost_s = 1
+# your forwards stand at least this far behind halfway (m; negative = past it); default 6
+forward_drop_m = 6
+# the others stand at least this far behind halfway (m; negative = past it); default 14
+top_m = 14
+# nobody stands more than this in front of your last outfield player (m); default 28
+compact_m = 28
+# they mark goal side (1 = on, 0 = off); default 1
+mark = 1
+# the marking distance (m); default 1.5
+mark_m = 1.5
+# only players within this take part (m); default 40
+range_m = 40
+# a marker only takes a man within this of him (m; 0 = range_m); default 10
+mark_zone_m = 10
+# nearest players who go at the carrier (players); default 1
+press = 1
+[config.team_orders.low_line.box_line]
+# on while the carrier is within this of your goal line (m); default 25
+near_m = 25
+# defenders by the keeper (players); default 1
+keeper_pair = 1
+# the flat line this far from your goal line (m); default 9
+line_m = 9
+# the gap between its defenders (m); default 3
+gap_m = 3
+[config.team_orders.low_line.shape]
+# a player keeps his job at least this long (s); default 0.5
+hold_s = 0.5
+# without the ball the back line stands this far behind it (m); default 24
+line_behind_ball_m = 24
+# the back line stays at least this far from your goal line (m); default 12
+line_min_m = 12
+# the gap between the back, middle and front lines (m); default 9
+line_gap_m = 9
+# with the ball this many defenders stay back (players); default 3
+rest_defence = 3
+# they stay this far behind the ball (m); default 26
+rest_gap_m = 26
+
+# man marking: each player follows one rival everywhere
+[config.team_orders.man_marking.man_marking]
+# the rival role your defenders mark (1 forwards, 2 midfielders, 3 defenders, 0 none); default 1
+defenders = 1
+# the rival role your midfielders mark (1 forwards, 2 midfielders, 3 defenders, 0 none); default 2
+midfielders = 2
+# the rival role your forwards mark (1 forwards, 2 midfielders, 3 defenders, 0 none); default 3
+forwards = 3
+# pair the players left over too (1 = on, 0 = off); default 1
+fill = 1
+# the carrier's marker goes at him within this (m); default 20
+press_m = 20
+[config.team_orders.man_marking.low_block]
+# seconds after losing the ball before the team drops; default 0.5
+after_lost_s = 0.5
+# your forwards stand at least this far behind halfway (m; negative = past it); default -45
+forward_drop_m = -45
+# the others stand at least this far behind halfway (m; negative = past it); default -40
+top_m = -40
+# nobody stands more than this in front of your last outfield player (m); default 70
+compact_m = 70
+# they mark goal side (1 = on, 0 = off); default 1
+mark = 1
+# the marking distance (m); default 1
+mark_m = 1
+# only players within this take part (m); default 70
+range_m = 70
+# a marker only takes a man within this of him (m; 0 = range_m); default 0
+mark_zone_m = 0
+# nearest players who go at the carrier (players); default 1
+press = 1
+# a player farther than this from his spot runs faster (m); default 4
+recover_m = 4
+# that run's speed x this; default 1.15
+recover_mult = 1.15
+
+# long balls: the forwards wait on the last defender, spread out, for the long pass
+[config.team_orders.long_balls.move_forwards]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 4
+from = 4
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default -0.5
+at_m = -0.5
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 1
+across = 1
+# the channels' gap, or the distance to the touchline or to the ball (m); default 14
+across_m = 14
+
+# short passing: midfielders and a forward come close to the ball on both sides
+[config.team_orders.short_passing.move_midfielders]
+# players sent (players); default 2
+count = 2
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 2
+at_m = 2
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 0
+only = 0
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 3
+across = 3
+# the channels' gap, or the distance to the touchline or to the ball (m); default 9
+across_m = 9
+[config.team_orders.short_passing.move_forwards]
+# players sent (players); default 1
+count = 1
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 10
+at_m = 10
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 0
+only = 0
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 3
+across = 3
+# the channels' gap, or the distance to the touchline or to the ball (m); default 5
+across_m = 5
+
+# use the wings: two forwards open to the touchlines ahead of the ball, a midfielder supports wide
+[config.team_orders.wings.move_forwards]
+# players sent (players); default 2
+count = 2
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 10
+at_m = 10
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 0
+only = 0
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 2
+across = 2
+# the channels' gap, or the distance to the touchline or to the ball (m); default 5
+across_m = 5
+[config.team_orders.wings.move_midfielders]
+# players sent (players); default 2
+count = 2
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 0
+at_m = 0
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 0
+only = 0
+# where across the pitch (0 where each one is, 1 channels, 2 the touchlines, 3 both sides of the ball); default 2
+across = 2
+# the channels' gap, or the distance to the touchline or to the ball (m); default 9
+across_m = 9
+
+# very attacking: more players up with the ball, pressing as soon as it is lost
+[config.team_orders.very_attacking.move_midfielders]
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default 8
+at_m = 8
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+[config.team_orders.very_attacking.move_defenders]
+# players sent (players); default 2
+count = 2
+# the line is measured from (0 the ball, 1 your goal line, 2 the rival's goal line, 3 the rival's most advanced forward, 4 the rival's second-last player); default 0
+from = 0
+# the line stands this far from there, toward the rival's goal (m; negative = toward yours); default -10
+at_m = -10
+# while your team has the ball (1 = on, 0 = off); default 1
+with_ball = 1
+# while the rival has the ball (1 = on, 0 = off); default 0
+without_ball = 0
+# who moves (0 all, 1 only those behind the line, -1 only those in front of it); default 1
+only = 1
+[config.team_orders.very_attacking.press_carrier]
+# your forwards take part (1 = on, 0 = off); default 1
+forwards = 1
+# your midfielders take part (1 = on, 0 = off); default 1
+midfielders = 1
+# only players within this take part (m); default 45
+range_m = 45
+# most chasers at once (players); default 3
+max = 3
+# a chaser keeps the job unless another is this much nearer (m); default 3
+keep_m = 3
+
+# very defensive: everybody behind the ball, few go up
+[config.team_orders.very_defensive.low_block]
+# seconds after losing the ball before the team drops; default 0.5
+after_lost_s = 0.5
+# your forwards stand at least this far behind halfway (m; negative = past it); default 12
+forward_drop_m = 12
+# the others stand at least this far behind halfway (m; negative = past it); default 18
+top_m = 18
+# nobody stands more than this in front of your last outfield player (m); default 26
+compact_m = 26
+# they mark goal side (1 = on, 0 = off); default 1
+mark = 1
+# the marking distance (m); default 1.5
+mark_m = 1.5
+# only players within this take part (m); default 40
+range_m = 40
+# a marker only takes a man within this of him (m; 0 = range_m); default 12
+mark_zone_m = 12
+# nearest players who go at the carrier (players); default 1
+press = 1
+[config.team_orders.very_defensive.shape]
+# a player keeps his job at least this long (s); default 0.5
+hold_s = 0.5
+# without the ball the back line stands this far behind it (m); default 22
+line_behind_ball_m = 22
+# the back line stays at least this far from your goal line (m); default 10
+line_min_m = 10
+# the gap between the back, middle and front lines (m); default 8
+line_gap_m = 8
+# with the ball this many defenders stay back (players); default 5
+rest_defence = 5
+# they stay this far behind the ball (m); default 22
+rest_gap_m = 22
+
+# counter-attack: wait behind and run forward at once when the ball is won
+[config.team_orders.counter_attack.counter_runs]
+# the runs last this long after winning the ball (s); default 6
+window_s = 6
+# players running forward (players); default 3
+runners = 3
+# the gap between their channels (m); default 10
+channel_m = 10
+# each runs this far ahead (m); default 14
+ahead_m = 14
+# only with at most this many rivals behind the ball (players); default 8
+max_behind = 8
+# they sprint (1 = on, 0 = off); default 1
+sprint = 1
+# forwards waiting near halfway while the rival attacks (players); default 1
+outlets = 1
+# they wait this far from halfway (m, at most 0); default -1
+outlet_m = -1
+[config.team_orders.counter_attack.low_block]
+# seconds after losing the ball before the team drops; default 1
+after_lost_s = 1
+# your forwards stand at least this far behind halfway (m; negative = past it); default 2
+forward_drop_m = 2
+# the others stand at least this far behind halfway (m; negative = past it); default 10
+top_m = 10
+# nobody stands more than this in front of your last outfield player (m); default 32
+compact_m = 32
+# they mark goal side (1 = on, 0 = off); default 1
+mark = 1
+# the marking distance (m); default 1.5
+mark_m = 1.5
+# only players within this take part (m); default 40
+range_m = 40
+# a marker only takes a man within this of him (m; 0 = range_m); default 12
+mark_zone_m = 12
+# nearest players who go at the carrier (players); default 1
+press = 1

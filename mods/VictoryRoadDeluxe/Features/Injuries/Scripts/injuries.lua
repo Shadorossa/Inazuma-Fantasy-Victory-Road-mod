@@ -7,7 +7,8 @@
 -- scales every chance. Each injury raises the player's level of the granted passive VictoryRoadDeluxe.injury (stat and
 -- speed malus, red tile on the match HUD's passive row), up to [config.injuries] max_injuries; his first one puts the
 -- red ring under him (a char_effect: the character trigger [config.injuries] aura_trigger, held for the whole match).
--- A team the CPU plays asks to take its injured player off at its next substitution window. Never in an online match.
+-- A team the CPU plays asks to take its injured player off at its next substitution window, except in a match whose
+-- script directs its players (VRFW.match.scripted: its scenes wait for them). Never in an online match.
 
 local info, warn = VRFW.logger("injuries")
 local u32 = VRFW.ids.unsigned
@@ -110,7 +111,7 @@ end
 -- A team the CPU plays asks to take off its first injured player still on the pitch (one request per team: the
 -- game's next substitution window takes it; a later ask replaces it).
 local function ask_substitution(team)
-  if VRFW.ai.human(team) then return end
+  if VRFW.match.scripted() or VRFW.ai.human(team) then return end
   local ok, squad = pcall(VRFW.ai.squad, team)
   if not ok or type(squad) ~= "table" then return end
   for _, m in ipairs(squad) do

@@ -1,12 +1,12 @@
--- vrfw: switch = "pressing"
-VictoryRoadDeluxe = VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.Pressing = VictoryRoadDeluxe.Pressing or {}
-local P = VictoryRoadDeluxe.Pressing
+-- vrfw: library = true
+-- The cover of a defending team's pressers, for pressing.lua (require "pressing_cover").
 local info = VRFW.logger("pressing")
 local clamp = VRFW.value.clamp
 local hex = VRFW.ids.hex_text
 
 -- Cover: while a player presses, the nearest free teammate goal side of the ball runs into the spot he left.
+local Cover = {}   -- pressing.lua sets its order_ms, how long one press order lasts
+
 local RAW = VRFW.config("pressing", {})
 local RAW_COVER = type(RAW.cover) == "table" and RAW.cover or {}
 local SETTINGS = {
@@ -69,7 +69,7 @@ end
 
 -- A run (no sprint) as long as one press order; refreshed at each press step (every order_ms / 2) like the press.
 local function run_order()
-  return { sprint = false, ms = P.settings and P.settings.order_ms }
+  return { sprint = false, ms = Cover.order_ms }
 end
 
 local function sorted_handles(set)
@@ -147,8 +147,6 @@ local function refresh_orders(team, bz, direction, goal_z)
   end
 end
 
-local Cover = {}
-
 -- Releases every coverer of a team at once (possession changed, play stopped).
 function Cover.stop(team, why)
   local team_covers = covers[team]
@@ -180,8 +178,8 @@ function Cover.reset()
   Cover.stop(1, "match reset")
 end
 
-P.Cover = Cover
-
 info(string.format("cover: up to %d coverers within %.0f m of the spot, at least %.1f m goal side of the ball (spot %.1f m), "
   .. "never within %.1f m of the carrier, released %d ms after the press", SETTINGS.max_coverers, SETTINGS.radius_m,
   SETTINGS.behind_ball_m, SETTINGS.goal_side_m, SETTINGS.carrier_clear_m, SETTINGS.release_ms))
+
+return Cover

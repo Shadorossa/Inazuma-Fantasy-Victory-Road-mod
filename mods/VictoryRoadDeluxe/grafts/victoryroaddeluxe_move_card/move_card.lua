@@ -99,7 +99,7 @@ do
     ARMED = @crc:_gtxt_cmd_armed01@,
     SUB = @crc:_icon_sp_sub_dmy01@,
     AT_DMY = @crc:_num_at_cmd_dmy01@,
-    TX_BADGES = 1111829486,           -- #/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx (own atlas)
+    TX_BADGES = VRFW.crc32("#/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx"),           -- own atlas
     LINE = @crc:_item_win_line01@,                  -- the grey quote bar left of the description (not on a family page)
     NAME_BASE = @crc:victoryroaddeluxe_area_pill05@,
     BADGE_SLOT = @crc:area_base01_atl@,          -- area_base01_atl (the badge's texture slot)
@@ -126,8 +126,8 @@ do
     TAB = @crc:cmn06_20_list_tab_item@,                 -- cmn06_20_list_tab_item
     LIST_COUNT = VRFW.equip_grid.C.LIST_COUNT,          -- the list layer's item count
     PAGE_GUIDE = @crc:team00_40_change_page_guide@,          -- team00_40_change_page_guide
-    AURA_WIN = {[0] = 2651268807 --[[keshin]], 395833588 --[[keshin armed]], @crc:team00_30_aura_mixi_max_detail_info@ --[[mixi max]],
-      576015315 --[[soul]], 3635526425 --[[kizuna trans]], 1305553269 --[[awakening power]], 3131422953 --[[mode change]]},
+    AURA_WIN = {[0] = @crc:team00_30_aura_keshin_detail_info@ --[[keshin]], @crc:team00_30_aura_keshin_armed_detail_info@ --[[keshin armed]], @crc:team00_30_aura_mixi_max_detail_info@ --[[mixi max]],
+      @crc:team00_30_aura_soul_detail_info@ --[[soul]], @crc:team00_30_aura_kizuna_trans_detail_info@ --[[kizuna trans]], @crc:team00_30_aura_awakening_power_detail_info@ --[[awakening power]], @crc:team00_30_aura_mode_change_detail_info@ --[[mode change]]},
     F_SORT = @crc:sort@,              -- OnFunction: the sort window
     F_FILTER = @crc:filter@,            -- OnFunction: the filter window
     pending = false,

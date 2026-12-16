@@ -1,4 +1,5 @@
--- VRFW pick overlay: the technique card and the item icons drawn over the pick window (docs/framework/level-picker.md §7).
+-- VRFW pick overlay: the technique card, the item icons and the choice tiles drawn over the pick window
+-- (docs/framework/level-picker.md §7).
 -- A pick message that starts with an overlay line (130_pick_window.lua strips it) asks for the technique card on its
 -- card line: the retail move plate (layer vrfw_pick_card) filled by the retail fill (VRFW.ui_plates.move_plate.row) with
 -- the move, the chara and the grade the message reaches, so element plate, category icon, name and AT/DF label with the
@@ -11,24 +12,37 @@
 -- size, priority and the text label's own
 -- geometry are VRFW's options.toml [config.pick_overlay]. When a layer or the layout is missing the window keeps its
 -- text: 130_pick_window.lua then writes the card line and the item names itself. No engine call at load time.
--- The three layers open and close with the window (their layer group, pick_overlay.toml) and are hidden at their setup
+-- The choice tiles (fields tile1..tileN, cubes1..cubesN, tile_at, tile_line, tile_lines, tile_keys:
+-- VRFW.question.tiles_line) are a row of the game's move plate ends (sprite tile_sprite), each with its number and, under
+-- it, its tension squares (cube_sprite, one row), the shown choice in the game's focus frame (focus_sprite);
+-- with tile_keys the L1 / R1 glyphs stand left and right of the row. The sprites are VRFW's own of the move plate's
+-- atlas (Features/MenuEngine/Images/vrfw_pick_tiles/image.toml), which the window's technique card already loads.
+-- Layers vrfw_pick_tile (the plates, then the frame), vrfw_pick_cube (cube_count squares per tile) and
+-- vrfw_pick_tile_text (the numbers, then the two glyphs).
+-- The layers open and close with the window (their layer group, pick_overlay.toml) and are hidden at their setup
 -- (VRFW.paint.hidden); a pick message shows them and its end hides them again. Opened by hand, they stayed outside the
 -- window's close and could hold it closing for ever (docs/framework/paint.md §5, 2026-12-04).
 do
   local LAYER_NAME = "vrfw_pick_overlay"
   local TEXT_LAYER_NAME = "vrfw_pick_overlay_text"
   local CARD_LAYER_NAME = "vrfw_pick_card"
+  local TILE_LAYER_NAME, TILE_TEXT_LAYER_NAME, CUBE_LAYER_NAME = "vrfw_pick_tile", "vrfw_pick_tile_text", "vrfw_pick_cube"
+  local TILE_PAINT = "VRFW.pick_overlay.tile"
   local CARD_INSTANCE = 0                           -- the one instance of the card layer
-  local NODE_QUAD, MESH_QUAD = 1909474081, 312193881 -- icon_new01 / the cmn01_10 quad's mesh
+  local NODE_QUAD, MESH_QUAD = VRFW.name_ids.icon_new01, VRFW.name_ids._icon_new01 -- icon_new01 / the cmn01_10 quad's mesh
   local ITEM_ICON = VRFW.commands.SET_ITEM_ICON       -- (layer, instance, mesh, node, item): an item's own icon on a quad
   local SPRITE = VRFW.commands.SET_SPRITE             -- (layer, atlas, sprite, node, 0, instance)
   local CARD_PAINT, ICON_PAINT = "VRFW.pick_overlay.card", "VRFW.pick_overlay.icon"
   local ICON_LOAD = "VRFW.pick_overlay.icon_request"   -- the wait (VRFW.paint.loaded) before an icon is asked
   local KEYS = {"centre_x", "centre_y", "line_pitch", "card_scale", "card_dx", "card_dy", "icon_size", "icon_gap",
     "priority", "dim", "off_x", "off_y", "icon_count", "text_priority", "text_scale", "cost_gap",
-    "label_centre_x", "label_middle_y", "label_unit_px"}
+    "label_centre_x", "label_middle_y", "label_unit_px", "tile_count", "tile_w", "tile_h", "tile_gap", "tile_dy",
+    "tile_number_dy", "tile_text_scale", "tile_number_room", "focus_w", "focus_h", "cube_count", "cube_size", "cube_gap",
+    "cube_dy", "key_gap", "key_scale"}
+  local NAMES = {"label_node", "tile_atlas", "tile_sprite", "focus_sprite", "cube_sprite", "key_left", "key_right"}
 
-  -- diag_said: the card fill's line of this open is written; icons[slot]: the item whose icon quad `slot` holds
+  -- diag_said: the card fill's line of this open is written; icons[slot]: the item whose icon quad `slot` holds; tiles:
+  -- the tile row drawn (its line, keys, values and squares; nil = none yet)
   local state = {opened = false, shown = nil, layout = nil, ok = nil, diag_said = false, icons = {}}
   local log = nil
 
@@ -54,10 +68,12 @@ do
         return nil
       end
     end
-    layout.label_node = config_value("label_node")
-    if type(layout.label_node) ~= "string" then
-      warn("options.toml [config.pick_overlay] has no label_node: no overlay")
-      return nil
+    for _, key in ipairs(NAMES) do
+      layout[key] = config_value(key)
+      if type(layout[key]) ~= "string" then
+        warn("options.toml [config.pick_overlay] has no text", key, ": no overlay")
+        return nil
+      end
     end
     layout.label_node = command(layout.label_node)
     layout.label_meshes = {}
@@ -69,13 +85,13 @@ do
     return layout
   end
 
-  VRFW.paint.hidden({LAYER_NAME, TEXT_LAYER_NAME, CARD_LAYER_NAME})
+  VRFW.paint.hidden({LAYER_NAME, TEXT_LAYER_NAME, CARD_LAYER_NAME, TILE_LAYER_NAME, TILE_TEXT_LAYER_NAME, CUBE_LAYER_NAME})
 
   local overlay = {}
   --- VRFW.pick_overlay: the technique card and the item icons over a pick window.
   VRFW.pick_overlay = overlay
 
-  --- VRFW.pick_overlay.available(): whether the three layers are in this window, the move plate helper is loaded and the layout is declared.
+  --- VRFW.pick_overlay.available(): whether the overlay's layers are in this window, the move plate helper is loaded and the layout is declared.
   function overlay.available()
     if state.ok == nil then
       state.layout = read_layout()
@@ -83,11 +99,14 @@ do
       local quads = VRFW.host.menu_command(exist, command(LAYER_NAME))
       local texts = VRFW.host.menu_command(exist, command(TEXT_LAYER_NAME))
       local card = VRFW.host.menu_command(exist, command(CARD_LAYER_NAME))
+      local tiles = VRFW.host.menu_command(exist, command(TILE_LAYER_NAME)) == true
+        and VRFW.host.menu_command(exist, command(TILE_TEXT_LAYER_NAME)) == true
+        and VRFW.host.menu_command(exist, command(CUBE_LAYER_NAME)) == true
       local plate = type(VRFW.ui_plates) == "table" and type(VRFW.ui_plates.move_plate) == "table"
-      state.ok = state.layout ~= nil and quads == true and texts == true and card == true and plate
+      state.ok = state.layout ~= nil and quads == true and texts == true and card == true and tiles and plate
       if not state.ok then
         warn("overlay not available: layout", state.layout ~= nil, "layer", tostring(quads), "text layer", tostring(texts),
-          "card layer", tostring(card), "move plate", tostring(plate))
+          "card layer", tostring(card), "tile layers", tostring(tiles), "move plate", tostring(plate))
       end
     end
     return state.ok
@@ -116,23 +135,25 @@ do
     VRFW.screen_kit.tint(layer, index, factor, factor, factor)
   end
 
-  -- Writes `text` on text instance `index` (its plates hidden) and answers its drawn width in screen px.
-  local function write(index, text)
-    local L, layer = state.layout, command(TEXT_LAYER_NAME)
+  -- Writes `text` on instance `index` of a label layer (the cost texts' by default; its plates hidden) and answers its
+  -- drawn width in screen px at `scale` (the cost texts' text_scale by default).
+  local function write(index, text, layer, scale)
+    local L = state.layout
+    layer, scale = layer or command(TEXT_LAYER_NAME), scale or L.text_scale
     for _, mesh in ipairs(L.label_meshes) do
       VRFW.host.menu_command(command("CMND_SET_MESH_VISIBLE"), layer, mesh, false, index)
     end
     VRFW.host.menu_command(command("CMND_SET_MENU_TEXT_STRING"), layer, L.label_node, text, index)
     local width = VRFW.text_fold.measure(layer, index, L.label_node, text)
-    return (width or VRFW.text_fold.units(text) * L.label_unit_px) * L.text_scale
+    return (width or VRFW.text_fold.units(text) * L.label_unit_px) * scale
   end
 
   -- Puts text instance `index`, `width` px wide (write's answer), with its drawn left edge at x, centred on the line y
   -- (screen px, y down). The label's style centres its text in the text node, so the node's centre goes to the text's
   -- centre: the left edge then follows the measured text for any length and language.
-  local function put_text(index, x, y, width)
-    local L, layer = state.layout, command(TEXT_LAYER_NAME)
-    local scale = L.text_scale
+  local function put_text(index, x, y, width, layer, scale)
+    local L = state.layout
+    layer, scale = layer or command(TEXT_LAYER_NAME), scale or L.text_scale
     VRFW.host.menu_command(command("CMND_SET_DRAW_PRIORITY"), layer, index, L.text_priority, true)
     VRFW.host.menu_command(command("CMND_SET_LAYER_LOCAL_SCALE"), layer, scale, scale, 1, index)
     VRFW.host.menu_command(command("CMND_SET_LAYER_LOCAL_POS"), layer, x + width / 2 - L.label_centre_x * scale,
@@ -292,6 +313,118 @@ do
     end
   end
 
+  -- Instance `index` of `layer` showing sprite `sprite` of the tile atlas, centred on (x, y), w x h px, at draw
+  -- priority `priority` (the overlay's by default).
+  local function tile_quad(layer, index, sprite, x, y, w, h, priority)
+    local L = state.layout
+    VRFW.paint.on(layer, index, TILE_PAINT, function()
+      VRFW.host.menu_command(SPRITE, layer, command(L.tile_atlas), command(sprite), NODE_QUAD, 0, index)
+      place(layer, index, x, y, w, h)
+      if priority ~= nil then
+        VRFW.host.menu_command(command("CMND_SET_DRAW_PRIORITY"), layer, index, priority, true)
+      end
+    end)
+  end
+
+  -- The tile values of the message's fields (tile1, tile2 … up to tile_count), in order.
+  local function tile_values(fields)
+    local values = {}
+    for index = 1, state.layout.tile_count do
+      local value = fields["tile" .. index]
+      if value == nil then
+        break
+      end
+      values[index] = value
+    end
+    return values
+  end
+
+  -- The tension squares of tile `index` (cubes of them; at most cube_count) under the tile centred on (x, y): one row,
+  -- centred, cube_dy below the tile; squares and gaps shrink together when the row is wider than the tile.
+  local function draw_cubes(index, x, y, cubes)
+    local L, layer = state.layout, command(CUBE_LAYER_NAME)
+    if cubes > L.cube_count then
+      warn("tile", index, "has", cubes, "tension squares, over cube_count", L.cube_count, ": the first", L.cube_count, "drawn")
+      cubes = L.cube_count
+    end
+    local fit = math.min(1, L.tile_w / math.max(1, cubes * L.cube_size + (cubes - 1) * L.cube_gap))
+    local size, pitch = L.cube_size * fit, (L.cube_size + L.cube_gap) * fit
+    for cube = 1, L.cube_count do
+      local slot = (index - 1) * L.cube_count + cube - 1
+      if cube <= cubes then
+        local cx = x + (cube - (cubes + 1) / 2) * pitch
+        local cy = y + L.tile_h / 2 + L.cube_dy + size / 2
+        tile_quad(layer, slot, L.cube_sprite, cx, cy, size, size)
+      else
+        unpaint(layer, slot, TILE_PAINT)
+      end
+    end
+  end
+
+  -- Glyph `index` of the tile text layer (after the numbers) showing `text` with its centre at (x, y), or hidden.
+  local function draw_key(index, text, x, y)
+    local L, texts = state.layout, command(TILE_TEXT_LAYER_NAME)
+    if text == nil then
+      hide(texts, index)
+      return
+    end
+    local width = write(index, text, texts, L.key_scale)
+    put_text(index, x - width / 2, y, width, texts, L.key_scale)
+  end
+
+  -- The choice tiles centred on line y: per tile its plate, its number and its tension squares, the shown choice
+  -- (tile_at) in the focus frame, the L1 / R1 glyphs beside the row with tile_keys. A message whose row is the one drawn
+  -- (only the shown choice moved: an L1 / R1 step) moves the frame alone.
+  local function draw_tiles(fields, y)
+    local L = state.layout
+    local quads, texts = command(TILE_LAYER_NAME), command(TILE_TEXT_LAYER_NAME)
+    local values = tile_values(fields)
+    local focus = L.tile_count
+    local row_w = #values * L.tile_w + (#values - 1) * L.tile_gap
+    local first_x = L.centre_x - row_w / 2 + L.tile_w / 2
+    y = y + L.tile_dy
+    local function x_of(index)
+      return first_x + (index - 1) * (L.tile_w + L.tile_gap)
+    end
+    unpaint(quads, focus, TILE_PAINT)
+    if values[fields.tile_at or 0] ~= nil then
+      tile_quad(quads, focus, L.focus_sprite, x_of(fields.tile_at), y, L.focus_w, L.focus_h, L.text_priority)
+    end
+    local row = {y, fields.tile_keys or 0}
+    for index, value in ipairs(values) do
+      row[#row + 1] = value .. "x" .. (fields["cubes" .. index] or 0)
+    end
+    row = table.concat(row, ";")
+    if state.tiles == row then
+      return
+    end
+    state.tiles = row
+    for index = 1, L.tile_count do
+      local label = index - 1
+      local value = values[index]
+      if value ~= nil then
+        local x = x_of(index)
+        tile_quad(quads, label, L.tile_sprite, x, y, L.tile_w, L.tile_h)
+        -- the number inside the tile: at tile_text_scale, smaller when it is wider than the tile's tile_number_room
+        local width = write(label, tostring(value), texts, L.tile_text_scale)
+        local scale = L.tile_text_scale * math.min(1, L.tile_w * L.tile_number_room / math.max(1, width))
+        if scale < L.tile_text_scale then
+          width = write(label, tostring(value), texts, scale)
+        end
+        put_text(label, x - width / 2, y - L.tile_number_dy, width, texts, scale)
+        draw_cubes(index, x, y, fields["cubes" .. index] or 0)
+      else
+        unpaint(quads, label, TILE_PAINT)
+        hide(texts, label)
+        draw_cubes(index, 0, 0, 0)
+      end
+    end
+    local keys = fields.tile_keys == 1 and #values > 0
+    local key_x = row_w / 2 + L.key_gap
+    draw_key(L.tile_count, keys and L.key_left or nil, L.centre_x - key_x, y)
+    draw_key(L.tile_count + 1, keys and L.key_right or nil, L.centre_x + key_x, y)
+  end
+
   local function draw(fields, text, written)
     local L = state.layout
     local lines = lines_of(text)
@@ -313,6 +446,8 @@ do
     end
     local cost_line, costs = cost_row_of(written_lines)
     draw_costs(fields, cost_line ~= nil and line_y(cost_line) or 0, costs)
+    local first, count = fields.tile_line or 1, fields.tile_lines or 1
+    draw_tiles(fields, (line_y(first) + line_y(first + count - 1)) / 2)
     say_once(card_result)
   end
 
@@ -324,6 +459,15 @@ do
       hide(text_layer, index)
     end
     hide(card_layer, CARD_INSTANCE)
+    for index = 0, state.layout.tile_count do
+      hide(command(TILE_LAYER_NAME), index)
+    end
+    for index = 0, state.layout.tile_count + 1 do
+      hide(command(TILE_TEXT_LAYER_NAME), index)
+    end
+    for index = 0, state.layout.tile_count * state.layout.cube_count - 1 do
+      hide(command(CUBE_LAYER_NAME), index)
+    end
   end
 
   local function open_all()
@@ -338,10 +482,16 @@ do
         VRFW.paint.unload(command(LAYER_NAME), index, ICON_LOAD)
       end
       VRFW.paint.off(command(CARD_LAYER_NAME), CARD_INSTANCE, CARD_PAINT)
+      for index = 0, state.layout.tile_count do
+        VRFW.paint.off(command(TILE_LAYER_NAME), index, TILE_PAINT)
+      end
+      for index = 0, state.layout.tile_count * state.layout.cube_count - 1 do
+        VRFW.paint.off(command(CUBE_LAYER_NAME), index, TILE_PAINT)
+      end
       hide_all()
       follow_badges()
     end
-    state.opened, state.shown, state.diag_said, state.icons = false, nil, false, {}
+    state.opened, state.shown, state.diag_said, state.icons, state.tiles = false, nil, false, {}, nil
   end
 
   -- frame-calls: reads only the pick window's Lua state each frame; it shows, draws or hides the layers only when the
@@ -350,12 +500,13 @@ do
     return function(...)
       local r = table.pack(step(...))
       if type(VRFW.question.pick_view) == "function" then
-        local fields, text, written = VRFW.question.pick_view()
+        local fields, text, written, shown = VRFW.question.pick_view()
         if fields ~= nil and overlay.available() then
           if not state.opened then
             open_all()
           end
-          local key = written or text
+          -- the messages of one window may share a text and differ only in their overlay (the choice tiles' tile_at)
+          local key = tostring(shown) .. "\n" .. (written or text)
           if state.shown ~= key then
             local ok, err = pcall(draw, fields, text, written)
             state.shown = key

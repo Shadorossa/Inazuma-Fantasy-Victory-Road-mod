@@ -645,8 +645,8 @@ local function LoadPage()
       rarity = tonumber(e[8]) or 0, dress_team = tonumber(e[9]) or 0, teams = {}, hidden = e[11] == true,
       buyable = e[12] ~= false, owner = tonumber(e[13]) or 0, staff = e[14] ~= "" and e[14] or nil,
       crest = tonumber(e[15]) or 0 }
-    for _, t in ipairs(type(e[10]) == "table" and e[10] or {}) do
-      S.rows[k].teams[#S.rows[k].teams + 1] = { tonumber(t[1]) or 0, tostring(t[2] or "") }
+    for _, tag in ipairs(type(e[10]) == "table" and e[10] or {}) do
+      S.rows[k].teams[#S.rows[k].teams + 1] = { tonumber(tag[1]) or 0, tostring(tag[2] or "") }
     end
     S.rows[k].lock = S.rows[k].hidden
     S.rows[k].extra = S.rows[k].lock and LockExtra() or nil
@@ -814,6 +814,15 @@ end
 local function RowAt(k)
   local col, row = math.floor((k - 1) / P.rows), (k - 1) % P.rows
   return P.x + 14 + col * (P.col_w + P.col_gap), P.top + row * (P.row_h + P.row_gap), P.col_w - 14
+end
+
+--- Advanced: Where the players' grid stands on screen: left, top, width, height of its rows (px of the 1920x1080 screen,
+--- y down), from its first row to its last. A guide stop's `find` (docs/framework/guide.md): BasicQOL.album.grid_place,
+--- set in OnInit, as this chunk runs before the mod's table exists.
+local function GridPlace()
+  local left, top = RowAt(1)
+  local last_x, last_y, last_w = RowAt(PER_PAGE)
+  return left, top, last_x + last_w - left, last_y + P.row_h - top
 end
 
 -- the centre of row k's mini-face
@@ -1044,9 +1053,30 @@ local function FilterReopenPlate()
   S.dirty = true
 end
 
+-- The keys that close the filter window (Back, the right click) are the page's Back too: one still held when the
+-- window closes is no Back for the page (install152: the right click that closed the window closed the album).
+local BACK_KEYS = { "CMD_BACK", "CMD_MOUSE_RIGHT_CLICK" }
+local function BackHeld()
+  for _, key in ipairs(BACK_KEYS) do
+    if VRFW.input_news.down(VRFW.crc32(key)) then return true end
+  end
+  return false
+end
+
+-- S.back_latch: "held" from the filter window's close while a Back key is down, "free" for one Step after it is
+-- up (its Back may come in that frame, before or after the Step), then nil
+local function BackLatchStep()
+  if S.back_latch == "free" then
+    S.back_latch = nil
+  elseif S.back_latch == "held" and not BackHeld() then
+    S.back_latch = "free"
+  end
+end
+
 -- the window closed: its filter (nil when the player backed out) goes on the album's lists
 local function FilterClosed(params)
   S.filter_up = false
+  S.back_latch = BackHeld() and "held" or "free"
   if params ~= nil then
     S.filter_params = params
     -- a filter every revealed player passes is no filter (the button shows no «filter on»)
@@ -1697,6 +1727,7 @@ function OnInit()
   S.search, S.before, S.hover = nil, nil, nil
   S.multi, S.marks, S.marked, S.marked_seq, S.balance, S.redraw_at = false, {}, 0, 0, 0, nil
   S.filter_up, S.filter_params, S.filter_spec = false, nil, nil
+  S.back_latch, S.leaving = nil, nil
   VRFW.chara_filter_window.receive(FILTER.OWNER)
   S.kind, S.group, S.page, S.sel, S.rows, S.zones = KIND_GAME, 1, 1, 1, {}, {}
   S.faces, S.ahead, S.faces_dirty = { of = {}, at = {}, open = {}, spot = {} }, {}, false
@@ -1714,6 +1745,8 @@ function OnInit()
   if not VRFW.menu_event.listen("BasicQOL.album_team_index", "BasicQOL.album_team_index", OnTeamIndex) then
     Log("team index feed not subscribed: a walk that waits for the index stays waiting")
   end
+  BasicQOL.album = BasicQOL.album or {}
+  BasicQOL.album.grid_place = GridPlace
   Load()
   Page.reports_up("basicqol_album_menu")   -- last: a page that never says it is up is closed by the Caseta
 end
@@ -1753,7 +1786,7 @@ end
 
 function OnFunction(a1, a2)
   local act = FN[a2] or FN[a1]
-  if act == nil or not S.ready or S.task ~= nil then return end
+  if act == nil or not S.ready or S.task ~= nil or S.leaving ~= nil then return end
   if S.sources ~= nil then
     if act == "accept" then SourcesClose() end
     return 1
@@ -1765,7 +1798,13 @@ function OnFunction(a1, a2)
 end
 
 function OnBack(a1)
+  if S.leaving ~= nil then return end
   if S.task ~= nil then return 1 end
+  if S.back_latch ~= nil then
+    S.back_latch = nil
+    Log("Back of the filter window's close: the page stays")
+    return 1
+  end
   if S.sources ~= nil then
     SourcesClose()
     return 1
@@ -1786,15 +1825,29 @@ function OnBack(a1)
     CloseTeam()
     return 1
   end
+  -- leaving: the plate's state is dropped (a plate still opening would come up and cover the closing page again,
+  -- install152) and LeaveStep closes it once it is there
   Cover(false)
-  if PlateExists() then VRFW.host.command(C.CLOSE_MENU, PLATE.MENU) end
+  S.plate, S.leaving = nil, {}
+  LeaveStep()
   pcall(Page.album_plate_release)
   Log("page closed")
+end
+
+-- While the page closes: nothing of it runs but the plate's close, asked at each menu news while the plate is there
+-- (a close asked while it still opens is not taken).
+function LeaveStep()
+  local news = VRFW.menu.presence.version()
+  if S.leaving.news ~= nil and news == S.leaving.news then return end
+  S.leaving.news = news
+  if PlateExists() then VRFW.host.command(C.CLOSE_MENU, PLATE.MENU) end
 end
 
 function Step()
   S.frame = S.frame + 1
   if not S.ready then return end
+  if S.leaving ~= nil then return LeaveStep() end
+  BackLatchStep()
   PlateStep()
   if WinsStep() then ReloadClub() end
   if S.task ~= nil then

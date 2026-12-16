@@ -138,7 +138,11 @@ end
 
 chain_once("ChangeCharaModel", function(change, ...)
   pose_log().once("wraps", "model view up: GetUseMotionName", View.wraps.GetUseMotionName, "SetMotionAdd", View.wraps.SetMotionAdd)
-  return change(...)
+  change(...)
+  -- It ran to its end (it yields while the model's files load): whoever waits for this model asks for it now.
+  if IsCompleteCharaModelSetUp() then
+    VRFW.menu_event.emit("VRFW.menu_model_built")
+  end
 end)
 
 chain_once("SetMotionAdd", function(retail_set_motion_add, motion, ...)

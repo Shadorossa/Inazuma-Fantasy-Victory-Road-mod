@@ -36,6 +36,22 @@ set = [{ parameter = "_text_cmd_back01", values = { 1 = "fs_win01" } }]
 menu = "general_window"
 add_layer = { name = "vrfw_pick_overlay_text", object = "vrfw_pick_cost_label", count = 2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
 
+# The choice tiles (140_pick_overlay.lua «tiles»), quads of the item icon quad's object with VRFW's tile sprites of the
+# move plate's atlas ([config.pick_overlay] tile_count = 8, cube_count = 10): vrfw_pick_tile holds the plate of tile i
+# (instance i) and the shown choice's focus frame (instance 8), vrfw_pick_cube the tension squares (tile i: instances
+# 10i .. 10i + 9), vrfw_pick_tile_text the numbers (instance i) and the L1 / R1 glyphs (instances 8 and 9).
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_tile", object = "vrfw_pick_overlay", count = 9, align = [1, 8], scale = 0.2, after = "vrfw_pick_overlay_text", groups = [{ group = "general_window", after = "vrfw_pick_overlay_text" }] }
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_cube", object = "vrfw_pick_overlay", count = 80, align = [1, 8], scale = 0.2, after = "vrfw_pick_tile", groups = [{ group = "general_window", after = "vrfw_pick_tile" }] }
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_tile_text", object = "vrfw_pick_cost_label", count = 10, after = "vrfw_pick_cube", groups = [{ group = "general_window", after = "vrfw_pick_cube" }] }
+
 # The technique card: the retail move plate (the skill board's and the technique lists' row) without its attach and
 # touch blocks, filled by the retail fill (VRFW.ui_plates.move_plate.row).
 [[VRFW.MenuObject]]

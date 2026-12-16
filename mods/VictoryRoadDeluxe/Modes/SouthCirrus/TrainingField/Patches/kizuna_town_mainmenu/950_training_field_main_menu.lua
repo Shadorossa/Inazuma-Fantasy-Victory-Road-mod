@@ -12,7 +12,7 @@ if type(VRFW.host) == "table" and type(VRFW.host.on) == "function" then
   local LEAVE_GUIDE = VRFW.crc32("VictoryRoadDeluxe.TrainingFieldPauseLeaveGuide")
   -- The two texture numbers are the crcs of the names icon_list_s22_on and icon_list_s22_off.
   local LEAVE_INFO = { buttonTextName = LEAVE_LABEL, explanationTextName = LEAVE_GUIDE, menuObjectName = 0,
-    listItemOnTextureName = 1528753058, listItemOffTextureName = 2257157575 }
+    listItemOnTextureName = VRFW.name_ids.icon_list_s22_on, listItemOffTextureName = VRFW.name_ids.icon_list_s22_off }
 
   local leaving = nil   -- the walk's way back to the board, resumed in Step
 

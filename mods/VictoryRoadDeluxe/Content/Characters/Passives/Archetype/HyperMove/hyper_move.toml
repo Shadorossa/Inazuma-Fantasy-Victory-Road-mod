@@ -1,0 +1,114 @@
+type = "VRFW.Character.Archetype"
+# «Hyper Move»: the team that plays with its keshin, its miximax and its armour.
+
+[[add]]
+id = "Hyper_Move"
+label = {
+  en = "Hyper Move",
+  es = "Hipertécnica",
+  fr = "Hyper technique",
+  de = "Hyper-Technik",
+  it = "Ipertecnica",
+  pt = "Hipertécnica",
+  ja = "超次元技",
+  zh_hans = "超次元技能",
+  zh_hant = "超次元技",
+}
+# each change of a player is one of these events, so it counts once
+up = [
+  { charge = "+1", on = { event = "VR.Event.Keshin_Out", by = "team" } },
+  { charge = "+1", on = { event = "VR.Event.Miximax_On", by = "team" } },
+  { charge = "+1", on = { event = "VR.Event.Goal", by = { active = "miximax" }, self = true } },
+  { charge = "+1", on = { event = "VR.Event.Armour_On", by = "team" } },
+]
+down = [
+  { charge = "-1", on = { event = "VR.Event.Duel_Lost", by = { active = "keshin" }, self = true } },
+  { charge = "-1", on = { event = "VR.Event.Miximax_Lost", by = "team" } },
+  { charge = "-2", on = { event = "VR.Event.Armour_Lost", by = "team" } },
+]
+per_level = [
+  { spirit_cost = "-3%", to = "team" },
+  { stamina_cost = "-3%", to = { active = "miximax" } },
+  { block_and_dribble_power = "+3%", to = { active = "armour" } },
+]
+rank_up_text = {
+  en = "When a player of the team calls a keshin, starts a Miximax, puts on an Armourfied Keshin or scores in Miximax.",
+  es = "Cuando un jugador del equipo saca su keshin, activa su Miximax, se pone su armadura o marca en Miximax.",
+  fr = "Quand un joueur de l'équipe invoque son keshin, active son Miximax, revêt son armure Keshin ou marque en Miximax.",
+  de = "Wenn ein Spieler der Mannschaft seinen Keshin ruft, seinen Miximax aktiviert, seine Keshin-Rüstung anlegt oder im Miximax trifft.",
+  it = "Quando un giocatore della squadra evoca il keshin, attiva il Miximax, indossa l'Armatura Keshin o segna in Miximax.",
+  pt = "Quando um jogador do time invoca o keshin, ativa o Miximax, veste a Armadura de Keshin ou marca em Miximax.",
+  ja = "味方が化身、ミキシマックス、化身アームドのどれかを発動した時、またはミキシマックス中に得点した時。",
+  zh_hans = "队友发动化身、极限合体或化身武装时，或在极限合体状态下进球时。",
+  zh_hant = "隊友發動化身、極限合體或化身武裝時，或在極限合體狀態下進球時。",
+}
+rank_down_text = {
+  en = "When a player loses a duel with his keshin out, or his Miximax or Armourfied Keshin ends (the armour counts twice).",
+  es = "Cuando un jugador pierde un duelo con su keshin fuera, o se le acaba el Miximax o la armadura (la armadura cuenta doble).",
+  fr = "Quand un joueur perd un duel avec son keshin, ou que son Miximax ou son armure Keshin prend fin (l'armure compte double).",
+  de = "Wenn ein Spieler ein Duell mit seinem Keshin verliert oder sein Miximax oder seine Keshin-Rüstung endet (die Rüstung zählt doppelt).",
+  it = "Quando un giocatore perde un duello con il keshin evocato, o finisce il suo Miximax o la sua Armatura Keshin (l'armatura vale doppio).",
+  pt = "Quando um jogador perde um duelo com o keshin invocado, ou o seu Miximax ou a sua Armadura de Keshin termina (a armadura conta em dobro).",
+  ja = "化身発動中の選手が勝負に負けた時、またはミキシマックスや化身アームドが終わった時（化身アームドは2倍）。",
+  zh_hans = "化身发动中的球员对决失败时，或极限合体、化身武装结束时（化身武装按两次计算）。",
+  zh_hant = "化身發動中的球員對決失敗時，或極限合體、化身武裝結束時（化身武裝按兩次計算）。",
+}
+description = {
+  en = "The team of keshins, Miximax and armours:\ntransform often and everything they do hits harder.",
+  es = "El equipo de los keshin, los Miximax y las armaduras:\ntransfórmate a menudo y dominarás el partido.",
+  fr = "L'équipe des keshins, des Miximax et des armures :\ntransformez-vous souvent pour dominer le match.",
+  de = "Das Team der Keshins, Miximax und Rüstungen:\nVerwandle dich oft und beherrsche das Spiel.",
+  it = "La squadra dei keshin, dei Miximax e delle armature:\ntrasformati spesso e dominerai la partita.",
+  pt = "O time dos keshins, Miximax e armaduras:\ntransforme-se sempre e domine a partida.",
+  ja = "化身、ミキシマックス、化身アームドで戦うチーム。\nどんどん変身して試合を支配しよう。",
+  zh_hans = "以化身、极限合体和化身武装作战的队伍。\n频繁变身，掌控比赛。",
+  zh_hant = "以化身、極限合體和化身武裝作戰的隊伍。\n頻繁變身，掌控比賽。",
+}
+
+[add.passive.Shot]
+effects = { shot_power = "+12%", if = { active = "keshin" } }
+icon = "icon_teambuff30"
+
+[add.passive.Tough_Keshin]
+effects = { keshin_damage_taken = "-12%" }
+icon = "icon_teambuff30"
+
+[add.passive.Strong_Keshin]
+effects = { keshin_damage_dealt = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Hyper_Move" } }
+icon = "icon_teambuff30"
+
+[add.passive.Goal_Tension]
+effects = { tension = "+20", on = "VR.Event.Goal", if = { active = "keshin" } }
+icon = "icon_teambuff38"
+
+[add.passive.Dribble]
+effects = { dribble_power = "+12%", if = { active = "miximax" } }
+icon = "icon_teambuff30"
+
+[add.passive.Recast]
+effects = { recast_time = "-12%", if = { active = "miximax" } }
+icon = "icon_teambuff18"
+
+[add.passive.Techniques]
+effects = { technique_power = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Hyper_Move" }, if = { active = "miximax" } }
+icon = "icon_teambuff30"
+
+[add.passive.Goal_Stamina]
+effects = { stamina_now = "+10%", on = "VR.Event.Goal", if = { active = "miximax" } }
+icon = "icon_teambuff18"
+
+[add.passive.Catch_And_Block]
+effects = { catch_and_block_power = "+12%", if = { active = "armour" } }
+icon = "icon_teambuff30"
+
+[add.passive.Stamina]
+effects = { stamina_cost = "-12%", if = { active = "armour" } }
+icon = "icon_teambuff18"
+
+[add.passive.Physical]
+effects = { physical = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Hyper_Move" }, if = { active = "armour" } }
+icon = "icon_teambuff30"
+
+[add.passive.Tension]
+effects = { tension = "+12", on = "VR.Event.Armour_On" }
+icon = "icon_teambuff38"

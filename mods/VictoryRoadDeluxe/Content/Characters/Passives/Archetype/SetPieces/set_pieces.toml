@@ -1,0 +1,92 @@
+type = "VRFW.Character.Archetype"
+# «Balón parado»: the team of the corner kicks and the free kicks.
+
+[[add]]
+id = "Set_Pieces"
+label = {
+  en = "Set Pieces",
+  es = "Balón parado",
+  fr = "Coups de pied arrêtés",
+  de = "Standards",
+  it = "Palle inattive",
+  pt = "Bola parada",
+  ja = "セットプレー",
+  zh_hans = "定位球",
+  zh_hant = "定位球",
+}
+description = {
+  en = "Every dead ball is a chance: win corners and free kicks\nand finish them with a shot.",
+  es = "Cada balón parado es una ocasión: consigue córners y faltas\ny remátalos con un tiro.",
+  fr = "Chaque coup de pied arrêté est une occasion :\nobtenez corners et coups francs, puis tirez.",
+  de = "Jeder ruhende Ball ist eine Chance: Hol Ecken und Freistöße\nund schließe sie mit einem Schuss ab.",
+  it = "Ogni palla inattiva è un'occasione: conquista angoli e punizioni\ne concludi con un tiro.",
+  pt = "Cada bola parada é uma chance: consiga escanteios e faltas\ne finalize com um chute.",
+  ja = "セットプレーで点をとるチーム。\nコーナーキックやフリーキックからシュートを決めよう。",
+  zh_hans = "擅长定位球的队伍。\n争取角球和任意球，再以射门终结。",
+  zh_hant = "擅長定位球的隊伍。\n爭取角球和自由球，再以射門終結。",
+}
+up = { charge = "+2", on = [{ event = "VR.Event.Corner_Taken", by = "team", step = 1 }, { event = "VR.Event.Free_Kick_Taken", by = "team", step = 1 }] }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 40 } }
+per_level = { shot_power = "+5%", on = [{ event = "VR.Event.Corner_Taken", by = "team", step = 1 }, { event = "VR.Event.Free_Kick_Taken", by = "team", step = 1 }], stack = { max = 1, seconds = 15 }, to = "team" }
+
+[add.passive.Cheap_Techniques]
+effects = { tension_cost = "-12%", on = [{ event = "VR.Event.Corner_Taken", by = "team", step = 1 }, { event = "VR.Event.Free_Kick_Taken", by = "team", step = 1 }], stack = { max = 1, seconds = 15 } }
+icon = "icon_teambuff38"
+text = {
+  en = "On a corner or free kick of the team:\\ntension cost [CPASSIVE01]-12%[C] for 15 s",
+  es = "En un córner o tiro libre a favor:\\ncoste de tensión [CPASSIVE01]-12 %[C] durante 15 s",
+  fr = "Sur un corner ou un coup franc de l'équipe :\\ncoût de tension [CPASSIVE01]-12 %[C] pendant 15 s",
+  de = "Bei eigener Ecke oder eigenem Freistoß:\\nSpannungskosten [CPASSIVE01]-12 %[C] für 15 s",
+  it = "Su un angolo o una punizione a favore:\\ncosto tensione [CPASSIVE01]-12%[C] per 15 s",
+  pt = "Em um escanteio ou tiro livre a favor:\\ncusto de tensão [CPASSIVE01]-12%[C] por 15 s",
+  ja = "味方のコーナーキックかフリーキックで\\n15秒間テンション消費[CPASSIVE01]-12％[C]",
+  zh_hans = "我方角球或任意球时：\\n士气消耗[CPASSIVE01]-12%[C]，持续15秒",
+  zh_hant = "我方角球或自由球時：\\n士氣消耗[CPASSIVE01]-12%[C]，持續15秒",
+}
+
+[add.passive.Tension]
+effects = { tension = "+16", on = [{ event = "VR.Event.Corner_Taken", by = "team", step = 1 }, { event = "VR.Event.Free_Kick_Taken", by = "team", step = 1 }] }
+icon = "icon_teambuff38"
+adds_up = false
+text = {
+  en = "On a corner or free kick of the team:\\nteam tension [CPASSIVE01]+16[C]",
+  es = "En un córner o tiro libre a favor:\\ntensión del equipo [CPASSIVE01]+16[C]",
+  fr = "Sur un corner ou un coup franc de l'équipe :\\ntension de l'équipe [CPASSIVE01]+16[C]",
+  de = "Bei eigener Ecke oder eigenem Freistoß:\\nSpannung des Teams [CPASSIVE01]+16[C]",
+  it = "Su un angolo o una punizione a favore:\\ntensione della squadra [CPASSIVE01]+16[C]",
+  pt = "Em um escanteio ou tiro livre a favor:\\ntensão do time [CPASSIVE01]+16[C]",
+  ja = "味方のコーナーキックかフリーキックで\\nチームのテンション[CPASSIVE01]+16[C]",
+  zh_hans = "我方角球或任意球时：\\n我方的士气[CPASSIVE01]+16[C]",
+  zh_hant = "我方角球或自由球時：\\n我方的士氣[CPASSIVE01]+16[C]",
+}
+
+[add.passive.Focus]
+effects = { focus_value = "+3%", on = [{ event = "VR.Event.Corner_Taken", by = "team", step = 1 }, { event = "VR.Event.Free_Kick_Taken", by = "team", step = 1 }], stack = { max = 1, seconds = 15 }, per = { archetype = "VictoryRoadDeluxe.Archetype.Set_Pieces" } }
+icon = "icon_teambuff30"
+text = {
+  en = "On a corner or free kick of the team, for each rank:\\nFocus Value [CPASSIVE01]+3%[C] for 15 s",
+  es = "En un córner o tiro libre a favor, por cada rango:\\nvalor de foco [CPASSIVE01]+3 %[C] durante 15 s",
+  fr = "Sur un corner ou un coup franc de l'équipe, par rang :\\nvaleur d'affrontement [CPASSIVE01]+3 %[C] pendant 15 s",
+  de = "Bei eigener Ecke oder eigenem Freistoß, pro Rang:\\nFokuswert [CPASSIVE01]+3 %[C] für 15 s",
+  it = "Su un angolo o una punizione a favore, per ogni grado:\\nvalore Scontro mirato [CPASSIVE01]+3%[C] per 15 s",
+  pt = "Em um escanteio ou tiro livre a favor, por nível:\\nvalor de Choque [CPASSIVE01]+3%[C] por 15 s",
+  ja = "味方のコーナーキックかフリーキックで、ランクごとに\\n15秒間フォーカス値[CPASSIVE01]+3％[C]",
+  zh_hans = "我方角球或任意球时，每级：\\n集中值[CPASSIVE01]+3%[C]，持续15秒",
+  zh_hant = "我方角球或自由球時，每級：\\n集中值[CPASSIVE01]+3%[C]，持續15秒",
+}
+
+[add.passive.Defenders_Shot]
+effects = { shot_power = "+20%", on = { event = "VR.Event.Corner_Taken", by = "team" }, stack = { max = 1, seconds = 15 }, to = "df" }
+icon = "icon_teambuff30"
+max_percent = 60
+text = {
+  en = "On a corner of the team:\\ndefenders' shot power [CPASSIVE01]+20%[C] for 15 s",
+  es = "En un córner a favor:\\npoder de tiro de los defensas [CPASSIVE01]+20 %[C] durante 15 s",
+  fr = "Sur un corner de l'équipe :\\npuissance de tir des défenseurs [CPASSIVE01]+20 %[C] pendant 15 s",
+  de = "Bei einer eigenen Ecke:\\nSchussstärke der Verteidiger [CPASSIVE01]+20 %[C] für 15 s",
+  it = "Su un angolo a favore:\\npotenza di tiro dei difensori [CPASSIVE01]+20%[C] per 15 s",
+  pt = "Em um escanteio a favor:\\npoder de chute dos zagueiros [CPASSIVE01]+20%[C] por 15 s",
+  ja = "味方のコーナーキックで\\n15秒間DFのシュート威力[CPASSIVE01]+20％[C]",
+  zh_hans = "我方角球时：\\n后卫射门威力[CPASSIVE01]+20%[C]，持续15秒",
+  zh_hant = "我方角球時：\\n後衛射門威力[CPASSIVE01]+20%[C]，持續15秒",
+}

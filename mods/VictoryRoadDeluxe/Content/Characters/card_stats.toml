@@ -1,0 +1,53 @@
+type = "VRFW.Card.Field"
+# The three stats every player has besides the game's seven, as the player page and the training show them: the ModManager
+# reads them from here. Their values stand in each player's file (`stats = { ..., stamina = 184, luck = 120 }`); a
+# player without luck or freedom (every one of this mod's has the rule's) gets it as the game works it out (VRFW.character.stats,
+# Features/Training/Scripts/lib/training_rules.lua). Every new player must have his stamina: `vrfw check` says who has none.
+
+# the PE: the player's stamina for one match (Features/StaminaPoints)
+[[VRFW.CardStat]]
+id = "stamina"
+stat = "stamina"
+label = {
+  en = "PE",
+  es = "PE",
+}
+help = {
+  en = "The player's stamina for a match, at level 200: with more, he tires later.",
+  es = "El aguante del jugador en el partido, a nivel 200: con más, tarda más en cansarse.",
+}
+match_stat = false
+growth = "normal"
+required = true
+
+[[VRFW.CardStat]]
+id = "luck"
+stat = "luck"
+label = {
+  en = "Luck",
+  es = "Suerte",
+}
+help = {
+  en = "More luck, more critical catches and critical techniques in a match.",
+  es = "Con más suerte, más paradas críticas y más supertécnicas críticas en el partido.",
+}
+icon = "Features/Training/Images/victoryroaddeluxe_stat_icon_luck.png"
+derive = "mean"
+derive_from = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"]
+
+# the free points the player trains with
+[[VRFW.CardStat]]
+id = "freedom"
+stat = "freedom"
+label = {
+  en = "Freedom",
+  es = "Libertad",
+}
+help = {
+  en = "The points the player trains with.",
+  es = "Los puntos con los que entrena el jugador.",
+}
+match_stat = false
+derive = "rest"
+derive_from = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"]
+rule = "training.freedom"

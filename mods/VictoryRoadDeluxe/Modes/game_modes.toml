@@ -666,7 +666,7 @@ order = 20
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_career_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.unlock]
-locked_until = "0.5.0"
+locked_until = "1.0.0"
 reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]
@@ -702,7 +702,7 @@ description = {
   zh_hant = "用你的出場隊伍擊敗一連串 200 級的傳奇隊伍，比賽中瘋狂事件會不斷改變規則。",
 }
 
-# 0.6.0 (owner 2026-11-28: Crazy Rules instead of the mystery card)
+# Crazy Rules, which ships in 1.0.0
 [[add.entry]]
 host = "VictoryRoadDeluxe.minigames"
 order = 30
@@ -747,8 +747,7 @@ description = {
   zh_hant = "攀登重現一段故事的三層高塔，每座塔都有自己的明星。通過最後一層即可解鎖明星的特別版本。",
 }
 
-# after Career Mode (owner 2026-11-28: 0.5.5, swapped with Super Victory Road). the real `karma_tower` mode (Modes/KarmaTower) replaces this
-# teaser when it ships: drop this file then
+# after Career Mode: the Karma Tower. the real `karma_tower` mode (Modes/KarmaTower) replaces this teaser when it ships, in 1.0.0
 [[add.entry]]
 host = "VictoryRoadDeluxe.experience"
 order = 30
@@ -763,7 +762,7 @@ reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
-# The InaRogue placeholder card of the «Game modes» scene's Experience tab (owner 2026-12-02: the «???» card is InaRogue, arriving in 0.8.0). It is locked
+# The InaRogue placeholder card of the «Game modes» scene's Experience tab (owner 2026-12-02: the «???» card is InaRogue; it ships in 1.0.0). It is locked
 # ([add.unlock] locked_until) with the update's name as its lock line, so the card shows a padlock and cannot be entered: no mode code is behind
 # it. Where the mode ships (its folder Modes/InaRogue is there), its own card takes this place (`replaces`).
 
@@ -838,8 +837,8 @@ description = {
   zh_hant = "依次擊敗一個關卡的所有對手，再擊敗首領。輸一場就從頭開始。完成任務可獲得挑戰代幣。",
 }
 
-# the Minigames tab's first card (order 10 is left to an add-on's card, the Victorydle mod's) (owner 2026-12-03: 0.4.X,
-# swapped with the Tower of Karma; tab 2026-12-03)
+# the Minigames tab's first card (order 10 is left to an add-on's card, the Victorydle mod's): Super Victory Road, which
+# ships in 1.0.0
 [[add.entry]]
 host = "VictoryRoadDeluxe.minigames"
 order = 20

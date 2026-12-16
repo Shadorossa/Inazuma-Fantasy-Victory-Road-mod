@@ -14,9 +14,9 @@ function VictoryRoadDeluxe.player_page_part_moves(E)
   G.BADGE = {36, 46}
   G.BADGE_X, G.BADGE_CY = 1004, 25
   G.PLATE_DX, G.PLATE_DX2 = 52, 385
-  G.M_BADGE = {4182803106 --[[_cmd_slot01]], 1616499480 --[[_cmd_slot02]], 392094606 --[[_cmd_slot03]]}
-  G.SK_AT_DMY = 365666709 --[[_num_at_cmd_dmy01]]
-  G.GRAPH_NUM = 732343773                -- soccer11_06_p1_formation_status_graph_param_num
+  G.M_BADGE = {VRFW.name_ids._cmd_slot01, VRFW.name_ids._cmd_slot02, VRFW.name_ids._cmd_slot03}
+  G.SK_AT_DMY = VRFW.name_ids._num_at_cmd_dmy01
+  G.GRAPH_NUM = VRFW.name_ids.soccer11_06_p1_formation_status_graph_param_num
   function G.moves_layout(status, rows)
     for k = 1, 3 do
       -- Places the badge.
@@ -115,7 +115,7 @@ function VictoryRoadDeluxe.player_page_part_moves(E)
   end
 
   -- On this page (instance 2r = left plate, 2r + 1 = right plate) LEFT / RIGHT = the other plate of the row, UP
-  G.NAV = {FOCUS_MARK = 1778826357 --[[CMND_LAYER_SET_FOCUS]], FOCUS_SET = VRFW.commands.FOCUS_MOVE, PLAY_ANIME = 3781155141 --[[CMND_PLAY_ANIME_TYPE]], FOCUS_ANIME = 2734777837 --[[Focus]],
+  G.NAV = {FOCUS_MARK = VRFW.commands.LAYER_SET_FOCUS, FOCUS_SET = VRFW.commands.FOCUS_MOVE, PLAY_ANIME = VRFW.commands.PLAY_ANIME_TYPE, FOCUS_ANIME = VRFW.name_ids.Focus,
     ANIME_KIND = 973515837 --[[button]], ZONE = 855005857 --[[CMND_END_BLY_DETAIL_TITLE]], GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL, SOUND = 1917805374 --[[CMND_SND_PLAY_SE]], CURSOR_SOUND = 2500047763 --[[sy0005]],
     GHOST_FRAMES = 3, COLUMNS = 2, ROWS = 3,
     DIRECTION_TOKENS = {[3483715641] = "up", [906909014] = "up", [49409691] = "down", [2207386753] = "down",

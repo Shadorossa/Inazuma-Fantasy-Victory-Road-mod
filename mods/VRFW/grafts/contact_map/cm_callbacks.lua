@@ -38,8 +38,9 @@ function OnInit()
   end
   focus = {list = 1, zones = 1, grid = 1, network = 1, shop = 1}
   -- Reads the body types the model's pose has (the framework reads menu_chara_model_pose_config).
+  local SHOP_POSE = 2328706751   -- the retail shop's model pose
   local bodies = nil
-  local list = Call(@crc:CMND_VRFW_MODEL_POSE_BODIES@, 2328706751 --[[the retail shop pose]])
+  local list = Call(@crc:CMND_VRFW_MODEL_POSE_BODIES@, SHOP_POSE)
   if type(list) == "table" and #list > 0 then
     bodies = {}
     for _, b in ipairs(list) do
@@ -53,13 +54,13 @@ function OnInit()
     if type(team) ~= "number" or team == 0 then
       return nil
     end
-    local okc, cnt = funcLuaCommand(2151743654, team, 8)
+    local okc, cnt = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 8)
     for m = 0, ((okc and type(cnt) == "number") and cnt or 0) - 1 do
-      local okp, param = funcLuaCommand(34355761, team, m, 0)
+      local okp, param = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 0)
       if okp and Int(param) == Int(pid) then
-        local _, slot = funcLuaCommand(34355761, team, m, 7)
+        local _, slot = funcLuaCommand(VRFW.commands.TEAM_MEMBER, team, m, 7)
         if type(slot) == "number" and slot < 16 then
-          local _, uni = funcLuaCommand(2151743654, team, 4)
+          local _, uni = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 4)
           if type(uni) == "number" and uni ~= 0 then
             return uni
           end
@@ -81,10 +82,10 @@ function OnInit()
     end
     return u, f
   end
-  Model = VRFW.chara_model.new(L_MODEL, {kit = Kit, shadow = L_SHADOW, log = Log, pose = 2328706751, bodies = bodies})
+  Model = VRFW.chara_model.new(L_MODEL, {kit = Kit, shadow = L_SHADOW, log = Log, pose = SHOP_POSE, bodies = bodies})
   -- (RS turned the 3D player)
   function Model.no_turn()
-    pcall(funcLuaMenuCommand, 1195674914 --[[chara model control]], L_MODEL, 0, false)
+    pcall(funcLuaMenuCommand, VRFW.commands.MODEL_TURN, L_MODEL, 0, false)
   end
   -- Places the model PANEL.MODEL_X metres right of where its build put it.
   function Model.place()
@@ -110,14 +111,14 @@ function OnInit()
     end
     local ok, x, y, z = true, Read()
     if x == nil then
-      x, y, z = Read(1001527765)
+      x, y, z = Read(@crc:chara_edit_model_menu@)
     end
     if not (type(x) == "number" and type(y) == "number" and type(z) == "number") then
       -- Handles an unreadable position.
       if Model.placed ~= B then
         Model.placed = B
         Model.cam = true
-        local okc = pcall(funcLuaCommand, 284729675, 1752770328, -PANEL.MODEL_X, 0, 0)
+        local okc = pcall(funcLuaCommand, 284729675, @crc:MenuCamera@, -PANEL.MODEL_X, 0, 0)
         Log("model pos unread: camera offset", -PANEL.MODEL_X, tostring(okc))
       end
       return
@@ -147,9 +148,9 @@ function OnInit()
   VRFW.recruit.refresh()                        -- the club counts of the element / position requirements, fresh
   VRFW_ContactMapPages.direct = nil
   VRFW_ContactMapPages.trail, VRFW_ContactMapPages.going, VRFW_ContactMapPages.all = {}, false, false
-  if VRFW.param.has(3811836272 --[[vrfw_contact_game]]) then
-    VRFW_ContactMapPages.direct = Int(VRFW.param.get(3811836272))
-    VRFW.param.clear(3811836272)
+  if VRFW.param.has(@crc:vrfw_contact_game@) then
+    VRFW_ContactMapPages.direct = Int(VRFW.param.get(@crc:vrfw_contact_game@))
+    VRFW.param.clear(@crc:vrfw_contact_game@)
     if VRFW_ContactMapPages.direct == 0 then
       VRFW_ContactMapPages.direct = nil
     end

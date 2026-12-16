@@ -226,7 +226,7 @@ function O.fit_fold(layer, instance, lay, c, orbs, hex_locator, has_alternate, s
   return true
 end
 
--- The chain board of every chain node by save slot (a [[VRFW.RouteNode]] whose piece opens a [[VRFW.Chain]] board or a
+-- The chain board of every chain node by save slot (a [[VRFW.RouteNode]] whose piece opens a VRFW.Chain board or a
 -- chain hub), read once from the engine's node table.
 function O.chain_boards()
   if O.chains ~= nil then
@@ -376,7 +376,7 @@ T.CMD = {
   PIECE_SLOT = VRFW.commands.PIECE_INFO,  -- (piece index, 6) -> ok, the piece's statusFlagIndex
   SET_SPRITE = VRFW.commands.SET_SPRITE,  -- (layer, atlas, sprite, mesh sprite, 0, instance)
 }
-T.CLASS_ATLAS = 1103995203  -- #/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx: the class titles of the info window
+T.CLASS_ATLAS = VRFW.crc32("#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx")  -- the class titles of the info window
 T.CLEAR_ICON_LAYER = 2638032167   -- one instance per row
 T.INFO_LAYER = 1917737414
 T.GATE = 5                        -- eventType of a gate piece

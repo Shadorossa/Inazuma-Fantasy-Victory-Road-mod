@@ -34,6 +34,7 @@ local KEY = {
   RESET = @crc:VictoryRoadDeluxe.board_reset@,
   ROW_ACTION = 3918588344,       -- CMD_FUNC1
   X_ACTION = 1141890006,         -- CMD_FUNC4
+  L2_ACTION = @crc:VictoryRoadDeluxe.board_l2_action@,
 }
 -- The footer guide: the key commands and their glyphs.
 local GUIDE = {
@@ -43,6 +44,7 @@ local GUIDE = {
   FUNC1 = {command = @crc:CMD_FUNC1@, icon = 203473330},
   FUNC3 = {command = @crc:CMD_FUNC3@, icon = 3794706590},
   FUNC4 = {command = @crc:CMD_FUNC4@, icon = 2085238077},
+  FUNCL2 = {command = @crc:CMD_FUNCL2@, icon = 619948187},
 }
 local TEXT = {
   MOVE_GUIDE = @crc:VictoryRoadDeluxe.SkillBoardMoveGuide@,
@@ -60,16 +62,16 @@ local TEXT = {
     no_free_copy = @crc:VictoryRoadDeluxe.SkillBoardNoFreeCopy@,
   },
 }
-local SOUND = {OK = @crc:sy0000@, MOVE = 541750771, DECIDE = @crc:sy0010@, BACK = @crc:sy0006@, REFUSED = @crc:sy0003@, REMOVE = 2339718859}
+local SOUND = {OK = @crc:sy0000@, MOVE = @crc:sy0032@, DECIDE = @crc:sy0010@, BACK = @crc:sy0006@, REFUSED = @crc:sy0003@, REMOVE = @crc:sy0011@}
 local ROW_NODE = {
   TEXT = @crc:_text_item01@,
   FONT = 1254616204,
-  BASE = 970690259 --[[_item_list_base01]],
+  BASE = @crc:_item_list_base01@,
   ICON = @crc:_icon_item_dmy01@,
-  KIND_ICON = 3515732558 --[[_icon_equip01]],
-  KIND_TEXT = 3830297508 --[[_gtxt_item01]],
+  KIND_ICON = @crc:_icon_equip01@,
+  KIND_TEXT = @crc:_gtxt_item01@,
   SECOND_SET = @crc:_pos_list02@,
-  THIRD_SET = 2749374152 --[[_pos_list03]],
+  THIRD_SET = @crc:_pos_list03@,
 }
 local L_PLATE = @crc:victoryroaddeluxe_skill_board_row_plate@
 local PLATE_PRIORITY = 553        -- the list row draws at 552
@@ -82,15 +84,15 @@ Board.PLATE_FOCUS_PAINT = "VictoryRoadDeluxe.skill_board.plate_focus"   -- the p
 -- inside its own OnOpenLayer and no later event comes before the first focus change, so it is not read for this.
 local row_open = {}         -- list row -> whether it has opened
 local rows_covered = false
-Board.ROW_FOCUS_MESH = 155463921    -- _item_list_focus01, the list row's plain focus rectangle
+Board.ROW_FOCUS_MESH = @crc:_item_list_focus01@    -- the list row's plain focus rectangle
 Board.PLATE_FOCUS_MESH = @crc:_sp_list_focus01@   -- _sp_list_focus01, the move plate's own focus frame (VRFW_UI.MovePlate FOCUS)
 local L_DETAIL = @crc:team02_02_skill_detail_info@
 Board.MOVE_DETAIL_LAYER = L_DETAIL
 local L_LEVEL_LOCK = @crc:team13_26b_open_level_lock@
 local LEVEL_LOCK_NUMBERS = {2772869257, 4268123864}
 -- The game's aura detail windows by aura type, and the page that holds each type's description.
-local AURA_LAYER = {[0] = 2651268807 --[[keshin]], 395833588 --[[keshin armed]], @crc:team00_30_aura_mixi_max_detail_info@ --[[Mix-Max]],
-  576015315 --[[soul or totem]], 3635526425 --[[bond transform]], 1305553269 --[[awakening power]], 3131422953 --[[mode change]]}
+local AURA_LAYER = {[0] = @crc:team00_30_aura_keshin_detail_info@ --[[keshin]], @crc:team00_30_aura_keshin_armed_detail_info@ --[[keshin armed]], @crc:team00_30_aura_mixi_max_detail_info@ --[[Mix-Max]],
+  @crc:team00_30_aura_soul_detail_info@ --[[soul or totem]], @crc:team00_30_aura_kizuna_trans_detail_info@ --[[bond transform]], @crc:team00_30_aura_awakening_power_detail_info@ --[[awakening power]], @crc:team00_30_aura_mode_change_detail_info@ --[[mode change]]}
 local AURA_DESCRIPTION_PAGE = {[0] = 2, 0, 1, 1, 0, 0, 0}
 -- The engine's named commands (filled at build). The commands only VRFW names (VRFW.commands) are read at their call
 -- sites: VRFW's patch files build VRFW.commands after this chunk's body runs (docs/framework/recipes.md).
@@ -105,7 +107,7 @@ local MENU_COMMAND = {
 local GREY = "[CGRAYOUT04]"
 -- The board's refusal of a picker create entry: the Spirit part makes the pair instead (parts/spirit.lua).
 local CREATE_REASON = "create"
-local DOCK_NUMBER_KEY = 3357163798
+local DOCK_NUMBER_KEY = @crc:SHOW_TEAMDOCK@
 
 -- The shown player's board as the runtime answers it, read again for each player and after each change; the Spirit /
 -- Mix row shows `halves` (parts/spirit_row.lua): each half's move and the learn level it still needs.
@@ -405,7 +407,7 @@ local function show_level_lock(need, locked)
   open_layer(L_LEVEL_LOCK)
   funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, @crc:_pos_base01@, locked, 0)
   funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, @crc:_pos_base02@, not locked, 0)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3335603165 --[[_pos_num01]], true, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, @crc:_pos_num01@, true, 0)
   for _, number in ipairs(LEVEL_LOCK_NUMBERS) do
     local index = funcLuaMenuCommand(MENU_COMMAND.PRIM_INDEX, L_LEVEL_LOCK, 0, number)
     if type(index) == "number" and index >= 0 then
@@ -446,7 +448,7 @@ local function show_aura(move, team_info)
     end
   end
   UpdateAuraSkillDetailInfo(move, chara, nil, team_info, page, true)
-  funcLuaMenuCommand(MENU_COMMAND.MESH, layer, 443104220 --[[card frame]], false, 0)
+  funcLuaMenuCommand(MENU_COMMAND.MESH, layer, @crc:_fs_win_base01@ --[[card frame]], false, 0)
   funcLuaMenuCommand(MENU_COMMAND.MESH, layer, @crc:_ai_use01@, false, 0)
   funcLuaMenuCommand(MENU_COMMAND.LAYER_VISIBLE, layer, 0, true)
 end
@@ -525,11 +527,11 @@ function Board.guide()
   local list = {}
   local editable_row = row ~= nil and not Board.read_only() and not Board.locked(row)
   if editable_row or (row == nil and Board.button_entry() ~= nil) then
-    list[1] = entry(1847312674 --[[the game's «Accept»]], GUIDE.ENTER)
+    list[1] = entry(VRFW.menu_keys.TEXT_ACCEPT --[[the game's «Accept»]], GUIDE.ENTER)
   end
   if editable_row then
     -- Y (reset) and the level-up key are not in the guide line: the focused row shows them beside it (parts/key_hints.lua)
-    Board.add_row_guides(list, row, GUIDE.FUNC1, GUIDE.FUNC4)
+    Board.add_row_guides(list, row, {{Board.HOST.ROW, GUIDE.FUNC1}, {Board.HOST.X, GUIDE.FUNC4}, {Board.HOST.L2, GUIDE.FUNCL2}})
   end
   if list[1] ~= nil then
     list[1].offset = 0
@@ -820,8 +822,12 @@ function Board.on_function(key)
     if editable(row) then
       Board.run(change, row)
     end
-  elseif key == KEY.ROW_ACTION or key == KEY.X_ACTION then
-    Board.run_row_action(key == KEY.X_ACTION, row)
+  elseif key == KEY.ROW_ACTION then
+    Board.run_row_action(Board.HOST.ROW, row)
+  elseif key == KEY.X_ACTION then
+    Board.run_row_action(Board.HOST.X, row)
+  elseif key == KEY.L2_ACTION then
+    Board.run_row_action(Board.HOST.L2, row)
   end
 end
 
@@ -834,7 +840,7 @@ function Board.setup_layer(layer, instance)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_ROW, ROW_NODE.THIRD_SET, false, instance)
     funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L_ROW, instance, ROW_NODE.TEXT, ROW_NODE.FONT)
     if instance == 0 then
-      funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, layer, 3407457192 --[[CMD_FCS_BACK]], false)
+      funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, layer, @crc:CMD_FCS_BACK@, false)
     end
     return true
   elseif plate_wanted[layer] ~= nil then

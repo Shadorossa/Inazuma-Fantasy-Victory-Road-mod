@@ -95,21 +95,69 @@ function BasicQOL.EmblemNames(emblem, team_text, series_text)
   return { team = team or "", series = series or "" }
 end
 
--- Series type -> the number of emblems item_config gives it (0 = every emblem of the emblem table), read once.
+-- Emblem -> true for the game's emblems nothing gives, read once (nil until read).
+local unobtainable = nil
+
+--- The game's emblems the player cannot obtain, as a set (emblem -> true): an emblem of the game's own emblem table that
+--- no item table of [config.emblem_picker] givers lists (shop goods, match prizes, tournament rewards, the common prize
+--- table; read with the mods' changes, so a mod that sells or awards one makes it obtainable). Empty when a table cannot
+--- be read: then nothing is hidden. Mod emblems are never in it.
+function BasicQOL.unobtainable_emblems()
+  if unobtainable ~= nil then
+    return unobtainable
+  end
+  unobtainable = {}
+  local given = {}
+  for _, source in ipairs(VRFW.config("emblem_picker.givers", {})) do
+    local ok, rows = pcall(VRFW.table.rows, source.table, { source.column })
+    if not ok or type(rows) ~= "table" then
+      warn("giver table " .. tostring(source.table) .. " not readable (" .. tostring(rows) .. "): no emblem hidden")
+      return unobtainable
+    end
+    for _, row in ipairs(rows) do
+      local id = u32(row[source.column] or 0)
+      if id ~= 0 then
+        given[id] = true
+      end
+    end
+  end
+  local ok, rows = pcall(VRFW.table.game_rows, "item/item_emblem", { "id" })
+  if not ok or type(rows) ~= "table" then
+    warn("the game's emblem table not readable (" .. tostring(rows) .. "): no emblem hidden")
+    return unobtainable
+  end
+  local n = 0
+  for _, row in ipairs(rows) do
+    local id = u32(row.id or 0)
+    if id ~= 0 and not given[id] then
+      unobtainable[id] = true
+      n = n + 1
+    end
+  end
+  log(string.format("%d game emblem(s) nothing gives: no missing tile, not in the totals", n))
+  return unobtainable
+end
+
+-- Series type -> the number of emblems item_config gives it (0 = every emblem of the emblem table), the unobtainable
+-- ones left out, read once.
 local totals = nil
 
---- CMND_BASICQOL_EMBLEM_TOTAL (series type, 0 = every series) -> the emblems the game has in that series.
+--- CMND_BASICQOL_EMBLEM_TOTAL (series type, 0 = every series) -> the emblems the game has in that series that the player
+--- can obtain.
 function BasicQOL.EmblemTotal(series_type)
   if totals == nil then
     totals = { [0] = 0 }
     local series = Catalogue.item_series()
+    local hidden = BasicQOL.unobtainable_emblems()
     for emblem in pairs(Catalogue.emblem_ids() or {}) do
-      totals[0] = totals[0] + 1
-      for ty in pairs(series[emblem] or {}) do
-        totals[ty] = (totals[ty] or 0) + 1
+      if not hidden[emblem] then
+        totals[0] = totals[0] + 1
+        for ty in pairs(series[emblem] or {}) do
+          totals[ty] = (totals[ty] or 0) + 1
+        end
       end
     end
-    log(string.format("%d emblem(s) in the emblem table", totals[0]))
+    log(string.format("%d emblem(s) the player can obtain in the emblem table", totals[0]))
   end
   return totals[type(series_type) == "number" and series_type or 0] or 0
 end

@@ -8,7 +8,7 @@ read_order = "MoveCard"
 name = "CMND_VICTORYROADDELUXE_MOVE_FAMILIES"
 handler = "VictoryRoadDeluxe.MoveCard.Families"
 
-# (move) -> { count, [i] = sentence }: the texts of the technique passive rules that name the move (none while the
+# (move[, grade]) -> { count, [i] = sentence }: the texts of the passives the move has at that grade (without it, its first; none while the
 # option row «technique_passives» is off: its rule files are not read)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS"

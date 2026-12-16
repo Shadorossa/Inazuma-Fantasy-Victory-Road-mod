@@ -40,7 +40,7 @@ effects = { technique_power = "+15%", if = { on_pitch = { who = "anyone", min = 
 [[add]]
 id = "te_whk01180"
 technique = "VR.Technique.Wild_Dunk"
-effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { ahead = 2 } } }
 
 # Sacrificio (whk01310)
 [[add]]
@@ -56,7 +56,7 @@ effects = { technique_power = "+15%", if = { active = "aura" } }
 [[add]]
 id = "te_whk01660"
 technique = "VR.Technique.Mega_Majin_Trio"
-effects = { technique_power = "+18%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+18%", if = { goals = { behind = 2 } } }
 
 [[add]]
 id = "te_whk10070"
@@ -184,12 +184,12 @@ effects = { technique_power = "+12%", if = { half = 2, third = "last" } }
 [[add]]
 id = "te_whk01020"
 technique = "VR.Technique.Negative_Feedback"
-effects = { technique_power = "+12%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whk00130"
 technique = "VR.Technique.Wood_Chopper"
-effects = { technique_power = "+12%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { behind = 2 } } }
 
 # Agujero de gusano (whk00410)
 [[add]]
@@ -325,7 +325,7 @@ effects = { technique_power = "+12%", if = { half = 2, score = "winning" } }
 [[add]]
 id = "te_whk00050"
 technique = "VR.Technique.Warp_Space"
-effects = { technique_power = "+15%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { behind = 2 } } }
 
 # Agujero negro (whk00390)
 [[add]]
@@ -569,12 +569,12 @@ effects = { tension_cost = "-20%", if = { partners = 2 } }
 [[add]]
 id = "te_whk01530"
 technique = "VR.Technique.Wetsuit"
-effects = { tension_cost = "-20%", if = { score = "winning_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whk01630"
 technique = "VR.Technique.Aegis_Protocol"
-effects = { tension_cost = "-20%", if = { score = "losing_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { behind = 2 } } }
 
 # Abanicos dragontinos (whk01690)
 [[add]]

@@ -1,0 +1,59 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for team orders (docs/framework/team-orders.md); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
+
+[[add]]
+id = "VRFW.Match.TeamOrders"
+version = 1
+label = {
+  en = "Team orders",
+  es = "Órdenes de equipo",
+}
+doc = {
+  en = "Orders the user gives his team during a match with two presses: a group, then one of its orders.",
+  es = "Órdenes que el usuario da a su equipo en el partido con dos pulsaciones: un grupo y una de sus órdenes.",
+}
+
+[add.entry.TeamOrders]
+provides = "team_orders"
+doc = "a set of orders: four directions open its groups, the same four choose the order; offline matches, open play only"
+option = { type = "string", ref = "option", default = "", doc = "an option row key (<mod>.<row>) that switches it; empty = always on" }
+numbers = { type = "string", required = true, doc = "the section of the declaring mod's [config] with the set's numbers: menu_s (seconds the menu stays open without a choice), notice_s (seconds the notice of an order stays), and <order>.duration_s / <order>.cooldown_s of each one shot order" }
+up = { type = "string", required = true, ref = "input_action", doc = "the input action (VRFW.Menu.InputAction) of the direction up" }
+down = { type = "string", required = true, ref = "input_action", doc = "the input action of the direction down" }
+left = { type = "string", required = true, ref = "input_action", doc = "the input action of the direction left" }
+right = { type = "string", required = true, ref = "input_action", doc = "the input action of the direction right" }
+off_while = { type = "strings", default = [], doc = "input commands that keep the orders off while they are on (a shoulder button held: the four buttons are the game's)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.TeamOrders.id]
+type = "name"
+required = true
+doc = "the set's name; key <mod>.<name> (its menu feed is VRFW.team_orders.<key>)"
+
+[add.entry.TeamOrderButton]
+doc = "a game command that does nothing while another command is on with it: the game's own use of a button the orders take"
+set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
+command = { type = "string", required = true, doc = "the game's command (CMD_CHANGE_COACH_MODE …)" }
+with = { type = "string", required = true, doc = "the command that tells the button apart (the order action's command, or a marker command on the same button)" }
+during = { type = "string", default = "orders", values = ["orders", "no_orders"], doc = "orders: while the orders may be given; no_orders: in a match without them (the option off, online)" }
+
+[add.entry.TeamOrderGroup]
+doc = "a group of orders of a set"
+set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
+group = { type = "name", required = true, doc = "the group's name in the set" }
+button = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "the direction that opens it" }
+kept = { type = "bool", default = false, doc = "true: its order lasts until another of the group is given or the match ends; false: one shot orders with their own duration and wait" }
+layer = { type = "int", default = 0, min = 0, max = 100, doc = "which group wins when two orders set the same AI key: the higher" }
+label = { type = "string", required = true, doc = "menu_text row of its name" }
+
+[add.entry.TeamOrder]
+doc = "an order of a group"
+set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
+group = { type = "name", required = true, doc = "its group" }
+order = { type = "name", required = true, doc = "the order's name in the set: its numbers are <numbers>.<order> of the mod's config" }
+button = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "the direction that gives it" }
+profiles = { type = "strings", default = [], doc = "the manual AI profiles (VRFW.Match.Ai, Manual = true) it lays on the user's team; none = the group's normal order" }
+default = { type = "bool", default = false, doc = "the order a kept group starts the match with (one without profiles)" }
+offside_rule = { type = "bool", default = false, doc = "only while the match calls offside; else it is refused, with no wait" }
+ball = { type = "string", default = "any", values = ["any", "own", "rival"], doc = "own: refused, with no wait, while the other team has the ball; rival: refused while the user's team has it" }
+label = { type = "string", required = true, doc = "menu_text row of its name" }

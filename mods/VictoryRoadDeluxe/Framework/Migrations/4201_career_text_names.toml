@@ -1,0 +1,75 @@
+type = "VRFW.Framework.Migration"
+# The career's mails, sponsors and facilities carry their texts in their own records (Modes/CareerMode/Careers), so a
+# text's name is its record's and no longer a row of Texts/. A career keeps the names of the texts of its mails, its
+# news and its sponsor deals.
+number = 4201
+id = "VictoryRoadDeluxe.career_text_names"
+description = "A career's mails, news and sponsor deals name the texts of their records"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/career_*.json"]
+pairs = [
+  ["SponsorBrandGodbull", "VictoryRoadDeluxe.Career.Sponsor.godbull.name"],
+  ["SponsorBrandHecom", "VictoryRoadDeluxe.Career.Sponsor.hecom.name"],
+  ["SponsorBrandZZemi", "VictoryRoadDeluxe.Career.Sponsor.z_zemi.name"],
+  ["SponsorBrandVegemech", "VictoryRoadDeluxe.Career.Sponsor.vegemech.name"],
+  ["SponsorBrandKido", "VictoryRoadDeluxe.Career.Sponsor.kido.name"],
+  ["SponsorBrandShirousagiHonpo", "VictoryRoadDeluxe.Career.Sponsor.shirousagi_honpo.name"],
+  ["SponsorBrandAlien", "VictoryRoadDeluxe.Career.Sponsor.alien.name"],
+  ["SponsorBrandPanda", "VictoryRoadDeluxe.Career.Sponsor.panda.name"],
+  ["SponsorBrandNanahoshi", "VictoryRoadDeluxe.Career.Sponsor.nanahoshi.name"],
+  ["SponsorBonusLeagueWin", "VictoryRoadDeluxe.Career.SponsorDeal.ambitious.bonuses.1.text"],
+  ["SponsorBonusFrontierSemi", "VictoryRoadDeluxe.Career.SponsorDeal.cup.bonuses.1.text"],
+  ["SponsorBonusFrontierWin", "VictoryRoadDeluxe.Career.SponsorDeal.cup.bonuses.2.text"],
+  ["SponsorBonusGoals", "VictoryRoadDeluxe.Career.SponsorDeal.goals.bonuses.1.text"],
+  ["FacilityStadium", "VictoryRoadDeluxe.Career.Facility.stadium.name"],
+  ["NewsTextFacilityStadium", "VictoryRoadDeluxe.Career.Facility.stadium.done"],
+  ["FacilityTraining", "VictoryRoadDeluxe.Career.Facility.training.name"],
+  ["NewsTextFacilityTraining", "VictoryRoadDeluxe.Career.Facility.training.done"],
+  ["FacilityAcademy", "VictoryRoadDeluxe.Career.Facility.academy.name"],
+  ["NewsTextFacilityAcademy", "VictoryRoadDeluxe.Career.Facility.academy.done"],
+  ["MailContractExpiringSubject", "VictoryRoadDeluxe.Career.Mail.contract_expiring.subject"],
+  ["MailContractExpiringBody", "VictoryRoadDeluxe.Career.Mail.contract_expiring.body"],
+  ["MailContractPreSubject", "VictoryRoadDeluxe.Career.Mail.contract_precontract.subject"],
+  ["MailContractPreBody", "VictoryRoadDeluxe.Career.Mail.contract_precontract.body"],
+  ["MailLoanOptionSubject", "VictoryRoadDeluxe.Career.Mail.loan_option.subject"],
+  ["MailLoanOptionBody", "VictoryRoadDeluxe.Career.Mail.loan_option.body"],
+  ["MailLoanBoughtSubject", "VictoryRoadDeluxe.Career.Mail.loan_option_bought.subject"],
+  ["MailLoanBoughtBody", "VictoryRoadDeluxe.Career.Mail.loan_option_bought.body"],
+  ["MailLoanReportSubject", "VictoryRoadDeluxe.Career.Mail.loan_report.subject"],
+  ["MailLoanReportBody", "VictoryRoadDeluxe.Career.Mail.loan_report.body"],
+  ["MailLoanRecallSubject", "VictoryRoadDeluxe.Career.Mail.loan_recall.subject"],
+  ["MailLoanRecallBody", "VictoryRoadDeluxe.Career.Mail.loan_recall.body"],
+  ["MailFacilityDoneSubject", "VictoryRoadDeluxe.Career.Mail.facility_done.subject"],
+  ["MailFacilityDoneBody", "VictoryRoadDeluxe.Career.Mail.facility_done.body"],
+  ["MailMoraleUnhappySubject", "VictoryRoadDeluxe.Career.Mail.morale_unhappy.subject"],
+  ["MailMoraleUnhappyBody1", "VictoryRoadDeluxe.Career.Mail.morale_unhappy.body"],
+  ["MailMoraleUnhappyBody2", "VictoryRoadDeluxe.Career.Mail.morale_unhappy.other_bodies.1.text"],
+  ["MailMoraleHappySubject", "VictoryRoadDeluxe.Career.Mail.morale_happy.subject"],
+  ["MailMoraleHappyBody", "VictoryRoadDeluxe.Career.Mail.morale_happy.body"],
+  ["MailPromiseBrokenSubject", "VictoryRoadDeluxe.Career.Mail.morale_promise_broken.subject"],
+  ["MailPromiseBrokenBody", "VictoryRoadDeluxe.Career.Mail.morale_promise_broken.body"],
+  ["MailTransferRequestSubject", "VictoryRoadDeluxe.Career.Mail.transfer_request.subject"],
+  ["MailTransferRequestBody", "VictoryRoadDeluxe.Career.Mail.transfer_request.body"],
+  ["MailBoardSuggestionSubject", "VictoryRoadDeluxe.Career.Mail.board_suggestion.subject"],
+  ["MailBoardSuggestionBody", "VictoryRoadDeluxe.Career.Mail.board_suggestion.body"],
+  ["MailJobOfferSubject", "VictoryRoadDeluxe.Career.Mail.job_offer.subject"],
+  ["MailJobOfferBody", "VictoryRoadDeluxe.Career.Mail.job_offer.body"],
+  ["MailSponsorOfferSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_offer.subject"],
+  ["MailSponsorOfferBody1", "VictoryRoadDeluxe.Career.Mail.sponsor_offer.body"],
+  ["MailSponsorOfferBody2", "VictoryRoadDeluxe.Career.Mail.sponsor_offer.other_bodies.1.text"],
+  ["MailSponsorBrokeSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_broke.subject"],
+  ["MailSponsorBrokeBody", "VictoryRoadDeluxe.Career.Mail.sponsor_broke.body"],
+  ["MailSponsorReplacedSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_replaced.subject"],
+  ["MailSponsorReplacedBody", "VictoryRoadDeluxe.Career.Mail.sponsor_replaced.body"],
+  ["MailSponsorEndedSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_ended.subject"],
+  ["MailSponsorEndedBody", "VictoryRoadDeluxe.Career.Mail.sponsor_ended.body"],
+  ["MailSponsorFallbackSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_fallback.subject"],
+  ["MailSponsorFallbackBody", "VictoryRoadDeluxe.Career.Mail.sponsor_fallback.body"],
+  ["MailSponsorBonusSubject", "VictoryRoadDeluxe.Career.Mail.sponsor_bonus_paid.subject"],
+  ["MailSponsorBonusBody", "VictoryRoadDeluxe.Career.Mail.sponsor_bonus_paid.body"],
+  ["MailTrainingDoneSubject", "VictoryRoadDeluxe.Career.Mail.training_done.subject"],
+  ["MailTrainingDoneBody", "VictoryRoadDeluxe.Career.Mail.training_done.body"],
+]

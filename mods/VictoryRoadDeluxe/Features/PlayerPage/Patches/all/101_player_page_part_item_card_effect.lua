@@ -10,7 +10,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
     -- The width of `text` in a text style, measured by the card's text node (an estimate when it gives none).
     local function EffWidth(text, style)
       local st = IC.effect.styles[style] or IC.effect.styles.white
-      local w = tonumber((VRFW.host.menu_command(3549540977 --[[CMND_GET_MENU_TEXT_RECT_SIZE]], IC.layer, 0, st.node, text)))
+      local w = VRFW.text_fold.measure(IC.layer, 0, st.node, text)
       if w == nil or w <= 0 then
         w = #text * st.char_px
       end
@@ -64,20 +64,20 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
     -- The technique ball of a chip as a piece: the game's element ball of the list rows for an element of the game's icon
     -- order (part.element as a word, part.ball as that order), else the card's own neutral ball.
     local function BallPiece(part)
-      local E = IC.effect
-      local order = part.element ~= nil and E.elements[part.element] or part.ball
-      for _, known in pairs(E.elements) do
+      local FX = IC.effect
+      local order = part.element ~= nil and FX.elements[part.element] or part.ball
+      for _, known in pairs(FX.elements) do
         if known == order then
-          return {sprite = string.format(E.sprites.ball, order), atlas = E.ball_atlas}
+          return {sprite = string.format(FX.sprites.ball, order), atlas = FX.ball_atlas}
         end
       end
-      return {sprite = E.sprites.ball_neutral}
+      return {sprite = FX.sprites.ball_neutral}
     end
 
     -- The pieces (sprites and texts) of a chip: a stat raise, a move power by element or family (its technique ball,
     -- the family's name, the value), or a text.
     local function EffPieces(part)
-      local E = IC.effect
+      local FX = IC.effect
       local p = {}
       if part.stat ~= nil then
         local n = G.CHART_NUMBERS.stats.icons[part.stat]
@@ -101,15 +101,15 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
     end
 
     local function PiecesWidth(pieces, style, sc)
-      local E = IC.effect
-      sc = sc or E.text_scale
+      local FX = IC.effect
+      sc = sc or FX.text_scale
       local w = 0
       for i, pc in ipairs(pieces) do
         if i > 1 then
-          w = w + E.gap
+          w = w + FX.gap
         end
         if pc.sprite ~= nil then
-          w = w + E.icon
+          w = w + FX.icon
         else
           w = w + EffWidth(pc.text, style) * sc
         end
@@ -119,16 +119,16 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
 
     -- Adds the pieces drawn from x at centre y (text colour tag `tag`) to `out`; answers the x after them.
     local function DrawPieces(out, pieces, x, y, tag, style, sc)
-      local E = IC.effect
-      sc = sc or E.text_scale
+      local FX = IC.effect
+      sc = sc or FX.text_scale
       for i, pc in ipairs(pieces) do
         if i > 1 then
-          x = x + E.gap
+          x = x + FX.gap
         end
         if pc.sprite ~= nil then
           local sp = pc.atlas ~= nil and {pc.atlas, CALC_CRC(pc.sprite)} or Spr(pc.sprite)
-          out[#out + 1] = {kind = "sprite", x = x, y = y - E.icon / 2, value = {sp[1], sp[2], E.icon, E.icon}}
-          x = x + E.icon
+          out[#out + 1] = {kind = "sprite", x = x, y = y - FX.icon / 2, value = {sp[1], sp[2], FX.icon, FX.icon}}
+          x = x + FX.icon
         else
           local t = pc.tag or tag
           out[#out + 1] = {kind = "text", x = x, y = y, value = {text = t .. pc.text .. (t ~= "" and "[C]" or ""),
@@ -141,67 +141,67 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
 
     -- A section's icon and separator at x on row y; answers the x after them.
     local function Section(out, x, y, sprite)
-      local E = IC.effect
+      local FX = IC.effect
       local sp = Spr(sprite)
-      out[#out + 1] = {kind = "sprite", x = x, y = y - E.section / 2, value = {sp[1], sp[2], E.section, E.section}}
-      x = x + E.section + E.sep_gap
-      local sv = Spr(E.sprites.sep)
-      out[#out + 1] = {kind = "sprite", x = x, y = y - E.sep[2] / 2, value = {sv[1], sv[2], E.sep[1], E.sep[2]}}
-      return x + E.sep[1] + E.sep_gap
+      out[#out + 1] = {kind = "sprite", x = x, y = y - FX.section / 2, value = {sp[1], sp[2], FX.section, FX.section}}
+      x = x + FX.section + FX.sep_gap
+      local sv = Spr(FX.sprites.sep)
+      out[#out + 1] = {kind = "sprite", x = x, y = y - FX.sep[2] / 2, value = {sv[1], sv[2], FX.sep[1], FX.sep[2]}}
+      return x + FX.sep[1] + FX.sep_gap
     end
 
     local function Chip(out, x, y, w, sprite, h)
-      local E = IC.effect
+      local FX = IC.effect
       local sp = Spr(sprite)
-      h = h or E.chip_h
+      h = h or FX.chip_h
       out[#out + 1] = {kind = "sprite", x = x, y = y - h / 2, value = {sp[1], sp[2], w, h, under = true}}
     end
 
     -- Row 1, left: the item's passive chip.
     local function PassiveRow(out, F, x0, r1)
-      local E = IC.effect
-      local x = Section(out, x0 + E.left, r1, E.sprites.bond)
+      local FX = IC.effect
+      local x = Section(out, x0 + FX.left, r1, FX.sprites.bond)
       if type(F.passive) == "table" then
         local pieces = EffPieces(F.passive)
         local pw = PiecesWidth(pieces, "white")
-        local w = math.max(pw + 2 * E.chip_pad, E.passive_w)
-        Chip(out, x, r1, w, E.sprites.chip_on)
+        local w = math.max(pw + 2 * FX.chip_pad, FX.passive_w)
+        Chip(out, x, r1, w, FX.sprites.chip_on)
         DrawPieces(out, pieces, x + (w - pw) / 2, r1, "", "white")
       end
     end
 
     -- Row 1, right: the affinity (position badge, element icon, raised stats and the rate chip).
     local function AffinityRow(out, A, x0, r1)
-      local E = IC.effect
-      local check = Spr(E.sprites.check)
-      local x = Section(out, x0 + E.split, r1, E.sprites.emblem)
-      local pos = A.position ~= nil and E.positions[A.position] or nil
+      local FX = IC.effect
+      local check = Spr(FX.sprites.check)
+      local x = Section(out, x0 + FX.split, r1, FX.sprites.emblem)
+      local pos = A.position ~= nil and FX.positions[A.position] or nil
       if pos ~= nil then
-        local own = type(E.position_own) == "table" and E.position_own[A.position] or nil
+        local own = type(FX.position_own) == "table" and FX.position_own[A.position] or nil
         local sp = (A.pos_ok or IC.no_player)
-          and (own ~= nil and Spr(own) or {IC.badges.atlas, CALC_CRC(string.format(E.sprites.position, pos))})
-          or Spr(string.format(E.sprites.position_off, pos))
-        out[#out + 1] = {kind = "sprite", x = x, y = r1 - E.badge[2] / 2, value = {sp[1], sp[2], E.badge[1], E.badge[2]}}
+          and (own ~= nil and Spr(own) or {IC.badges.atlas, CALC_CRC(string.format(FX.sprites.position, pos))})
+          or Spr(string.format(FX.sprites.position_off, pos))
+        out[#out + 1] = {kind = "sprite", x = x, y = r1 - FX.badge[2] / 2, value = {sp[1], sp[2], FX.badge[1], FX.badge[2]}}
         if A.pos_ok then
-          out[#out + 1] = {kind = "sprite", x = x + E.badge[1] - E.check / 2, y = r1 - E.badge[2] / 2 - E.check / 2,
-            value = {check[1], check[2], E.check, E.check}}
+          out[#out + 1] = {kind = "sprite", x = x + FX.badge[1] - FX.check / 2, y = r1 - FX.badge[2] / 2 - FX.check / 2,
+            value = {check[1], check[2], FX.check, FX.check}}
         end
-        x = x + E.badge[1] + E.gap
+        x = x + FX.badge[1] + FX.gap
       end
-      local el = A.element ~= nil and E.elements[A.element] or nil
+      local el = A.element ~= nil and FX.elements[A.element] or nil
       if A.element ~= nil and pos ~= nil then
-        x = DrawPieces(out, {{text = E.plus}}, x, r1, "", "ink") + E.gap
+        x = DrawPieces(out, {{text = FX.plus}}, x, r1, "", "ink") + FX.gap
       end
       if el ~= nil then
-        local sp = Spr(string.format((A.el_ok or IC.no_player) and E.sprites.element or E.sprites.element_off, el))
-        out[#out + 1] = {kind = "sprite", x = x, y = r1 - E.icon / 2, value = {sp[1], sp[2], E.icon, E.icon}}
+        local sp = Spr(string.format((A.el_ok or IC.no_player) and FX.sprites.element or FX.sprites.element_off, el))
+        out[#out + 1] = {kind = "sprite", x = x, y = r1 - FX.icon / 2, value = {sp[1], sp[2], FX.icon, FX.icon}}
         if A.el_ok then
-          out[#out + 1] = {kind = "sprite", x = x + E.icon - E.check / 2, y = r1 - E.icon / 2 - E.check / 2,
-            value = {check[1], check[2], E.check, E.check}}
+          out[#out + 1] = {kind = "sprite", x = x + FX.icon - FX.check / 2, y = r1 - FX.icon / 2 - FX.check / 2,
+            value = {check[1], check[2], FX.check, FX.check}}
         end
-        x = x + E.icon + E.gap
+        x = x + FX.icon + FX.gap
       elseif A.element ~= nil then
-        x = DrawPieces(out, {{text = G.item_card_element_name(A.element) or A.element}}, x, r1, "", "ink") + E.gap
+        x = DrawPieces(out, {{text = G.item_card_element_name(A.element) or A.element}}, x, r1, "", "ink") + FX.gap
       end
       local pieces = {}
       for _, st in ipairs(type(A.stats) == "table" and A.stats or {}) do
@@ -213,75 +213,75 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
       pieces[#pieces + 1] = {text = tostring(A.text or "")}
       -- Without a player the chip shows the requirement and both rates: the neutral (blue) chip.
       local rate = IC.no_player and "one" or (A.rate or "none")
-      local chip = rate == "both" and E.sprites.chip_on or (rate == "one" and E.sprites.chip_blue or E.sprites.chip_off)
+      local chip = rate == "both" and FX.sprites.chip_on or (rate == "one" and FX.sprites.chip_blue or FX.sprites.chip_off)
       local style = rate == "none" and "ink" or "white"   -- the off plate is light: the card's dark text
       local pw = PiecesWidth(pieces, style)
-      local w = math.max(pw + 2 * E.chip_pad, E.affinity_w)
-      local cx = math.max(x + E.gap, x0 + E.right - w)
+      local w = math.max(pw + 2 * FX.chip_pad, FX.affinity_w)
+      local cx = math.max(x + FX.gap, x0 + FX.right - w)
       Chip(out, cx, r1, w, chip)
       DrawPieces(out, pieces, cx + (w - pw) / 2, r1, "", style)
     end
 
     -- Row 2: the set's slots, the worn count and one chip per tier with its reward and its piece bars.
     local function TierRow(out, F, S, x0, r2)
-      local E, SI = IC.effect, IC.set_icons
-      local x = Section(out, x0 + E.left, r2, E.sprites.equip)
+      local FX, SI = IC.effect, IC.set_icons
+      local x = Section(out, x0 + FX.left, r2, FX.sprites.equip)
       for slot = 1, #SI.slot_sprites do
         if S.rows[slot] ~= nil then
           local sp = S.worn[slot] == true and {SI.worn_atlas, SI.slot_worn_sprites[slot]} or {SI.slot_atlas, SI.slot_sprites[slot]}
-          out[#out + 1] = {kind = "sprite", x = x, y = r2 - E.slot[2] / 2, value = {sp[1], sp[2], E.slot[1], E.slot[2]}}
-          x = x + E.slot[1] + E.gap
+          out[#out + 1] = {kind = "sprite", x = x, y = r2 - FX.slot[2] / 2, value = {sp[1], sp[2], FX.slot[1], FX.slot[2]}}
+          x = x + FX.slot[1] + FX.gap
         end
       end
       if not IC.no_player then
         x = DrawPieces(out, {{text = string.format("%d/%d", S.nworn or 0, S.nslots or 0)}}, x, r2, "", "ink")
       end
-      x = x + E.tier_gap
+      x = x + FX.tier_gap
       -- The tier chips reach the right edge; the room is split by their natural widths.
       local nat, total = {}, 0
       for i, t in ipairs(F.tiers) do
         local on = not IC.no_player and (S.nworn or 0) >= (tonumber(t.pieces) or math.huge)
         local pieces = EffPieces(t.reward or {})
         local style = (on or IC.no_player) and "white" or "ink"   -- the off plate is light: the card's dark text
-        local w = math.max(PiecesWidth(pieces, style, E.tier_scale), E.tier_min) + 2 * E.chip_pad
+        local w = math.max(PiecesWidth(pieces, style, FX.tier_scale), FX.tier_min) + 2 * FX.chip_pad
         nat[i] = {pieces = pieces, w = w, on = on, style = style, need = tonumber(t.pieces) or 2}
         total = total + w
       end
-      local room = (x0 + E.right) - x - (#nat - 1) * E.tier_gap
+      local room = (x0 + FX.right) - x - (#nat - 1) * FX.tier_gap
       for _, t in ipairs(nat) do
         local w = total > 0 and math.max(t.w, room * t.w / total) or t.w
-        Chip(out, x, r2, w, t.on and E.sprites.chip_on or (IC.no_player and E.sprites.chip_blue or E.sprites.chip_off), E.tier_h)
+        Chip(out, x, r2, w, t.on and FX.sprites.chip_on or (IC.no_player and FX.sprites.chip_blue or FX.sprites.chip_off), FX.tier_h)
         -- The reward centred, its text shrunk to fit the chip (down to tier_scale_min).
-        local sc = E.tier_scale
+        local sc = FX.tier_scale
         local pw = PiecesWidth(t.pieces, t.style, sc)
-        if pw > w - 2 * E.chip_pad then
-          sc = math.max(E.tier_scale_min, sc * (w - 2 * E.chip_pad) / pw)
+        if pw > w - 2 * FX.chip_pad then
+          sc = math.max(FX.tier_scale_min, sc * (w - 2 * FX.chip_pad) / pw)
           pw = PiecesWidth(t.pieces, t.style, sc)
         end
-        DrawPieces(out, t.pieces, x + (w - pw) / 2, r2 + E.reward_dy, "", t.style, sc)
-        local bx0, bx1 = x + E.bar_pad, x + w - E.bar_pad
-        local bw = (bx1 - bx0 - E.bar_gap * (t.need - 1)) / t.need
+        DrawPieces(out, t.pieces, x + (w - pw) / 2, r2 + FX.reward_dy, "", t.style, sc)
+        local bx0, bx1 = x + FX.bar_pad, x + w - FX.bar_pad
+        local bw = (bx1 - bx0 - FX.bar_gap * (t.need - 1)) / t.need
         for i = 1, t.need do
-          local name = i <= (S.nworn or 0) and (t.on and E.sprites.bar_white or E.sprites.bar_on) or E.sprites.bar_off
+          local name = i <= (S.nworn or 0) and (t.on and FX.sprites.bar_white or FX.sprites.bar_on) or FX.sprites.bar_off
           local sp = Spr(name)
-          out[#out + 1] = {kind = "sprite", x = bx0 + (i - 1) * (bw + E.bar_gap), y = r2 + E.bar_dy,
-            value = {sp[1], sp[2], bw, E.bar_h}}
+          out[#out + 1] = {kind = "sprite", x = bx0 + (i - 1) * (bw + FX.bar_gap), y = r2 + FX.bar_dy,
+            value = {sp[1], sp[2], bw, FX.bar_h}}
         end
-        x = x + w + E.tier_gap
+        x = x + w + FX.tier_gap
       end
     end
 
     -- The effect page's items: row 1 the passive and the affinity, row 2 the set tiers.
     function G.item_card_effect_items(rect)
-      local E, F = IC.effect, G.icEffect
+      local FX, F = IC.effect, G.icEffect
       local out = {}
       local x0, y0 = rect[1], rect[2]
-      PassiveRow(out, F, x0, y0 + E.row1)
+      PassiveRow(out, F, x0, y0 + FX.row1)
       if type(F.affinity) == "table" then
-        AffinityRow(out, F.affinity, x0, y0 + E.row1)
+        AffinityRow(out, F.affinity, x0, y0 + FX.row1)
       end
       if type(F.tiers) == "table" and #F.tiers > 0 and type(G.icSet) == "table" then
-        TierRow(out, F, G.icSet, x0, y0 + E.row2)
+        TierRow(out, F, G.icSet, x0, y0 + FX.row2)
       end
       return out
     end
@@ -301,9 +301,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
 
     -- The stat page's parts of a card without a player: each stat the item changes.
     function G.item_card_stat_parts(item)
-      local E, parts = IC.effect, {}
+      local FX, parts = IC.effect, {}
       for si = 0, #G.CHART_NUMBERS.stats.words - 1 do
-        local has, v = VRFW.host.command(2207870782 --[[CMND_GET_EQUIP_PARAM]], item, si)
+        local has, v = VRFW.host.command(VRFW.commands.GET_EQUIP_PARAM, item, si)
         v = has ~= false and tonumber(v) or 0
         local name = v ~= 0 and G.item_card_stat_name(si) or nil
         if name ~= nil then
@@ -316,10 +316,10 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
 
     -- The shown page's texts drawn on the icon layer (the stat page, the set page's title).
     function G.item_card_text_items(rect)
-      local E, out = IC.effect, {}
+      local FX, out = IC.effect, {}
       local width = rect[3] - rect[1] - 2 * (IC.set_icons.margin or 0)
       if G.icStatPage ~= nil and G.icPage == G.icStatPage then
-        local sc, groups = E.stat_scale, {}
+        local sc, groups = FX.stat_scale, {}
         for _, p in ipairs(G.icStats or {}) do
           local pieces = {}
           if p.icon ~= nil then
@@ -335,7 +335,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
           for _, g in ipairs(groups) do
             t = t + PiecesWidth(g, "ink", scale)
           end
-          return t + math.max(0, #groups - 1) * E.stat_gap
+          return t + math.max(0, #groups - 1) * FX.stat_gap
         end
         local total = Total(sc)
         if total > width and total > 0 then
@@ -344,17 +344,17 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
         end
         local x = rect[1] + ((rect[3] - rect[1]) - total) / 2
         for _, g in ipairs(groups) do
-          DrawPieces(out, g, x, rect[2] + E.stat_row, "", "ink", sc)
-          x = x + PiecesWidth(g, "ink", sc) + E.stat_gap
+          DrawPieces(out, g, x, rect[2] + FX.stat_row, "", "ink", sc)
+          x = x + PiecesWidth(g, "ink", sc) + FX.stat_gap
         end
       elseif G.icSetPage ~= nil and G.icPage == G.icSetPage and type(G.icSetTitle) == "string" then
-        local sc = E.title_scale
+        local sc = FX.title_scale
         local w = EffWidth(G.icSetTitle, "ink") * sc
         if w > width and w > 0 then
           sc = sc * width / w
           w = width
         end
-        DrawPieces(out, {{text = G.icSetTitle}}, rect[1] + ((rect[3] - rect[1]) - w) / 2, rect[2] + E.title_y, "", "ink", sc)
+        DrawPieces(out, {{text = G.icSetTitle}}, rect[1] + ((rect[3] - rect[1]) - w) / 2, rect[2] + FX.title_y, "", "ink", sc)
       end
       return out
     end

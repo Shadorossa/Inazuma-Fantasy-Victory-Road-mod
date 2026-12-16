@@ -84,6 +84,17 @@ if VRFW.tab_bar_caps == nil then
     return xf, xl, y
   end
 
+  --- Advanced: Where the tabs of `spec`'s bar stand on screen: left, top, width, height from the first tab's plate to the
+  --- last one's (px of the 1920x1080 screen, y down), read from the tabs themselves; nothing while the bar is not
+  --- measurable yet. A guide stop's `find` (docs/framework/guide.md) through the screen's own function.
+  function T.place(spec)
+    local xf, xl, y = measure(spec)
+    if xf == nil then
+      return nil
+    end
+    return xf - T.CORNER_DX, -y + T.CORNER_DY, xl - xf + 2 * T.CORNER_DX, -2 * T.CORNER_DY
+  end
+
   --- Advanced: A new caps state table.
   function T.new()
     return {opened = false, pending = false, tries = 0, set = false}

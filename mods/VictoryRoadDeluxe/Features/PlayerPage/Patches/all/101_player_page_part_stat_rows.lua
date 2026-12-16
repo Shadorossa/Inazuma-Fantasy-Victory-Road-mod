@@ -12,17 +12,17 @@ function VictoryRoadDeluxe.player_page_part_stat_rows(E)
   local ROWS = G.CHART_NUMBERS.rows                                -- player_page_layout.toml [chart_numbers.rows]
   G.GAUGE = {X = ROWS.gauge_x, W = ROWS.gauge_w, H = ROWS.gauge_h}  -- track: x from the column's left, width, height
   -- team13_16 layout.
-  G.GG = {NODE = 3407907417 --[[_pos_bar01]], TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
+  G.GG = {NODE = VRFW.name_ids._pos_bar01, TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
     FILL_X = -59, FILL_W = 166,
-    HIDE = {156590433 --[[_num_param_dmy01]], 2421960923 --[[_num_param_dmy02]],
-      501779097 --[[_beans_bar01]] --[[_beans_bar01: the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
+    HIDE = {VRFW.name_ids._num_param_dmy01, VRFW.name_ids._num_param_dmy02,
+      VRFW.name_ids._beans_bar01 --[[the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
     PRIMS = {3484572139, 1455097937, 1533119290},
-    TRACK_QUAD = 3904782638 --[[_beans_param_base01]], GAIN_QUAD = 3341153111 --[[_beans_bar_slash01]],
-    FILL_QUAD = 720708095 --[[_beans_bar_base01]],
+    TRACK_QUAD = VRFW.name_ids._beans_param_base01, GAIN_QUAD = VRFW.name_ids._beans_bar_slash01,
+    FILL_QUAD = VRFW.name_ids._beans_bar_base01,
     -- sprite slots of those three meshes and the retail track sprite (team13_16 atlas)
-    SLOT_TRACK_QUAD = 1215825632 --[[beans_param_base01]], SLOT_GAIN_QUAD = 192955831 --[[beans_bar_slash01]],
-    SLOT_FILL_QUAD = 2201244747 --[[beans_bar_base01]], SP_TRACK = 2201244747 --[[beans_bar_base01]],
-    TX_GAUGE = 995892987 --[[#/menu/102_team/team13/team13_16/team13_16.g4tx]],
+    SLOT_TRACK_QUAD = VRFW.name_ids.beans_param_base01, SLOT_GAIN_QUAD = VRFW.name_ids.beans_bar_slash01,
+    SLOT_FILL_QUAD = VRFW.name_ids.beans_bar_base01, SP_TRACK = VRFW.name_ids.beans_bar_base01,
+    TX_GAUGE = VRFW.crc32("#/menu/102_team/team13/team13_16/team13_16.g4tx"),
     MIN_W = 0.5,                                                   -- narrower quads are hidden (gauge units)
     PRIM_VIS = VRFW.commands.PRIM_VISIBLE}
 
@@ -41,8 +41,8 @@ function VictoryRoadDeluxe.player_page_part_stat_rows(E)
   end
   G.bars_visible = BarsVisible
 
-  G.SP_GAIN = 688076274 --[[victoryroaddeluxe_page_gauge_gain]]
-  G.SP_BOOST = 2586443762 --[[victoryroaddeluxe_page_gauge_birthday]]   -- a temporary boost's fill (host page_stat_boost)
+  G.SP_GAIN = VRFW.name_ids.victoryroaddeluxe_page_gauge_gain
+  G.SP_BOOST = VRFW.name_ids.victoryroaddeluxe_page_gauge_birthday   -- a temporary boost's fill (host page_stat_boost)
   G.TALENT = ROWS.talent                                      -- the carried Talents' part ([chart_numbers.rows] talent)
   G.boostOn = G.boostOn or {}                                 -- bar instance -> the sprite its gain quad shows instead
   function G.row_mark(k)
@@ -439,10 +439,10 @@ function VictoryRoadDeluxe.player_page_part_stat_rows(E)
   for k = 0, 7 do
     G.TRACE[k] = nil
   end
-  G.TRACE[0], G.TRACE[1], G.TRACE[2], G.TRACE[3] = 2553785024 --[[victoryroaddeluxe_page_stat_bar0]], 4012939862 --[[victoryroaddeluxe_page_stat_bar1]],
-    1983499244 --[[victoryroaddeluxe_page_stat_bar2]], 20904826 --[[victoryroaddeluxe_page_stat_bar3]]
-  G.TRACE[4], G.TRACE[5], G.TRACE[6], G.TRACE[7] = 2673503961 --[[victoryroaddeluxe_page_stat_bar4]], 3898433103 --[[victoryroaddeluxe_page_stat_bar5]],
-    1901334517 --[[victoryroaddeluxe_page_stat_bar6]], 106119011 --[[victoryroaddeluxe_page_stat_bar7]]
+  G.TRACE[0], G.TRACE[1], G.TRACE[2], G.TRACE[3] = VRFW.name_ids.victoryroaddeluxe_page_stat_bar0, VRFW.name_ids.victoryroaddeluxe_page_stat_bar1,
+    VRFW.name_ids.victoryroaddeluxe_page_stat_bar2, VRFW.name_ids.victoryroaddeluxe_page_stat_bar3
+  G.TRACE[4], G.TRACE[5], G.TRACE[6], G.TRACE[7] = VRFW.name_ids.victoryroaddeluxe_page_stat_bar4, VRFW.name_ids.victoryroaddeluxe_page_stat_bar5,
+    VRFW.name_ids.victoryroaddeluxe_page_stat_bar6, VRFW.name_ids.victoryroaddeluxe_page_stat_bar7
 
   -- The eight gauge values of status handle `hdl` in group order: a provider's stat, else the game's, plus the boost
   -- host's points (G.boosts, by group); Luck from the page's Luck reading of the unboosted stats.

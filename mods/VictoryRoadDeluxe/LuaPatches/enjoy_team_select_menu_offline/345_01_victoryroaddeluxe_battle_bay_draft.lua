@@ -318,7 +318,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
   NODE_POS = VRFW.commands.NODE_POSITION --[[(layer, idx, node, axis 0/1/2, value): local node translation]],
   NODE_SCALE = VRFW.commands.NODE_SIZE --[[(layer, idx, node, sx, sy): local node scale]],
   -- Sprite swap command 558735651 takes (layer, texture file, sprite, material texture, 0, idx).
-  TEX_NUM = 1677382518 --[[#/menu/200_icon/100_num/num_menu01.g4tx (MENU_RES of this menu)]],
+  TEX_NUM = VRFW.crc32("#/menu/200_icon/100_num/num_menu01.g4tx") --[[MENU_RES of this menu]],
   SPR_GREY = 1967881488 --[[icon_chr_grayout01_s: the small card's grey (136 x 100)]],
   SPR_GREY_L = 2195302709 --[[icon_chr_base01_type_gray01: the large card's grey (212 x 132), the pack's backs]],
   SPR_Q = 3747115962,
@@ -417,7 +417,7 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   QUAD = 1266473478,
   TXT = 3862114360,
   CREST = 3913241430,
-  ART = 3231088235 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx]],
+  ART = VRFW.crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx"),
   -- The game's art of the effects: the card shines of the cards' atlas (VRFW.atlases.CARD_BASES) and two four-point
   -- stars (Modes/BattleBay/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
   ART_CARD = nil, ART_STAR = nil, ART_STAR_BEST = nil,
@@ -1726,7 +1726,7 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(1558704558, B.MENU, false)
   local text = VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_QUIT_ASK)
-  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(1558704558, B.MENU, true)
   return yes
 end
@@ -1786,7 +1786,7 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(1558704558, B.MENU, false)
   local yes = VRFW.question.ask(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_ASK),
-    {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+    {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(1558704558, B.MENU, true)
   return yes
 end
@@ -2375,10 +2375,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.

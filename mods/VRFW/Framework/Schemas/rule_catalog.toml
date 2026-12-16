@@ -23,6 +23,8 @@ rate_kinds = { type = "ints" }
 rva = { type = "int" }
 retail = { type = "number" }
 focus_duel = { type = "bool" }
+timer = { type = "bool", doc = "it is a time: never set under the floor of `timing`" }
+check_group = { type = "string", doc = "the knobs of one group are checked together" }
 
 [add.entry.Knob.id]
 type = "string"
@@ -45,20 +47,21 @@ max = { type = "number" }
 hook = { type = "string", required = true }
 summary = { type = "string", required = true }
 keys = { type = "strings" }
+key_ranges = { type = "table", doc = "the least and the most each key takes: `{ range_m = [0.0, 94.0] }`" }
+list_keys = { type = "strings", doc = "the keys whose value is a list" }
 
 [add.entry.Team.id]
 type = "string"
 required = true
 
-[add.entry.Condition]
-entry_table = "condition"
+[add.entry.RuleCondition]
 min = { type = "number" }
 max = { type = "number" }
 measure = { type = "string" }
 summary = { type = "string", required = true }
 needs = { type = "string" }
 
-[add.entry.Condition.id]
+[add.entry.RuleCondition.id]
 type = "name"
 required = true
 
@@ -90,16 +93,14 @@ min_samples = { type = "int" }
 [add.entry.Power]
 entry_table = "power"
 single = true
-counter_shot_power_rate = { type = "number" }
 counter_shot_tension_rate = { type = "number" }
-shot_block_basic_rate = { type = "number" }
 duel_win_table = { type = "any" }
+duel_win_table_knobs = { type = "strings", doc = "the knobs that hold the power ratio of each step of `duel_win_table`" }
 
 [add.entry.Elements]
 entry_table = "elements"
 single = true
 advantage = { type = "number" }
-own_element = { type = "number" }
 answers = { type = "lists" }
 
 [add.entry.Element]
@@ -112,6 +113,7 @@ beats = { type = "int" }
 entry_table = "class"
 commander = { type = "bool" }
 personality = { type = "string" }
+archetype = { type = "string", doc = "the archetype of the teams that play with it" }
 
 [add.entry.Class.id]
 type = "string"
@@ -132,23 +134,62 @@ key = { type = "string", required = true }
 play_mode = { type = "ints", required = true }
 user_team = { type = "string" }
 
-[add.entry.Trigger]
-entry_table = "trigger"
-name = { type = "name", required = true }
-id = { type = "int", required = true }
+[add.entry.RuleTrigger]
+id = { type = "name", required = true }
+number = { type = "int", required = true }
 fired_by = { type = "string", required = true }
 actor = { type = "bool" }
 move = { type = "bool" }
 args = { type = "strings" }
+numbers = { type = "table", doc = "the names of the numbers its argument takes: `{ shot_zone = 16 }`" }
 
-[add.entry.Effect]
-entry_table = "effect"
+[add.entry.RuleEffect]
 on = { type = "strings" }
 min = { type = "number" }
 summary = { type = "string", required = true }
 words = { type = "strings" }
 sink = { type = "bool" }
 
-[add.entry.Effect.id]
+[add.entry.RuleEffect.id]
 type = "name"
 required = true
+
+[add.entry.GameValue]
+entry_table = "game_value"
+doc = "a value of the game a rule may change by its name"
+name = { type = "name", required = true }
+class = { type = "string", required = true, doc = "the game class that holds it" }
+member = { type = "string", required = true }
+summary = { type = "string", required = true }
+
+[add.entry.Span]
+entry_table = "span"
+doc = "a stretch of a match a rule may hold `during`"
+name = { type = "name", required = true }
+start = { type = "string", required = true, doc = "the trigger that starts it" }
+end = { type = "strings", required = true, doc = "the triggers that end it" }
+join = { type = "string", doc = "the trigger of a player who comes in while it lasts" }
+summary = { type = "string", required = true }
+
+[add.entry.PadRead]
+entry_table = "pad_read"
+single = true
+doc = "the commands of the pad each reading looks at"
+shooting = { type = "strings" }
+shooting_with_ball = { type = "strings" }
+shooting_ball_in_flight = { type = "strings" }
+tackling = { type = "strings" }
+sprinting = { type = "strings" }
+pass_target_left = { type = "strings" }
+pass_target_right = { type = "strings" }
+press_order = { type = "strings" }
+
+[add.entry.Stick]
+entry_table = "stick"
+single = true
+axes = { type = "lists", doc = "the two commands of each stick" }
+
+[add.entry.Timing]
+entry_table = "timing"
+single = true
+floor_s = { type = "number", doc = "the least a time may be set to, in seconds" }

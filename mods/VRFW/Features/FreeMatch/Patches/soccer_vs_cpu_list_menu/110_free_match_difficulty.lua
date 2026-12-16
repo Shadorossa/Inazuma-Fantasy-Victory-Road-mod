@@ -17,9 +17,9 @@ local K = {
   ITEM = VRFW.name_ids.mainmenu90_19_vs_cpu_list_item,
   MENU = VRFW.name_ids.soccer_vs_cpu_list_menu,
   ORB_LAYER = VRFW.name_ids.vsroute01_06b_town_map_piece_clear_icon,
-  POS = {[6] = 1611754387, [7] = 4179114537, [8] = 2384399039, [9] = 276537116},   -- _pos_clear01..04
+  POS = {[6] = VRFW.name_ids._pos_clear01, [7] = VRFW.name_ids._pos_clear02, [8] = VRFW.name_ids._pos_clear03, [9] = VRFW.name_ids._pos_clear04},
   ORB_ATLAS = 2855820778,    -- #/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx
-  ORB_SPRITE = {[6] = 1729383857, [7] = 4263320587, [8] = 2300193949, [9] = 394180926},   -- clear_icon01..04: each orb's retail sprite and slot
+  ORB_SPRITE = {[6] = VRFW.name_ids.clear_icon01, [7] = VRFW.name_ids.clear_icon02, [8] = VRFW.name_ids.clear_icon03, [9] = VRFW.name_ids.clear_icon04},   -- clear_icon01..04: each orb's retail sprite and slot
   -- The quads of each class orb besides the orb itself (its two glow copies and its ring), hidden under a rank hexagon.
   ORB_GLOWS = {
     [6] = {"_clear_icon01_add01", "_clear_icon01_add02", "_clear_ring01_01"},
@@ -210,7 +210,7 @@ function FM.draw_orb(instance, game, cleared)
     FM.drawn[instance] = row
   end
   for d = 6, 9 do
-    funcLuaMenuCommand(2158717427, K.ORB_LAYER, K.POS[d], row.marks[d] == true, instance)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS[d], row.marks[d] == true, instance)
   end
 end
 
@@ -232,10 +232,10 @@ function FM.paint_row(instance, game, cleared)
     return marks
   end
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, K.ORB_LAYER, instance, true)
-  funcLuaMenuCommand(2158717427, K.ORB_LAYER, K.POS_BASE01, true, instance)
-  funcLuaMenuCommand(2158717427, K.ORB_LAYER, K.POS_BASE02, true, instance)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE01, true, instance)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE02, true, instance)
   funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, K.ORB_LAYER, K.CLEAR_BASE01, false, instance)
-  funcLuaMenuCommand(2158717427, K.ORB_LAYER, K.POS_CLEAR05, false, instance)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_CLEAR05, false, instance)
   local shown = FM.best(game, cleared)
   if shown == 0 then
     shown = badge_class(game)
@@ -288,11 +288,11 @@ function FM.decide(game, story)
     local locked = FM.text(K.TXT_LOCKED)
     if locked ~= nil then
       funcLuaMenuCommand(1558704558, K.MENU, false)
-      funcLuaCommand(2599933690, 0, 2086672038 --[[sy0003]])
+      funcLuaCommand(2599933690, 0, VRFW.name_ids.sy0003)
       VRFW.question.notice(locked)
       funcLuaMenuCommand(1558704558, K.MENU, true)
     else
-      funcLuaCommand(VRFW.commands.SND_PLAY_SE, 2086672038 --[[sy0003]])
+      funcLuaCommand(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0003)
     end
     return true
   end
@@ -301,9 +301,9 @@ function FM.decide(game, story)
     return false
   end
   local text = 2509321689 --[[¿Empezar partido?]]
-  local ok, team = funcLuaCommand(2204933160, game)
+  local ok, team = funcLuaCommand(VRFW.commands.GAME_RIVAL_TEAM, game)
   if ok then
-    local ok2, name = funcLuaCommand(2151743654, team, 2)
+    local ok2, name = funcLuaCommand(VRFW.commands.TEAM_INFO, team, 2)
     local ask = FM.text(K.TXT_ASK)
     if ok2 and name ~= nil and name ~= "" and ask ~= nil and string.find(ask, "{1}", 1, true) then
       text = VRFW.text_fold.fill_template(ask, name)
@@ -316,19 +316,19 @@ function FM.decide(game, story)
   end
   -- the steps of soccer_vs_cpu_class_select_menu OnDecideFocus, at the opponent's only class
   local diff = diffs[1]
-  if funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, 811496143 --[[soccer_top_menu]]) then
+  if funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, VRFW.name_ids.soccer_top_menu) then
     if VRFW.param.has(VRFW.menu_keys.TOP_MENU_MATCH) then
       VRFW.param.clear(VRFW.menu_keys.TOP_MENU_MATCH)
     end
     VRFW.param.set(VRFW.menu_keys.TOP_MENU_MATCH, 1)
   end
-  BrightFadeAllMenu(2721617045 --[[fade_menu_encount]], true)
+  BrightFadeAllMenu(VRFW.name_ids.fade_menu_encount, true)
   local ret, ret2 = funcLuaCommand(VRFW.commands.GAME_INFO, game, 4)
   if not ret then
     ret2 = 3468355528 --[[s90g001]]
   end
   funcLuaCommand(VRFW.commands.SET_PRE_MATCH_SOCCER_GAME_ID, game)
-  funcLuaCommand(1104380539, diff)
+  funcLuaCommand(VRFW.commands.DIFFICULTY_HELPER, diff)
   VRFW.free_match_rank.arm(game, diff)
   local okr = funcLuaCommand(VRFW.commands.RESERVE_SOCCER, game, ret2, diff)
   Log("reserve", game, ret2, diff, okr)
@@ -338,7 +338,7 @@ end
 
 -- the focused opponent's game (0 = none)
 local function Focused()
-  local ok, g = funcLuaMenuCommand(1666448199, 0)
+  local ok, g = funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_DATA, 0)
   if ok and type(g) == "number" then
     return g
   end
@@ -347,7 +347,7 @@ end
 
 -- Advanced: the team of `game`'s row of class `d` (nil = no answer)
 function FM.team(game, d)
-  local has, team = VRFW.host.command(2204933160, game, d)
+  local has, team = VRFW.host.command(VRFW.commands.GAME_RIVAL_TEAM, game, d)
   if has and type(team) == "number" and team ~= 0 then
     return team
   end
@@ -361,13 +361,13 @@ end
 
 -- the preview's team name and emblem for `team` (the retail OnChangeFocus steps)
 local function TeamHeader(team)
-  local has, name = VRFW.host.command(2151743654, team, 2)
+  local has, name = VRFW.host.command(VRFW.commands.TEAM_INFO, team, 2)
   if has then
-    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 3778687894 --[[_text_team_name01]], name or "", 0)
+    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.mainmenu90_34_cpu_team_formation, VRFW.name_ids._text_team_name01, name or "", 0)
   end
-  local has2, emblem = VRFW.host.command(2151743654, team, 6, 0)
+  local has2, emblem = VRFW.host.command(VRFW.commands.TEAM_INFO, team, 6, 0)
   if has2 then
-    funcLuaMenuCommand(3190452549, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 0, 574244154 --[[_cpu_icon_emblem_dmy01]], 1949581463 --[[cpu_icon_emblem_dmy01]], emblem)
+    funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, 0, VRFW.name_ids._cpu_icon_emblem_dmy01, VRFW.name_ids.cpu_icon_emblem_dmy01, emblem)
     local L = HostL()
     if L ~= nil then
       pcall(function() L.n10 = emblem end)
@@ -427,10 +427,10 @@ local function HideClass()
   if R == nil or R.cls or FM.off() then
     return
   end
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 2841109264 --[[_chronicle_gtxt_lv01]], false, 0)
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 2839039721 --[[_chronicle_lv_num_dmy01]], false, 0)
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 126765991 --[[_cpu_icon_class_dmy01]], false, 0)
-  funcLuaMenuCommand(1233047821, 1835074715 --[[mainmenu90_34_cpu_team_formation]], 0, 51927332 --[[the "Nv." number]], false)
+  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, VRFW.name_ids._chronicle_gtxt_lv01, false, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, VRFW.name_ids._chronicle_lv_num_dmy01, false, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, VRFW.name_ids._cpu_icon_class_dmy01, false, 0)
+  funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, 0, VRFW.name_ids.num_chronicle_lv --[[the "Nv." number]], false)
 end
 
 if VRFW.host ~= nil then
@@ -459,7 +459,7 @@ if VRFW.host ~= nil then
       if team ~= nil then
         local ok, cur = pcall(function() return L.n2 end)
         if ok and cur ~= team and pcall(function() L.n2 = team end) then
-          local n = VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM --[[created instances]], 1835074715 --[[mainmenu90_34_cpu_team_formation]])
+          local n = VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM --[[created instances]], VRFW.name_ids.mainmenu90_34_cpu_team_formation)
           if type(n) == "number" and n >= 1 then
             TeamHeader(team)
           end
@@ -484,7 +484,7 @@ if VRFW.host ~= nil then
       if game == 0 then
         return nxt(a1, a2, ...)
       end
-      local ok, ret5 = funcLuaMenuCommand(1666448199, 3)
+      local ok, ret5 = funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_DATA, 3)
       if not ok then
         ret5 = 0
       end
@@ -522,7 +522,7 @@ if VRFW.host ~= nil then
       end
       return VRFW.host.with_function("funcLuaCommand", function(raw)
         return function(id, ...)
-          if id == 2204933160 and select("#", ...) == 1 then
+          if id == VRFW.commands.GAME_RIVAL_TEAM and select("#", ...) == 1 then
             local game = ...
             local d = type(game) == "number" and game ~= 0 and FM.preview(game) or nil
             local team = d ~= nil and FM.team(game, d) or nil

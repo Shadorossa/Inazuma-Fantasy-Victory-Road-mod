@@ -16,9 +16,9 @@ local SPIRIT = {
   CHANGE_CLEAR = @crc:CMND_VICTORYROADDELUXE_CHANGE_CLEAR@,              -- (base) -> ok
   MIXIMAX_CANDIDATES = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES@,  -- (base) -> code, n, allowed, refused (packed)
   MIXIMAX_MOVES = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_PARTNER_MOVES@,    -- (base, partner) -> n, n x (move, refusal) per row
-  MIXIMAX_SET = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SET@,                -- (base, partner, move, 0, partner set) -> code (0 = made)
-  MIXIMAX_GET = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_GET@,                -- (base) -> partner handle, partner character
-  MIXIMAX_CLEAR = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_CLEAR@,            -- (base) -> ok
+  MIXIMAX_SET = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SET@,                -- (base, partner, move, 0, partner set[, base set]) -> code (0 = made)
+  MIXIMAX_GET = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_GET@,                -- (base) -> partner handle, partner character (the set he wears)
+  MIXIMAX_CLEAR = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_CLEAR@,            -- (base) -> ok (the set he wears)
   CREATE_ENTRIES = @crc:CMND_VICTORYROADDELUXE_CREATE_ENTRIES@,          -- () -> create flag, n, n create entries
 }
 -- The game's item commands and the loader's UI flags the Mix picker's create entries need.
@@ -37,24 +37,25 @@ local SPIRIT_TEXT = {
   REFUSED = @crc:VictoryRoadDeluxe.SkillBoardMixRefused@,
   FAILED = @crc:VictoryRoadDeluxe.SkillBoardMixFailed@,
   ASK_UNDO = @crc:VictoryRoadDeluxe.SkillBoardMixAskUndo@,
+  NEW_SET = @crc:VictoryRoadDeluxe.SkillBoardMixNewSet@,
 }
 -- The sentence of each refusal code MIXIMAX_MOVES answers for a partner move (Spirit/Scripts/lib/miximax_learnable.lua:
--- 1 the base has it, 2 a real skill).
+-- 1 the base has it, 2 a real skill, 3 locked at the partner's level).
 local MOVE_REFUSAL_TEXT = {
   [1] = @crc:VictoryRoadDeluxe.SkillBoardMixMoveKnown@,
   [2] = @crc:VictoryRoadDeluxe.SkillBoardMixMoveRealSkill@,
+  [3] = @crc:VictoryRoadDeluxe.SkillBoardMixMoveLocked@,
 }
 -- The carrier kinds SLOT_OF answers.
 local CARRIER = {MIXIMAX = 1, CHANGE = 2}
--- MIXIMAX_CANDIDATES' code when no saved card can be the partner (Spirit/Scripts/miximax.lua).
-local MIXIMAX_NO_PARTNER = 23
--- The panel id of the miximax question in the partner bank (the general window draws the pair panel for it).
-local MIXIMAX_PANEL = @crc:VictoryRoadDeluxe.miximax_pair_panel@
+-- MIXIMAX_CANDIDATES' code when no saved card can be the partner, and MIXIMAX_SET's when the base wears his own card
+-- (a miximax belongs to a set of his, owner 2026-12-15) (Spirit/Scripts/miximax.lua).
+local MIXIMAX_NO_PARTNER, MIXIMAX_NO_BASE_SET = 23, 26
 -- The partner pick's values (in one table: the screen chunk is near Lua's 200 locals): the hex digits of one packed
--- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick) and the CHARA_STATUS field of a
--- card's character, and pick_partner's code when the candidates command itself failed (it answers false, never a code:
--- no pair rule refused anything, so the player is told the list could not be read, never «this pair cannot be made»).
-local PICK = {DIGITS = 8, CHARA_FIELD = 1, FAILED = -1}
+-- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick), the values before the cards of
+-- one of its refusal groups, the CHARA_STATUS field of a card's character, and pick_partner's code when the
+-- candidates command itself failed (it answers false, never a code: no pair rule refused anything, so the player is told the list could not be read, never «this pair cannot be made»).
+local PICK = {DIGITS = 8, GROUP_HEAD = 4, CHARA_FIELD = 1, FAILED = -1}
 
 local function unsigned(v)
   return VRFW.ids.unsigned(tonumber(v) or 0)
@@ -83,10 +84,26 @@ local function unpacked(text)
   return out
 end
 
+-- The refused cards of a candidates answer (Spirit/Scripts/pairing.lua Pairing.Refusals: per group the text id, the
+-- characters of {1} and {2}, the number of cards, the cards) as VRFW.bank_pick's `refusals`.
+local function refusals_of(answer)
+  local values, out, at = unpacked(answer), {}, 1
+  while values[at + PICK.GROUP_HEAD - 1] ~= nil do
+    local first, second, last = values[at + 1], values[at + 2], at + PICK.GROUP_HEAD - 1 + values[at + 3]
+    local cards = {}
+    for i = at + PICK.GROUP_HEAD, last do
+      cards[#cards + 1] = values[i]
+    end
+    out[#out + 1] = {text = Board.text(values[at], first ~= 0 and chara_name(first) or "", second ~= 0 and chara_name(second) or ""),
+      cards = cards}
+    at = last + 1
+  end
+  return out
+end
+
 -- The partner the player picks in the character bank among the candidates `command` allows for the shown player
 -- (one command answer, read once per pick): {hdl, chara, move}, false when he backs out, nil and the command's code
--- when there is none (PICK.FAILED when the command failed). A refused candidate with a refusal text of his own shows
--- that text when pressed.
+-- when there is none (PICK.FAILED when the command failed). A refused candidate says his reason when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
 -- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
@@ -107,18 +124,8 @@ local function pick_partner(command, cover, step)
   for _, hdl in ipairs(allowed) do
     is_allowed[hdl] = true
   end
-  local own, pairs_of = {}, unpacked(answer[4])
-  for i = 1, #pairs_of - 1, 2 do
-    local text = pairs_of[i]
-    own[text] = own[text] or {}
-    table.insert(own[text], pairs_of[i + 1])
-  end
-  local refusals = {}
-  for text, cards in pairs(own) do
-    refusals[#refusals + 1] = {text = Board.text(text), cards = cards}
-  end
   local pick, move, set = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
-    refusals = refusals, screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
+    refusals = refusals_of(answer[4]), screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
     moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets})
   -- the bank closed the cover once its card list was up: the board comes back now, after the bank
   Board.close_cover(cover)
@@ -130,28 +137,61 @@ local function pick_partner(command, cover, step)
     set = tonumber(set) or 0}
 end
 
--- Stores the miximax of the shown player with `partner` ({hdl, move, set}): the partner wears the set he was picked with
--- while the pair is checked and stored (its moves are the set's, docs/plans/bank-sets.md §5). Answers the Set code.
+-- Stores the miximax of the shown player with `partner` ({hdl, move, set}) in the set he wears. A miximax belongs to a
+-- set on both sides, never to the player himself (owner 2026-12-15): the partner picked with his own card (he has no
+-- set yet) gets a new set, a copy of what he wears; the base wearing his own card gets a new set «Miximax: <partner>»
+-- (his miximax extra build with that partner, a copy of what he wears). Each wears his set while the pair is checked
+-- and stored (the partner's moves are the set's, docs/plans/bank-sets.md §5; the base's Mix slot takes the carrier),
+-- then what he wore before. Answers the Set code and the base's new set (0 = none: the set he wears holds the pair).
 local function store_miximax(partner)
-  local TL = VRFW.team_loadout
-  if partner.set ~= 0 then
-    local worn, why = TL.set_wear(partner.hdl, partner.set)
-    if not worn then
-      Board.log("miximax partner set", partner.set, "not worn:", tostring(why))
-      return -1
+  local TL, B = VRFW.team_loadout, VictoryRoadDeluxe.card_builds
+  local partner_set, made_set = partner.set, false
+  if partner_set == 0 then
+    local slot, why = nil, "no card builds"
+    if B ~= nil then
+      slot, why = B.create_copy(partner.hdl)
+    end
+    if slot == nil then
+      Board.log("miximax partner: no new set:", tostring(why))
+      return -1, 0
+    end
+    partner_set, made_set = slot, true
+  end
+  local worn, why = TL.set_wear(partner.hdl, partner_set)
+  if not worn then
+    Board.log("miximax partner set", partner_set, "not worn:", tostring(why))
+    if made_set then TL.set_delete(partner.hdl, partner_set) end
+    return -1, 0
+  end
+  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set))) or -1
+  local base_set = 0
+  if code == MIXIMAX_NO_BASE_SET then
+    local slot, how = nil, "no card builds"
+    if B ~= nil then
+      slot, how = B.create_extra(chara, "miximax", partner.hdl)
+    end
+    local base_worn = slot ~= nil and TL.set_wear(chara, slot) == true
+    Board.log("miximax own card: new set", tostring(slot), tostring(how), base_worn and "worn" or "not worn")
+    if base_worn then
+      base_set = slot
+      code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, slot))) or -1
+      TL.set_wear(chara, nil)
     end
   end
-  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner.set))) or -1
-  if partner.set ~= 0 then
-    TL.set_wear(partner.hdl, nil)
+  TL.set_wear(partner.hdl, nil)
+  if code ~= 0 and made_set then
+    -- the pair was not stored: the set made for it goes again
+    TL.set_delete(partner.hdl, partner_set)
   end
-  return code
+  return code, base_set
 end
 
 local function make_miximax(cover)
-  -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there
+  -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there by
+  -- the pair dialog (Spirit/Patches/all/950_pair_dialog.lua)
   local partner, code = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
-    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX, panel = MIXIMAX_PANEL},
+    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX,
+    dialog = VictoryRoadDeluxe.pair_dialog.ID},
     sets = true})
   if partner == nil then
     refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
@@ -160,15 +200,20 @@ local function make_miximax(cover)
   if not partner then
     return
   end
-  code = store_miximax(partner)
-  Board.log("miximax", VRFW.ids.hex_text(chara), VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move), "set",
-    partner.set, "code", code)
+  local base_set
+  code, base_set = store_miximax(partner)
+  Board.log("miximax", VRFW.ids.hex_text(chara), "set", base_set, VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move),
+    "set", partner.set, "code", code)
   if code ~= 0 then
     refuse_with(Board.text(SPIRIT_TEXT.REFUSED))
     return
   end
   Board.sound("DECIDE")
-  Board.miximax_scene_play()
+  Board.miximax_scene_play(base_set ~= 0 and base_set or nil)
+  if base_set ~= 0 then
+    -- his own card stays as it was: the new set holds the pair (the set cards of the bank show it)
+    VRFW.question.notice(Board.text(SPIRIT_TEXT.NEW_SET, chara_name(partner.chara)))
+  end
 end
 
 local function make_change(cover)

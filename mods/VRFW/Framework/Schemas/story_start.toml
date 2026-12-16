@@ -24,6 +24,7 @@ quests = { type = "records", fields = { quest = { type = "int" }, state = { type
 search_words = { type = "ints" }
 story_matches = { type = "ints" }
 items = { type = "records", fields = { item = { type = "int" }, count = { type = "int" } } }
+items_obtained = { type = "records", fields = { item = { type = "int" }, catalog = { type = "int" } }, doc = "the items the collection shows as obtained: the item and its number in the collection" }
 team_info = { type = "records", fields = { args = { type = "ints" } } }
 team_set = { type = "records", fields = { args = { type = "ints" } } }
 story_roster = { type = "records", fields = { card = { type = "int" }, arg3 = { type = "bool" }, arg4 = { type = "bool" }, story_bank = { type = "bool" }, arg8 = { type = "bool" }, arg9 = { type = "bool" }, team_set = { type = "int" }, slot = { type = "int" }, arg12 = { type = "int" }, arg16 = { type = "bool" }, arg19 = { type = "bool" } } }

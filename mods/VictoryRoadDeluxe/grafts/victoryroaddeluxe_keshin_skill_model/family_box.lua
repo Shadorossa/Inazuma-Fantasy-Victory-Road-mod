@@ -290,6 +290,7 @@ do
     local page = pages[state.page + 1]
     local fam = fams[page.family]
     menu(C.TEXT, BOX_LAYER, TITLE, VRFW.text_fold.fill_template(VRFW.host.text(G.key), fam.title), 0)
+    VRFW.ui_palette.ink(BOX_LAYER, 0, TITLE, G.text_role)
     show_glyphs(state, #pages > 1)
     local priority = tonumber((menu(VRFW.commands.GET_DRAW_PRIORITY, BACK_LAYER, 0))) or 0
     priority = priority > 0 and priority + 1 or 0

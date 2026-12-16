@@ -36,9 +36,7 @@ do
   -- `apart` px left and right of the centre, `below` px under the window centre) and shown. A yes / no window opens its
   -- buttons on general_win_yn_btn, an OK window its one button on general_win_one_btn (retail initializeYNButton /
   -- initializeOneButton): both are placed (owner 2026-12-06: the OK of «Esta es la versión base de X.» stood at the
-  -- top-left, only the yes / no layer was placed). `placed` = they stand there
-  -- (read by a panel that shows the window whole, VictoryRoadDeluxe's pair panel); while `keep_hidden` is true (that
-  -- panel holds the window until it is whole) placed buttons wait for `show()`.
+  -- top-left, only the yes / no layer was placed).
   local L = {
     -- the button layers of a question window: yes / no, and the OK window's one button
     BUTTONS = {[VRFW.crc32("general_win_yn_btn")] = true, [VRFW.crc32("general_win_one_btn")] = true},
@@ -49,9 +47,8 @@ do
       GPOS = VRFW.commands.LAYER_GLOBAL_POSITION },
     config = nil,
     held = {},
+    placed = false,                                   -- the open window's buttons stand under the text
   }
-  VRFW.window_buttons.placed = false
-  VRFW.window_buttons.keep_hidden = false
 
   local function cmd(...)
     return VRFW.host.menu_command(...)
@@ -98,13 +95,8 @@ do
     cmd(L.C.POS, L.layer, tx - x, -(ty + y), 0, i)
   end
 
-  --- Advanced: Keeps placed buttons hidden (on = true) until show(), for a panel shown whole; false lets placing show them.
-  function VRFW.window_buttons.keep(on)
-    VRFW.window_buttons.keep_hidden = on == true
-  end
-
-  --- Advanced: Shows the held buttons and their cursor again; a no-op when none are held.
-  function VRFW.window_buttons.show()
+  -- Shows the held buttons and their cursor again.
+  local function show()
     for key, visible in pairs(L.held) do
       if visible then
         local layer, i = key:match("^(%d+):(%d+)$")
@@ -114,7 +106,7 @@ do
     L.held = {}
   end
 
-  -- The buttons under the text, then shown with their cursor (unless a panel keeps them hidden).
+  -- The buttons under the text, then shown with their cursor.
   local function place(c)
     local two = cmd(L.C.IS_OPEN, L.layer, 1) == true
     for i = 0, two and 1 or 0 do
@@ -123,19 +115,17 @@ do
         put(i, c.centre[1] + side * c.apart, c.centre[2] + c.below)
       end
     end
-    VRFW.window_buttons.placed = true
-    if not VRFW.window_buttons.keep_hidden then
-      VRFW.window_buttons.show()
-    end
+    L.placed = true
+    show()
   end
 
   VRFW.host.wrap_once("OnOpenLayer", "VRFW.window_buttons.hold", function(prev, layer, instance, ...)
     local r = table.pack(prev(layer, instance, ...))
     if L.BUTTONS[layer] and (instance or 0) == 0 then
-      VRFW.window_buttons.placed = false             -- a new window's buttons
+      L.placed = false                               -- a new window's buttons
       L.layer = layer
     end
-    if (L.BUTTONS[layer] or layer == L.CURSOR) and placing() ~= nil and not VRFW.window_buttons.placed then
+    if (L.BUTTONS[layer] or layer == L.CURSOR) and placing() ~= nil and not L.placed then
       hold(layer, instance or 0)
     end
     return table.unpack(r, 1, r.n)
@@ -143,13 +133,13 @@ do
   VRFW.host.wrap_once("OnOpenEndLayer", "VRFW.window_buttons.place", function(prev, layer, ...)
     local r = table.pack(prev(layer, ...))
     local c = layer == L.layer and placing() or nil
-    if c ~= nil and not VRFW.window_buttons.placed then
+    if c ~= nil and not L.placed then
       place(c)
     end
     return table.unpack(r, 1, r.n)
   end)
   VRFW.host.wrap_once("CloseBasaraShopLayer", "VRFW.window_buttons.close", function(prev, ...)
-    VRFW.window_buttons.placed, VRFW.window_buttons.keep_hidden, L.held, L.layer = false, false, {}, nil
+    L.placed, L.held, L.layer = false, {}, nil
     return prev(...)
   end)
 

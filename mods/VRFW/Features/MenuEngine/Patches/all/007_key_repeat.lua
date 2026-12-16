@@ -137,4 +137,20 @@ if VRFW.key_repeat == nil then
     end
     return self.done
   end
+
+  --- Advanced: The share of the wait that has run, 0 (not started) to 1 (over): how far an animation timed by it is.
+  function Wait:progress()
+    if self.done then
+      return 1
+    end
+    if self.deadline == nil then
+      return 0
+    end
+    local left = self.deadline - now()
+    if left <= 0 then
+      self.done = true
+      return 1
+    end
+    return 1 - left / self.ms
+  end
 end

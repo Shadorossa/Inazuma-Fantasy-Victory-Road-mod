@@ -94,7 +94,7 @@ local function progress_doc()
   doc.progress = type(doc.progress) == "table" and doc.progress or {}
   doc.earned = type(doc.earned) == "table" and doc.earned or {}
   doc.games = type(doc.games) == "table" and doc.games or {}
-  doc.rewarded = type(doc.rewarded) == "table" and doc.rewarded or {}   -- key -> { [item name] = true }: paid once
+  doc.rewarded = type(doc.rewarded) == "table" and doc.rewarded or {}   -- key -> { [id text of the item or card] = true }: paid once (paid_ids)
   doc.unclaimed = type(doc.unclaimed) == "table" and doc.unclaimed or {} -- key -> true: earned by a save scan, rewards wait for a claim
   doc.news = type(doc.news) == "table" and doc.news or {}                -- key -> true: earned, its notice not shown yet
   return doc
@@ -139,12 +139,12 @@ end
 local function rewards_of(t)
   local list = {}
   for name, n in pairs(type(t) == "table" and t or {}) do
-    local id = VRFW.ids.parse(name, { hash_names = true })
+    local id = VRFW.ids.item(name)
     n = math.floor(tonumber(n) or 0)
     if id ~= nil and n > 0 then
-      list[#list + 1] = { item = tostring(name), id = VRFW.ids.unsigned(id), count = n }
+      list[#list + 1] = { item = tostring(name), id = id, count = n }
     elseif n > 0 then
-      warn(string.format("reward item %s is not an item name or id: left out", tostring(name)))
+      warn(string.format("reward item %s is not an item of the game or of an active mod: left out", tostring(name)))
     end
   end
   table.sort(list, function(x, y) return x.item < y.item end)
@@ -234,9 +234,8 @@ local function achievement_of(d, grades, figures)
   end
   local item = nil
   if v.item ~= nil then
-    item = VRFW.ids.parse(v.item, { hash_names = true })
-    if item == nil then return nil, "item " .. tostring(v.item) .. " is not an item name or id" end
-    item = VRFW.ids.unsigned(item)
+    item = VRFW.ids.item(v.item)
+    if item == nil then return nil, "item " .. tostring(v.item) .. " is not an item of the game or of an active mod" end
   end
   if v.sum ~= nil and (v.count ~= nil or games) then return nil, "sum replaces count: leave count and games out" end
   if v.sum ~= nil and v.sum < 1 then return nil, "sum must be 1 or more" end
@@ -998,11 +997,11 @@ local function groups_of_categories()
   return list
 end
 
--- The rewards of achievement `a` as the screens list them: the label, each item and its amount, and `cards`: each
+-- The rewards of achievement `a` as the screens list them: the label, each item (its id) and its amount, and `cards`: each
 -- player card it gives (its card id, the chara param id the game's card fill draws, and the level it is signed at).
 local function rewards_view(a)
   local view = { label = VRFW.crc32(REWARD_LABEL), cards = {} }
-  for _, r in ipairs(a.rewards) do view[#view + 1] = { item = r.item, count = r.count } end
+  for _, r in ipairs(a.rewards) do view[#view + 1] = { item = r.id, count = r.count } end
   for i, c in ipairs(a.cards) do view.cards[i] = { card = c.id, level = c.level } end
   return view
 end
@@ -1121,6 +1120,19 @@ function VRFW.achievements.entries()
     items = items, colours = COLLECTOR.colours }
 end
 
+-- The ids of the rewards an entry `saved` of `rewarded` holds, as a set: what was paid counts by its item or card id,
+-- however it was written. New entries are id text (VRFW.ids.hex_text); older saves hold the item's or card's name as
+-- its declaration said it then (`tk_bb000001`, `VR.Currency.Passion_Points`, a mod's `<mod>.<name>`).
+local function paid_ids(saved)
+  local paid = {}
+  for name in pairs(type(saved) == "table" and saved or {}) do
+    local item, card = VRFW.ids.item(name), VRFW.ids.parse(name, { hash_names = true })
+    if item ~= nil then paid[item] = true end
+    if card ~= nil then paid[card] = true end
+  end
+  return paid
+end
+
 --- Internal: CMND_VRFW_ACHIEVEMENT_REWARDS() -> the rewards earned and not paid yet in the active save slot:
 --- { { key, item = <item id>, count, name = <item name> } | { key, card = <card id>, level, name = <card name> } … }
 --- (the menu side pays them, docs/framework/achievements.md §2b).
@@ -1129,12 +1141,12 @@ function VRFW.achievements.rewards()
   local doc, out = progress_doc(), {}
   for _, a in ipairs(LIST) do
     if doc.earned[a.key] ~= nil and not doc.unclaimed[a.key] then
-      local paid = type(doc.rewarded[a.key]) == "table" and doc.rewarded[a.key] or {}
+      local paid = paid_ids(doc.rewarded[a.key])
       for _, r in ipairs(a.rewards) do
-        if not paid[r.item] then out[#out + 1] = { key = a.key, item = r.id, count = r.count, name = r.item } end
+        if not paid[r.id] then out[#out + 1] = { key = a.key, item = r.id, count = r.count, name = r.item } end
       end
       for _, c in ipairs(a.cards) do
-        if not paid[c.card] then out[#out + 1] = { key = a.key, card = c.id, level = c.level, name = c.card } end
+        if not paid[c.id] then out[#out + 1] = { key = a.key, card = c.id, level = c.level, name = c.card } end
       end
     end
   end
@@ -1227,16 +1239,17 @@ function VRFW.achievements.claim_all()
   return #claimed
 end
 
---- Internal: CMND_VRFW_ACHIEVEMENT_REWARDED(key, item name) -> true: that reward of that achievement was given; it is
---- kept in the slot's document and never paid again.
-function VRFW.achievements.rewarded(key, name)
+--- Internal: CMND_VRFW_ACHIEVEMENT_REWARDED(key, id) -> true: that reward of that achievement (its item or card id) was
+--- given; it is kept in the slot's document by its id and never paid again, whatever name its declaration gives it later.
+function VRFW.achievements.rewarded(key, id)
   local doc = progress_doc()
-  key, name = tostring(key), tostring(name)
+  key = tostring(key)
+  local paid = VRFW.ids.hex_text(id)
   doc.rewarded[key] = type(doc.rewarded[key]) == "table" and doc.rewarded[key] or {}
-  doc.rewarded[key][name] = true
+  doc.rewarded[key][paid] = true
   local ok, where = store:put(doc)
   if not ok then warn("reward not saved: " .. tostring(where)) end
-  info(string.format("reward paid: %s %s", key, name))
+  info(string.format("reward paid: %s %s", key, paid))
   return true
 end
 

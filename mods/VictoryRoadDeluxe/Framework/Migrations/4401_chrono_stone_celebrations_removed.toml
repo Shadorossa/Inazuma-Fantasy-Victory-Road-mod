@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The Chrono Stone goal celebrations left the mod. The game save stores a player's celebration as the crc of its id, the
+# one it had before migration 3601 named them: a player who had one goes back to 0, the game's «Auto».
+number = 4401
+id = "VictoryRoadDeluxe.chrono_stone_celebrations_removed"
+description = "Players with a removed Chrono Stone goal celebration go back to Auto"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["performanceId"]
+pairs = [
+    ["VictoryRoadDeluxe.cs_fist_pump", ""],
+    ["VictoryRoadDeluxe.cs_narcissist", ""],
+    ["VictoryRoadDeluxe.cs_frustrated", ""],
+    ["VictoryRoadDeluxe.cs_head_in_hands", ""],
+]

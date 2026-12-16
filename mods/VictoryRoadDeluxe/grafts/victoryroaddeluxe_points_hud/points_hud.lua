@@ -3,7 +3,7 @@ local pack, unpack = table.pack, table.unpack
 -- An include patch runs at the including menu's INCLUDE call, before that menu's patch files: VRFW.host and
 -- VRFW.commands do not exist yet there, so the wraps are queued (library/vrfw_early_wrap.lua) and the command ids are
 -- read at call time.
---@lib vrfw_block_helpers.lua#HiddenLayer
+--@lib vrfw_block_helpers.lua#HiddenLayer,FollowCarrier
 @EARLY_WRAP@
 local Cmd = setmetatable({}, {
   __index = function(_, name)
@@ -426,10 +426,16 @@ local function spirit_of(handle)
   return p.share, p.totem and Looks.sp or Looks.peg
 end
 
+-- The face bubble as the game opens and closes it (FollowCarrier, made at the first draw: this file loads at the include
+-- call, before VRFW.host): the match HUD's hide for a cut-in or a scene closes it, and the bars stay away until the game
+-- opens it again.
+local balloon_carrier = nil
+
 -- Returns whether the controlled player's face bubble is on screen this frame.
 local function bubble_visible()
   local balloon = Id[Names.balloon]
-  return Bubble.shown and Bubble.x ~= nil and Bubble.handle ~= 0
+  balloon_carrier = balloon_carrier or FollowCarrier(Names.log_tag, balloon)
+  return Bubble.shown and Bubble.x ~= nil and Bubble.handle ~= 0 and balloon_carrier.up(0)
     and VRFW.host.layers.open(balloon) == true
     and VRFW.host.menu_command(Cmd.IS_LAYER_VISIBLE, balloon, 0) == true
 end

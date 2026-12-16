@@ -7,8 +7,8 @@ VRFW.battle_bay_pages_online = {
   -- the game's team info query (team, 2) -> found, the team's name
   TEAM_INFO = 2151743654,
   -- the team name text of each panel side (true = left)
-  NAME_LAYER = {[true] = 2945114490 --[[vs01_44_p1_enjoy_team_select_teamInfo]], [false] = 2708277675 --[[vs01_45_p1_enjoy_team_select_teamInfo]]},
-  NAME_TEXT = {[true] = 3778687894 --[[_text_team_name01]], [false] = 2016633388 --[[_text_team_name02]]},
+  NAME_LAYER = {[true] = @crc:vs01_44_p1_enjoy_team_select_teamInfo@, [false] = @crc:vs01_45_p1_enjoy_team_select_teamInfo@},
+  NAME_TEXT = {[true] = @crc:_text_team_name01@, [false] = @crc:_text_team_name02@},
   SLOT = @crc:CMND_VRFW_BB_PAGE_SLOT@,
   GRID = @crc:vs01_43_enjoy_team_select_emblem_icon@ --[[vs01_43_enjoy_team_select_emblem_icon]],
   LOCK = @crc:mainmenu90_30_lock_icon@ --[[mainmenu90_30_lock_icon]],
@@ -47,9 +47,9 @@ function VRFW.battle_bay_pages_online_retail(why)
         VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, O.LOCK, lock, false)
       elseif type(lock) == "number" and lock >= 0 then
         -- A locked slot's padlock gets the closed look.
-        VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, O.LOCK, 868450029 --[[_lock_icon01_off]], true, lock)
-        VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, O.LOCK, 3251826719 --[[_lock_icon01_on]], false, lock)
-        VRFW.host.menu_command(@crc:CMND_PLAY_ANIME_TYPE@, O.LOCK, lock, 1286797620 --[[Active]], 2, 2274335502 --[[lock]])
+        VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, O.LOCK, @crc:_lock_icon01_off@, true, lock)
+        VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, O.LOCK, @crc:_lock_icon01_on@, false, lock)
+        VRFW.host.menu_command(@crc:CMND_PLAY_ANIME_TYPE@, O.LOCK, lock, @crc:Active@, 2, @crc:lock@)
       end
     end
   end
@@ -86,7 +86,7 @@ function VRFW.battle_bay_pages_online.reload(outcome)
   if type(slot) == "number" and slot >= 0 then
     local n = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, O.GRID) or 0
     funcLuaMenuCommand(VRFW.commands.FOCUS_SET, O.GRID, slot, true)
-    funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, O.GRID, 3313461902 --[[cursor]], slot, n)
+    funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, O.GRID, @crc:cursor@, slot, n)
   end
   B.draw()
   O.log(string.format("network variant reload: every team, category %d/%d page %d/%d, cursor team 0x%08X slot %s",

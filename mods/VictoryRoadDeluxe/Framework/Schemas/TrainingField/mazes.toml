@@ -14,3 +14,22 @@ doc = {
 id = "VictoryRoadDeluxe.TrainingField.Maze"
 version = 1
 kind_folder = "Mazes"
+
+[add.entry.TrainingMaze]
+unique = "level"
+level = { type = "int", min = 1, required = true, doc = "the level the maze belongs to" }
+first = { type = "string", required = true, doc = "the cell the player starts in" }
+scout = { type = "string", doc = "the cell of the scout" }
+
+[add.entry.TrainingMaze.cell]
+type = "records"
+required = true
+doc = "the cells of the maze"
+
+[add.entry.TrainingMaze.cell.fields]
+id = { type = "string", doc = "the cell's name" }
+map = { type = "string", doc = "the room it shows (the id of a TrainingRoom)" }
+kind = { type = "string", doc = "what happens in it (`reception`, `friendly`, `final`)" }
+depth = { type = "int", doc = "how many cells away from the first room it is; the reception is -1" }
+doors = { type = "table", doc = "the cell behind the door of each side (`{ N = \"…\", E = \"…\" }`)", fields = { N = { type = "string" }, E = { type = "string" }, S = { type = "string" }, W = { type = "string" } } }
+ride = { type = "string", doc = "the cell the reception's cart goes to" }

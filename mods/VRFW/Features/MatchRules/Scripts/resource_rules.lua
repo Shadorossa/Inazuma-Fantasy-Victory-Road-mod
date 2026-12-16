@@ -2,7 +2,7 @@
 -- Match resource rules.
 
 local D = VRFW.declarations
-local E = VRFW.entries
+local Entries = VRFW.entries
 
 local info, warn = VRFW.logger("resource_rules")
 
@@ -98,7 +98,7 @@ local function off_pitch(decls)
     all = all and ok
   end
   OFF_LIVE = true
-  local ex = E.exporters(OFF_TABLE)
+  local ex = Entries.exporters(OFF_TABLE)
   info(string.format("off pitch: %s; table */%s exported by %s; %s", table.concat(mods, ", "), OFF_TABLE,
     #ex > 0 and table.concat(ex, ", ") or "nobody (no player is ever off the pitch)", table.concat(parts, ", ")))
   if not all then warn("off pitch: a detour is missing: an off-pitch player may show a red card or not be substituted") end
@@ -108,11 +108,11 @@ local function report_points()
   local ok, e = pcall(function()
     local lines = {}
     for _, name in ipairs(COST_ENTRIES) do
-      local chain = E.run_order(E.declarers(name))
+      local chain = Entries.run_order(Entries.declarers(name))
       local who = {}
       for _, s in ipairs(chain) do
         local o = tonumber(type(s.decl) == "table" and s.decl.order or nil)
-        who[#who + 1] = E.label(s) .. (o and o ~= 0 and string.format(" (order %d)", o) or "")
+        who[#who + 1] = Entries.label(s) .. (o and o ~= 0 and string.format(" (order %d)", o) or "")
       end
       lines[#lines + 1] = string.format("%s: %s", name, #who > 0 and table.concat(who, " > ") or "no declared provider")
     end

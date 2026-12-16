@@ -11,7 +11,7 @@ BasicQOL.career_page.N_VALUE = @crc:_text_exp01@
 BasicQOL.career_page.ROW_CELLS = {[0] = 4, 4, 4, 4, 4}
 BasicQOL.career_page.ROWS = @crc:soccer11_20_formation_team_passive@
 BasicQOL.career_page.L_STATUS = @crc:soccer11_05_formation_status_base@         -- soccer11_05_formation_status_base
-BasicQOL.career_page.TX_S1105 = 1156047165
+BasicQOL.career_page.TX_S1105 = VRFW.crc32("#/menu/00_soccer/soccer11/soccer11_05/<LG>/soccer11_05.g4tx")
 BasicQOL.career_page.TX_TITLE = VRFW.crc32("#/menu/102_team/basicqol_career_title/<LG>/basicqol_career_title.g4tx")
 BasicQOL.career_page.SP_SIXTH = @crc:gtxt_sixthsense01@        -- gtxt_sixthsense01 (swap node of the title mesh)
 BasicQOL.career_page.SP_TITLE = @crc:basicqol_gtxt_career01@

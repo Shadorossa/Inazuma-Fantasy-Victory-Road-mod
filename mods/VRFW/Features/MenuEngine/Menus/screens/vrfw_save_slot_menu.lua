@@ -138,7 +138,7 @@ local TXT_ID = {
   O_ASK = 3393123094,   -- vrfw_slot_option_ask
   O_CLEAR_NAME = 1097846848,   -- vrfw_slot_clear_name
   ORIGINAL = 1741070366,   -- vrfw_slot_original
-  PRESETS = {797433226, 3062795312, 3247029414, 1609378053, 686430611, 2984462377},   -- vrfw_slot_preset_1..6
+  PRESETS = {797433226, 3062795312, 3247029414, 1609378053, 686430611, 2984462377},
   CODE = {[2] = 2064252170, [3] = 202296732, [4] = 2456442943, [5] = 3849152681, [6] = 2086942995, [7] = 191039877, [8] = 2614891540, [9] = 3973784706},   -- vrfw_slot_code_<n>
   STORY_ASK = 2876748982,   -- vrfw_slot_story_ask
 }
@@ -154,6 +154,8 @@ local CAROUSEL = {
   places = {[0] = {x = 0, scale = 1, alpha = 1}, {x = 430, scale = 0.86, alpha = 0.92}, {x = 790, scale = 0.72, alpha = 0.6},
     {x = 1150, scale = 0.6, alpha = 0}},
   frames = 8,
+  -- the centre card on screen, px of the 1920x1080 screen (its centre, y down, and its size at scale 1)
+  card = {x = 257, y = 534, w = 426, h = 692},
 }
 local RING = 6            -- card instances of each part (two neighbours per side and one parked)
 -- The position marks are further instances of the band layer, placed from the cards' attach point (`y` from the card's
@@ -261,19 +263,19 @@ local KB_TITLE = 2568160623                 -- retail menu_text "Nombre" (Name)
 local KB_MAX = 20
 -- Button guide ids.
 local G_ACCEPT, G_NAME, G_DELETE = 1847312674 --[[Accept]], 2568160623 --[[Nombre]], 3961481199 --[[Eliminar]]
-local I_ENTER, I_FUNC1, I_FUNC3 = 2750714971 --[[<CMD_ENTER>]], 203473330 --[[<CMD_FUNC1>]], 3794706590 --[[<CMD_FUNC3>]]
-local K_ENTER, K_FUNC1, K_FUNC3 = 1981080283 --[[CMD_ENTER]], 637335895 --[[CMD_FUNC1]], 3421673595 --[[CMD_FUNC3]]
+local I_ENTER = 2750714971 --[[<CMD_ENTER>]]   -- the other glyphs: VRFW.menu_keys, read in the callbacks
+local K_ENTER, K_FUNC1, K_FUNC3 = 1981080283, 637335895, 3421673595
 -- Key X (CMD_FUNC4).
-local K_FUNC4, I_FUNC4 = 1435897304 --[[CMD_FUNC4]], 2085238077 --[[<CMD_FUNC4>]]
+local K_FUNC4 = 1435897304
 -- The reserved card's provider `reset` (button text id, texts, run) uses CMD_FUNC2, which this screen does not use and polls in Step like X.
-local K_FUNC2, I_FUNC2 = 3170216173 --[[CMD_FUNC2]], 2387151820 --[[<CMD_FUNC2>]]
+local K_FUNC2 = 3170216173
 local G_DUP = 1825141567
 -- The slot's backups: CMD_FUNC2 on a player card (polled in Step like the provider's reset).
 -- GUIDE = vrfw_slot_guide_backups; LIST_MAX = the copies of a slot offered at most in the restore list, newest first;
 -- on = the loader answers the backup commands (they are registered with the slot commands, all or none, so the
 -- answer of NAME_GET tells it: asking BACKUP_COUNT would read every backup set's manifest on the game thread).
 local BACKUPS = {GUIDE = 2318562920, LIST_MAX = 12, SECONDS_PER_HOUR = 3600, SECONDS_PER_MINUTE = 60, on = false}
-local MENU_CTRL, CHECK_INPUT = 1332654303, 4265778440   -- (MENU_CTRL, cmd)
+local MENU_CTRL = 1332654303
 local SE_OK, SE_DECIDE, SE_BACK = 3848881948, 4235359837, 202039849
 
 
@@ -788,20 +790,20 @@ local function UpdateButtonGuide()
     local rs = not it.reserved.locked and it.reserved.p.reset or nil
     if type(rs) == "table" and type(rs.run) == "function" and type(rs.button) == "number" then
       -- the provider's reset key, next to Accept where the other cards show Delete
-      Add(rs.button, I_FUNC2, K_FUNC2)
+      Add(rs.button, VRFW.menu_keys.GLYPH_FUNC2, K_FUNC2)
     end
   elseif it ~= nil then
     if has_ext then
-      Add(G_DUP, I_FUNC4, K_FUNC4)
+      Add(G_DUP, VRFW.menu_keys.GLYPH_FUNC4, K_FUNC4)
     end
     if CanRename(it.slot) then
-      Add(G_NAME, I_FUNC1, K_FUNC1)
+      Add(G_NAME, VRFW.menu_keys.GLYPH_FUNC1, K_FUNC1)
     end
     if CanDelete(it.slot) then
-      Add(G_DELETE, I_FUNC3, K_FUNC3)
+      Add(G_DELETE, VRFW.menu_keys.GLYPH_FUNC3, K_FUNC3)
     end
     if BACKUPS.can(it.slot) then
-      Add(BACKUPS.GUIDE, I_FUNC2, K_FUNC2)
+      Add(BACKUPS.GUIDE, VRFW.menu_keys.GLYPH_FUNC2, K_FUNC2)
     end
   end
   funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, z, z, z)
@@ -948,6 +950,36 @@ local function Refresh()
   end
   FillCards()
   UpdateButtonGuide()
+end
+
+-- The guide's questions (docs/framework/guide.md).
+--- Advanced: True when a player slot already holds a modded game (any slot but the original one).
+function VRFW.save_slots.modded_save()
+  for _, n in ipairs(PLAYER) do
+    if n ~= LOCKED_SLOT and info[n] ~= nil and info[n].exists then
+      return true
+    end
+  end
+  return false
+end
+
+--- Advanced: Where the original game's card stands on screen: left, top, width, height (px of the 1920x1080 screen, y
+--- down); nothing while the carousel does not show it.
+function VRFW.save_slots.original_card()
+  for k, it in ipairs(ITEMS) do
+    if it.slot == LOCKED_SLOT and it.reserved == nil then
+      local i = carousel:instance_of(k - 1)
+      if i == nil then
+        return nil
+      end
+      local offset = carousel:offset_of(i)
+      local place = CAROUSEL.places[math.abs(offset)]
+      local w, h = CAROUSEL.card.w * place.scale, CAROUSEL.card.h * place.scale
+      local x = CAROUSEL.card.x + (offset < 0 and -place.x or place.x)
+      return x - w / 2, CAROUSEL.card.y - h / 2, w, h
+    end
+  end
+  return nil
 end
 
 local function EmptyTargets()
@@ -1404,7 +1436,7 @@ local function Duplicate(i)
   end
 end
 
-local ANIME_FOCUS, ANIME_BUTTON = 2734777837, 973515837   -- Focus, button
+local ANIME_FOCUS, ANIME_BUTTON = 2734777837, 973515837
 local marked = {item = nil, count = 0}
 
 -- Makes instance i (the carousel's centre card) the list's focused row.
@@ -1416,7 +1448,7 @@ local function FocusCard(i)
   funcLuaMenuCommand(C.FOCUS_SET, L_ROW, i)
   funcLuaMenuCommand(C.FOCUS_MARK, L_ROW, i, true)
   funcLuaMenuCommand(C.ANIME, L_ROW, i, ANIME_FOCUS, 0, ANIME_BUTTON)   -- not Active: it slides the row
-  funcLuaMenuCommand(C.CURSOR_LOC, L_ROW, 3313461902 --[[cursor]], i, RING)
+  funcLuaMenuCommand(C.CURSOR_LOC, L_ROW, 3313461902, i, RING)
   focus = i
   SetBase(before)
   SetBase(i)
@@ -1602,12 +1634,12 @@ end
 function OnSetupLayer(a1, a2)
   if a1 == L_HEADER then
     VRFW.top_header.setup(a1, "mode_base07", VRFW.top_header.SAVE_SCREEN_TITLE)
-    funcLuaMenuCommand(C.TEXT, a1, 1220590795 --[[_text_sub_title02]], TXT.HEADER)
+    funcLuaMenuCommand(C.TEXT, a1, 1220590795, TXT.HEADER)
   elseif a1 == L_ROW then
     if a2 >= RING then
       -- a chip or a mark: hidden until the carousel opens, never the cursor's row, no click zone
       funcLuaMenuCommand(C.LAYER_VISIBLE, a1, a2, false)
-      funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, 3313461902 --[[cursor]], false)
+      funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, 3313461902, false)
       pcall(funcLuaMenuCommand, 855005857 --[[enable / remove an instance's zone]], a1, a2, false)
       return
     end
@@ -1615,7 +1647,7 @@ function OnSetupLayer(a1, a2)
     funcLuaMenuCommand(C.TEXT, a1, BAND.text_on, "", a2)
     funcLuaMenuCommand(C.TEXT, a1, BAND.text_off, "", a2)
   elseif a1 == L_WINBASE then
-    funcLuaMenuCommand(C.MESH_VISIBLE, a1, 3186689458 --[[_save_arrow_01]], false)
+    funcLuaMenuCommand(C.MESH_VISIBLE, a1, 3186689458, false)
     for i = 1, RING do
       funcLuaMenuCommand(C.ATTACH_TRACE, a1, 0, WIN_LABELS[i], true)
     end
@@ -1628,7 +1660,7 @@ function OnSetupLayer(a1, a2)
       windows_ready = true
     end
   elseif a1 == L_GUIDE_LINE then
-    funcLuaMenuCommand(C.TEXT, a1, 378156699 --[[_text_guide01]], TXT.GUIDE, 0)
+    funcLuaMenuCommand(C.TEXT, a1, 378156699, TXT.GUIDE, 0)
   end
 end
 
@@ -1642,7 +1674,7 @@ function OnOpenLayer(a1, a2)
       funcLuaCommand(C.FADE, 0, 0.3)
     end
   elseif a1 == L_GUIDE_LINE then
-    funcLuaMenuCommand(C.TEXT, a1, 378156699 --[[_text_guide01]], TXT.GUIDE, 0)
+    funcLuaMenuCommand(C.TEXT, a1, 378156699, TXT.GUIDE, 0)
   end
 end
 
@@ -1698,7 +1730,7 @@ end
 
 function OnEnter(a1, a2)
   Log("OnEnter", tostring(a1), tostring(a2), "slot", tostring(SlotAt(focus)))
-  if a1 == 9396745 --[[mainmenu01_07_button_guide]] or a1 == 2005383485 --[[mainmenu01_10_return_arrow_button_guide]] then
+  if a1 == 9396745 --[[mainmenu01_07_button_guide]] or a1 == 2005383485 then
     return 1
   end
   if a1 == L_ROW then
@@ -1720,7 +1752,7 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: reads the reset key each frame while the focused card offers a reset or backups (no engine input event yet); the carousel moves only while it slides, the coroutine runs only while one is up
+-- frame-calls: own screen: reads the reset key on input news (VRFW.input_news) while the focused card offers a reset or backups; the carousel moves only while it slides, the coroutine runs only while one is up
 function Step()
   StepOpen()
   if opened then
@@ -1730,9 +1762,9 @@ function Step()
     -- the provider's reset (CMD_FUNC2) on a mod's card
     local it = ItemAt(focus)
     if it ~= nil and it.reserved ~= nil and not it.reserved.locked and type(it.reserved.p.reset) == "table"
-        and funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_FUNC2) == true then
+        and VRFW.input_news.down(K_FUNC2, MENU_CTRL) then
       StartCo(ReservedReset, it)
-    elseif it ~= nil and it.reserved == nil and BACKUPS.can(it.slot) and funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_FUNC2) == true then
+    elseif it ~= nil and it.reserved == nil and BACKUPS.can(it.slot) and VRFW.input_news.down(K_FUNC2, MENU_CTRL) then
       StartCo(BACKUPS.open, focus)
     end
   end

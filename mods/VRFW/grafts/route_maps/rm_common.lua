@@ -181,8 +181,8 @@ function VRFW.route_maps.setup_tiles(layer, inst)
     for i2 = 0, VRFW.route_maps.TILES - 1 do
       local pic = map.tiles[i .. "," .. i2] or map.filler
       local gridPath = string.format("#/menu/220_img/vsroute_map/grid_map%d%d.g4tx", i, i2)
-      funcLuaMenuCommand(558735651, layer, CALC_CRC(gridPath), CALC_CRC(string.format("grid_map%d%d", i, i2)), CALC_CRC(string.format("dmy_grid_map%d%d", i, i2)), 0, inst)
-      funcLuaMenuCommand(558735651, layer, CALC_CRC(pic[1]), CALC_CRC(pic[2]), CALC_CRC(string.format("dmy_route_map%d%d", i, i2)), 0, inst)
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, CALC_CRC(gridPath), CALC_CRC(string.format("grid_map%d%d", i, i2)), CALC_CRC(string.format("dmy_grid_map%d%d", i, i2)), 0, inst)
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, CALC_CRC(pic[1]), CALC_CRC(pic[2]), CALC_CRC(string.format("dmy_route_map%d%d", i, i2)), 0, inst)
     end
   end
   VRFW.route_maps.log("tiles: map type", map.type, "layer", layer, "instance", tostring(inst), "own tiles", map.tileCount, "filler", map.filler[1], map.filler[2])

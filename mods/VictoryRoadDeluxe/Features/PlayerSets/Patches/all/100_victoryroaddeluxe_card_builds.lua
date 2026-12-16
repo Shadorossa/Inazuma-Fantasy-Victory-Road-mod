@@ -1,8 +1,9 @@
 -- lua_patch.scope: lazy
 -- Card builds (docs/plans/mods/victoryroaddeluxe-card-builds.md): build slot N of a card is what he wears in team dock N
--- (moves, Spirit, Mix, equipment with the outfit, custom passive, configured passives, training split, card look), kept by itself in the team
--- loadout field "VictoryRoadDeluxe.build"; the card's library keeps the builds of no dock («Guardadas»). Move levels are
--- never part of a build: they belong to the card and the move (owner 2026-11-27). Online too (owner 2026-12-09). This
+-- (moves, Spirit, Mix, equipment with the outfit, custom passive, configured passives, training split, card look, the
+-- chosen technique powers), kept by itself in the team loadout field "VictoryRoadDeluxe.build"; the card's library keeps
+-- the builds of no dock («Guardadas»). Move levels are never part of a build: they belong to the card and the move (owner
+-- 2026-11-27); the power chosen for a move at its last grade is (owner 2026-12-14). Online too (owner 2026-12-09). This
 -- library loads on first use; the field registration and the switch notice live in
 -- 100_victoryroaddeluxe_card_builds_setup.lua (VictoryRoadDeluxe.card_builds_setup), which calls B.field and B.show_notes.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
@@ -17,7 +18,7 @@ if VictoryRoadDeluxe.card_builds == nil then
     FIELD = S.FIELD,                                 -- the team loadout field of a dock's live build
     VANILLA = "vanilla",                             -- the field value of a dock with the vanilla build
     SLOT_CLOSED = "locked",                          -- BOARD_CAN_PLACE's reason for a move slot his level has not opened
-    ENCODE_VALUES = 30,                              -- the positional values of PLAYER_SET_ENCODE after handle and name
+    ENCODE_VALUES = 31,                              -- the positional values of PLAYER_SET_ENCODE after handle and name
     BOARD_ROW_VALUES = 3,                            -- BOARD_ROWS answers move, start move and opening level per slot
     EQUIPPED_COUNT = 556568075,                      -- retail command: (inventory handle) -> the copies worn
   }, { __index = function(t, k)
@@ -52,6 +53,7 @@ if VictoryRoadDeluxe.card_builds == nil then
         LEVEL_GET = V.VICTORYROADDELUXE_HISSATSU_USES,
         LEARNED_GET = V.VICTORYROADDELUXE_BOARD_LEARNED,
         LEARNED_SET = V.VICTORYROADDELUXE_BOARD_LEARNED_SET,
+        POWERS = V.VICTORYROADDELUXE_HISSATSU_POWERS,
         SKILL_INFO = V.GET_SOCCER_SKILL_INFO,
         SKILL_NAME = V.SKILL_NAME,
         ITEM_PARAM = V.GET_ITEM_PARAM,
@@ -135,6 +137,7 @@ if VictoryRoadDeluxe.card_builds == nil then
     v[28] = set.training_pos or 0
     v[29] = set.learned
     v[30] = set.look
+    v[31] = set.powers
     return v
   end
 
@@ -184,7 +187,21 @@ if VictoryRoadDeluxe.card_builds == nil then
     if type(r[15]) == "string" then
       set.look = r[15]
     end
+    if type(r[16]) == "string" then
+      set.powers = r[16]
+    end
     return set
+  end
+
+  --- Build `slot` of player `handle`'s card (a set or an extra build) as B.decode gives it, with `match` (the store's
+  --- match text), and the stored text itself; nil when the slot holds no build of his.
+  function B.build(handle, slot)
+    local stored, match = call(cmd().CARD.GET, handle, slot)
+    local set = B.decode(stored, handle)
+    if set ~= nil then
+      set.match = type(match) == "string" and match or ""
+    end
+    return set, stored
   end
 
   --- The grade card `handle` holds for `move` (a move level belongs to the card and the move, never to a build), 0 when none.
@@ -240,21 +257,41 @@ if VictoryRoadDeluxe.card_builds == nil then
   --- The text key of the automatic name of an extra build of each kind (the setup declares them).
   B.EXTRA_NAMES = S.EXTRA_NAMES
 
-  --- Makes the extra build of kind `kind` ("miximax" / "change") of player `handle` with partner card `partner`, copied
-  --- from what he wears now (owner 2026-11-28: the new build starts as the base's). Answers its slot and "made" /
-  --- "exists" (that fusion's build is kept: its slot), or nil and why.
-  function B.create_extra(handle, kind, partner)
-    local TL = VRFW.team_loadout
-    if TL == nil then
+  -- The build text and match part of what player `handle` wears now, or nil and why.
+  local function worn_text(handle)
+    if VRFW.team_loadout == nil then
       return nil, "no team loadouts"
     end
     local text, match = B.encode(handle, B.current(handle), "")
     if text == nil then
       return nil, "his build cannot be read"
     end
-    local slot, how = TL.extra_create(handle, kind, partner, text, match)
+    return text, match
+  end
+
+  --- Makes the extra build of kind `kind` ("miximax" / "change") of player `handle` with partner card `partner`, copied
+  --- from what he wears now (owner 2026-11-28: the new build starts as the base's). Answers its slot and "made" /
+  --- "exists" (that fusion's build is kept: its slot), or nil and why.
+  function B.create_extra(handle, kind, partner)
+    local text, match = worn_text(handle)
+    if text == nil then
+      return nil, match
+    end
+    local slot, how = VRFW.team_loadout.extra_create(handle, kind, partner, text, match)
     log("extra build", kind, "of", hex(handle), "with", hex(partner or 0), "->", tostring(slot), tostring(how))
     return slot, how
+  end
+
+  --- Makes a new set of player `handle` copied from what he wears now (a pair that may not hold his own card: the
+  --- miximax partner, owner 2026-12-02). Answers its slot, or nil and why.
+  function B.create_copy(handle)
+    local text, match = worn_text(handle)
+    if text == nil then
+      return nil, match
+    end
+    local slot, why = VRFW.team_loadout.set_create(handle, text, match)
+    log("set copy of", hex(handle), "->", tostring(slot), tostring(why))
+    return slot, why
   end
 
   --- Deletes the extra build of kind `kind` of player `handle` with partner card `partner` (undoing that fusion): the
@@ -450,6 +487,10 @@ if VictoryRoadDeluxe.card_builds == nil then
     if learned_ok == true and type(learned) == "string" then
       set.learned = learned
     end
+    local powers_ok, powers = call(cmd().POWERS, handle)
+    if powers_ok == true and type(powers) == "string" then
+      set.powers = powers
+    end
     return set
   end
 
@@ -473,7 +514,8 @@ if VictoryRoadDeluxe.card_builds == nil then
 
   --- True when player `handle` wears nothing a vanilla player lacks: no Spirit or Mix move, no move on a board slot other
   --- than that slot's start move (a vanilla player's moves are his start moves, which change with his level), and no
-  --- equipment, custom passive, configured passive, training or move learned by a book (move levels are the card's).
+  --- equipment, custom passive, configured passive, training, move learned by a book or chosen technique power (move
+  --- levels are the card's).
   --- `rows` = the answer of BOARD_ROWS for him when already read.
   function B.is_vanilla(set, handle, rows)
     if (set.spirit or 0) ~= 0 or (set.mix or 0) ~= 0 then return false end
@@ -489,7 +531,7 @@ if VictoryRoadDeluxe.card_builds == nil then
     for k = 1, B.PASSIVE_SLOTS do
       if set.configured ~= nil and (set.configured[k] or 0) ~= 0 then return false end
     end
-    return (set.custom or 0) == 0 and untrained(set.training) and (set.learned or "") == ""
+    return (set.custom or 0) == 0 and untrained(set.training) and (set.learned or "") == "" and (set.powers or "") == ""
   end
 
   -- ------------------------------------------------------------------------------------------ writing a build
@@ -666,6 +708,20 @@ if VictoryRoadDeluxe.card_builds == nil then
     end
   end
 
+  -- The chosen technique powers: the set's (nil keeps the player's own, except in a bare build: none).
+  local function write_powers(handle, set, skip, cur)
+    local want = set.powers
+    if want == nil and set.bare then want = "" end
+    if want == nil or want == (cur.powers or "") then
+      return
+    end
+    local ok, why = call(cmd().POWERS, handle, want)
+    if ok ~= true then
+      skip("fail", "powers", 0)
+      log("technique powers not written", hex(handle), tostring(why))
+    end
+  end
+
   -- The card look: the set's skin (a set without a look, made before looks were kept, leaves his look as it is). A
   -- look that cannot be worn (a skin of a mod that is off) is logged only: it changes no play.
   local function write_look(handle, set, cur)
@@ -693,8 +749,9 @@ if VictoryRoadDeluxe.card_builds == nil then
       passives = function() write_passives(handle, set, skip, cur) end,
       training = function() write_training(handle, set, skip, cur) end,
       look = function() write_look(handle, set, cur) end,
+      powers = function() write_powers(handle, set, skip, cur) end,
     }
-    for _, name in ipairs({ "learned", "moves", "equipment", "custom", "passives", "training", "look" }) do
+    for _, name in ipairs({ "learned", "moves", "equipment", "custom", "passives", "training", "look", "powers" }) do
       local ok, err = pcall(steps[name])
       if not ok then
         log("write", name, "failed for", hex(handle), tostring(err))
@@ -704,7 +761,7 @@ if VictoryRoadDeluxe.card_builds == nil then
   end
 
   --- Puts the player on the vanilla build: no move learned by a book, his start moves, empty Spirit and Mix rows, no
-  --- equipment, no custom passive, default passives, no training. Move levels are the card's and stay.
+  --- equipment, no custom passive, default passives, no training, no chosen technique power. Move levels are the card's and stay.
   --- A player already vanilla is not written; else only the board slots off their start move are reset.
   function B.vanilla(handle)
     local cur = B.current(handle)

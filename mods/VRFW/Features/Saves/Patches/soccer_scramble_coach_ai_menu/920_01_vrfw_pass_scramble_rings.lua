@@ -158,7 +158,8 @@ function PassScrambleRings.Config()
       face_x = get("face_x"), face_y = get("face_y"),
       result_x = get("result_x"), result_y = get("result_y"), result_size = get("result_size"),
       result_pulse_ms = get("result_pulse_ms"), result_pulse_scale = get("result_pulse_scale"),
-      result_colours = {get("result_won_colour"), get("result_lost_colour"), get("result_read_colour")},
+      result_colours = {get("result_won_colour"), get("result_lost_colour"), get("result_read_colour"),
+        get("result_overpower_colour")},
       result_hold_ms = math.max(0, get("result_hold_s") or 0) * 1000,
       result_wait_ms = math.max(0, get("result_wait_s") or 0) * 1000,
       half_w = (type(w) == "number" and w or 1920) / 2, half_h = (type(h) == "number" and h or 1080) / 2,
@@ -266,15 +267,38 @@ function PassScrambleRings.ApplyValue(instance)
   for _, node in ipairs(r.VALUE_NODES) do
     VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, r.VALUE, node, false, instance)
   end
+  local label = instance % r.VALUES ~= r.VALUE_HIGH
   VRFW.host.menu_command(r.SWAP_TEXTURE, r.VALUE, r.LABEL_SHEET, attacks and r.LABEL_AT or r.LABEL_DF, r.LABEL_SLOT, 0, instance)
-  VRFW.host.menu_command(3405944500, r.VALUE, r.LABEL_MESH, instance % r.VALUES ~= r.VALUE_HIGH, instance)
+  VRFW.host.menu_command(3405944500, r.VALUE, r.LABEL_MESH, label, instance)
   -- the game's own digit-count offset (its label over the first digit)
   if type(PlayScrambleStatusNumOffset) == "function" then
     PlayScrambleStatusNumOffset(r.VALUE, instance, value)
   end
+  -- TEMP probe (range labels, 2026-12-15): what each value asked and whether its label mesh is shown after the offset
+  PassScrambleRings.Probe("value probe: instance", instance, "value", value, "role", attacks and "AT" or "DF",
+    "label asked", label and (attacks and "AT" or "DF") or "hidden",
+    "label mesh after the offset", PassScrambleRings.LabelShown(instance))
   local c = PassScrambleRings.Config()
   VRFW.host.menu_command(3778714801, r.VALUE, c.value_scale, c.value_scale, 1, instance)
   VRFW.host.menu_command(711242136, r.VALUE, instance, true)
+end
+
+-- TEMP probe (range labels, 2026-12-15): its own log, 200 lines a session (the scramble's own log keeps its 20).
+function PassScrambleRings.Probe(...)
+  pass_scramble_rings.probe_logger = pass_scramble_rings.probe_logger or VRFW.logger.new("VRFW pass scramble rings:", 200)
+  pass_scramble_rings.probe_logger(...)
+end
+
+-- TEMP probe (range labels, 2026-12-15): whether value instance `instance`'s DF / AT label mesh is shown now (a one-off
+-- read through CMND_VRFW_LAYER_MESH_VISIBLE, never per frame): "shown", "hidden" or "unread".
+function PassScrambleRings.LabelShown(instance)
+  local r = pass_scramble_rings
+  local id = VRFW.commands.VRFW_LAYER_MESH_VISIBLE
+  local shown = id ~= nil and VRFW.host.command(id, r.VALUE, instance, r.LABEL_MESH) or nil
+  if shown == nil then
+    return "unread"
+  end
+  return shown and "shown" or "hidden"
 end
 
 -- Whether the plain art and the quad tint reach this script (VRFW.screen_art, VRFW.screen_kit); without them the pills
@@ -820,7 +844,7 @@ function PassScrambleRings.Place(nxt, id, layer, x, y, z, instance, ...)
 end
 
 -- The judge's result on the local side's chosen bubble (0 = the receiver's ring, 1 / 2 = the teammates', 3 = the extra
--- ring; result 1 = won, 2 = lost on the values, 3 = read by the defender): the result ring shows it and starts its
+-- ring; result 1 = won, 2 = lost on the values, 3 = read by the defender and the read stood, 4 = read but won on power): the result ring shows it and starts its
 -- pulse (the rings' placing carries it).
 function PassScrambleRings.Result(bubble, result)
   local r = pass_scramble_rings
@@ -831,6 +855,13 @@ function PassScrambleRings.Result(bubble, result)
     return
   end
   r.open.result = {bubble = bubble, colour = colour, start = PassScrambleRings.Now(), scale = nil}
+  -- TEMP probe (range labels, 2026-12-15): the label meshes long after the offset animations, once per scramble
+  for instance = 0, PassScrambleRings.Count(r.VALUE) - 1 do
+    local value = PassScrambleRings.ValueOf(r.open, instance)
+    if value ~= nil then
+      PassScrambleRings.Probe("value probe at the result: instance", instance, "value", value, "label mesh", PassScrambleRings.LabelShown(instance))
+    end
+  end
   PassScrambleRings.ApplyResult()
   PassScrambleRings.PlaceAll(r.open)
   PassScrambleRings.Log("result", result, "on bubble", bubble)

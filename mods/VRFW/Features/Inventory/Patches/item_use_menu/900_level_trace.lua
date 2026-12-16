@@ -3,10 +3,10 @@ if type(UpdateListItemGauge) == "function" then
   local logged = {}
 
   local function trace_level(handle)
-    local level = funcLuaCommand(1131797651, handle, 0)
-    local exp = funcLuaCommand(1131797651, handle, 5)
-    local cap = funcLuaCommand(1131797651, handle, 29)
-    local need = funcLuaMenuCommand(2018907327, handle, level)
+    local level = funcLuaCommand(VRFW.commands.CHARA_STATUS, handle, 0)
+    local exp = funcLuaCommand(VRFW.commands.CHARA_STATUS, handle, 5)
+    local cap = funcLuaCommand(VRFW.commands.CHARA_STATUS, handle, 29)
+    local need = funcLuaMenuCommand(VRFW.commands.LEVEL_EXP, handle, level)
     local pool = math.floor(handle / 0x1000) % 16
     if pool == 0 and level < cap and need > 0 then
       return

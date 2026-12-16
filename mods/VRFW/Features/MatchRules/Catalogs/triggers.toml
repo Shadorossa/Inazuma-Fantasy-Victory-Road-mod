@@ -141,7 +141,7 @@ id = "match:goal"
 number = 23
 actor = true
 args = ["user", "rival", "team0", "team1"]
-fired_by = "frame poll of the score: the side that scored, the scorer"
+fired_by = "frame poll of the score: the side that scored, the scorer; his move = the shoot move he scored with, and whether it was a critical hit"
 
 [[VRFW.RuleTrigger]]
 id = "match:possession"
@@ -220,21 +220,21 @@ id = "match:duel_won"
 number = 35
 actor = true
 args = ["power_charge", "power_block", "move", "line", "duel"]
-fired_by = "match events service: FocusBattle_ExecResult post, the winner"
+fired_by = "match events service: FocusBattle_ExecResult post, the winner; the rival = the other player of the duel"
 
 [[VRFW.RuleTrigger]]
 id = "match:duel_lost"
 number = 36
 actor = true
 args = ["power_charge", "power_block", "move", "line", "duel"]
-fired_by = "match events service: FocusBattle_ExecResult post, the loser"
+fired_by = "match events service: FocusBattle_ExecResult post, the loser; the rival = the other player of the duel"
 
 [[VRFW.RuleTrigger]]
 id = "match:block_won"
 number = 37
 actor = true
 args = ["power_charge", "power_block", "move", "line", "duel"]
-fired_by = "match events service: FocusBattle_ExecResult post, the defender who won"
+fired_by = "match events service: FocusBattle_ExecResult post, the defender who won; the rival = the other player of the duel"
 
 [[VRFW.RuleTrigger]]
 id = "match:keeper_beaten"
@@ -285,7 +285,7 @@ number = 45
 actor = true
 move = true
 args = ["move", "basic"]
-fired_by = "hook bus battle_build pre, keeper battle types 10 / 11 / 14 (KeeperBattleRequestBuild 0x14F1480): every shot that reaches the keeper; the keeper and his move; power_mult / power_add change the shot's power for that battle; gauge_damage_mult scales the damage the shot does to his gauge (the shot's power untouched)"
+fired_by = "hook bus battle_build pre, keeper battle types 10 / 11 / 14 (KeeperBattleRequestBuild 0x14F1480): every shot that reaches the keeper; the keeper and his move; power_mult / power_add change the shot's power for that battle; energy_damage_mult and barrier_damage_mult scale what the shot takes from his energy and from his barrier (the shot's power untouched)"
 
 [[VRFW.RuleTrigger]]
 id = "match:hissatsu_result"
@@ -397,7 +397,7 @@ fired_by = "whether a player's element effects count. attack / defense: hook bus
 id = "match:kizuna_gain"
 number = 61
 actor = true
-fired_by = "Match.PassKizunaGain post (0x16DE410): a completed pass added its kizuna (bond) gain to the receiver's team; the actor = the player who passed (the first argument), the rival = the receiver; kizuna_add adds kizuna points to the team that gained, kept within 0..maxKizunaPower"
+fired_by = "Match.PassKizunaGain post (0x16DE410): a completed pass added its kizuna (bond) gain to the receiver's team; the actor = the player who passed (the first argument), where he stood when the ball left him; the rival = the receiver; kizuna_add adds kizuna points to the team that gained, kept within 0..maxKizunaPower"
 
 [[VRFW.RuleTrigger]]
 id = "match:dribble_won"
@@ -478,18 +478,72 @@ actor = true
 args = ["keshin", "armour", "miximax", "totem", "mode_change"]
 fired_by = "aura change service (vrfw_gameplay events/aura_change.rs): a player's unit loses an aura kind (its aura bits, unit + 0x2B4, read every unit tick), however it ended; arg = the kind lost; the actor = the player"
 
+[[VRFW.RuleTrigger]]
+id = "match:keeper_shot"
+number = 74
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "the same keeper battle as match:keeper_duel, right after it, from the other side: the actor and the move are the shooter and his shot, the rival is the keeper with his move; energy_damage_mult and barrier_damage_mult multiply with those of match:keeper_duel"
+
+[[VRFW.RuleTrigger]]
+id = "match:shot_launch"
+number = 75
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "Shot.Launch pre (0x16E5360): a shot leaves the foot (a first shot, a chained shot, a counter shot; both teams); the shooter and his shot's move; chained = the shot is a chained link, and the chain conditions see the links before it; power_mult scales the power this shot adds to the ball (its battle power: stats and technique), never the power the ball already carries"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_barrier"
+number = 76
+actor = true
+move = true
+args = ["hit", "broken", "filling", "full"]
+fired_by = "keeper barrier service (VRFW.Match.KeeperRecovery, docs/framework/keeper-recovery.md): hit = a shot reaches a keeper whose barrier still stands, broken = the barrier is empty, filling = it starts to come back after its quiet time, full = it is whole again (by itself, by a passive or after a goal let in); the actor = the keeper, the rival = the shooter and the move = his shot technique (hit and the broken of a shot)"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_pressure"
+number = 77
+actor = true
+move = true
+args = ["pressure", "rebound"]
+fired_by = "keeper recovery service (VRFW.Match.KeeperRecovery, docs/framework/keeper-recovery.md): a shot hits a keeper with recoverable damage and makes part of it permanent (pressure), or all of it when it comes right after the last one (rebound); the actor = the keeper, the rival = the shooter, the move = his shot technique"
+
+[[VRFW.RuleTrigger]]
+id = "match:wall"
+number = 78
+actor = true
+args = ["up", "hit", "broken"]
+fired_by = "Match.WallRaise (0x15357C0) and Match.WallDrop (0x1534F70): a Castle Wall goes up, takes a shot and stands (a passive gives it more hits), or is broken by a shot that gets past it (a wall taken down by anything else says nothing); the actor = the wall's player"
+
 # [[effect]]: a `do` key.
 
 [[VRFW.RuleEffect]]
 id = "power_mult"
-on = ["match:move_power", "match:keeper_duel", "match:shot_through", "match:duel_power"]
+on = ["match:move_power", "match:keeper_duel", "match:shot_through", "match:duel_power", "match:shot_launch"]
 min = 0.0
-summary = "the move's power (keeper_duel: the shot's power against the keeper; shot_through: the ball's power left after the block; duel_power: the player's basic focus duel AT / DF) × the product of every rule's power_mult"
+summary = "the move's power (keeper_duel: the shot's power against the keeper; shot_through: the ball's power left after the block; duel_power: the player's basic focus duel AT / DF; shot_launch: the power the shot adds to the ball) × the product of every rule's power_mult"
 
 [[VRFW.RuleEffect]]
 id = "power_add"
 on = ["match:move_power", "match:keeper_duel"]
 summary = "+ the sum of the power_adds (after the multipliers)"
+
+[[VRFW.RuleEffect]]
+id = "power_base"
+on = ["match:move_power"]
+summary = "the technique power the game gave becomes this before the power_mults and power_adds (the battle's stat part comes after, untouched); the last rule or script answer that fires with it wins"
+
+[[VRFW.RuleEffect]]
+id = "cost_base"
+on = ["match:tension_pay"]
+summary = "the tension cost the game asks (the slot's cost) becomes this before the cost_mults; the last rule or script answer that fires with it wins"
+
+[[VRFW.RuleEffect]]
+id = "cost_check"
+on = ["match:tension_pay"]
+summary = "true: while this rule holds, the move can be used as soon as the team's tension covers the price the rules leave (the game's own check asks for its full price)"
 
 [[VRFW.RuleEffect]]
 id = "block"
@@ -549,10 +603,16 @@ min = 0.0
 summary = "the chance that the actor's contact is a foul × the product of the foul_mults (multiplicative with every other foul modifier; kept within 0..1)"
 
 [[VRFW.RuleEffect]]
-id = "gauge_damage_mult"
-on = ["match:keeper_duel"]
+id = "energy_damage_mult"
+on = ["match:keeper_duel", "match:keeper_shot"]
 min = 0.0
-summary = "the damage this shot does to the keeper's gauge (the save rule's damage term) x the product of the gauge_damage_mults; the shot's power, the save comparison and the gauge's minimum damage are the game's (a lower damage leaves him more gauge, so he saves longer)"
+summary = "what this shot takes from the keeper's energy, his gauge (the save rule's damage term) x the product of the energy_damage_mults of both triggers; the shot's power, the save comparison and the gauge's minimum damage are the game's (a lower damage leaves him more gauge, so he saves longer)"
+
+[[VRFW.RuleEffect]]
+id = "barrier_damage_mult"
+on = ["match:keeper_duel", "match:keeper_shot"]
+min = 0.0
+summary = "what this shot takes from the keeper's barrier (docs/framework/keeper-recovery.md) x the product of the barrier_damage_mults of both triggers"
 
 [[VRFW.RuleEffect]]
 id = "tactic_recharge_mult"
@@ -920,7 +980,7 @@ summary = "how many times the actor already finished this move (its technique re
 [[VRFW.RuleCondition]]
 id = "chain"
 needs = "move"
-summary = "the shot chain this execution continues: chained, after_team (teammate / own / rival), after_element, after_same_element, after_family, links (move_power)"
+summary = "the shot chain this execution continues: chained, after_team (teammate / own / rival), after_element, after_same_element, after_family, links (move_power; shot_launch: the links before the launched shot)"
 
 [[VRFW.RuleCondition]]
 id = "rival"

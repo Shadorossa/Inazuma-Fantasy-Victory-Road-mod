@@ -27,13 +27,14 @@ if VRFW.disabled_rows == nil then
     M.log(...)
   end
 
-  local function config(key)
-    return table.pack(VRFW.host.config_optional("VRFW", CONFIG .. key, "string"))
+  -- The values of config `key`, each of type `kind` ("string" or "number").
+  local function config(key, kind)
+    return table.pack(VRFW.host.config_optional("VRFW", CONFIG .. key, kind))
   end
 
   -- A list of node names of the config as their crc32 ids; a missing list is empty.
   local function config_nodes(key)
-    local r, nodes = config(key), {}
+    local r, nodes = config(key, "string"), {}
     for i = 1, r.n do
       if type(r[i]) == "string" then nodes[#nodes + 1] = VRFW.name_ids[r[i]] end
     end
@@ -43,9 +44,9 @@ if VRFW.disabled_rows == nil then
   -- The look of the config, read once per VM.
   local function look()
     if M.look == nil then
-      local shade, material = config("shade")[1], config("material")[1]
-      local focused, unfocused = config("text_colour_focused")[1], config("text_colour_unfocused")[1]
-      local sound = config("sound")[1]
+      local shade, material = config("shade", "number")[1], config("material", "string")[1]
+      local focused, unfocused = config("text_colour_focused", "number")[1], config("text_colour_unfocused", "number")[1]
+      local sound = config("sound", "string")[1]
       if type(shade) ~= "number" or type(material) ~= "string" or type(focused) ~= "number"
         or type(unfocused) ~= "number" or type(sound) ~= "string" then
         log("ERROR options.toml [config.disabled_rows] lacks shade, material, text colours or sound: rows are drawn as the game draws them")
@@ -86,7 +87,7 @@ if VRFW.disabled_rows == nil then
   -- The disabled card tint of the config, read once per VM.
   local function card_tint()
     if M.card == nil then
-      local r = config("card_tint")
+      local r = config("card_tint", "number")
       if r.n == 3 and type(r[1]) == "number" and type(r[2]) == "number" and type(r[3]) == "number" then
         M.card = { r[1], r[2], r[3] }
       else
@@ -109,7 +110,7 @@ if VRFW.disabled_rows == nil then
   local numbers = {}
   local function config_number(key)
     if numbers[key] == nil then
-      local v = config(key)[1]
+      local v = config(key, "number")[1]
       if type(v) ~= "number" then
         log("ERROR options.toml [config.disabled_rows] lacks the number " .. key)
         v = false
@@ -185,7 +186,7 @@ if VRFW.disabled_rows == nil then
   local help_node = nil
   local function help_text_node()
     if help_node == nil then
-      local name = config("help_text_node")[1]
+      local name = config("help_text_node", "string")[1]
       if type(name) ~= "string" then
         log("ERROR options.toml [config.disabled_rows] lacks help_text_node: help bars stay as the game writes them")
         help_node = false

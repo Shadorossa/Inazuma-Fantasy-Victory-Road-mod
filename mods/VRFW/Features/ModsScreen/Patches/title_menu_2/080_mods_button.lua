@@ -101,7 +101,7 @@ function VRFW.mods_menu_open_screen()
     funcLuaCommand(VRFW.commands.SND_PLAY_SE, MM.BUZZER)
     return 1
   end
-  funcLuaCommand(VRFW.commands.SND_PLAY_SE, 766561556)                         -- sy0080
+  funcLuaCommand(VRFW.commands.SND_PLAY_SE, VRFW.name_ids.sy0080)
   mm_co = coroutine.create(MM_Coroutine)
 end
 

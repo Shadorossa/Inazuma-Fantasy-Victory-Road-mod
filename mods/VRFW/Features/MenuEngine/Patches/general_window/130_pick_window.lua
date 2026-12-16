@@ -2,14 +2,21 @@
 -- key set's mark, then forms and rows of numbers, or a list of VRFW.question.choose) shows one of them at a time. The
 -- step keys (left / right, L1 / R1 when the mark names the shoulder keys, Up / Down when it names the vertical ones;
 -- held keys repeat), the mouse wheel and a click beside the message change it,
--- and the shown index goes to the menu parameter VRFW.question.PICK_PARAM (docs/framework/level-picker.md).
+-- and the shown index goes to the menu parameter VRFW.question.PICK_PARAM (docs/framework/level-picker.md). A plain pick
+-- (VRFW.question.pick opts.plain, the menu parameter VRFW.question.PICK_PLAIN_PARAM) shrinks the yes / no buttons and
+-- their cursor to nothing (scale 0): Accept picks on either button (VRFW.question.pick), Back closes, as the message's
+-- key line says. The layers stay shown (CMND_SET_LAYER_VISIBLE false on them left the cursor drawn, the game shows its mesh
+-- again at the buttons' open end, and took the focus layer out of sight of the window's input).
 -- The tunables are VRFW's options.toml [config.question_pick]. No engine call at load time.
 do
   local YES_NO_LAYER = 1465363740                    -- general_win_yn_btn: the yes / no buttons
+  local CURSOR_LAYER = VRFW.crc32("general_win_btn_cursor") -- the buttons' focus cursor
+  local SCALE = VRFW.crc32("CMND_SET_LAYER_LOCAL_SCALE")      -- (layer, x, y, z, instance)
+  local YES = 0                                      -- the yes button's focus index
   local MESSAGE_NODE = VRFW.crc32("_text_win01")      -- the window's message text node
   local TEXT_SET = 2215618103                        -- (layer, node, field, 0, value): retail updateGeneralWinMessageText
   local TEXT_FIELD, SHOWN_FIELD, SHOWN_ALL = 3975314486, 2576431085, -1
-  local CONTROLS = {1332654303, 2748927068}          -- MENU_CTRL, MENU_CTRL_WITH_ANALOG_MOVE_FOCUS
+  local CONTROLS = {VRFW.name_ids.MENU_CTRL, VRFW.name_ids.MENU_CTRL_WITH_ANALOG_MOVE_FOCUS}
   local ZONE_LESS, ZONE_MORE = -1, 1                 -- the pointer zones' ids: the step they make
   local KEY_MODES = {"arrows", "shoulder", "vertical"} -- the step key sets of options.toml [config.question_pick] keys_<mode>_left / _right
   local TUNABLES = {"repeat_delay_frames", "repeat_every_frames", "click_gap_px", "click_half_width_px",
@@ -122,12 +129,12 @@ do
     return table.concat(lines, "\n")
   end
 
-  --- VRFW.question.pick_view(): what the pick window shows now: the overlay fields of the shown message (nil without), its text as shown and as written, with its card line and item tokens (nil when no pick window is up).
+  --- VRFW.question.pick_view(): what the pick window shows now: the overlay fields of the shown message (nil without), its text as shown and as written, with its card line and item tokens, and its index (messages may share one text and differ only in their overlay) (nil when no pick window is up).
   function VRFW.question.pick_view()
     if state == nil then
       return nil
     end
-    return state.overlays[state.shown], state.shown_text, state.texts[state.shown]
+    return state.overlays[state.shown], state.shown_text, state.texts[state.shown], state.shown
   end
 
   -- True while input `key` is down on a menu control, as a level (VRFW.key_repeat.held).
@@ -227,8 +234,8 @@ do
       shown = math.max(1, math.min(#texts, shown))
       local first = message_text(texts, overlays, shown)
       local layer = setup(first, ...)
-      state = {texts = texts, overlays = overlays, shown = shown, layer = layer, focus = 0, keys = key_sets[mode], mode = mode,
-        shown_text = first}
+      state = {texts = texts, overlays = overlays, shown = shown, layer = layer, focus = YES, keys = key_sets[mode], mode = mode,
+        shown_text = first, plain = tonumber(VRFW.param.get(VRFW.question.PICK_PLAIN_PARAM)) == 1}
       return layer
     end
   end, { id = "VRFW.question_pick.SetupGeneralWindow" })
@@ -249,6 +256,14 @@ do
   -- they are held; the shoulder mode leaves the arrows to the buttons.
   VRFW.host.wrap("OnChangeFocus", function(change)
     return function(layer, ...)
+      -- a plain pick's focus goes back to yes for the sound of Accept only (the retail OnEnter plays the second button's
+      -- as a «no»): the game has already kept the focused button as the answer by then
+      if state ~= nil and state.plain and layer == YES_NO_LAYER then
+        if VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, layer) ~= YES then
+          VRFW.host.menu_command(VRFW.commands.FOCUS_MOVE, layer, YES)
+        end
+        return
+      end
       if state ~= nil and layer == YES_NO_LAYER then
         if state.mode ~= "shoulder" and state.keys ~= nil and (held(state.keys[1]) or held(state.keys[2])) then
           if VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, layer) ~= state.focus then
@@ -261,4 +276,22 @@ do
       return change(layer, ...)
     end
   end, { id = "VRFW.question_pick.OnChangeFocus" })
+
+  -- A plain pick's button and cursor instances shrink to nothing as they open and again at their open end (after the
+  -- game's own open end, which shows the cursor).
+  local function shrink(layer, instance)
+    if state ~= nil and state.plain and (layer == YES_NO_LAYER or layer == CURSOR_LAYER) then
+      VRFW.host.menu_command(SCALE, layer, 0, 0, 1, instance or 0)
+    end
+  end
+  VRFW.host.wrap_once("OnOpenLayer", "VRFW.question_pick.plain", function(open, layer, instance, ...)
+    local r = table.pack(open(layer, instance, ...))
+    shrink(layer, instance)
+    return table.unpack(r, 1, r.n)
+  end)
+  VRFW.host.wrap_once("OnOpenEndLayer", "VRFW.question_pick.plain", function(open_end, layer, instance, ...)
+    local r = table.pack(open_end(layer, instance, ...))
+    shrink(layer, instance)
+    return table.unpack(r, 1, r.n)
+  end)
 end

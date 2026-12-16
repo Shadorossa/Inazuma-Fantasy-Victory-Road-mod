@@ -1,6 +1,7 @@
 type = "VRFW.Menu"
 # The skill board's extension points (graft victoryroaddeluxe_skill_board, parts/host.lua): an [[add]] with `host`, `id`, `text`
-# and `action = { lua = "<function>" }` adds a row action (CMD_FUNC1), an X action (CMD_FUNC4), the footer button (one slot)
+# and `action = { lua = "<function>" }` adds a row action (CMD_FUNC1), an X action (CMD_FUNC4), an L2 action (CMD_FUNCL2),
+# the footer button (one slot)
 # or a move detail entry (told each move the move detail window shows).
 
 [[VRFW.ExtensionPoint]]
@@ -29,6 +30,20 @@ label = {
   ja = "スキル表：Xのアクション",
   zh_hans = "技能表：X操作",
   zh_hant = "技能表：X操作",
+}
+
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.skill_board.l2_action"
+label = {
+  en = "Skill board: L2 action",
+  es = "Tabla de habilidades: acción L2",
+  fr = "Table des techniques : action L2",
+  de = "Fähigkeitentabelle: L2-Aktion",
+  it = "Tabella abilità: azione L2",
+  pt = "Tabela de habilidades: ação L2",
+  ja = "スキル表：L2のアクション",
+  zh_hans = "技能表：L2操作",
+  zh_hant = "技能表：L2操作",
 }
 
 [[VRFW.ExtensionPoint]]

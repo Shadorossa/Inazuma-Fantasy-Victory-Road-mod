@@ -224,6 +224,13 @@ end
 log(string.format("kit and emblem order %s, item type order %s", series_ready and "on" or "off",
   typed_ready and "on" or "off"))
 
+--- The kit and emblem order keys (item id -> { series, team number }; nil maps when the order is off) and the sorts
+--- that keep the game's order, for the pickers' albums (picker_album.lua).
+function BasicQOL.item_order()
+  return { kits = series_ready and kits or nil, emblems = series_ready and emblems or nil,
+    keep_sorts = { SORT_ALPHABETICAL } }
+end
+
 -- The key map that sorts the whole list: every item a kit, every item an emblem, or every item typed and one grouped.
 local function map_of(items)
   local all_kits, all_emblems, all_typed, any_grouped = series_ready, series_ready, typed_ready, false

@@ -1,0 +1,8 @@
+type = "VRFW.Framework.Param"
+read_order = "Football"
+# Team long-shot lock: after any player fires a long-shot technique, his whole team cannot use another long-shot
+# technique (skillEffectBitFlag bit 4) until longShootSkillRecastTime seconds pass; each team has its own timer, and the
+# move's own recast still runs apart. Retail v7.2.1 = 60 s (the exe falls back to 30 when the param is missing); the
+# owner chose 25 s on 2026-12-15.
+[edit.game_param.SoccerTimerGlobalParam]
+longShootSkillRecastTime = 25.0

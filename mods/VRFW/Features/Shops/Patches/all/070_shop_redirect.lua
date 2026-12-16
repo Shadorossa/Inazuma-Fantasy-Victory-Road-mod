@@ -17,7 +17,7 @@ if VRFW.shop_redirect == nil then
     OPEN_MENU = VRFW.commands.OPEN_MENU_OBJECT,
     MENU_READY = VRFW.commands.IS_CLOSING_MENU_OBJECT,
     IS_MENU = VRFW.commands.IS_EXIST_MENU_OBJECT,
-    SHOP_MENUS = {[3170360552] = true --[[shop_menu]], [713974531] = true --[[shop_menu_basara_top]]},
+    SHOP_MENUS = {[VRFW.name_ids.shop_menu] = true --[[shop_menu]], [VRFW.name_ids.shop_menu_basara_top] = true --[[shop_menu_basara_top]]},
     SCREEN = VRFW.name_ids.vrfw_contact_map_menu,
     KEY_SET = VRFW.name_ids.vrfw_contact_set,       -- crc32("vrfw_contact_set"): the screen's parameter
     KEY_HUB = VRFW.name_ids.vrfw_contact_hub,

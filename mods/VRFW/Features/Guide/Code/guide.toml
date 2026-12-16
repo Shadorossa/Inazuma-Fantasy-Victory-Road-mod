@@ -1,0 +1,23 @@
+type = "VRFW.Game.Code"
+
+# The new-player guide (docs/framework/guide.md): what the menus ask its service (Features/Guide/Scripts/guide.lua).
+
+[[VRFW.Command]]
+name = "CMND_VRFW_GUIDE_NEXT"  # (menu, opened, moments, passed) -> what the guide shows now in that menu: { ask = true, skip } or { stop, box, slant, find, arg }; nil = nothing
+handler = "VRFW.guides.next"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_GUIDE_SHOW"  # (menu, stop key or "" for the question, left, top, width, height, slant) -> the window's menu name; nil = not shown
+handler = "VRFW.guides.show"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_GUIDE_WINDOW"  # () -> the window's contents and layout; a stop counts as seen from here
+handler = "VRFW.guides.window"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_GUIDE_SET"  # (1 = on, 0 = off) -> true: turns the guide on (from its first stop when it was off) or off
+handler = "VRFW.guides.set"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_GUIDE_GET"  # () -> 1 while the guide is on, else 0
+handler = "VRFW.guides.get"

@@ -20,12 +20,13 @@ if VRFW.hud_quad == nil then
   --- Advanced: The frame quad _hp_base01 of the game's stamina gauge (btl06_13_stamina_gauge), the usual source of an added sprite layer: x, y, w, h in the layer's local units at scale 1.
   Quad.STAMINA_FRAME = {x = 94, y = -816, w = 476, h = 44}
   -- Probe and placement tuning (the probe move and its wait are VRFW.unit_probe's): the tries while an open animation
-  -- still moves the quad, the relative x / y unit difference accepted as uniform, frames between two corrections, and
-  -- the error (global units) under which a placement counts as settled.
+  -- still moves the quad, the relative x / y unit difference accepted as uniform, frames between two corrections, the
+  -- error (global units) under which a placement counts as settled, and the frames before a failed measure starts over.
   Quad.PROBE_TRIES = 6
   Quad.UNIT_TOLERANCE = 0.02
   Quad.SETTLE = 1
   Quad.SNAP = 2
+  Quad.RETRY = 30
 
   --- Advanced: The global position of node `node` of instance `instance` of `layer`; nil when the game gives none.
   function Quad.global(layer, instance, node)
@@ -65,13 +66,20 @@ if VRFW.hud_quad == nil then
 
   --- Advanced: Forgets the measurement and the placement (the layer closed or opened again).
   function Placer:reset()
-    self.mapping, self.probing, self.placed, self.tries, self.units = nil, nil, nil, nil, nil
+    self.mapping, self.probing, self.placed, self.tries, self.units, self.retry_wait = nil, nil, nil, nil, nil, nil
   end
 
-  --- Advanced: Measures the layer's local units one step per call; true once measured, false while measuring or when the layer cannot be placed.
+  --- Advanced: Measures the layer's local units one step per call; true once measured, false before. A measure that fails (at a kick-off the HUD has no positions yet) starts over after RETRY frames.
   function Placer:probe()
-    if self.mapping ~= nil then
-      return self.mapping ~= false
+    if self.mapping then
+      return true
+    end
+    if self.mapping == false then
+      self.retry_wait = (self.retry_wait or Quad.RETRY) - 1
+      if self.retry_wait <= 0 then
+        self:reset()
+      end
+      return false
     end
     local menu = VRFW.host.menu_command
     if self.probing == nil then

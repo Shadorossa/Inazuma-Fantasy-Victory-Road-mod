@@ -21,11 +21,11 @@ game = { type = "string" }
 title = { type = "string" }
 show_locked = { type = "bool" }
 
-[add.entry.Card]
+[add.entry.Unlock]
 entry_table = "card"
 id = { type = "name", required = true }
-param = { type = "int", required = true }
+card = { type = "card", required = true }
 price = { type = "int", required = true }
 level = { type = "int", required = true }
 enabled = { type = "bool" }
-when = { type = "records", fields = { type = { type = "string" }, rival = { type = "string" }, node = { type = "string" }, label = { type = "string", doc = "a text id naming the players (\"\" = the number of players)" }, params = { type = "ints" }, era = { type = "string" } } }
+when = { type = "records", fields = { type = { type = "string" }, rival = { type = "string" }, node = { type = "string" }, label = { type = "string", doc = "a text id naming the players (\"\" = the number of players)" }, params = { type = "cards" }, phase = { type = "int" }, count = { type = "int" }, era = { type = "string" } } }

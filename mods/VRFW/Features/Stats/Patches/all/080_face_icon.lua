@@ -18,20 +18,20 @@ if VRFW.face_icon == nil then
       MESH = VRFW.name_ids._icon_chr_dmy_l01 --[[_icon_chr_dmy_l01]], SLOT = 21929195 --[[icon_chr_dmy_l01]], NAME = 170976702 --[[_text_chr01]],
       RH = 156, OX = 59, OY = 11,
       -- the portrait's background and gradient: hidden unless opts.portrait
-      FRAME = {2907077971 --[[_icon_chr_base_l01]], 2211886546 --[[_icon_chr_gradation_l01]]},
+      FRAME = {VRFW.name_ids._icon_chr_base_l01, VRFW.name_ids._icon_chr_gradation_l01},
       HIDE = {
-        960763094 --[[_seasonal_frame_l01]], 2508362790 --[[_avatar_frame_l01]], 3345942320 --[[_icon_chr_focus_l01]],
-        1721769611 --[[_icon_chr_position_dmy_l01]], 3895971012 --[[_icon_base_l01]],
-        32585899 --[[_icon_chr_type_dmy_l01]], 814224422 --[[_icon_lock01]], 2815608092 --[[_icon_captain01]],
-        3203992661 --[[_icon_ai_role_dmy01]], 1343488901 --[[_gtxt_lv_l01]], 2635558741 --[[_icon_card01]],
-        1458727926 --[[_icon_chr_def01_l]], 2942116298 --[[_icon_chr_grayout01]], 338392935 --[[_basara_avatar_l01]],
-        1451641049 --[[_num_chr_dmy_l01]], 3482261859 --[[_num_chr_dmy_l02]], 4280102433 --[[_gauge_exp_base_l01]],
-        3724093868 --[[_gauge_exp_l01]], 897168128 --[[_icon_synergy_l01]], 2893079226 --[[_icon_synergy_l02]],
-        3098974311 --[[_leader_base01]], 3330617040 --[[_gtxt_leader01]],
+        VRFW.name_ids._seasonal_frame_l01, VRFW.name_ids._avatar_frame_l01, VRFW.name_ids._icon_chr_focus_l01,
+        VRFW.name_ids._icon_chr_position_dmy_l01, VRFW.name_ids._icon_base_l01,
+        VRFW.name_ids._icon_chr_type_dmy_l01, VRFW.name_ids._icon_lock01, VRFW.name_ids._icon_captain01,
+        VRFW.name_ids._icon_ai_role_dmy01, VRFW.name_ids._gtxt_lv_l01, VRFW.name_ids._icon_card01,
+        VRFW.name_ids._icon_chr_def01_l, VRFW.name_ids._icon_chr_grayout01, VRFW.name_ids._basara_avatar_l01,
+        VRFW.name_ids._num_chr_dmy_l01, VRFW.name_ids._num_chr_dmy_l02, VRFW.name_ids._gauge_exp_base_l01,
+        VRFW.name_ids._gauge_exp_l01, VRFW.name_ids._icon_synergy_l01, VRFW.name_ids._icon_synergy_l02,
+        VRFW.name_ids._leader_base01, VRFW.name_ids._gtxt_leader01,
       },
       HIDE_NODES = {
-        3279539624 --[[_pos_base02]], 1387831794 --[[_pos_leader01]], 3524586656 --[[_pos_ai_role01]],
-        2265056496 --[[_num_chr_l01]], 504059210 --[[_num_chr_l02]], 3442901805 --[[_pos_gauge_exp_l01]],
+        VRFW.name_ids._pos_base02, VRFW.name_ids._pos_leader01, VRFW.name_ids._pos_ai_role01,
+        VRFW.name_ids._num_chr_l01, VRFW.name_ids._num_chr_l02, VRFW.name_ids._pos_gauge_exp_l01,
       },
     },
     shown = {},                  -- "layer:idx:mesh" -> { layer, idx, key, mesh, look, state = waiting / drawn / failed }
@@ -75,9 +75,7 @@ if VRFW.face_icon == nil then
 
   -- The fixed role of `who` drawn outside a live team (no handle): its card's ({ card = id }, or a number that is a
   -- card id), else its character's main card's (the first of its cards) - "coach", "manager" or false (a player).
-  -- The scripts VM answers it (CMND_VRFW_CARD_STAFF_ROLE): a menu VM has no VRFW.character. Static data: kept per
-  -- card / character for the session.
-  local roles = {}
+  -- VRFW.staff_roles keeps the answers.
   local function fixed_role(who)
     if type(who) == "table" and type(who.handle) == "number" and who.handle ~= 0 then
       return false
@@ -88,11 +86,7 @@ if VRFW.face_icon == nil then
     elseif type(who) == "table" then
       card, chara = who.card, who.chara
     end
-    local k = tostring(card) .. ":" .. tostring(chara)
-    if roles[k] == nil then
-      roles[k] = VRFW.host.command(VRFW.commands.VRFW_CARD_STAFF_ROLE, card or 0, chara or 0) or false
-    end
-    return roles[k]
+    return VRFW.staff_roles.of(card, chara) or false
   end
 
   -- `opts` with the fixed role of `who` (docs/framework/card-look.md «Fixed roles»): a coach or manager card drawn outside a

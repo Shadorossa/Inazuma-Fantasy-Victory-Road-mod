@@ -1080,6 +1080,11 @@ value = 9
 doc = "the last shot command type (Battle.ShotTypeFirst)"
 
 [[offset]]
+name = "Match.TeamCount"
+value = 2
+doc = "match team records (Match.TeamRecords, each Match.TeamStride bytes); Menu.SynergyCardIconDraw reads a team number below it"
+
+[[offset]]
 name = "Match.TeamMemberSlots"
 value = 0x1D
 doc = "member records of a match team ([struct.MatchTeam] Members, each [struct.MatchTeamMember])"
@@ -1425,6 +1430,10 @@ value = 0x69E0
 aliases = ["ROOT_CHARA_CONTAINERS"]
 
 [[offset]]
+name = "Game.RootArchetypes"
+value = 0x9B8
+
+[[offset]]
 name = "Game.RootItems"
 value = 0x69D8
 aliases = ["ROOT_ITEMS"]
@@ -1696,6 +1705,11 @@ doc = "a character object (Scene.CharaObjects + index x Scene.CharaObjectSize + 
 name = "Scene.CharaObjectChara"
 value = 0x98
 doc = "a character object + this: its chara id (u32), what LOAD_ACTOR_CHARA kind 0 (0xF41930) matches crc32(model) with"
+
+[[offset]]
+name = "Scene.CharaObjectModel"
+value = 0x9C
+doc = "a character object + this: a row id of the model table (u32, chara_model); when it is not 0, that row draws the object instead of its character's (Scene.CharaObjectChara)"
 
 [[offset]]
 name = "Scene.CharaObjectPosition"
@@ -2286,9 +2300,29 @@ value = 0xDA
 doc = "play control object + this = the «direct shot needed» byte (Ai.ConditionNeedDirectShot 0x1848CD0)"
 
 [[offset]]
+name = "Match.FoulCounter"
+value = 0x13C18
+doc = "[Match.SoccerActors] + this + side x 4 = f32 0..1, the side's foul counter: Match.FoulRate adds it to the chance of its contacts (0x15E4150 moves it, Match.FoulBook sets it to 0)"
+
+[[offset]]
 name = "Match.PlayControlWallSlots"
 value = 0x570
 doc = "play control object + this = the zone's defence-wall slots (CreateDefenseWall 0x15546D0)"
+
+[[offset]]
+name = "Match.PlayControlZoneStep"
+value = 0x84E
+doc = "play control object + this = u8, the step of the zone's keeper sequence (0x15457E0: 7 = the keeper's command came in, walls absorbed; 8-10 wait, then the keeper battle)"
+
+[[offset]]
+name = "Match.PlayControlAbsorbGiven"
+value = 0x83C
+doc = "play control object + this = f32, the keeper power the zone's absorbed walls gave so far (0x1535F70 adds each wall's)"
+
+[[offset]]
+name = "Match.PlayControlAbsorbCap"
+value = 0x840
+doc = "play control object + this = f32, the cap of that power: the keeper bar now x SoccerZoneGlobalParam.defenseWallAbsorbAddMaxKPRate (0x15457E0 state 7)"
 
 [[offset]]
 name = "Render.MatchLookUniformBelowRbp"
@@ -2553,51 +2587,6 @@ doc = "match unit + this: its own handle (u32; the entry is live when it equals 
 name = "Match.UnitPoolSize"
 value = 0x60
 doc = "entries of the match unit pool (ActorUnit 0x15DD690 refuses an index of 0x60 or more); the players of both teams and the preloaded form variants (armour / Mix-Max units)"
-
-[[offset]]
-name = "Resource.ListFreeCount"
-value = 0x1A
-doc = "lives::CListData + this: free entries (u16; the add FUN_1402d1f10 returns 0 when it is 0)"
-
-[[offset]]
-name = "Resource.ListCapacity"
-value = 0x24
-doc = "lives::CListData + this: entries (u16, set by the list init FUN_140493b10)"
-
-[[offset]]
-name = "Resource.PackListRva"
-value = 0x1E7B7E0
-doc = "RVA of the registry of loaded packs (CListData sized by app_config RES_PACK_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x140)"
-
-[[offset]]
-name = "Resource.TextureListRva"
-value = 0x1E7C7A0
-doc = "RVA of the registry of loaded textures (CListData sized by app_config RES_TEXTURE_NUM = 1536, built-in 0x400; FUN_1405cf210 field +0x144)"
-
-[[offset]]
-name = "Resource.SkeletonListRva"
-value = 0x1E7BFA0
-doc = "RVA of the registry of loaded skeletons (CListData sized by app_config RES_SKELETON_NUM, built-in 0x400; FUN_1405cf210 field +0x148)"
-
-[[offset]]
-name = "Resource.MeshListRva"
-value = 0x1E7C650
-doc = "RVA of the registry of loaded meshes (CListData sized by app_config RES_MESH_NUM, built-in 0x400; FUN_1405cf210 field +0x14C)"
-
-[[offset]]
-name = "Resource.ObjectListRva"
-value = 0x1E7B740
-doc = "RVA of the registry of loaded objects (CListData sized by app_config RES_OBJECT_NUM, built-in 0x800; FUN_1405cf210 field +0x164)"
-
-[[offset]]
-name = "Resource.EffectListRva"
-value = 0x1E7BD90
-doc = "RVA of the registry of loaded effects (CListData sized by app_config RES_EFFECT_NUM, built-in 0x400; FUN_1405cf210 field +0x188; the effect manager's load list +0xD0 has the same size)"
-
-[[offset]]
-name = "Resource.ParticleListRva"
-value = 0x1E7BAB0
-doc = "RVA of the registry of loaded particle libraries (CListData sized by app_config RES_PARTICLE_NUM, built-in 0x200; FUN_1405cf210 field +0x18C)"
 
 [[global]]
 name = "Ai.KickoffPressPauseA"
@@ -3565,3 +3554,247 @@ site_rva = 0x2F07FB
 disp_off = 0x3
 next_ip_off = 0x7
 rva = 0x19FEF40
+
+[[global]]
+name = "Resource.PackList"
+site = "Resource.PackListCreate"
+site_rva = 0x5D02F7
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7B7E0
+doc = "the registry of loaded packs (ResourceList sized by app_config RES_PACK_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x140)"
+
+[[global]]
+name = "Resource.TextureList"
+site = "Resource.TextureListCreate"
+site_rva = 0x5D0347
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7C7A0
+doc = "the registry of loaded textures (ResourceList sized by app_config RES_TEXTURE_NUM = 1536, built-in 0x400; engine init FUN_1405cf210 field +0x144)"
+
+[[global]]
+name = "Resource.SkeletonList"
+site = "Resource.SkeletonListCreate"
+site_rva = 0x5D0397
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7BFA0
+doc = "the registry of loaded skeletons (ResourceList sized by app_config RES_SKELETON_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x148)"
+
+[[global]]
+name = "Resource.MeshList"
+site = "Resource.MeshListCreate"
+site_rva = 0x5D03E7
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7C650
+doc = "the registry of loaded meshes (ResourceList sized by app_config RES_MESH_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x14C)"
+
+[[global]]
+name = "Resource.AnimeList"
+site = "Resource.AnimeListCreate"
+site_rva = 0x5D0437
+disp_off = 0xA
+next_ip_off = 0xE
+rva = 0x1E7BDE0
+doc = "the registry of loaded animations (ResourceList sized by app_config built-in 0x800; engine init FUN_1405cf210 field +0x150)"
+
+[[global]]
+name = "Resource.RefAnimeList"
+site = "Resource.RefAnimeListCreate"
+site_rva = 0x5D048A
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7C560
+doc = "the registry of loaded referenced animations (ResourceList sized by app_config RES_REF_ANIME_NUM = 576, built-in 0x80; engine init FUN_1405cf210 field +0x154)"
+
+[[global]]
+name = "Resource.ObjectList"
+site = "Resource.ObjectListCreate"
+site_rva = 0x5D05CA
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7B740
+doc = "the registry of loaded objects (ResourceList sized by app_config RES_OBJECT_NUM, built-in 0x800; engine init FUN_1405cf210 field +0x164)"
+
+[[global]]
+name = "Resource.EffectList"
+site = "Resource.EffectListCreate"
+site_rva = 0x5D089A
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7BD90
+doc = "the registry of loaded effects (ResourceList sized by app_config RES_EFFECT_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x188; the effect manager's load list +0xD0 has the same size)"
+
+[[global]]
+name = "Resource.ParticleList"
+site = "Resource.ParticleListCreate"
+site_rva = 0x5D08EA
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7BAB0
+doc = "the registry of loaded particle libraries (ResourceList sized by app_config RES_PARTICLE_NUM, built-in 0x200; engine init FUN_1405cf210 field +0x18C)"
+
+[[global]]
+name = "Animation.Lists"
+site = "Animation.ListsCreate"
+site_rva = 0x5D10E5
+disp_off = 0xC
+next_ip_off = 0x10
+rva = 0x1E7BB50
+doc = "the motion lists of every object alive (AnimationLists, sized by app_config ANIME_LIST_MOT_NUM / _MAT_ANIM_NUM / _OTHER_NUM; engine init FUN_1405cf210 fields +0xD4, +0xD8, +0xDC)"
+
+[[global]]
+name = "Menu.ResourcePairs"
+site = "Menu.OpenWaitsResources"
+site_rva = 0x53297E
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x220E278
+doc = "pointer to the list of the resources each menu object waits for (ResourceList of MenuResourcePair; the group test 0x58B510)"
+
+[[global]]
+name = "Image.TextureLoadQueue"
+site = "Image.TextureLoadByPath"
+site_rva = 0x51E650
+disp_off = 0xC3
+next_ip_off = 0xC7
+rva = 0x22DADA0
+doc = "pointer to the queue of textures waiting for their load (ResourceList of TextureLoadEntry; a texture the full queue 0x51C560 refuses is never loaded until it is asked for again)"
+
+[[global]]
+name = "File.OpenCount"
+site = "File.OpenLimitTest"
+site_rva = 0x4BFF62
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x22D5B28
+doc = "files the request worker has open (u32; no new file is opened at File.OpenLimit)"
+
+[[global]]
+name = "File.OpenLimit"
+site = "File.OpenLimitTest"
+site_rva = 0x4BFF62
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x1CC7538
+doc = "files the request worker opens at once (u16)"
+
+[[global]]
+name = "File.CacheUsed"
+site = "File.CacheLimitTest"
+site_rva = 0x4C0423
+disp_off = 0x12
+next_ip_off = 0x16
+rva = 0x220E188
+doc = "bytes of the file cache in use (u32; a read waits while it and its size pass File.CacheLimit)"
+
+[[global]]
+name = "File.CacheLimit"
+site = "File.CacheLimitTest"
+site_rva = 0x4C0423
+disp_off = 0x8
+next_ip_off = 0xC
+rva = 0x1CC8970
+doc = "size of the file cache (u32)"
+
+[[offset]]
+name = "Game.RootDeliveryTable"
+value = 0x868
+doc = "[g_gameRoot] + this = the delivery table (the game's promotions; read by Delivery.ListBuild and Delivery.ContentsEvent)"
+
+[[offset]]
+name = "Delivery.TableRows"
+value = 0x50
+doc = "delivery table: pointer to its rows (0x18 bytes each, the delivery id first)"
+
+[[offset]]
+name = "Delivery.TableRowCount"
+value = 0x58
+doc = "delivery table: how many rows (u32)"
+
+[[offset]]
+name = "Delivery.TableContents"
+value = 0x70
+doc = "delivery table: pointer to the contents of every row, Delivery.ContentSize bytes each"
+
+[[offset]]
+name = "Delivery.TableContentCount"
+value = 0x78
+doc = "delivery table: how many contents (u32)"
+
+[[offset]]
+name = "Delivery.RowContents"
+value = 0xE
+doc = "delivery row: its first content (u16), then how many contents it has (u16)"
+
+[[offset]]
+name = "Delivery.ContentSize"
+value = 0x1C
+doc = "bytes of one delivery content; the first one is its kind (Delivery.KindItem, Delivery.KindSpirit)"
+
+[[offset]]
+name = "Delivery.KindItem"
+value = 0x1
+doc = "delivery content kind: an item, its id at Delivery.ContentItem"
+
+[[offset]]
+name = "Delivery.KindSpirit"
+value = 0x2
+doc = "delivery content kind: a player spirit, its chara_param id at Delivery.ContentSpirit"
+
+[[offset]]
+name = "Delivery.ContentItem"
+value = 0x4
+doc = "delivery content: the item id (u32)"
+
+[[offset]]
+name = "Delivery.ContentSpirit"
+value = 0x8
+doc = "delivery content: the spirit's chara_param id (u32)"
+
+[[offset]]
+name = "Delivery.ContentRarity"
+value = 0xC
+doc = "delivery content: the spirit's rarity (u8)"
+
+[[offset]]
+name = "Delivery.ContentCount"
+value = 0xE
+doc = "delivery content: how many (u16)"
+
+[[offset]]
+name = "Delivery.ListCount"
+value = 0x1E0
+doc = "«Obtain promotions» list view: how many rows (u32)"
+
+[[offset]]
+name = "Delivery.ListRows"
+value = 0x1E4
+doc = "«Obtain promotions» list view: its rows {u32 delivery id, u32 name text id, u8 seen mark}"
+
+[[offset]]
+name = "Delivery.ListRowSize"
+value = 0xC
+doc = "«Obtain promotions» list view: bytes of one row"
+
+[[offset]]
+name = "Delivery.ListRowMark"
+value = 0x8
+doc = "«Obtain promotions» list row: the saved bit that marks the delivery as seen (u8; 0x80 and above: none)"
+
+[[offset]]
+name = "Delivery.ListMost"
+value = 0x100
+doc = "«Obtain promotions» list view: rows it holds at most"
+
+[[offset]]
+name = "Delivery.ContentsMost"
+value = 0x80
+doc = "contents list view of «Obtain promotions»: rows it holds at most"
+
+[[offset]]
+name = "Delivery.ShowEvent"
+value = 0x77B391B4
+doc = "event of Delivery.ContentsEvent: show the contents of a delivery"

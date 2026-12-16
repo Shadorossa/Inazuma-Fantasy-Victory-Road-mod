@@ -31,12 +31,12 @@ local C = {
 }
 local CUR = @crc:cursor@
 local FN = {LEFT = 1371144121, RIGHT = 1161120078, UP = 2985797217, DOWN = 924944618}
-local T_CHOOSE, T_SKIP = 2572112352 --[[VRFW.PickCards.Choose]], 2232040966 --[[VRFW.PickCards.Skip]]
-local I_ENTER, K_ENTER = 2750714971 --[[<CMD_ENTER>]], 1981080283
-local I_BACK, K_BACK = 1582778933 --[[<CMD_BACK>]], 3011112225
-local SE_OK, SE_DECIDE, SE_BACK, SE_NG = 3848881948, 4235359837, 202039849, 2086672038
-local ROW_MESHES = {3025401186, 486732393, 376662541, 3232607807, 1516082254, 3292070381, 1712955010}
-local TEXT_ON, TEXT_OFF = 931545948 --[[_text_list01_on: light]], 3705682548 --[[_text_list01_off: dark]]
+local T_CHOOSE, T_SKIP = @crc:VRFW.PickCards.Choose@, @crc:VRFW.PickCards.Skip@
+local I_ENTER, K_ENTER = 2750714971 --[[<CMD_ENTER>]], @crc:CMD_ENTER@
+local I_BACK, K_BACK = 1582778933 --[[<CMD_BACK>]], @crc:CMD_BACK@
+local SE_OK, SE_DECIDE, SE_BACK, SE_NG = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@, @crc:sy0003@
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
+local TEXT_ON, TEXT_OFF = @crc:_text_list01_on@ --[[_text_list01_on: light]], @crc:_text_list01_off@ --[[_text_list01_off: dark]]
 local TEXT_DX = 226             -- the list item's text node starts this far right of its origin
 local CHAR_W = 15               -- the width of one letter at scale 1
 local WRAP_W = 21

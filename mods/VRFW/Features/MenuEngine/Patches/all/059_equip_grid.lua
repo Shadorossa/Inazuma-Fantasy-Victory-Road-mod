@@ -13,7 +13,15 @@ if VRFW.equip_grid == nil then
       FOCUSED = VRFW.commands.FOCUS_INDEX,          -- (layer) -> focused instance
       MATERIAL_COLOUR = VRFW.commands.MATERIAL_COLOR,   -- (layer, instance, colour preset, r, g, b)
       THEME_COLOUR = 1215391656,     -- CMND_VRFW_THEME_COLOR (name) -> r, g, b
+      MISSING = VRFW.crc32("CMND_VRFW_PICKER_MISSING"),               -- (kind) -> the first missing row handle; "" ends it
+      MISSING_SERIES = VRFW.crc32("CMND_VRFW_PICKER_MISSING_SERIES"), -- (all, series type...): the series the filter allows
+      MISSING_ITEM = VRFW.crc32("CMND_VRFW_PICKER_MISSING_ITEM"),     -- (handle) -> the item of a missing row, 0 for none
+      MISSING_ROWS = VRFW.crc32("CMND_VRFW_PICKER_MISSING_ROWS"),     -- () -> the missing rows of the last rebuild
     },
+    -- the event the 3D model view sends each time a menu model is built (Features/Stats/Patches/menu_chara_model_comp)
+    MODEL_BUILT = "VRFW.menu_model_built",
+    -- the missing rows' handles from the first one (VRFW.picker_list.MISSING_BASE, MISSING_SPAN): one per album item
+    MISSING_SPAN = 0x10000,
     -- the retail tab bar every equip list has: its bar, its tabs and the tab name under the bar
     TAB_BAR = VRFW.name_ids.cmn06_01_list_tab_attach,
     TAB = VRFW.name_ids.cmn06_20_list_tab_item,
@@ -35,6 +43,8 @@ if VRFW.equip_grid == nil then
     PLATE_WORN = 2668225226,         -- _enjoy_list_p1_base01
     PLATE_OTHER = 294053161,         -- _enjoy_list_p2_base01
     PLATE_OTHER_SLOT = 2890361628,   -- enjoy_list_p2_base01
+    -- what a missing item's tile dims (VRFW.disabled_rows.paint): the colour preset of the tile's object, no texts
+    TILE_LOOK = { material = "gray_out", text_nodes_focused = {}, text_nodes_unfocused = {} },
     -- the honeycomb layout's two spare quads carry the fade bands over the grid's top and bottom edges; a band shows
     -- only while rows of the list are hidden past its edge (Picker:place_edges)
     FADE_TOP = { mesh = 3350943237, slot = 1736249803 },      -- _spirit_list_base01
@@ -51,16 +61,21 @@ if VRFW.equip_grid == nil then
   --- item_word (for the log), art (atlas id), fade_top, fade_bottom, plate_other (sprite ids), fade_colour (colour
   --- preset of the list object), hidden_layers (array of layer ids hidden when they open), draw_icon(layer, instance,
   --- item), is_worn(item), keep_icons (true: a tile's icon is drawn again only when its item changes),
-  --- preview_rest_frames, is_ready() (true once the screen takes previews), view = { columns, rows } (the tiles a row
+  --- view = { columns, rows } (the tiles a row
   --- and the rows shown: the list object's mLineNum and mViewNum in the screen's menus TOML), mod_tabs = { list_command (-> array of
   --- { key, mod, icon, icon_off, emblems }), select_command (key or "") } for the mods' tabs after the game's, and
   --- tab_keys = { previous, next } (function key ids) for a bar the picker steps itself: one tab per key over every
   --- tab, the bar's shown tabs following the step when there are more than it holds (L2 / R2 turn the bar's pages
   --- through the automatic page keys, VRFW.tab_pages), page_caps = { offset, width } for their prompts in the bar's end
   --- caps (VRFW.tab_bar_caps cap_offset / cap_width), and leads = { {
-  --- handle, draw(layer, instance), worn() } } for a list that starts with tiles of the screen's own (the lead rows of
-  --- VRFW.picker_list.lead: `handle` names no inventory item, `draw` paints the tile, `worn` says whether it shows the
-  --- worn plate; handle nil = no such tile).
+  --- handle, draw(layer, instance), worn(), off() } } for a list that starts with tiles of the screen's own (the lead
+  --- rows of VRFW.picker_list.lead: `handle` names no inventory item, `draw` paints the tile, `worn` says whether it
+  --- shows the worn plate, the optional `off` whether it is disabled: drawn dimmed, never worn, a press on it refused;
+  --- read when the tile shows another row; handle nil = no such tile), a costly preview: take_focus(handle) (the screen acts on that item from
+  --- now on), load_models(handle) (-> true when models now build), models_built() (-> every one of them is in),
+  --- preview_rest_frames and is_ready() (true once the screen takes previews), and missing = the picker kind ("kit", "emblem") whose list also holds the
+  --- items the player does not have yet (CMND_VRFW_PICKER_MISSING, the album its mod handed over): drawn dimmed, a press
+  --- on one refused.
   function Grid.new(rules)
     local series_list = VRFW.host.command(rules.tabs_command)
     if type(series_list) ~= "table" then
@@ -87,13 +102,17 @@ if VRFW.equip_grid == nil then
     end
     picker.tabs, picker.current, picker.pager = picker.entries, picker.entries[1], nil
     picker.focused = -1
-    picker.shown, picker.tiles = {}, {}
+    picker.shown, picker.tiles, picker.dimmed = {}, {}, {}
     picker.worn, picker.worn_news = {}, nil
     picker.hidden = {}
     for _, layer in ipairs(rules.hidden_layers or {}) do
       picker.hidden[layer] = true
     end
-    picker.frame, picker.moved_at, picker.pending, picker.previewed = 0, -1000, nil, nil
+    -- The costly preview (rules.load_models): the focused handle (`wanted`) and the one whose models are shown
+    -- (`previewed`), whether those must load again (`stale`), still build, and had `news` since the last frame; whether
+    -- the focus had `rested` before its last move; the frames of that move and of the last load.
+    picker.frame, picker.moved_at, picker.asked_at, picker.rested = 0, -1000, 0, false
+    picker.wanted, picker.previewed, picker.stale, picker.building, picker.news = nil, nil, false, false, false
     -- the fade bands: themed (a colour to fade into), shown per edge, and whether the focused tile places them again
     picker.fades_on, picker.edges, picker.edges_due = false, {}, true
     picker.ready, picker.acting = false, nil
@@ -238,7 +257,7 @@ if VRFW.equip_grid == nil then
         self.pager:open_layer(layer, instance)
       end
     elseif layer == self.rules.item then
-      self.shown[instance], self.tiles[instance] = nil, nil
+      self.shown[instance], self.tiles[instance], self.dimmed[instance] = nil, nil, nil
     elseif self.hidden[layer] then
       funcLuaMenuCommand(Grid.C.LAYER_VISIBLE, layer, instance, false)
     end
@@ -371,11 +390,18 @@ if VRFW.equip_grid == nil then
     local lead = self:lead_of(handle)
     if tile == nil or tile.handle ~= handle then
       -- a lead tile names no item: the screen draws it (item false)
-      local item = lead ~= nil or funcLuaCommand(Grid.C.ITEM_ID, handle, 0)
-      if not item then
+      local item = lead ~= nil or self:item_of(handle)
+      if not item or item == 0 then
         return
       end
-      tile = { handle = handle, item = lead == nil and item }
+      local missing = lead == nil and self:missing_item(handle) ~= nil
+      local off = lead ~= nil and lead.off ~= nil and lead.off() == true
+      local dim = missing or off
+      if dim ~= (self.dimmed[instance] == true) then
+        self.dimmed[instance] = dim
+        self:dim_tile(layer, instance, dim)
+      end
+      tile = { handle = handle, item = lead == nil and item, missing = missing, off = off }
       self.tiles[instance] = tile
       -- a tile shows another row: the list scrolled or was built again, the fade bands are placed again
       self.edges_due = true
@@ -386,6 +412,9 @@ if VRFW.equip_grid == nil then
     if not rules.keep_icons or self.shown[instance] ~= picture then
       self.shown[instance] = picture
       if lead ~= nil then
+        -- the engine does not paint an item icon its slot already holds: a kit scrolled away and back on this tile
+        -- would leave the lead's sprite on top of it, so the slot forgets the item before the lead is drawn
+        VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, layer, instance, tiles.ICON_TEX)
         lead.draw(layer, instance)
       else
         rules.draw_icon(layer, instance, item)
@@ -393,7 +422,7 @@ if VRFW.equip_grid == nil then
     end
     local worn
     if lead ~= nil then
-      worn = lead.worn() == true
+      worn = not tile.off and lead.worn() == true
     else
       worn = self:worn_of(item)
     end
@@ -431,6 +460,65 @@ if VRFW.equip_grid == nil then
     end
   end
 
+  --- The item of missing row `handle` (the picker's missing items); nil for any other handle. A missing row's handle
+  --- names the same album item in every rebuild: asked once per handle and screen, as the engine names the focused
+  --- handle on every frame.
+  function Picker:missing_item(handle)
+    local base = self.missing_base
+    if base == nil or type(handle) ~= "number" or handle < base or handle >= base + Grid.MISSING_SPAN then
+      return nil
+    end
+    self.missing_items = self.missing_items or {}
+    local item = self.missing_items[handle]
+    if item == nil then
+      item = funcLuaCommand(Grid.C.MISSING_ITEM, handle)
+      item = type(item) == "number" and item or 0
+      self.missing_items[handle] = item
+    end
+    return item ~= 0 and item or nil
+  end
+
+  --- Advanced: The item of `handle` on the grid: a missing row's item, else the inventory item; 0 for a lead tile or none.
+  function Picker:item_of(handle)
+    if handle == nil or handle == 0 or self:lead_of(handle) ~= nil then
+      return 0
+    end
+    local item = self:missing_item(handle) or funcLuaCommand(Grid.C.ITEM_ID, handle, 0)
+    return type(item) == "number" and item or 0
+  end
+
+  --- Advanced: The list's rows that are missing items (0 without them): the player's own rows are the list's count less these.
+  function Picker:missing_rows()
+    if self.missing_base == nil then
+      return 0
+    end
+    return tonumber(funcLuaCommand(Grid.C.MISSING_ROWS)) or 0
+  end
+
+  --- Tile `instance` drawn dimmed while it shows a missing item or a lead tile that is off (VRFW.disabled_rows, the
+  --- disabled look), its own look back after.
+  function Picker:dim_tile(layer, instance, on)
+    if VRFW.disabled_rows ~= nil then
+      VRFW.disabled_rows.paint(layer, instance, on, Grid.TILE_LOOK)
+    end
+  end
+
+  --- The series the list's filter `params` lets through, told to the missing rows (CMND_VRFW_PICKER_MISSING_SERIES).
+  --- The list is an allow list, as the game's fill reads it (0xD93460): an entry counts by being there, whatever its
+  --- `option` says (the filter off is the whole-group entry with option 0). Every series with the whole-group entry or
+  --- without any series box, else the series of the boxes.
+  local function tell_series(params)
+    local all, types = false, {}
+    for _, param in ipairs(params or {}) do
+      if param.listItemType == Grid.FILTER_WHOLE_GROUP and param.value == Grid.FILTER_SERIES then
+        all = true
+      elseif param.listItemType == Grid.FILTER_SERIES then
+        types[#types + 1] = param.value
+      end
+    end
+    funcLuaCommand(Grid.C.MISSING_SERIES, all or #types == 0, table.unpack(types))
+  end
+
   --- The lead tile (rules.leads) of `handle`; nil for an inventory item's.
   function Picker:lead_of(handle)
     for _, lead in ipairs(self.rules.leads or {}) do
@@ -441,84 +529,95 @@ if VRFW.equip_grid == nil then
     return nil
   end
 
-  --- Runs `load(handle)`, the screen's preview of the focused item, and logs who asked for it.
-  function Picker:load_preview(handle, load, asked_by)
-    local waited = self.pending ~= nil and self.frame - self.moved_at or 0
-    self.pending, self.previewed = nil, handle
-    load(handle)
-    local item = handle ~= 0 and self:lead_of(handle) == nil and funcLuaCommand(Grid.C.ITEM_ID, handle, 0) or 0
-    self.log("preview: handle " .. tostring(handle) .. ", item " .. tostring(item) .. ", asked by " .. tostring(asked_by)
-      .. ", after " .. tostring(waited) .. " frame(s) of rest")
-  end
-
-  --- The engine names the focused `handle`, and names it again on every frame the focus stays there. Only a change of
-  --- handle counts: its preview loads at once when the focus had rested, and otherwise when it rests again
-  --- (rules.preview_rest_frames), so a moving cursor asks for one preview and not one per tile it crosses. The same
-  --- handle loads again only when the screen asks for it (Grid.reload_models). Nothing loads before rules.is_ready()
-  --- is true.
-  function Picker:preview(handle, load, asked_by)
-    if handle ~= 0 and not self.ready then
+  --- The engine names the focused `handle`, and names it again on every frame the focus stays there: only a change of
+  --- handle counts. The screen takes the focus at once (rules.take_focus); the item's models load when the focus has
+  --- rested rules.preview_rest_frames, so a moving cursor asks for one preview and not one per tile it crosses (the
+  --- first move after a rest loads with the next frame). Nothing is taken before rules.is_ready() is true.
+  function Picker:preview(handle)
+    if handle == self.wanted or (handle ~= 0 and not self.ready) then
       return
     end
-    local focused = self.pending
-    if focused == nil then
-      focused = self.previewed
-    end
-    if handle == focused then
+    self.rested = self:has_rested()
+    self.wanted, self.moved_at = handle, self.frame
+    self.rules.take_focus(handle)
+  end
+
+  --- True once the focus has stayed rules.preview_rest_frames on its item.
+  function Picker:has_rested()
+    return self.frame - self.moved_at >= self.rules.preview_rest_frames
+  end
+
+  --- The focused item's models load again: its look changed while it kept the focus. They load in their turn, as a new
+  --- focus does.
+  function Picker:reload()
+    self.stale = self.wanted ~= nil and self.wanted ~= 0
+  end
+
+  --- Loads the models of the focused item when they are not the ones shown. Never while the last ones still build: the
+  --- game frees a model that loads by closing its files, and its main thread then waits until the disk has answered the
+  --- read that runs (docs/framework/emblem-grid.md, «One preview at a time»). Whatever was focused meanwhile loads
+  --- once, when the models are in.
+  function Picker:load_preview()
+    if self.building or (self.wanted == self.previewed and not self.stale) or not (self.rested or self:has_rested()) then
       return
     end
-    local rested = self.frame - self.moved_at >= (self.rules.preview_rest_frames or 0)
-    self.moved_at = self.frame
-    if handle == 0 or rested then
-      self.pending = nil
-      return self:load_preview(handle, load, asked_by)
-    end
-    self.pending = handle
+    local why = self.wanted == self.previewed and "its look changed" or "focus"
+    self.previewed, self.stale, self.rested = self.wanted, false, false
+    self.asked_at = self.frame
+    self.building = self.rules.load_models(self.previewed) and not self.rules.models_built()
+    self.log("preview: handle " .. tostring(self.previewed) .. ", item " .. tostring(self:item_of(self.previewed)) .. " (" .. why
+      .. "), " .. tostring(self.frame - self.moved_at) .. " frame(s) after the focus moved")
   end
 
-  --- The waiting preview loads now for `asked_by`; a focus that came back to the loaded item has nothing to load.
-  function Picker:load_pending(load, asked_by)
-    if self.pending == self.previewed then
-      self.pending = nil
-    elseif self.pending ~= nil then
-      self:load_preview(self.pending, load, asked_by)
+  --- A menu model was built since the last frame (Grid.MODEL_BUILT): the preview is in once the screen's models all are.
+  function Picker:check_built()
+    self.news = false
+    if self.building and self.rules.models_built() then
+      self.building = false
+      self.log("preview: handle " .. tostring(self.previewed) .. " built after " .. tostring(self.frame - self.asked_at)
+        .. " frame(s)")
     end
   end
 
-  --- One frame, after the retail Step: the screen's readiness is read until it is true, and the waiting preview loads
-  --- once the focus has rested.
-  function Picker:step(load)
+  --- One frame of a screen with a preview, after the retail Step: the screen's readiness is read until it is true, and
+  --- the focused item's models load when they are due (no game call on the other frames).
+  function Picker:step()
     self.frame = self.frame + 1
     if not self.ready then
-      self.ready = self.rules.is_ready == nil or self.rules.is_ready() == true
+      self.ready = self.rules.is_ready()
     end
-    if self.pending ~= nil and self.frame - self.moved_at >= (self.rules.preview_rest_frames or 0) then
-      self:load_pending(load, "rest")
+    if self.news then
+      self:check_built()
     end
-  end
-
-  --- The screen acts on the focused item through `action` (accept, a function key), named `name` in the log: the
-  --- waiting preview loads first, so the action finds the focused item loaded. An action may last many frames (a retail
-  --- key that opens a window), so nothing is remembered about it while it runs.
-  function Picker:act(load, name, action, ...)
-    self:load_pending(load, name)
-    return action(...)
+    self:load_preview()
   end
 
   --- Advanced: Hands the retail equip screen of this script to a picker for `rules`: wraps its callbacks once for
-  --- `owner` and answers the screen state { picker, load }. `on_init(screen)` runs before the retail OnInit; a screen
-  --- with a costly preview sets `screen.load` (the retail preview function) from its own UpdateItemEquipMenu wrapper,
-  --- and accept and the function keys then load the waiting preview first (Picker:act).
+  --- `owner` and answers the screen state { picker }. `on_init(screen)` runs before the retail OnInit. A screen with a
+  --- costly preview (rules.load_models) hands the engine's focus calls to Picker:preview and its frames to Picker:step.
   function Grid.attach(owner, rules, on_init)
-    local screen = { picker = nil, load = nil }
+    local screen = { picker = nil }
     local wrap = VRFW.host.wrap_once
     wrap("OnInit", owner, function(retail, ...)
-      screen.picker, screen.load = nil, nil
+      screen.picker = nil
       if on_init ~= nil then
         on_init(screen)
       end
+      -- the missing rows are asked before the retail OnInit builds the list the first time
+      local base = rules.missing ~= nil and funcLuaCommand(Grid.C.MISSING, rules.missing) or 0
       retail(...)
       screen.picker = Grid.new(rules)
+      if screen.picker ~= nil and type(base) == "number" and base ~= 0 then
+        screen.picker.missing_base = base
+      end
+      if screen.picker ~= nil and rules.load_models ~= nil then
+        VRFW.menu_event.on(Grid.MODEL_BUILT, rules.menu, owner .. ".models", function()
+          -- read with the next frame: the model's own script still runs here
+          if screen.picker ~= nil then
+            screen.picker.news = true
+          end
+        end)
+      end
     end)
     wrap("OnSetupLayer", owner, function(retail, layer, instance)
       retail(layer, instance)
@@ -536,6 +635,9 @@ if VRFW.equip_grid == nil then
     wrap("SetEquipListFilter", owner, function(retail, params, ...)
       if screen.picker ~= nil then
         params = screen.picker:filter(params)
+      end
+      if rules.missing ~= nil then
+        tell_series(params)
       end
       return retail(params, ...)
     end)
@@ -555,11 +657,16 @@ if VRFW.equip_grid == nil then
       if not picker:accepts(layer, instance) then
         return
       end
-      picker:forget_worn()
-      if screen.load == nil then
-        return retail(layer, instance, ...)
+      -- a missing item is not the player's, a lead tile that is off does nothing: the press is refused
+      local tile = picker.tiles[picker.focused]
+      if tile ~= nil and (tile.missing or tile.off) then
+        if VRFW.disabled_rows ~= nil then
+          VRFW.disabled_rows.refuse()
+        end
+        return
       end
-      return picker:act(screen.load, "OnEnter", retail, layer, instance, ...)
+      picker:forget_worn()
+      return retail(layer, instance, ...)
     end)
     -- The tab keys step the tab bar (rules.tab_keys); the other function keys act on the focused item.
     wrap("OnFunction", owner, function(retail, command, ...)
@@ -571,10 +678,7 @@ if VRFW.equip_grid == nil then
         return
       end
       picker:forget_worn()
-      if screen.load == nil then
-        return retail(command, ...)
-      end
-      return picker:act(screen.load, "OnFunction", retail, command, ...)
+      return retail(command, ...)
     end)
     wrap("UpdateItemEquipLine", owner, function(retail, layer, instance, handle, a4, focused, ...)
       if screen.picker == nil then
@@ -587,24 +691,11 @@ if VRFW.equip_grid == nil then
       if screen.picker ~= nil then
         screen.picker:finalize()
       end
+      if rules.missing ~= nil then
+        funcLuaCommand(Grid.C.MISSING, "")
+      end
       return retail(...)
     end)
     return screen
-  end
-
-  --- Advanced: Reloads the preview of the focused item `handle` of `screen` (Grid.attach): a preview that changed while
-  --- the item kept the focus. The retail screen loads only a handle other than its focused one, and that state is a
-  --- local of the screen's script, so `forget_focus()` (the screen's own code) clears it first. A preview that waits
-  --- for the cursor to rest loads in its turn, with the changed look.
-  function Grid.reload_models(screen, handle, forget_focus)
-    local picker = screen.picker
-    if picker == nil or screen.load == nil or handle == nil or handle == 0 then
-      return
-    end
-    if picker.pending ~= nil or handle ~= picker.previewed then
-      return
-    end
-    forget_focus()
-    picker:load_preview(handle, screen.load, "reload")
   end
 end

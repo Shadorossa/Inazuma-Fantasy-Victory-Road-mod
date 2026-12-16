@@ -8,6 +8,9 @@ local LOADER_VERSION = 3277307410
 local TEAM_DOCK = 0                    -- the board's dock type of a team dock
 -- the text ids of the six retail rows of the team command list
 local IDS = {3845375161, 150149707, 4260689898, 22372728, 2344649719, 3924033091}
+-- Game commands whose names are not known, on the open sub window: (locator) -> true once it is placed; (row, locator):
+-- its focused row.
+local LIST_READY, LIST_FOCUS = 3444627471, 3647847018
 -- Rows shown for "Entrenamiento".
 local SHOW = {0, 1, 4}
 
@@ -76,15 +79,15 @@ local function open_core(a1, a2)
     focus = 0
   end
   funcLuaCommand(2040257363, false)
-  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, (VRFW.list_rows.size_code(#ids)), 3934778541 --[[gtxt_command01]], shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
+  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, (VRFW.list_rows.size_code(#ids)), 3934778541, shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
   waitFalse(function()
     return funcLuaCommand(VRFW.commands.IS_OPENING_MENU_OBJECT, 968210065)
   end)
   funcLuaCommand(VRFW.commands.SET_SUB_WINDOW_POSITION, 960, -267)
   waitTrue(function()
-    return funcLuaCommand(3444627471, 118161610 --[[win05_11_sub_list_locator_15]])
+    return funcLuaCommand(LIST_READY, 118161610)
   end)
-  funcLuaCommand(3647847018, focus, 118161610 --[[win05_11_sub_list_locator_15]])
+  funcLuaCommand(LIST_FOCUS, focus, 118161610)
 end
 
 -- Runs as l7 (resumed by Step) after the list closed.

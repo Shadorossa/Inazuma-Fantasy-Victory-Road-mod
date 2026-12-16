@@ -1,4 +1,6 @@
--- VRFW › locked shop rows, menu side.
+-- VRFW › locked shop rows, menu side: the row greyed with what unlocks it as its name, and Accept refused with a notice.
+-- The detail card, the preview and the kit models stay as the game shows them, so a locked row shows what it is
+-- (owner 2026-12-14); only buying is refused.
 if VRFW.host ~= nil then
   local STEM = "shop_menu_buy"
   local ID = "VRFW.shop_locks_"
@@ -14,44 +16,18 @@ if VRFW.host ~= nil then
     FOCUS_INSTANCE = VRFW.commands.FOCUS_INDEX,
     MATERIAL_COLOR = VRFW.commands.MATERIAL_COLOR,
     SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
-    LAYER_VISIBLE = VRFW.commands.IS_LAYER_VISIBLE, -- CMND_IS_LAYER_VISIBLE
-    SET_LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE,
-    SET_OBJECT_VISIBLE = VRFW.commands.LAYER_VISIBLE_ALL,
-    GUIDE_SET = 2209673388,
-    GUIDE_KEYS = 452337289,
     MESSAGE = VRFW.commands.MESSAGE_OPEN,
     MESSAGE_WAIT = VRFW.commands.MESSAGE_BUTTONS,
   }
   local SE_CANNOT = 2086672038  -- sy0003
   local LIST = 3747827324       -- shop01_02_list_item
   local LIST_BASE = 2569990914  -- shop01_01_list_base
-  local BG = VRFW.name_ids.shop01_00_background          -- shop01_00_background: its close = the shop is going
+  -- a list row's plate (_list_base_m01_on: its left edge from the row's origin, its size) and the list's part of the
+  -- screen, px
+  local ROW = { left = -120, w = 1018, h = 104, top = 170, bottom = 980 }
   local GREY = 0.5              -- retail grey of a locked special move
   local MATERIAL = 2239373704
-  local NAME_NODES = { 931545948, 3705682548, 1059092884, 1230493388 }
-  -- detail card layers (retail UpdateSelectItemInfo / ClearNotUseUpdateSelectInfoLayer)
-  local DETAIL_LAYERS = {
-    3633022365,  -- team00_21_item_detail
-    1510257498,  -- team00_21b_item_detail
-    2628045944,  -- team02_02_skill_detail_info
-    26273556,    -- team00_30_p1_balloon
-    3764752959,  -- team00_28_six_sense_detail_info
-    3851505884,  -- team03_01_tactics_info
-    812096501,   -- team00_35_chara_title_detail_info
-    1921826160,  -- team00_40_change_page_guide
-    2237891512,  -- team00_40_synergy_change_page_guide
-    1492214428,  -- team16_05_synergy_item_detail_shop
-    561386529,   -- soccer11_04_chara_stasus
-    2129935798,  -- shop01_08_status_plate_attach
-  }
-  -- keys of the preview / detail that do nothing on a locked row
-  local DEAD_KEYS = {
-    [2027013857] = true,  -- Details / try on.
-    [2870443176] = true,  -- rotate characters
-    [3887644467] = true,  -- camera zoom
-    [3484753847] = true,  -- camera up / down
-    [1456809643] = true,  -- description balloon
-  }
+  local NAME_NODES = { VRFW.name_ids._text_list01_on, VRFW.name_ids._text_list01_off, VRFW.name_ids._text_coach01_on, VRFW.name_ids._text_coach01_off }
   local TX = {
     chapter_title = 1791082148,   -- vrfw_shop_lock_chapter_title
     chapter = 1264032831,         -- vrfw_shop_lock_chapter
@@ -62,7 +38,6 @@ if VRFW.host ~= nil then
     later = 2775318297,           -- vrfw_shop_lock_later
     notice = 590314619,           -- vrfw_shop_lock_notice
   }
-  local KEY_ENTER, GUIDE_ENTER_A, GUIDE_ENTER_B = 1981080283, 1847312674, 2750714971
 
   local SL = {}
   --- Internal: Namespace: lock marks on shop rows (state, reasons, greying).
@@ -77,25 +52,11 @@ if VRFW.host ~= nil then
     SL.focus = -1
     --- Internal: instances greyed, by instance.
     SL.tint = {}            -- instance -> greyed
-    --- Internal: true while the item detail is hidden.
-    SL.detail_hidden = false
-    --- Internal: visible state of the cards, by layer.
-    SL.card_visible = {}
-    --- Internal: true while the shop is closing.
-    SL.closing = false
   end
   reset()
 
   local Log = VRFW.logger.new("VRFW.ShopLocks")
 
-  local function L()
-    return VRFW.host.locals(STEM) or {}
-  end
-  local function local_of(name)
-    local ok, v = pcall(function() return L()[name] end)
-    if ok then return v end
-    return nil
-  end
 
 
   -- the open shop's id, or nil
@@ -164,6 +125,21 @@ if VRFW.host ~= nil then
     return locked == true, kind, a, b, row
   end
 
+  --- Advanced: Where the first locked row in sight stands on screen: left, top, width, height (px of the 1920x1080 screen,
+  --- y down); nothing when no row in sight is locked. Call only from a callback.
+  function SL.first_locked_place()
+    local count = VRFW.host.layers.count(LIST)
+    for inst = 0, count - 1 do
+      if (SL.instance_info(inst)) == true then
+        local x, y = VRFW.host.menu_command(VRFW.commands.LAYER_GLOBAL_POSITION, LIST, inst)
+        if type(x) == "number" and type(y) == "number" and -y > ROW.top and -y < ROW.bottom then
+          return x + ROW.left, -y - ROW.h / 2, ROW.w, ROW.h
+        end
+      end
+    end
+    return nil
+  end
+
   --- Internal: lock state of an item (item); answers true, kind, a, b when locked, else false.
   function SL.item_info(item)
     if type(item) ~= "number" or item == 0 or not SL.on() then return false end
@@ -190,13 +166,6 @@ if VRFW.host ~= nil then
     return SL.item_info(item)
   end
 
-  -- Internal: the focused row of the list (not the token / coin pickers) is locked
-  function SL.focus_list(item)
-    if not SL.on() then return false end
-    if local_of("flag") == true or local_of("flag10") == true then return false end
-    return (SL.focus_info(item)) == true
-  end
-
   --- Internal: greys or restores the material colour of a shop row (layer, inst, on).
   function SL.grey_row(layer, inst, on)
     local f = on and GREY or 1
@@ -204,59 +173,13 @@ if VRFW.host ~= nil then
     SL.tint[inst] = on or nil
   end
 
-  -- the detail card on the right goes while a locked row has the focus
-  local function hide_detail()
-    local n24, n28 = local_of("n24"), local_of("n28")
-    local cards = { 3633022365, 1510257498 }
-    if type(n28) == "number" and n28 ~= 0 then table.insert(cards, 1, n28) end
-    if not SL.detail_hidden then
-      SL.card_visible = {}
-      for _, l in ipairs(cards) do
-        local vis = VRFW.host.menu_command(CMD.LAYER_VISIBLE, l, 0)
-        if vis == true then SL.card_visible[l] = true end
-      end
-      if type(n24) == "number" and n24 ~= 0 then
-        local vis = VRFW.host.menu_command(CMD.LAYER_VISIBLE, n24, 0)
-        if vis == true then SL.card_visible[n24] = true end
-      end
-    end
-    SL.detail_hidden = true
-    for _, l in ipairs(cards) do VRFW.host.menu_command(CMD.SET_LAYER_VISIBLE, l, 0, false) end
-    if type(n24) == "number" and n24 ~= 0 then VRFW.host.menu_command(CMD.SET_LAYER_VISIBLE, n24, 0, false) end
-    for _, l in ipairs(DETAIL_LAYERS) do VRFW.host.menu_command(CMD.SET_LAYER_VISIBLE, l, 0, false) end
-    pcall(SetVisibleAllAuraDetailInfo, false)
-    pcall(SetHideSynergyDetail)
-    VRFW.host.menu_command(CMD.SET_OBJECT_VISIBLE, 2394257302 --[[shop01_10_body_type_item]], false)
-    VRFW.host.menu_command(CMD.SET_OBJECT_VISIBLE, 858725131 --[[mainmenu01_08_chara_3d_shadow]], false)
-    pcall(function() funcLuaMenuCommand(CMD.SET_LAYER_VISIBLE, GetShopHomeAwayLayerName(), 0, false) end)
-    for i = 0, 3 do pcall(SetCharaModelVisible, i, false) end
-  end
-
-  local function show_detail(kind_of_item)
-    if not SL.detail_hidden then return end
-    SL.detail_hidden = false
-    if kind_of_item == 80 or kind_of_item == 140 then return end
-    local n24 = local_of("n24")
-    if type(n24) == "number" and SL.card_visible[n24] then VRFW.host.menu_command(CMD.SET_LAYER_VISIBLE, n24, 0, true) end
-  end
-
-  local function closing() return SL.closing == true end
-
-  local function on(point, phase, fn, create)
-    VRFW.host.on(STEM, point, { id = ID .. point, phase = phase, fn = fn, create = create })
+  local function on(point, phase, fn)
+    VRFW.host.on(STEM, point, { id = ID .. point, phase = phase, fn = fn })
   end
 
   on("OnShopInit", "before", function(...)
     reset()
   end)
-
-  on("OnCloseLayer", "before", function(a1, ...)
-    if a1 == BG then SL.closing = true end
-  end, true)
-
-  on("FinalizeMenu", "before", function(...)
-    SL.closing = true
-  end, true)
 
   on("SetupGrayout", "around", function(nxt, a1, a2, a3)
     if a1 ~= LIST then return nxt(a1, a2, a3) end
@@ -277,26 +200,6 @@ if VRFW.host ~= nil then
       local inst = VRFW.host.menu_command(CMD.FOCUS_INSTANCE, a1)
       if type(inst) == "number" then SL.focus = inst end
     end
-  end)
-
-  on("UpdateSelectItemInfo", "after", function(r, a1, a2, a3, ...)
-    if closing() or not SL.on() then return end
-    local was = SL.detail_hidden
-    if SL.focus_list(a2) then
-      hide_detail()
-      pcall(ResetCharaModelAll)
-    else
-      show_detail(a3)
-      if was and (a3 == 80 or a3 == 140) then pcall(ChangeUniformModelView, local_of("flag4"), true) end
-    end
-    if was ~= SL.detail_hidden then pcall(UpdateButtonGuide, true) end
-  end)
-
-  on("OnFunction", "around", function(nxt, a1, a2, ...)
-    if DEAD_KEYS[a1] and SL.focus_list() then return end
-    local r = table.pack(nxt(a1, a2, ...))
-    if SL.detail_hidden and not closing() and SL.focus_list() then hide_detail() end
-    return table.unpack(r, 1, r.n)
   end)
 
   on("OnEnter", "around", function(nxt, a1, a2)
@@ -322,35 +225,5 @@ if VRFW.host ~= nil then
   on("CheckSufficientFunds", "around", function(nxt, a1, ...)
     if SL.on() and (SL.focus_info()) == true then return false end
     return nxt(a1, ...)
-  end)
-
-  -- no kit preview (4 characters wearing it) for a locked row
-  on("ChangeCharaModels", "around", function(nxt, a1, ...)
-    if closing() then return end
-    if a1 ~= nil and a1 ~= 0 and SL.focus_list(a1) then
-      pcall(ResetCharaModelAll)
-      return
-    end
-    return nxt(a1, ...)
-  end)
-
-  on("ChangeUniformModelInfoVisible", "around", function(nxt, a1, a2, ...)
-    if a1 == true and SL.focus_list() then a1 = false end
-    return nxt(a1, a2, ...)
-  end)
-
-  on("UpdateButtonGuide", "around", function(nxt, a1, a2, ...)
-    if a1 and SL.focus_list() then
-      local layer, base, line = local_of("n"), 1138543975 --[[mainmenu01_06_base_button_guide]], 9396745 --[[mainmenu01_07_button_guide]]
-      if local_of("flag3") == true then
-        layer, base, line = 3170360552 --[[shop_menu]], 2062970623 --[[shopmenu01_06_base_button_guide]], 362164101 --[[shopmenu01_07_button_guide]]
-      end
-      local ok = pcall(function()
-        funcLuaMenuCommand(CMD.GUIDE_SET, layer, base, { GUIDE_ENTER_A }, { GUIDE_ENTER_B }, { 0 }, { 0 }, { 0 }, true, false, false, 0, line)
-        funcLuaMenuCommand(CMD.GUIDE_KEYS, layer, base, { KEY_ENTER })
-      end)
-      if ok then return end
-    end
-    return nxt(a1, a2, ...)
   end)
 end

@@ -149,7 +149,7 @@ function VictoryRoadDeluxe.player_page_part_forms(E)
     Cmd(C.POS, T, cx + F.key_offset[1] + F.key_text_x * k, -(cy + F.key_offset[2]), 0, 0)
     Cmd(C.SET_TEXT, T, F.key_nodes.glyph, "", 0)
     Cmd(C.SET_TEXT, T, F.key_nodes.text, G.form_glyph(), 0)
-    Cmd(1172899594 --[[CMND_UPDATE_TEXT_PLATE]], T, 0, F.key_nodes.text)
+    Cmd(VRFW.commands.UPDATE_TEXT_PLATE, T, 0, F.key_nodes.text)
     Cmd(C.MESH, T, F.key_nodes.plate, false, 0)
   end
 

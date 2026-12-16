@@ -1,37 +1,22 @@
 type = "VRFW.Game.Text"
 table = "menu_text"
 
-# the overflow mailbox's OK window (071_overflow_mailbox.lua): rewards that did not fit were kept
+# the mailbox's row in the game's «Obtain promotions» list (100_overflow_delivery.lua); the row's id is the crc32 of this name
 [[add]]
-id = "vrfw_mailbox_stored"
+id = "vrfw_mailbox_title"
 text = {
-  en = "Some rewards did not fit. They will be delivered when there is room.",
-  es = "Algunas recompensas no cabían. Se entregarán cuando haya sitio.",
-  fr = "Certaines récompenses n'avaient pas de place. Elles seront remises dès qu'il y aura de la place.",
-  de = "Einige Belohnungen hatten keinen Platz. Sie werden zugestellt, sobald Platz frei ist.",
-  it = "Alcune ricompense non entravano. Saranno consegnate quando ci sarà spazio.",
-  pt = "Algumas recompensas não couberam. Elas serão entregues quando houver espaço.",
-  ja = "一部の報酬は持ちきれませんでした。空きができしだいお届けします。",
-  zh_hans = "部分奖励放不下。有空位时会补发。",
-  zh_hant = "部分獎勵放不下。有空位時會補發。",
+  en = "Leftover items",
+  es = "Objetos sobrantes",
+  fr = "Objets en surplus",
+  de = "Überzählige Gegenstände",
+  it = "Oggetti in eccesso",
+  pt = "Itens excedentes",
+  ja = "持ちきれなかったアイテム",
+  zh_hans = "超出上限的道具",
+  zh_hant = "超出上限的道具",
 }
 
-# the queue of the save slot was full: the reward was not kept
-[[add]]
-id = "vrfw_mailbox_not_kept"
-text = {
-  en = "The reward storage is full: some rewards could not be kept.",
-  es = "El almacén de recompensas está lleno: algunas recompensas no se pudieron guardar.",
-  fr = "La réserve de récompenses est pleine : certaines récompenses n'ont pas pu être conservées.",
-  de = "Das Belohnungslager ist voll: Einige Belohnungen konnten nicht aufbewahrt werden.",
-  it = "Il deposito delle ricompense è pieno: alcune ricompense non sono state conservate.",
-  pt = "O depósito de recompensas está cheio: algumas recompensas não puderam ser guardadas.",
-  ja = "報酬の保管庫がいっぱいです。一部の報酬は保管できませんでした。",
-  zh_hans = "奖励仓库已满：部分奖励无法保留。",
-  zh_hant = "獎勵倉庫已滿：部分獎勵無法保留。",
-}
-
-# {1} = the rewards delivered on this menu visit
+# {1} = the rewards the player has just collected from that row
 [[add]]
 id = "vrfw_mailbox_paid"
 text = {

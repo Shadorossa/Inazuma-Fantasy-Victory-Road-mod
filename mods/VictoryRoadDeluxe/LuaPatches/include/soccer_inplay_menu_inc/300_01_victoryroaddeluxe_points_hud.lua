@@ -60,6 +60,53 @@ local function KeepLayerHidden(owner, layer, opts)
     end
   end
 end
+
+--- Follows the game's open and close of retail layer `carrier` (the layer a graft's own parts hang on or stand by) for `owner`, from the engine's callbacks only (OnOpenLayer, OnCloseLayer; nothing is asked, nothing runs per frame). The game hides its match HUD for a cut-in, a scene or a keshin by closing every open layer of its HUD menus and shows it by opening its own layers again (Menu.HudLayerGroupsHide / Show -> 0x4FA320 / 0x4FA1D0 -> menu vt+0xC0 / +0xB8 -> each layer 0x5371A0 / 0x5370F0), so parts that follow their carrier hide and come back with it. Answers `up(instance)`: false from the game's close of that carrier instance (a close without an instance: every instance) until the game opens it again; true before any callback. `opts.on_down(instance)` runs in the close callback, `opts.on_up(instance)` in the open one.
+local function FollowCarrier(owner, carrier, opts)
+  opts = opts or {}
+  local function unsigned(id)
+    if type(id) == "string" then id = VRFW.crc32(id) end
+    if type(id) ~= "number" then return nil end
+    return id < 0 and id + 4294967296 or id
+  end
+  carrier = unsigned(carrier)
+  -- `all` = every instance down (a close without an instance); `instances[i]` = true down / false up, over `all`
+  local state = { all = false, instances = {} }
+  local function up(instance)
+    local down = state.instances[instance or 0]
+    if down == nil then
+      return not state.all
+    end
+    return not down
+  end
+  local function mark(layer, instance, down, callback)
+    if unsigned(layer) ~= carrier then
+      return
+    end
+    if type(instance) == "number" then
+      state.instances[instance] = down
+    else
+      state.all, state.instances = down, {}
+    end
+    if callback ~= nil then
+      local ok, err = pcall(callback, instance)
+      if not ok then
+        VRFW.host.note(owner, "carrier callback error: " .. tostring(err))
+      end
+    end
+  end
+  for point, down in pairs({ OnCloseLayer = true, OnOpenLayer = false }) do
+    local ok, why = VRFW.host.wrap_once(point, owner .. ".carrier", function(previous, layer, instance, ...)
+      local results = table.pack(previous(layer, instance, ...))
+      mark(layer, instance, down, down and opts.on_down or opts.on_up)
+      return table.unpack(results, 1, results.n)
+    end, { create = true })
+    if not ok then
+      VRFW.host.note(owner, "no " .. point .. " wrap (" .. tostring(why) .. "): the parts do not follow their carrier")
+    end
+  end
+  return { up = up }
+end
 -- Advanced: VRFW early wrap: graft text that can run before the menu library (an include's child chunk) wraps a retail
 -- function through VRFW.host.wrap, now when the host exists, else through VRFW.host_queue when the host loads.
 
@@ -494,10 +541,16 @@ local function spirit_of(handle)
   return p.share, p.totem and Looks.sp or Looks.peg
 end
 
+-- The face bubble as the game opens and closes it (FollowCarrier, made at the first draw: this file loads at the include
+-- call, before VRFW.host): the match HUD's hide for a cut-in or a scene closes it, and the bars stay away until the game
+-- opens it again.
+local balloon_carrier = nil
+
 -- Returns whether the controlled player's face bubble is on screen this frame.
 local function bubble_visible()
   local balloon = Id[Names.balloon]
-  return Bubble.shown and Bubble.x ~= nil and Bubble.handle ~= 0
+  balloon_carrier = balloon_carrier or FollowCarrier(Names.log_tag, balloon)
+  return Bubble.shown and Bubble.x ~= nil and Bubble.handle ~= 0 and balloon_carrier.up(0)
     and VRFW.host.layers.open(balloon) == true
     and VRFW.host.menu_command(Cmd.IS_LAYER_VISIBLE, balloon, 0) == true
 end

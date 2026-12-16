@@ -358,6 +358,24 @@ function M.extra_delete(doc, card, slot, first)
   return true, build_delete(doc, card, slot, first)
 end
 
+--- Advanced: Extra build `slot` of card `card`, of kind `kind`, becomes a plain set with what it holds (its fusion was
+--- undone: no kind, no partner, no automatic name); the team slots that played it play the new set. Answers the set's
+--- slot, or nil and why (no such extra build, every set slot taken).
+function M.extra_to_set(doc, card, slot, kind, first)
+  local b = M.extra_of(doc, card, slot, first)
+  if b == nil or b.kind ~= kind then return nil, "no " .. tostring(kind) .. " build at " .. tostring(slot) end
+  local library = doc.builds[card]
+  local at = M.library_new_set(library, b.text, b.match, first)
+  if at == nil then return nil, "every set slot of the card is taken" end
+  library[tostring(slot)] = nil
+  for key in pairs(doc.teams) do
+    for _, a in ipairs(doc.teams[key][card] or {}) do
+      if a.build == slot then a.build = at end
+    end
+  end
+  return at
+end
+
 --- Advanced: Deletes set `slot` of card `card`; the team slots that played it get a new empty set each. Answers true and
 --- how many team slots got one, or false when it is no set of the card.
 function M.set_delete(doc, card, slot, first)

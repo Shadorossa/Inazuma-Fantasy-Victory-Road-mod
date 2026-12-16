@@ -41,7 +41,7 @@ local HL_NODE_ATC04 = @crc:_atc_btn04_l@
 local HL_NODE_CMD0104 = @crc:_cmd01_04@ --[[76 units above _pos_gaiji01]]
 local HL_SKILL_OPEN = @crc:soccer08_19_skill_open_guide@
 local HL_SO_MESH = @crc:_tech_guide01@ --[[the pill mesh, 136 x 72 at (-68, 36) under _pos_base01]]
-local HL_SO_SLOT = 3647709000 --[[its sprite slot (the pill)]]
+local HL_SO_SLOT = @crc:tech_guide01@ --[[its sprite slot (the pill)]]
 local HL_SO_BASE_X, HL_SO_BASE_Y = -156, 136 --[[_pos_base01 from the corner]]
 -- Content under _pos_base01 (layer units, centred in y on 0).
 local HL_SO_CONTENT_L, HL_SO_CONTENT_R = -51, 44

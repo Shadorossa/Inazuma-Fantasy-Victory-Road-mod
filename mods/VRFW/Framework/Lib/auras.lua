@@ -3,15 +3,14 @@ local Id = VRFW.ids
 local u32 = Id.unsigned
 
 local STEM = "data/common/gamedata/skill/aura_skill_config"
-local KESHIN, ARMOUR, MIXIMAX = 0, 1, 2
+local ARMOUR, MIXIMAX = 1, 2
 
 local M = {}
 
-local rows = {}        -- id -> { key, type, move, chara, cost, element }
+local rows = {}        -- id -> { key, type, move, chara, cost, element, card }
 local ids = {}         -- aura ids in table order
 local by_key = {}      -- key -> id
-local spirit_of = {}
-local armours = {}     -- keshin id -> { armour ids } (the reverse of spirit_of)
+local armours = nil    -- keshin id -> { armour ids }, from the transform run time (M.armours_of)
 local spirit_moves = { [false] = {}, [true] = {} }
 local loaded = false
 
@@ -21,38 +20,27 @@ function M.load()
     return true
   end
   loaded = true
-  -- col 0 id, 1 key, 4 cost, 6 own move ("change skill"), 7 aura character, 8 element, 10 auraType
-  local ok, list = pcall(VRFW.table.raw, VRFW.table_files.file_name(STEM), "AURA_CMD_INFO", { 1, 2, 5, 7, 8, 9, 11 })
+  -- col 0 id, 1 key, 4 cost, 6 own move ("change skill"), 7 aura character, 8 element, 10 auraType, 13 variant card
+  local ok, list = pcall(VRFW.table.raw, VRFW.table_files.file_name(STEM), "AURA_CMD_INFO", { 1, 2, 5, 7, 8, 9, 11, 14 })
   if not ok or type(list) ~= "table" then
     VRFW.warn("auras: no aura_skill_config: " .. tostring(list))
     return false
   end
-  local first_keshin = {}
   for _, r in ipairs(list) do
     if type(r[1]) == "number" then
       local id = u32(r[1])
       local row = { key = tostring(r[2] or ""), type = tonumber(r[11]) or 255, move = u32(r[7]), chara = u32(r[8]),
-                    cost = tonumber(r[5]) or 0, element = tonumber(r[9]) or 0 }
+                    cost = tonumber(r[5]) or 0, element = tonumber(r[9]) or 0, card = u32(r[14] or 0) }
       rows[id] = row
       ids[#ids + 1] = id
       if row.key ~= "" then
         by_key[row.key] = id
-      end
-      if row.type == KESHIN and row.chara ~= 0 and not first_keshin[row.chara] then
-        first_keshin[row.chara] = id
       end
     end
   end
   local miximax_moves = {}
   for _, id in ipairs(ids) do
     local r = rows[id]
-    if r.type == ARMOUR and r.chara ~= 0 then
-      spirit_of[id] = first_keshin[r.chara]
-      if spirit_of[id] then
-        armours[spirit_of[id]] = armours[spirit_of[id]] or {}
-        table.insert(armours[spirit_of[id]], id)
-      end
-    end
     if r.type == MIXIMAX and r.move ~= 0 then
       miximax_moves[r.move] = true
     end
@@ -105,19 +93,26 @@ function M.key(id)
   return string.format("0x%08X", id or 0)
 end
 
---- Internal: The spirit that armour `armour` belongs to.
+--- Internal: The spirit that armour `armour` belongs to, as the match pairs them; nil when it has none.
 function M.spirit(armour)
-  if VRFW.form and VRFW.form.spirit_of then
-    local ok, s = pcall(VRFW.form.spirit_of, armour)
-    if ok and type(s) == "number" and s ~= 0 then
-      return s
-    end
-  end
-  return spirit_of[armour]
+  local spirit = VRFW.form.spirit_of(u32(armour or 0))
+  return spirit ~= 0 and spirit or nil
 end
 
 --- Advanced: The armours of keshin `keshin`, as an array.
 function M.armours_of(keshin)
+  if armours == nil then
+    local found = {}
+    for _, id in ipairs(ids) do
+      local spirit = rows[id].type == ARMOUR and M.spirit(id) or nil
+      if spirit then
+        found[spirit] = found[spirit] or {}
+        table.insert(found[spirit], id)
+      end
+    end
+    if next(found) == nil then return {} end     -- the run time has not read its tables yet: asked again next time
+    armours = found
+  end
   return armours[keshin] or {}
 end
 

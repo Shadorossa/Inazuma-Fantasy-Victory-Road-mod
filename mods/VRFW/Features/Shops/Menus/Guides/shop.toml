@@ -1,0 +1,23 @@
+type = "VRFW.Menu.Guide"
+
+# Stop of the new-player guide (docs/framework/guide.md): the locked rows of a shop.
+
+# The first locked row in sight; a shop with none waits for another visit.
+[[add]]
+id = "shop_locks"
+menu = "shop_menu_buy"
+find = "VRFW.shop_locks.first_locked_place"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Things with a padlock are earned by playing. Choose one and you will see how to get it.",
+  es = "Las cosas con candado se ganan jugando. Entra en una y verás cómo conseguirla.",
+  fr = "Ce qui a un cadenas se gagne en jouant. Choisis-en un et tu verras comment l'obtenir.",
+  de = "Alles mit Schloss verdienst du dir beim Spielen. Wähl etwas aus und du siehst, wie du es bekommst.",
+  it = "Le cose con il lucchetto si vincono giocando. Scegline una e vedrai come ottenerla.",
+  pt = "As coisas com cadeado se ganham jogando. Escolha uma e verá como consegui-la.",
+  ja = "鍵のついたものは、遊んで手に入れます。選ぶと、手に入れ方がわかります。",
+  zh_hans = "带锁的东西要靠游玩获得。选中一个，就能看到获得方法。",
+  zh_hant = "帶鎖的東西要靠遊玩獲得。選中一個，就能看到獲得方法。",
+}

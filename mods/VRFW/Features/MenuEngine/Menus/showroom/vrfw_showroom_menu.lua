@@ -50,7 +50,7 @@ local T = {
 local LAYOUT_TABLES = {"priority", "background", "hall", "text", "name", "door", "tabs", "summary", "panel", "hints",
   "fit", "sprite", "room", "pedestal"}
 -- The numbers of [config.showroom] the screen needs.
-local SCREEN_NUMBERS = {"plate_pool", "text_pool", "card_pool", "text_node_x", "text_box_w", "text_box_margin", "char_w"}
+local SCREEN_NUMBERS = {"plate_pool", "text_pool", "icon_pool", "card_pool", "text_node_x", "text_box_w", "text_box_margin", "char_w"}
 
 local S = {
   N = nil,                 -- the layer, node, command and key hashes, made in OnInit
@@ -63,7 +63,7 @@ local S = {
   tabs = {}, summary = {}, -- the tab counts and the collector summary
   on_way = {},             -- entry key -> true: claimed in this visit (its reward is paid on a later menu)
   missing = {},            -- sprites already logged as missing
-  used = {plate = 0, text = 0, card = 0, plate_was = 0, text_was = 0, card_was = 0},
+  used = {plate = 0, text = 0, icon = 0, card = 0, plate_was = 0, text_was = 0, icon_was = 0, card_was = 0},
   card_wait = false,       -- a reward card whose card layer was not open yet at the last drawing
   zones = {},              -- the pointer zones of the last drawing, in drawing order (Zone)
   texts = {},
@@ -744,9 +744,9 @@ end
 
 -- The panel's rewards at the bottom of the panel, at fixed places whatever the text above (layout rewards): the label
 -- at y, then one row from x, its middle at row_y and `gap` between its pieces: each player card it gives (the card
--- surface's card, card_h high at its own width), then each item's icon (a sprite named like the item, at most `max`)
--- with «x<amount>» centred under it, each item item_w wide or as wide as its measured amount when that is wider (two
--- amounts never touch); a row wider than right - x is drawn smaller to fit.
+-- surface's card, card_h high at its own width), then each item's own icon (the game's item icon of its id, of the game
+-- or of any mod: Kit.item_icon) with «x<amount>» centred under it, each item item_w wide or as wide as its measured
+-- amount when that is wider (two amounts never touch); a row wider than right - x is drawn smaller to fit.
 local function DrawRewards(item)
   local R, list = S.L.panel.rewards, item.rewards
   if type(list) ~= "table" then
@@ -762,7 +762,7 @@ local function DrawRewards(item)
     end
   end
   for _, r in ipairs(list) do
-    if type(r.item) == "string" and #items < R.max then
+    if type(r.item) == "number" and #items < S.C.icon_pool then
       local amount = string.format("x%d", tonumber(r.count) or 0)
       local w = math.max(R.item_w, Width(amount, R.amount_scale))
       items[#items + 1] = {item = r.item, amount = amount, w = w}
@@ -782,9 +782,12 @@ local function DrawRewards(item)
     S.used.card = one.idx + 1
     x = x + (one.w + R.gap) * k
   end
-  for _, r in ipairs(items) do
+  local layer = S.N.icon
+  for i, r in ipairs(items) do
     local cx, size = x + r.w * k / 2, R.icon * k
-    Sprite(R.atlas, r.item, cx, R.row_y + R.icon_dy * k, size, size, Prio("panel_part"), r.item)
+    Kit.item_icon(layer, i - 1, r.item, cx, R.row_y + R.icon_dy * k, size, size)
+    Kit.set(layer, i - 1, "prio", VRFW.screen_kit.C.SET_PRIO, layer, i - 1, Prio("panel_part"), true)
+    S.used.icon = i
     Line(r.amount, cx, R.row_y + R.amount_dy * k, R.amount_scale * k, Prio("panel_text"), "centre")
     x = x + (r.w + R.gap) * k
   end
@@ -949,17 +952,20 @@ local function HideRest()
   for i = U.text, U.text_was - 1 do
     Kit.hide_off_screen(N.text, i)
   end
+  for i = U.icon, U.icon_was - 1 do
+    Kit.hide_off_screen(N.icon, i)
+  end
   for i = U.card, U.card_was - 1 do
     if Built(N.card, i) then
       Kit.hide_off_screen(N.card, i)
     end
   end
-  U.plate_was, U.text_was, U.card_was = U.plate, U.text, U.card
+  U.plate_was, U.text_was, U.icon_was, U.card_was = U.plate, U.text, U.icon, U.card
 end
 
 local function DrawNow()
   Kit.begin()
-  S.used.plate, S.used.text, S.used.card, S.zones, S.card_wait = 0, 0, 0, {}, false
+  S.used.plate, S.used.text, S.used.icon, S.used.card, S.zones, S.card_wait = 0, 0, 0, 0, {}, false
   DrawRoom()
   DrawHallHeader()
   DrawTabs()
@@ -1100,7 +1106,7 @@ local function Names()
     cursor = crc("cmn05_01_cursor"), button_guide = crc("mainmenu01_06_base_button_guide"),
     button = crc("mainmenu01_07_button_guide"), back_arrow = crc("mainmenu01_10_return_arrow_button_guide"),
     background = crc("mainmenu90_00_background"), plate = crc("vrfw_showroom_plate"), text = crc("vrfw_showroom_text"),
-    card = crc("vrfw_showroom_card"),
+    icon = crc("vrfw_showroom_icon"), card = crc("vrfw_showroom_card"),
     text_on = crc(line.TEXT_ON), text_off = crc(line.TEXT_OFF), row_meshes = mesh, functions = fn,
   }
 end
@@ -1477,6 +1483,9 @@ local function OpenPools()
   for i = 0, S.C.text_pool - 1 do
     Menu(VRFW.commands.OPEN_LAYER, N.text, i)
   end
+  for i = 0, S.C.icon_pool - 1 do
+    Menu(VRFW.commands.OPEN_LAYER, N.icon, i)
+  end
   for i = 0, S.C.card_pool - 1 do
     Menu(VRFW.commands.OPEN_LAYER, N.card, i)
   end
@@ -1486,7 +1495,7 @@ end
 -- pointer zones decide what the mouse is over, and the game neither moves its focus nor plays its move sound.
 local function NoHoverFocus(layer, idx)
   local N = S.N
-  if layer == N.anchor or layer == N.text or layer == N.plate then
+  if layer == N.anchor or layer == N.text or layer == N.plate or layer == N.icon then
     Menu(VRFW.commands.SET_ON_CHANGE_FOCUS_MOUSE, layer, idx or 0, false)
   end
 end
@@ -1531,8 +1540,8 @@ function OnInit()
       Kit.texture(path)
     end
   end
-  S.used = {plate = 0, text = 0, card = 0, plate_was = S.C.plate_pool, text_was = S.C.text_pool,
-    card_was = S.C.card_pool}
+  S.used = {plate = 0, text = 0, icon = 0, card = 0, plate_was = S.C.plate_pool, text_was = S.C.text_pool,
+    icon_was = S.C.icon_pool, card_was = S.C.card_pool}
   VRFW.player_card.forget(S.N.card)
   Refresh()
   VRFW.showroom.top_bar_shown = function()
@@ -1561,7 +1570,7 @@ function OnSetupLayer(layer, idx)
     if layer == N.text then
       Kit.hide_off_screen(layer, idx)
     end
-  elseif layer == N.plate then
+  elseif layer == N.plate or layer == N.icon then
     Kit.hide_off_screen(layer, idx)
   elseif layer == N.card then
     VRFW.player_card.forget(layer, idx)

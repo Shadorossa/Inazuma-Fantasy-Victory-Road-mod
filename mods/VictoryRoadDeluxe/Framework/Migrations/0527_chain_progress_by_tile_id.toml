@@ -1,0 +1,361 @@
+type = "VRFW.Framework.Migration"
+# The Taisen Route, Tower of Karma, Crazy Rules and Super Victory Road boards save their progress by tile id, not by
+# position (owner 2026-12-15, docs/framework/chain-board.md §2): their tiles can then be moved and taken out. Each
+# board's saved marks and its `ranks` / `wins` turn into maps by tile id, in the order its tiles had when the saves
+# were written (after 0516-0523). A saved position past a board's tiles is dropped with a note in the log.
+number = 527
+id = "VictoryRoadDeluxe.chain_progress_by_tile_id"
+description = "Each save keeps its Taisen Route, Tower of Karma, Crazy Rules and Super Victory Road progress by tile id"
+phase = "saves"
+
+# Modes/Chronicle/chain_ares_legend_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ares_legend"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "l_new1", "c_new1",
+  "l_new2", "c_new2"
+]
+
+# Modes/Chronicle/chain_cs_grandfather_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.cs_grandfather"
+tiles = [
+  "start", "m14", "m12", "m11", "c13", "m15", "m18", "l21", "c22", "c19"
+]
+
+# Modes/Chronicle/chain_cs_main_routes_2_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+tiles = [
+  "hd_start", "hd_m01", "hd_m02", "hd_m03", "hd_m04", "hd_m05", "hd_c00", "hd_l14", "hd_l17", "hd_l28", "hd_c30",
+  "ls_m01", "ls_m02", "ls_m03", "ls_m04", "ls_m05", "ls_c01", "ls_l02", "ls_c10", "ls_c15", "ls_c17", "ls_l19",
+  "ls_c22", "hd_c_end1"
+]
+
+# Modes/Chronicle/chain_cs_main_routes_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "l15", "l17", "c21", "c23", "l31", "c32", "tr_m01", "tr_m02",
+  "tr_m03", "tr_m04", "tr_m05", "tr_m06", "tr_m07", "tr_m08", "tr_m09", "tr_c06", "tr_l10", "tr_c13", "tr_l14",
+  "tr_l17", "tr_c20", "tr_c27", "tr_c28", "tr_c29", "tr_l32", "ou_m01", "ou_m02", "ou_m03", "ou_m04", "ou_m05",
+  "ou_m06", "ou_m07", "ou_m08", "ou_m09", "ou_m10", "ou_m11", "ou_m12", "ou_c13", "ou_l17", "ou_c27", "ou_c_end1",
+  "ou_c_end2", "br_m01", "br_m02", "br_m03", "br_m04", "br_m05", "br_l15", "br_l19", "br_c21", "br_c25", "br_c_end1",
+  "in_m01", "in_m02", "in_m03", "in_m04", "in_m05", "in_l14", "in_s2c08", "in_s2l17", "in_s2l19", "in_s2c26",
+  "in_c_end1", "l06", "ou_l_end1", "ou_l_end2", "br_l25", "br_l_end1", "in_l26"
+]
+
+# Modes/Chronicle/chain_go_maddie_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.go_maddie"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "c14", "c15", "c17", "c22", "c23", "l_c22"
+]
+
+# Modes/Chronicle/chain_go_special_2_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.go_special_2"
+tiles = [
+  "sn_start", "sn_m01", "sn_m02", "sn_m03", "sn_m04", "sn_m05", "sn_m06", "sn_m07", "sn_m08", "sn_m09", "sn_m10",
+  "sn_m11", "sn_m12", "sn_m13", "sn_m14", "sn_m15", "sn_m16", "sn_c06", "sn_c15", "sn_c18", "sn_c20", "sn_c21",
+  "ar_m01", "ar_m02", "ar_m03", "ar_m04", "ar_m05", "ar_m06", "ar_m07", "ar_m08", "ar_m09", "ar_m10", "ar_m11",
+  "ar_m12", "ar_m13", "ar_m14", "ar_m15", "ar_m16", "ar_m17", "ar_m18", "ar_m19", "ar_m20", "ar_c05", "ar_c14",
+  "ar_c22", "ar_s2c09", "ar_s2c10", "ar_s3c12", "ar_s3c14", "ar_s3c18", "sn_l_new2", "ar_l18", "ar_l09"
+]
+
+# Modes/Chronicle/chain_go_special_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.go_special"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "s2c00", "s2c03", "s2c14",
+  "s2c22", "gs_m01", "gs_m02", "gs_m03", "gs_m04", "gs_m05", "gs_m06", "gs_m07", "gs_m08", "gs_m09", "gs_m10",
+  "gs_m11", "gs_m12", "gs_m13", "gs_c08", "gs_c15", "gs_c19", "gs_c21", "gs_c22", "gs_c23", "vl_m01", "vl_m02",
+  "vl_m03", "vl_m04", "vl_m05", "vl_m06", "vl_m07", "vl_m08", "vl_m09", "vl_m10", "vl_m11", "vl_m12", "vl_m13",
+  "vl_c07", "vl_c08", "vl_c11", "vl_c13", "vl_c16", "vl_c19", "vl_l16", "gs_p13", "vl_start", "vl_p02", "gs_gate"
+]
+
+# Modes/Chronicle/chain_gx_earth_space_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15",
+  "m16", "m17", "m18", "m19", "l19", "s2l17", "s3l13", "s4c09", "s4l14", "s4c27", "s4c30", "s4c32", "s5c07", "s5l15",
+  "s5c23", "s6c08", "s6l15", "s7l19", "s7c21", "s8c11", "s4c04", "s4c22", "s5c21", "s6c00"
+]
+
+# Modes/Chronicle/chain_gx_managers_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.gx_managers"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "c02", "c05", "c10", "c21", "l_s"
+]
+
+# Modes/Chronicle/chain_ie1_sonny_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie1_sonny"
+tiles = [
+  "start", "u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08", "u09", "u_chest", "l01", "l02", "l03", "l04",
+  "l05", "l06", "l07", "l08", "l09", "l_chest", "l_new1", "l_new2"
+]
+
+# Modes/Chronicle/chain_ie2_coach_routes_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+tiles = [
+  "start", "u01", "u02", "u03", "u04", "m02", "m03", "m_chest", "l01", "l02", "l03", "l04", "u05", "u06", "u07",
+  "u08", "u_chest", "l05", "l06", "l07", "l08", "l_chest", "benchers_4", "l_new1", "l_new2", "c_end1", "l_c_end1"
+]
+
+# Modes/Chronicle/chain_ie2_rika_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie2_rika"
+tiles = [
+  "rk_u01", "rk_u02", "rk_u03", "rk_u04", "rk_u05", "rk_u06", "rk_u_chest", "rk_l01", "rk_l02", "rk_l03", "rk_l04",
+  "rk_l05", "rk_l06", "rk_l07", "rk_l_chest", "rk_w_u02", "rk_w_u03", "rk_w_u04", "rk_w_u05", "rk_w_u_chest",
+  "rk_w_l_chest", "rk_l_new1", "rk_l_new2", "start"
+]
+
+# Modes/Chronicle/chain_ie3_david_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie3_david"
+tiles = [
+  "dv_asian_allstar", "dv_european", "dv_group_a_allst", "dv_s_american", "dv_american", "dv_chest_1",
+  "dv_s_chest_1", "dv_dork_emperors", "dv_front_back_ki", "dv_doppelgangers", "dv_woods", "dv_mountains",
+  "dv_canny_keepers", "dv_ultrasquad_om", "dv_chest_2", "dv_s_chest_2", "start", "dv_lock_1", "dv_lock_2"
+]
+
+# Modes/Chronicle/chain_ie3_lizzy_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+tiles = [
+  "lz_specialists", "lz_tiki_taka_tro", "lz_bolting_beaus", "lz_liquid_footba", "lz_solely_goalie",
+  "lz_absolute_lege", "lz_bombshells", "lz_2010_champs", "lz_neo_raimon", "lz_intl_allstars", "lz_chest_1",
+  "lz_s_chest_1", "start", "lz_lock_1"
+]
+
+# Modes/Chronicle/chain_ie3_ultimate_2_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+tiles = [
+  "dr_start", "dr_m01", "dr_m02", "dr_m03", "dr_m04", "dr_m05", "dr_m06", "sn_m01", "sn_m03", "sn_m04", "sn_m05",
+  "sn_m06", "sn_m07", "sn_m08", "sn_m09", "sn_m10", "sn_m11", "sn_m12", "dr_l_new1", "dr_c_new1", "sn_l_new1",
+  "sn_c_new1", "sn_l_new2", "sn_c_new2"
+]
+
+# Modes/Chronicle/chain_ie3_ultimate_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "jl_m01", "jl_m02", "jl_m03",
+  "jl_m04", "jl_m05", "jl_m06", "jl_m07", "jl_m08", "jl_m09", "jl_m10", "jl_m11", "jl_m12", "jl_m13", "jl_m14",
+  "l_new1", "c_new1", "l_new2", "c_new2", "jl_l_new1", "jl_c_new1", "jl_l_new2", "jl_c_new2", "jl_l_new3",
+  "jl_c_new3"
+]
+
+# Modes/Chronicle/chain_orion_legend_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.orion_legend"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "l_new1", "c_new1",
+  "l_new2", "c_new2"
+]
+
+# Modes/Chronicle/chain_vr_legend_team.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.vr_legend"
+tiles = [
+  "start", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "l_new1", "c_new1",
+  "l_new2", "c_new2"
+]
+
+# Modes/CrazyRules/teams.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.crazy_rules"
+tiles = [
+  "start", "ie1_npb", "ie1_npa", "ie1_neo_raimon", "ie1_fallen_zeus", "ie2_national_a", "ie2_gods_aliens",
+  "ie2_chaos", "ie2_kings", "ie3_chaos_angels", "ie3_intl_united", "ie3_all_stars", "ie3_real_inazuma",
+  "go_all_saints", "go_fifth", "go_chaos_zero", "go_last_orders", "cs_crimson", "cs_chengdu", "cs_true_legends",
+  "cs_omega", "gx_starborn", "gx_coaches", "gx_band", "gx_nemeses", "ar_vanguard", "ar_lunar", "or_war_god",
+  "or_apex"
+]
+
+# Modes/KarmaTower/Teams/karma_cross.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross"
+tiles = [
+  "start", "shin_mikage", "shin_zeus", "shin_zeus_full", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_ch1.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_ch1"
+tiles = [
+  "start", "little_gigant", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_ch2.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_ch2"
+tiles = [
+  "start", "royal_academy", "royal_academy_2", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_ch3.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_ch3"
+tiles = [
+  "start", "ramen_kirkwood", "ramen_otaku", "ramen_veterans", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_ch4.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_ch4"
+tiles = [
+  "start", "pirates_occult", "pirates_wild", "pirates_national", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_ch6.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_ch6"
+tiles = [
+  "start", "pierrot_kfc", "chaos_circus", "chaos_circus_2", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_launch"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_zeus"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_go1"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_summer"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_oden"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_gemini"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_chaos"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_szeus"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_hallow"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_genesis"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_events.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_ev_vroad"
+tiles = [
+  "start", "match", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_gve.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_gve"
+tiles = [
+  "start", "genesis", "reward"
+]
+
+# Modes/KarmaTower/Teams/karma_cross_vr.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.karma_cross_vr"
+tiles = [
+  "start", "nagumohara_1", "nagumohara_2", "reward"
+]
+
+# Modes/SuperVictoryRoad/Teams/postgame.toml
+[[VRFW.Framework.MigrationStep]]
+kind = "chain_progress_to_ids"
+chain = "VictoryRoadDeluxe.svr_postgame"
+tiles = [
+  "start", "ogre", "ogre_20", "prominence", "prominence_20", "diamond_dust", "diamond_dust_20", "sky_team",
+  "sky_team_20", "dark_team", "dark_team_20", "eternal", "eternal_20", "ancient", "ancient_20", "moon_howl",
+  "moon_howl_20", "nosferatics", "nosferatics_20", "big_bang", "big_bang_20", "supernova", "supernova_20", "boss"
+]

@@ -62,6 +62,9 @@ if VRFW.host ~= nil and VRFW.team_loadout ~= nil then
     wear(viewed(), "lineup")
   end})
 
+  -- Another team goes into a dock: the players wear it again, also when it is the dock they wear already.
+  VRFW.team_dock.on("page_changing", K.OWNER, function() S.shown = nil end)
+
   -- The screen closes: the players wear the active team's builds again (the shown team keeps its edits). The screen
   -- itself lets its team go, whatever opens next: a lineup left straight for a match (the dock closing with it) kept the
   -- shown team worn into the match, built with that team's builds, until the pre-match screen rewrote the players

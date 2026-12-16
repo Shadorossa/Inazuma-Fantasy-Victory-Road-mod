@@ -116,6 +116,9 @@ do
     VRFW.host.command(VRFW.commands.SCENE_END_WAIT, 0.5)
   end
 
+  -- Game command whose name is not known (menu): the menu the next game state opens as its root, 0 = none.
+  local NEXT_STATE_ROOT_MENU = 3479138216
+
   -- Starts the way back.
   function RF.back(where)
     if RF.done then
@@ -125,7 +128,7 @@ do
     log("story field / menu in the INAROGUE save -> INAROGUE's slot, then back to INAROGUE", where)
     VRFW.host.command(VRFW.commands.FADE, 1, 0)
     if type(funcLuaMenuCommand) == "function" then
-      VRFW.host.menu_command(3479138216, 0)
+      VRFW.host.menu_command(NEXT_STATE_ROOT_MENU, 0)
     end
     RF.sv = {watch = SaveWatch("before the reset", log), total = 0}
   end

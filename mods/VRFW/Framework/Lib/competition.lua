@@ -309,8 +309,17 @@ function Competition.penalties(model, uniform, strength_a, strength_b)
   return Competition.shootout(uniform, model.penalty_score + tilt, model.penalty_score - tilt, model.penalty_kicks, model.shootout_round_cap)
 end
 
---- Advanced: An unplayed match between two team strengths with `model` (Competition.model) and the caller's uniform numbers: Poisson goals from the strength gap; `knockout` adds extra time and a shoot-out while level; `a_at_home` multiplies side a's mean goals by `model.home_advantage` (nil = a neutral ground). Answers goals a, goals b, penalties a, penalties b, extra time played, winner (1, 2, 0 = drawn).
-function Competition.simulate(model, uniform, strength_a, strength_b, knockout, a_at_home)
+-- [config.debug] win_simulated: the player's own simulated matches always end in a win (a test setting)
+local WIN_SIMULATED = "debug.win_simulated"
+
+-- The goals of a match the player's side (1 or 2) wins: the drawn ones when it won already, else one more than the rival's.
+local function won_by(own, goals_a, goals_b)
+  if own == 1 then return max(goals_a, goals_b + 1), goals_b end
+  return goals_a, max(goals_b, goals_a + 1)
+end
+
+--- Advanced: An unplayed match between two team strengths with `model` (Competition.model) and the caller's uniform numbers: Poisson goals from the strength gap; `knockout` adds extra time and a shoot-out while level; `a_at_home` multiplies side a's mean goals by `model.home_advantage` (nil = a neutral ground); `own` = the player's side (1, 2, nil = not his match), which the debug setting `debug.win_simulated` makes the winner. Answers goals a, goals b, penalties a, penalties b, extra time played, winner (1, 2, 0 = drawn).
+function Competition.simulate(model, uniform, strength_a, strength_b, knockout, a_at_home, own)
   local gap = (strength_a - strength_b) * model.strength_weight
   local home = a_at_home and model.home_advantage or 1
   local mean_a = min(model.goal_mean_max, max(model.goal_mean_min, model.goals * exp(gap / 2) * home))
@@ -331,6 +340,10 @@ function Competition.simulate(model, uniform, strength_a, strength_b, knockout, 
     winner = 1
   elseif goals_b > goals_a or (goals_a == goals_b and penalties_b > penalties_a) then
     winner = 2
+  end
+  if own and winner ~= own and VRFW.config(WIN_SIMULATED, false, nil, nil, "VRFW") then
+    goals_a, goals_b = won_by(own, goals_a, goals_b)
+    penalties_a, penalties_b, winner = 0, 0, own
   end
   return goals_a, goals_b, penalties_a, penalties_b, extra_time, winner
 end

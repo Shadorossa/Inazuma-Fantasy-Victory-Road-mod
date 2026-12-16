@@ -504,7 +504,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
   VictoryRoadDeluxe.battle_bay_run_match(prep.settings)
   VictoryRoadDeluxe.battle_bay_tournament_close()
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0000@)
-  local ret = funcLuaMenuCommand(2227512519 --[[the Campaign next match request]])
+  local ret = funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_run_match_ids.NEXT_MATCH)
   VictoryRoadDeluxe.battle_bay_tournament_log("next match requested", tostring(ret), prep.rules or "")
   if not ret then
     VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)

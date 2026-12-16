@@ -8,7 +8,7 @@ VictoryRoadDeluxe.move_icons.common_cache = VictoryRoadDeluxe.move_icons.common_
 VictoryRoadDeluxe.move_icons.CMD = @crc:CMND_VRFW_MOVE_ICONS@
 VictoryRoadDeluxe.move_icons.COMMON = 1875260309
 VictoryRoadDeluxe.move_icons.MESH_VIS = @crc:CMND_SET_MESH_VISIBLE@
-VictoryRoadDeluxe.move_icons.SUB_PH = 3992937973
+VictoryRoadDeluxe.move_icons.SUB_PH = @crc:icon_sp_sub_dmy01@
 VictoryRoadDeluxe.move_icons.SUB_MESH = @crc:_icon_sp_sub_dmy01@
 VictoryRoadDeluxe.move_icons.BITS = {1, 2, 4, 8}              -- drawing order
 -- Grafts' children may run in any order.
@@ -122,8 +122,8 @@ if VictoryRoadDeluxe.move_icons.registered == nil then
 end
 
 -- Draws the detail card of a move.
-VictoryRoadDeluxe.move_icons.CARD_SUB_TEX = 2320109963
-VictoryRoadDeluxe.move_icons.CARD_TEX = 3964676290            -- #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx
+VictoryRoadDeluxe.move_icons.CARD_SUB_TEX = VRFW.crc32("#/menu/200_icon/15_icon_common/icon_common.g4tx")
+VictoryRoadDeluxe.move_icons.CARD_TEX = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx")
 VictoryRoadDeluxe.move_icons.TAG_MESH, VictoryRoadDeluxe.move_icons.TAG_PH = @crc:_gtxt_longshoot01@, @crc:gtxt_longshoot01@
 VictoryRoadDeluxe.move_icons.TAG = VictoryRoadDeluxe.move_icons.TAG or {}
 VictoryRoadDeluxe.move_icons.TAG[1] = @crc:gtxt_longshoot01@              -- gtxt_longshoot01

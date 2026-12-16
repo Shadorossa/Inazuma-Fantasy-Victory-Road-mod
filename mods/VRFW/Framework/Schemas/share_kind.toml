@@ -16,8 +16,9 @@ doc = {
 
 [add.entry.ShareKind]
 doc = "one shared data kind: the word its files carry in the [share] header, the extension of its files, the folder they go to and how they are stored"
-kind = { type = "string", required = true, doc = "the kind written in the [share] header and the name of the file's body table: a-z, 0-9 and _ (team, shot_aura)" }
+kind = { type = "string", required = true, doc = "the kind written in the [share] header and the name of the file's body table: a-z, 0-9 and _ (team, technique)" }
 extension = { type = "string", required = true, doc = "the file extension without the dot: 2 to 8 characters of a-z and 0-9, one per kind (vrtm)" }
 area = { type = "string", required = true, doc = "the default folder of the kind's files under modloader_exports: 1 to 3 folder names (teams)" }
 name = { type = "string", required = true, doc = "the text key of the kind's name (a [[VRFW.Game.Text]] row)" }
 form = { type = "string", values = ["text", "archive"], default = "text", doc = "text: one TOML document that scripts write and read; archive: a zip written by the tools (a technique or shot aura package: a manifest.toml with the header and its files below files/; a mod package: the mod folder's files at the zip's root, nothing else)" }
+deflate = { type = "strings", doc = "the extensions (without the dot) whose files an archive compresses; the others are stored as they are" }

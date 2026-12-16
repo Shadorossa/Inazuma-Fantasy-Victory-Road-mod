@@ -13,6 +13,7 @@ if VRFW.menu.busy == nil then
   -- The busy sources, asked in this order; each answers true while its part of the game is busy.
   local sources = {
     { name = "menu opening", busy = function(menu) return menu ~= nil and command_is_true(C.IS_OPENING_MENU_OBJECT, menu) end },
+    { name = "help window", busy = function() return VRFW.host.menu_command(C.IS_EXIST_HELP_WINDOW) == true end },
     { name = "message window", busy = function() return command_is_true(C.MESSAGE_BUSY) end },
     { name = "fade", busy = function() return command_is_true(C.FADE_BUSY) end },
     { name = "save", busy = function() return command_is_true(C.SAVE_WORKING) end },

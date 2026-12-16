@@ -1,5 +1,39 @@
 type = "VRFW.Option"
 
+# The new-player guide (docs/framework/guide.md): on while the guide shows its stops; turned on again it starts over. The
+# global save keeps it (CMND_VRFW_GUIDE_GET / _SET), so it is the same in every slot.
+[[add]]
+id = "new_player_guide"
+category_key = "mod_options.category_interface"
+visual = true
+storage = "command"
+get = "CMND_VRFW_GUIDE_GET"
+set = "CMND_VRFW_GUIDE_SET"
+label = {
+  en = "New player guide",
+  es = "Guía para jugadores nuevos",
+  fr = "Guide des nouveaux joueurs",
+  de = "Einführung für neue Spieler",
+  it = "Guida per nuovi giocatori",
+  pt = "Guia para novos jogadores",
+  ja = "初心者ガイド",
+  zh_hans = "新手引导",
+  zh_hant = "新手導覽",
+}
+help = {
+  en = "Explains each menu the first time you open it. Off and on: from the start.",
+  es = "Explica cada menú la primera vez que lo abres. Apagar y encender: desde el principio.",
+  fr = "Explique chaque menu à sa première ouverture. Couper puis activer : depuis le début.",
+  de = "Erklärt jedes Menü beim ersten Öffnen. Aus und wieder ein: von vorn.",
+  it = "Spiega ogni menu alla prima apertura. Spegni e riaccendi: dall'inizio.",
+  pt = "Explica cada menu na primeira abertura. Desligar e ligar: do começo.",
+  ja = "メニューを初めて開くと説明します。オフにしてオンに戻すと最初から。",
+  zh_hans = "第一次打开菜单时讲解。关闭再打开：从头开始。",
+  zh_hant = "第一次開啟選單時講解。關閉再開啟：從頭開始。",
+}
+default = 0
+order = 124
+
 # The mod serves its own title logo (Content/Title/title_art), so the framework's logo stays off.
 [config.VRFW.TitleArt]
 own = true

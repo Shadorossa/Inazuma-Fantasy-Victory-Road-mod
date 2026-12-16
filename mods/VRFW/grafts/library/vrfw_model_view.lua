@@ -91,7 +91,7 @@ VRFW.model_turntable.new = VRFW.model_turntable.new or function(layer, idx, opts
       d = d + speed
     end
     -- the stick past its dead zone, squared (a gentle start), as the retail model views read it
-    local x = stick and VRFW.host.command(1440697067 --[[CMND_GET_ANALOG_VALUE]], stick) or nil
+    local x = stick and VRFW.host.command(VRFW.commands.ANALOG_VALUE, stick) or nil
     if type(x) == "number" and math.abs(x) > dead then
       local t = (math.abs(x) - dead) / (1 - dead)
       d = d + speed * t * t * (x > 0 and 1 or -1)

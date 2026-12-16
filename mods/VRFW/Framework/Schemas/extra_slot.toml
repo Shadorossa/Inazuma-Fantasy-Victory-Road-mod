@@ -11,7 +11,9 @@ label = {
 }
 
 [add.entry.ExtraSlotExtend]
-slot = { type = "string", required = true }
+entry_table = "edit"
+doc = "what another mod adds to a slot"
+id = { type = "string", required = true, doc = "the slot: `<Mod>.<id>`" }
 source = { type = "table" }
 rules = { type = "table" }
 commands = { type = "table" }
@@ -20,17 +22,17 @@ fusion = { type = "table" }
 entry_cost = { type = "table" }
 
 [add.entry.ExtraSlot]
-kind = { type = "string", required = true }
+kind = { type = "string", doc = "`plates`: an aura move with plates, one button each; left out: a slot of one move" }
 option = { type = "string", ref = "option" }
-states = { type = "ints", required = true }
-summon_states = { type = "ints" }
-plate_states = { type = "ints", required = true }
-lend_slot = { type = "string", required = true }
-start_timeout_s = { type = "int", required = true }
-restore_delay_s = { type = "number", required = true }
+states = { type = "strings", required = true }
+summon_states = { type = "strings" }
+plate_states = { type = "strings" }
+lend_slot = { type = "string" }
+start_timeout_s = { type = "int" }
+restore_delay_s = { type = "number" }
 cooldown_s = { type = "int" }
-disguise = { type = "bool", required = true }
-preload = { type = "bool", required = true }
+disguise = { type = "bool" }
+preload = { type = "bool" }
 row_parity = { type = "bool" }
 aura_row = { type = "bool" }
 input = { type = "table" }
@@ -43,10 +45,19 @@ direct = { type = "records", fields = { pages = { type = "strings", required = t
 list = { type = "table" }
 entry_cost = { type = "table" }
 cpu = { type = "table" }
-source = { type = "table", required = true }
+source = { type = "table" }
 spirit = { type = "table" }
-commands = { type = "table", required = true }
+commands = { type = "table" }
 fallback = { type = "bool" }
+fusion = { type = "table", doc = "the move of a fused player: `carrier`, `carrier_text`, `moves`" }
+forms_off = { type = "table", doc = "a match without forms: `flag` (a rule flag) turns it on, `turn_key` held with an entry's key turns the entry to its next move" }
+pool = { type = "table", doc = "a move he does not own, drawn from the moves of his role in the duel: `technic` (the game's real skills), `attacker`, `defender`, `keeper` (the kinds of move of each role)" }
+keep = { type = "string", doc = "how long the slot is kept: `command`, or `duel` while the focus duel runs" }
+cooldown_scope = { type = "string", values = ["player", "team"], doc = "who waits after a fire: the player, or his whole team" }
+cooldown_clock = { type = "string", values = ["real", "match"], doc = "the clock it waits by: the seconds played, or the minutes of the half" }
+free = { type = "bool", doc = "the lent move costs no tension" }
+offline_only = { type = "bool", doc = "no fire in an online match" }
+tunables = { type = "string", doc = "the table of the mod's author settings with `cooldown_s` and the CPU's numbers" }
 swap = { type = "table" }
 
 [add.entry.ExtraSlot.id]
@@ -55,4 +66,5 @@ required = true
 
 [add.entry.DuelAura]
 single = true
+option = { type = "string", ref = "option", doc = "the option row that turns it on" }
 types = { type = "strings", values = ["keshin", "armour", "miximax", "totem", "bond", "awakening_power", "mode_change", "awakening_change"] }

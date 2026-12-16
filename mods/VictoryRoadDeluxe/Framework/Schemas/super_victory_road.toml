@@ -2,7 +2,7 @@ type = "VRFW.Framework.DeclSchema"
 # Super Victory Road › the declaration schema of a level (type VictoryRoadDeluxe.SuperVictoryRoad,
 # Modes/SuperVictoryRoad/Routes/*.toml; docs/plans/mods/victoryroaddeluxe-super-victory-road.md). A level (a «route») is a run
 # of matches against its rivals, weakest first (the strength the game data gives), then its boss; a lost match starts the
-# run again from the first match. Its matches are tiles of one [[VRFW.Chain]] board (team type: games, levels, the squad
+# run again from the first match. Its matches are tiles of one VRFW.Chain board (games, levels, the squad
 # rule of the chain's [[VRFW.MatchChallenge]]). This type adds the order of the run, the difficulties, the missions that
 # pay Challenge tokens and the coming levels («coming soon»).
 
@@ -26,7 +26,7 @@ order = { type = "int", default = 100, doc = "the level's place among the select
 title = { type = "text", default = "", doc = "the text key of the level's short name, its selector row's title (empty: the chain's title)" }
 name = { type = "string", default = "", doc = "the text key of the level's long name, shown over its rounds (empty: the title)" }
 subtitle = { type = "string", default = "", doc = "the text key of the line under the level's name in the selector ({1} = its rivals, {2} = the rival level; empty: none)" }
-chain = { type = "string", required = true, doc = "the key of the level's [[VRFW.Chain]] board (<mod>.<name>): its match tiles are the rivals' and the boss's matches" }
+chain = { type = "string", required = true, doc = "the key of the level's VRFW.Chain board (<mod>.<name>): its match tiles are the rivals' and the boss's matches" }
 boss_tile = { type = "string", required = true, doc = "the id of the chain's match tile of the last match (the boss): its team's roster is the best players of the rivals' teams" }
 
 [add.entry.Rival]

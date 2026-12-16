@@ -1,0 +1,27 @@
+type = "VRFW.Rule.Behaviour"
+
+# Shot chains lose power link by link (owner 2026-12-15): the first shot x1, the first chained shot x0.75, the second
+# x0.5, the third and every later one x0.3 ([config.shot_chain] of options.toml holds the numbers).
+#
+# The game adds a chained shot's whole power (kick + control and its technique power, x the battle's rates) to the
+# power the ball still carries. These rules scale that added power at the launch (`match:shot_launch`), so the power
+# the ball brings in is never touched. `chain.links` = the links before this shot, the first shot included: 1 = the
+# first chained shot. Both teams: no `team` key. loader.log shows one `shot_chain: link N, ...` line per chained shot.
+
+[[add]]
+id = "shot_chain_first_link"
+on = "VR.Event.Shot_Launch"
+when = { chain = { chained = true, links = 1 } }
+do = { power_mult = "${config.shot_chain.first_link}" }
+
+[[add]]
+id = "shot_chain_second_link"
+on = "VR.Event.Shot_Launch"
+when = { chain = { chained = true, links = 2 } }
+do = { power_mult = "${config.shot_chain.second_link}" }
+
+[[add]]
+id = "shot_chain_later_links"
+on = "VR.Event.Shot_Launch"
+when = { chain = { chained = true, links = { min = 3 } } }
+do = { power_mult = "${config.shot_chain.later_links}" }

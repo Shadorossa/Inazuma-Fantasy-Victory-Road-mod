@@ -500,8 +500,7 @@ function Board.AfterSetSkill(args)
   end
   if not reordered or not same_moves(list, e.moves) then return nil end
   for slot = 1, Rules.MOVE_SLOTS do
-    local need = Rules.slot_level(card, slot, hdl)
-    if u32(list[slot] or 0) ~= 0 and (need == nil or level < need) then
+    if u32(list[slot] or 0) ~= 0 and not Rules.slot_open(card, slot, level, hdl) then
       warn(string.format("player %s: reorder %s not kept (slot %d is locked)", hex(hdl), table.concat(list, " "), slot))
       return nil
     end
@@ -562,8 +561,7 @@ function Board.SkillSet(handle)
   for i = 1, Rules.MOVE_SLOTS do
     -- a move on a slot his level has not opened yet (a recruit's set move) waits there: no match move until it opens
     local move = u32(held[i] or 0)
-    local need = move ~= 0 and Rules.slot_level(card, i, hdl) or nil
-    moves[i] = (need and level >= need) and move or 0
+    moves[i] = (move ~= 0 and Rules.slot_open(card, i, level, hdl)) and move or 0
     rows[i] = moves[i] ~= 0 and i - 1 or -1
   end
   return { aura = row_move("spirit", hdl), mix = row_move("mix", hdl), aura_from = Rules.SKILL_SET_SOURCE,
@@ -581,10 +579,21 @@ function Board.Moves(handle)
   return current_moves(hdl, card, level)
 end
 
+--- Board.Moves of saved player `handle` with the slots his level has opened: { moves = {6}, open = { [slot] = bool } }
+--- (both empty for any other character): the Spirit part's miximax partner teaches only a move on an open slot.
+function Board.MovesAndOpen(handle)
+  local hdl = handle_arg(handle)
+  local card, level = player(hdl)
+  local moves, open = Board.Moves(hdl), {}
+  for slot = 1, #moves do open[slot] = Rules.slot_open(card, slot, level, hdl) end
+  return { moves = moves, open = open }
+end
+
 --- Board.Moves of every saved player of `handles`, in the same order, in one call (Board.Teachers reads a whole bank at
 --- once): the cards, levels and entries come from one read of the saved players (Book:entries_of), never a
 --- record read per player, and the start moves of players without an entry are worked out once per card, level and
---- board (they depend on nothing else), so a bank of thousands costs about one learn list read per player without one.
+--- board (they depend on nothing else), so a bank of thousands costs about one learn list read per player without one. Answers the lists, the u32 handles
+--- and the saved players by handle ({ card, level }).
 function Board.MovesOf(handles)
   local list = {}
   for i, handle in ipairs(type(handles) == "table" and handles or {}) do list[i] = handle_arg(handle) end
@@ -608,27 +617,29 @@ function Board.MovesOf(handles)
       out[i] = moves
     end
   end
-  return out
+  return out, list, present
 end
 
 --- The cards of `handles` whose board moves (Board.MovesOf) hold one saved card `base` may learn by a miximax
---- (lib/miximax_learnable: not on his board, not a real skill), in the order given: the Spirit part's miximax partner
+--- (lib/miximax_learnable: not on his board, not a real skill, on a slot the partner's level has opened), in the order
+--- given: the Spirit part's miximax partner
 --- list asks it for a whole bank at once (VRFW.call_script), so the answer is the short list of ids, worked out here
 --- where the moves are, each distinct move tested once.
 function Board.Teachers(base, handles)
   local who = Learnable.learner(Board.Moves(base))
   local given = type(handles) == "table" and handles or {}
-  local lists = Board.MovesOf(given)
+  local lists, players, present = Board.MovesOf(given)
   local can, out = {}, {}
   for i, h in ipairs(given) do
-    for _, m in ipairs(lists[i]) do
+    for slot, m in ipairs(lists[i]) do
       local ok = can[m]
       if ok == nil then
         local move = u32(m)
         ok = move ~= 0 and Learnable.refusal(who, move) == Learnable.ALLOWED
         can[m] = ok
       end
-      if ok then
+      local p = ok and present[players[i]] or nil
+      if p and Rules.slot_open(p[1], slot, p[2], players[i]) then
         out[#out + 1] = h
         break
       end
@@ -787,8 +798,8 @@ VRFW.on("game:reset", function()
   return nil
 end)
 
--- Cleans the stored entries (`when` names the moment in the log): a move whose mod is gone leaves every slot and
--- learned list (an empty slot, as one that never had a move), and with `leavers` a player who left the club gives his
+-- Cleans the stored entries (`when` names the moment in the log, Rules.clean_slots): a move whose mod is gone leaves every
+-- slot and learned list and waits in the entry until the mod is back, and with `leavers` a player who left the club gives his
 -- club moves back (his own moves stay in his entry). With `absent_only` only the players who left are walked, and the
 -- entries of the players here are not even read: the slot load's walk took the missing moves off every entry already
 -- (until 2026-11-25 the save's walk read and cleaned all 3608 again: 61 ms and 1.3 MB over the script's memory limit).
@@ -796,20 +807,19 @@ end)
 -- does not write or while the game holds no saved player).
 local function sweep(when, leavers, absent_only)
   if not BOOK:writable() then return false end
-  local missing, left = 0, 0
+  local missing, returned, left = 0, 0, 0
   local changed = BOOK:walk(function(_, e, here)
-    local moves, learned, gone, any = Rules.clean_slots(e.moves, e.learned, leavers and not here, Rules.exists)
+    local gone, back, any = Rules.clean_slots(e, leavers and not here, Rules.exists)
     if not any then return false end
-    e.moves, e.learned = moves, learned
-    missing = missing + gone
+    missing, returned = missing + gone, returned + back
     if leavers and not here then left = left + 1 end
     return true
   end, { absent = absent_only })
   COPIES, ROW_USES = {}, nil
   if not changed then return false end
   if changed == 0 then return true end
-  info(string.format("%s: %d entr(ies) cleaned: %d missing move(s) taken off, %d player(s) who left gave their club moves back",
-    when, changed, missing, left))
+  info(string.format("%s: %d entr(ies) cleaned: %d missing move(s) put away, %d back, %d player(s) who left gave their club moves back",
+    when, changed, missing, returned, left))
   if missing > 0 then
     local ok, why = pcall(VRFW.call_script, "VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved")
     if not ok then warn("missing moves notice not queued (" .. tostring(why) .. ")") end

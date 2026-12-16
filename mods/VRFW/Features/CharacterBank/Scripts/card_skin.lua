@@ -28,15 +28,6 @@ local function text_key(mod, key)
   return tostring(mod) .. "." .. key
 end
 
--- The item id of a skin file's token_item: a mod item `<mod>.<name>` is the number its declaration got; an item key
--- (item_config column 11: a game item, or a mod item with key_id = true) is its crc32,
--- the id the game gives every item of that key. nil when a `<mod>.<name>` has no number.
-local function token_item_id(ref)
-  if type(ref) ~= "string" or ref == "" then return nil end
-  if ref:find(".", 1, true) then return (VRFW.ids.resolve("item", ref)) end
-  return VRFW.ids.unsigned(VRFW.crc32(ref))
-end
-
 -- The declared skins and their rules, read once (the files of a mod whose gate is off are not served).
 local function load()
   if SKINS then return SKINS end
@@ -245,7 +236,7 @@ function VRFW.card_skins.token_choices(handle)
   for _, skin in ipairs(SKINS) do
     if skin.token then
       local row = row_of(skin, store, id)
-      row.item, row.cost = token_item_id(skin.token_item), skin.token_cost
+      row.item, row.cost = VRFW.ids.item(skin.token_item), skin.token_cost
       rows[#rows + 1] = row
     end
   end
@@ -258,7 +249,7 @@ function VRFW.card_skins.token_price(key)
   local skin = BY_KEY[key]
   if skin == nil then return nil, "unknown_skin" end
   if not skin.token then return nil, "prize_only" end
-  local item = token_item_id(skin.token_item)
+  local item = VRFW.ids.item(skin.token_item)
   if item == nil then return nil, "no_token_item" end
   return item, skin.token_cost
 end

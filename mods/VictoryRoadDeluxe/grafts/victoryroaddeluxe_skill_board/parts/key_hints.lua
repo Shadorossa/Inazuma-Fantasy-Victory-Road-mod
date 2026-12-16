@@ -25,7 +25,7 @@ local function key_hints_part()
   -- The commands' names in VRFW.commands, read at call time: VRFW exists only once the patch files ran, after the chunk.
   local LEVEL = {
     USES = "VICTORYROADDELUXE_HISSATSU_USES",           -- (chara, move) -> uses, grade, uses for the next grade
-    ITEMS = "VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS",    -- () -> raise item, last grade item, last grade by use, last grade
+    LAST = "VICTORYROADDELUXE_HISSATSU_LAST_GRADE",      -- (move) -> its last grade, 0 = none
     INFO = "GET_SOCCER_SKILL_INFO",                      -- (move, field) -> known, value
     GROWTH = 16,
   }
@@ -73,7 +73,7 @@ local function key_hints_part()
     local chara = Board.chara()
     local commands = VRFW.commands
     local _, grade = VRFW.host.command(commands[LEVEL.USES], chara, move)
-    local _, _, _, last = VRFW.host.command(commands[LEVEL.ITEMS])
+    local last = VRFW.host.command(commands[LEVEL.LAST], move)
     local known, growth = VRFW.host.command(commands[LEVEL.INFO], move, LEVEL.GROWTH)
     if type(grade) ~= "number" or type(last) ~= "number" or grade >= last or not known or type(growth) ~= "number" then
       return nil

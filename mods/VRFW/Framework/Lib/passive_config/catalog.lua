@@ -1,7 +1,7 @@
 --- Advanced: Library: the catalog of choosable passives of the passive configuration service (docs/framework/passive-config.md).
 local M = {}
 
-local R = VRFW.passive_config.rules
+local Rules = VRFW.passive_config.rules
 
 --- Advanced: List categories: 0 = all; 1-5 the game's passive categories (shot, focus, duel, wall, team); archetype
 --- categories are CAT_ARCH_FIRST + archetype number; CAT_REWARD = the reward passives' own category.
@@ -250,16 +250,16 @@ end
 
 --- Advanced: The passives a slot of kind `kind` lists in category `cat`.
 function M.pick(c, kind, cat, exclude)
-  if kind == R.GENERAL then return M.pick_list(c, false, cat, exclude) end
-  if kind == R.ARCHETYPE then return M.pick_list(c, true, cat, exclude) end
+  if kind == Rules.GENERAL then return M.pick_list(c, false, cat, exclude) end
+  if kind == Rules.ARCHETYPE then return M.pick_list(c, true, cat, exclude) end
   return in_category(c, c.list, cat, exclude)
 end
 
 --- Advanced: The categories a slot of kind `kind` offers.
 function M.kind_categories(c, kind, exclude)
-  if kind == R.GENERAL then return M.categories(c, false, exclude) end
-  if kind == R.ARCHETYPE then return M.categories(c, true, exclude) end
-  if kind == R.SPECIAL then return { M.CAT_ALL } end
+  if kind == Rules.GENERAL then return M.categories(c, false, exclude) end
+  if kind == Rules.ARCHETYPE then return M.categories(c, true, exclude) end
+  if kind == Rules.SPECIAL then return { M.CAT_ALL } end
   return non_empty_categories(c, function(cat) return M.pick(c, kind, cat, exclude) end)
 end
 

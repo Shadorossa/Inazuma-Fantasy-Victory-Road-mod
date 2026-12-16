@@ -13,3 +13,29 @@ doc = {
 id = "VictoryRoadDeluxe.SouthCirrus.Stall"
 version = 1
 kind_folder = "Stalls"
+
+[add.entry.SchoolStall]
+unique = "id"
+id = { type = "string", required = true, doc = "the stall's name" }
+map = { type = "string", ref = "map", required = true, doc = "the map it stands on" }
+x = { type = "number", required = true, doc = "where its middle stands, in metres" }
+z = { type = "number", required = true, doc = "where its middle stands, in metres" }
+facing = { type = "number", doc = "where it faces, in degrees: 0 = +z, 90 = +x, 180 = north" }
+props = { type = "string", doc = "its objects (the id of a SchoolStallProps)" }
+
+[add.entry.SchoolStallShop]
+stall = { type = "string", required = true, doc = "the stall it sells at (the id of a SchoolStall)" }
+shop = { type = "string", required = true, doc = "the shop the seller opens" }
+screen = { type = "string", doc = "the screen that shows the shop" }
+seller = { type = "card", doc = "who sells" }
+
+[add.entry.SchoolStallProps]
+unique = "id"
+id = { type = "string", required = true, doc = "the set's name" }
+seller = { type = "numbers", doc = "where the seller stands from the middle of the stall (x, z), in metres" }
+props = { type = "records", doc = "the game objects of the stall and where each stands from its middle", fields = { model = { type = "string" }, x = { type = "number" }, y = { type = "number" }, z = { type = "number" }, yaw = { type = "number" } } }
+
+[add.entry.SchoolStallArea]
+map = { type = "string", ref = "map", required = true, doc = "the map of the area" }
+clear = { type = "numbers", doc = "the ground kept free of other people (x0, x1, z0, z1), in metres" }
+block = { type = "string", doc = "the part of the map the objects load with" }

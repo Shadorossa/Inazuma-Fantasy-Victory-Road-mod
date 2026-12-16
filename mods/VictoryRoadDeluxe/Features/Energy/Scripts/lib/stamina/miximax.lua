@@ -8,6 +8,16 @@ local M = {}
 
 -- The least time a held miximax keeps, in seconds, so the engine never ends it between two steps.
 local LEAST_HELD_SECONDS = 0.5
+-- The aura type of a miximax in the aura table.
+local MIXIMAX_TYPE = 2
+
+-- True while the match's script needs the miximax it started on him: his drained PE does not end it.
+function M.script_needs(hdl)
+  local aura = VRFW.match.kept_aura(hdl)
+  if aura == nil then return false end
+  VRFW.auras.load()
+  return VRFW.auras.type(aura) == MIXIMAX_TYPE
+end
 
 -- Holds the time of the miximax that the metamorphosis machine runs at its full time x his PE share.
 function M.hold(actor, ratio)

@@ -19,11 +19,92 @@ doc = {
 
 [add.entry.PairRules]
 single = true
-doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, one_card_per_character, premade_any_version; a system writes only what differs from `default`"
+layered = true  # each system writes only what is its own
+doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, one_card_per_character, premade_any_version, notice_<reason> (the sentence a press on a partner refused for that reason shows in the bank: same_character, partner_is_base, partner_rarity, no_move, no_pair); a system writes only what differs from `default`"
+default = { type = "table", fields = {
+  same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
+  one_partner_per_base = { type = "bool", doc = "a card is the partner of one base at most" },
+  base_may_be_partner = { type = "bool", doc = "a base may be the partner of another pair too" },
+  base_rarities_denied = { type = "ints", doc = "the rarities a base may not have" },
+  partner_rarities_denied = { type = "ints", doc = "the rarities a partner may not have" },
+  moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
+  partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
+  partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
+  premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
+  notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
+  notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
+  notice_no_move = { type = "string", doc = "he has no move the base may learn" },
+  notice_no_pair = { type = "string", doc = "the two make no pair" },
+} }
+miximax = { type = "table", fields = {
+  same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
+  one_partner_per_base = { type = "bool", doc = "a card is the partner of one base at most" },
+  base_may_be_partner = { type = "bool", doc = "a base may be the partner of another pair too" },
+  base_rarities_denied = { type = "ints", doc = "the rarities a base may not have" },
+  partner_rarities_denied = { type = "ints", doc = "the rarities a partner may not have" },
+  moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
+  partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
+  partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
+  premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
+  notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
+  notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
+  notice_no_move = { type = "string", doc = "he has no move the base may learn" },
+  notice_no_pair = { type = "string", doc = "the two make no pair" },
+} }
+change = { type = "table", fields = {
+  same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
+  one_partner_per_base = { type = "bool", doc = "a card is the partner of one base at most" },
+  base_may_be_partner = { type = "bool", doc = "a base may be the partner of another pair too" },
+  base_rarities_denied = { type = "ints", doc = "the rarities a base may not have" },
+  partner_rarities_denied = { type = "ints", doc = "the rarities a partner may not have" },
+  moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
+  partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
+  partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
+  premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
+  notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
+  notice_partner_is_base = { type = "string", doc = "the partner is the base of another pair" },
+  notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
+  notice_no_move = { type = "string", doc = "he has no move the base may learn" },
+  notice_no_pair = { type = "string", doc = "the two make no pair" },
+} }
 
 [add.entry.PartnerLock]
 single = true
-doc = "one table per pairing system ([VictoryRoadDeluxe.PartnerLock.<system>]): carrier, badge_sprite, badge_text, order, lock_notice, revoke (the command (base) -> ok that undoes a pair, the notice's second button), revoke_button (that button's text), notice_pair_panel (the notice shows the pair panel), status_badge, status_badge_in_team, status_aura_type (the aura type word of the Mix slot moves that wear the status badge: \"miximax\", \"mode_change\")"
+layered = true  # each system writes only what is its own
+doc = "one table per pairing system ([VictoryRoadDeluxe.PartnerLock.<system>]): carrier, badge_sprite, badge_text, order, lock_notice, revoke (the command (base) -> ok that undoes a pair, the notice's second button), revoke_button (that button's text), notice_pair_panel (the notice shows the pair panel), status_badge, status_badge_in_team, status_aura_type (the aura type word of the Mix slot moves that wear the status badge: \"miximax\", \"mode_change\"), pairs_per_set (a pair belongs to a set of each card)"
+miximax = { type = "table", fields = {
+  carrier = { type = "string", doc = "the move of the Mix slot that holds the pair" },
+  badge_sprite = { type = "string", doc = "the badge of the partner in the bank" },
+  badge_text = { type = "string", doc = "the text of that badge" },
+  order = { type = "int", doc = "its place among the systems" },
+  lock_notice = { type = "string", doc = "what a press on the partner says: <NAME> is he, <BASE> his base" },
+  revoke = { type = "string", doc = "the command that undoes the pair, for the second button of the notice" },
+  revoke_button = { type = "string", doc = "the text of that button" },
+  notice_pair_panel = { type = "bool", doc = "the notice shows the two cards and the stats of the pair" },
+  status_badge = { type = "string", doc = "the badge of the pair on the status screen" },
+  status_badge_in_team = { type = "string", doc = "the same, while the partner is in the team" },
+  status_aura_type = { type = "string", doc = "the kind of aura whose moves show it: miximax, mode_change" },
+  pairs_per_set = { type = "bool", doc = "a pair belongs to a set of each card, never to the player himself: his card on the full bank wears no status badge of it" },
+} }
+change = { type = "table", fields = {
+  carrier = { type = "string", doc = "the move of the Mix slot that holds the pair" },
+  badge_sprite = { type = "string", doc = "the badge of the partner in the bank" },
+  badge_text = { type = "string", doc = "the text of that badge" },
+  order = { type = "int", doc = "its place among the systems" },
+  lock_notice = { type = "string", doc = "what a press on the partner says: <NAME> is he, <BASE> his base" },
+  revoke = { type = "string", doc = "the command that undoes the pair, for the second button of the notice" },
+  revoke_button = { type = "string", doc = "the text of that button" },
+  notice_pair_panel = { type = "bool", doc = "the notice shows the two cards and the stats of the pair" },
+  status_badge = { type = "string", doc = "the badge of the pair on the status screen" },
+  status_badge_in_team = { type = "string", doc = "the same, while the partner is in the team" },
+  status_aura_type = { type = "string", doc = "the kind of aura whose moves show it: miximax, mode_change" },
+  pairs_per_set = { type = "bool", doc = "a pair belongs to a set of each card, never to the player himself: his card on the full bank wears no status badge of it" },
+} }
 
 [[add]]
 id = "VictoryRoadDeluxe.Character.StatTransfer"
@@ -56,8 +137,8 @@ label = {
   es = "Escena del miximax",
 }
 doc = {
-  en = "The event, map, models and packs of the scene that plays when a miximax pair is made.",
-  es = "El evento, el mapa, los modelos y los paquetes de la escena que se reproduce al crear una pareja de miximax.",
+  en = "The event, models and packs of the scene that plays when a miximax pair is made.",
+  es = "El evento, los modelos y los paquetes de la escena que se reproduce al crear una pareja de miximax.",
 }
 
 [add.entry.MiximaxScene]
@@ -65,7 +146,6 @@ single = true
 doc = "one scene; a later declaration replaces the values it writes"
 event = { type = "string", doc = "the scene's event name" }
 final_event = { type = "string", doc = "the closing event name" }
-map = { type = "string", doc = "the map the scene plays on" }
 event_file = { type = "string", doc = "game path of the scene's event list" }
 event_template = { type = "string", doc = "game path of the event list it is written from" }
 final_file = { type = "string", doc = "game path of the closing event list" }

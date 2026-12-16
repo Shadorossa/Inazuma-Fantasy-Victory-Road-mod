@@ -252,6 +252,14 @@ function SpriteRedirects.Atlases(i, k, m, n)
   return ids[k]
 end
 
+--- CMND_VRFW_ITEM_ICON_ATLASES(item): the atlases the icon of item `item` is drawn from: the game's sheet of its key
+--- and the own atlas a mod redirects its sprite to (nil when none does); nil for an unknown item.
+function SpriteRedirects.OfItem(item)
+  local sheet, sprite = VRFW.item.icon(VRFW.ids.unsigned(item))
+  if sheet == nil then return nil end
+  return sheet, OWN_OF[string.format("%.0f %.0f", crc(sheet), crc(sprite))]
+end
+
 -- the copy warning counts per game session; the framework's references outlive a reset
 VRFW.on("game:reset", function()
   copies.menus, copies.atlases, copies.warned_at = 0, 0, 0

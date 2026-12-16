@@ -27,11 +27,13 @@ local BOXES = {"designs_panel", "design", "action", "colours_panel", "name_at", 
   "ready_at", "kit_at", "mine_at", "note_at", "doll"}
 local SOUNDS = {"sound_move", "sound_pick", "sound_back", "sound_refused", "sound_wear"}
 
+-- The fixed colours: the chosen tab, the frames, the slider knob, a kit without a colour and the fallback shapes. The
+-- windows, rows and texts take VRFW UI palette roles (ROLE), so they follow the dark theme or the light mode.
 local TINT = {
-  panel = {0.11, 0.12, 0.14}, row = {0.16, 0.17, 0.19}, focus = {0.66, 0.48, 0.24}, tab = {0.1, 0.28, 0.93},
-  tab_off = {0.28, 0.22, 0.14}, frame = {0.2, 0.86, 0.78}, light = {1, 1, 1}, dim = {0.35, 0.37, 0.4},
+  tab = {0.1, 0.28, 0.93}, frame = {0.2, 0.86, 0.78}, light = {1, 1, 1}, dim = {0.35, 0.37, 0.4},
   arrow = {0.24, 0.9, 0.47}, tick = {0.1, 0.72, 0.42},
 }
+local ROLE = {panel = "panel_alt", row = "row", focus = "row_focus", text = "text", focus_text = "band_text", dim = "text_dim"}
 local FALLBACK = {arrow = {"arrow_r", TINT.arrow}, change = {"arrow_r", TINT.light}, tick = {"circle", TINT.tick}}
 
 local S = {}
@@ -211,19 +213,30 @@ local function Box(tint, x, y, w, h, priority, alpha)
   Base.swatch(tint, x + w / 2, y + h / 2, w, h, priority, alpha)
 end
 
+-- A box in VRFW UI palette role `role`'s colour.
+local function Fill(role, x, y, w, h, priority, alpha)
+  Base.fill(role, x + w / 2, y + h / 2, w, h, priority, alpha)
+end
+
 local function Shape(role, x, y, w, h)
   Base.plate(role, x, y, w, h, L.priority_mark)
 end
 
--- Queues a line: the lines are drawn after every width was measured (Base.width).
-local function Line(text, x, y, scale)
-  S.lines[#S.lines + 1] = {text, x, y, scale or 1}
+-- Queues a line in palette role `role` (the window's text without one): the lines are drawn after every width was
+-- measured (Base.width).
+local function Line(text, x, y, scale, role)
+  S.lines[#S.lines + 1] = {text, x, y, scale or 1, role or ROLE.text}
 end
 
--- A line in the middle of a box's width; `gold` when it has no focus.
-local function Centred(text, x, w, y, scale, gold)
+-- The text role of a line on a row: on the gold focused row, or on a plain one.
+local function Ink(focused)
+  return focused and ROLE.focus_text or ROLE.text
+end
+
+-- A line in the middle of a box's width, in palette role `role`.
+local function Centred(text, x, w, y, scale, role)
   local width = Base.width(text, scale)
-  Line((gold and "[CB]" or "") .. text .. (gold and "[C]" or ""), x + (w - (width or 0)) / 2, y, scale)
+  Line(text, x + (w - (width or 0)) / 2, y, scale, role)
 end
 
 -- `text` cut with «...» until it fits `w`.
@@ -233,10 +246,6 @@ local function Fitted(text, w, scale)
     return text
   end
   return VRFW.text_fold.cut(text, math.max(1, math.floor(VRFW.text_fold.units(text) * w / width)))
-end
-
-local function Gold(text, focused)
-  return focused and text or ("[CB]" .. text .. "[C]")
 end
 
 -- The pointer's box `id`: hovering runs `hover`, a click runs `click`.
@@ -259,21 +268,23 @@ end
 local function DesignRow(i, y)
   local b, d = L.design, S.designs[i]
   local focused = i == S.design
-  Box(focused and TINT.focus or TINT.row, b.x, y, b.w, b.h, L.priority_row)
+  Fill(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
   if focused and S.area == "rows" then
     Shape("arrow", b.x - 20, y + b.h / 2, 24, 34)
   end
   local pad = 20
   if d == nil then
-    Centred(T("pick_four"), b.x, b.w, y + b.h / 2, 1, not focused)
+    Centred(T("pick_four"), b.x, b.w, y + b.h / 2, 1, Ink(focused))
     return
   end
   local chip, gap = L.swatch, 8
   local chips_x = b.x + b.w - pad - 40 - LOOKS * (chip + gap)
-  Line(Gold(Fitted(d.name, chips_x - b.x - 2 * pad, 1), focused), b.x + pad, y + b.h * 0.36)
+  -- a design whose kits are gone reads dimmed (it cannot be worn)
+  local ink = (d.missing and not focused) and ROLE.dim or Ink(focused)
+  Line(Fitted(d.name, chips_x - b.x - 2 * pad, 1), b.x + pad, y + b.h * 0.36, 1, ink)
   local state = d.missing and T("missing") or d.id == S.worn and T("worn") or ""
   if state ~= "" then
-    Line(Gold(state, focused), b.x + pad, y + b.h * 0.72, 0.7)
+    Line(state, b.x + pad, y + b.h * 0.72, 0.7, ink)
   end
   for look = 1, LOOKS do
     local two = Shown(d.kits[look], look, ReadColours(d.colours[look]), 2)
@@ -315,8 +326,8 @@ local DecideDesign, DecideAction, DecideRow, DecidePick
 local function DrawDesigns()
   local p, b, a = L.designs_panel, L.design, L.action
   local count = #S.designs + 1
-  Box(TINT.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
-  Line(Gold(T("title"), false), p.x + 46, p.y + 40, 1.1)
+  Fill(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
+  Line(T("title"), p.x + 46, p.y + 40, 1.1)
   S.top = Top(S.top, S.design, count, L.design_rows)
   for i = S.top, math.min(count, S.top + L.design_rows - 1) do
     local y = b.y + (i - S.top) * L.design_step
@@ -327,12 +338,12 @@ local function DrawDesigns()
   if d == nil then
     return
   end
-  Line(Gold(Fitted(d.name, a.w, 0.9), false), a.x, a.y - 28, 0.9)
+  Line(Fitted(d.name, a.w, 0.9), a.x, a.y - 28, 0.9)
   for i, action in ipairs(ACTIONS) do
     local y = a.y + (i - 1) * L.action_step
     local focused = S.area == "actions" and S.action == i
-    Box(focused and TINT.focus or TINT.row, a.x, y, a.w, a.h, L.priority_row)
-    Line(Gold(T(action), focused), a.x + 18, y + a.h / 2, 0.9)
+    Fill(focused and ROLE.focus or ROLE.row, a.x, y, a.w, a.h, L.priority_row)
+    Line(T(action), a.x + 18, y + a.h / 2, 0.9, Ink(focused))
     Zone("action" .. i, a.x, y, a.w, a.h, function() FocusAction(i) end, function() FocusAction(i) DecideAction() end)
   end
 end
@@ -500,12 +511,12 @@ end
 local function ColourRow(i, y)
   local b, row = L.row, S.rows[i]
   local focused = i == S.row
-  Box(focused and TINT.focus or TINT.row, b.x, y, b.w, b.h, L.priority_row)
+  Fill(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
   if focused and S.area == "rows" then
     Shape("arrow", b.x - 20, y + b.h / 2, 24, 34)
   end
   if row.reset then
-    Centred(row.title, b.x, b.w, y + b.h / 2, 0.9, not focused)
+    Centred(row.title, b.x, b.w, y + b.h / 2, 0.9, Ink(focused))
     return
   end
   local side, cy = L.swatch, y + (b.h - L.swatch) / 2
@@ -519,8 +530,8 @@ local function ColourRow(i, y)
   end
   local text_x = b.x + 56 + 2 * side
   local room = b.x + b.w - text_x - 10
-  Line(Gold(Fitted(row.title, room, 0.95), focused), text_x, y + b.h * 0.34, 0.95)
-  Line(Gold(Fitted(mixed and T("mixed") or row.note, room, 0.72), focused), text_x, y + b.h * 0.72, 0.72)
+  Line(Fitted(row.title, room, 0.95), text_x, y + b.h * 0.34, 0.95, Ink(focused))
+  Line(Fitted(mixed and T("mixed") or row.note, room, 0.72), text_x, y + b.h * 0.72, 0.72, Ink(focused))
 end
 
 local function DrawSlider(line, i)
@@ -546,12 +557,12 @@ end
 local function DrawReady(line, i)
   local side, step = L.ready_side, L.ready_step
   if line.label ~= nil then
-    Line(Gold(T(line.label), false), line.x, line.y - 22, 0.85)
+    Line(T(line.label), line.x, line.y - 22, 0.85)
   end
   for k, n in ipairs(line.colours) do
     local x = line.x + (k - 1) * step
     if S.area == "pick" and S.line == i and math.min(S.column, #line.colours) == k then
-      Box(TINT.light, x - 4, line.y - 4, side + 8, side + 8, L.priority_part)
+      Fill(ROLE.text, x - 4, line.y - 4, side + 8, side + 8, L.priority_part)
     end
     Box(Rgb(n), x, line.y, side, side, L.priority_mark)
     Zone("ready" .. i .. "_" .. k, x, line.y, side, side, function() FocusLine(i, k) end, function()
@@ -566,7 +577,7 @@ local function DrawPicker()
   if not CanPick() then
     return
   end
-  Line(Gold(Fitted(row.title, at.w, 1.1), false), at.x, at.y, 1.1)
+  Line(Fitted(row.title, at.w, 1.1), at.x, at.y, 1.1)
   local old, new = L.code_old, L.code_new
   Line(T("original"), old.x, old.y - 20, 0.7)
   Line(T("new"), new.x, new.y - 20, 0.7)
@@ -606,9 +617,9 @@ local function DrawDolls()
       Box(TINT.frame, x, b.y, t, b.h, L.priority_part)
       Box(TINT.frame, x + b.w - t, b.y, t, b.h, L.priority_part)
     end
-    Box(on and TINT.focus or TINT.row, x + 8, tag_y, b.w - 16, 62, L.priority_row)
+    Fill(on and ROLE.focus or ROLE.row, x + 8, tag_y, b.w - 16, 62, L.priority_row)
     local name = Fitted(T(LOOK_TEXTS[i]), b.w - 24, 0.75)
-    Centred(name, x + 8, b.w - 16, tag_y + 18, 0.75, not on)
+    Centred(name, x + 8, b.w - 16, tag_y + 18, 0.75, Ink(on))
     local look = S.looks[i]
     local colours = Shown(look.kit, i, look.colours, 3)
     for k, n in ipairs(colours) do
@@ -620,13 +631,17 @@ end
 
 local function DrawColours()
   local p, at, tab, b = L.colours_panel, L.name_at, L.tab, L.row
-  Box(TINT.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
+  Fill(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
   Line(Fitted(S.name ~= "" and S.name or T("new_design"), at.w, 1.1), at.x, at.y, 1.1)
-  Line(Gold(T(LOOK_TEXTS[S.doll]), false), at.x, at.y + 34, 0.8)
+  Line(T(LOOK_TEXTS[S.doll]), at.x, at.y + 34, 0.8)
   for i, name in ipairs({"tab_colours", "tab_sections"}) do
     local x = tab.x + (i - 1) * (tab.w + 10)
-    Box(i == S.tab and TINT.tab or TINT.tab_off, x, tab.y, tab.w, tab.h, L.priority_row)
-    Centred(T(name), x, tab.w, tab.y + tab.h / 2, 0.85, i ~= S.tab)
+    if i == S.tab then
+      Box(TINT.tab, x, tab.y, tab.w, tab.h, L.priority_row)
+    else
+      Fill(ROLE.row, x, tab.y, tab.w, tab.h, L.priority_row)
+    end
+    Centred(T(name), x, tab.w, tab.y + tab.h / 2, 0.85, Ink(i == S.tab))
     Zone("tab" .. i, x, tab.y, tab.w, tab.h, nil, function() ChooseTab(i) end)
   end
   if #S.rows == 0 then
@@ -647,27 +662,71 @@ end
 
 -- ---- the footer ----
 
+-- The prompts of what the focus is on: one entry per key, only the keys that do something there.
 local function Prompts()
-  local keys = VRFW.menu_keys
-  local ids = VRFW.name_ids
+  local keys, ids = VRFW.menu_keys, VRFW.name_ids
   local function entry(text, icon, command)
     return {text = VRFW.crc32(TextId(text)), icon = icon, command = command}
   end
-  local accept = {text = keys.TEXT_ACCEPT, icon = keys.GLYPH_ENTER, command = ids.CMD_ENTER}
-  if S.page == DESIGNS then
-    local out = {accept}
-    if FocusedDesign() ~= nil then
-      out[2] = entry("key_swap", keys.GLYPH_FUNC3, ids.CMD_FUNC3)
-    end
-    return out
+  local function glyph(name)
+    return VRFW.crc32(TextId("glyph_" .. name))
   end
-  return {accept, entry("key_original", keys.GLYPH_FUNC4, ids.CMD_FUNC4),
-    entry("key_save", keys.GLYPH_FUNC3, ids.CMD_FUNC3), entry("key_tab", keys.GLYPH_FUNCR1, ids.CMD_FUNCR1),
-    entry("key_doll", keys.GLYPH_FUNCR2, ids.CMD_FUNCR2)}
+  local accept = {text = keys.TEXT_ACCEPT, icon = keys.GLYPH_ENTER, command = ids.CMD_ENTER}
+  local back = {text = keys.TEXT_BACK, icon = keys.GLYPH_BACK, command = ids.CMD_BACK}
+  if S.page == DESIGNS then
+    if S.area == "rows" and FocusedDesign() ~= nil then
+      return {accept, entry("key_swap", keys.GLYPH_FUNC3, ids.CMD_FUNC3), back}
+    end
+    return {accept, back}
+  end
+  if S.area == "pick" then
+    local line = S.picks[S.line] or {}
+    local sideways = {icon = glyph("left_right"), mouse = false}
+    if line.kind == "slider" then
+      sideways.text = VRFW.crc32(TextId("key_" .. SLIDER_TEXTS[line.slider]))
+      return {sideways, accept, back}
+    elseif line.kind == "ready" then
+      sideways.text = VRFW.crc32(TextId("key_samples"))
+      return {entry("key_use", keys.GLYPH_ENTER, ids.CMD_ENTER), sideways, back}
+    end
+    return {entry("key_code", keys.GLYPH_ENTER, ids.CMD_ENTER), back}
+  end
+  local out = {}
+  if CanPick() then
+    out[1] = entry("key_pick", keys.GLYPH_ENTER, ids.CMD_ENTER)
+    out[2] = entry("key_original", keys.GLYPH_FUNC4, ids.CMD_FUNC4)
+  else
+    out[1] = accept
+  end
+  out[#out + 1] = entry(S.tab == 1 and "key_to_parts" or "key_to_colours", glyph("l1_r1"), ids.CMD_FUNCR1)
+  out[#out + 1] = entry("key_doll", glyph("l2_r2"), ids.CMD_FUNCR2)
+  out[#out + 1] = entry("key_save", keys.GLYPH_FUNC3, ids.CMD_FUNC3)
+  out[#out + 1] = back
+  return out
 end
 
+-- What the prompts depend on: the guide is written again only when it changes (a page, a tab, an area or a line kind).
+local function PromptsKey()
+  if S.page == DESIGNS then
+    return table.concat({S.page, S.area, tostring(FocusedDesign() ~= nil)}, ":")
+  end
+  local line = S.area == "pick" and S.picks[S.line] or nil
+  return table.concat({S.page, S.area, S.tab, tostring(CanPick()), line and line.kind or "-",
+    line and line.slider or 0}, ":")
+end
+
+-- The guide: in the picker menu's guide layer when the picker opened the screen (one guide on screen), else its own.
 local function UpdateButtonGuide()
-  VRFW.footer_prompts.set(SCREEN, N.menu, Prompts(), {guide = N.button_guide})
+  VRFW.footer_prompts.set(SCREEN, S.owner or N.menu, Prompts(), {guide = N.button_guide})
+end
+
+-- The screen's own layers it never shows (the header, the guide line) and, while it writes the picker menu's guide,
+-- its own guide layers.
+local function OwnHidden(layer)
+  if layer == N.header or layer == N.background or layer == N.guide_line then
+    return true
+  end
+  return S.owner ~= nil and (layer == N.button_guide or layer == N.button or layer == N.back_arrow)
 end
 
 local function DrawNow()
@@ -684,7 +743,7 @@ local function DrawNow()
   Base.finish()
   Menu(VRFW.commands.SET_LAYER_VISIBLE, N.cursor, 0, false)
   Menu(VRFW.commands.SET_LAYER_VISIBLE, N.guide_line, 0, false)
-  local prompts = S.page .. ":" .. tostring(FocusedDesign() ~= nil)
+  local prompts = PromptsKey()
   if S.prompts ~= prompts then
     S.prompts = prompts
     UpdateButtonGuide()
@@ -743,25 +802,30 @@ local function AskName(initial)
   return VRFW.question.name(initial, {title = VRFW.crc32(TextId("name_title")), max = L.name_max})
 end
 
--- Saves the coloured design, asking a new one its name, and the team wears it; answers true when it is kept.
+-- Saves the coloured design, asking a new one its name (none typed: the default name), and the team wears it; the
+-- player is told either way. Answers true when it is kept.
 local function Save()
   local name = S.name
   if name == "" then
-    name = AskName(T("default_name", #S.designs + 1))
-    if not name then
-      return false
-    end
+    local default = T("default_name", #S.designs + 1)
+    local typed = AskName(default)
+    name = type(typed) == "string" and typed or default
+    Log("save: name", tostring(typed), "->", name)
   end
   local id = Ask("SAVE", S.id, name, LookArgs(EditedKits(), EditedTexts()))
-  if type(id) ~= "number" or id == 0 then
+  local saved = type(id) == "number" and id ~= 0
+  local worn = saved and Ask("WEAR", S.set, id) == true
+  Log("save: design", S.id, "for set", S.set, "->", tostring(id), worn and "worn" or "not worn")
+  if not saved then
     Sound("sound_refused")
     VRFW.question.notice(T("not_saved"))
     return false
   end
-  Ask("WEAR", S.set, id)
   Sound("sound_wear")
+  S.name = name
   OpenDesigns(id)
   DrawAll()
+  VRFW.question.notice(T("saved", name))
   return true
 end
 
@@ -1064,6 +1128,8 @@ function OnInit()
   for i = 1, LOOKS do
     S.given[i] = VRFW.param.get_u32("BasicQOL.KitDesigns.Kit" .. i) or 0
   end
+  local owner = VRFW.param.get_u32("BasicQOL.KitDesigns.Guide") or 0
+  S.owner = owner ~= 0 and owner or nil
   Base = VRFW.list_screen.new({plate = "basicqol_kit_designs_plate", text = "basicqol_kit_designs_text"})
   N = Base.names()
   N.menu = crc(SCREEN)
@@ -1100,7 +1166,7 @@ function OnSetupLayer(layer, idx)
     end
   elseif Base.setup_layer(layer, idx) then
     return
-  elseif layer == N.background or layer == N.guide_line then
+  elseif OwnHidden(layer) then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false)
   elseif layer == N.button_guide then
     UpdateButtonGuide()
@@ -1122,7 +1188,7 @@ function OnOpenLayer(layer, idx)
     Log("open: set", S.set, S.page == COLOURS and "colours of kits" or "saved designs", table.concat(S.given, ","),
       "designs", #S.designs, "sections", S.page ~= COLOURS and "-" or S.sections ~= nil and "read" or "being read",
       S.ready and "input taken" or "closing")
-  elseif layer == N.header or layer == N.background or layer == N.guide_line then
+  elseif OwnHidden(layer) then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false)
   end
 end

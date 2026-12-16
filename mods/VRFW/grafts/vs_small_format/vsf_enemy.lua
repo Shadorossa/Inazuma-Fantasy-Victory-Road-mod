@@ -6,7 +6,7 @@ do
     local r = table.pack(vrfw_vsf_set_formation(a1, a2, a3, a4, a5, a6, a7, a8, ...))
     if type(a1) == "number" and a1 ~= 0 then
       local used = {}
-      local okN, num = funcLuaCommand(2151743654, a1, 8)
+      local okN, num = funcLuaCommand(VRFW.commands.TEAM_INFO, a1, 8)
       for k = 0, ((okN and type(num) == "number") and num or 0) - 1 do
         local ok, _, p = GetTeamMemberInfo(a1, k, a2, a3)
         if ok and type(p) == "number" and p >= 0 and p <= 19 then

@@ -1,0 +1,45 @@
+type = "VRFW.Character.Archetype"
+# More passives for the game's Tension archetype: the team of the techniques that cost 100 tension or more.
+
+[[edit]]
+id = "VR.Archetype.Tension"
+
+# «Full Voltage»: each expensive technique of the team makes the next ones cheaper for a while; once per team
+[edit.passive.Full_Voltage]
+effects = { tension_cost = "-3%", on = { event = "VR.Event.Technique_Performed", by = "team", tension_from = 100 }, stack = { max = 4, seconds = 10, own_time = true }, to = "team" }
+icon = "icon_teambuff38"
+adds_up = false
+text = {
+  en = "Team technique of 100+ tension:\\ntension cost [CPASSIVE01]-3%[C] for 10 s (up to 4 times)",
+  es = "Técnica del equipo de 100+ de tensión:\\ncoste de tensión [CPASSIVE01]-3 %[C], 10 s (hasta 4 veces)",
+  fr = "Technique de l'équipe à 100+ de tension :\\ncoût de tension [CPASSIVE01]-3 %[C], 10 s (jusqu'à 4 fois)",
+  de = "Technik des Teams ab 100 Spannung:\\nSpannungskosten [CPASSIVE01]-3 %[C], 10 s (bis zu 4-mal)",
+  it = "Tecnica della squadra da 100+ di tensione:\\ncosto tensione [CPASSIVE01]-3%[C], 10 s (fino a 4 volte)",
+  pt = "Técnica do time de 100+ de tensão:\\ncusto de tensão [CPASSIVE01]-3%[C], 10 s (até 4 vezes)",
+  ja = "チームのテンション100以上の技で\\n10秒間テンション消費[CPASSIVE01]-3％[C]（最大4回）",
+  zh_hans = "我方100点以上士气的必杀技：\\n士气消耗[CPASSIVE01]-3%[C]，10秒（最多4次）",
+  zh_hant = "我方100點以上士氣的必殺技：\\n士氣消耗[CPASSIVE01]-3%[C]，10秒（最多4次）",
+}
+
+[edit.passive.Refund]
+effects = { tension_refund = "+20%", on = { event = "VR.Event.Technique_Won", tension_from = 100 } }
+icon = "icon_teambuff38"
+text = {
+  en = "On winning with a technique of 100+ tension:\\ntension back [CPASSIVE01]20%[C]",
+  es = "Al ganar con una técnica de 100+ de tensión:\\ntensión devuelta [CPASSIVE01]20 %[C]",
+  fr = "En gagnant avec une technique à 100+ de tension :\\ntension rendue [CPASSIVE01]20 %[C]",
+  de = "Bei Sieg mit einer Technik ab 100 Spannung:\\nSpannung zurück [CPASSIVE01]20 %[C]",
+  it = "Vincendo con una tecnica da 100+ di tensione:\\ntensione restituita [CPASSIVE01]20%[C]",
+  pt = "Ao ganhar com uma técnica de 100+ de tensão:\\ntensão devolvida [CPASSIVE01]20%[C]",
+  ja = "テンション100以上の技で勝つと\\nテンション返還[CPASSIVE01]20％[C]",
+  zh_hans = "以100点以上士气的必杀技获胜时：\\n返还士气[CPASSIVE01]20%[C]",
+  zh_hant = "以100點以上士氣的必殺技獲勝時：\\n返還士氣[CPASSIVE01]20%[C]",
+}
+
+[edit.passive.Techniques]
+effects = { technique_power = "+3%", per = { archetype = "VR.Archetype.Tension" }, if = { technique = { tension_from = 100 } } }
+icon = "icon_teambuff30"
+
+[edit.passive.Recast]
+effects = { recast_time = "-12%", if = { technique = { tension_from = 100 } } }
+icon = "icon_teambuff18"

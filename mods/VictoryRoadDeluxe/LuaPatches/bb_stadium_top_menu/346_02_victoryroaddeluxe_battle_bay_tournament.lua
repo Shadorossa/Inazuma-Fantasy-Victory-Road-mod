@@ -309,9 +309,9 @@ VictoryRoadDeluxe.battle_bay_tournament.PRIO = { line = 549, box = 552 }
 -- A pool a host menu lacks (N[k] = 0) drawn on another pool at PRIO[k], e.g.
 VictoryRoadDeluxe.battle_bay_tournament.SHARE = {}
 VictoryRoadDeluxe.battle_bay_tournament.ROW_CHAMP = 32                 -- row_l instance of the champion's plate
-VictoryRoadDeluxe.battle_bay_tournament.ART = 2816727436 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx]]               -- crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx"): the mod's drawings
+VictoryRoadDeluxe.battle_bay_tournament.ART = VRFW.crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx")               -- the mod's drawings
 -- Score digits atlas (a g4tx holds at most 255 sprites)
-VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = 4021109445 --[[#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx]]
+VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = VRFW.crc32("#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx")
 VictoryRoadDeluxe.battle_bay_tournament.SPR_CROWN = 1386841835
 -- Team strips in the order of config.toml [bracket_strips] names (a plate's .strip = 1-based index), drawn
 VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
@@ -320,7 +320,7 @@ VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
   3195306422, 953898787,
 }
 VictoryRoadDeluxe.battle_bay_tournament.PLATE_SPRITE = 3628801333
-VictoryRoadDeluxe.battle_bay_tournament.PLATE_ATLAS = 143680280
+VictoryRoadDeluxe.battle_bay_tournament.PLATE_ATLAS = VRFW.crc32("#/menu/102_team/team06/team06_02/team06_02.g4tx")
 VictoryRoadDeluxe.battle_bay_tournament.WHITE = { 1, 1, 1 }
 VictoryRoadDeluxe.battle_bay_tournament.NODE_QUAD = 1909474081
 -- Score digit sizes.
@@ -381,7 +381,7 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
     if open then
       funcLuaMenuCommand(711242136, GUIDE, 0, true)
       VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu,
-        { {text = 1847312674 --[[Accept]], icon = 2750714971 --[[<CMD_ENTER>]], command = 1981080283} },
+        { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = 1981080283} },
         {guide = GUIDE, declared = false})
     elseif type(UpdateButtonGuide) == "function" then
       UpdateButtonGuide(true)
@@ -1139,7 +1139,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
   VictoryRoadDeluxe.battle_bay_run_match(prep.settings)
   VictoryRoadDeluxe.battle_bay_tournament_close()
   funcLuaCommand(1917805374, 3848881948)
-  local ret = funcLuaMenuCommand(2227512519 --[[the Campaign next match request]])
+  local ret = funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_run_match_ids.NEXT_MATCH)
   VictoryRoadDeluxe.battle_bay_tournament_log("next match requested", tostring(ret), prep.rules or "")
   if not ret then
     VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)
@@ -1380,10 +1380,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
@@ -1776,7 +1776,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_guide(on)
   local G = VictoryRoadDeluxe.battle_bay_tournament.HUB.GUIDE
   funcLuaMenuCommand(711242136, G, 0, true)
   VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, {
-    {text = 1847312674 --[[Accept]], icon = 2750714971 --[[<CMD_ENTER>]], command = 1981080283, offset = 0},
+    {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = 1981080283, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_sim"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_sim"), command = 3421673595, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_exit"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_back"), command = 3011112225, offset = 0},
   }, {guide = G, declared = false})

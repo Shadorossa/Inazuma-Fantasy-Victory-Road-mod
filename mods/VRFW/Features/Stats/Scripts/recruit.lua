@@ -59,11 +59,8 @@ end
 -- a miximax fusion holds the player (as its base or its partner): such a player is never released
 local function in_fusion(handle)
   if not (VRFW.miximax and VRFW.miximax.call) then return false end
-  for _, op in ipairs({ "fusion_of", "partner_fusion" }) do
-    local ok, f = pcall(VRFW.miximax.call, { op = op, hdl = handle })
-    if ok and type(f) == "table" and type(f.f) == "table" then return true end
-  end
-  return false
+  local ok, held = pcall(VRFW.miximax.call, { op = "holds", hdl = handle })
+  return ok and held == true
 end
 
 function Recruit.Holders(...)

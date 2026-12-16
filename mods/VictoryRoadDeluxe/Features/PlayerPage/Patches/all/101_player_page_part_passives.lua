@@ -18,18 +18,18 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
 -- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here. While an editor focuses a row it
 -- owns the input: it asks VRFW.player_pages.next_row_page for the row of the next sub-page and focuses it.
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
-  G.PR = 811691761 --[[soccer11_20_formation_team_passive]]
-  G.PR_PLATE, G.PR_OL = 3143733656 --[[_passive_base01]], {2061463723 --[[_passive_base01_ol01]], 3822461201}   -- the strip plate and its outlines
-  G.PR_TEXT = 1868134834                 -- the strip's text node
-  G.PR_NODES = {3453619769, 2497436533}  -- the white boxes of the retail row
-  G.PR_BUILD, G.PR_ICONBASE = 3448691050, 3877027080
-  G.PR_EF = 2336867556 --[[_build_ef01]]
-  G.PR_INHERIT = 27565530
+  G.PR = VRFW.name_ids.soccer11_20_formation_team_passive
+  G.PR_PLATE, G.PR_OL = VRFW.name_ids._passive_base01, {VRFW.name_ids._passive_base01_ol01, VRFW.name_ids._passive_base01_ol02}   -- the strip plate and its outlines
+  G.PR_TEXT = VRFW.name_ids._text_passive01                 -- the strip's text node
+  G.PR_NODES = {VRFW.name_ids._pos_type01, VRFW.name_ids._pos_position01}  -- the white boxes of the retail row
+  G.PR_BUILD, G.PR_ICONBASE = VRFW.name_ids._pos_build01, VRFW.name_ids._teambuff_base01
+  G.PR_EF = VRFW.name_ids._build_ef01
+  G.PR_INHERIT = VRFW.name_ids._icon_inheritance01
   G.PR_FULL = {-414, 46, 828, 92}        -- the plate node's place and size in the row's layout
   G.PR_TEXT_BOX = {622, 72}              -- the text node's retail box (width, height)
-  G.PR_TEX, G.PR_SLOT = "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx", 1729678359 --[[passive_base01]]   -- the atlas by path (a path is no @crc name)
-  G.SP_PR_TINT = 164951001 --[[victoryroaddeluxe_page_card_blue]]   -- the blue plate, asked of soccer11_20.g4tx (Features/PlayerPage/passive_plates/passive_plates.toml)
-  G.N_GRADE = 1006587362 --[[_text_grade01]]         -- the plate's text node that shows the sub-page key on this page
+  G.PR_TEX, G.PR_SLOT = "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx", VRFW.name_ids.passive_base01   -- the atlas by path (a path is no @crc name)
+  G.SP_PR_TINT = VRFW.name_ids.victoryroaddeluxe_page_card_blue   -- the blue plate, asked of soccer11_20.g4tx (Features/PlayerPage/passive_plates/passive_plates.toml)
+  G.N_GRADE = VRFW.name_ids._text_grade01         -- the plate's text node that shows the sub-page key on this page
   G.PASSIVES_TYPE = 2                    -- the game's team passives page
   G.PR_PAINT = "VictoryRoadDeluxe.player_page.passive_strip"        -- the paint of each row instance
   G.PR_HINT_PAINT = "VictoryRoadDeluxe.player_page.passive_key"     -- the paint of the key glyph on the plate
@@ -211,7 +211,7 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
     end
     local ids = {}
     for i = 0, G.passive_row_count() - 1 do
-      local has, id = VRFW.host.command(4081597673 --[[CMND_GET_CHARA_TEAM_PASSIVE_INFO]], hdl, i, 0, false, false)
+      local has, id = VRFW.host.command(VRFW.commands.GET_CHARA_TEAM_PASSIVE_INFO, hdl, i, 0, false, false)
       ids[#ids + 1] = string.format("%08X", (has == true and type(id) == "number") and VRFW.ids.unsigned(id) or 0)
     end
     local key = string.format("%08X ", VRFW.ids.unsigned(hdl)) .. table.concat(ids, " ")
@@ -247,7 +247,7 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
   -- Shows sub-page `n` with the game's page step sound.
   function G.show_passive_sub_page(n)
     G.psub = n
-    Cmd(1917805374 --[[CMND_SND_PLAY_SE]], Spec().sound)
+    Cmd(VRFW.commands.SND_PLAY_SE, Spec().sound)
     G.passive_refresh()
   end
 
@@ -298,8 +298,8 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
           for _, m in ipairs(G.DOTS_HIDE) do
             Cmd(C.MESH, G.DOTS, m, false, k)
           end
-          Cmd(C.TEXT_VIS, G.DOTS, 355816102 --[[_text_btn_l01]], false, k)
-          Cmd(C.TEXT_VIS, G.DOTS, 59628764 --[[_text_btn_r01]], false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, VRFW.name_ids._text_btn_l01, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, VRFW.name_ids._text_btn_r01, false, k)
           Cmd(C.POS, G.DOTS, x - 1362 - 1358, 540 + 34, 0, k)
         end
         Cmd(C.MESH, G.DOTS, G.M_DOT_OFF1, true, k)

@@ -1,0 +1,32 @@
+type = "VRFW.Game.Code"
+
+# The circle gauge of a side whose main archetype is a mod's (docs/framework/archetype.md §6). The game shows the gauge
+# of the controlled player's circle only when his team's build is one of its six, and a mod's archetype is «Libertad»
+# to the engine. Archetype.Circle (side -> marks lit, Scripts/archetype_feed.lua) holds the sides that play with a
+# mod's: for them the test reads the team's rank, always under 6, in place of its build, and the marks come from the
+# table. A side without a row keeps the game's answer.
+
+# rax = side x 0x1130, rdx = the match teams; the code then reads the u32 at rax + rdx + 0x60 + 0x78 (the build; +0x7C
+# is the rank).
+[[VRFW.Hook]]
+name = "ArchCircleBuild"
+game = "Menu.CircleBuild"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.r14", in_table = "Archetype.Circle" }
+value = "int(regs.rdx + 4)"
+write = "regs.rdx"
+
+# eax = the team's rank, the number of marks lit
+[[VRFW.Hook]]
+name = "ArchCircleMarks"
+game = "Menu.CircleMarks"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "Archetype.Circle"
+key = ["regs.r14"]
+write = "regs.rax"

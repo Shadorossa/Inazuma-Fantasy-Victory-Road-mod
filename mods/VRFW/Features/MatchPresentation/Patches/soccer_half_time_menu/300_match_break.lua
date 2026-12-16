@@ -6,8 +6,8 @@ do
     SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,   -- CMND_SET_MENU_TEXT_STRING
     LOG = VRFW.commands.VRFW_LOG,        -- CMND_VRFW_LOG
   }
-  local L_TITLE, M_TITLE = 1867151190, 1778263274   -- soccer22_03_result_title, _text_results01
-  local L_BACK, M_BACK = 4198875882, 378327766       -- cmn03_01_cmd_back, _text_cmd_back01
+  local L_TITLE, M_TITLE = VRFW.name_ids.soccer22_03_result_title, VRFW.name_ids._text_results01
+  local L_BACK, M_BACK = VRFW.name_ids.cmn03_01_cmd_back, VRFW.name_ids._text_cmd_back01
   -- crc32("match_engine.<key>") of the break_* keys
   local TITLE = {
     extra_time = 1431712048,       -- break_title_extra_time

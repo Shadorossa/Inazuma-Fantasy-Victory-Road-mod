@@ -1,0 +1,364 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ie1_sonny"` in chain_ie1_sonny_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ie1_sonny"
+game = "VR.Match.Zeus@IE1"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Sonny's Premium Route",
+  es = "Ruta prémium de Sonny",
+  fr = "Route premium de Sonny",
+  de = "Sonnys Premium-Route",
+  it = "Percorso premium di Sonny",
+  pt = "Rota premium de Sonny",
+  ja = "総一郎のプレミアム対戦ルート",
+  zh_hans = "总一郎的高级对战路线",
+  zh_hant = "總一郎的高級對戰路線",
+}
+board = { cols = 6, rows = 4 }
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 3]
+links = ["u01"]
+
+# Upper #1: FF Regional Pick B (wiki: FF Chiku Senbatsu B, level 40-50, Win the match)
+[[add.tile]]
+id = "u01"
+at = [1, 4]
+links = ["u02"]
+team = "VR.Team.FF_Regional_Pick_B"
+level = 40
+drops = {
+  "VR.Technique.Eagle_Buster" = 50,  # «Eagle Buster» (original drop)
+  "VR.Technique.Magic" = 5,  # «Magic» (original drop)
+  "VR.Technique.Sliding_Goal" = 15,  # «Sliding Goal» (a move this team plays)
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Fireball_Knuckle" = 15,  # «Fireball Knuckle» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+}
+
+# Upper #2: The Windies (wiki: The Windies, level 35-45, players only)
+[[add.tile]]
+id = "u02"
+at = [2, 4]
+links = ["u03"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_U02"
+level = 45
+challenge = "VictoryRoadDeluxe.OnlyEarth"  # The Windies (wind) beats earth: a squad of earth only
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Rolling_Kick" = 5,  # «Rolling Kick» (original drop)
+  "VR.Technique.Killer_Blade" = 15,  # «Killer Blade» (a move this team plays)
+  "VR.Technique.Warp_Space" = 15,  # «Warp Space» (a move this team plays)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a move this team plays)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+}
+
+# Upper #3: Benchers 2 (wiki: Benchers 2, level 50-58, Win the match)
+[[add.tile]]
+id = "u03"
+at = [3, 4]
+links = ["u04"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_U03"
+level = 50
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Ghost_Pull" = 5,  # «Ghost Pull» (original drop)
+  "VR.Technique.Dragon_Crash" = 5,  # «Dragon Crash» (original drop)
+  "VR.Technique.Coil_Turn" = 15,  # «Coil Turn» (a move this team plays)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+}
+
+# Upper #4: Baseball All Stars (wiki: Ganso Yakyuubu, level 55-65, Win the match)
+[[add.tile]]
+id = "u04"
+at = [4, 4]
+links = ["u05"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_U04"
+level = 55
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Dynamite_Shot" = 5,  # «Dynamite Shot» (original drop)
+  "VR.Technique.Tornado_Catch" = 15,  # «Tornado Catch» (a move this team plays)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+  "VR.Technique.Comet_Shot" = 15,  # «Comet Shot» (a move this team plays)
+  "VR.Technique.Moonsault" = 15,  # «Moonsault» (a move this team plays)
+}
+
+# Upper #5: FF National Pick B (wiki: FF Zenkoku Senbatsu B, level 60-70, Win the match)
+[[add.tile]]
+id = "u05"
+at = [5, 4]
+links = ["u06"]
+team = "VR.Team.FF_National_Pick_B"
+level = 60
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Majin_The_Hand" = 5,  # «Majin the Hand» (original drop)
+  "VR.Technique.Wood_Chopper" = 15,  # «Wood Chopper» (a move this team plays)
+  "VR.Technique.Infinite_Wall" = 15,  # «Infinite Wall» (a move this team plays)
+  "VR.Technique.Table_Turner" = 15,  # «Table-Turner» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+}
+
+# Upper #6: Glasses (wiki: 〇Megane〇, level 65-75, Win the match)
+[[add.tile]]
+id = "u06"
+at = [6, 4]
+links = ["u07"]
+team = "VR.Team.Glasses_B"
+level = 65
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Inazuma_1" = 5,  # «Inazuma-1» (original drop)
+  "VR.Technique.Fake_Ball" = 15,  # «Fake Ball» (a move this team plays)
+  "VR.Technique.Majin_The_Hand_Forest" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.Shot_Pocket" = 15,  # «Shot Pocket» (a move this team plays)
+  "VR.Technique.Dimensional_Hand" = 15,  # «Dimensional Hand» (a move this team plays)
+}
+
+# Upper #7: The Fires (wiki: The Fires, level 60-72, players only)
+[[add.tile]]
+id = "u07"
+at = [6, 3]
+links = ["u08"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_U07"
+level = 72
+challenge = "VictoryRoadDeluxe.OnlyWood"  # The Fires (fire) beats wood: a squad of wood only
+drops = {
+  "VR.Technique.Fire_Rooster" = 5,  # «Fire Rooster» (original drop)
+  "VR.Technique.Fire_Tornado" = 5,  # «Fire Tornado» (original drop)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+  "VR.Technique.Hawk_Shot" = 15,  # «Hawk Shot» (a move this team plays)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a move this team plays)
+}
+
+# Upper #8: Strange Guys (wiki: Ayashii Yatsura, level 75-83, Win the match)
+[[add.tile]]
+id = "u08"
+at = [6, 2]
+links = ["u09"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_U08"
+level = 75
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Infinite_Wall" = 5,  # «Infinite Wall» (original drop)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a usual drop of the same game)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+}
+
+# Upper #9: Fallen Zeus (wiki: Ura Zeus, level 80-90, Win the match)
+[[add.tile]]
+id = "u09"
+at = [5, 2]
+team = "VR.Team.Fallen_Zeus"
+level = 80
+drops = {
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+}
+
+# Upper: the branch's double chest (wiki clear reward «Gold shield pendant», S-clear reward «Dark Phoenix»)
+[[add.tile]]
+id = "u_chest"
+kind = "chest"
+at = [6, 1]
+rewards_rank_s = [
+  { item = "VR.Technique.Dark_Phoenix" },  # Dark Phoenix (manual)
+]
+
+# Lower #1: FF Regional Pick A (wiki: FF Chiku Senbatsu A, level 35-45, Win the match)
+[[add.tile]]
+id = "l01"
+at = [1, 2]
+links = ["l02", "start"]
+team = "VR.Team.FF_Regional_Pick_A"
+level = 35
+drops = {
+  "VR.Technique.Fake_Bomber" = 50,  # «Fake Bomber» (original drop)
+  "VR.Technique.God_Hand" = 5,  # «God Hand» (original drop)
+  "VR.Technique.Warp_Space" = 15,  # «Warp Space» (a move this team plays)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a move this team plays)
+  "VR.Technique.Shadow_Catch" = 15,  # «Shadow Catch» (a move this team plays)
+}
+
+# Lower #2: The Woods (wiki: The Woods, level 30-40, players only)
+[[add.tile]]
+id = "l02"
+at = [1, 1]
+links = ["l03"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L02"
+level = 40
+challenge = "VictoryRoadDeluxe.OnlyWind"  # The Woods (wood) beats wind: a squad of wind only
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Warp_Space" = 5,  # «Warp Space» (original drop)
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a move this team plays)
+  "VR.Technique.Clone_Shot" = 15,  # «Clone Shot» (a move this team plays)
+  "VR.Technique.Coil_Turn" = 15,  # «Coil Turn» (a move this team plays)
+}
+
+# Lower #3: Benchers 1 (wiki: Benchers 1, level 45-49, Win the match)
+[[add.tile]]
+id = "l03"
+at = [2, 1]
+links = ["l04"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L03"
+level = 45
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Ghost_Pull" = 5,  # «Ghost Pull» (original drop)
+  "VR.Technique.Snake_Shot" = 5,  # «Snake Shot» (original drop)
+  "VR.Technique.Horn_Train" = 15,  # «Horn Train» (a move this team plays)
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Wild_Claw" = 15,  # «Wild Claw» (a move this team plays)
+}
+
+[[add.tile]]
+id = "l04"
+at = [2, 2]
+links = ["l05"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L04"
+level = 50
+drops = {
+  "VR.Technique.Triangle_Z" = 5,  # «Triangle Z» (original drop)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a usual drop of the same game)
+  "VR.Technique.Divine_Arrows" = 15,  # «Divine Arrows» (a usual drop of the same game)
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Dash_Storm" = 15,  # «Dash Storm» (a usual drop of the same game)
+}
+
+# Lower #5: FF National Pick A (wiki: FF Zenkoku Senbatsu A, level 55-65, Win the match)
+[[add.tile]]
+id = "l05"
+at = [2, 3]
+links = ["l06"]
+team = "VR.Team.FF_National_Pick_A"
+level = 55
+drops = {
+  "VR.Technique.Eagle_Buster" = 50,  # «Eagle Buster» (original drop)
+  "VR.Technique.Dragon_Tornado" = 5,  # «Dragon Tornado» (original drop)
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+}
+
+# Lower #6: Benchers 3 (wiki: Benchers 3, level 60-62, Win the match)
+[[add.tile]]
+id = "l06"
+at = [3, 3]
+links = ["l07"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L06"
+level = 60
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Inazuma_Drop" = 5,  # «Inazuma Drop» (original drop)
+  "VR.Technique.Rodeo_Clown" = 15,  # «Rodeo Clown» (a move this team plays)
+  "VR.Technique.Whirlwind_Twister" = 15,  # «Whirlwind Twister» (a move this team plays)
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+}
+
+# Lower #7: The Mountains (wiki: The Mountains, level 55-65, players only)
+[[add.tile]]
+id = "l07"
+at = [4, 3]
+links = ["l08"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L07"
+level = 65
+challenge = "VictoryRoadDeluxe.OnlyFire"  # The Mountains (earth) beats fire: a squad of fire only
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Divine_Stamp" = 30,  # «Divine Stamp» (original drop)
+  "VR.Technique.Triple_Defence" = 5,  # «Triple Defence» (original drop)
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.The_Wall" = 15,  # «The Wall» (a move this team plays)
+}
+
+# Lower #8: Inazuma Town (wiki: Inazuma Towns, level 70-80, Win the match)
+[[add.tile]]
+id = "l08"
+at = [4, 2]
+links = ["l09"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L08"
+level = 70
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Inazuma_Break" = 5,  # «Inazuma Break» (original drop)
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Wood_Chopper" = 15,  # «Wood Chopper» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+}
+
+# Lower #9: Inazuma 08 (wiki: Inazuma '08, level 75-85, Win the match)
+[[add.tile]]
+id = "l09"
+at = [4, 1]
+links = ["l_new2"]
+team = "VictoryRoadDeluxe.Team.IE1_Sonny_L09"
+level = 75
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Ghost_Pull" = 5,  # «Ghost Pull» (original drop)
+  "VR.Technique.The_Phoenix" = 5,  # «The Phoenix» (original drop)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a usual drop of the same game)
+  "VR.Technique.Ultra_Moon" = 15,  # «Ultra Moon» (a usual drop of the same game)
+  "VR.Technique.Flurry_Dash" = 15,  # «Flurry Dash» (a usual drop of the same game)
+}
+
+# Lower: the branch's double chest (wiki clear reward «Gold power pendant», S-clear reward «Dual Smash»)
+[[add.tile]]
+id = "l_chest"
+kind = "chest"
+at = [3, 2]
+links = ["l_new2"]
+rewards_rank_s = [
+  { item = "VR.Technique.Dual_Smash" },  # Dual Smash (manual)
+]
+
+# a new lock before the chest u_chest: opens with a rival of another branch (l09)
+[[add.tile]]
+id = "l_new1"
+kind = "lock"
+at = [5, 1]
+links = ["u09", "u_chest"]
+needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.ie1_sonny_l09": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# a new lock before the chest l_chest: opens with a rival of another branch (u09)
+[[add.tile]]
+id = "l_new2"
+kind = "lock"
+at = [3, 1]
+needs = { previous_rank = "S" }  # was Win = "tm_cro_legend_ie1_09": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)

@@ -18,7 +18,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.BAND = @crc:victoryroaddeluxe_page_band@
   G.BAR = @crc:victoryroaddeluxe_page_stat_bar@
   -- The host's own layer names (host_plate.lua and host_equip.lua).
-  G.H = VictoryRoadDeluxe.PLAYER_PAGE_HOST or {plate = @crc:soccer11_04_formation_chara_status@, status = @crc:soccer11_05_formation_status_base@, graph = 1572892955, radar = 3868632847, pages = true}
+  G.H = VictoryRoadDeluxe.PLAYER_PAGE_HOST or {plate = @crc:soccer11_04_formation_chara_status@, status = @crc:soccer11_05_formation_status_base@, graph = @crc:soccer11_06_formation_status_graph_base@, radar = @crc:soccer11_07_formation_status_graph@, pages = true}
   -- A screen with only the item card (inventory, shops) wraps only the points the card needs.
   local item_only_points = G.H.item_only and {SetupItemPositionIcon = true, ClearItemPositionIcon = true, OnSetupLayer = true,
     OnOpenLayer = true, OnBack = true, FuncOnBack = true, PostStep = true, [G.H.frame_hook or "Step"] = true} or nil
@@ -57,7 +57,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.GRAPH = G.H.graph                    -- the radar base (the 8-axis copy: object redirected on every host)
   G.RADAR = G.H.radar                    -- the radar polygon layer
   G.EXTRA = @crc:cr_soccer11_06_9x_formation_status_graph_extra@   -- the Luck axis label layer
-  G.NUM = 732343773                      -- soccer11_06_p1_formation_status_graph_param_num
+  G.NUM = @crc:soccer11_06_p1_formation_status_graph_param_num@
   G.CHART_NUMBERS = @CHART_NUMBERS@      -- the numbers' style and the Luck axis (player_page_layout.toml [chart_numbers])
   if G.H.pages == false then
     -- The chart is the added layer victoryroaddeluxe_page_chart (placed by G.host_chart).
@@ -65,16 +65,16 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.RETAIL_GRAPH = G.H.graph
     G.EXTRA = @crc:victoryroaddeluxe_page_chart_extra@    -- Suerte's label layer (host copy)
     G.NUM = @crc:victoryroaddeluxe_page_chart_numbers@         -- the chart's 8 numbers (the retail param_num 732343773 stays hidden)
-    G.RETAIL_NUM = 732343773
+    G.RETAIL_NUM = @crc:soccer11_06_p1_formation_status_graph_param_num@
     G.CHART_AT = G.H.chart_at or {1452, 746}  -- the chart's centre on the card (screen; the added layers are unattached)
   end
-  G.N_EXPLAIN = 499981750
-  G.M_PAGE = 2757749471
-  G.M_PORTRAIT = 3562698908
-  G.M_BAND = 2233169001
-  G.M_FLAVOR = 698230623
-  G.M_PARAM = {62066836, 2595897646}
-  G.M_POLY = {3874402962, 2948969189}    -- soccer11_07: _graph01, _parameter_base_icon01
+  G.N_EXPLAIN = @crc:_text_explain01@
+  G.M_PAGE = @crc:_personal_plate01@
+  G.M_PORTRAIT = @crc:_icon_chr_status_base01@
+  G.M_BAND = @crc:_status_chr_plate01@
+  G.M_FLAVOR = @crc:_flavor_plate01@
+  G.M_PARAM = {@crc:_param_plate01@, @crc:_param_plate02@}
+  G.M_POLY = {@crc:_graph01@, @crc:_parameter_base_icon01@}    -- soccer11_07
   G.SLANT = @crc:victoryroaddeluxe_page_slant@
   -- The rarity banner mesh and node of the header layout on the slant copy (the framework's header row), kept out of reach.
   G.SLANT_RARITY, G.SLANT_RARITY_NODE = VRFW.ui_plates.header_row.RARITY.MESH, VRFW.ui_plates.header_row.RARITY.NODE
@@ -98,23 +98,23 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.hostHid = G.hostHid or false         -- the screen hid the plate: no player shown (G.host_subject)
   G.rateInit = {}
   -- Equipamiento (type 0).
-  G.EQUIP = 2994084190                   -- soccer11_08_formation_chara_equip_item
+  G.EQUIP = @crc:soccer11_08_formation_chara_equip_item@
   -- the content band (page copy body, sprite swapped), the bars' sprite, the arrows
-  G.TX_T1101, G.SP_BODY = 3044635609, 228499307
+  G.TX_T1101, G.SP_BODY = VRFW.crc32("#/menu/102_team/team11/team11_01/team11_01.g4tx"), @crc:personal_plate01@
   G.SP_BAND = @crc:victoryroaddeluxe_page_band_body@
   G.BAND_ON = {[9] = true, [5] = true, [0] = true, [1] = true, [2] = true, [3] = true, [6] = true}
   G.STAT_FILL = {"fw", "fw_mf", "df_mf", "gk", "gk_df", "gk_df", "fw_mf", "all"}
   G.N_SIDE, G.N_TOP = @crc:_hp_empty01@, @crc:_gtxt_stamina01@
   G.TAG = @crc:victoryroaddeluxe_page_archetype@
   G.SP_SLANTBOX = @crc:victoryroaddeluxe_page_archetype_box@
-  G.BUILD_GUIDE = 634073741              -- mainmenu01_19_show_common_drop_chara_build_type_guide
+  G.BUILD_GUIDE = @crc:mainmenu01_19_show_common_drop_chara_build_type_guide@
   -- over the transfer office (its own model and description) none of ours
   G.SHOP_MENU = @crc:shop_menu@               -- shop_menu
-  G.SKILL, G.SKILL_BLANK = @crc:soccer11_09_formation_chara_skill@, 3216046680                  -- soccer11_09 (+ _p1 blank) x 6
-  G.SLOT_NODES = {1833019645, 4098423111, 2203044305}
+  G.SKILL, G.SKILL_BLANK = @crc:soccer11_09_formation_chara_skill@, @crc:soccer11_09_p1_formation_chara_skill_blank@                  -- soccer11_09 (+ _p1 blank) x 6
+  G.SLOT_NODES = {@crc:_pos_slot01@, @crc:_pos_slot02@, @crc:_pos_slot03@}
   G.SLOT_RETAIL = {{-18, -79}, {-18, -203}, {-18, -327}}
-  G.SK_HIDE_MESH = {4282364172, @crc:_icon_sp_sub_dmy01@, @crc:_gtxt_cmd_armed01@, @crc:_sp_list_focus01@}
-  G.SK_HIDE_NODE = {@crc:_pos_at01@, 2244819350}
+  G.SK_HIDE_MESH = {@crc:_cmd_base_sp01@, @crc:_icon_sp_sub_dmy01@, @crc:_gtxt_cmd_armed01@, @crc:_sp_list_focus01@}
+  G.SK_HIDE_NODE = {@crc:_pos_at01@, @crc:_pos_lock01@}
   G.SK_TEXT = @crc:_text_sp01@
   G.FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@
   G.SP_FRAME = @crc:hp_base01@
@@ -1061,10 +1061,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   if G.H.pages then
     function G.dock_offset(l, i)
-      local OFS, DEF = 902337421, @crc:Default@       -- offset01, Default
-      local id = Cmd(1352645570, l, OFS, i)
+      local OFS, DEF = @crc:offset01@, @crc:Default@
+      local id = Cmd(VRFW.commands.ANIME_INDEX, l, OFS, i)
       if Cmd(@crc:CMND_IS_END_ANIME@, l, id, DEF, 0, i) ~= true then   -- CMND_IS_END_ANIME of the state-0 clip
-        Cmd(1380315136, l, i, OFS, 0, DEF)
+        Cmd(VRFW.commands.PLAY_ANIME_ON_TRACK, l, i, OFS, 0, DEF)
         Cmd(@crc:CMND_STOP_ANIME@, l, id, DEF, i)                      -- CMND_STOP_ANIME
       end
       Cmd(@crc:CMND_PLAY_ANIME_TYPE@, l, i, OFS, 2, DEF)                   -- CMND_PLAY_ANIME_TYPE offset01 state 2

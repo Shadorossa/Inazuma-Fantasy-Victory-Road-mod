@@ -6,12 +6,6 @@ type = "VRFW.Game.Code"
 name = "VictoryRoadDeluxe.OpenSkillTelop"
 game = "Technique.OpenSkillTelop"
 
-# [g_gameRoot] + Game.RootSkillTable = the skill table SkillInfoFind takes.
-[[VRFW.Global]]
-name = "VictoryRoadDeluxe.skill_table"
-base = "game_root"
-chain = ["Game.RootSkillTable"]
-
 # [g_gameRoot] + Game.RootMatch = the match info (MatchInfo.UserTeam is the user's side).
 [[VRFW.Global]]
 name = "VictoryRoadDeluxe.match_info"
@@ -56,19 +50,27 @@ name = "CMND_VICTORYROADDELUXE_HISSATSU_USES"  # (chara, move) -> uses, grade, u
 handler = "VictoryRoadDeluxe.HissatsuLevels.Uses"
 
 [[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_POWER"  # (chara, move[, power]) -> answer, chosen power (0 = none), at the last grade, choices "40;50;…", their tension squares "1;1;…", the chosen power and the choices as they play for him at the last grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.Power"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_POWERS"  # (chara[, powers "MOVE=N;…"]) -> true, chosen powers "MOVE=N;…" | false, reason
+handler = "VictoryRoadDeluxe.HissatsuLevels.Powers"
+
+[[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_HISSATSU_BANNER"  # (move) -> pending, grade: the level-up banner of a move, taken once
 handler = "VictoryRoadDeluxe.HissatsuLevels.Banner"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS"  # () -> raise item, last grade item, last grade by use, last grade
-handler = "VictoryRoadDeluxe.HissatsuLevels.Items"
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LAST_GRADE"  # (move) -> the last grade of the move, 0 = it has none
+handler = "VictoryRoadDeluxe.HissatsuLevels.LastGrade"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade, items it takes, the move's uses
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, apply) -> result, old grade, new grade, the item, how many it takes, the move's uses
 handler = "VictoryRoadDeluxe.HissatsuLevels.UseItem"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade[, uses]) -> result, new grade, items it takes: what the item does to a move at that grade with those uses (none: the grade's threshold)
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (move, grade[, uses]) -> result, new grade, the item, how many it takes: what takes the move from that grade with those uses (none: the grade's) to the next one
 handler = "VictoryRoadDeluxe.HissatsuLevels.ItemAt"
 
 [[VRFW.Command]]
@@ -76,12 +78,12 @@ name = "CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR"  # (grade) -> r, g, b 0..25
 handler = "VictoryRoadDeluxe.HissatsuLevels.GradeColor"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level 0..5 (the grade), kind, value, text, shown, item, cost } }
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level (the grade, from 1), item, cost, texts } }
 handler = "VictoryRoadDeluxe.HissatsuLevels.LevelEffects"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MOVE_RECAST"  # (move[, chara]) -> recast in seconds, 0 = none: base (skill_config recastTime), or at the player's stored grade
-handler = "VictoryRoadDeluxe.HissatsuLevels.MoveRecast"
+name = "CMND_VICTORYROADDELUXE_MOVE_VALUES"  # (move[, chara]) -> recast in seconds (0 = none), TP cost: at its first grade, or at the player's stored grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.MoveValues"
 
 [[VRFW.CommandFilter]]
 name = "VictoryRoadDeluxe.SetSkillGrade"

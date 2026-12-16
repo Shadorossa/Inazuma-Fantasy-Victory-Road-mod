@@ -15,7 +15,7 @@ do
     X.manual = true
     local BACKGROUND = VRFW.name_ids.mainmenu90_00_background     -- the hub's background layer (its open end: the retail flag2, the hub is open)
     local HUB = VRFW.name_ids.soccer_top_menu
-    local SUSPEND_MENU, RESUME_MENU = 369172623, 66378409   -- these suspend and resume the menu: its layers stop and start drawing, and its coroutines keep running.
+    local SUSPEND_MENU, RESUME_MENU = VRFW.commands.MENU_SUSPEND, VRFW.commands.MENU_RESUME   -- these suspend and resume the menu: its layers stop and start drawing, and its coroutines keep running.
     local TO_LIST = { MoveToVsCpuMenuCoroutine = true, OpenList = true }   -- routes that end in OpenList(true)
     local route_name, hub_suspended, list_opened = nil, false, false
 

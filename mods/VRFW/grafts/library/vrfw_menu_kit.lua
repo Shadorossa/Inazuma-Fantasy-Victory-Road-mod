@@ -120,11 +120,11 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
-  local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, @crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@
+  local LEFT, CLICK = @crc:CMD_VRFW_MOUSE_LEFT@, @crc:CMD_ENTER_CLICK@
+  local W_UP, W_DOWN = @crc:CMD_VRFW_WHEEL_UP@, @crc:CMD_VRFW_WHEEL_DOWN@
+  local NAV = {@crc:CMD_UP@, @crc:CMD_DOWN@, @crc:CMD_LEFT@, @crc:CMD_RIGHT@}
+  local CTRLS = {CTRL, @crc:MENU_CTRL_WITH_ANALOG_MOVE_FOCUS@ --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
@@ -447,7 +447,7 @@ VRFW.chara_model = VRFW.chara_model or {}
 VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   opts = opts or {}
   local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false, ready = false,
-    SHADOW = opts.shadow or 858725131 --[[mainmenu01_08_chara_3d_shadow]], POSE = opts.pose or 2328706751,
+    SHADOW = opts.shadow or @crc:mainmenu01_08_chara_3d_shadow@, POSE = opts.pose or 2328706751,
     SETTLE = opts.settle or 2, MIN = opts.min or 6, MAX = opts.max or 120, SLOT = opts.slot or 0}
   M.KEY = opts.key or M.SLOT
   local FREE_FRAMES = opts.free_frames or 2
@@ -475,16 +475,16 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
     end
   end
   local function Visible(on)
-    local h = MC(3895705890, layer, 0, M.SLOT)
+    local h = MC(VRFW.commands.MODEL_HANDLE, layer, 0, M.SLOT)
     if type(h) == "number" and h ~= 0 then
-      pcall(funcLuaCommand, 1890282463, h, on)
+      pcall(funcLuaCommand, VRFW.commands.MODEL_VISIBLE, h, on)
     end
   end
   local function Ready()
-    return MC(1583438030, layer, 0, M.SLOT) == true
+    return MC(VRFW.commands.MODEL_COMPLETE, layer, 0, M.SLOT) == true
   end
   local function Loading(chara)
-    local ok, l = pcall(funcLuaCommand, 2475005551, chara)
+    local ok, l = pcall(funcLuaCommand, VRFW.commands.MODEL_LOADING, chara)
     return ok and l == true
   end
   local function BuildDone()
@@ -492,7 +492,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   end
   -- Returns the character's body type, as retail shop_menu_buy passes it to SetupCharaModel.
   local function BodyType(chara)
-    local ok, has, v = pcall(funcLuaCommand, 4060384944 --[[CMND_GET_CHARA_INFO]], chara, 3, 0)
+    local ok, has, v = pcall(funcLuaCommand, @crc:CMND_GET_CHARA_INFO@, chara, 3, 0)
     if ok and has == true and type(v) == "number" then
       return v
     end
@@ -509,13 +509,13 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   end
   local function Setup(chara, pid, motion, n, uniform, flags, model)
     Entry(model or 0)
-    MC(59611540, layer, 0, chara, M.SLOT)
-    MC(186863317 --[[CMND_SET_SCN_CHARA_REGIST_TYPE]], layer, 0, 4, M.SLOT)
-    MC(3290636356, layer, 0, uniform, motion, flags, M.SLOT)
-    MC(4219344099 --[[CMND_SET_CHARA_MODEL_SHADOW?]], layer, 0, M.SHADOW, M.SLOT, M.SLOT)
-    MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
+    MC(VRFW.commands.SET_MODEL_CHARA, layer, 0, chara, M.SLOT)
+    MC(@crc:CMND_SET_SCN_CHARA_REGIST_TYPE@, layer, 0, 4, M.SLOT)
+    MC(VRFW.commands.MODEL_KIT, layer, 0, uniform, motion, flags, M.SLOT)
+    MC(@crc:CMND_SET_CHARA_MODEL_SHADOW@, layer, 0, M.SHADOW, M.SLOT, M.SLOT)
+    MC(@crc:CMND_CHARA_MODEL_CHANGE@, layer, 0, 0, 9, M.SLOT, M.KEY)
     if opts.bodies ~= nil and opts.bodies[n] then   -- only a body type the pose lists (see CRASH GUARD above)
-      MC(2450020144, layer, 0, M.POSE, n, M.SLOT)
+      MC(VRFW.commands.MODEL_POSE, layer, 0, M.POSE, n, M.SLOT)
     end
   end
   local function BuildStep()
@@ -569,7 +569,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       Visible(false)
       return
     end
-    local h = MC(3895705890, layer, 0, M.SLOT)
+    local h = MC(VRFW.commands.MODEL_HANDLE, layer, 0, M.SLOT)
     if type(h) ~= "number" or h == 0 then
       h = nil
     end
@@ -676,9 +676,9 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   local function Free()
     Visible(false)
     Entry(0)
-    MC(59611540, layer, 0, 0, M.SLOT)
+    MC(VRFW.commands.SET_MODEL_CHARA, layer, 0, 0, M.SLOT)
     -- Clears the slot's own model key.
-    MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
+    MC(@crc:CMND_CHARA_MODEL_CHANGE@, layer, 0, 0, 9, M.SLOT, M.KEY)
     Log("released", M.pid)
     M.pid, M.chara, M.build, M.release_wanted, M.ready = nil, nil, nil, false, false
     M.free_frames = FREE_FRAMES
@@ -719,14 +719,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       end
       return
     end
-    local ok, chara = pcall(funcLuaCommand, 347353059 --[[chara of chara_param]], pid)
+    local ok, chara = pcall(funcLuaCommand, VRFW.commands.PARAM_TO_CHARA, pid)
     if not ok or type(chara) ~= "number" or chara == 0 then
       Log("none", pid)
       M.hide()
       return
     end
     local motion = 1
-    local ok2, has, v = pcall(funcLuaCommand, 4060384944 --[[CMND_GET_CHARA_INFO]], pid, 21)
+    local ok2, has, v = pcall(funcLuaCommand, @crc:CMND_GET_CHARA_INFO@, pid, 21)
     if ok2 and has == true and type(v) == "number" and v ~= 0 then
       motion = v
     end

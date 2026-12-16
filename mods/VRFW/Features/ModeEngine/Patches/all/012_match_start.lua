@@ -16,7 +16,7 @@ do
     MSG_BUSY = 898725220,      -- a message window is up
     IS_SCENE_ROOT = VRFW.commands.IS_SCENE_ROOT,
     EXISTS = VRFW.commands.IS_EXIST_MENU_OBJECT,       -- CMND_IS_EXIST_MENU_OBJECT (funcLuaMenuCommand)
-    SETTLED = 3050482496,      -- (funcLuaMenuCommand) no menu is opening / closing
+    SETTLED = VRFW.commands.MENUS_SETTLED,      -- (funcLuaMenuCommand) no menu is opening / closing
     FADE_BUSY = 2736534827,    -- a fade is running
     SCENE_END_WAIT = VRFW.commands.SCENE_END_WAIT,
     VS_SET = VRFW.commands.GET_VS_USE_TEAM_SET,       -- CMND_GET_VS_USE_TEAM_SET -> the active match team's set

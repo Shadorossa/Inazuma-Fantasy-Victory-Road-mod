@@ -80,7 +80,7 @@ local function train(card, pos, level, wanted, known)
   if not wanted then return nil, "no stats for the position" end
   local base, bonus = known or base_of(card, level), Rules.zeros()
   local c = Rules.context({ rule = "trade", floor_percent = rules.floor_percent, max_value = rules.max_value, pairs = rules.pairs },
-    pos, base, bonus, Rules.free_points(rules, card, level, pos, base))
+    pos, base, bonus, Rules.free_points(rules, card, level, base))
   local d = Rules.zeros()
   if s.useful_floor > 0 then
     local useless = s.useless[pos] or {}

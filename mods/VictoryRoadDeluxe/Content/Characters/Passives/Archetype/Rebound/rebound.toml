@@ -1,0 +1,48 @@
+type = "VRFW.Character.Archetype"
+# «Rebote»: the team that shoots again after a save.
+
+[[add]]
+id = "Rebound"
+label = {
+  en = "Rebound",
+  es = "Rebote",
+  fr = "Rebond",
+  de = "Abpraller",
+  it = "Rimbalzo",
+  pt = "Rebote",
+  ja = "リバウンド",
+  zh_hans = "补射",
+  zh_hant = "補射",
+}
+description = {
+  en = "A save is not the end: shoot, go for the loose ball\nand shoot again before they recover.",
+  es = "Una parada no es el final: tira, ve a por el rechace\ny vuelve a tirar antes de que se recuperen.",
+  fr = "Un arrêt n'est pas la fin : tirez, suivez le ballon\net tirez encore avant qu'ils ne se replacent.",
+  de = "Eine Parade ist nicht das Ende: Schieß, hol den Abpraller\nund schieß erneut, bevor sie sich sammeln.",
+  it = "Una parata non è la fine: tira, vai sulla respinta\ne tira ancora prima che si riprendano.",
+  pt = "Uma defesa não é o fim: chute, vá no rebote\ne chute de novo antes que se recuperem.",
+  ja = "止められても終わらないチーム。\nこぼれ球をひろい、立てなおされる前にもう一度打とう。",
+  zh_hans = "被扑出也不放弃的队伍。\n抢下反弹球，趁对手未回位再次射门。",
+  zh_hant = "被撲出也不放棄的隊伍。\n搶下反彈球，趁對手未回位再次射門。",
+}
+up = { charge = "+1", on = { event = "VR.Event.Save", by = "rival" } }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 20 } }
+per_level = { shot_power = "+5%", on = { event = "VR.Event.Save", by = "rival" }, stack = { max = 1, seconds = 10 }, to = "team" }
+
+[add.passive.Speed]
+effects = { move_speed = "+8%", on = { event = "VR.Event.Save", by = "rival" }, stack = { max = 1, seconds = 10 } }
+icon = "icon_teambuff30"
+
+[add.passive.Cheap_Shot]
+effects = { tension_cost = { value = "-12%", kind = "shot" }, on = { event = "VR.Event.Save", by = "rival" }, stack = { max = 1, seconds = 10 } }
+icon = "icon_teambuff38"
+
+[add.passive.Forwards_Focus]
+effects = { focus_value = "+1.5%", per = { archetype = "VictoryRoadDeluxe.Archetype.Rebound" }, to = "fw" }
+icon = "icon_teambuff30"
+max_percent = 30
+
+# the rebound hits for one second more
+[add.passive.Long_Rebound]
+effects = { rival_rebound_time = "+1" }
+icon = "icon_teambuff30"

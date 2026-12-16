@@ -41,36 +41,18 @@ local function read_pairs(list)
   return out
 end
 
-local FIT_KEYS = { "intercept", "slope", "scale", "lo", "hi" }
-
--- Returns the [config.training.freedom] rule of the cards without own stats for every position of `pairs_of`:
--- { reference_scale, growth, positions = { [code] = fit } }, or nil and the reason.
-local function read_freedom(list, curve, pairs_of)
+-- Returns the [config.training.freedom] rule { base, best, share, growth = growth type value }, or nil and the reason.
+local function read_freedom(list, curve)
   if type(list) ~= "table" then return nil, "[config.training.freedom] is missing" end
-  local source_level = list.source_level
-  if type(source_level) ~= "number" or source_level < 1 then
-    return nil, string.format("[config.training.freedom] source_level = %s is not a level", tostring(source_level))
-  end
-  local growth
-  for value, g in pairs(curve.growth) do
-    if g.name == list.growth then growth = value end
-  end
-  if growth == nil then
-    return nil, string.format("[config.training.freedom] growth = %s is not a growth type of the stat curve", tostring(list.growth))
-  end
-  local positions = {}
-  for code in pairs(pairs_of) do
-    local name = VRFW.rivals.POSITION_KEY[code]
-    local fit = list[name]
-    if type(fit) ~= "table" then return nil, string.format("[config.training.freedom] %s is missing", tostring(name)) end
-    for _, key in ipairs(FIT_KEYS) do
-      if type(fit[key]) ~= "number" then
-        return nil, string.format("[config.training.freedom] %s.%s = %s is not a number", name, key, tostring(fit[key]))
-      end
+  for _, key in ipairs({ "base", "best", "share" }) do
+    if type(list[key]) ~= "number" or list[key] < 0 then
+      return nil, string.format("[config.training.freedom] %s = %s is not a number from 0 up", key, tostring(list[key]))
     end
-    positions[code] = fit
   end
-  return { reference_scale = curve.reference / source_level, growth = growth, positions = positions }
+  for value, g in pairs(curve.growth) do
+    if g.name == list.growth then return { base = list.base, best = list.best, share = list.share, growth = value } end
+  end
+  return nil, string.format("[config.training.freedom] growth = %s is not a growth type of the stat curve", tostring(list.growth))
 end
 
 --- The training rules of the mod's options.toml [config.training], or nil and the reason the training stays off.
@@ -91,33 +73,30 @@ function M.read_config()
   end
   local pairs_of, why = read_pairs(VRFW.config("training.pairs"))
   if not pairs_of then return nil, why end
-  local freedom, why_freedom = read_freedom(VRFW.config("training.freedom"), curve, pairs_of)
+  local freedom, why_freedom = read_freedom(VRFW.config("training.freedom"), curve)
   if not freedom then return nil, why_freedom end
   return { rule = rule, floor_percent = math.floor(floor_percent), max_value = math.floor(max_value), pairs = pairs_of,
     freedom = freedom }
 end
 
--- the total of the untrained values `base` (speed left out)
-local function base_total(base)
+-- the total a freedom is measured on: the game's seven stats (kick through agility) of `values`
+local function game_total(values)
   local sum = 0
-  for i = 0, M.COUNT - 1 do
-    if i ~= M.SPEED then sum = sum + (base[i] or 0) end
-  end
+  for i = 0, INDEX.agility do sum = sum + (values[i] or 0) end
   return sum
 end
 
---- The free points (the Freedom) of card `card` at `level`: his own freedom on the stat curve; a card without own stats
---- or whose freedom is 0 or not declared takes the [config.training.freedom] fit of his position code `pos` on his
---- untrained values `base`.
-function M.free_points(rules, card, level, pos, base)
+--- The free points (the Freedom) of card `card` at `level`: the freedom written in his file, else the rule of
+--- [config.training.freedom]: `base` and, of every point his seven stats are under the `best` player's, the part `share`,
+--- both at the reference level and then on the stat curve. The stats are the ones of his file; a card without own stats
+--- (the avatar) has his untrained values `base` at `level`, brought back to the reference level.
+function M.free_points(rules, card, level, base)
   local own = Stats.freedom(card, level)
   if own then return own end
-  -- read_freedom checked a fit for every position the pairs have and the growth type, so both are there
-  local f, fit = rules.freedom, rules.freedom.positions[pos]
-  local factor = Stats.level_factor(level, f.growth)
-  local source = fit.intercept + fit.slope * base_total(base) / factor * fit.scale
-  source = math.min(math.max(source, fit.lo), fit.hi)
-  return math.max(0, math.floor(source * f.reference_scale * factor + 0.5))
+  local f, stats = rules.freedom, Stats.card(card)
+  local factor = Stats.level_factor(level, stats and stats.growth or f.growth)
+  local total = stats and game_total(stats.values) or game_total(base) / factor
+  return math.floor(math.floor(f.base + math.max(f.best - total, 0) * f.share) * factor + 0.5)
 end
 
 --- Reads the own stats of every card once (VRFW.character.stats keeps them between starts): call it at script load.
@@ -362,7 +341,7 @@ end
 local U32_SPAN = 4294967296
 
 --- The print of every rule a trained player's capacity comes from: the training config of `rules` (rule, floor,
---- max_value, the Freedom fit; the pairs only move points), the stat curve with the level cap, and every card's own
+--- max_value, the Freedom rule; the pairs only move points), the stat curve with the level cap, and every card's own
 --- stats (freedom, growth, values). The same rules give the same print at every start; it walks
 --- every card, so it is made once per change of the mods' files or options (M.rules_print).
 function M.capacity_print(rules)

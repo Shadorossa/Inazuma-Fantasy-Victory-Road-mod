@@ -127,13 +127,14 @@ local function card_of_base(params, shown_rarity)
   return out
 end
 
--- { [series id] = { page, order, icon, icon_off } } of the series the mods declare (VRFW.Series, docs/framework/series.md):
--- the bar page and the order of each one's tab, its bank tab icons ("" = none)
+-- { [series id] = { page, order, icon, icon_off, shown } } of the series the mods declare (VRFW.Series,
+-- docs/framework/series.md): the bar page and the order of each one's tab, its bank tab icons ("" = none), and whether
+-- the album shows it (`[tabs] album`)
 local function declared_tabs(declared_series)
   local out = {}
   for _, d in ipairs(declared_series) do
     out[u32(d.series)] = { page = int(d.page) or GAME_PAGE, order = int(d.order) or GAME_ORDER,
-                           icon = d.icon ~= "" and d.icon or nil, icon_off = d.icon_off ~= "" and d.icon_off or nil }
+                           icon = d.icon ~= "" and d.icon or nil, icon_off = d.icon_off ~= "" and d.icon_off or nil, shown = d.tabs.album }
   end
   return out
 end
@@ -532,7 +533,9 @@ local function build()
   end
   local series = {}
   for si, s in ipairs(cat.series) do
-    if team_series[s.id] then
+    if tabs[s.id] and not tabs[s.id].shown then
+      -- a declared series the album shows no tab of
+    elseif team_series[s.id] then
       local list, groups = team_series_tab(si, s, team_series[s.id])
       if #list > 0 then
         local tab = tabs[s.id] or game_tab[s.ty or 0] or {}

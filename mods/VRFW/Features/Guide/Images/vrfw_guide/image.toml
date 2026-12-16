@@ -1,0 +1,158 @@
+type = "VRFW.Image"
+
+# The pictures of the new-player guide's window (docs/framework/guide.md; roles: Features/Guide/Menus/guide_art.toml).
+# The talk box is drawn from the game's own tutorial talk window (win20_14) at build time; the name plate, the two
+# buttons, the arrow, the golden frame (four corners, four stretched edges) and the two black triangles round a slanted
+# hole are the sheet vrfw_guide_shapes.png. The slanted frame round a title button is that button's own shape.
+atlas = "#/menu/220_img/vrfw_guide/vrfw_guide.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "vrfw_guide_box"
+size = [1920, 292]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_talk"
+size = [1920, 292]
+recipe = "talk"
+
+[[VRFW.ImageTexture]]
+id = "vrfw_guide_shapes"
+png = "vrfw_guide_shapes.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_name"
+size = [352, 72]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_button_on"
+y = 76
+size = [596, 88]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_button"
+y = 168
+size = [596, 88]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_arrow"
+x = 356
+size = [40, 24]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_tl"
+x = 600
+size = [48, 48]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_tr"
+x = 652
+size = [48, 48]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_bl"
+x = 704
+size = [48, 48]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_br"
+x = 756
+size = [48, 48]
+
+# the edges take the inside of their piece: a stretched sprite blends with what lies past its ends, which faded the frame
+# beside its corners
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_t"
+x = 602
+y = 52
+size = [4, 48]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_b"
+x = 614
+y = 52
+size = [4, 48]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_l"
+x = 624
+y = 54
+size = [48, 4]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_r"
+x = 676
+y = 54
+size = [48, 4]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_shade_tl"
+x = 884
+size = [40, 144]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_shade_br"
+x = 928
+size = [40, 144]
+
+# The slanted frame: the retail title button plate btn_base01_off (title00_07, 392 x 160) cut to its shape (alpha
+# >= 128: x 2..388, rows 1..157), outlined in the frame's gold with a halo. 387 x 157 + 21 px of halo on every side.
+# The guide draws it in three pieces at one scale (vrfw_guide_menu.lua SlantedFrame; [config.guide] slanted_*): the
+# two 112 px side caps hold the slanted lines, the middle column only the top and bottom lines and is stretched.
+[[VRFW.ImageTexture]]
+id = "vrfw_guide_slant"
+size = [429, 199]
+recipe = "slant_frame"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_slant_l"
+size = [112, 199]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_slant_m"
+x = 200
+size = [8, 199]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_guide_frame_slant_r"
+x = 317
+size = [112, 199]
+
+[[VRFW.ImageRecipe]]
+id = "button_shape"
+game = "dx11/menu/50_title/title00/title00_07/title00_07.g4tx"
+texture = "btn_base01_off"
+ops = [{ op = "crop", box = [2, 1, 389, 158] }]
+
+[[VRFW.ImageRecipe]]
+id = "slant_frame"
+from = "button_shape"
+ops = [{ op = "fill", rgb = [255, 204, 61] }, { op = "outline", width = 6, rgb = [255, 204, 61], hollow = true }, { op = "glow", radius = 21, rgb = [255, 204, 61], strength = 0.45 }]
+
+[[VRFW.ImageRecipe]]
+id = "band"
+game = "dx11/menu/10_win/win20/win20_14/win20_14.g4tx"
+sprite = "tuto_b_eve_bg01_d"
+ops = [{ op = "resize", size = [1920, 288] }, { op = "fade", factor = 0.98 }]
+
+[[VRFW.ImageRecipe]]
+id = "line"
+game = "dx11/menu/10_win/win20/win20_14/win20_14.g4tx"
+sprite = "tuto_b_eve_line02"
+ops = [{ op = "resize", size = [1920, 21] }]
+
+[[VRFW.ImageRecipe]]
+id = "hexagons_left"
+game = "dx11/menu/10_win/win20/win20_14/win20_14.g4tx"
+sprite = "tuto_b_eve_hex02_l"
+ops = [{ op = "resize", size = [930, 668] }, { op = "crop", box = [0, 380, 930, 668] }, { op = "fade", factor = 0.8 }]
+
+[[VRFW.ImageRecipe]]
+id = "hexagons_right"
+game = "dx11/menu/10_win/win20/win20_14/win20_14.g4tx"
+sprite = "tuto_b_eve_hex01_r"
+ops = [{ op = "resize", size = [604, 668] }, { op = "crop", box = [0, 380, 604, 668] }, { op = "fade", factor = 0.8 }]
+
+[[VRFW.ImageRecipe]]
+id = "talk"
+canvas = [1920, 292]
+ops = [{ op = "paste", image = "band", at = [0, 4] }, { op = "paste", image = "hexagons_left", at = [0, 4] }, { op = "paste", image = "hexagons_right", at = [1330, 4] }, { op = "paste", image = "line", at = [0, 0] }]

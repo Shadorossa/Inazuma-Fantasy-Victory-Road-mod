@@ -191,8 +191,9 @@ local function slot_doc()
   return doc, slot, first
 end
 
--- The VRFW.State key of the team set in use (the one a lineup shows, else the one a team list shows, else the active
--- one; -1 = none) and the signal of a roster write, sent when it changes (Features/Docks/Code/team_loadout.toml).
+-- The VRFW.State key of the team set in use (the one a lineup shows or a mode holds, else the one a team list shows,
+-- else the game's active one; -1 = none) and the signal of a roster write, sent when it changes
+-- (Features/Docks/Code/team_loadout.toml).
 local WORN_SET_STATE, ROSTER_SIGNAL = "VRFW.team_loadout.worn_set", "VRFW.team_roster"
 local published = nil   -- "set:members" last published
 
@@ -207,32 +208,6 @@ local SHOWN_FEED = "VRFW.team_loadout_shown"
 -- a card's later appearances play under handles of their own (shadow records, docs/framework/shadow-records.md) that a
 -- card id cannot name, so STATE answers the handles the menu passed while the worn team is the same.
 local HANDLES = {}
-
--- The team set a team list shows on the active slot; nil when none, or while a lineup shows a team (the worn one wins).
-local function viewed_set()
-  local ok, slot = pcall(VRFW.slots.active)
-  if not ok or SHOWN[slot] ~= nil then
-    return nil
-  end
-  return VIEWED[slot]
-end
-
--- Publishes the team set in use (a team list's shown set, else the worn team set of document `doc`, nil = none) and
--- signals a roster write when it or the worn members changed.
-local function publish_worn(doc)
-  local a = doc ~= nil and doc.active or nil
-  local set = viewed_set()
-  if set == nil then
-    set = a ~= nil and integer(a.set) or -1
-  end
-  local now = tostring(set) .. ":" .. table.concat(a ~= nil and a.members or {}, ",")
-  if now == published then return end
-  published = now
-  local ok, e = pcall(VRFW.state.set, WORN_SET_STATE, set)
-  if not ok then warn("worn team set not published: " .. tostring(e)) end
-  local sent, serr = pcall(VRFW.signal, ROSTER_SIGNAL)
-  if not sent then warn("signal " .. ROSTER_SIGNAL .. " not sent: " .. tostring(serr)) end
-end
 
 -- The documents changed since the game last saved ({ [slot] = { doc, what } }): a change only marks its slot's document;
 -- the document is encoded and staged once, with the game's save (save:before) or before a reset that keeps the game.
@@ -249,7 +224,36 @@ local function write(doc, slot, what)
   return ok
 end
 
+-- The set each card plays now, handed to the framework's miximax run time (op `worn`, docs/framework/build-store.md §5):
+-- a fusion runs only while its base plays the set that holds it. The worn team's members play their team slots'
+-- builds; a card a menu dresses in a build (TL.set_wear, CMND_VRFW_PLAYER_SET_WEAR) plays that one meanwhile. Memory
+-- only: [charaStHdl] = build slot.
+local WEAR = {}
+local worn_sent = nil   -- the list handed over last, as text
+
+local function publish_sets()
+  local list = {}
+  for _, r in ipairs(TeamLoadout.WornSets()) do
+    local h, set = u32(r[1]), tonumber(r[3]) or 0
+    if WEAR[h] == nil and set > 0 then list[#list + 1] = { h, set } end
+  end
+  for h, slot in pairs(WEAR) do list[#list + 1] = { h, slot } end
+  table.sort(list, function(a, b) return a[1] < b[1] end)
+  local parts = {}
+  for i, e in ipairs(list) do parts[i] = e[1] .. ":" .. e[2] end
+  local text = table.concat(parts, ",")
+  if text == worn_sent then return end
+  -- an empty Lua table reaches the framework as an object, not a list: handle 0 stands for none (never kept)
+  local ok, kept = pcall(VRFW.miximax.call, { op = "worn", sets = #list > 0 and list or { { 0, 0 } } })
+  if not ok or kept == nil then
+    warn(string.format("the sets the cards play did not reach the miximax run time (%s)", tostring(kept)))
+    return
+  end
+  worn_sent = text
+end
+
 local function save(doc, slot, what)
+  publish_sets()
   if not VRFW.save.doc.ready() then
     return write(doc, slot, what)
   end
@@ -296,6 +300,45 @@ local function members_of(set, team)
     out[#out + 1] = hex(m.handle)
   end
   return out
+end
+
+-- The game's active team set (the party's vsUseTeamSet: the team set a match of the active team plays); nil when the
+-- party is not readable.
+local function game_active_set()
+  local okp, party = pcall(VRFW.game.global, PARTY)
+  if not okp or party == nil then
+    return nil
+  end
+  local ok, set = pcall(VRFW.squads.active, party)
+  set = ok and integer(set) or nil
+  return (set ~= nil and set >= 0) and set or nil
+end
+
+-- The team set in use on the active slot: the one a lineup shows or a mode holds (TL.play: a Battle Bay or free match
+-- tile), else the one a team list shows, else the game's active team set; -1 = none. Never only the store's active
+-- team: that one is written by the menus that sync builds, and a slot whose menus never did (no build field, a load
+-- with no team switch) played with no team set in use (install146: worn_set -1 all session, the kit designs and
+-- combinations reached no player in the lineup or the match).
+local function set_in_use()
+  local ok, slot = pcall(VRFW.slots.active)
+  local set = ok and (SHOWN[slot] or VIEWED[slot]) or nil
+  return set or game_active_set() or -1
+end
+
+-- Publishes the team set in use ([`set_in_use`]) and signals a roster write when it or its members changed. `doc` is
+-- the slot's document (nil when not readable): its active team names the members while it is the set in use.
+local function publish_worn(doc)
+  local a = doc ~= nil and doc.active or nil
+  local set = set_in_use()
+  local members = (a ~= nil and integer(a.set) == set) and a.members or members_of(set) or {}
+  local now = tostring(set) .. ":" .. table.concat(members, ",")
+  if now == published then return end
+  published = now
+  local ok, e = pcall(VRFW.state.set, WORN_SET_STATE, set)
+  if not ok then warn("worn team set not published: " .. tostring(e)) end
+  local sent, serr = pcall(VRFW.signal, ROSTER_SIGNAL)
+  if not sent then warn("signal " .. ROSTER_SIGNAL .. " not sent: " .. tostring(serr)) end
+  publish_sets()
 end
 
 -- The mods' rewriters of their texts in the store ([[VRFW.TeamLoadout.Field]]), read once: { { mod, field, rewrite, library } }.
@@ -434,8 +477,7 @@ function TeamLoadout.Show(set, held)
   SHOWN[slot] = n >= 0 and n or nil
   HELD[slot] = SHOWN[slot] ~= nil and held == true or nil
   VRFW.menu_feed.set(SHOWN_FEED, { SHOWN[slot] or -1 })
-  -- a lineup let its team go over a team list: the list's team set is the one in use again at once
-  if was ~= nil and SHOWN[slot] == nil and VIEWED[slot] ~= nil then
+  if was ~= SHOWN[slot] then
     publish_worn(slot_doc())
   end
   return true
@@ -450,6 +492,13 @@ function TeamLoadout.View(set)
     return false
   end
   VIEWED[slot] = n >= 0 and n or nil
+  publish_worn(slot_doc())
+  return true
+end
+
+-- CMND_VRFW_TEAM_LOADOUT_PUBLISH () -> true: the team set in use read again (the menus send it when the game's active
+-- team set may have changed: CMND_SET_VS_USE_TEAM_SET, a menu change)
+function TeamLoadout.Publish()
   publish_worn(slot_doc())
   return true
 end
@@ -768,7 +817,7 @@ VRFW.on("save:slot_load", function()
   rewritten_slot = nil
   placing = {}
   SHOWN, VIEWED, HELD, HANDLES = {}, {}, {}, {}
-  published = nil
+  published, WEAR, worn_sent = nil, {}, nil
   rewrite_once()
   publish_worn(slot_doc())
 end)
@@ -926,6 +975,18 @@ function TeamLoadout.SetPlacing(handle, slot)
   return true
 end
 
+-- CMND_VRFW_PLAYER_SET_WEAR (charaStHdl, slot) -> true: a menu dresses the card in build `slot` (TL.set_wear) while
+-- it shows or edits it; 0 or nil ends it. The sets handed to the miximax run time follow.
+function TeamLoadout.SetWear(handle, slot)
+  local h, n = u32(handle), tonumber(slot)
+  if h == 0 then
+    return false
+  end
+  WEAR[h] = (n ~= nil and n > 0) and math.floor(n) or nil
+  publish_sets()
+  return true
+end
+
 --- VRFW.placing_set(handle): the build slot (a set or an extra build) the menus named for the next placement of card
 --- `handle` into a team (the bank's set card it is placed from); nil when none was named (his own card, a placement
 --- that does not come from a set card). A placement check of a script reads it while the placement runs.
@@ -1018,6 +1079,26 @@ function TeamLoadout.ExtraDelete(handle, slot)
   end
   info(string.format("slot %d: extra build %d of %s deleted, %d team slot(s) got a new empty set", save_slot, n, h, renewed))
   return true, renewed
+end
+
+--- The [exports] function TeamLoadout.ExtraToSet(handle, slot, kind): extra build `slot` of kind `kind` of the card
+--- becomes a plain set with what it holds (its fusion was undone, owner 2026-12-15: no icon, no «Miximax: X» name left);
+--- the team slots that played it play the set. Answers the set's slot, or -1 and why.
+function TeamLoadout.ExtraToSet(handle, slot, kind)
+  local doc, save_slot, first = slot_doc()
+  local h, n = handle ~= nil and card(handle) or nil, slot_of(slot)
+  if doc == nil or h == nil or n == nil then
+    return -1, "no usable store or card"
+  end
+  local at, why = Shape.extra_to_set(doc, h, n, tostring(kind), first)
+  if at == nil then
+    return -1, why
+  end
+  if not save(doc, save_slot, string.format("extra build %d of %s to set %d", n, h, at)) then
+    return -1, "not kept"
+  end
+  info(string.format("slot %d: extra build %d of %s is set %d now", save_slot, n, h, at))
+  return at
 end
 
 -- CMND_VRFW_PLAYER_BUILD_EXTRA_FIND (charaStHdl, kind, partner charaStHdl or 0) -> the slot of that card's extra build of
@@ -1127,6 +1208,22 @@ function TeamLoadout.WornSets()
   return out
 end
 
+--- The [exports] function TeamLoadout.Wears(handle): the build slot card or shadow record `handle` plays now, the same
+--- list the miximax run time gets: the build a menu dresses him in, else the one his team slot plays in the worn team;
+--- 0 = his own card (no team slot names a build, or he is in no worn team).
+function TeamLoadout.Wears(handle)
+  local h = u32(handle)
+  if WEAR[h] ~= nil then
+    return WEAR[h]
+  end
+  for _, r in ipairs(TeamLoadout.WornSets()) do
+    if u32(r[1]) == h then
+      return tonumber(r[3]) or 0
+    end
+  end
+  return 0
+end
+
 --- The [exports] function TeamLoadout.PlacingSet(handle): the build slot the menus named for the next placement of card
 --- `handle` (VRFW.placing_set, for another mod's placement check); nil when none was named.
 function TeamLoadout.PlacingSet(handle)
@@ -1136,6 +1233,7 @@ end
 -- A match of any mode: the match's fusion check gets what each member of the worn team plays; one that plays another
 -- team set than the active one did not pass a screen that writes the sets.
 VRFW.on("match:start_request", function()
+  publish_worn(slot_doc())                           -- the team set the match plays, whatever screen led here
   local sets = TeamLoadout.WornSets()
   local ok, kept, n = pcall(VRFW.extra_slot.member_sets, sets)
   if not ok or kept ~= true then
@@ -1148,12 +1246,10 @@ VRFW.on("match:start_request", function()
   if a == nil or HELD[slot] then                     -- a team set a mode plays (TL.play) is not the party's active one
     return
   end
-  local okp, party = pcall(VRFW.game.global, PARTY)
-  local now = okp and party ~= nil and VRFW.squads.active(party) or nil
-  local written = integer(a.set) ~= nil and VRFW.squads.physical_index(a.set) or nil
+  local now, written = game_active_set(), integer(a.set)
   if now ~= nil and written ~= nil and now ~= written then
-    warn(string.format("match start: the party's active stored team set is %d, the sets written last are those of %s (team set %d, stored %d); no screen of this mode wrote them",
-      now, a.key, a.set, written))
+    warn(string.format("match start: the game's active team set is %d, the sets written last are those of %s (team set %d); no screen of this mode wrote them",
+      now, a.key, written))
   end
 end)
 

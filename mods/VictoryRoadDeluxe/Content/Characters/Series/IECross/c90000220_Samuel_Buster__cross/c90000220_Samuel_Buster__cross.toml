@@ -1,0 +1,54 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Samuel Buster as Inazuma Eleven Cross shows him: the head of c01000880 without the machine wired to it (Cross c01000881). His
+# names, voice and clothes are those of the card he copies.
+# team_2: the Cross team of the player bank.
+[[add]]
+id = "Samuel_Buster_Cross"
+template = "VR.Character.Samuel_Buster@IE1"
+tags = ["cannon"]
+
+[add.base]
+team = "VictoryRoadDeluxe.Team.Ct_Cx_Shin_Mikage"
+team_2 = "cross_belong_team"
+
+[add.model]
+colours = { hair = "#817384", face = "#C1975D", iris = "#000000", skin = "#C1975D", zones = { face = "c90000220_face.png", hair = "c90000220_hair.png" } }
+
+# stats: those of his Inazuma Eleven card with the look's shift (+8 kick, +8 physical, -8 technique, -8 intelligence)
+[add.param]
+element = "fire"
+position = "mf"
+sub_position = "fw"
+rank = 0
+stats = { kick = 239, control = 250, technique = 234, pressure = 162, physical = 212, intelligence = 185, agility = 203, stamina = 176 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Dynamite_Shot" = 1,
+  "VR.Technique.Burning_Bomb" = 13,
+  "VR.Technique.Fake_Bomber" = 20,
+  "VR.Technique.X_Blast" = 30,
+  "VR.Technique.Meteor_Shower" = 38,
+  "VR.Technique.Volcanic_Rock" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Fireworks"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Fireworks"
+
+# Lit Fuse: while losing: his shot power +6 %
+[add.passive]
+name = {
+  en = "Lit Fuse",
+  es = "Mecha encendida",
+  fr = "Mèche allumée",
+  de = "Brennende Lunte",
+  it = "Miccia accesa",
+  pt = "Pavio aceso",
+  ja = "着火した導火線",
+  zh_hans = "点燃的引线",
+  zh_hant = "點燃的引線",
+}
+effects = { shot_power = "+6%", if = { score = "losing" } }

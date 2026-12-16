@@ -9,7 +9,7 @@ if VRFW.emblem_grid == nil then
       POINTER = 558229292, POINTER_MOVED = 3272825600, SND = VRFW.commands.SND_PLAY,
       SPRITE = 558735651,
     },
-    CTRLS = {1332654303 --[[MENU_CTRL]], 2748927068 --[[MENU_CTRL_WITH_ANALOG_MOVE_FOCUS]]},
+    CTRLS = {VRFW.name_ids.MENU_CTRL, VRFW.name_ids.MENU_CTRL_WITH_ANALOG_MOVE_FOCUS},
     KEYS = VRFW.grid.KEYS,
     FOCUS_SCALE = 1.1,
     ICON_PAINT = "VRFW.emblem_grid.icon",   -- the paint id of a tile's emblem or picture

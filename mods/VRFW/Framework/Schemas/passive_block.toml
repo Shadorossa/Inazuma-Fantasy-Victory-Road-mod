@@ -15,7 +15,7 @@ provides = "block"
 role = "trigger"
 text = "ev_default"
 doc = "the event that turns the passive on: a behaviour-rule trigger (VRFW content\\rules\\catalog\\triggers.toml) whose player is `by`, seen from the carrier"
-on = { type = "string", required = true, ref = "rule_trigger", doc = "the event (match:goal, match:keeper_save, match:ball_stopped, match:block_won, match:duel_won, match:possession, match:foul…), or one of the engine's own events: `carried` (the carrier starts carrying the passive: his spirit is summoned, a grant is given), `half_start` (a half starts: its clock runs again), `interval` (every `arg` seconds of play while he is on the pitch); match:tension_gain (his team earns tension from play: duels, scrambles, keeper battles, set plays; `by` = the player who earned it) and match:foul_suffered (`by` = the fouled player) are behaviour-rule triggers too" }
+on = { type = "string", required = true, ref = "rule_trigger", doc = "the event (match:goal, match:keeper_save, match:ball_stopped, match:block_won, match:duel_won, match:possession, match:foul…), or one of the engine's own events: `carried` (the carrier starts carrying the passive: his spirit is summoned, a grant is given), `half_start` (a half starts: its clock runs again), `interval` (every `arg` seconds of play while he is on the pitch), `substitution` (a player comes on, told when the lineup has him on the pitch; `by` = him); match:tension_gain (his team earns tension from play: duels, scrambles, keeper battles, set plays; `by` = the player who earned it) and match:foul_suffered (`by` = the fouled player) are behaviour-rule triggers too" }
 arg = { type = "string", default = "", ref = "rule_trigger_arg", doc = "only this argument of the event (goal:user, duel_won:move…); empty = any" }
 by = { type = "string", default = "self", values = ["self", "teammate", "team", "opponent", "anyone"], words = "by", doc = "whose event: the carrier, a teammate, anyone of his team, an opponent, anyone" }
 wording = { type = "string", default = "", values = ["when", "each_time"], words = "wording", doc = "the description says «when» or «each time» (empty: «each time» with a Stack block, else «when»)" }
@@ -23,6 +23,10 @@ step = { type = "int", default = 1, min = 1, max = 99, doc = "the stacks (the le
 label = { type = "string", default = "", doc = "a levels passive: the text key \"<mod>.<key>\" of this way up, a row of the player page's level-up column (empty = no row)" }
 icon = { type = "string", default = "", doc = "a levels passive: the icon \"<mod>.<name>\" in each level bar beside its count (empty = none; the first trigger's icon)" }
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks read only when this trigger fires, beside the passive's own (AND; not listed in the passive's `blocks`): the score at half time, one step per tier. No Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed" }
+without_on = { type = "string", default = "", ref = "rule_trigger", doc = "with the event `interval`: this event starts the seconds again (every 15 s without a shot); empty = none" }
+without_by = { type = "string", default = "team", values = ["self", "teammate", "team", "opponent", "anyone"], words = "by", doc = "whose `without_on` events start them again" }
+without_kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "only `without_on` events with a move of these kinds start them again (empty = any)" }
+without_tension_from = { type = "int", default = 0, min = 0, max = 255, doc = "only `without_on` events with a move of this tension cost or more start them again (0 = any)" }
 
 [add.entry.Trigger.id]
 type = "name"
@@ -36,6 +40,7 @@ text = "sentence_max"
 doc = "each trigger adds one stack (the effects × the stacks)"
 max = { type = "int", default = 0, min = 0, max = 99, doc = "the most stacks (0 = no limit)" }
 duration_s = { type = "int", default = 0, min = 0, max = 5400, doc = "the stacks end this many seconds after the last one (0 = they stay)" }
+own_time = { type = "bool", default = false, doc = "with `duration_s`: each stack ends that many seconds after it came, whatever came later; at `max` a new one takes the place of the oldest" }
 per_half = { type = "bool", default = false, doc = "the stacks go back to 0 at each half" }
 kind = { type = "string", default = "stacks", values = ["stacks", "levels"], doc = "levels: the stacks are the passive's level in the match (1..max, `max` needed): the player page draws a bar per level with the ways up and down, and each change pops over the carrier (the signal VRFW.passive_level)" }
 start = { type = "int", default = 0, min = 0, max = 99, doc = "the stacks at kick-off and whenever he starts carrying it (a levels passive's start level)" }
@@ -74,6 +79,7 @@ needs = "move"
 doc = "the element of the move used, as the game answers for that slot"
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "any of these elements (empty = any, with same_as_carrier)" }
 same_as_carrier = { type = "bool", default = false, doc = "the move's element is the carrier's own element" }
+of_effect = { type = "bool", default = false, doc = "in a passive with a trigger: the technique the effect applies to, asked when it applies; without it, the technique of the trigger's event, asked when it fires" }
 
 [add.entry.MoveElement.id]
 type = "name"
@@ -100,6 +106,7 @@ text = "block_move"
 needs = "move"
 doc = "the move used is one of these"
 moves = { type = "strings", required = true, ref = "move", doc = "moves: an internal key (whs00010) or a mod move <mod>.<name>" }
+of_effect = { type = "bool", default = false, doc = "in a passive with a trigger: the technique the effect applies to, asked when it applies; without it, the technique of the trigger's event, asked when it fires" }
 
 [add.entry.Move.id]
 type = "name"
@@ -126,6 +133,7 @@ text = "block_move_family"
 needs = "move"
 doc = "the move used belongs to one of these technique families (`<Mod>.Family.<Name>` of a VRFW.Hissatsu.Family file; a move is in one by its `family`)"
 families = { type = "strings", required = true, ref = "technique_family", doc = "family ids <mod>.<Name> (MyMod.Dragon)" }
+of_effect = { type = "bool", default = false, doc = "in a passive with a trigger: the technique the effect applies to, asked when it applies; without it, the technique of the trigger's event, asked when it fires" }
 
 [add.entry.MoveFamily.id]
 type = "name"
@@ -360,6 +368,12 @@ families = { type = "strings", default = [], ref = "technique_family", doc = "he
 moves = { type = "strings", default = [], ref = "move", doc = "he carries one of these moves in his move slots (internal key or <mod>.<name>)" }
 keshin = { type = "bool", default = false, doc = "he has a keshin (his aura plate holds a keshin this match)" }
 miximax = { type = "bool", default = false, doc = "he has a miximax (his mix plate holds one this match)" }
+captain = { type = "bool", default = false, doc = "he is the captain of his team in this match (the mark of the game's match member record)" }
+substitute = { type = "bool", default = false, doc = "he came on in this match" }
+auras = { type = "strings", default = [], values = ["keshin", "armour", "miximax", "totem", "mode_change"], words = "aura_kind", doc = "he has an aura of any of these kinds out now" }
+areas = { type = "strings", default = [], values = ["own_half", "enemy_half", "own_penalty_box", "own_goal_area", "enemy_penalty_box", "enemy_goal_area"], words = "zone_area", doc = "he stands now in any of these parts of the pitch, seen from his own team" }
+tired = { type = "bool", default = false, doc = "he is tired now (the state `tired` of the resource VRFW.stamina)" }
+sprinting = { type = "bool", default = false, doc = "he sprints now" }
 same_team_as_holder = { type = "bool", default = false, doc = "he shares a belong team with the carrier" }
 same_team_group_as_holder = { type = "bool", default = false, doc = "he is in a team group ([[VRFW.SynergyPool]] with `teams`) the carrier is in, or shares a belong team with him" }
 same_saga_as_holder = { type = "bool", default = false, doc = "his source series is the carrier's" }
@@ -381,6 +395,7 @@ side = { type = "string", default = "team", values = ["team", "opponents", "any"
 min = { type = "int", default = 1, min = 1, max = 11, doc = "at least this many" }
 others = { type = "bool", default = true, doc = "the carrier himself does not count" }
 metres = { type = "number", default = 0, min = 0, max = 60, doc = "only players within this distance of the carrier, in metres (0 = anywhere on the pitch); read again with the positions (half a second for a summed effect)" }
+distinct = { type = "string", default = "", values = ["element"], doc = "count each value of this fact of the players once (element: the different elements among them), not the players; empty = the players" }
 
 [add.entry.Present.id]
 type = "name"
@@ -455,8 +470,9 @@ provides = "block"
 role = "condition"
 text = "block_set_piece"
 needs = "actor"
-doc = "the carrier took the last restart of these kinds (behaviour-rule trigger match:set_piece) and no other player has had the ball since (match:possession): his own set piece's play (a direct free kick, a corner kicked into the box…)"
+doc = "the carrier (or `taker`) took the last restart of these kinds (behaviour-rule trigger match:set_piece) and no other player has had the ball since (match:possession): his own set piece's play (a direct free kick, a corner kicked into the box…)"
 kinds = { type = "strings", default = ["free_kick", "corner", "penalty"], values = ["throw_in", "corner", "goal_kick", "free_kick", "offside", "penalty"], words = "set_piece", doc = "the restart kinds (the set_piece trigger's words)" }
+taker = { type = "string", default = "self", values = ["self", "team", "opponents"], doc = "who took it: the carrier, anyone of his team or the opponents" }
 
 [add.entry.SetPiece.id]
 type = "name"
@@ -532,6 +548,158 @@ type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
 
+[add.entry.KeeperLevel]
+provides = "block"
+role = "condition"
+text = "block_keeper_level"
+doc = "what a team's keeper has left, the number of his bar on the screen (VRFW.match.keeper), in % of its maximum; never holds without it (no keeper barrier: its option is off, or an online match)"
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose: his team's or the opponents'" }
+of = { type = "string", required = true, values = ["energy", "barrier"], words = "keeper_part", doc = "energy: his gauge; barrier: his keeper barrier" }
+from_percent = { type = "int", default = 0, min = 0, max = 100, doc = "at least this %" }
+to_percent = { type = "int", default = 100, min = 0, max = 100, doc = "at most this % (0 = empty: a broken barrier)" }
+
+[add.entry.KeeperLevel.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.WallUp]
+provides = "block"
+role = "condition"
+text = "block_wall_up"
+doc = "a team has Castle Walls standing (VRFW.match.walls)"
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose: his team's or the opponents'" }
+from = { type = "int", default = 1, min = 1, max = 2, doc = "at least this many" }
+
+[add.entry.WallUp.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.BallKept]
+provides = "block"
+role = "condition"
+text = "block_ball_kept"
+doc = "the golden ball of a keeper's punch (VRFW.Match.BallKeep): only the players of a team can take the ball now (VRFW.match.kept_ball)"
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose: his team's or the opponents'" }
+
+[add.entry.BallKept.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Pressing]
+provides = "block"
+role = "condition"
+text = "block_pressing"
+doc = "a team presses the ball carrier now (VRFW.ai.pressers)"
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose: his team's or the opponents'" }
+himself = { type = "bool", default = false, doc = "the carrier is one of those who press" }
+
+[add.entry.Pressing.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Granted]
+provides = "block"
+role = "condition"
+text = "block_granted"
+needs = "actor"
+doc = "the carrier has this granted passive now (VRFW.passives.grant: an injury is one)"
+passive = { type = "string", required = true, ref = "passive", doc = "the granted passive's key" }
+
+[add.entry.Granted.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.MoveGrade]
+provides = "block"
+role = "condition"
+text = "block_move_grade"
+needs = "move"
+doc = "the grade of the carrier's move used, in his move slots (VRFW.match.move_grade): 1 = the base grade"
+from = { type = "int", default = 1, min = 1, max = 6, doc = "at least this grade" }
+to = { type = "int", default = 6, min = 1, max = 6, doc = "at most this grade" }
+
+[add.entry.MoveGrade.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.BondLevel]
+provides = "block"
+role = "condition"
+text = "block_bond_level"
+doc = "a team's Bond Power gauge (VRFW.match.bond), in % of the most it can hold, seen from the carrier"
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose gauge: his team's or the opponents'" }
+from_percent = { type = "int", default = 0, min = 0, max = 100, doc = "at least this % of the full gauge" }
+to_percent = { type = "int", default = 100, min = 0, max = 100, doc = "at most this % of the full gauge" }
+
+[add.entry.BondLevel.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Formation]
+provides = "block"
+role = "condition"
+text = "block_formation"
+doc = "a team plays with this formation now"
+formation = { type = "string", required = true, ref = "formation", doc = "the formation: its key (fm000001) or <mod>.<id>" }
+side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose formation: his team's or the opponents'" }
+
+[add.entry.Formation.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.RivalState]
+provides = "block"
+role = "condition"
+text = "block_rival_state"
+needs = "event"
+doc = "how the other player of the event is (the opponent of the duel or of the shot): his level next to the carrier's, the auras he has out; an event without another player never holds"
+level = { type = "string", default = "", values = ["higher", "lower"], doc = "his level is higher or lower than the carrier's (empty = not asked)" }
+stamina = { type = "string", default = "", values = ["higher", "lower"], doc = "he has more or less of the resource VRFW.stamina than the carrier (empty = not asked)" }
+kinds = { type = "strings", default = [], values = ["keshin", "armour", "miximax", "totem", "mode_change"], words = "aura_kind", doc = "he has an aura of any of these kinds out (empty = not asked)" }
+
+[add.entry.RivalState.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.GoalDistance]
+provides = "block"
+role = "condition"
+text = "block_goal_distance"
+needs = "actor"
+doc = "how far the carrier is from the middle of a goal"
+goal = { type = "string", default = "rival", values = ["rival", "own"], doc = "the goal he attacks or the one he defends" }
+from = { type = "number", default = 0, min = 0, max = 200, doc = "at least these metres" }
+to = { type = "number", default = 0, min = 0, max = 200, doc = "at most these metres (0 = no limit)" }
+
+[add.entry.GoalDistance.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.MatchSteps]
+provides = "block"
+role = "condition"
+scale = "count"
+text = "block_match_steps"
+doc = "counts the steps of a number of the match: the passive's effects x floor(number / every), off at 0"
+of = { type = "string", required = true, values = ["minutes", "goals_behind", "goals_ahead", "goals_scored", "goals_conceded", "tension", "bond", "barrier_lost", "rival_barrier_lost", "keeper_energy_lost", "rival_keeper_energy_lost"], doc = "minutes: those played of the half; goals_behind / goals_ahead: how many goals his team is losing / winning by; goals_scored / goals_conceded: those of his team; tension / bond: his team's gauge in % of its maximum; barrier_lost / keeper_energy_lost: the % his team's keeper has lost of his barrier (0 without one) or of his energy, rival_…: the other keeper" }
+every = { type = "number", default = 1, min = 0.001, max = 1000, doc = "one step per this much of the number" }
+max = { type = "int", default = 100, min = 1, max = 1000, doc = "the count stops here" }
+
+[add.entry.MatchSteps.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
 [add.entry.Archetype]
 provides = "block"
 role = "condition"
@@ -560,6 +728,20 @@ every = { type = "number", required = true, min = 0.001, max = 1000000, doc = "o
 max = { type = "int", default = 100, min = 1, max = 100000, doc = "the count stops here" }
 
 [add.entry.ResourceSteps.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.ArchetypeRanks]
+provides = "block"
+role = "condition"
+scale = "count"
+text = "block_archetype_ranks"
+needs = "actor"
+doc = "counts the ranks the team's archetype gained since kick-off: the passive's effects × that count, off at 0 or when his team does not play with it (archetype.md)"
+archetype = { type = "string", required = true, doc = "the archetype: `VR.Archetype.<Name>` or `<Mod>.Archetype.<Name>`" }
+
+[add.entry.ArchetypeRanks.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
@@ -684,6 +866,7 @@ doc = "what the move used is like (skill table): how many players perform it, wh
 performers_from = { type = "int", default = 1, min = 1, max = 11, doc = "performed by at least this many players (2+ = a combination move)" }
 performers_to = { type = "int", default = 11, min = 1, max = 11, doc = "performed by at most this many players (1 = a solo move)" }
 foul = { type = "string", default = "", values = ["yes", "no"], words = "yes_no", doc = "a move that can foul (foul_rate above 0); empty = not asked" }
+of_effect = { type = "bool", default = false, doc = "in a passive with a trigger: the technique the effect applies to, asked when it applies; without it, the technique of the trigger's event, asked when it fires" }
 
 [add.entry.MoveTraits.id]
 type = "name"
@@ -698,6 +881,7 @@ needs = "move"
 doc = "the tension cost of the move used, as the skill table holds it (consume_tp, before any passive changes the cost)"
 from = { type = "int", default = 0, min = 0, max = 255, doc = "at least this tension cost" }
 to = { type = "int", default = 255, min = 0, max = 255, doc = "at most this tension cost" }
+of_effect = { type = "bool", default = false, doc = "in a passive with a trigger: the technique the effect applies to, asked when it applies; without it, the technique of the trigger's event, asked when it fires" }
 
 [add.entry.MoveTension.id]
 type = "name"
@@ -716,10 +900,26 @@ doc = "the other side of the event: the opponent of the battle (match:block_batt
 trait = { type = "string", default = "", ref = "block", doc = "the opponent belongs to this Trait (empty = any)" }
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "the opponent's move is of these kinds (empty = any)" }
 special = { type = "string", default = "", values = ["yes", "no"], words = "yes_no", doc = "the opponent uses a special move (empty = not asked)" }
-matchup = { type = "string", default = "", values = ["advantage", "disadvantage", "same"], words = "matchup", doc = "the element of the move used (else the carrier's) against the opponent's element on the element wheel ([matchup]); empty = not asked" }
+chained = { type = "string", default = "", values = ["yes", "no"], words = "yes_no", doc = "the opponent's shot goes on with a shot chain (empty = not asked)" }
+matchup = { type = "string", default = "", values = ["advantage", "disadvantage", "same"], words = "matchup", doc = "the element of the move used (else the event's player's) against the opponent's element on the element wheel ([matchup]); empty = not asked" }
 area = { type = "string", default = "", values = ["own_penalty_box", "own_goal_area", "enemy_penalty_box", "enemy_goal_area"], words = "zone_area", doc = "the opponent stands inside this box of the game's pitch, seen from the carrier's team (own_ = the end it defends); in a keeper battle (keeper_duel) the opponent is the shooter of the last shot, at the place he shot from; empty = not asked" }
 
 [add.entry.Rival.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Chain]
+provides = "block"
+role = "condition"
+text = "block_chain"
+needs = "event"
+doc = "the shot of the event goes on with a shot chain (the shot that the chain holds: the one being made, the one blocked, the one that scored)"
+after = { type = "string", default = "", values = ["own", "rival"], doc = "the shot before it is of the shooter's own team, or of the other one (empty = any)" }
+elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "the shot before it is of any of these elements (empty = any)" }
+same_element = { type = "bool", default = false, doc = "the shot before it is of the element of this one" }
+
+[add.entry.Chain.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
@@ -758,6 +958,7 @@ breaks_by = { type = "string", default = "self", values = ["self", "teammate", "
 from = { type = "int", default = 1, min = 0, max = 999, doc = "at least this many" }
 to = { type = "int", default = 0, min = 0, max = 999, doc = "at most this many (0 = no limit)" }
 per_half = { type = "bool", default = false, doc = "the count goes back to 0 at each half" }
+every = { type = "int", default = 1, min = 1, max = 999, doc = "only each so many of them: the 5th, the 10th, the 15th… (1 = each one)" }
 
 [add.entry.EventCount.id]
 type = "name"
@@ -825,7 +1026,7 @@ kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chai
 mode = { type = "string", default = "percent", values = ["percent", "flat"], words = "mode", doc = "percent of the power, or power points" }
 value = { type = "number", required = true, min = -1000, max = 1000, doc = "per stack" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -847,7 +1048,7 @@ amount_key = "percent"
 doc = "the targets' basic focus duel value (match:duel_power: AT when attacking, DF when defending), in %, × the stacks"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (10 = 10 % more)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose duel value" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose duel value" }
 sides = { type = "strings", default = [], values = ["attack", "defense"], doc = "only the target's duel value of these sides (match:duel_power argument: attack = AT, defense = DF); empty = both" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
@@ -870,7 +1071,7 @@ stats = { type = "strings", required = true, values = ["kick", "control", "techn
 mode = { type = "string", default = "flat", values = ["percent", "flat"], words = "mode", doc = "percent of the base, or points" }
 value = { type = "number", required = true, min = -1000, max = 1000, doc = "per stack" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose parameters" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose parameters" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 area = { type = "string", default = "", values = ["own_penalty_box", "own_goal_area", "enemy_penalty_box", "enemy_goal_area"], words = "zone_area", doc = "only targets standing inside this box of the game's pitch (read in the match): own_ = at the end the target's team defends, enemy_ = at the end it attacks; empty = anywhere" }
 area_outside = { type = "bool", default = false, doc = "with area: only targets standing outside that box instead" }
@@ -895,7 +1096,7 @@ doc = "the tension cost the targets pay (match:tension_pay), in %, × the stacks
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-20 = 20 % cheaper)" }
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "only moves of these kinds (empty = every move); see [move_kinds]" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "who pays" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who pays" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -917,7 +1118,7 @@ amount_key = "percent"
 doc = "the targets' move speed rate (move_speed), in %, × the stacks"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (10 = 10 % faster)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "who" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -940,7 +1141,7 @@ doc = "the recast time of the targets' moves (recast), in %, × the stacks"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-50 = half the time)" }
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "only moves of these kinds (empty = every move); see [move_kinds]" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -963,7 +1164,7 @@ doc = "the critical chance of the targets' special moves of these kinds (crit_ch
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "the move kinds (empty = every move); see [move_kinds]" }
 percent = { type = "number", required = true, min = -100, max = 100, doc = "per stack, percentage points (5 = +5 points of critical chance)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -985,7 +1186,7 @@ amount_key = "points"
 doc = "the kizuna (bond) a completed pass of the targets gives their team (kizuna_gain: once per pass, after the game's own gain), in kizuna points (the gauge's percent), × the stacks"
 points = { type = "number", required = true, min = -100, max = 100, doc = "per stack, kizuna points (3 = 3 more points than the game gives for the pass)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose passes" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose passes" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1008,7 +1209,7 @@ doc = "the critical chance of the targets' special moves of these kinds as a fac
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "the move kinds (empty = every move); see [move_kinds]" }
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack, in % (50 = the chance × 1.5)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1030,7 +1231,7 @@ amount_key = "percent"
 doc = "the targets' «Tasa de Parada» (the keeper's critical catch chance, catch_check: effect 39429CCB's multiplier), in %, × the stacks: criticalCatchPercentage × (1 + percent / 100 + the game's own multipliers)"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack, in % (5 = the rate × 1.05)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose rate" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose rate" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1053,7 +1254,7 @@ doc = "the power of the critical hits of the targets' special moves of these kin
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "the move kinds (empty = every move); see [move_kinds]" }
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack, in % (100 = a critical hit twice as strong)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1076,7 +1277,7 @@ doc = "the power of the targets' special moves of these kinds when their critica
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "the move kinds (empty = every move); see [move_kinds]" }
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack, in % (-50 = a move that is not critical has half its power)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose moves" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose moves" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1098,7 +1299,7 @@ amount_key = "percent"
 doc = "the power a shot keeps after it beats a field player's block (shot_through), in %, × the stacks; the targets are the beaten blockers"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (15 = the shot goes on with 15 % more power)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "opponents", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose beaten block (opponents = the blocks of the carrier's opponents: his team's shots)" }
+target = { type = "string", default = "opponents", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose beaten block (opponents = the blocks of the carrier's opponents: his team's shots)" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1143,7 +1344,7 @@ amount_key = "percent"
 doc = "the tension the targets earn for their team from play (tension_gain: duels, scrambles, keeper battles, set plays), in %, × the stacks; target team / opponents also scale a team's gains that no player earned"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (5 = 5 % more tension)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose gains" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose gains" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1207,7 +1408,7 @@ amount_key = "percent"
 doc = "the EXP each target of the user's team gets from a finished match (exp_gain: once per player, after the game and the [[VRFW.MatchExp]] rules, before the result screen shows it), in %; the percents of every passive that holds for him at the result add up: his EXP × (1 + the sum / 100)"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (10 = 10 % more EXP)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose EXP (only the user's team gets match EXP)" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose EXP (only the user's team gets match EXP)" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1245,7 +1446,7 @@ amount_key = "percent"
 doc = "what the targets' match stamina regains by itself (the match resource that pays the pe_sacrifice moves: its regen_per_s and half-time gain, VRFW.resource.set_gain_mult), in %, × the stacks; nothing while no mod declares a stamina resource"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (5 = 5 % faster)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose stamina" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose stamina" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1266,7 +1467,7 @@ doc = "what the targets spend of a per-player match resource, in %, × the stack
 resource = { type = "string", required = true, ref = "match_resource", doc = "the resource: a role key (VRFW.stamina, VRFW.sprint) or <mod>.<name>" }
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-6 = 6 % less spent)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "who spends" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who spends" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1287,7 +1488,7 @@ doc = "the targets' full bar of a match resource, in %, × the stacks (VRFW.reso
 resource = { type = "string", required = true, ref = "match_resource", doc = "the resource: a role key (VRFW.stamina, VRFW.spirit_points) or <mod>.<name>" }
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (10 = a 10 % bigger bar)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose bar" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose bar" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1312,6 +1513,22 @@ team = { type = "string", default = "actor", values = ["actor", "opponent", "use
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
 
 [add.entry.Tension.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.ArchetypeCharge]
+provides = "block"
+role = "effect"
+text = "fx_archetype_charge"
+apply = "charge"
+scope = "team"
+amount_key = "units"
+doc = "at once, each time the trigger happens: charge for the archetype whose file has the passive (archetype.md)"
+units = { type = "number", required = true, min = -100, max = 100, doc = "charge added (negative takes it away)" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own" }
+
+[add.entry.ArchetypeCharge.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
@@ -1380,12 +1597,33 @@ side = { type = "string", default = "shooter", values = ["shooter", "keeper"], w
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-10 = the shot 10 % weaker)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]; a granted passive: the grant's level); empty = the one value" }
 chance = { type = "int", default = 100, min = 1, max = 100, doc = "it applies to a battle this often (%)" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose shots / which keepers" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose shots / which keepers" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
 shooter_trait = { type = "string", default = "", ref = "block", doc = "side keeper: only shots of a shooter of this Trait block (empty = any)" }
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
 
 [add.entry.KeeperShotPower.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.KeeperDamage]
+provides = "block"
+role = "effect"
+text = "obj_keeper_damage"
+apply = "keeper_damage"
+hooks = "match:keeper_duel match:keeper_shot"
+amount_key = "percent"
+doc = "what the shots take from a keeper, in %, × the stacks: the shots that reach the targets (side taken) or the shots of the targets (side dealt); every source multiplies, never below nothing"
+side = { type = "string", default = "taken", values = ["taken", "dealt"], words = "damage_side", doc = "taken: the damage the targets take as keepers; dealt: the damage of the targets' shots" }
+of = { type = "string", default = "both", values = ["both", "energy", "barrier"], words = "keeper_bar", doc = "what of the keeper the shot takes from: his energy (the gauge), his barrier, or both" }
+percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-30 = 30 % less damage)" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]; a granted passive: the grant's level); empty = the one value" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "which keepers / whose shots" }
+trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.KeeperDamage.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
@@ -1401,7 +1639,7 @@ amount_key = "percent"
 doc = "the costs the targets pay from their running spirit's pool ([points] cost_flag), in %; without a pool their tension cost instead"
 percent = { type = "number", required = true, min = -100, max = 100, doc = "per stack (-20 = 20 % cheaper)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…; a granted passive: the grant's level); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "who pays" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who pays" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
 
@@ -1454,7 +1692,7 @@ doc = "while the passive holds: a number another mod's script reads for each tar
 flag = { type = "string", required = true, doc = "the flag's name before the target's handle: <mod>.<words>" }
 value = { type = "number", required = true, min = -100000, max = 100000, doc = "per stack" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level; empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose flag" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose flag" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1474,7 +1712,7 @@ amount_key = "percent"
 doc = "while the passive holds: the pool damage of the aura duels ([[VRFW.Match.AuraDuel]]: the keshin clash) the targets take (side taken: -50 = half) or their hits deal (side given: 20 = a fifth more), in %, × the stacks (VRFW.duel.aura_damage_mult; several blocks multiply)"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack" }
 side = { type = "string", default = "taken", values = ["taken", "given"], doc = "the damage the targets take, or the damage their hits deal" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "whose aura duels" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "whose aura duels" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1498,6 +1736,130 @@ team = { type = "string", default = "carrier", values = ["actor", "opponent", "u
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
 
 [add.entry.TensionRefund.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.KeeperGauge]
+provides = "block"
+role = "effect"
+text = "fx_keeper_gauge"
+apply = "keeper_gauge"
+scope = "team"
+needs = "event"
+amount_key = "percent"
+doc = "at once, each time the trigger happens: the gauge or the barrier of a team's keeper goes up or down by a percent of its maximum (VRFW.match.add_keeper; offline matches only, nothing without a keeper barrier)"
+of = { type = "string", required = true, values = ["energy", "barrier"], words = "keeper_part", doc = "energy: his gauge; barrier: his keeper barrier" }
+percent = { type = "number", required = true, min = -100, max = 100, doc = "percent of its maximum, per stack (negative takes it away)" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
+team = { type = "string", default = "carrier", values = ["carrier", "carrier_opponent"], words = "tension_team", doc = "whose keeper" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.KeeperGauge.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.BondGain]
+provides = "block"
+role = "effect"
+text = "fx_bond_gain"
+apply = "bond_gain"
+scope = "team"
+needs = "event"
+amount_key = "percent"
+doc = "at once, each time the trigger happens: a team's Bond Power goes up or down by a percent of the full gauge (VRFW.match.add_bond; never below 0 nor above the full gauge)"
+percent = { type = "number", required = true, min = -100, max = 100, doc = "percent of the full gauge, per stack (negative takes it away)" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
+team = { type = "string", default = "carrier", values = ["carrier", "carrier_opponent"], words = "tension_team", doc = "whose gauge" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.BondGain.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.TensionSteal]
+provides = "block"
+role = "effect"
+text = "fx_tension_steal"
+apply = "tension_steal"
+scope = "team"
+needs = "event"
+amount_key = "units"
+doc = "at once, each time the trigger happens: the other team loses this tension and the carrier's team gets what it lost (a team with less loses only what it has)"
+units = { type = "number", required = true, min = 0, max = 100, doc = "tension points, per stack" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.TensionSteal.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Restore]
+provides = "block"
+role = "effect"
+text = "fx_restore"
+apply = "restore"
+needs = "event"
+amount_key = "percent"
+doc = "at once, each time the trigger happens: the target's value of a match resource goes up or down by a percent of its maximum (VRFW.resource.add)"
+resource = { type = "string", required = true, ref = "match_resource", doc = "the resource, <mod>.<name>: VRFW.stamina, VRFW.spirit_points" }
+percent = { type = "number", required = true, min = -100, max = 100, doc = "percent of its maximum, per stack (negative takes it away)" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who gets it" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.Restore.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.Shield]
+provides = "block"
+role = "effect"
+text = "fx_shield"
+apply = "shield"
+doc = "while the passive holds: no effect of a passive that a player of the other team carries reaches the target (the passives this engine runs; what the game itself works out for its own passives still counts)"
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who is protected" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.Shield.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.RemoveBoosts]
+provides = "block"
+role = "effect"
+text = "fx_remove_boosts"
+apply = "remove_boosts"
+needs = "event"
+doc = "at once, each time the trigger happens: every passive of the target that adds up goes back to where it starts"
+target = { type = "string", default = "event_rival", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who loses them" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.RemoveBoosts.id]
+type = "name"
+required = true
+doc = "the block's name (a-z 0-9 _), unique in its mod"
+
+[add.entry.TeamRule]
+provides = "block"
+role = "effect"
+text = "fx_team_rule"
+apply = "team_rule"
+scope = "team"
+amount_key = "value"
+doc = "while the passive holds: a rule of the match is another number for one team (VRFW.match.team_rule; the sum of every holding block of that rule and team, x the stacks, the same passive on several players once; offline matches only)"
+rule = { type = "string", required = true, values = ["wall_hits", "wall_recharge", "barrier_wait", "barrier_refill", "barrier_size", "barrier_power", "broken_damage", "pressure", "recovery_wait", "recovery_speed", "rebound_time", "long_shot_wait", "foul_count"], words = "team_rule", doc = "wall_hits: more shots its Castle Walls take before they fall; wall_recharge: how soon a wall can be raised again, in %; barrier_wait: the seconds without a shot before its keeper barrier fills; barrier_refill: the time the barrier takes to fill, in %; barrier_size: how much it holds, in %; barrier_power: more power of its keeper with the barrier full, in points of %; broken_damage: more energy a shot takes while the barrier is broken, in points of %; pressure: how much of the damage its keeper could recover a new shot makes permanent, in points of %; recovery_wait: the seconds without a shot before its keeper recovers; recovery_speed: how fast he recovers, in %; rebound_time: the seconds after a shot in which the next one leaves its keeper no damage to recover; long_shot_wait: the seconds between two long shot techniques of the team; foul_count: where its foul counter goes on after a foul of its own, in % (the game: 0)" }
+value = { type = "number", required = true, min = -100, max = 100, doc = "per stack, added to the rule" }
+value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
+team = { type = "string", default = "carrier", values = ["carrier", "carrier_opponent"], words = "tension_team", doc = "whose rule" }
+when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
+
+[add.entry.TeamRule.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
@@ -1526,7 +1888,7 @@ doc = "while the passive holds: a retail basic passive effect on the targets, th
 effect = { type = "string", required = true, words = "game_effect", doc = "the effect: a word of [game_effects] below" }
 percent = { type = "number", required = true, min = -1000, max = 1000, doc = "per stack, in % (4 = +4 %; a «down» effect such as foul_rate_down lowers by this much)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
-target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival"], words = "target", doc = "who gets it; a team effect (drop_rate) counts once per target, so give it to self" }
+target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who gets it; a team effect (drop_rate) counts once per target, so give it to self" }
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "only targets of these positions (empty = any)" }
 elements = { type = "strings", default = [], values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "only targets of these elements (empty = any)" }
 trait = { type = "string", default = "", ref = "block", doc = "only targets of this Trait block (empty = any)" }
@@ -1633,6 +1995,23 @@ foul_rate_down_outside = { effects = [0xABBA6EF4] }
 drop_rate = { effects = [0x2B2D1BB3, 0x59726FA4], team = true }
 drop_rate_common = { effects = [0x2B2D1BB3], team = true }
 drop_rate_uncommon = { effects = [0x59726FA4], team = true }
+at = { effects = [0x799C30F3] }
+df = { effects = [0xC13DB370] }
+shot_at = { effects = [0xFE698F76] }
+direct_shot_at = { effects = [0x5B29FE47] }
+focus_at = { effects = [0x7D2E9D1F] }
+focus_df = { effects = [0xC58F1E9C] }
+rough_at = { effects = [0xE9D0DE66] }
+rough_df = { effects = [0x51715DE5] }
+dribble_speed = { effects = [0x1FB05FDE] }
+run_speed = { effects = [0x91695449] }
+affinity_effect = { effects = [0x732134B9] }
+keeper_power = { effects = [0x2C61CA8D], team = true }
+breach_tension_down = { effects = [0x98803E14], team = true }
+tension_loss_down = { effects = [0x0454DEA2], team = true }
+bond_loss_down = { effects = [0x2997B015], team = true }
+save_rate = { effects = [0x39429CCB] }
+bond_refund = { effects = [0x99E17392], team = true }
 
 # GameEffect: the passive engine sends its whole set again this often (ms), as well as when it changes (the sink drops
 # every set at a match's start and end)
@@ -1645,7 +2024,7 @@ resend_ms = 1000
 # TARGET_DATA: 1 the event's player, 2 the carrier, 3 own players on the pitch, 4 own team block, 5 rival players,
 # 6 rival team block, 7 / 8 own / rival list). A passive whose effects name both sides is "team".
 [add.scopes]
-targets = { self = "player", teammates = "team", team = "team", opponents = "team", all = "team" }
+targets = { self = "player", teammates = "team", team = "team", opponents = "team", all = "team", nearest = "team", nearest_opponent = "team", passer = "team", same_position = "team", highest_level = "team", lowest_level = "team" }
 game_targets = { "1" = "player", "2" = "player", "3" = "team", "4" = "team", "5" = "team", "6" = "team", "7" = "team", "8" = "team" }
 
 # The match HUD value of a game passive no mod declares an amount for (CMND_VRFW_PLAYER_PASSIVES): the first value of

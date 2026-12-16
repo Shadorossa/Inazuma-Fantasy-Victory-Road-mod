@@ -27,7 +27,7 @@ local function register(Pages)
   local ANIME_ACTIVE, ANIME_DEFAULT = crc32("Active"), crc32("Default")   -- The row's «Active» look, as the game's rows get it.
   local TEXT_NAME = crc32("_text_name01")
   local FACE, FACE_SLOT = crc32("_icon_chr_dmy01"), crc32("icon_chr_dmy01")
-  local HEAD_HIDE = { crc32("_icon_check_box01"), crc32("_icon_check01"), crc32("_icon_series_dmy01"), 1504513272, 782908526 }   -- Check box, check, series icons x3.
+  local HEAD_HIDE = { crc32("_icon_check_box01"), crc32("_icon_check01"), crc32("_icon_series_dmy01"), crc32("_icon_series_dmy02"), crc32("_icon_series_dmy03") }   -- Check box, check, series icons x3.
   local SCROLL_MESHES = { crc32("_scr_line01"), crc32("_scr_obj01") }
   -- The instances may take options.toml [config.passives] page_load_seconds (real seconds) to load before the page
   -- gives up, logged.

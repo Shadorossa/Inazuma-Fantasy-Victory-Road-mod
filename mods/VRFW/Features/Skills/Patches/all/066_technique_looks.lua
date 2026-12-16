@@ -27,7 +27,18 @@ if VRFW.technique_looks == nil then
     -- never switched (showing it again shows its placeholder mesh _num_at_dmy01, a white square over the last digit).
     CARD_POWER = VRFW.card_prims.PAGE1_NUMBER,
     CARD_TENSION_NUMBER = VRFW.card_prims.TENSION_NUMBER,
+    -- What a shot takes from a keeper's barrier, drawn as a glyph and its number («✸ 25») in [config.barrier_badge]'s
+    -- look: on the card's type pill (its word, no plate), or on a screen's own row (TL.barrier_drawn_here).
+    BARRIER_DAMAGE = C.VRFW_BARRIER_SHOT_DAMAGE,   -- (move, grade) -> that number, 0 = no shot or no barrier
+    BADGE_CONFIG = "barrier_badge.",
+    BADGE_KEYS = {icon = "string", colour = "number", size = "number", gap = "number", icon_gap = "number"},
+    CARD_PILL_LOCATOR = VRFW.name_ids._pos_area01,
+    CARD_PILL_PLATE = VRFW.name_ids._area_base01,
+    CARD_PILL_TEXT = VRFW.name_ids._text_area01,
     looks = {},       -- [move] = its look, or false: read once per move
+    badge = nil,      -- the barrier damage's look, false when a value is missing: read once
+    drawn_here = false,   -- this screen draws the barrier damage itself: its cards keep the game's pill
+    inked = {},       -- ["layer:instance"] = true: a card whose pill word this library coloured
     hidden = {},      -- ["layer:instance"] = { [number primitive] = true } this library hid on that card
   }
 
@@ -110,16 +121,88 @@ if VRFW.technique_looks == nil then
     end
   end
 
+  --- Advanced: The look of a shot's barrier damage ([config.barrier_badge] of VRFW's options): { icon (a gaiji name), glyph
+  --- (its text tag), colour (0xRRGGBB, glyph and number), size (1 = the text's own), gap (to what stands right of it),
+  --- icon_gap (glyph to number) }; nil when a value is missing (logged once). Call only from a callback.
+  function TL.barrier_look()
+    if TL.badge == nil then
+      local look = {}
+      for key, kind in pairs(TL.BADGE_KEYS) do
+        look[key] = VRFW.host.config_or_warn("VRFW", TL.BADGE_CONFIG .. key, kind)
+        if look[key] == nil then
+          look = false
+          break
+        end
+      end
+      if look then
+        look.glyph = "[$" .. look.icon .. "]"
+      end
+      TL.badge = look
+    end
+    return TL.badge or nil
+  end
+
+  --- Advanced: What shot `move` takes from a keeper's barrier at `grade` (0 without it), the number the match uses; nil
+  --- when it is no shot, the barrier's row is off or the look is missing.
+  function TL.barrier(move, grade)
+    if TL.barrier_look() == nil then
+      return nil
+    end
+    local ok, damage = VRFW.host.try_command(TL.BARRIER_DAMAGE, move, grade or 0)
+    if not ok or type(damage) ~= "number" or damage <= 0 then
+      return nil
+    end
+    return math.floor(damage + 0.5)
+  end
+
+  --- Advanced: This screen draws the barrier damage on a row of its own (in TL.barrier_look's look): its detail cards
+  --- keep the game's pill. Call from its OnInit.
+  function TL.barrier_drawn_here()
+    TL.drawn_here = true
+  end
+
+  --- Advanced: The text of the detail card's pill for `move` at `grade` (0 without it): the glyph and the number
+  --- («[$gaiji_icon_favorite01]25»); nil when it is no shot, the keeper barrier is off or the screen draws it itself
+  --- (TL.barrier_drawn_here): the card keeps the game's pill. A mod that hides the pill leaves such a card alone.
+  function TL.pill(move, grade)
+    local damage = not TL.drawn_here and TL.barrier(move, grade) or nil
+    if damage == nil then
+      return nil
+    end
+    return TL.badge.glyph .. tostring(damage)
+  end
+
+  --- Advanced: Writes the pill of `move` at `grade` (TL.pill) on the move detail card (layer, inst) after the game's
+  --- fill: its word in the look's colour, no plate; a card of another move gets its word's own colour back.
+  function TL.dress_pill(layer, inst, move, grade)
+    local key = tostring(layer) .. ":" .. tostring(inst)
+    local text = TL.pill(move, grade)
+    if text == nil then
+      if TL.inked[key] then
+        VRFW.host.try_menu_command(C.TEXT_COLOUR, layer, inst, TL.CARD_PILL_TEXT, false, 0)
+        TL.inked[key] = nil
+      end
+      return
+    end
+    VRFW.host.try_menu_command(C.NODE_VISIBLE, layer, TL.CARD_PILL_LOCATOR, true, inst)
+    VRFW.host.try_menu_command(C.SET_MESH_VISIBLE, layer, TL.CARD_PILL_PLATE, false, inst)
+    VRFW.host.try_menu_command(C.SET_MENU_TEXT_STRING, layer, TL.CARD_PILL_TEXT, text, inst)
+    VRFW.host.try_menu_command(C.TEXT_VISIBLE, layer, TL.CARD_PILL_TEXT, true, inst)
+    VRFW.host.try_menu_command(C.TEXT_COLOUR, layer, inst, TL.CARD_PILL_TEXT, true, VRFW.text_colour(TL.badge.colour))
+    TL.inked[key] = true
+  end
+
   local function hide_number(layer, inst, key, number)
     VRFW.host.try_menu_command(C.PRIM_VISIBLE, layer, inst, number, false)
     TL.hidden[key] = TL.hidden[key] or {}
     TL.hidden[key][number] = true
   end
 
-  --- Advanced: Draws the look of `move` on the move detail card (layer, inst) after the game's fill: its band, its type
-  --- icon, no power number or tag, no tension row; a card of another move gets back the numbers this library hid on it
+  --- Advanced: Draws the look of `move` (at `grade`) on the move detail card (layer, inst) after the game's fill: its band, its type
+  --- icon, no power number or tag, no tension row; a shot's pill (TL.dress_pill); a card of another move gets back the numbers this library hid on it
   --- (the game shows the tension row's locator on every draw, never its number).
-  function TL.dress_card(layer, inst, move)
+  function TL.dress_card(layer, inst, move, grade)
+    TL.dress_pill(layer, inst, move, grade)
     local key = tostring(layer) .. ":" .. tostring(inst)
     local look = TL.of(move)
     if look == nil then

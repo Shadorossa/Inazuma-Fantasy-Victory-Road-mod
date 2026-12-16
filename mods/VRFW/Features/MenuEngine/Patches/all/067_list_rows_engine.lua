@@ -318,14 +318,14 @@ if VRFW.list_rows_engine == nil then
     for row, checked in pairs(d.checkbox_rows) do
       local shown_there = open.rows[row + 1]
       if shown_there ~= nil and shown_there ~= row then
-        pcall(funcLuaCommand, 628044124 --[[checkbox state]], row, false)
+        pcall(funcLuaCommand, VRFW.commands.LIST_CHECK, row, false)
       end
     end
     for row, checked in pairs(d.checkbox_rows) do
       local position = open.position_of[row]
       if position ~= nil and position ~= row then
         local ok, value = pcall(checked)
-        pcall(funcLuaCommand, 628044124 --[[checkbox state]], position, ok and value == true)
+        pcall(funcLuaCommand, VRFW.commands.LIST_CHECK, position, ok and value == true)
       end
     end
   end
@@ -337,7 +337,7 @@ if VRFW.list_rows_engine == nil then
       return
     end
     if d.list_locator ~= nil and open.position_of[open.focus_row] ~= nil then
-      pcall(funcLuaCommand, 3647847018 --[[list focus]], open.position_of[open.focus_row], d.list_locator)
+      pcall(funcLuaCommand, VRFW.commands.LIST_FOCUS, open.position_of[open.focus_row], d.list_locator)
     end
     E.fix_checkboxes(d)
   end

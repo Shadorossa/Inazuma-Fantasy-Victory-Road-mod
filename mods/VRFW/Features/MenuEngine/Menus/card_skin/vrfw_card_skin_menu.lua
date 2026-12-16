@@ -41,7 +41,7 @@ local S = {
   zones = {},              -- the pointer boxes of the looks, by look: { x, y, hw, hh } (screen px, centre and half sizes)
   news = nil,              -- the input news version (VRFW.input_news) the pointer was last read at
 }
-local L = nil              -- [config.card_skin_menu] (CMND_VRFW_CARD_SKIN_MENU)
+local config = nil              -- [config.card_skin_menu] (CMND_VRFW_CARD_SKIN_MENU)
 local Kit, Ptr, Log = nil, nil, nil
 
 local function Menu(cmd, ...)
@@ -92,13 +92,13 @@ local function Names()
     meshes[i] = crc(name)
   end
   local cover = {}
-  for i, name in ipairs(L.cover_layers) do
+  for i, name in ipairs(config.cover_layers) do
     cover[i] = crc(tostring(name))
   end
   return {
-    menu = crc(L.menu), result = crc(L.result), card_param = crc(L.card_param),
+    menu = crc(config.menu), result = crc(config.result), card_param = crc(config.card_param),
     anchor = crc("save01_02_list_item"), header = crc("mainmenu90_01_header"), backdrop = crc("cmn02_01_blackbg"),
-    backdrop_anime = crc(L.backdrop_anime), default_set = crc("Default"), cover = cover,
+    backdrop_anime = crc(config.backdrop_anime), default_set = crc("Default"), cover = cover,
     guide_line = crc("mainmenu90_05_content_guide_line01"), cursor = crc("cmn05_01_cursor"),
     button_guide = crc("mainmenu01_06_base_button_guide"), button = crc("mainmenu01_07_button_guide"),
     back_arrow = crc("mainmenu01_10_return_arrow_button_guide"),
@@ -114,17 +114,17 @@ end
 
 -- The most looks the screen shows: its grid's columns x rows (the size of its pools).
 local function MaxLooks()
-  return L.columns * L.max_rows
+  return config.columns * config.max_rows
 end
 
 -- Reads the layout, the card and its rows; false when one is missing (the screen then closes).
 local function Load()
-  L = VRFW.host.command(VRFW.commands.VRFW_CARD_SKIN_MENU)
-  if type(L) ~= "table" or type(L.menu) ~= "string" then
+  config = VRFW.host.command(VRFW.commands.VRFW_CARD_SKIN_MENU)
+  if type(config) ~= "table" or type(config.menu) ~= "string" then
     Log("open: [config.card_skin_menu] is not served: closing")
     return false
   end
-  local missing = MissingLayout(L)
+  local missing = MissingLayout(config)
   if missing ~= nil then
     Log("open: [config.card_skin_menu] lacks the number(s)", missing, ": closing")
     return false
@@ -152,9 +152,9 @@ end
 
 -- The left edge and the middle of look i's cell, screen px: columns filled row by row, the grid centred on grid_centre_x.
 local function RowAt(i)
-  local col, row = (i - 1) % L.columns, math.floor((i - 1) / L.columns)
-  local left = L.grid_centre_x - (L.columns * L.cell_w + (L.columns - 1) * L.col_gap) / 2
-  return left + col * (L.cell_w + L.col_gap), L.grid_y + row * (L.plate_h * L.row_scale + L.row_gap)
+  local col, row = (i - 1) % config.columns, math.floor((i - 1) / config.columns)
+  local left = config.grid_centre_x - (config.columns * config.cell_w + (config.columns - 1) * config.col_gap) / 2
+  return left + col * (config.cell_w + config.col_gap), config.grid_y + row * (config.plate_h * config.row_scale + config.row_gap)
 end
 
 -- The pointer box of every look: its cell's list row plate as Row draws it (cell_w wide, plate_h x row_scale tall,
@@ -163,14 +163,14 @@ local function Zones()
   local zones = {}
   for i = 1, #S.rows do
     local left, y = RowAt(i)
-    zones[i] = {x = left + L.cell_w / 2, y = y, hw = L.cell_w / 2, hh = L.plate_h * L.row_scale / 2}
+    zones[i] = {x = left + config.cell_w / 2, y = y, hw = config.cell_w / 2, hh = config.plate_h * config.row_scale / 2}
   end
   return zones
 end
 
 -- The across scale of a cell's list row plate: cell_w wide.
 local function PlateScaleX()
-  return L.cell_w / L.plate_w
+  return config.cell_w / config.plate_w
 end
 
 -- Part `slot` of row i: its instance of the part layer.
@@ -188,20 +188,20 @@ end
 local function Line(idx, text, x, y, lit)
   local N = S.N
   Kit.show(N.text, idx)
-  Kit.scale(N.text, idx, L.text_scale, L.text_scale)
+  Kit.scale(N.text, idx, config.text_scale, config.text_scale)
   Menu(VRFW.commands.SET_MENU_TEXT_STRING, N.text, lit and N.text_on or N.text_off, text, idx)
   Menu(VRFW.commands.SET_MENU_TEXT_VISIBLE, N.text, N.text_on, lit, idx)
   Menu(VRFW.commands.SET_MENU_TEXT_VISIBLE, N.text, N.text_off, not lit, idx)
-  Priority(N.text, idx, L.priority_text)
-  Kit.place(N.text, idx, x - L.text_node_x * L.text_scale, y)
+  Priority(N.text, idx, config.priority_text)
+  Kit.place(N.text, idx, x - config.text_node_x * config.text_scale, y)
 end
 
 -- The size a banner of `width` x `height` px is drawn at: its own aspect ratio, as large as the banner box allows.
 local function BannerSize(width, height)
   if (tonumber(width) or 0) <= 0 or (tonumber(height) or 0) <= 0 then
-    return L.banner_w, L.banner_h
+    return config.banner_w, config.banner_h
   end
-  local scale = math.min(L.banner_w / width, L.banner_h / height)
+  local scale = math.min(config.banner_w / width, config.banner_h / height)
   return width * scale, height * scale
 end
 
@@ -216,8 +216,8 @@ local function Banner(i, x, y)
   end
   local w, h = BannerSize(banner.width, banner.height)
   VRFW.card_style.retail(Kit.textured_quad, N.part, idx, tex_crc, VRFW.crc32(banner.sprite), x + w / 2, y, w, h)
-  Priority(N.part, idx, L.priority_part)
-  Kit.set(N.part, idx, "a", VRFW.screen_kit.C.ALPHA, N.part, idx, 0, S.rows[i].locked and L.locked_alpha or 1)
+  Priority(N.part, idx, config.priority_part)
+  Kit.set(N.part, idx, "a", VRFW.screen_kit.C.ALPHA, N.part, idx, 0, S.rows[i].locked and config.locked_alpha or 1)
 end
 
 -- Draws mark `role` (screen art) on part `slot` of row i centred on (x, y), w x h; hidden when `on` is false.
@@ -228,7 +228,7 @@ local function Mark(i, slot, role, on, x, y, w, h)
     return
   end
   Kit.art_quad(N.part, idx, role, x, y, w, h)
-  Priority(N.part, idx, L.priority_part)
+  Priority(N.part, idx, config.priority_part)
 end
 
 -- Draws a locked row's token cost, middle at y, ending cost_dx left of x (the cell's right edge): «×n» in the last
@@ -241,9 +241,9 @@ local function Cost(i, x, y)
     Kit.hide_off_screen(N.text, idx)
     return
   end
-  local text_x = x - L.cost_dx - L.cost_text_w
-  Kit.item_icon(N.icon, idx, row.cost.item, text_x - L.cost_gap - L.cost_icon / 2, y, L.cost_icon, L.cost_icon)
-  Priority(N.icon, idx, L.priority_part)
+  local text_x = x - config.cost_dx - config.cost_text_w
+  Kit.item_icon(N.icon, idx, row.cost.item, text_x - config.cost_gap - config.cost_icon / 2, y, config.cost_icon, config.cost_icon)
+  Priority(N.icon, idx, config.priority_part)
   Line(idx, Text(TEXT.cost, row.cost.count), text_x, y, i == S.sel)
 end
 
@@ -253,15 +253,15 @@ local function Row(i)
   local left, y = RowAt(i)
   local lit = i == S.sel
   Kit.show(N.row, idx)
-  Kit.scale(N.row, idx, PlateScaleX(), L.row_scale)
-  Priority(N.row, idx, L.priority_row)
-  Kit.place(N.row, idx, left + L.plate_left * PlateScaleX(), y)
+  Kit.scale(N.row, idx, PlateScaleX(), config.row_scale)
+  Priority(N.row, idx, config.priority_row)
+  Kit.place(N.row, idx, left + config.plate_left * PlateScaleX(), y)
   Menu(VRFW.commands.SET_MESH_VISIBLE, N.row, N.plate_on, lit, idx)
   Menu(VRFW.commands.SET_MESH_VISIBLE, N.row, N.plate_off, not lit, idx)
-  Mark(i, PART.check, "check", row.worn == true, left + L.check_dx, y, L.check_w, L.check_h)
-  Banner(i, left + L.banner_dx, y)
-  local right = left + L.cell_w
-  Mark(i, PART.lock, "lock", row.locked == true, right - L.lock_dx, y, L.lock_w, L.lock_h)
+  Mark(i, PART.check, "check", row.worn == true, left + config.check_dx, y, config.check_w, config.check_h)
+  Banner(i, left + config.banner_dx, y)
+  local right = left + config.cell_w
+  Mark(i, PART.lock, "lock", row.locked == true, right - config.lock_dx, y, config.lock_w, config.lock_h)
   Cost(i, right, y)
 end
 
@@ -277,7 +277,7 @@ local function Card()
   Kit.show(N.card, 0)
   -- at card_scale (no size): the size of the player page's own big card
   local drawn = (tonumber(row.frame) or 0) ~= 0 and VRFW.card_style.in_look(row.look, VRFW.player_card.draw_owned,
-    N.card, 0, S.card, L.card_x, L.card_y, nil, {level = 0, name = true, priority = L.priority_card, scale = L.card_scale})
+    N.card, 0, S.card, config.card_x, config.card_y, nil, {level = 0, name = true, priority = config.priority_card, scale = config.card_scale})
   Kit.forget(N.card, 0, "pos")    -- the card module placed it: the kit's off-screen place is no longer current
   if not drawn then
     Kit.hide_off_screen(N.card, 0)
@@ -295,7 +295,7 @@ local function DrawNow()
   for i = 1, #S.rows do
     Row(i)
   end
-  Line(MaxLooks(), Text(TEXT.worn, S.rows[S.worn].name), L.worn_x, L.worn_y, false)
+  Line(MaxLooks(), Text(TEXT.worn, S.rows[S.worn].name), config.worn_x, config.worn_y, false)
   Card()
   Header()
 end
@@ -321,13 +321,13 @@ end
 local function ButtonGuide()
   local N = S.N
   Menu(VRFW.commands.GUIDE_TEXTS, N.menu, N.button_guide, {VRFW.crc32(TEXT.equip)}, {VRFW.menu_keys.GLYPH_ENTER},
-    {L.guide_offset}, {}, {})
+    {config.guide_offset}, {}, {})
   Menu(VRFW.commands.GUIDE_KEYS, N.menu, N.button_guide, {N.enter})
 end
 
 -- The game's header: its look, no main or sub icon, the screen's title in the sub title line (retail UpdateHeader).
 local function SetupHeader()
-  VRFW.top_header.setup(S.N.header, L.header_mode_icon, VRFW.crc32("vrfw_card_skin_title"))
+  VRFW.top_header.setup(S.N.header, config.header_mode_icon, VRFW.crc32("vrfw_card_skin_title"))
   Header()
 end
 
@@ -336,7 +336,7 @@ local function Select(i)
     return
   end
   S.sel = i
-  Sound(L.sound_move)
+  Sound(config.sound_move)
   Draw()
 end
 
@@ -373,9 +373,9 @@ end
 -- The game's black backdrop: over every layer of the menus below, at the layout's opacity, shown as the game's
 -- overlay screens show it (its anime, no fade).
 local function SetupBackdrop(layer, idx)
-  Priority(layer, idx, L.priority_backdrop)
+  Priority(layer, idx, config.priority_backdrop)
   Menu(VRFW.commands.PLAY_ANIME_TYPE, layer, idx, S.N.backdrop_anime, 0, S.N.default_set)
-  Kit.set(layer, idx, "a", VRFW.screen_kit.C.ALPHA, layer, idx, 0, L.backdrop_alpha)
+  Kit.set(layer, idx, "a", VRFW.screen_kit.C.ALPHA, layer, idx, 0, config.backdrop_alpha)
 end
 
 local function CloseNow()
@@ -432,7 +432,7 @@ end
 
 function OnInit()
   Log = VRFW.logger.new("card_skin_menu")
-  S.ready, S.closing, L = false, nil, nil
+  S.ready, S.closing, config = false, nil, nil
   S.covered, S.news = nil, nil
   if Kit ~= nil then
     Kit.reset()           -- an earlier opening's item icon paints go with its kit
@@ -461,7 +461,7 @@ function OnSetupLayer(layer, idx)
   if layer == N.backdrop then
     SetupBackdrop(layer, idx)
   elseif layer == N.header then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
     SetupHeader()
     OpenPools()
   elseif layer == N.anchor or layer == N.row or layer == N.text then
@@ -474,10 +474,10 @@ function OnSetupLayer(layer, idx)
   elseif layer == N.guide_line then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false)
   elseif layer == N.button_guide then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
     ButtonGuide()
   elseif layer == N.button or layer == N.back_arrow then
-    Priority(layer, idx, L.priority_chrome)
+    Priority(layer, idx, config.priority_chrome)
   end
 end
 
@@ -506,8 +506,8 @@ end
 
 -- The look Down goes to from look i: the one under it, or the last look when the row under it ends before it.
 local function Below(i)
-  local below = i + L.columns
-  if below > #S.rows and math.floor((i - 1) / L.columns) < math.floor((#S.rows - 1) / L.columns) then
+  local below = i + config.columns
+  if below > #S.rows and math.floor((i - 1) / config.columns) < math.floor((#S.rows - 1) / config.columns) then
     return #S.rows
   end
   return below
@@ -516,7 +516,7 @@ end
 -- Accept on the look under the cursor.
 local function Accept()
   if S.ready then
-    Leave(S.sel, L.sound_pick, "pick")
+    Leave(S.sel, config.sound_pick, "pick")
   end
 end
 
@@ -562,7 +562,7 @@ function OnFunction(a1, a2)
   local id = (a1 == N.up or a1 == N.down or a1 == N.left or a1 == N.right) and a1 or a2
   Ptr.key_step()
   if id == N.up then
-    Select(S.sel - L.columns)
+    Select(S.sel - config.columns)
   elseif id == N.down then
     Select(Below(S.sel))
   elseif id == N.left then
@@ -575,7 +575,7 @@ end
 
 function OnBack()
   if S.ready then
-    Leave(0, L.sound_back, "back")
+    Leave(0, config.sound_back, "back")
   end
   return 1
 end

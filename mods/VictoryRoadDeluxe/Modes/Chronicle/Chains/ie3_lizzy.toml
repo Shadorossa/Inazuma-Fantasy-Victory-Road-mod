@@ -1,0 +1,233 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ie3_lizzy"` in chain_ie3_lizzy_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ie3_lizzy"
+game = "VR.Match.Graduation_Team_B"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+allow_adjacent_chests = true  # the 3DS original's clear chest beside its S chest at the end of each road, kept (owner 2026-11-25: as it was before)
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Lucia's Ultimate Tournament",
+  es = "Torneo especial de Lizzy",
+  fr = "Tournoi spécial de Lizzy",
+  de = "Lizzys Spezialturnier",
+  it = "Super torneo di Lacey",
+  pt = "Torneio especial da Lizzy",
+  ja = "ルシェの特別大会",
+  zh_hans = "露榭的特别大赛",
+  zh_hant = "露榭的特別大賽",
+}
+board = { layout = "hex", cols = 7, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO), one page; a third row for chest lz_s_chest_1 behind its lock (owner 2026-12-01)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# 1: Los Especialistas / The Specialists (IE3 level 54)
+[[add.tile]]
+id = "lz_specialists"
+at = [2, 1]
+links = ["lz_tiki_taka_tro", "start"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Specials"
+level = 135
+drops = {
+  "VR.Technique.Almighty_Cannon" = 15,  # «Almighty Cannon» (original drop)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+  "VR.Technique.Super_Sumo_Stomp" = 15,  # «Super Sumo Stomp» (a move this team plays)
+  "VR.Technique.Nitro_Slap" = 15,  # «Nitro Slap» (a move this team plays)
+  "VR.Technique.Million_Hands" = 15,  # «Million Hands» (a move this team plays)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+}
+
+# 2: Maestros Tiki-taka / The Tiki-Taka Troupe (IE3 level 59)
+[[add.tile]]
+id = "lz_tiki_taka_tro"
+at = [3, 1]
+links = ["lz_bolting_beaus"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Skill_Stars"
+level = 140
+drops = {
+  "VR.Technique.Ghost_Pull" = 20,  # «Ghost Pull» (original drop)
+  "VR.Technique.Procyon_Net" = 15,  # «Procyon Net» (a move this team plays)
+  "VR.Technique.Temporal_Wall" = 15,  # «Temporal Wall» (a move this team plays)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a move this team plays)
+  "VR.Technique.Volcano_Cut" = 15,  # «Volcano Cut» (a move this team plays)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a usual drop of the same game)
+}
+
+# 3: Galanes Electrizantes / The Bolting Beaus (IE3 level 59)
+[[add.tile]]
+id = "lz_bolting_beaus"
+at = [4, 1]
+links = ["lz_liquid_footba"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Ikemen_Sparks"
+level = 140
+challenge = "VictoryRoadDeluxe.GirlsOnly"  # IE3 Team Ogre board condition (ClearCondition 5): girls only
+drops = {
+  "VR.Technique.Dragon_Tornado" = 20,  # «Dragon Tornado» (original drop)
+  "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.God_Hand_X" = 15,  # «God Hand X» (a move this team plays)
+  "VR.Technique.Mugen_The_Hand" = 15,  # «Mugen the Hand» (a move this team plays)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a move this team plays)
+  "VR.Technique.Shooting_Star" = 15,  # «Shooting Star» (a usual drop of the same game)
+}
+
+# 4: Fútbol Líquido / Liquid Football (IE3 level 65)
+[[add.tile]]
+id = "lz_liquid_footba"
+at = [5, 1]
+links = ["lz_solely_goalie"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Water_Boys"
+level = 146
+drops = {
+  "VR.Technique.Reflect_Buster" = 20,  # «Reflect Buster» (original drop)
+  "VR.Technique.The_Typhoon" = 3,  # «The Typhoon» (original drop)
+  "VR.Technique.Barrier_Reef" = 15,  # «Barrier Reef» (a move this team plays)
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Kangaroo_Kick" = 15,  # «Kangaroo Kick» (a move this team plays)
+  "VR.Technique.Tsunami_Boost" = 15,  # «Tsunami Boost» (a move this team plays)
+}
+
+# 5: Porteros Delanteros / Solely Goalies (IE3 level 65)
+[[add.tile]]
+id = "lz_solely_goalie"
+at = [6, 1]
+links = ["lz_absolute_lege"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Keeper_Stars"
+level = 146
+challenge = "VictoryRoadDeluxe.NoKeeperMoves"  # IE3 Team Ogre board condition (ClearCondition 10): no goalkeeping special moves
+drops = {
+  "VR.Technique.The_Phoenix" = 20,  # «The Phoenix» (original drop)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.Fist_Of_Justice" = 15,  # «Fist of Justice» (a move this team plays)
+  "VR.Technique.Double_Touch" = 15,  # «Double Touch» (a usual drop of the same game)
+}
+
+# 6: Leyendas de Antaño / The Absolute Legends (IE3 level 70)
+[[add.tile]]
+id = "lz_absolute_lege"
+at = [7, 1]
+links = ["lz_bombshells"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Inazuma_Legend"
+level = 151
+drops = {
+  "VR.Equipment.Legendary_Gloves" = 15,  # «Legendary Gloves» (original drop)
+  "VR.Technique.Clone_Penguin" = 10,  # «Clone Penguin» (original drop)
+  "eq_sh9773010" = 8,  # «Legendary boots» (original drop)
+  "VR.Technique.Double_Rocket" = 15,  # «Double Rocket» (a move this team plays)
+  "VR.Technique.Shot_Trap" = 15,  # «Shot Trap» (a move this team plays)
+  "VR.Technique.Fiend_Hand" = 15,  # «Fiend Hand» (a move this team plays)
+}
+
+# 7: Chicas Explosivas / The Bombshells (IE3 level 73)
+[[add.tile]]
+id = "lz_bombshells"
+at = [7, 2]
+links = ["lz_2010_champs"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Oiroke_Bombers"
+level = 154
+challenge = "VictoryRoadDeluxe.BoysOnly"  # IE3 Team Ogre board condition (ClearCondition 6): boys only
+drops = {
+  "VR.Technique.Claw_Slash" = 15,  # «Claw Slash» (a move this team plays)
+  "VR.Technique.Table_Turner" = 15,  # «Table-Turner» (a move this team plays)
+  "VR.Technique.God_Catch" = 15,  # «God Catch» (a move this team plays)
+  "VR.Technique.Sleeping_Dust" = 15,  # «Sleeping Dust» (a move this team plays)
+  "VR.Technique.Magic" = 15,  # «Magic» (a usual drop of the same game)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+}
+
+# 8: Campeones de 2010 / The 2010 Champs (IE3 level 77): チャンプ２０１０, its own team and crest, not Los Rojos (owner 2026-11-24)
+[[add.tile]]
+id = "lz_2010_champs"
+at = [6, 2]
+links = ["lz_neo_raimon"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_2010_Champs"
+level = 158
+drops = {
+  "VR.Technique.Matador_Feint" = 25,  # «Matador Feint» (original drop)
+  "VR.Technique.Slingshot" = 15,  # «Slingshot» (original drop)
+  "VR.Technique.Horn_Train" = 15,  # «Horn Train» (a move this team plays)
+  "VR.Technique.The_Stinger" = 15,  # «The Stinger» (a move this team plays)
+  "VR.Technique.Fireball_Head" = 15,  # «Fireball Head» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+}
+
+# 9: Neo Raimon / Neo Raimon (IE3 level 80)
+[[add.tile]]
+id = "lz_neo_raimon"
+at = [5, 2]
+links = ["lz_intl_allstars"]
+team = "VR.Team.Neo_Raimon"
+level = 161
+drops = {
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Fireball_Knuckle" = 15,  # «Fireball Knuckle» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.Stone_Prison" = 15,  # «Stone Prison» (a usual drop of the same game)
+  "VR.Technique.Super_Elastico" = 15,  # «Super Elastico» (a usual drop of the same game)
+}
+
+# 10: Sel. Mundial Redux / Int'l Allstars Redux (IE3 level 84)
+[[add.tile]]
+id = "lz_intl_allstars"
+at = [4, 2]
+links = ["lz_chest_1"]
+team = "VictoryRoadDeluxe.Team.Ct_Wk_Shin_Sekai_Senbatsu"
+level = 165
+drops = {
+  "VR.Technique.Soul_Hand" = 15,  # «Soul Hand» (original drop)
+  "VR.Technique.Sub_Terfuge" = 2,  # «Sub-Terfuge» (original drop)
+  "VR.Technique.X_Blast" = 15,  # «X Blast» (a move this team plays)
+  "VR.Technique.God_Hand_X" = 15,  # «God Hand X» (a move this team plays)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a move this team plays)
+  "VR.Technique.Heavy_Mettle" = 15,  # «Heavy Mettle» (a move this team plays)
+}
+
+# chest: IE3 reward «Vagueza» (no VR item: empty)
+# filled: «Mejora de supertécnica» (the IE3 chest has no VR twin; owner 2026-11-30: no coach medal)
+[[add.tile]]
+id = "lz_chest_1"
+kind = "chest"
+at = [3, 2]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # «Mejora de supertécnica» (owner 2026-11-30: no coach medal)
+]
+
+# the S chest (every match of its branch won with rank S): IE3 reward «Mano espiritual»
+[[add.tile]]
+id = "lz_s_chest_1"
+kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
+at = [2, 3]  # was [2, 2]: lock lz_lock_1 took that cell (owner 2026-12-01)
+rewards = [
+  { item = "VR.Technique.Soul_Hand" },  # Mano espiritual (manual)
+]
+
+# no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above)
+# VictoryRoadDeluxe.NoKeeperMoves: declared by chain_ie3_david.toml; GirlsOnly / BoysOnly: chain_ares_legend.toml
+
+# the start («Inicio»)
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 1]
+
+[[add.tile]]
+id = "lz_lock_1"
+kind = "lock"  # the lock before chest lz_s_chest_1: rank S on every earlier match (owner 2026-12-01)
+at = [2, 2]
+links = ["lz_chest_1", "lz_s_chest_1"]
+needs = { previous_rank = "S" }  # every earlier match of this board, derived from its roads (owner 2026-12-01)

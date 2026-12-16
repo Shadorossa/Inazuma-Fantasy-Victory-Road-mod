@@ -82,8 +82,8 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
           for _, m in ipairs(G.DOTS_HIDE) do
             Cmd(C.MESH, G.DOTS, m, false, k)
           end
-          Cmd(C.TEXT_VIS, G.DOTS, 355816102 --[[_text_btn_l01]], false, k)
-          Cmd(C.TEXT_VIS, G.DOTS, 59628764 --[[_text_btn_r01]], false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, VRFW.name_ids._text_btn_l01, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, VRFW.name_ids._text_btn_r01, false, k)
           -- Places the copy's _page01_off at copy-local (1362, -949) from the status base root.
           Cmd(C.POS, G.DOTS, G.DOT_X[k + 1] + shift - 1362 - 1358, 540 + 34, 0, k)   -- y 915
         end
@@ -106,7 +106,7 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
     if type(funcLuaCommand) ~= "function" or G.view_mode() then
       return false
     end
-    return VRFW.menu.presence.ask(264888438 --[[CMND_IS_EXIST_MENU]], G.SHOP_MENU)   -- kept until a menu opens or closes
+    return VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, G.SHOP_MENU)   -- kept until a menu opens or closes
   end
 
   -- the archetype icon's slanted box
@@ -139,15 +139,15 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
   -- the title, at a fixed place (also without a title); no icon = hidden. Box = gauge copy victoryroaddeluxe_page_type_tag showing
   -- victoryroaddeluxe_page_type_tag_band<n> (n = icon count); icons = the gauge copy instances victoryroaddeluxe_page_type_icon 0..G.TT_BOX.max - 1. The icons are
   -- read when the shown player changes (G.type_tag_fill from the header fill); the step follows the page's visibility.
-  G.TTAG, G.TICON = 1636708520 --[[victoryroaddeluxe_page_type_tag]], 3377125148 --[[victoryroaddeluxe_page_type_icon]]
-  G.TICON_TRACE = {[0] = 3759393209 --[[victoryroaddeluxe_page_type_icon0]], 2534734127 --[[victoryroaddeluxe_page_type_icon1]], 236824725 --[[victoryroaddeluxe_page_type_icon2]]}
-  G.SP_TYPETAG = {780774499 --[[victoryroaddeluxe_page_type_tag_band1]], 3078684121 --[[victoryroaddeluxe_page_type_tag_band2]], 3230125391 --[[victoryroaddeluxe_page_type_tag_band3]]}
+  G.TTAG, G.TICON = VRFW.name_ids.victoryroaddeluxe_page_type_tag, VRFW.name_ids.victoryroaddeluxe_page_type_icon
+  G.TICON_TRACE = {[0] = VRFW.name_ids.victoryroaddeluxe_page_type_icon0, VRFW.name_ids.victoryroaddeluxe_page_type_icon1, VRFW.name_ids.victoryroaddeluxe_page_type_icon2}
+  G.SP_TYPETAG = {VRFW.name_ids.victoryroaddeluxe_page_type_tag_band1, VRFW.name_ids.victoryroaddeluxe_page_type_tag_band2, VRFW.name_ids.victoryroaddeluxe_page_type_tag_band3}
   G.TT_BOX = {h = 21, icon = 17, gap = 4, pad = 9, slant = 0.3226, k = 4, shadow = 3, max = 3}
   G.TT_RECT = {1520, 143, 175, 28}           -- the header's rarity title rect (player_header.toml _player_rarity01)
   G.TT_CENTRE = 0.4805                       -- the title's visible rows' centre (icon_rarity rows 9..114 of 128)
   G.TT_X = 1688                              -- the box's left corner: 5 px right of the title band's bottom-right end
-  G.CMD_TAGS = 3383170875 --[[CMND_VRFW_CHARACTER_TAGS]]
-  G.CMD_TAG_SCALE = 3073231416 --[[CMND_VICTORYROADDELUXE_PAGE_TYPE_TAG_SCALE]]
+  G.CMD_TAGS = VRFW.commands.VRFW_CHARACTER_TAGS
+  G.CMD_TAG_SCALE = VRFW.commands.VICTORYROADDELUXE_PAGE_TYPE_TAG_SCALE
 
   -- The size factor of the whole type tag (options.toml [config.player_page] type_tag_scale), kept once answered; 1 while the
   -- command does not answer. The tag grows from its bottom-left corner, so it keeps sitting on the header plate.
@@ -227,7 +227,7 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
     if not G.ready[L * 16] then
       G.ready[L * 16] = true
       Cmd(C.TRACE, G.PAGE, 0, L, true)
-      for _, m in ipairs({G.N_TOP, G.N_SIDE, 2043683848 --[[_hp_bar02]]}) do
+      for _, m in ipairs({G.N_TOP, G.N_SIDE, VRFW.name_ids._hp_bar02}) do
         Cmd(C.MESH, L, m, false, 0)
       end
     end
@@ -235,7 +235,7 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
       if not G.ready[I * 16 + i] and Opened(I, i) == true then
         G.ready[I * 16 + i] = true
         Cmd(C.TRACE, G.PAGE, 0, G.TICON_TRACE[i], true)
-        for _, m in ipairs({G.N_TOP, G.N_SIDE, 2043683848 --[[_hp_bar02]]}) do
+        for _, m in ipairs({G.N_TOP, G.N_SIDE, VRFW.name_ids._hp_bar02}) do
           Cmd(C.MESH, I, m, false, i)
         end
       end

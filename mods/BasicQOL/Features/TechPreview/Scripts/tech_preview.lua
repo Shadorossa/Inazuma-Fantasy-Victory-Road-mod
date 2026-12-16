@@ -1,6 +1,6 @@
 -- vrfw: memory_kb = 65536
--- BasicQOL's scripts of the technique preview (docs/mods/basicqol.md).
--- Technique preview: reads skill, chara_base and chara_model / chara_body at load; a query reads the active squad.
+-- BasicQOL's scripts of the full-screen previews: special moves and goal celebrations (docs/mods/basicqol.md).
+-- Reads skill, chara_base and chara_model / chara_body at load; a query reads the active squad.
 
 BasicQOL = BasicQOL or {}
 BasicQOL.TechPreview = BasicQOL.TechPreview or {}
@@ -13,10 +13,10 @@ local Id = VRFW.ids
 local u32, hex = Id.unsigned, Id.hex_text
 
 -- Technique preview: the cut-in of a special move, played with a squad player from the ability list
--- (graft basicqol_tech_preview, Features/TechPreview/Patches/all/400_basicqol_tech_preview.lua). Every value is options.toml [config.tech_preview].
+-- (graft basicqol_tech_preview, player Features/TechPreview/Patches/all/401_basicqol_event_preview.lua). Every value is options.toml [config.tech_preview].
 local cfg = VRFW.config("tech_preview")
 local REQUIRED = { "lineup", "positions", "opponent_positions", "prefer_learners", "need_any_menu", "off_with_menus", "hide_menus", "bar_menus",
-  "bar_layers", "list_layers", "carrier_menu", "carrier_layer", "backdrop", "fade_s", "bgm_fade_s",
+  "bar_layers", "list_layers", "card_effect_layers", "card_effects", "carrier_menu", "carrier_layer", "backdrop", "fade_s", "bgm_fade_s",
   "cast_layer", "model_wait_seconds", "max_seconds", "back_skips" }
 do
   local missing = {}
@@ -112,6 +112,14 @@ end
 -- Position 1 (GK) of chara_param: the keeper's role, who wears the keeper version of the kit.
 local KEEPER = 1
 
+-- The model name of base character `base` (the event's model argument) and his body rig (1-4), or nil without a name.
+local function model_of(base)
+  local ok, character = pcall(VRFW.character.character, base)
+  local name = ok and type(character) == "table" and character.name or nil
+  if type(name) ~= "string" or name == "" then return nil end
+  return name, model_bodies()[base_model(base) or 0] or 1
+end
+
 -- A field player of the squad: never a coach or manager (owner 2026-12-07: the preview casts only field players),
 -- with a character and a field position (1 GK .. 4 DF).
 local function field(m)
@@ -183,10 +191,8 @@ function TP.Plan(skill)
   if not members then return no(why) end
   local m, how = pick(field_members(members), want, learner_test(skill))
   if not m then return no(how) end
-  local okc, ch = pcall(VRFW.character.character, m.base)
-  local name = okc and type(ch) == "table" and ch.name or nil
-  if type(name) ~= "string" or name == "" then return no("the performer's character has no name") end
-  local body = model_bodies()[base_model(m.base) or 0] or 1
+  local name, body = model_of(m.base)
+  if not name then return no("the performer's character has no name") end
   if last_logged ~= skill then
     last_logged = skill
     VRFW.debug("tech_preview: " .. string.format("move %s: %s (category %d, %d player(s)) by %s (card %s, slot %d, position %d: %s), body %d",
@@ -198,10 +204,9 @@ end
 -- a squad member as a cast member in a seat of position `want`: its handle, model name (the event's model argument),
 -- body rig and whether it wears the keeper version of the kit (the seat is the keeper's), or nil
 local function member(m, want)
-  local okc, ch = pcall(VRFW.character.character, m.base)
-  local name = okc and type(ch) == "table" and ch.name or nil
-  if type(name) ~= "string" or name == "" then return nil end
-  return { hdl = m.hdl, name = name, body = model_bodies()[base_model(m.base) or 0] or 1, keeper = want == KEEPER }
+  local name, body = model_of(m.base)
+  if not name then return nil end
+  return { hdl = m.hdl, name = name, body = body, keeper = want == KEEPER }
 end
 
 -- the position of opponent seat `i` (1-based) for a move of `category`: options.toml [config.tech_preview]
@@ -212,17 +217,16 @@ local function opponent_position(category, i)
   return tonumber(list[math.min(i, #list)]) or 0
 end
 
--- CMND_BASICQOL_TECH_PREVIEW_CAST(skill, performer handle, player seats, opponent seats, by-name models "a,b") ->
--- { set, keeper, partners = { member… }, opponents = { member… }, named = { model name… } }: field players of the
+-- CMND_BASICQOL_TECH_PREVIEW_CAST(skill, performer handle, player seats, opponent seats) ->
+-- { set, keeper, partners = { member… }, opponents = { member… } }: field players of the
 -- active squad only (never a coach or manager). `set` = the squad's logical team set (its kit), `keeper` = the
 -- performer wears the keeper kit. Partners: the performer's chosen combo partners first (BasicQOL.ComboGet), then
 -- players at the performer's position (learners of the move first); opponents: per seat, players at the seat's position
--- (opponent_positions: a keeper for the keeper's seat, a defender for a blocker); the models the event loads by name
--- that are character models (the ball, keshins), which a menu can hold.
-function TP.Cast(skill, performer, players, opponents, named)
+-- (opponent_positions: a keeper for the keeper's seat, a defender for a blocker).
+function TP.Cast(skill, performer, players, opponents)
   skill, performer = u32(skill), u32(performer)
   local all = ActiveSquad.members()
-  local out = { set = -1, keeper = false, partners = {}, opponents = {}, named = {} }
+  local out = { set = -1, keeper = false, partners = {}, opponents = {} }
   local mv = moves()[skill]
   if cfg == nil or not all or not mv then return out end
   out.set = ActiveSquad.set() or -1
@@ -240,8 +244,8 @@ function TP.Cast(skill, performer, players, opponents, named)
     list[#list + 1] = member(m, seat)
   end
   local want_partners = math.max(0, (tonumber(players) or 0) - 1)
-  if want_partners > 0 and type(BasicQOL.ComboGet) == "function" then
-    local res = table.pack(pcall(BasicQOL.ComboGet, performer, skill))
+  if want_partners > 0 then
+    local res = table.pack(pcall(VRFW.call_script, "BasicQOL.ComboGet", performer, skill))
     if res[1] and res[2] == true then
       for i = 3, res.n do
         if #out.partners < want_partners then take(out.partners, by_hdl[u32(res[i] or 0)], want) end
@@ -262,29 +266,80 @@ function TP.Cast(skill, performer, players, opponents, named)
     if not m then break end
     take(out.opponents, m, seat)
   end
+  return out
+end
+
+-- CMND_BASICQOL_PREVIEW_MODELS("a,b") -> { model name… }: the models an event loads by name that are character models
+-- (the ball, keshins), which a menu can hold.
+function TP.Models(named)
+  local out = {}
   model_bodies()
   for name in tostring(named or ""):gmatch("[^,]+") do
     -- a chara_model row id is crc32 of "mdl_" .. the model name (b000001 -> 0xFD30941C), not of the name itself (until
     -- 2026-12-06 the ball was looked up by crc32 "b000001" and never kept: owner test train31)
-    if MODEL_IDS[u32(VRFW.crc32("mdl_" .. name))] then out.named[#out.named + 1] = name end
+    if MODEL_IDS[u32(VRFW.crc32("mdl_" .. name))] then out[#out + 1] = name end
   end
   return out
 end
 
-local function crcs(list)
+local EVENT_NAMES = nil   -- event id -> event name: the events of the match's table (moves and celebrations, the mods' too)
+local function event_names()
+  if EVENT_NAMES then return EVENT_NAMES end
+  EVENT_NAMES = {}
+  local key = VRFW.table_files.file_name("data/common/gamedata/event/event_env_config_soccer_demo")
+  local ok, rows = pcall(VRFW.table.raw, key, "EVENT_ENV_CONFIG", { 1, 2 })
+  if not ok then
+    warn("event_env_config_soccer_demo not readable: " .. tostring(rows) .. " (no celebration preview)")
+    return EVENT_NAMES
+  end
+  for _, row in ipairs(rows) do
+    if type(row[1]) == "number" and type(row[2]) == "string" then EVENT_NAMES[u32(row[1])] = row[2] end
+  end
+  return EVENT_NAMES
+end
+
+-- CMND_BASICQOL_CELEBRATION_PREVIEW(event id, player handle, position slot) -> ok (0 / 1), event, chara name, body (1-4),
+-- keeper (1 = he wears the keeper kit: the lineup's first place, or a goalkeeper outside the lineup), why
+function TP.Celebration(event, hdl, slot)
+  local function no(why)
+    VRFW.debug("tech_preview: celebration " .. hex(u32(event)) .. ": no preview (" .. why .. ")")
+    return 0, "", "", 0, 0, why
+  end
+  if cfg == nil then return no("options.toml [config.tech_preview] incomplete") end
+  local name = event_names()[u32(event)]
+  if not name then return no("no such event in event_env_config_soccer_demo") end
+  local okr, record = pcall(VRFW.character.record, hdl)
+  local param = okr and type(record) == "table" and record.param or nil
+  local okc, card = pcall(VRFW.character.card, param)
+  if not okc or type(card) ~= "table" or not card.base then return no("the player has no card") end
+  local model, body = model_of(card.base)
+  if not model then return no("the player's character has no name") end
+  local benched = slot < 0 or slot >= cfg.lineup
+  local keeper = slot == 0 or (benched and tonumber(card.position) == KEEPER)
+  return 1, name, model, body, keeper and 1 or 0, ""
+end
+
+-- The crcs of the names of a list, and of a second one after them.
+local function crcs(list, more)
   local out = {}
-  for i, s in ipairs(list or {}) do out[i] = VRFW.crc32(s) end
+  for _, names in ipairs({ list, more }) do
+    for _, name in ipairs(names) do out[#out + 1] = VRFW.crc32(name) end
+  end
   return out
 end
 
--- CMND_BASICQOL_TECH_PREVIEW_CFG() -> the menu side's tunables
-function TP.Config()
+-- CMND_BASICQOL_TECH_PREVIEW_CFG(section) -> the menu side's tunables: [config.tech_preview], the menu and layer lists
+-- joined by the ones of [config.<section>] ("" = none)
+function TP.Config(section)
   if cfg == nil then
     return nil
   end
+  local more = section ~= "" and VRFW.config(section) or {}
   return {
-    need_any = crcs(cfg.need_any_menu), off_with = crcs(cfg.off_with_menus), hide = crcs(cfg.hide_menus),
-    bar_menus = crcs(cfg.bar_menus), bar_layers = crcs(cfg.bar_layers), list_layers = crcs(cfg.list_layers),
+    need_any = crcs(cfg.need_any_menu), off_with = crcs(cfg.off_with_menus),
+    hide = crcs(cfg.hide_menus, more.hide_menus), bar_menus = crcs(cfg.bar_menus, more.bar_menus),
+    bar_layers = crcs(cfg.bar_layers, more.bar_layers), list_layers = crcs(cfg.list_layers),
+    card_effect_layers = crcs(cfg.card_effect_layers), card_effects = crcs(cfg.card_effects),
     carrier = VRFW.crc32(cfg.carrier_menu), carrier_layer = VRFW.crc32(cfg.carrier_layer),
     cast_layer = VRFW.crc32(cfg.cast_layer),
     backdrop = cfg.backdrop ~= "" and VRFW.crc32(cfg.backdrop) or 0,
@@ -297,14 +352,15 @@ end
 do
   local ok, e = pcall(function()
     local t = VRFW.derived("tech_preview_tables", nil, function()
-      moves(); model_bodies(); base_model(0)
-      return { moves = MOVES, model_body = MODEL_BODY, model_ids = MODEL_IDS, base_model = BASE_MODEL }
+      moves(); model_bodies(); base_model(0); event_names()
+      return { moves = MOVES, model_body = MODEL_BODY, model_ids = MODEL_IDS, base_model = BASE_MODEL,
+        event_names = EVENT_NAMES }
     end)
-    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL = t.moves, t.model_body, t.model_ids, t.base_model
+    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL, EVENT_NAMES = t.moves, t.model_body, t.model_ids, t.base_model, t.event_names
   end)
   if not ok then
     warn("tables not read at load (" .. tostring(e) .. "): read when a card asks")
-    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL = nil, nil, nil, nil
+    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL, EVENT_NAMES = nil, nil, nil, nil, nil
   end
 end
 info("ready")

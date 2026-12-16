@@ -8,8 +8,10 @@ local info, warn = VRFW.logger("chara_filter_tab")
 local TYPE = "VRFW.Menu.CharaFilterTab"
 -- the tab's name when several declarations share it (each one is a group of its rows)
 local SHARED_TAB_TEXT = "VRFW.chara_filter_tab_shared"
--- rows the filter's stored mask holds (bits of the u32 the store stub writes)
+-- rows with card masks the tab holds (bits of the u32 the store stub writes, prebuilt/chara_filter.rs `MAX_ROWS`)
 local MAX_ROWS = 32
+-- rows the tab holds in a script list's window: the native row loops compare with a signed byte
+local MAX_LISTED = 127
 -- the callback the test stub calls
 local TAB_PASS = "CharaFilterTab.Pass"
 -- the fact kinds a tab may list: the ones the framework's card masks are built for (prebuilt table
@@ -150,16 +152,18 @@ local function write_row_count(n)
   return true
 end
 
--- the tab's rows, group by group: { name, text | text_id | label, group, of = the row's index in its kind }; the rows
--- past MAX_ROWS are left out with a warning
+-- the tab's rows, group by group: { name, text | text_id | label, group, of = the row's index in its kind }. The rows
+-- with card masks come first and take the filter's MAX_ROWS bits; a script list tests its own rows, so they take none.
+-- The rows past their limit are left out with a warning.
 local function tab_rows(tab)
   local rows = {}
   for g, group in ipairs(tab.groups) do
     local kind_rows = Facts.rows(group.kind) or {}
     group.first = #rows + 1
+    local limit = group.list and MAX_LISTED or MAX_ROWS
     for i, r in ipairs(kind_rows) do
-      if #rows >= MAX_ROWS then
-        warn(string.format("%s: the tab holds %d rows: %s rows from %s on are left out", group.mod, MAX_ROWS, group.kind,
+      if #rows >= limit then
+        warn(string.format("%s: the tab holds %d rows: %s rows from %s on are left out", group.mod, limit, group.kind,
           tostring(r.name)))
         break
       end
@@ -214,10 +218,11 @@ local function start()
     return
   end
   tab.album = extend_album()
-  -- the bits of each group's rows: a player passes the tab when, in every group with a ticked row, he holds one
+  -- the bits of each group's rows (0 = a script list's group, which that list tests): a player passes the tab when, in
+  -- every group with a ticked row, he holds one
   for _, group in ipairs(tab.groups) do
     group.mask = 0
-    for i = group.first, group.last do group.mask = group.mask + 2 ^ (i - 1) end
+    for i = group.first, group.list and 0 or group.last do group.mask = group.mask + 2 ^ (i - 1) end
   end
   local names = {}
   for i, r in ipairs(rows) do names[i] = r.name end
@@ -248,8 +253,7 @@ VRFW.on("hook:" .. TAB_PASS, function(ev)
   end
   local mine, ticked = of[u32(ev.args[1])] or 0, u32(ev.args[2])
   for _, group in ipairs(CharaFilterTab.tab.groups) do
-    -- a script list's group has no card masks: its list tests it (a window the game opens never lists it)
-    local wanted = group.list and 0 or bit32.band(ticked, group.mask)
+    local wanted = bit32.band(ticked, group.mask)
     if wanted ~= 0 and bit32.band(mine, wanted) == 0 then return { ret = 0 } end
   end
   return { ret = 1 }

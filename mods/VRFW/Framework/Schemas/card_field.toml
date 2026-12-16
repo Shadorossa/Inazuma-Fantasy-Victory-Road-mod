@@ -1,5 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
-# Schema of the card fields: extra stats and extra slots of a card that a mod adds, declared so editors read them like the game's own data.
+# Schema of the card fields: extra stats of a card that a mod adds, declared so editors read them like the game's own data.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
 
 [[add]]
@@ -11,8 +11,8 @@ label = {
   es = "Campos de carta",
 }
 doc = {
-  en = "A mod's own stats and slots of every card: where each value is stored, how a card without one gets it, and which moves a slot takes.",
-  es = "Las estadísticas y huecos propios de un mod en cada carta: dónde se guarda cada valor, cómo lo obtiene una carta sin él y qué técnicas admite un hueco.",
+  en = "A mod's own stats of every card: where each value is stored and how a card without one gets it.",
+  es = "Las estadísticas propias de un mod en cada carta: dónde se guarda cada valor y cómo lo obtiene una carta sin él.",
 }
 
 [add.entry.CardStat]
@@ -20,23 +20,15 @@ doc = "an extra stat of every card: stored under `stat` of the character type's 
 stat = { type = "string", required = true, doc = "the key of the character type's `stats` table that stores the value (the character engine's own stat columns)" }
 label = { type = "table", required = true, doc = "language -> the stat's name in editors ({ en = …, es = … })" }
 help = { type = "table", doc = "language -> what the stat does" }
-derive = { type = "string", values = ["none", "mean"], default = "none", doc = "the value of a card that stores 0: none = 0; mean = the rounded mean of the stored `derive_from` stats" }
-derive_from = { type = "strings", doc = "the stats `derive = \"mean\"` averages (keys of the `stats` table)" }
+icon = { type = "string", doc = "its picture: a PNG of the mod, by its path from the mod's folder" }
+match_stat = { type = "bool", default = true, doc = "a stat of the match, drawn in a player's profile with the game's; false = it is listed only (the free training points)" }
+growth = { type = "string", values = ["slow", "normal", "fast"], doc = "the growth type whose curve the stat follows on every card; not written = the card's own" }
+required = { type = "bool", default = false, doc = "every new player must write it, with the game's seven stats (checked while the mod is active)" }
+derive = { type = "string", values = ["none", "mean", "rest"], default = "none", doc = "the value of a card that stores 0: none = 0; mean = the rounded mean of the `derive_from` stats; rest = what the sum of the `derive_from` stats leaves to the best player's (`rule`)" }
+derive_from = { type = "strings", doc = "the stats `derive` reads (keys of the `stats` table, a stat declared before this one too)" }
+rule = { type = "string", doc = "derive = \"rest\": the mod's author setting with its numbers (`training.freedom` = `[config.training.freedom]`), at the reference level: `base` + (`best` - the sum) x `share`, never under `base`; `growth` = the growth of a card without own stats" }
 
 [add.entry.CardStat.id]
-type = "name"
-required = true
-doc = "key <mod>.<name> (a-z 0-9 _)"
-
-[add.entry.CardSlot]
-doc = "an extra slot of every card that holds one aura command: the move of the learn list slot `learn_slot` when its aura type is one of the slot's types, else the card's entry in `card_table`; slots with the same learn_slot share it, the first declared that has a move of its types holds it"
-label = { type = "table", required = true, doc = "language -> the slot's name in editors" }
-help = { type = "table", doc = "language -> what the slot does" }
-types_from = { type = "string", required = true, doc = "where the aura types the slot takes are declared: \"<content folder>:<dotted key>\" (the list of every enabled mod's files there, the last one wins)" }
-learn_slot = { type = "int", min = 1, max = 9, doc = "the learn list slot (1-based) whose move fills the slot; a move learned above the card's level leaves it empty (VRFW.learn.move_locked)" }
-card_table = { type = "string", doc = "a table of card id -> aura command for the cards whose learn list gives the slot nothing: \"<content folder>:<dotted key>\"" }
-
-[add.entry.CardSlot.id]
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"

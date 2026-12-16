@@ -196,11 +196,21 @@ scale = [0.01, 0.01, 1.0]
 # (status_chr_base01_s10). The seasonal frame mesh, the thin card border the game puts round a Diamond plate, is moved
 # off screen above: on the slanted 64 px band it stood out as an outline (owner 2026-12-10). Other features add their
 # attach rows with a [[VRFW.MenuObjectSet]] on this object.
+# The colour preset rarity_color (the game darkens it to 0.27 grey on a Diamond plate, light art) leaves out the build
+# type icon (icon_build_dmy01_mat_02): here it sits on the slanted black box, where the grey icon looked switched off
+# (owner 2026-12-14); it stays white like on every other plate. The level label, «next» and the dorsal shirt icon,
+# on the band itself, keep the preset.
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_soccer11_04pp_header"
 from = "soccer11_04pp_chara_status_info"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_04pp/soccer11_04pp.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm" } },
+]
+remove = [
+    { parameter = "rarity_color" },
+]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "rarity_color", values = ["gtxt_status_lv01_mat_02", "gtxt_status_next01_mat_03", "icon_uniform01_mat_02"] },
 ]
 remove_block = ["CMenuEffectAttachComponent"]
 # The one-row header on every screen that shows the player header plate.

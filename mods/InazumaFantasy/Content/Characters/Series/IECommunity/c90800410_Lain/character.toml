@@ -1,0 +1,106 @@
+type = "VRFW.Character"
+
+# La'in: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as an avatar code (owner batch 2026-12-15). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, element, stats, moves and passive as the supporter sent them; the stats are the card's level-200
+# values. `stamina` (the PE) is the median of the five most similar players of the game, of his position and element;
+# `freedom` follows from the total. The description is the one the supporter sent.
+# The look is the avatar recipe baked like the game's own editor-made characters: the body type of the code, a head model
+# with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800410_Lain/Model, Models/h90800410N, c90800410_Lain.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+# base_row.team_3: the bank's Community tab
+# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 75)
+[[add]]
+id = "Lain"
+template = "VR.Character.Peter_Drent@IE1"
+
+[add.base]
+name = {
+  en = "La'in",
+  es = "La'in",
+  fr = "La'in",
+  de = "La'in",
+  it = "La'in",
+  pt = "La'in",
+  ja = "La'in",
+  zh_hans = "La'in",
+  zh_hant = "La'in",
+}
+upper = "LA'IN"
+description = {
+  en = """
+He often takes mountaineers in at his cabin
+in the mountains of Hokkaido.""",
+  es = """
+Suele acoger a montañeros en su cabaña
+en las montañas de Hokkaido.""",
+  fr = """
+Il accueille souvent des alpinistes dans son chalet
+des montagnes de Hokkaido.""",
+  de = """
+In seiner Hütte in den Bergen von Hokkaido
+nimmt er oft Bergsteiger auf.""",
+  it = """
+Accoglie spesso gli alpinisti nella sua baita
+tra le montagne di Hokkaido.""",
+  pt = """
+Costuma acolher montanhistas em sua cabana
+nas montanhas de Hokkaido.""",
+  ja = """
+北海道の山奥にある自分の小屋に
+登山者をよく泊めてあげる。""",
+  zh_hans = """
+他常在北海道群山中的小屋里
+收留登山客。""",
+  zh_hant = """
+他常在北海道群山中的小屋裡
+收留登山客。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAN02"
+
+[add.model]
+avatar_code = "Dxuu enHP -5qD P&jY QepD cqD? 5U-X jPK$ NFMq tnwk EvXR FtAm 6JCi -asF hd6D wqpD wqBg rcnH rp63 u"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800410/c90800410.g4tx"
+skin = "#FBC2A0"
+exmesh_1 = "h908004101"
+exmesh_2 = 0
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "df"
+element = "wind"
+stats = { kick = 290, control = 221, technique = 208, pressure = 290, physical = 298, intelligence = 322, agility = 180, stamina = 203, freedom = 143 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Frosticle" = 1,
+  "VR.Technique.Ignited_Steal" = 20,
+  "VR.Technique.Frozen_Steal" = 38,
+  "VR.Technique.Polar_Pike" = 60,
+  "VictoryRoadDeluxe.Technique.Wind_Plus" = 80,
+  "VictoryRoadDeluxe.Technique.Fire_Plus" = 100,
+}
+
+# La'in: Asahidake's Winds — the power of his fire and wind techniques +10 %
+[add.passive]
+name = {
+  en = "Asahidake's Winds",
+  es = "Viento de Asahidake",
+  fr = "Vents d'Asahidake",
+  de = "Winde des Asahidake",
+  it = "Venti dell'Asahidake",
+  pt = "Ventos de Asahidake",
+  ja = "旭岳の風",
+  zh_hans = "旭岳之风",
+  zh_hant = "旭岳之風",
+}
+effects = { technique_power = "+10%", if = { technique = { element = ["fire", "wind"] } } }
+icon = ""

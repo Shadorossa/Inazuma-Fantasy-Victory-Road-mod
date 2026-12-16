@@ -6,9 +6,10 @@ name = "vrfw_team_loadout_party"
 base = "game_root"
 chain = ["ROOT_PARTY"]
 
-# The team set the players wear now (the worn team's set: the one a lineup shows, else the active one; -1 = none), set by
-# Scripts/team_loadout.lua at each switch; a change also signals VRFW.team_roster. The "set in use" other
-# scripts read (VictoryRoadDeluxe's automatic role, the passive configuration's roster places).
+# The team set in use (the one a lineup shows or a mode holds, else the one a team list shows, else the game's active
+# team set; -1 = none), set by Scripts/team_loadout.lua at each switch, slot load, active team set change and match
+# start request; a change also signals VRFW.team_roster. The "set in use" other scripts read (the kit combination, the
+# team characters, the keeper swap, VictoryRoadDeluxe's automatic role, the passive configuration's roster places).
 [[VRFW.State]]
 key = "VRFW.team_loadout.worn_set"
 fallback = -1
@@ -47,6 +48,12 @@ handler = "TeamLoadout.View"
 [[VRFW.Command]]
 name = "CMND_VRFW_TEAM_LOADOUT_SHOWN"
 handler = "TeamLoadout.Shown"
+
+# () -> true: the team set in use read again (sent by the menus when the game's active team set may have changed)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_PUBLISH"
+handler = "TeamLoadout.Publish"
+needs = ["Party.LogicalToPhysical", "vrfw_team_loadout_party"]
 
 # () -> true when kept: no team is active (the active team set holds no team: its players left it)
 [[VRFW.Command]]
@@ -105,6 +112,12 @@ handler = "TeamLoadout.SetDelete"
 [[VRFW.Command]]
 name = "CMND_VRFW_PLAYER_SET_PLACING"
 handler = "TeamLoadout.SetPlacing"
+
+# (charaStHdl, slot) -> true: the card wears build `slot` while a menu shows or edits it (TL.set_wear; 0 ends it): the
+# miximax run time finds his fusion in that set meanwhile
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_SET_WEAR"
+handler = "TeamLoadout.SetWear"
 
 # (charaStHdl) -> lines "slot<TAB>kind<TAB>name<TAB>made<TAB>team slots<TAB>partner card id<TAB>partner handle hex"
 # (sets by slot, then extra builds by slot; team slots "<key>\31<appearance>" joined by "\30"), how many

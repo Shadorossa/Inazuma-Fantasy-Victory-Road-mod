@@ -2,7 +2,7 @@
 -- Players Universe, owner 2026-12-10).
 if VRFW.host ~= nil then
   local STEM = VRFW.host.stem()
-  local BUTTONS_LAYER = 1423637364        -- the bottom-left Tab / Alt buttons
+  local BUTTONS_LAYER = VRFW.name_ids.rpg00_05_menu_button_guide        -- the bottom-left Tab / Alt buttons
   local UNIVERSE_BUTTON = 0               -- the Tab button's instance (OpenUniverse)
   local SET_LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE     -- (layer, instance, visible)
 

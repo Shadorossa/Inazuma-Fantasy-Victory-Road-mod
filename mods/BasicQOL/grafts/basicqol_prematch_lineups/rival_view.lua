@@ -20,8 +20,10 @@ P.CLOSE_BUTTON = @crc:cmn03_05_cmn_button_formation_close@
 P.TEAM_PARAM_GUIDE = @crc:mainmenu01_18_team_parameter_button_guide@
 P.FORMATION_MENU = @crc:soccer_formation_menu@
 P.CMD_ENTER = @crc:CMD_ENTER@
+-- The editor's move detail key (CMD_FUNC6's function; its name is not known).
+P.FUNCTION_DETAIL = 3108586762
 -- Functions the read-only view still answers: left, right, detail, close.
-P.ALLOWED_FUNCTIONS = {[@crc:left@] = true, [@crc:right@] = true, [3108586762] = true, [@crc:close@] = true}
+P.ALLOWED_FUNCTIONS = {[@crc:left@] = true, [@crc:right@] = true, [P.FUNCTION_DETAIL] = true, [@crc:close@] = true}
 -- Unnamed game commands: the chara handle at a lineup position; put a handle at a position; two busy
 -- checks of the editor; the team's chara at a position; the editor's member lists; the pre-kick-off lineup commit;
 -- the team's formation write.

@@ -1,28 +1,24 @@
 -- vrfw: order = 20
 -- VRFW's scripts of Characters Archetypes: `order` keeps the framework's one dispatch order over all its script folders (the former
 -- Framework/Scripts name order, docs/internal/scripts.md).
+-- Which archetypes a team plays with (one, or up to three at once: [[VRFW.ArchetypeRules]]), the charge and the rank of
+-- each of a mod's, and what the other readers ask of them (docs/framework/archetype.md).
 
 Archetype = Archetype or {}
 
 local info, warn = VRFW.logger("archetype")
 
 local INVALID = 0xC4DC849A
-local LOADER_EVENT = 951
 local N_SLOTS = 5
 local N_GAME = 6                     -- the game's builds 0-5; 6 = "Libertad" (Freedom)
 local FREEDOM = 6
 local MAX_NUMBER = 63
-local EVENTS = { shot_on_target = true, goal = true, conceded = true, shot = true, no_shot = true }
-local EVENT_CODE = { [1] = "shot_on_target", [2] = "goal", [3] = "shot" }
-local REFRESH_S = 3.0
-local SOURCE = "archetype"
 
 local Id = VRFW.ids
 local u32 = Id.unsigned
 local Actors = VRFW.players
 local Live = VRFW.match.live
 
-local crc = VRFW.crc32
 local Memory = VRFW.memory
 local TableFiles = VRFW.table_files
 
@@ -34,18 +30,19 @@ end
 local rd = Memory.read
 
 local DECL = {}          -- number -> archetype
-local LIST = {}          -- archetypes in declaration order
-local PASS_ARCH = {}     -- passive id -> archetype number
+local LIST = {}          -- archetypes in declaration order (the game's six, whose files only say what they do, are not here)
 local NUMBERS = nil       -- the declared numbers, ascending (CMND_VRFW_ARCHETYPE_LIST)
 
--- the declarations of builds and of match resources, read by their type wherever they sit
-local TYPE, RESOURCE_TYPE = "VRFW.Character.Archetype", "VRFW.Match.Resource"
+-- the declarations, read by their type wherever they sit
+local TYPE = "VRFW.Character.Archetype"
 
-local CHARGE_KEYS = { on = true, add = true, every_s = true }
 local ARCH_KEYS = { id = true, number = true, label = true, description = true, icon = true, icon_large = true,
-  gauge_icon = true, passives = true, rank_charges = true, start_charge = true, charge = true, pick_state = true,
+  gauge_icon = true, passives = true, rank_charges = true, start_charge = true, pick_state = true,
   pick_value = true, rank_state = true, charge_resource = true, rank_up_text = true, rank_down_text = true,
   effects_text = true }
+
+-- how many archetypes a team plays with ([[VRFW.ArchetypeRules]]); nil = one, picked as the game does
+local RULES = nil
 
 local function read_decl(mod, file, a, i)
   local where = string.format("mods/%s/%s: [[add]] #%d", tostring(mod), tostring(file), i)
@@ -54,9 +51,10 @@ local function read_decl(mod, file, a, i)
   end
   if type(a.id) ~= "string" or not a.id:match("^[a-z0-9_]+$") then return nil, where .. ": id = \"a-z 0-9 _\" is required" end
   local n = tonumber(a.number)
-  if not n or n ~= math.floor(n) or n <= FREEDOM or n > MAX_NUMBER then
-    return nil, string.format("%s %s: number = %s: 7..%d (0-5 are the game's builds, 6 «Libertad»)", where, a.id, tostring(a.number), MAX_NUMBER)
+  if not n or n ~= math.floor(n) or n < 0 or n == FREEDOM or n > MAX_NUMBER then
+    return nil, string.format("%s %s: number = %s: 7..%d (6 is «Libertad»)", where, a.id, tostring(a.number), MAX_NUMBER)
   end
+  if n < N_GAME then return false end
   local pick = nil
   if a.pick_state ~= nil then
     local v = tonumber(a.pick_value)
@@ -79,7 +77,7 @@ local function read_decl(mod, file, a, i)
   if type(charges) ~= "table" or #charges == 0 then return nil, where .. " " .. a.id .. ": rank_charges = [ … ] (ascending charges of ranks 1, 2, …) is required" end
   for j, c in ipairs(charges) do
     c = tonumber(c)
-    if not c or c <= 0 or (j > 1 and c <= ranks[j - 1]) then return nil, where .. " " .. a.id .. ": rank_charges must be positive and ascending" end
+    if not c or c < 0 or (j > 1 and c <= ranks[j - 1]) then return nil, where .. " " .. a.id .. ": rank_charges must be 0 or more, and ascending" end
     ranks[j] = c
   end
   local x = {
@@ -90,7 +88,7 @@ local function read_decl(mod, file, a, i)
     rank_up_text = a.rank_up_text and id_of(a.rank_up_text) or 0,
     rank_down_text = a.rank_down_text and id_of(a.rank_down_text) or 0,
     effects_text = a.effects_text and id_of(a.effects_text) or 0,
-    passives = {}, ranks = ranks, max_charge = ranks[#ranks], start = math.max(0, tonumber(a.start_charge) or 0), rules = {},
+    passives = {}, ranks = ranks, max_charge = ranks[#ranks], start = math.max(0, tonumber(a.start_charge) or 0),
     pick = pick, rank_state = a.rank_state, charge_resource = a.charge_resource,
   }
   x.start = math.min(x.start, x.max_charge)
@@ -98,36 +96,35 @@ local function read_decl(mod, file, a, i)
     local id = id_of(p)
     if id then x.passives[#x.passives + 1] = id end
   end
-  for j, c in ipairs(type(a.charge) == "table" and a.charge or {}) do
-    for k in pairs(c) do
-      if not CHARGE_KEYS[k] then return nil, string.format("%s %s: charge #%d: unknown key `%s`", where, a.id, j, tostring(k)) end
-    end
-    if not EVENTS[c.on] then return nil, string.format("%s %s: charge #%d: on = %q (shot_on_target, goal, conceded, shot, no_shot)", where, a.id, j, tostring(c.on)) end
-    local add = tonumber(c.add)
-    if not add then return nil, string.format("%s %s: charge #%d: add = <number> is required", where, a.id, j) end
-    local every = tonumber(c.every_s)
-    if c.on == "no_shot" and not (every and every > 0) then return nil, string.format("%s %s: charge #%d: no_shot needs every_s > 0", where, a.id, j) end
-    x.rules[#x.rules + 1] = { on = c.on, add = add, every = every }
-  end
   return x
 end
 
 local function load_decls()
   local ok, files = pcall(VRFW.files.declarations, TYPE)
   if not ok or type(files) ~= "table" then return end
+  local schema = VRFW.declarations.schema(TYPE)
   for _, f in ipairs(files) do
     local d = f.data or {}
     local arr = type(d.add) == "table" and d.add or {}
     for i, a in ipairs(arr) do
       local x, why = read_decl(f.mod, f.file, a, i)
-      if not x then
+      if x == false then
+        -- one of the game's six: the passive engine has its lines, the game its name and its charge
+      elseif not x then
         warn(why .. ": left out")
       elseif DECL[x.number] then
         warn(string.format("%s: number %d is %s's already: left out", x.key, x.number, DECL[x.number].key))
       else
         DECL[x.number] = x
         LIST[#LIST + 1] = x
-        for _, p in ipairs(x.passives) do PASS_ARCH[p] = x.number end
+      end
+    end
+    for _, r in ipairs(schema and VRFW.declarations.records(schema, f, "ArchetypeRules") or {}) do
+      if RULES then
+        warn(string.format("mods/%s/%s: [[VRFW.ArchetypeRules]]: %s has them already: left out", tostring(f.mod), tostring(f.file), RULES.mod))
+      else
+        RULES = { mod = f.mod, most = r.most or 1, captain = r.captain_points or 1, least = r.least_points or 1,
+          part = r.least_part or 0, option = (r.option or "") ~= "" and (tostring(f.mod) .. "." .. r.option) or nil }
       end
     end
   end
@@ -135,15 +132,9 @@ end
 
 load_decls()
 
-local EFF_FOCUS = crc("vrfw_eff_focus_per_team_event")
-local EFF_TEAM_AT = crc("vrfw_eff_team_shot_at_per_rank")
-local EFF_DRAIN = crc("vrfw_eff_resource_drain_per_rank")
-
 local ROWS = {}          -- passive id -> { { def, value } }
-local DEFS = {}
-local BY_DEF = {}
-local RES_KEY = {}       -- crc32(resource key) -> key
-local ANY_FX = false     -- some passive has a row of the framework's archetype effects
+local BUILDS = {}        -- effect definition -> { the game's builds it counts for }
+local BY_DEF = {}        -- effect definition -> the number of the mod's archetype it counts for
 
 local function number(v)
   if type(v) ~= "number" then return nil end
@@ -177,21 +168,14 @@ local function load_tables()
   ents, rows = nil, nil
   local ek = TableFiles.file_name("data/common/gamedata/soccer/passive_skill_effect_config")
   local P = "PASSIVE_SKILL_EFFECT_INFO"
-  local ee = VRFW.table.entries(ek, { P, P .. "_EXEC_TIMING_DATA", P .. "_TARGET_DATA", P .. "_EFFECT_DATA", P .. "_GRAND_TOTAL_INFO", P .. "_LIST_END" }, true)
+  local ee = VRFW.table.entries(ek, { P, P .. "_GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA" }, true)
   local cur
   for _, e in ipairs(ee) do
-    local n = e.name
-    if n == P then
-      cur = { event = 0, target = 0, cap = 0, effects = {} }
-      DEFS[u32(e[1])] = cur
-    elseif n == P .. "_LIST_END" then
-      cur = nil
-    elseif cur then
-      if n == P .. "_EXEC_TIMING_DATA" then cur.event = u32(e[1])
-      elseif n == P .. "_TARGET_DATA" then cur.target = u32(e[1])
-      elseif n == P .. "_EFFECT_DATA" then cur.effects[#cur.effects + 1] = { u32(e[1]), number(e[2]) }
-      elseif n == P .. "_GRAND_TOTAL_INFO" then cur.cap = number(e[3]) or 0
-      end
+    if e.name == P then
+      cur = {}
+      BUILDS[u32(e[1])] = cur
+    elseif cur and number(e[1]) then
+      cur[#cur + 1] = e[1]
     end
   end
   for _, x in ipairs(LIST) do
@@ -207,36 +191,10 @@ local function load_tables()
     end
     x.n_passives = n
   end
-  for _, v in pairs(ROWS) do
-    for _, r in ipairs(v) do
-      local d = DEFS[r[1]]
-      if d and d.event == LOADER_EVENT then
-        for _, ef in ipairs(d.effects) do
-          if ef[1] == EFF_FOCUS or ef[1] == EFF_TEAM_AT or ef[1] == EFF_DRAIN then ANY_FX = true end
-        end
-      end
-    end
-  end
-  -- every mod's match resources, each by its key and by its aliases
-  local okr, res = pcall(VRFW.files.declarations, RESOURCE_TYPE)
-  if okr and type(res) == "table" then
-    for _, f in ipairs(res) do
-      local arr = (type(f.data) == "table" and type(f.data.add) == "table" and f.data.add) or {}
-      for _, r in ipairs(arr) do
-        if type(r.id) == "string" then
-          local key = tostring(f.mod) .. "." .. r.id
-          RES_KEY[crc(key)] = key
-          for _, alias in ipairs(type(r.aliases) == "table" and r.aliases or {}) do
-            if type(alias) == "string" and RES_KEY[crc(alias)] == nil then RES_KEY[crc(alias)] = key end
-          end
-        end
-      end
-    end
-  end
 end
 
-local PENDING = nil      -- the selector of the pick being counted: { key, side }
-local PICK = {}          -- selector key -> { build, points }
+local PENDING = nil      -- the selector of the pick being counted: { key, side, set, kind }
+local PICK = {}          -- selector key -> { { number, points }, … } (the principal first)
 local LAST_MENU = nil    -- the last menu pick's key
 local logs = 0
 
@@ -244,7 +202,7 @@ local function sel_key(addr)
   local b0, b1, b2, b3 = rd("u8", addr), rd("u8", addr + 1), rd("u8", addr + 2), rd("u8", addr + 3)
   if not b0 then return nil end
   if b3 ~= 0 then return { key = "m" .. tostring(b2), side = b2 } end
-  return { key = "d" .. b0 .. "_" .. b1 }
+  return { key = "d" .. b0 .. "_" .. b1, set = b0, kind = b1 }
 end
 
 local function forced_pick(sel)
@@ -263,20 +221,77 @@ local function forced_pick(sel)
   return nil
 end
 
-local function winner(counts)
-  local best, who, tie = 0, FREEDOM, false
-  for b, c in pairs(counts) do
-    if c > best then best, who, tie = c, b, false
-    elseif c == best and c > 0 then tie = true end
+-- the states of VRFW.native_online.state() in an online match
+local ONLINE = { host = true, guest = true, observer = true }
+
+-- whether a team plays with more than one archetype now: the option on, and no online match (each PC would pick its own)
+local function several()
+  if not RULES or RULES.most <= 1 or ONLINE[VRFW.native_online.state()] then return false end
+  if RULES.option == nil then return true end
+  local v = VRFW.option(RULES.option)
+  return v == true or (tonumber(v) or 0) ~= 0
+end
+
+local F = VRFW.game.fields({
+  captain = "TeamInfo.CaptainHandle", teams = "MatchInfo.Teams", team_size = "MatchTeam", members = "MatchTeam.Members",
+  member_count = "Match.TeamMemberSlots", member_size = "MatchTeamMember", member_chara = "MatchTeamMember.Chara",
+  member_marks = "MatchTeamMember.Marks", archetype_rank = "MatchTeam.ArchetypeRank", archetype_effects = "MatchTeam.ArchetypeEffects",
+  table_records = "ArchetypeTable.Records", table_count = "ArchetypeTable.Count", record_size = "ArchetypeRecord",
+  record_number = "ArchetypeRecord.Number", up = "ArchetypeRecord.Up", up_count = "ArchetypeRecord.UpCount",
+  down = "ArchetypeRecord.Down", down_count = "ArchetypeRecord.DownCount", row_size = "ArchetypeChargeRow",
+  row_kind = "ArchetypeChargeRow.Kind", row_seconds = "ArchetypeChargeRow.Seconds", row_seconds_kind = "ArchetypeChargeRow.SecondsKind",
+  root_table = "Game.RootArchetypes",
+})
+if F == nil then warn("the game profile lacks a match team field: the captain counts as any other player") end
+
+-- MatchTeamMember.Marks bit 4: the team's captain.
+local CAPTAIN_MARK = 0x10
+
+-- the character handle of the captain of the team the selector names; nil when it has none
+local function captain_of(sel)
+  if F == nil or sel == nil then return nil end
+  if sel.side == nil then
+    local team = VRFW.squads.stored_team(sel.set, sel.kind)
+    return team and rd("u32", team + F.captain)
   end
-  if tie or best <= 0 then return FREEDOM, best end
-  return who, best
+  local info_at = Archetype.match_info()
+  if not info_at then return nil end
+  local members = info_at + F.teams + sel.side * F.team_size + F.members
+  for m = 0, F.member_count - 1 do
+    local member = members + m * F.member_size
+    if math.floor((rd("u8", member + F.member_marks) or 0) / CAPTAIN_MARK) % 2 == 1 then return rd("u32", member + F.member_chara) end
+  end
+  return nil
+end
+
+-- The archetypes a team plays with: { { number, points }, … }, the principal first; {} = «Libertad».
+-- `counts` = the points of each; `own` = those of them its captain carries.
+local function pick_of(counts, own)
+  local all = {}
+  for n, points in pairs(counts) do
+    if points > 0 then all[#all + 1] = { number = n, points = points + (own and (own[n] or 0) * (RULES.captain - 1) or 0), captain = own and own[n] or 0 } end
+  end
+  table.sort(all, function(a, b)
+    if a.points ~= b.points then return a.points > b.points end
+    if a.captain ~= b.captain then return a.captain > b.captain end
+    return a.number < b.number
+  end)
+  if not own then
+    -- one archetype, as the game picks it: a tie is «Libertad»
+    if #all == 0 or (all[2] and all[2].points == all[1].points) then return {} end
+    return { all[1] }
+  end
+  local out = { all[1] }
+  for i = 2, #all do
+    if #out < RULES.most and all[i].points >= RULES.least and all[i].points >= all[1].points * RULES.part then out[#out + 1] = all[i] end
+  end
+  return out
 end
 
 -- the match part (below) gets the match sides' picks
 local MATCH = {}
 
-if #LIST > 0 then
+if #LIST > 0 or RULES then
   VRFW.on("hook:ArchBuildSelector", function(ev)
     local rdi = ev.regs and ev.regs.rdi
     PENDING = rdi and sel_key(rdi) or nil
@@ -289,52 +304,84 @@ if #LIST > 0 then
     local regs = ev.regs or {}
     local list, rbp = regs.r13, regs.rbp
     if not list or not rbp then return nil end
-    local counts, custom = {}, {}
+    local counts = {}
     for b = 0, N_GAME - 1 do counts[b] = rd("u32", rbp + 7 + 4 * b) or 0 end
     local n = rd("u32", list + 8) or 0
     for i = 0, math.min(n, 256) - 1 do
       local e = rd("ptr", list + 0x10 + 8 * i)
       if e and e >= 0x10000 then
         local a = BY_DEF[rd("u32", e) or 0]
-        if a then custom[a] = (custom[a] or 0) + (rd("u32", e + 0xC) or 0) end
+        if a then counts[a] = (counts[a] or 0) + (rd("u32", e + 0xC) or 0) end
       end
     end
-    local all = {}
-    for b = 0, N_GAME - 1 do all[b] = counts[b] end
-    for a, c in pairs(custom) do all[a] = c end
-    local build = winner(all)
     local forced = forced_pick(sel)
-    if forced then build = forced end
-    if build > FREEDOM then
-      for b = 0, N_GAME - 1 do VRFW.memory.write("u32", rbp + 7 + 4 * b, 0) end
+    local pick = forced and { { number = forced, points = counts[forced] or 0 } } or pick_of(counts, several() and Archetype.carried_points(captain_of(sel)) or nil)
+    -- the game takes the first as its own pick: the only count left; a mod's leaves none, which is «Libertad»
+    local first = pick[1] and pick[1].number or FREEDOM
+    for b = 0, N_GAME - 1 do
+      if b ~= first then Memory.write("u32", rbp + 7 + 4 * b, 0) end
     end
     if sel then
-      PICK[sel.key] = { build = build, points = all[build] or 0 }
+      PICK[sel.key] = pick
       if sel.side ~= nil then
-        MATCH.set_side(sel.side, build)
+        MATCH.set_side(sel.side, pick)
       else
         LAST_MENU = sel.key
+        VRFW.signal("VRFW.archetype.rank")
       end
-      if logs < 40 and (build > FREEDOM or next(custom) ~= nil) then
+      if logs < 40 and (first > FREEDOM or #pick > 1) then
         logs = logs + 1
-        local parts = {}
+        local parts, picked = {}, {}
         for b = 0, MAX_NUMBER do
-          if all[b] and all[b] > 0 then parts[#parts + 1] = b .. "=" .. all[b] end
+          if counts[b] and counts[b] > 0 then parts[#parts + 1] = b .. "=" .. counts[b] end
         end
-        info(string.format("pick %s: points {%s} -> build %d%s", sel.key, table.concat(parts, " "), build, DECL[build] and (" (" .. DECL[build].key .. ")") or ""))
+        for _, p in ipairs(pick) do picked[#picked + 1] = string.format("%d%s (%d)", p.number, DECL[p.number] and (" " .. DECL[p.number].key) or "", p.points) end
+        info(string.format("pick %s: points {%s} -> %s", sel.key, table.concat(parts, " "), table.concat(picked, ", ")))
       end
     end
     return nil
   end)
 end
 
-local SIDE = {}          -- side -> { build, charge, rank, idle, events = { name = n } }
-local last_owner_side = nil
-local dirty, since = true, 0
+-- side -> the archetypes it plays with: { number, points, share, charge, rank, gained }, the principal first
+local SIDE = {}
 
-local function new_side(build)
-  local x = DECL[build]
-  return { build = build, charge = x and x.start or 0, rank = 0, idle = 0, events = {} }
+-- A game archetype that is a side's first one is the game's own: it keeps the charge. Any other one is counted here, with
+-- the game's charge rows and its own counting function.
+local GAME_TOP = 5                                            -- the highest rank of a game archetype
+local TIMED = { [1] = true, [5] = true, [9] = true, [15] = true }  -- the kinds of charge row that a clock counts
+
+-- the match block of side `side`; nil without a match
+local function side_block(side)
+  local info_at = F and Archetype.match_info()
+  return info_at and info_at + F.teams + side * F.team_size or nil
+end
+
+-- the charge rows of game archetype `number`: { up = { at, count }, down = { at, count }, clocks = { { kind, seconds, at } } }
+local function charge_rows(number)
+  local root = F and rd("ptr", VRFW.game.symbol("Game.Root"))
+  local tab = Memory.is_pointer(root) and rd("ptr", root + F.root_table)
+  local records = Memory.is_pointer(tab) and rd("ptr", tab + F.table_records)
+  if not Memory.is_pointer(records) then return nil end
+  for i = 0, rd("u32", tab + F.table_count) - 1 do
+    local record = records + i * F.record_size
+    if rd("u32", record + F.record_number) == number then
+      local out = { up = { at = rd("ptr", record + F.up), count = rd("u32", record + F.up_count) },
+        down = { at = rd("ptr", record + F.down), count = rd("u32", record + F.down_count) }, clocks = {} }
+      for _, way in ipairs({ out.up, out.down }) do
+        for r = 0, way.count - 1 do
+          local row = way.at + r * F.row_size
+          local kind = rd("u32", row + F.row_kind)
+          if TIMED[kind] then
+            local form = rd("u8", row + F.row_seconds_kind) == 3 and "f32" or "i32"
+            out.clocks[#out.clocks + 1] = { kind = kind, seconds = rd(form, row + F.row_seconds), at = 0 }
+          end
+        end
+      end
+      return out
+    end
+  end
+  return nil
 end
 
 local function rank_of(x, charge)
@@ -351,60 +398,187 @@ local function rank_of(x, charge)
   return r
 end
 
-local function publish(side)
-  local s = SIDE[side]
-  local build = s and s.build or nil
-  local rank = s and s.rank or 0
-  pcall(VRFW.state.set, "VRFW.archetype.team" .. side, build)
-  pcall(VRFW.state.set, "VRFW.archetype.rank" .. side, build and rank or nil)
-  -- the readers of the rank (the passive engine's Archetype blocks) work their answers out again
-  pcall(VRFW.signal, "VRFW.archetype.rank")
-  if build then
-    pcall(VRFW.native.table_set, "Archetype.Team", side, build)
-    pcall(VRFW.native.table_set, "Archetype.Rank", side, rank)
-  else
-    pcall(VRFW.native.table_set, "Archetype.Team", side, nil)
-    pcall(VRFW.native.table_set, "Archetype.Rank", side, nil)
+-- The charge and the rank archetype `s` starts a match with.
+local function kick_off(s, side)
+  local x = DECL[s.number]
+  if not x then
+    s.charge, s.rank = 0, 1
+    if s.is_game_own then
+      local block = side_block(side)
+      s.rank = block and math.max(1, math.min(GAME_TOP, rd("u32", block + F.archetype_rank) or 1)) or 1
+    else
+      s.rows = charge_rows(s.number)
+      -- the three counters of each way
+      s.counters = VRFW.memory.buffer(string.format("arch_count_%d_%d", side, s.number), 24)
+      for at = 0, 20, 4 do Memory.write("u32", s.counters + at, 0) end
+    end
+    s.gained = s.rank - 1
+    return
   end
+  s.charge = x.start
+  s.rank = rank_of(x, x.start)
+  s.gained = x.rank_state and s.rank or 0
 end
 
-MATCH.set_side = function(side, build)
-  if side ~= 0 and side ~= 1 then return end
-  local s = SIDE[side]
-  if s and s.build == build then return end
-  local events = s and s.events or {}
-  SIDE[side] = new_side(build)
-  SIDE[side].events = events
-  local x = DECL[build]
-  if x then SIDE[side].rank = rank_of(x, SIDE[side].charge) end
-  publish(side)
-  dirty = true
+-- The state keys of a side (other mods and the native readers), by place in its list.
+local PLACES = { "VRFW.archetype.team", "VRFW.archetype.second", "VRFW.archetype.third" }
+local RANKS = { "VRFW.archetype.rank", "VRFW.archetype.second_rank", "VRFW.archetype.third_rank" }
+
+local IN_TABLE = { [0] = {}, [1] = {} }   -- side -> its keys in the native table
+
+-- the bits of the whole number `n` as a f32
+local function float_bits(n)
+  if n == 0 then return 0 end
+  local exponent = 0
+  while n >= 2 ^ (exponent + 1) do exponent = exponent + 1 end
+  return math.floor((exponent + 127 + n / 2 ^ exponent - 1) * 2 ^ 23)
 end
 
-local function side_of(ev_arg, m)
-  if ev_arg == "team0" then return 0 end
-  if ev_arg == "team1" then return 1 end
-  local u = m and m.user_team
-  if u ~= 0 and u ~= 1 then return nil end
-  if ev_arg == "user" then return u end
-  if ev_arg == "rival" then return 1 - u end
+local function publish(side)
+  local list = SIDE[side] or {}
+  for i, key in ipairs(PLACES) do
+    VRFW.state.set(key .. side, list[i] and list[i].number or (i == 1 and SIDE[side] and FREEDOM or nil))
+    VRFW.state.set(RANKS[i] .. side, list[i] and list[i].rank or nil)
+  end
+  -- the exec condition 910 (ArchIsTeamBuild) finds the side and the number
+  for _, key in ipairs(IN_TABLE[side]) do VRFW.native.table_set("Archetype.Team", key, nil) end
+  IN_TABLE[side] = {}
+  for _, s in ipairs(list) do
+    -- (a condition holds its number as an integer or as a float)
+    for _, held in ipairs({ s.number, float_bits(s.number) }) do
+      local key = { side, held }
+      table.insert(IN_TABLE[side], key)
+      VRFW.native.table_set("Archetype.Team", key, 1)
+    end
+  end
+  -- the readers of the rank (the passive engine's archetype blocks, the menus) work their answers out again
+  VRFW.signal("VRFW.archetype.rank")
+end
+
+--- What side `side` has of archetype `number`: { number, points, share, charge, rank, gained } (`share` = its part of the
+--- team effect, `gained` = the ranks it went up since kick-off); nil when it does not play with it.
+function Archetype.of(side, number)
+  for _, s in ipairs(SIDE[side] or {}) do
+    if s.number == number then return s end
+  end
   return nil
 end
 
-local function add_charge(side, amount, why)
-  local s = SIDE[side]
-  local x = s and DECL[s.build]
-  if not x then return end
+MATCH.set_side = function(side, pick)
+  if side ~= 0 and side ~= 1 then return end
+  local now, same = SIDE[side], SIDE[side] ~= nil and #SIDE[side] == #pick
+  for i, p in ipairs(pick) do same = same and now[i].number == p.number end
+  if same then
+    for i, p in ipairs(pick) do now[i].points = p.points end
+    return
+  end
+  local list = {}
+  for i, p in ipairs(pick) do
+    list[i] = { number = p.number, points = p.points, share = 1 / #pick, charge = 0, rank = 0, gained = 0, is_game_own = i == 1 and p.number < N_GAME }
+    kick_off(list[i], side)
+  end
+  SIDE[side] = list
+  VRFW.signal("VRFW.archetype.pick")
+  publish(side)
+end
+
+--- Adds `amount` to the charge of archetype `number` of side `side` (what `why` says did it).
+function Archetype.charge(side, number, amount, why)
+  local s, x = Archetype.of(side, number), DECL[number]
+  if not s or not x or x.rank_state then return end
   local c = math.max(0, math.min(x.max_charge, s.charge + amount))
   if c == s.charge then return end
-  local r = rank_of(x, c)
   s.charge = c
+  local r = rank_of(x, c)
   if r ~= s.rank then
     info(string.format("side %d %s: %s -> charge %g, rank %d -> %d", side, x.key, why, c, s.rank, r))
-    s.rank = r
+    s.rank, s.gained = r, math.max(0, r - rank_of(x, x.start))
     publish(side)
-    dirty = true
   end
+end
+
+-- The rank of game archetype `s` of side `side` is now `rank`.
+local function set_game_rank(side, s, rank, why)
+  rank = math.max(1, math.min(GAME_TOP, rank))
+  if rank == s.rank then return end
+  info(string.format("side %d game archetype %d: %s, rank %d -> %d", side, s.number, why, s.rank, rank))
+  s.rank, s.gained = rank, rank - 1
+  publish(side)
+end
+
+-- `amount` (x 10000) more of the charge kind `kind` for the game archetype `s`, as the game counts it for a side's own:
+-- the rows up below the highest rank, the rows down above the first.
+local function count_charge(side, s, kind, amount)
+  if not s.rows then return end
+  local ask = VRFW.memory.buffer("arch_ask", 0x28)
+  local function steps(way, counters)
+    Memory.write("u32", ask + 0x10, kind)
+    Memory.write("i32", ask + 0x14, amount)
+    Memory.write("ptr", ask, ask + 0x10)
+    Memory.write("ptr", ask + 8, ask + 0x14)
+    Memory.write("ptr", ask + 0x18, way.at)
+    Memory.write("u32", ask + 0x20, way.count)
+    return VRFW.call("ArchChargeSteps", ask, counters, ask + 0x18)
+  end
+  local change = 0
+  if s.rank < GAME_TOP then change = change + steps(s.rows.up, s.counters) end
+  if s.rank > 1 then change = change - steps(s.rows.down, s.counters + 12) end
+  if change ~= 0 then set_game_rank(side, s, s.rank + change, string.format("its charge rule %d gives %+d", kind, change)) end
+end
+
+-- the game archetypes of side `side` that are counted here
+local function counted(side)
+  local out = {}
+  for _, s in ipairs(SIDE[side] or {}) do
+    if not DECL[s.number] and not s.is_game_own then out[#out + 1] = s end
+  end
+  return out
+end
+
+-- the rank the game's charge gave to the first archetype of side `side`, from its block at `block`
+local function read_own(side, block)
+  local list = SIDE[side]
+  if not block or not list or not list[1] or not list[1].is_game_own then return end
+  set_game_rank(side, list[1], rd("u32", block + F.archetype_rank), "the game's charge")
+  -- with more than one, the lines of each give its part
+  if #list > 1 then Memory.write("u32", block + F.archetype_effects, 0) end
+end
+
+-- `amount` (x 10000) of charge kind `kind` for every game archetype of side `side` that is counted here
+local function count_all(side, kind, amount)
+  for _, s in ipairs(counted(side)) do count_charge(side, s, kind, amount) end
+end
+
+-- the clocks of kind `kind` of side `side` start again
+local function restart_clocks(side, kind)
+  for _, s in ipairs(counted(side)) do
+    for _, clock in ipairs(s.rows and s.rows.clocks or {}) do
+      if clock.kind == kind then clock.at = 0 end
+    end
+  end
+end
+
+-- The charge kinds of «Breach»: a breach or a save happened, and the seconds without one.
+local BREACH, NO_BREACH = 7, 5
+local ONE = 10000
+local IS_TELLING = false   -- the hooks below are answered here
+
+-- What the game does when a side breaks through or saves, for a mod's event that stands for it: the same charge rows and
+-- clocks, for its own archetype and for the ones counted here.
+local function breach(side)
+  if side ~= 0 and side ~= 1 then return end
+  local amount = VRFW.memory.buffer("arch_amount", 4)
+  Memory.write("i32", amount, ONE)
+  IS_TELLING = true
+  local ok, why = pcall(function()
+    VRFW.call("ArchCharge", side, BREACH, amount)
+    VRFW.call("ArchTimerRestart", side, NO_BREACH)
+  end)
+  IS_TELLING = false
+  if not ok then warn("breach: " .. tostring(why)) end
+  read_own(side, side_block(side))
+  count_all(side, BREACH, ONE)
+  restart_clocks(side, NO_BREACH)
 end
 
 -- A side whose archetype takes its charge from a team gauge (charge_resource): the charge is the gauge's value of that
@@ -414,51 +588,25 @@ local function charge_from_resource(side, x)
     if a.team == side then
       local ok, v = pcall(VRFW.resource.get, x.charge_resource, a.handle)
       if ok and type(v) == "table" and type(v.cur) == "number" then
-        local s = SIDE[side]
+        local s = Archetype.of(side, x.number)
         local c = math.max(0, math.min(x.max_charge, v.cur))
-        if s and math.abs(c - s.charge) > 1e-6 then add_charge(side, c - s.charge, x.charge_resource) end
+        if s and math.abs(c - s.charge) > 1e-6 then Archetype.charge(side, x.number, c - s.charge, x.charge_resource) end
       end
       return
     end
   end
 end
 
-local function fire(side, name)
-  if side ~= 0 and side ~= 1 then return end
-  local s = SIDE[side]
-  if not s then
-    SIDE[side] = new_side(FREEDOM)
-    s = SIDE[side]
-  end
-  s.events[name] = (s.events[name] or 0) + 1
-  if name == "shot" or name == "shot_on_target" then s.idle = 0 end
-  dirty = true
-  local x = DECL[s.build]
-  if not x or x.rank_state then return end
-  for _, r in ipairs(x.rules) do
-    if r.on == name then add_charge(side, r.add, name) end
-  end
-end
-
 local function reset_match()
   for side = 0, 1 do
-    local s = SIDE[side]
-    if s then
-      local x = DECL[s.build]
-      s.charge = x and x.start or 0
-      s.rank = x and rank_of(x, s.charge) or 0
-      s.idle, s.events = 0, {}
+    if SIDE[side] then
+      for _, s in ipairs(SIDE[side]) do kick_off(s, side) end
       publish(side)
     end
   end
-  last_owner_side = nil
-  dirty, since = true, 0
 end
 
-local ID_CACHE = {}      -- actor handle -> { chara, ids }
 local BUF_ID, BUF_VER, BUF_OUT
-local applied_mult = {}  -- "key|hdl" -> mult
-local had_tables = false
 
 -- the passives a match player carries (5 slots, 0 = none), read as the match builder does
 local function slot_ids(chara)
@@ -495,208 +643,122 @@ local function slot_ids(chara)
   return out
 end
 
--- every actor on the pitch: { hdl, side, ids }
-local function lineup()
-  if Actors.base() == nil then return nil end
-  local v = {}
-  for _, a in ipairs(Actors.list()) do
-    local hdl, side = a.handle, a.team
-    if side <= 1 and VRFW.actor(hdl) ~= nil then
-      local chara = Actors.chara(a.address)
-      local c = ID_CACHE[hdl]
-      if not c or c.chara ~= chara then
-        c = { chara = chara, ids = slot_ids(chara) or {} }
-        ID_CACHE[hdl] = c
-      end
-      v[#v + 1] = { hdl = hdl, side = side, ids = c.ids }
+--- The points character `chara` (a handle) gives each archetype with the passives he carries: [number] = points.
+function Archetype.carried_points(chara)
+  local out = {}
+  for _, id in ipairs(slot_ids(chara) or {}) do
+    for _, row in ipairs(ROWS[id] or {}) do
+      local own = BY_DEF[row[1]]
+      for _, n in ipairs(own and { own } or BUILDS[row[1]] or {}) do out[n] = (out[n] or 0) + 1 end
     end
   end
-  return v
+  return out
 end
 
-local function each_effect(ids, f)
-  for _, id in ipairs(ids) do
-    if id ~= 0 then
-      for _, r in ipairs(ROWS[id] or {}) do
-        local d = DEFS[r[1]]
-        if d and d.event == LOADER_EVENT then
-          for _, ef in ipairs(d.effects) do f(id, r[2], ef[1], ef[2], r[1]) end
-        end
-      end
+--- Both sides of the running match for the passive engine, which asks with VRFW.call_script: { side 0, side 1 }, each with
+--- `captain`, the character handle of its captain (0 without one), and `list`, its archetypes, the first one first: { number,
+--- rank, gained, share, gives } (`gained` = the ranks it went up since kick-off, `share` = its part of the team effect,
+--- `gives` = whether its lines count: a game archetype on its own gives what the game says, and its lines
+--- (Features/Archetypes/game_archetypes.toml) are for a side with several).
+function Archetype.sides()
+  local out = {}
+  for side = 0, 1 do
+    local own, list = SIDE[side] or {}, {}
+    for i, s in ipairs(own) do
+      list[i] = { number = s.number, rank = s.rank, gained = s.gained, share = s.share, gives = DECL[s.number] ~= nil or #own > 1 }
     end
+    out[side + 1] = { captain = captain_of({ side = side }) or 0, list = list }
   end
+  return out
 end
 
-local function rank_for(side, arch)
-  local s = SIDE[side]
-  if not s or not arch or s.build ~= arch then return 0 end
-  return s.rank
-end
-
-local function capped(acc, def, target, add)
-  local t = acc[target]
-  if not t then t = {}; acc[target] = t end
-  t[def] = (t[def] or 0) + add
-end
-
-local function total(acc, target, mode)
-  local v = mode == "mult" and 1 or 0
-  for def, x in pairs(acc[target] or {}) do
-    local cap = DEFS[def] and DEFS[def].cap or 0
-    if cap > 0 and x > cap then x = cap end
-    if mode == "mult" then v = v * math.max(0, 1 - x / 100) else v = v + x / 100 end
-  end
-  return v
-end
-
-local function refresh()
-  local players = lineup()
-  if not players then return end
-  local shot, focus, drain = {}, {}, {}
-  for _, p in ipairs(players) do
-    each_effect(p.ids, function(passive, value, basic, p1, def)
-      if basic == EFF_FOCUS then
-        local ev = EVENT_CODE[p1 and math.floor(p1) or 1] or "shot_on_target"
-        local s = SIDE[p.side]
-        local n = s and s.events[ev] or 0
-        if n > 0 then capped(focus, def, p.hdl, value * n) end
-      elseif basic == EFF_TEAM_AT then
-        local r = rank_for(p.side, PASS_ARCH[passive] or (p1 and math.floor(p1)))
-        if r > 0 then
-          for _, q in ipairs(players) do
-            if q.side == p.side then capped(shot, def, q.hdl, value * r) end
-          end
-        end
-      elseif basic == EFF_DRAIN then
-        local key = p1 and RES_KEY[u32(p1)]
-        local r = rank_for(p.side, PASS_ARCH[passive])
-        if key and r > 0 then capped(drain, def, key .. "|" .. p.hdl, value * r) end
-      end
-    end)
-  end
-  local e1, e2 = {}, {}
-  for h in pairs(shot) do e1[#e1 + 1] = { h, total(shot, h) } end
-  for h in pairs(focus) do e2[#e2 + 1] = { h, total(focus, h) } end
-  pcall(VRFW.native.table_replace, "Archetype.ShotAt", nil, e1)
-  pcall(VRFW.native.table_replace, "Archetype.Focus", nil, e2)
-  had_tables = #e1 > 0 or #e2 > 0
-  local mult = {}
-  for k in pairs(drain) do mult[k] = total(drain, k, "mult") end
-  for k in pairs(applied_mult) do
-    if mult[k] == nil then
-      local key, hdl = k:match("^(.*)|(%d+)$")
-      pcall(VRFW.resource.set_mult, key, tonumber(hdl), SOURCE, 1)
-      applied_mult[k] = nil
-    end
-  end
-  for k, m in pairs(mult) do
-    if applied_mult[k] ~= m then
-      local key, hdl = k:match("^(.*)|(%d+)$")
-      if pcall(VRFW.resource.set_mult, key, tonumber(hdl), SOURCE, m) then applied_mult[k] = m end
-    end
-  end
-end
-
-local function clear_effects()
-  if had_tables then
-    pcall(VRFW.native.table_clear, "Archetype.ShotAt")
-    pcall(VRFW.native.table_clear, "Archetype.Focus")
-    had_tables = false
-  end
-  applied_mult, ID_CACHE = {}, {}
+--- The address of the running match's info; nil without one.
+function Archetype.match_info()
+  local at = VRFW.game.MatchExpInfo()
+  return Memory.is_pointer(at) and at or nil
 end
 
 local function start()
-  if #LIST == 0 then return false end
+  if #LIST == 0 and not RULES then return false end
   local ok, e = pcall(load_tables)
-  if not ok then warn("passive tables not readable: " .. tostring(e) .. " (no points, no effects)") end
+  if not ok then warn("passive tables not readable: " .. tostring(e) .. " (no points)") end
   local names = {}
   for _, x in ipairs(LIST) do
-    names[#names + 1] = string.format("%s = %d (%d passive(s), ranks %s, %d charge rule(s)%s)", x.key, x.number, x.n_passives or 0,
-      table.concat(x.ranks, "/"), #x.rules, x.charge_resource and (", charge = team gauge " .. x.charge_resource) or "")
+    names[#names + 1] = string.format("%s = %d (%d passive(s), ranks %s%s)", x.key, x.number, x.n_passives or 0,
+      table.concat(x.ranks, "/"), x.charge_resource and (", charge = team gauge " .. x.charge_resource) or "")
   end
-  info(string.format("%d archetype(s): %s; pick hooks %s; effects %s", #LIST, table.concat(names, "; "),
+  info(string.format("%d archetype(s): %s; pick hooks %s; %s", #LIST, table.concat(names, "; "),
     (VRFW.is_on("ArchBuildSelector") and VRFW.is_on("ArchBuildCounts")) and "on" or "OFF (not installed)",
-    ANY_FX and "in use" or "none declared"))
+    RULES and string.format("up to %d at once per team (%s), the captain's passives count x%g", RULES.most, RULES.mod, RULES.captain) or "one per team"))
   return true
 end
 
-local ON = start()
-
-if ON then
-  VRFW.on("match:start", function() reset_match() end)
-  -- the passive slots of some players changed in the match (the other PC's players in a native online match): read again
-  VRFW.on("script:signal:VRFW.passives.refresh", function() ID_CACHE = {} end)
+if start() then
+  VRFW.on("match:start", reset_match)
 
   VRFW.on("match:end", function()
-    clear_effects()
     for side = 0, 1 do
       SIDE[side] = nil
       publish(side)
     end
   end)
 
-  VRFW.on("match:possession", function(ev)
-    if ev.actor and (ev.actor.team == 0 or ev.actor.team == 1) then last_owner_side = ev.actor.team end
-  end)
-
-  VRFW.on("match:shot_start", function() if last_owner_side then fire(last_owner_side, "shot") end end)
-
-  -- every shot that reaches a keeper (saved or beaten): the keeper's rival side shot on target
-  VRFW.on("match:keeper_scene", function(ev)
-    local t = ev.actor and ev.actor.team
-    if t == 0 or t == 1 then fire(1 - t, "shot_on_target") end
-  end)
-
-  VRFW.on("match:goal", function(ev)
-    local side = side_of(ev.arg, ev.match)
-    if side then
-      fire(side, "goal")
-      fire(1 - side, "conceded")
-    end
-  end)
-end
-
-local function needs_tick()
-  if ANY_FX then return true end
-  for _, x in ipairs(LIST) do
-    if x.charge_resource then return true end
-    for _, r in ipairs(x.rules) do
-      if r.on == "no_shot" then return true end
-    end
-  end
-  return false
-end
-
-if ON and needs_tick() then
-  VRFW.on("frame:tick", function(ev)
-    local m = ev.match or {}
-    local dt = tonumber(m.dt) or 0
-    local live_dt = Live.live_time_step(m)
-    if live_dt > 0 then
+  if RULES and F then
+    VRFW.on("hook:ArchGameRank:post", function(ev)
       for side = 0, 1 do
-        local s = SIDE[side]
-        local x = s and DECL[s.build]
-        if x and x.charge_resource and not x.rank_state then charge_from_resource(side, x) end
-        if x then
-          s.idle = s.idle + live_dt
-          for _, r in ipairs(x.rules) do
-            if r.on == "no_shot" and s.idle >= r.every then
-              s.idle = s.idle - r.every
-              add_charge(side, r.add, "no_shot")
+        local block = side_block(side)
+        if block == ev.args[1] then read_own(side, block) end
+      end
+      return nil
+    end)
+
+    VRFW.on("hook:ArchGameCharge:post", function(ev)
+      if not IS_TELLING then count_all(ev.args[1] % 256, ev.args[2], rd("i32", ev.args[3]) or 0) end
+      return nil
+    end)
+
+    VRFW.on("hook:ArchGameTimer:post", function(ev)
+      if not IS_TELLING then restart_clocks(ev.args[1] % 256, ev.args[2]) end
+      return nil
+    end)
+
+    -- another mod's event that stands for a breach or a save of the team of its player
+    VRFW.on("script:signal:VRFW.archetype.breach", function(ev)
+      if ev.actor then breach(ev.actor.team) end
+    end)
+
+    VRFW.on("frame:tick", function(ev)
+      if not (SIDE[0] and #SIDE[0] > 1) and not (SIDE[1] and #SIDE[1] > 1) then return end
+      local dt = Live.live_time_step(ev.match or {})
+      if dt <= 0 then return end
+      for side = 0, 1 do
+        for _, s in ipairs(SIDE[side] or {}) do
+          for _, clock in ipairs(s.rows and s.rows.clocks or {}) do
+            clock.at = clock.at + dt
+            if clock.at >= clock.seconds then
+              clock.at = 0
+              count_charge(side, s, clock.kind, math.floor(clock.seconds * 10000))
             end
           end
         end
       end
-    end
-    if ANY_FX then
-      since = since + math.max(dt, 0)
-      if dirty or since >= REFRESH_S then
-        dirty, since = false, 0
-        refresh()
+    end)
+  end
+
+  local by_resource = {}
+  for _, x in ipairs(LIST) do
+    if x.charge_resource and not x.rank_state then by_resource[#by_resource + 1] = x end
+  end
+  if #by_resource > 0 then
+    VRFW.on("frame:tick", function(ev)
+      if Live.live_time_step(ev.match or {}) <= 0 then return end
+      for side = 0, 1 do
+        for _, x in ipairs(by_resource) do
+          if Archetype.of(side, x.number) then charge_from_resource(side, x) end
+        end
       end
-    end
-  end)
+    end)
+  end
 end
 
 local E = VRFW.entries
@@ -766,19 +828,56 @@ do
   if not ok then warn("shared passive entries not reported: " .. tostring(e)) end
 end
 
-function Archetype.CmdTeam(dock, party)
+-- the pick of team `party` of set `dock`, or of the last team a menu asked for
+local function menu_pick(dock, party)
   local key = LAST_MENU
   if dock ~= nil and party ~= nil then key = "d" .. math.floor(tonumber(dock) or 0) .. "_" .. math.floor(tonumber(party) or 0) end
-  local p = key and PICK[key]
-  if not p then return -1, 0 end
-  return p.build, p.points
+  return key and PICK[key]
 end
 
+-- The rank of archetype `number` at kick-off (a game's: its rank 1).
+local function first_rank(number)
+  local x = DECL[number]
+  return x and (x.rank_state and 0 or rank_of(x, x.start)) or 1
+end
+
+-- n, share, then number, points, rank of each place: -1, 0, 0 for an empty one
+local function list_answer(list, rank)
+  local out = { #list, math.max(1, #list) }
+  for i = 1, #PLACES do
+    local s = list[i]
+    out[#out + 1] = s and s.number or -1
+    out[#out + 1] = s and s.points or 0
+    out[#out + 1] = s and rank(s) or 0
+  end
+  return table.unpack(out)
+end
+
+-- CMND_VRFW_ARCHETYPE_TEAM(dock, party) -> the principal's number (-1 = not picked yet), its points
+function Archetype.CmdTeam(dock, party)
+  local p = menu_pick(dock, party)
+  if not p then return -1, 0 end
+  return p[1] and p[1].number or FREEDOM, p[1] and p[1].points or 0
+end
+
+-- CMND_VRFW_ARCHETYPE_TEAM_LIST(dock, party): the archetypes of a team in the menus, with their rank at kick-off
+function Archetype.CmdTeamList(dock, party)
+  return list_answer(menu_pick(dock, party) or {}, function(s) return first_rank(s.number) end)
+end
+
+-- CMND_VRFW_ARCHETYPE_MATCH(side) -> the principal's number, rank, charge, highest charge
 function Archetype.CmdMatch(side)
-  local s = SIDE[math.floor(tonumber(side) or -1)]
-  if not s then return -1, 0, 0, 0 end
-  local x = DECL[s.build]
-  return s.build, s.rank, s.charge, x and x.max_charge or 0
+  local list = SIDE[math.floor(tonumber(side) or -1)]
+  if not list then return -1, 0, 0, 0 end
+  local s = list[1]
+  if not s then return FREEDOM, 0, 0, 0 end
+  local x = DECL[s.number]
+  return s.number, s.rank, s.charge, x and x.max_charge or 0
+end
+
+-- CMND_VRFW_ARCHETYPE_MATCH_LIST(side): the archetypes of a match side, with their rank now
+function Archetype.CmdMatchList(side)
+  return list_answer(SIDE[math.floor(tonumber(side) or -1)] or {}, function(s) return s.rank end)
 end
 
 -- CMND_VRFW_ARCHETYPE_INFO(build) -> ok, name text id, description text id, icon, large icon, gauge icon, rank-up text
@@ -786,9 +885,13 @@ end
 function Archetype.CmdInfo(build)
   local x = DECL[math.floor(tonumber(build) or -1)]
   if not x then return false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 end
-  local kickoff = x.rank_state and 0 or rank_of(x, x.start)
   return true, x.label, x.description, x.icon, x.icon_large, x.gauge_icon, x.rank_up_text, x.rank_down_text,
-    x.effects_text, #x.ranks, kickoff
+    x.effects_text, #x.ranks, first_rank(x.number)
+end
+
+-- CMND_VRFW_ARCHETYPE_MOST() -> how many archetypes a team can play with now (1: a single one)
+function Archetype.CmdMost()
+  return several() and RULES.most or 1
 end
 
 -- CMND_VRFW_ARCHETYPE_LIST(i) -> the number of the i-th declared archetype (1-based, ascending numbers), -1 past the last

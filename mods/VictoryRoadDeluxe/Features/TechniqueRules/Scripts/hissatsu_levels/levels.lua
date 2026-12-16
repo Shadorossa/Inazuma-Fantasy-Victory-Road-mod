@@ -1,8 +1,8 @@
 -- The three ways a move gains grades, all into one store (owner 2026-11-16): a use in a match of the user's real team
 -- (performed or won, by the move's family: [config.hissatsu_levels.count_on]), the raise item (+1; as many as the uses
--- still missing to the new grade's threshold, owner 2026-12-13: the move ends with the grade and the uses playing would
--- give it) and the last grade item (one, only from the grade before the last). Nothing else levels a move. Each new
--- grade reaches the saved list and the live match units.
+-- still missing to the new grade's, owner 2026-12-13: the move ends with the grade and the uses playing would give it)
+-- and the item of a grade that has another one (one: the last grade's, or the item its file names). Nothing else levels
+-- a move. Each new grade reaches the saved list and the live match units.
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
@@ -18,7 +18,7 @@ local u32, hex = VRFW.ids.unsigned, VRFW.ids.hex_text
 local M = {}
 
 --- Answers of the level item command: the item applies, or why it does not.
-M.ITEM = { ok = 0, not_an_item = 1, no_grade = 2, capped = 3, needs_previous = 4, not_listed = 5, bad_args = -1 }
+M.ITEM = { ok = 0, no_item = 1, no_grade = 2, capped = 3, not_listed = 4, bad_args = -1 }
 
 -- the user's side of an event actor, and the result word of a won duel (VRFW match events)
 local USER_SIDE, WON = "user", "won"
@@ -35,7 +35,7 @@ function M.apply(hdl, skill, g)
       local _, cur = Records.unit_move(u.unit, slot)
       if cur and cur ~= g then
         Records.write_unit_rank(u.unit, slot, g)
-        Records.apply_recast(u.unit, slot)
+        VRFW.technique_grades.apply(u.unit, slot)
       end
       live = live + 1
     end
@@ -58,13 +58,13 @@ local function count_use(hdl, skill)
   -- a move his miximax passes him counts for the partner, whose level it has
   local own = Records.level_owner(player, skill)
   local uses, old, g = Store.add_use(st, own, skill)
-  -- the new grade reaches the saved lists and every live unit at once (power and recast of the next use)
+  -- the new grade reaches the saved lists and every live unit at once (what the grade gives counts from the next use)
   if g > old then
     local lent = ""
     if own ~= player and Records.is_address(unit) then
       local slot = Records.unit_slot(unit, skill)
       if slot and Records.write_unit_rank(unit, slot, g) then
-        Records.apply_recast(unit, slot)
+        VRFW.technique_grades.apply(unit, slot)
         lent = string.format(", lent to %s in slot %d", hex(player), slot)
       end
     end
@@ -95,8 +95,9 @@ function M.on_result(ev)
   if hdl and Families.counts_on(skill) == Families.WON then count_use(hdl, skill) end
 end
 
---- The levels of the moves of card `hdl` (or his saved owner) that gained any: { { move, grade, uses[, key] } } by move
---- id (`key`: the move's key when a mod made it), nil when none. Read only: a team file carries them as information.
+--- The levels of the moves of card `hdl` (or his saved owner) that gained any: { { move, grade, uses[, key][, power] } }
+--- by move id (`key`: the move's key when a mod made it; `power`: the technique power chosen for a move at its last
+--- grade, powers.lua), nil when none. Read only: a team file carries them as information.
 function M.of_card(hdl)
   hdl = u32(tonumber(hdl) or 0)
   local st = Store.current()
@@ -108,6 +109,7 @@ function M.of_card(hdl)
       local row = { move = e.move, grade = e.grade, uses = e.uses }
       local ok, origin = pcall(VRFW.ids.origin, "move", e.move)
       if ok and type(origin) == "table" and origin.origin ~= "game" and type(origin.key) == "string" then row.key = origin.key end
+      if e.grade == S.rank_max then row.power = Store.power(st, own, e.move) end
       out[#out + 1] = row
     end
   end
@@ -125,61 +127,48 @@ function M.uses(hdl, skill)
   local own = Records.level_owner(Records.saved_owner(hdl), skill)
   if not own then return 0, 0, 0 end
   local uses, g = Store.get(st, own, skill)
-  return uses, g, Grades.next_at(g)
+  return uses, g, Grades.next_at(skill, g)
 end
 
---- The level item that gives grade `grade`: the last grade item on the last grade (when one is set), else the raise item.
-function M.item_of(grade)
-  if grade == S.rank_max and S.last_grade_item ~= 0 then return S.last_grade_item end
-  return S.raise_item
+--- How many of its item grade `grade` costs move `move` with `uses` uses: the uses still missing to that grade of the
+--- raise item ([config.hissatsu_levels] raise_item; owner 2026-12-13), at least one, and one of any other item. Without
+--- `uses`, a move that reached the grade before by its uses (the level cells' number).
+function M.item_cost(move, grade, uses)
+  local need = Grades.at(move, grade).uses
+  if need == nil or Grades.item_of(move, grade) ~= S.raise_item then return 1 end
+  return math.max(1, need - (tonumber(uses) or Grades.uses_for(move, grade - 1)))
 end
 
---- How many of its level item grade `grade` costs a move that counts `uses` uses: one last grade item for the last
---- grade, else the uses still missing to that grade's threshold ([config.hissatsu_levels] thresholds; owner 2026-12-13),
---- at least one. Without `uses`, a move that reached the grade before by its threshold (the level cells' number).
-function M.item_cost(grade, uses)
-  if M.item_of(grade) == S.last_grade_item then return 1 end
-  uses = tonumber(uses) or Grades.uses_for(grade - 1)
-  return math.max(1, Grades.uses_for(grade) - uses)
-end
-
---- The grade level item `item` raises a move from grade `old` with `uses` uses to (nil: the threshold of `old`): the
---- answer, the new grade and how many items it takes (0 when refused; the rule of every use).
-function M.item_target(item, old, uses)
+--- What takes move `move` from grade `old` with `uses` uses (nil: the uses of `old`) to the next one: the answer, the
+--- new grade, the item and how many it takes (0, 0 when refused; the rule of every use).
+function M.next_item(move, old, uses)
   local R = M.ITEM
-  if item == S.raise_item then
-    if old >= S.rank_max - 1 then return R.capped, old, 0 end
-    return R.ok, old + 1, M.item_cost(old + 1, uses)
-  elseif item == S.last_grade_item then
-    if old >= S.rank_max then return R.capped, old, 0 end
-    if old ~= S.rank_max - 1 then return R.needs_previous, old, 0 end
-    return R.ok, S.rank_max, M.item_cost(S.rank_max)
-  end
-  return R.not_an_item, old, 0
+  if old >= Grades.top(move) then return R.capped, old, 0, 0 end
+  local item = Grades.item_of(move, old + 1)
+  if item == 0 then return R.no_item, old, 0, 0 end
+  return R.ok, old + 1, item, M.item_cost(move, old + 1, uses)
 end
 
---- The grade item `item` gives move `skill` of saved player `hdl`: the answer, the old and the new grade, how many
---- items that grade costs (0 when refused) and the move's uses before; `apply` sets the grade and the uses of its
---- threshold, as playing would (the caller takes the items from the bag). The level is the one playing raises
---- (Records.level_owner): a move his miximax lends him raises the partner's (owner 2026-12-13).
-function M.use_item(hdl, skill, item, apply)
-  hdl, skill, item = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0), u32(tonumber(item) or 0)
+--- The next grade of move `skill` of saved player `hdl` by its item: the answer, the old and the new grade, the item,
+--- how many that grade costs (0, 0 when refused) and the move's uses before; `apply` sets the grade and its uses, as
+--- playing would (the caller takes the items from the bag). The level is the one playing raises (Records.level_owner):
+--- a move his miximax lends him raises the partner's (owner 2026-12-13).
+function M.use_item(hdl, skill, apply)
+  hdl, skill = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0)
   local R = M.ITEM
   local st = Store.current()
-  if not st or hdl == 0 or skill == 0 or item == 0 or not Records.is_saved(hdl) then return R.bad_args, 0, 0, 0, 0 end
-  if item ~= S.raise_item and item ~= S.last_grade_item then return R.not_an_item, 0, 0, 0, 0 end
-  if not Records.levelable(skill) then return R.no_grade, 0, 0, 0, 0 end
+  if not st or hdl == 0 or skill == 0 or not Records.is_saved(hdl) then return R.bad_args, 0, 0, 0, 0, 0 end
+  if not Records.levelable(skill) then return R.no_grade, 0, 0, 0, 0, 0 end
   local own = Records.level_owner(hdl, skill)
   local where = Records.where(hdl, skill) or (own ~= hdl and "miximax partner" or nil)
-  if not where then return R.not_listed, 0, 0, 0, 0 end
+  if not where then return R.not_listed, 0, 0, 0, 0, 0 end
   local uses, old = Store.get(st, own, skill)
-  local answer, want, cost = M.item_target(item, old, uses)
-  if answer ~= R.ok then return answer, old, old, 0, uses end
-  if apply ~= true and apply ~= 1 then return R.ok, old, want, cost, uses end
-  Store.put(st, own, skill, math.max(uses, Grades.uses_for(want)), want)
+  local answer, want, item, cost = M.next_item(skill, old, uses)
+  if answer ~= R.ok or (apply ~= true and apply ~= 1) then return answer, old, want, item, cost, uses end
+  Store.put(st, own, skill, math.max(uses, Grades.uses_for(skill, want)), want)
   st.earned = st.earned + 1
   info(string.format("level item %s x%d: chara %s move %s (from the %s) %d uses +%d -> +%d, %s", hex(item), cost, hex(own), hex(skill), where, uses, old, want, M.apply(own, skill, want)))
-  return R.ok, old, want, cost, uses
+  return R.ok, old, want, item, cost, uses
 end
 
 return M

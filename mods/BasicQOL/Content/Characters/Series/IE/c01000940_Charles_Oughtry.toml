@@ -4,7 +4,7 @@ type = "VRFW.Character"
 # (sound_asset/ja/<id>.acb, a full set of match lines), but its chara_base row names a generic scout voice in voice_bank
 # (column 9), so the game never plays it. voice_bank = 0 is «the row's own bank» (the bank named like the row's internal
 # name); a row with no bank of its own names its base character's bank, crc32(<base id>). Only ja/ has the bank: with
-# English voices the row stays silent where the scout voice spoke.
+# English voices the row keeps its scout voice, served under the name of the bank (below).
 
 # Charles Oughtry, Inazuma Eleven 1: played scoutMAU01, own bank c01000940 (48 cues).
 [[edit]]
@@ -12,3 +12,13 @@ id = "VR.Character.Charles_Oughtry@IE1"
 
 [edit.base]
 voice = false
+
+# The game has no en/c01000940: it is made of the scout voice the row had.
+[[edit.embed]]
+type = "VRFW.Sound"
+
+[[edit.embed.edit]]
+kind = "voice"
+bank = "c01000940"
+lang = "en"
+from = "scoutMAU01"

@@ -25,6 +25,10 @@ if VRFW.menu.presence == nil then
 
   local listeners = {}               -- owner -> fn, run at every change (VRFW.menu.presence.on_change)
 
+  --- Advanced: Menu event every menu script sends once, with its script name, when its first layer ended opening
+  --- (OnOpenEndLayer): the menu is on screen.
+  P.UP_EVENT = "VRFW.menu_up"
+
   local function changed()
     changed_tick = tick
     changes = changes + 1
@@ -152,6 +156,29 @@ if VRFW.menu.presence == nil then
       VRFW.host.wrap_once("FinalizeMenu", OWNER .. ".finalize", function(previous, ...)
         if not hosted() then
           pcall(tell)
+        end
+        return previous(...)
+      end, { create = true })
+    end
+    -- the first layer of this menu that ended opening (OnOpenEndLayer): the menu is drawn, the others hear
+    -- VRFW.menu.presence.UP_EVENT with its name once (the mode engine hides the screen a mode started from only then)
+    local up_told = false
+    local function tell_up()
+      if up_told then
+        return
+      end
+      up_told = true
+      VRFW.host.command(C.VRFW_MENU_EVENT, P.UP_EVENT, HERE)
+      if VRFW.guide ~= nil then
+        VRFW.guide.menu_up()
+      end
+    end
+    VRFW.host.on(HERE, "OnOpenEndLayer", { hosted_only = true, id = OWNER .. ".up", phase = "before", create = true,
+      fn = function() pcall(tell_up) end })
+    if not hosted() then
+      VRFW.host.wrap_once("OnOpenEndLayer", OWNER .. ".up", function(previous, ...)
+        if not hosted() then
+          pcall(tell_up)
         end
         return previous(...)
       end, { create = true })

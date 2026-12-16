@@ -12,12 +12,15 @@ local Kit = BasicQOL.kit_picker
 Kit.DESIGNS = @crc:CMND_VRFW_KIT_DESIGNS@
 Kit.DESIGN_PREVIEW = @crc:CMND_VRFW_KIT_DESIGN_PREVIEW@
 Kit.DESIGNS_MENU = @crc:basicqol_kit_designs_menu@
--- What the screen reads when it opens: the team set, and the four kits just picked (0 = the saved designs).
+-- What the screen reads when it opens: the team set, the four kits just picked (0 = the saved designs) and the menu
+-- whose guide it writes.
 Kit.DESIGNS_SET_PARAM, Kit.DESIGNS_KIT_PARAM = "BasicQOL.KitDesigns.Set", "BasicQOL.KitDesigns.Kit"
+Kit.DESIGNS_GUIDE_PARAM = "BasicQOL.KitDesigns.Guide"
 -- What the screen tells (page, whether another four kits are to be picked, its four kits), and VRFW's made textures (a
 -- count, then the kit each look wears; the count alone when nothing is coloured).
 Kit.DESIGNS_EVENT, Kit.DRESSED_FEED = "BasicQOL.kit_designs", "VRFW.kit_colours"
 Kit.DESIGNS_START = @crc:BasicQOL.kit_designs_open@
+Kit.DESIGN_KEEP = @crc:BasicQOL.kit_designs_keep@
 Kit.DESIGNS_SPRITE = @crc:basicqol_picker_designs@
 
 -- The tile's handle (0 = no tile), the screen's page (0 = closed), whether the steps that run are a design's, how many
@@ -26,11 +29,26 @@ Kit.DESIGNS_SPRITE = @crc:basicqol_picker_designs@
 -- colours once their textures are made.
 Kit.designs, Kit.designs_page, Kit.designing = 0, 0, false
 Kit.design_count, Kit.design_worn, Kit.design_shown = 0, nil, nil
--- The footer hidden while the screen shows its own (VRFW.bottom_bars).
-Kit.hidden_bars = nil
+-- While the screen is up its footer is the only one (owner 2026-12-14 after install146: two guides on top of each
+-- other): the screen writes its prompts into the picker menu's own guide layer (Kit.DESIGNS_GUIDE_PARAM, as the card
+-- box writes the team menu's) and hides its own, the list does not write that guide while the screen is up (a reload,
+-- a focus or a filter asks for it) and writes it again once the screen has gone.
+VRFW.host.wrap_once("UpdateButtonGuide", "BasicQOL.kit_designs_footer", function(retail, ...)
+  if Kit.designs_page ~= 0 then
+    return
+  end
+  return retail(...)
+end)
 
 function Kit.on_designs()
   return Kit.designs ~= 0 and Kit.focused == Kit.designs
+end
+
+-- Row `handle` is the base kit of the design the team set wears (its home player's kit, ticked in the grid): Accept on
+-- it keeps the design (the player confirms what he saved), Accept on another kit takes the design off.
+function Kit.on_design_kit(handle)
+  return Kit.step == 0 and Kit.design_worn ~= nil and handle ~= nil and handle ~= 0 and handle ~= Kit.lead
+    and handle ~= Kit.designs and Kit.uniform_of(handle) == Kit.design_worn.kits[1]
 end
 
 -- The slot's designs and the one the team set wears.
@@ -86,8 +104,7 @@ end
 
 -- The screen is up, or on its way.
 function Kit.designs_up()
-  return Kit.designs ~= 0 and (VRFW.host.menu_command(VRFW.commands.IS_EXIST_MENU_OBJECT, Kit.DESIGNS_MENU) == true
-    or VRFW.host.command(VRFW.commands.IS_OPENING_MENU_OBJECT, Kit.DESIGNS_MENU) == true)
+  return Kit.designs ~= 0 and VRFW.child_menu.shown(Kit.DESIGNS_MENU)
 end
 
 -- Opens the screen over the picker: on the colours of `kits` (the four just picked), or on the saved designs (nil).
@@ -96,27 +113,26 @@ function Kit.open_designs(kits)
   for look = 1, 4 do
     VRFW.param.set_u32(Kit.DESIGNS_KIT_PARAM .. look, kits ~= nil and kits[look] or 0)
   end
+  VRFW.param.set_u32(Kit.DESIGNS_GUIDE_PARAM, Kit.RULES.menu)
   Kit.log("set", n4, "opens the kit designs", kits ~= nil and "with four kits" or "saved")
   VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, Kit.DESIGNS_MENU)
 end
 
--- The screen's page changed: open, the models show its kits and the picker's footer and crest go; closed, the picker is
--- as it was, with what was saved, or starts the steps of another four kits (`again`).
+-- The screen's page changed: open, the models show its kits and the picker's crest goes (the screen writes the guide);
+-- closed, the picker is as it was, with its own guide and what was saved, or starts the steps of another four kits
+-- (`again`).
 function Kit.on_designs_page(page, again, ...)
   local was = Kit.designs_page
   Kit.designs_page = page
+  Kit.log("set", n4, "kit designs page", was, "->", page)
   if page ~= 0 then
-    Kit.hidden_bars = Kit.hidden_bars or VRFW.bottom_bars.hide(VRFW.bottom_bars.guides())
     Kit.design_shown = { kits = { ... } }
     Kit.show_crest(Kit.focused)
     Kit.refresh_preview()
     return
   end
-  if Kit.hidden_bars ~= nil then
-    VRFW.bottom_bars.show(Kit.hidden_bars)
-    Kit.hidden_bars = nil
-  end
   if was ~= 0 then
+    UpdateButtonGuide()
     Kit.hide_design()
   end
   Kit.read_combination()
@@ -148,7 +164,7 @@ end
 
 -- The events of the screen and of VRFW's textures, for as long as the picker is open.
 function Kit.listen_designs()
-  Kit.designs_page, Kit.designing, Kit.design_shown, Kit.hidden_bars = 0, false, nil, nil
+  Kit.designs_page, Kit.designing, Kit.design_shown = 0, false, nil
   if Kit.designs == 0 then
     return
   end

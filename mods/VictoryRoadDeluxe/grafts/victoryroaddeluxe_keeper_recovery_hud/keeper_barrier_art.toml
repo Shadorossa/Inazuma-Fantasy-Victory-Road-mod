@@ -1,0 +1,36 @@
+# The keeper barrier on the scoreboard (keeper_barrier_hud.lua reads it as @BARRIER_ART@). Lengths are layout units of
+# the scoreboard. The sprites: Features/KeeperRecovery/Images/keeper_barrier.
+atlas = "#/menu/02_btl/victoryroaddeluxe_keeper_barrier/victoryroaddeluxe_keeper_barrier.g4tx"
+# names: %s = the side's letter, then the parts left (%02d, up to `steps`)
+full = "victoryroaddeluxe_keeper_barrier_%s_full_%02d"
+filling = "victoryroaddeluxe_keeper_barrier_%s_filling_%02d"
+broken = "victoryroaddeluxe_keeper_barrier_%s_broken"
+steps = 36
+# a cell's size, its top over the keeper bar's locator (the bar's own cell is 24 high, its top 12 over the locator), and
+# the gap between the cell and the outer end of the keeper bar (less than 0: the cells overlap, their slanted ends are
+# empty). The barrier and the shortened bar share the retail bar's length under the team plate
+# (keeper_recovery_hud.toml, its [[VRFW.MenuLayout]] rows):
+# the bar's end is read from the game's layout (node _keeper_hp_base01_s) and the barrier stands just outside it, so
+# its outer edge is the retail bar's and nothing reaches toward the tension gauge's «%» (owner 2026-12-15). The width
+# is 104 units (owner 2026-12-15: «un poco más ancha, menos espacio con la barra»): the 176 px cells (88 units) drawn 18 %
+# wider; the slant in the picture counts with it, so the ends stand parallel to the keeper bar's (0.59 across per unit down)
+width = 104.0
+height = 24.0
+top = 12.0
+gap = -12.0
+# how far the barrier stands past the retail bar's outer end, out under the slanted edge of the team plate (owner
+# 2026-12-15: «un poco más a la izquierda la barra de portero»), cut to 8 with the wider cell so the space to the bar shrinks.
+# Still well short of the tension gauge's «%»
+outward = 8.0
+# seconds of each look in turn while the barrier comes back (filling, full, filling, ...)
+blink_seconds = 0.4
+# frames the barrier keeps following the scoreboard after a layer change (its slide in / out)
+follow_frames = 60
+
+# per side (own, rival): its letter. The barrier stands at the outer end of the keeper's row, away from the tired icons
+# (under the inner end)
+[[sides]]
+letter = "l"
+
+[[sides]]
+letter = "r"

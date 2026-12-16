@@ -60,6 +60,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- (regist type 3, chara, kit, motion, capture camera, change, swap). VictoryRoadDeluxe.PAGE_MODEL_CAPTURE = false: never; true: in a match;
   -- "always": every screen. loader.log "PageModel capture swap <why> <ret> model <handle> complete <bool> prebuilt <bool>".
   M.NORMAL = M.LAYER
+  M.CAMERA = 935586083   -- the camera framing of the normal layer (its object's m_menuCameraNameCrc)
   M.CAP = 2995349471
   M.CAP_KEY = 2995349471     -- the model's unique key (CMND_CHARA_MODEL_CHANGE arg 6, the swap's key)
   M.CAP_MESH = 1716467475        -- the quad that shows the render texture
@@ -67,7 +68,8 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   M.CAP_BOX = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_BOX or {1203, 270, 515}   -- quad top-left (screen px) and side: 245 px / m, feet y ~773
   M.TEAM_BOX = VictoryRoadDeluxe.PAGE_MODEL_TEAM_BOX or {1400, 270, 515} -- isolated preview area on the player page over a menu room
   M.CAP_REGIST = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_REGISTER or 3 -- CMND_SET_SCN_CHARA_REGIST_TYPE of the retail capture talk window (4 here for the menu-camera model).
-  M.CAP_CAM = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_CAMERA or 3085867494   -- capture camera of the model: the VS camera 0xB7EE99E6 (512 x 512, FOV 20)
+  M.VS_CAMERA = 3085867494               -- the VS capture camera (its name is not known)
+  M.CAP_CAM = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_CAMERA or M.VS_CAMERA   -- capture camera of the model: the VS camera (512 x 512, FOV 20)
   -- The capture settings come from the mod's options.toml [config.player_page] (match_model, match_camera) through
   -- CMND_VICTORYROADDELUXE_PAGE_CAPTURE_CONFIG; VictoryRoadDeluxe.PAGE_MODEL_CAPTURE / VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_CAMERA override them.
   M.CFG_CMD = 875947114
@@ -101,6 +103,9 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- posed as the dock's view: 立ち1L + CMND_UPDATE_CHARA_MODEL_POSE(3459069566), again once loaded
   local FORM_MODEL, FORM_CLEAR = 1264240712, 2038320023
   local POSE_UPD, POSE_UPD_ARG = 953552931, 3459069566
+  -- game commands whose names are not known: (layer, idx, mesh, model key): the mesh shows the model's render texture;
+  -- (chara, look flags, uniform) -> has, the staff costume; (layer, idx, slot, camera): the camera a model is captured with
+  M.SHOW_CAPTURE, M.STAFF_COSTUME, M.SET_CAPTURE_CAMERA = 3747175963, 2641567432, 3986622543
   local GPOS, LOG = 499270986, 3626744379
   local MODEL_H = VRFW.commands.MODEL_HEIGHT              -- funcLuaCommand (model handle) -> model height (retail visual check)
   local SCALE_GET = 2211946652           -- (model handle) -> sx, sy, sz, valid
@@ -237,17 +242,6 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return VRFW.menu.presence.version()
   end
 
-  -- screens whose 2D layers cover the 3D pass (VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_MENUS) get the model on the capture layer
-  M.CAPTURE_MENUS = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_MENUS or {}
-  function M.in_capture_menu()
-    for _, menu in ipairs(M.CAPTURE_MENUS) do
-      if VRFW.menu.presence.ask(264888438, menu) then      -- kept until a menu opens or closes
-        return true
-      end
-    end
-    return false
-  end
-
   -- BetterMenu's roster over the clubhouse (param better_menu_team_over_scene): the capture layer, bound by M.BIND_CMD
   function M.drawer_now()
     return VRFW.param.has(TEAM_DRAWER)
@@ -260,14 +254,14 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   function M.in_match()
     return type(VictoryRoadDeluxe.player_page) == "table" and VictoryRoadDeluxe.player_page.plateType == 1
   end
-  -- a match page without the capture: no model. The capture menus outside a match keep their capture whatever
-  -- match_model says; VictoryRoadDeluxe.PAGE_MODEL_CAPTURE = false turns them off.
+  -- a match page without the capture: no model. The team roster keeps its capture whatever match_model says;
+  -- VictoryRoadDeluxe.PAGE_MODEL_CAPTURE = false turns both off.
   -- The capture settings, read once: mode 0 off / 1 in a match / 2 every screen, camera crc, bust camera, live pause, quad gate.
   function M.settings()
     if M.cfg then
       return M.cfg
     end
-    local c = {mode = 0, cam = 3085867494, bust = false, live = false, gate = false}
+    local c = {mode = 0, cam = M.VS_CAMERA, bust = false, live = false, gate = false}
     local mode, cam, bust, live, gate = VRFW.host.command(M.CFG_CMD)
     if type(mode) == "number" then
       c.mode = mode
@@ -306,7 +300,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   function M.choose_layer()
     local mode = M.settings().mode
     local cap = mode == 2 or (mode == 1 and M.in_match()) or
-      (VictoryRoadDeluxe.PAGE_MODEL_CAPTURE ~= false and (M.in_capture_menu() or M.in_team_drawer()))
+      (VictoryRoadDeluxe.PAGE_MODEL_CAPTURE ~= false and M.in_team_drawer())
     if cap and not VRFW.host.layer_exists(M.CAP) then
       if not M.capMissLogged then
         M.capMissLogged = true
@@ -357,7 +351,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     if not M.capture() then
       return
     end
-    local r = Cmd(3747175963, M.LAYER, 0, M.CAP_MESH, M.CAP_KEY)
+    local r = Cmd(M.SHOW_CAPTURE, M.LAYER, 0, M.CAP_MESH, M.CAP_KEY)
     if why ~= "ready" or not M.swapLogged then
       M.swapLogged = why == "ready"
       M.line("PageModel capture swap", why, r, "model", (Cmd(VRFW.commands.MODEL_HANDLE, M.LAYER, 0, 0)), "complete",
@@ -540,7 +534,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       end
       -- staff look flags as the retail dock view passes them: coach 16, manager 32, alone. Outside a team he plays in
       -- (album, bank, another team's page) his own clothes, uniform 0, as his face icon's fixed role; in it, uniform 0
-      -- when the coach costume lookup (2641567432(chara, flags, uniform)) finds a costume for the team's kit
+      -- when the coach costume lookup (M.STAFF_COSTUME(chara, flags, uniform)) finds a costume for the team's kit
       local staff = M.staff_flags(hdl)
       if staff ~= 0 then
         flags = staff
@@ -548,7 +542,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
           u, src = 0, "staff own"
         else
           local chara = CharaOf(hdl)
-          local has, cos = VRFW.host.command(2641567432, chara, flags, u)
+          local has, cos = VRFW.host.command(M.STAFF_COSTUME, chara, flags, u)
           if chara ~= 0 and has == true and type(cos) == "number" and cos ~= 0 then
             u = 0
           end
@@ -864,7 +858,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       if M.settings().bust then
         Cmd(1088067423, M.LAYER, 0, 0, 0, 0, 0)  -- CMND_SET_CHARA_MODEL_POS: the bust camera looks at the origin
       end
-      Cmd(3986622543, M.LAYER, 0, 0, M.CAP_CAM)  -- the model's capture camera (SetupSoccereMenuCharaModel arg 14)
+      Cmd(M.SET_CAPTURE_CAMERA, M.LAYER, 0, 0, M.CAP_CAM)  -- the model's capture camera (SetupSoccereMenuCharaModel arg 14)
     end
     Cmd(CHANGE, M.LAYER, 0, 0, 9, 0, M.capture() and M.CAP_KEY or 0)
     pcall(M.cap_swap, "build")
@@ -1129,14 +1123,24 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       if M.n >= (VictoryRoadDeluxe.PAGE_MODEL_SETTLE or 2) then
         M.phase = "ready"
         M.camDue = true
+        if not M.capture() then
+          -- Every menu model component shares one menu camera: its set-up names its own framing there and its end
+          -- deletes the camera, also while another component still draws (retail menu_chara_model_comp
+          -- RegistCameraInfo / End). Over the skill board and its move list another one may have written last, so
+          -- the page names its framing again (the retail command makes the camera when it is gone).
+          Lc(VRFW.commands.MENU_CAMERA_SET, M.CAMERA)
+        end
         M.framing()
         pcall(M.apply_fit)                      -- once more after the pose / turn of the framing
         VRFW.host.command(LOG, "PageModel fit", tostring(M.chara), "body " .. tostring(M.body), tostring(M.fitLog))
-        -- One log line per build: the menu camera offset and where the model layer sits.
+        -- One log line per build: the menu camera offset and eye, where the model layer and the model stand.
         local has, cx, cy, cz = VRFW.host.command(MV.CAM_GET, MV.CAM)
+        local eye, ex, ey, ez = VRFW.host.command(VRFW.commands.CAMERA_EYE, MV.CAM)
         local gx, gy, gz = VRFW.host.menu_command(GPOS, M.LAYER, 0, 1517329426)
-        M.line("PageModel cam", M.chara, "body", M.body, "view retail camofs", has, cx, cy, cz, "layer", gx, gy, gz,
-          M.capture() and "capture" or "normal")
+        local model = Cmd(VRFW.commands.MODEL_HANDLE, M.LAYER, 0, 0)
+        local placed, mx, my, mz = VRFW.host.command(798245126, model)
+        M.line("PageModel cam", M.chara, "body", M.body, "view retail camofs", has, cx, cy, cz, "eye", eye, ex, ey, ez,
+          "layer", gx, gy, gz, "model", model, placed, mx, my, mz, M.capture() and "capture" or "normal")
         pcall(M.cap_swap, "ready")
         Vis(up)
       end
@@ -1201,7 +1205,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       end
       return
     end
-    -- the turn is the retail visual check's model-turn command (funcLuaMenuCommand(4073274559, layer, idx, delta, model
+    -- the turn is the retail visual check's model-turn command (CMND_CHARA_MODEL_ROTATE (layer, idx, delta, model
     -- slot, menu)): it turns the model about itself; delta = the stick past the dead zone, squared, x VictoryRoadDeluxe.PAGE_MODEL_STICK_SPEED
     local t = (math.abs(x) - dead) / (1 - dead)
     local d = (VictoryRoadDeluxe.PAGE_MODEL_STICK_SPEED or 1) * t * t * (x > 0 and 1 or -1)

@@ -23,18 +23,14 @@ name = {
   zh_hant = "緩衝器",
 }
 description = {
-  en = "As goalkeeper, the shots he receives drain his gauge less. The shots keep their power.",
-  es = "Como portero, los tiros que recibe le gastan menos la barra. Los tiros no pierden potencia.",
-  fr = "En tant que gardien, les tirs qu'il reçoit vident moins sa jauge. Les tirs gardent leur puissance.",
-  de = "Als Torwart leeren die Schüsse, die er abbekommt, seine Leiste weniger. Die Schüsse behalten ihre Stärke.",
-  it = "Da portiere, i tiri che riceve gli consumano meno la barra. I tiri mantengono la loro potenza.",
-  pt = "Como goleiro, os chutes que recebe gastam menos a barra dele. Os chutes mantêm a potência.",
-  ja = "キーパー時ゲージがシュートで減りにくい。威力は不変",
-  zh_hans = "守门时受射门能量槽减少更少，威力不变",
-  zh_hant = "守門時受射門能量槽減少更少，威力不變",
+  en = "As goalkeeper, the shots he receives wear down his barrier 30% less.",
+  es = "Como portero, los tiros que recibe le gastan un 30 % menos la barrera.",
+  fr = "En tant que gardien, les tirs qu'il reçoit usent sa barrière 30 % moins.",
+  de = "Als Torwart nutzen die Schüsse, die er abbekommt, seine Barriere um 30 % weniger ab.",
+  it = "Da portiere, i tiri che riceve gli consumano la barriera il 30% in meno.",
+  pt = "Como goleiro, os chutes que recebe gastam 30% menos a barreira dele.",
+  ja = "キーパー時シュートで減るバリアが３０％ダウン",
+  zh_hans = "守门时受射门屏障损耗-30%",
+  zh_hant = "守門時受射門屏障損耗-30%",
 }
-
-[[add.rule]]
-id = "talent_shock_absorber_gauge"
-on = "VR.Event.Keeper_Duel"
-do = { gauge_damage = "-30%" }
+effects = { damage_taken = { value = "-30%", of = "barrier" } }

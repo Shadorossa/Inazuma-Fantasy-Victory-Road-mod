@@ -46,7 +46,23 @@ function M.physical_index(logical)
   return nil
 end
 
---- VRFW.squads.active([party]): the active squad number, or nil. Call: in a handler (not while the script loads).
+--- VRFW.squads.logical_index(physical): the shown number of the squad stored at `physical`, or nil (the inverse of
+--- physical_index). Call: in a handler (not while the script loads).
+function M.logical_index(physical)
+  local L = M.layout()
+  if L == nil or type(physical) ~= "number" then
+    return nil
+  end
+  for logical = 0, L.set_count - 1 do
+    if M.physical_index(logical) == physical then
+      return logical
+    end
+  end
+  return nil
+end
+
+--- VRFW.squads.active([party]): the active team set as its shown (logical) number, the party's vsUseTeamSet, or nil;
+--- its squad is VRFW.squads.squad(active, party), never the stored index. Call: in a handler (not while the script loads).
 function M.active(party)
   local L = M.layout()
   if L == nil or not Memory.is_pointer(party) then

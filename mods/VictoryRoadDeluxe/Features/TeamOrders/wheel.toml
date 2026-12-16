@@ -1,0 +1,135 @@
+type = "VRFW.Menu"
+read_order = "TeamOrders"
+if_option = "team_orders"
+# The team orders wheel on the match HUD (graft victoryroaddeluxe_team_orders_hud, docs/framework/team-orders.md §3): the
+# wheel is one picture of Images/team_orders.png on a copy of the retail super-tactics widget, and five tactics plates hang
+# on its centre: the open group's orders up, down, left and right (instances 0 to 3) and the notice of the last order (4).
+# The two twins of the match command menu share these settings, so the graft is in both; in a focus duel the feed hides
+# the wheel.
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_team_orders_wheel", object = "vrd_team_orders_wheel", count = 1, after = "soccer08_14_tactics_screen_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_team_orders_plate", object = "vrd_team_orders_plate", count = 5, after = "soccer08_12_cmd_act_tactics_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+# The wheel: the widget's first icon is the whole picture, 140 units wide on the centre (the retail ring is 144). The
+# widget's own art has no size here: hidden from Lua, its opening animation shows it again. Its button glyph is a text,
+# which takes no size from its joint: the graft hides it.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_icon_tactics_g_dmy01"
+translate = [-70.0, 70.0, 0.0]
+scale = [140.0, 140.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_tactics_guide_base01"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_pos_sp_tactics01"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_icon_tactics_g_dmy02"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_icon_tactics_g_dmy03"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
+joint = "_atc_plates01"
+parent = "_pos_base01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuObject]]
+name = "vrd_team_orders_wheel"
+from = "soccer08_14_tactics_screen_guide"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm" } },
+    { parameter = "NullLayerName", match = { 1 = "gauge01" }, values = { 1 = "vrd_team_orders_plate01", 2 = "_atc_plates01", 3 = "vrd_team_orders_plate", 4 = 0 } },
+    { parameter = "NullLayerName", match = { 1 = "gauge02" }, values = { 1 = "vrd_team_orders_plate02", 2 = "_atc_plates01", 3 = "vrd_team_orders_plate", 4 = 1 } },
+    { parameter = "NullLayerName", match = { 1 = "gauge03" }, values = { 1 = "vrd_team_orders_plate03", 2 = "_atc_plates01", 3 = "vrd_team_orders_plate", 4 = 2 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4tx"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrd_team_orders_plate04", "_atc_plates01", "vrd_team_orders_plate", 3], after = { parameter = "NullLayerName", match = { 1 = "vrd_team_orders_plate03" } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrd_team_orders_plate05", "_atc_plates01", "vrd_team_orders_plate", 4], after = { parameter = "NullLayerName", match = { 1 = "vrd_team_orders_plate03" } } },
+]
+
+# The plates: the retail super-tactics plate, shorter (its painted band 326 wide instead of 440), its icon at the right end:
+# the active order's check or the seconds it waits (one digit; two digits stand on two copies of the icon).
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_12/soccer08_12.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_cmd_base_t01"
+translate = [-178.0, 46.0, 0.0]
+scale = [356.0, 92.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_cmd_base_t_add01"
+translate = [-178.0, 46.0, 0.0]
+scale = [356.0, 92.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_cmd_base_t_add02"
+translate = [-178.0, 46.0, 0.0]
+scale = [356.0, 92.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_cmd_base_t_grayout01"
+translate = [-178.0, 46.0, 0.0]
+scale = [356.0, 92.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_text_cmd01"
+translate = [-137.0, 26.0, 0.0]
+scale = [254.0, 52.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_icon_tactics_dmy01"
+translate = [101.0, 20.0, 0.0]
+scale = [56.0, 40.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_icon_tens01"
+copy_of = "_icon_tactics_dmy01"
+texture_slot = "icon_tens01"
+translate = [92.0, 20.0, 0.0]
+scale = [56.0, 40.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
+joint = "_icon_units01"
+copy_of = "_icon_tactics_dmy01"
+texture_slot = "icon_units01"
+translate = [110.0, 20.0, 0.0]
+scale = [56.0, 40.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrd_team_orders_plate"
+from = "soccer08_12_tactics_cmd"
+drop_index_attach = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_12/soccer08_12.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm" } },
+]

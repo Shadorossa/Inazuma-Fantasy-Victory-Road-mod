@@ -1,0 +1,39 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Shot_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff01"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Shot+",
+  es = "Tiro+",
+  fr = "Tir+",
+  de = "Schuss+",
+  it = "Tiro+",
+  pt = "Chute+",
+  ja = "シュート+",
+  zh_hans = "射门+",
+  zh_hant = "射門+",
+}
+description = {
+  en = "Raises the power of this player's shot techniques by 15%.",
+  es = "Aumenta un 15 % la fuerza de las técnicas de tiro de este jugador.",
+  fr = "Augmente de 15 % la puissance des techniques de tir de ce joueur.",
+  de = "Erhöht die Kraft der Schusstechniken dieses Spielers um 15 %.",
+  it = "Aumenta del 15% la potenza delle tecniche di tiro di questo giocatore.",
+  pt = "Aumenta em 15% a força das técnicas de chute deste jogador.",
+  ja = "シュート技の威力が１５％アップする",
+  zh_hans = "射门招式的威力提升15%",
+  zh_hant = "射門招式的威力提升15%",
+}
+
+# Tiro+: his shot techniques (technique kind `shoot`, keshin shots too) +15 %, as the element Talents.
+[[add.rule]]
+id = "talent_shot_plus_power"
+effects = { shot_power = "+15%" }

@@ -1,21 +1,22 @@
 -- The miximax scene of victoryroaddeluxe_skill_board_menu: after a miximax is made the board plays the Spirit part's
 -- creation scene (CMND_VICTORYROADDELUXE_MIXIMAX_SCENE) through the framework's live event player, over the menus of the
 -- team dock, with the partner's model kept loaded in the one-model view menu and the fused look on the board's model
--- for the final shot. The menus' own parts are the graft victoryroaddeluxe_spirit_scene.
+-- for the final shot. The player skips it by holding the game's event skip button. The partner's model is loaded by the
+-- graft victoryroaddeluxe_spirit_scene.
 -- One function of its own: a do block's locals still count toward the screen chunk's 200 active locals while it runs,
 -- a function has its own limit and reaches the chunk's locals as upvalues.
 ;(function()
   -- The engine's commands; the framework's own (VRFW.commands) are read inside the functions, which run after the patch files fill them.
   local SCENE = {
-    PLAY = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE@,              -- (base) -> ok, event, map, partner, final event, effects
+    PLAY = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE@,              -- (base, set) -> ok, event, partner, final event, effects
     END = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_END@,           -- (why)
-    STATE = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE@,       -- () -> pending, base handle, seconds
+    STATE = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE@,       -- () -> pending, base handle, base set
     LIVE_TICK = @crc:CMND_VRFW_ANIM_LIVE_TICK@,                     -- () -> phase (the live player answers: it is there)
     FORM_MODEL = @crc:CMND_VRFW_FORM_MODEL@,                        -- (handle, form) -> look model id (0 none)
     FORM_CLEAR = @crc:CMND_VRFW_FORM_CLEAR@,                        -- ()
     BGM_PAUSE = @crc:CMND_BGM_PAUSE@, BGM_STOP = @crc:CMND_BGM_STOP@, BGM_RESUME = @crc:CMND_BGM_RESUME@,
     BRIGHT_IS_FADE = @crc:CMND_BRIGHT_IS_FADE@,
-    CRAFT_OBJ = @crc:CMND_EXEC_CRAFT_OBJ_ID@,
+    MENU_MUSIC = @crc:CMND_EXEC_CRAFT_OBJ_ID@,
     OPEN_MENU = @crc:CMND_OPEN_MENU_OBJECT@, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
     EXIST_MENU = @crc:CMND_IS_EXIST_MENU_OBJECT@,
     OPEN_LAYER = @crc:CMND_OPEN_LAYER@, CLOSE_LAYER = @crc:CMND_CLOSE_LAYER@,
@@ -27,34 +28,25 @@
     TOP = @crc:soccer_top_menu@,
     DOCK_TOP = @crc:team_dock_common_top_menu@,
     MODEL_VIEW = @crc:chara_model_only_view_menu@,
+    BACKDROP = @crc:victoryroaddeluxe_miximax_backdrop_menu@,
   }
-  -- Menus suspended and hidden while the scene plays (the board itself first).
+  -- Menus suspended and veiled while the scene plays (the board itself first).
   local SCENE_HIDE = {@crc:victoryroaddeluxe_skill_board_menu@, @crc:chara_bank_menu_for_search@, @crc:sub_window@,
     @crc:personal_plate_menu@, @crc:team_dock_formation_menu@, @crc:soccer_formation_menu@, SCENE_MENU.DOCK,
     SCENE_MENU.DOCK_TOP, SCENE_MENU.TOP}
-  -- Menus only hidden: Chronicle's top menu, the board and its Start menu under the dock.
-  local SCENE_HIDE_ONLY = {@crc:chronicle_mode_top_menu@, @crc:kizuna_town_mainmenu@, @crc:vs_route_town_menu@}
-  -- The menus whose header bars the scene hides (VRFW.menu_bars), the board's parent added at the hide, and those bars:
-  -- header, rank, doc item, tournament icon, guide lines, button guide and return arrow.
-  local SCENE_BAR_MENUS = {SCENE_MENU.DOCK_TOP, SCENE_MENU.TOP, @crc:chronicle_mode_top_menu@,
-    @crc:kizuna_town_mainmenu@, SCENE_MENU.DOCK}
-  local SCENE_BARS = {@crc:mainmenu90_01_header@, @crc:mainmenu90_03_header_rank@, @crc:mainmenu90_31_doc_item@,
-    @crc:vroad01_51_tournament_team_icon@, @crc:mainmenu90_05_content_guide_line01@,
-    @crc:mainmenu90_06_content_guide_line03@, @crc:mainmenu01_06_base_button_guide@,
-    @crc:mainmenu01_10_return_arrow_button_guide@}
-  -- The name the scene hides the bars under (VRFW.menu_bars).
-  local SCENE_BAR_OWNER = "VictoryRoadDeluxe.miximax_scene"
-  local SCENE_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@
+  -- Menus only veiled: Chronicle's top menu, the board and its Start menu under the dock, and the one-model view that
+  -- keeps the partner's model loaded (its layer is the menu wallpaper, which would cover the whole scene).
+  local SCENE_HIDE_ONLY = {SCENE_MENU.MODEL_VIEW, @crc:chronicle_mode_top_menu@, @crc:kizuna_town_mainmenu@, @crc:vs_route_town_menu@}
   local SCENE_TEXT_ASSIGNED = @crc:VictoryRoadDeluxe.SkillBoardMixAssigned@
   -- Modes with a playable field under the dock: the scene is not played there.
   local SCENE_FIELD_MODES = {"story", "free_walk", "match"}
-  -- The background object shown behind the scene when the dock is the root or the hub.
-  local SCENE_BACKGROUND = @crc:bg10000@
+  -- The menu music, started again for the scene when the dock is the root or the hub.
+  local SCENE_MUSIC = @crc:bg10000@
   -- The commands of setup_chara_model the model-only view must not repeat.
   local SCENE_MODEL_SKIP = {[SCENE.MODEL_SHADOW] = true, [SCENE.OPEN_LAYER] = true}
   -- The motion the partner's model takes in the model-only view before its model change.
   -- (its command, VRFW.commands.MODEL_PLAY_MOTION, is read where it plays: VRFW.commands is built after the chunk loads)
-  local SCENE_MOTION = {STANDING = 2263925137}
+  local SCENE_MOTION = {STANDING = VRFW.crc32("立ち1L")}
   local SCENE_MAX_SECONDS = 180               -- the menus come back after 3 minutes whatever the player says
   local SCENE_PRELOAD_STEPS = 240             -- coroutine steps the partner's model may take to load
   local SCENE_MODEL_MIN_STEPS = 4             -- steps a loaded model is waited before it counts as built
@@ -62,7 +54,7 @@
   local SCENE_BGM_STOP = 0.5
   local SCENE_END_BLACK, SCENE_END_FADE = 0.25, 0.15
   local SCENE_BACK_STEPS = 20                 -- steps the board's open animation takes before the notice
-  local FADE_OUT, FADE_IN = 1, 0
+  local FADE_OUT = 1
 
   local scene_view_opened = false
 
@@ -108,25 +100,6 @@
       return "root"
     end
     return "inside"
-  end
-
-  -- Hides the header bars of the dock's menus and of the board's parent once (VRFW.menu_bars) and answers the menus
-  -- covered; with `hide` false shows back what was hidden in `covered`.
-  local function scene_bars(hide, covered)
-    if not hide then
-      local count = VRFW.menu_bars.show(SCENE_BAR_OWNER, covered)
-      funcLuaMenuCommand(SCENE.LAYER_VISIBLE, SCENE_GUIDE_LINE, 0, true)
-      scene_log("bars shown", count)
-      return covered
-    end
-    funcLuaMenuCommand(SCENE.LAYER_VISIBLE, SCENE_GUIDE_LINE, 0, false)
-    local menus = {table.unpack(SCENE_BAR_MENUS)}
-    if parent_menu ~= nil and parent_menu ~= 0 then
-      menus[#menus + 1] = parent_menu
-    end
-    local menus_covered, count = VRFW.menu_bars.hide(SCENE_BAR_OWNER, menus, SCENE_BARS)
-    scene_log("bars hidden", count)
-    return menus_covered
   end
 
   -- The board's 3D model shows player `handle` (setup_chara_model reads the board's player).
@@ -236,25 +209,24 @@
   end
 
   -- Plays event `event` full screen to its end under the board's own black (the screen goes black just before the
-  -- end, VRFW.event_scene): the last phase.
+  -- end, VRFW.event_scene): the last phase, and true when the player skipped it.
   local function play_to_end(event)
-    local _, phase, frames = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
-      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event})
-    scene_log("back", event, phase, frames)
-    return phase
+    local _, phase, frames, _, skipped = VRFW.event_scene.play(event, {black = false, fade_in = false, end_black = SCENE_END_BLACK,
+      end_fade = SCENE_END_FADE, start_wait = SCENE_MAX_SECONDS, guard = SCENE_MAX_SECONDS, label = "miximax scene " .. event,
+      hold_skip = true})
+    scene_log("back", event, phase, frames, skipped and "skipped" or "")
+    return phase, skipped
   end
 
   -- The final shot: the board puts the fused look on its model under a white screen, then the final event plays.
   local function play_final(event)
-    local r = {look = 0, phase = "not run", bars = {}}
+    local r = {look = 0, phase = "not run"}
     VRFW.host.try_command(VRFW.commands.WHITE_FADE, FADE_OUT, 0)
     VRFW.host.try_menu_command(VRFW.commands.MENU_RESUME, Board.MENU)
     local ok, id = pcall(fused_look)
     r.look = (ok and type(id) == "number") and id or 0
     VRFW.host.try_menu_command(SCENE.LAYER_VISIBLE, L_SHADOW, 0, false)
     VRFW.host.try_menu_command(VRFW.commands.MENU_SUSPEND, Board.MENU)
-    -- The board drew its button guide again while it was resumed for the look.
-    r.bars = scene_bars(true)
     r.phase = play_to_end(event)
     return r
   end
@@ -270,6 +242,29 @@
     scene_log("model restored", "ready", tostring(ready), "steps", steps)
   end
 
+  -- Opens the scene's backdrop screen after the veil (the game's menu background in the background pass, under the
+  -- actors, in the menus' interface colour) and waits until it is open: opened, steps. One read a step, only while the
+  -- screen is black before the scene.
+  local function open_backdrop()
+    funcLuaCommand(SCENE.OPEN_MENU, SCENE_MENU.BACKDROP)
+    local steps = 0
+    while steps < SCENE_PRELOAD_STEPS do
+      coroutine.yield()
+      steps = steps + 1
+      local ok, opening = VRFW.host.try_command(VRFW.commands.IS_OPENING_MENU_OBJECT, SCENE_MENU.BACKDROP)
+      if menu_exists(SCENE_MENU.BACKDROP) and not (ok and opening == true) then
+        return true, steps
+      end
+    end
+    return false, steps
+  end
+
+  local function close_backdrop()
+    if menu_exists(SCENE_MENU.BACKDROP) then
+      VRFW.host.try_command(SCENE.CLOSE_MENU, SCENE_MENU.BACKDROP)
+    end
+  end
+
   local function close_model_view()
     if scene_view_opened then
       VRFW.host.try_command(SCENE.CLOSE_MENU, SCENE_MENU.MODEL_VIEW)
@@ -277,40 +272,40 @@
     end
   end
 
-  -- Hides and suspends the menus under the scene: the suspended menus and the menus only hidden.
+  -- Takes the menus under the scene off the screen as one set (VRFW.menu_veil: every layer instance, the dock's
+  -- background, header and guides and the board's pages included; MENU_HIDE leaves those drawn) and suspends the
+  -- SCENE_HIDE ones: the suspended menus and the veiled set.
   local function hide_menus()
-    local hidden, hidden_only = {}, {}
+    local suspended, veiled = {}, {}
     for _, menu in ipairs(SCENE_HIDE) do
       if menu_exists(menu) then
         funcLuaMenuCommand(VRFW.commands.MENU_SUSPEND, menu)
-        funcLuaMenuCommand(VRFW.commands.MENU_HIDE, 1, menu)
-        hidden[#hidden + 1] = menu
+        suspended[#suspended + 1] = menu
+        veiled[#veiled + 1] = menu
       end
     end
     for _, menu in ipairs(SCENE_HIDE_ONLY) do
       if menu_exists(menu) then
-        funcLuaMenuCommand(VRFW.commands.MENU_HIDE, 1, menu)
-        hidden_only[#hidden_only + 1] = menu
+        veiled[#veiled + 1] = menu
       end
     end
-    return hidden, hidden_only
+    if parent_menu ~= nil and parent_menu ~= 0 then
+      veiled[#veiled + 1] = parent_menu
+    end
+    scene_log("menus veiled", VRFW.menu_veil.hide(veiled))
+    return suspended, veiled
   end
 
-  local function show_menus(hidden, hidden_only)
-    for i = #hidden_only, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_SHOW, hidden_only[i])
-    end
-    for i = #hidden, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_SHOW, hidden[i])
-    end
-    for i = #hidden, 1, -1 do
-      funcLuaMenuCommand(VRFW.commands.MENU_RESUME, hidden[i])
+  local function show_menus(suspended, veiled)
+    scene_log("menus unveiled", VRFW.menu_veil.show(veiled))
+    for i = #suspended, 1, -1 do
+      funcLuaMenuCommand(VRFW.commands.MENU_RESUME, suspended[i])
     end
   end
 
-  --- Plays the creation scene of the shown player's new miximax over the menus (inside the screen's action
-  --- coroutine): answers true when the scene played to its end.
-  function Board.miximax_scene_play()
+  --- Plays the creation scene of the shown player's new miximax, held by his set `set`, over the menus (inside the
+  --- screen's action coroutine): answers true when the scene played to its end.
+  function Board.miximax_scene_play(set)
     if chara == 0 then
       return false
     end
@@ -324,8 +319,8 @@
       scene_log("skipped", "no live scene player")
       return false
     end
-    local ok, go, event, map, partner, final_event, effects = VRFW.host.try_command(SCENE.PLAY, chara)
-    scene_log("start", context, tostring(ok), tostring(go), tostring(event), tostring(map), tostring(partner),
+    local ok, go, event, partner, final_event, effects = VRFW.host.try_command(SCENE.PLAY, chara, set)
+    scene_log("start", context, tostring(ok), tostring(go), tostring(event), tostring(partner),
       "final", tostring(final_event), "effects", tostring(effects))
     if not ok or go ~= true or type(event) ~= "string" then
       return false
@@ -343,41 +338,42 @@
     local fused = two and 0 or fused_look()
     local preloaded = preload_partner(partner)
     local final = "-"
-    local hidden, hidden_only = hide_menus()
-    local bars = scene_bars(true)
+    local suspended, veiled = hide_menus()
+    local backdrop, backdrop_steps = open_backdrop()
+    scene_log("backdrop", tostring(backdrop), "steps", backdrop_steps)
     if context ~= "inside" then
-      funcLuaCommand(SCENE.CRAFT_OBJ, SCENE_BACKGROUND)
+      funcLuaCommand(SCENE.MENU_MUSIC, SCENE_MUSIC)
     end
-    local main = play_to_end(event)
+    local main, skipped = play_to_end(event)
     local played = main == "done"
-    if played and two then
+    if skipped then
+      final = "skipped"   -- a skip ends the whole scene: no final shot
+    elseif played and two then
       local r = play_final(final_event)
       fused, final = r.look, r.phase
-      for _, bar in ipairs(r.bars) do
-        bars[#bars + 1] = bar
-      end
     end
     scene_log("summary", "partner model ready", tostring(preloaded), "main", main, "final", final,
       "look", VRFW.ids.hex_text(fused))
-    scene_bars(false, bars)
-    show_menus(hidden, hidden_only)
-    close_model_view()
+    close_model_view()   -- first, so its wallpaper never shows again
+    close_backdrop()
+    show_menus(suspended, veiled)
     restore_model(fused)
     VRFW.host.try_command(SCENE.END, played and "played over the menus" or "not played")
     VRFW.top_bar.hide(false)
     funcLuaCommand(SCENE.BGM_RESUME)
-    funcLuaCommand(VRFW.commands.FADE, FADE_IN, SCENE_FADE_IN)
+    funcLuaCommand(VRFW.commands.FADE_IN_ALL, SCENE_FADE_IN)   -- a fade a skipped event left on too
     wait_fade()
     return played
   end
 
-  -- The notice of a miximax made while the board was away (the scene took the player to another place).
-  local function back_notice()
+  -- The notice of a miximax made while the board was away (the scene took the player to another place), held by his
+  -- set `set`.
+  local function back_notice(set)
     for _ = 1, SCENE_BACK_STEPS do
       coroutine.yield()
     end
     wait_fade()
-    local _, partner_chara = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_MIXIMAX_GET@, chara)
+    local _, partner_chara = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_MIXIMAX_GET@, chara, set)
     local name = VRFW.host.command(VRFW.commands.CHARA_NAME, VRFW.ids.unsigned(tonumber(partner_chara) or 0))
     VRFW.menu_input.set(Board.MENU, false)
     VRFW.question.notice(Board.text(SCENE_TEXT_ASSIGNED, type(name) == "string" and name or ""))
@@ -387,12 +383,12 @@
   -- The board opened again on the player of a pending scene shows its notice; the pending scene ends either way.
   local board_init = Board.init
   function Board.init()
-    local ok, pending, base = VRFW.host.try_command(SCENE.STATE)
+    local ok, pending, base, set = VRFW.host.try_command(SCENE.STATE)
     VRFW.host.try_command(SCENE.END, "skill board opened")
     board_init()
     if ok and pending == true and type(base) == "number" and VRFW.ids.unsigned(base) == VRFW.ids.unsigned(chara) then
       scene_log("back on the card", VRFW.ids.hex_text(chara))
-      Board.run(back_notice)
+      Board.run(function() back_notice(set) end)
     end
   end
 end)()

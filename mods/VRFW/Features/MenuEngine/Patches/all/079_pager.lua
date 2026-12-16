@@ -22,9 +22,9 @@ do
   P.LOOK = {
     dot_off = 3784855471, dot_on = 2540064569,                 -- _page01_off / _page01_on (32 px)
     glyph_l = 355816102, glyph_r = 59628764,                   -- _text_btn_l01 / _text_btn_r01
-    hide = {2788701567, 2606243023, 695779551},                -- _page02..04_off
-    locators = {3407216458, 1377611504, 622567014, 3145665477, 1753514051, 790952595, 442049775, 1056264686,
-      2946906320, 1437140403},                                 -- every _pos_page* / _pos_equip* / arrow locator
+    hide = {VRFW.name_ids._page02_off, VRFW.name_ids._page03_off, VRFW.name_ids._page04_off},                -- _page02..04_off
+    locators = {VRFW.name_ids._pos_page01, VRFW.name_ids._pos_page02, VRFW.name_ids._pos_page03, VRFW.name_ids._pos_page04, VRFW.name_ids._pos_page01_rpg, VRFW.name_ids._pos_page02_rpg, VRFW.name_ids._pos_equip01, VRFW.name_ids._pos_equip01_rpg,
+      VRFW.name_ids._pos_arrow01_l, VRFW.name_ids._pos_arrow01_r},                                 -- every _pos_page* / _pos_equip* / arrow locator
     at_dot = {1362, -949}, at_l = 1039, at_r = 1811, at_gy = -496,
     pitch = 28, dot = 32, gap_l = 40, gap_r = 36, glyph_dy = 8, max = 6,
     left = "<CMD_FUNCL2>", right = "<CMD_FUNCR2>",

@@ -69,11 +69,12 @@ end
 function M.count()
   local set = learnable or {}
   local st = Store.current()
-  local top, have, seen = Grades.top(), 0, {}
+  local have, seen = 0, {}
   for _, moves in pairs(st and st.map or {}) do
     for k, e in pairs(moves) do
       local move = tonumber(k, 16)
-      if move and set[move] and not seen[move] and (tonumber(e[2]) or 0) >= top then
+      local grade = tonumber(e[2]) or 0
+      if move and set[move] and not seen[move] and grade > 0 and grade >= Grades.top(move) then
         seen[move] = true
         have = have + 1
       end

@@ -3,16 +3,16 @@
 
 --@section soccer_vs_cpu_class_select_menu.OnSetupLayer.VrfwFreeMatch
     if VRFW.free_match_classes.hidden(n2, a2) then                                          -- VRFW row past the offered classes
-      funcLuaMenuCommand(711242136 --[[CMND_SET_LAYER_VISIBLE]], a1, a2, false)
-      funcLuaMenuCommand(711242136 --[[CMND_SET_LAYER_VISIBLE]], 892105257 --[[mainmenu90_30_lock_icon]], a2, false)
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, a1, a2, false)
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, VRFW.name_ids.mainmenu90_30_lock_icon, a2, false)
       return
 
 --@section soccer_vs_cpu_class_select_menu.OnSetupLayer.VrfwFreeMatchBefore
     local c = VRFW.free_match_classes.cls(n2, a2)                                           -- VRFW class shown on this row
     local ball_atlas, ball = VRFW.free_match_classes.ball(c, t4[c], n2)                     -- VRFW the game's or class's ball (its title's colour)
-    funcLuaMenuCommand(558735651, a1, ball_atlas, ball, 3432748829 --[[lv_base00]], 0, a2)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, ball_atlas, ball, VRFW.name_ids.lv_base00, 0, a2)
     local atlas, sprite = VRFW.free_match_classes.banner(c, t[c], n2)                       -- VRFW the card's title (game's, class's or retail)
-    funcLuaMenuCommand(558735651, a1, atlas, sprite, 1361148396 --[[dmy_icon_class01]], 0, a2)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, atlas, sprite, VRFW.name_ids.dmy_icon_class01, 0, a2)
     VRFW.free_match_classes.box(a1, a2)                                                     -- VRFW no mark box without ClearTicks
     local l1 = c + 6
     local flag = VRFW.free_match_classes.locked(n2, n, c)                                   -- VRFW retail rule, or open (together)
@@ -23,7 +23,7 @@
 
 --@section soccer_vs_cpu_class_select_menu.OnSetupLayer.VrfwFreeMatchAfter
     if VRFW.free_match_classes.hidden(n2, a2) then                                          -- VRFW
-      funcLuaMenuCommand(711242136 --[[CMND_SET_LAYER_VISIBLE]], a1, a2, false)
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, a1, a2, false)
     end
 
 --@section soccer_vs_cpu_class_select_menu.OnOpenLayer.VrfwFreeMatch

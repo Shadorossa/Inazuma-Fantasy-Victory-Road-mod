@@ -18,7 +18,7 @@ local function training_mode_part()
     EXIST = @crc:CMND_IS_EXIST_LAYER@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@,
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@,
     MESH = @crc:CMND_SET_MESH_VISIBLE@, IS_MESH = @crc:CMND_IS_MESH_VISIBLE@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
-    TEXT_WIDTH = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@, MODEL_ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@,
+    MODEL_ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@,
     MESH_GLOBAL = @crc:CMND_GET_MESH_GLOBAL_POSITION@, LOCAL_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,
     LOCAL_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, GROUP_INDEX = @crc:CMND_GET_GROUP_INDEX@,
     PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@, CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@,
@@ -477,9 +477,8 @@ local function training_mode_part()
       M.widths[kind] = known
     end
     if known[s] == nil then
-      local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, layer, instance, node, s)
-      width = ok and tonumber(width) or nil
-      if width == nil or width <= 0 then
+      local width = VRFW.text_fold.measure(layer, instance, node, s)
+      if width == nil then
         return nil
       end
       known[s] = width

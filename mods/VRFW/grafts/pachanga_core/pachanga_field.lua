@@ -40,13 +40,13 @@ do
     end
     G.done = true
     P.log("field after the pachanga -> title", where, tostring(st.id))
-    pcall(funcLuaCommand, 609722083, 1, 0)          -- black at once: no frame of the field
+    pcall(funcLuaCommand, VRFW.commands.FADE, 1, 0)          -- black at once: no frame of the field
     if type(funcLuaMenuCommand) == "function" then
-      pcall(funcLuaMenuCommand, 3479138216, 0)      -- no next-state menu (retail BackToTitle)
+      pcall(funcLuaMenuCommand, VRFW.commands.NEXT_ROOT_MENU, 0)      -- no next-state menu (retail BackToTitle)
     end
-    pcall(funcLuaCommand, 937976662, true)          -- no press-start screen
+    pcall(funcLuaCommand, VRFW.commands.SKIP_PRESS_START, true)          -- no press-start screen
     pcall(funcLuaCommand, @crc:CMND_GAME_RESET@)
-    pcall(funcLuaCommand, 769636339, 0.5)
+    pcall(funcLuaCommand, VRFW.commands.SCENE_END_WAIT, 0.5)
   end
   VRFW.friendly_match_field_tick = tick
   local init = OnInit

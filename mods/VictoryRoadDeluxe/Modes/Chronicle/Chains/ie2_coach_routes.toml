@@ -1,0 +1,393 @@
+# The match chain board of the Chronicle node that names it (`Chain = "ie2_coach_routes"` in chain_ie2_coach_routes_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "ie2_coach_routes"
+game = "VR.Match.Mary_Times"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Coach Routes",
+  es = "Rutas de los entrenadores",
+  fr = "Routes des entraîneurs",
+  de = "Trainer-Routen",
+  it = "Percorsi degli allenatori",
+  pt = "Rotas dos treinadores",
+  ja = "コーチたちのルート",
+  zh_hans = "教练之路",
+  zh_hant = "教練之路",
+}
+board = { layout = "hex", cols = 17, rows = 5 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# the start («Inicio»): three branches leave it, as on the DS
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [9, 3]
+links = ["u01", "m02"]
+
+# Upper 1: Neo Royal Academy (DS tile 1, level 40): VR's own legend team
+[[add.tile]]
+id = "u01"
+at = [8, 2]
+links = ["u02"]
+team = "VR.Team.Neo_Royal"
+level = 80
+drops = {
+  "eq_mi9204071" = 15,  # «Victory gloves» (original drop)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Infinite_Wall" = 15,  # «Infinite Wall» (a move this team plays)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+}
+
+# Upper 2: Enmascarados B (DS tile 2, level 37, players Lv <= 50)
+[[add.tile]]
+id = "u02"
+at = [9, 2]
+links = ["u03"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_U02"
+level = 77
+challenge = "VictoryRoadDeluxe.MaxLevel90"
+drops = {
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a usual drop of the same game)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (a usual drop of the same game)
+}
+
+# Upper 3: Equipo Blaze (DS tile 3, level 55; IE2 Fire: Equipo Canon)
+[[add.tile]]
+id = "u03"
+at = [10, 1]
+links = ["u04"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_U03"
+level = 95
+drops = {
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+  "VR.Technique.Double_Touch" = 15,  # «Double Touch» (a usual drop of the same game)
+  "VR.Technique.Reflect_Buster" = 15,  # «Reflect Buster» (a usual drop of the same game)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a usual drop of the same game)
+}
+
+# Upper 4: Alius A (DS tile 4 «A. Alius», level 58): VR's own legend team
+[[add.tile]]
+id = "u04"
+at = [11, 1]
+links = ["u05"]
+team = "VR.Team.Alius_A"
+level = 98
+drops = {
+  "VR.Technique.Black_Hole" = 15,  # «Black Hole» (a move this team plays)
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a move this team plays)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "m02"
+at = [10, 3]
+links = ["m03"]
+team = "VR.Team.The_Ice_Queens"
+level = 110
+drops = {
+  "VR.Technique.Fake_Ball" = 15,  # «Fake Ball» (a move this team plays)
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a move this team plays)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a move this team plays)
+  "VR.Technique.Field_Of_Force" = 15,  # «Field of Force» (a move this team plays)
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Gravitation" = 15,  # «Gravitation» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "m03"
+at = [11, 3]
+links = ["m_chest", "benchers_4"]
+team = "VR.Team.Chaos_Returns"
+level = 133
+drops = {
+  "VR.Technique.Ice_Block" = 15,  # «Ice Block» (a move this team plays)
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Crystal_Barrier" = 15,  # «Crystal Barrier» (a move this team plays)
+  "VR.Technique.Frozen_Steal" = 15,  # «Frozen Steal» (a move this team plays)
+  "VR.Technique.Southern_Cross" = 15,  # «Southern Cross» (a usual drop of the same game)
+  "VR.Technique.Divine_Arrows" = 15,  # «Divine Arrows» (a usual drop of the same game)
+}
+
+# Middle: the double chest (DS tile 22: «Gakushuu», not in VR / S «Wyvern Blizzard»)
+[[add.tile]]
+id = "m_chest"
+kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
+at = [11, 4]  # beside m03; benchers_4 takes the road cell [12, 3] (owner 2026-12-01)
+rewards = [
+  { item = "VR.Technique.Wyvern_Blizzard" },  # Wyvern Blizzard (manual): the DS chest's S reward (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
+]
+
+# Lower 1: Royal Claustro A (DS tile 5, level 40): VR's own legend team
+[[add.tile]]
+id = "l01"
+at = [8, 3]
+links = ["l02", "start"]
+team = "VR.Team.Front_And_Back_Kings"
+level = 80
+drops = {
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Infinite_Wall" = 15,  # «Infinite Wall» (a move this team plays)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a usual drop of the same game)
+  "VR.Technique.Shooting_Star" = 15,  # «Shooting Star» (a usual drop of the same game)
+}
+
+# Lower 2: Occult Plus (DS tile 6, level 45): this mod's own team (11_ie2/0011_occult_plus.toml)
+[[add.tile]]
+id = "l02"
+at = [7, 4]
+links = ["l03"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L02"
+level = 85
+drops = {
+  "VR.Technique.Dash_Storm" = 15,  # «Dash Storm» (a usual drop of the same game)
+  "VR.Technique.Flurry_Dash" = 15,  # «Flurry Dash» (a usual drop of the same game)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a usual drop of the same game)
+  "VR.Technique.Deceptor_Dribble" = 15,  # «Deceptor Dribble» (a usual drop of the same game)
+  "VR.Technique.Warp_Drive" = 15,  # «Warp Drive» (a usual drop of the same game)
+  "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a usual drop of the same game)
+}
+
+# Lower 3: Chiquis (DS tile 7, level 50, players Lv <= 50)
+[[add.tile]]
+id = "l03"
+at = [6, 3]
+links = ["l04"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L03"
+level = 90
+challenge = "VictoryRoadDeluxe.MaxLevel90"
+drops = {
+  "VR.Technique.Volcano_Cut" = 15,  # «Volcano Cut» (a usual drop of the same game)
+  "VR.Technique.Shine_Drive" = 15,  # «Shine Drive» (a usual drop of the same game)
+  "VR.Technique.Twin_Boost" = 15,  # «Twin Boost» (a usual drop of the same game)
+  "VR.Technique.Meteor_Shower" = 15,  # «Meteor Shower» (a usual drop of the same game)
+  "VR.Technique.Double_Cyclone" = 15,  # «Double Cyclone» (a usual drop of the same game)
+  "VR.Technique.Asteroid_Belt" = 15,  # «Asteroid Belt» (a usual drop of the same game)
+}
+
+# Lower 4: Inazuma A (DS tile 8, level 52)
+[[add.tile]]
+id = "l04"
+at = [5, 3]
+links = ["l05"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L04"
+level = 92
+drops = {
+  "VR.Technique.Zigzag_Spark" = 15,  # «Zigzag Spark» (a usual drop of the same game)
+  "VR.Technique.Iron_Wall" = 15,  # «Iron Wall» (a usual drop of the same game)
+  "VR.Technique.Stone_Prison" = 15,  # «Stone Prison» (a usual drop of the same game)
+  "VR.Technique.Freeze_Shot" = 15,  # «Freeze Shot» (a usual drop of the same game)
+  "VR.Technique.Ignited_Steal" = 15,  # «Ignited Steal» (a usual drop of the same game)
+  "VR.Technique.Gungnir" = 15,  # «Gungnir» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "u05"
+at = [12, 1]
+links = ["u06"]
+team = "VR.Team.The_Ninja_Infringers"
+level = 95
+drops = {
+  "VR.Technique.Whirlwind" = 15,  # «Whirlwind» (a move this team plays)
+  "VR.Technique.Warp_Space" = 15,  # «Warp Space» (a move this team plays)
+  "VR.Technique.Wood_Chopper" = 15,  # «Wood Chopper» (a move this team plays)
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+}
+
+# Upper 6: Tarjeteros (DS tile 10, level 60): VR's legend Tarjeteros (its IE1 roster; the IE2 one is not in VR)
+[[add.tile]]
+id = "u06"
+at = [13, 1]
+links = ["u07"]
+team = "VR.Team.The_Card"
+level = 100
+drops = {
+  "VR.Technique.Flurry_Dash" = 15,  # «Flurry Dash» (a move this team plays)
+  "VR.Technique.Needle_Hammer" = 15,  # «Needle Hammer» (a move this team plays)
+  "VR.Technique.Barrier_Reef" = 15,  # «Barrier Reef» (a move this team plays)
+  "VR.Technique.Fist_Of_Justice" = 15,  # «Fist of Justice» (a move this team plays)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "u07"
+at = [14, 1]
+links = ["u08"]
+team = "VR.Team.Raimon_Subs"
+level = 105
+drops = {
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Fist_Of_Justice" = 15,  # «Fist of Justice» (a move this team plays)
+  "VR.Technique.Triple_Defence" = 15,  # «Triple Defence» (a move this team plays)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+  "VR.Technique.Photon_Crash" = 15,  # «Photon Crash» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "u08"
+at = [15, 1]
+team = "VR.Team.Gods_And_Aliens"
+level = 110
+drops = {
+  "VR.Technique.Tsunami_Wall" = 15,  # «Tsunami Wall» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Sumo_Stomp" = 15,  # «Sumo Stomp» (a move this team plays)
+  "VR.Technique.Colosseum_Guard" = 15,  # «Colosseum Guard» (a move this team plays)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+  "VR.Technique.Spinning_Cut" = 15,  # «Spinning Cut» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "u_chest"
+kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
+at = [17, 1]
+rewards = [
+  { player = "0xF150070D" },  # Syon Blaze (c02024710, his only card) (was its rank A reward: a plain chest gives it at once, owner 2026-12-01)
+  { player = "0xE84B364C" },  # Canon Evans (c02024700, his only card) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
+]
+
+[[add.tile]]
+id = "l05"
+at = [4, 3]
+links = ["l06"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L05"
+level = 95
+drops = {
+  "VR.Technique.Clone_Faker" = 15,  # «Clone Faker» (a usual drop of the same game)
+  "VR.Technique.Flame_Dance" = 15,  # «Flame Dance» (a usual drop of the same game)
+  "VR.Technique.Shadow_Stitch" = 15,  # «Shadow Stitch» (a usual drop of the same game)
+  "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
+  "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "l06"
+at = [3, 3]
+links = ["l07"]
+team = "VR.Team.The_Zoo_Keepers"
+level = 90
+challenge = "VictoryRoadDeluxe.MaxLevel90"
+drops = {
+  "VR.Technique.Toughness_Block" = 15,  # «Toughness Block» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
+  "VR.Technique.Table_Turner" = 15,  # «Table-Turner» (a move this team plays)
+  "VR.Technique.The_Ikaros" = 15,  # «The Ikaros» (a usual drop of the same game)
+  "VR.Technique.About_Face" = 15,  # «About Face» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "l07"
+at = [2, 3]
+links = ["l08"]
+team = "VR.Team.Neo_Raimon"
+level = 98
+drops = {
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Fireball_Knuckle" = 15,  # «Fireball Knuckle» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
+  "VR.Technique.Earthquake" = 15,  # «Earthquake» (a usual drop of the same game)
+  "VR.Technique.Mole_Fake" = 15,  # «Mole Fake» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "l08"
+at = [2, 4]
+links = ["l_new2"]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_L08"
+level = 115
+drops = {
+  "VR.Technique.Double_Touch" = 15,  # «Double Touch» (a usual drop of the same game)
+  "VR.Technique.Reflect_Buster" = 15,  # «Reflect Buster» (a usual drop of the same game)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a usual drop of the same game)
+  "VR.Technique.Clone_Defence" = 15,  # «Clone Defence» (a usual drop of the same game)
+  "VR.Technique.Blade_Attack" = 15,  # «Blade Attack» (a usual drop of the same game)
+  "VR.Technique.Ultra_Moon" = 15,  # «Ultra Moon» (a usual drop of the same game)
+}
+
+[[add.tile]]
+id = "l_chest"
+kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
+at = [4, 4]
+links = ["l_new2"]
+rewards = [
+  { item = "VR.Technique.Whale_Guard" },  # left out: the S «Handa Shinichi» (a Raimon player); Whale Guard (manual)
+]
+
+# Middle 4: Benchers 4 (the IE2 Hakuren coach's route, Lower 5, level 47): appended by plan docs/plans/mods/vrd-chronicle-ie-chains.md (rivals_ie2_marytimes_benchers_4.toml)
+[[add.tile]]
+id = "benchers_4"
+at = [12, 3]
+team = "VictoryRoadDeluxe.Team.IE2_Marytimes_Benchers_4"
+level = 87
+drops = {
+  "VR.Technique.Heavens_Time" = 15,  # «Heaven's Time» (a usual drop of the same game)
+  "VR.Technique.Gravitation" = 15,  # «Gravitation» (a usual drop of the same game)
+  "VR.Technique.Southern_Cross" = 15,  # «Southern Cross» (a usual drop of the same game)
+  "VR.Technique.Divine_Arrows" = 15,  # «Divine Arrows» (a usual drop of the same game)
+  "VR.Technique.Land_Of_Ice" = 15,  # «Land of Ice» (a usual drop of the same game)
+  "VR.Technique.Shooting_Star" = 15,  # «Shooting Star» (a usual drop of the same game)
+}
+
+# a new lock before the chest u_chest: opens with a rival of another branch (benchers_4)
+[[add.tile]]
+id = "l_new1"
+kind = "lock"
+at = [16, 1]
+links = ["u08", "u_chest"]
+needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# a new lock before the chest l_chest: opens with a rival of another branch (benchers_4)
+[[add.tile]]
+id = "l_new2"
+kind = "lock"
+at = [3, 5]
+needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# an empty chest closing the road after benchers_4 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+[[add.tile]]
+id = "c_end1"
+kind = "chest"
+at = [14, 3]
+
+# a rank S lock before the road's last chest `c_end1` (owner 2026-12-01: rank S guards a road's last chest only)
+[[add.tile]]
+id = "l_c_end1"
+kind = "lock"
+at = [13, 3]
+links = ["benchers_4", "c_end1"]
+needs = { previous_rank = "S" }  # every earlier match of this road (owner 2026-12-01)

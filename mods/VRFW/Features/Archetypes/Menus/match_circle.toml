@@ -1,0 +1,138 @@
+type = "VRFW.Menu"
+# The controlled player's circle in a match (soccer02_20): the gauges of the second and third archetypes of his team, the
+# main one's icon and five marks made smaller, on the right (`_b`) and on the left (`_c`) of the main gauge. Both hang
+# on the main gauge's joint, which the game shows and hides every frame with everything below it, so they are put away
+# by size: at rest 0 (one archetype: the circle is the game's). Patches/include/soccer_menu_inc/300_archetype.lua gives
+# them their size, icon and level.
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_b"
+parent = "_pos_build01"
+rotate = [-90.0, 0.0, 0.0]
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_icon_build_dmy01_b"
+copy_of = "_icon_build_dmy01"
+parent = "_pos_build_b"
+texture_slot = "icon_build_gauge01_b"
+translate = [61.35, -55.03, 0.0]
+scale = [25.92, 23.76]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge01_b"
+copy_of = "_pos_build_gauge01"
+below = ["_build_off01", "_pos_build_on01"]
+parent = "_pos_build_b"
+translate = [84.8, -52.99, 0.0]
+rotate = [0.0, 0.0, 81.9]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge02_b"
+copy_of = "_pos_build_gauge02"
+below = ["_build_off02", "_pos_build_on02"]
+parent = "_pos_build_b"
+translate = [90.85, -41.79, 0.0]
+rotate = [0.0, 0.0, 77.07]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge03_b"
+copy_of = "_pos_build_gauge03"
+below = ["_build_off03", "_pos_build_on03"]
+parent = "_pos_build_b"
+translate = [95.42, -29.9, 0.0]
+rotate = [0.0, 0.0, 72.6]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge04_b"
+copy_of = "_pos_build_gauge04"
+below = ["_build_off04", "_pos_build_on04"]
+parent = "_pos_build_b"
+translate = [98.45, -17.54, 0.0]
+rotate = [0.0, 0.0, 67.81]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge05_b"
+copy_of = "_pos_build_gauge05"
+below = ["_build_off05", "_pos_build_on05"]
+parent = "_pos_build_b"
+translate = [99.88, -4.88, 0.0]
+rotate = [0.0, 0.0, 63.18]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_c"
+parent = "_pos_build01"
+rotate = [-90.0, 0.0, 0.0]
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_icon_build_dmy01_c"
+copy_of = "_icon_build_dmy01"
+parent = "_pos_build_c"
+texture_slot = "icon_build_gauge01_c"
+translate = [-87.27, -55.03, 0.0]
+scale = [25.92, 23.76]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge05_c"
+copy_of = "_pos_build_gauge05"
+below = ["_build_off05", "_pos_build_on05"]
+parent = "_pos_build_c"
+translate = [-84.8, -52.99, 0.0]
+rotate = [0.0, 0.0, -82.02]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge04_c"
+copy_of = "_pos_build_gauge04"
+below = ["_build_off04", "_pos_build_on04"]
+parent = "_pos_build_c"
+translate = [-90.85, -41.79, 0.0]
+rotate = [0.0, 0.0, -77.39]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge03_c"
+copy_of = "_pos_build_gauge03"
+below = ["_build_off03", "_pos_build_on03"]
+parent = "_pos_build_c"
+translate = [-95.42, -29.9, 0.0]
+rotate = [0.0, 0.0, -72.6]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge02_c"
+copy_of = "_pos_build_gauge02"
+below = ["_build_off02", "_pos_build_on02"]
+parent = "_pos_build_c"
+translate = [-98.45, -17.54, 0.0]
+rotate = [0.0, 0.0, -68.13]
+scale = [0.53, 0.53]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/soccer02_20/soccer02_20.g4pkm"
+joint = "_pos_build_gauge01_c"
+copy_of = "_pos_build_gauge01"
+below = ["_build_off01", "_pos_build_on01"]
+parent = "_pos_build_c"
+translate = [-99.88, -4.88, 0.0]
+rotate = [0.0, 0.0, -63.3]
+scale = [0.53, 0.53]

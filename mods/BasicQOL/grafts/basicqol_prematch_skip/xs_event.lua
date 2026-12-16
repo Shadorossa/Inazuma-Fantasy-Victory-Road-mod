@@ -17,8 +17,8 @@ local xs = {
   -- Unnamed game commands: can the running event be skipped now; the event skip's sound;
   -- a layer's animation of a name; close the guide.
   CAN_SKIP = 2768643059,
-  SKIP_SOUND = 155728325,
-  ANIME_OF = 1352645570,
+  SKIP_SOUND = VRFW.commands.EVENT_SKIP_SOUND,
+  ANIME_OF = VRFW.commands.ANIME_INDEX,
   RATE_RESET = VRFW.commands.GROUP_RESET,
   RATE_SET = VRFW.commands.GROUP_RATE,
   GUIDE_CLOSE = 3842369982,

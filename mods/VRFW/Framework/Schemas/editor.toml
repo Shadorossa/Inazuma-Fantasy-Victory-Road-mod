@@ -4,3 +4,56 @@ type = "VRFW.Framework.DeclSchema"
 id = "VRFW.Editor"
 version = 1
 kind_folder = "editors.toml"
+label = {
+  en = "Editors of the ModManager",
+  es = "Editores del ModManager",
+}
+doc = {
+  en = "The forms the ModManager draws for a mod's own records and settings: the editors (`[[add]]`), the shapes of their records and the looks the technique studio offers.",
+  es = "Los formularios que el ModManager dibuja para los datos y ajustes propios de un mod: los editores (`[[add]]`), las formas de sus registros y los aspectos que ofrece el estudio de técnicas.",
+}
+
+# The texts of this file are the ModManager's own (one line per language), never rows of the game's texts: `any`.
+[add.entry.Editor]
+unique = "id"
+id = { type = "string", required = true, doc = "the editor's name, unique in the mod" }
+title = { type = "any", required = true, doc = "its title, one line per language" }
+help = { type = "any", doc = "what it edits, one line per language" }
+section = { type = "string", doc = "where the editor is listed" }
+files = { type = "strings", doc = "the files that hold the records, from the mod folder; `*` matches inside one folder or file name" }
+of_type = { type = "string", doc = "every file of this type of the mod holds records (`VRFW.Team`)" }
+automatic = { type = "strings", doc = "files of records a generator writes, listed with the others" }
+table = { type = "string", required = true, doc = "the list of tables with one record per entry (`VRFW.Chain`)" }
+key = { type = "string", required = true, doc = "the field that names a record" }
+label = { type = "string", doc = "the field shown as the record's name; left out = `key`" }
+shape = { type = "string", required = true, doc = "the shape of a record (the id of a VRFW.EditorShape)" }
+new = { type = "string", doc = "the file a new record is added to" }
+template = { type = "table", doc = "the fields a new record starts with" }
+companion = { type = "table", doc = "the record of another table that goes with each one", fields = { table = { type = "string" }, field = { type = "string" }, view = { type = "string" }, template = { type = "table" } } }
+nav = { type = "table", doc = "its entry in the top bar", fields = { tab = { type = "string" }, column = { type = "string" }, title = { type = "any" }, help = { type = "any" }, icon = { type = "string" }, after = { type = "string" }, type = { type = "string" }, ready = { type = "bool" } } }
+
+[add.entry.EditorShape]
+unique = "id"
+id = { type = "string", required = true, doc = "the shape's name, unique in the mod" }
+for = { type = "string", doc = "the table or type this shape is the form of, wherever its records are" }
+within = { type = "string", doc = "the kind of record a `for` table lives inside (`technique`)" }
+label = { type = "any", doc = "the form's title, one line per language" }
+help = { type = "any", doc = "what the form edits, one line per language" }
+field = { type = "records", doc = "the fields, in the order they are drawn" }
+view = { type = "records", doc = "the special views of the shape (`kind = \"node_map\"`)" }
+preview = { type = "table", doc = "what a view draws for a record, from the record's own fields" }
+new = { type = "string", doc = "the file a new record is added to" }
+
+[add.entry.EditorStudioVariant]
+unique = "id"
+id = { type = "string", required = true, doc = "the look's name, unique in the mod" }
+label = { type = "any", required = true, doc = "the selector's title, one line per language" }
+help = { type = "any", doc = "what it does, one line per language" }
+normal = { type = "any", required = true, doc = "the name of the normal look" }
+rules_type = { type = "string", required = true, doc = "the type of the files that hold the rules" }
+table = { type = "string", required = true, doc = "the list of the rules" }
+move_field = { type = "string", required = true, doc = "the rule field that names the move" }
+animation_field = { type = "string", required = true, doc = "the rule field that names the move whose cut-in plays" }
+enabled_field = { type = "string", doc = "the rule field that takes a rule off when false" }
+copy_file = { type = "string", required = true, doc = "the file of a new copy of the move; `{name}` = the copy's name" }
+option = { type = "records", doc = "the looks of the selector", fields = { label = { type = "any" }, suffix = { type = "string" }, fields = { type = "table" } } }

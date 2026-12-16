@@ -1485,7 +1485,7 @@ kind = "number"
 min = 0.0
 max = 1.0
 hook = "move_choice"
-summary = "chance that a move choice takes the best move of the slots (power, element, tension) instead of the game's pick"
+summary = "share of the move choices `PowerAware` makes (the same answer for the same second and players); the others keep the game's own pick. 1 unless set"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "KickoffPress"
@@ -1494,33 +1494,19 @@ hook = "team_ai_pass"
 summary = "the side's AI presses right after a kick-off: the game's press pause (noPressKickoffAfterTime, one countdown for both teams) reads 0 during this side's AI passes only"
 
 [[VRFW.Rule.CatalogTeam]]
-id = "ElementCounter"
-kind = "bool"
-hook = "move_choice"
-summary = "a move choice always takes a move whose element beats the other side's (its committed move, else the one it is expected to use) when one is usable"
-
-[[VRFW.Rule.CatalogTeam]]
-id = "MoveCostWeight"
-kind = "number"
-min = 0.0
-max = 2.0
-hook = "move_choice"
-summary = "best move = power / cost ^ weight (0 = the strongest, 1 = the most power per tension point)"
-
-[[VRFW.Rule.CatalogTeam]]
 id = "PowerAware"
 kind = "table"
 keys = ["margin", "save_tension", "force", "shot_move_with_tension", "strongest_shot_when_stopped", "counter_with_tension", "keeper_free_save", "keeper", "blocks", "shots", "duels"]
 min = 0.0
 max = 10.0
 hook = "move_choice"
-summary = "the side computes the power of every option of both players (stats, move power with the mod rules, element wheel, the shot's power in flight, [power]) and picks the cheapest one that wins: its power >= the other side's x `margin`; in a duel the best chance of the [power] duel table. Keeper (`keeper` = 1): against the shot in flight. Shot block (`blocks` = 1): a counter shot that returns the shot, else a block move that stops it or weakens it enough for its keeper. Shot (`shots` = 1): a shot the other keeper cannot stop with his best affordable option. Duel (`duels` = 1): against the other side's committed move, else his strongest affordable one. `save_tension` = 1: no move when no option wins. `force` = 1: a picked keeper / block / shot move skips the game's use-rate roll. `shot_move_with_tension` = 1 (off unless set): whenever the tension covers a shot move the shot is a move: the cheapest move the keeper cannot stop, else the move nearest to beating him (its power / his answer); a plain shot only when no move is affordable. `strongest_shot_when_stopped` = 1 (off unless set): only when the keeper stops every shot, the move nearest to beating him (its power wears his bar) instead of a plain shot. `counter_with_tension` = 1 (off unless set): at a shot block, when no counter shot returns the shot and no block stops it, the strongest counter shot the tension covers (a chain on the other side's shot) before the plain block. Every shot decision line names the side's refused shot moves and why (off, recast, tension < cost + kept / keeper reserve, the game's cost check). `keeper_free_save` = 1: the keeper reads the rolls made at the kick: a «parada» (critical catch) saves without a move, a «brecha» (force-win shot) cannot be stopped: no move in both"
+summary = "the side asks the game the power of every option of both players (`Match.BattlePower` with the other player and his move in the request: stats, move power with the mod rules, element rates, auras, the expected critical; the shot's power in flight) and the price of each move (the behaviour rules' `cost_base` / `cost_mult`, a free lend, a pool), and picks the cheapest option that wins: its power >= the other side's x `margin`. A duel is read once into a table of every own move against every move the other side can pay (read again when a move, a price, the tension or his committed move changes): the cheapest move that beats his best answer, else the best chance of the [power] duel table. Keeper (`keeper` = 1): against the shot in flight. Shot block (`blocks` = 1): a counter shot that returns the shot, else a block move that stops it or weakens it enough for its keeper. Shot (`shots` = 1): a shot the other keeper cannot stop with his best affordable option. Duel (`duels` = 1): against the other side's committed move, else every move he can pay. `save_tension` = 1: no move when no option wins. `force` = 1: a picked keeper / block / shot move skips the game's use-rate roll. `shot_move_with_tension` = 1 (off unless set): whenever the tension covers a shot move the shot is a move: the cheapest move the keeper cannot stop, else the move nearest to beating him (its power / his answer); a plain shot only when no move is affordable. `strongest_shot_when_stopped` = 1 (off unless set): only when the keeper stops every shot, the move nearest to beating him (its power wears his bar) instead of a plain shot. `counter_with_tension` = 1 (off unless set): at a shot block, when no counter shot returns the shot and no block stops it, the strongest counter shot the tension covers (a chain on the other side's shot) before the plain block. Every shot decision line names the side's refused shot moves and why (off, recast, tension < cost + kept / keeper reserve, the game's cost check). `keeper_free_save` = 1: the keeper reads the rolls made at the kick: a «parada» (critical catch) saves without a move, a «brecha» (force-win shot) cannot be stopped: no move in both"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "LearnUserMoves"
 kind = "bool"
 hook = "learning"
-summary = "the side remembers the elements of the moves the other side used this match, per category, and expects the most used one"
+summary = "the side counts the other side's duel sides, passes out of a duel and possessions this match (the situations opponent_* read them)"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "AuraElementCounter"
@@ -1680,12 +1666,12 @@ summary = "in play, the side's AI carrier (never the user's controlled player) a
 [[VRFW.Rule.CatalogTeam]]
 id = "DuelSeek"
 kind = "table"
-keys = ["look_m", "reach_m", "react_s", "margin", "every_s", "open", "stand_off_m", "seekers", "sprint", "real_power_only"]
+keys = ["look_m", "reach_m", "react_s", "margin", "every_s", "open", "stand_off_m", "seekers", "sprint", "lost_open", "real_power_only"]
 min = 0.0
 max = 60.0
-key_ranges = { open = [0.0, 1.0], sprint = [0.0, 1.0], margin = [1.0, 10.0], seekers = [0.0, 10.0], real_power_only = [0.0, 1.0] }
+key_ranges = { open = [0.0, 1.0], sprint = [0.0, 1.0], lost_open = [0.0, 1.0], margin = [1.0, 10.0], seekers = [0.0, 10.0], real_power_only = [0.0, 1.0] }
 hook = "duel_avoid"
-summary = "in play while the other side holds the ball: every `every_s` (default 0.1) each outfield player of the side within `look_m` (default 10) of the carrier (never the user's controlled player) compares his duel with him as DuelAvoid does, after `react_s` and with the side's bad decision (`LevelError`). The `seekers` (default 1) winners with the widest power gap get a chase order at the carrier (`sprint`, default 1); a player who would lose and stands nearer than `stand_off_m` (default 6, past the duel's reach) holds the spot that far from the carrier toward the side's goal. `open` (default 1): the side's own focus battle chance is 100 % while its nearest player within `reach_m` (default 5) wins, 0 % while he would lose. Log `match ai: team T duel seek: 0x… vs the carrier 0x… (…): … -> seeks the duel / stays N m goal side, out of reach (<reason>)` With `real_power_only` 1 (default 0) the side stays out of a duel only when the comparison holds the game's own powers (an open focus battle between the two answered `PowerCalc`); on the model's estimate alone it attacks: the carrier keeps the ball and runs into the duel, the defenders seek it."
+summary = "in play while the other side holds the ball: every `every_s` (default 0.1) each outfield player of the side within `look_m` (default 10) of the carrier (never the user's controlled player) compares his duel with him as DuelAvoid does, after `react_s` and with the side's bad decision (`LevelError`). The `seekers` (default 1) winners with the widest power gap get a chase order at the carrier (`sprint`, default 1); a player who would lose and stands nearer than `stand_off_m` (default 6, past the duel's reach) holds the spot that far from the carrier toward the side's goal. `open` (default 1): the side's own focus battle chance is 100 % while its nearest player within `reach_m` (default 5) wins, 0 % while he would lose (`lost_open` 1, default 0: the profile's own chance stays). Log `match ai: team T duel seek: 0x… vs the carrier 0x… (…): … -> seeks the duel / stays N m goal side, out of reach (<reason>)` With `real_power_only` 1 (default 0) the side stays out of a duel only when the comparison holds the game's own powers (an open focus battle between the two answered `PowerCalc`); on the model's estimate alone it attacks: the carrier keeps the ball and runs into the duel, the defenders seek it."
 
 [[VRFW.Rule.CatalogTeam]]
 id = "StyleSet"
@@ -1832,6 +1818,12 @@ hook = "battle_rolls"
 summary = "a match rule, for both sides while either side has it: the plain line duel (Duel.Duel, no move) makes no draw. The duel winner service's line decider answers the game's forced-win checks with the side the chance rebuilt from the game's reads gives: above 50 % the attacker keeps the ball, below it the defender wins; at 50 % the element advantage, then the attacker's pressure against the defender's physical, then the defender. A check the game answers true itself (a story state) stays true; no crossing keeps the game's fixed result. Scrambles keep their draw"
 
 [[VRFW.Rule.CatalogTeam]]
+id = "DuelTieByElement"
+kind = "bool"
+hook = "duel_tie"
+summary = "a match rule, for both sides while either side has it: a focus duel of two moves (or power actions) counts whole numbers, as its counter shows them. Two powers with the same number are a tie: the side with the element advantage (Technique.ElementAdvantage: the players' elements and the moves') wins it, the defense when neither has one. Needs a profile with PowerAware (its power reads). A forced win of a story or of the duel's slots stays. Log `match ai: duel tie at …`"
+
+[[VRFW.Rule.CatalogTeam]]
 id = "DuelHold"
 kind = "table"
 keys = ["release_at", "real_power_only"]
@@ -1967,6 +1959,33 @@ hook = "counter_runs"
 summary = "counter-attacks: when the side wins the ball in open play with at most `max_behind` (default 6) rivals between the ball and their goal and the ball more than `end_m` (default 20) from that goal, for the first `window_s` (default 4) seconds of the possession its `runners` (default 3) most advanced forwards, then midfielders (not the carrier), run forward at once, each in a channel `channel_m` (default 10) apart across the pitch, to `ahead_m` (default 12) in front of himself or the ball, at most `goal_gap_m` (default 8) from the goal line and, with the match's offside rule on, `onside_m` (default 1) behind the other side's second-last player (never behind the ball); `sprint` 1 (default) = they sprint. Ends with the window, a lost ball or the ball `end_m` from the goal. Without the ball, while the other side holds it in this side's half, its `outlets` (default 0) most advanced forwards not chasing the carrier wait `outlet_m` (default -1, at most 0) from the halfway line on their own side, ready for the counter. The runs and waits are AI move orders (VRFW.ai.move mechanism)"
 
 [[VRFW.Rule.CatalogTeam]]
+id = "MoveForwards"
+kind = "table"
+keys = ["count", "from", "at_m", "with_ball", "without_ball", "only", "across", "across_m", "onside_m", "goal_gap_m", "sprint_m", "hold_s"]
+min = -60.0
+max = 120.0
+hook = "role_moves"
+summary = "open play: the side's forwards (not the carrier, never the player a human controls) run to one line of the pitch. `count` (default 10) of them; the line stands `at_m` (default 0, toward the attack) from `from`: 0 the ball (default), 1 the own goal line, 2 the other goal line, 3 the other side's most advanced outfield player (at most halfway, never back behind its farthest point), 4 the other side's second-last player. `with_ball` / `without_ball` (default 0): act while the side has / has not the ball. `only` 1: only the players behind the line go up, -1: only those in front of it come back, 0 (default): all. `across` 0 (default) his own x, 1 channels `across_m` (default 10) apart, 2 the two touchlines, `across_m` inside them, 3 both sides of the ball, `across_m` from it. With the ball and the offside rule they stay `onside_m` (default 1) onside, always `goal_gap_m` (default 6) from a goal line. They sprint when farther than `sprint_m` (default 4). `hold_s` > 0: once all stand on the line it lasts that long, then they go back to their jobs. A table per role, so each role may have its own line"
+
+[[VRFW.Rule.CatalogTeam]]
+id = "MoveMidfielders"
+kind = "table"
+keys = ["count", "from", "at_m", "with_ball", "without_ball", "only", "across", "across_m", "onside_m", "goal_gap_m", "sprint_m", "hold_s"]
+min = -60.0
+max = 120.0
+hook = "role_moves"
+summary = "as `MoveForwards`, for the side's midfielders"
+
+[[VRFW.Rule.CatalogTeam]]
+id = "MoveDefenders"
+kind = "table"
+keys = ["count", "from", "at_m", "with_ball", "without_ball", "only", "across", "across_m", "onside_m", "goal_gap_m", "sprint_m", "hold_s"]
+min = -60.0
+max = 120.0
+hook = "role_moves"
+summary = "as `MoveForwards`, for the side's defenders"
+
+[[VRFW.Rule.CatalogTeam]]
 id = "SubstituteForElement"
 kind = "table"
 keys = ["after_s", "max", "pitch", "keeper_weight", "min_gain", "min_stat_share"]
@@ -2029,12 +2048,12 @@ summary = "in play, while the other side holds the ball, the side's players of t
 [[VRFW.Rule.CatalogTeam]]
 id = "ChargeCarrier"
 kind = "table"
-keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance", "dodge_slides", "mult"]
+keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance", "dodge_slides", "mult", "foul_caution", "card_caution", "caution_floor"]
 min = 0.0
 max = 100.0
-key_ranges = { dodge_slides = [0.0, 1.0], mult = [0.0, 1.0] }
+key_ranges = { dodge_slides = [0.0, 1.0], mult = [0.0, 1.0], caution_floor = [0.0, 1.0] }
 hook = "charge_carrier"
-summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1), and the game's dodge of a charging carrier is taken back, unless `dodge_slides` is 1 (default 0): then the side's charging carrier dodges a slide as any carrier. `mult` (default 1, 0..1) is the share of the side's charges that go ahead: each dash attack the game's own draw gives its carrier (`Match.CarrierDashLottery`, after his sprint draw) and each roll above that succeeds is kept at that chance; one taken back leaves the run the game drew (a plain dash, his sprint rate and stamina as drawn). Debug log `charge: team T game draw | roll: let through | taken back (mult M); this match A asked, L let through` and at the match's prizes `charge: team T this match: A charges asked, L let through (mult M)`"
+summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1), and the game's dodge of a charging carrier is taken back, unless `dodge_slides` is 1 (default 0): then the side's charging carrier dodges a slide as any carrier. `mult` (default 1, 0..1) is the share of the side's charges that go ahead: each dash attack the game's own draw gives its carrier (`Match.CarrierDashLottery`, after his sprint draw) and each roll above that succeeds is kept at that chance; one taken back leaves the run the game drew (a plain dash, his sprint rate and stamina as drawn). Debug log `charge: team T game draw | roll: let through | taken back (mult M); this match A asked, L let through` and at the match's prizes `charge: team T this match: A charges asked, L let through (mult M)` Both draws pass one gate: a charge the carrier's sprint cannot pay (`match:dash` refuses a dash attack) is taken back; the rest go ahead at `mult` x his foul caution: `foul_odds::caution` of the referee's chance for his charge now (`Match.FoulRate` asked, the side's foul accumulator and `foul_mult` rules included) against the lowest one seen for him this match, weighed by `foul_caution` (default 0 = off) x (1 + `card_caution` x the card chance `yellowCardRate`), never under `caution_floor`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "PassBeforeShot"
@@ -2207,9 +2226,7 @@ min_samples = 4
 # ------------------------------------------------------------------------------------------------ power
 
 [VRFW.Rule.CatalogPower]
-counter_shot_power_rate = 0.5
 counter_shot_tension_rate = 2.0
-shot_block_basic_rate = 0.1
 # skillBattleWinPercent: [stronger / weaker <= ratio, the stronger side's chance]; beyond the last row it always wins
 duel_win_table = [[1.2, 0.5], [1.5, 0.6]]
 # the knobs that hold each row's ratio in the game: a profile that writes one moves that row of the estimate
@@ -2220,7 +2237,6 @@ duel_win_table_knobs = ["skillBattleWinPercent0_HighPowerRatio", "skillBattleWin
 # Elements of the game (ids of the unit and move records); a beats b.
 [VRFW.Rule.CatalogElements]
 advantage = 1.2
-own_element = 1.2
 # [own move category, the category the other side answers with]: 1 shot, 2 dribble, 3 block, 4 keeper
 answers = [[1, 4], [2, 3], [3, 2], [4, 1]]
 

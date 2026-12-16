@@ -7,7 +7,6 @@ do
   D.TEXT_GET = @crc:CMND_TEXT_GET@                            -- (textId) -> text
   D.SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@                            -- (layer, text node, string, instance)
   D.TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@                        -- (layer, text node, on, instance)
-  D.TEXT_RECT = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@                           -- (layer, instance, text node, string) -> w, h
   D.MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@                        -- (layer, mesh, on, instance)
   D.LOC_VISIBLE = 2158717427                         -- (layer, locator, on, instance)
   D.NODE_POS = 1856671416                            -- (layer, instance, node, x, y, z)
@@ -23,13 +22,13 @@ do
   D.HEADER = 3948576367 --[[vrfw_gtxt_auras01]]      -- VRFW image: the "AURAS" label in the "Items" style
   -- nodes and their retail layout {node, x, y, w, h}
   D.N = {
-    name = {1704438437 --[[_text_name01]], 131, 27},
-    pill = {802624838 --[[_gtxt_spirits01]], 0, 18, 104, 36},
-    line = {1428028149 --[[_offer_partition_line01]], 113, 2, 630, 4},
-    band = {2913709463 --[[_list_drop_chr_rarity01]], 8, 36, 516, 72},
-    art = {3879379975 --[[_list_drop_chr_dmy01]], 10, 64, 128, 128},
-    percent = {2780643282 --[[_pos_percent01]], 539, 0},
-    icon = {1550177077 --[[_pos_icon_item01]], 69, 0}
+    name = {@crc:_text_name01@, 131, 27},
+    pill = {@crc:_gtxt_spirits01@, 0, 18, 104, 36},
+    line = {@crc:_offer_partition_line01@, 113, 2, 630, 4},
+    band = {@crc:_list_drop_chr_rarity01@, 8, 36, 516, 72},
+    art = {@crc:_list_drop_chr_dmy01@, 10, 64, 128, 128},
+    percent = {@crc:_pos_percent01@, 539, 0},
+    icon = {@crc:_pos_icon_item01@, 69, 0}
   }
   D.BASE = 4248781227 --[[_list_drop_base01]]
   D.BOOST = 4108315022 --[[_pos_boost01]]
@@ -51,7 +50,7 @@ do
     [3] = {@crc:soul_base01@, @crc:soul_base02@, @crc:soul_base03@, @crc:soul_base04@, @crc:soul_base05@},
     [4] = {@crc:kizuna_base01@, @crc:kizuna_base02@, @crc:kizuna_base03@, @crc:kizuna_base04@, @crc:kizuna_base05@},
     [5] = {@crc:power_base01@, @crc:power_base02@, @crc:power_base03@, @crc:power_base04@, @crc:power_base05@},
-    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}    -- mode_base01-05
+    [6] = {@crc:mode_base01@, @crc:mode_base02@, @crc:mode_base03@, @crc:mode_base04@, @crc:mode_base05@}
   }
   D.styled = {}   -- instance -> "aura" / "header" (its nodes moved)
   D.ART_DELAY = 6
@@ -98,7 +97,7 @@ do
 
   -- The "AURAS" header = the game's own header row (the "Items" pill, its size and place, the partition line).
   function D.header(L, i, pic)
-    VRFW.host.menu_command(D.SET_TEX, L, D.W38, pic or D.HEADER, 4088285385 --[[gtxt_spirits01]], 0, i)
+    VRFW.host.menu_command(D.SET_TEX, L, D.W38, pic or D.HEADER, @crc:gtxt_spirits01@, 0, i)
   end
 
 --@lib vrfw_block_helpers.lua#DropAuraArt
@@ -112,7 +111,7 @@ do
     if tail == nil or tail == "" then
       return
     end
-    local w = VRFW.host.menu_command(D.TEXT_RECT, L, i, D.N.name[1], name)
+    local w = VRFW.text_fold.measure(L, i, D.N.name[1], name)
     if type(w) == "number" and w <= D.NAME_ROOM then
       return
     end

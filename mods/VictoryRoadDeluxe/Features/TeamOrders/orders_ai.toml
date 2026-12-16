@@ -1,0 +1,124 @@
+type = "VRFW.Match.Ai"
+if_option = "team_orders"
+# Team orders > what each order makes the user's team do: manual profiles laid by Features/TeamOrders/team_orders.toml.
+# They move AI players only, never the one the user controls. Numbers in options.toml [config.team_orders]; keys in
+# docs/framework/match-ai.md.
+
+# offside step: the defenders go up together past the rival's most advanced forward, hold, then go back to their job
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.OffsideStep"
+Side = "both"
+Manual = true
+[add.Team]
+MoveDefenders = { from = "${config.team_orders.offside_step.move_defenders.from}", at_m = "${config.team_orders.offside_step.move_defenders.at_m}", with_ball = "${config.team_orders.offside_step.move_defenders.with_ball}", without_ball = "${config.team_orders.offside_step.move_defenders.without_ball}", only = "${config.team_orders.offside_step.move_defenders.only}", hold_s = "${config.team_orders.offside_step.move_defenders.hold_s}", goal_gap_m = "${config.team_orders.offside_step.move_defenders.goal_gap_m}" }
+
+# total press: everyone near the ball goes at the rival's carrier and his passes are cut
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.TotalPress"
+Side = "both"
+Manual = true
+[add.Team]
+PressCarrier = { forwards = "${config.team_orders.total_press.press_carrier.forwards}", midfielders = "${config.team_orders.total_press.press_carrier.midfielders}", defenders = "${config.team_orders.total_press.press_carrier.defenders}", range_m = "${config.team_orders.total_press.press_carrier.range_m}", max = "${config.team_orders.total_press.press_carrier.max}", speed_mult = "${config.team_orders.total_press.press_carrier.speed_mult}", keep_m = "${config.team_orders.total_press.press_carrier.keep_m}", lead_s = "${config.team_orders.total_press.press_carrier.lead_s}", cover = "${config.team_orders.total_press.press_carrier.cover}" }
+PassLaneCut = { receivers = "${config.team_orders.total_press.pass_lane_cut.receivers}", at = "${config.team_orders.total_press.pass_lane_cut.at}", seconds = "${config.team_orders.total_press.pass_lane_cut.seconds}", range_m = "${config.team_orders.total_press.pass_lane_cut.range_m}" }
+
+# everybody back: the whole team drops in front of its own box
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.AllBack"
+Side = "both"
+Manual = true
+[add.Team]
+MoveDefenders = { from = "${config.team_orders.all_back.move_defenders.from}", at_m = "${config.team_orders.all_back.move_defenders.at_m}", with_ball = "${config.team_orders.all_back.move_defenders.with_ball}", without_ball = "${config.team_orders.all_back.move_defenders.without_ball}", only = "${config.team_orders.all_back.move_defenders.only}" }
+MoveMidfielders = { from = "${config.team_orders.all_back.move_midfielders.from}", at_m = "${config.team_orders.all_back.move_midfielders.at_m}", with_ball = "${config.team_orders.all_back.move_midfielders.with_ball}", without_ball = "${config.team_orders.all_back.move_midfielders.without_ball}", only = "${config.team_orders.all_back.move_midfielders.only}" }
+MoveForwards = { from = "${config.team_orders.all_back.move_forwards.from}", at_m = "${config.team_orders.all_back.move_forwards.at_m}", with_ball = "${config.team_orders.all_back.move_forwards.with_ball}", without_ball = "${config.team_orders.all_back.move_forwards.without_ball}", only = "${config.team_orders.all_back.move_forwards.only}" }
+
+# get up to finish: forwards and midfielders run into the rival's box, two defenders stay
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.GetUp"
+Side = "both"
+Manual = true
+[add.Team]
+MoveForwards = { from = "${config.team_orders.get_up.move_forwards.from}", at_m = "${config.team_orders.get_up.move_forwards.at_m}", with_ball = "${config.team_orders.get_up.move_forwards.with_ball}", without_ball = "${config.team_orders.get_up.move_forwards.without_ball}", only = "${config.team_orders.get_up.move_forwards.only}", across = "${config.team_orders.get_up.move_forwards.across}", across_m = "${config.team_orders.get_up.move_forwards.across_m}" }
+MoveMidfielders = { from = "${config.team_orders.get_up.move_midfielders.from}", at_m = "${config.team_orders.get_up.move_midfielders.at_m}", with_ball = "${config.team_orders.get_up.move_midfielders.with_ball}", without_ball = "${config.team_orders.get_up.move_midfielders.without_ball}", only = "${config.team_orders.get_up.move_midfielders.only}", across = "${config.team_orders.get_up.move_midfielders.across}", across_m = "${config.team_orders.get_up.move_midfielders.across_m}" }
+MoveDefenders = { count = "${config.team_orders.get_up.move_defenders.count}", from = "${config.team_orders.get_up.move_defenders.from}", at_m = "${config.team_orders.get_up.move_defenders.at_m}", with_ball = "${config.team_orders.get_up.move_defenders.with_ball}", without_ball = "${config.team_orders.get_up.move_defenders.without_ball}", only = "${config.team_orders.get_up.move_defenders.only}" }
+
+# high line: the back line plays near halfway and steps up as the rival is about to pass
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.HighLine"
+Side = "both"
+Manual = true
+[add.Team]
+Shape = { hold_s = "${config.team_orders.high_line.shape.hold_s}", line_behind_ball_m = "${config.team_orders.high_line.shape.line_behind_ball_m}", line_min_m = "${config.team_orders.high_line.shape.line_min_m}", line_gap_m = "${config.team_orders.high_line.shape.line_gap_m}", rest_defence = "${config.team_orders.high_line.shape.rest_defence}", rest_gap_m = "${config.team_orders.high_line.shape.rest_gap_m}" }
+OffsideTrap = { defenders = "${config.team_orders.high_line.offside_trap.defenders}", level_m = "${config.team_orders.high_line.offside_trap.level_m}", step_m = "${config.team_orders.high_line.offside_trap.step_m}", step_s = "${config.team_orders.high_line.offside_trap.step_s}", reaction_s = "${config.team_orders.high_line.offside_trap.reaction_s}", min_distance_m = "${config.team_orders.high_line.offside_trap.min_distance_m}", box_m = "${config.team_orders.high_line.offside_trap.box_m}", lane_m = "${config.team_orders.high_line.offside_trap.lane_m}", range_m = "${config.team_orders.high_line.offside_trap.range_m}", cooldown_s = "${config.team_orders.high_line.offside_trap.cooldown_s}", zone_fraction = "${config.team_orders.high_line.offside_trap.zone_fraction}" }
+
+# low line: the whole team waits in its own half, close together
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.LowLine"
+Side = "both"
+Manual = true
+[add.Team]
+LowBlock = { after_lost_s = "${config.team_orders.low_line.low_block.after_lost_s}", forward_drop_m = "${config.team_orders.low_line.low_block.forward_drop_m}", top_m = "${config.team_orders.low_line.low_block.top_m}", compact_m = "${config.team_orders.low_line.low_block.compact_m}", mark = "${config.team_orders.low_line.low_block.mark}", mark_m = "${config.team_orders.low_line.low_block.mark_m}", range_m = "${config.team_orders.low_line.low_block.range_m}", mark_zone_m = "${config.team_orders.low_line.low_block.mark_zone_m}", press = "${config.team_orders.low_line.low_block.press}" }
+BoxLine = { near_m = "${config.team_orders.low_line.box_line.near_m}", keeper_pair = "${config.team_orders.low_line.box_line.keeper_pair}", line_m = "${config.team_orders.low_line.box_line.line_m}", gap_m = "${config.team_orders.low_line.box_line.gap_m}" }
+Shape = { hold_s = "${config.team_orders.low_line.shape.hold_s}", line_behind_ball_m = "${config.team_orders.low_line.shape.line_behind_ball_m}", line_min_m = "${config.team_orders.low_line.shape.line_min_m}", line_gap_m = "${config.team_orders.low_line.shape.line_gap_m}", rest_defence = "${config.team_orders.low_line.shape.rest_defence}", rest_gap_m = "${config.team_orders.low_line.shape.rest_gap_m}" }
+
+# man marking: each player follows one rival everywhere
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.ManMarking"
+Side = "both"
+Manual = true
+[add.Team]
+ManMarking = { defenders = "${config.team_orders.man_marking.man_marking.defenders}", midfielders = "${config.team_orders.man_marking.man_marking.midfielders}", forwards = "${config.team_orders.man_marking.man_marking.forwards}", fill = "${config.team_orders.man_marking.man_marking.fill}", press_m = "${config.team_orders.man_marking.man_marking.press_m}" }
+LowBlock = { after_lost_s = "${config.team_orders.man_marking.low_block.after_lost_s}", forward_drop_m = "${config.team_orders.man_marking.low_block.forward_drop_m}", top_m = "${config.team_orders.man_marking.low_block.top_m}", compact_m = "${config.team_orders.man_marking.low_block.compact_m}", mark = "${config.team_orders.man_marking.low_block.mark}", mark_m = "${config.team_orders.man_marking.low_block.mark_m}", range_m = "${config.team_orders.man_marking.low_block.range_m}", mark_zone_m = "${config.team_orders.man_marking.low_block.mark_zone_m}", press = "${config.team_orders.man_marking.low_block.press}", recover_m = "${config.team_orders.man_marking.low_block.recover_m}", recover_mult = "${config.team_orders.man_marking.low_block.recover_mult}" }
+
+# long balls: the forwards wait on the last defender, spread out, for the long pass
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.LongBalls"
+Side = "both"
+Manual = true
+[add.Team]
+MoveForwards = { from = "${config.team_orders.long_balls.move_forwards.from}", at_m = "${config.team_orders.long_balls.move_forwards.at_m}", with_ball = "${config.team_orders.long_balls.move_forwards.with_ball}", without_ball = "${config.team_orders.long_balls.move_forwards.without_ball}", only = "${config.team_orders.long_balls.move_forwards.only}", across = "${config.team_orders.long_balls.move_forwards.across}", across_m = "${config.team_orders.long_balls.move_forwards.across_m}" }
+
+# short passing: midfielders and a forward come close to the ball on both sides
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.ShortPassing"
+Side = "both"
+Manual = true
+[add.Team]
+MoveMidfielders = { count = "${config.team_orders.short_passing.move_midfielders.count}", from = "${config.team_orders.short_passing.move_midfielders.from}", at_m = "${config.team_orders.short_passing.move_midfielders.at_m}", with_ball = "${config.team_orders.short_passing.move_midfielders.with_ball}", without_ball = "${config.team_orders.short_passing.move_midfielders.without_ball}", only = "${config.team_orders.short_passing.move_midfielders.only}", across = "${config.team_orders.short_passing.move_midfielders.across}", across_m = "${config.team_orders.short_passing.move_midfielders.across_m}" }
+MoveForwards = { count = "${config.team_orders.short_passing.move_forwards.count}", from = "${config.team_orders.short_passing.move_forwards.from}", at_m = "${config.team_orders.short_passing.move_forwards.at_m}", with_ball = "${config.team_orders.short_passing.move_forwards.with_ball}", without_ball = "${config.team_orders.short_passing.move_forwards.without_ball}", only = "${config.team_orders.short_passing.move_forwards.only}", across = "${config.team_orders.short_passing.move_forwards.across}", across_m = "${config.team_orders.short_passing.move_forwards.across_m}" }
+
+# use the wings: two forwards open to the touchlines ahead of the ball, a midfielder supports wide
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.Wings"
+Side = "both"
+Manual = true
+[add.Team]
+MoveForwards = { count = "${config.team_orders.wings.move_forwards.count}", from = "${config.team_orders.wings.move_forwards.from}", at_m = "${config.team_orders.wings.move_forwards.at_m}", with_ball = "${config.team_orders.wings.move_forwards.with_ball}", without_ball = "${config.team_orders.wings.move_forwards.without_ball}", only = "${config.team_orders.wings.move_forwards.only}", across = "${config.team_orders.wings.move_forwards.across}", across_m = "${config.team_orders.wings.move_forwards.across_m}" }
+MoveMidfielders = { count = "${config.team_orders.wings.move_midfielders.count}", from = "${config.team_orders.wings.move_midfielders.from}", at_m = "${config.team_orders.wings.move_midfielders.at_m}", with_ball = "${config.team_orders.wings.move_midfielders.with_ball}", without_ball = "${config.team_orders.wings.move_midfielders.without_ball}", only = "${config.team_orders.wings.move_midfielders.only}", across = "${config.team_orders.wings.move_midfielders.across}", across_m = "${config.team_orders.wings.move_midfielders.across_m}" }
+
+# very attacking: more players up with the ball, pressing as soon as it is lost
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.VeryAttacking"
+Side = "both"
+Manual = true
+[add.Team]
+MoveMidfielders = { from = "${config.team_orders.very_attacking.move_midfielders.from}", at_m = "${config.team_orders.very_attacking.move_midfielders.at_m}", with_ball = "${config.team_orders.very_attacking.move_midfielders.with_ball}", without_ball = "${config.team_orders.very_attacking.move_midfielders.without_ball}", only = "${config.team_orders.very_attacking.move_midfielders.only}" }
+MoveDefenders = { count = "${config.team_orders.very_attacking.move_defenders.count}", from = "${config.team_orders.very_attacking.move_defenders.from}", at_m = "${config.team_orders.very_attacking.move_defenders.at_m}", with_ball = "${config.team_orders.very_attacking.move_defenders.with_ball}", without_ball = "${config.team_orders.very_attacking.move_defenders.without_ball}", only = "${config.team_orders.very_attacking.move_defenders.only}" }
+PressCarrier = { forwards = "${config.team_orders.very_attacking.press_carrier.forwards}", midfielders = "${config.team_orders.very_attacking.press_carrier.midfielders}", range_m = "${config.team_orders.very_attacking.press_carrier.range_m}", max = "${config.team_orders.very_attacking.press_carrier.max}", keep_m = "${config.team_orders.very_attacking.press_carrier.keep_m}" }
+
+# very defensive: everybody behind the ball, few go up
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.VeryDefensive"
+Side = "both"
+Manual = true
+[add.Team]
+LowBlock = { after_lost_s = "${config.team_orders.very_defensive.low_block.after_lost_s}", forward_drop_m = "${config.team_orders.very_defensive.low_block.forward_drop_m}", top_m = "${config.team_orders.very_defensive.low_block.top_m}", compact_m = "${config.team_orders.very_defensive.low_block.compact_m}", mark = "${config.team_orders.very_defensive.low_block.mark}", mark_m = "${config.team_orders.very_defensive.low_block.mark_m}", range_m = "${config.team_orders.very_defensive.low_block.range_m}", mark_zone_m = "${config.team_orders.very_defensive.low_block.mark_zone_m}", press = "${config.team_orders.very_defensive.low_block.press}" }
+Shape = { hold_s = "${config.team_orders.very_defensive.shape.hold_s}", line_behind_ball_m = "${config.team_orders.very_defensive.shape.line_behind_ball_m}", line_min_m = "${config.team_orders.very_defensive.shape.line_min_m}", line_gap_m = "${config.team_orders.very_defensive.shape.line_gap_m}", rest_defence = "${config.team_orders.very_defensive.shape.rest_defence}", rest_gap_m = "${config.team_orders.very_defensive.shape.rest_gap_m}" }
+
+# counter-attack: wait behind and run forward at once when the ball is won
+[[add]]
+id = "VictoryRoadDeluxe.TeamOrders.CounterAttack"
+Side = "both"
+Manual = true
+[add.Team]
+CounterRuns = { window_s = "${config.team_orders.counter_attack.counter_runs.window_s}", runners = "${config.team_orders.counter_attack.counter_runs.runners}", channel_m = "${config.team_orders.counter_attack.counter_runs.channel_m}", ahead_m = "${config.team_orders.counter_attack.counter_runs.ahead_m}", max_behind = "${config.team_orders.counter_attack.counter_runs.max_behind}", sprint = "${config.team_orders.counter_attack.counter_runs.sprint}", outlets = "${config.team_orders.counter_attack.counter_runs.outlets}", outlet_m = "${config.team_orders.counter_attack.counter_runs.outlet_m}" }
+LowBlock = { after_lost_s = "${config.team_orders.counter_attack.low_block.after_lost_s}", forward_drop_m = "${config.team_orders.counter_attack.low_block.forward_drop_m}", top_m = "${config.team_orders.counter_attack.low_block.top_m}", compact_m = "${config.team_orders.counter_attack.low_block.compact_m}", mark = "${config.team_orders.counter_attack.low_block.mark}", mark_m = "${config.team_orders.counter_attack.low_block.mark_m}", range_m = "${config.team_orders.counter_attack.low_block.range_m}", mark_zone_m = "${config.team_orders.counter_attack.low_block.mark_zone_m}", press = "${config.team_orders.counter_attack.low_block.press}" }

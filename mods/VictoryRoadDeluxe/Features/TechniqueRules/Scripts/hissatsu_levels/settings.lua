@@ -45,9 +45,24 @@ local function families()
   return kinds, counts
 end
 
--- an item key of the settings as its id, 0 when none is set
-local function item_id(name)
-  return VRFW.ids.parse(setting(name, ""), { hash_names = true }) or 0
+-- the technique powers a move at its last grade may take (whole numbers above 0, in order), or nil and why
+local function power_choices()
+  local list = setting("power_choices", {})
+  if type(list) ~= "table" then return nil, "power_choices is not a list" end
+  local out = {}
+  for i, v in ipairs(list) do
+    local n = tonumber(v)
+    if n == nil or n ~= math.floor(n) or n < 1 then return nil, string.format("power choice %d is not a whole number of 1 or more", i) end
+    if i > 1 and n <= out[i - 1] then return nil, "the power choices are not strictly increasing" end
+    out[i] = n
+  end
+  return out
+end
+
+-- the name of an item the settings give, nil when none is set
+local function item_name(name)
+  local item = setting(name, "")
+  return item ~= "" and item or nil
 end
 
 -- every setting checked once; nil when the levels cannot run
@@ -67,17 +82,25 @@ local function load()
     err("[config.hissatsu_levels] " .. fwhy .. ": special move levels off")
     return nil
   end
+  local powers, pwhy = power_choices()
+  if not powers then
+    warn("[config.hissatsu_levels] " .. pwhy .. ": no technique power choice")
+    powers = {}
+  end
   local s = {
     rank_max = rank_max,
+    power_choices = powers,
+    power_growth = setting("power_growth", 6, 1, 100),
+    power_full_level = setting("power_full_level", 99, 2, 9999),
+    power_per_grade = setting("power_per_grade", 0.1, 0, 10),
     families = kinds,
     count_on = counts,
-    thresholds = list,
-    recast_per_grade = setting("recast_per_grade", 0.025, 0, 1),
+    -- what a move takes at the grades its file says nothing of (VRFW.technique_grades.set_general)
+    general = { uses = list, item = item_name("raise_item"), last_item = item_name("last_grade_item"),
+      recast_per_grade = setting("recast_per_grade", 0.025, 0, 1) },
     banner = setting("banner", true),
     banner_ms = setting("banner_seconds", 8, 1, 60) * MS_PER_SECOND,
     banner_queue = setting("banner_queue", 16, 1, 64),
-    raise_item = item_id("raise_item"),
-    last_grade_item = item_id("last_grade_item"),
     grade_colors = setting("grade_colors", {}),
     match_gap_ms = setting("match_gap_seconds", 30, 1, 600) * MS_PER_SECOND,
     log_lines = setting("log_lines", 24, 0, 1000),
@@ -90,9 +113,10 @@ local function load()
     warn("[config.hissatsu_levels] grade_colors is not a list: no grade colours")
     s.grade_colors = {}
   end
-  info(string.format("thresholds [%s], last grade +%d (last grade item only), recast +%.1f %% per grade, items: raise %s, last grade %s",
-    table.concat(list, ", "), rank_max,
-    s.recast_per_grade * 100, VRFW.ids.hex_text(s.raise_item), VRFW.ids.hex_text(s.last_grade_item)))
+  -- the item taken once per use a move still misses, 0 when none is set
+  s.raise_item = s.general.item and VRFW.ids.item(s.general.item) or 0
+  info(string.format("thresholds [%s], last grade +%d, recast +%.1f %% per grade, items: raise %s, last grade %s",
+    table.concat(list, ", "), rank_max, s.general.recast_per_grade * 100, tostring(s.general.item), tostring(s.general.last_item)))
   return s
 end
 

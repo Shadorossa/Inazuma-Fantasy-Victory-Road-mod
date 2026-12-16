@@ -1,7 +1,9 @@
 -- vrfw: library = true
 -- Partner locks: the partner's set a Mix slot pair (miximax, change mode) was made with stays in the player bank and
 -- wears its system's badge; placing him from the bank into a team with that set is refused, with any other set of his
--- it is not (owner 2026-12-02). Systems: [VictoryRoadDeluxe.PartnerLock.<system>].
+-- it is not (owner 2026-12-02). A pair belongs to a set on both sides, never to the player himself (owner 2026-12-15):
+-- one player may be the partner of several bases at once, each time with another set, and the base's pair is the one
+-- of the set that holds it. Systems: [VictoryRoadDeluxe.PartnerLock.<system>].
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 local Lock = {}
 VictoryRoadDeluxe.PartnerLock = Lock
@@ -32,6 +34,7 @@ local function read_systems()
       carrier = type(s.carrier) == "string" and s.carrier or nil,
       sprite = id_of(s.badge_sprite), text_key = s.badge_text and tostring(s.badge_text) or nil, text_id = id_of(s.badge_text),
       status = id_of(s.status_badge), status_team = id_of(s.status_badge_in_team), status_aura_type = s.status_aura_type and VRFW.aura_type(s.status_aura_type),
+      per_set = s.pairs_per_set == true,
       notice = id_of(s.lock_notice),
       revoke = id_of(s.revoke), revoke_button = id_of(s.revoke_button), notice_panel = s.notice_pair_panel == true,
     }
@@ -59,30 +62,63 @@ local function system_of(name)
   return s
 end
 
--- system -> { [partner] = base }, set by each system's store
+-- system -> { { partner, set, base, base_set }, ... }: the stored pairs of each system, set by its store (`set`: the
+-- partner's set the pair locks, `base_set`: the base's set that holds it, build slots of their cards; 0 = his own card,
+-- only for a system whose pairs name no set: the change mode)
 local PAIRS = {}
--- system -> { [partner] = the partner's set the pair locks (a build slot of his card; 0 = his own card) }
-local PAIR_SETS = {}
+-- system -> the pairs last handed over, as text (only a change is written to the log)
+local SIGNATURES = {}
+-- "card\31build text" -> the Mix move of that build (the codec read once per text); emptied at every load
+local MIX_OF_TEXT = {}
 
---- True while base card `base`'s Mix slot holds the carrier of `system` in save slot `save_slot` (the active one when
---- nil; a system without a carrier always holds its pairs).
-function Lock.Held(system, base, save_slot)
-  local s = system_of(tostring(system or ""))
-  if not s.carrier then return true end
-  local mix = VictoryRoadDeluxe.SpiritSlots.MixGet(u32(base), save_slot)
-  return mix ~= 0 and mix == id_of((s.carrier:gsub("{k}", "0")))
+-- The Mix move of build `set` of card `card`: the set he plays now is read off him (his Mix slot is that set's until the
+-- screen that edits it writes it back), any other from the build text the team loadout keeps. nil when not readable.
+local function set_mix(card, set, save_slot)
+  local okw, worn = pcall(VRFW.call_export, "VRFW", "TeamLoadout.Wears", card)
+  if okw and tonumber(worn) == set then
+    return VictoryRoadDeluxe.SpiritSlots.MixGet(card, save_slot)
+  end
+  local ok, text = pcall(VRFW.call_export, "VRFW", "TeamLoadout.BuildGet", card, set)
+  if not ok or type(text) ~= "string" then return nil end
+  local key = tostring(card) .. "\31" .. text
+  local mix = MIX_OF_TEXT[key]
+  if mix == nil then
+    local okm, m = pcall(VRFW.call_script, "VictoryRoadDeluxe.PlayerSets.Mix", text, card)
+    mix = okm and u32(m) or 0
+    MIX_OF_TEXT[key] = mix
+  end
+  return mix
 end
 
--- partner -> { base, system, set } of every held pair (the lowest order wins when a card is in two systems)
+--- True while the pair of base card `base` holds: the Mix slot of his set `base_set` (the set that holds the pair; nil
+--- or 0 = what he wears now, for a system whose pairs name no set) holds the carrier of `system` in save slot
+--- `save_slot` (the active one when nil). A system without a carrier always holds its pairs.
+function Lock.Held(system, base, base_set, save_slot)
+  local s = system_of(tostring(system or ""))
+  if not s.carrier then return true end
+  base, base_set = u32(base), math.max(0, math.floor(tonumber(base_set) or 0))
+  local mix
+  if base_set > 0 then
+    mix = set_mix(base, base_set, save_slot)
+  else
+    mix = VictoryRoadDeluxe.SpiritSlots.MixGet(base, save_slot)
+  end
+  return mix ~= nil and mix ~= 0 and mix == id_of((s.carrier:gsub("{k}", "0")))
+end
+
+-- partner card -> { [set] = { base, base_set, s } } of every held pair (the lowest order wins when one set is in two
+-- systems)
 local function locked()
   local out = {}
-  for name, map in pairs(PAIRS) do
+  for name, rows in pairs(PAIRS) do
     local s = system_of(name)
     if not s.off then
-      for partner, base in pairs(map) do
-        local cur = out[partner]
-        if Lock.Held(name, base) and (not cur or s.order < cur.s.order or (s.order == cur.s.order and s.system < cur.s.system)) then
-          out[partner] = { base = base, s = s, set = PAIR_SETS[name][partner] or 0 }
+      for _, r in ipairs(rows) do
+        local sets = out[r.partner] or {}
+        local cur = sets[r.set]
+        if (not cur or s.order < cur.s.order or (s.order == cur.s.order and s.system < cur.s.system)) and Lock.Held(name, r.base, r.base_set) then
+          sets[r.set] = { base = r.base, base_set = r.base_set, s = s }
+          out[r.partner] = sets
         end
       end
     end
@@ -90,114 +126,82 @@ local function locked()
   return out
 end
 
---- The stored pairs of `system` ({ { partner, base, set }, ... }; `set` = the partner's set the pair was made with, a
---- build slot of his card, 0 or nil = his own card): the store of each system calls it after every change.
+--- The stored pairs of `system` ({ { partner, base, set, base_set }, ... }; `set` = the partner's set the pair was made
+--- with and `base_set` the base's set that holds it, build slots of their cards, 0 or nil = his own card): the store of
+--- each system calls it after every change.
 function Lock.Set(system, list)
   system = tostring(system or "")
   if system == "" then return false end
-  local map, sets, n = {}, {}, 0
+  local rows, keys = {}, {}
   for _, p in ipairs(type(list) == "table" and list or {}) do
     local partner, base = u32(p.partner or p[1]), u32(p.base or p[2])
+    local set = math.max(0, math.floor(tonumber(p.set or p[3]) or 0))
+    local base_set = math.max(0, math.floor(tonumber(p.base_set or p[4]) or 0))
     if partner ~= 0 and partner ~= base then
-      if not map[partner] then n = n + 1 end
-      map[partner] = base
-      sets[partner] = math.max(0, math.floor(tonumber(p.set or p[3]) or 0))
+      rows[#rows + 1] = { partner = partner, set = set, base = base, base_set = base_set }
+      keys[#keys + 1] = string.format("%d:%d:%d:%d", partner, set, base, base_set)
     end
   end
+  table.sort(keys)
+  local signature = table.concat(keys, ",")
   -- the stores hand their pairs again at every load and match state: only a change is written to the log
-  local before, before_sets, same = PAIRS[system], PAIR_SETS[system], true
-  if before == nil then
-    same = false
-  else
-    for partner, base in pairs(map) do
-      if before[partner] ~= base or before_sets[partner] ~= sets[partner] then same = false break end
-    end
-    for partner in pairs(before) do
-      if map[partner] == nil then same = false break end
-    end
-  end
-  PAIRS[system], PAIR_SETS[system] = map, sets
-  if not same then info(string.format("system %s: %d partner(s) kept in the bank", system, n)) end
+  local same = SIGNATURES[system] == signature
+  PAIRS[system], SIGNATURES[system] = rows, signature
+  if not same then info(string.format("system %s: %d partner set(s) kept in the bank", system, #rows)) end
   return true
 end
 
---- The base, system and locked set (a build slot of his card, 0 = his own card) of the pair that locks card `card`, or
---- nil when it is free.
-function Lock.Of(card)
-  local e = locked()[u32(card)]
-  if e then return e.base, e.s, e.set end
+--- The base, system and base's set of the pair that locks set `set` of card `card` (a build slot of his card; 0 = his
+--- own card, locked only by a system whose pairs name no set), or nil when that set is free.
+function Lock.Of(card, set)
+  local sets = locked()[u32(card)]
+  local e = sets and sets[math.max(0, math.floor(tonumber(set) or 0))]
+  if e then return e.base, e.s, e.base_set end
   return nil
 end
 
---- (card) -> base (0 = free), badge sprite, badge text id, badge text.
-function Lock.Get(card)
-  local base, s = Lock.Of(card)
-  if not base then return 0, 0, 0, "" end
-  return base, s.sprite, s.text_id, text_of(s.text_key)
-end
-
---- (card) -> base (0 = free), the text id of its system's lock notice (the sentence a press on the locked card shows),
---- the text id of the notice's second button that undoes the pair and the command that undoes it (base) -> ok (0, 0 =
---- the system declares none: the notice has one button), and true when the notice shows the pair panel (both cards).
-function Lock.Notice(card)
-  local base, s = Lock.Of(card)
-  if not base then return 0, 0, 0, 0, false end
+--- (card, set) -> base (0 = free), the text id of its system's lock notice (the sentence a press on the locked set card
+--- shows), the text id of the notice's second button that undoes the pair and the command that undoes it (base,
+--- base set) -> ok (0, 0 = the system declares none: the notice has one button), true when the notice shows the pair
+--- panel (both cards), and the base's set that holds the pair.
+function Lock.Notice(card, set)
+  local base, s, base_set = Lock.Of(card, set)
+  if not base then return 0, 0, 0, 0, false, 0 end
   local revoke = (s.revoke ~= 0 and s.revoke_button ~= 0) and s.revoke or 0
-  return base, s.notice, revoke ~= 0 and s.revoke_button or 0, revoke, s.notice_panel
+  return base, s.notice, revoke ~= 0 and s.revoke_button or 0, revoke, s.notice_panel, base_set
 end
 
---- () -> { { card, base, sprite, textId, text, set }, ... } of every locked partner; `set` is the partner's set the pair
---- locks (a build slot of his card, 0 = his own card): the bank draws the lock plate on that set's card only.
+--- () -> { { card, base, sprite, textId, text, set, base_set, status, status_team }, ... } of every locked partner set;
+--- `set` is the partner's set the pair locks (a build slot of his card): the bank draws the lock plate and the system's
+--- status badge (`status`, its in-team form `status_team`, 0 = none) on that set's card only.
 function Lock.List()
   local out, texts = {}, {}
-  for card, e in pairs(locked()) do
-    local key = e.s.text_key or ""
-    if texts[key] == nil then texts[key] = text_of(key) end
-    out[#out + 1] = { card, e.base, e.s.sprite, e.s.text_id, texts[key], e.set }
+  for card, sets in pairs(locked()) do
+    for set, e in pairs(sets) do
+      local key = e.s.text_key or ""
+      if texts[key] == nil then texts[key] = text_of(key) end
+      out[#out + 1] = { card, e.base, e.s.sprite, e.s.text_id, texts[key], set, e.base_set,
+        e.s.status, e.s.status_team }
+    end
   end
   return out
 end
 
--- card -> { s, partner, base_card, partner_card }: both cards of every held pair
-local function pair_uses()
-  local best = {}
-  local function put(card, s, partner, base_card, partner_card)
-    local cur = best[card]
-    if card ~= 0 and (not cur or s.order < cur.s.order or (s.order == cur.s.order and partner and not cur.partner)) then
-      best[card] = { s = s, partner = partner, base_card = base_card, partner_card = partner_card }
-    end
-  end
-  for name, map in pairs(PAIRS) do
-    local s = system_of(name)
-    if not s.off then
-      for partner, base in pairs(map) do
-        if Lock.Held(name, base) then
-          put(partner, s, true, base, partner)
-          put(base, s, false, base, partner)
-        end
-      end
-    end
-  end
-  return best
-end
-
---- () -> { { card, statusSprite, order, isPartner, system, statusSpriteInTeam }, ... } of every paired card.
-function Lock.Uses()
-  local out = {}
-  for card, e in pairs(pair_uses()) do
-    out[#out + 1] = { card, e.s.status, e.s.order, e.partner, e.s.system, e.s.status_team }
-  end
-  return out
-end
-
---- (card) -> the status badge of the system its Mix slot move belongs to, and its in-team form (0, 0 = none).
-function Lock.MixBadge(card)
-  local move = VictoryRoadDeluxe.SpiritSlots.MixGet(u32(card))
+--- (card[, move]) -> the status badge of the system move `move` belongs to and its in-team form (0, 0 = none): a set card
+--- names the move on its own Mix slot. Without `move` the badge of the player's card (the move on his Mix slot now),
+--- never the one of a system whose pairs belong to sets (pairs_per_set: the miximax, owner 2026-12-15): his sets wear it.
+function Lock.MixBadge(card, move)
+  local own_card = move == nil
+  if own_card then move = VictoryRoadDeluxe.SpiritSlots.MixGet(u32(card)) end
+  move = u32(move)
   if move == 0 then return 0, 0 end
   local ok, aura_type = pcall(VRFW.extra_slot.aura_type, move)
   if not ok or aura_type == nil then return 0, 0 end
   for _, s in pairs(systems()) do
-    if not s.off and s.status_aura_type == aura_type then return s.status, s.status_team end
+    if not s.off and s.status_aura_type == aura_type then
+      if own_card and s.per_set then return 0, 0 end
+      return s.status, s.status_team
+    end
   end
   return 0, 0
 end
@@ -221,13 +225,13 @@ local function placing_set(card)
   return tonumber(set) or 0
 end
 
--- the pair that refuses a move of `card` from the bank into team set `to_set`, or nil: only a placement with the
--- locked set (the set the bank names for it; none named = his own card)
+-- the pair that refuses a move of `card` from the bank into team set `to_set`, or nil: only a placement with a locked
+-- set (the set the bank names for it; none named = his own card)
 local function refused(card, to_set, from_set)
   to_set, from_set = tonumber(to_set) or -1, tonumber(from_set) or -1
   if to_set < 0 or to_set >= BANK_SET or from_set < BANK_SET then return nil end
-  local base, s, set = Lock.Of(card)
-  if not base or placing_set(card) ~= set then return nil end
+  local base, s = Lock.Of(card, placing_set(card))
+  if not base then return nil end
   return base, s
 end
 
@@ -251,5 +255,10 @@ end
 -- after it, and the same pairs come back with the game: they stay
 VRFW.on("game:reset", function(ev)
   if ev ~= nil and ev.game_kept == 1 then return end
-  PAIRS, PAIR_SETS, SYSTEMS = {}, {}, nil
+  PAIRS, SIGNATURES, SYSTEMS, MIX_OF_TEXT = {}, {}, nil, {}
+end)
+
+-- the build texts of another save are other texts
+VRFW.on("save:slot_load", function()
+  MIX_OF_TEXT = {}
 end)

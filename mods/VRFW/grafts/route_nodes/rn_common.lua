@@ -673,8 +673,8 @@ VRFW.route_nodes.ROAD_SHOWN = {}
 
 -- The routeMapType of each board menu that draws node roads (the layer vrfw_route_road of route_roads.toml).
 VRFW.route_nodes.BOARD_TYPE = {
-  [364708540] = 0, --[[vs_route_town_menu]]
-  [476130239] = 2, --[[vs_route_town_menu_victory]]
+  [@crc:vs_route_town_menu@] = 0, --[[vs_route_town_menu]]
+  [@crc:vs_route_town_menu_victory@] = 2, --[[vs_route_town_menu_victory]]
 }
 
 -- The routeMapType of the open board (the main board before its menu is known); nil on a board without node roads.
@@ -709,7 +709,7 @@ function VRFW.route_nodes.road_set(i, road, shown)
     return
   end
   local q = VRFW.route_nodes.ROAD_QUAD
-  pcall(funcLuaMenuCommand, 558735651, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
+  pcall(funcLuaMenuCommand, VRFW.commands.SET_SPRITE, VRFW.route_nodes.ROAD_LAYER, VRFW.route_nodes.ROAD_SHEET, CALC_CRC(road.sprite), VRFW.route_nodes.ROAD_NODE, 0, i)
   pcall(funcLuaMenuCommand, @crc:CMND_SET_LAYER_LOCAL_POS@, VRFW.route_nodes.ROAD_LAYER, road.x, road.y, 0, i)
   pcall(funcLuaMenuCommand, @crc:CMND_SET_LAYER_LOCAL_SCALE@, VRFW.route_nodes.ROAD_LAYER, road.w / q, road.h / q, 1, i)
   pcall(funcLuaMenuCommand, @crc:CMND_SET_LAYER_VISIBLE@, VRFW.route_nodes.ROAD_LAYER, i, true)
@@ -792,7 +792,8 @@ VRFW.route_nodes.FIT = nil
 VRFW.route_nodes.EPS = 3
 
 function VRFW.route_nodes.layer_pos(idx)
-  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, 1731060169, idx)
+  local PIECE_POSITION = 1731060169   -- (piece) -> x, y on the board
+  local ok, x, y = pcall(funcLuaMenuVSRouteTownCommand, PIECE_POSITION, idx)
   if ok and type(x) == "number" and type(y) == "number" then
     return x, y
   end

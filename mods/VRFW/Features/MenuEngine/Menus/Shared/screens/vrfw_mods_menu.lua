@@ -12,5 +12,5 @@ end
 
 function Step()
   funcLuaMenuCommand(1558704558, 4051526990 --[[crc32("vrfw_mods_menu")]], false)
-  funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, 4051526990)
+  funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.name_ids.vrfw_mods_menu)
 end

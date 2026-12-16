@@ -16,7 +16,7 @@ local CHRONICLE_SKIP = {
   VISIBLE = VRFW.commands.SET_LAYER_VISIBLE,                 -- CMND_SET_LAYER_VISIBLE (layer, instance, on)
   BACKGROUND = 117665605,
   -- layers the retail itself shows or hides at its setup (left as the retail set them on a fallback)
-  RETAIL_VISIBILITY = { [485095068] = true, [594583106] = true, [2279382105] = true },
+  RETAIL_VISIBILITY = { [VRFW.name_ids.cmn01_17_menu_signal_icon] = true, [VRFW.name_ids.cmn01_11_list_small_notice] = true, [VRFW.name_ids.mainmenu90_31_doc_item] = true },
   FALLBACK_FRAMES = 600,
 }
 

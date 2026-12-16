@@ -196,6 +196,21 @@ title_bottom = 606
 # the position marks' gap under the card's bottom
 marks_gap = 20
 
+# ---------------------------------------------------------------- barrier damage
+# What a shot takes from a keeper's barrier, wherever a menu shows it (owner 2026-12-15, «✸ 25»: VRFW.technique_looks
+# barrier_look, docs/framework/technique-look.md «The barrier damage of a shot»): the detail card's pill, the skill
+# board's use row and the move card of «Habilidades».
+[config.barrier_badge]
+# the game's star glyph (a gaiji of its font atlas) before the number
+icon = "gaiji_icon_favorite01"
+# the glyph's and the number's colour (0xRRGGBB; the «TENSIÓN» label's orange)
+colour = 0xFF8700
+# their size (1 = the row's own text; the pill keeps its own)
+size = 1.0
+# the gap (window units) to what stands right of it (the recast's clock), and between the glyph and the number
+gap = 16
+icon_gap = 4
+
 # ---------------------------------------------------------------- help screen
 [config.help_entry]
 # the Mods tab of the Help screen: tab icon type (icon_list_tab atlas) and title text key
@@ -219,6 +234,8 @@ poll_ms = 1000
 shot_aura_trace = true
 reveal_all = false
 all_chains = false
+# the player's own simulated matches always end in a win (VRFW.competition.simulate): Career, Battle Bay tournament and league
+win_simulated = false
 capture_pause_probe = false
 # the match unit probe's log lines (docs/framework/match-unit-probe.md): install lines and live unit dumps
 unit_probe = false
@@ -479,6 +496,12 @@ stand_in_kit_team = "start_team_01"
 [config.team]
 lang = "game"
 
+# Kit combinations and kit designs (docs/framework/kit-combination.md, kit-colours.md). false (owner 2026-12-15: off for
+# now): no team set wears its saved combination or design, each team wears its own kit; the choices stay in the save and
+# are worn again with true. BasicQOL's kit picker shows its «C» tiles disabled.
+[config.kit_combination]
+worn = false
+
 # The passive editor's list rows are pseudo character handles from + row index, at most to (docs/framework/passive-config.md):
 # the one source of the range for the CommandFilter VRFW.PassiveConfigCharaStatus (`answers` config rule),
 # Lib/passive_config/rules.lua and the editors that build the rows (VRFW.passive_config.rules.list_handle).
@@ -544,7 +567,8 @@ record_lists = [
 
 # ---------------------------------------------------------------- recruit (menu Lua VRFW.recruit)
 [config.recruit]
-# the menus whose first step signs the player spirits a [VRFW.DropList.Spirits] ToBank rule noted (docs/framework/drops.md §5f):
+# the menus whose first step signs the player spirits a [VRFW.DropList.Spirits] ToBank rule noted (docs/framework/drops.md §5f),
+# hands over replaced cards and pays the kept and the achievement rewards (VRFW.obtained_menus):
 # menus of a loaded save, outside free walk and matches, where CMND_ADD_PARTY and the autosave are safe
 obtained_menus = ["vs_route_town_menu", "chronicle_mode_top_menu", "soccer_top_menu", "soccer_team_dock_menu", "chara_bank_menu", "team_dock_menu", "market_menu"]
 
@@ -701,7 +725,8 @@ face_x = 0.0
 face_y = 0.0
 # The result ring round the local side's chosen bubble's button once the judge decides: result_size across, at
 # (result_x, result_y) from the bubble's ring place; result_won_colour = the local side won, result_lost_colour = it
-# lost on the values, result_read_colour = the defender covered the player the choice plays to (0xRRGGBB). It pulses
+# lost on the values, result_read_colour = the defender covered the player the choice plays to and the read stood,
+# result_overpower_colour = he covered it but the passer side won on power (read_overpower; 0xRRGGBB). It pulses
 # once over result_pulse_ms (up to result_pulse_scale times its size and back), then stays.
 result_x = 0.0
 result_y = 70.0
@@ -711,6 +736,7 @@ result_pulse_scale = 1.35
 result_won_colour = 0x28_C846
 result_lost_colour = 0xE1_2328
 result_read_colour = 0xFF_8C00
+result_overpower_colour = 0xFF_D700
 # The game asks the screen to close as the choosing ends, before its judge: while VRFW plays, the close waits until the
 # result ring has shown result_hold_s (s; 0 = the game's close), and at most result_wait_s (s) when no result comes
 result_hold_s = 0.5
@@ -738,6 +764,11 @@ stick_margin = 60
 # the held level, so a held key repeats on the beat's own timing.
 repeating_inputs = ["CMD_UP", "CMD_DOWN", "CMD_LEFT", "CMD_RIGHT"]
 held_inputs = ["CMD_UP_ON", "CMD_DOWN_ON", "CMD_LEFT_ON", "CMD_RIGHT_ON"]
+
+[config.event_scene]
+# VRFW.event_scene.play option `hold_skip` (docs/framework/event-scene.md): the seconds the player holds the game's event
+# skip button to skip an event played over the menus (a Career scene, the miximax scene, a story talk). The game's own: 1.
+skip_hold = 1
 
 [config.question_pick]
 # VRFW.question.pick: a held left / right key steps once, then again after repeat_delay_frames and every
@@ -781,10 +812,14 @@ start_on_highest = true
 # theme (the game's own blue-grey look). Roles: `panel` = a box under the game's dark ink text (the `k` styles, which
 # the dark theme turns light), `panel_alt` = a second box beside or inside it, `band` = a strip under white text (the
 # `w` styles), `cell` = a grid cell inside a panel that holds text, `text` = text written on a panel or a cell,
-# `band_text` = text written on a band, `purple_text` = a highlighted figure on a panel, `green_text` = a gain on a cell.
-# Each pair keeps a WCAG contrast of at least 7 in both modes (light panel #E3E7EC with the game's dark ink #222830,
-# light band #3B4552 with white, light cell #C9CED6 with #222830 and #0B421F, dark cell #333333 with #E6E6E6 and
-# #6BE39A, purple on #242424 / #E3E7EC).
+# `band_text` = text written on a band, `purple_text` = a highlighted figure on a panel, `green_text` = a gain on a cell,
+# `text_dim` = text dimmed on purpose (a row that cannot be used now), `row` = a list row on a `panel_alt` window,
+# `row_focus` = the focused list row (the game's gold «Sí» button, the same in both modes) with `band_text` on it.
+# Each text / box pair keeps a WCAG contrast of at least 7 in both modes (light panel #E3E7EC with the game's dark ink
+# #222830, light band #3B4552 with white, light cell #C9CED6 with #222830 and #0B421F, dark cell #333333 with #E6E6E6
+# and #6BE39A, purple on #242424 / #E3E7EC, `text` on `row` 13 light / 11 dark); `text_dim` at least 4.5, dimmed and
+# still readable (#4E5664 on #D2D8DF / #EEF1F4: 5.1 / 6.5; #9A9A9A on #1C1C1C / #2A2D31: 6.0 / 4.9); the gold
+# `row_focus` keeps the game's look (white on it: 3.8).
 [config.ui_palette.panel]
 dark = "card"
 light = "#E3E7EC"
@@ -816,6 +851,127 @@ light = "#4E22B0"
 [config.ui_palette.green_text]
 dark = "#6BE39A"
 light = "#0B421F"
+
+[config.ui_palette.text_dim]
+dark = "text2"
+light = "#4E5664"
+
+[config.ui_palette.row]
+dark = "card_sel"
+light = "#EEF1F4"
+
+[config.ui_palette.row_focus]
+dark = "#A87A3D"
+light = "#A87A3D"
+
+# The roles of the Mods screen (Features/ModsScreen, docs/framework/ui-palette.md «The Mods screen's roles»): `mods_panel`
+# = the two windows under the sections and the list, with `mods_panel_head` / `_ink` / `_note` written straight on them;
+# `mods_row` = a line, `mods_hover` = under the mouse, `mods_ink` / `mods_muted` / `mods_section` = its texts;
+# `mods_accent` = the outline and bar of the focused line; `mods_box` / `mods_value` = a value not chosen; `mods_tab*` =
+# the header's mods; `mods_cover*`, `mods_button`, `mods_state_*` = over the cover; `mods_notice*` = the line at the foot.
+[config.ui_palette.mods_panel]
+dark = "bg"
+light = "#121C3A"
+
+[config.ui_palette.mods_panel_ink]
+dark = "text"
+light = "#EDF1F8"
+
+[config.ui_palette.mods_panel_head]
+dark = "text"
+light = "#FFFFFF"
+
+[config.ui_palette.mods_panel_note]
+dark = "text2"
+light = "#B0BED6"
+
+[config.ui_palette.mods_row]
+dark = "card"
+light = "#F4F6FA"
+
+[config.ui_palette.mods_hover]
+dark = "#424A54"
+light = "#BACAE2"
+
+[config.ui_palette.mods_ink]
+dark = "text"
+light = "#181C26"
+
+[config.ui_palette.mods_muted]
+dark = "text2"
+light = "#5A6474"
+
+[config.ui_palette.mods_section]
+dark = "#78AAEB"
+light = "#1E68DC"
+
+[config.ui_palette.mods_accent]
+dark = "#D6A458"
+light = "#00AADC"
+
+[config.ui_palette.mods_box]
+dark = "card_sel"
+light = "#DAE0EA"
+
+[config.ui_palette.mods_value]
+dark = "border"
+light = "#CED6E3"
+
+[config.ui_palette.mods_tab]
+dark = "#003EE6"
+light = "#1460F0"
+
+[config.ui_palette.mods_tab_ink]
+dark = "#C4CAD2"
+light = "#C4CAD2"
+
+[config.ui_palette.mods_tab_off]
+dark = "#8A929C"
+light = "#8A929C"
+
+[config.ui_palette.mods_cover]
+dark = "#1B2A44"
+light = "#1C3A78"
+
+[config.ui_palette.mods_cover_ink]
+dark = "#DCE2EC"
+light = "#DCE2EC"
+
+[config.ui_palette.mods_cover_count]
+dark = "#FFCE8C"
+light = "#FFCE8C"
+
+[config.ui_palette.mods_button]
+dark = "#1E222A"
+light = "#1E222A"
+
+[config.ui_palette.mods_state_on]
+dark = "#1E9244"
+light = "#1E9244"
+
+[config.ui_palette.mods_state_off]
+dark = "#606670"
+light = "#606670"
+
+[config.ui_palette.mods_cursor]
+dark = "#16BE3C"
+light = "#16BE3C"
+
+[config.ui_palette.mods_search]
+dark = "card_sel"
+light = "#FFFFFF"
+
+[config.ui_palette.mods_search_hint]
+dark = "text2"
+light = "#5A6474"
+
+[config.ui_palette.mods_notice]
+dark = "#3A6F4A"
+light = "#1E7A46"
+
+[config.ui_palette.mods_notice_wait]
+dark = "#8A5A1E"
+light = "#A8620E"
 
 # ---------------------------------------------------------------- paint (docs/framework/paint.md)
 [config.paint]
@@ -867,6 +1023,39 @@ label_meshes = ["_cmd_back_base01", "_cmd_back_base01_add"]
 label_centre_x = -200
 label_middle_y = 144
 label_unit_px = 20
+# The choice tiles (a pick message's overlay fields tile1..tileN, cubes1..cubesN, tile_at, tile_keys:
+# VRFW.question.tiles_line): a row of tile_w x tile_h tiles, tile_gap apart, centred on centre_x and tile_dy below the
+# middle of the message's tile lines. Each tile is tile_sprite (the game's move plate end), its number tile_number_dy
+# above its centre at tile_text_scale (the window's text style; its height fits the tile), smaller when it is wider than
+# tile_number_room of the tile; the shown choice wears focus_sprite (the game's focus frame), focus_w x focus_h
+# = the tile and 6 px on each side, its line touching the tile. Under a tile, cube_dy below it, its tension squares (cube_sprite, cube_size, cube_gap apart) in one centred row, squares and
+# gaps shrunk together when the row is wider than the tile; at most cube_count per tile (ten = the whole bar). The sprites
+# are VRFW's own of tile_atlas, the move plate's atlas (Features/MenuEngine/Images/vrfw_pick_tiles/image.toml). With
+# tile_keys, key_left / key_right (the game's key glyph tags) stand key_gap outside the row's ends at key_scale.
+# tile_count = the most tiles: the tile layer holds tile_count plates and the frame, the cube layer tile_count x
+# cube_count squares, the tile text layer tile_count numbers and the two glyphs (pick_overlay.toml).
+tile_count = 8
+tile_w = 120
+tile_h = 40
+tile_gap = 12
+tile_dy = -14
+tile_number_dy = 1
+tile_text_scale = 0.8
+tile_number_room = 0.8
+tile_atlas = "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"
+tile_sprite = "vrfw_pick_tile"
+focus_sprite = "vrfw_pick_tile_focus"
+focus_w = 132
+focus_h = 52
+cube_sprite = "vrfw_pick_tile_cube"
+cube_count = 10
+cube_size = 12
+cube_gap = 3
+cube_dy = 12
+key_left = "<CMD_FUNCL1>"
+key_right = "<CMD_FUNCR1>"
+key_gap = 40
+key_scale = 1.0
 
 [config.list_panel]
 # The list panel screen (docs/framework/list-panel.md; Features/MenuEngine/Scripts/list_panel.lua, graft list_panel): a small panel centred on
@@ -960,6 +1149,86 @@ limit = 8
 colour = [0.45, 0.45, 0.45]
 current_colour = [1.0, 1.0, 1.0]
 ring_colour = [1.0, 1.0, 1.0]
+
+# ---------------------------------------------------------------- new-player guide (Features/Guide)
+[config.guide]
+# The window of the guide for new players, vrfw_guide_menu (docs/framework/guide.md; Features/Guide/Scripts/guide.lua
+# serves this section to it). Design screen px (1920 x 1080, y down). The menu below is darkened (dim = the shade's
+# opacity, reaching shade_margin px past the screen on every side for wide screens) but for the place pointed at, which
+# wears a golden frame: pieces of frame_piece px, its line frame_pad px inside them. A slanted place (a title button)
+# wears its own shape outlined slanted_gap px off its edges: the picture Features/Guide/Images/vrfw_guide makes from
+# the retail plate btn_base01_off, slanted_h px tall (the plate's shape), its line slanted_line px, its halo
+# slanted_glow px, cut in two slanted_cap px side caps and a middle column (keep them equal to that file). The talk box is box_h px high at the bottom of the screen; it goes to the top when the
+# place pointed at reaches into it and leaves the top free. Inside it, from its top edge: the name plate (name_w x
+# name_h centred at name_x, name_y, its text at name_scale), the line from text_x, text_y, text_w px wide, its rows
+# text_dy apart at body_scale, the arrow of a finished line (arrow_w x arrow_h at arrow_x, arrow_y), the prompts with
+# their right end at prompt_x, prompt_gap apart, at prompt_y and prompt_scale. The host stands host_margin px from the
+# side of the screen away from the place pointed at, behind the box; host_overlap = how much of the box covers the host
+# when the box is at the top. The answers of the question are button_w x button_h pictures round (button_x, button_y),
+# button_dy apart, their texts at button_scale. priority_* = the draw priorities, over the top bar's. text_scale /
+# text_node_x / text_box_w / text_box_margin = the save list item's text at scale 1 ([config.list_panel]).
+# letters_per_second = the pace a line is written at; hold_seconds = how long Back is held to leave; open_seconds = how
+# long the window may take to appear; release_seconds = how long it waits for its own keys to be let go before it
+# closes; stops_per_visit = the most stops one visit to a menu shows; sound_* = next line, move between the answers,
+# answer, leave; menu = the screen.
+screen_w = 1920
+screen_h = 1080
+dim = 0.62
+shade_margin = 640
+frame_piece = 48
+frame_pad = 24
+slanted_h = 157
+slanted_line = 6
+slanted_glow = 21
+slanted_cap = 112
+slanted_gap = 8
+box_h = 292
+name_x = 285
+name_y = -11
+name_w = 352
+name_h = 72
+name_scale = 1.4
+text_x = 150
+text_y = 86
+text_w = 1620
+text_dy = 60
+body_scale = 1.4
+arrow_x = 1786
+arrow_y = 165
+arrow_w = 40
+arrow_h = 24
+prompt_x = 1800
+prompt_y = 254
+prompt_gap = 44
+prompt_scale = 1
+host_margin = 40
+host_overlap = 20
+button_x = 710
+button_y = 555
+button_w = 596
+button_h = 88
+button_dy = 92
+button_scale = 1.25
+priority_dim = 1020
+priority_frame = 1021
+priority_host = 1022
+priority_box = 1023
+priority_part = 1024
+priority_text = 1026
+text_scale = 1
+text_node_x = 226
+text_box_w = 608
+text_box_margin = 12
+letters_per_second = 45
+hold_seconds = 0.8
+open_seconds = 3
+release_seconds = 2
+stops_per_visit = 2
+sound_next = "sy0000"
+sound_move = "sy0005"
+sound_decide = "sy0080"
+sound_leave = "sy0006"
+menu = "vrfw_guide_menu"
 
 # ---------------------------------------------------------------- team warning window (Features/MenuEngine/Menus/team_warning)
 [config.team_warning]
@@ -1307,11 +1576,12 @@ menu = "vrfw_credits_menu"
 # char_w = the width of one text unit at text scale 1 when the game does not measure a piece; sound_* = the sounds of
 # a move, a pick, Back, a refused key and a claim. The panel's text draws one text line per word (justified), so the
 # text pool holds the room's lines and up to one per word of a description. card_pool = the player cards the panel's
-# reward row shows at most (the instances of the card layer, Menus/showroom/menu.toml).
+# reward row shows at most, icon_pool = the items (the instances of the card and icon layers, Menus/showroom/menu.toml).
 menu = "vrfw_showroom_menu"
 plate_pool = 170
 text_pool = 170
 card_pool = 3
+icon_pool = 6
 text_node_x = 226
 text_box_w = 608
 text_box_margin = 12
@@ -1363,11 +1633,11 @@ summary = { box = [1332, 82, 468, 44], gap = 14, percent = { dx = 16, scale = 1.
 # more, then cut with an ellipsis; every line but the last justified, a space growing to at most justify_max spaces);
 # the earned line at earned.y (only when there is one); the rewards at the bottom (rewards: the label at y, then one row
 # from x with its middle at row_y and `gap` between its pieces: each player card it gives as the card surface card_view
-# draws it (BasicQOL's small card with SmallCards), card_h high at its own width, then each item's icon (a sprite of
-# `atlas` named like the item, at most `max`, icon px, its middle icon_dy from row_y) with «x<amount>» amount_dy from
-# row_y, taking item_w; a row wider than right - x is drawn smaller to fit, so it stays left of the claim button); claim_all: its line and its pointer zone's height `h`. The name and the
-# earned line are at most info.w wide.
-panel = { box = [1316, 134, 544, 862], edge = 2, x = 1588, foot = 530, scale = 0.738, name = { y = 571, scale = 1.25 }, progress = { x = 1352, y = 160, right = 1824, gap = 16, scale = 0.65 }, bar = { dy = 22, h = 12 }, info = { x = 1352, y = 612, w = 450, line = 27, last_y = 748, scale = 0.65, min_scale = 0.5, justify_max = 3 }, earned = { x = 1352, y = 776, scale = 0.65 }, rewards = { x = 1352, y = 808, scale = 0.85, row_y = 880, right = 1600, gap = 8, card_h = 72, item_w = 64, icon = 48, icon_dy = -12, amount_dy = 28, amount_scale = 0.65, max = 3, atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx" }, button = { box = [1616, 868, 208, 60], scale = 0.95 }, claim_all = { x = 1720, y = 958, h = 36, scale = 0.6 } }
+# draws it (BasicQOL's small card with SmallCards), card_h high at its own width, then each item's own icon (icon px,
+# at most icon_pool of them, its middle icon_dy from row_y) with «x<amount>» amount_dy from row_y, taking item_w (or the
+# amount's width when wider); a row wider than right - x is drawn smaller to fit, so it stays left of the claim
+# button); claim_all: its line and its pointer zone's height `h`. The name and the earned line are at most info.w wide.
+panel = { box = [1316, 134, 544, 862], edge = 2, x = 1588, foot = 530, scale = 0.738, name = { y = 571, scale = 1.25 }, progress = { x = 1352, y = 160, right = 1824, gap = 16, scale = 0.65 }, bar = { dy = 22, h = 12 }, info = { x = 1352, y = 612, w = 450, line = 27, last_y = 748, scale = 0.65, min_scale = 0.5, justify_max = 3 }, earned = { x = 1352, y = 776, scale = 0.65 }, rewards = { x = 1352, y = 808, scale = 0.85, row_y = 880, right = 1600, gap = 8, card_h = 72, item_w = 64, icon = 48, icon_dy = -12, amount_dy = 28, amount_scale = 0.65 }, button = { box = [1616, 868, 208, 60], scale = 0.95 }, claim_all = { x = 1720, y = 958, h = 36, scale = 0.6 } }
 # the hint bar: the keys from x, `gap` apart; the legend right-aligned at legend_right, a dot and a word each
 hints = { box = [0, 1012, 1920, 68], y = 1045, x = 60, gap = 60, scale = 0.75, legend_right = 1868, legend_gap = 28, legend_dot = 14, legend_scale = 0.6 }
 
@@ -1518,33 +1788,35 @@ enabled = true
 # screen sums the measured widths of a line's pieces, which come out a little under what the game draws, and the game
 # breaks a line wider than the box again over the next line; a longer line is drawn by several nodes side by side
 text_box_margin = 24
-# the Settings tab's help strip: the gap (screen px) between the help column and the value column («Ahora» /
-# «Por defecto»), whose left edge follows its widest line
-help_values_gap = 48
-# the swatch a colour row shows left of its #RRGGBB code (value box, «Ahora» / «Por defecto»): the picker's
-# swatch_glyph at this many times the line's text scale, and the gap (screen px) between it and the code
-colour_swatch_scale = 1.3
-colour_swatch_gap = 10
 
 [config.mods_screen.sections]
-# the shared sections of the settings rows (docs/framework/mod-layout-v2.md §8 «Sections»), in the order the Settings
-# tab lists them: every mod's rows are grouped by the section their `category_key` names, never by mod; a mod's own
-# page orders its sections the same way. Each entry is a text key of this mod.
+# the shared sections of the settings rows (docs/framework/mod-layout-v2.md §8 «Sections»), in the order the
+# Mods screen lists them at the left: the rows are grouped by the section their `category_key` names. Each entry is a
+# text key of this mod.
 order = [
   "mod_options.category_match", "mod_options.category_gameplay", "mod_options.category_techniques", "mod_options.category_players",
   "mod_options.category_ai_difficulty", "mod_options.category_camera", "mod_options.category_banners", "mod_options.category_graphics",
   "mod_options.category_interface", "mod_options.category_audio", "mod_options.category_mode",
   "mod_options.category_cheats", "mod_options.category_advanced",
 ]
+# the game's list icons (icon_list_tab_<name>) the screen draws: one per entry of `order`, then the lists that are no
+# section («Changed by you», «Modules»), a section not in `order`, the «All» tab and the «Addons» tab
+icons = ["help01", "power01", "option01", "datafile05", "vroad01", "tutorialmovie01", "nameplate01", "option03", "datafile03",
+  "option02", "battle01", "key01", "sixth01"]
+changed_icon = "history01"
+modules_icon = "token01"
+other_icon = "option01"
+all_icon = "battle01"
+addons_icon = "token01"
 
 [config.mods_screen.profile]
-# the sections the «Perfil» button of the Settings tab sets (123_settings.lua RV.profile_flow; owner 2026-12-08):
+# the sections the «Settings» button of the cover sets (120_options.lua RV.profile_flow; owner 2026-12-08):
 # «Original del juego» puts each of their rows that declares `original = <value>` at that value, «Recomendado VRD» at
 # its default. A row without `original` is not touched. Text keys of section names, as in [config.mods_screen.sections].
 sections = ["mod_options.category_match", "mod_options.category_gameplay"]
 
 [config.mods_screen.credits]
-# the «Credits» tab's third-party software (160_about_tabs.lua; docs/framework/mods-panel.md «About and Credits»): one
+# the «Credits» page's third-party software (125_report.lua; docs/framework/mods-panel.md «About and Credits»): one
 # entry per index of the three lists: the work's name, its copyright line, the text key of its licence (written as given)
 notice_names = ["AMD FidelityFX SDK 1.1.4 (FSR 3.1)"]
 notice_owners = ["Copyright (C) 2024 Advanced Micro Devices, Inc."]
@@ -1827,43 +2099,27 @@ route = "{1} · 隊伍 {2}/{3}"
 
 [config.colour_picker]
 # The Mods screen's picker of a `colour` settings row (docs/framework/mods-panel.md «Colour rows»); screen px at 1920 x 1080.
-# the window (centred on the settings area), its corner radius, inner padding and title bar
-width = 1100
-height = 640
-radius = 14
-pad = 32
-bar_h = 44
-title_scale = 0.8
-# the preview: its box side, the glyph drawn in the colour (a font glyph: the screen's quads take no tint) and its scale
+# the preview: its box side
 swatch_side = 240
-swatch_glyph = "■"
-swatch_scale = 7.0
-hex_scale = 0.9
-# the slider and presets lines: height, gap, label and value columns, text scale
+# the slider and ready-colour lines: height, gap, label and value columns
 row_h = 64
 row_gap = 12
-label_w = 220
+label_w = 260
 value_w = 90
-label_scale = 0.66
-# a slider's track: coloured segments, their glyph scale, the position marker under it
-segments = 16
-segment_scale = 1.3
-marker_w = 6
-marker_h = 10
-# the presets (the row's `values`): box side, gap, glyph scale
-preset_side = 56
-preset_gap = 12
-preset_scale = 1.6
+# a slider's track: coloured segments, the position marker over it
+segments = 32
+marker_w = 8
+marker_h = 46
+# the ready colours (the row's `values`): box side, gap
+preset_side = 44
+preset_gap = 10
 # Apply / Type a code / Cancel
-button_w = 220
-button_h = 48
-button_gap = 24
-button_scale = 0.66
+button_w = 260
+button_gap = 16
 # one arrow press: hue degrees, saturation / brightness percent; L1 / R1 move big_step times as far
 hue_step = 5
 percent_step = 5
 big_step = 4
-note_scale = 0.58
 
 [config.changelog]  # «Novedades de mods» (What's new) sheet
 at_title = true
@@ -8047,14 +8303,16 @@ info_columns = { parts_type = "faceSettingType", rows = "partsData" }
 list_capacity = 128
 head_models = "data/common/chr/_face"
 head_textures = "data/dx11/chr/_face"
-# A head's hair (with its scalp) is the mesh "<head>_20"; its face is "eye_10".
+# A head's hair (with its scalp) is the mesh "<head>_20"; its face is "eye_10" and "mouth_10".
 hair_mesh = "_20"
-face_mesh = "eye_10"
+face_meshes = ["eye_10", "mouth_10"]
+# The chin, where a head is fitted to the editor's face: the front of the lowest centimetre of the face.
+chin_height = 0.01
 editor_models = "data/common/chr/_face/20_edit"
-editor_textures = "data/dx11/chr/_face/20_edit"
+# The editor draws its face and its hairs at this scale (_bodySK/<rig>_edit.objbin, meshAttachOffset_scale of slots 0 and 11-13).
+part_scale = 0.9
 hair_skeleton = { skeleton = "data/common/chr/_face/20_edit/_hairsk/_hairsk.g4sk", joint = "c_head_1_0" }
-reference_face = { model = "data/common/chr/_face/20_edit/_base/base_normal_00.g4md", mesh = "eye_10" }
-body_head = { skeleton = "data/common/chr/c000101/c000101.g4sk", joint = "c_head_1_0" }
+reference_face = "data/common/chr/_face/20_edit/_facebase/face01_nose01.g4md"
 icon_atlas = "data/dx11/menu/200_icon/21_icon_avatar/icon_ava_face04.g4tx"
 icon_prefix = "icon_ava_face04_"
 # A piece goes when half its vertices sit on face vertices (within 5 mm: brows, lashes, face plates drawn as
@@ -8062,24 +8320,32 @@ icon_prefix = "icon_ava_face04_"
 strip = { face = true, neck = true, face_share = 0.5, face_contact = 0.005, neck_share = 0.25 }
 # A texel is hair when its chroma is within 0.06 of the hair colour's and its brightness 0.3-1.7 times it.
 tint = { chroma_tolerance = 0.06, luma_range = [0.3, 1.7] }
-# The editor hair material's textures: base and mask are made from the head's colour texture, the rest copied.
-textures = { base = "hair_10", mask = "hair_10msk", copy = { hair_10line = "line", hair_10oc = "oc" } }
+# The hair atlas's textures a new hair paints its cell of: base and mask are made from the head's colour texture, the
+# occlusion is the head's. A free cell of hair_10spm is black (no shine); hair_10line and hair_10sp have no cells.
+textures = { base = "hair_10", mask = "hair_10msk", copy = { hair_10oc = "oc" } }
+# A split hair's halves close on that cap: the triangles of the other half within `touch` of a half go down to the cap,
+# which they reach at `reach` from it.
+seam = { touch = 0.015, reach = 0.045 }
+# Every editor hair is drawn from this one atlas of 16 x 16 cells. `free`: the cells no UV of the game's hairs reaches
+# (v7.2.1); they are white in the base, green in the mask. They hold 96 new hairs; the two lists have room for 95.
+[defaults.editor_hair.hair_atlas]
+file = "data/dx11/chr/_face/20_edit/_hairtex/hair_10.g4tx"
+grid = 16
+gutter = 0.03125
+free = [{ columns = [0, 15], rows = [4, 6] }, { columns = [8, 15], rows = [8, 10] }, { columns = [8, 15], rows = [12, 14] }]
 
-[defaults.editor_hair.layers.style]
-# The hair style list (parts type 4, recipe field 11); a new style is one whole model in the second slot, like hairU.
-parts_type = 4
-recipe_field = 11
-template = "_hairU/hairU001"
-model_slot = 1
-name_prefix = "hairU"
+# The two lists of hairs. A hair that is not split is one model, of the kind `model`.
+[defaults.editor_hair.layers]
+style = { parts_type = 4, recipe_field = 11, model = "whole" }
+front = { parts_type = 5, recipe_field = 12, model = "front" }
 
-[defaults.editor_hair.layers.front]
-# The front hair list (parts type 5, recipe field 12): fringes, in the first slot like hairF.
-parts_type = 5
-recipe_field = 12
-template = "_hairF/hairF001"
-model_slot = 0
-name_prefix = "hairF"
+# The kinds of hair models. A row has two model columns: the game loads the first from _hairF and the second from _hairB
+# (nie.exe v7.2.1 FUN_1417392e0), its whole hairs (hairU) too, so _hairU is never read. hairB000 is the bare cap inside
+# every back of the game: a split hair's back keeps it, and any front hair lies on it.
+[defaults.editor_hair.models]
+whole = { template = "_hairB/hairU001", slot = 1, prefix = "hairU" }
+front = { template = "_hairF/hairF001", slot = 0, prefix = "hairF" }
+back = { template = "_hairB/hairB000", slot = 1, prefix = "hairB" }
 
 [defaults.effect.shot_aura]
 # Trigger name of the plain shot.
@@ -8119,6 +8385,100 @@ launch_speed = 5.0
 # Most rows one list (a character's or the ball's) keeps when a controller is built.
 max_rows = 201
 pool_reserve = 0.05
+
+# Effects made of layers (docs/internal/types/effect.md section 3c). `frames`: how long an effect that does not say it lasts,
+# 60 per second; `front`: the draw order of its first layer, each next one goes one lower.
+[defaults.effect.layers]
+frames = 120
+front = 45
+
+# The game object a new one is copied from, the emitter that gives the values no layer reaches, and the clips of the new one
+# (`once`: the only clip of an effect that plays once, as the game names it).
+[defaults.effect.layers.template]
+object = "ega9040a"
+emitter = "par_spark_a_01"
+clips = { in = "in", loop = "loop", out = "out", once = "stand" }
+
+# What a layer does not write nor takes from its piece (`like`).
+[defaults.effect.layers.layer]
+node = "output_eff"
+
+[defaults.effect.layers.particles]
+sheet = [1, 1]
+sheet_play = "still"
+sheet_loops = 1.0
+sheet_random = false
+rate = 30.0
+max = 200
+already_on = 0.0
+life = [0.5, 1.0]
+shape = "ball"
+radius = 0.1
+angle = 20.0
+edge = false
+scatter = false
+speed = [0.5, 1.0]
+gravity = 0.0
+wind = [0.0, 0.0, 0.0]
+size = [0.1, 0.2]
+proportion = [1.0, 1.0]
+color = [[0.0, 1.0, 1.0, 1.0]]
+opacity = [[0.0, 1.0], [0.7, 1.0], [1.0, 0.0]]
+turn = [0.0, 0.0]
+spin = [0.0, 0.0]
+facing = "camera"
+along_flight = false
+blend = "cover"
+follow = false
+
+# What a `shape` leaves out: the first table is of every form, the others of one.
+[defaults.effect.layers.shape]
+radius = 0.5
+top_radius = 0.5
+length = 1.0
+width = 0.1
+count = 1
+turns = 1.0
+crooked = 0.0
+seed = 1
+facing = "own"
+tiles = [1.0, 1.0]
+flow = [0.0, 0.0]
+size_over_life = [[0.0, 1.0]]
+color = [[0.0, 1.0, 1.0, 1.0]]
+opacity = [[0.0, 1.0]]
+fade = [0, 0]
+turn = 0.0
+spin = 0.0
+blend = "light"
+
+# What a `model` leaves out.
+[defaults.effect.layers.model]
+size_over_life = [[0.0, 1.0]]
+color = [[0.0, 1.0, 1.0, 1.0]]
+opacity = [[0.0, 1.0]]
+fade = [0, 0]
+turn = 0.0
+spin = 0.0
+blend = "cover"
+
+[defaults.effect.layers.forms.glow]
+facing = "camera"
+
+[defaults.effect.layers.forms.rays]
+facing = "camera"
+count = 12
+
+[defaults.effect.layers.forms.bolt]
+crooked = 1.0
+
+[defaults.effect.layers.forms.wind]
+count = 3
+
+[defaults.effect.layers.forms.cracks]
+count = 7
+crooked = 1.0
+blend = "cover"
 
 [defaults.effect.event_lists]
 eff = "data/common/event_cfg/eff/%s_eff.cfg.bin"
@@ -8188,6 +8548,9 @@ doc = "docs/game/ui/scene-archive-cap.md"
 [defaults.limits.limits]
 # Rows per tab of the CPU opponent list (retail 256, maximum 32767).
 opponent_rows = 256
+
+# Plates of the name plates screen (retail 128, maximum 1024).
+name_plate_rows = 128
 
 # sort_no capacity of the match clear bits (retail 2560, maximum 32768; larger values are clamped with a warning).
 clear_bits = 32768
@@ -8260,6 +8623,36 @@ counter = "LimitsDiamondCounter"
 [defaults.limits.limits.lists.formation_picker]
 getter = "Team.FormationCount"
 max_extra = 248
+
+# --- map collision: what a walk collision (VRFW.Map.Collision, docs/internal/types/map_collision.md) is to the game ---
+[defaults.map_collision]
+# the walk collision's file beside the map's own: <map>_walk.col
+suffix = "_walk"
+
+# Per kind of shape: its mesh's flag tokens, as the game's floors, walls and props carry them, and its surface when its
+# file names none (a name of the list below; a wall has none, like the game's invisible walls).
+[defaults.map_collision.shapes]
+floor = { flags = ["a", "c", "i", "a05"], surface = "concrete" }
+wall = { flags = ["a", "c"] }
+solid = { flags = ["a", "c", "i", "a05"], surface = "concrete" }
+ramp = { flags = ["a", "c", "i", "a05"], surface = "concrete" }
+ground = { flags = ["a", "c", "i", "a05"], surface = "earth" }
+
+# The surfaces by name: the number NN of the token sNN in the names of the game's meshes. It gives the footsteps.
+[defaults.map_collision.surfaces]
+earth = 1
+sand = 2
+concrete = 3
+wood = 5
+water = 11
+grass = 14
+
+# --- map walk: the walks on maps (VRFW.Map.Walk, docs/framework/map-walk.md) ---
+[defaults.map_walk]
+# where a walker arrives on a map that names no place: x, y, z in metres and the degrees he faces
+arrival = [0.0, 0.0, -2.5, 0.0]
+# metres his feet may be under the foot of a door or an exit and still be in it (uneven ground)
+foot_room = 0.5
 
 # --- match EXP: what the game itself does to a match's EXP, as reverse engineered (docs/framework/match-exp.md §4). A
 # description for scripts that work without a match (VRFW.match.exp.no_win_factor): the game applies its own, this
@@ -8701,17 +9094,15 @@ arrows = { left = "<", right = ">", dx = 6, scale = 1.0 }
 cursor = { dx = 4, dy = 0, w = 40, h = 46 }
 # the band under the cards: the focused place's figure on its pedestal (`models` slots, the last ones, standing at
 # `figure`, dark while locked), its name, its text (cut by words as the shelf's band: `width` px from `x`, runs of at
-# most `box` px at scale 1, `lines` lines), its progress and bar, what it gives (`rewards`: the label, then a grid of
-# `columns` cells `cell_w` x `cell_h`, each an `icon` px picture centred in it (an item's own icon: the texture named
-# like the item in `atlas`, the game's item icon sheet) and its amount centred `amount.dy` px under the icon's top)
+# most `box` px at scale 1, `lines` lines), its progress and bar
 # and the day it was earned. `grade = { x, y, scale }` would
 # add the grade letter. `settle_frames`: the frames the focused place rests before the band's figure follows it (0: at
 # once; the panel's cells keep their bodies, only the band's pedestal and figure are swapped)
-info = { x = 60, y = 730, w = 1800, h = 300, priority = 453, models = 2, settle_frames = 0, figure = { x = 200, floor_y = 985 }, title = { x = 360, y = 765, scale = 1.2 }, description = { x = 360, y = 830, scale = 0.8, width = 820, box = 560, line = 30, lines = 3 }, progress = { x = 360, y = 940, scale = 0.8 }, bar = { x = 360, y = 975, w = 760, h = 12 }, rewards = { x = 1260, y = 770, label = { scale = 0.8, dy = 40 }, columns = 4, cell_w = 120, cell_h = 110, icon = 64, amount = { dy = 84, scale = 0.7 }, atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx" }, earned_on = { x = 1260, y = 960, scale = 0.8 } }
+info = { x = 60, y = 730, w = 1800, h = 300, priority = 453, models = 2, settle_frames = 0, figure = { x = 200, floor_y = 985 }, title = { x = 360, y = 765, scale = 1.2 }, description = { x = 360, y = 830, scale = 0.8, width = 820, box = 560, line = 30, lines = 3 }, progress = { x = 360, y = 940, scale = 0.8 }, bar = { x = 360, y = 975, w = 760, h = 12 }, earned_on = { x = 1260, y = 960, scale = 0.8 } }
 # a place with an `action` (the achievements: rewards a save scan earned, waiting for a claim; pose-row.md §3.3):
 # Accept runs it and the guide's Accept shows its label, the header's `action_all` puts Y on the guide; its cell's
 # border is art `action_border` and its name plate art `action_plate` with the action's mark (dark) in place of its
-# name; the band shows the mark on a plate (`badge`: x, y, w, h px, the text's scale), right of the rewards' label;
+# name; the band shows the mark on a plate (`badge`: x, y, w, h px, the text's scale), at its right;
 # `sound`: the retail sound played once it ran (sy0080, the sound of the gacha's best card)
 action = { sound = "sy0080", badge = { x = 1500, y = 750, w = 300, h = 40, scale = 0.7 } }
 
@@ -8837,11 +9228,11 @@ ops = [{ op = "saturate", factor = 0.0 }, { op = "dim", opacity = 0.3 }]
 # Defaults of the team engine; every mod's defaults/team.toml is merged in load order (a later mod overrides a key).
 
 [defaults.team.free_match]
-# Game cloned by a `free_match` appearance that names no `template_game`.
+# Game cloned by a `free_match` appearance that names no `game`.
 template_game = "VR.Match.Young_Inazuma"
 
 [defaults.team.chain]
-# Game cloned by every node game of a [[VRFW.Chain]] that names no `template_game`.
+# Game cloned by every node game of a VRFW.Chain that names no `game`.
 template_game = "VR.Match.Young_Inazuma"
 direction_tolerance_degrees = 67.5
 # The layout rules of a chain board (VRFW chain-board.md section 1, owner 2026-11-24 / 2026-11-25); a violation fails the
@@ -8855,7 +9246,7 @@ max_reward_ratio = 1.0
 # The most rewards on one road between two matches (or the start and a match), locks counted as part of the road (the
 # retail 3DS boards: 2, every time through two linked chests, which the rule above forbids; 1 on every other board).
 max_rewards_in_a_row = 1
-# A board may have a tile whose only link is the start (a chain's `AllowStartDeadEnds` wins; owner 2026-11-24: never).
+# A board may have a tile whose only link is the start (owner 2026-11-24: never).
 allow_start_dead_ends = false
 # A match tile may have one link only, a rival leading to no next tile, reward or lock (owner 2026-11-25: never).
 allow_dead_end_matches = false
@@ -8876,7 +9267,7 @@ max_chests_per_match = 1
 # adds nothing to the road: keep one).
 allow_duplicate_locks = false
 # Where locks stand (owner 2026-12-01): a pass lock (`Item`) only opens a road, next to the start or a fork, never before
-# a road's last chest; a rank lock (`PreviousRank`, or any other requirement earned in play) only guards a road's last
+# a road's last chest; a rank lock (`needs.previous_rank`, or any other requirement earned in play) only guards a road's last
 # chest, never a match, a fork or a road's start.
 pass_locks_at_road_starts_only = true
 rank_locks_before_final_chests_only = true

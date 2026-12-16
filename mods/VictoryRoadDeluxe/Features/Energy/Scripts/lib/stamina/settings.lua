@@ -8,12 +8,9 @@ local setting = VRFW.settings.of_type
 local function stamina()
   return {
     miximax_multiplier = setting("stamina.miximax_stamina_multiplier", "number"),
-    armour_multiplier = setting("stamina.armour_stamina_multiplier", "number"),
-    miximax_armour_multiplier = setting("stamina.miximax_armour_stamina_multiplier", "number"),
     awakening_multiplier = setting("stamina.awakening_stamina_multiplier", "number"),
     miximax_untimed = setting("stamina.miximax_untimed", "boolean"),
     free_start_aura_types = VRFW.aura_types(setting("stamina.free_start_aura_types", "table")),
-    free_while_out = setting("stamina.stamina_free_while_out", "boolean"),
     end_stamina_factor = setting("stamina.end_stamina_factor", "number"),
     end_stat_factor = setting("stamina.end_stat_factor", "number"),
     end_armour_multiplier = setting("stamina.end_armour_multiplier", "number"),

@@ -5,7 +5,9 @@
 # ../../points_hud_geometry.toml [frame] and [thin_bar]) and VictoryRoadDeluxe.points_pools (PEG / SP); a player missing from a feed has
 # no bar, so a switched-off part leaves the retail HUD. The bubble bars are the aura buff row's thin bars, each with its resource
 # icon (PE, PEG or SP tag, as tall as the bar) on its left, icon column and bars centred under the bubble; the aura
-# duel's facing bars keep their tags. Layers: mods/VictoryRoadDeluxe/Features/MatchResources/Menus/points_hud.toml;
+# duel's facing bars keep their tags. The bubble bars follow the bubble's open and close by the game (library
+# FollowCarrier): the match HUD's hide for a cut-in or a scene takes them away until the bubble opens again.
+# Layers: mods/VictoryRoadDeluxe/Features/MatchResources/Menus/points_hud.toml;
 # geometry and looks: ../../points_hud_geometry.toml.
 name = "victoryroaddeluxe_points_hud"
 mod = "VictoryRoadDeluxe"

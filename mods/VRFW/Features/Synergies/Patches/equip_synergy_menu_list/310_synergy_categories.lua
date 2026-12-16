@@ -9,8 +9,8 @@ if VRFW.host.stem() ~= nil and VRFW.synergy.categories == nil then
   local ID = "VRFW.synergy_categories"
   local LIST = VRFW.menu_keys.SYNERGY_LIST
   local TAB = VRFW.menu_keys.LIST_TAB_ITEM -- one instance per category tab
-  local TAB_ATTACH, TAB_TITLE = 1887158505, 3029561990   -- cmn06_01_list_tab_attach / _text_list_tab01
-  local NAME_ON, NAME_OFF = 931545948, 3705682548        -- _text_list01_on / _text_list01_off
+  local TAB_ATTACH, TAB_TITLE = VRFW.name_ids.cmn06_01_list_tab_attach, VRFW.name_ids._text_list_tab01
+  local NAME_ON, NAME_OFF = VRFW.name_ids._text_list01_on, VRFW.name_ids._text_list01_off
   local PLATE_SLOT = 0xAF69D229            -- texture slot synergy_icon_base01
   local SPRITE = VRFW.commands.SET_SPRITE
   local ITEM_OF_INV = VRFW.commands.ITEM_OF_INVENTORY

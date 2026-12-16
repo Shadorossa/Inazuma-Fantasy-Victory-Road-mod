@@ -1,0 +1,43 @@
+type = "VRFW.Hissatsu"
+# Crimson Sword (owner 2026-12-15, Sarah Blossom's move): Odin Sword (whs01070) with red magic circles. Its numbers
+# (power, TP, recast, growth) and its element (mountain) are Odin Sword's; the golden sword, the runes' shapes, the
+# cameras and the sounds too.
+
+[[add]]
+id = "Crimson_Sword"
+series = "VR.Series.IE3"
+base = "VR.Technique.Odin_Sword"
+growth_type = "plus_y"
+manual = true
+name = {
+  en = "Crimson Sword",
+  es = "Espada carmesí",
+  fr = "Épée cramoisie",
+  de = "Karmesinschwert",
+  it = "Spada Cremisi",
+  pt = "Espada Carmesim",
+  ja = "クリムゾンソード",
+  zh_hans = "绯红之剑",
+  zh_hant = "緋紅之劍",
+}
+description = {
+  en = "Draw a blood-red magic circle and\nlet its sword run the goal through.",
+  es = "Traza un círculo mágico rojo sangre\ny deja que su espada atraviese la portería.",
+  fr = "Trace un cercle magique rouge sang\net laisse son épée transpercer le but.",
+  de = "Zieh einen blutroten Bannkreis und\nlass sein Schwert das Tor durchbohren.",
+  it = "Traccia un cerchio magico rosso sangue\ne lascia che la sua spada trafigga la porta.",
+  pt = "Trace um círculo mágico vermelho-sangue\ne deixe a espada dele atravessar o gol.",
+  ja = "真紅の魔法陣を描き\n現れた剣でゴールを貫く！",
+  zh_hans = "画出血红的魔法阵，\n以其中现身之剑贯穿球门。",
+  zh_hant = "畫出血紅的魔法陣，\n以其中現身之劍貫穿球門。",
+}
+
+# The effect object ev60010700. ev60010700_22 is the gold ramp every circle, ring and rune of the cut-in takes, and
+# nothing else does: in red, they all turn red. Their second layers carry a green and blue tint in the vertices, which
+# would darken the red: it turns red too.
+[add.effect]
+telop = "crimson_sword"
+
+[add.effect.colors]
+ev60010700_22 = { hue = 352.0, saturation = 1.15 }
+tints = { hue = 352.0, pieces = ["mesh:_130_10_light", "mesh:_200_20_d1", "mesh:_210_20_d2", "mesh:_240_20_i1", "mesh:_260_20_n1", "mesh:_280_20_o1", "mesh:_290_20_o2", "mesh:_320_20_r1", "mesh:_340_20_s1", "mesh:_360_20_w1", "mesh:_380_21_ring", "mesh:_380_21_upper_b", "mesh:_510_60_ring1", "mesh:_520_60_rune", "mesh:_720_61_ring1", "mesh:_730_61_rune", "mesh:_760_62_ring1", "mesh:_770_62_rune"] }

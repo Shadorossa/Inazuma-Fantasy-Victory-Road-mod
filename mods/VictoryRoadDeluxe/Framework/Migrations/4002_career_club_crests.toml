@@ -1,0 +1,26 @@
+type = "VRFW.Framework.Migration"
+# The crest the player gave his career's club, for the crests migration 4001 joined and the one of the gate after IE1
+# (InazumaFantasy's migration 5). The careers are the player's and not a slot's, so it is a migration of its own phase.
+number = 4002
+id = "VictoryRoadDeluxe.career_club_crests"
+description = "A career's club wears the crest that stays of the ones with the same drawing"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{saves}/global/VictoryRoadDeluxe/Modes/CareerMode/career_*.json"]
+pairs = [
+  ["em976422", "em970261"],  # Masked Men
+  ["em976107", "em972952"], ["em979272", "em972952"],  # Strange Guys
+  ["em975068", "em977599"], ["em977810", "em977599"], ["em977928", "em977599"], ["em973605", "em977599"], ["em971782", "em977599"],  # Benchers
+  ["em978764", "em979503"],  # Team Inazuma
+  ["em978788", "em972615"],  # National Youth
+  ["em978862", "em975825"],  # The Eyeshadows
+  ["em974867", "em970134"],  # The Middlers
+  ["em976541", "em970236"],  # Supreme Guards
+  ["em971061", "em973663"],  # The Infashionables
+  ["em972866", "em970808"],  # The Bobcats
+  ["em976182", "em979834"],  # On Your Headers
+  ["em020002", "em020033"],  # Genesis: the game's own two
+  ["em977681", "em986008"],  # the gate after IE1
+]

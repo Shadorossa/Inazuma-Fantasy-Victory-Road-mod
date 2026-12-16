@@ -64,7 +64,7 @@ effects = { technique_power = "+20%", chance = "25%" }
 [[add]]
 id = "te_whd00530"
 technique = "VR.Technique.Perfect_Tower"
-effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { ahead = 2 } } }
 
 # Megaterremoto (whd00200)
 [[add]]
@@ -148,12 +148,12 @@ effects = { technique_power = "+12%", if = { partners = 1 } }
 [[add]]
 id = "te_whd00400"
 technique = "VR.Technique.No_Escape"
-effects = { technique_power = "+12%", if = { score = "winning_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { ahead = 2 } } }
 
 [[add]]
 id = "te_whd00900"
 technique = ["VR.Technique.Mystic_Mist", "VR.Technique.Mystic_Mist_Miximax"]
-effects = { technique_power = "+12%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+12%", if = { goals = { behind = 2 } } }
 
 [[add]]
 id = "te_whd00050"
@@ -183,7 +183,7 @@ effects = { technique_power = "+12%", if = { half = 1, score = "drawing" } }
 [[add]]
 id = "te_whd00770"
 technique = "VR.Technique.Thiefs_Eye"
-effects = { technique_power = "+15%", if = { score = "losing_by_2" } }
+effects = { technique_power = "+15%", if = { goals = { behind = 2 } } }
 
 # Zona de seguridad (whd00440)
 [[add]]
@@ -587,13 +587,13 @@ effects = { tension_cost = "-20%", if = { half = 2, third = "last" } }
 [[add]]
 id = "te_whd01520"
 technique = "VR.Technique.Easter_Island_Header"
-effects = { tension_cost = "-20%", if = { score = "winning_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { ahead = 2 } } }
 
 # Superpeonza (whd00320)
 [[add]]
 id = "te_whd00320"
 technique = "VR.Technique.Supreme_Spin"
-effects = { tension_cost = "-20%", if = { score = "losing_by_2" } }
+effects = { tension_cost = "-20%", if = { goals = { behind = 2 } } }
 
 # Coleccionista de cartas (whd00760)
 [[add]]

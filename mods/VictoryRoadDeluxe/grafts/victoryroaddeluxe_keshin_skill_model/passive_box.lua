@@ -163,13 +163,13 @@ do
   end
 
   --- Sets on text node `node` of `layer` the first style of `styles` (retail font_style names) in which `text` is at
-  --- most `width` px wide (CMND_GET_MENU_TEXT_RECT_SIZE), else the last; returns that style and the text's width.
+  --- most `width` px wide (VRFW.text_fold.measure), else the last; returns that style and the text's width.
   function B.fit_style(layer, node, text, width, styles)
     local style, wide
     for _, name in ipairs(styles) do
       style = name
       menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(name))
-      wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, text)))
+      wide = VRFW.text_fold.measure(layer, 0, node, text)
       if wide ~= nil and wide <= width then
         break
       end
@@ -194,9 +194,9 @@ do
   --- style (answered false); with `spec.send` the lines go to spec.send(text) instead of CMND_SET_MENU_TEXT_STRING (a
   --- command hook passing them on to the game).
   function B.set_lines(layer, node, text, spec)
-    -- the drawn width of `line` in the node's current style (CMND_GET_MENU_TEXT_RECT_SIZE)
+    -- the drawn width of `line` in the node's current style (VRFW.text_fold.measure)
     local function width(line)
-      return tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, line))) or 0
+      return VRFW.text_fold.measure(layer, 0, node, line) or 0
     end
     local function fits(line)
       return width(line) < spec.width

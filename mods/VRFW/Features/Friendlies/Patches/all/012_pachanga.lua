@@ -22,6 +22,10 @@ do
     logger = logger or VRFW.logger.new("EVT pachanga")
     logger(...)
   end
+  -- retail commands whose names are not known
+  local MENU_FADE = 3366565849           -- (on, fade menu): covers or uncovers the screen with a fade menu
+  local MENU_FADE_RUNNING = 316436678    -- () -> whether that fade still runs
+
   local function wait(f, frames)
     for _ = 1, frames do
       if f() then
@@ -42,7 +46,7 @@ do
     if type(set) ~= "number" or set < 2 or set > 12 then
       return nil
     end
-    local code = funcLuaCommand(1538643580, set, 1, false) -- retail member check of the 5v5 team
+    local code = funcLuaCommand(VRFW.commands.TEAM_MEMBER_CHECK, set, 1, false) -- retail member check of the 5v5 team
     if type(code) == "number" and code > 0 and code < 11 then
       return nil
     end
@@ -91,22 +95,22 @@ do
       if b == 1 then
         funcLuaCommand(VRFW.commands.FADE, 1, a)
         coroutine.yield()
-        wait(function() return funcLuaCommand(2259183189) end, c)
+        wait(function() return funcLuaCommand(VRFW.commands.FADE_DONE) end, c)
       else
         funcLuaCommand(VRFW.commands.FADE, 0, a)
       end
     elseif op == O.FADE_ENCOUNTER then
       if b == 1 then
-        pcall(funcLuaCommand, 3366565849, true, P.FADE_ENCOUNT)
+        pcall(funcLuaCommand, MENU_FADE, true, P.FADE_ENCOUNT)
         if a > 0 then
           wait(function()
-            local ok, busy = pcall(funcLuaCommand, 316436678 --[[menu fade running]])
+            local ok, busy = pcall(funcLuaCommand, MENU_FADE_RUNNING)
             return not ok or busy ~= true
           end, a)
         end
       else
-        pcall(funcLuaCommand, 3366565849, false, P.FADE_ENCOUNT)
-        local okf, black = pcall(funcLuaCommand, 2259183189)
+        pcall(funcLuaCommand, MENU_FADE, false, P.FADE_ENCOUNT)
+        local okf, black = pcall(funcLuaCommand, VRFW.commands.FADE_DONE)
         if okf and black then
           pcall(funcLuaCommand, VRFW.commands.FADE, 0, 0.3)
         end
@@ -120,7 +124,7 @@ do
     elseif op == O.PRE_MATCH then
       VRFW.host.command(VRFW.commands.SET_PRE_MATCH_SOCCER_GAME_ID, a)
     elseif op == O.DIFFICULTY then
-      VRFW.host.command(1104380539 --[[difficulty helper]], a)
+      VRFW.host.command(VRFW.commands.DIFFICULTY_HELPER, a)
     elseif op == O.RESERVE then
       if b == 0 and P.home_open then
         local home, team = P.home_stadium()
@@ -134,11 +138,11 @@ do
       P.log("reserve", a, b, c, tostring(ok), tostring(r))
       return ok and r ~= false and r ~= nil
     elseif op == O.KEY then
-      if funcLuaCommand(2947612279, a) then
-        funcLuaCommand(3363400568, a)
+      if funcLuaCommand(VRFW.commands.PARAM_HAS, a) then
+        funcLuaCommand(VRFW.commands.PARAM_DELETE, a)
       end
       if b ~= 0 then
-        funcLuaCommand(3860611758, a, 0, b, 1)
+        funcLuaCommand(VRFW.commands.PARAM_SET, a, 0, b, 1)
       end
     elseif op == O.CLOSE then
       funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, a)
@@ -150,15 +154,15 @@ do
       end
       return n < b
     elseif op == O.WAIT_SETTLED then
-      wait(function() return funcLuaMenuCommand(3050482496) ~= false end, a)
-      wait(function() return not funcLuaCommand(2736534827 --[[fade busy]]) end, a)
+      wait(function() return funcLuaMenuCommand(VRFW.commands.MENUS_SETTLED) ~= false end, a)
+      wait(function() return not funcLuaCommand(VRFW.commands.FADE_BUSY) end, a)
     elseif op == O.TOP_WAIT then
-      funcLuaCommand(769636339, a)
+      funcLuaCommand(VRFW.commands.SCENE_END_WAIT, a)
     elseif op == O.WATCHDOG then
       for _ = 1, a do
         coroutine.yield()
       end
-      return not funcLuaCommand(2947612279, b)
+      return not funcLuaCommand(VRFW.commands.PARAM_HAS, b)
     end
     return true
   end
@@ -204,7 +208,7 @@ do
     local rival = ctx.rival
     if rival == nil and (ctx.game or 0) ~= 0 then
       local d = ctx.difficulty or 0
-      local okT, team = VRFW.host.command(2204933160 --[[game row's rival team]], ctx.game, d ~= 0 and d or 1)
+      local okT, team = VRFW.host.command(VRFW.commands.GAME_RIVAL_TEAM, ctx.game, d ~= 0 and d or 1)
       if okT == true and type(team) == "number" then
         rival = team
       end

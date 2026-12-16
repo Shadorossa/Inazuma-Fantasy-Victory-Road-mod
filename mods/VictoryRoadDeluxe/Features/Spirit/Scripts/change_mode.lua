@@ -102,7 +102,8 @@ end
 -- The store key of base card `base`: its card id; nil for a card without one.
 local function key(base) return Keys.of(u32(base)) end
 
-local function held(base, slot) return VictoryRoadDeluxe.PartnerLock.Held(SYSTEM, base, slot) end
+-- a change pair names no set: it holds while what the base wears holds the carrier
+local function held(base, slot) return VictoryRoadDeluxe.PartnerLock.Held(SYSTEM, base, nil, slot) end
 
 -- every { partner, base } of the store of save slot `slot` (the active one when nil) whose two cards are in the bank,
 -- at the handles they hold now
@@ -160,42 +161,29 @@ local function save()
   return true
 end
 
--- partner card -> base of every stored miximax
-local function miximax_cards()
-  local out = {}
-  local ok, s = pcall(VRFW.miximax.call, { op = "store" })
-  local st = ok and type(s) == "table" and type(s[2]) == "table" and s[2] or nil
-  for _, f in ipairs(st and st.fusions or {}) do
-    local p, b = u32(f.partner_hdl), u32(f.base_hdl)
-    if p ~= 0 then out[p] = b end
-  end
-  return out
-end
-
--- What a refusal check reads once: the held change pairs and the stored miximax cards.
-local function refusal_context()
+-- What a refusal check reads once: the held change pairs, and whether the set the base wears holds a miximax (its Mix
+-- slot is the miximax's: a change there would take its place). A miximax belongs to a set (owner 2026-12-15): a card
+-- one of whose other sets is in a miximax, as its base or its partner, is never refused for it.
+local function refusal_context(base)
   local stored = {}
   for _, p in ipairs(pairs_list()) do
     if held(p[2]) then stored[#stored + 1] = { base = p[2], partner = p[1] } end
   end
-  return { stored = stored, miximax = miximax_cards() }
+  local mx_partner = VictoryRoadDeluxe.Miximax.Get(base)
+  return { stored = stored, base_in_miximax = u32(mx_partner) ~= 0 }
 end
 
--- 0 when the pair check `code` (Pairing.Check) passed and neither card is held by a miximax, else the refusal code
-local function refusal_after_check(code, base, partner, ctx)
+-- 0 when the pair check `code` (Pairing.Check) passed and the set the base wears holds no miximax, else the refusal code
+local function refusal_after_check(code, ctx)
   if code ~= 0 then return PAIR_CHECK_OFFSET + code end
-  local mx = ctx.miximax
-  if (mx[base] and VictoryRoadDeluxe.PartnerLock.Held("miximax", mx[base]))
-    or (mx[partner] and VictoryRoadDeluxe.PartnerLock.Held("miximax", mx[partner])) then
-    return CODE.miximax_card
-  end
+  if ctx.base_in_miximax then return CODE.miximax_card end
   return CODE.ok
 end
 
 -- 0 when `partner` may become `base`'s change, else the refusal code
 local function refusal(base, partner, ctx)
-  ctx = ctx or refusal_context()
-  return refusal_after_check(VictoryRoadDeluxe.Pairing.Check(SYSTEM, base, partner, ctx.stored), base, partner, ctx)
+  ctx = ctx or refusal_context(base)
+  return refusal_after_check(VictoryRoadDeluxe.Pairing.Check(SYSTEM, base, partner, ctx.stored), ctx)
 end
 
 --- () -> cooldown seconds, the create row id, the carrier id.
@@ -207,15 +195,23 @@ end
 --- card per character): code 0 when some card is allowed, else CODE.no_partner.
 function Change.Candidates(b)
   local base = u32(b)
-  local ctx = refusal_context()
+  local ctx = refusal_context(base)
   -- the base, the rules and the stored pairs read once (one Pairing.Checker); each partner is the club index's row (no
   -- game read per partner)
+  local refusals = VictoryRoadDeluxe.Pairing.Refusals(SYSTEM)
   local check = VictoryRoadDeluxe.Pairing.Checker(VictoryRoadDeluxe.Pairing.Rules(SYSTEM), VictoryRoadDeluxe.Pairing.Card(base),
     ctx.stored)
   local view = VictoryRoadDeluxe.Pairing.CandidateRows(SYSTEM, base, function(p)
-    return refusal_after_check(check(p), base, p.hdl, ctx) == 0
+    -- a change pair names no set: the partner's own card (set 0) is checked
+    local answer, other = check(p, 0)
+    if refusal_after_check(answer, ctx) == CODE.ok then return true end
+    -- a refusal of the base himself (the same for every card) needs no sentence: no card is left to pick
+    if VictoryRoadDeluxe.Pairing.RefusesPartner(answer) then
+      refusals.add_check(answer, p.hdl, other)
+    end
+    return false
   end)
-  local n, allowed, refused = VictoryRoadDeluxe.Pairing.Pick(view)
+  local n, allowed, refused = VictoryRoadDeluxe.Pairing.Pick(SYSTEM, base, view, refusals)
   return n > 0 and CODE.ok or CODE.no_partner, n, allowed, refused
 end
 

@@ -651,7 +651,7 @@ if VRFW.footer_prompts == nil then
       d.ready = true
       funcLuaMenuCommand(VRFW.commands.SET_DRAW_PRIORITY, L, 0, F.HOLD.PRIORITY, true)
       funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_SCALE, L, F.HOLD.RING_SCALE, F.HOLD.RING_SCALE, 1, 0)
-      funcLuaMenuCommand(541357333 --[[rate init]], L, F.HOLD.RING_RATE, 0, 0)
+      funcLuaMenuCommand(VRFW.commands.GROUP_RESET, L, F.HOLD.RING_RATE, 0, 0)
     end
     if not d.glyph_set then
       -- read at every hold, so the glyph follows the device in use
@@ -670,7 +670,7 @@ if VRFW.footer_prompts == nil then
       return true
     end
     funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L, x, y, 0, 0)
-    funcLuaMenuCommand(1595998683 --[[CMND_SET_RATE]], L, F.HOLD.RING_RATE, 0, math.max(0, math.min(1, progress)), 0)
+    funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L, F.HOLD.RING_RATE, 0, math.max(0, math.min(1, progress)), 0)
     funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L, 0, true)
     return true
   end
@@ -684,7 +684,7 @@ if VRFW.footer_prompts == nil then
     d.glyph_set = false
     local L = d.ring
     if funcLuaMenuCommand(VRFW.commands.IS_EXIST_LAYER, L) == true and funcLuaMenuCommand(VRFW.commands.IS_OPEN_LAYER, L, 0) == true then
-      funcLuaMenuCommand(1595998683, L, F.HOLD.RING_RATE, 0, 0, 0)
+      funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L, F.HOLD.RING_RATE, 0, 0, 0)
       funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L, 0, false)
     end
   end

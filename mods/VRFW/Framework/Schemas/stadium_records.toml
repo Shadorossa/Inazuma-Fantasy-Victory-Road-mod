@@ -24,3 +24,20 @@ picture = { type = "string", doc = "the picture (default img_room_<map>)" }
 order = { type = "int", min = 0, max = 255, default = 200, doc = "the row's place in the list (lower first)" }
 unlock_item = { type = "string", ref = "item", doc = "optional: the row shows only while the save owns this item (a mod item name, <mod>.<name>, a game key or 0x…)" }
 cells = { type = "table", doc = "optional raw cells c0-c5" }
+
+[add.entry.OwnStadium]
+file_root = true
+label = { en = "Stadiums with their own map", es = "Estadios con mapa propio" }
+doc = { en = "A stadium in its own folder, with its map and its pictures: what it is made of, at the top of its file.", es = "Un estadio en su propia carpeta, con su mapa y sus imágenes: de qué está hecho, al principio de su fichero." }
+map = { type = "string", ref = "map", doc = "the map code, as its model files have it: s92g001" }
+name = { type = "text", doc = "its name, in each language or one for all" }
+ambience_from = { type = "string", ref = "map", doc = "the stadium whose light and sky it takes" }
+layout_from = { type = "string", ref = "map", doc = "the stadium whose pitch layout and minimap it takes" }
+light_set = { type = "string", doc = "another light set for its ambience: light_s09g001_g1" }
+light_rotation = { type = "number", doc = "where its light comes from, in degrees round the pitch" }
+effects_from = { type = "string", ref = "map", doc = "the map whose effects it takes" }
+effects = { type = "records", fields = { joint = { type = "string", required = true, doc = "the point of the ground: eff01_001" }, effect = { type = "string", required = true, doc = "the effect: ega9040g" } }, doc = "effects on points of its ground" }
+based_on = { type = "string", doc = "the folder of another stadium beside it: the files of its map this one does not have are taken from there" }
+ticket = { type = "table", fields = { icon_from = { type = "string", ref = "item", doc = "the item whose icon it takes" } }, doc = "the item that unlocks it, named after the folder" }
+order = { type = "int", min = 0, max = 255, default = 200, doc = "its place in the list (lower first)" }
+picture = { type = "string", doc = "its picture in the list (left out: img_room_<map>)" }

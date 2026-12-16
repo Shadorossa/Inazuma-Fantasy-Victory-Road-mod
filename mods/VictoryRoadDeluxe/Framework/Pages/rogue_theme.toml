@@ -1,0 +1,189 @@
+# The form of a themed phase of INAROGUE: its rules, its map and its boss.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.PhaseTheme"
+
+[add.field.name]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field.description]
+label = {
+  en = "Description",
+  es = "Descripción",
+}
+help = {
+  en = "{1}, {2}... are the amounts of «What changes».",
+  es = "{1}, {2}... son las cantidades de «Qué cambia».",
+}
+
+[add.field.weight]
+label = {
+  en = "How often it comes out",
+  es = "Con qué frecuencia sale",
+}
+help = {
+  en = "Against the others. 0: never.",
+  es = "Frente a los demás. 0: nunca.",
+}
+
+[add.field.from_phase]
+label = {
+  en = "From phase",
+  es = "Desde la fase",
+}
+
+[add.field.no_moves]
+label = {
+  en = "No special moves",
+  es = "Sin supertécnicas",
+}
+help = {
+  en = "Your team cannot use any.",
+  es = "Tu equipo no puede usar ninguna.",
+}
+
+[add.field.only_moves]
+label = {
+  en = "Only these special moves",
+  es = "Solo estas supertécnicas",
+}
+
+[add.field."only_moves.element"]
+label = {
+  en = "Element",
+  es = "Elemento",
+}
+[add.field."only_moves.element".value_labels]
+fire = {
+  en = "Fire",
+  es = "Fuego",
+}
+wind = {
+  en = "Wind",
+  es = "Viento",
+}
+mountain = {
+  en = "Mountain",
+  es = "Montaña",
+}
+forest = {
+  en = "Forest",
+  es = "Bosque",
+}
+
+[add.field."only_moves.category"]
+label = {
+  en = "Kind",
+  es = "Tipo",
+}
+[add.field."only_moves.category".value_labels]
+shoot = {
+  en = "Shot",
+  es = "Tiro",
+}
+dribble = {
+  en = "Offence",
+  es = "Regate",
+}
+block = {
+  en = "Defence",
+  es = "Bloqueo",
+}
+catch = {
+  en = "Goalkeeper",
+  es = "Parada",
+}
+
+[add.field.golden_goal]
+label = {
+  en = "Golden goal",
+  es = "Gol de oro",
+}
+help = {
+  en = "The first goal ends the match.",
+  es = "El primer gol acaba el partido.",
+}
+
+[add.field.items_max]
+label = {
+  en = "Items that act",
+  es = "Objetos que actúan",
+}
+help = {
+  en = "Only the first ones. Empty: all.",
+  es = "Solo los primeros. Vacío: todos.",
+}
+
+[add.field.effects]
+label = {
+  en = "What changes",
+  es = "Qué cambia",
+}
+help = {
+  en = "With the words of an item: levels of the rivals, stats, coins...",
+  es = "Con las palabras de un objeto: niveles de los rivales, estadísticas, monedas...",
+}
+
+[add.field.prize]
+label = {
+  en = "Prize (event id)",
+  es = "Premio (id del evento)",
+}
+help = {
+  en = "The event of Rogue/events.toml that opens when its boss is beaten.",
+  es = "El evento de Rogue/events.toml que se abre al vencer a su jefe.",
+}
+
+[add.field.boss]
+label = {
+  en = "Its boss (id)",
+  es = "Su jefe (id)",
+}
+help = {
+  en = "A special boss of Rogue/bosses.toml.",
+  es = "Un jefe especial de Rogue/bosses.toml.",
+}
+
+[add.field.length]
+label = {
+  en = "Map: columns",
+  es = "Mapa: columnas",
+}
+help = {
+  en = "Together with the next one. Empty: the usual size.",
+  es = "Junto con el siguiente. Vacío: el tamaño de siempre.",
+}
+
+[add.field.width]
+label = {
+  en = "Map: nodes in a column",
+  es = "Mapa: casillas por columna",
+}
+
+[add.field.more_spaces]
+label = {
+  en = "More special spaces",
+  es = "Casillas especiales de más",
+}
+
+[add.field.space_times]
+label = {
+  en = "Spaces that come more or less",
+  es = "Casillas que salen más o menos",
+}
+
+[add.field."space_times.space"]
+label = {
+  en = "Space (id)",
+  es = "Casilla (id)",
+}
+
+[add.field."space_times.times"]
+label = {
+  en = "Times as often",
+  es = "Veces más a menudo",
+}

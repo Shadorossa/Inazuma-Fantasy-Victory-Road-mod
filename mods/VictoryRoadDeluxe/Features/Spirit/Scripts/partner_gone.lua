@@ -153,7 +153,7 @@ function Gone.Queue(key)
 end
 
 --- Queues the one notice of moves taken off because their mod is gone (Gone.Queue of the skill board's text): the
---- skill board, the player builds and the Spirit slots queue it here.
+--- skill board and the player builds queue it here.
 function Gone.QueueMovesRemoved()
   return Gone.Queue(MOVES_REMOVED_TEXT)
 end

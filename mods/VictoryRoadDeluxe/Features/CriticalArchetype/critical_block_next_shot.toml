@@ -6,42 +6,14 @@ read_order = "Critical"
 # the team rate cap of «Crítico» (critical_build.toml, critical_team_rate) and its rank 4 level (options.toml
 # [config.critical] levels): one shot gets what a full rate build gives. The bonus is spent by the shot whose critical
 # roll took it; one bonus per team however many carry it (unique_group).
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "Critical_Block_Next_Shot"
-blocks = ["critical_block_next_shot_team_crit", "critical_block_next_shot_on_block", "critical_block_next_shot_rate", "critical_block_next_shot_spent"]
+# the critical roll of his team's next shot spends the bonus, after that roll took it
+effects = { critical_rate = { value = "+1%", kind = "shot" }, on = { event = "VR.Event.Critical", by = "team", kind = "block" }, to = "team", until = { event = "VR.Event.Critical_Check", kind = "shot" } }
 carried_by = ["victoryroaddeluxe_critical_block_next_shot"]
 game_value = true
 unique_group = "critical_block_next_shot"
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# a critical hit of anyone of his team...
-[[add.embed.VRFW.Trigger]]
-id = "critical_block_next_shot_team_crit"
-on = "VR.Event.Critical"
-by = "team"
-
-# ...with a block move (block and shoot block): the bonus is on (one stack, the default most)
-[[add.embed.VRFW.MoveKind]]
-id = "critical_block_next_shot_on_block"
-kinds = ["block"]
-
-# the critical chance of his team's shots × (1 + 1 % per point of the game passive's value)
-[[add.embed.VRFW.CriticalRate]]
-id = "critical_block_next_shot_rate"
-percent = 1
-kinds = ["shoot"]
-target = "team"
-
-# the critical roll of a shot of his team: the bonus is spent, after that roll took it
-[[add.embed.VRFW.Reset]]
-id = "critical_block_next_shot_spent"
-on = "VR.Event.Critical_Check"
-kinds = ["shoot"]
-after_effects = true
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]

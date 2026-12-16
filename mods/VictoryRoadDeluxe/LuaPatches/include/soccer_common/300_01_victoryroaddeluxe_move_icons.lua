@@ -125,8 +125,8 @@ if VictoryRoadDeluxe.move_icons.registered == nil then
 end
 
 -- Draws the detail card of a move.
-VictoryRoadDeluxe.move_icons.CARD_SUB_TEX = 2320109963
-VictoryRoadDeluxe.move_icons.CARD_TEX = 3964676290            -- #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx
+VictoryRoadDeluxe.move_icons.CARD_SUB_TEX = VRFW.crc32("#/menu/200_icon/15_icon_common/icon_common.g4tx")
+VictoryRoadDeluxe.move_icons.CARD_TEX = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx")
 VictoryRoadDeluxe.move_icons.TAG_MESH, VictoryRoadDeluxe.move_icons.TAG_PH = 1220252763, 3782926831
 VictoryRoadDeluxe.move_icons.TAG = VictoryRoadDeluxe.move_icons.TAG or {}
 VictoryRoadDeluxe.move_icons.TAG[1] = 3782926831              -- gtxt_longshoot01

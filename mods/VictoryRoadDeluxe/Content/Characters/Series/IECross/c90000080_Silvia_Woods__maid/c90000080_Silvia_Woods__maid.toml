@@ -1,0 +1,60 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Silvia Woods in the maid outfit of Inazuma Eleven Cross: the Cross head c90000080 (with the headdress) and the maid outfit of the
+# game, Meina Maiden's u11801090, which is the mesh Cross dresses her in (its u90000060). Her names and voice are Silvia's.
+# team_2: the Cross team of the player bank; team_3: her team of origin.
+# flag_38: the card she copies is a manager's; this one plays.
+[[add]]
+id = "Silvia_Woods_Maid"
+template = "VR.Character.Silvia_Woods@IE1"
+tags = ["wall", "rookie"]
+
+[add.base]
+team = "cross_raimon_belong_team"
+team_2 = "cross_belong_team"
+team_3 = "the_team_1_of_c02024740"
+
+[add.model]
+clothes = "u11801090"
+shoes = 0
+colours = { hair = "#49462E", face = "#F8C89A", iris = "#343425", skin = "#F8C89A", zones = { face = "c90000080_face.png", hair = "c90000080_hair.png" } }
+
+# stats: Silvia's of Inazuma Eleven with the look's shift (+8 control, +8 technique, -8 kick, -8 pressure)
+[add.param]
+element = "mountain"
+position = "gk"
+sub_position = "df"
+growth_pattern = "balanced"
+flag_38 = 0
+rank = 0
+stats = { kick = 155, control = 202, technique = 182, pressure = 228, physical = 242, intelligence = 205, agility = 274, stamina = 169 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Flower_Power" = 1,
+  "VR.Technique.Table_Turner" = 13,
+  "VR.Technique.Dust_Devil" = 20,
+  "VR.Technique.Capable_Hands" = 30,
+  "VR.Technique.Floral_Fiesta" = 38,
+  "VR.Technique.Mamas_Helping_Hand" = 43,
+}
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Cheer_Up"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Cheer_Up"
+
+# Warm Hospitality: each save: her tension +2 (max 3 per half)
+[add.passive]
+name = {
+  en = "Warm Hospitality",
+  es = "Cálida hospitalidad",
+  fr = "Hospitalité chaleureuse",
+  de = "Herzliche Bewirtung",
+  it = "Calda ospitalità",
+  pt = "Hospitalidade calorosa",
+  ja = "まごころのおもてなし",
+  zh_hans = "温馨款待",
+  zh_hant = "溫馨款待",
+}
+effects = { tension = "+2", on = "VR.Event.Save", stack = { max = 3, per = "half" } }

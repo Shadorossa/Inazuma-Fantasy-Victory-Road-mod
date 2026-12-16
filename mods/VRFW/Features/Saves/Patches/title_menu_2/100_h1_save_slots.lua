@@ -23,7 +23,7 @@ else
 end
 
 do
-  local TITLE_MENU, FADE, TRIES, RETRY_FRAMES = 3874253475 --[[title_menu_2]], 609722083, 3, 120
+  local TITLE_MENU, FADE, TRIES, RETRY_FRAMES = 3874253475, VRFW.commands.FADE, 3, 120
   local fwd = nil
 
   local function Log(...)

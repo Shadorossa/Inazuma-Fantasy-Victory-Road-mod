@@ -3,14 +3,14 @@
 
 RandomTeam = RandomTeam or {}
 
-local C = VRFW.teams.random
+local RandomTeams = VRFW.teams.random
 local TeamIds = VRFW.teams.ids
 local Places = VRFW.formation
 local TeamConfig = VRFW.teams.config
 local Id = VRFW.ids
 
 local floor = math.floor
-local u32, hex = C.u32, C.hex
+local u32, hex = RandomTeams.u32, RandomTeams.hex
 
 local RECORD_STRIDE = 0x50
 local REC_FIRST, REC_COUNT = 0x28, 0x2C
@@ -48,7 +48,7 @@ local RULES, POOLS, LOOKS = nil, {}, {}
 local RULE_LIST = {}
 local NEED_COLS = {}      -- chara_param columns the tiers read (name or 0-based number)
 
-local POSITION_WORD = { GK = C.POS_GK, FW = C.POS_FW, MF = C.POS_MF, DF = C.POS_DF }
+local POSITION_WORD = { GK = RandomTeams.POS_GK, FW = RandomTeams.POS_FW, MF = RandomTeams.POS_MF, DF = RandomTeams.POS_DF }
 local FILTER_KEYS = { element = true, position = true, rarity = true, series = true, appears_in = true, set = true, team = true, cards = true,
   characters = true, mod = true, gender = true, columns = true }
 local STAGE_KEYS = { stage = true, stages = true, level = true, level_spread = true, step = true, rarity_weights = true,
@@ -71,7 +71,7 @@ end
 
 local function list_of(v) return VRFW.value.list(v, {}) end
 
--- the keys of a number set (C.number_set) as a sorted list; nil for none
+-- the keys of a number set (RandomTeams.number_set) as a sorted list; nil for none
 local function keys_of(set)
   if set == nil then return nil end
   local a = {}
@@ -85,14 +85,14 @@ end
 local function compile_filter(where, f)
   unknown_keys(where, f, FILTER_KEYS)
   local out = {}
-  out.element = keys_of(C.number_set(f.element))
-  out.position = keys_of(C.number_set(f.position, function(x)
+  out.element = keys_of(RandomTeams.number_set(f.element))
+  out.position = keys_of(RandomTeams.number_set(f.position, function(x)
     if type(x) == "number" then return floor(x) end
     if type(x) == "string" then return POSITION_WORD[x:upper()] end
     return nil
   end))
-  out.rarity = keys_of(C.number_set(f.rarity))
-  out.gender = keys_of(C.number_set(f.gender))
+  out.rarity = keys_of(RandomTeams.number_set(f.rarity))
+  out.gender = keys_of(RandomTeams.number_set(f.gender))
   if f.series ~= nil then out.series = list_of(f.series) end
   if f.appears_in ~= nil then out.appears_in = list_of(f.appears_in) end
   if f.set ~= nil then
@@ -102,9 +102,9 @@ local function compile_filter(where, f)
     end
     out.set = sets
   end
-  out.team = keys_of(C.number_set(f.team, function(x) return id_of("team", x) end))
-  out.cards = keys_of(C.number_set(f.cards, function(x) return id_of("chara", x) end))
-  out.characters = keys_of(C.number_set(f.characters, function(x) return id_of("character", x) end))
+  out.team = keys_of(RandomTeams.number_set(f.team, function(x) return id_of("team", x) end))
+  out.cards = keys_of(RandomTeams.number_set(f.cards, function(x) return id_of("chara", x) end))
+  out.characters = keys_of(RandomTeams.number_set(f.characters, function(x) return id_of("character", x) end))
   if f.mod ~= nil then
     local m = {}
     for _, x in ipairs(list_of(f.mod)) do
@@ -115,7 +115,7 @@ local function compile_filter(where, f)
   if type(f.columns) == "table" then
     local cols = {}
     for col, r in pairs(f.columns) do
-      local rr = C.range(r)
+      local rr = RandomTeams.range(r)
       if rr then
         cols[tostring(col)] = rr
       else
@@ -138,11 +138,11 @@ end
 -- the strength / mix keys a rule and its stage rows share
 local function strength(src, into)
   into = into or {}
-  if src.level ~= nil then into.level = C.range(src.level) end
+  if src.level ~= nil then into.level = RandomTeams.range(src.level) end
   if src.level_spread ~= nil then into.spread = math.max(0, floor(tonumber(src.level_spread) or 0)) end
   if src.step ~= nil then into.step = math.max(0, math.min(4, floor(tonumber(src.step) or 0))) end
-  if src.rarity_weights ~= nil then into.rarity_w = C.weights(src.rarity_weights) end
-  if src.tier ~= nil then into.tier = C.range(src.tier) end
+  if src.rarity_weights ~= nil then into.rarity_w = RandomTeams.weights(src.rarity_weights) end
+  if src.tier ~= nil then into.tier = RandomTeams.range(src.tier) end
   if src.formations ~= nil then
     into.formations = {}
     for _, f in ipairs(list_of(src.formations)) do
@@ -151,7 +151,7 @@ local function strength(src, into)
     end
   end
   if src.max_same ~= nil then into.max_same = math.max(1, floor(tonumber(src.max_same) or 1)) end
-  if src.element_weights ~= nil then into.element_w = C.weights(src.element_weights) end
+  if src.element_weights ~= nil then into.element_w = RandomTeams.weights(src.element_weights) end
   if src.theme ~= nil then into.theme = theme_of(src.theme) end
   return into
 end
@@ -232,7 +232,7 @@ local function load_decls()
           if type(s) == "table" then
             unknown_keys(where .. " stage #" .. k, s, STAGE_KEYS)
             local st = strength(s)
-            st.range = C.range(s.stages) or C.range(s.stage) or { k, k }
+            st.range = RandomTeams.range(s.stages) or RandomTeams.range(s.stage) or { k, k }
             rule.stages[#rule.stages + 1] = st
           end
         end
@@ -433,7 +433,7 @@ local function pool_cards(rule)
   end
   local gk = 0
   for _, c in ipairs(out) do
-    if c.pos == C.POS_GK then gk = gk + 1 end
+    if c.pos == RandomTeams.POS_GK then gk = gk + 1 end
   end
   info(string.format("pool %s: %d card(s) (%d goalkeeper(s)) of %d", p.key, #out, gk, #cards))
   if gk == 0 then err("pool " .. p.key .. " has no goalkeeper: every rule on it fails (declaration error)") end
@@ -479,7 +479,7 @@ local function draw_look(rule, words, own)
   local lp = rule.look and LOOKS[rule.look]
   if rule.look and not lp then warn(rule.key .. ": look pool " .. rule.look .. " not declared") end
   if lp and #lp.entries > 0 then
-    local look_rng = C.rng(words, 2)
+    local look_rng = RandomTeams.rng(words, 2)
     local e = lp.entries[look_rng:below(#lp.entries) + 1]
     look.n, look.text = e.n, e.text
     if e.team then
@@ -499,7 +499,7 @@ local function draw_look(rule, words, own)
 end
 
 local function seed_words(rule, seed, node, stage)
-  local hi, lo = C.split(seed)
+  local hi, lo = RandomTeams.split(seed)
   return { hi, lo, node_id(node), rule.crc, rule.version, stage }, hi, lo
 end
 
@@ -538,7 +538,7 @@ local function build(rule_arg, seed, node, stage, slot, write)
   local st = stage_of(rule, stage)
   local nid = node_id(node)
   local words, hi, lo = seed_words(rule, seed, node, stage)
-  local rng = C.rng(words, 1)
+  local rng = RandomTeams.rng(words, 1)
   -- formation: one of the stage's / rule's that fits the slot team's starters, else the slot team's own
   local form_id, classes
   local fits = {}
@@ -571,19 +571,19 @@ local function build(rule_arg, seed, node, stage, slot, write)
   local lr = st.level or { s.own.level or 1, s.own.level or 1 }
   local level = math.max(1, rng:range(lr[1], lr[2]))
   -- roster
-  local places = C.places(classes, #s.bench, rule.bench_keeper)
-  local res, perr2 = C.pick({ pool = pool, places = places, unique = rule.unique, rarity_w = st.rarity_w,
+  local places = RandomTeams.places(classes, #s.bench, rule.bench_keeper)
+  local res, perr2 = RandomTeams.pick({ pool = pool, places = places, unique = rule.unique, rarity_w = st.rarity_w,
     tier_col = rule.tier_col, tier = st.tier, element_w = st.element_w, max_same = st.max_same, theme = st.theme,
     rng = rng })
   if not res then
     -- no card fits the stage: the pool without its rarity / tier / element weights, then every playable card
     warn(string.format("%s stage %d: %s: drawn without the stage's weights", rule.key, stage, perr2))
     local relaxed = { pool = pool, places = places, unique = rule.unique, max_same = st.max_same, rng = rng }
-    if #pool > 0 then res, perr2 = C.pick(relaxed) end
+    if #pool > 0 then res, perr2 = RandomTeams.pick(relaxed) end
     if not res then
       warn(string.format("%s stage %d: the pool gives no roster: drawn from every playable card", rule.key, stage))
       relaxed.pool = load_cards()
-      res, perr2 = C.pick(relaxed)
+      res, perr2 = RandomTeams.pick(relaxed)
     end
   end
   if not res then

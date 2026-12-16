@@ -19,12 +19,21 @@ returns = "void"
 doc = "SortItems(view): sorts the ability list view's held-item collection (view + 0x1E0) with the sort in force (0x100C760, then 0xD9AE30); called only by Transform.AbilityListBuildItems, between the fill (Item.TeamItemListFill) and the rows copy"
 
 [[function]]
+name = "Item.SortCollection"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 10 FE FF FF 48 81 EC F0 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 E0 01 00 00 4C 89 4D B0 44 88 44 24 41"
+rva = 0xD9AE30
+steal = 0x10
+arguments = ["ptr", "u32", "u8", "ptr"]
+returns = "void"
+doc = "SortCollection(collection [struct.ItemCollection], sort type, ascending, keys): the game's one item sort (ability lists, bag, shops, banks; 12 call sites); case 8 (the default sort) keys a manual by its catalogue number (item record +0x48 = item_config catalog_no; an item with no skill record by +0x4A = icon_index)"
+
+[[function]]
 name = "Technique.ListSortType"
 pattern = "8B 81 1C 67 02 00 4C 8D 15 ?? ?? ?? ?? 8B 89 18 67 02 00 33 D2 66 66 66 0F 1F 84 00 00 00 00 00 4C 8D 0C 52"
 rva = 0x100C760
 arguments = ["ptr"]
 returns = "u32"
-doc = "SortType(view): the sort in force of the ability list view (its screen's saved sort, view + 0x26718 / 0x2671C picks the row of the table at 0x1920F50); 8 = the default sort, by the manuals' catalogue number (0xD9AE30 case 8: item record +0x4A)"
+doc = "SortType(view): the sort in force of the ability list view (its screen's saved sort, view + 0x26718 / 0x2671C picks the row of the table at 0x1920F50); 8 = the default sort, by the manuals' catalogue number (Item.SortCollection case 8)"
 
 [[function]]
 name = "Item.RecordOf"
@@ -531,6 +540,21 @@ rva = 0x14B4CA0
 steal = 0xF
 
 [[function]]
+name = "Ball.MotionParams"
+pattern = "40 53 48 83 EC 40 0F 10 0D ?? ?? ?? ?? 33 C0 48 8B D9 F3 0F 10 05 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 89 44 24 2C F3 0F 11 44 24 34"
+rva = 0x14C2810
+arguments = ["ptr"]
+doc = "void BallMotionParams(f32 out[7]): the ball's physics now, as every kick carries them (request +0x40): +0 the ground roll's change of speed (-4.6 m/s2), +4 the air's (0), +8 gravity (-9.8), +0xC / +0x10 the bounce, +0x14 the vertical speed that counts as a flight (0.1), +0x18 the ball's radius"
+
+[[function]]
+name = "Ball.SolveTimed"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 70 0F 29 74 24 60 48 8B F2 0F 29 7C 24 50 0F 57 F6 44 0F 29 44 24 40 48 8B E9"
+rva = 0x14C9B20
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "bool BallSolveTimed(out*, in*): the launch velocity of a flight of a given time. in (16-aligned): +0 start xyz, +0x10 target xyz, +0x1C target kind (1 a point, 2 a player handle at +0x10), +0x20 seconds (> 0), +0x24 gravity (0 = the game's), +0x28 u8 the target is the top of the flight; out: +0 velocity, +0x10 path kind (1 low, 4 lofted). The pass request 0x14838F0 fills its kick with it"
+
+[[function]]
 name = "Ball.FieldWallSet"
 # FieldWallSet(mover): turns the free-ball mover's wall box on, sized to the pitch plus the ball radius (retail, no callers); rule_api ball_walls calls it.
 pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 48 8B F9 48 85 DB"
@@ -647,6 +671,27 @@ steal = 0x18
 arguments = ["ptr"]
 
 [[function]]
+name = "Shot.Launch"
+pattern = "4C 8B DC 55 53 56 57 41 57 49 8D AB C8 FE FF FF 48 81 EC 10 02 00 00 41 0F 29 73 C8 45 0F 29 43 A8 45 0F 29 4B 98 45 0F 29 53 88 45 0F 29 9B 78 FF FF FF 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 00 00 00"
+rva = 0x16E5360
+steal = 0x10
+arguments = ["ptr"]
+
+[[function]]
+name = "Shot.TelopPower"
+pattern = "40 57 48 83 EC 30 48 8B F9 44 0F B6 DA 0F B6 49 10 E8 ?? ?? ?? ?? 84 C0 75 68 48 8B 05 ?? ?? ?? ?? 8B 97 94 08 00 00 0F B6 4F 10 4C 8B 80 60 6A"
+rva = 0x152C400
+steal = 0x11
+arguments = ["ptr", "bool", "u64", "u64"]
+
+[[function]]
+name = "Shot.TelopPowerOf"
+pattern = "44 88 4C 24 20 55 53 56 48 8B EC 48 83 EC 60 8B DA 41 0F B6 F0 48 8B 15 ?? ?? ?? ?? 48 85 D2 75"
+rva = 0x152C2E0
+steal = 0xF
+arguments = ["u64", "u32", "bool", "u64", "u32"]
+
+[[function]]
 name = "Keeper.StageEvent"
 pattern = "48 89 4C 24 08 55 41 57 48 83 EC 48 41 0F B6 40 08 49 8B E9 4C 8B FA 3C 02 75 05 41 B0 01 EB 06 3C 03 41 0F 94 C0 41 0F B6 51 08"
 rva = 0x14F11B0
@@ -748,6 +793,16 @@ rva = 0x14E8BC0
 steal = 0x10
 arguments = ["ptr"]
 doc = "void KeeperCommandApply(cmd): the battle command dispatcher 0x14F60B0 runs it for the keeper commands 0x0A / 0x0B / 0x0E (cmd = the shot request); it subtracts the shot's keeper gauge damage (request +0x164) from the keeper's gauge (team record +0x106C) directly at 0x14E99CD (clamped at 0, no Keeper.HpSet call), offline too. keeper_recovery post-hooks it: a lower gauge of a team after it is a hit"
+
+[[function]]
+name = "Keeper.ZonePower"
+# 19 = mov rax, rsp; mov [rax+20h], rsi; push rbp; lea rbp, [rax-5Fh]; sub rsp, 0A0h (no rip-relative byte)
+pattern = "48 8B C4 48 89 70 20 55 48 8D 68 A1 48 81 EC A0 00 00 00 44 0F B6 D2 48 8B F1 41 80 FA 01 0F 87 ?? ?? ?? ??"
+rva = 0x152BCD0
+steal = 0x13
+arguments = ["ptr", "u8"]
+returns = "f32"
+doc = "f32 KeeperZonePower(play control, u8 team): the keeper's power in the shoot zone, floor(keeper bar now) x (1 - the side's guard rate) plus, from zone step 7 with a keeper move (+0x55C kind 2 / 3), that move's BattlePower (type 6). 0x154DB90 (every zone frame), 0x154DB40 and 0x152E120 SET the keeper unit's bonus +0x2A0 to it (0x15DB270: zero, then 0x15DA410), so anything else added to +0x2A0 is gone the next frame"
 
 [[function]]
 name = "Keeper.GaugeNow"
@@ -1391,6 +1446,24 @@ arguments = ["ptr", "u8", "ptr", "ptr"]
 returns = "bool"
 
 [[function]]
+name = "Technique.MovePower"
+pattern = "48 8B 01 48 85 C0 75 01 C3 44 0F B7 48 28 41 BA 01 00 00 00 0F B7 40 2A"
+rva = 0xE4ED30
+steal = 0xE
+arguments = ["ptr", "u16", "u8"]
+returns = "u32"
+# Writes only rax, rcx, rdx, r9, r10, xmm0-xmm3 (a leaf: no r8, r11, xmm4, xmm5).
+caller_keeps = ["r8", "r11", "xmm4", "xmm5"]
+doc = "u32 MovePower(SkillInfo** info, u16 level, u8 grade): the power of a technique at a player level and a grade, in the menus and in the match"
+
+[[function]]
+name = "Technique.RefreshTpCost"
+pattern = "48 83 EC 28 80 FA 06 0F 83 D6 00 00 00 0F B6 D2 4C 6B C2 1C"
+rva = 0x1635270
+arguments = ["ptr", "u8"]
+doc = "void RefreshTpCost(MatchUnit* unit, u8 slot): the price the player pays for the technique of a move slot, from its MatchUnitSkill.Tp"
+
+[[function]]
 name = "Technique.MatchBuildSkills"
 pattern = "4C 8B DC 55 41 57 49 8D 6B E8 48 81 EC 08 01 00 00 48 8B 05 ?? ?? ?? ??"
 rva = 0x1633DD0
@@ -1743,7 +1816,7 @@ pattern = "40 56 48 83 EC 30 49 8B F0 0F 28 C1 44 0F B6 81 10 24 01 00 4C 8B D1 
 rva = 0x3808A0
 steal = 0x14
 arguments = ["ptr", "f32", "ptr"]
-doc = "the side's dash draw for its AI ball carrier each dashLineDashLotteryInterval: draw (TeamAI + 0xCC18) +4 = he dashes (normalDashEnableRate), +5 = a dash attack (attackDashEnableRate), read by the dash executor 0x147F010"
+doc = "the side's dash draw for its AI ball carrier each dashLineDashLotteryInterval: draw (TeamAI + 0xCC18) +4 = he dashes (normalDashEnableRate), +5 = a dash attack (attackDashEnableRate), +8 f32 = seconds to the next draw (counted down every call, drawn at 0), read by the dash executor 0x147F010 every frame"
 
 [[function]]
 name = "Match.CanDodge"
@@ -2096,6 +2169,40 @@ rva = 0x4C7890
 steal = 0x10
 
 [[function]]
+name = "Input.CtrlCommands"
+pattern = "40 55 53 56 57 41 57 48 8B EC 48 83 EC 40 48 8B 32 45 33 FF 81 E6 00 00 40 00"
+rva = 0x15A27F0
+# 17 = push rbp; push rbx; push rsi; push rdi; push r15; mov rbp, rsp; sub rsp, 40h; mov rsi, [rdx] (no relative operand)
+steal = 0x11
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "(mode, ctx) -> u8: each frame, the commands of the local user's player (mode = the running object of [g_ctrlChara], ctx = this frame's copy of its context): tactics, character commands, then the pass (0x15A1F30). A pass request (mode +0x1F0 target point, +0x1FC kicker, +0x200 receiver, +0x204 pass kind, +0x210 = 3 to a point / 4 to a player) is played there through Input.KickExecute as soon as ctx +0x85 (he owns the ball) and ctx bit 3 (a pass is allowed) hold; a press while the ball flies (ctx bit 42) is kept passPreBufferingInputTime"
+
+[[function]]
+name = "Effect.PassLineDraw"
+pattern = "48 89 5C 24 08 57 41 8B F9 44 8B D2 44 8B 4C 24 30 49 8B D8 4C 8B D9 3B D7 0F 82 BB 00 00 00"
+rva = 0x1596630
+arguments = ["ptr", "u32", "ptr", "u32", "u32"]
+returns = "u32"
+doc = "(a player's DrawPassLineComponent, slot used last, line record of 0x50 bytes, first slot, end slot) -> slot (18 = none free): draws a pass line and the circle at its end for this frame; a line not asked again goes away. The user's aim (0x15A1140) draws his in slot 0; slots 7-17 are the range of the game's own extra lines (0x1597090)"
+
+[[function]]
+name = "Match.ActorHeight"
+pattern = "40 57 48 83 EC 20 48 8B D1 48 8B 0D E0 5F C9 00 48 85 C9 74 7A 45 33 C0 E8 F3 10 07 00 48 8B F8"
+rva = 0x1577D20
+arguments = ["ptr"]
+returns = "f32"
+doc = "(const u32* handle) -> the height of the player's model (m); builds the model's bounds when they are not built yet"
+
+[[function]]
+name = "Match.ActorObject"
+pattern = "40 57 48 83 EC 20 48 8B D1 48 8B 0D 40 3F C9 00 48 85 C9 74 7E 45 33 C0 E8 53 F0 06 00 48 8B F8"
+rva = 0x1579DC0
+arguments = ["ptr"]
+returns = "ptr"
+doc = "(const u32* handle) -> the game object of a player on the pitch (its components from +0xE8), 0 = none"
+
+[[function]]
 name = "Input.PassCommandClear"
 pattern = "33 C0 0F 57 C0 0F 11 81 F0 01 00 00 0F 11 81 00 02 00 00 C6 81 10 02 00 00 00 C6 81 20 02 00 00"
 rva = 0x159E7B0
@@ -2167,6 +2274,14 @@ pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 59 40 48 8B FA 48 85 DB 0F 84 ?? 
 rva = 0x55AA70
 arguments = ["ptr", "ptr"]
 doc = "void LayerSetScale(layer, const f32 v[4] (16 aligned: x, y, z, 0)): the layer's local scale, as CMND_SET_LAYER_LOCAL_SCALE 0xD12B50 sets it (layer +0x40 animated node or +0x10 node; skipped while node +0x7C bit 3 is set)"
+
+[[function]]
+name = "Menu.ListFocusUpdate"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 01 48 8B D9 8B B9 40 01 00 00 FF 90 18 02 00 00 45 33 DB 89"
+rva = 0x543C30
+steal = 0x10
+arguments = ["ptr"]
+doc = "void ListFocusUpdate(list view): a CMenuListView's focus update after a cursor move: stores the focused row (list +0x128) and, when the list has a scroll bar (list +0x90), places its knob (0x56B170 at 0x140543D5C); ends in a jump through the view's vtable +0x1E0"
 
 [[function]]
 name = "Menu.ScrollBarKnobPlace"
@@ -2509,6 +2624,16 @@ rva = 0x620F80
 name = "Effect.ObjectSetVec4"
 pattern = "40 53 48 83 EC 20 0F 10 0A 4C 8B DA 41 0F C2 08 00 66 0F 6F C1 66 41 0F 7E C9"
 rva = 0x62580
+
+[[function]]
+name = "Effect.CustomParamAdd"
+pattern = "40 53 55 56 57 41 55 41 56 48 83 EC 78 33 FF 49 8B E8 4C 8B F2 4C 8B E9 4D 85 C0 74 18 41 38 38 74 13"
+rva = 0x5E67D0
+# push rbx; push rbp; push rsi; push rdi; push r13; push r14; sub rsp,78h; xor edi,edi (15)
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "u32*(custom param pool, u32* handle out, const char* name): takes a free 0x48-byte slot of the effects' custom param pool (pool +0x10 slots, crc32 of the name at slot +0x18, char[32] name at +0x1C, handle at +0x40) and copies the name with two 16-byte loads, so it always reads 32 bytes at `name`. Only caller: the pool's register 0x5E6970 (vtable slot 0 of the pool object [0x220E0D0]), from the CCustomParamProperty setup 0x57B1C0 with the objbin param names (fix: effect_objects::param_names)"
 
 [[function]]
 name = "Effect.PlayRequestInit"
@@ -3084,6 +3209,39 @@ steal = 0x10
 arguments = ["ptr", "u16", "ptr", "ptr"]
 
 [[function]]
+name = "Passive.ArchetypeLevel"
+pattern = "40 57 41 54 48 83 EC 38 41 B8 05 00 00 00 B8 01 00 00 00 41 3B D0 48 8B F9 44 0F 42 C2 44 3B C0 41 0F 47 C0 45 33 E4 89 41 7C 44 89 61 08"
+rva = 0x16FBB40
+steal = 0xE
+arguments = ["ptr", "u32"]
+doc = "SetLevel(side block [struct.MatchTeam], level): writes the side's archetype rank (1-5) and the level effects of its archetype into the block; every level change and the match preparation end here"
+
+[[function]]
+name = "Passive.ArchetypeCharge"
+pattern = "40 55 56 57 41 56 41 57 48 8B EC 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F8 44 0F B6 F1 49 8B F0 89 55 D0 41 80 FE 01 0F 87 ?? ?? ?? ??"
+rva = 0xEBC700
+steal = 0xF
+arguments = ["u8", "u32", "ptr"]
+returns = "u8"
+doc = "Charge(side, kind, amount x 10000): a thing that counts for the archetypes' charge happened (kind = the last cell of a team_build_config up / down row); called whatever archetype the side has"
+
+[[function]]
+name = "Passive.ArchetypeTimerRestart"
+pattern = "48 89 6C 24 20 56 48 83 EC 30 0F B6 F1 8B EA 40 80 FE 01 0F 87 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 89 7C 24 48 4C 69 C6 30 11 00 00"
+rva = 0xEBC3F0
+steal = 0xF
+arguments = ["u8", "u32"]
+doc = "RestartTimer(side, kind): the timed charge rows of that kind count from 0 again"
+
+[[function]]
+name = "Passive.ArchetypeSteps"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 30 BE 03 00 00 00 4D 8B F8 41 39 70 08 4C 8B E2"
+rva = 0xDBF5C0
+arguments = ["ptr", "ptr", "ptr"]
+returns = "i32"
+doc = "Steps({ &kind, &amount }, the three i32 counters, { rows, count }): adds the amount to the counter of the row of that kind; answers the ranks it gives"
+
+[[function]]
 name = "Passive.TeamPassiveId"
 pattern = "48 89 5C 24 08 48 89 74 24 18 89 54 24 10 57 48 83 EC 20 48 8B D9 48 8D 54 24 ?? 48 8B 0D ?? ?? ?? ?? 41 0F B6 F9 41 0F B6 F0 48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 ?? 89 03 48 8B C3 48 8B 5C 24 ??"
 rva = 0xE88680
@@ -3203,6 +3361,12 @@ steal = 0x18
 doc = "LOAD_ACTOR_CHARA handler (command {u32 argument count; +8 arguments, 16 bytes each, type u16 at +0xC, 3 = text}, context {+8 the slot handle*}) -> handled; the first 24 bytes are pushes and two frame instructions, no RIP-relative operand"
 
 [[function]]
+name = "Event.LoadActorResource"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 30 F6 FF FF"
+rva = 0xF44770
+doc = "LOAD_ACTOR_RESOURCE handler (same command and context as Event.LoadActorChara) -> handled; LoadActorChara calls it with 18 arguments for an actor with a model of its own: argument 1 a model name (text) or, with argument 2 = 0x1F, a chara_param card id (u32); 8 uniform, 10 goalkeeper, 13 shirt number"
+
+[[function]]
 name = "Event.SlotUpdate"
 pattern = "40 57 48 83 EC 30 0F B6 81 08 05 00 00 48 8B F9 0F 29 74 24 20 0F 28 F1 3C 09 75 54"
 rva = 0xF16C50
@@ -3253,6 +3417,31 @@ rva = 0x1465320
 steal = 0x12
 arguments = ["ptr", "ptr", "ptr"]
 returns = "ptr"
+
+[[function]]
+name = "Team.SynergyMember"
+pattern = "40 53 55 56 57 41 54 41 55 41 56 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 45 0F B6 E1 45 0F B6 E8 8B D9 85 C9"
+rva = 0x1101320
+arguments = ["u32", "ptr", "u8", "u8"]
+returns = "u8"
+doc = "u8 SynergyMember(chara handle, const u32* synergy item, team set, team type): 1 when the player is one of the members that synergy counts on that team set's team (Menu.SynergyCardIconDraw)"
+
+[[function]]
+name = "Team.SynergyMemberMatch"
+pattern = "40 53 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 8B D9 85 C9 75 04 32 C0 EB 6C 8B 02 48"
+rva = 0x1101270
+arguments = ["u32", "ptr", "u8"]
+returns = "u8"
+doc = "u8 SynergyMemberMatch(chara handle, const u32* synergy item, match team 0 / 1): the same for a match team (the party's Party.MatchTeams record), through Team.CheckSynergy"
+
+[[function]]
+name = "Menu.TeamBonusRowsSort"
+pattern = "48 89 5C 24 08 44 88 44 24 18 55 56 57 41 54 41 55 41 56 41 57 48 81 EC A0 00 00 00"
+rva = 0xD7CED0
+steal = 0xF
+arguments = ["ptr", "u64", "u32"]
+returns = "void"
+doc = "sorts the summed team passives of «Bonificaciones de equipo» (game::CMenuListViewSoccerParameter + 0x1E0, struct TeamBonusRows), right after each build of them and before the list draws its rows"
 
 [[function]]
 name = "Menu.SynergyDetailShow"
@@ -4411,6 +4600,40 @@ returns = "ptr"
 doc = "decides whether a contact is a foul (out flags, contact context, result)"
 
 [[function]]
+name = "Match.FoulBook"
+pattern = "40 57 48 83 EC 60 48 8B 3D ?? ?? ?? ?? 48 85 FF 0F 84 ?? ?? ?? ?? 0F B6 87 66 01 00 00 A8 01 0F 84 ?? ?? ?? ??"
+rva = 0x16C9DC0
+steal = 0x10
+relocs = [{ at = 0x9, next = 0xD }]
+arguments = []
+doc = "void(): books the foul (or the offside) of the current restart [Match.SoccerGame]: the counts of the offender and of his side, then the side's foul counter ([Match.SoccerActors] + Match.FoulCounter + side x 4) back to 0"
+
+[[function]]
+name = "Match.TimerStart"
+pattern = "48 89 74 24 18 57 48 83 EC 20 0F B6 F2 41 8B F8 40 80 FE 01 0F 87 ?? ?? ?? ?? 83 FF 1F 0F 83 ?? ?? ?? ??"
+rva = 0x1702940
+steal = 0x10
+arguments = ["ptr", "u8", "u32"]
+doc = "void (timers, u8 team, u32 kind): starts a team timer of the scene (timers = [Match.SceneSoccer] + 0x158; kind 4 = the long shot technique lock, 0x1570550 asks it). Handle (u64: id, u16 salt, i16 index) at timers + team x 0xFC + 0xB4 + kind x 8; records (0x70 bytes) at [timers + team x 0x58 + 8]: +0x0 id, +0x4 salt, +0x20 f64 full seconds, +0x28 f64 seconds left (0x1797890 counts it down), +0x6C flags (1 runs)"
+
+[[function]]
+name = "Match.WallDrop"
+pattern = "83 FA 02 0F 83 ?? ?? ?? ?? 4C 8B DC 55 57 41 54 41 55 41 56 48 8D 6C 24 80 48 81 EC 80 01 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x1534F70
+steal = 0xE
+relocs = [{ at = 0x5, next = 0x9 }]
+arguments = ["ptr", "u32", "u8", "u8"]
+doc = "void (play control, u32 wall slot, u8 hit, u8 effect): takes a Castle Wall down and clears its slot; hit = 1 only from 0x1537110, when a shot gets past the wall's player. The other callers: the zone's end (0x152DAB0), a wall raised again (0x15357C0)"
+
+[[function]]
+name = "Match.WallRaise"
+pattern = "40 55 57 48 83 EC 48 F6 81 6C 32 00 00 04 48 8B FA 48 8B E9 0F 84 ?? ?? ?? ?? 0F B6 52 51 4C 89 74 24 78"
+rva = 0x15357C0
+steal = 0xE
+arguments = ["ptr", "ptr"]
+doc = "void (play control, WallRequest* r): raises a Castle Wall in slot r +0x51 (0 / 1) for the player r +0x4C; sets the slot's +0x104 (f32, seconds until it can be raised again) to SoccerZoneGlobalParam.defenseWallRecastTime"
+
+[[function]]
 name = "Match.FoulRate"
 pattern = "48 8B C4 48 81 EC F8 00 00 00 48 8B 15 ?? ?? ?? ?? 44 0F 29 5C 24 70 44 0F 29 ?? 24 ?? 45 0F 57 ?? 48 89 58 10 8B 59 04"
 rva = 0x169A310
@@ -4947,6 +5170,14 @@ arguments = ["ptr", "ptr"]
 doc = "SynergyIconDraw(layer, request): draws a synergy item's icon on a layer (list rows, detail windows, shop, dock). request: +0 the icon sheet (path crc), +4 the synergy item id, +8 team set (u8), +9 team type (u8), +0xA draw the active overlay (u8). Sets texture slot synergy_icon_base01 (0xAF69D229) to synergy_icon_base01 (sub-category 221) or synergy_icon_base02 (222), checks the synergy on the team and, with +0xA, sets slot synergy_active01 (0x4D6E248) to synergy_active01 / synergy_active02"
 
 [[function]]
+name = "Menu.SynergyCardIconDraw"
+pattern = "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 30 44 0F B6 72 07 40 32 F6 4C 8B 1D ?? ?? ?? ?? 48 8B DA C6 45 48 00 48 8B F9"
+rva = 0x1136880
+steal = 0x13
+arguments = ["ptr", "ptr"]
+doc = "SynergyCardIconDraw(layer, request [struct.SynergyCardRequest]): the synergy marks over a player card of the team screens (menu command 0x9A3380E3, retail UpdateSynergyAttachmentIconCharaCard). Reads the team's two synergy items (TeamInfo.Synergies of Team.SetStruct(set, type), or MatchTeam.Synergies of the match team TeamNo when ByTeamNo is 1), asks Team.SynergyMember / Team.SynergyMemberMatch whether the player is in each, then draws on sheet team00_01.g4tx (0xFBD8EDA4): in both = slot icon_synergy01 <- icon_synergy01 (flag) and slot icon_synergy02 <- icon_synergy02 (tower); only the first = slot icon_synergy01 <- icon_synergy01; only the second = slot icon_synergy01 <- icon_synergy02. Node _icon_synergy_l01 / _s01 (BigCard picks l / s) shows when he is in one, _l02 / _s02 when in both"
+
+[[function]]
 name = "Shop.RowBought"
 pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 8B F9 49 8B F0 48 8B DA 4C 8B B0"
 rva = 0xDBC690
@@ -5022,3 +5253,19 @@ steal = 0xF
 arguments = ["ptr", "ptr", "u32", "u32"]
 returns = "ptr"
 doc = "v7.2.1: (menu, u32* out, passive slot id, item) sets one team passive entry of the menu's character (handle at menu+0x4620) through 0xE7F9E0 with the value of Passive.RarityValue at his rarity; *out = the item put back, 0 = nothing set. Called by 0x100AA40. One of the 4 writers of the entries (passive watch)"
+
+[[function]]
+name = "Delivery.ListBuild"
+pattern = "40 56 41 54 41 55 48 83 EC 40 48 8B 05 ?? ?? ?? ??"
+rva = 0x1093890
+steal = 0xA
+arguments = ["ptr"]
+doc = "CMenuListViewInformationDelivery::Build(view): the rows of the «Obtain promotions» list from the delivery table, the received ones last: count at view + Delivery.ListCount, rows at view + Delivery.ListRows"
+
+[[function]]
+name = "Delivery.ContentsEvent"
+pattern = "40 53 55 56 57 48 83 EC 38 48 8B F1 41 8B E8 8B 89 1C 01 00 00 8B DA E8 ?? ?? ?? ??"
+rva = 0x1094BD0
+steal = 0xF
+arguments = ["ptr", "u32", "u32"]
+doc = "v7.2.1: (view, event, argument) event handler of the contents list of «Obtain promotions»; event Delivery.ShowEvent fills the list with the contents of the delivery `argument` (an id of the delivery table) and calls the script's UpdateDeliveryItem for each row"

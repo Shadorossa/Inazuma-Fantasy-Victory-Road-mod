@@ -3,6 +3,11 @@ type = "VRFW.Game.Code"
 # Kit picker and inventory order (docs/mods/basicqol.md, B3): the commands the picker grafts ask (handlers in
 # Features/KitPicker/Scripts/kit_picker.lua) and the inventory sort hook (Features/KitPicker/Scripts/inventory_order.lua).
 
+# (kind: "kit", "emblem") -> the item count of the picker's album, handed once to VRFW's missing tiles (0 = none)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_PICKER_ALBUM"
+handler = "BasicQOL.PickerAlbum"
+
 # (uniform) -> its away twin, or the kit of a twin; 0 = none
 [[VRFW.Command]]
 name = "CMND_BASICQOL_KIT_AWAY_TWIN"

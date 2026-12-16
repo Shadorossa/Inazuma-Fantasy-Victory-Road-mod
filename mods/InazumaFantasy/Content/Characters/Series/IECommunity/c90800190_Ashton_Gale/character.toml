@@ -80,7 +80,7 @@ facial_motion = 0
 [add.param]
 position = "mf"
 element = "forest"
-stats = { kick = 433, control = 462, technique = 457, pressure = 400, physical = 203, intelligence = 224, agility = 227, freedom = 126 }
+stats = { kick = 433, control = 462, technique = 457, pressure = 400, physical = 203, intelligence = 224, agility = 227, stamina = 203, freedom = 126 }
 
 [add.skills]
 techniques = {
@@ -108,7 +108,7 @@ name = {
 effects = [
     { tension_cost = "-3%", if = { half = 1 }, to = "team" },
     { technique_power = "+2%", if = { half = 2 }, to = "team" },
-    { match_exp = "+50%", if = { score = "winning_by_2" }, to = "team" },
+    { match_exp = "+50%", if = { goals = { ahead = 2 } }, to = "team" },
 ]
 icon = ""
 caps = ["VictoryRoadDeluxe.own_total"]

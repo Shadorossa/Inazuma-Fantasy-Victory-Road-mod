@@ -1,8 +1,8 @@
 -- vrfw: memory_kb = 4096
 -- BasicQOL's scripts of the locked skills (docs/mods/basicqol.md B10).
--- Where a locked technique of the skill board pickers comes from (CMND_BASICQOL_LOCKED_SKILL_SOURCE).
+-- Where a locked technique of the move list comes from (CMND_BASICQOL_LOCKED_SKILL_SOURCE).
 -- Locked skills (docs/mods/basicqol.md B10): where a technique the bag does not hold comes from, for the card of a
--- locked row of the skill board pickers. The move list asks through CMND_BASICQOL_LOCKED_SKILL_SOURCE
+-- locked row of the list. The move list asks through CMND_BASICQOL_LOCKED_SKILL_SOURCE
 -- (Features/LockedSkills/locked_skills.toml) when a locked row gets the focus, once per row while the list is open.
 local ActiveSquad = require "lib/active_squad"
 

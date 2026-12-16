@@ -181,6 +181,7 @@ do
     local e = G.image.empty
     menu(VRFW.commands.TEXT_STYLE, IMAGE.LAYER, 0, EMPTY.TEXT, EMPTY.STYLE)
     menu(C.TEXT, IMAGE.LAYER, EMPTY.TEXT, VRFW.host.text(e.key), 0)
+    VRFW.ui_palette.ink(IMAGE.LAYER, 0, EMPTY.TEXT, e.text_role)
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.X, IMAGE.W / 2 - (e.at[1] + e.box[1] / 2))
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.Y, -IMAGE.H / 2 - (e.at[2] - e.box[2] / 2))
     menu(VRFW.commands.TEXT_VISIBLE, IMAGE.LAYER, EMPTY.TEXT, false, 0)
@@ -216,9 +217,9 @@ do
     return known or nil
   end
 
-  -- The texts of the technique passive rules that name move `move` as a passive ([panel.band.rule]), nil without one.
-  local function rule_passive(move)
-    local r = VRFW.host.command(C.RULES, move)
+  -- The texts of the passives move `move` has at grade `grade` as a passive ([panel.band.rule]), nil without one.
+  local function rule_passive(move, grade)
+    local r = VRFW.host.command(C.RULES, move, grade)
     if type(r) ~= "table" then
       return nil
     end
@@ -234,13 +235,15 @@ do
     return { rule = true, columns = { table.concat(parts, G.band.rule.separator) } }
   end
 
-  -- The passive of move `move`: its effect row (an aura move), else its rules; nil without one; read once per opening
-  -- and move.
+  -- The passive of move `move`: its effect row (an aura move), else its rules at the grade of the screen's player (its
+  -- first without one); nil without one; read once per opening, move and grade.
   local function passive_of(state, move)
-    local known = state.passives[move]
+    local grade = VictoryRoadDeluxe.level_box.player_level(move) or 0
+    local key = move .. ":" .. grade
+    local known = state.passives[key]
     if known == nil then
-      known = VictoryRoadDeluxe.keshin_passive_box.passive_of(move) or rule_passive(move) or false
-      state.passives[move] = known
+      known = VictoryRoadDeluxe.keshin_passive_box.passive_of(move) or rule_passive(move, grade) or false
+      state.passives[key] = known
     end
     return known or nil
   end
@@ -297,9 +300,10 @@ do
     local text = B.plain_text(p.columns[1]):gsub("\n", " ")
     local _, _, cut = B.set_lines(BAND.LAYER, BAND.TEXT, text, { width = room / fit.min_scale, lines = 1,
       ellipsis = fit.ellipsis, styles = { { style = fit.style, line = fit.line } } })
+    VRFW.ui_palette.ink(BAND.LAYER, 0, BAND.TEXT, G.band.text_role)
     local scale = fit.min_scale
     if not cut then
-      local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, BAND.LAYER, 0, BAND.TEXT, text))) or 0
+      local wide = VRFW.text_fold.measure(BAND.LAYER, 0, BAND.TEXT, text) or 0
       scale = wide > room and math.max(fit.min_scale, room / wide) or 1
     end
     menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.TEXT_PAGE, scale, scale)
@@ -440,7 +444,7 @@ do
     local count = 0
     for line in (text .. "\n"):gmatch("([^\n]*)\n") do
       count = count + 1
-      local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, DESC.CARD, 0, DESC.TEXT, line))) or 0
+      local wide = VRFW.text_fold.measure(DESC.CARD, 0, DESC.TEXT, line) or 0
       if count > lines or wide >= DESC_FIT.width then
         return false
       end

@@ -92,4 +92,14 @@ if VRFW.ui_palette == nil then
     end
     return r * 65536 + g * 256 + b
   end
+
+  --- VRFW.ui_palette.ink(layer, instance, node, role): draws text node `node` of `layer` / `instance` in palette role
+  --- `role`'s colour (VRFW.ui_palette.hex through VRFW.commands.TEXT_COLOUR); a nil role puts back the node's own font
+  --- colour. Send it after the node's style and text (a menu's opening or fill), never per frame. Answers false for an
+  --- unknown role (logged once), else true.
+  function U.ink(layer, instance, node, role)
+    local rgb = role ~= nil and U.hex(role) or nil
+    VRFW.host.menu_command(VRFW.commands.TEXT_COLOUR, layer, instance, node, rgb ~= nil, rgb ~= nil and VRFW.text_colour(rgb) or 0)
+    return role == nil or rgb ~= nil
+  end
 end

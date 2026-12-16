@@ -7,7 +7,7 @@ BasicQOL.tp_carrier = type(BasicQOL.tp_carrier) == "table" and BasicQOL.tp_carri
 -- standing motion (立ち1L) the performer waits in; a table, not main-chunk locals (every menu script holds this file).
 BasicQOL.tp_carrier.CARRIER = { SET_CHARA = VRFW.commands.SET_MODEL_CHARA, MOTION = VRFW.commands.MODEL_PLAY_MOTION,
   READY = VRFW.commands.MODEL_COMPLETE,
-  STANDING = 2263925137 }   -- a motion clip id of the game data (立ち1L); VRFW names commands and keys, not clips
+  STANDING = VRFW.crc32("立ち1L") }   -- a motion clip of the game data
 
 -- the cross-call "BasicQOL.tp_carrier.carrier" of the preview: set / poll / end a cast model on instance `inst` of
 -- `layer`. set: x = the model (chara model id), `open` 1 = the layer instance is opened first (an added layer no group

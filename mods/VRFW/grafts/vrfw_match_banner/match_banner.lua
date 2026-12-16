@@ -12,7 +12,11 @@ VRFW.match_banner.SLIDE = 2200           -- how far it slides in and out
 VRFW.match_banner.looks = VRFW.match_banner.looks or {}
 VRFW.match_banner.IN_MS = 350
 VRFW.match_banner.OUT_MS = 350
+-- the text's height as a share of the strip's height (the retail telop: 70 of 72 at 0.9); its width follows from
+-- its own measured width at that height, so the letters keep their proportions on any strip
 VRFW.match_banner.TEXT_SCALE = 0.9
+-- the share of the strip's width (at most WIDTH) the text may fill; a longer text shrinks as a whole
+VRFW.match_banner.TEXT_ROOM = 0.9
 VRFW.match_banner.SETTLE = 1
 VRFW.match_banner.SNAP = 2
 VRFW.match_banner.LOGS = 0
@@ -27,7 +31,8 @@ local match_banner = {
   PAINT = "VRFW.match_banner.strip",          -- the id of the painted strip's paint and of its atlas waits
   QUAD_W = 350, QUAD_H = 72,                  -- the quad node's size at scale 1 (layout units)
   TEXT = @crc:_text_telop01@,
-  TEXT_W = 334, TEXT_H = 70,                  -- the text node's box at scale 1
+  TEXT_W = 334, TEXT_H = 70,                  -- the text node's box at scale 1 (the game squeezes a wider text into it)
+  TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@,
   SET_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,
   SET_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,
   SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
@@ -45,6 +50,8 @@ local match_banner = {
   painted = nil,                              -- the atlas and sprite painted on slot 3 ("<atlas>|<sprite>")
   asked = {},                                 -- atlas path -> true once VRFW.paint.texture was asked for it
   texts = {},                                 -- text key -> the text in the game's language
+  widths = {},                                -- text key -> its drawn width at scale 1 (false: not measurable)
+  glyphs = {},                                -- character -> its drawn width at scale 1 ("" = the measure of «xx»)
   key = nil,                                  -- the text key on the text instance now
   init = false,
   why = nil,
@@ -108,6 +115,39 @@ function match_banner.Text(key)
   return match_banner.texts[key]
 end
 
+-- The drawn width at scale 1 of the text of `key` on the text instance (scale set to 1 first), summed from its
+-- characters: the game answers a text wider than the node's box with the width of the lines it breaks it into, so the
+-- whole text is never measured at once (as VRFW's emblem grid labels). Each character between two «x», less «xx»,
+-- measured once per VM. false when the instance cannot measure.
+function match_banner.Measure(key)
+  local layer = match_banner.LAYER
+  VRFW.host.menu_command(match_banner.SET_SCALE, layer, 1, 1, 1, 1)
+  match_banner.place[2] = nil                 -- placed again at its scale
+  local function width(text)
+    local ok, w = VRFW.host.try_menu_command(match_banner.TEXT_SIZE, layer, 1, match_banner.TEXT, text)
+    w = ok and tonumber(w) or nil
+    return w ~= nil and w > 0 and w < 4000 and w or nil
+  end
+  local glyphs = match_banner.glyphs
+  glyphs[""] = glyphs[""] or width("xx")
+  if glyphs[""] == nil then
+    return false
+  end
+  local total = 0
+  for ch in match_banner.Text(key):gmatch("[\1-\127\194-\244][\128-\191]*") do
+    if glyphs[ch] == nil then
+      local framed = width("x" .. ch .. "x")
+      if framed == nil then
+        return false
+      end
+      glyphs[ch] = math.max(0, framed - glyphs[""])
+    end
+    total = total + glyphs[ch]
+  end
+  match_banner.Log("text width", key, total)
+  return total
+end
+
 -- slot 1 = the retail strip (layer instance 0), 2 = the text (layer instance 1), 3 = the painted strip (instance 2)
 function match_banner.IsStrip(slot)
   return slot ~= 2
@@ -159,8 +199,18 @@ function match_banner.Target(slot, map, look)
     width, height = look.width, look.height
     source_w, source_h = match_banner.QUAD_W, match_banner.QUAD_H
   else
-    width = VRFW.match_banner.WIDTH * VRFW.match_banner.TEXT_SCALE
-    height = match_banner.TEXT_H * VRFW.match_banner.TEXT_SCALE
+    -- one scale for both axes: the text's height follows the strip's as in the retail telop; a text wider than the
+    -- node's box (squeezed into it by the game) gets its box widened by its measured width, so it draws unsqueezed;
+    -- a text longer than the room shrinks as a whole
+    local s = VRFW.match_banner
+    local glyph = look.height / match_banner.QUAD_H * s.TEXT_SCALE
+    local drawn = match_banner.widths[look.key] or match_banner.TEXT_W
+    local room = math.min(look.width, s.WIDTH) * s.TEXT_ROOM
+    if drawn * glyph > room then
+      glyph = room / drawn
+    end
+    width = math.max(drawn, match_banner.TEXT_W) * glyph
+    height = match_banner.TEXT_H * glyph
     source_w, source_h = match_banner.TEXT_W, match_banner.TEXT_H
   end
   local top = look.top + (match_banner.IsStrip(slot) and 0 or (look.height - height) / 2)
@@ -320,6 +370,9 @@ function match_banner.Step()
   if match_banner.key ~= look.key then
     match_banner.key = look.key
     VRFW.host.menu_command(match_banner.SET_TEXT, match_banner.LAYER, match_banner.TEXT, match_banner.Text(look.key), 1)
+    if match_banner.widths[look.key] == nil then
+      match_banner.widths[look.key] = match_banner.Measure(look.key)
+    end
   end
   -- the strip of this look: its own painted sprite (slot 3, once its atlas is in) or the retail one (slot 1)
   local strip = 1

@@ -109,8 +109,8 @@ VRFW.route_board.BADGE_TEX = 2855820778 --[[crc32("#/menu/30_vsroute/vsroute01/v
 VRFW.route_board.BADGE_TEXREF = 516486421 --[[clear_icon08: the picture of both Legendaria dots]]
 -- Badge dots per eventType of the piece.
 VRFW.route_board.BADGE_DOT = {
-  [0] = {pos = 2027773323 --[[_pos_clear08_01]], hide = {760159382 --[[_clear_icon08_01_add01]], 3024506156 --[[_clear_icon08_01_add02]], 3008808285 --[[_clear_ring08_01]]}},
-  [5] = {pos = 3788770353 --[[_pos_clear08_02]], hide = {480708107 --[[_clear_icon08_02_add01]], 2242795441 --[[_clear_icon08_02_add02]], 710907111 --[[_clear_ring08_02]]}}
+  [0] = {pos = 2027773323 --[[_pos_clear08_01]], hide = {@crc:_clear_icon08_01_add01@, @crc:_clear_icon08_01_add02@, @crc:_clear_ring08_01@}},
+  [5] = {pos = 3788770353 --[[_pos_clear08_02]], hide = {@crc:_clear_icon08_02_add01@, @crc:_clear_icon08_02_add02@, @crc:_clear_ring08_02@}}
 }
 
 function VRFW.route_board.badge(a1, a2, a3)
@@ -122,7 +122,7 @@ function VRFW.route_board.badge(a1, a2, a3)
   if dot == nil then
     return
   end
-  local ok, sfi = funcLuaCommand(126049514, a3, 6)
+  local ok, sfi = funcLuaCommand(VRFW.commands.PIECE_INFO, a3, 6)
   if not ok then
     return
   end
@@ -136,9 +136,9 @@ function VRFW.route_board.badge(a1, a2, a3)
   if sprite == nil then
     return
   end
-  funcLuaMenuCommand(558735651, a1, VRFW.route_board.BADGE_TEX, sprite, VRFW.route_board.BADGE_TEXREF, 0, a2)
-  funcLuaMenuCommand(1856671416 --[[node translation]], a1, a2, dot.pos, VRFW.route_board.BADGE_POS.x, VRFW.route_board.BADGE_POS.y, 0)
-  funcLuaMenuCommand(2158717427, a1, dot.pos, true, a2)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.route_board.BADGE_TEX, sprite, VRFW.route_board.BADGE_TEXREF, 0, a2)
+  funcLuaMenuCommand(VRFW.commands.NODE_TRANSLATION, a1, a2, dot.pos, VRFW.route_board.BADGE_POS.x, VRFW.route_board.BADGE_POS.y, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, dot.pos, true, a2)
   for i = 1, #dot.hide do
     funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, dot.hide[i], false, a2)
   end
@@ -450,7 +450,7 @@ end
 
 function VRFW.route_board.invite_check()
   local _, main = coroutine.running()
-  if main == false or funcLuaCommand(682363669) then
+  if main == false or funcLuaCommand(VRFW.commands.GENERAL_WINDOW_GONE) then
     return CheckAndReserveGeneralWindowForInviteNotJoined()
   end
   return false

@@ -17,11 +17,11 @@ function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
 -- Features/OwnPassive/Images/OwnPassiveCard (texture 3); the numbers in player_page_layout.toml [plate.own_passive_card.levels].
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.OPL = {
-    TILE = 3931496356 --[[victoryroaddeluxe_own_passive_card_level_tile]],
-    TEXT = 2807157095 --[[victoryroaddeluxe_own_passive_card_level_text]],
-    BAR_LIT = 907025887 --[[victoryroaddeluxe_own_passive_card_level_bar_lit]],
-    BAR_OFF = 1081593345 --[[victoryroaddeluxe_own_passive_card_level_bar_off]],
-    UNDERLINE = 2923895745 --[[victoryroaddeluxe_own_passive_card_level_underline]],
+    TILE = VRFW.name_ids.victoryroaddeluxe_own_passive_card_level_tile,
+    TEXT = VRFW.name_ids.victoryroaddeluxe_own_passive_card_level_text,
+    BAR_LIT = VRFW.name_ids.victoryroaddeluxe_own_passive_card_level_bar_lit,
+    BAR_OFF = VRFW.name_ids.victoryroaddeluxe_own_passive_card_level_bar_off,
+    UNDERLINE = VRFW.name_ids.victoryroaddeluxe_own_passive_card_level_underline,
     TEXTS = {up = "VictoryRoadDeluxe.OwnPassiveLevelsUp", down = "VictoryRoadDeluxe.OwnPassiveLevelsDown",
       step = "VictoryRoadDeluxe.OwnPassiveLevelsStep", drop = "VictoryRoadDeluxe.OwnPassiveLevelsDrop"},
   }

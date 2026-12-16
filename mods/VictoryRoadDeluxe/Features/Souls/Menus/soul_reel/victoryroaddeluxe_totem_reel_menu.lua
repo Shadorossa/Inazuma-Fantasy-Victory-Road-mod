@@ -111,7 +111,7 @@ local function TextWidth(i, s, px)
     Menu(Cmd.TEXT_STYLE, LAYER.TEXT, i, Crc(TXT.NODE), Crc(TXT.STYLE))
     Menu(Cmd.SET_LAYER_LOCAL_SCALE, LAYER.TEXT, 1, 1, 1, i)
     Kit.forget(LAYER.TEXT, i, "sc")
-    w = Menu(Cmd.GET_MENU_TEXT_RECT_SIZE, LAYER.TEXT, i, Crc(TXT.NODE), s)
+    w = VRFW.text_fold.measure(LAYER.TEXT, i, Crc(TXT.NODE), s)
     if type(w) ~= "number" or w <= MEASURE_MIN or w > MEASURE_MAX then
       Log("the game gave no width for", s, "(", tostring(w), "): laid out as 0 wide")
       w = 0

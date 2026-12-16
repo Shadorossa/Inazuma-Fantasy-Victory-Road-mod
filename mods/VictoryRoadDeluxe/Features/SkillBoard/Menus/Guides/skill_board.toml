@@ -1,0 +1,73 @@
+type = "VRFW.Menu.Guide"
+
+# Stops of the new-player guide (docs/framework/guide.md): the skill board.
+
+# The Spirit and Mix row of the board.
+[[add]]
+id = "skill_board"
+menu = "victoryroaddeluxe_skill_board_menu"
+order = 10
+find = "VictoryRoadDeluxe.skill_board.spirit_row_place"
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Each player has 6 special moves, one Spirit and one Mix.",
+  es = "Cada jugador lleva 6 supertécnicas, un Espíritu y un Mix.",
+  fr = "Chaque joueur a 6 techniques, un Esprit et un Mix.",
+  de = "Jeder Spieler hat 6 Spezialtechniken, einen Geist und einen Mix.",
+  it = "Ogni giocatore ha 6 tecniche, uno Spirito e un Mix.",
+  pt = "Cada jogador tem 6 técnicas, um Animus e um Mix.",
+  ja = "選手は必殺技6つと、スピリットとミックスを1つずつ持ちます。",
+  zh_hans = "每名球员有6个必杀技、一个斗魂和一个合体。",
+  zh_hant = "每名球員有6個必殺技、一個魂和一個合體。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "Special moves level up when you use them in matches.",
+  es = "Las supertécnicas suben de nivel al usarlas en los partidos.",
+  fr = "Les techniques montent de niveau quand tu les utilises en match.",
+  de = "Spezialtechniken steigen auf, wenn du sie im Spiel einsetzt.",
+  it = "Le tecniche salgono di livello usandole nelle partite.",
+  pt = "As técnicas sobem de nível quando você as usa nas partidas.",
+  ja = "必殺技は、試合で使うとレベルが上がります。",
+  zh_hans = "在比赛中使用必杀技，它就会升级。",
+  zh_hant = "在比賽中使用必殺技，它就會升級。",
+}
+
+# A move at its last grade in focus.
+[[add]]
+id = "technique_power"
+menu = "victoryroaddeluxe_skill_board_menu"
+on = "VictoryRoadDeluxe.skill_board.last_grade"
+order = 20
+
+[[add.lines]]
+pose = "surprise"
+text = {
+  en = "This special move is at its top level. Press <CMD_FUNCL2> to choose its power.",
+  es = "Esta supertécnica está al máximo. Con <CMD_FUNCL2> eliges su potencia.",
+  fr = "Cette technique est au maximum. Avec <CMD_FUNCL2>, tu choisis sa puissance.",
+  de = "Diese Spezialtechnik ist auf der höchsten Stufe. Mit <CMD_FUNCL2> wählst du ihre Stärke.",
+  it = "Questa tecnica è al massimo. Con <CMD_FUNCL2> scegli la sua potenza.",
+  pt = "Esta técnica está no máximo. Com <CMD_FUNCL2> você escolhe a potência dela.",
+  ja = "この必殺技は最大レベルです。<CMD_FUNCL2>で威力を選べます。",
+  zh_hans = "这个必杀技已满级。按<CMD_FUNCL2>可以选择它的威力。",
+  zh_hant = "這個必殺技已滿級。按<CMD_FUNCL2>可以選擇它的威力。",
+}
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "The more power, the more tension it uses.",
+  es = "Cuanta más potencia, más tensión gasta.",
+  fr = "Plus elle est puissante, plus elle coûte de tension.",
+  de = "Je mehr Stärke, desto mehr Spannung kostet sie.",
+  it = "Più potenza ha, più tensione consuma.",
+  pt = "Quanto mais potência, mais tensão ela gasta.",
+  ja = "威力が高いほど、テンションを多く使います。",
+  zh_hans = "威力越大，消耗的士气越多。",
+  zh_hant = "威力越大，消耗的士氣越多。",
+}

@@ -97,9 +97,12 @@ function IRM.RunOutro()
     Message(title)
   end
   if type(ask) == "string" and ask ~= "" and Ask(ask) then
-    local code, phase = Call(RL_OUTRO, 1)
+    local code, phase, theme = Call(RL_OUTRO, 1)
     Log("outro: endless -> code", Int(code), "phase", Int(phase))
     if Int(code) == 0 then
+      if type(theme) == "string" and theme ~= "" then
+        Message(theme)
+      end
       IRM.RefreshRun()
       if DK.materialise() then
         IRM.OpenMap()
@@ -353,11 +356,18 @@ function IRM.LaunchMatch(from_dock)
   DK.open(DK.R_MATCH)
 end
 
+-- The name the game gives formation `id` ("" when it has none).
+function IRM.FormationName(id)
+  local ok, text = Call(VRFW.commands.GET_SOCCER_FORMATION_INFO, 7, id)   -- 7: the text id of its name
+  local name = ok == true and text ~= nil and Call(VRFW.commands.TEXT_OF_ID, text)
+  return type(name) == "string" and name or ""
+end
+
 function IRM.GiveLoot(l)
   Log("loot", l.kind, tostring(l.id), l.tier, tostring(l.name))
   if l.kind == 3 then
     Message(T(LT.BOSS))
-    Message(T(LT.FORM, tostring(l.name), l.tier, l.owned, l.total))
+    Message(T(LT.FORM, IRM.FormationName(l.id), l.tier, l.owned, l.total))
   elseif (l.kind == 1 or l.kind == 2) and type(l.id) == "number" and l.id ~= 0 then
     Message(T(LT.BOSS))
     if Call(VRFW.commands.ITEM_FITS, l.id, 1) == false then
@@ -380,26 +390,16 @@ function IRM.AfterMatchBoard()
 end
 
 function IRM.AfterMatch()
-  local res, gf, ga, probe = Int(Call(MT.GET_BYTE, MT.F_RESULT)), Int(Call(MT.GET_BYTE, MT.F_GF)),
-                             Int(Call(MT.GET_BYTE, MT.F_GA)), Int(Call(MT.GET_BYTE, MT.F_PROBE))
-  if res == 0 then
-    local rr, rgf, rga = Call(RL_RECORDED)
-    if Int(rr) ~= 0 then
-      res, gf, ga = Int(rr), Int(rgf), Int(rga)
-      Log("after match: recorded result", res)
-    end
-  end
+  local res, gf, ga = Call(RL_RECORDED)
+  res, gf, ga = Int(res), Int(gf), Int(ga)
   Call(RL_LAUNCH, 2)
   Call(MT.SET_BYTE, MT.F_STATE, 1)
   local _, _, _, _, _, game, diff, _, level, rival = Call(RL_RESUME)
-  Log("after match: game", tostring(game), "diff", Int(diff), "result flag", res, "self>enemy", gf, "enemy>self", ga, "trigger", probe)
-  local code, outcome, boss, frags, players, fid, fname, frar, fown, ftot = Call(RL_RESULT, res, gf, ga)
+  Log("after match: game", tostring(game), "diff", Int(diff), "recorded result", res, "goals", gf, ga)
+  local code, outcome, boss, frags, players, fid, frar, fown, ftot = Call(RL_RESULT, res, gf, ga)
   code, outcome, frags = Int(code), Int(outcome), Int(frags)
   Log("result -> code", code, "outcome", outcome, "boss", tostring(boss), "frags", frags, "x", Int(players),
-      "formation", tostring(fid), tostring(fname))
-  for _, f in ipairs({MT.F_RESULT, MT.F_GF, MT.F_GA, MT.F_PROBE}) do
-    Call(MT.SET_BYTE, f, 0)
-  end
+      "formation", tostring(fid))
   if SL.rogue then
     RequestSave("after match")
   end
@@ -424,8 +424,8 @@ function IRM.AfterMatch()
     else
       Message(T(frags == 1 and TXT.MATCH_WON_ONE or TXT.MATCH_WON, frags))
     end
-    if Int(fid) ~= 0 and type(fname) == "string" and fname ~= "" then
-      Message(T(LT.FORM, fname, Int(frar), Int(fown), Int(ftot)))
+    if Int(fid) ~= 0 then
+      Message(T(LT.FORM, IRM.FormationName(fid), Int(frar), Int(fown), Int(ftot)))
     end
     IRM.Offers()
     if boss_loot ~= nil then
@@ -442,6 +442,8 @@ function IRM.AfterMatch()
     IRM.RefreshRun()
     RefreshItems()
     return
+  elseif res == 2 then
+    Message(T(TXT.MATCH_REVIVED))
   else
     Message(T(TXT.MATCH_AGAIN, T(res == 3 and TXT.MATCH_DRAW or TXT.MATCH_NO_RESULT)))
   end

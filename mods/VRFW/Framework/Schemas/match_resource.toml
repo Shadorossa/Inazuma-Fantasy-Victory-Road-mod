@@ -45,8 +45,9 @@ move_cost = { type = "int", doc = "the price of its own move" }
 values = { type = "table", doc = "free numbers of the pool, for the scripts" }
 [add.entry.MatchResourceMax]
 resource = { type = "string", doc = "a per = \"player\" resource of this mod" }
-default = { type = "int", doc = "the cards not listed" }
-level_ref = { type = "int" }
+card_stat = { type = "string", doc = "the key of the character type's `stats` table that holds a card's max, at level_ref" }
+default = { type = "int", doc = "the cards that store none" }
+level_ref = { type = "int", doc = "the level the values stand for" }
+level_unknown = { type = "int", doc = "the level of a character without one (default: level_ref)" }
 drain_follows_level = { type = "bool" }
 level_curve = { type = "numbers" }
-cards = { type = "table" }

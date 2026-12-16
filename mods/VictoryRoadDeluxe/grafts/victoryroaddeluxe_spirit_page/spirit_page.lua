@@ -10,7 +10,7 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
   S.LAYOUT = @LAYOUT@
   local L = S.LAYOUT.layers
   S.C = {LIST_VISIBLE = VRFW.commands.LAYER_VISIBLE_ALL, TENSION_SCALE = 3413028567}   -- (list, on); (team info, global) -> the team's tension scale
-  S.PRIM_TENSION, S.PRIM_POWER = 3424269865, 2223127589          -- the move window's tension and power number primitives
+  S.PRIM_TENSION, S.PRIM_POWER = @crc:num_tension01@, VRFW.card_prims.PAGE1_NUMBER          -- the move window's tension and power number primitives
   S.NAME_STYLE_AURA = 11                                         -- SKILL_NAME style of an aura window's title
   S.SKILL_LAYER_POINT = @crc:soccer11_15_skill_detail_check_button_guide@                               -- the move detail's attach point while no fill named one
   S.on = false                                                   -- whether the page's attach rows are switched on now

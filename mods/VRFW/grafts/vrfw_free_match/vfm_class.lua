@@ -134,12 +134,12 @@ end
 -- the row's mark box (_list_state_base01) hidden without ClearTicks (the marks are never shown there)
 function VRFW.free_match_classes.box(layer, a2)
   if not VRFW.free_match_classes.rules().ticks then
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, layer, 1445391659 --[[_list_state_base01]], false, a2)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, layer, @crc:_list_state_base01@, false, a2)
   end
 end
 -- The team of `game`'s row of difficulty d (0x836C9C28(game, d)).
 function VRFW.free_match_classes.team(game, d, fallback)
-  local has, team = VRFW.host.command(2204933160, game, d)
+  local has, team = VRFW.host.command(VRFW.commands.GAME_RIVAL_TEAM, game, d)
   if has and type(team) == "number" and team ~= 0 then
     return team
   end
@@ -150,6 +150,7 @@ function VRFW.free_match_classes.marks(game, c)
   if not VRFW.free_match_classes.rules().ticks then
     return false, false
   end
-  return funcLuaCommand(@crc:CMND_GET_SOCCER_GAME_CLEAR_FLAG@, game, 6 + c), funcLuaCommand(479325357, game, 6 + c)
+  local ADVANTAGE_WIN = 479325357   -- (game, difficulty) -> whether the game has its advantage-win mark
+  return funcLuaCommand(@crc:CMND_GET_SOCCER_GAME_CLEAR_FLAG@, game, 6 + c), funcLuaCommand(ADVANTAGE_WIN, game, 6 + c)
 end
 -- VRFW free-match classes end ------------------------------------------------------------------

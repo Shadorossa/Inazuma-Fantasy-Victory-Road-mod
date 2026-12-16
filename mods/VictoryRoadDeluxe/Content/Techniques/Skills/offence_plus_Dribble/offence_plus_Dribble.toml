@@ -1,0 +1,39 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Offence_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff03"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Dribble+",
+  es = "Regate+",
+  fr = "Dribble+",
+  de = "Dribbling+",
+  it = "Dribbling+",
+  pt = "Drible+",
+  ja = "ドリブル+",
+  zh_hans = "盘带+",
+  zh_hant = "盤帶+",
+}
+description = {
+  en = "Raises the power of this player's dribble techniques by 15%.",
+  es = "Aumenta un 15 % la fuerza de las técnicas de regate de este jugador.",
+  fr = "Augmente de 15 % la puissance des techniques de dribble de ce joueur.",
+  de = "Erhöht die Kraft der Dribbeltechniken dieses Spielers um 15 %.",
+  it = "Aumenta del 15% la potenza delle tecniche di dribbling di questo giocatore.",
+  pt = "Aumenta em 15% a força das técnicas de drible deste jogador.",
+  ja = "ドリブル技の威力が１５％アップする",
+  zh_hans = "盘带招式的威力提升15%",
+  zh_hant = "盤帶招式的威力提升15%",
+}
+
+# Regate+: his dribble techniques (technique kind `dribble`) +15 %, as the element Talents.
+[[add.rule]]
+id = "talent_offence_plus_power"
+effects = { dribble_power = "+15%" }

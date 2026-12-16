@@ -12,7 +12,8 @@ read_order = "CrossSeries"
 # * card: his first card (c01000910, fire FW / MF, which his IE3 unit confirms) with the learn list of his IE3 unit
 #   (Inazuma Eleven 3 unitbase / unitstat, unit 71: Gungnir 1, Fire Tornado 10, Fireball Storm 55; its talent Cool Up!
 #   has no move in this game); own stats and passive in Characters/Roster/cross_series.toml;
-# * face icon: the framework renames the base row's retail icon c01000915_l (his IE3 face, no cables) to the new row.
+# * face icon: `icon` copies the retail icon c01000915_l (his IE3 face, no cables) under his row name; with no face icon
+#   the album and every player list that asks for real players leave him out.
 # No built asset: nothing is added to cross_series_frozen_assets.tsv.
 # The template's model with the Neo Japan kit as its own clothes and shoes (in a team he wears the team's kit).
 [[add]]
@@ -23,6 +24,7 @@ template = "VR.Character.Neil_Turner@IE3"
 row = "c90000490"
 
 [add.model]
+icon = "c01000915"
 order = 101
 clothes = "u030201_10"
 shoes = 0x5484B884
@@ -49,4 +51,4 @@ tags = ["striker"]
 
 [edit.param]
 growth_pattern = "specialist"
-stats = { kick = 242, control = 294, technique = 293, pressure = 165, physical = 185, intelligence = 233, agility = 171, freedom = 139 }
+stats = { kick = 242, control = 294, technique = 293, pressure = 165, physical = 185, intelligence = 233, agility = 171, stamina = 194 }

@@ -154,7 +154,7 @@ function VictoryRoadDeluxe.battle_bay_daily_challenge_play()
   end
   VRFW.host.command(T.RULE_SELECT, "")
   funcLuaCommand(1917805374, 3848881948)
-  local ret = funcLuaMenuCommand(2227512519 --[[the Campaign next match request]])
+  local ret = funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_run_match_ids.NEXT_MATCH)
   VictoryRoadDeluxe.battle_bay_daily_challenge_log("match", (prep.k or 0) + 1, "requested", tostring(ret))
   if not ret then
     VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_daily_challenge.UNLOAD)

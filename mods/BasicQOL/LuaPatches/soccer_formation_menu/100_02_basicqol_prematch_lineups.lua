@@ -22,8 +22,10 @@ P.CLOSE_BUTTON = 2785518701
 P.TEAM_PARAM_GUIDE = 3159119257
 P.FORMATION_MENU = 2049316981
 P.CMD_ENTER = 1981080283
+-- The editor's move detail key (CMD_FUNC6's function; its name is not known).
+P.FUNCTION_DETAIL = 3108586762
 -- Functions the read-only view still answers: left, right, detail, close.
-P.ALLOWED_FUNCTIONS = {[2053629800] = true, [3033167124] = true, [3108586762] = true, [318865860] = true}
+P.ALLOWED_FUNCTIONS = {[2053629800] = true, [3033167124] = true, [P.FUNCTION_DETAIL] = true, [318865860] = true}
 -- Unnamed game commands: the chara handle at a lineup position; put a handle at a position; two busy
 -- checks of the editor; the team's chara at a position; the editor's member lists; the pre-kick-off lineup commit;
 -- the team's formation write.

@@ -53,7 +53,7 @@ do
       local r = table.pack(vrfw_vsf_set_formation(a1, a2, a3, a4, a5, a6, a7, ...))
       if type(a1) == "number" and a1 ~= 0 then
         local used = {}
-        local okN, num = funcLuaCommand(2151743654, a1, 8)
+        local okN, num = funcLuaCommand(VRFW.commands.TEAM_INFO, a1, 8)
         for k = 0, ((okN and type(num) == "number") and num or 0) - 1 do
           local ok, _, p = GetTeamMemberInfo(a1, k, a2, a3, true)
           if ok and type(p) == "number" and p >= 0 and p <= 19 then
@@ -73,9 +73,9 @@ do
       if type(set) == "number" then
         local used = {}
         for i = 0, 28 do
-          local okH = funcLuaCommand(1720957768, set, 0, i, 0)
+          local okH = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, set, 0, i, 0)
           if okH then
-            local okP, p = funcLuaCommand(1720957768, set, 0, i, 1)
+            local okP, p = funcLuaCommand(VRFW.commands.TEAM_SET_MEMBER, set, 0, i, 1)
             if okP and type(p) == "number" and p >= 0 and p <= 19 and not IsSoccerPosNo_Reserve(p) then
               used[p] = true
             end

@@ -32,7 +32,7 @@ local HPS_PIECES = { HPS_TILE, HPS_FACE, HPS_FACE_TOP, HPS_SEPARATOR }
 local HPS_CTRL_FEED = "VRFW.controlled_player"
 local HPS_CREATE_LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM   -- (layer) -> the instance count of a layer of this menu
 -- The tile's parts (layout soccer00_51): icon, target marker, percent base and numbers, timer, the count number, base.
-local HPS_ICON_ATLAS = 2301895383                 -- #/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx
+local HPS_ICON_ATLAS = VRFW.crc32("#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx")
 local HPS_ICON_SLOT = @crc:icon_teambuff_dmy01@
 local HPS_ICON_MESH = @crc:_icon_teambuff_dmy01@
 local HPS_TARGET_MESH = @crc:_icon_teambuff_tgt_dmy01@

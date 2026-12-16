@@ -44,10 +44,15 @@ local TR = {
   IDX0 = 64,
   EMPTY = 63,               -- List index of an instance the row has no button for.
   ID = "menu_engine.title_row",
+  -- An upper button's plate, from the retail files (v7.2.1): title00_05 hangs the buttons on _atc_btn01..08 at scale
+  -- 0.8; in title00_07 the plate quad _btn_base01_off (texture btn_base01_off, 392 x 160) stands at (-146, 80) from the
+  -- button's origin (x right, y up). Its shape (alpha >= 128) fills texture rows 1..157 (edges y 1 and 158); each row is
+  -- 324 px wide, and its left edge runs from x 64.9 (top) to 1.8 (bottom): a least-squares fit, 0.4018 px per row.
+  PLATE = {scale = 0.8, x = -146, y = 80, top = 1, bottom = 158, left_top = 64.9, left_bottom = 1.8, row = 324},
   T = "title_menu_2",
 }
 
-local tr = {
+local row_state = {
   ready = false,
   row = nil,
   raw = false,
@@ -63,8 +68,8 @@ local tr = {
 local TR_Log = VRFW.logger.new("title_row")
 
 local function TR_Once(k, ...)
-  if not tr.logged[k] then
-    tr.logged[k] = true
+  if not row_state.logged[k] then
+    row_state.logged[k] = true
     TR_Log(...)
   end
 end
@@ -162,7 +167,7 @@ local function TR_Locked(e)
 end
 
 local function TR_Build()
-  tr.row = false
+  row_state.row = false
   local all = TR_Entries()
   -- the groups' members leave the row (they show in the group's sub-row); a group without members is left out
   local members, entries = {}, {}
@@ -258,23 +263,23 @@ local function TR_Build()
       by_item[e.item] = by_item[e.item] or e
     end
   end
-  tr.row = {slots = row, by_idx = by_idx, by_item = by_item, gone = gone, blen = blen, n = n, members = members,
+  row_state.row = {slots = row, by_idx = by_idx, by_item = by_item, gone = gone, blen = blen, n = n, members = members,
             main = {slots = row, by_idx = by_idx}}
   TR_Log("row: " .. #row .. " buttons (" .. #base .. " of the game, " .. #entries .. " declared: " .. table.concat(names, ", ") .. ")")
 end
 
 local function TR_Row()
-  if not tr.ready or tr.raw then
+  if not row_state.ready or row_state.raw then
     return nil
   end
-  if tr.row == nil then
+  if row_state.row == nil then
     local ok, err = pcall(TR_Build)
     if not ok then
-      tr.row = false
+      row_state.row = false
       TR_Log("ERROR building the row: " .. tostring(err))
     end
   end
-  return tr.row or nil
+  return row_state.row or nil
 end
 
 -- the slot at upper position `pos` (nil = not ours: pass on)
@@ -317,10 +322,10 @@ end
 -- the pointer zone of upper instance p: off while it is empty, on again when it shows a button (changes only)
 local function TR_Zone(r, p)
   local off = not TR_Shown(r, p)
-  if (tr.zone_off[p] == true) == off then
+  if (row_state.zone_off[p] == true) == off then
     return
   end
-  tr.zone_off[p] = off or nil
+  row_state.zone_off[p] = off or nil
   VRFW.host.menu_command(TR.ZONE, TR.UPPER, p, not off)
 end
 
@@ -337,7 +342,7 @@ local function TR_Label(e)
 end
 
 local function TR_Busy()
-  return tr.co ~= nil
+  return row_state.co ~= nil
 end
 
 local function TR_Restore()
@@ -538,7 +543,7 @@ end
 -- the row's instances drawn again for `view` (the row's own or a group's), the focus on instance `focus`
 local function TR_Show(r, view, focus, open)
   r.slots, r.by_idx = view.slots, view.by_idx
-  tr.view = open
+  row_state.view = open
   for p = 0, r.n - 1 do
     funcLuaMenuCommand(TR.VISIBLE, TR.UPPER, p, not r.slots[p + 1].empty)
     TR_Zone(r, p)
@@ -553,7 +558,7 @@ local function TR_Show(r, view, focus, open)
     funcLuaMenuCommand(TR.FOCUS_SET, layer, sel, false)
   end
   funcLuaMenuCommand(TR.FOCUS_SET, TR.UPPER, focus, true)
-  tr.focus = focus
+  row_state.focus = focus
   if type(OnChangeFocus) == "function" then
     pcall(OnChangeFocus, TR.UPPER)
   end
@@ -575,7 +580,7 @@ local function TR_SwapCo(open)
       TR_Show(r, v, v.lo, open)
       TR_Log("group " .. open.e.key .. " open: members at " .. v.lo .. ".." .. v.hi)
     else
-      local from = tr.view and tr.view.from or 0
+      local from = row_state.view and row_state.view.from or 0
       TR_Show(r, r.main, from, nil)
       TR_Log("group closed: the row again, focus " .. from)
     end
@@ -585,13 +590,13 @@ end
 
 local function TR_OpenGroup(e, pos)
   funcLuaCommand(TR.SOUND, TR.DECIDE)
-  tr.co = coroutine.create(function() TR_SwapCo({e = e, from = pos}) end)
+  row_state.co = coroutine.create(function() TR_SwapCo({e = e, from = pos}) end)
   return 1
 end
 
 local function TR_CloseGroup()
   funcLuaCommand(TR.SOUND, TR.BACK)
-  tr.co = coroutine.create(function() TR_SwapCo(nil) end)
+  row_state.co = coroutine.create(function() TR_SwapCo(nil) end)
   return 1
 end
 
@@ -599,8 +604,8 @@ local function TR_Refuse(e)
   funcLuaCommand(TR.SOUND, TR.BUZZER)
   TR_Log("button " .. e.key .. " is locked: refused")
   local text = TR_Text(e.locked_text)
-  if text ~= "" and tr.co == nil then
-    tr.co = coroutine.create(function() TR_MessageCo(text) end)
+  if text ~= "" and row_state.co == nil then
+    row_state.co = coroutine.create(function() TR_MessageCo(text) end)
   end
   return 1
 end
@@ -633,17 +638,17 @@ local function TR_Press(e, nxt, a1, a2)
   if e.kind == "open_menu" then
     funcLuaCommand(TR.SOUND, TR.DECIDE)
     local m = VRFW.ids.crc32(e.value)
-    tr.co = coroutine.create(function() TR_OpenCo(m) end)
+    row_state.co = coroutine.create(function() TR_OpenCo(m) end)
     return
   elseif e.kind == "root_menu" then
     funcLuaCommand(TR.SOUND, TR.DECIDE)
     local m = VRFW.ids.crc32(e.value)
-    tr.co = coroutine.create(function() TR_RootCo(e, m) end)
+    row_state.co = coroutine.create(function() TR_RootCo(e, m) end)
     return
   elseif e.kind == "top_menu" then
     funcLuaCommand(TR.SOUND, TR.DECIDE)
     local m = VRFW.ids.crc32(e.value)
-    tr.co = coroutine.create(function() TR_TopCo(e, m) end)
+    row_state.co = coroutine.create(function() TR_TopCo(e, m) end)
     return
   elseif e.kind == "lua" then
     local f = _G[e.value]
@@ -666,19 +671,19 @@ local function TR_Press(e, nxt, a1, a2)
     end
     if r == 3 and walk then
       -- the main menu over that scene: it walks on at once, with no fade
-      tr.co = coroutine.create(function() TR_WalkCo(e, id, TR.WALK_BACK_FADE) end)
+      row_state.co = coroutine.create(function() TR_WalkCo(e, id, TR.WALK_BACK_FADE) end)
     elseif r == 2 and tonumber(seconds) then
       -- The command asks for black first (a walkable scene's entry: walk_entry_fade_seconds): the row fades the
       -- main menu out, then sends it again with faded = 1.
-      tr.co = coroutine.create(function() TR_FadeCommandCo(e, id, tonumber(seconds), walk) end)
+      row_state.co = coroutine.create(function() TR_FadeCommandCo(e, id, tonumber(seconds), walk) end)
     end
     return
   elseif e.kind == "title" then
     -- the retail press of that title item, from this position; the title focuses this button when it comes back
     VRFW.param.set(TR.FOCUS_KEY, e.item)
-    tr.press = {pos = a2, id = e.as}
+    row_state.press = {pos = a2, id = e.as}
     local r = table.pack(pcall(nxt, a1, a2))
-    tr.press = nil
+    row_state.press = nil
     if not r[1] then
       VRFW.param.clear(TR.FOCUS_KEY)
       error(r[2], 0)
@@ -708,7 +713,7 @@ local function TR_Press(e, nxt, a1, a2)
       return 1
     end
     funcLuaCommand(TR.SOUND, TR.DECIDE)
-    tr.co = coroutine.create(function() TR_ModeCo(e) end)
+    row_state.co = coroutine.create(function() TR_ModeCo(e) end)
     return
   end
   TR_Log("button " .. e.key .. ": action " .. tostring(e.kind) .. " is not one the title row runs")
@@ -738,10 +743,10 @@ end
 
 --- Internal: calls fn with the title row wrappers off (fn, ...); answers its results.
 function VRFW.title_row.retail(fn, ...)
-  local was = tr.raw
-  tr.raw = true
+  local was = row_state.raw
+  row_state.raw = true
   local r = table.pack(pcall(fn, ...))
-  tr.raw = was
+  row_state.raw = was
   if not r[1] then
     error(r[2], 0)
   end
@@ -767,6 +772,43 @@ function VRFW.title_row.position(key)
   return nil
 end
 
+-- The bottom-left corner of upper instance p's plate shape (px of the 1920x1080 screen, y down), or nil.
+local function TR_PlateCorner(p)
+  local x, y = VRFW.host.menu_command(VRFW.commands.LAYER_GLOBAL_POSITION, TR.UPPER, p)
+  if type(x) ~= "number" or type(y) ~= "number" then
+    return nil
+  end
+  local P = TR.PLATE
+  return x + (P.left_bottom + P.x) * P.scale, -y + (P.bottom - P.y) * P.scale
+end
+
+--- Advanced: Where the declared title button `key` stands on screen: left, top, width, height of the part of its
+--- slanted plate a player sees (px of the 1920x1080 screen, y down; the slant included) and the slant (how far right its
+--- top edge stands from its bottom edge); nothing while it is not in the row. The plates overlap: each one covers the
+--- right part of the one before it, so the seen part ends at the next button's left edge, or at its own right edge
+--- when no button follows it. Call only from a callback.
+function VRFW.title_row.place(key)
+  local at = VRFW.title_row.position(key)
+  local r = TR_Row()
+  if at == nil or r == nil then
+    return nil
+  end
+  local left, bottom = TR_PlateCorner(at)
+  if left == nil then
+    return nil
+  end
+  local P = TR.PLATE
+  local row = P.row * P.scale
+  if TR_Shown(r, at + 1) then
+    local next_left = TR_PlateCorner(at + 1)
+    if next_left ~= nil then
+      row = math.min(row, next_left - left)
+    end
+  end
+  local height, slant = (P.bottom - P.top) * P.scale, (P.left_top - P.left_bottom) * P.scale
+  return left, bottom - height, row + slant, height, slant
+end
+
 local function on(point, phase, fn)
   if type(_ENV[point]) == "function" then
     VRFW.host.on(TR.T, point, { id = TR.ID, phase = phase, fn = fn })
@@ -775,8 +817,8 @@ end
 
 if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == "function" and type(Step) == "function" then
   on("OnInit", "around", function(nxt, ...)
-    tr.ready, tr.row, tr.co, tr.press, tr.restore, tr.view = false, nil, nil, nil, nil, nil
-    tr.focus, tr.zone_off = nil, {}
+    row_state.ready, row_state.row, row_state.co, row_state.press, row_state.restore, row_state.view = false, nil, nil, nil, nil, nil
+    row_state.focus, row_state.zone_off = nil, {}
     if VRFW.param.has(TR.FOCUS_KEY) then
       local v = VRFW.param.get(TR.FOCUS_KEY)
       VRFW.param.clear(TR.FOCUS_KEY)
@@ -784,18 +826,18 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
         v = v + 4294967296
       end
       if type(v) == "number" and v ~= 0 then
-        tr.restore = {item = v}
+        row_state.restore = {item = v}
       end
     end
     local r = table.pack(nxt(...))
-    tr.restore = nil
+    row_state.restore = nil
     return table.unpack(r, 1, r.n)
   end)
 
   -- the instances are known: the row can be laid out (after the online guard's own pass on this point)
   on("SetupItemButtonNum", "after", function()
-    tr.ready, tr.row, tr.view = true, nil, nil
-    tr.focus, tr.zone_off = nil, {}
+    row_state.ready, row_state.row, row_state.view = true, nil, nil
+    row_state.focus, row_state.zone_off = nil, {}
   end)
 
   -- an instance laid out (OnOpenLayer, a group swap): an empty one has no pointer zone, a shown one has it again
@@ -816,7 +858,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
         at = a2
       end
       if type(at) == "number" then
-        local to = TR_Skip(r, at, tr.focus)
+        local to = TR_Skip(r, at, row_state.focus)
         if to ~= at then
           funcLuaMenuCommand(TR.FOCUS_SET, a1, at, false)
           funcLuaMenuCommand(TR.FOCUS_SET, a1, to, true)
@@ -825,7 +867,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
             a2 = to
           end
         end
-        tr.focus = to
+        row_state.focus = to
       end
     end
     if a2 == nil and select("#", ...) == 0 then
@@ -896,8 +938,8 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
   end)
 
   on("GetTitleMenuItemId", "around", function(nxt, a1, a2)
-    if tr.press ~= nil and a2 == true and a1 == tr.press.pos then
-      return tr.press.id
+    if row_state.press ~= nil and a2 == true and a1 == row_state.press.pos then
+      return row_state.press.id
     end
     local s = TR_Slot(a1, a2)
     local id
@@ -909,7 +951,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
       id = nxt(a1, a2)
     end
     -- the way back from a "title" press: this button stands for the request it made, the item it pressed does not
-    local back = tr.restore
+    local back = row_state.restore
     if back ~= nil then
       local r = TR_Row()
       local e = r and r.by_item[back.item]
@@ -973,9 +1015,9 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
         return
       elseif s ~= nil and s.pos ~= sel and type(SetSelectItemLayerInfo) == "function" then
         SetSelectItemLayerInfo(TR.UPPER, s.pos)
-        tr.raw = true
+        row_state.raw = true
         local res = table.pack(pcall(nxt, ...))
-        tr.raw = false
+        row_state.raw = false
         SetSelectItemLayerInfo(TR.UPPER, sel)
         if not res[1] then
           error(res[2], 0)
@@ -1024,7 +1066,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     if TR_Busy() then
       return 1
     end
-    if tr.view ~= nil then
+    if row_state.view ~= nil then
       return TR_CloseGroup()
     end
     return nxt(...)
@@ -1037,17 +1079,17 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     return nxt(...)
   end)
 
-  -- frame-calls: steps the title row's coroutine only while one runs (tr.co, made by a row swap or a message); idle
+  -- frame-calls: steps the title row's coroutine only while one runs (row_state.co, made by a row swap or a message); idle
   -- frames call nothing
   on("Step", "after", function()
-    if tr.co ~= nil then
-      local ok, err = coroutine.resume(tr.co)
+    if row_state.co ~= nil then
+      local ok, err = coroutine.resume(row_state.co)
       if not ok then
         TR_Log("ERROR " .. tostring(err))
         pcall(TR_Restore)
       end
-      if not ok or coroutine.status(tr.co) == "dead" then
-        tr.co = nil
+      if not ok or coroutine.status(row_state.co) == "dead" then
+        row_state.co = nil
       end
     end
   end)

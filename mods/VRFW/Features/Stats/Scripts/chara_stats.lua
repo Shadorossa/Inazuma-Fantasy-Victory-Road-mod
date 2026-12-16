@@ -3,7 +3,7 @@
 -- Framework/Scripts name order, docs/internal/scripts.md).
 CharaStats = CharaStats or {}
 
-local E = VRFW.entries
+local Entries = VRFW.entries
 local Stats = VRFW.character.stats
 
 local info, warn = VRFW.logger("chara_stats")
@@ -24,15 +24,15 @@ end
 local function report_providers()
   local lines = {}
   for _, name in ipairs(ENTRIES) do
-    local subs = E.declarers(name)
-    local chain = E.run_order(subs)
+    local subs = Entries.declarers(name)
+    local chain = Entries.run_order(subs)
     local list = {}
-    for _, s in ipairs(chain) do list[#list + 1] = E.label(s) end
+    for _, s in ipairs(chain) do list[#list + 1] = Entries.label(s) end
     ORDER[name] = list
-    lines[#lines + 1] = E.describe(name, subs)
+    lines[#lines + 1] = Entries.describe(name, subs)
     for _, s in ipairs(subs) do
       if s.kind == "hook" and type(s.decl) == "table" and s.decl.game == nil then
-        warn(string.format("%s: %s names %s with an inline signature (P4: game = %q)", name, E.label(s), name, name))
+        warn(string.format("%s: %s names %s with an inline signature (P4: game = %q)", name, Entries.label(s), name, name))
       end
     end
   end

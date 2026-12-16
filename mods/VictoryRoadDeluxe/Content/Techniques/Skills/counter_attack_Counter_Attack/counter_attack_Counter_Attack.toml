@@ -1,0 +1,43 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Counter_Attack"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff19"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Counter-Attack",
+  es = "Contraataque",
+  fr = "Contre-attaque",
+  de = "Konter",
+  it = "Contropiede",
+  pt = "Contra-ataque",
+  ja = "カウンター",
+  zh_hans = "反击",
+  zh_hant = "反擊",
+}
+description = {
+  en = "When this player wins the ball from a rival, his Kick goes up by 20% for 6 seconds.",
+  es = "Cuando este jugador le roba el balón a un rival, su Potencia sube un 20 % durante 6 segundos.",
+  fr = "Quand ce joueur prend le ballon à un adversaire, sa Frappe augmente de 20 % pendant 6 secondes.",
+  de = "Wenn dieser Spieler einem Gegner den Ball abnimmt, steigt sein Schuss 6 Sekunden lang um 20 %.",
+  it = "Quando questo giocatore ruba il pallone a un rivale, il suo Calcio aumenta del 20% per 6 secondi.",
+  pt = "Quando este jogador rouba a bola de um rival, o seu Chute sobe 20% durante 6 segundos.",
+  ja = "相手からボールを奪うと６秒間キック２０％アップ",
+  zh_hans = "从对手脚下抢到球后，6秒内脚力提升20%",
+  zh_hant = "從對手腳下搶到球後，6秒內腳力提升20%",
+}
+
+# «Contraataque»: when he wins the ball from the other side (`possession:change`: the actor is the new owner), his Kick
+# x1.2 for 6 s, so a shot right after the steal is stronger. A second steal within the 6 s starts the time again (one
+# change per source, rules.md §5.1 set_stat). There is no «recent steal» condition on `move_power`, so the boost is a
+# timed stat change, not a power multiplier of the shot itself.
+[[add.rule]]
+id = "talent_counter_attack_kick"
+on = "VR.Event.Steal"
+do = { set_stat = { stat = "kick", mult = "+20%", duration_s = 6 } }

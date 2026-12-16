@@ -6,7 +6,7 @@
 -- at each OnInit, whether a scene may be drawn under the menu, and loads it there.
 do
   local ID = "VRFW.menu_scene.actors"
-  local HOSTS = VRFW.commands.VRFW_MENU_SCENE_HOSTS -- CMND_VRFW_MENU_SCENE_HOSTS (menu) -> true when a scene may be drawn under it
+  local HOSTS = VRFW.commands.VRFW_MENU_SCENE_HOSTS -- CMND_VRFW_MENU_SCENE_HOSTS (menu) -> a scene may be drawn under it, it comes at every open
 
   VRFW.menu_scene = VRFW.menu_scene or {}
   --- Internal: whether the first set of scene `key`'s people stands: true in a menu no scene is drawn under (the

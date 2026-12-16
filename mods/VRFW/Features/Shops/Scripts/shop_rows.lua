@@ -22,7 +22,7 @@ local KIND_UNKNOWN, KIND_PHASE, KIND_CHRONICLE, KIND_FLAG, KIND_GAME = 0, 1, 2, 
 local KIND_TEXT = 5
 local RowLocks = VRFW.shop_row_locks
 -- Condition functions the decoder names (crc32 of their names)
-local FN_GET_PHASE, FN_CHRONICLE_CLEAR, FN_GLOBAL_BIT, FN_GAME_CLEAR = 0xB91936DA, 0xC9783DBF, 0x2A3D4543, 0xB817C9C5
+local FN_GET_PHASE, FN_CHRONICLE_CLEAR, FN_GLOBAL_BIT, FN_GAME_CLEAR = VRFW.crc32("GetPhase"), VRFW.crc32("GetChronicleClearStatusFlag"), VRFW.crc32("GetGlobalBitFlag"), VRFW.crc32("GetSoccerGameClearFlag")
 
 local DECLARED = {}      -- shop id -> { items = set | nil, keep = { flag … }, key }
 local DECLARED_ALL = nil

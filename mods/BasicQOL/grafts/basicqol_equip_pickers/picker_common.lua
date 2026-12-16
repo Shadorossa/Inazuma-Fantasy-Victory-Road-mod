@@ -25,6 +25,20 @@ function Pickers.rules(own)
   return rules
 end
 
+--- The items of picker `kind` ("kit", "emblem") the player does not have yet show as dimmed tiles (VRFW.equip_grid
+--- rules.missing): the picker's album is handed to VRFW once (Scripts/picker_album.lua); before the retail OnInit.
+function Pickers.ask_album(kind)
+  VRFW.host.command(@crc:CMND_BASICQOL_PICKER_ALBUM@, kind)
+end
+
+--- The retail screen (its UpdateItemEquipMenu, `retail`) lets go of the item it holds, for a tile of an item the player
+--- does not have yet. Its call with no item means an empty list and shows the list's empty mark (the big folder behind
+--- the grid): hidden again at once, the list is not empty.
+function Pickers.release_item(retail)
+  retail(0)
+  VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, @crc:cmn01_40_list_base_empty@, 0, false)
+end
+
 --- The dock the screen equips (0 when the parameter is not set); read before the retail OnInit.
 function Pickers.dock()
   if VRFW.host.command(VRFW.commands.PARAM_HAS, VRFW.menu_keys.LINEUP_TEAM_SET) then

@@ -2,30 +2,13 @@ type = "VRFW.Character.Archetype"
 if_option = "keshin_points"
 # The «Reciclaje» archetype (docs/plans/vrd-archetype-recycling.md, docs/framework/archetype.md): a team whose starters
 # carry most of its passives is build 7, the user's or the CPU's alike. Its charge is the PEG / SP its team spent
-# (the team gauge VictoryRoadDeluxe.recycling_spent); the rank effects are passives (passives.toml beside this file).
+# (the team gauge VictoryRoadDeluxe.recycling_spent). The `flag` effects are the links to Victory Road Deluxe's own
+# mechanisms: the totem reel (Features/Souls/Scripts/lib/souls/reel.lua) and the keshin pools
+# (Features/MatchResources) read them.
 
 [[add]]
 id = "Recycling"
-number = 7
-label = "VictoryRoadDeluxe.Archetype_recycling"
-description = "VictoryRoadDeluxe.ArchetypeDesc_recycling"
-rank_up_text = "VictoryRoadDeluxe.ArchetypeRankUp_recycling"  # explanation window: «Condiciones de subida»
-rank_down_text = "VictoryRoadDeluxe.ArchetypeRankDown_recycling"  # «Condiciones de bajada»
-effects_text = "VictoryRoadDeluxe.ArchetypeEffects_recycling"  # «Efectos»
-icon = "victoryroaddeluxe_icon_build_recycling"
-icon_large = "victoryroaddeluxe_icon_build_l_recycling"  # large icon (dock plate, team parameter guide)
-gauge_icon = "victoryroaddeluxe_icon_build_gauge_recycling"  # the controlled player's circle in a match
-passives = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
-  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
-rank_charges = [100, 250, 400, 600, 800]  # PEG / SP spent by the team for ranks 1-5
-charge_resource = "VictoryRoadDeluxe.recycling_spent"
-
-[[add.embed]]
-type = "VRFW.Game.Text"
-
-[[add.embed.add]]
-id = "VictoryRoadDeluxe.Archetype_recycling"
-text = {
+label = {
   en = "Recycling",
   es = "Reciclaje",
   fr = "Recyclage",
@@ -36,24 +19,18 @@ text = {
   zh_hans = "回收",
   zh_hant = "回收",
 }
-
-[[add.embed.add]]
-id = "VictoryRoadDeluxe.ArchetypeDesc_recycling"
-text = {
-  en = "Recycling: each Keshin point or SP spent raises the rank.\nTotem misses fade, keshins give back and come back.",
-  es = "Reciclaje: cada punto de Keshin o SP gastado sube el rango.\nMenos fallos del tótem, los keshin devuelven y vuelven.",
-  fr = "Recyclage : chaque point de Keshin ou SP dépensé monte le rang.\nMoins d'échecs du totem, les keshins rendent et reviennent.",
-  de = "Recycling: Jeder verbrauchte Keshin-Punkt und SP hebt den Rang.\nWeniger Totem-Nieten, Keshins geben zurück und kehren wieder.",
-  it = "Riciclo: ogni punto Keshin o SP speso alza il grado.\nMeno fallimenti del totem, i keshin restituiscono e tornano.",
-  pt = "Reciclagem: cada ponto de Keshin/SP gasto sobe o nível.\nMenos falhas do totem, os keshins devolvem e voltam.",
-  ja = "リサイクル：化身ポイントとSPの[消費/しょうひ]でランクが[上/あ]がる。\nソウルのハズレが[減/へ]り、[化身/けしん]が[返/かえ]して[戻/もど]る。",
-  zh_hans = "回收：每消耗化身点数和SP都会提升等级。\n魂兽失手减少，化身返还并归来。",
-  zh_hant = "回收：每消耗化身點數和SP都會提升等級。\n魂獸失手減少，化身返還並歸來。",
+description = {
+  en = "Nothing is wasted: the Keshin points and SP the team spends\ncome back to help totems and keshins.",
+  es = "Aquí no se tira nada: los puntos de Keshin y SP que gastas\nvuelven para ayudar a tótems y keshin.",
+  fr = "Rien ne se perd : les points de Keshin et SP dépensés\nreviennent aider les totems et les keshins.",
+  de = "Nichts geht verloren: Verbrauchte Keshin-Punkte und SP\nkommen zurück und helfen Totems und Keshins.",
+  it = "Non si butta nulla: i punti Keshin e gli SP spesi\ntornano per aiutare totem e keshin.",
+  pt = "Nada se perde: os pontos de Keshin e SP gastos\nvoltam para ajudar totens e keshins.",
+  ja = "何もむだにしないチーム。\n使った化身ポイントとSPが、ソウルと化身の力になる。",
+  zh_hans = "毫不浪费的队伍。\n消耗的化身点数和SP会回馈给魂兽与化身。",
+  zh_hant = "毫不浪費的隊伍。\n消耗的化身點數和SP會回饋給魂獸與化身。",
 }
-
-[[add.embed.add]]
-id = "VictoryRoadDeluxe.ArchetypeRankUp_recycling"
-text = {
+rank_up_text = {
   en = "Rank +1 per threshold of Keshin points and SP spent",
   es = "Rango +1 en cada umbral de puntos de Keshin y SP gastados",
   fr = "Rang +1 par palier de points de Keshin et SP dépensés",
@@ -63,11 +40,8 @@ text = {
   ja = "化身ポイントとSPの[消費/しょうひ]が[一定量/いっていりょう]に[達/たっ]するごとにランク+1",
   zh_hans = "消耗的化身点数和SP每达到一个阈值，等级+1",
   zh_hant = "消耗的化身點數和SP每達到一個閾值，等級+1",
-}
-
-[[add.embed.add]]
-id = "VictoryRoadDeluxe.ArchetypeRankDown_recycling"
-text = {
+}  # explanation window: «Condiciones de subida»
+rank_down_text = {
   en = "The rank never drops during the match",
   es = "El rango no baja durante el partido",
   fr = "Le rang ne baisse jamais pendant le match",
@@ -77,11 +51,8 @@ text = {
   ja = "[試合中/しあいちゅう]にランクは[下/さ]がらない",
   zh_hans = "比赛中等级不会下降",
   zh_hant = "比賽中等級不會下降",
-}
-
-[[add.embed.add]]
-id = "VictoryRoadDeluxe.ArchetypeEffects_recycling"
-text = {
+}  # «Condiciones de bajada»
+effects_text = {
   en = "Ranks 1-2: fewer totem misses. 3: Keshin points back\n4: no totem misses. 5: the team brings back a spent keshin",
   es = "Rango 1-2: menos fallos de tótem. 3: devuelve puntos de Keshin\n4: tótem sin fallos. 5: el equipo recupera un keshin agotado",
   fr = "Rangs 1-2 : moins d'échecs du totem. 3 : points de Keshin rendus\n4 : totem sans échec. 5 : l'équipe ramène un keshin épuisé",
@@ -91,4 +62,129 @@ text = {
   ja = "ランク1-2：ソウルのハズレが[減/へ]る。3：化身ポイントが[戻/もど]る\n4：ソウルのハズレなし。5：[尽/つ]きた[化身/けしん]をチームで[呼/よ]び[戻/もど]す",
   zh_hans = "等级1-2：魂兽失手减少。3：返还化身点数\n4：魂兽不再失手。5：队伍召回耗尽的化身",
   zh_hant = "等級1-2：魂獸失手減少。3：返還化身點數\n4：魂獸不再失手。5：隊伍召回耗盡的化身",
+}  # «Efectos»
+rank_charges = [100, 250, 400, 600, 800]  # PEG / SP spent by the team for ranks 1-5
+charge_resource = "VictoryRoadDeluxe.recycling_spent"
+effects = [
+  # rank 1: the totem roulette's fail slots weigh 33 % less; ranks 2 and 3: 66 % less; ranks 4 and 5: it never lands on one
+  { flag = { value = "-33", name = "VictoryRoadDeluxe.totem_reel.miss_pct" }, if = { archetype = { name = "VictoryRoadDeluxe.Archetype.Recycling", min = 1, max = 1 } }, to = "team" },
+  { flag = { value = "-66", name = "VictoryRoadDeluxe.totem_reel.miss_pct" }, if = { archetype = { name = "VictoryRoadDeluxe.Archetype.Recycling", min = 2, max = 3 } }, to = "team" },
+  { flag = { value = "-100", name = "VictoryRoadDeluxe.totem_reel.miss_pct" }, if = { archetype = { name = "VictoryRoadDeluxe.Archetype.Recycling", min = 4 } }, to = "team" },
+  # rank 3 and more: a keshin of the team gets back 25 % of the PEG its run spent when the run ends
+  { flag = { value = "+25", name = "VictoryRoadDeluxe.points.refund_pct" }, if = { archetype = { name = "VictoryRoadDeluxe.Archetype.Recycling", min = 3 } }, to = "team" },
+  # rank 5: a keshin whose PEG ran out can be summoned again with a full pool, its cost paid by the teammates in 10 parts
+  { flag = { value = "+10", name = "VictoryRoadDeluxe.points.team_resummon_parts" }, if = { archetype = { name = "VictoryRoadDeluxe.Archetype.Recycling", min = 5 } }, to = "team" },
+]
+
+# focus duel AT / DF of his team, more with each 30 PEG / SP it spent
+[add.passive.Power]
+effects = { duel_power = "+1%", per = { resource = "VictoryRoadDeluxe.recycling_spent", every = 30, max = 40 }, to = "team" }
+icon = "icon_teambuff30"
+max_percent = 40
+text = {
+  en = "Per 30 Keshin points/SP the team spends:\\nteam duel AT/DF [CPASSIVE01]+<VALUE>%[C] (max 40%)",
+  es = "Cada 30 puntos de Keshin/SP que gasta el equipo:\\nAT/DF del equipo en duelos [CPASSIVE01]+<VALUE> %[C] (máx. 40 %)",
+  fr = "Par 30 points de Keshin/SP dépensés par l'équipe :\\nAT/DF de l'équipe en duel [CPASSIVE01]+<VALUE> %[C] (max 40 %)",
+  de = "Je 30 Keshin-Punkte/SP, die das Team verbraucht:\\nDuell-AT/DF des Teams [CPASSIVE01]+<VALUE> %[C] (max. 40 %)",
+  it = "Ogni 30 punti Keshin/SP spesi dalla squadra:\\nAT/DF della squadra nei duelli [CPASSIVE01]+<VALUE>%[C] (max 40%)",
+  pt = "A cada 30 pontos de Keshin/SP gastos pelo time:\\nAT/DF do time em duelos [CPASSIVE01]+<VALUE>%[C] (máx. 40%)",
+  ja = "チームの化身ポイント/SP30[消費/しょうひ]ごとに\\nチームのデュエルAT/DF[CPASSIVE01]+<VALUE>％[C]（[最大/さいだい]40％）",
+  zh_hans = "队伍每消耗30化身点数/SP：\\n队伍对决AT/DF[CPASSIVE01]+<VALUE>%[C]（最多40%）",
+  zh_hant = "隊伍每消耗30化身點數/SP：\\n隊伍對決AT/DF[CPASSIVE01]+<VALUE>%[C]（最多40%）",
+}
+total = {
+  en = "Duel AT/DF per 30 Keshin points or SP spent <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "AT/DF en duelos cada 30 puntos de Keshin/SP gastados <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "AT/DF en duel pour 30 points de Keshin ou SP dépensés <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Duell-AT/DF je 30 verbrauchte Keshin-Punkte oder SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "AT/DF nei duelli ogni 30 punti Keshin o SP spesi <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "AT/DF em duelos a cada 30 pontos de Keshin/SP gastos <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "化身ポイント/SP30でAT/DF<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "每消耗30化身点数或SP的对决AT/DF<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "每消耗30化身點數或SP的對決AT/DF<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+}
+
+# part of the tension he paid back on a dribble or a block he wins with a special move
+[add.passive.Tension]
+effects = [
+  { tension_refund = "+20%", on = { event = "VR.Event.Dribble_Won", using = "technique" } },
+  { tension_refund = "+20%", on = { event = "VR.Event.Block_Won", using = "technique" } },
+]
+icon = "icon_teambuff38"
+text = {
+  en = "Dribble or block won with a special move:\\ntension back [CPASSIVE01]<VALUE>%[C]",
+  es = "Regate o bloqueo ganado con supertécnica:\\ntensión devuelta [CPASSIVE01]<VALUE> %[C]",
+  fr = "Dribble ou blocage gagné avec une technique spéciale :\\ntension rendue [CPASSIVE01]<VALUE> %[C]",
+  de = "Mit Spezialtechnik gewonnenes Dribbling oder Block:\\nSpannung zurück [CPASSIVE01]<VALUE> %[C]",
+  it = "Dribbling o contrasto vinto con una tecnica speciale:\\ntensione restituita [CPASSIVE01]<VALUE>%[C]",
+  pt = "Drible ou bloqueio vencido com técnica especial:\\ntensão devolvida [CPASSIVE01]<VALUE>%[C]",
+  ja = "[必殺技/ひっさつわざ]でドリブル・ブロックに[勝/か]つと\\n[払/はら]ったテンションを[CPASSIVE01]<VALUE>％[C][返/かえ]す",
+  zh_hans = "以必杀技赢得盘带或阻挡：\\n返还士气[CPASSIVE01]<VALUE>%[C]",
+  zh_hant = "以必殺技贏得盤帶或阻擋：\\n返還士氣[CPASSIVE01]<VALUE>%[C]",
+}
+total = {
+  en = "Tension back on a special move win <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Tensión devuelta al ganar con supertécnica <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Tension rendue sur une victoire en technique spéciale <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Spannung zurück nach Sieg mit Spezialtechnik <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Tensione restituita vincendo con tecnica speciale <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Tensão devolvida ao vencer com técnica especial <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "[必殺技/ひっさつわざ][勝利/しょうり]でテンション[返還/へんかん]<PASSIVE_COLOR><VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "必杀技获胜时返还士气<PASSIVE_COLOR><VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "必殺技獲勝時返還士氣<PASSIVE_COLOR><VALUE>%[C]<OVER_PASSIVE_INFO>",
+}
+
+# in his keshin clashes
+[add.passive.Keshin_Clash]
+effects = { keshin_damage_taken = "-50%", keshin_damage_dealt = "+20%" }
+icon = "VictoryRoadDeluxe.recycling_keshin_clash"
+text = {
+  en = "Keshin clash:\\nresistance [CPASSIVE01]+<VALUE>%[C], rival weakness [CPASSIVE01]+20%[C]",
+  es = "Choque de keshin:\\nresistencia [CPASSIVE01]+<VALUE> %[C], debilidad del rival [CPASSIVE01]+20 %[C]",
+  fr = "Choc de keshin :\\nrésistance [CPASSIVE01]+<VALUE> %[C], faiblesse adverse [CPASSIVE01]+20 %[C]",
+  de = "Keshin-Duell:\\nWiderstand [CPASSIVE01]+<VALUE> %[C], Schwäche des Gegners [CPASSIVE01]+20 %[C]",
+  it = "Scontro di keshin:\\nresistenza [CPASSIVE01]+<VALUE>%[C], debolezza rivale [CPASSIVE01]+20%[C]",
+  pt = "Choque de keshin:\\nresistência [CPASSIVE01]+<VALUE>%[C], fraqueza do rival [CPASSIVE01]+20%[C]",
+  ja = "[化身/けしん]バトルで\\n[耐性/たいせい][CPASSIVE01]＋<VALUE>％[C]、[相手/あいて]の[弱/よわ]さ[CPASSIVE01]＋20％[C]",
+  zh_hans = "化身对决：\\n抗性[CPASSIVE01]+<VALUE>%[C]，对手弱点[CPASSIVE01]+20%[C]",
+  zh_hant = "化身對決：\\n抗性[CPASSIVE01]+<VALUE>%[C]，對手弱點[CPASSIVE01]+20%[C]",
+}
+total = {
+  en = "Keshin clash resistance <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Resistencia en choques de keshin <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Résistance en choc de keshin <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Widerstand im Keshin-Duell <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Resistenza negli scontri di keshin <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Resistência em choques de keshin <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "[化身/けしん]バトルの[耐性/たいせい]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "化身对决抗性<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "化身對決抗性<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+}
+
+# the chance that a totem roulette of his team pays its prize twice
+[add.passive.Double_Prize]
+effects = { flag = { value = "+1", name = "VictoryRoadDeluxe.totem_reel.double_pct" }, per = { resource = "VictoryRoadDeluxe.recycling_spent", every = 100, max = 15 }, to = "team" }
+icon = "icon_teambuff18"
+max_percent = 15
+text = {
+  en = "Per 100 Keshin points/SP the team spends:\\nroulette double prize [CPASSIVE01]+<VALUE>%[C] (max 15%)",
+  es = "Cada 100 puntos de Keshin/SP que gasta el equipo:\\npremio doble de la ruleta [CPASSIVE01]+<VALUE> %[C] (máx. 15 %)",
+  fr = "Par 100 points de Keshin/SP dépensés par l'équipe :\\nprix double à la roulette [CPASSIVE01]+<VALUE> %[C] (max 15 %)",
+  de = "Je 100 Keshin-Punkte/SP, die das Team verbraucht:\\nDoppelgewinn am Roulette [CPASSIVE01]+<VALUE> %[C] (max. 15 %)",
+  it = "Ogni 100 punti Keshin/SP spesi dalla squadra:\\npremio doppio alla roulette [CPASSIVE01]+<VALUE>%[C] (max 15%)",
+  pt = "A cada 100 pontos de Keshin/SP gastos pelo time:\\nprêmio duplo na roleta [CPASSIVE01]+<VALUE>%[C] (máx. 15%)",
+  ja = "チームの化身ポイント/SP100[消費/しょうひ]ごとに\\nルーレットの[賞品/しょうひん]２[倍/ばい][CPASSIVE01]+<VALUE>％[C]（[最大/さいだい]15％）",
+  zh_hans = "队伍每消耗100化身点数/SP：\\n轮盘双倍奖励[CPASSIVE01]+<VALUE>%[C]（最多15%）",
+  zh_hant = "隊伍每消耗100化身點數/SP：\\n輪盤雙倍獎勵[CPASSIVE01]+<VALUE>%[C]（最多15%）",
+}
+total = {
+  en = "Roulette double prize per 100 Keshin points/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Premio doble en la ruleta cada 100 puntos de Keshin/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Prix double à la roulette pour 100 points de Keshin ou SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Doppelter Roulette-Gewinn je 100 Keshin-Punkte/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Roulette doppia ogni 100 punti Keshin/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Prêmio duplo na roleta por 100 pontos de Keshin/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "化身ポイント/SP100で[賞品/しょうひん]２[倍/ばい]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "每100化身点数或SP轮盘双倍<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "每100化身點數或SP輪盤雙倍<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }

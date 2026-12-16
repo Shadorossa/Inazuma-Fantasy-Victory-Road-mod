@@ -7,11 +7,13 @@
 -- A declared root menu the game opens itself with no scene up (the game's own way back to it after a match: a root menu
 -- of the rpg MenuState) leaves at its OnInit, before its first frame, under a black cover: once the game's autosave of
 -- its open is written it hands over to the scene loader in the same rpg scene (VRFW.reset.scene_hand_over: no reset, no
--- carry, no reload of the game); the leaving menu's own Steps and input do nothing meanwhile.
+-- carry, no reload of the game); the leaving menu's own Steps and input do nothing meanwhile. A root menu declared with
+-- `on_request` stays bare: it asks for its scene itself (VRFW.reset.hand_over with `scene`) and opens the screen fade over
+-- it when it wants.
 do
   local R = {
     ROOT_MENU = VRFW.commands.VRFW_MENU_SCENE_ROOT_MENU,   -- CMND_VRFW_MENU_SCENE_ROOT_MENU (menu) -> { key, hide_layers, close_menus } | ""
-    HOSTS = VRFW.commands.VRFW_MENU_SCENE_HOSTS,           -- CMND_VRFW_MENU_SCENE_HOSTS (menu) -> true when a scene may be under it
+    HOSTS = VRFW.commands.VRFW_MENU_SCENE_HOSTS,           -- CMND_VRFW_MENU_SCENE_HOSTS (menu) -> a scene may be under it, it comes at every open
     FADE_LAYERS = VRFW.commands.VRFW_MENU_SCENE_FADE_LAYERS,  -- CMND_VRFW_MENU_SCENE_FADE_LAYERS () -> "layer alpha 0 a, 1 a, …"
     VISIBLE = VRFW.commands.SET_LAYER_VISIBLE,             -- CMND_SET_LAYER_VISIBLE (layer, index, on)
     LAYER_EXISTS = VRFW.commands.IS_EXIST_LAYER,           -- CMND_IS_EXIST_LAYER (layer, index)
@@ -168,14 +170,15 @@ do
   if HERE ~= nil then
     VRFW.host_queue = type(VRFW.host_queue) == "table" and VRFW.host_queue or {}
     table.insert(VRFW.host_queue, { "on", HERE, "OnInit", { hosted_only = true, id = "VRFW.menu_scene.root_menu.init", phase = "after", fn = function()
-      st.hosting = VRFW.host.command(R.HOSTS, HERE) == true
+      local hosts, loads = VRFW.host.command(R.HOSTS, HERE)
+      st.hosting = hosts == true
       st.scene, st.frames, st.hidden, st.reopened, st.closed, st.shown = nil, 0, {}, {}, {}, false
       st.room_in, st.room_frame, st.up_ms, st.screen_held = false, 0, nil, false
       st.leaving, st.leave = false, nil
       -- opened by the game with no scene up: into its scene before anything is drawn, the game's autosave (the menu's
       -- own, started at this open) waited for under the black in the menu's Steps, then handed over to the scene loader
       -- in this rpg scene (VRFW.reset.scene_hand_over; the reset way reloaded the whole game: owner log 2026-12-09)
-      if st.hosting and VRFW.host.command(R.STATE) == "idle" then
+      if st.hosting and loads == true and VRFW.host.command(R.STATE) == "idle" then
         local co = coroutine.create(function() return VRFW.reset.scene_hand_over(HERE, log) end)
         local ok, took = coroutine.resume(co)
         if not ok then
@@ -238,8 +241,10 @@ do
         st.hosting = false
       elseif st.room_in and st.frames - st.room_frame >= R.CLOSE_FRAMES then
         st.hosting = false
-        warn(HERE, "not on screen", R.CLOSE_FRAMES, "frame(s) after the room's fade-in began: the screen fade still holds black (closed",
-          tostring(VRFW.host.command(R.SCREEN_BLACK)), ", fading", tostring(VRFW.host.command(R.FADING)), ")")
+        if st.scene.on_request ~= true then
+          warn(HERE, "not on screen", R.CLOSE_FRAMES, "frame(s) after the room's fade-in began: the screen fade still holds black (closed",
+            tostring(VRFW.host.command(R.SCREEN_BLACK)), ", fading", tostring(VRFW.host.command(R.FADING)), ")")
+        end
       end
     end } })
   end

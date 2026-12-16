@@ -1,10 +1,11 @@
 -- The host part of victoryroaddeluxe_skill_board_menu: the board's extension points (Features/SkillBoard/Menus/extension_points.toml).
--- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action or
--- an X action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
+-- A declared entry names a Lua function of this script's VM, called f(phase, ctx): "available" and "guide" for a row action,
+-- an X action or an L2 action, "guide" and "press" for the footer button; "press" runs as the screen's action coroutine; "move_detail"
 -- for a move detail entry, each time the move detail window changes (ctx.move is 0 when it is hidden).
 Board.HOST = {
   ROW = "VictoryRoadDeluxe.skill_board.row_action",
   X = "VictoryRoadDeluxe.skill_board.x_action",
+  L2 = "VictoryRoadDeluxe.skill_board.l2_action",
   BUTTON = "VictoryRoadDeluxe.skill_board.footer_button",
   MOVE_DETAIL = "VictoryRoadDeluxe.skill_board.move_detail",
 }
@@ -94,9 +95,9 @@ local function available_entry(host, row)
   return nil
 end
 
---- Adds the guide entries of the row action and the X action available on row `row`.
-function Board.add_row_guides(list, row, row_key, x_key)
-  for _, pair in ipairs({{Board.HOST.ROW, row_key}, {Board.HOST.X, x_key}}) do
+--- Adds the guide entries of the row actions available on row `row`: `keys` = { { host, guide key } } in guide order.
+function Board.add_row_guides(list, row, keys)
+  for _, pair in ipairs(keys) do
     local e, ctx = available_entry(pair[1], row)
     if e ~= nil and call(e, "guide", ctx) ~= false and type(e.text) ~= "nil" then
       local text = type(e.text) == "number" and e.text or VRFW.crc32(tostring(e.text))
@@ -105,13 +106,13 @@ function Board.add_row_guides(list, row, row_key, x_key)
   end
 end
 
---- Runs the row action (or the X action) available on row `row` as the screen's action.
-function Board.run_row_action(x_action, row)
-  local e, ctx = available_entry(x_action and Board.HOST.X or Board.HOST.ROW, row)
+--- Runs the action of extension point `host` (Board.HOST.ROW, X or L2) available on row `row` as the screen's action.
+function Board.run_row_action(host, row)
+  local e, ctx = available_entry(host, row)
   if e == nil then
     return
   end
-  Board.log(x_action and "x action" or "row action", e.key, "row", row)
+  Board.log("row action", host, e.key, "row", row)
   Board.run(function()
     call(e, "press", ctx)
   end)

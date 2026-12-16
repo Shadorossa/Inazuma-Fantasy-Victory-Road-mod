@@ -1,0 +1,126 @@
+type = "VRFW.Menu"
+# The rows of the balloon of the team dock's box «CONF. DE EQUIPO» for a team with several archetypes
+# (docs/framework/archetype.md §6): icon, name, part and points of each, and the main one's explanation on the right,
+# over the game's balloon (team00_15, 960x216, its own text emptied). One instance per archetype, hung on the joint the
+# game hangs its balloon on and drawn right over it; a copy of a small retail object with seven text nodes:
+#   _text_user_name_title01 / _text_productid_title01              the main archetype's name and, under it, its part and
+#                                                                  points («1/2 - 30 pts»)
+#   _text_user_name01 / _text_productid01                          the same of the others, smaller
+#   _text_productid_title02 / _text_productid02                    always empty
+#   _text_guide01                                                  the explanation (first instance only)
+# Filled by Patches/all/301_archetype_box.lua, which moves _pos_productid_success01 to the instance's row.
+
+[[VRFW.MenuObject]]
+name = "vrfw_archetype_balloon"
+from = "save01_05_user_info"
+priority = 752
+remove = [{ parameter = "m_drawType" }]
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm" } },
+    { parameter = "_text_user_name_title01", values = { 1 = "fs_32_k_lc_2d0_001_sclw" } },
+    { parameter = "_text_productid_title01", values = { 1 = "fs_28_k_lc_2d0_002_nr" } },
+    { parameter = "_text_user_name01", values = { 1 = "fs_28_k_lc_2d0_002_nr" } },
+    { parameter = "_text_productid01", values = { 1 = "fs_26_k_lc_2d0_001_nr" } },
+    { parameter = "_text_guide01", values = { 1 = "fs_26_k_lc_2d0_001_nr" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/51_save/save01/save01_05/save01_05.g4tx"], after = { parameter = "SkeletonAnime" } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "soccer_team_dock_menu", after = "team00_15_build_type_balloon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+layer = "team00_14_build_type_icon"
+attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }]
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_menu"
+add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "team_dock_menu_soccer", after = "team00_15_build_type_balloon" }, { group = "team_dock_menu_soccer_battle", after = "team00_15_build_type_balloon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_menu"
+layer = "team00_14_build_type_icon"
+attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }]
+
+# Layout (the balloon's top left corner is 0, 0; y up)
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+from = "common/menu/51_save/save01/save01_05/save01_05.g4pkm"
+joint = "_pos_base01"
+translate = [0.0, 0.0, 0.0]
+
+# the retail window and its icon: not drawn
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_user_info_base01"
+scale = [0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_user_info_platform_dmy01"
+scale = [0.0, 0.0]
+
+# a row (its middle is y 0); its quads rest at the main archetype's size
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_pos_productid_success01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_icon_archetype_plate"
+copy_of = "_user_info_platform_dmy01"
+texture_slot = "icon_archetype_plate"
+translate = [56.0, 22.0, 0.0]
+scale = [44.0, 44.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_icon_archetype"
+copy_of = "_user_info_platform_dmy01"
+texture_slot = "icon_archetype"
+translate = [58.0, 20.0, 0.0]
+scale = [40.0, 40.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_text_user_name_title01"
+translate = [110.0, 35.0, 0.0]
+scale = [310.0, 40.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_text_user_name01"
+translate = [110.0, 35.0, 0.0]
+scale = [310.0, 40.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_text_productid_title01"
+translate = [110.0, 4.0, 0.0]
+scale = [310.0, 40.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_text_productid01"
+translate = [110.0, 4.0, 0.0]
+scale = [310.0, 40.0]
+
+# the line and the explanation on its right
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_icon_archetype_line"
+copy_of = "_user_info_platform_dmy01"
+parent = "_pos_base01"
+texture_slot = "icon_archetype_line"
+translate = [435.0, -55.0, 0.0]
+scale = [18.0, 106.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
+joint = "_text_guide01"
+translate = [466.0, -43.0, 0.0]
+scale = [440.0, 130.0]

@@ -23,8 +23,8 @@ if VRFW.host ~= nil then
   local PAGE_GUIDE = 1921826160  -- team00_40_change_page_guide
   -- the card's parts, as the game's mode change filler names them
   local PART = {
-    PAGE = { 3407216458, 1377611504, 622567014, 3145665477, 3430431571 },       -- _pos_page01 … _pos_page05
-    PAGE_TITLE = { 3542179801, 1244139107, 2739645270 },                        -- _text_page_title01, 02, 04
+    PAGE = { VRFW.name_ids._pos_page01, VRFW.name_ids._pos_page02, VRFW.name_ids._pos_page03, VRFW.name_ids._pos_page04, VRFW.name_ids._pos_page05 },
+    PAGE_TITLE = { VRFW.name_ids._text_page_title01, VRFW.name_ids._text_page_title02, VRFW.name_ids._text_page_title04 },
     TEXT_FSP = 1179414078, FLAVOR1 = 691026122, AREA = 1899787537, FLAVOR2 = 2956552560, FLAVOR5 = 777911507,
     PAGE1_PART = VRFW.card_prims.PAGE1_NUMBER,
     LIST1 = 1307475940, LIST2 = 3571920478,                                       -- _pos_list01, _pos_list02

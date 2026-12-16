@@ -298,7 +298,7 @@ function VictoryRoadDeluxe.battle_bay_draft_kit_render()
   local k = S.kit_scale
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.KIT, 0, true)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.KIT, S.kit_x - S.BOX_DX * k, -(S.kit_y - S.BOX_DY * k), 0, 0)
-  funcLuaMenuCommand(3362798188, B.KIT, 0, k, k)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.KIT, 0, k, k)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.KIT, S.M_FOCUS, false, 0)
   for _, mesh in ipairs(S.M_UNIT_HIDDEN) do
     funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.KIT, mesh, false, 0)
@@ -351,7 +351,7 @@ function VictoryRoadDeluxe.battle_bay_draft_tactics_render()
       if shown then
         VictoryRoadDeluxe.battle_bay_draft_tactic_plate(slot, S.tactics[slot + 1])
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, B.TACTIC, x, -y, 0, slot)
-        funcLuaMenuCommand(3362798188, B.TACTIC, slot, S.tactics_scale, S.tactics_scale)
+        funcLuaMenuCommand(@crc:CMND_SET_LAYER_INDEX_LOCAL_SCALE@, B.TACTIC, slot, S.tactics_scale, S.tactics_scale)
       else
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.TACTIC, slot, false)
       end

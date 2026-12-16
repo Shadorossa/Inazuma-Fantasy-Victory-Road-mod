@@ -788,38 +788,38 @@ end
 
 -- the side menu
 local function DrawNav(v, cur)
-  local N = HUB.NAV
-  Art("card", "victoryroaddeluxe_battle_bay_league_art_nav", N.X, N.Y, N.W, N.H)
-  local cx = N.X + N.W / 2
-  Crest(v.team, cx, N.CREST_Y, N.CREST)
-  Txt(Fit(TeamName(v.team), 16), cx, N.NAME_Y, 0.85, G.ST.pts_me)
+  local HubNav = HUB.NAV
+  Art("card", "victoryroaddeluxe_battle_bay_league_art_nav", HubNav.X, HubNav.Y, HubNav.W, HubNav.H)
+  local cx = HubNav.X + HubNav.W / 2
+  Crest(v.team, cx, HubNav.CREST_Y, HubNav.CREST)
+  Txt(Fit(TeamName(v.team), 16), cx, HubNav.NAME_Y, 0.85, G.ST.pts_me)
   if v.level then
-    Txt(TextValue2("hub_level", v.level), cx, N.LEVEL_Y, 1.0, G.ST.label_head)
+    Txt(TextValue2("hub_level", v.level), cx, HubNav.LEVEL_Y, 1.0, G.ST.label_head)
   end
-  Rect("mark", SP.sep, N.X + 20, N.SEP_Y - 1, N.X + N.W - 20, N.SEP_Y + 1)
+  Rect("mark", SP.sep, HubNav.X + 20, HubNav.SEP_Y - 1, HubNav.X + HubNav.W - 20, HubNav.SEP_Y + 1)
   for k, it in ipairs(HUB_NAV) do
-    local y = N.ITEM_Y + (k - 1) * N.ITEM_PITCH
-    local yc = y + N.ITEM_H / 2
+    local y = HubNav.ITEM_Y + (k - 1) * HubNav.ITEM_PITCH
+    local yc = y + HubNav.ITEM_H / 2
     local on = cur == k - 1
     if on then
-      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_on", N.ITEM_X + N.ITEM_W / 2, yc, N.ITEM_W, N.ITEM_H)
-      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_ol", N.ITEM_X + N.ITEM_W / 2, yc, N.ITEM_W, N.ITEM_H)
+      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_on", HubNav.ITEM_X + HubNav.ITEM_W / 2, yc, HubNav.ITEM_W, HubNav.ITEM_H)
+      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_ol", HubNav.ITEM_X + HubNav.ITEM_W / 2, yc, HubNav.ITEM_W, HubNav.ITEM_H)
     end
-    Icon(it.icon, N.ICON_X, yc, N.ICON)
-    TxtLeft(Text(it.key), N.LABEL_X, yc, on and 0.9 or 0.85, G.ST.title)
-    Zone("n", k - 1, N.ITEM_X, y, N.ITEM_X + N.ITEM_W, y + N.ITEM_H)
+    Icon(it.icon, HubNav.ICON_X, yc, HubNav.ICON)
+    TxtLeft(Text(it.key), HubNav.LABEL_X, yc, on and 0.9 or 0.85, G.ST.title)
+    Zone("n", k - 1, HubNav.ITEM_X, y, HubNav.ITEM_X + HubNav.ITEM_W, y + HubNav.ITEM_H)
   end
   for k, key in ipairs({ "new_league", "hub_exit" }) do
-    local y = N.PILL_Y[k]
-    local yc = y + N.PILL_H / 2
-    QuadA("card", LG_ART.ATLAS, "victoryroaddeluxe_battle_bay_league_art_pill", cx, yc, N.PILL_W + 4, N.PILL_H + 4)
+    local y = HubNav.PILL_Y[k]
+    local yc = y + HubNav.PILL_H / 2
+    QuadA("card", LG_ART.ATLAS, "victoryroaddeluxe_battle_bay_league_art_pill", cx, yc, HubNav.PILL_W + 4, HubNav.PILL_H + 4)
     local on = cur == #HUB_NAV + k - 1
     if on then
-      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_on", cx, yc, N.PILL_W, N.PILL_H)
-      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_ol", cx, yc, N.PILL_W, N.PILL_H)
+      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_on", cx, yc, HubNav.PILL_W, HubNav.PILL_H)
+      QuadA("band", LG.PLATE_ATLAS_PATH, "list_base_xs01_ol", cx, yc, HubNav.PILL_W, HubNav.PILL_H)
     end
     Txt(Text(key), cx, yc, on and 0.85 or 0.8, G.ST.pts_me)
-    Zone("n", #HUB_NAV + k - 1, cx - N.PILL_W / 2, y, cx + N.PILL_W / 2, y + N.PILL_H)
+    Zone("n", #HUB_NAV + k - 1, cx - HubNav.PILL_W / 2, y, cx + HubNav.PILL_W / 2, y + HubNav.PILL_H)
   end
 end
 

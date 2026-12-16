@@ -9,27 +9,27 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows == nil then
     LOCATOR = VRFW.name_ids.team01_01_list_item_locator,
     -- The slot joints of Features/MenuEngine/Menus/team_dock_half_rows.toml, one per list instance.
     SLOTS = {
-      4146892993,                    -- _atc_half_row_slot01
-      1847968123,                    -- _atc_half_row_slot02
-      421720557,                      -- _atc_half_row_slot03
-      2269537358,                    -- _atc_half_row_slot04
-      4030813400,                    -- _atc_half_row_slot05
-      1766327650,                    -- _atc_half_row_slot06
-      508507636,                     -- _atc_half_row_slot07
-      2398103653,                    -- _atc_half_row_slot08
-      4193720563,                    -- _atc_half_row_slot09
-      2570096918,                    -- _atc_half_row_slot10
-      3996623232,                    -- _atc_half_row_slot11
+      VRFW.name_ids._atc_half_row_slot01,
+      VRFW.name_ids._atc_half_row_slot02,
+      VRFW.name_ids._atc_half_row_slot03,
+      VRFW.name_ids._atc_half_row_slot04,
+      VRFW.name_ids._atc_half_row_slot05,
+      VRFW.name_ids._atc_half_row_slot06,
+      VRFW.name_ids._atc_half_row_slot07,
+      VRFW.name_ids._atc_half_row_slot08,
+      VRFW.name_ids._atc_half_row_slot09,
+      VRFW.name_ids._atc_half_row_slot10,
+      VRFW.name_ids._atc_half_row_slot11,
     },
     RETAIL_JOINTS = 9,               -- the retail row joints `_atc_list01..09`; the later slots hang from the last one
     ATLAS = 4262264508,              -- #/menu/102_team/team01/team01_02/team01_02.g4tx
     SWAP_SPRITE = 558735651,         -- (layer, atlas, sprite, retail sprite, 0, instance)
     -- Each plate: its mesh node, the retail sprite, the sprite of the left cell and of the right cell.
     PLATES = {
-      {1525181930, 2257662053, 112794074, 2492874148},   -- The lit base sprites are _list_base01_on, list_base01_on, half_row_cell_left_on and half_row_cell_right_on.
-      {4270801635, 2203362575, 3624543035, 1864716324},   -- _list_base01_off, list_base01_off, half_row_cell_left_off, half_row_cell_right_off
-      {713202021, 4143695082, 1993600341, 3841771819},    -- _list_base01_ok, list_base01_ok, half_row_cell_left_ok, half_row_cell_right_ok
-      {3034975430, 1755271497, 3904338166, 2056805512},   -- _list_base01_ol, list_base01_ol, half_row_cell_left_ol, half_row_cell_right_ol
+      {VRFW.name_ids._list_base01_on, VRFW.name_ids.list_base01_on, VRFW.name_ids.half_row_cell_left_on, VRFW.name_ids.half_row_cell_right_on},   -- The lit base sprites are _list_base01_on, list_base01_on, half_row_cell_left_on and half_row_cell_right_on.
+      {VRFW.name_ids._list_base01_off, VRFW.name_ids.list_base01_off, VRFW.name_ids.half_row_cell_left_off, VRFW.name_ids.half_row_cell_right_off},
+      {VRFW.name_ids._list_base01_ok, VRFW.name_ids.list_base01_ok, VRFW.name_ids.half_row_cell_left_ok, VRFW.name_ids.half_row_cell_right_ok},
+      {VRFW.name_ids._list_base01_ol, VRFW.name_ids.list_base01_ol, VRFW.name_ids.half_row_cell_left_ol, VRFW.name_ids.half_row_cell_right_ol},
     },
     ROW_LEFT = -97, ROW_WIDTH = 568, ROW_HEIGHT = 72, PITCH = 66,
     -- Cells (index 1 is left, 2 is right) in row units, where the sprites cut the full row: they span the full row's plate.

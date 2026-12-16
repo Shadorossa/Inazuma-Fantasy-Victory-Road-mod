@@ -39,8 +39,8 @@ VRFW.battle_bay_pages_online = {
   -- the game's team info query (team, 2) -> found, the team's name
   TEAM_INFO = 2151743654,
   -- the team name text of each panel side (true = left)
-  NAME_LAYER = {[true] = 2945114490 --[[vs01_44_p1_enjoy_team_select_teamInfo]], [false] = 2708277675 --[[vs01_45_p1_enjoy_team_select_teamInfo]]},
-  NAME_TEXT = {[true] = 3778687894 --[[_text_team_name01]], [false] = 2016633388 --[[_text_team_name02]]},
+  NAME_LAYER = {[true] = 2945114490, [false] = 2708277675},
+  NAME_TEXT = {[true] = 3778687894, [false] = 2016633388},
   SLOT = 2572859650,
   GRID = 106197494 --[[vs01_43_enjoy_team_select_emblem_icon]],
   LOCK = 892105257 --[[mainmenu90_30_lock_icon]],
@@ -79,9 +79,9 @@ function VRFW.battle_bay_pages_online_retail(why)
         VRFW.host.menu_command(711242136, O.LOCK, lock, false)
       elseif type(lock) == "number" and lock >= 0 then
         -- A locked slot's padlock gets the closed look.
-        VRFW.host.menu_command(3405944500, O.LOCK, 868450029 --[[_lock_icon01_off]], true, lock)
-        VRFW.host.menu_command(3405944500, O.LOCK, 3251826719 --[[_lock_icon01_on]], false, lock)
-        VRFW.host.menu_command(3781155141, O.LOCK, lock, 1286797620 --[[Active]], 2, 2274335502 --[[lock]])
+        VRFW.host.menu_command(3405944500, O.LOCK, 868450029, true, lock)
+        VRFW.host.menu_command(3405944500, O.LOCK, 3251826719, false, lock)
+        VRFW.host.menu_command(3781155141, O.LOCK, lock, 1286797620, 2, 2274335502)
       end
     end
   end
@@ -118,7 +118,7 @@ function VRFW.battle_bay_pages_online.reload(outcome)
   if type(slot) == "number" and slot >= 0 then
     local n = funcLuaMenuCommand(1175615627, O.GRID) or 0
     funcLuaMenuCommand(VRFW.commands.FOCUS_SET, O.GRID, slot, true)
-    funcLuaMenuCommand(381797568, O.GRID, 3313461902 --[[cursor]], slot, n)
+    funcLuaMenuCommand(381797568, O.GRID, 3313461902, slot, n)
   end
   B.draw()
   O.log(string.format("network variant reload: every team, category %d/%d page %d/%d, cursor team 0x%08X slot %s",
@@ -212,10 +212,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
@@ -493,8 +493,8 @@ VRFW.battle_bay_pages = {
   SUBWIN = 968210065 --[[sub_window]],
   LOCK = 892105257 --[[mainmenu90_30_lock_icon]],
   PANEL_PITCH = {
-    [3003299608 --[[team00_01_chara_card_left]]] = 1324325467 --[[vs01_46_enjoy_team_select_formation_frame_left]],
-    [3825623416 --[[team00_01_chara_card_right]]] = 187604095 --[[vs01_46_enjoy_team_select_formation_frame_right]],
+    [3003299608] = 1324325467,
+    [3825623416] = 187604095,
   },
   GET_PRIO = 1018283794,
   SET_PRIO = 1491630496,
@@ -872,7 +872,7 @@ end
 function VRFW.battle_bay_pages.release_spares()
   local B = VRFW.battle_bay_pages
   for i in pairs(B.spares) do
-    VRFW.host.menu_command(4176779611 --[[reset icon]], B.GRID, i, B.PRE_KEY)
+    VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, B.GRID, i, B.PRE_KEY)
   end
   B.spares = {}
 end
@@ -890,12 +890,12 @@ local function restore_marks(i)
       return (a[3] == true or a[4] == true) and "P" or "c"
     end
   end
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 3808539401 --[[_pos_enjoy_list01_p1]], false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 2047402675 --[[_pos_enjoy_list01_p2]], false, i)
-  funcLuaMenuCommand(3405944500, B.GRID, 2291119251 --[[_enjoy_list_p2_base02]], false, i)
-  funcLuaMenuCommand(3405944500, B.GRID, 100709232 --[[_enjoy_list_p1_base02]], false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 1061671357, false, i)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, 2790162439, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, 3808539401, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, 2047402675, false, i)
+  funcLuaMenuCommand(3405944500, B.GRID, 2291119251, false, i)
+  funcLuaMenuCommand(3405944500, B.GRID, 100709232, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, 1061671357, false, i)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, 2790162439, false, i)
   return "f"
 end
 
@@ -914,7 +914,7 @@ function VRFW.battle_bay_pages.show_nodes(only)
     if only ~= nil and not only[i] then
       t[#t + 1] = "="
     elseif B.hidden_slots[i] ~= true then
-      funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, B.EMBLEM_NODE, true, i)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, B.EMBLEM_NODE, true, i)
       t[#t + 1] = VRFW.battle_bay_pages.restore_marks(i)
     else
       t[#t + 1] = "-"
@@ -1092,13 +1092,13 @@ function VRFW.battle_bay_pages.redraw(turn)
       end
       if show and not same then
         changed[i] = true
-        funcLuaMenuCommand(801406373, B.GRID, i, 643056375 --[[gray_out]], 1, 1, 1)
+        funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, B.GRID, i, 643056375, 1, 1, 1)
         local kept = not turn and B.crests_kept == true and was and B.drawn[i] == team
         if (not turn or B.hidden_slots[i] == true) and not kept then
-          funcLuaMenuCommand(4176779611 --[[reset icon]], B.GRID, i, B.EMBLEM_TEX)
+          funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, B.GRID, i, B.EMBLEM_TEX)
         end
         SetupEmblemIcon(i, team, unlocked == true, check == true)
-        funcLuaMenuCommand(2158717427 --[[node visible]], B.GRID, B.EMBLEM_NODE, not turn, i)
+        funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.GRID, B.EMBLEM_NODE, not turn, i)
         if not turn then
           VRFW.battle_bay_pages.restore_marks(i)
         end
@@ -1148,8 +1148,8 @@ end
 function VRFW.battle_bay_pages.hint_off()
   local B = VRFW.battle_bay_pages
   if B.hint_lock ~= nil then
-    funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, false, B.hint_lock)
-    funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, false, B.hint_lock)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, false, B.hint_lock)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, false, B.hint_lock)
   end
   B.hint_lock = nil
   B.hint_key = nil
@@ -1164,8 +1164,8 @@ function VRFW.battle_bay_pages.guides_off(keep)
   end
   for k = 0, n - 1 do
     if k ~= keep then
-      funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, false, k)
-      funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, false, k)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, false, k)
+      funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, false, k)
     end
   end
 end
@@ -1208,8 +1208,8 @@ function VRFW.battle_bay_pages.hint()
   s = s:gsub("{chain}", function() return chain end)
   funcLuaMenuCommand(1083631230, B.LOCK, B.TEXT, s, lock)
   funcLuaMenuCommand(1172899594, B.LOCK, lock, B.TEXT)
-  funcLuaMenuCommand(2158717427 --[[node visible]], B.LOCK, B.LOCK_GUIDE, true, lock)
-  funcLuaMenuCommand(2735666188, B.LOCK, B.TEXT, true, lock)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, B.LOCK, B.LOCK_GUIDE, true, lock)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, B.LOCK, B.TEXT, true, lock)
   B.hint_lock = lock
   B.hint_key = key
 end
@@ -1292,7 +1292,7 @@ function VRFW.battle_bay_pages.turn(d, mode)
     VRFW.battle_bay_pages.load_info()   -- the categories of the new season (their count / names may differ)
     B.cat_cursor = {}
   end
-  funcLuaCommand(1917805374, 2500047763 --[[sy0005]])
+  funcLuaCommand(1917805374, 2500047763)
   VRFW.battle_bay_pages.preload(string.format("s%d c%d p%d", B.season, B.cat, B.page))
   -- the cursor stays on its slot (a category turn: the slot left on that category), or the last filled one on a short page
   local to = cursor
@@ -1305,8 +1305,8 @@ function VRFW.battle_bay_pages.turn(d, mode)
   end
   if type(to) == "number" and to ~= cursor then
     local n = funcLuaMenuCommand(1175615627, B.GRID) or 0
-    funcLuaMenuCommand(1778826357, B.GRID, to, true)
-    funcLuaMenuCommand(381797568, B.GRID, 3313461902 --[[cursor]], to, n)
+    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, B.GRID, to, true)
+    funcLuaMenuCommand(381797568, B.GRID, 3313461902, to, n)
   end
   VRFW.battle_bay_pages.draw()
   VRFW.battle_bay_pages.log(string.format("turn mode %d %+d -> season %d/%d category %d/%d page %d/%d cursor %s 1P slot %s", mode, d,
@@ -1609,8 +1609,8 @@ end)()
 VRFW.battle_bay_pages.random = {
   OWNER = "VRFW.battle_bay_pages.random",
   PREVIEW = 789672258,
-  CARDS = {[true] = 3003299608 --[[team00_01_chara_card_left]], [false] = 3825623416 --[[team00_01_chara_card_right]]},
-  TACTICS = {[true] = 2312417854 --[[soccer08_12_tactics_cmd_left]], [false] = 909193856 --[[soccer08_12_tactics_cmd_right]]},
+  CARDS = {[true] = 3003299608, [false] = 3825623416},
+  TACTICS = {[true] = 2312417854, [false] = 909193856},
   -- the pitch places of the panel and the card size the retail UpdateFormation fills them with (small)
   PITCH = 11, SIZE = 2,
   -- frames a late face texture load is looked after once the cards turned to «?» cards

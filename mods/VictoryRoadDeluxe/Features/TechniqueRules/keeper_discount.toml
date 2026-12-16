@@ -1,0 +1,44 @@
+type = "VRFW.Rule.Behaviour"
+
+# A blocked shot leaves the keeper a cheaper save: when a technique block meets a shot and the shot goes on, the next
+# technique of the blocker's keeper against that shot costs less tension, and he can use it with only that price left.
+# A rule of the game: no option switches it. The number is [config.keeper_discount] of options.toml.
+
+[[add]]
+id = "keeper_discount_block"
+online_policy = "off"
+on = "VR.Event.Shot_Through"
+when = { team = "{side}", move_kind = ["block"] }
+do = { set_flag = "VictoryRoadDeluxe.keeper_discount_{side}" }
+
+[[add]]
+id = "keeper_discount_save"
+online_policy = "off"
+on = "VR.Event.Tension_Pay:skill"
+when = { team = "{side}", move_kind = ["catch"], flag = "VictoryRoadDeluxe.keeper_discount_{side}" }
+do = { cost_mult = "${config.keeper_discount.cost_mult}", cost_check = true, clear_flag = "VictoryRoadDeluxe.keeper_discount_{side}" }
+
+# The shot is over: somebody has the ball, it left the pitch, it went in, or another match starts.
+[[add]]
+id = "keeper_discount_off_ball"
+online_policy = "off"
+on = "VR.Event.Possession"
+do = { clear_flag = ["VictoryRoadDeluxe.keeper_discount_user", "VictoryRoadDeluxe.keeper_discount_rival"] }
+
+[[add]]
+id = "keeper_discount_off_set_piece"
+online_policy = "off"
+on = "VR.Event.Set_Piece"
+do = { clear_flag = ["VictoryRoadDeluxe.keeper_discount_user", "VictoryRoadDeluxe.keeper_discount_rival"] }
+
+[[add]]
+id = "keeper_discount_off_goal"
+online_policy = "off"
+on = "VR.Event.Goal"
+do = { clear_flag = ["VictoryRoadDeluxe.keeper_discount_user", "VictoryRoadDeluxe.keeper_discount_rival"] }
+
+[[add]]
+id = "keeper_discount_off_match"
+online_policy = "off"
+on = "VR.Event.Match_Start"
+do = { clear_flag = ["VictoryRoadDeluxe.keeper_discount_user", "VictoryRoadDeluxe.keeper_discount_rival"] }

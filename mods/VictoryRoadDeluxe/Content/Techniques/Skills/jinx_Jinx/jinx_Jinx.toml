@@ -1,0 +1,48 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Jinx"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff29"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Jinx",
+  es = "Gafe",
+  fr = "Poisse",
+  de = "Pechvogel",
+  it = "Iella",
+  pt = "Pé-frio",
+  ja = "やくびょうがみ",
+  zh_hans = "瘟神",
+  zh_hant = "瘟神",
+}
+description = {
+  en = "This player's special moves have a 10% lower chance of a critical hit, and so do rival special moves used against him.",
+  es = "Las supertécnicas de este jugador tienen un 10 % menos de posibilidades de golpe crítico, y las de los rivales contra él también.",
+  fr = "Les techniques spéciales de ce joueur ont 10 % de chances en moins de porter un coup critique, tout comme celles des adversaires contre lui.",
+  de = "Die Spezialtechniken dieses Spielers haben eine um 10 % geringere Chance, kritisch zu treffen, ebenso die gegnerischen gegen ihn.",
+  it = "Le tecniche speciali di questo giocatore hanno il 10% di probabilità in meno di mettere a segno un colpo critico, e anche quelle dei rivali contro di lui.",
+  pt = "As técnicas especiais deste jogador têm 10% menos chance de dar um golpe crítico, e as dos rivais contra ele também.",
+  ja = "自分の必殺技と、自分への相手の必殺技のクリティカル率が１０％ダウン",
+  zh_hans = "该球员的必杀技暴击率降低10%，对手对他使用的必杀技暴击率也降低10%",
+  zh_hant = "該球員的必殺技暴擊率降低10%，對手對他使用的必殺技暴擊率也降低10%",
+}
+
+# «Gafe» (the 3DS やくびょうがみ; drawback chosen by the owner 2026-12-15, option 1): fewer criticals on both sides of
+# his battles. His own special moves -10 critical points (as «Lance crítico» the other way)...
+[[add.rule]]
+id = "talent_jinx_own"
+on = "VR.Event.Critical_Check"
+do = { crit_chance = -10 }
+
+# ...and the rival special moves executed against him -10 too (as «Anti crítico»: the roll's rival carries it).
+[[add.rule]]
+id = "talent_jinx_rival"
+on = "VR.Event.Critical_Check"
+when = { rival = { carries = ["VictoryRoadDeluxe.Technique.Jinx"] } }
+do = { crit_chance = -10 }

@@ -53,6 +53,13 @@ if VRFW.text_fold == nil then
     return (string.gsub(tostring(s or ""), UTF8_CHAR, upper_char))
   end
 
+  --- VRFW.text_fold.upper(s): s in capitals with its accents kept (Évén -> ÉVÉN), for a text shown in capitals. Safe at load.
+  function T.upper(s)
+    return (string.gsub(string.upper(tostring(s or "")), "\195([\160-\182\184-\190])", function(ch)
+      return "\195" .. string.char(string.byte(ch) - 32)
+    end))
+  end
+
   --- Text of the menu VM: case folding, widths, cutting to fit. Safe at load.
   VRFW.text_fold = T
 end
@@ -99,6 +106,9 @@ if VRFW.text_fold.units == nil then
     end
     return out
   end
+
+  --- VRFW.text_fold.atoms(s): the drawn pieces of s in order, each { text, units, wide }: a character, or a whole markup piece (a text shown a piece at a time never splits its markup). Safe at load.
+  T.atoms = atoms
 
   --- VRFW.text_fold.units(s): the display width of s in units (markup counted as drawn). Safe at load.
   function T.units(s)
@@ -281,14 +291,32 @@ if VRFW.text_fold.units == nil then
     return T.cut(s, math.floor((px or 0) / unit))
   end
 
-  --- VRFW.text_fold.measure(layer, idx, node, s): the drawn width of s in a text node, or nil. Call only from OnInit, Step or another callback.
-  function T.measure(layer, idx, node, s)
+  -- The game's width of s in a text node (CMND_GET_MENU_TEXT_RECT_SIZE), or nil.
+  local function rect_width(layer, idx, node, s)
     local ok, w = pcall(funcLuaMenuCommand, VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, idx, node, s)
     w = ok and tonumber(w) or nil
     if w ~= nil and w > 0 and w < 4000 then
       return w
     end
     return nil
+  end
+
+  --- VRFW.text_fold.measure(layer, idx, node, s): the drawn width of s in a text node, or nil. The game measures a pad
+  --- glyph (<CMD_…>) far narrower than it draws it, so each one counts at least two digits of the node's style (the two
+  --- letters text_fold gives it): a word placed after a glyph never runs under it. Call only from OnInit, Step or another callback.
+  function T.measure(layer, idx, node, s)
+    local w = rect_width(layer, idx, node, s)
+    if w == nil or not string.find(s, "<[%u%d_]+>") then
+      return w
+    end
+    local drawn = rect_width(layer, idx, node, "00")
+    if drawn == nil then
+      return w
+    end
+    for glyph in string.gmatch(s, "<[%u%d_]+>") do
+      w = w + math.max(0, drawn - (rect_width(layer, idx, node, glyph) or 0))
+    end
+    return w
   end
 end
 

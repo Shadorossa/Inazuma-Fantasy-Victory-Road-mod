@@ -5,25 +5,13 @@ type = "VRFW.Passive"
 # status lasts 3 s (focus_lose_left / right, docs/game/mechanics/group-duels.md of the research repo): +30 % = about
 # 0.9 s more, the mirror of the talent «Recobro» (× 0.7). Once per duel however many carry it
 # (unique_group).
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "Rough_Play_Down_Time"
-blocks = ["rough_play_down_time_hard_won"]
+effects = { down_time = { value = "+1%", duels = ["hard_attack", "hard_block"] }, to = "team" }
 carried_by = ["victoryroaddeluxe_rough_play_down_time"]
 game_value = true
 unique_group = "rough_play_down_time"
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# the down time of the player his team beats in a hard attack or a hard block duel (match:knockdown, duel kinds
-# power_charge / power_block): + 1 % per point of the game passive's value
-[[add.embed.VRFW.DownTime]]
-id = "rough_play_down_time_hard_won"
-percent = 1
-target = "team"
-duels = ["power_charge", "power_block"]
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]

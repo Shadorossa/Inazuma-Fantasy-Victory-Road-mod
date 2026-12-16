@@ -1,0 +1,39 @@
+type = "VRFW.Hissatsu"
+read_order = "Talents"
+
+[[add]]
+id = "Defence_Plus"
+base = "VR.Technique.Fire_Tornado"
+growth_type = "plus_x"
+manual = true
+category = "passive"
+hud_icon = "icon_teambuff20"
+element = "neutral"
+power = { min = 0, max = 0 }
+name = {
+  en = "Block+",
+  es = "Bloqueo+",
+  fr = "Blocage+",
+  de = "Block+",
+  it = "Blocco+",
+  pt = "Bloqueio+",
+  ja = "ブロック+",
+  zh_hans = "拦截+",
+  zh_hant = "攔截+",
+}
+description = {
+  en = "Raises the power of this player's block techniques by 15%.",
+  es = "Aumenta un 15 % la fuerza de las técnicas de bloqueo de este jugador.",
+  fr = "Augmente de 15 % la puissance des techniques de blocage de ce joueur.",
+  de = "Erhöht die Kraft der Blocktechniken dieses Spielers um 15 %.",
+  it = "Aumenta del 15% la potenza delle tecniche di blocco di questo giocatore.",
+  pt = "Aumenta em 15% a força das técnicas de bloqueio deste jogador.",
+  ja = "ブロック技の威力が１５％アップする",
+  zh_hans = "拦截招式的威力提升15%",
+  zh_hant = "攔截招式的威力提升15%",
+}
+
+# Bloqueo+: his block techniques (technique kind `block`) +15 %, as the element Talents.
+[[add.rule]]
+id = "talent_defence_plus_power"
+effects = { block_power = "+15%" }

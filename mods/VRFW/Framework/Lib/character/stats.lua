@@ -9,7 +9,8 @@ local PROGRESSION_TYPE = "VRFW.Progression"
 -- the growth types in the order of a card's growth_type value (0 slow, 1 normal, 2 fast)
 local GROWTH_ORDER = { "slow", "normal", "fast" }
 
---- The engine order of the stats: the index of each stat name (the chara_param column of a stat is `stat_<name>`).
+--- The engine order of the stats: the index of each stat name (the chara_param column of a stat is `stat_<name>`; the
+--- engine keeps a place for a speed no card has).
 M.INDEX = { kick = 0, control = 1, technique = 2, pressure = 3, physical = 4, intelligence = 5, agility = 6, speed = 7, luck = 8 }
 
 --- The native tables the framework's chara_stats script publishes the own stats in (Features/Stats/Code/chara_stats.toml):
@@ -120,8 +121,10 @@ local function load_cards()
   local columns = { "stats_version", "growth_type", "stat_freedom", "build_type" }
   local stat_column = {}
   for name, i in pairs(M.INDEX) do
-    stat_column[i] = "stat_" .. name
-    columns[#columns + 1] = stat_column[i]
+    if i ~= M.INDEX.speed then
+      stat_column[i] = "stat_" .. name
+      columns[#columns + 1] = stat_column[i]
+    end
   end
   local ok, list = pcall(VRFW.character.cards, { columns = columns })
   if not ok or type(list) ~= "table" then
@@ -131,7 +134,7 @@ local function load_cards()
     local cols = card.cols or {}
     local growth = cols.growth_type
     if (cols.stats_version or 0) ~= 0 and c.growth[growth] then
-      local values = {}
+      local values = { [M.INDEX.speed] = 0 }
       for i, column in pairs(stat_column) do values[i] = clamp(tonumber(cols[column]) or 0, 0, c.highest) end
       if values[M.INDEX.luck] == 0 then values[M.INDEX.luck] = M.derived_luck(values) end
       local key = VRFW.ids.unsigned(card.id)

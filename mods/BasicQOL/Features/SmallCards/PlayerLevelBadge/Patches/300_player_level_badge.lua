@@ -541,6 +541,7 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
   -- no chara (the game reads its coach itself), so it carries no plate: its pieces are dropped.
   local function CardFill(nxt, id, ...)
     local result = Pack(nxt(id, ...))
+    ListChanged()
     local first, second, third = ...
     if id == Cmd.FILL_PLAYER_CARD_BY_TABLE then
       if type(first) == "table" then
@@ -587,6 +588,7 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
   -- The bank's empty card (its UpdateCharaCard with no player, 0: the game hides the card's face, numbers and texts
   -- and sends no card fill; the set grid's «+» card) carries no piece: the pieces of the player it showed go.
   local function CardEmptied(_, layer, idx, handle)
+    ListChanged()
     local rides = B.rides[layer]
     if rides == nil or handle ~= 0 then
       return
@@ -600,8 +602,19 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
   -- itself, with no script call, and calls OnListLayerAllUpdated once its rows are laid out (the game's item list hides
   -- its pieces there by CMND_IS_LAYER_VISIBLE of each item instance). Every card instance carrying pieces, or waiting
   -- for them, takes the list's visibility: the pieces of a card the list hid (a shorter list: a filter, the set grid)
-  -- go with it, never showing over an empty place with the name and level of the row it held before.
+  -- go with it, never showing over an empty place with the name and level of the row it held before. The game calls
+  -- OnListLayerAllUpdated every frame: the instances are asked only in the two calls after the list changed (a row
+  -- drawn, a card filled or emptied), never every frame (owner rule: no game calls per frame in menus).
+  B.LIST_SETTLE = 2
+  B.list_dirty = 0
+  local function ListChanged()
+    B.list_dirty = B.LIST_SETTLE
+  end
   local function ListUpdated()
+    if B.list_dirty <= 0 then
+      return
+    end
+    B.list_dirty = B.list_dirty - 1
     local cards = {}
     local function note(card, idx)
       cards[card] = cards[card] or {}
@@ -642,6 +655,7 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
   VRFW.host.on(stem, "OnSetupLayer", { id = OWNER .. ".setup", phase = "after", fn = PieceSetup })
   -- the banks' own functions (no other screen of lua_patch.toml has them: nothing is hooked there)
   VRFW.host.on(stem, "UpdateCharaCard", { id = OWNER .. ".emptied", phase = "after", fn = CardEmptied })
+  VRFW.host.on(stem, "UpdateItem", { id = OWNER .. ".row", phase = "after", fn = ListChanged })
   VRFW.host.on(stem, "OnListLayerAllUpdated", { id = OWNER .. ".list", phase = "after", fn = function()
     pcall(ListUpdated)
   end })

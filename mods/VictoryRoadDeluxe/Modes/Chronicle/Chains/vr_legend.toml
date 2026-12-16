@@ -1,0 +1,188 @@
+# The match chain board of the Chronicle node that names it (`Chain = "vr_legend"` in chain_vr_legend_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "vr_legend"
+game = "VR.Match.Raimon@VR"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Victory Road Legends",
+  es = "Leyendas de Victory Road",
+  fr = "Légendes de Victory Road",
+  de = "Victory-Road-Legenden",
+  it = "Leggende di Victory Road",
+  pt = "Lendas de Victory Road",
+  ja = "ヴィクトリーロードの伝説の対戦",
+  zh_hans = "胜利之路传说",
+  zh_hant = "勝利之路傳說",
+}
+board = { layout = "hex", cols = 7, rows = 3 }  # the GO boards' isometric lattice (owner rule 2026-11-25): every link joins neighbouring cells, one page
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# Layout (hex 7 x 3, the GO boards' lattice): the matches run from the start along the top row and back along the middle
+# one, Solaria-Zeus last; a lock under the turn and one after Solaria-Zeus each open one chest, the two chests far apart
+# (never side by side), every team leads on (no loose team); the bottom-left cell stays free.
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [1, 1]
+links = ["m04"]
+
+# fbtl_cro09_legend_ORIGINAL_01: Lonewolf Outlaws (tm_cro_legend_ORIGINAL_01), no kit
+[[add.tile]]
+id = "m01"
+at = [6, 2]
+links = ["m06"]
+team = "VR.Team.Lonewolf_Outlaws"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_02: Nippon Mythos (tm_cro_legend_ORIGINAL_02), no kit
+[[add.tile]]
+id = "m02"
+at = [7, 2]
+links = ["m01", "l_new1"]
+team = "VR.Team.Nippon_Mythos"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_03: Ocean Buddies (tm_cro_legend_ORIGINAL_03), no kit
+[[add.tile]]
+id = "m03"
+at = [6, 1]
+links = ["m08"]
+team = "VR.Team.Ocean_Buddies"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_04: Freshbreeze (tm_cro_legend_ORIGINAL_04), no kit
+[[add.tile]]
+id = "m04"
+at = [2, 1]
+links = ["m11"]
+team = "VR.Team.Freshbreeze"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_05: Brute Brawlers (tm_cro_legend_ORIGINAL_05), no kit
+[[add.tile]]
+id = "m05"
+at = [4, 1]
+links = ["m09"]
+team = "VR.Team.Brute_Brawlers_2"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_06: Monochromes (tm_cro_legend_ORIGINAL_06), no kit
+[[add.tile]]
+id = "m06"
+at = [5, 2]
+links = ["m10"]
+team = "VR.Team.Monochromes"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_07: Solaria-Zeus (tm_cro_legend_ORIGINAL_07), own kit «Solaria-Zeus Kit»
+[[add.tile]]
+id = "m07"
+at = [2, 2]
+links = ["l_new2"]
+team = "VR.Team.Solaria_Zeus"
+level = 99
+[[add.tile.rank_reward]]
+rank = "A"
+rival = "kit"
+[[add.tile.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# fbtl_cro09_legend_ORIGINAL_08: Cyber Synapse (tm_cro_legend_ORIGINAL_08), no kit
+[[add.tile]]
+id = "m08"
+at = [7, 1]
+links = ["m02"]
+team = "VR.Team.Cyber_Synapse"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_09: Food Feasters (tm_cro_legend_ORIGINAL_09), no kit
+[[add.tile]]
+id = "m09"
+at = [5, 1]
+links = ["m03"]
+team = "VR.Team.Food_Feasters"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_10: True Raimon Kings (tm_cro_legend_ORIGINAL_10), own kit «Raimon Kings Kit»
+[[add.tile]]
+id = "m10"
+at = [4, 2]
+links = ["m12"]
+team = "VR.Team.True_Raimon_Kings"
+level = 99
+[[add.tile.rank_reward]]
+rank = "A"
+rival = "kit"
+[[add.tile.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+# fbtl_cro09_legend_ORIGINAL_11: Petal Parade (tm_cro_legend_ORIGINAL_11), no kit
+[[add.tile]]
+id = "m11"
+at = [3, 1]
+links = ["m05"]
+team = "VR.Team.Petal_Parade"
+level = 99
+
+# fbtl_cro09_legend_ORIGINAL_12: Justicars (tm_cro_legend_ORIGINAL_12), no kit
+[[add.tile]]
+id = "m12"
+at = [3, 2]
+links = ["m07"]
+team = "VR.Team.Justicars"
+level = 99
+
+# a lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "l_new1"
+kind = "lock"
+at = [7, 3]
+links = ["m02", "c_new1"]
+needs = { previous_rank = "S" }
+
+# a chest: supertechnique upgrade (an ability manual or a move VR lacks) (similar-value rule)
+[[add.tile]]
+id = "c_new1"
+kind = "chest"
+at = [6, 3]
+links = ["l_new1"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+]
+
+# a lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[add.tile]]
+id = "l_new2"
+kind = "lock"
+at = [2, 3]
+links = ["m07", "c_new2"]
+needs = { previous_rank = "S" }
+
+# a chest: Friendship and Passion Points (similar-value rule)
+[[add.tile]]
+id = "c_new2"
+kind = "chest"
+at = [3, 3]
+links = ["l_new2"]
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]

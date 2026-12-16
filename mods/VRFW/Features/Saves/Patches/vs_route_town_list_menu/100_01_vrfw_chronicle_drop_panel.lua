@@ -20,7 +20,7 @@ do
   D.FACE = 346643487
   D.ALPHA = 4231609516                              -- (layer, instance, 1, alpha, mesh)
   D.ANALOG, D.CHECK, D.CTRL = 1440697067, 4265778440, 1332654303
-  D.W_UP, D.W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
+  D.W_UP, D.W_DOWN = 2649361876, 1098743808
   D.BANDS = {
     [0] = {1716659057, 4284183243, 2287747677, 372824062, 1631577960},
     [1] = {1742805750, 4276636492, 2314173402, 395046521, 1619844847},
@@ -28,17 +28,17 @@ do
     [3] = {2619781135, 87024053, 1915277603, 3964421248, 2605413398},
     [4] = {1514509020, 3276587878, 3024876528, 707749459, 1562924741},
     [5] = {4250578944, 1683218874, 324325676, 2368750735, 4197938201},
-    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}    -- mode_base01-05
+    [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866}
   }
   D.N = {
     drop = 2873826273 --[[_pos_drop01]], chr = 2336812131 --[[_pos_chr01]], item = 3822464472 --[[_pos_item01]],
     part = 3165650336 --[[_pos_partition01]], boost = 4108315022 --[[_pos_boost01]], name = 1704438437 --[[_text_name01]],
     base = 4248781227 --[[_list_drop_base01]], plate = 837199438 --[[_item_base01]], dot = 45685608 --[[_num_universe_dot_dmy01]],
     icon = 303536660 --[[_icon_item_dmy01]], icon2 = 2334051246 --[[_icon_item_dmy02]],
-    band = {2913709463 --[[_list_drop_chr_rarity01]], 8, 36, 516, 72},
-    art = {3879379975 --[[_list_drop_chr_dmy01]], 10, 64, 128, 128},
-    percent = {2780643282 --[[_pos_percent01]], 539, 0},
-    pos_icon = {1550177077 --[[_pos_icon_item01]], 69, 0}
+    band = {2913709463, 8, 36, 516, 72},
+    art = {3879379975, 10, 64, 128, 128},
+    percent = {2780643282, 539, 0},
+    pos_icon = {1550177077, 69, 0}
   }
   D.AURA = {band = {23, 35, 724, 69}, art = {629, 64, 128, 128}, percent = {469, 0}, icon = {57, 0}}
   D.ART_DELAY = 6                                   -- frames the portrait stays hidden after its texture is set
@@ -46,10 +46,10 @@ do
   D.art_t, D.art_of, D.stick_beat = {}, {}, nil
 
   local function pos(L, k, n, x, y)
-    VRFW.host.menu_command(1856671416 --[[node translation]], L, k, n[1], x or n[2], y or n[3], 0)
+    VRFW.host.menu_command(VRFW.commands.NODE_TRANSLATION, L, k, n[1], x or n[2], y or n[3], 0)
   end
   local function size(L, k, n, w, h)
-    VRFW.host.menu_command(2885415772 --[[node scale]], L, k, n[1], w or n[4], h or n[5])
+    VRFW.host.menu_command(VRFW.commands.NODE_SIZE --[[node scale]], L, k, n[1], w or n[4], h or n[5])
   end
 
   local function pick_diff(game)
@@ -85,7 +85,7 @@ do
 
   local function place()
     local top = D.TOP
-    local _, y = VRFW.host.menu_command(2491463760 --[[node translation get]], D.WIN, 0, D.PRESENT)
+    local _, y = VRFW.host.menu_command(VRFW.commands.GET_NODE_TRANSLATION, D.WIN, 0, D.PRESENT)
     if type(y) == "number" then
       top = D.TOP - (y - 490)
     end
@@ -104,7 +104,7 @@ local function DropAuraChara(item)
   end
   local has_card, card = VRFW.host.command(2580586398, item, 19)
   if has_card and type(card) == "number" and card ~= 0 then
-    local partner = VRFW.host.command(347353059, card)
+    local partner = VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, card)
     if type(partner) == "number" then
       return partner
     end
@@ -115,7 +115,7 @@ end
 --- Draws the aura's portrait on (mesh, slot) as the game's aura windows do (VRFW.face_icon.AURA_ART); `screen` holds FACE.
 local function DropAuraPortrait(screen, layer, instance, mesh, slot, chara, kind)
   local art = VRFW.face_icon.AURA_ART[kind] or VRFW.face_icon.AURA_ART[0]
-  if art == 12 and VRFW.host.menu_command(2208175668 --[[has Mix-Max face art]], chara) ~= true then
+  if art == 12 and VRFW.host.menu_command(VRFW.commands.HAS_MIX_ART, chara) ~= true then
     art = nil
   end
   if art ~= nil then
@@ -123,7 +123,7 @@ local function DropAuraPortrait(screen, layer, instance, mesh, slot, chara, kind
     if ok and drawn ~= false then
       return true
     end
-    VRFW.host.menu_command(4176779611 --[[ResetFaceIcon]], layer, instance, slot)
+    VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, layer, instance, slot)
   end
   return VRFW.face_icon.request(layer, instance, chara, mesh, slot)
 end
@@ -131,27 +131,29 @@ end
   local function draw_row(k, item, pct)
     local L, N, A = D.LAYER, D.N, D.AURA
     VRFW.host.menu_command(711242136, L, k, true)
-    VRFW.host.menu_command(2158717427 --[[locator visible]], L, N.drop, true, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.drop, true, k)
     VRFW.host.menu_command(3405944500, L, N.drop, true, k)
-    VRFW.host.menu_command(2158717427, L, N.item, true, k)
-    VRFW.host.menu_command(2158717427, L, N.part, false, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.item, true, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.part, false, k)
     VRFW.host.menu_command(3405944500, L, N.part, false, k)
-    VRFW.host.menu_command(2158717427, L, N.boost, false, k)
+    VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.boost, false, k)
     VRFW.host.menu_command(3405944500, L, N.boost, false, k)
     local name = VRFW.host.command(1883585771, item, 0)
     VRFW.host.menu_command(1083631230, L, N.name, (type(name) == "string") and name or "", k)
     VRFW.host.menu_command(1505208242 --[[text visible]], L, N.name, true, k)
     VRFW.host.menu_command(125897167, L, k)
-    VRFW.host.menu_command(3508889864, L, k, N.icon, 1875672568 --[[icon_item_dmy01]], item)
-    VRFW.host.menu_command(3508889864, L, k, N.icon2, 4140117058 --[[icon_item_dmy02]], item)
+    VRFW.host.menu_command(VRFW.commands.SET_ITEM_ICON, L, k, N.icon, 1875672568, item)
+    VRFW.host.menu_command(VRFW.commands.SET_ITEM_ICON, L, k, N.icon2, 4140117058, item)
     VRFW.host.menu_command(D.ALPHA, L, k, 1, 1, N.icon)
     VRFW.host.menu_command(D.ALPHA, L, k, 1, 1, N.icon2)
-    -- the rate
-    VRFW.host.menu_command(1233047821, L, k, 611782757, true)
-    VRFW.host.menu_command(1233047821, L, k, 3396956489, false)
-    local prim = VRFW.host.menu_command(1927054058, L, k, 611782757)
+    -- the rate: one of the row's two number primitives
+    local RATE, OTHER_RATE = 611782757, 3396956489
+    local SET_PRIM_NUMBER = 36541260       -- (layer, instance, primitive index, value)
+    VRFW.host.menu_command(VRFW.commands.PRIM_VISIBLE, L, k, RATE, true)
+    VRFW.host.menu_command(VRFW.commands.PRIM_VISIBLE, L, k, OTHER_RATE, false)
+    local prim = VRFW.host.menu_command(1927054058, L, k, RATE)
     if prim ~= nil then
-      VRFW.host.menu_command(36541260, L, k, prim, pct)
+      VRFW.host.menu_command(SET_PRIM_NUMBER, L, k, prim, pct)
     end
     VRFW.host.menu_command(3405944500, L, N.dot, false, k)
     local oka, kind = VRFW.host.command(D.SKILL, item, 13)
@@ -159,10 +161,10 @@ end
       local oke, elem = VRFW.host.command(D.SKILL, item, 7)
       if not oke or type(elem) ~= "number" or elem < 1 then elem = 1 elseif elem > 5 then elem = 5 end
       local bands = D.BANDS[kind] or D.BANDS[0]
-      VRFW.host.menu_command(2158717427, L, N.chr, true, k)
+      VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.chr, true, k)
       VRFW.host.menu_command(3405944500, L, N.base, false, k)
       VRFW.host.menu_command(3405944500, L, N.plate, false, k)
-      VRFW.host.menu_command(558735651, L, D.T30, bands[elem], 94010567 --[[list_drop_chr_rarity01]], 0, k)
+      VRFW.host.menu_command(VRFW.commands.SET_SPRITE, L, D.T30, bands[elem], 94010567, 0, k)
       VRFW.host.menu_command(3405944500, L, N.band[1], true, k)
       pos(L, k, N.band, A.band[1], A.band[2])
       size(L, k, N.band, A.band[3], A.band[4])
@@ -171,8 +173,8 @@ end
       local chara = DropAuraChara(item)
       if chara ~= 0 and D.art_of[k] ~= chara then
         VRFW.host.menu_command(D.ALPHA, L, k, 1, 0, N.art[1])
-        VRFW.host.menu_command(4176779611 --[[ResetFaceIcon]], L, k, 2605092343 --[[list_drop_chr_dmy01]])
-        local okp, drawn = pcall(DropAuraPortrait, D, L, k, N.art[1], 2605092343 --[[list_drop_chr_dmy01]], chara, kind)
+        VRFW.host.menu_command(VRFW.commands.MODEL_SLOT_RESET, L, k, 2605092343)
+        local okp, drawn = pcall(DropAuraPortrait, D, L, k, N.art[1], 2605092343, chara, kind)
         if okp and drawn == true then
           D.art_of[k], D.art_t[k] = chara, D.ART_DELAY
         else
@@ -188,10 +190,10 @@ end
         D.art_of[k] = nil
       end
     else
-      VRFW.host.menu_command(2158717427, L, N.chr, false, k)
+      VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, L, N.chr, false, k)
       VRFW.host.menu_command(3405944500, L, N.base, true, k)
       VRFW.host.menu_command(3405944500, L, N.plate, true, k)
-      VRFW.host.menu_command(558735651, L, D.W38, 1868240048 --[[item_base01]], 1868240048, 0, k)
+      VRFW.host.menu_command(VRFW.commands.SET_SPRITE, L, D.W38, 1868240048, 1868240048, 0, k)
       pos(L, k, N.band)
       size(L, k, N.band)
       pos(L, k, N.percent)

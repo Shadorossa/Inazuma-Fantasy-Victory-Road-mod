@@ -102,7 +102,7 @@ if BasicQOL.team_file_flow == nil then
     if not Flow.empty(target) and not VRFW.question.ask(text("import_overwrite", tostring(team_name or ""))) then
       return false
     end
-    local ok, placed, skipped, skipped_names, kept, not_applied =
+    local ok, placed, skipped, skipped_names, kept, not_applied, design_notice =
       VRFW.host.command(command("APPLY"), chosen, target.set, ticket, target.template)
     if ok ~= true then
       log("import failed:", tostring(placed))
@@ -124,6 +124,10 @@ if BasicQOL.team_file_flow == nil then
         local names = VRFW.question.list(notice.names, SKIPPED_LINES)
         VRFW.question.notice(VRFW.text_fold.fill_template(VRFW.host.text(notice.text), names))
       end
+    end
+    -- the file's kit design the team could not wear (a kit not in this game, or the designs list full)
+    if type(design_notice) == "string" then
+      VRFW.question.notice(VRFW.host.text(design_notice))
     end
     return true
   end

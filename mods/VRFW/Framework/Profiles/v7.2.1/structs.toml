@@ -394,11 +394,42 @@ Enabled = { at = 0x6721, type = "u8" }
 [struct.MatchTeam]
 size = 0x1130
 [struct.MatchTeam.fields]
+# the side's team archetype (0-5, 6 none), its rank (1-5) and how many level effects the block holds
+Archetype = { at = 0x78, type = "u32" }
+ArchetypeEffects = { at = 0x8, type = "u32" }
+ArchetypeRank = { at = 0x7C, type = "u32" }
 AttackSign = { at = 0x1102, type = "i8" }
 Members = { at = 0x80, type = "u8" }
 OnPitch = { at = 0x1050, type = "u32" }
+# Two synergy slots of 12 bytes, the item id at +0 (the team's [struct.TeamInfo] Synergies, copied for the match).
+Synergies = { at = 0x1018, type = "u32" }
 # the uniform the team plays in (a uniform name id)
 Uniform = { at = 0x1040, type = "u32" }
+
+# The loaded team_build_config ([Game.Root] + Game.RootArchetypes).
+[struct.ArchetypeTable]
+size = 0x58
+[struct.ArchetypeTable.fields]
+Count = { at = 0x50, type = "u32" }
+Records = { at = 0x48, type = "ptr" }
+
+# One game archetype: its charge rows, up and down.
+[struct.ArchetypeRecord]
+size = 0x38
+[struct.ArchetypeRecord.fields]
+Down = { at = 0x18, type = "ptr" }
+DownCount = { at = 0x20, type = "u32" }
+Number = { at = 0x0, type = "u32" }
+Up = { at = 0x8, type = "ptr" }
+UpCount = { at = 0x10, type = "u32" }
+
+# A charge row: what counts (Passive.ArchetypeCharge) and, for a timed one, the seconds (an f32 when its kind is 3).
+[struct.ArchetypeChargeRow]
+size = 0x4C
+[struct.ArchetypeChargeRow.fields]
+Kind = { at = 0x48, type = "u32" }
+Seconds = { at = 0x8, type = "i32" }
+SecondsKind = { at = 0xC, type = "u8" }
 
 # The closure Render.RefreshMatchCharaLook gets: pointers to the keeper byte, the coach byte, the team byte and the member slot.
 [struct.MatchLookRefreshClosure]
@@ -414,6 +445,8 @@ size = 0x80
 [struct.MatchTeamMember.fields]
 Chara = { at = 0x50, type = "u32" }
 Flags = { at = 0x7A, type = "u16" }
+# bit 4: the team's captain
+Marks = { at = 0x6C, type = "u8" }
 Position = { at = 0x71, type = "u8" }
 
 # A team's goal list (MatchInfo.GoalLists + side * size): Match.GoalListMax [struct.MatchGoal] from Goals.
@@ -521,6 +554,8 @@ Partner1 = { at = 0x3C, type = "u32" }
 Partner2 = { at = 0x40, type = "u32" }
 Partner3 = { at = 0x44, type = "u32" }
 PartnerType = { at = 0x38, type = "u8" }
+PowerMax = { at = 0x2A, type = "u16" }
+PowerMin = { at = 0x28, type = "u16" }
 Recast = { at = 0x34, type = "f32" }
 Skill = { at = 0x0, type = "u32" }
 # its category (Technique.SkillInfoFind's record; the move list's aura tabs compare it with the tab's aura kind)
@@ -534,6 +569,8 @@ size = 0x1C
 Rank = { at = 0x15, type = "u8" }
 Recast = { at = 0x4, type = "f32" }
 Skill = { at = 0x0, type = "u32" }
+# its TP cost before the player's own reductions (Technique.RefreshTpCost)
+Tp = { at = 0x10, type = "u16" }
 
 # One entry of a character's skill_list (CharaData.TechniqueList + entry * the size of this struct, and the list
 # BuildSkillListFromBoard 0xD83370 builds): the move, its grade byte and the flag byte the list builder sets.
@@ -905,6 +942,17 @@ Item = { at = 0x4, type = "u32" }
 Sheet = { at = 0x0, type = "u32" }
 TeamSet = { at = 0x8, type = "u8" }
 TeamType = { at = 0x9, type = "u8" }
+
+# The request Menu.SynergyCardIconDraw takes (its second argument; the retail Lua table of command 0x9A3380E3): the
+# player, the card size, and his team: a team set and type, or with ByTeamNo the match team TeamNo.
+[struct.SynergyCardRequest]
+[struct.SynergyCardRequest.fields]
+BigCard = { at = 0x4, type = "u8" }
+ByTeamNo = { at = 0x7, type = "u8" }
+Chara = { at = 0x0, type = "u32" }
+TeamNo = { at = 0x8, type = "u8" }
+TeamSet = { at = 0x5, type = "u8" }
+TeamType = { at = 0x6, type = "u8" }
 
 # One layer of the bright-fade object (Render.BrightFadeLayer(object, layer, start, target): object + layer * size): the
 # start and target colours of its fade, four f32 each (red, green, blue, alpha).
@@ -1484,6 +1532,28 @@ Rows = { at = 0x10, type = "ptr" }
 Store = { at = 0xBBAC, type = "u32" }
 FilterState = { at = 0x465AC, type = "u32" }
 
+# The rows of «Bonificaciones de equipo» (Menu.TeamBonusRowsSort arg 1): Count rows, each an 8-byte pointer at Rows (256
+# places) into Store (256 TeamBonusRow, taken from the first on); then the team they were summed for.
+[struct.TeamBonusRows]
+[struct.TeamBonusRows.fields]
+Count = { at = 0x8, type = "u32" }
+Rows = { at = 0x10, type = "ptr" }
+Store = { at = 0x814, type = "u32" }
+Dock = { at = 0x1C1C, type = "u8" }
+Party = { at = 0x1C1D, type = "u8" }
+Side = { at = 0x1C1E, type = "u8" }
+InMatch = { at = 0x1C1F, type = "u8" }
+
+# One of them, as the menu's UpdateListItem gets it: effect, value, highest value, then the element and position icons.
+[struct.TeamBonusRow]
+size = 0x14
+[struct.TeamBonusRow.fields]
+Effect = { at = 0x0, type = "u32" }
+Value = { at = 0x4, type = "f32" }
+Highest = { at = 0x8, type = "f32" }
+Element = { at = 0x10, type = "u8" }
+Position = { at = 0x11, type = "u8" }
+
 # The spirit list's store (Card.SpiritListSort arg 1 = the list view + 0x1E8; the summon list of soccer_summon_menu):
 # Count rows, each row an 8-byte pointer at Rows; the rows point into Store, 0x24 bytes each (the builder 0xD7ABD0):
 # +0 u32 handle (bits 0-12 the record index, 13-17 the container kind, kind 5 = seasonal), +4 u32 card (chara_param),
@@ -1706,3 +1776,107 @@ UsedBytes = { at = 0x54, type = "u32" }
 Blocks = { at = 0x58, type = "u32" }
 PeakBytes = { at = 0x5C, type = "u32" }
 PeakBlocks = { at = 0x60, type = "u32" }
+
+# One of the engine's fixed lists (lives::CListData: the registries Resource.*List, Menu.ResourcePairs,
+# Image.TextureLoadQueue). Entries at Entries, Free = the unused ones of Capacity (the add 0x2D1F10 answers 0 at 0);
+# Head = the first used index, its node sits at Entries + Nodes + index * MenuLayerNode (an index >= Capacity ends it).
+[struct.ResourceList]
+[struct.ResourceList.fields]
+Entries = { at = 0x8, type = "ptr" }
+Head = { at = 0x10, type = "u16" }
+Free = { at = 0x1A, type = "u16" }
+Nodes = { at = 0x1C, type = "u32" }
+Capacity = { at = 0x24, type = "u16" }
+
+# Animation.Lists: the motion lists of every object alive (one per object and motion kind, found by the object's name:
+# 0x5AD570), then the list of the motions they hold for each kind. An object whose list or motion finds no free entry
+# never gets it, and a menu layer waits for its material motion before it takes its meshes (0x50AC30).
+[struct.AnimationLists]
+[struct.AnimationLists.fields]
+Lists = { at = 0x0, type = "u8" }
+Motion = { at = 0x48, type = "u8" }
+Material = { at = 0x90, type = "u8" }
+TexturePattern = { at = 0xD8, type = "u8" }
+Visibility = { at = 0x120, type = "u8" }
+Reference = { at = 0x1B0, type = "u8" }
+
+# One entry of Menu.ResourcePairs: a resource a menu object waits for (Menu = the owner's MenuObject.LoadGroup).
+[struct.MenuResourcePair]
+size = 0x10
+[struct.MenuResourcePair.fields]
+Resource = { at = 0x0, type = "ptr" }
+Menu = { at = 0x8, type = "u32" }
+
+# One entry of Image.TextureLoadQueue.
+[struct.TextureLoadEntry]
+size = 0x18
+[struct.TextureLoadEntry.fields]
+Texture = { at = 0x0, type = "ptr" }
+
+# A loaded file's record (CResTexture, CResMesh...): Name = the crc32 of its path, Request = its file request while it
+# loads (0 = none; bit 31 = a request group), Finished = a texture's load ended, well or not (0 with no request = it was
+# never asked for, and its model waits for ever: 0x512A30).
+[struct.GameResource]
+[struct.GameResource.fields]
+Name = { at = 0x8, type = "u32" }
+Request = { at = 0x10, type = "u32" }
+Finished = { at = 0x15, type = "u8" }
+
+# Every resource's vtable: Ready = bool(resource), its data is there.
+[struct.GameResourceVtable]
+[struct.GameResourceVtable.fields]
+Ready = { at = 0x10, type = "ptr" }
+
+# One file request (File.RequestArray + (GameResource.Request - 1) * size; 0x4BFDC0 steps State; 0 = free).
+[struct.FileRequest]
+size = 0x128
+[struct.FileRequest.fields]
+Path = { at = 0x9C, type = "u8" }
+State = { at = 0x122, type = "i8" }
+
+# A game object a menu layer shows (MenuLayer.Object): its component list and the link of its model component
+# (0 = none, else the ModelComponent + ModelComponent.ObjectLink).
+[struct.LayerObject]
+[struct.LayerObject.fields]
+Components = { at = 0xE8, type = "ptr" }
+ModelLink = { at = 0xF0, type = "ptr" }
+
+# A game object's model component (gmdCObjModelComponent, vtable 0x19C4848; static RE v7.2.1). 0x530440 builds the model
+# when the object is made, out of what is loaded then; the rest is built by the component's build step (0x525F40 ->
+# 0x525980), run once a frame by the component list's update (0x4AAC70) while Enabled and BuildStep are set. It takes
+# the meshes only once the skeleton is there and no texture is pending. Next = the next component of that list.
+[struct.ModelComponent]
+[struct.ModelComponent.fields]
+Next = { at = 0x40, type = "ptr" }
+Enabled = { at = 0x5C, type = "u8" }
+BuildStep = { at = 0x5D, type = "u8" }
+ObjectLink = { at = 0x60, type = "u8" }
+Model = { at = 0x70, type = "u8" }
+
+# A model component's vtable: List = the ModelComponentList it is updated in (0x81B20).
+[struct.ModelComponentVtable]
+[struct.ModelComponentVtable.fields]
+List = { at = 0x1B0, type = "ptr" }
+
+# The update list of one component class (0x2CFA30): nothing of it is updated while Skipped, and only a list whose
+# BuildPhases has the phase's bit runs the build step.
+[struct.ModelComponentList]
+[struct.ModelComponentList.fields]
+Head = { at = 0x8, type = "ptr" }
+Phases = { at = 0x32, type = "u8" }
+BuildPhases = { at = 0x36, type = "u8" }
+Skipped = { at = 0x21E, type = "u8" }
+
+# A model (ModelComponent + ModelComponent.Model). Pending while its pack, its skeleton or a texture loads, PackPending
+# is set or MeshesPending has a mesh's bit (0x512930); Bones = 0 until its skeleton is taken.
+[struct.Model]
+[struct.Model.fields]
+Pack = { at = 0x118, type = "ptr" }
+Skeleton = { at = 0x120, type = "ptr" }
+Meshes = { at = 0x128, type = "ptr" }
+Textures = { at = 0x130, type = "ptr" }
+Bones = { at = 0x1EC, type = "u16" }
+TextureCount = { at = 0x288, type = "u8" }
+MeshCount = { at = 0x28A, type = "u8" }
+MeshesPending = { at = 0x28B, type = "u8" }
+PackPending = { at = 0x29A, type = "u8" }

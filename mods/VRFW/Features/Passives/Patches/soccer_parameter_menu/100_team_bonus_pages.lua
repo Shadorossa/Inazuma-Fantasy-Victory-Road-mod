@@ -28,7 +28,7 @@ if VRFW.host ~= nil and VRFW.team_bonus_pages == nil then
   VRFW.team_bonus_pages = P
 
   local STEM = "soccer_parameter_menu"
-  local RETAIL_FRAMES = { 862546245, 894775456, 1271870573 }   -- the game's team / aura / override frames
+  local RETAIL_FRAMES = { VRFW.name_ids.soccer11_21_formation_team_passive_list_base, VRFW.name_ids.soccer11_21_formation_aura_passive_list_base, VRFW.name_ids.soccer11_21_formation_override_skill_list_base }   -- the game's team / aura / override frames
   local DOT_LAYER = VRFW.crc32("vrfw_team_bonus_dots")
   local DOT_COUNT = 6                       -- instances of vrfw_team_bonus_dots (Features/MenuEngine/Menus/team_bonus_pages.toml)
   local DOT_PITCH = 28                      -- the game's page dots: 28 px apart (soccer11_21 _page02_01 .. _03)

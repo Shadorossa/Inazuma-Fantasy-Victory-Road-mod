@@ -111,15 +111,11 @@ local function player_sets_part()
       tostring(marked))
   end
 
-  -- Saved set `index` of the shown player (his card's build, or his set in the active team); nil when the slot is empty.
+  -- Saved set `index` of the shown player (his card's build, or his set in the active team) and its stored text; nil
+  -- when the slot is empty.
   local function read(index)
     migrate_old_sets()
-    local stored, match = call(Builds.store().GET, chara, index)
-    local set = Builds.decode(stored, chara)
-    if set ~= nil then
-      set.match = type(match) == "string" and match or ""
-    end
-    return set
+    return Builds.build(chara, index)
   end
 
   -- The ENCODE / EXPORT values of `set` after the name: moves, Spirit, equipment, custom passive, passives, configured.
@@ -487,8 +483,8 @@ local function player_sets_part()
   end
 
   local function saved_cell(index, position)
-    local set = read(index)
-    return {kind = "saved", index = index, set = set, grey = set == nil, stored = call(Builds.store().GET, chara, index),
+    local set, stored = read(index)
+    return {kind = "saved", index = index, set = set, grey = set == nil, stored = stored,
       names = {move = move_name, item = item_name, equipment = equipment, locked = locked},
       name = text(TEXT.SAVED_ROW, position, set ~= nil and set.name or text(TEXT.EMPTY))}
   end

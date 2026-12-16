@@ -15,7 +15,7 @@
       KGATE = {@crc:inarogue_ird_kindgate@},
     },
     -- Class plate over the VS banner (retail icon_class.g4tx of the game's language).
-    CLASS_TEX = 1103995203 --[[#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx]],                   -- #/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx
+    CLASS_TEX = VRFW.crc32("#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx"),
     CLASS_NODE = @crc:icon_class_dmy01@,                     -- icon_class_dmy01
     CLASS = {[3] = @crc:gtxt_class02@, [7] = @crc:gtxt_class03@, [8] = @crc:gtxt_class03@, [9] = @crc:gtxt_class02@},
     CLASS_DEFAULT = @crc:gtxt_class01@,

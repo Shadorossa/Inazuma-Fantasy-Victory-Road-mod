@@ -1,0 +1,495 @@
+# The match chain board of the Chronicle node that names it (`Chain = "gx_earth_space"` in chain_gx_earth_space_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "gx_earth_space"
+game = "VR.Match.Royal_Academy@GO3"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Earth and Space Routes",
+  es = "Rutas de la Tierra y del espacio",
+  fr = "Routes de la Terre et de l'espace",
+  de = "Routen der Erde und des Alls",
+  it = "Percorsi della Terra e dello spazio",
+  pt = "Rotas da Terra e do espaço",
+  ja = "地球と宇宙の対戦ルート",
+  zh_hans = "地球与宇宙对战路线",
+  zh_hant = "地球與宇宙對戰路線",
+}
+board = { layout = "hex", cols = 21, rows = 6 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [11, 3]
+links = ["m01", "l19", "s2l17", "s3l13", "s4l14", "s6l15"]
+
+# 1: A Nuestra Bola (gx_01, original level 16; new team)
+[[add.tile]]
+id = "m01"
+at = [11, 2]
+links = ["m11"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M01"
+level = 94
+drops = {
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Technique.Fortissimo" = 35,  # «Fortissimo» (original drop)
+  "VR.Technique.Shot_Pocket" = 30,  # «Shot Pocket» (original drop)
+  "eq_mi9181632" = 20,  # «Despairado gloves» (drop of a team not on the board)
+  "VR.Technique.White_Hole" = 10,  # «White Hole» (drop of a team not on the board)
+  "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a move this team plays)
+}
+
+# 2: Fashionistas (gx_01, original level 27; new team)
+[[add.tile]]
+id = "m02"
+at = [13, 2]
+links = ["m03"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M02"
+level = 105
+drops = {
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Equipment.Colorful_Bracelet" = 35,  # «Colorful Bracelet» (original drop)
+  "VR.Technique.Gigaton_Head" = 25,  # «Gigaton Head» (original drop)
+  "eq_ac9363502" = 20,  # «Inazuma pendant» (original drop)
+  "eq_sh9207318" = 20,  # «National boots» (original drop)
+  "eq_sh9773010" = 15,  # «Legendary boots» (original drop)
+}
+
+# 3: Intelectuales (gx_02, original level 15; new team)
+[[add.tile]]
+id = "m03"
+at = [14, 1]
+links = ["s4c27"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M03"
+level = 94
+drops = {
+  "VR.Equipment.Rusty_Pendant" = 50,  # «Rusty Pendant» (original drop)
+  "VR.Technique.Future_Eye" = 45,  # «Future Eye» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Technique.Meteor_Blade" = 20,  # «Meteor Blade» (original drop)
+  "VR.Technique.Big_Ball_Trick" = 20,  # «Big Ball Trick» (original drop)
+  "VR.Technique.Blast_Mine" = 20,  # «Blast Mine» (original drop)
+}
+
+# 4: Mimy Ears (gx_02, original level 28; new team)
+[[add.tile]]
+id = "m04"
+at = [9, 2]
+links = ["m07"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M04"
+level = 107
+drops = {
+  "eq_sh9845446" = 40,  # «Bright sandals» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Technique.Bubble_Gum" = 30,  # «Bubble Gum» (original drop)
+  "eq_mi9139141" = 20,  # «Space Rankers Gloves» (drop of a team not on the board)
+  "VR.Technique.Galactic_Gigafall" = 10,  # «Galactic GigaFall» (drop of a team not on the board)
+  "eq_ac9549452" = 10,  # «Destruction pendant» (drop of a team not on the board)
+}
+
+# 5: Smiley Cosmos (gx_02, original level 31; new team)
+[[add.tile]]
+id = "m05"
+at = [7, 1]
+links = ["s4c04"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M05"
+level = 110
+drops = {
+  "VictoryRoadDeluxe.Item.Charming_Camel" = 50,  # original drop
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Technique.Jumping_Jack" = 25,  # «Jumping Jack » (original drop)
+  "VR.Technique.Stargazer" = 10,  # «Stargazer» (drop of a team not on the board)
+  "VR.Technique.Scream_Of_Eden" = 10,  # «Scream of Eden» (drop of a team not on the board)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+}
+
+# 6: Rubios de Bote (gx_03, original level 13; new team)
+[[add.tile]]
+id = "m06"
+at = [9, 4]
+links = ["m08"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M06"
+level = 94
+drops = {
+  "VR.Item.Energy_Drink" = 50,  # «Energy Drink» (original drop)
+  "VR.Technique.Sonic_Shot" = 45,  # «Sonic Shot» (original drop)
+  "eq_mi9760968" = 45,  # «Leather bracelet» (original drop)
+  "VictoryRoadDeluxe.Item.Warm_Scarf" = 30,  # original drop
+  "eq_mi9325242" = 20,  # «Kids gloves» (original drop)
+  "eq_ac9363502" = 15,  # «Inazuma pendant» (original drop)
+}
+
+# 7: Linces (gx_03, original level 14; new team)
+[[add.tile]]
+id = "m07"
+at = [8, 1]
+links = ["m05"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M07"
+level = 95
+drops = {
+  "eq_mi9564217" = 50,  # «Sports gloves» (original drop)
+  "VR.Technique.Bewildered" = 40,  # «Bewildered» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VictoryRoadDeluxe.Item.Rumoured_Game_Console" = 20,  # original drop
+  "VR.Tactic.Dark_Thunder" = 15,  # «Dark Thunder» (original drop)
+  "VR.Technique.Doom_Spear" = 10,  # «Doom Spear» (original drop)
+}
+
+# 8: Ojos Velados (gx_03, original level 16; new team)
+[[add.tile]]
+id = "m08"
+at = [8, 4]
+links = ["s4c09"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M08"
+level = 97
+drops = {
+  "VR.Technique.Runaway_Train" = 45,  # «Runaway Train» (original drop)
+  "eq_sh9898746" = 40,  # «Waterproof boots» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "eq_mi9680638" = 20,  # «Active bracelet» (original drop)
+  "VR.Technique.Power_Shield" = 10,  # «Power Shield» (original drop)
+  "VR.Technique.Emperor_Penguin_No_3" = 5,  # «Emperor Penguin No. 3» (original drop)
+}
+
+# 9: Torreones (gx_04, original level 39; vanilla team)
+[[add.tile]]
+id = "m09"
+at = [13, 4]
+links = ["m10"]
+team = "VR.Team.Highyard_Giants"
+level = 105
+drops = {
+  "VR.Item.Energy_Drink" = 35,  # «Energy Drink» (original drop)
+  "VR.Technique.Fancy_Footwork" = 25,  # «Fancy-Footwork» (original drop)
+  "VR.Technique.Brimstone_Rain" = 20,  # «Brimstone Rain» (original drop)
+  "VR.Technique.Volcanic_Lightning" = 10,  # «Volcanic Lightning» (drop of a team not on the board)
+  "VR.Technique.Format_Disk" = 10,  # «Format Disk» (drop of a team not on the board)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+}
+
+# 10: Ojos Azules (gx_04, original level 43; vanilla team)
+[[add.tile]]
+id = "m10"
+at = [14, 3]
+links = ["m12"]
+team = "VR.Team.Sapphire_Iridics"
+level = 109
+drops = {
+  "VR.Item.Energy_Drink" = 35,  # «Energy Drink» (original drop)
+  "VR.Technique.Anchors_Aweigh" = 25,  # «Anchors Aweigh» (original drop)
+  "eq_mi9247554" = 25,  # «Flurry gloves» (original drop)
+  "eq_ac9353168" = 25,  # «Paradise pendant» (original drop)
+  "VR.Technique.Asteride" = 20,  # «Asteride» (original drop)
+  "VR.Technique.Asterocks" = 25,  # «Asterocks» (drop of a team not on the board)
+}
+
+# 11: Goleadores de Sengoku (gx_04, original level 28; new team)
+[[add.tile]]
+id = "m11"
+at = [11, 1]
+links = ["s4c32"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M11"
+level = 94
+drops = {
+  "VR.Item.Energy_Drink" = 35,  # «Energy Drink» (original drop)
+  "VR.Technique.Overnight_Fortress" = 30,  # «Overnight Fortress» (original drop)
+  "VR.Technique.Okehazama_Ravine" = 25,  # «Okehazama Ravine» (original drop)
+  "VR.Technique.Mugen_The_Hand" = 15,  # «Mugen the Hand» (drop of a team not on the board)
+  "VR.Technique.Legendary_Wolf" = 25,  # «Legendary Wolf» (drop of a team not on the board)
+  "VR.Technique.Combustion_Catch" = 15,  # «Combustion Catch» (a move this team plays)
+}
+
+# 12: Ojos Rojos (gx_04, original level 47; vanilla team)
+[[add.tile]]
+id = "m12"
+at = [15, 3]
+links = ["s5l15", "m14"]
+team = "VR.Team.Ruby_Iridics"
+level = 113
+drops = {
+  "VR.Technique.Fire_Drill" = 25,  # «Fire Drill» (original drop)
+  "eq_sh9053438" = 25,  # «Wildfire boots» (original drop)
+  "eq_mi9485307" = 25,  # «Wildfire gloves» (original drop)
+  "VR.Technique.Whirlpool" = 20,  # «Whirlpool» (original drop)
+  "VR.Technique.Criss_Cross" = 15,  # «Criss-Cross» (original drop)
+  "VR.Technique.God_Hand_X" = 10,  # «God Hand X» (drop of a team not on the board)
+}
+
+# 13: Academia Alius (gx_05, original level 53; new team)
+[[add.tile]]
+id = "m13"
+at = [17, 2]
+links = ["m15", "s5c07"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M13"
+level = 94
+drops = {
+  "VR.Technique.Astro_Break" = 30,  # «Astro Break» (original drop)
+  "VR.Technique.Gungnir" = 30,  # «Gungnir» (original drop)
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Ganymede_Ray" = 20,  # «Ganymede Ray» (original drop)
+  "VR.Technique.Mugen_The_Hand" = 15,  # «Mugen the Hand» (original drop)
+  "VR.Technique.Emperor_Penguin_No_3" = 15,  # «Emperor Penguin No. 3» (drop of a team not on the board)
+}
+
+# 14: Planeta Femenino (gx_05, original level 55; vanilla team)
+[[add.tile]]
+id = "m14"
+at = [16, 3]
+links = ["s5c21"]
+team = "VR.Team.Starborn_Girls"
+level = 96
+drops = {
+  "VR.Technique.Flower_Plower" = 25,  # «Flower Plower» (original drop)
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Asteride" = 20,  # «Asteride» (original drop)
+  "VR.Technique.Emperor_Penguin_7" = 15,  # «Emperor Penguin 7» (original drop)
+  "eq_mi9580665" = 10,  # «Angelic bracelet» (drop of a team not on the board)
+  "VR.Technique.Tornado_Tunnel" = 15,  # «Tornado Tunnel» (drop of a team not on the board)
+}
+
+# 15: Inazuma '13 (gx_05, original level 63; new team)
+[[add.tile]]
+id = "m15"
+at = [18, 2]
+links = ["m16"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M15"
+level = 104
+drops = {
+  "VR.Technique.Kabuki_Break" = 20,  # «Kabuki Break» (original drop)
+  "VR.Technique.Dragon_Rage_Dunk" = 15,  # «Dragon Rage Dunk» (original drop)
+  "VR.Technique.Easy_Breezy" = 40,  # «Easy Breezy» (drop of a team not on the board)
+  "VR.Item.Energy_Drink" = 10,  # «Energy Drink» (drop of a team not on the board)
+  "VR.Technique.Goal_Gobbler" = 15,  # «Goal Gobbler» (a move this team plays)
+  "VR.Technique.Judgment_Ray" = 15,  # «Judgment Ray» (a move this team plays)
+}
+
+# 16: Familia Inazuma (gx_05, original level 68; new team)
+[[add.tile]]
+id = "m16"
+at = [19, 2]
+links = ["s6c00"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M16"
+level = 109
+drops = {
+  "VR.Technique.Goopy_Gloopy_Goo" = 20,  # «Goopy Gloopy Goo» (original drop)
+  "VR.Technique.Capable_Hands" = 15,  # «Capable Hands» (original drop)
+  "VR.Technique.Penguin_The_Hand" = 10,  # «Penguin the Hand» (drop of a team not on the board)
+  "VR.Technique.Omega_Assault" = 10,  # «Omega Assault» (drop of a team not on the board)
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Nitro_Slap" = 15,  # «Nitro Slap» (a move this team plays)
+}
+
+# 17: Rivales Galácticos (gx_10, original level 78; vanilla team)
+[[add.tile]]
+id = "m17"
+at = [11, 5]
+links = ["s7l19", "s7c21"]
+team = "VR.Team.Astral_Nemeses"
+level = 94
+drops = {
+  "VictoryRoadDeluxe.Item.Pixie_Dolls" = 30,  # original drop
+  "VR.Technique.Rock_Hammer" = 15,  # «Rock Hammer» (original drop)
+  "VR.Technique.Scream_Of_Eden" = 10,  # «Scream of Eden» (original drop)
+  "VR.Technique.Goal_Gobbler" = 10,  # «Goal Gobbler» (original drop)
+  "eq_mi9544224" = 10,  # «Demonic bracelet» (drop of a team not on the board)
+  "VR.Item.Energy_Drink" = 10,  # «Energy Drink» (drop of a team not on the board)
+}
+
+# 18: Tacos de Acero (gx_11, original level 69; new team)
+[[add.tile]]
+id = "m18"
+at = [9, 6]
+links = ["m19"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M18"
+level = 94
+drops = {
+  "VR.Technique.Hunters_Net" = 25,  # «Hunter's Net» (original drop)
+  "VR.Technique.Anchors_Aweigh" = 20,  # «Anchors Aweigh» (original drop)
+  "VR.Technique.Wall_Of_Atlantis" = 20,  # «Wall of Atlantis» (original drop)
+  "VR.Technique.Ozone_Flayer" = 15,  # «Ozone Flayer» (original drop)
+  "VR.Technique.I_Am_The_Almighty" = 10,  # «I Am the Almighty» (drop of a team not on the board)
+  "VR.Technique.Jungle_Jam" = 15,  # «Jungle Jam» (drop of a team not on the board)
+}
+
+# 19: Medios (gx_12, original level 69; new team)
+[[add.tile]]
+id = "m19"
+at = [8, 5]
+links = ["s4c22"]
+team = "VictoryRoadDeluxe.Team.Gx_Earth_Space_M19"
+level = 94
+drops = {
+  "VR.Technique.Shot_Pocket" = 25,  # «Shot Pocket» (original drop)
+  "VR.Technique.Blast_Mine" = 25,  # «Blast Mine» (original drop)
+  "VR.Technique.Side_Swipe" = 20,  # «Side Swipe» (original drop)
+  "VR.Equipment.Cosmic_Bracelet" = 20,  # «Cosmic Bracelet» (original drop)
+  "VR.Technique.Dance_On_Air" = 20,  # «Dance on Air» (original drop)
+  "VR.Technique.Ball_Lightning" = 15,  # «Ball Lightning» (original drop)
+}
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+[[add.tile]]
+id = "l19"
+kind = "lock"
+at = [12, 2]
+links = ["m02"]
+needs = { item = "VictoryRoadDeluxe.Item.Odaiba_Ticket_2" }
+
+[[add.tile]]
+id = "s2l17"
+kind = "lock"
+at = [10, 2]
+links = ["m04"]
+needs = { item = "VictoryRoadDeluxe.Item.Riverbank_Ticket_2" }
+
+[[add.tile]]
+id = "s3l13"
+kind = "lock"
+at = [10, 3]
+links = ["m06"]
+needs = { item = "VictoryRoadDeluxe.Item.Steel_Tower_Ticket_1" }
+
+[[add.tile]]
+id = "s4c09"
+kind = "chest"
+at = [7, 5]
+rewards = [
+  { item = "VR.Equipment.Pendant_Of_Youth" },  # stand-in for «accesorio»
+]
+
+[[add.tile]]
+id = "s4l14"
+kind = "lock"
+at = [12, 3]
+links = ["m09"]
+needs = { item = "VictoryRoadDeluxe.Item.Spaceport_Ticket" }
+
+[[add.tile]]
+id = "s4c27"
+kind = "chest"
+at = [15, 1]
+rewards = [
+  { item = "VR.Technique.Ganymede_Ray" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "s4c30"
+kind = "chest"
+at = [5, 1]
+rewards = [
+  { item = "VR.Technique.Crystal_Barrier" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "s4c32"
+kind = "chest"
+at = [12, 1]
+rewards = [
+  { item = "VR.Tactic.Track_Cycling" },  # same name (ITEM_SPECIAL_TACTICS_INFO)
+]
+
+[[add.tile]]
+id = "s5c07"
+kind = "chest"
+at = [17, 1]
+rewards = [
+  { item = "VR.Technique.Overclock_Spiral" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "s5l15"
+kind = "lock"
+at = [16, 2]
+links = ["m13"]
+needs = { item = "VictoryRoadDeluxe.Item.Fluth_Ticket" }
+
+[[add.tile]]
+id = "s5c23"
+kind = "chest"
+at = [18, 4]
+rewards = [
+  { item = "VR.Crest.Odas_Oddjobs" },  # same name (ITEM_EMBLEM_INFO)
+]
+
+[[add.tile]]
+id = "s6c08"
+kind = "chest"
+at = [21, 2]
+rewards = [
+  { item = "VR.Technique.Volcanic_Flight" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "s6l15"
+kind = "lock"
+at = [11, 4]
+links = ["m17"]
+needs = { item = "VictoryRoadDeluxe.Item.Galactic_Ticket" }
+
+[[add.tile]]
+id = "s7l19"
+kind = "lock"
+at = [10, 5]
+links = ["m18"]
+needs = { item = "VictoryRoadDeluxe.Item.Limited_Ticket" }
+
+[[add.tile]]
+id = "s7c21"
+kind = "chest"
+at = [12, 4]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+[[add.tile]]
+id = "s8c11"
+kind = "chest"
+at = [6, 5]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+[[add.tile]]
+id = "s4c04"
+kind = "lock"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+at = [6, 1]
+links = ["s4c30"]
+needs = { previous_rank = "S" }  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
+
+[[add.tile]]
+id = "s4c22"
+kind = "lock"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+at = [7, 6]
+links = ["s8c11"]
+needs = { previous_rank = "S" }  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
+
+[[add.tile]]
+id = "s5c21"
+kind = "lock"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+at = [17, 4]
+links = ["s5c23"]
+needs = { previous_rank = "S" }  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
+
+[[add.tile]]
+id = "s6c00"
+kind = "lock"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+at = [20, 2]
+links = ["s6c08"]
+needs = { previous_rank = "S" }  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)

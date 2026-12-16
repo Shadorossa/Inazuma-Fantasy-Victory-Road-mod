@@ -1,0 +1,763 @@
+# The match chain board of the Chronicle node that names it (`Chain = "go_special_2"` in chain_go_special_2_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "go_special_2"
+allow_adjacent_chests = true  # its 3DS original runs chests in a row with no free cell to split them: kept until the owner redesigns it (2026-11-24)
+game = "VR.Match.Demons_Horn"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "GO Secret Tournaments",
+  es = "Torneos secretos de GO",
+  fr = "Tournois secrets de GO",
+  de = "GO-Geheimturniere",
+  it = "Tornei segreti di GO",
+  pt = "Torneios secretos de GO",
+  ja = "GO秘密大会",
+  zh_hans = "GO秘密大赛",
+  zh_hant = "GO祕密大賽",
+}
+board = { layout = "hex", cols = 16, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "sn_start"
+kind = "start"
+at = [1, 2]
+
+# 1: Triple Amenaza (go_07, original level 50; new team)
+[[add.tile]]
+id = "sn_m01"
+at = [2, 1]
+links = ["sn_m04", "sn_start"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M01"
+level = 69
+drops = {
+  "eq_ac9353168" = 40,  # «Paradise pendant» (original drop)
+  "eq_mi9078558" = 30,  # «Uplifting gloves» (original drop)
+  "eq_mi9816627" = 25,  # «Gauntlets» (original drop)
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Headbanger" = 20,  # «Headbanger» (original drop)
+  "VR.Technique.Optimal_Trajectory" = 20,  # «Optimal Trajectory» (original drop)
+}
+
+# 2: Informales (go_07, original level 42; new team)
+[[add.tile]]
+id = "sn_m02"
+at = [1, 3]
+links = ["sn_m05", "sn_start"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M02"
+level = 61
+drops = {
+  "eq_sh9473177" = 40,  # «Discipline boots» (original drop)
+  "VictoryRoadDeluxe.Item.Alius_Soap" = 40,  # original drop
+  "VR.Equipment.Genesis_Boots" = 25,  # «Genesis Boots» (original drop)
+  "VR.Technique.Fortissimo" = 20,  # «Fortissimo» (original drop)
+  "eq_mi9940294" = 20,  # «Genesis gloves» (original drop)
+  "VR.Technique.Southern_Cross" = 20,  # «Southern Cross» (original drop)
+}
+
+# 3: Corredoras Natas (go_07, original level 50; new team)
+[[add.tile]]
+id = "sn_m03"
+at = [2, 2]
+links = ["sn_m06", "sn_start"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M03"
+level = 69
+drops = {
+  "VR.Technique.Hyper_Swiper" = 45,  # «Hyper-Swiper» (original drop)
+  "VR.Technique.Bouncing_Bunny" = 40,  # «Bouncing Bunny» (original drop)
+  "VictoryRoadDeluxe.Item.Bonsai_Arrangement" = 30,  # original drop
+  "VR.Equipment.Sherwinds_Boots" = 25,  # «<MNT:TENMAS> Boots» (original drop)
+  "VR.Technique.Mystic_Mist" = 20,  # «Mystic Mist» (original drop)
+  "eq_mi9754844" = 20,  # «Sherwind gloves» (original drop)
+}
+
+# 4: Porteros Delanteros L (go_07, original level 55; new team)
+[[add.tile]]
+id = "sn_m04"
+at = [3, 1]
+links = ["sn_m07"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M04"
+level = 74
+drops = {
+  "VictoryRoadDeluxe.Item.Smooth_Oil" = 40,  # original drop
+  "VR.Technique.Emperor_Penguin_7" = 30,  # «Emperor Penguin 7» (original drop)
+  "VR.Technique.Combustion_Catch" = 20,  # «Combustion Catch» (original drop)
+  "VR.Technique.Bridge_To_Nowhere" = 20,  # «Bridge to Nowhere» (original drop)
+  "VR.Technique.Black_Ash" = 15,  # «Black Ash» (original drop)
+  "VR.Technique.Diffusal_Chord" = 10,  # «Diffusal Chord» (original drop)
+}
+
+# 5: Dioses y Marcianos (go_07, original level 60; new team)
+[[add.tile]]
+id = "sn_m05"
+at = [1, 4]
+links = ["sn_c18"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M05"
+level = 79
+drops = {
+  "VR.Technique.Frosticle" = 20,  # «Frosticle» (original drop)
+  "VR.Technique.Northern_Impact" = 20,  # «Northern Impact» (original drop)
+  "eq_sh9690122" = 20,  # «Premium boots» (original drop)
+  "VR.Technique.Atomic_Flare" = 15,  # «Atomic Flare» (original drop)
+  "VR.Technique.Horn_Train" = 10,  # «Horn Train» (original drop)
+  "VR.Item.Energy_Drink" = 10,  # «Energy Drink» (original drop)
+}
+
+# 6: Superheroínas (go_07, original level 55; vanilla team)
+[[add.tile]]
+id = "sn_m06"
+at = [2, 3]
+links = ["sn_m08"]
+team = "VR.Team.The_Superheroines"
+level = 74
+drops = {
+  "VR.Technique.Zephyr_Shot" = 25,  # «Zephyr Shot» (original drop)
+  "eq_sh9415583" = 20,  # «Vitality boots» (original drop)
+  "eq_mi9240420" = 20,  # «Vitality gloves» (original drop)
+  "VR.Technique.Dragster" = 15,  # «Dragster» (original drop)
+  "VR.Technique.Verdure_Vortex" = 15,  # «Verdure Vortex» (original drop)
+  "VR.Technique.Black_Dawn" = 15,  # «Black Dawn» (original drop)
+}
+
+# 7: En la Cumbre L (go_07, original level 56; new team)
+[[add.tile]]
+id = "sn_m07"
+at = [3, 2]
+links = ["sn_m09"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M07"
+level = 75
+drops = {
+  "VR.Item.Energy_Drink" = 35,  # «Energy Drink» (original drop)
+  "eq_sh9594195" = 25,  # «Uplifting boots» (original drop)
+  "eq_mi9002989" = 25,  # «Paradise bracelet» (original drop)
+  "VR.Technique.Jumping_Jack" = 25,  # «Jumping Jack » (original drop)
+  "VR.Technique.The_Wall" = 20,  # «The Wall» (original drop)
+  "VR.Technique.God_Hand" = 20,  # «God Hand» (original drop)
+}
+
+# 8: Gerentes (go_07, original level 60; vanilla team)
+[[add.tile]]
+id = "sn_m08"
+at = [3, 3]
+links = ["sn_m10"]
+team = "VR.Team.The_Coodinators"
+level = 79
+drops = {
+  "VR.Item.Energy_Drink" = 35,  # «Energy Drink» (original drop)
+  "VictoryRoadDeluxe.Item.Bonsai_Arrangement" = 30,  # original drop
+  "VictoryRoadDeluxe.Item.Everlasting_Summer_Ukulele" = 30,  # original drop
+  "VR.Technique.God_Hand" = 20,  # «God Hand» (original drop)
+  "VR.Technique.Rainbow_Bubble_Burst" = 15,  # «Rainbow Bubble Burst» (original drop)
+  "VR.Technique.God_Knows" = 15,  # «God Knows» (original drop)
+}
+
+# 9: Tijeretas L (go_07, original level 57; new team)
+[[add.tile]]
+id = "sn_m09"
+at = [4, 2]
+links = ["sn_m11"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M09"
+level = 76
+drops = {
+  "VR.Technique.Legendary_Wolf" = 25,  # «Legendary Wolf» (original drop)
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Dark_Energy_Star" = 20,  # «Dark Energy Star» (original drop)
+  "VR.Technique.White_Hurricane" = 15,  # «White Hurricane» (original drop)
+  "VR.Equipment.Cosmic_Bracelet" = 15,  # «Cosmic Bracelet» (original drop)
+  "VR.Technique.Supernatural_Strike" = 1,  # «Supernatural Strike» (original drop)
+}
+
+# 10: Reservas C (go_07, original level 65; new team)
+[[add.tile]]
+id = "sn_m10"
+at = [3, 4]
+links = ["sn_m12"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M10"
+level = 84
+drops = {
+  "VR.Technique.Fire_Tornado" = 30,  # «Fire Tornado» (original drop)
+  "eq_mi9247531" = 30,  # «Eastern gloves» (original drop)
+  "VR.Technique.Triangle_Zz" = 25,  # «Triangle ZZ» (original drop)
+  "VR.Item.Energy_Drink" = 20,  # «Energy Drink» (original drop)
+  "VR.Equipment.Savage_Bracelet" = 15,  # «Savage Bracelet» (original drop)
+  "VR.Technique.Black_Tide_Ride" = 5,  # «Black Tide Ride» (original drop)
+}
+
+# 11: Juego Supremo (go_07, original level 58; new team)
+[[add.tile]]
+id = "sn_m11"
+at = [4, 1]
+links = ["sn_m13"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M11"
+level = 77
+drops = {
+  "VR.Technique.Sleeping_Dust" = 25,  # «Sleeping Dust» (original drop)
+  "VR.Item.Energy_Drink" = 25,  # «Energy Drink» (original drop)
+  "VR.Technique.Jackknife" = 15,  # «Jackknife» (original drop)
+  "eq_ac9442366" = 15,  # «Gothic pendant» (original drop)
+  "VR.Technique.Fire_Tornado_DD" = 10,  # «Fire Tornado DD» (original drop)
+  "VR.Technique.Brimstone_Rain" = 1,  # «Brimstone Rain» (original drop)
+}
+
+# 12: Jaque Mate (Blanco) (go_07, original level 65; vanilla team)
+[[add.tile]]
+id = "sn_m12"
+at = [4, 4]
+links = ["sn_m14"]
+team = "VR.Team.Star_Sisters"
+level = 84
+drops = {
+  "VR.Technique.God_Hand" = 15,  # «God Hand» (a move this team plays)
+  "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
+  "VR.Technique.Fist_Of_Justice" = 15,  # «Fist of Justice» (a move this team plays)
+  "VR.Technique.Triple_Defence" = 15,  # «Triple Defence» (a move this team plays)
+  "VR.Technique.Illusory_Ball" = 15,  # «Illusory Ball» (a usual drop of the same game)
+  "VR.Technique.Scorching_Tackle" = 15,  # «Scorching Tackle» (a usual drop of the same game)
+}
+
+# 13: Listillos (go_07, original level 59; new team)
+[[add.tile]]
+id = "sn_m13"
+at = [5, 2]
+links = ["sn_m15"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M13"
+level = 78
+drops = {
+  "VictoryRoadDeluxe.Item.Great_Dragon_Scale" = 40,  # original drop
+  "VR.Technique.Driving_Header" = 35,  # «Driving Header» (original drop)
+  "VR.Technique.Kangaroo_Kick" = 35,  # «Kangaroo Kick» (original drop)
+  "VR.Technique.Bungee_Ball_Burst" = 25,  # «Bungee Ball Burst» (original drop)
+  "eq_sh9473177" = 25,  # «Discipline boots» (original drop)
+  "VR.Equipment.Muscle_Bracelet" = 20,  # «Muscle Bracelet» (original drop)
+}
+
+# 14: Patadón Cósmico (go_07, original level 67; new team)
+[[add.tile]]
+id = "sn_m14"
+at = [5, 4]
+links = ["sn_m16"]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M14"
+level = 86
+drops = {
+  "VictoryRoadDeluxe.Item.Crimson_Gene" = 40,  # original drop
+  "VictoryRoadDeluxe.Item.Skull_Badge" = 30,  # original drop
+  "eq_mi9002989" = 25,  # «Paradise bracelet» (original drop)
+  "VR.Technique.Fugue_Wave" = 20,  # «Fugue Wave» (original drop)
+  "VR.Technique.Whirlwind_Force" = 20,  # «Whirlwind Force» (original drop)
+  "VR.Technique.Dark_Matter" = 15,  # «Dark Matter» (original drop)
+}
+
+# 15: Era Ígnea (go_07, original level 60; new team)
+[[add.tile]]
+id = "sn_m15"
+at = [5, 1]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M15"
+level = 79
+drops = {
+  "VictoryRoadDeluxe.Item.Perfect_World_Flags" = 30,  # original drop
+  "VR.Technique.Combustion_Catch" = 20,  # «Combustion Catch» (original drop)
+  "VR.Technique.Pyrokinetic" = 20,  # «Pyrokinetic» (original drop)
+  "VR.Technique.Bouncing_Bomb" = 20,  # «Bouncing Bomb» (original drop)
+  "eq_mi9603705" = 20,  # «Champion gloves» (original drop)
+  "VR.Technique.God_Hand_V" = 15,  # «God Hand V» (original drop)
+}
+
+# 16: Schilleros (go_07, original level 70; new team)
+[[add.tile]]
+id = "sn_m16"
+at = [6, 3]
+team = "VictoryRoadDeluxe.Team.Go_Sonny_M16"
+level = 89
+drops = {
+  "VR.Technique.Seal_Matrix" = 30,  # «Seal Matrix» (original drop)
+  "VR.Technique.Gigaton_Head" = 25,  # «Gigaton Head» (original drop)
+  "VR.Technique.Side_Swipe" = 20,  # «Side Swipe» (original drop)
+  "VR.Equipment.Power_Gloves" = 20,  # «Power Gloves» (original drop)
+  "VR.Item.Energy_Drink" = 20,  # «Energy Drink» (original drop)
+  "VR.Technique.Ball_Lightning" = 1,  # «Ball Lightning» (original drop)
+}
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+[[add.tile]]
+id = "sn_c06"
+kind = "chest"
+at = [7, 1]  # go_07 cell 6: «Bufón»
+links = ["sn_l_new2"]
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Technique.Bridge_To_Nowhere" },  # was chest sn_c09: one chest behind the rank lock sn_l_new2 (owner 2026-12-01); manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "sn_c15"
+kind = "chest"
+at = [5, 3]  # go_07 cell 15: «Reina blanca»
+links = ["sn_m09"]  # no two chests linked in a row (owner 2026-11-24)
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "sn_c18"
+kind = "chest"
+at = [2, 4]  # go_07 cell 18: «Drake»
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "sn_c20"
+kind = "chest"
+at = [8, 3]  # go_07 cell 20: «Rey negro»
+links = ["ar_m04"]  # no two chests linked in a row (owner 2026-11-24)
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "sn_c21"
+kind = "chest"
+at = [7, 3]  # go_07 cell 21: «Piscinazo»
+links = ["sn_m16"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+# 1: Medios L (go_08, original level 70; new team)
+[[add.tile]]
+id = "ar_m01"
+at = [6, 2]
+links = ["ar_m03", "sn_m16"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M01"
+level = 61
+drops = {
+  "VR.Technique.Shot_Pocket" = 25,  # «Shot Pocket» (original drop)
+  "VR.Technique.Blast_Mine" = 25,  # «Blast Mine» (original drop)
+  "VR.Technique.Side_Swipe" = 20,  # «Side Swipe» (original drop)
+  "VR.Equipment.Cosmic_Bracelet" = 20,  # «Cosmic Bracelet» (original drop)
+  "VR.Technique.Dance_On_Air" = 20,  # «Dance on Air» (original drop)
+  "VR.Technique.Ball_Lightning" = 15,  # «Ball Lightning» (original drop)
+}
+
+# 2: Estrellas Fugaces (go_08, original level 70; new team)
+[[add.tile]]
+id = "ar_m02"
+at = [6, 4]
+links = ["ar_m04", "sn_m16"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M02"
+level = 61
+drops = {
+  "VictoryRoadDeluxe.Item.Blazing_Chili" = 50,  # original drop
+  "VR.Technique.Thiefs_Eye" = 45,  # «Thief's Eye» (original drop)
+  "eq_mi9565336" = 45,  # «Verdant gloves» (original drop)
+  "VR.Item.Energy_Drink" = 40,  # «Energy Drink» (original drop)
+  "VR.Technique.Side_Swipe" = 20,  # «Side Swipe» (original drop)
+  "VR.Technique.Ozone_Flayer" = 1,  # «Ozone Flayer» (original drop)
+}
+
+# 3: Forestos L (go_08, original level 72; new team)
+[[add.tile]]
+id = "ar_m03"
+at = [7, 2]
+links = ["ar_m05"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M03"
+level = 63
+drops = {
+  "eq_sh9347388" = 30,  # «Power boots» (original drop)
+  "eq_sh9008942" = 25,  # «Knights Boots» (original drop)
+  "VR.Technique.Will_O_The_Wisp_Shot" = 20,  # «Will-o'-the-Wisp Shot» (original drop)
+  "VR.Technique.Slice_And_Dice" = 20,  # «Slice and Dice» (original drop)
+  "eq_mi9320453" = 20,  # «Knights Gloves» (original drop)
+  "VR.Technique.Pyrokinetic" = 15,  # «Pyrokinetic» (original drop)
+}
+
+# 4: Defensa Férrea (go_08, original level 72; new team)
+[[add.tile]]
+id = "ar_m04"
+at = [7, 4]
+links = ["ar_m06"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M04"
+level = 63
+drops = {
+  "VictoryRoadDeluxe.Item.Bonsai_Arrangement" = 30,  # original drop
+  "eq_sh9356510" = 25,  # «Eternal boots» (original drop)
+  "VR.Technique.Jumbo_Sandwich" = 20,  # «Jumbo Sandwich» (original drop)
+  "VR.Technique.Flying_Fish" = 20,  # «Flying Fish» (original drop)
+  "eq_mi9423649" = 20,  # «Eternal gloves» (original drop)
+  "VR.Technique.Dragon_Drive" = 15,  # «Dragon Drive» (original drop)
+}
+
+# 5: Tacos de Acero L (go_08, original level 74; new team)
+[[add.tile]]
+id = "ar_m05"
+at = [8, 2]
+links = ["ar_m07"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M05"
+level = 65
+drops = {
+  "VR.Technique.Ultrasonic" = 50,  # «Ultrasonic» (original drop)
+  "VR.Technique.Mystifying_Mist" = 35,  # «Mystifying Mist» (original drop)
+  "VR.Technique.Rainbow_Bubble_Burst" = 35,  # «Rainbow Bubble Burst» (original drop)
+  "VR.Technique.Hey_Presto" = 30,  # «Hey Presto» (original drop)
+  "VR.Technique.Land_Of_Ice" = 20,  # «Land of Ice» (original drop)
+  "VR.Technique.Pincer_Pinch" = 5,  # «Pincer Pinch» (original drop)
+}
+
+# 6: Milicia Goleadora (go_08, original level 74; new team)
+[[add.tile]]
+id = "ar_m06"
+at = [8, 4]
+links = ["ar_m08"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M06"
+level = 65
+drops = {
+  "VictoryRoadDeluxe.Item.Fusion_Of_Light_And_Dark" = 30,  # original drop
+  "eq_mi9748711" = 20,  # «Ancient gloves» (original drop)
+  "VR.Tactic.Track_Cycling" = 5,  # «Track Cycling» (original drop)
+  "VR.Technique.Ozone_Flayer" = 1,  # «Ozone Flayer» (original drop)
+  "eq_mi9002989" = 20,  # «Paradise bracelet» (drop of a team not on the board)
+  "VictoryRoadDeluxe.Item.Azul_Encyclopedia" = 40,  # drop of a team not on the board
+}
+
+# 7: Buen Rollo (go_08, original level 76; new team)
+[[add.tile]]
+id = "ar_m07"
+at = [9, 3]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M07"
+level = 67
+drops = {
+  "eq_mi9183820" = 35,  # «Echo gloves» (original drop)
+  "VR.Technique.Shot_Trap" = 30,  # «Shot Trap» (original drop)
+  "VR.Technique.All_Star" = 25,  # «All-Star» (original drop)
+  "VR.Technique.Close_Counter" = 20,  # «Close Counter» (original drop)
+  "eq_mi9155683" = 15,  # «Tezcat's bracelet» (drop of a team not on the board)
+  "VR.Technique.Tornado_Tunnel" = 15,  # «Tornado Tunnel» (drop of a team not on the board)
+}
+
+# 8: Glotones Voraces (go_08, original level 76; new team)
+[[add.tile]]
+id = "ar_m08"
+at = [9, 4]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M08"
+level = 67
+drops = {
+  "VictoryRoadDeluxe.Item.World_Slopes_Catalogue" = 40,  # original drop
+  "VR.Technique.Log_Roll" = 20,  # «Log Roll» (original drop)
+  "eq_mi9944542" = 20,  # «Vampire gloves» (original drop)
+  "VR.Technique.Bloodsucker_Bite" = 10,  # «Bloodsucker Bite» (original drop)
+  "VR.Technique.Runaway_Train" = 1,  # «Runaway Train» (original drop)
+  "VR.Technique.Whirlpool" = 20,  # «Whirlpool» (drop of a team not on the board)
+}
+
+# 9: Espíritu de Paradón (go_08, original level 78; new team)
+[[add.tile]]
+id = "ar_m09"
+at = [10, 2]
+links = ["ar_m11"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M09"
+level = 69
+drops = {
+  "VR.Technique.Flurry_Dash" = 35,  # «Flurry Dash» (original drop)
+  "VR.Technique.Fingers_Of_Gaia" = 20,  # «Fingers of Gaia» (original drop)
+  "VR.Technique.Anchors_Aweigh" = 20,  # «Anchors Aweigh» (original drop)
+  "VR.Technique.Power_Spike" = 20,  # «Power Spike» (original drop)
+  "VR.Technique.Am_Bush" = 20,  # «Am-Bush» (original drop)
+  "VR.Technique.Werewolf_Howl" = 10,  # «Werewolf Howl» (drop of a team not on the board)
+}
+
+# 10: 20 000 Leguas (go_08, original level 78; new team)
+[[add.tile]]
+id = "ar_m10"
+at = [11, 4]
+links = ["ar_m12"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M10"
+level = 69
+drops = {
+  "VR.Technique.Mole_Fake" = 50,  # «Mole Fake» (original drop)
+  "VR.Technique.Sidewinder" = 35,  # «Sidewinder» (original drop)
+  "VR.Technique.Boomerang_Bluff" = 35,  # «Boomerang Bluff» (original drop)
+  "VR.Technique.Pancake_Defence" = 30,  # «Pancake Defence» (original drop)
+  "VR.Technique.Flying_Fish" = 20,  # «Flying Fish» (original drop)
+  "VR.Technique.Whirlpool" = 20,  # «Whirlpool» (original drop)
+}
+
+# 11: Tiros Lejanos (go_08, original level 80; new team)
+[[add.tile]]
+id = "ar_m11"
+at = [11, 3]
+links = ["ar_m13"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M11"
+level = 71
+drops = {
+  "eq_sh9820759" = 30,  # «Noble boots» (original drop)
+  "eq_mi9092031" = 30,  # «Noble gloves» (original drop)
+  "VR.Technique.Snowstorm_Leopard" = 25,  # «Snowstorm Leopard» (original drop)
+  "VR.Technique.Flying_Fish" = 20,  # «Flying Fish» (original drop)
+  "VR.Technique.Optimal_Trajectory" = 20,  # «Optimal Trajectory» (original drop)
+  "VR.Technique.Capable_Hands" = 2,  # «Capable Hands» (drop of a team not on the board)
+}
+
+# 12: Enfermizos (go_08, original level 80; new team)
+[[add.tile]]
+id = "ar_m12"
+at = [12, 3]
+links = ["ar_m14"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M12"
+level = 71
+drops = {
+  "VictoryRoadDeluxe.Item.Dream_Glasses" = 40,  # original drop
+  "eq_sh9234979" = 40,  # «Stripe boots» (original drop)
+  "VR.Technique.Rainbow_Bubble_Burst" = 35,  # «Rainbow Bubble Burst» (original drop)
+  "eq_sh9594512" = 35,  # «Tonghanian boots» (original drop)
+  "VR.Technique.Whip_Crack" = 30,  # «Whip Crack» (original drop)
+  "VR.Item.Energy_Drink" = 30,  # «Energy Drink» (original drop)
+}
+
+# 13: Go-Go Kids (go_08, original level 82; new team)
+[[add.tile]]
+id = "ar_m13"
+at = [11, 2]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M13"
+level = 73
+drops = {
+  "VR.Technique.Straight_Counter" = 25,  # «Straight Counter» (original drop)
+  "VR.Technique.Air_Ride" = 25,  # «Air Ride» (original drop)
+  "VR.Technique.Pyroclastic" = 20,  # «Pyroclastic» (original drop)
+  "VR.Technique.Holy_Roller" = 20,  # «Holy Roller» (original drop)
+  "eq_mi9247554" = 20,  # «Flurry gloves» (drop of a team not on the board)
+  "VR.Technique.Southern_Cross" = 10,  # «Southern Cross» (drop of a team not on the board)
+}
+
+# 14: Tecnicolores (go_08, original level 82; new team)
+[[add.tile]]
+id = "ar_m14"
+at = [13, 3]
+links = ["ar_m15"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M14"
+level = 73
+drops = {
+  "VR.Equipment.Promise_Pendant" = 35,  # «Promise Pendant» (original drop)
+  "VR.Technique.Zephyr_Shot" = 35,  # «Zephyr Shot» (original drop)
+  "VR.Technique.Cupids_Arrow" = 30,  # «Cupid's Arrow» (original drop)
+  "eq_ac9379367" = 25,  # «Silver pendant» (original drop)
+  "VR.Technique.Whirlwind_Force" = 20,  # «Whirlwind Force» (original drop)
+  "VR.Technique.Pancake_Defence" = 20,  # «Pancake Defence» (original drop)
+}
+
+# 15: A Nuestra Bola (go_08, original level 84; new team)
+[[add.tile]]
+id = "ar_m15"
+at = [13, 2]
+links = ["ar_m16"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M15"
+level = 75
+drops = {
+  "eq_sh9380218" = 30,  # «Eastern boots» (original drop)
+  "eq_mi9247531" = 30,  # «Eastern gloves» (original drop)
+  "VR.Technique.Doom_Dive_Drive" = 25,  # «Doom Dive Drive» (original drop)
+  "VR.Technique.Fugue_Wave" = 20,  # «Fugue Wave» (original drop)
+  "VR.Equipment.Savage_Bracelet" = 15,  # «Savage Bracelet» (original drop)
+}
+
+# 16: Feudalistas (go_08, original level 86; new team)
+[[add.tile]]
+id = "ar_m16"
+at = [13, 1]
+links = ["ar_m17"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M16"
+level = 77
+drops = {
+  "VR.Technique.God_Hand" = 25,  # «God Hand» (original drop)
+  "VR.Technique.Swallow_Counter" = 25,  # «Swallow Counter» (original drop)
+  "VR.Technique.Doom_Dive_Drive" = 25,  # «Doom Dive Drive» (original drop)
+  "VR.Technique.Warp_Step" = 20,  # «Warp Step» (original drop)
+  "eq_mi9733596" = 20,  # «Bright gloves» (original drop)
+  "VR.Technique.Pyroclastic" = 20,  # «Pyroclastic» (original drop)
+}
+
+# 17: Bicharracos (go_09, original level 20; new team)
+[[add.tile]]
+id = "ar_m17"
+at = [14, 1]
+links = ["ar_s2c10", "ar_m18"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M17"
+level = 61
+drops = {
+  "VR.Item.Energy_Drink" = 45,  # «Energy Drink» (original drop)
+  "VictoryRoadDeluxe.Item.World_Slopes_Catalogue" = 40,  # original drop
+  "VR.Technique.Runaway_Train" = 20,  # «Runaway Train» (original drop)
+  "VR.Technique.Log_Roll" = 1,  # «Log Roll» (original drop)
+  "VR.Technique.Eternal_Blizzard" = 20,  # «Eternal Blizzard» (drop of a team not on the board)
+  "VR.Technique.Frosticle" = 20,  # «Frosticle» (drop of a team not on the board)
+}
+
+# 18: Esmeraldas (go_10, original level 70; new team)
+[[add.tile]]
+id = "ar_m18"
+at = [15, 2]
+links = ["ar_m19", "ar_s3c12"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M18"
+level = 61
+drops = {
+  "eq_sh9754783" = 50,  # «Terror boots» (original drop)
+  "VR.Technique.Slice_And_Dice" = 35,  # «Slice and Dice» (original drop)
+  "VR.Equipment.Lunar_Sea_Boots" = 25,  # «Lunar Sea Boots» (original drop)
+  "VR.Technique.Ballista_Barrage" = 20,  # «Ballista Barrage» (original drop)
+  "eq_mi9442634" = 20,  # «Lunar Sea gloves» (original drop)
+  "VR.Technique.Sonic_Shot" = 10,  # «Sonic Shot» (original drop)
+}
+
+# 19: Renegados (go_10, original level 70; new team)
+[[add.tile]]
+id = "ar_m19"
+at = [14, 2]
+links = ["ar_m20", "ar_s3c14"]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M19"
+level = 61
+drops = {
+  "VR.Technique.Will_O_The_Wisp_Shot" = 25,  # «Will-o'-the-Wisp Shot» (original drop)
+  "VR.Technique.Snowstorm_Leopard" = 25,  # «Snowstorm Leopard» (original drop)
+  "VR.Technique.Side_Swipe" = 20,  # «Side Swipe» (original drop)
+  "VR.Technique.Ozone_Flayer" = 1,  # «Ozone Flayer» (original drop)
+  "VR.Technique.Land_Of_Ice" = 20,  # «Land of Ice» (drop of a team not on the board)
+  "VictoryRoadDeluxe.Item.Moving_Horn" = 30,  # drop of a team not on the board
+}
+
+# 20: Raimon United (go_10, original level 70; new team)
+[[add.tile]]
+id = "ar_m20"
+at = [14, 3]
+team = "VictoryRoadDeluxe.Team.Go_Archer_Secret_M20"
+level = 61
+drops = {
+  "VR.Technique.Thiefs_Eye" = 45,  # «Thief's Eye» (original drop)
+  "VR.Equipment.Prodigy_Boots" = 25,  # «Prodigy Boots» (original drop)
+  "VR.Technique.Hunters_Net" = 20,  # «Hunter's Net» (original drop)
+  "VR.Technique.Mystifying_Mist" = 20,  # «Mystifying Mist» (original drop)
+  "eq_mi9911112" = 20,  # «Prodigy gloves» (original drop)
+  "VR.Technique.Fortissimo" = 1,  # «Fortissimo» (original drop)
+}
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+[[add.tile]]
+id = "ar_c05"
+kind = "chest"
+at = [9, 2]  # go_08 cell 5: «Trickster»
+links = ["ar_m07", "ar_m09"]
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "ar_c14"
+kind = "chest"
+at = [10, 3]  # go_08 cell 14: «Ultratécnica»
+links = ["ar_m08", "ar_m10"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+[[add.tile]]
+id = "ar_c22"
+kind = "chest"
+at = [12, 1]  # go_08 cell 22: «Ahorro»
+links = ["ar_m16"]
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+]
+
+[[add.tile]]
+id = "ar_s2c09"
+kind = "chest"
+at = [10, 1]  # go_09 cell 9: «Remolino acuático»
+rewards = [
+  { item = "VR.Technique.Log_Roll" },  # manual of the VR skill of the same name
+]
+
+[[add.tile]]
+id = "ar_s2c10"
+kind = "chest"
+at = [15, 1]  # go_09 cell 10: «Regate +10»
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "eq_sh9517507" },  # was chest ar_s2c06: ar_m17 opens one chest (owner 2026-12-01); same name (classic:Botas pureza)
+  { item = "VR.Currency.Victory_Star", count = 3 },  # was chest ar_s2c07: ar_m17 opens one chest (owner 2026-12-01); stand-in for «Ficha EG»
+]
+
+[[add.tile]]
+id = "ar_s3c12"
+kind = "chest"
+at = [16, 2]  # go_10 cell 12: «Bufón»
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+[[add.tile]]
+id = "ar_s3c14"
+kind = "chest"
+at = [15, 3]  # go_10 cell 14: «Niebla mística»
+rewards = [
+  { item = "VR.Technique.Mystic_Mist" },  # manual of the VR skill of the same name
+  { item = "eq_ac9205462" },  # was chest ar_s3c16: ar_m19 opens one chest (owner 2026-12-01); same name (classic:Colgante sacro)
+]
+
+[[add.tile]]
+id = "ar_s3c18"
+kind = "chest"
+at = [14, 4]  # go_10 cell 18: «Vega»
+rewards = [
+  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
+  { item = "VR.Currency.Passion_Points" },
+]
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+# a new lock before the chest sn_c06: opens with a rival of another branch (sn_m16)
+[[add.tile]]
+id = "sn_l_new2"
+kind = "lock"
+at = [6, 1]
+links = ["sn_m15"]
+needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.go_sonny_m16": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+# a rank S lock before the road's last chest `ar_s3c18` (owner 2026-12-01: rank S guards a road's last chest only)
+[[add.tile]]
+id = "ar_l18"
+kind = "lock"
+at = [13, 4]
+links = ["ar_m20", "ar_s3c18"]
+needs = { previous_rank = "S" }  # every earlier match of this road (owner 2026-12-01)
+
+# a rank S lock before the road's last chest `ar_s2c09` (owner 2026-12-01: rank S guards a road's last chest only)
+[[add.tile]]
+id = "ar_l09"
+kind = "lock"
+at = [11, 1]
+links = ["ar_m13", "ar_s2c09"]
+needs = { previous_rank = "S" }  # every earlier match of this road (owner 2026-12-01)

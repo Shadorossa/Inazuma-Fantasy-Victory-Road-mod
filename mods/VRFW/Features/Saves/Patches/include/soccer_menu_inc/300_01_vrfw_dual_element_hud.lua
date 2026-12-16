@@ -51,7 +51,7 @@ local function dual_element_set_icon(layer, index, e)
   if icon == 0 then
     return
   end
-  VRFW.host.menu_command(558735651, layer, 502529699 --[[#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx]], icon, 3530469477 --[[icon_type_dmy02]], 0, index)
+  VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, VRFW.crc32("#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"), icon, 3530469477, 0, index)
 end
 
 -- Place one instance at row position k (0-based, left to right) of n, retail size, same y.

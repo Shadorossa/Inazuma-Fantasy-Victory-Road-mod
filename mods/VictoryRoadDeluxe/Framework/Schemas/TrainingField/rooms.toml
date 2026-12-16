@@ -14,3 +14,45 @@ doc = {
 id = "VictoryRoadDeluxe.TrainingField.Room"
 version = 1
 kind_folder = "Rooms"
+
+[add.entry.TrainingRoom]
+unique = "id"
+id = { type = "string", required = true, doc = "the room's name" }
+walk_map = { type = "string", doc = "the field map of its 3D room" }
+size = { type = "ints", doc = "its size in pixels (width, height)" }
+camera_dead_zone = { type = "int", min = 0, doc = "how far the player walks before the camera moves, in pixels" }
+tiles_on_screen = { type = "int", min = 1, doc = "how many pictures of the room can show at once" }
+walker_texture = { type = "string", doc = "the picture with the walking players" }
+shadow_sprite = { type = "string", doc = "the sprite of their shadow" }
+gate_texture = { type = "string", doc = "the picture with the doors" }
+box = { type = "int", doc = "the size of a walking player, in pixels" }
+foot = { type = "int", doc = "how far below the top of the player his feet are, in pixels" }
+tile = { type = "int", min = 1, doc = "the size of a square of `grid`, in pixels" }
+walk_speed = { type = "number", doc = "the walking speed, in pixels per tick" }
+walk_accel = { type = "number", doc = "how fast the walk starts" }
+walk_decel = { type = "number", doc = "how fast the walk stops" }
+touch_distance = { type = "int", doc = "how near the player must be to talk, in pixels" }
+player_start = { type = "ints", doc = "where the player starts (x, y)" }
+arrive = { type = "table", doc = "where the player appears when he comes in by each side", fields = { N = { type = "ints" }, E = { type = "ints" }, S = { type = "ints" }, W = { type = "ints" } } }
+rival_at = { type = "ints", doc = "where the rival stands (x, y)" }
+guard_at = { type = "ints", doc = "where the reception's robot stands (x, y)" }
+board_at = { type = "ints", doc = "where the player gets on the cart (x, y)" }
+cart_at = { type = "ints", doc = "where the cart waits (x, y)" }
+cart_end = { type = "ints", doc = "where the cart's ride ends (x, y)" }
+cart_sprite = { type = "string", doc = "the sprite of the cart" }
+cart_size = { type = "ints", doc = "the size of the cart, in pixels" }
+cart_pivot = { type = "ints", doc = "the point of the sprite that stands at `cart_at`" }
+cart_seat = { type = "int", doc = "how high the player sits on the cart, in pixels" }
+ride_start = { type = "number", doc = "the speed the ride starts with" }
+ride_top = { type = "number", doc = "the highest speed of the ride" }
+ride_accel = { type = "number", doc = "how fast the ride speeds up" }
+grid = { type = "strings", doc = "the walls, a line per row of squares: `#` is a wall, `.` is floor" }
+picture = { type = "records", doc = "the pictures the room is drawn with", fields = { texture = { type = "string" }, sprite = { type = "string" }, rect = { type = "ints" } } }
+door = { type = "records", doc = "the doors of the room", fields = { side = { type = "string", values = ["N", "E", "S", "W"] }, rect = { type = "ints" }, lane = { type = "ints" }, gate_sprite = { type = "string" }, rom_to = { type = "string" } } }
+cycle = { type = "records", doc = "walk cycles of its own; left out = the shared ones (TrainingWalkCycle)", fields = { role = { type = "string" }, name = { type = "string" }, direction = { type = "int" }, frames = { type = "lists" } } }
+
+[add.entry.TrainingWalkCycle]
+role = { type = "string", required = true, doc = "who walks like this (`player`, `rival`)" }
+name = { type = "string", required = true, doc = "what he does (`idle`, `walk`)" }
+direction = { type = "int", min = 0, required = true, doc = "the side he faces" }
+frames = { type = "lists", required = true, doc = "the pictures of the cycle and how many ticks each one shows: `[[16, 16], [17, 2]]`" }

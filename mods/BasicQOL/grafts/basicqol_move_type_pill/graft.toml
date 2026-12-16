@@ -4,6 +4,7 @@
 # word `_text_area01`). Every hissatsu detail window goes through those two functions (Habilidades and the blue-bg
 # list, player page, mode change plate, formation, match pause parameters, Training Shop, skill board, item use box,
 # received items), so one wrap covers them all and only the menus that include personal_plate_inc carry it.
+# A shot's pill that VRFW writes its barrier damage on (VRFW.technique_looks.pill) stays.
 # TENSIÓN, the property tag, the element icon and the banner stay. Always on. Wrappers only (retail first, its results
 # returned); no engine call at load. The wraps go through VRFW.host.wrap (library/vrfw_early_wrap.lua queues them when
 # the include runs before the menu library).

@@ -1,7 +1,7 @@
 if VRFW.match_challenge ~= nil then
   local C = {
     STEM = "vs_route_town_vs_team_menu",
-    BUTTON = 2055576472, BUTTON_TEXTS = {1317518280, 2729666850}, START_TEXT = 3646324900,
+    BUTTON = 2055576472, BUTTON_TEXTS = {VRFW.name_ids._text_cmd_on01, VRFW.name_ids._text_cmd_off01}, START_TEXT = 3646324900,
     UNMET_TEXT = 3503321613,                             -- crc32("vrfw_mc_unmet_start"), Features/Challenges/Texts/match_challenge.toml
   }
 

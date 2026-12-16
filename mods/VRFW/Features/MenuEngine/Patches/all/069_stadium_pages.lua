@@ -10,7 +10,7 @@ if VRFW.stadium_pages == nil then
     SUB_WINDOW = VRFW.name_ids.sub_window,           -- sub_window (the sub window's menu object)
     CMD_ROW_NAME = 2315959435,        -- (row, text): the name shown on a row
     CMD_WINDOW_POSITION = 63483614,   -- (x, y): the window's position
-    CMD_LIST_FOCUS = 3647847018,      -- (row, list locator): the focused row
+    CMD_LIST_FOCUS = VRFW.commands.LIST_FOCUS,      -- (row, list locator): the focused row
     CMD_LIST_READY = 3444627471,      -- (list locator) -> the list can take a focus
     CMD_CLOSE_OBJECT = VRFW.commands.CLOSE_MENU_OBJECT,     -- CMND_CLOSE_MENU_OBJECT
     CMD_IS_CLOSING_OBJECT = VRFW.commands.IS_CLOSING_MENU_OBJECT, -- CMND_IS_CLOSING_MENU_OBJECT

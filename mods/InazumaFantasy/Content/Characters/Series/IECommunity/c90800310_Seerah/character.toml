@@ -1,11 +1,12 @@
 type = "VRFW.Character"
 
-# Seerah: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# Sarah Blossom (id `Seerah`, her name until 2026-12-15): forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
 # character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
 # (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
 # written. Stats, moves, spirit and the description as the supporter asked; keshin Clearbunny for Sacred Lance
 # Clarabunny; no miximax (owner 2026-12-04). Her look is the code the owner sent on 2026-12-13 (same body and hair,
-# new highlights, face sliders, colours and height).
+# new highlights, face sliders, colours and height). On 2026-12-15 the owner sent her new name, stats and moves; the id,
+# the folder and the row stay (saves and teams hold them).
 # Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
 # code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
 # (Content/Characters/Series/IECommunity/c90800310_Seerah/Model, Models/h90800310N, Content/Characters/Series/IECommunity/c90800310_Seerah/c90800310_Seerah.looks.toml;
@@ -18,17 +19,17 @@ template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Seerah",
-  es = "Seerah",
-  fr = "Seerah",
-  de = "Seerah",
-  it = "Seerah",
-  pt = "Seerah",
-  ja = "Seerah",
-  zh_hans = "Seerah",
-  zh_hant = "Seerah",
+  en = "Sarah Blossom",
+  es = "Sarah Blossom",
+  fr = "Sarah Blossom",
+  de = "Sarah Blossom",
+  it = "Sarah Blossom",
+  pt = "Sarah Blossom",
+  ja = "Sarah Blossom",
+  zh_hans = "Sarah Blossom",
+  zh_hant = "Sarah Blossom",
 }
-upper = "SEERAH"
+upper = "SARAH BLOSSOM"
 description = {
   en = """
 Her commanding presence earned her the nickname
@@ -80,19 +81,20 @@ facial_motion = 0
 [add.param]
 position = "fw"
 element = "mountain"
-stats = { kick = 386, control = 310, technique = 303, pressure = 145, physical = 104, intelligence = 200, agility = 133, freedom = 136 }
+stats = { kick = 390, control = 300, technique = 350, pressure = 150, physical = 100, intelligence = 200, agility = 100, stamina = 192, freedom = 136 }
 
 [add.skills]
 techniques = {
   "VR.Technique.Flower_Plower" = 1,
-  "VR.Technique.Odin_Sword" = 20,
-  "VR.Technique.Supermassive_Shot" = 38,
-  "VR.Technique.Amp_Beat" = 60,
-  "VR.Technique.Floral_Fiesta" = 80,
+  "VR.Technique.Bed_Of_Roses" = 20,
+  "InazumaFantasy.Technique.Crimson_Sword" = 38,
+  "VR.Technique.Supermassive_Shot" = 60,
+  "VR.Technique.Amp_Beat" = 80,
+  "VR.Technique.Floral_Fiesta" = 100,
 }
 spirit = { "VR.Keshin.Clearbunny" = 20 }
 
-# Seerah: Empress's Realm — her Technique +5 % for each teammate on the pitch (up to 10: +50 %)
+# Sarah Blossom: Empress's Realm — her Technique +5 % for each teammate on the pitch (up to 10: +50 %)
 [add.passive]
 name = {
   en = "Empress's Realm",

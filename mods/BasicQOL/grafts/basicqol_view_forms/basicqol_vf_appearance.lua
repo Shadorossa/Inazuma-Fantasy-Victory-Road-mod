@@ -8,7 +8,7 @@ do
     SET_MODEL = VRFW.commands.MODEL_SET,
     LAYER = @crc:team02_01_attach_formation_frame@,         -- team02_01_attach_formation_frame
     READY = VRFW.commands.MODEL_COMPLETE,
-    POSE = VRFW.commands.MODEL_PLAY_MOTION, POSE_ANIM = 2263925137,
+    POSE = VRFW.commands.MODEL_PLAY_MOTION, POSE_ANIM = VRFW.crc32("立ち1L"),
     POSE_UPD = @crc:CMND_UPDATE_CHARA_MODEL_POSE@, POSE_UPD_ARG = 3459069566,
     GUIDE = @crc:mainmenu01_06_base_button_guide@,        -- mainmenu01_06_base_button_guide
     BTN_TEXT = @crc:basicqol_view_forms_prompt@,
@@ -182,13 +182,17 @@ do
     end
   end
 
+  -- The indicator's tile side and the centres of its key tile and form tile (x) and of both (y), from the config.
+  function FV.badgeGeometry(c)
+    local size = c.tile_size * c.badge_scale
+    local keyX = c.badge_x - size / 2
+    return size, keyX, keyX - size - c.tile_gap * c.badge_scale, c.badge_y
+  end
+
   -- Lays out the two tiles and the key glyph from the config.
   function FV.placeBadge(c)
     local scale = c.badge_scale
-    local size, gap = c.tile_size * scale, c.tile_gap * scale
-    local centreY = c.badge_y
-    local keyX = c.badge_x - size / 2
-    local formX = keyX - size - gap
+    local size, keyX, formX, centreY = FV.badgeGeometry(c)
     local quad = size / FV.QUAD_SIZE
     for _, tile in ipairs({{FV.FORM_TILE, formX}, {FV.KEY_TILE, keyX}}) do
       VRFW.host.menu_command(FV.SCALE, FV.TILES, quad, quad, 1, tile[1])
@@ -246,6 +250,7 @@ do
       VRFW.host.menu_command(FV.VISIBLE, part[1], part[2], true)
     end
     FV.badgeForm = form
+    VRFW.guide.moment("BasicQOL.view_forms")
     FV.reportOpen(true, "at " .. tostring(c.badge_x) .. "," .. tostring(c.badge_y) .. " from options.toml")
   end
 
@@ -365,6 +370,17 @@ do
 
   BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
   BasicQOL.view_forms = type(BasicQOL.view_forms) == "table" and BasicQOL.view_forms or {}
+
+  --- Advanced: Where the form indicator stands on screen: left, top, width, height of its two tiles (px of the 1920x1080
+  --- screen, y down), as FV.placeBadge lays them out; nothing without an indicator. A guide stop's `find`.
+  function BasicQOL.view_forms.badge_place()
+    local c = FV.badgeSettings()
+    if c == nil then
+      return nil
+    end
+    local size, keyX, formX, centreY = FV.badgeGeometry(c)
+    return formX - size / 2, centreY - size / 2, keyX - formX + size, size
+  end
   function BasicQOL.view_forms.appearance()
     if not Viewing() or FV.hdl == 0 or #FV.forms <= 1 then
       return false

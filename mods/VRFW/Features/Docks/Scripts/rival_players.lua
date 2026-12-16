@@ -2,7 +2,7 @@
 
 RivalPlayers = RivalPlayers or {}
 
-local RP = VRFW.rivals
+local Rivals = VRFW.rivals
 local ME = VRFW.match.equipment
 local Id = VRFW.ids
 local Places = VRFW.formation
@@ -142,14 +142,14 @@ end
 
 -- the position whose list fills a player's slots: his place in the formation, else his card's
 local function position_of(card)
-  return CUR.field[card] or RP.position(card)
+  return CUR.field[card] or Rivals.position(card)
 end
 
 local function archetype_slots(card, rule, arch)
-  local pos, out, used = RP.position(card), {}, {}
+  local pos, out, used = Rivals.position(card), {}, {}
   local tail = (arch and arch.passives[pos]) or {}
-  for k = 1, math.min(#tail, RP.SLOTS) do used[tail[k]] = true end
-  local room = RP.SLOTS - math.min(#tail, RP.SLOTS)
+  for k = 1, math.min(#tail, Rivals.SLOTS) do used[tail[k]] = true end
+  local room = Rivals.SLOTS - math.min(#tail, Rivals.SLOTS)
   local special = rule.keep_special and special_of(card) or nil
   if special and not used[special] then
     out[1], used[special] = special, true
@@ -158,7 +158,7 @@ local function archetype_slots(card, rule, arch)
     if #out >= room then break end
     if not used[id] then out[#out + 1] = id end
   end
-  for k = 1, math.min(#tail, RP.SLOTS) do out[#out + 1] = tail[k] end
+  for k = 1, math.min(#tail, Rivals.SLOTS) do out[#out + 1] = tail[k] end
   return out
 end
 
@@ -167,7 +167,7 @@ local function passives_of(card, rule, set_ids, gen)
   local own = rule.players[card] and rule.players[card].passives
   if own then
     local out = {}
-    for k = 1, math.min(#own, RP.SLOTS) do out[k] = own[k] end
+    for k = 1, math.min(#own, Rivals.SLOTS) do out[k] = own[k] end
     return out
   end
   local picks, used = {}, {}
@@ -175,12 +175,12 @@ local function passives_of(card, rule, set_ids, gen)
     local pool = {}
     for k, id in ipairs(set_ids) do pool[k] = id end
     gen:shuffle(pool)
-    for k = 1, math.min(rule.set_count, #pool, RP.SLOTS) do
+    for k = 1, math.min(rule.set_count, #pool, Rivals.SLOTS) do
       picks[#picks + 1], used[pool[k]] = pool[k], true
     end
   end
   local out = {}
-  local room = RP.SLOTS - #picks
+  local room = Rivals.SLOTS - #picks
   for _, id in ipairs((rule.positions and rule.positions[position_of(card)]) or {}) do
     if #out >= room then break end
     if not used[id] then out[#out + 1] = id end
@@ -241,7 +241,7 @@ local function write_card_slots(card, rule, own, fallback, slot_rows)
   pcall(VRFW.set_flag, string.format("%s.slots.%d", FLAG, card), 1)
   local ids = {}
   for _, id in ipairs(list) do ids[#ids + 1] = string.format("0x%08X", id) end
-  return string.format("0x%08X %s%s: passives [%s]", card, RP.POSITION_KEY[position_of(card)],
+  return string.format("0x%08X %s%s: passives [%s]", card, Rivals.POSITION_KEY[position_of(card)],
     arch and (" " .. arch.name) or "", table.concat(ids, ", "))
 end
 
@@ -251,8 +251,8 @@ local function write_slots()
   local fallback = nil
   if rule.archetypes and next(CUR.picks) == nil then
     local rows = {}
-    for _, card in ipairs(CUR.cards) do rows[#rows + 1] = { card = card, pos = RP.position(card) } end
-    fallback = RP.choose(rule, rows)
+    for _, card in ipairs(CUR.cards) do rows[#rows + 1] = { card = card, pos = Rivals.position(card) } end
+    fallback = Rivals.choose(rule, rows)
   end
   for _, card in ipairs(CUR.cards) do
     local own = rule.players[card] and rule.players[card].passives
@@ -279,7 +279,7 @@ local function team_members(team)
   for card, row in pairs(type(rows) == "table" and rows or {}) do
     local points = {}
     for i, n in pairs(type(row.points) == "table" and row.points or {}) do
-      if RP.STAT_NAME[i] then points[i] = n end
+      if Rivals.STAT_NAME[i] then points[i] = n end
     end
     local training = {}
     for _, word in ipairs(type(row.training) == "table" and row.training or {}) do
@@ -343,7 +343,7 @@ local function apply(request)
     name_mix_pairs(0)
     return
   end
-  local rule = RP.rule(game, diff, mode, "rival")
+  local rule = Rivals.rule(game, diff, mode, "rival")
   VRFW.time.mark_step("rule")
   clear()
   local team, from = rival_team(request, game, diff)
@@ -547,7 +547,7 @@ end
 
 function RivalPlayers.PlateInfo(hdl, slot, field)
   hdl, slot, field = tonumber(hdl), tonumber(slot), tonumber(field)
-  if not hdl or not slot or not field or slot >= RP.SLOTS then return false end
+  if not hdl or not slot or not field or slot >= Rivals.SLOTS then return false end
   local slots = view_slots(hdl)
   if not slots then return false end
   local id = slots[slot]
@@ -563,7 +563,7 @@ end
 local function view_build(hdl)
   local slots = view_slots(hdl)
   if not slots then return nil end
-  for slot = 0, RP.SLOTS - 1 do
+  for slot = 0, Rivals.SLOTS - 1 do
     local p = slots[slot] and passives_table()[slots[slot]]
     if p and p.build then return p.build end
   end
@@ -629,7 +629,7 @@ end
 
 
 -- the tables a start_request reads that do not depend on the request: built (or read from the start cache) at load
-RP.prepare()
+Rivals.prepare()
 Rows.prepare_games()
 Places.prepare()
 prepare_specials()

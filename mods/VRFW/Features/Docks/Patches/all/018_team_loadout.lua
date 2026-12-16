@@ -31,6 +31,7 @@ if VRFW.team_loadout == nil then
     SET_DELETE = VRFW.commands.VRFW_PLAYER_SET_DELETE,
     SET_LIST = VRFW.commands.VRFW_PLAYER_SET_LIST,
     SET_PLACING = VRFW.commands.VRFW_PLAYER_SET_PLACING,
+    SET_WEAR = VRFW.commands.VRFW_PLAYER_SET_WEAR,
     SHADOW_LIST = VRFW.commands.VRFW_SHADOW_LIST,
     SHADOW_MAKE = VRFW.commands.VRFW_SHADOW_MAKE,
     SHADOW_DROP = VRFW.commands.VRFW_SHADOW_DROP,
@@ -603,14 +604,22 @@ if VRFW.team_loadout == nil then
     R.set_placements = {}
   end
 
-  --- Advanced: Makes the players wear the builds of team set `set` while the lineup screen shows it (nil = the active
-  --- team again): the team they wore keeps their values first, so an edit made meanwhile stays in the shown team only.
-  --- `why` names the trigger in the log.
+  -- The team set the players can wear for `set`: itself when it holds a team (it has a team key), else -1 (the active
+  -- team's builds). A shown set without a key is let go by the first R.playing_set that reads it (TL.sync's own), so
+  -- showing one flipped the shown set every frame while a lineup showed it: SHOW, then SHOW -1 in the same sync, the
+  -- roster signal twice a frame and the worn kits remade each time (player crash 2026-12-14 on the skill board).
+  local function wearable(set)
+    return (type(set) == "number" and set >= 0 and TL.team_key(set) ~= nil) and set or -1
+  end
+
+  --- Advanced: Makes the players wear the builds of team set `set` while the lineup screen shows it (nil, or a set that
+  --- holds no team = the active team again): the team they wore keeps their values first, so an edit made meanwhile
+  --- stays in the shown team only. `why` names the trigger in the log.
   function TL.show(set, why)
     -- SHOWN answers the shown set and whether a mode holds it: only the first is a number (tonumber's second argument
     -- would be the base)
     local shown = call(C.SHOWN)
-    local want = (type(set) == "number" and set >= 0) and set or -1
+    local want = wearable(set)
     if tonumber(shown) ~= want then
       call(C.SHOW, want)
     end
@@ -622,7 +631,7 @@ if VRFW.team_loadout == nil then
   --- the active team's builds again at that switch. `why` names the trigger in the log.
   function TL.play(set, why)
     local shown, held = call(C.SHOWN)
-    local want = (type(set) == "number" and set >= 0) and set or -1
+    local want = wearable(set)
     if want == -1 and held ~= true then
       return false
     end
@@ -1026,6 +1035,7 @@ if VRFW.team_loadout == nil then
       if w ~= nil then
         wearing[handle] = nil
         wear_end(handle, w)
+        call(C.SET_WEAR, handle, 0)
         VRFW.menu_event.emit(TL.WORN_EVENT, handle)
       end
       return true
@@ -1053,6 +1063,7 @@ if VRFW.team_loadout == nil then
     wearing[handle] = { slot = slot, field = field, match = match, before = before,
       value = parse(TL.collect(handle))[field] }
     log("set wear", hex(handle), "wears build", slot, blocked and "(a part another player holds left out)" or "")
+    call(C.SET_WEAR, handle, slot)
     VRFW.menu_event.emit(TL.WORN_EVENT, handle)
     return true, blocked and TL.BLOCKED or nil
   end
@@ -1208,7 +1219,7 @@ if VRFW.team_loadout == nil then
       VRFW.menu_event.emit(EDIT_EVENT.CLOSE, stem)
     end })
     for _, back in ipairs(back_stems or {}) do
-      local menu, owner = VRFW.crc32(back), id .. "@" .. back
+      local menu, owner = R.menu_of(back), id .. "@" .. back
       VRFW.host.on(back, "OnInit", { id = id .. ".listen", phase = "after", create = true, fn = function()
         VRFW.menu_event.on(EDIT_EVENT.OPEN, menu, owner .. ".open", function(edited)
           if edited ~= stem or edit_open ~= nil then return end

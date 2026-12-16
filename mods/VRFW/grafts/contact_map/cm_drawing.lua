@@ -198,7 +198,7 @@ local function StatusPlate(card, level)
     -- Draws the description.
     HR.without_title(UpdateCharaStatusPlateInfoByCharaParamId, L_STATUS, 0, card, 0, 6, nil, nil, false, nil, nil, -1, -1, nil, nil,
       true)
-    pcall(funcLuaMenuCommand, @crc:CMND_PLAY_ANIME_TYPE@, L_STATUS, 0, 902337421 --[[offset01]], 0, 2892647586 --[[shop]])
+    pcall(funcLuaMenuCommand, @crc:CMND_PLAY_ANIME_TYPE@, L_STATUS, 0, @crc:offset01@, 0, @crc:shop@)
     HR.band(L_STATUS, 0, {explain = true})
     -- Hides the rarity banner on the card.
     for _, l in ipairs({L_PPROW, L_SLANT, L_STATUS}) do
@@ -307,7 +307,7 @@ local function RowIcon(k, ic, y, x, sz)
       Kit.art_quad(L_REQ, k, ic.role or "requirement_item", x, y, sz, sz)
     end
     if ic.item ~= nil then          -- the item's own icon (the game's item icon composite on the quad)
-      local ok, r = pcall(funcLuaMenuCommand, 3508889864 --[[item icon]], L_REQ, k, MESH_QUAD, NODE_QUAD, ic.item)
+      local ok, r = pcall(funcLuaMenuCommand, VRFW.commands.SET_ITEM_ICON, L_REQ, k, MESH_QUAD, NODE_QUAD, ic.item)
       if not INFO.logged then
         INFO.logged = true
         Log("card item icon", tostring(ic.item), tostring(ok), tostring(r))

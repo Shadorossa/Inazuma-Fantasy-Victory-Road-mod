@@ -387,7 +387,7 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, false)
   local text = VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_QUIT_ASK)
-  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, true)
   return yes
 end
@@ -447,7 +447,7 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, false)
   local yes = VRFW.question.ask(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_ASK),
-    {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+    {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, true)
   return yes
 end

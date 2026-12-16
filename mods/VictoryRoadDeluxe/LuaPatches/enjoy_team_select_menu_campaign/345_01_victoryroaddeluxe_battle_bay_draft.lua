@@ -183,7 +183,7 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   -- the rows: 0 difficulty, 1 music, 2 commentator (the window copy holds three; the layer's fourth instance stays hidden)
   ROW_DIFFICULTY = 0, ROW_MUSIC = 1, ROW_COMMENTATOR = 2, ROW_COUNT = 3,
   ROW_TRACES = { 3035072717, 770627959, 1525279201 } --[[the window's attach rows of rows 0-2 (win05_43)]],
-  ROW_ATLAS = 4231227197, ICON_MESH = 162950643, TITLE_MESH = 1065353421, HIDDEN_ICON_MESH = 4171977300,
+  ROW_ATLAS = VRFW.crc32("#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx"), ICON_MESH = 162950643, TITLE_MESH = 1065353421, HIDDEN_ICON_MESH = 4171977300,
   ROW_SPRITES = { [0] = { title = 895231887 }, [1] = { icon = 261636109, title = 1814078644 }, [2] = { icon = 3650338596, title = 3486411817 } },
   TEXT_ON = 931545948, TEXT_OFF = 3705682548,
   TEXT_SHOWN = 4203144987 --[[the rows' text param the retail settings set off at setup]],
@@ -191,12 +191,12 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   BUTTON_TEXTS = { [931545948] = 2194252467, [3705682548] = 2194252467, [35543929] = 838342969, [2547086891] = 1467851134 } --[[node -> text id of the top bar button (retail «Ajustes» and its key)]],
   -- draw priorities of the retail settings
   PRIORITY_ROWS = 841, PRIORITY_BUTTON = 845, PRIORITY_DIM = 839, PRIORITY_DIM_LIST = 842,
-  ROW_PRIORITY = 2628464193 --[[(layer, instance, priority): a row's draw priority]],
+  ROW_PRIORITY = VRFW.commands.LAYER_ORDER --[[(layer, instance, priority): a row's draw priority]],
   -- the window and its lists: the retail places, 52 px lower (the window is 104 px shorter, centred)
   WINDOW_X = 960, WINDOW_Y = -194,
-  LIST_PLACE = 63483614 --[[(x, y): the open sub window's place]], LIST_READY = 3444627471 --[[(locator) -> true once placed]],
+  LIST_PLACE = VRFW.commands.SET_SUB_WINDOW_POSITION --[[(x, y): the open sub window's place]], LIST_READY = 3444627471 --[[(locator) -> true once placed]],
   LIST_FOCUS = 3647847018 --[[(row, locator): the open sub window's focused row]],
-  LIST_ROW_TEXT = 2315959435 --[[(row, text): a sub window row's text]], LIST_CHECK = 628044124 --[[(row, on): a row's check mark]],
+  LIST_ROW_TEXT = VRFW.commands.SET_STRING_BUFFER --[[(row, text): a sub window row's text]], LIST_CHECK = 628044124 --[[(row, on): a row's check mark]],
   LIST_CHECK_ROW = 3497892782 --[[(locator, row, sub window) -> the row's check index]],
   WINDOWS = {
     difficulty = { size = nil, kind = 12, title = 895231887, x = 1282, y = -373, locator = 118161610, checks = 224873246 },
@@ -206,7 +206,7 @@ VictoryRoadDeluxe.battle_bay_run_settings = {
   OPTION_LIST = 1728212244, OPTION_LIST_LAYER = 4036570440, LIST_MUSIC = 0, LIST_COMMENTATOR = 2,
   BGM_PARAM = 3719107796 --[[(0, BGM id) -> ok, its name param]], BGM_NAME = 3936989877 --[[(name param) -> the BGM's name]],
   BGM_DEFAULT_NAME = 240662384 --[[the name param of «the stadium's music»]],
-  COMMENTATOR_PARTS = 4140810648 --[[(0 / 1 / 2, id) -> the commentator's people]], PERSON_NAME = 523676951,
+  COMMENTATOR_PARTS = 4140810648 --[[(0 / 1 / 2, id) -> the commentator's people]], PERSON_NAME = VRFW.commands.CHARA_NAME,
   COMMENTATOR_RANDOM_TEXT = 1901043752,
   MUSIC_RANDOM_TEXT = "VictoryRoadDeluxe.battle_bay_run_music_random",
   CLOSE_SOUND = 202039849, SE_REFUSED = 2086672038,
@@ -806,7 +806,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
   NODE_POS = VRFW.commands.NODE_POSITION --[[(layer, idx, node, axis 0/1/2, value): local node translation]],
   NODE_SCALE = VRFW.commands.NODE_SIZE --[[(layer, idx, node, sx, sy): local node scale]],
   -- Sprite swap command 558735651 takes (layer, texture file, sprite, material texture, 0, idx).
-  TEX_NUM = 1677382518 --[[#/menu/200_icon/100_num/num_menu01.g4tx (MENU_RES of this menu)]],
+  TEX_NUM = VRFW.crc32("#/menu/200_icon/100_num/num_menu01.g4tx") --[[MENU_RES of this menu]],
   SPR_GREY = 1967881488 --[[icon_chr_grayout01_s: the small card's grey (136 x 100)]],
   SPR_GREY_L = 2195302709 --[[icon_chr_base01_type_gray01: the large card's grey (212 x 132), the pack's backs]],
   SPR_Q = 3747115962,
@@ -905,7 +905,7 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   QUAD = 1266473478,
   TXT = 3862114360,
   CREST = 3913241430,
-  ART = 3231088235 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx]],
+  ART = VRFW.crc32("#/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack/victoryroaddeluxe_battle_bay_draft_pack.g4tx"),
   -- The game's art of the effects: the card shines of the cards' atlas (VRFW.atlases.CARD_BASES) and two four-point
   -- stars (Modes/BattleBay/Menus/battle_bay_draft.toml loads their atlases); their crc32 are set by the look.
   ART_CARD = nil, ART_STAR = nil, ART_STAR_BEST = nil,
@@ -2214,7 +2214,7 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(1558704558, B.MENU, false)
   local text = VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_QUIT_ASK)
-  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+  local yes = VRFW.question.ask(text, {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(1558704558, B.MENU, true)
   return yes
 end
@@ -2274,7 +2274,7 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_ask()
   local B = VictoryRoadDeluxe.battle_bay_draft
   funcLuaMenuCommand(1558704558, B.MENU, false)
   local yes = VRFW.question.ask(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_ASK),
-    {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+    {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 1) end}) -- the cursor starts on No
   funcLuaMenuCommand(1558704558, B.MENU, true)
   return yes
 end
@@ -2863,10 +2863,10 @@ VRFW.pointer = VRFW.pointer or {}
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
     news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
-  local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
-  local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
+  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local LEFT, CLICK = 749879980, 1651523701
+  local W_UP, W_DOWN = 2649361876, 1098743808
+  local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
@@ -5328,7 +5328,7 @@ VictoryRoadDeluxe.battle_bay_roster = {
                  2933978864, 2675475129},
   M_BLANK_MARK = 263310765, M_BLANK_MARK_SMALL = 560392661,
   M_BLANK_CHARA = 1378790588, M_BLANK_CHARA_SMALL = 1208665748,
-  TEX_BLANK = 551387117 --[[#/menu/102_team/team00/team00_01_p1/<LG>/team00_01_p1.g4tx]],
+  TEX_BLANK = VRFW.crc32("#/menu/102_team/team00/team00_01_p1/<LG>/team00_01_p1.g4tx"),
   SPR_MARK_COACH = 3272899405, SPR_MARK_MANAGER_SMALL = 3289616799,
   MAT_MARK = 3272899405, MAT_MARK_SMALL = 1562034213,
   TITLE_X = 434, TITLE_Y = 113,

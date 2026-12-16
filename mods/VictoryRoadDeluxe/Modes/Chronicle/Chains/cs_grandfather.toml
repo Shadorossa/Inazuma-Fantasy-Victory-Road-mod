@@ -1,0 +1,148 @@
+# The match chain board of the Chronicle node that names it (`Chain = "cs_grandfather"` in chain_cs_grandfather_team.toml).
+type = "VRFW.Chain"
+read_order = "Chronicle"
+
+[[add]]
+id = "cs_grandfather"
+game = "VR.Match.The_Despairadoes"
+difficulty = 4
+single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+rival_stats = "normal"
+rules = "chronicle_deluxe_chain"
+free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+title = {
+  en = "Grandfather's Taisen Route",
+  es = "Cadena del Abuelo",
+  fr = "Chaîne du grand-père",
+  de = "Großvaters Kette",
+  it = "Catena del nonno",
+  pt = "Cadeia do avô",
+  ja = "おじいさんの連戦",
+  zh_hans = "爷爷的对战路线",
+  zh_hant = "爺爺的對戰路線",
+}
+# The board is the 3DS honeycomb; the node walks into the stadium of the Creatures of the Night match first
+# (plan: docs/plans/mods/vrd-chain-stadium-walk.md).
+board = { layout = "hex", cols = 5, rows = 3 }
+
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
+[[add.rank_reward]]
+rank = "A"
+item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+text = "chronicle_deluxe_chain_prize_ultimate_manual"
+
+[[add.rank_reward]]
+rank = "S"
+rival = "emblem"
+
+[[add.tile]]
+id = "start"
+kind = "start"
+at = [2, 3]  # 3DS cell 16; moved so that no chest stands beside the start (owner 2026-11-24)
+links = ["m14"]
+
+[[add.tile]]
+id = "m14"
+at = [2, 2]  # 3DS cell 14
+links = ["m12"]
+team = "VR.Team.The_Snow_Weasels"
+level = 200
+drops = {
+  "eq_ac9363502" = 20,  # «Inazuma pendant» (original drop)
+  "VR.Technique.Southern_Cross" = 10,  # «Southern Cross» (drop of a team not on the board)
+  "VR.Equipment.Genesis_Boots" = 20,  # «Genesis Boots» (drop of a team not on the board)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+}
+
+[[add.tile]]
+id = "m12"
+at = [1, 3]  # 3DS cell 12
+links = ["m11"]
+team = "VR.Team.The_Golden_Bears"  # Osos Dorados / Gold Bear (3DS Lv 99)
+level = 200
+drops = {
+  "VR.Equipment.Savage_Bracelet" = 20,  # «Savage Bracelet» (original drop)
+  "eq_mi9433673" = 10,  # «Nocturnal gloves» (drop of a team not on the board)
+  "eq_mi9449684" = 10,  # «Werewolf gloves» (drop of a team not on the board)
+  "VR.Technique.Jumbo_Sandwich" = 15,  # «Jumbo Sandwich» (a move this team plays)
+  "VR.Technique.Fingers_Of_Gaia" = 15,  # «Fingers of Gaia» (a move this team plays)
+  "VR.Technique.Song_Of_The_Three_Kingdoms" = 15,  # «Song of the Three Kingdoms» (a move this team plays)
+}
+
+[[add.tile]]
+id = "m11"
+at = [1, 2]  # 3DS cell 11
+links = ["c13"]
+team = "VR.Team.The_Aquatic_Wings"
+level = 200
+drops = {
+  "eq_mi9944542" = 10,  # «Vampire gloves» (drop of a team not on the board)
+  "VR.Technique.Power_Spike" = 15,  # «Power Spike» (a move this team plays)
+  "VR.Technique.Somersault_Stamp" = 15,  # «Somersault Stamp» (a move this team plays)
+  "VR.Technique.Power_Shield" = 15,  # «Power Shield» (a move this team plays)
+  "VR.Technique.Full_Power_Shield" = 15,  # «Full Power Shield» (a move this team plays)
+}
+
+[[add.tile]]
+id = "c13"
+kind = "chest"
+at = [2, 1]  # 3DS cell 13
+links = ["m15"]
+rewards = [
+  { item = "VR.Technique.Sword_Of_The_King" },
+]
+
+[[add.tile]]
+id = "m15"
+at = [3, 1]  # 3DS cell 15
+links = ["m18"]
+team = "VR.Team.The_Night_Vipers"
+level = 200
+drops = {
+  "eq_ac9363502" = 15,  # «Inazuma pendant» (drop of a team not on the board)
+  "eq_mi9328281" = 25,  # «Sacred bracelet» (drop of a team not on the board)
+  "VR.Technique.Wormhole" = 15,  # «Wormhole» (a move this team plays)
+  "VR.Technique.Drill_Smasher" = 15,  # «Drill Smasher» (a move this team plays)
+  "VR.Technique.Gungnir" = 15,  # «Gungnir» (a move this team plays)
+  "VR.Technique.God_Knows" = 15,  # «God Knows» (a move this team plays)
+}
+
+[[add.tile]]
+id = "m18"
+at = [4, 1]  # 3DS cell 18
+links = ["l21"]
+team = "VR.Team.The_Crimson_Hounds"  # Canes Escarlata / Crim Hound (3DS Lv 99)
+level = 200
+drops = {
+  "eq_ac9363502" = 15,  # «Inazuma pendant» (drop of a team not on the board)
+  "VR.Technique.Rocket_Kobushi" = 15,  # «Rocket Kobushi» (a move this team plays)
+  "VR.Technique.Shot_Pocket" = 15,  # «Shot Pocket» (a move this team plays)
+  "VR.Technique.Double_Rocket" = 15,  # «Double Rocket» (a move this team plays)
+  "VR.Technique.Dual_Smash" = 15,  # «Dual Smash» (a move this team plays)
+}
+
+[[add.tile]]
+id = "l21"
+kind = "lock"
+at = [5, 2]  # 3DS cell 21: a lock (a condition, value 0 in the dump)
+links = ["c22"]
+needs = { previous_rank = "S" }  # the requirement of this lock; was Win = "tm_cro_legend_GO2_10": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+[[add.tile]]
+id = "c22"
+kind = "chest"
+at = [5, 3]  # 3DS cell 22
+rewards = [
+  { item = "eq_mi9155683" },
+]
+
+[[add.tile]]
+id = "c19"
+kind = "chest"
+at = [4, 2]  # 3DS cell 19: the last chest («Abuelo», a coach; owner 2026-11-20: it was missing). Appended: the save keeps one character per tile in declaration order
+links = ["l21"]  # no two chests linked in a row (owner 2026-11-24)
+rewards = [
+  { item = "VR.Item.New_Possibilities" },  # stand-in for «entrenador» (owner 2026-11-30: the coach medal is no longer a reward)
+]

@@ -30,7 +30,7 @@ local function CLT_Sheet()
   end
   CLT_WaitWhile(function() return funcLuaMenuCommand(VRFW.commands.IS_OPEN_LAYER, CLT.CURSOR) == false end)   -- cursor open
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, CLT.CURSOR, 0, false)
-  CLT_WaitWhile(function() return funcLuaCommand(667479479, CLT.TITLE) end)                 -- title loading
+  CLT_WaitWhile(function() return funcLuaCommand(VRFW.commands.IS_OPENING_MENU_OBJECT, CLT.TITLE) end)                 -- title loading
   funcLuaMenuCommand(1558704558, CLT.TITLE, false)                                          -- title input off
   funcLuaMenuCommand(1951894516, false)
   funcLuaCommand(VRFW.commands.OPEN_MENU_OBJECT, CLT.SHEET)                                                      -- CMND_OPEN_MENU_OBJECT

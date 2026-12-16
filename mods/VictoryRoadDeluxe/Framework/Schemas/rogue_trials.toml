@@ -1,0 +1,43 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Trial type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Trial"
+label = {
+  en = "Run trials",
+  es = "Desafíos de partida",
+}
+doc = {
+  en = "The special rules a match of the route map may be played under, with their prize.",
+  es = "Las reglas especiales con las que se puede jugar un partido del mapa de ruta, con su premio.",
+}
+
+[add.entry.Trial]
+entry_table = "trial"
+id = { type = "string", required = true, doc = "a-z 0-9 _; saves keep it: never change one" }
+name = { type = "text", required = true }
+description = { type = "text", required = true, doc = "{1}, {2}... are the amounts of its effects; {win_by}, {goals}, {conceded}, {start_behind}, {items_max} and {prize_times} its own numbers" }
+spaces = { type = "strings", doc = "the ids of the node kinds (Rogue/map_nodes.toml) that offer it: the trial space when there is none" }
+weight = { type = "int", required = true, min = 0, doc = "how often it comes out against the others; 0: never" }
+from_phase = { type = "int", min = 1, doc = "the first phase that may have it" }
+no_moves = { type = "bool", doc = "the player's team uses no special moves" }
+golden_goal = { type = "bool", doc = "the next goal ends the match" }
+items_max = { type = "int", min = 0, doc = "only so many items act in the match, the first ones" }
+effects = { type = "effects", ref = "words:VictoryRoadDeluxe.Rogue.Item", doc = "what acts while it lasts, with the words of an item" }
+prize = { type = "string", doc = "the id of the event (Rogue/events.toml) it opens when it is met" }
+prize_times = { type = "int", min = 1, doc = "how many times the match pays its coins and its relics when it is met" }
+
+[add.entry.Trial.goal]
+type = "table"
+doc = "what the won match must end like, all of it; none: winning is enough"
+
+[add.entry.Trial.goal.fields]
+win_by = { type = "int", min = 1, doc = "by so many goals or more" }
+goals = { type = "int", min = 1, doc = "scoring so many or more" }
+conceded = { type = "int", min = 0, doc = "letting in so many at most" }
+start_behind = { type = "int", min = 1, doc = "as if the rival had begun with so many goals" }
+
+[add.entry.Trial.only_moves]
+type = "table"
+doc = "the only special moves the player's team may use"
+fields = { element = { type = "string", values = ["fire", "wind", "mountain", "forest"] }, category = { type = "string", values = ["shoot", "dribble", "block", "catch"] } }

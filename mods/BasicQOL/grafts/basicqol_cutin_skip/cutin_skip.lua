@@ -22,7 +22,7 @@ cutin.CHECK, cutin.END, cutin.BACK = 0, 1, 2
 -- The skip under way: nil, "out" (fading to black), "black" (the cut-in ended, waiting for the match camera).
 cutin.phase = nil
 -- Unnamed game command: is the game paused.
-cutin.PAUSED = 3618071757
+cutin.PAUSED = @crc:CMND_IS_GAME_PAUSE@
 cutin.news = nil
 -- The skip key was down at the last Step (a press counts once, when it goes down).
 cutin.down = false

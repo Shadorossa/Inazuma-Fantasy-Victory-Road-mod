@@ -130,7 +130,7 @@ local function actor_name(label, id)
 end
 
 -- Reads the scene data of every declaration (later files over earlier ones); false when a key is missing.
-local KEYS = { "event", "final_event", "map", "event_file", "event_template", "final_file", "final_template", "effect_file",
+local KEYS = { "event", "final_event", "event_file", "event_template", "final_file", "final_template", "effect_file",
   "base_model", "aura_model", "body_token", "base_pack", "aura_pack", "final_pack" }
 local function read_config()
   local c = {}
@@ -144,7 +144,7 @@ local function read_config()
   end
   if type(c.rigs) ~= "table" or #c.rigs == 0 then return false, "rigs" end
   CFG = c
-  M.EVENT, M.MAP, M.FINAL_EVENT = c.event, c.map, c.final_event
+  M.EVENT, M.FINAL_EVENT = c.event, c.final_event
   MODEL_S00, MODEL_S01, BODY_TOKEN = c.base_model, c.aura_model, c.body_token
   PATH_S00, PATH_S01, PATH_F00, RIGS = c.base_pack, c.aura_pack, c.final_pack, c.rigs
   return true
@@ -221,7 +221,7 @@ function M.prepare(base_hdl, f)
   end
   local n, ok, list = effect_report()
   info(string.format("effects: %d object(s) in the eff list, %d with all 4 files installed [%s]", n, ok, list))
-  PENDING = { base = base_hdl, at = VRFW.now_ms() }
+  PENDING = { base = base_hdl, base_set = tonumber(f.base_set) or 0, at = VRFW.now_ms() }
   info(string.format("%s = %s (%s) + %s (%s, card 0x%08X), strings replaced [%s]", M.EVENT, base_name, rb, partner_name, rp, f.partner_hdl, table.concat(c, ", ")))
   return true, fin, ok
 end
@@ -232,7 +232,7 @@ function M.state()
     PENDING = nil
   end
   if not PENDING then return false, 0, 0 end
-  return true, PENDING.base, math.floor((VRFW.now_ms() - PENDING.at) / 1000)
+  return true, PENDING.base, PENDING.base_set
 end
 
 function M.ended(why)

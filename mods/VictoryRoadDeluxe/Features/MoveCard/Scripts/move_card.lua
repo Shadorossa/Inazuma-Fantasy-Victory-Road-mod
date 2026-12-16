@@ -25,10 +25,10 @@ function VictoryRoadDeluxe.MoveCard.Families(move)
   return out
 end
 
---- The sentences of the technique passive rules that name `move`: { count, [i] = sentence }.
-function VictoryRoadDeluxe.MoveCard.RuleTexts(move)
+--- The sentences of the passives `move` has at grade `grade` (0, the default = its first): { count, [i] = sentence }.
+function VictoryRoadDeluxe.MoveCard.RuleTexts(move, grade)
   local out = { count = 0 }
-  for _, key in ipairs(VRFW.rule_texts(u32(move))) do
+  for _, key in ipairs(VRFW.rule_texts(u32(move), tonumber(grade) or 0)) do
     local sentence = VRFW.text(key)
     if type(sentence) == "string" and sentence ~= "" then
       out.count = out.count + 1

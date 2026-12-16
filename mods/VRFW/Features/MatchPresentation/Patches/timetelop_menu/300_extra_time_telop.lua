@@ -16,7 +16,7 @@ do
     et1_end = 1700369862,           -- gtxt_timetelop_vrfw_et1_end
     full_end = 4261068378,          -- gtxt_timetelop_vrfw_full_end
   }
-  local NAME = {[3103382739] = "reg_end", [1700369862] = "et1_end", [4261068378] = "full_end"}
+  local NAME = {[VRFW.name_ids.gtxt_timetelop_vrfw_reg_end] = "reg_end", [VRFW.name_ids.gtxt_timetelop_vrfw_et1_end] = "et1_end", [VRFW.name_ids.gtxt_timetelop_vrfw_full_end] = "full_end"}
   local want = nil
 
   local function pick()

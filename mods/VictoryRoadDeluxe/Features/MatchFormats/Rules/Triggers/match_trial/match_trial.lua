@@ -7,7 +7,7 @@ local B_RESULT = @crc:VICTORYROADDELUXE_TRIAL_RESULT@  -- 1 running, 2 passed, 3
 local B_GAME = @crc:VICTORYROADDELUXE_TRIAL_GAME@  -- the trial being played
 local TRIAL_INDEX = {{v3}}
 local JUDGE = @crc:CMND_VRFW_RULE_TRIAL_JUDGE@
-local TEAM_USER, TEAM_RIVAL = 4108050209, 2212294583  -- trigger team keys "0" / "1"
+local TEAM_USER, TEAM_RIVAL = @crc:0@, @crc:1@  -- trigger team keys "0" / "1"
 local done, start_ms = false, 0
 local function Log(...)
   pcall(funcLuaCommand, LOG, "{{name}}", ...)

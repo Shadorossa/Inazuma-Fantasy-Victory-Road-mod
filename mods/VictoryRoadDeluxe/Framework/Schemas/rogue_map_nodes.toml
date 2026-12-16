@@ -15,15 +15,20 @@ doc = {
 [add.entry.MapNode]
 entry_table = "kind"
 id = { type = "name", required = true }
-code = { type = "int", required = true }
+code = { type = "int", required = true, doc = "the number a saved run keeps: never change one" }
 match = { type = "bool" }
 always_shown = { type = "bool" }
 win_row = { type = "int" }
-plat = { type = "string" }
-tag = { type = "string" }
-icon = { type = "string" }
-title = { type = "string", required = true }
+plat = { type = "string", doc = "the picture of its platform, <texture>:<sprite>; none: the platform of its state" }
+icon = { type = "string", doc = "the picture on its platform, <texture>:<sprite>; none: the crest of its rival" }
+title = { type = "text", required = true }
+sign_colour = { type = "string", colour = true, doc = "the colour of its name on the sign under it, #RRGGBB; none: no sign" }
+short = { type = "text", doc = "the name its sign writes when the title is long" }
 action = { type = "string" }
+weight = { type = "int", min = 0, doc = "a special space: how often it comes against the others ([config.inarogue.run] special_spaces); 0 or none: only the map's generator places it" }
+from_phase = { type = "int", min = 1, doc = "a special space: the first phase that may have it" }
+plays = { type = "string", doc = "the match kind whose rival and prizes it has" }
+forced_trial = { type = "bool", doc = "its match is played under one of its trials, with no choice" }
 
 [add.entry.Content]
 entry_table = "content"
@@ -32,5 +37,4 @@ code = { type = "int", required = true }
 node = { type = "string" }
 line = { type = "int" }
 sprite = { type = "string" }
-title = { type = "string" }
-names = { type = "strings" }
+title = { type = "text" }

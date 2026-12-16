@@ -152,6 +152,7 @@ end
 -- starts the records again: a new record sets it at its first step).
 local function set_drain(p, forms)
   local mult = Drain.multiplier(S, forms)
+  p.form_mult = mult
   if mult ~= p.drain_mult then
     local ok, code = VRFW.resource.set_mult(STAMINA, p.hdl, FORM_SOURCE, mult)
     if ok then
@@ -160,16 +161,16 @@ local function set_drain(p, forms)
       warn_once("mult" .. tostring(code), "the drain multiplier was refused by the match resource service (code " .. tostring(code) .. ")")
     end
   end
-  p.form_mult = Drain.form_multiplier(S, forms)
 end
 
--- Holds his miximax on PE, or ends it in open play once his PE is drained (never the change mode).
+-- Holds his miximax on PE, or ends it in open play once his PE is drained (never the change mode, nor a miximax the
+-- match's script still needs).
 local function miximax_step(p, actor, forms, slot, pe, in_play)
   if not forms.miximax then
     p.miximax_ended = false
     return
   end
-  if in_play and VRFW.resource.state(STAMINA, p.hdl, DRAINED) then
+  if in_play and VRFW.resource.state(STAMINA, p.hdl, DRAINED) and not Miximax.script_needs(p.hdl) then
     if not p.miximax_ended then
       p.miximax_ended = true
       Miximax.finish(p.hdl, actor, forms, slot)
@@ -512,6 +513,6 @@ function VictoryRoadDeluxe.PointsStaminaMax(physical, hdl)
   return true, max, 1
 end
 
-info(string.format("PE on %s: drains miximax x%.2f, armour x%.2f, both x%.2f, awakening x%.2f; rests while out %s; " ..
-  "tired run %s", STAMINA, S.miximax_multiplier, S.armour_multiplier, S.miximax_armour_multiplier, S.awakening_multiplier,
-  tostring(S.free_while_out), TM.enabled and "on" or "off"))
+info(string.format("PE on %s: drains miximax x%.2f, awakening x%.2f, nothing while a keshin or an armour is out; " ..
+  "tired run %s", STAMINA, S.miximax_multiplier, S.awakening_multiplier,
+  TM.enabled and "on" or "off"))

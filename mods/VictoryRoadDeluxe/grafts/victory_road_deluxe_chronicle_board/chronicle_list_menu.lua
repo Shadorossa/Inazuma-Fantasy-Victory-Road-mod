@@ -11,20 +11,20 @@ T.CMD = {
   PIECE_SLOT = VRFW.commands.PIECE_INFO,  -- (piece index, 6) -> ok, the piece's statusFlagIndex
   SET_SPRITE = VRFW.commands.SET_SPRITE,  -- (layer, atlas, sprite, mesh sprite, 0, instance)
 }
-T.CLASS_ATLAS = 1103995203  -- #/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx: the class titles of the info window
+T.CLASS_ATLAS = VRFW.crc32("#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx")  -- the class titles of the info window
 T.CLEAR_ICON_LAYER = @crc:vsroute01_06c_town_map_piece_clear_icon@   -- one instance per row
 T.INFO_LAYER = @crc:vsroute01_10b_info_window@
 T.GATE = 5                        -- eventType of a gate piece
 T.INFO_ROWS = {
-  [@crc:_pos_clear01@] = {socket = 2360951974, socket_x = 1320, socket_y = -568, title = 1941222059, title_x = 1380, title_y = -535}, -- normal 01
-  [@crc:_pos_clear02@] = {socket = 363861276, socket_x = 1320, socket_y = -626, title = 3938312977, title_x = 1380, title_y = -593},  -- normal 02
-  [@crc:_pos_clear03@] = {socket = 1656169866, socket_x = 1320, socket_y = -684, title = 2646266759, title_x = 1380, title_y = -651}, -- normal 03
-  [@crc:_pos_clear04@] = {socket = 4241731625, socket_x = 1320, socket_y = -742, title = 64898596, title_x = 1380, title_y = -711},    -- normal 04
-  [@crc:_pos_clear06@] = {socket = 316526853, socket_x = 1320, socket_y = -800, title = 3989841672, title_x = 1380, title_y = -771},  -- normal 06
-  [@crc:_pos_clear08_01@] = {socket = 2423024043, socket_x = 1320, socket_y = -858, title = 2766389377, title_x = 1380, title_y = -831}, -- normal 08_01
-  [@crc:_pos_clear05@] = {socket = 2345959615, socket_x = 1310, socket_y = -613, title = 1960408754, title_x = 1346, title_y = -570}, -- gate 05
-  [@crc:_pos_clear07@] = {socket = 1708843411, socket_x = 1310, socket_y = -713, title = 2597787550, title_x = 1346, title_y = -670}, -- gate 07
-  [@crc:_pos_clear08_02@] = {socket = 157628433, socket_x = 1310, socket_y = -813, title = 1038782779, title_x = 1346, title_y = -770}   -- gate 08_02
+  [@crc:_pos_clear01@] = {socket = @crc:_vsroute_win_hole01@, socket_x = 1320, socket_y = -568, title = @crc:_vsroute_icon_class_dmy01@, title_x = 1380, title_y = -535}, -- normal 01
+  [@crc:_pos_clear02@] = {socket = @crc:_vsroute_win_hole02@, socket_x = 1320, socket_y = -626, title = @crc:_vsroute_icon_class_dmy02@, title_x = 1380, title_y = -593},  -- normal 02
+  [@crc:_pos_clear03@] = {socket = @crc:_vsroute_win_hole03@, socket_x = 1320, socket_y = -684, title = @crc:_vsroute_icon_class_dmy03@, title_x = 1380, title_y = -651}, -- normal 03
+  [@crc:_pos_clear04@] = {socket = @crc:_vsroute_win_hole04@, socket_x = 1320, socket_y = -742, title = @crc:_vsroute_icon_class_dmy04@, title_x = 1380, title_y = -711},    -- normal 04
+  [@crc:_pos_clear06@] = {socket = @crc:_vsroute_win_hole06@, socket_x = 1320, socket_y = -800, title = @crc:_vsroute_icon_class_dmy06@, title_x = 1380, title_y = -771},  -- normal 06
+  [@crc:_pos_clear08_01@] = {socket = @crc:_vsroute_win_hole08_01@, socket_x = 1320, socket_y = -858, title = @crc:_vsroute_icon_class_dmy08_01@, title_x = 1380, title_y = -831}, -- normal 08_01
+  [@crc:_pos_clear05@] = {socket = @crc:_vsroute_win_hole05@, socket_x = 1310, socket_y = -613, title = @crc:_vsroute_icon_class_dmy05@, title_x = 1346, title_y = -570}, -- gate 05
+  [@crc:_pos_clear07@] = {socket = @crc:_vsroute_win_hole07@, socket_x = 1310, socket_y = -713, title = @crc:_vsroute_icon_class_dmy07@, title_x = 1346, title_y = -670}, -- gate 07
+  [@crc:_pos_clear08_02@] = {socket = @crc:_vsroute_win_hole08_02@, socket_x = 1310, socket_y = -813, title = @crc:_vsroute_icon_class_dmy08_02@, title_x = 1346, title_y = -770}   -- gate 08_02
 }
 T.INFO_FIT = {
   window = {node = @crc:_vsroute_win_base01@, width = 616, height = 1080},

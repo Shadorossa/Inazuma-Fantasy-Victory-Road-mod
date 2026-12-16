@@ -1,7 +1,7 @@
 -- vrfw: order = 630
 -- Party / team sets (native side: Features/Docks/Code/party.toml).
 
-local E = VRFW.entries
+local Entries = VRFW.entries
 
 local info, warn = VRFW.logger("party")
 
@@ -37,7 +37,7 @@ end
 do
   local ok, e = pcall(function()
     local lines = {}
-    for _, name in ipairs(ENTRIES) do lines[#lines + 1] = E.describe(name, E.declarers(name)) end
+    for _, name in ipairs(ENTRIES) do lines[#lines + 1] = Entries.describe(name, Entries.declarers(name)) end
     info("entries: " .. table.concat(lines, " | "))
   end)
   if not ok then warn("party entries not reported: " .. tostring(e)) end

@@ -7,7 +7,9 @@
 --   performer cards (basicqol_cp_gw.lua) and CMND_BASICQOL_COMBO_SET.
 --   The move detail: the partner row under the move window's «IA activada» tag, one face per partner (the
 --   chosen ones, a fixed partner of the move in the squad for a slot with no choice); nothing for a solo move or while
---   every slot is left to the match's random pick. Layout: partner_row_layout.toml.
+--   every slot is left to the match's random pick. Layout: partner_row_layout.toml. A partner who shouts the move (his
+--   voice bank has its call-out: BasicQOL.shout_badge, the microphone of the move rows) gets that microphone in his
+--   face's top-right corner, worked out once per move detail change, never per frame.
 -- Definitions and handler registrations only at chunk load: the framework is read when a handler or the action runs.
 do
 @CORE@
@@ -25,13 +27,17 @@ do
       -- Where the row goes under the tag and the object's frame (partner_row_layout.toml).
       ROW = @PARTNER_ROW@,
       -- The dark rounded square behind each face: the plate row's teambuff_base01 of soccer11_20.g4tx.
-      PLATE_TEXTURE = 4021797290,
+      PLATE_TEXTURE = VRFW.crc32("#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"),
       PLATE_SPRITE = @crc:teambuff_base01@,
       PLATE_SLOT = @crc:icon_cmd_type_base01@,
       PLATE_MESH = @crc:_icon_cmd_type_base01@,
       -- The list row parts the object keeps from the technique list row and never shows.
       ROW_MESHES = {@crc:_list_base_xs01_on@, @crc:_list_base_xs01_off@, @crc:_list_base_xs01_ol@, @crc:_list_base_xs01_ok@,
-        @crc:_icon_check01@, @crc:_icon_have01@, @crc:_icon_cmd_type_dmy01@, @crc:_icon_sixth_dmy01@},
+        @crc:_icon_check01@, @crc:_icon_have01@, @crc:_icon_cmd_type_dmy01@},
+      -- The shout microphone: the row's unused «sixth» icon quad, moved to the frame's top-right corner by the
+      -- object's layout (combo_partners.toml).
+      VOICE_MESH = @crc:_icon_sixth_dmy01@,
+      VOICE_SLOT = @crc:icon_sixth_dmy01@,
       ROW_LOCATORS = {@crc:_pos_equip01@, @crc:_pos_have01@},
       ROW_NUMBERS = {@crc:num_equip01@, @crc:num_have01@},
       ROW_TEXTS = {@crc:_text_list01_on@, @crc:_text_list01_off@},
@@ -147,6 +153,10 @@ do
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, R.FACE, true, i)
     VRFW.host.menu_command(R.SET_SPRITE, L, F.PLATE_TEXTURE, F.PLATE_SPRITE, F.PLATE_SLOT, 0, i)
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, F.PLATE_MESH, true, i)
+    if e.voice ~= nil then
+      VRFW.host.menu_command(R.SET_SPRITE, L, VRFW.move_badges.ICON_TEX, e.voice, F.VOICE_SLOT, 0, i)
+    end
+    VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, F.VOICE_MESH, e.voice ~= nil, i)
   end
 
   --- Draws the wanted partners in a row under the move window's «IA activada» tag (the screen's ai_tag_place), once
@@ -173,7 +183,7 @@ do
         VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_POS@, F.LAYER, x, y, 0, i)
         VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_SCALE@, F.LAYER, scale, scale, 1, i)
         face_fill(i, e)
-        drawn[#drawn + 1] = string.format("%08X", P.U32(e.hdl))
+        drawn[#drawn + 1] = string.format("%08X", P.U32(e.hdl)) .. (e.voice ~= nil and "+shout" or "")
       end
       VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, F.LAYER, i, e ~= nil)
     end
@@ -215,6 +225,11 @@ do
       S.want = nil
       P.board_faces_hide()
       return
+    end
+    -- The shout microphone of each partner (BasicQOL.shout_badge, graft basicqol_shout_badges in this VM's soccer_common).
+    local shout = BasicQOL.shout_badge
+    for _, e in ipairs(partners) do
+      e.voice = shout.has(P.U32(move), e.hdl) and shout.sprite or nil
     end
     S.want = partners
     P.board_faces_draw()

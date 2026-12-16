@@ -29,6 +29,13 @@ glb = { type = "string" }
 armature = { type = "string" }
 loop = { type = "string" }
 retail = { type = "string" }
+action = { type = "string", doc = "the animation of the file; left out: the one with the name of the file" }
+retail_parts = { type = "strings", doc = "animations of the game played one after another, in place of `glb`" }
+hold = { type = "string", values = ["last_frame"], doc = "the clip is the last frame of the animation, held" }
+event = { type = "string", doc = "a battle event of the game, in place of `glb`: ev71_40010" }
+seat = { type = "string", doc = "whose motion of that event: s00 is its first actor" }
+from_s = { type = "number", doc = "the second the clip starts at" }
+to_s = { type = "number", doc = "the second the clip ends at" }
 
 [add.entry.FieldClip.id]
 type = "name"
@@ -37,6 +44,6 @@ required = true
 [add.entry.OnAuraEnd]
 entry_table = "on_aura_end"
 aura = { type = "any", required = true }
-reason = { type = "any", required = true }
+cause = { type = "any", doc = "why the aura ended, a word or a list: `time_out`, `release`, `gauge_empty`, `transform`, `play_stopped`; left out: any of them" }
 clip = { type = "string", required = true }
 skip_controlled = { type = "bool", required = true }

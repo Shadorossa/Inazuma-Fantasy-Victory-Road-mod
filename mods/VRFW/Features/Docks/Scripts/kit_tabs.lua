@@ -64,10 +64,13 @@ local function lead_tiles(list)
   end
 end
 
+-- The rebuilt list keeps the active tab's kits, gets the missing kits (picker_missing.lua) and starts with the lead tiles.
 local function on_built(ev)
   if Tabs.active ~= nil then
     Tabs:keep(ev.args[1], kit_items())
   end
+  -- the missing rows are picker_missing.lua's: that script runs in its own VM, with the albums handed to it
+  VRFW.call_script("PickerMissing.apply", "kit", ev.args[1], ev.args[2], Tabs.active and Tabs.active.set)
   lead_tiles(ev.args[1])
   return nil
 end

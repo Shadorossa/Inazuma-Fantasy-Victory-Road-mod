@@ -1,0 +1,72 @@
+type = "VRFW.Image"
+# The scramble screen's portrait rings (soccer_scramble_menu, object soccer08_40_scramble_gauge): the grey round base
+# behind each player's face, its white blink and the face's round mask become squares with round corners (owner
+# 2026-12-15: «haz que el círculo gris sea más un cuadrado con bordes redondos»). Same size as the game's circle (122
+# texels across, the A button above and the value bar below stay where they are), same grey, same soft light rim, the
+# face cut by the same shape. Made on the player's PC from his own game files, repainted in place in the game's atlas:
+# the base the game sets at each ring's setup (icon_scramble02_off into the icon_scramble01_off slot), and the blink
+# and the mask its model draws. The corner radius is the style basicqol_scramble_portrait_corners (options.toml).
+atlas = "#/menu/00_soccer/soccer08/soccer08_40/<LG>/soccer08_40.g4tx"
+
+# the grey base: the game's grey, a 122 square with round corners, the game's 11-texel light rim around it, placed on
+# the game's 200 cell where the disc was (opaque from 39, rim from 28)
+[[VRFW.ImageRecipe]]
+id = "scramble_base"
+game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
+sprite = "icon_scramble02_off"
+ops = [
+    { op = "crop", box = [70, 70, 130, 130] },
+    { op = "resize", size = [122, 122] },
+    { op = "style", name = "basicqol_scramble_portrait_corners" },
+    { op = "glow", radius = 11, rgb = [255, 255, 255], strength = 1.0 },
+    { op = "crop", box = [-28, -28, 172, 172] },
+]
+
+# the blink: the game's white, the same square, no rim (the game's blink has none)
+[[VRFW.ImageRecipe]]
+id = "scramble_blink"
+game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
+sprite = "icon_scramble_blink01"
+ops = [
+    { op = "crop", box = [80, 80, 120, 120] },
+    { op = "resize", size = [122, 122] },
+    { op = "style", name = "basicqol_scramble_portrait_corners" },
+    { op = "crop", box = [-39, -39, 161, 161] },
+]
+
+# the face's mask (read by its colour: white shows the face): the game's white in the same square at the game's [3, 3],
+# on the game's opaque black
+[[VRFW.ImageRecipe]]
+id = "scramble_mask_white"
+game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
+sprite = "icon_scramble_chr_msk01"
+ops = [
+    { op = "crop", box = [54, 54, 74, 74] },
+    { op = "resize", size = [122, 122] },
+    { op = "style", name = "basicqol_scramble_portrait_corners" },
+]
+
+[[VRFW.ImageRecipe]]
+id = "scramble_mask"
+game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
+sprite = "icon_scramble_chr_msk01"
+ops = [
+    { op = "crop", box = [0, 0, 2, 2] },
+    { op = "resize", size = [128, 128] },
+    { op = "paste", image = "scramble_mask_white", at = [3, 3] },
+]
+
+[[VRFW.ImageSprite]]
+id = "icon_scramble02_off"
+recipe = "scramble_base"
+size = [200, 200]
+
+[[VRFW.ImageSprite]]
+id = "icon_scramble_blink01"
+recipe = "scramble_blink"
+size = [200, 200]
+
+[[VRFW.ImageSprite]]
+id = "icon_scramble_chr_msk01"
+recipe = "scramble_mask"
+size = [128, 128]

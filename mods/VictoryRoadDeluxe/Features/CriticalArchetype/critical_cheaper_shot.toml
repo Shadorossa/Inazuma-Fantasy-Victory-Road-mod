@@ -4,37 +4,14 @@ read_order = "Critical"
 # VRFW.Hissatsu embed below): after a critical hit of the carrier's team, the team's next shot costs the % its game row
 # holds less tension (game_value: the row's value, the number its text shows, is the one source). The bonus is spent
 # by the shot that pays with it; one bonus per team however many carry it (unique_group).
-# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "Critical_Cheaper_Shot"
-blocks = ["critical_cheaper_shot_team_crit", "critical_cheaper_shot_cost", "critical_cheaper_shot_spent"]
+# his team's next shot spends the bonus, after its payment took it
+effects = { tension_cost = { value = "-1%", kind = "shot" }, on = { event = "VR.Event.Critical", by = "team" }, to = "team", until = { event = "VR.Event.Tension_Pay", kind = "shot" } }
 carried_by = ["victoryroaddeluxe_critical_cheaper_shot"]
 game_value = true
 unique_group = "critical_cheaper_shot"
-
-[[add.embed]]
-type = "VRFW.Passive.Block"
-
-# a critical hit of anyone of his team (any special move): the bonus is on (one stack, the default most)
-[[add.embed.VRFW.Trigger]]
-id = "critical_cheaper_shot_team_crit"
-on = "VR.Event.Critical"
-by = "team"
-
-# the tension his team's shots cost: - 1 % per point of the game passive's value
-[[add.embed.VRFW.TensionCost]]
-id = "critical_cheaper_shot_cost"
-percent = -1
-kinds = ["shoot"]
-target = "team"
-
-# a shot of his team pays its tension: the bonus is spent, after that payment took it
-[[add.embed.VRFW.Reset]]
-id = "critical_cheaper_shot_spent"
-on = "VR.Event.Tension_Pay"
-kinds = ["shoot"]
-after_effects = true
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]

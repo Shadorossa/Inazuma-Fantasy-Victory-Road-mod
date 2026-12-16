@@ -10,9 +10,9 @@ do
     STRAIGHT = VRFW.commands.VRFW_MENU_TOPBAR_DIRECT,
     GAME_RESET = VRFW.commands.GAME_RESET,             -- CMND_GAME_RESET
     BGM_STOP = VRFW.commands.BGM_STOP,                 -- CMND_BGM_STOP
-    NEXT_MENU = 3479138216,      -- (funcLuaMenuCommand) the root menu of the next state
+    NEXT_MENU = VRFW.commands.NEXT_ROOT_MENU,      -- (funcLuaMenuCommand) the root menu of the next state
     NO_PRESS_START = VRFW.commands.SKIP_PRESS_START,
-    VS_NEXT = 419468738, VS_NEXT2 = 1507811093,
+    VS_NEXT = VRFW.commands.VS_MENU_STATE, VS_NEXT2 = VRFW.commands.VS_MENU_STATE_2,
     TITLE_MODE = VRFW.commands.SET_TITLE_MODE,     -- the title's mode value
     FADE = VRFW.commands.FADE,                       -- (1 to black | 0 back in, seconds) the screen fade
     SCREEN_BLACK = VRFW.commands.BRIGHT_IS_CLOSED,   -- () -> true while the screen fade holds black
@@ -29,9 +29,10 @@ do
   local SCENE_WAY = { hand_over = "hand_over", reset = "reset" }
 
   -- Selects the scene that declares root menu `menu` for its entry `way` (SCENE_WAY, nil = through the title) and holds
-  -- the black cover; answers its key, or nil and why when no scene declares the menu or a scene is not idle.
-  local function scene_entry(menu, way)
-    local key, why = VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_ROOT_ENTER, menu, (VRFW.home_stadium.active()), way)
+  -- the black cover; answers its key, or nil and why when no scene declares the menu or a scene is not idle. `asked` =
+  -- true: the menu itself asks for its scene (a root menu declared with `on_request` loads none otherwise).
+  local function scene_entry(menu, way, asked)
+    local key, why = VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_ROOT_ENTER, menu, (VRFW.home_stadium.active()), way, asked == true)
     if type(key) ~= "string" or key == "" then
       return nil, why
     end
@@ -252,7 +253,7 @@ do
     -- open root menu hands over to the scene loader instead, which loads the scene's map in this rpg scene (no reset,
     -- no title, no save read); the title state the field hands over to opens the root menu over the map
     local vs = spec.vs
-    local key, why = scene_entry(menu, SCENE_WAY.hand_over)
+    local key, why = scene_entry(menu, SCENE_WAY.hand_over, spec.scene)
     if key == nil and spec.scene == true then
       R.fade(false)
       log("hand-over refused: root menu " .. VRFW.ids.hex_text(menu) .. " has no scene to load (" .. tostring(why) .. ")")

@@ -125,9 +125,9 @@ Tabs.L_ICON = @crc:inarogue_album_icon@       -- x42: the item icon / team crest
 local BOOK_LAYERS = {[L_BOOK] = 1, [L_SLOT] = 42, [L_PLATE] = 14, [L_EMBLEM] = 8,
                      [L_TEXT] = 78, [L_OVER] = 2, [L_LEAF] = 1, [L_INFO_BG] = 1, [L_INFO] = 5,
                      [Tabs.L_BACK] = 42, [Tabs.L_ICON] = 42}
-local WIN_LABEL = 1042032183
-local CARD_LABEL = 4211671768
-local MARK_LABEL = 3395232917
+local WIN_LABEL = @crc:rogue_album_win01@
+local CARD_LABEL = @crc:rogue_album_card01@
+local MARK_LABEL = @crc:rogue_album_mark01@
 local N_SLOTS = 42
 local N_HDR = 8
 local PER_PAGE = G.ROWS * G.COLS
@@ -174,9 +174,9 @@ local C = {
 }
 local CUR = @crc:cursor@          -- crc32("cursor"): the anchor row's cursor label
 local FN = {
-  SORT = 1628614593, UP = 840681063, DOWN = 751422936, LEFT = 1246870155,
-  RIGHT = 2381967499, PAGE_PREV = 2459259182, PAGE_NEXT = 710461767,
-  TEAM_PREV = 3299916175, TEAM_NEXT = 2088575462,
+  SORT = @crc:rogue_album_sort@, UP = @crc:rogue_album_up@, DOWN = @crc:rogue_album_down@, LEFT = @crc:rogue_album_left@,
+  RIGHT = @crc:rogue_album_right@, PAGE_PREV = @crc:rogue_album_page_prev@, PAGE_NEXT = @crc:rogue_album_page_next@,
+  TEAM_PREV = @crc:rogue_album_team_prev@, TEAM_NEXT = @crc:rogue_album_team_next@,
   TAB_NEXT = @crc:inarogue_album_tab_next@,       -- crc32("inarogue_album_tab_next"): CMD_FUNC3, the next collection tab
 }
 local G_SORT, G_PAGE, G_TEAM = 1844975998, 884337385, 2058233886
@@ -191,7 +191,6 @@ local SE_ERROR = @crc:sy0003@
 local TEX = "#/menu/220_img/rogue/rogue_album.g4tx"
 local TEX_RARITY = "#/menu/220_img/rogue/rogue_rarity.g4tx"
 -- Info card emblems (both textures are in the menu's res list).
-Tabs.TEX_ITEM = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"   -- the rogue item icons (content\images\menu\200_icon\02_icon_item)
 -- The paint id of the own team emblems' texture waits.
 Tabs.EMBLEM_PAINT = "VictoryRoadDeluxe.inarogue_album.emblem"
 -- Archetype icon on the info page's paper boxes.
@@ -374,19 +373,19 @@ end
 
 function Tabs.collection_entry(i)
   if tab == Tabs.TAB_ITEMS then
-    local ok, found, number, key, tier, max_level, price, arch1, arch2, arch_key, arch_name, icon, count, first,
-      rarity_key = Call(RL.COLLECTION, 3, tab, i)
+    local ok, found, number, name_key, description_key, tier, max_level, price, arch1, arch2, arch_key, arch_name, icon_atlas, icon, count,
+      first, rarity_key = Call(RL.COLLECTION, 3, tab, i)
     if ok ~= true then
       return nil
     end
-    key = type(key) == "string" and key or ""
-    local e = {pos = i, owned = found == true, number = Int(number), key = key, tier = Int(tier),
+    local e = {pos = i, owned = found == true, number = Int(number), tier = Int(tier),
                max_level = Int(max_level), price = Int(price), arch1 = type(arch1) == "string" and arch1 or "",
                arch2 = type(arch2) == "string" and arch2 or "", icon = type(icon) == "string" and icon or "",
+               icon_atlas = type(icon_atlas) == "string" and icon_atlas or "",
                count = Int(count), first = Int(first), name = Unknown(), desc = ""}
     if e.owned then
-      e.name = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_name")
-      e.desc = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_desc")
+      e.name = Tabs.TK(name_key)
+      e.desc = Tabs.TK(description_key)
       e.rarity_name = Tabs.TK(rarity_key)
     end
     return e
@@ -576,7 +575,7 @@ function Tabs.draw_sticker(k, e)
   local cx, cy = x + G.SW / 2, y + G.STRIP + (G.SH - G.STRIP) / 2
   if tab == Tabs.TAB_ITEMS then
     SetQuad(Tabs.L_BACK, k, TEX_RARITY, string.format("rogue_card_base_%02d", Tier(e)), cx, cy, G.SW, Tabs.STICKER_BACK_H)
-    SetQuad(Tabs.L_ICON, k, Tabs.TEX_ITEM, e.icon, cx, cy, Tabs.STICKER_ICON_S, Tabs.STICKER_ICON_S)
+    Tabs.atlas_quad(Tabs.L_ICON, k, e.icon_atlas, CRC32(e.icon), cx, cy, Tabs.STICKER_ICON_S, Tabs.STICKER_ICON_S)
   else
     SetQuad(Tabs.L_BACK, k, nil)
     Tabs.team_crest(Tabs.L_ICON, k, e.emblem, cx, cy, Tabs.BADGE_S, Tabs.BADGE_S)
@@ -599,9 +598,12 @@ end
 
 -- Draws a team emblem on quad `layer` and `inst`.
 function Tabs.own_emblem_quad(layer, inst, em, x, y, w, h)
+  Tabs.atlas_quad(layer, inst, VRFW.atlases.EMBLEM_FOLDER .. em .. "_s.g4tx", CRC32(em .. "_s01"), x, y, w, h)
+end
+
+-- Draws `sprite` (crc) of atlas `path` on quad `layer` and `inst`, once the atlas is in.
+function Tabs.atlas_quad(layer, inst, path, sprite, x, y, w, h)
   local key = layer .. ":" .. inst
-  local sprite = CRC32(em .. "_s01")
-  local path = VRFW.atlases.EMBLEM_FOLDER .. em .. "_s.g4tx"
   if VRFW.paint.texture_in(path) then
     SetQuad(layer, inst, path, sprite, x, y, w, h)
     return
@@ -887,7 +889,7 @@ function Tabs.fill_collection_info(e, at, Unknown, Missing, Boxes)
   end
   local mark = string.format("rogue_mark_%02d", tier)
   if items then
-    InfoQuad(INFO_MISSING, Tabs.TEX_ITEM, e.icon, G.I_CARD_X, G.I_CARD_Y, Tabs.BIG_ICON_S, Tabs.BIG_ICON_S)
+    Tabs.atlas_quad(L_INFO, INFO_MISSING, e.icon_atlas, CRC32(e.icon), G.IX + G.I_CARD_X, G.IY + G.I_CARD_Y, Tabs.BIG_ICON_S, Tabs.BIG_ICON_S)
     if e.arch1 ~= "" then
       InfoQuad(INFO_ELEM, Tabs.TEX_ARCH, e.arch1, at[1][1], at[1][2], Tabs.ARCH_S, Tabs.ARCH_S)
     else
@@ -1262,7 +1264,6 @@ function OnInit()
   funcLuaMenuCommand(C.LOAD_TEX, VRFW.atlases.VS_ROUTE_EMBLEMS)
   funcLuaMenuCommand(C.LOAD_TEX, VRFW.atlases.POSITION_ICONS)
   funcLuaMenuCommand(C.LOAD_TEX, VRFW.chara_icons.ELEMENT_TEX)
-  funcLuaMenuCommand(C.LOAD_TEX, Tabs.TEX_ITEM)
   funcLuaMenuCommand(C.LOAD_TEX, Tabs.TEX_ARCH)
   order, spread, sel, flip = 0, 0, -1, nil
   tab, tab_place = Tabs.TAB_PLAYERS, {}

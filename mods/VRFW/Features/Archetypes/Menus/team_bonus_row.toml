@@ -1,0 +1,38 @@
+type = "VRFW.Menu"
+# The row of the team passives of «Bonificaciones de equipo» with two pieces more, for the cell of an archetype of a
+# team with several (docs/framework/archetype.md §6): the five level marks and the text with its level and its part of
+# the effect. Only in that menu; a row of the game draws as before (its marks have the empty picture, the text is empty).
+# Filled by Patches/soccer_parameter_menu/300_archetype.lua.
+
+[[VRFW.MenuRedirect]]
+object = "soccer11_20_formation_team_passive"
+to = "vrfw_team_bonus_row"
+menus = ["soccer_parameter_menu"]
+
+[[VRFW.MenuObject]]
+name = "vrfw_team_bonus_row"
+from = "soccer11_20_formation_team_passive"
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/vrfw_team_bonus_row/vrfw_team_bonus_row.g4pkm" } }]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"], after = { parameter = "SkeletonAnime" } },
+    { block = "MenuTextSetting", parameter = "_text_archetype01", values = ["fs_24_w_rc_2d0_001"] },
+]
+
+# the level marks: a picture of their own on a copy of the icon's quad
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/vrfw_team_bonus_row/vrfw_team_bonus_row.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4pkm"
+joint = "_icon_archetype_marks"
+copy_of = "_icon_teambuff_dmy01"
+parent = "_pos_passive01"
+texture_slot = "icon_archetype_marks"
+translate = [0.0, 0.0, 0.0]
+scale = [108.0, 18.0]
+
+# level and part, right-aligned in the cell (the cell's centre is 0, 0)
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/vrfw_team_bonus_row/vrfw_team_bonus_row.g4pkm"
+joint = "_text_archetype01"
+parent = "_pos_passive01"
+translate = [-88.0, 20.0, 0.0]
+scale = [450.0, 40.0]

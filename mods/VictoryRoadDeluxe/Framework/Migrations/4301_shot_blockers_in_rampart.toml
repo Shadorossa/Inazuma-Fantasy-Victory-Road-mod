@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The archetype «Bloqueatiros» is now part of «Muralla»: each passive of it a player carries or chose becomes one of
+# Rampart's, so a team of it is a Rampart team. Its Cut_The_Chain keeps its id (Framework/NumberPins/archetype_passive.toml),
+# and Rampart's own Quick_Walls is now part of Sturdy_Walls.
+number = 4301
+id = "VictoryRoadDeluxe.shot_blockers_in_rampart"
+description = "The passives of the removed archetype Shot Blockers become Rampart's"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{saves}/*/VRFW/passive_config.json"]
+key = "players"
+pairs = [
+  ["victoryroaddeluxe_shot_blockers_keeper", "victoryroaddeluxe_rampart_keeper"],
+  ["victoryroaddeluxe_shot_blockers_rival_tension", "victoryroaddeluxe_rampart_after_block"],
+  ["victoryroaddeluxe_shot_blockers_against_chains", "victoryroaddeluxe_rampart_own_box"],
+  ["victoryroaddeluxe_shot_blockers_recast", "victoryroaddeluxe_rampart_sturdy_walls"],
+  ["victoryroaddeluxe_rampart_quick_walls", "victoryroaddeluxe_rampart_sturdy_walls"],
+]

@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+
+# «Bonificaciones de equipo»: a cell of each archetype before the team passives, for a team with several
+# (docs/framework/archetype.md §6). The list's rows are native: Scripts/team_bonus_rows.lua puts its own in front right
+# after the game sorts them, before the list counts and draws them.
+[[VRFW.Hook]]
+name = "VRFW.TeamBonusRows"
+game = "Menu.TeamBonusRowsSort"
+kind = "function"
+arguments = ["ptr", "u64", "u32"]

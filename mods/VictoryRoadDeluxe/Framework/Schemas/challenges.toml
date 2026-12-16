@@ -14,7 +14,9 @@ doc = {
 
 [add.entry.Challenge]
 entry_table = "challenge"
-key = { type = "string", required = true }
+id = { type = "string", required = true, doc = "saves keep it: never change one" }
+name = { type = "text", required = true }
+description = { type = "text", required = true }
 points = { type = "int", required = true }
 
 # The modifier keys lib/rogue/ascension.lua reads (numbers add up, `*_mult` multiply, flags turn on).
@@ -28,9 +30,19 @@ boss_levels = { type = "int", doc = "levels added to every boss" }
 elite_weight = { type = "int", doc = "added to the weight of elite nodes on the map" }
 recruit_offers = { type = "int", doc = "added to the players offered after a win" }
 start_coins = { type = "int", doc = "added to the coins a run starts with" }
+item_slots = { type = "int", doc = "added to the items a run can hold" }
+item_offers = { type = "int", doc = "added to the items offered after an elite or a boss and in a chest" }
+recruit_stars = { type = "int", doc = "added to the most stars an offered player can have" }
+shop_items = { type = "int", doc = "added to the items a shop sells" }
+shop_players = { type = "int", doc = "added to the players a shop sells" }
+rerolls = { type = "int", doc = "times the goods of each shop can be drawn again for free" }
+rare_items_mult = { type = "number", min = 0, step = 0.05, doc = "the chance of an item that is not common is multiplied by this" }
 coins_mult = { type = "number", min = 0, step = 0.05, doc = "coins won are multiplied by this" }
 price_mult = { type = "number", min = 0, step = 0.05, doc = "shop prices are multiplied by this" }
 no_shop = { type = "bool", doc = "no shop nodes" }
 no_recruit = { type = "bool", doc = "no players offered" }
 no_items = { type = "bool", doc = "no items" }
+no_talents = { type = "bool", doc = "no talents offered" }
+no_events = { type = "bool", doc = "no event nodes" }
+clean_sheets_needed = { type = "int", min = 0, doc = "matches the run must win without conceding for the challenge to count" }
 elites_needed = { type = "int", min = 0, doc = "elites the run must beat for the challenge to count" }

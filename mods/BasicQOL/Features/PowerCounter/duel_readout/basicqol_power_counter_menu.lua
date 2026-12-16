@@ -4,40 +4,40 @@ pcall(INCLUDE, "LUA_SOCCER_COMMON")
 
 local LABEL_ATTACKS = { true, false, true, false }   -- per label: the side attacks
 
--- what only this screen does with the plates (their layers and nodes: BasicQOL.power_counter.PLATES)
+-- what only this screen does with the plates: `anime` is the plate's slide group (their layers and nodes: BasicQOL.power_counter.PLATES)
 local PLATES = {
-  { anime = 949786159 --[[the left plate's slide group]], keep = "_pos_telop03_l", hide = "_pos_telop03_r",
+  { anime = "telop01", keep = "_pos_telop03_l", hide = "_pos_telop03_r",
     picture_label = "_gtxt_br_total_at01", portrait = "_icon_br_chr_dmy01", placeholder = "_num_br_total_at01_dmy01",
     label_end_key = "left_label_end_x", edge_key = "left_plate_edge", bust_slot = 0, bust_turn = 30, bust_key = "basicqol_duel_bust_left", side = "left" },
-  { anime = 2710947733 --[[the right plate's slide group]], keep = "_pos_telop03_r", hide = "_pos_telop03_l",
+  { anime = "telop02", keep = "_pos_telop03_r", hide = "_pos_telop03_l",
     picture_label = "_gtxt_br_total_at02", portrait = "_icon_br_chr_dmy02", placeholder = "_num_br_total_at02_dmy01",
     label_end_key = "right_label_end_x", edge_key = "right_plate_edge", bust_slot = 1, bust_turn = -30, bust_key = "basicqol_duel_bust_right", side = "right" },
 }
 
-local ANIME_COMMON = 1154021400   -- the plates' common open group
+local ANIME_COMMON = "list"   -- the plates' common open group
 local ANIME_FORWARD = 0
 local ANIME_REVERSE = 2
 local BRECHA_BLOCK = "_pos_telop02"
 local PRIM_TOTAL = "num_br_total_at01"
--- every other number of the plates' objects (brecha / save percentages, the second total); named ones: 1883395192
--- num_br_tech_at01, 676188912 num_br_bond_at01, 2392932880 num_br_kp01 (numbers here: a screen script reads no
--- framework function at chunk load)
+-- every other number of the plates' objects (brecha / save percentages, the second total): by name, and the ones
+-- whose names are not known
 local PRIMS_HIDDEN = { 1219286211, 3517285753, 2795681263, 952508492, 1338052826, 3603448160, 1536362464,
-  1502288020, 1883395192, 676188912, 2571853099, 2392932880, 3862398564 }
+  1502288020, 2571853099, 3862398564 }
+local PRIMS_HIDDEN_NAMED = { "num_br_tech_at01", "num_br_bond_at01", "num_br_kp01" }
 
--- commands the retail plates use (734148104 = CMND_SET_LAYER_SUSPEND_ENABLE; the other two have no known name)
-local CMD_SUSPEND = 734148104
+-- commands the retail plates use whose names are not known
 local CMD_BUST_LOOK = 156084207
 local CMD_BUST_SWAP = 3747175963
 
 -- The framework command names are read in Names() from OnInit: VRFW exists only once the patch files ran, after this
 -- chunk loaded (docs/framework/recipes.md, menu screen scripts).
 local CMD_NODE_VISIBLE, CMD_PRIM_VISIBLE, CMD_PRIM_VALUE, CMD_NODE_POSITION
-local CMD_BUST_SET_KEY, CMD_BUST_COMPLETE
+local CMD_SUSPEND, CMD_BUST_SET_KEY, CMD_BUST_COMPLETE
 local function Names()
   CMD_NODE_VISIBLE = VRFW.commands.NODE_VISIBLE
   CMD_PRIM_VISIBLE = VRFW.commands.PRIM_VISIBLE
   CMD_PRIM_VALUE = VRFW.commands.PRIM_VALUE
+  CMD_SUSPEND = VRFW.commands.SET_LAYER_SUSPEND_ENABLE
   CMD_NODE_POSITION = VRFW.commands.NODE_POSITION
   CMD_BUST_SET_KEY = VRFW.commands.MODEL_SLOT_RESET
   CMD_BUST_COMPLETE = VRFW.commands.MODEL_COMPLETE
@@ -45,8 +45,8 @@ end
 
 -- the retail banner's values (soccer_zone_menu UpdateATKPTelopCharaIcon)
 local BUST_CAMERA = 94068733
-local BUST_POSE = 3193384671
-local BUST_MOTION = 3410957774
+local BUST_POSE = "UIポーズ1L"
+local BUST_MOTION = "怒1L"
 local BUST_CHANGE_ARG = 9
 
 local PC = nil                    -- BasicQOL.power_counter (assets/lua/_all/power_counter.lua)
@@ -157,7 +157,7 @@ local function SetupBust(plate, plate_index, layer, index, chara)
     funcLuaMenuCommand(VRFW.commands.SET_SCN_CHARA_REGIST_TYPE, layer, index, 1, plate.bust_slot)
     local camera = GetMenuCharaCaptureCameraType(chara, BUST_CAMERA)
     local look = funcLuaMenuCommand(CMD_BUST_LOOK, chara)
-    if SetupSoccereMenuCharaModel(layer, index, plate.bust_slot, key, chara, 0, 0, 0, plate.bust_turn, BUST_POSE, BUST_MOTION,
+    if SetupSoccereMenuCharaModel(layer, index, plate.bust_slot, key, chara, 0, 0, 0, plate.bust_turn, VRFW.ids.crc32(BUST_POSE), VRFW.ids.crc32(BUST_MOTION),
         1, 0, camera, nil, nil, nil, nil, nil, look, BUST_CHANGE_ARG) == false then
       return "no chara info"
     end
@@ -202,8 +202,8 @@ end
 -- the plate's own open animation (it slides in from its side)
 local function SlideIn(i, layer, index)
   local anime = VRFW.commands.PLAY_ANIME_TYPE
-  VRFW.host.menu_command(anime, layer, index, VRFW.ids.crc32("Open"), ANIME_FORWARD, ANIME_COMMON)
-  VRFW.host.menu_command(anime, layer, index, VRFW.ids.crc32("Open"), ANIME_FORWARD, PLATES[i].anime)
+  VRFW.host.menu_command(anime, layer, index, VRFW.ids.crc32("Open"), ANIME_FORWARD, VRFW.ids.crc32(ANIME_COMMON))
+  VRFW.host.menu_command(anime, layer, index, VRFW.ids.crc32("Open"), ANIME_FORWARD, VRFW.ids.crc32(PLATES[i].anime))
 end
 
 local function ShowCounter(i, index, counter)
@@ -216,6 +216,9 @@ local function ShowCounter(i, index, counter)
   VRFW.host.menu_command(CMD_SUSPEND, layer, index, false)
   for _, prim in ipairs(PRIMS_HIDDEN) do
     VRFW.host.menu_command(CMD_PRIM_VISIBLE, layer, index, prim, false)
+  end
+  for _, name in ipairs(PRIMS_HIDDEN_NAMED) do
+    VRFW.host.menu_command(CMD_PRIM_VISIBLE, layer, index, VRFW.ids.crc32(name), false)
   end
   local total = VRFW.ids.crc32(PRIM_TOTAL)
   VRFW.host.menu_command(CMD_PRIM_VISIBLE, layer, index, total, true)
@@ -273,7 +276,7 @@ function OnCloseLayer(layer, index)
   end
   for i, plate in ipairs(PLATES) do
     if layer == VRFW.ids.crc32(PC.PLATES[i].layer) and counters ~= nil and counters[i].value > 0 then
-      VRFW.host.menu_command(VRFW.commands.PLAY_ANIME_TYPE, layer, index or 0, VRFW.ids.crc32("Open"), ANIME_REVERSE, plate.anime)
+      VRFW.host.menu_command(VRFW.commands.PLAY_ANIME_TYPE, layer, index or 0, VRFW.ids.crc32("Open"), ANIME_REVERSE, VRFW.ids.crc32(plate.anime))
     end
   end
 end

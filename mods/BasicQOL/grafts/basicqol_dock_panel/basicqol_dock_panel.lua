@@ -560,6 +560,8 @@ local function apply_layer(layer, index)
     place_nodes(layer, 0, L.FORMATION_BOX)
   elseif layer == Panel.TEAM_SETTINGS then
     place_nodes(layer, 0, L.TEAM_SETTINGS)
+    local icon = L.TEAM_SETTINGS.icon
+    VRFW.archetype.move_icons(layer, icon[2], icon[3], icon[4])
     hide_team_settings_text()
   elseif layer == Panel.KIT or layer == Panel.BAR or layer == Panel.TEAM_NAME then
     if Panel.mode ~= nil then

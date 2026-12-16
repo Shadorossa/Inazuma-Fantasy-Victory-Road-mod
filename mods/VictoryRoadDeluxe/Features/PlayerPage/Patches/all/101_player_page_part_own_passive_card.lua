@@ -15,36 +15,36 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
 -- Features/OwnPassive/Images/OwnPassiveCard); the numbers: player_page_layout.toml [plate.own_passive_card].
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.OPC = {
-    WINDOW = 2974981519 --[[victoryroaddeluxe_own_passive_card]],
-    FACE = 3058397281 --[[victoryroaddeluxe_own_passive_card_face]],
-    VALUE = 4104626698 --[[victoryroaddeluxe_own_passive_card_value]],
-    PANEL = 3764752959 --[[team00_28_six_sense_detail_info]],      -- the game's sixth sense panel, moved away while the card shows
+    WINDOW = VRFW.name_ids.victoryroaddeluxe_own_passive_card,
+    FACE = VRFW.name_ids.victoryroaddeluxe_own_passive_card_face,
+    VALUE = VRFW.name_ids.victoryroaddeluxe_own_passive_card_value,
+    PANEL = VRFW.name_ids.team00_28_six_sense_detail_info,      -- the game's sixth sense panel, moved away while the card shows
     ATLAS = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx",
     BAND_SPRITE = "victoryroaddeluxe_own_passive_card_band",    -- + the band number
     PLATE_SPRITE = "victoryroaddeluxe_own_passive_card_plate",  -- + the card frame NN
-    RIM_SPRITE = 377061599 --[[victoryroaddeluxe_own_passive_card_rim]],
-    FACE_MASK = 595011157 --[[victoryroaddeluxe_own_passive_card_face_mask]],
-    FACE_CLEAR = 207686456 --[[victoryroaddeluxe_own_passive_card_clear]],
+    RIM_SPRITE = VRFW.name_ids.victoryroaddeluxe_own_passive_card_rim,
+    FACE_MASK = VRFW.name_ids.victoryroaddeluxe_own_passive_card_face_mask,
+    FACE_CLEAR = VRFW.name_ids.victoryroaddeluxe_own_passive_card_clear,
     -- The window's meshes and their texture slots.
-    BAND = 1632359140 --[[_orb_base01]], BAND_SLOT = 3317336303 --[[sixth_base01]],
-    PLATE = 738777627 --[[_win_base01]], PLATE_SLOT = 1804582091 --[[sp_win_base01]],
-    RIM = 572914009 --[[_icon_orb01_off]], RIM_SLOT = 4267484374 --[[icon_orb01_off]],
-    ELEMENT = 2782988477 --[[_passive_icon_build_dmy01]], ELEMENT_SLOT = 4002291610 --[[passive_icon_build_dmy01]],
-    CREST = 1605611365 --[[_icon_fs_area_dmy01]], CREST_SLOT = 4285917355 --[[icon_fs_area_dmy01]],
-    TILE = 2366589118 --[[_passive_sixth_base01]], TILE_SLOT = 818857611 --[[passive_sixth_base01]],
-    TILE_ATLAS = "#/menu/102_team/team00/team00_26/team00_26.g4tx", TILE_SPRITE = 1971896313 --[[passive_teambuff_base02]],
-    ICON = 2408672862 --[[_passive_teambuff_icon_dmy01]], ICON_SLOT = 1780336175 --[[passive_teambuff_icon_dmy01]],
-    NAME = 1704438437 --[[_text_name01]], TEXT = 691026122 --[[_text_flavor01]],
-    EMPTY_GROUP = 2020757070 --[[_pos_blank01]], PASSIVE_GROUP = 3387908913 --[[_pos_passive01]],
-    HIDE = {1896097465 --[[_icon_buff_dmy01]], 1021860103 --[[_passive_icon_build_dmy02]]},
+    BAND = VRFW.name_ids._orb_base01, BAND_SLOT = VRFW.name_ids.sixth_base01,
+    PLATE = VRFW.name_ids._win_base01, PLATE_SLOT = VRFW.name_ids.sp_win_base01,
+    RIM = VRFW.name_ids._icon_orb01_off, RIM_SLOT = VRFW.name_ids.icon_orb01_off,
+    ELEMENT = VRFW.name_ids._passive_icon_build_dmy01, ELEMENT_SLOT = VRFW.name_ids.passive_icon_build_dmy01,
+    CREST = VRFW.name_ids._icon_fs_area_dmy01, CREST_SLOT = VRFW.name_ids.icon_fs_area_dmy01,
+    TILE = VRFW.name_ids._passive_sixth_base01, TILE_SLOT = VRFW.name_ids.passive_sixth_base01,
+    TILE_ATLAS = "#/menu/102_team/team00/team00_26/team00_26.g4tx", TILE_SPRITE = VRFW.name_ids.passive_teambuff_base02,
+    ICON = VRFW.name_ids._passive_teambuff_icon_dmy01, ICON_SLOT = VRFW.name_ids.passive_teambuff_icon_dmy01,
+    NAME = VRFW.name_ids._text_name01, TEXT = VRFW.name_ids._text_flavor01,
+    EMPTY_GROUP = VRFW.name_ids._pos_blank01, PASSIVE_GROUP = VRFW.name_ids._pos_passive01,
+    HIDE = {VRFW.name_ids._icon_buff_dmy01, VRFW.name_ids._passive_icon_build_dmy02},
     -- The face layer's portrait slots: the mask the card's slant takes and the side tint it drops.
-    FACE_MASK_SLOT = 3073015345 --[[icon_chr_msk_l01]], FACE_TINT_SLOT = 3896534971 --[[icon_chr_color01_l01]],
-    VALUE_TEXT = 2765163497 --[[_text_bonus01]], VALUE_OTHER = 3605894127 --[[_text_exp01]],
+    FACE_MASK_SLOT = VRFW.name_ids.icon_chr_msk_l01, FACE_TINT_SLOT = VRFW.name_ids.icon_chr_color01_l01,
+    VALUE_TEXT = VRFW.name_ids._text_bonus01, VALUE_OTHER = VRFW.name_ids._text_exp01,
     TEAMBUFF_ATLAS = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx",
     VALUE_ROWS = {percent = "VictoryRoadDeluxe.OwnPassiveCardValuePercent", flat = "VictoryRoadDeluxe.OwnPassiveCardValueFlat"},
     CHARA_INFO_ELEMENT = 13,    -- CMND_GET_CHARA_INFO field: the card's element (1 wind, 2 forest, 3 fire, 4 mountain)
     EFFECT_KIND = 2,            -- CMND_GET_PASSIVE_EFFECT_INFO field: the effect's buff icon type
-    VS_SET = 3713813716 --[[CMND_GET_VS_USE_TEAM_SET]],   -- () -> the active team set
+    VS_SET = VRFW.commands.GET_VS_USE_TEAM_SET,   -- () -> the active team set
   }
   G.opc = G.opc or nil          -- the filled card: its player, face, crest and value line state
   G.opcShown, G.opcFaceShown, G.opcValueShown = G.opcShown or false, G.opcFaceShown or false, G.opcValueShown or false
@@ -92,7 +92,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     if type(GeTeamBuffIconTextureName) ~= "function" or display.effect_id == 0 then
       return nil
     end
-    local has, kind = Command(551963711 --[[CMND_GET_PASSIVE_EFFECT_INFO]], display.effect_id, G.OPC.EFFECT_KIND, 0)
+    local has, kind = Command(VRFW.commands.GET_PASSIVE_EFFECT_INFO, display.effect_id, G.OPC.EFFECT_KIND, 0)
     if not has then
       return nil
     end

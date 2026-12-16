@@ -1,0 +1,58 @@
+type = "VRFW.Character.Archetype"
+# «Rueda elemental»: the team that plays its duels by element. Its texts are made from the lines.
+
+[[add]]
+id = "Elemental_Wheel"
+label = {
+  en = "Elemental Wheel",
+  es = "Rueda elemental",
+  fr = "Roue élémentaire",
+  de = "Elementarrad",
+  it = "Ruota elementale",
+  pt = "Roda elemental",
+  ja = "属性の輪",
+  zh_hans = "属性之轮",
+  zh_hant = "屬性之輪",
+}
+description = {
+  en = "Play with the elements: look for duels where yours beats\nthe rival's and dominate the pitch.",
+  es = "Juega con los elementos: busca los duelos en los que el tuyo\ngana al del rival y domina el campo.",
+  fr = "Jouez avec les éléments : cherchez les duels où le vôtre\nbat celui de l'adversaire et dominez le terrain.",
+  de = "Spiele mit den Elementen: Suche Duelle, in denen deines\ndas des Gegners schlägt, und beherrsche das Feld.",
+  it = "Gioca con gli elementi: cerca i duelli in cui il tuo\nbatte quello del rivale e domina il campo.",
+  pt = "Jogue com os elementos: busque duelos em que o seu\nvence o do rival e domine o campo.",
+  ja = "属性をいかして戦うチーム。\n有利な属性の相手をねらって勝負し、試合を支配しよう。",
+  zh_hans = "善用属性作战的队伍。\n寻找属性占优的对决，掌控全场。",
+  zh_hant = "善用屬性作戰的隊伍。\n尋找屬性佔優的對決，掌控全場。",
+}
+up = { charge = "+1", on = { event = "VR.Event.Duel_Won", by = "team" }, if = { opponent = { matchup = "advantage" } } }
+down = { charge = "-1", on = { event = "VR.Event.Duel_Lost", by = "team" }, if = { opponent = { matchup = "disadvantage" } } }
+per_level = { duel_power = "+5%", if = { opponent = { matchup = "advantage" } }, to = "team" }
+
+[add.passive.Own_Element]
+effects = { technique_power = "+3%", per = { archetype = "VictoryRoadDeluxe.Archetype.Elemental_Wheel" }, if = { technique = { element = "own" } } }
+icon = "icon_teambuff30"
+text = {
+  en = "Techniques of his own element:\\npower [CPASSIVE01]+3%[C] per rank gained",
+  es = "Supertécnicas de su elemento:\\npoder [CPASSIVE01]+3 %[C] por cada rango que sube",
+  fr = "Techniques spéciales de son élément :\\npuissance [CPASSIVE01]+3 %[C] par rang gagné",
+  de = "Spezialtechniken seines eigenen Elements:\\nStärke [CPASSIVE01]+3 %[C] je gewonnenem Rang",
+  it = "Tecniche speciali del suo elemento:\\npotenza [CPASSIVE01]+3%[C] per ogni grado guadagnato",
+  pt = "Técnicas especiais do seu elemento:\\npoder [CPASSIVE01]+3%[C] por nível ganho",
+  ja = "自分と同じ属性の必殺技：\\nランクが上がるごとに威力[CPASSIVE01]+3％[C]",
+  zh_hans = "与自身同属性的必杀技：\\n每提升1级，威力[CPASSIVE01]+3%[C]",
+  zh_hant = "與自身同屬性的必殺技：\\n每提升1級，威力[CPASSIVE01]+3%[C]",
+}
+
+[add.passive.Advantage]
+effects = { tension = "+12", on = "VR.Event.Duel_Won", if = { opponent = { matchup = "advantage" } } }
+icon = "icon_teambuff38"
+
+[add.passive.Disadvantage]
+effects = { duel_power = "+10%", if = { opponent = { matchup = "disadvantage" } } }
+icon = "icon_teambuff30"
+
+# four different elements on the pitch in his team, himself too
+[add.passive.Four_Elements]
+effects = { all_stats = "+6%", if = { on_pitch = { who = "anyone", min = 4, different = "element", self = true } } }
+icon = "icon_teambuff30"

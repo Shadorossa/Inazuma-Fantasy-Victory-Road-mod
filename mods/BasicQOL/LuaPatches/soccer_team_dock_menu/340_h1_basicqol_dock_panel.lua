@@ -58,6 +58,7 @@ layout.TEAM_SETTINGS = {
   {4293674698, -53.18, -93.93},
   {191456257, -53.18, -50.04},
 }
+layout.TEAM_SETTINGS.icon = layout.TEAM_SETTINGS[5]   -- the build icon's row: the archetypes' icons go with it
 -- The kit in the header bar, and the nodes of its retail box that the header hides.
 layout.KIT_ICON = {
   {177988645, -106.0, -53.0, 84.0, 84.0},
@@ -777,6 +778,8 @@ local function apply_layer(layer, index)
     place_nodes(layer, 0, L.FORMATION_BOX)
   elseif layer == Panel.TEAM_SETTINGS then
     place_nodes(layer, 0, L.TEAM_SETTINGS)
+    local icon = L.TEAM_SETTINGS.icon
+    VRFW.archetype.move_icons(layer, icon[2], icon[3], icon[4])
     hide_team_settings_text()
   elseif layer == Panel.KIT or layer == Panel.BAR or layer == Panel.TEAM_NAME then
     if Panel.mode ~= nil then

@@ -1,0 +1,128 @@
+# The page of a synergy: who it is on one line, and under it what it gives beside whom it needs in the team.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.Synergy"
+
+[add.field.name]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field.category]
+label = {
+  en = "Category",
+  es = "Categoría",
+}
+help = {
+  en = "Which group of the synergies it is in.",
+  es = "En qué grupo de sinergias está.",
+}
+
+[add.field.icon]
+label = {
+  en = "Icon made of",
+  es = "Icono hecho con",
+}
+help = {
+  en = "What its icon draws when its folder has no picture of its own: 2 or 4 characters, or 1 or 2 crests.",
+  es = "Qué dibuja su icono si su carpeta no tiene una imagen propia: 2 o 4 personajes, o 1 o 2 escudos.",
+}
+
+[add.field.effects]
+label = {
+  en = "What it gives",
+  es = "Qué da",
+}
+
+[add.field."effects.main"]
+label = {
+  en = "Main effects",
+  es = "Efectos principales",
+}
+help = {
+  en = "Two at most.",
+  es = "Dos como mucho.",
+}
+max = 2
+
+[add.field."effects.secondary"]
+label = {
+  en = "Secondary effect",
+  es = "Efecto secundario",
+}
+help = {
+  en = "One at most.",
+  es = "Uno como mucho.",
+}
+max = 1
+
+[add.field.requires]
+label = {
+  en = "Whom it needs",
+  es = "A quién necesita",
+}
+
+[add.field."requires.pool"]
+label = {
+  en = "Who counts",
+  es = "Quiénes cuentan",
+}
+
+[add.field."requires.min"]
+label = {
+  en = "How many it takes",
+  es = "Cuántos hacen falta",
+}
+
+[add.field."requires.nexus"]
+label = {
+  en = "Must have",
+  es = "Imprescindible",
+}
+help = {
+  en = "One of these has to be in the team.",
+  es = "Uno de estos tiene que estar en el equipo.",
+}
+
+[add.field."requires.without"]
+label = {
+  en = "Do not count",
+  es = "No cuentan",
+}
+help = {
+  en = "These never count for the synergy.",
+  es = "Estos nunca cuentan para la sinergia.",
+}
+
+[add.field."requires.hint"]
+label = {
+  en = "Text of an empty place",
+  es = "Texto de un hueco vacío",
+}
+help = {
+  en = "What the game shows in a place nobody fills yet.",
+  es = "Lo que enseña el juego en un hueco que aún no ocupa nadie.",
+}
+
+[[add.section]]
+line = true
+fields = ["name", "category", "icon", "requires.hint"]
+
+[[add.section]]
+title = {
+  en = "What it gives",
+  es = "Qué da",
+}
+width = 440
+fields = ["effects.main", "effects.secondary"]
+
+[[add.section]]
+title = {
+  en = "Whom it needs",
+  es = "A quién necesita",
+}
+beside = true
+piece = "members"
+data = { value = "requires.pool", min = "requires.min", nexus = "requires.nexus", without = "requires.without" }

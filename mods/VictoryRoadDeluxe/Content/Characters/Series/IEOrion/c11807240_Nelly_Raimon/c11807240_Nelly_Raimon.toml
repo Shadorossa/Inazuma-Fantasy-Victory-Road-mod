@@ -1,14 +1,19 @@
 type = "VRFW.Character"
 
+# Her own head (owner 2026-12-14, «NellyAres.glb»: the Ares / Orion face, new eyes and mouth): she shared the model row
+# of the Inazuma Eleven Nelly c02024730, so she gets a row of her own and only her head changes (Model/model.toml).
 [[edit]]
 id = "VR.Character.Nelly_Raimon@Orion"
 tags = ["striker", "noble"]
 
 [edit.model]
+id = "c11807240_model"
+from = "c02024730"
+head = "_face/91_VRD/c11807240/c11807240.g4md"
 colours = { hair = "#A55038", face = "#F4CBAE", iris = "#592116", skin = "#F4CBAE" }
 
 [edit.param]
-stats = { kick = 369, control = 238, technique = 227, pressure = 192, physical = 162, intelligence = 207, agility = 173, freedom = 182 }
+stats = { kick = 369, control = 238, technique = 227, pressure = 192, physical = 162, intelligence = 207, agility = 173, stamina = 142 }
 
 [edit.skills]
 techniques = {

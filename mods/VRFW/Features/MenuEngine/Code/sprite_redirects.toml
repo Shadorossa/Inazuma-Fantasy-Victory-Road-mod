@@ -31,6 +31,13 @@ write = "args[2]"
 name = "CMND_VRFW_SPRITE_REDIRECT_ATLASES"
 handler = "SpriteRedirects.Atlases"
 
+# (item id) -> the atlases the item's icon is drawn from: the game's sheet of its key and, when a mod redirects that
+# sprite, the mod's own atlas (else nil); nothing for an unknown item. A menu script loads them before it asks the icon
+# (the screen kit's item_icon, Features/MenuEngine/Patches/all/095_screen_kit.lua).
+[[VRFW.Command]]
+name = "CMND_VRFW_ITEM_ICON_ATLASES"
+handler = "SpriteRedirects.OfItem"
+
 # (texture crc, take) -> 0 not held / 1 held and ready / 2 held and still loading: the framework's own reference on an
 # own atlas's texture record (texture_pin), so the atlas stays resident after the first menu that loaded it closes and
 # no later menu loads a copy.

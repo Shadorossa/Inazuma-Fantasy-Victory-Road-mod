@@ -273,7 +273,7 @@ function VRFW.mod_settings.label(a1)
 end
 --- Internal: row id under the list cursor; answers the id (or nil) and the cell index.
 function VRFW.mod_settings.focused()             -- row id under the list cursor (or nil), cell index
-  local idx = VRFW.host.menu_command(1727549139, 2081113831)
+  local idx = VRFW.host.menu_command(VRFW.commands.FOCUSED_ROW, VRFW.name_ids.option01_01_list_attach)
   if type(idx) ~= "number" then
     return nil, nil
   end
@@ -380,37 +380,37 @@ function VRFW.mod_settings.commit()
 end
 --- Internal: shows the row text s on list cell a1 and sets its layer positions.
 function VRFW.mod_options.show_text(a1, s, a3, a4)
-  funcLuaMenuCommand(2158717427, 3344436024, 644932521, false, a1)
-  funcLuaMenuCommand(2158717427, 3344436024, 1948393973, false, a1)
-  funcLuaMenuCommand(2158717427, 3344436024, 64821773, false, a1)
-  funcLuaMenuCommand(2158717427, 3344436024, 4203144987 --[[_pos_arrow01]], true, a1)
-  funcLuaMenuCommand(3404096044, 3344436024, a1, 2475420648, true)
-  funcLuaMenuCommand(3404096044, 3344436024, a1, 2234738066, true)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 569341911, s, a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 2795244008, s, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_volume01, false, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_gauge01, false, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_dialog01, false, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_arrow01, true, a1)
+  funcLuaMenuCommand(VRFW.commands.TOUCH_ENABLE, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids._btn_arrow_l01, true)
+  funcLuaMenuCommand(VRFW.commands.TOUCH_ENABLE, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids._btn_arrow_r01, true)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list02_on, s, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list02_off, s, a1)
   if a3 then
-    funcLuaMenuCommand(VRFW.commands.PLAY_ANIME_TYPE, 3344436024, a1, 1203080170, 0, 3627544126)
+    funcLuaMenuCommand(VRFW.commands.PLAY_ANIME_TYPE, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids.Active_l, 0, VRFW.name_ids.arrow)
   elseif a4 then
-    funcLuaMenuCommand(VRFW.commands.PLAY_ANIME_TYPE, 3344436024, a1, 3183130249, 0, 3627544126)
+    funcLuaMenuCommand(VRFW.commands.PLAY_ANIME_TYPE, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids.Active_r, 0, VRFW.name_ids.arrow)
   end
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, 3344436024, 2475420648, true, a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, 3344436024, 2234738066, true, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._btn_arrow_l01, true, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._btn_arrow_r01, true, a1)
 end
 --- Internal: sets the model and text alpha of list cell a1 to alpha.
 function VRFW.mod_options.dim(a1, alpha)
-  funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, 3344436024, a1, 0, alpha)
-  for _, t in ipairs({861591609, 3778835256, 569341911, 2795244008, 75769867, 702348360}) do
-    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_ALPHA, 3344436024, a1, t, alpha)
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, VRFW.name_ids.option01_02_list_item, a1, 0, alpha)
+  for _, t in ipairs({VRFW.name_ids._text_option_list01_on, VRFW.name_ids._text_option_list01_off, VRFW.name_ids._text_option_list02_on, VRFW.name_ids._text_option_list02_off, VRFW.name_ids._text_option_list04_on, VRFW.name_ids._text_option_list04_off}) do
+    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_ALPHA, VRFW.name_ids.option01_02_list_item, a1, t, alpha)
   end
 end
 --- Internal: gives list cell a1 the child row look with label.
 function VRFW.mod_options.child_look(a1, label)
-  funcLuaMenuCommand(2158717427, 3344436024, 2894095071 --[[_pos_summary01]], false, a1)
-  funcLuaMenuCommand(2158717427, 3344436024, 898184037 --[[_pos_summary02]], true, a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 861591609 --[[`_text_option_list01_on`]], "", a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 3778835256 --[[_text_option_list01_off]], "", a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 75769867 --[[`_text_option_list04_on`]], label, a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 702348360 --[[_text_option_list04_off]], label, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_summary01, false, a1)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._pos_summary02, true, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list01_on, "", a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list01_off, "", a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list04_on, label, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list04_off, label, a1)
 end
 --- Internal: asks whether row id is a child of a row on the tab; answers true or false.
 function VRFW.mod_options.is_child(id)           -- a child row whose parent is on the tab
@@ -519,12 +519,12 @@ function VRFW.mod_options.mark(a1, key)
     s = label .. VRFW.mod_options.PREVIEW_COMMANDS.PLAY_MARK
   end
   if VRFW.mod_options.is_child(key) then           -- a child row: its label is list04
-    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 75769867 --[[`_text_option_list04_on`]], s, a1)
-    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 702348360 --[[_text_option_list04_off]], s, a1)
+    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list04_on, s, a1)
+    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list04_off, s, a1)
     return
   end
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 861591609 --[[`_text_option_list01_on`]], s, a1)
-  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 3344436024, 3778835256 --[[_text_option_list01_off]], s, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list01_on, s, a1)
+  funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.option01_02_list_item, VRFW.name_ids._text_option_list01_off, s, a1)
 end
 --- Internal: redraws the preview mark of the cells showing row key.
 function VRFW.mod_options.remark(key)           -- redraw the mark of the cells showing row `key`
@@ -602,7 +602,7 @@ function VRFW.mod_options.click_on_mark(a1, key)
     return false
   end
   local px = VRFW.host.menu_command(VRFW.mod_options.PREVIEW_COMMANDS.POINTER)
-  local ax = VRFW.host.menu_command(VRFW.mod_options.PREVIEW_COMMANDS.MESH_POS, 3344436024, a1, 2475420648 --[[_btn_arrow_l01]])
+  local ax = VRFW.host.menu_command(VRFW.mod_options.PREVIEW_COMMANDS.MESH_POS, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids._btn_arrow_l01)
   if type(px) ~= "number" or type(ax) ~= "number" then
     return false
   end
@@ -631,7 +631,7 @@ function VRFW.mod_options.preview_step()
   if down and not VRFW.mod_options.PREVIEW.key_down and VRFW.mod_options.in_view() then
     local id = VRFW.mod_settings.focused()
     if id ~= nil and VRFW.mod_options.has_preview(id) and not VRFW.mod_options.preview_play(id) then
-      funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+      funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
     end
   end
   VRFW.mod_options.PREVIEW.key_down = down
@@ -669,10 +669,10 @@ if VRFW.host ~= nil then
   end)
 
   mod_options_on("OnSetupLayer", "after", function(_, a1, a2)  -- the 5th tab: attach set of k + 1 tabs, item k visible
-    if a1 == 601987949 or a1 == 4044286600 --[[cmn06_20_list_tab_item]] then
+    if a1 == VRFW.name_ids.cmn06_02_list_tab_attach or a1 == VRFW.menu_keys.LIST_TAB_ITEM then
       local k = VRFW.mod_options.tab()
       if k then
-        if a1 == 601987949 then
+        if a1 == VRFW.name_ids.cmn06_02_list_tab_attach then
           LISTVIEW.UpdateAttachTabNum(k + 1, a1)
         else
           if a2 == k then
@@ -686,13 +686,13 @@ if VRFW.host ~= nil then
   end)
 
   mod_options_on("OnChangeFocus", "around", function(nxt, a1, a2)  -- the mod tab focused: its title in the header
-    if a1 == 4044286600 --[[cmn06_20_list_tab_item]] then
+    if a1 == VRFW.menu_keys.LIST_TAB_ITEM then
       local k = VRFW.mod_options.tab()
       if k then
         local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, a1)
         if idx == k then
-          LISTVIEW.SetFocusFromHeaderToList(a1, 2081113831)
-          funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, 601987949, 2303671242, VRFW.mod_options.text(VRFW.mod_options.TITLE_ID, "Mod options"), 0)
+          LISTVIEW.SetFocusFromHeaderToList(a1, VRFW.name_ids.option01_01_list_attach)
+          funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, VRFW.name_ids.cmn06_02_list_tab_attach, VRFW.name_ids._text_option_list_tab01, VRFW.mod_options.text(VRFW.mod_options.TITLE_ID, "Mod options"), 0)
           return
         end
       end
@@ -744,9 +744,9 @@ if VRFW.host ~= nil then
       local id, idx = VRFW.mod_settings.focused()
       if id ~= nil or (idx ~= nil and VRFW.mod_options.is_mod_cell(idx)) then
         if VRFW.mod_settings.LAST_OK then
-          funcLuaCommand(VRFW.commands.SND_PLAY, 3791946501 --[[sy0004]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0004)
         else
-          funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
         end
         VRFW.mod_settings.LAST_OK = true
         return 0
@@ -756,34 +756,34 @@ if VRFW.host ~= nil then
   end)
 
   mod_options_on("OnEnter", "around", function(nxt, a1, a2)  -- A on a mod row = right (the engine is not told)
-    if a1 == 2081113831 or a1 == 3344436024 then
+    if a1 == VRFW.name_ids.option01_01_list_attach or a1 == VRFW.name_ids.option01_02_list_item then
       local id, idx = VRFW.mod_settings.focused()
       if id ~= nil and VRFW.mod_options.has_preview(id) and VRFW.mod_options.click_on_mark(idx, id) then -- click on the ▶ side: preview
         if not VRFW.mod_options.preview_play(id) then
-          funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
         end
         return
       end
       local row = id ~= nil and VRFW.mod_settings.ROWS[id] or nil
       if row ~= nil and row.enter ~= nil then
         if row.enter() then
-          funcLuaCommand(VRFW.commands.SND_PLAY, 3848881948 --[[sy0000]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0000)
         else
-          funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
         end
         return
       end
       if id ~= nil then
         if VRFW.mod_settings.toggle(id, 1) then
-          funcLuaCommand(VRFW.commands.SND_PLAY, 3848881948 --[[sy0000]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0000)
         else
-          funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+          funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
         end
         VRFW.mod_settings.show(idx, id, false, true)
         return
       end
       if idx ~= nil and VRFW.mod_options.is_mod_cell(idx) then
-        funcLuaCommand(VRFW.commands.SND_PLAY, 2086672038 --[[sy0003]])
+        funcLuaCommand(VRFW.commands.SND_PLAY, VRFW.name_ids.sy0003)
         return
       end
     end

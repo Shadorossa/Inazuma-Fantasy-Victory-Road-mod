@@ -152,6 +152,7 @@ menu = { type = "string", required = true, doc = "the root menu (its menu name)"
 shot = { type = "string", default = "", doc = "the [[VRFW.MenuSceneShot]] the camera moves to when the menu is up; empty = the camera stays" }
 hide_layers = { type = "strings", doc = "the root menu's own layers hidden while it is over the scene (its full-screen background), so the map shows behind it" }
 play_mode = { type = "int", min = -1, max = 255, default = 1, doc = "the game's play mode written when the title opens the root menu as its top menu (1: what InitState writes for a root menu it has no rule of its own for, nie.exe 0x142F495; the title's own comes back if the root menu closes with the title up); -1 = kept" }
+on_request = { type = "bool", default = false, doc = "true = the menu opens bare as any root menu and the scene loads only when the menu itself asks for it (VRFW.reset.hand_over { menu = itself, close = itself, scene = true }); false = the scene loads at every open of the menu" }
 photo = { type = "string", default = "", doc = "a [[VRFW.Menu.ScenePhoto]] of the same scene: while this root menu is up the scene's people stand as that team photo (docs/framework/menu-scene.md «The team photo»); empty = they keep their spots" }
 
 [add.entry.MenuScenePhoto]

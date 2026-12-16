@@ -275,8 +275,8 @@ function VictoryRoadDeluxe.spirit_card.keshin_armour(skill, chara)
 end
 
 -- Shows the badge on rules.layer when `chara` can wear an armour with keshin `skill`, else hides it.
--- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1) and rules.prio
--- (draw priority, optional); rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
+-- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1);
+-- rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
 -- state: the layer opens with its screen). Returns the badge point {x, y} when shown, else nil.
 function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   local T = rules.layer
@@ -294,9 +294,6 @@ function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, T, VictoryRoadDeluxe.spirit_card.ARMOUR_BADGE, true, 0)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, T, k, k, 1, 0)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, T, at[1], at[2], 0, 0)
-  if rules.prio ~= nil then
-    VRFW.host.try_menu_command(@crc:CMND_SET_DRAW_PRIORITY@, T, 0, rules.prio, true)
-  end
   rules.show(T, 0, true)
   VictoryRoadDeluxe.spirit_card.log("armour badge", string.format("%08X", skill or 0), tostring(armour),
     string.format("%.1f", at[1]), string.format("%.1f", at[2]))

@@ -131,7 +131,7 @@ local function load_player(handle)
   bonus[Rules.LUCK], equipment[Rules.LUCK] = 0, 0
   p.points = Player.trained_points(p)
   if not p.points then return nil, "trained points not readable" end
-  p.ctx = Rules.context(RULES, main, base, bonus, Rules.free_points(RULES, p.card, p.level, main, base), equipment)
+  p.ctx = Rules.context(RULES, main, base, bonus, Rules.free_points(RULES, p.card, p.level, base), equipment)
   return p
 end
 

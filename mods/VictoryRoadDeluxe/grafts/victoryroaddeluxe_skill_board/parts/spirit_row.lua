@@ -8,23 +8,23 @@
 -- partner's nickname); an empty half shows its kind's aura type icon alone.
 local SPIRIT_ROW = {
   -- The row's nodes (the retail list row soccer11_08_equip_list_item).
-  BASE1 = ROW_NODE.BASE, BASE2 = 2583835390 --[[_title_list_base01]],
+  BASE1 = ROW_NODE.BASE, BASE2 = @crc:_title_list_base01@,
   POS1 = @crc:_pos_list01@, POS2 = @crc:_pos_list02@,
-  FOCUS1 = 155463921 --[[_item_list_focus01]], FOCUS2 = 2420990283 --[[_item_list_focus02]],
+  FOCUS1 = @crc:_item_list_focus01@, FOCUS2 = @crc:_item_list_focus02@,
   TEXT1 = ROW_NODE.TEXT, TEXT2 = @crc:_text_item02@,
   ICON1 = ROW_NODE.ICON, ICON2 = @crc:_icon_title01@,
   TOUCH = @crc:_touch_list01@,
   -- The sprite slots the meshes draw and the texture slots of the icon quads.
-  SLOT1 = 2417687399 --[[item_list_base01]], SLOT2 = @crc:title_list_base01@,
-  FOCUS_SPRITE = 3319891473 --[[item_list_focus01: the plain frame]], FOCUS2_SLOT = 1558763435 --[[item_list_focus02]],
-  ICON_SLOT1 = @crc:icon_item_dmy01@, ICON_SLOT2 = 3047759730 --[[icon_title01]],
-  ROW_ATLAS = 1676671618 --[[#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx]],
+  SLOT1 = @crc:item_list_base01@, SLOT2 = @crc:title_list_base01@,
+  FOCUS_SPRITE = @crc:item_list_focus01@ --[[the plain frame]], FOCUS2_SLOT = @crc:item_list_focus02@,
+  ICON_SLOT1 = @crc:icon_item_dmy01@, ICON_SLOT2 = @crc:icon_title01@,
+  ROW_ATLAS = "#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx",   -- hashed where it is drawn
   -- The half plates (Features/SkillBoard/Images/skill_board_half_plates.toml, loaded by the menu's resources).
-  PLATE_ATLAS = 3554781258 --[[#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx]],
+  PLATE_ATLAS = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx",   -- hashed where it is drawn
   PLATE_SPIRIT = @crc:victoryroaddeluxe_half_plate_spirit@,
   PLATE_MIX = @crc:victoryroaddeluxe_half_plate_mix@,
-  -- white, outlined, squeezed to its box (fs_32_w_lc_2d2_001_nr_sclw)
-  TEXT_STYLE = 516729530,
+  -- white, outlined, squeezed to its box
+  TEXT_STYLE = @crc:fs_32_w_lc_2d2_001_nr_sclw@,
   -- Geometry in row units (CharacterReforged's): plates span -283..-1 and 5..287, 80 tall at y 36.
   PLATE_SIZE = {568, 80}, HALF_WIDTH = 282, SECOND_SHIFT = 288, PLATE_X = -283, PLATE_Y = 36,
   FOCUS_SIZE = {572, 88}, FOCUS_HALF_WIDTH = 286, FOCUS_X = -286,
@@ -263,7 +263,7 @@ function Board.draw_spirit_halves(halves, half)
   row_node_position(R.BASE1, 0, R.PLATE_X + R.TEXT_SHIFT1)
   row_node_position(R.FOCUS1, 0, R.FOCUS_X + R.TEXT_SHIFT1)
   row_mesh(R.BASE1, true)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.PLATE_ATLAS, R.PLATE_SPIRIT, R.SLOT1, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.PLATE_ATLAS), R.PLATE_SPIRIT, R.SLOT1, 0, 0)
   row_node_size(R.BASE1, R.HALF_WIDTH, R.PLATE_SIZE[2])
   row_node_size(R.FOCUS1, R.FOCUS_HALF_WIDTH, R.FOCUS_SIZE[2])
   row_mesh(R.FOCUS1, half == 0)
@@ -287,11 +287,11 @@ function Board.draw_spirit_halves(halves, half)
   row_node_position(R.BASE2, 0, R.PLATE_X + R.TEXT_SHIFT2)
   row_node_position(R.FOCUS2, 0, R.FOCUS_X + R.TEXT_SHIFT2)
   row_mesh(R.BASE2, true)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.PLATE_ATLAS, R.PLATE_MIX, R.SLOT2, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.PLATE_ATLAS), R.PLATE_MIX, R.SLOT2, 0, 0)
   row_node_size(R.BASE2, R.HALF_WIDTH, R.PLATE_SIZE[2])
   row_node_position(R.BASE2, 1, R.PLATE_Y)
   set_touch(R.TOUCH_SPLIT)
-  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, R.ROW_ATLAS, R.FOCUS_SPRITE, R.FOCUS2_SLOT, 0, 0)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, VRFW.crc32(R.ROW_ATLAS), R.FOCUS_SPRITE, R.FOCUS2_SLOT, 0, 0)
   row_node_size(R.FOCUS2, R.FOCUS_HALF_WIDTH, R.FOCUS_SIZE[2])
   row_mesh(R.FOCUS2, half == 1)
   funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L_ROW, 0, R.TEXT2, R.TEXT_STYLE)
@@ -335,6 +335,20 @@ local function pointer_half()
     end
   end
   return nil
+end
+
+--- Advanced: Where the Spirit / Mix row stands on screen: left, top, width, height of its two plates (px of the 1920x1080
+--- screen, y down), from the row's place (row units = px, y up); nothing while the row is not placed. A guide stop's
+--- `find` (docs/framework/guide.md).
+VictoryRoadDeluxe.skill_board = VictoryRoadDeluxe.skill_board or {}
+function VictoryRoadDeluxe.skill_board.spirit_row_place()
+  local R = SPIRIT_ROW
+  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, 0)
+  if type(gx) ~= "number" or type(gy) ~= "number" then
+    return nil
+  end
+  local left, right = gx + R.HIT_X[1][1], gx + R.HIT_X[2][2]
+  return left, -(gy + R.HIT_Y[2]), right - left, R.HIT_Y[2] - R.HIT_Y[1]
 end
 
 --- A click (mouse button or Accept on the pointer) over a half plate selects that half before row 0 acts.

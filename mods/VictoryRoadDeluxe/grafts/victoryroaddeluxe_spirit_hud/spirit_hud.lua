@@ -9,13 +9,14 @@
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.spirit_hud = type(VictoryRoadDeluxe.spirit_hud) == "table" and VictoryRoadDeluxe.spirit_hud or {}
 local Hud = VictoryRoadDeluxe.spirit_hud
+@TACTICS_HUD@
 @SPIRIT_CARD@
 local PlateLayer = @crc:soccer08_10_cmd_act_hiper_slot@
 -- The atlas of the retail command plates (its grey-out sprites).
 local PLATE_ATLAS = VRFW.crc32("#/menu/00_soccer/soccer08/soccer08_10/<LG>/soccer08_10.g4tx")
 -- Anime tracks of the retail command plates whose names are not known: the ring's «active» anime
 -- (OnSetupSoccerCommandActionMenuLayer) and the plate's «Active» anime (UpdateAnimeButtonCmdBase).
-local RING_ANIME_TRACK, BUTTON_ANIME_TRACK = 365840886, 4054903817
+local RING_ANIME_TRACK, BUTTON_ANIME_TRACK = @crc:sp@, @crc:vs@
 -- The attach row of each plate instance on the ring (Features/Spirit/Menus/spirit_hud.toml).
 local PLATE_ATTACH = {@crc:cr_transform_plate01@, @crc:cr_transform_plate02@, @crc:cr_transform_plate03@, @crc:cr_transform_plate04@}
 -- The pill word of a usable aura list card whose entry is pressed by holding its chord: «Hold» alone, or «Hold» with the
@@ -69,11 +70,6 @@ local TacticsPlate = {
   on = false,     -- the plates are drawn in it: the skin, except for the aura list, whose cards wear their aura kind's plate
   layer = @crc:cr_transform_tactics_plate@,
   attach = {@crc:cr_transform_tactics01@, @crc:cr_transform_tactics02@, @crc:cr_transform_tactics03@, @crc:cr_transform_tactics04@},
-  name = @crc:_text_cmd01@,
-  icon = @crc:_icon_tactics_dmy01@,
-  icon_slot = @crc:icon_tactics_dmy01@,
-  grayout = @crc:_cmd_base_t_grayout01@,
-  special_marks = @crc:_pos_base03@ --[[the retail special tactic's marks]],
   band_left = -220, band_right = 220, band_half_height = 26,
 }
 
@@ -99,13 +95,10 @@ Hud.tech = {mode = false, battle = false, open = false, tactics = false, reporte
 -- The menu event that tells the open state of the technique menu to the match HUD (1 open, 0 closed).
 Hud.TECH_MENU_EVENT = "VictoryRoadDeluxe.technique_menu"
 local CROSS_DIRECTION_NAME = {[1] = "up", [2] = "left", [3] = "right", [4] = "down"}
-local spirit_cross = {held = false, tactics_ring_hidden = false, reasons = nil, logged = {}, ring = {}, fit = {}, pill = {}, rows = {}, row_count = 0, config_failed = false, rects_logged = false, measure_logged = false}
+local spirit_cross = {held = false, reasons = nil, logged = {}, ring = {}, fit = {}, pill = {}, rows = {}, row_count = 0, config_failed = false, rects_logged = false, measure_logged = false}
 -- The ring, a copy of the retail super-tactics widget (Features/Spirit/Menus/spirit_hud.toml).
 local RingLayer = @crc:cr_transform_ring@
 local RING_NATIVE_SIZE = 144
--- The ring's centre in its layout: the layer's origin is the bottom right corner of the 1920 x 1080 screen (x right, y up).
-local RING_LAYOUT_X, RING_LAYOUT_Y = -130, 429
-local SCREEN_WIDTH, SCREEN_HEIGHT = 1920, 1080
 local RING_BAND = @crc:_tactics_guide_base01@
 -- The ring's art nodes (the copied soccer08_14 widget), hidden while the aura list uses the ring only as the cards' anchor.
 local RING_ART = {
@@ -198,8 +191,7 @@ PlateReset()
 function Hud.init()
   PlateReset()
   spirit_cross.held = false
-  -- A new menu has its own tactics ring layer, whose root group starts shown.
-  spirit_cross.tactics_ring_hidden = false
+  VRFW.tactics_hud.reset()
   spirit_cross.ring, spirit_cross.rows, spirit_cross.row_count = {}, {}, 0
   spirit_cross.fit = {}
   spirit_cross.rects_logged = false
@@ -629,31 +621,12 @@ function Hud.plate_name(skill, nameId, isAura, auraType)
   return name
 end
 
--- Draws plate `inst` in the retail super-tactics look as retail SetupTacticsCmdInfo / UpdateTacticsCmdGrayout draw a tactics
--- plate: the icon of the move's kind at its left end, its name, lit or greyed.
+-- Draws plate `inst` in the retail super-tactics look: the icon of the move's kind, its name, lit or greyed.
 function TacticsPlate.draw(inst, usable, appear, skill, nameId, isAura, auraType, category)
-  local T = TacticsPlate
-  local L = T.layer
   local name = nameId ~= 0 and Hud.plate_name(skill, nameId, isAura, auraType) or ""
-  if type(name) ~= "string" then
-    name = ""
-  end
   local sprite = GetSkillCategoryIcon(category, skill, 0)
-  if appear then
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L, inst, @crc:Open@, 0)
-  end
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, L, inst, true)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, L, T.name, name, inst)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_VISIBLE@, L, T.name, name ~= "", inst)
-  funcLuaMenuCommand(VRFW.commands.COMMAND_BUTTON_ACTIVE, L, inst, usable)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L, T.special_marks, false, inst)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, T.icon, sprite ~= 0, inst)
-  if sprite ~= 0 then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L, RING_ICON_ATLAS, sprite, T.icon_slot, 0, inst)
-  end
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, T.grayout, not usable, inst)
-  funcLuaMenuCommand(VRFW.commands.TEXT_SHADE, L, inst, T.name, usable and 0 or 0.5)
-  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L, inst, VRFW.menu_keys.COMMAND_GREY_ANIME, usable and 2 or 0)
+  VRFW.tactics_hud.plate(TacticsPlate.layer, inst, {name = type(name) == "string" and name or "", usable = usable, appear = appear,
+    atlas = RING_ICON_ATLAS, sprite = sprite ~= 0 and sprite or nil})
   return false
 end
 
@@ -1041,10 +1014,7 @@ local function RingShow(visible, modifier_tag)
   ring.shown, ring.open = seen, visible
   if visible then
     local centre_x, centre_y, ring_size = Hud.menu_centre()
-    local scale = ring_size / RING_NATIVE_SIZE
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, RingLayer, scale, scale, 1, 0)
-    -- The layer moves from its layout place to the menu's screen place (layer y grows upwards).
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, RingLayer, centre_x - SCREEN_WIDTH - RING_LAYOUT_X, SCREEN_HEIGHT - centre_y - RING_LAYOUT_Y, 0, 0)
+    VRFW.tactics_hud.place(RingLayer, centre_x, centre_y, ring_size / RING_NATIVE_SIZE)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, RingLayer, RING_PULSE_GROUP, false)
     funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, RingLayer, RING_GLYPH, modifier_tag, 0)
     funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, RingLayer, RING_GLYPH, modifier_tag ~= "", 0)
@@ -1163,18 +1133,6 @@ function Hud.open_place()
     hud_log("cross layout (1920 x 1080, " .. (TacticsPlate.on and "tactics_plate" or "move plate") .. " look): " .. table.concat(parts, "; "))
   end
 end
-
--- The retail tactics ring (Basic QOL puts it left of the aura ring) sits under the aura menu's left plate: its root group is hidden
--- while the aura menu is open and shown again when it closes. The engine never sets that group, so the layer's own visibility
--- stays the engine's.
-local function TacticsRingYield(menu_open)
-  if spirit_cross.tactics_ring_hidden == menu_open then
-    return
-  end
-  spirit_cross.tactics_ring_hidden = menu_open
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, @crc:soccer08_14_tactics_screen_guide@, @crc:_pos_base01@, not menu_open, 0)
-end
-
 
 -- Values of the entries command: after `hdl, held, device, count, release refused`, thirteen per entry (the last: its hold
 -- time in the aura list, ms).
@@ -1372,7 +1330,7 @@ function Hud.render(v)
   -- The ring is part of the aura menu: it opens and closes with the plates, never shown while the menu is closed.
   local okr, errr = pcall(RingShow, v.ring_open, v.modifier_tag)
   -- The aura list stands beside the super-tactics widget, which stays; the cross's left plate covers it.
-  local oky, erry = pcall(TacticsRingYield, v.ring_open and not Hud.list.on)
+  local oky, erry = pcall(VRFW.tactics_hud.yield, "VictoryRoadDeluxe.spirit_hud", v.ring_open and not Hud.list.on)
   DrawError("yield", "tactics ring yield error", oky, erry)
   DrawError("ring", "cross ring error", okr, errr)
   -- A running form that refuses the retail release button hides its guide.

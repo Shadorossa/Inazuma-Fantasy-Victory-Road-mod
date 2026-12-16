@@ -6,11 +6,11 @@
 
 --- Internal: The handlers of the passive configuration commands and filters (Features/Passives/Code/passive_config.toml).
 VRFW.passive_config_service = VRFW.passive_config_service or {}
-local PC = VRFW.passive_config_service
+local Service = VRFW.passive_config_service
 
-local R = VRFW.passive_config.rules
-local C = VRFW.passive_config.catalog
-local S = VRFW.passive_config.slots
+local Rules = VRFW.passive_config.rules
+local Catalog = VRFW.passive_config.catalog
+local Slots = VRFW.passive_config.slots
 local Store = VRFW.passive_config.store
 local Sources = VRFW.passive_config.sources
 local Roster = VRFW.passive_config.roster
@@ -22,7 +22,7 @@ local info, warn, err, debug = VRFW.logger("passive_config")
 -- the script's fixed values in one table (the chunk's main function keeps room under Lua's 200-local limit)
 local K = {}
 K.TYPE = "VRFW.Passive.Config"
-local N = R.N_SLOTS
+local N = Rules.N_SLOTS
 
 -- the native service tables the detours read (docs/internal/native.md section 2.7)
 K.T_SLOTS, K.T_UNLOCK, K.T_ALL = "Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen"
@@ -61,7 +61,7 @@ K.STEP_PLAYERS = 128
 -- unreadable records logged at most this many times
 K.UNREADABLE_LOG_LIMIT = 12
 
-local POLICY, LAYOUT, RULES, UNLOCK, PLAYER = nil, nil, nil, R.UNLOCK_CONFIGURED, nil
+local POLICY, LAYOUT, RULES, UNLOCK, PLAYER = nil, nil, nil, Rules.UNLOCK_CONFIGURED, nil
 local CAT, POSITIONS, CARDS, VALUES = nil, {}, {}, {}
 local TITLES, EFFECT_ICONS = {}, {}
 local OWN, POSITION, BASES = {}, {}, {}
@@ -194,7 +194,7 @@ local function read_policy(by)
   if #list == 0 then return nil end
   local d = list[1]
   for i = 2, #list do warn(string.format("%s: a policy of %s is already used: left out", list[i].where, d.mod)) end
-  local p, why = R.policy(VRFW.config(d.v.config, nil, nil, nil, d.mod))
+  local p, why = Rules.policy(VRFW.config(d.v.config, nil, nil, nil, d.mod))
   if not p then error(string.format("%s: [config.%s] of %s: %s", d.where, d.v.config, d.mod, why)) end
   p.mod = d.mod
   return p
@@ -212,11 +212,11 @@ end
 
 local function read_rules(by)
   local d = last_of(by.Slots, "the slot rules")
-  if not d then return R.default_rules() end
-  local r, w = R.slot_rules(d.v, d.mod)
+  if not d then return Rules.default_rules() end
+  local r, w = Rules.slot_rules(d.v, d.mod)
   for _, line in ipairs(w) do warn(d.where .. ": " .. line) end
   for _, l in ipairs(by.Lock or {}) do
-    if l.mod == d.mod then R.add_lock(r, l.v) else warn(l.where .. ": a lock of a mod whose slot rules are not used: left out") end
+    if l.mod == d.mod then Rules.add_lock(r, l.v) else warn(l.where .. ": a lock of a mod whose slot rules are not used: left out") end
   end
   return r
 end
@@ -313,7 +313,7 @@ end
 local function read_cards(by)
   local list = {}
   for _, d in ipairs(by.Card or {}) do list[#list + 1] = d.v end
-  return R.card_kinds(list)
+  return Rules.card_kinds(list)
 end
 
 local function read_player_archetype(by)
@@ -358,7 +358,7 @@ end
 -- empty). An archetype no passive belongs to (picked by a state only, archetype.md §2) fills no slot: no player's
 -- archetype is ever read as it, so it has no list to check (one INFO line names them).
 local function check_archetype_lists(catalog, custom)
-  local n = #R.archetype_slots(RULES)
+  local n = #Rules.archetype_slots(RULES)
   if n == 0 then return end
   local carried = {}
   for _, p in pairs(catalog.by_id) do
@@ -369,7 +369,7 @@ local function check_archetype_lists(catalog, custom)
     if not carried[a] then
       stateless[#stateless + 1] = tostring(a)
     else
-      local count = #C.archetype_defaults(catalog, a)
+      local count = #Catalog.archetype_defaults(catalog, a)
       if count < n then
         warn(string.format("declared archetype %d lists %d pickable passive(s) for %d archetype slot(s): its last slot(s) stay empty", a, count, n))
       end
@@ -392,12 +392,12 @@ local function staff_roles(by, catalog)
   local lines = {}
   for kind, d in pairs(kinds) do
     local ids = { table.unpack(passives[kind]) }
-    for _, id in ipairs(C.staff_offers(catalog)) do ids[#ids + 1] = id end
-    local unknown = C.set_staff(catalog, d.v.name, ids)
+    for _, id in ipairs(Catalog.staff_offers(catalog)) do ids[#ids + 1] = id end
+    local unknown = Catalog.set_staff(catalog, d.v.name, ids)
     if #unknown > 0 then warn(string.format("%d %s passive(s) of item_config are not match passives (not offered)", #unknown, d.v.name)) end
     local badge = parse_id(d.v.badge)
-    if badge and C.staff_count(catalog, d.v.name) > 0 then ROLE_OF_ITEM[badge] = d.v.name end
-    lines[#lines + 1] = string.format("%s %d (of %d items)", d.v.name, C.staff_count(catalog, d.v.name), #passives[kind])
+    if badge and Catalog.staff_count(catalog, d.v.name) > 0 then ROLE_OF_ITEM[badge] = d.v.name end
+    lines[#lines + 1] = string.format("%s %d (of %d items)", d.v.name, Catalog.staff_count(catalog, d.v.name), #passives[kind])
   end
   table.sort(lines)
   info("staff passives: " .. table.concat(lines, ", "))
@@ -407,28 +407,28 @@ local function load_catalog(by)
   local chars = Sources.characters()
   local archetype_of, custom = Sources.declared_archetypes()
   local raws = Sources.passives()
-  local defs = Sources.definitions(C.N_ARCHETYPES)
+  local defs = Sources.definitions(Catalog.N_ARCHETYPES)
   local handlers = id_set(by.RewardHandler, "function")
   local rewards = Sources.reward_effects(handlers)
   local rewards_from = rewards and "soccer_basic_effect_config" or "the declared reward effect ids"
   rewards = rewards or id_set(by.RewardEffect, "effect")
   local offered, hidden, holders = read_offers(by)
-  local offer = { mods = {}, exclusive = C.exclusive(offered, chars.own_ids), rewards = rewards, archetype_of = archetype_of, custom = custom,
+  local offer = { mods = {}, exclusive = Catalog.exclusive(offered, chars.own_ids), rewards = rewards, archetype_of = archetype_of, custom = custom,
     hidden = hidden, holders = holders }
   for id in pairs(offered) do offer.mods[id] = true end
   local diamond = {}
   for rarity, kind in pairs(CARDS) do
-    if kind == R.DIAMOND then diamond[rarity] = true end
+    if kind == Rules.DIAMOND then diamond[rarity] = true end
   end
-  local catalog = C.build(raws, defs, offer, diamond)
+  local catalog = Catalog.build(raws, defs, offer, diamond)
   local shared, restricted = read_specials(by)
-  local unknown = C.set_shared_specials(catalog, shared)
-  for _, id in ipairs(C.set_restricted_specials(catalog, restricted)) do unknown[#unknown + 1] = id end
+  local unknown = Catalog.set_shared_specials(catalog, shared)
+  for _, id in ipairs(Catalog.set_restricted_specials(catalog, restricted)) do unknown[#unknown + 1] = id end
   if #unknown > 0 then warn("declared specials that are no passive of passive_skill_config (ignored): " .. id_list(unknown)) end
   local versions, vwhy = Sources.rarity_versions()
   if not versions then warn("passive_skill_rarity_table not readable (" .. tostring(vwhy) .. "): staff passives at their base value") end
-  C.set_versions(catalog, versions, resolve_version)
-  C.hide_versions(catalog)
+  Catalog.set_versions(catalog, versions, resolve_version)
+  Catalog.hide_versions(catalog)
   if next(hidden) ~= nil then
     local lines = {}
     for id, key in pairs(hidden) do lines[#lines + 1] = string.format("0x%08X (%s off)", id, key) end
@@ -463,7 +463,7 @@ local function mode_slot()
 end
 
 local function owner_of(hdl)
-  if hdl == nil or hdl == 0 or R.list_index(hdl) then return nil end
+  if hdl == nil or hdl == 0 or Rules.list_index(hdl) then return nil end
   local class = bit32.band(bit32.rshift(hdl, 12), 0xF)
   if K.HANDLE_SAVED[class] then return hdl end
   if class >= K.HANDLE_NONE_FIRST or class == K.HANDLE_NONE_CLUB then return nil end
@@ -480,8 +480,8 @@ end
 -- (badge, rolled build, rolled Diamond build) of a character record
 local function extra(rec)
   local x = VRFW.memory.read_struct(K.RECORD_STRUCT, rec.addr)
-  if not x then return 0, R.NO_ARCHETYPE, R.NO_ARCHETYPE end
-  return x.Badge or 0, x.Build or R.NO_ARCHETYPE, x.DiamondBuild or R.NO_ARCHETYPE
+  if not x then return 0, Rules.NO_ARCHETYPE, Rules.NO_ARCHETYPE end
+  return x.Badge or 0, x.Build or Rules.NO_ARCHETYPE, x.DiamondBuild or Rules.NO_ARCHETYPE
 end
 
 -- the staff role of a badge (its inventory handle -> the item it holds), nil = no role whose passives are offered
@@ -507,7 +507,7 @@ local function own_of(rec, badge, k)
   if next(OWN) == nil or k < 1 or k > N then return nil end
   local own = OWN[rec.param]
   if not own then return nil end
-  local id = R.slot_override(own, k, badge)
+  local id = Rules.slot_override(own, k, badge)
   if id then return id, rec.param end
   return nil
 end
@@ -560,7 +560,7 @@ end
 
 local function store()
   local st, slot = DOC:get()
-  if not WATERMARK_DUE or mode_slot() or not R.archetype_mode(RULES) then return st, slot end
+  if not WATERMARK_DUE or mode_slot() or not Rules.archetype_mode(RULES) then return st, slot end
   if st.watermark ~= nil and st.old_avatars ~= nil then return st, slot end
   WATERMARK_DUE = false
   local cols = VRFW.character.saved_columns({ "handle", "get_order", "kind" })
@@ -596,7 +596,7 @@ natural_layout = function(hdl)
   local rec = record(hdl)
   if not rec then return Store.PLAYER end
   local badge = extra(rec)
-  return Store.layout_of(R.card_of(CARDS, rec.rarity or 0, badge, role_of_badge(badge)))
+  return Store.layout_of(Rules.card_of(CARDS, rec.rarity or 0, badge, role_of_badge(badge)))
 end
 
 local function probe(hdl)
@@ -606,20 +606,20 @@ local function probe(hdl)
   if not rec then return nil end
   local badge, build, diamond_build = extra(rec)
   local rarity = rec.rarity or 0
-  local rolled = CARDS[rarity] == R.DIAMOND and diamond_build or build
-  if rolled >= C.N_ARCHETYPES then rolled = nil end
+  local rolled = CARDS[rarity] == Rules.DIAMOND and diamond_build or build
+  if rolled >= Catalog.N_ARCHETYPES then rolled = nil end
   local natural_role = role_of_badge(badge)
-  local natural = mode_slot() and R.BLOCKED or R.card_of(CARDS, rarity, badge, natural_role)
+  local natural = mode_slot() and Rules.BLOCKED or Rules.card_of(CARDS, rarity, badge, natural_role)
   -- the place decides the layout: a card in a place of the other layout takes it, with its own stored choices
   local at = PLACES[owner]
-  local card, role = R.card_in_place(RULES, CARDS, natural, rarity, natural_role, at and at.place, at and at.role)
+  local card, role = Rules.card_in_place(RULES, CARDS, natural, rarity, natural_role, at and at.place, at and at.role)
   -- a personal avatar under the player archetype rule's avatars = "none": his editor type is never his archetype
   local bare = PLAYER ~= nil and PLAYER.avatars == "none" and VRFW.character.kind(owner) == VRFW.character.avatar_kind
   -- hidden: his place gives no passive at all (the none layout): every slot reads empty, no plate offers his passive page
   return { owner = owner, param = rec.param, rarity = rarity, card = card, role = role, rolled = not bare and rolled or nil, bare = bare,
     get_order = rec.get_order or 0,
     main_position = POSITION[rec.param] or 0, special = own_of(rec, badge, 1) or 0, who = { rec.param, BASES[rec.param] or 0 },
-    cross = card ~= natural, layout = Store.layout_of(card), hidden = R.place_hides(RULES, at and at.place), rec = rec,
+    cross = card ~= natural, layout = Store.layout_of(card), hidden = Rules.place_hides(RULES, at and at.place), rec = rec,
     badge = badge, natural = natural }
 end
 
@@ -629,16 +629,16 @@ local function subject(pr, base, old)
 end
 
 local function open_of(pr)
-  return R.open_slots(RULES, pr.card, pr.rarity)
+  return Rules.open_slots(RULES, pr.card, pr.rarity)
 end
 
 local function active_of(pr, cfgd)
   if not cfgd then return {} end
-  return R.active(LAYOUT, cfgd, open_of(pr))
+  return Rules.active(LAYOUT, cfgd, open_of(pr))
 end
 
 local function note_inactive(slot, pr, cfgd)
-  local off = R.inactive(LAYOUT, cfgd, open_of(pr))
+  local off = Rules.inactive(LAYOUT, cfgd, open_of(pr))
   if #off == 0 then return end
   local key = tostring(slot) .. ":" .. pr.owner
   if INACTIVE_LOGGED[key] then return end
@@ -651,18 +651,18 @@ end
 -- of a character; a stored choice of a hidden passive counts as none (its slot shows its default), the store keeps it
 local function view(hdl, copy)
   if not ACTIVE then return nil end
-  if not IN_MATCH and R.follows_places(RULES) and (ROSTER_DIRTY or Roster.active_changed()) then follow_roster("roster written") end
+  if not IN_MATCH and Rules.follows_places(RULES) and (ROSTER_DIRTY or Roster.active_changed()) then follow_roster("roster written") end
   local pr = probe(hdl)
   if not pr then return nil end
   local base = base_slots(hdl, copy, pr.owner == hdl and pr or nil)
-  if pr.card == R.BLOCKED then return pr, base, nil, base, {} end
+  if pr.card == Rules.BLOCKED then return pr, base, nil, base, {} end
   local st, slot = store()
   local s = subject(pr, base, Store.is_old(st, pr.get_order, Store.key(pr.owner)))
   -- the choices of the layout his place gives him (player or staff), whatever his badge
   local stored = Store.get(st, pr.owner, pr.param, pr.layout)
   if stored then
     -- choices stored under other slot rules move to the slots of their kind (a choice no slot takes is dropped)
-    local placed, changed = S.place(CAT, s, RULES, stored)
+    local placed, changed = Slots.place(CAT, s, RULES, stored)
     if changed then
       info(string.format("chara 0x%08X: stored choices %s re-placed under the slot rules: %s", pr.owner, id_list(stored), id_list(placed)))
       for k = 1, N do Store.set(st, pr.owner, pr.param, k, placed[k], pr.layout) end
@@ -670,22 +670,22 @@ local function view(hdl, copy)
       DIRTY = true
     end
   end
-  local cfgd = S.visible_choices(CAT, stored)
+  local cfgd = Slots.visible_choices(CAT, stored)
   if cfgd then note_inactive(slot, pr, cfgd) end
-  local eff, masked = S.mask_hidden(CAT, S.effective(CAT, POSITIONS, s, cfgd, LAYOUT, RULES))
-  return pr, eff, cfgd, (S.mask_hidden(CAT, S.default_slots(CAT, POSITIONS, s, RULES))), masked
+  local eff, masked = Slots.mask_hidden(CAT, Slots.effective(CAT, POSITIONS, s, cfgd, LAYOUT, RULES))
+  return pr, eff, cfgd, (Slots.mask_hidden(CAT, Slots.default_slots(CAT, POSITIONS, s, RULES))), masked
 end
 
 -- ------------------------------------------------------------------------------------------------ native tables
 
 local function rules_touch_everyone()
-  return R.reshapes(RULES)
+  return Rules.reshapes(RULES)
 end
 
 -- the subject of a character that is no saved player (a CPU rival, any match copy) with chara_param id `param` and
 -- base slots `base`: a full card (rarity unknown, not old)
 local function param_subject(param, base)
-  return { card = R.FULL, rarity = 0, base = base, rolled = nil, old = false, main_position = POSITION[param] or 0,
+  return { card = Rules.FULL, rarity = 0, base = base, rolled = nil, old = false, main_position = POSITION[param] or 0,
     special = base[1] or 0, who = { param, BASES[param] or 0 } }
 end
 
@@ -693,7 +693,7 @@ end
 -- the slot rules; else his own passives
 local function param_slots(param, own)
   if not rules_touch_everyone() then return own end
-  return S.default_slots(CAT, POSITIONS, param_subject(param, own), RULES)
+  return Slots.default_slots(CAT, POSITIONS, param_subject(param, own), RULES)
 end
 
 local function fill_static()
@@ -718,20 +718,20 @@ end
 local function player_entries(hdl, slots, unlock)
   local pr, eff, cfgd, _, masked = view(hdl, 0)
   if not pr then return false end
-  if pr.card == R.BLOCKED or pr.owner ~= hdl then return true end
+  if pr.card == Rules.BLOCKED or pr.owner ~= hdl then return true end
   local act = active_of(pr, cfgd)
   -- a coach / manager keeps his equipped passives in the slots he did not configure; a card in a place of the other
   -- layout is answered in every slot (the game's answer, or Passive.OwnSlot, is his own layout's)
-  local everyone = (rules_touch_everyone() and pr.card ~= R.STAFF) or pr.cross
+  local everyone = (rules_touch_everyone() and pr.card ~= Rules.STAFF) or pr.cross
   for k = 1, N do
-    local applied = cfgd and act[k] and S.kind_accepts(CAT, subject(pr, eff, false), RULES, k, cfgd[k])
+    local applied = cfgd and act[k] and Slots.kind_accepts(CAT, subject(pr, eff, false), RULES, k, cfgd[k])
     -- a game slot holding a hidden passive is answered too: it reads empty
     if everyone or applied or masked[k] then
       slots[k] = applied_version(eff[k], pr.rarity)
     end
-    if R.kind(RULES, k) == R.SPECIAL and not R.slot_open(RULES, pr.card, pr.rarity, k) and eff[k] == 0 then
+    if Rules.kind(RULES, k) == Rules.SPECIAL and not Rules.slot_open(RULES, pr.card, pr.rarity, k) and eff[k] == 0 then
       unlock[k] = 0
-    elseif (UNLOCK == R.UNLOCK_ALL and eff[k] ~= 0 and (applied or everyone)) or (UNLOCK == R.UNLOCK_CONFIGURED and act[k]) then
+    elseif (UNLOCK == Rules.UNLOCK_ALL and eff[k] ~= 0 and (applied or everyone)) or (UNLOCK == Rules.UNLOCK_CONFIGURED and act[k]) then
       unlock[k] = 1
     end
   end
@@ -780,7 +780,7 @@ K.SIG_FIXED = 9   -- the parts before the game slots
 local function sig_parts(hdl, param, rarity, level, get_order, badge, build, diamond_build)
   local s = SIG_PARTS
   s[1], s[2], s[3], s[4] = param or 0, rarity or 0, level or 0, get_order or 0
-  s[5], s[6], s[7], s[8] = badge or 0, build or R.NO_ARCHETYPE, diamond_build or R.NO_ARCHETYPE, Roster.text(PLACES[hdl])
+  s[5], s[6], s[7], s[8] = badge or 0, build or Rules.NO_ARCHETYPE, diamond_build or Rules.NO_ARCHETYPE, Roster.text(PLACES[hdl])
   s[9] = tostring(role_of_badge(badge or 0) or "")
 end
 
@@ -946,7 +946,7 @@ local function scan(slot, why)
   local c = cache_of(slot, st)
   local present, queued, gone = {}, 0, 0
   -- every saved player is looked at when the rules touch everyone: their signatures in one batch
-  local everyone = rules_touch_everyone() or R.follows_places(RULES)
+  local everyone = rules_touch_everyone() or Rules.follows_places(RULES)
   local sigs, saved = nil, nil
   if everyone then sigs, saved = saved_signatures() end
   local function consider(hdl)
@@ -979,7 +979,7 @@ local function scan(slot, why)
       end
     end
   end
-  VRFW.native.table_set(K.T_ALL, slot, UNLOCK == R.UNLOCK_ALL and 1 or nil)
+  VRFW.native.table_set(K.T_ALL, slot, UNLOCK == Rules.UNLOCK_ALL and 1 or nil)
   if queued > 0 or gone > 0 then
     c.why = why
     info(string.format("native tables of slot %d (%s): %d player(s) to update, %d gone", slot, why, queued, gone))
@@ -996,12 +996,12 @@ end
 local function copy_entries(h, rec, at, slots, open)
   local ok, badge = pcall(extra, rec)
   badge = ok and badge or 0
-  local natural = R.card_of(CARDS, rec.rarity or 0, badge, role_of_badge(badge))
-  local card = R.card_in_place(RULES, CARDS, natural, rec.rarity or 0, nil, at.place, at.role)
+  local natural = Rules.card_of(CARDS, rec.rarity or 0, badge, role_of_badge(badge))
+  local card = Rules.card_in_place(RULES, CARDS, natural, rec.rarity or 0, nil, at.place, at.role)
   if card == natural then return end
   local base = {}
   for k = 1, N do base[k] = engine_slot(h, k, 0) end
-  local out = card == R.STAFF and base or S.default_slots(CAT, POSITIONS, param_subject(rec.param, base), RULES)
+  local out = card == Rules.STAFF and base or Slots.default_slots(CAT, POSITIONS, param_subject(rec.param, base), RULES)
   for k = 1, N do
     slots[#slots + 1] = { { h, k - 1 }, out[k] }
     open[#open + 1] = { { h, k - 1 }, out[k] ~= 0 and 1 or 0 }
@@ -1035,7 +1035,7 @@ end
 -- reads the roster places again (after a roster write, a match start or end, a save load); the saved players whose
 -- place changed get their native entries written again
 follow_roster = function(why)
-  if not (ACTIVE and R.follows_places(RULES)) then return end
+  if not (ACTIVE and Rules.follows_places(RULES)) then return end
   ROSTER_DIRTY = false
   local places, slots, open, fail = read_places()
   if not places then
@@ -1149,11 +1149,11 @@ end
 
 local function default_for(hdl, k)
   local pr, _, cfgd, def = view(hdl, 0)
-  if not pr or pr.card == R.BLOCKED or not active_of(pr, cfgd)[k] then return nil end
+  if not pr or pr.card == Rules.BLOCKED or not active_of(pr, cfgd)[k] then return nil end
   return def[k]
 end
 
-K.OUTSIDE_PLACE = { place = R.PLACE_OUTSIDE }
+K.OUTSIDE_PLACE = { place = Rules.PLACE_OUTSIDE }
 
 -- the roster place of a character that is no saved player: in a match the match teams' place; else nil for a team copy
 -- (he sits in a place of his card's own kind) and outside every team for any other handle (a chara_param card of the
@@ -1172,7 +1172,7 @@ local function hidden(h)
   local pr = view(h, 0)
   if pr then return pr.hidden end
   local at = ACTIVE and unsaved_place(h) or nil
-  return at ~= nil and R.place_hides(RULES, at.place)
+  return at ~= nil and Rules.place_hides(RULES, at.place)
 end
 
 -- logs an answer only when it differs from the last one logged for the same query
@@ -1202,10 +1202,10 @@ local function rival_player(h)
 end
 
 --- Internal: CMND_GET_CHARA_TEAM_PASSIVE_INFO filter: a plate row's configured passive, value and unlock; the editor list rows.
-function PC.plate_info(h, slot, field, _copy, preview)
+function Service.plate_info(h, slot, field, _copy, preview)
   h, slot, field = arg_u32(h), arg_u32(slot), arg_u32(field)
   if not (h and slot and field) or field > K.PLATE_UNLOCKED or rival_player(h) then return false end
-  local li = R.list_index(h)
+  local li = Rules.list_index(h)
   if not li and slot < N and passives_off() then
     if field == K.PLATE_UNLOCKED then return true, true, false end
     return true, true, 0
@@ -1231,12 +1231,12 @@ function PC.plate_info(h, slot, field, _copy, preview)
   if slot == 0 and field == K.PLATE_ID then PLATE_ROW = h end
   local own = own_for(h, k)
   local pr, eff, cfgd = view(h, 0)
-  local conf = (pr and pr.card ~= R.BLOCKED) and eff[k] or nil
+  local conf = (pr and pr.card ~= Rules.BLOCKED) and eff[k] or nil
   local forced = false
-  if pr and pr.card == R.STAFF then
-    forced = cfgd ~= nil and active_of(pr, cfgd)[k] == true and S.kind_accepts(CAT, subject(pr, eff, false), RULES, k, cfgd[k])
-  elseif pr and pr.card ~= R.BLOCKED then
-    if UNLOCK == R.UNLOCK_ALL then forced = eff[k] ~= 0 else forced = active_of(pr, cfgd)[k] == true end
+  if pr and pr.card == Rules.STAFF then
+    forced = cfgd ~= nil and active_of(pr, cfgd)[k] == true and Slots.kind_accepts(CAT, subject(pr, eff, false), RULES, k, cfgd[k])
+  elseif pr and pr.card ~= Rules.BLOCKED then
+    if UNLOCK == Rules.UNLOCK_ALL then forced = eff[k] ~= 0 else forced = active_of(pr, cfgd)[k] == true end
   end
   local id, what
   if conf then id, what = conf, "configured" elseif own then id, what = own, "own" else return false end
@@ -1244,7 +1244,7 @@ function PC.plate_info(h, slot, field, _copy, preview)
   local ver = resolve_version(id, rarity_of(h))
   local unlocked = true
   if field == K.PLATE_UNLOCKED then
-    local locked = pr ~= nil and pr.card ~= R.BLOCKED and R.kind(RULES, k) == R.SPECIAL and not R.slot_open(RULES, pr.card, pr.rarity, k) and eff[k] == 0
+    local locked = pr ~= nil and pr.card ~= Rules.BLOCKED and Rules.kind(RULES, k) == Rules.SPECIAL and not Rules.slot_open(RULES, pr.card, pr.rarity, k) and eff[k] == 0
     unlocked = not locked and (forced or (own ~= nil and conf == nil and POLICY.always_unlocked) or unlocked_retail(h, k))
   end
   log_on_change(h * 64 + k * 8 + field, what .. ver, "plate chara 0x%08X slot %d field %d -> %s 0x%08X", h, k, field, what, ver)
@@ -1252,32 +1252,32 @@ function PC.plate_info(h, slot, field, _copy, preview)
 end
 
 --- Internal: 0x40A079E0 filter: the retail inherit menu opens for a configurable player.
-function PC.can_inherit(h)
+function Service.can_inherit(h)
   h = arg_u32(h)
   if not ACTIVE or not h then return false end
   local pr = probe(h)
   if not pr then return false end
-  return true, pr.card ~= R.BLOCKED
+  return true, pr.card ~= Rules.BLOCKED
 end
 
 --- Internal: 0xE1611D0F filter: the inherited passive of a slot is its active configured passive.
-function PC.inherit_id(h, slot)
+function Service.inherit_id(h, slot)
   h, slot = arg_u32(h), arg_int(slot)
   if not ACTIVE or not (h and slot) then return false end
-  if R.list_index(h) then return true, true, 0 end
+  if Rules.list_index(h) then return true, true, 0 end
   if slot < 0 or slot >= N then return false end
   local pr, _, cfgd = view(h, 0)
-  if not pr or pr.card == R.BLOCKED then return false end
+  if not pr or pr.card == Rules.BLOCKED then return false end
   local on = active_of(pr, cfgd)[slot + 1]
   return true, true, (on and cfgd) and cfgd[slot + 1] or 0
 end
 
 --- Internal: 0xB5948BCF filter: the retail clear menu clears the configured slot.
-function PC.inherit_clear(h, slot)
+function Service.inherit_clear(h, slot)
   h, slot = arg_u32(h), arg_int(slot)
   if not ACTIVE or not (h and slot) or slot < 0 or slot >= N then return false end
   local pr, _, cfgd = view(h, 0)
-  if not pr or pr.card == R.BLOCKED or pr.owner ~= h then return false end
+  if not pr or pr.card == Rules.BLOCKED or pr.owner ~= h then return false end
   local was = cfgd and cfgd[slot + 1] or 0
   local st = store()
   if was ~= 0 and Store.set(st, h, pr.param, slot + 1, 0, pr.layout) and save(st) then
@@ -1295,7 +1295,7 @@ local function archetype_of(h)
   local pr, eff = view(h, 0)
   local a, found = nil, false
   if pr then
-    local first, _, any = S.derive(CAT, eff, PLAYER.slots)
+    local first, _, any = Slots.derive(CAT, eff, PLAYER.slots)
     a, found = first, any
   end
   if not pr or (not found and PLAYER.without == "game" and not pr.bare) then
@@ -1308,10 +1308,10 @@ end
 
 --- Internal: 0x4375DC93 filter: an editor list row's any field, else field 36 (the filter's `answers`), the archetype
 --- icon from the archetype slots.
-function PC.chara_status(h)
+function Service.chara_status(h)
   h = arg_u32(h)
   if not ACTIVE or not h then return false end
-  if R.list_index(h) then return true, 0 end
+  if Rules.list_index(h) then return true, 0 end
   local a = archetype_of(h)
   if not a then return false end
   log_on_change(-h - 1, a, "chara 0x%08X archetype icon -> %d", h, a)
@@ -1319,7 +1319,7 @@ function PC.chara_status(h)
 end
 
 --- Internal: 0x2B16FA30 filter: the build type from the archetype slots.
-function PC.chara_build(h)
+function Service.chara_build(h)
   h = arg_u32(h)
   if not ACTIVE or not h then return false end
   local a = archetype_of(h)
@@ -1328,7 +1328,7 @@ function PC.chara_build(h)
 end
 
 --- Internal: CMND_GET_PASSIVE_EFFECT_INFO filter: the build icon of a declared archetype's passive definitions.
-function PC.effect_build(def, field)
+function Service.effect_build(def, field)
   local a = CAT and CAT.custom_defs[arg_u32(def) or 0]
   if not a then return false end
   field = arg_u32(field)
@@ -1339,15 +1339,15 @@ end
 
 --- Internal: CMND_GET_CHARA_INFO filter: field 20 (the filter's `answers`), no archetype of its own for a chara_param
 --- in archetype mode.
-function PC.param_build()
-  if not ACTIVE or not R.archetype_mode(RULES) then return false end
-  return true, true, R.NO_ARCHETYPE
+function Service.param_build()
+  if not ACTIVE or not Rules.archetype_mode(RULES) then return false end
+  return true, true, Rules.NO_ARCHETYPE
 end
 
 -- ------------------------------------------------------------------------------------------------ editor commands
 
 --- Internal: CMND_VRFW_PASSIVES_OFF: true while no player carries a passive here.
-function PC.off()
+function Service.off()
   return passives_off()
 end
 
@@ -1356,18 +1356,18 @@ local function info_of(h)
   local pr, eff, cfgd
   if h and ACTIVE then pr, eff, cfgd = view(h, 0) end
   local max = LAYOUT and LAYOUT.max or 0
-  if not pr then return false, 0, R.NO_ARCHETYPE, R.NO_ARCHETYPE, max, 0 end
-  local a, b = R.NO_ARCHETYPE, R.NO_ARCHETYPE
-  if PLAYER then a, b = S.derive(CAT, eff, PLAYER.slots) end
+  if not pr then return false, 0, Rules.NO_ARCHETYPE, Rules.NO_ARCHETYPE, max, 0 end
+  local a, b = Rules.NO_ARCHETYPE, Rules.NO_ARCHETYPE
+  if PLAYER then a, b = Slots.derive(CAT, eff, PLAYER.slots) end
   local mode = 0
   for k = 1, N do
-    if R.slot_open_in(RULES, pr.card, pr.rarity, k, LAYOUT) then mode = 1 end
+    if Rules.slot_open_in(RULES, pr.card, pr.rarity, k, LAYOUT) then mode = 1 end
   end
-  return true, mode, a, b, max, cfgd and #R.inactive(LAYOUT, cfgd, open_of(pr)) or 0
+  return true, mode, a, b, max, cfgd and #Rules.inactive(LAYOUT, cfgd, open_of(pr)) or 0
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_INFO: ok, mode, two archetypes, max slots, inactive count of a player.
-function PC.info(h)
+function Service.info(h)
   h = arg_u32(h)
   if ACTIVE then follow_slots() end
   local hit = h and INFO[h]
@@ -1383,82 +1383,82 @@ local function unsaved_kind(h, k)
   local rec = record(h)
   if not rec then return nil end
   local at = unsaved_place(h)
-  if at and R.place_hides(RULES, at.place) then return R.NONE end
+  if at and Rules.place_hides(RULES, at.place) then return Rules.NONE end
   local ok, badge = pcall(extra, rec)
   badge = ok and badge or 0
   local role = role_of_badge(badge)
-  local natural = R.card_of(CARDS, rec.rarity or 0, badge, role)
-  local card = at and R.card_in_place(RULES, CARDS, natural, rec.rarity or 0, role, at.place, at.role) or natural
-  if card == R.BLOCKED then return R.ANY end
-  return R.slot_kind(RULES, card, k)
+  local natural = Rules.card_of(CARDS, rec.rarity or 0, badge, role)
+  local card = at and Rules.card_in_place(RULES, CARDS, natural, rec.rarity or 0, role, at.place, at.role) or natural
+  if card == Rules.BLOCKED then return Rules.ANY end
+  return Rules.slot_kind(RULES, card, k)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_SLOT: passive, configured, locked, stored inactive, kind code and lock reason of a slot.
-function PC.slot(h, slot)
+function Service.slot(h, slot)
   h, slot = arg_u32(h), arg_slot(slot)
   local pr, eff, cfgd
   if h and slot then pr, eff, cfgd = view(h, 0) end
   if not pr then
-    local kind = (ACTIVE and h and slot and not R.list_index(h)) and unsaved_kind(h, slot) or nil
-    return 0, false, true, 0, kind and R.KIND_CODE[kind] or 0, 1
+    local kind = (ACTIVE and h and slot and not Rules.list_index(h)) and unsaved_kind(h, slot) or nil
+    return 0, false, true, 0, kind and Rules.KIND_CODE[kind] or 0, 1
   end
-  if pr.hidden then return 0, false, true, 0, R.KIND_CODE[R.NONE], 1 end
+  if pr.hidden then return 0, false, true, 0, Rules.KIND_CODE[Rules.NONE], 1 end
   local stored = cfgd and cfgd[slot] or 0
-  local kind = R.slot_kind(RULES, pr.card, slot)
-  local fits = stored == 0 or S.kind_accepts(CAT, subject(pr, eff, false), RULES, slot, stored) or kind == R.SPECIAL
+  local kind = Rules.slot_kind(RULES, pr.card, slot)
+  local fits = stored == 0 or Slots.kind_accepts(CAT, subject(pr, eff, false), RULES, slot, stored) or kind == Rules.SPECIAL
   local on = active_of(pr, cfgd)[slot] == true and fits
   local reason = 0
-  if not R.slot_open(RULES, pr.card, pr.rarity, slot) then reason = 1 elseif not R.allows(LAYOUT, slot) then reason = 2 end
-  return eff[slot], stored ~= 0 and on, reason ~= 0, on and 0 or stored, R.KIND_CODE[kind] or 0, reason
+  if not Rules.slot_open(RULES, pr.card, pr.rarity, slot) then reason = 1 elseif not Rules.allows(LAYOUT, slot) then reason = 2 end
+  return eff[slot], stored ~= 0 and on, reason ~= 0, on and 0 or stored, Rules.KIND_CODE[kind] or 0, reason
 end
 
 -- the categories a slot of a character offers
 local function slot_categories(pr, kind, exclude)
-  if pr.card == R.STAFF then return C.staff_categories(CAT, pr.role, pr.rarity, exclude) end
-  return C.kind_categories(CAT, kind, exclude)
+  if pr.card == Rules.STAFF then return Catalog.staff_categories(CAT, pr.role, pr.rarity, exclude) end
+  return Catalog.kind_categories(CAT, kind, exclude)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_LIST: builds a slot's list in a category; count, category, current index.
-function PC.list(h, slot, cat)
+function Service.list(h, slot, cat)
   h, slot = arg_u32(h), arg_slot(slot)
   local pr, eff
   if h and slot then pr, eff = view(h, 0) end
   if not pr or pr.hidden then return 0, 0 end
   local want = math.min(math.max(arg_int(cat) or 0, 0), 255)
-  local kind = R.slot_kind(RULES, pr.card, slot)
-  local exclude = S.other_defs(CAT, eff, slot, POLICY.allow_duplicates)
-  local category = C.CAT_ALL
+  local kind = Rules.slot_kind(RULES, pr.card, slot)
+  local exclude = Slots.other_defs(CAT, eff, slot, POLICY.allow_duplicates)
+  local category = Catalog.CAT_ALL
   for _, x in ipairs(slot_categories(pr, kind, exclude)) do
     if x == want then category = want end
   end
   local ids
-  if pr.card == R.STAFF then
-    ids = C.staff_pick(CAT, pr.role, pr.rarity, category, exclude)
-  elseif kind == R.SPECIAL then
-    ids = C.special_list(CAT, pr.special, pr.who, exclude)
+  if pr.card == Rules.STAFF then
+    ids = Catalog.staff_pick(CAT, pr.role, pr.rarity, category, exclude)
+  elseif kind == Rules.SPECIAL then
+    ids = Catalog.special_list(CAT, pr.special, pr.who, exclude)
   else
-    ids = C.pick(CAT, kind, category, exclude)
+    ids = Catalog.pick(CAT, kind, category, exclude)
   end
-  local cur = S.current_index(CAT, ids, eff[slot])
+  local cur = Slots.current_index(CAT, ids, eff[slot])
   LIST = { hdl = h, slot = slot, category = category, rarity = pr.rarity, ids = ids }
   return #ids, category, cur and (cur - 1) or -1
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_LIST_ID: the passive of a row of the last list.
-function PC.list_id(i)
+function Service.list_id(i)
   i = arg_int(i) or -1
   if i < 0 or not LIST then return 0 end
   return LIST.ids[i + 1] or 0
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_CATEGORY_NEXT: the next or previous category a slot offers.
-function PC.category_next(h, slot, cur, dir)
+function Service.category_next(h, slot, cur, dir)
   h, slot = arg_u32(h), arg_slot(slot)
   local pr, eff
   if h and slot then pr, eff = view(h, 0) end
   if not pr then return 0 end
   cur = math.min(math.max(arg_int(cur) or 0, 0), 255)
-  local cats = slot_categories(pr, R.kind(RULES, slot), S.other_defs(CAT, eff, slot, POLICY.allow_duplicates))
+  local cats = slot_categories(pr, Rules.kind(RULES, slot), Slots.other_defs(CAT, eff, slot, POLICY.allow_duplicates))
   local i = 0
   for j, x in ipairs(cats) do
     if x == cur then i = j - 1 break end
@@ -1468,21 +1468,21 @@ function PC.category_next(h, slot, cur, dir)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_SET: stores a choice (0 = the default); ok and the refusal code.
-function PC.set(h, slot, id)
+function Service.set(h, slot, id)
   h = arg_u32(h)
-  if not h or not ACTIVE then return false, S.E_NOT_ALLOWED end
+  if not h or not ACTIVE then return false, Slots.E_NOT_ALLOWED end
   local s = arg_int(slot)
-  if not s or s < 0 or s >= N then return false, S.E_BAD_SLOT end
+  if not s or s < 0 or s >= N then return false, Slots.E_BAD_SLOT end
   local k = s + 1
   id = arg_u32(id) or 0
   follow_slots()
   local pr, eff, cfgd = view(h, 0)
   -- only the saved character itself, never a match copy
-  if not pr or pr.owner ~= h then return false, S.E_NOT_ALLOWED end
-  local code = S.check_set(CAT, subject(pr, eff, false), eff, cfgd, k, id, LAYOUT, RULES, POLICY.allow_duplicates)
+  if not pr or pr.owner ~= h then return false, Slots.E_NOT_ALLOWED end
+  local code = Slots.check_set(CAT, subject(pr, eff, false), eff, cfgd, k, id, LAYOUT, RULES, POLICY.allow_duplicates)
   if code then return false, code end
   local st = store()
-  if Store.set(st, pr.owner, pr.param, k, id, pr.layout) and not save(st) then return false, S.E_NOT_ALLOWED end
+  if Store.set(st, pr.owner, pr.param, k, id, pr.layout) and not save(st) then return false, Slots.E_NOT_ALLOWED end
   local _, after = view(h, 0)
   info(string.format("chara 0x%08X (param 0x%08X) slot %d -> %s (was 0x%08X); slots %s", h, pr.param, k,
     id == 0 and "default" or string.format("0x%08X", id), eff[k], id_list(after or {})))
@@ -1494,7 +1494,7 @@ end
 -- when he is no saved player of his own or nothing of his is configurable (a slot a mode reserved)
 local function own_kind(h)
   local pr = (ACTIVE and h) and probe(h) or nil
-  if not pr or pr.owner ~= h or pr.natural == R.BLOCKED then return nil end
+  if not pr or pr.owner ~= h or pr.natural == Rules.BLOCKED then return nil end
   local s = subject(pr, { 0, 0, 0, 0, 0 }, false)
   s.card = pr.natural
   return pr.owner, pr.param, Store.layout_of(pr.natural), s
@@ -1504,7 +1504,7 @@ end
 --- the layout of his own kind, whatever his place (a team set's passives, docs/plans/mods/victoryroaddeluxe-player-sets.md
 --- §4.3: they never depend on the team position); a choice of a slot not open yet is answered too. False when the
 --- service is off or `h` is no saved player.
-function PC.choices(h)
+function Service.choices(h)
   local owner, param, layout = own_kind(arg_u32(h))
   if not owner then return false end
   local stored = Store.get(store(), owner, param, layout) or {}
@@ -1518,7 +1518,7 @@ end
 --- slot when the slot's kind takes it (open or not yet: a closed slot keeps it stored); when one does not, all are
 --- re-placed under his slot rules (slots.place). Answers true (and whether the store changed); false when the service
 --- is off or `h` is no saved player.
-function PC.choices_put(h, ...)
+function Service.choices_put(h, ...)
   h = arg_u32(h)
   local ids = {}
   for k = 1, N do ids[k] = arg_u32((select(k, ...))) or 0 end
@@ -1527,8 +1527,8 @@ function PC.choices_put(h, ...)
   if not owner then return false end
   local placed = ids
   for k = 1, N do
-    if ids[k] ~= 0 and not S.kind_accepts(CAT, s, RULES, k, ids[k]) then
-      placed = S.place(CAT, s, RULES, ids)
+    if ids[k] ~= 0 and not Slots.kind_accepts(CAT, s, RULES, k, ids[k]) then
+      placed = Slots.place(CAT, s, RULES, ids)
       break
     end
   end
@@ -1544,14 +1544,14 @@ end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_PLACE: the 5 passive ids `...` (a build's slots) re-placed under the slot rules
 --- of player `h` (slots.place: each to a slot of its kind, the rest dropped); the ids as given when the service is off.
-function PC.place(h, ...)
+function Service.place(h, ...)
   local ids = {}
   for k = 1, N do ids[k] = arg_u32((select(k, ...))) or 0 end
   h = arg_u32(h)
   if not (ACTIVE and h) then return table.unpack(ids, 1, N) end
   local pr = probe(h)
   if not pr then return table.unpack(ids, 1, N) end
-  local out = S.place(CAT, subject(pr, { 0, 0, 0, 0, 0 }, false), RULES, ids)
+  local out = Slots.place(CAT, subject(pr, { 0, 0, 0, 0, 0 }, false), RULES, ids)
   return table.unpack(out, 1, N)
 end
 
@@ -1559,23 +1559,23 @@ end
 --- order): each placed in a slot of its kind (slots.place), the archetype slots left filled from the list of the
 --- archetype of the first one (slots.fill_archetypes). Answers the slots and how many passives of `list` no slot took;
 --- nil while the service is off (the rule's list is used as it is).
-function PC.rival_slots(card, list)
+function Service.rival_slots(card, list)
   if not ACTIVE then return nil end
   local ids = {}
   for k = 1, N do ids[k] = list[k] or 0 end
   local s = param_subject(card, OWN[card] or { 0, 0, 0, 0, 0 })
-  local out = S.place(CAT, s, RULES, ids)
-  local arch_slots, used, seed = R.archetype_slots(RULES), {}, {}
+  local out = Slots.place(CAT, s, RULES, ids)
+  local arch_slots, used, seed = Rules.archetype_slots(RULES), {}, {}
   local is_arch = {}
   for _, k in ipairs(arch_slots) do
     is_arch[k] = true
     if out[k] ~= 0 then seed[#seed + 1] = out[k] end
   end
   for k = 1, N do
-    local d = C.def_of(CAT, out[k])
+    local d = Catalog.def_of(CAT, out[k])
     if d and not is_arch[k] then used[d] = true end
   end
-  local filled = S.fill_archetypes(CAT, seed, #arch_slots, seed[1] and C.archetype(CAT, seed[1]) or nil, used)
+  local filled = Slots.fill_archetypes(CAT, seed, #arch_slots, seed[1] and Catalog.archetype(CAT, seed[1]) or nil, used)
   for i, k in ipairs(arch_slots) do out[k] = filled[i] or 0 end
   local kept, dropped = {}, 0
   for k = 1, N do kept[out[k]] = true end
@@ -1586,17 +1586,17 @@ function PC.rival_slots(card, list)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_RESET: removes a player's choices.
-function PC.reset(h)
+function Service.reset(h)
   h = arg_u32(h)
   if not h or not ACTIVE then return false end
   follow_slots()
   local pr = view(h, 0)
-  if not pr or pr.card == R.BLOCKED or pr.owner ~= h then return false end
+  if not pr or pr.card == Rules.BLOCKED or pr.owner ~= h then return false end
   local st = store()
   -- only the choices of the layout his place gives him; the other layout's and the hidden choices stay stored
   local stored = Store.get(st, h, pr.param, pr.layout)
   if not stored then return false end
-  local kept = S.hidden_choices(CAT, stored)
+  local kept = Slots.hidden_choices(CAT, stored)
   local removed = false
   for k = 1, N do
     if not kept[k] and stored[k] ~= 0 then removed = Store.set(st, h, pr.param, k, 0, pr.layout) or removed end
@@ -1610,20 +1610,20 @@ function PC.reset(h)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_SPECIAL: the special passive, its title, the tile and the special slot of a player.
-function PC.special(h)
+function Service.special(h)
   h = arg_u32(h)
   if not h or h == 0 then h = PLATE_ROW end
-  local sp = RULES and R.special_slot(RULES)
+  local sp = RULES and Rules.special_slot(RULES)
   local id
   if sp and ACTIVE and h ~= 0 then
     local pr, eff = view(h, 0)
-    if pr and pr.card ~= R.BLOCKED and pr.card ~= R.STAFF and eff[sp] ~= 0 then id = eff[sp] end
+    if pr and pr.card ~= Rules.BLOCKED and pr.card ~= Rules.STAFF and eff[sp] ~= 0 then id = eff[sp] end
   end
   return id ~= nil, id and TITLES[id] or "", RULES and RULES.special_tile or 0, sp and (sp - 1) or -1
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_EFFECT_ICON: the declared list icon of an effect (0 = the game's).
-function PC.effect_icon(e)
+function Service.effect_icon(e)
   e = arg_u32(e)
   local icon = e and EFFECT_ICONS[e]
   if type(icon) == "string" then
@@ -1652,21 +1652,21 @@ local function start(by)
   POLICY = policy
   RULES = read_rules(by)
   UNLOCK = policy.unlock or RULES.unlock
-  LAYOUT = R.layout(policy.max, RULES.order)
-  PLAYER = R.player_rule(RULES, read_player_archetype(by))
+  LAYOUT = Rules.layout(policy.max, RULES.order)
+  PLAYER = Rules.player_rule(RULES, read_player_archetype(by))
   POSITIONS, CARDS = read_positions(by), read_cards(by)
   read_effect_icons(by)
   BUF = VRFW.memory.buffer("passive_config_slot", 8)
   CAT = load_catalog(by)
   fill_static()
   for _, role in ipairs({ Roster.ROLE_COACH, Roster.ROLE_MANAGER }) do
-    if R.follows_places(RULES) and C.staff_count(CAT, role) == 0 then
+    if Rules.follows_places(RULES) and Catalog.staff_count(CAT, role) == 0 then
       warn(string.format("no [[VRFW.Passive.ConfigStaffRole]] %s with passives: a player card in that staff place has empty lists", role))
     end
   end
   ACTIVE = true
   info(string.format("on (policy of %s, max %d configurable slot(s), unlock %s); %s; player archetype %s", policy.mod, LAYOUT.max,
-    UNLOCK, R.describe(RULES), R.describe_player_rule(PLAYER)))
+    UNLOCK, Rules.describe(RULES), Rules.describe_player_rule(PLAYER)))
   follow_roster("start")
   refresh("start")
 end

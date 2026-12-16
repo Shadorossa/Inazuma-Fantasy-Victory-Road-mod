@@ -1079,7 +1079,7 @@ order = 314
 restart = true
 
 # Goalkeeper Barrier (owner 2026-12-14): every keeper has a second bar beside his own. While some of it is left he has
-# more power, each shot takes its own barrier damage from it, and empty he takes more damage until it starts to come
+# more power, each shot takes its own barrier damage from it, and empty he has less power until it starts to come
 # back. Declared on the keeper recovery (Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md);
 # read at each shot (no restart). Numbers in [config.goalkeeper_barrier].
 [[add]]
@@ -1097,15 +1097,15 @@ label = {
   zh_hant = "門將屏障",
 }
 help = {
-  en = "Each keeper has a second bar, the barrier. Full, it gives him up to 10 % more power. Every shot wears it down; if it breaks, he takes 5 % more damage and it takes twice as long to come back. A keeper who lets a goal in gets it back full.",
-  es = "Cada portero tiene una segunda barra, la barrera. Llena, le da hasta un 10 % más de poder. Cada tiro la gasta; si se rompe, recibe un 5 % más de daño y tarda el doble en volver. El portero que encaja un gol la recupera entera.",
-  fr = "Chaque gardien a une deuxième barre, la barrière. Pleine, elle lui donne jusqu'à 10 % de puissance en plus. Chaque tir l'use ; si elle casse, il subit 5 % de dégâts en plus et elle met deux fois plus de temps à revenir. Le gardien qui encaisse un but la récupère pleine.",
-  de = "Jeder Torwart hat eine zweite Leiste, die Barriere. Voll gibt sie ihm bis zu 10 % mehr Kraft. Jeder Schuss nutzt sie ab; bricht sie, erleidet er 5 % mehr Schaden und sie braucht doppelt so lange. Kassiert er ein Tor, ist sie wieder voll.",
-  it = "Ogni portiere ha una seconda barra, la barriera. Piena, gli dà fino al 10 % di potenza in più. Ogni tiro la consuma; se si rompe, subisce il 5 % di danni in più e torna nel doppio del tempo. Il portiere che subisce un gol la riottiene piena.",
-  pt = "Cada goleiro tem uma segunda barra, a barreira. Cheia, dá a ele até 10 % mais poder. Cada chute a gasta; se quebrar, ele recebe 5 % mais dano e ela demora o dobro para voltar. O goleiro que sofre um gol a recupera cheia.",
-  ja = "キーパーに2本目のバー「バリア」がつく。満タンならパワーが最大10%上がる。シュートを受けるたびに減り、壊れると受けるダメージが5%増え、戻るまでの時間も2倍になる。失点したキーパーのバリアは全回復する。",
-  zh_hans = "每名门将多一条“屏障”条。满时他的力量最多提高10%。每次射门都会消耗它；被击破后他受到的伤害增加5%，恢复时间也加倍。失球的门将会将其补满。",
-  zh_hant = "每名門將多一條「屏障」條。滿時他的力量最多提高10%。每次射門都會消耗它；被擊破後他受到的傷害增加5%，恢復時間也加倍。失球的門將會將其補滿。",
+  en = "Each keeper has a second bar, the barrier. Full, it gives him up to 10 % more power. Every shot wears it down; if it breaks, he saves with 10 % less power and it takes twice as long to come back. A keeper who lets a goal in gets it back full.",
+  es = "Cada portero tiene una segunda barra, la barrera. Llena, le da hasta un 10 % más de poder. Cada tiro la gasta; si se rompe, para con un 10 % menos de poder y tarda el doble en volver. El portero que encaja un gol la recupera entera.",
+  fr = "Chaque gardien a une deuxième barre, la barrière. Pleine, elle lui donne jusqu'à 10 % de puissance en plus. Chaque tir l'use ; si elle casse, il perd 10 % de puissance et elle met deux fois plus de temps à revenir. Le gardien qui encaisse un but la récupère pleine.",
+  de = "Jeder Torwart hat eine zweite Leiste, die Barriere. Voll gibt sie ihm bis zu 10 % mehr Kraft. Jeder Schuss nutzt sie ab; bricht sie, hat er 10 % weniger Kraft und sie braucht doppelt so lange. Kassiert er ein Tor, ist sie wieder voll.",
+  it = "Ogni portiere ha una seconda barra, la barriera. Piena, gli dà fino al 10 % di potenza in più. Ogni tiro la consuma; se si rompe, perde il 10 % di potenza e torna nel doppio del tempo. Il portiere che subisce un gol la riottiene piena.",
+  pt = "Cada goleiro tem uma segunda barra, a barreira. Cheia, dá a ele até 10 % mais poder. Cada chute a gasta; se quebrar, ele perde 10 % do poder e ela demora o dobro para voltar. O goleiro que sofre um gol a recupera cheia.",
+  ja = "キーパーに2本目のバー「バリア」がつく。満タンならパワーが最大10%上がる。シュートを受けるたびに減り、壊れるとパワーが10%下がり、戻るまでの時間も2倍になる。失点したキーパーのバリアは全回復する。",
+  zh_hans = "每名门将多一条“屏障”条。满时他的力量最多提高10%。每次射门都会消耗它；被击破后他的力量降低10%，恢复时间也加倍。失球的门将会将其补满。",
+  zh_hant = "每名門將多一條「屏障」條。滿時他的力量最多提高10%。每次射門都會消耗它；被擊破後他的力量降低10%，恢復時間也加倍。失球的門將會將其補滿。",
 }
 default = 1
 original = 0
@@ -1164,15 +1164,15 @@ label = {
   zh_hant = "新計算公式",
 }
 help = {
-  en = "Shots and saves use new numbers: Kick and Control for the shooter; Agility, Physical and Pressure for the keeper. Special Moves count for much more, more with their level, their own element, a critical hit or an element advantage. A save takes the shot's power from the keeper's bar. Offline matches only.",
-  es = "Los tiros y las paradas usan números nuevos: Potencia y Control para el que tira; Agilidad, Físico y Presión para el portero. Las supertécnicas cuentan mucho más, y más con su nivel, su mismo elemento, un crítico o la ventaja de elemento. Al parar, el portero pierde de su barra lo que valía el tiro. Solo partidos sin conexión.",
-  fr = "Les tirs et les arrêts utilisent de nouveaux nombres : Frappe et Contrôle pour le tireur ; Agilité, Physique et Pression pour le gardien. Les techniques spéciales comptent beaucoup plus, encore plus avec leur niveau, leur propre élément, un coup critique ou l'avantage d'élément. Un arrêt retire la puissance du tir de la barre du gardien. Matchs hors ligne uniquement.",
-  de = "Schüsse und Paraden nutzen neue Zahlen: Schuss und Ballkontrolle für den Schützen; Agilität, Physis und Druck für den Torwart. Spezialtechniken zählen viel mehr, noch mehr mit ihrer Stufe, ihrem eigenen Element, einem kritischen Treffer oder dem Elementvorteil. Eine Parade zieht die Kraft des Schusses von der Leiste des Torwarts ab. Nur Offline-Spiele.",
-  it = "Tiri e parate usano numeri nuovi: Calcio e Controllo per chi tira; Agilità, Forma e Pressione per il portiere. Le tecniche speciali contano molto di più, ancora di più con il loro livello, il loro stesso elemento, un colpo critico o il vantaggio di elemento. Una parata toglie la potenza del tiro dalla barra del portiere. Solo partite offline.",
-  pt = "Chutes e defesas usam números novos: Chute e Controle para quem chuta; Agilidade, Físico e Pressão para o goleiro. As técnicas especiais contam muito mais, ainda mais com seu nível, seu próprio elemento, um crítico ou a vantagem de elemento. Uma defesa tira a força do chute da barra do goleiro. Só jogos offline.",
-  ja = "シュートとセーブに新しい数値を使う。シュートはキックとコントロール、キーパーはアジリティ、フィジカル、プレッシャー。必殺技の価値が大きく上がり、レベル、同じ属性、クリティカル、属性の有利でさらに上がる。セーブするとシュートの威力の分だけキーパーのバーが減る。オフラインの試合のみ。",
-  zh_hans = "射门和扑救使用新数值：射门者看脚力和控球；门将看敏捷、体格和逼抢。必杀技的作用大大提高，等级、同属性、暴击或属性克制会让它更强。扑救时门将的能量条会减少射门的力量。仅限离线比赛。",
-  zh_hant = "射門和撲救使用新數值：射門者看腳力和控球；門將看敏捷、體格和逼搶。必殺技的作用大大提高，等級、同屬性、暴擊或屬性克制會讓它更強。撲救時門將的能量條會減少射門的力量。僅限離線比賽。",
+  en = "Shots and saves use new numbers: Kick and Control for the shooter; Agility, Physical and Pressure for the keeper. Special Moves count for much more, more with their level, their own element, a critical hit or an element advantage. A save wears the keeper's bar by how close the shot was to a goal. Offline matches only.",
+  es = "Los tiros y las paradas usan números nuevos: Potencia y Control para el que tira; Agilidad, Físico y Presión para el portero. Las supertécnicas cuentan mucho más, y más con su nivel, su mismo elemento, un crítico o la ventaja de elemento. Al parar, el portero pierde más barra cuanto más cerca estuvo el gol. Solo partidos sin conexión.",
+  fr = "Les tirs et les arrêts utilisent de nouveaux nombres : Frappe et Contrôle pour le tireur ; Agilité, Physique et Pression pour le gardien. Les techniques spéciales comptent beaucoup plus, encore plus avec leur niveau, leur propre élément, un coup critique ou l'avantage d'élément. Un arrêt use d'autant plus la barre du gardien que le tir était proche du but. Matchs hors ligne uniquement.",
+  de = "Schüsse und Paraden nutzen neue Zahlen: Schuss und Ballkontrolle für den Schützen; Agilität, Physis und Druck für den Torwart. Spezialtechniken zählen viel mehr, noch mehr mit ihrer Stufe, ihrem eigenen Element, einem kritischen Treffer oder dem Elementvorteil. Eine Parade kostet umso mehr von der Leiste des Torwarts, je näher der Schuss an einem Tor war. Nur Offline-Spiele.",
+  it = "Tiri e parate usano numeri nuovi: Calcio e Controllo per chi tira; Agilità, Forma e Pressione per il portiere. Le tecniche speciali contano molto di più, ancora di più con il loro livello, il loro stesso elemento, un colpo critico o il vantaggio di elemento. Una parata consuma la barra del portiere tanto più quanto il tiro era vicino al gol. Solo partite offline.",
+  pt = "Chutes e defesas usam números novos: Chute e Controle para quem chuta; Agilidade, Físico e Pressão para o goleiro. As técnicas especiais contam muito mais, ainda mais com seu nível, seu próprio elemento, um crítico ou a vantagem de elemento. Uma defesa gasta mais a barra do goleiro quanto mais perto do gol o chute esteve. Só jogos offline.",
+  ja = "シュートとセーブに新しい数値を使う。シュートはキックとコントロール、キーパーはアジリティ、フィジカル、プレッシャー。必殺技の価値が大きく上がり、レベル、同じ属性、クリティカル、属性の有利でさらに上がる。セーブしたシュートがゴールに近かったほど、キーパーのバーが大きく減る。オフラインの試合のみ。",
+  zh_hans = "射门和扑救使用新数值：射门者看脚力和控球；门将看敏捷、体格和逼抢。必杀技的作用大大提高，等级、同属性、暴击或属性克制会让它更强。扑救时，射门越接近进球，门将的能量条消耗越多。仅限离线比赛。",
+  zh_hant = "射門和撲救使用新數值：射門者看腳力和控球；門將看敏捷、體格和逼搶。必殺技的作用大大提高，等級、同屬性、暴擊或屬性克制會讓它更強。撲救時，射門越接近進球，門將的能量條消耗越多。僅限離線比賽。",
 }
 default = 1
 original = 0
@@ -2308,8 +2308,8 @@ min = 100
 max = 400
 # the keeper's extra power with a full barrier (half full = half of it)
 keeper_power = 0.10
-# the extra damage to the keeper's own bar while the barrier is empty
-broken_damage = 0.05
+# the power he loses while the barrier is empty (owner 2026-12-16)
+broken_power = 0.10
 # in-play seconds without a shot before it starts to fill, and the seconds from empty to full
 regen_delay_s = 10.0
 regen_full_s = 30.0
@@ -2357,6 +2357,9 @@ critical = 1.5
 # the player's element or the technique's element beats the other side's: one of them, both
 element_single = 1.2
 element_double = 1.4
+# a save takes (shot / keeper power) to this exponent of the KP the keeper has left: 1.0 = straight, higher = weak
+# shots wear him less (owner 2026-12-16)
+save_wear = 1.5
 
 [config.keeper_discount]
 # The keeper's cheaper save after a blocked shot (Features/TechniqueRules/keeper_discount.toml): his technique costs the

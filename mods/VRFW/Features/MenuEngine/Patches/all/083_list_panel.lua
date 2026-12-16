@@ -85,7 +85,7 @@ if VRFW.list_panel == nil then
     end
     local L = head.layout
     local menu, result = VRFW.crc32(tostring(L.menu)), VRFW.crc32(tostring(L.result))
-    if VRFW.child_menu.shown(menu) then
+    if VRFW.opened_menu.shown(menu) then
       log("show: the panel is already up")
       return nil
     end
@@ -93,7 +93,7 @@ if VRFW.list_panel == nil then
     open_screen = menu
     -- the panel's own footer replaces this menu's while it is up (docs/framework/footer-prompts.md §6.5)
     local bars = VRFW.bottom_bars.hide(spec.guides or VRFW.bottom_bars.guides())
-    local opened = VRFW.child_menu.open(menu, tonumber(L.open_wait) or 0)
+    local opened = VRFW.opened_menu.open(menu, tonumber(L.open_wait) or 0)
     VRFW.bottom_bars.show(bars)
     local pick = math.floor(tonumber(VRFW.param.take(result)) or 0)
     log("show", opened and "shown" or "never shown", "rows", tostring(head.count), "pick", pick, "bars hidden", #bars)
@@ -105,7 +105,7 @@ if VRFW.list_panel == nil then
 
   --- Advanced: Closes the list panel this menu opened while it is up (its show then answers nil, as on Back); answers true when it closed one. Call only from OnInit, Step or another callback.
   function M.close()
-    if open_screen == nil or not VRFW.child_menu.shown(open_screen) then
+    if open_screen == nil or not VRFW.opened_menu.shown(open_screen) then
       return false
     end
     VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, open_screen)

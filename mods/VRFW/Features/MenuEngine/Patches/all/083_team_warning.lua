@@ -18,7 +18,7 @@ if VRFW.team_warning == nil then
   -- The bars a window that did not wait hid, shown again by the first menu change after the window has gone.
   local pending = nil              -- {menu = the window, bars = {{layer, instance}}}
   local function restore_pending()
-    if pending ~= nil and not VRFW.child_menu.shown(pending.menu) then
+    if pending ~= nil and not VRFW.opened_menu.shown(pending.menu) then
       VRFW.bottom_bars.show(pending.bars)
       pending = nil
     end
@@ -133,7 +133,7 @@ if VRFW.team_warning == nil then
       return false
     end
     local menu = VRFW.crc32(L.menu)
-    if VRFW.child_menu.shown(menu) then
+    if VRFW.opened_menu.shown(menu) then
       log("show: the window is already up")
       return false
     end
@@ -155,7 +155,7 @@ if VRFW.team_warning == nil then
       return true
     end
     -- the caller's coroutine stays parked while the window is up, as the game's own message window parks it
-    local opened = VRFW.child_menu.open(menu, tonumber(L.open_wait) or 0)
+    local opened = VRFW.opened_menu.open(menu, tonumber(L.open_wait) or 0)
     VRFW.bottom_bars.show(bars)
     log("show", opened and "closed" or "never shown")
     return opened

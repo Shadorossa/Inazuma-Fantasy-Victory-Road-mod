@@ -338,13 +338,15 @@ local function sync_plate(layer, row)
   end
 end
 
---- Shows every row plate only while it is wanted and its list row shows (sync_plate on every plate).
+--- Shows every row plate only while it is wanted and its list row shows (sync_plate on every plate), and the badge
+--- slots with them: a plate that shows already can have a slot the board's resume left hidden.
 function Board.sync_plates()
   for layer in pairs(plate_wanted) do
     for row = 0, Board.ROWS - 1 do
       sync_plate(layer, row)
     end
   end
+  VRFW.move_badges.follow_rows()
 end
 
 -- Paints the focus frame of plate instance `row`: shown on the focused row only.

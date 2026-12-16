@@ -1,0 +1,17 @@
+type = "VRFW.Framework.Migration"
+# A broken Goalkeeper Barrier costs the keeper power and no longer extra damage (owner 2026-12-16): `broken_damage` left
+# [config.goalkeeper_barrier], so a player's override of it goes too.
+number = 4501
+id = "VictoryRoadDeluxe.barrier_broken_damage_removed"
+description = "The Goalkeeper Barrier's extra damage leaves the player's config"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.goalkeeper_barrier.broken_damage"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.goalkeeper_barrier.broken_damage"

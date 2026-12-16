@@ -7,7 +7,8 @@
 -- The L2 action of a move row at its last grade (Features/SkillBoard/Menus/technique_power_action.toml, owner 2026-12-14)
 -- chooses the move's technique power, which is also its tension cost, from [config.hissatsu_levels] power_choices: a pick
 -- window of tiles (VRFW.question.tiles_line), one per choice with the tension squares it costs under it, L1 / R1 to
--- step (their glyphs beside the row) and no yes / no buttons (its key line names Accept and Back); the runtime keeps it
+-- step (their glyphs beside the row), under the move's technique card with the power of the shown choice, and no
+-- yes / no buttons (its key line names Accept and Back); the runtime keeps it
 -- with the player and his build.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
@@ -279,11 +280,15 @@ function VictoryRoadDeluxe.skill_board_technique_power(phase, ctx)
   end
   local grade = last_grade(ctx.move)
   local plan = {move = ctx.move, chara = ctx.chara}
-  local title = sentence(ctx.screen, "POWER_TITLE", move_name(ctx.move), grade_label(ctx.screen, ctx.move, grade))
-  local body = table.concat({title, " ", " ", sentence(ctx.screen, "POWER_KEYS")}, "\n")
+  local name, below = move_name(ctx.move), table.concat({sentence(ctx.screen, "POWER_TITLE"), " ", " ",
+    sentence(ctx.screen, "POWER_KEYS")}, "\n")
   local texts = {}
   for index = 1, #list do
-    texts[index] = VRFW.question.tiles_line(list, index, 2, 2, {cubes = squares, shoulder = true}) .. "\n" .. body
+    -- the technique card shows the power the move has for this player with the choice
+    local power = grown[index] or list[index]
+    local card = {move = ctx.move, chara = ctx.chara, grade = grade, power = power}
+    texts[index] = table.concat({VRFW.question.tiles_line(list, index, 3, 2, {cubes = squares, shoulder = true, card = card}),
+      VRFW.level_picker.card_line(name, power), below}, "\n")
   end
   ctx.screen.sound("DECIDE")
   local pick = VRFW.question.pick(texts, start_tile(list, grown, chosen, plan, grade), {keys = "shoulder", plain = true})

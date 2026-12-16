@@ -238,10 +238,20 @@ if VRFW.question == nil then
     return "<VRFW_ICON" .. tostring(n) .. ">"
   end
 
-  --- VRFW.question.tiles_line(values, at, line[, lines, opts]): the overlay line of a pick message that draws the choice tiles: one tile per whole number of `values` (at most [config.pick_overlay] tile_count) on the game's move plate end, tile `at` in the game's focus frame, the row centred on the message's lines `line` .. `line + lines - 1` (counted after the overlay line; the message leaves them blank for the row). opts.cubes: per tile, how many of the game's tension squares go under it (whole numbers; one row under the tile). opts.shoulder: the L1 / R1 key glyphs left and right of the row (a pick with keys = "shoulder").
+  --- VRFW.question.card_fields(card): the overlay fields of the technique card: card.move, card.chara and card.grade, with card.power the power it shows in place of the move's own.
+  function Q.card_fields(card)
+    local text = VRFW.ids.decimal_text
+    local fields = {"move=" .. text(card.move), "chara=" .. text(card.chara), "grade=" .. text(card.grade or 0)}
+    if card.power ~= nil then
+      fields[#fields + 1] = string.format("power=%d", math.floor(card.power))
+    end
+    return fields
+  end
+
+  --- VRFW.question.tiles_line(values, at, line[, lines, opts]): the overlay line of a pick message that draws the choice tiles: one tile per whole number of `values` (at most [config.pick_overlay] tile_count) on the game's move plate end, tile `at` in the game's focus frame, the row centred on the message's lines `line` .. `line + lines - 1` (counted after the overlay line; the message leaves them blank for the row). opts.cubes: per tile, how many of the game's tension squares go under it (whole numbers; one row under the tile). opts.shoulder: the L1 / R1 key glyphs left and right of the row (a pick with keys = "shoulder"). opts.card: the technique card on the message's card line too (VRFW.question.card_fields).
   function Q.tiles_line(values, at, line, lines, opts)
     opts = opts or {}
-    local fields = {}
+    local fields = opts.card ~= nil and Q.card_fields(opts.card) or {}
     for index, value in ipairs(values) do
       fields[#fields + 1] = "tile" .. index .. "=" .. string.format("%d", value)
       local cubes = opts.cubes ~= nil and tonumber(opts.cubes[index]) or nil

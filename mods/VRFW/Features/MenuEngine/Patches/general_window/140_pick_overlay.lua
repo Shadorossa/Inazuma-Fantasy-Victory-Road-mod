@@ -209,7 +209,8 @@ do
   local function fill_card(card)
     local L, layer = state.layout, command(CARD_LAYER_NAME)
     local plate = VRFW.ui_plates.move_plate
-    local called, ok, why = pcall(plate.row, layer, CARD_INSTANCE, card.chara, card.move, {grade = card.grade})
+    local called, ok, why = pcall(plate.row, layer, CARD_INSTANCE, card.chara, card.move,
+      {grade = card.grade, power = card.power})
     if not called or not ok then
       why = called and why or ok
       warn("card fill failed", VRFW.ids.hex_text(card.move), tostring(why))
@@ -437,7 +438,7 @@ do
     follow_badges()
     local card_result = "none"
     if (fields.move or 0) ~= 0 then
-      local card = {move = fields.move, chara = fields.chara or 0, grade = fields.grade or 0,
+      local card = {move = fields.move, chara = fields.chara or 0, grade = fields.grade or 0, power = fields.power,
         y = line_y(card_line_of(written_lines) or 1)}
       card_result = "waits for its setup"
       VRFW.paint.on(card_layer, CARD_INSTANCE, CARD_PAINT, function()

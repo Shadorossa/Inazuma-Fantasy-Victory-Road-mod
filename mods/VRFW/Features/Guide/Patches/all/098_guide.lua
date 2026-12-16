@@ -34,7 +34,7 @@ if VRFW.guide == nil then
     if window == nil then
       return false
     end
-    if VRFW.child_menu.shown(window) then
+    if VRFW.opened_menu.shown(window) then
       opening = nil
       return true
     end

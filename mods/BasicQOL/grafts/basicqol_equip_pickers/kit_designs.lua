@@ -104,7 +104,7 @@ end
 
 -- The screen is up, or on its way.
 function Kit.designs_up()
-  return Kit.designs ~= 0 and VRFW.child_menu.shown(Kit.DESIGNS_MENU)
+  return Kit.designs ~= 0 and VRFW.opened_menu.shown(Kit.DESIGNS_MENU)
 end
 
 -- Opens the screen over the picker: on the colours of `kits` (the four just picked), or on the saved designs (nil).

@@ -112,7 +112,7 @@ if VRFW.level_picker == nil then
   function M.overlay_line(overlay, items, cost, levels)
     local grade = type(overlay.grades) == "table" and overlay.grades[levels or 1] or 0
     local text = VRFW.ids.decimal_text
-    local fields = {"move=" .. text(overlay.move), "chara=" .. text(overlay.chara), "grade=" .. text(grade)}
+    local fields = VRFW.question.card_fields({move = overlay.move, chara = overlay.chara, grade = grade})
     for index, item in ipairs(items) do
       fields[#fields + 1] = "item" .. index .. "=" .. text(item)
       if cost ~= nil and (cost[item] or 0) == 0 then

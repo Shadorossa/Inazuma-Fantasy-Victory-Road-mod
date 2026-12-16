@@ -697,13 +697,23 @@ paint_every_when_loaded("VRFW.move_badges", function(layer, inst)
   VRFW.move_badges.paint_row_scale(layer, inst)
 end)
 
--- A row's slots follow the row's own open and close where the screen does not open them (row_opened, row_closed);
+-- A row's slots follow the row's own open and close where the screen does not open them (row_opened, row_closed). A
+-- slot that opened before its row hid itself, so the end of the row's open gives its slots their state (inside its
+-- OnOpenLayer a row can still read hidden): MENU_SHOW_RESUME opens every layer of a screen again in the engine's order
+-- (owner 2026-12-16, the skill board after its level window lost each move's second badge);
 -- wired now or once the host settles, like the paint above.
 local function follow_row_events()
   VRFW.host.wrap_once("OnOpenLayer", "VRFW.move_badges", function(game_open, layer, inst, ...)
     local r = table.pack(game_open(layer, inst, ...))
     if VRFW.move_badges.slot_lists()[layer] ~= nil then
       pcall(VRFW.move_badges.row_opened, layer, inst)
+    end
+    return table.unpack(r, 1, r.n)
+  end, {create = true})
+  VRFW.host.wrap_once("OnOpenEndLayer", "VRFW.move_badges", function(game_open_end, layer, inst, ...)
+    local r = table.pack(game_open_end(layer, inst, ...))
+    if VRFW.move_badges.slot_lists()[layer] ~= nil then
+      pcall(VRFW.move_badges.sync_row, layer, inst or 0)
     end
     return table.unpack(r, 1, r.n)
   end, {create = true})

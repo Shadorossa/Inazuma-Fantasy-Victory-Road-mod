@@ -105,7 +105,7 @@ if VRFW.card_box_menu == nil then
       return false
     end
     local menu = VRFW.crc32(layout.menu)
-    if VRFW.child_menu.shown(menu) then
+    if VRFW.opened_menu.shown(menu) then
       log("open: the box screen is already up")
       return false
     end
@@ -113,7 +113,7 @@ if VRFW.card_box_menu == nil then
       VRFW.host.command(Cmd.PARAM_DELETE, param[1])
       VRFW.host.command(Cmd.PARAM_SET, param[1], 0, param[2], 1)
     end
-    local opened = VRFW.child_menu.open(menu, tonumber(layout.open_wait) or 0, function()
+    local opened = VRFW.opened_menu.open(menu, tonumber(layout.open_wait) or 0, function()
       if type(spec.up) == "function" then
         local ok, why = pcall(spec.up)
         if not ok then

@@ -25,6 +25,9 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
   G.PR_BUILD, G.PR_ICONBASE = VRFW.name_ids._pos_build01, VRFW.name_ids._teambuff_base01
   G.PR_EF = VRFW.name_ids._build_ef01
   G.PR_INHERIT = VRFW.name_ids._icon_inheritance01
+  -- the row's lock: its node, its state animation (type 0 = locked) and the number on it (the board's, none here)
+  G.PR_LOCK, G.PR_LOCK_ANIME, G.PR_LOCKED = VRFW.name_ids._pos_icon02, VRFW.crc32("lock"), 0
+  G.PR_LOCK_NUMBER = VRFW.crc32("num_passive_lock01")
   G.PR_FULL = {-414, 46, 828, 92}        -- the plate node's place and size in the row's layout
   G.PR_TEXT_BOX = {622, 72}              -- the text node's retail box (width, height)
   G.PR_TEX, G.PR_SLOT = "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx", VRFW.name_ids.passive_base01   -- the atlas by path (a path is no @crc name)
@@ -48,14 +51,21 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
       and VRFW.host.command(VRFW.commands.VRFW_PASSIVES_OFF) ~= true
   end
 
+  -- The player whose passives the rows hold: the one the game's fill of a row reads. The plate's header (G.hdl) can still
+  -- be the last player's then: the Player Bank fills the rows before it refreshes the header.
+  function G.passive_card()
+    return VRFW.player_pages.card() or G.hdl
+  end
+
   -- The sub-pages of the plate's card: the layout's sub-pages with only his shown rows (cached until the card or his
   -- rows change); the shown sub-page is kept within them.
   function G.passive_pages()
-    if G.prPages == nil or G.prPagesHdl ~= G.hdl then
-      G.prPages, G.prPagesHdl = VRFW.passive_rows.pages(G.hdl, Spec().sub_pages), G.hdl
+    local card = G.passive_card()
+    if G.prPages == nil or G.prPagesHdl ~= card then
+      G.prPages, G.prPagesHdl = VRFW.passive_rows.pages(card, Spec().sub_pages), card
       G.prArchetype = {}                -- the rows of archetype slots (the blue plate), from the slot kinds
       for i = 0, G.passive_row_count() - 1 do
-        G.prArchetype[i] = VRFW.passive_rows.archetype(G.hdl, i)
+        G.prArchetype[i] = VRFW.passive_rows.archetype(card, i)
       end
     end
     if G.psub >= #G.prPages then
@@ -111,6 +121,17 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
     end
   end
 
+  -- Shows the lock of strip i while its slot is closed. The game draws it only on a closed slot that holds a passive, and
+  -- its fill of the row puts its own state back.
+  function G.passive_lock(i)
+    if not VRFW.passive_rows.locked(G.passive_card(), i) then
+      return
+    end
+    Cmd(VRFW.commands.NODE_VISIBLE, G.PR, G.PR_LOCK, true, i)
+    Cmd(VRFW.commands.PLAY_ANIME_TYPE, G.PR, i, G.PR_LOCK_ANIME, G.PR_LOCKED)
+    Cmd(VRFW.commands.PRIM_VISIBLE, G.PR, i, G.PR_LOCK_NUMBER, false)
+  end
+
   -- Row i as a whole strip of the shown sub-page, centred in the band one under the other; hidden on another one and
   -- when the card does not show it.
   function G.passive_strip(i)
@@ -149,6 +170,7 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
     for _, n in ipairs(G.PR_NODES) do
       Cmd(VRFW.commands.NODE_VISIBLE, G.PR, n, false, i)
     end
+    G.passive_lock(i)
     -- The row scales around its attach point (the strip's centre); a wider strip grows right, so it moves back.
     local ax = S.attach.x0 + S.attach.pitch * i
     Cmd(C.SCALE, G.PR, scale, scale, 1, i)
@@ -205,7 +227,7 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
   -- loader.log names the passive each row reads (CMND_GET_CHARA_TEAM_PASSIVE_INFO field 0) once per player and row set:
   -- a row that shows another row's passive is then told apart from two slots that hold the same passive.
   function G.passive_rows_log()
-    local hdl = G.hdl
+    local hdl = G.passive_card()
     if not G.prShown or type(hdl) ~= "number" or hdl == 0 then
       return
     end

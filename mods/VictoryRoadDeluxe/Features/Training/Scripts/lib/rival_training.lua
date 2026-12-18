@@ -12,7 +12,7 @@ local POSITION_KEY = Rivals.POSITION_KEY
 
 local M = {}
 
-local SETTINGS = nil   -- { spread, useful_floor, [position code] = { stats = { i, ... }, set = { [i] = true } }, useless = { [code] = set } }
+local SETTINGS = nil   -- { spread, useful_floor, kept = { i, ... }, [position code] = { stats = { i, ... }, set = { [i] = true } }, useless = { [code] = set } }
 local RULES = nil      -- the training rules of the config (nil: rivals are not trained)
 local RIVAL_LUCK = {}  -- [card] = luck delta of the trained rivals, this match
 
@@ -35,7 +35,9 @@ local function read_settings()
   end
   local floor = VRFW.config("rival_training.useful_floor")
   if type(floor) ~= "number" or floor < 0 then return nil, "useful_floor is not a number of 0 or more" end
-  local s = { spread = spread, useful_floor = math.floor(floor), useless = {} }
+  local kept, bad = stat_list(VRFW.config("rival_training.kept"))
+  if not kept then return nil, string.format("kept: stat %s unknown, speed or repeated", bad) end
+  local s = { spread = spread, useful_floor = math.floor(floor), kept = kept, useless = {} }
   for code, key in pairs(POSITION_KEY) do
     local stats, set = stat_list(VRFW.config("rival_training." .. key))
     if not stats then return nil, string.format("%s: stat %s unknown, speed or repeated", key, set) end
@@ -90,6 +92,7 @@ local function train(card, pos, level, wanted, known)
       end
     end
   end
+  for _, i in ipairs(s.kept) do c.lo[i] = 0 end
   if wanted.spread == "even" then
     local n = #wanted.stats
     local share, rest = math.floor(c.total / n), c.total % n

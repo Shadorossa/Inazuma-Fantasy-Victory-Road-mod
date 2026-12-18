@@ -571,6 +571,95 @@ function ShopRows.Source(kind, a, b, code)
   return form, name or "", number, text
 end
 
+-- The text file of the series' names (chara_series_config name_text).
+local SERIES_TEXT_FILE = "chara_add_info_text"
+-- The section of VRFW's options.toml with the window's layout, and the kinds of its rows.
+local PLACES = "item_places"
+local PLACE_CHRONICLE, PLACE_CHAIN = "chronicle", "chain"
+local last_places = nil
+
+-- The name in `lang` of the saga whose route holds game `g`: the series of the route's tab ([defaults.game_series] is in
+-- tab order); nil for a game no route of the game's own sagas holds.
+local function game_saga(S, g, lang)
+  local tab = tonumber(S.tab[g])
+  local series = tab ~= nil and VRFW.character.game_series()[tab + 1] or nil
+  if series == nil then return nil end
+  for _, s in ipairs(VRFW.catalogue.series()) do
+    if s.ty == series.type then
+      local name = text_of(SERIES_TEXT_FILE, lang, s.name_text)
+      if name then return name end
+    end
+  end
+  return nil
+end
+
+-- The Chronicle matches of `games` ({ { game, difficulty }, … } of VRFW.earned.sources) the board offers, one row per
+-- match with all its difficulties.
+local function chronicle_places(games, lang)
+  local S, rows, by_game = sources(), {}, {}
+  for _, source in ipairs(games) do
+    local g, d = u32(source[1]), source[2]
+    local open, context = VRFW.call_script("Chronicle.GameOpen", g, d)
+    if open ~= nil then
+      local row = by_game[g]
+      if row == nil then
+        local e = S.game[g] or { teams = {} }
+        row = { kind = PLACE_CHRONICLE, name = game_team(S, g, d, lang) or game_title(S, g, lang) or "", context = context,
+          saga = game_saga(S, g, lang) or "", difficulties = {}, locked = true,
+          crest = VRFW.catalogue.emblem_key(VRFW.catalogue.match_team_crest(e.teams[d] or e.first or 0)) or "" }
+        by_game[g] = row
+        rows[#rows + 1] = row
+      end
+      row.difficulties[#row.difficulties + 1] = { difficulty = d, open = open }
+      row.locked = row.locked and not open
+    end
+  end
+  return rows
+end
+
+-- The chain board tiles of `tiles` (won matches) and `rewards` (chests and rank rewards) of VRFW.earned.sources, one row
+-- per tile; `how` = what gives it (empty: a win).
+local function chain_places(tiles, rewards)
+  local rows, seen, entered = {}, {}, {}
+  local function add(key, tile, how)
+    local id = key .. "/" .. tile
+    if seen[id] then return end
+    seen[id] = true
+    if entered[key] == nil then entered[key] = { open = VRFW.call_script("Chronicle.ChainOpen", key) } end
+    if entered[key].open == nil and not entered[key].said then
+      entered[key].said = true
+      info("item places: no board node opens the chain " .. key .. ": shown as open")
+    end
+    rows[#rows + 1] = { kind = PLACE_CHAIN, chain = key, tile = tile, how = how, locked = entered[key].open == false }
+  end
+  for _, t in ipairs(tiles) do add(t[1], t[2], "") end
+  for _, r in ipairs(rewards) do add(r[1], r[2], r[3]) end
+  return rows
+end
+
+--- CMND_VRFW_ITEM_PLACES(item, language code) -> { layout, rows }: where the save can get `item` (the window «Where to get
+--- it», docs/framework/shop-locks.md), the places it can play now first. A row: { kind = "chronicle", name, saga, crest,
+--- context, difficulties = { { difficulty, open }, … }, locked } or { kind = "chain", chain, tile, how, locked }. No row
+--- (logged with the item) when no match, chest or rank reward is known to give it. Item 0 answers the last answer again:
+--- the window reads what the menu that opens it asked for.
+function ShopRows.Places(item, code)
+  item = u32(item)
+  if item == 0 then return last_places end
+  local games, tiles, rewards = VRFW.earned.sources(item)
+  local found = chronicle_places(games, GameText.language(code))
+  for _, row in ipairs(chain_places(tiles, rewards)) do found[#found + 1] = row end
+  local rows = {}
+  for _, locked in ipairs({ false, true }) do
+    for _, row in ipairs(found) do
+      if row.locked == locked then rows[#rows + 1] = row end
+    end
+  end
+  info(string.format("item places: item 0x%08X: %s", item, #rows > 0 and (#rows .. " place(s)")
+    or string.format("no known place (%d match row(s), %d chain tile(s) give it outside the board)", #games, #tiles)))
+  last_places = { layout = VRFW.config(PLACES, {}), rows = rows }
+  return last_places
+end
+
 start()
 
 -- The script load (off the game thread) reads the sources and the game language's texts, so the shop's first locked

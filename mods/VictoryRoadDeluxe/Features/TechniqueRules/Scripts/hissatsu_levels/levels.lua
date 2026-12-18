@@ -8,6 +8,7 @@ local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
 local Store = require("hissatsu_levels/store")
 local Records = require("hissatsu_levels/records")
+local Recast = require("hissatsu_levels/recast")
 local Rules = require("hissatsu_levels/rules")
 local Banner = require("hissatsu_levels/banner")
 local Families = require("hissatsu_levels/families")
@@ -35,7 +36,7 @@ function M.apply(hdl, skill, g)
       local _, cur = Records.unit_move(u.unit, slot)
       if cur and cur ~= g then
         Records.write_unit_rank(u.unit, slot, g)
-        VRFW.technique_grades.apply(u.unit, slot)
+        Recast.apply(u.unit, slot, skill, Recast.chosen(hdl, skill))
       end
       live = live + 1
     end
@@ -64,7 +65,7 @@ local function count_use(hdl, skill)
     if own ~= player and Records.is_address(unit) then
       local slot = Records.unit_slot(unit, skill)
       if slot and Records.write_unit_rank(unit, slot, g) then
-        VRFW.technique_grades.apply(unit, slot)
+        Recast.apply(unit, slot, skill, Recast.chosen(own, skill))
         lent = string.format(", lent to %s in slot %d", hex(player), slot)
       end
     end

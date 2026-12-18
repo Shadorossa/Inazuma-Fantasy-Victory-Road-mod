@@ -23,7 +23,7 @@ local BARRIER_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_barrier"
 local NO_PASSIVE_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_no_passive"
 
 -- the working pieces, nil while the levels are off
-local Grades, Levels, Banner, Sync, Powers = nil, nil, nil, nil, nil
+local Grades, Levels, Banner, Sync, Powers, Recast = nil, nil, nil, nil, nil, nil
 
 -- the sentence of text key `key` with {1} = `v`, a number or its text ("" when the key has no text)
 local function level_text(key, v)
@@ -142,14 +142,17 @@ function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
 end
 
 -- CMND_VICTORYROADDELUXE_MOVE_VALUES(move[, chara]) -> the move's recast in seconds (0 = none) and its TP cost (nil =
--- unknown): at its first grade, or with `chara` at the grade he has it
+-- unknown): at its first grade, or with `chara` at the grade he has it and with the technique power he chose
 function VictoryRoadDeluxe.HissatsuLevels.MoveValues(move, chara)
   if not Levels then return 0, nil end
   move = u32(tonumber(move) or 0)
   local grade = 0
   if chara ~= nil and chara ~= 0 then grade = select(2, Levels.uses(chara, move)) end
   local state = Grades.at(move, math.max(0, grade))
-  return state.recast or 0, state.tp
+  local chosen, last = 0, false
+  if chara ~= nil and chara ~= 0 then chosen, last = Powers.chosen(chara, move) end
+  if chosen == 0 or not last then return state.recast or 0, state.tp end
+  return Recast.of(move, chosen) or state.recast or 0, chosen
 end
 
 -- CMND_VICTORYROADDELUXE_HISSATSU_POWER(chara, move[, power]) -> answer, chosen power (0 = none), at the last grade,
@@ -195,6 +198,7 @@ local function start()
   Levels = require("hissatsu_levels/levels")
   local TopMoves = require("hissatsu_levels/top_moves")
   Powers = require("hissatsu_levels/powers")
+  Recast = require("hissatsu_levels/recast")
 
   VRFW.on("match:hissatsu_performed", Levels.on_performed)
   VRFW.on("match:move_power", Powers.on_power)

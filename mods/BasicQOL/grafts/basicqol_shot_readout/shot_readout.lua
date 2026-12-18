@@ -1,28 +1,28 @@
--- the «critical» tags of the readout on screen (BasicQOL.power_counter); nil = none
+-- the «critical» and «fumble» tags of the readout on screen (BasicQOL.power_counter); nil = none
 local BasicQOLShotReadout_tags = nil
 
--- per plate (1 = self, 2 = enemy): its player's move was a critical hit
-local function BasicQOLShotReadout_Critical(shooter, keeper, self_shoots)
+-- per plate (1 = self, 2 = enemy): the roll of its player's move (BasicQOL.power_counter.Roll)
+local function BasicQOLShotReadout_Rolls(shooter, keeper, self_shoots)
   local counter = BasicQOL.power_counter
   local shot, keeper_move = VRFW.host.command(@crc:CMND_BASICQOL_SHOT_MOVES@, shooter, keeper)
-  local shooter_hit = counter.Critical(shooter, shot)
-  local keeper_hit = counter.Critical(keeper, keeper_move)
+  local shooter_roll = counter.Roll(shooter, shot)
+  local keeper_roll = counter.Roll(keeper, keeper_move)
   if self_shoots then
-    return { shooter_hit, keeper_hit }
+    return { [1] = shooter_roll, [2] = keeper_roll }
   end
-  return { keeper_hit, shooter_hit }
+  return { [1] = keeper_roll, [2] = shooter_roll }
 end
 
 VRFW.host.wrap_once("OpenAtKpPowerInfoTelop", "BasicQOL.shot_readout", function(previous, ...)
   local _, shooter, keeper, self_shoots = ...
-  local critical = BasicQOLShotReadout_Critical(shooter, keeper, self_shoots == true)
+  local rolls = BasicQOLShotReadout_Rolls(shooter, keeper, self_shoots == true)
   if BasicQOLShotReadout_tags ~= nil then
     BasicQOL.power_counter.HideTags(BasicQOLShotReadout_tags)
     BasicQOLShotReadout_tags = nil
   end
-  if critical[1] or critical[2] then
+  if rolls[1] or rolls[2] then
     local layout = VRFW.host.command(@crc:CMND_BASICQOL_DUEL_PLATE_LAYOUT@)
-    BasicQOLShotReadout_tags = BasicQOL.power_counter.NewTags(critical, layout, VRFW.logger.new("BETTERUI_POWER_COUNTER"))
+    BasicQOLShotReadout_tags = BasicQOL.power_counter.NewTags(rolls, layout, VRFW.logger.new("BETTERUI_POWER_COUNTER"))
     BasicQOL.power_counter.ShowTags(BasicQOLShotReadout_tags)
   end
   if type(previous) == "function" then

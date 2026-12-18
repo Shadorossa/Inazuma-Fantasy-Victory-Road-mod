@@ -396,6 +396,54 @@ if VRFW.chain == nil then
     return false
   end
 
+  -- The tiles that open by themselves once reached: no win is due there.
+  local OPENS_ALONE = {path = true, blocked = true, start = true, slot = true}
+
+  --- Internal: The way from the start to tile t of board b (both ends included): the one with the fewest tiles still to be
+  --- won, then the shortest; a blocked tile whose requirements are not met, or a tile with no rival yet, is taken only when
+  --- no other way leads there. Answers the tiles in order ({} when no way leads there), the set of the done ones, how many
+  --- are still to be won and whether such a closed tile stands in the way.
+  function CH.way_to(b, t)
+    local done = CH.live_marks(b, CH.state(b))
+    local shut, due = {}, {}
+    for i, tile in ipairs(b.tiles) do
+      if not done[i] then
+        shut[i] = tile.kind == "slot" or (tile.kind == "blocked" and not CH.unblocked(b, i))
+        due[i] = not OPENS_ALONE[tile.kind]
+      end
+    end
+    local per_win = #b.tiles + 1               -- a win weighs more than any number of steps, a shut tile more than any wins
+    local per_shut = per_win * per_win
+    local cost, from, settled = {[b.start] = 0}, {}, {}
+    while not settled[t] do
+      local near = nil
+      for i, c in pairs(cost) do
+        if not settled[i] and (near == nil or c < cost[near] or (c == cost[near] and i < near)) then
+          near = i
+        end
+      end
+      if near == nil then
+        return {}, done, 0, false
+      end
+      settled[near] = true
+      for _, j in ipairs(b.tiles[near].links) do
+        local c = cost[near] + 1 + (due[j] and per_win or 0) + (shut[j] and per_shut or 0)
+        if cost[j] == nil or c < cost[j] then
+          cost[j], from[j] = c, near
+        end
+      end
+    end
+    local way, left, closed = {}, 0, false
+    local i = t
+    while i ~= nil do
+      table.insert(way, 1, i)
+      left = left + (due[i] and 1 or 0)
+      closed = closed or shut[i] == true
+      i = from[i]
+    end
+    return way, done, left, closed
+  end
+
   --- Internal: Opens every blocked tile whose requirements are now met and every path tile, once reached; answers the
   --- tiles opened.
   function CH.sync(b)

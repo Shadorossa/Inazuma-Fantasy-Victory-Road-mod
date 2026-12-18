@@ -44,9 +44,13 @@ do
     STYLE = VRFW.crc32(G.image.empty.style) }
   local GLYPH = { TEXT = VRFW.crc32(G.glyph.text), PAGE = VRFW.crc32(G.glyph.page), STYLE = VRFW.crc32(G.glyph.style) }
   local BAND = { LAYER = VRFW.crc32(G.band.layer), ICON = VRFW.crc32(G.band.icon_node),
-    TEXT = VRFW.crc32(G.band.text.text), TEXT_PAGE = VRFW.crc32(G.band.text.page), PAGES = {} }
+    TEXTS = {}, TEXT_NODES = {}, PAGES = {} }
   for i, page in ipairs(G.band.pages) do
     BAND.PAGES[i] = VRFW.crc32(page)
+  end
+  for i, t in ipairs(G.band.texts) do
+    BAND.TEXTS[i] = { TEXT = VRFW.crc32(t.text), PAGE = VRFW.crc32(t.page), at = t.at, box = t.box }
+    BAND.TEXT_NODES[i] = BAND.TEXTS[i].TEXT
   end
   -- the panel's rounded boxes ([panel.box]): VRFW's UI palette rounded shape on a copy's plate (a nine-slice mesh,
   -- the level cells' radius at any size), tinted its role's colour; the shape shows `MARGIN` px inside the plate
@@ -196,7 +200,7 @@ do
     -- the description box: only the copy's plate (its rounded box, placed when shown)
     B.open_copy(DESCRIPTION.LAYER, 0, 0, {}, {}, true)
     -- the band: its plate is its rounded background (placed when shown), the icon over it in the middle of its height
-    B.open_copy(BAND.LAYER, 0, 0, BAND.PAGES, { BAND.TEXT }, true)
+    B.open_copy(BAND.LAYER, 0, 0, BAND.PAGES, BAND.TEXT_NODES, true)
     menu(VRFW.commands.NODE_VISIBLE, BAND.LAYER, BAND.ICON, true, 0)
     menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.ICON, G.band.icon, G.band.icon)
     menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.ICON, AXIS.X, G.band.pad)
@@ -292,24 +296,37 @@ do
     end)
   end
 
-  -- Fills the band `width` px wide with passive `p`: its description on one line, shrunk (its page joint
-  -- scaled, not under [panel.band] fit.min_scale) to fit the space and the text node's box, past that cut.
+  -- Fills the band `width` px wide with passive `p`: its description on one line, shrunk (its page joints
+  -- scaled, not under [panel.band] fit.min_scale) to fit the space, past that cut. The game squeezes a line wider than
+  -- its text node's box, so a line wider than one box goes on in the next text node, right after the first part.
   local function fill_band(p, width)
-    local B, t, fit = VictoryRoadDeluxe.keshin_passive_box, G.band.text, G.band.fit
-    local room = math.min(width - TEXT_LEFT - G.band.pad, t.box[1])
-    local text = B.plain_text(p.columns[1]):gsub("\n", " ")
-    local _, _, cut = B.set_lines(BAND.LAYER, BAND.TEXT, text, { width = room / fit.min_scale, lines = 1,
-      ellipsis = fit.ellipsis, styles = { { style = fit.style, line = fit.line } } })
-    VRFW.ui_palette.ink(BAND.LAYER, 0, BAND.TEXT, G.band.text_role)
-    local scale = fit.min_scale
-    if not cut then
-      local wide = VRFW.text_fold.measure(BAND.LAYER, 0, BAND.TEXT, text) or 0
-      scale = wide > room and math.max(fit.min_scale, room / wide) or 1
+    local B, fit, first = VictoryRoadDeluxe.keshin_passive_box, G.band.fit, BAND.TEXTS[1]
+    local room = width - TEXT_LEFT - G.band.pad
+    local line = ""
+    B.set_lines(BAND.LAYER, first.TEXT, B.plain_text(p.columns[1]):gsub("\n", " "), { width = room / fit.min_scale,
+      lines = 1, ellipsis = fit.ellipsis, styles = { { style = fit.style, line = fit.line } },
+      send = function(fitted)
+        line = fitted
+      end })
+    local function wide(text)
+      return VRFW.text_fold.measure(BAND.LAYER, 0, first.TEXT, text) or 0
     end
-    menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.TEXT_PAGE, scale, scale)
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.X, TEXT_LEFT - scale * t.at[1])
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.Y,
-      -BAND_HEIGHT / 2 - scale * (t.at[2] - t.box[2] / 2))
+    local scale = math.max(fit.min_scale, math.min(1, room / math.max(1, wide(line))))
+    local space = math.max(1, wide("x x") - wide("xx"))
+    local parts = VRFW.text_fold.measured_lines(line, first.box[1],
+      { width = wide, space = space, most = #BAND.TEXTS, ellipsis = fit.ellipsis })
+    local left = TEXT_LEFT
+    for i, t in ipairs(BAND.TEXTS) do
+      local text = parts[i] and VRFW.text_fold.line_text(parts[i]) or ""
+      menu(VRFW.commands.TEXT_STYLE, BAND.LAYER, 0, t.TEXT, VRFW.crc32(fit.style))
+      menu(C.TEXT, BAND.LAYER, t.TEXT, text, 0)
+      VRFW.ui_palette.ink(BAND.LAYER, 0, t.TEXT, G.band.text_role)
+      menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, t.PAGE, scale, scale)
+      menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, t.PAGE, AXIS.X, left - scale * t.at[1])
+      menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, t.PAGE, AXIS.Y,
+        -BAND_HEIGHT / 2 - scale * (t.at[2] - t.box[2] / 2))
+      left = left + scale * (wide(text) + space)
+    end
   end
 
   local logger = nil

@@ -29,12 +29,15 @@ if VRFW.technique_looks == nil then
     CARD_TENSION_NUMBER = VRFW.card_prims.TENSION_NUMBER,
     -- What a shot takes from a keeper's barrier, drawn as a glyph and its number («✸ 25») in [config.barrier_badge]'s
     -- look: on the card's type pill (its word, no plate), or on a screen's own row (TL.barrier_drawn_here).
-    BARRIER_DAMAGE = C.VRFW_BARRIER_SHOT_DAMAGE,   -- (move, grade) -> that number, 0 = no shot or no barrier
+    BARRIER_DAMAGE = C.VRFW_BARRIER_SHOT_DAMAGE,   -- (move, grade, kick + control) -> that number, 0 = no shot or no barrier
     BADGE_CONFIG = "barrier_badge.",
     BADGE_KEYS = {icon = "string", colour = "number", size = "number", gap = "number", icon_gap = "number"},
     CARD_PILL_LOCATOR = VRFW.name_ids._pos_area01,
     CARD_PILL_PLATE = VRFW.name_ids._area_base01,
     CARD_PILL_TEXT = VRFW.name_ids._text_area01,
+    -- How hard a technique is («Dif. 120»), a plain text on a screen's own row.
+    DIFFICULTY = C.VRFW_TECHNIQUE_DIFFICULTY,      -- (move) -> 0 .. 999, false = it has none
+    DIFFICULTY_TEXT = "vrfw_technique_difficulty", -- menu_text row, {1} = the number
     looks = {},       -- [move] = its look, or false: read once per move
     badge = nil,      -- the barrier damage's look, false when a value is missing: read once
     drawn_here = false,   -- this screen draws the barrier damage itself: its cards keep the game's pill
@@ -142,17 +145,41 @@ if VRFW.technique_looks == nil then
     return TL.badge or nil
   end
 
-  --- Advanced: What shot `move` takes from a keeper's barrier at `grade` (0 without it), the number the match uses; nil
-  --- when it is no shot, the barrier's row is off or the look is missing.
-  function TL.barrier(move, grade)
+  --- Advanced: What shot `move` takes from a keeper's barrier at `grade` (0 without it) when player `chara` (a status
+  --- handle) shoots it, the number the match uses: without him, or without VRFW.technique_look_hooks.set_shooter_stats, the
+  --- technique's own part alone. Nil when it is no shot, the barrier's row is off or the look is missing.
+  function TL.barrier(move, grade, chara)
     if TL.barrier_look() == nil then
       return nil
     end
-    local ok, damage = VRFW.host.try_command(TL.BARRIER_DAMAGE, move, grade or 0)
+    local stats = type(chara) == "number" and chara ~= 0 and VRFW.technique_look_hooks.shooter_stats(chara) or 0
+    local ok, damage = VRFW.host.try_command(TL.BARRIER_DAMAGE, move, grade or 0, stats)
     if not ok or type(damage) ~= "number" or damage <= 0 then
       return nil
     end
     return math.floor(damage + 0.5)
+  end
+
+  --- Advanced: How hard technique `move` is (0 .. 999), the number the match uses; nil when it has none (a passive, an
+  --- aura, or no mod uses difficulties). Call only from a callback.
+  function TL.difficulty(move)
+    if type(move) ~= "number" or move == 0 then
+      return nil
+    end
+    local ok, difficulty = VRFW.host.try_command(TL.DIFFICULTY, move)
+    if not ok or type(difficulty) ~= "number" then
+      return nil
+    end
+    return math.floor(difficulty + 0.5)
+  end
+
+  --- Advanced: The difficulty of `move` in the player's language («Dif. 120»); nil when it has none. Call only from a callback.
+  function TL.difficulty_text(move)
+    local difficulty = TL.difficulty(move)
+    if difficulty == nil then
+      return nil
+    end
+    return VRFW.text_fold.fill_template(VRFW.host.text(TL.DIFFICULTY_TEXT), tostring(difficulty))
   end
 
   --- Advanced: This screen draws the barrier damage on a row of its own (in TL.barrier_look's look): its detail cards
@@ -161,22 +188,22 @@ if VRFW.technique_looks == nil then
     TL.drawn_here = true
   end
 
-  --- Advanced: The text of the detail card's pill for `move` at `grade` (0 without it): the glyph and the number
+  --- Advanced: The text of the detail card's pill for `move` at `grade` (0 without it) of player `chara`: the glyph and the number
   --- («[$gaiji_icon_favorite01]25»); nil when it is no shot, the keeper barrier is off or the screen draws it itself
   --- (TL.barrier_drawn_here): the card keeps the game's pill. A mod that hides the pill leaves such a card alone.
-  function TL.pill(move, grade)
-    local damage = not TL.drawn_here and TL.barrier(move, grade) or nil
+  function TL.pill(move, grade, chara)
+    local damage = not TL.drawn_here and TL.barrier(move, grade, chara) or nil
     if damage == nil then
       return nil
     end
     return TL.badge.glyph .. tostring(damage)
   end
 
-  --- Advanced: Writes the pill of `move` at `grade` (TL.pill) on the move detail card (layer, inst) after the game's
+  --- Advanced: Writes the pill of `move` at `grade` of player `chara` (TL.pill) on the move detail card (layer, inst) after the game's
   --- fill: its word in the look's colour, no plate; a card of another move gets its word's own colour back.
-  function TL.dress_pill(layer, inst, move, grade)
+  function TL.dress_pill(layer, inst, move, grade, chara)
     local key = tostring(layer) .. ":" .. tostring(inst)
-    local text = TL.pill(move, grade)
+    local text = TL.pill(move, grade, chara)
     if text == nil then
       if TL.inked[key] then
         VRFW.host.try_menu_command(C.TEXT_COLOUR, layer, inst, TL.CARD_PILL_TEXT, false, 0)
@@ -198,11 +225,11 @@ if VRFW.technique_looks == nil then
     TL.hidden[key][number] = true
   end
 
-  --- Advanced: Draws the look of `move` (at `grade`) on the move detail card (layer, inst) after the game's fill: its band, its type
+  --- Advanced: Draws the look of `move` (at `grade`, of player `chara`) on the move detail card (layer, inst) after the game's fill: its band, its type
   --- icon, no power number or tag, no tension row; a shot's pill (TL.dress_pill); a card of another move gets back the numbers this library hid on it
   --- (the game shows the tension row's locator on every draw, never its number).
-  function TL.dress_card(layer, inst, move, grade)
-    TL.dress_pill(layer, inst, move, grade)
+  function TL.dress_card(layer, inst, move, grade, chara)
+    TL.dress_pill(layer, inst, move, grade, chara)
     local key = tostring(layer) .. ":" .. tostring(inst)
     local look = TL.of(move)
     if look == nil then

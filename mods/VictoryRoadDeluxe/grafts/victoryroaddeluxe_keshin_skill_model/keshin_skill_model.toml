@@ -926,18 +926,20 @@ ellipsis = "…"
 # as the level row (from [levels] left_gap right of the narrow list to the card's right edge) on a plain matte
 # rectangle ([panel.band.back]): a copy of the box's card without its plate (layer `layer`, pages `pages`), `pad` px
 # inside, on the left the passive's buff icon (`icon_node`, `icon` px, over the background), `icon_gap` px, then the description
-# on one line (text `text` placed by its page joint as the box's text columns, [passive] text_columns), in style
-# `fit.style` (`fit.line` px high). A text wider than the space (or than the text node's box) shrinks: its page joint
+# on one line (text nodes `texts`, each placed by its page joint as the box's text columns, [passive] text_columns), in style
+# `fit.style` (`fit.line` px high). The text takes the whole space (owner 2026-12-17): the
+# game squeezes a line wider than its node's box (`box`), so a wider line goes on in the next node. A text wider than the space shrinks: its page joint
 # scaled down, never under `fit.min_scale`; past that it is cut with `fit.ellipsis`. The band is the icon or the line
 # high plus its pads. No passive: no part.
 [panel.band]
 layer = "victoryroaddeluxe_skill_band"
-pages = ["_pos_page02", "_pos_page03"]
+pages = ["_pos_page02", "_pos_page03", "_pos_page05"]
 pad = 8
 icon = 40
 icon_gap = 12
 icon_node = "_passive_teambuff_icon_dmy01"
-text = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
+texts = [{ text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] },
+  { text = "_text_flavor05", page = "_pos_page05", at = [-411, -5], box = [832, 146] }]
 fit = { style = "fs_22_w_lc_2d1_001", line = 28, min_scale = 0.6, ellipsis = "…" }
 # `text_role` = the VRFW UI palette role the description (on the band) is drawn in (VRFW.ui_palette.ink: light on the dark theme, dark ink
 # without it; owner 2026-12-14: no text of ours keeps a fixed white).
@@ -1034,6 +1036,11 @@ sticks = { yaw = [0, 2], pitch = 3 }
 layer = "victoryroaddeluxe_skill_cooldown"
 # a shot's barrier damage left of the clock: the same nodes on its own copy (look: VRFW's [config.barrier_badge])
 barrier_layer = "victoryroaddeluxe_skill_barrier_damage"
+# the move's difficulty left of both, in the label's orange: its text ends `difficulty_gap` px left of what stands right
+# of it and gets smaller rather than start left of `difficulty_left` (the card's plate starts at -442)
+difficulty_layer = "victoryroaddeluxe_skill_difficulty"
+difficulty_gap = 16
+difficulty_left = -429
 node = { text = "_text_flavor02", page = "_pos_page03", icon = "_text_flavor05", icon_page = "_pos_page05", at = [-411, -5], box = [832, 146] }
 style = "fs_36_w_rc_2d0_001"
 right = -42

@@ -18,25 +18,34 @@ if BasicQOL.power_counter == nil then
     attack = { atlas = "#/menu/00_soccer/soccer10/soccer10_25/<LG>/soccer10_25.g4tx", sprite = "gtxt_br_total_at01" },
     defense = { atlas = "#/menu/00_soccer/basicqol_power_counter/basicqol_power_counter.g4tx", sprite = "basicqol_gtxt_total_df01" },
   }
-  -- the «critical» tag: one instance per plate of a basicqol_power_counter_label layer, its plate mesh showing the tag sprite
+  -- the «critical» and «fumble» tags: one instance per plate of a basicqol_power_counter_label layer, its plate mesh showing the tag sprite
   P.TAG_LAYER = "basicqol_power_counter_crit"
   local TAG = { atlas = "#/menu/00_soccer/basicqol_power_counter/<LG>/basicqol_power_counter_crit.g4tx",
-    sprite = "basicqol_gtxt_critical01", slot = "cmd_back_base01", mesh = "_cmd_back_base01", glow = "_cmd_back_base01_add",
+    slot = "cmd_back_base01", mesh = "_cmd_back_base01", glow = "_cmd_back_base01_add",
     text = "_text_cmd_back01" }
 
   local CMD_SPRITE = VRFW.commands.SET_SPRITE
-  local CMD_CRITICAL = "CMND_VRFW_CRITICAL"
+  -- what the roll of a move can be, each with its tag's sprite and the command that answers its power multiplier, or false
+  local ROLLS = {
+    critical = { sprite = "basicqol_gtxt_critical01", command = "CMND_VRFW_CRITICAL" },
+    fumble = { sprite = "basicqol_gtxt_fumble01", command = "CMND_VRFW_FUMBLE" },
+  }
 
   local function command(name, ...)
     return VRFW.host.menu_command(Crc(name), ...)
   end
 
-  -- True when player `chara`'s execution of `move` was a critical hit: the command answers the hit's multiplier, or false.
-  function P.Critical(chara, move)
+  -- The roll of player `chara`'s execution of `move` (a key of ROLLS: "critical", "fumble"), or nil when it was neither.
+  function P.Roll(chara, move)
     if type(chara) ~= "number" or chara == 0 or type(move) ~= "number" or move == 0 then
-      return false
+      return nil
     end
-    return type(VRFW.host.command(Crc(CMD_CRITICAL), chara, move)) == "number"
+    for roll, of in pairs(ROLLS) do
+      if type(VRFW.host.command(Crc(of.command), chara, move)) == "number" then
+        return roll
+      end
+    end
+    return nil
   end
 
   -- plate `i`'s picture: "attack" or "defense"
@@ -60,13 +69,13 @@ if BasicQOL.power_counter == nil then
     return digits_end + layout.tag_gap + layout.tag_width * layout.tag_scale / 2, layout.digits_mid_y
   end
 
-  -- Shows tag instance `i - 1` with its centre on layout point (x, y). The tag layer has no anchor, so its origin is the
+  -- Shows tag instance `i - 1` with the picture of `roll` and its centre on layout point (x, y). The tag layer has no anchor, so its origin is the
   -- layout's top-left corner with y up, and its scale applies around that origin together with the mesh centre
   -- (`tag_centre_x`, `tag_centre_y` in its object).
-  local function PlaceTag(i, layout, x, y)
+  local function PlaceTag(i, roll, layout, x, y)
     local layer, instance, scale = Crc(P.TAG_LAYER), i - 1, layout.tag_scale
     command("CMND_SET_LAYER_LOCAL_SCALE", layer, scale, scale, 1, instance)
-    VRFW.host.menu_command(CMD_SPRITE, layer, Crc(TAG.atlas), Crc(TAG.sprite), Crc(TAG.slot), 0, instance)
+    VRFW.host.menu_command(CMD_SPRITE, layer, Crc(TAG.atlas), Crc(ROLLS[roll].sprite), Crc(TAG.slot), 0, instance)
     command("CMND_SET_MESH_VISIBLE", layer, Crc(TAG.mesh), true, instance)
     command("CMND_SET_MESH_VISIBLE", layer, Crc(TAG.glow), false, instance)
     command("CMND_SET_MENU_TEXT_STRING", layer, Crc(TAG.text), "", instance)
@@ -76,18 +85,18 @@ if BasicQOL.power_counter == nil then
     command("CMND_SET_LAYER_VISIBLE", layer, instance, true)
   end
 
-  -- A tag set: the tags of the plates whose player made a critical hit. `ends` (optional) holds each total's right end in
+  -- A tag set: `rolls` = per plate the roll of its player's move (P.Roll), nil = no tag. `ends` (optional) holds each total's right end in
   -- layout px; without it the totals are the retail ones.
-  function P.NewTags(critical, layout, log, ends)
-    return { critical = critical, layout = layout, ends = ends or {}, log = log, done = false, opened = false }
+  function P.NewTags(rolls, layout, log, ends)
+    return { rolls = rolls, layout = layout, ends = ends or {}, log = log, done = false, opened = false }
   end
 
-  -- Places every tag of the set (a critical plate shows its tag, the other plate hides its instance).
+  -- Places every tag of the set (a plate with a roll shows its tag, the other plate hides its instance).
   local function PlaceAll(t)
     local layer = Crc(P.TAG_LAYER)
     for i = 1, #P.PLATES do
-      if t.critical[i] then
-        PlaceTag(i, t.layout, TagCentre(i, t.layout, t.ends[i]))
+      if t.rolls[i] then
+        PlaceTag(i, t.rolls[i], t.layout, TagCentre(i, t.layout, t.ends[i]))
       else
         command("CMND_SET_LAYER_VISIBLE", layer, i - 1, false)
       end

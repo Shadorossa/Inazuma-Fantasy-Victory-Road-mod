@@ -569,7 +569,7 @@ local function set_list_part()
   end
 
   -- The board's own targets beside the rows (the «Player sets» button, the role medal): each {id, layer, hover = f(on),
-  -- guide = f() -> the guide line, click = f()}. Each target's layer has its own touch box, so the engine's own mouse
+  -- guide = f() -> the guide line, click = f(), locked = true when a click does nothing (no «accept» in the footer)}. Each target's layer has its own touch box, so the engine's own mouse
   -- events tell them apart, as on retail screens: the pointer over a target (OnMouseMove, Board.mouse_over) or the menu
   -- focus on it lights it, and a click on it is the engine's decide on its layer (Board.decide). Until 2026-11-25 the
   -- board read the pointer itself every frame (VRFW.pointer boxes around each target).
@@ -612,7 +612,7 @@ local function set_list_part()
 
   -- The footer and the guide line of the focused target.
   local function zone_guide(zone)
-    Board.sets_footer({{text = K.accept_text, glyph = K.glyph_enter, input = K.enter}})
+    Board.sets_footer(zone.locked and {} or {{text = K.accept_text, glyph = K.glyph_enter, input = K.enter}})
     Board.sets_guide_line(zone.guide())
   end
 

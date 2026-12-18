@@ -177,11 +177,11 @@ function BasicQOL.career_page.ex(chara, group)
     return nil
   end
   local r = {VRFW.host.command(BasicQOL.career_page.CMD_EX, chara, group)}
-  if r[1] ~= true or r[2] ~= true then
+  if r[1] ~= true then
     return nil
   end
   local v = {}
-  for i = 3, #r do
+  for i = 2, #r do
     v[#v + 1] = type(r[i]) == "number" and r[i] or 0
   end
   return v

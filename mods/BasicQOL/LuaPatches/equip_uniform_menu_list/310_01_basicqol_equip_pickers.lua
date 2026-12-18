@@ -777,8 +777,8 @@ Kit.prompts_shown = nil
 
 function Kit.prompts_state()
   return tostring(Kit.step) .. "|" .. tostring(Kit.on_lead()) .. "|" .. tostring(Kit.combined) .. "|"
-    .. tostring(Kit.shows_away(n3)) .. "|" .. tostring(Kit.on_designs()) .. "|"
-    .. tostring(Kit.variant_label(n3)) .. "|" .. tostring(Kit.on_design_kit(Kit.focused))
+    .. tostring(Kit.shows_away(Kit.focused)) .. "|" .. tostring(Kit.on_designs()) .. "|"
+    .. tostring(Kit.variant_label(Kit.focused)) .. "|" .. tostring(Kit.on_design_kit(Kit.focused))
 end
 
 function Kit.refresh_prompts()
@@ -812,7 +812,7 @@ end
 -- Y: the focused row shows its kit's away twin or its kit; the choice is worn on accept. On the «C» tile the saved
 -- combination's sides are exchanged and worn at once (Accept there starts the steps).
 function Kit.toggle_away()
-  local handle = n3
+  local handle = Kit.focused
   if Kit.away_key_on() and Kit.on_lead() then
     return Kit.swap_combination()
   end
@@ -829,7 +829,7 @@ end
 
 -- X: the focused kit switches to or from its variant (kept per kit); the team wears it at once when it is its kit.
 function Kit.toggle_variant()
-  local base = Kit.variant_base(n3)
+  local base = Kit.variant_base(Kit.focused)
   if base == nil or not Kit.keys_on() then
     return
   end
@@ -839,7 +839,7 @@ function Kit.toggle_variant()
     Kit.play(Kit.SOUND_REFUSED)
     return
   end
-  if n3 == Kit.equipped_item() then
+  if Kit.focused == Kit.equipped_item() then
     local worn = Kit.worn_uniform()
     local dressed = Kit.dressed(Kit.plain(worn), false, wanted)
     if worn ~= 0 and dressed ~= worn and not VRFW.host.command(Kit.TEAM_UNIFORM, n4, 0, dressed) then
@@ -1334,13 +1334,13 @@ function Kit.declare_prompts()
       return false
     end
     Kit.prompts_shown = Kit.prompts_state()
-    away.text = Kit.shows_away(n3) and Kit.AWAY_TEXT or Kit.HOME_TEXT
+    away.text = Kit.shows_away(Kit.focused) and Kit.AWAY_TEXT or Kit.HOME_TEXT
     return true
   end
   local variant = { name = "BasicQOL.kit_variant_prompt", menu = "equip_uniform_menu_list",
     icon = VRFW.menu_keys.GLYPH_FUNC4, command = 1435897304, order = 2, text = 0 }
   function variant.when()
-    local key = Kit.keys_on() and Kit.variant_label(n3) or nil
+    local key = Kit.keys_on() and Kit.variant_label(Kit.focused) or nil
     if key == nil or key == "" then
       return false
     end

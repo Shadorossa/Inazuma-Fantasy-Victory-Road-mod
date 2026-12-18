@@ -50,13 +50,13 @@ local BUST_MOTION = "怒1L"
 local BUST_CHANGE_ARG = 9
 
 local PC = nil                    -- BasicQOL.power_counter (assets/lua/_all/power_counter.lua)
-local counters = nil              -- per plate: { value, chara, attacks, critical }
+local counters = nil              -- per plate: { value, chara, attacks, roll }
 local layout = nil                -- options.toml [config.duel_counter]; nil = the retail number place
 local busts = {}
 local bust_states = {}            -- per plate: what its bust setup did, for the log
 local plates_opened = 0
 local open_logged = false
-local tags = nil                  -- the «critical» tags of this opening
+local tags = nil                  -- the «critical» and «fumble» tags of this opening
 
 local logger
 local function Log(...)
@@ -75,9 +75,9 @@ local function NumberNodeX(i)
   return (centre - layout[PLATES[i].edge_key]) / layout.plate_scale
 end
 
--- The layout x where plate `i`'s content ends on the right of its total: the «critical» tag's right edge, or the total.
+-- The layout x where plate `i`'s content ends on the right of its total: its tag's right edge, or the total.
 local function TagEnd(i)
-  if counters[i].critical then
+  if counters[i].roll then
     return DigitsEnd(i) + layout.tag_gap + layout.tag_width * layout.tag_scale
   end
   return DigitsEnd(i)
@@ -128,15 +128,18 @@ local function ReadCounters()
   local function counter(power, label, move, chara)
     chara = tonumber(chara) or 0
     return { value = tonumber(power) or 0, chara = chara, attacks = LABEL_ATTACKS[label] == true,
-      critical = PC.Critical(chara, move) }
+      roll = PC.Roll(chara, move) }
   end
   counters = { counter(left_power, left_label, left_move, left_chara), counter(right_power, right_label, right_move, right_chara) }
   local tunables = VRFW.host.command(VRFW.commands.BASICQOL_DUEL_PLATE_LAYOUT)
   layout = type(tunables) == "table" and tunables or nil
-  local critical = { counters[1].value > 0 and counters[1].critical, counters[2].value > 0 and counters[2].critical }
-  if critical[1] or critical[2] then
+  local rolls = {}
+  for i, counter_of in ipairs(counters) do
+    rolls[i] = counter_of.value > 0 and counter_of.roll or nil
+  end
+  if rolls[1] or rolls[2] then
     local ends = layout ~= nil and { DigitsEnd(1) + PlateShift(1), DigitsEnd(2) + PlateShift(2) } or nil
-    tags = PC.NewTags(critical, layout, Log, ends)
+    tags = PC.NewTags(rolls, layout, Log, ends)
     PC.ShowTags(tags)
   end
 end

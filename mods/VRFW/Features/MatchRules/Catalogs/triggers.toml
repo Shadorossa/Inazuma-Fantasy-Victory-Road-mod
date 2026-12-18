@@ -322,7 +322,7 @@ id = "match:crit_check"
 number = 50
 actor = true
 move = true
-fired_by = "Battle.CommandEventBuild pre (0x14DA3C0), the same hook as event_build: the command of a special move (the game's own command types: profile Battle.MoveCommandTypes; never an aura command) that no rule refused, once per execution, for the player its scene shows (user and CPU), the rival = the battle's other side (the focus duel's other side, the command's other slot); its rules answer crit_chance / crit_cap / crit_mult, one roll decides, a hit multiplies that player's move_power of that move while the execution is open (until its command finishes; a shot: until the shot ends)"
+fired_by = "Battle.CommandEventBuild pre (0x14DA3C0), the same hook as event_build: the command of a special move (the game's own command types: profile Battle.MoveCommandTypes; never an aura command) that no rule refused, once per execution, for the player its scene shows (user and CPU), the rival = the battle's other side (the focus duel's other side, the command's other slot); its rules answer crit_* and fumble_*, the critical hit is rolled first and the fumble only when there is none, the result multiplies that player's move_power of that move while the execution is open (until its command finishes; a shot: until the shot ends)"
 
 [[VRFW.RuleTrigger]]
 id = "match:crit"
@@ -676,6 +676,17 @@ id = "crit_miss_mult"
 on = ["match:crit_check"]
 min = 0.0
 summary = "when the roll misses, the move's power × the product of the crit_miss_mults for that execution (0.5 = a move that is not critical has half its power)"
+
+[[VRFW.RuleEffect]]
+id = "fumble_chance"
+on = ["match:crit_check"]
+summary = "percentage points added to the chance that this execution is a fumble (negative lowers it), rolled only when it is not a critical hit; the sum is kept within 0..100"
+
+[[VRFW.RuleEffect]]
+id = "fumble_mult"
+on = ["match:crit_check"]
+min = 0.0
+summary = "on a fumble the move's power × the product of the fumble_mults for that execution (0.5 = half its power)"
 
 [[VRFW.RuleEffect]]
 id = "add_tension"

@@ -1,17 +1,17 @@
 type = "VRFW.Hissatsu"
 language = "none"
 
-# «Energía+», a generic passive (a general slot, «Equipo» category): the carrier's full PE bar + its value in % (the effect:
+# «Energía+», a generic passive (a general slot, «Equipo» category): the full PE bar of every player of the carrier's team + its value in % (the effect:
 # Features/Energy/Passives/energy_plus.toml). Always declared, so the cards and the stored choices that hold it stay
 # valid while the PE option «stamina_points» is off; its offer (the Passive.Config below) hides it then. Built like the
-# game's ps10112 («PP del equipo», category 5, buff icon 10) for the carrier alone (target 3); the timing 951 leaves the
+# game's ps10112 («PP del equipo», category 5, buff icon 10) for the whole team (target 4); the timing 951 leaves the
 # effect to the passive engine. Its ids are the CRC-32 of the keys.
 [[VRFW.HissatsuPassiveEffectDef]]
 id = "victoryroaddeluxe_energy_plus_effect"
 info = [5, 0, 0]
 entries = [
   ["EXEC_TIMING_DATA", 951],
-  ["TARGET_DATA", 3],
+  ["TARGET_DATA", 4],
   ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
   ["EFFECT_DATA_LIST_BEG", 1],
   ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
@@ -36,15 +36,15 @@ effects = [[0x96A4B32D, 4, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4D
 id = "victoryroaddeluxe_energy_plus_desc"
 kind = "noun"
 add = true
-es = "[CPASSIVE01]Energía+[C]\\nPE máximos [CPASSIVE01]+<VALUE> %[C]"
-en = "[CPASSIVE01]Energy+[C]\\nMax PE [CPASSIVE01]+<VALUE>%[C]"
-fr = "[CPASSIVE01]Énergie+[C]\\nPE max [CPASSIVE01]+<VALUE> %[C]"
-de = "[CPASSIVE01]Energie+[C]\\nMax. GP [CPASSIVE01]+<VALUE> %[C]"
-it = "[CPASSIVE01]Energia+[C]\\nPE massimi [CPASSIVE01]+<VALUE>%[C]"
-pt = "[CPASSIVE01]Energia+[C]\\nPE máximos [CPASSIVE01]+<VALUE>%[C]"
-ja = "[CPASSIVE01]エナジー＋[C]\\n[最大/さいだい]GP[CPASSIVE01]＋<VALUE>％[C]"
-zh_hans = "[CPASSIVE01]能量+[C]\\n最大GP[CPASSIVE01]+<VALUE>%[C]"
-zh_hant = "[CPASSIVE01]能量+[C]\\n最大GP[CPASSIVE01]+<VALUE>%[C]"
+es = "[CPASSIVE01]Energía+[C]\\nPE máximos del equipo [CPASSIVE01]+<VALUE> %[C]"
+en = "[CPASSIVE01]Energy+[C]\\nTeam Max PE [CPASSIVE01]+<VALUE>%[C]"
+fr = "[CPASSIVE01]Énergie+[C]\\nPE max de l'équipe [CPASSIVE01]+<VALUE> %[C]"
+de = "[CPASSIVE01]Energie+[C]\\nMax. GP des Teams [CPASSIVE01]+<VALUE> %[C]"
+it = "[CPASSIVE01]Energia+[C]\\nPE massimi della squadra [CPASSIVE01]+<VALUE>%[C]"
+pt = "[CPASSIVE01]Energia+[C]\\nPE máximos do time [CPASSIVE01]+<VALUE>%[C]"
+ja = "[CPASSIVE01]エナジー＋[C]\\nチームの[最大/さいだい]GP[CPASSIVE01]＋<VALUE>％[C]"
+zh_hans = "[CPASSIVE01]能量+[C]\\n全队最大GP[CPASSIVE01]+<VALUE>%[C]"
+zh_hant = "[CPASSIVE01]能量+[C]\\n全隊最大GP[CPASSIVE01]+<VALUE>%[C]"
 
 # the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text above,
 # 0x69888D2B, the CRC-32 of this id)
@@ -52,15 +52,15 @@ zh_hant = "[CPASSIVE01]能量+[C]\\n最大GP[CPASSIVE01]+<VALUE>%[C]"
 id = "victoryroaddeluxe_energy_plus_total"
 kind = "noun"
 add = true
-es = "PE máximos <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
-en = "Max PE <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
-fr = "PE max <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
-de = "Max. GP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
-it = "PE massimi <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
-pt = "PE máximos <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
-ja = "[最大/さいだい]GP<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
-zh_hans = "最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
-zh_hant = "最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+es = "PE máximos del equipo <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Team Max PE <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "PE max de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Max. GP des Teams <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "PE massimi della squadra <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "PE máximos do time <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "チームの[最大/さいだい]GP<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "全队最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "全隊最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
 
 [[VRFW.HissatsuPassive.embed]]
 type = "VRFW.Passive.Config"

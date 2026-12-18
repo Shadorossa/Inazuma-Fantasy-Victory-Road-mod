@@ -1,5 +1,5 @@
 type = "VRFW.Character.StatUse"
-# What luck does in a match (Scripts/stat_effects.lua), shown under Suerte (docs/framework/stat-uses.md): the keeper's
+# What luck and Control do in a match (Scripts/stat_effects.lua), shown under each stat (docs/framework/stat-uses.md). Luck: the keeper's
 # critical catch rate and a special move's critical chance, each `per_luck` percent per point of [config.stat_effects].
 
 [[add]]
@@ -23,3 +23,15 @@ amount = "vrfw_stat_use_percent_amount"
 icon = "icon_sp_area01"
 colour = "#FF6B5A"
 order = 80
+
+# Control: fewer fumbles of the special moves. How much depends on the move's difficulty, so the line says it in words.
+[[add]]
+id = "control_move_success"
+stat = "control"
+name = "VictoryRoadDeluxe.StatUseMoveSuccess"
+per_point = 1
+rule = "vrfw_stat_use_percent_rule"
+amount = "VictoryRoadDeluxe.StatUseMoveSuccessAmount"
+icon = "icon_sp_area01"
+colour = "#4DA6FF"
+order = 90

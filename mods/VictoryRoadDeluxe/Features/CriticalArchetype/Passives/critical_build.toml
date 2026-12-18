@@ -1,15 +1,12 @@
 type = "VRFW.Passive"
 read_order = "Critical"
 # The «Crítico» archetype passives, carried by the game's build 0 passives (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).
+# The archetype's new ones are in Content/Characters/Passives/Archetype/Critical/critical.toml.
 # «Lance crítico» (ps10052 / ps10053) is declared in critical_talents.toml. The two per-rank passives (ps10056 / ps10057,
 # ps10113) are terms of the team's charge: options.toml [config.critical] power_per_rank, keeper_per_rank.
 
 [[VRFW.PassiveCap]]
 id = "critical_team_rate"
-max_percent = 30
-
-[[VRFW.PassiveCap]]
-id = "critical_break_through"
 max_percent = 30
 
 # ps10054 / ps10055: while level or behind, the team's critical chance × 1.06 per carrier (at most × 1.30)
@@ -24,19 +21,3 @@ caps = ["critical_team_rate"]
 id = "Critical_Tension"
 effects = { tension = "+3.6", on = "VR.Event.Critical" }
 carried_by = ["ps10058", "ps10059"]
-
-# the new team passive: a critical shot of his team keeps 15 % more power after it beats a block (at most 30 %)
-[[add]]
-id = "Critical_Break_Through"
-# (the beaten blocker is the one the passive looks at, so the critical shot is his opponent's)
-effects = { through_power = "+15%", if = { opponent = { critical = true } } }
-carried_by = ["victoryroaddeluxe_critical_break_through"]
-caps = ["critical_break_through"]
-
-[[add.embed]]
-type = "VRFW.Passive.Config"
-
-# offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
-[[add.embed.VRFW.Passive.ConfigPassive]]
-passive = "victoryroaddeluxe_critical_break_through"
-holders = ["player"]

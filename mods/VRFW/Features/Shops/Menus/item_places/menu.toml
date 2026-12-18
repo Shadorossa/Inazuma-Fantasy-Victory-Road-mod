@@ -1,0 +1,32 @@
+type = "VRFW.Menu"
+
+# The window «Where to get it» vrfw_item_places_menu (its script beside this file; docs/framework/shop-locks.md): the
+# matches, chests and rank rewards that give an item, over the shop. A list screen (preset VRFW.list_screen): plates are
+# cmn01_10 quads (vrfw_pc_plate), every text line a save list item (save01_02_list_item). The pools hold what
+# [config.item_places] can draw at once: the shade, the two boxes, the scroll bar and the crest; a plate, a tag and a lock per
+# row (rows_shown), a title and a lock per difficulty, and a line, a highlight, a tile, an icon and a tick per tile of
+# the way (way_tiles); the texts of the title, of each row (tag, name) and of the detail.
+
+[[VRFW.MenuScreen]]
+name = "vrfw_item_places_menu"
+preset = "VRFW.list_screen"
+script = "vrfw_item_places_menu.lua"
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "vrfw_item_places_plate", object = "vrfw_pc_plate", count = 72 },
+    { layer = "vrfw_item_places_text", object = "save01_02_list_item", count = 30 },
+]
+# Up / Down move the focus (CMD_FUNCTION VRFW.item_places_up / _down), Accept, Back and right click close.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.item_places_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.item_places_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+# the plain shapes and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]

@@ -1,5 +1,6 @@
 -- vrfw: memory_kb = 32768
--- What luck does in a match: a keeper's critical catch rate and a special move's critical chance (options.toml [config.stat_effects]).
+-- What luck and Control do in a match: luck, a keeper's critical catch rate and a special move's critical chance (options.toml
+-- [config.stat_effects]); Control, the chance that a special move succeeds ([config.fumble]).
 
 local Rules = require "lib/training_rules"
 local Player = require "lib/training_player"
@@ -19,6 +20,8 @@ local CATCH_GLOBAL = "Shot.CriticalCatchPercent"
 local SETTINGS = nil       -- the config values, read once (false when one is missing or out of range)
 local LUCK = {}            -- character handle -> luck, this match
 local LUCK_UNREAD = {}     -- actor handle -> true once his failed reading was logged, this match
+local LEVEL_SHARE = {}     -- character handle -> the share of the top level's stats he has at his level, this match
+local FUMBLE_LOGGED = {}   -- actor handle:move -> true once its fumble numbers were logged, this match
 
 -- the config values: the script name, the config key and the lowest value it takes (the luck cap of the critical
 -- chance is [config.critical]'s, beside the chance's base, multiplier and overall cap)
@@ -111,7 +114,7 @@ local function write_catch_base(s)
 end
 
 VRFW.on("match:start", function()
-  LUCK, LUCK_UNREAD = {}, {}
+  LUCK, LUCK_UNREAD, LEVEL_SHARE, FUMBLE_LOGGED = {}, {}, {}, {}
   local s = settings()
   if s then write_catch_base(s) end
   return nil
@@ -133,6 +136,81 @@ VRFW.on("match:crit_check", function(ev)
   if not s or not a or not a.handle then return nil end
   return { crit_chance = math.max(0, math.min(s.crit_luck_cap, luck_of(a.handle) * s.crit_per_luck)) }
 end)
+
+-- the types of [config.fumble]'s values
+local FUMBLE_TYPES = { multiplier = "number", same_element_percent = "number", curve = "table" }
+
+-- [config.fumble] with its curve handed to the difficulty service, or nil and no move fumbles (logged)
+local function read_fumble()
+  local c, problems = VRFW.settings.section("fumble", FUMBLE_TYPES)
+  if c == nil then
+    for _, why in ipairs(problems) do warn(why .. ": no move fumbles") end
+    return nil
+  end
+  local set, why = VRFW.technique_difficulty.set_curve(c.curve)
+  if not set then
+    warn("[config.fumble] curve: " .. tostring(why) .. ": no move fumbles")
+    return nil
+  end
+  return c
+end
+
+local FUMBLE = read_fumble()
+-- the growth of a player without own stats (the avatar), as the training's free points
+local PLAIN_GROWTH = VRFW.config("training.freedom.growth")
+
+-- the share of the top level's stats the character of match actor `handle` has at his level, or nil when he is not read
+local function level_share(handle)
+  local chara = actor_character(handle)
+  if LEVEL_SHARE[chara] == nil then
+    local p = chara ~= 0 and Player.read(chara) or nil
+    local own = p and VRFW.character.stats.card(p.card)
+    LEVEL_SHARE[chara] = p and VRFW.character.stats.level_factor(p.level, own and own.growth or PLAIN_GROWTH) or false
+  end
+  return LEVEL_SHARE[chara] or nil
+end
+
+-- writes one line per player and move a match with what his fumble chance came from
+local function log_fumble(write, handle, move, text)
+  local key = handle .. ":" .. move
+  if FUMBLE_LOGGED[key] then return end
+  FUMBLE_LOGGED[key] = true
+  write(string.format("fumble of actor %s, move %s: %s", hex(handle), hex(move), text))
+end
+
+-- The chance in percent that `ev`'s move fails: what his Control of this moment (training, equipment and passives
+-- included) lacks of the move's difficulty at his level, less the points of a shared element; nil = nothing says it.
+local function fumble_percent(ev)
+  local a = ev.actor
+  if not a or not a.handle or not ev.skill then return nil end
+  local handle, move = unsigned(a.handle), unsigned(ev.skill)
+  local difficulty = VRFW.technique_difficulty.of(move)
+  if not difficulty then
+    log_fumble(warn, handle, move, "the move has no difficulty: it never fumbles")
+    return nil
+  end
+  if difficulty <= 0 then return nil end
+  local control, share = VRFW.match.stat(handle, "control"), level_share(handle)
+  if not control or not share then
+    log_fumble(warn, handle, move, string.format("not read (Control %s, level share %s): it does not fumble", tostring(control), tostring(share)))
+    return nil
+  end
+  local success = 100 * control / (difficulty * share)
+  if a.element ~= nil and a.element == ev.move_element then success = success + FUMBLE.same_element_percent end
+  local percent = math.max(0, 100 - success)
+  log_fumble(info, handle, move, string.format("Control %.0f of %.0f (difficulty %d x level share %.2f) = %.1f %%",
+    control, difficulty * share, difficulty, share, percent))
+  return percent
+end
+
+-- A special move that is not critical may fail (the engine rolls the critical hit first).
+if FUMBLE then
+  VRFW.on("match:crit_check", function(ev)
+    local percent = fumble_percent(ev)
+    if not percent then return nil end
+    return { fumble_chance = percent, fumble_mult = FUMBLE.multiplier }
+  end)
+end
 
 -- the own stats of every card, read here at load (kept between starts by VRFW.character.stats) so that the first catch or
 -- critical check of a match does not build them inside a frame

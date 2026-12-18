@@ -1,4 +1,6 @@
--- VRFW › locked shop rows, menu side: the row greyed with what unlocks it as its name, and Accept refused with a notice.
+-- VRFW › locked shop rows, menu side: the row greyed with what unlocks it as its name, and Accept refused: a row locked
+-- until its item is earned opens the window of the places that give it (VRFW.item_places), any other one, or an item with
+-- no known place, a notice.
 -- The detail card, the preview and the kit models stay as the game shows them, so a locked row shows what it is
 -- (owner 2026-12-14); only buying is refused.
 if VRFW.host ~= nil then
@@ -20,6 +22,7 @@ if VRFW.host ~= nil then
     MESSAGE_WAIT = VRFW.commands.MESSAGE_BUTTONS,
   }
   local SE_CANNOT = 2086672038  -- sy0003
+  local KIND_ROW_LOCK = 5       -- a row lock ([[VRFW.Shop.RowLock]]): locked until its item is earned
   local LIST = 3747827324       -- shop01_02_list_item
   local LIST_BASE = 2569990914  -- shop01_01_list_base
   -- a list row's plate (_list_base_m01_on: its left edge from the row's origin, its size) and the list's part of the
@@ -202,9 +205,29 @@ if VRFW.host ~= nil then
     end
   end)
 
+  -- the window of the places that give an item, while it is up (a coroutine stepped with the menu)
+  local window = nil
+
+  -- Opens that window for the focused row's item; false when no place is known to give it.
+  local function open_places()
+    local ok, item = pcall(GetShopListItemInfo, 0)
+    if not ok or type(item) ~= "number" or (VRFW.item_places.find(item) or 0) == 0 then return false end
+    window = coroutine.create(VRFW.item_places.show)
+    return true
+  end
+
+  on("Step", "before", function()
+    if window == nil then return end
+    local ok, why = coroutine.resume(window)
+    if not ok then Log("the window of the item's places failed:", tostring(why)) end
+    if coroutine.status(window) == "dead" then window = nil end
+  end)
+
   on("OnEnter", "around", function(nxt, a1, a2)
+    if window ~= nil then return 1 end
     if a1 == LIST_BASE then
       local locked, kind, pa, pb = SL.focus_info()
+      if locked and kind == KIND_ROW_LOCK and open_places() then return 1 end
       if locked then
         VRFW.host.command(CMD.PLAY_SE, SE_CANNOT)
         local phrase = SL.phrase(kind, pa, pb)

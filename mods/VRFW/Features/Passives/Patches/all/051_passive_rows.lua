@@ -31,6 +31,16 @@ if VRFW.passive_rows == nil then
     return type(kind) == "number" and kind or 0
   end
 
+  --- Advanced: True when passive row `row` (0-4) of character `handle` is closed: the plate shows its lock (false for no
+  --- handle). Call: in a handler.
+  function P.locked(handle, row)
+    if type(handle) ~= "number" or handle == 0 then
+      return false
+    end
+    local _, _, locked = VRFW.host.command(VRFW.commands.VRFW_PASSIVE_CONFIG_SLOT, handle, row)
+    return locked == true
+  end
+
   --- Advanced: True when passive row `row` of character `handle` is an archetype slot. Call: in a handler.
   function P.archetype(handle, row)
     return P.kind(handle, row) == P.KIND_ARCHETYPE

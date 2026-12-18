@@ -60,4 +60,23 @@ function M.level_of(row)
   return LEVEL_OF[row]
 end
 
+local AT_CONTEXT = nil
+
+--- Advanced: Whether difficulty row `difficulty` exists in context `context` (`route`, `gate`, `chain`, `free_match`): some enabled row declares it there, as the menus' VRFW.match_difficulty.exists answers. Call: at load or in a handler.
+function M.exists(context, difficulty)
+  if AT_CONTEXT == nil then
+    AT_CONTEXT = {}
+    for _, m in pairs(M.rows()) do
+      local row = tonumber(m.Difficulty)
+      if row and m.Enabled ~= false then
+        for _, name in ipairs(type(m.Contexts) == "table" and m.Contexts or {}) do
+          AT_CONTEXT[name] = AT_CONTEXT[name] or {}
+          AT_CONTEXT[name][math.floor(row)] = true
+        end
+      end
+    end
+  end
+  return AT_CONTEXT[context] ~= nil and AT_CONTEXT[context][math.floor(tonumber(difficulty) or -1)] == true
+end
+
 return M

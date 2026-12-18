@@ -90,9 +90,12 @@ function version_rows()
 end
 end
 
--- the passives player `chara` carries: { [id] = the version he holds }, under the version's own id and under its rarity
--- row's id, so a carried_by / CarriesPassive name matches every rarity version of that passive
-local function carried_of_chara(chara)
+-- which copy of a character's passives Passive.TeamPassiveId reads in a match: a player's, or one of the staff's
+K.PLAYER_COPY, K.STAFF_COPY = 1, 0
+
+-- the passives character `chara` carries in copy `copy`: { [id] = the version he holds }, under the version's own id and
+-- under its rarity row's id, so a carried_by / CarriesPassive name matches every rarity version of that passive
+local function carried_of_chara(chara, copy)
   if not chara or chara == 0 then return {} end
   local ok_rec, rec = pcall(VRFW.character.record, chara)
   if not ok_rec or not rec then return {} end
@@ -103,7 +106,7 @@ local function carried_of_chara(chara)
   local rarity = rec.rarity or 0
   local out = {}
   for k = 0, (slots_off() and 0 or K.N_SLOTS) - 1 do
-    local id, unlocked = PassivesLib.slot_passive(chara, k, 1)
+    local id, unlocked = PassivesLib.slot_passive(chara, k, copy)
     if unlocked and id ~= 0 then
       local v = id
       VRFW.memory.write("u32", BUF_VERSION, id)
@@ -120,7 +123,7 @@ local function carried_of_chara(chara)
       if row then out[row] = v end
     end
   end
-  local own = PassivesLib.own_passive(chara, K.SIGNATURE_ID_ONLY)
+  local own = copy == K.PLAYER_COPY and PassivesLib.own_passive(chara, K.SIGNATURE_ID_ONLY) or 0
   if own ~= 0 then out[own] = own end
   return out
 end
@@ -314,12 +317,17 @@ end
 
 local ANY_CARRIED = false
 local CARRIABLE = {}
+K.OF_STAFF = {}      -- the passives a coach or a manager carries for his players (`staff`), by key
 for _, p in pairs(DATA.passives) do
-  if #p.carried_by > 0 then
+  if p.staff then
+    K.OF_STAFF[#K.OF_STAFF + 1] = p
+  elseif #p.carried_by > 0 then
     ANY_CARRIED = true
     CARRIABLE[#CARRIABLE + 1] = p
   end
 end
+
+table.sort(K.OF_STAFF, function(a, b) return a.key < b.key end)
 
 local PLAYERS, PLAYERS_AT, CARRIED = nil, -1e12, {}
 local BY_HANDLE = {}          -- [handle] = his entry of PLAYERS
@@ -420,7 +428,7 @@ local function chara_static(chara)
   local s = CHARA_STATIC[chara]
   if s then return s end
   local lvl, player_lv = passive_level(chara)
-  s = { carried = ANY_CARRIED and carried_of_chara(chara) or nil, level = lvl, player_level = player_lv,
+  s = { carried = ANY_CARRIED and carried_of_chara(chara, K.PLAYER_COPY) or nil, level = lvl, player_level = player_lv,
     worn = #DATA.worn > 0 and worn_of(chara) or nil }
   CHARA_STATIC[chara] = s
   return s
@@ -593,6 +601,43 @@ function CS.archetype_of(team, number)
   return nil
 end
 
+-- what the coach and the managers of team `team` give its players: { once, each (passives), count = { [passive key] = how
+-- many of them carry it } }. Their slots are read once, with the match's first player list, and again only after
+-- forget_characters; a team with no staff there yet is asked again with the next player list (forget_players).
+CS.staff = {}
+function CS.staff_of(team)
+  local known = CS.staff[team]
+  if known then return known end
+  local out = { once = {}, each = {}, count = {} }
+  CS.staff[team] = out
+  if #K.OF_STAFF == 0 then return out end
+  local ok, charas = pcall(VRFW.call_script, "Archetype.staff", team)
+  if not ok then
+    warn(string.format("the staff of team %d was not read: %s", team, tostring(charas)))
+    charas = K.NONE
+  end
+  out.missing = #charas == 0
+  for _, chara in ipairs(charas) do
+    local carried = carried_of_chara(chara, K.STAFF_COPY)
+    for _, p in ipairs(K.OF_STAFF) do
+      for _, id in ipairs(p.carried_by) do
+        if carried[id] then
+          if not out.count[p.key] then
+            local list = p.staff == "each" and out.each or out.once
+            list[#list + 1] = p
+          end
+          out.count[p.key] = (out.count[p.key] or 0) + 1
+          break
+        end
+      end
+    end
+  end
+  if #out.once + #out.each > 0 then
+    info(string.format("team %d: its staff gives %d passive(s) to the team and %d to each player on the pitch", team, #out.once, #out.each))
+  end
+  return out
+end
+
 -- every player on the pitch and every carrying bench player: { handle, team, side, element (word), position (number),
 -- card, chara, passives, bench, share }
 local function players()
@@ -628,7 +673,7 @@ local function players()
   end
   local off_mode = slots_off()
   local out, pitch, benched = {}, {}, {}
-  local archetype_held = {}
+  local team_held = {}
   local squad = CS.bench_share > 0 and CS.squad_handles() or K.NONE
   CARRIED = {}
   local actors = Actors.list()
@@ -703,12 +748,18 @@ local function players()
             end
           end
         end
-        -- the passives of his team's archetypes: the first player of each team on the pitch holds them for it
-        if not bench and #DATA.of_archetype > 0 and not archetype_held[a.team] then
-          archetype_held[a.team] = true
-          for _, p in ipairs(DATA.of_archetype) do
-            local has_it = CS.archetype_of(a.team, p.archetype)
-            if has_it and has_it.gives then base[#base + 1] = p end
+        if not bench then
+          local staff = CS.staff_of(a.team)
+          entry.staff = staff.count
+          for _, p in ipairs(staff.each) do base[#base + 1] = p end
+          -- what the team has once, of its archetypes and its staff: its first player on the pitch holds it for it
+          if not team_held[a.team] then
+            team_held[a.team] = true
+            for _, p in ipairs(DATA.of_archetype) do
+              local has_it = CS.archetype_of(a.team, p.archetype)
+              if has_it and has_it.gives then base[#base + 1] = p end
+            end
+            for _, p in ipairs(staff.once) do base[#base + 1] = p end
           end
         end
         local t_dynamic = clock()
@@ -1362,7 +1413,7 @@ do
     if not chara or chara == 0 then return 0 end
     local ids = {}
     for k = 0, (slots_off() and 0 or K.N_SLOTS) - 1 do
-      local id, unlocked = PassivesLib.slot_passive(chara, k, 1)
+      local id, unlocked = PassivesLib.slot_passive(chara, k, K.PLAYER_COPY)
       if unlocked and id ~= 0 then ids[#ids + 1] = id end
     end
     local own = PassivesLib.own_passive(chara, K.SIGNATURE_ID_ONLY)
@@ -1505,6 +1556,7 @@ do
 
   -- the side of a declared passive: a block without `target` names its own `scope`, any other effect its `target` word
   local function declared_side(p)
+    if p.staff then return SIDE_TEAM end
     local words = side_words("targets")
     local sides = {}
     for _, b in ipairs(p.effects) do
@@ -1902,6 +1954,11 @@ function CS.all_conditions(p)
   return all
 end
 
+-- whose the limits of passive `p` are: the carrier's, or the team's when its first player holds it for it
+function CS.limits_of(h, p)
+  return (p.staff == "team" or p.archetype) and "team " .. tostring(h.team) or h.handle
+end
+
 -- a counted trigger of a passive with a Limit block: its time and counts
 function CS.note_limit(h, p, ev)
   if p.has_limit == nil then
@@ -1911,10 +1968,11 @@ function CS.note_limit(h, p, ev)
     end
   end
   if not p.has_limit then return end
-  local by_h = CS.limits[h.handle]
+  local of = CS.limits_of(h, p)
+  local by_h = CS.limits[of]
   if by_h == nil then
     by_h = {}
-    CS.limits[h.handle] = by_h
+    CS.limits[of] = by_h
   end
   local half = current_half(ev)
   local l = by_h[p.key]
@@ -2654,7 +2712,8 @@ local CONDITIONS = {
   end,
   Limit = function(v, h, ev, _, counting, p)
     if not counting or not p then return true end
-    local l = CS.limits[h.handle] and CS.limits[h.handle][p.key]
+    local by_h = CS.limits[CS.limits_of(h, p)]
+    local l = by_h and by_h[p.key]
     if not l then return true end
     if v.cooldown_s > 0 and VRFW.now_ms() - l.at < v.cooldown_s * 1000 then return false end
     if v.per_match > 0 and l.n >= v.per_match then return false end
@@ -2827,13 +2886,25 @@ function CS.compare_counters()
         if b.type == "EventCount" then counts[#counts + 1] = { block = b.key, n = CS.event_count(e, b) } end
       end
       if #p.triggers > 0 or #counts > 0 then
-        local l = CS.limits[e.handle] and CS.limits[e.handle][p.key]
+        local by_h = CS.limits[CS.limits_of(e, p)]
+        local l = by_h and by_h[p.key]
         rows[#rows + 1] = { handle = e.handle, passive = p.key, stacks = stacks(e, p, nil), counts = counts,
           limit = l and l.n or nil, limit_half = l and (l.half == current_half(nil) and l.n_half or 0) or nil }
       end
     end
   end
   if #rows > 0 then CS.rust_counters("compare_counters", rows) end
+end
+
+-- how much of its amounts passive `p` gives from carrier `h`: a carrier on the bench his share of it, exact; a passive of a
+-- team's archetype the share of that archetype; one of the staff as many times as they carry it (once when it does not add
+-- up, and for a rule of the match, which counts once per passive)
+function CS.share_of(h, p, b)
+  local share = h.share or 1
+  local has_it = p.archetype and CS.archetype_of(h.team, p.archetype)
+  if has_it then share = share * (has_it.share or 1) end
+  if p.staff and not p.unique_group and b.meta.apply ~= "team_rule" then share = share * (h.staff[p.key] or 1) end
+  return share
 end
 
 local function amount(b, n, h, p)
@@ -2844,9 +2915,7 @@ local function amount(b, n, h, p)
     v = per[math.min(math.max(lv, 1), #per)] or v
   end
   if p and p.game_value then v = v * CS.game_factor(p, h) end
-  -- (a carrier on the bench: his share of it, exact; a passive of a team's archetype: the share of that archetype)
-  local has_it = p and p.archetype and h and CS.archetype_of(h.team, p.archetype)
-  return v * n * (h and h.share or 1) * (has_it and has_it.share or 1)
+  return v * n * (h and p and CS.share_of(h, p, b) or 1)
 end
 
 -- game_value passives: the value of the game passive that carries the passive for player `h` (the first of its
@@ -2883,9 +2952,9 @@ K.AT_ONCE = {
     local team = tension_team(b, h)
     if team then VRFW.add_tension(amount(b, 1, h, p), team) end
   end,
-  tension_max = function(_, b, h, _)
+  tension_max = function(_, b, h, _, p)
     local team = tension_team(b, h)
-    if team then VRFW.add_tension_max(b.v.units * (h.share or 1), team, b.v.ceiling) end
+    if team then VRFW.add_tension_max(b.v.units * CS.share_of(h, p, b), team, b.v.ceiling) end
   end,
   -- a percent of the starting maximum: each carrier's share adds (team cap = start x (1 + sum)), never compounds
   tension_max_percent = function(_, b, h, _, p)
@@ -2952,21 +3021,24 @@ K.AT_ONCE = {
     if res then
       pcall(VRFW.resource.add, res, h.handle, amount(b, 1, h, p), false, h.summon)
     else
-      add_summon_time(h, b.v.no_pool_seconds * (h.share or 1))
+      add_summon_time(h, b.v.no_pool_seconds * CS.share_of(h, p, b))
     end
   end,
-  summon_time = function(_, b, h)
-    if not pool_of(h) then add_summon_time(h, b.v.seconds * (h.share or 1)) end
+  summon_time = function(_, b, h, _, p)
+    if not pool_of(h) then add_summon_time(h, b.v.seconds * CS.share_of(h, p, b)) end
   end,
-  -- a share of the tension the event's player paid for the event's move (CS.note_tension_paid), once per payment
+  -- a share of the tension the event's player paid for the event's move (CS.note_tension_paid): each passive once per
+  -- payment, all of them never more than what he paid
   tension_refund = function(_, b, h, who, p, ev)
     local hdl = who and u32(who.handle)
     local paid = hdl and CS.tension_paid[hdl]
     if not paid or not ev or ev.skill == nil or paid.skill ~= u32(ev.skill) then return end
-    CS.tension_paid[hdl] = nil
+    if paid.by[p.key] then return end
+    paid.by[p.key] = true
     local team = tension_team(b, h)
-    local units = paid.cost * amount(b, 1, h, p) / 100
+    local units = math.min(paid.cost * amount(b, 1, h, p) / 100, paid.cost - paid.given)
     if team and units > 0 then
+      paid.given = paid.given + units
       VRFW.add_tension(units, team)
       info(string.format("actor 0x%X: %s gives back %.1f of the %d tension paid for 0x%08X", hdl, p.key, units, paid.cost, paid.skill))
     end
@@ -2978,7 +3050,7 @@ CS.tension_paid = {}
 function CS.note_tension_paid(ev)
   if ev.arg ~= "skill" or not ev.actor or ev.skill == nil then return end
   local cost = tonumber(ev.cost) or 0
-  if cost > 0 then CS.tension_paid[u32(ev.actor.handle)] = { skill = u32(ev.skill), cost = cost } end
+  if cost > 0 then CS.tension_paid[u32(ev.actor.handle)] = { skill = u32(ev.skill), cost = cost, given = 0, by = {} } end
 end
 
 local LAST_SHOT = nil
@@ -3909,8 +3981,9 @@ function CS.team_rules_tick(m)
               local team = e.v.team == "carrier_opponent" and 1 - h.team or h.team
               local k = e.v.rule .. "|" .. team
               local w = want[k] or { rule = e.v.rule, team = team, value = 0, by = {} }
-              local before, now = w.by[e] or 0, amount(e, lvl, h, p)
-              if math.abs(now) > math.abs(before) then w.value, w.by[e] = w.value + now - before, now end
+              local of = p.key .. "|" .. e.key
+              local before, now = w.by[of] or 0, amount(e, lvl, h, p)
+              if math.abs(now) > math.abs(before) then w.value, w.by[of] = w.value + now - before, now end
               want[k] = w
             end
           end
@@ -4066,13 +4139,16 @@ K.AURA_COMMAND = tonumber(DATA.refresh.aura_command)
 local STATE_SEEN = nil
 local function forget_players()
   PLAYERS, CS.archetypes, DIRTY = nil, nil, true
+  for team, staff in pairs(CS.staff) do
+    if staff.missing then CS.staff[team] = nil end
+  end
   CS.rewrite_resources()
   -- (and the retail effects: the sink may have dropped the set at the match's start)
   CS.game_effect_sent.sig = nil
 end
 -- a form change or a refresh signal: the characters' records, slots and equipment are read again as well
 local function forget_characters()
-  CHARA_STATIC = {}
+  CHARA_STATIC, CS.staff = {}, {}
   forget_players()
 end
 -- a form change of one player: only his character's record, slots and equipment are read again (the character he had
@@ -4377,6 +4453,7 @@ VRFW.on("match:start", function()
   SET_PIECE, STATE_SEEN, DYNAMIC_STALE, NEXT_EXPIRY = nil, nil, false, math.huge
   CS.resource_written = CS.no_resource_written()
   CHARA_STATIC, BY_HANDLE, DYNAMIC_FORCE, WALLS_SENT = {}, {}, false, false
+  CS.archetypes, CS.staff, CS.tension_paid = nil, {}, {}
   ANSWER_CACHE, ANSWER_EPOCH, DYNAMIC_AT = {}, ANSWER_EPOCH + 1, -1e12
   WARM = nil
   CS.counts, CS.limits, CS.aura_bits, CS.clock_prev, CS.half.half = {}, {}, {}, nil, nil

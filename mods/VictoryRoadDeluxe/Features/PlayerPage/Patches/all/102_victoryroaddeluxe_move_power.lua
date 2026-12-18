@@ -6,6 +6,7 @@
 -- A move with a chosen technique power (the skill board's L2, CMND_VICTORYROADDELUXE_HISSATSU_POWER) counts with that
 -- power, grown by his level and the last grade, instead of the game's, and the move detail card shows the number itself
 -- as the tension cost, as the match plays it; without one, the card shows the tension cost of the grade he has it at.
+-- His kick + control there also count for the barrier damage of his shots (VRFW.technique_look_hooks.set_shooter_stats).
 -- Asked once per row fill, never per frame. Wrappers only; no engine call at load.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.move_power == nil then
@@ -15,7 +16,7 @@ if VictoryRoadDeluxe.move_power == nil then
     POWER_FIELD = 6,                       -- CMND_GET_SOCCER_SKILL_INFO (move, 6[, chara, grade]) -> known, power
     COST_FIELD = 11,                       -- the move's tension cost
     CHOSEN = C.VICTORYROADDELUXE_HISSATSU_POWER,  -- (chara, move) -> 0 = ok, the chosen power (0 = none), at its last grade, …, 6th: grown
-    VALUES = C.VICTORYROADDELUXE_MOVE_VALUES,     -- (move, chara) -> recast, tension cost at his grade
+    VALUES = C.VICTORYROADDELUXE_MOVE_VALUES,     -- (move, chara) -> recast, tension cost at his grade with the power he chose
     CATEGORY_FIELD = 9,
     BLOCK_CATEGORY = 3,                    -- the skill table category of block moves
     SHOT_BLOCK_BIT = 16,                   -- skillEffectBitFlag: a block move that blocks shots (VRFW.move_badges.game_badge)
@@ -125,8 +126,7 @@ if VictoryRoadDeluxe.move_power == nil then
     if type(move) ~= "number" or type(chara) ~= "number" or chara == 0 then
       return nil
     end
-    local chosen = MP.chosen(move, chara)
-    return chosen or tonumber((select(2, VRFW.host.command(MP.VALUES, move, chara))))
+    return tonumber((select(2, VRFW.host.command(MP.VALUES, move, chara))))
   end
 
   -- The move detail card (move, chara, ...) with his own power and tension cost.
@@ -145,6 +145,17 @@ if VictoryRoadDeluxe.move_power == nil then
       end }, with_power, move, chara, ...)
     end
   end
+
+  -- his kick + control as every match starts them (the first two stats); nil when they are not read
+  VRFW.technique_look_hooks.set_shooter_stats(function(chara)
+    local page = VictoryRoadDeluxe.page
+    local ok, stats = pcall(function() return page.match_stats(chara, page.carried_moves(chara)) end)
+    if not ok then
+      note("shooter stats", stats)
+      return nil
+    end
+    return (stats[1] or 0) + (stats[2] or 0)
+  end)
 
   -- the move row's power number (personal_plate_inc SetupSkillItemPowerPrim: every move list, the skill board, the
   -- VRFW move plates) and the move detail card (SetupPersonalPlateSkillDetailInfo)

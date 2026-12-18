@@ -8,16 +8,16 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
   local C, Exists, Opened, Ready, Cmd = E.C, E.Exists, E.Opened, E.Ready, E.Cmd
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
 
-  -- The chart's ink with a served theme: the theme's [chart_numbers] ink colour (0..1), nil without a theme (the game's
-  -- own dark blue labels and numbers stay). Asked once per menu script: the served theme is the one this menu opened
-  -- with (G.inkRgb, false = no theme); every chart fill and item card row asked it again before.
+  -- The chart's ink (0..1): the theme's [chart_numbers] ink colour, without a theme the game's dark blue of the labels
+  -- (set on the numbers too: back from the dark theme, the number styles loaded at the start keep its light colour until
+  -- the next start). Asked once each time ATRIBUTOS comes up (G.apply drops G.inkRgb), not at every chart fill.
   function G.chart_ink_rgb()
     if G.inkRgb == nil then
       local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, G.CHART_NUMBERS.ink)
       local ok = type(r) == "number" and type(g) == "number" and type(b) == "number"
-      G.inkRgb = ok and {r / 255, g / 255, b / 255} or false
+      G.inkRgb = ok and {r / 255, g / 255, b / 255} or G.CHART_NUMBERS.label_colour
     end
-    return G.inkRgb or nil
+    return G.inkRgb
   end
 
   -- True when this host shows the chart now: the paged plate shows it only on ATRIBUTOS (G.apply inks it when that page
@@ -31,7 +31,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
   -- where the chart is hidden: those fills get no ink (owner log 2026-12-03, 16 colour commands a fill).
   function G.chart_ink()
     local ink = G.chart_ink_rgb()
-    if ink == nil or not G.chart_on_page() then
+    if not G.chart_on_page() then
       return
     end
     local N = G.CHART_NUMBERS
@@ -152,7 +152,7 @@ function VictoryRoadDeluxe.player_page_part_host_chart(E)
       Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, N.luck, style, true)
     end
     if label then
-      local c = G.chart_ink_rgb() or N.label_colour
+      local c = G.chart_ink_rgb()
       VRFW.host.menu_command(VRFW.commands.MATERIAL_COLOR, G.EXTRA, 0, N.label_group, c[1], c[2], c[3])
     end
   end

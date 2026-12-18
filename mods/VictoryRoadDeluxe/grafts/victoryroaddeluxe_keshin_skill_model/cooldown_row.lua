@@ -10,6 +10,8 @@
 -- first grade, barrier_look: glyph, colour, size, gaps), on its own copy ([panel.cooldown] barrier_layer, the same
 -- nodes), its number `gap` units left of the clock's ink, or where the clock would be without a recast. The card's
 -- pill keeps the game's word here (barrier_drawn_here). Nothing for a move that is no shot or while the barrier is off.
+-- Left of both, how hard the move is («Dif. 120», VRFW.technique_looks.difficulty_text), a plain text in the label's
+-- orange on a third copy ([panel.cooldown] difficulty_layer); nothing for a move without a difficulty.
 -- One copy of the box's card (layer [panel.cooldown] layer, Keshin/Menus/cooldown_row.toml) on the cards' anchor,
 -- showing two text nodes and no plate, at the plain card's centre and scale, so its text lands in the card's own px:
 -- the number right-aligned (an `rc` style) `gap` px left of the label's ink, the glyph on its own uncoloured node
@@ -31,7 +33,7 @@ do
   }
   local AXIS = { X = 0, Y = 1 }
   local LAYER, TEXT, PAGE = VRFW.crc32(D.layer), VRFW.crc32(D.node.text), VRFW.crc32(D.node.page)
-  local BARRIER = VRFW.crc32(D.barrier_layer)
+  local BARRIER, DIFFICULTY = VRFW.crc32(D.barrier_layer), VRFW.crc32(D.difficulty_layer)
   local ICON_TEXT, ICON_PAGE = VRFW.crc32(D.node.icon), VRFW.crc32(D.node.icon_page)
   local ICON = "[$" .. D.icon .. "]"
   local COLOUR = D.colour[1] * 0x10000 + D.colour[2] * 0x100 + D.colour[3]
@@ -42,7 +44,8 @@ do
 
   --- The row's state on this opening: nil = not built, else { shown = the recast text on show (nil = hidden), recasts =
   --- the base recast of each move asked (move -> seconds), number_width / icon_width = the shown recast's ink widths,
-  --- barrier / barrier_right = the barrier damage on show (nil = hidden) and where it ends }.
+  --- barrier / barrier_right / barrier_left = the barrier damage on show (nil = hidden), what it stands left of and
+  --- where its ink begins, difficulty / difficulty_right = the difficulty text on show and what it stands left of }.
   R.state = nil
 
   -- Places page joint `page` of `layer` (none: the clock's) so its node's layout box ends at x `right` and is centred
@@ -64,6 +67,9 @@ do
       menu(VRFW.commands.TEXT_STYLE, layer, 0, TEXT, VRFW.crc32(D.style))
       menu(VRFW.commands.TEXT_STYLE, layer, 0, ICON_TEXT, VRFW.crc32(D.style))
     end
+    VictoryRoadDeluxe.keshin_passive_box.open_copy(DIFFICULTY, 0, 0, { PAGE }, { TEXT }, false)
+    menu(VRFW.commands.TEXT_STYLE, DIFFICULTY, 0, TEXT, VRFW.crc32(D.style))
+    menu(VRFW.commands.TEXT_COLOUR, DIFFICULTY, 0, TEXT, true, VRFW.text_colour(COLOUR))
     menu(C.TEXT, LAYER, ICON_TEXT, ICON, 0)
     place_page(PAGE, D.right - D.gap)
     place_page(ICON_PAGE, D.right - D.gap)
@@ -105,6 +111,10 @@ do
       state.barrier = nil
       menu(C.VISIBLE, BARRIER, 0, false)
     end
+    if state ~= nil and state.difficulty ~= nil then
+      state.difficulty = nil
+      menu(C.VISIBLE, DIFFICULTY, 0, false)
+    end
   end
 
   -- The clock and seconds of `text` (nil = none) at scale `scale`, centre x, y; answers the x (card px) where the clock's
@@ -135,7 +145,8 @@ do
   end
 
   -- The barrier damage `damage` (nil = none) right of nothing but the clock: its number ends the look's gap left of
-  -- card x `right`, the glyph the look's icon_gap left of the number, the copy at the look's size.
+  -- card x `right`, the glyph the look's icon_gap left of the number, the copy at the look's size; answers the x (card px)
+  -- where the glyph's ink begins (`right` without a barrier damage).
   local function draw_barrier(state, damage, right, scale, x, y)
     local look = VRFW.technique_looks.barrier_look()
     if damage == nil or look == nil then
@@ -143,7 +154,7 @@ do
         state.barrier = nil
         menu(C.VISIBLE, BARRIER, 0, false)
       end
-      return
+      return right
     end
     local text = tostring(damage)
     menu(C.SCALE, BARRIER, scale * look.size, scale * look.size, 1, 0)
@@ -152,16 +163,45 @@ do
       menu(C.TEXT, BARRIER, TEXT, text, 0)
       local number = (VRFW.text_fold.measure(BARRIER, 0, TEXT, text) or 0) * look.size
       place_page(PAGE, right - look.gap, BARRIER, look.size)
-      place_page(ICON_PAGE, right - look.gap - number - look.icon_gap, BARRIER, look.size)
+      local icon_right = right - look.gap - number - look.icon_gap
+      place_page(ICON_PAGE, icon_right, BARRIER, look.size)
+      state.barrier_left = icon_right - (VRFW.text_fold.measure(BARRIER, 0, ICON_TEXT, look.glyph) or 0) * look.size
     end
     if state.barrier == nil then
       menu(C.VISIBLE, BARRIER, 0, true)
     end
     state.barrier, state.barrier_right = text, right
+    return state.barrier_left
+  end
+
+  -- The difficulty's `text` (nil = none) ending [panel.cooldown] difficulty_gap px left of card x `right`, smaller when
+  -- it would start left of difficulty_left.
+  local function draw_difficulty(state, text, right, scale, x, y)
+    if text == nil then
+      if state.difficulty ~= nil then
+        state.difficulty = nil
+        menu(C.VISIBLE, DIFFICULTY, 0, false)
+      end
+      return
+    end
+    if state.difficulty ~= text or state.difficulty_right ~= right then
+      menu(C.TEXT, DIFFICULTY, TEXT, text, 0)
+      local width = VRFW.text_fold.measure(DIFFICULTY, 0, TEXT, text) or 0
+      local room = right - D.difficulty_gap - D.difficulty_left
+      state.difficulty_size = width > room and room > 0 and room / width or 1
+      place_page(PAGE, right - D.difficulty_gap, DIFFICULTY, state.difficulty_size)
+    end
+    local size = scale * state.difficulty_size
+    menu(C.SCALE, DIFFICULTY, size, size, 1, 0)
+    menu(C.POS, DIFFICULTY, x, y, 0, 0)
+    if state.difficulty == nil then
+      menu(C.VISIBLE, DIFFICULTY, 0, true)
+    end
+    state.difficulty, state.difficulty_right = text, right
   end
 
   --- The plain card shows move `move` at scale `scale`, its centre at x, y on the cards' anchor: its cooldown on the
-  --- card's tension row and a shot's barrier damage left of it; nothing of a part the move has not.
+  --- card's tension row, a shot's barrier damage left of it and the move's difficulty left of both; nothing of a part the move has not.
   function R.focus(move, scale, x, y)
     if type(move) ~= "number" or move == 0 then
       return R.hide()
@@ -169,7 +209,8 @@ do
     local state = build()
     local seconds = recast_of(state, move)
     local right = draw_recast(state, seconds > 0 and text_of(seconds) or nil, scale, x, y)
-    draw_barrier(state, VRFW.technique_looks.barrier(move, 0), right, scale, x, y)
+    right = draw_barrier(state, VRFW.technique_looks.barrier(move, 0), right, scale, x, y)
+    draw_difficulty(state, VRFW.technique_looks.difficulty_text(move), right, scale, x, y)
   end
 
   -- the move panel places the plain card (scale, centre) for its move, or puts it back (nil): the row follows

@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# Until 0.4.10 the words of each Lua chunk were kept in one small file per chunk (docs/plans/lua-patch-lazy-load.md
+# 2.5). Nothing reads them now: the folder is removed once, without a backup.
+number = 30
+id = "VRFW.chunk_words_cache"
+description = "The cache folder cache\\types\\lua_patch\\words is removed: nothing reads it any more"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/types/lua_patch/words"
+cache = true

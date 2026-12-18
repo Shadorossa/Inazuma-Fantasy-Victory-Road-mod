@@ -27,7 +27,8 @@ local function player_sets_part()
   }
   local TEXT = {
     BUTTON = @crc:VictoryRoadDeluxe.PlayerSetButton@, NO_TEAM = @crc:VictoryRoadDeluxe.PlayerSetNoTeam@,
-    BUTTON_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetButtonGuide@, EMPTY = @crc:VictoryRoadDeluxe.PlayerSetEmpty@,
+    BUTTON_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetButtonGuide@,
+    BUTTON_LOCKED = @crc:VictoryRoadDeluxe.PlayerSetButtonLocked@, EMPTY = @crc:VictoryRoadDeluxe.PlayerSetEmpty@,
     DELETE = @crc:VictoryRoadDeluxe.PlayerSetDelete@, RENAME = @crc:VictoryRoadDeluxe.PlayerSetRename@,
     NAME_TITLE = @crc:VictoryRoadDeluxe.PlayerSetNameTitle@, SUMMARY_PASSIVE = @crc:VictoryRoadDeluxe.PlayerSetSummaryPassive@,
     ASK_DELETE = @crc:VictoryRoadDeluxe.PlayerSetAskDelete@,
@@ -698,6 +699,11 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- the button
   local button = {hover = false}
+  local LOCK = S.builds_button
+
+  local function button_guide()
+    return text(LOCK.locked and TEXT.BUTTON_LOCKED or TEXT.BUTTON_GUIDE)
+  end
 
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
@@ -705,7 +711,12 @@ local function player_sets_part()
       return setup_layer(layer, instance)
     end
     funcLuaMenuCommand(@crc:CMND_SET_DRAW_PRIORITY@, layer, instance, S.priority.button, true)
-    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, @crc:_text_cmd01@, text(TEXT.BUTTON), instance)
+    local label = text(TEXT.BUTTON)
+    if LOCK.locked then
+      label = LOCK.locked_mark .. label .. "[C]"
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, layer, instance, 0, LOCK.locked_alpha)
+    end
+    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, @crc:_text_cmd01@, label, instance)
     -- no key glyph on the button: it opens with Enter or a click
     funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, @crc:_text_btn01@, "", instance)
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, layer, instance, @crc:cursor@, false)
@@ -729,7 +740,7 @@ local function player_sets_part()
     funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L.button, 0, @crc:Focus@, on and 0 or 2, @crc:button@)
     if on then
       Board.sound("MOVE")
-      Board.sets_guide_line(text(TEXT.BUTTON_GUIDE))
+      Board.sets_guide_line(button_guide())
     else
       Board.guide()
     end
@@ -739,10 +750,13 @@ local function player_sets_part()
     id = "player_sets",
     layer = L.button,
     hover = button_hover,
-    guide = function()
-      return text(TEXT.BUTTON_GUIDE)
-    end,
+    locked = LOCK.locked,
+    guide = button_guide,
     click = function()
+      if LOCK.locked then
+        Board.sound("REFUSED")
+        return
+      end
       Board.run(Board.player_sets_open)
     end,
   })

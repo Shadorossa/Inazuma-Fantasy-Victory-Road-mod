@@ -14,7 +14,7 @@ up = { type = "effects", doc = "what puts its charge up: lines that give `charge
 down = { type = "effects", doc = "what puts its charge down, written as `up`: `{ charge = \"-3\", on = { event = \"VR.Event.Goal\", by = \"rival\" } }`" }
 per_level = { type = "effects", doc = "what the team gets for each rank gained since kick-off: `{ wall_df = \"+5%\", to = \"team\" }`" }
 effects = { type = "effects", doc = "what else the team has while it plays with the archetype, with `if = { archetype = … }` at the ranks it is for" }
-passive = { type = "any", doc = "the passives its players carry, each one its own table: [add.passive.<Name>] with `effects`, and when needed `icon` (a game sprite or a mod's icon), `max_percent` (the most the ones of a team add up to for one player), `adds_up = false` (several players with it give it once), `text` and `total` (its texts when the effects cannot say them). Each carrier of one counts one point for the archetype" }
+passive = { type = "any", doc = "the passives its players carry, each one its own table: [add.passive.<Name>] with `effects`, and when needed `icon` (a game sprite or a mod's icon), `max_percent` (the most the ones of a team add up to for one player), `adds_up = false` (several players with it give it once), `text` and `total` (its texts when the effects cannot say them). Each carrier of one counts one point for the archetype. A coach and a manager get their own version of each, made from it (docs/framework/archetype.md section 1.1)" }
 description = { type = "text", doc = "what the team is about and how it is played, for the player (dock balloon, explanation window): never its rules or numbers, which the window writes under it; left out: none" }
 rank_up_text = { type = "text", doc = "explanation window: when its rank goes up; left out: what `up` says" }
 rank_down_text = { type = "text", doc = "explanation window: when its rank goes down; left out: what `down` says" }
@@ -29,7 +29,7 @@ gauge_icon = { type = "string", doc = "the controlled player's circle in a match
 rank_charges = { type = "ints", doc = "the charge each rank needs (ascending); the last is the most it holds. Left out: 0, 1, 2, 3, 4 (rank 1 at kick-off, one more per point)" }
 start_charge = { type = "int", default = 0, doc = "at kick-off" }
 number = { type = "int", doc = "made: the build number of the game, 7..63 (0-5 the game's, 6 «Libertad»), from Framework/NumberPins/archetype.toml" }
-passives = { type = "strings", ref = "passive", doc = "made: the game passives of `passive`" }
+passives = { type = "strings", ref = "passive", doc = "made: the game passives of `passive`, the players' and the staff's" }
 
 [add.entry.Archetype.id]
 type = "name"

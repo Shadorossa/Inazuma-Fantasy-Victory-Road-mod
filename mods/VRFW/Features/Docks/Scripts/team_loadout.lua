@@ -167,7 +167,8 @@ end
 
 local first_warned = false
 -- The document of the active slot, the slot and the first extra build slot; nil on no slot, a slot a mode reserved,
--- a file whose migration waits, or no extra build limit in the config.
+-- a file whose migration waits, cards in memory of another slot (a switch before the game applied the new save: a
+-- handle would name the former slot's card), or no extra build limit in the config.
 local function slot_doc()
   local ok, slot = pcall(VRFW.slots.active)
   if not ok or type(slot) ~= "number" or slot == 0 then
@@ -175,6 +176,9 @@ local function slot_doc()
   end
   local okr, reserved = pcall(VRFW.slots.reserved, slot)
   if okr and reserved then
+    return nil
+  end
+  if not Keys.ready() then
     return nil
   end
   local first, why = extra_first()
@@ -820,6 +824,14 @@ VRFW.on("save:slot_load", function()
   published, WEAR, worn_sent = nil, {}, nil
   rewrite_once()
   publish_worn(slot_doc())
+end)
+
+-- A switch fires slot_load before the game applied the save: its document is read once the slot's cards are in memory.
+VRFW.on("save:loaded:post", function()
+  rewritten_slot = nil
+  rewrite_once()
+  publish_worn(slot_doc())
+  return nil
 end)
 
 VRFW.on("save:before", function()

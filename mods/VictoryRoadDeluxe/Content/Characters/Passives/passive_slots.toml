@@ -8,11 +8,12 @@ type = "VRFW.Passive.Config"
 # passive's separate slot; slots 4-5 do not exist (none: always empty, no plate row). Coaches and managers keep their 5 slots of role passives.
 # The place a card occupies decides its layout, not the card (owner 2026-11-25): in a manager or the coach place the
 # staff layout (5 slots of the role's passives: the plate's second page), in a pitch, bench or reserve place the player
-# layout above, a staff card too. Each card keeps the choices of each layout. A card in no team (album, card lists)
-# carries no passive at all: no plate offers it a passive page (owner 2026-11-26).
+# layout above, a staff card too. Each card keeps the choices of each layout. A card in no team
+# carries no passive: a player of the save shows his slots empty with the lock (owner 2026-12-16), a card of the album or
+# a list that nobody owns gets no passive page (owner 2026-11-26).
 [VRFW.Passive.ConfigSlots]
 kinds = ["archetype", "archetype", "archetype", "none", "none"]
-place_layouts = { player = "player", staff = "staff", outside = "none" }
+place_layouts = { player = "player", staff = "staff", outside = "locked" }
 
 # The archetype icon and build of a player come from the archetype passives of his archetype slots; without one, the game's own archetype.
 [VRFW.Passive.ConfigPlayerArchetype]

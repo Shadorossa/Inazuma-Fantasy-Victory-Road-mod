@@ -19,6 +19,25 @@ written_game_passive = "signature_{row}"   # the game passive of a short passive
 hissatsu_from = "ps10020"             # the game passive it copies
 unlock = "always"                     # when that game passive's slot opens on the character's cards
 
+# The passives of an archetype that a coach or a manager carries (docs/framework/archetype.md section 1.1): the player's, times
+# these numbers. In the game a manager's passive is worth the same as the player's best one, and a coach's three times as
+# much (measured on 27 of 27 passives of v7.2.1), and nearly all of them are for the whole team.
+[staff]
+of_player = 3         # a passive a player has for himself is worth so many of the game's team ones: each player of the team gets strength / of_player of it
+most_percent = 100    # no percent goes above it: the strongest gives this much and the others their part
+whole_from = 2        # an amount with more than one decimal is a whole number from here on, and has one decimal below
+
+# how many times the player's, by staff role (the names of the [[VRFW.Passive.ConfigStaffRole]])
+[staff.strength]
+coach = 3
+manager = 1
+
+# the effects whose numbers are too small for it: three more shots, or a barrier that fills in 1 s of 10, would decide the match
+[staff.strength_of]
+wall_hits = { coach = 2 }
+barrier_wait = { coach = 2 }
+rival_rebound_time = { coach = 2 }
+
 # What the walk writes: the type whose records hold a short passive, and the declarations it makes. The blocks are
 # `[[<record_prefix>.<block type>]]` records; the passive gives its character with a `[[<record_prefix>.<character>]]`.
 [declarations]
@@ -441,6 +460,7 @@ element = { fire = "火", wind = "風", forest = "林", mountain = "山" }
 #
 # `icon`: its word in the passive's icon `<icons>_<effect>_<side>_<condition>` (`icons` of [defaults.short_passive]), that
 # of the first condition. `narrow`: a passive with it is never an open one (`caps_open` of [defaults.short_passive]).
+# `of_team`: the effect changes something of the team's, so one who carries it gives all of it.
 # `one_amount`: an effect whose blocks take no amount per level. `required`: the holes it cannot leave out. `one_of`: a
 # passive has one piece of those of that name at most. `needs`: the role of another piece the passive must have. `doc`:
 # what it says ([hole] for the holes): a page that edits pieces shows it.
@@ -1849,6 +1869,7 @@ blocks = [{ type = "GameEffect", percent = "{foul_rate_down_outside}", effect = 
 
 [piece.keeper_power]
 narrow = true
+of_team = true
 role = "effect"
 takes = "percent"
 plain = true
@@ -1856,6 +1877,7 @@ blocks = [{ type = "GameEffect", percent = "{keeper_power}", effect = "keeper_po
 
 [piece.breach_tension_down]
 narrow = true
+of_team = true
 role = "effect"
 takes = "percent"
 plain = true
@@ -1863,6 +1885,7 @@ blocks = [{ type = "GameEffect", percent = "{breach_tension_down}", effect = "br
 
 [piece.tension_loss_down]
 narrow = true
+of_team = true
 role = "effect"
 takes = "percent"
 plain = true
@@ -1870,6 +1893,7 @@ blocks = [{ type = "GameEffect", percent = "{tension_loss_down}", effect = "tens
 
 [piece.bond_loss_down]
 narrow = true
+of_team = true
 role = "effect"
 takes = "percent"
 plain = true
@@ -1883,6 +1907,7 @@ blocks = [{ type = "GameEffect", percent = "{save_rate}", effect = "save_rate" }
 
 [piece.bond_refund]
 narrow = true
+of_team = true
 role = "effect"
 takes = "percent"
 plain = true
@@ -2352,6 +2377,7 @@ holes = { kind = "kind" }
 blocks = [{ type = "CriticalMissPower", percent = "{critical_miss_power}", kinds = "{kind}" }]
 # what the shots of his team keep after they beat a block
 [piece.through_power]
+of_team = true
 role = "effect"
 takes = "percent"
 icon = "shoot"
@@ -3155,6 +3181,7 @@ duel_lost = "until he loses a duel"
 chance = "({chance}% chance)"
 alone = "(does not stack)"
 alone_stack = "(does not stack with another player's)"
+each_player = "(whole team)"
 goal = "until his team scores"
 aura_lost = "until his aura ends"
 [say.en.target]
@@ -3759,6 +3786,7 @@ duel_lost = "hasta que pierde un duelo"
 chance = "({chance} % de probabilidad)"
 alone = "(no se acumula)"
 alone_stack = "(no se suma con la de otro jugador)"
+each_player = "(todo el equipo)"
 goal = "hasta que marque su equipo"
 aura_lost = "hasta que termine su aura"
 [say.es.target]
@@ -4363,6 +4391,7 @@ duel_lost = "jusqu'à ce qu'il perde un duel"
 chance = "({chance} % de chance)"
 alone = "(non cumulable)"
 alone_stack = "(ne se cumule pas avec celle d'un autre joueur)"
+each_player = "(toute l'équipe)"
 goal = "jusqu'à ce que son équipe marque"
 aura_lost = "jusqu'à la fin de son aura"
 [say.fr.target]
@@ -4965,6 +4994,7 @@ duel_lost = "bis er ein Duell verliert"
 chance = "({chance} % Chance)"
 alone = "(nicht stapelbar)"
 alone_stack = "(nicht mit der eines anderen Spielers stapelbar)"
+each_player = "(ganzes Team)"
 goal = "bis sein Team ein Tor schießt"
 aura_lost = "bis seine Aura endet"
 [say.de.target]
@@ -5569,6 +5599,7 @@ duel_lost = "finché non perde un duello"
 chance = "({chance}% di probabilità)"
 alone = "(non cumulabile)"
 alone_stack = "(non si somma a quella di un altro giocatore)"
+each_player = "(tutta la squadra)"
 goal = "finché non segna la sua squadra"
 aura_lost = "finché non finisce la sua aura"
 [say.it.target]
@@ -6173,6 +6204,7 @@ duel_lost = "até perder um duelo"
 chance = "({chance}% de probabilidade)"
 alone = "(não acumula)"
 alone_stack = "(não soma com a de outro jogador)"
+each_player = "(time todo)"
 goal = "até o seu time marcar"
 aura_lost = "até a sua aura terminar"
 [say.pt.target]
@@ -6776,6 +6808,7 @@ duel_lost = "デュエルに負けるまで"
 chance = "確率{chance}％"
 alone = "重複しない"
 alone_stack = "他の選手の同じ効果とは重複しない"
+each_player = "チーム全員"
 goal = "自チームが得点するまで"
 aura_lost = "オーラが終わるまで"
 [say.ja.target]
@@ -7379,6 +7412,7 @@ duel_lost = "直到输掉对决"
 chance = "{chance}%概率"
 alone = "不叠加"
 alone_stack = "与其他球员的同一效果不叠加"
+each_player = "全队"
 goal = "直到己方进球"
 aura_lost = "直到灵气结束"
 [say.zh_hans.target]
@@ -7981,6 +8015,7 @@ duel_lost = "直到輸掉對決"
 chance = "{chance}%機率"
 alone = "不疊加"
 alone_stack = "與其他球員的同一效果不疊加"
+each_player = "全隊"
 goal = "直到己方進球"
 aura_lost = "直到靈氣結束"
 [say.zh_hant.target]

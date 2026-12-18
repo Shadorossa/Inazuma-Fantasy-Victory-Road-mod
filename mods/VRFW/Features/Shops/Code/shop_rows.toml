@@ -44,3 +44,8 @@ handler = "ShopRows.MarkOwned"
 [[VRFW.Command]]
 name = "CMND_VRFW_SHOP_LOCK_SOURCE"
 handler = "ShopRows.Source"
+
+# (item, language code) -> { layout, rows }: where the save can get an item (the window «Where to get it»); item 0 = the last answer.
+[[VRFW.Command]]
+name = "CMND_VRFW_ITEM_PLACES"
+handler = "ShopRows.Places"

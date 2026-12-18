@@ -10,7 +10,8 @@ local VL = {
   PRIM_INDEX = VRFW.commands.SEARCH_PRIM_INDEX, -- (layer, instance, primitive) -> its index
   PRIM_NUMBER = Cmd.PRIM_VALUE,            -- (layer, instance, index, number)
   -- the A.B.C number primitives of title02_04_version (and _ps), A first, as title_menu_2's OnOpenLayer fills them
-  -- from the game version getter (3113844068); the word layer copies that object, so it has the same primitives
+  -- from the game version getter (3113844068); the word layer copies that object, so it has the same primitives,
+  -- each widened at pack time to the digits of its part (vrfw art title-word, lua-hosts.md §6.1)
   PARTS_PRIMS = { 3038734324, 3256375138, 1527842520 },
   parts = nil,                             -- {major, minor, patch} once read; false = no framework version
 }

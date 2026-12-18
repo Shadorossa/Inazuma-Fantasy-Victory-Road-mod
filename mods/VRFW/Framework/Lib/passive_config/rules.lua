@@ -21,10 +21,13 @@ M.PLACE_PLAYER, M.PLACE_STAFF, M.PLACE_OUTSIDE = "player", "staff", "outside"
 M.PLACES = { M.PLACE_PLAYER, M.PLACE_STAFF, M.PLACE_OUTSIDE }
 
 --- Advanced: Passive layouts a place gives: the player layout (the slot kinds), the staff layout (every slot, the
---- role's passives), the card's own (a staff card the staff layout, any other the player layout), or none (no
---- passive at all: every slot empty, closed and of kind none, so a plate offers no passive page; owner 2026-11-26).
+--- role's passives), the card's own (a staff card the staff layout, any other the player layout), none (no
+--- passive at all: every slot empty, closed and of kind none, so a plate offers no passive page; owner 2026-11-26), or
+--- locked (no passive either, but a saved card keeps the slots of its own layout, shown empty with the lock; owner
+--- 2026-12-16).
 M.LAYOUT_PLAYER, M.LAYOUT_STAFF, M.LAYOUT_CARD, M.LAYOUT_NONE = "player", "staff", "card", "none"
-M.LAYOUTS = { M.LAYOUT_PLAYER, M.LAYOUT_STAFF, M.LAYOUT_CARD, M.LAYOUT_NONE }
+M.LAYOUT_LOCKED = "locked"
+M.LAYOUTS = { M.LAYOUT_PLAYER, M.LAYOUT_STAFF, M.LAYOUT_CARD, M.LAYOUT_NONE, M.LAYOUT_LOCKED }
 
 --- Advanced: Unlock rules: only configured slots work, or every non-empty slot of a configurable player.
 M.UNLOCK_CONFIGURED, M.UNLOCK_ALL = "configured", "all"
@@ -227,20 +230,26 @@ function M.place_layout(r, place)
   return r.place_layouts and r.place_layouts[place or M.PLACE_OUTSIDE] or M.LAYOUT_CARD
 end
 
---- Advanced: True when roster place `place` (nil = outside) gives no passive at all (the none layout): its cards show
---- every slot empty and of kind none, and no plate offers them a passive page.
+--- Advanced: True when roster place `place` (nil = outside) gives no passive at all (the none and locked layouts): its
+--- cards read every slot empty and closed.
 function M.place_hides(r, place)
-  return M.place_layout(r, place) == M.LAYOUT_NONE
+  return M.place_layout(r, place) == M.LAYOUT_NONE or M.place_locks(r, place)
+end
+
+--- Advanced: True when roster place `place` (nil = outside) gives the locked layout: a saved card there shows the
+--- slots of its own layout, empty and with the lock.
+function M.place_locks(r, place)
+  return M.place_layout(r, place) == M.LAYOUT_LOCKED
 end
 
 --- Advanced: The card kind and staff role a card of kind `card` (role `role`, rarity `rarity`; `kinds` the rarity card
 --- kinds) has in roster place `place`: the place's layout decides, not the card (owner 2026-11-25). A card in a place
 --- of the staff layout is a staff card of the place's role `place_role` (a player card too); a staff card in a place of
---- the player layout is a player card of its rarity; a card in a place of the none layout is blocked (nothing of his
+--- the player layout is a player card of its rarity; a card in a place of the none or locked layout is blocked (nothing of his
 --- is configurable; M.place_hides tells that his slots read empty). A blocked card stays blocked.
 function M.card_in_place(r, kinds, card, rarity, role, place, place_role)
   local layout = M.place_layout(r, place)
-  if layout == M.LAYOUT_NONE then return M.BLOCKED, nil end
+  if M.place_hides(r, place) then return M.BLOCKED, nil end
   if card == M.BLOCKED or layout == M.LAYOUT_CARD then return card, role end
   if layout == M.LAYOUT_STAFF then
     if card == M.STAFF or place_role == nil then return card, role end

@@ -139,7 +139,6 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
     G.rowMarkKey = {}
     function G.item_card_row_marks(change, shown)
       local R = IC.row_mark
-      G.numBase = G.numBase or {}
       for g = 1, 8 do
         local c = change ~= nil and change[g] or nil
         local value = shown ~= nil and shown[g] or (G.vals[g] or 0)
@@ -148,20 +147,11 @@ function VictoryRoadDeluxe.player_page_part_item_card_stat_rows(E)
           local k = G.GROUP_ROW[g]
           local gs, ga = G.gain_sprite(k)
           Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, G.GG.SLOT_GAIN_QUAD, 0, k)
-          -- The number's own colour, read once before its first tint (as the game's SetPrimitiveGrayout reads it).
-          if G.numBase[g] == nil then
-            local r, gg, b = VRFW.host.menu_command(IC.commands.prim_color_get, G.NUM, g - 1, G.CHART_NUMBERS.style)
-            if type(r) == "number" and type(gg) == "number" and type(b) == "number" then
-              G.numBase[g] = {r, gg, b}
-            end
-          end
-          local tint = G.chart_ink_rgb ~= nil and G.chart_ink_rgb() or G.numBase[g]   -- unchanged rows: the theme's ink
+          local tint = G.chart_ink_rgb()                 -- unchanged rows: the chart's ink
           if c ~= nil then
             tint = R.colour[c > 0 and "raise" or "lower"]
           end
-          if tint ~= nil then
-            VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, G.NUM, g - 1, G.CHART_NUMBERS.style, tint[1], tint[2], tint[3])
-          end
+          VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, G.NUM, g - 1, G.CHART_NUMBERS.style, tint[1], tint[2], tint[3])
           local prim = Cmd(VRFW.commands.SEARCH_PRIM_INDEX, G.NUM, g - 1, G.CHART_NUMBERS.style)
           Cmd(VRFW.commands.PRIM_VALUE, G.NUM, g - 1, prim, value)
           Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, g - 1, G.CHART_NUMBERS.style, true)

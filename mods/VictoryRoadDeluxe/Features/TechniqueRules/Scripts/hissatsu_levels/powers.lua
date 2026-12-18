@@ -5,7 +5,8 @@
 -- after. The choice belongs to the player and the move (store.lua), travels with his card
 -- builds (PlayerSets, the build's `powers`) and in team files (levels.lua of_card; a rival made from one plays it,
 -- sync.lua rival_power), and is ignored, never dropped, while the move is below the last grade.
--- Without a choice the move keeps the game's power and cost.
+-- Its recast is the one of the moves with that tension cost (recast.lua, owner 2026-12-17).
+-- Without a choice the move keeps the game's power, cost and recast.
 -- The power window shows under each choice the game's tension squares it costs: one per tenth of the team's tension bar
 -- (the game's own command plate rule, retail soccer_command_action_menu: cost / gauge maximum x 100, one per 10 %, owner
 -- 2026-12-14 without the plate's cap of 5). The bar is the game's CSoccerGlobalParam.maxTensionPower (a mod's
@@ -14,6 +15,7 @@
 local S = require("hissatsu_levels/settings")
 local Store = require("hissatsu_levels/store")
 local Records = require("hissatsu_levels/records")
+local Recast = require("hissatsu_levels/recast")
 local Sync = require("hissatsu_levels/sync")
 
 local info = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
@@ -35,6 +37,16 @@ end
 -- the player whose level and choice move `skill` of `hdl` (a saved player or a match copy) follows, nil when none
 local function owner(hdl, skill)
   return Records.level_owner(Records.saved_owner(hdl), skill)
+end
+
+-- Player `own` takes power `n` (nil = none) for move `skill`, his live match units its recast; whether it changed.
+local function store_choice(st, own, skill, n)
+  if not Store.set_power(st, own, skill, n) then return false end
+  for _, u in ipairs(Records.units_of(own)) do
+    local slot = Records.unit_slot(u.unit, skill)
+    if slot then Recast.apply(u.unit, slot, skill, Recast.chosen(own, skill)) end
+  end
+  return true
 end
 
 --- The power chosen for move `skill` of `hdl` (0 = none) and whether the move is at its last grade now.
@@ -75,7 +87,7 @@ function M.choose(hdl, skill, n)
   local own = owner(hdl, skill)
   local _, grade = Store.get(st, own, skill)
   if grade ~= S.rank_max then return M.ANSWER.not_last_grade end
-  if Store.set_power(st, own, skill, n ~= 0 and n or nil) then
+  if store_choice(st, own, skill, n ~= 0 and n or nil) then
     info(string.format("chara %s move %s: technique power %s", hex(own), hex(skill), n ~= 0 and tostring(n) or "the game's"))
   end
   return M.ANSWER.ok
@@ -109,10 +121,10 @@ function M.set_card(hdl, text)
   end
   local changed = 0
   for s in pairs(Store.powers_of(st, hdl)) do
-    if want[s] == nil and Store.set_power(st, hdl, s, nil) then changed = changed + 1 end
+    if want[s] == nil and store_choice(st, hdl, s, nil) then changed = changed + 1 end
   end
   for s, v in pairs(want) do
-    if Store.set_power(st, hdl, s, v) then changed = changed + 1 end
+    if store_choice(st, hdl, s, v) then changed = changed + 1 end
   end
   return changed
 end

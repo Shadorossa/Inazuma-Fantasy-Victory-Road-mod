@@ -35,29 +35,35 @@ wrap("GetTeamBuildTypeInfoByTeamNo", function(orig)
   end
 end)
 
--- the pitch plate: the icons of every archetype; an opponent team picked in a menu has none to show
-local function wrap_plate(name, list_of)
+-- wraps the game's update `name` of a layer instance: the update and then draw(layer, instance, ...) are the instance's
+-- paint. The game updates from its OnOpenLayer too, where the layer may still load: what it shows or hides then is lost,
+-- and asking it about a mesh closes the game (IS_MESH_VISIBLE, nie.exe 0x55AF78, owner crash 2026-12-17).
+local function wrap_update(name, draw)
   wrap(name, function(orig)
     return function(layer, instance, ...)
-      local r = orig(layer, instance, ...)
-      local A = VRFW.archetype
-      A.draw_icons(layer, instance, list_of(A, ...), A.PLACES.plate, A.ICONS)
-      return r
+      local args = table.pack(...)
+      VRFW.paint.on(layer, instance, "VRFW.archetype_update", function(l, i)
+        orig(l, i, table.unpack(args, 1, args.n))
+        draw(l, i, table.unpack(args, 1, args.n))
+      end)
     end
+  end)
+end
+
+-- the pitch plate: the icons of every archetype; an opponent team picked in a menu has none to show
+local function wrap_plate(name, list_of)
+  wrap_update(name, function(layer, instance, ...)
+    local A = VRFW.archetype
+    A.draw_icons(layer, instance, list_of(A, ...), A.PLACES.plate, A.ICONS)
   end)
 end
 wrap_plate("UpdateTeamBuildTypeButtonByTeamSetNo", function(A, dock, party) return A.team_list(dock, party) end)
 wrap_plate("UpdateTeamBuildTypeButtonByTeamNo", function(A, side) return A.match_list(side) end)
 wrap_plate("UpdateTeamBuildTypeButtonFromOpponentTeamMenu", function() return {} end)
 
-wrap("UpdateTeamParameterButtonGuideByTeamDockNo", function(orig)
-  return function(layer, instance, dock, party, ...)
-    local r = orig(layer, instance, dock, party, ...)
-    if VRFW.host.menu_command(VRFW.commands.IS_MESH_VISIBLE, layer, MESH_DMY, instance) == true then
-      local A = VRFW.archetype
-      local large = field_of(A.team_list(dock, party), 0, nil)
-      if large ~= nil then A.sprite(layer, instance, A.ICONS_LG, large, ICON_DMY) end
-    end
-    return r
-  end
+wrap_update("UpdateTeamParameterButtonGuideByTeamDockNo", function(layer, instance, dock, party)
+  if VRFW.host.menu_command(VRFW.commands.IS_MESH_VISIBLE, layer, MESH_DMY, instance) ~= true then return end
+  local A = VRFW.archetype
+  local large = field_of(A.team_list(dock, party), 0, nil)
+  if large ~= nil then A.sprite(layer, instance, A.ICONS_LG, large, ICON_DMY) end
 end)

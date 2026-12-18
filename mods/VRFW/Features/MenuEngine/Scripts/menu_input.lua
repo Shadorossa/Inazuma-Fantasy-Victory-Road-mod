@@ -196,7 +196,8 @@ local LOAD_LAYOUT = nil
 -- the engine's registries, {shown name, profile global}
 local REGISTRIES = {{"pack", "Resource.PackList"}, {"texture", "Resource.TextureList"},
   {"skeleton", "Resource.SkeletonList"}, {"mesh", "Resource.MeshList"}, {"anime", "Resource.AnimeList"},
-  {"ref anime", "Resource.RefAnimeList"}, {"object", "Resource.ObjectList"}, {"menu", "Menu.RegistryPool"}}
+  {"ref anime", "Resource.RefAnimeList"}, {"object", "Resource.ObjectList"}, {"menu", "Menu.RegistryPool"},
+  {"animated objects", "Animation.Objects"}, {"played animations", "Animation.Played"}}
 -- the engine's motion lists, {shown name, LOAD_NAMES key}
 local MOTION_LISTS = {{"motion lists", "motion_lists"}, {"motions", "motions"}, {"material motions", "material_motions"},
   {"texture pattern motions", "pattern_motions"}, {"visibility motions", "visibility_motions"},

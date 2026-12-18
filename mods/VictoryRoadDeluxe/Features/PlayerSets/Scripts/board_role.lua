@@ -291,9 +291,10 @@ local function set_in_use()
   return VRFW.squads.active(party)
 end
 
--- Whether roles may change now: offline, out of a match, on a save slot no mode reserved.
+-- Whether roles may change now: offline, out of a match, with the players of the active save slot in memory (not between
+-- a game reset and the next load), on a slot no mode reserved.
 local function roles_follow_slots()
-  if in_match or not ready() then return false end
+  if in_match or not ready() or not VRFW.character.card_ids_ready() then return false end
   local okn, online = pcall(VRFW.online_play)
   if not okn or online then return false end
   local ok, slot = pcall(VRFW.slots.active)

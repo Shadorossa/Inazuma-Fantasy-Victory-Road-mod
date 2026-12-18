@@ -20,6 +20,7 @@ local Id = VRFW.ids
 local u32 = Id.unsigned
 local Progress = VRFW.route_progress
 local ChainProgress = require "lib/teams/chain_progress"
+local MatchDifficulty = require "lib/match/difficulty"
 
 local info, warn = VRFW.logger("chronicle")
 
@@ -34,7 +35,8 @@ local OWN_CLEAR = nil    -- set of the own-clear route difficulties (static per 
 local COMPLETE = {}      -- difficulty -> { done, have, total, missing } until the next menu or slot load
 local BOARD = nil        -- the pieces a completed Chronicle needs (Progress.board_pieces) until the next slot load
 local SLOT_OF = nil      -- piece id -> its save slot, from BOARD
-local GAME_PIECES = nil  -- game id -> { piece id, … } of the board's match pieces (static per start)
+local GAME_PIECES = nil  -- game id -> { { id = piece id, context = its match difficulty context }, … } of the board's match pieces (static per start)
+local NODES = nil        -- the route nodes by piece and by the chain they open (static per start, route_nodes)
 local LOGGED = {}        -- "kind:slot:difficulty" -> the last logged bit (all session: a reload of the same save says nothing)
 
 local function slice(v)
@@ -280,7 +282,10 @@ function Chronicle.PieceCleared(piece, d)
   return slot ~= nil and Chronicle.Cleared(slot, math.floor(tonumber(d) or 2))
 end
 
--- game id -> { piece id, … } of the board's match pieces that play it, read once from the board's tables.
+-- The eventType of a board piece that holds a match, and the match difficulty context of its battles.
+local PIECE_CONTEXT = { [0] = "route", [5] = "gate" }
+
+-- game id -> { { id, context }, … } of the board's match pieces that play it, read once from the board's tables.
 local function game_pieces()
   if GAME_PIECES ~= nil then return GAME_PIECES end
   local okP, pieces = pcall(VRFW.table.rows, "vsroute/vs_route_piece")
@@ -292,13 +297,13 @@ local function game_pieces()
   for _, p in ipairs(pieces) do
     local ev, id = tonumber(p.eventType or p[3]) or -1, u32(p.pieceId or p[2])
     local s, n = slice(p.eventInfoRef or p[24])
-    if (ev == 0 or ev == 5) and id ~= 0 and s ~= nil then
+    if PIECE_CONTEXT[ev] ~= nil and id ~= 0 and s ~= nil then
       for k = s, s + n - 1 do
         local e = events[k + 1]
         local game = type(e) == "table" and u32(e.paramCrc1 or e[1]) or 0
         if game ~= 0 then
           local list = GAME_PIECES[game] or {}
-          list[#list + 1] = id
+          list[#list + 1] = { id = id, context = PIECE_CONTEXT[ev] }
           GAME_PIECES[game] = list
         end
       end
@@ -313,9 +318,91 @@ function Chronicle.GameCleared(game, d)
   d = math.floor(tonumber(d) or 2)
   if Progress.DIFFICULTY_BITS[d] == nil then return false end
   for _, piece in ipairs(game_pieces()[u32(game)] or {}) do
-    if Chronicle.PieceCleared(piece, d) then return true end
+    if Chronicle.PieceCleared(piece.id, d) then return true end
   end
   return false
+end
+
+local function set_of(list)
+  local out = {}
+  for _, v in ipairs(list) do out[v] = true end
+  return out
+end
+
+-- The route nodes (VRFW.chronicle_board.route_nodes), read once: { by_piece = { [piece] = node }, opens = { [chain key] =
+-- { node, … } }, replaced = { [piece] = true } }.
+local function route_nodes()
+  if NODES ~= nil then return NODES end
+  NODES = { by_piece = {}, opens = {}, replaced = {} }
+  for _, n in ipairs(VRFW.chronicle_board.route_nodes()) do
+    local node = { piece = u32(n[1]), slot = n[2], first = n[3], chain = n[4], parents = n[6], closed = set_of(n[7]),
+      difficulties = set_of(n[9]) }
+    NODES.by_piece[node.piece] = node
+    for _, key in ipairs(n[5]) do
+      NODES.opens[key] = NODES.opens[key] or {}
+      table.insert(NODES.opens[key], node)
+    end
+    if n[8] ~= 0 then NODES.replaced[u32(n[8])] = true end
+  end
+  return NODES
+end
+
+-- Whether every prerequisite of a route node is won: one of the difficulties each names is cleared. The board opens the
+-- node then, whatever its lock bits still say (graft route_nodes, VRFW.route_nodes.sync).
+local function node_ready(node)
+  for _, parent in ipairs(node.parents) do
+    local won = false
+    for _, d in ipairs(parent[2]) do
+      if Chronicle.Cleared(parent[1], d) then won = true break end
+    end
+    if not won then return false end
+  end
+  return true
+end
+
+-- The route nodes a board group hides now (scripts/board_group.lua), as a set of pieces.
+local function hidden_nodes()
+  local ok, list = pcall(VRFW.call_script, "BoardGroup.Hidden")
+  if not ok or type(list) ~= "table" then return {} end
+  local out = {}
+  for _, piece in ipairs(list) do out[u32(piece)] = true end
+  return out
+end
+
+-- Whether difficulty `d` of board piece `p` can be played now; nil when the board does not offer it (a piece a node
+-- replaced or a group hides, a chain's node, a difficulty no mod declares for its battles).
+local function piece_open(p, d, nodes, hidden)
+  local node = nodes.by_piece[p.id]
+  local slot = node ~= nil and node.slot or SLOT_OF[p.id]
+  if slot == nil or nodes.replaced[p.id] or not MatchDifficulty.exists(p.context, d) then return nil end
+  if node == nil then return not Chronicle.Status(KIND_LOCK, slot, d) end
+  if node.chain or hidden[p.id] or not node.difficulties[d] or node.closed[d] then return nil end
+  return node_ready(node) and (d == node.first or not Chronicle.Status(KIND_LOCK, slot, d))
+end
+
+--- Whether the Chronicle board lets the player play game `game` at difficulty `d` now: true or false, then the match
+--- difficulty context of the piece that answers (`route` or `gate`); nil when no board piece offers that battle. An
+--- error while the board's tables cannot be read.
+function Chronicle.GameOpen(game, d)
+  d = math.floor(tonumber(d) or -1)
+  if Progress.DIFFICULTY_BITS[d] == nil then return nil end
+  board()
+  local nodes, hidden, open, context = route_nodes(), hidden_nodes(), nil, nil
+  for _, p in ipairs(game_pieces()[u32(game)] or {}) do
+    local now = piece_open(p, d, nodes, hidden)
+    if now ~= nil and not open then open, context = now, p.context end
+  end
+  return open, context
+end
+
+--- Whether the player can enter board chain `key` from the Chronicle board now: some route node that opens it has its
+--- prerequisites won; nil when no node of the board opens it.
+function Chronicle.ChainOpen(key)
+  local hidden, open = hidden_nodes(), nil
+  for _, node in ipairs(route_nodes().opens[key] or {}) do
+    open = open or (not hidden[node.piece] and node_ready(node))
+  end
+  return open
 end
 
 pcall(load, true)

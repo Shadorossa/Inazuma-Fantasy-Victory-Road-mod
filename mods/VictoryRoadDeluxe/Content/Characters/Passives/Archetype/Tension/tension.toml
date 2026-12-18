@@ -43,3 +43,58 @@ icon = "icon_teambuff30"
 [edit.passive.Recast]
 effects = { recast_time = "-12%", if = { technique = { tension_from = 100 } } }
 icon = "icon_teambuff18"
+
+# the tension his team earns for each focus duel it loses
+[edit.passive.On_Focus_Loss]
+effects = { tension_gain = { value = "+12%", plays = "focus_lost" }, to = "team" }
+icon = "icon_teambuff38"
+text = {
+  en = "When losing a Focus Battle,\\nTeam Tension [CPASSIVE01]+<VALUE>%[C]",
+  es = "Cuando el equipo pierde en foco,\\ntensión [CPASSIVE01]+<VALUE> %[C]",
+  fr = "En perdant un affrontement,\\ntension de l'équipe [CPASSIVE01]+<VALUE> %[C]",
+  de = "Spannung [CPASSIVE01]+<VALUE> %[C], wenn die Mannschaft Fokus-Kämpfe\\nverliert",
+  it = "Quando la squadra perde uno Scontro mirato,\\ndà [CPASSIVE01]+<VALUE>%[C] di Tensione",
+  pt = "Quando o time perde no Choque,\\naumenta o bônus de Tensão em [CPASSIVE01]+<VALUE>%[C]",
+  ja = "チームのフォーカス[敗北時/はいぼくじ]\\n[獲得/かくとく]テンション[CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "本队球员在集中模式中失败时，士气[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "隊伍處於集中模式失敗時，士氣[CPASSIVE01]+<VALUE>%[C]",
+}
+total = {
+  en = "When losing a Focus Battle,\\nTeam Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Cuando el equipo pierde en foco,\\ntensión <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "En perdant un affrontement,\\ntension de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Spannung <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>, wenn die Mannschaft Fokus-Kämpfe\\nverliert",
+  it = "Quando la squadra perde uno Scontro mirato,\\ndà <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO> di Tensione",
+  pt = "Quando o time perde no Choque,\\naumenta o bônus de Tensão em <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "チームのフォーカス[敗北時/はいぼくじ]\\n[獲得/かくとく]テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "本队球员在集中模式中失败时，士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "隊伍處於集中模式失敗時，士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+}
+
+# the tension he earns for a focus duel won with a hard attack or a hard block, which
+# Features/FocusTension/focus_tension_rules.toml sends
+[edit.passive.On_Hard_Play]
+effects = { tension_gain = { value = "+6%", plays = ["hard_attack", "hard_block"] } }
+icon = "icon_teambuff38"
+text = {
+  en = "Rough Attack & Rough Block: Tension [CPASSIVE01]+<VALUE>%[C]",
+  es = "Ataque duro y bloqueo duro: tensión [CPASSIVE01]+<VALUE> %[C]",
+  fr = "Attaque et blocage brutaux : tension [CPASSIVE01]+<VALUE> %[C]",
+  de = "Rauer Angriff und rauer Block: Spannung [CPASSIVE01]+<VALUE> %[C]",
+  it = "Attacco e contrasto impetuosi: Tensione [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Ataque Bruto e Bloqueio Bruto: Tensão [CPASSIVE01]+<VALUE>%[C]",
+  ja = "ラフアタックとラフブロックで\\n[獲得/かくとく]テンション[CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "粗野进攻与粗野阻挡：士气[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "粗暴攻擊與粗暴阻擋：士氣[CPASSIVE01]+<VALUE>%[C]",
+}
+total = {
+  en = "Rough Attack & Rough Block: Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Ataque duro y bloqueo duro: tensión <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Attaque et blocage brutaux : tension <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Rauer Angriff und rauer Block: Spannung <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Attacco e contrasto impetuosi: Tensione <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Ataque Bruto e Bloqueio Bruto: Tensão <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "ラフアタックとラフブロックで\\n[獲得/かくとく]テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "粗野进攻与粗野阻挡：士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "粗暴攻擊與粗暴阻擋：士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+}

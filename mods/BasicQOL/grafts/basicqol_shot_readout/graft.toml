@@ -1,4 +1,4 @@
-# BasicQOL: the shot readout (soccer_shoot_catch_info_menu) gives a critical hit its tag.
+# BasicQOL: the shot readout (soccer_shoot_catch_info_menu) gives a critical hit and a fumble their tag.
 name = "basicqol_shot_readout"
 mod = "BasicQOL"
 order = 330
@@ -6,7 +6,7 @@ module = "lua_bridge"
 requires = []
 conflicts = []
 wraps = ["OpenAtKpPowerInfoTelop", "OnOpenEndLayer", "OnOpenLayer", "OnCloseLayer"]
-description = "BasicQOL: a critical hit of the shot readout (TOTAL AT / PP) gets its tag"
+description = "BasicQOL: a critical hit or a fumble of the shot readout (TOTAL AT / PP) gets its tag"
 
 [[files]]
 stem = "soccer_shoot_catch_info_menu"

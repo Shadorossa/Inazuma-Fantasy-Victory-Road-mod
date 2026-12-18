@@ -8,7 +8,8 @@
 -- pending kind (the move's slot cost for a slot move, the move's table cost for a form move; any other kind costs 0)
 -- and `Stamina.TensionPay` takes it from the tension (RE v7.2.1, agents' hissatsu sheet). An aura move the game sends to
 -- the hyper gauge or to no cost gets its slot cost as the pending cost and both flags cleared, so the game's own
--- `Stamina.TensionPay` takes it from the tension (the pay's passive rate and the `match:tension_pay` rules apply).
+-- `Stamina.TensionPay` takes it from the tension (the pay's passive rate and the `match:tension_pay` rules apply). Every
+-- aura move no pool pays leaves one log line: what it pays, or why it pays nothing.
 
 local Auras = VRFW.auras
 local Memory = VRFW.memory
@@ -99,8 +100,6 @@ function M.commit(actor, info, warn)
   if a == nil or (a.PendArmed or 0) == 0 or a.Team == nil or a.Team > 1 then return end
   local flags, kind, cost = a.PendFlags or 0, a.PendKind or 0, a.PendCost or -1
   local hyper, free = band(flags, FLAG_HYPER_GAUGE) ~= 0, band(flags, FLAG_NO_COST) ~= 0
-  local looked_up = cost >= 0 or kind == KIND_SLOT_MOVE or kind == KIND_FORM_MOVE
-  if not hyper and not free and looked_up then return end
   local skill, source = nil, nil
   for _, id in ipairs({ a.PendSkill or 0, a.PendSkill2 or 0 }) do
     source = aura_move_source(a, actor, id)
@@ -111,10 +110,20 @@ function M.commit(actor, info, warn)
   end
   if skill == nil or pool_pays(a, source, skill) then return end
   local hex = VRFW.ids.hex_text
+  -- the game pays this one by itself: a cost already in the pending action, or the move's own table cost
+  if not hyper and not free and (cost > 0 or (cost < 0 and kind == KIND_FORM_MOVE)) then
+    info(string.format("actor %s: %s move %s, no pool pays it: the game takes its tension %s", hex(a.Hdl), source, hex(skill),
+      cost > 0 and tostring(cost) or "(the move's table cost)"))
+    return
+  end
   local _, price = M.slot_cost(actor, skill)
   if price == nil or price <= 0 then
     warn(string.format("actor %s: %s move %s (pending flags 0x%X, kind %d): no slot of his holds a tension price: not charged",
       hex(a.Hdl), source, hex(skill), flags, kind))
+    return
+  end
+  if not hyper and not free and cost < 0 and kind == KIND_SLOT_MOVE then
+    info(string.format("actor %s: %s move %s, no pool pays it: the game takes its tension %d", hex(a.Hdl), source, hex(skill), price))
     return
   end
   local wrote = write_actor(actor, "PendCost", price) and write_actor(actor, "PendFlags", band(flags, bnot(FLAG_HYPER_GAUGE + FLAG_NO_COST)))

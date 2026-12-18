@@ -1133,6 +1133,92 @@ char_w = 15
 row_w = 860
 note_w = 260
 
+# ---------------------------------------------------------------- where an item comes from (Features/Shops/Menus/item_places)
+[config.item_places]
+# The window «Where to get it», vrfw_item_places_menu (docs/framework/shop-locks.md): Accept on a shop row locked until its
+# item is earned. Design screen px (1920 x 1080, y down); a box is x, y (its top left corner), w, h, its border edge
+# wide; the title at title_x, title_y from that corner. The list starts at list_x, list_y: rows_shown rows of row_w x
+# row_h, row_gap apart; in a row, from its left edge, the tag plate (tag_w x tag_h at tag_x) and the name at name_x; the lock
+# lock_side wide, its middle lock_x from the right edge; the scroll bar scroll_w wide, scroll_gap right of the rows. The detail is
+# detail_w wide round detail_x: the crest (crest_side, its middle at crest_y), then the middles of its lines: name_y, saga_y, state_y
+# (the line of a place that cannot be played yet). A Chronicle match: the titles of its battles, badge_w x badge_h,
+# badge_columns a line from badge_y, badge_dx and badge_dy apart, a closed one at locked_alpha under a lock
+# badge_lock_side wide. A chain board: the condition at how_y, the last way_tiles tiles of the way round way_y, way_step apart (tile_side,
+# the icon icon_side, the tick check_side, the goal's ring ring_side, the road road_h high), the goal's line at here_y, the
+# tiles left at left_y. *_scale = times text_scale; text_node_x and char_w as in [config.list_panel]; priority_* = the draw
+# priorities; menu = the screen; open_wait = the frames it may take to appear; sound_* = its sounds.
+screen_w = 1920
+screen_h = 1080
+dim = 0.6
+x = 180
+y = 110
+w = 1560
+h = 820
+edge = 3
+title_x = 40
+title_y = 50
+title_scale = 1.25
+list_x = 220
+list_y = 206
+row_w = 640
+row_h = 72
+row_gap = 10
+rows_shown = 8
+tag_x = 16
+tag_w = 170
+tag_h = 42
+tag_scale = 0.8
+name_x = 206
+lock_x = 36
+lock_side = 38
+scroll_gap = 16
+scroll_w = 6
+detail_x = 1310
+detail_w = 780
+crest_y = 260
+crest_side = 240
+name_y = 418
+name_scale = 1.4
+saga_y = 464
+saga_scale = 1.0
+state_y = 506
+note_scale = 0.95
+badge_y = 600
+badge_w = 320
+badge_h = 100
+badge_dx = 350
+badge_dy = 108
+badge_columns = 2
+badge_lock_side = 52
+locked_alpha = 0.45
+how_y = 556
+way_y = 668
+way_step = 104
+way_tiles = 7
+tile_side = 84
+icon_side = 56
+check_side = 34
+ring_side = 108
+road_h = 8
+here_y = 752
+left_y = 820
+priority_dim = 1001
+priority_box = 1002
+priority_row = 1003
+priority_part = 1004
+priority_icon = 1005
+priority_mark = 1006
+priority_text = 1007
+text_scale = 0.8
+text_node_x = 226
+char_w = 15
+guide_offset = 18
+open_wait = 60
+menu = "vrfw_item_places_menu"
+sound_open = "sy0080"
+sound_move = "sy0000"
+sound_close = "sy0006"
+
 # ---------------------------------------------------------------- page dots (Features/MenuEngine/Patches/all/097_page_dots.lua)
 [config.page_dots]
 # The page dots of a paged view (VRFW.page_dots, docs/framework/page-dots.md): one dot per page in a row, pitch px
@@ -2784,7 +2870,8 @@ schinese = "zh_hans"
 tchinese = "zh_hant"
 
 [defaults.boot_splash.text.en]
-line = "Preparing {what}... {done}/{total}"
+line = "Preparing {what}... {done}/{total} ({seconds} s)"
+after = "Finishing the start... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.en.words]
 images = "images"
@@ -3385,7 +3472,8 @@ explain_dev_console = "The loader opens its console window with the game."
 explain_dev_versions = "Pick which version of the mods to install."
 
 [defaults.boot_splash.text.es]
-line = "Preparando {what}... {done}/{total}"
+line = "Preparando {what}... {done}/{total} ({seconds} s)"
+after = "Terminando el inicio... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.es.words]
 images = "imágenes"
@@ -3986,7 +4074,8 @@ explain_dev_console = "El cargador abre su ventana de consola con el juego."
 explain_dev_versions = "Elige qué versión de los mods instalar."
 
 [defaults.boot_splash.text.fr]
-line = "Préparation : {what}... {done}/{total}"
+line = "Préparation : {what}... {done}/{total} ({seconds} s)"
+after = "Fin du démarrage... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.fr.words]
 images = "images"
@@ -4587,7 +4676,8 @@ explain_dev_console = "Le chargeur ouvre sa fenêtre de console avec le jeu."
 explain_dev_versions = "Choisissez quelle version des mods installer."
 
 [defaults.boot_splash.text.de]
-line = "Vorbereitung: {what}... {done}/{total}"
+line = "Vorbereitung: {what}... {done}/{total} ({seconds} s)"
+after = "Start wird abgeschlossen... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.de.words]
 images = "Bilder"
@@ -5188,7 +5278,8 @@ explain_dev_console = "Der Loader öffnet sein Konsolenfenster mit dem Spiel."
 explain_dev_versions = "Wähle, welche Version der Mods installiert wird."
 
 [defaults.boot_splash.text.it]
-line = "Preparazione: {what}... {done}/{total}"
+line = "Preparazione: {what}... {done}/{total} ({seconds} s)"
+after = "Completamento dell'avvio... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.it.words]
 images = "immagini"
@@ -5789,7 +5880,8 @@ explain_dev_console = "Il loader apre la sua finestra della console con il gioco
 explain_dev_versions = "Scegli quale versione delle mod installare."
 
 [defaults.boot_splash.text.pt]
-line = "Preparando {what}... {done}/{total}"
+line = "Preparando {what}... {done}/{total} ({seconds} s)"
+after = "Concluindo o início... {seconds} s"
 font = "Segoe UI"
 [defaults.boot_splash.text.pt.words]
 images = "imagens"
@@ -6390,7 +6482,8 @@ explain_dev_console = "O carregador abre sua janela de console com o jogo."
 explain_dev_versions = "Escolha qual versão dos mods instalar."
 
 [defaults.boot_splash.text.ja]
-line = "{what}を準備中... {done}/{total}"
+line = "{what}を準備中... {done}/{total} ({seconds}秒)"
+after = "起動を仕上げ中... {seconds}秒"
 font = "Yu Gothic UI"
 [defaults.boot_splash.text.ja.words]
 images = "画像"
@@ -6991,7 +7084,8 @@ explain_dev_console = "ゲームと一緒にローダーのコンソールウィ
 explain_dev_versions = "インストールする MOD のバージョンを選びます。"
 
 [defaults.boot_splash.text.zh_hans]
-line = "正在准备{what}... {done}/{total}"
+line = "正在准备{what}... {done}/{total} ({seconds}秒)"
+after = "正在完成启动... {seconds}秒"
 font = "Microsoft YaHei UI"
 [defaults.boot_splash.text.zh_hans.words]
 images = "图像"
@@ -7592,7 +7686,8 @@ explain_dev_console = "加载器随游戏打开其控制台窗口。"
 explain_dev_versions = "选择要安装的模组版本。"
 
 [defaults.boot_splash.text.zh_hant]
-line = "正在準備{what}... {done}/{total}"
+line = "正在準備{what}... {done}/{total} ({seconds}秒)"
+after = "正在完成啟動... {seconds}秒"
 font = "Microsoft JhengHei UI"
 [defaults.boot_splash.text.zh_hant.words]
 images = "圖像"

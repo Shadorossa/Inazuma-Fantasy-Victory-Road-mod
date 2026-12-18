@@ -431,6 +431,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     HidePoly()
     G.try("passive_refresh")             -- the passives page's strips on or off (Patches/all/101_player_page_part_passives.lua)
     if stats then
+      G.inkRgb = nil                     -- the theme may have changed since
       G.try("chart_ink")                 -- the fill before this page change ran under the last page: no ink then
     end
     if moves then

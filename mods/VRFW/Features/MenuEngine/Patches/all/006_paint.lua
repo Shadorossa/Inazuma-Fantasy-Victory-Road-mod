@@ -16,13 +16,13 @@
 VRFW = VRFW or {}
 if VRFW.paint == nil then
   local P = {
-    set_up = {},    -- Layer -> instance -> true, from the instance's setup to its close.
+    set_up = {},    -- Layer -> instance -> true from its setup to its close, then false; REOPENED: open again with no setup so far.
     paints = {},    -- Layer -> instance -> {ids = {id...}, fns = {id -> fn}}: the paints of each instance.
     textures = {},  -- Texture crc -> true once the texture has loaded, or {ids, fns, path} while its wait runs.
     loads = {},     -- Layer -> instance -> {ids, fns} while the wait for the textures asked on that instance runs.
     hidden_layers = {},  -- Layer -> true: its screen opens it (layer group), each instance hidden at setup unless shown.
     shows = {},     -- Layer -> instance -> true while VRFW.paint.show has that instance of a hidden layer shown.
-    unshown = {},   -- Layer -> instance -> true: VRFW.paint.show changed the instance while it was not ready (P.open).
+    unshown = {},   -- Layer -> instance -> true: its shown state is to be applied when it is ready again (P.open).
     stale = {},     -- Layer -> instance -> true: paints added or asked again while the instance was closed since its setup.
     overlay_layers = {},  -- The VRFW.paint.overlay layers of the VM, in declaration order (crcs, each once).
   }
@@ -99,10 +99,20 @@ if VRFW.paint == nil then
     end
   end
 
+  -- The state in P.set_up of an instance that opened again with no setup, until P.ready asks the engine about it.
+  local REOPENED = "reopened"
+
   --- VRFW.paint.ready(layer, inst): true while instance `inst` of `layer` is set up (its setup ran since it opened, or it opened again after a close with no setup between: a menu shown again after a child menu). Safe at load.
   function P.ready(layer, inst)
+    inst = inst or 0
     local by_inst = P.set_up[layer]
-    return by_inst ~= nil and by_inst[inst or 0] == true
+    if by_inst == nil then
+      return false
+    end
+    if by_inst[inst] == REOPENED then
+      by_inst[inst] = VRFW.host.menu_command(VRFW.commands.IS_LOADING_LAYER, layer, inst) ~= true
+    end
+    return by_inst[inst] == true
   end
 
   --- Internal: a paint of an instance closed since its setup changed (P.on, P.again): its next open without a setup runs its paints.
@@ -231,6 +241,16 @@ if VRFW.paint == nil then
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, on)
   end
 
+  --- Internal: instance `inst` of `layer` takes its shown state when it is ready again (P.setup, P.open).
+  local function mark_unshown(layer, inst)
+    local unshown = P.unshown[layer]
+    if unshown == nil then
+      unshown = {}
+      P.unshown[layer] = unshown
+    end
+    unshown[inst] = true
+  end
+
   --- VRFW.paint.show(layer, inst, on): shows (on true) or hides instance `inst` of a VRFW.paint.hidden layer: now when it is ready and its state changes, else at its setup, and again at every later setup; a show while the instance's textures still load takes effect once they are in. Call only from OnInit, Step or another callback.
   function P.show(layer, inst, on)
     inst = inst or 0
@@ -247,16 +267,11 @@ if VRFW.paint == nil then
     if P.ready(layer, inst) then
       apply_shown(layer, inst, on)
     else
-      local unshown = P.unshown[layer]
-      if unshown == nil then
-        unshown = {}
-        P.unshown[layer] = unshown
-      end
-      unshown[inst] = true
+      mark_unshown(layer, inst)
     end
   end
 
-  --- Internal: true once, when VRFW.paint.show changed the instance while it was not ready (the mark is dropped).
+  --- Internal: true once, when VRFW.paint.show changed the instance while it was not ready or a show was still held at its close (the mark is dropped).
   local function take_unshown(layer, inst)
     local unshown = P.unshown[layer]
     if unshown == nil or unshown[inst] ~= true then
@@ -307,15 +322,19 @@ if VRFW.paint == nil then
   end
 
   --- Internal: the close of an instance: it is not ready until its next setup or until it opens again without one
-  --- (P.open; its paints stay for either) and what it waited for is dropped.
+  --- (P.open; its paints stay for either) and what it waited for is dropped. A show held until its textures were in
+  --- left it hidden, so it takes its shown state when it is ready again.
   function P.close(layer, inst)
     inst = inst or 0
     local by_inst = P.set_up[layer]
-    if by_inst ~= nil and by_inst[inst] == true then
+    if by_inst ~= nil and by_inst[inst] ~= nil then
       by_inst[inst] = false     -- set up once, closed since: an open with no setup before it shows it again (P.open)
     end
     local loads = P.loads[layer]
     if loads ~= nil then
+      if loads[inst] ~= nil and loads[inst].fns[SHOW_WAIT] ~= nil then
+        mark_unshown(layer, inst)
+      end
       loads[inst] = nil
     end
   end
@@ -333,14 +352,23 @@ if VRFW.paint == nil then
   --- page over the formation's moves page after the skill board). Some layers close and open again every frame with no setup (retail title_menu_2 closes
   --- title02_04_version_ps in its own OnOpenLayer on PC; the team dock its team parameter guide; owner log 2026-12-05:
   --- 58,000 opens and two log commands each in 10 minutes): those run no command here. An instance that opens before
-  --- its first setup is left to that setup.
+  --- its first setup is left to that setup; so is one the game made anew since (a layer group created again): it opens
+  --- while it loads, where a question about its model closes the game, so the engine is asked whether it loads
+  --- (IS_LOADING_LAYER: its own «waits for its setup» mark) before the first thing that counts on it (P.ready).
   function P.open(layer, inst)
     inst = inst or 0
     local by_inst = P.set_up[layer]
     if by_inst == nil or by_inst[inst] ~= false then
       return
     end
-    by_inst[inst] = true
+    by_inst[inst] = REOPENED
+    local unshown, stale = P.unshown[layer], P.stale[layer]
+    if #providers == 0 and not (unshown and unshown[inst]) and not (stale and stale[inst]) then
+      return
+    end
+    if not P.ready(layer, inst) then
+      return
+    end
     if take_unshown(layer, inst) then
       apply_shown(layer, inst, P.shown(layer, inst))
     end

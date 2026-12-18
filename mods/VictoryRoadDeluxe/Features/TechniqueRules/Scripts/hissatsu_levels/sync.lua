@@ -8,6 +8,7 @@ local Grades = require("hissatsu_levels/grades")
 local Store = require("hissatsu_levels/store")
 local GradeTable = require("hissatsu_levels/grade_table")
 local Records = require("hissatsu_levels/records")
+local Recast = require("hissatsu_levels/recast")
 local Rules = require("hissatsu_levels/rules")
 
 local info = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
@@ -264,9 +265,7 @@ function M.forget_pending()
 end
 
 --- The game rebuilt the move lists of a save it applied (one call for all of them): every saved list takes the stored
---- grades over the next frames, never in the load's own frame (a later apply replaces the job with its own lists). The
---- save:before of the game's post-load fix-ups (Save.PostLoadFixup, no file written) comes before those frames and leaves
---- the job alone: the fix-ups rebuild every list once more and this job restarts on that rebuild.
+--- grades over the next frames, never in the load's own frame (a later apply replaces the job with its own lists).
 function M.on_moves_rebuilt(ev)
   local objects, all = ev.objects or {}, every_list()
   VRFW.job.start(REBUILT_JOB, function() sync_rebuilt(objects, all) end)
@@ -300,7 +299,7 @@ local function install_rival(unit, slot, chara, cur, id)
   if not g then return end
   g = Records.grade_for(id, g)
   if g ~= cur then Records.write_unit_rank(unit, slot, g) end
-  VRFW.technique_grades.apply(unit, slot)
+  Recast.apply(unit, slot, id, M.rival_power(chara, id))
   if chara == 0 then return end
   if rival_listed.epoch ~= match_epoch then rival_listed = { epoch = match_epoch } end
   if rival_listed[chara] then return end
@@ -336,7 +335,7 @@ function M.on_install(ev)
           info(string.format("match install: chara %s (owner %s) move %s live grade %d -> %d", hex(chara), hex(own), hex(id), cur, want))
         end
       end
-      VRFW.technique_grades.apply(unit, slot)
+      Recast.apply(unit, slot, id, Recast.chosen(from, id))
     end
   end
 end

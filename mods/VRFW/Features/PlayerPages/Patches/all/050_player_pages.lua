@@ -166,7 +166,7 @@ if VRFW.player_pages == nil then
     return ok and v ~= nil
   end
 
-  --- Internal: The card the plate shows: on the plate the handle its retail page fills read
+  --- Advanced: The card the plate shows: on the plate the handle its retail page fills read
   --- (GetPersonalPlateSelectCharaStHdlAuto), on a screen that pages the plate the handle it sends the plate's page
   --- changes (GetTargetCharacterStatusHandle); nil when the screen has neither or shows no card.
   function P.card()

@@ -53,6 +53,13 @@ guide = "mainmenu90_05_content_guide_line01"
 shadow = "mainmenu01_08_chara_3d_shadow"
 model = "soccer11_05_equip_status_base"
 
+# The «Builds» button: `locked` greys it and refuses to open the list (owner 2026-12-17, for now); false opens it again.
+# The builds already saved and the ones the docks put on stay as they are.
+[builds_button]
+locked = true
+locked_alpha = 0.5
+locked_mark = "[CGRAYOUT04]"
+
 # Draw priorities: the medal over the player card (652), the list over the board's rows and plates (553).
 [priority]
 medal = 660

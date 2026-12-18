@@ -59,6 +59,20 @@ local function power_choices()
   return out
 end
 
+-- the recast by tension cost of a chosen power: { { tension, seconds }, … } with the tensions in order, or nil and why
+local function power_recast()
+  local list = setting("power_recast", {})
+  if type(list) ~= "table" then return nil, "power_recast is not a list" end
+  local out = {}
+  for i, step in ipairs(list) do
+    local from, seconds = tonumber(type(step) == "table" and step[1]), tonumber(type(step) == "table" and step[2])
+    if from == nil or seconds == nil or from < 0 or seconds <= 0 then return nil, string.format("power_recast step %d is not [tension, seconds]", i) end
+    if i > 1 and from <= out[i - 1][1] then return nil, "the tensions of power_recast are not strictly increasing" end
+    out[i] = { from, seconds }
+  end
+  return out
+end
+
 -- the name of an item the settings give, nil when none is set
 local function item_name(name)
   local item = setting(name, "")
@@ -87,9 +101,15 @@ local function load()
     warn("[config.hissatsu_levels] " .. pwhy .. ": no technique power choice")
     powers = {}
   end
+  local recasts, rwhy = power_recast()
+  if not recasts then
+    warn("[config.hissatsu_levels] " .. rwhy .. ": a chosen power keeps the move's recast")
+    recasts = {}
+  end
   local s = {
     rank_max = rank_max,
     power_choices = powers,
+    power_recast = recasts,
     power_growth = setting("power_growth", 6, 1, 100),
     power_full_level = setting("power_full_level", 99, 2, 9999),
     power_per_grade = setting("power_per_grade", 0.1, 0, 10),

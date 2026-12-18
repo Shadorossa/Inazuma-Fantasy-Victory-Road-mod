@@ -3679,7 +3679,7 @@ end
 -- for the Builds screen's docks) that the player sets and the role picker run inside the
 -- screen's action coroutine. The 3D player and his shadow make way while a list is open. Layers and values:
 -- player_sets_layout.toml.
-Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, cell = 883, build_plate = 884}, list = {rows = 6, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, cell_crest = {mesh = 2164615260, texture = 566439826}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0, width = 64}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>", side_glyph = "<CMD_FUNCL2>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, set_name = {cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
+Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, builds_button = {locked = true, locked_alpha = 0.5, locked_mark = "[CGRAYOUT04]"}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, cell = 883, build_plate = 884}, list = {rows = 6, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, cell_crest = {mesh = 2164615260, texture = 566439826}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0, width = 64}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>", side_glyph = "<CMD_FUNCL2>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, open = 1808209104, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, set_name = {cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function set_list_part()
   local S = Board.SETS
@@ -4245,7 +4245,7 @@ local function set_list_part()
   end
 
   -- The board's own targets beside the rows (the «Player sets» button, the role medal): each {id, layer, hover = f(on),
-  -- guide = f() -> the guide line, click = f()}. Each target's layer has its own touch box, so the engine's own mouse
+  -- guide = f() -> the guide line, click = f(), locked = true when a click does nothing (no «accept» in the footer)}. Each target's layer has its own touch box, so the engine's own mouse
   -- events tell them apart, as on retail screens: the pointer over a target (OnMouseMove, Board.mouse_over) or the menu
   -- focus on it lights it, and a click on it is the engine's decide on its layer (Board.decide). Until 2026-11-25 the
   -- board read the pointer itself every frame (VRFW.pointer boxes around each target).
@@ -4288,7 +4288,7 @@ local function set_list_part()
 
   -- The footer and the guide line of the focused target.
   local function zone_guide(zone)
-    Board.sets_footer({{text = K.accept_text, glyph = K.glyph_enter, input = K.enter}})
+    Board.sets_footer(zone.locked and {} or {{text = K.accept_text, glyph = K.glyph_enter, input = K.enter}})
     Board.sets_guide_line(zone.guide())
   end
 
@@ -4429,7 +4429,8 @@ local function player_sets_part()
   }
   local TEXT = {
     BUTTON = 530792215, NO_TEAM = 4167920130,
-    BUTTON_GUIDE = 1739826931, EMPTY = 2726737782,
+    BUTTON_GUIDE = 1739826931,
+    BUTTON_LOCKED = 2558034549, EMPTY = 2726737782,
     DELETE = 532148141, RENAME = 4231579492,
     NAME_TITLE = 963555502, SUMMARY_PASSIVE = 1290056074,
     ASK_DELETE = 1124702874,
@@ -5100,6 +5101,11 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- the button
   local button = {hover = false}
+  local LOCK = S.builds_button
+
+  local function button_guide()
+    return text(LOCK.locked and TEXT.BUTTON_LOCKED or TEXT.BUTTON_GUIDE)
+  end
 
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
@@ -5107,7 +5113,12 @@ local function player_sets_part()
       return setup_layer(layer, instance)
     end
     funcLuaMenuCommand(1491630496, layer, instance, S.priority.button, true)
-    funcLuaMenuCommand(1083631230, layer, 625330766, text(TEXT.BUTTON), instance)
+    local label = text(TEXT.BUTTON)
+    if LOCK.locked then
+      label = LOCK.locked_mark .. label .. "[C]"
+      funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, layer, instance, 0, LOCK.locked_alpha)
+    end
+    funcLuaMenuCommand(1083631230, layer, 625330766, label, instance)
     -- no key glyph on the button: it opens with Enter or a click
     funcLuaMenuCommand(1083631230, layer, 950238781, "", instance)
     funcLuaMenuCommand(1774843228, layer, instance, 3313461902, false)
@@ -5131,7 +5142,7 @@ local function player_sets_part()
     funcLuaMenuCommand(3781155141, L.button, 0, 2734777837, on and 0 or 2, 973515837)
     if on then
       Board.sound("MOVE")
-      Board.sets_guide_line(text(TEXT.BUTTON_GUIDE))
+      Board.sets_guide_line(button_guide())
     else
       Board.guide()
     end
@@ -5141,10 +5152,13 @@ local function player_sets_part()
     id = "player_sets",
     layer = L.button,
     hover = button_hover,
-    guide = function()
-      return text(TEXT.BUTTON_GUIDE)
-    end,
+    locked = LOCK.locked,
+    guide = button_guide,
     click = function()
+      if LOCK.locked then
+        Board.sound("REFUSED")
+        return
+      end
       Board.run(Board.player_sets_open)
     end,
   })

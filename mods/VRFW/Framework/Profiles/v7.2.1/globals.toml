@@ -3646,6 +3646,24 @@ rva = 0x1E7BB50
 doc = "the motion lists of every object alive (AnimationLists, sized by app_config ANIME_LIST_MOT_NUM / _MAT_ANIM_NUM / _OTHER_NUM; engine init FUN_1405cf210 fields +0xD4, +0xD8, +0xDC)"
 
 [[global]]
+name = "Animation.Objects"
+site = "Animation.ObjectsCreate"
+site_rva = 0x5D0FDD
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x1E7C040
+doc = "the entries of the animated objects alive, one per animation component (fixed list, sized by OBJ_PLAY_ANIME_NUM, engine config +0xCC; 0x18 bytes each). Full: the component has no entry (+0xA0 null) and the game crashes reading it at 0x4FFA4F"
+
+[[global]]
+name = "Animation.Played"
+site = "Animation.PlayedCreate"
+site_rva = 0x5D1004
+disp_off = 0xB
+next_ip_off = 0xF
+rva = 0x1E7C088
+doc = "the animations those objects play now (fixed list, sized by OBJ_PLAY_ANIME_INFO_NUM, engine config +0xD0)"
+
+[[global]]
 name = "Menu.ResourcePairs"
 site = "Menu.OpenWaitsResources"
 site_rva = 0x53297E

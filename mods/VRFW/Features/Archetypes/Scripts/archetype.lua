@@ -235,7 +235,7 @@ end
 local F = VRFW.game.fields({
   captain = "TeamInfo.CaptainHandle", teams = "MatchInfo.Teams", team_size = "MatchTeam", members = "MatchTeam.Members",
   member_count = "Match.TeamMemberSlots", member_size = "MatchTeamMember", member_chara = "MatchTeamMember.Chara",
-  member_marks = "MatchTeamMember.Marks", archetype_rank = "MatchTeam.ArchetypeRank", archetype_effects = "MatchTeam.ArchetypeEffects",
+  member_marks = "MatchTeamMember.Marks", member_position = "MatchTeamMember.Position", archetype_rank = "MatchTeam.ArchetypeRank", archetype_effects = "MatchTeam.ArchetypeEffects",
   table_records = "ArchetypeTable.Records", table_count = "ArchetypeTable.Count", record_size = "ArchetypeRecord",
   record_number = "ArchetypeRecord.Number", up = "ArchetypeRecord.Up", up_count = "ArchetypeRecord.UpCount",
   down = "ArchetypeRecord.Down", down_count = "ArchetypeRecord.DownCount", row_size = "ArchetypeChargeRow",
@@ -247,6 +247,22 @@ if F == nil then warn("the game profile lacks a match team field: the captain co
 -- MatchTeamMember.Marks bit 4: the team's captain.
 local CAPTAIN_MARK = 0x10
 
+-- the character handles of the members of match side `side` that `wanted(address of the member)` takes
+local function match_charas(side, wanted)
+  local out = {}
+  local info_at = F and Archetype.match_info()
+  if not info_at then return out end
+  local members = info_at + F.teams + side * F.team_size + F.members
+  for m = 0, F.member_count - 1 do
+    local member = members + m * F.member_size
+    local chara = rd("u32", member + F.member_chara) or 0
+    if chara ~= 0 and wanted(member) then out[#out + 1] = chara end
+  end
+  return out
+end
+
+local function is_staff(member) return VRFW.teams.config.is_staff(rd("u8", member + F.member_position) or 0) end
+
 -- the character handle of the captain of the team the selector names; nil when it has none
 local function captain_of(sel)
   if F == nil or sel == nil then return nil end
@@ -254,17 +270,11 @@ local function captain_of(sel)
     local team = VRFW.squads.stored_team(sel.set, sel.kind)
     return team and rd("u32", team + F.captain)
   end
-  local info_at = Archetype.match_info()
-  if not info_at then return nil end
-  local members = info_at + F.teams + sel.side * F.team_size + F.members
-  for m = 0, F.member_count - 1 do
-    local member = members + m * F.member_size
-    if math.floor((rd("u8", member + F.member_marks) or 0) / CAPTAIN_MARK) % 2 == 1 then return rd("u32", member + F.member_chara) end
-  end
-  return nil
+  return match_charas(sel.side, function(member) return math.floor((rd("u8", member + F.member_marks) or 0) / CAPTAIN_MARK) % 2 == 1 end)[1]
 end
 
--- The archetypes a team plays with: { { number, points }, … }, the principal first; {} = «Libertad».
+-- The archetypes a team plays with: { { number, points }, … }, the principal first; {} = «Libertad». With more than one
+-- at once, `needed` = the points another one needs and `waiting` = the first one that is not in, where there is room.
 -- `counts` = the points of each; `own` = those of them its captain carries.
 local function pick_of(counts, own)
   local all = {}
@@ -282,8 +292,10 @@ local function pick_of(counts, own)
     return { all[1] }
   end
   local out = { all[1] }
-  for i = 2, #all do
-    if #out < RULES.most and all[i].points >= RULES.least and all[i].points >= all[1].points * RULES.part then out[#out + 1] = all[i] end
+  if #all == 0 then return out end
+  out.needed = math.max(RULES.least, math.ceil(all[1].points * RULES.part))
+  for i = 2, math.min(#all, RULES.most) do
+    if all[i].points >= out.needed then out[i] = all[i] else out.waiting = out.waiting or all[i] end
   end
   return out
 end
@@ -672,6 +684,11 @@ function Archetype.sides()
   return out
 end
 
+--- The character handles of the managers and the coach of match side `side` (0 / 1), empty while there are none.
+function Archetype.staff(side)
+  return match_charas(side, is_staff)
+end
+
 --- The address of the running match's info; nil without one.
 function Archetype.match_info()
   local at = VRFW.game.MatchExpInfo()
@@ -863,6 +880,16 @@ end
 -- CMND_VRFW_ARCHETYPE_TEAM_LIST(dock, party): the archetypes of a team in the menus, with their rank at kick-off
 function Archetype.CmdTeamList(dock, party)
   return list_answer(menu_pick(dock, party) or {}, function(s) return first_rank(s.number) end)
+end
+
+-- CMND_VRFW_ARCHETYPE_TEAM_POINTS(dock, party) -> the points a whole team can have, the points a second or a third
+-- archetype needs (0: one at most), then the first archetype that is not in yet: its number (-1 = none) and points
+function Archetype.CmdTeamPoints(dock, party)
+  local p = menu_pick(dock, party)
+  if not p or not p.needed then return 0, 0, -1, 0 end
+  local starters, captain, staff = VRFW.call_script("VRFW.passive_config_service.archetype_slots")
+  local most = starters + captain * (RULES.captain - 1) + staff
+  return most, p.needed, p.waiting and p.waiting.number or -1, p.waiting and p.waiting.points or 0
 end
 
 -- CMND_VRFW_ARCHETYPE_MATCH(side) -> the principal's number, rank, charge, highest charge

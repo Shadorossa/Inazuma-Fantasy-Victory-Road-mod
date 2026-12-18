@@ -16,6 +16,19 @@ if VRFW.technique_look_hooks == nil then
 
   --- Advanced: Hooks of the technique looks (installed once per VM).
   VRFW.technique_look_hooks = { LOG_LINES = 5 }
+  local shooter_stats = nil                      -- the function set_shooter_stats took
+
+  --- Advanced: The mod that knows a player's match stats gives `answer(chara)`: his kick + control, nil when unknown, for the
+  --- barrier damage of his shots. The last one given is used. Call: anywhere.
+  function VRFW.technique_look_hooks.set_shooter_stats(answer)
+    shooter_stats = answer
+  end
+
+  --- Advanced: The kick + control of player `chara` (a status handle); nil without set_shooter_stats or when unknown.
+  --- Call only from a callback.
+  function VRFW.technique_look_hooks.shooter_stats(chara)
+    return shooter_stats ~= nil and tonumber(shooter_stats(chara)) or nil
+  end
 
   local function note(what, err)
     if logged < VRFW.technique_look_hooks.LOG_LINES then
@@ -36,7 +49,7 @@ if VRFW.technique_look_hooks == nil then
   end, { id = "VRFW.technique_looks.row" })
 
   VRFW.host.wrap("SetupPersonalPlateSkillDetailInfo", function(game_card)
-    return function(move, ...)
+    return function(move, owner, ...)
       local card, grade = nil, 0
       local function watch(continue, c, layer, atlas, name, slot, z, inst, ...)
         if slot == BAND_SLOT then
@@ -50,9 +63,9 @@ if VRFW.technique_look_hooks == nil then
         end
         return continue(c, asked, field, chara, at, ...)
       end
-      local r = table.pack(VRFW.host.with_commands({ [MOVE_INFO] = watch_grade, menu = { [SET_SPRITE] = watch } }, game_card, move, ...))
+      local r = table.pack(VRFW.host.with_commands({ [MOVE_INFO] = watch_grade, menu = { [SET_SPRITE] = watch } }, game_card, move, owner, ...))
       if card ~= nil then
-        local ok, err = pcall(function() VRFW.technique_looks.dress_card(card[1], card[2], move, grade) end)
+        local ok, err = pcall(function() VRFW.technique_looks.dress_card(card[1], card[2], move, grade, owner) end)
         if not ok then
           note("card", err)
         end

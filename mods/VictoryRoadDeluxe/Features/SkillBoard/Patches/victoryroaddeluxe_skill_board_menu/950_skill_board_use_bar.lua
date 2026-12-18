@@ -16,7 +16,8 @@
 -- Two more instances of the label layer; it shows for any move, levels or not.
 -- Left of the recast, a shot's damage to the keeper's barrier («✸ 25  ● 90 s  12 ━━━ 30», owner 2026-12-15, approved
 -- mockup «A, con icono»): the technique's own number at its first grade, CMND_VRFW_BARRIER_SHOT_DAMAGE(move, 0), the
--- one the match uses (its `barrier_damage`, else its kind's in [config.goalkeeper_barrier.shot_damage]); passives,
+-- one the match uses (its `barrier_damage`, else its kind's in [config.goalkeeper_barrier.shot_damage]) plus the share of
+-- the player's kick + control; passives,
 -- grades and the rules of a match do not change it here. The bar gets shorter by its width, so the row's left edge
 -- stays where it was. Not for a move that is no shot, nor while the barrier's row is off. Number and look are VRFW's
 -- (VRFW.technique_looks.barrier / barrier_look, [config.barrier_badge] of VRFW's options), so every screen draws it
@@ -336,10 +337,10 @@ do
       "right", priority)
   end
 
-  -- What shot `move` takes from a keeper's barrier at its first grade, as its text; nil for a move that is no shot or
+  -- What shot `move` takes from a keeper's barrier at its first grade when `chara` shoots it, as its text; nil for a move that is no shot or
   -- while the barrier's row is off.
-  local function barrier_text(move)
-    local damage = VRFW.technique_looks.barrier(move, 0)
+  local function barrier_text(move, chara)
+    local damage = VRFW.technique_looks.barrier(move, 0, chara)
     return damage ~= nil and tostring(damage) or nil
   end
 
@@ -384,7 +385,7 @@ do
     local chara = screen.chara()
     local uses, grade, next_at = UseBar.progress(chara, move)
     -- the barrier damage's room comes off the bar's left end: the row still begins where it did
-    local barrier = barrier_text(move)
+    local barrier = barrier_text(move, chara)
     if barrier ~= nil then
       local room = barrier_room(place, barrier)
       place.x = place.x + room

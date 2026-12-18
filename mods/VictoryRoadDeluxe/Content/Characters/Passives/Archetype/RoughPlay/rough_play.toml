@@ -1,0 +1,62 @@
+type = "VRFW.Character.Archetype"
+# More passives for the players of the game's «Juego sucio» archetype.
+
+[[edit]]
+id = "VR.Archetype.Rough_Play"
+
+# the player a hard attack or a hard block of his team beats stays down longer: the game's 3 s and 0.9 s more, the mirror of
+# the talent «Recobro» (x 0.7)
+[edit.passive.Down_Time]
+effects = { down_time = { value = "+30%", duels = ["hard_attack", "hard_block"] }, to = "team" }
+icon = "icon_teambuff34"
+adds_up = false
+text = {
+  en = "Rough Attack & Rough Block won:\\nrival's down time [CPASSIVE01]+<VALUE>%[C]",
+  es = "Ataque duro y bloqueo duro ganados:\\ntiempo en el suelo del rival [CPASSIVE01]+<VALUE> %[C]",
+  fr = "Attaque et blocage brutaux gagnés :\\ntemps au sol adverse [CPASSIVE01]+<VALUE> %[C]",
+  de = "Gewonnener rauer Angriff und rauer Block:\\nZeit des Gegners am Boden [CPASSIVE01]+<VALUE> %[C]",
+  it = "Attacco e contrasto impetuosi vinti:\\ntempo a terra dell'avversario [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Ataque Bruto e Bloqueio Bruto vencidos:\\ntempo no chão do rival [CPASSIVE01]+<VALUE>%[C]",
+  ja = "ラフアタックとラフブロックの[勝利/しょうり]で\\n[相手/あいて]の[転倒/てんとう][時間/じかん][CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "粗野进攻与粗野阻挡获胜：对手倒地时间[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "粗暴攻擊與粗暴阻擋獲勝：對手倒地時間[CPASSIVE01]+<VALUE>%[C]",
+}
+total = {
+  en = "Rough Attack & Rough Block won:\\nrival's down time <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Ataque duro y bloqueo duro ganados:\\ntiempo en el suelo del rival <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Attaque et blocage brutaux gagnés :\\ntemps au sol adverse <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Gewonnener rauer Angriff und rauer Block:\\nZeit des Gegners am Boden <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Attacco e contrasto impetuosi vinti:\\ntempo a terra dell'avversario <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Ataque Bruto e Bloqueio Bruto vencidos:\\ntempo no chão do rival <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "ラフアタックとラフブロックの[勝利/しょうり]で\\n[相手/あいて]の[転倒/てんとう][時間/じかん]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "粗野进攻与粗野阻挡获胜：对手倒地时间<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "粗暴攻擊與粗暴阻擋獲勝：對手倒地時間<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+}
+
+# each foul his team suffers takes tension from the rival: more than a critical hit gives (3.6), as a foul is rarer
+[edit.passive.Foul_Tension]
+effects = { rival_tension = "-5", on = { event = "VR.Event.Foul_Suffered", by = "team" } }
+icon = "icon_teambuff38"
+adds_up = false
+text = {
+  en = "When the team is fouled,\\nrival Tension [CPASSIVE01]-<VALUE>[C]",
+  es = "Cuando el equipo recibe una falta,\\ntensión del rival [CPASSIVE01]-<VALUE>[C]",
+  fr = "Quand l'équipe subit une faute,\\ntension adverse [CPASSIVE01]-<VALUE>[C]",
+  de = "Wenn die Mannschaft gefoult wird:\\nSpannung des Gegners [CPASSIVE01]-<VALUE>[C]",
+  it = "Quando la squadra subisce un fallo,\\nTensione avversaria [CPASSIVE01]-<VALUE>[C]",
+  pt = "Quando o time sofre falta,\\nTensão do rival [CPASSIVE01]-<VALUE>[C]",
+  ja = "チームがファウルを[受/う]けると\\n[相手/あいて]のテンション[CPASSIVE01]－<VALUE>[C]",
+  zh_hans = "本队被犯规时，对手士气[CPASSIVE01]-<VALUE>[C]",
+  zh_hant = "隊伍被犯規時，對手士氣[CPASSIVE01]-<VALUE>[C]",
+}
+total = {
+  en = "When the team is fouled,\\nrival Tension <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  es = "Cuando el equipo recibe una falta,\\ntensión del rival <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  fr = "Quand l'équipe subit une faute,\\ntension adverse <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  de = "Wenn die Mannschaft gefoult wird:\\nSpannung des Gegners <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  it = "Quando la squadra subisce un fallo,\\nTensione avversaria <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  pt = "Quando o time sofre falta,\\nTensão do rival <PASSIVE_COLOR>-<VALUE>[C] <OVER_PASSIVE_INFO>",
+  ja = "チームがファウルを[受/う]けると\\n[相手/あいて]のテンション<PASSIVE_COLOR>－<VALUE>[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "本队被犯规时，对手士气<PASSIVE_COLOR>-<VALUE>[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "隊伍被犯規時，對手士氣<PASSIVE_COLOR>-<VALUE>[C]<OVER_PASSIVE_INFO>",
+}

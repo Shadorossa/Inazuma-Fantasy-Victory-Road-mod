@@ -398,7 +398,7 @@ end
 
 -- ------------------------------------------------------------------------------------------------ save events
 
--- The game is about to save (or has just loaded): the user docks are written back and the store is staged with the save.
+-- The game is about to save, or is kept in memory: the user docks are written back and the store is staged with the save.
 -- The store staged last (the store, its revision and slot): the save engine keeps a slot's blob until a new one is staged
 -- (modsave commit_staged writes only what is staged), so a save stages the store only when it is another store (a load)
 -- or it changed since (its revision; until 2026-11-24 every save encoded and staged all the docks: 79 ms a save).

@@ -58,6 +58,15 @@ if VRFW.archetype == nil then
     return list_of(C.VRFW_ARCHETYPE_TEAM_LIST, dock or 0, party or 0)
   end
 
+  --- Advanced: The points of team `party` of team set `dock`, where a team can play with several archetypes: { most = what a
+  --- whole team can have, needed = what a second or a third one needs, waiting = { number, points } of the first one that
+  --- is not in yet, nil without one }; nil where a team plays with one only.
+  function A.team_points(dock, party)
+    local most, needed, number, points = VRFW.host.command(C.VRFW_ARCHETYPE_TEAM_POINTS, dock or 0, party or 0)
+    if type(most) ~= "number" or most <= 0 then return nil end
+    return { most = most, needed = needed, waiting = number >= 0 and { number = number, points = points } or nil }
+  end
+
   --- Advanced: The archetypes of match side `side` (0 / 1), the main one first, with their rank now.
   function A.match_list(side)
     if side ~= 0 and side ~= 1 then return {} end
@@ -169,7 +178,8 @@ if VRFW.archetype == nil then
   --- Internal: the icons of `list` in the place of the build icon of a layer, the main one first; true when drawn. One
   --- archetype or none: false, the game's icon stays and the row goes away. `place`: a row of A.PLACES; `atlas`: the
   --- atlas the screen's own code draws the icon from. Every quad of the row always has a picture (A.blank), the put away
-  --- ones the empty one.
+  --- ones the empty one. Call it once the instance is set up (a setup event or a paint): asking a layer that still loads
+  --- about a mesh closes the game (nie.exe 0x55AF78).
   function A.draw_icons(layer, instance, list, place, atlas)
     if VRFW.host.menu_command(C.IS_MESH_VISIBLE, layer, MAIN_MESH, instance) ~= true then list = {} end
     local at = place[#list]
@@ -199,7 +209,10 @@ if VRFW.archetype == nil then
   function A.move_icons(layer, x, y, side)
     moved[layer] = { x = x, y = y, side = side }
     for instance, last in pairs(drawn[layer] or {}) do
-      A.draw_icons(layer, instance, last[1], last[2], last[3])
+      -- (one the game made anew and still loads is drawn at its setup)
+      if VRFW.host.menu_command(C.IS_LOADING_LAYER, layer, instance) ~= true then
+        A.draw_icons(layer, instance, last[1], last[2], last[3])
+      end
     end
   end
 end

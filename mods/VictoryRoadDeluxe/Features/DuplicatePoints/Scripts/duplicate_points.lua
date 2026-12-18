@@ -28,7 +28,7 @@ else
   info("duplicate players pay into " .. table.concat(TABLE.currencies, ", ") .. " while the save keeps one card per player")
 end
 
--- The players the team stores hold now, or nil (nothing is released until the next save) with why.
+-- The players the team stores hold now, or nil with why.
 local function held()
   local ok, ids, why = pcall(VRFW.call_export, FRAMEWORK, HELD_EXPORT)
   if not ok then return nil, tostring(ids) end
@@ -45,12 +45,14 @@ VRFW.on("save:loaded", function()
   return nil
 end)
 
--- Each game save of the loaded player slot: the box learns which players the team stores hold, for the release at the
--- slot's next read.
+-- Each save of the loaded player slot: the box learns which players the team stores hold, for the release at the slot's
+-- next read. It notes them with the game's next write of the slot, so a game only kept in memory changes nothing. Stores
+-- that cannot be read are published as unknown: the players noted with an older save may not be those of this one, and a
+-- copy a team holds must never be released.
 VRFW.on("save:before", function()
   if TABLE == nil or loaded_slot == nil or VRFW.slots.usable() ~= loaded_slot then return nil end
   local ids, why = held()
-  if ids == nil then warn("the team stores' players are not known (" .. tostring(why) .. "): no duplicate is released until the next save") end
+  if ids == nil then warn("the team stores' players are not known (" .. tostring(why) .. "): no duplicate is released until a save where they are") end
   local n, err = VRFW.card_box.hold(ids)
   if n == nil then warn("the held players were not noted: " .. tostring(err)) end
   return nil

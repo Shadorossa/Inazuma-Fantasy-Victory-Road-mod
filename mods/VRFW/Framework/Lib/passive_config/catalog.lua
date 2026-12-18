@@ -74,10 +74,11 @@ function M.exclusive(offered, own_ids)
 end
 
 --- Advanced: Who may hold a passive a mod offers: its declared holders, else by its kind (an archetype passive the
---- players, a general one the staff); answers { player = bool, staff = bool }.
+--- players, a general one the staff); answers { [word] = true } of player, staff (every staff role) and the names of the
+--- staff roles.
 function M.holders_of(declared, archetype)
   if declared == nil then return { player = archetype ~= nil, staff = archetype == nil } end
-  local out = { player = false, staff = false }
+  local out = {}
   for _, h in ipairs(declared) do out[h] = true end
   return out
 end
@@ -86,8 +87,8 @@ end
 --- ({ category, builds, effects }) and `offer` ({ mods, exclusive, rewards, archetype_of, custom, hidden, holders });
 --- `diamond` = the Diamond rarities (their passives are kept apart for staff cards). `offer.hidden` ({ [id] = true },
 --- optional): the passives whose required option row is off; they are offered nowhere and read as an empty slot
---- (M.is_hidden). `offer.holders` ({ [id] = { "player" / "staff" } }, optional): who holds a mod's passive (M.holders_of);
---- a staff-held one goes to every staff role (M.staff_offers), a player-held one to the player lists.
+--- (M.is_hidden). `offer.holders` ({ [id] = { words } }, optional): who holds a mod's passive (M.holders_of); a
+--- staff-held one goes to its staff roles (M.staff_offers), a player-held one to the player lists.
 function M.build(raws, defs, offer, diamond)
   local c = { by_id = {}, list = {}, exclusive = offer.exclusive, specials = {}, restricted = {}, custom_defs = {},
     custom = offer.custom, arch_cats = {}, diamond = diamond, hidden = {}, staff_offers = {} }
@@ -125,7 +126,7 @@ function M.build(raws, defs, offer, diamond)
       if offer.mods[r.id] then
         local h = M.holders_of(offer.holders and offer.holders[r.id], arch)
         pickable = h.player
-        if h.staff then c.staff_offers[#c.staff_offers + 1] = r.id end
+        c.staff_offers[#c.staff_offers + 1] = { id = r.id, holders = h }
       end
       if pickable and not offer.exclusive[r.id] and not c.hidden[r.id] and (M.is_general_category(category) or M.category_archetype(c, category) ~= nil) then
         keep_best(best, def, r.value, r.key, r.id)
@@ -352,9 +353,13 @@ function M.set_staff(c, role, ids)
   return unknown
 end
 
---- Advanced: The mods' passives every staff role holds besides its items' passives.
-function M.staff_offers(c)
-  return c.staff_offers
+--- Advanced: The mods' passives the staff role `role` holds besides its items' passives.
+function M.staff_offers(c, role)
+  local ids = {}
+  for _, o in ipairs(c.staff_offers) do
+    if o.holders.staff or o.holders[role] then ids[#ids + 1] = o.id end
+  end
+  return ids
 end
 
 --- Advanced: How many passives a staff role has.

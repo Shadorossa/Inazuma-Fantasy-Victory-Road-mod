@@ -1,5 +1,5 @@
---- Advanced: Library: the move level of the running match's rival: every technique at its max level where the match's
---- difficulty row (or its rival team on that row) has the generic key MaxTechniques (VRFW.rival_keys,
+--- Advanced: Library: the move level of the running match's rival: the grade its techniques are played at where the match's
+--- difficulty row (MaxTechniques) or its rival team (technique_grade, technique_power) says one (VRFW.rival_keys,
 --- docs/framework/match-difficulties.md «Rival keys»), and the grades the rival team's own members carry (a team
 --- declaration's member key `move_grades`, VRFW.rival_members), with the technique power chosen for a move.
 
@@ -7,9 +7,6 @@ local ME = VRFW.match.equipment
 local Rows = VRFW.table_files
 
 local M = {}
-
--- the answer of a key that holds: the grade word the move level readers take as the top grade
-local MAX = "max"
 
 -- { [card] = { [move] = value } } of field `field` ("grades", "powers") of the members `rows` that carry any; nil when
 -- none does.
@@ -30,19 +27,21 @@ local function members(team)
   return ok and type(rows) == "table" and rows or {}
 end
 
---- Advanced: The move level answer of `side` for match info `info`: { grade = "max" (nil: the game's grades), cards =
+--- Advanced: The move level answer of `side` for match info `info`: { grade = "max" or a number (1 = G2; nil: the game's
+--- grades), power = the technique power of the moves at the last grade (nil: the game's), cards =
 --- { [card] = { [move] = grade } } (nil: none), powers = { [card] = { [move] = power } } (nil: none),
---- source } when the rival of that match plays its techniques at their max level or its team's members carry their own grades, else nil. A member's own grade wins over `grade`.
+--- source } when the rival of that match has any of them, else nil. A member's own grade wins over `grade`, his own power
+--- over `power`.
 function M.for_match_info(info, side)
   if side ~= "rival" then return nil end
   local game, diff = ME.match_of(info)
   if not game then return nil end
   local team = Rows.team(game, diff)
-  local _, max = VRFW.rival_keys(VRFW.ids.unsigned(game), diff, team)
+  local _, grade, power = VRFW.rival_keys(VRFW.ids.unsigned(game), diff, team)
   local rows = members(team)
   local cards = member_values(rows, "grades")
-  if not max and not cards then return nil end
-  return { grade = max and MAX or nil, cards = cards, powers = member_values(rows, "powers"), source = string.format("difficulty %d", diff) }
+  if not grade and not power and not cards then return nil end
+  return { grade = grade, power = power, cards = cards, powers = member_values(rows, "powers"), source = string.format("difficulty %d", diff) }
 end
 
 --- Advanced: The move level answer of `side` for the running match.

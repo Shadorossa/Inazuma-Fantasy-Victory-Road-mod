@@ -1,7 +1,7 @@
 id = "VRFW"
 # The framework's own name and description (the Mods screen and ModManager show them).
 name = "VRFW"
-version = "0.4.10"
+version = "0.5.0"
 vrfw = "0.4.6"
 format = 1
 description = {
@@ -95,14 +95,15 @@ tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passiv
 # ShareMember.*: the [[VRFW.Share.MemberInfo]] providers of a team file member's card, passives and look (CardSkinApply: the look an import puts back)
 # (Features/ShareFiles/MemberInfo), called by VRFW.share at each team export; CardHolders.*: the [[VRFW.CardHolder]]
 # providers of the players the team docks and the team loadouts hold (Features/CharacterBank/card_holders.toml), CardHolders.Held:
-# every provider's answer in one list (Scripts/card_holders.lua); ItemSuccessors.Of, OfPassive: the item or passive id a stored one stands for now
-# after the item migrations (Features/Inventory/Scripts/item_successors.lua); TeamLoadout.WornSets / Wears / PlacingSet: what each member of the
-# worn team plays, the build one card plays now and the set named for a placement, TeamLoadout.BuildGet: the text of one build of a card, TeamLoadout.Members:
+# every provider's answer in one list (Scripts/card_holders.lua); TeamLoadout.WornSets / Wears / PlacingSet: what each member of the
+# worn team plays, the build one card plays now and the set named for a placement, TeamLoadout.BuildGet: the text of one build of a card,
+# TeamLoadout.SetList / BuildPut / SetDelete / ExtraDelete / BuildRefGet / BuildRefPut: a card's builds, writing and deleting one and the build a team
+# slot plays (Victory Road Deluxe's miximax cleanup at load, Features/Spirit/Scripts/miximax_cleanup.lua), TeamLoadout.Members:
 # the member handles of a team set, which the team looks list (lib/team_loadout/look_players) (Features/Docks/Scripts/team_loadout.lua);
 # KitCombination.WornDesign / WearFileDesign: the kit design a team set wears, written to and put back from a team file
 # (Features/Docks/Scripts/kit_combination.lua).
 # PickerMissing.Album: the items of an equip picker in their order, whose missing ones its list shows (Features/Docks/Scripts/picker_missing.lua).
-functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "ItemSuccessors.Of", "ItemSuccessors.OfPassive", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.ExtraToSet", "TeamLoadout.Members", "KitCombination.WornDesign", "KitCombination.WearFileDesign", "PickerMissing.Album"]
+functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.SetList", "TeamLoadout.BuildPut", "TeamLoadout.SetDelete", "TeamLoadout.ExtraDelete", "TeamLoadout.BuildRefGet", "TeamLoadout.BuildRefPut", "TeamLoadout.Members", "KitCombination.WornDesign", "KitCombination.WearFileDesign", "PickerMissing.Album"]
 
 [layout]
 script_folders = ["archetypes", "camera_drives", "community_links", "contact_maps", "data_compilers", "editor", "random_teams", "redeem_codes", "screen_art", "story_start", "talk_templates"]

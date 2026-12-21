@@ -29,9 +29,6 @@ if VRFW.tab_pager == nil then
     spec.pinned = math.max(0, math.min(spec.pinned or 0, (spec.per_page or 1) - 1))
     p.caps = VRFW.tab_bar_caps.new()
     VRFW.tab_pages.active = p
-    if p:pages() > 1 then
-      VRFW.tab_pages.hook_guide()
-    end
     return p
   end
 

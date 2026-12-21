@@ -1,4 +1,4 @@
---- Library: the rival players' training: the free points of each rival card spent on his position's stats for one match.
+--- Library: the rival players' training for one match: a split by hand, else the CPU's spread of each rival's free points on his position's stats.
 
 local Rules = require "lib/training_rules"
 local Stats = VRFW.character.stats
@@ -12,56 +12,23 @@ local POSITION_KEY = Rivals.POSITION_KEY
 
 local M = {}
 
-local SETTINGS = nil   -- { spread, useful_floor, kept = { i, ... }, [position code] = { stats = { i, ... }, set = { [i] = true } }, useless = { [code] = set } }
+local CPU = nil        -- how the CPU trains the rivals ([config.rival_training], VRFW.training cpu), false when off
 local RULES = nil      -- the training rules of the config (nil: rivals are not trained)
 local RIVAL_LUCK = {}  -- [card] = luck delta of the trained rivals, this match
 
--- the stat indices of a config list of stat names and their set, or nil and the first bad name
-local function stat_list(names)
-  local out, set = {}, {}
-  for _, name in ipairs(type(names) == "table" and names or {}) do
-    local i = Stats.INDEX[tostring(name):lower()]
-    if i == nil or i == Rules.SPEED or set[i] then return nil, tostring(name) end
-    out[#out + 1], set[i] = i, true
-  end
-  return out, set
-end
-
--- the rival settings of the mod's options.toml [config.rival_training], or nil and the reason
-local function read_settings()
-  local spread = VRFW.config("rival_training.spread")
-  if spread ~= "priority" and spread ~= "even" then
-    return nil, string.format("spread = %s is not \"priority\" or \"even\"", tostring(spread))
-  end
-  local floor = VRFW.config("rival_training.useful_floor")
-  if type(floor) ~= "number" or floor < 0 then return nil, "useful_floor is not a number of 0 or more" end
-  local kept, bad = stat_list(VRFW.config("rival_training.kept"))
-  if not kept then return nil, string.format("kept: stat %s unknown, speed or repeated", bad) end
-  local s = { spread = spread, useful_floor = math.floor(floor), kept = kept, useless = {} }
-  for code, key in pairs(POSITION_KEY) do
-    local stats, set = stat_list(VRFW.config("rival_training." .. key))
-    if not stats then return nil, string.format("%s: stat %s unknown, speed or repeated", key, set) end
-    if #stats > 0 then s[code] = { stats = stats, set = set } end
-    local useless_list, useless_set = stat_list(VRFW.config("rival_training.useless." .. key))
-    if not useless_list then return nil, string.format("useless.%s: stat %s unknown, speed or repeated", key, useless_set) end
-    s.useless[code] = useless_set
-  end
-  return s
-end
-
--- the settings and rules, read once; nil when the training or the rival settings are off
+-- the CPU's settings and the rules, read once; nil when the training or the rival settings are off
 local function settings()
-  if SETTINGS == nil then
+  if CPU == nil then
     local why
     RULES, why = Rules.read_config()
     if RULES and not Rules.publish_highest() then RULES, why = nil, Rules.LIMITS_TABLE .. " not written" end
-    if RULES then SETTINGS, why = read_settings() end
-    if not SETTINGS then
+    if RULES then CPU, why = VRFW.training.cpu(VRFW.config("rival_training") or {}) end
+    if not CPU then
       warn("rival players are not trained: " .. tostring(why))
-      SETTINGS = false
+      CPU = false
     end
   end
-  return SETTINGS or nil, RULES
+  return CPU or nil, RULES
 end
 
 -- the card's untrained values at `level` [0..8] (speed 0)
@@ -73,46 +40,25 @@ local function base_of(card, level)
   return base
 end
 
--- the deltas of a rival card trained for position `pos` with stat priorities `wanted`, or nil and the reason
-local function train(card, pos, level, wanted, known)
-  local s, rules = settings()
-  if not s then return nil, "the rival settings are off" end
-  if not Stats.has(card) then return nil, "no own stats" end
+-- the deltas of a rival card of position code `pos` at `level`, or nil and the reason: his split by hand `split`
+-- (the player's rule of [config.training], scaled from the level it was trained at and fitted), else the CPU's spread of his
+-- free points on `wanted` = { stats = { i, ... }, spread } (always the "trade" rule, the kept stats never drained)
+local function train(card, pos, level, split, wanted, known)
+  local cpu, rules = settings()
+  if not cpu then return nil, "the rival settings are off" end
+  local own = Stats.card(card)
+  if not own then return nil, "no own stats" end
+  local key = POSITION_KEY[pos]
   if not Rules.has_position(rules, pos) then return nil, "no training pairs for the position" end
+  local base = known or base_of(card, level)
+  local total = Rules.free_points(rules, card, level, base)
+  if split then
+    local d, lowest, fitted = rules.native:by_hand(key, base, total, split, own.growth, level, split.level)
+    return d, nil, base, lowest, fitted
+  end
   if not wanted then return nil, "no stats for the position" end
-  local base, bonus = known or base_of(card, level), Rules.zeros()
-  local c = Rules.context({ rule = "trade", floor_percent = rules.floor_percent, max_value = rules.max_value, pairs = rules.pairs },
-    pos, base, bonus, Rules.free_points(rules, card, level, base))
-  local d = Rules.zeros()
-  if s.useful_floor > 0 then
-    local useless = s.useless[pos] or {}
-    for i = 0, Rules.COUNT - 1 do
-      if i ~= Rules.SPEED and not wanted.set[i] and not useless[i] then
-        c.lo[i] = math.max(c.lo[i], math.min(s.useful_floor - base[i], 0))
-      end
-    end
-  end
-  for _, i in ipairs(s.kept) do c.lo[i] = 0 end
-  if wanted.spread == "even" then
-    local n = #wanted.stats
-    local share, rest = math.floor(c.total / n), c.total % n
-    for k, i in ipairs(wanted.stats) do
-      local want = share + ((k <= rest) and 1 or 0)
-      Rules.set(c, d, i, d[i] + math.min(want, c.hi[i] - d[i]))
-    end
-  end
-  for _, i in ipairs(wanted.stats) do
-    local free = Rules.available(c, d)
-    if free > 0 then Rules.set(c, d, i, d[i] + math.min(free, c.hi[i] - d[i])) end
-  end
-  for _, i in ipairs(wanted.stats) do
-    local drains = false
-    for _, partner in ipairs(Rules.partners(c, i)) do
-      if not wanted.set[partner] then drains = true end
-    end
-    if drains and Rules.available(c, d) <= 0 then Rules.set(c, d, i, c.hi[i]) end
-  end
-  return d, nil, base, c.lo
+  local d, lowest = rules.native:cpu(cpu, key, base, total, wanted.stats, wanted.spread)
+  return d, nil, base, lowest
 end
 
 local function describe(card, pos, level, base, d, card_pos)
@@ -126,26 +72,17 @@ local function describe(card, pos, level, base, d, card_pos)
   return string.format("%s %s Lv %d: %s", VRFW.ids.hex_text(card), plays, level, table.concat(parts, ", "))
 end
 
--- the training a rival's team member row asks for (stat indices, first to last; speed and repeats left out), or nil
-local function own_wish(list)
-  local stats, set = {}, {}
-  for _, i in ipairs(list or {}) do
-    if i ~= Rules.SPEED and not set[i] then
-      stats[#stats + 1], set[i] = i, true
-    end
-  end
-  return #stats > 0 and { stats = stats, set = set, spread = "priority" } or nil
-end
-
--- trains the rivals that VRFW's rival players rule set up for a match whose difficulty has the key Trained and answers
--- with its signal: each one's stats are his archetype's, else the rule's training_stats, else the settings' own list
--- of his position ([config.rival_training])
+-- trains the rivals that VRFW's rival players rule set up and answers with its signal: a rival with a split by hand
+-- (team member key `training`) gets it; on a match whose difficulty has the key Trained every other rival gets the
+-- CPU's spread on his archetype's stats, else the rule's training_stats, else the settings' list of his position
+-- ([config.rival_training])
 local function train_rival_players()
   RIVAL_LUCK = {}
   local set_up = VRFW.rival_players.applied()
   if not set_up then return end
   local game, diff, mode = set_up.game, set_up.difficulty, set_up.play_mode
-  local rp = (game and diff) and Rivals.rule(game, diff, mode, "rival") or nil
+  -- the rule the rival team takes its passives from; a team that takes none is trained as the match's rule says
+  local rp = (game and diff) and (Rivals.rule(game, diff, mode, "rival", set_up.team) or Rivals.rule(game, diff, mode, "rival")) or nil
   local by = rp and string.format("rule %s/%s", rp.source, rp.name) or string.format("difficulty %s", tostring(diff))
   local level = set_up.level
   local s = settings()
@@ -168,7 +105,9 @@ local function train_rival_players()
       local values = Stats.has(card) and base_of(card, level) or nil
       known[card] = values
       local place = rival.place
-      rows[#rows + 1] = { card = card, pos = POSITION_KEY[place] and place or own, own = own, base = values, wish = rival.training }
+      local split = rival.split
+      local plays = POSITION_KEY[place] and place or own
+      rows[#rows + 1] = { card = card, pos = (split and split.position) or plays, own = own, base = values, split = split }
     end
   end
   VRFW.time.mark_step("training: cards and base stats")
@@ -180,11 +119,11 @@ local function train_rival_players()
     local pick = picks[card]
     if pick then VRFW.rival_players.set_training(card, pick.index) end
     local st = (pick and pick.stats[pos]) or (rp and rp.training.stats[pos])
-    -- his team member row's own list (member key `training`) first, then his archetype's, the rule's, the settings'
-    local wanted = own_wish(row.wish) or (st and { stats = st.list, set = st.set, spread = "priority" })
-      or (s[pos] and { stats = s[pos].stats, set = s[pos].set, spread = s.spread }) or nil
-    if wanted and #wanted.stats > 0 then
-      local d, why, base, lowest = train(card, pos, level, wanted, known[card])
+    -- the archetype's stats, the rule's, the settings' of his position
+    local wanted = (st and { stats = st.list, spread = "priority" })
+      or { stats = s:stats(POSITION_KEY[pos]), spread = s:spread() }
+    if row.split or (set_up.cpu and #wanted.stats > 0) then
+      local d, why, base, lowest, fitted = train(card, pos, level, row.split, wanted, known[card])
       if d then
         local floors, points = {}, {}
         for i = 0, Rules.GAME_STATS - 1 do
@@ -196,7 +135,8 @@ local function train_rival_players()
         end
         VRFW.rival_players.set_training(card, nil, floors, points)
         if d[Rules.LUCK] ~= 0 then RIVAL_LUCK[card] = d[Rules.LUCK] end
-        lines[#lines + 1] = (pick and (pick.name .. " ") or "") .. describe(card, pos, level, base, d, row.own)
+        local how = row.split and ("by hand" .. (fitted and ", fitted" or "") .. ": ") or ""
+        lines[#lines + 1] = how .. (pick and (pick.name .. " ") or "") .. describe(card, pos, level, base, d, row.own)
       else
         lines[#lines + 1] = string.format("%s %s not trained (%s)", VRFW.ids.hex_text(card), POSITION_KEY[pos], why)
       end

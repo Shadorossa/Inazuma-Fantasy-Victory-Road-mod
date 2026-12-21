@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus A: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_39"
 text = {
-  en = "South Cirrus (Past) A",
-  es = "South Cirrus (pasado) A",
-  fr = "Nagumohara (passé) A",
-  de = "South Cirrus (früher) A",
-  it = "South Cirrus (passato) A",
-  pt = "Nagumohara (passado) A",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ａ",
-  zh_hans = "过去的南云原A",
-  zh_hant = "過去的南雲原A",
+  en = "Tobias Tideford",
+  es = "Tobias Tideford",
+  fr = "Tobias Tideford",
+  de = "Tobias Tideford",
+  it = "Tobias Tideford",
+  pt = "Tobias Tideford",
+  ja = "[潮見/しおみ] [岳史/たけし]",
+  zh_hans = "潮见 岳史",
+  zh_hant = "潮見 岳史",
 }
 
 # South Cirrus Past A: own stats and own passive Cirrus Wall (owner 2026-12-03): with a wind teammate: his block power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 201, control = 200, technique = 189, pressure = 270, physical = 235, intelligence = 316, agility = 183, stamina = 165 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Cyclone" = 6, "VR.Technique.Spinning_Cut" = 16, "VR.Technique.Whirlwind_Twister" = 12, "VR.Technique.Double_Cyclone" = 30 }
 
 [edit.passive]
 name = {

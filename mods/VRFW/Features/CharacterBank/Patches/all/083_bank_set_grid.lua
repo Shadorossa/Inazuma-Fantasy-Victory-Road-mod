@@ -224,13 +224,22 @@ if VRFW.bank_set_grid == nil then
     return row ~= nil and G.on.entries[row + 1] or nil
   end
 
-  -- The focused card shows on his page: a set card wears its set, his own card his base build.
+  -- The set a grid entry dresses the player in while focused: a set card its set, his own card his card as it is with
+  -- no set (owner 2026-12-21: the base card never shows anything of his sets); nil for the «+» card.
+  local function entry_wear(entry)
+    if entry.set ~= nil then
+      return entry.set.slot
+    end
+    return entry.base and TL().OWN_CARD or nil
+  end
+
+  -- The focused card shows on his page: a set card wears its set, his own card his pure base card.
   local function show_focused()
     local entry = G.focused()
     if entry == nil then
       return
     end
-    wear(entry.handle, entry.set ~= nil and entry.set.slot or nil)
+    wear(entry.handle, entry_wear(entry))
     if type(UpdatePersonalPlate) == "function" then
       UpdatePersonalPlate(entry.handle)
     end
@@ -399,9 +408,9 @@ if VRFW.bank_set_grid == nil then
     return not (G.opts.refuse_greyed and type(IsGrayOutBankChara) == "function" and IsGrayOutBankChara(handle))
   end
 
-  -- True when the bank's grid filters on `handle`: not the hidden card box, not a player a bank rule keeps retail.
+  -- True when the bank's grid filters on `handle`: not a player a bank rule keeps retail.
   local function applies(handle)
-    if TL() == nil or VRFW.host.command(C.VRFW_CARD_BOX_BANK_ACTIVE) == true then
+    if TL() == nil then
       return false
     end
     local Bank = VRFW.bank_commands

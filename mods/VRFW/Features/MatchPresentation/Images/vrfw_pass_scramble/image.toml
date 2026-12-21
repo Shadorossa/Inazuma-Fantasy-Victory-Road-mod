@@ -4,12 +4,15 @@ type = "VRFW.Image"
 # his own game files. Source: the crossbar of digit 4 of the game's num_cover digits (set 02 red = the AT number's, set
 # 01 blue = the DF number's): its right end (11 x 15 texels, with its chamfered corner and light rim), 8 columns of its
 # middle, and the right end mirrored as the left end, 30 x 15 texels drawn at the graft's value_scale like the digits.
+# The green digits and the green dash (owner 2026-12-18): the sure winner's numbers, the game's red num_cover digits (set
+# 02) turned a third of the hue circle to green, 68 x 64 texels like the game's, same font and size; the green dash
+# is the red one turned the same way. The value prims cannot draw them: the graft lays them out as quads.
 # 220_img is outside the dark theme's folders, so no theme recolours it.
 atlas = "#/menu/220_img/vrfw_pass_scramble/vrfw_pass_scramble.g4tx"
 
 [[VRFW.ImageTexture]]
 id = "vrfw_pass_scramble"
-size = [68, 16]
+size = [700, 84]
 
 [[VRFW.ImageTexture.sprites]]
 id = "vrfw_pass_scramble_dash_red"
@@ -21,6 +24,82 @@ id = "vrfw_pass_scramble_dash_blue"
 x = 36
 recipe = "dash_blue"
 size = [30, 15]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_dash_green"
+x = 72
+recipe = "dash_green"
+size = [30, 15]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_0"
+x = 0
+y = 20
+recipe = "digit0_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_1"
+x = 70
+y = 20
+recipe = "digit1_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_2"
+x = 140
+y = 20
+recipe = "digit2_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_3"
+x = 210
+y = 20
+recipe = "digit3_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_4"
+x = 280
+y = 20
+recipe = "digit4_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_5"
+x = 350
+y = 20
+recipe = "digit5_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_6"
+x = 420
+y = 20
+recipe = "digit6_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_7"
+x = 490
+y = 20
+recipe = "digit7_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_8"
+x = 560
+y = 20
+recipe = "digit8_green"
+size = [68, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_green_9"
+x = 630
+y = 20
+recipe = "digit9_green"
+size = [68, 64]
 
 [[VRFW.ImageRecipe]]
 id = "digit4_red"
@@ -79,3 +158,68 @@ ops = [
     { op = "paste", image = "dash_blue_middle", at = [11, 0] },
     { op = "paste", image = "dash_blue_right", at = [19, 0] },
 ]
+
+[[VRFW.ImageRecipe]]
+id = "dash_green"
+from = "dash_red"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit0_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_0"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit1_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_1"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit2_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_2"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit3_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_3"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit4_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_4"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit5_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_5"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit6_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_6"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit7_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_7"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit8_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_8"
+ops = [{ op = "hue", turns = 0.334 }]
+
+[[VRFW.ImageRecipe]]
+id = "digit9_green"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_9"
+ops = [{ op = "hue", turns = 0.334 }]

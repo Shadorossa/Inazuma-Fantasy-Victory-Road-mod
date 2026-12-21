@@ -25,6 +25,7 @@ local HLB_CMND_POS = @crc:CMND_SET_LAYER_LOCAL_POS@
 local HLB_CMND_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@
 local HLB_vis = {}
 local HLB_count = 0
+local HLB_version = 0      -- counts the changes of the shown icons (the strip lays its row out again on a change)
 local HLB_aura_count = 0   -- the round icons shown (the game puts the team tiles after them)
 local HLB_anchor_x = 0     -- the row anchor's x as last placed
 local HLB_last = nil       -- the anchor place last written (nil = write it at the next Step)
@@ -58,6 +59,7 @@ local function HLB_Observe(id, layer, idx, on)
   if (t[k] == true) ~= v then
     t[k] = v
     HLB_count = HLB_count + (v and 1 or -1)
+    HLB_version = HLB_version + 1
     if layer == HLB_AURA then
       HLB_aura_count = HLB_aura_count + (v and 1 or -1)
     end
@@ -178,13 +180,17 @@ local function HLB_GameTiles()
 end
 
 -- What hud_passives.lua reads of the game's row: the game's step between two tiles (tile units), the place of a row
--- item in the anchor joint's pixels (x, y from its x in tile units) and the shown game tiles with their side.
+-- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side and the
+-- version of the shown tiles (it changes whenever one is shown or hidden).
 BasicQOL.match_buff = {
   step = HLB_STEP,
   place = function(units)
     return HLB_PlaceX(units), HLB_PlaceY(0)
   end,
   game_tiles = HLB_GameTiles,
+  version = function()
+    return HLB_version
+  end,
 }
 
 local function HLB_Apply(force)

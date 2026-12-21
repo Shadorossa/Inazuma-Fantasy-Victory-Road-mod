@@ -1,0 +1,34 @@
+# Hand-made (edit freely).
+type = "VRFW.Team"
+
+# «South Cirrus»: the South Cirrus squad of Inazuma Eleven Cross, the twelve Cross versions of its players
+# (Content/Characters/Series/IECross/c90000360 to c90000470: their team of origin is the team_1 of c11010200).
+# Destin is its coach (owner 2026-12-19), so the eleven on the pitch are 3 defenders, 4 midfielders and 3 forwards,
+# and the formation is his 3-3-1-3 (Features/MatchFormats/Formations/formation_config.toml).
+level = 1  # the team row; its match level is the tab's (Nv. 200)
+formation = "VictoryRoadDeluxe.Formation.South_Cirrus_3_3_1_3"  # 3-3-1-3
+kit = "VR.Kit.South_Cirrus"
+stadium = "VR.Stadium.South_Cirrus_School_Ground"  # b10g001, the South Cirrus school field
+emblem = { base = "VR.Crest.South_Cirrus" }  # its own crest: emblem.png beside this file
+belong_team = { name = "cross_south_cirrus_belong_team" }
+appears = [
+  { list = "cross_tab" },
+  { list = "bb_stadium", category = "main", season = "series_10", sort_after = "VictoryRoadDeluxe.Team.Ct_Cx_Pierrot_Chaos_BB" },  # Estadio BB copy of the Cross season, last of the Cross teams
+]
+name = {
+  all = "South Cirrus",
+}
+members = [
+  "VictoryRoadDeluxe.Character.Alix_La_Fontaine_Cross",  # GK
+  "VictoryRoadDeluxe.Character.Cade_Shelby_Cross",  # DF
+  "VictoryRoadDeluxe.Character.Lemmy_Stretchen_Cross",  # DF
+  "VictoryRoadDeluxe.Character.Kelvin_Steelborne_Cross",  # DF
+  "VictoryRoadDeluxe.Character.Starla_Thorn_Cross",  # MF
+  "VictoryRoadDeluxe.Character.Ivan_Mercer_Cross",  # MF
+  "VictoryRoadDeluxe.Character.Cedric_Freud_Cross",  # MF
+  "VictoryRoadDeluxe.Character.Thierry_Reyes_Cross",  # MF · playmaker
+  "VictoryRoadDeluxe.Character.Nikas_Himmelstein_Cross",  # FW
+  "VictoryRoadDeluxe.Character.Briar_Bloomhurst_Cross",  # FW
+  "VictoryRoadDeluxe.Character.Raika_Shinohara_Cross",  # FW
+  { card = "VictoryRoadDeluxe.Character.Destin_Billows_Cross", slot = 19, number = 0 },  # Destin · coach
+]

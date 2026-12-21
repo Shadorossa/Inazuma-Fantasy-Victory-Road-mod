@@ -631,6 +631,9 @@ function Board.Teachers(base, handles)
   local lists, players, present = Board.MovesOf(given)
   local can, out = {}, {}
   for i, h in ipairs(given) do
+    -- the slot levels of this player: one learn list read, only once a move of his may be taught (a bank of thousands
+    -- read it per slot before: owner log 2026-12-18, 140-200 ms per partner list)
+    local levels = nil
     for slot, m in ipairs(lists[i]) do
       local ok = can[m]
       if ok == nil then
@@ -639,9 +642,13 @@ function Board.Teachers(base, handles)
         can[m] = ok
       end
       local p = ok and present[players[i]] or nil
-      if p and Rules.slot_open(p[1], slot, p[2], players[i]) then
-        out[#out + 1] = h
-        break
+      if p then
+        levels = levels or Rules.slot_levels(p[1], players[i]) or {}
+        local need = levels[slot]
+        if need ~= nil and p[2] >= need then
+          out[#out + 1] = h
+          break
+        end
       end
     end
   end

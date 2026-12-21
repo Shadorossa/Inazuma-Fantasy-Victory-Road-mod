@@ -31,7 +31,8 @@ if VRFW.archetype == nil then
       rank_down = rank_down, effects = effects, ranks = ranks, kickoff = kickoff }
   end
 
-  --- Internal: the numbers of the declared archetypes, ascending (empty when no mod declares one).
+  --- Internal: the numbers of the listed archetypes, ascending (empty when no mod declares one); one its mode picks
+  --- itself (`pick_state`) is not listed.
   function A.numbers()
     local out = {}
     while true do
@@ -103,6 +104,47 @@ if VRFW.archetype == nil then
   --- Internal: the text `key` of archetypes_keys.toml, filled.
   function A.text(key, ...)
     return VRFW.text_fold.fill_template(VRFW.host.text("VRFW." .. key), ...)
+  end
+
+  -- The game's text colour tags of a split amount: its highlight (the orange of a passive's values) and the greyed-out one.
+  local SPLIT_ON, GREY_ON, COLOUR_OFF = "[CPASSIVE01]", "[CGRAYOUT04]", "[C]"
+
+  -- `value` for the player: whole when it is, else one decimal, with the language's decimal separator (VRFW.archetype_decimal).
+  local function part_text(value)
+    local text = string.format("%.1f", value):gsub("%.0$", "")
+    if text:find("%.") then text = text:gsub("%.", A.text("archetype_decimal")) end
+    return text
+  end
+
+  --- Internal: `text` (an effects text of the game or a mod) for a team that plays with `n` archetypes: every amount (a
+  --- number with a sign or a percent sign) shows its part, 1 / n of it, in the game's highlight colour, and the whole amount
+  --- after it in grey brackets («DF +30 % (+60 %)»). `n` of 1 or less leaves the text as it is. The part is the one the
+  --- match applies (Archetype.share = 1 / the places taken, Scripts/archetype.lua). Call it when a page is drawn.
+  function A.split_effects(text, n)
+    if type(text) ~= "string" or type(n) ~= "number" or n <= 1 then return text end
+    local out, at = {}, 1
+    while true do
+      local from, to, sign, digits = text:find("([%+%-]?)(%d+)", at)
+      if from == nil then break end
+      local fraction = text:match("^[%.,]%d+", to + 1)    -- «7,5»: the decimals belong to the number
+      if fraction ~= nil then
+        digits, to = digits .. fraction, to + #fraction
+      end
+      local tail = text:match("^%s?%%", to + 1) or ""
+      local whole = tonumber((digits:gsub(",", ".")))
+      -- an amount carries a sign or a percent sign; a bare number (a count, a time) stays
+      if whole ~= nil and (sign ~= "" or tail ~= "") then
+        out[#out + 1] = text:sub(at, from - 1)
+        local piece = sign .. part_text(whole / n) .. tail
+        out[#out + 1] = SPLIT_ON .. piece .. COLOUR_OFF .. " " .. GREY_ON .. "(" .. sign .. digits .. tail .. ")" .. COLOUR_OFF
+        at = to + #tail + 1
+      else
+        out[#out + 1] = text:sub(at, to)
+        at = to + 1
+      end
+    end
+    out[#out + 1] = text:sub(at)
+    return table.concat(out)
   end
 
   --- Internal: draws sprite `sprite` of atlas `atlas` on texture slot `slot`.

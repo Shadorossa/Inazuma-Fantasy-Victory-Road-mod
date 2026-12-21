@@ -266,7 +266,7 @@ local function draw_icon(part, instance, slot, look)
     return
   end
   if part.sprite[instance] ~= look.icon_sprite then
-    menu(VRFW.commands.SET_SPRITE, part.layer, L.atlas, look.icon_sprite, L.slot_frame, 0, instance)
+    menu(VRFW.commands.SET_SPRITE, part.layer, look.icon_atlas, look.icon_sprite, L.slot_frame, 0, instance)
   end
   part.sprite[instance], part.slot[instance] = look.icon_sprite, slot
   local scale_x = look.tag_aspect * size.icon_height / frame.width
@@ -344,12 +344,13 @@ local function draw_ring(instance, handle, hide)
   end
 end
 
--- The rows' layers and the looks' sprite ids, made at the first Step.
+-- The rows' layers and the looks' sprite and atlas ids, made at the first Step.
 local function rows()
   if BuffBar.rows == nil then
     local L = BuffBar.L
     for _, look in pairs(BuffBar.looks) do
       look.icon_sprite = VRFW.crc32(look.tag)
+      look.icon_atlas = VRFW.crc32(look.tag_atlas)
       look.fill_sprite = look.fill and VRFW.crc32(look.fill) or nil
     end
     BuffBar.rows = {

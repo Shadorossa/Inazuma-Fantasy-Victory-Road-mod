@@ -31,7 +31,10 @@ if VictoryRoadDeluxe.pe_plate == nil then
   P.FRAME_SPRITE = VRFW.crc32("hp_base01")
   P.GAUGE_ATLAS = VRFW.crc32("#/menu/02_btl/btl06/btl06_13/<LG>/btl06_13.g4tx")
   P.FILL_SPRITE = VRFW.crc32("hp_bar02")
-  P.OWN_ATLAS = VRFW.crc32("#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx")
+  -- the points HUD's atlases (Features/MatchResources/Images/victoryroaddeluxe_points_hud): the lettered «PE» tag in the
+  -- one with a file for each language, the digits in the one for every language
+  P.TAG_ATLAS = VRFW.crc32("#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx")
+  P.DIGIT_ATLAS = VRFW.crc32("#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx")
   P.TAG_SPRITE = VRFW.crc32("victoryroaddeluxe_points_pe_tag01")
   P.DIGIT_SPRITES = {}
   for d = 0, 9 do
@@ -264,7 +267,7 @@ if VictoryRoadDeluxe.pe_plate == nil then
       Menu(C.SET_MESH_VISIBLE, layer, mesh, false, 0)
     end
     if layer == P.TAG then
-      Menu(C.SET_SPRITE, layer, P.OWN_ATLAS, P.TAG_SPRITE, P.FRAME_SPRITE, 0, 0)
+      Menu(C.SET_SPRITE, layer, P.TAG_ATLAS, P.TAG_SPRITE, P.FRAME_SPRITE, 0, 0)
     elseif layer == P.FILL then
       Menu(C.SET_SPRITE, layer, P.GAUGE_ATLAS, P.FILL_SPRITE, P.FRAME_SPRITE, 0, 0)
     else
@@ -302,7 +305,7 @@ if VictoryRoadDeluxe.pe_plate == nil then
         Place(layer, P.digit_box(k))
         if P.digit[layer] ~= d then
           P.digit[layer] = d
-          Menu(C.SET_SPRITE, layer, P.OWN_ATLAS, P.DIGIT_SPRITES[d], P.FRAME_SPRITE, 0, 0)
+          Menu(C.SET_SPRITE, layer, P.DIGIT_ATLAS, P.DIGIT_SPRITES[d], P.FRAME_SPRITE, 0, 0)
         end
       end
       VRFW.paint.show(layer, 0, d ~= nil)

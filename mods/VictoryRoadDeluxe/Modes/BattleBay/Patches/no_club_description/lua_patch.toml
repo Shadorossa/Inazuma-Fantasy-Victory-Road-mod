@@ -1,0 +1,16 @@
+type = "VRFW.Game.LuaPatch"
+# Battle Bay team choice: no club description (owner 2026-12-19). Menus/battle_bay_run_settings.toml takes the game's X
+# command and the description plate out of enjoy_team_select_menu; this patch takes the plate's «X Descripción» footer
+# entry out of every script of that menu.
+
+[[add]]
+script = "enjoy_team_select_menu"
+folder = "screens"
+
+[[add]]
+script = "enjoy_team_select_menu_campaign"
+folder = "screens"
+
+[[add]]
+script = "enjoy_team_select_menu_offline"
+folder = "screens"

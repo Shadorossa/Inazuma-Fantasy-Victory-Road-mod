@@ -1746,12 +1746,15 @@ function Board.on_function(key)
     if editable(row) then
       Board.run(change, row)
     end
-  elseif key == KEY.ROW_ACTION then
-    Board.run_row_action(Board.HOST.ROW, row)
-  elseif key == KEY.X_ACTION then
-    Board.run_row_action(Board.HOST.X, row)
-  elseif key == KEY.L2_ACTION then
-    Board.run_row_action(Board.HOST.L2, row)
+  elseif key == KEY.ROW_ACTION or key == KEY.X_ACTION or key == KEY.L2_ACTION then
+    -- a padlocked row refuses the row actions (raise, partners, power) with the refusal sound; its guide line already
+    -- says at which level the slot opens (Board.run_row_action offers nothing on it either)
+    if row ~= nil and Board.locked(row) then
+      refuse()
+      return
+    end
+    Board.run_row_action(key == KEY.ROW_ACTION and Board.HOST.ROW or key == KEY.X_ACTION and Board.HOST.X
+      or Board.HOST.L2, row)
   end
 end
 
@@ -1927,9 +1930,11 @@ local function context(entry, row)
     screen = Board.api}
 end
 
--- The first entry of `host` available on row `row`, and its context.
+-- The first entry of `host` available on row `row`, and its context. A row that is not editable (closed by level, or the
+-- board read-only) offers no action at all: the keys, their guide marks and the side hints all ask here, so a padlocked
+-- row can not be raised, swapped or given partners by a key (the click path asks the same through `editable`).
 local function available_entry(host, row)
-  if row == nil then
+  if row == nil or Board.read_only() or Board.locked(row) then
     return nil
   end
   for _, e in ipairs(entries_of(host)) do
@@ -2118,9 +2123,8 @@ local MOVE_REFUSAL_TEXT = {
 }
 -- The carrier kinds SLOT_OF answers.
 local CARRIER = {MIXIMAX = 1, CHANGE = 2}
--- MIXIMAX_CANDIDATES' code when no saved card can be the partner, and MIXIMAX_SET's when the base wears his own card
--- (a miximax belongs to a set of his, owner 2026-12-15) (Spirit/Scripts/miximax.lua).
-local MIXIMAX_NO_PARTNER, MIXIMAX_NO_BASE_SET = 23, 26
+-- MIXIMAX_CANDIDATES' code when no saved card can be the partner (Spirit/Scripts/miximax.lua).
+local MIXIMAX_NO_PARTNER = 23
 -- The partner pick's values (in one table: the screen chunk is near Lua's 200 locals): the hex digits of one packed
 -- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick), the values before the cards of
 -- one of its refusal groups, the CHARA_STATUS field of a card's character, and pick_partner's code when the
@@ -2218,21 +2222,25 @@ local function pick_partner(command, cover, step)
     set = tonumber(set) or 0}
 end
 
--- Stores the miximax of the shown player with `partner` ({hdl, move, set}) in the set he wears. A miximax belongs to a
--- set on both sides, never to the player himself (owner 2026-12-15): the partner picked with his own card (he has no
--- set yet) gets a new set, a copy of what he wears; the base wearing his own card gets a new set «Miximax: <partner>»
--- (his miximax extra build with that partner, a copy of what he wears). Each wears his set while the pair is checked
--- and stored (the partner's moves are the set's, docs/plans/bank-sets.md §5; the base's Mix slot takes the carrier),
--- then what he wore before. Answers the Set code and the base's new set (0 = none: the set he wears holds the pair).
+-- Stores the miximax of the shown player with `partner` ({hdl, move, set[, pure]}) in the set he plays. A miximax belongs
+-- to a set on both sides, never to the player himself (owner 2026-12-15): the partner picked with his own card (he has no
+-- set yet) gets a new set, a copy of what he wears (`pure`: of his own card as it is with no set, a set file's import). The base's set (owner 2026-12-21, docs/plans/bank-sets.md §5b):
+-- the set a bank screen edits; else his team slot's in the team in use, copied first when other teams play it too (the
+-- miximax is that team's alone), a new «Miximax: <partner>» build (his miximax extra build, a copy of what he wears)
+-- when the slot names none; a base in no team, or on his own card in a bank, gets that new build outside any team.
+-- Each wears his set while the pair is checked and stored (the partner's moves are the set's; the base's Mix slot
+-- takes the carrier), then what he wore before. Answers the Set code, the base's set and whether that set was made
+-- outside any team for it.
 local function store_miximax(partner)
   local TL, B = VRFW.team_loadout, VictoryRoadDeluxe.card_builds
   local partner_set, made_set = partner.set, false
   if partner_set == 0 then
     local slot, why = nil, "no card builds"
-    if B ~= nil then
+    if B ~= nil and (not partner.pure or TL.set_wear(partner.hdl, TL.OWN_CARD)) then
       slot, why = B.create_copy(partner.hdl)
     end
     if slot == nil then
+      if partner.pure then TL.set_wear(partner.hdl, nil) end
       Board.log("miximax partner: no new set:", tostring(why))
       return -1, 0
     end
@@ -2241,20 +2249,27 @@ local function store_miximax(partner)
   local worn, why = TL.set_wear(partner.hdl, partner_set)
   if not worn then
     Board.log("miximax partner set", partner_set, "not worn:", tostring(why))
+    if partner.pure then TL.set_wear(partner.hdl, nil) end
     if made_set then TL.set_delete(partner.hdl, partner_set) end
     return -1, 0
   end
-  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set))) or -1
-  local base_set = 0
-  if code == MIXIMAX_NO_BASE_SET then
-    local slot, how = nil, "no card builds"
-    if B ~= nil then
-      slot, how = B.create_extra(chara, "miximax", partner.hdl)
-    end
+  local function make(hdl)
+    if B == nil then return nil, false end
+    local slot, how = B.create_extra(hdl, "miximax", partner.hdl)
+    return slot, how == "made"
+  end
+  local code, base_made = -1, false
+  local base_set, how, undo = TL.own_build(chara, make)
+  if base_set ~= nil then
+    Board.log("miximax base set", base_set, how)
+    code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, base_set))) or -1
+    if code ~= 0 and undo ~= nil then undo() end
+  else
+    local slot, made = make(chara)
     local base_worn = slot ~= nil and TL.set_wear(chara, slot) == true
-    Board.log("miximax own card: new set", tostring(slot), tostring(how), base_worn and "worn" or "not worn")
+    Board.log("miximax base in no team: new set", tostring(slot), tostring(made), base_worn and "worn" or "not worn")
     if base_worn then
-      base_set = slot
+      base_set, base_made = slot, true
       code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, slot))) or -1
       TL.set_wear(chara, nil)
     end
@@ -2264,7 +2279,7 @@ local function store_miximax(partner)
     -- the pair was not stored: the set made for it goes again
     TL.set_delete(partner.hdl, partner_set)
   end
-  return code, base_set
+  return code, base_set or 0, base_made
 end
 
 -- The shown player can take no partner. He is the partner of another pair himself (`why`, the sentence; `set`, the set
@@ -2296,8 +2311,8 @@ local function make_miximax(cover)
   if not partner then
     return
   end
-  local base_set
-  code, base_set = store_miximax(partner)
+  local base_set, base_made
+  code, base_set, base_made = store_miximax(partner)
   Board.log("miximax", VRFW.ids.hex_text(chara), "set", base_set, VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move),
     "set", partner.set, "code", code)
   if code ~= 0 then
@@ -2307,7 +2322,7 @@ local function make_miximax(cover)
   VictoryRoadDeluxe.pair_dialog.prepare()   -- the first pair of the save: the board can show a lock notice from now on
   Board.sound("DECIDE")
   Board.miximax_scene_play(base_set ~= 0 and base_set or nil)
-  if base_set ~= 0 then
+  if base_made then
     -- his own card stays as it was: the new set holds the pair (the set cards of the bank show it)
     VRFW.question.notice(Board.text(SPIRIT_TEXT.NEW_SET, chara_name(partner.chara)))
   end
@@ -2336,6 +2351,11 @@ end
 
 --- Readies the picker of board slot `slot` before it opens: the Mix picker gets a free copy of each create entry the
 --- club owns none of (the list shows owned items only) and the UI flag that lists them.
+--- Stores the shown player's miximax with `partner` ({hdl, move, set[, pure]}) in the set he plays now, as a pair made
+--- on the board does (a set file's import, parts/player_sets.lua): the Set code (0 = made), his set, whether that set was
+--- made outside any team for it.
+Board.spirit_store_miximax = store_miximax
+
 function Board.spirit_picker_open(slot)
   if slot ~= Board.MIX_SLOT then
     return
@@ -2376,34 +2396,79 @@ function Board.spirit_create(entry, cover)
   end
 end
 
---- The pair the shown player's Mix half holds: the command that undoes it and the partner's character; nil when the
---- Mix half holds no pair (empty, or a move of its own such as an awakening).
+-- The face of a pair's partner as the Spirit card draws it (victoryroaddeluxe_spirit_hud/spirit_card.lua): the
+-- character of his card `param`, else the stored `character` (0 = none).
+local function partner_face(param, character)
+  local face = VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, unsigned(param))
+  if type(face) == "number" and face ~= 0 then
+    return unsigned(face)
+  end
+  return unsigned(character)
+end
+
+--- The shown player's miximax when `move` is the Mix slot's miximax entry: {partner, move, chara, phdl, face, best,
+--- inactive, element} (inactive: the reason the match gives him no fusion, "" while it does; face: the partner's
+--- character the card and the Mix half show). The one source of the miximax partner on this screen: the card on the
+--- right and the Mix half on the left (until 2026-12-18 the half read the stored partner character, which named
+--- another character than the card: Arion's face on a miximax with Axel, owner install 185). Asked when the row or
+--- the card is drawn, never per frame.
+function Board.spirit_fusion(move)
+  local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
+  if tonumber(carrier) ~= CARRIER.MIXIMAX then
+    return nil
+  end
+  local exists, partner, passed, _, partner_chara, best, partner_handle, _, _, in_team, element =
+    VRFW.host.command(1665796635, chara)
+  if exists ~= true then
+    return nil
+  end
+  local f = {partner = partner or 0, move = unsigned(passed or 0), chara = partner_chara or 0, best = best == true,
+    phdl = type(partner_handle) == "number" and partner_handle or 0, element = tonumber(element) or 0,
+    inactive = type(in_team) == "string" and in_team or ""}
+  if f.phdl == 0 then
+    local handle = VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)
+    f.phdl = type(handle) == "number" and handle or 0
+  end
+  f.face = partner_face(f.partner, f.chara)
+  return f
+end
+
+--- The partner whose face and name the Mix half shows for `move`: { character, name } of its miximax partner (the
+--- card's, Board.spirit_fusion) or its change mode partner (by his card, as the card draws him), nil when the Mix half
+--- holds a move of its own (an awakening) or no pair.
+function Board.spirit_mix_partner(move)
+  local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
+  carrier = tonumber(carrier) or 0
+  local face = 0
+  if carrier == CARRIER.MIXIMAX then
+    local f = Board.spirit_fusion(move)
+    face = f ~= nil and f.face or 0
+  elseif carrier == CARRIER.CHANGE then
+    local exists, param, character = VRFW.host.command(SPIRIT.CHANGE_GET, chara)
+    face = exists == true and partner_face(param, character) or 0
+  end
+  if face == 0 then
+    return nil
+  end
+  return {character = face, name = chara_name(face)}
+end
+
+--- The pair the shown player's Mix half holds: the command that undoes it and the partner's character (the one the
+--- half shows); nil when the Mix half holds no pair (empty, or a move of its own such as an awakening).
 function Board.spirit_mix_pair(move)
   local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
   carrier = tonumber(carrier) or 0
-  if carrier == CARRIER.MIXIMAX then
-    local partner, partner_chara = VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)
-    if unsigned(partner) ~= 0 then
-      return SPIRIT.MIXIMAX_CLEAR, unsigned(partner_chara)
-    end
-  elseif carrier == CARRIER.CHANGE then
-    local exists, _, partner_chara = VRFW.host.command(SPIRIT.CHANGE_GET, chara)
-    if exists == true then
-      return SPIRIT.CHANGE_CLEAR, unsigned(partner_chara)
-    end
+  local clear = nil
+  if carrier == CARRIER.MIXIMAX and unsigned(VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)) ~= 0 then
+    clear = SPIRIT.MIXIMAX_CLEAR
+  elseif carrier == CARRIER.CHANGE and VRFW.host.command(SPIRIT.CHANGE_GET, chara) == true then
+    clear = SPIRIT.CHANGE_CLEAR
   end
-  return nil
-end
-
---- The partner whose face and name the Mix half shows for `move`: { character, name } of its miximax or change mode
---- partner, nil when the Mix half holds a move of its own (an awakening) or no pair.
-function Board.spirit_mix_partner(move)
-  local _, partner_chara = Board.spirit_mix_pair(move)
-  partner_chara = unsigned(partner_chara)
-  if partner_chara == 0 then
+  if clear == nil then
     return nil
   end
-  return {character = partner_chara, name = chara_name(partner_chara)}
+  local partner = Board.spirit_mix_partner(move)
+  return clear, partner ~= nil and partner.character or 0
 end
 
 --- Undoes the pair of the shown player's Mix half after a yes (inside the screen's action coroutine): answers true
@@ -2413,7 +2478,9 @@ function Board.spirit_undo_pair(clear, partner_chara)
     Board.sound("BACK")
     return false
   end
-  local done = VRFW.host.command(clear, chara) == true
+  local done, drop = VRFW.host.command(clear, chara)
+  done = done == true
+  if done then VictoryRoadDeluxe.card_builds.drop_extra(chara, drop) end
   Board.log("pair undone", VRFW.ids.hex_text(chara), tostring(done))
   if not done then
     Board.sound("REFUSED")
@@ -2451,7 +2518,7 @@ end
     TOP = 811496143,
     DOCK_TOP = 91676902,
     MODEL_VIEW = 275734212,
-    BACKDROP = 47347753,
+    BACKDROP = 3570957659,
   }
   -- Menus suspended and veiled while the scene plays (the board itself first).
   local SCENE_HIDE = {1490008260, 1981996040, 968210065,
@@ -3521,30 +3588,6 @@ do
     return param, character, handle, label, in_team
   end
 
-  -- The shown player's miximax when `move` is the Mix slot's miximax entry: {partner, move, chara, phdl, face, best,
-  -- inactive} (inactive: the reason the match gives him no fusion, "" while it does).
-  local function fusion_of(move)
-    local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
-    if carrier ~= CARRIER.MIXIMAX then
-      return nil
-    end
-    local exists, partner, passed, _, partner_chara, best, partner_handle, _, _, in_team, element =
-      VRFW.host.command(1665796635, chara)
-    if exists ~= true then
-      return nil
-    end
-    local f = {partner = partner or 0, move = VRFW.ids.unsigned(passed or 0), chara = partner_chara or 0, best = best == true,
-      phdl = type(partner_handle) == "number" and partner_handle or 0, element = tonumber(element) or 0,
-      inactive = type(in_team) == "string" and in_team or ""}
-    if f.phdl == 0 then
-      local handle = VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)
-      f.phdl = type(handle) == "number" and handle or 0
-    end
-    local face = VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, f.partner)
-    f.face = (type(face) == "number" and face ~= 0) and face or f.chara
-    return f
-  end
-
   -- The pool of the Spirit as a full gauge on the panel's second instance; answers whether it shows.
   local function pool_gauge(peg, open)
     local panel, instance = DETAIL.layers.panel, DETAIL.pool.instance
@@ -3619,7 +3662,7 @@ do
   --- Draws the Spirit / Mix row's card of `move` (the focused half's); answers whether it shows.
   function Board.spirit_panel(move, team_info, open)
     local L = DETAIL.layers
-    local f = fusion_of(move)
+    local f = Board.spirit_fusion(move)
     local _, aura_type = funcLuaCommand(2580586398, move, CARD.aura_type_field)
     local window = AURA_LAYER[f ~= nil and CARD.fusion_type or aura_type]
     if window == nil or not funcLuaMenuCommand(262659071, window)
@@ -4426,6 +4469,7 @@ local function player_sets_part()
     TEAM_INFO = 1033065575,            -- (dock, dock type, 7) -> has, kit
     CHARA_INFO = 4060384944,              -- (handle, 10) -> the player's name
     SKILL_INFO = 2580586398,       -- (move, 4) -> known, name text
+    FUSION_GET = 1665796635, -- (card, set) -> exists, _, pm1, pm2, _, _, partner
   }
   local TEXT = {
     BUTTON = 530792215, NO_TEAM = 4167920130,
@@ -4448,6 +4492,8 @@ local function player_sets_part()
     IMPORT_GUIDE = 2828156969, IMPORT_BAD = 2744095839,
     IMPORT_CHECKSUM = 3056060235,
     IMPORT_OTHER = 191785717, IMPORT_SKIPPED = 1322067152,
+    IMPORT_NO_PARTNER = 3911552545,
+    IMPORT_MIXIMAX_REFUSED = 1225078955,
     -- the dock slots while card builds run (build slot N = team dock N)
     DOCK_ROW = 2170742770, DOCK_ABSENT = 3946365542,
     DOCK_UNNAMED = 2654574568, SAVED_ROW = 4275297540,
@@ -4644,8 +4690,22 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- share files
-  -- Writes `set` to a share file the player names.
-  local function export_set(set)
+  -- The miximax of build `slot` of the shown player (nil = none): the export values partner card, his name, pm1, pm2.
+  local function miximax_values(slot)
+    if slot == nil then
+      return 0, "", 0, 0
+    end
+    local exists, _, move1, move2, _, _, partner = call(CMD.FUSION_GET, chara, slot)
+    if exists ~= true or type(partner) ~= "number" or partner == 0 then
+      return 0, "", 0, 0
+    end
+    local name = funcLuaCommand(VRFW.commands.GET_CHARA_NAME_TEXT, partner)
+    return partner, type(name) == "string" and name or "", tonumber(move1) or 0, tonumber(move2) or 0
+  end
+
+  -- Writes `set` (build `slot` of the shown player, nil = none: the vanilla build) to a share file the player names,
+  -- with the set's miximax and its partner (owner 2026-12-21, rule 10 of docs/plans/bank-sets.md 5b).
+  local function export_set(set, slot)
     local name = player_name()
     local level = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0) or 0
     local file_name = set.name ~= "" and (name .. " - " .. set.name) or name
@@ -4660,8 +4720,14 @@ local function player_sets_part()
     passive_values(set, v)
     v[#v + 1] = set.kit or 0
     v[#v + 1] = set.mix or 0
-    v[#v + 1] = result == "picked" and ticket or nil
-    local ok, file, area = call(CMD.EXPORT, chara, name, level, table.unpack(v, 1, 28))
+    v[28] = result == "picked" and ticket or nil
+    -- the staff layout's choices (set.configured is the player layout's); a set holding one list sends none
+    if set.passives ~= nil and set.configured_staff ~= nil then
+      for k = 1, Builds.PASSIVE_SLOTS do v[28 + k] = set.configured_staff[k] or 0 end
+    end
+    v[29 + Builds.PASSIVE_SLOTS], v[30 + Builds.PASSIVE_SLOTS], v[31 + Builds.PASSIVE_SLOTS], v[32 + Builds.PASSIVE_SLOTS] =
+      miximax_values(slot)
+    local ok, file, area = call(CMD.EXPORT, chara, name, level, table.unpack(v, 1, 32 + Builds.PASSIVE_SLOTS))
     Board.log("player set export", set.name, tostring(ok), tostring(file))
     if ok == true and type(file) == "string" then
       Board.sound("DECIDE")
@@ -4744,7 +4810,7 @@ local function player_sets_part()
       return
     end
     local v = {}
-    for k = 6, 31 do v[k - 5] = tonumber(r[k]) or 0 end
+    for k = 6, 36 do v[k - 5] = tonumber(r[k]) or 0 end
     local file_param, checksum_ok, missing = VRFW.ids.unsigned(tonumber(r[3]) or 0), r[4] == true, r[5]
     if not checksum_ok and not VRFW.question.ask(text(TEXT.IMPORT_CHECKSUM)) then
       Board.sound("BACK")
@@ -4786,8 +4852,21 @@ local function player_sets_part()
       for k = 1, Builds.PASSIVE_SLOTS do
         set.passives[k], set.configured[k] = VRFW.ids.unsigned(v[14 + k]), VRFW.ids.unsigned(v[19 + k])
       end
+      -- the staff layout's choices; -1: the file keeps one list (set.configured then his own kind's)
+      if v[27] >= 0 then
+        set.configured_staff = {}
+        for k = 1, Builds.PASSIVE_SLOTS do set.configured_staff[k] = VRFW.ids.unsigned(v[26 + k]) end
+      end
     end
     set.kit = VRFW.ids.unsigned(v[25])
+    -- the set's miximax: its partner's card in this bank (-1: the file names one this bank lacks; 0: none), stored
+    -- after the set is loaded, so the Mix slot takes the carrier only with the pair
+    local partner = tonumber(r[37]) or 0
+    if partner ~= 0 then
+      set.mix = 0
+      set.miximax = {hdl = partner > 0 and VRFW.ids.unsigned(partner) or nil, name = type(r[38]) == "string" and r[38] or "",
+        move = known_move(VRFW.ids.unsigned(tonumber(r[39]) or 0))}
+    end
     Board.log("player set file read", set.name, "other", tostring(other), "skipped", #skipped)
     return set, skipped
   end
@@ -5011,6 +5090,25 @@ local function player_sets_part()
     DOCK.changed = true
   end
 
+  -- The miximax of an imported set file (`m` = set.miximax of read_share; nil = none) with the importer's own card of
+  -- its partner, his pure card (owner 2026-12-21): stored as a pair made on the board; a bank without that partner or a
+  -- pair the rules refuse leaves the set without it, with a notice.
+  local function import_miximax(m)
+    if m == nil then
+      return
+    end
+    if m.hdl == nil or m.move == 0 then
+      Board.log("player set import: miximax partner not in the bank", m.name)
+      VRFW.question.notice(text(TEXT.IMPORT_NO_PARTNER, m.name))
+      return
+    end
+    local code = Board.spirit_store_miximax({hdl = m.hdl, move = m.move, set = 0, pure = true})
+    Board.log("player set import: miximax with", VRFW.ids.hex_text(m.hdl), "code", code)
+    if code ~= 0 then
+      VRFW.question.notice(text(TEXT.IMPORT_MIXIMAX_REFUSED, m.name))
+    end
+  end
+
   local function import_into_team()
     local set, skipped = read_share()
     if set == nil then
@@ -5025,6 +5123,7 @@ local function player_sets_part()
     end
     load(set)
     DOCK.changed = true
+    import_miximax(set.miximax)
   end
 
   local function dock_act(action, e)
@@ -5033,7 +5132,7 @@ local function player_sets_part()
       copy_build(cell)
     elseif action == "export" then
       if cell ~= nil and cell.set ~= nil and not cell.set.vanilla then
-        export_set(cell.set)
+        export_set(cell.set, cell.kind == "saved" and cell.index or (DOCK.read.slots[cell.dock] or {}).build)
       else
         Board.sound("REFUSED")
       end

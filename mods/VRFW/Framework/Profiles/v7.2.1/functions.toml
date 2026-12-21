@@ -2329,6 +2329,12 @@ pattern = "48 89 5C 24 10 55 56 41 54 41 56 41 57 48 81 EC E0 00 00 00 48 8B 05 
 rva = 0x51E650
 
 [[function]]
+name = "Image.TextureEntryIndex"
+pattern = "89 54 24 10 48 83 EC 38 48 8B 51 20 44 0F B6 4A 22 45 84 C9 74 2F 0F B7 4A 0A 0F B7 42 40 48 03 C1 66 44 89 4C 24 20 4C 8D 04 82 0F B7 42 38 48 03 C1 48 8D 4C 24 48 48 8D 14 82 E8 ?? ?? ?? ?? 48 83 C4 38 C3"
+rva = 0x52EC00
+doc = "(texture record, u32 name crc) -> u16 entry index: the texture or sprite of the record's atlas named by the crc (binary search 0x52F1E0 over the name-hash table of the record's atlas data, record +0x20); the entry count (data +0x22) when none. Called by Menu.SetLayerSprite 0x558BE0. Sprite entries start at the texture count (data +0x20 + data +0x23); their 0x18-byte records at data + (u16 data +0x0A + u16 data +0x42) * 4. docs/framework/sprite-clip.md"
+
+[[function]]
 name = "Image.TextureFind"
 pattern = "48 89 5C 24 08 44 88 44 24 18 57 48 83 EC 20 B8 01 00 00 00 48 8B FA 87 41 48 48 8B D9 85 C0 74 12 FF 15 ?? ?? ?? ?? B8 01 00 00 00 87 43 48 85 C0 75 EE 8B 07 48 8D 54 24 40 41 B0 01 89 44 24 40 48 8B CB E8 ?? ?? ?? ?? 48 8B D0 48 85 C0 74 41 8B 4B 1C 48 B8 AB AA AA AA AA AA AA 2A 4C 8B 43 08 48 2B D1 49 2B D0 48 F7 EA 48 8B C2 48 C1 E8 3F 48 03 D0 0F B7 C2 48 8D 0C C0 49 8D 04 C8"
 rva = 0x9A960
@@ -3908,7 +3914,7 @@ pattern = "80 F9 01 77 09 33 C0 84 C9 0F 94 C0 EB 05 B8 FF 00 00 00 48 8B 0D ?? 
 rva = 0x169CBF0
 arguments = ["u8"]
 returns = "f32"
-doc = "f32 OffsideLineZ(team): the world z of the line `team`'s attackers may not pass (the other team's line block +0x218 of the field data); 0 without a field"
+doc = "f32 OffsideLineZ(team): the f32 the other team's zone list stores at +0x218 ([[Match.Field]] + 0x78CC0 + side x 0x250; read only, written elsewhere), the line the AI spots are clamped to; 0 without a field. Not the referee's line: Match.OffsideMark 0x16E5D60 computes that one at each kick (VRFW tactics::onside)"
 
 [[function]]
 name = "Ai.AuraChoose"

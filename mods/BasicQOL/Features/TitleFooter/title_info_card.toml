@@ -1,0 +1,161 @@
+type = "VRFW.Menu"
+# Title info card (top centre, owner 2026-12-19) and the «Roadmap» card on its left (the update news' star and car;
+# Select or a click opens it, and a square with the Select key stuck to its left edge, the mirror of the X square): no
+# «X Información» pill under it; a square with the X key stuck to the card's right edge (its picture:
+# title_info_key.image.toml), which X or a mouse click opens; the gift badge at 75 %,
+# centred on the card's top edge. Patches/title_menu_2/150_info_card.lua empties the pill's word and takes the click
+# (docs/mods/basicqol.md «Title info card»).
+#
+# Places, from the layouts: title02_06 (the pill's layer) hangs the card on _atc_info01 (272, -105) at scale 0.7; the card
+# (info01_03, origin = its centre) has its plate body x -310..310, y -96..96 (picture info_banner_base01 640 x 212 with a
+# 10 px margin). The square's body is 96 card units (half the card's body height), its left side on the card's right
+# body edge, centred in height: body x 310..406, y -48..48 in the card, (489, -71.4) .. (556.2, -138.6) in title02_06, centre (522.6, -105).
+
+# ---- the roadmap card, the info card and its square centred across the screen, at their retail height ----------------
+# (owner 2026-12-19, sketch roadmap_boton_A2). The roadmap card is a copy of the card 660 card units to its left (its
+# body 620 wide + a 40 gap, below): the group spans x -407 (roadmap body left: 272 + (-660 - 310) x 0.7) .. 556.2 (square
+# right) in title02_06, its centre 74.6 goes to the screen's 960 (the roadmap's Select square, 67.2 more on the left,
+# is not counted). Everything below is placed in _pos_base01, so it all follows; the click tests read the squares' and
+# the roadmap card's places from [config.title_info_card] (options.toml), which include this shift.
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joint = "_pos_base01"
+offset = [885.4, 0.0, 0.0]
+
+# ---- the pill's plate becomes the square: picture top left (310, 58) card = (489, -64.4), 106 x 116 card = 74.2 x 81.2 --
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joint = "_info_base01"
+translate = [489.0, -64.4, 0.0]
+scale = [74.2, 81.2, 1.0]
+
+# the key glyph (retail 48 x 48) centred on the square's body (358, 0) card = (522.6, -105)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joint = "_text_btn01"
+translate = [498.6, -81.0, 0.0]
+
+# ---- the roadmap's Select square (owner 2026-12-19: «el tab a la izquierda como está el X»): the X square mirrored onto
+# the roadmap card's left body edge, centred in height: body x -406..-310 card in the roadmap card = (-474.2, -71.4) ..
+# (-407, -138.6) in title02_06, centre (-440.6, -105), 963.2 left of the X square's. A copy of the square's plate on its
+# own texture slot (the mirrored picture, title_info_key.image.toml, put there by 150_info_card.lua before the layer's
+# setup): picture top left (-416, 58) card (its 10 px clear margin left of the body) = (-481.2, -64.4), same size.
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joint = "_info_base01_roadmap"
+copy_of = "_info_base01"
+texture_slot = "basicqol_title_roadmap_key_slot"
+translate = [-481.2, -64.4, 0.0]
+scale = [74.2, 81.2, 1.0]
+
+# its key glyph: a copy of the X glyph (same 48 x 48 box and style, below) centred on (-440.6, -105)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joint = "_text_btn01_roadmap"
+copy_of = "_text_btn01"
+translate = [-464.6, -81.0, 0.0]
+
+# the copied glyph's text row: the X glyph's style (_text_btn01's row: font style 965926135, 48 px) with the game's
+# <CMD_FUNC2> glyph text (menu text 2387151820, docs/framework/footer-prompts.md), which the game draws as the X's
+[[VRFW.MenuObjectSet]]
+object = "title02_06_information_banner"
+add = [
+    { block = "MenuTextSetting", parameter = "_text_btn01_roadmap", values = [965926135, 2387151820] },
+]
+
+# ---- the gift badge at 75 %, centred on the card's top body edge (0, 96) -----------------------------------------------
+# a copy of the card's layout: the information list (info01_03_banner_list_item) keeps the game's
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+from = "common/menu/55_information/info01/info01_03/info01_03.g4pkm"
+
+# the starburst (retail (-400, 110) 184 x 144): 138 x 108 with its centre on (0, 96)
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_info_banner_badge01"
+translate = [-69.0, 150.0, 0.0]
+scale = [138.0, 108.0, 1.0]
+
+# the gift on it (retail (-355, 76) 100 x 80, its centre 3 right and 2 below the starburst's): 75 x 60, centre (2.25, 94.5)
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_info_banner_icon01_pre"
+translate = [-35.25, 124.5, 0.0]
+scale = [75.0, 60.0, 1.0]
+
+# ---- the roadmap card (sketch roadmap_boton_A2): the card's plate, picture, star and icon copied 660 card units left -----
+# The plate first, then the picture, the star and the icon, each on its own texture slot (Patches/title_menu_2/
+# 150_info_card.lua puts the roadmap's picture and the update news' star and car there before the layer's setup; owner
+# 2026-12-19: the card wears the update news' look), the star and the icon at the same places as the info card's.
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_pos_base01_roadmap"
+copy_of = "_pos_base01"
+offset = [-660.0, 0.0, 0.0]
+below = ["_info_banner_base01"]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_info_img_dmy01_roadmap"
+copy_of = "_info_img_dmy01"
+parent = "_pos_base01_roadmap"
+texture_slot = "basicqol_title_roadmap_slot"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_info_banner_badge01_roadmap"
+copy_of = "_info_banner_badge01"
+parent = "_pos_base01_roadmap"
+texture_slot = "basicqol_title_roadmap_badge_slot"
+translate = [-69.0, 150.0, 0.0]
+scale = [138.0, 108.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm"
+joint = "_info_banner_icon01_pre_roadmap"
+copy_of = "_info_banner_icon01_pre"
+parent = "_pos_base01_roadmap"
+texture_slot = "basicqol_title_roadmap_icon_slot"
+translate = [-35.25, 124.5, 0.0]
+scale = [75.0, 60.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_title_info_card"
+from = "info01_03_title_banner_list_item"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/55_information/info01/info01_03/info01_03.g4pkm" }, values = { 1 = "common/menu/55_information/info01/basicqol_title_info_card/basicqol_title_info_card.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/info01_03/info01_03.g4tx"] },
+    # the roadmap card's picture (title_roadmap_card.image.toml)
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/basicqol_title_info_card/basicqol_title_roadmap_card.g4tx"] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "info01_03_banner_list_item"
+object = "basicqol_title_info_card"
+
+# ---- a mouse click and Select: the layers where the game takes X (title cfg CMD_FUNC4 rows) ask 150_info_card.lua
+# whether a click fell on a square or the roadmap card, and Select (free on the title) opens the roadmap; the title's
+# own input switch keeps them off while another screen is over the title
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+add_commands = [
+    { layer = "title00_07_item_button_upper", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title00_07_item_button_lower", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_21_dlc_buy_btn", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_21_sw2_upgrade_pass_btn", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_10_my_team_banner", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_11_avatar_banner", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_07_victory_counter", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title02_23_dlc_logo_simple", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "basicqol_title_info_click" },
+    { layer = "title00_07_item_button_upper", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title00_07_item_button_lower", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_21_dlc_buy_btn", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_21_sw2_upgrade_pass_btn", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_10_my_team_banner", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_11_avatar_banner", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_07_victory_counter", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+    { layer = "title02_23_dlc_logo_simple", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_title_roadmap_key" },
+]

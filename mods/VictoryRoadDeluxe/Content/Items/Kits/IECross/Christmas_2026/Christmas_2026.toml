@@ -1,0 +1,35 @@
+type = "VRFW.Kit"
+
+# Inazuma Eleven Cross «クリスマスウェア（２０２６）» (Cross item 240041): field clothes u1203010, keeper clothes u1203011,
+# boots s1203010 / s1203011 (one mesh, two textures), keeper gloves g1203010; built like the Pumpkin Devil kit
+# (docs/plans/mods/victoryroaddeluxe-cross-series-port.md, 2026-12-18). The cards that wear it: the Christmas
+# Shawn Froste and Aiden Froste (Characters/Series/IECross/c90000340, c90000350).
+[[add]]
+id = "Christmas_2026"
+based_on = { player = { keeper = "VR.Kit.El_Dorado" }, keeper = "VR.Kit.El_Dorado" }
+number = ["FFFFFF", "FFFFFF"]
+
+[add.shape]
+player.shirt = "u120301"
+player.shoes = "s120301"
+keeper.shirt = "u120351"
+keeper.shoes = "s120351"
+fixed_shoes = true
+sleeves = false
+
+[add.item]
+id = "Christmas_2026"
+base = "VR.Kit.Raimon"
+inventory_place = "last"
+icon_key = "uni_u120301"  # Content/Teams/Kits/IECross/kit_icons/kit_icons.toml
+name = {
+  en = "Christmas Kit (2026)",
+  es = "Equipación Navidad (2026)",
+  fr = "Tenue de Noël (2026)",
+  de = "Weihnachtstrikot (2026)",
+  it = "Divisa di Natale (2026)",
+  pt = "Equipamento de Natal (2026)",
+  ja = "クリスマスウェア（２０２６）",
+  zh_hans = "圣诞队服（2026）",
+  zh_hant = "聖誕隊服（2026）",
+}

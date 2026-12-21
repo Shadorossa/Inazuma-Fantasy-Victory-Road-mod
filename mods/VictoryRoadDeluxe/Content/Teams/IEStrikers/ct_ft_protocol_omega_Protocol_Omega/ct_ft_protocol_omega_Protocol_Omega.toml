@@ -1,0 +1,41 @@
+type = "VRFW.Team"
+
+# Protocol Omega: Inazuma Eleven GO Strikers 2013 roster (wiki Module:MemberTable/Strikers, page "Protocol_Omega__Strikers_").
+# Starters in the wiki formation order, bench with the wiki jersey numbers; each player is the card of the series era.
+# The wiki says this team is made of members of all the Protocol Omega teams (captains Alpha 1.0, Beta 2.0, Gamma 3.0), so the mix
+# is the game's own: Hotel, Oscar, Golf, India, Lima, Juliet, Mike and Alpha are 1.0 cards, Kilo, November, Foxtrot and Beta 2.0 cards,
+# Gamma his plain card (no Zanark miximax; owner 2026-12-20: Beta and Gamma up front, Juliet and Mike on the bench). No coach or manager (the wiki lists none).
+# Crest: its own (emblem.png beside this file, the purple Omega with an S): Level-5 artwork taken from the Inazuma Eleven
+# wiki (file "Protocol Omega (Strikers) emblem.png", 256x256, 2026-12-20). Check the permission before a public release.
+free_match = { order = 330 }
+level = 1
+formation = "VictoryRoadDeluxe.Formation.F_Dot_Prison"  # F-Dot Prison
+name = {
+  all = "Protocol Omega",
+  es = "Protocolo Omega",
+  fr = "Protocole Omega",
+  de = "Protokoll Omega",
+  it = "Protocollo Omega",
+  pt = "Protocolo Ômega",
+  ja = "プロトコル・オメガ",
+  zh_hans = "欧米伽协议",
+  zh_hant = "歐米伽協議",
+}
+captain = "VR.Character.Beta@GO2"
+members = [
+  "VR.Character.Hotel@GO2",
+  "VR.Character.Oscar@GO2",
+  "VR.Character.Kilo@GO2",
+  "VR.Character.Golf",
+  "VR.Character.Foxtrot",
+  "VR.Character.Lima@GO2",
+  "VR.Character.November@GO2",
+  "VR.Character.India",
+  { card = "VR.Character.Beta@GO2", number = 20 },
+  "VR.Character.Alpha@GO2",
+  { card = "VR.Character.Gamma@GO2", number = 30 },
+  { card = "VR.Character.Juliet@GO2", number = 9 },
+  { card = "VR.Character.Mike@GO2", number = 11 },
+]
+emblem = { catalog = "unique" }  # emblem.png of this folder
+kit = "VR.Kit.Protocol"

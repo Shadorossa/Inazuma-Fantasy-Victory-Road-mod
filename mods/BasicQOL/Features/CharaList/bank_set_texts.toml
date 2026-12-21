@@ -96,15 +96,15 @@ text = {
 [[add]]
 id = "BasicQOL.Bank.DeleteAskTeams"
 text = {
-  en = "{1} is in teams {2}.\nDelete it? In those teams the player stays\nwith a new empty set.",
-  es = "{1} está en los equipos {2}.\n¿Borrarlo? En esos equipos sigue el jugador\ncon un set nuevo vacío.",
-  fr = "{1} est dans les équipes {2}.\nLe supprimer ? Dans ces équipes, le joueur reste\navec un nouveau set vide.",
-  de = "{1} ist in den Teams {2}.\nLöschen? In diesen Teams bleibt der Spieler\nmit einem neuen leeren Set.",
-  it = "{1} è nelle squadre {2}.\nEliminarlo? In quelle squadre il giocatore resta\ncon un nuovo set vuoto.",
-  pt = "{1} está nos times {2}.\nApagar? Nesses times o jogador continua\ncom um novo set vazio.",
-  ja = "{1}はチーム{2}で使われています。\n削除しますか？ そのチームでは選手は\n新しい空のセットになります。",
-  zh_hans = "{1}正在队伍{2}中使用。\n要删除吗？在这些队伍中，该球员会\n使用一个新的空配置。",
-  zh_hant = "{1}正在隊伍{2}中使用。\n要刪除嗎？在這些隊伍中，該球員會\n使用一個新的空配置。",
+  en = "{1} is in teams {2}.\nDelete it? In those teams the player stays\nwith his base card, with no set.",
+  es = "{1} está en los equipos {2}.\n¿Borrarlo? En esos equipos sigue el jugador\ncon su carta base, sin set.",
+  fr = "{1} est dans les équipes {2}.\nLe supprimer ? Dans ces équipes, le joueur reste\navec sa carte de base, sans set.",
+  de = "{1} ist in den Teams {2}.\nLöschen? In diesen Teams bleibt der Spieler\nmit seiner Basiskarte, ohne Set.",
+  it = "{1} è nelle squadre {2}.\nEliminarlo? In quelle squadre il giocatore resta\ncon la sua carta base, senza set.",
+  pt = "{1} está nos times {2}.\nApagar? Nesses times o jogador continua\ncom sua carta base, sem set.",
+  ja = "{1}はチーム{2}で使われています。\n削除しますか？ そのチームでは選手は\nセットなしの基本カードになります。",
+  zh_hans = "{1}正在队伍{2}中使用。\n要删除吗？在这些队伍中，该球员会\n使用基础卡，没有配置。",
+  zh_hant = "{1}正在隊伍{2}中使用。\n要刪除嗎？在這些隊伍中，該球員會\n使用基礎卡，沒有配置。",
 }
 
 # the name keyboard's title
@@ -135,4 +135,79 @@ text = {
   ja = "「{1}」という名前にしますか？",
   zh_hans = "使用名称“{1}”吗？",
   zh_hant = "使用名稱「{1}」嗎？",
+}
+
+# a grey popup row: a miximax or change card never joins a team
+[[add]]
+id = "BasicQOL.Bank.WhyAddLocked"
+text = {
+  en = "This card is a miximax or change build and cannot join a team.",
+  es = "Esta ficha es un miximax o cambio y no puede entrar en un equipo.",
+  fr = "Cette carte est un miximax ou un changement et ne peut pas rejoindre une équipe.",
+  de = "Diese Karte ist ein Miximax oder Wechsel und kann keinem Team beitreten.",
+  it = "Questa scheda è un miximax o un cambio e non può entrare in una squadra.",
+  pt = "Esta carta é um miximax ou troca e não pode entrar numa equipe.",
+  ja = "このカードはミキシマックスまたはチェンジのため、チームに入れられません。",
+  zh_hans = "此卡是合体或变身配置，无法加入队伍。",
+  zh_hant = "此卡是合體或變身配置，無法加入隊伍。",
+}
+
+# a grey popup row: no passive choices here (the passive choice service is off or its editor is not loaded)
+[[add]]
+id = "BasicQOL.Bank.WhyPassivesOff"
+text = {
+  en = "Passives cannot be chosen in this game.",
+  es = "En esta partida no se pueden elegir pasivas.",
+  fr = "Les passifs ne peuvent pas être choisis dans cette partie.",
+  de = "In diesem Spielstand lassen sich keine Passivfähigkeiten wählen.",
+  it = "In questa partita non si possono scegliere le passive.",
+  pt = "Nesta partida não é possível escolher passivas.",
+  ja = "このデータではパッシブを選べません。",
+  zh_hans = "此存档中无法选择被动技能。",
+  zh_hant = "此存檔中無法選擇被動技能。",
+}
+
+# a grey popup row: none of the player's passive slots may change
+[[add]]
+id = "BasicQOL.Bank.WhyPassivesNoSlot"
+text = {
+  en = "None of this player's passive slots can be changed.",
+  es = "Ninguna casilla de pasiva de este jugador se puede cambiar.",
+  fr = "Aucun emplacement de passif de ce joueur ne peut être changé.",
+  de = "Keiner der Passiv-Plätze dieses Spielers lässt sich ändern.",
+  it = "Nessuno spazio passiva di questo giocatore si può cambiare.",
+  pt = "Nenhum espaço de passiva deste jogador pode ser trocado.",
+  ja = "この選手のパッシブ枠はどれも変更できません。",
+  zh_hans = "该球员的被动技能栏位都无法更改。",
+  zh_hant = "該球員的被動技能欄位都無法更改。",
+}
+
+# a grey popup row: «use in this team» needs a player of the team in use
+[[add]]
+id = "BasicQOL.Bank.WhyUseNotMember"
+text = {
+  en = "Only players of the team in use can play a set in it.",
+  es = "Solo los jugadores del equipo en uso pueden usar un set en él.",
+  fr = "Seuls les joueurs de l'équipe en cours peuvent y jouer un set.",
+  de = "Nur Spieler des aktuellen Teams können dort ein Set nutzen.",
+  it = "Solo i giocatori della squadra in uso possono usare un set al suo interno.",
+  pt = "Só jogadores da equipe em uso podem usar um set nela.",
+  ja = "使用中のチームの選手だけがセットを使えます。",
+  zh_hans = "只有当前队伍的球员才能使用配置。",
+  zh_hant = "只有目前隊伍的球員才能使用配置。",
+}
+
+# a grey popup row: the team in use already plays this set
+[[add]]
+id = "BasicQOL.Bank.WhyUseAlready"
+text = {
+  en = "The team in use already plays this set.",
+  es = "El equipo en uso ya juega con este set.",
+  fr = "L'équipe en cours joue déjà ce set.",
+  de = "Das aktuelle Team spielt dieses Set bereits.",
+  it = "La squadra in uso gioca già questo set.",
+  pt = "A equipe em uso já joga com este set.",
+  ja = "使用中のチームはすでにこのセットを使っています。",
+  zh_hans = "当前队伍已在使用此配置。",
+  zh_hant = "目前隊伍已在使用此配置。",
 }

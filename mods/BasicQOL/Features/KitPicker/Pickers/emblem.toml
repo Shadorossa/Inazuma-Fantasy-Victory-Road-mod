@@ -44,7 +44,8 @@ layer = "team06_01_emblem_list"
 object = "basicqol_emblem_grid"
 resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"]
 # LB / RB step the tab row over every tab: the graft's OnFunction takes them (VRFW.equip_grid tab_keys). L2 / R2 turn the
-# bar's pages when it has more tabs than it holds: VRFW's automatic tab pages.
+# bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`: the bar is a pager's).
+tab_pages = true
 add_commands = [
     { layer = "team06_01_emblem_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_previous" },
     { layer = "team06_01_emblem_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_next" },

@@ -95,6 +95,37 @@ local function param_of(handle)
   return u32(record.param)
 end
 
+-- The miximax part of a set file (owner 2026-12-21, rule 10 of docs/plans/bank-sets.md 5b): the partner by his card
+-- (a chara reference, so a mod's card resolves on another install) and his stable card id, his name, and the moves he
+-- passes on; nil when `partner` is no saved card.
+local function miximax_part(needed, partner, name, moves)
+  local param = param_of(partner)
+  if not param then return nil end
+  local part = { partner = Files.reference(needed, "chara", "miximax", param), name = clean_name(name),
+    id = VRFW.save.card_keys.of(partner), moves = {} }
+  for _, m in ipairs(moves) do
+    if u32(m) ~= 0 then part.moves[#part.moves + 1] = Files.reference(needed, "move", "miximax", m) end
+  end
+  return part
+end
+
+-- The importer's bank card of partner card `param` for base `base`: the card with the file's stable id `id` when it is
+-- a card of that partner here, else his first card in the bank (the lowest get order); nil when the bank holds none.
+local function partner_card(param, id, base)
+  local Keys = VRFW.save.card_keys
+  local own = Keys.handle(id)
+  if own ~= nil and own ~= base and param_of(own) == param then return own end
+  local prefix = string.format("%08X:", param)
+  local best, best_order
+  for card_id, handle in pairs(Keys.handles()) do
+    if card_id:sub(1, #prefix) == prefix and handle ~= base then
+      local order = tonumber(card_id:sub(#prefix + 1))
+      if order ~= nil and (best_order == nil or order < best_order) then best, best_order = handle, order end
+    end
+  end
+  return best
+end
+
 local function hex_list(values)
   local out = {}
   for k, v in ipairs(values) do out[k] = hex8(v) end
@@ -107,39 +138,11 @@ local function id_list(values, count)
   return out
 end
 
-local successor_said = false
--- The id stored id `id` stands for now: what a save migration turned it into, 0 when one removed it (VRFW's export
--- `successor`, made from the migrations themselves). A set never asks for an item or a passive the save no longer has.
-local function id_now(successor, id)
-  if id == 0 then return 0 end
-  local ok, now = pcall(VRFW.call_export, "VRFW", successor, id)
-  if ok and type(now) == "number" then return u32(now) end
-  if not successor_said then
-    successor_said = true
-    err(successor .. " is not readable (" .. tostring(now) .. "): stored ids are read as they are")
-  end
-  return id
-end
-
-local function item_now(id) return id_now("ItemSuccessors.Of", id) end
-local function passive_now(id) return id_now("ItemSuccessors.OfPassive", id) end
-
--- List `ids` with every id through `now_of` (item_now, passive_now); answers how many changed.
-local function ids_now(ids, now_of)
-  local changed = 0
-  for k, id in ipairs(ids or {}) do
-    local now = now_of(id)
-    if now ~= id then ids[k], changed = now, changed + 1 end
-  end
-  return changed
-end
-
--- A stored set (the JSON the store keeps) as the set table, and how many of its items and passives a save migration
--- replaced (the set reads the ones they are now). The stored format names the Spirit `hiper`: sets written since
--- CharacterReforged read unchanged. `mix` nil = a set written before 2026-12-15, when an empty Mix was left out: its
+-- A stored set (the JSON the store keeps) as the set table. The stored format names the Spirit `hiper`: sets written
+-- since CharacterReforged read unchanged. `mix` nil = a set written before 2026-12-15, when an empty Mix was left out: its
 -- Mix may still take the game's mode change of the card (RewriteBuild); a set written since says 0.
 local function set_from_json(j)
-  if type(j) ~= "table" then return nil, 0 end
+  if type(j) ~= "table" then return nil end
   local set = {
     name = type(j.name) == "string" and j.name or "",
     moves = id_list(j.moves, MOVE_SLOTS),
@@ -150,6 +153,9 @@ local function set_from_json(j)
   }
   if type(j.passives) == "table" then set.passives = id_list(j.passives, PASSIVE_SLOTS) end
   if type(j.passive_cfg) == "table" then set.passive_cfg = id_list(j.passive_cfg, PASSIVE_SLOTS) end
+  -- the staff layout's choices (a build kept since 2026-12-18): `passive_cfg` is then the player layout's; a text
+  -- without it is older, its `passive_cfg` the choices of the layout of his own kind then
+  if type(j.passive_cfg_staff) == "table" then set.passive_cfg_staff = id_list(j.passive_cfg_staff, PASSIVE_SLOTS) end
   if tonumber(j.role) then set.role = integer_of(j.role) end
   if tonumber(j.kit) then set.kit = u32(tonumber(j.kit)) end
   if type(j.training) == "string" and j.training:match("^[-%d,]+$") then
@@ -162,11 +168,7 @@ local function set_from_json(j)
   end
   if type(j.look) == "string" then set.look = j.look end
   if type(j.powers) == "string" and j.powers:match("^[%x=;]*$") then set.powers = j.powers end
-  local sixsense = item_now(set.sixsense)
-  local replaced = ids_now(set.equip, item_now) + (sixsense ~= set.sixsense and 1 or 0)
-    + ids_now(set.passives, passive_now) + ids_now(set.passive_cfg, passive_now)
-  set.sixsense = sixsense
-  return set, replaced
+  return set
 end
 
 -- The sets of one player of the old file: a JSON list (null = empty) or an object keyed "1".."N".
@@ -184,6 +186,7 @@ local function set_to_json(set)
   local j = { name = set.name, moves = set.moves, hiper = set.spirit, mix = set.mix, equip = set.equip, sixsense = set.sixsense }
   if set.passives then j.passives = set.passives end
   if set.passive_cfg then j.passive_cfg = set.passive_cfg end
+  if set.passive_cfg_staff then j.passive_cfg_staff = set.passive_cfg_staff end
   if set.role then j.role = set.role end
   if set.kit and set.kit ~= 0 then j.kit = set.kit end
   if set.training then
@@ -220,10 +223,11 @@ local function saved_match(set)
 end
 
 local function describe(handle, set)
-  return string.format("%s set %q moves %s spirit %s mix %s equip %s custom passive %s passives %s configured %s role %s training %s look %s powers %s",
+  return string.format("%s set %q moves %s spirit %s mix %s equip %s custom passive %s passives %s configured %s staff %s role %s training %s look %s powers %s",
     hex8(handle), set.name, hex_list(set.moves), hex8(set.spirit), hex8(set.mix or 0), hex_list(set.equip),
     hex8(set.sixsense), set.passives and hex_list(set.passives) or "none",
-    set.passive_cfg and hex_list(set.passive_cfg) or "none", tostring(set.role), tostring(set.training or "none"),
+    set.passive_cfg and hex_list(set.passive_cfg) or "none",
+    set.passive_cfg_staff and hex_list(set.passive_cfg_staff) or "none", tostring(set.role), tostring(set.training or "none"),
     tostring(set.look or "none"), tostring(set.powers or "none"))
 end
 
@@ -274,12 +278,18 @@ local function encode_set(h, name, raw)
   if type(look) == "string" then set.look = look end
   local powers = raw[ENCODE_VALUES + 7]
   if type(powers) == "string" and powers:match("^[%x=;]*$") then set.powers = powers end
+  if set.passives ~= nil and type(raw[ENCODE_VALUES + 8]) == "number" then
+    set.passive_cfg_staff = {}
+    for k = 1, PASSIVE_SLOTS do set.passive_cfg_staff[k] = u32(integer_of(raw[ENCODE_VALUES + 7 + k]) or 0) end
+  end
   return set_text(param_id, set), saved_match(set), set
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5,
 --- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex, card look (worn
---- card skin key, "" = the card's own look), chosen technique powers "MOVE=N;..." (hex moves)]) -> the text the store keeps and its match; false, "" when the handle has no saved player.
+--- card skin key, "" = the card's own look), chosen technique powers "MOVE=N;..." (hex moves), s1..s5]) -> the text the store
+--- keeps and its match; false, "" when the handle has no saved player. c1..c5 are the player layout's passive choices and
+--- s1..s5 the staff layout's (both kept with the passives; a text without s1..s5 keeps c1..c5 as his own kind's).
 function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
   local h = u32(handle)
   local text, match, set = encode_set(h, name, { ... })
@@ -319,7 +329,8 @@ end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE (text, handle) -> true, name, moves, spirit, equip, custom passive,
 --- passives | false, configured | false, role | -1, kit, mix, training split | "", training position, learned moves | nil,
---- card look | nil, chosen technique powers | nil; false, "" when the text is no set of this player.
+--- card look | nil, chosen technique powers | nil, staff configured | false (false: a build kept before 2026-12-18,
+--- whose configured are his own kind's); false, "" when the text is no set of this player.
 function VictoryRoadDeluxe.PlayerSets.Decode(text, handle)
   local param_id = param_of(handle)
   if not param_id or type(text) ~= "string" then return false, "" end
@@ -327,50 +338,82 @@ function VictoryRoadDeluxe.PlayerSets.Decode(text, handle)
   if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return false, "" end
   local set = (set_from_json(j))
   return true, set.name, set.moves, set.spirit, set.equip, set.sixsense, set.passives or false, set.passive_cfg or false,
-    set.role or -1, set.kit or 0, set.mix or 0, set.training or "", set.training_pos or 0, set.learned, set.look, set.powers
+    set.role or -1, set.kit or 0, set.mix or 0, set.training or "", set.training_pos or 0, set.learned, set.look, set.powers,
+    set.passive_cfg_staff or false
+end
+
+-- Build text `text` of player `handle` read as a set; nil when it is no build of his.
+local function own_set(text, handle)
+  local param_id = param_of(u32(handle))
+  if not param_id or type(text) ~= "string" or text == "" then return nil end
+  local ok, j = pcall(VRFW.json.decode, text)
+  if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return nil end
+  return set_from_json(j), param_id
 end
 
 --- The training split "d0,...,d8" build text `text` of player `handle` keeps ("" = untrained); nil when the text is no
 --- build of his. Read by the miximax stat transfer for the partner set a pair locks.
 function VictoryRoadDeluxe.PlayerSets.Training(text, handle)
-  local param_id = param_of(u32(handle))
-  if not param_id or type(text) ~= "string" then return nil end
-  local ok, j = pcall(VRFW.json.decode, text)
-  if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return nil end
-  return (set_from_json(j)).training or ""
+  local set = own_set(text, handle)
+  return set ~= nil and (set.training or "") or nil
 end
 
 --- The move on the Mix slot build text `text` of player `handle` keeps (0 = none); nil when the text is no build of his.
 --- Read by the partner locks: a pair holds while the Mix slot of the base's set holds its carrier.
 function VictoryRoadDeluxe.PlayerSets.Mix(text, handle)
-  local param_id = param_of(u32(handle))
-  if not param_id or type(text) ~= "string" then return nil end
-  if text == "" then return 0 end
-  local ok, j = pcall(VRFW.json.decode, text)
-  if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return nil end
-  return (set_from_json(j)).mix or 0
+  if text == "" then return param_of(u32(handle)) and 0 or nil end
+  local set = own_set(text, handle)
+  return set ~= nil and (set.mix or 0) or nil
+end
+
+-- True when values `a` and `b` (numbers, texts or lists of them, nested) are the same.
+local function same_value(a, b)
+  if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+  for k, v in pairs(a) do
+    if not same_value(v, b[k]) then return false end
+  end
+  for k in pairs(b) do
+    if a[k] == nil then return false end
+  end
+  return true
+end
+
+--- Build text `text` of player `handle` with move `mix` on its Mix slot (0 = empty): the new text and its match; nil when
+--- the text is no build of his. The miximax cleanup at load puts the carrier on the set a fusion moved to.
+function VictoryRoadDeluxe.PlayerSets.WithMix(text, handle, mix)
+  local set, param_id = own_set(text, handle)
+  if set == nil then return nil end
+  set.mix = u32(mix or 0)
+  return set_text(param_id, set), saved_match(set)
+end
+
+--- True when build texts `a` and `b` of player `handle` hold the same build (every part, the Mix and the name in the text
+--- included; the key order of the texts does not count); false when they differ or one is no build of his.
+function VictoryRoadDeluxe.PlayerSets.Same(a, b, handle)
+  local x, y = own_set(a, handle), own_set(b, handle)
+  if x == nil or y == nil then return false end
+  x.mix, y.mix = x.mix or 0, y.mix or 0
+  return same_value(x, y)
 end
 
 --- [[VRFW.TeamLoadout.Field]] rewriter (exported): build text `text` with every move whose mod is gone put away
---- (one whose mod is back, put back), every item a save migration replaced written as it is now and, in a text that
---- never said its Mix (`mix` nil), the game's mode change of its card (owner 2026-12-15), and its match; nil when nothing
+--- (one whose mod is back, put back) and, in a text that never said its Mix (`mix` nil), the game's mode change of its card (owner 2026-12-15), and its match; nil when nothing
 --- changes or the text is no build. One notice when a move was taken off. The skill table that could not be read takes nothing off
 --- (VRFW.move_kinds.exists).
 function VictoryRoadDeluxe.RewriteBuild(text)
   local ok, j = pcall(VRFW.json.decode, text)
   if not ok or type(j) ~= "table" then return nil end
-  local read, replaced = set_from_json(j)
+  local read = set_from_json(j)
   local set, removed, back = BuildClean.without_missing(read, VRFW.move_kinds.exists)
   local param = integer_of(j.param_id) or 0
   local mode = set.mix == nil and GameModeChange.of(param) or 0
   if mode == set.spirit then mode = 0 end
-  if removed == 0 and back == 0 and replaced == 0 and mode == 0 then return nil end
+  if removed == 0 and back == 0 and mode == 0 then return nil end
   local card = hex8(param)
   if mode ~= 0 then
     set.mix = mode
     info(string.format("build of card %s: its empty Mix takes the game's mode change %s", card, hex8(mode)))
   end
-  if replaced > 0 then info(string.format("build of card %s: %d item(s) or passive(s) a save migration replaced written as they are now", card, replaced)) end
   if back > 0 then info(string.format("build of card %s: %d move(s) back with their mod", card, back)) end
   if removed > 0 then
     info(string.format("build of card %s: %d move(s) of a mod that is gone put away", card, removed))
@@ -465,7 +508,10 @@ local function own_version()
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_EXPORT (handle, player name, level, m1..m6, spirit, e1..e5, custom passive, role,
---- set name, p1..p5, c1..c5, kit, mix[, save ticket]) -> true, file, area | false, why.
+--- set name, p1..p5, c1..c5, kit, mix, save ticket | nil[, s1..s5][, partner, partner name, pm1, pm2]) -> true, file,
+--- area | false, why. c1..c5 are the player layout's passive choices, s1..s5 the staff layout's (file key
+--- `passive_cfg_staff`; without them the file keeps one list, read as the choices of his own kind). `partner` is the
+--- card of the set's miximax (nil or 0 = none) and pm1, pm2 the moves he passes on.
 function VictoryRoadDeluxe.PlayerSets.Export(handle, player_name, level, ...)
   local h = u32(handle)
   local param_id = param_of(h)
@@ -507,6 +553,20 @@ function VictoryRoadDeluxe.PlayerSets.Export(handle, player_name, level, ...)
   end
   if #passives > 0 then set.passives = passives end
   if #configured > 0 then set.passive_cfg = configured end
+  if values[29] ~= nil then
+    -- the staff layout's choices: kept even when all are defaults, so the file says it holds both lists
+    local staff = {}
+    for k = 1, PASSIVE_SLOTS do
+      local chosen = u32(values[28 + k] or 0)
+      if chosen ~= 0 then
+        local entry = Files.reference(needed, "passive", "passives", chosen)
+        entry.slot = k
+        staff[#staff + 1] = entry
+      end
+    end
+    set.passive_cfg_staff = staff
+    if set.passive_cfg == nil then set.passive_cfg = {} end
+  end
   local kit = u32(values[26] or 0)
   if kit ~= 0 then set.kit = Files.reference(needed, "kit", "kits", kit) end
   -- This mod's parts of a set: the Spirit, the Mix and the role.
@@ -517,6 +577,10 @@ function VictoryRoadDeluxe.PlayerSets.Export(handle, player_name, level, ...)
   if mix ~= 0 then mine.mix = Files.reference(needed, "move", "mix", mix) end
   local role = integer_of(values[14])
   if role and role >= 0 and role <= ROLE_LAST then mine.role = role end
+  local mix_at = 29 + PASSIVE_SLOTS   -- the miximax values after s1..s5
+  if u32(values[mix_at] or 0) ~= 0 then
+    mine.miximax = miximax_part(needed, u32(values[mix_at]), values[mix_at + 1], { values[mix_at + 2], values[mix_at + 3] })
+  end
   if next(mine) ~= nil then
     set.mods = { [me] = mine }
     local parts = {}
@@ -550,8 +614,10 @@ function VictoryRoadDeluxe.PlayerSets.ImportEntry(index)
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_READ (listed index, handle[, open ticket]) -> true, set name, chara_param,
---- checksum ok, missing, m1..m6, spirit, e1..e5, custom passive, role | -1, p1..p5 (-1 = none), c1..c5, kit, mix |
---- false, why. With an open ticket the picked file is read, else listed entry `index`.
+--- checksum ok, missing, m1..m6, spirit, e1..e5, custom passive, role | -1, p1..p5 (-1 = none), c1..c5, kit, mix,
+--- s1..s5 (-1 = the file keeps one list: c1..c5 are his own kind's choices), partner (the importer's bank card of the
+--- set's miximax partner; 0 = the file holds no miximax, -1 = it holds one whose partner card this bank lacks), partner
+--- name, pm1, pm2 | false, why. With an open ticket the picked file is read, else listed entry `index`.
 function VictoryRoadDeluxe.PlayerSets.ImportRead(index, handle, ticket)
   local read, why
   if ticket ~= nil then
@@ -574,24 +640,45 @@ function VictoryRoadDeluxe.PlayerSets.ImportRead(index, handle, ticket)
   local mine = type(parts[own_id()]) == "table" and parts[own_id()] or {}
   out[#out + 1] = u32(resolve("move", mine.aura))
   local equip = type(set.equip) == "table" and set.equip or {}
-  for t = 1, 5 do out[#out + 1] = item_now(u32(resolve("item", equip[EQUIP_SLOTS[t]]))) end
-  out[#out + 1] = item_now(u32(resolve("item", set.sixsense)))
+  for t = 1, 5 do out[#out + 1] = u32(resolve("item", equip[EQUIP_SLOTS[t]])) end
+  out[#out + 1] = u32(resolve("item", set.sixsense))
   local role = integer_of(mine.role)
   out[#out + 1] = (role and role >= 0 and role <= ROLE_LAST) and role or -1
   local passives, configured = {}, {}
   local has_passives = type(set.passives) == "table" or type(set.passive_cfg) == "table"
   for _, x in ipairs(type(set.passives) == "table" and set.passives or {}) do
     local k = integer_of(type(x) == "table" and x.slot)
-    if k and k >= 1 and k <= PASSIVE_SLOTS then passives[k] = passive_now(u32(resolve("passive", x))) end
+    if k and k >= 1 and k <= PASSIVE_SLOTS then passives[k] = u32(resolve("passive", x)) end
   end
   for _, x in ipairs(type(set.passive_cfg) == "table" and set.passive_cfg or {}) do
     local k = integer_of(type(x) == "table" and x.slot)
-    if k and k >= 1 and k <= PASSIVE_SLOTS then configured[k] = passive_now(u32(resolve("passive", x))) end
+    if k and k >= 1 and k <= PASSIVE_SLOTS then configured[k] = u32(resolve("passive", x)) end
   end
   for k = 1, PASSIVE_SLOTS do out[#out + 1] = has_passives and (passives[k] or 0) or -1 end
   for k = 1, PASSIVE_SLOTS do out[#out + 1] = has_passives and (configured[k] or 0) or 0 end
   out[#out + 1] = u32(resolve("kit", set.kit))
   out[#out + 1] = u32(resolve("move", mine.mix))
+  local staff = {}
+  for _, x in ipairs(type(set.passive_cfg_staff) == "table" and set.passive_cfg_staff or {}) do
+    local k = integer_of(type(x) == "table" and x.slot)
+    if k and k >= 1 and k <= PASSIVE_SLOTS then staff[k] = u32(resolve("passive", x)) end
+  end
+  local has_staff = has_passives and type(set.passive_cfg_staff) == "table"
+  for k = 1, PASSIVE_SLOTS do out[#out + 1] = has_staff and (staff[k] or 0) or -1 end
+  -- the set's miximax (files before 2026-12-21 hold none): his partner's card in this bank, his name and his moves
+  local mix_part = type(mine.miximax) == "table" and mine.miximax or nil
+  local partner, partner_name, passed = 0, "", {}
+  if mix_part ~= nil then
+    local param = u32(resolve("chara", mix_part.partner))
+    partner = param ~= 0 and partner_card(param, mix_part.id, u32(handle)) or nil
+    partner = partner or -1
+    partner_name = type(mix_part.name) == "string" and clean_name(mix_part.name) or ""
+    for k, m in ipairs(type(mix_part.moves) == "table" and mix_part.moves or {}) do passed[k] = u32(resolve("move", m)) end
+  end
+  out[#out + 1] = partner
+  out[#out + 1] = partner_name
+  out[#out + 1] = passed[1] or 0
+  out[#out + 1] = passed[2] or 0
   local set_name = type(set.name) == "string" and clean_name(set.name) or ""
   local param_id = u32(character.id or 0)
   local missing = table.concat(read.missing, ", ")

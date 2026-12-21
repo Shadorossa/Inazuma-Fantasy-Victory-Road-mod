@@ -4,6 +4,8 @@ type = "VRFW.Rule.Catalog"
 [VRFW.Rule.CatalogMatchModes]
 # Mode for a play mode not listed below (or unreadable): VS CPU, friendlies, free matches
 default = "free"
+# Play mode of the matches the menus start: free matches, chains, friendlies, Battle Bay
+menu_play_mode = 1
 # Match types that get `<key><small_suffix>` (small friendlies and story matches)
 small_types = [2]
 small_suffix = "_small"
@@ -13,10 +15,12 @@ training_types = [3, 4]
 
 # The first entry whose play mode and user team both match gives the key.
 # user_team: "named" = the match row names the user's team, "own" = the player's own team, absent = either.
+# contexts: where its matches are played: a match difficulty context, or a mode without difficulties.
 [[VRFW.Rule.CatalogMatchMode]]
 # Story matches: play mode 2 (6 is the title flow, where no match starts: docs/framework/match-start.md)
 key = "story"
 play_mode = [2]
+contexts = ["story"]
 
 # Chronicle battle whose match row names the team the user plays (a story team against a story team).
 [[VRFW.Rule.CatalogMatchMode]]
@@ -28,6 +32,7 @@ user_team = "named"
 [[VRFW.Rule.CatalogMatchMode]]
 key = "chronicle"
 play_mode = [4]
+contexts = ["route", "gate", "chronicle"]
 
 [[VRFW.Rule.CatalogMatchMode]]
 key = "kizuna"

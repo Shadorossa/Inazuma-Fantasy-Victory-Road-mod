@@ -48,10 +48,16 @@ menu = "enjoy_team_select_menu"
 layer = "vs01_49_soccer_game_option_list_button"
 groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 1, 1, 0, 1, 0] }]
 
-# The mode switch key on the grid opens the squad viewer (roster.lua); while the custom team pick row shows, the
-# Tournament graft takes the press as the pick's accept (mode.lua).
+# X (CMD_FUNC4) on the grid opens the squad viewer (roster.lua) in place of the game's club description (owner
+# 2026-12-19: «Quita la X Descripción … y haz que ver la plantilla sea con la X»): the game's X command is taken out.
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
+remove_commands = [
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x8824B30E },   # the club description
+]
+# the club description plate goes too (owner 2026-12-19: «no sale nunca en esa pantalla»); its «X Descripción» footer
+# entry is hidden by Patches/no_club_description
+remove_layers = ["vs01_48_enjoy_team_select_explanation_plate"]
 add_commands = [
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_roster_open" },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_roster_open" },
 ]

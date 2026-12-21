@@ -1,0 +1,24 @@
+type = "VRFW.Game.Code"
+# The match a screen opened over the «Game modes» stadium noted instead of reserving it (Scripts/pick_over_hub.lua,
+# docs/framework/modes-hub.md §66): the reservation and the game calls that set it up, kept in the script VM (it outlives
+# the menu resets of the hand-over) until the Competition menu's copy of that screen plays them.
+
+# (command, count, args..., command, count, args...) -> true: notes these calls, in order (the last is the reservation)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PICK_NOTE"
+handler = "VictoryRoadDeluxe.PickOverHub.Note"
+
+# () -> command, count, args..., ... of the noted calls (nothing when none), forgetting them
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PICK_TAKE"
+handler = "VictoryRoadDeluxe.PickOverHub.Take"
+
+# () -> true while a match is noted
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PICK_NOTED"
+handler = "VictoryRoadDeluxe.PickOverHub.Noted"
+
+# () -> true: forgets a noted match (a screen opened over the hub starts with none)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PICK_CLEAR"
+handler = "VictoryRoadDeluxe.PickOverHub.Clear"

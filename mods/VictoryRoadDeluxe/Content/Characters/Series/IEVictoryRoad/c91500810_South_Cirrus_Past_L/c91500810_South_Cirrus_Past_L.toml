@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus L: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -41,15 +45,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_50"
 text = {
-  en = "South Cirrus (Past) L",
-  es = "South Cirrus (pasado) L",
-  fr = "Nagumohara (passé) L",
-  de = "South Cirrus (früher) L",
-  it = "South Cirrus (passato) L",
-  pt = "Nagumohara (passado) L",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｌ",
-  zh_hans = "过去的南云原L",
-  zh_hant = "過去的南雲原L",
+  en = "Harlan Woodsby",
+  es = "Harlan Woodsby",
+  fr = "Harlan Woodsby",
+  de = "Harlan Woodsby",
+  it = "Harlan Woodsby",
+  pt = "Harlan Woodsby",
+  ja = "[森野/もりの] [遥/はるか]",
+  zh_hans = "森野 遥",
+  zh_hant = "森野 遙",
 }
 
 # South Cirrus Past L: own stats and own passive Cirrus Current (owner 2026-12-03): with a forest teammate: his dribble power +6 %
@@ -62,6 +66,9 @@ tags = ["brain", "veteran"]
 [edit.param]
 stats = { kick = 246, control = 271, technique = 250, pressure = 211, physical = 178, intelligence = 281, agility = 202, stamina = 176 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Dual_Pass" = 8, "VR.Technique.Magic" = 14, "VR.Technique.Clone_Shot" = 22, "VR.Technique.Dual_Storm" = 30 }
 
 [edit.passive]
 name = {

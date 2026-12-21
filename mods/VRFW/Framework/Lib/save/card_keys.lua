@@ -50,7 +50,7 @@ function Keys.ready()
   return ok and ready == true
 end
 
---- VRFW.save.card_keys.club(): handle -> card id of every handle the loaded slot knows a card by (bank, hidden card box, cards it moved), for a migration from handle keys; nil and why while the active slot's cards are not in memory. Call: in a handler (not while the script loads).
+--- VRFW.save.card_keys.club(): handle -> card id of every handle the loaded slot knows a card by (the bank's cards and the avatars), for a migration from handle keys; nil and why while the active slot's cards are not in memory. Call: in a handler (not while the script loads).
 function Keys.club()
   local ok, ids, why = pcall(VRFW.character.club_card_ids)
   if not ok then return nil, tostring(ids) end

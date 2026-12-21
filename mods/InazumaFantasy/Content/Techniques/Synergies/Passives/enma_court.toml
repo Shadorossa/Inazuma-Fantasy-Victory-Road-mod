@@ -1,0 +1,18 @@
+type = "VRFW.Passive"
+# The passive «Enma's Court» grants (Content/Techniques/Synergies/Enma_Court/Enma_Court.toml): the team earns more
+# tension. Its level is the value of the synergy effect (15 = +15 %).
+
+[[add]]
+id = "Synergy_Enma_Court_Tension"
+effects = { tension_gain = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+] }
+grant = true
+
+[[add.embed]]
+type = "VRFW.Synergy"
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "inazuma_fantasy_synergy_tension_gain"
+passive = "InazumaFantasy.Passive.Synergy_Enma_Court_Tension"

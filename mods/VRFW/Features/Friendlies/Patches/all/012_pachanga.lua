@@ -22,9 +22,8 @@ do
     logger = logger or VRFW.logger.new("EVT pachanga")
     logger(...)
   end
-  -- retail commands whose names are not known
-  local MENU_FADE = 3366565849           -- (on, fade menu): covers or uncovers the screen with a fade menu
-  local MENU_FADE_RUNNING = 316436678    -- () -> whether that fade still runs
+  local MENU_FADE = VRFW.commands.MENU_FADE
+  local MENU_FADE_RUNNING = VRFW.commands.MENU_FADE_RUNNING
 
   local function wait(f, frames)
     for _ = 1, frames do

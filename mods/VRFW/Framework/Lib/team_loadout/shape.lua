@@ -245,15 +245,19 @@ end
 
 --- Advanced: Keeps record `record` for team slot (card `card`, appearance `k`) of team `key`. The build field's line goes
 --- into the build the slot plays (shared by every team slot that plays it); a slot that names none yet gets a new set
---- (docs/plans/bank-sets.md §7 Q2). The other lines go into its record. Answers the slot of the build, nil when the card
---- has no free set slot (the record then keeps the line).
+--- once its line holds something (docs/plans/bank-sets.md §7 Q2), while it holds the empty build ("", his pure card)
+--- it keeps naming none (owner 2026-12-21). The other lines go into its record. Answers the slot of the build, nil when
+--- it names none or the card has no free set slot (the record then keeps the line).
 function M.put(doc, key, card, k, record, field, first)
   local a = M.appearance(doc, key, card, k, true)
   if field ~= nil then
     local value = M.field_value(record, field)
     local b = a.build ~= nil and M.build_of(doc, card, a.build, first) or nil
-    if b == nil then
-      a.build = M.set_create(doc, card, value or "", "", first)
+    if b == nil and value == "" then
+      a.build = nil
+      record = M.with_field(record, field, nil)
+    elseif b == nil and value ~= nil then
+      a.build = M.set_create(doc, card, value, "", first)
       b = a.build ~= nil and M.build_of(doc, card, a.build, first) or nil
     end
     if b ~= nil then
@@ -323,64 +327,43 @@ function M.extra_create(doc, card, kind, partner, text, match, first)
   return at, "made"
 end
 
---- Advanced: Every team slot of card `card` that plays build `slot` gets a new empty set of its own (they stay in their
---- teams; docs/plans/bank-sets.md §7 Q4); answers how many, and how many found no free set slot (they name no build).
-function M.refs_clear(doc, card, slot, first)
-  local n, full = 0, 0
-  local keys = {}
-  for key in pairs(doc.teams) do keys[#keys + 1] = key end
-  table.sort(keys)
-  for _, key in ipairs(keys) do
-    for _, a in ipairs(doc.teams[key][card] or {}) do
+--- Advanced: Every team slot of card `card` that plays build `slot` names no set any more: it plays his pure card
+--- and stays in its team (owner 2026-12-21, replaces the new empty set of docs/plans/bank-sets.md §7 Q4); answers how
+--- many.
+function M.refs_clear(doc, card, slot)
+  local n = 0
+  for key, team in pairs(doc.teams) do
+    for _, a in ipairs(team[card] or {}) do
       if a.build == slot then
-        a.build = M.set_create(doc, card, "", "", first)
+        a.build = nil
         n = n + 1
-        if a.build == nil then full = full + 1 end
       end
     end
     prune_team(doc, key, card)
   end
-  return n, full
+  return n
 end
 
--- Takes build `slot` out of card `card`'s library; the team slots that played it get a new empty set each.
-local function build_delete(doc, card, slot, first)
+-- Takes build `slot` out of card `card`'s library; the team slots that played it play his pure card.
+local function build_delete(doc, card, slot)
   doc.builds[card][tostring(slot)] = nil
-  local n = M.refs_clear(doc, card, tonumber(slot), first)
+  local n = M.refs_clear(doc, card, tonumber(slot))
   if next(doc.builds[card]) == nil then doc.builds[card] = nil end
   return n
 end
 
---- Advanced: Deletes extra build `slot` of card `card`; the team slots that played it get a new empty set each. Answers
---- true and how many team slots got one, or false when it is no extra build of the card.
+--- Advanced: Deletes extra build `slot` of card `card`; the team slots that played it play his pure card. Answers
+--- true and how many team slots played it, or false when it is no extra build of the card.
 function M.extra_delete(doc, card, slot, first)
   if M.extra_of(doc, card, slot, first) == nil then return false, 0 end
-  return true, build_delete(doc, card, slot, first)
+  return true, build_delete(doc, card, slot)
 end
 
---- Advanced: Extra build `slot` of card `card`, of kind `kind`, becomes a plain set with what it holds (its fusion was
---- undone: no kind, no partner, no automatic name); the team slots that played it play the new set. Answers the set's
---- slot, or nil and why (no such extra build, every set slot taken).
-function M.extra_to_set(doc, card, slot, kind, first)
-  local b = M.extra_of(doc, card, slot, first)
-  if b == nil or b.kind ~= kind then return nil, "no " .. tostring(kind) .. " build at " .. tostring(slot) end
-  local library = doc.builds[card]
-  local at = M.library_new_set(library, b.text, b.match, first)
-  if at == nil then return nil, "every set slot of the card is taken" end
-  library[tostring(slot)] = nil
-  for key in pairs(doc.teams) do
-    for _, a in ipairs(doc.teams[key][card] or {}) do
-      if a.build == slot then a.build = at end
-    end
-  end
-  return at
-end
-
---- Advanced: Deletes set `slot` of card `card`; the team slots that played it get a new empty set each. Answers true and
---- how many team slots got one, or false when it is no set of the card.
+--- Advanced: Deletes set `slot` of card `card`; the team slots that played it play his pure card. Answers true and
+--- how many team slots played it, or false when it is no set of the card.
 function M.set_delete(doc, card, slot, first)
   if M.set_of(doc, card, slot, first) == nil then return false, 0 end
-  return true, build_delete(doc, card, slot, first)
+  return true, build_delete(doc, card, slot)
 end
 
 --- Advanced: The team slots of card `card` that play build `slot`: { { key, appearance } } by team key, then appearance.

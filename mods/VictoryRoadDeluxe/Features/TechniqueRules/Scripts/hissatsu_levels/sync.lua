@@ -64,20 +64,24 @@ local function card_of(hdl)
 end
 
 --- The technique power rival `hdl` plays move `move` at: the one his team gives him for it (a team file carries the one
---- its player chose, powers.lua), only while the match rule has that move at the last grade; nil when none. Read once per
---- rival and match.
+--- its player chose, powers.lua), else the one the match rule gives every move, only while the match rule has that move at
+--- the last grade; nil when none. Read once per rival and match.
 function M.rival_power(hdl, move)
   if rival_powers.epoch ~= match_epoch then rival_powers = { epoch = match_epoch } end
   local mine = rival_powers[hdl]
   if not mine then
-    mine = {}
-    rival_powers[hdl] = mine
     local rule, card = M.rival_rule(), card_of(hdl)
-    for s, n in pairs(rule and rule.powers and rule.powers[card or 0] or {}) do
-      if M.move_grade(rule, card, s) == S.rank_max then mine[u32(s)] = n end
-    end
+    mine = { rule = rule, card = card, own = {}, played = {} }
+    for s, n in pairs(rule and rule.powers and rule.powers[card or 0] or {}) do mine.own[u32(s)] = n end
+    rival_powers[hdl] = mine
   end
-  return mine[move]
+  local power = mine.played[move]
+  if power == nil then
+    power = mine.rule and (mine.own[move] or (Records.levelable(move) and mine.rule.power)) or false
+    if power and M.move_grade(mine.rule, mine.card, move) ~= S.rank_max then power = false end
+    mine.played[move] = power
+  end
+  return power or nil
 end
 
 -- the rule a non-saved character's list shows: the rival rule in a match, the requested match's rule before it

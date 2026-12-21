@@ -56,7 +56,7 @@ doc = "a new synergy, in its own folder (docs/framework/synergy.md)"
 id = { type = "name", required = true, doc = "its name (The_Rebels)" }
 category = { type = "string", ref = "synergy_category", doc = "its category: one of this mod, or <mod>.<id>" }
 name = { type = "text", doc = "its name, one text per language (a new one needs it)" }
-icon = { type = "strings", ref = "character", doc = "what its icon draws when the folder has no icon.png: 2 or 4 characters, or 1 or 2 crests (VR.Crest.Chaos); icon = \"icon.toml\": the VRFW.Image beside it draws it" }
+icon = { type = "strings", ref = "character", doc = "what its icon draws when the folder has no icon.png: 2 or 4 characters (of the game or of a mod: the face the game shows for him), or 1 or 2 crests (VR.Crest.Chaos, or a mod's: the picture of its VRFW.Emblem); icon = \"icon.toml\": the VRFW.Image beside it draws it" }
 effects = { type = "table", doc = "what it gives, as the game's window shows it: at most two main effects and one secondary", fields = { main = { type = "effects", ref = "synergy_effect" }, secondary = { type = "effects", ref = "synergy_effect" } } }
 
 [add.entry.Synergy.requires]
@@ -74,7 +74,7 @@ doc = "what changes of a synergy of the game (id = \"VR.Synergy.The_Dark_Bloodli
 id = { type = "string", required = true, ref = "synergy", doc = "the game's synergy" }
 category = { type = "string", ref = "synergy_category", doc = "its category: one of this mod, or <mod>.<id>" }
 name = { type = "text", doc = "its name, one text per language (a new one needs it)" }
-icon = { type = "strings", ref = "character", doc = "what its icon draws when the folder has no icon.png: 2 or 4 characters, or 1 or 2 crests (VR.Crest.Chaos); icon = \"icon.toml\": the VRFW.Image beside it draws it" }
+icon = { type = "strings", ref = "character", doc = "what its icon draws when the folder has no icon.png: 2 or 4 characters (of the game or of a mod: the face the game shows for him), or 1 or 2 crests (VR.Crest.Chaos, or a mod's: the picture of its VRFW.Emblem); icon = \"icon.toml\": the VRFW.Image beside it draws it" }
 effects = { type = "table", doc = "what it gives, as the game's window shows it: at most two main effects and one secondary", fields = { main = { type = "effects", ref = "synergy_effect" }, secondary = { type = "effects", ref = "synergy_effect" } } }
 
 [add.entry.SynergyEdit.requires]

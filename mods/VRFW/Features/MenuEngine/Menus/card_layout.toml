@@ -62,13 +62,12 @@ object = "team00_01_chara_card_for_opponent"
 card = true
 everywhere = true
 
-# The cards of the player bank's list, and of the hidden card box screen (its grid is the bank list's card layer).
+# The cards of the player bank's list.
 [[VRFW.MenuCardSurface]]
 name = "bank_card"
 object = "team00_01_chara_card_for_list"
 card = true
 everywhere = true
-menus = ["vrfw_card_box_menu"]
 except = [
     { menu = "victory_road_seasonal_menu", why = "its own list places the game's list cards; the bank's grid layout is the bank list's" },
 ]

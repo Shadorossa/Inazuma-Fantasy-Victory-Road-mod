@@ -83,8 +83,9 @@ fallback = 0
 [[VRFW.Hook.answer]]
 phase = "pre"
 when = [{ value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind]", in = [1, 3] }, { value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]", not = 0xC4DC849A }]
-# (the keys: the side, and the number as the condition holds it, an integer or a float: archetype.lua writes both)
-value = "lookup(Archetype.Team, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team], [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:u32)"
+# (the keys: the side, as the game's side getter finds it, and the number as the condition holds it, an integer or a
+# float: archetype.lua writes both)
+value = "if([args[1] + PassiveCallbackArgs.Side]:u8 < 2, lookup(Archetype.Team, [args[1] + PassiveCallbackArgs.Side]:u8, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:u32), lookup(Archetype.Team, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team], [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:u32))"
 
 # ResolveExecCondition(id): shared resolver, called per condition row at table load.
 [[VRFW.Hook]]
@@ -101,10 +102,11 @@ phase = "pre"
 table = "*/Passive.ExecCondition"
 key = ["args[1]"]
 
-# 2. VRFW's own
+# 2. VRFW's own (910) and the game's «with <X> Team Build» (16, which reads only the main archetype): every archetype
+# the side plays with
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = { value = "args[1]", equals = 910 }
+when = { value = "args[1]", in = [910, 16] }
 value = "int(callback(ArchIsTeamBuild))"
 
 # GetTeamPassiveId: the engine's single reader of a player's passive slots.

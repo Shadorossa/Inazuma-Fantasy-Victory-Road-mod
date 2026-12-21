@@ -28,7 +28,7 @@
     TOP = @crc:soccer_top_menu@,
     DOCK_TOP = @crc:team_dock_common_top_menu@,
     MODEL_VIEW = @crc:chara_model_only_view_menu@,
-    BACKDROP = @crc:victoryroaddeluxe_miximax_backdrop_menu@,
+    BACKDROP = @crc:vrfw_backdrop_menu@,
   }
   -- Menus suspended and veiled while the scene plays (the board itself first).
   local SCENE_HIDE = {@crc:victoryroaddeluxe_skill_board_menu@, @crc:chara_bank_menu_for_search@, @crc:sub_window@,

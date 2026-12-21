@@ -2,8 +2,8 @@ type = "VRFW.Menu"
 
 # The showroom screen vrfw_showroom_menu (its script vrfw_showroom_menu.lua beside this file;
 # docs/framework/showroom.md §4): a «collection in rooms» a mod declares (VRFW.Menu.Showroom), drawn in 2D: the tab row,
-# the hall with its room (wall, floor, pedestals, bases, figures, doorways), the detail panel and the hint bar. Built
-# like the card box screen (Features/MenuEngine/Menus/card_box/menu.toml): every picture is a cmn01_10 quad of the plate pool
+# the hall with its room (wall, floor, pedestals, bases, figures, doorways), the detail panel and the hint bar. Every
+# picture is a cmn01_10 quad of the plate pool
 # (vrfw_pc_plate), every text line a save list item (save01_02_list_item), each instance at its own draw priority (the
 # painter's order of [config.showroom.layout] priority). The pools hold [config.showroom] plate_pool and text_pool. The
 # player cards an entry gives are the game's card on the layer vrfw_showroom_card (VRFW's list panel card object, the
@@ -15,7 +15,7 @@ type = "VRFW.Menu"
 [[VRFW.MenuScreen]]
 name = "vrfw_showroom_menu"
 like = "language_option_menu"
-# input priority 240 as the card box and the pose row: above a menu it opens over, under the question / message windows
+# input priority 240 as the pose row: above a menu it opens over, under the question / message windows
 set = { priority = 240 }
 base = "savedata_management_menu"
 script = "vrfw_showroom_menu.lua"

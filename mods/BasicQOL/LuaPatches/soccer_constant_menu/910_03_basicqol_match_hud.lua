@@ -250,13 +250,13 @@ end
 
 -- frame-calls: measures the map only while Minimap.due (a new anchor or the layer set up / opened, until it settled
 -- or closed); the wait for the opened layer reads CMND_IS_OPEN_LAYER each Step until the engine opens it.
-VRFW.host.wrap_once("Step", "BasicQOL.minimap", function(previous, ...)
-  local result = table.pack(previous(...))
-  local ok, err = pcall(step)
-  if not ok and not Minimap.failed then
-    Minimap.failed = true
-    log("step error", tostring(err))
-  end
-  return table.unpack(result, 1, result.n)
-end)
+VRFW.host.wrap_parts("Step", "BasicQOL.minimap", {
+  after = step,
+  on_error = function(err)
+    if not Minimap.failed then
+      Minimap.failed = true
+      log("step error", tostring(err))
+    end
+  end,
+})
 -- ===== EVT basicqol match hud minimap END =====

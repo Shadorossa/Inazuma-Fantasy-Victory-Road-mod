@@ -188,18 +188,18 @@ function Lock.List()
 end
 
 --- (card[, move]) -> the status badge of the system move `move` belongs to and its in-team form (0, 0 = none): a set card
---- names the move on its own Mix slot. Without `move` the badge of the player's card (the move on his Mix slot now),
---- never the one of a system whose pairs belong to sets (pairs_per_set: the miximax, owner 2026-12-15): his sets wear it.
+--- names the move on its own Mix slot. Without `move` the badge of the player's card (the move on his Mix slot now).
+--- Never the one of a system whose pairs belong to sets (pairs_per_set: the miximax): a set is a miximax set only when
+--- a pair locks it or it is a miximax build (SystemBadge), not for a miximax move on its Mix slot (owner 2026-12-20).
 function Lock.MixBadge(card, move)
-  local own_card = move == nil
-  if own_card then move = VictoryRoadDeluxe.SpiritSlots.MixGet(u32(card)) end
+  if move == nil then move = VictoryRoadDeluxe.SpiritSlots.MixGet(u32(card)) end
   move = u32(move)
   if move == 0 then return 0, 0 end
   local ok, aura_type = pcall(VRFW.extra_slot.aura_type, move)
   if not ok or aura_type == nil then return 0, 0 end
   for _, s in pairs(systems()) do
     if not s.off and s.status_aura_type == aura_type then
-      if own_card and s.per_set then return 0, 0 end
+      if s.per_set then return 0, 0 end
       return s.status, s.status_team
     end
   end

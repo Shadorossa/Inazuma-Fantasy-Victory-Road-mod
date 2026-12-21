@@ -1,6 +1,6 @@
 # Furor (a VictoryRoadDeluxe part) on the match HUD (docs/game/mechanics/furor.md §3.2): each team's furor
 # gauge as GO Strikers 2013's fire gauge level with the score, growing outward from its crest, clipped from the crest
-# side, in Strikers' layers furor_trough / furor_gauge / furor_glow / furor_stripes / furor_max / furor_spark (the mod's
+# side (one sprite per piece cut to the level, VRFW.sprite_clip), in Strikers' layers furor_trough / furor_gauge / furor_glow / furor_stripes / furor_max / furor_spark (the mod's
 # content\menus\furor_hud.toml, docs/game/mechanics/furor.md §2.4.1), placed by measurement from the
 # scoreboard's keeper bar locators, and the own phase (the furor button is the team momentum's start_action, read by
 # VRFW's team_momentum.lua in every match state). Value: the menu feed VRFW.team_momentum.<key> of the VRFW's team
@@ -22,7 +22,7 @@ stem = "soccer_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "furor_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@SPRITE_CLIP@" = "../library/vrfw_sprite_clip.lua" }
   tables = { "@GAUGE@" = "gauge_art.toml", "@BANNER_LOOK@" = "phase_banner.toml" }
   marker = "Furor hud"
 
@@ -33,6 +33,6 @@ stem = "soccer_battle_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "furor_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@SPRITE_CLIP@" = "../library/vrfw_sprite_clip.lua" }
   tables = { "@GAUGE@" = "gauge_art.toml", "@BANNER_LOOK@" = "phase_banner.toml" }
   marker = "Furor hud"

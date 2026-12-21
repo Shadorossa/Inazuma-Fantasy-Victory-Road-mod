@@ -63,6 +63,10 @@ name = "CMND_VRFW_PLAYER_PASSIVES"  # (actor handle) -> count, then per unlocked
 handler = "PassiveValue.CmdPlayerPassives"
 
 [[VRFW.Command]]
+name = "CMND_VRFW_TEAM_BONUS_MEMBERS"  # (team set) -> the bench share of an own passive, then per member: handle, place (0 starter, 1 bench, 2 staff), bits of the staff slots that give the players a passive
+handler = "PassiveValue.CmdTeamBonusMembers"
+
+[[VRFW.Command]]
 name = "CMND_VRFW_PASSIVE_MOVES"  # (actor handle) -> count, then per passive-category move in his match slots: skill id, own HUD icon (its [[add]] hud_icon, a sprite of icon_teambuff; "" = none), category HUD sprite (its skill tab's hud_icon, a sprite of icon_common; "" = none)
 handler = "PassiveValue.CmdPassiveMoves"
 

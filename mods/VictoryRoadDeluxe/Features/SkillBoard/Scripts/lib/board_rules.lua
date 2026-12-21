@@ -211,17 +211,33 @@ local function learn_list_levels(r, card, hdl)
   return levels
 end
 
---- The level move slot `slot` (1..6) of card `card` opens at, or nil: a free slot opens at level 1, a card of a
---- VictoryRoadDeluxe.MoveSlotLevels declaration at its levels, else at the learn level of the same slot of his learn
---- list, else at the board's slot level.
-function M.slot_level(card, slot, hdl)
+--- The level each move slot (1..6) of card `card` opens at ({ [slot] = level }, a slot that never opens left out), from
+--- one read of his learn list: a free slot opens at level 1, a card of a VictoryRoadDeluxe.MoveSlotLevels declaration
+--- at its levels, else at the learn level of the same slot of his learn list, else at the board's slot level. nil
+--- without the rules. A caller that tests several slots of one player reads this once.
+function M.slot_levels(card, hdl)
   local r = M.rules()
-  if not r or slot < 1 or slot > M.MOVE_SLOTS then return nil end
-  if r.free_slots[slot] then return 1 end
+  if not r then return nil end
   local declared = r.card_levels[u32(card)]
-  if declared then return declared[slot] end
-  local learned = r.learn_list_levels and learn_list_levels(r, u32(card), hdl) or nil
-  return learned and learned[slot] or r.slot_levels[slot]
+  local learned = not declared and r.learn_list_levels and learn_list_levels(r, u32(card), hdl) or nil
+  local out = {}
+  for slot = 1, M.MOVE_SLOTS do
+    if r.free_slots[slot] then
+      out[slot] = 1
+    elseif declared then
+      out[slot] = declared[slot]
+    else
+      out[slot] = learned and learned[slot] or r.slot_levels[slot]
+    end
+  end
+  return out
+end
+
+--- The level move slot `slot` (1..6) of card `card` opens at, or nil (M.slot_levels).
+function M.slot_level(card, slot, hdl)
+  if slot < 1 or slot > M.MOVE_SLOTS then return nil end
+  local levels = M.slot_levels(card, hdl)
+  return levels and levels[slot]
 end
 
 --- True when move slot `slot` (1..6) of card `card` is open at player level `level`: a move on a slot not open yet waits
@@ -233,9 +249,9 @@ end
 
 --- How many of the six move slots of card `card` are open at player level `level`.
 function M.open_slots(card, level, hdl)
-  local n = 0
+  local levels, n = M.slot_levels(card, hdl) or {}, 0
   for slot = 1, M.MOVE_SLOTS do
-    if M.slot_open(card, slot, level, hdl) then n = n + 1 end
+    if levels[slot] ~= nil and level >= levels[slot] then n = n + 1 end
   end
   return n
 end

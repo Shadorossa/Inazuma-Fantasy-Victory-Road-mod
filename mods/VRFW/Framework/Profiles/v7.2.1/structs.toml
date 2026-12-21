@@ -995,11 +995,13 @@ Green = { at = 0x4, type = "f32" }
 Red = { at = 0x0, type = "f32" }
 
 # The argument the game passes to a passive condition callback (docs/framework/archetype.md: ArchIsTeamBuild,
-# ArchRankAtLeast): its first parameter ([struct.PassiveParam]) and the character the condition is tested on.
+# ArchRankAtLeast): its first parameter ([struct.PassiveParam]), the character the condition is tested on and the side
+# it is tested for (0 / 1; another value = the side of the character: the game's side getter 0x1590080).
 [struct.PassiveCallbackArgs]
 [struct.PassiveCallbackArgs.fields]
 Handle = { at = 0x8, type = "u32" }
 Param = { at = 0x0, type = "ptr" }
+Side = { at = 0xC, type = "u8" }
 
 # A parameter of a passive condition or effect: its value (an integer, a float or a crc) and its kind (1 integer,
 # 3 float).

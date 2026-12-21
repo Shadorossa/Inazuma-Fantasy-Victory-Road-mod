@@ -135,7 +135,7 @@ class = "keep"
 [[VRFW.Menu.ThemeSprite]]
 match = "cmd_base_mode0*"
 class = "keep"
-# the alert icons (yellow and red warning triangles, orange changed mark) keep their own colours
+# the alert icons (yellow and red warning triangles, Career's orange notice mark) keep their own colours
 [[VRFW.Menu.ThemeSprite]]
 match = "icon_error0*"
 class = "keep"
@@ -642,7 +642,7 @@ shade_tint = 0.3
 [fonts]
 enabled = true
 # Colour token of the style name -> palette key (k = grey ink, b = blue ink; w white stays).
-map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "text", fs_30_y_cc_2d0_001_sclw = "accent_hi", fs_32_y_cc_2d1_001 = "accent_hi" }
+map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "accent_hi", talk01 = "accent_hi", fs_30_y_cc_2d0_001_sclw = "accent_hi", fs_32_y_cc_2d1_001 = "accent_hi" }
 # The Mercado list rows (shop01_21 keeps its bright plates, the Diamante one is a rainbow) keep their retail ink.
 # A special move's name at its last grade (retail GetSkillEvoFontStyleForCommand / ForDetailWindow grade 5) sits on
 # the move's element plate, retail art the theme keeps: its red ink (240,50,0) stays inside its cream halo. Lifted for
@@ -653,8 +653,9 @@ map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "text", fs_30_
 # player header (owner 2026-12-10, «Nikas Himmelstein»).
 keep_styles = ["fs_market_list01", "fs_market_list11", "fs_sp_name_cmd01_lv5", "fs_sp_name_win01_lv5",
                "fs_status_name01_basara", "fs_status_grade01_basara", "fs_chrcard_name01_basara"]
-# Text over light art (speech balloons) keeps its retail ink.
-keep_tokens = ["balloon", "talk01", "sentence02"]
+# Text over light art keeps its retail ink (the story talks and their balloons follow the contrast colour since
+# 2026-12-19: their plate is themed dark, so the retail dark ink had no contrast).
+keep_tokens = ["sentence02"]
 # Every other style stays readable on the dark rows (WCAG contrast against `card`).
 min_contrast = 4.5
 contrast_against = "card"

@@ -9,7 +9,6 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
   TXT = @crc:victoryroaddeluxe_battle_bay_mode_txt@,
   ATLAS = "#/menu/220_img/victoryroaddeluxe_battle_bay_mode_art/victoryroaddeluxe_battle_bay_mode_art.g4tx",
   SPR_BG = @crc:victoryroaddeluxe_battle_bay_mode_art_bg@, SPR_ON = @crc:victoryroaddeluxe_battle_bay_mode_art_on@, SPR_OFF = @crc:victoryroaddeluxe_battle_bay_mode_art_off@,
-  KEY = @crc:CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH@,       -- the mod's rebindable action (MENU_CTRL)
   READY_BTN = @crc:cmn03_04_cmn_button_b_graphic_text@ --[[cmn03_04_cmn_button_b_graphic_text: the ready balloon's button, retail Y there]],
   -- the row's pill slots (one per Battle Bay mode in the old selector's art: the pick row hides them)
   MODES = { "campaign", "tournament", "league" },
@@ -179,22 +178,6 @@ do
       return
     end
     return setup(a1, a2, ...)
-  end })
-  -- A retail function fired by the same press as the pick key is dropped while the pick row is shown.
-  Wrap("VictoryRoadDeluxe.battle_bay_tournament_mode", "OnFunction", { around = function(fn, a1, a2, ...)
-    local M = VictoryRoadDeluxe.battle_bay_tournament_mode_selector
-    local any = false
-    for _, v in pairs(M.shown) do
-      if v then
-        any = true
-        break
-      end
-    end
-    if any and VRFW.input_news.down(M.KEY, @crc:MENU_CTRL@) then
-      VictoryRoadDeluxe.battle_bay_tournament_mode_log("retail function", tostring(a1), "left out: the press is the pick key")
-      return 1
-    end
-    return fn(a1, a2, ...)
   end })
   -- frame-calls: draws through the same() cache and the pick text kept per line and counts, so idle frames write nothing here; the top menu steps are checked in their own files
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_mode", "Step", { around = function(step, ...)

@@ -170,15 +170,17 @@ do
   if HERE ~= nil then
     VRFW.host_queue = type(VRFW.host_queue) == "table" and VRFW.host_queue or {}
     table.insert(VRFW.host_queue, { "on", HERE, "OnInit", { hosted_only = true, id = "VRFW.menu_scene.root_menu.init", phase = "after", fn = function()
-      local hosts, loads = VRFW.host.command(R.HOSTS, HERE)
+      local hosts, loads, bare = VRFW.host.command(R.HOSTS, HERE)
       st.hosting = hosts == true
       st.scene, st.frames, st.hidden, st.reopened, st.closed, st.shown = nil, 0, {}, {}, {}, false
       st.room_in, st.room_frame, st.up_ms, st.screen_held = false, 0, nil, false
       st.leaving, st.leave = false, nil
+      -- (only a declared root menu: a scene's own menu, the main menu, opens with no scene up at every title and loads its
+      -- scene itself, so it never hands over: its hand-over was refused at every title, "no scene loads for root menu")
       -- opened by the game with no scene up: into its scene before anything is drawn, the game's autosave (the menu's
       -- own, started at this open) waited for under the black in the menu's Steps, then handed over to the scene loader
       -- in this rpg scene (VRFW.reset.scene_hand_over; the reset way reloaded the whole game: owner log 2026-12-09)
-      if st.hosting and loads == true and VRFW.host.command(R.STATE) == "idle" then
+      if st.hosting and loads == true and bare == true and VRFW.host.command(R.STATE) == "idle" then
         local co = coroutine.create(function() return VRFW.reset.scene_hand_over(HERE, log) end)
         local ok, took = coroutine.resume(co)
         if not ok then

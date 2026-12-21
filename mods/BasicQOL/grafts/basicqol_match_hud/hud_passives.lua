@@ -404,8 +404,9 @@ local function HPS_PlaceCopies()
 end
 
 -- One frame, right after the game's own Step drew its tiles for the same controlled player: reads his tiles every
--- passives_refresh_frames frames (or when he changes), redraws the changed tiles, shows or hides the face and the bar,
--- lays the row out and places the added layers.
+-- passives_refresh_frames frames (or when he changes), redraws the changed tiles, and only when the row changed (his
+-- tiles read again, a piece set up, a game tile shown or hidden) lays the row out, shows or hides the bar and places
+-- the added layers.
 local function HPS_Step()
   local face_ready = M.ready[HPS_FACE] == true
   local top_ready = M.ready[HPS_FACE_TOP] == true
@@ -417,6 +418,7 @@ local function HPS_Step()
   if changed then
     M.hdl = hdl
     M.face_drawn = false
+    M.dirty = true
   end
   if face_ready and not M.face_drawn then
     M.face_drawn = true
@@ -427,13 +429,17 @@ local function HPS_Step()
     M.top_drawn = true
     HPS_FaceTop(face_ready and hdl or 0)
   end
-  if changed or M.frame % math.max(1, HPS_Value("passives_refresh_frames")) == 0 then
+  -- Read once like every hud_layout value (hud_config.lua keeps them for the menu's life).
+  M.refresh_every = M.refresh_every or math.max(1, HPS_Value("passives_refresh_frames"))
+  if changed or M.frame % M.refresh_every == 0 then
     M.tiles = hdl ~= 0 and HPS_Read(hdl) or {}
+    M.dirty = true
   end
   local slots = tile_ready and (M.slots or HPS_Menu(HPS_CREATE_LAYER_NUM, HPS_TILE) or 0) or 0
   M.slots = tile_ready and slots or M.slots
   while #M.tiles > slots do
     table.remove(M.tiles)
+    M.dirty = true
   end
   for inst = 0, slots - 1 do
     local t = M.tiles[inst + 1]
@@ -447,6 +453,13 @@ local function HPS_Step()
       end
     end
   end
+  local buff = BasicQOL.match_buff
+  local version = buff ~= nil and buff.version() or 0
+  if not M.dirty and version == M.buff_version then
+    return
+  end
+  M.dirty = false
+  M.buff_version = version
   HPS_Layout()
   local bar = false
   for _, item in ipairs(M.layout.items) do
@@ -517,6 +530,7 @@ local function HPS_SetupPiece(layer, inst)
   HPS_Menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, layer, sx, s, 1, inst)
   M.placed[layer .. ":" .. inst] = nil
   M.ready[layer] = true
+  M.dirty = true
   HPS_ListenCtrl()
   if layer == HPS_TILE then
     M.shown[inst] = nil

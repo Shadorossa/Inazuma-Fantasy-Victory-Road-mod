@@ -78,7 +78,7 @@ local function open_core(a1, a2)
     focus = 0
   end
   funcLuaCommand(2040257363, false)
-  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, (VRFW.list_rows.size_code(#ids)), @crc:gtxt_command01@, shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
+  MENU_DEF.OpenSubWindow(a1, "", #ids, ids, (VRFW.list_rows.size_code(#ids, VRFW.list_rows.WINDOW_KIND.LIST_VIEW)), @crc:gtxt_command01@, shown, focus, false, false, VRFW.list_rows.WINDOW_KIND.LIST_VIEW, 0, {}, -1, {}, {}, 0, check)
   waitFalse(function()
     return funcLuaCommand(VRFW.commands.IS_OPENING_MENU_OBJECT, @crc:sub_window@)
   end)

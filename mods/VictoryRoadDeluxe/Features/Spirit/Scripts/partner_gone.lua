@@ -15,11 +15,25 @@ local info, warn = VRFW.logger("mix partner gone")
 local STORE_FILE = "mix_notices.json"
 local STORE_VERSION = 2
 local Keys = VRFW.save.card_keys
--- The pair systems: the command answer of each, how to list its pairs ({ base, partner, partner_chara }) and how to forget one.
+-- A miximax of base card `base`'s set `set` undone (owner 2026-12-21, rule 5 of docs/plans/bank-sets.md §5b): the set
+-- as it was before it, a set that only existed for it deleted (its team slots play his pure card).
+local function miximax_clear(base, set)
+  local ok, drop = VictoryRoadDeluxe.Miximax.Clear(base, set)
+  if ok and (tonumber(drop) or -1) >= 0 then
+    local okd, deleted = pcall(VRFW.call_export, "VRFW", "TeamLoadout.ExtraDelete", base, drop)
+    if not okd or deleted ~= true then
+      warn(string.format("miximax build %d of %s not deleted (%s)", drop, hex(base), tostring(deleted)))
+    end
+  end
+  return ok
+end
+
+-- The pair systems: the command answer of each, how to list its pairs ({ base, base_set, partner, partner_chara }) and
+-- how to forget one (each set of the base: a miximax belongs to a set).
 local SYSTEMS = {
   { name = "miximax", code = 1,
     pairs = function() return VictoryRoadDeluxe.Miximax.Pairs() end,
-    clear = function(base) return VictoryRoadDeluxe.Miximax.Clear(base) end },
+    clear = miximax_clear },
   { name = "change", code = 2,
     pairs = function() return VictoryRoadDeluxe.ChangeMode.Pairs() end,
     clear = function(base) return VictoryRoadDeluxe.ChangeMode.Clear(base) end },
@@ -118,7 +132,7 @@ function Gone.Sweep()
   local forgotten, st = 0, nil
   for _, system in ipairs(SYSTEMS) do
     for _, pair in ipairs(orphans_of(system)) do
-      if system.clear(pair.base) then
+      if system.clear(pair.base, pair.base_set) then
         st = st or STORE:get()
         st.next_number = st.next_number + 1
         st.notices[#st.notices + 1] = { number = st.next_number, base_card = Keys.of(pair.base), partner_chara = pair.partner_chara,

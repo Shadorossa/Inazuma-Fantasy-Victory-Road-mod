@@ -163,12 +163,6 @@ slots = 999
 sets_per_page = 5
 export_area = "vrmod/characters"
 
-# ---------------------------------------------------------------- hidden bank (VRFW card box, docs/framework/card-box.md §4)
-[config.card_box]
-# The team menu's «Banco oculto» row is left out of the list while the box holds no card of the loaded slot
-# (owner 2026-12-05); it is back at the next list setup once the box holds a card.
-hide_when_empty = true
-
 # ---------------------------------------------------------------- spirits into points (Content/Removed.toml, migration 1401)
 [config.spirit_conversion]
 # A save's former spirits pay the currencies of [config.duplicate_points] (each gets the spirits' points: migration 1402
@@ -394,6 +388,36 @@ sound_pick = "sy0000"
 sound_back = "sy0006"
 sound_refused = "sy0003"
 
+# A game screen opened over the «Game modes» stadium (Features/ModesHub/PickOverHub, docs/framework/modes-hub.md §66 and
+# §67): its yes notes the match, the Competition menu's copy of the screen plays it. noted_flags: the temp byte flags a
+# yes sets for its match (the level sync, retail SetLevelCapByteFlag), set again by the noted match; start_frames: frames
+# the Competition menu's copy waits for the screen to settle before it plays the noted match.
+[config.modes_hub.pick_over_hub]
+noted_flags = [4272841233]
+start_frames = 10
+
+# the screen each card opens over the stadium (the card's id: its mode id without the mod)
+[config.modes_hub.pick_over_hub.modes]
+free_match_my_teams = "soccer_vs_mydock_menu"
+free_match_cpu = "soccer_vs_cpu_list_menu"
+
+# per screen: duel = the stadium's face-off (Menus/modes_hub_stadium.toml) sent as the card starts ("" = none: the team
+# pick sends its own with the rival's captain); open_seconds = how far into the camera's move the screen opens (0 = at
+# once; the list takes about 0.25 s to come up, so it shows during the flight); cover = the screen's own grey layer,
+# shown only over the stadium, fading in from the screen's open in cover_seconds (0 = no fade); hub_cover = the hub
+# layer that fades out in cover_seconds on the way back, while the camera comes back to the cards
+[config.modes_hub.pick_over_hub.soccer_vs_mydock_menu]
+duel = ""
+hub_cover = "mainmenu90_00_background"
+cover_seconds = 0
+
+[config.modes_hub.pick_over_hub.soccer_vs_cpu_list_menu]
+duel = "free_match"
+open_seconds = 0
+cover = "victoryroaddeluxe_pick_cover"
+cover_seconds = 0.5
+hub_cover = "mainmenu90_00_background"
+
 [config.modes_hub_card_icon]
 # The white icon each mode's card shows, by the mode's id: a sprite of VictoryRoadDeluxe's
 # Features/ModesHub/Images/victoryroaddeluxe_mode_card_icons (the retail icon of the mode's row, whitened at build).
@@ -469,6 +493,7 @@ level_cap = 99
 [[add]]
 id = "technique_passives"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_passives"
 # on by default: the part switch held the files on before the fold (2026-11-26); the row had no default
 default = 1
 restart = true
@@ -564,6 +589,7 @@ label = {
 [[add]]
 id = "hyper_states"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_hyper"
 label = {
   en = "Hyper Moves",
   es = "Hipertécnicas",
@@ -583,8 +609,8 @@ help = {
   it = "Attivo: keshin, armature, miximax, totem e risvegli come nel gioco. Disattivo: partite offline senza di essi; le loro tecniche si usano come tecniche normali. Non ancora disponibile.",
   pt = "Ligado: keshin, armaduras, miximax, totens e despertares como no jogo. Desligado: partidas offline sem eles; suas técnicas são usadas como técnicas normais. Ainda não disponível.",
   ja = "オン：化身・アームド・ミキシマックス・ソウル・覚醒はゲーム通り。オフ：オフラインの試合でそれらなし。その技は通常の技として使う。まだ使用できない。",
-  zh_hans = "开启：化身、化身武装、混合最大化、魂兽和觉醒与游戏相同。关闭：离线比赛中没有它们，其招式作为普通招式使用。尚不可用。",
-  zh_hant = "開啟：化身、化身武裝、混合最大化、魂獸和覺醒與遊戲相同。關閉：離線比賽中沒有它們，其招式作為普通招式使用。尚不可用。",
+  zh_hans = "开启：化身、化身武装、极限合体、魂兽和觉醒与游戏相同。关闭：离线比赛中没有它们，其招式作为普通招式使用。尚不可用。",
+  zh_hant = "開啟：化身、化身武裝、極限合體、魂獸和覺醒與遊戲相同。關閉：離線比賽中沒有它們，其招式作為普通招式使用。尚不可用。",
 }
 default = 1
 off_value = 1
@@ -597,27 +623,28 @@ restart = false
 [[add]]
 id = "keshin_points"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_keshin"
 label = {
-  en = "Keshin points (PEG)",
-  es = "Puntos de keshin (PEG)",
-  fr = "Points de keshin (PG)",
-  de = "Keshin-Punkte (KGP)",
-  it = "Punti keshin (PSG)",
-  pt = "Pontos de keshin (PEG)",
-  ja = "化身ポイント（FSP）",
-  zh_hans = "化身点数（FSP）",
-  zh_hant = "化身點數（FSP）",
+  en = "Keshin points",
+  es = "Puntos de Keshin",
+  fr = "Points de Keshin",
+  de = "Keshin-Punkte",
+  it = "Punti Keshin",
+  pt = "Pontos de Keshin",
+  ja = "化身ポイント",
+  zh_hans = "化身点数",
+  zh_hant = "化身點數",
 }
 help = {
-  en = "On: keshin and armours run on PEG pools. Off: the game's time and tension. Applies after restarting the game.",
-  es = "Activado: keshin y armaduras usan PEG. Desactivado: el tiempo y la tensión del juego. Se aplica al reiniciar el juego.",
-  fr = "Activé : keshin et armures utilisent des PG. Désactivé : le temps et la tension du jeu. Appliqué au redémarrage du jeu.",
-  de = "An: Keshin und Rüstungen nutzen KGP. Aus: Zeit und Spannung des Spiels. Gilt nach einem Neustart des Spiels.",
-  it = "Attivo: keshin e armature usano PSG. Disattivo: il tempo e la tensione del gioco. Si applica al riavvio del gioco.",
-  pt = "Ligado: keshin e armaduras usam PEG. Desligado: o tempo e a tensão do jogo. Vale ao reiniciar o jogo.",
-  ja = "オン：化身とアームドはFSPで動く。オフ：ゲーム本来の時間とテンション。ゲーム再起動後に反映。",
-  zh_hans = "开启：化身与化身武装使用FSP。关闭：游戏原本的计时与士气。重启游戏后生效。",
-  zh_hant = "開啟：化身與化身武裝使用FSP。關閉：遊戲原本的計時與士氣。重啟遊戲後生效。",
+  en = "On: keshin and armours run on Keshin point pools. Off: the game's time and tension. Applies after restarting the game.",
+  es = "Activado: keshin y armaduras usan puntos de Keshin. Desactivado: el tiempo y la tensión del juego. Se aplica al reiniciar el juego.",
+  fr = "Activé : keshin et armures utilisent des points de Keshin. Désactivé : le temps et la tension du jeu. Appliqué au redémarrage du jeu.",
+  de = "An: Keshin und Rüstungen nutzen Keshin-Punkte. Aus: Zeit und Spannung des Spiels. Gilt nach einem Neustart des Spiels.",
+  it = "Attivo: keshin e armature usano punti Keshin. Disattivo: il tempo e la tensione del gioco. Si applica al riavvio del gioco.",
+  pt = "Ligado: keshin e armaduras usam pontos de Keshin. Desligado: o tempo e a tensão do jogo. Vale ao reiniciar o jogo.",
+  ja = "オン：化身とアームドは化身ポイントで動く。オフ：ゲーム本来の時間とテンション。ゲーム再起動後に反映。",
+  zh_hans = "开启：化身与化身武装使用化身点数。关闭：游戏原本的计时与士气。重启游戏后生效。",
+  zh_hant = "開啟：化身與化身武裝使用化身點數。關閉：遊戲原本的計時與士氣。重啟遊戲後生效。",
 }
 default = 1
 restart = true
@@ -630,6 +657,7 @@ restart = true
 id = "team_keshin_alone"
 parent = "VictoryRoadDeluxe.keshin_points"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_keshin"
 label = {
   en = "Team keshin summoned alone",
   es = "Keshin de equipo invocados en solitario",
@@ -658,6 +686,7 @@ restart = false
 [[add]]
 id = "totem_points"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_totems"
 label = {
   en = "Totem points (SP)",
   es = "Puntos de tótem (SP)",
@@ -686,6 +715,7 @@ restart = true
 [[add]]
 id = "stamina_points"
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_energy"
 label = {
   en = "Stamina points (PE)",
   es = "Puntos de energía (PE)",
@@ -720,6 +750,7 @@ restart = true
 [[add]]
 id = "transformation_items"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_hyper"
 label = {
   en = "Transformation items",
   es = "Objetos transformadores",
@@ -748,6 +779,7 @@ restart = true
 [[add]]
 id = "start_in_form"  # row key VictoryRoadDeluxe.start_in_form; the `start_in_form_option` of Content/Techniques/Hypertechniques/Spirit/start_in_form.toml, read at every match load
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_hyper"
 label = {
   en = "Miximax active from kick-off",
   es = "Miximax activos desde el saque",
@@ -809,6 +841,7 @@ live_switch = true
 [[add]]
 id = "move_cooldown"  # row key VictoryRoadDeluxe.move_cooldown
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_moves"
 label = {
   en = "Special move cooldown",
   es = "Enfriamiento de supertécnicas",
@@ -840,6 +873,7 @@ restart = false
 [[add]]
 id = "duel_auras"  # row key VictoryRoadDeluxe.duel_auras
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_hyper"
 label = {
   en = "Open-duel auras",
   es = "Auras en duelos libres",
@@ -871,6 +905,7 @@ restart = false
 [[add]]
 id = "repeat_aura_cut_in"  # row key VictoryRoadDeluxe.repeat_aura_cut_in
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 label = {
   en = "Hyper Moves: scene only once",
   es = "Hipertécnicas: escena solo una vez",
@@ -901,6 +936,7 @@ restart = false
 [[add]]
 id = "technical_combo"  # row key VictoryRoadDeluxe.technical_combo
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_moves"
 label = {
   en = "Technical Combo",
   es = "Combo técnico",
@@ -995,6 +1031,7 @@ restart = false
 [[add]]
 id = "user_shot_zone_box"  # row key VictoryRoadDeluxe.user_shot_zone_box
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_shots"
 label = {
   en = "Shot zone in the rival's penalty area",
   es = "Zona de tiro en el área rival",
@@ -1026,6 +1063,7 @@ restart = false
 [[add]]
 id = "furor"
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_energy"
 label = {
   en = "Furor gauge",
   es = "Barra de furor",
@@ -1058,6 +1096,7 @@ restart = true
 [[add]]
 id = "team_orders"
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_controls"
 label = {
   en = "D-pad orders",
   es = "Órdenes con la cruceta",
@@ -1092,6 +1131,7 @@ restart = true
 [[add]]
 id = "goalkeeper_barrier"  # row key VictoryRoadDeluxe.goalkeeper_barrier; numbers in [config.goalkeeper_barrier]
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_keeper"
 label = {
   en = "Goalkeeper Barrier",
   es = "Barrera del portero",
@@ -1125,6 +1165,7 @@ order = 320
 [[add]]
 id = "keeper_recovery"  # row key VictoryRoadDeluxe.keeper_recovery; numbers in [config.keeper_recovery]
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_keeper"
 label = {
   en = "Recoverable keeper damage",
   es = "Daño recuperable del portero",
@@ -1157,6 +1198,7 @@ order = 321
 [[add]]
 id = "pressing"
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_controls"
 label = {
   en = "Team pressing",
   es = "Presión de equipo",
@@ -1188,6 +1230,7 @@ live_switch = true
 [[add]]
 id = "beta_passing"  # row key VictoryRoadDeluxe.beta_passing; the gate of the BetaPassing files
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_passes"
 label = {
   en = "Quick passing (beta)",
   es = "Pase rápido (beta)",
@@ -1221,6 +1264,7 @@ restart = true
 [[add]]
 id = "absorb_defense_wall"  # row key VictoryRoadDeluxe.absorb_defense_wall
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_keeper"
 label = {
   en = "Keeper absorbs defensive walls",
   es = "El portero absorbe los muros",
@@ -1279,6 +1323,7 @@ label = {
 id = "skill_moves"  # row key VictoryRoadDeluxe.skill_moves; numbers in [config.skill_moves]
 needs_folder = "Features/SkillMoves"
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_controls"
 label = {
   en = "Skill moves",
   es = "Filigranas",
@@ -1311,6 +1356,7 @@ order = 372
 [[add]]
 id = "golden_ball"  # row key VictoryRoadDeluxe.golden_ball; numbers in [config.golden_ball]
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_keeper"
 label = {
   en = "Golden ball",
   es = "Balón dorado",
@@ -1339,13 +1385,16 @@ needs_folder = "Features/GoldenBall"
 order = 376
 
 # «Pass scramble» (retail term: the scramble, glossary `scramble`): Vanilla (0) = the game's own scramble («Choose!»),
-# nothing of the rework runs; Rework (1) = the game's «Choose!» screen with VictoryRoadDeluxe's rings and stat duels
-# (offline; online and observed matches play Vanilla)
-# (Features/PassScrambles/pass_scramble.toml, docs/framework/pass-scramble.md). Read at every contested ball, so a change
-# applies from the next one (no restart). Numbers (and the rework's losing tension) in [config.pass_scramble].
+# nothing of the rework runs; Rework (1) = the game's «Choose!» screen with VictoryRoadDeluxe's rings and stat duels;
+# None (2, owner 2026-12-19: «Sin disputas») = no scramble at all, the game's own switch off (the ball flies on to
+# whoever reaches it). Rework and None offline only; online and observed matches play Vanilla
+# (Features/PassScrambles/pass_scramble.toml, docs/framework/pass-scramble.md). Rework is read at every contested ball;
+# None's switch and the rework's losing tension are written at each kick-off, so a change there applies from the next
+# kick-off (no restart). Numbers (and the rework's losing tension) in [config.pass_scramble].
 [[add]]
 id = "pass_scramble"  # row key VictoryRoadDeluxe.pass_scramble; numbers in [config.pass_scramble]
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_passes"
 label = {
   en = "Pass scramble",
   es = "Disputa de pase",
@@ -1358,17 +1407,21 @@ label = {
   zh_hant = "傳球爭球模式",
 }
 help = {
-  en = "Original: the game's own scramble. Reworked (offline): same screen; each ring shows your value vs the rival's; the defender picks who he covers.",
-  es = "Original: la disputa del juego. Renovada (sin conexión): misma pantalla; cada anillo muestra tu valor contra el rival; la defensa elige a quién cubre.",
-  fr = "Vanilla : le duel du jeu. Refonte (hors ligne) : même écran ; chaque anneau montre ta valeur contre celle du rival ; la défense choisit qui elle couvre.",
-  de = "Vanilla: das Ballduell des Spiels. Überarbeitung (offline): gleicher Bildschirm; jeder Ring zeigt deinen Wert gegen den des Gegners; Abwehr wählt, wen sie deckt.",
-  it = "Vanilla: la contesa del gioco. Rifacimento (offline): stessa schermata; ogni anello mostra il tuo valore contro quello del rivale; la difesa sceglie chi coprire.",
-  pt = "Vanilla: o embate do jogo. Reformulação (offline): mesma tela; cada anel mostra seu valor contra o do rival; a defesa escolhe quem cobre.",
-  ja = "バニラ：ゲーム本来のスクランブル。リワーク（オフライン）：同じ画面、リングに自分と相手の値。守備はマークする相手を選ぶ。",
-  zh_hans = "Vanilla：游戏原本的争球模式。重制（离线）：同一画面，圆环显示己方与对手的数值；防守方选择盯防对象。",
-  zh_hant = "Vanilla：遊戲原本的爭球模式。重製（離線）：同一畫面，圓環顯示己方與對手的數值；防守方選擇盯防對象。",
+  en = "Original: the game's own scramble. Reworked (offline): same screen; each ring shows your value vs the rival's; the defender picks who he covers. No scrambles (offline): there are none; the ball goes on to whoever reaches it.",
+  es = "Original: la disputa del juego. Renovada (sin conexión): misma pantalla; cada anillo muestra tu valor contra el rival; la defensa elige a quién cubre. Sin disputas (sin conexión): no hay disputas; el balón sigue hasta quien llegue antes.",
+  fr = "Vanilla : le duel du jeu. Refonte (hors ligne) : même écran ; chaque anneau montre ta valeur contre celle du rival ; la défense choisit qui elle couvre. Sans duels (hors ligne) : aucun duel ; le ballon va à celui qui l'atteint.",
+  de = "Vanilla: das Ballduell des Spiels. Überarbeitung (offline): gleicher Bildschirm; jeder Ring zeigt deinen Wert gegen den des Gegners; Abwehr wählt, wen sie deckt. Ohne Ballduelle (offline): keine Duelle; der Ball geht zu dem, der ihn erreicht.",
+  it = "Vanilla: la contesa del gioco. Rifacimento (offline): stessa schermata; ogni anello mostra il tuo valore contro quello del rivale; la difesa sceglie chi coprire. Senza contese (offline): nessuna contesa; la palla va a chi la raggiunge.",
+  pt = "Vanilla: o embate do jogo. Reformulação (offline): mesma tela; cada anel mostra seu valor contra o do rival; a defesa escolhe quem cobre. Sem embates (offline): não há embates; a bola segue até quem chegar nela.",
+  ja = "バニラ：ゲーム本来のスクランブル。リワーク（オフライン）：同じ画面、リングに自分と相手の値。守備はマークする相手を選ぶ。スクランブルなし（オフライン）：スクランブルは起きず、ボールは先に届いた選手へ。",
+  zh_hans = "Vanilla：游戏原本的争球模式。重制（离线）：同一画面，圆环显示己方与对手的数值；防守方选择盯防对象。无争球模式（离线）：不会出现争球模式，球归先碰到的人。",
+  zh_hant = "Vanilla：遊戲原本的爭球模式。重製（離線）：同一畫面，圓環顯示己方與對手的數值；防守方選擇盯防對象。無爭球模式（離線）：不會出現爭球模式，球歸先碰到的人。",
 }
-values = [{ value = 0, name = "pass_scramble_vanilla", text = "Vanilla" }, { value = 1, name = "pass_scramble_rework", text = "Rework" }]
+values = [
+  { value = 0, name = "pass_scramble_vanilla", text = "Vanilla" },
+  { value = 1, name = "pass_scramble_rework", text = "Rework" },
+  { value = 2, name = "pass_scramble_none", text = "None" },
+]
 default = 1
 original = 0
 order = 375
@@ -1378,6 +1431,7 @@ order = 375
 [[add]]
 id = "future_pass"  # row key VictoryRoadDeluxe.future_pass
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_passes"
 label = {
   en = "Pass ahead",
   es = "Pase adelantado",
@@ -1395,7 +1449,7 @@ help = {
   fr = "Hors ligne : appuie encore sur passe pendant que ta passe vole et le receveur joue en une touche : appui bref = coéquipier, maintenu = espace.",
   de = "Offline: Drücke erneut Pass, während dein Pass fliegt, und der Empfänger spielt direkt weiter: kurz = Mitspieler, halten = freier Raum.",
   it = "Offline: premi di nuovo passaggio mentre la palla è in volo e chi riceve la gioca di prima: tocco = compagno, tieni premuto = spazio.",
-  pt = "Offline: carrega em passe outra vez com o teu passe no ar e quem recebe joga de primeira: toque = colega, manter = espaço.",
+  pt = "Offline: carrega em passe outra vez com o seu passe no ar e quem recebe joga de primeira: toque = colega, manter = espaço.",
   ja = "オフライン：味方へのパス中にもう一度パスを押すと、受け手がワンタッチでつなぐ。短押し＝味方へ、長押し＝スペースへ。",
   zh_hans = "离线：传球在空中时再按一次传球，接球者会一脚出球。短按＝传给队友，长按＝传向空当。",
   zh_hant = "離線：傳球在空中時再按一次傳球，接球者會一腳出球。短按＝傳給隊友，長按＝傳向空檔。",
@@ -1443,6 +1497,7 @@ order = 377
 [[add]]
 id = "real_skill_draw"  # row key VictoryRoadDeluxe.real_skill_draw
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_controls"
 label = {
   en = "Random real skill in duels",
   es = "Habilidad real al azar en duelos",
@@ -1472,6 +1527,7 @@ order = 380
 [[add]]
 id = "faster_unblockable_shots"  # row key VictoryRoadDeluxe.faster_unblockable_shots; the speed in [config.shot_pace]
 category_key = "mod_options.category_gameplay"
+section_key = "mod_options.section_shots"
 label = {
   en = "Faster unblockable shots",
   es = "Tiros sin bloqueo más rápidos",
@@ -1536,6 +1592,7 @@ restart = true
 [[add]]
 id = "injuries"
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_injuries"
 label = {
   en = "Injuries",
   es = "Lesiones",
@@ -1567,6 +1624,7 @@ restart = true
 [[add]]
 id = "injury_chance"
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_injuries"
 label = {
   en = "Injury chance (%)",
   es = "Probabilidad de lesión (%)",
@@ -1601,6 +1659,7 @@ order = 393
 [[add]]
 id = "free_substitutions"  # row key VictoryRoadDeluxe.free_substitutions; the switch of the FreeSubstitutions files
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_injuries"
 label = {
   en = "Free substitutions",
   es = "Cambios libres",
@@ -1636,6 +1695,7 @@ not_in_match_modes = ["story", "story_small"]
 [[add]]
 id = "several_archetypes"  # row key VictoryRoadDeluxe.several_archetypes
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_tactics"
 label = {
   en = "Several archetypes",
   es = "Varios arquetipos",
@@ -1672,6 +1732,7 @@ restart = false
 [[add]]
 id = "fourth_tactic"  # row key VictoryRoadDeluxe.fourth_tactic
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_tactics"
 label = {
   en = "Fourth tactic",
   es = "Cuarta táctica",
@@ -1703,6 +1764,7 @@ restart = false
 [[add]]
 id = "direct_candidate_pick"
 category_key = "mod_options.category_mode"
+section_key = "mod_options.section_story"
 label = {
   en = "Direct candidate pick",
   es = "Elección directa de candidatos",
@@ -1775,6 +1837,7 @@ order = 900
 [[add]]
 id = "train_any_position"
 category_key = "mod_options.category_cheats"
+section_key = "mod_options.section_team"
 label = {
   en = "Train any position",
   es = "Entrenar cualquier posición",
@@ -1805,6 +1868,7 @@ order = 920
 [[add]]
 id = "sd_figure_poses"  # row key VictoryRoadDeluxe.sd_figure_poses; switches the menu poses ([defaults.menu_pose] below)
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
 label = {
   en = "SD figure poses",
   es = "Poses de figuras SD",
@@ -1977,6 +2041,7 @@ lines = 200
 [[add]]
 id = "adaptive_cutins"
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 label = {
   en = "Special moves in place",
   es = "Supertécnicas en su posición",
@@ -2246,7 +2311,7 @@ cpu_read_rates = [0.35]
 # las stats»: 1.5 = 50 % more, stricter than decisive_margin's 25 % without a read); else the rival takes the ball
 read_overpower = 1.5
 # the losing team's tension of the game's scramble result, written into the game's AddTensionPowerVal_Scramble_Lose at
-# kick-off while the row is on offline (the winner's: the game's own AddTensionPowerVal_Scramble_Win); the game's own
+# kick-off while the row is on Reworked offline (the winner's: the game's own AddTensionPowerVal_Scramble_Win); the game's own
 # scramble (row on Vanilla, online) keeps its retail value
 lose_tension = 20.0
 
@@ -3181,6 +3246,7 @@ mult = 1.15
 [[add]]
 id = "totem_levels"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_totems"
 label = {
   en = "Totem levels in the match",
   es = "Niveles de tótem en el partido",
@@ -3194,11 +3260,11 @@ label = {
 }
 help = {
   en = "On: totems of both teams level up in the match like GO Galaxy souls and spin a skill reel with their own move. Off: the game's totems.",
-  es = "Activado: los tótems de ambos equipos suben de nivel en el partido como las almas de GO Galaxy y giran una ruleta. Desactivado: los del juego.",
-  fr = "Activé : les totems des deux équipes montent de niveau en match comme les âmes de GO Galaxy et lancent un rouleau. Désactivé : ceux du jeu.",
-  de = "An: Totems beider Teams steigen im Spiel auf wie die Seelen aus GO Galaxy und drehen eine Fähigkeitswalze. Aus: die des Spiels.",
-  it = "Attivo: i totem di entrambe le squadre salgono di livello come le anime di GO Galaxy e girano una ruota. Disattivo: quelli del gioco.",
-  pt = "Ligado: os totens dos dois times sobem de nível como as almas de GO Galaxy e giram uma roleta. Desligado: os do jogo.",
+  es = "Activado: los tótems de ambos equipos suben de nivel en el partido como los tótems de GO Galaxy y giran una ruleta. Desactivado: los del juego.",
+  fr = "Activé : les totems des deux équipes montent de niveau en match comme les totems de GO Galaxy et lancent un rouleau. Désactivé : ceux du jeu.",
+  de = "An: Totems beider Teams steigen im Spiel auf wie die Totems aus GO Galaxy und drehen eine Fähigkeitswalze. Aus: die des Spiels.",
+  it = "Attivo: i totem di entrambe le squadre salgono di livello come i totem di GO Galaxy e girano una ruota. Disattivo: quelli del gioco.",
+  pt = "Ligado: os totens dos dois times sobem de nível como os totens de GO Galaxy e giram uma roleta. Desligado: os do jogo.",
   ja = "オン：両チームのソウルがGOギャラクシーの魂のように試合中にレベルアップし、専用技でスキルリールを回す。オフ：ゲーム本来のソウル。",
   zh_hans = "开启：双方魂兽像GO银河的魂兽一样在比赛中升级，并用专属技能转动技能轮盘。关闭：游戏原本的魂兽。",
   zh_hant = "開啟：雙方魂獸像GO銀河的魂獸一樣在比賽中升級，並用專屬技能轉動技能輪盤。關閉：遊戲原本的魂獸。",
@@ -3208,6 +3274,7 @@ default = 1
 [[add]]
 id = "totem_top_level"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_totems"
 label = {
   en = "Totems at top level from kick-off",
   es = "Tótems al nivel máximo desde el inicio",
@@ -3236,6 +3303,7 @@ parent = "VictoryRoadDeluxe.totem_levels"
 [[add]]
 id = "totem_reel"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_totems"
 label = {
   en = "Totem skill reel",
   es = "Ruleta de habilidades de tótem",
@@ -3500,11 +3568,11 @@ help = {
   zh_hans = "每张漫步地图上的人数：先是友谊赛点，然后是你的队伍，再是球员库的球员。越少越流畅。下次漫步起生效。",
   zh_hant = "每張漫步地圖上的人數：先是友誼賽點，然後是你的隊伍，再是球員庫的球員。越少越流暢。下次漫步起生效。",
 }
-parent = "mod_options.game_settings"
 values = [40, 60, 80, 100, 120, 150, 200, 250, 300]
 default = 120
 order = 118
 category_key = "mod_options.category_mode"
+section_key = "mod_options.section_south_cirrus"
 
 # South Cirrus walk: the way back to the main menu as the last row of the game's own settings, tab «Juego» (owner
 # 2026-12-03: «Ajustes» of the school's Start menu opens the story's settings menu plus this row). Below the retail
@@ -3556,6 +3624,7 @@ ring_colour = [80, 200, 255]
 [[add]]
 id = "own_passives"
 category_key = "mod_options.category_players"
+section_key = "mod_options.section_passives"
 label = {
   en = "Own passives",
   es = "Pasivas propias",
@@ -3587,6 +3656,7 @@ help = {
 [[add]]
 id = "bench_passives"
 category_key = "mod_options.category_players"
+section_key = "mod_options.section_passives"
 label = {
   en = "Bench passives",
   es = "Pasivas en el banquillo",
@@ -3730,6 +3800,7 @@ former_game_passives = [
 [[add]]
 id = "spirit_passives"
 category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_passives"
 label = {
   en = "Spirit passives",
   es = "Pasivas de espíritu",
@@ -3815,8 +3886,9 @@ curve = [[60, 60], [190, 100], [260, 120], [320, 135], [380, 150], [480, 170], [
 # Discord bot) computes the same days from rule + seed (docs/framework/scheduled-day.md).
 
 [config.passion_day]
-# The date rule: two days every ISO week, sometimes a third, from FNV-1a 32 (seed, ISO year, ISO week) (owner 2026-11-26; scheduled-day.md §4).
-rule = "weekly_hash_pair"
+# The date rule: one day in every fixed block of 14 days, from FNV-1a 32 (seed, block number) (owner 2026-12-19: one day
+# every two weeks; scheduled-day.md §9).
+rule = "fortnight_hash"
 seed = 20261118
 # Passion Points a match gives count this many times on the scheduled day.
 multiplier = 3
@@ -3945,6 +4017,7 @@ local_override = ""
 [[add]]
 id = "heroic_requirements"  # row key VictoryRoadDeluxe.heroic_requirements
 category_key = "mod_options.category_mode"
+section_key = "mod_options.section_chronicle"
 label = {
   en = "Heroic Battle requirements",
   es = "Requisitos de batalla heroica",

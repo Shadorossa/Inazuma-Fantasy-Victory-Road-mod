@@ -233,11 +233,11 @@ VRFW.host.wrap_once("OnSetupLayer", OWNER, function(previous, layer, inst, ...)
   return table.unpack(r, 1, r.n)
 end)
 -- frame-calls: none in a quiet frame (a flag read); the draw runs after a feed delivery or a set-up layer
-VRFW.host.wrap_once("PostStep", OWNER, function(previous, ...)
-  local r = table.pack(previous(...))
-  Hud.step()
-  return table.unpack(r, 1, r.n)
-end)
+VRFW.host.wrap_parts("PostStep", OWNER, {
+  after = function()
+    Hud.step()
+  end,
+})
 -- The game fills the widget's four tactics (the sixth argument true = the closed tactics menu, the widget shown) or empties it.
 VRFW.host.wrap_once("SetupTacticsCmdInfo", OWNER, function(previous, slot, tactic, name, icon, state, widget, ...)
   local r = table.pack(previous(slot, tactic, name, icon, state, widget, ...))

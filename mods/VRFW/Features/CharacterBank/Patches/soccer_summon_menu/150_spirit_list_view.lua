@@ -5,8 +5,8 @@
 -- the view's cards of its series (spec.cards(series), the tab's series type; 0 = the «all» tab). Opened any other way
 -- (VRFW.summon_presentation, the game's own paths) it is the retail screen. Each answer below is asked by an event of
 -- the menu (its opening, a press, a focus, a guide or layer the retail code sets): nothing per frame. The series tabs
--- are the bank's, paged like the bank (VRFW.bank_tabs, 110_bank_tabs.lua): L2 / R2 turn the page of tabs (not the
--- game's build type help there), L1 / R1 walk the tabs across the pages.
+-- are the bank's, paged like the bank (VRFW.bank_tabs, 110_bank_tabs.lua): L1 / R1 walk the tabs across the pages,
+-- L2 / R2 stay the list's own actions.
 if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
   local STEM = "soccer_summon_menu"
   local C = {
@@ -32,8 +32,7 @@ if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
   -- guide shows only in the selection, which is refused.
   local GUIDE_KEYS = { VRFW.name_ids.CMD_ENTER, VRFW.name_ids.CMD_FUNC3, VRFW.name_ids.CMD_FUNC4, VRFW.name_ids.CMD_FUNC5 }
   -- OnFunction ids the view refuses: the upgrade screen, selection, the list toggle, the bean trade, the filter (sort and
-  -- status pages stay; L2 / R2 turn the tab pages while the bar has more than one, the game's L2 / R2 actions then run
-  -- from their free key: VRFW.tab_pages)
+  -- status pages stay; L2 / R2 stay the list's own actions, L1 / R1 walk the tabs across the pages)
   local SELECT, TOGGLE_LIST, BEANS_TRADE = 4048164086, 1708665184, 2694762824
   local REFUSED_FUNCTIONS = {
     [SELECT] = true, [TOGGLE_LIST] = true,

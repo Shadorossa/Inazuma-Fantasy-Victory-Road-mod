@@ -24,6 +24,7 @@ local function player_sets_part()
     TEAM_INFO = @crc:CMND_GET_TEAM_SET_INFO@,            -- (dock, dock type, 7) -> has, kit
     CHARA_INFO = @crc:CMND_GET_CHARA_INFO@,              -- (handle, 10) -> the player's name
     SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,       -- (move, 4) -> known, name text
+    FUSION_GET = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET@, -- (card, set) -> exists, _, pm1, pm2, _, _, partner
   }
   local TEXT = {
     BUTTON = @crc:VictoryRoadDeluxe.PlayerSetButton@, NO_TEAM = @crc:VictoryRoadDeluxe.PlayerSetNoTeam@,
@@ -46,6 +47,8 @@ local function player_sets_part()
     IMPORT_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetImportGuide@, IMPORT_BAD = @crc:VictoryRoadDeluxe.PlayerSetImportBad@,
     IMPORT_CHECKSUM = @crc:VictoryRoadDeluxe.PlayerSetImportChecksum@,
     IMPORT_OTHER = @crc:VictoryRoadDeluxe.PlayerSetImportOtherPlayer@, IMPORT_SKIPPED = @crc:VictoryRoadDeluxe.PlayerSetImportSkipped@,
+    IMPORT_NO_PARTNER = @crc:VictoryRoadDeluxe.PlayerSetImportNoPartner@,
+    IMPORT_MIXIMAX_REFUSED = @crc:VictoryRoadDeluxe.PlayerSetImportMiximaxRefused@,
     -- the dock slots while card builds run (build slot N = team dock N)
     DOCK_ROW = @crc:VictoryRoadDeluxe.CardBuildDockRow@, DOCK_ABSENT = @crc:VictoryRoadDeluxe.CardBuildDockAbsent@,
     DOCK_UNNAMED = @crc:VictoryRoadDeluxe.CardBuildDockUnnamed@, SAVED_ROW = @crc:VictoryRoadDeluxe.CardBuildSavedRow@,
@@ -242,8 +245,22 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- share files
-  -- Writes `set` to a share file the player names.
-  local function export_set(set)
+  -- The miximax of build `slot` of the shown player (nil = none): the export values partner card, his name, pm1, pm2.
+  local function miximax_values(slot)
+    if slot == nil then
+      return 0, "", 0, 0
+    end
+    local exists, _, move1, move2, _, _, partner = call(CMD.FUSION_GET, chara, slot)
+    if exists ~= true or type(partner) ~= "number" or partner == 0 then
+      return 0, "", 0, 0
+    end
+    local name = funcLuaCommand(VRFW.commands.GET_CHARA_NAME_TEXT, partner)
+    return partner, type(name) == "string" and name or "", tonumber(move1) or 0, tonumber(move2) or 0
+  end
+
+  -- Writes `set` (build `slot` of the shown player, nil = none: the vanilla build) to a share file the player names,
+  -- with the set's miximax and its partner (owner 2026-12-21, rule 10 of docs/plans/bank-sets.md 5b).
+  local function export_set(set, slot)
     local name = player_name()
     local level = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0) or 0
     local file_name = set.name ~= "" and (name .. " - " .. set.name) or name
@@ -258,8 +275,14 @@ local function player_sets_part()
     passive_values(set, v)
     v[#v + 1] = set.kit or 0
     v[#v + 1] = set.mix or 0
-    v[#v + 1] = result == "picked" and ticket or nil
-    local ok, file, area = call(CMD.EXPORT, chara, name, level, table.unpack(v, 1, 28))
+    v[28] = result == "picked" and ticket or nil
+    -- the staff layout's choices (set.configured is the player layout's); a set holding one list sends none
+    if set.passives ~= nil and set.configured_staff ~= nil then
+      for k = 1, Builds.PASSIVE_SLOTS do v[28 + k] = set.configured_staff[k] or 0 end
+    end
+    v[29 + Builds.PASSIVE_SLOTS], v[30 + Builds.PASSIVE_SLOTS], v[31 + Builds.PASSIVE_SLOTS], v[32 + Builds.PASSIVE_SLOTS] =
+      miximax_values(slot)
+    local ok, file, area = call(CMD.EXPORT, chara, name, level, table.unpack(v, 1, 32 + Builds.PASSIVE_SLOTS))
     Board.log("player set export", set.name, tostring(ok), tostring(file))
     if ok == true and type(file) == "string" then
       Board.sound("DECIDE")
@@ -342,7 +365,7 @@ local function player_sets_part()
       return
     end
     local v = {}
-    for k = 6, 31 do v[k - 5] = tonumber(r[k]) or 0 end
+    for k = 6, 36 do v[k - 5] = tonumber(r[k]) or 0 end
     local file_param, checksum_ok, missing = VRFW.ids.unsigned(tonumber(r[3]) or 0), r[4] == true, r[5]
     if not checksum_ok and not VRFW.question.ask(text(TEXT.IMPORT_CHECKSUM)) then
       Board.sound("BACK")
@@ -384,8 +407,21 @@ local function player_sets_part()
       for k = 1, Builds.PASSIVE_SLOTS do
         set.passives[k], set.configured[k] = VRFW.ids.unsigned(v[14 + k]), VRFW.ids.unsigned(v[19 + k])
       end
+      -- the staff layout's choices; -1: the file keeps one list (set.configured then his own kind's)
+      if v[27] >= 0 then
+        set.configured_staff = {}
+        for k = 1, Builds.PASSIVE_SLOTS do set.configured_staff[k] = VRFW.ids.unsigned(v[26 + k]) end
+      end
     end
     set.kit = VRFW.ids.unsigned(v[25])
+    -- the set's miximax: its partner's card in this bank (-1: the file names one this bank lacks; 0: none), stored
+    -- after the set is loaded, so the Mix slot takes the carrier only with the pair
+    local partner = tonumber(r[37]) or 0
+    if partner ~= 0 then
+      set.mix = 0
+      set.miximax = {hdl = partner > 0 and VRFW.ids.unsigned(partner) or nil, name = type(r[38]) == "string" and r[38] or "",
+        move = known_move(VRFW.ids.unsigned(tonumber(r[39]) or 0))}
+    end
     Board.log("player set file read", set.name, "other", tostring(other), "skipped", #skipped)
     return set, skipped
   end
@@ -609,6 +645,25 @@ local function player_sets_part()
     DOCK.changed = true
   end
 
+  -- The miximax of an imported set file (`m` = set.miximax of read_share; nil = none) with the importer's own card of
+  -- its partner, his pure card (owner 2026-12-21): stored as a pair made on the board; a bank without that partner or a
+  -- pair the rules refuse leaves the set without it, with a notice.
+  local function import_miximax(m)
+    if m == nil then
+      return
+    end
+    if m.hdl == nil or m.move == 0 then
+      Board.log("player set import: miximax partner not in the bank", m.name)
+      VRFW.question.notice(text(TEXT.IMPORT_NO_PARTNER, m.name))
+      return
+    end
+    local code = Board.spirit_store_miximax({hdl = m.hdl, move = m.move, set = 0, pure = true})
+    Board.log("player set import: miximax with", VRFW.ids.hex_text(m.hdl), "code", code)
+    if code ~= 0 then
+      VRFW.question.notice(text(TEXT.IMPORT_MIXIMAX_REFUSED, m.name))
+    end
+  end
+
   local function import_into_team()
     local set, skipped = read_share()
     if set == nil then
@@ -623,6 +678,7 @@ local function player_sets_part()
     end
     load(set)
     DOCK.changed = true
+    import_miximax(set.miximax)
   end
 
   local function dock_act(action, e)
@@ -631,7 +687,7 @@ local function player_sets_part()
       copy_build(cell)
     elseif action == "export" then
       if cell ~= nil and cell.set ~= nil and not cell.set.vanilla then
-        export_set(cell.set)
+        export_set(cell.set, cell.kind == "saved" and cell.index or (DOCK.read.slots[cell.dock] or {}).build)
       else
         Board.sound("REFUSED")
       end

@@ -88,17 +88,31 @@ file = "common/menu/00_soccer/soccer00/soccer00_01_kp/soccer00_01_kp.g4pkm"
 joint = "_keeper_hp_gauge02_s"
 scale = [288.0, 24.0, 1.0]
 
-# The barrier's bars (instance 0 own, 1 rival): a copy of the retail stamina gauge on VRFW's frame-only layout, its
-# frame quad draws the sprite (Images/keeper_barrier).
+# The barrier's bars (instance 0 own, 1 rival): copies of the retail stamina gauge on VRFW's frame-only layout, their
+# frame quad draws the sprite (Images/keeper_barrier). The back layer draws the empty (or broken) bar; the fill layer
+# above it draws the full bar cut to the barrier's level (VRFW.sprite_clip, docs/framework/sprite-clip.md).
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_keeper_barrier"
 from = "btl06_13_stamina_gauge"
 priority = 301
 set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]  # frame-only layout (VRFW hud_frame_layout.toml)
 
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_keeper_barrier_fill"
+from = "btl06_13_stamina_gauge"
+priority = 302
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]  # frame-only layout (VRFW hud_frame_layout.toml)
+
 [[VRFW.MenuPatch]]
 menu = "soccer_constant_menu"
 add_layer = { name = "victoryroaddeluxe_keeper_barrier", object = "victoryroaddeluxe_keeper_barrier", count = 2, after = "victoryroaddeluxe_keeper_recovery_soft", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "victoryroaddeluxe_keeper_barrier_fill", object = "victoryroaddeluxe_keeper_barrier_fill", count = 2, after = "victoryroaddeluxe_keeper_barrier", groups = [
     { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
     { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
 ] }

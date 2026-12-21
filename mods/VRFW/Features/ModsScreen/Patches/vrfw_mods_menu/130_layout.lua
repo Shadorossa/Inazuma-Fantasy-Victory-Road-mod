@@ -19,17 +19,14 @@ local L = {
   SIDE = {X = 22, Y = 208, W = 380, H = 782, ROW_X = 32, ROW_W = 360, ROW_Y = 268, PITCH = 51, ROW_H = 46,
           SEARCH_X = 34, SEARCH_Y = 218, SEARCH_W = 356, SEARCH_H = 42, ICON = 26, NAME_W = 220},
   LIST = {X = 416, Y = 208, W = 1482, H = 782, ROW_X = 430, ROW_W = 1448, TOP = 218, BOTTOM = 980, GAP = 5,
-          BAR_X = 1887, BAR_W = 5, NOTE_H = 34, NOTICE_H = 30},
+          BAR_X = 1887, BAR_W = 5, NOTE_H = 34, NOTICE_H = 30, HEAD_H = 40},
   -- an option row: its height closed and what the open one adds, the label, the side-by-side values, the box with arrows
   ROW = {H = 44, OPEN = 112, LABEL_X = 30, CHILD = 30, RIGHT = 14, LOCKED = 0.55,
          VALUE_PAD = 34, VALUE_GAP = 4, VALUE_MIN = 104, VALUE_MIN_FEW = 150, FEW = 3, VALUES_MAX = 920,
          BOX_W = 304, TRACK_X = 40, TRACK_W = 224, SWATCH = 20, HELP_W = 1020, HELP_LINES = 4,
          FACT_X = 1100, FACT_STEP = 25},
-  DOT = 18,
   -- the widths the value plates are drawn at (crates/vrfw/game/menus/src/mods_menu/atlas.rs size::PLATE_W)
   PLATES = {104, 128, 156, 190, 232, 284, 348, 424, 520},
-  -- the game's atlas with the orange dot
-  DOT_ATLAS = "#/menu/20_cmn/cmn01/cmn01_12/cmn01_12.g4tx",
   WHITE = 0xFFFFFF,
 }
 --- Internal: the measures of the Mods screen, for its other files.
@@ -45,11 +42,6 @@ local function IconName(key)
 end
 
 -- ------------------------------------------------------------------------------------------------- shared pieces
-
--- The orange dot of something the player changed, its middle at (cx, cy).
-function CE.dot(cx, cy, alpha)
-  Quad("Q3", Crc("icon_new03"), cx - L.DOT / 2, cy - L.DOT / 2, L.DOT, L.DOT, nil, alpha, CE.texture(L.DOT_ATLAS))
-end
 
 -- The slanted plate of a value or a button, the drawn width nearest to w: in the selected gradient, or in colour rgb.
 function CE.plate(layer, x, y, w, h, on, rgb, alpha)
@@ -200,10 +192,6 @@ local function DrawTabs()
     end
     local ink = on and L.WHITE or Col(tab.off and "tab_off" or "tab_ink").hex
     Txt("TC", tab.name, x + w / 2, cy, t.SCALE, ink)
-    local _, changed = RV.counts(tab.id)
-    if changed > 0 then
-      CE.dot(x + w - 6, t.Y + 11)
-    end
     Hit(x, t.Y, w, t.H, zone, function()
       funcLuaCommand(C.SE, SE_MOVE)
       CE.open_mod(tab.id)
@@ -362,8 +350,7 @@ local function DrawCover()
   Txt("TL", s, x, c.COUNT_Y, L.TEXT, ink)
   if changed > 0 then
     x = x + Width(s, L.TEXT) + 24
-    CE.dot(x, c.COUNT_Y)
-    Txt("TL", changed == 1 and T("changed_one") or T("changed_count", changed), x + 18, c.COUNT_Y, L.TEXT, ink)
+    Txt("TL", changed == 1 and T("changed_one") or T("changed_count", changed), x, c.COUNT_Y, L.TEXT, ink)
   end
   DrawButtons()
 end
@@ -422,9 +409,6 @@ local function DrawSections()
          not on and Col(Hot(id) and "hover" or "row").rgb or nil)
     TabIcon("Q1", s.icon, d.ROW_X + 34, cy, d.ICON, not on and Col("section").rgb or nil)
     Txt("TL", Cut(s.label, Fit(d.NAME_W, L.VALUE)), d.ROW_X + 62, cy, L.VALUE, on and L.WHITE or Col("ink").hex)
-    if s.changed > 0 then
-      CE.dot(d.ROW_X + 300, cy)
-    end
     Txt("TR", tostring(#s.rows), d.ROW_X + 340, cy, L.TEXT, on and L.WHITE or Col("muted").hex)
     Hit(d.ROW_X, y, d.ROW_W, d.ROW_H, id, function() CE.open_section(s) end)
   end
@@ -549,7 +533,7 @@ local function DrawOpen(r, y)
   end
 end
 
--- The one drawing of an option (or a module), the k-th row of the list: its label, a dot when the player changed it, its
+-- The one drawing of an option (or a module), the k-th row of the list: its label, its
 -- values; the focused one open. `apart` = listed away from its section ("search", "changed"): the section's name
 -- follows the label.
 local function DrawOption(r, k, y, focused, apart)
@@ -558,22 +542,18 @@ local function DrawOption(r, k, y, focused, apart)
   local v, live = RV.value(r)
   local alpha = (live or v == nil) and 1 or w.LOCKED
   local vx = DrawValues(r, k, p.ROW_X + p.ROW_W - w.RIGHT, y, focused, alpha)
-  local changed, pending = RV.row_state(r)
+  local _, pending = RV.row_state(r)
   local x, sc = p.ROW_X + w.LABEL_X, focused and L.TEXT * 1.04 or L.TEXT
   if r.nested and apart == nil then
     Quad("Q1", SP("tree"), x + 2, cy - 11, 14, 16, Col("muted").rgb, alpha)
     x = x + w.CHILD
   end
   local side = apart ~= nil and RV.section_name(r) or ""
-  local marks = (changed and 34 or 0) + (pending and 30 or 0)
+  local marks = pending and 30 or 0
   local room = math.max(160, vx - x - 24 - marks - (side ~= "" and Width(side, L.NOTE) + 14 or 0))
   local label = Cut(RV.label(r), Screen.room(room, sc, true))
   Txt("TL", label, x, cy, sc, Col("ink").hex, alpha)
   x = x + Width(label, sc)
-  if changed then
-    CE.dot(x + 22, cy, alpha)
-    x = x + 34
-  end
   if pending then
     Quad("Q3", SP("pend"), x + 10, cy - 10, 20, 20)
     x = x + 30
@@ -698,13 +678,32 @@ local function DrawRow(rows, st, k, y, keys)
   return h
 end
 
--- The options on screen as rows of the list, and the line over them: a search's, else the open section's.
+--- Internal: adds to `rows` of the list a title over the rows that follow, `note` after it (a row the keys skip).
+function CE.add_head(rows, title, note)
+  local p = L.LIST
+  rows[#rows + 1] = {h = p.HEAD_H, plate = false, draw = function(y)
+    local s = Cut(title, Fit(p.ROW_W - 300, L.TEXT * 1.1))
+    Txt("TL", s, p.ROW_X + 16, y + p.HEAD_H / 2 + 4, L.TEXT * 1.1, Col("panel_head").hex)
+    if note ~= nil and note ~= "" then
+      Txt("TL", note, p.ROW_X + 34 + Width(s, L.TEXT * 1.1), y + p.HEAD_H / 2 + 5, L.SMALL, Col("panel_note").hex)
+    end
+  end}
+end
+
+-- The options on screen as rows of the list, and the line over them: a search's, else the open section's, with the
+-- title of each group of its rows (a row's `section`) over the group.
 local function OptionList()
   local section, searching = CE.section(), ui.query ~= ""
   local apart = searching and "search" or (section.id == RV.CHANGED and "changed") or nil
   local found = searching and RV.search(ui.mod, ui.query) or section.rows
-  local rows = {}
+  local rows, title = {}, 0
   for _, r in ipairs(found) do
+    if apart == nil and (r.section or 0) ~= title then
+      title = r.section or 0
+      if title ~= 0 then
+        CE.add_head(rows, VRFW.option_rows.text_of(title, ""))
+      end
+    end
     rows[#rows + 1] = {h = L.ROW.H, open = L.ROW.OPEN, pick = true, option = r, keys_only = true,
                        act = function() CE.act_on(r) end,
                        draw = function(y, focused, k) DrawOption(r, k, y, focused, apart) end}

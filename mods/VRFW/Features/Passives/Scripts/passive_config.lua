@@ -1507,40 +1507,56 @@ function Service.set(h, slot, id)
   return true, 0
 end
 
--- (owner, chara_param, store layout, subject) of the card's own kind (his place left aside) for a set's choices; nil
--- when he is no saved player of his own or nothing of his is configurable (a slot a mode reserved)
-local function own_kind(h)
+-- The store layout a team set names: "player" or "staff" (the layouts a team set keeps, both of them: a card's role
+-- follows its team slot, so the badge he wears at a dock switch is not the one of the team being kept, owner log
+-- 2026-12-17); nil (anything else) = the layout of his own kind now.
+local function layout_arg(v)
+  if v == Store.PLAYER or v == Store.STAFF then return v end
+  return nil
+end
+
+-- (owner, chara_param, store layout, subject) for a set's choices in layout `layout` (nil = the one of his own kind now,
+-- his place left aside); nil when he is no saved player of his own or nothing of his is configurable (a slot a mode
+-- reserved). The subject is the card of that layout: a staff card for the staff layout, his rarity's player card for
+-- the player one.
+local function own_kind(h, layout)
   local pr = (ACTIVE and h) and probe(h) or nil
   if not pr or pr.owner ~= h or pr.natural == Rules.BLOCKED then return nil end
+  local card = pr.natural
+  if layout == Store.STAFF then
+    card = Rules.STAFF
+  elseif layout == Store.PLAYER and card == Rules.STAFF then
+    card = Rules.card_of(CARDS, pr.rarity, 0, nil)
+  end
   local s = subject(pr, { 0, 0, 0, 0, 0 }, false)
-  s.card = pr.natural
-  return pr.owner, pr.param, Store.layout_of(pr.natural), s
+  s.card = card
+  return pr.owner, pr.param, Store.layout_of(card), s
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_CHOICES: true and the 5 stored choices (0 = the slot's default) of player `h` in
---- the layout of his own kind, whatever his place (a team set's passives, docs/plans/mods/victoryroaddeluxe-player-sets.md
---- §4.3: they never depend on the team position); a choice of a slot not open yet is answered too. False when the
---- service is off or `h` is no saved player.
-function Service.choices(h)
-  local owner, param, layout = own_kind(arg_u32(h))
+--- layout `layout` ("player" / "staff"; anything else: the layout of his own kind now), whatever his place (a team set's
+--- passives, docs/plans/mods/victoryroaddeluxe-player-sets.md §4.3: they never depend on the team position); a choice
+--- of a slot not open yet is answered too. False when the service is off or `h` is no saved player.
+function Service.choices(h, layout)
+  local owner, param, kind = own_kind(arg_u32(h), layout_arg(layout))
   if not owner then return false end
-  local stored = Store.get(store(), owner, param, layout) or {}
+  local stored = Store.get(store(), owner, param, kind) or {}
   local out = {}
   for k = 1, N do out[k] = stored[k] or 0 end
   return true, table.unpack(out, 1, N)
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT: the 5 choices `...` (0 = default) become player `h`'s stored choices
---- in the layout of his own kind, whatever his place: the team set he wears writes them whole. A choice stays in its
+--- in layout `layout` (as CHOICES), whatever his place: the team set he wears writes them whole. A choice stays in its
 --- slot when the slot's kind takes it (open or not yet: a closed slot keeps it stored); when one does not, all are
---- re-placed under his slot rules (slots.place). Answers true (and whether the store changed); false when the service
---- is off or `h` is no saved player.
-function Service.choices_put(h, ...)
+--- re-placed under the slot rules of that layout (slots.place). Answers true (and whether the store changed); false
+--- when the service is off or `h` is no saved player.
+function Service.choices_put(h, layout, ...)
   h = arg_u32(h)
   local ids = {}
   for k = 1, N do ids[k] = arg_u32((select(k, ...))) or 0 end
   follow_slots()
-  local owner, param, layout, s = own_kind(h)
+  local owner, param, kind, s = own_kind(h, layout_arg(layout))
   if not owner then return false end
   local placed = ids
   for k = 1, N do
@@ -1551,10 +1567,10 @@ function Service.choices_put(h, ...)
   end
   local st = store()
   local changed = false
-  for k = 1, N do changed = Store.set(st, owner, param, k, placed[k] or 0, layout) or changed end
+  for k = 1, N do changed = Store.set(st, owner, param, k, placed[k] or 0, kind) or changed end
   if not changed then return true, false end
   if not save(st) then return false end
-  info(string.format("chara 0x%08X (param 0x%08X): set choices %s (%s layout)", owner, param, id_list(placed), layout))
+  info(string.format("chara 0x%08X (param 0x%08X): set choices %s (%s layout)", owner, param, id_list(placed), kind))
   refresh_player(owner)
   return true, true
 end

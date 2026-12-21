@@ -379,16 +379,15 @@ local function write_moments(seconds)
   end
 end
 
-VRFW.on("frame:tick", function(ev)
-  if swings == nil then
-    return nil
+-- One match frame of the momentum swings (nothing while they do not run).
+local function moments_tick(match)
+  if swings == nil or match == nil then
+    return
   end
-  local match = ev.match or {}
   watch_goals(match.score)
   swings:step(VRFW.match.live.live_time_step(match))
   write_moments(tonumber(match.dt) or 0)
-  return nil
-end)
+end
 
 VRFW.on("match:end", function()
   stop_moments(true)
@@ -681,11 +680,11 @@ local function decide(team, frame)
   end
 end
 
-VRFW.on("frame:tick", function(ev)
-  if managers == nil then
-    return nil
+-- One match frame of the two managers (nothing while they do not run).
+local function managers_tick(frame)
+  if managers == nil or frame == nil then
+    return
   end
-  local frame = ev.match or {}
   last_frame = frame
   local seconds = VRFW.match.live.live_time_step(frame)
   for _, team in ipairs(TEAMS) do
@@ -693,7 +692,7 @@ VRFW.on("frame:tick", function(ev)
   end
   decide_in = decide_in - (tonumber(frame.dt) or 0)
   if decide_in > 0 then
-    return nil
+    return
   end
   decide_in = manager_settings.decide_seconds
   for _, team in ipairs(TEAMS) do
@@ -702,6 +701,12 @@ VRFW.on("frame:tick", function(ev)
       warn(string.format("team %d manager: %s", team, tostring(why)))
     end
   end
+end
+
+-- One frame subscriber for both: the momentum swings, then the managers.
+VRFW.on("frame:tick", function(ev)
+  moments_tick(ev.match)
+  managers_tick(ev.match)
   return nil
 end)
 

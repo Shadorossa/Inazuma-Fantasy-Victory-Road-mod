@@ -80,6 +80,29 @@ joint = "_sp_list_focus01"
 translate = [-271.0, 54.0]
 scale = [524.0, 86.0, 1.0]
 
+# VRFW's badge slots 2 and 3 (MenuEngine/Menus/MoveBadges/move_badge_slots.toml) are copies of these layouts: a copy
+# starts from the game's layout (docs/internal/types/menu.md), so the badge's move above reaches them only here, as
+# the same move added to their own step left (match rows +48 / +28 = (155, 45) - (107, 17); player page rows +44 / +30).
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+offset = [48.0, 28.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+offset = [48.0, 28.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+offset = [44.0, 30.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+offset = [44.0, 30.0, 0.0]
+
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
 # Skill board: the «change player» guide and the stock counter centred at the top (Features/SkillsMenu/Patches/ability_learning_board_menu).

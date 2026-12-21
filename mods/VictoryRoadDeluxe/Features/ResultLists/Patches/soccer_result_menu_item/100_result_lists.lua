@@ -19,8 +19,11 @@ if VRFW.host ~= nil then
   local CURSOR_TRACE, NAME_POP_TRACE = 4078507330, 3123740017   -- the cell's two cursor locators (cursor, name pop)
   local OPEN_ANIME_GROUP = VRFW.name_ids.pack -- the anime group of the cell's «Open»
 
+  -- the own atlases (Images/result_lists.toml): the lettered headers, a file for each language; the icons, one for all
   local ATLAS_PATH = "#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/<LG>/victoryroaddeluxe_result_lists.g4tx"
   local ATLAS = N[ATLAS_PATH]
+  local ICON_ATLAS_PATH = "#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/victoryroaddeluxe_result_icons.g4tx"
+  local ICON_ATLAS = N[ICON_ATLAS_PATH]
   local HEADER_SLOT, ICON_SLOT = N.gtxt_token01, N.icon_token01
   local DETAIL = N.team00_21_item_detail
   local TEXT_DETAIL, BALLOON_USAGE, BALLOON_FLAVOUR = N._text_detail01, N.flavor_balloon02, N.flavor_balloon01
@@ -280,15 +283,17 @@ if VRFW.host ~= nil then
     end,
   })
 
-  -- A list's header (and an own list's icon) from the own atlas, once the atlas is in: a sprite set before it is in is
+  -- A list's header (and an own list's icon) from its own atlas, once that atlas is in: a sprite set before it is in is
   -- dropped by the game and the list keeps the retail «Objetos» header it was copied from (docs/framework/paint.md §3).
   local function paint_header(def)
     VRFW.paint.texture(ATLAS_PATH, "VictoryRoadDeluxe.result_lists_header_" .. def.key, function()
       M(C.SET_SPRITE, def.list, ATLAS, def.header, HEADER_SLOT, 0)
-      if not def.retail then
-        M(C.SET_SPRITE, def.list, ATLAS, def.icon, ICON_SLOT, 0)
-      end
     end)
+    if not def.retail then
+      VRFW.paint.texture(ICON_ATLAS_PATH, "VictoryRoadDeluxe.result_lists_icon_" .. def.key, function()
+        M(C.SET_SPRITE, def.list, ICON_ATLAS, def.icon, ICON_SLOT, 0)
+      end)
+    end
   end
 
   VRFW.host.on(STEM, "OnSetupLayer", {

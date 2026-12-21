@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Inazuma Eleven Cross card 10078 «吹雪 アツヤ / 熊殺し（クリスマス）» (event «ダブルサンタの挑戦状»): his Cross
+# Christmas head c90000350 (Santa hat) in the Christmas 2026 kit (Items/Kits/IECross/Christmas_2026); his voice is his
+# template's bank (Aiden Froste's own voice).
+# base_row.team_2: Alpine (his team of origin)
+# base_row.team_3: the template's team_2
+[[add]]
+id = "Aiden_Froste_Christmas"
+template = "VR.Character.Aiden_Froste"
+
+[add.base]
+series = "VictoryRoadDeluxe.Series.IECross"
+team = "cross_belong_team"
+team_2 = "VR.BelongTeam.Alpine"
+team_3 = "the_template_s_team_2"
+
+[add.model]
+id = "c90000350_model"
+from = "c07090020"
+order = 105
+clothes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+shoes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+head = "_face/90_CROSS/c90000350/c90000350.g4md"
+colours = { id = "0x46B3AA92", hair = "#D48F6D", face = "#FAD3C4", iris = "#5C7472", skin = "#FAD3C4" }
+
+[add.param]
+id = "aiden_froste_christmas_card"
+from = "VR.Character.Aiden_Froste"
+element = "fire"
+position = "fw"
+sub_position = "df"
+growth_pattern = "specialist"
+moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+# His template's moves with the Christmas versions of the Cross card in place of Ursa Binder and Ursa Rager.
+[add.skills]
+techniques = {
+  "VictoryRoadDeluxe.Technique.Kumagoroshi_Baku_Christmas" = 13,
+  "VictoryRoadDeluxe.Technique.Kumagoroshi_Zan_Christmas" = 20,
+  "VR.Technique.Eternal_Blizzard" = 30,
+  "VR.Technique.Cold_Front" = 38,
+}
+
+# His own Cross Christmas gacha intro (Characters/Celebrations/Christmas_Flame).
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Christmas_Flame"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Christmas_Flame"
+
+# Aiden Froste (Christmas): Santa Bear Hunter — in the last third: his shot power +6 %
+# cards.stats: own stats: Aiden Froste's VRD stats (c07090020, total 1863) with the look's flavour: +8 kick, +8 physical, -8 control, -8 intelligence (the bear killer)
+# archetype tags: Aiden Froste's (the same person)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Aiden_Froste_Christmas"
+tags = ["striker", "beast"]
+
+[edit.param]
+stats = { kick = 339, control = 258, technique = 257, pressure = 181, physical = 196, intelligence = 217, agility = 177, stamina = 238 }
+rank = 0
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+name = {
+  en = "Santa Bear Hunter",
+  es = "Santa cazaosos",
+  fr = "Père Noël chasseur d'ours",
+  de = "Bärenjäger-Weihnachtsmann",
+  it = "Babbo Natale cacciatore d'orsi",
+  pt = "Papai Noel caça-ursos",
+  ja = "熊殺しサンタ",
+  zh_hans = "猎熊圣诞老人",
+  zh_hant = "獵熊聖誕老人",
+}
+effects = { shot_power = "+6%", if = { third = "last" } }

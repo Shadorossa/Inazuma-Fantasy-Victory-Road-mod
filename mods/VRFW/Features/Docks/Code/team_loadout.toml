@@ -102,7 +102,7 @@ handler = "TeamLoadout.KeepGone"
 name = "CMND_VRFW_PLAYER_SET_CREATE"
 handler = "TeamLoadout.SetCreate"
 
-# (charaStHdl, slot) -> deleted, how many team slots got a new empty set
+# (charaStHdl, slot) -> deleted, how many team slots play his pure card now
 [[VRFW.Command]]
 name = "CMND_VRFW_PLAYER_SET_DELETE"
 handler = "TeamLoadout.SetDelete"
@@ -113,8 +113,8 @@ handler = "TeamLoadout.SetDelete"
 name = "CMND_VRFW_PLAYER_SET_PLACING"
 handler = "TeamLoadout.SetPlacing"
 
-# (charaStHdl, slot) -> true: the card wears build `slot` while a menu shows or edits it (TL.set_wear; 0 ends it): the
-# miximax run time finds his fusion in that set meanwhile
+# (charaStHdl, slot) -> true: the card wears build `slot` while a menu shows or edits it (TL.set_wear; 0 = his own
+# card with no set, a negative slot ends it): the miximax run time finds his fusion in that set meanwhile
 [[VRFW.Command]]
 name = "CMND_VRFW_PLAYER_SET_WEAR"
 handler = "TeamLoadout.SetWear"
@@ -163,7 +163,7 @@ handler = "TeamLoadout.BuildImport"
 name = "CMND_VRFW_PLAYER_BUILD_EXTRA_CREATE"
 handler = "TeamLoadout.ExtraCreate"
 
-# (charaStHdl, slot) -> deleted, how many team slots got a new empty set
+# (charaStHdl, slot) -> deleted, how many team slots play his pure card now
 [[VRFW.Command]]
 name = "CMND_VRFW_PLAYER_BUILD_EXTRA_DELETE"
 handler = "TeamLoadout.ExtraDelete"
@@ -188,7 +188,7 @@ handler = "TeamLoadout.BuildRename"
 name = "CMND_VRFW_PLAYER_BUILD_REF_GET"
 handler = "TeamLoadout.BuildRefGet"
 
-# (team key | "", charaStHdl, appearance, slot | -1 = a new empty set) -> true when kept
+# (team key | "", charaStHdl, appearance, slot | -1 = no set: his pure card) -> true when kept
 [[VRFW.Command]]
 name = "CMND_VRFW_PLAYER_BUILD_REF_PUT"
 handler = "TeamLoadout.BuildRefPut"

@@ -5,10 +5,6 @@ local M = {}
 local round = VRFW.value.round
 local _, warn = VRFW.logger("chara_stats")
 
-local PROGRESSION_TYPE = "VRFW.Progression"
--- the growth types in the order of a card's growth_type value (0 slow, 1 normal, 2 fast)
-local GROWTH_ORDER = { "slow", "normal", "fast" }
-
 --- The engine order of the stats: the index of each stat name (the chara_param column of a stat is `stat_<name>`; the
 --- engine keeps a place for a speed no card has).
 M.INDEX = { kick = 0, control = 1, technique = 2, pressure = 3, physical = 4, intelligence = 5, agility = 6, speed = 7, luck = 8 }
@@ -51,53 +47,19 @@ local function clamp(v, lo, hi)
   return v
 end
 
--- the curve of the `[stats]` and `[level]` of a progression file: nil and why when it can not be used
-local function curve_of(data)
-  local stats, level = data.stats, data.level or {}
-  local growth = {}
-  for value, name in ipairs(GROWTH_ORDER) do
-    local g = stats.growth and stats.growth[name]
-    if type(g) ~= "table" or g.exponent == nil or g.factor == nil then return nil, "growth." .. name .. " needs exponent and factor" end
-    growth[value - 1] = { name = name, exponent = g.exponent, factor = g.factor }
-  end
-  local retail = state_number("VRFW.level.retail")
-  if not retail then return nil, "the game's level cap (state VRFW.level.retail) is not known" end
-  local highest = state_number("VRFW.limits.stat_max")
-  if not highest then return nil, "the highest stat value (state VRFW.limits.stat_max) is not known" end
-  local reference = tonumber(level.max)
-  if not reference or reference <= retail then return nil, "[level] max must be above the game's level cap " .. retail end
-  local cap = state_number("VRFW.level.raised") == 1 and state_number("VRFW.level.max") or retail
-  local scale = cap > retail and ((cap - retail) / (reference - retail)) ^ stats.cap_scale or 1
-  local plain, run_speed = stats.plain_card or {}, stats.run_speed or {}
-  return {
-    retail = retail, cap = cap, reference = reference, top = math.max(cap, reference),
-    highest = highest, start_ratio = stats.start_ratio, growth = growth,
-    past_cap_exponent = stats.past_cap_exponent, scale = scale, plain_gain = plain.gain, plain_shape = plain.shape,
-    run_speed_band = run_speed.band or 0, run_speed_npc = run_speed.npc ~= false,
-  }
-end
-
--- the `[stats]` of the last progression file of the active mods (a warning names the ones it replaces)
+-- the stat curve in effect (VRFW.training.curve: the `[stats]` of the winning progression file), false when none
 local function load_curve()
-  local files = {}
-  for _, d in ipairs(VRFW.files.declarations(PROGRESSION_TYPE)) do
-    if type(d.data) == "table" and type(d.data.stats) == "table" then files[#files + 1] = d end
-  end
-  local last = files[#files]
-  if not last then return false end
-  local where = function(d) return d.mod .. "/" .. d.file end
-  for i = 1, #files - 1 do
-    warn(string.format("%s: [stats] replaced by %s (one stat curve is used)", where(files[i]), where(last)))
-  end
-  local c, err = curve_of(last.data)
-  if not c then
-    warn(where(last) .. ": " .. err .. ": no own stats")
+  local native, why = VRFW.training.curve()
+  if not native then
+    warn("no own stats: " .. tostring(why))
     return false
   end
-  return c
+  local data = native:data()
+  data.native = native
+  return data
 end
 
---- Internal: The curve in effect, or nil when no active mod declares a valid one.
+--- Internal: The curve in effect (its numbers and `native`, the VRFW.training curve), or nil when no active mod declares a valid one.
 function M.curve_data()
   if CURVE == nil then CURVE = load_curve() end
   return CURVE or nil
@@ -200,37 +162,24 @@ function M.curve()
   local c = M.curve_data()
   if not c then return nil end
   local copy = {}
-  for k, v in pairs(c) do copy[k] = v end
+  for k, v in pairs(c) do
+    if k ~= "native" then copy[k] = v end
+  end
   return copy
 end
 
---- The share of the reference-level value a card of growth type `growth` has at `level` (levels above the top use the top).
-function M.level_factor(level, growth)
-  local c = M.curve_data()
-  local g = c and c.growth[tonumber(growth)]
-  local l = tonumber(level)
-  if not g or not l then return nil end
-  l = clamp(math.floor(l), 1, c.top)
-  local at_cap = 1 / g.factor
-  if l <= c.retail then
-    local t = (l - 1) / (c.retail - 1)
-    return (c.start_ratio + (1 - c.start_ratio) * t ^ g.exponent) * at_cap
-  end
-  if c.cap <= c.retail then return at_cap end
-  local u = (l - c.retail) / (c.cap - c.retail)
-  return at_cap + (1 - at_cap) * c.scale * u ^ c.past_cap_exponent
+--- The share of the reference-level value a card of growth type `growth` has at `level` (VRFW.training curve:factor), nil without a curve.
+function M.factor(level, growth)
+  local c, l, g = M.curve_data(), tonumber(level), tonumber(growth)
+  if not c or not l or not g then return nil end
+  return c.native:factor(l, g)
 end
 
---- The factor on the game's level-cap value of a card without own stats at `level` (1 up to the game's cap).
+--- The factor on the game's level-cap value of a card without own stats at `level` (VRFW.training curve:plain_factor), nil without a curve.
 function M.plain_factor(level)
-  local c = M.curve_data()
-  local l = tonumber(level)
+  local c, l = M.curve_data(), tonumber(level)
   if not c or not l then return nil end
-  l = clamp(math.floor(l), 1, c.top)
-  if l <= c.retail or c.cap <= c.retail then return 1 end
-  local u = (l - c.retail) / (c.cap - c.retail)
-  local k = u > 1 and u or 1 - (1 - u) ^ c.plain_shape
-  return 1 + c.plain_gain * c.scale * k
+  return c.native:plain_factor(l)
 end
 
 --- Whether card `card` has own stats.
@@ -249,8 +198,7 @@ end
 
 -- a reference-level value of a card at `level`
 local function value_at(p, value, level)
-  local c = CURVE
-  return clamp(round(value * M.level_factor(level, p.growth)), 0, c.highest)
+  return CURVE.native:value(value, p.growth, level)
 end
 
 --- Stat `index` (M.INDEX) of card `card` at `level`, or nil for a card without own stats.
@@ -280,15 +228,6 @@ function M.published_at(card, index, level)
   return value_at(p, value, l)
 end
 
---- The freedom (the free training points) of card `card` at `level`, or nil for a card without own stats or without an
---- own freedom (a `stat_freedom` cell of 0 is the column's default: the caller's own rule gives his freedom).
-function M.freedom(card, level)
-  local p = own(card)
-  local l = tonumber(level)
-  if not p or not l or p.freedom <= 0 then return nil end
-  return value_at(p, p.freedom, l)
-end
-
 -- the total of card `p`'s stats at level `l` (speed left out)
 local function total_at(p, l)
   local sum = 0
@@ -313,7 +252,7 @@ function M.total_max(level)
   local best = 0
   for _, group in ipairs(GROUPS) do
     -- the group's own factor: the bound of one card is its reference total times it, plus the rounding of each stat
-    local scale = M.level_factor(l, group.growth)
+    local scale = CURVE.native:factor(l, group.growth)
     local order = group.order
     for n = #order, 1, -1 do
       local key = order[n] % TOTAL_SHIFT

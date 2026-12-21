@@ -3,8 +3,7 @@
 -- Templates of the team dock and the team files; staging re-encodes the template file (up to 999 templates of ~3 KB).
 -- Team templates: one list 1..count per save slot; the game's 11 docks hold 11 of them, the others are stored with the
 -- slot (team_templates.json, staged with the game's save; made once from the team_templates.bin of 0.3.x / 0.4.x). A
--- stored member place keeps its card id, so a fold of cards follows it (Features/TeamTemplates/card_stores.toml). The menus
--- reach it through the CMND_BASICQOL_TEMPLATE_* commands (Features/TeamTemplates/team_templates.toml) and VRFW.team_templates
+-- stored member place keeps its card id. The menus reach it through the CMND_BASICQOL_TEMPLATE_* commands (Features/TeamTemplates/team_templates.toml) and VRFW.team_templates
 -- (docs/mods/basicqol.md, B4).
 local B = VRFW.bytes
 local S = require "lib/template_store"

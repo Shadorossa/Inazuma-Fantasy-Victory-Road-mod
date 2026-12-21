@@ -15,7 +15,6 @@ local REQUEST_RIVAL_TEAM = 0xA8
 local MEMBER_CARD, MEMBER_SLOT = 0x20, 0x47   -- team_config member row (scripts\team_lineup.lua)
 -- the flags and the signal the rule shares with the training mods (library VRFW.rival_players)
 local FLAG = VRFW.rival_players.FLAG
-local STAT_INDEX = VRFW.character.stats.INDEX
 local TRAINED_SIGNAL = VRFW.rival_players.TRAINED_SIGNAL
 
 local u32 = Id.unsigned
@@ -266,9 +265,17 @@ local function write_slots()
   for _, l in ipairs(lines) do info(l) end
 end
 
--- What the members of new team `team` carry as rivals (VRFW.rival_members: the team declaration's member keys `points`,
--- `passives`, `training`): { [card] = { points = { [stat index] = n }, passives = { ids }, training = { stat index, ... } } },
--- nil when the team has none (a training word the game has no stat for is left out with a warning).
+-- the position code (VRFW.rivals.POSITION_KEY) of a position word, or nil
+local function position_code(word)
+  for code, key in pairs(Rivals.POSITION_KEY) do
+    if key == word then return code end
+  end
+  return nil
+end
+
+-- What the members of team `team` carry as rivals (VRFW.rival_members: the team declaration's member keys
+-- `passives`, `training`): { [card] = { passives = { ids }, split = { position = code or nil, level = n or nil, [stat index] = points } } },
+-- nil when the team has none (a split position that is no position is left out with a warning).
 local function team_members(team)
   local ok, rows = pcall(VRFW.rival_members, u32(team or 0))
   if not ok then
@@ -277,29 +284,25 @@ local function team_members(team)
   end
   local out = nil
   for card, row in pairs(type(rows) == "table" and rows or {}) do
-    local points = {}
-    for i, n in pairs(type(row.points) == "table" and row.points or {}) do
-      if Rivals.STAT_NAME[i] then points[i] = n end
-    end
-    local training = {}
-    for _, word in ipairs(type(row.training) == "table" and row.training or {}) do
-      local i = STAT_INDEX[tostring(word):lower()]
-      if i then
-        training[#training + 1] = i
-      else
-        warn(string.format("team 0x%08X card 0x%08X: training stat %s unknown: left out", u32(team), u32(card), tostring(word)))
+    local split = nil
+    if type(row.training) == "table" and type(row.training.split) == "table" then
+      split = {}
+      for i, n in pairs(row.training.split) do split[i] = n end
+      local word = row.training.position
+      split.position = word and position_code(word) or nil
+      split.level = row.training.level
+      if word and not split.position then
+        warn(string.format("team 0x%08X card 0x%08X: training position %s is no position: his own is used", u32(team), u32(card), tostring(word)))
       end
     end
     out = out or {}
-    out[u32(card)] = { points = next(points) and points or nil,
-      passives = (type(row.passives) == "table" and #row.passives > 0) and row.passives or nil,
-      training = #training > 0 and training or nil }
+    out[u32(card)] = { passives = (type(row.passives) == "table" and #row.passives > 0) and row.passives or nil, split = split }
   end
   return out
 end
 
--- `rule` with the players of the rival team's own members on top (their points and passives win over the rule's
--- [[player]] rows); a rule of their own when no rule fits the match (members_only: a card without passives of his own
+-- `rule` with the players of the rival team's own members on top (their passives win over the rule's
+-- [[player]] rows, their split by hand goes to the training); a rule of their own when no rule fits the match (members_only: a card without passives of his own
 -- keeps the game's).
 local function with_members(rule, team, members)
   local out = {}
@@ -310,9 +313,8 @@ local function with_members(rule, team, members)
   for card, m in pairs(members) do
     local p = {}
     for k, v in pairs(out.players[card] or {}) do p[k] = v end
-    p.points = m.points or p.points
     p.passives = m.passives or p.passives
-    p.training = m.training or p.training
+    p.split = m.split
     out.players[card] = p
   end
   out.training_only = nil
@@ -320,14 +322,14 @@ local function with_members(rule, team, members)
   return out
 end
 
--- the free miximax pairs of rival team `team`'s members (team member keys mix_partner / mix_moves) for the Mix slot;
+-- the free miximax and mode change pairs of rival team `team`'s members (team member keys mix_partner / mix_moves) for the Mix slot;
 -- 0 drops them
 local function name_mix_pairs(team)
   local ok, done, n = pcall(VRFW.extra_slot.rival_mix, u32(team or 0))
   if not ok then
     warn("VRFW.extra_slot.rival_mix: " .. tostring(done))
   elseif done and (n or 0) > 0 then
-    info(string.format("team 0x%08X: %d miximax pair(s) of its members", u32(team), n))
+    info(string.format("team 0x%08X: %d miximax or mode change pair(s) of its members", u32(team), n))
   end
 end
 
@@ -343,15 +345,19 @@ local function apply(request)
     name_mix_pairs(0)
     return
   end
-  local rule = Rivals.rule(game, diff, mode, "rival")
+  local team, from = rival_team(request, game, diff)
+  local rule = Rivals.rule(game, diff, mode, "rival", u32(team or 0))
   VRFW.time.mark_step("rule")
   clear()
-  local team, from = rival_team(request, game, diff)
   name_mix_pairs(team)
   -- the generic key Trained of the match's difficulty row (or of its rival team there): the rival comes trained
   local trained = VRFW.rival_keys(u32(game), diff, team)
-  -- the rival team's own members (a team made from a team file: their trained points and passives)
+  -- the rival team's own members (a team made from a team file: their passives and their training split by hand)
   local members = team_members(team)
+  local by_hand = false
+  for _, m in pairs(members or {}) do
+    if m.split then by_hand = true end
+  end
   if members then rule = with_members(rule, team, members) end
   if not rule and not trained then return end
   -- a match trained by its difficulty alone: the training, no passives or stats of a rule
@@ -379,31 +385,29 @@ local function apply(request)
   end
   write_stats()
   VRFW.time.mark_step("stats")
-  local level = trained and Rows.level(game, diff) or nil
+  -- the match trains its rivals (key Trained: the CPU spreads every free point) or a member has a split by hand
+  local level = (trained or by_hand) and Rows.level(game, diff) or nil
   info(string.format("rule %s/%s applied: game 0x%08X, rival team 0x%08X (%s), %d rival player(s), passive set %s%s",
     rule.source, rule.name, u32(game), team, from, #cards,
     set and set.name or "none", level and (", training Lv " .. level) or ""))
-  -- the training to the full: Player Training answers through flags (signal VRFW.rival_players.trained, in this call)
+  -- the training: Player Training answers through flags (signal VRFW.rival_players.trained, in this call)
   if level then
     for k, card in ipairs(cards) do
       pcall(VRFW.set_flag, FLAG .. ".card." .. k, card)
       pcall(VRFW.set_flag, FLAG .. ".place." .. k, CUR.field[card] or 0)
-      -- his own training list (team member key `training`), first to last; 0 = his position's
-      local wish = rule.players[card] and rule.players[card].training or {}
-      pcall(VRFW.set_flag, FLAG .. ".wish." .. k .. ".count", #wish)
-      for n, i in ipairs(wish) do
-        pcall(VRFW.set_flag, FLAG .. ".wish." .. k .. "." .. n, i)
-      end
+      VRFW.rival_players.put_split(k, rule.players[card] and rule.players[card].split)
     end
     pcall(VRFW.set_flag, FLAG .. ".count", #cards)
+    pcall(VRFW.set_flag, FLAG .. ".cpu", trained and 1 or 0)
     pcall(VRFW.set_flag, FLAG .. ".game", game)
     pcall(VRFW.set_flag, FLAG .. ".difficulty", diff)
     pcall(VRFW.set_flag, FLAG .. ".play_mode", mode or -1)
     pcall(VRFW.set_flag, FLAG .. ".level", level)
+    pcall(VRFW.set_flag, FLAG .. ".team", u32(team))
     CUR.flagged = #cards
     pcall(VRFW.signal, "VRFW.rival_players.training")
     VRFW.time.mark_step("training")
-  elseif trained then
+  elseif trained or by_hand then
     warn(string.format("rule %s/%s: game 0x%08X has no class level for difficulty %d: no training", rule.source, rule.name, u32(game), diff))
   end
   if not rule.training_only then write_slots() end

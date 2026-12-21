@@ -3,13 +3,13 @@ read_order = "Spirit"
 # The PEG / SP look of a Spirit card's gauges (graft piece spirit_card.lua, Spirit page and match HUD): the lit square of the
 # keshin's PEG (purple) and of the totem's SP (blue), and the gauge's label in each language (built pictures:
 # `_frozen_assets.tsv` beside the files (family `spirit`)). The game asks team02_02 for them: the squares through a sprite
-# redirect (the redirect beside it), the labels painted into team02_02 itself.
+# redirect (the redirect beside it), the labels painted into team02_02 itself. The squares carry no letters: their atlas is one
+# file for every language.
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/victoryroaddeluxe/<LG>/victoryroaddeluxe_spirit_peg.g4tx"
+atlas = "#/menu/102_team/victoryroaddeluxe/victoryroaddeluxe_spirit_peg.g4tx"
 id = "victoryroaddeluxe_spirit_peg"
 size = [160, 72]
-lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
 
 [[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_spirit_peg_square"

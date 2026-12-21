@@ -824,12 +824,15 @@ function Board.on_function(key)
     if editable(row) then
       Board.run(change, row)
     end
-  elseif key == KEY.ROW_ACTION then
-    Board.run_row_action(Board.HOST.ROW, row)
-  elseif key == KEY.X_ACTION then
-    Board.run_row_action(Board.HOST.X, row)
-  elseif key == KEY.L2_ACTION then
-    Board.run_row_action(Board.HOST.L2, row)
+  elseif key == KEY.ROW_ACTION or key == KEY.X_ACTION or key == KEY.L2_ACTION then
+    -- a padlocked row refuses the row actions (raise, partners, power) with the refusal sound; its guide line already
+    -- says at which level the slot opens (Board.run_row_action offers nothing on it either)
+    if row ~= nil and Board.locked(row) then
+      refuse()
+      return
+    end
+    Board.run_row_action(key == KEY.ROW_ACTION and Board.HOST.ROW or key == KEY.X_ACTION and Board.HOST.X
+      or Board.HOST.L2, row)
   end
 end
 

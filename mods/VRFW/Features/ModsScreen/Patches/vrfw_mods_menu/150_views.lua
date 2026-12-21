@@ -12,7 +12,7 @@ local StartCo, Str, T, Text, Txt, Width = Screen.start_co, Screen.str, Screen.T,
 local L, Wrap, cnt, ui = Screen.L, Screen.wrap, Screen.cnt, Screen.ui
 
 local X, W = L.LIST.ROW_X, L.LIST.ROW_W
-local V = {LINE_H = 25, HEAD_H = 40, ITEM_H = 58, TAG_W = 160, LOGO_GAP = 18, PAD = 26, MAX_LINES = 400}
+local V = {LINE_H = 25, ITEM_H = 58, TAG_W = 160, LOGO_GAP = 18, PAD = 26, MAX_LINES = 400}
 
 local function Col(role)
   return CE.colour(role)
@@ -30,16 +30,7 @@ local function AddText(rows, s, role, indent)
   end
 end
 
--- adds a title over the rows that follow, a note after it
-local function AddHead(rows, title, note)
-  rows[#rows + 1] = {h = V.HEAD_H, plate = false, draw = function(y)
-    local s = Cut(title, Fit(W - 300, L.TEXT * 1.1))
-    Txt("TL", s, X + 16, y + V.HEAD_H / 2 + 4, L.TEXT * 1.1, Col("panel_head").hex)
-    if note ~= nil and note ~= "" then
-      Txt("TL", note, X + 34 + Width(s, L.TEXT * 1.1), y + V.HEAD_H / 2 + 5, L.SMALL, Col("panel_note").hex)
-    end
-  end}
-end
+local AddHead = CE.add_head
 
 -- adds a plate with a name and a line under it; `icon` = the sprite of a state mark, `act` = what A does on it
 local function AddItem(rows, name, sub, icon, act)

@@ -1,0 +1,78 @@
+type = "VRFW.Image"
+atlas = "#/menu/50_title/title02/title02_06/title02_06.g4tx"
+# Title info card: the «X Información» pill's picture (info_base01 of title02_06, title only) becomes the key square
+# stuck to the card's right edge (title_info_card.toml). Cut from the card's own dark plate (info01_03
+# info_banner_base01, 640 x 212: body x 10..630, y 10..202, a 10 px drop shadow right and below): its right end with
+# both rounded corners, at a body side of 96 (half the card's body height). Top rows 0..58 and bottom rows 154..212 of
+# x 534..640 join into a 106 x 116 picture (body x 0..96, y 10..106), stored on the pill's 368 x 60 sprite and drawn
+# back at 106 x 116 by the quad. The roadmap's Select square on the roadmap card's left edge is its mirror: the plate's
+# left end (x 0..106: a 10 px clear margin, then 96 of body with both rounded corners), on its own texture in this atlas
+# (sprite basicqol_title_roadmap_key_picture, put on the copied quad's slot by Patches/title_menu_2/150_info_card.lua),
+# and its grey twin `_off` in VRFW's disabled look `locked_mode_card`, drawn while the roadmap is closed (roadmap_opens).
+
+[[VRFW.ImageRecipe]]
+id = "info_card_plate"
+game = "#/menu/55_information/info01/info01_03/info01_03.g4tx"
+sprite = "info_banner_base01"
+
+[[VRFW.ImageRecipe]]
+id = "info_key_top"
+from = "info_card_plate"
+ops = [{ op = "crop", box = [534, 0, 640, 58] }]
+
+[[VRFW.ImageRecipe]]
+id = "info_key_bottom"
+from = "info_card_plate"
+ops = [{ op = "crop", box = [534, 154, 640, 212] }]
+
+[[VRFW.ImageRecipe]]
+id = "info_key"
+canvas = [106, 116]
+ops = [
+    { op = "paste", image = "info_key_top", at = [0, 0] },
+    { op = "paste", image = "info_key_bottom", at = [0, 58] },
+    { op = "resize", size = [368, 60] },
+]
+
+[[VRFW.ImageSprite]]
+id = "info_base01"
+recipe = "info_key"
+size = [368, 60]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_key_top"
+from = "info_card_plate"
+ops = [{ op = "crop", box = [0, 0, 106, 58] }]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_key_bottom"
+from = "info_card_plate"
+ops = [{ op = "crop", box = [0, 154, 106, 212] }]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_key"
+canvas = [106, 116]
+ops = [
+    { op = "paste", image = "roadmap_key_top", at = [0, 0] },
+    { op = "paste", image = "roadmap_key_bottom", at = [0, 58] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_key_off"
+from = "roadmap_key"
+ops = [{ op = "style", name = "locked_mode_card" }]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_title_roadmap_key"
+size = [212, 116]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_key_picture"
+recipe = "roadmap_key"
+size = [106, 116]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_key_picture_off"
+recipe = "roadmap_key_off"
+x = 106
+size = [106, 116]

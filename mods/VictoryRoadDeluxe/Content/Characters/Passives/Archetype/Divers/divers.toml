@@ -15,18 +15,18 @@ label = {
   zh_hant = "假摔王",
 }
 description = {
-  en = "They know how to draw fouls: dribble into contact\nand make the rival pay for touching you.",
-  es = "Saben buscar la falta: regatea hacia el contacto\ny haz que el rival pague por tocarte.",
-  fr = "Ils savent provoquer la faute : dribblez au contact\net faites payer l'adversaire qui vous touche.",
-  de = "Sie wissen, wie man Fouls zieht: Dribble in den Kontakt\nund lass den Gegner dafür bezahlen.",
-  it = "Sanno cercare il fallo: dribbla verso il contatto\ne fai pagare al rivale ogni tocco.",
-  pt = "Eles sabem cavar faltas: drible em direção ao contato\ne faça o rival pagar por tocar em você.",
+  en = "They know how to draw fouls: dribble\ninto contact and make the rival pay\nfor touching you.",
+  es = "Saben buscar la falta: regatea hacia el\ncontacto y haz que el rival pague por tocarte.",
+  fr = "Ils savent provoquer la faute :\ndribblez au contact et faites payer\nl'adversaire qui vous touche.",
+  de = "Sie wissen, wie man Fouls zieht: Dribble in den\nKontakt und lass den Gegner dafür bezahlen.",
+  it = "Sanno cercare il fallo: dribbla verso il\ncontatto e fai pagare al rivale ogni tocco.",
+  pt = "Eles sabem cavar faltas: drible em direção ao\ncontato e faça o rival pagar por tocar em você.",
   ja = "ファウルをもらうのがうまいチーム。\nドリブルでしかけ、ふれた相手に代償を払わせる。",
   zh_hans = "善于制造犯规的队伍。\n带球迎向对抗，让碰你的对手付出代价。",
   zh_hant = "善於製造犯規的隊伍。\n帶球迎向對抗，讓碰你的對手付出代價。",
 }
 up = { charge = "+2", on = { event = "VR.Event.Foul_Suffered", by = "team" } }
-down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 30, without = { event = "VR.Event.Foul_Suffered", by = "team" } } }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 30, without = "VR.Event.Foul_Suffered" } }
 per_level = { focus_at = "+5%", to = "team" }
 
 [add.passive.Tension]

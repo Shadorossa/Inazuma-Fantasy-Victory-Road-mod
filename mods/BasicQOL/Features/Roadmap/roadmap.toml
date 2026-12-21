@@ -1,0 +1,135 @@
+type = "VRFW.Menu.NewsEntry"
+# The roadmap (owner 2026-12-19): what the team is making now and what comes next, as a side list of «Información»
+# (`list`, docs/framework/news-entry.md §1.4) that the title's «Roadmap» card opens (Features/TitleFooter/title_info_card.toml).
+# Edit, add or remove entries here; the list shows them in this order. The pictures are the game's own banners.
+
+[[add]]
+id = "roadmap_career_mode"
+list = "BasicQOL.Roadmap"
+flag_no = 30  # The next free read marks (the game uses 0-4, 6, 11, 35, 37, 38, 40-43; VictoryRoadDeluxe 12-23, 26-28; InazumaFantasy 24, 25, 29): 30-33.
+image = "banner_img_victoryroad01"
+badge = "badge03"  # the update news' star and car (owner 2026-12-19), as the title's «Roadmap» card
+icon = "icon03"
+title = {
+  en = "Career Mode",
+  es = "Modo carrera",
+  fr = "Mode Carrière",
+  de = "Karrieremodus",
+  it = "Modalità Carriera",
+  pt = "Modo Carreira",
+  ja = "キャリアモード",
+  zh_hans = "生涯模式",
+  zh_hant = "生涯模式",
+}
+footer = { en = "Now", es = "Ahora", fr = "Maintenant", de = "Jetzt", it = "Ora", pt = "Agora", ja = "進行中", zh_hans = "进行中", zh_hant = "進行中" }
+body = {
+  en = "Lead a club from the first matchday.\\nSign players, move up the divisions and play seasons.\\n\\nWe are making it now.",
+  es = "Lleva un club desde la primera jornada.\\nFicha jugadores, sube de división y juega temporadas.\\n\\nLo estamos haciendo ahora.",
+  fr = "Dirige un club dès la première journée.\\nRecrute des joueurs, monte de division et joue des saisons.\\n\\nNous le préparons en ce moment.",
+  de = "Führe einen Verein ab dem ersten Spieltag.\\nHole Spieler, steig in höhere Ligen auf und spiele Saisons.\\n\\nWir arbeiten gerade daran.",
+  it = "Guida un club dalla prima giornata.\\nIngaggia giocatori, sali di divisione e gioca stagioni.\\n\\nCi stiamo lavorando ora.",
+  pt = "Comande um clube desde a primeira rodada.\\nContrate jogadores, suba de divisão e jogue temporadas.\\n\\nEstamos fazendo agora.",
+  ja = "最初の試合日からクラブを率いよう。\\n選手をスカウトし、上のリーグを目指して\\nシーズンを戦おう。\\n\\nいま制作中です。",
+  zh_hans = "从第一轮开始带领一支俱乐部。\\n签下球员、升级联赛、踢完一个个赛季。\\n\\n我们正在制作中。",
+  zh_hant = "從第一輪開始帶領一支俱樂部。\\n簽下球員、升級聯賽、踢完一個個賽季。\\n\\n我們正在製作中。",
+}
+
+[[add.embed]]
+type = "VRFW.Framework.Flag"
+# On while «Información» shows the roadmap (VRFW.news_list): the title's «Roadmap» card turns it on, the screen off.
+
+[[add.embed.add]]
+id = "BasicQOL.Roadmap"
+
+[[add]]
+id = "roadmap_new_modmanager"
+list = "BasicQOL.Roadmap"
+flag_no = 31
+image = "banner_img_preorder"
+badge = "badge03"
+icon = "icon03"
+title = {
+  en = "New ModManager",
+  es = "ModManager nuevo",
+  fr = "Nouveau ModManager",
+  de = "Neuer ModManager",
+  it = "Nuovo ModManager",
+  pt = "Novo ModManager",
+  ja = "新しいModManager",
+  zh_hans = "全新ModManager",
+  zh_hant = "全新ModManager",
+}
+footer = { en = "Now", es = "Ahora", fr = "Maintenant", de = "Jetzt", it = "Ora", pt = "Agora", ja = "進行中", zh_hans = "进行中", zh_hant = "進行中" }
+body = {
+  en = "A new program to make and change mods:\\nplayers, teams, special moves and more, without editing files by hand.\\n\\nWe are making it now.",
+  es = "Un programa nuevo para crear y cambiar mods:\\njugadores, equipos, supertécnicas y más, sin tocar archivos a mano.\\n\\nLo estamos haciendo ahora.",
+  fr = "Un nouveau programme pour créer et modifier des mods :\\njoueurs, équipes, techniques spéciales et plus, sans toucher aux fichiers.\\n\\nNous le préparons en ce moment.",
+  de = "Ein neues Programm, um Mods zu erstellen und zu ändern:\\nSpieler, Teams, Spezialtechniken und mehr, ohne Dateien von Hand.\\n\\nWir arbeiten gerade daran.",
+  it = "Un nuovo programma per creare e modificare mod:\\ngiocatori, squadre, tecniche speciali e altro, senza toccare i file.\\n\\nCi stiamo lavorando ora.",
+  pt = "Um programa novo para criar e mudar mods:\\njogadores, times, técnicas especiais e mais, sem mexer em arquivos.\\n\\nEstamos fazendo agora.",
+  ja = "MODを作って変えるための新しいプログラム。\\n選手、チーム、必殺技などを\\nファイルを直接いじらずに編集できます。\\n\\nいま制作中です。",
+  zh_hans = "用来制作和修改模组的新程序：\\n球员、球队、必杀技等等，\\n不用手动改文件。\\n\\n我们正在制作中。",
+  zh_hant = "用來製作和修改模組的新程式：\\n球員、球隊、必殺技等等，\\n不用手動改檔案。\\n\\n我們正在製作中。",
+}
+
+[[add]]
+id = "roadmap_ai_difficulty"
+list = "BasicQOL.Roadmap"
+flag_no = 32
+image = "banner_img_chronicle04"
+badge = "badge03"
+icon = "icon03"
+title = {
+  en = "AI with difficulty",
+  es = "IA con dificultad",
+  fr = "IA avec difficulté",
+  de = "KI mit Schwierigkeit",
+  it = "IA con difficoltà",
+  pt = "IA com dificuldade",
+  ja = "難易度つきAI",
+  zh_hans = "可选难度的AI",
+  zh_hant = "可選難度的AI",
+}
+footer = { en = "Next", es = "Siguiente", fr = "Ensuite", de = "Als Nächstes", it = "Prossimamente", pt = "Em seguida", ja = "次の予定", zh_hans = "下一步", zh_hant = "下一步" }
+body = {
+  en = "Choose how strong the rival plays:\\nfrom calm matches to very tough rivals.\\n\\nIt comes after the ones above.",
+  es = "Elige lo fuerte que juega el rival:\\nde partidos tranquilos a rivales muy duros.\\n\\nLlegará después de lo de arriba.",
+  fr = "Choisis la force de l'adversaire :\\ndes matchs tranquilles aux rivaux très coriaces.\\n\\nÇa arrive après ce qui est au-dessus.",
+  de = "Wähle, wie stark der Gegner spielt:\\nvon ruhigen Spielen bis zu sehr harten Gegnern.\\n\\nKommt nach den Punkten darüber.",
+  it = "Scegli quanto è forte l'avversario:\\nda partite tranquille a rivali molto duri.\\n\\nArriverà dopo quelli sopra.",
+  pt = "Escolha a força do rival:\\nde partidas tranquilas a rivais muito difíceis.\\n\\nVem depois dos itens acima.",
+  ja = "相手の強さを選べます。\\nのんびりした試合から\\nとても手ごわい相手まで。\\n\\n上の項目のあとに登場します。",
+  zh_hans = "选择对手有多强：\\n从轻松的比赛到非常难缠的对手。\\n\\n会在上面几项之后推出。",
+  zh_hant = "選擇對手有多強：\\n從輕鬆的比賽到非常難纏的對手。\\n\\n會在上面幾項之後推出。",
+}
+
+[[add]]
+id = "roadmap_more_players"
+list = "BasicQOL.Roadmap"
+flag_no = 33
+image = "banner_img_early"
+badge = "badge03"
+icon = "icon03"
+title = {
+  en = "More players",
+  es = "Más jugadores",
+  fr = "Plus de joueurs",
+  de = "Mehr Spieler",
+  it = "Più giocatori",
+  pt = "Mais jogadores",
+  ja = "選手をもっと",
+  zh_hans = "更多球员",
+  zh_hant = "更多球員",
+}
+footer = { en = "Next", es = "Siguiente", fr = "Ensuite", de = "Als Nächstes", it = "Prossimamente", pt = "Em seguida", ja = "次の予定", zh_hans = "下一步", zh_hant = "下一步" }
+body = {
+  en = "Many new players from the whole series\\nto sign and play with.\\n\\nIt comes after the ones above.",
+  es = "Muchos jugadores nuevos de toda la saga\\npara ficharlos y jugar con ellos.\\n\\nLlegará después de lo de arriba.",
+  fr = "Beaucoup de nouveaux joueurs de toute la série\\nà recruter et à faire jouer.\\n\\nÇa arrive après ce qui est au-dessus.",
+  de = "Viele neue Spieler aus der ganzen Reihe\\nzum Holen und Spielen.\\n\\nKommt nach den Punkten darüber.",
+  it = "Tanti nuovi giocatori di tutta la serie\\nda ingaggiare e far giocare.\\n\\nArriverà dopo quelli sopra.",
+  pt = "Muitos jogadores novos de toda a série\\npara contratar e jogar.\\n\\nVem depois dos itens acima.",
+  ja = "シリーズ全体から新しい選手がたくさん。\\nスカウトして一緒にプレーしよう。\\n\\n上の項目のあとに登場します。",
+  zh_hans = "来自整个系列的大量新球员，\\n可以签下并一起比赛。\\n\\n会在上面几项之后推出。",
+  zh_hant = "來自整個系列的大量新球員，\\n可以簽下並一起比賽。\\n\\n會在上面幾項之後推出。",
+}

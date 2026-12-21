@@ -209,12 +209,12 @@ doc = "one more person on a menu scene, facing the root menu's team photo, while
 scene = { type = "name", required = true, doc = "the scene" }
 of_mod = { type = "string", default = "", doc = "the mod whose scene this face-off joins (its mod id); empty = a scene of this mod" }
 shot = { type = "string", default = "", doc = "the [[VRFW.MenuSceneShot]] the camera moves to when the face-off starts (it goes back to the root menu's shot when it ends); empty = the camera stays" }
-x = { type = "number", required = true, doc = "where the person stands (metres)" }
+x = { type = "number", doc = "where the person stands (metres); x, z, rot, clip and pack all absent = a face-off with nobody in it, only the camera's move to `shot` and back" }
 y = { type = "number", default = 0.0, doc = "the floor he stands on (metres)" }
-z = { type = "number", required = true, doc = "his depth (metres)" }
-rot = { type = "number", min = -360, max = 360, required = true, doc = "his facing, degrees (0 = +z, the photo's own facing)" }
-clip = { type = "string", required = true, doc = "his clip, in pack (every body must hold it there: p010 VS画面ポーズ1L)" }
-pack = { type = "string", required = true, doc = "the motion pack of clip (p010: every body has it)" }
+z = { type = "number", doc = "his depth (metres)" }
+rot = { type = "number", min = -360, max = 360, doc = "his facing, degrees (0 = +z, the photo's own facing)" }
+clip = { type = "string", doc = "his clip, in pack (every body must hold it there: p010 VS画面ポーズ1L)" }
+pack = { type = "string", doc = "the motion pack of clip (p010: every body has it)" }
 
 [add.entry.MenuSceneDuel.id]
 type = "name"

@@ -1207,9 +1207,7 @@ help = {
 }
 
 # The editor forms of Football.
-[[VRFW.EditorShape]]
-id = "settings"
-for = "config"
+# more fields of the "settings" shape above
 [[VRFW.EditorShape.field]]
 key = "skill_duel"
 type = "table"
@@ -1412,9 +1410,7 @@ help = {
 }
 
 # The editor forms of the Goalkeeper Barrier (Features/KeeperRecovery, [config.goalkeeper_barrier]).
-[[VRFW.EditorShape]]
-id = "settings"
-for = "config"
+# more fields of the "settings" shape above
 [[VRFW.EditorShape.field]]
 key = "goalkeeper_barrier"
 type = "table"
@@ -1901,8 +1897,8 @@ label = {
   it = "Costo in tensione",
   pt = "Custo de tensão",
   ja = "テンション消費",
-  zh_hans = "气势消耗",
-  zh_hant = "氣勢消耗",
+  zh_hans = "士气消耗",
+  zh_hant = "士氣消耗",
 }
 help = {
   en = "The technique's cost is multiplied by this (0.70 = 30 % less).",
@@ -1917,9 +1913,7 @@ help = {
 }
 
 # The editor forms of Furor.
-[[VRFW.EditorShape]]
-id = "settings"
-for = "config"
+# more fields of the "settings" shape above
 [[VRFW.EditorShape.field]]
 key = "furor_banner"
 type = "table"
@@ -1972,9 +1966,7 @@ help = {
 }
 
 # Legendary AI (Features/MatchAi/): its shoot zone settings.
-[[VRFW.EditorShape]]
-id = "settings"
-for = "config"
+# more fields of the "settings" shape above
 [[VRFW.EditorShape.field]]
 key = "legendary_shoot_zone"
 type = "table"
@@ -2026,7 +2018,7 @@ help = {
   zh_hant = "乘以你的射門區（禁區）的寬度和深度；電腦保持遊戲原值（0.5到3）。",
 }
 
-# The player panel of a VRD team (team studio): what each member's rival training works on.
+# The player panel of a team (team studio): each member's rival training, split by hand (docs/framework/training.md).
 [[VRFW.EditorShape]]
 id = "team_member_training"
 for = "member"
@@ -2043,29 +2035,29 @@ label = {
   zh_hant = "對手的訓練",
 }
 help = {
-  en = "When he plays as a trained rival, his free points go to these stats, first to last. Empty: his position's.",
-  es = "Cuando juega como rival entrenado, sus puntos libres van a estas estadísticas, de la primera a la última. Vacío: las de su posición.",
-  fr = "Quand il joue en adversaire entraîné, ses points libres vont à ces statistiques, de la première à la dernière. Vide : celles de son poste.",
-  de = "Spielt er als trainierter Gegner, gehen seine freien Punkte in diese Werte, vom ersten bis zum letzten. Leer: die seiner Position.",
-  it = "Quando gioca da avversario allenato, i suoi punti liberi vanno a queste statistiche, dalla prima all'ultima. Vuoto: quelle del suo ruolo.",
-  pt = "Quando joga como adversário treinado, seus pontos livres vão para estes atributos, do primeiro ao último. Vazio: os da posição dele.",
-  ja = "トレーニング済みの対戦相手としてプレーするとき、自由ポイントをこの順にこれらの能力値へ振ります。空欄：ポジションの設定。",
-  zh_hans = "作为受训对手出场时，他的自由点数按顺序分配到这些能力值。留空：按其位置的设置。",
-  zh_hant = "作為受訓對手出場時，他的自由點數按順序分配到這些能力值。留空：按其位置的設定。",
+  en = "His training when he plays as a rival, split by hand like your own players' training (the same rules), or none: on trained difficulties the CPU spreads his free points by his position.",
+  es = "Su entrenamiento cuando juega como rival, repartido a mano como el de tus jugadores (las mismas reglas), o ninguno: en las dificultades entrenadas la CPU reparte sus puntos libres por su posición.",
+  fr = "Son entraînement quand il joue en adversaire, réparti à la main comme celui de tes joueurs (les mêmes règles), ou aucun : aux difficultés entraînées, le CPU répartit ses points libres selon son poste.",
+  de = "Sein Training als Gegner, von Hand verteilt wie das deiner Spieler (dieselben Regeln), oder keins: auf trainierten Schwierigkeiten verteilt die CPU seine freien Punkte nach seiner Position.",
+  it = "Il suo allenamento quando gioca da avversario, ripartito a mano come quello dei tuoi giocatori (le stesse regole), o nessuno: nelle difficoltà allenate la CPU ripartisce i suoi punti liberi secondo il ruolo.",
+  pt = "O treino dele quando joga como adversário, repartido à mão como o dos teus jogadores (as mesmas regras), ou nenhum: nas dificuldades treinadas a CPU reparte os pontos livres pela posição dele.",
+  ja = "対戦相手としてプレーするときのトレーニング。あなたの選手と同じルールで手動で振り分けるか、なし（トレーニング済みの難易度ではCPUがポジションに応じて自由ポイントを振ります）。",
+  zh_hans = "他作为对手出场时的训练：像你的球员一样手动分配（相同规则），或不设：在受训难度中由电脑按其位置分配自由点数。",
+  zh_hant = "他作為對手出場時的訓練：像你的球員一樣手動分配（相同規則），或不設：在受訓難度中由電腦按其位置分配自由點數。",
 }
 [[VRFW.EditorShape.field]]
 key = "training"
-type = "list"
-of = "stat"
-values = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility", "luck"]
+type = "training"
+rules = "training"
+cpu = "rival_training"
 label = {
-  en = "Stats",
-  es = "Estadísticas",
-  fr = "Statistiques",
-  de = "Werte",
-  it = "Statistiche",
-  pt = "Atributos",
-  ja = "能力値",
-  zh_hans = "能力值",
-  zh_hant = "能力值",
+  en = "Training",
+  es = "Entrenamiento",
+  fr = "Entraînement",
+  de = "Training",
+  it = "Allenamento",
+  pt = "Treino",
+  ja = "トレーニング",
+  zh_hans = "训练",
+  zh_hant = "訓練",
 }

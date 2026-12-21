@@ -15,7 +15,7 @@ local Squads = VRFW.squads
 local SQUAD_LAYOUT = Squads.layout()
 local TEAM_SIZE, MEMBERS = SQUAD_LAYOUT.team_size, SQUAD_LAYOUT.member_count
 local MEMBER_LIST, MEMBER_STRIDE = SQUAD_LAYOUT.members, SQUAD_LAYOUT.member_size
-local TEAM_FIELDS_FROM, TEAM_FIELDS_TO, COUNTERS, TEAMS = 0x250, 0x2C8, 0x2C8, 3
+local TEAM_FIELDS_FROM, TEAM_FIELDS_TO, TEAMS = 0x250, 0x2C8, 3
 local PLAY_MODE, PLAY_MODE_STORY = VRFW.game.field("Game.PlayMode"), 2
 local REC_TEAM_FLAG = 0x1EC
 local MEMBER_POSITION, STARTERS, PLAYER_POSITIONS, MATCH_STARTERS = 0xE, 5, 16, 11
@@ -83,23 +83,6 @@ local function team_flag(h)
   local ok, r = pcall(VRFW.character.record, h)
   if not ok or type(r) ~= "table" or not r.addr then return nil end
   return read_memory("u16", r.addr + REC_TEAM_FLAG)
-end
-
-local function recount(addr, t)
-  local c = addr + t * TEAM_SIZE + COUNTERS
-  local n = { [0] = 0, 0, 0, 0, 0 }
-  for k = 0, MEMBERS - 1 do
-    local m = addr + member_off(t, k)
-    if (read_memory("u32", m) or 0) ~= 0 then
-      n[0] = n[0] + 1
-      local pos = read_memory("u8", m + 0xE) or 0
-      local s
-      if pos == 0x13 then s = 2 elseif pos >= 0x10 and pos <= 0x12 then s = 3 elseif pos >= 0x14 and pos <= 0x1C then s = 4 else s = 1 end
-      n[s] = n[s] + 1
-    end
-  end
-  for i = 0, 4 do write_memory("u8", c + i, band(n[i], 0xFF)) end
-  write_memory("u8", c + 7, t)
 end
 
 local function recount_team_info(team_addr)
@@ -433,7 +416,6 @@ function Friendlies.Mirror(set, formation)
   end
   local changes = #removed + #added + moved
   if changes > 0 then
-    recount(addr, 1)
     recount_team_info(addr + TEAM_SIZE)
   end
   if first and mark_mirrored(f, b, set) then pt_write(f) end
@@ -464,8 +446,6 @@ local function swap_apply(l)
     write_memory("u32", a + o, ys[o])
     write_memory("u32", b + o, xs[o])
   end
-  recount(addr, 0)
-  recount(addr, 1)
   recount_team_info(addr)
   recount_team_info(addr + TEAM_SIZE)
   return true

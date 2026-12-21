@@ -184,19 +184,29 @@ function VictoryRoadDeluxe.player_page_part_dots(E)
     end
   end
 
-  -- The shown player changed: the sprite hashes of his tag icons (empty = none). VRFW.host.command returns the
-  -- command's own results (no pcall status first): the count, then per tag its text key and its icon sprite name.
-  function G.type_tag_fill(hdl)
-    local icons = {}
+  -- The archetype tags of player hdl in declared order (the first = his type): {{key = text key, sprite = icon sprite name}},
+  -- "" = none. VRFW.host.command returns the command's own results (no pcall status first): the count, then per tag
+  -- its text key and its icon sprite name. The type tag below and the own passive card's trait tab
+  -- (101_player_page_part_own_passive_traits.lua) both read them here.
+  function G.character_tags(hdl)
+    local tags = {}
     if type(hdl) == "number" and hdl ~= 0 then
       local r = table.pack(VRFW.host.command(G.CMD_TAGS, hdl))
       if type(r[1]) == "number" then
         for k = 1, r[1] do
-          local sprite = r[1 + 2 * k]
-          if type(sprite) == "string" and sprite ~= "" and #icons < G.TT_BOX.max then
-            icons[#icons + 1] = VRFW.crc32(sprite)
-          end
+          tags[k] = {key = type(r[2 * k]) == "string" and r[2 * k] or "", sprite = type(r[1 + 2 * k]) == "string" and r[1 + 2 * k] or ""}
         end
+      end
+    end
+    return tags
+  end
+
+  -- The shown player changed: the sprite hashes of his tag icons (empty = none).
+  function G.type_tag_fill(hdl)
+    local icons = {}
+    for _, tag in ipairs(G.character_tags(hdl)) do
+      if tag.sprite ~= "" and #icons < G.TT_BOX.max then
+        icons[#icons + 1] = VRFW.crc32(tag.sprite)
       end
     end
     local key = table.concat(icons, ",")

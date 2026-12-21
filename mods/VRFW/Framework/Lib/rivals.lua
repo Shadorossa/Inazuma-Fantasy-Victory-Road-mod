@@ -152,20 +152,19 @@ local function read_rules()
     local by_name = {}
     for _, r in ipairs(records("Rule")) do
       local where = source .. " rule " .. tostring(r.id)
-      local diff, diffs = ME.difficulty(r.difficulty), nil
+      local diffs = { ME.difficulty(r.difficulty) }
       for _, v in ipairs(type(r.difficulties) == "table" and r.difficulties or {}) do
         local n = ME.difficulty(v)
         if n then
-          diffs = diffs or {}
-          diffs[n] = true
+          diffs[#diffs + 1] = n
         else
           warn(where .. ": unknown difficulty " .. tostring(v) .. " (skipped)")
         end
       end
-      if not diff and not diffs then
+      if #diffs == 0 then
         warn(where .. ": unknown difficulty " .. tostring(r.difficulty) .. " (rule off)")
       else
-        local rule = { name = tostring(r.id), source = source, live = live, difficulty = diff, difficulties = diffs,
+        local rule = { name = tostring(r.id), source = source, live = live, difficulties = diffs,
           play_mode = tonumber(r.play_mode), side = r.side or "rival", games = games_of(r.games), players = {}, sets = {},
           set_count = math.max(0, math.floor(tonumber(r.set_passives) or 0)),
           team_focus = tonumber(r.team_focus) or 0, keep_special = r.keep_special == true }
@@ -231,20 +230,12 @@ end
 --- Advanced: Builds (or reads from the start cache) the rules; a script calls it at load so a match call stays short.
 M.prepare = load
 
---- Advanced: the rule of a match: game rules first, then difficulty rules; the mod loaded last wins
-function M.rule(game, diff, mode, side)
-  local rules = load()
-  local best, best_rank = nil, -1
-  for _, r in ipairs(rules) do
-    if VRFW.mod_is_on_now(r.live or r.source) and (r.difficulty == diff or (r.difficulties and r.difficulties[diff])) and (r.play_mode == nil or r.play_mode == mode) and r.side == (side or "rival") then
-      local rank = -1
-      if r.games then
-        if r.games[Id.unsigned(game or 0)] then rank = 1 end
-      else
-        rank = 0
-      end
-      if rank >= 0 and rank >= best_rank then best, best_rank = r, rank end
-    end
+--- Advanced: the rule of a match: game rules first, then difficulty rules; the mod loaded last wins. `team`: the match's
+--- rival team, whose file may choose whose rules it takes (`rival_passives`); nil = the match's own rule.
+function M.rule(game, diff, mode, side, team)
+  local rules, best = load(), nil
+  for _, i in ipairs((VRFW.match_rules(rules, Id.unsigned(game or 0), diff, mode, "rival_passives", team))) do
+    if rules[i].side == (side or "rival") then best = rules[i] end
   end
   return best
 end

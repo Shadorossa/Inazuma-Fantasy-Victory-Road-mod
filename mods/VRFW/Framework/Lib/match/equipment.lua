@@ -40,11 +40,11 @@ local function read_rules()
     local m = (VRFW.declarations.records(schema, f, "Match") or {})[1]
     if type(m) == "table" then
       local diff = tonumber(m.difficulty) or numbers[tostring(m.difficulty)]
-      local rule = { play_mode = tonumber(m.play_mode), difficulty = diff, extra = {}, side = m.side, games = {} }
+      local rule = { live = tostring(f.live or f.mod), play_mode = tonumber(m.play_mode), difficulties = { diff }, side = m.side, games = {} }
       for _, v in ipairs(type(m.extra_difficulties) == "table" and m.extra_difficulties or {}) do
         local n = tonumber(v) or numbers[tostring(v)]
         if n then
-          rule.extra[#rule.extra + 1] = n
+          rule.difficulties[#rule.difficulties + 1] = n
         else
           warn(tostring(f.mod) .. ": unknown extra difficulty " .. tostring(v) .. " (left out)")
         end
@@ -118,14 +118,19 @@ function M.match_of(info)
   return Id.unsigned(game), diff, play_mode()
 end
 
--- Does rule `r` also hold for difficulty `diff` (its extra_difficulties)?
-local function has_extra(r, diff)
-  for _, d in ipairs(r.extra or {}) do
-    if d == diff then
-      return true
+-- the players `rule` dresses in game `game`; when the rival team asks for the rule in a game it does not name, those of
+-- every game it names, in the order of their ids: the first one that dresses a card wins.
+local function dressed(rule, game)
+  if rule.games[game] then return rule.games[game] end
+  local ids, out, seen = {}, {}, {}
+  for id in pairs(rule.games) do ids[#ids + 1] = id end
+  table.sort(ids)
+  for _, id in ipairs(ids) do
+    for _, p in ipairs(rule.games[id]) do
+      if not seen[p.card] then out[#out + 1], seen[p.card] = p, true end
     end
   end
-  return false
+  return out
 end
 
 --- Advanced: The equipment rule answer for match info `info`; nil when none.
@@ -137,20 +142,19 @@ function M.for_match_info(info)
   local key = string.format("%d:%d:%s", game, diff, tostring(mode))
   if LAST and LAST.key == key then return LAST.answer end
   local answer = nil
-  for _, r in ipairs(rules) do
-    if (r.difficulty == diff or has_extra(r, diff)) and (r.play_mode == nil or r.play_mode == mode) and r.side == "rival" then
-      local list = r.games[game]
-      if list then
-        answer = answer or {}
-        for _, p in ipairs(list) do
-          local card = Id.unsigned(p.card)
-          local slots = { 0, 0, 0, 0 }
-          for k = 1, 4 do
-            local it = (p.items or {})[k]
-            if it ~= nil and it ~= "" then slots[k] = item_id(it) end
-          end
-          if card ~= 0 then answer[card] = slots end
+  local team = VRFW.table_files.team(game, diff)
+  for _, i in ipairs((VRFW.match_rules(rules, game, diff, mode, "rival_equipment", Id.unsigned(team or 0)))) do
+    local r = rules[i]
+    if r.side == "rival" then
+      answer = answer or {}
+      for _, p in ipairs(dressed(r, game)) do
+        local card = Id.unsigned(p.card)
+        local slots = { 0, 0, 0, 0 }
+        for k = 1, 4 do
+          local it = (p.items or {})[k]
+          if it ~= nil and it ~= "" then slots[k] = item_id(it) end
         end
+        if card ~= 0 then answer[card] = slots end
       end
     end
   end

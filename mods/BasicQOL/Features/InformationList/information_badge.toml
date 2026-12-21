@@ -1,0 +1,21 @@
+type = "VRFW.Menu"
+# «Información» list (owner 2026-12-19): the star badge on each banner's top left (gift, «Gran actualización» car, ...) at
+# 65 % of its size, so it covers less of the picture, centred a little up and left of where it was, on the card's corner.
+# Card layout info01_03 (origin = the card's centre, y up): plate body x -310..310, y -96..96; retail badge quad
+# top left (-400, 110) 184 x 144 (centre (-308, 38)), its icon (-355, 76) 100 x 80 (centre 3 right, 2 down of the
+# badge's). The title card of the title screen is a copy of this layout with its own size (TitleFooter/title_info_card.toml).
+# Change the size here: `scale` = retail size x the factor, `translate` = centre - half the size (x), + half (y).
+
+# the badge: 120 x 94, centre (-322, 80)
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/info01_03/info01_03.g4pkm"
+joint = "_info_banner_badge01"
+translate = [-382.0, 127.0, 0.0]
+scale = [120.0, 94.0, 1.0]
+
+# its icon: 65 x 52, centre (-319.5, 78.7) (the retail 3 right / 2 down at 65 %)
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/info01_03/info01_03.g4pkm"
+joint = "_info_banner_icon01_pre"
+translate = [-352.0, 104.7, 0.0]
+scale = [65.0, 52.0, 1.0]

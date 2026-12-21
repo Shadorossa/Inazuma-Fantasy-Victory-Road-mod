@@ -17,11 +17,12 @@ local STATE = -1           -- the soccer state at the last tick
 
 local EPS = 1e-6
 -- The HUDs' menu feed of each momentum (VRFW.feed:VRFW.team_momentum.<key>): per side (own, rival) its gauge share in
--- steps of 1 / FEED_STEPS, phase and full (1 / 0); no numbers while it is off or no team is known. A HUD draws from it
+-- steps of 1 / FEED_STEPS, phase, full (1 / 0) and trend (-1 went down, 1 went up, 0 stayed in the last step, whatever
+-- moved it, a slow fill or drain whose share stays inside one feed step included); no numbers while it is off or no team is known. A HUD draws from it
 -- instead of asking CMND_VRFW_TEAM_MOMENTUM each frame; it is sent only when it changed.
 local FEED_PREFIX = "VRFW.team_momentum."
 local FEED_STEPS = 256
-local FEED_FIELDS = 3
+local FEED_FIELDS = 4
 local SIDE_ORDER = { [0] = { 0, 1 }, [1] = { 1, 0 } }   -- user team -> teams in feed order (own, rival)
 
 local function load_declarations()
@@ -44,7 +45,7 @@ local function load_declarations()
           key = d.key, resource = d.v.resource, option = d.v.option, fill = d.v.fill_per_s, behind = d.v.behind_per_s,
           live = live, play = play, drain_only_in_play = d.v.drain_only_in_play == true, levels = math.floor(d.v.levels), start_at = d.v.start_at, phase_seconds = d.v.phase_seconds,
           gains_in_phase = d.v.gains_in_phase, gain_count = 0, flags = {}, pending = { [0] = 0, [1] = 0 },
-          team = { [0] = { cur = 0, max = 0, phase = false, level = 0, full = false }, [1] = { cur = 0, max = 0, phase = false, level = 0, full = false } },
+          team = { [0] = { cur = 0, max = 0, phase = false, level = 0, full = false, trend = 0 }, [1] = { cur = 0, max = 0, phase = false, level = 0, full = false, trend = 0 } },
           option_at = -1e18, option_on = true, was_on = nil,
           start_action = d.v.start_action or "", refused = nil,
         }
@@ -197,7 +198,7 @@ local function reset_match(why)
     m.pending = { [0] = 0, [1] = 0 }
     for team = 0, 1 do
       local t = m.team[team]
-      t.cur, t.max, t.phase, t.level, t.full = 0, 0, false, 0, false
+      t.cur, t.max, t.phase, t.level, t.full, t.trend = 0, 0, false, 0, false, 0
     end
     m.refused, m.stepped = nil, true
     m.live_s, m.drain_s, m.since_s = 0, 0, 0
@@ -253,7 +254,10 @@ flush = function(m)
       end
     end
     local v = gauge_get(m, team)
-    if v then t.cur, t.max = v.cur, v.max end
+    if v then
+      t.trend = v.cur < t.cur - EPS and -1 or (v.cur > t.cur + EPS and 1 or 0)
+      t.cur, t.max = v.cur, v.max
+    end
     local side = side_of(team)
     if t.phase and t.cur <= EPS then end_phase(m, team, "empty") end
     local full = (not t.phase) and t.max > 0 and t.cur >= m.start_at * t.max - EPS
@@ -286,6 +290,7 @@ local function publish(m, on)
       feed[n + 1] = math.floor(ratio * FEED_STEPS + 0.5) / FEED_STEPS
       feed[n + 2] = t.phase and 1 or 0
       feed[n + 3] = t.full and 1 or 0
+      feed[n + 4] = t.trend
       n = n + FEED_FIELDS
     end
   end

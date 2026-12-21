@@ -136,8 +136,9 @@ local Id = setmetatable({}, {
 })
 
 -- The names this HUD draws with: its layers and sprites (Features/MatchResources/Menus/points_hud.toml, Features/MatchResources/Images/victoryroaddeluxe_points_hud) and retail ones.
+-- `atlas`: the HUD's atlas for every language (fills, gloss, sprint); each look's tag names its own atlas (`tag_atlas`).
 local Names = {
-  atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx",
+  atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx",
   balloon = "soccer02_22_chara_face_balloon",
   dash_ring = "soccer00_13_dash_recast_meter",
   gloss = "victoryroaddeluxe_points_gloss_%02d",
@@ -159,7 +160,7 @@ Frame.top = Frame.centre_y + Frame.height / 2
 local Thin = {width = 56, height = 9, stack_pitch = 11}
 local Layout = {face_scale = 0.82, face_radius = 56, face_tail = 112, gap = 4, tag_gap = 2, shine_frames = 40, shine_pause = 25, shine_alpha = 1, shine_min = 0.03, shine_multiplier = 1.0001, gloss_frames = 48, gloss_start = -0.1, gloss_end = 1.1, sprint_min = 0.004, rate_step = 0.0005}
 local Duel = {bar_width = 300, bar_height = 20, gap = 140, y = 430, tag_gap = 2}
-local Looks = {pe = {tag = "victoryroaddeluxe_points_pe_tag01", tag_aspect = 2.0}, peg = {fill = "victoryroaddeluxe_points_peg_fill01", tag = "victoryroaddeluxe_points_peg_tag01", tag_aspect = 2.4285714}, sp = {fill = "victoryroaddeluxe_points_sp_fill01", tag = "victoryroaddeluxe_points_sp_tag01", tag_aspect = 2.4285714}}
+local Looks = {pe = {tag = "victoryroaddeluxe_points_pe_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx", tag_aspect = 2.0}, peg = {fill = "victoryroaddeluxe_points_peg_fill01", tag = "victoryroaddeluxe_points_peg_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx", tag_aspect = 2.4285714}, sp = {fill = "victoryroaddeluxe_points_sp_fill01", tag = "victoryroaddeluxe_points_sp_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", tag_aspect = 2.4285714}}
 local SprintSprites = { fresh = "victoryroaddeluxe_points_pe_sprint_fill01", winded = "victoryroaddeluxe_points_pe_sprint_winded01" }
 
 -- Creates the drawing state of one bar from its layer names. The layer ids (bar.fill, bar.shine, bar.tag, bar.sprint) are
@@ -225,9 +226,9 @@ local function set_rate(layer, rate, value)
   VRFW.host.menu_command(VRFW.commands.GROUP_RATE, layer, Id[rate], 0, value, 0, true)
 end
 
--- Draws a sprite of the mod atlas on the mesh texture slot of a layer.
-local function swap_sprite(layer, sprite, slot)
-  VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, Id[Names.atlas], Id[sprite], Id[slot], 0, 0)
+-- Draws a sprite of a mod atlas on the mesh texture slot of a layer.
+local function swap_sprite(layer, atlas, sprite, slot)
+  VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, Id[atlas], Id[sprite], Id[slot], 0, 0)
 end
 
 -- Hides one mesh of a layer.
@@ -348,7 +349,7 @@ local function draw_tag(bar, look, x, y, scale_x, scale_y, gap)
   end
   if bar.tag_look ~= look then
     bar.tag_look = look
-    swap_sprite(bar.tag, look.tag, Names.slot_frame)
+    swap_sprite(bar.tag, look.tag_atlas, look.tag, Names.slot_frame)
   end
   local height = Frame.visible_height * scale_y
   local width = look.tag_aspect * height
@@ -377,7 +378,7 @@ local function draw_shine(bar, rate, x, y, scale_x, scale_y, glossy)
   end
   if bar.shine_sprite ~= frame then
     bar.shine_sprite = frame
-    swap_sprite(bar.shine, string.format(Names.gloss, frame), Names.slot_fill)
+    swap_sprite(bar.shine, Names.atlas, string.format(Names.gloss, frame), Names.slot_fill)
   end
   if bar.shine_rate == nil or math.abs(bar.shine_rate - rate) > Layout.rate_step then
     bar.shine_rate = rate
@@ -396,7 +397,7 @@ local function draw_bar(bar, look, rate, x, y, scale_x, scale_y, tag_gap, glossy
   end
   if look.fill ~= nil and bar.fill_look ~= look then
     bar.fill_look = look
-    swap_sprite(bar.fill, look.fill, Names.slot_fill)
+    swap_sprite(bar.fill, Names.atlas, look.fill, Names.slot_fill)
   end
   place(bar, bar.fill, x, y, scale_x, scale_y)
   if bar.rate == nil or math.abs(bar.rate - rate) > Layout.rate_step or math.abs(bar.trail - trail) > Layout.rate_step then
@@ -425,7 +426,7 @@ local function draw_sprint(bar, sprint, winded, x, y, scale_x, scale_y)
   local sprite = winded and SprintSprites.winded or SprintSprites.fresh
   if bar.sprint_sprite ~= sprite then
     bar.sprint_sprite = sprite
-    swap_sprite(bar.sprint, sprite, Names.slot_frame)
+    swap_sprite(bar.sprint, Names.atlas, sprite, Names.slot_frame)
   end
   local segment_x = Frame.fill_width * sprint * scale_x / Frame.width
   local segment_y = Frame.fill_height * scale_y / Frame.height

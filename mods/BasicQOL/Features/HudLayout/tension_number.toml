@@ -55,7 +55,7 @@ scale = [0.0, 0.0, 1.0]
 [[VRFW.MenuObject]]
 name = "basicqol_tension_number"
 from = "soccer08_04_kizuna_power"
-remove_block = ["CMenuNumRoll"]
+remove_block = ["CMenuNumRoll", "MenuAnchorComponent"]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm" } },
     { parameter = "MenuNumberSettingName", match = { 1 = "num_kizuna01" }, values = { 1 = "basicqol_num_tension01" } },
@@ -66,7 +66,7 @@ set = [
 [[VRFW.MenuObject]]
 name = "basicqol_tension_number_enemy"
 from = "soccer08_04_kizuna_power_enemy"
-remove_block = ["CMenuNumRoll"]
+remove_block = ["CMenuNumRoll", "MenuAnchorComponent"]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm" } },
     { parameter = "MenuNumberSettingName", match = { 1 = "num_kizuna01" }, values = { 1 = "basicqol_num_tension01" } },
@@ -76,7 +76,11 @@ set = [
 
 # The copies drop the plate's number roll (the graft writes each new value at once) and name their number
 # basicqol_num_tension01 (its own row of menu_graphic_number_config.toml: the bar's colours; its list, dummy mesh and
-# largest value rows).
+# largest value rows). They also drop the plate's screen anchor (MenuAnchorComponent: point 17 own, 20 rival, horizontal rate
+# 0.35, which pushes the plate outward on a screen wider than 16:9): a hung piece is placed by its parent's joint, which
+# already carries that anchoring, as the game's own hung pieces (soccer00_51_team_buff_icon on its attach locator) have
+# no anchor of their own. With the copied anchor the engine applied the widening a second time to the box, so on 21:9
+# and 32:9 it left the plate's row while on 16:9 (no widening) it sat right (owner 2026-12-18, 21:9 screenshot).
 
 # Each copy hangs on its kizuna plate's _pos_offset01 (a locator, scale 1; docs/internal/types/menu.md «attach»).
 [[VRFW.MenuPatch]]

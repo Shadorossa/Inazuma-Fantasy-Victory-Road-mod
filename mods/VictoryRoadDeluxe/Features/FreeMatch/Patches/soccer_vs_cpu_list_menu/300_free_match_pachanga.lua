@@ -21,6 +21,8 @@ if VRFW.host ~= nil then
     MENU = VRFW.ids.crc32("soccer_vs_cpu_list_menu"),
     CARD_ICON = VRFW.ids.crc32("team00_01_chara_card_for_soccer"),       -- the team panel's player icons, one instance per roster slot
     CARD_BLANK = VRFW.ids.crc32("team00_01_p1_chara_card_blank"),      -- the team panel's empty places, one instance per roster slot
+    CARD_LEADER = VRFW.ids.crc32("team00_01_chara_card_for_leader"),          -- the coach card
+    CARD_LEADER_BLANK = VRFW.ids.crc32("team00_01_p1_chara_card_blank_for_leader"),  -- the coach's empty place
     GUIDE_LINE = VRFW.ids.crc32("mainmenu90_05_content_guide_line01"),
     GUIDE_TEXT = VRFW.ids.crc32("_text_guide01"),
     TEAM_INFO = VRFW.team.TEAM_INFO,       -- (team, field) -> has, value
@@ -46,6 +48,8 @@ if VRFW.host ~= nil then
   P.panel = nil          -- the arguments (team, game) of the team panel's last UpdateFormation
   P.fives = {}           -- free match team -> its five-a-side team, false when it has none (read once per list open)
   P.five_view = false    -- true while the team panel draws on the 5-a-side pitch (a new list opens in the 11 view)
+  P.wait = nil           -- {layer, phase}: the pitch whose "close" or "open" end the panel's change of view waits for
+  P.no_five = false      -- true once this menu refused the 5-a-side drawing (the panel keeps the 11 view)
   P.mode_cache = nil     -- "match" or "pachanga" (read once per list open)
   P.class_open = false   -- true while the class menu is over the list
   P.levelled = P.levelled or {}   -- five-a-side teams CMND_VRFW_TEAM_LEVEL re-levelled for a pachanga (their offsets go back at the next list open)
@@ -136,6 +140,7 @@ if VRFW.host ~= nil then
     local ok, changed = VRFW.formation.five_a_side_view(five)
     if not ok then
       log("team panel view not switched", tostring(five), tostring(changed))
+      if five then P.no_five = true end
       return false
     end
     local was = P.five_view
@@ -159,9 +164,50 @@ if VRFW.host ~= nil then
     end
   end
 
-  -- the team panel drawn again by the retail UpdateFormation (forced past its cache)
+  -- the team panel drawn again by the retail UpdateFormation (forced past its cache; no team = the empty panel)
   local function redraw_panel()
-    if P.panel ~= nil and type(UpdateFormation) == "function" then pcall(UpdateFormation, P.panel[1], P.panel[2], true) end
+    if type(UpdateFormation) ~= "function" then return end
+    local team, game = 0, 0
+    if P.panel ~= nil then team, game = P.panel[1], P.panel[2] end
+    pcall(UpdateFormation, team, game, true)
+  end
+
+  -- true when the panel should draw the 5-a-side view: Pachanga mode and the focused team has a five
+  local function wants_five()
+    return not P.no_five and P.panel ~= nil and P.mode() == "pachanga" and P.five(P.panel[1]) ~= nil
+  end
+
+  -- every card, empty place and coach card of the panel hidden (the BasicQOL pieces on them follow their visibility)
+  local function hide_cards()
+    for _, layer in ipairs({K.CARD_ICON, K.CARD_BLANK, K.CARD_LEADER, K.CARD_LEADER_BLANK}) do
+      for slot = 0, VRFW.host.layers.count(layer) - 1 do
+        funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, layer, slot, false)
+      end
+    end
+  end
+
+  -- A change of view goes out and in with the pitches' own motions, one pitch at a time (both attach the same cards):
+  -- the cards hide, the shown pitch closes; at its close end the INCLUDE switches view and the other pitch opens; at its
+  -- open end the retail UpdateFormation places the cards on it. Switching both pitches in one frame left the cards on
+  -- the closing pitch's locators during its close motion, piled under the field (owner, 2026-12-20).
+  local switch_view
+
+  local function pitch_closed()
+    P.wait = nil
+    if not (wants_five() and panel_view(true)) then panel_view(false) end
+    local pitch = VRFW.formation.pitch(P.five_view and "five" or "eleven")
+    P.wait = {layer = pitch, phase = "open"}
+    show_pitch(P.five_view)
+  end
+
+  function switch_view()
+    if P.wait ~= nil then return end
+    if wants_five() == P.five_view then return redraw_panel() end
+    hide_cards()
+    local pitch = VRFW.formation.pitch(P.five_view and "five" or "eleven")
+    if not VRFW.host.layers.open(pitch, 0) then return pitch_closed() end
+    P.wait = {layer = pitch, phase = "close"}
+    set_pitch_open(pitch, false)
   end
 
   -- the help line under the list: the pachanga hint in Pachanga mode, the retail line in Match mode
@@ -195,7 +241,7 @@ if VRFW.host ~= nil then
     if s ~= nil then s.set(MODE_KEY, mode, true) end
     VRFW.host.command(VRFW.commands.SND_PLAY_SE, K.SE_OK)
     redraw_rows()
-    redraw_panel()
+    switch_view()
     draw_hint()
     draw_guide()
     log("mode", mode)
@@ -317,6 +363,7 @@ if VRFW.host ~= nil then
     for five in pairs(P.levelled) do VRFW.host.command(K.TEAM_LEVEL_RESTORE, five) end
     P.levelled = {}
     P.rows, P.won, P.mode_cache, P.class_open, P.panel, P.fives, P.five_view = {}, {}, nil, false, nil, {}, false
+    P.wait, P.no_five = nil, false
   end})
 
   VRFW.host.on(STEM, "OnFunction", {id = "VictoryRoadDeluxe.free_match_pachanga.key", phase = "around",
@@ -340,19 +387,36 @@ if VRFW.host ~= nil then
     end})
 
   -- In Pachanga mode the panel draws the focused team's five on the 5-a-side pitch; in Match mode the retail panel.
+  -- A team that needs the other view starts the change of view (switch_view), whose end draws the team.
   VRFW.host.on(STEM, "UpdateFormation", {id = "VictoryRoadDeluxe.free_match_pachanga.panel", phase = "around",
     after = {"menu_engine.free_match_difficulty"},
     fn = function(nxt, a1, a2, a3, ...)
-      if a1 == nil or a1 == 0 then return nxt(a1, a2, a3, ...) end
-      P.panel = {a1, a2}
-      local five = P.mode() == "pachanga" and P.five(a1) or nil
-      if five == nil or not panel_view(true) then
+      P.panel = (a1 ~= nil and a1 ~= 0) and {a1, a2} or nil
+      if P.wait ~= nil then return end
+      local five = wants_five()
+      if five ~= P.five_view or (five and not panel_view(true)) then return switch_view() end
+      if not five then
         panel_view(false)
         return nxt(a1, a2, a3, ...)
       end
-      local r = table.pack(nxt(five, a2, true, ...))
-      hide_past(five)
+      local team = P.five(a1)
+      local r = table.pack(nxt(team, a2, true, ...))
+      hide_past(team)
       return table.unpack(r, 1, r.n)
+    end})
+
+  -- the change of view goes on at the end of the waited pitch's close, then of its open
+  VRFW.host.on(STEM, "OnCloseEndLayer", {id = "VictoryRoadDeluxe.free_match_pachanga.pitch_closed", phase = "after",
+    create = true, fn = function(r, a1)
+      if P.wait ~= nil and P.wait.phase == "close" and a1 == P.wait.layer then pitch_closed() end
+    end})
+
+  VRFW.host.on(STEM, "OnOpenEndLayer", {id = "VictoryRoadDeluxe.free_match_pachanga.pitch_opened", phase = "after",
+    create = true, fn = function(r, a1)
+      if P.wait ~= nil and P.wait.phase == "open" and a1 == P.wait.layer then
+        P.wait = nil
+        switch_view()
+      end
     end})
 
   -- A pitch the menu opens while the panel shows the other view closes again, so one pitch holds the cards.
@@ -381,6 +445,8 @@ if VRFW.host ~= nil then
   VRFW.host.on(STEM, "OnDecideFocus", {id = "VictoryRoadDeluxe.free_match_pachanga.decide", phase = "around",
     before = {"menu_engine.free_match_difficulty"},
     fn = function(nxt, a1, a2, ...)
+      -- no match or pachanga starts while the panel changes view (a pitch half open or closed)
+      if a1 == K.LIST and P.wait ~= nil then return end
       local FM = free_match()
       if a1 ~= K.LIST or FM == nil or P.mode() ~= "pachanga" then return nxt(a1, a2, ...) end
       local ok, game = funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_DATA, 0)

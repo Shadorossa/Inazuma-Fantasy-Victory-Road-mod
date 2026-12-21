@@ -1,4 +1,4 @@
--- The Mix pairs on the player bank's cards (Scripts/partner_lock.lua, Menus/partner_badge.toml): a partner's locked set wears its system's plate (on a player's set grid only that set's card; on the full bank his card only when the pair locks his own card: the change mode, owner 2026-12-02), and in the team dock's bank a card wears a status badge on the card corner. On a player's set grid (VRFW.bank_set_grid) the corner is the set's own: a set a pair locks (its player is the partner, owner 2026-12-15) and a miximax / change build wear their system's badge, any other set the badge of the move on its own Mix slot, his own card none (owner 2026-12-02). On the full bank his card wears the badge of his Mix slot now, never a miximax one: a miximax belongs to his sets (owner 2026-12-15). Definitions only at load.
+-- The Mix pairs on the player bank's cards (Scripts/partner_lock.lua, Menus/partner_badge.toml): a partner's locked set wears its system's plate (on a player's set grid only that set's card; on the full bank his card only when the pair locks his own card: the change mode, owner 2026-12-02), and in the team dock's bank a card wears a status badge on the card corner. On a player's set grid (VRFW.bank_set_grid, in both banks: the skill board's «Sets of» grid too, owner 2026-12-18) the corner is the set's own: a set a pair locks (its player is the partner, owner 2026-12-15) and a miximax / change build wear their system's badge, any other set the badge of the move on its own Mix slot, his own card none (owner 2026-12-02). On the full bank his card wears the badge of his Mix slot now, never a miximax one: a miximax belongs to his sets (owner 2026-12-15). Definitions only at load.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.partner_badge = type(VictoryRoadDeluxe.partner_badge) == "table" and VictoryRoadDeluxe.partner_badge or {}
 local stem = VRFW.host.stem()
@@ -21,7 +21,7 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
   local TEXT_VISIBLE = VRFW.commands.SET_MENU_TEXT_VISIBLE         -- (layer, node, on, instance)
   local LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE            -- (layer, instance, on)
   local MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE              -- (layer, mesh, on, instance)
-  local corners = stem == "chara_bank_menu"                            -- the team dock's bank wears the corner badges
+  local corners = stem == "chara_bank_menu"                            -- the team dock's full bank wears the corner badges
 
   local log = VRFW.logger.new("VictoryRoadDeluxe partner badge")
 
@@ -52,7 +52,7 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
 
   -- The status badge of a set card of the set grid, from the set alone (its in-team form while a team plays the set): a
   -- set locked by a pair (`lock`, lock_on) wears the pair's system badge (the partner's side, as the base's set does), a
-  -- miximax / change build wears its system's badge, any other set the badge of the move on its own Mix slot (read from
+  -- miximax / change build wears its system's badge, any other set the badge of the move on its own Mix slot, a miximax move excepted: the set then wears only the game's in-team mark (read from
   -- the set, never from what the card wears now); his own card, a set with an empty Mix slot and «+» wear none
   -- (0, 0, false).
   local function set_status(entry, card, lock)
@@ -180,12 +180,14 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     local entry = grid ~= nil and grid.card_at(instance) or nil
     local lock = lock_on(card, entry)
     paint_plate(instance, card, lock)
-    if corners then
-      if entry ~= nil then
-        Badge.paint_corner(instance, card, set_status(entry, card, lock))
-      else
-        Badge.paint_corner(instance, card, status_of(card))
-      end
+    -- a player's set grid wears the set's corner in both banks (the skill board's «Sets of» grid is
+    -- chara_bank_menu_for_search: a set lent to a miximax shows there as in the team dock's bank, owner 2026-12-18)
+    if entry ~= nil then
+      Badge.paint_corner(instance, card, set_status(entry, card, lock))
+    elseif corners then
+      Badge.paint_corner(instance, card, status_of(card))
+    else
+      Badge.paint_corner(instance, card, 0, 0)
     end
   end })
 end

@@ -5,6 +5,7 @@ type = "VRFW.Option"
 [[add]]
 id = "new_player_guide"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
 visual = true
 storage = "command"
 get = "CMND_VRFW_GUIDE_GET"
@@ -65,3 +66,9 @@ former_game_passives = [
     "c90800330", "c90800340", "c90800350", "c90800360", "c90800370", "c90800380", "c90800390", "c90810000",
     "c90820000", "c90840000",
 ]
+
+# The effects this mod adds to the game's synergy effects: the line a synergy writes and the id the granted passive
+# (Content/Techniques/Synergies/Passives/enma_court.toml) is named by.
+[[defaults.synergy.effect]]
+line = { tension_gain = "+%" }
+id = "inazuma_fantasy_synergy_tension_gain"

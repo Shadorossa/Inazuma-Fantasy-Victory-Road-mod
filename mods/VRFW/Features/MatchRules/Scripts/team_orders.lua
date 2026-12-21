@@ -89,10 +89,14 @@ local function load_declarations()
   for _, set in ipairs(SETS) do table.sort(set.groups, function(a, b) return a.layer < b.layer end) end
 end
 
+-- Whether the set's option row is on; the answer is kept until option:changed names the row or a match starts.
 local function option_on(set)
   if set.option == "" then return true end
+  if set.option_kept ~= nil then return set.option_kept end
   local ok, v = pcall(VRFW.option, set.option)
-  return not ok or v == nil or v == true or (tonumber(v) or 0) ~= 0
+  if not ok then return true end
+  set.option_kept = v == nil or v == true or (tonumber(v) or 0) ~= 0
+  return set.option_kept
 end
 
 local function offline(set)
@@ -274,8 +278,11 @@ end
 load_declarations()
 if #SETS == 0 then return end
 
+-- A shared empty frame for a tick without match data (read only; no new table per frame).
+local NO_MATCH = {}
+
 VRFW.on("frame:tick", function(ev)
-  local match = ev.match or {}
+  local match = ev.match or NO_MATCH
   STATE = tonumber(match.soccer_state) or -1
   if match.user_team ~= nil and match.user_team ~= USER then
     USER = match.user_team
@@ -290,6 +297,7 @@ end)
 for _, event in ipairs({ "match:start", "match:end" }) do
   VRFW.on(event, function()
     for _, set in ipairs(SETS) do
+      set.option_kept = nil
       reset(set)
       publish(set)
     end
@@ -300,6 +308,7 @@ end
 
 VRFW.on("option:changed", function(ev)
   for _, set in ipairs(SETS) do
+    if set.option == ev.key then set.option_kept = nil end
     if set.option == ev.key and not option_on(set) then
       reset(set)
       if VRFW.in_match() and USER ~= nil then lay(set) end

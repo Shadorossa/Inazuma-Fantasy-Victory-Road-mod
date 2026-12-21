@@ -216,17 +216,6 @@ function RV.row_state(r)
   return r.default ~= nil and v ~= nil and v ~= r.default, VRFW.option_rows.pending(r, v)
 end
 
--- How many of `rows` the player changed.
-function RV.count_changed(rows)
-  local n = 0
-  for _, r in ipairs(rows) do
-    if (RV.row_state(r)) then
-      n = n + 1
-    end
-  end
-  return n
-end
-
 -- The label of row r (a module's: its name).
 function RV.label(r)
   if r.module ~= nil then
@@ -287,7 +276,7 @@ function RV.facts(r)
   return out
 end
 
--- The sections of mod `id` (nil = every mod): {id, icon, label, rows, changed}, «changed by you» first, then the mod's
+-- The sections of mod `id` (nil = every mod): {id, icon, label, rows}, «changed by you» first, then the mod's
 -- modules, then the sections its options are in.
 function RV.sections(id)
   local kept = Kept("sections:" .. (id or ""), function()
@@ -323,7 +312,6 @@ function RV.sections(id)
     local mine = {}
     for _, s in ipairs(kept) do
       if s.id ~= RV.CHANGED then
-        s.changed = RV.count_changed(s.rows)
         for _, r in ipairs(s.rows) do
           if (RV.row_state(r)) then
             mine[#mine + 1] = r
@@ -331,7 +319,7 @@ function RV.sections(id)
         end
       end
     end
-    kept[1].rows, kept[1].changed = mine, 0
+    kept[1].rows = mine
   end
   return kept
 end

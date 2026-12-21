@@ -1,6 +1,6 @@
 -- BasicQOL player bank: A on a player opens a seven-row command popup (the skill table, the equipment and the passives
 -- of that player, a quick retire that saves); the bonds club bank and the players a declared rule keeps get the game's
--- own popup. The VRFW hidden card box opens from the team menu (docs/framework/card-box.md §4), not from here.
+-- own popup.
 -- Sets (docs/plans/bank-sets.md §4): A on a player filters the bank grid to his set cards (VRFW.bank_set_grid, which
 -- alone makes a new set from its «+» card); A on a set card opens this popup for that set: its screens edit that set
 -- (he wears it meanwhile; a set several teams play asks on leaving, when changed, whether the edit goes to all of
@@ -35,13 +35,11 @@ if BasicQOL.bank_popup == nil then
       EXPLAIN_RETIRE = 636011825, EXPLAIN_RECOVER = 3363291442,
       EXPLAIN_AUTO_RECOVER = 1955677377,
     },
-    -- The popup's window: its size code from its row count (VRFW.list_rows.size_code); the retail window holds six
-    -- rows and stands at x 480, and each row it shows past those six moves it up by one row height (70 px).
-    RETAIL_ROWS = 6, ROW_HEIGHT = 70, WINDOW_X = 480,
-    -- The explanation window the retail popup fills, and where the retail puts it.
+    -- The popup's window: its size code from its row count and window kind (VRFW.list_rows.size_code), its place
+    -- from [config.bank_player_popup] window_x / window_top (the top on the bank's list panel).
+    -- The explanation window the retail popup fills; it sits explanation_below px under the popup's top.
     EXPLANATION = {
       LAYER = crc32("win05_91_explanation_window"), TEXT = crc32("_text_flavor01"), BASE = crc32("_pos_base01"),
-      POSITION = { 480, -689 },
     },
     -- A retail command whose name is not known (row, on): the check box of a sub window row.
     CHECK_BOX = 628044124,
@@ -64,8 +62,6 @@ if BasicQOL.bank_popup == nil then
     LOG_LINES = 40,
     shown = false, armed = false, save_after_retire = false, bonds_club = false,
     guide_owner = nil, window_wrapper = nil, logged = 0, logger = nil, rows = nil,
-    -- The rows the popup's window shows (the rest scroll).
-    shown_rows = 0,
     -- The set card the popup is for (pressed on the filtered bank grid: { handle, set } / { handle, base = true });
     -- nil = a plain card.
     card = nil,
@@ -75,6 +71,12 @@ if BasicQOL.bank_popup == nil then
       RENAME_SET = crc32("BasicQOL.Bank.RenameSet"), DELETE_SET = crc32("BasicQOL.Bank.DeleteSet"),
       RENAME_BUILD = crc32("BasicQOL.Bank.RenameBuild"), DELETE_BUILD = crc32("BasicQOL.Bank.DeleteBuild"),
       DELETE_ASK = "BasicQOL.Bank.DeleteAsk", DELETE_ASK_TEAMS = "BasicQOL.Bank.DeleteAskTeams",
+      -- why a row is grey (the explanation window shows it while the row is focused)
+      WHY_ADD_LOCKED = crc32("BasicQOL.Bank.WhyAddLocked"),
+      WHY_PASSIVES_OFF = crc32("BasicQOL.Bank.WhyPassivesOff"),
+      WHY_PASSIVES_NO_SLOT = crc32("BasicQOL.Bank.WhyPassivesNoSlot"),
+      WHY_USE_NOT_MEMBER = crc32("BasicQOL.Bank.WhyUseNotMember"),
+      WHY_USE_ALREADY = crc32("BasicQOL.Bank.WhyUseAlready"),
       NAME_TITLE = crc32("BasicQOL.Bank.SetNameTitle"), NAME_KEEP = "BasicQOL.Bank.SetNameKeep",
     },
   }
@@ -109,10 +111,16 @@ if BasicQOL.bank_popup == nil then
 
   -- A started real-time wait of options.toml [config.bank_player_popup] `key` seconds (an error names a missing key).
   local function wait_of(key)
-    local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "bank_player_popup." .. key, "number"))
+    local seconds = VRFW.host.config("BasicQOL", "bank_player_popup." .. key, "number")
+    local w = VRFW.key_repeat.wait_seconds(seconds)
     w:start()
-    w.seconds = v
+    w.seconds = seconds
     return w
+  end
+
+  -- A number of options.toml [config.bank_player_popup] `key`.
+  local function popup_number(key)
+    return VRFW.host.config("BasicQOL", "bank_player_popup." .. key, "number")
   end
 
   local function refuse_sound()
@@ -148,10 +156,14 @@ if BasicQOL.bank_popup == nil then
     return nil
   end
 
-  -- True when the passive choices service lets this player be edited.
-  local function passives_editable(handle)
+  -- What the passive choices service says of this player: "off" (no choices here, or no editor loaded), "no slot"
+  -- (none of his slots may change) or "editable".
+  local function passives_state(handle)
     local known, mode = VRFW.host.command(C.VRFW_PASSIVE_CONFIG_INFO, handle)
-    return known == true and type(mode) == "number" and mode > 0
+    if known ~= true or passive_session() == nil then
+      return "off"
+    end
+    return type(mode) == "number" and mode > 0 and "editable" or "no slot"
   end
 
   -- Back in the bank: the list (the filtered grid on its own sets) and the player page are redrawn and the input and
@@ -401,7 +413,7 @@ if BasicQOL.bank_popup == nil then
   local function open_passives(handle)
     WaitCloseSubWindow(false)
     local session = passive_session()
-    if session == nil or not passives_editable(handle) then
+    if passives_state(handle) ~= "editable" then
       refuse_sound()
     else
       local slot = card_build(handle)
@@ -444,6 +456,15 @@ if BasicQOL.bank_popup == nil then
     return TL().build_ref("", handle, 1) ~= set.slot
   end
 
+  -- The text that says why «use in this team» is grey for this player (nil when it is not).
+  local function why_not_usable(handle)
+    local set = P.card ~= nil and P.card.set or nil
+    if set == nil or set.locked or not TL().is_active_member(handle) then
+      return P.SET_TEXT.WHY_USE_NOT_MEMBER
+    end
+    return P.SET_TEXT.WHY_USE_ALREADY
+  end
+
   -- The team in use plays the popup's set for its player (owner 2026-12-09: «usar en este equipo»).
   local function use_in_team(handle)
     WaitCloseSubWindow(false)
@@ -475,17 +496,20 @@ if BasicQOL.bank_popup == nil then
     back_to_bank(handle)
   end
 
-  -- Deletes the popup's set (or extra build); asks first, naming the teams that play it (owner answer 10).
+  -- Deletes the popup's set (or extra build); asks first, naming the teams that play it (owner answer 10) and what
+  -- else is lost with it (TL.delete_notes).
   local function delete_set(handle)
     WaitCloseSubWindow(false)
     SetCharaBankInputEnabled(false)
     local set, label = P.card.set, card_label()
     local ask = label.teams ~= "" and text_of(P.SET_TEXT.DELETE_ASK_TEAMS, label.name, label.teams)
       or text_of(P.SET_TEXT.DELETE_ASK, label.name)
+    -- what else goes with it (owner 2026-12-21: a set's miximax), one line each
+    for _, line in ipairs(TL().delete_notes(handle, set.slot)) do ask = ask .. "\n" .. line end
     if VRFW.question.ask(ask) then
       local delete = set.locked and TL().extra_delete or TL().set_delete
       local deleted, renewed = delete(handle, set.slot)
-      log("set", set.slot, "of", handle, "deleted", tostring(deleted), "team slots on a new empty set", renewed)
+      log("set", set.slot, "of", handle, "deleted", tostring(deleted), "team slots on his pure card", renewed)
       if not deleted then
         refuse_sound()
       end
@@ -509,7 +533,7 @@ if BasicQOL.bank_popup == nil then
   end
   local SET_ROWS = {
     { name = "use in team", text = P.SET_TEXT.USE_IN_TEAM, run = use_in_team,
-      enabled = function(handle) return usable_in_team(handle) end },
+      enabled = function(handle) return usable_in_team(handle) end, why = why_not_usable },
     { name = "rename set", text = set_or_build(P.SET_TEXT.RENAME_SET, P.SET_TEXT.RENAME_BUILD), run = rename_set },
     { name = "delete set", text = set_or_build(P.SET_TEXT.DELETE_SET, P.SET_TEXT.DELETE_BUILD), run = delete_set },
   }
@@ -518,11 +542,14 @@ if BasicQOL.bank_popup == nil then
   -- The rows in the popup's order: `retail` forwards to that retail row, `run` is the mod's own screen or switch.
   P.plain_rows = {
     { name = "add to team", text = P.TEXT.ADD_TO_TEAM, retail = P.RETAIL_ROW.ADD_TO_TEAM, places = true,
-      enabled = function() return placeable() end },
+      enabled = function() return placeable() end, why = function() return P.SET_TEXT.WHY_ADD_LOCKED end },
     { name = "skill table", text = P.TEXT.SKILL_TABLE, run = open_skill_table },
     { name = "equipment", text = P.TEXT.EQUIPMENT, run = open_equipment },
     { name = "passives", text = P.TEXT.PASSIVES, run = open_passives,
-      enabled = function(handle) return passive_session() ~= nil and passives_editable(handle) end },
+      enabled = function(handle) return passives_state(handle) == "editable" end,
+      why = function(handle)
+        return passives_state(handle) == "off" and P.SET_TEXT.WHY_PASSIVES_OFF or P.SET_TEXT.WHY_PASSIVES_NO_SLOT
+      end },
     { name = "quick retire", text = P.TEXT.QUICK_RETIRE, retail = P.RETAIL_ROW.RETIRE, save = true,
       explanation = P.TEXT.EXPLAIN_RETIRE, enabled = function(handle) return CanCharaBankRemove(handle) end },
     { name = "recover equipment", text = P.TEXT.RECOVER_EQUIPMENT, retail = P.RETAIL_ROW.RECOVER_EQUIPMENT,
@@ -588,7 +615,9 @@ if BasicQOL.bank_popup == nil then
         if ok then
           P.shown = true
           count, texts = #window.texts, window.texts
-          size, P.shown_rows = VRFW.list_rows.size_code(count)
+          -- The shortest window of this kind that shows the rows: past the rows its list view draws, the list
+          -- scrolls in a window of that height (no empty room under the rows).
+          size = VRFW.list_rows.size_code(count, kind)
           enabled, check_boxes = window.enabled, window.check_boxes
         end
       end
@@ -609,24 +638,28 @@ if BasicQOL.bank_popup == nil then
     end
   end
 
-  -- After the popup opened: the check box sits on its new row and the taller window moves up.
+  -- After the popup opened: the check box sits on its new row and the window's top goes on the bank's list panel.
   local function settle_popup()
     funcLuaCommand(P.CHECK_BOX, P.RETAIL_ROW.AUTO_RECOVER, false)
     funcLuaCommand(P.CHECK_BOX, check_box_position(), auto_recover_on())
-    funcLuaCommand(C.SET_SUB_WINDOW_POSITION, P.WINDOW_X, -(P.shown_rows - P.RETAIL_ROWS) * P.ROW_HEIGHT)
+    funcLuaCommand(C.SET_SUB_WINDOW_POSITION, popup_number("window_x"), popup_number("window_top"))
   end
 
   -- Shows the explanation of a row, or closes the window for a row without one.
   local function explain(row)
     local E = P.EXPLANATION
-    if row.explanation == nil then
+    local handle = GetSelectedCharaStHdlInList()
+    local grey = row.why ~= nil and row.enabled ~= nil and row.enabled(handle) ~= true and not rule_says("lock", handle)
+    local text = grey and row.why(handle) or row.explanation
+    if text == nil then
       funcLuaMenuCommand(C.CLOSE_LAYER, E.LAYER)
       return
     end
     funcLuaMenuCommand(C.OPEN_LAYER, E.LAYER)
-    funcLuaMenuCommand(C.SET_MENU_TEXT_STRING, E.LAYER, E.TEXT, VRFW.host.text(row.explanation))
-    funcLuaMenuCommand(C.NODE_POSITION, E.LAYER, 0, E.BASE, 0, E.POSITION[1])
-    funcLuaMenuCommand(C.NODE_POSITION, E.LAYER, 0, E.BASE, 1, E.POSITION[2])
+    funcLuaMenuCommand(C.SET_MENU_TEXT_STRING, E.LAYER, E.TEXT, VRFW.host.text(text))
+    funcLuaMenuCommand(C.NODE_POSITION, E.LAYER, 0, E.BASE, 0, popup_number("window_x"))
+    funcLuaMenuCommand(C.NODE_POSITION, E.LAYER, 0, E.BASE, 1,
+      popup_number("window_top") - popup_number("explanation_below"))
   end
 
   -- The row of the mod's popup a callback argument names; nil for the retail popup and for a cancel.

@@ -1,0 +1,199 @@
+type = "VRFW.Menu"
+# Title footer (title_menu_2): one bottom line with «Deluxe Edition» on the left, «©2025 LEVEL5 Inc.» in the middle and
+# the six DLC badges on the right (the two big DLC logos as badges, dlc_badges.image.toml), the help prompt right of the
+# copyright; the version label at 70 % bottom left, right of the corner key and face; the centre logo at 65 %; the
+# community corner label as its key and face at the left of the line. Patches/title_menu_2/130_dlc_badges.lua gives the
+# two new badges their rows, 140_corner_label.lua trims the corner label (docs/mods/basicqol.md «Title footer»).
+
+# ---- six badges in one row --------------------------------------------------------------------------------------------
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title02_23_dlc_logo_simple"
+count = 6
+attach_slots = true
+
+# the row root: right end on the screen's right edge, bottom on the bottom edge (retail (1589, -981))
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_pos_logo_icon_atc01"
+offset = [-140.0, -59.0, 0.0]
+
+# the two new badges first (left), the game's four after them (80 px apart)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon05"
+parent = "_pos_logo_icon_atc01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon06"
+parent = "_pos_logo_icon_atc01"
+translate = [80.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon01"
+offset = [160.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon02"
+offset = [160.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon03"
+offset = [160.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_atc_logo_icon04"
+offset = [160.0, 0.0, 0.0]
+
+# the hover balloon follows the game's four badges (+160 - 140 = +20 across, -59 down)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_pos_logo_atc01"
+offset = [20.0, -59.0, 0.0]
+
+# «Deluxe Edition» down onto the bottom line, right of the community corner key and face
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
+joint = "_pos_atc01_l"
+offset = [74.0, -98.0, 0.0]
+
+# ---- the two big DLC logos: drawn off screen (their badges replace them) ---------------------------------------------
+# a copy of their layout, so the balloon's logo (title02_22_dlc_logo_for_balloon, same layout) stays
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/basicqol_dlc_logo_hidden/basicqol_dlc_logo_hidden.g4pkm"
+from = "common/menu/50_title/title02/title02_22/title02_22.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/basicqol_dlc_logo_hidden/basicqol_dlc_logo_hidden.g4pkm"
+joint = "_pos_base01"
+offset = [0.0, 5000.0, 0.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_dlc_logo_hidden"
+from = "title02_22_dlc_logo"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/50_title/title02/title02_22/title02_22.g4pkm" }, values = { 1 = "common/menu/50_title/title02/basicqol_dlc_logo_hidden/basicqol_dlc_logo_hidden.g4pkm" } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title/title02/title02_22/title02_22.g4tx"] }]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title02_22_dlc_logo"
+object = "basicqol_dlc_logo_hidden"
+
+# ---- «©2025 LEVEL5 Inc.» centred on the bottom line (retail x 1544, width 344) -----------------------------------------
+# a copy of its layout: the press-start screens keep theirs
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_copyright/basicqol_title_copyright.g4pkm"
+from = "common/menu/50_title/title00/title00_08/title00_08.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_copyright/basicqol_title_copyright.g4pkm"
+joint = "_inc01"
+offset = [-756.0, 0.0, 0.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_title_copyright"
+from = "title00_08_copyright"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/50_title/title00/title00_08/title00_08.g4pkm" }, values = { 1 = "common/menu/50_title/title00/basicqol_title_copyright/basicqol_title_copyright.g4pkm" } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title/title00/title00_08/title00_08.g4tx"] }]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title00_08_copyright"
+object = "basicqol_title_copyright"
+
+# ---- the help prompt «[V] ?» right of the copyright, on its line (12 px after the text, centred on it) ---------------
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_08/title02_08.g4pkm"
+joint = "_pos_base01"
+offset = [223.0, -1.0, 0.0]
+
+# ---- the version label «ver.7.2.1 VRFW 0.4.10» at 70 % (retail scale 0.65 x 0.9), bottom left ------------------------
+# Both layers of the label: the game's and the framework's word (a copy of its layout, mods/VRFW title_version.toml).
+# Owner 2026-12-19: the label sits on the bottom line, right of the community corner key and face, centred on the key's
+# line (y -1041.6). The framework anchors it left (tools/data/title_version_word.toml `anchor`): «ver.» keeps its retail
+# x -525 on the scale base and a longer version grows to the right. The base's place is absolute (`translate`): the
+# framework's placement already sets this joint (keeping its own label on the top right edge), and an `offset` would be
+# added to that; the later mod's `translate` wins (a `menu conflict` WARN naming translate, as meant). The word's layout
+# is a copy of title02_04 that starts from the game's (docs/internal/types/menu.md), so it gets the same row.
+# (409.9, -1043.4) = retail (1873, -39) - 1463.1 across (left end x 171 = 409.9 - 525 x 0.455, 22 px right of the face)
+# - 1004.4 down (the old +3.6, then 1008 down to the key's line).
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title02_04_version"
+align = ["left", "bottom"]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "vrfw_title_word"
+align = ["left", "bottom"]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
+joint = "_pos_scl_base01"
+overrides = ["VRFW"] # the framework's own row keeps the label's right end on the retail edge; here it grows right from «ver.»
+scale = [0.455, 0.63, 1.0]
+translate = [409.9, -1043.4, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
+joint = "_pos_scl_base01"
+overrides = ["VRFW"] # the framework's own row keeps the label's right end on the retail edge; here it grows right from «ver.»
+scale = [0.455, 0.63, 1.0]
+translate = [409.9, -1043.4, 0.0]
+
+# ---- the big centre logo at 65 % (retail scale 0.8), its bottom tip kept (y -420.5) -------------------------------------
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_01/title02_01.g4pkm"
+joint = "_pos_base01"
+translate = [966.0, -285.0, 0.0]
+scale = [0.52, 0.52, 1.0]
+
+# ---- the community corner label («[Alt] Inazuma Post», a mod's community link): only the key and the face, bottom left ---
+# A copy of its layout: the press-start screen keeps the game's. The bar is hidden and the text is the key alone
+# (Patches/title_menu_2/140_corner_label.lua); the text node is right-aligned, so its right end sets the key's place.
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
+from = "common/menu/50_title/title00/title00_10/title00_10.g4pkm"
+
+# the key: its right end at x 74, centred on the Deluxe Edition line (y -1041.6)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
+joint = "_text_inazumapost01"
+translate = [-634.0, -1009.6, 0.0]
+
+# the face at 68 % (88 x 100), right of the key
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
+joint = "_icon_inazumapost01"
+translate = [88.0, -1007.6, 0.0]
+scale = [59.84, 68.0, 1.0]
+
+# the click area over the key and the face (place relative to _scl_base01 (1920, -173))
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
+joint = "_touch_btn01"
+translate = [-1906.0, -833.0, 0.0]
+scale = [140.0, 70.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_title_corner"
+from = "title00_10_inazuma_post"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/50_title/title00/title00_10/title00_10.g4pkm" }, values = { 1 = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm" } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title/title00/title00_10/title00_10.g4tx"] }]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title00_10_inazuma_post"
+object = "basicqol_title_corner"

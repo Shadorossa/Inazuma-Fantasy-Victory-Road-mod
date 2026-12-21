@@ -3,7 +3,7 @@ type = "VRFW.Game.Code"
 # team loadout store, per card (CMND_VRFW_PLAYER_BUILD_*); the commands below are their codec, their share files and
 # the import of the old per-player file; the role commands read and change the coach / manager medal.
 
-# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves, card look, technique powers]) -> text, match
+# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves, card look, technique powers, s1..s5]) -> text, match (c = player layout choices, s = staff layout choices)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Encode"
@@ -14,7 +14,7 @@ handler = "VictoryRoadDeluxe.PlayerSets.Encode"
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY"
 handler = "VictoryRoadDeluxe.PlayerSets.EncodeMany"
 
-# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil, card look | nil, technique powers | nil
+# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil, card look | nil, technique powers | nil, staff configured | false
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Decode"
@@ -34,7 +34,7 @@ handler = "VictoryRoadDeluxe.PlayerSets.MigrationPack"
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_DONE"
 handler = "VictoryRoadDeluxe.PlayerSets.MigrationDone"
 
-# (handle, player name, level, m1..m6, spirit, e1..e5, custom passive, role, set name, p1..p5, c1..c5, kit, mix[, ticket]) -> ok, file | why, area
+# (handle, player name, level, m1..m6, spirit, e1..e5, custom passive, role, set name, p1..p5, c1..c5, kit, mix, ticket | nil[, s1..s5][, partner, partner name, pm1, pm2]) -> ok, file | why, area (c = player layout choices, s = staff layout choices; partner = the set's miximax partner card, 0 = none)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_EXPORT"
 handler = "VictoryRoadDeluxe.PlayerSets.Export"
@@ -59,7 +59,7 @@ handler = "VictoryRoadDeluxe.PlayerSets.ImportList"
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_ENTRY"
 handler = "VictoryRoadDeluxe.PlayerSets.ImportEntry"
 
-# (i, handle[, ticket]) -> true, set name, chara_param, checksum ok, missing, m1..m6, spirit, e1..e5, custom passive, role, p1..p5, c1..c5, kit, mix | false, why
+# (i, handle[, ticket]) -> true, set name, chara_param, checksum ok, missing, m1..m6, spirit, e1..e5, custom passive, role, p1..p5, c1..c5, kit, mix, s1..s5 (-1 = one list only), partner (the bank card of the miximax partner; 0 = none, -1 = not in this bank), partner name, pm1, pm2 | false, why
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_READ"
 handler = "VictoryRoadDeluxe.PlayerSets.ImportRead"

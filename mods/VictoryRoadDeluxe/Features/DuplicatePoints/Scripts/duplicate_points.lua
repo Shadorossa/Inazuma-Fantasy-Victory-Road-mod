@@ -1,8 +1,8 @@
 -- Duplicate players into points (docs/mods/victoryroaddeluxe-duplicate-points.md): the release rule's switch, the held
 -- players published at each save and the points the released copies pay (Features/duplicate_points.toml).
 -- Duplicate players into points (owner 2026-11-29, docs/mods/victoryroaddeluxe-duplicate-points.md): the loose
--- duplicate copies of the club leave the save at the slot's next read (VRFW's card box release rule,
--- docs/framework/card-box.md §2c) and pay Passion and Friendship Points by their look rarity and level
+-- duplicate copies of the club leave the save at the slot's next read (VRFW's duplicate release,
+-- docs/framework/duplicate-release.md) and pay Passion and Friendship Points by their look rarity and level
 -- ([config.duplicate_points]). The rule is always on (Content/Removed.toml OneCardPerPlayer; the row «Jugadores
 -- duplicados» is gone, owner 2026-12-01). This script publishes at each save the players the team stores hold (no copy they hold is ever
 -- released, and no copy at all is released before the first publish) and answers what the released copies pay; «Plantilla de equipo» pays and tells
@@ -21,9 +21,9 @@ local FRAMEWORK = "VRFW"
 local TABLE, table_why = Points.table_of(VRFW.config(CONFIG))
 if TABLE == nil then
   warn(tostring(table_why) .. ": duplicate players are not converted")
-elseif VRFW.card_box == nil then
+elseif VRFW.duplicate_release == nil then
   TABLE = nil
-  warn("the card box is not reachable: duplicate players are not converted")
+  warn("the duplicate release is not reachable: duplicate players are not converted")
 else
   info("duplicate players pay into " .. table.concat(TABLE.currencies, ", ") .. " while the save keeps one card per player")
 end
@@ -37,7 +37,7 @@ local function held()
 end
 
 -- The player slot the last load opened: not the vanilla (locked) slot nor a slot a mode reserved; nil before any load
--- (the title's saves write no player slot, and the box and the team docks have none to answer for).
+-- (the title's saves write no player slot, and the release and the team docks have none to answer for).
 local loaded_slot = nil
 
 VRFW.on("save:loaded", function()
@@ -45,7 +45,7 @@ VRFW.on("save:loaded", function()
   return nil
 end)
 
--- Each save of the loaded player slot: the box learns which players the team stores hold, for the release at the slot's
+-- Each save of the loaded player slot: the release learns which players the team stores hold, for the release at the slot's
 -- next read. It notes them with the game's next write of the slot, so a game only kept in memory changes nothing. Stores
 -- that cannot be read are published as unknown: the players noted with an older save may not be those of this one, and a
 -- copy a team holds must never be released.
@@ -53,17 +53,17 @@ VRFW.on("save:before", function()
   if TABLE == nil or loaded_slot == nil or VRFW.slots.usable() ~= loaded_slot then return nil end
   local ids, why = held()
   if ids == nil then warn("the team stores' players are not known (" .. tostring(why) .. "): no duplicate is released until a save where they are") end
-  local n, err = VRFW.card_box.hold(ids)
+  local n, err = VRFW.duplicate_release.hold(ids)
   if n == nil then warn("the held players were not noted: " .. tostring(err)) end
   return nil
 end)
 
 --- CMND_VICTORYROADDELUXE_DUPLICATE_POINTS (after, upto) -> what the released copies numbered after `after` (up to `upto`
 --- when above 0) pay: { through, count, points = { [currency] = n }, rows = { { param, level, rarity_key, points } } };
---- nil when the conversion is off or the box answers nothing.
+--- nil when the conversion is off or the release answers nothing.
 function DP.Due(after, upto)
   if TABLE == nil then return nil end
-  local lines, why = VRFW.card_box.released()
+  local lines, why = VRFW.duplicate_release.released()
   if lines == nil then
     warn("the released copies are not readable: " .. tostring(why))
     return nil
@@ -71,11 +71,11 @@ function DP.Due(after, upto)
   return Points.due(TABLE, lines, tonumber(after) or 0, tonumber(upto) or 0)
 end
 
---- CMND_VICTORYROADDELUXE_DUPLICATE_POINTS_PAID (through) -> the box forgets the paid copies up to `through` at the next
+--- CMND_VICTORYROADDELUXE_DUPLICATE_POINTS_PAID (through) -> the release forgets the paid copies up to `through` at the next
 --- game write; answers the paid number, nil when not noted.
 function DP.Paid(through)
   if TABLE == nil then return nil end
-  local n, why = VRFW.card_box.paid(tonumber(through) or 0)
+  local n, why = VRFW.duplicate_release.paid(tonumber(through) or 0)
   if n == nil then warn("the paid copies were not noted: " .. tostring(why)) end
   return n
 end

@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus J: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_48"
 text = {
-  en = "South Cirrus (Past) J",
-  es = "South Cirrus (pasado) J",
-  fr = "Nagumohara (passé) J",
-  de = "South Cirrus (früher) J",
-  it = "South Cirrus (passato) J",
-  pt = "Nagumohara (passado) J",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｊ",
-  zh_hans = "过去的南云原J",
-  zh_hant = "過去的南雲原J",
+  en = "Rhys Redmond",
+  es = "Rhys Redmond",
+  fr = "Rhys Redmond",
+  de = "Rhys Redmond",
+  it = "Rhys Redmond",
+  pt = "Rhys Redmond",
+  ja = "[赤城/あかぎ] [竜二/りゅうじ]",
+  zh_hans = "赤城 龙二",
+  zh_hant = "赤城 龍二",
 }
 
 # South Cirrus Past J: own stats and own passive Southern Gale (owner 2026-12-03): with a fire teammate: his shot power +6 %
@@ -61,6 +65,9 @@ tags = ["striker", "veteran"]
 [edit.param]
 stats = { kick = 346, control = 247, technique = 249, pressure = 190, physical = 188, intelligence = 220, agility = 172, stamina = 230 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Grenade_Shot" = 6, "VR.Technique.Twin_Boost" = 15, "VR.Technique.Fire_Tornado" = 28, "VR.Technique.Dynamite_Shot" = 40 }
 
 [edit.passive]
 name = {

@@ -16,10 +16,18 @@ add_commands = [
 # docks (soccer_team_dock_menu, team_dock_menu), the 5-a-side pitch does not open with the group (flags 0, 0) and the
 # panel opens it only in the five view (assets\lua\soccer_vs_cpu_list_menu\300_free_match_pachanga.lua). Outside the
 # group, the list's close never closes it: the panel closes it before a pachanga starts (an open one kept the list
-# closing for ever, 2026-12-04).
+# closing for ever, 2026-12-04). The layer draws the copy below, not the retail object.
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "mainmenu04_10_formation_base", object = "mainmenu04_10_formation_base", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "soccer11_02_formation_frame", groups = [{ group = "soccer_vs_cpu_list_menu", flags = [0, 0, 0, 0, 1, 0], after = "soccer11_02_formation_frame" }] }
+add_layer = { name = "mainmenu04_10_formation_base", object = "victoryroaddeluxe_free_match_five_pitch", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "soccer11_02_formation_frame", groups = [{ group = "soccer_vs_cpu_list_menu", flags = [0, 0, 0, 0, 1, 0], after = "soccer11_02_formation_frame" }] }
+
+# The retail 5-a-side pitch object draws in the background pass (m_drawType 1, like the screen backgrounds): on this
+# screen the list's background covered its field lines and only the cards showed (owner, 2026-12-20). The copy draws
+# in the normal pass, like the 11-a-side pitch; everything else (layout, priority 520, card attach rows) is retail.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_free_match_five_pitch"
+from = "mainmenu04_10_formation_base"
+remove = [{ parameter = "m_drawType" }]
 
 # The 5-a-side pitch (field, cards and coach card) has its own locator in the team panel layout: the 11-a-side one
 # (_pos_atc_formation_field01, y -524) moved down by 91 px, so the pitch block sits centred between the rival header

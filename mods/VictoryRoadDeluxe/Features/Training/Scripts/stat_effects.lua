@@ -157,7 +157,7 @@ end
 
 local FUMBLE = read_fumble()
 -- the growth of a player without own stats (the avatar), as the training's free points
-local PLAIN_GROWTH = VRFW.config("training.freedom.growth")
+local PLAIN_GROWTH = VRFW.training.GROWTH[VRFW.config("training.freedom.growth")]
 
 -- the share of the top level's stats the character of match actor `handle` has at his level, or nil when he is not read
 local function level_share(handle)
@@ -165,7 +165,7 @@ local function level_share(handle)
   if LEVEL_SHARE[chara] == nil then
     local p = chara ~= 0 and Player.read(chara) or nil
     local own = p and VRFW.character.stats.card(p.card)
-    LEVEL_SHARE[chara] = p and VRFW.character.stats.level_factor(p.level, own and own.growth or PLAIN_GROWTH) or false
+    LEVEL_SHARE[chara] = p and VRFW.character.stats.factor(p.level, own and own.growth or PLAIN_GROWTH) or false
   end
   return LEVEL_SHARE[chara] or nil
 end

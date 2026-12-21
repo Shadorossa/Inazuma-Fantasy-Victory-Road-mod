@@ -84,17 +84,25 @@ function Pairing.PartnerInTeamTexts(system)
   return text_of("pair_inactive_label"), text_of("pair_partner_in_team")
 end
 
+-- What each member of the worn (active) team plays ({ handle, card, set } rows, TeamLoadout.WornSets), nil when it is
+-- not readable (logged with `who`, the card asked about).
+local function worn_rows(who)
+  local ok, rows = pcall(VRFW.call_export, "VRFW", "TeamLoadout.WornSets")
+  if not ok or type(rows) ~= "table" then
+    info(string.format("%s: the worn team's sets are not readable (%s)", who, tostring(rows)))
+    return nil
+  end
+  return rows
+end
+
 --- True when card `partner` plays with set `set` (a build slot of his card, 0 = his own card) in the team whose builds
 --- the players wear, and card `base` plays in it too: the match gives `base` no fusion then (the framework's fusion
 --- check reads the same sets, docs/framework/extra-slot.md). Another set of the partner in that team does not count.
 function Pairing.PartnerSetInTeam(base, partner, set)
   base, partner, set = u32(base), u32(partner), math.max(0, math.floor(tonumber(set) or 0))
   if base == 0 or partner == 0 then return false end
-  local ok, rows = pcall(VRFW.call_export, "VRFW", "TeamLoadout.WornSets")
-  if not ok or type(rows) ~= "table" then
-    info(string.format("partner %s: the worn team's sets are not readable (%s)", hex(partner), tostring(rows)))
-    return false
-  end
+  local rows = worn_rows("partner " .. hex(partner))
+  if not rows then return false end
   local has_base, has_partner = false, false
   for _, r in ipairs(rows) do
     local card = type(r) == "table" and u32(r[2]) or 0
@@ -102,6 +110,30 @@ function Pairing.PartnerSetInTeam(base, partner, set)
     has_partner = has_partner or (card == partner and (tonumber(r[3]) or 0) == set)
   end
   return has_base and has_partner
+end
+
+--- The partner sets `system` refuses for a new pair because they play in the worn (active) team (its rule
+--- partner_set_in_team_pickable = false; owner install 190): { { card, set }, ... } (set = a build slot of his card, 0 =
+--- his own card), and the text id of the sentence a press on one shows (notice_partner_set_in_team, 0 = none). Empty
+--- when the rule lets them be picked or the team is not readable. Another set of the same card stays free.
+function Pairing.TeamSetsRefused(system)
+  local r = Pairing.Rules(system)
+  if r.partner_set_in_team_pickable ~= false then return {}, 0 end
+  local out = {}
+  for _, row in ipairs(worn_rows("team sets of " .. tostring(system)) or {}) do
+    local card = type(row) == "table" and u32(row[2]) or 0
+    if card ~= 0 then out[#out + 1] = { card, math.max(0, math.floor(tonumber(row[3]) or 0)) } end
+  end
+  return out, Id.parse(tostring(r.notice_partner_set_in_team or ""), { hash_names = true }) or 0
+end
+
+--- True when set `set` of card `card` plays in the worn team and `system` refuses such a set for a new pair.
+function Pairing.TeamSetRefused(system, card, set)
+  card, set = u32(card), math.max(0, math.floor(tonumber(set) or 0))
+  for _, row in ipairs((Pairing.TeamSetsRefused(system))) do
+    if row[1] == card and row[2] == set then return true end
+  end
+  return false
 end
 
 local function listed(list, v)

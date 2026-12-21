@@ -333,6 +333,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
 
+  VictoryRoadDeluxe.player_page_part_own_passive_traits(E)
+
   VictoryRoadDeluxe.player_page_part_host_chart(E)
 
   VictoryRoadDeluxe.player_page_part_empty_equipment(E)

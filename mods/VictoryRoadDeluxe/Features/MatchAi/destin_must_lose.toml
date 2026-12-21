@@ -169,6 +169,8 @@ KeeperTpReserve = "${config.destin_must_lose.team.keeper_tension_reserve}"
 # needed: it shoots (or chains) in the first frames; the log gets one line per zone decision and one when its carrier
 # holds the ball longer than zone_log_after_s without one
 ZoneShootNow = { replan_s = "${config.destin_must_lose.shoot_zone.shoot_now_replan_s}", elapsed_s = "${config.destin_must_lose.shoot_zone.shoot_now_elapsed_s}", direct = "${config.destin_must_lose.shoot_zone.shoot_now_direct}", watch_s = "${config.destin_must_lose.shoot_zone.zone_log_after_s}" }
+# its shot never chains to an offside teammate: another onside teammate chains, else it shoots alone (owner 2026-12-18)
+OnsideChain = true
 # its carrier in the area: the zone is asked at once; in the zone the chain if the game's decision has one, else the shot
 ZoneAct = { limit_s = "${config.destin_must_lose.shoot_zone.zone_act_limit_s}", retry_s = "${config.destin_must_lose.shoot_zone.zone_act_retry_s}" }
 # before shooting in its zone it looks at its teammates: when one has a clearly better shot (25 % better: the angle to

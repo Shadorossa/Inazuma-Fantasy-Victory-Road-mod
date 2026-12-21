@@ -230,8 +230,8 @@ end
 
 -- The set each card plays now, handed to the framework's miximax run time (op `worn`, docs/framework/build-store.md §5):
 -- a fusion runs only while its base plays the set that holds it. The worn team's members play their team slots'
--- builds; a card a menu dresses in a build (TL.set_wear, CMND_VRFW_PLAYER_SET_WEAR) plays that one meanwhile. Memory
--- only: [charaStHdl] = build slot.
+-- builds; a card a menu dresses in a build (TL.set_wear, CMND_VRFW_PLAYER_SET_WEAR) plays that one meanwhile (0 = his
+-- own card, which holds no fusion). Memory only: [charaStHdl] = build slot.
 local WEAR = {}
 local worn_sent = nil   -- the list handed over last, as text
 
@@ -241,7 +241,9 @@ local function publish_sets()
     local h, set = u32(r[1]), tonumber(r[3]) or 0
     if WEAR[h] == nil and set > 0 then list[#list + 1] = { h, set } end
   end
-  for h, slot in pairs(WEAR) do list[#list + 1] = { h, slot } end
+  for h, slot in pairs(WEAR) do
+    if slot > 0 then list[#list + 1] = { h, slot } end
+  end
   table.sort(list, function(a, b) return a[1] < b[1] end)
   local parts = {}
   for i, e in ipairs(list) do parts[i] = e[1] .. ":" .. e[2] end
@@ -871,10 +873,10 @@ function TeamLoadout.BuildGet(handle, slot)
   return build.text, build.match
 end
 
--- CMND_VRFW_PLAYER_BUILD_PUT (charaStHdl, slot, text, match) -> true when kept. A set slot takes the text (an empty
--- text deletes the set, as PLAYER_SET_DELETE; an empty slot gets a new set); an extra build keeps its kind, partner and
--- name and takes the text (an empty text deletes it, as PLAYER_BUILD_EXTRA_DELETE); an empty extra slot is refused
--- (extra builds are made by PLAYER_BUILD_EXTRA_CREATE).
+-- CMND_VRFW_PLAYER_BUILD_PUT (charaStHdl, slot, text, match) -> true when kept. A set slot takes the text (an empty slot
+-- gets a new set); an extra build keeps its kind, partner and name and takes the text; an empty extra slot is refused
+-- (extra builds are made by PLAYER_BUILD_EXTRA_CREATE). The empty text is the empty build (his pure card), never a
+-- delete (PLAYER_SET_DELETE / PLAYER_BUILD_EXTRA_DELETE delete; owner 2026-12-21).
 function TeamLoadout.BuildPut(handle, slot, text, match)
   local doc, save_slot, first = slot_doc()
   local n = slot_of(slot)
@@ -883,11 +885,7 @@ function TeamLoadout.BuildPut(handle, slot, text, match)
     return false
   end
   local build = Shape.build_of(doc, h, n, first)
-  if text == "" then
-    if build == nil then return false end
-    local delete = build.kind == Shape.SET and Shape.set_delete or Shape.extra_delete
-    delete(doc, h, n, first)
-  elseif build ~= nil and build.kind ~= Shape.SET then
+  if build ~= nil and build.kind ~= Shape.SET then
     build.text, build.match = text, type(match) == "string" and match or ""
   elseif not Shape.library_set_at(library_of(doc, h, true), n, text, match, first) then
     if next(doc.builds[h]) == nil then doc.builds[h] = nil end
@@ -988,13 +986,14 @@ function TeamLoadout.SetPlacing(handle, slot)
 end
 
 -- CMND_VRFW_PLAYER_SET_WEAR (charaStHdl, slot) -> true: a menu dresses the card in build `slot` (TL.set_wear) while
--- it shows or edits it; 0 or nil ends it. The sets handed to the miximax run time follow.
+-- it shows or edits it, 0 = his own card with no set (the bank's base card); a negative slot or nil ends it. The sets
+-- handed to the miximax run time follow.
 function TeamLoadout.SetWear(handle, slot)
   local h, n = u32(handle), tonumber(slot)
   if h == 0 then
     return false
   end
-  WEAR[h] = (n ~= nil and n > 0) and math.floor(n) or nil
+  WEAR[h] = (n ~= nil and n >= 0) and math.floor(n) or nil
   publish_sets()
   return true
 end
@@ -1006,7 +1005,7 @@ function VRFW.placing_set(handle)
   return placing[u32(handle)]
 end
 
--- CMND_VRFW_PLAYER_SET_DELETE (charaStHdl, slot) -> true when deleted, and how many team slots got a new empty set
+-- CMND_VRFW_PLAYER_SET_DELETE (charaStHdl, slot) -> true when deleted, and how many team slots play his pure card now
 function TeamLoadout.SetDelete(handle, slot)
   local doc, save_slot, first = slot_doc()
   local h, n = handle ~= nil and card(handle) or nil, slot_of(slot)
@@ -1017,7 +1016,7 @@ function TeamLoadout.SetDelete(handle, slot)
   if not deleted or not save(doc, save_slot, string.format("delete of set %d of %s", n, h)) then
     return false, 0
   end
-  info(string.format("slot %d: set %d of %s deleted, %d team slot(s) got a new empty set", save_slot, n, h, renewed))
+  info(string.format("slot %d: set %d of %s deleted, %d team slot(s) play his pure card now", save_slot, n, h, renewed))
   return true, renewed
 end
 
@@ -1078,7 +1077,7 @@ function TeamLoadout.ExtraCreate(handle, kind, partner, text, match)
   return slot, how
 end
 
--- CMND_VRFW_PLAYER_BUILD_EXTRA_DELETE (charaStHdl, slot) -> true when deleted, and how many team slots got a new empty set
+-- CMND_VRFW_PLAYER_BUILD_EXTRA_DELETE (charaStHdl, slot) -> true when deleted, and how many team slots play his pure card now
 function TeamLoadout.ExtraDelete(handle, slot)
   local doc, save_slot, first = slot_doc()
   local h, n = handle ~= nil and card(handle) or nil, slot_of(slot)
@@ -1089,28 +1088,8 @@ function TeamLoadout.ExtraDelete(handle, slot)
   if not deleted or not save(doc, save_slot, string.format("delete of extra build %d of %s", n, h)) then
     return false, 0
   end
-  info(string.format("slot %d: extra build %d of %s deleted, %d team slot(s) got a new empty set", save_slot, n, h, renewed))
+  info(string.format("slot %d: extra build %d of %s deleted, %d team slot(s) play his pure card now", save_slot, n, h, renewed))
   return true, renewed
-end
-
---- The [exports] function TeamLoadout.ExtraToSet(handle, slot, kind): extra build `slot` of kind `kind` of the card
---- becomes a plain set with what it holds (its fusion was undone, owner 2026-12-15: no icon, no «Miximax: X» name left);
---- the team slots that played it play the set. Answers the set's slot, or -1 and why.
-function TeamLoadout.ExtraToSet(handle, slot, kind)
-  local doc, save_slot, first = slot_doc()
-  local h, n = handle ~= nil and card(handle) or nil, slot_of(slot)
-  if doc == nil or h == nil or n == nil then
-    return -1, "no usable store or card"
-  end
-  local at, why = Shape.extra_to_set(doc, h, n, tostring(kind), first)
-  if at == nil then
-    return -1, why
-  end
-  if not save(doc, save_slot, string.format("extra build %d of %s to set %d", n, h, at)) then
-    return -1, "not kept"
-  end
-  info(string.format("slot %d: extra build %d of %s is set %d now", save_slot, n, h, at))
-  return at
 end
 
 -- CMND_VRFW_PLAYER_BUILD_EXTRA_FIND (charaStHdl, kind, partner charaStHdl or 0) -> the slot of that card's extra build of
@@ -1171,8 +1150,8 @@ function TeamLoadout.BuildRefGet(key, handle, appearance)
   return a ~= nil and a.build or -1
 end
 
--- CMND_VRFW_PLAYER_BUILD_REF_PUT (team key | "", charaStHdl, appearance, slot | -1 = a new empty set) -> true when kept;
--- the slot must be a set or an extra build of the card. The build it played before stays on the card.
+-- CMND_VRFW_PLAYER_BUILD_REF_PUT (team key | "", charaStHdl, appearance, slot | -1 = no set: his pure card) -> true when
+-- kept; the slot must be a set or an extra build of the card. The build it played before stays on the card.
 function TeamLoadout.BuildRefPut(key, handle, appearance, slot)
   local doc, save_slot, first = slot_doc()
   key = doc ~= nil and ref_key(doc, key) or nil
@@ -1180,13 +1159,10 @@ function TeamLoadout.BuildRefPut(key, handle, appearance, slot)
   if key == nil or h == nil or k == nil or n == nil then
     return false
   end
-  if n < 0 then
-    n = Shape.set_create(doc, h, "", "", first)
-    if n == nil then return false end
-  elseif Shape.build_of(doc, h, n, first) == nil then
+  if n >= 0 and Shape.build_of(doc, h, n, first) == nil then
     return false
   end
-  Shape.appearance(doc, key, h, k, true).build = n
+  Shape.appearance(doc, key, h, k, true).build = n >= 0 and n or nil
   if not save(doc, save_slot, string.format("build of %s (appearance %d) in %s", h, k, key)) then
     return false
   end
@@ -1279,8 +1255,8 @@ end
 
 --- The [exports] function CardHolders.TeamLoadouts() ([[VRFW.CardHolder]] of Features/CharacterBank/card_holders.toml): the card ids
 --- of every team slot the active slot's teams keep (a card twice in a team once) and of every card whose builds hold
---- something (a set made in the bank, the sets a deleted dock left on its cards, an extra build): the card box's release
---- rule never takes such a copy, so no set is left under a card the slot no longer has. nil and why when the store is
+--- something (a set made in the bank, the sets a deleted dock left on its cards, an extra build): the duplicate release
+--- never takes such a copy, so no set is left under a card the slot no longer has. nil and why when the store is
 --- not readable.
 function CardHolders.TeamLoadouts()
   local doc = slot_doc()

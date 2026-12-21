@@ -1,0 +1,29 @@
+type = "VRFW.Menu"
+# The backdrop screen of a full-screen 3D scene played over the menus: the game's menu background (mainmenu90_00
+# sub/bg01) drawn in the background pass, under the scene's 3D actors, as the screens that show a 3D model draw it (VRFW
+# object vrfw_model_card_backdrop, the retail mainmenu90_00_background_draw_type_before; docs/framework/menu-veil.md §3).
+# It is drawn by the game's menu shaders, so it takes the interface colour the other menus take (the VRFW theme's tint).
+# Display only (input priority 0, no input row): the caller veils every menu under the scene (VRFW.menu_veil), opens
+# this screen after the veil and closes it when the scene ends. Users: VictoryRoadDeluxe's miximax creation scene, BasicQOL's
+# special move and goal celebration previews.
+[[VRFW.MenuScreen]]
+name = "vrfw_backdrop_menu"
+like = "event_menu"
+set = { priority = 0 }
+base = "event_menu"
+script = "vrfw_backdrop_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "vrfw_backdrop", object = "vrfw_model_card_backdrop", count = 1 },
+]
+commands = []
+resources = [
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_00/mainmenu90_00.g4tx",
+]
+group_base = [
+    { layer = "vrfw_backdrop", flags = [0, 1, 1, 0, 1, 0] },
+]
+group = [
+    { group = "vrfw_backdrop_menu", flags = [1], slice = [0, 1] },
+]

@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus C: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_41"
 text = {
-  en = "South Cirrus (Past) C",
-  es = "South Cirrus (pasado) C",
-  fr = "Nagumohara (passé) C",
-  de = "South Cirrus (früher) C",
-  it = "South Cirrus (passato) C",
-  pt = "Nagumohara (passado) C",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｃ",
-  zh_hans = "过去的南云原C",
-  zh_hant = "過去的南雲原C",
+  en = "Sullivan Elmwood",
+  es = "Sullivan Elmwood",
+  fr = "Sullivan Elmwood",
+  de = "Sullivan Elmwood",
+  it = "Sullivan Elmwood",
+  pt = "Sullivan Elmwood",
+  ja = "[木宮/きのみや] [杉雄/すぎお]",
+  zh_hans = "木宫 杉雄",
+  zh_hant = "木宮 杉雄",
 }
 
 # South Cirrus Past C: own stats and own passive Cirrus Wall (owner 2026-12-03): with a forest teammate: his block power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 166, control = 175, technique = 177, pressure = 217, physical = 279, intelligence = 228, agility = 204, stamina = 215 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Killer_Slide" = 7, "VR.Technique.Spider_Web" = 16, "VR.Technique.Illusory_Ball" = 22, "VR.Technique.Clone_Defence" = 36 }
 
 [edit.passive]
 name = {

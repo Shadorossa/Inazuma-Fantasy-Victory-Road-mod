@@ -40,7 +40,7 @@ function M.chosen(own, move)
 end
 
 --- Move slot `slot` of match unit `unit`, with `move`, takes the recast and tension cost of its grade, and the recast of
---- chosen power `power` (nil = none).
+--- chosen power `power` (nil = none); the rules' `match:recast` multiplier comes after, in the framework.
 function M.apply(unit, slot, move, power)
   VRFW.technique_grades.apply(unit, slot, power and M.of(move, power) or nil)
 end

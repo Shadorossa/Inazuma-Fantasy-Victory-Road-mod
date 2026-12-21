@@ -15,12 +15,12 @@ label = {
   zh_hant = "短傳",
 }
 description = {
-  en = "Keep the ball with short passes: the longer the move lasts\nwithout losing it, the stronger the team.",
-  es = "Mueve el balón con pases cortos: cuanto más dura la jugada\nsin perderlo, más fuerte es el equipo.",
-  fr = "Gardez le ballon en passes courtes : plus l'action dure\nsans le perdre, plus l'équipe est forte.",
-  de = "Halte den Ball mit kurzen Pässen: Je länger der Angriff\nohne Ballverlust dauert, desto stärker das Team.",
-  it = "Muovi palla con passaggi corti: più dura l'azione\nsenza perderla, più forte è la squadra.",
-  pt = "Toque a bola com passes curtos: quanto mais a jogada dura\nsem perdê-la, mais forte é o time.",
+  en = "Keep the ball with short passes: the\nlonger the move lasts without losing\nit, the stronger the team.",
+  es = "Mueve el balón con pases cortos:\ncuanto más dura la jugada sin\nperderlo, más fuerte es el equipo.",
+  fr = "Gardez le ballon en passes courtes :\nplus l'action dure sans le perdre,\nplus l'équipe est forte.",
+  de = "Halte den Ball mit kurzen Pässen: Je\nlänger der Angriff ohne Ballverlust\ndauert, desto stärker das Team.",
+  it = "Muovi palla con passaggi corti: più\ndura l'azione senza perderla, più\nforte è la squadra.",
+  pt = "Toque a bola com passes curtos: quanto mais a\njogada dura sem perdê-la, mais forte é o time.",
   ja = "ショートパスでつなぐチーム。\nボールを失わずに回しつづけるほど強くなる。",
   zh_hans = "以短传控球的队伍。\n不丢球的时间越长，队伍越强。",
   zh_hant = "以短傳控球的隊伍。\n不丟球的時間越長，隊伍越強。",
@@ -48,15 +48,15 @@ icon = "icon_teambuff30"
 effects = { shot_power = "+16%", on = { event = "VR.Event.Pass", by = "team", every = 10, without = { event = "VR.Event.Steal", by = "rival" } }, stack = 1, until = "VR.Event.Shot" }
 icon = "icon_teambuff30"
 text = {
-  en = "After 10 passes without losing the ball:\\nhis next shot's power [CPASSIVE01]+16%[C]",
-  es = "Tras 10 pases sin perder el balón:\\npoder de su siguiente tiro [CPASSIVE01]+16 %[C]",
-  fr = "Après 10 passes sans perdre le ballon :\\npuissance de son prochain tir [CPASSIVE01]+16 %[C]",
-  de = "Nach 10 Pässen ohne Ballverlust:\\nStärke seines nächsten Schusses [CPASSIVE01]+16 %[C]",
-  it = "Dopo 10 passaggi senza perdere palla:\\npotenza del suo prossimo tiro [CPASSIVE01]+16%[C]",
-  pt = "Após 10 passes sem perder a bola:\\npoder do seu próximo chute [CPASSIVE01]+16%[C]",
-  ja = "ボールを失わずにパス10本で\\n自身の次のシュート威力[CPASSIVE01]+16％[C]",
-  zh_hans = "不丢球连续传球10次后：\\n自身下一次射门威力[CPASSIVE01]+16%[C]",
-  zh_hant = "不丟球連續傳球10次後：\\n自身下一次射門威力[CPASSIVE01]+16%[C]",
+  en = "After 10 passes without losing the ball, Next Shot Power [CPASSIVE01]+16%[C]",
+  es = "Tras 10 pases sin perder el balón, poder del siguiente tiro [CPASSIVE01]+16 %[C]",
+  fr = "Après 10 passes sans perdre le ballon, puissance du prochain tir [CPASSIVE01]+16 %[C]",
+  de = "Nach 10 Pässen ohne Ballverlust, Kraft des nächsten Schusses [CPASSIVE01]+16 %[C]",
+  it = "Dopo 10 passaggi senza perdere palla, potenza del prossimo tiro [CPASSIVE01]+16%[C]",
+  pt = "Após 10 passes sem perder a bola, poder do próximo chute [CPASSIVE01]+16%[C]",
+  ja = "ボールを失わずにパス10本で、次のシュート威力[CPASSIVE01]+16％[C]",
+  zh_hans = "不丢球连续传球10次后，下一次射门威力[CPASSIVE01]+16%[C]",
+  zh_hant = "不丟球連續傳球10次後，下一次射門威力[CPASSIVE01]+16%[C]",
 }
 
 [add.passive.Control]
@@ -68,13 +68,13 @@ effects = { tension = "+12", on = { event = "VR.Event.Pass", by = "team", every 
 icon = "icon_teambuff38"
 adds_up = false
 text = {
-  en = "Every 10 passes without losing the ball:\\nteam tension [CPASSIVE01]+12[C] (does not add up)",
-  es = "Cada 10 pases sin perder el balón:\\ntensión del equipo [CPASSIVE01]+12[C] (no se acumula)",
-  fr = "Toutes les 10 passes sans perdre le ballon :\\ntension de l'équipe [CPASSIVE01]+12[C] (non cumulable)",
-  de = "Alle 10 Pässe ohne Ballverlust:\\nTeamspannung [CPASSIVE01]+12[C] (nicht kumulativ)",
-  it = "Ogni 10 passaggi senza perdere palla:\\ntensione della squadra [CPASSIVE01]+12[C] (non cumulabile)",
-  pt = "A cada 10 passes sem perder a bola:\\ntensão do time [CPASSIVE01]+12[C] (não acumula)",
-  ja = "ボールを失わずにパス10本ごとに\\nチームのテンション[CPASSIVE01]+12[C]（重複しない）",
-  zh_hans = "不丢球每传球10次：\\n全队士气[CPASSIVE01]+12[C]（不叠加）",
-  zh_hant = "不丟球每傳球10次：\\n全隊士氣[CPASSIVE01]+12[C]（不疊加）",
+  en = "After every 10 passes without losing the ball, Team Tension [CPASSIVE01]+12[C] (Non-stackable)",
+  es = "Cada 10 pases sin perder el balón, tensión del equipo [CPASSIVE01]+12[C] (No acumulable)",
+  fr = "Toutes les 10 passes sans perdre le ballon, tension de l'équipe [CPASSIVE01]+12[C] (Non cumulable)",
+  de = "Alle 10 Pässe ohne Ballverlust, Spannung der Mannschaft [CPASSIVE01]+12[C] (Nicht stapelbar)",
+  it = "Ogni 10 passaggi senza perdere palla, tensione squadra [CPASSIVE01]+12[C] (Non cumulabile)",
+  pt = "A cada 10 passes sem perder a bola, tensão do time [CPASSIVE01]+12[C] (Não acumulável)",
+  ja = "ボールを失わずにパス10本ごとに、チームのテンション[CPASSIVE01]+12[C]（重複不可）",
+  zh_hans = "不丢球每传球10次，本队士气[CPASSIVE01]+12[C]（不可叠加）",
+  zh_hant = "不丟球每傳球10次，本隊士氣[CPASSIVE01]+12[C]（不可疊加）",
 }

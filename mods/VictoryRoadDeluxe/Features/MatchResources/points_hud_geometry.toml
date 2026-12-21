@@ -52,19 +52,24 @@ gap = 140                    # between the two facing bars (the rival's tag sits
 y = 430                      # the bars' centre above the screen centre
 tag_gap = 2                  # between a tag and its bar's frame
 
-# The looks of the bars: the fill sprite (none keeps the retail fill), the tag sprite and the tag's width over its height.
+# The looks of the bars: the fill sprite (none keeps the retail fill; the fills are in the points HUD's atlas for every
+# language), the tag sprite, the atlas of the tag (the lettered tags are in the atlas with a file for each language, the
+# SP tag in the one for all languages: Images/victoryroaddeluxe_points_hud) and the tag's width over its height.
 # The bubble bars draw the tag as each bar's resource icon on its left, as tall as the bar, the widest tag's column plus
 # the bar centred under the bubble; the aura buff row draws it one stack slot tall (../victoryroaddeluxe_points_buff_bar).
 [looks.pe]
 tag = "victoryroaddeluxe_points_pe_tag01"
+tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"
 tag_aspect = 2.0
 
 [looks.peg]
 fill = "victoryroaddeluxe_points_peg_fill01"
 tag = "victoryroaddeluxe_points_peg_tag01"
+tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"
 tag_aspect = 2.4285714
 
 [looks.sp]
 fill = "victoryroaddeluxe_points_sp_fill01"
 tag = "victoryroaddeluxe_points_sp_tag01"
+tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx"
 tag_aspect = 2.4285714

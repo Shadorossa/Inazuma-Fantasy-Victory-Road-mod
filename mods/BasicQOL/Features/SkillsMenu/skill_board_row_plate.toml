@@ -1,0 +1,17 @@
+type = "VRFW.Menu"
+if_mod = "VictoryRoadDeluxe"
+# VictoryRoadDeluxe's skill board move plate (victoryroaddeluxe_skill_board_row_plate, its copy of soccer11_09: SkillBoard/
+# Menus/menu.toml) gets BasicQOL's two moves of the player page move rows (skills_menu.toml): the move card's badge inside
+# the row and the focus frame grown 22 up for the move frames. A copy starts from the game's layout
+# (docs/internal/types/menu.md), so they are given to it here, in the plate's own units (its _pos_base01 is 9 right).
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+translate = [168.0, 49.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm"
+joint = "_sp_list_focus01"
+translate = [-271.0, 54.0]
+scale = [524.0, 86.0, 1.0]

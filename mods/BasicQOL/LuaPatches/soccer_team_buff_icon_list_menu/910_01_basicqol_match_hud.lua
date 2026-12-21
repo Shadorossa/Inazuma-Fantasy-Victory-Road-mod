@@ -54,6 +54,7 @@ local HLB_CMND_POS = 1389957207
 local HLB_CMND_SCALE = 3778714801
 local HLB_vis = {}
 local HLB_count = 0
+local HLB_version = 0      -- counts the changes of the shown icons (the strip lays its row out again on a change)
 local HLB_aura_count = 0   -- the round icons shown (the game puts the team tiles after them)
 local HLB_anchor_x = 0     -- the row anchor's x as last placed
 local HLB_last = nil       -- the anchor place last written (nil = write it at the next Step)
@@ -87,6 +88,7 @@ local function HLB_Observe(id, layer, idx, on)
   if (t[k] == true) ~= v then
     t[k] = v
     HLB_count = HLB_count + (v and 1 or -1)
+    HLB_version = HLB_version + 1
     if layer == HLB_AURA then
       HLB_aura_count = HLB_aura_count + (v and 1 or -1)
     end
@@ -207,13 +209,17 @@ local function HLB_GameTiles()
 end
 
 -- What hud_passives.lua reads of the game's row: the game's step between two tiles (tile units), the place of a row
--- item in the anchor joint's pixels (x, y from its x in tile units) and the shown game tiles with their side.
+-- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side and the
+-- version of the shown tiles (it changes whenever one is shown or hidden).
 BasicQOL.match_buff = {
   step = HLB_STEP,
   place = function(units)
     return HLB_PlaceX(units), HLB_PlaceY(0)
   end,
   game_tiles = HLB_GameTiles,
+  version = function()
+    return HLB_version
+  end,
 }
 
 local function HLB_Apply(force)
@@ -234,34 +240,7 @@ end
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 
 --- Wraps global `name` once for `owner`: runs `after` with the same arguments after the previous function (needs the Wrap section).
@@ -717,8 +696,9 @@ local function HPS_PlaceCopies()
 end
 
 -- One frame, right after the game's own Step drew its tiles for the same controlled player: reads his tiles every
--- passives_refresh_frames frames (or when he changes), redraws the changed tiles, shows or hides the face and the bar,
--- lays the row out and places the added layers.
+-- passives_refresh_frames frames (or when he changes), redraws the changed tiles, and only when the row changed (his
+-- tiles read again, a piece set up, a game tile shown or hidden) lays the row out, shows or hides the bar and places
+-- the added layers.
 local function HPS_Step()
   local face_ready = M.ready[HPS_FACE] == true
   local top_ready = M.ready[HPS_FACE_TOP] == true
@@ -730,6 +710,7 @@ local function HPS_Step()
   if changed then
     M.hdl = hdl
     M.face_drawn = false
+    M.dirty = true
   end
   if face_ready and not M.face_drawn then
     M.face_drawn = true
@@ -740,13 +721,17 @@ local function HPS_Step()
     M.top_drawn = true
     HPS_FaceTop(face_ready and hdl or 0)
   end
-  if changed or M.frame % math.max(1, HPS_Value("passives_refresh_frames")) == 0 then
+  -- Read once like every hud_layout value (hud_config.lua keeps them for the menu's life).
+  M.refresh_every = M.refresh_every or math.max(1, HPS_Value("passives_refresh_frames"))
+  if changed or M.frame % M.refresh_every == 0 then
     M.tiles = hdl ~= 0 and HPS_Read(hdl) or {}
+    M.dirty = true
   end
   local slots = tile_ready and (M.slots or HPS_Menu(HPS_CREATE_LAYER_NUM, HPS_TILE) or 0) or 0
   M.slots = tile_ready and slots or M.slots
   while #M.tiles > slots do
     table.remove(M.tiles)
+    M.dirty = true
   end
   for inst = 0, slots - 1 do
     local t = M.tiles[inst + 1]
@@ -760,6 +745,13 @@ local function HPS_Step()
       end
     end
   end
+  local buff = BasicQOL.match_buff
+  local version = buff ~= nil and buff.version() or 0
+  if not M.dirty and version == M.buff_version then
+    return
+  end
+  M.dirty = false
+  M.buff_version = version
   HPS_Layout()
   local bar = false
   for _, item in ipairs(M.layout.items) do
@@ -830,6 +822,7 @@ local function HPS_SetupPiece(layer, inst)
   HPS_Menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, layer, sx, s, 1, inst)
   M.placed[layer .. ":" .. inst] = nil
   M.ready[layer] = true
+  M.dirty = true
   HPS_ListenCtrl()
   if layer == HPS_TILE then
     M.shown[inst] = nil
@@ -853,34 +846,7 @@ end
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 
 --- Wraps global `name` once for `owner`: runs `after` with the same arguments after the previous function (needs the Wrap section).

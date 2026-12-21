@@ -1,6 +1,6 @@
 -- lua_patch.scope: lazy
 -- VRFW.opened_menu: a menu opened over this one, from the moment it is asked to open until it has gone (the list panel,
--- the team warning window, the hidden bank and a mod's own screens). Defines functions only: no engine call at load time.
+-- the team warning window and a mod's own screens). Defines functions only: no engine call at load time.
 if VRFW.opened_menu == nil then
   local M = {}
   --- Advanced: Namespace of the menus opened over this one: shown(menu), open(menu, frames[, up]).

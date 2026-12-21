@@ -1,10 +1,12 @@
 -- BasicQOL «Pasivas de jugador»: a page of «Bonificaciones de equipo» after «Pasivas de equipo» (VRFW.team_bonus_pages,
--- layers in Features/PassiveEditor/player_passives.toml). Two columns of player cards, paired by rows: each card is the player's
--- miniface and name over the passives of his passive slots (a slot the slot rules keep empty reads no passive), one row
--- per passive effect (the same effect and condition are one effect id: their values summed), drawn by the game's own
--- UpdateListItem like the team passive rows. The players are the team the screen shows: its 11 and its bench, in the
--- team's slot order (a player without an unlocked passive in those slots has no card). Up / down (or the wheel) scroll
--- by one row when the cards do not fit. The team is read once per screen open (when the page is asked whether it shows).
+-- layers in Features/PassiveEditor/player_passives.toml). The cells of «Pasivas de equipo»: two a line, a player's cell
+-- (miniface and name) first on a line of its own, then a row per passive effect of his (the same effect and condition are
+-- one effect id: their values summed), drawn by the game's own UpdateListItem like the team passive rows. Only what
+-- counts in a match (CMND_VRFW_TEAM_BONUS_MEMBERS, docs/framework/passive-bench.md): a starter his unlocked slots and his
+-- own passive (CMND_VRFW_OWN_PASSIVE); a bench player his own passive alone at the bench's share, the row's number the
+-- shared one and, small and grey, «(whole × 1/2)»; the staff the slots whose passive gives the players a staff passive.
+-- A member with nothing that counts has no cell. Up / down (or the wheel) scroll by one line when the cells do not fit.
+-- The team is read once per screen open (when the page is asked whether it shows).
 -- When this file runs before the framework's library, the page waits in the library's queue.
 local function register(Pages)
   local C = VRFW.commands
@@ -20,7 +22,15 @@ local function register(Pages)
   local PASSIVE = C.GET_CHARA_TEAM_PASSIVE_INFO   -- (hdl, slot, field): 0 passive id, 1 value, 2 unlocked
   local EFFECT_OF = C.PASSIVE_EFFECT           -- (passive id) -> ok, its effect id (retail soccer_common).
   local NAME = C.GET_CHARA_NAME_TEXT           -- (hdl) -> the player's name
+  local MEMBERS = C.VRFW_TEAM_BONUS_MEMBERS    -- (team set) -> bench share, then handle, place, staff slot bits per member
+  local OWN = C.VRFW_OWN_PASSIVE               -- (hdl) -> his own passive id, open
+  local SKILL_INFO, INFO_VALUE = C.GET_PASSIVE_SKILL_INFO, 1                -- (field, passive id): 1 its value
+  local DESCRIPTION = C.PASSIVE_DESCRIPTION    -- (passive id, 0) -> has, its text
+  local STARTER, BENCH, STAFF = 0, 1, 2        -- a member's place (CMND_VRFW_TEAM_BONUS_MEMBERS)
   local crc32 = VRFW.crc32
+  local PART, PART_PERCENT = crc32("BasicQOL.PlayerPassivesPart"), crc32("BasicQOL.PlayerPassivesPartPercent")
+  local PART_NODE = crc32("_text_archetype01") -- the row's small right text (VRFW Archetypes/Menus/team_bonus_row.toml)
+  local GREY, PLAIN = "[CGRAYOUT04]", "[C]"
   local MENU_CTRL = { crc32("MENU_CTRL") }                               -- The controls the keys are asked on.
   local ANALOG_CTRL = { crc32("MENU_CTRL_WITH_ANALOG_MOVE_FOCUS") }      -- Diagnostics only.
   local KEYS = { up = { crc32("CMD_UP"), crc32("CMD_VRFW_WHEEL_UP") }, down = { crc32("CMD_DOWN"), crc32("CMD_VRFW_WHEEL_DOWN") } }
@@ -43,8 +53,7 @@ local function register(Pages)
   local LIST_TOP, LIST_BOTTOM, TOP_PAD = 251, 939, 10
   local COLUMN_X = { 539, 1920 - 539 }
   local ROW_HALF_W, ROW_HALF_H, ROW_STEP = 414, 46, 84
-  local HEAD_H, HEAD_HALF_H, HEAD_INSET = 96, 50, 24
-  local CARD_GAP = 18
+  local HEAD_HALF_H, HEAD_INSET = 50, 24
 
   local S = { slots = nil, cards = {}, elems = {}, total = 0, scroll = 0, max_scroll = 0, active = false, opening = nil,
     ready = false, row_set = {}, head_set = {}, row_key = {}, head_key = {}, held = {} }
@@ -57,75 +66,136 @@ local function register(Pages)
     return VRFW.host.menu_command(...)
   end
 
-  -- The cards of the team the screen shows: { handle, name, rows = { { effect, value } } }.
+  -- An amount as the row shows it (the game's decimals for that effect).
+  local function shown(effect, value)
+    if type(MENU_DEF) == "table" and type(MENU_DEF.CalcPassiveEffectNeedDecimalDigitAndDisplayValue) == "function" then
+      local digits, v = MENU_DEF.CalcPassiveEffectNeedDecimalDigitAndDisplayValue(effect, value)
+      if type(digits) == "number" and type(v) == "number" then
+        return string.format("%." .. math.max(0, math.floor(digits)) .. "f", v)
+      end
+    end
+    return string.format("%g", value)
+  end
+
+  -- A share as a part: «1/2», else its number.
+  local function part_of(share)
+    local n = 1 / share
+    return math.abs(n - math.floor(n + 0.5)) < 1e-6 and string.format("1/%d", math.floor(n + 0.5)) or string.format("%g", share)
+  end
+
+  -- The small grey «(whole × part)» of a shared row.
+  local function part_text(passive, effect, whole, share)
+    local has, text = cmd(DESCRIPTION, passive, 0)
+    local percent = has == true and type(text) == "string" and string.find(text, "%", 1, true) ~= nil
+    local form = cmd(C.TEXT_GET, percent and PART_PERCENT or PART)
+    if type(form) ~= "string" then
+      return ""
+    end
+    form = string.gsub(form, "{1}", (string.gsub(shown(effect, whole), "%%", "%%%%")))
+    form = string.gsub(form, "{2}", part_of(share))
+    return GREY .. form .. PLAIN
+  end
+
+  -- A row of passive `passive` of `value` into `card`: whole rows of one effect summed, a shared one a row of its own.
+  local function add_row(card, by_effect, passive, value, share)
+    local ok, effect = cmd(EFFECT_OF, passive)
+    if not (ok == true and type(effect) == "number" and effect ~= 0 and type(value) == "number") then
+      return false
+    end
+    if share < 1 then
+      card.rows[#card.rows + 1] = { effect = effect, value = value * share, part = part_text(passive, effect, value, share) }
+      return true
+    end
+    local row = by_effect[effect]
+    if row == nil then
+      row = { effect = effect, value = 0, part = "" }
+      by_effect[effect] = row
+      card.rows[#card.rows + 1] = row
+    end
+    row.value = row.value + value
+    return true
+  end
+
+  -- The member's unlocked slots in `bits` (nil = all) as rows; a word per slot for the log.
+  local function add_slots(card, by_effect, hdl, bits, why)
+    for slot = 0, BasicQOL.passive_session.SLOT_COUNT - 1 do
+      local ok, id = cmd(PASSIVE, hdl, slot, 0)
+      local oku, unlocked = cmd(PASSIVE, hdl, slot, 2)
+      local counts = bits == nil or math.floor(bits / 2 ^ slot) % 2 == 1
+      if counts and ok == true and type(id) == "number" and id ~= 0 and oku == true and unlocked == true then
+        local _, value = cmd(PASSIVE, hdl, slot, 1)
+        why[#why + 1] = string.format("s%d %s=%s%s", slot, tostring(id), tostring(value), add_row(card, by_effect, id, value, 1) and "" or " (no effect)")
+      end
+    end
+  end
+
+  -- His own passive at `share` as a row.
+  local function add_own(card, by_effect, hdl, share, why)
+    local id, open = cmd(OWN, hdl)
+    if type(id) ~= "number" or id == 0 or open ~= true then
+      return
+    end
+    local value = cmd(SKILL_INFO, INFO_VALUE, id)
+    why[#why + 1] = string.format("own %s=%s x%g%s", tostring(id), tostring(value), share, add_row(card, by_effect, id, value, share) and "" or " (no effect)")
+  end
+
+  -- The cells of the team the screen shows: { handle, name, rows = { { effect, value, part } } }, only what counts.
   local function read_cards()
     local ctx = Pages.context()
     if ctx == nil then
       return {}
     end
     local set = ctx.in_match and VRFW.team_loadout.active_set() or ctx.dock
-    local members = type(set) == "number" and VRFW.team_loadout.members(set) or nil
-    if members == nil then
+    local answer = { cmd(MEMBERS, set) }
+    local share = answer[1]
+    if type(share) ~= "number" then
       log("team not readable:", tostring(set))
       return {}
     end
     local cards = {}
-    -- Diagnostics: the team read and, per player, each slot's id / unlocked / value / effect answers.
-    log(string.format("team set %s (in match %s): %d member(s)", tostring(set), tostring(ctx.in_match), #members))
-    for _, hdl in ipairs(members) do
-      local card, by_effect = { handle = hdl, rows = {} }, {}
-      local why = {}
-      for slot = 0, BasicQOL.passive_session.SLOT_COUNT - 1 do
-        local ok, id = cmd(PASSIVE, hdl, slot, 0)
-        local oku, unlocked = cmd(PASSIVE, hdl, slot, 2)
-        if not (ok == true and type(id) == "number" and id ~= 0 and oku == true and unlocked == true) then
-          why[#why + 1] = string.format("s%d id %s/%s unl %s/%s (skipped)", slot, tostring(ok), tostring(id), tostring(oku), tostring(unlocked))
-        else
-          local okv, value = cmd(PASSIVE, hdl, slot, 1)
-          local oke, effect = cmd(EFFECT_OF, id)
-          why[#why + 1] = string.format("s%d id %s val %s/%s eff %s/%s", slot, tostring(id), tostring(okv), tostring(value), tostring(oke), tostring(effect))
-          if okv == true and oke == true and type(value) == "number" and type(effect) == "number" and effect ~= 0 then
-            local row = by_effect[effect]
-            if row == nil then
-              row = { effect = effect, value = 0 }
-              by_effect[effect] = row
-              card.rows[#card.rows + 1] = row
-            end
-            row.value = row.value + value
-          end
-        end
+    for at = 2, #answer - 2, 3 do
+      local hdl, place, bits = answer[at], answer[at + 1], answer[at + 2]
+      local card, by_effect, why = { handle = hdl, rows = {} }, {}, {}
+      if place == STARTER then
+        add_slots(card, by_effect, hdl, nil, why)
+        add_own(card, by_effect, hdl, 1, why)
+      elseif place == BENCH then
+        if share > 0 then add_own(card, by_effect, hdl, share, why) end
+      elseif place == STAFF then
+        add_slots(card, by_effect, hdl, bits, why)
       end
       local name = cmd(NAME, hdl)
       card.name = type(name) == "string" and name or ""
       if #card.rows > 0 then
         cards[#cards + 1] = card
       end
-      log(string.format("%08X %s: %d row(s)%s; %s", VRFW.ids.unsigned_or(hdl, 0), card.name, #card.rows,
-        #card.rows > 0 and "" or " (no card)", table.concat(why, "; ")))
+      -- Diagnostics: each member's place and what of his counts.
+      log(string.format("%08X %s (place %s): %d row(s); %s", VRFW.ids.unsigned_or(hdl, 0), card.name, tostring(place),
+        #card.rows, table.concat(why, "; ")))
     end
-    log(string.format("%d card(s) of %d member(s)", #cards, #members))
+    log(string.format("team set %s (in match %s), bench share %g: %d cell(s)", tostring(set), tostring(ctx.in_match), share, #cards))
     return cards
   end
 
-  -- The heads and rows of the cards, two cards a line (content y, down from the list's top).
+  -- The cells, two a line like «Pasivas de equipo»: a player's cell first on a line of its own, then his rows (content
+  -- y, down from the list's top).
   local function lay_out(cards)
-    local elems, y0 = {}, 0
-    for i = 1, #cards, 2 do
-      local tall = 0
-      for c = 0, 1 do
-        local card = cards[i + c]
-        if card ~= nil then
-          local cx = COLUMN_X[c + 1]
-          elems[#elems + 1] = { kind = "head", card = card, x = cx - ROW_HALF_W + HEAD_INSET, y = y0 + HEAD_H / 2 }
-          for j, row in ipairs(card.rows) do
-            elems[#elems + 1] = { kind = "row", row = row, x = cx, y = y0 + HEAD_H + ROW_HALF_H + (j - 1) * ROW_STEP }
-          end
-          tall = math.max(tall, HEAD_H + #card.rows * ROW_STEP)
-        end
+    local elems, cell = {}, 0
+    for _, card in ipairs(cards) do
+      cell = cell + cell % 2
+      local cells = { { kind = "head", card = card } }
+      for _, row in ipairs(card.rows) do
+        cells[#cells + 1] = { kind = "row", row = row }
       end
-      y0 = y0 + tall + CARD_GAP
+      for _, e in ipairs(cells) do
+        local cx = COLUMN_X[cell % 2 + 1]
+        e.x = e.kind == "head" and cx - ROW_HALF_W + HEAD_INSET or cx
+        e.y = math.floor(cell / 2) * ROW_STEP + ROW_HALF_H
+        elems[#elems + 1] = e
+        cell = cell + 1
+      end
     end
-    local total = math.max(0, y0 - CARD_GAP)
+    local total = math.ceil(cell / 2) * ROW_STEP
     local over = total + TOP_PAD - (LIST_BOTTOM - LIST_TOP)
     return elems, total, over > 0 and math.ceil(over / ROW_STEP) * ROW_STEP or 0
   end
@@ -171,6 +241,7 @@ local function register(Pages)
     if S.row_key[k] ~= e.row then
       S.row_key[k] = e.row
       UpdateListItem(ROW, k, e.row.effect, e.row.value, 0, 0)
+      menu(C.SET_MENU_TEXT_STRING, ROW, PART_NODE, e.row.part, k)
     end
     menu(C.SET_LAYER_LOCAL_POS, ROW, e.x, -sy, 0, k)
     menu(C.SET_LAYER_VISIBLE, ROW, k, true)

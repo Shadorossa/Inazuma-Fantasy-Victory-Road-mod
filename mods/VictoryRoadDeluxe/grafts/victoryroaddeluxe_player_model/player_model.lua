@@ -618,10 +618,12 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- the player page block (VictoryRoadDeluxe.on_plate_key), taken while the form page shows a player with more than one
   -- form, also when the «Cambiar forma» key host covers this menu: that key's default pad button is R3 too, and on the
   -- screens of the plate the retail R3 row sits first on the same layers, so only the retail row ever hears the pad press
-  -- (owner 2026-12-10, «no funciona RS del mando»). On other pages R3 keeps opening the move detail. true = the key is
+  -- (owner 2026-12-10, «no funciona RS del mando»). On other pages, and on the page types of [plate.forms] r3_free_pages
+  -- (the special moves page: N «Confirmación de supertécnica», owner 2026-12-20), R3 keeps opening the move detail
+  -- (VictoryRoadDeluxe.PAGE_MODEL_FORM_R3, set by the page). true = the key is
   -- taken (the screen's move detail does not open too).
   function M.form_key()
-    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true or (#M.forms <= 1 and M.locked_forms == 0) then
+    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_R3 ~= true or (#M.forms <= 1 and M.locked_forms == 0) then
       return false
     end
     M.form_press("R3")

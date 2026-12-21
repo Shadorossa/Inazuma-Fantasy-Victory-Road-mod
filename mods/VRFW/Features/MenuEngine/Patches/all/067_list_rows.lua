@@ -44,6 +44,15 @@ if VRFW.list_rows == nil then
     -- the list window sizes of sub_window_group getMaxParamNum, shortest first: the rows each shows and its size code
     SIZE_CODES = {{rows = 2, code = 0}, {rows = 3, code = 1}, {rows = 4, code = 2}, {rows = 5, code = 6},
       {rows = 6, code = 3}, {rows = 7, code = 7}, {rows = 8, code = 8}, {rows = 9, code = 4}},
+    -- retail sub window kinds (MENU_DEF.OpenSubWindow argument 11) a caller names
+    WINDOW_KIND = {
+      LIST_VIEW = 22,                 -- win05_11_sub_list_locator_15: the command list of the bank and the team dock
+    },
+    -- the rows a list view kind draws (its objbin CMenuListViewSubWindowCommon mViewNum): a taller size code only
+    -- grows the panel round the same rows, with the list view's scroll row drawn in the empty room
+    VIEW_ROWS = {
+      [22] = 6,
+    },
   }
   --- Advanced: Namespace: the declared list rows of menus and their sub window hooks.
   VRFW.list_rows = R
@@ -99,12 +108,15 @@ if VRFW.list_rows == nil then
     end
   end
 
-  --- Advanced: The size code of a list sub window (MENU_DEF.OpenSubWindow) of `rows` rows and the rows it shows: the
-  --- shortest window that shows them all, so no empty room and no scroll bar; past the tallest one the list scrolls.
-  function R.size_code(rows)
+  --- Advanced: The size code of a list sub window (MENU_DEF.OpenSubWindow) of `rows` rows and sub window `kind`, and
+  --- the rows it shows: the shortest window that shows them all, so no empty room and no scroll bar; past the tallest
+  --- one the kind draws (VIEW_ROWS, else the tallest code) the list scrolls in a window of that height.
+  function R.size_code(rows, kind)
+    local most = R.VIEW_ROWS[kind] or R.SIZE_CODES[#R.SIZE_CODES].rows
+    local wanted = math.max(1, math.min(rows, most))
     for _, size in ipairs(R.SIZE_CODES) do
-      if rows <= size.rows then
-        return size.code, math.max(1, rows)
+      if wanted <= size.rows then
+        return size.code, wanted
       end
     end
     local tallest = R.SIZE_CODES[#R.SIZE_CODES]

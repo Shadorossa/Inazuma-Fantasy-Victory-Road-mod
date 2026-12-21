@@ -1,0 +1,44 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+# Cold Front (Christmas) (Inazuma Eleven Cross, Christmas update of 2026-12-18, ev60_91006_WhiteDoubleImpact, Cross move 11027):
+# Cold Front (whs02930) with Cross's Christmas particles (ribbons, Christmas baubles and stars) over its own cut-in. Cross's event is
+# the retail event ev60_02930 with those particles added, so the cut-in is a copy of the base's
+# (white_double_impact_christmas_Cold_Front_Christmas.animations.toml) and the particles are own effect objects played beside the base's (Effects/,
+# frozen built assets listed in `_frozen_assets.tsv`; scratch side F:/IEVR/Agents/Scratch/cxdec/moves/tech.py).
+# Cross's move data is not in the caches: its numbers, element, growth and description are its base's, its series
+# Cross's. Its banner and sound are the base's (Cross plays the base's banner art and the base's sound cues).
+# Nobody learns it by level: it is sold in the Special Moves shop like the Halloween Cross moves.
+[[add]]
+id = "White_Double_Impact_Christmas"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Cold_Front"
+growth_type = "plus_z"
+order = 41
+manual = true
+event = "VictoryRoadDeluxe.Technique.White_Double_Impact_Christmas"
+description_text = "base"
+name = {
+  en = "Cold Front (Christmas)",
+  es = "Frente frío (Navidad)",
+  fr = "Front froid (Noël)",
+  de = "Kaltfront (Weihnachten)",
+  it = "Doppio Impatto Algido (Natale)",
+  pt = "Nevasca Dupla (Natal)",
+  ja = "ホワイト・ダブルインパクト（クリスマス）",
+  zh_hans = "纯白双星龙卷风（圣诞节）",
+  zh_hant = "極白雙星龍捲風（聖誕節）",
+}
+
+# Cross's Christmas particles over the base's own effect object, in objects by time so each stays in the effect budget;
+# the copy's cuts are c0010, c0020..., the objects keep the base object's clip names
+[[add.event_effect]]
+event = "white_double_impact_christmas"
+object = "Effects/ev60951601/ev60951601.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }
+
+[[add.event_effect]]
+event = "white_double_impact_christmas"
+object = "Effects/ev60951602/ev60951602.objbin"
+cuts = ["c0020", "c0030", "c0040", "c0050"]
+clips = { c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }

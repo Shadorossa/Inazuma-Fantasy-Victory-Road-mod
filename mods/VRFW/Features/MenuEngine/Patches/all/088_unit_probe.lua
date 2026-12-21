@@ -2,8 +2,8 @@
 -- VRFW.unit_probe (docs/framework/hud-quad.md «Unit probe»): measures how a layer's local position moves something on
 -- screen, without assuming a sign or a unit. The engine computes a screen position when it draws, so a local position
 -- set now reads back only some frames later: one probe step is called per frame, it places the local origin, reads
--- the screen position, places one probe move, reads again and puts the origin back. Used by the HUD quad placer, the
--- team dock's card box pill and the skill move prompt. Defines functions only: no engine call at load time.
+-- the screen position, places one probe move, reads again and puts the origin back. Used by the HUD quad placer and the
+-- skill move prompt. Defines functions only: no engine call at load time.
 if VRFW.unit_probe == nil then
   local Probe = {}
   --- Internal: metatable index of a probe.

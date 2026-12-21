@@ -1,0 +1,46 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+# Ursa Rager (Christmas) (Inazuma Eleven Cross, Christmas update of 2026-12-18, ev60_91007_HissatsuKumagoroshiZan, Cross move 13026):
+# Ursa Rager (whs02920) with Cross's Christmas particles (ribbons, Christmas baubles, sweets and stars) over its own cut-in. Cross's event is
+# the retail event ev60_02920 with those particles added, so the cut-in is a copy of the base's
+# (kumagoroshi_zan_christmas_Ursa_Rager_Christmas.animations.toml) and the particles are own effect objects played beside the base's (Effects/,
+# frozen built assets listed in `_frozen_assets.tsv`; scratch side F:/IEVR/Agents/Scratch/cxdec/moves/tech.py).
+# The shine Cross draws only on the hanging decorations (a stencil, which the game has not for effects) is an
+# additive white twin of each decoration, lit frame by frame by that shine.
+# Cross's move data is not in the caches: its numbers, element, growth and description are its base's, its series
+# Cross's. Its banner and sound are the base's (Cross plays the base's banner art and the base's sound cues).
+# Nobody learns it by level: it is sold in the Special Moves shop like the Halloween Cross moves.
+[[add]]
+id = "Kumagoroshi_Zan_Christmas"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Ursa_Rager"
+growth_type = "go"
+order = 42
+manual = true
+event = "VictoryRoadDeluxe.Technique.Kumagoroshi_Zan_Christmas"
+description_text = "base"
+name = {
+  en = "Ursa Rager (Christmas)",
+  es = "Remate cazaosos (Navidad)",
+  fr = "Ours enragé (Noël)",
+  de = "Bärentöter-Schnitt (Weihnachten)",
+  it = "Furia dell'Orso (Natale)",
+  pt = "Fúria da Ursa Maior (Natal)",
+  ja = "必殺クマゴロシ斬（クリスマス）",
+  zh_hans = "击熊必杀·斩（圣诞节）",
+  zh_hant = "擊熊必殺·斬（聖誕節）",
+}
+
+# Cross's Christmas particles over the base's own effect object, in objects by time so each stays in the effect budget;
+# the copy's cuts are c0010, c0020..., the objects keep the base object's clip names
+[[add.event_effect]]
+event = "kumagoroshi_zan_christmas"
+object = "Effects/ev60951701/ev60951701.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }
+
+[[add.event_effect]]
+event = "kumagoroshi_zan_christmas"
+object = "Effects/ev60951702/ev60951702.objbin"
+cuts = ["c0030", "c0040", "c0050"]
+clips = { c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }

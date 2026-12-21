@@ -15,19 +15,19 @@ label = {
   zh_hant = "搶斷突進",
 }
 description = {
-  en = "Steal and run: win the ball anywhere on the pitch\nand attack before the rival gets back.",
+  en = "Steal and run: win the ball anywhere on the\npitch and attack before the rival gets back.",
   es = "Roba y corre: quita el balón en cualquier zona\ny ataca antes de que el rival se coloque.",
-  fr = "Volez et partez : récupérez le ballon n'importe où\net attaquez avant que l'adversaire ne se replace.",
-  de = "Erobern und los: Hol dir den Ball überall auf dem Feld\nund greif an, bevor der Gegner steht.",
+  fr = "Volez et partez : récupérez le ballon\nn'importe où et attaquez avant que\nl'adversaire ne se replace.",
+  de = "Erobern und los: Hol dir den Ball überall auf\ndem Feld und greif an, bevor der Gegner steht.",
   it = "Ruba e corri: conquista palla in ogni zona\ne attacca prima che il rivale si sistemi.",
-  pt = "Roube e corra: tome a bola em qualquer lugar\ne ataque antes que o rival se arrume.",
+  pt = "Roube e corra: tome a bola em qualquer\nlugar e ataque antes que o rival se arrume.",
   ja = "奪ってすぐ攻めるチーム。\nどこでもボールを奪い、相手がもどる前にしかけよう。",
   zh_hans = "抢断即进攻的队伍。\n在任何位置夺球，趁对手未回防发起攻击。",
   zh_hant = "搶斷即進攻的隊伍。\n在任何位置奪球，趁對手未回防發起攻擊。",
 }
 up = { charge = "+2", on = { event = "VR.Event.Steal", by = "team" } }
 down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 15 } }
-per_level = { move_speed = "+3%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 1, seconds = 15 }, to = "team" }
+per_level = { move_speed = "+3%", to = "team" }
 
 [add.passive.Dribble]
 effects = { dribble_power = "+14%", on = "VR.Event.Steal", stack = { max = 1, seconds = 15 } }

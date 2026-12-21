@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus G: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -41,15 +45,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_45"
 text = {
-  en = "South Cirrus (Past) G",
-  es = "South Cirrus (pasado) G",
-  fr = "Nagumohara (passé) G",
-  de = "South Cirrus (früher) G",
-  it = "South Cirrus (passato) G",
-  pt = "Nagumohara (passado) G",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｇ",
-  zh_hans = "过去的南云原G",
-  zh_hant = "過去的南雲原G",
+  en = "Lennox Skylar",
+  es = "Lennox Skylar",
+  fr = "Lennox Skylar",
+  de = "Lennox Skylar",
+  it = "Lennox Skylar",
+  pt = "Lennox Skylar",
+  ja = "[青空/あおぞら] [蓮/れん]",
+  zh_hans = "青空 莲",
+  zh_hant = "青空 蓮",
 }
 
 # South Cirrus Past G: own stats and own passive Cirrus Current (owner 2026-12-03): with a wind teammate: his dribble power +6 %
@@ -62,6 +66,9 @@ tags = ["brain", "veteran"]
 [edit.param]
 stats = { kick = 232, control = 252, technique = 252, pressure = 196, physical = 167, intelligence = 242, agility = 185, stamina = 184 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Aikido" = 9, "VR.Technique.Cyclone" = 14, "VR.Technique.Hawk_Shot" = 18, "VR.Technique.Spiral_Shot" = 26 }
 
 [edit.passive]
 name = {

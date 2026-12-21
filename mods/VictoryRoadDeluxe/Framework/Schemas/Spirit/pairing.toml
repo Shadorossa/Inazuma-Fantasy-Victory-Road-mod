@@ -20,7 +20,7 @@ doc = {
 [add.entry.PairRules]
 single = true
 layered = true  # each system writes only what is its own
-doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, one_card_per_character, premade_any_version, notice_<reason> (the sentence a press on a partner refused for that reason shows in the bank: same_character, partner_is_base, partner_rarity, no_move, no_pair; base_is_partner: what the board says when the base himself is in another pair); a system writes only what differs from `default`"
+doc = "one table per pairing system ([VictoryRoadDeluxe.PairRules.<system>]): same_character, one_partner_per_base, base_may_be_partner, base_rarities_denied, partner_rarities_denied, moves, partner_needs_learned_move, partner_may_be_in_team, partner_set_in_team_pickable, one_card_per_character, premade_any_version, notice_<reason> (the sentence a press on a partner refused for that reason shows in the bank: same_character, partner_is_base, partner_rarity, no_move, no_pair, partner_set_in_team; base_is_partner: what the board says when the base himself is in another pair); a system writes only what differs from `default`"
 default = { type = "table", fields = {
   same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
   one_partner_per_base = { type = "bool", doc = "a card is the partner of one base at most" },
@@ -30,6 +30,7 @@ default = { type = "table", fields = {
   moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
   partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
   partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  partner_set_in_team_pickable = { type = "bool", doc = "a partner set that plays in the active team may be picked for a new pair" },
   one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
@@ -38,6 +39,7 @@ default = { type = "table", fields = {
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },
+  notice_partner_set_in_team = { type = "string", doc = "the partner set plays in the active team" },
 } }
 miximax = { type = "table", fields = {
   same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
@@ -48,6 +50,7 @@ miximax = { type = "table", fields = {
   moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
   partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
   partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  partner_set_in_team_pickable = { type = "bool", doc = "a partner set that plays in the active team may be picked for a new pair" },
   one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
@@ -56,6 +59,7 @@ miximax = { type = "table", fields = {
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },
+  notice_partner_set_in_team = { type = "string", doc = "the partner set plays in the active team" },
 } }
 change = { type = "table", fields = {
   same_character = { type = "bool", doc = "two cards of the same character may be a pair" },
@@ -66,6 +70,7 @@ change = { type = "table", fields = {
   moves = { type = "int", doc = "how many of the partner's moves the player picks with a new pair" },
   partner_needs_learned_move = { type = "bool", doc = "the partner must have learned the move" },
   partner_may_be_in_team = { type = "bool", doc = "the pair works while the partner plays in the team of its base" },
+  partner_set_in_team_pickable = { type = "bool", doc = "a partner set that plays in the active team may be picked for a new pair" },
   one_card_per_character = { type = "bool", doc = "the list of partners has one card of each character" },
   premade_any_version = { type = "bool", doc = "a pair the game has made fits every version of its characters" },
   notice_same_character = { type = "string", doc = "what a refused partner says: the same character" },
@@ -74,6 +79,7 @@ change = { type = "table", fields = {
   notice_partner_rarity = { type = "string", doc = "his rarity is not allowed" },
   notice_no_move = { type = "string", doc = "he has no move the base may learn" },
   notice_no_pair = { type = "string", doc = "the two make no pair" },
+  notice_partner_set_in_team = { type = "string", doc = "the partner set plays in the active team" },
 } }
 
 [add.entry.PartnerLock]

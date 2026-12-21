@@ -16,18 +16,18 @@ label = {
 }
 description = {
   en = "The whole team trusts its keeper: each save\ngives confidence and makes scoring harder.",
-  es = "Todo el equipo confía en su portero: cada parada\nle da confianza y hace más difícil marcarle.",
-  fr = "Toute l'équipe compte sur son gardien : chaque arrêt\nlui donne confiance et le rend plus dur à battre.",
-  de = "Das ganze Team vertraut seinem Torwart: Jede Parade\ngibt ihm Sicherheit und macht Tore schwerer.",
-  it = "Tutta la squadra si fida del portiere: ogni parata\ngli dà fiducia e rende più difficile segnargli.",
-  pt = "O time todo confia no goleiro: cada defesa\ndá confiança e torna mais difícil marcar nele.",
+  es = "Todo el equipo confía en su portero:\ncada parada le da confianza y hace más\ndifícil marcarle.",
+  fr = "Toute l'équipe compte sur son gardien\n: chaque arrêt lui donne confiance et\nle rend plus dur à battre.",
+  de = "Das ganze Team vertraut seinem\nTorwart: Jede Parade gibt ihm\nSicherheit und macht Tore schwerer.",
+  it = "Tutta la squadra si fida del portiere:\nogni parata gli dà fiducia e rende più\ndifficile segnargli.",
+  pt = "O time todo confia no goleiro: cada defesa dá\nconfiança e torna mais difícil marcar nele.",
   ja = "キーパーを信じて戦うチーム。\n止めるたびに自信がつき、ゴールを割られにくくなる。",
   zh_hans = "全队信赖门将的队伍。\n每次扑救都会增添信心，球门更难被攻破。",
   zh_hant = "全隊信賴門將的隊伍。\n每次撲救都會增添信心，球門更難被攻破。",
 }
 up = { charge = "+1", on = { event = "VR.Event.Save", by = "team" } }
 down = { charge = "-4", on = { event = "VR.Event.Goal", by = "rival" } }
-per_level = { save_rate = "+5%", to = "gk" }
+per_level = { keeper_power = "+5%" }
 
 [add.passive.Saved_Shot]
 effects = { rival_tension = "-10", on = { event = "VR.Event.Save", by = "team" } }
@@ -39,15 +39,15 @@ effects = { technique_power = "+3%", per = { archetype = "VictoryRoadDeluxe.Arch
 icon = "icon_teambuff30"
 max_percent = 60
 text = {
-  en = "The goalkeeper's techniques:\\npower [CPASSIVE01]+3%[C] per rank gained",
-  es = "Supertécnicas del portero:\\npoder [CPASSIVE01]+3 %[C] por cada rango que sube",
-  fr = "Techniques spéciales du gardien :\\npuissance [CPASSIVE01]+3 %[C] par rang gagné",
-  de = "Spezialtechniken des Torwarts:\\nStärke [CPASSIVE01]+3 %[C] je gewonnenem Rang",
-  it = "Tecniche speciali del portiere:\\npotenza [CPASSIVE01]+3%[C] per ogni grado guadagnato",
-  pt = "Técnicas especiais do goleiro:\\npoder [CPASSIVE01]+3%[C] por nível ganho",
-  ja = "キーパーの必殺技：\\nランクが上がるごとに威力[CPASSIVE01]+3％[C]",
-  zh_hans = "门将的必杀技：\\n每提升1级，威力[CPASSIVE01]+3%[C]",
-  zh_hant = "門將的必殺技：\\n每提升1級，威力[CPASSIVE01]+3%[C]",
+  en = "For each Charge Rank up with {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label} Team Build, Goalkeeper Technique Power [CPASSIVE01]+3%[C]",
+  es = "Por cada rango de Conf. {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}, poder de las supertécnicas del portero [CPASSIVE01]+3 %[C]",
+  fr = "À chaque augmentation du build {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}, puissance des techniques spéciales du gardien [CPASSIVE01]+3 %[C]",
+  de = "Für jeden {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}-Stilrangaufstieg, Kraft der Spezialtechniken des Torwarts [CPASSIVE01]+3 %[C]",
+  it = "A ogni aumento di grado della costruzione {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}, potenza delle tecniche speciali del portiere [CPASSIVE01]+3%[C]",
+  pt = "Por ranque da Montagem de {text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}, poder das técnicas especiais do goleiro [CPASSIVE01]+3%[C]",
+  ja = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}ビルドチャージ１ごとに、キーパーの必殺技の威力[CPASSIVE01]+3％[C]",
+  zh_hans = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}流派增益每提升1阶段，门将的必杀技威力[CPASSIVE01]+3%[C]",
+  zh_hant = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.unbeatable_keeper.label}隊伍流派增益每提升1階段，門將的必殺技威力[CPASSIVE01]+3%[C]",
 }
 
 [add.passive.Cheap_Catch]

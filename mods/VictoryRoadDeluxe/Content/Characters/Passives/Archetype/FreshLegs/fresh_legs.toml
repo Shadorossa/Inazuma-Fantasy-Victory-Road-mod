@@ -16,17 +16,17 @@ label = {
 }
 description = {
   en = "The bench wins matches: bring on fresh players\nand let the substitutes make the difference.",
-  es = "El banquillo gana partidos: saca jugadores frescos\ny deja que los suplentes marquen la diferencia.",
-  fr = "Le banc gagne les matchs : faites entrer du sang neuf\net laissez les remplaçants faire la différence.",
-  de = "Die Bank gewinnt Spiele: Bring frische Spieler\nund lass die Einwechslungen den Unterschied machen.",
-  it = "La panchina vince le partite: fai entrare giocatori freschi\ne lascia che le riserve facciano la differenza.",
-  pt = "O banco ganha jogos: coloque jogadores descansados\ne deixe os reservas fazerem a diferença.",
+  es = "El banquillo gana partidos: saca\njugadores frescos y deja que los\nsuplentes marquen la diferencia.",
+  fr = "Le banc gagne les matchs : faites\nentrer du sang neuf et laissez les\nremplaçants faire la différence.",
+  de = "Die Bank gewinnt Spiele: Bring frische\nSpieler und lass die Einwechslungen\nden Unterschied machen.",
+  it = "La panchina vince le partite: fai\nentrare giocatori freschi e lascia che\nle riserve facciano la differenza.",
+  pt = "O banco ganha jogos: coloque jogadores\ndescansados e deixe os reservas\nfazerem a diferença.",
   ja = "ベンチの力で勝つチーム。\n元気な選手を投入し、交代した選手で流れを変えよう。",
   zh_hans = "靠替补取胜的队伍。\n换上体力充沛的球员，让替补改变战局。",
   zh_hant = "靠替補取勝的隊伍。\n換上體力充沛的球員，讓替補改變戰局。",
 }
 up = { charge = "+2", on = { event = "VR.Event.Substitution", by = "team" } }
-down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 300, without = { event = "VR.Event.Substitution", by = "team" } } }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 300, without = "VR.Event.Substitution" } }
 per_level = { all_stats = "+4%", to = "substitute" }
 
 # he himself comes on

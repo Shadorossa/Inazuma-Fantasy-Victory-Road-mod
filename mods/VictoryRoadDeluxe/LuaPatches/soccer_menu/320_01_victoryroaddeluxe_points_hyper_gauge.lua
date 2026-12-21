@@ -99,13 +99,13 @@ local function step()
 end
 
 -- frame-calls: measures the TENSION bar and the kizuna plate only for follow_frames frames after a layer change (the HUD's slide); idle frames call nothing
-VRFW.host.wrap_once("PostStep", "VictoryRoadDeluxe.kizuna_under_tension", function(previous, ...)
-  local result = table.pack(previous(...))
-  local ok, err = pcall(step)
-  if not ok and not KizunaUnderTension.failed then
-    KizunaUnderTension.failed = true
-    log("step error", tostring(err))
-  end
-  return table.unpack(result, 1, result.n)
-end)
+VRFW.host.wrap_parts("PostStep", "VictoryRoadDeluxe.kizuna_under_tension", {
+  after = step,
+  on_error = function(err)
+    if not KizunaUnderTension.failed then
+      KizunaUnderTension.failed = true
+      log("step error", tostring(err))
+    end
+  end,
+})
 -- ===== EVT victoryroaddeluxe kizuna under tension END =====

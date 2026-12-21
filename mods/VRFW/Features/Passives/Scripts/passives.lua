@@ -94,8 +94,9 @@ end
 K.PLAYER_COPY, K.STAFF_COPY = 1, 0
 
 -- the passives character `chara` carries in copy `copy`: { [id] = the version he holds }, under the version's own id and
--- under its rarity row's id, so a carried_by / CarriesPassive name matches every rarity version of that passive
-local function carried_of_chara(chara, copy)
+-- under its rarity row's id, so a carried_by / CarriesPassive name matches every rarity version of that passive;
+-- `by_slot` (optional) gets [slot] = the version in that slot
+local function carried_of_chara(chara, copy, by_slot)
   if not chara or chara == 0 then return {} end
   local ok_rec, rec = pcall(VRFW.character.record, chara)
   if not ok_rec or not rec then return {} end
@@ -119,6 +120,7 @@ local function carried_of_chara(chara, copy)
         end
       end
       out[v] = v
+      if by_slot then by_slot[k] = v end
       local row = version_rows()[v]
       if row then out[row] = v end
     end
@@ -1407,6 +1409,43 @@ do
   -- order, his own (custom slot) passive last: its game passive id, its live level when it is a `kind = "levels"`
   -- passive (0 = it has no level of its own: his passive level only sets its amount), its amount as the match sums it
   -- at his passive level and true when that amount is a percent; 0 when he is unknown.
+  -- the bits (1 << slot) of the passive slots of staff member `chara` whose passive gives his players a `staff` passive
+  local function staff_slot_bits(chara)
+    if #K.OF_STAFF == 0 then return 0 end
+    local by_slot = {}
+    local carried = carried_of_chara(chara, K.STAFF_COPY, by_slot)
+    local gives = {}
+    for _, p in ipairs(K.OF_STAFF) do
+      for _, id in ipairs(p.carried_by) do
+        if carried[id] then gives[carried[id]] = true end
+      end
+    end
+    local bits = 0
+    for k = 0, K.N_SLOTS - 1 do
+      if by_slot[k] and gives[by_slot[k]] then bits = bits + 2 ^ k end
+    end
+    return math.floor(bits)
+  end
+
+  -- CMND_VRFW_TEAM_BONUS_MEMBERS(team set) -> the share of his own passive a bench player carries in a match (0 =
+  -- nothing, CS.bench_share_now), then three values per member of the set's playing team in slot order: his handle, his
+  -- place (0 a starter, 1 the bench, 2 the staff) and, for the staff, the bits (1 << slot) of the passive slots whose
+  -- passive gives the players something (a `staff` passive it carries; 0 for the players); nothing when unreadable.
+  -- «Pasivas de jugador» (BasicQOL) shows from it only what counts in a match.
+  function PassiveValue.CmdTeamBonusMembers(set)
+    local party = VRFW.squads.party()
+    local squad = party ~= nil and type(set) == "number" and VRFW.squads.squad(set, party) or nil
+    if squad == nil then return end
+    local T = VRFW.teams.config
+    local out = { CS.bench_share_now() }
+    for _, m in ipairs(VRFW.squads.members(squad, 0)) do
+      -- (his record's index is his roster slot: 0-10 starters, 11-15 the bench, 16-19 the staff)
+      local place = T.is_staff(m.slot) and 2 or (m.slot < T.STARTER_COUNT and 0 or 1)
+      out[#out + 1], out[#out + 2], out[#out + 3] = m.handle, place, place == 2 and staff_slot_bits(m.handle) or 0
+    end
+    return table.unpack(out)
+  end
+
   function PassiveValue.CmdPlayerPassives(hdl)
     local e = player(u32(hdl or 0))
     local chara = e and actor_chara(e.actor) or 0

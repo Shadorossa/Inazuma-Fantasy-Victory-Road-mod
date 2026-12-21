@@ -96,15 +96,18 @@ local function without_empty_lists(record)
   return out
 end
 
-local CHECK = nil   -- { key, others }: the held pairs a base set is checked beside, read once per base set
+local CHECK = nil   -- { key, others }: the stored pairs a base set is checked beside, read once per base set
 
--- The held pairs of every other base set (the pairs base card `base`'s set `set` is checked beside).
+-- The stored pairs of every other base set (the pairs base card `base`'s set `set` is checked beside): all of them,
+-- held or not, the same list VictoryRoadDeluxe.Miximax.Validity runs them by. Until 2026-12-18 only the held pairs
+-- (PartnerLock.Held) were checked: a partner set an older pair claimed could be stored again for another base, and
+-- that new pair then ran off (partner_claimed; owner log 2026-12-18, Axel's set 1 given to two players).
 local function check_pairs(base, set)
   local key = base_key(base, set)
   if CHECK and CHECK.key == key then return CHECK.others end
   local others = {}
   for _, p in ipairs(pairs_of(store().fusions)) do
-    if base_key(p.base, p.base_set) ~= key and held(p.base, p.base_set) then others[#others + 1] = p end
+    if base_key(p.base, p.base_set) ~= key then others[#others + 1] = p end
   end
   CHECK = { key = key, others = others }
   return others
@@ -122,11 +125,14 @@ local REFUSAL_WORDS = {
   [23] = "no saved card can be his partner", [24] = "the base's model has no head",
   [25] = "the partner has no move the base may learn",
   [26] = "the base plays his own card: a miximax belongs to a set of his",
+  [27] = "the partner's set plays in the active team",
 }
 -- The code of a pair whose base set is his own card (owner 2026-12-15: never the player himself).
 local NO_BASE_SET = 26
 -- The code of a partner refused by the pair rule partner_needs_learned_move.
 local NO_MOVE_TO_LEARN = 25
+-- The code of a partner set refused by the pair rule partner_set_in_team_pickable (it plays in the active team).
+local SET_IN_TEAM = 27
 
 local function refused(code, base, partner, detail)
   local words = REFUSAL_WORDS[code] or "unknown reason"
@@ -228,6 +234,9 @@ function VictoryRoadDeluxe.Miximax.Set(base, partner, move1, move2, partner_set,
   step("cards")
   if type(b) ~= "table" or type(p) ~= "table" then
     return refused(type(b) ~= "table" and 11 or 12, base, partner, "no card record")
+  end
+  if VictoryRoadDeluxe.Pairing.TeamSetRefused(SYSTEM, partner, partner_set) then
+    return refused(SET_IN_TEAM, base, partner, "set " .. partner_set)
   end
   if needs_move_to_learn() and not has_move_to_learn(learner(b), partner) then
     return refused(NO_MOVE_TO_LEARN, base, partner)
@@ -403,32 +412,92 @@ function VictoryRoadDeluxe.Miximax.Get(base, set)
   return u32(l.f.partner_hdl), u32(l.f.partner_chara)
 end
 
---- (base[, base set]) -> true when the miximax of base card `base`'s set (nil = the set he plays now) is undone; the
---- Mix slot that held it is emptied when he plays that set. A «Miximax: <partner>» set (his miximax extra build) becomes
---- a plain set with what it holds (owner 2026-12-15: no miximax icon or name without a pair).
+-- The kind of build `set` of card `card` when it is one of his extra builds ("miximax", "change"), nil for a set.
+local function extra_kind(card, set)
+  local ok, text = pcall(VRFW.call_export, "VRFW", "TeamLoadout.SetList", card)
+  for line in tostring(ok and text or ""):gmatch("[^\n]+") do
+    local slot, kind = line:match("^(%d+)\t([^\t]*)\t")
+    if tonumber(slot) == set then return kind ~= "set" and kind or nil end
+  end
+  return nil
+end
+
+-- Build `set` of card `card` (one he does not wear now) keeps no carrier `carrier` on its Mix slot: true when written.
+local function text_without_carrier(card, set, carrier)
+  local ok, text, match = pcall(VRFW.call_export, "VRFW", "TeamLoadout.BuildGet", card, set)
+  if not ok or type(text) ~= "string" or text == "" then return false end
+  local okm, mix = pcall(VRFW.call_script, "VictoryRoadDeluxe.PlayerSets.Mix", text, card)
+  if not okm or u32(mix or 0) ~= carrier then return false end
+  local okw, new, new_match = pcall(VRFW.call_script, "VictoryRoadDeluxe.PlayerSets.WithMix", text, card, 0)
+  if not okw or new == nil then return false end
+  local okp, put = pcall(VRFW.call_export, "VRFW", "TeamLoadout.BuildPut", card, set, new, new_match or match or "")
+  return okp and put == true
+end
+
+--- (base[, base set]) -> true when the miximax of base card `base`'s set (nil = the set he plays now) is undone, and
+--- the slot of the build to delete (-1 = none). Owner 2026-12-21: the set is as it was before the miximax, without the
+--- pair and without its carrier on the Mix slot (emptied on him when he plays that set, in the set's text otherwise);
+--- a set that only existed for the miximax (his «Miximax: <partner>» extra build) is deleted and its team slots play
+--- his pure card: the menu caller deletes it (VictoryRoadDeluxe.card_builds.drop_extra writes the pure card on him at
+--- once), a script caller through TeamLoadout.ExtraDelete.
 function VictoryRoadDeluxe.Miximax.Clear(base, set)
   base = u32(base)
   set = set ~= nil and set_number(set) or plays(base)
-  local was_held = held(base, set)
+  local carrier = fusion_carrier()
   local ok = mx { op = "clear", hdl = base, set = set } == true
-  if ok and was_held and plays(base) == set then VictoryRoadDeluxe.SpiritSlots.MixSet(base, 0) end
-  local plain = nil
+  local drop, mix = -1, "kept"
   if ok then
-    local okx, at, why = pcall(VRFW.call_export, "VRFW", "TeamLoadout.ExtraToSet", base, set, SYSTEM)
-    plain = okx and tonumber(at) or -1
-    if plain < 0 and okx and why ~= nil and not tostring(why):find("^no ") then
-      warn(string.format("clear %s set %d: the miximax build stays one (%s)", hex(base), set, tostring(why)))
+    if plays(base) == set then
+      if carrier ~= 0 and VictoryRoadDeluxe.SpiritSlots.MixGet(base) == carrier then
+        mix = VictoryRoadDeluxe.SpiritSlots.MixSet(base, 0) == true and "emptied on him" or "NOT emptied"
+      end
+    elseif carrier ~= 0 and text_without_carrier(base, set, carrier) then
+      mix = "emptied in the set"
     end
+    if extra_kind(base, set) == SYSTEM then drop = set end
   end
   publish_locks(store().fusions)
   CHECK = nil
-  info(string.format("clear %s set %d: %s%s", hex(base), set, ok and "undone" or "no such miximax",
-    (plain or -1) >= 0 and (", now plain set " .. plain) or ""))
-  return ok
+  info(string.format("clear %s set %d: %s, carrier %s%s", hex(base), set, ok and "undone" or "no such miximax", mix,
+    drop >= 0 and ", its miximax build goes" or ""))
+  return ok, drop
 end
 
---- () -> { { base, base_set, partner, partner_set }, ... } of every held miximax: the partner pick's set grid greys the
---- sets a new pair may not take (a partner set of another base, a base set).
+--- (card, set) -> base, partner, ... (two card handles per miximax) of every miximax build `set` of card `card` holds as
+--- the base's set or the partner's set: what deleting that set loses (owner 2026-12-21, the delete question names it).
+function VictoryRoadDeluxe.Miximax.OnSet(card, set)
+  card, set = u32(card), set_number(set)
+  local out = {}
+  for _, p in ipairs(pairs_of(store().fusions)) do
+    if set > 0 and ((p.base == card and p.base_set == set) or (p.partner == card and p.partner_set == set)) then
+      out[#out + 1], out[#out + 2] = p.base, p.partner
+    end
+  end
+  return table.unpack(out)
+end
+
+--- (card, set) -> base, build to delete, ... (two values per miximax undone): build `set` of card `card` is being
+--- deleted, so every miximax it holds as the base's or the partner's set is undone first (VictoryRoadDeluxe.Miximax.Clear;
+--- owner 2026-12-21: no miximax stays on a set that is gone, a later set of the same number never finds it). The build
+--- to delete is the base's «Miximax: <partner>» build of a pair the partner's set ends (-1 = none).
+function VictoryRoadDeluxe.Miximax.SetGone(card, set)
+  card, set = u32(card), set_number(set)
+  local out = {}
+  for _, p in ipairs(pairs_of(store().fusions)) do
+    if set > 0 and ((p.base == card and p.base_set == set) or (p.partner == card and p.partner_set == set)) then
+      local _, drop = VictoryRoadDeluxe.Miximax.Clear(p.base, p.base_set)
+      if p.base == card and p.base_set == set then drop = -1 end   -- the set itself is the one being deleted
+      out[#out + 1], out[#out + 2] = p.base, drop
+      info(string.format("set %d of %s goes: the miximax of %s set %d undone", set, hex(card), hex(p.base), p.base_set))
+    end
+  end
+  return table.unpack(out)
+end
+
+--- () -> held, team, team text: the sets a new pair may not take, for the partner pick's set grid. `held` = { { base,
+--- base_set, partner, partner_set }, ... } of every held miximax (a partner set of another base, a base set); `team` =
+--- { { card, set }, ... } of the sets that play in the active team when the pair rule partner_set_in_team_pickable
+--- refuses them, and the text id of the sentence a press on one shows (Pairing.TeamSetsRefused).
 function VictoryRoadDeluxe.Miximax.Sets()
   local out = {}
   for _, p in ipairs(pairs_of(store().fusions)) do
@@ -436,7 +505,8 @@ function VictoryRoadDeluxe.Miximax.Sets()
       out[#out + 1] = { p.base, p.base_set, p.partner, p.partner_set }
     end
   end
-  return out
+  local team, text = VictoryRoadDeluxe.Pairing.TeamSetsRefused(SYSTEM)
+  return out, team, text
 end
 
 -- The text key that says why a stored fusion is off, by its validity code (pairing.lua PairValidity).

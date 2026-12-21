@@ -312,7 +312,11 @@ local function build()
       base_of[p] = b
       params[#params + 1] = { p, b, rar }
       if rar > shown_rarity then
-        special_cards[#special_cards + 1] = { p, b, rar }
+        -- VictoryRoadDeluxe removes the rarities (its no-rarities rule): no «Especiales» page with it, and its
+        -- cards stay out of the list (owner 2026-12-19)
+        if type(VictoryRoadDeluxe) ~= "table" then
+          special_cards[#special_cards + 1] = { p, b, rar }
+        end
         is_special[p] = true
       end
     end

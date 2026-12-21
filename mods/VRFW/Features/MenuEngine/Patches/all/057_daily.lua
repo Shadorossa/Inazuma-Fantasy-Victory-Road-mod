@@ -260,7 +260,7 @@ if VRFW.daily == nil then
     }
   end
 
-  --- Advanced: A date rule (docs/framework/scheduled-day.md) on UTC day `day` (nil = today): { today, week_day, week_label, next_day, next_label }; nil for an unknown rule.
+  --- Advanced: A date rule (docs/framework/scheduled-day.md) on UTC day `day` (nil = today): { today, week_day, week_label, next_day, next_label } (week_day = the scheduled day of the rule's period that holds `day`, §5); nil for an unknown rule.
   function D.scheduled(rule, seed, day)
     local today, week_day, week_label, next_day, next_label = VRFW.host.command(D.CMD.SCHEDULED, tostring(rule), tonumber(seed), day)
     if type(week_day) ~= "number" or week_day < 0 then

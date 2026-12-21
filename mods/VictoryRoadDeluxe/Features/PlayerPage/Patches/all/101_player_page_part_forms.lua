@@ -59,11 +59,24 @@ function VictoryRoadDeluxe.player_page_part_forms(E)
     return false
   end
 
+  -- True on a form page whose retail R3 row keeps its own function ([plate.forms] r3_free_pages: the moves page's
+  -- «Confirmación de supertécnica»): the relayed R3 does not change the form there.
+  function G.r3_free_page(ptype)
+    for _, t in ipairs(G.FORMS ~= nil and G.FORMS.r3_free_pages or {}) do
+      if t == ptype then
+        return true
+      end
+    end
+    return false
+  end
+
   -- The form key is live while the page is up (G.pageUp) on a form page; the model graft reads
-  -- VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY. loader.log "PlayerPage form key".
+  -- VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY, and VictoryRoadDeluxe.PAGE_MODEL_FORM_R3 for the screen's relayed R3 (off on
+  -- an r3_free page). loader.log "PlayerPage form key".
   function G.form_key_set(why)
     local on = On() and G.FORMS ~= nil and G.pageUp == true and G.ptype ~= nil and G.form_page(G.ptype)
       and not G.in_office()
+    VictoryRoadDeluxe.PAGE_MODEL_FORM_R3 = on and not G.r3_free_page(G.ptype)
     if (VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY == true) ~= on then
       VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY = on
       Log("PlayerPage form key", tostring(why), tostring(on), tostring(G.ptype))

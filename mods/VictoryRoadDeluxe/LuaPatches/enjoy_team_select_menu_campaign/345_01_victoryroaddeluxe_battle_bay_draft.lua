@@ -137,34 +137,7 @@ end
 -- (run_match.lua). Appended right after common.lua: the innermost wrapper of the grid's decide.
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_run_settings = {
@@ -4737,34 +4710,7 @@ end
 -- The Draft screen's wrappers of the retail grid functions (setup, open, decide, back, formation and tactics panels).
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 do
   Wrap("VictoryRoadDeluxe.battle_bay_draft_screen_wraps", "Step", { around = function(step, ...)
@@ -5221,46 +5167,19 @@ end
 -- ===== EVT victoryroaddeluxe_battle_bay_draft roster BEGIN =====
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_roster = {
-  FN_OPEN = 2365558419 --[[the grid's mode switch key (Menus/battle_bay_draft.toml)]],
-  FN_Y = 3806602725 --[[the anchor's mode switch key: closes the viewer]],
+  FN_OPEN = 2365558419 --[[X on the grid (Menus/battle_bay_run_settings.toml)]],
+  FN_Y = 3806602725 --[[X on the anchor: closes the viewer]],
   FN_PAGE_PREV = 3332652918,
   FN_PAGE_NEXT = 3585360570,
   PLACE = 3875531858,
   TXT_GUIDE = 4175372654,
   TXT_HINT = 232745863,
-  I_KEY = 1557201124 --[[the footer glyph of the mode switch key]],
-  K_KEY = 1520620745,
+  I_KEY = VRFW.menu_keys.GLYPH_FUNC4 --[[the footer glyph of X (CMD_FUNC4): the game's «X Descripción» entry it takes]],
+  K_KEY = 1435897304 --[[X: opens the viewer (the game's club description is taken out)]],
   GUIDE_LAYER = 618184632 --[[mainmenu01_06_base_button_guide_right: this menu's guide]],
   -- the formation screen's objects (content\menus\bb_draft.toml)
   L_BG = 3739481793, L_FRAME = 225253071, L_TITLE = 2476954217,
@@ -5272,7 +5191,7 @@ VictoryRoadDeluxe.battle_bay_roster = {
   PICKER_BG = 4036570440 --[[vs01_41_enjoy_team_select_background: the looks go just above it]],
   -- Picker layers hidden while the viewer is up (restored as they were), besides the Draft's grid, locks and panel.
   PICKER_HIDE = {2708277675, 2813867952 --[[vs01_44_..._backbelt]],
-                 2785921709 --[[vs01_45_..._backbelt]], 3223710473 --[[vs01_48_..._explanation_plate]],
+                 2785921709 --[[vs01_45_..._backbelt]],
                  2313398190 --[[the settings button (run_settings.lua)]]},
   -- the menu camera of the character models
   CAM = 1752770328, CAM_GET = 1877348924, CAM_SET = 284729675, CAM_AGAIN = {30, 90},
@@ -6252,6 +6171,7 @@ if VRFW.footer_prompts ~= nil then
     text = VictoryRoadDeluxe.battle_bay_roster.TXT_GUIDE,
     icon = VictoryRoadDeluxe.battle_bay_roster.I_KEY,
     command = VictoryRoadDeluxe.battle_bay_roster.K_KEY,
+    replaces = VictoryRoadDeluxe.battle_bay_roster.I_KEY,
     order = 100,
     when = function()
       return VictoryRoadDeluxe.battle_bay_roster.guide_on == true and VictoryRoadDeluxe.battle_bay_roster.tile_ok == true
@@ -6443,34 +6363,7 @@ end
 -- on the shown page the grid stays as it opened.
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_draft_card = {

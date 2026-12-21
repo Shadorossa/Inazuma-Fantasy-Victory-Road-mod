@@ -1,0 +1,103 @@
+type = "VRFW.Game.Code"
+
+# The game's passives that grow with an archetype's rank ("For each Charge Rank up with <X> Team Build", docs/framework/
+# archetype.md §4.4). Each of their eight effects multiplies its value by the rank it reads from the side block, which is
+# the main archetype's. Archetype.Rank (side, game archetype -> rank; Scripts/archetype.lua, filled at each pick and rank
+# change) holds the game archetypes a side plays with in a second or third slot: there the effect reads that one's rank.
+# The main one has no row and keeps the game's rank.
+
+# The rank side rdx / size(MatchTeam) has of game archetype B; no value when the side has no row for it.
+[[VRFW.Formula]]
+name = "Archetype.SlotRank"
+parameters = ["B"]
+value = "if(int(regs.rdx) == 0, lookup(Archetype.Rank, 0, B), if(int(regs.rdx) == int(size(MatchTeam)), lookup(Archetype.Rank, 1, B), 1 / 0))"
+
+# ecx = the rank read (0 = no side block: left as it is)
+[[VRFW.Hook]]
+name = "ArchRankBreachSave"
+game = "Passive.RankScaleBreachSave"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(0)"
+write = "regs.rcx"
+
+[[VRFW.Hook]]
+name = "ArchRankBreachWall"
+game = "Passive.RankScaleBreachWall"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(0)"
+write = "regs.rcx"
+
+[[VRFW.Hook]]
+name = "ArchRankCounter"
+game = "Passive.RankScaleCounter"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(1)"
+write = "regs.rcx"
+
+[[VRFW.Hook]]
+name = "ArchRankBondScramble"
+game = "Passive.RankScaleBondScramble"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(2)"
+write = "regs.rcx"
+
+# edi = the rank read here
+[[VRFW.Hook]]
+name = "ArchRankBondLoss"
+game = "Passive.RankScaleBondLoss"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rdi", not = 0 }
+value = "Archetype.SlotRank(2)"
+write = "regs.rdi"
+
+[[VRFW.Hook]]
+name = "ArchRankTension"
+game = "Passive.RankScaleTension"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(3)"
+write = "regs.rcx"
+
+[[VRFW.Hook]]
+name = "ArchRankRoughPlay"
+game = "Passive.RankScaleRoughPlay"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(4)"
+write = "regs.rcx"
+
+[[VRFW.Hook]]
+name = "ArchRankJustice"
+game = "Passive.RankScaleJustice"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", not = 0 }
+value = "Archetype.SlotRank(5)"
+write = "regs.rcx"

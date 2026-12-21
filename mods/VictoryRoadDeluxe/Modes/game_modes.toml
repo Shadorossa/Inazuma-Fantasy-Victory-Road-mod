@@ -287,10 +287,11 @@ order = 10
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_cpu_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
-[add.flow.start.direct]
-vs = true
-title_mode = 1
-screen = "soccer_vs_cpu_list_menu"
+# the game's free-match list over the «Game modes» stadium, the camera flying over the team first
+# (Features/ModesHub/PickOverHub, docs/framework/modes-hub.md §67); the match itself goes through the Competition menu,
+# unseen
+[add.flow.start]
+lua = "VictoryRoadDeluxe_pick_over_hub"
 
 # Compete online: the Competition menu's online menu (its large row with the icon_list_l02_on icon), opened straight as
 # after an online match (the online top menu, network_top_menu); the online flow from there is the retail one
@@ -333,7 +334,7 @@ title_mode = 1
 screen = "network_top_menu"
 
 # Play against the player's own teams: the game's team pick opened over the «Game modes» stadium, the two captains face
-# to face on the grass (Features/ModesHub/VsMyTeams, docs/framework/modes-hub.md §66); the match itself goes through the
+# to face on the grass (Features/ModesHub/PickOverHub, docs/framework/modes-hub.md §66); the match itself goes through the
 # Competition menu, unseen
 [[add]]
 id = "free_match_my_teams"
@@ -369,7 +370,7 @@ order = 20
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_my_teams_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.flow.start]
-lua = "VictoryRoadDeluxe_vs_my_teams"
+lua = "VictoryRoadDeluxe_pick_over_hub"
 
 # Campaign: the stadium's campaign row (it opens bb_stadium_campaign_top_menu)
 [[add]]
@@ -667,7 +668,7 @@ wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_
 
 [add.unlock]
 locked_until = "0.5.0"
-reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
+reason = "VictoryRoadDeluxe.ModesHub.ChristmasUpdatePart3"   # owner 2026-12-19: the update by its name
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }

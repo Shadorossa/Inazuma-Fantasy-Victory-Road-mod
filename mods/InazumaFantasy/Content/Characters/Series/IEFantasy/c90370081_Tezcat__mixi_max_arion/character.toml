@@ -48,6 +48,12 @@ iris = "#6C7991"
 skin = "#E4A363"
 zones = { face = "c90370080_face.png", hair = "c90370080_hair.png" }
 
+# album_hidden: owner 2026-12-18: the miximax form row (the hyper technique's look, not a card to sign) leaves the
+# player album, where its GO2 series put it in the GO2 tab; the Fantasy card below is the only Tezcat of Fantasy there
+[[edit]]
+id = "InazumaFantasy.Character.Tezcat_Arion_Miximax"
+album_hidden = true
+
 # base_row.team_3: the bank's Fantasy tab
 [[add]]
 id = "Tezcat_Mixi_Max_Arion"
@@ -99,15 +105,17 @@ Tezcat com o poder de Arion.""",
 [天馬/てんま]とミキシマックスした姿。
 [天馬/てんま]の力を宿したシュウ。""",
   zh_hans = """
-与天马混合最大化的姿态：
+与天马极限合体的姿态：
 拥有天马力量的周。""",
   zh_hant = """
-與天馬混合最大化的姿態：
+與天馬極限合體的姿態：
 擁有天馬力量的周。""",
 }
 row = "c90370081"
 team_3 = "evt_belong_team_fantasy"
-model = 0x9E1AEAE6
+# Tezcat's own voice bank: the card writes its own name text, so the build does not lend the template's bank, and the
+# game's «bank named like my row» (c90370081) does not exist
+voice_bank = "c04003700"
 name_text = 0xC5204792
 short_name_text = 0x78D1C4C6
 upper_name_text = 0x99A68BF8
@@ -122,6 +130,12 @@ in_go3 = 0
 in_ares = 0
 in_orion = 0
 in_victory_road = 0
+
+# The Model folder beside this file gives the card a model row of his own (c90370081_model) whose head is, by default,
+# his row's head in the Fantasy head folder (_face/90_FANTASY/c90370081), which does not exist: the album showed no
+# model. The head is the miximax form's, served by that Model folder.
+[add.model]
+head = "_face/05_GO2/c90370080/c90370080.g4md"
 
 [add.param]
 id = "tezcat_mixi_max_arion_card"

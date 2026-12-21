@@ -1,27 +1,28 @@
--- The use bar of the skill board's move detail (the move panel, or the retail move window without it: the
--- screen's detail_layer): under the tension row, a bar of the move's uses towards its next level («12 ━━━━ 30»)
--- with the grade marks at its ends, and in its place the max badge (IE3's orange «Cap. MÁX», in the game's language:
--- Features/SkillBoard/Images/hissatsu_max_icon) when uses raise the move no further. The uses, the grades and the grade
--- colours are the level runtime's (Features/TechniqueRules/Scripts/hissatsu_levels.lua); the layers are
--- victoryroaddeluxe_skill_board_use_bar (its last instance draws the badge) and victoryroaddeluxe_skill_board_use_label of
--- Features/SkillBoard/Menus/menu.toml; the texts are Features/SkillBoard/Texts/hissatsu_levels.toml. The layers open
--- and close with the screen (default group
--- flags) and stay hidden until a move detail shows them (VRFW.paint.hidden / show, docs/framework/paint.md §5).
--- On the bar's row, left of its use count (owner 2026-12-08, approved mockup: never over the AT number), the move's
--- recast at this player's grade («● 90 s  12 ━━━━ 30»; owner 2026-12-08: «en el menú del jugador con nivel del
--- jugador»): the game's green clock glyph and the seconds in the «TENSIÓN» label's own orange (255 135 0), from
--- CMND_VICTORYROADDELUXE_MOVE_VALUES(move, chara) (the recast at his grade), right-aligned
--- left of the leftmost thing the row draws (the grade mark, else the count, else the bar) and centred on the row's
--- line; nothing for a move without a recast. A move with a recast but no levels (no bar) gets it at the same place.
--- Two more instances of the label layer; it shows for any move, levels or not.
--- Left of the recast, a shot's damage to the keeper's barrier («✸ 25  ● 90 s  12 ━━━ 30», owner 2026-12-15, approved
--- mockup «A, con icono»): the technique's own number at its first grade, CMND_VRFW_BARRIER_SHOT_DAMAGE(move, 0), the
--- one the match uses (its `barrier_damage`, else its kind's in [config.goalkeeper_barrier.shot_damage]) plus the share of
--- the player's kick + control; passives,
--- grades and the rules of a match do not change it here. The bar gets shorter by its width, so the row's left edge
--- stays where it was. Not for a move that is no shot, nor while the barrier's row is off. Number and look are VRFW's
--- (VRFW.technique_looks.barrier / barrier_look, [config.barrier_badge] of VRFW's options), so every screen draws it
--- alike; this screen's cards keep the game's pill (barrier_drawn_here). Two more instances of the label layer.
+-- The data row of the skill board's move detail (the move panel, or the retail move window without it: the screen's
+-- detail_layer), owner 2026-12-18 (approved sketch F:/IEVR/Temp/r047/boceto_fila_tecnica.svg, «Después»): on the line of
+-- the retail window's «IA activada» tag and the learn level tab («Lv. 13»), right of them and as high as the tag, four
+-- cells of one width, always in this order and always shown:
+--   * recast: the game's clock glyph and the move's recast at this player's grade («● 90 s»,
+--     CMND_VICTORYROADDELUXE_MOVE_VALUES(move, chara)), the seconds in the «TENSIÓN» label's orange (255 135 0);
+--   * difficulty: «Dif. 170» (VRFW.technique_looks.difficulty_text) in the same orange;
+--   * barrier damage: a shot's damage to the keeper's barrier at its first grade («✸ 242»,
+--     VRFW.technique_looks.barrier / barrier_look, [config.barrier_badge] of VRFW's options, so every screen draws it
+--     alike; this screen's cards keep the game's pill: barrier_drawn_here);
+--   * level: the use bar of the move's uses towards its next level («N1 12 ━━━━ 30 N2», the grade marks at its ends,
+--     the grades and colours of the level runtime, Features/TechniqueRules/Scripts/hissatsu_levels.lua), or in its
+--     place the max badge (IE3's orange «Cap. MÁX», Features/SkillBoard/Images/hissatsu_max_icon) when uses raise the
+--     move no further; it gets smaller as a whole to fit its cell.
+-- A move without one of them shows «—» in that cell (text VictoryRoadDeluxe.MoveValueNone), never an empty or moved
+-- cell. The cells have no plate of their own: they sit straight on the card's dark panel (owner 2026-12-20: the plates
+-- showed the gauge's cyan fill, «quita esos fondos azules»), the orange figures and the level bar on it.
+-- The cells' place comes from the «IA activada» tag of the retail move window (its top-left, its height), so the row is
+-- the same on every move, locked or not; the window unit from that window's tension row. No captions over the cells
+-- (the sketch's «RECARGA»…: at the cells' height they would be too small to read, and the longer languages do not fit).
+-- The layers are victoryroaddeluxe_skill_board_use_bar (bar segments and the max badge) and
+-- victoryroaddeluxe_skill_board_use_label (texts) of Features/SkillBoard/Menus/menu.toml; the texts are
+-- Features/SkillBoard/Texts/hissatsu_levels.toml. The layers open and close with the screen (default group flags) and
+-- stay hidden until a move detail shows them (VRFW.paint.hidden / show, docs/framework/paint.md §5). Drawn on the
+-- screen's move detail event and on the layers' setup, never per frame.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.skill_board_use_bar = VictoryRoadDeluxe.skill_board_use_bar or {}
 do
@@ -58,26 +59,37 @@ do
   local AXIS_X, AXIS_Y = 0, 1
   local COLOR_MAX = 255
 
-  -- The tension row of the move detail window, in the window's own units: SPAN is the distance from _pos_tension01 to
-  -- _num_tension01 (retail team02_02: 231; the board's move panel, frozen layout cr_ss_hiper_detail: 202).
-  local TENSION = {POSITION = crc("_pos_tension01"), NUMBER = crc("_num_tension01"), SPAN = 231, SQUARE_HEIGHT = 24,
-    SPAN_OF = {[crc("victoryroaddeluxe_skill_board_move_panel")] = 202}}
+  -- The retail move window (layout victoryroaddeluxe_skill_board_move_detail): its tension row gives the window unit
+  -- (SPAN: _pos_tension01 to _num_tension01, in its units), its «IA activada» tag (a top-left anchored quad, WIDTH x
+  -- HEIGHT units) the row's line.
+  local WINDOW = {LAYER = crc("team02_02_skill_detail_info"), TENSION = crc("_pos_tension01"),
+    TENSION_NUMBER = crc("_num_tension01"), SPAN = 231, TAG = crc("_ai_use01"), TAG_HEIGHT = 36}
+  -- The four cells, in window units from the tag's left: the first starts at LEFT (right of the tag and the learn level
+  -- tab), the last ends at RIGHT (the move panel band's right end); GAP between cells, PAD inside them.
+  local CELLS = {LEFT = 410, RIGHT = 888, GAP = 8, PAD = 8, COUNT = 4}
+  CELLS.WIDTH = (CELLS.RIGHT - CELLS.LEFT - CELLS.GAP * (CELLS.COUNT - 1)) / CELLS.COUNT
+  local CELL_RECAST, CELL_DIFFICULTY, CELL_BARRIER, CELL_LEVEL = 0, 1, 2, 3
+  local NONE = crc("VictoryRoadDeluxe.MoveValueNone")
+  local NONE_COLOUR = 0x9A9A9A
 
   -- The screen's layers of the bar: the retail training gauge, stacked for the colour fade, and three text labels.
   local L_BAR, L_LABEL = crc("victoryroaddeluxe_skill_board_use_bar"), crc("victoryroaddeluxe_skill_board_use_label")
   local SEGMENTS = 8
   local LABEL_GRADE_NOW, LABEL_GRADE_NEXT, LABEL_CLOCK, LABEL_RECAST, LABEL_BARRIER_ICON, LABEL_BARRIER = 0, 1, 2, 3, 4, 5
+  local LABEL_DIFFICULTY = 6
+  -- The label that writes «—» in each cell (the cell's own value label: a cell shows one or the other).
+  local LABEL_NONE = {[CELL_RECAST] = LABEL_RECAST, [CELL_DIFFICULTY] = LABEL_DIFFICULTY, [CELL_BARRIER] = LABEL_BARRIER,
+    [CELL_LEVEL] = LABEL_GRADE_NOW}
   -- The max badge: the gauge instance after the segments, its fill drawn as the badge sprite of the language atlas, as
   -- wide as the bar and as high as the badge's 80 x 12 picture keeps it.
   local BADGE = {INSTANCE = SEGMENTS, SPRITE = crc("victoryroaddeluxe_hissatsu_max"),
     ATLAS = crc("#/menu/00_soccer/soccer11/victoryroaddeluxe_hissatsu_max/<LG>/victoryroaddeluxe_hissatsu_max.g4tx"),
     ASPECT = 80 / 12}
-  local INSTANCES = {[L_BAR] = SEGMENTS + 1, [L_LABEL] = 6}
-  -- The recast row: the clock glyph, the seconds' text ({1} = the seconds), their colour (0xRRGGBB, the «TENSIÓN»
-  -- label's orange), the gaps (window units) between the row's leftmost part and the seconds (20: the approved mockup's
-  -- gap to a one-digit count) and between seconds and glyph.
+  local INSTANCES = {[L_BAR] = SEGMENTS + 1, [L_LABEL] = 7}
+  -- The recast: the clock glyph, the seconds' text ({1} = the seconds), their colour (0xRRGGBB, the «TENSIÓN» label's
+  -- orange, also the difficulty's) and the gap (window units) between glyph and seconds.
   local RECAST = {ICON = "[$gaiji_vroad_time02]", UNIT = crc("VictoryRoadDeluxe.MoveCooldownSeconds"), COLOUR = 0xFF8700,
-    GAP = 20, ICON_GAP = 6}
+    ICON_GAP = 6}
   -- The retail training gauge (team13_16_beans_gauge): its nodes, its number primitives and its own sizes.
   local GAUGE = {
     BAR_NODE = crc("_pos_bar01"), FILL = crc("_beans_bar01"), TRACK = crc("_beans_bar_base01"),
@@ -91,9 +103,9 @@ do
   -- The shared text label (vrfw_mp_label): its text node, its plates and its own sizes.
   local LABEL = {NODE = crc("_text_cmd_back01"), PLATES = {crc("_cmd_back_base01"), crc("_cmd_back_base01_add")},
     LEFT = -384, MIDDLE_Y = 144, SCALE = 0.6, UNIT_PX = 20}
-  -- The bar's row under the tension row, in the window's units: the bar, the numbers at its ends, the grade marks beyond.
+  -- The level cell's bar at full size, in the window's units: the bar, the numbers at its ends, the grade marks beyond.
   -- NUMBER_WIDTH holds three digits of DIGIT_WIDTH each (a «2» measured 16.4 units wide on the owner's 2026-12-08 shot).
-  local ROW = {PITCH = 40, BAR_WIDTH = 160, BAR_HEIGHT = 20, GAP = 10, NUMBER_WIDTH = 48, NUMBER_DIGITS = 3, DIGIT_HEIGHT = 24}
+  local ROW = {BAR_WIDTH = 80, BAR_HEIGHT = 20, GAP = 10, NUMBER_WIDTH = 48, NUMBER_DIGITS = 3, DIGIT_HEIGHT = 24}
   ROW.DIGIT_WIDTH = ROW.NUMBER_WIDTH / ROW.NUMBER_DIGITS
   local WHITE = {1, 1, 1}
 
@@ -273,29 +285,14 @@ do
     VRFW.paint.show(L_BAR, BADGE.INSTANCE, true)
   end
 
-  -- Where the row goes on the screen: its left edge, its centre line, the screen px of one window unit, the window's
-  -- draw priority and the bar's length (window units); nil while the window's tension row cannot be read.
-  local function row_place(detail)
-    local x, y = menu(COMMAND.MESH_POSITION, detail, 0, TENSION.POSITION)
-    local number_x = menu(COMMAND.MESH_POSITION, detail, 0, TENSION.NUMBER)
-    if type(x) ~= "number" or type(y) ~= "number" or type(number_x) ~= "number" or number_x <= x then
-      return nil
-    end
-    local unit = (number_x - x) / (TENSION.SPAN_OF[detail] or TENSION.SPAN)
-    local priority = tonumber((menu(COMMAND.GET_PRIORITY, detail, 0))) or 0
-    return {x = x, middle_y = y - (TENSION.SQUARE_HEIGHT / 2 + ROW.PITCH) * unit, unit = unit, priority = priority,
-      bar_width = ROW.BAR_WIDTH}
-  end
-
-  -- The use bar of `move` on row `place` (uses, grade, uses of the next grade from UseBar.progress); answers the
-  -- screen x where the row's left parts begin: the current grade's mark, else the use count, else the bar.
+  -- The use bar of `move` on row `place` (uses, grade, uses of the next grade from UseBar.progress): the bar from
+  -- place.x, the counts at its ends, the grade marks beyond them.
   local function draw_bar(place, move, uses, grade, next_at)
     local function above(steps)
       return place.priority > 0 and place.priority + steps or 0
     end
     if next_at <= 0 then
-      draw_badge(place, above(1))
-      return place.x
+      return draw_badge(place, above(1))
     end
     local from, to = grade_color(grade), grade_color(grade + 1)
     local rate = math.max(0, math.min(1, uses / next_at))
@@ -311,62 +308,118 @@ do
     local edge = (ROW.GAP * 2 + ROW.NUMBER_WIDTH) * place.unit
     draw_label(LABEL_GRADE_NEXT, grade_mark(move, grade + 1), place.x + place.bar_width * place.unit + edge,
       place.middle_y, place.unit, "left", label_priority)
-    local mark = grade_mark(move, grade)
-    if mark ~= "" then
-      return draw_label(LABEL_GRADE_NOW, mark, place.x - edge, place.middle_y, place.unit, "right", label_priority)
-    end
-    -- the count is right-aligned ROW.GAP left of the bar, DIGIT_WIDTH per digit
-    return place.x - (ROW.GAP + #tostring(math.floor(uses)) * ROW.DIGIT_WIDTH) * place.unit
+    draw_label(LABEL_GRADE_NOW, grade_mark(move, grade), place.x - edge, place.middle_y, place.unit, "right",
+      label_priority)
   end
 
-  -- The recast of `move` for `chara` on row `place`: its seconds right-aligned RECAST.GAP units left of screen x
-  -- `right` and the glyph left of them, both centred on the row's line; nothing for a move without a recast. Answers
-  -- the screen x where it begins (`right` without a recast).
-  local function draw_recast(place, chara, move, right)
+  -- The row's place on the screen: x where the first cell starts, its centre line, the screen px of one window unit and
+  -- the draw priority its parts go above (the move panel's while it shows, else the move window's); nil while the
+  -- retail move window or its parts cannot be read.
+  local function row_place(detail)
+    if not exists(WINDOW.LAYER) then
+      return nil
+    end
+    local x = menu(COMMAND.MESH_POSITION, WINDOW.LAYER, 0, WINDOW.TENSION)
+    local number_x = menu(COMMAND.MESH_POSITION, WINDOW.LAYER, 0, WINDOW.TENSION_NUMBER)
+    local tag_x, tag_y = menu(COMMAND.MESH_POSITION, WINDOW.LAYER, 0, WINDOW.TAG)
+    if type(x) ~= "number" or type(number_x) ~= "number" or number_x <= x or type(tag_x) ~= "number"
+        or type(tag_y) ~= "number" then
+      return nil
+    end
+    local unit = (number_x - x) / WINDOW.SPAN
+    local priority = tonumber((menu(COMMAND.GET_PRIORITY, detail, 0))) or 0
+    return {x = tag_x + CELLS.LEFT * unit, middle_y = tag_y - WINDOW.TAG_HEIGHT / 2 * unit, unit = unit,
+      priority = priority}
+  end
+
+  -- The draw priority `steps` above the row's window (0 = leave the layer's own).
+  local function above(place, steps)
+    return place.priority > 0 and place.priority + steps or 0
+  end
+
+  -- The screen x where cell `cell` (0..3) starts on row `place`.
+  local function cell_x(place, cell)
+    return place.x + cell * (CELLS.WIDTH + CELLS.GAP) * place.unit
+  end
+
+  -- Label `instance` with `text` in colour `colour` (0xRRGGBB; nil = the text's own), its left at screen x on the row's
+  -- line, at `size` (none = 1) of the row's text; answers the screen x where it ends.
+  local function draw_text(place, instance, text, x, colour, size)
+    size = size or 1
+    local left = draw_label(instance, text, x, place.middle_y, place.unit, "left",
+      above(place, SEGMENTS + 1), size)
+    if colour ~= nil then
+      menu(VRFW.commands.TEXT_COLOUR, L_LABEL, instance, LABEL.NODE, true, VRFW.text_colour(colour))
+    end
+    return left + label_width(instance, text, place.unit, size)
+  end
+
+  -- «—» in cell `cell`: the move has no such value.
+  local function draw_none(place, cell)
+    draw_text(place, LABEL_NONE[cell], VRFW.host.text(NONE), cell_x(place, cell) + CELLS.PAD * place.unit, NONE_COLOUR)
+  end
+
+  -- The recast cell: the clock glyph, then the seconds at this player's grade; «—» for a move without a recast.
+  local function draw_recast(place, chara, move)
     local seconds = (chara or 0) ~= 0 and tonumber((command(COMMAND.VALUES, move, chara))) or 0
     if seconds <= 0 then
-      return right
+      return draw_none(place, CELL_RECAST)
     end
-    local priority = place.priority > 0 and place.priority + SEGMENTS + 1 or 0
     local shown = string.format("%g", math.floor(seconds * 10 + 0.5) / 10)
     local text = VRFW.text_fold.fill_template(VRFW.host.text(RECAST.UNIT), shown)
-    local left = draw_label(LABEL_RECAST, text, right - RECAST.GAP * place.unit, place.middle_y, place.unit, "right",
-      priority)
-    menu(VRFW.commands.TEXT_COLOUR, L_LABEL, LABEL_RECAST, LABEL.NODE, true, VRFW.text_colour(RECAST.COLOUR))
-    return draw_label(LABEL_CLOCK, RECAST.ICON, left - RECAST.ICON_GAP * place.unit, place.middle_y, place.unit,
-      "right", priority)
+    local x = draw_text(place, LABEL_CLOCK, RECAST.ICON, cell_x(place, CELL_RECAST) + CELLS.PAD * place.unit)
+    draw_text(place, LABEL_RECAST, text, x + RECAST.ICON_GAP * place.unit, RECAST.COLOUR)
   end
 
-  -- What shot `move` takes from a keeper's barrier at its first grade when `chara` shoots it, as its text; nil for a move that is no shot or
-  -- while the barrier's row is off.
-  local function barrier_text(move, chara)
-    local damage = VRFW.technique_looks.barrier(move, 0, chara)
-    return damage ~= nil and tostring(damage) or nil
-  end
-
-  -- The room (screen px) the barrier damage `text` takes on row `place`: glyph, its gap, number and the gap to the recast.
-  local function barrier_room(place, text)
-    local look, unit = VRFW.technique_looks.barrier_look(), place.unit
-    local glyph = label_width(LABEL_BARRIER_ICON, look.glyph, unit, look.size)
-    return glyph + label_width(LABEL_BARRIER, text, unit, look.size) + (look.icon_gap + look.gap) * unit
-  end
-
-  -- The barrier damage `text` on row `place`: its number right-aligned the look's gap left of screen x `right` and
-  -- the glyph left of it, centred on the row's line.
-  local function draw_barrier(place, text, right)
-    local look, unit = VRFW.technique_looks.barrier_look(), place.unit
-    local priority = place.priority > 0 and place.priority + SEGMENTS + 1 or 0
-    local left = draw_label(LABEL_BARRIER, text, right - look.gap * unit, place.middle_y, unit, "right", priority,
-      look.size)
-    draw_label(LABEL_BARRIER_ICON, look.glyph, left - look.icon_gap * unit, place.middle_y, unit, "right", priority,
-      look.size)
-    for _, instance in ipairs({LABEL_BARRIER, LABEL_BARRIER_ICON}) do
-      menu(VRFW.commands.TEXT_COLOUR, L_LABEL, instance, LABEL.NODE, true, VRFW.text_colour(look.colour))
+  -- The difficulty cell («Dif. 170»); «—» for a move without one.
+  local function draw_difficulty(place, move)
+    local text = VRFW.technique_looks.difficulty_text(move)
+    if text == nil then
+      return draw_none(place, CELL_DIFFICULTY)
     end
+    draw_text(place, LABEL_DIFFICULTY, text, cell_x(place, CELL_DIFFICULTY) + CELLS.PAD * place.unit, RECAST.COLOUR)
   end
 
-  -- Draws the wanted move's bar and its recast on the row under the tension row of the screen's move detail window
-  -- once every instance of the bar's layers is set up; answers whether the bar is shown.
+  -- The barrier cell: the glyph, then what shot `move` takes from a keeper's barrier at its first grade when `chara`
+  -- shoots it, in the look of every screen; «—» for a move that is no shot or while the barrier's row is off.
+  local function draw_barrier(place, move, chara)
+    local damage, look = VRFW.technique_looks.barrier(move, 0, chara), VRFW.technique_looks.barrier_look()
+    if damage == nil or look == nil then
+      return draw_none(place, CELL_BARRIER)
+    end
+    local x = draw_text(place, LABEL_BARRIER_ICON, look.glyph, cell_x(place, CELL_BARRIER) + CELLS.PAD * place.unit,
+      look.colour, look.size)
+    draw_text(place, LABEL_BARRIER, tostring(damage), x + look.icon_gap * place.unit, look.colour, look.size)
+  end
+
+  -- The level cell: the use bar with its numbers and grade marks, as a whole as large as fits the cell (full size at
+  -- most), or the max badge across the cell; «—» for a move with no levels.
+  local function draw_level(place, move, uses, grade, next_at)
+    local left, width = cell_x(place, CELL_LEVEL) + CELLS.PAD * place.unit, CELLS.WIDTH - 2 * CELLS.PAD
+    if uses == nil then
+      return draw_none(place, CELL_LEVEL)
+    end
+    if next_at <= 0 then
+      draw_badge({x = left, middle_y = place.middle_y, unit = place.unit, bar_width = width},
+        above(place, 1))
+      return
+    end
+    -- the bar's full-size room in window units: left of it the current mark (else the count), right of it the next
+    -- count and the next mark
+    local edge = ROW.GAP * 2 + ROW.NUMBER_WIDTH
+    local now, after = grade_mark(move, grade), grade_mark(move, grade + 1)
+    local before = now ~= "" and edge + label_width(LABEL_GRADE_NOW, now, 1, 1)
+      or ROW.GAP + #tostring(math.floor(uses)) * ROW.DIGIT_WIDTH
+    local past = after ~= "" and edge + label_width(LABEL_GRADE_NEXT, after, 1, 1)
+      or ROW.GAP + #tostring(math.floor(next_at)) * ROW.DIGIT_WIDTH
+    local k = math.min(1, width / (before + ROW.BAR_WIDTH + past))
+    local unit = place.unit * k
+    draw_bar({x = left + before * unit, middle_y = place.middle_y, unit = unit, priority = place.priority,
+      bar_width = ROW.BAR_WIDTH}, move, uses, grade, next_at)
+  end
+
+  -- Draws the wanted move's four cells on the line of the retail move window's «IA activada» tag once every instance
+  -- of the row's layers is set up; answers whether the use bar is shown.
   local function draw()
     hide_all()
     local want = UseBar.want
@@ -383,24 +436,16 @@ do
       return false
     end
     local chara = screen.chara()
+    draw_recast(place, chara, move)
+    draw_difficulty(place, move)
+    draw_barrier(place, move, chara)
     local uses, grade, next_at = UseBar.progress(chara, move)
-    -- the barrier damage's room comes off the bar's left end: the row still begins where it did
-    local barrier = barrier_text(move, chara)
-    if barrier ~= nil then
-      local room = barrier_room(place, barrier)
-      place.x = place.x + room
-      place.bar_width = ROW.BAR_WIDTH - room / place.unit
-    end
-    local left = uses ~= nil and draw_bar(place, move, uses, grade, next_at) or place.x
-    left = draw_recast(place, chara, move, left)
-    if barrier ~= nil then
-      draw_barrier(place, barrier, left)
-    end
+    draw_level(place, move, uses, grade, next_at)
     return uses ~= nil
   end
 
-  --- Shows the bar of `move` under the tension row of `screen`'s move detail window: now when the bar's layers are set
-  --- up, else at the setup of their last instance; answers whether it is shown now.
+  --- Shows the data row of `move` on the line of `screen`'s «IA activada» tag: now when the row's layers are set up,
+  --- else at the setup of their last instance; answers whether its use bar is shown now.
   function UseBar.show(screen, move)
     UseBar.want = {screen = screen, move = move}
     return draw()

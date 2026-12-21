@@ -15,8 +15,8 @@ local u32, hex = Id.unsigned, Id.hex_text
 -- Technique preview: the cut-in of a special move, played with a squad player from the ability list
 -- (graft basicqol_tech_preview, player Features/TechPreview/Patches/all/401_basicqol_event_preview.lua). Every value is options.toml [config.tech_preview].
 local cfg = VRFW.config("tech_preview")
-local REQUIRED = { "lineup", "positions", "opponent_positions", "prefer_learners", "need_any_menu", "off_with_menus", "hide_menus", "bar_menus",
-  "bar_layers", "list_layers", "card_effect_layers", "card_effects", "carrier_menu", "carrier_layer", "backdrop", "fade_s", "bgm_fade_s",
+local REQUIRED = { "lineup", "positions", "opponent_positions", "prefer_learners", "need_any_menu", "off_with_menus", "hide_menus", "veil_menus",
+  "card_effect_layers", "card_effects", "carrier_menu", "carrier_layer", "backdrop", "fade_s", "bgm_fade_s",
   "cast_layer", "model_wait_seconds", "max_seconds", "back_skips" }
 do
   local missing = {}
@@ -328,7 +328,7 @@ local function crcs(list, more)
   return out
 end
 
--- CMND_BASICQOL_TECH_PREVIEW_CFG(section) -> the menu side's tunables: [config.tech_preview], the menu and layer lists
+-- CMND_BASICQOL_TECH_PREVIEW_CFG(section) -> the menu side's tunables: [config.tech_preview], the menu lists
 -- joined by the ones of [config.<section>] ("" = none)
 function TP.Config(section)
   if cfg == nil then
@@ -337,8 +337,7 @@ function TP.Config(section)
   local more = section ~= "" and VRFW.config(section) or {}
   return {
     need_any = crcs(cfg.need_any_menu), off_with = crcs(cfg.off_with_menus),
-    hide = crcs(cfg.hide_menus, more.hide_menus), bar_menus = crcs(cfg.bar_menus, more.bar_menus),
-    bar_layers = crcs(cfg.bar_layers, more.bar_layers), list_layers = crcs(cfg.list_layers),
+    hide = crcs(cfg.hide_menus, more.hide_menus), veil_menus = crcs(cfg.veil_menus, more.veil_menus),
     card_effect_layers = crcs(cfg.card_effect_layers), card_effects = crcs(cfg.card_effects),
     carrier = VRFW.crc32(cfg.carrier_menu), carrier_layer = VRFW.crc32(cfg.carrier_layer),
     cast_layer = VRFW.crc32(cfg.cast_layer),

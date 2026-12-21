@@ -11,137 +11,18 @@ default = "game"
 # the language data is written in when a file names none (build-time picks, never the player's language)
 source = "es"
 
-# ---------------------------------------------------------------- card box
-# The hidden card box (docs/framework/card-box.md): a card comes back from the box only while the bank holds fewer
-# than `bank_cards` cards; a card counts when its record attribute has the `bank_attribute` bit. Both are the game's
-# own values (docs/framework/bank-capacity.md: nie.exe v7.2.1 compares the count of cards with flag 0x400 to 5100).
-[config.card_box]
-bank_cards = 5100
-bank_attribute = 0x400
-# A card whose record attribute has one of these bits is never boxed nor hidden by a rule: the game refuses to release
-# it. They are the bits the retail bank's own release check tests (chara_bank_menu `CanCharaBankRemove`, the attribute
-# command 29506568 on 128, 4096, 8192 and 65536).
+# ---------------------------------------------------------------- duplicate release
+# The duplicate release (docs/framework/duplicate-release.md): the loose duplicate copies leave the save while it keeps
+# one card per player. A card whose record attribute has one of these bits is never released nor hidden by a rule: the
+# game refuses to release it. They are the bits the retail bank's own release check tests (chara_bank_menu
+# `CanCharaBankRemove`, the attribute command 29506568 on 128, 4096, 8192 and 65536).
+[config.duplicate_release]
 release_refused_attributes = [0x80, 0x1000, 0x2000, 0x10000]
 # A card whose row of this game table (schemas/) has this bool set is a story player the game never lets leave the club
-# (chara_bank_menu `CanLeaveClub`, command CMND_GET_SOCCER_CLUB_ROOM_CHARA_RESTRICTION_INFO): no copy of it is boxed,
-# hidden or released as a duplicate.
+# (chara_bank_menu `CanLeaveClub`, command CMND_GET_SOCCER_CLUB_ROOM_CHARA_RESTRICTION_INFO): no copy of it is hidden or
+# released as a duplicate.
 release_refused_table = "chara_bank/soccer_club_room_config"
 release_refused_column = "is_remove_club_disabled"
-# The team menu's «Banco oculto» row comes right after the row of this retail list kind: «Banco» (soccer_team_dock_menu
-# OnDecideFocus opens OpenCharaBank on kind 8; the retail kind list is {12, 0, 10, 1, 2, 7, 9, 8}).
-dock_row_after = 8
-# false: the «Banco oculto» row shows greyed while the box is empty. Any active mod's options.toml may set
-# [config.card_box] hide_when_empty = true to leave the row out of the list while the box is empty
-# (CMND_VRFW_CARD_BOX_HIDE_WHEN_EMPTY, docs/framework/card-box.md §4).
-hide_when_empty = false
-
-[config.card_box.menu]
-# The hidden card box screen (docs/framework/card-box.md §4; Features/MenuEngine/Menus/card_box), opened in place of the team menu as the
-# game opens «Banco»: the top menu's header turns into the box's (the row's name, the `header_icon` sprite; back to
-# `dock_header_icon` after) and the screen writes the top menu's button guide. Design screen px (1920 wide, y down);
-# every plate is a screen art role of screen `art` (Features/MenuEngine/Menus/ScreenArt/card_box: the bank's own sprites) at the bank's own
-# places (team14_01 list base, card places of eight columns, scroll bar and bottom row; cmn06_04 tab bar; cmn06_11
-# sort bar; team14_07 count; team14_02 filter guide), the bank layer's own offset added. tabbar_*: the tab bar; one tab
-# plate (tab_w x tab_h) per tab, tab_step apart and centred on the bar, its label tab_text_dx right of its left edge,
-# the tabs not open drawn at tab_dim; the L1 / R1 glyphs tab_glyph_dx inside the bar's ends. sort_*: the sort bar and
-# its icon, its text sort_text_dx right of the bar's left edge. list_*: the list base. grid_*: the card grid (the first
-# card's centre, the steps, columns and rows shown), card_h = a card's height, focus_w / _h = the focus frame.
-# scroll_*: the scroll bar (its centre x, its top, width and height; the thumb at least scroll_min_h high). bottom_y:
-# the bottom row's middle, bottom_h its height; total_*: the box's total (left), count_*: the focused card's place in
-# the list (middle), filter_*: the name search (right), each with its text *_text_dx right of its left edge.
-# sheet_card_*: the sheet's card (centre, height); sheet_*: its first line, line step and widest line in text units.
-# stored_look = true draws every box card with its saved rarity, the card styles left out (VRFW.card_style.stored).
-# priority_* = the draw priorities (base plates, cards, texts). The pools and the grid's rows (card instances over
-# grid_cols) are the pool counts of Features/MenuEngine/Menus/card_box/menu.toml. text_node_x = how far right of its
-# origin the save list item draws its text; guide_offset = each button guide column's glyph offset. open_wait = the
-# frames the screen may take to appear; keyboard_wait = the frames the name keyboard may take; search_max = the
-# longest name the search takes; skill_info_name = the CMND_GET_SOCCER_SKILL_INFO field of a move's name text id.
-menu = "vrfw_card_box_menu"
-art = "card_box"
-header_icon = "icon_header_bank01"
-dock_header_icon = "icon_header_teamdock01"
-tabbar_x = 62
-tabbar_y = 150
-tabbar_w = 1036
-tabbar_h = 76
-tab_w = 300
-tab_h = 52
-tab_step = 310
-tab_text_dx = 24
-tab_dim = 0.55
-tab_glyph_dx = 6
-sort_x = 32
-sort_y = 236
-sort_w = 456
-sort_h = 44
-sort_icon_w = 48
-sort_icon_h = 32
-sort_text_dx = 60
-list_x = 32
-list_y = 240
-list_w = 1000
-list_h = 772
-grid_x = 137
-grid_y = 331
-grid_dx = 103
-grid_dy = 94
-grid_cols = 8
-card_h = 88
-focus_w = 98
-focus_h = 98
-scroll_x = 911
-scroll_y = 284
-scroll_w = 28
-scroll_h = 658
-scroll_min_h = 32
-bottom_y = 978
-bottom_h = 40
-total_x = 52
-total_w = 300
-total_icon_w = 36
-total_icon_h = 28
-total_text_dx = 48
-count_x = 372
-count_w = 184
-count_icon_w = 24
-count_icon_h = 28
-count_text_dx = 40
-filter_x = 760
-filter_w = 260
-filter_text_dx = 16
-sheet_card_x = 160
-sheet_card_y = 420
-sheet_card_h = 200
-sheet_x = 300
-sheet_y = 300
-sheet_line_h = 52
-sheet_units = 32
-stored_look = true
-text_scale = 0.8
-priority_base = 1001
-priority_part = 1003
-priority_text = 1006
-text_node_x = 226
-guide_offset = 18
-open_wait = 60
-keyboard_wait = 10
-search_max = 20
-skill_info_name = 4
-sound_move = "sy0005"
-sound_pick = "sy0000"
-sound_back = "sy0006"
-sound_refused = "sy0003"
-# The tabs, in order: `reason` = the box reason a tab lists (a rule key or "hidden_card"; "" = every card), `text` = its
-# label's text key (mods/VRFW/Features/CharacterBank/Texts/card_box.toml).
-tabs = [
-    { reason = "", text = "vrfw_card_box_tab_all" },
-    { reason = "hidden_card", text = "vrfw_card_box_tab_hidden" },
-]
-# The sorts FUNC2 steps through, the first one at open: since (oldest first), level, name, rarity (each label is the
-# text key vrfw_card_box_sort_<sort>).
-sorts = ["since", "level", "name", "rarity"]
-# The sheet's trained points follow the engine order of VRFW.character.stats.INDEX (Features/CharacterBank/Scripts/card_box.lua; speed, the
-# game's retired stat, is left out); each label is the text key vrfw_card_box_stat_<stat>.
 
 # ---------------------------------------------------------------- limits
 [config.unit_probe]
@@ -303,13 +184,13 @@ free_gacha_stock = 999
 # ---------------------------------------------------------------- diagnostics
 [config.performance]
 # The time budget of game-thread work (docs/framework/diagnostics.md «Time budget», scripts/budget.rs): every match-start
-# handler and hook install longer than this (ms) gets a `[budget] over budget:` line with its mod and script, and a whole
+# handler and hook install longer than this (ms) gets a `[budget] … over the N ms budget` line with its mod and script, and a whole
 # match start over it one line with its slowest owners. 0 = off. On (half a frame at 60 fps) while the match start is
 # measured (owner 2026-11-26: lag at a match's start); 0 once it is smooth.
 budget_ms = 8
 
 [config.diagnostics]
-# the frame and softlock watchdog (docs/framework/diagnostics.md): FRAME, FPS and SOFTLOCK lines in loader.log, tagged `[issues]`
+# the frame and softlock watchdog (docs/framework/diagnostics.md): slow-frame, FPS and SOFTLOCK lines in loader.log, tagged `[issues]`
 enabled = true
 # a frame longer than this (ms) is a slow frame; slow frames closer than burst_gap_ms are one line
 slow_frame_ms = 50
@@ -706,7 +587,8 @@ range_round = 10.0
 dash_gap = 4.0
 dash_y = 0.0
 # The pills: pill_height tall, their centre line pill_y from the values' place, pill_pad round the faces at both ends,
-# the AT half in pill_at_colour, the DF half in pill_df_colour (0xRRGGBB) at pill_alpha (0 to 1). Each half is a box
+# their background a gradient from pill_at_colour at the left end (the AT half) through pill_mid_colour where the halves
+# meet to pill_df_colour at the right end (0xRRGGBB; owner 2026-12-18, in every case), at pill_alpha (0 to 1). Each half is a box
 # with round outer corners of radius pill_corner (layout units, 1 to pill_height / 2) and a square edge where the halves
 # meet (owner 2026-12-11, preview A: more square, lighter, pill_alpha 0.5 and pill_corner 8; were round ends at 0.75).
 pill_height = 50.0
@@ -716,11 +598,27 @@ pill_alpha = 0.5
 pill_corner = 8.0
 pill_at_colour = 0x96_1E24
 pill_df_colour = 0x1E_32A0
-# The faces: each face_size wide in the row, face_gap from its value, drawn at face_scale; (face_x, face_y) move the
-# face's own place onto its spot (its object's origin is not its centre).
-face_size = 40.0
+pill_mid_colour = 0x5A_2862
+# A sure winner (owner 2026-12-18: one side's lowest number on screen above the other side's highest): its numbers in
+# green (VRFW's green copies of the game's digits, centred on the numbers' place like the red digits and the range's
+# dash) with the game's green element arrow turned arrow_turn degrees clockwise as «↗», the other side's numbers
+# red with the game's orange arrow tinted arrow_lose_colour turned arrow_turn degrees the other way as «↘». Each arrow
+# 48 x 40 texels at arrow_scale, arrow_gap after its side's numbers, arrow_y from their place. Undecided: no arrows,
+# the roles' colours. Not checked in the game: the turn's direction.
+arrow_scale = 0.6
+arrow_gap = 6.0
+arrow_y = 0.0
+arrow_turn = 45.0
+arrow_lose_colour = 0xFF_4040
+# The player icons (owner 2026-12-20): a square face_size wide, taller than the bar so it stands out above and below it,
+# on a plate face_border larger on every side in its side's role colour (pill_at_colour for AT, pill_df_colour for DF),
+# face_gap from its value. The icon is the game's face drawn at face_scale (face_scale = face_size / 80, the face
+# object's own size); (face_x, face_y) move the face's own place onto its spot (its object's origin is not its centre).
+# The left icon, number and half are always the viewer's, the right ones the rival's; the role only sets the colour.
+face_size = 72.0
+face_border = 4.0
 face_gap = 8.0
-face_scale = 0.5
+face_scale = 0.9
 face_x = 0.0
 face_y = 0.0
 # The result ring round the local side's chosen bubble's button once the judge decides: result_size across, at
@@ -2499,6 +2397,9 @@ content = "content"
 depotcache = "depotcache"
 appcache = "appcache"
 appinfo = "appinfo.vdf"
+# appcache\appinfo\appinfo_<shard>.vdf: the app cache split in 256 shards (Steam client of November 2026 on)
+appinfo_shards = "appinfo"
+appinfo_shard = "appinfo_{shard}.vdf"
 config = "config"
 userdata = "userdata"
 remote = "remote"
@@ -2545,8 +2446,8 @@ tool_exe_prefixes = ["modmanager", "vrfwlauncher"]
 # Files a game folder may hold that are no part of the game: endings, and parts of a name.
 leftover_suffixes = [".bak", ".log"]
 leftover_marks = [".bak-", ".reverted"]
-# The anti-cheat's splash picture, in the game folder.
-anti_cheat_splash = 'EasyAntiCheat\SplashScreen.png'
+# The anti-cheat's splash picture, in the game folder (`/`-separated, joined part by part on every system).
+anti_cheat_splash = "EasyAntiCheat/SplashScreen.png"
 # The game-versions library: per-version metadata, save sets, the active version, Steam's parked folder.
 library_meta = "_meta"
 # One file per version in it.
@@ -2611,9 +2512,10 @@ fallback_launcher = "EACLauncher.exe"
 [defaults.boot_splash.launcher.external]
 exe = "VRFWLauncher.exe"
 launch_option = '"{exe}" %command%'
-settings_file = 'launcher\settings.toml'
+# The launcher's remembered choices, in the loader data dir (`/`-separated: the Linux installer reads the same path).
+settings_file = "launcher/settings.toml"
 # The copies of Steam's localconfig.vdf made before Apply writes the launch option, in the loader data dir.
-steam_backup_dir = 'launcher\steam_backups'
+steam_backup_dir = "launcher/steam_backups"
 # Seconds Play watches the started game before the launcher's window closes: a game that ends within them is reported.
 start_watch_s = 8
 # Accessibility: no animation (also on when Windows' «Show animations» is off), and the least text size in points.
@@ -2686,6 +2588,10 @@ launch_chain_gap_ms = 2000
 console_open_poll_ms = 250
 # How often a closing Steam client is checked.
 steam_close_poll_ms = 500
+# How long Play waits for a Steam that was not open to sign in a user before it gives up.
+steam_login_wait_ms = 120000
+# How often that sign-in is looked at.
+steam_login_poll_ms = 500
 
 # The launcher window's look (VRFWLauncher.exe, crates/launcher-app/src/look.rs): colours as [r, g, b] or
 # premultiplied [r, g, b, a], sizes in points.
@@ -3077,11 +2983,11 @@ eac_button_missing = "No patched anti-cheat launcher chosen: the game cannot sta
 eac_missing_badge = "!"
 eac_missing_notice = "No patched anti-cheat launcher is chosen: the game cannot start until you choose the file."
 status_eac_missing = "Choose the patched anti-cheat launcher: the game cannot start without it."
-launcher_update_notice = "A new launcher is in release {version}: update it now (the launcher starts again)."
+launcher_update_notice = "A new launcher {version} is out: update it now (the launcher starts again)."
 launcher_update_button = "Update launcher"
 launcher_checking = "Launcher: checking for an update…"
-launcher_current = "Launcher up to date (release {version})"
-launcher_newer = "New launcher in release {version}"
+launcher_current = "Launcher up to date (version {version})"
+launcher_newer = "New launcher: version {version}"
 steam_option_in_steam = "Steam was open, so the launch option is not set yet"
 steam_option_none = "Steam or the game not found"
 steam_option_malformed = "Steam's launch option is written wrong (its quotes), so Steam's Play finds no file"
@@ -3102,6 +3008,7 @@ launch_option_steps = "In Steam: right click the game > Properties > Launch opti
 copy = "Copy"
 copied = "Copied. Paste it into the game's launch options in Steam."
 copy_failed = "It could not be copied to the clipboard."
+copy_by_hand = "It could not be copied to the clipboard: select it in the box below and copy it with Ctrl+C."
 nav_updates = "Updates"
 chip_pending = "Pending"
 chip_error = "Error"
@@ -3247,6 +3154,7 @@ gv_paste_waiting = "Paste it in the console's bottom bar and press Enter. It is 
 gv_download_stalled = "Steam has not started. Paste it in the console and press Enter."
 gv_steam_downloading = "Steam is downloading: {done} of {total}"
 gv_downloading_unknown = "Steam is downloading: {done}"
+gv_filling = "Completing with your game's files: {done} of {total}"
 gv_no_room = "Steam's download drive has no room for this version. Free up space on that drive and try again."
 gv_redirect_no_library = "Choose the library folder first."
 gv_redirect_busy = "Steam's download folder already has files, so it was not moved. Free up space instead."
@@ -3399,6 +3307,8 @@ explain_installer = "Downloads the official installer and opens it to install ag
 error_installer_start = "The installer could not start. Open it again."
 error_installer_unpublished = "No published installer was found. Download it by hand from the mod's releases page on GitHub."
 installer_starting = "Starting the installer…"
+linux_installer = "On Linux the mods are installed with the Linux installer (vrfw-mods-installer), not from here: download it from {url} and run it in a terminal."
+explain_installer_linux = "Shows where to download the Linux installer (on Linux the mods are installed with it, not from here)."
 installer_downloading = "Downloading the installer: {done} / {total} MB"
 open_installer = "Open installer"
 gap_folder_gone = "The saved Fantasy folder can no longer be used: {why}"
@@ -3704,6 +3614,7 @@ launch_option_steps = "En Steam: clic derecho en el juego > Propiedades > Opcion
 copy = "Copiar"
 copied = "Copiado. Pégalo en las opciones de lanzamiento del juego en Steam."
 copy_failed = "No se pudo copiar al portapapeles."
+copy_by_hand = "No se pudo copiar al portapapeles: selecciónala en el cuadro de abajo y cópiala con Ctrl+C."
 nav_updates = "Actualizaciones"
 chip_pending = "Pendiente"
 chip_error = "Error"
@@ -3849,6 +3760,7 @@ gv_paste_waiting = "Pégalo en la barra de abajo de la consola y pulsa Intro. Ya
 gv_download_stalled = "Steam no ha empezado. Pégalo en la consola y pulsa Intro."
 gv_steam_downloading = "Steam descarga: {done} de {total}"
 gv_downloading_unknown = "Steam descarga: {done}"
+gv_filling = "Completando con los ficheros de tu juego: {done} de {total}"
 gv_no_room = "La unidad de descargas de Steam no tiene sitio para esta versión. Libera espacio en esa unidad y vuelve a intentarlo."
 gv_redirect_no_library = "Elige primero la carpeta de la biblioteca."
 gv_redirect_busy = "La carpeta de descargas de Steam ya tiene archivos, así que no se ha movido. Libera espacio."
@@ -4001,6 +3913,8 @@ explain_installer = "Descarga el instalador oficial y lo abre para volver a inst
 error_installer_start = "El instalador no se ha podido abrir. Vuelve a intentarlo."
 error_installer_unpublished = "No se ha encontrado ningún instalador publicado. Descárgalo a mano desde la página de versiones del mod en GitHub."
 installer_starting = "Abriendo el instalador…"
+linux_installer = "En Linux los mods se instalan con el instalador de Linux (vrfw-mods-installer), no desde aquí: bájalo de {url} y ejecútalo en una terminal."
+explain_installer_linux = "Muestra dónde bajar el instalador de Linux (en Linux los mods se instalan con él, no desde aquí)."
 installer_downloading = "Descargando el instalador: {done} / {total} MB"
 open_installer = "Abrir instalador"
 gap_folder_gone = "La carpeta Fantasy guardada ya no sirve: {why}"
@@ -4255,6 +4169,7 @@ launch_option_steps = "Dans Steam : clic droit sur le jeu > Propriétés > Optio
 copy = "Copier"
 copied = "Copié. Colle-le dans les options de lancement du jeu dans Steam."
 copy_failed = "Impossible de le copier dans le presse-papiers."
+copy_by_hand = "Impossible de le copier dans le presse-papiers : sélectionnez-le dans le cadre ci-dessous et copiez-le avec Ctrl+C."
 mods = "Mods"
 mods_title = "Mods et modules"
 mods_header = "Mods"
@@ -4453,6 +4368,7 @@ gv_paste_waiting = "Colle-la dans la barre du bas de la console et appuie sur En
 gv_download_stalled = "Steam n'a pas démarré. Colle-la dans la console et appuie sur Entrée."
 gv_steam_downloading = "Steam télécharge : {done} sur {total}"
 gv_downloading_unknown = "Steam télécharge : {done}"
+gv_filling = "Complément avec les fichiers de ton jeu : {done} sur {total}"
 gv_no_room = "Le disque de téléchargement de Steam n'a pas la place pour cette version. Libère de la place sur ce disque et réessaie."
 gv_redirect_no_library = "Choisis d'abord le dossier de la bibliothèque."
 gv_redirect_busy = "Le dossier de téléchargement de Steam contient déjà des fichiers, il n'a pas été déplacé. Libère de l'espace."
@@ -4603,6 +4519,8 @@ explain_installer = "Télécharge l'installateur officiel et l'ouvre pour réins
 error_installer_start = "L'installateur n'a pas pu s'ouvrir. Réessaie."
 error_installer_unpublished = "Aucun installateur publié n'a été trouvé. Télécharge-le à la main depuis la page des versions du mod sur GitHub."
 installer_starting = "Ouverture de l'installateur…"
+linux_installer = "Sous Linux, les mods s'installent avec l'installateur Linux (vrfw-mods-installer), pas d'ici : télécharge-le depuis {url} et lance-le dans un terminal."
+explain_installer_linux = "Indique où télécharger l'installateur Linux (sous Linux, les mods s'installent avec lui, pas d'ici)."
 installer_downloading = "Téléchargement de l'installateur : {done} / {total} Mo"
 open_installer = "Ouvrir l'installateur"
 gap_folder_gone = "Le dossier Fantasy enregistré n'est plus utilisable : {why}"
@@ -4857,6 +4775,7 @@ launch_option_steps = "In Steam: Rechtsklick auf das Spiel > Eigenschaften > Sta
 copy = "Kopieren"
 copied = "Kopiert. Füge es in Steam in die Startoptionen des Spiels ein."
 copy_failed = "Es konnte nicht in die Zwischenablage kopiert werden."
+copy_by_hand = "Es konnte nicht in die Zwischenablage kopiert werden: markiere es im Feld unten und kopiere es mit Strg+C."
 mods = "Mods"
 mods_title = "Mods und Module"
 mods_header = "Mods"
@@ -5055,6 +4974,7 @@ gv_paste_waiting = "Füge ihn in die untere Leiste der Konsole ein und drücke E
 gv_download_stalled = "Steam hat nicht gestartet. Füge ihn in die Konsole ein und drücke Eingabe."
 gv_steam_downloading = "Steam lädt herunter: {done} von {total}"
 gv_downloading_unknown = "Steam lädt herunter: {done}"
+gv_filling = "Ergänzen mit den Dateien deines Spiels: {done} von {total}"
 gv_no_room = "Auf Steams Download-Laufwerk ist kein Platz für diese Version. Mach auf diesem Laufwerk Platz frei und versuche es erneut."
 gv_redirect_no_library = "Wähle zuerst den Bibliotheksordner."
 gv_redirect_busy = "Steams Download-Ordner enthält schon Dateien und wurde nicht verschoben. Schaffe Platz."
@@ -5205,6 +5125,8 @@ explain_installer = "Lädt das offizielle Installationsprogramm und öffnet es z
 error_installer_start = "Das Installationsprogramm konnte nicht starten. Versuche es erneut."
 error_installer_unpublished = "Kein veröffentlichtes Installationsprogramm gefunden. Lade es von Hand von der Release-Seite der Mod auf GitHub herunter."
 installer_starting = "Installationsprogramm wird geöffnet…"
+linux_installer = "Unter Linux werden die Mods mit dem Linux-Installer (vrfw-mods-installer) installiert, nicht von hier: Lade ihn von {url} herunter und starte ihn in einem Terminal."
+explain_installer_linux = "Zeigt, wo der Linux-Installer heruntergeladen wird (unter Linux werden die Mods damit installiert, nicht von hier)."
 installer_downloading = "Installationsprogramm wird geladen: {done} / {total} MB"
 open_installer = "Installationsprogramm öffnen"
 gap_folder_gone = "Der gespeicherte Fantasy-Ordner ist nicht mehr nutzbar: {why}"
@@ -5459,6 +5381,7 @@ launch_option_steps = "In Steam: clic destro sul gioco > Proprietà > Opzioni di
 copy = "Copia"
 copied = "Copiato. Incollalo nelle opzioni di avvio del gioco in Steam."
 copy_failed = "Non è stato possibile copiarlo negli appunti."
+copy_by_hand = "Non è stato possibile copiarlo negli appunti: selezionalo nel riquadro qui sotto e copialo con Ctrl+C."
 mods = "Mod"
 mods_title = "Mod e moduli"
 mods_header = "Mod"
@@ -5657,6 +5580,7 @@ gv_paste_waiting = "Incollalo nella barra in basso della console e premi Invio. 
 gv_download_stalled = "Steam non è partito. Incollalo nella console e premi Invio."
 gv_steam_downloading = "Steam sta scaricando: {done} di {total}"
 gv_downloading_unknown = "Steam sta scaricando: {done}"
+gv_filling = "Completamento con i file del tuo gioco: {done} di {total}"
 gv_no_room = "Il disco di download di Steam non ha spazio per questa versione. Libera spazio su quel disco e riprova."
 gv_redirect_no_library = "Scegli prima la cartella della libreria."
 gv_redirect_busy = "La cartella di download di Steam ha già file, quindi non è stata spostata. Libera spazio."
@@ -5807,6 +5731,8 @@ explain_installer = "Scarica il programma di installazione ufficiale e lo apre p
 error_installer_start = "Il programma di installazione non si è avviato. Riprova."
 error_installer_unpublished = "Nessun programma di installazione pubblicato trovato. Scaricalo a mano dalla pagina delle versioni della mod su GitHub."
 installer_starting = "Apertura del programma di installazione…"
+linux_installer = "Su Linux le mod si installano con l'installer di Linux (vrfw-mods-installer), non da qui: scaricalo da {url} ed eseguilo in un terminale."
+explain_installer_linux = "Mostra dove scaricare l'installer di Linux (su Linux le mod si installano con esso, non da qui)."
 installer_downloading = "Download del programma di installazione: {done} / {total} MB"
 open_installer = "Apri programma di installazione"
 gap_folder_gone = "La cartella Fantasy salvata non è più utilizzabile: {why}"
@@ -6061,6 +5987,7 @@ launch_option_steps = "Na Steam: clique com o botão direito no jogo > Proprieda
 copy = "Copiar"
 copied = "Copiado. Cole nas opções de inicialização do jogo na Steam."
 copy_failed = "Não foi possível copiar para a área de transferência."
+copy_by_hand = "Não foi possível copiar para a área de transferência: selecione-a na caixa abaixo e copie-a com Ctrl+C."
 mods = "Mods"
 mods_title = "Mods e módulos"
 mods_header = "Mods"
@@ -6259,6 +6186,7 @@ gv_paste_waiting = "Cole na barra inferior do console e aperte Enter. Já está 
 gv_download_stalled = "A Steam não começou. Cole no console e aperte Enter."
 gv_steam_downloading = "A Steam está baixando: {done} de {total}"
 gv_downloading_unknown = "A Steam está baixando: {done}"
+gv_filling = "Completando com os arquivos do seu jogo: {done} de {total}"
 gv_no_room = "O drive de downloads da Steam não tem espaço para esta versão. Libere espaço nessa unidade e tente de novo."
 gv_redirect_no_library = "Escolha primeiro a pasta da biblioteca."
 gv_redirect_busy = "A pasta de downloads da Steam já tem arquivos, então não foi movida. Libere espaço."
@@ -6409,6 +6337,8 @@ explain_installer = "Baixa o instalador oficial e o abre para reinstalar ou repa
 error_installer_start = "O instalador não pôde abrir. Tente de novo."
 error_installer_unpublished = "Nenhum instalador publicado foi encontrado. Baixe-o manualmente na página de versões do mod no GitHub."
 installer_starting = "Abrindo o instalador…"
+linux_installer = "No Linux os mods são instalados com o instalador de Linux (vrfw-mods-installer), não daqui: baixe-o de {url} e execute-o em um terminal."
+explain_installer_linux = "Mostra onde baixar o instalador de Linux (no Linux os mods são instalados com ele, não daqui)."
 installer_downloading = "Baixando o instalador: {done} / {total} MB"
 open_installer = "Abrir instalador"
 gap_folder_gone = "A pasta Fantasy salva não pode mais ser usada: {why}"
@@ -6663,6 +6593,7 @@ launch_option_steps = "Steamで：ゲームを右クリック > プロパティ 
 copy = "コピー"
 copied = "コピーしました。Steamのゲームの起動オプションに貼り付けてください。"
 copy_failed = "クリップボードにコピーできませんでした。"
+copy_by_hand = "クリップボードにコピーできませんでした。下の欄で選択して Ctrl+C でコピーしてください。"
 mods = "MOD"
 mods_title = "MODとモジュール"
 mods_header = "MOD"
@@ -6861,6 +6792,7 @@ gv_paste_waiting = "コンソール下部のバーに貼り付けてEnterを押�
 gv_download_stalled = "Steamが開始していません。コンソールに貼り付けてEnterを押してください。"
 gv_steam_downloading = "Steamがダウンロード中：{done} / {total}"
 gv_downloading_unknown = "Steamがダウンロード中：{done}"
+gv_filling = "ゲームのファイルで補完中：{done} / {total}"
 gv_no_room = "Steamのダウンロード先ドライブに、このバージョンの空きがありません。 そのドライブの空き容量を増やして、もう一度試してください。"
 gv_redirect_no_library = "先にライブラリフォルダを選んでください。"
 gv_redirect_busy = "Steamのダウンロードフォルダにファイルがあるため移動しませんでした。空きを作ってください。"
@@ -7011,6 +6943,8 @@ explain_installer = "公式インストーラーをダウンロードして開�
 error_installer_start = "インストーラーを開けませんでした。もう一度お試しください。"
 error_installer_unpublished = "公開されたインストーラーが見つかりません。GitHubのMODのリリースページから手動でダウンロードしてください。"
 installer_starting = "インストーラーを開いています…"
+linux_installer = "Linux では Mod はここからではなく Linux 用インストーラー（vrfw-mods-installer）でインストールします。{url} からダウンロードし、ターミナルで実行してください。"
+explain_installer_linux = "Linux 用インストーラーのダウンロード先を表示します（Linux では Mod はここからではなくそれでインストールします）。"
 installer_downloading = "インストーラーをダウンロード中：{done} / {total} MB"
 open_installer = "インストーラーを開く"
 gap_folder_gone = "保存されたFantasyフォルダーは使用できません: {why}"
@@ -7265,6 +7199,7 @@ launch_option_steps = "在 Steam 中：右键点击游戏 > 属性 > 启动选�
 copy = "复制"
 copied = "已复制。请粘贴到 Steam 中该游戏的启动选项里。"
 copy_failed = "无法复制到剪贴板。"
+copy_by_hand = "无法复制到剪贴板：请在下方框中选中它，然后按 Ctrl+C 复制。"
 mods = "模组"
 mods_title = "模组和模块"
 mods_header = "模组"
@@ -7463,6 +7398,7 @@ gv_paste_waiting = "粘贴到控制台底部输入栏并按回车。已复制。
 gv_download_stalled = "Steam 未开始。请粘贴到控制台并按回车。"
 gv_steam_downloading = "Steam 正在下载：{done} / {total}"
 gv_downloading_unknown = "Steam 正在下载：{done}"
+gv_filling = "正在用你的游戏文件补全：{done} / {total}"
 gv_no_room = "Steam 的下载驱动器没有足够空间存放此版本。请在该磁盘上腾出空间后再试一次。"
 gv_redirect_no_library = "请先选择库文件夹。"
 gv_redirect_busy = "Steam 下载文件夹已有文件，因此未移动。请腾出空间。"
@@ -7613,6 +7549,8 @@ explain_installer = "下载官方安装程序并打开，用于重新安装或�
 error_installer_start = "无法启动安装程序。请重试。"
 error_installer_unpublished = "未找到已发布的安装程序。请从 GitHub 上模组的发布页面手动下载。"
 installer_starting = "正在打开安装程序…"
+linux_installer = "在 Linux 上，模组要用 Linux 安装程序（vrfw-mods-installer）安装，而不是在这里：请从 {url} 下载，并在终端中运行。"
+explain_installer_linux = "显示 Linux 安装程序的下载位置（在 Linux 上，模组用它安装，而不是在这里）。"
 installer_downloading = "正在下载安装程序：{done} / {total} MB"
 open_installer = "打开安装程序"
 gap_folder_gone = "保存的 Fantasy 文件夹已无法使用：{why}"
@@ -7868,6 +7806,7 @@ launch_option_steps = "在 Steam 中：對遊戲按右鍵 > 內容 > 啟動選�
 copy = "複製"
 copied = "已複製。請貼到 Steam 中該遊戲的啟動選項裡。"
 copy_failed = "無法複製到剪貼簿。"
+copy_by_hand = "無法複製到剪貼簿：請在下方框中選取它，然後按 Ctrl+C 複製。"
 mods = "模組"
 mods_title = "模組與模組元件"
 mods_header = "模組"
@@ -8066,6 +8005,7 @@ gv_paste_waiting = "貼到主控台底部輸入列並按 Enter。已複製。"
 gv_download_stalled = "Steam 未開始。請貼到主控台並按 Enter。"
 gv_steam_downloading = "Steam 正在下載：{done} / {total}"
 gv_downloading_unknown = "Steam 正在下載：{done}"
+gv_filling = "正在用你的遊戲檔案補全：{done} / {total}"
 gv_no_room = "Steam 的下載磁碟機沒有足夠空間存放此版本。請在該磁碟上騰出空間後再試一次。"
 gv_redirect_no_library = "請先選擇庫資料夾。"
 gv_redirect_busy = "Steam 下載資料夾已有檔案，因此未移動。請騰出空間。"
@@ -8216,6 +8156,8 @@ explain_installer = "下載官方安裝程式並開啟，用於重新安裝或�
 error_installer_start = "無法啟動安裝程式。請重試。"
 error_installer_unpublished = "找不到已發佈的安裝程式。請從 GitHub 上模組的發佈頁面手動下載。"
 installer_starting = "正在開啟安裝程式…"
+linux_installer = "在 Linux 上，模組要用 Linux 安裝程式（vrfw-mods-installer）安裝，而不是在這裡：請從 {url} 下載，並在終端機中執行。"
+explain_installer_linux = "顯示 Linux 安裝程式的下載位置（在 Linux 上，模組用它安裝，而不是在這裡）。"
 installer_downloading = "正在下載安裝程式：{done} / {total} MB"
 open_installer = "開啟安裝程式"
 gap_folder_gone = "儲存的 Fantasy 資料夾已無法使用：{why}"
@@ -9441,6 +9383,28 @@ all_icon = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx:vrfw_bb_season_all"
 outfit = "tm_st_scbattle_0106"
 formations = { 5 = "tm_st_scbattle_0106", 11 = "tm_prc_050200" }
 
+[defaults.item.bases]
+# The game item a new item copies when it names no `based_on`, by its `category` ([add.base]): the build takes the game
+# row from it, and the ModManager's «Create › Item» writes only the category (owner 2026-12-18: never the first item of
+# the list). A kit takes [defaults.kit] template, a crest [defaults.team] emblem.base. A category not listed here needs
+# `based_on`.
+shoes = "VR.Equipment.Plain_Boots"
+bracelet = "VR.Equipment.Sleek_Watch"
+gloves = "VR.Equipment.Leather_Gloves"
+pendant = "VR.Equipment.Sleek_Necklace"
+special = "VR.Equipment.Stylish_Eyepatch"
+key = "VR.Item.Tristar_Badge"
+currency = "VR.Currency.Victory_Star"
+# every new outfit (`VRFW.Outfit` `Name`, a kit's [add.outfit]) and every name plate of a mod copies these: the first
+# rows of ITEM_COSTUME_INFO and ITEM_NAME_PLATE_INFO, the items they were made from before this table
+costume = "VR.Item.Champ_On_Limited_Top"
+name_plate = "VR.Item.Nameplate_01"
+
+[defaults.kit]
+# The retail kit a `VRFW.Kit` that names no `based_on` (nor costume) is dressed from: its clothes, cuts and sizes, until
+# the kit says otherwise (its own textures, colours and shape go over them).
+template = "VR.Kit.Raimon"
+
 [defaults.team.emblem]
 # The retail crest whose item row and texture files a `VRFW.Emblem` copies when it names no `base`: the plain crest.
 base = "VR.Crest.Raimon"
@@ -9452,6 +9416,12 @@ ie3 = "VR.Crest.Darks_All_Stars"
 go1 = "VR.Crest.Ivy_Selective"
 go2 = "VR.Crest.Owari_Allstars"
 go3 = "VR.Crest.Battle_Band_Brothers"
+
+[defaults.team.export]
+# A team made from an exported team file (`export = "<file>.vrtm"`): a bench player exported below the team's level plays
+# at the team's level (his level offset 0, owner 2026-12-21: an author's bench is often never levelled); false keeps his
+# exported level.
+bench_at_team_level = true
 
 [defaults.team.bb_copy]
 # Battle Bay copy of a team (`<key>_bb`): member rows up to slot `last_slot` with these cells; metamorphose slice empty.
@@ -9647,6 +9617,7 @@ shooter_fall_gravity = 24.8
 [[add]]
 id = "boot_screens"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_start"
 visual = true
 label = "boot_screens"
 help = {
@@ -9662,40 +9633,17 @@ help = {
 }
 default = 0
 restart = true
-# child of "Custom style"; when that is off the row reads its off_value and the retail boot sequence plays
-parent = "mod_options.custom_style"
-off_value = 1
 order = 125
 owner = "mods_menu"
 # Option rows of the framework in the mod options tab; values are stored under mod_options.<id>.
 
 # Opening movie shown by the title.
 
-# Group: game settings.
-[[add]]
-id = "game_settings"
-category_key = "mod_options.category_advanced"
-label = "game_settings"
-help = {
-  en = "Off: camera, match rules, CPU vs CPU, voices and menus as in the game. Choices kept.",
-  es = "Desactivado: cámara, reglas, CPU vs CPU, voces y menús como en el juego. Se guarda todo.",
-  fr = "Désactivé : caméra, règles, CPU contre CPU, voix et menus du jeu. Choix conservés.",
-  de = "Aus: Kamera, Regeln, CPU gegen CPU, Stimmen und Menüs wie im Spiel. Werte bleiben.",
-  it = "Disattivato: telecamera, regole, CPU contro CPU, voci e menu come nel gioco. Scelte salvate.",
-  pt = "Desativado: câmera, regras, CPU contra CPU, vozes e menus como no jogo. Escolhas salvas.",
-  ja = "オフ：カメラ・ルール・CPU対CPU・ボイス・メニューがゲーム本来に。設定は保持。",
-  zh_hans = "关闭：镜头、规则、电脑对战、语音和菜单恢复原版。设置会保留。",
-  zh_hant = "關閉：鏡頭、規則、電腦對戰、語音和選單恢復原版。設定會保留。",
-}
-default = 1
-group = true
-order = 100
-owner = "mod_options"
-
 # Pacing of menu fades and menu waits: «PC» (default) fades smoothly to black in well under half the game's time; «Instant» cuts menu fades ([config.pc_pacing.*]); «Retail» keeps the game's own timings and colours.
 [[add]]
 id = "pc_pacing"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
 visual = true
 label = "pc_pacing"
 help = {
@@ -9715,8 +9663,6 @@ values = [
     { value = 2, name = "pc_pacing_instant", text = "Instant" },
 ]
 default = 1
-# Child of "Game settings": with the group off, value 0 (Retail) is in force.
-parent = "mod_options.game_settings"
 order = 102
 owner = "mod_options"
 
@@ -9795,34 +9741,12 @@ after_row = "0x5E2964D4"
 retail_tab_exception = true
 enabled_if = ["mod_options.upscaler_fsr3", "mod_options.upscaler_dlss", "retail.0x5E2964D4.1", "retail.0x5E2964D4.2"]
 
-# Group: custom style.
-[[add]]
-id = "custom_style"
-category_key = "mod_options.category_advanced"
-visual = true
-label = "custom_style"
-help = {
-  en = "Off: graphics, opening, music, theme and boot as in the game. Choices kept.",
-  es = "Desactivado: gráficos, opening, música, tema e inicio como en el juego. Se guarda todo.",
-  fr = "Désactivé : graphismes, générique, musique, thème et démarrage du jeu. Gardé.",
-  de = "Aus: Grafik, Opening, Musik, Design und Start wie im Spiel. Werte bleiben.",
-  it = "Disattivato: grafica, sigla, musica, tema e avvio come nel gioco. Scelte salvate.",
-  pt = "Desativado: gráficos, abertura, música, tema e início como no jogo. Salvo.",
-  ja = "オフ：グラフィック・OP・BGM・テーマ・起動がゲーム本来に。設定は保持。",
-  zh_hans = "关闭：图形、片头、音乐、主题和启动恢复原版。设置会保留。",
-  zh_hant = "關閉：圖形、片頭、音樂、主題和啟動恢復原版。設定會保留。",
-}
-default = 1
-group = true
-order = 120
-owner = "mod_options"
-
 [[add]]
 id = "opening"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_start"
 visual = true
 hook = "title_opening"
-parent = "mod_options.custom_style"
 label = "opening_custom"  # text key (a one-word string is a literal text)
 help = {
   en = "Choose the title opening. Mods can add more.",
@@ -9839,15 +9763,15 @@ values = [
     { value = 0, name = "opening_retail", text = "Original" },
 ]
 default = 0
-# First child of the custom style group; a child's order only places it among its siblings.
 order = 121
 owner = "mod_options"
 
 # Background of the title screen and the save slot list. Mods add values with [[VRFW.TitleBackground]] (image type);
-# the value is read when the game starts. It has no parent row: the group above does not switch it.
+# the value is read when the game starts.
 [[add]]
 id = "title_background"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_start"
 visual = true
 label = "title_background"
 help = {
@@ -9866,7 +9790,6 @@ values = [
 ]
 default = 0
 restart = true
-# After the custom style group and its children.
 order = 126
 owner = "mod_options"
 # Rows of the audio_engine mod in the Mods options (type VRFW.Option, schema 2).
@@ -9898,11 +9821,8 @@ values = [
 default = 0
 # Hidden while the framework does not own the voice packs or no enabled mod declares one (nothing published).
 hide_if_unpublished = true
-# Child of "Game settings"; when off, the game's own voices play.
-parent = "mod_options.game_settings"
 # Setting id of an older equivalent row, adopted instead of duplicated.
 row_key = "vrfw_set_voice_lang"
-# First child of "Game settings".
 order = 101
 owner = "audio_engine"
 
@@ -9910,6 +9830,7 @@ owner = "audio_engine"
 [[add]]
 id = "menu_music"
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_start"
 visual = true
 hook = "menu_music"
 label = "menu_music"
@@ -9929,8 +9850,6 @@ values = [
 ]
 default = 0
 hide_if_unpublished = true
-# Child of "Custom style", after the custom opening row.
-parent = "mod_options.custom_style"
 order = 122
 owner = "audio_engine"
 # Telop engine settings (Mods options tab); values are stored in mod_options/telop_engine.json and read live.
@@ -10056,6 +9975,7 @@ owner = "telop_engine"
 [[add]]
 id = "cutin_speed_lines"
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 visual = true
 restart = true
 label = "cutin_speed_lines"
@@ -10102,6 +10022,7 @@ owner = "mod_options"
 [[add]]
 id = "ui_theme"  # row key theme_engine.ui_theme
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_colours"
 visual = true
 label = "ui_theme"  # text key
 help = {
@@ -10119,8 +10040,6 @@ values = [
     { value = 0, name = "ui_theme_light", text = "Claro" },
 ]
 default = 0
-# Child of custom_style.
-parent = "mod_options.custom_style"
 order = 124
 owner = "theme_engine"
 
@@ -10129,6 +10048,7 @@ owner = "theme_engine"
 [[add]]
 id = "ui_accent"  # row key theme_engine.ui_accent
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_colours"
 visual = true
 kind = "colour"
 label = "ui_accent"  # text key
@@ -10146,7 +10066,6 @@ help = {
 # Presets: blue, teal, amber (the three former accents), crimson, violet, green, orange, slate.
 values = ["#3B6EA8", "#2E8B84", "#B07F35", "#A83B4C", "#6E4FA8", "#3F8A4E", "#C0622E", "#5A6B80"]
 default = "#3B6EA8"
-parent = "mod_options.custom_style"
 order = 125
 owner = "theme_engine"
 

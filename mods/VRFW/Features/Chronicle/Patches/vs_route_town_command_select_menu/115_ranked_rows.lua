@@ -4,8 +4,10 @@
 --     retail difficulty row a new look;
 --   * a row of a Ranked or ShowRank difficulty shows the best rank won on it (VRFW.route_rank) where the retail mark box and its
 --     cleared tick are (the box hidden while a mark shows): the rank's Badge sprite of the row atlas vsroute01_16 (the mod
---     that declares the rank redirects it there), the retail empty box before its first win, the retail tick for a win
---     with no rank recorded (a win from before its difficulty was ranked);
+--     that declares the rank redirects it there), nothing before its first win, the retail tick for a win with no rank
+--     recorded (a win from before its difficulty was ranked);
+--   * the retail mark box shows only on a won row, under its tick (owner 2026-12-19: no empty box before the first win),
+--     on every battle row, ranked or not;
 --   * a mod can give a Ranked row its own art: VRFW.route_row_art.tick(difficulty, best rank Id or nil) -> the sprite of
 --     the row atlas shown in the tick's place, also before the first win; VRFW.route_row_art.circle(difficulty) -> the
 --     sprite of its level circle. Both answer nil here (the retail art / the rank's Badge); a mod answers instead with
@@ -22,6 +24,7 @@ if VRFW.host ~= nil then
     GATE_LIST = 1,                  -- the battle list's kind of a gate piece (0 = a match piece)
     SET_SPRITE = VRFW.commands.SET_SPRITE,
     GET_CLEAR = VRFW.commands.GET_CHRONICLE_CLEAR_STATUS, -- (slot, difficulty) -> won
+    ADVANTAGE_WIN = 479325357,      -- (game, difficulty) -> the advantage-win mark (the retail row shows the tick for it too)
     MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE,
   }
 
@@ -85,9 +88,11 @@ if VRFW.host ~= nil then
       if row == nil or row.pattern ~= K.BATTLE_ROW then
         return
       end
+      local won = funcLuaCommand(K.GET_CLEAR, L.n2, row.difficultyType) == true
+        or funcLuaCommand(K.ADVANTAGE_WIN, L.n4, row.difficultyType) == true
       if not VRFW.match_difficulty.show_rank(row.difficultyType, VRFW.route_row_art.context()) then
-        -- an unranked row keeps the retail box (this instance may have shown a rank mark before)
-        funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, true, instance)
+        -- an unranked row keeps the retail tick; its box shows only under it (this instance may have shown a mark before)
+        funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, won, instance)
         return
       end
       local best = VRFW.match_rank.kept(VRFW.route_rank.key(L.n2, row.difficultyType))
@@ -107,14 +112,14 @@ if VRFW.host ~= nil then
         funcLuaMenuCommand(K.SET_SPRITE, layer, K.ROW_ATLAS, VRFW.crc32(rank.badge), K.TICK_SPRITE, 0, instance)
         funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.TICK_MESH, true, instance)
         funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, false, instance)
-      elseif best == nil and funcLuaCommand(K.GET_CLEAR, L.n2, row.difficultyType) == true then
+      elseif best == nil and won then
         -- a win with no rank recorded keeps the retail tick (its own sprite again: this instance may have shown a mark)
         funcLuaMenuCommand(K.SET_SPRITE, layer, K.ROW_ATLAS, K.TICK_SPRITE, K.TICK_SPRITE, 0, instance)
         funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.TICK_MESH, true, instance)
         funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, true, instance)
       else
         funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.TICK_MESH, false, instance)
-        funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, true, instance)
+        funcLuaMenuCommand(K.MESH_VISIBLE, layer, K.BOX_MESH, false, instance)
       end
     end})
 end

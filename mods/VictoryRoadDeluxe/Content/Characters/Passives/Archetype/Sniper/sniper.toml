@@ -15,17 +15,17 @@ label = {
   zh_hant = "狙擊手",
 }
 description = {
-  en = "One shot, one goal: wait for the right moment\nand make the shot you take count.",
+  en = "One shot, one goal: wait for the right\nmoment and make the shot you take count.",
   es = "Un tiro, un gol: espera el momento adecuado\ny haz que cada disparo valga la pena.",
-  fr = "Un tir, un but : attendez le bon moment\net faites compter chaque tir.",
-  de = "Ein Schuss, ein Tor: Warte auf den richtigen Moment\nund mach jeden Schuss wertvoll.",
-  it = "Un tiro, un gol: aspetta il momento giusto\ne fai contare ogni conclusione.",
-  pt = "Um chute, um gol: espere o momento certo\ne faça cada chute valer a pena.",
+  fr = "Un tir, un but : attendez le bon\nmoment et faites compter chaque tir.",
+  de = "Ein Schuss, ein Tor: Warte auf den richtigen\nMoment und mach jeden Schuss wertvoll.",
+  it = "Un tiro, un gol: aspetta il momento\ngiusto e fai contare ogni conclusione.",
+  pt = "Um chute, um gol: espere o momento\ncerto e faça cada chute valer a pena.",
   ja = "一発でしとめるチーム。\nチャンスをじっと待ち、ここぞの一本にかけよう。",
   zh_hans = "一击必中的队伍。\n耐心等待时机，让每一脚射门都有价值。",
   zh_hant = "一擊必中的隊伍。\n耐心等待時機，讓每一腳射門都有價值。",
 }
-up = { charge = "+1", on = { event = "VR.Event.Interval", seconds = 15, without = { event = "VR.Event.Shot", by = "team" } } }
+up = { charge = "+1", on = { event = "VR.Event.Interval", seconds = 15, without = "VR.Event.Shot" } }
 down = { charge = "-4", on = { event = "VR.Event.Shot", by = "team" } }
 per_level = { critical_power = { value = "+5%", kind = "shot" }, to = "team" }
 
@@ -36,18 +36,18 @@ icon = "icon_teambuff38"
 
 # his first shot after 30 seconds without one of his team
 [add.passive.Patience]
-effects = { shot_power = "+20%", on = { event = "VR.Event.Interval", seconds = 30, without = { event = "VR.Event.Shot", by = "team" } }, stack = 1, until = "VR.Event.Shot" }
+effects = { shot_power = "+20%", on = { event = "VR.Event.Interval", seconds = 30, without = "VR.Event.Shot" }, stack = 1, until = "VR.Event.Shot" }
 icon = "icon_teambuff30"
 text = {
-  en = "After 30 s without a shot by the team:\\nshot power [CPASSIVE01]+20%[C] until the team shoots",
-  es = "Tras 30 s sin tiros del equipo:\\npoder de tiro [CPASSIVE01]+20 %[C] hasta que tire el equipo",
-  fr = "Après 30 s sans tir de l'équipe :\\npuissance de tir [CPASSIVE01]+20 %[C] jusqu'au prochain tir de l'équipe",
-  de = "Nach 30 s ohne Schuss des Teams:\\nSchuss-Stärke [CPASSIVE01]+20 %[C] bis zum nächsten Schuss des Teams",
-  it = "Dopo 30 s senza tiri della squadra:\\npotenza di tiro [CPASSIVE01]+20%[C] fino al prossimo tiro della squadra",
-  pt = "Após 30 s sem chutes do time:\\npoder de chute [CPASSIVE01]+20%[C] até o próximo chute do time",
-  ja = "チームが30秒間シュートを打たないと\\n次のチームのシュートまでシュート威力[CPASSIVE01]+20％[C]",
-  zh_hans = "我方30秒没有射门后：\\n射门威力[CPASSIVE01]+20%[C]，直到我方下一次射门",
-  zh_hant = "我方30秒沒有射門後：\\n射門威力[CPASSIVE01]+20%[C]，直到我方下一次射門",
+  en = "After 30 sec without a team shot, Shot Move Power [CPASSIVE01]+20%[C] until the next shot",
+  es = "Tras 30 segundos sin tiros del equipo, poder de técnica de tiro [CPASSIVE01]+20 %[C] hasta el siguiente tiro",
+  fr = "Après 30 sec sans tir de l'équipe, puissance de technique de tir [CPASSIVE01]+20 %[C] jusqu'au prochain tir",
+  de = "Nach 30 Sek. ohne Schuss der Mannschaft, Schuss-Technik-Kraft [CPASSIVE01]+20 %[C] bis zum nächsten Schuss",
+  it = "Dopo 30 sec senza tiri della squadra, Tecnica di Tiro [CPASSIVE01]+20%[C] fino al prossimo tiro",
+  pt = "Após 30s sem chutes do time, Poder de Técnicas de Chute [CPASSIVE01]+20%[C] até o próximo chute",
+  ja = "チームが30秒間シュートを打たないと、次のシュートまでシュート技の威力[CPASSIVE01]+20％[C]",
+  zh_hans = "我方30秒没有射门后，直到下一次射门，射门必杀技威力[CPASSIVE01]+20%[C]",
+  zh_hant = "我方30秒沒有射門後，直到下一次射門，射門必殺技威力[CPASSIVE01]+20%[C]",
 }
 
 # a shot of his team that beats a block keeps more of its power
@@ -56,15 +56,15 @@ effects = { through_power = "+2%", per = { archetype = "VictoryRoadDeluxe.Archet
 icon = "icon_teambuff30"
 max_percent = 30
 text = {
-  en = "Team shots that beat a block:\\npower kept [CPASSIVE01]+2%[C] per rank gained",
-  es = "Tiros del equipo que superan un bloqueo:\\npoder conservado [CPASSIVE01]+2 %[C] por cada rango que sube",
-  fr = "Tirs de l'équipe qui passent un blocage :\\npuissance conservée [CPASSIVE01]+2 %[C] par rang gagné",
-  de = "Schüsse des Teams, die einen Block überwinden:\\nerhaltene Stärke [CPASSIVE01]+2 %[C] je gewonnenem Rang",
-  it = "Tiri della squadra che superano un blocco:\\npotenza conservata [CPASSIVE01]+2%[C] per ogni grado guadagnato",
-  pt = "Chutes do time que superam um bloqueio:\\npoder mantido [CPASSIVE01]+2%[C] por nível ganho",
-  ja = "ブロックを突破したチームのシュート：\\nランクが上がるごとに残り威力[CPASSIVE01]+2％[C]",
-  zh_hans = "突破封堵的我方射门：\\n每提升1级，保留威力[CPASSIVE01]+2%[C]",
-  zh_hant = "突破封堵的我方射門：\\n每提升1級，保留威力[CPASSIVE01]+2%[C]",
+  en = "For each Charge Rank up with {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label} Team Build, Power Kept by Shots That Beat a Block [CPASSIVE01]+2%[C]",
+  es = "Por cada rango de Conf. {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}, poder conservado de los tiros que superan un bloqueo [CPASSIVE01]+2 %[C]",
+  fr = "À chaque augmentation du build {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}, puissance conservée des tirs qui passent un blocage [CPASSIVE01]+2 %[C]",
+  de = "Für jeden {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}-Stilrangaufstieg, erhaltene Kraft der Schüsse, die einen Block überwinden [CPASSIVE01]+2 %[C]",
+  it = "A ogni aumento di grado della costruzione {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}, potenza conservata dei tiri che superano un blocco [CPASSIVE01]+2%[C]",
+  pt = "Por ranque da Montagem de {text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}, poder mantido dos chutes que superam um bloqueio [CPASSIVE01]+2%[C]",
+  ja = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}ビルドチャージ１ごとに、ブロックを突破したシュートの残り威力[CPASSIVE01]+2％[C]",
+  zh_hans = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}流派增益每提升1阶段，突破封堵的射门保留威力[CPASSIVE01]+2%[C]",
+  zh_hant = "{text:menu_text:VictoryRoadDeluxe.Character.Archetype.sniper.label}隊伍流派增益每提升1階段，突破封堵的射門保留威力[CPASSIVE01]+2%[C]",
 }
 
 [add.passive.Full_Tension]

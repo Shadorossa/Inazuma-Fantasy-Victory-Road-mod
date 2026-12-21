@@ -7,94 +7,100 @@ id = "VR.Archetype.Tension"
 # «Full Voltage»: each expensive technique of the team makes the next ones cheaper for a while; once per team
 [edit.passive.Full_Voltage]
 effects = { tension_cost = "-3%", on = { event = "VR.Event.Technique_Performed", by = "team", tension_from = 100 }, stack = { max = 4, seconds = 10, own_time = true }, to = "team" }
+max_percent = 60
 icon = "icon_teambuff38"
 adds_up = false
 text = {
-  en = "Team technique of 100+ tension:\\ntension cost [CPASSIVE01]-3%[C] for 10 s (up to 4 times)",
-  es = "Técnica del equipo de 100+ de tensión:\\ncoste de tensión [CPASSIVE01]-3 %[C], 10 s (hasta 4 veces)",
-  fr = "Technique de l'équipe à 100+ de tension :\\ncoût de tension [CPASSIVE01]-3 %[C], 10 s (jusqu'à 4 fois)",
-  de = "Technik des Teams ab 100 Spannung:\\nSpannungskosten [CPASSIVE01]-3 %[C], 10 s (bis zu 4-mal)",
-  it = "Tecnica della squadra da 100+ di tensione:\\ncosto tensione [CPASSIVE01]-3%[C], 10 s (fino a 4 volte)",
-  pt = "Técnica do time de 100+ de tensão:\\ncusto de tensão [CPASSIVE01]-3%[C], 10 s (até 4 vezes)",
-  ja = "チームのテンション100以上の技で\\n10秒間テンション消費[CPASSIVE01]-3％[C]（最大4回）",
-  zh_hans = "我方100点以上士气的必杀技：\\n士气消耗[CPASSIVE01]-3%[C]，10秒（最多4次）",
-  zh_hant = "我方100點以上士氣的必殺技：\\n士氣消耗[CPASSIVE01]-3%[C]，10秒（最多4次）",
+  en = "After a team technique of 100+ tension, Team Tension Cost [CPASSIVE01]-3%[C] for 10 sec (up to 4 times)",
+  es = "Tras una técnica del equipo de 100 o más de tensión, durante los próximos 10 segundos coste de tensión del equipo [CPASSIVE01]-3 %[C] (hasta 4 veces)",
+  fr = "Après une technique de l'équipe à 100+ de tension, coût de tension de l'équipe [CPASSIVE01]-3 %[C] pendant 10 sec (jusqu'à 4 fois)",
+  de = "Nach einer Technik der Mannschaft ab 100 Spannung, Spannungskosten der Mannschaft [CPASSIVE01]-3 %[C] für 10 Sek. (bis zu 4-mal)",
+  it = "Dopo una tecnica della squadra da 100+ di tensione, costo tensione squadra [CPASSIVE01]-3%[C] per 10 sec (fino a 4 volte)",
+  pt = "Após uma técnica do time de 100+ de tensão, custo de tensão do time [CPASSIVE01]-3%[C] por 10s (até 4 vezes)",
+  ja = "チームのテンション100以上の技の後、10秒間チームのテンション消費[CPASSIVE01]-3％[C]（最大4回）",
+  zh_hans = "我方使用100点以上士气的必杀技后，10秒内本队士气消耗[CPASSIVE01]-3%[C]（最多4次）",
+  zh_hant = "我方使用100點以上士氣的必殺技後，10秒內本隊士氣消耗[CPASSIVE01]-3%[C]（最多4次）",
 }
 
 [edit.passive.Refund]
 effects = { tension_refund = "+20%", on = { event = "VR.Event.Technique_Won", tension_from = 100 } }
+max_percent = 30
 icon = "icon_teambuff38"
 text = {
-  en = "On winning with a technique of 100+ tension:\\ntension back [CPASSIVE01]20%[C]",
-  es = "Al ganar con una técnica de 100+ de tensión:\\ntensión devuelta [CPASSIVE01]20 %[C]",
-  fr = "En gagnant avec une technique à 100+ de tension :\\ntension rendue [CPASSIVE01]20 %[C]",
-  de = "Bei Sieg mit einer Technik ab 100 Spannung:\\nSpannung zurück [CPASSIVE01]20 %[C]",
-  it = "Vincendo con una tecnica da 100+ di tensione:\\ntensione restituita [CPASSIVE01]20%[C]",
-  pt = "Ao ganhar com uma técnica de 100+ de tensão:\\ntensão devolvida [CPASSIVE01]20%[C]",
-  ja = "テンション100以上の技で勝つと\\nテンション返還[CPASSIVE01]20％[C]",
-  zh_hans = "以100点以上士气的必杀技获胜时：\\n返还士气[CPASSIVE01]20%[C]",
-  zh_hant = "以100點以上士氣的必殺技獲勝時：\\n返還士氣[CPASSIVE01]20%[C]",
+  en = "On winning with a technique of 100+ tension, Tension Refund [CPASSIVE01]20%[C]",
+  es = "Al ganar con una técnica de 100 o más de tensión, tensión devuelta [CPASSIVE01]20 %[C]",
+  fr = "En gagnant avec une technique à 100+ de tension, tension rendue [CPASSIVE01]20 %[C]",
+  de = "Bei einem Sieg mit einer Technik ab 100 Spannung, Spannung zurück [CPASSIVE01]20 %[C]",
+  it = "Vincendo con una tecnica da 100+ di tensione, tensione restituita [CPASSIVE01]20%[C]",
+  pt = "Ao ganhar com uma técnica de 100+ de tensão, tensão devolvida [CPASSIVE01]20%[C]",
+  ja = "テンション100以上の技で勝つと、テンション返還[CPASSIVE01]20％[C]",
+  zh_hans = "以100点以上士气的必杀技获胜时，返还士气[CPASSIVE01]20%[C]",
+  zh_hant = "以100點以上士氣的必殺技獲勝時，返還士氣[CPASSIVE01]20%[C]",
 }
 
 [edit.passive.Techniques]
 effects = { technique_power = "+3%", per = { archetype = "VR.Archetype.Tension" }, if = { technique = { tension_from = 100 } } }
+max_percent = 30
 icon = "icon_teambuff30"
 
 [edit.passive.Recast]
 effects = { recast_time = "-12%", if = { technique = { tension_from = 100 } } }
+max_percent = 30
 icon = "icon_teambuff18"
 
 # the tension his team earns for each focus duel it loses
 [edit.passive.On_Focus_Loss]
 effects = { tension_gain = { value = "+12%", plays = "focus_lost" }, to = "team" }
+max_percent = 60
 icon = "icon_teambuff38"
 text = {
-  en = "When losing a Focus Battle,\\nTeam Tension [CPASSIVE01]+<VALUE>%[C]",
-  es = "Cuando el equipo pierde en foco,\\ntensión [CPASSIVE01]+<VALUE> %[C]",
-  fr = "En perdant un affrontement,\\ntension de l'équipe [CPASSIVE01]+<VALUE> %[C]",
-  de = "Spannung [CPASSIVE01]+<VALUE> %[C], wenn die Mannschaft Fokus-Kämpfe\\nverliert",
-  it = "Quando la squadra perde uno Scontro mirato,\\ndà [CPASSIVE01]+<VALUE>%[C] di Tensione",
-  pt = "Quando o time perde no Choque,\\naumenta o bônus de Tensão em [CPASSIVE01]+<VALUE>%[C]",
-  ja = "チームのフォーカス[敗北時/はいぼくじ]\\n[獲得/かくとく]テンション[CPASSIVE01]＋<VALUE>％[C]",
-  zh_hans = "本队球员在集中模式中失败时，士气[CPASSIVE01]+<VALUE>%[C]",
-  zh_hant = "隊伍處於集中模式失敗時，士氣[CPASSIVE01]+<VALUE>%[C]",
+  en = "When losing a Focus Battle, Team Tension [CPASSIVE01]+<VALUE>%[C]",
+  es = "Cuando el equipo pierde en foco, tensión del equipo [CPASSIVE01]+<VALUE> %[C]",
+  fr = "Quand l'équipe perd un affrontement, tension de l'équipe [CPASSIVE01]+<VALUE> %[C]",
+  de = "Wenn die Mannschaft einen Fokus-Kampf verliert, Spannung der Mannschaft [CPASSIVE01]+<VALUE> %[C]",
+  it = "Quando la squadra perde uno Scontro mirato, tensione squadra [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Quando o time perde no Choque, tensão do time [CPASSIVE01]+<VALUE>%[C]",
+  ja = "チームのフォーカス敗北時、獲得テンション[CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "本队在集中模式中失败时，本队士气[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "隊伍在集中模式中失敗時，本隊士氣[CPASSIVE01]+<VALUE>%[C]",
 }
 total = {
-  en = "When losing a Focus Battle,\\nTeam Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  es = "Cuando el equipo pierde en foco,\\ntensión <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  fr = "En perdant un affrontement,\\ntension de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  de = "Spannung <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>, wenn die Mannschaft Fokus-Kämpfe\\nverliert",
-  it = "Quando la squadra perde uno Scontro mirato,\\ndà <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO> di Tensione",
-  pt = "Quando o time perde no Choque,\\naumenta o bônus de Tensão em <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  ja = "チームのフォーカス[敗北時/はいぼくじ]\\n[獲得/かくとく]テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
-  zh_hans = "本队球员在集中模式中失败时，士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
-  zh_hant = "隊伍處於集中模式失敗時，士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  en = "When losing a Focus Battle, Team Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Cuando el equipo pierde en foco, tensión del equipo <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Quand l'équipe perd un affrontement, tension de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Wenn die Mannschaft einen Fokus-Kampf verliert, Spannung der Mannschaft <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Quando la squadra perde uno Scontro mirato, tensione squadra <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Quando o time perde no Choque, tensão do time <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "チームのフォーカス敗北時、獲得テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "本队在集中模式中失败时，本队士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "隊伍在集中模式中失敗時，本隊士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }
 
 # the tension he earns for a focus duel won with a hard attack or a hard block, which
 # Features/FocusTension/focus_tension_rules.toml sends
 [edit.passive.On_Hard_Play]
 effects = { tension_gain = { value = "+6%", plays = ["hard_attack", "hard_block"] } }
+max_percent = 30
 icon = "icon_teambuff38"
 text = {
-  en = "Rough Attack & Rough Block: Tension [CPASSIVE01]+<VALUE>%[C]",
-  es = "Ataque duro y bloqueo duro: tensión [CPASSIVE01]+<VALUE> %[C]",
-  fr = "Attaque et blocage brutaux : tension [CPASSIVE01]+<VALUE> %[C]",
-  de = "Rauer Angriff und rauer Block: Spannung [CPASSIVE01]+<VALUE> %[C]",
-  it = "Attacco e contrasto impetuosi: Tensione [CPASSIVE01]+<VALUE>%[C]",
-  pt = "Ataque Bruto e Bloqueio Bruto: Tensão [CPASSIVE01]+<VALUE>%[C]",
-  ja = "ラフアタックとラフブロックで\\n[獲得/かくとく]テンション[CPASSIVE01]＋<VALUE>％[C]",
-  zh_hans = "粗野进攻与粗野阻挡：士气[CPASSIVE01]+<VALUE>%[C]",
-  zh_hant = "粗暴攻擊與粗暴阻擋：士氣[CPASSIVE01]+<VALUE>%[C]",
+  en = "On winning with a Rough Attack or Rough Block, Team Tension [CPASSIVE01]+<VALUE>%[C]",
+  es = "Al ganar con un ataque duro o un bloqueo duro, tensión del equipo [CPASSIVE01]+<VALUE> %[C]",
+  fr = "En gagnant avec une attaque brutale ou un blocage brutal, tension de l'équipe [CPASSIVE01]+<VALUE> %[C]",
+  de = "Bei einem gewonnenen rauen Angriff oder rauen Block, Spannung der Mannschaft [CPASSIVE01]+<VALUE> %[C]",
+  it = "Vincendo con un attacco o un contrasto impetuoso, tensione squadra [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Ao vencer com Ataque Bruto ou Bloqueio Bruto, tensão do time [CPASSIVE01]+<VALUE>%[C]",
+  ja = "ラフアタックかラフブロックで勝つと、獲得テンション[CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "以粗野进攻或粗野阻挡获胜时，本队士气[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "以粗暴攻擊或粗暴阻擋獲勝時，本隊士氣[CPASSIVE01]+<VALUE>%[C]",
 }
 total = {
-  en = "Rough Attack & Rough Block: Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  es = "Ataque duro y bloqueo duro: tensión <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  fr = "Attaque et blocage brutaux : tension <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  de = "Rauer Angriff und rauer Block: Spannung <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  it = "Attacco e contrasto impetuosi: Tensione <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  pt = "Ataque Bruto e Bloqueio Bruto: Tensão <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  ja = "ラフアタックとラフブロックで\\n[獲得/かくとく]テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
-  zh_hans = "粗野进攻与粗野阻挡：士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
-  zh_hant = "粗暴攻擊與粗暴阻擋：士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  en = "On winning with a Rough Attack or Rough Block, Team Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Al ganar con un ataque duro o un bloqueo duro, tensión del equipo <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "En gagnant avec une attaque brutale ou un blocage brutal, tension de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Bei einem gewonnenen rauen Angriff oder rauen Block, Spannung der Mannschaft <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Vincendo con un attacco o un contrasto impetuoso, tensione squadra <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Ao vencer com Ataque Bruto ou Bloqueio Bruto, tensão do time <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "ラフアタックかラフブロックで勝つと、獲得テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "以粗野进攻或粗野阻挡获胜时，本队士气<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "以粗暴攻擊或粗暴阻擋獲勝時，本隊士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }

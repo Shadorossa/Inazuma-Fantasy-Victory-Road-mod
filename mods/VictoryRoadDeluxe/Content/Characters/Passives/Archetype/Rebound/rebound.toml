@@ -15,11 +15,11 @@ label = {
   zh_hant = "補射",
 }
 description = {
-  en = "A save is not the end: shoot, go for the loose ball\nand shoot again before they recover.",
-  es = "Una parada no es el final: tira, ve a por el rechace\ny vuelve a tirar antes de que se recuperen.",
-  fr = "Un arrêt n'est pas la fin : tirez, suivez le ballon\net tirez encore avant qu'ils ne se replacent.",
-  de = "Eine Parade ist nicht das Ende: Schieß, hol den Abpraller\nund schieß erneut, bevor sie sich sammeln.",
-  it = "Una parata non è la fine: tira, vai sulla respinta\ne tira ancora prima che si riprendano.",
+  en = "A save is not the end: shoot, go for the loose\nball and shoot again before they recover.",
+  es = "Una parada no es el final: tira, ve a\npor el rechace y vuelve a tirar antes\nde que se recuperen.",
+  fr = "Un arrêt n'est pas la fin : tirez,\nsuivez le ballon et tirez encore avant\nqu'ils ne se replacent.",
+  de = "Eine Parade ist nicht das Ende:\nSchieß, hol den Abpraller und schieß\nerneut, bevor sie sich sammeln.",
+  it = "Una parata non è la fine: tira, vai sulla\nrespinta e tira ancora prima che si riprendano.",
   pt = "Uma defesa não é o fim: chute, vá no rebote\ne chute de novo antes que se recuperem.",
   ja = "止められても終わらないチーム。\nこぼれ球をひろい、立てなおされる前にもう一度打とう。",
   zh_hans = "被扑出也不放弃的队伍。\n抢下反弹球，趁对手未回位再次射门。",
@@ -27,7 +27,7 @@ description = {
 }
 up = { charge = "+1", on = { event = "VR.Event.Save", by = "rival" } }
 down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 20 } }
-per_level = { shot_power = "+5%", on = { event = "VR.Event.Save", by = "rival" }, stack = { max = 1, seconds = 10 }, to = "team" }
+per_level = { shot_power = "+5%", to = "team" }
 
 [add.passive.Speed]
 effects = { move_speed = "+8%", on = { event = "VR.Event.Save", by = "rival" }, stack = { max = 1, seconds = 10 } }

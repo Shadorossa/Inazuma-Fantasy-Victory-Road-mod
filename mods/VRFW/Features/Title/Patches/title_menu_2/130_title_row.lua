@@ -33,6 +33,7 @@ local TR = {
   TOP_OPEN = VRFW.name_ids.vrfw_menu_scene_root_open,     -- param: title_main leaves its input loop and opens it
   TOP_REQUEST = "VRFW.menu_scene.title_request",          -- menu event: title_main reads its requests again
   TOP_WAIT = 300,           -- frames this menu waits for title_main to close it before it takes the button back
+  LABEL_SUFFIX = "Label",   -- a button's short label text key = its text key + this (fits the bar on one line)
   -- the players mark after a label (retail gaiji texts: "1", "1-2", "1-3" players)
   GAIJI = {[1] = 3337686268, [2] = 3561086357, [3] = 433723010},
   LIST_NUM = VRFW.commands.FOCUS_COUNT,-- (layer, n): the focusable instances of a layer
@@ -85,14 +86,19 @@ local function TR_Id(s)
   return tonumber(s) or VRFW.ids.crc32(s)
 end
 
--- a menu_text row (id = crc32 of the key) first, then the text engine's key (a mod's text.toml)
-local function TR_Text(key)
+-- a menu_text row (id = crc32 of the key) first, then the text engine's key (a mod's text.toml); `optional` = a key a
+-- mod may not ship (a button's short label): a missing one answers "" and the text engine logs no warning
+local function TR_Text(key, optional)
   if type(key) ~= "string" or key == "" then
     return ""
   end
   local s = VRFW.host.command(TR.TEXT_ID, VRFW.ids.crc32(key))
   if type(s) ~= "string" or s == "" then
-    s = VRFW.host.command(TR.TEXT_KEY, key)
+    if optional then
+      s = VRFW.host.command(TR.TEXT_KEY, key, "", 1)
+    else
+      s = VRFW.host.command(TR.TEXT_KEY, key)
+    end
   end
   return type(s) == "string" and s or ""
 end
@@ -329,8 +335,16 @@ local function TR_Zone(r, p)
   VRFW.host.menu_command(TR.ZONE, TR.UPPER, p, not off)
 end
 
+-- the label under the row: a button may ship a shorter name as its text key + LABEL_SUFFIX (the game wraps a long label
+-- into two lines that leave the bar); else its own text
 local function TR_Label(e)
-  local s = TR_Text(e.text)
+  local s = ""
+  if type(e.text) == "string" and e.text ~= "" then
+    s = TR_Text(e.text .. TR.LABEL_SUFFIX, true)
+  end
+  if s == "" then
+    s = TR_Text(e.text)
+  end
   if s == "" then
     s = e.key
   end

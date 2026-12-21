@@ -890,13 +890,13 @@ function Hud.release_guide_keep(inst)
     VRFW.host.try_menu_command(@crc:CMND_SET_LAYER_VISIBLE@, RELEASE_GUIDE, inst, false)
   end
 end
-VRFW.host.wrap_once("UpdateVisibleAttachButtonGuide", "VictoryRoadDeluxe.spirit_hud", function(previous, a1, a2, ...)
-  local r = table.pack(previous(a1, a2, ...))
-  if a1 == RELEASE_GUIDE then
-    Hud.release_guide_keep(a2)
-  end
-  return table.unpack(r, 1, r.n)
-end)
+VRFW.host.wrap_parts("UpdateVisibleAttachButtonGuide", "VictoryRoadDeluxe.spirit_hud", {
+  after = function(a1, a2)
+    if a1 == RELEASE_GUIDE then
+      Hud.release_guide_keep(a2)
+    end
+  end,
+})
 
 -- Returns the visible band of a plate at band quad width `width`.
 local function BandEnds(width)
@@ -1637,7 +1637,7 @@ function Hud.tech_report()
   Hud.tech.reported = open
   Hud.list.anchor, Hud.list.anchor_at = nil, open and plateTick + 1 or nil
   VRFW.host.try_command(@crc:CMND_VRFW_XSLOT_LIST_SHOW@, open and 1 or 0)
-  -- the match HUD's other pieces hear it too (the Furor bar's start cost preview)
+  -- the match HUD's other pieces hear it too (the Furor bar's start share preview)
   VRFW.menu_event.emit(Hud.TECH_MENU_EVENT, open and 1 or 0)
 end
 
@@ -1655,25 +1655,25 @@ function Hud.tactics_changed()
   Hud.tech.tactics = okt and tac == true
   Hud.tech_report()
 end
-VRFW.host.wrap_once("UpdateViewTacticsDirectorIcon", "VictoryRoadDeluxe.spirit_hud", function(previous, ...)
-  local r = table.pack(previous(...))
-  pcall(Hud.tactics_changed)
-  return table.unpack(r, 1, r.n)
-end)
+VRFW.host.wrap_parts("UpdateViewTacticsDirectorIcon", "VictoryRoadDeluxe.spirit_hud", {
+  after = function()
+    Hud.tactics_changed()
+  end,
+})
 
 -- The retail technique menu's own events open and close the aura list with it (Hud.tech).
-VRFW.host.wrap_once("UpdateAnimeMoveOffsetCmdBase", "VictoryRoadDeluxe.spirit_hud", function(previous, a1, ...)
-  local r = table.pack(previous(a1, ...))
-  Hud.tech.mode = a1 == true
-  pcall(TechMenuChanged)
-  return table.unpack(r, 1, r.n)
-end)
-VRFW.host.wrap_once("OnUpdateCtrlCharaBaseCommandActionInfo", "VictoryRoadDeluxe.spirit_hud", function(previous, a1, a2, a3, a4, a5, ...)
-  local r = table.pack(previous(a1, a2, a3, a4, a5, ...))
-  Hud.tech.battle = ((a3 or a4) and a5 == false) == true
-  pcall(TechMenuChanged)
-  return table.unpack(r, 1, r.n)
-end)
+VRFW.host.wrap_parts("UpdateAnimeMoveOffsetCmdBase", "VictoryRoadDeluxe.spirit_hud", {
+  after = function(a1)
+    Hud.tech.mode = a1 == true
+    TechMenuChanged()
+  end,
+})
+VRFW.host.wrap_parts("OnUpdateCtrlCharaBaseCommandActionInfo", "VictoryRoadDeluxe.spirit_hud", {
+  after = function(_, _, a3, a4, a5)
+    Hud.tech.battle = ((a3 or a4) and a5 == false) == true
+    TechMenuChanged()
+  end,
+})
 
 -- The menu's own init, layer set-up and frame run the cross after the game's.
 VRFW.host.wrap_once("OnInit", "VictoryRoadDeluxe.spirit_hud", function(previous, ...)
@@ -1688,12 +1688,14 @@ VRFW.host.wrap_once("OnSetupLayer", "VictoryRoadDeluxe.spirit_hud", function(pre
 end)
 -- frame-calls: draws the plates' timed parts (slide-in, hold borders, charge bar); the entries command is asked only after
 -- an entries feed delivery and the tactics mode only on its change event
-VRFW.host.wrap_once("PostStep", "VictoryRoadDeluxe.spirit_hud", function(previous, ...)
-  local r = table.pack(previous(...))
-  local ok, err = pcall(Hud.step)
-  if not ok and not spirit_cross.logged.step then
-    spirit_cross.logged.step = true
-    hud_log("step error", tostring(err))
-  end
-  return table.unpack(r, 1, r.n)
-end)
+VRFW.host.wrap_parts("PostStep", "VictoryRoadDeluxe.spirit_hud", {
+  after = function()
+    Hud.step()
+  end,
+  on_error = function(err)
+    if not spirit_cross.logged.step then
+      spirit_cross.logged.step = true
+      hud_log("step error", tostring(err))
+    end
+  end,
+})

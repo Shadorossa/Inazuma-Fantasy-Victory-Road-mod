@@ -41,8 +41,46 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
     end })
   end
 
+  -- The automatic name of set `slot` of card `card` while it holds a miximax: «Miximax: <partner>», like his miximax
+  -- extra builds (owner 2026-12-21: a set the player named keeps his name). nil while it holds none.
+  local function miximax_set_name(card, slot)
+    local exists, _, _, _, _, _, partner = VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_MIXIMAX_FUSION_GET, card, slot)
+    local B = VictoryRoadDeluxe.card_builds
+    if exists ~= true or B == nil then return nil end
+    return B.text(S.EXTRA_NAMES.miximax, B.player_name(partner))
+  end
+
+  -- Deleting a set undoes the miximax it holds as the base's or the partner's set (owner 2026-12-21): the question names
+  -- each one, and once the player said yes each is undone (a base build that only existed for it goes too).
+  local DELETE_TEXT = { BASE = "VictoryRoadDeluxe.CardBuildDeleteLosesMiximax",
+    PARTNER = "VictoryRoadDeluxe.CardBuildDeleteLosesPartnerMiximax" }
+  local miximax_delete = {
+    notes = function(card, slot)
+      local B = VictoryRoadDeluxe.card_builds
+      local list = table.pack(VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_MIXIMAX_ON_SET, card, slot))
+      local lines = {}
+      for i = 1, list.n - 1, 2 do
+        local base, partner = list[i], list[i + 1]
+        if type(base) == "number" and B ~= nil then
+          lines[#lines + 1] = VRFW.ids.unsigned(base) == VRFW.ids.unsigned(card)
+            and B.text(DELETE_TEXT.BASE, B.player_name(partner)) or B.text(DELETE_TEXT.PARTNER, B.player_name(base))
+        end
+      end
+      return lines
+    end,
+    gone = function(card, slot)
+      local list = table.pack(VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_MIXIMAX_SET_GONE, card, slot))
+      local B = VictoryRoadDeluxe.card_builds
+      for i = 1, list.n - 1, 2 do
+        if type(list[i]) == "number" and B ~= nil then B.drop_extra(list[i], list[i + 1]) end
+      end
+    end,
+  }
+
   local function register(TL)
     TL.extra_names(S.EXTRA_NAMES)
+    TL.set_namer(miximax_set_name)
+    TL.delete_watcher(miximax_delete)
     local ok, why = TL.field(S.FIELD, { collect = field_call("collect"), collect_many = field_call("collect_many"),
       apply = field_call("apply"), default = field_call("default"), leave = field_call("leave"),
       begin = field_call("begin"), finish = field_call("finish") })

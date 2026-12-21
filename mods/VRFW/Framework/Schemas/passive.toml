@@ -33,6 +33,7 @@ staff = { type = "string", default = "", values = ["", "team", "each"], doc = "t
 archetype = { type = "int", default = -1, doc = "made by an archetype file: the team that plays with this archetype (its number) has the passive, once and with no player carrying it, at the archetype's share of the team effect" }
 element = { type = "string", default = "", values = ["", "wind", "forest", "fire", "mountain", "void"], words = "element", doc = "the element of the moves its effect improves: the own passive card draws that element's icon ([[VRFW.ElementIcon]]) in place of `icon` (empty = `icon`)" }
 unique_group = { type = "string", default = "", doc = "a name (a-z 0-9 _) shared by passives that do not stack: when several players of one team carry passives of the same group (the same passive or another of that group, in the declaring mod), only the first carrier whose conditions hold gives its effects, once per answer and per summed effect; empty = every carrier counts" }
+part_of = { type = "string", default = "", ref = "special_passive", doc = "made from `effects` whose lines say their own `on`, `per` or notes: the passive of the same mod this one is a part of. It has that passive's carriers (its character, spirit, `carried_by`, `staff`, `archetype`), `caps` and `unique_group`, and goes wherever it goes; its own blocks have their own triggers, stacks and counts. Empty = a passive of its own" }
 
 [add.entry.Passive.id]
 type = "name"

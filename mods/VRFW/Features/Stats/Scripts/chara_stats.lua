@@ -63,7 +63,7 @@ end
 -- the factors at `level`: one field per growth type name
 local function factors_at(curve, level)
   local row = {}
-  for growth, g in pairs(curve.growth) do row[g.name] = Stats.level_factor(level, growth) end
+  for growth, g in pairs(curve.growth) do row[g.name] = Stats.factor(level, growth) end
   return row
 end
 

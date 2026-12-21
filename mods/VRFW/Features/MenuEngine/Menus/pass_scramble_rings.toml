@@ -29,6 +29,12 @@ name = "vrfw_pass_scramble_pill"
 from = "cmn01_10_new_icon"
 set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 190 } }]
 
+# the sure winner's green digits and both sides' arrows: over the values' big number (200), under the «vs» row (310)
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_glyph"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 205 } }]
+
 # the result ring round the chosen bubble's button: over the ring
 [[VRFW.MenuObject]]
 name = "vrfw_pass_scramble_result"
@@ -69,16 +75,28 @@ add_layer = { name = "vrfw_pass_scramble_value", object = "soccer08_24_focus_cov
     { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
 ] }
 
-# the pills: 4 pairs x 9 quads (per half two round corners, a side strip and a body, then a range's dash), drawn under
+# the pills: 4 pairs x 23 quads (per half two round corners, a side strip and 8 body strips for the background's
+# gradient, then a range's dash), drawn under
 # the values; the pill sprites are VRFW's plain atlas (its round box pieces), the dash sprites VRFW's vrfw_pass_scramble atlas (cut from the
 # game's own digits), which this menu loads as resources
 [[VRFW.MenuPatch]]
 menu = "soccer_scramble_menu"
-add_layer = { name = "vrfw_pass_scramble_pill", object = "vrfw_pass_scramble_pill", count = 36, after = "vrfw_pass_scramble_extra_ring", groups = [
+add_layer = { name = "vrfw_pass_scramble_pill", object = "vrfw_pass_scramble_pill", count = 100, after = "vrfw_pass_scramble_extra_ring", groups = [
     { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
     { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
 ] }
 resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/220_img/vrfw_pass_scramble/vrfw_pass_scramble.g4tx"]
+
+# the glyphs: 4 pairs x 10 quads (8 digits of the sure winner's green number or range, then the AT side's arrow and
+# the DF side's): the digits from VRFW's vrfw_pass_scramble atlas (loaded with the pills), the arrows the game's own
+# element arrows of soccer08_24 (its language-free sheet)
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_glyph", object = "vrfw_pass_scramble_glyph", count = 40, after = "vrfw_pass_scramble_value", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+resources = ["#/menu/00_soccer/soccer08/soccer08_24/soccer08_24.g4tx"]
 
 # the faces: 4 pairs x the AT value's owner / the defending contender
 [[VRFW.MenuPatch]]

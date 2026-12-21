@@ -273,8 +273,6 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     end
   end
 
-  -- a full-screen takeover of the screen (BasicQOL's technique preview) hides these too (VRFW.paint.overlays)
-  VRFW.paint.overlay({ BANNER })
 
   VRFW.host.on(STEM, "OnInit", { id = ID .. "OnInit", phase = "before", fn = function()
     S.cfg, S.built, S.move, S.shown, S.retail, S.pictures, S.banner, S.hint = nil, false, nil, false, nil, {}, nil, nil

@@ -25,8 +25,9 @@ handler = "VictoryRoadDeluxe.Miximax.SetsPut"
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_LOOSE_CARRIER"
 handler = "VictoryRoadDeluxe.Miximax.LooseCarrier"
 
-# () -> { { base, baseSet, partner, partnerSet }, ... } of every held miximax (the partner pick's set grid greys the sets
-# a new pair may not take)
+# () -> { { base, baseSet, partner, partnerSet }, ... } of every held miximax, { { card, set }, ... } of the sets that
+# play in the active team when the pair rules refuse them, and that refusal's text id (the partner pick's set grid greys
+# the sets a new pair may not take)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_SETS"
 handler = "VictoryRoadDeluxe.Miximax.Sets"
@@ -36,7 +37,17 @@ handler = "VictoryRoadDeluxe.Miximax.Sets"
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_GET"
 handler = "VictoryRoadDeluxe.Miximax.Get"
 
-# (base[, set]) -> ok: forgets the pair of that base set
+# (card, set) -> base, partner, ... of every miximax that set holds as the base's or the partner's set
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_ON_SET"
+handler = "VictoryRoadDeluxe.Miximax.OnSet"
+
+# (card, set) -> base, build to delete (-1 = none), ... of every miximax undone because that set is being deleted
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_SET_GONE"
+handler = "VictoryRoadDeluxe.Miximax.SetGone"
+
+# (base[, set]) -> ok, build to delete (-1 = none): undoes the pair of that base set (the set as before it)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_CLEAR"
 handler = "VictoryRoadDeluxe.Miximax.Clear"

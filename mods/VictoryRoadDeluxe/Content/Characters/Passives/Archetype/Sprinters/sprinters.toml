@@ -16,9 +16,9 @@ label = {
 }
 description = {
   en = "Speed above all: sprint again and again,\ndribble at full pace and shoot on the run.",
-  es = "La velocidad ante todo: esprinta una y otra vez,\nregatea a toda carrera y tira sobre la marcha.",
-  fr = "La vitesse avant tout : sprintez sans cesse,\ndribblez à pleine allure et tirez dans la course.",
-  de = "Tempo über alles: Sprinte immer wieder,\ndribble in vollem Lauf und schieß aus der Bewegung.",
+  es = "La velocidad ante todo: esprinta una y\notra vez, regatea a toda carrera y\ntira sobre la marcha.",
+  fr = "La vitesse avant tout : sprintez sans\ncesse, dribblez à pleine allure et\ntirez dans la course.",
+  de = "Tempo über alles: Sprinte immer wieder, dribble\nin vollem Lauf und schieß aus der Bewegung.",
   it = "La velocità prima di tutto: scatta di continuo,\ndribbla in corsa e tira in movimento.",
   pt = "Velocidade acima de tudo: corra sem parar,\ndrible em alta velocidade e chute na corrida.",
   ja = "スピードで勝負するチーム。\n何度もダッシュし、走りながらドリブルとシュートを決めよう。",
@@ -26,7 +26,7 @@ description = {
   zh_hant = "速度至上的隊伍。\n不斷衝刺，全速帶球，跑動中射門。",
 }
 up = { charge = "+1", on = { event = "VR.Event.Sprint", by = "team", every = 3 } }
-down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 30, without = { event = "VR.Event.Sprint", by = "team" } } }
+down = { charge = "-1", on = { event = "VR.Event.Interval", seconds = 30, without = "VR.Event.Sprint" } }
 per_level = { stamina_cost = "-5%", to = { sprinting = true } }
 
 [add.passive.Dribble]

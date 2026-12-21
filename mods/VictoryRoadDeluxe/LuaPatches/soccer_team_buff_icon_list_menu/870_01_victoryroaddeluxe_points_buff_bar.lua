@@ -87,34 +87,7 @@ local function upvalue_join(newf, oldf)
 end
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 
 --- Wraps global `name` once for `owner`: runs `after` with the same arguments after the previous function (needs the Wrap section).
@@ -175,10 +148,10 @@ local function new_part(layer)
 end
 
 local BuffBar = {
-  L = {layer = 1132224337, pe_layer = 2530723409, resource_layer = 4141278274, pe_resource_layer = 536660407, portrait_layer = 1535165083, change_wait_layer = 3623258650, change_time_layer = 3314323898, mode_change_attr = 64, fill_change_wait = 1434111644, fill_change_time = 1571632554, ring_layer = 698939060, atlas = 3742669412, pe_atlas = 1191797350, fill_pe = 1460691304, slot_fill = 1460691304, slot_frame = 538967808, rate_bar = 3060237847, rate_trail = 2546116024, hidden_meshes = {1257514352, 2609329121}, resource_hidden_meshes = {2043683848}, face_width = 72, resource_gap = 2, gap = 4, change_gap = 2, rate_step = 0.0005},
+  L = {layer = 1132224337, pe_layer = 2530723409, resource_layer = 4141278274, pe_resource_layer = 536660407, portrait_layer = 1535165083, change_wait_layer = 3623258650, change_time_layer = 3314323898, mode_change_attr = 64, fill_change_wait = 1434111644, fill_change_time = 1571632554, ring_layer = 698939060, atlas = 3698929106, pe_atlas = 1191797350, fill_pe = 1460691304, slot_fill = 1460691304, slot_frame = 538967808, rate_bar = 3060237847, rate_trail = 2546116024, hidden_meshes = {1257514352, 2609329121}, resource_hidden_meshes = {2043683848}, face_width = 72, resource_gap = 2, gap = 4, change_gap = 2, rate_step = 0.0005},
   frame = {centre_x = 332, centre_y = -838, width = 476, height = 44, visible_height = 28, visible_centre_y = -832, fill_x = 100, fill_y = -820, fill_width = 448, fill_height = 24},   -- the retail gauge frame _hp_base01 at scale 1
   thin = {width = 56, height = 9, stack_pitch = 11},     -- the thin bar's size and stack pitch, shared with the bars under the face bubble
-  looks = {pe = {tag = "victoryroaddeluxe_points_pe_tag01", tag_aspect = 2.0}, peg = {fill = "victoryroaddeluxe_points_peg_fill01", tag = "victoryroaddeluxe_points_peg_tag01", tag_aspect = 2.4285714}, sp = {fill = "victoryroaddeluxe_points_sp_fill01", tag = "victoryroaddeluxe_points_sp_tag01", tag_aspect = 2.4285714}},   -- per resource (pe, peg, sp): its fill and icon sprites and the icon's width over its height
+  looks = {pe = {tag = "victoryroaddeluxe_points_pe_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx", tag_aspect = 2.0}, peg = {fill = "victoryroaddeluxe_points_peg_fill01", tag = "victoryroaddeluxe_points_peg_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx", tag_aspect = 2.4285714}, sp = {fill = "victoryroaddeluxe_points_sp_fill01", tag = "victoryroaddeluxe_points_sp_tag01", tag_atlas = "#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", tag_aspect = 2.4285714}},   -- per resource (pe, peg, sp): its fill and icon sprites and the icon's width over its height
   FUNCTIONS = { "UpdateAuraBuffCharaIcon", "UpdateAuraActiveTimeGauge" },
   entries = nil,     -- the retail aura list: { { auraCharaHdl, auraAttr }, ... } per icon instance
   searched = false,
@@ -412,7 +385,7 @@ local function draw_icon(part, instance, slot, look)
     return
   end
   if part.sprite[instance] ~= look.icon_sprite then
-    menu(VRFW.commands.SET_SPRITE, part.layer, L.atlas, look.icon_sprite, L.slot_frame, 0, instance)
+    menu(VRFW.commands.SET_SPRITE, part.layer, look.icon_atlas, look.icon_sprite, L.slot_frame, 0, instance)
   end
   part.sprite[instance], part.slot[instance] = look.icon_sprite, slot
   local scale_x = look.tag_aspect * size.icon_height / frame.width
@@ -490,12 +463,13 @@ local function draw_ring(instance, handle, hide)
   end
 end
 
--- The rows' layers and the looks' sprite ids, made at the first Step.
+-- The rows' layers and the looks' sprite and atlas ids, made at the first Step.
 local function rows()
   if BuffBar.rows == nil then
     local L = BuffBar.L
     for _, look in pairs(BuffBar.looks) do
       look.icon_sprite = VRFW.crc32(look.tag)
+      look.icon_atlas = VRFW.crc32(look.tag_atlas)
       look.fill_sprite = look.fill and VRFW.crc32(look.fill) or nil
     end
     BuffBar.rows = {

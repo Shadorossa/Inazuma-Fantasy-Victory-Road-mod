@@ -191,6 +191,7 @@ if rawget(VRFW.commands, "FILL_PLAYER_CARD") == nil then
   rawset(VRFW.commands, "FILL_LEADER_CARD_BY_SOCCER_HANDLE", 1000031904) -- menu (layer, instance, soccer handle, ...): a match team's coach card
   rawset(VRFW.commands, "FILL_LEADER_CARD_OF_TEAM", 3550249130)   -- menu (layer, instance, team, big, true, ...): the team's coach card
   rawset(VRFW.commands, "BANK_RETIRE", 3955826921)       -- menu (status handle) -> ok: the bank's retire of a club player (hands out his spirit)
+  rawset(VRFW.commands, "BANK_RELEASE_PICKED", 509675914) -- (status handle) -> true when the bank's quick release list has picked the card
   rawset(VRFW.commands, "SOCCER_CHARA_INFO", 3748253003)  -- (soccer chara handle, field) -> has, value: 1 status handle, 5 chara param id, 6 chara base id, 10 head position
   rawset(VRFW.commands, "CHARA_HAS_ABILITY", 2361903722) -- (status handle, ability) -> found, has
   rawset(VRFW.commands, "PIECE_INFO", 126049514)         -- (piece index, field) -> ok, ...: 6 the statusFlagIndex, 7 the unlock links
@@ -242,7 +243,6 @@ if VRFW.menu_keys == nil then
   rawset(VRFW.menu_keys, "GLYPH_DOCK_FUNCL1", 3843051068) -- the team dock's L1 guide glyph (no label: the R1 entry after it holds the pair's text)
   rawset(VRFW.menu_keys, "GLYPH_FUNCL2", 619948187)      -- menu_text «<CMD_FUNCL2>»: the L2 guide glyph
   rawset(VRFW.menu_keys, "GLYPH_FUNCR2", 3487556099)     -- menu_text «<CMD_FUNCR2>»: the R2 guide glyph
-  rawset(VRFW.menu_keys, "GLYPH_FUNCL3", 3899507785)     -- menu_text «<CMD_FUNCL3>»: the L3 guide glyph
   rawset(VRFW.menu_keys, "NAME_FORM_KEY", 3702644710)    -- OnFunction of the team screens: X on a card, the game's name form key
   rawset(VRFW.menu_keys, "FREE_MATCH_TAB_BYTE", 3683890655) -- the temp byte flag that holds the open tab of the free match list
   rawset(VRFW.menu_keys, "BOARD_PLAYER", 4161869490)     -- Parameter: the player the ability learning board opens on.
@@ -384,6 +384,8 @@ if rawget(VRFW.commands, "TEAM_DIRECTOR") == nil then
   rawset(VRFW.commands, "HEADER_DOCK_VISIBLE", 4108281619)  -- menu (menu, dock, slot, on): the header's team dock plate (retail SetVisibleHeaderTeamDoc)
   rawset(VRFW.commands, "SYNERGY_BUTTON_REFRESH", 3964547760) -- menu (layer, ...): redraws a synergy attachment button, beside CMND_UPDATE_SYNERGY_BUTTON
   rawset(VRFW.commands, "QUESTION_OPEN_CUE", 2529383714)    -- (0, 1, 0): sent when a yes / no question opens over the free match list
+  rawset(VRFW.commands, "MENU_FADE", 3366565849)            -- (on, fade menu): covers or uncovers the screen with a fade menu (retail BrightFadeAllMenu without its wait)
+  rawset(VRFW.commands, "MENU_FADE_RUNNING", 316436678)     -- () -> whether that fade still runs (retail MenuIsFade)
 end
 if rawget(VRFW.menu_keys, "ACTIVE_DOCK") == nil then
   rawset(VRFW.menu_keys, "ACTIVE_DOCK", 700666421)           -- Parameter: the team dock's active squad

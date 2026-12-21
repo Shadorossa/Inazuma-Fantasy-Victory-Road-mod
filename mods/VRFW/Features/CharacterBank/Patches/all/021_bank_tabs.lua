@@ -368,8 +368,8 @@ if VRFW.bank_tabs == nil then
   --- LISTVIEW.UpdateAttachTabNum (nil: the script's own); `changed` = rebuilds the screen's list after a page turn;
   --- `title` = {layer, node} of the current tab's series name; `tab_step` = the name of the screen's function of one tab instance (its first argument) that reads the tab table
   --- at that instance: the screen calls it over every tab instance of the layer, so on a page shorter than the bar the
-  --- instances past the page's tabs are skipped (they are hidden, and the table has no row for them). L2 / R2 turn a
-  --- bar with more tabs than it holds through the automatic page keys (VRFW.tab_pages, docs/framework/tab-pages.md).
+  --- instances past the page's tabs are skipped (they are hidden, and the table has no row for them). L1 / R1 walk the
+  --- tabs across the pages; L2 / R2 stay the screen's (docs/framework/tab-pages.md).
   function BT.attach(stem, opts)
     if VRFW.host == nil then
       return

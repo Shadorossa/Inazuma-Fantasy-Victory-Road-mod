@@ -1,0 +1,17 @@
+type = "VRFW.Menu.ThemeRule"
+theme = "dark"
+# The two new DLC badges (dlc_badges.image.toml) keep the owner's colours in the dark theme, as the game's four badges
+# beside them do (`icon_logo_dlc_*`, the theme's `icon_*` keep rule). Without a rule `auto` judged them by their pixels:
+# the «Nuevo saque inicial» badge (a black slanted plate with a silver «V», under half of its 156 x 80 cell) read as
+# baked dark text (`ink`), so the tint turned the black plate the light text colour (owner 2026-12-18, «El shader pone
+# en blanco el icono nuevo»); the colourful Glory badge stayed by luck. One rule keeps both.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_dlc_badge_*"
+class = "keep"
+file = "50_title/title02/title02_23/"
+
+# The «Roadmap» card's picture (title_roadmap_card.image.toml) is a game banner: drawn as it is, like the info card's.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_title_roadmap_card_picture"
+class = "keep"
+file = "55_information/info01/basicqol_title_info_card/"

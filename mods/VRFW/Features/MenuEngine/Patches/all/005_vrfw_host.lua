@@ -1057,15 +1057,19 @@ function host.wrap_once(name, owner, fn, opts)
   local prev = current
   local wrapper
 
+  -- Restores the passing mark and hands the call's results on as they are (no table: it runs every frame).
+  local function finish(before, ok, ...)
+    reg.passing = before
+    if not ok then
+      error((...), 0)
+    end
+    return ...
+  end
+
   local function call_prev(mark, ...)
     local before = reg.passing
     reg.passing = mark
-    local r = table.pack(pcall(prev, ...))
-    reg.passing = before
-    if not r[1] then
-      error(r[2], 0)
-    end
-    return table.unpack(r, 2, r.n)
+    return finish(before, pcall(prev, ...))
   end
 
   local function nxt(...)
@@ -1081,6 +1085,64 @@ function host.wrap_once(name, owner, fn, opts)
   reg.top = host.record_wrapper(wrapper, prev)
   _ENV[name] = wrapper
   return true
+end
+
+--- Internal: Takes a kept argument list from `free` (or a new one) and fills it with the arguments.
+local function args_take(free, ...)
+  local list = table.remove(free) or {}
+  local count = select("#", ...)
+  for i = 1, count do
+    list[i] = (select(i, ...))
+  end
+  list.n = count
+  return list
+end
+
+--- Internal: Empties an argument list and keeps it in `free` for the next call.
+local function args_give(free, list)
+  for i = 1, list.n do
+    list[i] = nil
+  end
+  free[#free + 1] = list
+end
+
+--- VRFW.host.wrap_parts(name, owner, parts): wraps global `name` once per owner; `parts.before(...)` and `parts.after(...)` run in a pcall with the call's arguments, `parts.around(previous, ...)` makes the call, `parts.on_error(err, phase)` takes their errors (default: one note); the results pass through. Makes no garbage per call (argument lists are kept and reused), so it fits Step and PostStep. Returns what wrap_once returns. Safe at load.
+function host.wrap_parts(name, owner, parts)
+  local free = {}
+  local function failed(phase, err)
+    if parts.on_error ~= nil then
+      parts.on_error(err, phase)
+    else
+      host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
+    end
+  end
+  local function finish(args, ...)
+    local ok, err = pcall(parts.after, table.unpack(args, 1, args.n))
+    args_give(free, args)
+    if not ok then
+      failed("after", err)
+    end
+    return ...
+  end
+  return host.wrap_once(name, owner, function(previous, ...)
+    if parts.before ~= nil then
+      local ok, err = pcall(parts.before, ...)
+      if not ok then
+        failed("before", err)
+      end
+    end
+    if parts.after == nil then
+      if parts.around ~= nil then
+        return parts.around(previous, ...)
+      end
+      return previous(...)
+    end
+    local args = args_take(free, ...)
+    if parts.around ~= nil then
+      return finish(args, parts.around(previous, ...))
+    end
+    return finish(args, previous(...))
+  end)
 end
 
 --- Internal: Declares a named list of a host, with its default.

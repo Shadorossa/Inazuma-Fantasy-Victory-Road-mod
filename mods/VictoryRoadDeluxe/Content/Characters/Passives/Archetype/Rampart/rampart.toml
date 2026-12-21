@@ -15,12 +15,12 @@ label = {
   zh_hant = "壁壘",
 }
 description = {
-  en = "The defenders raise the walls: block shots in your box\nand cut the rival's shot chains.",
-  es = "Los defensas levantan la muralla: bloquea tiros en tu área\ny corta las cadenas de tiros del rival.",
-  fr = "Les défenseurs dressent la muraille : bloquez les tirs\ndans votre surface et brisez les tirs enchaînés.",
-  de = "Die Verteidiger errichten die Mauer: Blocke Schüsse\nim Strafraum und brich die Kettenschüsse des Gegners.",
-  it = "I difensori alzano la muraglia: blocca i tiri in area\ne spezza i tiri concatenati del rivale.",
-  pt = "Os zagueiros erguem a muralha: bloqueie chutes na área\ne corte os chutes encadeados do rival.",
+  en = "The defenders raise the walls: block shots\nin your box and cut the rival's shot chains.",
+  es = "Los defensas levantan la muralla:\nbloquea tiros en tu área y corta las\ncadenas de tiros del rival.",
+  fr = "Les défenseurs dressent la muraille :\nbloquez les tirs dans votre surface et\nbrisez les tirs enchaînés.",
+  de = "Die Verteidiger errichten die Mauer:\nBlocke Schüsse im Strafraum und brich\ndie Kettenschüsse des Gegners.",
+  it = "I difensori alzano la muraglia: blocca i tiri\nin area e spezza i tiri concatenati del rivale.",
+  pt = "Os zagueiros erguem a muralha: bloqueie chutes\nna área e corte os chutes encadeados do rival.",
   ja = "ディフェンダーが壁をきずくチーム。\nエリアでシュートをブロックし、相手のシュートチェインを断ちきろう。",
   zh_hans = "由后卫筑起高墙的队伍。\n在禁区封堵射门，切断对手的连锁射门。",
   zh_hant = "由後衛築起高牆的隊伍。\n在禁區封堵射門，切斷對手的連鎖射門。",
@@ -41,15 +41,15 @@ effects = { wall_df = "+12%", on = { event = "VR.Event.Block_Won", by = "team" }
 icon = "icon_teambuff30"
 max_percent = 60
 text = {
-  en = "After a block won by the team:\\nteam Wall DF [CPASSIVE01]+12%[C] for 30 s",
-  es = "Tras un bloqueo ganado por el equipo:\\nDF de muralla del equipo [CPASSIVE01]+12 %[C], 30 s",
-  fr = "Après un blocage gagné par l'équipe :\\nDÉF de mur de l'équipe [CPASSIVE01]+12 %[C] pendant 30 s",
-  de = "Nach einem gewonnenen Block des Teams:\\nMauer-VT des Teams [CPASSIVE01]+12 %[C] für 30 s",
-  it = "Dopo un blocco vinto dalla squadra:\\nDIF muro della squadra [CPASSIVE01]+12%[C] per 30 s",
-  pt = "Após um bloqueio ganho pelo time:\\nDF de muralha do time [CPASSIVE01]+12%[C] por 30 s",
-  ja = "チームのブロック成功後30秒間\\nチームのウォールDF[CPASSIVE01]+12％[C]",
-  zh_hans = "我方拦截成功后：\\n全队防墙DF[CPASSIVE01]+12%[C]，持续30秒",
-  zh_hant = "我方攔截成功後：\\n全隊防牆DF[CPASSIVE01]+12%[C]，持續30秒",
+  en = "After a block won by the team, Team Castle Wall DF [CPASSIVE01]+12%[C] for 30 sec",
+  es = "Tras un bloqueo ganado por el equipo, durante los próximos 30 segundos DF del muro del equipo [CPASSIVE01]+12 %[C]",
+  fr = "Après un blocage gagné par l'équipe, DÉF de mur de l'équipe [CPASSIVE01]+12 %[C] pendant 30 sec",
+  de = "Nach einem gewonnenen Block der Mannschaft, Mauer-VT der Mannschaft [CPASSIVE01]+12 %[C] für 30 Sek.",
+  it = "Dopo un blocco vinto dalla squadra, DIF muro squadra [CPASSIVE01]+12%[C] per 30 sec",
+  pt = "Após um bloqueio ganho pelo time, DF de muralha do time [CPASSIVE01]+12%[C] por 30s",
+  ja = "チームのブロック成功後、30秒間チームのウォールDF[CPASSIVE01]+12％[C]",
+  zh_hans = "我方拦截成功后，30秒内本队防墙DF[CPASSIVE01]+12%[C]",
+  zh_hant = "我方攔截成功後，30秒內本隊防牆DF[CPASSIVE01]+12%[C]",
 }
 
 [add.passive.Own_Box]
@@ -67,13 +67,13 @@ effects = { chain_shot_power = "-100%", on = { event = "VR.Event.Shot_Blocked", 
 icon = "icon_teambuff30"
 adds_up = false
 text = {
-  en = "When the team blocks a shot:\\nrival chain shot power [CPASSIVE01]-100%[C] for 4 s",
-  es = "Cuando el equipo bloquea un tiro:\\npoder de tiro encadenado rival [CPASSIVE01]-100 %[C] durante 4 s",
-  fr = "Quand l'équipe bloque un tir :\\npuissance de tir enchaîné adverse [CPASSIVE01]-100 %[C] pendant 4 s",
-  de = "Wenn das Team einen Schuss blockt:\\ngegnerische Kettenschuss-Stärke [CPASSIVE01]-100 %[C] für 4 s",
-  it = "Quando la squadra blocca un tiro:\\npotenza di tiro concatenato rivale [CPASSIVE01]-100%[C] per 4 s",
-  pt = "Quando o time bloqueia um chute:\\npoder de chute encadeado rival [CPASSIVE01]-100%[C] por 4 s",
-  ja = "チームがシュートをブロックすると\\n4秒間、相手のシュートチェイン威力[CPASSIVE01]-100％[C]",
-  zh_hans = "我方封堵射门时：\\n对手连锁射门威力[CPASSIVE01]-100%[C]，持续4秒",
-  zh_hant = "我方封堵射門時：\\n對手連鎖射門威力[CPASSIVE01]-100%[C]，持續4秒",
+  en = "When the team blocks a shot, Opposition Chain Shot Power [CPASSIVE01]-100%[C] for 4 sec",
+  es = "Cuando el equipo bloquea un tiro, durante los próximos 4 segundos poder de tiro encadenado del rival [CPASSIVE01]-100 %[C]",
+  fr = "Quand l'équipe bloque un tir, puissance de tir enchaîné de l'équipe adverse [CPASSIVE01]-100 %[C] pendant 4 sec",
+  de = "Wenn die Mannschaft einen Schuss blockt, Kettenschuss-Stärke des Gegners [CPASSIVE01]-100 %[C] für 4 Sek.",
+  it = "Quando la squadra blocca un tiro, potenza di tiro concatenato squadra avversaria [CPASSIVE01]-100%[C] per 4 sec",
+  pt = "Quando o time bloqueia um chute, poder de chute encadeado do time adversário [CPASSIVE01]-100%[C] por 4s",
+  ja = "チームがシュートをブロックすると、4秒間相手チームのシュートチェイン威力[CPASSIVE01]-100％[C]",
+  zh_hans = "我方封堵射门时，4秒内对方连锁射门威力[CPASSIVE01]-100%[C]",
+  zh_hant = "我方封堵射門時，4秒內對方連鎖射門威力[CPASSIVE01]-100%[C]",
 }

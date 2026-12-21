@@ -46,10 +46,6 @@ S.ZERO_SHA1 = string.rep("\0", 20)
 S.DOC_VERSION = 2
 local CONTENT = { empty = true, docked = true, stored = true }
 
--- The member position byte the game counts in its place groups (RecountTeamInfo).
-local POSITION = { COACH = 0x13, SUPPORT_FIRST = 0x10, SUPPORT_SPAN = 2, BENCH_FIRST = 0x14, BENCH_SPAN = 8 }
-local GROUP = { PITCH = 1, COACH = 2, SUPPORT = 3, BENCH = 4 }
-
 --- Result codes of the template commands.
 S.code = {
   OK = 0, BAD_ARGS = 1, NOT_READY = 2, BLOCKED_MODE = 3, BUSY = 4, ONLINE = 6, EXCEPTION = 7, FIRST_SLOT = 8, NO_FREE_DOCK = 11,
@@ -167,14 +163,6 @@ function S.clear_member(w, d, t, k)
   return h
 end
 
--- The place group the game counts a member of position byte `pos` in.
-local function group_of(pos)
-  if pos == POSITION.COACH then return GROUP.COACH end
-  if band(pos - POSITION.SUPPORT_FIRST, 0xFF) <= POSITION.SUPPORT_SPAN then return GROUP.SUPPORT end
-  if band(pos - POSITION.BENCH_FIRST, 0xFF) <= POSITION.BENCH_SPAN then return GROUP.BENCH end
-  return GROUP.PITCH
-end
-
 --- Writes the member counters of every team of set `d`, as the game's recount does.
 function S.recount(w, d)
   local position_word = (TEAM.position - (TEAM.position % 4)) / 4
@@ -185,7 +173,7 @@ function S.recount(w, d)
       local i = wi(d, S.member_off(t, k))
       if w[i] ~= 0 then
         c[1] = c[1] + 1
-        local g = group_of(B.byte_of_word(w[i + position_word], position_byte)) + 1
+        local g = VRFW.squads.place_group(B.byte_of_word(w[i + position_word], position_byte)) + 1
         c[g] = c[g] + 1
       end
     end
@@ -410,8 +398,7 @@ local function card_list(list)
 end
 
 --- The document text of `st` (`sha1`: the 20-byte build key, `fp`: the fingerprint of the docks). A stored template
---- keeps its team set as hex (cached on the template) and the card id of each member place (`members`, "" for none):
---- the fold of cards follows those ids (Features/TeamTemplates/card_stores.toml).
+--- keeps its team set as hex (cached on the template) and the card id of each member place (`members`, "" for none).
 function S.encode(st, sha1, fp)
   local docks, templates = {}, {}
   for d = 0, S.DOCKS - 1 do docks[d + 1] = st.docks[d] end

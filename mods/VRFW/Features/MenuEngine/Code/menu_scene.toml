@@ -95,7 +95,7 @@ handler = "MenuScene.Resume"
 name = "CMND_VRFW_MENU_SCENE_HAND_TO"
 handler = "MenuScene.HandTo"
 
-# (menu) -> hosts, loads: hosts = a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors; loads = the scene comes at every open of the menu (false: every root menu declaration of it has on_request = true).
+# (menu) -> hosts, loads, bare: hosts = a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors; loads = the scene comes at every open of the menu (false: every root menu declaration of it has on_request = true); bare = the menu is a declared root menu the game may open with no scene up, handed over to its scene at its open (false for a scene's own menu, like the main menu, and for an on_request root menu).
 [[VRFW.Command]]
 name = "CMND_VRFW_MENU_SCENE_HOSTS"
 handler = "MenuScene.Hosts"

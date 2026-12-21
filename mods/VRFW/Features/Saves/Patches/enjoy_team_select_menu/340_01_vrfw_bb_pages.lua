@@ -2,34 +2,7 @@
 -- ===== EVT vrfw_bb_pages online BEGIN =====
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 VRFW.battle_bay_pages_online = {
   OWNER = "VRFW.battle_bay_pages_online",
@@ -526,7 +499,8 @@ VRFW.battle_bay_pages = {
   -- Plate instances, ONE text or key glyph each (placed by its centre, BBP_TextAt).
   I_PAGE = 0, I_CAT_L = 1, I_SEASON = 2, I_CAT_R = 3, I_PAGE_L = 4, I_PAGE_R = 5,
   B_PAGE = 0, B_SEASON = 1, B_CAT = 2,
-  CX = 960, Y1 = nil, Y2 = nil,
+  DESIGN_W = 1920, SCREEN_SIZE = 4207852906, -- the 16:9 design's width; CMND_GET_SCREEN_SIZE: (2) width, (3) height in layout units
+  CX = nil, Y1 = nil, Y2 = nil,               -- the strip's centre x, from the real screen (centre_x)
   GRID_CY = 545, HEX_HALF = 439, GRID_SCALE = 0.86, BADGE = 24, PAGE_GAP = 8,
   ROW_H = 52, PAD = 10, BLOCK_GAP = 28, GAP = 8,
   -- The retail text plate is right-anchored at its origin and at least ~200 px wide.
@@ -583,6 +557,7 @@ end
 
 function VRFW.battle_bay_pages.query()
   local B = VRFW.battle_bay_pages
+  B.CX = nil  -- the screen's middle is read again (the window may be another size)
   local page, pages, count, p1slot, cat, cats, total, season, seasons = funcLuaCommand(B.CMD, 0, 0)
   if type(page) ~= "number" then
     B.on = false
@@ -744,8 +719,20 @@ function VRFW.battle_bay_pages.rows()
   return y1, y2
 end
 
+--- The screen's middle x in layout units: a 21:9 screen is wider than the 16:9 design, so the strip and the page row
+--- centre on the real width (the design's middle when the game answers nothing).
+function VRFW.battle_bay_pages.centre_x()
+  local B = VRFW.battle_bay_pages
+  if B.CX == nil then
+    local w = type(funcLuaCommand) == "function" and funcLuaCommand(B.SCREEN_SIZE, 2) or nil
+    B.CX = type(w) == "number" and w > 0 and w / 2 or B.DESIGN_W / 2
+  end
+  return B.CX
+end
+
 function VRFW.battle_bay_pages.draw()
   local B = VRFW.battle_bay_pages
+  local centre = VRFW.battle_bay_pages.centre_x()
   local Y1, Y2 = VRFW.battle_bay_pages.rows()
   if B.ptr ~= nil then
     B.ptr.begin()
@@ -766,7 +753,7 @@ function VRFW.battle_bay_pages.draw()
   if show_season then total = total + w_season + 2 * B.PAD end
   if show_cat then total = total + w_cat + 2 * B.PAD end
   if show_season and show_cat then total = total + B.BLOCK_GAP end
-  local x = B.CX - total / 2
+  local x = centre - total / 2
   if show_season then
     BBP_Bg(B.B_SEASON, x, Y1, w_season + 2 * B.PAD, B.ROW_H, icons)
     BBP_TextAt(B.I_CAT_L, "<CMD_FUNCL2>", x + B.PAD + B.KEY_W / 2, Y1, true, BBP_ChipScale("key_l2"))
@@ -822,13 +809,13 @@ function VRFW.battle_bay_pages.draw()
   local s = B.PAGE_SCALE
   local tw, kw, g = B.PAGE_TEXT_W * s, B.KEY_W * s, B.GAP * s
   local w = kw + g + tw + g + kw
-  BBP_Bg(B.B_PAGE, B.CX - w / 2 - B.PAD, Y2, w + 2 * B.PAD, B.PAGE_H, show_page and icons)
-  BBP_TextAt(B.I_PAGE, VRFW.battle_bay_pages.page_text(), B.CX, Y2, show_page, s)
-  BBP_TextAt(B.I_PAGE_L, "<CMD_FUNCL1>", B.CX - w / 2 + kw / 2, Y2, show_page, BBP_ChipScale("key_l1", s))
-  BBP_TextAt(B.I_PAGE_R, "<CMD_FUNCR1>", B.CX + w / 2 - kw / 2, Y2, show_page, BBP_ChipScale("key_r1", s))
+  BBP_Bg(B.B_PAGE, centre - w / 2 - B.PAD, Y2, w + 2 * B.PAD, B.PAGE_H, show_page and icons)
+  BBP_TextAt(B.I_PAGE, VRFW.battle_bay_pages.page_text(), centre, Y2, show_page, s)
+  BBP_TextAt(B.I_PAGE_L, "<CMD_FUNCL1>", centre - w / 2 + kw / 2, Y2, show_page, BBP_ChipScale("key_l1", s))
+  BBP_TextAt(B.I_PAGE_R, "<CMD_FUNCR1>", centre + w / 2 - kw / 2, Y2, show_page, BBP_ChipScale("key_r1", s))
   if show_page then
-    BBP_Zone(B.CX - w / 2 + kw / 2, Y2, kw / 2, B.PAGE_H / 2, "key_l1", -1, 0)
-    BBP_Zone(B.CX + w / 2 - kw / 2, Y2, kw / 2, B.PAGE_H / 2, "key_r1", 1, 0)
+    BBP_Zone(centre - w / 2 + kw / 2, Y2, kw / 2, B.PAGE_H / 2, "key_l1", -1, 0)
+    BBP_Zone(centre + w / 2 - kw / 2, Y2, kw / 2, B.PAGE_H / 2, "key_r1", 1, 0)
   end
 end
 
@@ -1483,34 +1470,7 @@ end
 -- VRFW bb_pages random tiles: the team panel of a random tile before its draw (docs/framework/bb-pages.md §2.7).
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 --- Advanced: Namespace of the unknown card look of a filled player card (layer, idx); size 1 = the large card, 2 = the small one.
 VRFW.mystery_card = VRFW.mystery_card or (function()

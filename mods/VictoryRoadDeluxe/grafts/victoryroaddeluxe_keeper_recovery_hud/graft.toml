@@ -2,7 +2,8 @@
 # docs/framework/keeper-recovery.md): the layers of Features/KeeperRecovery/keeper_recovery_hud.toml drawn from the menu
 # feed VRFW.keeper_recovery. keeper_recovery_hud.lua: a red trail where a hit took permanent damage (0.3 s), the
 # recoverable part over the bar at 50 % alpha (pulsing while it flows back), a white flash where pressure or a rebound
-# made it permanent. keeper_barrier_hud.lua: the bronze barrier at the outer end of each keeper's row. An idle frame
+# made it permanent. keeper_barrier_hud.lua: the bronze barrier at the outer end of each keeper's row, one sprite cut to its level
+# (VRFW.sprite_clip). An idle frame
 # asks the game nothing; the menu commands run only after news, a layer change or while an animation runs, and a menu
 # command only when its value changes. Wrapper only (the HUD frame hook); nothing at chunk load but globals.
 name = "victoryroaddeluxe_keeper_recovery_hud"
@@ -26,7 +27,7 @@ stem = "soccer_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "keeper_barrier_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@SPRITE_CLIP@" = "../library/vrfw_sprite_clip.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
   tables = { "@BARRIER_ART@" = "keeper_barrier_art.toml" }
   marker = "VictoryRoadDeluxe keeper barrier hud"
 
@@ -43,6 +44,6 @@ stem = "soccer_battle_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "keeper_barrier_hud.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@SPRITE_CLIP@" = "../library/vrfw_sprite_clip.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
   tables = { "@BARRIER_ART@" = "keeper_barrier_art.toml" }
   marker = "VictoryRoadDeluxe keeper barrier hud"

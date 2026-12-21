@@ -6,8 +6,7 @@
 
 local M = {}
 
--- The older files and their formats (Features/TeamTemplates/card_stores.toml `older`): the templates, their best copy
--- and the rival's record.
+-- The older files and their formats: the templates, their best copy and the rival's record.
 M.TEMPLATES = { file = "team_templates.bin", format = "team_templates_v1" }
 M.BEST = { file = "team_templates.best.bin", format = "team_templates_v1" }
 M.RIVAL = { file = "team_templates.rival", format = "team_templates_rival_v1" }

@@ -1,11 +1,12 @@
 # The keeper barrier on the scoreboard (keeper_barrier_hud.lua reads it as @BARRIER_ART@). Lengths are layout units of
 # the scoreboard. The sprites: Features/KeeperRecovery/Images/keeper_barrier.
 atlas = "#/menu/02_btl/victoryroaddeluxe_keeper_barrier/victoryroaddeluxe_keeper_barrier.g4tx"
-# names: %s = the side's letter, then the parts left (%02d, up to `steps`)
-full = "victoryroaddeluxe_keeper_barrier_%s_full_%02d"
-filling = "victoryroaddeluxe_keeper_barrier_%s_filling_%02d"
+# names: %s = the side's letter. empty and broken draw on the back layer; full (and filling while the barrier comes
+# back) on the fill layer above it, cut to the barrier's level (VRFW.sprite_clip, docs/framework/sprite-clip.md)
+empty = "victoryroaddeluxe_keeper_barrier_%s_empty"
+full = "victoryroaddeluxe_keeper_barrier_%s_full"
+filling = "victoryroaddeluxe_keeper_barrier_%s_filling"
 broken = "victoryroaddeluxe_keeper_barrier_%s_broken"
-steps = 36
 # a cell's size, its top over the keeper bar's locator (the bar's own cell is 24 high, its top 12 over the locator), and
 # the gap between the cell and the outer end of the keeper bar (less than 0: the cells overlap, their slanted ends are
 # empty). The barrier and the shortened bar share the retail bar's length under the team plate
@@ -27,10 +28,18 @@ blink_seconds = 0.4
 # frames the barrier keeps following the scoreboard after a layer change (its slide in / out)
 follow_frames = 60
 
-# per side (own, rival): its letter. The barrier stands at the outer end of the keeper's row, away from the tired icons
-# (under the inner end)
+# per side (own, rival): its letter; `keep` = the end of the cell the fill grows from (the one toward the keeper's bar:
+# the barrier stands at the outer end of the keeper's row, away from the tired icons under the inner end); `lead` / `tail`
+# = px of the 176 px cell before the fill's first part at that end (the slanted end and the cell's margin) and after its
+# last part at the other end, measured on the fill colour of the cell's middle row (the ends are slanted)
 [[sides]]
 letter = "l"
+keep = "right"
+lead = 15
+tail = 27
 
 [[sides]]
 letter = "r"
+keep = "left"
+lead = 15
+tail = 27

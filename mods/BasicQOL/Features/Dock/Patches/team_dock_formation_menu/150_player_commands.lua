@@ -33,8 +33,8 @@ if BasicQOL.player_commands == nil then
     P.open_sub_window = MENU_DEF.OpenSubWindow
     MENU_DEF.OpenSubWindow = function(callback, focus_callback, count, texts, size, title, grey, focus, b1, b2, kind, ...)
       if callback == P.CALLBACK and kind == P.GRID_KIND and type(count) == "number" and count > 0 then
-        size, P.rows = Rows.size_code(count)
         kind = P.LIST_KIND
+        size, P.rows = Rows.size_code(count, kind)
       end
       return P.open_sub_window(callback, focus_callback, count, texts, size, title, grey, focus, b1, b2, kind, ...)
     end

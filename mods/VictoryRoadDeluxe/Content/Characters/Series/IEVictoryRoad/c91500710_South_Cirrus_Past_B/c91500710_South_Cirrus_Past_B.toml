@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus B: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_40"
 text = {
-  en = "South Cirrus (Past) B",
-  es = "South Cirrus (pasado) B",
-  fr = "Nagumohara (passé) B",
-  de = "South Cirrus (früher) B",
-  it = "South Cirrus (passato) B",
-  pt = "Nagumohara (passado) B",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｂ",
-  zh_hans = "过去的南云原B",
-  zh_hant = "過去的南雲原B",
+  en = "Gideon Stonebridge",
+  es = "Gideon Stonebridge",
+  fr = "Gideon Stonebridge",
+  de = "Gideon Stonebridge",
+  it = "Gideon Stonebridge",
+  pt = "Gideon Stonebridge",
+  ja = "[岩倉/いわくら] [剛毅/ごうき]",
+  zh_hans = "岩仓 刚毅",
+  zh_hant = "岩倉 剛毅",
 }
 
 # South Cirrus Past B: own stats and own passive Cirrus Wall (owner 2026-12-03): with a mountain teammate: his block power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 70, control = 211, technique = 221, pressure = 273, physical = 256, intelligence = 320, agility = 193, stamina = 198 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Earthquake" = 8, "VR.Technique.Sumo_Stomp" = 18, "VR.Technique.Mole_Fake" = 12, "VR.Technique.Mega_Quake" = 34 }
 
 [edit.passive]
 name = {

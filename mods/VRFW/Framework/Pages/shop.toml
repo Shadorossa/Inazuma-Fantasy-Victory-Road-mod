@@ -1,5 +1,5 @@
-# The page of a shop: what it sells as a grid of slots (the picked one's price, stock and conditions on its right),
-# then its own keys.
+# The page of a shop: what it sells as a grid of slots by who sells it (the picked one's price, stock and conditions on
+# its right), then its own keys, and under «Avanzado» the file that holds the declaration.
 type = "VRFW.Framework.Page"
 
 [[add]]
@@ -37,14 +37,42 @@ ref = "any"
 
 [add.field.hide_spirits]
 label = {
-  en = "Hide the spirits",
-  es = "Ocultar los espíritus",
+  en = "Take out the player spirits",
+  es = "Quitar los espíritus de jugador",
+}
+help = {
+  en = "The shop stops selling any player spirit.",
+  es = "La tienda deja de vender espíritus de jugador.",
 }
 
 [add.field.hide_unknown_items]
 label = {
-  en = "Hide unknown items",
-  es = "Ocultar lo que no se conoce",
+  en = "Take out what the game cannot list",
+  es = "Quitar lo que el juego no puede listar",
+}
+help = {
+  en = "Hides the rows of things that are not in the game's list of items.",
+  es = "Oculta las filas de cosas que no están en la lista de objetos del juego.",
+}
+
+[add.field.if_mod]
+label = {
+  en = "Only with the mod",
+  es = "Solo con el mod",
+}
+help = {
+  en = "These changes apply only while that other mod is installed and on. Empty: always.",
+  es = "Estos cambios solo se aplican si ese otro mod está instalado y activo. Vacío: siempre.",
+}
+
+[add.field.when]
+label = {
+  en = "Only if",
+  es = "Solo si",
+}
+help = {
+  en = "These changes apply only while a setting of the mod or an option holds. Empty: always.",
+  es = "Estos cambios solo se aplican mientras se cumpla un ajuste del mod o una opción. Vacío: siempre.",
 }
 
 [add.field."sell.items"]
@@ -102,14 +130,22 @@ label = {
   es = "Condiciones",
 }
 help = {
-  en = "all: every one must hold. any: one is enough.",
-  es = "all: tienen que cumplirse todas. any: basta una.",
+  en = "Whether every condition must hold, or one is enough.",
+  es = "Si tienen que cumplirse todas las condiciones o basta una.",
+}
+value_labels = {
+  all = { en = "All of them", es = "Todas" },
+  any = { en = "One is enough", es = "Basta una" },
 }
 
 [add.field."sell.if_mod"]
 label = {
   en = "Only with the mod",
   es = "Solo con el mod",
+}
+help = {
+  en = "Pick a mod when the thing is that mod's: without it, the row does not show. Empty: always.",
+  es = "Elige un mod si lo que se vende es suyo: sin ese mod, la fila no sale. Vacío: siempre.",
 }
 
 [[add.section]]
@@ -125,5 +161,9 @@ title = {
   en = "Shop",
   es = "Tienda",
 }
-folded = true
-fields = ["name", "currencies", "based_on"]
+fields = ["name", "currencies", "based_on", "hide_spirits", "hide_unknown_items", "if_mod", "when"]
+
+# the file that holds the declaration (the shop page's block), inside «Avanzado»
+[[add.section]]
+advanced = true
+block = "file"

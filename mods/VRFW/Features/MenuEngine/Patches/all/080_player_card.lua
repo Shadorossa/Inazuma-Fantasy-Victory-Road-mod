@@ -187,9 +187,8 @@ if VRFW.player_card == nil then
     return true
   end
 
-  --- Advanced: Draws the card of character `card` (a chara param id); answers true, or false for no card. opts.stored =
-  --- true draws it with exactly opts.rarity, the card styles left out (VRFW.card_style.stored); opts.scale draws it at
-  --- that scale instead of `size` px high (VRFW.card_layout.card_size gives its size at scale 1).
+  --- Advanced: Draws the card of character `card` (a chara param id); answers true, or false for no card. opts.scale
+  --- draws it at that scale instead of `size` px high (VRFW.card_layout.card_size gives its size at scale 1).
   function P.draw(layer, idx, card, x, y, size, opts)
     opts = opts or {}
     if type(card) ~= "number" or card == 0 then
@@ -200,13 +199,7 @@ if VRFW.player_card == nil then
       return VRFW.host.menu_command(P.FILL, layer, idx, card, true, false, 0, 0, level, opts.captain == true, false,
         opts.rarity or 0, opts.uniform or 0)
     end
-    local styles = VRFW.card_style
-    local ok = show(layer, idx, x, y, size, opts, card, function(level)
-      if opts.stored == true and type(styles) == "table" and type(styles.stored) == "function" then
-        return styles.stored(fill, level)
-      end
-      return fill(level)
-    end, card)
+    local ok = show(layer, idx, x, y, size, opts, card, fill, card)
     if ok then
       P.drawn(layer, idx, card)
     end

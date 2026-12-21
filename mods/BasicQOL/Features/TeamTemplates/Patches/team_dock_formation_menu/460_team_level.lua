@@ -21,14 +21,12 @@ if VRFW.host ~= nil and BasicQOL.team_level == nil then
     CHARA_INFO = C.CHARA_STATUS,                -- (handle, field) -> a value of the player's status
     FIELD_CAP = 29,                             -- CHARA_INFO field: the level cap in force for that player
     FIELD_LEVEL = 0,                            -- CHARA_INFO field: the player's current level
+    FIELD_CARD = 4,                             -- CHARA_INFO field: the player's card id
     TEAM_INFO = C.GET_TEAM_SET_INFO,            -- (set, team, field) -> ok, value
     TEAM_INFO_LEVEL = 1,                        -- TEAM_INFO field: the team's level (the dock's «Lv.»)
-    IN_STORY = C.IN_STORY,                      -- () -> true in story mode (which dock menu is the parent)
     MENU_INPUT = C.SET_INPUT_ENABLE_MENU_OBJECT, -- (menu, on)
     VISIBLE = C.SET_LAYER_VISIBLE,              -- (layer, index, on[, menu])
     FORMATION_MENU = N.soccer_formation_menu,
-    STORY_DOCK = N.team_dock_menu,
-    DOCK = N.soccer_team_dock_menu,
     CURSOR = N.cmn05_01_cursor,
     SUB_WINDOW = N.sub_window,                  -- the COMMANDS window's menu object
     NUM_WINDOW = N.num_window,                  -- the game's plain number window (its level picker)
@@ -77,12 +75,26 @@ if VRFW.host ~= nil and BasicQOL.team_level == nil then
     return level ~= nil and math.floor(level) or nil
   end
 
-  -- The lineup's input and cursor while the number window is up (as the retail COMMANDS opener sets them).
+  -- Player `h`'s level: the game's own answer (every command hook skipped) and the one a screen reads (the player page).
+  local function level_of(h)
+    local real = tonumber((VRFW.host.real_command(K.CHARA_INFO, h, K.FIELD_LEVEL)))
+    local shown = tonumber((VRFW.host.command(K.CHARA_INFO, h, K.FIELD_LEVEL)))
+    return real, shown
+  end
+
+  -- One player of the level log: handle, card, level before and after, and whether the player page reads the level set.
+  local function player_line(h, before, after, shown, level)
+    local card = VRFW.ids.unsigned_or(VRFW.host.real_command(K.CHARA_INFO, h, K.FIELD_CARD), 0)
+    return string.format("%08X card %08X Lv %s -> %s, page reads %s%s", VRFW.ids.unsigned(h), card, tostring(before), tostring(after),
+      tostring(shown), shown == level and "" or " (not the level set)")
+  end
+
+  -- The lineup's input and cursor while the number window is up. Never the dock under the lineup: its own card open
+  -- turned its input off for the whole lineup and turns it on when the lineup closes (owner install 190: an on here let
+  -- the story dock take the next card press too, outside its busy callback, and open a second lineup over the first).
   local function lineup_input(enabled)
-    local dock = VRFW.host.command(K.IN_STORY) == true and K.STORY_DOCK or K.DOCK
     VRFW.host.menu_command(K.VISIBLE, K.CURSOR, 0, enabled, K.FORMATION_MENU)
     VRFW.host.menu_command(K.MENU_INPUT, K.FORMATION_MENU, enabled)
-    VRFW.host.menu_command(K.MENU_INPUT, dock, enabled)
   end
 
   -- Receives the number window's answer (-1 = back) and closes the window; the game calls it by its global name.
@@ -106,11 +118,16 @@ if VRFW.host ~= nil and BasicQOL.team_level == nil then
     end
     level = math.min(math.floor(level), cap)
     local done = 0
+    local each = {}
     for _, h in ipairs(handles) do
+      local before = level_of(h)
       VRFW.host.command(K.SET_LEVEL, h, level)
-      if VRFW.host.command(K.CHARA_INFO, h, K.FIELD_LEVEL) == level then done = done + 1 end
+      local after, shown = level_of(h)
+      if after == level then done = done + 1 end
+      each[#each + 1] = player_line(h, before, after, shown, level)
     end
-    log(string.format("team set %s team %s: level %d set on %d of %d member(s)", tostring(T.set), tostring(T.type), level, done, #handles))
+    log(string.format("team set %s team %s: level %d set on %d of %d member(s): %s", tostring(T.set), tostring(T.type), level,
+      done, #handles, table.concat(each, "; ")))
   end
 
   -- The row's action: COMMANDS closes at once (as the retail rows close it); the flow runs in the screen's Step.

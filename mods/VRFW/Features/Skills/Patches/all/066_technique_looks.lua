@@ -35,7 +35,9 @@ if VRFW.technique_looks == nil then
     CARD_PILL_LOCATOR = VRFW.name_ids._pos_area01,
     CARD_PILL_PLATE = VRFW.name_ids._area_base01,
     CARD_PILL_TEXT = VRFW.name_ids._text_area01,
-    -- How hard a technique is («Dif. 120»), a plain text on a screen's own row.
+    PILL_GAP = "  ",                               -- between the difficulty and the barrier damage on the pill
+    -- How hard a technique is («Dif. 120»), a plain text on a screen's own row, or before the barrier damage on the
+    -- card's pill («Dif. 170  ✸25», owner 2026-12-18).
     DIFFICULTY = C.VRFW_TECHNIQUE_DIFFICULTY,      -- (move) -> 0 .. 999, false = it has none
     DIFFICULTY_TEXT = "vrfw_technique_difficulty", -- menu_text row, {1} = the number
     looks = {},       -- [move] = its look, or false: read once per move
@@ -188,22 +190,33 @@ if VRFW.technique_looks == nil then
     TL.drawn_here = true
   end
 
-  --- Advanced: The text of the detail card's pill for `move` at `grade` (0 without it) of player `chara`: the glyph and the number
-  --- («[$gaiji_icon_favorite01]25»); nil when it is no shot, the keeper barrier is off or the screen draws it itself
-  --- (TL.barrier_drawn_here): the card keeps the game's pill. A mod that hides the pill leaves such a card alone.
+  --- Advanced: The text of the detail card's pill for `move` at `grade` (0 without it) of player `chara`: the move's
+  --- difficulty (TL.difficulty_text), then a shot's barrier damage as the glyph and the number
+  --- («Dif. 170  [$gaiji_icon_favorite01]25»); either alone when the move has only that one. Nil when it has neither, or
+  --- when the screen draws them itself (TL.barrier_drawn_here): the card keeps the game's pill. A mod that hides the
+  --- pill leaves such a card alone.
   function TL.pill(move, grade, chara)
-    local damage = not TL.drawn_here and TL.barrier(move, grade, chara) or nil
-    if damage == nil then
+    if TL.drawn_here then
       return nil
     end
-    return TL.badge.glyph .. tostring(damage)
+    local parts = {}
+    parts[#parts + 1] = TL.difficulty_text(move)
+    local damage = TL.barrier(move, grade, chara)
+    if damage ~= nil then
+      parts[#parts + 1] = TL.badge.glyph .. tostring(damage)
+    end
+    if #parts == 0 then
+      return nil
+    end
+    return table.concat(parts, TL.PILL_GAP)
   end
 
   --- Advanced: Writes the pill of `move` at `grade` of player `chara` (TL.pill) on the move detail card (layer, inst) after the game's
-  --- fill: its word in the look's colour, no plate; a card of another move gets its word's own colour back.
+  --- fill: its word in the look's colour, no plate; the pill's own text style fits a long text to the pill's box as it does the
+  --- game's longer words (not checked in game). A card of another move gets its word's own colour back.
   function TL.dress_pill(layer, inst, move, grade, chara)
     local key = tostring(layer) .. ":" .. tostring(inst)
-    local text = TL.pill(move, grade, chara)
+    local text = TL.barrier_look() ~= nil and TL.pill(move, grade, chara) or nil
     if text == nil then
       if TL.inked[key] then
         VRFW.host.try_menu_command(C.TEXT_COLOUR, layer, inst, TL.CARD_PILL_TEXT, false, 0)

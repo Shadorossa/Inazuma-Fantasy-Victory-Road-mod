@@ -24,10 +24,11 @@ if BasicQOL.event_preview == nil then
   local KIT_FIELD, CAPTAIN_FIELD = 7, 8
   -- CMND_REJECT_ALIGN_HUMAN item: a member's shirt number.
   local NUMBER_ITEM = 2
-  -- Layers one BasicQOL.tp_carrier.bars call names at most.
-  local LIST_PART = 20
-  -- Draw planes of a menu and of the effects hung on its layers: a hidden one is on BEHIND, under the event; IN_MENU is
-  -- the plane the game gives those effects back (retail team_dock_formation_menu).
+  -- The backdrop screen opened over the veiled menus: the game's menu background in the background pass, under the
+  -- event's actors (VRFW Features/MenuEngine/Menus/backdrop/).
+  local BACKDROP = VRFW.crc32("vrfw_backdrop_menu")
+  -- Draw planes of the effects hung on a card's layers: BEHIND, under the event, while it plays; IN_MENU is the plane
+  -- the game gives those effects back (retail team_dock_formation_menu).
   local BEHIND, IN_MENU = 1, 2
   -- The effect's number on its layer instance (a card hangs one of each).
   local FIRST_EFFECT = 0
@@ -211,18 +212,6 @@ if BasicQOL.event_preview == nil then
     return csv(cast.partners), csv(cast.opponents), table.concat(held, ",")
   end
 
-  -- Layer crcs as comma lists BasicQOL.tp_carrier.bars takes, LIST_PART layers each (a cross-call's text stays short).
-  local function layer_lists(layers)
-    local lists, t = {}, {}
-    for i, l in ipairs(layers) do
-      t[#t + 1] = VRFW.ids.decimal_text(l)
-      if #t == LIST_PART or i == #layers then
-        lists[#lists + 1], t = table.concat(t, ","), {}
-      end
-    end
-    return lists
-  end
-
   -- Puts the effects hung on the cards of `menu` on draw plane `plane`: neither the menu's plane nor its layers' own
   -- visibility reaches them, so a Diamond card's moving frame stayed over the event (owner 2026-12-16). Starts and stops
   -- no effect: one that does not play stays so.
@@ -248,14 +237,11 @@ if BasicQOL.event_preview == nil then
     P.run = nil
     if run.running then VRFW.host.command(C.VRFW_ANIM_LIVE_CTL, "release", 0) end
     VRFW.host.command(C.FADE, 1, 0)
-    if run.list then BasicQOL.tp_carrier.bars(0, "") end
-    for i = #run.bars, 1, -1 do
-      VRFW.host.command(C.CROSS_CALL, run.bars[i], "BasicQOL.tp_carrier.bars", 0, "")
-    end
-    for i = #run.hidden, 1, -1 do
-      VRFW.host.menu_command(C.MENU_SHOW, run.hidden[i])
-      card_effects_plane(c, run.hidden[i], IN_MENU)
-      VRFW.host.menu_command(C.MENU_RESUME, run.hidden[i])
+    if run.backdrop then VRFW.host.command(C.CLOSE_MENU_OBJECT, BACKDROP) end
+    VRFW.menu_veil.show(run.veiled)
+    for _, m in ipairs(run.veiled) do card_effects_plane(c, m, IN_MENU) end
+    for i = #run.suspended, 1, -1 do
+      VRFW.host.menu_command(C.MENU_RESUME, run.suspended[i])
     end
     if run.carrier_set then
       for i = #run.cast, 1, -1 do
@@ -269,7 +255,7 @@ if BasicQOL.event_preview == nil then
     VRFW.host.command(C.FADE, 0, c.fade_s or 0.3)
     P.busy = false
     if run.job.on_busy ~= nil then run.job.on_busy(false) end
-    P.log("back to the list:", why, "menus", #run.hidden, "bars", #run.bars)
+    P.log("back to the list:", why, "menus veiled", #run.veiled)
   end
 
   -- The back key (pad B / Back, keyboard Esc / Backspace) while the event plays: read from the devices (VRFW.grid's raw
@@ -304,34 +290,33 @@ if BasicQOL.event_preview == nil then
       P.restore("no preview slot")
       return
     end
-    for _, m in ipairs(c.hide or {}) do
-      if has(m) then
-        VRFW.host.menu_command(C.MENU_SUSPEND, m)
-        VRFW.host.menu_command(C.MENU_HIDE, BEHIND, m)
-        card_effects_plane(c, m, BEHIND)
-        run.hidden[#run.hidden + 1] = m
-      end
-    end
-    local bars = layer_lists(c.bar_layers)
-    -- the list's parent menu too (its header and guides, if shown)
-    local menus = {}
-    for _, m in ipairs(c.bar_menus or {}) do menus[#menus + 1] = m end
-    local okp, parent = pcall(function() return MENU_DEF.GetParentMenuID() end)
-    if okp and type(parent) == "number" and parent ~= 0 then menus[#menus + 1] = parent end
+    -- The menus off the screen as one set (VRFW.menu_veil: every layer instance, the common header, background, cards
+    -- and the layers other mods add included; the old MENU_HIDE plus layer lists left the formation screen and the
+    -- celebration list drawn, owner 2026-12-19): hide_menus also stopped, veil_menus and the list's parent menu only
+    -- veiled. Then the backdrop screen: the menu background under the event, the same for every preview.
     local done = {}
-    for _, m in ipairs(menus) do
-      if not done[m] and has(m) then
+    local function veil(m, stop)
+      if m ~= nil and m ~= 0 and not done[m] and has(m) then
         done[m] = true
-        for _, list in ipairs(bars) do VRFW.host.command(C.CROSS_CALL, m, "BasicQOL.tp_carrier.bars", 1, list) end
-        run.bars[#run.bars + 1] = m
+        if stop then
+          VRFW.host.menu_command(C.MENU_SUSPEND, m)
+          run.suspended[#run.suspended + 1] = m
+        end
+        run.veiled[#run.veiled + 1] = m
       end
     end
-    -- this screen's layers the whole-menu hide leaves drawn (the move card, its own button guide and page guide, and the
-    -- overlays the mods declare with VRFW.paint.overlay): every shown instance hidden here, shown again at the restore
-    run.list = true
-    for _, layers in ipairs({c.list_layers, VRFW.paint.overlays()}) do
-      for _, list in ipairs(layer_lists(layers)) do BasicQOL.tp_carrier.bars(1, list) end
-    end
+    for _, m in ipairs(c.hide or {}) do veil(m, true) end
+    for _, m in ipairs(c.veil_menus or {}) do veil(m, false) end
+    local okp, parent = pcall(function() return MENU_DEF.GetParentMenuID() end)
+    if okp and type(parent) == "number" then veil(parent, false) end
+    P.log("menus veiled", #run.veiled, "layer instances", VRFW.menu_veil.hide(run.veiled))
+    for _, m in ipairs(run.veiled) do card_effects_plane(c, m, BEHIND) end
+    VRFW.host.command(C.OPEN_MENU_OBJECT, BACKDROP)
+    run.backdrop = true
+    wait(CARRIER_OPEN_S, "the backdrop screen's opening", function()
+      local loading = VRFW.host.command(C.IS_OPENING_MENU_OBJECT, BACKDROP)
+      return has(BACKDROP) and not (loading == true)
+    end)
     if (c.backdrop or 0) ~= 0 then VRFW.host.command(C.EXEC_CRAFT_OBJ_ID, c.backdrop) end
     run.running = true   -- P.restore gives the pause back if the coroutine stops while the event plays
     local back = {keys = VRFW.grid.keys({pad = true})}
@@ -339,7 +324,7 @@ if BasicQOL.event_preview == nil then
     local ran, phase, _, _, ended = VRFW.event_scene.play(slot, {black = false, fade_in = c.fade_s or 0.3,
       start_wait = c.max_s, guard = c.max_s, end_wait = END_WAIT_S, label = "event preview " .. slot,
       skip = function() return c.back_skips == 1 and back_pressed(back) end})
-    P.log("run", slot, "model held", tostring(held), "menus hidden", #run.hidden, "->", tostring(ran), phase)
+    P.log("run", slot, "model held", tostring(held), "menus veiled", #run.veiled, "->", tostring(ran), phase)
     if phase == "refused" then
       P.restore("not played: the live player refused it (event_scene log)")
       return
@@ -378,7 +363,7 @@ if BasicQOL.event_preview == nil then
       return false
     end
     P.busy = true
-    P.run = {job = job, hidden = {}, bars = {}, cast = {}}
+    P.run = {job = job, suspended = {}, veiled = {}, cast = {}}
     if job.on_busy ~= nil then job.on_busy(true) end
     P.co = coroutine.create(play)
     resume(job)

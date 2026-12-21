@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus P: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_54"
 text = {
-  en = "South Cirrus (Past) P",
-  es = "South Cirrus (pasado) P",
-  fr = "Nagumohara (passé) P",
-  de = "South Cirrus (früher) P",
-  it = "South Cirrus (passato) P",
-  pt = "Nagumohara (passado) P",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｐ",
-  zh_hans = "过去的南云原P",
-  zh_hant = "過去的南雲原P",
+  en = "Aiden Whitcombe",
+  es = "Aiden Whitcombe",
+  fr = "Aiden Whitcombe",
+  de = "Aiden Whitcombe",
+  it = "Aiden Whitcombe",
+  pt = "Aiden Whitcombe",
+  ja = "[白川/しらかわ] [蒼/あおい]",
+  zh_hans = "白川 苍",
+  zh_hant = "白川 蒼",
 }
 
 # South Cirrus Past P: own stats and own passive Southern Bulwark (owner 2026-12-03): with a wind teammate: his catch power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 142, control = 247, technique = 145, pressure = 200, physical = 290, intelligence = 257, agility = 278, stamina = 198 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Tornado_Catch" = 4, "VR.Technique.Whirlwind" = 16, "VR.Technique.Mistral" = 30 }
 
 [edit.passive]
 name = {

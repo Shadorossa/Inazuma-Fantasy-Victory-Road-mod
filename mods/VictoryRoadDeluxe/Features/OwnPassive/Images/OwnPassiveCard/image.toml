@@ -305,3 +305,24 @@ id = "victoryroaddeluxe_own_passive_card_level_underline"
 y = 80
 size = [240, 8]
 png = "level_underline.png"
+
+# ---- texture 4: the trait cards (the player page graft's Patches/all/101_player_page_part_own_passive_traits.lua). Flat white shapes the graft
+# tints with one exact colour (CMND_SET_PRIM_COLOR), so a card is the same tone from edge to edge: the wedge is the
+# card's slanted left end (opaque right of the line from its top-right to its bottom-left, 44 x 136 = 4 px per screen px
+# of the 11 x 34 end), the flat is the body. This atlas is card art: the dark theme never recolours it (the old tab
+# was drawn from the page atlas team11_01, which it recoloured piece by piece).
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_own_passive_card_trait_cards"
+size = [64, 168]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_trait_wedge"
+size = [44, 136]
+png = "trait_wedge.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_trait_flat"
+x = 8
+y = 152            # below the wedge's own 8 px edge gutter and clear of it: the body's gutter (the edge pixels that keep a stretched edge solid) no longer lands on the wedge's transparent corner
+size = [8, 8]
+png = "trait_flat.png"

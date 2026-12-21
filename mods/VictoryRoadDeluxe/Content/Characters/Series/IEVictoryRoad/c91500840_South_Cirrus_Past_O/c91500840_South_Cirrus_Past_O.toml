@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus O: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_53"
 text = {
-  en = "South Cirrus (Past) O",
-  es = "South Cirrus (pasado) O",
-  fr = "Nagumohara (passé) O",
-  de = "South Cirrus (früher) O",
-  it = "South Cirrus (passato) O",
-  pt = "Nagumohara (passado) O",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｏ",
-  zh_hans = "过去的南云原O",
-  zh_hant = "過去的南雲原O",
+  en = "Theodore Ironvale",
+  es = "Theodore Ironvale",
+  fr = "Theodore Ironvale",
+  de = "Theodore Ironvale",
+  it = "Theodore Ironvale",
+  pt = "Theodore Ironvale",
+  ja = "[大山/おおやま] [鉄/てつ]",
+  zh_hans = "大山 铁",
+  zh_hant = "大山 鐵",
 }
 
 # South Cirrus Past O: own stats and own passive Cirrus Wall (owner 2026-12-03): with a mountain teammate: his block power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 137, control = 195, technique = 195, pressure = 259, physical = 253, intelligence = 296, agility = 209, stamina = 219 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Sumo_Stomp" = 8, "VR.Technique.Super_Armadillo" = 14, "VR.Technique.Heavy_Mettle" = 18, "VR.Technique.Body_Shield" = 28 }
 
 [edit.passive]
 name = {

@@ -24,6 +24,8 @@
 -- the ring colours read rank 0. The passer side gets the extra ring (layer vrfw_pass_scramble_extra_ring: the button
 -- glyph and its text, no portrait) over the receiver's ring, with its own pair under it; its press arrives as the menu
 -- feed VRFW.pass_scramble: the rings end on the receiver's ring and CMND_VRFW_PASS_SCRAMBLE_EXTRA tells the judge.
+-- A sure winner (its lowest number on screen above the other side's highest) gets green numbers and «↗» (layer
+-- vrfw_pass_scramble_glyph), the other side red numbers and «↘»; decided once per scramble.
 -- Places and look: options.toml [config.pass_scramble_rings]. The pairs are set up once (when the rows are ready and
 -- when the menu makes a layer) and follow the game's own per-frame placing of its rings (CMND_SET_LAYER_LOCAL_POS).
 -- The result stays on screen: the game asks CloseScrambleMenu as the choosing ends, before its judge runs (scramble
@@ -46,19 +48,40 @@ local pass_scramble_rings = {
   -- the round face's portrait (soccer00_53_aura_buff_chara_icon): its mesh and texture slot (SwapLayerFaceIconTexBySoccerCharaHdl)
   FACE_MESH = @crc:_icon_chr_aura_dmy01@,
   FACE_SLOT = @crc:icon_chr_aura_dmy01@,
-  -- the quads per pair slot: per half its two outer corners, its outer side strip and its body (VRFW's plain round box
-  -- pieces, PILL_SHAPES), then a range's dash
-  PILL_PARTS = 9,
-  PILL_HALF = 4,                      -- parts below it are the AT half's
-  DASH = 8,                           -- the part of a range's dash
-  -- the plain art shape of each pill part (vrfw_plain_<shape>): AT half rounded on the left, DF half on the right
-  PILL_SHAPES = {[0] = "round_tl", "round_bl", "round_l", "round_c", "round_tr", "round_br", "round_r", "round_c"},
+  -- the quads per pair slot: per half its two outer corners and its outer side strip (VRFW's plain round box pieces,
+  -- PILL_EDGES), then its body as PILL_STRIPS strips left to right (the background's gradient), then a range's dash;
+  -- the pill layer's count (Menus/pass_scramble_rings.toml) is SLOTS * PILL_PARTS
+  PILL_EDGE = 3,
+  PILL_STRIPS = 8,
+  PILL_HALF = 11,                     -- PILL_EDGE + PILL_STRIPS: parts below it are the AT half's
+  PILL_PARTS = 25,                    -- 2 * PILL_HALF + the dash + the two icon plates
+  DASH = 22,                          -- the part of a range's dash
+  ICON_PLATE = 23,                    -- the parts of the left and the right player icon's square plate (23, 24)
+  -- the plain art shape of each half's edge parts (vrfw_plain_<shape>): AT half rounded on the left, DF half on the
+  -- right; a body strip is round_c
+  PILL_EDGES = {{[0] = "round_tl", "round_bl", "round_l"}, {[0] = "round_tr", "round_br", "round_r"}},
   -- the range dash: a sprite per role of VRFW's atlas vrfw_pass_scramble (Images/vrfw_pass_scramble/image.toml, made
   -- from the game's num_cover digits: red = the AT number's, blue = the DF number's), DASH_SIZE texels at scale 1
   DASH_ATLAS = VRFW.crc32("#/menu/220_img/vrfw_pass_scramble/vrfw_pass_scramble.g4tx"),
   DASH_AT = @crc:vrfw_pass_scramble_dash_red@,
   DASH_DF = @crc:vrfw_pass_scramble_dash_blue@,
+  DASH_WIN = @crc:vrfw_pass_scramble_dash_green@,
   DASH_SIZE = {30, 15},
+  -- the sure winner's digits (owner 2026-12-18): green copies of the game's red num_cover digits in the same atlas
+  -- (vrfw_pass_scramble_green_<digit>), DIGIT_SIZE texels at scale 1 like the game's; per pair slot GLYPHS quads of
+  -- layer GLYPH: DIGITS_MAX digits of the low (or only) number, DIGITS_MAX of a range's high number, then the AT
+  -- side's arrow and the DF side's
+  GLYPH = @crc:vrfw_pass_scramble_glyph@,
+  DIGIT_SIZE = {68, 64},
+  DIGITS_MAX = 4,
+  GLYPHS = 10,
+  ARROW_AT = 8,
+  -- the arrows: the game's own element arrows (soccer08_24's language-free sheet), turned: the green «^» up as «↗»
+  -- for the sure winner, the orange «v» tinted to arrow_lose_colour as «↘» for the other side; ARROW_SIZE texels
+  ARROW_ATLAS = VRFW.crc32("#/menu/00_soccer/soccer08/soccer08_24/soccer08_24.g4tx"),
+  ARROW_WIN = @crc:tech_arrow01@,
+  ARROW_LOSE = @crc:tech_arrow02@,
+  ARROW_SIZE = {48, 40},
   -- the value instances per pair slot: the viewer's own value, the other side's (exact, or a range's low end) and a
   -- range's high end
   VALUES = 3,
@@ -152,7 +175,10 @@ function PassScrambleRings.Config()
       pill_height = get("pill_height"), pill_pad = get("pill_pad"), pill_y = get("pill_y"),
       pill_corner = get("pill_corner"),
       pill_alpha = get("pill_alpha"), pill_at_colour = get("pill_at_colour"), pill_df_colour = get("pill_df_colour"),
-      face_size = get("face_size"), face_gap = get("face_gap"), face_scale = get("face_scale"),
+      pill_mid_colour = get("pill_mid_colour"),
+      arrow_scale = get("arrow_scale"), arrow_gap = get("arrow_gap"), arrow_y = get("arrow_y"),
+      arrow_turn = get("arrow_turn"), arrow_lose_colour = get("arrow_lose_colour"),
+      face_size = get("face_size"), face_border = get("face_border"), face_gap = get("face_gap"), face_scale = get("face_scale"),
       face_x = get("face_x"), face_y = get("face_y"),
       result_x = get("result_x"), result_y = get("result_y"), result_size = get("result_size"),
       result_pulse_ms = get("result_pulse_ms"), result_pulse_scale = get("result_pulse_scale"),
@@ -245,7 +271,8 @@ function PassScrambleRings.ValueOf(open, instance)
 end
 
 -- Value `instance` (pair slot = instance / VALUES) as the game draws its big number: the red number for the AT side,
--- the blue one for the DF side, the DF / AT label of that side's role (none on a range's high end), no plus, no
+-- the blue one for the DF side (a decided pair: the sure winner's prims hidden under its green glyphs, the other
+-- side's number red), the DF / AT label of that side's role (none on a range's high end), no plus, no
 -- arrows, no offset number, at value_scale; hidden without a value.
 function PassScrambleRings.ApplyValue(instance)
   local r = pass_scramble_rings
@@ -256,22 +283,26 @@ function PassScrambleRings.ApplyValue(instance)
     return
   end
   local attacks = PassScrambleRings.Attacks(open, instance)
-  local prim = attacks and r.PRIM_RED or r.PRIM_BLUE
+  -- a decided pair: the sure winner's number is drawn green by the glyphs (both prims hidden), the other side's red
+  local look = PassScrambleRings.Look(open, math.floor(instance / r.VALUES), instance % r.VALUES == r.VALUE_OWN)
+  local red = look == "lose" or (look == nil and attacks)
+  local prim = red and r.PRIM_RED or r.PRIM_BLUE
   local index = VRFW.host.menu_command(@crc:CMND_SEARCH_PRIM_INDEX@, r.VALUE, instance, prim)
   VRFW.host.menu_command(r.PRIM_NUMBER, r.VALUE, instance, index, value)
-  VRFW.host.menu_command(r.PRIM_VISIBLE, r.VALUE, instance, r.PRIM_BLUE, not attacks)
-  VRFW.host.menu_command(r.PRIM_VISIBLE, r.VALUE, instance, r.PRIM_RED, attacks)
+  VRFW.host.menu_command(r.PRIM_VISIBLE, r.VALUE, instance, r.PRIM_BLUE, look == nil and not red)
+  VRFW.host.menu_command(r.PRIM_VISIBLE, r.VALUE, instance, r.PRIM_RED, look ~= "win" and red)
   VRFW.host.menu_command(r.PRIM_VISIBLE, r.VALUE, instance, r.PRIM_OFFSET, false)
   for _, node in ipairs(r.VALUE_NODES) do
     VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, r.VALUE, node, false, instance)
   end
   local label = instance % r.VALUES ~= r.VALUE_HIGH
   VRFW.host.menu_command(r.SWAP_TEXTURE, r.VALUE, r.LABEL_SHEET, attacks and r.LABEL_AT or r.LABEL_DF, r.LABEL_SLOT, 0, instance)
-  VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, r.VALUE, r.LABEL_MESH, label, instance)
-  -- the game's own digit-count offset (its label over the first digit)
+  -- the game's own digit-count offset (its label over the first digit); it shows the label again, so the label's
+  -- visibility (hidden on a range's high end) is set after it
   if type(PlayScrambleStatusNumOffset) == "function" then
     PlayScrambleStatusNumOffset(r.VALUE, instance, value)
   end
+  VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, r.VALUE, r.LABEL_MESH, label, instance)
   -- TEMP probe (range labels, 2026-12-15): what each value asked and whether its label mesh is shown after the offset
   PassScrambleRings.Probe("value probe: instance", instance, "value", value, "role", attacks and "AT" or "DF",
     "label asked", label and (attacks and "AT" or "DF") or "hidden",
@@ -313,8 +344,35 @@ function PassScrambleRings.CanDraw()
   return false
 end
 
--- Pill quad `instance` (pair slot = instance / PILL_PARTS; parts: per half two corners, a side strip and a body, then
--- the range's dash) as this scramble wants it: a pill part its plain round box piece in its half's colour at pill_alpha,
+-- Where pill part `part` sits across the whole pill, 0 = its left end, 1 = its right end: an edge part at its half's
+-- end, a body strip at its middle (the AT half spans 0 to 0.5, the DF half 0.5 to 1).
+function PassScrambleRings.PillAt(part)
+  local r = pass_scramble_rings
+  local df = part >= r.PILL_HALF
+  local k = part - (df and r.PILL_HALF or 0)
+  if k < r.PILL_EDGE then
+    return df and 1 or 0
+  end
+  return ((df and 1 or 0) + (k - r.PILL_EDGE + 0.5) / r.PILL_STRIPS) / 2
+end
+
+-- The background's colour at `t` across the pill (0 left, 1 right): pill_at_colour to pill_mid_colour at the centre to
+-- pill_df_colour (owner 2026-12-18: the left team's colour to the right one's, always), as 0..1 parts.
+function PassScrambleRings.PillColour(t)
+  local c = PassScrambleRings.Config()
+  local from, to = c.pill_at_colour, c.pill_mid_colour
+  if t >= 0.5 then
+    from, to, t = c.pill_mid_colour, c.pill_df_colour, t - 0.5
+  end
+  local f = t * 2
+  local r1, g1, b1 = PassScrambleRings.Rgb(from)
+  local r2, g2, b2 = PassScrambleRings.Rgb(to)
+  return r1 + (r2 - r1) * f, g1 + (g2 - g1) * f, b1 + (b2 - b1) * f
+end
+
+-- Pill quad `instance` (pair slot = instance / PILL_PARTS; parts: per half two corners, a side strip and its body
+-- strips, then the range's dash) as this scramble wants it: a pill part its plain round box piece in the background's
+-- colour where it sits (PillColour) at pill_alpha,
 -- the dash its role's dash sprite (DASH_AT / DASH_DF, untinted, opaque); sized and placed by PlacePair; hidden without
 -- a pair (the dash without a range).
 function PassScrambleRings.ApplyPill(instance)
@@ -333,11 +391,32 @@ function PassScrambleRings.ApplyPill(instance)
     return
   end
   local tex, sprite, red, green, blue
+  if part >= r.ICON_PLATE then
+    -- the square plate behind a player icon, in the colour of its side's role (the left icon is the viewer's)
+    local at = (part == r.ICON_PLATE) == open.own_at
+    tex, sprite = VRFW.screen_art.plain("round_c")
+    red, green, blue = PassScrambleRings.Rgb(at and c.pill_at_colour or c.pill_df_colour)
+    VRFW.host.menu_command(VRFW.screen_kit.C.SPRITE, r.PILL, tex, sprite, VRFW.screen_kit.QUAD_SLOT, 0, instance)
+    VRFW.screen_kit.tint(r.PILL, instance, red, green, blue)
+    VRFW.host.menu_command(VRFW.screen_kit.C.ALPHA, r.PILL, instance, 0, 1)
+    local size = open.pill_size[instance]
+    if size ~= nil then
+      VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_SCALE@, r.PILL, size.w / VRFW.screen_kit.QUAD_SIDE, size.h / VRFW.screen_kit.QUAD_SIDE, 1, instance)
+    end
+    VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, r.PILL, instance, true)
+    return
+  end
   if dash then
-    tex, sprite, red, green, blue = r.DASH_ATLAS, open.other_at and r.DASH_AT or r.DASH_DF, 1, 1, 1
+    local look = PassScrambleRings.Look(open, math.floor(instance / r.PILL_PARTS), false)
+    local piece = look == "win" and r.DASH_WIN or ((look == "lose" or (look == nil and open.other_at)) and r.DASH_AT or r.DASH_DF)
+    tex, sprite, red, green, blue = r.DASH_ATLAS, piece, 1, 1, 1
   else
-    tex, sprite = VRFW.screen_art.plain(r.PILL_SHAPES[part])
-    red, green, blue = PassScrambleRings.Rgb(part < r.PILL_HALF and c.pill_at_colour or c.pill_df_colour)
+    local df = part >= r.PILL_HALF
+    local edge = r.PILL_EDGES[df and 2 or 1][part - (df and r.PILL_HALF or 0)]
+    tex, sprite = VRFW.screen_art.plain(edge or "round_c")
+    -- the left half is the viewer's: red when he attacks, blue when he defends; the gradient follows
+    local at = PassScrambleRings.PillAt(part)
+    red, green, blue = PassScrambleRings.PillColour(open.own_at and at or 1 - at)
   end
   VRFW.host.menu_command(VRFW.screen_kit.C.SPRITE, r.PILL, tex, sprite, VRFW.screen_kit.QUAD_SLOT, 0, instance)
   VRFW.screen_kit.tint(r.PILL, instance, red, green, blue)
@@ -349,14 +428,16 @@ function PassScrambleRings.ApplyPill(instance)
   VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, r.PILL, instance, true)
 end
 
--- The handle of face `instance`'s player (pair slot = instance / 2; even = the AT value's owner, odd = the defending
--- contender); nil without a pair.
+-- The handle of face `instance`'s player (pair slot = instance / 2; even = the left face, the viewer's side, odd = the
+-- right one, the rival's: the AT value's owner is the AT side's player, the defending contender the DF side's); nil
+-- without a pair.
 function PassScrambleRings.FaceHandle(open, instance)
   local pair = open.pairs[math.floor(instance / 2)]
   if pair == nil or pair.own == nil or pair.other == nil then
     return nil
   end
-  local hdl = instance % 2 == 0 and pair.owner or open.rival
+  local left = instance % 2 == 0
+  local hdl = (left == open.own_at) and pair.owner or open.rival
   return (type(hdl) == "number" and hdl ~= 0) and hdl or nil
 end
 
@@ -448,7 +529,7 @@ function PassScrambleRings.Ask(team, contender)
   r.open = {
     defender = defender == true, players = {receiver, t1, t2}, texts = {l0, l1, l2, l3}, glyph = glyph or "",
     rival = rival, own = contender, handles = {}, place = {}, ring_place = {}, receiver_place = nil, extra = false,
-    pairs = {}, label_text = {}, range = {}, pill_size = {}, gauge_pos = {},
+    pairs = {}, label_text = {}, range = {}, verdict = {}, pill_size = {}, gauge_pos = {}, glyph_pos = {},
     result = nil, own_at = false, other_at = false, ready = false,
   }
   PassScrambleRings.Log("rings for team", team, defender and "(defender: the passer side's players)" or "(passer side)")
@@ -575,6 +656,36 @@ function PassScrambleRings.Range(value, slot)
   return {low = shown(centre - half), high = shown(centre + half)}
 end
 
+-- Pair slot `slot`'s verdict on the numbers on screen (owner 2026-12-18): "own" or "other" when that side's lowest
+-- number is above the other side's highest (the viewer's own value is exact, the other side's its range or exact
+-- value), nil when the ranges touch or an exact tie is possible.
+function PassScrambleRings.Verdict(open, slot)
+  local pair, range = open.pairs[slot], open.range[slot]
+  if pair == nil or pair.own == nil or pair.other == nil then
+    return nil
+  end
+  local low, high = pair.other, pair.other
+  if range ~= nil then
+    low, high = range.low, range.high
+  end
+  if pair.own > high then
+    return "own"
+  elseif low > pair.own then
+    return "other"
+  end
+  return nil
+end
+
+-- How pair slot `slot`'s own side (`own` true) or other side is drawn: "win" (green, «↗»), "lose" (red, «↘») or nil
+-- (undecided: its role's colour, no arrow).
+function PassScrambleRings.Look(open, slot, own)
+  local verdict = open.verdict[slot]
+  if verdict == nil then
+    return nil
+  end
+  return (verdict == "own") == own and "win" or "lose"
+end
+
 -- This scramble's rings once every ring's player is known: places, pairs, «vs» rows, roles and the extra ring,
 -- computed once.
 function PassScrambleRings.Ready(open)
@@ -605,6 +716,7 @@ function PassScrambleRings.Ready(open)
     local pair = open.pairs[slot]
     if pair ~= nil and pair.own ~= nil and pair.other ~= nil then
       open.range[slot] = PassScrambleRings.Range(pair.other, slot)
+      open.verdict[slot] = PassScrambleRings.Verdict(open, slot)
     end
   end
   open.ready = true
@@ -637,12 +749,114 @@ end
 -- The width of the viewer's own value (`own` true) or the other side's in pair slot `slot`: one number, or a range's
 -- two numbers with the dash between them (dash_gap each side).
 function PassScrambleRings.SideWidth(open, slot, own)
+  local w = PassScrambleRings.NumbersWidth(open, slot, own)
+  if open.verdict[slot] ~= nil then
+    local c = PassScrambleRings.Config()
+    w = w + c.arrow_gap + PassScrambleRings.ArrowSize()
+  end
+  return w
+end
+
+-- The width of one side's numbers alone: one number, or a range's two numbers with the dash between them.
+function PassScrambleRings.NumbersWidth(open, slot, own)
   local c = PassScrambleRings.Config()
   local range = not own and open.range[slot] or nil
   if range == nil then
     return PassScrambleRings.NumberWidth(own and open.pairs[slot].own or open.pairs[slot].other)
   end
   return PassScrambleRings.NumberWidth(range.low) + c.dash_gap + PassScrambleRings.DashSize() + c.dash_gap + PassScrambleRings.NumberWidth(range.high)
+end
+
+-- An arrow's width and height (ARROW_SIZE texels at arrow_scale).
+function PassScrambleRings.ArrowSize()
+  local r, c = pass_scramble_rings, PassScrambleRings.Config()
+  return r.ARROW_SIZE[1] * c.arrow_scale, r.ARROW_SIZE[2] * c.arrow_scale
+end
+
+-- The digits of `value` left to right (a whole number, never below 0).
+function PassScrambleRings.DigitsOf(value)
+  local out, s = {}, tostring(math.floor(math.abs(value or 0)))
+  for k = 1, #s do
+    out[k] = tonumber(string.sub(s, k, k))
+  end
+  return out
+end
+
+-- Glyph quad `instance` (pair slot = instance / GLYPHS) as this scramble wants it, set once: a digit of the sure
+-- winner's green number (its low or only number, then a range's high one), or a side's arrow of a decided pair, sized
+-- at value_scale / arrow_scale and turned by arrow_turn degrees (the «^» clockwise, the «v» counterclockwise); hidden
+-- otherwise. Placed by PlacePair.
+function PassScrambleRings.ApplyGlyph(instance)
+  local r = pass_scramble_rings
+  local open = r.open
+  local slot, part = math.floor(instance / r.GLYPHS), instance % r.GLYPHS
+  local verdict = open ~= nil and open.verdict[slot] or nil
+  local function hide()
+    VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, r.GLYPH, instance, false)
+  end
+  if verdict == nil or not PassScrambleRings.CanDraw() then
+    hide()
+    return
+  end
+  local c = PassScrambleRings.Config()
+  local tex, sprite, w, h, turn, red, green, blue
+  if part >= r.ARROW_AT then
+    local at = part == r.ARROW_AT
+    local look = PassScrambleRings.Look(open, slot, at == open.own_at)
+    w, h = PassScrambleRings.ArrowSize()
+    tex = r.ARROW_ATLAS
+    if look == "win" then
+      sprite, turn, red, green, blue = r.ARROW_WIN, -c.arrow_turn, 1, 1, 1
+    else
+      sprite, turn = r.ARROW_LOSE, c.arrow_turn
+      red, green, blue = PassScrambleRings.Rgb(c.arrow_lose_colour)
+    end
+  else
+    local digit = PassScrambleRings.WinDigit(open, slot, part)
+    if digit == nil then
+      hide()
+      return
+    end
+    tex, sprite, turn, red, green, blue = r.DASH_ATLAS, VRFW.crc32("vrfw_pass_scramble_green_" .. digit), 0, 1, 1, 1
+    w, h = r.DIGIT_SIZE[1] * c.value_scale, r.DIGIT_SIZE[2] * c.value_scale
+  end
+  VRFW.host.menu_command(VRFW.screen_kit.C.SPRITE, r.GLYPH, tex, sprite, VRFW.screen_kit.QUAD_SLOT, 0, instance)
+  VRFW.screen_kit.tint(r.GLYPH, instance, red, green, blue)
+  VRFW.host.menu_command(VRFW.screen_kit.C.ALPHA, r.GLYPH, instance, 0, 1)
+  VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_SCALE@, r.GLYPH, w / VRFW.screen_kit.QUAD_SIDE, h / VRFW.screen_kit.QUAD_SIDE, 1, instance)
+  VRFW.host.menu_command(VRFW.commands.LAYER_ROTATE, r.GLYPH, 0, 0, math.rad(turn), instance)
+  VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, r.GLYPH, instance, true)
+end
+
+-- The sure winner's numbers in pair slot `slot` ({number} or a range's {low, high}).
+function PassScrambleRings.WinNumbers(open, slot)
+  local pair, range = open.pairs[slot], open.range[slot]
+  if open.verdict[slot] == "own" then
+    return {pair.own}
+  end
+  return range ~= nil and {range.low, range.high} or {pair.other}
+end
+
+-- The digit glyph `part` of pair slot `slot` shows (nil = none): digit part % DIGITS_MAX of the sure winner's number
+-- part // DIGITS_MAX.
+function PassScrambleRings.WinDigit(open, slot, part)
+  local r = pass_scramble_rings
+  local number = PassScrambleRings.WinNumbers(open, slot)[math.floor(part / r.DIGITS_MAX) + 1]
+  if number == nil then
+    return nil
+  end
+  return PassScrambleRings.DigitsOf(number)[part % r.DIGITS_MAX + 1]
+end
+
+-- Glyph quad `instance` at (x, y, z), sent only when its place changed (the rings' placing comes every frame).
+function PassScrambleRings.PlaceGlyph(place, instance, x, y, z)
+  local r = pass_scramble_rings
+  local at = r.open.glyph_pos[instance]
+  if at ~= nil and at.x == x and at.y == y and at.z == z then
+    return
+  end
+  r.open.glyph_pos[instance] = {x = x, y = y, z = z}
+  place(r.GLYPH, x, y, z, instance)
 end
 
 -- The range dash's width and height at value_scale (DASH_SIZE texels at scale 1, as the digits it was cut from).
@@ -673,33 +887,51 @@ function PassScrambleRings.PlacePair(place, slot, x, y, z)
     ay = ay - c.pair_step
   end
   local own_w, other_w = PassScrambleRings.SideWidth(open, slot, true), PassScrambleRings.SideWidth(open, slot, false)
-  local at_w, df_w = open.own_at and own_w or other_w, open.own_at and other_w or own_w
   local vs_w = c.vs_width * c.label_scale
-  local face = c.face_size
-  local half = c.pill_pad + face + c.face_gap + math.max(at_w, df_w) + c.vs_gap
+  local face = c.face_size + 2 * c.face_border      -- an icon with its plate's border
+  local half = c.pill_pad + face + c.face_gap + math.max(own_w, other_w) + c.vs_gap
   local left, right = ax - vs_w / 2 - half, ax + vs_w / 2 + half
   local vs_left = ax - vs_w / 2
-  local at_left = vs_left - c.vs_gap - at_w
-  local df_left = ax + vs_w / 2 + c.vs_gap
-  -- one side's numbers from its left edge: the value, or a range's low number, dash and high number
+  local own_left = vs_left - c.vs_gap - own_w        -- the viewer's side is always the left one
+  local other_left = ax + vs_w / 2 + c.vs_gap
+  -- one side's numbers from its left edge: the value, or a range's low number, dash and high number; a decided pair's
+  -- arrow after them (arrow_gap), and the sure winner's green digits over its (hidden) numbers, one digit_width each
+  local look_own = PassScrambleRings.Look(open, slot, true)
   local function side(own, from)
     local base = slot * r.VALUES
+    local look = own and look_own or PassScrambleRings.Look(open, slot, false)
+    local nth = 0
     local function number(part, value, at)
       place(r.VALUE, at + PassScrambleRings.NumberWidth(value) * c.value_anchor, ay, z, base + part)
+      if look == "win" then
+        -- the prim's digits end at its place: they start NumberWidth before it
+        local step, left = c.digit_width * c.value_scale, at + PassScrambleRings.NumberWidth(value) * (c.value_anchor - 1)
+        for k = 1, math.min(PassScrambleRings.Digits(value), r.DIGITS_MAX) do
+          local glyph = slot * r.GLYPHS + nth * r.DIGITS_MAX + k - 1
+          PassScrambleRings.PlaceGlyph(place, glyph, left + (k - 0.5) * step, ay, z)
+        end
+      end
+      nth = nth + 1
     end
     local range = not own and open.range[slot] or nil
     if range == nil then
       number(own and r.VALUE_OWN or r.VALUE_OTHER, own and pair.own or pair.other, from)
-      return
+    else
+      number(r.VALUE_OTHER, range.low, from)
+      local dash_w, dash_h = PassScrambleRings.DashSize()
+      local dash_x = from + PassScrambleRings.NumberWidth(range.low) + c.dash_gap + dash_w / 2
+      PassScrambleRings.PillPart(place, slot * r.PILL_PARTS + r.DASH, dash_x, ay + c.dash_y, dash_w, dash_h, z)
+      number(r.VALUE_HIGH, range.high, dash_x + dash_w / 2 + c.dash_gap)
     end
-    number(r.VALUE_OTHER, range.low, from)
-    local dash_w, dash_h = PassScrambleRings.DashSize()
-    local dash_x = from + PassScrambleRings.NumberWidth(range.low) + c.dash_gap + dash_w / 2
-    PassScrambleRings.PillPart(place, slot * r.PILL_PARTS + r.DASH, dash_x, ay + c.dash_y, dash_w, dash_h, z)
-    number(r.VALUE_HIGH, range.high, dash_x + dash_w / 2 + c.dash_gap)
+    if look ~= nil then
+      local arrow_w = PassScrambleRings.ArrowSize()
+      local glyph = slot * r.GLYPHS + r.ARROW_AT + ((own == open.own_at) and 0 or 1)
+      local arrow_x = from + PassScrambleRings.NumbersWidth(open, slot, own) + c.arrow_gap + arrow_w / 2
+      PassScrambleRings.PlaceGlyph(place, glyph, arrow_x, ay + c.arrow_y, z)
+    end
   end
-  side(open.own_at, at_left)
-  side(not open.own_at, df_left)
+  side(true, own_left)
+  side(false, other_left)
   -- the text rows' own offset (their text box sits away from their layer's place) undone at their scale
   local function text_place(row, tx)
     place(r.LABEL, tx + c.label_x * c.label_scale, ay + c.label_y * c.label_scale, z, row)
@@ -711,21 +943,30 @@ function PassScrambleRings.PlacePair(place, slot, x, y, z)
   local fy = ay + c.face_y
   place(r.FACE, left + c.pill_pad + face / 2 + c.face_x, fy, z, slot * 2)
   place(r.FACE, right - c.pill_pad - face / 2 + c.face_x, fy, z, slot * 2 + 1)
+  -- each icon's square plate (its role's colour) is face_border larger than the icon on every side
+  local plate = c.face_size + 2 * c.face_border
+  local lx, rx = left + c.pill_pad + face / 2 + c.face_x, right - c.pill_pad - face / 2 + c.face_x
+  PassScrambleRings.PillPart(place, slot * r.PILL_PARTS + r.ICON_PLATE, lx, fy, plate, plate, z)
+  PassScrambleRings.PillPart(place, slot * r.PILL_PARTS + r.ICON_PLATE + 1, rx, fy, plate, plate, z)
   -- the half pills: boxes with pill_corner round outer corners (kept between 1 and half the height), square where
-  -- they meet on the ring's centre line; each half = its two corners, its outer side strip between them and its body,
-  -- side by side, never overlapping (overlapping translucent quads would darken)
+  -- they meet on the ring's centre line; each half = its two corners, its outer side strip between them and its body
+  -- in PILL_STRIPS equal strips left to right, side by side, never overlapping (overlapping translucent quads would
+  -- darken)
   local h, py = c.pill_height, ay + c.pill_y
   local k = math.max(1, math.min(c.pill_corner, h / 2))
   local top, bottom = py + h / 2 - k / 2, py - h / 2 + k / 2
-  local parts = {
-    {left + k / 2, top, k, k}, {left + k / 2, bottom, k, k}, {left + k / 2, py, k, h - 2 * k},
-    {(left + k + ax) / 2, py, ax - left - k, h},
-    {right - k / 2, top, k, k}, {right - k / 2, bottom, k, k}, {right - k / 2, py, k, h - 2 * k},
-    {(ax + right - k) / 2, py, right - k - ax, h},
-  }
-  for part, at in ipairs(parts) do
-    PassScrambleRings.PillPart(place, slot * r.PILL_PARTS + part - 1, at[1], at[2], at[3], at[4], z)
+  local function half(first, edge_x, from, to)
+    local base = slot * r.PILL_PARTS + first
+    PassScrambleRings.PillPart(place, base, edge_x, top, k, k, z)
+    PassScrambleRings.PillPart(place, base + 1, edge_x, bottom, k, k, z)
+    PassScrambleRings.PillPart(place, base + 2, edge_x, py, k, h - 2 * k, z)
+    local w = (to - from) / r.PILL_STRIPS
+    for strip = 0, r.PILL_STRIPS - 1 do
+      PassScrambleRings.PillPart(place, base + r.PILL_EDGE + strip, from + w * (strip + 0.5), py, w, h, z)
+    end
   end
+  half(0, left + k / 2, left + k, ax)
+  half(r.PILL_HALF, right - k / 2, ax, right - k)
 end
 
 -- Pill quad `instance` w x h centred on (x, y); its scale sent only when its size changed.
@@ -817,6 +1058,9 @@ function PassScrambleRings.Setup()
   end
   for instance = 0, PassScrambleRings.Count(r.FACE) - 1 do
     PassScrambleRings.ApplyFace(instance)
+  end
+  for instance = 0, PassScrambleRings.Count(r.GLYPH) - 1 do
+    PassScrambleRings.ApplyGlyph(instance)
   end
   if PassScrambleRings.Count(r.EXTRA) > 0 then
     PassScrambleRings.ApplyExtra()
@@ -973,6 +1217,8 @@ function PassScrambleRings.SetupLayer(layer, instance)
     PassScrambleRings.ApplyPill(instance)
   elseif layer == r.FACE then
     PassScrambleRings.ApplyFace(instance)
+  elseif layer == r.GLYPH then
+    PassScrambleRings.ApplyGlyph(instance)
   elseif layer == r.RESULT then
     PassScrambleRings.ApplyResult()
   elseif layer == r.EXTRA then

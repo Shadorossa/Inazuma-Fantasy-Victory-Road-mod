@@ -10,7 +10,7 @@ local info, warn = VRFW.logger("sprite_redirects")
 local TABLE = "VRFW.SpriteRedirect"
 local LAYER_TABLE = "VRFW.SpriteRedirect.Layer"   -- key: layer name crc, atlas id, sprite crc
 local HOOK = "SpriteRedirects.SetLayerSprite"
-local ATLASES = {}   -- own atlas paths, declaration order
+local ATLASES = {}   -- own atlas paths in the language served, declaration order
 local GAME_IDS = {}
 -- Own atlas path by its crc (the redirect rows hold crcs).
 local PATH_OF = {}
@@ -19,6 +19,8 @@ local PATH_OF = {}
 local OWN_OF = {}
 local OWN_OF_LAYER = {}
 local handed_out = false
+-- The game language the own atlas paths are written for.
+local language = nil
 -- Own atlases the framework holds with its own reference (CMND_VRFW_TEXTURE_PIN): kept for the whole process.
 local pinned = 0
 -- Menus that loaded own atlas copies the framework could not hold this game session, and the copies: every copy takes
@@ -43,14 +45,52 @@ local function other_spelling(p)
   return dir .. "/<LG>/" .. file
 end
 
--- The checked declarations that redirect something, in load order (read once at start).
+-- The own atlas `path` with its language folder written out for the game's language now. The game keys a texture record by
+-- the path as asked, so a `<LG>` path keeps one record for every language, and a pinned one its first language for the whole
+-- process (the class titles stayed Spanish after a change to English, 2026-12-21). A language without a file of its own
+-- (Japanese) has the atlas outside the language folders, as the game resolves `<LG>`.
+local function in_language(path)
+  if language == nil or not path:find("/<LG>/", 1, true) then return path end
+  for _, dir in ipairs({ "/" .. language .. "/", "/" }) do
+    local p = path:gsub("/<LG>/", dir, 1)
+    if VRFW.files.game_exists("data/dx11/" .. p:sub(3)) then return p end
+  end
+  return path
+end
+
+-- The checked declarations that redirect something, in load order (read once at start): `declared` = the own atlas as the
+-- declaration names it, `own` = its path in the language served.
 local DECLS = {}
 -- Some declaration acts with a live switch (its file's `switch` row): the tables follow the switches.
 local SWITCHED = false
 -- The acting declarations the tables were last built from (their indexes in DECLS).
 local built_for = nil
 
--- Reads the declarations once: the valid ones, the own atlases and the game texture ids they serve.
+-- Writes the own atlas paths of the declarations for the game's language now, and the game texture ids they serve.
+local function place_atlases()
+  ATLASES, GAME_IDS, PATH_OF = {}, {}, {}
+  for _, e in ipairs(DECLS) do
+    local own = in_language(e.declared)
+    e.own = own
+    local ids = GAME_IDS[own]
+    if ids == nil then
+      ids = {}
+      GAME_IDS[own] = ids
+      ATLASES[#ATLASES + 1] = own
+      PATH_OF[crc(own)] = own
+    end
+    local alt_game = other_spelling(e.game)
+    for _, id in ipairs({ crc(e.game), alt_game and crc(alt_game) or nil }) do
+      local known = false
+      for _, v in ipairs(ids) do
+        if v == id then known = true end
+      end
+      if not known then ids[#ids + 1] = id end
+    end
+  end
+end
+
+-- Reads the declarations once: the valid ones.
 local function read()
   local schema, why = D.schema("VRFW.Game.SpriteRedirect")
   if not schema then
@@ -64,23 +104,8 @@ local function read()
     elseif game == own then
       warn(string.format("%s: own_atlas is the game atlas: left out", d.key))
     else
-      DECLS[#DECLS + 1] = { d = d, game = game, own = own }
+      DECLS[#DECLS + 1] = { d = d, game = game, declared = own }
       if d.live ~= d.mod then SWITCHED = true end
-      local ids = GAME_IDS[own]
-      if ids == nil then
-        ids = {}
-        GAME_IDS[own] = ids
-        ATLASES[#ATLASES + 1] = own
-        PATH_OF[crc(own)] = own
-      end
-      local alt_game = other_spelling(game)
-      for _, id in ipairs({ crc(game), alt_game and crc(alt_game) or nil }) do
-        local known = false
-        for _, v in ipairs(ids) do
-          if v == id then known = true end
-        end
-        if not known then ids[#ids + 1] = id end
-      end
     end
   end
 end
@@ -148,6 +173,17 @@ local function apply()
   if #parts > 0 then VRFW.debug("sprite_redirects: on: " .. table.concat(parts, ", ")) end
 end
 
+-- Asked when a menu asks for the own atlases (its first command): after a change of the game's language the paths and the
+-- hook's tables are written again for the new one.
+local function follow_language()
+  local now = VRFW.files.game_language()
+  if now == language then return end
+  language = now
+  place_atlases()
+  built_for = nil
+  apply()
+end
+
 local function start()
   read()
   if #DECLS == 0 then
@@ -157,11 +193,11 @@ local function start()
   local ok, done, e = pcall(VRFW.hook.apply, HOOK)
   if not (ok and done == true) then
     DECLS = {}
-    ATLASES = {}
-    GAME_IDS = {}
     warn(string.format("detour %s not installed (%s): no sprite is redirected", HOOK, tostring(ok and e or done)))
     return
   end
+  language = VRFW.files.game_language()
+  place_atlases()
   apply()
   if SWITCHED then
     -- a declaration with a `switch` row follows it: the match setup re-reads the rows, a menu changes one
@@ -195,7 +231,7 @@ local function note_copies(count, menu)
   if copies.menus >= copies.warned_at * 2 then
     copies.warned_at = copies.menus
     warn(string.format("own atlases loaded in %d menu(s) without the framework's reference this session (%d copies, "
-      .. "the last %d in %s): each copy takes entries of the game's menu texture list; %d of %d held by the framework",
+      .. "the last %d in %s): each copy takes entries of the game's menu texture list; %d held by the framework, %d declared",
       copies.menus, copies.atlases, count, tostring(menu), pinned, #ATLASES))
   end
 end
@@ -203,7 +239,7 @@ end
 -- Counts the own atlases the framework holds; one line per menu that brought new ones in.
 local function note_pinned(count, menu)
   pinned = pinned + count
-  info(string.format("own atlases resident by the framework's own reference: %d of %d (%d more loaded by %s); "
+  info(string.format("own atlases resident by the framework's own reference: %d (%d declared; %d more loaded by %s); "
     .. "later menus load no copy of them", pinned, #ATLASES, count, tostring(menu)))
 end
 
@@ -235,6 +271,7 @@ function SpriteRedirects.Atlases(i, k, m, n)
     return true
   end
   if i == WHOLE_LIST then
+    follow_language()
     log_handed_out()
     return whole_list()
   end

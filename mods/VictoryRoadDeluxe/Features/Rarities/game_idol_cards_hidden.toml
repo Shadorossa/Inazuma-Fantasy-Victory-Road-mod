@@ -1,10 +1,9 @@
 type = "VRFW.Character"
-# Every game Idol card is hidden everywhere (owner 2026-11-20, always since the rarities were removed on 2026-11-28; first
-# decided on 2026-11-16 for InazumaFantasy, moved to VictoryRoadDeluxe on 2026-11-19): the
-# game marks them with the rarity `hero` (chara_param col 41 = 5, 6 or 7; mods/VRFW/Framework/Profiles/game_rarities.toml).
-# Reversible: no row is deleted; an owned copy goes to the hidden card box (docs/framework/card-box.md)
-# and VictoryRoadDeluxe off shows it again (migration 1302 turned the owned copies into their first normal card). A mod's Idol card with `replaces_template`
-# takes its template's place in every card source.
+# Every game Idol card is hidden everywhere (owner 2026-11-20; off on 2026-12-18; back on 2026-12-19, owner: VRD removes
+# the rarities, so the ModManager and the game show no Hero cards). The game marks them with the rarity `hero`
+# (chara_param col 41 = 5, 6 or 7; mods/VRFW/Framework/Profiles/game_rarities.toml). Reversible and kept out of the
+# save: no row is deleted, an owned copy keeps its record. A mod's Idol card with `replaces_template` takes its
+# template's place in every card source.
 
 [[VRFW.CharacterHideRarity]]
 rarity = "hero"

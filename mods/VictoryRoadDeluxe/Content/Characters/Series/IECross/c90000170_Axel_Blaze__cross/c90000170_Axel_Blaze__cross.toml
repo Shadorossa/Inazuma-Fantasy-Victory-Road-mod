@@ -1,15 +1,16 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
 
-# team: owner 2026-12-08: his only team, Raimon (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# team: his Inazuma Eleven Cross team, Royal Academy (Cross) (Series/IECross/IECross.toml [album]); his model wears that team's kit (VR.Kit.Royal): clothes u010201_10, shoes s010201_10
 # base_row.team_2: the Cross team of the player bank
-# base_row.team_3: no template team (Raimon) left
+# base_row.team_3: no template team left
 [[add]]
 id = "Axel_Blaze_Cross"
 template = "VR.Character.Axel_Blaze@IE1"
 
 [add.base]
-team = "cross_raimon_belong_team"
+series = "VictoryRoadDeluxe.Series.IECross"
+team = "cross_royal_academy_belong_team"
 team_2 = "cross_belong_team"
 team_3 = 0
 
@@ -17,8 +18,8 @@ team_3 = 0
 id = "c90000170_model"
 from = "c01000100"
 order = 84
-clothes = "u010101_10"
-shoes = "s010101_10"
+clothes = "u010201_10"
+shoes = "s010201_10"
 head = "_face/90_CROSS/c90000250/c90000250.g4md"
 colours = { id = "0x77011C7E", hair = "#A60C0C", face = "#E5A671", iris = "#3C312B", skin = "#E5A671", zones = { face = "c90000250_face.png" } }
 

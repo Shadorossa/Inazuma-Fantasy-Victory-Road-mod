@@ -45,7 +45,7 @@ universe = true                             # its formation include defines IsUn
 menu = "personal_plate_menu"      # its close state stops the page's drawing
 # The block's own layers on this screen: in its layer group with the default flags (the screen opens and closes them),
 # each hidden at its setup until the block first draws it (player_page.lua, VRFW.paint.hidden / show).
-screen_layers = ["victoryroaddeluxe_page_band", "victoryroaddeluxe_page_slant", "victoryroaddeluxe_page_archetype", "victoryroaddeluxe_page_stat_bar", "victoryroaddeluxe_page_dots", "victoryroaddeluxe_page_type_tag", "victoryroaddeluxe_page_type_icon", "victoryroaddeluxe_page_form_badge", "victoryroaddeluxe_page_form_key_glyph", "victoryroaddeluxe_own_passive_card", "victoryroaddeluxe_own_passive_card_face", "victoryroaddeluxe_own_passive_card_value", "victoryroaddeluxe_own_passive_card_level_tile", "victoryroaddeluxe_own_passive_card_level_text"]
+screen_layers = ["victoryroaddeluxe_page_band", "victoryroaddeluxe_page_slant", "victoryroaddeluxe_page_archetype", "victoryroaddeluxe_page_stat_bar", "victoryroaddeluxe_page_dots", "victoryroaddeluxe_page_type_tag", "victoryroaddeluxe_page_type_icon", "victoryroaddeluxe_page_form_badge", "victoryroaddeluxe_page_form_key_glyph", "victoryroaddeluxe_own_passive_card", "victoryroaddeluxe_own_passive_card_face", "victoryroaddeluxe_own_passive_card_value", "victoryroaddeluxe_own_passive_card_level_tile", "victoryroaddeluxe_own_passive_card_level_text", "victoryroaddeluxe_own_passive_card_trait_tile", "victoryroaddeluxe_own_passive_card_trait_text"]
 # The Luck label layer's attach rows on the status base, which the retail OnSetupStatusBaseLayer never sets: they are set
 # like the radar base's rows it does set (the rpg pair on plate type rpg_plate_type, the soccer pair on any other type),
 # so Suerte's label and number sit on the same row baseline as its gauge and the other seven rows.
@@ -70,6 +70,8 @@ key_rect = [1708, 893, 44, 54]              # the pointer's rect of the key glyp
 # form badge on the form pages; the 3D model, the badge and ATRIBUTOS' Miximax chart follow it across pages.
 [plate.forms]
 pages = [0, 1, 3, 5, 6]                     # page types with the form key besides PERFIL and ATRIBUTOS (Pasivas keeps R3)
+r3_free_pages = [1]                         # of those, the page types whose retail R3 row keeps its own job (the special moves page:
+                                            # N «Confirmación de supertécnica»); there only the «Cambiar forma» key / badge changes the form
 miximax_forms = [1, 3]                      # the forms whose ATRIBUTOS chart is the Miximax one
 badge = "victoryroaddeluxe_page_form_badge"   # gauge copies: instances 0 / 1 the glyph tiles, 2 the key's plate
 badge_traces = ["victoryroaddeluxe_page_form_badge0", "victoryroaddeluxe_page_form_badge1", "victoryroaddeluxe_page_form_badge2"]
@@ -105,6 +107,7 @@ value_at = [257, 30]                        # the value line's centre (window un
 value_cell_centre = [0, 30]                 # the line's text centre in its cell's units
 value_over_window = 1                       # the value line this far over the window
 value_colour = "[CWG]"                      # the value line's grey (font colour WG)
+text_cell = { left = -75, top = 43, height = 30 }   # a text cell (the value line's layout, Features/OwnPassive/own_passive_card.toml: _text_bonus01): its box's left and top (cell units, y up) and the box height a panel gives it (the level panel's texts, the trait tab's names)
 lineup_slots = 29                           # the slots a team set holds
 last_starter = 10                           # positions 0..10 are the players on the pitch
 # The effect text: one flow re-wrapped into two balanced lines across the box (width px, _text_flavor01); min_squeeze is
@@ -133,9 +136,60 @@ columns = { gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100
 styles = { name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw" }
 # font colour tags: an effect that holds / does not, a count of a level not reached, the ways up and down
 colours = { effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]" }
-# the text cell (the value line's layout, Features/OwnPassive/own_passive_card.toml: _text_bonus01): its box's left and top (cell
-# units, y up) and the box height the panel gives it
-cell = { left = -75, top = 43, height = 30 }
+
+# The trait cards on the card (Patches/all/101_player_page_part_own_passive_traits.lua; owner sketch 2026-12-19, owner 2026-12-20): one
+# slanted card per trait on the own passive card's top edge, side by side before the crest, each with the trait's
+# icon and name (his `tags`: CMND_VRFW_CHARACTER_TAGS). A card is one flat colour from edge to edge (a wedge and a body of
+# the same tone), chosen against the player's card plate (`contrast`); icon and name take the contrast ink. Screen px of
+# a 1920 x 1080 screen, y down. The cards are as wide as their content; when the row passes max_width the text takes the
+# next of `styles` (the last one squeezes to its box).
+[plate.own_passive_card.traits]
+max = 3                                     # traits shown at most (the layers hold 3 cards: 3 tiles each, 3 names)
+right = 1786                                # the last card's right edge, before the crest's quad (x 1784..1920)
+top = 702                                   # the cards' top (was 712: 10 px up, owner 2026-12-20)
+height = 34                                 # a card's height
+slant = 11                                  # the slanted left end's width (its art is 44 x 136 = 11 x 34: keep the ratio)
+pad = 14                                    # the content's padding from the slanted end and from the right edge
+icon = 22                                   # an icon's side
+icon_gap = 6                                # icon to its name
+gap = 6                                     # card to card
+max_width = 560                             # the widest the whole row may be
+over_window = 1                             # the cards this far over the window, their icons one more, their names two more
+overlap = 1                                 # the body reaches this far under the wedge (no seam; both are the same tone)
+sprites = { wedge = "victoryroaddeluxe_own_passive_card_trait_wedge", flat = "victoryroaddeluxe_own_passive_card_trait_flat" }   # white shapes in the card's own atlas (image.toml), tinted here
+# The names' text styles with their font size (px), the biggest first (left aligned; the last squeezes to the room it
+# is given). text_slack = the px a name's box is wider than its text (a box cut a hair short wraps the text).
+styles = [{ style = "fs_24_w_lc_2d0_001", px = 24 }, { style = "fs_22_w_lc_2d0_001_sclw", px = 22 }]
+text_slack = 4
+
+# The colour rule (0..255 RGB): the icon and name take the theme's contrast colour `ink_key` and the card goes against it
+# (lightness at least `threshold`: dark card, else light card). Without a served theme the card goes against the player's card plate. Plate tone = `plate_tone` of his card frame
+# (the frame number of the plate under the card, two digits; a frame not listed takes `unknown`). A plate whose lightness
+# (0.2126 R + 0.7152 G + 0.0722 B, 0..1) is at least `threshold` is light: the card is `dark` with `dark_ink` icon and
+# name; a darker plate gets the `light` card with `light_ink`.
+[plate.own_passive_card.traits.contrast]
+threshold = 0.55
+ink_key = "accent"                           # the served theme's palette key of the contrast colour: the icon and name ink (the card goes against it by lightness; no theme: the plate rule below)
+dark = [28, 28, 28]
+dark_ink = [242, 242, 242]
+light = [236, 236, 236]
+light_ink = [28, 28, 28]
+unknown = [128, 128, 128]                   # tone of a frame with no entry below
+# Estimates of each frame's dominant plate colour (set by eye, not measured: check them in game and edit here).
+[plate.own_passive_card.traits.contrast.plate_tone]
+"01" = [196, 200, 206]
+"02" = [70, 120, 190]
+"03" = [205, 165, 60]
+"04" = [150, 90, 200]
+"05" = [200, 70, 70]
+"06" = [60, 160, 110]
+"07" = [225, 225, 235]
+"08" = [40, 40, 60]
+"10" = [235, 235, 245]
+"16" = [210, 170, 60]
+"17" = [60, 110, 200]
+"18" = [60, 160, 80]
+"19" = [200, 60, 50]
 
 # ATRIBUTOS' Miximax chart (Patches/all/101_player_page_part_stat_radar.lua): the stats the running miximax adds (host page_stat_gain) shown as
 # totals in the raised number style and past the gauge fill; L3 toggles it while the player has a miximax.

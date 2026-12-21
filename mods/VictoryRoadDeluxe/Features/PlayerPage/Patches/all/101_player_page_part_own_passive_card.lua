@@ -368,6 +368,8 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     -- A levels passive: the level panel (101_player_page_part_own_passive_levels.lua) takes the place of the band, name, text and icon.
     local levels = G.own_passive_levels_read(hdl, display)
     G.own_passive_levels_window(L, levels ~= nil)
+    -- The trait tab (101_player_page_part_own_passive_traits.lua) sits on the name band: none on a levels panel.
+    local traits = levels == nil and G.own_passive_traits_read(hdl) or nil
     -- Another player: the previous face off until this card's face is drawn.
     local before = G.opc
     if G.opcFaceShown and (before == nil or before.card ~= card) and Opened(K.FACE, 0) == true then
@@ -393,7 +395,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     end
     G.opc = {card = card, face_x = x0 + S.face_at[1], face_y = y0 + S.face_at[2], drawn = false, face = false,
       masked = false, value = value, value_x = origin[1] + S.value_at[1], value_y = origin[2] - S.value_at[2],
-      value_set = false, levels = levels, display = display, hdl = hdl}
+      value_set = false, levels = levels, traits = traits, display = display, hdl = hdl}
     return true
   end
 
@@ -496,6 +498,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     end
     G.opcFaceShown, G.opcValueShown, G.opcWindowShown = false, false, false
     G.own_passive_levels_hide()
+    G.own_passive_traits_hide()
     if Exists(K.PANEL) and Opened(K.PANEL, 0) == true then
       Cmd(C.POS, K.PANEL, 0, 0, 0, 0)
     end
@@ -551,6 +554,36 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     ValueStep(w)
     FaceStep(w)
     G.own_passive_levels_step(w)
+    G.own_passive_traits_step(w)
+  end
+
+  -- Writes text piece t = {text, style, left, cy, w} into text cell instance i of layer L (a value line cell layer): its
+  -- style, its box w wide with its left at t.left, centred on t.cy (screen px, y down); the layout's `text_cell` is the
+  -- cell's box in its own units. Shared by the level panel and the trait tab.
+  function G.own_passive_text_cell(L, i, t)
+    local K, cell = G.OPC, Spec().text_cell
+    Cmd(VRFW.commands.TEXT_STYLE, L, i, K.VALUE_TEXT, VRFW.crc32(t.style))
+    Cmd(C.NODE_SCALE, L, i, K.VALUE_TEXT, t.w, cell.height)
+    Cmd(C.SET_TEXT, L, K.VALUE_TEXT, t.text, i)
+    Cmd(C.SET_TEXT, L, K.VALUE_OTHER, "", i)
+    Cmd(C.POS, L, t.left - cell.left, -(t.cy + cell.top - cell.height / 2), 0, i)
+  end
+
+  -- Hides instances from..count-1 of layer L.
+  function G.own_passive_hide_from(L, from, count)
+    for i = from, count - 1 do
+      if Opened(L, i) == true then
+        Cmd(C.VIS, L, i, false)
+      end
+    end
+  end
+
+  -- The instance count of a card layer (0 while it does not exist).
+  function G.own_passive_layer_count(L)
+    if not Exists(L) then
+      return 0
+    end
+    return tonumber((Cmd(VRFW.commands.GET_CREATE_LAYER_NUM, L))) or 0
   end
 
   -- The card's layers, hidden with the block's own when the host menu closes.

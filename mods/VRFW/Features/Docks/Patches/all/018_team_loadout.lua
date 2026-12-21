@@ -737,7 +737,7 @@ if VRFW.team_loadout == nil then
   end
 
   --- Advanced: Makes team slot (player `handle`, appearance `k`) of the team the players wear (TL.playing_set) play build
-  --- `slot` of his card, a set or an extra build (nil = a new empty set): his current values are kept first (in the
+  --- `slot` of his card, a set or an extra build (nil = no set: his pure card): his current values are kept first (in the
   --- build he played), then the new build is written on him. Answers true when kept.
   function TL.use_build(handle, k, slot)
     local set = TL.playing_set()
@@ -753,7 +753,7 @@ if VRFW.team_loadout == nil then
       return false
     end
     if live ~= nil then enter(live, team, k) end
-    log("team slot", hex(handle), k, "in", key, "plays", slot ~= nil and ("build " .. slot) or "a new empty set")
+    log("team slot", hex(handle), k, "in", key, "plays", slot ~= nil and ("build " .. slot) or "his pure card")
     return true
   end
 
@@ -852,10 +852,35 @@ if VRFW.team_loadout == nil then
     return (slot ~= nil and slot >= 0) and slot or nil
   end
 
+  -- The builds cards wear while a screen shows or edits them (TL.set_wear): { [charaStHdl] = { slot, field = the build
+  -- field's key, match = the build's, before = the build field value he wears again when the wear ends, value = the
+  -- build's value as written on him } }.
+  local wearing = {}
+
+  --- Advanced: The TL.set_wear slot of a player's own card as it is with no set (the empty build).
+  TL.OWN_CARD = 0
+  -- The CMND_VRFW_PLAYER_SET_WEAR slot that ends a wear (0 is his own card).
+  local WEAR_ENDED = -1
+
+  -- The build field text of the build team slot (card `handle`, appearance `k`) of team `key` plays; "" (the empty
+  -- build) when it names none or its build is unreadable.
+  local function slot_build_text(key, handle, k)
+    local ref = TL.build_ref(key, handle, k)
+    local text = ref ~= nil and call(C.BUILD_GET, handle, ref) or nil
+    return type(text) == "string" and text or ""
+  end
+
   -- Deletes build `slot` of player `handle`'s card through store command `command` (EXTRA_DELETE or SET_DELETE); every
-  -- team slot that played it gets a new empty set (written on him at once when he plays it in the worn team). Answers
-  -- true and how many team slots got one.
+  -- team slot that played it plays his pure card (owner 2026-12-21: no set takes its place), written on him at once
+  -- when he plays it in the worn team (while a screen dresses him in a build, at the end of that wear: the deleted
+  -- build's values never stay on him). Answers true and how many team slots played it.
   local function delete_build(command, handle, slot)
+    for _, w in ipairs(R.delete_watchers) do
+      if w.gone ~= nil then
+        local ok, why = pcall(w.gone, card_of(handle), slot)
+        if not ok then log("delete watcher failed for", hex(handle), slot, tostring(why)) end
+      end
+    end
     local set = TL.playing_set()
     local key = TL.team_key(set)
     local team = key ~= nil and { key = key, set = set } or nil
@@ -872,18 +897,43 @@ if VRFW.team_loadout == nil then
     if deleted ~= true then
       return false, 0
     end
-    for _, s in ipairs(playing) do enter(s.handle, team, s.appearance) end
+    for _, s in ipairs(playing) do
+      local w = wearing[s.handle]
+      if w ~= nil then
+        w.before = slot_build_text(key, handle, s.appearance)
+      else
+        enter(s.handle, team, s.appearance)
+      end
+    end
     return true, tonumber(renewed) or 0
   end
 
-  --- Advanced: Deletes extra build `slot` of player `handle`'s card (it undoes nothing of the fusion itself); every team
-  --- slot that played it gets a new empty set. Answers true and how many team slots got one.
+  --- Advanced: The lines the delete question of build `slot` of player `handle`'s card adds: what else is lost with it
+  --- (R.delete_watcher), in order; empty when nothing.
+  function TL.delete_notes(handle, slot)
+    local out = {}
+    for _, w in ipairs(R.delete_watchers) do
+      if w.notes ~= nil then
+        local ok, lines = pcall(w.notes, card_of(handle), slot)
+        if not ok then
+          log("delete notes failed for", hex(handle), slot, tostring(lines))
+        else
+          for _, line in ipairs(type(lines) == "table" and lines or {}) do out[#out + 1] = line end
+        end
+      end
+    end
+    return out
+  end
+
+  --- Advanced: Deletes extra build `slot` of player `handle`'s card (the delete watchers undo what it held first); every team
+  --- slot that played it plays his pure card. Answers true and how many team slots played it.
   function TL.extra_delete(handle, slot)
     return delete_build(C.EXTRA_DELETE, handle, slot)
   end
 
-  --- Advanced: Deletes set `slot` of player `handle`'s card; every team slot that played it gets a new empty set and
-  --- stays in its team (docs/plans/bank-sets.md §7 Q4). Answers true and how many team slots got one.
+  --- Advanced: Deletes set `slot` of player `handle`'s card; every team slot that played it plays his pure card and
+  --- stays in its team (owner 2026-12-21, replaces docs/plans/bank-sets.md §7 Q4). Answers true and how many team slots
+  --- played it.
   function TL.set_delete(handle, slot)
     return delete_build(C.SET_DELETE, handle, slot)
   end
@@ -954,7 +1004,7 @@ if VRFW.team_loadout == nil then
         local held = team_slots_of(slots)
         for _, s in ipairs(held) do s.handle = handle end
         local docks, keys = holding_docks(held, teams)
-        out[#out + 1] = { slot = tonumber(slot), kind = kind, name = name ~= "" and name or nil, made = tonumber(made),
+        out[#out + 1] = { card = handle, slot = tonumber(slot), kind = kind, name = name ~= "" and name or nil, made = tonumber(made),
           teams = docks, keys = keys, locked = tonumber(made) == 0,
           partner = partner ~= "" and partner or nil, partner_handle = partner_hex ~= "" and handle_of(partner_hex) or nil }
       end
@@ -983,11 +1033,6 @@ if VRFW.team_loadout == nil then
     return call(C.RENAME, handle, slot, name or "") == true
   end
 
-  -- The builds cards wear while a screen shows or edits them (TL.set_wear): { [charaStHdl] = { slot, field = the build
-  -- field's key, match = the build's, before = the build field value he wore, value = the build's value as written on
-  -- him } }.
-  local wearing = {}
-
   --- Advanced: The menu event of a worn build's change (VRFW.team_loadout_setup.WORN_EVENT, kept there).
   TL.WORN_EVENT = R.WORN_EVENT
 
@@ -1001,11 +1046,12 @@ if VRFW.team_loadout == nil then
 
   -- Ends wear `w` of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
   -- it; a set two or more teams play asks first, TL.shared_change), then he wears the value he wore before again (the
-  -- build's new value when the team he wears plays that build). Call from a coroutine that may show a window.
+  -- build's new value when the team he wears plays that build). His own card holds no build: nothing is kept from it.
+  -- Call from a coroutine that may show a window.
   local function wear_end(handle, w)
     local now = parse(TL.collect(handle))[w.field]
     local back = w.before
-    if now ~= nil and now ~= "" and now ~= w.value then
+    if w.slot ~= TL.OWN_CARD and now ~= nil and now ~= w.value then
       local key = wears(state(), handle)
       local plays = key ~= nil and TL.build_ref(key, handle, 1) == w.slot
       -- a set two or more teams play: the edit goes to all of them or to a copy (the team in use moves to it when it
@@ -1027,7 +1073,9 @@ if VRFW.team_loadout == nil then
   --- Advanced: Makes card `handle` wear build `slot` of his card (a set or an extra build) while a screen shows or edits
   --- it (docs/plans/bank-sets.md §3.2): his build field value is kept, the build's is written on him. `slot` nil ends
   --- it: an edit made meanwhile goes into the build, then he wears what he wore before. A screen ends every wear it
-  --- began before it closes (a team switch meanwhile would keep the worn build as his team record). Answers true (and
+  --- began before it closes (a team switch meanwhile would keep the worn build as his team record). `slot`
+  --- TL.OWN_CARD dresses him in his own card as it is with no set (the empty build: default moves, no equipment, no
+  --- training), the bank's base card (owner 2026-12-21: it never shows anything of his sets). Answers true (and
   --- TL.BLOCKED when a part was left out because another player holds it), or false and why.
   function TL.set_wear(handle, slot)
     local w = wearing[handle]
@@ -1035,7 +1083,7 @@ if VRFW.team_loadout == nil then
       if w ~= nil then
         wearing[handle] = nil
         wear_end(handle, w)
-        call(C.SET_WEAR, handle, 0)
+        call(C.SET_WEAR, handle, WEAR_ENDED)
         VRFW.menu_event.emit(TL.WORN_EVENT, handle)
       end
       return true
@@ -1047,7 +1095,10 @@ if VRFW.team_loadout == nil then
     if type(field) ~= "string" or field == "" then
       return false, "no build field"
     end
-    local text, match = call(C.BUILD_GET, handle, slot)
+    local text, match = "", ""
+    if slot ~= TL.OWN_CARD then
+      text, match = call(C.BUILD_GET, handle, slot)
+    end
     if type(text) ~= "string" then
       return false, "no build " .. tostring(slot)
     end
@@ -1072,6 +1123,52 @@ if VRFW.team_loadout == nil then
   function TL.worn_set(handle)
     local w = wearing[handle]
     return w ~= nil and w.slot or nil
+  end
+
+  --- Advanced: The build player `handle` plays now, for a change that belongs to the team it is made in alone (owner
+  --- 2026-12-21, a miximax): answers its slot and how it was found. "worn": the build a screen dresses him in
+  --- (TL.set_wear). "team": the set his team slot plays in the team he wears (the shown or active team), no other
+  --- team plays it. "copy": that set was played by two or more teams: a new set holding what he wears now takes its
+  --- place in this team, the others keep the set as it was. "made": his team slot named none: `make(handle)` answers
+  --- the slot of a build for it (nil = none) and true when it was made now, and his team slot plays it from now. The third answer undoes a "copy"
+  --- or "made" (the team slot plays what it played before, the new build is deleted) for a change that failed. nil
+  --- when he plays in no team, a screen dresses him in his own card (TL.OWN_CARD) or no build could be made; the caller
+  --- makes one outside any team.
+  function TL.own_build(handle, make)
+    local w = wearing[handle]
+    if w ~= nil then
+      return w.slot ~= TL.OWN_CARD and w.slot or nil, "worn"
+    end
+    local st = state()
+    local t = st ~= nil and worn_by(st)[handle] or nil
+    if t == nil then
+      return nil
+    end
+    local card, k = card_of(handle), t.appearance or 1
+    local old = TL.build_ref(t.key, card, k)
+    local slot, how, fresh = old, "team", true
+    if slot == nil then
+      how = "made"
+      if make ~= nil then slot, fresh = make(handle) end
+    elseif TL.set_teams(card, slot) >= 2 then
+      local field = call(C.BUILD_FIELD)
+      local value = type(field) == "string" and parse(TL.collect(handle, t))[field] or nil
+      local _, match = call(C.BUILD_GET, card, slot)
+      slot, how = value ~= nil and TL.set_create(card, value, match) or nil, "copy"
+    else
+      return slot, how
+    end
+    if slot == nil or call(C.REF_PUT, t.key, card, k, slot) ~= true then
+      log("team slot", hex(card), k, "in", t.key, "has no build of its own (" .. how .. "):", tostring(slot))
+      return nil
+    end
+    log("team slot", hex(card), k, "in", t.key, "plays build", slot, "of its own now (" .. how .. ")")
+    local made = slot
+    return slot, how, function()
+      call(C.REF_PUT, t.key, card, k, old or -1)
+      if fresh then call(how == "copy" and C.SET_DELETE or C.EXTRA_DELETE, card, made) end
+      log("team slot", hex(card), k, "in", t.key, "plays", tostring(old), "again; build", made, fresh and "deleted" or "kept")
+    end
   end
 
   -- The text keys of a set card (mods/VRFW/Features/Docks/Texts/player_sets.toml); the automatic name of each extra build
@@ -1262,9 +1359,23 @@ if VRFW.team_loadout == nil then
     return key ~= nil and set_text(key, partner) or partner
   end
 
+  -- The automatic name a mod gives set `set` (R.set_namer), nil when none does.
+  local function named_set(set)
+    for _, namer in ipairs(R.set_namers) do
+      local ok, name = pcall(namer, set.card, set.slot)
+      if not ok then
+        log("set namer failed for", hex(set.card or 0), tostring(set.slot), tostring(name))
+      elseif type(name) == "string" and name ~= "" then
+        return name
+      end
+    end
+    return nil
+  end
+
   --- Advanced: The texts of a set card (docs/plans/bank-sets.md §4.2), shared by every screen that draws one: `set` is
   --- an entry of TL.sets or { base = true } for the own card of a player without builds. Answers { name = its own
-  --- name, else «Set N» / its extra build kind's automatic name (nil for the base card), teams = its dock numbers as
+  --- name, else its extra build kind's automatic name, a mod's name for it (R.set_namer) or «Set N» (nil for the base
+  --- card), teams = its dock numbers as
   --- «2 · 35» ("" when none), line = «In teams: 2 · 35» / «In no team» ("" for the base card) }.
   function TL.set_label(set)
     if set.base then
@@ -1272,7 +1383,7 @@ if VRFW.team_loadout == nil then
     end
     local name = set.name
     if name == nil then
-      name = set.locked and extra_name(set) or set_text(SET_TEXT.NAME, set.slot)
+      name = set.locked and extra_name(set) or named_set(set) or set_text(SET_TEXT.NAME, set.slot)
     end
     local docks = {}
     for i, n in ipairs(set.teams or {}) do

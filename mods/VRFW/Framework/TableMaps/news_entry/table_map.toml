@@ -76,8 +76,12 @@ banner_graphics_text_texture_path = "#/menu/220_img/banner_img/<LG>/{lettering}.
 # The notice: first in the list, shown while `flag` is on (always without one); its title on the banner (unless
 # `banner_title = false` or it has a `banner` text) and in the detail window.
 # The mods' notices are listed by their `kind`, in the order of `order_rank` (owner 2026-12-10: event days, then mod
-# updates, then event weeks, then the rest); inside a kind the newer one first (a later mod, then a later file), then
-# the file's own order. The list is the same whichever mod is applied last.
+# updates, then event weeks, then the rest); inside a kind the later `date` first (owner 2026-12-19: the newest update
+# on top), the entries without one after them; then the newer one (a later mod, then a later file), then the file's own
+# order. The list is the same whichever mod is applied last.
+# `first_days = N` (owner 2026-12-19: the newest update on top of everything for its first days): the type's code
+# (news_entry.rs) adds a copy of kind `first_days`, the first rank, shown from `date` until N days later, and the entry
+# itself shows from then on.
 [[VRFW.Framework.TableMapMap]]
 entry = "news_entry"
 table = "post/post_notice_info"
@@ -86,12 +90,16 @@ key = "key"
 row_key = { crc32 = "{mod}.{key}" }  # what the name `<Mod>.Notice.<Key>` stands for
 first = true
 order = "kind"
-order_rank = ["event_day", "update", "event_week", "other"]
+order_rank = ["first_days", "event_day", "update", "event_week", "other"]
+newest = "date"
 unique = true
 count = "news entries"
 [VRFW.Framework.TableMapMap.fields]
-kind = { type = "string", check = "name", default = "other" }  # event_day (a one-day event), update (a mod's release or update news), event_week (a week-long event), other
+kind = { type = "string", check = "name", default = "other" }  # event_day (a one-day event), update (a mod's release or update news), event_week (a week-long event), other (first_days: the copy `first_days` makes)
+date = { type = "string" }  # the day of its news (date = "2026-12-19"): inside its kind the later day is listed first
+first_days = { type = "int" }  # listed above every other notice for this many days from `date` (UTC), then in its own place
 flag = { type = "string" }  # the global bit flag (a VRFW.Framework.Flag the mod declares and sets)
+list = { type = "string" }  # a side list: the flag that shows it (VRFW.news_list.open); the build gates every notice by the lists (news_entry.rs)
 flag_no = { column = "flag_no", type = "int", required = true }  # the notice's read mark: a number no other notice uses (docs/framework/news-entry.md §2)
 title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text", required = true }
 body = { text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text", required = true }

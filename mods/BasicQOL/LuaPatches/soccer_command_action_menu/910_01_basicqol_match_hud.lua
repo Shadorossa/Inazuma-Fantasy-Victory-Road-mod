@@ -325,34 +325,7 @@ end, "BasicQOL.hud_layout.command", { menu = true })
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
-  local function failed(phase, err)
-    if parts.on_error ~= nil then
-      parts.on_error(err, phase)
-    else
-      VRFW.host.note(owner, name .. " " .. phase .. " error: " .. tostring(err))
-    end
-  end
-  return VRFW.host.wrap_once(name, owner, function(previous, ...)
-    if parts.before ~= nil then
-      local ok, err = pcall(parts.before, ...)
-      if not ok then
-        failed("before", err)
-      end
-    end
-    local results
-    if parts.around ~= nil then
-      results = table.pack(parts.around(previous, ...))
-    else
-      results = table.pack(previous(...))
-    end
-    if parts.after ~= nil then
-      local ok, err = pcall(parts.after, ...)
-      if not ok then
-        failed("after", err)
-      end
-    end
-    return table.unpack(results, 1, results.n)
-  end)
+  return VRFW.host.wrap_parts(name, owner, parts)
 end
 
 --- Wraps global `name` once for `owner`: runs `after` with the same arguments after the previous function (needs the Wrap section).
@@ -526,12 +499,19 @@ local function menu(...)
   return VRFW.host.menu_command(...)
 end
 
--- Runs fn once guarded; logs the first error of this graft.
-local function guarded(fn, ...)
-  local ok, err = pcall(fn, ...)
-  if not ok and not PlateCost.failed then
+-- Logs the first error of this graft.
+local function failed(err)
+  if not PlateCost.failed then
     PlateCost.failed = true
     log("error", tostring(err))
+  end
+end
+
+-- Runs fn once guarded.
+local function guarded(fn, ...)
+  local ok, err = pcall(fn, ...)
+  if not ok then
+    failed(err)
   end
 end
 
@@ -621,20 +601,20 @@ end
 
 -- After the game draws a row's squares: the price shows exactly when the squares do (a tension move, not recasting,
 -- the row in use; retail UpdateSkillCmdDrawMesh). The aura slot (aura) has no squares and no price layer.
-VRFW.host.wrap_once("UpdateSkillCmdDrawMesh", "BasicQOL.plate_cost", function(previous, inst, hdl, skill, category,
-                                                                                state, compat, used, aura, ...)
-  local result = table.pack(previous(inst, hdl, skill, category, state, compat, used, aura, ...))
-  if aura == false then
-    guarded(function()
-      if used == true and IsRecastSkill(state) == false and IsSkillCategoryAura(category) == false then
-        draw(inst, hdl, skill)
-      else
-        show(inst, false)
-      end
-    end)
+local function after_draw_mesh(inst, hdl, skill, category, state, _, used, aura)
+  if aura ~= false then
+    return
   end
-  return table.unpack(result, 1, result.n)
-end)
+  if used == true and IsRecastSkill(state) == false and IsSkillCategoryAura(category) == false then
+    draw(inst, hdl, skill)
+  else
+    show(inst, false)
+  end
+end
+VRFW.host.wrap_parts("UpdateSkillCmdDrawMesh", "BasicQOL.plate_cost", {
+  after = after_draw_mesh,
+  on_error = failed,
+})
 
 -- The price layer opened with the rows: each instance shown as last drawn (hidden until its row is drawn).
 VRFW.host.wrap_once("OnOpenLayer", "BasicQOL.plate_cost", function(previous, layer, ...)

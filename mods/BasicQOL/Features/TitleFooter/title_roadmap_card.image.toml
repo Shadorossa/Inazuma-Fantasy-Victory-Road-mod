@@ -1,0 +1,83 @@
+type = "VRFW.Image"
+# The title's «Roadmap» card pictures (title_info_card.toml, sketch roadmap_boton_A2), made at build from the player's
+# game files, each in colour and as a grey twin:
+# - the picture: one of the game's own «Información» banners (664 x 248, the size of the card's picture quad). Change
+#   the banner by naming another `banner_img_*` (docs/framework/news-entry.md §1.2 lists them);
+# - the star and the icon: the update news' (info01_03 `info_banner_badge03` / `info_banner_icon03`, as a news entry's
+#   `badge03` / `icon03`; owner 2026-12-19), at their sizes 184 x 144 and 100 x 80.
+# The twins (`_off`) wear VRFW's disabled look `locked_mode_card` (grey and dimmed, [defaults.image.style] of
+# mods/VRFW/options.toml): Patches/title_menu_2/150_info_card.lua draws them while the roadmap is closed
+# ([config.title_info_card] roadmap_opens = false; owner 2026-12-19: «gris de deshabilitado»).
+atlas = "#/menu/55_information/info01/basicqol_title_info_card/basicqol_title_roadmap_card.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_picture"
+game = "#/menu/220_img/banner_img/banner_img_cross01.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_picture_off"
+from = "roadmap_card_picture"
+ops = [{ op = "style", name = "locked_mode_card" }]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_badge"
+game = "#/menu/55_information/info01/info01_03/info01_03.g4tx"
+sprite = "info_banner_badge03"
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_badge_off"
+from = "roadmap_card_badge"
+ops = [{ op = "style", name = "locked_mode_card" }]
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_icon"
+game = "#/menu/55_information/info01/info01_03/info01_03.g4tx"
+sprite = "info_banner_icon03"
+
+[[VRFW.ImageRecipe]]
+id = "roadmap_card_icon_off"
+from = "roadmap_card_icon"
+ops = [{ op = "style", name = "locked_mode_card" }]
+
+# the pictures at rows 0 and 248, the stars and icons on the row 496 below them
+[[VRFW.ImageTexture]]
+id = "basicqol_title_roadmap_card"
+size = [664, 640]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_picture"
+recipe = "roadmap_card_picture"
+size = [664, 248]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_picture_off"
+recipe = "roadmap_card_picture_off"
+y = 248
+size = [664, 248]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_badge"
+recipe = "roadmap_card_badge"
+y = 496
+size = [184, 144]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_badge_off"
+recipe = "roadmap_card_badge_off"
+x = 184
+y = 496
+size = [184, 144]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_icon"
+recipe = "roadmap_card_icon"
+x = 368
+y = 496
+size = [100, 80]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_title_roadmap_card_icon_off"
+recipe = "roadmap_card_icon_off"
+x = 468
+y = 496
+size = [100, 80]

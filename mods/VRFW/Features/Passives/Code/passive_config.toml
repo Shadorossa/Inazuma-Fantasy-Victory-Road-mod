@@ -115,12 +115,12 @@ handler = "VRFW.passive_config_service.place"
 needs = ["VRFW.PassiveSlotId"]
 
 [[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES"  # (hdl) -> ok, the 5 stored choices of his own kind's layout, whatever his place (0 = default)
+name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES"  # (hdl, layout "player" / "staff", else his own kind's) -> ok, the 5 stored choices of that layout, whatever his place (0 = default)
 handler = "VRFW.passive_config_service.choices"
 needs = ["VRFW.PassiveSlotId"]
 
 [[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT"  # (hdl, 5 ids; 0 = default) -> ok, changed: the 5 choices of his own kind's layout, whatever his place (a team set's passives)
+name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT"  # (hdl, layout as CHOICES, 5 ids; 0 = default) -> ok, changed: the 5 choices of that layout, whatever his place (a team set's passives)
 handler = "VRFW.passive_config_service.choices_put"
 needs = ["VRFW.PassiveSlotId"]
 

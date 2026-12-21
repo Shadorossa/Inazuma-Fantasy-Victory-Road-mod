@@ -296,7 +296,7 @@ if VRFW.list_rows_engine == nil then
     end
     out[E.COUNT_ARGUMENT] = #rows
     if #rows ~= count then
-      out[E.SIZE_ARGUMENT] = R.size_code(math.min(#rows, d.rows_shown or #rows))
+      out[E.SIZE_ARGUMENT] = R.size_code(#rows, d.kind)
     end
     local retail_focus = arguments[E.FOCUS_ARGUMENT]
     local focus_row = retail_focus
@@ -579,9 +579,8 @@ if VRFW.list_rows_engine == nil then
     -- the formation's team COMANDOS window (soccer_formation_menu_inc OpenSelectTeamMemberControlSubWindowCore)
     E.declare_sub_window(R.TEAM_COMMANDS, {
       callback = "CallbackCloseCondTeamCommandSubWin",
-      kind = 22,                        -- win05_11_sub_list_locator_15 (the list window)
+      kind = R.WINDOW_KIND.LIST_VIEW,
       rows = 6,
-      rows_shown = 6,
       list_locator = 118161610,         -- win05_11_sub_list_locator_15
       opener = "OpenSelectTeamMemberControlSubWindowCore",
       checkbox_rows = {

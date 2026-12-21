@@ -145,7 +145,9 @@ if VictoryRoadDeluxe.partner_locks == nil then
     if n.revoke == 0 or chosen ~= REVOKE_BUTTON then
       return
     end
-    local done = VRFW.host.command(n.revoke, n.base, n.base_set) == true
+    local done, drop = VRFW.host.command(n.revoke, n.base, n.base_set)
+    done = done == true
+    if done and VictoryRoadDeluxe.card_builds ~= nil then VictoryRoadDeluxe.card_builds.drop_extra(n.base, drop) end
     log("revoke", VRFW.ids.hex_text(n.base), "set", n.base_set, VRFW.ids.hex_text(card), "set", set, done and "done" or "REFUSED")
     if done then
       if on_undone ~= nil then on_undone() end

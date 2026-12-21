@@ -1,5 +1,7 @@
 type = "VRFW.Menu"
 
+# The bank's tab bars are VRFW.bank_tabs pagers (021_bank_tabs.lua). They get no L2 / R2 page keys: L2 / R2 are the
+# bank's own (list / formation, the plate pages) and every key of the bank is taken (docs/framework/tab-pages.md).
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
 layer = "cmn06_20_list_tab_item"
@@ -36,8 +38,8 @@ add_commands = [
 ]
 
 # The spirit list (soccer_summon_menu) pages the same tabs while a mod's view is open (VRFW.spirit_list_view): L1 / R1
-# walk them across the pages. Its bar keeps its 10 retail tab instances: a page is 10 tabs. The L2 / R2 page keys and
-# their prompts come from VRFW's automatic tab pages (every screen with a list tab bar, docs/framework/tab-pages.md).
+# walk them across the pages. Its bar keeps its 10 retail tab instances: a page is 10 tabs. L2 / R2 stay the list's
+# own (docs/framework/tab-pages.md).
 [[VRFW.MenuPatch]]
 menu = "soccer_summon_menu"
 remove_commands = [

@@ -10,6 +10,13 @@ type = "VRFW.Rule.Catalog"
 [VRFW.Rule.CatalogTiming]
 floor_s = 0.01
 
+# [offside]: the offside line every lever of a side reads is the game referee's (Match.OffsideMark 0x16E5D60: the other
+# side's second-last player on the pitch, keeper included, never behind the ball or the halfway line). A pass or a run of
+# a lever keeps margin_m metres short of that player, because the players still move while the kick starts; the last look
+# as the ball leaves (no pass to an offside teammate, OnsideChain) reads the line with no margin.
+[VRFW.Rule.CatalogOffside]
+margin_m = 0.5
+
 # ------------------------------------------------------------------------------------------------ property members
 
 [[VRFW.Rule.CatalogKnob]]
@@ -1747,6 +1754,12 @@ max = 60.0
 key_ranges = { with_tension = [0.0, 1.0] }
 hook = "chain_partner"
 summary = "at the side's shot (Ai.ShotDecision post, both paths, and ZoneAct's read of the zone's decision; never a set piece, a shot the game forces (a story script's ReserveSoccerForceSkill, every mode), a move the game never chains or a closed scene gate) it rates the shot alone and every zone list teammate Ai.ChainPartnerValid accepts: the ball = the carrier's shot (game shot power) + the teammate's chain kick (the shot request with a chained move record and the chain rate switch; his cheapest chain move that scores, else the strongest, within the tension left), minus the best affordable shot block of every other-side outfield player within `lane_m` (default 2) of the line to the goal, in turn; the other keeper's best affordable answer decides whether it scores. Best: with `with_tension` = 1 (off unless set) a chain with the teammate's own move (the tension covers it) before the shot alone and a plain chain kick; then a goal first (the cheapest), else the nearest to beating the keeper; ties: higher stamina, nearer the goal. the side's bad decision (`LevelError`) takes the second best. The partner (0 = no chain) replaces the game's; the chain kick is handed to the partner's PowerAware shot choice. Needs PowerAware. Log `match ai: team T chain partner: ...`"
+
+[[VRFW.Rule.CatalogTeam]]
+id = "OnsideChain"
+kind = "bool"
+hook = "chain_partner"
+summary = "the side never chains its shot to an offside teammate (owner 2026-12-18): at the same reads as `ChainPartner` (Ai.ShotDecision post, both paths, and ZoneAct's read of the zone's decision; the same game gates, a forced story shot keeps the script's partner) the partner must be onside as the shot leaves, by the side's offside line (`tactics::onside`: the other side's second-last player, never behind the ball or the halfway line; no line with the offside rule off). With `ChainPartner` an offside teammate is no option; without it an offside game partner gives way to the first onside teammate of the zone list Ai.ChainPartnerValid accepts, else the carrier shoots alone. Needs no PowerAware. Log `match ai: team T chain partner: ... is offside -> ...`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "TimeWaste"

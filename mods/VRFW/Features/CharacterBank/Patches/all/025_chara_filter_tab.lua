@@ -155,7 +155,7 @@ if VRFW.chara_filter_tab == nil then
     end
   end
 
-  --- Internal: Leaves in `params` only the rarity rows the tab can show (no row of a rarity used as another one), and «all» when no row stays ticked or every row the tab shows is ticked. Every listed rarity ticked is no rarity filter: a card saved at a rarity the game now uses as another one (a boxed card of the hidden bank) stays listed, and the bank's «Filtro» shows only what the player chose (owner 2026-11-23).
+  --- Internal: Leaves in `params` only the rarity rows the tab can show (no row of a rarity used as another one), and «all» when no row stays ticked or every row the tab shows is ticked. Every listed rarity ticked is no rarity filter: a card saved at a rarity the game now uses as another one stays listed, and the bank's «Filtro» shows only what the player chose (owner 2026-11-23).
   function CFT.listed_rarity_params(params)
     local now = CFT.rarity_tab()
     if type(params) ~= "table" or now == nil then

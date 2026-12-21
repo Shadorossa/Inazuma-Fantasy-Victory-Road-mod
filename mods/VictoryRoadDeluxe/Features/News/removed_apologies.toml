@@ -1,0 +1,20 @@
+type = "VRFW.Menu.NewsEntry"
+# The game's apology and compensation notices leave «Información» (owner 2026-12-19): they speak of the online
+# service's mistakes and the gifts sent for them, which mean nothing in this game.
+#
+# Where the list comes from: the four rows of post_notice_config (m_PostNoticeInfoList, v7.2.1) whose banner picture
+# is the game's apology banner `banner_img_sorry01` (banner_img_id -> m_PostNoticeBannerImgInfoList ->
+# m_PostNoticeBannerBgInfoList). No other notice uses that picture; the notice rows have no kind or category field.
+# Names: the `[Notice]` table of mods/VRFW/Framework/BuiltIn/catalogs/game_names.toml.
+
+[[remove]]
+id = "VR.Notice.Release_Date_Delay"         # «Disculpas: retraso del lanzamiento»
+
+[[remove]]
+id = "VR.Notice.Manager_Passives_Apology"   # «Disculpas por las pasivas de entrenador/gerente»
+
+[[remove]]
+id = "VR.Notice.Shop_Price_Compensation"    # «Compensación por cambios de precio»
+
+[[remove]]
+id = "VR.Notice.Ranking_Rewards_Fix"        # «Corrección ligada a recompensas de la Ronda principal»

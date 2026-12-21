@@ -87,6 +87,28 @@ rot = 171.8   # facing the player's captain at (0, -0.9): atan2(0.6, -4.18)
 clip = "VS画面ポーズ1L"
 pack = "p010"
 
+# «Partido libre» over the stadium (docs/framework/modes-hub.md §67, owner 2026-12-18): the camera flies over the team
+# photo, just above the heads, towards the far goal; the free-match list opens during the flight (config
+# modes_hub.pick_over_hub.soccer_vs_cpu_list_menu.open_seconds) and its grey fades in with it (cover_seconds).
+# eye_y is the height it passes the heads at (the standing row at z -1.45: about 1.75 m on the way); tune it here.
+[[VRFW.Menu.SceneShot]]
+scene = "modes_hub_stadium"
+id = "free_match"
+eye_x = 0.0
+eye_y = 2.3
+eye_z = -8.0
+target_x = 0.0
+target_y = 1.0
+target_z = -40.0
+fov = 42
+move_seconds = 0.7
+
+# the face-off with nobody in it: only the camera's move to `free_match` and back to the team photo
+[[VRFW.Menu.SceneDuel]]
+scene = "modes_hub_stadium"
+id = "free_match"
+shot = "free_match"
+
 [[VRFW.Menu.SceneRootMenu]]
 scene = "modes_hub_stadium"
 menu = "victoryroaddeluxe_modes_hub_menu"

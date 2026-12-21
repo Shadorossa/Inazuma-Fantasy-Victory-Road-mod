@@ -31,7 +31,7 @@ local rd = Memory.read
 
 local DECL = {}          -- number -> archetype
 local LIST = {}          -- archetypes in declaration order (the game's six, whose files only say what they do, are not here)
-local NUMBERS = nil       -- the declared numbers, ascending (CMND_VRFW_ARCHETYPE_LIST)
+local NUMBERS = nil       -- the listed numbers, ascending (CMND_VRFW_ARCHETYPE_LIST): a mode's own (pick_state) is not
 
 -- the declarations, read by their type wherever they sit
 local TYPE = "VRFW.Character.Archetype"
@@ -303,7 +303,8 @@ end
 -- the match part (below) gets the match sides' picks
 local MATCH = {}
 
-if #LIST > 0 or RULES then
+-- Always on, with or without a mod's archetype: the exec conditions 910 and 16 (archetype.toml) read the sides from here.
+do
   VRFW.on("hook:ArchBuildSelector", function(ev)
     local rdi = ev.regs and ev.regs.rdi
     PENDING = rdi and sel_key(rdi) or nil
@@ -436,7 +437,7 @@ end
 local PLACES = { "VRFW.archetype.team", "VRFW.archetype.second", "VRFW.archetype.third" }
 local RANKS = { "VRFW.archetype.rank", "VRFW.archetype.second_rank", "VRFW.archetype.third_rank" }
 
-local IN_TABLE = { [0] = {}, [1] = {} }   -- side -> its keys in the native table
+local IN_TABLE = { [0] = {}, [1] = {} }   -- side -> { table, key } of its entries in the native tables
 
 -- the bits of the whole number `n` as a f32
 local function float_bits(n)
@@ -452,16 +453,17 @@ local function publish(side)
     VRFW.state.set(key .. side, list[i] and list[i].number or (i == 1 and SIDE[side] and FREEDOM or nil))
     VRFW.state.set(RANKS[i] .. side, list[i] and list[i].rank or nil)
   end
-  -- the exec condition 910 (ArchIsTeamBuild) finds the side and the number
-  for _, key in ipairs(IN_TABLE[side]) do VRFW.native.table_set("Archetype.Team", key, nil) end
+  for _, entry in ipairs(IN_TABLE[side]) do VRFW.native.table_set(entry[1], entry[2], nil) end
   IN_TABLE[side] = {}
+  local function put(name, key, value)
+    table.insert(IN_TABLE[side], { name, key })
+    VRFW.native.table_set(name, key, value)
+  end
   for _, s in ipairs(list) do
-    -- (a condition holds its number as an integer or as a float)
-    for _, held in ipairs({ s.number, float_bits(s.number) }) do
-      local key = { side, held }
-      table.insert(IN_TABLE[side], key)
-      VRFW.native.table_set("Archetype.Team", key, 1)
-    end
+    -- the exec conditions 910 and 16 (ArchIsTeamBuild) find the side and the number, as an integer or as a float
+    for _, held in ipairs({ s.number, float_bits(s.number) }) do put("Archetype.Team", { side, held }, 1) end
+    -- the game's rank-scaled effects (rank_effects.toml) of a game archetype the side block does not hold
+    if s.number < N_GAME and not s.is_game_own then put("Archetype.Rank", { side, s.number }, s.rank) end
   end
   -- the readers of the rank (the passive engine's archetype blocks, the menus) work their answers out again
   VRFW.signal("VRFW.archetype.rank")
@@ -474,6 +476,14 @@ function Archetype.of(side, number)
     if s.number == number then return s end
   end
   return nil
+end
+
+-- With more than one, the lines of each give its part (game_archetypes.toml): the level effects the game wrote for its
+-- own first one into side block `block` are taken out. At the pick (the match preparation may set its level before it)
+-- and after each level the game sets (read_own).
+local function drop_game_effects(side, block)
+  local list = SIDE[side]
+  if block and list and #list > 1 and list[1].is_game_own then Memory.write("u32", block + F.archetype_effects, 0) end
 end
 
 MATCH.set_side = function(side, pick)
@@ -490,6 +500,7 @@ MATCH.set_side = function(side, pick)
     kick_off(list[i], side)
   end
   SIDE[side] = list
+  drop_game_effects(side, side_block(side))
   VRFW.signal("VRFW.archetype.pick")
   publish(side)
 end
@@ -552,8 +563,7 @@ local function read_own(side, block)
   local list = SIDE[side]
   if not block or not list or not list[1] or not list[1].is_game_own then return end
   set_game_rank(side, list[1], rd("u32", block + F.archetype_rank), "the game's charge")
-  -- with more than one, the lines of each give its part
-  if #list > 1 then Memory.write("u32", block + F.archetype_effects, 0) end
+  drop_game_effects(side, block)
 end
 
 -- `amount` (x 10000) of charge kind `kind` for every game archetype of side `side` that is counted here
@@ -696,7 +706,6 @@ function Archetype.match_info()
 end
 
 local function start()
-  if #LIST == 0 and not RULES then return false end
   local ok, e = pcall(load_tables)
   if not ok then warn("passive tables not readable: " .. tostring(e) .. " (no points)") end
   local names = {}
@@ -707,10 +716,14 @@ local function start()
   info(string.format("%d archetype(s): %s; pick hooks %s; %s", #LIST, table.concat(names, "; "),
     (VRFW.is_on("ArchBuildSelector") and VRFW.is_on("ArchBuildCounts")) and "on" or "OFF (not installed)",
     RULES and string.format("up to %d at once per team (%s), the captain's passives count x%g", RULES.most, RULES.mod, RULES.captain) or "one per team"))
-  return true
 end
 
-if start() then
+-- A shared empty list for loops over a missing one (read only; no new table per frame).
+local EMPTY = {}
+
+-- Always on: the sides are tracked in every match (the exec conditions 910 and 16 read them).
+do
+  start()
   VRFW.on("match:start", reset_match)
 
   VRFW.on("match:end", function()
@@ -743,32 +756,35 @@ if start() then
     VRFW.on("script:signal:VRFW.archetype.breach", function(ev)
       if ev.actor then breach(ev.actor.team) end
     end)
+  end
 
-    VRFW.on("frame:tick", function(ev)
-      if not (SIDE[0] and #SIDE[0] > 1) and not (SIDE[1] and #SIDE[1] > 1) then return end
-      local dt = Live.live_time_step(ev.match or {})
-      if dt <= 0 then return end
-      for side = 0, 1 do
-        for _, s in ipairs(SIDE[side] or {}) do
-          for _, clock in ipairs(s.rows and s.rows.clocks or {}) do
-            clock.at = clock.at + dt
-            if clock.at >= clock.seconds then
-              clock.at = 0
-              count_charge(side, s, clock.kind, math.floor(clock.seconds * 10000))
-            end
+  -- The charge clocks of the rank rules (sides with more than one staff member) for `dt` live seconds.
+  local function run_clocks(dt)
+    if not (SIDE[0] and #SIDE[0] > 1) and not (SIDE[1] and #SIDE[1] > 1) then return end
+    for side = 0, 1 do
+      for _, s in ipairs(SIDE[side] or EMPTY) do
+        for _, clock in ipairs(s.rows and s.rows.clocks or EMPTY) do
+          clock.at = clock.at + dt
+          if clock.at >= clock.seconds then
+            clock.at = 0
+            count_charge(side, s, clock.kind, math.floor(clock.seconds * 10000))
           end
         end
       end
-    end)
+    end
   end
 
+  local clocks = RULES and F
   local by_resource = {}
   for _, x in ipairs(LIST) do
     if x.charge_resource and not x.rank_state then by_resource[#by_resource + 1] = x end
   end
-  if #by_resource > 0 then
+  -- One frame subscriber for both jobs: the clocks and the charges from a resource, only on live frames.
+  if clocks or #by_resource > 0 then
     VRFW.on("frame:tick", function(ev)
-      if Live.live_time_step(ev.match or {}) <= 0 then return end
+      local dt = Live.live_time_step(ev.match)
+      if dt <= 0 then return end
+      if clocks then run_clocks(dt) end
       for side = 0, 1 do
         for _, x in ipairs(by_resource) do
           if Archetype.of(side, x.number) then charge_from_resource(side, x) end
@@ -921,11 +937,14 @@ function Archetype.CmdMost()
   return several() and RULES.most or 1
 end
 
--- CMND_VRFW_ARCHETYPE_LIST(i) -> the number of the i-th declared archetype (1-based, ascending numbers), -1 past the last
+-- CMND_VRFW_ARCHETYPE_LIST(i) -> the number of the i-th listed archetype (1-based, ascending numbers), -1 past the last.
+-- An archetype its mode picks itself (pick_state) is not listed: no team plays it by its players (archetype.md §6).
 function Archetype.CmdList(i)
   if not NUMBERS then
     NUMBERS = {}
-    for _, x in ipairs(LIST) do NUMBERS[#NUMBERS + 1] = x.number end
+    for _, x in ipairs(LIST) do
+      if not x.pick then NUMBERS[#NUMBERS + 1] = x.number end
+    end
     table.sort(NUMBERS)
   end
   return NUMBERS[math.floor(tonumber(i) or 0)] or -1

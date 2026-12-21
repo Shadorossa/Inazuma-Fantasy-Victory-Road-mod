@@ -13,8 +13,12 @@ moves = 1
 partner_needs_learned_move = true
 # The match gives no fusion to a base whose partner plays, with the set the pair locks, in his team (
 # another set of the partner in that team does not count; the framework's fusion check, docs/framework/extra-slot.md);
-# the skill board and the player page say why. Any card may be picked as the partner, in a team or not.
+# the skill board and the player page say why (a pair stored before the rule below stays and says so).
 partner_may_be_in_team = false
+# A new miximax may not take a partner set that plays in the active team (owner install 190): his set grid greys it
+# and a press says this sentence; his other sets stay free, and so does his card in the full bank.
+partner_set_in_team_pickable = false
+notice_partner_set_in_team = "VictoryRoadDeluxe.pair_refused_partner_set_in_team"
 
 # A miximax partner stays in the bank with the Mix badge while his base's Mix slot holds the miximax carrier.
 [VictoryRoadDeluxe.PartnerLock.miximax]

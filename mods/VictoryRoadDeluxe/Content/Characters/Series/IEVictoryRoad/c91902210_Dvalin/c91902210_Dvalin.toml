@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+# Dvalin of Advanced Epsilon (Epsilon Plus) in his Zanark Mix-Max form, a player of the Victory Road section beside the game's
+# Dvalin Mix-Max (c11250030), the way that one is the Mix-Max form of the normal Dvalin (owner 2026-12-20: «Mete a Dvalin plus
+# miximax de VRD nuevo como jugador en la sección de VRD junto al otro»; 2026-12-18 he was a hidden form only).
+# His Zanark Mix-Max (wmm_zanark_avalonic_dezarm_plus_Zanark_Avalonic_Dezarm_Plus/, folder of c11902210) turns Dvalin Plus into this card.
+# * base row: his own row c91902210, the rest the game's Victory Road Dvalin's (series, belong team, names, voice): the album
+#   and the bank list him in the Victory Road tab, by the same belong team as the other;
+# * model row: c11250030's, with his own head Model/c91902210 (folder of c11902210: c11250030's head renamed, its face atlas
+#   (_10) the owner's Advanced Epsilon face sheet) and the Advanced Epsilon expression (c11902210's facial_motion);
+# * card: a copy of the Advanced Epsilon card (forward, keeper second, stats, moves, passive, tags);
+# * face icon: the game's Victory Road Dvalin's (c11250030) until his own is made (MM «Generar retrato» saves it as
+#   Face/c91902210_l.g4tx in this folder; then drop `icon` below)
+[[add]]
+id = "Dezarm_Plus_Zanark"
+template = "VR.Character.Dvalin@Victory_Road"
+
+[add.base]
+row = "c91902210"
+
+[add.model]
+from = "c11250030"
+head = "_face/11_VICTORY/c91902210/c91902210.g4md"
+facial_motion = 0xA5C4B937  # c11902210's expression
+icon = "c11250030"
+
+[add.param]
+from = "VR.Character.Dvalin@IE2_2"
+
+# passive, tags: the Advanced Epsilon Dvalin's (the same person)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Dezarm_Plus_Zanark"
+passive = "VR.Character.Dvalin@IE2_2"
+tags = ["captain", "cosmic"]

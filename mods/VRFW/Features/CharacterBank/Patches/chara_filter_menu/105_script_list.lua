@@ -56,6 +56,9 @@ do
       local index = ...
       if command == SET_LIST_TAB and native_of ~= nil and type(index) == "number" then
         local native = native_of[index] or (index + left_out)
+        -- one line per tab change (an event, never per frame): which game tab the list is asked to show
+        VRFW.host.command(VRFW.commands.VRFW_LOG, "chara_filter_window", "chara_filter_menu",
+          string.format("list tab %d -> game tab %d (%d left out)", index, native, left_out))
         return VRFW.host.call_with_arg(menu_command, 2, native, command, ...)
       end
       return menu_command(command, ...)

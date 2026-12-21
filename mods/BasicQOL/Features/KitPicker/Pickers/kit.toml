@@ -59,7 +59,9 @@ object = "basicqol_kit_grid"
 resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"]
 # Y switches the focused row between the kit and its away twin, X between the kit and its variant; LB / RB step the tab
 # row over every tab, the game's series and then the mods' kit tabs (the graft's OnFunction, VRFW.equip_grid
-# tab_keys). L2 / R2 turn the bar's pages when it has more tabs than it holds: VRFW's automatic tab pages.
+# tab_keys). L2 / R2 turn the bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`:
+# the bar is a pager's).
+tab_pages = true
 add_commands = [
     { layer = "team06_01_uniform_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "BasicQOL.kit_away_switch" },
     { layer = "team06_01_uniform_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "BasicQOL.kit_variant_switch" },

@@ -1415,6 +1415,26 @@ at = 0x0
 expect = "B8 63 00 00 00"
 
 [[site]]
+name = "Chara.Validate.StatCaps"
+kind = "code"
+pattern = "41 8B 40 10 41 3B C4 41 8B 50 14 41 0F 4C C4 3D C2 01 00 00 0F 9E C0 41 3B D4 41 0F 4C D4 45 33 D2 81 FA C2 01 00 00 41 8B CA 0F 4E C8 41 8B C2 0F B6 D1 41 8B 48 18 41 3B CC 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 1C 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 20 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 24 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 0F 4E C2 0F B6 C8 41 8B 40 28 41 3B C4 41 0F 4C C4 3D C2 01 00 00 41 8B 40 2C 44 0F 4E D1 41 3B C4 41 0F 4C C4 3D C2 01 00 00"
+rva = 0xD855F9
+offset = 0x0
+count = 0x1
+expect = "41 8B 40 10 41 3B C4 41 8B 50 14 41 0F 4C C4 3D C2 01 00 00 0F 9E C0 41 3B D4 41 0F 4C D4 45 33 D2 81 FA C2 01 00 00 41 8B CA 0F 4E C8 41 8B C2 0F B6 D1 41 8B 48 18 41 3B CC 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 1C 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 20 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 41 8B 48 24 0F 4E C2 41 3B CC 0F B6 D0 41 8B C2 41 0F 4C CC 81 F9 C2 01 00 00 0F 4E C2 0F B6 C8 41 8B 40 28 41 3B C4 41 0F 4C C4 3D C2 01 00 00 41 8B 40 2C 44 0F 4E D1 41 3B C4 41 0F 4C C4 3D C2 01 00 00"
+doc = "Chara.Validate 0xD85500 (status, &illegal, fix): the eight `cmp r32, 0x1C2` of the base stats (CharaStatusParams.Base, [status+0x10]+0x10..+0x2C, each raised to 1 first); a stat above 450 flags the character illegal and a match copy plays Lv 1 (0x1634070). Raised to `[limits] stat_max` (docs/framework/overflow.md §6)"
+
+[[site]]
+name = "Chara.StatsLegal.StatCaps"
+kind = "code"
+pattern = "41 8B 40 10 41 3B C3 41 8B 50 14 41 0F 4C C3 3D C2 01 00 00 0F 9E C0 41 3B D3 41 0F 4C D3 45 33 D2 81 FA C2 01 00 00 41 8B CA 0F 4E C8 41 8B C2 0F B6 D1 41 8B 48 18 41 3B CB 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 1C 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 20 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 24 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B CA 0F 4E C2 41 8B 51 28 41 3B D3 44 0F B6 C0 41 0F 4C D3 81 FA C2 01 00 00 41 0F 4E C8 0F B6 D1 41 8B 49 2C 41 3B CB 41 0F 4C CB 81 F9 C2 01 00 00"
+rva = 0xE79AF3
+offset = 0x0
+count = 0x2
+expect = "41 8B 40 10 41 3B C3 41 8B 50 14 41 0F 4C C3 3D C2 01 00 00 0F 9E C0 41 3B D3 41 0F 4C D3 45 33 D2 81 FA C2 01 00 00 41 8B CA 0F 4E C8 41 8B C2 0F B6 D1 41 8B 48 18 41 3B CB 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 1C 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 20 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B 48 24 0F 4E C2 41 3B CB 0F B6 D0 41 8B C2 41 0F 4C CB 81 F9 C2 01 00 00 41 8B CA 0F 4E C2 41 8B 51 28 41 3B D3 44 0F B6 C0 41 0F 4C D3 81 FA C2 01 00 00 41 0F 4E C8 0F B6 D1 41 8B 49 2C 41 3B CB 41 0F 4C CB 81 F9 C2 01 00 00"
+doc = "the two copies (0xE79AC0, 0xE81D40: (status) -> stats legal, a pool-2 handle always) of Chara.Validate's base stat test: the eight `cmp r32, 0x1C2`. Raised with Chara.Validate.StatCaps (docs/framework/overflow.md §6)"
+
+[[site]]
 name = "Rules.BeanCap.ClampBeans"
 kind = "code"
 pattern = "8D 1C 5D EE FF FF FF EB ??"
@@ -1454,6 +1474,81 @@ offset = 0x21
 rva = 0xDA3D01
 steal = 0x7
 relocs = [{ at = 0x3, next = 0x7 }]
+
+# The eight retail effects that scale with the side's archetype rank ("For each Charge Rank up with <X> Team Build"): each
+# reads the main archetype's rank from the side block. Hooked so that an archetype in a second or third slot scales by its
+# own rank (docs/framework/archetype.md §4.4).
+[[site]]
+name = "Passive.RankScaleBreachSave"
+kind = "mid"
+pattern = "48 8B 05 44 67 C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 C0"
+offset = 0x1E
+rva = 0x158705B
+steal = 5
+doc = "FUN_141586fb0, effect 0xEE3A461: Team Save Rate per Breach rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleBreachWall"
+kind = "mid"
+pattern = "48 8B 05 C4 65 C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 C0"
+offset = 0x1E
+rva = 0x15871DB
+steal = 5
+doc = "FUN_141587130, effect 0x97EAF5DB: Team Castle Wall Pierce Rate per Breach rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleCounter"
+kind = "mid"
+pattern = "48 8B 05 58 69 C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 F6"
+offset = 0x1E
+rva = 0x1586E47
+steal = 5
+doc = "FUN_141586d90, effect 0x79E494F7: Team Focus AT & DF per Counter rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleBondScramble"
+kind = "mid"
+pattern = "48 8B 05 44 64 C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 C0"
+offset = 0x1E
+rva = 0x158735B
+steal = 5
+doc = "FUN_1415872b0, effect 0xE0EDC54D: Team Scramble AT & DF per Bond rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleBondLoss"
+kind = "mid"
+pattern = "48 8B 05 9C 6C C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 03 8B 78 7C 69 C7 10 27 00 00"
+offset = 0x1A
+rva = 0x1586AFF
+steal = 6
+doc = "FUN_141586a10, effect 0x9E5CB9F0: Team Bond Power Loss per Bond rank: edi = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleTension"
+kind = "mid"
+pattern = "48 8B 05 E4 6A C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 C0"
+offset = 0x1E
+rva = 0x1586CBB
+steal = 5
+doc = "FUN_141586c10, effect 0xE95B8966: Team Tension per Tension rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleRoughPlay"
+kind = "mid"
+pattern = "48 8B 05 B8 62 C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 F6"
+offset = 0x1E
+rva = 0x15874E7
+steal = 5
+doc = "FUN_141587430, effect 0x7E8950EE: Team Rough Attack AT & DF per Rough Play rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
+
+[[site]]
+name = "Passive.RankScaleJustice"
+kind = "mid"
+pattern = "48 8B 05 18 5F C8 00 48 8B 80 60 6A 00 00 48 83 C0 60 48 03 C2 74 05 8B 48 7C EB 02 33 C9 8B C1 0F 57 F6"
+offset = 0x1E
+rva = 0x1587887
+steal = 5
+doc = "FUN_1415877d0, effect 0x908731C2: Team AT & DF per Justice rank: ecx = the rank of side rdx / 0x1130's main archetype ([block + 0x7C]; 0 without a block), multiplied into the value"
 
 [[site]]
 name = "Party.LogicalToPhysical"

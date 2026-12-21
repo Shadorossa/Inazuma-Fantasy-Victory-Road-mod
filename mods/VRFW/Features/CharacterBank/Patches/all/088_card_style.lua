@@ -20,7 +20,6 @@ if VRFW.card_style == nil then
     skins = nil,                       -- the card skins' looks: { version, map = { [handle] = rarity }, at }; nil until read
     skin_depth = 0,                    -- > 0 while a plate of a card wearing a skin is filled: its retail look is drawn
     asked_look = nil,                  -- while VRFW.card_style.in_look runs: { look } (look false = the card's own look)
-    stored_depth = 0,                  -- > 0 while a card is drawn with the rarity it was given (VRFW.card_style.stored)
     frame_sprites = {},
     sprite_ids = {},
     animations = {},                   -- chara param id -> its animated frame { large = {ids}, small = {ids}, frames, frame_ms }
@@ -808,24 +807,8 @@ if VRFW.card_style == nil then
     return table.unpack(results, 2, results.n)
   end
 
-  --- Advanced: Runs fn(...) with every card style off, card commands included: a card is drawn with the rarity its
-  --- caller gives (a stored record's own rarity, as the hidden card box shows it); answers fn's results. Call only from
-  --- a menu callback.
-  function S.stored(fn, ...)
-    S.stored_depth, S.skin_depth = S.stored_depth + 1, S.skin_depth + 1
-    local results = table.pack(pcall(fn, ...))
-    S.stored_depth, S.skin_depth = S.stored_depth - 1, S.skin_depth - 1
-    if not results[1] then
-      error(results[2], 0)
-    end
-    return table.unpack(results, 2, results.n)
-  end
-
   -- The rarity argument that makes the engine draw the frame the layers give the card; nil = the retail frame.
   local function StyledRarityArgument(card, layer, coach, manager, hdl)
-    if S.stored_depth > 0 then
-      return nil
-    end
     -- A look is sent as its own rarity value: the engine takes the frame group AND the rarity frame effect from it
     -- (Fabled 8: frame group 10 and the effects ega1450a_1 / _3 hung on the card; 9, its frame minus one, draws
     -- frame group 10 with no effect: docs/framework/card-skins.md «Drawing»).

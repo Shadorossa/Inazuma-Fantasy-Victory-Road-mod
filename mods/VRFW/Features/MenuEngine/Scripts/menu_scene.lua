@@ -75,6 +75,7 @@ local run = {
   state = "idle", key = nil, since = 0, requested = 0,
   failed = nil,                     -- why the scene failed this session (nil = not failed)
   settle = 0, last = nil, calls = 0, switches = 0,
+  field_at = nil,                   -- when the field state ran its first frame of this load (nil = not yet)
   placed = 0,                       -- people served for this run
   covered = nil,                    -- the bright-fade object held black while the field settles
   entry_cover = nil,                -- { key, at }: the cover a main menu entry holds through its reset, until requested
@@ -811,10 +812,19 @@ local function start()
           (d.v.own_pose_table or "") ~= "" and table.concat(d.v.own_pose_columns or {}, "/") or "off"))
       end
     elseif d.entry == "MenuSceneDuel" and s then
-      s.duels = s.duels or {}
-      s.duels[d.v.id] = d.v
-      info(string.format("scene %s: face-off %s: (%.2f, %.2f) %s, shot %s", s.key, d.v.id, d.v.x, d.v.z, d.v.clip,
-        d.v.shot ~= "" and d.v.shot or "kept"))
+      local v = d.v
+      local placed = v.x ~= nil and v.z ~= nil and v.rot ~= nil and v.clip ~= nil and v.pack ~= nil
+      if not placed and (v.x ~= nil or v.z ~= nil or v.rot ~= nil or v.clip ~= nil or v.pack ~= nil) then
+        warn(string.format("%s: face-off %s: x, z, rot, clip and pack go together (all of them, or none for a face-off with nobody): left out",
+          d.where, v.id))
+      else
+        v.placed = placed
+        s.duels = s.duels or {}
+        s.duels[v.id] = v
+        info(string.format("scene %s: face-off %s: %s, shot %s", s.key, v.id,
+          placed and string.format("(%.2f, %.2f) %s", v.x, v.z, v.clip) or "nobody (the camera only)",
+          v.shot ~= "" and v.shot or "kept"))
+      end
     elseif d.entry == "MenuScenePhotoBank" then
       Photo.banks[d.v.skeleton] = d.v.bank
     elseif d.entry == "MenuSceneShot" and s then
@@ -1403,6 +1413,9 @@ local function on_field_frame(ev)
   run.calls = run.calls + 1
   local this, machine = ev.args[1], ev.args[2]
   local age = now() - run.since
+  -- timeout_seconds counts from the field state's first frame: before it the game is still loading the map's files (on
+  -- a busy PC that alone took 10 s, 2026-12-19, and the scene failed for the session on the field's very first frame)
+  if run.state == "loading" and run.field_at == nil then run.field_at = now() end
   local mgr = struct("ReserveManager", global("menu_scene_reserve_manager"))
   if run.state == "walking" then
     if not walking_frame(s, mgr, this) then return nil end
@@ -1419,8 +1432,9 @@ local function on_field_frame(ev)
   if status == nil or status == K.MAP_JUMP_PENDING or other_map or entered ~= 1 then
     if (run.settle or 0) >= 1 then state_news() end   -- the map is no longer up
     run.settle = 0
-    if age > s.timeout_ms then
-      back_to_title(string.format("the map %s was not up within %d ms (%s)", s.map, s.timeout_ms, seen))
+    if now() - run.field_at > s.timeout_ms then
+      back_to_title(string.format("the map %s was not up within %d ms of the field's first frame (%d ms after loading; %s)",
+        s.map, s.timeout_ms, math.floor(age), seen))
     end
     return nil
   end
@@ -3390,7 +3404,7 @@ spawn_radius_early = spawn_radius
 -- bright-fade object; the run's own cover takes over at loading), the last run's guests and actors dropped (the map is
 -- loaded again), its files served.
 local function begin_run(s)
-  run.key, run.requested, run.settle, run.last, run.calls = s.key, now(), 0, nil, 0
+  run.key, run.requested, run.settle, run.last, run.calls, run.field_at = s.key, now(), 0, nil, 0, nil
   if run.entry_cover then
     run.entry_cover = nil
     cover_hold()
@@ -3422,7 +3436,7 @@ VRFW.on("game:reset", function(ev)
   if run.state ~= "idle" then
     set_state("idle", "game reset")
   end
-  run.key, run.settle, run.last, run.calls = nil, 0, nil, 0
+  run.key, run.settle, run.last, run.calls, run.field_at = nil, 0, nil, 0, nil
   run.hand_over, run.away, run.map_id = false, false, nil
   run.hud_fix, run.people_check = nil, nil
   run.root_menu, run.root_pending = nil, nil   -- a root menu over the scene's map ends with it
@@ -3972,8 +3986,12 @@ function MenuScene.Duel(duel, person)
     warn(string.format("face-off %s: scene %s declares no such [[VRFW.Menu.SceneDuel]]", duel, s.key))
     return false, "no such face-off"
   end
-  local starts = not run.duel or run.duel.id ~= duel
   local who = tostring(person or "")
+  if who ~= "" and not d.placed then
+    warn(string.format("face-off %s: a person was asked (%s) but it declares no place for one", duel, who))
+    return false, "no place for a person"
+  end
+  local starts = not run.duel or run.duel.id ~= duel
   local changed = starts or run.duel.text ~= who
   run.duel = { id = duel, d = d, text = who, person = Duel.person(who) }
   if changed then
@@ -4692,17 +4710,23 @@ end
 
 -- CMND_VRFW_MENU_SCENE_HOSTS(menu) -> hosts, loads: hosts = a menu scene may be drawn under menu `menu`: the menu of a
 -- scene (its own, or one a main menu entry selected) or a root menu a scene declares ([[VRFW.Menu.SceneRootMenu]]);
--- loads = that scene comes at every open of the menu (false for a root menu declared only with `on_request`).
+-- loads = that scene comes at every open of the menu (false for a root menu declared only with `on_request`);
+-- bare = the menu is a declared root menu the game may open with no scene up (the way back after a match), so its scene
+-- is handed over to at its open; false for a scene's own menu (the main menu loads its scene itself, never by a
+-- hand-over) and for an `on_request` root menu.
 function MenuScene.Hosts(menu)
   menu = tostring(menu or "")
-  if by_menu[menu] or selected[menu] then return true, true end
-  local hosts = false
+  if by_menu[menu] or selected[menu] then return true, true, false end
+  local hosts, own, root = false, false, false
   for _, s in ipairs(scenes) do
     local rm = s.root_menus[menu]
-    if s.menu == menu or rm and not rm.on_request then return true, true end
+    if s.menu == menu then own = true end
+    if rm and not rm.on_request then root = true end
     hosts = hosts or rm ~= nil
   end
-  return hosts, false
+  if own then return true, true, false end
+  if root then return true, true, true end
+  return hosts, false, false
 end
 
 -- The game's map names by id (map_data m_MapInfoList): "%08X" of the map id -> map name. Kept between starts
@@ -4847,7 +4871,8 @@ end
 local ENTRY_STATES = { requested = true, options = true, entering = true, loading = true }
 
 -- The longest the run may stay in an entry state: the scene's timeout_seconds + stuck_margin_seconds, and in loading
--- also the wait once the map is up (settle_frames, or people_seconds with people).
+-- also the wait once the map is up (settle_frames, or people_seconds with people). In loading it counts again from the
+-- field state's first frame once that came (the map's files are loaded by then; timeout_seconds counts from it too).
 local function entry_limit_ms(s, state)
   local limit = s.timeout_ms + s.stuck_margin_ms
   if state == "loading" then
@@ -4863,7 +4888,8 @@ end
 local function leave_if_stuck(t)
   local s = scene()
   if not s or not ENTRY_STATES[run.state] then return end
-  local age, limit = math.floor(t - run.since), entry_limit_ms(s, run.state)
+  local from = run.state == "loading" and run.field_at or run.since
+  local age, limit = math.floor(t - from), entry_limit_ms(s, run.state)
   if age <= limit then return end
   cover_release(string.format("stuck at %s", run.state))
   back_to_title(string.format("uncovered after %d ms (limit %d ms: timeout_seconds + stuck_margin_seconds%s)",

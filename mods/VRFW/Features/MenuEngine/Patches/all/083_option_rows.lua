@@ -29,20 +29,20 @@ if VRFW.option_rows == nil then
   --- VRFW.option_rows.list(lang[, screen]): every row the Mods screen lists in text language `lang` (the game's
   --- language code), in the registry's order, or with `screen` only the rows whose `screens` name it: { key, kind,
   --- storage, label, fallback, get, set, help, help_fb, category, default, restart, parent, started_with, mod, original,
-  --- seq }. A row with an action (a button of the settings menu) is left out. Call only from OnInit, Step or another callback.
+  --- section (text id of the title the row is listed under inside its category, 0 = none), seq }. A row with an action (a button of the settings menu) is left out. Call only from OnInit, Step or another callback.
   function M.list(lang, screen)
     local C = VRFW.commands
     local out = {}
     for i = 1, Int(Call(C.VRFW_OPTION_ROWS, lang, screen)) do
       local k, kind, storage, label, fallback, get, set, _gated, _fixed, parent, help, help_fb, category, default, restart,
-        started_with, declared_by, action, original = Call(C.VRFW_OPTION_ROW, i, lang, screen)
+        started_with, declared_by, action, original, section = Call(C.VRFW_OPTION_ROW, i, lang, screen)
       if type(k) == "string" and not (type(action) == "string" and action ~= "") then
         out[#out + 1] = {key = k, kind = Str(kind), storage = Str(storage), label = Int(label), fallback = Str(fallback),
                          get = Int(get), set = Int(set), help = Int(help), help_fb = Str(help_fb), category = Int(category),
                          default = type(default) == "number" and default or nil, restart = restart == true,
                          parent = type(parent) == "string" and parent or nil,
                          started_with = type(started_with) == "number" and started_with or nil, mod = Str(declared_by),
-                         original = type(original) == "number" and original or nil, seq = i}
+                         original = type(original) == "number" and original or nil, section = Int(section), seq = i}
       end
     end
     return out
@@ -100,12 +100,14 @@ if VRFW.option_rows == nil then
 
   --- VRFW.option_rows.by_section(rows): copies of `rows` grouped by section: rows with no section first, then the
   --- shared sections in their declared order ([config.mods_screen.sections]), then any other section in the order its
-  --- first row is declared; inside a section the registry's order (a parent before its children). A copy has `place`
-  --- and `nested` (drawn as its parent's child: its parent comes before it in the same section). Call only from OnInit, Step or another callback.
+  --- first row is declared; inside a section the rows without a title (`section`) first, then each title in the order
+  --- its first row is declared, and under it the registry's order (a parent before its children). A copy has `place`
+  --- and `nested` (drawn as its parent's child: its parent comes before it under the same title of the same section).
+  --- Call only from OnInit, Step or another callback.
   function M.by_section(rows)
     local places = SectionPlaces()
     local other = places.count + 1
-    local out, first = {}, {}
+    local out, first, titled = {}, {}, {}
     for _, o in ipairs(rows) do
       local row = {}
       for k, v in pairs(o) do
@@ -116,6 +118,15 @@ if VRFW.option_rows == nil then
       if first[o.category] == nil or o.seq < first[o.category] then
         first[o.category] = o.seq
       end
+      local of = titled[o.category] or {}
+      titled[o.category] = of
+      if o.section ~= 0 and (of[o.section] == nil or o.seq < of[o.section]) then
+        of[o.section] = o.seq
+      end
+    end
+    -- where a row's title stands among the titles of its section (0: no title, listed first)
+    local function TitleAt(r)
+      return r.section == 0 and 0 or titled[r.category][r.section]
     end
     table.sort(out, function(a, b)
       if a.place ~= b.place then
@@ -124,12 +135,15 @@ if VRFW.option_rows == nil then
       if a.category ~= b.category then
         return first[a.category] < first[b.category]
       end
+      if a.section ~= b.section then
+        return TitleAt(a) < TitleAt(b)
+      end
       return a.seq < b.seq
     end)
-    local seen, category = {}, nil
+    local seen, category, section = {}, nil, nil
     for _, r in ipairs(out) do
-      if r.category ~= category then
-        seen, category = {}, r.category
+      if r.category ~= category or r.section ~= section then
+        seen, category, section = {}, r.category, r.section
       end
       r.nested = r.parent ~= nil and seen[r.parent] == true
       seen[r.key] = true

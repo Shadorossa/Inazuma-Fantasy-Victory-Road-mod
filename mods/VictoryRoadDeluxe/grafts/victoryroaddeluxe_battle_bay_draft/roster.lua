@@ -1,15 +1,15 @@
 --@lib vrfw_block_helpers.lua#Wrap
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_roster = {
-  FN_OPEN = @crc:victoryroaddeluxe_battle_bay_roster_open@ --[[the grid's mode switch key (Menus/battle_bay_draft.toml)]],
-  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@ --[[the anchor's mode switch key: closes the viewer]],
+  FN_OPEN = @crc:victoryroaddeluxe_battle_bay_roster_open@ --[[X on the grid (Menus/battle_bay_run_settings.toml)]],
+  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@ --[[X on the anchor: closes the viewer]],
   FN_PAGE_PREV = @crc:victoryroaddeluxe_battle_bay_roster_page_previous@,
   FN_PAGE_NEXT = @crc:victoryroaddeluxe_battle_bay_roster_page_next@,
   PLACE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATION_PLACE@,
   TXT_GUIDE = @crc:VictoryRoadDeluxe.battle_bay_roster@,
   TXT_HINT = @crc:VictoryRoadDeluxe.battle_bay_roster_hint@,
-  I_KEY = @crc:VictoryRoadDeluxe.battle_bay_mode_switch_glyph@ --[[the footer glyph of the mode switch key]],
-  K_KEY = @crc:CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH@,
+  I_KEY = VRFW.menu_keys.GLYPH_FUNC4 --[[the footer glyph of X (CMD_FUNC4): the game's «X Descripción» entry it takes]],
+  K_KEY = @crc:CMD_FUNC4@ --[[X: opens the viewer (the game's club description is taken out)]],
   GUIDE_LAYER = @crc:mainmenu01_06_base_button_guide_right@ --[[mainmenu01_06_base_button_guide_right: this menu's guide]],
   -- the formation screen's objects (content\menus\bb_draft.toml)
   L_BG = @crc:victoryroaddeluxe_battle_bay_roster_background@, L_FRAME = @crc:victoryroaddeluxe_battle_bay_roster_frame@, L_TITLE = @crc:victoryroaddeluxe_battle_bay_roster_title@,
@@ -21,7 +21,7 @@ VictoryRoadDeluxe.battle_bay_roster = {
   PICKER_BG = @crc:vs01_41_enjoy_team_select_background@ --[[vs01_41_enjoy_team_select_background: the looks go just above it]],
   -- Picker layers hidden while the viewer is up (restored as they were), besides the Draft's grid, locks and panel.
   PICKER_HIDE = {@crc:vs01_45_p1_enjoy_team_select_teamInfo@, @crc:vs01_44_enjoy_team_select_backbelt@ --[[vs01_44_..._backbelt]],
-                 @crc:vs01_45_enjoy_team_select_backbelt@ --[[vs01_45_..._backbelt]], @crc:vs01_48_enjoy_team_select_explanation_plate@ --[[vs01_48_..._explanation_plate]],
+                 @crc:vs01_45_enjoy_team_select_backbelt@ --[[vs01_45_..._backbelt]],
                  @crc:vs01_49_soccer_game_option_list_button@ --[[the settings button (run_settings.lua)]]},
   -- the menu camera of the character models
   CAM = @crc:MenuCamera@, CAM_GET = 1877348924, CAM_SET = 284729675, CAM_AGAIN = {30, 90},
@@ -1001,6 +1001,7 @@ if VRFW.footer_prompts ~= nil then
     text = VictoryRoadDeluxe.battle_bay_roster.TXT_GUIDE,
     icon = VictoryRoadDeluxe.battle_bay_roster.I_KEY,
     command = VictoryRoadDeluxe.battle_bay_roster.K_KEY,
+    replaces = VictoryRoadDeluxe.battle_bay_roster.I_KEY,
     order = 100,
     when = function()
       return VictoryRoadDeluxe.battle_bay_roster.guide_on == true and VictoryRoadDeluxe.battle_bay_roster.tile_ok == true

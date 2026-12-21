@@ -1,7 +1,7 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
 
-# team: his Inazuma Eleven Cross team, Royal Academy (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# team: his Inazuma Eleven Cross team, Royal Academy (Cross) (Series/IECross/IECross.toml [album]); his model wears that team's kit (VR.Kit.Royal): clothes u010201_10, shoes s010201_10
 # base_row.team_2: Royal Academy (the team_1 of c01000310)
 # base_row.team_3: the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
 [[add]]
@@ -9,6 +9,7 @@ id = "Axel_Blaze_3"
 template = "VR.Character.Axel_Blaze@IE1"
 
 [add.base]
+series = "VictoryRoadDeluxe.Series.IECross"
 team = "cross_royal_academy_belong_team"
 voice = "c01000100"
 id = "axel_blaze_3"
@@ -19,6 +20,8 @@ in_ie2 = 1
 in_ie3 = 0
 
 [add.model]
+clothes = "u010201_10"
+shoes = "s010201_10"
 colours = { id = "0x49D3E161", hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B", skin = "#E5A671" }
 
 [add.param]

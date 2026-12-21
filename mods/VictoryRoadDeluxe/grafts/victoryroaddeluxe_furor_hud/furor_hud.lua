@@ -23,7 +23,7 @@ VictoryRoadDeluxe.Furor.hud.FILL_FRAMES = 10                    -- frames after 
 VictoryRoadDeluxe.Furor.hud.PROMPT_INNER = 198
 VictoryRoadDeluxe.Furor.hud.PROMPT_SCALE = 0.66
 VictoryRoadDeluxe.Furor.hud.PROMPT_TRIES = 8                    -- placements until the glyph sits on its target, else it stays hidden
--- The start cost preview (Furor/gauge.toml [add.form] preview_*, start_cost_share, asked once per opening of the RB
+-- The start share preview (Furor/gauge.toml [add.form] preview_*, start_min_share, asked once per opening of the RB
 -- technique menu, whose open and close the Spirit HUD sends as this menu event): the grey twin of the fill windows.
 VictoryRoadDeluxe.Furor.hud.TECH_MENU_EVENT = "VictoryRoadDeluxe.technique_menu"
 -- The phase start banner: this text key on VRFW's match banner (VRFW.match_banner.show) in the red strip look of
@@ -38,28 +38,28 @@ do
   local gauge = @GAUGE@
   hud.STEPS = gauge.steps
   hud.ATLASES, hud.ATLAS_OF, hud.STRIPE_ATLAS, hud.SIZES = gauge.atlases, gauge.atlas_of, gauge.stripe_atlas, gauge.sizes
-  hud.CROP, hud.REACH, hud.RISE, hud.MAX_TO_CREST, hud.SPRITES = {}, {}, {}, {}, {}
+  -- a cut fill's layout units per picture px
+  hud.UNITS_PER_PX = gauge.sizes.box[1] / gauge.sizes.box_px[1]
+  hud.CLIP, hud.REACH, hud.RISE, hud.MAX_TO_CREST, hud.SPRITES = {}, {}, {}, {}, {}
+  hud.SPRITE_NAMES = {}                  -- sprite id -> name, for the error lines of VRFW.sprite_clip
   local names = gauge.sprites
   for side, g in pairs(gauge.side) do
     local function id(pattern, ...)
-      return VRFW.crc32(string.format(pattern, g.letter, ...))
+      local name = string.format(pattern, g.letter, ...)
+      local crc = VRFW.crc32(name)
+      hud.SPRITE_NAMES[crc] = name
+      return crc
     end
-    local crop, base, glow = {}, {}, {}
-    for k = 1, gauge.steps do
-      crop[k] = g.crop_first + (k - 1) * gauge.crop_step
-      base[k], glow[k] = id(names.base, k), id(names.glow, k)
-    end
-    local sprites = {max = id(names.max), trough = id(names.trough), spark = id(names.spark), base = base, glow = glow}
+    local sprites = {max = id(names.max), trough = id(names.trough), spark = id(names.spark), base = id(names.base),
+      glow = id(names.glow)}
     for look, frames in pairs(gauge.stripe_atlas) do
       sprites[look] = {}
       for frame = 1, #frames do
-        sprites[look][frame] = {}
-        for k = 1, gauge.steps do
-          sprites[look][frame][k] = VRFW.crc32(string.format(names.stripe, g.letter, look, frame, k))
-        end
+        sprites[look][frame] = id(names.stripe, look, frame)
       end
     end
-    hud.CROP[side], hud.REACH[side], hud.RISE[side], hud.MAX_TO_CREST[side], hud.SPRITES[side] = crop, g.reach, g.rise, g.max_to_crest, sprites
+    hud.CLIP[side] = {keep = g.keep, lead = g.lead}
+    hud.REACH[side], hud.RISE[side], hud.MAX_TO_CREST[side], hud.SPRITES[side] = g.reach, g.rise, g.max_to_crest, sprites
   end
   -- The Strikers sparkle of a full gauge: UNIT = layout units per sparkle unit.
   hud.UNIT, hud.MAX_MIDDLE = gauge.sparkle.unit, gauge.sparkle.middle
@@ -80,8 +80,10 @@ do
   end
 end
 
--- the scoreboard placement kit (VRFW.hud_quad, docs/framework/hud-quad.md)
+-- the scoreboard placement kit (VRFW.hud_quad, docs/framework/hud-quad.md) and the sprite cut (VRFW.sprite_clip,
+-- docs/framework/sprite-clip.md)
 @HUD_QUAD@
+@SPRITE_CLIP@
 
 -- one local for the whole block (the chunk's local budget is shared)
 local furor_hud = {
@@ -116,7 +118,7 @@ local furor_hud = {
   slots = nil,                                -- built on the first step: {layer, instance, side, kind, index}
   slot_of = nil,                              -- kind -> side -> index -> slot
   -- per slot
-  ready = {}, shown = {}, sprite = {}, placers = {},   -- placers: VRFW.hud_quad placers of the frame quads
+  ready = {}, shown = {}, sprite = {}, sprite_atlas = {}, placers = {},   -- placers: VRFW.hud_quad placers of the frame quads
   fill = {}, fill_logged = {},
   layers_version = nil,                       -- VRFW.host.layers.version() after the last step's own commands
   lit = {},
@@ -135,12 +137,16 @@ local furor_hud = {
   logged = {},
   init = {},                                  -- per layer: its instances hidden once after it opened
   why = nil,                                  -- the last reason the step stopped early (logged on a change)
-  -- The gauge's menu feed (VRFW's team_momentum.lua): per side (own, rival) share, phase, full; no numbers = no gauge.
+  -- The gauge's menu feed (VRFW's team_momentum.lua): per side (own, rival) share, phase, full, trend; no numbers = no
+  -- gauge.
   FEED = "VRFW.team_momentum." .. VictoryRoadDeluxe.Furor.hud.KEY,
-  FEED_FIELDS = 3,
+  FEED_FIELDS = 4,
   feed = {},                                  -- the last delivered numbers
   heard = false,                              -- a delivery came: the gauge is read from it, not asked
   listened = false,                           -- the feed subscription was asked (once per VM)
+  dirty = true,                               -- news since the last full step: a feed delivery, the technique menu, the glyph's layer
+  busy = true,                                -- the last full step left something running (an ease, stripes, a Max pulse, a fill, a placing)
+  glow = {[0] = false, [1] = false},          -- per side: its glow is wanted (a fill step is drawn): only its alpha pulses between full steps
 }
 
 local Hud = {}                    -- this graft's functions
@@ -203,6 +209,7 @@ function Hud.Feed(...)
     feed[i] = nil
   end
   furor_hud.heard = true
+  furor_hud.dirty = true
 end
 
 -- Subscribes this VM to the gauge feed once; until a delivery comes there is no gauge.
@@ -213,7 +220,8 @@ function Hud.ListenGauge()
   end
 end
 
--- The value of a side (0 own, 1 rival) from the last delivery of the gauge feed: ratio, phase on, full; nil = no gauge.
+-- The value of a side (0 own, 1 rival) from the last delivery of the gauge feed: ratio, phase on, full, trend (-1
+-- down, 1 up, 0 still in the feed's last step); nil = no gauge.
 function Hud.Value(side)
   if not furor_hud.listened then
     Hud.ListenGauge()
@@ -226,7 +234,7 @@ function Hud.Value(side)
   if ratio == nil then
     return nil
   end
-  return ratio, furor_hud.feed[at + 2] == 1, furor_hud.feed[at + 3] == 1
+  return ratio, furor_hud.feed[at + 2] == 1, furor_hud.feed[at + 3] == 1, furor_hud.feed[at + 4] or 0
 end
 
 -- A side's bar place from its locator (crest-side inset, middle height), read once from the scoreboard edge table;
@@ -362,6 +370,9 @@ function Hud.TextureReady()
     for _, path in ipairs(Hud.Atlases()) do
       VRFW.paint.texture(path, furor_hud.PAINT, function(path)
         Hud.Log("atlas in", path)
+        -- an atlas that came in (again) holds every rectangle whole: the next frame cuts and sets the sprites again
+        Hud.Clipper():forget(VRFW.crc32(path))
+        furor_hud.sprite = {}
       end)
     end
   end
@@ -373,16 +384,18 @@ function Hud.TextureReady()
   return true
 end
 
--- Every atlas the bars draw from: the generated ones and the cost preview's twin.
+-- Every atlas the bars draw from: the generated ones and the start share preview's twin.
 function Hud.Atlases()
   local hud = VictoryRoadDeluxe.Furor.hud
   hud.ALL_ATLASES = hud.ALL_ATLASES or {hud.COST_ATLAS, table.unpack(hud.ATLASES)}
   return hud.ALL_ATLASES
 end
 
--- swaps a slot's sprite (of the atlas `atlas`) only on a change
-function Hud.Sprite(slot, sprite, atlas)
-  if furor_hud.sprite[slot] ~= sprite then
+-- swaps a slot's sprite (of the atlas `atlas`) only on a change, or when `again` (its rectangle was cut anew: the
+-- mesh is built again from it)
+function Hud.Sprite(slot, sprite, atlas, again)
+  if again or furor_hud.sprite[slot] ~= sprite or furor_hud.sprite_atlas[slot] ~= atlas then
+    furor_hud.sprite_atlas[slot] = atlas
     local layer, i = Hud.Slot(slot)
     furor_hud.sprite[slot] = sprite
     VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, atlas, sprite, furor_hud.TEXTURE_SLOT, 0, i)
@@ -417,8 +430,8 @@ function Hud.Drawn(side, ratio)
   return drawn
 end
 
--- The crop step nearest to share `share` (0 = nothing drawn).
-function Hud.CropStep(share)
+-- The fill step nearest to share `share` (0 = nothing drawn); a fill is cut again only when its step changes.
+function Hud.FillStep(share)
   return math.min(VictoryRoadDeluxe.Furor.hud.STEPS, math.floor(share * VictoryRoadDeluxe.Furor.hud.STEPS + 0.5))
 end
 
@@ -427,9 +440,10 @@ function Hud.BlinkShown(preview)
   return math.floor((furor_hud.clock - preview.since) / (preview.blink_s / 2)) % 2 == 0
 end
 
--- The technique menu opened (1) or closed (0): the start cost preview is asked once, or dropped.
+-- The technique menu opened (1) or closed (0): the start share preview is asked once, or dropped.
 function Hud.TechMenu(open)
   furor_hud.preview = nil
+  furor_hud.dirty = true
   if open ~= 1 then
     return
   end
@@ -449,7 +463,7 @@ function Hud.Listen()
   end
   local ok, why = VRFW.menu_event.on(hud.TECH_MENU_EVENT, 0, hud.PREVIEW_OWNER, Hud.TechMenu)
   if not ok and why ~= VRFW.menu_event.LATER then
-    Hud.Log("technique menu event not heard: no start cost preview")
+    Hud.Log("technique menu event not heard: no start share preview")
   end
 end
 
@@ -468,7 +482,7 @@ function Hud.Pulse(u)
   return 1 - math.abs(2 * u - 1)
 end
 
-function Hud.Looks(side, ratio, phase, full)
+function Hud.Looks(side, ratio, phase, full, trend)
   local st = furor_hud.sides[side]
   local sprites = VictoryRoadDeluxe.Furor.hud.SPRITES[side]
   local atlas = VictoryRoadDeluxe.Furor.hud.ATLAS_ID_OF
@@ -482,6 +496,7 @@ function Hud.Looks(side, ratio, phase, full)
   looks[slot_of.trough[side][1]] = {sprite = sprites.trough, atlas = atlas.trough, width = sizes.box[1],
     height = sizes.box[2], inner = reach.box, rise = box_rise}
   local maxed = full and not phase and ratio >= 0.995
+  furor_hud.glow[side] = false
   if maxed then
     st.full_since = st.full_since or furor_hud.clock
   else
@@ -490,44 +505,51 @@ function Hud.Looks(side, ratio, phase, full)
   local delta = ratio - (st.last or ratio)
   st.last = ratio
   local share = maxed and 1 or ratio
-  -- the start cost preview of the own bar, in its shown half-period: the fill ends where a start would leave it and the
-  -- cost segment shows the paid part above it; a fill below the cost keeps its length and the segment shows the missing part
+  -- the start share preview of the own bar, in its shown half-period: a fill below the share a start needs keeps its
+  -- length and the segment shows the missing part up to that share (a start pays nothing: a fill that reaches it shows none)
   local cost = off
   local preview = furor_hud.preview
-  if side == 0 and preview ~= nil and not phase and Hud.BlinkShown(preview) then
-    local top = math.max(share, preview.share)
-    local k = Hud.CropStep(top)
+  if side == 0 and preview ~= nil and not phase and share < preview.share then
+    furor_hud.running = true
+  end
+  if side == 0 and preview ~= nil and not phase and share < preview.share and Hud.BlinkShown(preview) then
+    local k = Hud.FillStep(preview.share)
     if k >= 1 then
-      cost = {sprite = sprites.base[k], atlas = VictoryRoadDeluxe.Furor.hud.COST_ATLAS_ID, width = VictoryRoadDeluxe.Furor.hud.CROP[side][k],
+      cost = {sprite = sprites.base, atlas = VictoryRoadDeluxe.Furor.hud.COST_ATLAS_ID, clip = k / VictoryRoadDeluxe.Furor.hud.STEPS,
         height = sizes.box[2], inner = reach.box, rise = box_rise, rgb = preview.rgb}
-    end
-    if share >= preview.share then
-      share = share - preview.share
     end
   end
   looks[slot_of.cost[side][1]] = cost
-  -- the nearest crop step; every fill-type piece is drawn at its crop's own width in the trough's box (never stretched)
-  local step = Hud.CropStep(share)
+  -- the nearest fill step; every fill-type piece is its one sprite cut to that step and drawn at the cut's own width in
+  -- the trough's box (never stretched; the width comes with the cut, Hud.Clip)
+  local step = Hud.FillStep(share)
   local base, glow, stripes = off, off, off
   if step >= 1 then
-    local width, height = VictoryRoadDeluxe.Furor.hud.CROP[side][step], sizes.box[2]
-    base = {sprite = sprites.base[step], atlas = atlas.base, width = width, height = height, inner = reach.box,
+    local clip, height = step / VictoryRoadDeluxe.Furor.hud.STEPS, sizes.box[2]
+    base = {sprite = sprites.base, atlas = atlas.base, clip = clip, height = height, inner = reach.box,
       rise = box_rise}
+    furor_hud.glow[side] = true
     local pulse = VictoryRoadDeluxe.Furor.hud.GLOW_ALPHA * Hud.Pulse((frame % VictoryRoadDeluxe.Furor.hud.PULSE_FRAMES) / VictoryRoadDeluxe.Furor.hud.PULSE_FRAMES)
     if pulse > 0.004 then
-      glow = {sprite = sprites.glow[step], atlas = atlas.glow, width = width, height = height, inner = reach.box,
+      glow = {sprite = sprites.glow, atlas = atlas.glow, clip = clip, height = height, inner = reach.box,
         rise = box_rise, alpha = pulse}
     end
+    -- the stripes follow the feed's trend: it holds through a slow fill or drain (the open play fill, an awakening's
+    -- drain) whose drawn share moves less than a feed step between deliveries, so they run as steadily as in the phase;
+    -- the drawn share's own change covers the ease after a jump (a goal's gain) once the trend is back to 0
     local look = nil
-    if not maxed and delta > 1e-6 then
-      look = "up"
-    elseif not maxed and delta < -1e-6 then
-      look = "down"
+    if not maxed then
+      if trend < 0 or (trend == 0 and delta < -1e-6) then
+        look = "down"
+      elseif trend > 0 or (trend == 0 and delta > 1e-6) then
+        look = "up"
+      end
     end
     if look ~= nil then
+      furor_hud.running = true
       local frames = sprites[look]
       local f = math.floor(frame / VictoryRoadDeluxe.Furor.hud.STRIPE_FRAMES) % #frames + 1
-      stripes = {sprite = frames[f][step], atlas = VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS_ID[look][f], width = width,
+      stripes = {sprite = frames[f], atlas = VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS_ID[look][f], clip = clip,
         height = height, inner = reach.box, rise = box_rise, alpha = VictoryRoadDeluxe.Furor.hud.STRIPE_ALPHA}
     end
   end
@@ -539,6 +561,7 @@ function Hud.Looks(side, ratio, phase, full)
     looks[slot_of.spark[side][k]] = off
   end
   if maxed then
+    furor_hud.running = true
     local g = ((furor_hud.clock - st.full_since) * VictoryRoadDeluxe.Furor.hud.FPS) % VictoryRoadDeluxe.Furor.hud.PULSE_FRAMES
     looks[slot_of.max[side][1]] = {sprite = sprites.max, atlas = atlas.max, width = sizes.max[1], height = sizes.max[2],
       inner = reach.max, rise = VictoryRoadDeluxe.Furor.hud.RISE[side].max, alpha = Hud.Pulse(g / VictoryRoadDeluxe.Furor.hud.PULSE_FRAMES)}
@@ -573,6 +596,28 @@ function Hud.HideAll()
     end
   end
   Hud.PromptHide()
+  -- hidden gauges put their sprites back whole (nothing to do once they are)
+  Hud.Clipper():restore_all()
+end
+
+-- The gauges' cuts (a VRFW.sprite_clip clipper of their own), made on first use.
+function Hud.Clipper()
+  furor_hud.clip = furor_hud.clip or VRFW.sprite_clip.new()
+  return furor_hud.clip
+end
+
+-- Cuts a fill-type look's sprite to its step (look.clip) and gives the look the cut's width; true when the sprite's
+-- rectangle changed, nil when it cannot be cut (the reason is in loader.log: the slot keeps its last look).
+function Hud.Clip(side, look)
+  local hud = VictoryRoadDeluxe.Furor.hud
+  local how = hud.CLIP[side]
+  local _, changed, px = Hud.Clipper():set(look.atlas, look.sprite, look.clip,
+    {keep = how.keep, lead = how.lead, name = hud.SPRITE_NAMES[look.sprite]})
+  if px == nil then
+    return nil
+  end
+  look.width = px * hud.UNITS_PER_PX
+  return changed
 end
 
 -- Runs when the glyph's layer opened (the game's call, with the scoreboard).
@@ -589,6 +634,7 @@ function Hud.PromptOpened()
   VRFW.host.menu_command(furor_hud.SET_SCALE, P.LAYER, VictoryRoadDeluxe.Furor.hud.PROMPT_SCALE, VictoryRoadDeluxe.Furor.hud.PROMPT_SCALE, 1, 0)
   VRFW.host.menu_command(furor_hud.SET_POS, P.LAYER, 0, 0, 0, 0)
   furor_hud.prompt = {open = true, px = 0, py = 0, wait = VRFW.hud_quad.SETTLE, tries = 0}
+  furor_hud.dirty = true
 end
 
 function Hud.PromptHide()
@@ -603,7 +649,7 @@ end
 function Hud.Prompt()
   local p = furor_hud.prompt
   if not p.open then
-    return
+    return false
   end
   local trough = furor_hud.slot_of.trough[0][1]
   local placer = furor_hud.placers[trough]
@@ -615,7 +661,7 @@ function Hud.Prompt()
   end
   if not furor_hud.shown[trough] or not map or bar_middle == nil then
     Hud.PromptHide()
-    return
+    return false
   end
   local x = own_x + VictoryRoadDeluxe.Furor.hud.PROMPT_INNER * board_x
   local y = own_y + bar_middle * board_x * map.unit_y / map.unit_x
@@ -624,32 +670,65 @@ function Hud.Prompt()
       p.shown = true
       VRFW.host.menu_command(furor_hud.LAYER_VISIBLE, furor_hud.PROMPT.LAYER, 0, true)
     end
-    return
+    return false
   end
   if p.settled then
     p.settled, p.tries = false, 0
   end
   if p.wait > 0 then
     p.wait = p.wait - 1
-    return
+    return true
   end
   local at_x, at_y = VRFW.hud_quad.global(furor_hud.PROMPT.LAYER, 0, furor_hud.PROMPT.ORIGIN_NODE)
   if at_x == nil or p.tries >= VictoryRoadDeluxe.Furor.hud.PROMPT_TRIES then
     Hud.PromptHide()
-    return
+    return false
   end
   local error_x, error_y = x - at_x, y - at_y
   if math.abs(error_x) <= 0.5 and math.abs(error_y) <= 0.5 then
     p.settled, p.x, p.y = true, x, y
-    return
+    return true
   end
   p.tries = p.tries + 1
   p.px, p.py = p.px + error_x / map.unit_x, p.py + error_y / map.unit_y
   p.wait = VRFW.hud_quad.SETTLE
   VRFW.host.menu_command(furor_hud.SET_POS, furor_hud.PROMPT.LAYER, p.px, p.py, 0, 0)
+  return true
+end
+
+-- Between two full steps only the glow's alpha pulse runs (CMND_SET_PRIM_ALPHA on each side that draws a glow);
+-- true when it did all there was to do, false when the full step must run (a glow whose quad is not shown yet).
+function Hud.PulseOnly()
+  local hud = VictoryRoadDeluxe.Furor.hud
+  for side = 0, 1 do
+    if furor_hud.glow[side] then
+      local slot = furor_hud.slot_of.glow[side][1]
+      if not furor_hud.shown[slot] then
+        return false
+      end
+      local pulse = hud.GLOW_ALPHA * Hud.Pulse(((furor_hud.clock * hud.FPS) % hud.PULSE_FRAMES) / hud.PULSE_FRAMES)
+      Hud.Lit(slot, pulse > 0.004)
+      if pulse > 0.004 then
+        Hud.Alpha(slot, pulse)
+      end
+    end
+  end
+  return true
 end
 
 function Hud.Step()
+  local version = VRFW.host.layers.version()
+  if not furor_hud.dirty and not furor_hud.busy and version ~= nil and version == furor_hud.layers_version then
+    -- a quiet frame: nothing arrived, nothing runs; only a drawn glow keeps pulsing (its alpha, nothing else)
+    if furor_hud.slots == nil or not (furor_hud.glow[0] or furor_hud.glow[1]) then
+      return
+    end
+    Hud.Clock()
+    if Hud.PulseOnly() then
+      return
+    end
+  end
+  furor_hud.dirty, furor_hud.busy, furor_hud.running = false, true, false
   if VRFW.host.layers.open(furor_hud.KEEPER_BARS, 0) ~= true then
     Hud.Why("keeper bar layer closed")
     Hud.HideAll()
@@ -663,12 +742,15 @@ function Hud.Step()
   Hud.Clock()
   local looks = {}
   local any = false
+  local moving = false
   for side = 0, 1 do
-    local ratio, phase, full = Hud.Value(side)
+    local ratio, phase, full, trend = Hud.Value(side)
     if ratio ~= nil then
       any = true
       Hud.PhaseBanner(side, phase)
-      for slot, look in pairs(Hud.Looks(side, Hud.Drawn(side, ratio), phase, full)) do
+      local drawn = Hud.Drawn(side, ratio)
+      moving = moving or drawn ~= ratio
+      for slot, look in pairs(Hud.Looks(side, drawn, phase, full, trend)) do
         looks[slot] = look
       end
     end
@@ -677,11 +759,14 @@ function Hud.Step()
     Hud.Why("no gauge answer (no match / module off)")
     furor_hud.drawn = {}
     furor_hud.sides = {[0] = {}, [1] = {}}
+    furor_hud.glow = {[0] = false, [1] = false}
     Hud.HideAll()
+    furor_hud.busy = false          -- idle until the feed brings a gauge
     return
   end
   for index, layer in ipairs(furor_hud.LAYERS) do
     if VRFW.host.layers.open(layer.id) ~= true then
+      Hud.Clipper():restore_all()
       for slot = layer.first, layer.last do
         furor_hud.ready[slot], furor_hud.shown[slot], furor_hud.sprite[slot] = false, false, nil
         furor_hud.placers[slot] = nil
@@ -722,6 +807,7 @@ function Hud.Step()
     return
   end
   Hud.Why("drawing")
+  local working = moving or furor_hud.running
   for slot = 1, #furor_hud.slots do
     local look = looks[slot]
     if look == nil then
@@ -731,13 +817,24 @@ function Hud.Step()
         Hud.Prepare(slot)
       end
       if look.off then
-        Hud.Probe(slot)                  -- measured ahead, so it draws on its first frame
+        working = Hud.Probe(slot) ~= true or working     -- measured ahead, so it draws on its first frame
         if furor_hud.shown[slot] then
           Hud.Lit(slot, false)
         end
       else
-        Hud.Sprite(slot, look.sprite, look.atlas)
-        if Hud.Probe(slot) and Hud.Place(slot, look) then
+        local again = false
+        if look.clip ~= nil then
+          local _, _, side = Hud.Slot(slot)
+          again = Hud.Clip(side, look)
+        end
+        if again ~= nil then
+          Hud.Sprite(slot, look.sprite, look.atlas, again)
+        end
+        local placed = again ~= nil and Hud.Probe(slot) and Hud.Place(slot, look)
+        if not placed then
+          working = true
+        end
+        if placed then
           if not furor_hud.shown[slot] then
             local layer, i = Hud.Slot(slot)
             furor_hud.shown[slot] = true
@@ -753,6 +850,7 @@ function Hud.Step()
           furor_hud.fill[slot] = frames + 1
           if frames < VictoryRoadDeluxe.Furor.hud.FILL_FRAMES then
             Hud.Fill(slot)
+            working = true
           end
           Hud.Lit(slot, true)
           if look.alpha ~= nil then
@@ -765,14 +863,13 @@ function Hud.Step()
       end
     end
   end
-  Hud.Prompt()
+  working = Hud.Prompt() or working
+  furor_hud.busy = working
   furor_hud.layers_version = VRFW.host.layers.version()
 end
 
 -- Runs every frame of the match HUD.
--- frame-calls: loop left: the gauges change every frame of a match (fill, stripes, sparks), read and drawn here; the
--- glow's and Max's alpha pulse ride on it through CMND_SET_PRIM_ALPHA, whose prim lookup is the
--- CMenuCreatePrimitiveComponent getter 0xAE7B0 (no unique pattern), so VRFW.layer_pulse cannot take them
+-- frame-calls: a quiet frame returns on the kept layer version, the dirty flag the gauge feed (and the technique menu, the glyph's layer) sets and the busy flag a full step leaves (an ease, stripes, a Max pulse with its sparks, a start share blink, a fill, a placing, the glyph moving); only those run the full step (read, looks, slots). A drawn glow's alpha pulse is the only per-frame work left between them (Hud.PulseOnly: the frame clock and one CMND_SET_PRIM_ALPHA a side, sent only on a change): its prim lookup is the CMenuCreatePrimitiveComponent getter 0xAE7B0 (no unique pattern), so VRFW.layer_pulse cannot take it; with no fill and no gauge nothing runs
 @HUD_FRAME@
 VRFW.hud_frame.on(function() Hud.Step() end)
 -- The glyph's layer opens with the scoreboard.

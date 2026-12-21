@@ -184,6 +184,18 @@ add_layer = { name = "victoryroaddeluxe_own_passive_card_level_tile", object = "
 menu = "personal_plate_menu"
 add_layer = { name = "victoryroaddeluxe_own_passive_card_level_text", object = "victoryroaddeluxe_own_passive_card_value", count = 25, after = "victoryroaddeluxe_own_passive_card_level_tile", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_own_passive_card_level_tile" }] }
 
+# The trait cards on the card's top edge (the graft's Patches/all/101_player_page_part_own_passive_traits.lua): each card's wedge and body and its trait icon as tiles (the level tiles' object again, 3 per card: 3 cards = 9
+# instances) and each trait's name as a value line cell (3
+# instances), placed in the page's frame over the window. The graft reads the counts from the layers: a player with more
+# traits shows the first ones.
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_own_passive_card_trait_tile", object = "victoryroaddeluxe_own_passive_card_level_tile", count = 9, after = "victoryroaddeluxe_own_passive_card_level_text", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_own_passive_card_level_text" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_own_passive_card_trait_text", object = "victoryroaddeluxe_own_passive_card_value", count = 3, after = "victoryroaddeluxe_own_passive_card_trait_tile", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_own_passive_card_trait_tile" }] }
+
 # The atlases the card draws from: its own (bands, card faces, rim, masks), the team buff icons, the common icons (the
 # element icon), the window's own atlas and the series icons.
 [[VRFW.MenuPatch]]

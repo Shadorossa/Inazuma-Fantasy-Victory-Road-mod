@@ -106,10 +106,15 @@ body = 10
 # user plates (layer `item`, one instance per user, attached to the 10 locators of `rows` x `columns` of team00_30
 # page04; the retail page shows `retail_rows` rows of 2 inside the scissor) go into one column `pitch` px apart, every
 # locator `columns[1]`'s x; the scissor (`scissor.node`, retail box) as tall as the rows shown and `scissor.width`
-# wide; the scroll bar and its key (`hide`, `hide_texts`, outside the panel) hidden. The card grows upward by the rows
-# past `retail_rows` (at most `max_rows`: the card's top stays under the miximax «Supertécnica» box, which ends at
-# screen y 388; a 10th user stays in the game's own scroll, TEMP log). Users: the game's list command `command` (the
-# retail aura fill's, crc of an unnamed command; answers ok, the users table).
+# wide; the scroll bar and its key (`hide`, `hide_texts`, outside the panel) hidden. The retail list starts at its row
+# `view_start` (the first `view_start` rows are the scroll's hidden buffer over the scissor, as in the game's other
+# lists): the game puts the first user on the first locator of that row, so the column starts there, right under the
+# title row, not `view_start` x columns slots higher (owner 2026-12-20: «la lista empieza muy abajo»). The card plate
+# starts `plate_top` px over the card's centre (the page's title row is at 47, 10 higher than the other pages': plate_top
+# keeps the same 23 px over it, owner 2026-12-20: «el título queda pegado al borde»). The card grows upward by the rows
+# past `retail_rows` (at most `max_rows` = the locators after the hidden row: the card's top stays under the miximax
+# «Supertécnica» box, which ends at screen y 388; a 9th user stays in the game's own scroll, TEMP log). Users: the
+# game's list command `command` (the retail aura fill's, crc of an unnamed command; answers ok, the users table).
 [card.users]
 card = "team00_30_aura_mixi_max_detail_info"
 item = "team00_30_p2_armed_chara_list_item"
@@ -118,7 +123,9 @@ rows = ["_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list0
 columns = [["_01", 0], ["_02", 413]]
 pitch = 50
 retail_rows = 3
-max_rows = 9
+view_start = 1
+max_rows = 8
+plate_top = 70
 scissor = { node = "_scissor_list01", box = [-440, 10, 880, 150], width = 536 }
 hide = ["_pos_scr_base01"]
 hide_texts = ["_text_scr_btn01"]

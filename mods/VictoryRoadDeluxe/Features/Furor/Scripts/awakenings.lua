@@ -1,6 +1,6 @@
 -- vrfw: read_order = "Furor", if_option = "furor"
 -- Furor > the awakenings on the furor gauge: each running awakening drains its team's gauge at a share of the phase's drain,
--- the team's furor phase ends the awakenings of that team, and a save by a keeper who runs the save awakening adds furor (match-resource.md §7c; the start gate and cost are data in
+-- the team's furor phase ends the awakenings of that team, and a save by a keeper who runs the save awakening adds furor (match-resource.md §7c; the start gate is data in
 -- gauge.toml [add.form], the refusal during the phase is Furor/awakenings.toml; the awakenings' own effects hold with Furor
 -- on or off: Awakening/awakening_effects.toml).
 

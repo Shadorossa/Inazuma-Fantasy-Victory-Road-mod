@@ -46,9 +46,8 @@ if BasicQOL.deluxe_badge == nil then
       for _, mesh in ipairs(D.MESHES) do
         VRFW.host.menu_command(C.SET_MESH_VISIBLE, D.LAYER, mesh, false, i)
       end
-      if not owned then
-        VRFW.host.menu_command(C.SET_LAYER_VISIBLE, D.LAYER, i, false)
-      end
+      -- the edition's picture is never shown (owner 2026-12-19: no Deluxe Edition logo in the main menu)
+      VRFW.host.menu_command(C.SET_LAYER_VISIBLE, D.LAYER, i, false)
     end
     -- one line per screen and per change of the badge's instance count
     if D.said ~= n then

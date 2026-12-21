@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus F: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_44"
 text = {
-  en = "South Cirrus (Past) F",
-  es = "South Cirrus (pasado) F",
-  fr = "Nagumohara (passé) F",
-  de = "South Cirrus (früher) F",
-  it = "South Cirrus (passato) F",
-  pt = "Nagumohara (passado) F",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｆ",
-  zh_hans = "过去的南云原F",
-  zh_hant = "過去的南雲原F",
+  en = "Dominic Rockwell",
+  es = "Dominic Rockwell",
+  fr = "Dominic Rockwell",
+  de = "Dominic Rockwell",
+  it = "Dominic Rockwell",
+  pt = "Dominic Rockwell",
+  ja = "[石丸/いしまる] [大悟/だいご]",
+  zh_hans = "石丸 大悟",
+  zh_hant = "石丸 大悟",
 }
 
 # South Cirrus Past F: own stats and own passive Southern Bulwark (owner 2026-12-03): with a mountain teammate: his catch power +6 %
@@ -61,6 +65,9 @@ tags = ["wall", "veteran"]
 [edit.param]
 stats = { kick = 246, control = 197, technique = 192, pressure = 224, physical = 258, intelligence = 216, agility = 249, stamina = 192 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Sliding_Goal" = 5, "VR.Technique.Wood_Chopper" = 18, "VR.Technique.Toughness_Block" = 32 }
 
 [edit.passive]
 name = {

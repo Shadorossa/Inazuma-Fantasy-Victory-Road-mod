@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+
+# Inazuma Eleven Cross card 1176 «吹雪 士郎 / 雪原のプリンス（クリスマス）» (event «ダブルサンタの挑戦状»): his Cross
+# Christmas head c90000340 (Santa hat) in the Christmas 2026 kit (Items/Kits/IECross/Christmas_2026); his voice is his
+# template's bank (Shawn Froste's own voice).
+# base_row.team_2: Alpine (his team of origin)
+# base_row.team_3: the template's team_2
+[[add]]
+id = "Shawn_Froste_Christmas"
+template = "VR.Character.Shawn_Froste@IE2_3"
+
+[add.base]
+series = "VictoryRoadDeluxe.Series.IECross"
+team = "cross_belong_team"
+team_2 = "VR.BelongTeam.Alpine"
+team_3 = "the_template_s_team_2"
+
+[add.model]
+id = "c90000340_model"
+from = "c02023380"
+order = 104
+clothes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+shoes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+head = "_face/90_CROSS/c90000340/c90000340.g4md"
+colours = { id = "0x5FA89BD3", hair = "#9F97C7", face = "#FAD3C4", iris = "#5C7472", skin = "#FAD3C4" }
+
+[add.param]
+id = "shawn_froste_christmas_card"
+from = "VR.Character.Shawn_Froste@IE2_3"
+element = "wind"
+position = "fw"
+sub_position = "mf"
+growth_pattern = "specialist"
+moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+# His template's moves with the Christmas versions of the Cross card.
+[add.skills]
+techniques = {
+  "VR.Technique.Land_Of_Ice" = 1,
+  "VictoryRoadDeluxe.Technique.Eternal_Blizzard_Christmas" = 1,
+  "VR.Technique.Legendary_Wolf" = 1,
+  "VictoryRoadDeluxe.Technique.White_Double_Impact_Christmas" = 30,
+  "VR.Technique.Snow_Angel" = 38,
+}
+
+# His own Cross Christmas gacha intro (Characters/Celebrations/Christmas_Frost).
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Christmas_Frost"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Christmas_Frost"
+
+# Shawn Froste (Christmas): Snowfield Prince — in the opponent's half: his move speed +6 %
+# cards.stats: own stats: Shawn Froste's VRD stats (c02023380, total 1813) with the look's flavour: +8 technique, +8 agility, -8 pressure, -8 physical (the snowfield prince)
+# archetype tags: Shawn Froste's (the same person)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Shawn_Froste_Christmas"
+tags = ["brain", "captain"]
+
+[edit.param]
+stats = { kick = 315, control = 242, technique = 267, pressure = 239, physical = 153, intelligence = 252, agility = 161, stamina = 184 }
+rank = 0
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+name = {
+  en = "Snowfield Prince",
+  es = "Príncipe de la nieve",
+  fr = "Prince des neiges",
+  de = "Prinz des Schneefelds",
+  it = "Principe delle nevi",
+  pt = "Príncipe da neve",
+  ja = "雪原のプリンス",
+  zh_hans = "雪原王子",
+  zh_hant = "雪原王子",
+}
+effects = { move_speed = "+6%", if = { zone = "rival_half" } }

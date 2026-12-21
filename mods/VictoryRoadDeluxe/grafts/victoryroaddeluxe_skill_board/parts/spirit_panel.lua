@@ -18,30 +18,6 @@ do
     return param, character, handle, label, in_team
   end
 
-  -- The shown player's miximax when `move` is the Mix slot's miximax entry: {partner, move, chara, phdl, face, best,
-  -- inactive} (inactive: the reason the match gives him no fusion, "" while it does).
-  local function fusion_of(move)
-    local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
-    if carrier ~= CARRIER.MIXIMAX then
-      return nil
-    end
-    local exists, partner, passed, _, partner_chara, best, partner_handle, _, _, in_team, element =
-      VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET@, chara)
-    if exists ~= true then
-      return nil
-    end
-    local f = {partner = partner or 0, move = VRFW.ids.unsigned(passed or 0), chara = partner_chara or 0, best = best == true,
-      phdl = type(partner_handle) == "number" and partner_handle or 0, element = tonumber(element) or 0,
-      inactive = type(in_team) == "string" and in_team or ""}
-    if f.phdl == 0 then
-      local handle = VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)
-      f.phdl = type(handle) == "number" and handle or 0
-    end
-    local face = VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, f.partner)
-    f.face = (type(face) == "number" and face ~= 0) and face or f.chara
-    return f
-  end
-
   -- The pool of the Spirit as a full gauge on the panel's second instance; answers whether it shows.
   local function pool_gauge(peg, open)
     local panel, instance = DETAIL.layers.panel, DETAIL.pool.instance
@@ -116,7 +92,7 @@ do
   --- Draws the Spirit / Mix row's card of `move` (the focused half's); answers whether it shows.
   function Board.spirit_panel(move, team_info, open)
     local L = DETAIL.layers
-    local f = fusion_of(move)
+    local f = Board.spirit_fusion(move)
     local _, aura_type = funcLuaCommand(@crc:CMND_GET_SOCCER_SKILL_INFO@, move, CARD.aura_type_field)
     local window = AURA_LAYER[f ~= nil and CARD.fusion_type or aura_type]
     if window == nil or not funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, window)

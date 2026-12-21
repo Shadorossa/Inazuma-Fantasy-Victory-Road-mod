@@ -43,7 +43,7 @@ if VRFW.story_sequence == nil then
   end
 
   local logger
-  -- one step of a sequence (loader.log, `lua log: "story_sequence", "<text>"`)
+  -- one step of a sequence (loader.log, `lua log: story_sequence: <text>`)
   local function log(...)
     logger = logger or VRFW.logger.new("story_sequence")
     logger(text_of(...))

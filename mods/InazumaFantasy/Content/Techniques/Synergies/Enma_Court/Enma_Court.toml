@@ -1,0 +1,27 @@
+type = "VRFW.Synergy"
+if_mod = "VictoryRoadDeluxe"
+
+# «Enma's Court»: two of the Enma family in one team raise the whole team's tension gain.
+# The effect line and the granted passive are InazumaFantasy's own (options.toml [[defaults.synergy.effect]],
+# Content/Techniques/Synergies/Passives/enma_court.toml). Its icon is icon.png beside this file.
+
+[[add]]
+id = "Enma_Court"
+category = "VictoryRoadDeluxe.special"
+name = {
+  en = "Enma's Court",
+  es = "La Corte de Enma",
+  fr = "La Cour d'Enma",
+  de = "Enmas Hofstaat",
+  it = "La Corte di Enma",
+  pt = "A Corte de Enma",
+  ja = "エンマの宮廷",
+  zh_hans = "阎魔的宫廷",
+  zh_hant = "閻魔的宮廷",
+}
+icon = ["VR.Crest.Devil"]
+requires = { pool = ["InazumaFantasy.Character.Yami_Enma", "InazumaFantasy.Character.Yasha_Enma", "InazumaFantasy.Character.Enma", "InazumaFantasy.Character.Enma_Awoken"], min = 2 }
+effects = {
+    main = [{ tension_gain = "+15%" }],
+    secondary = { affinity = "+5%" },
+}

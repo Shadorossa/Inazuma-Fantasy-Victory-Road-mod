@@ -974,7 +974,10 @@ function VRFW.route_nodes.sync(effect)
     end
     if ready then
       local was_open = VRFW.route_nodes.is_open(node)
-      if not was_open and effect and node.idx >= 0 and WaitPieceOpenEffect ~= nil then
+      -- a node its board group hides opens without the open effect: the effect scrolls the board to it and plays its
+      -- unlock (owner 2026-12-19: Campo Centella's hidden node played it after the Brain match)
+      if not was_open and effect and node.idx >= 0 and WaitPieceOpenEffect ~= nil
+          and not VRFW.route_nodes.group_hidden(node) then
         WaitPieceOpenEffect({node.idx}, {true})
       end
       local shown = false

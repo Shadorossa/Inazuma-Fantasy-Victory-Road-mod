@@ -24,21 +24,21 @@ team_hint = "VRFW.SynergyPlayerOfTeam"
 era_teams = 3
 
 # The icon a file does not draw itself: 2 or 4 faces, or 1 crest or 2 halves, with a white rim. `ops` = what is done to each
-# picture, `rim` = where the white copies go, round its place.
+# picture, `rim` = where the white copies go, round its place. A face is the one the game shows for the character, a mod
+# character's too, and a crest the one its item shows, a mod's `VRFW.Emblem` too (the recipe's `face` and `crest`,
+# docs/internal/types/image.md §2.1).
 [icon]
 atlas = "icon_synergy"
 size = [56, 56]
 rim_ops = [{ op = "fill", rgb = [255, 255, 255] }]
 
 [icon.face]
-picture = "#/menu/200_icon/10_icon_chr/face/{}_l.g4tx"
 ops = [{ op = "crop", box = [44, 36, 212, 204] }, { op = "resize", size = [27, 27] }]
 rim = [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]]
 two = [[2, 14], [27, 14]]
 four = [[2, 2], [27, 2], [2, 27], [27, 27]]
 
 [icon.crest]
-picture = "#/menu/200_icon/01_icon_emblem/{}.g4tx"
 ops = [{ op = "alpha_crop" }, { op = "fit", box = [48, 48] }]
 centre = [28, 28]
 rim = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1], [-2, -1], [-2, 0], [-2, 1], [-1, -2], [-1, -1], [-1, 1], [-1, 2], [0, -2], [0, 2], [1, -2], [1, -1], [1, 1], [1, 2], [2, -1], [2, 0], [2, 1]]

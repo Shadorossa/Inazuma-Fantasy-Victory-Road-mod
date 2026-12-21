@@ -6,8 +6,9 @@ type = "VRFW.Menu"
 # «Game modes» (250) and before Kizuna Station (300).
 # Locked for now (owner 2026-11-26: the school cannot be played yet): the button shows greyed and a press only buzzes and
 # says so. `state = "shown"` (or deleting the line) opens it again; everything else stays as it is.
-# It lives here, not in Modes/SouthCirrus/: the install leaves that folder out (tools/VictoryRoadDeluxe/_deploy.toml
-# [not_installed]) and the locked button must still show (2026-12-04: it was gone while it sat in the mode folder).
+# Its label under the row is the short text `<text key>Label` (the game wraps a longer label into two lines that leave the bar).
+# It lives here, not in Modes/SouthCirrus/: the button belongs to the main menu, not to the mode (2026-12-04: it was
+# gone while the install left the mode folder out).
 
 [[add]]
 host = "title_menu_2.upper"
@@ -36,6 +37,20 @@ text = {
   de = "South-Cirrus-Schule",
   it = "Scuola South Cirrus",
   pt = "Escola South Cirrus",
+  ja = "南雲原中",
+  zh_hans = "南云原中学",
+  zh_hant = "南雲原中學",
+}
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SchoolHubLabel"
+text = {
+  en = "South Cirrus",
+  es = "South Cirrus",
+  fr = "South Cirrus",
+  de = "South Cirrus",
+  it = "South Cirrus",
+  pt = "South Cirrus",
   ja = "南雲原中",
   zh_hans = "南云原中学",
   zh_hant = "南雲原中學",

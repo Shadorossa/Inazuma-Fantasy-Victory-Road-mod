@@ -10,11 +10,14 @@ type = "VRFW.Match.PassScramble"
 # closer duel goes to the player nearer the ball), both values with the game's scramble element bonus. Each ring shows
 # the viewer's value against the other side's. The numbers are the [config.pass_scramble] table of options.toml; the
 # CPU passer's miss rate and the CPU defender's read rate are one value for every level. Online and observed matches
-# play the game's own scramble.
+# play the game's own scramble. The row's third value, None (2, owner 2026-12-19: «Sin disputas»), takes no scramble
+# at all: the last block below switches the game's own scramble off, so a contested ball flies on to whoever reaches
+# it and a focus duel ends the game's other way (the game's switch, the same one every scramble start reads).
 
 [[add]]
 id = "pass_scramble"
 option = "pass_scramble"
+option_values = [1]
 tunables = "pass_scramble"
 default = "receive"
 default_mark = "receiver"
@@ -61,8 +64,18 @@ default_mark = "receiver"
   # lost = "loose_ball"
 
   # The losing team's tension of the game's scramble result (the winner's: the game's own
-  # AddTensionPowerVal_Scramble_Win), written at kick-off while the row is on offline; the game's value otherwise.
+  # AddTensionPowerVal_Scramble_Win), written at kick-off while the row is on Reworked offline; the game's value
+  # otherwise.
   [[add.game_param]]
   class = "CSoccerGlobalParam"
   member = "AddTensionPowerVal_Scramble_Lose"
   tunable = "lose_tension"
+
+  # None (row value 2): the game's own switch of every scramble start (SoccerScrambleGlobalParam.isEnableScramble,
+  # retail 1: the ball in flight check and both focus duel loose-ball starts read it) is 0, written at kick-off
+  # offline; online and observed matches keep the game's scramble.
+  [[add.game_param]]
+  class = "SoccerScrambleGlobalParam"
+  member = "isEnableScramble"
+  value = 0
+  option_values = [2]

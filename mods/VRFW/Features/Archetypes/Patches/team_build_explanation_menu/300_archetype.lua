@@ -68,13 +68,25 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
     return nil
   end
 
-  -- the declared archetypes become pages after the game's ones (once per VM)
+  local own_pages = {}                                 -- the pages of mode archetypes the shown team plays (A.numbers has not them)
+
+  local function add_page(t, b)
+    if index_of(t, b) ~= nil then return false end
+    t[#t + 1] = b
+    first_added = first_added or #t
+    return true
+  end
+
+  -- the listed archetypes become pages after the game's ones (once per VM); a mode's own one (pick_state, left out of
+  -- the list) gets a page only while the shown team plays it, after all the others, taken away at the next opening
   local function add_pages(t)
-    for _, b in ipairs(A.numbers()) do
-      if index_of(t, b) == nil then
-        t[#t + 1] = b
-        first_added = first_added or #t
-      end
+    for i = #t, 1, -1 do
+      if own_pages[t[i]] then table.remove(t, i) end
+    end
+    own_pages = {}
+    for _, b in ipairs(A.numbers()) do add_page(t, b) end
+    for _, x in ipairs(mine) do
+      if x.number >= A.FIRST and add_page(t, x.number) then own_pages[x.number] = true end
     end
   end
 
@@ -82,7 +94,6 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
     local L = locals()
     local t = L and L.t
     if type(t) ~= "table" then return end
-    add_pages(t)
     local active = L.n2
     if active == NO_BUILD then
       mine = {}
@@ -91,6 +102,7 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
     else
       mine = A.team_list(L.n4, L.n5)
     end
+    add_pages(t)
     local most = math.min(A.most(), A.MOST)
     slots = most > 1 and #mine > 0 and most or 0
     if active == A.FREEDOM then
@@ -207,7 +219,7 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
     local use = "[CACTIVE01]" .. A.text("archetype_in_use") .. "[C]"
     if #mine == 1 then return use, A.text("archetype_only") end
     local of = A.text("archetype_place", string.format("%d", place), string.format("%d", #mine))
-    return use .. "  " .. of, A.text(PLACES[place], A.text("archetype_share", string.format("%d", #mine)))
+    return use .. "  " .. of, A.text(PLACES[place], A.text("archetype_share_split", string.format("%d", #mine)))
   end
 
   -- one slot of the strip, and the green dot of its archetype's page
@@ -257,11 +269,25 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
     local build = t[L.n + 1]
     if slots > 0 then L.n2 = place_of(build) and build or -1 end   -- every one of its own is drawn as the active one
     local x = A.info(build)
+    -- a page of one of the team's archetypes, in a team that plays with several: its effects show their part (1 / how
+    -- many), the whole amount beside it; the page of another archetype, or a team with one, shows them as they are
+    local parts = slots > 0 and #mine > 1 and place_of(build) ~= nil and #mine or nil
+    local GET_INFO, EFFECTS_KIND = C.GET_TEAM_BUILD_TYPE_INFO, 3
     if x == nil then
-      nxt(a1, a2)
+      VRFW.host.with_function("funcLuaCommand", function(real)
+        return function(...)
+          local command, asked, kind = ...
+          if parts == nil or command ~= GET_INFO or asked ~= build or kind ~= EFFECTS_KIND then return real(...) end
+          local answer = table.pack(real(...))
+          if type(answer[2]) == "string" then answer[2] = A.split_effects(answer[2], parts) end
+          return table.unpack(answer, 1, answer.n)
+        end
+      end, nxt, a1, a2)
     else
       local info = answers(x, a1, a2)
-      local GET_INFO = C.GET_TEAM_BUILD_TYPE_INFO
+      if parts ~= nil and info[EFFECTS_KIND][1] then
+        info[EFFECTS_KIND] = { true, A.split_effects(info[EFFECTS_KIND][2], parts) }
+      end
       VRFW.host.with_function("funcLuaCommand", function(real)
         return function(...)
           local command, asked, kind = ...

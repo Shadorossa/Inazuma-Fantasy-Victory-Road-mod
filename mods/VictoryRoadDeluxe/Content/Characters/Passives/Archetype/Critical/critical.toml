@@ -7,27 +7,28 @@ id = "VR.Archetype.Critical"
 # after a critical hit of his team its next shot costs less tension; the shot that pays with it spends it
 [edit.passive.Cheaper_Shot]
 effects = { tension_cost = { value = "-20%", kind = "shot" }, on = { event = "VR.Event.Critical", by = "team" }, to = "team", until = { event = "VR.Event.Tension_Pay", kind = "shot" } }
+max_percent = 60
 icon = "icon_teambuff18"
 adds_up = false
 text = {
-  en = "After a team critical,\\nnext shot's Tension cost [CPASSIVE01]-<VALUE>%[C]",
-  es = "Tras un crítico del equipo,\\ntensión del siguiente tiro [CPASSIVE01]-<VALUE> %[C]",
-  fr = "Après un coup critique de l'équipe,\\ntension du tir suivant [CPASSIVE01]-<VALUE> %[C]",
-  de = "Nach einem kritischen Treffer der Mannschaft:\\nSpannung des nächsten Schusses [CPASSIVE01]-<VALUE> %[C]",
-  it = "Dopo un colpo critico della squadra,\\nTensione del tiro successivo [CPASSIVE01]-<VALUE>%[C]",
-  pt = "Após um crítico do time,\\nTensão do próximo chute [CPASSIVE01]-<VALUE>%[C]",
-  ja = "チームのクリティカル[後/ご]、\\n[次/つぎ]のシュートの[消費/しょうひ]テンション[CPASSIVE01]－<VALUE>％[C]",
+  en = "After a team critical hit, Next Shot Tension Cost [CPASSIVE01]-<VALUE>%[C]",
+  es = "Tras un golpe crítico del equipo, coste de tensión del siguiente tiro [CPASSIVE01]-<VALUE> %[C]",
+  fr = "Après un coup critique de l'équipe, coût de tension du tir suivant [CPASSIVE01]-<VALUE> %[C]",
+  de = "Nach einem kritischen Treffer der Mannschaft, Spannungskosten des nächsten Schusses [CPASSIVE01]-<VALUE> %[C]",
+  it = "Dopo un colpo critico della squadra, costo tensione del tiro successivo [CPASSIVE01]-<VALUE>%[C]",
+  pt = "Após um crítico do time, custo de tensão do próximo chute [CPASSIVE01]-<VALUE>%[C]",
+  ja = "チームのクリティカル後、次のシュートの消費テンション[CPASSIVE01]－<VALUE>％[C]",
   zh_hans = "本队暴击后，下一次射门的士气消耗[CPASSIVE01]-<VALUE>%[C]",
   zh_hant = "隊伍暴擊後，下一次射門的士氣消耗[CPASSIVE01]-<VALUE>%[C]",
 }
 total = {
-  en = "After a team critical,\\nnext shot's Tension cost <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  es = "Tras un crítico del equipo,\\ntensión del siguiente tiro <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  fr = "Après un coup critique de l'équipe,\\ntension du tir suivant <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  de = "Nach einem kritischen Treffer der Mannschaft:\\nSpannung des nächsten Schusses <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  it = "Dopo un colpo critico della squadra,\\nTensione del tiro successivo <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  pt = "Após um crítico do time,\\nTensão do próximo chute <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  ja = "チームのクリティカル[後/ご]、\\n[次/つぎ]のシュートの[消費/しょうひ]テンション<PASSIVE_COLOR>－<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  en = "After a team critical hit, Next Shot Tension Cost <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Tras un golpe crítico del equipo, coste de tensión del siguiente tiro <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Après un coup critique de l'équipe, coût de tension du tir suivant <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Nach einem kritischen Treffer der Mannschaft, Spannungskosten des nächsten Schusses <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Dopo un colpo critico della squadra, costo tensione del tiro successivo <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Após um crítico do time, custo de tensão do próximo chute <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "チームのクリティカル後、次のシュートの消費テンション<PASSIVE_COLOR>－<VALUE>％[C]<OVER_PASSIVE_INFO>",
   zh_hans = "本队暴击后，下一次射门的士气消耗<PASSIVE_COLOR>-<VALUE>%[C]<OVER_PASSIVE_INFO>",
   zh_hant = "隊伍暴擊後，下一次射門的士氣消耗<PASSIVE_COLOR>-<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }
@@ -36,26 +37,27 @@ total = {
 # critical_team_rate, rank 4 of [config.critical] levels); the critical roll of that shot spends it
 [edit.passive.Block_Next_Shot]
 effects = { critical_rate = { value = "+30%", kind = "shot" }, on = { event = "VR.Event.Critical", by = "team", kind = "block" }, to = "team", until = { event = "VR.Event.Critical_Check", kind = "shot" } }
+max_percent = 60
 adds_up = false
 text = {
-  en = "Critical block: next shot's\\ncritical chance [CPASSIVE01]+<VALUE>%[C]",
-  es = "Bloqueo crítico: probabilidad de crítico\\ndel siguiente tiro [CPASSIVE01]+<VALUE> %[C]",
-  fr = "Blocage critique : chance de critique\\ndu tir suivant [CPASSIVE01]+<VALUE> %[C]",
-  de = "Kritischer Block: kritische Chance\\ndes nächsten Schusses [CPASSIVE01]+<VALUE> %[C]",
-  it = "Contrasto critico: probabilità di critico\\ndel tiro successivo [CPASSIVE01]+<VALUE>%[C]",
-  pt = "Bloqueio crítico: chance de crítico\\ndo próximo chute [CPASSIVE01]+<VALUE>%[C]",
-  ja = "クリティカルブロックで\\n[次/つぎ]のシュートのクリティカル[率/りつ][CPASSIVE01]＋<VALUE>％[C]",
+  en = "After a critical block, Next Shot Critical Rate [CPASSIVE01]+<VALUE>%[C]",
+  es = "Tras un bloqueo crítico, probabilidad de crítico del siguiente tiro [CPASSIVE01]+<VALUE> %[C]",
+  fr = "Après un blocage critique, chance de critique du tir suivant [CPASSIVE01]+<VALUE> %[C]",
+  de = "Nach einem kritischen Block, kritische Chance des nächsten Schusses [CPASSIVE01]+<VALUE> %[C]",
+  it = "Dopo un contrasto critico, probabilità di critico del tiro successivo [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Após um bloqueio crítico, chance de crítico do próximo chute [CPASSIVE01]+<VALUE>%[C]",
+  ja = "クリティカルブロック後、次のシュートのクリティカル率[CPASSIVE01]＋<VALUE>％[C]",
   zh_hans = "阻挡暴击后，下一次射门的暴击率[CPASSIVE01]+<VALUE>%[C]",
   zh_hant = "阻擋暴擊後，下一次射門的暴擊率[CPASSIVE01]+<VALUE>%[C]",
 }
 total = {
-  en = "Critical block: next shot's\\ncritical chance <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  es = "Bloqueo crítico: probabilidad de crítico\\ndel siguiente tiro <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  fr = "Blocage critique : chance de critique\\ndu tir suivant <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  de = "Kritischer Block: kritische Chance\\ndes nächsten Schusses <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  it = "Contrasto critico: probabilità di critico\\ndel tiro successivo <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  pt = "Bloqueio crítico: chance de crítico\\ndo próximo chute <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  ja = "クリティカルブロックで\\n[次/つぎ]のシュートのクリティカル[率/りつ]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  en = "After a critical block, Next Shot Critical Rate <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Tras un bloqueo crítico, probabilidad de crítico del siguiente tiro <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Après un blocage critique, chance de critique du tir suivant <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Nach einem kritischen Block, kritische Chance des nächsten Schusses <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Dopo un contrasto critico, probabilità di critico del tiro successivo <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Após um bloqueio crítico, chance de crítico do próximo chute <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "クリティカルブロック後、次のシュートのクリティカル率<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
   zh_hans = "阻挡暴击后，下一次射门的暴击率<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
   zh_hant = "阻擋暴擊後，下一次射門的暴擊率<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }
@@ -66,24 +68,24 @@ total = {
 effects = { through_power = "+15%", if = { opponent = { critical = true } } }
 max_percent = 30
 text = {
-  en = "Critical shot that beats a block:\\npower kept [CPASSIVE01]+<VALUE>%[C]",
-  es = "Tiro crítico que supera un bloqueo:\\npotencia conservada [CPASSIVE01]+<VALUE> %[C]",
-  fr = "Tir critique qui passe un blocage :\\npuissance conservée [CPASSIVE01]+<VALUE> %[C]",
-  de = "Kritischer Schuss, der einen Block überwindet:\\nerhaltene Kraft [CPASSIVE01]+<VALUE> %[C]",
-  it = "Tiro critico che supera un contrasto:\\npotenza conservata [CPASSIVE01]+<VALUE>%[C]",
-  pt = "Chute crítico que supera um bloqueio:\\npotência mantida [CPASSIVE01]+<VALUE>%[C]",
-  ja = "ブロックを[突破/とっぱ]したクリティカルシュートの\\n[残/のこ]り[威力/いりょく][CPASSIVE01]＋<VALUE>％[C]",
-  zh_hans = "突破阻挡的暴击射门，保留威力[CPASSIVE01]+<VALUE>%[C]",
-  zh_hant = "突破阻擋的暴擊射門，保留威力[CPASSIVE01]+<VALUE>%[C]",
+  en = "When a critical shot beats a block, Power Kept [CPASSIVE01]+<VALUE>%[C]",
+  es = "Cuando un tiro crítico supera un bloqueo, poder conservado [CPASSIVE01]+<VALUE> %[C]",
+  fr = "Quand un tir critique passe un blocage, puissance conservée [CPASSIVE01]+<VALUE> %[C]",
+  de = "Wenn ein kritischer Schuss einen Block überwindet, erhaltene Kraft [CPASSIVE01]+<VALUE> %[C]",
+  it = "Quando un tiro critico supera un contrasto, potenza conservata [CPASSIVE01]+<VALUE>%[C]",
+  pt = "Quando um chute crítico supera um bloqueio, poder mantido [CPASSIVE01]+<VALUE>%[C]",
+  ja = "クリティカルシュートがブロックを突破すると、残り威力[CPASSIVE01]＋<VALUE>％[C]",
+  zh_hans = "暴击射门突破阻挡时，保留威力[CPASSIVE01]+<VALUE>%[C]",
+  zh_hant = "暴擊射門突破阻擋時，保留威力[CPASSIVE01]+<VALUE>%[C]",
 }
 total = {
-  en = "Critical shot that beats a block:\\npower kept <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  es = "Tiro crítico que supera un bloqueo:\\npotencia conservada <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  fr = "Tir critique qui passe un blocage :\\npuissance conservée <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  de = "Kritischer Schuss, der einen Block überwindet:\\nerhaltene Kraft <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
-  it = "Tiro critico che supera un contrasto:\\npotenza conservata <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  pt = "Chute crítico que supera um bloqueio:\\npotência mantida <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
-  ja = "ブロックを[突破/とっぱ]したクリティカルシュートの\\n[残/のこ]り[威力/いりょく]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
-  zh_hans = "突破阻挡的暴击射门，保留威力<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
-  zh_hant = "突破阻擋的暴擊射門，保留威力<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  en = "When a critical shot beats a block, Power Kept <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  es = "Cuando un tiro crítico supera un bloqueo, poder conservado <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  fr = "Quand un tir critique passe un blocage, puissance conservée <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  de = "Wenn ein kritischer Schuss einen Block überwindet, erhaltene Kraft <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>",
+  it = "Quando un tiro critico supera un contrasto, potenza conservata <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  pt = "Quando um chute crítico supera um bloqueio, poder mantido <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>",
+  ja = "クリティカルシュートがブロックを突破すると、残り威力<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>",
+  zh_hans = "暴击射门突破阻挡时，保留威力<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
+  zh_hant = "暴擊射門突破阻擋時，保留威力<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>",
 }

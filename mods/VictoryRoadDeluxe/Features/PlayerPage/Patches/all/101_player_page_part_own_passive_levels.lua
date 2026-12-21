@@ -5,7 +5,7 @@
 -- where the piece ran before, so a menu loads only the pieces its block installs. No engine call at load.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
-  local C, Log, Exists, Opened, Ready, Cmd = E.C, E.Log, E.Exists, E.Opened, E.Ready, E.Cmd
+  local C, Log, Ready, Cmd = E.C, E.Log, E.Ready, E.Cmd
 -- A player whose own passive is a levels passive (VRFW passive engine: a Stack block of kind "levels",
 -- CMND_VRFW_PASSIVE_LEVELS) shows, instead of the card's name band, effect text, icon tile and crest: the passive's icon
 -- and name over an orange line, one slanted bar per level with the count of levels reached inside (the ways up' icon
@@ -172,34 +172,6 @@ function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
     return false
   end
 
-  -- Writes text piece `t` into text cell instance i: its style, its box w wide with its left at t.left, centred on t.cy.
-  local function TextCell(i, t)
-    local K, cell = G.OPC, Spec().cell
-    local L = G.OPL.TEXT
-    Cmd(VRFW.commands.TEXT_STYLE, L, i, K.VALUE_TEXT, VRFW.crc32(t.style))
-    Cmd(C.NODE_SCALE, L, i, K.VALUE_TEXT, t.w, cell.height)
-    Cmd(C.SET_TEXT, L, K.VALUE_TEXT, t.text, i)
-    Cmd(C.SET_TEXT, L, K.VALUE_OTHER, "", i)
-    Cmd(C.POS, L, t.left - cell.left, -(t.cy + cell.top - cell.height / 2), 0, i)
-  end
-
-  -- Hides instances from..count-1 of layer L.
-  local function HideFrom(L, from, count)
-    for i = from, count - 1 do
-      if Opened(L, i) == true then
-        Cmd(C.VIS, L, i, false)
-      end
-    end
-  end
-
-  -- The instance count of a panel layer (0 while it does not exist).
-  local function Count(L)
-    if not Exists(L) then
-      return 0
-    end
-    return tonumber((Cmd(VRFW.commands.GET_CREATE_LAYER_NUM, L))) or 0
-  end
-
   --- G.own_passive_levels_hide(): the panel's layers hidden (another page, a player without a levels passive).
   function G.own_passive_levels_hide()
     if not G.oplShown and G.oplPlaced == nil then
@@ -207,7 +179,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
     end
     G.oplShown, G.oplPlaced = false, nil
     for _, L in ipairs({G.OPL.TILE, G.OPL.TEXT}) do
-      HideFrom(L, 0, Count(L))
+      G.own_passive_hide_from(L, 0, G.own_passive_layer_count(L))
     end
   end
 
@@ -220,7 +192,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
       return
     end
     local L1, L2 = G.OPL.TILE, G.OPL.TEXT
-    local n1, n2 = Count(L1), Count(L2)
+    local n1, n2 = G.own_passive_layer_count(L1), G.own_passive_layer_count(L2)
     if n1 == 0 or n2 == 0 then
       return
     end
@@ -262,11 +234,11 @@ function VictoryRoadDeluxe.player_page_part_own_passive_levels(E)
           G.ready[L2 * 16 + i] = true
           Cmd(C.TRACE, G.PAGE, 0, L2, true)
         end
-        TextCell(i, texts[i + 1])
+        G.own_passive_text_cell(L2, i, texts[i + 1])
         Cmd(VRFW.commands.SET_DRAW_PRIORITY, L2, i, priority + P.over_window + 2, true)
       end
-      HideFrom(L1, used1, n1)
-      HideFrom(L2, used2, n2)
+      G.own_passive_hide_from(L1, used1, n1)
+      G.own_passive_hide_from(L2, used2, n2)
       G.oplPlaced, G.oplShown = w, false
       Log("PlayerPage own passive levels", w.levels.level .. "/" .. w.levels.top, #tiles, #texts)
     end

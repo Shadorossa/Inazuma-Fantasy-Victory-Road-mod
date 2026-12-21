@@ -1,0 +1,18 @@
+type = "VRFW.Menu"
+# The free-match list's own grey background, for the list opened over the «Game modes» stadium (docs/framework/
+# modes-hub.md §67): in the Competition menu the grey under the list is soccer_top_menu's mainmenu90_00_background, which
+# is not there over the stadium. It shows only while the list is open over the stadium and fades in with it
+# (../Patches/pick_over_hub/290_pick_over_hub.lua, config modes_hub.pick_over_hub.soccer_vs_cpu_list_menu.cover); it
+# stays hidden in the Competition menu.
+# The game's background draws at priority 450, over the list's own pitch lines (the rival's formation): it lies under
+# them only from another menu (soccer_top_menu, drawn first). Inside the list it must draw under every layer of the
+# list, so this copy draws at priority 1 (install187: at 450 the pitch lost its white lines).
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_pick_cover"
+from = "mainmenu90_00_background"
+set = [{ parameter = "m_drawPriority", match = { 1 = 450 }, values = { 1 = 1 } }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_layer = { name = "victoryroaddeluxe_pick_cover", object = "victoryroaddeluxe_pick_cover", count = 1, after = "", groups = [{ group = "soccer_vs_cpu_list_menu", after = "" }] }

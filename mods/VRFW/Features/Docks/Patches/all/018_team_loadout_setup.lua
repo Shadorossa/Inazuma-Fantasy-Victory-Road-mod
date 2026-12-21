@@ -5,7 +5,7 @@
 -- service is the lazy library VRFW.team_loadout (018_team_loadout.lua): a menu loads it on its first use, and the hooks
 -- load it only when a switch has players to write.
 if VRFW.team_loadout_setup == nil then
-  local R = { fields = {}, source = nil, extra_name_keys = {}, place_sets = {}, set_placements = {} }
+  local R = { fields = {}, source = nil, extra_name_keys = {}, set_namers = {}, delete_watchers = {}, place_sets = {}, set_placements = {} }
   --- Advanced: The team loadout's registry (fields, team source, extra build names) and the worn team's reads; the
   --- service itself is VRFW.team_loadout.
   VRFW.team_loadout_setup = R
@@ -199,6 +199,20 @@ if VRFW.team_loadout_setup == nil then
     for kind, key in pairs(keys or {}) do
       R.extra_name_keys[kind] = key
     end
+  end
+
+  --- Advanced: Adds `namer(card, slot)` to the namers of the sets that keep their automatic name: the first one that
+  --- answers a text names the set (TL.set_label; owner 2026-12-21: a set with a miximax is «Miximax: <partner>»), none
+  --- leaves it «Set N». Called when a set card's texts are drawn, never per frame.
+  function R.set_namer(namer)
+    R.set_namers[#R.set_namers + 1] = namer
+  end
+
+  --- Advanced: Adds `watcher` to the watchers of a build's delete: `watcher.notes(card, slot)` answers the lines the
+  --- delete question adds (what else is lost with it, nil = none; TL.delete_notes), `watcher.gone(card, slot)` runs
+  --- once the player said yes, before the build is deleted (owner 2026-12-21: a set's miximax goes with it).
+  function R.delete_watcher(watcher)
+    R.delete_watchers[#R.delete_watchers + 1] = watcher
   end
 
   -- A member placed into a team set by the game's placement command (a swap of the formation screen, the bank's move to

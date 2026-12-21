@@ -22,6 +22,7 @@ function M.layout()
     sets = "Party.TeamSets", set_count = "Party.TeamSetCount", active = "Party.ActiveTeamSet", set_size = "TeamSet",
     team_size = "TeamInfo", members = "TeamInfo.Members", member_count = "Party.TeamSetMemberCount",
     member_size = "TeamSetMember", member_handle = "TeamSetMember.Handle", member_position = "TeamSetMember.Position",
+    counters = "TeamInfo.Counters",
   }
   local out, missing = VRFW.game.fields(names)
   if out == nil then
@@ -171,8 +172,51 @@ function M.every_member(party)
   return out
 end
 
---- Advanced: Makes the game recount the team at `team_address`: true; false, why.
+-- The position bytes the game's member count groups (count 0xDA8B30): coach, managers, bench; anything else is pitch.
+local POSITION = { COACH = 0x13, SUPPORT_FIRST = 0x10, SUPPORT_LAST = 0x12, BENCH_FIRST = 0x14, BENCH_LAST = 0x1C }
+--- Advanced: The place groups of the member counters after the total (TeamInfo.Counters + group).
+M.PLACE_GROUP = { PITCH = 1, COACH = 2, SUPPORT = 3, BENCH = 4 }
+
+--- Advanced: The place group (M.PLACE_GROUP) the game counts a member of position byte `pos` in.
+function M.place_group(pos)
+  if pos == POSITION.COACH then return M.PLACE_GROUP.COACH end
+  if pos >= POSITION.SUPPORT_FIRST and pos <= POSITION.SUPPORT_LAST then return M.PLACE_GROUP.SUPPORT end
+  if pos >= POSITION.BENCH_FIRST and pos <= POSITION.BENCH_LAST then return M.PLACE_GROUP.BENCH end
+  return M.PLACE_GROUP.PITCH
+end
+
+-- Writes the member counters of the team at `team` (`memberNum`, then the four place groups) from its member places,
+-- as the game's own count 0xDA8B30 does and Party.Load does for every team after a load: true; false, why.
+local function count_members(L, team)
+  local counts = { [0] = 0, 0, 0, 0, 0 }
+  for m = 0, L.member_count - 1 do
+    local at = team + L.members + m * L.member_size
+    local h = Memory.read("u32", at + L.member_handle)
+    if h == nil then return false, "member place " .. m .. " not readable" end
+    if h ~= 0 then
+      local pos = Memory.read("u8", at + L.member_position)
+      if pos == nil then return false, "member place " .. m .. " position not readable" end
+      local g = M.place_group(pos)
+      counts[0], counts[g] = counts[0] + 1, counts[g] + 1
+    end
+  end
+  for i = 0, 4 do
+    if not Memory.write("u8", team + L.counters + i, counts[i]) then return false, "counter " .. i .. " not written" end
+  end
+  return true
+end
+
+--- Advanced: Makes the game recount the team at `team_address` as a load does: the member counters (`memberNum`
+--- and the place groups) from its member places, then Party.RecountTeamInfo (synergy marks): true; false, why.
 function M.recount(team_address)
+  local L, why = M.layout()
+  if L == nil then
+    return false, why
+  end
+  local counted, cerr = count_members(L, team_address)
+  if not counted then
+    return false, cerr
+  end
   local ok, e = pcall(VRFW.call, RECOUNT_TEAM_INFO, team_address)
   if ok then
     return true

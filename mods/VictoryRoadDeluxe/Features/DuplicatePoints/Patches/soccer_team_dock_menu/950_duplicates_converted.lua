@@ -1,9 +1,9 @@
 -- «Plantilla de equipo» pays the points of the released duplicate players and tells how many and what they paid (owner
--- 2026-11-29, docs/mods/victoryroaddeluxe-duplicate-points.md). VRFW's card box released the loose duplicate copies at
+-- 2026-11-29, docs/mods/victoryroaddeluxe-duplicate-points.md). VRFW's duplicate release took the loose duplicate copies at
 -- the slot's last read; Scripts/duplicate_points.lua answers what each pays ([config.duplicate_points]). Each currency
 -- has its own paid mark (the last released copy it paid), so a full bag waits for the next visit and nothing is paid
 -- twice; the OK window counts the copies every currency paid since the last window. The marks are slot data, kept with
--- the game save: the box forgets the paid copies only with the game write that carries them. It runs once per opening
+-- the game save: the release forgets the paid copies only with the game write that carries them. It runs once per opening
 -- of the menu, at its first step without a fade or a general window (VRFW.pending_notice.on_open): no menu poll.
 if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and VRFW.save ~= nil and VRFW.save.open() ~= nil then
   local C = {
@@ -119,7 +119,7 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     if upto == nil or upto <= 0 then
       return 0
     end
-    -- the paid copies leave the box's record with the next game write, which carries the marks
+    -- the paid copies leave the release's record with the next game write, which carries the marks
     VRFW.host.command(C.PAID, upto)
     local shown = saved.get(key .. ".shown", 0)
     if upto <= shown then

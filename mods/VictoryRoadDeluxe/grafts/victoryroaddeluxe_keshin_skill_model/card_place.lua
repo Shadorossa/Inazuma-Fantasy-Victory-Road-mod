@@ -60,6 +60,7 @@ do
     BODY[i] = { VRFW.crc32(node[1]), node[2], node[3] }
   end
   local BASE, PLATE = VRFW.crc32(BANNER.base), VRFW.crc32(BANNER.plate)
+  local USERS_CARD = VRFW.crc32(G.users.card)
   -- the compact panel ([card.panel]): px the cards' anchor moves right while the band floats (the card's left edge
   -- from its retail place to the panel's `left`); the band goes back left by as much (S.band_back)
   local PANEL = G.panel
@@ -143,7 +144,7 @@ do
   -- «Hiperenergía» tag of the focused card are then placed in the «Supertécnica» box by top_card.lua, a follower).
   local function place_banner(lift, grow)
     local half = G.size[2] / 2
-    local plate_top = lift ~= 0 and BANNER.plate_top or half
+    local panel = lift ~= 0
     -- the band at its pre-panel place: the root joint `back` px left, the body as much right (stays in the panel)
     local back = S.band_back(lift)
     local function x(card, node, value)
@@ -153,6 +154,8 @@ do
       VRFW.host.menu_command(VRFW.commands.NODE_POSITION, card, 0, node, AXIS.Y, value)
     end
     for _, card in ipairs(CARDS) do
+      -- the miximax card's plate starts higher: its «Usuarios» title row is 10 px higher than the other pages'
+      local plate_top = not panel and half or card == USERS_CARD and G.users.plate_top or BANNER.plate_top
       x(card, BASE, -back)
       y(card, BASE, lift)
       for _, node in ipairs(BODY) do
@@ -399,11 +402,14 @@ do
   -- The miximax «Usuarios» page ([card.users]): the user plates' locators, row-major ({ node crc, row, retail x,
   -- index }), the scissor, the scroll parts; the move whose users were laid out last and whether in the panel.
   local USERS = G.users
-  local U = { card = VRFW.crc32(USERS.card), item = VRFW.crc32(USERS.item), scissor = VRFW.crc32(USERS.scissor.node),
+  local U = { card = VRFW.crc32(USERS.card), first = USERS.view_start * #USERS.columns, item = VRFW.crc32(USERS.item), scissor = VRFW.crc32(USERS.scissor.node),
     slots = {}, hide = {}, hide_texts = {}, move = nil, compact = nil }
   for r, row in ipairs(USERS.rows) do
     for _, column in ipairs(USERS.columns) do
-      U.slots[#U.slots + 1] = { node = VRFW.crc32(row .. column[1]), row = r - 1, x = column[2], index = #U.slots }
+      local index = #U.slots
+      U.slots[index + 1] = { node = VRFW.crc32(row .. column[1]), row = r - 1, x = column[2], index = index,
+        -- under its row's locator: the column's pitch steps from the first shown row, less the hidden rows' slots
+        y = -USERS.pitch * (index - (r - 1) - USERS.view_start * (#USERS.columns - 1)) }
     end
   end
   for i, node in ipairs(USERS.hide) do
@@ -419,7 +425,7 @@ do
     if not ok or not known or type(list) ~= "table" then
       return 0
     end
-    return math.min(#list, #U.slots)
+    return math.min(#list, #U.slots - U.first)
   end
 
   -- Lays the «Usuarios» page of move `move` out: in the panel (the band floats) one column of its users, the scissor
@@ -434,8 +440,7 @@ do
     end
     for _, slot in ipairs(U.slots) do
       VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, slot.node, AXIS.X, compact and 0 or slot.x)
-      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, slot.node, AXIS.Y,
-        compact and -USERS.pitch * (slot.index - slot.row) or 0)
+      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, slot.node, AXIS.Y, compact and slot.y or 0)
     end
     local box = USERS.scissor.box
     VRFW.host.menu_command(VRFW.commands.NODE_SIZE, U.card, 0, U.scissor, compact and USERS.scissor.width or box[3],

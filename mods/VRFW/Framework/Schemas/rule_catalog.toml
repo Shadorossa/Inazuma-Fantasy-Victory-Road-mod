@@ -123,6 +123,7 @@ required = true
 entry_table = "match_modes"
 single = true
 default = { type = "string" }
+menu_play_mode = { type = "int", doc = "the play mode of the matches the menus start" }
 small_types = { type = "ints" }
 small_suffix = { type = "string" }
 training = { type = "string" }
@@ -133,6 +134,7 @@ entry_table = "match_mode"
 key = { type = "string", required = true }
 play_mode = { type = "ints", required = true }
 user_team = { type = "string" }
+contexts = { type = "strings", doc = "where its matches are played: a match difficulty context, or a mode without difficulties" }
 
 [add.entry.RuleTrigger]
 id = { type = "name", required = true }

@@ -1,6 +1,6 @@
--- version_label (VRFW base feature): the title screen's version label reads "ver.7.2.1  VRFW 0.4.0f".
--- This handler sets the A.B.C numbers; the suffix ("f", "-beta1") is a sprite on its own quad, placed at pack time
--- (vrfw art title-word, lua-hosts.md §6.1): nothing to draw here, and a version without a suffix gets no quad.
+-- version_label (VRFW base feature): the title screen's version label reads "ver.7.2.1  VRFW 0.5.0".
+-- This handler sets the A.B.C numbers; the title never shows a version's suffix ("f", "-beta.1": rule of
+-- lua-hosts.md §6.1), the full label stays in the release.
 
 -- The retail commands with no CMND_ name, as the framework names them once (002_commands.lua).
 local Cmd = VRFW.commands

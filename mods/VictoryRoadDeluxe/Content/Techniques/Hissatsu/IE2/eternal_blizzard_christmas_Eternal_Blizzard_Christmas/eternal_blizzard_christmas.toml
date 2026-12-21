@@ -1,0 +1,59 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+# Eternal Blizzard (Christmas) (Inazuma Eleven Cross, Christmas update of 2026-12-18, ev60_91005_EternalBlizzard, Cross move 11026):
+# Eternal Blizzard (whs00440) with Cross's Christmas particles (ribbons, Christmas baubles, stars and gift boxes) over its own cut-in. Cross's event is
+# the retail event ev60_00440 with those particles added, so the cut-in is a copy of the base's
+# (eternal_blizzard_christmas_Eternal_Blizzard_Christmas.animations.toml) and the particles are own effect objects played beside the base's (Effects/,
+# frozen built assets listed in `_frozen_assets.tsv`; scratch side F:/IEVR/Agents/Scratch/cxdec/moves/tech.py).
+# The shine Cross draws only on the hanging decorations (a stencil, which the game has not for effects) is an
+# additive white twin of each decoration, lit frame by frame by that shine.
+# Cross's move data is not in the caches: its numbers, element, growth and description are its base's, its series
+# Cross's. Its banner and sound are the base's (Cross plays the base's banner art and the base's sound cues).
+# Nobody learns it by level: it is sold in the Special Moves shop like the Halloween Cross moves.
+[[add]]
+id = "Eternal_Blizzard_Christmas"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Eternal_Blizzard"
+growth_type = "infinity_z"
+order = 40
+manual = true
+event = "VictoryRoadDeluxe.Technique.Eternal_Blizzard_Christmas"
+description_text = "base"
+name = {
+  en = "Eternal Blizzard (Christmas)",
+  es = "Ventisca eterna (Navidad)",
+  fr = "Blizzard éternel (Noël)",
+  de = "Ewiger Eiswind (Weihnachten)",
+  it = "Tormenta Glaciale (Natale)",
+  pt = "Vendaval Eterno (Natal)",
+  ja = "エターナルブリザード（クリスマス）",
+  zh_hans = "永恒暴风雪（圣诞节）",
+  zh_hant = "永恆暴風雪（聖誕節）",
+}
+
+# Cross's Christmas particles over the base's own effect object, in objects by time (the busiest moment in two) so each stays in the effect budget;
+# the copy's cuts are c0010, c0020..., the objects keep the base object's clip names
+[[add.event_effect]]
+event = "eternal_blizzard_christmas"
+object = "Effects/ev60951501/ev60951501.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+
+[[add.event_effect]]
+event = "eternal_blizzard_christmas"
+object = "Effects/ev60951502/ev60951502.objbin"
+cuts = ["c0030", "c0040", "c0050"]
+
+[[add.event_effect]]
+event = "eternal_blizzard_christmas"
+object = "Effects/ev60951503/ev60951503.objbin"
+cuts = ["c0040", "c0050"]
+
+[[add.event_effect]]
+event = "eternal_blizzard_christmas"
+object = "Effects/ev60951504/ev60951504.objbin"
+cuts = ["c0050"]
+
+[[add.event_effect]]
+event = "eternal_blizzard_christmas"
+object = "Effects/ev60951505/ev60951505.objbin"
+cuts = ["c0050"]

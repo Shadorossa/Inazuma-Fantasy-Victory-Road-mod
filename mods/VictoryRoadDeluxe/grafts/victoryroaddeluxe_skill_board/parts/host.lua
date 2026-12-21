@@ -81,9 +81,11 @@ local function context(entry, row)
     screen = Board.api}
 end
 
--- The first entry of `host` available on row `row`, and its context.
+-- The first entry of `host` available on row `row`, and its context. A row that is not editable (closed by level, or the
+-- board read-only) offers no action at all: the keys, their guide marks and the side hints all ask here, so a padlocked
+-- row can not be raised, swapped or given partners by a key (the click path asks the same through `editable`).
 local function available_entry(host, row)
-  if row == nil then
+  if row == nil or Board.read_only() or Board.locked(row) then
     return nil
   end
   for _, e in ipairs(entries_of(host)) do

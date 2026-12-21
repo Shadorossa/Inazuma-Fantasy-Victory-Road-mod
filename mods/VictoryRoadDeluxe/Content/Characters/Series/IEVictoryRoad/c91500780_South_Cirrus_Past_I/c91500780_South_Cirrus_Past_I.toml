@@ -3,6 +3,10 @@ read_order = "Chronicle"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
+# Past South Cirrus I: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
+# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
+# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
+
 # base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
 # base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
@@ -40,15 +44,15 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_47"
 text = {
-  en = "South Cirrus (Past) I",
-  es = "South Cirrus (pasado) I",
-  fr = "Nagumohara (passé) I",
-  de = "South Cirrus (früher) I",
-  it = "South Cirrus (passato) I",
-  pt = "Nagumohara (passado) I",
-  ja = "[過去/かこ]の[南雲原/なぐもはら]Ｉ",
-  zh_hans = "过去的南云原I",
-  zh_hant = "過去的南雲原I",
+  en = "Kenneth Claymore",
+  es = "Kenneth Claymore",
+  fr = "Kenneth Claymore",
+  de = "Kenneth Claymore",
+  it = "Kenneth Claymore",
+  pt = "Kenneth Claymore",
+  ja = "[土屋/つちや] [健二/けんじ]",
+  zh_hans = "土屋 健二",
+  zh_hant = "土屋 健二",
 }
 
 # South Cirrus Past I: own stats and own passive Cirrus Current (owner 2026-12-03): with a mountain teammate: his dribble power +6 %
@@ -61,6 +65,9 @@ tags = ["brain", "veteran"]
 [edit.param]
 stats = { kick = 300, control = 262, technique = 321, pressure = 228, physical = 147, intelligence = 265, agility = 145, stamina = 224 }
 rank = 0
+
+[edit.skills]
+techniques = { "VR.Technique.Mole_Fake" = 7, "VR.Technique.Monkey_Turn" = 15, "VR.Technique.Dirt_Ball" = 24, "VR.Technique.Earthquake" = 34 }
 
 [edit.passive]
 name = {

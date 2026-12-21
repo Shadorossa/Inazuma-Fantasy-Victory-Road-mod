@@ -1,0 +1,78 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+# Ursa Binder (Christmas) (Inazuma Eleven Cross, Christmas update of 2026-12-18, ev62_91003_HissatsuKumagoroshiBaku, Cross move 29006):
+# Ursa Binder (whd01540) with Cross's Christmas particles (ribbons, Christmas baubles and stars) over its own cut-in. Cross's event is
+# the retail event ev62_01540_1 with those particles added, so the cut-in is a copy of the base's
+# (kumagoroshi_baku_christmas_Ursa_Binder_Christmas.animations.toml) and the particles are own effect objects played beside the base's (Effects/,
+# frozen built assets listed in `_frozen_assets.tsv`; scratch side F:/IEVR/Agents/Scratch/cxdec/moves/tech.py).
+# The shine Cross draws only on the hanging decorations (a stencil, which the game has not for effects) is an
+# additive white twin of each decoration, lit frame by frame by that shine.
+# Cross's move data is not in the caches: its numbers, element, growth and description are its base's, its series
+# Cross's. Its banner and sound are the base's (Cross plays the base's banner art and the base's sound cues).
+# Nobody learns it by level: it is sold in the Special Moves shop like the Halloween Cross moves.
+[[add]]
+id = "Kumagoroshi_Baku_Christmas"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Ursa_Binder"
+growth_type = "go"
+order = 43
+manual = true
+event = "VictoryRoadDeluxe.Technique.Kumagoroshi_Baku_Christmas"
+fail_event = "VictoryRoadDeluxe.kumagoroshi_baku_christmas_fail"
+description_text = "base"
+name = {
+  en = "Ursa Binder (Christmas)",
+  es = "Nudo atrapaosos (Navidad)",
+  fr = "Ours entravé (Noël)",
+  de = "Bärentöter-Fessel (Weihnachten)",
+  it = "Cattura dell'Orso (Natale)",
+  pt = "Correntes da Ursa Menor (Natal)",
+  ja = "必殺クマゴロシ縛（クリスマス）",
+  zh_hans = "击熊必杀·缚（圣诞节）",
+  zh_hant = "擊熊必殺·縛（聖誕節）",
+}
+
+# Cross's Christmas particles over the base's own effect object: the dribble block (the move's event) and the shot block
+# (its fail event, as the base's), in objects by time (and the busiest moment
+# in two) so each stays in the effect budget
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas"
+object = "Effects/ev62951301/ev62951301.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0301", c0040 = "c0401", c0050 = "c0501" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas"
+object = "Effects/ev62951302/ev62951302.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0301", c0040 = "c0401", c0050 = "c0501" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas"
+object = "Effects/ev62951303/ev62951303.objbin"
+cuts = ["c0030", "c0040", "c0050"]
+clips = { c0030 = "c0301", c0040 = "c0401", c0050 = "c0501" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas"
+object = "Effects/ev62951307/ev62951307.objbin"
+cuts = ["c0030", "c0040", "c0050"]
+clips = { c0030 = "c0301", c0040 = "c0401", c0050 = "c0501" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas_fail"
+object = "Effects/ev62951304/ev62951304.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0302", c0040 = "c0402" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas_fail"
+object = "Effects/ev62951305/ev62951305.objbin"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0302", c0040 = "c0402" }
+
+[[add.event_effect]]
+event = "kumagoroshi_baku_christmas_fail"
+object = "Effects/ev62951306/ev62951306.objbin"
+cuts = ["c0030", "c0040"]
+clips = { c0030 = "c0302", c0040 = "c0402" }

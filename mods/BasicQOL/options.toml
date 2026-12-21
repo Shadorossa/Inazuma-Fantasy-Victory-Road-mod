@@ -28,7 +28,6 @@ help = {
   zh_hans = "原版或侧面：像FIFA一样从边线跟随足球。",
   zh_hant = "原版或側面：像FIFA一樣從邊線跟隨足球。",
 }
-parent = "mod_options.game_settings"
 off = {
   en = "Original",
   es = "Original",
@@ -54,6 +53,7 @@ on = {
 default = 0
 order = 105
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_camera"
 
 # Match map orientation: 1 = vertical, the game's own map (the own team attacks upward); 0 = horizontal, the map turned
 # by [config.hud_layout] minimap_turn_deg. Read when the minimap layer is set up or opened, so it applies from the next
@@ -73,7 +73,6 @@ help = {
   zh_hans = "竖向：己方向上进攻。横向：球门在左右两侧。从下一场比赛起生效。",
   zh_hant = "直向：己方向上進攻。橫向：球門在左右兩側。從下一場比賽起生效。",
 }
-parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "mo_horizontal" },
     { value = 1, text = "mo_vertical" },
@@ -99,7 +98,6 @@ help = {
   zh_hans = "3D画面的外观（不含菜单）。立即生效。",
   zh_hant = "3D畫面的外觀（不含選單）。立即生效。",
 }
-parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
     { value = 1, text = "vs_ie3" },
@@ -111,6 +109,7 @@ values = [
 default = 2
 order = 123
 category_key = "mod_options.category_graphics"
+section_key = "mod_options.section_visual_style"
 
 # Outlines: 0 = the game's lines; 1 and 2 are the [[VRFW.ShaderPreset]] entries of Features/VisualStyle/outline.toml.
 [[add]]
@@ -128,7 +127,6 @@ help = {
   zh_hans = "全部：与原版相同，显示所有线条。无角色轮廓线：去掉角色、化身和球的轮廓线。无：去掉所有线条。",
   zh_hant = "全部：與原版相同，顯示所有線條。無角色輪廓線：去掉角色、化身和球的輪廓線。無：去掉所有線條。",
 }
-parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "ol_all" },
     { value = 1, text = "ol_no_character_contour" },
@@ -137,6 +135,7 @@ values = [
 default = 0
 order = 125
 category_key = "mod_options.category_graphics"
+section_key = "mod_options.section_visual_style"
 
 # World shadows: 0 = the game's single shadow test; 1-3 = the [[VRFW.ShaderPreset]] entries of Features/VisualStyle/shadows/shader.toml.
 [[add]]
@@ -154,7 +153,6 @@ help = {
   zh_hans = "球场、球门和球员在场上投下的阴影边缘。原版：游戏原本的硬边。立即生效。",
   zh_hant = "球場、球門和球員在場上投下的陰影邊緣。原版：遊戲原本的硬邊。立即生效。",
 }
-parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
     { value = 1, text = "shadows_crisp" },
@@ -164,6 +162,7 @@ values = [
 default = 2
 order = 126
 category_key = "mod_options.category_graphics"
+section_key = "mod_options.section_visual_style"
 
 # Character light: 0 = the game's; 1-4 = the option twins of Features/VisualStyle/character_light/twin.toml (live).
 [[add]]
@@ -181,7 +180,6 @@ help = {
   zh_hans = "球员身上的光：鲜明＝边缘和高光更强，柔和＝阴影面更亮，暖色／冷色＝阴影和边缘色调。立即生效。",
   zh_hant = "球員身上的光：鮮明＝邊緣和高光更強，柔和＝陰影面更亮，暖色／冷色＝陰影和邊緣色調。立即生效。",
 }
-parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
     { value = 1, text = "chara_light_vivid" },
@@ -192,28 +190,7 @@ values = [
 default = 1
 order = 130
 category_key = "mod_options.category_graphics"
-
-# Ambient occlusion (a trial, off by default): Features/VisualStyle/engine/ssao.toml turns on the game's own SSAO switches, read at the start. Not proven by code (docs/mods/basicqol.md «Graphics»).
-[[add]]
-id = "ssao"
-visual = true
-label = "ambient_occlusion"
-help = {
-  en = "Trial: the game's own ambient occlusion (soft shade in corners and under objects), which it leaves off. It may change nothing.",
-  es = "Prueba: la oclusión ambiental del propio juego (sombra suave en rincones y bajo objetos), que deja apagada. Puede no cambiar nada.",
-  fr = "Essai : l'occlusion ambiante du jeu (ombre douce dans les coins et sous les objets), qu'il laisse éteinte. Peut ne rien changer.",
-  de = "Test: die eigene Umgebungsverdeckung des Spiels (weicher Schatten in Ecken und unter Objekten), die es aus lässt. Ändert evtl. nichts.",
-  it = "Prova: l'occlusione ambientale del gioco (ombra morbida negli angoli e sotto gli oggetti), che lascia spenta. Può non cambiare nulla.",
-  pt = "Teste: a oclusão ambiente do próprio jogo (sombra suave em cantos e sob objetos), que ele deixa desligada. Pode não mudar nada.",
-  ja = "試験：ゲーム本来のアンビエントオクルージョン（隅や物の下のやわらかい陰）。ゲームではオフです。変化しない場合があります。",
-  zh_hans = "试验：游戏自带的环境光遮蔽（角落和物体下方的柔和阴影），游戏默认关闭。可能没有变化。",
-  zh_hant = "試驗：遊戲內建的環境光遮蔽（角落和物體下方的柔和陰影），遊戲預設關閉。可能沒有變化。",
-}
-parent = "mod_options.custom_style"
-default = 0
-order = 129
-restart = true  # posteffect_data and light_data are read at the start
-category_key = "mod_options.category_advanced"
+section_key = "mod_options.section_visual_style"
 
 # Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Features/Gameplay/Scripts/match_clock.lua).
 [[add]]
@@ -231,7 +208,6 @@ help = {
   zh_hans = "比赛时钟1分钟对应的现实秒数。原版：游戏本来的速度。双方队伍，从下一场比赛起生效。",
   zh_hant = "比賽時鐘1分鐘對應的現實秒數。原版：遊戲本來的速度。雙方隊伍，從下一場比賽起生效。",
 }
-parent = "mod_options.game_settings"
 values = [
     2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5,
     3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2,
@@ -249,6 +225,7 @@ default = 0
 original = 0
 order = 104
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_match_time"
 
 
 # Technique cut-in skip: A / Enter in a match ends the running technique or Special Tactics cut-in (Features/Prematch/Scripts/cutin_skip.lua, graft basicqol_cutin_skip).
@@ -266,10 +243,10 @@ help = {
   zh_hans = "按A / Enter跳过必杀技、必杀战术、化身、化身武装、极限合体和变身的过场，结果不变。联机时无效。",
   zh_hant = "按A / Enter跳過必殺技、必殺戰術、化身、化身武裝、極限合體和變身的過場，結果不變。連線時無效。",
 }
-parent = "mod_options.game_settings"
 default = 1
 order = 106
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 
 # Smooth shot chains: a shot that follows another shot in flight starts its scene at the move's `chain_start` frame
 # (VRFW `[VRFW.ChainStart]` in Content/Techniques/chain_start.toml names this row). Read at each such scene start, so a
@@ -295,13 +272,13 @@ help = {
   it = "Quando un giocatore calcia una palla arrivata da un altro tiro, la sua tecnica speciale salta la rincorsa e parte dal calcio.",
   pt = "Quando um jogador chuta uma bola que veio de outro chute, sua Técnica Especial pula a preparação e começa no chute.",
   ja = "他のシュートのボールを打ち返すとき、必殺技は助走を飛ばしてキックの場面から始まる。",
-  zh_hans = "球员接另一次射门的球再射门时，必杀技跳过助跑，从踢球开始。",
-  zh_hant = "球員接另一次射門的球再射門時，必殺技跳過助跑，從踢球開始。",
+  zh_hans = "球员接另一次射门的球再射门时，必杀技跳过助跑，从出脚开始。",
+  zh_hant = "球員接另一次射門的球再射門時，必殺技跳過助跑，從出腳開始。",
 }
-parent = "mod_options.game_settings"
 default = 1
 order = 120
 category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 
 # 3DS special tactics (Content/Techniques/supertactics_3ds): 17 retail special tactics open with their 3DS scene.
 # A HIDDEN row, off (owner 2026-12-05: «oculta las animaciones de supertácticas de 3DS, que no se vean in game por
@@ -351,12 +328,12 @@ help = {
   zh_hans = "犯规、必杀技、门将场面、进球和换人会为每个半场增加1至5分钟，并显示“+N”。关闭：没有补时。",
   zh_hant = "犯規、必殺技、門將場面、進球和換人會為每個半場增加1至5分鐘，並顯示「+N」。關閉：沒有補時。",
 }
-parent = "mod_options.game_settings"
 default = 1
 original = 0
 order = 107
 live_switch = true
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_match_time"
 
 # Extra time: the gate (if_option = "extra_time") of the Features/ExtraTime/Rules files (free matches and friendlies level at full time play extra time; minutes in [config.extra_time]).
 [[add]]
@@ -383,12 +360,12 @@ help = {
   zh_hans = "自由比赛和友谊赛打平时进行两个短加时半场，之后由“平局决胜”决定。关闭：保持平局。",
   zh_hant = "自由比賽和友誼賽打平時進行兩個短加時半場，之後由「平局決勝」決定。關閉：保持平局。",
 }
-parent = "mod_options.game_settings"
 default = 1
 original = 0
 order = 108
 restart = true
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_match_time"
 
 # Tie-break: how a match level at its end is decided (Features/Gameplay/Scripts/advantage_judgement.lua reads it at that moment; the PenaltyShootout folders (`<kind>/PenaltyShootout/`)).
 [[add]]
@@ -405,7 +382,6 @@ help = {
   zh_hans = "自由比赛、友谊赛、BB竞技馆和编年史打平时的决胜方式：游戏的优势判定或点球大战。联机时由房主决定。",
   zh_hant = "自由比賽、友誼賽、BB競技館和編年史打平時的決勝方式：遊戲的優勢判定或點球大戰。連線時由房主決定。",
 }
-parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "tie_break_judgement" },
     { value = 1, text = "tie_break_penalties" },
@@ -414,6 +390,7 @@ default = 0
 original = 0
 order = 109
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_match_time"
 
 # CPU vs CPU: Battle Bay matches, and matches vs beaten rivals, start in Commander mode with both teams played by the CPU at the
 # chosen difficulty, each team going through its own moments (Features/CpuVsCpu/Scripts/cpu_vs_cpu.lua, options.toml [config.cpu_vs_cpu]).
@@ -433,9 +410,9 @@ help = {
 }
 default = 0
 original = 0
-parent = "mod_options.game_settings"
 order = 103
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_cpu_vs_cpu"
 
 # Game speed of a CPU vs CPU match; x1 = normal speed.
 [[add]]
@@ -452,7 +429,6 @@ help = {
   zh_hans = "CPU对CPU比赛的速度（x1 = 正常）。",
   zh_hant = "CPU對CPU比賽的速度（x1 = 正常）。",
 }
-parent = "mod_options.game_settings"
 values = [
     { value = 1.0, text = "x1" },
     { value = 1.5, text = "x1.5" },
@@ -463,6 +439,7 @@ values = [
 default = 1.0
 order = 103
 category_key = "mod_options.category_match"
+section_key = "mod_options.section_cpu_vs_cpu"
 
 # Spanish, French, German, Italian and Portuguese texts use the GO name of keshin: the text rewrites of Features/WarriorSpiritName/warrior_spirit_name.toml, read when the texts are merged at the start.
 # No help or label of this row may hold the word keshin in those languages: the rewrite would change it too.
@@ -481,12 +458,12 @@ help = {
   zh_hans = "西班牙语、法语、德语、意大利语和葡萄牙语文本中，游戏和模组的化身显示为GO版名称。重启后生效。",
   zh_hant = "西班牙語、法語、德語、義大利語與葡萄牙語文字中，遊戲與模組的化身顯示為GO版名稱。重新啟動後生效。",
 }
-parent = "mod_options.game_settings"
 default = 0
 game_languages = ["es", "fr", "de", "it", "pt"]
 restart = true
 order = 115
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
 
 # Locked skills: the VictoryRoadDeluxe Skill Board pickers list every technique of the tab, the ones the bag lacks greyed
 # (Features/LockedSkills, docs/mods/basicqol.md B10). Read when a picker opens.
@@ -504,10 +481,10 @@ help = {
   zh_hans = "招式菜单和技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。",
   zh_hant = "招式選單和技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。",
 }
-parent = "mod_options.game_settings"
 default = 1
 order = 117
 category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
 
 # «Ultra»: a fourth level of the game's «Calidad de sombras» and a third of «Calidad de texturas» (graphics tab). The
 # engine has three levels per row: while «Ultra» is set, the game applies Alta / Máxima (`fallback`) with these option
@@ -1031,6 +1008,33 @@ name_plates_dy = 86.0
 icon_x = 344.0
 plain_x = 192.0
 
+[config.title_info_card]
+# The title info card's key square in the pill layer title02_06_information_banner (layout px, y up): centre and half
+# side of its body, which a mouse click must hit (Features/TitleFooter/Patches/title_menu_2/150_info_card.lua). The
+# square is at (522.6, -105) in the card's layout and the group (roadmap card, info card, square) is shifted 885.4
+# across to the screen's centre (Features/TitleFooter/title_info_card.toml): change both together.
+key_x = 1408.0
+key_y = -105.0
+key_half = 33.6
+# The «Roadmap» card left of the info card: its body's centre (card (-660, 0) = (272 - 462, -105) + the shift 885.4) and
+# half sides (310 x 96 card units at the card's scale 0.7), the side list it opens and the title shown over it
+# (Features/Roadmap/roadmap.toml, roadmap_texts.toml).
+roadmap_x = 695.4
+roadmap_y = -105.0
+roadmap_half_w = 217.0
+roadmap_half_h = 67.2
+# The roadmap's Select square on the roadmap card's left edge: its centre across (-440.6 in the card's layout + the shift
+# 885.4); its height and half side are the X square's key_y and key_half.
+roadmap_key_x = 444.8
+roadmap_list = "BasicQOL.Roadmap"
+roadmap_title = "BasicQOL.Roadmap"
+# Whether Select or a click on the roadmap card or its Select square opens the roadmap (owner 2026-12-19: closed for
+# now). Off keeps the card on screen, opens nothing and draws the card and its Select square disabled (owner
+# 2026-12-19: «gris de deshabilitado»): their pictures' grey twins (VRFW's disabled look, tone in mods/VRFW/options.toml
+# [defaults.image.style.locked_mode_card]: saturate, dim) and the Select glyph in VRFW's disabled text shade
+# ([config.disabled_rows] text_shade). The card's look is in Features/TitleFooter/title_roadmap_card.image.toml.
+roadmap_opens = false
+
 [config.sub_window]
 # A list sub window's panel quads: width and height at the layout's two rows, the panel those two rows show, and the
 # rows it grows to before it scrolls.
@@ -1045,6 +1049,13 @@ max_rows = 9
 # plate_slide_seconds: the player page's slide-in animation the passive editor waits for after opening it.
 screen_open_seconds = 2
 plate_slide_seconds = 0.33
+# The popup's window (Features/CharaList/Patches/chara_bank_menu/160_bank_player_popup.lua): window_x its centre and
+# window_top its top edge (y down is negative), on the top of the bank's list panel so it hides neither the tabs nor the
+# list header; explanation_below how far under that top the explanation window sits (retail: window -130, explanation
+# -689, so it shows under a six-row window).
+window_x = 480
+window_top = -238
+explanation_below = 559
 
 [config.dock_panel]
 # The team dock panel's placers, in real seconds (never Steps: menus run at any frame rate). still_seconds: how long a
@@ -1233,6 +1244,7 @@ help = {
 default = 0
 order = 190
 category_key = "mod_options.category_cheats"
+section_key = "mod_options.section_team"
 
 # Album recruiting: a missing player of the player album signed for Friendship Points (Features/Album/Patches/all/105_album_recruit.lua).
 [[add]]
@@ -1254,6 +1266,7 @@ default = 0
 screens = ["album"]
 order = 191
 category_key = "mod_options.category_cheats"
+section_key = "mod_options.section_album"
 
 # Album filter: while on (default), a player of a team not beaten yet shows «???» (Features/Album/Scripts/album.lua,
 # [config.album_unlock] sources); off = every row revealed, the save's unlocks kept. Its own row since 2026-12-11 (owner
@@ -1277,6 +1290,7 @@ default = 1
 screens = ["album"]
 order = 192
 category_key = "mod_options.category_cheats"
+section_key = "mod_options.section_album"
 
 [config.team_templates]
 # Team templates of the team dock (11 to 999); the game's 11 docks hold 11 of them, the others are stored with the save.
@@ -1516,7 +1530,6 @@ help = {
   zh_hans = "球员卡牌显示的内容：等级徽章、卡牌下方的名字牌，或都不显示。",
   zh_hant = "球員卡牌顯示的內容：等級徽章、卡牌下方的名字牌，或都不顯示。",
 }
-parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "cln_none" },
     { value = 1, text = "cln_level" },
@@ -1556,7 +1569,6 @@ help = {
   zh_hans = "主菜单以你的队伍所在的3D房间为背景。俱乐部会所：每个模式一个镜头。更衣室：一个宽视角画面。测试中。",
   zh_hant = "主選單以你的隊伍所在的3D房間為背景。俱樂部會所：每個模式一個鏡頭。更衣室：一個寬視角畫面。測試中。",
 }
-parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "original_value" },
     { value = 1, text = "menu_scene_clubhouse" },
@@ -1598,7 +1610,6 @@ help = {
   zh_hans = "由同一位日语声优配音的不同角色，共享其中一方缺少的必杀技喊声。",
   zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。",
 }
-parent = "mod_options.game_settings"
 default = 1
 restart = true  # the voice banks are built at the start
 order = 119
@@ -1619,22 +1630,16 @@ prefer_learners = true
 # shop_menu: the Special Moves shop (owner 2026-12-08).
 need_any_menu = ["team_dock_common_top_menu", "soccer_top_menu", "shop_menu"]
 off_with_menus = ["chronicle_mode_top_menu", "team_dock_menu_rpg_battle"]
-# Menus hidden while the cut-in plays; header layers hidden in bar_menus. rpg_info_window = the field HUD a menu scene
-# keeps under its menus (the day badge «MIÉ» rpg00_07_weekday_timezone_guide, the minimap and its button guides).
+# Menus taken off the screen while the cut-in plays (VRFW.menu_veil: every layer of each, header, background, cards and
+# the layers other mods add included), the list's parent menu too; hide_menus are also stopped, veil_menus keep running.
+# rpg_info_window = the field HUD a menu scene keeps under its menus. The menu background stays under the event: the
+# preview opens VRFW's backdrop screen (vrfw_backdrop_menu, the background in the background pass) over the veiled menus.
 hide_menus = ["ability_list_menu", "shop_menu", "market_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu", "rpg_info_window"]
+veil_menus = []
 # The effects hung on a card (the moving frame of a Diamond / Fabled player, the avatar's) have a draw plane of their own,
-# which hiding the menu leaves as it was: in every menu of hide_menus, the card_effects of these layers go with the menu.
+# which the veil does not reach: in every veiled menu, the card_effects of these layers go under the event with it.
 card_effect_layers = ["team00_01_chara_card_for_soccer", "team00_01_chara_card_for_ability", "team00_01_chara_card_for_kizuna_link", "soccer11_04_formation_chara_status"]
 card_effects = ["ega1400a_1", "ega1400a_2", "ega1450a_1", "ega1450a_2", "ega1450a_3"]
-bar_menus = ["team_dock_common_top_menu", "soccer_top_menu", "soccer_team_dock_menu", "rpg_info_window"]
-bar_layers = ["mainmenu90_01_header", "mainmenu90_03_header_rank", "mainmenu90_31_doc_item", "mainmenu90_05_content_guide_line01", "mainmenu90_06_content_guide_line03", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "team00_40_change_page_guide", "rpg00_01_minimap", "rpg00_02_purpose", "rpg00_02s_purpose", "rpg00_03_progress_gauge", "rpg00_05_menu_button_guide", "rpg00_05t_kizuna_town_menu_button_guide", "rpg00_05tm_change_time_zone_menu_button_guide", "rpg00_05t_rpg_areamap_button_guide", "rpg00_07_weekday_timezone_guide", "rpg00_08_inacode_button_guide", "rpg10_02_talkicon_off_screen"]
-# Layers of the list screen hidden while the cut-in plays (every shown instance): the whole-menu hide leaves them drawn.
-# The move card, the list's own button guide (its base and the entries, instances of mainmenu01_07_button_guide:
-# «Filtro», «Buscar», «Previsualizar»), its return arrow, its help band and its page guide (the page dots); in the shop
-# its button guide base shopmenu01_06_base_button_guide and the header mainmenu90_01_header, which sit in shop_menu. Layers
-# another mod adds over the screen are not listed here: that mod declares them with VRFW.paint.overlay, and the preview
-# hides them too.
-list_layers = ["team02_02_skill_detail_info", "mainmenu01_06_base_button_guide", "shopmenu01_06_base_button_guide", "mainmenu90_01_header", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "mainmenu90_05_content_guide_line01", "team00_40_change_page_guide"]
 # Menu and layer that hold the performer's model.
 carrier_menu = "chara_model_only_view_menu"
 carrier_layer = "rpg99_99_chara_model_only_view"
@@ -1653,11 +1658,9 @@ back_skips = true
 
 [config.celebration_preview]
 # Goal celebration preview (R3 on a player's celebration list): plays with the values of [config.tech_preview]; these
-# menus and layers join its lists, since the whole-menu hide leaves drawn what a screen keeps in a common layer group
-# (the formation's cursor, guides and background, the dock's cards and graphs).
+# menus join its lists (the celebration list's screen and the team dock under it).
 hide_menus = ["soccer_performance_change_menu", "team_dock_menu"]
-bar_menus = ["soccer_formation_menu", "team_dock_menu"]
-bar_layers = ["cmn05_01_cursor", "mainmenu01_06_base_button_guide_right", "win05_01_general_sub_list_formation", "win05_02_general_sub_list_item", "team14_04_team_dock_change_guide", "soccer11_01_formation_bg", "team02_03_skill_change_explanation", "team01_01_list_item_locator", "team01_02_list_item", "team01_04_team_name_bar", "team01_04_p1_team_name_frame", "team01_04_p2_deck_name_frame", "team01_05_team_dock_no", "team01_06_team_dock_active_team_mark", "team11_01_personal_plate", "soccer11_04_formation_chara_status", "soccer11_05_formation_status_base", "soccer11_06_formation_status_graph_base", "soccer11_06_p1_formation_status_graph_param_num", "soccer11_07_formation_status_graph", "soccer11_08_formation_chara_equip_item", "soccer11_16_rpg_attack_defense_param", "team11_03_seasonal_player_plate", "mainmenu04_06_team_atdf", "mainmenu04_05_story_soccer_start_button", "soccer00_40_username", "cmn01_12_new_icon_for_change_dock_arrow", "cmn01_10_new_icon_ability", "mainmenu90_00_background", "mainmenu90_00_p1_background", "vroad01_51_tournament_team_icon"]
+veil_menus = ["soccer_formation_menu", "team_dock_menu"]
 
 [config.shop_preview]
 # The shop's move card with the move's banner on top (Features/TechPreview/shop_preview.toml, its patch

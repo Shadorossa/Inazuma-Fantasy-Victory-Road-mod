@@ -1,0 +1,125 @@
+type = "VRFW.Framework.Catalog"
+# The game's shop tabs (v7.2.1, docs/framework/shop-tabs.md). Read by the shop merge (vrfw_content item shop_tabs), the
+# item build's row limits and the ModManager's shop sheet.
+#
+# `[[tab]]`: a shop lists a row in the tab of its item's kind, nie.exe `Item.ShopSlotType` (0x1199130: item category,
+# item_config column 5, and sub-kind, column 6 -> slot type). A tab that names `sub_kinds` takes only those of its
+# categories, before a tab that names only the category; a category no tab names is listed in no tab. The shop shows
+# the tabs its rows fill in slot order (`Shop.BuildTabList`, 0x1199380); each title is the text id of the shop menu's
+# Lua (shop_inc `GetTabTextIdByShopSlotType`). Slots 9 and 10 hold rows without an item (spirit trades): no item kind.
+#
+# `[[sub_kind]]`: the item sub-kinds a shop merge category's `tab` may list: the game tab that lists them and the tab
+# icon type of their rows (the move list's category icons).
+
+[[tab]]  # key items, and the special-move items of a sub-kind no other tab names
+slot = 1
+text = 2018032450
+categories = [20, 160]
+
+[[tab]]  # kits
+slot = 2
+text = 567165775
+categories = [80]
+
+[[tab]]  # crests
+slot = 3
+text = 2631538076
+categories = [90]
+
+[[tab]]  # boots
+slot = 4
+text = 701057748
+categories = [30]
+
+[[tab]]  # bracelets
+slot = 5
+text = 3770472140
+categories = [40]
+
+[[tab]]  # pendants
+slot = 6
+text = 2308591655
+categories = [50]
+
+[[tab]]  # special equipment
+slot = 7
+text = 2609448219
+categories = [60]
+
+[[tab]]  # outfits
+slot = 8
+text = 3974924579
+categories = [140]
+
+[[tab]]  # stickers
+slot = 11
+text = 1100051428
+categories = [180]
+
+[[tab]]  # Kizuna town objects and animals
+slot = 12
+text = 2928349231
+categories = [150, 170]
+
+[[tab]]  # special tactics
+slot = 13
+text = 3468619873
+categories = [110]
+
+[[tab]]  # the six-sense item
+slot = 14
+text = 498819128
+categories = [160]
+sub_kinds = [177]
+
+[[tab]]  # titles
+slot = 15
+text = 1182985416
+categories = [120]
+
+[[tab]]  # special moves
+slot = 16
+text = 767498985
+categories = [160]
+sub_kinds = [121, 161, 162, 163, 164]
+
+[[tab]]  # keshin, miximax, armour, totem and soul moves
+slot = 17
+text = 3595119045
+categories = [160]
+sub_kinds = [125, 171, 172, 173, 174, 175, 176]
+
+[[tab]]  # consumables
+slot = 18
+text = 3914064553
+categories = [10]
+
+[[tab]]  # name plates
+slot = 19
+text = 2820232589
+categories = [190]
+
+[[tab]]  # synergy items
+slot = 20
+text = 1857143178
+categories = [230]
+
+[[sub_kind]]  # shot special moves
+item_sub = 161
+split = 16
+icon = 27
+
+[[sub_kind]]  # dribble special moves
+item_sub = 162
+split = 16
+icon = 28
+
+[[sub_kind]]  # block special moves
+item_sub = 163
+split = 16
+icon = 29
+
+[[sub_kind]]  # catch special moves
+item_sub = 164
+split = 16
+icon = 30

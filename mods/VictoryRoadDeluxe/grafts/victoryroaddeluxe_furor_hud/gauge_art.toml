@@ -2,11 +2,10 @@
 # into the atlases below; every sprite's name follows a pattern of `sprites` (its crc is the sprite id). Lengths are
 # layout units of the scoreboard; frames are Strikers frames (60 per second).
 
-# The fill is drawn in `steps` crop steps: step k shows k / steps of the fill art. Step k's crop is crop_first (per
-# side, below) + (k - 1) * crop_step wide: the crest-side gap plus k / steps of the fill art (the fill sits in the box
-# at side 0 (28, 5) px, side 1 (15, 6) px).
+# Each fill-type piece (base, glow, stripes, the cost preview) is ONE sprite, the whole fill, cut at run time from its
+# crest-side end (VRFW.sprite_clip, docs/framework/sprite-clip.md). The level is drawn in `steps` steps: step k shows
+# k / steps of the fill art past the side's `lead` (below), so a sprite is cut again only when the step changes.
 steps = 48
-crop_step = 6.0
 
 # The atlases, and which atlas (place in `atlases`) holds each part; the stripes have one atlas per animation frame.
 atlases = [
@@ -19,38 +18,43 @@ atlases = [
 atlas_of = { max = 1, trough = 1, spark = 1, base = 1, glow = 1 }
 stripe_atlas = { up = [2, 2, 3, 3], down = [4, 4, 5, 5] }
 
-# Sprite names: %s = the side's letter, then the crop step (%02d, 1 .. steps); a stripe adds its look (up / down) and
-# its animation frame (1 .. the look's stripe_atlas entries).
+# Sprite names: %s = the side's letter; a stripe adds its look (up / down) and its animation frame (1 .. the look's
+# stripe_atlas entries).
 [sprites]
 max = "furor_gauge_%s_max"
 trough = "furor_gauge_%s_trough"
 spark = "furor_gauge_%s_spark"
-base = "furor_gauge_%s_base_%02d"
-glow = "furor_gauge_%s_glow_%02d"
-stripe = "furor_gauge_%s_%s%d_%02d"
+base = "furor_gauge_%s_base"
+glow = "furor_gauge_%s_glow"
+stripe = "furor_gauge_%s_%s%d"
 
-# Sizes of the Max flames, the trough's box (it holds every fill-type piece) and a sparkle.
+# Sizes of the Max flames, the trough's box (it holds every fill-type piece) and a sparkle; box_px = the box's size in
+# the pictures (a cut fill's px are drawn at box / box_px units each).
 [sizes]
 max = [336.0, 66.0]
 box = [306.0, 42.0]
+box_px = [816, 112]
 spark = [24.0, 24.0]
 
 # Per side (0 = own, left; 1 = rival, right): its sprite letter; how far the Max flames and the box reach inward past
-# the bar's crest-side end (reach) and stand above its middle (rise); crop_first: the width of crop step 1;
-# max_to_crest: the sparkle x of the crest end.
+# the bar's crest-side end (reach) and stand above its middle (rise); lead: px of the fill sprite at its crest-side end before the fill's first
+# step (the crest-side gap); keep: the sprite's end that stays when it is cut (the crest side); max_to_crest: the
+# sparkle x of the crest end.
 
 [side.0]
 letter = "l"
 reach = { max = 21.0, box = 7.5 }
 rise = { max = 0.0, box = -1.5 }
-crop_first = 13.5
+lead = 20
+keep = "right"
 max_to_crest = 210
 
 [side.1]
 letter = "r"
 reach = { max = 19.5, box = 4.5 }
 rise = { max = 0.0, box = -1.5 }
-crop_first = 11.625
+lead = 15
+keep = "left"
 max_to_crest = 211
 
 # The Strikers sparkles of a full gauge: unit = layout units per sparkle unit, middle = the sparkle y of the bar's

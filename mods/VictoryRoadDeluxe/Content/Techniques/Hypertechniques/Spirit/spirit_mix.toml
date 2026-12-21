@@ -67,6 +67,9 @@ chance = 0.3
 interval_s = [3.0, 6.0]
 states = ["InPlay"]
 idle_only = true
+# with his miximax running he may answer a duel, a shot or a save with the partner's technique: one draw of `chance` per
+# choice, at the cost and under the limits of a player's press
+technique_states = ["FocusBtl", "Zone"]
 
 # Who holds what. The user's players: the mod's own store (Scripts/spirit_slots.lua), never the retail board, then the auras
 # of their retail technique list (a character with a keshin or a totem in retail has it by default). Rivals: their team rows.
@@ -130,7 +133,9 @@ cooldown_s = 60.0
 permanent = true
 states = ["InPlay", "FocusBtl", "Zone"]
 free_lent_slot = true
-cpu = false
+# a rival whose team gives him one (`mode_change_with` of his line) changes on his own ([add.cpu], as a miximax) and is
+# himself again after this many seconds; his wait (cooldown_s) counts from there. No rival changes without it.
+cpu_time_s = 60.0
 become_partner = true
 release_button = false
 change_table = "ModeChange"

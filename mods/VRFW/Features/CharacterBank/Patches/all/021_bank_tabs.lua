@@ -27,7 +27,7 @@ if VRFW.bank_tabs == nil then
     SE_MOVE = VRFW.name_ids.sy0005,   -- the L1 / R1 step's move sound (a page turn plays VRFW.tab_pager's own)
     RETAIL_BAR = 11,          -- the tabs the retail bar layout places (LISTVIEW.UpdateAttachTabNum)
     -- The series slots the game's bank filter has: CMND_SET_CHARA_BANK_LIST_FILTER fills a block with one team list
-    -- per series slot 1..9, and its card test (nie.exe v7.2.1 0xD6C580, Ghidra export) reads only slots with
+    -- per series slot 1..9, and its card test (nie.exe v7.3.1 0xD69640, Ghidra export) reads only slots with
     -- (slot - 1) < 9 (block + slot * 0x104 bytes, the card's series bit at +0x42). An option past 9 is never read, so
     -- this is the engine's limit, not a list of series: a mod's series reaches its cards through its own tab instead.
     FILTER_SERIES_SLOTS = 9,

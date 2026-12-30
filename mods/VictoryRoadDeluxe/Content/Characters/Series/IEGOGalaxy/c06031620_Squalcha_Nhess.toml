@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Squalcha_Nhess"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#84698C", face = "#B7DCE5", iris = "#E0B3B6", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#84698C", face = "#B7DCE5", iris = "#E0B3B6", zones = { hair = "c06031620_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 117, control = 204, technique = 173, pressure = 239, physical = 220, intelligence = 281, agility = 232, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Waterfall" = 5,
-  "VR.Technique.Land_Of_Ice" = 18,
-  "VR.Technique.Duskfall" = 38,
-  "VR.Technique.Logicstical_Sync" = 50,
-}
+[techniques]
+"VR.Technique.Waterfall" = 5
+"VR.Technique.Land_Of_Ice" = 18
+"VR.Technique.Duskfall" = 38
+"VR.Technique.Logicstical_Sync" = 50
 
-[edit.passive]
-name = {
-  en = "Freedom of Movement",
-  es = "Libertad de movimientos",
-  fr = "Liberté de mouvement",
-  de = "Bewegungsfreiheit",
-  it = "Libertà di movimento",
-  pt = "Liberdade de movimentos",
-  ja = "動きの自由",
-  zh_hans = "行动自如",
-  zh_hant = "行動自如",
-}
+[passive]
+name = "Freedom_Of_Movement"
 effects = { agility = "+2%", to = "team" }

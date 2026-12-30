@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Haniwa_Pawlo"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#AC8864", face = "#AC8864", iris = "#92694E", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "", face = "#AC8864", iris = "#000000", zones = { hair = "c06037960_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 193, control = 185, technique = 174, pressure = 230, physical = 252, intelligence = 262, agility = 219, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 1,
-  "VR.Technique.Samba_Strike" = 30,
-  "VR.Technique.Look_UFO" = 54,
-  "VR.Technique.La_Flamme" = 70,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 1
+"VR.Technique.Samba_Strike" = 30
+"VR.Technique.Look_UFO" = 54
+"VR.Technique.La_Flamme" = 70
 
-[edit.passive]
-name = {
-  en = "Shared Domain",
-  es = "Dominio compartido",
-  fr = "Domaine partagé",
-  de = "Geteilte Herrschaft",
-  it = "Dominio condiviso",
-  pt = "Domínio compartilhado",
-  ja = "共有の支配",
-  zh_hans = "共享主宰",
-  zh_hant = "共享主宰",
-}
+[passive]
+name = "Shared_Domain"
 effects = { control = "+2%", to = "team" }

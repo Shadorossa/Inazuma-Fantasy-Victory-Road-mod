@@ -3,13 +3,11 @@
 if VRFW.mode == nil then
   local OPEN_MENU = 433545986      -- CMND_OPEN_MENU_OBJECT
 
-  --- Advanced: Table of the mode engine; holds the running mode, log and story provider.
-  VRFW.mode = { run = nil, log = {}, story_provider = nil }
+  --- Advanced: Table of the mode engine; holds the running mode and story provider.
+  VRFW.mode = { run = nil, story_provider = nil }
 
   local function note(...)
-    if #VRFW.mode.log < 200 then
-      VRFW.mode.log[#VRFW.mode.log + 1] = table.concat({...}, " ")
-    end
+    VRFW.mode.logger("mode_engine")(...)
   end
 
   -- Internal: The engine answers (VERSION); without the plugin every query is empty and every mode counts as on.
@@ -415,6 +413,9 @@ if VRFW.mode == nil then
     local ok, why = VRFW.slots.load(slot, { log = function(...) note("save_slot", run.key, ...) end })
     -- a load that went ahead replaced this script VM; here it was refused
     note("save_slot refused", run.key, tostring(ok), tostring(why))
+    if why ~= nil and why ~= "" and type(VRFW.question) == "table" then
+      pcall(VRFW.question.notice, why)
+    end
     return finish(run, false)
   end
 
@@ -427,9 +428,7 @@ if VRFW.mode == nil then
       local m = VRFW.ids.crc32(run.arg)
       VRFW.host.command(OPEN_MENU, m)
       coroutine.yield()
-      while funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, m) do
-        coroutine.yield()
-      end
+      VRFW.menu.wait_closed(m)
       return finish(run, false)
     elseif run.action == "root_menu" then
       return root_menu(run)
@@ -589,7 +588,7 @@ if VRFW.mode == nil then
     end
     local ok, err = coroutine.resume(run.co)
     if not ok then
-      note("error", run.key, tostring(err))
+      VRFW.mode.logger("mode_engine").warn("error", run.key, tostring(err))
       finish(run, false)
     end
   end

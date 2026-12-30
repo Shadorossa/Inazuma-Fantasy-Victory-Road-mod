@@ -89,13 +89,22 @@ do
 
   -- One line of a message with an overlay: while the overlay draws, its card line and its cost row are the blank line
   -- (the overlay writes them over the card and beside the icons); else the card line is the card text and each item
-  -- token of the cost row is the item's name.
+  -- token of the cost row is the item's name. The first line of an item grid is the blank line too, or the items' names.
   local function overlay_line_text(line, fields, drawn)
     local Q = VRFW.question
     local card_at = line:find(Q.CARD_MARK, 1, true)
     local has_icon = line:find(Q.ICON_PATTERN) ~= nil
-    if drawn and (card_at ~= nil or has_icon) then
+    local grid = line == Q.GRID_MARK
+    if drawn and (card_at ~= nil or has_icon or grid) then
       return VRFW.level_picker.fill("VRFW.Text.LevelPickerBlankLine")
+    end
+    if grid then
+      local names, i = {}, 1
+      while fields["g" .. i] ~= nil do
+        names[i] = tostring(VRFW.host.command(VRFW.commands.GET_ITEM_PARAM, fields["g" .. i], 0) or "?")
+        i = i + 1
+      end
+      return Q.list(names, fields.grid_lines)
     end
     if card_at ~= nil then
       local card = line:sub(card_at + #Q.CARD_MARK)

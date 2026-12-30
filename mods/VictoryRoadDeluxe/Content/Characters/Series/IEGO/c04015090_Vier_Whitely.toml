@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Vier_Whitely"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6" }
 stats = { kick = 219, control = 258, technique = 232, pressure = 188, physical = 174, intelligence = 192, agility = 169, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flying_Fish" = 21,
-  "VR.Technique.Parkour_Power" = 35,
-  "VR.Technique.Warhead" = 39,
-  "VR.Technique.Northern_Impact" = 41,
-}
+[techniques]
+"VR.Technique.Flying_Fish" = 21
+"VR.Technique.Parkour_Power" = 35
+"VR.Technique.Warhead" = 39
+"VR.Technique.Northern_Impact" = 41
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "fw", same_team = true } }

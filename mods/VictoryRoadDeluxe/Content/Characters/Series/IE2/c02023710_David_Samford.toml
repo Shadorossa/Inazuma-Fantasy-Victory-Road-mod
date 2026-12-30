@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.David_Samford@IE2"
 tags = ["striker", "noble"]
-
-[edit.base]
-birthday = { month = 5, day = 8 }
-
-[edit.model]
-colours = { hair = "#C9E5D7", face = "#C6A272", iris = "#BE5D36", skin = "#C6A272" }
-
-[edit.param]
+colours = { hair = "#C9E5D7", face = "#C6A272", iris = "#BE5D36" }
 growth_pattern = "specialist"
 stats = { kick = 292, control = 251, technique = 248, pressure = 211, physical = 130, intelligence = 219, agility = 169, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gale_Dash" = 1,
-  "VR.Technique.Emperor_Penguin_No_2" = 1,
-  "VR.Technique.Emperor_Penguin_No_1" = 60,
-  "VR.Technique.Space_Penguin" = 70,
-}
+[base]
+birthday = { month = 5, day = 8 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Gale_Dash" = 1
+"VR.Technique.Emperor_Penguin_No_2" = 1
+"VR.Technique.Emperor_Penguin_No_1" = 60
+"VR.Technique.Space_Penguin" = 70
+
+[passive]
 name = {
   en = "Emperor of the Penguins",
   es = "Emperador de los pingüinos",
@@ -37,6 +29,6 @@ name = {
 effects = { technique_power = "+8%", if = { technique = { family = "Penguin" } }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Penguin_Dash"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Penguin_Dash"

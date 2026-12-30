@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Claude_Hammer"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#604F6A", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#604F6A", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 178, control = 230, technique = 266, pressure = 236, physical = 153, intelligence = 235, agility = 193, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pancake_Defence" = 4,
-  "VR.Technique.Driving_Header" = 30,
-  "VR.Technique.Straight_Counter" = 41,
-  "VR.Technique.Air_Ride" = 49,
-}
+[techniques]
+"VR.Technique.Pancake_Defence" = 4
+"VR.Technique.Driving_Header" = 30
+"VR.Technique.Straight_Counter" = 41
+"VR.Technique.Air_Ride" = 49
 
-[edit.passive]
-name = {
-  en = "Shooting Start",
-  es = "Arranque de remate",
-  fr = "Élan de frappe",
-  de = "Schussansatz",
-  it = "Slancio al tiro",
-  pt = "Arranque de chute",
-  ja = "シュートへの踏み込み",
-  zh_hans = "射门启动",
-  zh_hant = "射門啟動",
-}
+[passive]
+name = "Shooting_Start"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Shot", by = "same_group", group = "unaffiliated" }, stack = { max = 3, seconds = 60 } }

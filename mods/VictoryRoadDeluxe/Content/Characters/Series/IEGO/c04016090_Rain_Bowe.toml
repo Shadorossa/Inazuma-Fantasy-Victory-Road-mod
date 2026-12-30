@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rain_Bowe"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#FDFEFF", face = "#F6E5CB", iris = "#3D56DF", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#FDFEFF", face = "#F6E5CB", iris = "#3D56DF", zones = { hair = "c04016090_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 235, technique = 243, pressure = 211, physical = 140, intelligence = 217, agility = 180, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rainbow_Bubble_Burst" = 4,
-  "VR.Technique.Bouncing_Bunny" = 15,
-  "VR.Technique.Emperor_Penguin_7" = 35,
-  "VR.Technique.Dance_On_Air" = 44,
-}
+[techniques]
+"VR.Technique.Rainbow_Bubble_Burst" = 4
+"VR.Technique.Bouncing_Bunny" = 15
+"VR.Technique.Emperor_Penguin_7" = 35
+"VR.Technique.Dance_On_Air" = 44
 
-[edit.passive]
-name = {
-  en = "Shooting Start",
-  es = "Arranque de remate",
-  fr = "Élan de frappe",
-  de = "Schussansatz",
-  it = "Slancio al tiro",
-  pt = "Arranque de chute",
-  ja = "シュートへの踏み込み",
-  zh_hans = "射门启动",
-  zh_hant = "射門啟動",
-}
+[passive]
+name = "Shooting_Start"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Shot", by = "same_group", group = "unaffiliated" }, stack = { max = 3, seconds = 60 } }

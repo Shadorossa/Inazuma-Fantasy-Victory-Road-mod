@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Carl_Rissian"
 tags = ["beast", "veteran"]
-
-[edit.model]
-colours = { hair = "#391E37", face = "#FFC988", iris = "", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#391E37", face = "#FFC988" }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 297, technique = 209, pressure = 154, physical = 158, intelligence = 220, agility = 153, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Great_Wall" = 27,
-  "VR.Technique.Fractal_Repeller" = 27,
-  "VR.Technique.Desert_Blast" = 40,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Great_Wall" = 27
+"VR.Technique.Fractal_Repeller" = 27
+"VR.Technique.Desert_Blast" = 40
 
-[edit.passive]
-name = {
-  en = "Tense Calm",
-  es = "Calma tensa",
-  fr = "Calme tendu",
-  de = "Gespannte Ruhe",
-  it = "Calma tesa",
-  pt = "Calma tensa",
-  ja = "張り詰めた静寂",
-  zh_hans = "紧绷的平静",
-  zh_hant = "緊繃的平靜",
-}
+[passive]
+name = "Tense_Calm"
 effects = { tension_cost = "-3%", if = { score = "winning" }, to = "team" }

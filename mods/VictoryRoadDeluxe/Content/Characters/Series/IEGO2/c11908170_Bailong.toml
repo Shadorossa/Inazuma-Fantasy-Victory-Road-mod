@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # FW/MF · wind
-[[edit]]
-id = "VR.Character.Bailong@GO2_3"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#6197A3", face = "#F0CFB0", iris = "#A1601C", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#6197A3", face = "#F0CFB0", iris = "#A1601C" }
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.White_Hurricane" = 12,
-  "VR.Technique.Warp_Step" = 26,
-  "VR.Technique.Dragon_Drive" = 45,
-  "VR.Technique.Zero_Magnum" = 67,
-}
 spirit = { "VR.Keshin.White_Wyvern" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.White_Hurricane" = 12
+"VR.Technique.Warp_Step" = 26
+"VR.Technique.Dragon_Drive" = 45
+"VR.Technique.Zero_Magnum" = 67
+
+[passive]
 name = {
   en = "Dragon Unleashed",
   es = "Dragón desatado",
@@ -34,6 +26,6 @@ name = {
 }
 effects = { agility = "-2%", per = "eternal_light", to = "rival" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Shining_Thunder"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Shining_Thunder"

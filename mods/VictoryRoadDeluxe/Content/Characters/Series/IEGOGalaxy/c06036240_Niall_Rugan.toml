@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Niall_Rugan"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#2E90AD", face = "#B7DCE5", iris = "", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#2E90AD", face = "#B7DCE5" }
 growth_pattern = "specialist"
 stats = { kick = 240, control = 231, technique = 290, pressure = 154, physical = 240, intelligence = 171, agility = 201, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 17,
-  "VR.Technique.Spin_Out" = 27,
-  "VR.Technique.Tornado_Tunnel" = 38,
-  "VR.Technique.Hydro_Flow" = 43,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 17
+"VR.Technique.Spin_Out" = 27
+"VR.Technique.Tornado_Tunnel" = 38
+"VR.Technique.Hydro_Flow" = 43
 
-[edit.passive]
-name = {
-  en = "Wind Rhythm",
-  es = "Compás del viento",
-  fr = "Cadence du vent",
-  de = "Takt des Windes",
-  it = "Ritmo del vento",
-  pt = "Compasso do vento",
-  ja = "風のリズム",
-  zh_hans = "风之节拍",
-  zh_hant = "風之節拍",
-}
+[passive]
+name = "Wind_Rhythm_2"
 effects = { technique_stat = "+4%", per = "wind" }

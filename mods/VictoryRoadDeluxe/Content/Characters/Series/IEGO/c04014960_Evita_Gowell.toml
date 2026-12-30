@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Evita_Gowell"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#906A57", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#906A57", face = "#F8C89A", iris = "#AC6C62", zones = { hair = "c04014960_hair.png" } }
 stats = { kick = 163, control = 213, technique = 197, pressure = 215, physical = 219, intelligence = 204, agility = 224, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand_Forest" = 1,
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Shadow_Catch" = 30,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.God_Hand_Forest" = 1
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Shadow_Catch" = 30
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

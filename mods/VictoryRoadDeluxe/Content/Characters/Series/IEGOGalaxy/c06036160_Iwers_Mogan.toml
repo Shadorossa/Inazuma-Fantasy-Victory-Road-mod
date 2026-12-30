@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Iwers_Mogan"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#364363", face = "#C0DBD2", iris = "#A43433", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#364363", face = "#C0DBD2", iris = "#A43433", zones = { hair = "c06036160_hair.png" } }
 stats = { kick = 279, control = 262, technique = 231, pressure = 221, physical = 188, intelligence = 243, agility = 170, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Zephyr_Shot" = 23,
-  "VR.Technique.Legendary_Wolf" = 36,
-  "VR.Technique.Brimstone_Rain" = 51,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Zephyr_Shot" = 23
+"VR.Technique.Legendary_Wolf" = 36
+"VR.Technique.Brimstone_Rain" = 51
 
-[edit.passive]
-name = {
-  en = "Wind Strike",
-  es = "Remate del viento",
-  fr = "Frappe du vent",
-  de = "Windschuss",
-  it = "Tiro del vento",
-  pt = "Chute do vento",
-  ja = "風のシュート",
-  zh_hans = "风之射门",
-  zh_hant = "風之射門",
-}
+[passive]
+name = "Wind_Strike"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

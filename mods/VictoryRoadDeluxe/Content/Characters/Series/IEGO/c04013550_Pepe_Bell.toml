@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pepe_Bell"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#428351", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#428351", face = "#F1B67B", iris = "#000000", skin = "#F1B67A", zones = { face = "c04013550_face.png" } }
 stats = { kick = 169, control = 203, technique = 201, pressure = 200, physical = 235, intelligence = 240, agility = 190, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = 3,
-  "VR.Technique.Great_Wall" = 15,
-  "VR.Technique.Center_Scythe_Slice" = 19,
-  "VR.Technique.Am_Bush" = 46,
-}
+[techniques]
+"VR.Technique.The_Wall" = 3
+"VR.Technique.Great_Wall" = 15
+"VR.Technique.Center_Scythe_Slice" = 19
+"VR.Technique.Am_Bush" = 46
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

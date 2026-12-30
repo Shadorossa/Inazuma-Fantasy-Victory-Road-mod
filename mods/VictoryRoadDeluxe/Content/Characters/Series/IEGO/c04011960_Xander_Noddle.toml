@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Xander_Noddle"
 tags = ["trickster", "mystic"]
-
-[edit.model]
-colours = { hair = "#555450", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#B94649", face = "#F1B67C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 213, technique = 209, pressure = 201, physical = 211, intelligence = 262, agility = 178, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Copy_Cut" = 2,
-  "VR.Technique.Burning_Bomb" = 20,
-  "VR.Technique.Spider_Web" = 26,
-  "VR.Technique.Pyrokinetic" = 27,
-}
+[techniques]
+"VR.Technique.Copy_Cut" = 2
+"VR.Technique.Burning_Bomb" = 20
+"VR.Technique.Spider_Web" = 26
+"VR.Technique.Pyrokinetic" = 27
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

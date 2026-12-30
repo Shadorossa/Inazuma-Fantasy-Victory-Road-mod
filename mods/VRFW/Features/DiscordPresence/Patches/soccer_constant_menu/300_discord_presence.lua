@@ -71,14 +71,16 @@ do
 
     -- The game sends the clock to the scoreboard as it runs: only a new minute is reported.
     if type(set_time) == "function" then
-      SetGameTime = function(m, ...)
-        local r = table.pack(set_time(m, ...))
+      local function after_clock(m, ...)
         local now = tonumber(m)
         if now ~= nil and now ~= minute then
           minute = now
           report()
         end
-        return table.unpack(r, 1, r.n)
+        return ...
+      end
+      SetGameTime = function(m, ...)
+        return after_clock(m, set_time(m, ...))
       end
       VRFW.host.record_wrapper(SetGameTime, set_time)
     end

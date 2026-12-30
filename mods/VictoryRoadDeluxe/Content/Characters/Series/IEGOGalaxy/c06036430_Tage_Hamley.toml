@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tage_Hamley"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#E7E7E7", face = "#E7E7E7", iris = "#9B3E16", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#E7E7E7", face = "#E7E7E7", iris = "#9B3E16" }
 growth_pattern = "specialist"
 stats = { kick = 281, control = 282, technique = 278, pressure = 127, physical = 196, intelligence = 221, agility = 188, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 10,
-  "VR.Technique.Heel_Kick" = 25,
-  "VR.Technique.Swallow_Counter" = 35,
-  "VR.Technique.Dust_Javelin" = 51,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 10
+"VR.Technique.Heel_Kick" = 25
+"VR.Technique.Swallow_Counter" = 35
+"VR.Technique.Dust_Javelin" = 51
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

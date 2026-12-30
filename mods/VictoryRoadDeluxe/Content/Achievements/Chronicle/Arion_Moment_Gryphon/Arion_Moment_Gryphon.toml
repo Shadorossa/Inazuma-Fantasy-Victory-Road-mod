@@ -1,6 +1,5 @@
 type = "VRFW.Achievement"
-# Arion Sherwind's «Momento» card with Matei Gryphon (Features/Rarities/MomentCards/arion_sherwind_gryphon.toml): every match
-# tile of every GO, Chrono Stone and Galaxy Taisen Route (Content/Teams/Chronicle/chain_go_*, chain_cs_*, chain_gx_*: the
+# Every match tile of every GO, Chrono Stone and Galaxy Taisen Route (Content/Teams/Chronicle/chain_go_*, chain_cs_*, chain_gx_*: the
 # boards whose readable names start with the series prefix) won with rank S or better (owner 2026-11-23). Measured from
 # the save slot's chain progress at every chain win, so a slot that already holds the ranks earns it. His SD figure 490016400 (Raimon
 # GO kit) stands on the pedestal.
@@ -18,15 +17,15 @@ title = {
   zh_hant = "獅鷲之翼",
 }
 description = {
-  en = "Win every match of every GO, Chrono Stone and Galaxy Taisen Route with rank S or better.",
-  es = "Gana todos los partidos de todas las cadenas de partidos de GO, Chrono Stone y Galaxy con rango S o superior.",
-  fr = "Gagne tous les matchs de toutes les chaînes de matchs de GO, Chrono Stone et Galaxy avec le rang S ou mieux.",
-  de = "Gewinne jedes Spiel aller Spielketten von GO, Chrono Stone und Galaxy mit Rang S oder besser.",
-  it = "Vinci ogni partita di tutte le catene di partite di GO, Chrono Stone e Galaxy con grado S o superiore.",
-  pt = "Vença todos os jogos de todas as cadeias de partidas de GO, Chrono Stone e Galaxy com nível S ou superior.",
-  ja = "GO・クロノ・ストーン・ギャラクシーのすべての対戦ルートの全試合に、Sランク以上で勝利する。",
-  zh_hans = "以S级或更高评级赢得GO、时空之石和银河的所有对战路线的全部比赛。",
-  zh_hant = "以S級或更高評級贏得GO、時空之石和銀河的所有對戰路線的全部比賽。",
+  en = "Win {1} matches of the GO, Chrono Stone and Galaxy Taisen Routes with rank S or better.",
+  es = "Gana {1} partidos de las cadenas de partidos de GO, Chrono Stone y Galaxy con rango S o superior.",
+  fr = "Gagne {1} matchs des chaînes de matchs de GO, Chrono Stone et Galaxy avec le rang S ou mieux.",
+  de = "Gewinne {1} Spiele der Spielketten von GO, Chrono Stone und Galaxy mit Rang S oder besser.",
+  it = "Vinci {1} partite delle catene di partite di GO, Chrono Stone e Galaxy con grado S o superiore.",
+  pt = "Vença {1} jogos das cadeias de partidas de GO, Chrono Stone e Galaxy com nível S ou superior.",
+  ja = "GO・クロノ・ストーン・ギャラクシーの対戦ルートの{1}試合に、Sランク以上で勝利する。",
+  zh_hans = "以S级或更高评级赢得GO、时空之石和银河对战路线的{1}场比赛。",
+  zh_hant = "以S級或更高評級贏得GO、時空之石和銀河對戰路線的{1}場比賽。",
 }
 progress = {
   en = "Matches at rank S",
@@ -40,8 +39,18 @@ progress = {
   zh_hant = "S級比賽",
 }
 figure = "VictoryRoadDeluxe.Figure.Arion_Sherwind_New_Raimon"
-grade = "A"
 on = "VR.Event.Chain_Won"
 chains = ["VictoryRoadDeluxe.go_*", "VictoryRoadDeluxe.cs_*", "VictoryRoadDeluxe.gx_*"]
 rank_at_least = "S"
-reward_cards = { c04000080_moment_card = 1 }                   # Arion Sherwind (Momento), at level 1
+
+[[levels]]
+percent = 25
+grade = "C"
+
+[[levels]]
+percent = 60
+grade = "B"
+
+[[levels]]
+percent = 100
+grade = "A"

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Orel_Knighter"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#3C5F6C", face = "#DBC6A9", iris = "#7D91AA", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#3C5F6C", face = "#DBC6A9", iris = "#7D91AA" }
 growth_pattern = "specialist"
 stats = { kick = 131, control = 234, technique = 252, pressure = 219, physical = 223, intelligence = 198, agility = 169, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Desert_Drift" = 19,
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.Oglitteration" = 30,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Desert_Drift" = 19
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.Oglitteration" = 30
 
-[edit.passive]
-name = {
-  en = "Forest Pack",
-  es = "Manada de Bosque",
-  fr = "Meute de Forêt",
-  de = "Wald-Rudel",
-  it = "Branco di Foresta",
-  pt = "Matilha de Floresta",
-  ja = "林の群れ",
-  zh_hans = "林之群",
-  zh_hant = "林之群",
-}
+[passive]
+name = "Forest_Pack"
 effects = { physical = "+3%", to = "forest" }

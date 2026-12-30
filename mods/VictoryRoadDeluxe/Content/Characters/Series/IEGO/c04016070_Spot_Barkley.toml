@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Spot_Barkley"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#EBEBCF", face = "#F1B67B", iris = "#708599", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#2A2B2D", face = "#F1B67B", iris = "#708599" }
 growth_pattern = "specialist"
 stats = { kick = 140, control = 171, technique = 211, pressure = 248, physical = 297, intelligence = 236, agility = 223, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 4,
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-  "VR.Technique.Whirlwind_Force" = 43,
-}
+[techniques]
+"VR.Technique.Card_Shark" = 4
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Wall_Of_Atlantis" = 38
+"VR.Technique.Whirlwind_Force" = 43
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

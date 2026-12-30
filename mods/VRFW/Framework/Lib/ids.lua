@@ -190,10 +190,4 @@ function M.name_crc(name)
   return (name ~= nil and name ~= "") and VRFW.crc32(name) or 0
 end
 
---- VRFW.ids.model_body(model): the menu body (chara_base id) of a VRFW.Model `<mod>.<name>`: crc32 of `<name>` (the row a mod ships named like its model); 0 for none. Call: at load or in a handler.
-function M.model_body(model)
-  local name = tostring(model or ""):match("^[^.]+%.(.+)$") or tostring(model or "")
-  return M.name_crc(name)
-end
-
 return M

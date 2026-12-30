@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jack_O_Nonne"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#F5FAE9", face = "#FECA88", iris = "#000000", skin = "#FFCA88" }
-
-[edit.param]
+colours = { hair = "#F5FAE9", face = "#FECA88", iris = "#000000", skin = "#FFCA88", zones = { hair = "c04014220_hair.png" } }
 stats = { kick = 258, control = 205, technique = 285, pressure = 147, physical = 203, intelligence = 131, agility = 223, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 23,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Easy_Breezy" = 40,
-  "VR.Technique.Fireball_Screw" = 49,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 23
+"VR.Technique.Warhead" = 34
+"VR.Technique.Easy_Breezy" = 40
+"VR.Technique.Fireball_Screw" = 49
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

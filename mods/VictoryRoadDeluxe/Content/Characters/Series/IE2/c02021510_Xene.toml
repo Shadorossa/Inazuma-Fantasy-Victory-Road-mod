@@ -1,49 +1,31 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Xene"
 tags = ["captain", "striker"]
-
-[edit.model]
-colours = { hair = "#DB2C19", face = "#DBC6A9", iris = "#47A98F", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#DB2C19", face = "#DBC6A9", iris = "#47A98F" }
 stats = { kick = 329, control = 250, technique = 257, pressure = 212, physical = 193, intelligence = 231, agility = 167, stamina = 180 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Meteor_Blade" = 1,
-  "VR.Technique.Bewilder_Blast" = 22,
-  "VR.Technique.Supernova" = 35,
-  "VR.Technique.Photon_Crash" = 41,
-}
+[techniques]
+"VR.Technique.Meteor_Blade" = 1
+"VR.Technique.Bewilder_Blast" = 22
+"VR.Technique.Supernova" = 35
+"VR.Technique.Photon_Crash" = 41
 
-[edit.passive]
-name = {
-  en = "Supernova",
-  es = "Supernova",
-  fr = "Supernova",
-  de = "Supernova",
-  it = "Supernova",
-  pt = "Supernova",
-  ja = "スーパーノヴァ",
-  zh_hans = "超新星",
-  zh_hant = "超新星",
-}
+[passive]
+name = "Supernova"
 effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "alius_genesis" }, stack = { max = 3, per = "half" } }
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 329, control = 250, technique = 257, pressure = 212, physical = 193, intelligence = 231, agility = 167, stamina = 170 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { kick = 329, control = 250, technique = 257, pressure = 212, physical = 193, intelligence = 231, agility = 167, stamina = 215 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 329, control = 250, technique = 257, pressure = 212, physical = 193, intelligence = 231, agility = 167, stamina = 177 }
 rank = 5
 growth = "normal"

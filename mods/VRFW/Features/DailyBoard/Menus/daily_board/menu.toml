@@ -1,0 +1,35 @@
+type = "VRFW.Menu"
+
+# The daily board screen vrfw_daily_board_menu (its script vrfw_daily_board_menu.lua beside this file;
+# docs/framework/daily-board.md): the missions of the day with their prize, and the shop of the day, on two tabs. A list
+# screen (preset VRFW.list_screen): every box is a plate, every text a text line, every item its own icon. The icon pool
+# holds the currency by the wallet (0), the prize (1), and an item and its currency per offer (2 to 9): a quad keeps its
+# item from draw to draw.
+[[VRFW.MenuScreen]]
+name = "vrfw_daily_board_menu"
+preset = "VRFW.list_screen"
+script = "vrfw_daily_board_menu.lua"
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "vrfw_daily_board_plate", object = "vrfw_pc_plate", count = 60 },
+    { layer = "vrfw_daily_board_icon", object = "vrfw_pick_overlay", count = 10 },
+    { layer = "vrfw_daily_board_text", object = "save01_02_list_item", count = 70 },
+]
+# L1 / R1 change the tab, the arrows choose a mission or an offer, Accept buys, Back / right click leave.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.daily_board_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.daily_board_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VRFW.daily_board_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VRFW.daily_board_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VRFW.daily_board_tab_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VRFW.daily_board_tab_right", flag = 1 },
+]
+# the plain shapes and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]

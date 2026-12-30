@@ -11,14 +11,14 @@ label = {
   es = "Filas de lista ocultas",
 }
 doc = {
-  en = "A row of a game list (a player's commands on the team dock, the team commands, the club house) that no menu shows.",
-  es = "Una fila de una lista del juego (las órdenes de un jugador en el equipo, las del equipo, la caseta del club) que ningún menú muestra.",
+  en = "A row of a game list (a player's commands on the team dock, the team commands) that no menu shows.",
+  es = "Una fila de una lista del juego (las órdenes de un jugador en el equipo, las del equipo) que ningún menú muestra.",
 }
 
 [add.entry.HiddenListRow]
 doc = "the row leaves the list each time the list is filled (VRFW.list_rows.hide)"
-list = { type = "string", required = true, values = ["team_dock.player_commands", "formation.team_commands", "play_guide.rows"], doc = "the list: a player's command window on the team dock, the formation's team commands, the rows of «Caseta del club»" }
-row = { type = "string", required = true, doc = "the retail row of that list in lower case, as VRFW.list_rows names it (PLAYER_COMMAND, TEAM_COMMAND, PLAY_GUIDE_ROW): \"rarity_up\", \"avatar_rarity\", \"auto_equip\"…" }
+list = { type = "string", required = true, values = ["team_dock.player_commands", "formation.team_commands", "information.rows"], doc = "the list: a player's command window on the team dock, the formation's team commands, the rows of «Información»" }
+row = { type = "string", required = true, doc = "the retail row of that list in lower case, as VRFW.list_rows names it (PLAYER_COMMAND, TEAM_COMMAND, INFORMATION_ROW): \"rarity_up\", \"avatar_rarity\", \"auto_equip\"…" }
 
 [add.entry.HiddenListRow.id]
 type = "name"

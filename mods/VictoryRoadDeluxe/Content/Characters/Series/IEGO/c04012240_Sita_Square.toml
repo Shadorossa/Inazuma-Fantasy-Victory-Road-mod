@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sita_Square"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#686B8A", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#686B8A", face = "#F8C89A", iris = "#E2DA93" }
 growth_pattern = "specialist"
 stats = { kick = 238, control = 247, technique = 188, pressure = 238, physical = 142, intelligence = 257, agility = 197, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 20,
-  "VR.Technique.Copy_Cut" = 27,
-  "VR.Technique.Hoopsie_Daisy" = 39,
-  "VR.Technique.Asteride" = 55,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 20
+"VR.Technique.Copy_Cut" = 27
+"VR.Technique.Hoopsie_Daisy" = 39
+"VR.Technique.Asteride" = 55
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

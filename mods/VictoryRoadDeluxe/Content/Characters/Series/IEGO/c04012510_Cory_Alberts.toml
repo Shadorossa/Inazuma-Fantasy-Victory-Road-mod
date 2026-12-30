@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cory_Alberts"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#A63235", face = "#C77454", iris = "", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#A63235", face = "#C77454" }
 stats = { kick = 225, control = 257, technique = 234, pressure = 184, physical = 177, intelligence = 189, agility = 169, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 5,
-  "VR.Technique.Flying_Fish" = 17,
-  "VR.Technique.Megalodon" = 27,
-  "VR.Technique.Meteor_Blade" = 58,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 5
+"VR.Technique.Flying_Fish" = 17
+"VR.Technique.Megalodon" = 27
+"VR.Technique.Meteor_Blade" = 58
 
-[edit.passive]
-name = {
-  en = "Wind Pack",
-  es = "Manada de Viento",
-  fr = "Meute du Vent",
-  de = "Wind-Rudel",
-  it = "Branco del Vento",
-  pt = "Matilha do Vento",
-  ja = "風の群れ",
-  zh_hans = "风之群",
-  zh_hant = "風之群",
-}
+[passive]
+name = "Wind_Pack"
 effects = { physical = "+3%", to = "wind" }

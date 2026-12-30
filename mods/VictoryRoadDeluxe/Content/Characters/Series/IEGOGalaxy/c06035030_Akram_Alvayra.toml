@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Akram_Alvayra"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#94668D", face = "#88B4A5", iris = "#C3B45A", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#94668D", face = "#88B4A5", iris = "#C3B45A" }
 growth_pattern = "specialist"
 stats = { kick = 277, control = 208, technique = 242, pressure = 134, physical = 239, intelligence = 216, agility = 193, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 1,
-  "VR.Technique.Pyrokinetic" = 19,
-  "VR.Technique.Desert_Blast" = 32,
-  "VR.Technique.Warsaw" = 44,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 1
+"VR.Technique.Pyrokinetic" = 19
+"VR.Technique.Desert_Blast" = 32
+"VR.Technique.Warsaw" = 44
 
-[edit.passive]
-name = {
-  en = "Rush",
-  es = "Subidón",
-  fr = "Montée d'adrénaline",
-  de = "Hochgefühl",
-  it = "Carica",
-  pt = "Pico de euforia",
-  ja = "高揚感",
-  zh_hans = "情绪高涨",
-  zh_hant = "情緒高漲",
-}
+[passive]
+name = "Rush"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

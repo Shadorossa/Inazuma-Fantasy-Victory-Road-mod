@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tobiah_Bragg"
 tags = ["wall", "brain"]
-
-[edit.model]
 colours = { hair = "#885953", face = "#DFD87D", iris = "#4E343F", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 208, control = 182, technique = 225, pressure = 219, physical = 243, intelligence = 196, agility = 251, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 7,
-  "VR.Technique.Close_Counter" = 23,
-  "VR.Technique.Rotary_Sander" = 38,
-  "VR.Technique.Sand_Blaster" = 53,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 7
+"VR.Technique.Close_Counter" = 23
+"VR.Technique.Rotary_Sander" = 38
+"VR.Technique.Sand_Blaster" = 53
 
-[edit.passive]
-name = {
-  en = "Freedom of Movement",
-  es = "Libertad de movimientos",
-  fr = "Liberté de mouvement",
-  de = "Bewegungsfreiheit",
-  it = "Libertà di movimento",
-  pt = "Liberdade de movimentos",
-  ja = "動きの自由",
-  zh_hans = "行动自如",
-  zh_hant = "行動自如",
-}
+[passive]
+name = "Freedom_Of_Movement"
 effects = { agility = "+2%", to = "team" }

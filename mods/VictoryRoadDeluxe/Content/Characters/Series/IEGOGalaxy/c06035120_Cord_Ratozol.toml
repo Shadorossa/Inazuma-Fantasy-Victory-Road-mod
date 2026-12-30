@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cord_Ratozol"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#DAC96D", face = "#C77454", iris = "", skin = "#C77354" }
-
-[edit.param]
+colours = { hair = "#DAC96D", face = "#C77454", skin = "#C77354" }
 stats = { kick = 201, control = 186, technique = 203, pressure = 215, physical = 225, intelligence = 239, agility = 219, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slice_And_Dice" = 1,
-  "VR.Technique.Pyrokinetic" = 17,
-  "VR.Technique.Bouncing_Bomb" = 28,
-  "VR.Technique.Willy_Willy" = 37,
-}
+[techniques]
+"VR.Technique.Slice_And_Dice" = 1
+"VR.Technique.Pyrokinetic" = 17
+"VR.Technique.Bouncing_Bomb" = 28
+"VR.Technique.Willy_Willy" = 37
 
-[edit.passive]
-name = {
-  en = "Clean Tackle",
-  es = "Entrada limpia",
-  fr = "Tacle propre",
-  de = "Sauberes Tackling",
-  it = "Entrata pulita",
-  pt = "Desarme limpo",
-  ja = "クリーンタックル",
-  zh_hans = "干净铲断",
-  zh_hant = "乾淨鏟斷",
-}
+[passive]
+name = "Clean_Tackle"
 effects = { tension = "+1", on = "VR.Event.Block_Won", stack = { max = 3, per = "half" } }

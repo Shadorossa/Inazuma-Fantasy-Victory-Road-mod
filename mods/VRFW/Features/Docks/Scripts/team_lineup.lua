@@ -68,6 +68,7 @@ end
 
 local DATA_OFFSET = {}   -- member row address -> its offset as the data had it
 local LEVEL_TEAM = {}    -- member row address -> the team that CMND_VRFW_TEAM_LEVEL last wrote it under
+local LEVELLED = {}      -- team -> the level CMND_VRFW_TEAM_LEVEL last gave it, until it is restored
 function TeamLineup.Level(team, game, difficulty, level)
   team = u32(team)
   game = u32(game)
@@ -91,9 +92,17 @@ function TeamLineup.Level(team, game, difficulty, level)
       if pcall(function() ms.LevelOffset = v end) then n = n + 1; LEVEL_TEAM[a] = team end
     end
   end
+  LEVELLED[team] = want
   debug(string.format("team 0x%08X: level %d (game 0x%08X difficulty %d row level %d): %d row(s)", team, want, game,
     difficulty, base, n))
   return true, n
+end
+
+-- CMND_VRFW_TEAM_ROW_LEVEL(game, difficulty) -> true, the rival level of the match row | false (no such row, or it gives none).
+function TeamLineup.RowLevel(game, difficulty)
+  local level = Rows.level(game, math.floor(tonumber(difficulty) or 0))
+  if level == nil then return false end
+  return true, level
 end
 
 -- CMND_VRFW_TEAM_LEVEL_RESTORE(team, 0 = every team): the member rows CMND_VRFW_TEAM_LEVEL wrote get their data offsets back.
@@ -107,6 +116,7 @@ function TeamLineup.LevelRestore(team)
       LEVEL_TEAM[a] = nil
     end
   end
+  if team == 0 then LEVELLED = {} else LEVELLED[team] = nil end
   debug(string.format("level restore %s: %d row(s)", team == 0 and "every team" or string.format("team 0x%08X", team), n))
   return true, n
 end
@@ -136,14 +146,16 @@ function TeamLineup.MemberSetMoves(team, slot, id, ...)
 end
 
 -- CMND_VRFW_MATCH_MEMBER(chara handle) -> true, team, slot of the member row a match player plays from; false, why.
+local RIVAL_LEVEL = 8   -- the block's u32 after the two team ids: the level the rival shows (0 = the game's average)
 local MATCH_TEAMS_KEY = "VRFW.team_lineup.match_teams"
 local MATCH = { block = nil, on = false }
 do
-  local block = VRFW.memory.buffer("tl_match_teams", 8)
+  local block = VRFW.memory.buffer("tl_match_teams", 12)
   local ok = block ~= nil
   if ok and type(block) == "number" and pcall(VRFW.state.set, MATCH_TEAMS_KEY, block) then
     MATCH.block = block
     wr("u64", block, 0)
+    wr("u32", block + RIVAL_LEVEL, 0)
   else
     VRFW.warn("team_lineup: the match teams block is not set up: a match player's page shows his card's set")
   end
@@ -151,6 +163,42 @@ end
 VRFW.on("match:start", function() MATCH.on = true return nil end)
 VRFW.on("match:end", function() MATCH.on = false return nil end)
 VRFW.on("game:reset", function() MATCH.on = false return nil end)
+
+-- The level the rival of a match shows: the one CMND_VRFW_TEAM_LEVEL gave it, else a free-match class row's own; 0 = the
+-- game's average of its players.
+local function rival_level(game, difficulty, rival)
+  if rival == 0 then rival = Rows.team(game, difficulty) end
+  local given = LEVELLED[u32(rival)]
+  if given then return given end
+  return VRFW.match.difficulty.exists("free_match", difficulty) and Rows.level(game, difficulty) or 0
+end
+
+-- The team level of the VS screens and the scoreboard (Features/Stats/Code/level_sync.toml, LevelSync.ShownTeamLevel).
+if MATCH.block then
+  local ok, done, why = pcall(VRFW.hook.apply, "LevelSync.ShownTeamLevel")
+  if not (ok and done == true) then
+    VRFW.warn(string.format("team_lineup: the shown team level is not hooked (%s): a rival shows its players' average",
+      tostring(ok and why or done)))
+  end
+  VRFW.on("match:start_request", function(ev)
+    local request = ev.args and ev.args[2]
+    wr("u32", MATCH.block + RIVAL_LEVEL, 0)
+    if type(request) ~= "number" then return nil end
+    local game = rd("u32", request + VRFW.game.field("MatchStartRequest.Game"))
+    local difficulty = rd("u8", request + VRFW.game.field("MatchStartRequest.DifficultyRow"))
+    local rival = rd("u32", request + VRFW.game.field("MatchStartRequest.RivalTeam"))
+    if rd("u8", request + VRFW.game.field("MatchStartRequest.RivalIsTeamSet")) == 1 then
+      return nil      -- one of the player's own teams: its players' average
+    end
+    if not (game and difficulty and rival) then
+      VRFW.warn("team_lineup: match request not readable: the rival shows its players' average level")
+      return nil
+    end
+    wr("u32", MATCH.block + RIVAL_LEVEL, rival_level(game, difficulty, rival))
+    return nil
+  end)
+  VRFW.on("game:reset", function() wr("u32", MATCH.block + RIVAL_LEVEL, 0) return nil end)
+end
 
 -- the roster slot of card `card` in team `team` (staff slots left out); nil when he is not a member
 local function member_slot(team, card)

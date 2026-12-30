@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "dark_emperors"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Bonded_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx"
-tactics = ["VR.Technique.Mount_Fuji", "VR.Technique.Bond_Protocol", "VR.Technique.Three_Pronged_Attack"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Bonded_Raimon_Junior_High", image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx", image_name = "ev_ch_s12g001_0101", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Mount_Fuji",
+  "VR.Technique.Bond_Protocol",
+  "VR.Technique.Three_Pronged_Attack",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_02",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Bonded_Raimon_Junior_High",
+      image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx",
+      image_name = "ev_ch_s12g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Dark_Emperors"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "ie2_2000_kit"
+kit = "VR.Kit.Dark_Emperors_Team"
 emblem = "VR.Crest.Dark_Emperors"
-skills = []
 stadium = "VR.Stadium.Bonded_Raimon_Junior_High"
 captain = "VR.Character.Nathan_Swift@IE2"
 members = [

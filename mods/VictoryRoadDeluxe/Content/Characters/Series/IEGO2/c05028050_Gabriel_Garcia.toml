@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
 # DF/MF · forest
-[[edit]]
-id = "VR.Character.Gabriel_Garcia@GO2"
 tags = ["trickster", "mystic"]
-
-[edit.model]
-colours = { hair = "#F2D4B0", face = "#F8C79C", iris = "#4D7664", skin = "#F8C79C" }
-
-[edit.param]
+colours = { hair = "#F2D4B0", face = "#F8C79C", iris = "#4D7664" }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, stamina = 188 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystifying_Mist" = 1,
-  "VR.Technique.Mystic_Mist" = 21,
-  "VR.Technique.Southern_Cross" = 31,
-  "VR.Technique.Fugue_Wave" = 41,
-}
 spirit = { "VR.Keshin.Brynhildr" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Joan" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Mystifying_Mist" = 1
+"VR.Technique.Mystic_Mist" = 21
+"VR.Technique.Southern_Cross" = 31
+"VR.Technique.Fugue_Wave" = 41
+
+[passive]
 name = {
   en = "Jungle Mist",
   es = "Bruma de la selva",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { pressure = "+5%", per = "raimon_rosters" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Elegance"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Elegance"

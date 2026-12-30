@@ -33,7 +33,7 @@
     funcLuaMenuCommand(1223842288, 6 + VRFW.free_match_classes.cls(n2, ret))                -- VRFW
 
 --@section soccer_vs_cpu_class_select_menu.OnSetupLayer.VrfwFreeMatch2
-      local main_member_level_average = CalcMainMemberLevelAverage(VRFW.free_match_classes.team(n2, l1, n6), n2, l1)   -- VRFW this class's team
+      local main_member_level_average = VRFW.free_match_classes.level(n2, l1, n6)           -- VRFW this class's level
 
 --@section soccer_vs_cpu_class_select_menu.OnDecideFocus.VrfwFreeMatch
     n4 = 6 + VRFW.free_match_classes.cls(n2, a2)                                            -- VRFW

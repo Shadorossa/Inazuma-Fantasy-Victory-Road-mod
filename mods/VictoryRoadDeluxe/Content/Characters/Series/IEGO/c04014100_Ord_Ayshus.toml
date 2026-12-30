@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ord_Ayshus"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#3C575B", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#3C575B", face = "#C9966B", iris = "#314845" }
 growth_pattern = "specialist"
 stats = { kick = 116, control = 177, technique = 184, pressure = 234, physical = 292, intelligence = 211, agility = 194, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 2,
-  "VR.Technique.Transporter_Device" = 13,
-  "VR.Technique.Runaway_Train" = 32,
-  "VR.Technique.Bindweed" = 50,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 2
+"VR.Technique.Transporter_Device" = 13
+"VR.Technique.Runaway_Train" = 32
+"VR.Technique.Bindweed" = 50
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

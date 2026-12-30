@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bea_Jou"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#EE8D5D", face = "#F7E5CB", iris = "#E37C99", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EE8D5D", face = "#F7E5CB", iris = "#E37C99" }
 stats = { kick = 232, control = 258, technique = 220, pressure = 184, physical = 185, intelligence = 188, agility = 170, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cupids_Arrow" = 22,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Floral_Fiesta" = 46,
-  "VR.Technique.Dough_Ray_Me" = 52,
-}
+[techniques]
+"VR.Technique.Cupids_Arrow" = 22
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Floral_Fiesta" = 46
+"VR.Technique.Dough_Ray_Me" = 52
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

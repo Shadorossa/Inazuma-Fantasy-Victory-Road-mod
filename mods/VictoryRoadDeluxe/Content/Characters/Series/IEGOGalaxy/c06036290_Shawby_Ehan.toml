@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shawby_Ehan"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#E7E7E7", face = "#EFE7C2", iris = "#000000", skin = "#E7E7E7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 161, control = 219, technique = 176, pressure = 227, physical = 167, intelligence = 290, agility = 201, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 1,
-  "VR.Technique.Hey_Presto" = 17,
-  "VR.Technique.Trina_Tumble" = 38,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 1
+"VR.Technique.Hey_Presto" = 17
+"VR.Technique.Trina_Tumble" = 38
+"VR.Technique.Wall_Of_Atlantis" = 38
 
-[edit.passive]
-name = {
-  en = "Fire Rampart",
-  es = "Muralla del fuego",
-  fr = "Muraille de feu",
-  de = "Feuerwall",
-  it = "Muraglia di fuoco",
-  pt = "Muralha do fogo",
-  ja = "炎の城壁",
-  zh_hans = "火之城墙",
-  zh_hant = "火之城牆",
-}
+[passive]
+name = "Fire_Rampart"
 effects = { block_power = "+4%", per = "fire" }

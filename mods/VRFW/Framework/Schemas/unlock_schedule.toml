@@ -16,7 +16,14 @@ doc = {
 }
 
 [add.entry.UnlockSchedule]
-doc = "one schedule: its start and the dwell rule a week needs before it opens"
+label = {
+  en = "Unlock schedule",
+  es = "Calendario de desbloqueo",
+}
+doc = {
+  en = "one schedule: its start and the dwell rule a week needs before it opens",
+  es = "un calendario: cuándo empieza y qué pide cada semana antes de abrirse",
+}
 unique = "id"
 id = { type = "name", required = true, doc = "key <mod>.<name> (a-z 0-9 _): what the scripts ask (VRFW.schedule.unlocked(schedule, id))" }
 week_1_starts = { type = "string", required = true, doc = "the UTC day week 1 starts, YYYY-MM-DD; week N starts 7 * (N - 1) days later" }
@@ -29,8 +36,15 @@ first_launch_opens_past_weeks = { type = "bool", default = false, doc = "while n
 former = { type = "strings", doc = "optional: the ids this schedule had before (a renamed mod or schedule); the weeks a player opened under them become this schedule's, in the signed state, on the next start" }
 
 [add.entry.Entry]
+label = {
+  en = "Entry",
+  es = "Entrada del calendario",
+}
 entry_table = "VRFW.Framework.UnlockSchedule.Entry"
-doc = "one entry of a schedule and the week it opens on; an entry no schedule lists is never held back"
+doc = {
+  en = "one entry of a schedule and the week it opens on; an entry no schedule lists is never held back",
+  es = "una entrada y la semana en que se abre",
+}
 schedule = { type = "string", required = true, ref = "entry:UnlockSchedule", doc = "the schedule's id" }
 id = { type = "string", required = true, doc = "the entry's id, as the mod's script asks it (a tower id, a chapter id)" }
 unlock_week = { type = "int", min = 0, max = 10000, required = true, doc = "the week it opens on; 0: open from the start, no clock is asked" }

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tarvon_Runnel"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#ECE5DF", face = "#FDC7A1", iris = "#BCA198", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#ECE5DF", face = "#FDC7A1", iris = "#BCA198" }
 growth_pattern = "specialist"
 stats = { kick = 200, control = 248, technique = 250, pressure = 181, physical = 184, intelligence = 215, agility = 194, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Coil_Turn" = 13,
-  "VR.Technique.Dash_Storm" = 20,
-  "VR.Technique.Heavens_Time" = 30,
-  "VR.Technique.Perfect_Tower" = 38,
-}
+[techniques]
+"VR.Technique.Coil_Turn" = 13
+"VR.Technique.Dash_Storm" = 20
+"VR.Technique.Heavens_Time" = 30
+"VR.Technique.Perfect_Tower" = 38
 
-[edit.passive]
-name = {
-  en = "Collective Drive",
-  es = "Impulso colectivo",
-  fr = "Élan collectif",
-  de = "Gemeinsamer Schwung",
-  it = "Slancio collettivo",
-  pt = "Impulso coletivo",
-  ja = "全員の勢い",
-  zh_hans = "集体冲劲",
-  zh_hant = "集體衝勁",
-}
+[passive]
+name = "Collective_Drive"
 effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "teammate" }, stack = { max = 3, per = "half" } }
 caps = ["own_total", "own_open"]

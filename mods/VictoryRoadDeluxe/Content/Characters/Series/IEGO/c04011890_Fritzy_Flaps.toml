@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Fritzy_Flaps"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#8F3D4E", face = "#F7E5CB", iris = "", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#4D393A", face = "#F7E5CB" }
 growth_pattern = "specialist"
 stats = { kick = 151, control = 270, technique = 243, pressure = 184, physical = 165, intelligence = 225, agility = 185, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 4,
-  "VR.Technique.Thiefs_Eye" = 6,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Burning_Bomb" = 20,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 4
+"VR.Technique.Thiefs_Eye" = 6
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Burning_Bomb" = 20
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

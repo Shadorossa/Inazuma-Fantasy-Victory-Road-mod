@@ -28,7 +28,7 @@ phase = "pre"
 value = "[args[2] + MatchStartRequest.Game]"
 write = "[state(VRFW.level_sync.request) + 4]:u32"
 
-# The match team build (0x15E9D60) makes each player's temporary match card at this level from the saved card named by CreateCharaOptions.Source, so the game itself gives it that level's stats, moves and board.
+# The match team build (0x15E7D60) makes each player's temporary match card at this level from the saved card named by CreateCharaOptions.Source, so the game itself gives it that level's stats, moves and board.
 [[VRFW.Hook]]
 name = "LevelSync.MatchCopyLevel"
 game = "Match.CopyCreateCall"
@@ -92,14 +92,14 @@ when = [{ value = "[args[5] + CreateCharaOptions.Source]", not = 0 }, { value = 
 value = "min(args[4], lookup(VRFW.LevelSync.CardCap, 0, [state(VRFW.level_sync.request)]:u8))"
 write = "args[4]"
 
-# The owned status refresh (0xD89E50) passes this level to Chara.GetParamStatus, which computes the base stats of the card at it.
+# The owned status refresh (0xD86820) passes this level to Chara.GetParamStatus, which computes the base stats of the card at it.
 [[VRFW.Hook]]
 name = "LevelSync.StatusLevel"
 kind = "call"
 pattern = "C6 44 24 70 00 E8 ?? ?? ?? ?? 48 8D 4D 10 0F B7 D0 4C 8D 4C 24 20 4C 8D 44 24 78 E8"
 offset = 5
-rva = 0xD89EEA
-target_rva = 0xD8A5C0
+rva = 0xD868BA
+target_rva = 0xD86F90
 arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
@@ -204,6 +204,27 @@ arguments = ["ptr"]
 returns = "u32"
 apply = "script"
 
+# The rival of a match whose level the request gave (Features/Docks/Scripts/team_lineup.lua): that level, not the average
+# its players' level offsets raise; a rule of both teams wins over it.
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "[state(VRFW.team_lineup.match_teams) + 8]:u32", not = 0 },
+  { value = "[args[1] + TeamLevelInfo.MemberHandle]", not = 0 },
+  { value = "owned([args[1] + TeamLevelInfo.MemberHandle])", equals = 0 },
+]
+value = "VRFW.LevelSync.ShownOthers([state(VRFW.team_lineup.match_teams) + 8]:u32)"
+
+# the same with no level sync rule in force (its request block is not set up)
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "[state(VRFW.team_lineup.match_teams) + 8]:u32", not = 0 },
+  { value = "[args[1] + TeamLevelInfo.MemberHandle]", not = 0 },
+  { value = "owned([args[1] + TeamLevelInfo.MemberHandle])", equals = 0 },
+]
+value = "[state(VRFW.team_lineup.match_teams) + 8]:u32"
+
 # only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
@@ -285,7 +306,7 @@ phase = "post"
 when = [{ value = "mask([[args[1] + CharaObject.Record] + CharaData.Handle], 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
-# The match player build (0x1634620) stores the level of his card at soccer chara + 0x16, which the team level and the match screens read.
+# The match player build (0x16325A0) stores the level of his card at soccer chara + 0x16, which the team level and the match screens read.
 [[VRFW.Hook]]
 name = "LevelSync.MatchStoredLevel"
 game = "Match.BuildCharaLevelCall"

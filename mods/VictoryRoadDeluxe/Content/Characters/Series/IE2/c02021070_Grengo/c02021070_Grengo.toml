@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Grengo"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#BEC0B2", face = "#8EBE26", iris = "", skin = "#EEAC6B" }
-
-[edit.param]
+colours = { hair = "", face = "", skin = "#EEAC6B" }
 stats = { kick = 221, control = 246, technique = 251, pressure = 200, physical = 205, intelligence = 235, agility = 185, stamina = 170 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Warp_Drive" = 1,
-  "VR.Technique.Magic" = 19,
-  "VR.Technique.Doppelganger" = 28,
-  "VR.Technique.Gungnir" = 60,
-}
+[techniques]
+"VR.Technique.Warp_Drive" = 1
+"VR.Technique.Magic" = 19
+"VR.Technique.Doppelganger" = 28
+"VR.Technique.Gungnir" = 60
 
-[edit.passive]
+[passive]
 name = {
   en = "Illusory Save",
   es = "Parada ilusoria",
@@ -30,5 +22,5 @@ name = {
   zh_hans = "幻影必守",
   zh_hant = "幻影必守",
 }
-effects = { catch_rate = "+5%", to = "gk" }
+effects = { save_power = "+5%", to = "gk" }
 caps = ["own_total", "own_open"]

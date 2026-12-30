@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tez_Beyan"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#C0AC7C", face = "#F8C89A", iris = "#BFEBEA", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#C0AC7C", face = "#F8C89A", iris = "#BFEBEA" }
 stats = { kick = 252, control = 227, technique = 208, pressure = 166, physical = 259, intelligence = 151, agility = 200, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 1,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Hey_Presto" = 23,
-  "VR.Technique.Straight_Counter" = 46,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 1
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Hey_Presto" = 23
+"VR.Technique.Straight_Counter" = 46
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Davey_Lockers"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#70618A", face = "#B3705D", iris = "#E64D45", skin = "#B3705D" }
-
-[edit.param]
+colours = { hair = "#70618A", face = "#B3705D", iris = "#E64D45", zones = { hair = "c11729020_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 279, control = 243, technique = 203, pressure = 170, physical = 221, intelligence = 178, agility = 186, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Meteor_Shower" = 13,
-  "VR.Technique.Hellfire" = 20,
-  "VR.Technique.Criss_Cross" = 30,
-  "VR.Technique.Dough_Ray_Me" = 38,
-}
+[techniques]
+"VR.Technique.Meteor_Shower" = 13
+"VR.Technique.Hellfire" = 20
+"VR.Technique.Criss_Cross" = 30
+"VR.Technique.Dough_Ray_Me" = 38
 
-[edit.passive]
-name = {
-  en = "Meteor Shower",
-  es = "Lluvia de meteoros",
-  fr = "Pluie de météores",
-  de = "Meteorschauer",
-  it = "Pioggia di meteore",
-  pt = "Chuva de meteoros",
-  ja = "流星群",
-  zh_hans = "流星雨",
-  zh_hant = "流星雨",
-}
+[passive]
+name = "Meteor_Shower"
 element = "fire"
 effects = { technique_power = "+5%", if = { technique = "VR.Technique.Meteor_Shower" }, per = "acrobat" }

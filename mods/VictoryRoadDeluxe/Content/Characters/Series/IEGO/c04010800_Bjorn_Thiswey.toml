@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bjorn_Thiswey"
 tags = ["mystic", "wall"]
-
-[edit.model]
-colours = { hair = "#8D7498", face = "#DAC6A8", iris = "#CD9B23", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#8D7498", face = "#DAC6A8", iris = "#CD9B23", zones = { hair = "c04010800_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 155, control = 197, technique = 147, pressure = 236, physical = 311, intelligence = 258, agility = 171, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spider_Web" = 5,
-  "VR.Technique.Cyclone_Sprint" = 25,
-  "VR.Technique.Willy_Willy" = 39,
-  "VR.Technique.Fancy_Footwork" = 40,
-}
+[techniques]
+"VR.Technique.Spider_Web" = 5
+"VR.Technique.Cyclone_Sprint" = 25
+"VR.Technique.Willy_Willy" = 39
+"VR.Technique.Fancy_Footwork" = 40
 
-[edit.passive]
-name = {
-  en = "Forest Veil",
-  es = "Velo de Bosque",
-  fr = "Voile de Forêt",
-  de = "Wald-Schleier",
-  it = "Velo di Foresta",
-  pt = "Véu de Floresta",
-  ja = "林のヴェール",
-  zh_hans = "林之面纱",
-  zh_hant = "林之面紗",
-}
+[passive]
+name = "Forest_Veil"
 effects = { block_power = "+2%", to = "forest" }

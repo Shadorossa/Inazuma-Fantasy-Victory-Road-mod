@@ -1,11 +1,12 @@
 type = "VRFW.Game.Code"
 
-# (pieceId) -> handler name, node name, menu key (nothing = the piece opens no mod menu)
-[[VRFW.Command]]
-name = "CMND_VRFW_NODE_MENU_OF_PIECE"
-handler = "NodeMenu.OfPiece"
+[commands]
+prefix = "CMND_VRFW_NODE_MENU_"
+handlers = "NodeMenu"
+list = [
+  # (pieceId) -> handler name, node name, menu key (nothing = the piece opens no mod menu)
+  "OF_PIECE",
 
-# (pieceId) -> {handler, node, key, banner, rows = {{text, unlock, level, min, max, game}, …}} (nothing = no rows)
-[[VRFW.Command]]
-name = "CMND_VRFW_NODE_MENU_ROWS"
-handler = "NodeMenu.Rows"
+  # (pieceId) -> {handler, node, key, banner, rows = {{text, unlock, level, min, max, game}, …}} (nothing = no rows)
+  "ROWS",
+]

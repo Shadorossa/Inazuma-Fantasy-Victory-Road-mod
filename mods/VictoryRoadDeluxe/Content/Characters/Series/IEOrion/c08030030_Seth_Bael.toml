@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
 # MF/FW · mountain
-[[edit]]
-id = "VR.Character.Seth_Bael@Orion"
 tags = ["brain", "mystic"]
-
-[edit.base]
-birthday = { month = 6, day = 6 }
-
-[edit.model]
-colours = { hair = "#F59029", face = "#FFDDCD", iris = "#44838C", skin = "#FFDDCD" }
-
-[edit.param]
+colours = { hair = "#F59029", face = "#FFDDCD", iris = "#44838C", zones = { face = "c08030030_face.png", hair = "c08030030_hair.png" } }
 stats = { kick = 300, control = 232, technique = 242, pressure = 196, physical = 158, intelligence = 219, agility = 169, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Time_Trance" = 1,
-  "VR.Technique.Duskfall" = 20,
-  "VR.Technique.Dimensional_Deluge" = 38,
-  "VR.Technique.Ball_Lightning" = 43,
-}
+[base]
+birthday = { month = 6, day = 6 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Time_Trance" = 1
+"VR.Technique.Duskfall" = 20
+"VR.Technique.Dimensional_Deluge" = 38
+"VR.Technique.Ball_Lightning" = 43
+
+[passive]
 name = {
   en = "Time Trance",
   es = "Trance temporal",

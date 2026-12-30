@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luna_Reid"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#3C3B6B", face = "#F1B67B", iris = "#9C1B16", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#3C3B6B", face = "#F1B67B", iris = "#9C1B16", zones = { hair = "c04014450_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 132, control = 196, technique = 207, pressure = 234, physical = 261, intelligence = 270, agility = 215, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 2,
-  "VR.Technique.Overnight_Fortress" = 17,
-  "VR.Technique.Kabuki_Break" = 55,
-  "VR.Technique.Ozone_Flayer" = 60,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 2
+"VR.Technique.Overnight_Fortress" = 17
+"VR.Technique.Kabuki_Break" = 55
+"VR.Technique.Ozone_Flayer" = 60
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

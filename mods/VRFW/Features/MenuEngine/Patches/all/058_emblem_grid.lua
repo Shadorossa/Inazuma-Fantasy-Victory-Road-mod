@@ -6,7 +6,7 @@ if VRFW.emblem_grid == nil then
       CHECK_INPUT = VRFW.commands.CHECK_INPUT_CMD, LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, OPEN_LAYER = VRFW.commands.OPEN_LAYER, LOCAL_POS = VRFW.commands.SET_LAYER_LOCAL_POS,
       LOCAL_SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, NODE_VISIBLE = 2158717427, TEXT_VISIBLE = 2735666188,
       SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING, COLOR = 801406373, EMBLEM = 3190452549, SET_PRIO = VRFW.commands.SET_DRAW_PRIORITY,
-      POINTER = 558229292, POINTER_MOVED = 3272825600, SND = VRFW.commands.SND_PLAY,
+      POINTER_MOVED = 3272825600, SND = VRFW.commands.SND_PLAY,
       SPRITE = 558735651,
     },
     CTRLS = {VRFW.name_ids.MENU_CTRL, VRFW.name_ids.MENU_CTRL_WITH_ANALOG_MOVE_FOCUS},
@@ -82,6 +82,12 @@ if VRFW.emblem_grid == nil then
     VRFW.host.menu_command(EG.C.MESH_VISIBLE, layer, crc(EG.PLATE), true, k)
   end
 
+  --- Internal: As EG.dress_tile with no plate either: the emblem stands alone (a grid made with `bare`).
+  function EG.dress_bare_tile(layer, k)
+    EG.dress_tile(layer, k)
+    VRFW.host.menu_command(EG.C.MESH_VISIBLE, layer, crc(EG.PLATE), false, k)
+  end
+
   --- Internal: Shows or hides the cursor outline of tile (layer, k).
   function EG.highlight_tile(layer, k, on)
     VRFW.host.menu_command(EG.C.MESH_VISIBLE, layer, crc(EG.OUTLINE), on, k)
@@ -108,6 +114,8 @@ if VRFW.emblem_grid == nil then
     g.px, g.py, g.cx, g.cy = o.px or 210, o.py or 236, o.cx or 960, o.cy or 540
     g.scale, g.prio, g.log = o.scale or 1, o.prio, o.log or function() end
     g.fixed = o.fixed == true
+    -- o.bare (optional): no hexagon plate behind the emblems
+    g.dress = o.bare == true and EG.dress_bare_tile or EG.dress_tile
     -- o.side = {gap, dy, scale} (optional): an item's `side` text (its slot number) drawn on the tile's last label in
     -- place of `count`, left of the tile: its right edge `gap` px left of the focused tile's edge, its middle dy px above
     -- the tile's centre, at `scale` times the label size (smaller when it would not fit the cell beside the tile)
@@ -147,7 +155,7 @@ if VRFW.emblem_grid == nil then
   --- Treats the keys held now as already pressed.
   function G:keys_reset()
     self.keys:reset()
-    self.ptr_x, self.ptr_y = VRFW.host.menu_command(EG.C.POINTER)
+    self.ptr_x, self.ptr_y = VRFW.screen_space.pointer()
     self.ptr_now_x, self.ptr_now_y = self.ptr_x, self.ptr_y
     self.pointer_news = VRFW.input_news.version()
   end
@@ -511,7 +519,7 @@ if VRFW.emblem_grid == nil then
     -- white square that stayed after the cursor passed, owner 2026-12-06, BasicQOL template bank)
     if not self.dressed[k] then
       self.dressed[k] = true
-      VRFW.paint.on(L, k, EG.DRESS_PAINT, EG.dress_tile)
+      VRFW.paint.on(L, k, EG.DRESS_PAINT, self.dress)
     end
     EG.highlight_tile(L, k, focus)
     EG.mark_tile(L, k, it.full == true)
@@ -674,7 +682,7 @@ if VRFW.emblem_grid == nil then
     local news = VRFW.input_news.version()
     if news ~= self.pointer_news then
       self.pointer_news = news
-      self.ptr_now_x, self.ptr_now_y = VRFW.host.menu_command(EG.C.POINTER)
+      self.ptr_now_x, self.ptr_now_y = VRFW.screen_space.pointer()
       self.ptr_moved = VRFW.host.menu_command(EG.C.POINTER_MOVED) == true
     else
       self.ptr_moved = false

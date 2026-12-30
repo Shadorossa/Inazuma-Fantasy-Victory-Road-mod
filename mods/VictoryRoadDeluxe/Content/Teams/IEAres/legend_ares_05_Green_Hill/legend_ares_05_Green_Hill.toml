@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "green_hill"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Hopeful_Raimon_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Hopeful_Raimon_Stadium", image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx", image_name = "ev_bb_s22g001b_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_07",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Hopeful_Raimon_Stadium",
+      image = "ev_chronicle_img/ev_bb_s22g001b_01.g4tx",
+      image_name = "ev_bb_s22g001b_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ARES_05"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "legend_ares_05_kit"
+kit = "VR.Kit.Green_Hill"
 emblem = "VR.Crest.Green_Hill"
-tactics = ["VR.Technique.Amazon_Wave", "VR.Technique.Caucus_Race", "VR.Technique.Skys_The_Limit"]
-skills = []
+tactics = [
+  "VR.Technique.Amazon_Wave",
+  "VR.Technique.Caucus_Race",
+  "VR.Technique.Skys_The_Limit",
+]
 stadium = "VR.Stadium.Hopeful_Raimon_Stadium"
 captain = "VR.Character.Garvin_Cliffmarch"
 members = [

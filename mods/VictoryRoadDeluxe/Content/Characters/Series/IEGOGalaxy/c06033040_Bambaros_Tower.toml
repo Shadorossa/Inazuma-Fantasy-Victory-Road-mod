@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bambaros_Tower"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#9292AA", face = "#DAC6A8", iris = "#6E5B6D", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#9292AA", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 252, control = 204, technique = 200, pressure = 235, physical = 259, intelligence = 304, agility = 190, stamina = 219 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Phalanx" = 12,
-  "VR.Technique.Pincer_Pinch" = 30,
-  "VR.Technique.Wall_Of_Atlantis" = 45,
-  "VR.Technique.Iron_Wall" = 54,
-}
 totem = { "VR.Totem.Flamey" = 20 }
 
-[edit.passive]
-name = {
-  en = "Tactical Lock",
-  es = "Candado táctico",
-  fr = "Verrou tactique",
-  de = "Taktisches Schloss",
-  it = "Lucchetto tattico",
-  pt = "Cadeado tático",
-  ja = "戦術ロック",
-  zh_hans = "战术枷锁",
-  zh_hant = "戰術枷鎖",
-}
+[techniques]
+"VR.Technique.Phalanx" = 12
+"VR.Technique.Pincer_Pinch" = 30
+"VR.Technique.Wall_Of_Atlantis" = 45
+"VR.Technique.Iron_Wall" = 54
+
+[passive]
+name = "Tactical_Lock"
 effects = { tension_gain = "-5%", to = "rival" }

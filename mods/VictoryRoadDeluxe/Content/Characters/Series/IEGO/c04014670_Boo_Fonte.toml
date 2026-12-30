@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Boo_Fonte"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#705A51", face = "#F1B67B", iris = "#907700", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#705A51", face = "#F1B67B", iris = "#907700" }
 growth_pattern = "specialist"
 stats = { kick = 173, control = 194, technique = 169, pressure = 212, physical = 255, intelligence = 232, agility = 200, stamina = 159 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 7,
-  "VR.Technique.Bubble_Gum" = 23,
-  "VR.Technique.Overnight_Fortress" = 32,
-  "VR.Technique.Dough_Ray_Me" = 37,
-}
 spirit = { "VR.Keshin.Scramjet" = 1 }
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 7
+"VR.Technique.Bubble_Gum" = 23
+"VR.Technique.Overnight_Fortress" = 32
+"VR.Technique.Dough_Ray_Me" = 37
+
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

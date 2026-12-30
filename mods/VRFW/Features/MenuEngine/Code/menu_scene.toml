@@ -1,236 +1,161 @@
 type = "VRFW.Game.Code"
 
-# (key, map crc | 0, members, uniform) -> accepted, why; no key = current scene and pending travel; "cancel" = the straight reset into Options was refused or never made: the queued travel and a root menu entry's straight way (ROOT_ENTER `reset`) are dropped, the title loads the scene its own way.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_TRAVEL"
-handler = "MenuScene.Travel"
+[[commands]]
+prefix = "CMND_VRFW_MENU_"
+handlers = "MenuScene"
+list = [
+  # (key, map crc | 0, members, uniform) -> accepted, why; no key = current scene and pending travel; "cancel" = the straight reset into Options was refused or never made: the queued travel and a root menu entry's straight way (ROOT_ENTER `reset`) are dropped, the title loads the scene its own way.
+  { name = "SCENE_TRAVEL", handler = "Travel" },
 
-# ---- commands (game Lua: lua/menu/<stem>/150_menu_scene.lua)
+  # ---- commands (game Lua: lua/menu/<stem>/150_menu_scene.lua)
 
-# (menu name) -> the scene key for that menu, "" when none (or the scene failed this session).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_FOR"
-handler = "MenuScene.For"
+  # (menu name) -> the scene key for that menu, "" when none (or the scene failed this session).
+  { name = "SCENE_FOR", handler = "For" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE"
-handler = "MenuScene.Get"
+  { name = "SCENE", handler = "Get" },
+]
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_PEOPLE"
-handler = "MenuScene.People"
+[[commands]]
+prefix = "CMND_VRFW_MENU_SCENE_"
+handlers = "MenuScene"
+list = [
+  "PEOPLE",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_GUESTS"
-handler = "MenuScene.Guests"
+  # (scene key, kit, emblem, logos) -> 1 | 0, why: the team the scene's paint shows from its next entry on (logos: the
+  # pictures of its `logo` rows, names with commas between); kit 0 = the active team.
+  "DRESS",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SHOT"
-handler = "MenuScene.Shot"
+  "GUESTS",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_NPCS"
-handler = "MenuScene.Npcs"
+  "SHOT",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_HOME"
-handler = "MenuScene.Home"
+  "NPCS",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SHOT_STEP"
-handler = "MenuScene.ShotStep"
+  "HOME",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_HOTSPOTS"
-handler = "MenuScene.Hotspots"
+  "SHOT_STEP",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SCREENS"
-handler = "MenuScene.Screens"
+  "HOTSPOTS",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SHOT_TAGS"
-handler = "MenuScene.ShotTags"
+  "SCREENS",
 
-# () -> chara_base, card, handle of the save's avatar, 0 when unknown.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_AVATAR"
-handler = "MenuScene.Avatar"
+  "SHOT_TAGS",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_STATE"
-handler = "MenuScene.State"
+  # () -> chara_base, card, handle of the save's avatar, 0 when unknown.
+  "AVATAR",
 
-# (key) -> 1, map (the walk map the walker is on; 0 = his place is not kept) | 0, why: a walkable scene's menu is asked for (Start).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_HAND_OVER"
-handler = "MenuScene.HandOver"
+  "STATE",
 
-# (key, x, y, z) -> handle | 0, metres, source, id, person x, person z | nil: the person within walk_page_metres of the walker on his walk map (a bank player: the page on approach; a source's person: its talk, on approach or on the talk input) and where he stands.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_NEAR"
-handler = "MenuScene.Near"
-# (key) -> the walk map the walker is on (its id) | 0: the map of a place kept from the field (a match started there).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_WALK_MAP"
-handler = "MenuScene.WalkMap"
+  # (key) -> 1, map (the walk map the walker is on; 0 = his place is not kept) | 0, why: a walkable scene's menu is asked for (Start).
+  "HAND_OVER",
 
-# (key, map) -> 1 | 0, why: a walkable scene's run arrives on that walk map (a kept place), asked before the map jump.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ARRIVE"
-handler = "MenuScene.Arrive"
+  # (key, x, y, z) -> handle | 0, metres, source, id, person x, person z | nil: the person within walk_page_metres of the walker on his walk map (a bank player: the page on approach; a source's person: its talk, on approach or on the talk input) and where he stands.
+  "NEAR",
 
-# (key) -> 1 | 0, why: Back on a walkable scene's main menu: back to walking (a reset to the title, which asks the scene again).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_REWALK"
-handler = "MenuScene.Rewalk"
+  # (key) -> the walk map the walker is on (its id) | 0: the map of a place kept from the field (a match started there).
+  "WALK_MAP",
 
-# (key) -> 1 | 0, why: Back on a walkable scene's main menu walks on without the reset (the title ends, the field state comes back).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_RESUME"
-handler = "MenuScene.Resume"
+  # (key, map) -> 1 | 0, why: a walkable scene's run arrives on that walk map (a kept place), asked before the map jump.
+  "ARRIVE",
 
-# (key, menu) -> 1 | 0, why: a root menu the scene declares ([[VRFW.Menu.SceneRootMenu]]) opens over its kept map without the reset (the title opens it as its top menu).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_HAND_TO"
-handler = "MenuScene.HandTo"
+  # (key) -> 1 | 0, why: Back on a walkable scene's main menu: back to walking (a reset to the title, which asks the scene again).
+  "REWALK",
 
-# (menu) -> hosts, loads, bare: hosts = a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors; loads = the scene comes at every open of the menu (false: every root menu declaration of it has on_request = true); bare = the menu is a declared root menu the game may open with no scene up, handed over to its scene at its open (false for a scene's own menu, like the main menu, and for an on_request root menu).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_HOSTS"
-handler = "MenuScene.Hosts"
+  # (key) -> 1 | 0, why: Back on a walkable scene's main menu walks on without the reset (the title ends, the field state comes back).
+  "RESUME",
 
-# (menu[, home stadium map id]) -> key | "", why: with no scene up the main menu loads the scene that declares root menu `menu` for it: the field hands over to the title, which opens that menu as its top menu. A scene with map_from = "home_stadium" loads the given home stadium (0 = its declared map). A third argument opens the scene loader (Options) without the title: "hand_over" = the open root menu hands over to it now (the run at options at once), "reset" = the carried game's straight reset opens it (the run at options at that reset). A fourth argument true = the menu asks for its scene itself: without it a root menu declared with on_request = true is refused.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ROOT_ENTER"
-handler = "MenuScene.RootEnter"
+  # (key, menu) -> 1 | 0, why: a root menu the scene declares ([[VRFW.Menu.SceneRootMenu]]) opens over its kept map without the reset (the title opens it as its top menu).
+  "HAND_TO",
 
-# (menu) -> { key, hide_layers, close_menus } | "": the root menu opened over the scene (HAND_TO, ROOT_ENTER) takes the scene up (once its layers exist).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ROOT_MENU"
-handler = "MenuScene.RootMenu"
+  # (menu) -> hosts, loads, bare: hosts = a menu scene may be drawn under menu `menu` (a scene's own menu, or a root menu a scene declares): that menu makes and keeps the scene's actors; loads = the scene comes at every open of the menu (false: every root menu declaration of it has on_request = true); bare = the menu is a declared root menu the game may open with no scene up, handed over to its scene at its open (false for a scene's own menu, like the main menu, and for an on_request root menu).
+  "HOSTS",
 
-# () -> text: the bright-fade layers' alpha now («layer alpha 0 a, 1 a, …», 1 = black), logged by the root menu service once the root menu is on screen.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_FADE_LAYERS"
-handler = "MenuScene.FadeLayers"
+  # (menu[, home stadium map id]) -> key | "", why: with no scene up the main menu loads the scene that declares root menu `menu` for it: the field hands over to the title, which opens that menu as its top menu. A scene with map_from = "home_stadium" loads the given home stadium (0 = its declared map). A third argument opens the scene loader (Options) without the title: "hand_over" = the open root menu hands over to it now (the run at options at once), "reset" = the carried game's straight reset opens it (the run at options at that reset). A fourth argument true = the menu asks for its scene itself: without it a root menu declared with on_request = true is refused.
+  "ROOT_ENTER",
 
-# () -> menu | "": the root menu the title opens as its top menu now, in place of its main menu (title_main, once).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ROOT_PENDING"
-handler = "MenuScene.RootPending"
+  # (menu) -> { key, hide_layers, close_menus } | "": the root menu opened over the scene (HAND_TO, ROOT_ENTER) takes the scene up (once its layers exist).
+  "ROOT_MENU",
 
-# (menu) -> 1 | 2 | 0: the title's top menu `menu` closed with the title up: 1 = the scene is the main menu's own (its
-# people, shot and play mode come back), 2 = the scene was loaded for the root menu only (the title leaves it).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ROOT_CLOSED"
-handler = "MenuScene.RootClosed"
+  # () -> text: the bright-fade layers' alpha now («layer alpha 0 a, 1 a, …», 1 = black), logged by the root menu service once the root menu is on screen.
+  "FADE_LAYERS",
 
-# (key, faded, on_title) -> 1 | 2, seconds | 3 | 0, why: a main menu entry walks into a selectable walkable scene (a
-# reset to the title, which asks it; 3 with on_title = 1: the scene's own main menu goes on itself, no reset).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_WALK"
-handler = "MenuScene.Walk"
+  # () -> menu | "": the root menu the title opens as its top menu now, in place of its main menu (title_main, once).
+  "ROOT_PENDING",
 
-# (key) -> 1 | 0, why: the walk session of a scene entered by CMND_VRFW_MENU_SCENE_WALK ends (left for another place).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_WALK_END"
-handler = "MenuScene.WalkEnd"
+  # (menu) -> 1 | 2 | 0: the title's top menu `menu` closed with the title up: 1 = the scene is the main menu's own (its
+  # people, shot and play mode come back), 2 = the scene was loaded for the root menu only (the title leaves it).
+  "ROOT_CLOSED",
 
-# () -> weekday (0 Monday .. 6 Sunday), year, month, day of the PC's local date (the walkable scene's day badge).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_CLOCK"
-handler = "MenuScene.Clock"
+  # (key, faded, on_title) -> 1 | 2, seconds | 3 | 0, why: a main menu entry walks into a selectable walkable scene (a
+  # reset to the title, which asks it; 3 with on_title = 1: the scene's own main menu goes on itself, no reset).
+  "WALK",
 
-# (state, arg) -> 1 | 0, state.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SET"
-handler = "MenuScene.Set"
+  # (key) -> 1 | 0, why: the walk session of a scene entered by CMND_VRFW_MENU_SCENE_WALK ends (left for another place).
+  "WALK_END",
 
-# (action) -> 1: an action that ends in a menu opened after the leave's reset waits for it (chronicle_map); "" = none.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_PENDING"
-handler = "MenuScene.Pending"
+  # () -> weekday (0 Monday .. 6 Sunday), year, month, day of the PC's local date (the walkable scene's day badge).
+  "CLOCK",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_TAKE"
-handler = "MenuScene.Take"
+  # (state, arg) -> 1 | 0, state.
+  "SET",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_RETURN"
-handler = "MenuScene.Return"
+  # (action[, back]) -> 1: an action that ends in a menu opened after the leave's reset waits for it (chronicle_map); "" = none. back: where that menu's Back goes ("title"), for a menu that is no scene; without it, the running scene's declaration says it.
+  "PENDING",
 
-# (camera name, on) -> 1 | 0: another engine camera (e.g. "MenuCamera") takes the running shot's pose too while on.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_FOLLOW_CAMERA"
-handler = "MenuScene.FollowCamera"
+  "TAKE",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_REFRAME"
-handler = "MenuScene.Reframe"
+  "RETURN",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_SHOT_POSE"
-handler = "MenuScene.ShotPose"
+  # (camera name, on) -> 1 | 0: another engine camera (e.g. "MenuCamera") takes the running shot's pose too while on.
+  "FOLLOW_CAMERA",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_NPC_READ"
-handler = "MenuScene.NpcRead"
+  "REFRAME",
 
-# (why) -> text: a probe of the NPC manager's live entries, logged (VRFW.map_npcs.entries).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_NPC_ENTRIES"
-handler = "MenuScene.NpcEntries"
+  "SHOT_POSE",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ACTORS"
-handler = "MenuScene.Actors"
+  "NPC_READ",
 
-# (duel, person) -> true | false, why: one person ([[VRFW.Menu.SceneDuel]] `duel`) before the team photo of the root
-# menu up now; person: "<chara_base>:<motion set>:<uniform>:<field|keeper>[:captain][:away]" ("" = nobody); duel ""
-# ends it (docs/framework/menu-scene.md «A rival before the team photo»).
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_DUEL"
-handler = "MenuScene.Duel"
+  # (why) -> text: a probe of the NPC manager's live entries, logged (VRFW.map_npcs.entries).
+  "NPC_ENTRIES",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_COME_BACK"
-handler = "MenuScene.ComeBack"
+  "ACTORS",
 
-# (key, text | nil) -> text (see above)
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_SCENE_ACTOR_HANDLES"
-handler = "MenuScene.ActorHandles"
+  # (duel, person...) -> true | false, why: people ([[VRFW.Menu.SceneDuel]] `duel`, one per declared place, in order) before
+  # the team photo of the root menu up now; person: "<chara_base>:<motion set>:<uniform>:<field|keeper>[:captain][:away]"
+  # ("" = nobody); duel "" ends it (docs/framework/menu-scene.md «People before the team photo»).
+  "DUEL",
 
-# (handle, motion set) -> true | false, why: the set's NPC pack loaded onto a scene character (VRFW.map_npcs).
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_FACE_HOLD"
-handler = "MenuScene.CharaFaceHold"
+  # () -> 1 | 0: the actor service's room is black: the face-off that waited for its cut stands now.
+  "DUEL_CUT",
 
-# (handle, on, r, g, b, a, pixel) -> text | nil, why (see above)
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_EDGE"
-handler = "MenuScene.CharaEdge"
+  "COME_BACK",
 
-# (handle, motion set, pack) -> true | false, why: motion pack `pack` (p060, p500…) of the set loaded onto a scene character
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_MOTION_PACK"
-handler = "MenuScene.CharaMotionPack"
+  # (key, text | nil) -> text (see above)
+  "ACTOR_HANDLES",
+]
 
-# (child, parent, bone) -> true | false, why: scene character `child` held on bone `bone` (its name or crc32) of `parent`, by the engine's own link (a team photo's trophy)
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_ATTACH"
-handler = "MenuScene.CharaAttach"
+[[commands]]
+prefix = "CMND_VRFW_SCN_"
+handlers = "MenuScene"
+list = [
+  # (handle, motion set) -> true | false, why: the set's NPC pack loaded onto a scene character (VRFW.map_npcs).
+  "CHARA_FACE_HOLD",
 
-# (handle, why) -> text | false, why: a read-only probe of a scene character's face (VRFW.map_npcs.face_probe).
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_FACE_PROBE"
-handler = "MenuScene.CharaFaceProbe"
+  # (handle, on, r, g, b, a, pixel) -> text | nil, why (see above)
+  "CHARA_EDGE",
 
-# (handle) -> lip motion | false, why: the facial component's default face again (VRFW.map_npcs.facial_default).
-[[VRFW.Command]]
-name = "CMND_VRFW_SCN_CHARA_FACIAL_DEFAULT"
-handler = "MenuScene.CharaFacialDefault"
+  # (handle, motion set, pack) -> true | false, why: motion pack `pack` (p060, p500…) of the set loaded onto a scene character
+  "CHARA_MOTION_PACK",
+
+  # (child, parent, bone) -> true | false, why: scene character `child` held on bone `bone` (its name or crc32) of `parent`, by the engine's own link (a team photo's trophy)
+  "CHARA_ATTACH",
+
+  # (handle, why) -> text | false, why: a read-only probe of a scene character's face (VRFW.map_npcs.face_probe).
+  "CHARA_FACE_PROBE",
+
+  # (handle) -> the talk motion ended (0 = none) | false, why: the character's mouth at rest (VRFW.map_npcs.facial_default).
+  "CHARA_FACIAL_DEFAULT",
+]
 
 # bool MoveMainState::Update(state, machine): one frame of the field state of the rpg scene.
 [[VRFW.Hook]]

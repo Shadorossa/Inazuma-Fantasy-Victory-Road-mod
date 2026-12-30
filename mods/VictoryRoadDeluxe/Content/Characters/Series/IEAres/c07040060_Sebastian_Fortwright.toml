@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sebastian_Fortwright"
 tags = ["wall", "veteran"]
-
-[edit.base]
-birthday = { month = 9, day = 7 }
-
-[edit.model]
-colours = { hair = "#27242F", face = "#FDC7A1", iris = "#C65E4F", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#27242F", face = "#FDC7A1", iris = "#C65E4F", zones = { hair = "c07040060_hair.png" } }
 stats = { kick = 225, control = 243, technique = 252, pressure = 204, physical = 181, intelligence = 235, agility = 190, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = 13,
-  "VR.Technique.Super_Armadillo" = 20,
-  "VR.Technique.Mole_Fake" = 30,
-  "VR.Technique.Sidewinder" = 38,
-}
+[base]
+birthday = { month = 9, day = 7 }
 
-[edit.passive]
+[techniques]
+"VictoryRoadDeluxe.Technique.The_Wall_Ares" = 13
+"VR.Technique.Super_Armadillo" = 20
+"VR.Technique.Mole_Fake" = 30
+"VR.Technique.Sidewinder" = 38
+
+[passive]
 name = {
   en = "Mind the Ball",
   es = "Cuidar la pelota",

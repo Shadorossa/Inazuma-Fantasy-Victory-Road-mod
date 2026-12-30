@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Peachy_Keen"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#7B9498", face = "#F8C89A", iris = "#44748A", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#7B9498", face = "#F8C89A", iris = "#44748A" }
 stats = { kick = 154, control = 209, technique = 169, pressure = 224, physical = 174, intelligence = 284, agility = 232, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 1,
-  "VR.Technique.Swallow_Counter" = 20,
-  "VR.Technique.The_Tower" = 25,
-  "VR.Technique.Goopy_Gloopy_Goo" = 44,
-}
+[techniques]
+"VR.Technique.Card_Shark" = 1
+"VR.Technique.Swallow_Counter" = 20
+"VR.Technique.The_Tower" = 25
+"VR.Technique.Goopy_Gloopy_Goo" = 44
 
-[edit.passive]
-name = {
-  en = "Psychological Pressure II",
-  es = "Presión psicológica II",
-  fr = "Pression psychologique II",
-  de = "Psychologischer Druck II",
-  it = "Pressione psicologica II",
-  pt = "Pressão psicológica II",
-  ja = "心理的圧力 II",
-  zh_hans = "心理施压 II",
-  zh_hant = "心理施壓 II",
-}
+[passive]
+name = "Psychological_Pressure_Ii"
 effects = { tension_cost = "+3%", to = "rival" }

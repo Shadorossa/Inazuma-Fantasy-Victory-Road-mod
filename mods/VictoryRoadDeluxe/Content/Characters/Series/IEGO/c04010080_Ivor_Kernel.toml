@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ivor_Kernel"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#2C4A54", face = "#F1B67B", iris = "#A78A53", skin = "#F1B67A" }
-
-[edit.param]
 stats = { kick = 232, control = 244, technique = 217, pressure = 186, physical = 204, intelligence = 181, agility = 171, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Menacing_Glare" = 16,
-  "VR.Technique.Dinosaur_Roar" = 36,
-  "VR.Technique.Doomsword_Slash" = 45,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Menacing_Glare" = 16
+"VR.Technique.Dinosaur_Roar" = 36
+"VR.Technique.Doomsword_Slash" = 45
 
-[edit.passive]
-name = {
-  en = "Mountain Finisher",
-  es = "Rematador de Montaña",
-  fr = "Finisseur de Montagne",
-  de = "Berg-Vollstrecker",
-  it = "Finalizzatore di Montagna",
-  pt = "Finalizador de Montanha",
-  ja = "山のストライカー",
-  zh_hans = "山之射手",
-  zh_hant = "山之射手",
-}
+[passive]
+name = "Mountain_Finisher"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

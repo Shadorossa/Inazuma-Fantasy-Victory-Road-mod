@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "saints_way_pick"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Saints_Way_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Saints_Way_Stadium",
+      image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx",
+      image_name = "ev_bb_s17g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_GO1_04"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "legend_go1_04_kit"
+kit = "VR.Kit.Pirates_Cove_Away"
 emblem = "VR.Crest.Saints_Way_Pick"
-tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Invisible_Link", "VR.Technique.Claymore"]
-skills = []
+tactics = [
+  "VR.Technique.Skys_The_Limit",
+  "VR.Technique.Invisible_Link",
+  "VR.Technique.Claymore",
+]
 stadium = "VR.Stadium.Saints_Way_Stadium"
 captain = "VR.Character.Dracon_Yale@GO1"
 members = [

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Calla_De_Wild"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#C75F49", face = "#F8C89A", iris = "#50888D", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#C75F49", face = "#F8C89A", iris = "#C5B95D" }
 stats = { kick = 309, control = 213, technique = 293, pressure = 219, physical = 185, intelligence = 194, agility = 166, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bomb" = 17,
-  "VR.Technique.Rainbow_Bubble_Burst" = 25,
-  "VR.Technique.Meteor_Blade" = 48,
-  "VR.Technique.Bicycle_Slash" = 57,
-}
+[techniques]
+"VR.Technique.Bouncing_Bomb" = 17
+"VR.Technique.Rainbow_Bubble_Burst" = 25
+"VR.Technique.Meteor_Blade" = 48
+"VR.Technique.Bicycle_Slash" = 57
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

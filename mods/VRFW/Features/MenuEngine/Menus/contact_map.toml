@@ -3,26 +3,12 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/vrfw_cm_rows/vrfw_cm_rows.g4pkm"
 from = "common/menu/51_save/save01/save01_01/save01_01.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_cm_rows/vrfw_cm_rows.g4pkm"
-joint = "_system_line01"
-translate = [97.0, 2803.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_cm_rows/vrfw_cm_rows.g4pkm"
-joint = "_text_time01"
-translate = [116.0, 2812.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_cm_rows/vrfw_cm_rows.g4pkm"
-joint = "_pos_time01"
-translate = [377.0, 2822.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_cm_rows/vrfw_cm_rows.g4pkm"
-joint = "_pos_top_list_atc01"
-translate = [0.0, 2696.0, 0.0]
+joints = [
+  { joint = "_system_line01", translate = [97.0, 2803.0, 0.0] },
+  { joint = "_text_time01", translate = [116.0, 2812.0, 0.0] },
+  { joint = "_pos_time01", translate = [377.0, 2822.0, 0.0] },
+  { joint = "_pos_top_list_atc01", translate = [0.0, 2696.0, 0.0] },
+]
 
 # ---- objects ----------------------------------------------------------------------------------------------------------
 [[VRFW.MenuObject]]
@@ -61,7 +47,7 @@ add = [{ block = "CMenuRenderComponent", parameter = "m_drawType", values = [1] 
 [[VRFW.MenuObject]]
 name = "vrfw_cm_model"
 from = "shop01_01_list_base"
-remove_block = ["CMenuListViewShop", "CMenuSoundCmdProperty", "MenuCollisionSetting", "CAnalogInputComponent"]
+remove_block = ["CMenuListViewShop", "CMenuSoundCmdProperty", "CAnalogInputComponent"]
 
 [[VRFW.MenuObject]]
 name = "vrfw_cm_line"
@@ -151,32 +137,32 @@ script = "screens/vrfw_contact_map_menu.lua"
 
 [VRFW.MenuScreen.rows]
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_cm_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_cm_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
-    { layer = "vrfw_cm_back", object = "vrfw_cm_back", count = 1, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_zoneart", object = "vrfw_cm_zoneart", count = 1, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_line", object = "vrfw_cm_line", count = 210, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_tile", object = "vrfw_cm_tile", count = 200, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_face", object = "vrfw_cm_face", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_tag", object = "vrfw_cm_tag", count = 70, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_ui", object = "vrfw_cm_ui", count = 8, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_card", object = "vrfw_cm_card", count = 1, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_icon", object = "vrfw_cm_icon", count = 1, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_cm_back", object = "vrfw_cm_back", count = 1, align = ["center", "middle"] },
+    { layer = "vrfw_cm_zoneart", object = "vrfw_cm_zoneart", count = 1, align = ["center", "middle"] },
+    { layer = "vrfw_cm_line", object = "vrfw_cm_line", count = 210, align = ["center", "middle"] },
+    { layer = "vrfw_cm_tile", object = "vrfw_cm_tile", count = 200, align = ["center", "middle"] },
+    { layer = "vrfw_cm_face", object = "vrfw_cm_face", count = 60, align = ["center", "middle"] },
+    { layer = "vrfw_cm_tag", object = "vrfw_cm_tag", count = 70, align = ["center", "middle"] },
+    { layer = "vrfw_cm_ui", object = "vrfw_cm_ui", count = 8, align = ["center", "middle"] },
+    { layer = "vrfw_cm_card", object = "vrfw_cm_card", count = 1, align = ["center", "middle"] },
+    { layer = "vrfw_cm_icon", object = "vrfw_cm_icon", count = 1, align = ["center", "middle"] },
     { layer = "vrfw_cm_bust", object = "vrfw_cm_bust", count = 162 },
     { layer = "vrfw_cm_busticon", object = "vrfw_cm_busticon", count = 1 },
-    { layer = "vrfw_cm_req", object = "vrfw_cm_req", count = 11, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_reqok", object = "vrfw_cm_reqok", count = 4, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_reqplate", object = "vrfw_cm_reqplate", count = 5, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_reqbar", object = "vrfw_cm_reqbar", count = 4, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_title", object = "save01_02_list_item", count = 20, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_cardtxt", object = "save01_02_list_item", count = 12, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_panel", object = "vrfw_cm_panel", count = 2, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_cm_model", object = "vrfw_cm_model", count = 1, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_cm_req", object = "vrfw_cm_req", count = 11, align = ["center", "middle"] },
+    { layer = "vrfw_cm_reqok", object = "vrfw_cm_reqok", count = 4, align = ["center", "middle"] },
+    { layer = "vrfw_cm_reqplate", object = "vrfw_cm_reqplate", count = 5, align = ["center", "middle"] },
+    { layer = "vrfw_cm_reqbar", object = "vrfw_cm_reqbar", count = 4, align = ["center", "middle"] },
+    { layer = "vrfw_cm_title", object = "save01_02_list_item", count = 20, align = ["center", "middle"] },
+    { layer = "vrfw_cm_cardtxt", object = "save01_02_list_item", count = 12, align = ["center", "middle"] },
+    { layer = "vrfw_cm_panel", object = "vrfw_cm_panel", count = 2, align = ["center", "middle"] },
+    { layer = "vrfw_cm_model", object = "vrfw_cm_model", count = 1, align = ["center", "middle"] },
     { layer = "mainmenu01_08_chara_3d_shadow", from = "shop_menu" },
-    { layer = "soccer11_04_chara_stasus", from = "shop_menu" },
+    { layer = "soccer11_04_chara_stasus", from = "shop_menu", align = ["center", "middle"] },
     { layer = "vrfw_cm_slant", object = "vrfw_cm_slant", count = 1 },
-    { layer = "soccer11_04_formation_chara_status", from = "team_dock_menu" },
+    { layer = "soccer11_04_formation_chara_status", from = "team_dock_menu", align = ["center", "middle"] },
     { layer = "mainmenu04_10_formation_base", from = "team_dock_menu" },
     { layer = "soccer11_02_formation_frame", from = "team_dock_menu" },
     { layer = "team00_01_p1_chara_card_blank", from = "team_dock_menu" },

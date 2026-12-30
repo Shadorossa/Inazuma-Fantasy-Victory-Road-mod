@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Iggy_Motte"
 tags = ["striker", "acrobat"]
-
-[edit.base]
-birthday = { month = 11, day = 23 }
-
-[edit.model]
-colours = { hair = "#686560", face = "#BE8E68", iris = "#000000", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#686560", face = "#BE8E68", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 230, control = 257, technique = 230, pressure = 193, physical = 180, intelligence = 208, agility = 184, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragon_Crash" = 13,
-  "VR.Technique.Condor_Dive" = 20,
-  "VR.Technique.Mole_Fake" = 30,
-  "VR.Technique.Dash_Storm" = 30,
-}
+[base]
+birthday = { month = 11, day = 23 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Dragon_Crash" = 13
+"VR.Technique.Condor_Dive" = 20
+"VR.Technique.Mole_Fake" = 30
+"VR.Technique.Dash_Storm" = 30
+
+[passive]
 name = {
   en = "Diving Condor",
   es = "Cóndor en picado",

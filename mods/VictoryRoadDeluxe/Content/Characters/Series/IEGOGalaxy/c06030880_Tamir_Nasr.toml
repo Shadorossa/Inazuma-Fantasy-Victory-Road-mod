@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tamir_Nasr"
 tags = ["trickster", "speedster"]
-
-[edit.model]
-colours = { hair = "#005782", face = "#C9966B", iris = "#030303", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#005782", face = "#C9966B", iris = "#A6BDB3" }
 growth_pattern = "specialist"
 stats = { kick = 242, control = 261, technique = 244, pressure = 157, physical = 213, intelligence = 213, agility = 177, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Drift" = 1,
-  "VR.Technique.Dragons_Tail" = 19,
-  "VR.Technique.Warsaw" = 30,
-  "VR.Technique.Hunters_Net" = 45,
-}
+[techniques]
+"VR.Technique.Desert_Drift" = 1
+"VR.Technique.Dragons_Tail" = 19
+"VR.Technique.Warsaw" = 30
+"VR.Technique.Hunters_Net" = 45
 
-[edit.passive]
-name = {
-  en = "Dragon Tail",
-  es = "Cola de dragón",
-  fr = "Queue de dragon",
-  de = "Drachenschwanz",
-  it = "Coda di drago",
-  pt = "Cauda de dragão",
-  ja = "竜の尾",
-  zh_hans = "龙尾",
-  zh_hant = "龍尾",
-}
+[passive]
+name = "Dragon_Tail"
 effects = { move_speed = "+5%", if = { third = "last" } }

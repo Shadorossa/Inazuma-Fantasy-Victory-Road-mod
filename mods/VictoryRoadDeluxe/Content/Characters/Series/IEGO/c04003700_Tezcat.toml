@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tezcat@GO1"
 tags = ["striker", "mystic"]
-
-[edit.model]
-colours = { hair = "#444854", face = "#E4A363", iris = "#2A2E2F", skin = "#E4A363" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Black_Ash" = 15,
-  "VR.Technique.Eye_Of_The_Storm" = 30,
-  "VR.Technique.Side_Swipe" = 48,
-  "VR.Technique.Zero_Magnum" = 74,
-}
+colours = { hair = "#444854", face = "#E4A363", iris = "#2A2E2F" }
 spirit = { "VR.Keshin.Black_Butcher" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Black_Ash" = 15
+"VR.Technique.Eye_Of_The_Storm" = 30
+"VR.Technique.Side_Swipe" = 48
+"VR.Technique.Zero_Magnum" = 74
+
+[passive]
 name = {
   en = "Heir of the Ashes",
   es = "Heredero de las cenizas",
@@ -30,15 +24,15 @@ name = {
 }
 effects = { shot_power = "+5%", per = "ancient_dark" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Ancient_Gate"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Ancient_Gate"
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 333, control = 254, technique = 279, pressure = 221, physical = 163, intelligence = 240, agility = 158, stamina = 211 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.Black_Butcher" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 211 }

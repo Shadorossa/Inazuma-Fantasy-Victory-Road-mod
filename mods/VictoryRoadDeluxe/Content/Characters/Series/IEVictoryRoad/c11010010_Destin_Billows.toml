@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Destin_Billows@Victory_Road"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#52FBDE", face = "#FECBB8", iris = "#4A6C9C", skin = "#FECBB8" }
-
-[edit.param]
+colours = { hair = "#52FBDE", face = "#FECBB8", iris = "#4A6C9C", zones = { face = "c11010010_face.png", hair = "c11010010_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 270, control = 248, technique = 278, pressure = 204, physical = 194, intelligence = 254, agility = 180, stamina = 219 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 1,
-  "VR.Technique.Clone_Faker" = 1,
-  "VR.Technique.Gaussian_Goal" = 1,
-  "VR.Technique.Doppelganger" = 1,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 1
+"VR.Technique.Clone_Faker" = 1
+"VR.Technique.Gaussian_Goal" = 1
+"VR.Technique.Doppelganger" = 1
 
 # Destin Billows: The secret weapon (owner 2026-12-05): a substitute who comes on in the 2nd half (a half-time change
 # included) gets all parameters +10 %; starters and 1st-half substitutes get nothing.
-[edit.passive]
-name = {
-  en = "The secret weapon",
-  es = "El arma secreta",
-  fr = "L'arme secrète",
-  de = "Die Geheimwaffe",
-  it = "L'arma segreta",
-  pt = "A arma secreta",
-  ja = "秘密兵器",
-  zh_hans = "秘密武器",
-  zh_hant = "秘密武器",
-}
+[passive]
+name = "The_Secret_Weapon"
 effects = { all_stats = "+10%", if = { entered = 2 } }

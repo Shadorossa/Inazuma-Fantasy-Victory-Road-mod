@@ -1,4 +1,4 @@
---- Advanced: Library: shop row locks ([[VRFW.Shop.RowLock]], docs/framework/shop-locks.md «Rows locked until earned»): rows a shop lists that stay locked until their item is earned in play (VRFW.earned), unless a condition lifts the lock (a cheat row). The items are the sold items of the shop merge categories that name the lock (`lock`).
+--- Advanced: Library: shop row locks ([[VRFW.Shop.RowLock]], docs/framework/shop-locks.md «Rows locked until earned», «A match rank»): rows a shop lists that stay locked until their item is earned in play (VRFW.earned), unless a condition lifts the lock (a cheat row). The items are the sold items of the shop merge categories that name the lock (`lock`).
 local M = {}
 
 local D = VRFW.declarations
@@ -14,6 +14,8 @@ local UNLOCK_EARNED_OR_WON = "earned_or_won"
 local RULES = nil
 -- item -> true: every item some rule locks
 local LOCKABLE = nil
+-- shop -> item -> { { game, rank } }: the rows whose `unlock` asks for a match rank
+local RANKED = nil
 -- the mode keys in which no row lock applies ([[VRFW.Shop.RowLockOffMode]]: the story, whose shops must never softlock)
 local OFF_MODES = nil
 -- { { key, mod, on = conditions } }: the switches that skip every requirement of every shop row ([[VRFW.Shop.UnlockAll]])
@@ -23,7 +25,7 @@ local UNLOCK_ALL = nil
 function M.rules()
   if RULES ~= nil then return RULES end
   local P = VRFW.prebuilt("shop_row_locks")
-  RULES, LOCKABLE, OFF_MODES, UNLOCK_ALL = P.rules, P.lockable, P.off_modes, P.unlock_all
+  RULES, LOCKABLE, OFF_MODES, UNLOCK_ALL, RANKED = P.rules, P.lockable, P.off_modes, P.unlock_all, P.ranked
   for _, line in ipairs(P.log) do
     if line[1] == "warn" then warn(line[2]) else info(line[2]) end
   end
@@ -41,11 +43,18 @@ function M.covers(shop)
   for _, r in ipairs(M.rules()) do
     if r.shops == nil or r.shops[shop] then return true end
   end
-  return false
+  return RANKED[shop] ~= nil
+end
+
+--- Internal: Whether any shop row waits for something of the save: a declared row lock or a match rank.
+function M.any()
+  return #M.rules() > 0 or next(RANKED) ~= nil
 end
 
 -- item -> whether a win that can give it is in the save, until M.forget_wins()
 local WON = {}
+-- "game:rank" -> whether the save holds that rank or a better one, until M.forget_wins()
+local RANK_HELD = {}
 -- the won sources could not be read since the last M.forget_wins() (said once)
 local SOURCES_WARNED = false
 
@@ -86,7 +95,18 @@ end
 
 --- Internal: Forgets the answers of the won sources (a menu that opens may follow a won match; another slot).
 function M.forget_wins()
-  WON, SOURCES_WARNED = {}, false
+  WON, RANK_HELD, SOURCES_WARNED = {}, {}, false
+end
+
+-- Whether the save holds rank `rank` or a better one in a Chronicle battle of match `game`.
+local function rank_held(game, rank)
+  local key = game .. ":" .. rank
+  if RANK_HELD[key] == nil then
+    local ok, held = pcall(VRFW.call_script, "Chronicle.GameRanked", game, rank)
+    if not ok then warn(string.format("match 0x%08X: its ranks are not readable (%s): its rows stay locked", game, tostring(held))) end
+    RANK_HELD[key] = ok and held == true
+  end
+  return RANK_HELD[key]
 end
 
 --- Advanced: VRFW.shop_row_locks.off_mode(): the key of a current mode declared without row locks ([[VRFW.Shop.RowLockOffMode]], e.g. the story), else nil. Asked when a row is drawn: the mode service keeps the answer, nothing polls.
@@ -117,13 +137,33 @@ function M.unlock_all()
   return nil
 end
 
+-- True while no row lock applies: online, a mode declared without them, an unlock-all switch.
+local function lifted()
+  local ok, online = pcall(VRFW.online_play)
+  return (ok and online) or M.off_mode() ~= nil or M.unlock_all() ~= nil
+end
+
+--- Advanced: VRFW.shop_row_locks.missing_rank(shop, item): the match (its game id) and the rank Id a row of shop `shop` selling `item` still waits for (its `unlock` with `rank`), nil when it waits for none now; without a shop (nil), the first such row of any shop. Read at each call, like M.locked.
+function M.missing_rank(shop, item)
+  M.rules()
+  local asked
+  if shop ~= nil then
+    asked = (RANKED[u32(shop)] or {})[u32(item)]
+  else
+    for _, items in pairs(RANKED) do asked = asked or items[u32(item)] end
+  end
+  if asked == nil or lifted() then return nil end
+  for _, a in ipairs(asked) do
+    if not rank_held(a.game, a.rank) then return a.game, a.rank end
+  end
+  return nil
+end
+
 --- Advanced: VRFW.shop_row_locks.locked(shop, item): the text id of the lock text while a row of shop `shop` selling `item` is locked now (its item not earned, no lifting condition holding, no unlock-all switch on, not online, no off mode current), else nil. Read at each call: a cheat row or an item earned applies at the next drawn row.
 function M.locked(shop, item)
   item = u32(item)
   if item == 0 or not M.lockable()[item] then return nil end
-  local ok, online = pcall(VRFW.online_play)
-  if ok and online then return nil end
-  if M.off_mode() ~= nil or M.unlock_all() ~= nil then return nil end
+  if lifted() then return nil end
   shop = u32(shop)
   for _, r in ipairs(RULES) do
     if (r.shops == nil or r.shops[shop]) and r.items[item] and not (r.lifted and D.holds(r.mod, r.lifted)) and not unlocked(r, item) then
@@ -137,18 +177,13 @@ end
 -- of them are held items.
 local function owned_lockable()
   local lockable, owned = M.lockable(), {}
+  local ids = {}
   for id in pairs(lockable) do
+    ids[#ids + 1] = id
     if (tonumber(VRFW.item.held(id)) or 0) > 0 then owned[#owned + 1] = id end
   end
   local held = #owned
-  local cols = VRFW.character.saved_columns({ "handle" })
-  for _, hdl in ipairs(type(cols) == "table" and cols.handle or {}) do
-    local ok, list = pcall(VRFW.card_moves.list, hdl)
-    for _, m in ipairs(ok and type(list) == "table" and list or {}) do
-      m = u32(m)
-      if lockable[m] then owned[#owned + 1] = m end
-    end
-  end
+  for _, m in ipairs(VRFW.card_moves.listed(ids)) do owned[#owned + 1] = u32(m) end
   return owned, held
 end
 

@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_09"
 template = "VR.Character.Stan_Proud"
@@ -22,7 +17,7 @@ in_go2 = 0
 in_victory_road = 1
 
 [add.model]
-colours = { hair = "#483F3A", face = "#A1775F", iris = "", skin = "#A1775F", zones = { face = "c07150090_face.png" } }
+colours = { hair = "#483F3A", face = "#A1775F", skin = "#A1775F", zones = { face = "c07150090_face.png" } }
 
 [add.param]
 id = "unused_faces_face_09_card"
@@ -39,48 +34,29 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_09"
 text = {
-  en = "Merle Stoneham",
-  es = "Merle Stoneham",
-  fr = "Merle Stoneham",
-  de = "Merle Stoneham",
-  it = "Merle Stoneham",
-  pt = "Merle Stoneham",
+  all = "Merle Stoneham",
   ja = "[岩鞍/いわくら] [守/まもる]",
-  zh_hans = "岩鞍 守",
-  zh_hant = "岩鞍 守",
+  zh = "岩鞍 守",
 }
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_09_short"
 text = {
-  en = "Merle",
-  es = "Merle",
-  fr = "Merle",
-  de = "Merle",
-  it = "Merle",
-  pt = "Merle",
+  all = "Merle",
   ja = "[岩鞍/いわくら]",
-  zh_hans = "岩鞍",
-  zh_hant = "岩鞍",
+  zh = "岩鞍",
 }
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_09_upper"
 text = {
-  en = "MERLE",
-  es = "MERLE",
-  fr = "MERLE",
-  de = "MERLE",
-  it = "MERLE",
-  pt = "MERLE",
+  all = "MERLE",
   ja = "IWAKURA",
-  zh_hans = "IWAKURA",
-  zh_hant = "IWAKURA",
+  zh = "IWAKURA",
 }
 
 # Merle Stoneham: own stats and own passive Stone Hamlet (owner 2026-12-03): per mountain teammate (up to 3): his block power +4 %
 # cards.stats: own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 agility, -8 technique)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_09"
 tags = ["wall"]

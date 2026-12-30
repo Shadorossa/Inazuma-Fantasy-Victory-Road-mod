@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shiv_Allrie"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#AAA073", face = "#F0CFB0", iris = "#8C6237", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#AAA073", face = "#F0CFB0", iris = "#8C6237" }
 growth_pattern = "specialist"
 stats = { kick = 216, control = 261, technique = 252, pressure = 155, physical = 193, intelligence = 204, agility = 182, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 20,
-  "VR.Technique.Dragster" = 30,
-  "VR.Technique.Seal_Matrix" = 49,
-  "VR.Technique.Flurry_Dash" = 58,
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 20
+"VR.Technique.Dragster" = 30
+"VR.Technique.Seal_Matrix" = 49
+"VR.Technique.Flurry_Dash" = 58
 
-[edit.passive]
-name = {
-  en = "Pursuit",
-  es = "Persecución",
-  fr = "Poursuite",
-  de = "Verfolgung",
-  it = "Inseguimento",
-  pt = "Perseguição",
-  ja = "追跡",
-  zh_hans = "追击",
-  zh_hant = "追擊",
-}
+[passive]
+name = "Pursuit"
 effects = { move_speed = "+4%", if = { ball = { who = "speedster", side = "rival" } } }

@@ -1,0 +1,22 @@
+# The people's labels in a local multiplayer match (docs/framework/local-multiplayer.md «The labels»): a round badge in
+# each person's colour with J1, J2, ... over the player that person moves. The menu feed VRFW.local_people says who
+# moves whom; nothing runs while it is empty. Layers: Menus/local_labels.toml of this feature; look: options.toml
+# [config.local_people]. Wrapper of PostStep only.
+name = "vrfw_local_labels"
+mod = "VRFW"
+order = 330
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["PostStep"]
+description = "VRFW local multiplayer: each person's label over their player"
+
+# The include of soccer_inplay_menu and its twins (battle, training, zigzag dribble) defines PostStep.
+[[files]]
+stem = "soccer_inplay_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "local_labels.lua"
+  marker = "vrfw local labels"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }

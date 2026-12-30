@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sly_Sundice"
 tags = ["trickster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#E7E9D4", face = "#F8C89A", iris = "#8D202F", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#E7E9D4", face = "#F8C89A", iris = "#8D202F", zones = { hair = "c04014830_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 248, technique = 294, pressure = 208, physical = 200, intelligence = 250, agility = 221, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 30,
-  "VR.Technique.Illusory_Ball" = 42,
-  "VR.Technique.Air_Ride" = 51,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 30
+"VR.Technique.Illusory_Ball" = 42
+"VR.Technique.Air_Ride" = 51
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

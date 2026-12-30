@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Equipo de Ensueño (ie3_05, wiki taisen IE3 Gouenji Yuuka's route «Cleargo»; template tm_cro_legend_IE2_08)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Chaos_Returns"
 level = 145
-kit = { home = "ie1_0800_kit", flip = true }  # Raimon Veterans Kit worn with its away model: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Raimon_Veterans", flip = true }  # Raimon Veterans Kit worn with its away model: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.Ct_Iy_09_Formation"  # F-Basic (F-Básico)
 name = {
   all = "The Completionists",
@@ -18,6 +17,7 @@ short = {
   it = "Rarità",
   ja = "クリアーゴ",
 }
+emblem = { base = "VR.Crest.Chaos_Returns" }  # emblem.png: Victory Road's crest em530628 in the colours of the original game's (512 px)
 captain = "VR.Character.Icer"
 members = [
   { card = "VR.Character.Beluga", techniques = { "VR.Technique.Ice_Block" = 1, "VR.Technique.Wormhole" = 1, "VR.Technique.Frozen_Steal" = 1 } },

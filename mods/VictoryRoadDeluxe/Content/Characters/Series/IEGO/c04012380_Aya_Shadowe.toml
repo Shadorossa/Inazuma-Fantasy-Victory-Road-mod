@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Aya_Shadowe"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#685C6A", face = "#F7E5CB", iris = "#C9868D", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 235, control = 270, technique = 204, pressure = 211, physical = 194, intelligence = 228, agility = 186, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 5,
-  "VR.Technique.Heart_Beat" = 12,
-  "VR.Technique.Doomsword_Slash" = 32,
-  "VR.Technique.Silk_Road" = 65,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 5
+"VR.Technique.Heart_Beat" = 12
+"VR.Technique.Doomsword_Slash" = 32
+"VR.Technique.Silk_Road" = 65
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

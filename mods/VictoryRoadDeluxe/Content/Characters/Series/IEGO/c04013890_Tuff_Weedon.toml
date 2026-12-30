@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tuff_Weedon"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#99DBA9", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#99DBA9", face = "#C9966B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 147, control = 190, technique = 131, pressure = 248, physical = 281, intelligence = 270, agility = 176, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystifying_Mist" = 13,
-  "VR.Technique.Pancake_Defence" = 30,
-  "VR.Technique.Okehazama_Ravine" = 53,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Mystifying_Mist" = 13
+"VR.Technique.Pancake_Defence" = 30
+"VR.Technique.Okehazama_Ravine" = 53
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

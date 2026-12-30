@@ -60,6 +60,7 @@ end
 local function ChronicleBackStart()
   chronicle_skip.started = true
   VRFW.host.command(CHRONICLE_SKIP.FADE, 1, 0)
+  VRFW.reset.uncover("the Chronicle top menu goes back to the title under its own black")
   chronicle_skip.co = coroutine.create(function() OnFunction(CHRONICLE_SKIP.BACK_FUNCTION, 0) end)
   ChronicleSkipLog("chronicle map: the retail Back to the title started")
   return true
@@ -79,6 +80,7 @@ local function ChronicleSkipStart()
   if chronicle_skip.back then return ChronicleBackStart() end
   chronicle_skip.started = true
   VRFW.host.command(CHRONICLE_SKIP.FADE, 1, 0)
+  VRFW.reset.uncover("the Chronicle top menu is skipped under its own black")
   VRFW.tutorial_focus.clear()
   local ok, err = pcall(ChangeVsRouteTownScene)
   ChronicleSkipLog("chronicle map: «Cadena de Crónica» path started (", tostring(ok), ok and "" or tostring(err), ")")
@@ -94,6 +96,8 @@ if type(OnInit) == "function" and type(OnOpenLayer) == "function" then
       chronicle_skip.on = false
       ChronicleSkipLog("chronicle map error:", tostring(err), ": the top menu is shown")
     end
+    if not chronicle_skip.on then VRFW.reset.uncover("the Chronicle top menu is shown") end
+    VRFW.obtained_menus.passing(chronicle_skip.on)
     return table.unpack(r, 1, r.n)
   end
   VRFW.host.record_wrapper(OnInit, on_init_before)

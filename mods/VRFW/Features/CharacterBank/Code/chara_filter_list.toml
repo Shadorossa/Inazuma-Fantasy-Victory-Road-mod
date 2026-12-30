@@ -3,8 +3,8 @@ type = "VRFW.Game.Code"
 # The row lists of the player filter windows (docs/framework/chara-filter-tab.md «The windows' row lists»).
 #
 # chara_filter_menu (CMenuListViewCharaFilter) keeps the open tab's rows as a list of (value, option) pairs and the
-# lines it shows as a second list; the retail code gives each room for 512. Its add (0x1033860) and its test
-# (0x10337C0) scan the pairs with a byte index: at 256 rows the byte wraps to 0 before it reaches the count, the scan
+# lines it shows as a second list; the retail code gives each room for 512. Its add (0x10309F0) and its test
+# (0x1030950) scan the pairs with a byte index: at 256 rows the byte wraps to 0 before it reaches the count, the scan
 # never ends and the game freezes as the window opens (player report 2026-12-09). The team tab (one row per team and
 # per series) and the passive tab (one row per filter passive) grow with the teams and passives mods add.
 #

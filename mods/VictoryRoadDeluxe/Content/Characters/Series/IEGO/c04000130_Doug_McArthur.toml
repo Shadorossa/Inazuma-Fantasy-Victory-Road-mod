@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Doug_Mcarthur"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#7C4B60", face = "#F1B67C", iris = "#63301B", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#7C4B60", face = "#F1B67C", iris = "#63301B" }
 stats = { kick = 262, control = 251, technique = 250, pressure = 225, physical = 189, intelligence = 231, agility = 144, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 1,
-  "VR.Technique.Plasma_Ball" = 15,
-  "VR.Technique.Blast_Mine" = 24,
-  "VR.Technique.Legendary_Wolf" = 24,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 1
+"VR.Technique.Plasma_Ball" = 15
+"VR.Technique.Blast_Mine" = 24
+"VR.Technique.Legendary_Wolf" = 24
 
-[edit.passive]
-name = {
-  en = "Lone Wolf",
-  es = "Lobo solitario",
-  fr = "Loup solitaire",
-  de = "Einsamer Wolf",
-  it = "Lupo solitario",
-  pt = "Lobo solitário",
-  ja = "一匹狼",
-  zh_hans = "孤狼",
-  zh_hant = "孤狼",
-}
+[passive]
+name = "Lone_Wolf"
 effects = { shot_power = "+5%", if = { score = "losing" } }

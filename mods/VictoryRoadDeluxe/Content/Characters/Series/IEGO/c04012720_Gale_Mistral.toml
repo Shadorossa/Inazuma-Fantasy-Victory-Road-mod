@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gale_Mistral"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#64A3C7", face = "#F6E5CB", iris = "#9D5D83", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#64A3C7", face = "#F6E5CB", iris = "#9D5D83" }
 growth_pattern = "specialist"
 stats = { kick = 132, control = 213, technique = 154, pressure = 271, physical = 225, intelligence = 323, agility = 189, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Tower" = 26,
-  "VR.Technique.Ozone_Flayer" = 55,
-  "VR.Technique.Jackknife" = 55,
-  "VR.Technique.White_Hurricane" = 67,
-}
+[techniques]
+"VR.Technique.The_Tower" = 26
+"VR.Technique.Ozone_Flayer" = 55
+"VR.Technique.Jackknife" = 55
+"VR.Technique.White_Hurricane" = 67
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

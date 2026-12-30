@@ -22,6 +22,105 @@ secondary = { most = 1, flag = 0 }
 [rows]
 team_hint = "VRFW.SynergyPlayerOfTeam"
 era_teams = 3
+most = 6                    # the rows of the panel
+most_names = 3              # the names one list of an empty place's text says
+
+# The conditions of a player in a pool ({ year = 1 }) that are no words of the passives' `who`.
+[player]
+years = [1, 2, 3]
+
+# What an empty place says of the conditions the passives do not say: `{who}` = the player the passives' words say
+# ("delantero de fuego", BuiltIn/short_passive.toml), `{names}` = what the condition names. `years` = the name of each school
+# year; `any` = one of any type he carries; `with` = a player who carries `{names}`; `stat` = the least of a stat.
+[say.en]
+years = ["first", "second", "third"]
+year = "{names}-year {who}"
+any = { keshin = "a Keshin", armour = "an Armourfied Keshin", totem = "a Totem", miximax = "a Miximax" }
+with = "{who} with {names}"
+team = "{who} from {names}"
+stat = "{stat} {value} or more"
+with_stat = "{who} with {names}"
+more = "…"
+
+[say.es]
+years = ["1.º", "2.º", "3.º"]
+year = "{who} de {names}"
+any = { keshin = "keshin", armour = "armadura", totem = "tótem", miximax = "miximax" }
+with = "{who} con {names}"
+team = "{who} de {names}"
+stat = "{stat} {value} o más"
+with_stat = "{who} con {names}"
+more = "…"
+
+[say.fr]
+years = ["1re", "2e", "3e"]
+year = "{who} de {names} année"
+any = { keshin = "keshin", armour = "armure keshin", totem = "totem", miximax = "miximax" }
+with = "{who} avec {names}"
+team = "{who} de {names}"
+stat = "{stat} {value} ou plus"
+with_stat = "{who} avec {names}"
+more = "…"
+
+[say.de]
+years = ["1.", "2.", "3."]
+year = "{who} im {names} Schuljahr"
+any = { keshin = "Keshin", armour = "Keshin-Rüstung", totem = "Totem", miximax = "Miximax" }
+with = "{who} mit {names}"
+team = "{who} von {names}"
+stat = "{stat} {value} oder mehr"
+with_stat = "{who} mit {names}"
+more = "…"
+
+[say.it]
+years = ["1º", "2º", "3º"]
+year = "{who} del {names} anno"
+any = { keshin = "keshin", armour = "armatura keshin", totem = "totem", miximax = "miximax" }
+with = "{who} con {names}"
+team = "{who} di {names}"
+stat = "{stat} {value} o più"
+with_stat = "{who} con {names}"
+more = "…"
+
+[say.pt]
+years = ["1º", "2º", "3º"]
+year = "{who} do {names} ano"
+any = { keshin = "keshin", armour = "armadura de keshin", totem = "totem", miximax = "miximax" }
+with = "{who} com {names}"
+team = "{who} de {names}"
+stat = "{stat} {value} ou mais"
+with_stat = "{who} com {names}"
+more = "…"
+
+[say.ja]
+years = ["1年生", "2年生", "3年生"]
+year = "{names}の{who}"
+any = { keshin = "化身", armour = "化身アームド", totem = "ソウル", miximax = "ミキシマックス" }
+with = "{names}を持つ{who}"
+team = "{names}の{who}"
+stat = "{stat}{value}以上"
+with_stat = "{names}の{who}"
+more = "…"
+
+[say.zh_hans]
+years = ["一年级", "二年级", "三年级"]
+year = "{names}的{who}"
+any = { keshin = "化身", armour = "化身武装", totem = "魂兽", miximax = "极限合体" }
+with = "拥有{names}的{who}"
+team = "{names}的{who}"
+stat = "{stat}{value}以上"
+with_stat = "{names}的{who}"
+more = "…"
+
+[say.zh_hant]
+years = ["一年級", "二年級", "三年級"]
+year = "{names}的{who}"
+any = { keshin = "化身", armour = "化身武裝", totem = "魂獸", miximax = "極限合體" }
+with = "擁有{names}的{who}"
+team = "{names}的{who}"
+stat = "{stat}{value}以上"
+with_stat = "{names}的{who}"
+more = "…"
 
 # The icon a file does not draw itself: 2 or 4 faces, or 1 crest or 2 halves, with a white rim. `ops` = what is done to each
 # picture, `rim` = where the white copies go, round its place. A face is the one the game shows for the character, a mod

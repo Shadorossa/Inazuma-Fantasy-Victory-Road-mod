@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "cyber_synapse"
@@ -6,14 +5,28 @@ card_moves = 6
 music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Odaiba_Gardens_Lodging_Area"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Odaiba_Gardens_Lodging_Area", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Odaiba_Gardens_Lodging_Area",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORIGINAL_08"]
-description = 0
 formation = 0x0A75FAB9
-kit = "legend_original_08_kit"
+kit = "VR.Kit.Ai_Academy_Away"
 emblem = "VR.Crest.Thunder"
-tactics = ["VR.Technique.Grid_Guard", "VR.Technique.Perfect_Zone_Press", "VR.Technique.Keyman_Lockdown"]
-skills = []
+tactics = [
+  "VR.Technique.Grid_Guard",
+  "VR.Technique.Perfect_Zone_Press",
+  "VR.Technique.Keyman_Lockdown",
+]
 stadium = "VR.Stadium.Odaiba_Gardens_Lodging_Area"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
 captain = "VR.Character.Obert_Deance"

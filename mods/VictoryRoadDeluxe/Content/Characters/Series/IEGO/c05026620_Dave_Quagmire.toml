@@ -1,40 +1,22 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dave_Quagmire@GO1"
 tags = ["brain", "veteran"]
-
-[edit.base]
-birthday = { month = 9, day = 10 }
-
-[edit.model]
-colours = { hair = "#434D56", face = "#F6E5CB", iris = "#E47434", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#434D56", face = "#F6E5CB", iris = "#E47434" }
 growth_pattern = "specialist"
 stats = { kick = 331, control = 263, technique = 346, pressure = 128, physical = 192, intelligence = 196, agility = 153, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 },
-  "VR.Technique.Dash_Storm" = { level = 1, grade = 1 },
-  "VR.Technique.God_Knows" = { level = 1, grade = 1 },
-  "VR.Technique.Gungnir" = 1,
-}
+[base]
+birthday = { month = 9, day = 10 }
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[techniques]
+"VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }
+"VR.Technique.Dash_Storm" = { level = 1, grade = 1 }
+"VR.Technique.God_Knows" = { level = 1, grade = 1 }
+"VR.Technique.Gungnir" = 1
+
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }
 
-[edit.motion]
+[motion]
 menu_pose = "game"

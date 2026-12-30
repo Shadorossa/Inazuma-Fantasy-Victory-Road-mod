@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tetrae_Charlong"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#443D66", face = "#B7DCE5", iris = "#E38691", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#443D66", face = "#B7DCE5", iris = "#E38691", zones = { hair = "c06035290_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 220, control = 219, technique = 281, pressure = 220, physical = 209, intelligence = 235, agility = 205, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 7,
-  "VR.Technique.Sleeping_Dust" = 37,
-  "VR.Technique.Waterfall" = 38,
-  "VR.Technique.Holograb" = 50,
-}
+[techniques]
+"VR.Technique.Illusory_Ball" = 7
+"VR.Technique.Sleeping_Dust" = 37
+"VR.Technique.Waterfall" = 38
+"VR.Technique.Holograb" = 50
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

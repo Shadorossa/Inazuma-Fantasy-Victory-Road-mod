@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Soren_Uphigh"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#C9956B", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "", face = "#C9956B" }
 stats = { kick = 97, control = 319, technique = 228, pressure = 277, physical = 122, intelligence = 329, agility = 134, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 21,
-  "VR.Technique.Warhead" = 39,
-  "VR.Technique.Gungnir" = 39,
-  "VR.Technique.Transporter_Device" = 42,
-}
+[techniques]
+"VR.Technique.Dragster" = 21
+"VR.Technique.Warhead" = 39
+"VR.Technique.Gungnir" = 39
+"VR.Technique.Transporter_Device" = 42
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

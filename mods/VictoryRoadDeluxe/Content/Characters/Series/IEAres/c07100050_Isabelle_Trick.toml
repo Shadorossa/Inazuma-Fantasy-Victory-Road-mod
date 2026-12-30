@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Isabelle_Trick"
 tags = ["trickster", "acrobat"]
-
-[edit.base]
-birthday = { month = 7, day = 16 }
-
-[edit.model]
-colours = { hair = "#4284B4", face = "#FDC7A1", iris = "#BF7D66", skin = "#FCC79F" }
-
-[edit.param]
+colours = { hair = "#4284B4", face = "#FDC7A1", iris = "#41A2A9", skin = "#FCC79F", zones = { hair = "c07100050_hair.png" } }
 stats = { kick = 286, control = 223, technique = 261, pressure = 203, physical = 149, intelligence = 212, agility = 171, stamina = 173 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = 13,
-  "VR.Technique.Meteor_Shower" = 20,
-  "VR.Technique.Space_Penguin" = 30,
-  "VR.Technique.Supernova" = 38,
-}
+[base]
+birthday = { month = 7, day = 16 }
 
-[edit.passive]
+[techniques]
+"VictoryRoadDeluxe.Technique.Astro_Break_Ares" = 13
+"VR.Technique.Meteor_Shower" = 20
+"VR.Technique.Space_Penguin" = 30
+"VR.Technique.Supernova" = 38
+
+[passive]
 name = {
   en = "Super Elastic",
   es = "Súper elástico",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { tension = "+1", on = { event = "VR.Event.Technique_Won", kind = "dribble" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Stellar_Leap"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Stellar_Leap"

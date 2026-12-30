@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lucas_Star@Orion"
 tags = ["striker", "astral"]
+colours = { hair = "#213979", face = "#F7BB9F", iris = "#38302D" }
 
-[edit.base]
+[base]
 birthday = { month = 1, day = 23 }
 
-[edit.model]
-colours = { hair = "#213979", face = "#F7BB9F", iris = "#38302D", skin = "#F7BB9F" }
+[techniques]
+"VR.Technique.Starstruck" = 13
+"VR.Technique.Starstriker" = 20
+"VR.Technique.Last_Resort_Sigma" = 30
+"VR.Technique.Ozone_Flayer" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Starstruck" = 13,
-  "VR.Technique.Starstriker" = 20,
-  "VR.Technique.Last_Resort_Sigma" = 30,
-  "VR.Technique.Ozone_Flayer" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Family Shooting Star",
   es = "Estrella fugaz familiar",
@@ -32,14 +26,14 @@ name = {
 }
 effects = { shot_power = "+10%", if = { ball = "marked_by_orion" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 297, control = 243, technique = 267, pressure = 197, physical = 167, intelligence = 243, agility = 169, stamina = 146 }
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { stamina = 161 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 170 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 167 }

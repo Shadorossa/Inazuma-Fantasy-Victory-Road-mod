@@ -176,24 +176,24 @@ pre_when = [
 
 # ---- commands
 
-# (charaHdl) -> rarity, listed, every_filter  (rarity 0 for an unknown handle)
-[[VRFW.Command]]
-name = "CMND_VRFW_CARD_TYPE"
-handler = "CardTypes.CmdType"
-needs = ["CardTypes.GetCharaRarity"]
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "CardTypes"
+list = [
+  # (charaHdl) -> rarity, listed, every_filter  (rarity 0 for an unknown handle)
+  {
+    name = "CARD_TYPE",
+    handler = "CmdType",
+    needs = ["CardTypes.GetCharaRarity"],
+  },
 
-# () -> n, then the n rarities listed on the rarity tab, in order (n = 0: service off).
-[[VRFW.Command]]
-name = "CMND_VRFW_CARD_TYPE_TAB"
-handler = "CardTypes.CmdTab"
+  # () -> n, then the n rarities listed on the rarity tab, in order (n = 0: service off).
+  { name = "CARD_TYPE_TAB", handler = "CmdTab" },
 
-# () -> listed, left out, then the `listed` rarities the player filter window's rarity tab lists now, in order
-# (left out = the rarities the game uses as another one; 0 = the game's or the card types' own list).
-[[VRFW.Command]]
-name = "CMND_VRFW_CARD_TYPE_PLAYER_TAB"
-handler = "CardTypes.CmdPlayerTab"
+  # () -> listed, left out, then the `listed` rarities the player filter window's rarity tab lists now, in order
+  # (left out = the rarities the game uses as another one; 0 = the game's or the card types' own list).
+  { name = "CARD_TYPE_PLAYER_TAB", handler = "CmdPlayerTab" },
 
-# (rarity) -> the rarity the game uses for a card saved at that rarity (docs/framework/effective-rarity.md)
-[[VRFW.Command]]
-name = "CMND_VRFW_RARITY_USED"
-handler = "CardTypes.CmdRarityUsed"
+  # (rarity) -> the rarity the game uses for a card saved at that rarity (docs/framework/effective-rarity.md)
+  { name = "RARITY_USED", handler = "CmdRarityUsed" },
+]

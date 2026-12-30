@@ -4,82 +4,30 @@ type = "VRFW.Menu"
 # LEFT on the list reaches the service, which steps from the right cell of a pair to the left one.
 [[VRFW.MenuPatch]]
 menu = "soccer_team_dock_menu"
-add_commands = [
-    { layer = "team01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "team_dock_half_row_left", flag = 1 },
+changes = [
+  { add_commands = [
+      { layer = "team01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "team_dock_half_row_left", flag = 1 },
+  ] },
+  # The list gets one row instance per slot joint (retail 8), so every row mods add is drawn; retail shows min(instances, rows).
+  { layer = "team01_02_list_item", count = 11 },
 ]
-
-# The list gets one row instance per slot joint (retail 8), so every row mods add is drawn; retail shows min(instances, rows).
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-layer = "team01_02_list_item"
-count = 11
 
 # One slot joint per list instance that no animation drives; slots 10 and 11 hang from the last retail row joint.
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot01"
-parent = "_atc_list01"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot02"
-parent = "_atc_list02"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot03"
-parent = "_atc_list03"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot04"
-parent = "_atc_list04"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot05"
-parent = "_atc_list05"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot06"
-parent = "_atc_list06"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot07"
-parent = "_atc_list07"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot08"
-parent = "_atc_list08"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot09"
-parent = "_atc_list09"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot10"
-parent = "_atc_list09"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team01/team01_01/team01_01.g4pkm"
-joint = "_atc_half_row_slot11"
-parent = "_atc_list09"
-translate = [0.0, 0.0]
+joints = [
+  { joint = "_atc_half_row_slot01", parent = "_atc_list01", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot02", parent = "_atc_list02", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot03", parent = "_atc_list03", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot04", parent = "_atc_list04", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot05", parent = "_atc_list05", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot06", parent = "_atc_list06", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot07", parent = "_atc_list07", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot08", parent = "_atc_list08", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot09", parent = "_atc_list09", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot10", parent = "_atc_list09", translate = [0.0, 0.0] },
+  { joint = "_atc_half_row_slot11", parent = "_atc_list09", translate = [0.0, 0.0] },
+]
 
 # The 8 retail locators follow the slots; three copies give the list instances 9, 10 and 11.
 [[VRFW.MenuObjectSet]]

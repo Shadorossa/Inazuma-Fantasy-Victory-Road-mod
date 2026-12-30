@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tarvos_Boson"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#A9C4CF", face = "#E8E6E7", iris = "#B81E1E", skin = "#E8E6E7" }
-
-[edit.param]
+colours = { hair = "#A9C4CF", face = "#E8E6E7", iris = "#B81E1E" }
 growth_pattern = "specialist"
 stats = { kick = 254, control = 225, technique = 267, pressure = 193, physical = 209, intelligence = 217, agility = 194, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shiny_Feathers" = 12,
-  "VR.Technique.Fancy_Footwork" = 36,
-  "VR.Technique.Judgment_Ray" = 38,
-  "VR.Technique.Criss_Cross" = 52,
-}
+[techniques]
+"VR.Technique.Shiny_Feathers" = 12
+"VR.Technique.Fancy_Footwork" = 36
+"VR.Technique.Judgment_Ray" = 38
+"VR.Technique.Criss_Cross" = 52
 
-[edit.passive]
-name = {
-  en = "Last Stand",
-  es = "Última defensa",
-  fr = "Dernier rempart",
-  de = "Letzte Verteidigung",
-  it = "Ultima difesa",
-  pt = "Última defesa",
-  ja = "最後の守り",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Stand"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

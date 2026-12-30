@@ -24,3 +24,13 @@ game = "Inventory.ListOfCategory"
 [[VRFW.Function]]
 name = "Inventory.FindStack"
 game = "Inventory.FindStack"
+
+# HasFreeCopy(inventory, handle, needFree): one more player can wear the item (kits and outfits: any number of wearers).
+[[VRFW.Function]]
+name = "Item.HasFreeCopy"
+game = "Item.HasFreeCopy"
+
+# (item) -> the inventory handle of the item when one more player can wear it; else 0, "notown" | "inuse" | "fail"
+[[VRFW.Command]]
+name = "CMND_VRFW_ITEM_FREE_COPY"
+handler = "VRFW.inventory_command.free_copy"

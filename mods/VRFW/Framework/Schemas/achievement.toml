@@ -14,8 +14,15 @@ doc = {
 }
 
 [add.entry.Grade]
+label = {
+  en = "Grade",
+  es = "Grado",
+}
 entry_table = "grade"
-doc = "one grade of the achievements (E … SSS: its id in capitals is the letter the screen shows) and the pedestal model its achievements stand on"
+doc = {
+  en = "one grade of the achievements (E … SSS: its id in capitals is the letter the screen shows) and the pedestal model its achievements stand on",
+  es = "un grado de los logros (de E a SSS): su letra, su orden, su color y el pedestal de sus figuras",
+}
 rank = { type = "int", required = true, doc = "order of the grade, 0 = easiest" }
 pedestal = { type = "string", required = true, doc = "the pedestal model (VRFW.Model id <mod>.<name>)" }
 top = { type = "number", required = true, doc = "height of the pedestal's top in the model's units: the figure stands there" }
@@ -27,20 +34,16 @@ type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
 
-[add.entry.Silhouette]
-entry_table = "silhouette"
-doc = "how the figures of the declaring mod show while their achievement is locked: the figure's texture redirected to a dark copy the mod ships ({name} = the figure model's own name)"
-filter = { type = "string", required = true, doc = "part of the figure texture's game path the redirect matches, e.g. \"_waza/{name}/{name}.g4tx\"" }
-key = { type = "string", required = true, doc = "the game path of the dark copy, never containing the filter, e.g. \"data/dx11/chr/_waza/{name}/dark/{name}.g4tx\"" }
-
-[add.entry.Silhouette.id]
-type = "name"
-required = true
-doc = "key <mod>.<name> (a-z 0-9 _)"
-
 [add.entry.CollectorRank]
+label = {
+  en = "Collector rank",
+  es = "Rango de coleccionista",
+}
 entry_table = "collector_rank"
-doc = "one rank of the collector summary on the showroom screen (its id in capitals is the letter the summary shows, drawn in the colour of the grade of the same id): reached when the share of every declared achievement earned is at least min_percent (the highest reached shows, the next one with the achievements it still needs)"
+doc = {
+  en = "one rank of the collector summary on the showroom screen (its id in capitals is the letter the summary shows, drawn in the colour of the grade of the same id): reached when the share of every declared achievement earned is at least min_percent (the highest reached shows, the next one with the achievements it still needs)",
+  es = "un rango del resumen del coleccionista: se alcanza al ganar un porcentaje de todos los logros",
+}
 min_percent = { type = "int", required = true, min = 0, max = 100, doc = "the share of all achievements earned (percent) the rank needs" }
 
 [add.entry.CollectorRank.id]
@@ -49,8 +52,15 @@ required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
 
 [add.entry.Category]
+label = {
+  en = "Category",
+  es = "Categoría",
+}
 entry_table = "category"
-doc = "one group of achievements on the screen (the file of the category's folder, `Content/Achievements/Chronicle/Chronicle.toml`; its id is the folder's name): its name, its icon and its place"
+doc = {
+  en = "one group of achievements on the screen (the file of the category's folder, `Content/Achievements/Chronicle/Chronicle.toml`; its id is the folder's name): its name, its icon and its place",
+  es = "un grupo de logros de la pantalla: su nombre, su icono y su sitio",
+}
 name = { type = "text", required = true, doc = "the category's name: a text key, or the text in place in each language" }
 icon = { type = "strings", doc = "the category's picture: a game atlas and its sprite, e.g. [\"#/menu/50_title/title00/title00_07/title00_07.g4tx\", \"icon_btn04\"]" }
 order = { type = "int", doc = "place of the category on the screen, smaller first (default: where its first achievement comes)" }
@@ -60,12 +70,50 @@ type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
 
+[add.entry.GameFamily]
+label = {
+  en = "Grades of the game's achievements",
+  es = "Grados de los logros del juego",
+}
+entry_table = "game_family"
+doc = {
+  en = "the grade each tier of the game's own achievements is worth, for whole families or for the achievements it names (its own file, `Content/Achievements/Game/Whole_Game/Whole_Game.toml`: the folder gives its id): what a [[replaced_reward]] gives is counted by that grade",
+  es = "el grado de cada nivel de los logros del propio juego, por familias o por su nombre: da la cantidad de las recompensas cambiadas",
+}
+families = { type = "strings", values = ["south_cirrus_activity", "odaiba_activity", "story_achievement", "whole_game_achievement", "victory_road_achievement"], doc = "the families whose achievements have these grades" }
+achievements = { type = "strings", doc = "instead of `families`: these achievements of the game (`VR.Achievement.<Name>`), which leave their family's grades" }
+grades = { type = "strings", required = true, doc = "the grade of tier 1, 2, 3 … (a [[grade]] id, `C`; `<Mod>.C` for another mod's); a single one is every tier's" }
+
+[add.entry.GameFamily.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+
+[add.entry.ReplacedReward]
+label = {
+  en = "Replaced rewards",
+  es = "Recompensas cambiadas",
+}
+entry_table = "replaced_reward"
+doc = {
+  en = "rewards the game's own achievements no longer give and the item in their place, as many as the `reward` of the tier's grade says ([[game_family]]); the first rule that names a reward takes it",
+  es = "recompensas que los logros del juego dejan de dar y el objeto que dan en su lugar, según el grado del nivel",
+}
+items = { type = "strings", required = true, doc = "the rewards that go: items by name, item categories by key (`stat_beans`), `shop_currencies` (what the game's shops charge) or `sold_items` (what the mods' shops sell)" }
+keep = { type = "strings", doc = "items that stay even when `items` holds them" }
+instead = { type = "string", required = true, doc = "the item given in their place; the grade's `reward` says how many" }
+
 [add.entry.Figure]
+label = {
+  en = "Figure",
+  es = "Figura",
+}
 entry_table = "figure"
-doc = "one figure an achievement can show, as the achievement editor lists it (the TOML of the figure's folder `Content/Achievements/Figures/<Name>/`, which gives its id, model, menu body and sprite: docs/framework/folder-files.md)"
+doc = {
+  en = "one figure an achievement can show, as the achievement editor lists it (the figure's folder `Content/Achievements/Figures/<Name>/`, named after who it is, gives its id, model, menu body and sprite: docs/framework/folder-files.md)",
+  es = "una figura que un logro puede enseñar",
+}
 model = { type = "string", required = true, doc = "the name of the figure's model in the game (`sd490000100`, the folder's picture and model files): given by the folder" }
-character = { type = "string", doc = "the character of the game the figure is of: the list shows its name" }
-who = { type = "string", doc = "who the figure is, in Latin letters, when it names no `character`" }
 
 [add.entry.Figure.id]
 type = "name"
@@ -73,17 +121,28 @@ required = true
 doc = "key <mod>.<name>, the folder's name in small letters: what an achievement's `figure` names (`<Mod>.Figure.<Folder>`)"
 
 [add.entry.Achievement]
-doc = "one achievement (its own file in its category's folder, `Content/Achievements/Chronicle/Legendary_Battles/Legendary_Battles.toml`: the folder gives its id, the folder above its category): what to do, how many times, the figure it shows"
+label = {
+  en = "Achievement",
+  es = "Logro",
+}
+doc = {
+  en = "one achievement (its own file in its category's folder, `Content/Achievements/Chronicle/Legendary_Battles/Legendary_Battles.toml`: the folder gives its id, the folder above its category): what to do, how many times, the figure it shows",
+  es = "un logro: su condición, su figura y su grado",
+}
 category = { type = "string", doc = "group of the achievement on the screen: a category id (given by the folder above the achievement's)" }
 order = { type = "int", doc = "place in the list, smaller first (default 100)" }
-title = { type = "text", required = true, doc = "text key of the achievement's name" }
-description = { type = "text", required = true, doc = "text key of what the player has to do" }
+title = { type = "text", doc = "text key of the achievement's name; needed unless it is one of the game's (`game`), which has its own" }
+description = { type = "text", doc = "text key of what the player has to do (needed unless it is one of the game's, `game`); {1} in it stands for what the level being worked on asks for (its count, or its share of the whole)" }
 progress = { type = "text", doc = "text key of what its counter counts, shown before its progress and goal on the screen («Battles won   3 / 72»); default the framework's «Progress»" }
-reward = { type = "table", doc = "what earning it gives besides its figure: { <item name> = amount, … }, paid once per save slot on the next listed menu (default its grade's `reward`)" }
+reward = { type = "table", doc = "what earning it gives besides its figure: { <item name> = amount, … }, paid once per save slot on the next listed menu (default its grade's `reward`); with `levels` each level writes its own" }
+levels = { type = "records", doc = "the steps the achievement is earned in, easiest first (three in this repo): each one has its goal, its grade and its reward; `grade`, `count`, `reward` and `reward_cards` then belong to them, never to the achievement", fields = { count = { type = "int", doc = "how many times the trigger must count for this level" }, percent = { type = "int", doc = "instead of count: the share (1 to 100) of the whole, for a goal the game data gives (games, free_match_tabs, chains, goal_state)" }, grade = { type = "string", required = true, doc = "its grade: the pedestal, letter and colour the figure shows while the level is worked on, and its default reward" }, reward = { type = "table", doc = "what the level gives instead of its grade's `reward`: { <item name> = amount, … }" }, reward_cards = { type = "table", doc = "player cards the level signs, as `reward_cards`" } } }
+game = { type = "strings", doc = "the achievements of the game it shows (`VR.Achievement.<Name>`, one, or several that count the same thing): their name, goals, rewards and progress are the game's and the grades the ones of their family ([[game_family]]); the file then writes only `order`, `game` and `figure`" }
+coming = { type = "string", doc = "the achievement is only announced: the version its mode comes in (`0.7.0`), or `later`; the screen shows it locked with that line, nothing counts for it (`on` is left out) and it is no part of the collector's share" }
+replaces = { type = "name", doc = "the id of the announced achievement (`coming`) of the same mod this one takes the place of, where both are there" }
 figure = { type = "string", required = true, ref = "entry:Figure", doc = "the figure it shows: `<Mod>.Figure.<Name>` (a [[figure]] of that mod)" }
-grade = { type = "string", required = true, doc = "its grade (a [[grade]] id, `SSS`; `<Mod>.SSS` for another mod's): its pedestal, the letter and its colour on the screen, its default reward" }
+grade = { type = "string", doc = "its grade, for an achievement with no `levels` (a [[grade]] id, `SSS`; `<Mod>.SSS` for another mod's): its pedestal, the letter and its colour on the screen, its default reward" }
 hidden = { type = "bool", doc = "true: the screen hides its name until it is earned" }
-on = { type = "string", required = true, doc = "the counted trigger: an event key (match:goal, match:keeper_save:move, script:signal:VRFW.match_result…) or a hook bus key (chara:joined, shop:purchase…)" }
+on = { type = "string", doc = "the counted trigger: an event key (match:goal, match:keeper_save:move, script:signal:VRFW.match_result…) or a hook bus key (chara:joined, shop:purchase…); needed unless the achievement is only announced (`coming`)" }
 side = { type = "string", doc = "user (default for triggers with an actor), rival or any: whose actor counts" }
 count = { type = "int", doc = "how many times the trigger must count (default 1)" }
 outcome = { type = "string", doc = "script:signal:VRFW.match_result only: win, draw or loss" }
@@ -91,6 +150,7 @@ goal_difference = { type = "int", doc = "script:signal:VRFW.match_result only: t
 conceded_at_most = { type = "int", doc = "script:signal:VRFW.match_result only: the player's team conceded at most this many goals" }
 games = { type = "strings", doc = "script:signal:VRFW.match_result only: Lua patterns over the match names of `games_tables`; every picked match won once counts once and the count is their number" }
 games_tables = { type = "strings", doc = "the game tables whose rows (name, id) `games` picks from (default soccer/soccer_game_info)" }
+free_match_tabs = { type = "ints", doc = "script:signal:VRFW.match_result only, with match_difficulties: the picked matches are the ones the free match lists on these tabs (0 IE1, 1 IE2, 2 IE3, 3 GO, 4 Chrono Stones, 5 Galaxy, 6 Ares, 7 Orion, 8 Victory Road, 9 on the mods' tabs) with a row of one of those difficulties; `games` (default every name) narrows them; every picked match won there once counts once and the count is their number" }
 option = { type = "string", doc = "a mod option row (<owner>.<id>) that must hold `option_value` when the trigger counts" }
 option_value = { type = "int", doc = "the value `option` must hold" }
 option_at_least = { type = "int", doc = "instead of option_value: `option` must hold at least this value (e.g. a difficulty at least Professional)" }
@@ -110,7 +170,7 @@ rank_at_least = { type = "string", doc = "script:signal:VRFW.match_rank or chain
 chains = { type = "strings", doc = "chain boards, each a key <mod>.<Name> or a key prefix ending in * (e.g. <mod>.go_*: every board whose name starts with go_): the progress is the match tiles of every picked board won (with rank_at_least: at that rank or better) and the goal their number, measured from the save slot's chain progress each time `on` fires (e.g. script:signal:VRFW.chain_win); replaces count, sum, games, item and progress_state" }
 technique = { type = "string", doc = "only events of this special move count (`ev.skill`; a move name such as whk00690 or <mod>.<name>, resolved with VRFW.technique)" }
 final_seconds = { type = "int", doc = "only events in the last this many game seconds of the match's last regular half, or in its added time, count (VRFW.match.period)" }
-day_of = { type = "table", doc = "the trigger counts only on the day (PC's local date) of a declared row: { type = \"<declaration type>\", rows = \"<list key>\", date = \"<field>\", <field> = <value>, … }: the first row of that type in the list `rows` (default: the type's own list) whose fields hold the values, its `date` table's `month` and `day` (default: the row's own), e.g. { type = \"VRFW.Character\", rows = \"edit\", id = \"c01000010\", date = \"birthday\" } (Mark Evans' birthday); no such row read now = never" }
+day_of = { type = "table", doc = "the trigger counts only on the day (PC's local date) of a declared row: { type = \"<declaration type>\", rows = \"<list key>\", date = \"<field>\", <field> = <value>, … }: the first row of that type in the list `rows` (default: the type's own list) whose fields hold the values, its `date` table's `month` and `day` (default: the row's own), e.g. { type = \"VRFW.Character\", rows = \"edit\", id = \"c01000010\", date = \"base.birthday\" } (Mark Evans' birthday); no such row read now = never" }
 source = { type = "string", doc = "where the progress comes from: events (default: `on` counted from the day the achievement is installed), measured (progress_state or chains, the default then) or chronicle_board (the Chronicle board clears the save slot holds: the pieces of `games` won at any difficulty, or with rank_at_least the best saved rank on `match_difficulties`; without games one count per won piece); a measured or save source is re-read on slot load, when the screen opens and before the rewards are paid, and earns a goal reached before the achievement existed" }
 reward_cards = { type = "table", doc = "player cards earning it signs once per save slot, beside `reward`: { <card name> = level, … } (a card the club already holds counts as given)" }
 unlock_flags = { type = "strings", doc = "global bit flags (VRFW.Framework.Flag names) earning it turns on in the save slot, on the next menu where its rewards are paid: content that waits for one of them (a shop row, a free match row, a route node's WonFlags) opens then; the flags stay on" }

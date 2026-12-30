@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Amanda_Jurr"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#A42C4B", face = "#FFE1B1", iris = "#82ADBA", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#A42C4B", face = "#FFE1B1", iris = "#82ADBA" }
 growth_pattern = "specialist"
 stats = { kick = 163, control = 258, technique = 205, pressure = 153, physical = 225, intelligence = 169, agility = 186, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Log_Roll" = 9,
-  "VR.Technique.Bubble_Gum" = 21,
-  "VR.Technique.Sleeping_Dust" = 45,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Log_Roll" = 9
+"VR.Technique.Bubble_Gum" = 21
+"VR.Technique.Sleeping_Dust" = 45
 
-[edit.passive]
-name = {
-  en = "Reading the Game",
-  es = "Lectura de juego",
-  fr = "Lecture du jeu",
-  de = "Spielverständnis",
-  it = "Lettura del gioco",
-  pt = "Leitura de jogo",
-  ja = "試合を読む力",
-  zh_hans = "比赛阅读",
-  zh_hant = "比賽閱讀",
-}
+[passive]
+name = "Reading_The_Game"
 effects = { tension = "+1", on = { event = "VR.Event.Block_Won", by = "team" }, stack = { max = 3, per = "half" } }

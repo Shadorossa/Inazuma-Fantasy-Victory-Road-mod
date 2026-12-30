@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rocky_Black"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#815B46", face = "#BE8E68", iris = "#020202", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#815B46", face = "#BE8E68", iris = "#B6AF5E" }
 stats = { kick = 205, control = 180, technique = 163, pressure = 252, physical = 259, intelligence = 217, agility = 290, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Table_Turner" = 1,
-  "VR.Technique.Tsunami_Wall" = 1,
-  "VR.Technique.Wild_Claw" = 46,
-  "VR.Technique.Barrier_Reef" = 46,
-}
+[techniques]
+"VR.Technique.Table_Turner" = 1
+"VR.Technique.Tsunami_Wall" = 1
+"VR.Technique.Wild_Claw" = 46
+"VR.Technique.Barrier_Reef" = 46
 
-[edit.passive]
-name = {
-  en = "Breakwater",
-  es = "Rompeolas",
-  fr = "Brise-lames",
-  de = "Wellenbrecher",
-  it = "Frangiflutti",
-  pt = "Quebra-mar",
-  ja = "防波堤",
-  zh_hans = "防波堤",
-  zh_hant = "防波堤",
-}
+[passive]
+name = "Breakwater"
 effects = { catch_power = "+5%", per = "mary_times" }

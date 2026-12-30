@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luvy_Duvy"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#5EB7BF", face = "#F0CFB0", iris = "#7A0F39", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#5EB7BF", face = "#F0CFB0", iris = "#7A0F39" }
 stats = { kick = 209, control = 209, technique = 198, pressure = 215, physical = 216, intelligence = 216, agility = 257, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Pocket" = 18,
-  "VR.Technique.All_Star" = 32,
-  "VR.Technique.Gravity_Point" = 38,
-  "VR.Technique.Venus_Balltrap" = 47,
-}
+[techniques]
+"VR.Technique.Shot_Pocket" = 18
+"VR.Technique.All_Star" = 32
+"VR.Technique.Gravity_Point" = 38
+"VR.Technique.Venus_Balltrap" = 47
 
-[edit.passive]
-name = {
-  en = "Collective Art",
-  es = "Arte colectivo",
-  fr = "Art collectif",
-  de = "Gemeinsame Kunst",
-  it = "Arte collettiva",
-  pt = "Arte coletiva",
-  ja = "全員の技",
-  zh_hans = "集体技艺",
-  zh_hant = "集體技藝",
-}
+[passive]
+name = "Collective_Art"
 effects = { technique_stat = "+2%", to = "team" }

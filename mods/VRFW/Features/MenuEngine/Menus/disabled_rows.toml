@@ -2,8 +2,8 @@ type = "VRFW.Menu.DisabledRow"
 # VRFW's online policy (docs/framework/online-guard.md, docs/framework/disabled-rows.md): the game's online matchmaking
 # with strangers stays on screen but is disabled, in every multiplayer menu: «Compete online» (network_top_menu) keeps
 # «Room match» and both match records, «Room match» (network_room_match_top, the screen of Competición and of Estadio
-# BB «Multijugador») keeps «Create private room» and «Search room». The help bar of the menu says why. The cross-save rows of
-# «Gestión de datos guardados» are disabled the same way (end of the file).
+# BB «Multijugador») keeps «Create private room» and «Search room». The help bar of the menu says why. The rows that upload to
+# the cross-save in «Gestión de datos guardados» are disabled the same way (end of the file).
 
 [[add]]
 id = "online_ranked_match"
@@ -59,8 +59,9 @@ row = 2
 reason = "vrfw_online_unavailable_with_mods"
 help_layer = "mainmenu90_05_content_guide_line01"
 
-# «Gestión de datos guardados» (savedata_management_menu, owner 2026-12-18): the three cross-save rows stay on screen
-# but disabled, a cloud save of a modded game could damage the data. Rows of save01_02_list_item in the game's own
+# «Gestión de datos guardados» (savedata_management_menu, owner 2026-12-18): the two rows that upload stay on
+# screen but disabled, a cloud save of a modded game could damage the data; the download works (owner 2026-12-28,
+# Features/Saves/Patches/savedata_management_menu_download). Rows of save01_02_list_item in the game's own
 # order with cross-save on: 0 save (this device), 1 save and upload, 2 upload, 3 download, 4 reset. (With the game's
 # cross-save off, retail flag of OnInit, the game lists only save and reset, as rows 0 and 1: that layout is not met on
 # PC, where these declarations hold.) The row has no gray_out preset: its base material list_base_off is tinted.
@@ -97,15 +98,6 @@ id = "cross_save_upload"
 menu = "savedata_management_menu"
 layer = "save01_02_list_item"
 row = 2
-material = "list_base_off"
-reason = "vrfw_cross_save_unavailable_with_mods"
-help_layer = "mainmenu90_05_content_guide_line01"
-
-[[add]]
-id = "cross_save_download"
-menu = "savedata_management_menu"
-layer = "save01_02_list_item"
-row = 3
 material = "list_base_off"
 reason = "vrfw_cross_save_unavailable_with_mods"
 help_layer = "mainmenu90_05_content_guide_line01"

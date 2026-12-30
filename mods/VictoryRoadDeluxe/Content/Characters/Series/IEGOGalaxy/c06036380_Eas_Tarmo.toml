@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eas_Tarmo"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "", face = "#AC8864", iris = "", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "", face = "#AC8864" }
 growth_pattern = "specialist"
 stats = { kick = 242, control = 167, technique = 225, pressure = 221, physical = 289, intelligence = 238, agility = 185, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Blast_Mine" = 10,
-  "VR.Technique.Driving_Header" = 23,
-  "VR.Technique.Menacing_Glare" = 34,
-  "VR.Technique.Fangtasmagoria" = 51,
-}
+[techniques]
+"VR.Technique.Blast_Mine" = 10
+"VR.Technique.Driving_Header" = 23
+"VR.Technique.Menacing_Glare" = 34
+"VR.Technique.Fangtasmagoria" = 51
 
-[edit.passive]
-name = {
-  en = "Mountain Rampart",
-  es = "Muralla de la montaña",
-  fr = "Muraille de la montagne",
-  de = "Bergwall",
-  it = "Muraglia della montagna",
-  pt = "Muralha da montanha",
-  ja = "山の城壁",
-  zh_hans = "山之城墙",
-  zh_hant = "山之城牆",
-}
+[passive]
+name = "Mountain_Rampart"
 effects = { block_power = "+4%", per = "mountain" }

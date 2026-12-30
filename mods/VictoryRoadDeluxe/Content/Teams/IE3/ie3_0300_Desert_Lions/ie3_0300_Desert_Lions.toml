@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "desert_lions"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium_2", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_03",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium_2",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Desert_Lions"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "ie3_0300_kit"
+kit = "VR.Kit.Desert_Lions"
 emblem = "VR.Crest.Desert_Lions"
-tactics = ["VR.Technique.Sandstorm_Skid", "VR.Technique.Roar_Of_Resolve", "VR.Technique.Bull_Horns"]
-skills = []
+tactics = [
+  "VR.Technique.Sandstorm_Skid",
+  "VR.Technique.Roar_Of_Resolve",
+  "VR.Technique.Bull_Horns",
+]
 stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium_2"
 captain = "VR.Character.Bilal_Kalil@IE3"
 members = [

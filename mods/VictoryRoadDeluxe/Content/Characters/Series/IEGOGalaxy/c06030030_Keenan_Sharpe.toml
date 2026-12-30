@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
 # DF/MF · mountain
-[[edit]]
-id = "VR.Character.Keenan_Sharpe@GO3"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#E59023", face = "#FFE1B2", iris = "#3F8F6C", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#E59023", face = "#FFE1B2", iris = "#3F8F6C" }
 stats = { kick = 84, control = 235, technique = 165, pressure = 279, physical = 255, intelligence = 363, agility = 194, stamina = 248 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 13,
-  "VR.Technique.Copy_Cut" = 13,
-  "VR.Technique.Logicstical_Sync" = 30,
-  "VR.Technique.Look_UFO" = 38,
-}
 totem = { "VR.Totem.Owl" = 20 }
 
-[edit.passive]
-name = {
-  en = "Trusted Pass",
-  es = "Pase de confianza",
-  fr = "Passe de confiance",
-  de = "Vertrauenspass",
-  it = "Passaggio di fiducia",
-  pt = "Passe de confiança",
-  ja = "信頼のパス",
-  zh_hans = "信赖传球",
-  zh_hant = "信賴傳球",
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 13
+"VR.Technique.Copy_Cut" = 13
+"VR.Technique.Logicstical_Sync" = 30
+"VR.Technique.Look_UFO" = 38
+
+[passive]
+name = "Trusted_Pass"
 effects = { control = "+3%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ricky_Regomen"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#88B4A5", face = "#EFEFCD", iris = "#E9AA8B", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#88B4A5", face = "#EFEFCD", iris = "#000000", skin = "#88B4A5", zones = { hair = "c06036280_hair.png" } }
 stats = { kick = 230, control = 208, technique = 181, pressure = 200, physical = 216, intelligence = 197, agility = 216, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 1,
-  "VR.Technique.Twist_N_Clout" = 23,
-  "VR.Technique.Shadow_Catch" = 30,
-  "VR.Technique.Dimensional_Hand" = 38,
-}
 totem = { "VR.Totem.Grimron" = 20 }
 
-[edit.passive]
-name = {
-  en = "Forest Guardian",
-  es = "Guardián del bosque",
-  fr = "Gardien de la forêt",
-  de = "Wächter des Waldes",
-  it = "Guardiano della foresta",
-  pt = "Guardião da floresta",
-  ja = "森の守護者",
-  zh_hans = "森林守护者",
-  zh_hant = "森林守護者",
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 1
+"VR.Technique.Twist_N_Clout" = 23
+"VR.Technique.Shadow_Catch" = 30
+"VR.Technique.Dimensional_Hand" = 38
+
+[passive]
+name = "Forest_Guardian"
 effects = { catch_power = "+4%", per = "forest" }

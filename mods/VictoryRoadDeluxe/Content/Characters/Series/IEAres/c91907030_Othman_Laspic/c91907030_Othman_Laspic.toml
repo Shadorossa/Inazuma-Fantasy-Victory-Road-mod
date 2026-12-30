@@ -1,7 +1,4 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
-
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
 
 # Othman Laspic (es «Deimos Fobos», ja 御堂院 宗忠), the man behind the Ares system of Inazuma Eleven Ares, on his
 # retail model (his own clothes u11907030, the VictoryRoadDeluxe outfit «Othman Laspic»). No game gives him stats or
@@ -9,8 +6,6 @@ read_order = "Chronicle"
 # shaped, with Heath Moore's Ares moves; own stats of his own design in Characters/Roster/chronicle.toml. The album signs him.
 # Face/c91907030_l.g4tx: his face icon, drawn from his own head (the game has none of him; without one the album leaves him
 # out).
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_019"
 template = "VR.Character.Stan_Proud"
@@ -28,7 +23,7 @@ in_go2 = 0
 in_ares = 1
 
 [add.model]
-colours = { hair = "#C2C5BA", face = "#BA835A", iris = "", skin = "#BA835A", zones = { face = "c11907030_face.png", hair = "c11907030_hair.png" } }
+colours = { hair = "#C2C5BA", face = "#BA835A", skin = "#BA835A", zones = { face = "c11907030_face.png", hair = "c11907030_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_019_card"
@@ -48,7 +43,6 @@ techniques = {
 
 # Othman Laspic (npc_face_019): own stats of his own design (his card template is the Ares card of Heath Moore, c07030010)
 # cards.stats: own design, total 1820 (rank 3 VRD cards: median 1777, upper quartile 1822): the Ares system's creator, a FW / DF hybrid (shot, pressure, body, a schemer's intelligence)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_019"
 tags = ["striker"]

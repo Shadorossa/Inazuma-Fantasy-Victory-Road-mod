@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Game.TableEdit type, schema 1 (content\tables): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Game.TableEdit"
 version = 1
 label = {
@@ -15,20 +14,41 @@ doc = {
 }
 
 [add.entry.TableEdit]
-doc = "a new row of the table"
+label = {
+  en = "Table edit",
+  es = "Fila nueva",
+}
+doc = {
+  en = "a new row of the table",
+  es = "una fila nueva de la tabla",
+}
 id = { type = "any", required = true, doc = "the key of the new row: a number, a game name, or the values of the key columns" }
 from = { type = "any", required = true, doc = "the row it starts as a copy of" }
 cells = { type = "table", required = true, doc = "its other values, by column" }
 
 [add.entry.Edit]
+label = {
+  en = "Edit",
+  es = "Fila cambiada",
+}
 entry_table = "edit"
-doc = "new values of a row the table has"
+doc = {
+  en = "new values of a row the table has",
+  es = "valores nuevos de una fila que la tabla ya tiene",
+}
 id = { type = "any", required = true, doc = "the key of the row" }
 cells = { type = "table", required = true, doc = "the values that change, by column" }
 
 [add.entry.Remove]
+label = {
+  en = "Remove",
+  es = "Fila quitada",
+}
 entry_table = "remove"
-doc = "a row that leaves the table"
+doc = {
+  en = "a row that leaves the table",
+  es = "una fila que sale de la tabla",
+}
 id = { type = "any", required = true, doc = "the key of the row" }
 
 [add.entry.File]

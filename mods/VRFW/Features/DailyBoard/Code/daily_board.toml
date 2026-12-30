@@ -1,0 +1,23 @@
+type = "VRFW.Game.Code"
+
+# Daily boards (docs/framework/daily-board.md).
+
+[commands]
+prefix = "CMND_VRFW_DAILY_BOARD_"
+handlers = "VRFW.daily_boards"
+list = [
+  # (board) -> the day as the screen shows it; 0 for no such board.
+  "TODAY",
+
+  # (board) -> how many of the day's missions are done.
+  "DONE",
+
+  # (board, day, slot) -> true: that offer was paid and given.
+  "BOUGHT",
+
+  # () -> the prizes earned and not given yet: { { board, name, item, count } }.
+  "OWED",
+
+  # (board, item name) -> true: that owed prize was given.
+  "PAID",
+]

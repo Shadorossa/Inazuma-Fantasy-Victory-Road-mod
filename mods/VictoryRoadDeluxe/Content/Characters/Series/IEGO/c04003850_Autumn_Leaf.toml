@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Autumn_Leaf"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#E8B0BD", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#E8B0BD", face = "#F8C89A", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 190, control = 228, technique = 220, pressure = 161, physical = 224, intelligence = 197, agility = 213, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Equation" = 17,
-  "VR.Technique.Mystifying_Mist" = 26,
-  "VR.Technique.Hunters_Net" = 29,
-  "VR.Technique.Dance_On_Air" = 46,
-}
+[techniques]
+"VR.Technique.Defence_Equation" = 17
+"VR.Technique.Mystifying_Mist" = 26
+"VR.Technique.Hunters_Net" = 29
+"VR.Technique.Dance_On_Air" = 46
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

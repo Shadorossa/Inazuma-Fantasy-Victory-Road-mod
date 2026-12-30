@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bobbie_Pompon"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#F1EDE8", face = "#BB8652", iris = "", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#434C4A", face = "#BB8652" }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 221, technique = 197, pressure = 227, physical = 178, intelligence = 211, agility = 193, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Burning_Bomb" = 22,
-  "VR.Technique.Log_Roll" = 27,
-  "VR.Technique.Bubble_Gum" = 28,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Burning_Bomb" = 22
+"VR.Technique.Log_Roll" = 27
+"VR.Technique.Bubble_Gum" = 28
 
-[edit.passive]
-name = {
-  en = "Fire Lineage",
-  es = "Linaje Fuego",
-  fr = "Lignée de Feu",
-  de = "Feuer-Abstammung",
-  it = "Stirpe del Fuoco",
-  pt = "Linhagem do Fogo",
-  ja = "炎の系譜",
-  zh_hans = "火之血统",
-  zh_hant = "火之血統",
-}
+[passive]
+name = "Fire_Lineage"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Burning_Bomb" }, to = "team" }

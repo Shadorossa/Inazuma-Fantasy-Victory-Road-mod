@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silke_Coombe"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#35453D", face = "#F0CFB0", iris = "#D4C37A", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#35453D", face = "#F0CFB0", iris = "#D4C37A" }
 growth_pattern = "specialist"
 stats = { kick = 194, control = 244, technique = 242, pressure = 193, physical = 143, intelligence = 190, agility = 196, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Bouncing_Bomb" = 21,
-  "VR.Technique.Log_Roll" = 27,
-  "VR.Technique.Sword_Of_The_King" = 38,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Bouncing_Bomb" = 21
+"VR.Technique.Log_Roll" = 27
+"VR.Technique.Sword_Of_The_King" = 38
 
-[edit.passive]
-name = {
-  en = "Reading the Game",
-  es = "Lectura de juego",
-  fr = "Lecture du jeu",
-  de = "Spielverständnis",
-  it = "Lettura del gioco",
-  pt = "Leitura de jogo",
-  ja = "試合を読む力",
-  zh_hans = "比赛阅读",
-  zh_hant = "比賽閱讀",
-}
+[passive]
+name = "Reading_The_Game"
 effects = { tension = "+1", on = { event = "VR.Event.Block_Won", by = "team" }, stack = { max = 3, per = "half" } }

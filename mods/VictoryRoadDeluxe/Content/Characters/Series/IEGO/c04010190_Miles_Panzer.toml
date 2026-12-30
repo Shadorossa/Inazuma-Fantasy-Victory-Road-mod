@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Miles_Panzer"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#6F2F48", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#6F2F48", face = "#C9956B" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 212, technique = 171, pressure = 193, physical = 290, intelligence = 261, agility = 169, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 1,
-  "VR.Technique.Racing_Flame" = 16,
-  "VR.Technique.Spinning_Cut" = 34,
-  "VR.Technique.Magnetism" = 46,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 1
+"VR.Technique.Racing_Flame" = 16
+"VR.Technique.Spinning_Cut" = 34
+"VR.Technique.Magnetism" = 46
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

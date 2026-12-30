@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Snap_Breakwater"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#65433F", face = "#FFC988", iris = "#8A8683", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#D89074", face = "#FFC988", iris = "#8A8683" }
 growth_pattern = "specialist"
 stats = { kick = 144, control = 243, technique = 301, pressure = 232, physical = 165, intelligence = 220, agility = 149, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.Kangaroo_Kick" = 25,
-  "VR.Technique.Jurassic_Jaws" = 29,
-  "VR.Technique.Tiger_Drive" = 42,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.Kangaroo_Kick" = 25
+"VR.Technique.Jurassic_Jaws" = 29
+"VR.Technique.Tiger_Drive" = 42
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

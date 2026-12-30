@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Diamond_Cutter"
+trajectory = { points = [[0.0, 1.5]] }
+
+# Diamond Cutter: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "diamond_cutter"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6314dc00/ev6314dc00.objbin"
+hide_ball = true
+ground_effect = { effect = "diamond_cutter_flash", base = "VR.Effect.Normal_Shot", object = "Effects/ev6314df00/ev6314df00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

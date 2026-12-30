@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # 357FB18C かえんシューズ, GO/Chrono Stone/Galaxy
 id = "Wildfire_Boots"
@@ -33,6 +29,9 @@ description = {
   zh_hans = "像火箭般燃烧，\n在球场上飞驰的球鞋。",
   zh_hant = "像火箭般燃燒，\n在球場上飛馳的球鞋。",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Wildfire_Boots"
 
 [add.equipment]
 stats = { kick = 33, physical = 13, agility = 24 }

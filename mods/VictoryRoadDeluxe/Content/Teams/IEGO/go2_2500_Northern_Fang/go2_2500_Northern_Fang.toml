@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "northern_fang"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Ice_Palace_Arena"
 stadium_image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx"
-tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Trinity_Force", "VR.Technique.Sandstorm_Skid"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Ice_Palace_Arena", image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx", image_name = "ev_ch_s35g001_0101", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Dark_Thunder",
+  "VR.Technique.Trinity_Force",
+  "VR.Technique.Sandstorm_Skid",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Ice_Palace_Arena",
+      image = "ev_chronicle_img/ev_ch_s35g001_0101.g4tx",
+      image_name = "ev_ch_s35g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Northern_Fang"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "VR.Kit.Northern_Fang"
 emblem = "VR.Crest.Northern_Fang"
-skills = []
 stadium = "VR.Stadium.Ice_Palace_Arena"
 captain = "VR.Character.Bracknell_Forge"
 members = [

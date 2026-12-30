@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Ases del CI (go_04, 3DS team F06858C7; template tm_cro_legend_GO1_01)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Ivy_Selective"
 level = 69
-kit = { home = "go2_2700_kit", flip = true }  # Demon's Horn Kit worn with its away model: the closest Victory Road kit to the original Eikou no Wear (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Demons_Horn", flip = true }  # Demon's Horn Kit worn with its away model: the closest Victory Road kit to the original Eikou no Wear (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.F_Moonlight"  # F-Moonlight (F-Luz de Luna)
 name = {
   all = "Saints' Way Aces",
@@ -16,6 +15,7 @@ short = {
   es = "Ases del CI",
   ja = "ＨＲエイシズ",
 }
+# emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (3DS emf1047.xi, 128 px)
 captain = "VR.Character.Starbuck_Rogers"
 members = [
   { card = "VR.Character.Starbuck_Rogers", techniques = { "VR.Technique.Whip_Crack" = 1, "VR.Technique.Close_Counter" = 1 } },  # the first player of the original line-up (the sources name no captain)

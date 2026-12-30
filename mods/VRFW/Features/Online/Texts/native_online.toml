@@ -75,31 +75,48 @@ text = {
   zh_hant = "無法得知對方的模組（對方的 VRFW 沒有回應）。仍可進行遊戲：各自使用自己的設定，此房間中 VRFW 的玩家專屬內容關閉。",
 }
 
+# The same mods on both games, but their content has other numbers. {1} = how many groups differ, one line each below.
 [[add]]
-id = "vrfw_native_online_ids_differ"
+id = "vrfw_native_online_ids_mismatch"
 text = {
-  en = "Same mods, but the content ids differ between the two games.",
-  es = "Mismos mods, pero los ids del contenido no coinciden entre las dos partidas.",
-  fr = "Mêmes mods, mais les identifiants du contenu diffèrent entre les deux jeux.",
-  de = "Gleiche Mods, aber die Inhalts-IDs der beiden Spiele unterscheiden sich.",
-  it = "Stesse mod, ma gli id dei contenuti sono diversi tra i due giochi.",
-  pt = "Mesmos mods, mas os ids do conteúdo são diferentes entre os dois jogos.",
-  ja = "MODは同じですが、2つのゲームでコンテンツIDが異なります。",
-  zh_hans = "模组相同，但两边游戏的内容 ID 不一致。",
-  zh_hant = "模組相同，但兩邊遊戲的內容 ID 不一致。",
+  en = "You both have the same mods, but your games gave the mods' content different numbers ({1} groups, listed below). Update VRFW on both games. You can still play: each player keeps his own settings, and VRFW's per-player content is off in this room.",
+  es = "Los dos tenéis los mismos mods, pero cada partida ha dado números distintos a su contenido ({1} grupos, abajo). Actualizad VRFW en las dos. Podéis jugar igualmente: cada uno mantiene sus ajustes y el contenido por jugador de VRFW queda desactivado en esta sala.",
+  fr = "Vous avez les mêmes mods, mais chaque jeu a donné des numéros différents à leur contenu ({1} groupes, ci-dessous). Mettez VRFW à jour sur les deux jeux. Vous pouvez quand même jouer : chacun garde ses réglages et le contenu par joueur de VRFW est désactivé dans ce salon.",
+  de = "Ihr habt dieselben Mods, aber jedes Spiel hat ihren Inhalten andere Nummern gegeben ({1} Gruppen, siehe unten). Aktualisiert VRFW in beiden Spielen. Ihr könnt trotzdem spielen: Jeder behält seine Einstellungen, und die Spielerinhalte von VRFW sind in diesem Raum aus.",
+  it = "Avete le stesse mod, ma ogni gioco ha dato numeri diversi ai loro contenuti ({1} gruppi, sotto). Aggiornate VRFW in entrambi i giochi. Potete giocare lo stesso: ognuno tiene le proprie impostazioni e i contenuti per giocatore di VRFW sono disattivati in questa stanza.",
+  pt = "Vocês têm os mesmos mods, mas cada jogo deu números diferentes ao conteúdo deles ({1} grupos, abaixo). Atualizem o VRFW nos dois jogos. Vocês podem jogar mesmo assim: cada um mantém as suas configurações e o conteúdo por jogador do VRFW fica desativado nesta sala.",
+  ja = "2人のMODは同じですが、MODのコンテンツに付いた番号がゲームごとに異なります（{1}グループ、下に表示）。両方のゲームでVRFWを更新してください。このままプレイできます。設定はそれぞれ自分のものを使い、このルームではVRFWのプレイヤー別コンテンツはオフになります。",
+  zh_hans = "双方的模组相同，但两边游戏给模组内容的编号不同（{1} 组，见下方）。请在两边游戏中更新 VRFW。仍可进行游戏：各自使用自己的设置，此房间中 VRFW 的玩家专属内容关闭。",
+  zh_hant = "雙方的模組相同，但兩邊遊戲給模組內容的編號不同（{1} 組，見下方）。請在兩邊遊戲中更新 VRFW。仍可進行遊戲：各自使用自己的設定，此房間中 VRFW 的玩家專屬內容關閉。",
 }
 
-# Followed by one line per option row that needs a restart and has another value on the other player's game (its label).
+# When the room opens, and again at each «ready» the guest presses (network_room_match_wait/120_play_block.lua). Followed by
+# one line per option row that needs a restart and has another value on the other player's game: `<label>: <mine> / <theirs>`.
 [[add]]
 id = "vrfw_native_online_restart_rows"
 text = {
-  en = "These settings need a restart and are different on the other player's game, so this room plays them differently on each side. To play them the same, set them alike on both games and restart:",
-  es = "Estos ajustes necesitan reiniciar y son distintos en la partida del otro jugador, así que en esta sala cada lado los juega a su manera. Para jugarlos igual, ponedlos iguales en las dos partidas y reiniciad:",
-  fr = "Ces réglages demandent un redémarrage et sont différents dans le jeu de l'autre joueur : dans ce salon, chaque côté les joue à sa façon. Pour les jouer pareil, réglez-les de la même façon dans les deux jeux et redémarrez :",
-  de = "Diese Einstellungen brauchen einen Neustart und sind im Spiel des anderen Spielers anders, daher spielt in diesem Raum jede Seite sie auf ihre Art. Damit sie gleich sind, stellt sie in beiden Spielen gleich ein und startet neu:",
-  it = "Queste impostazioni richiedono un riavvio e sono diverse nel gioco dell'altro giocatore, quindi in questa stanza ogni lato le gioca a modo suo. Per giocarle uguali, impostatele allo stesso modo nei due giochi e riavviate:",
-  pt = "Estas configurações precisam de reinício e são diferentes no jogo do outro jogador, por isso nesta sala cada lado as joga à sua maneira. Para as jogar iguais, ponham-nas iguais nos dois jogos e reiniciem:",
-  ja = "これらの設定は再起動が必要で、相手のゲームでは異なっているため、このルームではそれぞれ自分の設定で動作します。同じにするには、両方のゲームで同じ設定にして再起動してください：",
-  zh_hans = "以下设置需要重启，且与对方游戏中的不同，因此在此房间中双方各按自己的设置运行。若要一致，请在两边游戏中设为相同并重启：",
-  zh_hant = "以下設定需要重新啟動，且與對方遊戲中的不同，因此在此房間中雙方各按自己的設定運作。若要一致，請在兩邊遊戲中設為相同並重新啟動：",
+  en = "These settings need a restart and are not the same on both games (yours / the other player's). The match cannot start in this room until the guest sets them like the host's and restarts the game:",
+  es = "Estos ajustes necesitan reiniciar y no son iguales en las dos partidas (el tuyo / el del otro jugador). No se puede jugar en esta sala hasta que el invitado los ponga como los del anfitrión y reinicie el juego:",
+  fr = "Ces réglages demandent un redémarrage et ne sont pas les mêmes dans les deux jeux (le tien / celui de l'autre joueur). Impossible de jouer dans ce salon tant que l'invité ne les a pas réglés comme ceux de l'hôte et redémarré le jeu :",
+  de = "Diese Einstellungen brauchen einen Neustart und sind nicht in beiden Spielen gleich (deine / die des anderen Spielers). In diesem Raum kann erst gespielt werden, wenn der Gast sie wie die des Gastgebers einstellt und das Spiel neu startet:",
+  it = "Queste impostazioni richiedono un riavvio e non sono uguali nei due giochi (la tua / quella dell'altro giocatore). In questa stanza non si può giocare finché l'ospite non le imposta come quelle dell'host e riavvia il gioco:",
+  pt = "Estas configurações precisam de reinício e não são iguais nos dois jogos (a sua / a do outro jogador). Não dá para jogar nesta sala até o convidado deixá-las como as do anfitrião e reiniciar o jogo:",
+  ja = "これらの設定は再起動が必要で、2人のゲームで異なっています（自分 / 相手）。ゲストがホストと同じ設定にしてゲームを再起動するまで、このルームでは試合を始められません：",
+  zh_hans = "以下设置需要重启，且两边游戏中不同（自己 / 对方）。在客方把它们设为与房主相同并重启游戏之前，无法在此房间开始比赛：",
+  zh_hant = "以下設定需要重新啟動，且兩邊遊戲中不同（自己 / 對方）。在客方把它們設為與房主相同並重新啟動遊戲之前，無法在此房間開始比賽：",
+}
+
+# Followed by one line per `[config]` group that is not the same on the other player's game (`<mod>: [config.<group>]`).
+[[add]]
+id = "vrfw_native_online_config_differs"
+text = {
+  en = "Someone changed these mod settings by hand (in options.toml or config.toml) and they are not the same on both games. If one of them changes the match, each side plays it differently. To play the same, put the same values in both games and restart:",
+  es = "Alguien ha cambiado a mano estos ajustes de los mods (en options.toml o config.toml) y no son iguales en las dos partidas. Si alguno cambia el partido, cada lado lo juega a su manera. Para jugar igual, poned los mismos valores en las dos partidas y reiniciad:",
+  fr = "Quelqu'un a modifié ces réglages de mods à la main (dans options.toml ou config.toml) et ils ne sont pas les mêmes dans les deux jeux. Si l'un d'eux change le match, chaque côté le joue à sa façon. Pour jouer pareil, mettez les mêmes valeurs dans les deux jeux et redémarrez :",
+  de = "Jemand hat diese Mod-Einstellungen von Hand geändert (in options.toml oder config.toml), und sie sind nicht in beiden Spielen gleich. Wenn eine davon das Match ändert, spielt jede Seite es auf ihre Art. Damit es gleich ist, tragt in beiden Spielen dieselben Werte ein und startet neu:",
+  it = "Qualcuno ha modificato a mano queste impostazioni delle mod (in options.toml o config.toml) e non sono uguali nei due giochi. Se una di esse cambia la partita, ogni lato la gioca a modo suo. Per giocare allo stesso modo, mettete gli stessi valori nei due giochi e riavviate:",
+  pt = "Alguém mudou estas configurações dos mods à mão (em options.toml ou config.toml) e elas não são iguais nos dois jogos. Se alguma mudar a partida, cada lado a joga à sua maneira. Para jogar igual, ponham os mesmos valores nos dois jogos e reiniciem:",
+  ja = "これらのMOD設定は手動で変更されており（options.toml または config.toml）、2人のゲームで同じではありません。試合に影響する設定の場合、それぞれ自分の設定で動作します。同じにするには、両方のゲームで同じ値にして再起動してください：",
+  zh_hans = "有人手动修改了以下模组设置（options.toml 或 config.toml），两边游戏中的值不同。若其中有影响比赛的设置，双方会各按自己的设置运行。若要一致，请在两边游戏中设为相同的值并重启：",
+  zh_hant = "有人手動修改了以下模組設定（options.toml 或 config.toml），兩邊遊戲中的值不同。若其中有影響比賽的設定，雙方會各按自己的設定運作。若要一致，請在兩邊遊戲中設為相同的值並重新啟動：",
 }

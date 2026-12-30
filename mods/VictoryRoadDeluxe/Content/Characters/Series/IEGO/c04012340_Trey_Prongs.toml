@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trey_Prongs"
 tags = ["speedster", "beast"]
-
-[edit.model]
-colours = { hair = "#999796", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#494444", face = "#F7E5CB", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 231, technique = 134, pressure = 266, physical = 277, intelligence = 344, agility = 157, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 21,
-  "VR.Technique.Killer_Whale" = 32,
-  "VR.Technique.Tesla_Coil" = 37,
-  "VR.Technique.Pancake_Defence" = 40,
-}
+[techniques]
+"VR.Technique.Dragster" = 21
+"VR.Technique.Killer_Whale" = 32
+"VR.Technique.Tesla_Coil" = 37
+"VR.Technique.Pancake_Defence" = 40
 
-[edit.passive]
-name = {
-  en = "Counterattack",
-  es = "Contraataque",
-  fr = "Contre-attaque",
-  de = "Konter",
-  it = "Contropiede",
-  pt = "Contra-ataque",
-  ja = "カウンター",
-  zh_hans = "反击",
-  zh_hant = "反擊",
-}
+[passive]
+name = "Counterattack"
 effects = { move_speed = "+4%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 3, seconds = 30 } }

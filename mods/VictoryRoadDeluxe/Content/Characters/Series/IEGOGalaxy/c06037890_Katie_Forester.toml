@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Katie_Forester"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#754840", face = "#FFD2B1", iris = "#34332E", skin = "#FFD2B1" }
-
-[edit.param]
+colours = { hair = "#754840", face = "#FFD2B1", iris = "#34332E" }
 growth_pattern = "specialist"
 stats = { kick = 185, control = 212, technique = 281, pressure = 230, physical = 221, intelligence = 235, agility = 198, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 1,
-  "VR.Technique.Sleeping_Dust" = 18,
-  "VR.Technique.Athenas_Anthem" = 38,
-  "VR.Technique.Look_UFO" = 45,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 1
+"VR.Technique.Sleeping_Dust" = 18
+"VR.Technique.Athenas_Anthem" = 38
+"VR.Technique.Look_UFO" = 45
 
-[edit.passive]
-name = {
-  en = "Forest Rhythm",
-  es = "Compás del bosque",
-  fr = "Cadence de la forêt",
-  de = "Takt des Waldes",
-  it = "Ritmo del bosco",
-  pt = "Compasso da floresta",
-  ja = "森のリズム",
-  zh_hans = "森之节拍",
-  zh_hant = "森之節拍",
-}
+[passive]
+name = "Forest_Rhythm_2"
 effects = { technique_stat = "+4%", per = "forest" }

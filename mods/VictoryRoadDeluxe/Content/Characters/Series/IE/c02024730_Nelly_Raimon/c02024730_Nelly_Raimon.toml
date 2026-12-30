@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nelly_Raimon@IE1"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#A55038", face = "#F4CBAE", iris = "#592116", skin = "#F4CBAE" }
-
-[edit.param]
+colours = { hair = "#A55038", face = "#F4CBAE", iris = "#592116" }
 stats = { kick = 333, control = 265, technique = 243, pressure = 200, physical = 177, intelligence = 238, agility = 163, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cupids_Arrow" = 3,
-  "VR.Technique.Fortissimo" = 12,
-  "VR.Technique.Criss_Cross" = 26,
-  "VR.Technique.Emperor_Penguin_No_3" = 60,
-}
+[techniques]
+"VR.Technique.Cupids_Arrow" = 3
+"VR.Technique.Fortissimo" = 12
+"VR.Technique.Criss_Cross" = 26
+"VR.Technique.Emperor_Penguin_No_3" = 60
 
-[edit.passive]
+[passive]
 name = {
   en = "Contagious Spirit",
   es = "Ánimo contagioso",
@@ -32,6 +24,6 @@ name = {
 }
 effects = { tension_cost = "-2%", to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Chairwoman"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Chairwoman"

@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rocky_Hardcastle"
 tags = ["captain", "brain"]
-
-[edit.base]
-birthday = { month = 1, day = 22 }
-
-[edit.model]
-colours = { hair = "#5B514F", face = "#E5A671", iris = "#000000", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#5B514F", face = "#E5A671", iris = "#5A524E", zones = { hair = "c07040010_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 190, control = 252, technique = 250, pressure = 198, physical = 180, intelligence = 234, agility = 186, stamina = 189 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 13,
-  "VR.Technique.Aikido" = 20,
-  "VR.Technique.Wind_Gods_Dance" = 30,
-  "VR.Technique.Mega_Wall" = 30,
-}
+[base]
+birthday = { month = 1, day = 22 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Defence_Scan" = 13
+"VR.Technique.Aikido" = 20
+"VR.Technique.Wind_Gods_Dance" = 30
+"VR.Technique.Mega_Wall" = 30
+
+[passive]
 name = {
   en = "Aikido Master",
   es = "Maestro del aikido",

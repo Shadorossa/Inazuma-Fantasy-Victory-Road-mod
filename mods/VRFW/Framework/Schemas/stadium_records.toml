@@ -4,7 +4,6 @@ type = "VRFW.Framework.DeclSchema"
 # checker and the editors.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Stadium"
 version = 1
 label = {
@@ -17,8 +16,15 @@ doc = {
 }
 
 [add.entry.Stadium]
+label = {
+  en = "Stadium",
+  es = "Estadio",
+}
 entry_table = "stadium"
-doc = "one stadium picker row; a later declaration of the same map replaces the row"
+doc = {
+  en = "one stadium picker row; a later declaration of the same map replaces the row",
+  es = "una fila del selector de estadios",
+}
 map = { type = "string", ref = "map", required = true, doc = "the map (row key crc32(map)), e.g. s91g001" }
 picture = { type = "string", doc = "the picture (default img_room_<map>)" }
 order = { type = "int", min = 0, max = 255, default = 200, doc = "the row's place in the list (lower first)" }
@@ -41,3 +47,4 @@ based_on = { type = "string", doc = "the folder of another stadium beside it: th
 ticket = { type = "table", fields = { icon_from = { type = "string", ref = "item", doc = "the item whose icon it takes" } }, doc = "the item that unlocks it, named after the folder" }
 order = { type = "int", min = 0, max = 255, default = 200, doc = "its place in the list (lower first)" }
 picture = { type = "string", doc = "its picture in the list (left out: img_room_<map>)" }
+series = { type = "string", ref = "series", doc = "the season it is of (VR.Series.IE2, <Mod>.Series.<Section>): the season tabs of a stadium picker list it there" }

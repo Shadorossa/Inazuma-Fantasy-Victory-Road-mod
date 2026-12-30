@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ocho_Lightning"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#E7E2DB", face = "#FFC988", iris = "#765F5D", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#E7E2DB", face = "#FFC988", iris = "#765F5D", zones = { hair = "c04012970_hair.png" } }
 stats = { kick = 242, control = 231, technique = 306, pressure = 243, physical = 130, intelligence = 258, agility = 193, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 6,
-  "VR.Technique.Land_Of_Ice" = 43,
-  "VR.Technique.Electric_Impedance" = 52,
-  "VR.Technique.Zigzag_Spark" = 58,
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 6
+"VR.Technique.Land_Of_Ice" = 43
+"VR.Technique.Electric_Impedance" = 52
+"VR.Technique.Zigzag_Spark" = 58
 
-[edit.passive]
-name = {
-  en = "Counterattack",
-  es = "Contraataque",
-  fr = "Contre-attaque",
-  de = "Konter",
-  it = "Contropiede",
-  pt = "Contra-ataque",
-  ja = "カウンター",
-  zh_hans = "反击",
-  zh_hant = "反擊",
-}
+[passive]
+name = "Counterattack"
 effects = { move_speed = "+4%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 3, seconds = 30 } }

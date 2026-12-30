@@ -613,7 +613,7 @@ local function make_locals(menu_host)
       end
       local how = "promoted"
       if closure == nil then
-        closure, upvalue_index, how = holder(host.retail[map_entry[1]], map_entry[3], debug_library, 0, {}), map_entry[2], "retail"
+        closure, upvalue_index, how = holder(host.retail[map_entry[1]] or get_global(map_entry[1]), map_entry[3], debug_library, 0, {}), map_entry[2], "retail"
       end
       if closure == nil then
         host.note(menu_host.stem, "local " .. tostring(local_name) .. ": " .. tostring(map_entry[1]) .. " with " .. tostring(map_entry[3]) .. " upvalues not found")
@@ -746,7 +746,8 @@ end
 -- Logs every hook handler a patch file of this script registered on its own stem when that stem has no host: no
 -- dispatcher ever calls it (a host comes only from a [[host]] record of the game profile, docs/internal/lua-hosts.md).
 -- A `hosted_only` handler (an every-menu patch's, on whatever script it runs in) is dropped there without a note: the
--- note was 1,600 lines a session for the trigger scripts and the unnamed VMs (owner log 2026-12-11).
+-- note was 1,600 lines a session for the trigger scripts and the unnamed VMs (owner log 2026-12-11). A VRFW.host.wrap
+-- handler (`wraps_global`) runs without a host: host.settle puts it straight on the global.
 local function note_unhosted()
   for stem, points_of_stem in pairs(host.reg) do
     local menu_host = host.hosts[stem]
@@ -756,7 +757,7 @@ local function note_unhosted()
         for _, entry in ipairs(list) do
           if not (entry.hosted_only and entry.script == stem) then
             kept[#kept + 1] = entry
-            if CALLS[entry.phase] and entry.script == stem then
+            if CALLS[entry.phase] and entry.script == stem and not entry.wraps_global then
               host.note(stem, entry.id .. " (" .. point .. ", " .. entry.phase .. ") never runs: " .. stem
                 .. " has no framework host (add its [[host]] record to the game profile's lua.toml)")
             end
@@ -798,6 +799,11 @@ function host.settle()
     for _, install_fn in ipairs(installs) do
       host.install_at_init(install_fn)
     end
+  end
+  -- the notes of the patch run wait for the engine's log command, which this script has only once it is up: a screen
+  -- without a host has no dispatcher that would write them later, so its «never runs» notes stayed unseen
+  if #host.notes > 0 and type(host.install_at_init) == "function" and type(get_global("OnInit")) == "function" then
+    host.install_at_init(host.flush)
   end
   -- this script object's command functions are registered after its patch files ran: the command hooks go back on them
   -- at its OnInit, before every other OnInit code (the outermost wrapper; 085_command_hooks.lua)
@@ -890,13 +896,16 @@ function host.wrap(name, make, spec)
   end
   seq = seq or (host.seq + 1)
   local under, wrapper = nil, nil
-  host.on(stem, name, { id = id, phase = "around", priority = 1000000 - seq, fn = function(next_handler, ...)
+  local entry = host.on(stem, name, { id = id, phase = "around", priority = 1000000 - seq, fn = function(next_handler, ...)
     if next_handler ~= under then
       under, wrapper = next_handler, make(next_handler)
     end
     return wrapper(...)
   end })
   if menu_host == nil then
+    if entry then
+      entry.wraps_global = true
+    end
     wrap_spec.seq = seq
     host.unhosted[#host.unhosted + 1] = wrap_spec
   end

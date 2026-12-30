@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ozrock_Boldar"
 tags = ["captain", "striker"]
-
-[edit.model]
-colours = { hair = "#1C929D", face = "#E7E7E7", iris = "#B3D564", skin = "#E7E7E7" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Stargazer" = 11,
-  "VR.Technique.Holograb" = 30,
-  "VR.Technique.Shiny_Feathers" = 44,
-  "VR.Technique.Judgment_Ray" = 59,
-}
+colours = { hair = "#1C929D", face = "#E7E7E7", iris = "#B3D564" }
 totem = { "VR.Totem.Ixaal" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Stargazer" = 11
+"VR.Technique.Holograb" = 30
+"VR.Technique.Shiny_Feathers" = 44
+"VR.Technique.Judgment_Ray" = 59
+
+[passive]
 name = {
   en = "Starry Gaze",
   es = "Mirada de estrellas",
@@ -30,11 +24,11 @@ name = {
 }
 effects = { shot_power = "+4%", to = "ixar_fleet" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 333, control = 288, technique = 185, pressure = 161, physical = 230, intelligence = 243, agility = 171, stamina = 211 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 totem = { "VR.Totem.Ixaal" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 211 }

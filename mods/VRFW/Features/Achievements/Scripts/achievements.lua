@@ -7,58 +7,48 @@
 VRFW.achievements = VRFW.achievements or {}
 
 local D = VRFW.declarations
+local EventFilter = require "lib/match/event_filter"
 local MatchResults = require "lib/match/results"
 local ChainProgress = require "lib/teams/chain_progress"
 local Showroom = require "lib/showroom"
+local GameAchievements = require "lib/game_achievements"
 local Sources = VRFW.achievement_sources
 
 local info, warn = VRFW.logger("achievements")
 
 -- The save document of the progress (one per save slot) and its format version.
 local DOCUMENT, DOCUMENT_VERSION = "achievements.json", 1
--- The signal of a finished match: its result filters (outcome, goal difference, conceded) apply.
-local MATCH_RESULT = "script:signal:VRFW.match_result"
--- The signal of a finished competition run (lib/competition/results): its filters (competition, champion, lost_at_most) apply.
-local COMPETITION_END = "script:signal:VRFW.competition_end"
--- The signal of a ranked win (the menu side, VRFW.match_rank_signal): sent after the match's result, with the won
--- rank's Order in the rule flag VRFW.match.rank.ORDER_FLAG; the result filters still read that match.
-local MATCH_RANK = "script:signal:VRFW.match_rank"
-local SIDE_DEFAULT, SIDE_ANY = "user", "any"
 -- Where an achievement's progress comes from (`source`): events counted after the achievement was added, a measure
 -- (a shared state another script publishes, or a chain board's won tiles in the save: `measured`), or the Chronicle
 -- board's clears the save slot holds (docs/framework/achievements.md §1b).
 local SOURCE_EVENTS, SOURCE_MEASURED, SOURCE_CHRONICLE_BOARD = "events", "measured", "chronicle_board"
+-- An achievement of the game (`game`): the game counts it, keeps it and pays it.
+local SOURCE_GAME = "game"
 local SAVE_SOURCES = { [SOURCE_CHRONICLE_BOARD] = true }
 local SOURCES = { [SOURCE_EVENTS] = true, [SOURCE_MEASURED] = true, [SOURCE_CHRONICLE_BOARD] = true }
 -- The filters only an event can tell: a source read from the save refuses them.
 local EVENT_ONLY_FILTERS = { "option", "day_of", "technique", "final_seconds", "item", "sum", "arg", "goal_difference",
   "conceded_at_most", "out_of_position_at_least", "competition", "champion", "lost_at_most" }
--- The trigger that re-reads every save-derived achievement once the game has loaded a slot.
-local SLOT_LOAD = "save:slot_load"
+-- The trigger that re-reads every save-derived achievement: the game has applied a slot's save. Not `save:slot_load`: a
+-- switch of slot fires it while the other slot's game is still in memory.
+local SAVE_APPLIED = "save:loaded:post"
 -- The flag block of the save (Features/MatchResults/Code/match_exp.toml [[VRFW.Global]]): the Chronicle clear status bytes live in it.
 local FLAGS_GLOBAL = "MatchExpFlags"
 -- The save keys (owner VRFW) of the own-clear masks and the ranked rows of the Chronicle board (route-board.md §4).
 local OWN_CLEAR_KEY, ROUTE_RANK_KEY = "route_clear.", "route_rank."
-local OUTCOMES = { win = true, draw = true, loss = true }
--- The game table whose rows name the matches a per-match achievement picks with `games`.
-local GAMES_TABLE_DEFAULT = "soccer/soccer_game_info"
 -- The signal sent once per achievement earned (docs/framework/achievements.md §2c): the plain one for every
 -- achievement, and the one named after the achievement's key (`VRFW.achievement_earned.<key>`).
 local EARNED_SIGNAL = "VRFW.achievement_earned"
+-- What an achievement with `levels` writes in each of them, never at its top.
+local LEVEL_ONLY_FIELDS = { "grade", "count", "reward", "reward_cards" }
 
-local LIST = {}       -- the achievements in screen order: { key, title, description, figure, pedestal, top, letter, rank, hidden, count, on, side, outcome, goal_difference, conceded_at_most }
+local LIST = {}       -- the achievements in screen order (achievement_of)
+local BY_KEY = {}     -- key -> achievement
 local BY_TRIGGER = {} -- trigger -> { achievement, … }
-local SILHOUETTES = {} -- mod -> { filter, key }: how its figures show while locked ([[silhouette]], {name} = the figure's name)
 local CATEGORIES = {}  -- category id -> { name = text key, icon = { atlas, sprite } | nil, order = n | nil } ([[category]])
 local COLLECTOR = { ranks = {}, colours = {} } -- [[collector_rank]] { letter, min_percent } and grade letter -> colour
-local RANK_ORDERS = nil -- rank Id -> Order of the declared match ranks, read once in a handler
 local DERIVED = {}     -- the achievements whose progress is re-read from the save or a measured state, in LIST order
 local BOARD = nil      -- the Chronicle board pieces (Sources.board_pieces), read once in a handler
-
--- True when trigger `on` is sent after a finished match, so the result filters (lib/match/results) apply.
-local function reads_result(on)
-  return on == MATCH_RESULT or on == MATCH_RANK
-end
 
 -- A new progress document.
 local function new_document()
@@ -105,12 +95,12 @@ local function letter_of(d)
   return string.upper(tostring(d.v.id or ""))
 end
 
--- The declared grades by key `<mod>.<id>`: { letter, rank, pedestal, top, reward, colour }.
+-- The declared grades by key `<mod>.<id>`: { letter, rank, pedestal, reward, colour }.
 local function grades_of(decls)
   local grades = {}
   for _, d in ipairs(decls) do
     if d.entry == "Grade" and d.key then
-      grades[d.key] = { letter = letter_of(d), rank = d.v.rank, pedestal = d.v.pedestal, top = d.v.top, reward = d.v.reward,
+      grades[d.key] = { letter = letter_of(d), rank = d.v.rank, pedestal = d.v.pedestal, reward = d.v.reward,
         colour = d.v.colour }
     end
   end
@@ -125,7 +115,7 @@ local function grade_of(grades, mod, ref)
 end
 
 -- The declared figures by key `<mod>.<id>` (what an achievement's `figure` names): the key of the figure's model,
--- `<mod>.<model>` (its sprite, menu body and silhouette go by that name).
+-- `<mod>.<model>` (its sprite and menu body go by that name).
 local function figures_of(decls)
   local figures = {}
   for _, d in ipairs(decls) do
@@ -183,65 +173,107 @@ local function flags_of(t)
   return list
 end
 
--- The checked achievement of declaration `d`; nil and the reason when it cannot be counted.
-local function achievement_of(d, grades, figures)
+-- The levels of achievement `v` of mod `mod`, easiest first: { { count | percent, letter, rank, colour, pedestal, rewards,
+-- cards } … }. Without `levels` the achievement is one level, the fields at its top; nil and the reason when one is wrong.
+local function levels_of(v, mod, grades)
+  local declared = v.levels
+  if declared == nil then
+    declared = { { percent = 100, grade = v.grade, reward = v.reward, reward_cards = v.reward_cards } }
+  elseif #declared == 0 then
+    return nil, "levels is empty"
+  else
+    for _, field in ipairs(LEVEL_ONLY_FIELDS) do
+      if v[field] ~= nil then return nil, field .. " belongs to each of its levels" end
+    end
+  end
+  local levels = {}
+  for i, l in ipairs(declared) do
+    local grade = grade_of(grades, mod, l.grade)
+    if grade == nil then return nil, "grade " .. tostring(l.grade) .. " is not declared" end
+    local count, percent = tonumber(l.count), tonumber(l.percent)
+    if (count == nil) == (percent == nil) then return nil, string.format("level %d needs one of count / percent", i) end
+    local before = levels[i - 1]
+    if (count or percent) < 1 or (percent or 0) > 100 or before and (count or percent) <= (before.count or before.percent) then
+      return nil, string.format("level %d must ask for more than the level before", i)
+    end
+    if before and (before.count == nil) ~= (count == nil) then return nil, "its levels mix count and percent" end
+    levels[i] = {
+      count = count and math.floor(count), percent = percent, letter = grade.letter, rank = grade.rank, colour = grade.colour,
+      pedestal = grade.pedestal, rewards = rewards_of(l.reward or grade.reward), cards = cards_of(l.reward_cards),
+    }
+  end
+  return levels
+end
+
+-- The grades of the game's own achievements ([[game_family]]) by family and by achievement id: { <grade> … }, tier by tier.
+local function game_grades_of(decls, grades)
+  local by = {}
+  for _, d in ipairs(decls) do
+    if d.entry == "GameFamily" then
+      local list = {}
+      for i, ref in ipairs(d.v.grades or {}) do list[i] = grade_of(grades, d.mod, ref) end
+      for _, family in ipairs(d.v.families or {}) do by[family] = list end
+      for _, name in ipairs(d.v.achievements or {}) do
+        local id = VRFW.ids.parse(name, { hash_names = true })
+        if id ~= nil then by[id] = list end
+      end
+    end
+  end
+  return by
+end
+
+-- What every achievement shows, whatever counts it: put on `a` from declaration `d`, with its `levels` and `figure`.
+local function shown_as(a, d, levels, figure)
   local v = d.v
-  local grade = grade_of(grades, d.mod, v.grade)
-  if grade == nil then return nil, "grade " .. tostring(v.grade) .. " is not declared" end
+  a.levels, a.figure = levels, figure
+  a.mod, a.category, a.order = d.mod, v.category, math.floor(tonumber(v.order) or 100)
+  a.title, a.description, a.progress, a.hidden = v.title, v.description, v.progress, v.hidden == true
+  a.unlock_flags = flags_of(v.unlock_flags)
+  return a
+end
+
+-- The achievement of declaration `d` that shows achievements of the game: its levels are their tiers, with the game's goals
+-- and rewards and the grades of their family; nil and the reason when it cannot be shown.
+local function game_achievement_of(d, game_grades, figures)
+  local v = d.v
   local figure = figures[tostring(v.figure)]
   if figure == nil then return nil, "figure " .. tostring(v.figure) .. " is not declared" end
-  if v.outcome ~= nil and not OUTCOMES[v.outcome] then return nil, "outcome must be win, draw or loss" end
-  local result_only = v.outcome ~= nil or v.goal_difference ~= nil or v.conceded_at_most ~= nil or v.out_of_position_at_least ~= nil
-    or v.match_difficulties ~= nil
-  if result_only and not reads_result(v.on) then
-    return nil, "outcome / goal_difference / conceded_at_most / out_of_position_at_least / match_difficulties need on = \""
-      .. MATCH_RESULT .. "\" or \"" .. MATCH_RANK .. "\""
+  local game, why = GameAchievements.joined(v.game)
+  if game == nil then return nil, why end
+  local family = game_grades[game.trophies[1]] or game_grades[game.family]
+  if family == nil or #family == 0 then return nil, "no [[game_family]] gives the grades of " .. tostring(game.family) end
+  local levels = {}
+  for i, level in ipairs(game.levels) do
+    local grade = family[i] or family[#family]
+    levels[i] = { count = level.goal, letter = grade.letter, rank = grade.rank, colour = grade.colour,
+      pedestal = grade.pedestal, rewards = level.rewards, cards = {} }
   end
-  if v.rank_at_least ~= nil and v.on ~= MATCH_RANK and v.chains == nil then
-    return nil, "rank_at_least needs on = \"" .. MATCH_RANK .. "\" or chains"
+  return shown_as({ key = d.key, game = game, source = SOURCE_GAME, count = levels[#levels].count }, d, levels, figure)
+end
+
+-- The checked achievement of declaration `d`; nil and the reason when it cannot be counted.
+local function achievement_of(d, grades, figures, game_grades)
+  local v = d.v
+  if v.game ~= nil then return game_achievement_of(d, game_grades, figures) end
+  if v.title == nil or v.description == nil then return nil, "it needs a title and a description" end
+  local levels, wrong = levels_of(v, d.mod, grades)
+  if levels == nil then return nil, wrong end
+  local figure = figures[tostring(v.figure)]
+  if figure == nil then return nil, "figure " .. tostring(v.figure) .. " is not declared" end
+  if v.coming ~= nil then
+    return shown_as({ key = d.key, coming = tostring(v.coming), source = SOURCE_EVENTS, count = levels[#levels].count or 1 }, d, levels, figure)
   end
+  if v.on == nil then return nil, "it needs `on`, what counts for it (or `coming`)" end
+  local a, why = EventFilter.parse(d.key, v, v.chains ~= nil)
+  if a == nil then return nil, why end
   if v.chains ~= nil and not (type(v.chains) == "table" and #v.chains > 0) then
     return nil, "chains needs a list of chain keys or key prefixes ending in *"
   end
   if v.chains ~= nil and (v.progress_state ~= nil or v.sum ~= nil or v.games ~= nil or v.item ~= nil or v.count ~= nil) then
     return nil, "chains measures the progress from the save: leave progress_state, sum, games, item and count out"
   end
-  if v.games_group ~= nil and not (type(v.games) == "table" and #v.games > 0) then return nil, "games_group needs games" end
-  if v.games_exclude ~= nil and not (type(v.games) == "table" and #v.games > 0) then return nil, "games_exclude needs games" end
-  if v.games_exclude ~= nil and not (type(v.games_exclude) == "table" and #v.games_exclude > 0) then
-    return nil, "games_exclude needs a list of Lua patterns"
-  end
-  if v.final_seconds ~= nil and v.final_seconds < 1 then return nil, "final_seconds must be 1 or more" end
-  if v.day_of ~= nil and not (type(v.day_of) == "table" and type(v.day_of.type) == "string") then
-    return nil, "day_of needs a table with the declaration type: { type = \"<Mod>.<Type>\", <field> = <value> }"
-  end
-  local count = math.floor(tonumber(v.count) or 1)
-  if count < 1 then return nil, "count must be 1 or more" end
-  local games = type(v.games) == "table" and #v.games > 0 and v.games or nil
-  if games and not reads_result(v.on) then
-    return nil, "games needs on = \"" .. MATCH_RESULT .. "\" or \"" .. MATCH_RANK .. "\""
-  end
-  if games and v.count ~= nil then return nil, "games counts each picked match once: leave count out" end
-  if v.option ~= nil and (v.option_value == nil) == (v.option_at_least == nil) then
-    return nil, "option needs one of option_value / option_at_least"
-  end
-  if v.option == nil and (v.option_value ~= nil or v.option_at_least ~= nil) then
-    return nil, "option_value / option_at_least need option"
-  end
-  local competition_only = v.competition ~= nil or v.champion ~= nil or v.lost_at_most ~= nil
-  if competition_only and v.on ~= COMPETITION_END then
-    return nil, "competition / champion / lost_at_most need on = \"" .. COMPETITION_END .. "\""
-  end
-  local item = nil
-  if v.item ~= nil then
-    item = VRFW.ids.item(v.item)
-    if item == nil then return nil, "item " .. tostring(v.item) .. " is not an item of the game or of an active mod" end
-  end
-  if v.sum ~= nil and (v.count ~= nil or games) then return nil, "sum replaces count: leave count and games out" end
-  if v.sum ~= nil and v.sum < 1 then return nil, "sum must be 1 or more" end
-  if v.sum ~= nil then count = v.sum end
   if v.goal_state ~= nil and v.progress_state == nil then return nil, "goal_state needs progress_state" end
-  if v.progress_state ~= nil and (v.sum ~= nil or games or v.item ~= nil) then
+  if v.progress_state ~= nil and (v.sum ~= nil or a.games or v.item ~= nil) then
     return nil, "progress_state replaces the counting: leave sum, games and item out"
   end
   if v.progress_state ~= nil and v.goal_state ~= nil and v.count ~= nil then return nil, "goal_state replaces count: leave count out" end
@@ -260,225 +292,16 @@ local function achievement_of(d, grades, figures)
   if source == SOURCE_CHRONICLE_BOARD and v.match_difficulties ~= nil and v.rank_at_least == nil then
     return nil, "source chronicle_board reads match_difficulties only with rank_at_least (else a win at any difficulty)"
   end
-  return {
-    key = d.key, mod = d.mod, category = v.category, order = math.floor(tonumber(v.order) or 100),
-    title = v.title, description = v.description, progress = v.progress, rewards = rewards_of(v.reward or grade.reward),
-    cards = cards_of(v.reward_cards), unlock_flags = flags_of(v.unlock_flags),
-    figure = figure,
-    hidden = v.hidden == true,
-    pedestal = grade.pedestal, top = grade.top, letter = grade.letter, rank = grade.rank, colour = grade.colour,
-    on = v.on, side = v.side or SIDE_DEFAULT, count = count,
-    outcome = v.outcome, goal_difference = v.goal_difference, conceded_at_most = v.conceded_at_most,
-    out_of_position_at_least = v.out_of_position_at_least, progress_state = v.progress_state, goal_state = v.goal_state,
-    item = item, sum = v.sum ~= nil, arg = v.arg,
-    games = games, games_tables = v.games_tables or { GAMES_TABLE_DEFAULT }, option = v.option, option_value = v.option_value,
-    option_at_least = v.option_at_least, competition = v.competition and VRFW.crc32(v.competition) or nil,
-    champion = v.champion, lost_at_most = v.lost_at_most,
-    games_group = v.games_group, games_exclude = v.games_exclude, match_difficulties = v.match_difficulties, rank_at_least = v.rank_at_least,
-    technique = v.technique, final_seconds = v.final_seconds, day_of = v.day_of, chains = v.chains,
-    source = source,
-  }
-end
-
--- The game ids (unsigned) of the rows of `a.games_tables` whose name matches one of the Lua patterns `a.games`, read
--- once: id -> the key its win is kept under (the game id in hex, or with `games_group` the pattern's capture of its
--- name, so the games of one group count once); the achievement's count becomes the number of keys. Call: in a handler.
--- Whether match `name` is one of the achievement's `games_exclude` (never picked, whatever `games` says).
-local function excluded(a, name)
-  for _, pattern in ipairs(a.games_exclude or {}) do
-    if name:find(pattern) then return true end
-  end
-  return false
-end
-
-local function picked_games(a)
-  if a.picked ~= nil then return a.picked end
-  local picked, keys, total = {}, {}, 0
-  for _, table_key in ipairs(a.games_tables) do
-    local ok, rows = pcall(VRFW.table.rows, table_key)
-    if not ok or type(rows) ~= "table" then
-      warn(string.format("%s: game table %s not read: %s", a.key, tostring(table_key), tostring(rows)))
-      rows = {}
-    end
-    for _, row in ipairs(rows) do
-      local name, id = row.name, tonumber(row.id)
-      if type(name) == "string" and id ~= nil and picked[VRFW.ids.unsigned(id)] == nil and not excluded(a, name) then
-        for _, pattern in ipairs(a.games) do
-          if name:find(pattern) then
-            local unsigned = VRFW.ids.unsigned(id)
-            local key = a.games_group and name:match(a.games_group) or string.format("%08X", unsigned)
-            picked[unsigned] = key
-            if not keys[key] then
-              keys[key] = true
-              total = total + 1
-            end
-            break
-          end
-        end
-      end
-    end
-  end
-  a.picked, a.count = picked, math.max(total, 1)
-  info(string.format("%s: %d %s picked from the game tables", a.key, total, a.games_group and "match groups" or "matches"))
-  return picked
-end
-
--- True when the option `a` names holds its value (always true without one).
-local function option_holds(a)
-  if a.option == nil then return true end
-  local ok, value = pcall(VRFW.option, a.option)
-  value = ok and tonumber(value) or nil
-  if value == nil then return false end
-  if a.option_at_least ~= nil then return value >= a.option_at_least end
-  return value == a.option_value
-end
-
--- True when the finished competition run meets the filters of `a`.
-local function competition_holds(a)
-  local r = VRFW.competition.results.last()
-  if r == nil then return false end
-  if a.competition ~= nil and VRFW.ids.unsigned(r.kind or 0) ~= VRFW.ids.unsigned(a.competition) then return false end
-  if a.champion ~= nil and r.champion ~= a.champion then return false end
-  if a.lost_at_most ~= nil and (r.lost or 0) > a.lost_at_most then return false end
-  return true
-end
-
--- True when the finished match meets the result filters of `a`.
-local function result_holds(a)
-  local r = MatchResults.last()
-  if r == nil then return false end
-  if a.outcome ~= nil and r.outcome ~= a.outcome then return false end
-  if a.goal_difference ~= nil and (r.score_for or 0) - (r.score_against or 0) < a.goal_difference then return false end
-  if a.conceded_at_most ~= nil and (r.score_against or 0) > a.conceded_at_most then return false end
-  if a.out_of_position_at_least ~= nil and (r.out_of_position or 0) < a.out_of_position_at_least then return false end
-  if a.games ~= nil and picked_games(a)[VRFW.ids.unsigned(r.game or 0)] == nil then return false end
-  if a.match_difficulties ~= nil and not VRFW.lists.index_of(a.match_difficulties, r.difficulty) then return false end
-  return true
+  if levels[#levels].count ~= nil then a.count = levels[#levels].count end
+  a.progress_state, a.goal_state, a.chains, a.source = v.progress_state, v.goal_state, v.chains, source
+  return shown_as(a, d, levels, figure)
 end
 
 -- The key of the finished match in an achievement's per-match record (its game id in hex, or its `games_group` key).
 local function game_key(a)
   local r = MatchResults.last()
   local id = VRFW.ids.unsigned(r and r.game or 0)
-  return picked_games(a)[id] or string.format("%08X", id)
-end
-
--- Rank Id -> Order of the declared match ranks (every active mod's defaults match_rank.toml, merged by Id: a later
--- mod's keys win), read once.
-local function rank_orders()
-  if RANK_ORDERS ~= nil then return RANK_ORDERS end
-  RANK_ORDERS = {}
-  for _, f in ipairs(VRFW.declarations.defaults(VRFW.match.rank.DEFAULTS)) do
-    local ranks = type(f.data) == "table" and f.data.MatchRank or nil
-    for id, t in pairs(type(ranks) == "table" and ranks or {}) do
-      if type(t) == "table" and tonumber(t.Order) ~= nil then RANK_ORDERS[id] = tonumber(t.Order) end
-    end
-  end
-  return RANK_ORDERS
-end
-
--- True when the ranked win just signalled is at least the rank `a.rank_at_least` (a rank no active mod declares never
--- counts, one warning).
-local function rank_holds(a)
-  if a.rank_at_least == nil then return true end
-  local need = rank_orders()[a.rank_at_least]
-  if need == nil then
-    if not a.rank_warned then
-      a.rank_warned = true
-      warn(string.format("%s: rank_at_least %s is not a declared match rank: never counts", a.key, tostring(a.rank_at_least)))
-    end
-    return false
-  end
-  return (tonumber(VRFW.flag(VRFW.match.rank.ORDER_FLAG)) or 0) >= need
-end
-
--- True when the event is a use of the move `a.technique` (resolved once with VRFW.technique).
-local function technique_holds(a, ev)
-  if a.technique == nil then return true end
-  if a.technique_id == nil then a.technique_id = VRFW.ids.unsigned(VRFW.technique(a.technique) or 0) end
-  return type(ev) == "table" and ev.skill ~= nil and VRFW.ids.unsigned(ev.skill) == a.technique_id
-end
-
--- True when the event happens in the last `a.final_seconds` game seconds of the match's last regular half or in its
--- added time (VRFW.match.period(): `halves` regular halves; extra time is not regular time).
-local function final_seconds_hold(a)
-  if a.final_seconds == nil then return true end
-  local p = VRFW.match.period()
-  if type(p) ~= "table" or p.half ~= p.halves then return false end
-  return (tonumber(p.clock) or 0) >= (tonumber(p.length) or 0) - a.final_seconds
-end
-
--- The keys of a day_of spec that say where the row and its date are, not values a row must hold.
-local DAY_OF_PLACE = { type = true, rows = true, date = true }
-
--- The day (VRFW.time.month_day) of the declared row `a.day_of` names: { type = <declaration type>, rows = <list key>,
--- date = <field>, <field> = <value>… }: the first row of that type (every active mod and part) in the file's list
--- `rows` (default: the list the type's own name makes, `[[A.B]]`) whose fields hold those values, its `date` table's
--- `month` and `day` (default: the row's own); nil when no such row is read now.
-local function declared_day(spec)
-  local rows_path = {}
-  for word in tostring(spec.rows or spec.type):gmatch("[^.]+") do rows_path[#rows_path + 1] = word end
-  for _, file in ipairs(VRFW.files.declarations(spec.type)) do
-    local rows = type(file.data) == "table" and file.data or nil
-    for _, word in ipairs(rows_path) do rows = type(rows) == "table" and rows[word] or nil end
-    for _, row in ipairs(type(rows) == "table" and rows or {}) do
-      local match = type(row) == "table"
-      for field, value in pairs(spec) do
-        if match and not DAY_OF_PLACE[field] and row[field] ~= value then match = false end
-      end
-      local date = match and (spec.date == nil and row or row[spec.date]) or nil
-      if type(date) == "table" then
-        local day = VRFW.time.month_day(math.floor(tonumber(date.month) or 0), math.floor(tonumber(date.day) or 0))
-        if day ~= nil then return day end
-      end
-    end
-  end
-  return nil
-end
-
--- True when today (the PC's local date, VRFW.time.local_date) is the day of the declared row `a.day_of` (e.g. a
--- character's birthday row); no such row read now never counts (one warning).
-local function day_holds(a)
-  if a.day_of == nil then return true end
-  if a.day_want == nil then a.day_want = declared_day(a.day_of) end
-  local want = a.day_want
-  if want == nil then
-    if not a.day_warned then
-      a.day_warned = true
-      warn(string.format("%s: no %s row with a month and a day matches day_of: never counts", a.key, tostring(a.day_of.type)))
-    end
-    return false
-  end
-  local _, m, d = VRFW.time.local_date()
-  return VRFW.time.month_day(m, d) == want
-end
-
--- The arguments of a hook bus event (ev.args) an item filter and a sum read: the item:added payload
--- { out, item_id, count, source } (docs/framework/catalog.md); `out` receives the inventory handle of a real grant.
-local ARG_OUT, ARG_ITEM, ARG_COUNT = 1, 2, 3
-
--- The item, the count and whether the grant really gave something (a post event whose `out` holds no handle gave
--- nothing: a full inventory) of an event.
-local function grant_of(ev)
-  if type(ev) ~= "table" then return 0, 0, false end
-  local args = type(ev.args) == "table" and ev.args or {}
-  local item = tonumber(ev.item_id or args[ARG_ITEM]) or 0
-  local count = tonumber(ev.count or args[ARG_COUNT]) or 0
-  local given = true
-  local out = tonumber(args[ARG_OUT]) or 0
-  if ev.phase == "post" and out ~= 0 then given = (tonumber(VRFW.memory.read("u32", out)) or 0) ~= 0 end
-  return VRFW.ids.unsigned(item), count, given
-end
-
--- How much one event adds to `a`: the event's count for a summing achievement (0 when it is not a real gain), else 1;
--- 0 when the event names another item than `a.item` or carries another argument than `a.arg`.
-local function amount_of(a, ev)
-  if a.arg ~= nil and (type(ev) ~= "table" or ev.arg ~= a.arg) then return 0 end
-  if a.item == nil and not a.sum then return 1 end
-  local item, count, given = grant_of(ev)
-  if a.item ~= nil and item ~= a.item then return 0 end
-  if not a.sum then return 1 end
-  return (given and count > 0) and math.floor(count) or 0
+  return EventFilter.picked_games(a)[id] or string.format("%08X", id)
 end
 
 -- A shared state as a whole number of 0 or more (0 when unset).
@@ -518,7 +341,7 @@ end
 -- in the active save slot, and their number as the goal; the goal is nil while a selector picks no declared board or
 -- the rank is not declared (one warning).
 local function chain_measured(a)
-  local orders = rank_orders()
+  local orders = EventFilter.rank_orders()
   local need = 0
   if a.rank_at_least ~= nil then need = orders[a.rank_at_least] end
   if need == nil then
@@ -592,7 +415,7 @@ local function board_reader()
     own_mask = function(slot) return tonumber(save_value(OWN_CLEAR_KEY .. slot)) or 0 end,
     rank_order = function(slot, difficulty)
       local id = save_value(ROUTE_RANK_KEY .. slot .. "." .. difficulty)
-      return type(id) == "string" and rank_orders()[id] or nil
+      return type(id) == "string" and EventFilter.rank_orders()[id] or nil
     end,
   }
 end
@@ -604,11 +427,11 @@ local function board_progress(a, doc)
   if #pieces == 0 then return nil end
   local filter = nil
   if a.rank_at_least ~= nil then
-    local need = rank_orders()[a.rank_at_least]
+    local need = EventFilter.rank_orders()[a.rank_at_least]
     if need == nil then return nil end
     filter = { rank_need = need, difficulties = a.match_difficulties }
   end
-  local picked = a.games ~= nil and picked_games(a) or nil
+  local picked = a.games ~= nil and EventFilter.picked_games(a) or nil
   if picked ~= nil and not a.board_checked then
     a.board_checked = true
     -- A board achievement counts the board's matches: a picked match no square plays could never be won for it.
@@ -633,7 +456,7 @@ end
 -- cannot be read now.
 local function proven(a, doc)
   if a.source == SOURCE_MEASURED then
-    if not option_holds(a) then return nil end
+    if not EventFilter.option_holds(a) then return nil end
     local n, goal = measured(a)
     if goal == nil then return nil end
     return n, goal, false
@@ -643,23 +466,72 @@ local function proven(a, doc)
   return nil
 end
 
+-- The name level `i` of `a` is kept under in the document: the last one is the achievement's own key, so an achievement that
+-- gains levels keeps what a save earned of it.
+local function level_key(a, i)
+  return i == #a.levels and a.key or a.key .. "#" .. i
+end
+
+-- What level `i` of `a` asks for: its count, or its share of `total` (default: the achievement's whole count).
+local function goal_of(a, i, total)
+  local level = a.levels[i]
+  if level.count ~= nil then return level.count end
+  return math.max(math.ceil((total or a.count) * level.percent / 100), 1)
+end
+
+-- How many levels of `a` the slot reached (each one asks for more than the one before).
+local function reached(a, doc)
+  local n = 0
+  for i = 1, #a.levels do
+    if doc.earned[level_key(a, i)] ~= nil then n = i end
+  end
+  return n
+end
+
 -- The achievements earned since the document was last written, in earn order and each once, whose signals wait until
 -- it is (a handler of the signal reads the saved document: sending it before the write would let it count on a stale
 -- one).
 local EARNED_NOW, EARNED_QUEUED = {}, {}
 
--- Achievement `a` is earned now: its date, its notice waiting for the next listed menu, its signals queued; earned by a
--- save scan (`scan`) its rewards wait for the player's claim. `progress` is the count shown in the log.
-local function earn(a, doc, scan, progress)
-  doc.earned[a.key] = VRFW.time.stamp()
-  doc.news[a.key] = true
-  if scan then doc.unclaimed[a.key] = true end
-  if not EARNED_QUEUED[a.key] then
-    EARNED_QUEUED[a.key] = true
-    EARNED_NOW[#EARNED_NOW + 1] = a.key
+-- Earns every level of `a` that `progress` reaches and the slot had not: its date and its notice waiting for the next
+-- listed menu, and with the last one the achievement's signals queued; earned by a save scan (`scan`) their rewards wait
+-- for the player's claim. `total`: what a level's share is taken of (goal_of). True when one was earned.
+local function earn(a, doc, scan, progress, total)
+  local moved = false
+  for i, level in ipairs(a.levels) do
+    local key, goal = level_key(a, i), goal_of(a, i, total)
+    if doc.earned[key] == nil and progress >= goal then
+      moved = true
+      doc.earned[key] = VRFW.time.stamp()
+      doc.news[key] = true
+      if scan then doc.unclaimed[key] = true end
+      if key == a.key and not EARNED_QUEUED[key] then
+        EARNED_QUEUED[key] = true
+        EARNED_NOW[#EARNED_NOW + 1] = key
+      end
+      info(string.format("earned %s level %d/%d (%s, %d/%d, from %s%s)", a.key, i, #a.levels, level.letter, progress, goal,
+        a.source, scan and ", rewards wait for a claim" or ""))
+    end
   end
-  info(string.format("earned %s (%s, %d/%d, from %s%s)", a.key, a.letter, progress, progress, a.source,
-    scan and ", rewards wait for a claim" or ""))
+  return moved
+end
+
+-- Brings what the slot holds of `a` to its levels of now: one already earned stays earned whole, with its count full, also when
+-- it asked for less then, and the levels under the last one are earned with it (their rewards wait for a claim). True when
+-- the document moved.
+local function fit_levels(a, doc)
+  if #a.levels == 1 or doc.earned[a.key] == nil then return false end
+  local moved = false
+  if a.source ~= SOURCE_MEASURED and (tonumber(doc.progress[a.key]) or 0) < a.count then
+    doc.progress[a.key], moved = a.count, true
+  end
+  for i = 1, #a.levels - 1 do
+    local key = level_key(a, i)
+    if doc.earned[key] == nil then
+      doc.earned[key], doc.unclaimed[key], moved = VRFW.time.stamp(), true, true
+    end
+  end
+  return moved
 end
 
 -- Writes `doc`, then sends the signals of the achievements it earned (only once it is saved). A failed write keeps
@@ -680,31 +552,28 @@ local function save(doc, what)
   end
 end
 
+-- True while the active save is a mode's own game: its board and story are what the mode set, not what the player did.
+local function in_mode_game()
+  local ok, reserved = pcall(function() return VRFW.slots.ready() and VRFW.slots.reserved(VRFW.slots.active()) end)
+  return ok and reserved == true
+end
+
 -- Sets the progress of `a` to what its source proves (a measured state as it is now, a save count never below the
 -- saved progress) and earns it at its goal, once. Earned by a scan (`scan`: slot load, screen, rewards list, not an
 -- event) its rewards wait until the player claims them (doc.unclaimed, owner 2026-11-23); either way they are paid
--- once (doc.rewarded). True when the document moved.
+-- once (doc.rewarded). Nothing is proven by a mode's own game. True when the document moved.
 local function derive(a, doc, scan)
-  if doc.earned[a.key] ~= nil then return false end
+  if doc.earned[a.key] ~= nil or in_mode_game() then return false end
   local n, goal, moved = proven(a, doc)
   if n == nil then return false end
   local saved = tonumber(doc.progress[a.key])
-  local progress, reached = Sources.settle(a.source == SOURCE_MEASURED, saved, n, goal)
+  local progress = Sources.settle(a.source == SOURCE_MEASURED, saved, n, goal)
   if progress ~= saved then
     doc.progress[a.key] = progress
     moved = true
   end
-  if reached then
-    earn(a, doc, scan, goal)
-    moved = true
-  end
+  if earn(a, doc, scan, progress, goal) then moved = true end
   return moved
-end
-
--- True when the event's actor is on the side `a` counts (an event without an actor always counts).
-local function side_holds(a, ev)
-  if a.side == SIDE_ANY or type(ev) ~= "table" or type(ev.actor) ~= "table" then return true end
-  return ev.actor.side == a.side
 end
 
 -- Counts one event for every achievement of `trigger`; writes the document when something moved.
@@ -712,22 +581,22 @@ local function count_event(trigger, ev)
   local doc, moved = nil, false
   for _, a in ipairs(BY_TRIGGER[trigger] or {}) do
     doc = doc or progress_doc()
-    local amount = amount_of(a, ev)
     if a.source == SOURCE_MEASURED then
       if derive(a, doc) then moved = true end
-    elseif amount > 0 and doc.earned[a.key] == nil and side_holds(a, ev) and option_holds(a)
-        and (not reads_result(a.on) or result_holds(a)) and (a.on ~= COMPETITION_END or competition_holds(a))
-        and rank_holds(a) and technique_holds(a, ev) and final_seconds_hold(a) and day_holds(a) then
-      local n = (tonumber(doc.progress[a.key]) or 0) + amount
-      if a.games ~= nil then
-        doc.games[a.key] = type(doc.games[a.key]) == "table" and doc.games[a.key] or {}
-        doc.games[a.key][game_key(a)] = true
-        n = 0
-        for _ in pairs(doc.games[a.key]) do n = n + 1 end
+    elseif doc.earned[a.key] == nil then
+      local amount = EventFilter.amount(a, ev)
+      if amount > 0 then
+        local n = (tonumber(doc.progress[a.key]) or 0) + amount
+        if a.games ~= nil then
+          doc.games[a.key] = type(doc.games[a.key]) == "table" and doc.games[a.key] or {}
+          doc.games[a.key][game_key(a)] = true
+          n = 0
+          for _ in pairs(doc.games[a.key]) do n = n + 1 end
+        end
+        doc.progress[a.key] = math.min(n, a.count)
+        earn(a, doc, false, doc.progress[a.key])
+        moved = true
       end
-      doc.progress[a.key] = math.min(n, a.count)
-      if n >= a.count then earn(a, doc, false, a.count) end
-      moved = true
     end
     if SAVE_SOURCES[a.source] and derive(a, doc) then moved = true end
   end
@@ -735,14 +604,17 @@ local function count_event(trigger, ev)
 end
 
 -- Re-reads every achievement whose progress the save slot or a measured state proves (on slot load, when a screen
--- opens, before the rewards are listed); writes the document when something moved. Answers how many it earned now.
+-- opens, before the rewards are listed) and brings the slot to the levels of now; writes the document when something moved.
+-- Answers how many levels it earned now.
 local function refresh_derived()
-  if #DERIVED == 0 then return 0 end
   local doc, moved, earned = progress_doc(), false, 0
+  for _, a in ipairs(LIST) do
+    if fit_levels(a, doc) then moved = true end
+  end
   for _, a in ipairs(DERIVED) do
-    local before = doc.earned[a.key]
+    local before = reached(a, doc)
     if derive(a, doc, true) then moved = true end
-    if before == nil and doc.earned[a.key] ~= nil then earned = earned + 1 end
+    earned = earned + reached(a, doc) - before
     refresh_step()
   end
   if moved then save(doc, "derived progress") end
@@ -759,6 +631,31 @@ local function refresh_after_load()
   end)
 end
 
+-- The keys of the achievements another one stands in for (`replaces`: the locked one that announced it), as a set.
+local function replaced_keys(decls)
+  local out = {}
+  for _, d in ipairs(decls) do
+    if d.entry == "Achievement" and d.v.replaces ~= nil then out[d.mod .. "." .. tostring(d.v.replaces)] = true end
+  end
+  return out
+end
+
+-- Counts achievement `a` on its trigger.
+local function listen(a)
+  if BY_TRIGGER[a.on] == nil then
+    BY_TRIGGER[a.on] = {}
+    local trigger = a.on
+    -- A trigger the framework does not know leaves out its achievements, never the whole screen.
+    local ok, err = pcall(VRFW.on, trigger, function(ev) count_event(trigger, ev) end)
+    if not ok then
+      warn(string.format("%s: %s: its achievements do not count", tostring(trigger), tostring(err)))
+    end
+  end
+  local list = BY_TRIGGER[a.on]
+  list[#list + 1] = a
+  if a.source ~= SOURCE_EVENTS then DERIVED[#DERIVED + 1] = a end
+end
+
 local function start()
   local schema, why = D.schema("VRFW.Achievement")
   if not schema then
@@ -766,14 +663,12 @@ local function start()
     return
   end
   local decls = D.load(schema, warn)
-  local grades, figures = grades_of(decls), figures_of(decls)
+  local grades, figures, replaced = grades_of(decls), figures_of(decls), replaced_keys(decls)
+  local game_grades = game_grades_of(decls, grades)
   for _, g in pairs(grades) do
     if g.colour ~= nil and COLLECTOR.colours[g.letter] == nil then COLLECTOR.colours[g.letter] = g.colour end
   end
   for _, d in ipairs(decls) do
-    if d.entry == "Silhouette" and d.mod and SILHOUETTES[d.mod] == nil then
-      SILHOUETTES[d.mod] = { filter = d.v.filter, key = d.v.key }
-    end
     if d.entry == "Category" and type(d.v.id) == "string" and CATEGORIES[d.v.id] == nil then
       local icon = d.v.icon
       CATEGORIES[d.v.id] = {
@@ -785,8 +680,8 @@ local function start()
     if d.entry == "CollectorRank" then
       COLLECTOR.ranks[#COLLECTOR.ranks + 1] = { letter = letter_of(d), min_percent = d.v.min_percent }
     end
-    if d.entry == "Achievement" then
-      local a, reason = achievement_of(d, grades, figures)
+    if d.entry == "Achievement" and not replaced[d.key] then
+      local a, reason = achievement_of(d, grades, figures, game_grades)
       if a == nil then
         warn(string.format("%s: %s: left out", tostring(d.key or d.where), reason))
       else
@@ -799,22 +694,12 @@ local function start()
     return x.key < y.key
   end)
   for _, a in ipairs(LIST) do
-    if BY_TRIGGER[a.on] == nil then
-      BY_TRIGGER[a.on] = {}
-      local trigger = a.on
-      -- A trigger the framework does not know leaves out its achievements, never the whole screen.
-      local ok, err = pcall(VRFW.on, trigger, function(ev) count_event(trigger, ev) end)
-      if not ok then
-        warn(string.format("%s: %s: its achievements do not count", tostring(trigger), tostring(err)))
-      end
-    end
-    local list = BY_TRIGGER[a.on]
-    list[#list + 1] = a
-    if a.source ~= SOURCE_EVENTS then DERIVED[#DERIVED + 1] = a end
+    BY_KEY[a.key] = a
+    if a.on ~= nil then listen(a) end
   end
-  if #DERIVED > 0 then
-    local ok, err = pcall(VRFW.on, SLOT_LOAD, refresh_after_load)
-    if not ok then warn(string.format("%s: %s: the save-derived achievements wait for a screen", SLOT_LOAD, tostring(err))) end
+  if #LIST > 0 then
+    local ok, err = pcall(VRFW.on, SAVE_APPLIED, refresh_after_load)
+    if not ok then warn(string.format("%s: %s: the save-derived achievements wait for a screen", SAVE_APPLIED, tostring(err))) end
   end
   if #LIST == 0 then
     info("off: no mod declares an achievement")
@@ -824,44 +709,109 @@ local function start()
   end
 end
 
---- Internal: CMND_VRFW_ACHIEVEMENT_COUNT() -> the number of declared achievements.
-function VRFW.achievements.count()
-  return #LIST
+-- True when level `i` of achievement `a` was earned by a save scan, gives something and its rewards wait for the player's claim.
+local function claimable(a, i, doc)
+  local key, level = level_key(a, i), a.levels[i]
+  return doc.earned[key] ~= nil and doc.unclaimed[key] == true and #level.rewards + #level.cards > 0
 end
 
---- Internal: CMND_VRFW_ACHIEVEMENT_INFO(index) -> key, title, description, figure model, pedestal model, pedestal top,
---- grade letter, grade rank, hidden of achievement `index` (1-based, screen order); 0 when there is none.
-function VRFW.achievements.info(index)
-  local a = LIST[math.floor(tonumber(index) or 0)]
-  if a == nil then return 0 end
-  return a.key, a.title, a.description, a.figure, a.pedestal, a.top, a.letter, a.rank, a.hidden
-end
-
---- Internal: CMND_VRFW_ACHIEVEMENT_STATE(index) -> progress, count, earned (true / false) and the date it was earned
---- of achievement `index` in the active save slot; 0 when there is none.
-function VRFW.achievements.state(index)
-  local a = LIST[math.floor(tonumber(index) or 0)]
-  if a == nil then return 0 end
-  if a.games ~= nil then picked_games(a) end
-  local doc = progress_doc()
-  local earned = doc.earned[a.key]
-  local count = a.count
+-- Where the slot stands with `a`: its progress, the goals of its levels in order, how many it reached and, level by level,
+-- whether its rewards wait for the player's claim.
+local function standing(a, doc)
+  if a.games ~= nil then EventFilter.picked_games(a) end
+  local total = a.count
   if is_measured(a) then
     local _, goal = measured(a)
-    count = goal or count
+    total = goal or total
   end
-  return math.floor(tonumber(doc.progress[a.key]) or 0), count, earned ~= nil, earned or ""
+  local goals, waits = {}, {}
+  for i = 1, #a.levels do goals[i] = goal_of(a, i, total) end
+  if a.source == SOURCE_GAME then
+    local progress, held, game_waits = GameAchievements.standing(a.game)
+    return progress, goals, held, game_waits
+  end
+  for i = 1, #a.levels do waits[i] = claimable(a, i, doc) end
+  return math.floor(tonumber(doc.progress[a.key]) or 0), goals, a.coming == nil and reached(a, doc) or 0, waits
 end
 
--- The showcase is a shelf: one pose row entry per row of at most SHELF achievements of one category (categories in
--- screen order), one place each (the pose row's model places, docs/framework/pose-row.md §2); the list title of a hidden
--- achievement not earned yet.
-local SHELF = 5
+-- What the screens show as the name of `a`: a text id, or the game's own name of it as it is.
+local function title_of(a)
+  if a.title == nil then return GameAchievements.name(a.game) end
+  return VRFW.crc32(a.title)
+end
+
+-- The text id of what `a` asks for ({1} = the goal).
+local GAME_GOAL_TEXT = "vrfw_achievement_game_goal"
+local function description_of(a)
+  return VRFW.crc32(a.description or GAME_GOAL_TEXT)
+end
+
+--- Internal: The achievements that give item `item` and still can (not earned, or their reward waits for a claim): { { title,
+--- description = text ids (the title a text when it is the game's), hidden, letter, progress, count, claim } }, in screen order,
+--- then the game's own that none of them shows, with `flag` (it has no number to reach) and `time` (its goal is seconds) (docs/framework/how-to-get.md).
+function VRFW.achievements.giving(item)
+  local out, doc, shown = {}, progress_doc(), {}
+  -- Whether a level gives the item.
+  local function gives(level)
+    for _, reward in ipairs(level.rewards) do
+      if VRFW.ids.unsigned(reward.id) == item then return true end
+    end
+    return false
+  end
+  for _, a in ipairs(LIST) do
+    local progress, goals, held, waits = standing(a, doc)
+    for i, level in ipairs(a.levels) do
+      local claim = waits[i]
+      if a.coming == nil and (i > held or claim) and gives(level) then
+        out[#out + 1] = { title = title_of(a), description = description_of(a), hidden = a.hidden and held == 0,
+          letter = level.letter, progress = math.min(progress, goals[i]), count = goals[i], claim = claim }
+        break
+      end
+    end
+    for _, id in ipairs(a.source == SOURCE_GAME and a.game.trophies or {}) do shown[id] = true end
+  end
+  for _, own in ipairs(GameAchievements.giving(item, shown)) do
+    out[#out + 1] = { title = own.title, description = VRFW.crc32(GAME_GOAL_TEXT), progress = own.progress, count = own.goal,
+      claim = own.claim, flag = own.flag, time = own.time }
+  end
+  return out
+end
+
+--- Internal: CMND_VRFW_ACHIEVEMENT_CARDS() -> the ids of the player cards the declared achievements give (`reward_cards`).
+function VRFW.achievements.cards()
+  local out = {}
+  for _, a in ipairs(LIST) do
+    for _, level in ipairs(a.levels) do
+      for _, reward in ipairs(level.cards) do out[#out + 1] = reward.id end
+    end
+  end
+  return out
+end
+
+--- Internal: CMND_VRFW_ACHIEVEMENT_CARD_LOCK(card id) -> the title (text key) of the first achievement that gives card
+--- `card` while none of those is earned in the active save slot, and whether the screen hides that title; 0 when no
+--- achievement keeps the card (docs/framework/achievements.md §2d).
+function VRFW.achievements.card_lock(card)
+  card = VRFW.ids.unsigned(tonumber(card) or 0)
+  local earned, lock = progress_doc().earned, nil
+  for _, a in ipairs(LIST) do
+    for i, level in ipairs(a.levels) do
+      for _, reward in ipairs(level.cards) do
+        if reward.id == card then
+          if earned[level_key(a, i)] ~= nil then return 0 end
+          lock = lock or a
+        end
+      end
+    end
+  end
+  if lock == nil then return 0 end
+  return lock.title, lock.hidden
+end
+
 local HIDDEN_TITLE = "???"
 -- The progress line's label of an achievement that declares no `progress` text of its own.
 local PROGRESS_TEXT = "vrfw_achievement_progress"
 local NO_CATEGORY = ""
-local shelf_rows = nil  -- { { label, first, last } … } over LIST, made once (LIST is fixed after start)
 
 -- The label of category `category` on the screen: the crc of its name's text key ([[category]] `name`); none for the
 -- achievements with no category.
@@ -870,108 +820,13 @@ local function category_label(category)
   return type(name) == "string" and VRFW.crc32(name) or ""
 end
 
--- `pattern` with {name} replaced by `name`.
-local function named(pattern, name)
-  return (tostring(pattern):gsub("{name}", function() return name end))
-end
-
--- Shows figure `model` dark (locked) or as it is: its mod's silhouette redirects the figure's texture to the mod's
--- dark copy, set before the figure loads (VRFW.files.redirect; a mod without [[silhouette]] shows it as it is).
-local function silhouette(model, dark)
-  local mod, name = tostring(model or ""):match("^([^.]+)%.(.+)$")
-  local s = mod and SILHOUETTES[mod]
-  if s == nil then return end
-  local ok, why = VRFW.files.redirect(named(s.filter, name), dark and named(s.key, name) or nil)
-  if not ok then warn(string.format("%s: silhouette not set: %s", tostring(model), tostring(why))) end
-end
-
--- The shelf rows: the achievements grouped by category (first seen first), cut every SHELF places.
-local function rows_of_shelf()
-  if shelf_rows ~= nil then return shelf_rows end
-  local order, by = {}, {}
-  for i, a in ipairs(LIST) do
-    local c = a.category or NO_CATEGORY
-    if by[c] == nil then
-      by[c] = {}
-      order[#order + 1] = c
-    end
-    by[c][#by[c] + 1] = i
-  end
-  shelf_rows = {}
-  for _, c in ipairs(order) do
-    local list = by[c]
-    for first = 1, #list, SHELF do
-      local places = {}
-      for k = first, math.min(#list, first + SHELF - 1) do places[#places + 1] = list[k] end
-      shelf_rows[#shelf_rows + 1] = { category = c, places = places }
-    end
-  end
-  return shelf_rows
-end
-
---- Internal: CMND_VRFW_ACHIEVEMENT_SHOWCASE(context, i) -> the achievements as a pose row shelf (docs/framework/pose-row.md §2):
---- i = 0 the header (rows, earned / total), i = 1..n shelf row i: its category and earned count, one place per
---- achievement (name, text, grade and progress) with its pedestal and its figure on top, dark until earned (a hidden
---- one not earned shows its pedestal only); 0 when there is none.
-function VRFW.achievements.showcase(_, i)
-  i = math.floor(tonumber(i) or 0)
-  local shelf = rows_of_shelf()
-  if i == 0 then
-    refresh_derived()
-    local earned = 0
-    for k = 1, #LIST do
-      local _, _, done = VRFW.achievements.state(k)
-      if done then earned = earned + 1 end
-    end
-    return { count = #shelf, info = string.format("%d / %d", earned, #LIST) }
-  end
-  local row = shelf[i]
-  if row == nil then return 0 end
-  local places, models, earned_here = {}, {}, 0
-  for p, k in ipairs(row.places) do
-    local a = LIST[k]
-    local progress, count, earned = VRFW.achievements.state(k)
-    local secret = a.hidden and not earned
-    if earned then earned_here = earned_here + 1 end
-    places[p] = {
-      title = secret and HIDDEN_TITLE or VRFW.crc32(a.title),
-      info = secret and "" or VRFW.crc32(a.description),
-      sub = string.format("%s   %d / %d", a.letter, progress, count),
-      -- what the counter counts, how far it is and its goal (a hidden one not earned shows none)
-      progress = (not secret) and { label = VRFW.crc32(a.progress or PROGRESS_TEXT), done = progress, goal = count } or nil,
-      locked = not earned,
-    }
-    models[#models + 1] = { chara = VRFW.ids.model_body(a.pedestal), slot = p }
-  end
-  -- the figures after the pedestals: the pedestals take the first slots (their floor shadows)
-  for p, k in ipairs(row.places) do
-    local a = LIST[k]
-    local _, _, earned = VRFW.achievements.state(k)
-    if earned or not a.hidden then
-      silhouette(a.figure, not earned)
-      models[#models + 1] = { chara = VRFW.ids.model_body(a.figure), slot = p, lift = a.top }
-    end
-  end
-  return {
-    label = category_label(row.category),
-    sub = string.format("%d / %d", earned_here, #row.places),
-    locked = true,
-    places = places,
-    models = models,
-  }
-end
-
--- The carousel (CMND_VRFW_ACHIEVEMENT_CATEGORIES): the label of the rewards; the line of an earned one ({1}: the
--- day of its save stamp, «YYYY-MM-DD»).
+-- The label of the rewards; the line of an earned level ({1}: the day of its save stamp, «YYYY-MM-DD»); the line of an
+-- achievement whose mode is still to come: in a version with a number ({1}), or some day.
 local REWARD_LABEL = "vrfw_achievement_reward"
 local EARNED_ON_TEXT = "vrfw_achievement_earned_on"
--- The claim of rewards a save scan earned (docs/framework/achievements.md §2b, pose-row.md §3.3 `action`): the
--- commands the screen sends, the Accept prompt, the Y prompt and the mark of a place whose rewards wait.
-local CLAIM_COMMAND = "CMND_VRFW_ACHIEVEMENT_CLAIM"
-local CLAIM_ALL_COMMAND = "CMND_VRFW_ACHIEVEMENT_CLAIM_ALL"
-local CLAIM_TEXT = "vrfw_achievement_claim"
-local CLAIM_ALL_TEXT = "vrfw_achievement_claim_all"
-local CLAIMABLE_TEXT = "vrfw_achievement_claimable"
+local COMING_IN_TEXT, COMING_LATER_TEXT = "vrfw_achievement_coming_in", "vrfw_achievement_coming_later"
+-- What `ships_in` and `coming` say of content that has no version yet.
+local NO_VERSION = "later"
 local category_groups = nil  -- { { category, places = { LIST index … } } … } in screen order, made once (LIST is fixed after start)
 
 -- The achievements grouped by category, each group's achievements in screen order. The groups' order: the
@@ -997,103 +852,60 @@ local function groups_of_categories()
   return list
 end
 
--- The rewards of achievement `a` as the screens list them: the label, each item (its id) and its amount, and `cards`: each
+-- The rewards of a level as the screens list them: the label, each item (its id) and its amount, and `cards`: each
 -- player card it gives (its card id, the chara param id the game's card fill draws, and the level it is signed at).
-local function rewards_view(a)
+local function rewards_view(level)
   local view = { label = VRFW.crc32(REWARD_LABEL), cards = {} }
-  for _, r in ipairs(a.rewards) do view[#view + 1] = { item = r.id, count = r.count } end
-  for i, c in ipairs(a.cards) do view.cards[i] = { card = c.id, level = c.level } end
+  for _, r in ipairs(level.rewards) do view[#view + 1] = { item = r.id, count = r.count } end
+  for i, c in ipairs(level.cards) do view.cards[i] = { card = c.id, level = c.level } end
   return view
 end
 
--- True when achievement `a` was earned by a save scan, gives something and its rewards wait for the player's claim.
-local function claimable(a, doc)
-  return doc.earned[a.key] ~= nil and doc.unclaimed[a.key] == true and #a.rewards + #a.cards > 0
-end
-
--- The screen's claim of achievement `a` (pose-row.md §3.3 place `action`): Accept sends CMND_VRFW_ACHIEVEMENT_CLAIM(key).
-local function claim_action(a)
-  return { command = VRFW.crc32(CLAIM_COMMAND), arg = a.key, label = VRFW.crc32(CLAIM_TEXT),
-    badge = VRFW.crc32(CLAIMABLE_TEXT) }
-end
-
--- True when any achievement of the active slot waits for a claim.
-local function any_claimable()
-  local doc = progress_doc()
-  for _, a in ipairs(LIST) do
-    if claimable(a, doc) then return true end
+-- The keys of the levels of `a` whose rewards wait for a claim (none of an achievement of the game: the game keeps them).
+local function waiting_levels(a, doc)
+  local keys = {}
+  for i = 1, #a.levels do
+    if claimable(a, i, doc) then keys[#keys + 1] = level_key(a, i) end
   end
-  return false
+  return keys
 end
 
--- Achievement `k` (a LIST index) as a carousel place (docs/framework/pose-row.md §3.3): name (`???` while a hidden one
--- is not earned), text, grade, progress, what it gives and, once earned, when; also whether it is earned.
-local function place_of(k)
-  local a = LIST[k]
-  local progress, count, earned, date = VRFW.achievements.state(k)
-  local secret = a.hidden and not earned
-  local day = earned and (tostring(date):match("^(%d+%-%d+%-%d+)") or tostring(date)) or nil
+-- The line of an achievement whose mode is still to come; nil for one that can be earned now.
+local function coming_line(a)
+  if a.coming == nil then return nil end
+  if a.coming == NO_VERSION then return { id = VRFW.crc32(COMING_LATER_TEXT), args = {} } end
+  return { id = VRFW.crc32(COMING_IN_TEXT), args = { a.coming } }
+end
+
+-- Achievement `a` as an item of the showroom (docs/framework/achievements.md §3): the level being worked on (the last one
+-- once all are reached) gives its goal, letter, colour and base; `steps` holds every level.
+local function item_of(a, doc)
+  local progress, goals, held, claims = standing(a, doc)
+  local now, steps, waits = math.min(held + 1, #a.levels), {}, nil
+  for i, level in ipairs(a.levels) do
+    local day = i <= held and tostring(doc.earned[level_key(a, i)] or ""):match("^(%d+%-%d+%-%d+)") or nil
+    steps[i] = {
+      goal = goals[i], letter = level.letter, colour = level.colour, base = level.pedestal,
+      earned = i <= held, claimable = i <= held and claims[i], rewards = rewards_view(level),
+      earned_on = day and { id = VRFW.crc32(EARNED_ON_TEXT), args = { day } } or nil,
+    }
+    if steps[i].claimable then waits = waits or i end
+  end
+  local secret = a.hidden and held == 0
   return {
-    title = secret and HIDDEN_TITLE or VRFW.crc32(a.title),
-    info = secret and "" or VRFW.crc32(a.description),
-    grade = a.letter,
-    -- what the counter counts, how far it is and its goal (a hidden one not earned shows none)
-    progress = (not secret) and { label = VRFW.crc32(a.progress or PROGRESS_TEXT), done = progress, goal = count } or nil,
-    rewards = rewards_view(a),
-    -- earned by a save scan: its rewards wait for the player's claim (Accept sends CMND_VRFW_ACHIEVEMENT_CLAIM)
-    action = claimable(a, progress_doc()) and claim_action(a) or nil,
-    earned_on = day and { id = VRFW.crc32(EARNED_ON_TEXT), args = { day } } or nil,
-    locked = not earned,
-  }, earned
-end
-
---- Internal: CMND_VRFW_ACHIEVEMENT_CATEGORIES(context, i) -> the achievements as a pose row carousel
---- (docs/framework/pose-row.md §3.3): i = 0 the header (categories, earned / total of all), i = 1..n category i: its
---- name, icon ([[category]] `icon`), earned / total and one place per achievement (name, text, grade, progress, reward,
---- the day it was earned); every place has its pedestal and its figure on top (slot = the place), the figure dark
---- until earned (the declaring mod's [[silhouette]]); 0 when there is none.
-function VRFW.achievements.categories(_, i)
-  i = math.floor(tonumber(i) or 0)
-  local groups = groups_of_categories()
-  if i == 0 then
-    local header = VRFW.achievements.showcase(nil, 0)   -- earned / total of every achievement
-    -- Y claims every waiting reward at once (pose-row.md §3.3 header `action_all`) while one waits
-    local all = any_claimable() and { command = VRFW.crc32(CLAIM_ALL_COMMAND), label = VRFW.crc32(CLAIM_ALL_TEXT) } or nil
-    return { count = #groups, info = header.info, action_all = all }
-  end
-  local g = groups[i]
-  if g == nil then return 0 end
-  local places, models, earned_here = {}, {}, 0
-  for p, k in ipairs(g.places) do
-    local place, earned = place_of(k)
-    places[p] = place
-    -- every place stands its figure on its grade's pedestal: in colour once earned, dark before (its mod's
-    -- [[silhouette]], redirected before the figure loads)
-    local a = LIST[k]
-    if earned then earned_here = earned_here + 1 end
-    silhouette(a.figure, not earned)
-    models[#models + 1] = { chara = VRFW.ids.model_body(a.pedestal), slot = p }
-    models[#models + 1] = { chara = VRFW.ids.model_body(a.figure), slot = p, lift = a.top }
-  end
-  local icon = (CATEGORIES[g.category] or {}).icon
-  return {
-    label = category_label(g.category),
-    sub = string.format("%d / %d", earned_here, #g.places),
-    earned = earned_here,
-    total = #g.places,
-    icon_atlas = icon and icon[1] or "",
-    icon_sprite = icon and icon[2] or "",
-    locked = true,
-    places = places,
-    models = models,
-  }
+    key = a.key, title = secret and HIDDEN_TITLE or title_of(a), info = secret and "" or description_of(a),
+    info_args = { goals[now] }, figure = a.figure, secret = secret,
+    letter = a.levels[now].letter, colour = a.levels[now].colour, base = a.levels[now].pedestal,
+    level = held, levels = #a.levels, steps = steps, earned = held == #a.levels, claimable = waits ~= nil,
+    progress = not secret and { label = VRFW.crc32(a.progress or PROGRESS_TEXT), done = progress, goal = goals[now] } or nil,
+    rewards = steps[waits or now].rewards, earned_on = steps[waits or math.max(held, 1)].earned_on, coming = coming_line(a),
+  }, a.levels[now].rank
 end
 
 --- Internal: CMND_VRFW_ACHIEVEMENT_ENTRIES() -> the achievements as a showroom source (docs/framework/showroom.md §3):
 --- { entries, ranks } packed for CMND_VRFW_SHOWROOM_LOAD (group = the category's place, entry n = items[n]),
---- groups = { { label, icon_atlas, icon_sprite } … } in screen order, items = { { key, title, info, letter, colour,
---- figure, base, secret, earned, claimable, progress, rewards, earned_on } … } and colours = { [grade letter] = colour }
---- (the collector rank's letter is drawn in its grade's colour).
+--- groups = { { label, icon_atlas, icon_sprite } … } in screen order, items = the achievements (item_of) and colours =
+--- { [grade letter] = colour } (the collector rank's letter is drawn in its grade's colour).
 function VRFW.achievements.entries()
   refresh_derived()
   local doc = progress_doc()
@@ -1104,16 +916,11 @@ function VRFW.achievements.entries()
       icon_atlas = icon and icon[1] or "", icon_sprite = icon and icon[2] or "" }
     for _, k in ipairs(group.places) do
       local a = LIST[k]
-      local place, earned = place_of(k)
-      local progress, count = VRFW.achievements.state(k)
-      local waits = claimable(a, doc)
-      items[#items + 1] = {
-        key = a.key, title = place.title, info = place.info, letter = a.letter, colour = a.colour,
-        figure = a.figure, base = a.pedestal, secret = a.hidden and not earned, earned = earned, claimable = waits,
-        progress = place.progress, rewards = place.rewards, earned_on = place.earned_on,
-      }
-      wire[#wire + 1] = { key = a.key, group = g, rank = a.rank, done = progress, goal = count, earned = earned,
-        claimable = waits, hidden = a.hidden }
+      local item, rank = item_of(a, doc)
+      items[#items + 1] = item
+      wire[#wire + 1] = { key = a.key, group = g, rank = rank, done = item.progress and item.progress.done or 0,
+        goal = item.steps[math.min(item.level + 1, item.levels)].goal, earned = item.earned, claimable = item.claimable,
+        hidden = a.hidden, level = item.level, levels = item.levels, coming = a.coming ~= nil }
     end
   end
   return { entries = Showroom.pack_entries(wire), ranks = Showroom.pack_ranks(COLLECTOR.ranks), groups = groups,
@@ -1140,13 +947,16 @@ function VRFW.achievements.rewards()
   refresh_derived()
   local doc, out = progress_doc(), {}
   for _, a in ipairs(LIST) do
-    if doc.earned[a.key] ~= nil and not doc.unclaimed[a.key] then
-      local paid = paid_ids(doc.rewarded[a.key])
-      for _, r in ipairs(a.rewards) do
-        if not paid[r.id] then out[#out + 1] = { key = a.key, item = r.id, count = r.count, name = r.item } end
-      end
-      for _, c in ipairs(a.cards) do
-        if not paid[c.id] then out[#out + 1] = { key = a.key, card = c.id, level = c.level, name = c.card } end
+    for i, level in ipairs(a.levels) do
+      local key = level_key(a, i)
+      if doc.earned[key] ~= nil and not doc.unclaimed[key] then
+        local paid = paid_ids(doc.rewarded[key])
+        for _, r in ipairs(level.rewards) do
+          if not paid[r.id] then out[#out + 1] = { key = key, item = r.id, count = r.count, name = r.item } end
+        end
+        for _, c in ipairs(level.cards) do
+          if not paid[c.id] then out[#out + 1] = { key = key, card = c.id, level = c.level, name = c.card } end
+        end
       end
     end
   end
@@ -1160,12 +970,17 @@ function VRFW.achievements.recheck()
 end
 
 --- Internal: CMND_VRFW_ACHIEVEMENT_NEWS() -> the achievements earned whose notice was not shown yet in the active save
---- slot: { { key, title = <text key> } … } in screen order (the menu side shows them, docs/framework/achievements.md §2c).
+--- slot, one per level: { { key, title = <text key>, level, levels } … } in screen order (the menu side shows them, docs/framework/achievements.md §2c).
 --- Reads the document as it is: the menu side asks CMND_VRFW_ACHIEVEMENT_REWARDS first, which settles it.
 function VRFW.achievements.news()
   local doc, out = progress_doc(), {}
   for _, a in ipairs(LIST) do
-    if doc.news[a.key] and doc.earned[a.key] ~= nil then out[#out + 1] = { key = a.key, title = a.title } end
+    for i = 1, #a.levels do
+      local key = level_key(a, i)
+      if doc.news[key] and doc.earned[key] ~= nil then
+        out[#out + 1] = { key = key, title = a.title, level = i, levels = #a.levels }
+      end
+    end
   end
   return out
 end
@@ -1203,40 +1018,42 @@ function VRFW.achievements.unlocks()
   return out
 end
 
---- Internal: CMND_VRFW_ACHIEVEMENT_CLAIM(key) -> true when achievement `key` was earned by a save scan and its rewards
---- waited for a claim: they join the rewards list (paid on the next listed menu, once); false otherwise.
-function VRFW.achievements.claim(key)
-  local doc = progress_doc()
-  key = tostring(key)
-  if doc.earned[key] == nil or not doc.unclaimed[key] then return false end
-  doc.unclaimed[key] = nil
+-- The claim of the levels `keys`: their rewards join the rewards list (paid on the next listed menu, once each); false when
+-- none waited or the claim was not saved.
+local function claim_levels(keys, doc)
+  if #keys == 0 then return false end
+  for _, key in ipairs(keys) do doc.unclaimed[key] = nil end
   local ok, where = store:put(doc)
   if not ok then
-    doc.unclaimed[key] = true   -- not saved: the rewards keep waiting, never listed from an unsaved claim
+    for _, key in ipairs(keys) do doc.unclaimed[key] = true end   -- not saved: the rewards keep waiting
     warn("claim not saved: " .. tostring(where))
     return false
   end
-  info("rewards claimed: " .. key)
+  info(string.format("rewards claimed: %d (%s)", #keys, table.concat(keys, ", ")))
   return true
 end
 
---- Internal: CMND_VRFW_ACHIEVEMENT_CLAIM_ALL() -> how many achievements had rewards waiting for a claim: they all join
---- the rewards list (paid on the next listed menu, once each); 0 when none waited or the claim was not saved.
+--- Internal: CMND_VRFW_ACHIEVEMENT_CLAIM(key) -> true when levels of achievement `key` were earned by a save scan and their
+--- rewards waited for a claim: they join the rewards list (paid on the next listed menu, once); the game pays those of its
+--- own achievements at once. False otherwise.
+function VRFW.achievements.claim(key)
+  local a, doc = BY_KEY[tostring(key)], progress_doc()
+  if a ~= nil and a.source == SOURCE_GAME then return GameAchievements.claim(a.game) > 0 end
+  return a ~= nil and claim_levels(waiting_levels(a, doc), doc)
+end
+
+--- Internal: CMND_VRFW_ACHIEVEMENT_CLAIM_ALL() -> how many levels had rewards waiting for a claim: they all join the
+--- rewards list; 0 when none waited or the claim was not saved.
 function VRFW.achievements.claim_all()
-  local doc, claimed = progress_doc(), {}
+  local doc, keys, claimed = progress_doc(), {}, 0
   for _, a in ipairs(LIST) do
-    if claimable(a, doc) then claimed[#claimed + 1] = a.key end
+    if a.source == SOURCE_GAME then
+      claimed = claimed + GameAchievements.claim(a.game)
+    else
+      for _, key in ipairs(waiting_levels(a, doc)) do keys[#keys + 1] = key end
+    end
   end
-  if #claimed == 0 then return 0 end
-  for _, key in ipairs(claimed) do doc.unclaimed[key] = nil end
-  local ok, where = store:put(doc)
-  if not ok then
-    for _, key in ipairs(claimed) do doc.unclaimed[key] = true end
-    warn("claim not saved: " .. tostring(where))
-    return 0
-  end
-  info(string.format("rewards claimed: %d (%s)", #claimed, table.concat(claimed, ", ")))
-  return #claimed
+  return claimed + (claim_levels(keys, doc) and #keys or 0)
 end
 
 --- Internal: CMND_VRFW_ACHIEVEMENT_REWARDED(key, id) -> true: that reward of that achievement (its item or card id) was

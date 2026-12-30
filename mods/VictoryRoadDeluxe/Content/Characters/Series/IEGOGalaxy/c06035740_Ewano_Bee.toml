@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ewano_Bee"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#525961", face = "#525961", iris = "#248699", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#525961", face = "#525961", iris = "#248699", skin = "#9DA2A7", zones = { face = "c06035740_face.png" } }
 stats = { kick = 305, control = 254, technique = 225, pressure = 180, physical = 198, intelligence = 217, agility = 193, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 12,
-  "VR.Technique.Pancake_Defence" = 24,
-  "VR.Technique.Body_Shield" = 38,
-  "VR.Technique.Heavenly_Drive" = 55,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 12
+"VR.Technique.Pancake_Defence" = 24
+"VR.Technique.Body_Shield" = 38
+"VR.Technique.Heavenly_Drive" = 55
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

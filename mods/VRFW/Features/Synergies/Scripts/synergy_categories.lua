@@ -21,8 +21,40 @@ local ON = Categories.rule_on()
 -- how many synergy lists were built for a tab, so the screen knows whether a tab change rebuilt its list.
 local selected, tab_builds = nil, 0
 
+-- The kind of the synergy screen's list for the shared missing rows (Features/Docks/Scripts/picker_missing.lua), and
+-- whether its album was handed over.
+local MISSING_KIND = "synergy"
+local album_sent = false
+
+-- Hands every synergy of a category to the missing rows, once: the categories in bar order, each in its synergies'
+-- order, without the ones a mod hides (VRFW.item.hidden: nobody can get them). The player's own rows keep the game's sort
+-- and the missing ones follow.
+local function send_album()
+  if album_sent then return end
+  album_sent = true
+  local hidden = VRFW.item.hidden_set()
+  local by_category = {}
+  for id, c in pairs(Categories.items()) do
+    if not hidden[id] then
+      by_category[c.index] = by_category[c.index] or {}
+      table.insert(by_category[c.index], id)
+    end
+  end
+  local items = {}
+  for i = 1, #Categories.list() do
+    local ids = by_category[i] or {}
+    table.sort(ids)
+    for _, id in ipairs(ids) do items[#items + 1] = id end
+  end
+  local count, why = VRFW.call_script("PickerMissing.Album", MISSING_KIND, items, true)
+  if type(count) ~= "number" then
+    warn("album not handed over (" .. tostring(why) .. "): the list shows only the player's synergies")
+  end
+end
+
 --- CMND_VRFW_SYNERGY_CATEGORIES() -> array of { key, name, description, r, g, b, sheet, plate, plate_active, plate_off, tab_icon, tab_icon_off, count } in list order, and true when the equip rule is on.
 function VRFW.synergy_category_commands.list()
+  if ON then send_album() end
   local out = {}
   for i, c in ipairs(Categories.list()) do
     out[i] = { key = c.key, name = c.name, description = c.description, r = c.r, g = c.g, b = c.b, sheet = c.sheet,
@@ -91,6 +123,14 @@ end
 -- order (the built order kept inside a category, rows of no category last).
 local function on_built(ev)
   local list = ev.args[1]
+  -- before the category is kept, so an empty category still has the player's other rows to copy
+  if selected then
+    local members = {}
+    for id, c in pairs(Categories.items()) do
+      if c.index == selected then members[id] = true end
+    end
+    VRFW.call_script("PickerMissing.apply", MISSING_KIND, list, ev.args[2], members)
+  end
   local rows, why = PickerList.read(list)
   if not rows then
     if why then VRFW.debug("synergy_categories: list left as built: " .. why) end

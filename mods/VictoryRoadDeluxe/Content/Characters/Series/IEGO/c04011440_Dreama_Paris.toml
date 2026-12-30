@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dreama_Paris"
 tags = ["wall", "brain"]
-
-[edit.model]
 colours = { hair = "#404063", face = "#F0CFB0", iris = "#AA4266", skin = "#EFCFB0" }
-
-[edit.param]
 stats = { kick = 173, control = 221, technique = 217, pressure = 232, physical = 219, intelligence = 242, agility = 247, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flower_Power" = 32,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Crystal_Barrier" = 47,
-}
+[techniques]
+"VR.Technique.Flower_Power" = 32
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Crystal_Barrier" = 47
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

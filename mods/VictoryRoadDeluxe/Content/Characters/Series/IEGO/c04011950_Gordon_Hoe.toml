@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gordon_Hoe"
 tags = ["mystic", "wall"]
-
-[edit.model]
-colours = { hair = "#625545", face = "#C9966B", iris = "", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#65867D", face = "#C9966B" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 177, technique = 188, pressure = 203, physical = 243, intelligence = 211, agility = 185, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 20,
-  "VR.Technique.Great_Wall" = 22,
-  "VR.Technique.Spider_Web" = 38,
-  "VR.Technique.Okehazama_Ravine" = 48,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 20
+"VR.Technique.Great_Wall" = 22
+"VR.Technique.Spider_Web" = 38
+"VR.Technique.Okehazama_Ravine" = 48
 
-[edit.passive]
-name = {
-  en = "Drain",
-  es = "Drenaje",
-  fr = "Drainage",
-  de = "Entzug",
-  it = "Drenaggio",
-  pt = "Drenagem",
-  ja = "吸い取り",
-  zh_hans = "汲取",
-  zh_hant = "汲取",
-}
+[passive]
+name = "Drain"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

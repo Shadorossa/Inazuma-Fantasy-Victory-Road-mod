@@ -5,20 +5,19 @@ local band = bit32.band
 
 local info, warn = VRFW.logger("shop_list")
 
--- shop list view fields (v7.2.1)
+-- shop list view fields (v7.3.1)
 local DIRTY = 0x1B0          -- u8: rows changed, set by a tab change / list command
 local LAST_COUNT = 0x140     -- u32: row count Update saw last
 local COUNT = 0x1E0          -- u32: row count
 local ROWS, ROW_STRIDE = 0x1E8, 0x18  -- row pointer of row index i: this + ROWS + i * ROW_STRIDE
-local SCROLL_A, SCROLL_B = 0xDC, 0x130
 local MAX_ROWS = 0x140
 
 local rd = VRFW.memory.read
 
 local view = 0               -- The list view the cache belongs to.
 local shown = {}
-local frame = nil
-local last_logged = nil
+local updating = false       -- inside the view's own Update
+local content_changed = false -- that Update refreshes because its rows changed
 
 local function row_of(this, index)
   local count = rd("u32", this + COUNT) or 0
@@ -26,38 +25,20 @@ local function row_of(this, index)
   return rd("ptr", this + ROWS + index * ROW_STRIDE) or 0
 end
 
+-- Runs every frame the list is open: three reads, no table.
 local function update_pre(ev)
   local this = ev.args[1] or 0
   if this ~= view then
     view, shown = this, {}
   end
-  local dirty = (rd("u8", this + DIRTY) or 0) ~= 0
-  local count_changed = (rd("u32", this + LAST_COUNT) or 0) ~= (rd("u32", this + COUNT) or 0)
-  local content = dirty or count_changed
-  if content then shown = {} end
-  frame = {
-    content = content and (dirty and "rows marked changed" or "row count changed") or nil,
-    scroll_a = rd("u32", this + SCROLL_A), scroll_b = rd("u32", this + SCROLL_B),
-    forced = 0, kept = 0,
-  }
+  updating = true
+  content_changed = (rd("u8", this + DIRTY) or 0) ~= 0 or (rd("u32", this + LAST_COUNT) or 0) ~= (rd("u32", this + COUNT) or 0)
+  if content_changed then shown = {} end
   return nil
 end
 
-local function update_post(ev)
-  local f = frame
-  frame = nil
-  if f == nil or f.forced == 0 then return nil end
-  local this = ev.args[1] or 0
-  local cause = f.content
-  if cause == nil then
-    local moved = rd("u32", this + SCROLL_A) ~= f.scroll_a or rd("u32", this + SCROLL_B) ~= f.scroll_b
-    cause = moved and "scroll" or "layout moved"
-  end
-  local line = string.format("forced refresh (%s): %d of %d row(s) kept", cause, f.kept, f.forced)
-  if line ~= last_logged then
-    last_logged = line
-    VRFW.debug("shop_list: " .. line)
-  end
+local function update_post()
+  updating = false
   return nil
 end
 
@@ -67,10 +48,7 @@ local function update_item_pre(ev)
   if band(force, 0xFF) == 0 or item == 0 or this ~= view then return nil end
   local row = row_of(this, index)
   local was = shown[item]
-  local f = frame
-  if f ~= nil then f.forced = f.forced + 1 end
-  if f ~= nil and f.content == nil and row ~= 0 and was ~= nil and was.row == row and was.index == index then
-    f.kept = f.kept + 1
+  if updating and not content_changed and row ~= 0 and was ~= nil and was.row == row and was.index == index then
     return { args = { [4] = 0 } }
   end
   shown[item] = row ~= 0 and { row = row, index = index } or nil

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Steph_Scorer"
 tags = ["trickster", "cannon"]
-
-[edit.model]
-colours = { hair = "#483C38", face = "#F1B67B", iris = "#7D6760", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#483C38", face = "#F1B67B", iris = "#7D6760", zones = { hair = "c04014550_hair.png" } }
 stats = { kick = 250, control = 261, technique = 150, pressure = 157, physical = 190, intelligence = 182, agility = 234, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 22,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Fireball_Screw" = 56,
-  "VR.Technique.Meteor_Blade" = 58,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 22
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Fireball_Screw" = 56
+"VR.Technique.Meteor_Blade" = 58
 
-[edit.passive]
-name = {
-  en = "Fire Mist",
-  es = "Niebla de Fuego",
-  fr = "Brume de Feu",
-  de = "Feuer-Nebel",
-  it = "Nebbia di Fuoco",
-  pt = "Névoa de Fogo",
-  ja = "火の霧",
-  zh_hans = "火之雾",
-  zh_hant = "火之霧",
-}
+[passive]
+name = "Fire_Mist"
 effects = { block_power = "+2%", to = { element = "fire", position = "df" } }

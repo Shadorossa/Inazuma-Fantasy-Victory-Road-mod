@@ -14,8 +14,15 @@ doc = {
 }
 
 [add.entry.TeamOrders]
+label = {
+  en = "Team orders",
+  es = "Órdenes de equipo",
+}
 provides = "team_orders"
-doc = "a set of orders: four directions open its groups, the same four choose the order; offline matches, open play only"
+doc = {
+  en = "a set of orders: four directions open its groups, the same four choose the order; offline matches, open play only",
+  es = "un juego de órdenes: cuatro direcciones abren sus grupos y las mismas cuatro eligen la orden",
+}
 option = { type = "string", ref = "option", default = "", doc = "an option row key (<mod>.<row>) that switches it; empty = always on" }
 numbers = { type = "string", required = true, doc = "the section of the declaring mod's [config] with the set's numbers: menu_s (seconds the menu stays open without a choice), notice_s (seconds the notice of an order stays), and <order>.duration_s / <order>.cooldown_s of each one shot order" }
 up = { type = "string", required = true, ref = "input_action", doc = "the input action (VRFW.Menu.InputAction) of the direction up" }
@@ -31,14 +38,24 @@ required = true
 doc = "the set's name; key <mod>.<name> (its menu feed is VRFW.team_orders.<key>)"
 
 [add.entry.TeamOrderButton]
-doc = "a game command that does nothing while another command is on with it: the game's own use of a button the orders take"
+label = {
+  en = "Team order button",
+  es = "Botón de las órdenes",
+}
+doc = {
+  en = "a game command that does nothing while another command is on with it: the game's own use of a button the orders take",
+  es = "un botón del juego que no hace nada mientras se usa otro con él",
+}
 set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
 command = { type = "string", required = true, doc = "the game's command (CMD_CHANGE_COACH_MODE …)" }
 with = { type = "string", required = true, doc = "the command that tells the button apart (the order action's command, or a marker command on the same button)" }
 during = { type = "string", default = "orders", values = ["orders", "no_orders"], doc = "orders: while the orders may be given; no_orders: in a match without them (the option off, online)" }
 
 [add.entry.TeamOrderGroup]
-doc = "a group of orders of a set"
+doc = {
+  en = "a group of orders of a set",
+  es = "un grupo de órdenes",
+}
 set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
 group = { type = "name", required = true, doc = "the group's name in the set" }
 button = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "the direction that opens it" }
@@ -47,7 +64,10 @@ layer = { type = "int", default = 0, min = 0, max = 100, doc = "which group wins
 label = { type = "string", required = true, doc = "menu_text row of its name" }
 
 [add.entry.TeamOrder]
-doc = "an order of a group"
+doc = {
+  en = "an order of a group",
+  es = "una orden de un grupo",
+}
 set = { type = "string", required = true, ref = "team_orders", doc = "the set's key" }
 group = { type = "name", required = true, doc = "its group" }
 order = { type = "name", required = true, doc = "the order's name in the set: its numbers are <numbers>.<order> of the mod's config" }

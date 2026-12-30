@@ -2,22 +2,19 @@ type = "VRFW.Game.Code"
 
 # Walks on maps (VRFW.Map.Walk, docs/framework/map-walk.md).
 
-# () -> the id of the map the field is on, 0 while a map jump runs
-[[VRFW.Command]]
-name = "CMND_VRFW_MAP_WALK_MAP"
-handler = "MapWalk.Map"
+[commands]
+prefix = "CMND_VRFW_MAP_WALK_"
+handlers = "MapWalk"
+list = [
+  # () -> the id of the map the field is on, 0 while a map jump runs
+  "MAP",
 
-# () -> how many doors and exits that map has
-[[VRFW.Command]]
-name = "CMND_VRFW_MAP_WALK_GATES"
-handler = "MapWalk.Gates"
+  # () -> how many doors and exits that map has
+  "GATES",
 
-# (x, y, z) of the walker, the number of his walk -> nil | "door", map, x, y, z, facing | "exit": the gate he just walked into
-[[VRFW.Command]]
-name = "CMND_VRFW_MAP_WALK_AT"
-handler = "MapWalk.At"
+  # (x, y, z) of the walker, the number of his walk -> nil | "door", map, x, y, z, facing | "exit": the gate he just walked into
+  "AT",
 
-# (map, place | nil) -> x, y, z, facing: where a walker arrives on a map, at the place of that name or at the usual one
-[[VRFW.Command]]
-name = "CMND_VRFW_MAP_WALK_ENTRY"
-handler = "MapWalk.Entry"
+  # (map, place | nil) -> x, y, z, facing: where a walker arrives on a map, at the place of that name or at the usual one
+  "ENTRY",
+]

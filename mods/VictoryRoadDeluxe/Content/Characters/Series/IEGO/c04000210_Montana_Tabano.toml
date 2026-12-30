@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Montana_Tabano"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#302D55", face = "#F1B67C", iris = "#316465", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#302D55", face = "#F1B67C", iris = "#316465" }
 stats = { kick = 176, control = 209, technique = 236, pressure = 167, physical = 203, intelligence = 167, agility = 205, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wild_Dunk" = 4,
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.Fingers_Of_Gaia" = 25,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-}
+[techniques]
+"VR.Technique.Wild_Dunk" = 4
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.Fingers_Of_Gaia" = 25
+"VR.Technique.Bridge_To_Nowhere" = 38
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

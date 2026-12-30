@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bluster_Tryadd"
 tags = ["acrobat", "wall"]
-
-[edit.model]
-colours = { hair = "#5DB9D1", face = "#FFE1B1", iris = "#327368", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#5DB9D1", face = "#FFE1B1", iris = "#327368" }
 growth_pattern = "specialist"
 stats = { kick = 193, control = 178, technique = 223, pressure = 220, physical = 208, intelligence = 228, agility = 190, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 24,
-  "VR.Technique.Land_Of_Ice" = 28,
-  "VR.Technique.Hydro_Flow" = 44,
-  "VR.Technique.Illusory_Ball" = 47,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 24
+"VR.Technique.Land_Of_Ice" = 28
+"VR.Technique.Hydro_Flow" = 44
+"VR.Technique.Illusory_Ball" = 47
 
-[edit.passive]
-name = {
-  en = "Command of the Air",
-  es = "Dominio del viento",
-  fr = "Maîtrise des airs",
-  de = "Lufthoheit",
-  it = "Dominio aereo",
-  pt = "Domínio do vento",
-  ja = "空中の支配",
-  zh_hans = "制空",
-  zh_hant = "制空",
-}
+[passive]
+name = "Command_Of_The_Air"
 effects = { shot_power = "+4%", per = "wind" }

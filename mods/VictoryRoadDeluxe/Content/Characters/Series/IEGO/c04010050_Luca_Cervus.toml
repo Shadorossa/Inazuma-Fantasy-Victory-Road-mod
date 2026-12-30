@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luca_Cervus"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#A7B0BD", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#A7B0BD", face = "#C9956B" }
 stats = { kick = 225, control = 248, technique = 221, pressure = 188, physical = 197, intelligence = 184, agility = 171, stamina = 197 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 5,
-  "VR.Technique.Menacing_Glare" = 18,
-  "VR.Technique.Pincer_Pinch" = 36,
-  "VR.Technique.Dinosaur_Roar" = 44,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 5
+"VR.Technique.Menacing_Glare" = 18
+"VR.Technique.Pincer_Pinch" = 36
+"VR.Technique.Dinosaur_Roar" = 44
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

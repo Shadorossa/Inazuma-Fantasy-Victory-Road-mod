@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Raphael_Allegro"
 tags = ["wall", "speedster"]
-
-[edit.model]
 colours = { hair = "#C4A982", face = "#F7E5CB", iris = "#EAD780", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 198, control = 215, technique = 223, pressure = 247, physical = 219, intelligence = 254, agility = 281, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dust_Devil" = 19,
-  "VR.Technique.Capable_Hands" = 38,
-  "VR.Technique.Close_Counter" = 47,
-  "VR.Technique.Song_Of_The_Three_Kingdoms" = 63,
-}
+[techniques]
+"VR.Technique.Dust_Devil" = 19
+"VR.Technique.Capable_Hands" = 38
+"VR.Technique.Close_Counter" = 47
+"VR.Technique.Song_Of_The_Three_Kingdoms" = 63
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

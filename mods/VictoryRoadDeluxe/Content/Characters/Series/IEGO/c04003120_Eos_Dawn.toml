@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eos_Dawn"
 tags = ["divine", "wall"]
-
-[edit.model]
 colours = { hair = "#566D7D", face = "#F1B67C", iris = "#A6A024", skin = "#F1B67A" }
-
-[edit.param]
 stats = { kick = 119, control = 208, technique = 221, pressure = 184, physical = 236, intelligence = 186, agility = 252, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 2,
-  "VR.Technique.Somersault_Stamp" = 38,
-  "VR.Technique.Ballista_Barrage" = 52,
-  "VR.Technique.Shot_Stopper" = 66,
-}
+[techniques]
+"VR.Technique.God_Hand" = 2
+"VR.Technique.Somersault_Stamp" = 38
+"VR.Technique.Ballista_Barrage" = 52
+"VR.Technique.Shot_Stopper" = 66
 
-[edit.passive]
-name = {
-  en = "Calm Relay",
-  es = "Relevo sereno",
-  fr = "Relais serein",
-  de = "Ruhiger Wechsel",
-  it = "Staffetta serena",
-  pt = "Revezamento sereno",
-  ja = "落ち着いた中継",
-  zh_hans = "沉着接力",
-  zh_hant = "沉著接力",
-}
+[passive]
+name = "Calm_Relay"
 effects = { recast_time = "-3%", to = "team" }

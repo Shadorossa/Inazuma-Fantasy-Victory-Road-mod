@@ -42,6 +42,14 @@ if VRFW.host ~= nil then
     IS_OPEN_LAYER = VRFW.commands.IS_OPEN_LAYER,          -- (layer, index[, menu]) -> open
     BG_PARENTS = { VRFW.name_ids.chronicle_mode_top_menu, VRFW.name_ids.team_dock_common_top_menu, VRFW.name_ids.soccer_top_menu, VRFW.name_ids.kizuna_town_mainmenu, VRFW.name_ids.kizuna_town_top_menu, VRFW.name_ids.victory_road_top_menu },
     LIST_OFF_X = -4000,
+    -- the help line (mainmenu90_05.g4pkm, nodes in screen px from its left edge): its text node (left edge 48, 800
+    -- wide), and its band, which fades out to the right
+    HELP_LINE = VRFW.name_ids.mainmenu90_05_content_guide_line01,
+    HELP_TEXT = VRFW.name_ids._text_guide01,
+    HELP_BAND = VRFW.crc32("_vs_top_guide_base01_line01"),
+    HELP_CENTRE = 960, HELP_TEXT_W = 800,
+    HELP_BAND_W = 3072, HELP_BAND_H = 68,   -- spec.center_help: wide enough for its dark part to cover the screen
+    SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
     ICON = 330027688,                -- vrfw_team_icon
     ICON_ATLAS = 4153539961,
     ICON_SLOT = 1248982129,          -- icon_synergy_dmy01 (the icon mesh's sprite slot)
@@ -161,8 +169,12 @@ if VRFW.host ~= nil then
         log("layout: team name bar not measurable")
       end
     end
-    if (lay.field_dy or 0) ~= 0 and (layer == K.ATTACH_FORMATION or layer == K.ATDF) then
-      move_root(layer, lay.field_dy, layer == K.ATDF and "AT / DF" or "pitch")
+    if (lay.field_dx ~= 0 or lay.field_dy ~= 0) and (layer == K.ATTACH_FORMATION or layer == K.ATDF) then
+      move_root(layer, lay.field_dy, layer == K.ATDF and "AT / DF" or "pitch", lay.field_dx)
+    end
+    if lay.center_help and layer == K.HELP_LINE then
+      VRFW.host.menu_command(K.NODE_POS, K.HELP_LINE, 0, K.HELP_BAND, 0, 0)
+      VRFW.host.menu_command(K.NODE_SIZE, K.HELP_LINE, 0, K.HELP_BAND, K.HELP_BAND_W, K.HELP_BAND_H)
     end
     if (lay.list_top ~= nil or lay.hide_list) and layer == K.LIST_ROOT then
       local dx = lay.hide_list and K.LIST_OFF_X or 0
@@ -179,6 +191,21 @@ if VRFW.host ~= nil then
       end
     end
   end
+
+  -- spec.center_help: the help line's text in the middle of the screen, placed when a text is written (by the game or a
+  -- mod)
+  VRFW.host.hook_command(K.SET_TEXT, function(nxt, id, layer, node, text, ...)
+    local r = table.pack(nxt(id, layer, node, text, ...))
+    if layer == K.HELP_LINE and node == K.HELP_TEXT and S.on and S.layout ~= nil and S.layout.center_help
+      and type(text) == "string" and text ~= "" then
+      local width = VRFW.text_fold.measure(K.HELP_LINE, 0, K.HELP_TEXT, text)
+      if width ~= nil then
+        VRFW.host.menu_command(K.NODE_POS, K.HELP_LINE, 0, K.HELP_TEXT, 0,
+          K.HELP_CENTRE - math.min(width, K.HELP_TEXT_W) / 2)
+      end
+    end
+    return table.unpack(r, 1, r.n)
+  end, "menu_engine.team_editor_help_line", { menu = true })
 
   local function refuse()
     VRFW.host.command(K.SOUND, K.SE_NO)
@@ -393,7 +420,8 @@ if VRFW.host ~= nil then
       S.opened = false
       S.moved = {}
       S.layout = (S.tab or foreign.hide_list) and { header = foreign.header ~= false, list_top = foreign.list_top,
-        field_dy = foreign.field_dy or 0, header_top = foreign.header_top,
+        field_dx = foreign.field_dx or 0, field_dy = foreign.field_dy or 0,
+        center_help = foreign.center_help == true, header_top = foreign.header_top,
         header_dx = foreign.header_dx or 0, hide_list = foreign.hide_list == true }
         or nil
       S.icons = type(foreign.icons) == "table" and foreign.icons or {}

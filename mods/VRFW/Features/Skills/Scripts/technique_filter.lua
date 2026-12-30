@@ -187,6 +187,41 @@ ROW_KINDS.listed = function(tab)
   return list, function() return every end
 end
 
+-- The rows the tab lists itself (`list`: { name, players, text }), for the number of players a technique takes (the
+-- served partner_type; 0 and 1 are a player alone): a skill is in the row with the most players it reaches, and a row
+-- without a technique is not listed.
+ROW_KINDS.players = function(tab, rows)
+  local steps = {}
+  for _, r in ipairs(tab.list or {}) do
+    local players = type(r) == "table" and tonumber(r.players) or nil
+    if players and type(r.name) == "string" and r.name ~= "" then
+      steps[#steps + 1] = { players = players, name = r.name, text = type(r.text) == "string" and r.text or "" }
+    else
+      warn(tab.mod .. ": a row of the players tab without `name` or `players` is left out")
+    end
+  end
+  table.sort(steps, function(a, b) return a.players < b.players end)
+  local step_of = {}
+  for _, r in ipairs(rows) do
+    local players = math.max(1, tonumber(r.partner_type) or 1)
+    for _, step in ipairs(steps) do
+      if step.players <= players then step_of[u32(r.skill_id)] = step end
+    end
+  end
+  for _, step in pairs(step_of) do step.held = true end
+  local list = {}
+  for _, step in ipairs(steps) do
+    if step.held then
+      list[#list + 1] = { text = step.text, name = step.name }
+      step.row = { [#list - 1] = true }
+    end
+  end
+  return list, function(skill)
+    local step = step_of[u32(skill)]
+    return step and step.row or nil
+  end
+end
+
 -- the added tabs in declaration order, one per row kind (a later declaration of the same rows wins)
 local function declared_tabs()
   local list, at = {}, {}

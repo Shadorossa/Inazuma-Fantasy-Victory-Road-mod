@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mo_Zake"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#9A5352", face = "#DAC6A8", iris = "#6D54A8", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#9A5352", face = "#DAC6A8", iris = "#6D54A8" }
 growth_pattern = "specialist"
 stats = { kick = 135, control = 224, technique = 151, pressure = 197, physical = 223, intelligence = 254, agility = 211, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Headbanger" = 19,
-  "VR.Technique.Driving_Header" = 21,
-  "VR.Technique.The_Wall" = 26,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Headbanger" = 19
+"VR.Technique.Driving_Header" = 21
+"VR.Technique.The_Wall" = 26
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

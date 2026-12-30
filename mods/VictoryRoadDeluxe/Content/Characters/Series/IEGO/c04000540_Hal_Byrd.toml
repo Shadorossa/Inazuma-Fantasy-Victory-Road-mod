@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hal_Byrd"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#455F60", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#455F60", face = "#F8C89A", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 321, control = 265, technique = 257, pressure = 127, physical = 194, intelligence = 150, agility = 159, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Harvest" = 30,
-  "VR.Technique.Warhead" = 39,
-  "VR.Technique.Chrysanthemum_Katana" = 45,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Harvest" = 30
+"VR.Technique.Warhead" = 39
+"VR.Technique.Chrysanthemum_Katana" = 45
 
-[edit.passive]
-name = {
-  en = "Rocket Header",
-  es = "Cabezazo de cohete",
-  fr = "Tête fusée",
-  de = "Raketenkopfball",
-  it = "Colpo di testa a razzo",
-  pt = "Cabeçada foguete",
-  ja = "ロケットヘッド",
-  zh_hans = "火箭头槌",
-  zh_hant = "火箭頭槌",
-}
+[passive]
+name = "Rocket_Header"
 effects = { shot_power = "+5%", per = "black_templars" }

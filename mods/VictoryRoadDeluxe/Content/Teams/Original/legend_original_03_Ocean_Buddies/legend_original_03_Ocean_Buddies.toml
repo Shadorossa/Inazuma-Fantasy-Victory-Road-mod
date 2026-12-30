@@ -1,18 +1,31 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "ocean_buddies"
 music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Cove_Beach_Pitch"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Cove_Beach_Pitch", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Cove_Beach_Pitch",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORIGINAL_03"]
-description = 0
 formation = 0x937CAB03
-kit = "legend_original_03_kit"
+kit = "VR.Kit.Seagull_FC_Away"
 emblem = "VR.Crest.Dolphin"
-tactics = ["VR.Technique.Suction_Vortex", "VR.Technique.Upsy_Daisy", "VR.Technique.Dual_Typhoon"]
-skills = []
+tactics = [
+  "VR.Technique.Suction_Vortex",
+  "VR.Technique.Upsy_Daisy",
+  "VR.Technique.Dual_Typhoon",
+]
 stadium = "VR.Stadium.Cove_Beach_Pitch"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
 captain = "VR.Character.Florent_Shorleigh@Victory_Road"

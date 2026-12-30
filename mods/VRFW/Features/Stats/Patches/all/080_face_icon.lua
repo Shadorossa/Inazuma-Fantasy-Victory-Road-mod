@@ -233,6 +233,17 @@ if VRFW.face_icon == nil then
     end
   end
 
+  -- Hides everything of card instance `idx` of `layer` but its background, its gradient and its portrait.
+  local function hide_parts(layer, idx)
+    for _, m in ipairs(F.CARD.HIDE) do
+      VRFW.host.menu_command(F.MESH_VISIBLE, layer, m, false, idx)
+    end
+    for _, n in ipairs(F.CARD.HIDE_NODES) do
+      VRFW.host.menu_command(F.NODE_VISIBLE, layer, n, false, idx)
+    end
+    VRFW.host.menu_command(F.TEXT_VISIBLE, layer, F.CARD.NAME, false, idx)
+  end
+
   --- VRFW.face_icon.card(layer, idx, who, x, y, size[, opts]): draws a card face at (x, y). Returns as face. Call only from OnInit, Step or another callback.
   function F.card(layer, idx, who, x, y, size, opts)
     local C = F.CARD
@@ -240,13 +251,7 @@ if VRFW.face_icon == nil then
     F.place(layer, idx, x, y, size)
     local mode = (opts and opts.portrait) and "portrait" or "face"
     if F.card_key[k] == nil then
-      for _, m in ipairs(C.HIDE) do
-        VRFW.host.menu_command(F.MESH_VISIBLE, layer, m, false, idx)
-      end
-      for _, n in ipairs(C.HIDE_NODES) do
-        VRFW.host.menu_command(F.NODE_VISIBLE, layer, n, false, idx)
-      end
-      VRFW.host.menu_command(F.TEXT_VISIBLE, layer, C.NAME, false, idx)
+      hide_parts(layer, idx)
     end
     if F.card_key[k] ~= mode then
       for _, m in ipairs(C.FRAME) do

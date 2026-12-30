@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gaffer_Mason"
 tags = ["beast", "wall"]
-
-[edit.base]
-birthday = { month = 11, day = 4 }
-
-[edit.model]
-colours = { hair = "#30303C", face = "#DDA159", iris = "#000000", skin = "#DDA159" }
-
-[edit.param]
+colours = { hair = "#30303C", face = "#DDA159", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 248, technique = 243, pressure = 192, physical = 188, intelligence = 225, agility = 190, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Big_Fan" = 13,
-  "VR.Technique.Double_Cyclone" = 20,
-  "VR.Technique.Stone_Prison" = 30,
-  "VR.Technique.Land_Dragon" = 38,
-}
+[base]
+birthday = { month = 11, day = 4 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Big_Fan" = 13
+"VR.Technique.Double_Cyclone" = 20
+"VR.Technique.Stone_Prison" = 30
+"VR.Technique.Land_Dragon" = 38
+
+[passive]
 name = {
   en = "Great Fan",
   es = "Gran ventilador",

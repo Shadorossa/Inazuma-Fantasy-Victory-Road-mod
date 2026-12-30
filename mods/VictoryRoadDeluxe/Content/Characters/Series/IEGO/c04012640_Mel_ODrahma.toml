@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mel_O_Drahma"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#384040", face = "#E4A363", iris = "#ECBC16", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#384040", face = "#E4A363", iris = "#ECBC16" }
 stats = { kick = 180, control = 288, technique = 205, pressure = 181, physical = 178, intelligence = 213, agility = 185, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 2,
-  "VR.Technique.Frosticle" = 20,
-  "VR.Technique.Jumping_Jack" = 30,
-  "VR.Technique.Easy_Breezy_Kid" = 30,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 2
+"VR.Technique.Frosticle" = 20
+"VR.Technique.Jumping_Jack" = 30
+"VR.Technique.Easy_Breezy_Kid" = 30
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

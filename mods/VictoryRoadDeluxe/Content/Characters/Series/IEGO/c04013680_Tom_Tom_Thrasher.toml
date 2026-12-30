@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tom_Tom_Thrasher"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#A5234B", face = "#FFE7B8", iris = "#57463C", skin = "#FFE7B8" }
-
-[edit.param]
+colours = { hair = "#A5234B", face = "#FFE7B8", iris = "#2C1E1B" }
 growth_pattern = "specialist"
 stats = { kick = 112, control = 188, technique = 184, pressure = 220, physical = 263, intelligence = 220, agility = 196, stamina = 162 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Jumbo_Sandwich" = 22,
-  "VR.Technique.Cyclone_Sprint" = 22,
-  "VR.Technique.Warsaw" = 33,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Jumbo_Sandwich" = 22
+"VR.Technique.Cyclone_Sprint" = 22
+"VR.Technique.Warsaw" = 33
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

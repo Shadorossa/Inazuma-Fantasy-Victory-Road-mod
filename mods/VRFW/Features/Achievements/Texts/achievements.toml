@@ -2,22 +2,26 @@ type = "VRFW.Game.Text"
 # Texts of the achievements screens (docs/framework/achievements.md): the progress line's label of an achievement that
 # declares no `progress` of its own, the rewards' label, the notice of the rewards paid, the day an achievement was
 # earned, the claim of rewards a save scan earned (Accept «Claim», Y «Claim all», the place's «Reward!» mark) and the
-# notice of the achievements earned.
+# notice of the achievements earned; and why a player an achievement gives cannot be signed from the album yet.
 
 table = "menu_text"
 
 [[add]]
 id = "vrfw_achievement_progress"
+text = "VRFW.Common.Progress"
+
+[[add]]
+id = "vrfw_achievement_game_goal"
 text = {
-  en = "Progress",
-  es = "Progreso",
-  fr = "Progression",
-  de = "Fortschritt",
-  it = "Progresso",
-  pt = "Progresso",
-  ja = "進行度",
-  zh_hans = "进度",
-  zh_hant = "進度",
+  en = "Reach {1}.",
+  es = "Llega a {1}.",
+  fr = "Atteignez {1}.",
+  de = "Erreiche {1}.",
+  it = "Raggiungi {1}.",
+  pt = "Chegue a {1}.",
+  ja = "{1}に到達する。",
+  zh_hans = "达到{1}。",
+  zh_hant = "達到{1}。",
 }
 
 [[add]]
@@ -62,48 +66,6 @@ text = {
   zh_hant = "已領取成就獎勵：{1}",
 }
 
-[[add]]
-id = "vrfw_achievement_claim"
-text = {
-  en = "Claim",
-  es = "Reclamar",
-  fr = "Réclamer",
-  de = "Abholen",
-  it = "Riscuoti",
-  pt = "Resgatar",
-  ja = "受け取る",
-  zh_hans = "领取",
-  zh_hant = "領取",
-}
-
-[[add]]
-id = "vrfw_achievement_claim_all"
-text = {
-  en = "Claim all",
-  es = "Reclamar todo",
-  fr = "Tout réclamer",
-  de = "Alle abholen",
-  it = "Riscuoti tutto",
-  pt = "Resgatar tudo",
-  ja = "すべて受け取る",
-  zh_hans = "全部领取",
-  zh_hant = "全部領取",
-}
-
-[[add]]
-id = "vrfw_achievement_claimable"
-text = {
-  en = "Reward!",
-  es = "¡Recompensa!",
-  fr = "Récompense !",
-  de = "Belohnung!",
-  it = "Ricompensa!",
-  pt = "Recompensa!",
-  ja = "報酬あり！",
-  zh_hans = "有奖励！",
-  zh_hant = "有獎勵！",
-}
-
 # The notice of the achievements earned since the last one (achievements.md §2c): one by name, or how many.
 [[add]]
 id = "vrfw_achievement_earned_one"
@@ -131,4 +93,48 @@ text = {
   ja = "{1}件の実績を解除しました。",
   zh_hans = "已解锁 {1} 项成就。",
   zh_hant = "已解鎖 {1} 項成就。",
+}
+
+# The album's sentence on a player an achievement gives (achievements.md §2d): {1} = the player, {2} = the achievement.
+[[add]]
+id = "vrfw_achievement_player_locked"
+text = {
+  en = "{1} is the reward of an achievement.\nEarn «{2}» to get them.",
+  es = "{1} es la recompensa de un logro.\nConsigue «{2}» para obtener esta carta.",
+  fr = "{1} est la récompense d'un succès.\nObtiens « {2} » pour débloquer cette carte.",
+  de = "{1} ist die Belohnung eines Erfolgs.\nSchalte „{2}“ frei, um diese Karte zu erhalten.",
+  it = "{1} è la ricompensa di un obiettivo.\nSblocca «{2}» per ottenere questa carta.",
+  pt = "{1} é a recompensa de uma conquista.\nObtenha «{2}» para receber esta carta.",
+  ja = "{1}は実績の報酬です。\n「{2}」を達成すると手に入ります。",
+  zh_hans = "{1}是成就奖励。\n达成「{2}」即可获得。",
+  zh_hant = "{1}是成就獎勵。\n達成「{2}」即可獲得。",
+}
+
+# An achievement whose mode is still to come: in a version with a number ({1}), or with none yet.
+[[add]]
+id = "vrfw_achievement_coming_in"
+text = {
+  en = "Coming in version {1}",
+  es = "Llega en la versión {1}",
+  fr = "Arrive dans la version {1}",
+  de = "Kommt in Version {1}",
+  it = "In arrivo nella versione {1}",
+  pt = "Chega na versão {1}",
+  ja = "バージョン{1}で登場",
+  zh_hans = "将在{1}版本推出",
+  zh_hant = "將在{1}版本推出",
+}
+
+[[add]]
+id = "vrfw_achievement_coming_later"
+text = {
+  en = "Coming in a later update",
+  es = "Llega en una actualización futura",
+  fr = "Arrive dans une prochaine mise à jour",
+  de = "Kommt in einem späteren Update",
+  it = "In arrivo in un prossimo aggiornamento",
+  pt = "Chega em uma atualização futura",
+  ja = "今後のアップデートで登場",
+  zh_hans = "将在后续更新中推出",
+  zh_hant = "將在後續更新中推出",
 }

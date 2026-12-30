@@ -1,21 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Byron_Love@IE1"
 tags = ["captain", "divine", "noble"]
-
-[edit.base]
-birthday = { month = 5, day = 17 }
-
-[edit.model]
-head = "_face/91_VRD/byron_love_ie1_sd/byron_love_ie1_sd.g4md"
-colours = { hair = "#CACB92", face = "#F6D5AA", iris = "#C44000", skin = "#F6D5AA" }
-
-[edit.param]
+colours = { hair = "#CACB92", face = "#F6D5AA", iris = "#C44000" }
 growth_pattern = "specialist"
 growth = "normal"
 
-[edit.passive]
+[base]
+birthday = { month = 5, day = 17 }
+
+[model]
+head = "_face/91_VRD/byron_love_ie1_sd/byron_love_ie1_sd.g4md"
+
+[passive]
 name = {
   en = "Divine Dribble",
   es = "Regate divino",
@@ -30,16 +26,16 @@ name = {
 effects = { shot_power = "+2%", on = "VR.Event.Dribble_Won", stack = "no_limit", until = "VR.Event.Ball_Lost" }
 caps = ["own_total", "own_open"]
 
-[edit.motion]
+[motion]
 menu_pose = "VictoryRoadDeluxe.Pose.Byron_Love_IE1_Sd"
 celebrations = ["VictoryRoadDeluxe.Celebration.Heavenly_Descent"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Heavenly_Descent"
 
-[edit.cards.mf_forest.param]
+[cards.mf_forest.param]
 stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, stamina = 220 }
 growth = "normal"
 
-[edit.cards.mf_forest.skills]
+[cards.mf_forest.skills]
 techniques = {
   "VR.Technique.Heavens_Time" = 1,
   "VR.Technique.God_Knows" = 1,
@@ -47,12 +43,12 @@ techniques = {
   "VR.Technique.The_Ikaros" = 66,
 }
 
-[edit.cards.fw_forest.param]
+[cards.fw_forest.param]
 stats = { kick = 356, control = 252, technique = 246, pressure = 211, physical = 151, intelligence = 235, agility = 166, stamina = 220 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fw_forest.skills]
+[cards.fw_forest.skills]
 techniques = {
   "VR.Technique.Heavens_Time" = 1,
   "VR.Technique.God_Knows" = 1,
@@ -60,7 +56,7 @@ techniques = {
   "VR.Technique.The_Ikaros" = 66,
 }
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Heavens_Time" = 1,
   "VR.Technique.God_Knows" = 1,
@@ -68,5 +64,5 @@ techniques = {
   "VR.Technique.The_Ikaros" = 66,
 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 220 }

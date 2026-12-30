@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bass_Danish"
 tags = ["brain", "mystic"]
-
-[edit.model]
-colours = { hair = "#E3DCB0", face = "#AC8864", iris = "#8BA8B5", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#E3DCB0", face = "#AC8864", iris = "#8BA8B5" }
 growth_pattern = "specialist"
 stats = { kick = 254, control = 239, technique = 258, pressure = 181, physical = 192, intelligence = 223, agility = 224, stamina = 198 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Psi_Arrow" = 14,
-  "VR.Technique.Stealth_Step" = 30,
-  "VR.Technique.Vac_Attack" = 42,
-  "VR.Technique.Ball_Lightning" = 53,
-}
 totem = { "VR.Totem.Vairaas" = 20 }
 
-[edit.passive]
-name = {
-  en = "Final Reserve",
-  es = "Reserva final",
-  fr = "Réserve finale",
-  de = "Letzte Reserve",
-  it = "Riserva finale",
-  pt = "Reserva final",
-  ja = "最後の蓄え",
-  zh_hans = "最后储备",
-  zh_hant = "最後儲備",
-}
+[techniques]
+"VR.Technique.Psi_Arrow" = 14
+"VR.Technique.Stealth_Step" = 30
+"VR.Technique.Vac_Attack" = 42
+"VR.Technique.Ball_Lightning" = 53
+
+[passive]
+name = "Final_Reserve"
 effects = { tension_cost = "-5%", if = { third = "last" }, to = "team" }

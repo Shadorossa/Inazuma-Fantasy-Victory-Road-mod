@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Griz_Munkie"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#6D557A", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#6D557A", face = "#BB8652", iris = "#AAB5B8" }
 stats = { kick = 259, control = 230, technique = 198, pressure = 181, physical = 194, intelligence = 173, agility = 212, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 15,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Warhead" = 37,
-  "VR.Technique.Straight_Counter" = 50,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 15
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Warhead" = 37
+"VR.Technique.Straight_Counter" = 50
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

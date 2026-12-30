@@ -3,11 +3,11 @@
 type = "VRFW.GameProfile"
 
 [file."build.toml"]
-keys = { label = "build name", sha1 = "SHA-1 of nie.exe (lower-case hex)", file_size = "size of nie.exe in bytes", time_date_stamp = "PE TimeDateStamp", size_of_image = "PE SizeOfImage", fit_signatures_percent = "percent of the function / site patterns a running image must hold at their recorded RVA to start", steam_build = "Steam build id (optional)", status = "supported", store_family = "SHA-1 keying the per-build save sidecars (default: sha1)", cpk_scheme = "aes | xor_crc32", lua = "the Lua build", note = "free text" }
+keys = { label = "build name", sha1 = "SHA-1 of nie.exe (lower-case hex)", file_size = "size of nie.exe in bytes", time_date_stamp = "PE TimeDateStamp", size_of_image = "PE SizeOfImage", fit_signatures_percent = "percent of the function / site patterns a running image must hold at their recorded RVA to start", steam_build = "Steam build id (optional)", status = "supported", cpk_scheme = "aes | xor_crc32", lua = "the Lua build", note = "free text" }
 
 [file."functions.toml"]
 entry = "[[function]]"
-keys = { name = "System.Thing", pattern = "IDA pattern, exactly one match in .text", offset = "address = match + offset", rva = "the match RVA on this build (fast path + check)", arguments = "argument types", returns = "return type", steal = "bytes an inline hook moves (whole instructions, no wildcard)", caller_keeps = "volatile registers the function never writes and its callers keep live across it (a detour uses leaf_detour_entry!)", kept_off = "why the pattern has no match on v7.2.1 on purpose (an expected refusal)" }
+keys = { name = "System.Thing", pattern = "IDA pattern, exactly one match in .text", offset = "address = match + offset", rva = "the match RVA on this build (fast path + check)", arguments = "argument types", returns = "return type", steal = "bytes an inline hook moves (whole instructions, no wildcard)", caller_keeps = "volatile registers the function never writes and its callers keep live across it (a detour uses leaf_detour_entry!)", kept_off = "why the pattern has no match on v7.3.1 on purpose (an expected refusal)" }
 
 [file."sites.toml"]
 entry = "[[site]]"
@@ -30,8 +30,8 @@ entry = "[[constant]]"
 keys = { name = "Rules.Thing", sites = "every [[site]] holding the immediate", width = "u8 | u16 | u32 | i8 | i16 | i32", retail = "the game's value", max = "largest value every site can hold" }
 
 [file."capacity.toml"]
-entry = "[[immediate_table]]"
-keys = { name = "System.Thing", width = "u8 | u16 | u32", retail = "the game's value", max = "the largest value the framework writes", at = "the RVA of every immediate on this build (the list is the count lock)" }
+entry = "[[immediate_table]], [[scaled_immediate]], [[scaled_field]]"
+keys = { name = "System.Thing", width = "[[immediate_table]]: u8 | u16 | u32", retail = "the game's value", max = "[[immediate_table]]: the largest value the framework writes", base = "[[scaled_immediate]]: the value at the game's own capacity", per_card = "[[scaled_immediate]]: what one character more adds", from = "[[scaled_immediate]]: value (default) | tail | bank_cap: what base counts from", at = "the RVA of every immediate on this build (the list is the count lock)", field = "[[scaled_field]]: the profile name whose value moves with the capacity" }
 
 [file."vtables.toml"]
 entry = "[vtable.<Class>]"
@@ -43,7 +43,7 @@ keys = { name = "<stem>.<function>[.<What>] ([[command]]: CMND_*)", stem = "the 
 
 [file."addresses.toml"]
 entry = "[code], [global], [copies]"
-keys = { type = "VRFW.Addresses", build = "v7.2.1", code = "name = match RVA of a code signature", global = "name = RVA of a global variable", copies = "name = [the match RVA of every identical copy]" }
+keys = { type = "VRFW.Addresses", build = "v7.3.1", code = "name = match RVA of a code signature", global = "name = RVA of a global variable", copies = "name = [the match RVA of every identical copy]" }
 
 [file."assets.toml"]
 entry = "[[asset]]"

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Galiaf_Satonga"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#E3E46C", face = "#C0DBD2", iris = "#BE578C", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#E3E46C", face = "#C0DBD2", iris = "#BE578C", zones = { hair = "c06035470_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 267, control = 221, technique = 261, pressure = 201, physical = 217, intelligence = 219, agility = 153, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Accelerator_Gears" = 5,
-  "VR.Technique.Menacing_Glare" = 22,
-  "VR.Technique.Willy_Willy" = 33,
-  "VR.Technique.Major_Miner" = 52,
-}
+[techniques]
+"VR.Technique.Accelerator_Gears" = 5
+"VR.Technique.Menacing_Glare" = 22
+"VR.Technique.Willy_Willy" = 33
+"VR.Technique.Major_Miner" = 52
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

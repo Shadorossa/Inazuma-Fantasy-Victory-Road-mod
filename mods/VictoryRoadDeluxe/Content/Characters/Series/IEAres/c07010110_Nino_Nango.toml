@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nino_Nango"
 tags = ["trickster", "brain"]
-
-[edit.base]
-birthday = { month = 12, day = 4 }
-
-[edit.model]
-colours = { hair = "#4E4E4E", face = "#F6C99F", iris = "#363636", skin = "#F5C99F" }
-
-[edit.param]
+colours = { hair = "#BFC2B7", face = "#F6C99F", iris = "#363636", skin = "#F5C99F" }
 stats = { kick = 224, control = 255, technique = 284, pressure = 212, physical = 173, intelligence = 262, agility = 186, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gravity_Cage" = 13,
-  "VR.Technique.Ninja_Toad" = 20,
-  "VR.Technique.Illusory_Ball" = 30,
-  "VR.Technique.Afterimage" = 38,
-}
+[base]
+birthday = { month = 12, day = 4 }
 
-[edit.passive]
-name = {
-  en = "Trench",
-  es = "Trinchera",
-  fr = "Tranchée",
-  de = "Schützengraben",
-  it = "Trincea",
-  pt = "Trincheira",
-  ja = "塹壕",
-  zh_hans = "战壕",
-  zh_hant = "戰壕",
-}
+[techniques]
+"VR.Technique.Gravity_Cage" = 13
+"VR.Technique.Ninja_Toad" = 20
+"VR.Technique.Illusory_Ball" = 30
+"VR.Technique.Afterimage" = 38
+
+[passive]
+name = "Trench"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

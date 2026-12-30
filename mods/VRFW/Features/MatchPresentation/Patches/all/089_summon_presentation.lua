@@ -27,16 +27,11 @@ if VRFW.summon_presentation == nil then
     return KEY .. "rarity_" .. index
   end
 
-  local function clear_u32(name)
-    VRFW.param.clear(name .. "_hi")
-    VRFW.param.clear(name .. "_lo")
-  end
-
   local function clear_request(count)
     VRFW.param.clear(KEY_COUNT)
     VRFW.param.clear(KEY_TAKES_INPUT)
     for index = 0, count - 1 do
-      clear_u32(card_key(index))
+      VRFW.param.clear_u32(card_key(index))
       VRFW.param.clear(rarity_key(index))
     end
   end

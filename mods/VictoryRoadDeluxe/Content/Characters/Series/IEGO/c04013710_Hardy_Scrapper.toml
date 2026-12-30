@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hardy_Scrapper"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#D0C89F", face = "#C9956B", iris = "#185576", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#D0C89F", face = "#C9956B", iris = "#185576" }
 stats = { kick = 275, control = 258, technique = 223, pressure = 205, physical = 189, intelligence = 217, agility = 177, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heel_Kick" = 15,
-  "VR.Technique.Meteor_Blade" = 17,
-  "VR.Technique.Flurry_Dash" = 46,
-  "VR.Technique.Atomic_Flare" = 50,
-}
+[techniques]
+"VR.Technique.Heel_Kick" = 15
+"VR.Technique.Meteor_Blade" = 17
+"VR.Technique.Flurry_Dash" = 46
+"VR.Technique.Atomic_Flare" = 50
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

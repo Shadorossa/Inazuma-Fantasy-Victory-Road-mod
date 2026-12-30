@@ -844,7 +844,23 @@ function VRFW.top_bar_ui.install(S)
     if TB.menu ~= nil then funcLuaMenuCommand(C.MENU_ACTIVE, TB.menu, true) end
   end
 
+  -- The root menu the shortcut is pressed in (crc32): this menu when it is the scene's root, else the root of a shortcut
+  -- that is up under it; a menu that stands for another one names it (VRFW.top_bar.origin). nil = none known.
+  local function Origin()
+    if TB.origin ~= nil then return TB.origin() end
+    if VRFW.host.menu_command(VRFW.commands.IS_SCENE_ROOT) == true then return VRFW.ids.unsigned(TB.menu) end
+    for _, e in ipairs(TB.entries) do
+      for _, it in ipairs(e.items or {e}) do
+        local root = it.direct ~= nil and (it.direct.vs and it.menus[1] or it.direct.menu) or 0
+        if root ~= nil and root ~= 0 and funcLuaMenuCommand(C.EXISTS, root) == true then return VRFW.ids.unsigned(root) end
+      end
+    end
+    return nil
+  end
+
   local function GoCo(e, path)
+    local from = Origin()
+    VRFW.param.clear_u32(TB.FROM)
     P(K.BUSY, 1)
     funcLuaCommand(C.SE, C.SE_GO)
     funcLuaMenuCommand(C.MENU_ACTIVE, TB.menu, false)
@@ -881,11 +897,12 @@ function VRFW.top_bar_ui.install(S)
     -- a mode entered here (a mode's own screen) ends before the reset, so the next mode can be entered
     local mode = VRFW.mode ~= nil and VRFW.mode.drop ~= nil and VRFW.mode.drop() or nil
     if mode ~= nil then Log("mode", mode, "ended by the shortcut") end
+    if mode == nil and from ~= nil then VRFW.param.set_u32(TB.FROM, from) end
     if path == "direct" then
       ResetDirect(e, item)
       return
     end
-    ResetToTitle(true)
+    ResetToTitle(not TB.unsaved_exit)
   end
 
   -- the screen's own action: refused only while a message window, a fade or a shortcut is up (it stays on the screen)
@@ -927,14 +944,6 @@ function VRFW.top_bar_ui.install(S)
     -- the navigation ends here on every path (served in place, a lua entry, a shortcut): every guard gives its menu back
     VRFW.top_bar.guard.beat(false)
     TB.sel = nil
-    local here = rawget(VRFW, "top_bar_here")
-    if type(here) == "table" and type(here[e.key]) == "function" then
-      local okh, done = pcall(here[e.key], e, TB.name)
-      if okh and done == true then
-        Log("go", e.key, "served here by", tostring(TB.name))
-        return
-      end
-    end
     if e.kind == "lua" then
       local f = HostFn(e.value)
       if type(f) == "function" then pcall(f, e) end
@@ -947,7 +956,7 @@ function VRFW.top_bar_ui.install(S)
       elseif select(2, SessionOpen()) then
         path = "session"
       end
-    elseif e.direct ~= nil and e.kind == "title" and TB.DIRECT == true then
+    elseif e.direct ~= nil and e.kind == "title" and TB.DIRECT == true and not TB.unsaved_exit then
       path = "direct"
     end
     --- Internal: index of the selected drop-down row, or nil.
@@ -1096,7 +1105,7 @@ function VRFW.top_bar_ui.install(S)
     end
     local E = Edges()
     local mx, my, moved = TB.px, TB.py, false
-    if TB.px == nil or Fresh() then mx, my = funcLuaMenuCommand(C.POINTER) end
+    if TB.px == nil or Fresh() then mx, my = VRFW.screen_space.pointer("center", 1, "top") end
     if type(mx) == "number" and type(my) == "number" and (TB.px == nil or Fresh()) then
       moved = funcLuaMenuCommand(C.MOVED) == true
       if not moved and TB.px ~= nil and (math.abs(mx - TB.px) > 1 or math.abs(my - TB.py) > 1) then

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "fire_dragon"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Saints_Way_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-tactics = ["VR.Technique.Perfect_Zone_Press", "VR.Technique.Flame_Fortress", "VR.Technique.Virtuoso_Vulcano"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium_2", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Perfect_Zone_Press",
+  "VR.Technique.Flame_Fortress",
+  "VR.Technique.Virtuoso_Vulcano",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_06",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Saints_Way_Stadium_2",
+      image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx",
+      image_name = "ev_bb_s17g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Fire_Dragon"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "go3_0200_kit"
+kit = "VR.Kit.Fire_Dragon_Go_3"
 emblem = "VR.Crest.Fire_Dragon_Go_3"
-skills = []
 stadium = "VR.Stadium.Saints_Way_Stadium_2"
 captain = "VR.Character.Jun_Yeong_Lee"
 members = [

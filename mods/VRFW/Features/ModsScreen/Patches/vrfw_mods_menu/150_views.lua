@@ -12,7 +12,7 @@ local StartCo, Str, T, Text, Txt, Width = Screen.start_co, Screen.str, Screen.T,
 local L, Wrap, cnt, ui = Screen.L, Screen.wrap, Screen.cnt, Screen.ui
 
 local X, W = L.LIST.ROW_X, L.LIST.ROW_W
-local V = {LINE_H = 25, ITEM_H = 58, TAG_W = 160, LOGO_GAP = 18, PAD = 26, MAX_LINES = 400}
+local V = {LINE_H = 25, ITEM_H = 58, TAG_W = 160, MAX_LINES = 400}
 
 local function Col(role)
   return CE.colour(role)
@@ -317,37 +317,10 @@ function VIEWS.who(view)
   return rows, places > 0 and (id .. "  ·  " .. T("who_no_winner")) or T("who_nobody", id)
 end
 
--- adds NVIDIA's attribution, when this build carries DLSS: a white plate with only the logo and the licence's lines
--- (NVIDIA RTX SDKs licence §7.1(b), §7.3(b); docs/framework/upscaler.md «Attribution»)
-local function AddAttribution(rows)
-  local a = CE.attribution()
-  if a == nil then
-    return
-  end
-  local lines = {}
-  for _, s in ipairs({a.uses, a.marks}) do
-    for _, line in ipairs(Wrap(Literal(s), Screen.room(W - 2 * V.PAD, L.TEXT, true), 3)) do
-      lines[#lines + 1] = line
-    end
-  end
-  local logo = (a.path ~= "" and a.h > 0) and a.h + V.LOGO_GAP or 0
-  local h = 2 * V.PAD + logo + #lines * 38
-  rows[#rows + 1] = {h = h, plate = false, draw = function(y)
-    Quad("Q2", SP("flat"), X, y, W, h)
-    if logo > 0 then
-      Quad("Q1", Crc(a.sprite), X + (W - a.w) / 2, y + V.PAD, a.w, a.h, nil, 1, CE.texture(a.path))
-    end
-    for i, line in ipairs(lines) do
-      Txt("TC", line, X + W / 2, y + V.PAD + logo + (i - 0.5) * 38, L.TEXT, 0x202020)
-    end
-  end}
-end
-
 function VIEWS.about()
   local rows, base = {}, Screen.base_mod()
   AddHead(rows, base ~= nil and Literal(INFO.name(base)) or Screen.BASE, base ~= nil and base.version ~= "" and ("v" .. Literal(base.version)) or "")
   AddText(rows, T("about_desc"))
-  AddAttribution(rows)
   return rows
 end
 
@@ -385,7 +358,6 @@ function VIEWS.credits()
       AddItem(rows, Literal(n.name), Literal(n.owner) .. " · " .. n.licence)
     end
   end
-  AddAttribution(rows)
   return rows
 end
 

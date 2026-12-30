@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dri_Lightning"
 tags = ["speedster", "wall"]
-
-[edit.model]
-colours = { hair = "#D1DBD9", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#FFB416", face = "#FFE1B1", iris = "#BE423A" }
 growth_pattern = "specialist"
 stats = { kick = 104, control = 231, technique = 171, pressure = 266, physical = 284, intelligence = 347, agility = 171, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystifying_Mist" = 17,
-  "VR.Technique.Spinning_Cut" = 32,
-  "VR.Technique.Electric_Impedance" = 46,
-  "VR.Technique.Plasma_Cut" = 55,
-}
+[techniques]
+"VR.Technique.Mystifying_Mist" = 17
+"VR.Technique.Spinning_Cut" = 32
+"VR.Technique.Electric_Impedance" = 46
+"VR.Technique.Plasma_Cut" = 55
 
-[edit.passive]
-name = {
-  en = "Swift Relay",
-  es = "Relevo veloz",
-  fr = "Relais rapide",
-  de = "Schneller Wechsel",
-  it = "Staffetta veloce",
-  pt = "Revezamento veloz",
-  ja = "素早い中継",
-  zh_hans = "快速接力",
-  zh_hant = "快速接力",
-}
+[passive]
+name = "Swift_Relay"
 effects = { move_speed = "+3%", on = { event = "VR.Event.Sprint", by = "speedster" }, stack = { max = 3, seconds = 20 } }

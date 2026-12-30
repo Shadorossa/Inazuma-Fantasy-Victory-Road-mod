@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Leila_Sway"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#343B55", face = "#E4A363", iris = "#3897B3", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#343B55", face = "#E4A363", iris = "#3897B3" }
 stats = { kick = 151, control = 201, technique = 178, pressure = 215, physical = 275, intelligence = 255, agility = 219, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 1,
-  "VR.Technique.Fire_Drill" = 13,
-  "VR.Technique.Slice_And_Dice" = 18,
-  "VR.Technique.Pincer_Pinch" = 44,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 1
+"VR.Technique.Fire_Drill" = 13
+"VR.Technique.Slice_And_Dice" = 18
+"VR.Technique.Pincer_Pinch" = 44
 
-[edit.passive]
-name = {
-  en = "Safe Hands II",
-  es = "Manos seguras II",
-  fr = "Mains sûres II",
-  de = "Sichere Hände II",
-  it = "Mani sicure II",
-  pt = "Mãos seguras II",
-  ja = "確かな手 II",
-  zh_hans = "稳妥之手 II",
-  zh_hant = "穩妥之手 II",
-}
+[passive]
+name = "Safe_Hands_Ii"
 effects = { catch_power = "+2%", to = "team" }

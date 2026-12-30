@@ -1,6 +1,7 @@
 -- lua_patch.scope: lazy
 -- VRFW.album: the player album's actions (docs/framework/album.md). A mod's album screen asks VRFW.album.action for
--- what A / X / Start do on a row; mods add actions to the list VRFW.album_actions and album prices to VRFW.album_prices;
+-- what A / X / Start do on a row; mods add actions to the list VRFW.album_actions, album prices to VRFW.album_prices and
+-- the players nobody can sign yet to VRFW.album_locks;
 -- VRFW.album.recruit_action builds the usual action: a row's player signed for a price, the marked rows together.
 if VRFW.album == nil then
   local Album = {}
@@ -53,6 +54,17 @@ if VRFW.album == nil then
     return nil
   end
 
+  --- VRFW.album.locked(card, name): the sentence that says why the player of `card`, called `name`, cannot be signed from
+  --- the album yet: the first answer of VRFW.album_locks; nil when he can. An entry that fails locks nobody and is logged.
+  function Album.locked(card, name)
+    for _, source in ipairs(VRFW.album_locks or {}) do
+      local ok, why = pcall(source, card, tostring(name or ""))
+      if ok and type(why) == "string" then return why end
+      if not ok then VRFW.recruit.log("an album lock entry failed", tostring(why)) end
+    end
+    return nil
+  end
+
   --- VRFW.album.present(players, page, signed): the summon welcome of the cards an album action signed ({card, rarity}
   --- list) inside the album page's hooks `page` (before_presentation / after_presentation); `signed` = the cards signed
   --- from the marks, when there were marks. Call: in an album action's Run / RunMany.
@@ -101,9 +113,10 @@ if VRFW.album == nil then
       return spec.one_card_per_player == nil or spec.one_card_per_player() == true
     end
 
-    -- True when the row's player can be signed, or false, why ("owned", "bank_full").
+    -- True when the row's player can be signed, or false, why ("owned", "locked", "bank_full").
     local function can_sign(row, rarity)
       if one_card() and (row.owned == true or VRFW.recruit.owned(row.param) > 0) then return false, "owned" end
+      if Album.locked(row.param) ~= nil then return false, "locked" end
       return VRFW.recruit.can_sign(row.param, rarity)
     end
 
@@ -117,11 +130,11 @@ if VRFW.album == nil then
       return VRFW.recruit ~= nil and spec.on() == true
     end
 
-    -- The price at the right edge of each row the club does not have, one price question per page.
+    -- The price at the right edge of each row the club does not have and can sign, one price question per page.
     function action.RowExtras(rows)
       local priced, row_of = {}, {}
       for k, row in ipairs(rows) do
-        if row.owned ~= true and signable_row(row) then
+        if row.owned ~= true and signable_row(row) and Album.locked(row.param) == nil then
           priced[#priced + 1] = row
           row_of[#priced] = k
         end
@@ -147,7 +160,7 @@ if VRFW.album == nil then
       local can, why = can_sign(row, rarity)
       if not can then
         R.log(label .. " refused", row.param, rarity, tostring(why))
-        VRFW.question.notice(say(why == "owned" and T.owned or T.full, name))
+        VRFW.question.notice(why == "locked" and Album.locked(row.param, name) or say(why == "owned" and T.owned or T.full, name))
         return false
       end
       local level = join_level()

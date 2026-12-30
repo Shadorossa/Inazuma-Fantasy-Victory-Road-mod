@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Batal_Majid"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#5F4747", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#5F4747", face = "#E4A363", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 197, control = 207, technique = 177, pressure = 225, physical = 258, intelligence = 285, agility = 194, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Blast" = 1,
-  "VR.Technique.Desert_Drift" = 19,
-  "VR.Technique.Slice_And_Dice" = 29,
-  "VR.Technique.Body_Shield" = 38,
-}
+[techniques]
+"VR.Technique.Desert_Blast" = 1
+"VR.Technique.Desert_Drift" = 19
+"VR.Technique.Slice_And_Dice" = 29
+"VR.Technique.Body_Shield" = 38
 
-[edit.passive]
-name = {
-  en = "Fighting Spirit",
-  es = "Espíritu de lucha",
-  fr = "Esprit combatif",
-  de = "Kampfgeist",
-  it = "Spirito combattivo",
-  pt = "Espírito de luta",
-  ja = "闘志",
-  zh_hans = "斗志",
-  zh_hant = "鬥志",
-}
+[passive]
+name = "Fighting_Spirit"
 effects = { agility = "+2%", if = { score = "losing" }, to = "team" }

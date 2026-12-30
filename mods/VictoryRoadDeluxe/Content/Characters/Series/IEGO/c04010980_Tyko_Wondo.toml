@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tyko_Wondo"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#F8CD76", face = "#C9956B", iris = "#519B9A", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#F8CD76", face = "#C9956B", iris = "#519B9A" }
 stats = { kick = 225, control = 212, technique = 284, pressure = 139, physical = 180, intelligence = 136, agility = 213, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 15,
-  "VR.Technique.God_Hand" = 18,
-  "VR.Technique.Whip_Crack" = 19,
-  "VR.Technique.Shot_Stopper" = 39,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 15
+"VR.Technique.God_Hand" = 18
+"VR.Technique.Whip_Crack" = 19
+"VR.Technique.Shot_Stopper" = 39
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

@@ -1,8 +1,7 @@
 type = "VRFW.Achievement"
 # Every Chronicle board match won in the Deluxe battle (difficulty row 10, the Chronicle folders (`<kind>/Chronicle/`) options.toml HeroicaPlus)
 # with rank S or better (the route ranks of [defaults.match_rank]); the ranked win signal VRFW.match_rank, and the best
-# rank the save keeps per board row (source chronicle_board) for the wins from before this achievement. Its reward
-# (owner 2026-11-23): Byron Love's «Momento» card (Features/Rarities/MomentCards/byron_love_chaos_break.toml), signed once.
+# rank the save keeps per board row (source chronicle_board) for the wins from before this achievement.
 
 order = 4
 title = {
@@ -17,15 +16,15 @@ title = {
   zh_hant = "豪華完美",
 }
 description = {
-  en = "Win every match of the Chronicle board in the Deluxe Battle with rank S or better.",
-  es = "Gana todos los partidos del tablero de la Crónica en la Batalla deluxe con rango S o superior.",
-  fr = "Gagne tous les matchs du plateau de la Chronique en Bataille deluxe avec le rang S ou mieux.",
-  de = "Gewinne jedes Spiel des Chronik-Bretts im Deluxe-Kampf mit Rang S oder besser.",
-  it = "Vinci ogni partita del tabellone delle Cronache nella Battaglia deluxe con grado S o superiore.",
-  pt = "Vença todos os jogos do tabuleiro da Crônica na Batalha deluxe com nível S ou superior.",
-  ja = "クロニクルボードのすべての試合に、デラックスバトルでSランク以上で勝利する。",
-  zh_hans = "在豪华对战中以S级或更高评级赢得编年史棋盘上的所有比赛。",
-  zh_hant = "在豪華對戰中以S級或更高評級贏得編年史棋盤上的所有比賽。",
+  en = "Win {1} different matches of the Chronicle board in the Deluxe Battle with rank S or better.",
+  es = "Gana {1} partidos distintos del tablero de la Crónica en la Batalla deluxe con rango S o superior.",
+  fr = "Gagne {1} matchs différents du plateau de la Chronique en Bataille deluxe avec le rang S ou mieux.",
+  de = "Gewinne {1} verschiedene Spiele des Chronik-Bretts im Deluxe-Kampf mit Rang S oder besser.",
+  it = "Vinci {1} partite diverse del tabellone delle Cronache nella Battaglia deluxe con grado S o superiore.",
+  pt = "Vença {1} jogos diferentes do tabuleiro da Crônica na Batalha deluxe com nível S ou superior.",
+  ja = "クロニクルボードの試合{1}種類に、デラックスバトルでSランク以上で勝利する。",
+  zh_hans = "在豪华对战中以S级或更高评级赢得编年史棋盘上{1}场不同的比赛。",
+  zh_hant = "在豪華對戰中以S級或更高評級贏得編年史棋盤上{1}場不同的比賽。",
 }
 progress = {
   en = "Matches at rank S",
@@ -39,7 +38,6 @@ progress = {
   zh_hant = "S級比賽",
 }
 figure = "VictoryRoadDeluxe.Figure.Byron_Love_Handsome_2"
-grade = "SSS"
 on = "VR.Event.Match_Rank"
 outcome = "win"
 match_difficulties = [10]
@@ -48,4 +46,15 @@ games = ["^fbtl_cro%d+_%d+_%d+$"]
 games_group = "^(fbtl_cro%d+_%d+)_"
 games_exclude = ["^fbtl_cro09_070_", "^fbtl_cro09_080_"]  # retail games no board piece plays
 source = "chronicle_board"
-reward_cards = { c01001900_moment_card = 1 }                   # Byron Love (Momento, Chaos Break), at level 1
+
+[[levels]]
+percent = 25
+grade = "A"
+
+[[levels]]
+percent = 60
+grade = "S"
+
+[[levels]]
+percent = 100
+grade = "SSS"

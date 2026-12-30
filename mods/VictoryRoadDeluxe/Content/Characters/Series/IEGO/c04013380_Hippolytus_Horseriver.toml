@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hippolytus_Horseriver"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#5D7594", face = "#BB8652", iris = "", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#5D7594", face = "#BB8652" }
 stats = { kick = 182, control = 212, technique = 185, pressure = 198, physical = 228, intelligence = 188, agility = 225, stamina = 138 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wild_Dunk" = 12,
-  "VR.Technique.Somersault_Stamp" = 13,
-  "VR.Technique.Gigant_Wall" = 24,
-  "VR.Technique.Crescent_Cross" = 59,
-}
+[techniques]
+"VR.Technique.Wild_Dunk" = 12
+"VR.Technique.Somersault_Stamp" = 13
+"VR.Technique.Gigant_Wall" = 24
+"VR.Technique.Crescent_Cross" = 59
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

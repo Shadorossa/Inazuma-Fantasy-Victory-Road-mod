@@ -368,7 +368,7 @@ local function FMT_CapSpec()
     if type(h) == "table" and type(h.cap) == "function" then
       local ok, c = pcall(h.cap)
       if ok and type(c) == "table" and type(c.offset) == "number" then
-        spec.cap_offset, spec.cap_width = c.offset, c.width
+        spec.cap_offset, spec.cap_width, spec.cap_dy = c.offset, c.width, c.dy
         break
       end
     end

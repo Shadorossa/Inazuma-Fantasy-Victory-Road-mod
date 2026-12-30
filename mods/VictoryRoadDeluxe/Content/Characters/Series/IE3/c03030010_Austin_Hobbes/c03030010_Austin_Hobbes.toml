@@ -1,21 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Austin_Hobbes@IE3"
 tags = ["striker", "rookie"]
+colours = { hair = "#4C5961", face = "#ECB67E", iris = "#163D3C" }
 
-[edit.model]
-colours = { hair = "#4C5961", face = "#ECB67E", iris = "#163D3C", skin = "#ECB67E" }
+[techniques]
+"VR.Technique.Double_Touch" = 1
+"VR.Technique.Tiger_Drive" = 1
+"VR.Technique.Tiger_Storm" = 30
+"VR.Technique.Gladius_Arch" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 1,
-  "VR.Technique.Tiger_Drive" = 1,
-  "VR.Technique.Tiger_Storm" = 30,
-  "VR.Technique.Gladius_Arch" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Storm Tiger",
   es = "Tigre de la tormenta",
@@ -30,8 +24,8 @@ name = {
 element = "fire"
 effects = { technique_power = "+10%", if = { technique = "VR.Technique.Tiger_Storm" }, to = "team" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 292, control = 252, technique = 230, pressure = 190, physical = 146, intelligence = 212, agility = 203, stamina = 200 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 200 }

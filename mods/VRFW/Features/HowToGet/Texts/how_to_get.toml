@@ -1,0 +1,666 @@
+type = "VRFW.Game.Text"
+
+table = "menu_text"
+
+# The window «How to get it» (Menus/how_to_get, docs/framework/how-to-get.md).
+
+# the title of the window
+[[add]]
+id = "vrfw_how_to_get_title"
+text = {
+  en = "How to get it",
+  es = "Cómo conseguirlo",
+  fr = "Comment l'obtenir",
+  de = "So bekommst du es",
+  it = "Come ottenerlo",
+  pt = "Como conseguir",
+  ja = "入手方法",
+  zh_hans = "获取方法",
+  zh_hant = "獲取方法",
+}
+
+# under the name of the item
+[[add]]
+id = "vrfw_how_to_get_missing"
+text = {
+  en = "Not obtained yet",
+  es = "Sin conseguir",
+  fr = "Pas encore obtenu",
+  de = "Noch nicht erhalten",
+  it = "Non ancora ottenuto",
+  pt = "Ainda não obtido",
+  ja = "未入手",
+  zh_hans = "尚未获得",
+  zh_hant = "尚未獲得",
+}
+
+# over the list
+[[add]]
+id = "vrfw_how_to_get_ways"
+text = {
+  en = "Ways to get it",
+  es = "Formas de conseguirlo",
+  fr = "Façons de l'obtenir",
+  de = "Wege dorthin",
+  it = "Modi per ottenerlo",
+  pt = "Formas de conseguir",
+  ja = "入手できる場所",
+  zh_hans = "获取途径",
+  zh_hant = "獲取途徑",
+}
+
+# the footer key that chooses another way
+[[add]]
+id = "vrfw_how_to_get_other"
+text = {
+  en = "Another way",
+  es = "Otra forma de conseguirlo",
+  fr = "Autre façon",
+  de = "Anderer Weg",
+  it = "Altro modo",
+  pt = "Outra forma",
+  ja = "別の入手方法",
+  zh_hans = "其他途径",
+  zh_hant = "其他途徑",
+}
+
+# no way is known
+[[add]]
+id = "vrfw_how_to_get_unknown"
+text = {
+  en = "It is not known how to get it: no match, shop or achievement of the game or of your mods gives it.",
+  es = "No se sabe cómo conseguirlo: no lo da ningún partido, tienda ni logro del juego o de tus mods.",
+  fr = "On ne sait pas comment l'obtenir : aucun match, magasin ou succès du jeu ou de tes mods ne le donne.",
+  de = "Unbekannt: Kein Spiel, Laden oder Erfolg des Spiels oder deiner Mods gibt es her.",
+  it = "Non si sa come ottenerlo: nessuna partita, negozio o obiettivo del gioco o delle tue mod lo dà.",
+  pt = "Não se sabe como conseguir: nenhuma partida, loja ou conquista do jogo ou dos seus mods dá este item.",
+  ja = "入手方法は不明です。ゲームやMODの試合・ショップ・実績では手に入りません。",
+  zh_hans = "获取方法未知：游戏和模组中没有比赛、商店或成就会给予它。",
+  zh_hant = "獲取方法未知：遊戲和模組中沒有比賽、商店或成就會給予它。",
+}
+
+# the kinds of way: a Chronicle match
+[[add]]
+id = "vrfw_how_to_get_chronicle"
+text = "VRFW.Common.ChronicleMode"
+
+# a Taisen Route tile
+[[add]]
+id = "vrfw_how_to_get_chain"
+text = {
+  en = "Taisen Route",
+  es = "Cadena de partidos",
+  fr = "Chaîne de matchs",
+  de = "Spielkette",
+  it = "Catena di partite",
+  pt = "Cadeia de partidas",
+  ja = "対戦ルート",
+  zh_hans = "对战路线",
+  zh_hant = "對戰路線",
+}
+
+# a shop
+[[add]]
+id = "vrfw_how_to_get_shop"
+text = {
+  en = "Shop",
+  es = "Tienda",
+  fr = "Magasin",
+  de = "Laden",
+  it = "Negozio",
+  pt = "Loja",
+  ja = "ショップ",
+  zh_hans = "商店",
+  zh_hant = "商店",
+}
+
+# an achievement
+[[add]]
+id = "vrfw_how_to_get_achievement"
+text = {
+  en = "Achievement",
+  es = "Logro",
+  fr = "Succès",
+  de = "Erfolg",
+  it = "Obiettivo",
+  pt = "Conquista",
+  ja = "実績",
+  zh_hans = "成就",
+  zh_hant = "成就",
+}
+
+# a prize of an online tournament
+[[add]]
+id = "vrfw_how_to_get_tournament"
+text = {
+  en = "Online tournament",
+  es = "Torneo en línea",
+  fr = "Tournoi en ligne",
+  de = "Online-Turnier",
+  it = "Torneo online",
+  pt = "Torneio online",
+  ja = "オンライン大会",
+  zh_hans = "在线锦标赛",
+  zh_hant = "線上錦標賽",
+}
+
+# a way added by a mod that does not name its kind
+[[add]]
+id = "vrfw_how_to_get_mod"
+text = {
+  en = "Mod",
+  es = "Mod",
+  fr = "Mod",
+  de = "Mod",
+  it = "Mod",
+  pt = "Mod",
+  ja = "MOD",
+  zh_hans = "模组",
+  zh_hant = "模組",
+}
+
+# the name of a chest tile
+[[add]]
+id = "vrfw_how_to_get_chest"
+text = "VRFW.Common.Chest"
+
+# the names of the details
+[[add]]
+id = "vrfw_how_to_get_saga"
+text = {
+  en = "Season",
+  es = "Temporada",
+  fr = "Saison",
+  de = "Staffel",
+  it = "Stagione",
+  pt = "Temporada",
+  ja = "シリーズ",
+  zh_hans = "系列",
+  zh_hant = "系列",
+}
+
+[[add]]
+id = "vrfw_how_to_get_match"
+text = {
+  en = "Match",
+  es = "Partido",
+  fr = "Match",
+  de = "Spiel",
+  it = "Partita",
+  pt = "Partida",
+  ja = "試合",
+  zh_hans = "比赛",
+  zh_hant = "比賽",
+}
+
+# {1} = its number, {2} = how many there are
+[[add]]
+id = "vrfw_how_to_get_match_of"
+text = {
+  en = "{1} of {2}",
+  es = "{1} de {2}",
+  fr = "{1} sur {2}",
+  de = "{1} von {2}",
+  it = "{1} di {2}",
+  pt = "{1} de {2}",
+  ja = "{1} / {2}",
+  zh_hans = "{1} / {2}",
+  zh_hant = "{1} / {2}",
+}
+
+[[add]]
+id = "vrfw_how_to_get_rival"
+text = {
+  en = "Rival",
+  es = "Rival",
+  fr = "Adversaire",
+  de = "Gegner",
+  it = "Rivale",
+  pt = "Rival",
+  ja = "相手",
+  zh_hans = "对手",
+  zh_hant = "對手",
+}
+
+# {1} = the rival, {2} = its level
+[[add]]
+id = "vrfw_how_to_get_rival_level"
+text = {
+  en = "{1} · Lv. {2}",
+  es = "{1} · Nv. {2}",
+  fr = "{1} · Niv. {2}",
+  de = "{1} · Lv. {2}",
+  it = "{1} · Liv. {2}",
+  pt = "{1} · Nv. {2}",
+  ja = "{1} · Lv.{2}",
+  zh_hans = "{1} · 等级{2}",
+  zh_hant = "{1} · 等級{2}",
+}
+
+[[add]]
+id = "vrfw_how_to_get_price"
+text = {
+  en = "Price",
+  es = "Precio",
+  fr = "Prix",
+  de = "Preis",
+  it = "Prezzo",
+  pt = "Preço",
+  ja = "価格",
+  zh_hans = "价格",
+  zh_hant = "價格",
+}
+
+# {1} = how many, {2} = the currency
+[[add]]
+id = "vrfw_how_to_get_cost"
+text = {
+  en = "{1} × {2}",
+  es = "{1} × {2}",
+  fr = "{1} × {2}",
+  de = "{1} × {2}",
+  it = "{1} × {2}",
+  pt = "{1} × {2}",
+  ja = "{1} × {2}",
+  zh_hans = "{1} × {2}",
+  zh_hant = "{1} × {2}",
+}
+
+[[add]]
+id = "vrfw_how_to_get_progress"
+text = {
+  en = "Progress",
+  es = "Progreso",
+  fr = "Progression",
+  de = "Fortschritt",
+  it = "Progressi",
+  pt = "Progresso",
+  ja = "進行度",
+  zh_hans = "进度",
+  zh_hant = "進度",
+}
+
+# {1} = done, {2} = the goal
+[[add]]
+id = "vrfw_how_to_get_progress_of"
+text = {
+  en = "{1} / {2}",
+  es = "{1} / {2}",
+  fr = "{1} / {2}",
+  de = "{1} / {2}",
+  it = "{1} / {2}",
+  pt = "{1} / {2}",
+  ja = "{1} / {2}",
+  zh_hans = "{1} / {2}",
+  zh_hant = "{1} / {2}",
+}
+
+# the title of the box with the state of the way
+[[add]]
+id = "vrfw_how_to_get_state"
+text = {
+  en = "Status",
+  es = "Estado",
+  fr = "État",
+  de = "Stand",
+  it = "Stato",
+  pt = "Situação",
+  ja = "状況",
+  zh_hans = "状态",
+  zh_hant = "狀態",
+}
+
+# the states: a match that can be played now
+[[add]]
+id = "vrfw_how_to_get_open"
+text = {
+  en = "You can play it now",
+  es = "Ya puedes jugarlo",
+  fr = "Tu peux y jouer dès maintenant",
+  de = "Jetzt spielbar",
+  it = "Puoi giocarla subito",
+  pt = "Já dá para jogar",
+  ja = "今すぐ挑戦できます",
+  zh_hans = "现在就可以挑战",
+  zh_hant = "現在就可以挑戰",
+}
+
+[[add]]
+id = "vrfw_how_to_get_locked"
+text = {
+  en = "You can't play it yet",
+  es = "Todavía no puedes jugarlo",
+  fr = "Tu ne peux pas encore y jouer",
+  de = "Noch nicht spielbar",
+  it = "Non puoi ancora giocarci",
+  pt = "Ainda não dá para jogar",
+  ja = "まだ挑戦できません",
+  zh_hans = "目前还无法挑战",
+  zh_hant = "目前還無法挑戰",
+}
+
+# {1} = the tiles still to be won, its own included
+[[add]]
+id = "vrfw_how_to_get_left"
+text = {
+  en = "Tiles left to win: {1}",
+  es = "Casillas que faltan por ganar: {1}",
+  fr = "Cases restant à gagner : {1}",
+  de = "Noch zu gewinnende Felder: {1}",
+  it = "Caselle ancora da vincere: {1}",
+  pt = "Casas que faltam vencer: {1}",
+  ja = "残りのマス：{1}",
+  zh_hans = "还需赢下的格子：{1}",
+  zh_hant = "還需贏下的格子：{1}",
+}
+
+[[add]]
+id = "vrfw_how_to_get_reached"
+text = {
+  en = "You have already won this tile",
+  es = "Ya has ganado esta casilla",
+  fr = "Tu as déjà gagné cette case",
+  de = "Du hast dieses Feld schon gewonnen",
+  it = "Hai già vinto questa casella",
+  pt = "Você já venceu esta casa",
+  ja = "このマスはクリア済み",
+  zh_hans = "你已赢下这个格子",
+  zh_hant = "你已贏下這個格子",
+}
+
+# {1} = the rank
+[[add]]
+id = "vrfw_how_to_get_rank"
+text = {
+  en = "Win the match with rank {1} or better",
+  es = "Gana el partido con rango {1} o mejor",
+  fr = "Gagne le match avec le rang {1} ou mieux",
+  de = "Gewinne das Spiel mit Rang {1} oder besser",
+  it = "Vinci la partita con rango {1} o superiore",
+  pt = "Vença a partida com classificação {1} ou melhor",
+  ja = "{1}ランク以上で試合に勝つ",
+  zh_hans = "以{1}或更高评级赢下比赛",
+  zh_hant = "以{1}或更高評級贏下比賽",
+}
+
+# {1} = the rank
+[[add]]
+id = "vrfw_how_to_get_chest_rank"
+text = {
+  en = "Win every match of its branch with rank {1} or better",
+  es = "Gana todos los partidos de su rama con rango {1} o mejor",
+  fr = "Gagne tous les matchs de sa branche avec le rang {1} ou mieux",
+  de = "Gewinne alle Spiele des Zweigs mit Rang {1} oder besser",
+  it = "Vinci tutte le partite del suo ramo con rango {1} o superiore",
+  pt = "Vença todas as partidas do ramo com classificação {1} ou melhor",
+  ja = "このルートの試合をすべて{1}ランク以上で勝つ",
+  zh_hans = "以{1}或更高评级赢下该分支的所有比赛",
+  zh_hant = "以{1}或更高評級贏下該分支的所有比賽",
+}
+
+# a shop row with no requirement
+[[add]]
+id = "vrfw_how_to_get_buy"
+text = {
+  en = "You can buy it there",
+  es = "Puedes comprarlo ahí",
+  fr = "Tu peux l'y acheter",
+  de = "Dort kannst du es kaufen",
+  it = "Puoi comprarlo lì",
+  pt = "Você pode comprar lá",
+  ja = "そこで購入できます",
+  zh_hans = "可在那里购买",
+  zh_hant = "可在那裡購買",
+}
+
+# an achievement earned whose reward waits
+[[add]]
+id = "vrfw_how_to_get_claim"
+text = {
+  en = "Already earned: claim its reward in Achievements",
+  es = "Ya conseguido: recoge su premio en Logros",
+  fr = "Déjà obtenu : récupère sa récompense dans Succès",
+  de = "Schon geschafft: Hol dir die Belohnung unter Erfolge",
+  it = "Già ottenuto: ritira il premio in Obiettivi",
+  pt = "Já conquistada: pegue o prêmio em Conquistas",
+  ja = "達成済み：実績で報酬を受け取れます",
+  zh_hans = "已达成：请在成就中领取奖励",
+  zh_hant = "已達成：請在成就中領取獎勵",
+}
+
+# an achievement that is a secret
+[[add]]
+id = "vrfw_how_to_get_hidden"
+text = {
+  en = "It is a secret achievement",
+  es = "Es un logro secreto",
+  fr = "C'est un succès secret",
+  de = "Das ist ein geheimer Erfolg",
+  it = "È un obiettivo segreto",
+  pt = "É uma conquista secreta",
+  ja = "シークレット実績です",
+  zh_hans = "这是隐藏成就",
+  zh_hant = "這是隱藏成就",
+}
+
+# the phase of an online tournament and its three names
+[[add]]
+id = "vrfw_how_to_get_phase"
+text = {
+  en = "Phase",
+  es = "Fase",
+  fr = "Phase",
+  de = "Phase",
+  it = "Fase",
+  pt = "Fase",
+  ja = "ステージ",
+  zh_hans = "阶段",
+  zh_hant = "階段",
+}
+
+[[add]]
+id = "vrfw_how_to_get_phase_1"
+text = {
+  en = "Finals",
+  es = "Final",
+  fr = "Finale",
+  de = "Finale",
+  it = "Finale",
+  pt = "Final",
+  ja = "決勝",
+  zh_hans = "决赛",
+  zh_hant = "決賽",
+}
+
+[[add]]
+id = "vrfw_how_to_get_phase_2"
+text = {
+  en = "Main phase",
+  es = "Fase principal",
+  fr = "Phase principale",
+  de = "Hauptrunde",
+  it = "Fase principale",
+  pt = "Fase principal",
+  ja = "本戦",
+  zh_hans = "正赛",
+  zh_hant = "正賽",
+}
+
+[[add]]
+id = "vrfw_how_to_get_phase_3"
+text = {
+  en = "Qualifiers",
+  es = "Clasificación",
+  fr = "Qualifications",
+  de = "Qualifikation",
+  it = "Qualificazioni",
+  pt = "Classificatória",
+  ja = "予選",
+  zh_hans = "预选赛",
+  zh_hant = "預選賽",
+}
+
+# the place it asks for
+[[add]]
+id = "vrfw_how_to_get_place"
+text = {
+  en = "Place",
+  es = "Puesto",
+  fr = "Place",
+  de = "Platz",
+  it = "Posto",
+  pt = "Colocação",
+  ja = "順位",
+  zh_hans = "名次",
+  zh_hant = "名次",
+}
+
+# {1} = the first place that gets it, down to the last
+[[add]]
+id = "vrfw_how_to_get_from_place"
+text = {
+  en = "{1} or lower",
+  es = "{1} o peor",
+  fr = "{1} ou moins bien",
+  de = "{1} oder schlechter",
+  it = "{1} o peggio",
+  pt = "{1} ou pior",
+  ja = "{1}位以下",
+  zh_hans = "第{1}名及以后",
+  zh_hant = "第{1}名及以後",
+}
+
+# {1} = the first place, {2} = the last one
+[[add]]
+id = "vrfw_how_to_get_places"
+text = {
+  en = "{1} - {2}",
+  es = "{1} - {2}",
+  fr = "{1} - {2}",
+  de = "{1} - {2}",
+  it = "{1} - {2}",
+  pt = "{1} - {2}",
+  ja = "{1} - {2}",
+  zh_hans = "{1} - {2}",
+  zh_hant = "{1} - {2}",
+}
+
+# {1} = a share of the players
+[[add]]
+id = "vrfw_how_to_get_best"
+text = {
+  en = "Best {1} %",
+  es = "El mejor {1} %",
+  fr = "Les meilleurs {1} %",
+  de = "Die besten {1} %",
+  it = "Il miglior {1} %",
+  pt = "Os melhores {1} %",
+  ja = "上位{1}%",
+  zh_hans = "前{1}%",
+  zh_hant = "前{1}%",
+}
+
+# the states: a prize by place in an online tournament
+[[add]]
+id = "vrfw_how_to_get_tournament_place"
+text = {
+  en = "Finish in that place: the prize arrives when the tournament ends",
+  es = "Queda en ese puesto: el premio llega al acabar el torneo",
+  fr = "Termine à cette place : le prix arrive à la fin du tournoi",
+  de = "Erreiche diese Platzierung: Den Preis gibt es am Ende des Turniers",
+  it = "Arriva in quel posto: il premio arriva alla fine del torneo",
+  pt = "Termine nessa colocação: o prêmio chega no fim do torneio",
+  ja = "その順位に入ると、大会の終了後にもらえます",
+  zh_hans = "达到该名次后，锦标赛结束时即可获得",
+  zh_hant = "達到該名次後，錦標賽結束時即可獲得",
+}
+
+# a prize for everybody in a phase of an online tournament
+[[add]]
+id = "vrfw_how_to_get_tournament_play"
+text = {
+  en = "Reach that phase: the prize arrives when the tournament ends",
+  es = "Llega a esa fase: el premio llega al acabar el torneo",
+  fr = "Atteins cette phase : le prix arrive à la fin du tournoi",
+  de = "Erreiche diese Phase: Den Preis gibt es am Ende des Turniers",
+  it = "Raggiungi quella fase: il premio arriva alla fine del torneo",
+  pt = "Chegue a essa fase: o prêmio chega no fim do torneio",
+  ja = "そのステージに進むと、大会の終了後にもらえます",
+  zh_hans = "进入该阶段后，锦标赛结束时即可获得",
+  zh_hant = "進入該階段後，錦標賽結束時即可獲得",
+}
+
+# a prize for passing the first phase of an online tournament
+[[add]]
+id = "vrfw_how_to_get_tournament_pass"
+text = {
+  en = "Get through its qualifiers",
+  es = "Supera su fase de clasificación",
+  fr = "Passe ses qualifications",
+  de = "Überstehe die Qualifikation",
+  it = "Supera le qualificazioni",
+  pt = "Passe pela fase classificatória",
+  ja = "予選を突破する",
+  zh_hans = "通过预选赛",
+  zh_hant = "通過預選賽",
+}
+
+# an achievement of the story, with no number to reach
+[[add]]
+id = "vrfw_how_to_get_story"
+text = {
+  en = "You earn it by playing the story",
+  es = "Se consigue jugando la historia",
+  fr = "Tu l'obtiens en jouant à l'histoire",
+  de = "Du bekommst es, wenn du die Geschichte spielst",
+  it = "Si ottiene giocando la storia",
+  pt = "Você consegue jogando a história",
+  ja = "ストーリーを進めると達成できます",
+  zh_hans = "推进剧情即可达成",
+  zh_hant = "推進劇情即可達成",
+}
+
+# {1} = the seconds an achievement asks for
+[[add]]
+id = "vrfw_how_to_get_time"
+text = {
+  en = "Get a time of {1} seconds",
+  es = "Consigue un tiempo de {1} segundos",
+  fr = "Fais un temps de {1} secondes",
+  de = "Erreiche eine Zeit von {1} Sekunden",
+  it = "Fai un tempo di {1} secondi",
+  pt = "Consiga um tempo de {1} segundos",
+  ja = "{1}秒の記録を出す",
+  zh_hans = "取得{1}秒的成绩",
+  zh_hant = "取得{1}秒的成績",
+}
+
+# the footer's prompt that closes the window
+[[add]]
+id = "vrfw_how_to_get_close"
+text = {
+  en = "Close",
+  es = "Cerrar",
+  fr = "Fermer",
+  de = "Schließen",
+  it = "Chiudi",
+  pt = "Fechar",
+  ja = "閉じる",
+  zh_hans = "关闭",
+  zh_hant = "關閉",
+}
+
+# the footer's prompt that opens the shop shown
+[[add]]
+id = "vrfw_how_to_get_go"
+text = {
+  en = "Go to the shop",
+  es = "Ir a la tienda",
+  fr = "Aller à la boutique",
+  de = "Zum Laden",
+  it = "Vai al negozio",
+  pt = "Ir à loja",
+  ja = "ショップへ行く",
+  zh_hans = "前往商店",
+  zh_hant = "前往商店",
+}

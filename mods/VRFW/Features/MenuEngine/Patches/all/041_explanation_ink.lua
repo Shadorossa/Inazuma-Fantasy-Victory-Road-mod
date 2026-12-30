@@ -1,3 +1,4 @@
+-- lua_patch.scope: menus (wraps OnOpenLayer at load, making it where the menu has none)
 -- The explanation window's text follows the UI palette: its plate is themed (light in light mode, dark in dark mode)
 -- but its ink was the game's fixed white, unreadable on the light plate. At each opening the text node takes the
 -- palette's `text` role (dark on the light plate, light on the dark one). Owner report 2026-12-19 (team orders help).

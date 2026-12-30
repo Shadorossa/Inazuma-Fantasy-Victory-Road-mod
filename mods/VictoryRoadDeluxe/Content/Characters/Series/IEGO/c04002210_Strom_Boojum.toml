@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
 # GK/MF · mountain
-[[edit]]
-id = "VR.Character.Strom_Boojum@GO1"
 tags = ["wall", "veteran"]
-
-[edit.model]
 colours = { hair = "#76721B", face = "#F1B67B", iris = "#91222A", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 213, control = 176, technique = 198, pressure = 189, physical = 257, intelligence = 151, agility = 267, stamina = 221 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Close_Counter" = 1,
-  "VR.Technique.Gigant_Wall" = 30,
-  "VR.Technique.Power_Shield" = 38,
-  "VR.Technique.Fingers_Of_Gaia" = 58,
-}
 spirit = { "VR.Keshin.Behemoth" = 20 }
 
-[edit.passive]
-name = {
-  en = "Calm Relay",
-  es = "Relevo sereno",
-  fr = "Relais serein",
-  de = "Ruhiger Wechsel",
-  it = "Staffetta serena",
-  pt = "Revezamento sereno",
-  ja = "落ち着いた中継",
-  zh_hans = "沉着接力",
-  zh_hant = "沉著接力",
-}
+[techniques]
+"VR.Technique.Close_Counter" = 1
+"VR.Technique.Gigant_Wall" = 30
+"VR.Technique.Power_Shield" = 38
+"VR.Technique.Fingers_Of_Gaia" = 58
+
+[passive]
+name = "Calm_Relay"
 effects = { recast_time = "-3%", to = "team" }

@@ -3,7 +3,6 @@ type = "VRFW.Framework.DeclSchema"
 # wear for that match only (Framework/Lib/match/equipment.lua; docs/game/mods/rival-equipment.md).
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.Equipment"
 version = 1
 label = {
@@ -14,6 +13,14 @@ doc = {
   en = "The equipment items a side wears in the matches that fit the rule.",
   es = "Los objetos de equipamiento que lleva un bando en los partidos que cumplen la regla.",
 }
+
+[add.entry.File]
+file_root = true
+doc = {
+  en = "the file's own keys",
+  es = "las claves del propio archivo",
+}
+sets = { type = "records", by_name = true, doc = "the items several players of the file wear, once and by a name of the file: [sets.occult] with its items; a player names it with `set`", fields = { items = { type = "strings", required = true, doc = "the 4 equip slots in order (boots, bracelet, pendant, special): item keys or ids, \"\" = empty" } } }
 
 [add.entry.Match]
 entry_table = "match"
@@ -26,4 +33,4 @@ side = { type = "string", default = "rival", values = ["rival"], doc = "the side
 [add.entry.Game]
 entry_table = "game"
 game = { type = "string", required = true, doc = "the game key (soccer_game_config) the rule applies to" }
-players = { type = "records", required = true, fields = { card = { type = "int", doc = "the chara_param id" }, items = { type = "strings", doc = "the 4 equip slots in order (boots, bracelet, pendant, special): item keys or ids, \"\" = empty" } } }
+players = { type = "records", required = true, fields = { card = { type = "card", doc = "the card of the player who wears it (VR.Character.Mark_Evans@IE1#1)" }, set = { type = "string", key_of = "sets", doc = "the set of the file ([sets.<name>]) he wears" }, items = { type = "strings", doc = "his own items instead of a `set`: the 4 equip slots in order (boots, bracelet, pendant, special), item keys or ids, \"\" = empty" } } }

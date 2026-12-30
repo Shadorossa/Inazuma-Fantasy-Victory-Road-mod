@@ -4,7 +4,7 @@ if VRFW.skill_tabs == nil then
     CMD_TABS = VRFW.commands.VRFW_SKILL_TABS,
     CMD_WINDOW = VRFW.commands.VRFW_SKILL_TAB_WINDOW,
     CMD_INFO = VRFW.commands.VRFW_SKILL_TAB_INFO,
-                               -- text id, text, filter, filter group, own row kind
+                               -- text id, text, filter, filter group, no card
     LIST_STATE = VRFW.commands.VRFW_ABILITY_LIST_STATE,   -- () -> rows, focused row, build of the list built last
     LIST_ITEMS = VRFW.commands.VRFW_ABILITY_LIST_ITEMS,   -- (first, count) -> the item ids of those rows
     ITEM_TO_SKILL = VRFW.commands.ITEM_TO_SKILL,          -- (item) -> the move it grants
@@ -28,8 +28,8 @@ if VRFW.skill_tabs == nil then
     ICON_ATLAS = VRFW.crc32(VRFW.atlases.ICON_COMMON),
     on = false,
     count = 0,                 -- tabs shown
-    own = {},                  -- [plate index] = true: a tab the list view builds through an own row kind
-    carded = nil,              -- "build:row" of the own tab's row the move card shows
+    no_card = {},              -- [plate index] = true: a tab whose rows the game fills no move card for
+    carded = nil,              -- "build:row" of such a tab's row the move card shows
     looks = {},
     list_icons = {},           -- [category] = the crc32 of its tab's list row icon sprite (0 = none), read once
     wrapped = false,
@@ -111,7 +111,7 @@ if VRFW.skill_tabs == nil then
       local gi = r[1] and number_or(r[2], 0) or 0
       local icon, atlas, sprite = number_or(r[3], 0), number_or(r[4], 0), number_or(r[5], 0)
       local sprite_off, text_id, text = number_or(r[6], 0), number_or(r[7], 0), r[8]
-      local filter, group, own = number_or(r[9], 0), number_or(r[10], 0), number_or(r[11], 0)
+      local filter, group, no_card = number_or(r[9], 0), number_or(r[10], 0), number_or(r[11], 0)
       local base = (gi > 0 and gi <= #game_icon) and gi or kind_index(category)
       local icon_type = game_icon[base]
       if gi == 0 or icon ~= 0 or sprite ~= 0 or text_id ~= 0 then
@@ -123,7 +123,7 @@ if VRFW.skill_tabs == nil then
         }
       end
       nt[#nt + 1] = icon_type
-      ST.own[#nt] = own == 1 or nil
+      ST.no_card[#nt] = no_card == 1 or nil
       n4[#n4 + 1] = filter ~= 0 and filter or game_filter[base]
       n5[#n5 + 1] = group ~= 0 and group or game_group[base]
       shown[#shown + 1] = tostring(category)
@@ -217,10 +217,10 @@ if VRFW.skill_tabs == nil then
     return nil
   end
 
-  --- Internal: The list view fills no move card for the rows of an own row-kind tab: the game's card is filled with
-  --- the focused row's move, as the game fills it for its own tabs, once per row of each build.
-  function ST.follow_own_tab()
-    if not ST.on or next(ST.own) == nil or type(UpdateSkillDetailWindow) ~= "function" then
+  --- Internal: The game fills no move card for the rows of some tabs (an own row kind, an aura type its card fill does
+  --- not know): the card is filled with the focused row's move, as the game fills it for its own tabs, once per row of each build.
+  function ST.fill_card()
+    if not ST.on or next(ST.no_card) == nil or type(UpdateSkillDetailWindow) ~= "function" then
       return
     end
     -- the focused tab and row move only with input, a focus change or a list rebuild: a quiet frame asks nothing
@@ -232,7 +232,7 @@ if VRFW.skill_tabs == nil then
     ST.followed_news, ST.list_changed = news, false
     local okt, tab = VRFW.host.try_menu_command(ST.FOCUSED, ST.TAB_ITEM)
     local okl, rows, focus, build = VRFW.host.try_command(ST.LIST_STATE)
-    if not okt or type(tab) ~= "number" or not ST.own[tab + 1] or not okl or type(rows) ~= "number" or rows <= 0
+    if not okt or type(tab) ~= "number" or not ST.no_card[tab + 1] or not okl or type(rows) ~= "number" or rows <= 0
         or type(focus) ~= "number" or focus < 0 then
       ST.carded = nil
       return
@@ -246,7 +246,7 @@ if VRFW.skill_tabs == nil then
     if move == nil then
       return
     end
-    --- Internal: "build:row" of the own tab's row whose move the card shows.
+    --- Internal: "build:row" of the tab's row whose move the card shows.
     ST.carded = shown
     UpdateSkillDetailWindow(move)
   end
@@ -341,14 +341,14 @@ if VRFW.skill_tabs == nil then
         })
       end
     end
-    -- frame-calls: while an own row-kind tab exists, asks the focused tab and the list state only in a Step after input
-    -- news, a focus change or a list rebuild (ST.follow_own_tab)
+    -- frame-calls: while a tab the game fills no card for exists, asks the focused tab and the list state only in a Step after input
+    -- news, a focus change or a list rebuild (ST.fill_card)
     VRFW.host.on(stem, "Step", {
       id = id, phase = "around", create = true,
       fn = function(nxt, ...)
-        local ok, err = pcall(ST.follow_own_tab)
+        local ok, err = pcall(ST.fill_card)
         if not ok then
-          ST.log(stem, "own tab card:", err)
+          ST.log(stem, "tab card:", err)
         end
         if nxt ~= nil then
           return nxt(...)

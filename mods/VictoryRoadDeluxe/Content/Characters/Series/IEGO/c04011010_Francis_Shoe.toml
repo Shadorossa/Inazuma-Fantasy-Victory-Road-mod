@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Francis_Shoe"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#98968D", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#98968D", face = "#F7E5CB", iris = "#ADD2D4" }
 growth_pattern = "specialist"
 stats = { kick = 193, control = 225, technique = 147, pressure = 192, physical = 213, intelligence = 173, agility = 238, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Bat" = 22,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Gigaton_Head" = 51,
-  "VR.Technique.Tusk_Force" = 55,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Bat" = 22
+"VR.Technique.Warhead" = 34
+"VR.Technique.Gigaton_Head" = 51
+"VR.Technique.Tusk_Force" = 55
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

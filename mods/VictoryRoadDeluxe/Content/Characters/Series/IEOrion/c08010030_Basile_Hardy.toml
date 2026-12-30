@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Basile_Hardy@Orion"
 tags = ["striker", "captain"]
+colours = { hair = "#45313A", face = "#E4A77B", iris = "#FFBE39", zones = { hair = "c08010030_hair.png" } }
 
-[edit.base]
+[base]
 birthday = { month = 7, day = 14 }
 
-[edit.model]
-colours = { hair = "#45313A", face = "#E4A77B", iris = "#FFBE39", skin = "#E4A77B" }
+[techniques]
+"VR.Technique.Fire_Tornado_A" = 13
+"VR.Technique.Brawl_Of_The_Wild" = 20
+"VR.Technique.Last_Resort" = 30
+"VR.Technique.Scorching_Tackle" = 30
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado_A" = 13,
-  "VR.Technique.Brawl_Of_The_Wild" = 20,
-  "VR.Technique.Last_Resort" = 30,
-  "VR.Technique.Scorching_Tackle" = 30,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Fire of the Nation",
   es = "Fuego de la nación",
@@ -32,14 +26,14 @@ name = {
 }
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "VR.Series.IEOrion" }, stack = { max = 3, per = "half" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 367, control = 246, technique = 235, pressure = 186, physical = 163, intelligence = 209, agility = 165, stamina = 215 }
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { stamina = 207 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 215 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 194 }

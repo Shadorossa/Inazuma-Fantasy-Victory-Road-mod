@@ -7,37 +7,16 @@ template = "VR.Character.Nathan_Adams"
 
 [add.base]
 name = {
-  en = "Sena Arata",
-  es = "Sena Arata",
-  fr = "Sena Arata",
-  de = "Sena Arata",
-  it = "Sena Arata",
-  pt = "Sena Arata",
+  all = "Sena Arata",
   ja = "アラタ",
-  zh_hans = "Sena Arata",
-  zh_hant = "Sena Arata",
 }
 short = {
-  en = "Arata",
-  es = "Arata",
-  fr = "Arata",
-  de = "Arata",
-  it = "Arata",
-  pt = "Arata",
+  all = "Arata",
   ja = "アラタ",
-  zh_hans = "Arata",
-  zh_hant = "Arata",
 }
 upper = {
-  en = "ARATA",
-  es = "ARATA",
-  fr = "ARATA",
-  de = "ARATA",
-  it = "ARATA",
-  pt = "ARATA",
+  all = "ARATA",
   ja = "アラタ",
-  zh_hans = "ARATA",
-  zh_hant = "ARATA",
 }
 description = {
   en = """
@@ -140,7 +119,7 @@ model = 0x46DD47FF
 description_text = 0x0FB82203
 
 [add.model]
-colours = { hair = "#7E584B", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67C" }
+colours = { hair = "#7E584B", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
 
 [add.param]
 id = "market_galaxy_sugawara_kenta_card"
@@ -204,7 +183,7 @@ model = 0xC1455B30
 description_text = 0x7C689C9C
 
 [add.model]
-colours = { hair = "#131D36", face = "#E7E7E7", iris = "#798CCE", skin = "#E7E7E7" }
+colours = { hair = "#131D36", face = "#E7E7E7", iris = "#F9E76B", skin = "#E7E7E7" }
 
 [add.param]
 id = "market_galaxy_mecha_iriho_card"
@@ -267,7 +246,7 @@ model = 0xD85E6A71
 description_text = 0x02B11A12
 
 [add.model]
-colours = { hair = "#2F351B", face = "#F8C89A", iris = "#D39B76", skin = "#F8C89A" }
+colours = { hair = "#2F351B", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
 
 [add.param]
 id = "market_galaxy_kusaba_kenta_card"
@@ -333,7 +312,7 @@ model = 0x5E2EFAE1
 description_text = 0x79068B24
 
 [add.model]
-colours = { hair = "#223949", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67C" }
+colours = { hair = "#223949", face = "#F1B67C", iris = "#000000", skin = "#F1B67C", zones = { face = "c06038000_face.png" } }
 
 [add.param]
 id = "market_galaxy_tetchan_card"
@@ -401,7 +380,6 @@ techniques = {
 }
 totem = { "VR.Totem.Dragnova" = 1 }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Sena_Arata"
 tags = ["striker", "trickster"]
@@ -427,7 +405,6 @@ name = {
 effects = { technique_power = "+5%", if = { half = 2 } }
 icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Sugawara_Kenta"
 tags = ["striker", "rookie"]
@@ -451,7 +428,6 @@ name = {
 }
 effects = { shot_power = "+6%", if = { zone = "rival_half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Mecha_Iriho"
 tags = ["striker", "mystic"]
@@ -475,7 +451,6 @@ name = {
 }
 effects = { shot_power = "+6%", if = { third = "last" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Kusaba_Kenta"
 tags = ["wall", "brain"]
@@ -499,7 +474,6 @@ name = {
 }
 effects = { block_power = "+6%", if = { zone = "own_half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Tetchan"
 tags = ["wall", "veteran"]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nick_Tofobia"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#363E41", face = "#BA8D6C", iris = "#150600", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#363E41", face = "#BA8D6C", iris = "#150600" }
 stats = { kick = 184, control = 235, technique = 216, pressure = 200, physical = 158, intelligence = 216, agility = 198, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 1,
-  "VR.Technique.Anchors_Aweigh" = 16,
-  "VR.Technique.Negative_Feedback" = 45,
-  "VR.Technique.Crystal_Barrier" = 48,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 1
+"VR.Technique.Anchors_Aweigh" = 16
+"VR.Technique.Negative_Feedback" = 45
+"VR.Technique.Crystal_Barrier" = 48
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

@@ -1,18 +1,13 @@
 type = "VRFW.Character"
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit]]
-id = "VR.Character.Nathan_Swift@IE2_2"
 tags = ["speedster"]
+colours = { hair = "#6C9398", face = "#EFC096", iris = "#9E5230" }
 
-[edit.base]
+[base]
 birthday = { month = 2, day = 1 }
 
-[edit.model]
-colours = { hair = "#6C9398", face = "#EFC096", iris = "#9E5230", skin = "#EFC096" }
-
 # own passive Swift Current (owner 2026-12-03): with a wind teammate: his move speed +6 %
-[edit.passive]
+[passive]
 name = {
   en = "Swift Current",
   es = "Corriente veloz",
@@ -26,7 +21,7 @@ name = {
 }
 effects = { move_speed = "+6%", if = { on_pitch = "wind" } }
 
-[edit.cards.market_ie2_c02024320_card.param]
+[cards.market_ie2_c02024320_card.param]
 id = "market_ie2_c02024320_card"
 stats = { kick = 344, control = 277, technique = 281, pressure = 178, physical = 186, intelligence = 228, agility = 178, stamina = 188 }
 rank = 0

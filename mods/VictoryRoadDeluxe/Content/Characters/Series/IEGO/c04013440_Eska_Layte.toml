@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eska_Layte"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#EF8B8F", face = "#F8C89A", iris = "#91D0AC", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#EF8B8F", face = "#F8C89A", iris = "#91D0AC" }
 stats = { kick = 221, control = 236, technique = 161, pressure = 197, physical = 181, intelligence = 171, agility = 211, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 1,
-  "VR.Technique.Fugue_Wave" = 30,
-  "VR.Technique.Jumping_Jack" = 31,
-  "VR.Technique.Snowstorm_Leopard" = 38,
-}
+[techniques]
+"VR.Technique.Headbanger" = 1
+"VR.Technique.Fugue_Wave" = 30
+"VR.Technique.Jumping_Jack" = 31
+"VR.Technique.Snowstorm_Leopard" = 38
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_009"
 template = "VR.Character.Stan_Proud"
@@ -23,7 +18,7 @@ in_victory_road = 1
 
 [add.model]
 icon = "c11500220"
-colours = { hair = "#D3D3D3", face = "#F1C4A6", iris = "#CD9981", skin = "#F2C5A6", zones = { face = "c11500220_face.png", hair = "c11500220_hair.png" } }
+colours = { hair = "#495665", face = "#F1C4A6", iris = "#000000", skin = "#F2C5A6", zones = { face = "c11500220_face.png", hair = "c11500220_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_009_card"
@@ -35,7 +30,6 @@ sub_position = "gk"
 
 # Guard: own stats and own passive Gatekeeper (owner 2026-12-03): in his own half: his catch power +6 %
 # cards.stats: own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_009"
 tags = ["wall"]

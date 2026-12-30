@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Virgil_Ante"
 tags = ["trickster", "mystic"]
-
-[edit.model]
-colours = { hair = "#D3D1C3", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "", face = "#FFC988", iris = "#000000" }
 stats = { kick = 180, control = 205, technique = 225, pressure = 209, physical = 220, intelligence = 261, agility = 198, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystifying_Mist" = 13,
-  "VR.Technique.Overnight_Fortress" = 28,
-  "VR.Technique.Spider_Web" = 36,
-  "VR.Technique.Land_Of_Ice" = 43,
-}
+[techniques]
+"VR.Technique.Mystifying_Mist" = 13
+"VR.Technique.Overnight_Fortress" = 28
+"VR.Technique.Spider_Web" = 36
+"VR.Technique.Land_Of_Ice" = 43
 
-[edit.passive]
-name = {
-  en = "Wind Mist",
-  es = "Niebla de Viento",
-  fr = "Brume du Vent",
-  de = "Wind-Nebel",
-  it = "Nebbia del Vento",
-  pt = "Névoa do Vento",
-  ja = "風の霧",
-  zh_hans = "风之雾",
-  zh_hant = "風之霧",
-}
+[passive]
+name = "Wind_Mist"
 effects = { block_power = "+2%", to = { element = "wind", position = "df" } }

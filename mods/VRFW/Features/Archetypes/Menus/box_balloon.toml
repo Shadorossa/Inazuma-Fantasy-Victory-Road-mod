@@ -33,145 +33,45 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "soccer_team_dock_menu"
-add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "soccer_team_dock_menu", after = "team00_15_build_type_balloon" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-layer = "team00_14_build_type_icon"
-attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }]
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "team_dock_menu_soccer", after = "team00_15_build_type_balloon" }, { group = "team_dock_menu_soccer_battle", after = "team00_15_build_type_balloon" }] }
+changes = [
+  { add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "soccer_team_dock_menu", after = "team00_15_build_type_balloon" }] } },
+  { layer = "team00_14_build_type_icon", attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "team_dock_menu"
-layer = "team00_14_build_type_icon"
-attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }]
+changes = [
+  { add_layer = { name = "vrfw_archetype_balloon", object = "vrfw_archetype_balloon", count = 3, after = "team00_15_build_type_balloon", groups = [{ group = "team_dock_menu_soccer", after = "team00_15_build_type_balloon" }, { group = "team_dock_menu_soccer_battle", after = "team00_15_build_type_balloon" }] } },
+  { layer = "team00_14_build_type_icon", attach = [{ layer = "vrfw_archetype_balloon", joint = "_pos_atc_flavor01" }] },
+]
 
 # Layout (the balloon's top left corner is 0, 0; y up)
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
 from = "common/menu/51_save/save01/save01_05/save01_05.g4pkm"
-joint = "_pos_base01"
-translate = [0.0, 0.0, 0.0]
-
-# the retail window and its icon: not drawn
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_user_info_base01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_user_info_platform_dmy01"
-scale = [0.0, 0.0]
-
-# a row (its middle is y 0); its quads rest at the main archetype's size
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_pos_productid_success01"
-translate = [0.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype_plate"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_plate"
-translate = [56.0, 22.0, 0.0]
-scale = [44.0, 44.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype"
-translate = [58.0, 20.0, 0.0]
-scale = [40.0, 40.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_user_name_title01"
-translate = [110.0, 39.0, 0.0]
-scale = [310.0, 40.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_user_name01"
-translate = [110.0, 39.0, 0.0]
-scale = [310.0, 40.0]
-
-# the most points, right of the bar
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_productid01"
-translate = [398.0, 18.0, 0.0]
-scale = [60.0, 40.0]
-
-# the team's points and the least ones under the bar, on the joints that move along it
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_pos_archetype_points"
-parent = "_pos_productid_success01"
-translate = [110.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_archetype_points"
-parent = "_pos_archetype_points"
-translate = [0.0, 0.0, 0.0]
-scale = [90.0, 40.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_pos_archetype_least"
-parent = "_pos_productid_success01"
-translate = [110.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_archetype_least"
-parent = "_pos_archetype_least"
-translate = [0.0, 0.0, 0.0]
-scale = [160.0, 40.0]
-
-# the points bar under the name: its back, the points and the mark of the least points
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype_bar_back"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_bar_back"
-translate = [110.0, 1.0, 0.0]
-scale = [280.0, 5.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype_bar_fill"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_bar_fill"
-translate = [110.0, 1.0, 0.0]
-scale = [280.0, 5.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype_bar_least"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_bar_least"
-translate = [110.0, 4.0, 0.0]
-scale = [2.0, 11.0]
-
-# the line and the explanation on its right
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_icon_archetype_line"
-copy_of = "_user_info_platform_dmy01"
-parent = "_pos_base01"
-texture_slot = "icon_archetype_line"
-translate = [435.0, -55.0, 0.0]
-scale = [18.0, 106.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_balloon/vrfw_archetype_balloon.g4pkm"
-joint = "_text_guide01"
-translate = [466.0, -43.0, 0.0]
-scale = [440.0, 130.0]
+joints = [
+  { joint = "_pos_base01", translate = [0.0, 0.0, 0.0] },
+  # the retail window and its icon: not drawn
+  { joint = "_user_info_base01", scale = [0.0, 0.0] },
+  { joint = "_user_info_platform_dmy01", scale = [0.0, 0.0] },
+  # a row (its middle is y 0); its quads rest at the main archetype's size
+  { joint = "_pos_productid_success01", translate = [0.0, 0.0, 0.0] },
+  { joint = "_icon_archetype_plate", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_plate", translate = [56.0, 22.0, 0.0], scale = [44.0, 44.0] },
+  { joint = "_icon_archetype", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype", translate = [58.0, 20.0, 0.0], scale = [40.0, 40.0] },
+  { joint = "_text_user_name_title01", translate = [110.0, 39.0, 0.0], scale = [310.0, 40.0] },
+  { joint = "_text_user_name01", translate = [110.0, 39.0, 0.0], scale = [310.0, 40.0] },
+  # the most points, right of the bar
+  { joint = "_text_productid01", translate = [398.0, 18.0, 0.0], scale = [60.0, 40.0] },
+  # the team's points and the least ones under the bar, on the joints that move along it
+  { joint = "_pos_archetype_points", parent = "_pos_productid_success01", translate = [110.0, 0.0, 0.0] },
+  { joint = "_text_archetype_points", parent = "_pos_archetype_points", translate = [0.0, 0.0, 0.0], scale = [90.0, 40.0] },
+  { joint = "_pos_archetype_least", parent = "_pos_productid_success01", translate = [110.0, 0.0, 0.0] },
+  { joint = "_text_archetype_least", parent = "_pos_archetype_least", translate = [0.0, 0.0, 0.0], scale = [160.0, 40.0] },
+  # the points bar under the name: its back, the points and the mark of the least points
+  { joint = "_icon_archetype_bar_back", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_bar_back", translate = [110.0, 1.0, 0.0], scale = [280.0, 5.0] },
+  { joint = "_icon_archetype_bar_fill", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_bar_fill", translate = [110.0, 1.0, 0.0], scale = [280.0, 5.0] },
+  { joint = "_icon_archetype_bar_least", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_bar_least", translate = [110.0, 4.0, 0.0], scale = [2.0, 11.0] },
+  # the line and the explanation on its right
+  { joint = "_icon_archetype_line", copy_of = "_user_info_platform_dmy01", parent = "_pos_base01", texture_slot = "icon_archetype_line", translate = [435.0, -55.0, 0.0], scale = [18.0, 106.0] },
+  { joint = "_text_guide01", translate = [466.0, -43.0, 0.0], scale = [440.0, 130.0] },
+]

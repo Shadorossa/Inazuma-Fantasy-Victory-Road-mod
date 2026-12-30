@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Des_Eving"
 tags = ["brain"]
-
-[edit.model]
 colours = { hair = "#D0D2C0", face = "#F7E5CB", iris = "#D1AA6D", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 240, control = 279, technique = 281, pressure = 161, physical = 192, intelligence = 213, agility = 169, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Z_Slash" = 16,
-  "VR.Technique.Defence_Equation" = 18,
-  "VR.Technique.Low_Scythe_Slice" = 25,
-  "VR.Technique.Logicstical_Sync" = 33,
-}
+[techniques]
+"VR.Technique.Z_Slash" = 16
+"VR.Technique.Defence_Equation" = 18
+"VR.Technique.Low_Scythe_Slice" = 25
+"VR.Technique.Logicstical_Sync" = 33
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

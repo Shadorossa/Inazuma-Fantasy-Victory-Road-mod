@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "inazuma_fusion_reloaded"
@@ -7,19 +6,33 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx",
+      image_name = "ev_bb_s24g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORION_01"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "legend_orion_01_kit"
+kit = "VR.Kit.Barcelona_Orb_Away"
 emblem = "VR.Crest.Inazuma_Fusion_Reloaded"
-tactics = ["VR.Technique.Bounce_And_Trounce", "VR.Technique.Sideline_Spears", "VR.Technique.Bond_Protocol"]
-skills = []
+tactics = [
+  "VR.Technique.Bounce_And_Trounce",
+  "VR.Technique.Sideline_Spears",
+  "VR.Technique.Bond_Protocol",
+]
 stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 captain = "VR.Character.Mark_Evans@Ares"
 members = [
   { card = "VR.Character.Mark_Evans@Ares", techniques = { "VR.Technique.God_Hand" = { level = 1, grade = 4 }, "VR.Technique.Majin_The_Hand" = { level = 1, grade = 3 }, "VR.Technique.Blazing_Knuckle" = { level = 1, grade = 2 }, "VR.Technique.Fireball_Knuckle" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
-  { card = "VR.Character.Jack_Wallside@Ares", techniques = { "VR.Technique.The_Wall" = { level = 1, grade = 2 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Jack_Wallside@Ares", techniques = { "VictoryRoadDeluxe.Technique.The_Wall_Ares" = { level = 1, grade = 2 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Jordi_Belloch", techniques = { "VR.Technique.Stone_Prison" = { level = 1, grade = 3 }, "VR.Technique.Dawnrise" = { level = 1, grade = 2 }, "VR.Technique.Matador_Feint" = { level = 1, grade = 1 }, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Nathan_Swift@Ares", techniques = { "VR.Technique.Flurry_Dash" = { level = 1, grade = 2 }, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Fire_Rooster" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Antoni_Valls", techniques = { "VR.Technique.Stone_Prison" = { level = 1, grade = 2 }, "VR.Technique.Echo_Ball" = { level = 1, grade = 1 }, "VR.Technique.Air_Ride" = 1, "VR.Technique.Flame_Veil" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },

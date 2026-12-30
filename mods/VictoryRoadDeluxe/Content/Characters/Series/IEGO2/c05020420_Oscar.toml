@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # DF/MF · mountain
-[[edit]]
-id = "VR.Character.Oscar@GO2"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#9A1749", face = "#FFE0B1", iris = "#A54DC8", skin = "#FFE0B1" }
-
-[edit.param]
+colours = { hair = "#9A1749", face = "#FFE0B1", iris = "#A54DC8", zones = { hair = "c05020420_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 201, technique = 192, pressure = 250, physical = 282, intelligence = 302, agility = 205, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tesla_Coil" = 1,
-  "VR.Technique.Driving_Header" = 42,
-  "VR.Technique.Sidewinder" = 44,
-  "VR.Technique.Magnetism" = 65,
-}
+[techniques]
+"VR.Technique.Tesla_Coil" = 1
+"VR.Technique.Driving_Header" = 42
+"VR.Technique.Sidewinder" = 44
+"VR.Technique.Magnetism" = 65
 
-[edit.passive]
+[passive]
 name = {
   en = "Containment Coil",
   es = "Bobina de contención",

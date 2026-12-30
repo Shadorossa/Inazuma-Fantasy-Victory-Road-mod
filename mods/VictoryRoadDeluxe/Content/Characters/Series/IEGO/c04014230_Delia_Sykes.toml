@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Delia_Sykes"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#BD2412", face = "#F1B67B", iris = "#1F7A8A", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#BD2412", face = "#F1B67B", iris = "#1F7A8A", zones = { hair = "c04014230_hair.png" } }
 stats = { kick = 231, control = 255, technique = 225, pressure = 184, physical = 180, intelligence = 186, agility = 170, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heel_Kick" = 20,
-  "VR.Technique.Illusory_Ball" = 42,
-  "VR.Technique.Magmire" = 44,
-  "VR.Technique.Parkour_Power" = 50,
-}
+[techniques]
+"VR.Technique.Heel_Kick" = 20
+"VR.Technique.Illusory_Ball" = 42
+"VR.Technique.Magmire" = 44
+"VR.Technique.Parkour_Power" = 50
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

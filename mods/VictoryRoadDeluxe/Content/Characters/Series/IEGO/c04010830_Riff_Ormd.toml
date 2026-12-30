@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Riff_Ormd"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#6D838A", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#6D838A", face = "#C9956B", iris = "#000000", zones = { hair = "c04010830_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 228, control = 258, technique = 261, pressure = 146, physical = 201, intelligence = 185, agility = 165, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 4,
-  "VR.Technique.Tusk_Force" = 18,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Major_Miner" = 35,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 4
+"VR.Technique.Tusk_Force" = 18
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Major_Miner" = 35
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

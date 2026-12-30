@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Keane_Gardner"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#75A492", face = "#FFE1B2", iris = "#475D84", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#75A492", face = "#FFE1B2", iris = "#475D84", zones = { hair = "c04004050_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 209, control = 204, technique = 185, pressure = 169, physical = 271, intelligence = 225, agility = 178, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Frosticle" = 17,
-  "VR.Technique.Land_Of_Ice" = 43,
-  "VR.Technique.Hyper_Swiper" = 44,
-  "VR.Technique.The_Tower" = 61,
-}
+[techniques]
+"VR.Technique.Frosticle" = 17
+"VR.Technique.Land_Of_Ice" = 43
+"VR.Technique.Hyper_Swiper" = 44
+"VR.Technique.The_Tower" = 61
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

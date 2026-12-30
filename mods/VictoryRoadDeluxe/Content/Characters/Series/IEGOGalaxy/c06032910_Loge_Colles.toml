@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Loge_Colles"
 tags = ["striker", "mystic"]
-
-[edit.model]
-colours = { hair = "#7DA2CC", face = "#E8E6E7", iris = "#894382", skin = "#E8E6E7" }
-
-[edit.param]
+colours = { hair = "#7DA2CC", face = "#E8E6E7", iris = "#894382" }
 stats = { kick = 242, control = 230, technique = 192, pressure = 238, physical = 177, intelligence = 227, agility = 219, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Magic_Amp" = 13,
-  "VR.Technique.Bungee_Ball_Burst" = 37,
-  "VR.Technique.Ultra_Moon" = 38,
-  "VR.Technique.Dark_Matter" = 53,
-}
+[techniques]
+"VR.Technique.Magic_Amp" = 13
+"VR.Technique.Bungee_Ball_Burst" = 37
+"VR.Technique.Ultra_Moon" = 38
+"VR.Technique.Dark_Matter" = 53
 
-[edit.passive]
-name = {
-  en = "Dark Matter",
-  es = "Materia oscura",
-  fr = "Matière noire",
-  de = "Dunkle Materie",
-  it = "Materia oscura",
-  pt = "Matéria escura",
-  ja = "ダークマター",
-  zh_hans = "暗物质",
-  zh_hant = "暗物質",
-}
+[passive]
+name = "Dark_Matter"
 effects = { shot_power = "+5%", per = "ixar_fleet" }

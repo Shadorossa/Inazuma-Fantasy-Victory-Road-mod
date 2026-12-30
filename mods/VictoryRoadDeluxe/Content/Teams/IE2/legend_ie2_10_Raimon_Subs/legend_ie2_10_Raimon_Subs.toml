@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "raimon_subs"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Bonded_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Bonded_Raimon_Junior_High", image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx", image_name = "ev_ch_s12g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_02",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Bonded_Raimon_Junior_High",
+      image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx",
+      image_name = "ev_ch_s12g001_0101",
+    },
+  },
+]
 same_as = ["tm_cro_legend_IE2_10"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "legend_ie2_10_kit"
+kit = "VR.Kit.Dark_Emperors_Away"
 emblem = "VR.Crest.Raimon_Subs"
-tactics = ["VR.Technique.Mount_Fuji", "VR.Technique.Bond_Protocol", "VR.Technique.Three_Pronged_Attack"]
-skills = []
+tactics = [
+  "VR.Technique.Mount_Fuji",
+  "VR.Technique.Bond_Protocol",
+  "VR.Technique.Three_Pronged_Attack",
+]
 stadium = "VR.Stadium.Bonded_Raimon_Junior_High"
 captain = "VR.Character.Silvia_Woods@IE1"
 members = [

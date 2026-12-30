@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Marshall_Artz"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#7B3C20", face = "#EEAC6A", iris = "", skin = "#EFAD6B" }
-
-[edit.param]
+colours = { hair = "#7B3C20", face = "#EEAC6A", skin = "#EFAD6B" }
 growth_pattern = "specialist"
 stats = { kick = 247, control = 261, technique = 263, pressure = 200, physical = 184, intelligence = 235, agility = 176, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kung_Fu_Fighting" = 1,
-  "VR.Technique.Whirlwind_Twister" = 1,
-  "VR.Technique.Dual_Strike" = 53,
-  "VR.Technique.Fireball_Storm" = 60,
-}
+[techniques]
+"VR.Technique.Kung_Fu_Fighting" = 1
+"VR.Technique.Whirlwind_Twister" = 1
+"VR.Technique.Dual_Strike" = 53
+"VR.Technique.Fireball_Storm" = 60
 
-[edit.passive]
-name = {
-  en = "Big Brother",
-  es = "Hermano mayor",
-  fr = "Grand frère",
-  de = "Großer Bruder",
-  it = "Fratello maggiore",
-  pt = "Irmão mais velho",
-  ja = "兄貴分",
-  zh_hans = "大哥",
-  zh_hant = "大哥",
-}
+[passive]
+name = "Big_Brother"
 effects = { shot_power = "+8%", if = { on_pitch = "cloister_divinity" } }

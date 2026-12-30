@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mitra_Jeshu"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#4EA4A5", face = "#F6E5CB", iris = "#FEC461", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#4EA4A5", face = "#F6E5CB", iris = "#FEC461" }
 growth_pattern = "specialist"
 stats = { kick = 235, control = 257, technique = 246, pressure = 198, physical = 182, intelligence = 250, agility = 154, stamina = 194 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Psi_Arrow" = 15,
-  "VR.Technique.Orbital_Drive" = 38,
-  "VR.Technique.Ganymede_Ray" = 40,
-  "VR.Technique.Eye_Of_The_Storm" = 53,
-}
 totem = { "VR.Totem.Vairaas" = 20 }
 
-[edit.passive]
-name = {
-  en = "Closing Wall",
-  es = "Muro del final",
-  fr = "Mur de la fin",
-  de = "Mauer zum Schluss",
-  it = "Muro del finale",
-  pt = "Muro do final",
-  ja = "終盤の壁",
-  zh_hans = "终局之墙",
-  zh_hant = "終局之牆",
-}
+[techniques]
+"VR.Technique.Psi_Arrow" = 15
+"VR.Technique.Orbital_Drive" = 38
+"VR.Technique.Ganymede_Ray" = 40
+"VR.Technique.Eye_Of_The_Storm" = 53
+
+[passive]
+name = "Closing_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # FW/MF · forest
-[[edit]]
-id = "VR.Character.Kevin_Dragonfly@IE1_2"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#C1706C", face = "#C9966B", iris = "#0F0901", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#C1706C", face = "#C9966B", iris = "#0F0901" }
 stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, stamina = 215 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragon_Crash" = 1,
-  "VR.Technique.Dragon_Slayer" = 1,
-  "VR.Technique.Wyvern_Crash" = 18,
-  "VR.Technique.Wyvern_Blizzard" = 32,
-}
 spirit = { "VR.Keshin.Musashi" = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Dragon_Crash" = 1
+"VR.Technique.Dragon_Slayer" = 1
+"VR.Technique.Wyvern_Crash" = 18
+"VR.Technique.Wyvern_Blizzard" = 32
+
+[passive]
 name = {
   en = "Rebel Wyvern",
   es = "Guiverno insumiso",
@@ -34,6 +26,6 @@ name = {
 }
 effects = { shot_power = "+5%", per = "rebel" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Steady_Stride"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Steady_Stride"

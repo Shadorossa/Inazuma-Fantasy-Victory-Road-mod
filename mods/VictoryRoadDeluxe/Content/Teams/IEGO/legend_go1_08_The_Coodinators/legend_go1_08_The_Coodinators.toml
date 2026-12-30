@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "the_coodinators"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Revolutionary_Raimon_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s22g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Revolutionary_Raimon_Stadium", image = "ev_chronicle_img/ev_bb_s22g001_01.g4tx", image_name = "ev_bb_s22g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Revolutionary_Raimon_Stadium",
+      image = "ev_chronicle_img/ev_bb_s22g001_01.g4tx",
+      image_name = "ev_bb_s22g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_GO1_08"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Legend_GO1_08_Formation"
-kit = "legend_go1_08_kit"
+kit = "VR.Kit.Triple_C_Away"
 emblem = "VR.Crest.The_Coodinators"
-tactics = ["VR.Technique.Virtuoso", "VR.Technique.Thunderbolt", "VR.Technique.Grand_Plan"]
-skills = []
+tactics = [
+  "VR.Technique.Virtuoso",
+  "VR.Technique.Thunderbolt",
+  "VR.Technique.Grand_Plan",
+]
 stadium = "VR.Stadium.Revolutionary_Raimon_Stadium"
 captain = "VR.Character.Skie_Blue@GO1"
 members = [

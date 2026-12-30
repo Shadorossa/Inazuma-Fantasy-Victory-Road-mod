@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Longjohn_Silver"
 tags = ["veteran", "wall"]
-
-[edit.model]
-colours = { hair = "#60526B", face = "#F5C597", iris = "#D3B928", skin = "#F5C597" }
-
-[edit.param]
+colours = { hair = "#60526B", face = "#F5C597", iris = "#D3B928", zones = { hair = "c11804040_hair.png" } }
 stats = { kick = 165, control = 220, technique = 213, pressure = 192, physical = 231, intelligence = 197, agility = 219, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Tesla_Coil" = 20,
-  "VR.Technique.Shadow_Catch" = 30,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Tesla_Coil" = 20
+"VR.Technique.Shadow_Catch" = 30
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { tension_cost = "-2%", to = "team" }

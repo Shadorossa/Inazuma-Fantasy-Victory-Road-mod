@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Chip_Chisel"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#7B2D12", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#7B2D12", face = "#C9956B", iris = "#5D1C0C" }
 stats = { kick = 259, control = 205, technique = 278, pressure = 167, physical = 192, intelligence = 227, agility = 143, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 5,
-  "VR.Technique.Runaway_Train" = 9,
-  "VR.Technique.Desert_Drift" = 29,
-  "VR.Technique.Fancy_Footwork" = 36,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 5
+"VR.Technique.Runaway_Train" = 9
+"VR.Technique.Desert_Drift" = 29
+"VR.Technique.Fancy_Footwork" = 36
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

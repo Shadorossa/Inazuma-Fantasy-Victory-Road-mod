@@ -1,40 +1,24 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Quentin_Cinquedea@GO1"
 tags = ["captain", "noble"]
-
-[edit.model]
-colours = { hair = "#DF7C77", face = "#BA8D6C", iris = "#667981", skin = "#BA8D6C" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Shield" = 2,
-  "VR.Technique.Shot_Stopper" = 22,
-  "VR.Technique.Crescent_Cross" = 57,
-  "VR.Technique.Gravity_Point" = 62,
-}
+colours = { hair = "#DF7C77", face = "#BA8D6C", iris = "#667981" }
 spirit = { "VR.Keshin.White_King" = 43 }
 
-[edit.passive]
-name = {
-  en = "Roar of the Stands",
-  es = "Aliento de grada",
-  fr = "Souffle des tribunes",
-  de = "Atem der Tribüne",
-  it = "Fiato degli spalti",
-  pt = "Fôlego da arquibancada",
-  ja = "スタンドの声援",
-  zh_hans = "看台的助威",
-  zh_hant = "看台的助威",
-}
+[techniques]
+"VR.Technique.Power_Shield" = 2
+"VR.Technique.Shot_Stopper" = 22
+"VR.Technique.Crescent_Cross" = 57
+"VR.Technique.Gravity_Point" = 62
+
+[passive]
+name = "Roar_Of_The_Stands"
 effects = { kick = "+2%", if = { third = "last" }, to = "team" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 251, control = 221, technique = 184, pressure = 242, physical = 250, intelligence = 257, agility = 252, stamina = 198 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.White_King" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 198 }

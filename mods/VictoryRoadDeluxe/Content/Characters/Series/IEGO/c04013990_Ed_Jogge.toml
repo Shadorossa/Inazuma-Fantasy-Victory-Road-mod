@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ed_Jogge"
 tags = ["beast", "mystic"]
-
-[edit.model]
-colours = { hair = "#A5AAB0", face = "#F0CFB0", iris = "#32423D", skin = "#EFCEAF" }
-
-[edit.param]
+colours = { hair = "#A5AAB0", face = "#F0CFB0", iris = "#80B5A3", skin = "#EFCEAF" }
 stats = { kick = 240, control = 190, technique = 230, pressure = 246, physical = 157, intelligence = 277, agility = 182, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 8,
-  "VR.Technique.Blast_Mine" = 33,
-  "VR.Technique.Cyclone_Sprint" = 35,
-  "VR.Technique.Major_Miner" = 50,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 8
+"VR.Technique.Blast_Mine" = 33
+"VR.Technique.Cyclone_Sprint" = 35
+"VR.Technique.Major_Miner" = 50
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

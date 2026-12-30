@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nazim_Nizar"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#757285", face = "#CA956B", iris = "#030303", skin = "#CA956B" }
-
-[edit.param]
+colours = { hair = "#757285", face = "#CA956B", iris = "#030303" }
 stats = { kick = 155, control = 208, technique = 248, pressure = 208, physical = 231, intelligence = 170, agility = 239, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Drift" = 1,
-  "VR.Technique.Desert_Blast" = 14,
-  "VR.Technique.Gusher_Crusher" = 28,
-  "VR.Technique.Super_Elastico" = 38,
-}
+[techniques]
+"VR.Technique.Desert_Drift" = 1
+"VR.Technique.Desert_Blast" = 14
+"VR.Technique.Gusher_Crusher" = 28
+"VR.Technique.Super_Elastico" = 38
 
-[edit.passive]
-name = {
-  en = "Fiery Breakout",
-  es = "Salida con fuego",
-  fr = "Sortie de feu",
-  de = "Feuriger Ausbruch",
-  it = "Uscita di fuoco",
-  pt = "Saída com fogo",
-  ja = "炎の飛び出し",
-  zh_hans = "烈火出击",
-  zh_hant = "烈火出擊",
-}
+[passive]
+name = "Fiery_Breakout"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

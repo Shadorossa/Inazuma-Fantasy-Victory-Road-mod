@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ted_Ledd"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#5F8D62", face = "#FFC988", iris = "#050505", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#5F8D62", face = "#FFC988", iris = "#050505" }
 stats = { kick = 215, control = 257, technique = 238, pressure = 188, physical = 177, intelligence = 190, agility = 170, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 3,
-  "VR.Technique.Bouncing_Bomb" = 22,
-  "VR.Technique.Heel_Kick" = 22,
-  "VR.Technique.Mushroom_Hop" = 29,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 3
+"VR.Technique.Bouncing_Bomb" = 22
+"VR.Technique.Heel_Kick" = 22
+"VR.Technique.Mushroom_Hop" = 29
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

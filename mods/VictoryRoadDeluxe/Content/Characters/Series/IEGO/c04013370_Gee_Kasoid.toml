@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gee_Kasoid"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#683838", face = "#F8C89A", iris = "#261911", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#683838", face = "#F8C89A", iris = "#261911" }
 growth_pattern = "specialist"
 stats = { kick = 209, control = 252, technique = 243, pressure = 180, physical = 181, intelligence = 204, agility = 167, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 3,
-  "VR.Technique.Boomerang_Bluff" = 25,
-  "VR.Technique.Heel_Kick" = 32,
-  "VR.Technique.Magmire" = 44,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 3
+"VR.Technique.Boomerang_Bluff" = 25
+"VR.Technique.Heel_Kick" = 32
+"VR.Technique.Magmire" = 44
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

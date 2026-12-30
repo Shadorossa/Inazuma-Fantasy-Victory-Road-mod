@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Maximilian_Muller"
 tags = ["striker", "mystic"]
-
-[edit.model]
 colours = { hair = "#836134", face = "#FABC71", iris = "#029E97", skin = "#FABC6F" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 312, control = 244, technique = 232, pressure = 184, physical = 188, intelligence = 205, agility = 190, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sub_Terfuge" = 1,
-  "VR.Technique.Dark_Tornado" = 1,
-  "VR.Technique.Eternal_Blizzard" = 20,
-  "VR.Technique.Gladius_Arch" = 34,
-}
+[techniques]
+"VR.Technique.Sub_Terfuge" = 1
+"VR.Technique.Dark_Tornado" = 1
+"VR.Technique.Eternal_Blizzard" = 20
+"VR.Technique.Gladius_Arch" = 34
 
-[edit.passive]
-name = {
-  en = "Dark Tornado",
-  es = "Tornado oscuro",
-  fr = "Tornade obscure",
-  de = "Dunkler Tornado",
-  it = "Tornado oscuro",
-  pt = "Tornado sombrio",
-  ja = "ダークトルネード",
-  zh_hans = "黑暗龙卷",
-  zh_hant = "黑暗龍捲",
-}
+[passive]
+name = "Dark_Tornado"
 effects = { technique_power = "+12%", if = { technique = ["VR.Technique.Dark_Tornado", "VR.Technique.Back_Tornado"], zone = "rival_half" } }
 icon = "VictoryRoadDeluxe.passive_shoot_self_zone"

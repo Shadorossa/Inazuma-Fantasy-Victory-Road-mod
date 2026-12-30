@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mony_Tarling"
 tags = ["wall", "veteran"]
-
-[edit.model]
 colours = { hair = "#575C62", face = "#B8C2CB", iris = "#000000", skin = "#9DA1A7" }
-
-[edit.param]
 stats = { kick = 215, control = 219, technique = 201, pressure = 212, physical = 170, intelligence = 292, agility = 252, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 1,
-  "VR.Technique.Transporter_Device" = 14,
-  "VR.Technique.Flame_Dance" = 38,
-  "VR.Technique.Electric_Impedance" = 42,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 1
+"VR.Technique.Transporter_Device" = 14
+"VR.Technique.Flame_Dance" = 38
+"VR.Technique.Electric_Impedance" = 42
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

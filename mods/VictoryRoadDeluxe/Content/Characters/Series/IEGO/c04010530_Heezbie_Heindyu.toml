@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Heezbie_Heindyu"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#8C884C", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#B8C8A8", face = "#BB8652", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 163, control = 224, technique = 220, pressure = 244, physical = 194, intelligence = 250, agility = 227, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 23,
-  "VR.Technique.Flower_Power" = 29,
-  "VR.Technique.Anchors_Aweigh" = 30,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 23
+"VR.Technique.Flower_Power" = 29
+"VR.Technique.Anchors_Aweigh" = 30
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

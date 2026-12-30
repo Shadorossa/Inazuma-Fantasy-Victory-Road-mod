@@ -15,12 +15,13 @@ technique_name = ["[CR]", "[C]"]      # around each ^word^ of the texts: a techn
 new_line = '\n'                       # the game's line break, written as the two characters
 game_passive = "own_{row}"            # the game passive the description lives on
 written_game_passive = "signature_{row}"   # the game passive of a short passive that writes its `blocks` and `description` (the numbers VictoryRoadDeluxe's own passives had)
+technique_rule = "te_{row}"           # the rule of the effects of a technique ([techniques] of a VRFW.Rule.Behaviour), by the technique's row
 hissatsu_from = "ps10020"             # the game passive it copies
 unlock = "always"                     # when that game passive's slot opens on the character's cards
 
 # The passives of an archetype that a coach or a manager carries (docs/framework/archetype.md section 1.1): the player's, times
 # these numbers. In the game a manager's passive is worth the same as the player's best one, and a coach's three times as
-# much (measured on 27 of 27 passives of v7.2.1), and nearly all of them are for the whole team.
+# much (measured on 27 of 27 passives of v7.3.1), and nearly all of them are for the whole team.
 [staff]
 of_player = 3         # a passive a player has for himself is worth so many of the game's team ones: each player of the team gets strength / of_player of it
 most_percent = 100    # no percent goes above it: the strongest gives this much and the others their part
@@ -458,7 +459,7 @@ element = { fire = "火", wind = "風", forest = "林", mountain = "山" }
 # count.
 #
 # `icon`: its word in the passive's icon `<icons>_<effect>_<side>_<condition>` (`icons` of [defaults.short_passive]), that
-# of the first condition. `narrow`: a passive with it is never an open one (`caps_open` of [defaults.short_passive]).
+# of the first condition; an effect without one takes `icon` of [every_effect]. `narrow`: a passive with it is never an open one (`caps_open` of [defaults.short_passive]).
 # `of_team`: the effect changes something of the team's, so one who carries it gives all of it.
 # `one_amount`: an effect whose blocks take no amount per level. `required`: the holes it cannot leave out. `one_of`: a
 # passive has one piece of those of that name at most. `needs`: the role of another piece the passive must have. `doc`:
@@ -564,7 +565,7 @@ intelligence = "intelligence"
 # by the token `{<token>:<name>}` that the build of the texts fills in. `mod_key`: the trait holds `<mod>.<word>`, the mod that
 # names it. `named`: a word is written as the name of a thing of that type (`VR.Series.IEGO2`), its word here the last
 # part of the name. `mod_names`: a word may also be a mod's thing of that type, written by its name
-# (`InazumaFantasy.Character.Komasan`), read as its key (`InazumaFantasy.komasan`). A word is read as the first kind that has it.
+# (`YokaiEleven.Character.Komasan`), read as its key (`YokaiEleven.komasan`). A word is read as the first kind that has it.
 [[who]]
 kind = "position"
 line = "position"
@@ -627,7 +628,7 @@ line = "character"
 ref = "character"
 key = "characters"
 id = "c########"
-mod_names = "Character"   # a mod's character by his name (`InazumaFantasy.Character.Komasan`)
+mod_names = "Character"   # a mod's character by his name (`YokaiEleven.Character.Komasan`)
 token = "text"
 name = "chara.{id}.name"
 
@@ -1170,7 +1171,7 @@ blocks = [{ type = "EventCount", on = "match:duel_won", breaks_on = "match:duel_
 doc = "once his team has made that many passes in a row, until it loses the ball"
 role = "condition"
 takes = "count"
-blocks = [{ type = "EventCount", on = "match:possession", arg = "keep", by = "team", breaks_on = "match:possession", breaks_arg = "change", breaks_by = "opponent", from = "{pass_streak}" }]
+blocks = [{ type = "EventCount", on = "match:kizuna_gain", by = "team", breaks_on = "match:possession", breaks_arg = "change", breaks_by = "opponent", from = "{pass_streak}" }]
 [piece.done_goals]
 doc = "once he has scored that many goals in the match"
 role = "condition"
@@ -1417,9 +1418,8 @@ shot_stopped = { on = "match:ball_stopped" }
 duel_lost = { on = "match:duel_lost" }
 spirit_out = { on = "carried" }
 save = { on = "match:keeper_save" }
-pass = { on = "match:possession", arg = "keep" }
+pass = { on = "match:kizuna_gain" }
 steal = { on = "match:possession", arg = "change" }
-bond_gain = { on = "match:kizuna_gain" }
 sprint = { on = "match:dash" }
 foul = { on = "match:foul" }
 foul_suffered = { on = "match:foul_suffered" }
@@ -1484,19 +1484,21 @@ takes = "count"
 holes = { text = "text" }
 blocks = [{ type = "Stack", kind = "levels", max = "{levels}", effect_text = "{text}" }]
 [piece.until]
-doc = "the effects an event gave end here"
+doc = "the effects an event gave end here; `by = \"self\"` = only when he does it himself (`VR.Event.Goal`)"
 needs = "event"
 role = "note"
 takes = "word"
 named = "Event"
-holes = { label = "text", kind = "kind" }
-variants = ["kind"]
+holes = { label = "text", kind = "kind", by = ["self"] }
+variants = ["kind", "by"]
 [piece.until.words]
 rival_goal = [{ type = "Reset", on = "match:goal", by = "opponent", label = "{label}" }]
 ball_lost = [{ type = "Reset", on = "match:possession", by = "teammate" }, { type = "Reset", on = "match:possession", by = "opponent" }]
 duel_lost = [{ type = "Reset", on = "match:duel_lost", by = "self" }]
 block_won = [{ type = "Reset", on = "match:block_won", by = "self" }]
-goal = [{ type = "Reset", on = "match:goal", by = "team" }]
+technique_won = [{ type = "Reset", on = "match:hissatsu_result", arg = "won", by = "self", kinds = "{kind}" }]
+# without `by`, the block's own default: his team
+goal = [{ type = "Reset", on = "match:goal", by = "{by}" }]
 aura_lost = [{ type = "Reset", on = "match:aura_lost", by = "self" }]
 # the next technique of his team still has the effects
 critical_check = [{ type = "Reset", on = "match:crit_check", kinds = "{kind}", after_effects = true }]
@@ -1517,6 +1519,7 @@ rule = { when.chance = "{chance}" }
 # Miximax active in his team, up to that many).
 [every_effect]
 holes = { target = "target", side = ["opponents"], when = "conditions", per_save = "steps", per_miximax = "steps", group = "group" }
+icon = "all_stats"   # the icon word of an effect piece that does not say its own `icon`
 icon_side = { opponents = "rival", rival = "rival", nearest_opponent = "rival" }   # of the icon `<icons>_<icon>_<side>_<icon of the first condition>`: none = self, else team
 target = { team = "team", teammates = "teammates", opponents = "opponents", rival = "event_rival", nearest = "nearest", nearest_opponent = "nearest_opponent", passer = "passer", same_position = "same_position", highest_level = "highest_level", lowest_level = "lowest_level" }
 few = ["rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"]   # the targets that are no whole team: a passive with one of them is no open one
@@ -1585,12 +1588,13 @@ rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind
 [piece.technique_power]   # every kind
 role = "effect"
 takes = "percent"
-icon = "tech"
+icon = "all_moves"
 blocks = [{ type = "TechniquePower", value = "{technique_power}" }]
 rule = { on = "match:move_power", when.technique = "{technique}", do.power_mult = "{technique_power}" }
 [piece.rival_power]   # the power of the rival who faces the technique of the rule
 role = "effect"
 takes = "percent"
+icon = "all_moves"
 plain = true
 needs_technique = true
 rule = { on = "match:move_power", when.rival.technique = "{technique}", do.power_mult = "{rival_power}" }
@@ -1651,7 +1655,7 @@ blocks = [{ type = "Stat", mode = "percent", value = "{all_stats}", stats = ["ki
 [piece.duel_power]
 role = "effect"
 takes = "percent"
-icon = "duel"
+icon = "physical"
 blocks = [{ type = "DuelPower", percent = "{duel_power}" }]
 [piece.attack_power]
 role = "effect"
@@ -1704,7 +1708,7 @@ blocks = [{ type = "CatchRate", percent = "{catch_rate}" }]
 narrow = true
 role = "effect"
 takes = "percent"
-icon = "exp"
+icon = "intelligence"
 blocks = [{ type = "MatchExpRate", percent = "{match_exp}" }]
 
 # the points and the time of his own spirit, while it is out
@@ -1713,11 +1717,13 @@ narrow = true
 plain = true
 role = "effect"
 takes = "units"
+icon = "tension_gain"
 blocks = [{ type = "PoolRestore", units = "{spirit_gain}" }]
 [piece.spirit_cost]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "tension_cost"
 blocks = [{ type = "PoolCost", percent = "{spirit_cost}" }]
 [piece.spirit_time]
 doc = "seconds more, where spirits last a time instead of having points"
@@ -1725,6 +1731,7 @@ narrow = true
 plain = true
 role = "effect"
 takes = "units"
+icon = "recast"
 one_amount = true
 blocks = [{ type = "SummonTime", seconds = "{spirit_time}" }]
 
@@ -1733,6 +1740,7 @@ blocks = [{ type = "SummonTime", seconds = "{spirit_time}" }]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "stamina"
 blocks = [{ type = "ResourceSpend", percent = "{stamina_cost}", resource = "VRFW.stamina" }]
 
 [piece.stamina_max]
@@ -1746,126 +1754,147 @@ blocks = [{ type = "ResourceMax", percent = "{stamina_max}", resource = "VRFW.st
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "tension_gain"
 blocks = [{ type = "ResourceMax", percent = "{spirit_points}", resource = "VRFW.spirit_points" }]
 
 [piece.passion_points]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "all_stats"
 blocks = [{ type = "MatchDropRate", percent = "{passion_points}", item = "tk_bb000001" }]
 
 [piece.focus_value]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "control"
 blocks = [{ type = "GameEffect", percent = "{focus_value}", effect = "focus_value" }]
 
 [piece.duel_value]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "physical"
 blocks = [{ type = "GameEffect", percent = "{duel_value}", effect = "duel_value" }]
 
 [piece.wall_df]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "block"
 blocks = [{ type = "GameEffect", percent = "{wall_df}", effect = "wall_df" }]
 
 [piece.breach_rate]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "shoot"
 blocks = [{ type = "GameEffect", percent = "{breach_rate}", effect = "breach_rate" }]
 
 [piece.foul_rate_down]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "pressure"
 blocks = [{ type = "GameEffect", percent = "{foul_rate_down}", effect = "foul_rate_down" }]
 
 [piece.drop_rate]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "all_stats"
 blocks = [{ type = "GameEffect", percent = "{drop_rate}", effect = "drop_rate" }]
 
 [piece.at]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "shoot"
 blocks = [{ type = "GameEffect", percent = "{at}", effect = "at" }]
 
 [piece.df]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "block"
 blocks = [{ type = "GameEffect", percent = "{df}", effect = "df" }]
 
 [piece.shot_at]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "shoot"
 blocks = [{ type = "GameEffect", percent = "{shot_at}", effect = "shot_at" }]
 
 [piece.direct_shot_at]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "shoot"
 blocks = [{ type = "GameEffect", percent = "{direct_shot_at}", effect = "direct_shot_at" }]
 
 [piece.focus_at]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "control"
 blocks = [{ type = "GameEffect", percent = "{focus_at}", effect = "focus_at" }]
 
 [piece.focus_df]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "pressure"
 blocks = [{ type = "GameEffect", percent = "{focus_df}", effect = "focus_df" }]
 
 [piece.rough_at]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "physical"
 blocks = [{ type = "GameEffect", percent = "{rough_at}", effect = "rough_at" }]
 
 [piece.rough_df]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "block"
 blocks = [{ type = "GameEffect", percent = "{rough_df}", effect = "rough_df" }]
 
 [piece.dribble_speed]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "dribble"
 blocks = [{ type = "GameEffect", percent = "{dribble_speed}", effect = "dribble_speed" }]
 
 [piece.run_speed]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "speed"
 blocks = [{ type = "GameEffect", percent = "{run_speed}", effect = "run_speed" }]
 
 [piece.affinity_effect]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "all_stats"
 blocks = [{ type = "GameEffect", percent = "{affinity_effect}", effect = "affinity_effect" }]
 
 [piece.foul_rate_down_sprint]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "pressure"
 blocks = [{ type = "GameEffect", percent = "{foul_rate_down_sprint}", effect = "foul_rate_down_sprint" }]
 
 [piece.foul_rate_down_outside]
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "pressure"
 blocks = [{ type = "GameEffect", percent = "{foul_rate_down_outside}", effect = "foul_rate_down_outside" }]
 
 [piece.keeper_power]
@@ -1873,6 +1902,7 @@ narrow = true
 of_team = true
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "GameEffect", percent = "{keeper_power}", effect = "keeper_power" }]
 
@@ -1881,6 +1911,7 @@ narrow = true
 of_team = true
 role = "effect"
 takes = "percent"
+icon = "tension_cost"
 plain = true
 blocks = [{ type = "GameEffect", percent = "{breach_tension_down}", effect = "breach_tension_down" }]
 
@@ -1889,6 +1920,7 @@ narrow = true
 of_team = true
 role = "effect"
 takes = "percent"
+icon = "tension_cost"
 plain = true
 blocks = [{ type = "GameEffect", percent = "{tension_loss_down}", effect = "tension_loss_down" }]
 
@@ -1897,6 +1929,7 @@ narrow = true
 of_team = true
 role = "effect"
 takes = "percent"
+icon = "tension_cost"
 plain = true
 blocks = [{ type = "GameEffect", percent = "{bond_loss_down}", effect = "bond_loss_down" }]
 
@@ -1904,6 +1937,7 @@ blocks = [{ type = "GameEffect", percent = "{bond_loss_down}", effect = "bond_lo
 narrow = true
 role = "effect"
 takes = "percent"
+icon = "catch"
 blocks = [{ type = "GameEffect", percent = "{save_rate}", effect = "save_rate" }]
 
 [piece.bond_refund]
@@ -1911,6 +1945,7 @@ narrow = true
 of_team = true
 role = "effect"
 takes = "percent"
+icon = "tension_gain"
 plain = true
 blocks = [{ type = "GameEffect", percent = "{bond_refund}", effect = "bond_refund" }]
 
@@ -1919,6 +1954,7 @@ blocks = [{ type = "GameEffect", percent = "{bond_refund}", effect = "bond_refun
 doc = "the charge of the archetype whose file has the line: each point is one rank, unless its `rank_charges` say another thing"
 role = "effect"
 takes = "units"
+icon = "all_stats"
 one_amount = true
 plain = true
 needs = "event"
@@ -1965,18 +2001,21 @@ blocks = [{ type = "TensionRefund", percent = "{tension_refund}" }]
 doc = "more shots each of his team's Castle Walls takes before it falls"
 role = "effect"
 takes = "units"
+icon = "block"
 plain = true
 blocks = [{ type = "TeamRule", rule = "wall_hits", value = "{wall_hits}", team = "carrier" }]
 [piece.wall_recharge]
 doc = "how soon a Castle Wall of his team can be raised again (-25 % = a quarter sooner)"
 role = "effect"
 takes = "percent"
+icon = "block"
 plain = true
 blocks = [{ type = "TeamRule", rule = "wall_recharge", value = "{wall_recharge}", team = "carrier" }]
 [piece.barrier_wait]
 doc = "the seconds without a shot before his team's keeper barrier fills (-3 = three sooner)"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_wait", value = "{barrier_wait}", team = "carrier" }]
 [piece.rival_rebound_time]
@@ -1984,12 +2023,14 @@ doc = "more seconds after a shot in which the next one leaves the rival keeper n
 icon_side = "rival"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "rebound_time", value = "{rival_rebound_time}", team = "carrier_opponent" }]
 [piece.long_shot_wait]
 doc = "the seconds between two long shot techniques of his team (-5 = five less)"
 role = "effect"
 takes = "units"
+icon = "long_shoot"
 plain = true
 blocks = [{ type = "TeamRule", rule = "long_shot_wait", value = "{long_shot_wait}", team = "carrier" }]
 [piece.rival_foul_count]
@@ -1997,6 +2038,7 @@ doc = "where the rival foul counter goes on after a foul of theirs (the game: 0)
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "pressure"
 plain = true
 blocks = [{ type = "TeamRule", rule = "foul_count", value = "{rival_foul_count}", team = "carrier_opponent" }]
 [piece.barrier_min]
@@ -2104,12 +2146,14 @@ doc = "the seconds without a shot before the barrier of the rival keeper fills (
 icon_side = "rival"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_wait", value = "{rival_barrier_wait}", team = "carrier_opponent" }]
 [piece.barrier_refill]
 doc = "the time the barrier of his team's keeper takes to fill (-25 % = a quarter sooner) (nothing happens while the option of the keeper barrier is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_refill", value = "{barrier_refill}", team = "carrier" }]
 [piece.rival_barrier_refill]
@@ -2117,12 +2161,14 @@ doc = "the time the barrier of the rival keeper takes to fill (-25 % = a quarter
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_refill", value = "{rival_barrier_refill}", team = "carrier_opponent" }]
 [piece.barrier_size]
 doc = "how much the barrier of his team's keeper holds (+20 % = a fifth more shots) (nothing happens while the option of the keeper barrier is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_size", value = "{barrier_size}", team = "carrier" }]
 [piece.rival_barrier_size]
@@ -2130,12 +2176,14 @@ doc = "how much the barrier of the rival keeper holds (+20 % = a fifth more shot
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_size", value = "{rival_barrier_size}", team = "carrier_opponent" }]
 [piece.barrier_power]
 doc = "points of % added to the power a full barrier gives his team's keeper (nothing happens while the option of the keeper barrier is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_power", value = "{barrier_power}", team = "carrier" }]
 [piece.rival_barrier_power]
@@ -2143,12 +2191,14 @@ doc = "points of % added to the power a full barrier gives the rival keeper (not
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "barrier_power", value = "{rival_barrier_power}", team = "carrier_opponent" }]
 [piece.broken_damage]
 doc = "points of % added to the energy a shot takes from his team's keeper while his barrier is broken (nothing happens while the option of the keeper barrier is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "broken_damage", value = "{broken_damage}", team = "carrier" }]
 [piece.rival_broken_damage]
@@ -2156,12 +2206,14 @@ doc = "points of % added to the energy a shot takes from the rival keeper while 
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "broken_damage", value = "{rival_broken_damage}", team = "carrier_opponent" }]
 [piece.keeper_pressure]
 doc = "points of % added to the damage his team's keeper could recover that the next shot makes permanent (nothing happens while the option of the recoverable keeper damage is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "pressure", value = "{keeper_pressure}", team = "carrier" }]
 [piece.rival_keeper_pressure]
@@ -2169,18 +2221,21 @@ doc = "points of % added to the damage the rival keeper could recover that the n
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "pressure", value = "{rival_keeper_pressure}", team = "carrier_opponent" }]
 [piece.rebound_time]
 doc = "more seconds after a shot in which the next one leaves his team's keeper no damage to recover (-1 = one less) (nothing happens while the option of the recoverable keeper damage is off)"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "rebound_time", value = "{rebound_time}", team = "carrier" }]
 [piece.recovery_wait]
 doc = "the seconds without a shot before his team's keeper recovers (-1 = one sooner) (nothing happens while the option of the recoverable keeper damage is off)"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "recovery_wait", value = "{recovery_wait}", team = "carrier" }]
 [piece.rival_recovery_wait]
@@ -2188,12 +2243,14 @@ doc = "the seconds without a shot before the rival keeper recovers (-1 = one soo
 icon_side = "rival"
 role = "effect"
 takes = "units"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "recovery_wait", value = "{rival_recovery_wait}", team = "carrier_opponent" }]
 [piece.recovery_speed]
 doc = "how fast his team's keeper recovers the energy he can get back (nothing happens while the option of the recoverable keeper damage is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "recovery_speed", value = "{recovery_speed}", team = "carrier" }]
 [piece.rival_recovery_speed]
@@ -2201,6 +2258,7 @@ doc = "how fast the rival keeper recovers the energy he can get back (nothing ha
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 blocks = [{ type = "TeamRule", rule = "recovery_speed", value = "{rival_recovery_speed}", team = "carrier_opponent" }]
 [piece.rival_wall_recharge]
@@ -2208,12 +2266,14 @@ doc = "how soon a Castle Wall of the rival team can be raised again (+25 % = a q
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "block"
 plain = true
 blocks = [{ type = "TeamRule", rule = "wall_recharge", value = "{rival_wall_recharge}", team = "carrier_opponent" }]
 [piece.barrier_now]
 doc = "the barrier of his team's keeper at once, in % of all of it (nothing happens while the option of the keeper barrier is off)"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 narrow = true
 needs = "event"
@@ -2223,6 +2283,7 @@ doc = "the barrier of the rival keeper at once, in % of all of it (nothing happe
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 narrow = true
 needs = "event"
@@ -2231,6 +2292,7 @@ blocks = [{ type = "KeeperGauge", of = "barrier", percent = "{rival_barrier_now}
 doc = "the energy of his team's keeper at once, in % of all of it"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 narrow = true
 needs = "event"
@@ -2240,6 +2302,7 @@ doc = "the energy of the rival keeper at once, in % of all of it"
 icon_side = "rival"
 role = "effect"
 takes = "percent"
+icon = "catch"
 plain = true
 narrow = true
 needs = "event"
@@ -2248,6 +2311,7 @@ blocks = [{ type = "KeeperGauge", of = "energy", percent = "{rival_keeper_energy
 doc = "his team's furor gauge at once, in % of all of it (nothing happens while the option of the Furor gauge is off)"
 role = "effect"
 takes = "percent"
+icon = "tension_gain"
 plain = true
 narrow = true
 needs = "event"
@@ -2255,13 +2319,14 @@ blocks = [{ type = "Restore", resource = "VictoryRoadDeluxe.furor_gauge", percen
 [piece.ball_walls]
 role = "effect"
 takes = "yes"
+icon = "block"
 plain = true
 blocks = [{ type = "BallWalls" }]
 [piece.bond]
 doc = "his team's Bond Power at once, in % of the full gauge"
 role = "effect"
 takes = "percent"
-icon = "kizuna"
+icon = "tension_gain"
 plain = true
 narrow = true
 needs = "event"
@@ -2271,7 +2336,7 @@ doc = "the rival team's Bond Power at once, in % of the full gauge"
 icon_side = "rival"
 role = "effect"
 takes = "percent"
-icon = "kizuna"
+icon = "tension_gain"
 plain = true
 narrow = true
 needs = "event"
@@ -2288,6 +2353,7 @@ blocks = [{ type = "TensionSteal", units = "{tension_steal}" }]
 doc = "stamina he gets at once, in % of all of his"
 role = "effect"
 takes = "percent"
+icon = "stamina"
 narrow = true
 needs = "event"
 blocks = [{ type = "Restore", resource = "VRFW.stamina", percent = "{stamina_now}" }]
@@ -2295,6 +2361,7 @@ blocks = [{ type = "Restore", resource = "VRFW.stamina", percent = "{stamina_now
 doc = "spirit points he gets at once, in % of all of his"
 role = "effect"
 takes = "percent"
+icon = "tension_gain"
 narrow = true
 needs = "event"
 blocks = [{ type = "Restore", resource = "VRFW.spirit_points", percent = "{spirit_now}" }]
@@ -2302,17 +2369,19 @@ blocks = [{ type = "Restore", resource = "VRFW.spirit_points", percent = "{spiri
 doc = "while the line holds, no passive of a mod that a rival carries reaches him; the passives of the game itself still do"
 role = "effect"
 takes = "yes"
+icon = "block"
 blocks = [{ type = "Shield", target = "self" }]
 [piece.remove_boosts]
 doc = "what his passives of mods have added up goes back to where it starts; the passives of the game itself stay as they are"
 role = "effect"
 takes = "yes"
+icon = "all_stats"
 needs = "event"
 blocks = [{ type = "RemoveBoosts", target = "self" }]
 [piece.kizuna]
 role = "effect"
 takes = "units"
-icon = "kizuna"
+icon = "tension_gain"
 plain = true
 blocks = [{ type = "KizunaGain", points = "{kizuna}" }]
 # the power of his shots against the keeper
@@ -2356,24 +2425,28 @@ barrier = { on = "match:keeper_shot", when.technique = "{technique}", do.barrier
 doc = "how often a technique is critical, in % of its own chance"
 role = "effect"
 takes = "percent"
+icon = "own_move"
 holes = { kind = "kind" }
 blocks = [{ type = "CriticalRate", percent = "{critical_rate}", kinds = "{kind}" }]
 [piece.critical_chance]
 doc = "how often a technique is critical, in points added to its chance"
 role = "effect"
 takes = "percent"
+icon = "own_move"
 holes = { kind = "kind" }
 blocks = [{ type = "CriticalChance", percent = "{critical_chance}", kinds = "{kind}" }]
 [piece.critical_power]
 doc = "the power of the techniques that are critical"
 role = "effect"
 takes = "percent"
+icon = "own_move"
 holes = { kind = "kind" }
 blocks = [{ type = "CriticalPower", percent = "{critical_power}", kinds = "{kind}" }]
 [piece.critical_miss_power]
 doc = "the power of the techniques that are not critical"
 role = "effect"
 takes = "percent"
+icon = "own_move"
 holes = { kind = "kind" }
 blocks = [{ type = "CriticalMissPower", percent = "{critical_miss_power}", kinds = "{kind}" }]
 # what the shots of his team keep after they beat a block
@@ -2388,7 +2461,7 @@ blocks = [{ type = "ShotThroughPower", percent = "{through_power}" }]
 [piece.down_time]
 role = "effect"
 takes = "percent"
-icon = "duel"
+icon = "physical"
 holes = { duels = { say = "play", words = { hard_attack = "power_charge", hard_block = "power_block", technique = "move" } } }
 blocks = [{ type = "DownTime", percent = "{down_time}", duels = "{duels}" }]
 # the clashes of two keshin
@@ -2396,32 +2469,33 @@ blocks = [{ type = "DownTime", percent = "{down_time}", duels = "{duels}" }]
 role = "effect"
 takes = "percent"
 one_amount = true
-icon = "duel"
+icon = "physical"
 blocks = [{ type = "AuraDuelDamage", percent = "{keshin_damage_taken}" }]
 [piece.keshin_damage_dealt]
 role = "effect"
 takes = "percent"
 one_amount = true
-icon = "duel"
+icon = "physical"
 blocks = [{ type = "AuraDuelDamage", percent = "{keshin_damage_dealt}", side = "given" }]
 # a number of the player that a script of a mod reads: what it does is the script's
 [piece.flag]
 narrow = true
 role = "effect"
 takes = "units"
+icon = "all_stats"
 holes = { name = "text" }
 required = ["name"]
 blocks = [{ type = "PlayerFlag", flag = "{name}", value = "{flag}" }]
 [piece.tactics_effect]
 role = "effect"
 takes = "percent"
-icon = "tactics"
+icon = "intelligence"
 plain = true
 blocks = [{ type = "GeoglyphEffect", percent = "{tactics_effect}" }]
 [piece.tactic_recharge]   # of every special tactic of his team, or only of those of `tactic`
 role = "effect"
 takes = "percent"
-icon = "tactics"
+icon = "recast"
 plain = true
 variants = ["tactic"]
 holes = { tactic = "tactics" }
@@ -2761,6 +2835,8 @@ piece = "chance"
 # A line is said like the game's: «condition, effect amount» (`colon` after the condition), the notes of `notes_ahead`
 # right after the condition (es «durante los próximos 10 segundos»), the others at the end. A `target` puts whose it
 # is between the name of the effect (`{name}`, its `do` text before its amount hole) and its amount (`{value}`).
+# `<effect>_own` in `do` = the text in a rule about one technique; `<effect>_short` = its name alone, for a table of the parts
+# of a rule (`VRFW.rule_parts`), where the name of the `do` text is too long.
 # `{less}` in a `do` text is the amount with its sign turned (what goes down: «tasa de faltas -12 %»). `target.who_position`
 # says a team's positions alone, `{the_names}` with the `_the` form of `item` («del portero», «Goalkeeper Tension Cost»).
 # `itself.<word>`: a who that is one player by himself, said alone in each form («el capitán del equipo»). `de~` before a name: [say.<language>.elide] de: `short` before one of `vowels` (fr "d'"),
@@ -3104,7 +3180,6 @@ shot_blocked = ["on blocking a shot", "when {a_who} blocks a shot"]
 save = ["on making a save", "when {a_who} makes a save"]
 pass = ["on completing a pass", "when {a_who} completes a pass"]
 steal = ["on stealing the ball", "when {a_who} steals the ball"]
-bond_gain = ["on completing a pass", "when {a_who} completes a pass"]
 sprint = ["on sprinting", "when {a_who} sprints"]
 foul = ["on committing a foul", "when {a_who} commits a foul"]
 foul_suffered = ["on being fouled", "when {a_who} is fouled"]
@@ -3179,6 +3254,8 @@ tension_pay = "until your team's next technique"
 shot = "until your team's next shot ends"
 tension_pay_kind = "until your team's next {kind}"
 block_won = "until he wins a block"
+technique_won = "until he wins with a technique"
+technique_won_kind = "until he wins with a {kind} technique"
 max = "(max {max})"
 per_save = "(down to {total})"
 per_miximax = "(max {count})"
@@ -3201,6 +3278,7 @@ alone = "(Non-stackable)"
 alone_stack = "(Non-stackable with another player's)"
 each_player = "(whole team)"
 goal = "until your team scores"
+goal_by = "until he scores himself"
 aura_lost = "until his aura ends"
 [say.en.target]
 teammates = "{name} for his teammates {value}"
@@ -3269,6 +3347,7 @@ block_and_dribble_power = "Block & Dribble Move Power {value}"
 technique_power = "Technique Power {value}"
 technique_power_own = "Power {value}"
 rival_power = "power of the opponent who faces it {value}"
+rival_power_short = "Rival Power"
 technique_power_technique = "Power of {technique} {value}"
 technique_power_family = "{family} Technique Power {value}"
 technique_power_technique_element = "{technique_element} Technique Power {value}"
@@ -3287,6 +3366,7 @@ duel_power = "AT & DF {value}"
 attack_power = "AT {value}"
 move_speed = "Move Speed {value}"
 tension_cost = "Tension Cost {value}"
+tension_cost_short = "Tension"
 tension_cost_kind = "Tension Cost of {kind} Moves {value}"
 tension_cost_techniques = "Special Move Tension Cost {value}"
 tension_cost_family = "{family} Technique Tension Cost {value}"
@@ -3711,7 +3791,6 @@ shot_blocked = ["al bloquear un tiro", "cuando {a_who} bloquea un tiro"]
 save = ["al hacer una parada", "cuando {a_who} hace una parada"]
 pass = ["al completar un pase", "cuando {a_who} completa un pase"]
 steal = ["al robar el balón", "cuando {a_who} roba el balón"]
-bond_gain = ["al completar un pase", "cuando {a_who} completa un pase"]
 sprint = ["al esprintar", "cuando {a_who} esprinta"]
 foul = ["al cometer falta", "cuando {a_who} comete falta"]
 foul_suffered = ["al recibir falta", "cuando {a_who} recibe falta"]
@@ -3786,6 +3865,8 @@ tension_pay = "hasta la siguiente técnica de tu equipo"
 shot = "hasta que acabe el siguiente tiro de tu equipo"
 tension_pay_kind = "hasta la siguiente técnica de {kind} de tu equipo"
 block_won = "hasta que gana un bloqueo"
+technique_won = "hasta que gana con una supertécnica"
+technique_won_kind = "hasta que gana con una supertécnica de {kind}"
 max = "(máx. {max})"
 per_save = "(hasta {total})"
 per_miximax = "(máx. {count})"
@@ -3808,6 +3889,7 @@ alone = "(No acumulable)"
 alone_stack = "(No acumulable con la de otro jugador)"
 each_player = "(todo el equipo)"
 goal = "hasta que marque tu equipo"
+goal_by = "hasta que marque él"
 aura_lost = "hasta que termine su aura"
 [say.es.target]
 teammates = "{name} de sus compañeros {value}"
@@ -3876,6 +3958,7 @@ block_and_dribble_power = "poder de técnica de bloqueo y de regateo {value}"
 technique_power = "poder de supertécnica {value}"
 technique_power_own = "potencia {value}"
 rival_power = "potencia del rival que se le enfrenta {value}"
+rival_power_short = "potencia del rival"
 technique_power_technique = "poder de {technique} {value}"
 technique_power_family = "poder de las supertécnicas {family} {value}"
 technique_power_technique_element = "poder de las supertécnicas de {technique_element} {value}"
@@ -3894,6 +3977,7 @@ duel_power = "AT y DF {value}"
 attack_power = "AT {value}"
 move_speed = "velocidad de movimiento {value}"
 tension_cost = "coste de tensión {value}"
+tension_cost_short = "tensión"
 tension_cost_kind = "coste de tensión de {kind} {value}"
 tension_cost_techniques = "coste de tensión de las supertécnicas {value}"
 tension_cost_family = "coste de tensión de las supertécnicas {family} {value}"
@@ -4318,7 +4402,6 @@ shot_blocked = ["en bloquant un tir", "quand {a_who} bloque un tir"]
 save = ["en faisant un arrêt", "quand {a_who} fait un arrêt"]
 pass = ["en réussissant une passe", "quand {a_who} réussit une passe"]
 steal = ["en récupérant le ballon", "quand {a_who} récupère le ballon"]
-bond_gain = ["en réussissant une passe", "quand {a_who} réussit une passe"]
 sprint = ["en sprintant", "quand {a_who} sprinte"]
 foul = ["en commettant une faute", "quand {a_who} commet une faute"]
 foul_suffered = ["en subissant une faute", "quand {a_who} subit une faute"]
@@ -4393,6 +4476,8 @@ tension_pay = "jusqu'à la prochaine technique de ton équipe"
 shot = "jusqu'à la fin du prochain tir de ton équipe"
 tension_pay_kind = "jusqu'à la prochaine technique de type {kind} de ton équipe"
 block_won = "jusqu'à ce qu'il remporte un blocage"
+technique_won = "jusqu'à ce qu'il gagne avec une technique spéciale"
+technique_won_kind = "jusqu'à ce qu'il gagne avec une technique spéciale de {kind}"
 max = "(max {max})"
 per_save = "(jusqu'à {total})"
 per_miximax = "(max {count})"
@@ -4415,6 +4500,7 @@ alone = "(Non cumulable)"
 alone_stack = "(Non cumulable avec celui d'un autre joueur)"
 each_player = "(toute l'équipe)"
 goal = "jusqu'à ce que ton équipe marque"
+goal_by = "jusqu'à ce qu'il marque lui-même"
 aura_lost = "jusqu'à la fin de son aura"
 [say.fr.target]
 teammates = "{name} pour ses coéquipiers {value}"
@@ -4483,6 +4569,7 @@ block_and_dribble_power = "puissance de technique de blocage et de dribble {valu
 technique_power = "puissance des techniques spéciales {value}"
 technique_power_own = "puissance {value}"
 rival_power = "puissance de l'adversaire qui l'affronte {value}"
+rival_power_short = "puissance adverse"
 technique_power_technique = "puissance de {technique} {value}"
 technique_power_family = "puissance des techniques spéciales {family} {value}"
 technique_power_technique_element = "puissance des techniques spéciales {technique_element} {value}"
@@ -4501,6 +4588,7 @@ duel_power = "AT et DF {value}"
 attack_power = "AT {value}"
 move_speed = "vitesse de déplacement {value}"
 tension_cost = "coût de tension {value}"
+tension_cost_short = "tension"
 tension_cost_kind = "coût de tension de~{kind} {value}"
 tension_cost_techniques = "coût de tension des techniques spéciales {value}"
 tension_cost_family = "coût de tension des techniques spéciales {family} {value}"
@@ -4923,7 +5011,6 @@ shot_blocked = ["beim Blocken eines Schusses", "wenn {a_who} einen Schuss blockt
 save = ["bei einer Parade", "wenn {a_who} pariert"]
 pass = ["bei einem angekommenen Pass", "wenn {a_who} einen Pass an den Mann bringt"]
 steal = ["bei Balleroberung", "wenn {a_who} den Ball erobert"]
-bond_gain = ["bei einem angekommenen Pass", "wenn {a_who} einen Pass an den Mann bringt"]
 sprint = ["beim Sprinten", "wenn {a_who} sprintet"]
 foul = ["bei eigenem Foul", "wenn {a_who} foult"]
 foul_suffered = ["bei erlittenem Foul", "wenn {a_who} gefoult wird"]
@@ -4998,6 +5085,8 @@ tension_pay = "bis zur nächsten Technik deines Teams"
 shot = "bis zum Ende des nächsten Schusses deines Teams"
 tension_pay_kind = "bis zur nächsten {kind}-Technik deines Teams"
 block_won = "bis er einen Block gewinnt"
+technique_won = "bis er mit einer Technik gewinnt"
+technique_won_kind = "bis er mit einer {kind}-Technik gewinnt"
 max = "(max. {max})"
 per_save = "(bis {total})"
 per_miximax = "(max. {count})"
@@ -5020,6 +5109,7 @@ alone = "(Nicht stapelbar)"
 alone_stack = "(Nicht stapelbar mit dem eines anderen Spielers)"
 each_player = "(ganzes Team)"
 goal = "bis dein Team ein Tor schießt"
+goal_by = "bis er selbst ein Tor schießt"
 aura_lost = "bis seine Aura endet"
 [say.de.target]
 teammates = "{name} für seine Mitspieler {value}"
@@ -5088,6 +5178,7 @@ block_and_dribble_power = "Block- und Dribbel-Technik-Kraft {value}"
 technique_power = "Technikstärke {value}"
 technique_power_own = "Stärke {value}"
 rival_power = "Stärke des Gegners, der sich ihr stellt, {value}"
+rival_power_short = "Gegnerstärke"
 technique_power_technique = "Stärke von {technique} {value}"
 technique_power_family = "Stärke der {family}-Spezialtechniken {value}"
 technique_power_technique_element = "{technique_element}-Technikstärke {value}"
@@ -5106,6 +5197,7 @@ duel_power = "AT und DF {value}"
 attack_power = "AT {value}"
 move_speed = "Laufgeschwindigkeit {value}"
 tension_cost = "Spannungskosten {value}"
+tension_cost_short = "Spannung"
 tension_cost_kind = "Spannungskosten von {kind} {value}"
 tension_cost_techniques = "Spannungskosten der Spezialtechniken {value}"
 tension_cost_family = "Spannungskosten der {family}-Spezialtechniken {value}"
@@ -5530,7 +5622,6 @@ shot_blocked = ["quando blocca un tiro", "quando {a_who} blocca un tiro"]
 save = ["quando fa una parata", "quando {a_who} fa una parata"]
 pass = ["quando completa un passaggio", "quando {a_who} completa un passaggio"]
 steal = ["quando recupera palla", "quando {a_who} recupera palla"]
-bond_gain = ["quando completa un passaggio", "quando {a_who} completa un passaggio"]
 sprint = ["quando scatta", "quando {a_who} scatta"]
 foul = ["quando commette fallo", "quando {a_who} commette fallo"]
 foul_suffered = ["quando subisce fallo", "quando {a_who} subisce fallo"]
@@ -5605,6 +5696,8 @@ tension_pay = "fino alla prossima tecnica della tua squadra"
 shot = "fino alla fine del prossimo tiro della tua squadra"
 tension_pay_kind = "fino alla prossima tecnica di {kind} della tua squadra"
 block_won = "finché non vince un blocco"
+technique_won = "finché non vince con una tecnica"
+technique_won_kind = "finché non vince con una tecnica di {kind}"
 max = "(max {max})"
 per_save = "(fino a {total})"
 per_miximax = "(max {count})"
@@ -5627,6 +5720,7 @@ alone = "(Non cumulabile)"
 alone_stack = "(Non cumulabile con quello di un altro giocatore)"
 each_player = "(tutta la squadra)"
 goal = "finché non segna la tua squadra"
+goal_by = "finché non segna lui stesso"
 aura_lost = "finché non finisce la sua aura"
 [say.it.target]
 teammates = "{name} per i suoi compagni {value}"
@@ -5695,6 +5789,7 @@ block_and_dribble_power = "Potenza blocco e dribbling {value}"
 technique_power = "potenza delle tecniche speciali {value}"
 technique_power_own = "potenza {value}"
 rival_power = "potenza dell'avversario che la affronta {value}"
+rival_power_short = "potenza rivale"
 technique_power_technique = "potenza di {technique} {value}"
 technique_power_family = "potenza delle tecniche speciali {family} {value}"
 technique_power_technique_element = "potenza delle tecniche speciali {technique_element} {value}"
@@ -5713,6 +5808,7 @@ duel_power = "AT e DF {value}"
 attack_power = "AT {value}"
 move_speed = "velocità di movimento {value}"
 tension_cost = "costo tensione {value}"
+tension_cost_short = "tensione"
 tension_cost_kind = "costo tensione di {kind} {value}"
 tension_cost_techniques = "costo tensione delle tecniche speciali {value}"
 tension_cost_family = "costo tensione delle tecniche speciali {family} {value}"
@@ -6137,7 +6233,6 @@ shot_blocked = ["ao bloquear um chute", "quando {a_who} bloqueia um chute"]
 save = ["ao fazer uma defesa", "quando {a_who} faz uma defesa"]
 pass = ["ao completar um passe", "quando {a_who} completa um passe"]
 steal = ["ao recuperar a bola", "quando {a_who} recupera a bola"]
-bond_gain = ["ao completar um passe", "quando {a_who} completa um passe"]
 sprint = ["ao fazer um sprint", "quando {a_who} faz um sprint"]
 foul = ["ao cometer falta", "quando {a_who} comete falta"]
 foul_suffered = ["ao sofrer falta", "quando {a_who} sofre falta"]
@@ -6212,6 +6307,8 @@ tension_pay = "até a próxima técnica do seu time"
 shot = "até o fim do próximo chute do seu time"
 tension_pay_kind = "até a próxima técnica de {kind} do seu time"
 block_won = "até ganhar um bloqueio"
+technique_won = "até ganhar com uma técnica"
+technique_won_kind = "até ganhar com uma técnica de {kind}"
 max = "(máx. {max})"
 per_save = "(até {total})"
 per_miximax = "(máx. {count})"
@@ -6234,6 +6331,7 @@ alone = "(Não acumulável)"
 alone_stack = "(Não acumulável com o de outro jogador)"
 each_player = "(time todo)"
 goal = "até o seu time marcar"
+goal_by = "até ele mesmo marcar"
 aura_lost = "até a sua aura terminar"
 [say.pt.target]
 teammates = "{name} para os seus colegas {value}"
@@ -6302,6 +6400,7 @@ block_and_dribble_power = "Poder de Técnicas de Bloqueio e Drible {value}"
 technique_power = "poder das técnicas especiais {value}"
 technique_power_own = "poder {value}"
 rival_power = "poder do adversário que a enfrenta {value}"
+rival_power_short = "poder do rival"
 technique_power_technique = "poder de {technique} {value}"
 technique_power_family = "poder das técnicas especiais {family} {value}"
 technique_power_technique_element = "poder das técnicas especiais de {technique_element} {value}"
@@ -6320,6 +6419,7 @@ duel_power = "AT e DF {value}"
 attack_power = "AT {value}"
 move_speed = "velocidade de movimento {value}"
 tension_cost = "custo de tensão {value}"
+tension_cost_short = "tensão"
 tension_cost_kind = "custo de tensão de {kind} {value}"
 tension_cost_techniques = "custo de tensão das técnicas especiais {value}"
 tension_cost_family = "custo de tensão das técnicas especiais {family} {value}"
@@ -6743,7 +6843,6 @@ shot_blocked = ["シュートブロック時", "{who}のシュートブロック
 save = ["セーブ時", "{who}のセーブ時"]
 pass = ["パス成功時", "{who}のパス成功時"]
 steal = ["ボール奪取時", "{who}のボール奪取時"]
-bond_gain = ["パス成功時", "{who}のパス成功時"]
 sprint = ["ダッシュ時", "{who}のダッシュ時"]
 foul = ["ファウル時", "{who}のファウル時"]
 foul_suffered = ["ファウルを受けた時", "{who}がファウルを受けた時"]
@@ -6818,6 +6917,8 @@ tension_pay = "自チームの次の技まで"
 shot = "自チームの次のシュートが終わるまで"
 tension_pay_kind = "自チームの次の{kind}まで"
 block_won = "ブロックに成功するまで"
+technique_won = "必殺技で勝つまで"
+technique_won_kind = "{kind}の必殺技で勝つまで"
 max = ""   # not said: the box of the skills has 2 lines in Japanese
 per_save = "最大{total}"
 per_miximax = "最大{count}人"
@@ -6840,6 +6941,7 @@ alone = "重複不可"
 alone_stack = "他の選手と重複不可"
 each_player = "チーム全員"
 goal = "自チームが得点するまで"
+goal_by = "自分が得点するまで"
 aura_lost = "オーラが終わるまで"
 [say.ja.target]
 teammates = "味方の{name}{value}"
@@ -6907,6 +7009,7 @@ block_and_dribble_power = "ブロック技・ドリブル技の威力{value}"
 technique_power = "必殺技威力{value}"
 technique_power_own = "威力{value}"
 rival_power = "対峙する相手の威力{value}"
+rival_power_short = "相手の威力"
 technique_power_technique = "{technique}の威力{value}"
 technique_power_family = "{family}系の必殺技威力{value}"
 technique_power_technique_element = "{technique_element}属性の必殺技威力{value}"
@@ -6925,6 +7028,7 @@ duel_power = "ATとDF{value}"
 attack_power = "AT{value}"
 move_speed = "移動速度{value}"
 tension_cost = "テンション消費{value}"
+tension_cost_short = "テンション"
 tension_cost_kind = "{kind}のテンション消費{value}"
 tension_cost_techniques = "必殺技のテンション消費{value}"
 tension_cost_family = "{family}系の必殺技のテンション消費{value}"
@@ -7348,7 +7452,6 @@ shot_blocked = ["封堵射门时", "{who}封堵射门时"]
 save = ["扑救成功时", "{who}扑救成功时"]
 pass = ["传球成功时", "{who}传球成功时"]
 steal = ["抢断成功时", "{who}抢断成功时"]
-bond_gain = ["传球成功时", "{who}传球成功时"]
 sprint = ["冲刺时", "{who}冲刺时"]
 foul = ["犯规时", "{who}犯规时"]
 foul_suffered = ["被犯规时", "{who}被犯规时"]
@@ -7423,6 +7526,8 @@ tension_pay = "直到己方的下一次技能"
 shot = "直到己方的下一次射门结束"
 tension_pay_kind = "直到己方的下一次{kind}"
 block_won = "直到拦截成功"
+technique_won = "直到用必杀技获胜"
+technique_won_kind = "直到用{kind}必杀技获胜"
 max = ""   # not said: the box of the skills has 2 lines in Chinese
 per_save = "最多{total}"
 per_miximax = "最多{count}名"
@@ -7445,6 +7550,7 @@ alone = "不可叠加"
 alone_stack = "不可与其他球员叠加"
 each_player = "全队"
 goal = "直到己方进球"
+goal_by = "直到自己进球"
 aura_lost = "直到灵气结束"
 [say.zh_hans.target]
 teammates = "队友{name}{value}"
@@ -7512,6 +7618,7 @@ block_and_dribble_power = "截球和盘球必杀技威力{value}"
 technique_power = "必杀技威力{value}"
 technique_power_own = "威力{value}"
 rival_power = "对峙对手的威力{value}"
+rival_power_short = "对手威力"
 technique_power_technique = "{technique}的威力{value}"
 technique_power_family = "{family}系必杀技威力{value}"
 technique_power_technique_element = "{technique_element}属性必杀技威力{value}"
@@ -7530,6 +7637,7 @@ duel_power = "AT和DF{value}"
 attack_power = "AT{value}"
 move_speed = "移动速度{value}"
 tension_cost = "士气消耗{value}"
+tension_cost_short = "士气"
 tension_cost_kind = "{kind}的士气消耗{value}"
 tension_cost_techniques = "必杀技的士气消耗{value}"
 tension_cost_family = "{family}系必杀技的士气消耗{value}"
@@ -7953,7 +8061,6 @@ shot_blocked = ["封堵射門時", "{who}封堵射門時"]
 save = ["撲救成功時", "{who}撲救成功時"]
 pass = ["傳球成功時", "{who}傳球成功時"]
 steal = ["搶斷成功時", "{who}搶斷成功時"]
-bond_gain = ["傳球成功時", "{who}傳球成功時"]
 sprint = ["衝刺時", "{who}衝刺時"]
 foul = ["犯規時", "{who}犯規時"]
 foul_suffered = ["被犯規時", "{who}被犯規時"]
@@ -8028,6 +8135,8 @@ tension_pay = "直到己方的下一次技能"
 shot = "直到己方的下一次射門結束"
 tension_pay_kind = "直到己方的下一次{kind}"
 block_won = "直到攔截成功"
+technique_won = "直到用必殺技獲勝"
+technique_won_kind = "直到用{kind}必殺技獲勝"
 max = ""   # not said: the box of the skills has 2 lines in Chinese
 per_save = "最多{total}"
 per_miximax = "最多{count}名"
@@ -8050,6 +8159,7 @@ alone = "不可疊加"
 alone_stack = "不可與其他球員疊加"
 each_player = "全隊"
 goal = "直到己方進球"
+goal_by = "直到自己進球"
 aura_lost = "直到靈氣結束"
 [say.zh_hant.target]
 teammates = "隊友{name}{value}"
@@ -8117,6 +8227,7 @@ block_and_dribble_power = "格擋和盤球技威力{value}"
 technique_power = "必殺技威力{value}"
 technique_power_own = "威力{value}"
 rival_power = "對峙對手的威力{value}"
+rival_power_short = "對手威力"
 technique_power_technique = "{technique}的威力{value}"
 technique_power_family = "{family}系必殺技威力{value}"
 technique_power_technique_element = "{technique_element}屬性必殺技威力{value}"
@@ -8135,6 +8246,7 @@ duel_power = "AT和DF{value}"
 attack_power = "AT{value}"
 move_speed = "移動速度{value}"
 tension_cost = "士氣消耗{value}"
+tension_cost_short = "士氣"
 tension_cost_kind = "{kind}的士氣消耗{value}"
 tension_cost_techniques = "必殺技的士氣消耗{value}"
 tension_cost_family = "{family}系必殺技的士氣消耗{value}"

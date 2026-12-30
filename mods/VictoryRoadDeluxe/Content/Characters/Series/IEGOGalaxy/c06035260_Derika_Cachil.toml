@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Derika_Cachil"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#BA5865", face = "#C0DBD2", iris = "#C69ACB", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#BA5865", face = "#C0DBD2", iris = "#C69ACB", zones = { hair = "c06035260_hair.png" } }
 stats = { kick = 243, control = 184, technique = 208, pressure = 230, physical = 262, intelligence = 205, agility = 263, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Anchors_Aweigh" = 10,
-  "VR.Technique.Power_Shield" = 25,
-  "VR.Technique.Crocodile_Crush" = 36,
-  "VR.Technique.Claw_De_Force" = 49,
-}
+[techniques]
+"VR.Technique.Anchors_Aweigh" = 10
+"VR.Technique.Power_Shield" = 25
+"VR.Technique.Crocodile_Crush" = 36
+"VR.Technique.Claw_De_Force" = 49
 
-[edit.passive]
-name = {
-  en = "Wind Guardian",
-  es = "Guardián del viento",
-  fr = "Gardien du vent",
-  de = "Wächter des Windes",
-  it = "Guardiano del vento",
-  pt = "Guardião do vento",
-  ja = "風の守護者",
-  zh_hans = "风之守护者",
-  zh_hant = "風之守護者",
-}
+[passive]
+name = "Wind_Guardian"
 effects = { catch_power = "+4%", per = "wind" }

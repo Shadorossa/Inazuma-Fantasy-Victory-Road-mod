@@ -2,11 +2,12 @@ type = "VRFW.Game.Code"
 
 # Shop redirect.
 
-# () -> n, from 1, to 1, … from n, to n: a shop id (number) or a mod's shop key (text) each.
-[[VRFW.Command]]
-name = "CMND_VRFW_SHOP_REDIRECTS"
-handler = "ShopRedirects.List"
+[commands]
+prefix = "CMND_VRFW_SHOP_"
+handlers = "ShopRedirects"
+list = [
+  # () -> n, from 1, to 1, … from n, to n: a shop id (number) or a mod's shop key (text) each.
+  { name = "REDIRECTS", handler = "List" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_SHOP_SCREENS"
-handler = "ShopRedirects.Screens"
+  "SCREENS",
+]

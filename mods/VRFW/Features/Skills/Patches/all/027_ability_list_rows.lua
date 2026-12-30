@@ -1,7 +1,8 @@
 -- lua_patch.scope: lazy
 -- menu_engine: the look of the move list's rows (layer team08_02_ability_list_item), VRFW.ability_list_rows
 -- (docs/framework/ability-list-locked.md): a row greyed as a move that is not available, and its two counts (the «E»
--- box and the bag box) hidden. Used by the skill board's pickers, the locked rows and the unlimited copies.
+-- box and the bag box) hidden. Used by the skill board's pickers, the locked rows, the unlimited copies and the synergy
+-- list, whose rows have the same nodes (docs/framework/synergy.md §10).
 if VRFW.ability_list_rows == nil then
   local C = VRFW.commands
   local K = {

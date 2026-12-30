@@ -1,0 +1,22 @@
+# The panel of each person in a local multiplayer match (docs/framework/local-multiplayer.md «The panels»): one in each
+# bottom corner with the player that person moves, their stamina and, while the hold button is down, their techniques and
+# transformations. The menu feed VRFW.local_panels says what each one shows; nothing is drawn between two deliveries.
+# Layers: Menus/local_panels.toml of this feature; look: options.toml [config.local_panels]. Wrapper of PostStep only.
+name = "vrfw_local_panels"
+mod = "VRFW"
+order = 331
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["PostStep"]
+description = "VRFW local multiplayer: one panel per person in the bottom corners"
+
+# The include of soccer_inplay_menu and its twins (battle, training, zigzag dribble) defines PostStep.
+[[files]]
+stem = "soccer_inplay_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "local_panels.lua"
+  marker = "vrfw local panels"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }

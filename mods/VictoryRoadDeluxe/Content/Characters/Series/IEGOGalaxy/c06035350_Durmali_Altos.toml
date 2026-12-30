@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Durmali_Altos"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#46498C", face = "#B7DCE5", iris = "#2A2949", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#46498C", face = "#B7DCE5", iris = "#2A2949", zones = { hair = "c06035350_hair.png" } }
 stats = { kick = 217, control = 215, technique = 185, pressure = 209, physical = 209, intelligence = 215, agility = 232, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 1,
-  "VR.Technique.Crocodile_Crush" = 18,
-  "VR.Technique.Bridge_To_Nowhere" = 20,
-  "VR.Technique.Anchors_Aweigh" = 36,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 1
+"VR.Technique.Crocodile_Crush" = 18
+"VR.Technique.Bridge_To_Nowhere" = 20
+"VR.Technique.Anchors_Aweigh" = 36
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

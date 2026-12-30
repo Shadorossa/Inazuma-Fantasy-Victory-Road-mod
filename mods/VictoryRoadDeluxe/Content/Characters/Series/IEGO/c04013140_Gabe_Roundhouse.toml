@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gabe_Roundhouse"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#C64C44", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#C64C44", face = "#E4A363", iris = "#FE9E52" }
 stats = { kick = 196, control = 213, technique = 193, pressure = 207, physical = 220, intelligence = 201, agility = 219, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 1,
-  "VR.Technique.Nitro_Slap" = 25,
-  "VR.Technique.Capable_Hands" = 38,
-  "VR.Technique.Shot_Stopper" = 65,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 1
+"VR.Technique.Nitro_Slap" = 25
+"VR.Technique.Capable_Hands" = 38
+"VR.Technique.Shot_Stopper" = 65
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

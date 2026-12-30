@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Oggris_Roya"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#57CDAA", face = "#C0DBD2", iris = "#787773", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#57CDAA", face = "#C0DBD2", iris = "#787773", zones = { hair = "c06035460_hair.png" } }
 stats = { kick = 204, control = 217, technique = 198, pressure = 216, physical = 205, intelligence = 225, agility = 228, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flower_Power" = 1,
-  "VR.Technique.The_Tower" = 18,
-  "VR.Technique.Tsunami_Wall" = 38,
-  "VR.Technique.Crystal_Barrier" = 43,
-}
+[techniques]
+"VR.Technique.Flower_Power" = 1
+"VR.Technique.The_Tower" = 18
+"VR.Technique.Tsunami_Wall" = 38
+"VR.Technique.Crystal_Barrier" = 43
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

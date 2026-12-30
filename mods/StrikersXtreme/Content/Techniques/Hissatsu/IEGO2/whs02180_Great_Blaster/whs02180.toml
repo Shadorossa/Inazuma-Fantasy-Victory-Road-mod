@@ -3,6 +3,7 @@ type = "VRFW.Hissatsu"
 
 [[edit]]
 id = "VR.Technique.Great_Blaster"
+goal_event = "ev71_00160"
 trajectory = { points = [[0.0, 2.2]] }
 
 # Great Blaster: in-flight shot aura; its objects are frozen built files beside this file.
@@ -12,3 +13,6 @@ trajectory = { points = [[0.0, 2.2]] }
 id = "great_blaster"
 base = "VR.Effect.Technique_Shot_Void"
 object = "Effects/ev6218gb00/ev6218gb00.objbin"
+hide_ball = true
+# The object was built round a point 0.14 m over its origin; the aura hangs from the ball's centre.
+ball_offset = [0.0, 0.14, 0.0]

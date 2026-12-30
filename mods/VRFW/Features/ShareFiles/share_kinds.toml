@@ -12,9 +12,9 @@ area = "mods"
 name = "vrfw_share_kind_mod"
 form = "archive"
 # Deflated: the text files, the game's raw formats (textures g4tx, models g4mg/g4md/g4pk/g4pkm/g4sk/g4mt/glb,
-# navigation g4nv, collision col, cameras g4cm, tables bin/objbin/ptlb) and native DLLs (nvngx_dlss.dll 56 -> 30 MB),
-# which shrink to 15-60 % of their size. Stored as they are: what is already compressed (PNG, audio hca/flac/acb,
-# video) and `.awb`, which audio reads by range (docs/framework/vrmod.md). The game never reads a package: its files are copied out once.
+# navigation g4nv, collision col, cameras g4cm, tables bin/objbin/ptlb) and native DLLs, which shrink to 15-60 % of their size. Stored as they are: what is already compressed (PNG, audio hca/flac/acb,
+# video) and `.awb`, which audio reads by range (docs/framework/vrmod.md). The game opens its files
+# in the package itself, which is a CPK too.
 deflate = [
     "toml", "lua", "json", "txt", "csv", "md", "xml", "ini", "cfg", "tsv", "glsl", "hlsl",
     "g4tx", "g4mg", "g4md", "g4pk", "g4pkm", "g4sk", "g4mt", "glb", "g4nv", "col", "g4cm", "bin", "objbin", "ptlb",
@@ -28,12 +28,7 @@ table = "menu_text"
 [[add.embed.add]]
 id = "vrfw_share_kind_mod"
 text = {
-  en = "Mod",
-  es = "Mod",
-  fr = "Mod",
-  de = "Mod",
-  it = "Mod",
-  pt = "Mod",
+  all = "Mod",
   ja = "MOD",
   zh_hans = "模组",
   zh_hant = "模組",
@@ -59,17 +54,7 @@ table = "menu_text"
 
 [[add.embed.add]]
 id = "vrfw_share_kind_player"
-text = {
-  en = "Player",
-  es = "Jugador",
-  fr = "Joueur",
-  de = "Spieler",
-  it = "Giocatore",
-  pt = "Jogador",
-  ja = "選手",
-  zh_hans = "球员",
-  zh_hant = "球員",
-}
+text = "VRFW.Common.Player"
 
 # A card build: stats, techniques, equipment and passives.
 [[add]]
@@ -117,17 +102,7 @@ table = "menu_text"
 
 [[add.embed.add]]
 id = "vrfw_share_kind_formation"
-text = {
-  en = "Formation",
-  es = "Formación",
-  fr = "Formation",
-  de = "Formation",
-  it = "Formazione",
-  pt = "Formação",
-  ja = "フォーメーション",
-  zh_hans = "阵型",
-  zh_hant = "陣型",
-}
+text = "VRFW.Common.Formation"
 
 # One kit with its textures.
 [[add]]
@@ -143,17 +118,7 @@ table = "menu_text"
 
 [[add.embed.add]]
 id = "vrfw_share_kind_kit"
-text = {
-  en = "Kit",
-  es = "Equipación",
-  fr = "Tenue",
-  de = "Trikot",
-  it = "Divisa",
-  pt = "Uniforme",
-  ja = "ユニフォーム",
-  zh_hans = "队服",
-  zh_hant = "隊服",
-}
+text = "VRFW.Common.Kit"
 
 # One crest picture with its colours.
 [[add]]
@@ -195,15 +160,9 @@ table = "menu_text"
 [[add.embed.add]]
 id = "vrfw_share_kind_avatar"
 text = {
-  en = "Avatar",
-  es = "Avatar",
-  fr = "Avatar",
-  de = "Avatar",
-  it = "Avatar",
-  pt = "Avatar",
+  all = "Avatar",
   ja = "アバター",
-  zh_hans = "形象",
-  zh_hant = "形象",
+  zh = "形象",
 }
 
 # One Taisen Route board: tiles, requirements and chests.
@@ -219,17 +178,7 @@ table = "menu_text"
 
 [[add.embed.add]]
 id = "vrfw_share_kind_taisen_route"
-text = {
-  en = "Taisen Route",
-  es = "Cadena de partidos",
-  fr = "Chaîne de matchs",
-  de = "Spielkette",
-  it = "Catena di partite",
-  pt = "Cadeia de partidas",
-  ja = "対戦ルート",
-  zh_hans = "对战路线",
-  zh_hant = "對戰路線",
-}
+text = "VRFW.Common.TaisenRoute"
 
 # One event or talk.
 [[add]]
@@ -245,15 +194,12 @@ table = "menu_text"
 [[add.embed.add]]
 id = "vrfw_share_kind_event"
 text = {
+  all = "Evento",
   en = "Event",
-  es = "Evento",
   fr = "Événement",
   de = "Ereignis",
-  it = "Evento",
-  pt = "Evento",
   ja = "イベント",
-  zh_hans = "事件",
-  zh_hant = "事件",
+  zh = "事件",
 }
 
 # A preset of one mod's options.
@@ -269,14 +215,4 @@ table = "menu_text"
 
 [[add.embed.add]]
 id = "vrfw_share_kind_options"
-text = {
-  en = "Options",
-  es = "Opciones",
-  fr = "Options",
-  de = "Optionen",
-  it = "Opzioni",
-  pt = "Opções",
-  ja = "オプション",
-  zh_hans = "选项",
-  zh_hant = "選項",
-}
+text = "VRFW.Common.Options"

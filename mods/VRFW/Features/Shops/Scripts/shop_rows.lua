@@ -15,11 +15,14 @@ local info, warn = VRFW.logger("shop_rows")
 local ROW_STRIDE, ROW_ITEM, ROW_COND, ROW_LINEUP = 0xB8, 0x4, 0x58, 0x60
 local SHOP_ROWS, SHOP_COUNT = 0x38, 0x40
 local LAYER_INST = 0x110
+local ROW_STOCK = VRFW.game.field("ShopRow.Stock")
 local MAX_BLOB, MAX_INST = 4096, 64
 
 local KIND_UNKNOWN, KIND_PHASE, KIND_CHRONICLE, KIND_FLAG, KIND_GAME = 0, 1, 2, 3, 4
 -- a row lock ([[VRFW.Shop.RowLock]]): a = the text id of its lock text
 local KIND_TEXT = 5
+-- a row whose `unlock` asks for a match rank: a = the match (its game id), b = the rank Id
+local KIND_RANK = 6
 local RowLocks = VRFW.shop_row_locks
 -- Condition functions the decoder names (crc32 of their names)
 local FN_GET_PHASE, FN_CHRONICLE_CLEAR, FN_GLOBAL_BIT, FN_GAME_CLEAR = VRFW.crc32("GetPhase"), VRFW.crc32("GetChronicleClearStatusFlag"), VRFW.crc32("GetGlobalBitFlag"), VRFW.crc32("GetSoccerGameClearFlag")
@@ -36,6 +39,8 @@ local LIFTABLE = false
 
 -- row id -> cond, item -> cond, layer instance -> row id, layer instance -> item
 local locked_rows, locked_items, inst_row, inst_item = {}, {}, {}, {}
+-- layer instance -> the row it shows is bought once at most (its stock, or its item's max_stack, is 1)
+local inst_once = {}
 local hits = 0
 
 local rd = VRFW.memory.read
@@ -54,6 +59,7 @@ local answers = {}
 local opened_rows = {}
 local SKIP = "ShopRows.Skip"
 local skipped_by_item, candidate_items = {}, {}
+local shops_replaced = false   -- the shops are CMND_VRFW_SHOP_LOCK_SHOPS's, not the declared ones
 local function forget_skips()
   pcall(VRFW.native.table_clear, SKIP)
   skipped_by_item, candidate_items = {}, {}
@@ -61,7 +67,11 @@ end
 local function reset_rows()
   locked_rows, locked_items, inst_row, inst_item = {}, {}, {}, {}
   row_verdicts, shop_lists, opened_rows, answers = {}, {}, {}, {}
-  forget_skips()
+  -- a skipped row can never be listed under the declared shops, whatever the save: the skips outlive the reset
+  if shops_replaced then
+    forget_skips()
+    shops_replaced = false
+  end
   shops = {}
   for id, r in pairs(DECLARED) do shops[id] = r end
   all_rule = DECLARED_ALL
@@ -307,6 +317,8 @@ local function row_fill_pre(ev)
   if inst and row and inst < MAX_INST then
     inst_row[inst] = rd("u32", row) or 0
     inst_item[inst] = rd("u32", row + ROW_ITEM) or 0
+    local most = VRFW.shop.max_stack(inst_item[inst]) or (ROW_STOCK and rd("u16", row + ROW_STOCK))
+    inst_once[inst] = most == 1
   end
   return nil
 end
@@ -372,11 +384,11 @@ local function start()
   end
   for id, r in pairs(DECLARED) do shops[id] = r end
   all_rule = DECLARED_ALL
-  local row_locks = #RowLocks.rules()
-  if row_locks > 0 then parts[#parts + 1] = string.format("%d row lock(s) until earned", row_locks) end
+  local row_locks = RowLocks.any()
+  if row_locks then parts[#parts + 1] = string.format("%d row lock(s) until earned, the rows that ask for a match rank", #RowLocks.rules()) end
   LIFTABLE = RowLocks.unlock_all_declared()
   if LIFTABLE then parts[#parts + 1] = "every requirement skipped while an unlock-all switch is on" end
-  if n_shops == 0 and not DECLARED_ALL and row_locks == 0 and not LIFTABLE then
+  if n_shops == 0 and not DECLARED_ALL and not row_locks and not LIFTABLE then
     if #decls > 0 or (skipped or 0) > 0 then
       info(string.format("off: %d declaration(s) (%d left out by `when`), no shop: the shops list their rows as the game does", #decls, skipped or 0))
     else
@@ -409,6 +421,7 @@ function ShopRows.Shops(...)
     all_rule = nil
     row_verdicts, answers = {}, {}
     forget_skips()
+    shops_replaced = true
     for _, id in ipairs(ids) do shops[id] = DECLARED[id] or { key = "CMND_VRFW_SHOP_LOCK_SHOPS", keep = {}, items = nil } end
     info(string.format("CMND_VRFW_SHOP_LOCK_SHOPS: %d shop(s) until the title (live %s)", #ids, tostring(LIVE)))
   end
@@ -419,24 +432,36 @@ end
 -- row lock that holds now ({ KIND_TEXT, text id, 0 }), else nil.
 local function lock_of(recorded, shop, item)
   if recorded then return recorded end
-  if not LIVE or not shop or shop == 0 or item == 0 then return nil end
-  local text = RowLocks.locked(band(shop, 0xFFFFFFFF), item)
-  return text and { KIND_TEXT, text, 0 } or nil
+  if not LIVE or shop == 0 or item == 0 then return nil end
+  if shop then
+    shop = band(shop, 0xFFFFFFFF)
+    local text = RowLocks.locked(shop, item)
+    if text then return { KIND_TEXT, text, 0 } end
+  end
+  local game, rank = RowLocks.missing_rank(shop, item)
+  return game and { KIND_RANK, game, rank } or nil
 end
 
--- CMND_VRFW_SHOP_LOCKED(inst[, shop]) -> locked, row_id, kind, a, b
+-- CMND_VRFW_SHOP_LOCKED(inst[, shop]) -> locked, row_id, kind, a, b, item
 function ShopRows.Locked(inst, shop)
   check_reset()
   inst = tonumber(inst) or -1
   local i = math.floor(inst)
   local listed = inst >= 0 and inst < MAX_INST
   local row = listed and (inst_row[i] or 0) or 0
-  local c = row ~= 0 and lock_of(locked_rows[row], tonumber(shop), listed and inst_item[i] or 0) or nil
+  local item = listed and inst_item[i] or 0
+  local c = row ~= 0 and lock_of(locked_rows[row], tonumber(shop), item) or nil
   local k = c or { 0, 0, 0 }
-  return c ~= nil, row, k[1], k[2], k[3]
+  return c ~= nil, row, k[1], k[2], k[3], item
 end
 
--- CMND_VRFW_SHOP_LOCKED_ITEM(item[, shop]) -> locked, kind, a, b
+-- CMND_VRFW_SHOP_ONCE(inst) -> true when the row the instance shows sells one copy at most
+function ShopRows.Once(inst)
+  inst = tonumber(inst)
+  return inst ~= nil and inst_once[math.floor(inst)] == true
+end
+
+-- CMND_VRFW_SHOP_LOCKED_ITEM(item[, shop]) -> locked, kind, a, b (without a shop: the match rank a row of any shop waits for)
 function ShopRows.LockedItem(item, shop)
   check_reset()
   item = tonumber(item) or 0
@@ -480,8 +505,10 @@ end
 
 -- A game text in a language (English when that language has no such file), kept per file and language
 local TEXTS = {}
--- The game texts every source name is read from.
-local SOURCE_TEXT_FILES = { "soccer_game_title", "team_text", "quest_title_text" }
+-- The text file of the series' names (chara_series_config name_text).
+local SERIES_TEXT_FILE = "chara_add_info_text"
+-- The game texts every source name is read from, and the names of the shops and series (ShopRows.Text, .Match).
+local SOURCE_TEXT_FILES = { "soccer_game_title", "team_text", "quest_title_text", "shop_text", SERIES_TEXT_FILE }
 
 -- The rows of game text file `file` in `lang` (English when that language has no such file), read once.
 local function text_table(file, lang)
@@ -523,7 +550,7 @@ end
 local SOURCE_CACHE = {}
 
 function ShopRows.Source(kind, a, b, code)
-  kind, a, b = tonumber(kind) or 0, u32(a), tonumber(b) or 0
+  kind, a, b = tonumber(kind) or 0, u32(a), tonumber(b) or 0  -- the rank of a KIND_RANK is the menu's own: it writes it
   local lang = GameText.language(code)
   local ck = string.format("%d/%d/%d/%s", kind, a, b, lang)
   local c = SOURCE_CACHE[ck]
@@ -552,6 +579,10 @@ function ShopRows.Source(kind, a, b, code)
         if name then form = "beat_chronicle" end
       end
       if not name then form = "chronicle" end
+    elseif kind == KIND_RANK then
+      local S = sources()
+      name = game_title(S, a, lang) or game_team(S, a, b, lang)
+      if name then form = "rank" end
     elseif kind == KIND_GAME then
       local S = sources()
       name = game_title(S, a, lang)
@@ -571,13 +602,6 @@ function ShopRows.Source(kind, a, b, code)
   return form, name or "", number, text
 end
 
--- The text file of the series' names (chara_series_config name_text).
-local SERIES_TEXT_FILE = "chara_add_info_text"
--- The section of VRFW's options.toml with the window's layout, and the kinds of its rows.
-local PLACES = "item_places"
-local PLACE_CHRONICLE, PLACE_CHAIN = "chronicle", "chain"
-local last_places = nil
-
 -- The name in `lang` of the saga whose route holds game `g`: the series of the route's tab ([defaults.game_series] is in
 -- tab order); nil for a game no route of the game's own sagas holds.
 local function game_saga(S, g, lang)
@@ -593,77 +617,54 @@ local function game_saga(S, g, lang)
   return nil
 end
 
--- The Chronicle matches of `games` ({ { game, difficulty }, … } of VRFW.earned.sources) the board offers, one row per
--- match with all its difficulties.
-local function chronicle_places(games, lang)
-  local S, rows, by_game = sources(), {}, {}
-  for _, source in ipairs(games) do
-    local g, d = u32(source[1]), source[2]
-    local open, context = VRFW.call_script("Chronicle.GameOpen", g, d)
-    if open ~= nil then
-      local row = by_game[g]
-      if row == nil then
-        local e = S.game[g] or { teams = {} }
-        row = { kind = PLACE_CHRONICLE, name = game_team(S, g, d, lang) or game_title(S, g, lang) or "", context = context,
-          saga = game_saga(S, g, lang) or "", difficulties = {}, locked = true,
-          crest = VRFW.catalogue.emblem_key(VRFW.catalogue.match_team_crest(e.teams[d] or e.first or 0)) or "" }
-        by_game[g] = row
-        rows[#rows + 1] = row
-      end
-      row.difficulties[#row.difficulties + 1] = { difficulty = d, open = open }
-      row.locked = row.locked and not open
-    end
-  end
-  return rows
+--- The names of Chronicle match `game` at `difficulty` in the game's language `code`: { team, title, saga, crest }, "" for
+--- what it has none of; `crest` = the rival's crest key (for VRFW.how_to_get, docs/framework/how-to-get.md).
+function ShopRows.Match(game, difficulty, code)
+  local S, lang = sources(), GameText.language(code)
+  local e = S.game[game] or { teams = {} }
+  return { team = game_team(S, game, difficulty, lang) or "", title = game_title(S, game, lang) or "",
+    saga = game_saga(S, game, lang) or "",
+    crest = VRFW.catalogue.emblem_key(VRFW.catalogue.match_team_crest(e.teams[difficulty] or e.first or 0)) or "" }
 end
 
--- The chain board tiles of `tiles` (won matches) and `rewards` (chests and rank rewards) of VRFW.earned.sources, one row
--- per tile; `how` = what gives it (empty: a win).
-local function chain_places(tiles, rewards)
-  local rows, seen, entered = {}, {}, {}
-  local function add(key, tile, how)
-    local id = key .. "/" .. tile
-    if seen[id] then return end
-    seen[id] = true
-    if entered[key] == nil then entered[key] = { open = VRFW.call_script("Chronicle.ChainOpen", key) } end
-    if entered[key].open == nil and not entered[key].said then
-      entered[key].said = true
-      info("item places: no board node opens the chain " .. key .. ": shown as open")
-    end
-    rows[#rows + 1] = { kind = PLACE_CHAIN, chain = key, tile = tile, how = how, locked = entered[key].open == false }
-  end
-  for _, t in ipairs(tiles) do add(t[1], t[2], "") end
-  for _, r in ipairs(rewards) do add(r[1], r[2], r[3]) end
-  return rows
+--- Text `id` of game text file `file` in the game's language `code`; "" when there is none.
+function ShopRows.Text(file, id, code)
+  return text_of(file, GameText.language(code), id) or ""
 end
 
---- CMND_VRFW_ITEM_PLACES(item, language code) -> { layout, rows }: where the save can get `item` (the window «Where to get
---- it», docs/framework/shop-locks.md), the places it can play now first. A row: { kind = "chronicle", name, saga, crest,
---- context, difficulties = { { difficulty, open }, … }, locked } or { kind = "chain", chain, tile, how, locked }. No row
---- (logged with the item) when no match, chest or rank reward is known to give it. Item 0 answers the last answer again:
---- the window reads what the menu that opens it asked for.
-function ShopRows.Places(item, code)
-  item = u32(item)
-  if item == 0 then return last_places end
-  local games, tiles, rewards = VRFW.earned.sources(item)
-  local found = chronicle_places(games, GameText.language(code))
-  for _, row in ipairs(chain_places(tiles, rewards)) do found[#found + 1] = row end
-  local rows = {}
-  for _, locked in ipairs({ false, true }) do
-    for _, row in ipairs(found) do
-      if row.locked == locked then rows[#rows + 1] = row end
-    end
+--- The match (its game id) and the rank Id the row of shop `shop` selling `item` still waits for; nil for none.
+function ShopRows.MissingRank(shop, item)
+  return RowLocks.missing_rank(shop, item)
+end
+
+-- The bytes a table's condition cell starts with before its payload.
+local CONDITION_HEADER = 3
+
+--- What the row of shop `shop` selling `item` asks for, from its condition cell `cell` (base64, "" = none): { locked, needs },
+--- `needs` = { kind, a, b } or nil; nil for a row the framework hides. A row is `locked` when that is sure: a row lock, a match
+--- rank, or a Chronicle match not won; what the game alone can tell (a chapter, a flag) is only named.
+function ShopRows.RowState(shop, item, cell)
+  check_reset()
+  local own = lock_of(nil, shop, item)
+  if own ~= nil then return { locked = true, needs = own } end
+  if cell == "" then return { locked = false } end
+  local payload = { table.unpack(VRFW.shop.base64_bytes(cell), CONDITION_HEADER + 1) }
+  if mentions(payload, D.id_of("VRFW_ROW_HIDDEN")) then return nil end
+  local needs = decode(payload)
+  local kind, won = needs[1], nil
+  if kind == KIND_CHRONICLE then
+    won = VRFW.call_script("Chronicle.PieceCleared", needs[2], needs[3])
+  elseif kind == KIND_GAME then
+    won = VRFW.call_script("Chronicle.GameCleared", needs[2], needs[3])
   end
-  info(string.format("item places: item 0x%08X: %s", item, #rows > 0 and (#rows .. " place(s)")
-    or string.format("no known place (%d match row(s), %d chain tile(s) give it outside the board)", #games, #tiles)))
-  last_places = { layout = VRFW.config(PLACES, {}), rows = rows }
-  return last_places
+  if won == true or kind == KIND_UNKNOWN or (kind == KIND_FLAG and FLAG_TEXT[needs[2]] == nil) then return { locked = false } end
+  return { locked = kind == KIND_CHRONICLE, needs = needs }
 end
 
 start()
 
 -- The script load (off the game thread) reads the sources and the game language's texts, so the shop's first locked
--- row no longer reads the team table and the text files on the game thread (404 ms, 2026-11-23).
+-- row, and the window «How to get it», read no team table and no text file on the game thread (404 ms, 2026-11-23).
 local function warm_sources()
   sources()
   local ok, lang = pcall(VRFW.files.game_language)
@@ -671,9 +672,10 @@ local function warm_sources()
   for _, file in ipairs(SOURCE_TEXT_FILES) do text_table(file, lang) end
 end
 
+local warmed, unread = pcall(warm_sources)
+if not warmed then warn("sources not read at the load: " .. tostring(unread)) end
+
 if LIVE then
-  local warmed, why = pcall(warm_sources)
-  if not warmed then warn("sources not read at the load: " .. tostring(why)) end
   VRFW.on("hook:ShopRows.Condition:post", row_cond_post)
   -- the kept answers go when what decides them may have changed: a menu that opens (progress, the unlock-all setting),
   -- a purchase or an item added to the bag (a twin row's holding condition, an earned row) in the shop itself
@@ -689,7 +691,7 @@ end
 
 -- The first load of a slot without an earned record: what the save already owns counts as earned (once).
 -- At the game's load of the slot (save:loaded) and at the slot load that follows it (the players' lists are held then).
-if #RowLocks.rules() > 0 then
+if RowLocks.any() then
   local function seed(slot)
     local ok, why = pcall(RowLocks.seed_owned, slot)
     if not ok then warn("earned record seed: " .. tostring(why)) end

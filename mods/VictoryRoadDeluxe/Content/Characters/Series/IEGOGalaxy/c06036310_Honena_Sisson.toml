@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Honena_Sisson"
 tags = ["wall", "captain"]
-
-[edit.model]
 colours = { hair = "#B8311B", face = "#F6E5CB", iris = "#000000", skin = "#F5E5CB" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 234, control = 165, technique = 201, pressure = 213, physical = 236, intelligence = 209, agility = 193, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 1,
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Fire_Drill" = 29,
-  "VR.Technique.Magmire" = 50,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 1
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Fire_Drill" = 29
+"VR.Technique.Magmire" = 50
 
-[edit.passive]
-name = {
-  en = "Clean Tackle",
-  es = "Entrada limpia",
-  fr = "Tacle propre",
-  de = "Sauberes Tackling",
-  it = "Entrata pulita",
-  pt = "Desarme limpo",
-  ja = "クリーンタックル",
-  zh_hans = "干净铲断",
-  zh_hant = "乾淨鏟斷",
-}
+[passive]
+name = "Clean_Tackle"
 effects = { tension = "+1", on = "VR.Event.Block_Won", stack = { max = 3, per = "half" } }

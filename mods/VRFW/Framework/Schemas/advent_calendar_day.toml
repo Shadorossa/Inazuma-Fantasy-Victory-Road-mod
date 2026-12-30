@@ -1,0 +1,31 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the days of the advent calendar with a picture of their own (type VRFW.AdventCalendar.Day,
+# docs/framework/mod-layout-v2.md section 9k). Read by Features/AdventCalendar/Scripts/advent_days.lua.
+
+[[add]]
+id = "VRFW.AdventCalendar.Day"
+version = 1
+label = {
+  en = "Advent calendar days",
+  es = "Días del calendario de adviento",
+}
+doc = {
+  en = "The picture the small cell of one day of the advent calendar shows in place of its gift box.",
+  es = "El dibujo que la casilla pequeña de un día del calendario de adviento enseña en lugar de su caja de regalo.",
+}
+
+[add.entry.AdventCalendarDay]
+doc = "one day whose cell shows a picture, before and after its prize is claimed; its prize stays the one of its kind of day, and a day with `card` gives its player and no prize. A Sunday and a day with a big card have no small cell: nothing changes there"
+date = { type = "string", required = true, doc = "its day: date = \"2026-12-30\"" }
+atlas = { type = "string", required = true, doc = "the texture that holds the picture (#/menu/….g4tx), which the declaring mod also adds to the resources of the menu advent_calendar_menu" }
+sprite = { type = "string", required = true, doc = "the picture's name inside the texture; the cell draws it 132 x 120" }
+card = { type = "card", doc = "the player this day gives: the card at the foot shows his name, `description`, `icon` and `banner` when the cursor comes to his day, claimed or not, in place of the prize" }
+description = { type = "text", doc = "with `card`: the text under his name, a text key or the text in place in each language" }
+icon = { type = "string", doc = "with `card`, required: the picture at the left of the card at the foot, a name inside `atlas`; drawn 216 x 164" }
+banner = { type = "string", doc = "with `card`, required: the picture at its right, a name inside `atlas`; drawn 628 x 240 (an empty corner of the texture shows none)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.AdventCalendarDay.id]
+type = "name"
+required = true
+doc = "key <mod>.<name>"

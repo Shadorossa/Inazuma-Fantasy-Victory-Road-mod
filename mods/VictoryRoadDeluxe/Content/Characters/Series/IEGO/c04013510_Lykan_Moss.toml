@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lykan_Moss"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#5F7621", face = "#BE8044", iris = "#000000", skin = "#B47641" }
-
-[edit.param]
 stats = { kick = 149, control = 224, technique = 117, pressure = 217, physical = 282, intelligence = 228, agility = 259, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crocodile_Crush" = 28,
-  "VR.Technique.Twist_N_Clout" = 38,
-  "VR.Technique.Crystal_Barrier" = 43,
-  "VR.Technique.Venus_Balltrap" = 54,
-}
+[techniques]
+"VR.Technique.Crocodile_Crush" = 28
+"VR.Technique.Twist_N_Clout" = 38
+"VR.Technique.Crystal_Barrier" = 43
+"VR.Technique.Venus_Balltrap" = 54
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

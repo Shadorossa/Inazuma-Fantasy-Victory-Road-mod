@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Emilia_Odde"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#C7D1D7", face = "#F7E5CB", iris = "#9598C7", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#C7D1D7", face = "#F7E5CB", iris = "#9598C7" }
 stats = { kick = 166, control = 227, technique = 220, pressure = 205, physical = 198, intelligence = 224, agility = 232, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crystal_Barrier" = 21,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Hydro_Breath" = 52,
-  "VR.Technique.Shadow_Catch" = 56,
-}
+[techniques]
+"VR.Technique.Crystal_Barrier" = 21
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Hydro_Breath" = 52
+"VR.Technique.Shadow_Catch" = 56
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

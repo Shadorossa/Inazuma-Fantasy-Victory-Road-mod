@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shari_Gin"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036780_hair.png" } }
 stats = { kick = 204, control = 239, technique = 271, pressure = 197, physical = 176, intelligence = 221, agility = 236, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 1,
-  "VR.Technique.Lightning_Bolt" = 13,
-  "VR.Technique.In_Line_Stampede" = 37,
-  "VR.Technique.Eye_Of_The_Storm" = 52,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 1
+"VR.Technique.Lightning_Bolt" = 13
+"VR.Technique.In_Line_Stampede" = 37
+"VR.Technique.Eye_Of_The_Storm" = 52
 
-[edit.passive]
-name = {
-  en = "Final Reserve",
-  es = "Reserva final",
-  fr = "Réserve finale",
-  de = "Letzte Reserve",
-  it = "Riserva finale",
-  pt = "Reserva final",
-  ja = "最後の蓄え",
-  zh_hans = "最后储备",
-  zh_hant = "最後儲備",
-}
+[passive]
+name = "Final_Reserve"
 effects = { tension_cost = "-5%", if = { third = "last" }, to = "team" }

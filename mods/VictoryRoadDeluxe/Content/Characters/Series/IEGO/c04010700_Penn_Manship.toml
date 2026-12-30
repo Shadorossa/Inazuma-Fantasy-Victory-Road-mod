@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Penn_Manship"
 tags = ["speedster", "acrobat"]
-
-[edit.model]
 colours = { hair = "#4F4861", face = "#F7E5CB", iris = "#FECAAA", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 240, control = 238, technique = 306, pressure = 216, physical = 174, intelligence = 246, agility = 178, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 22,
-  "VR.Technique.Air_Ride" = 30,
-  "VR.Technique.Will_O_The_Wisp_Shot" = 52,
-  "VR.Technique.Tornado_Tunnel" = 67,
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 22
+"VR.Technique.Air_Ride" = 30
+"VR.Technique.Will_O_The_Wisp_Shot" = 52
+"VR.Technique.Tornado_Tunnel" = 67
 
-[edit.passive]
-name = {
-  en = "Wind Rhythm",
-  es = "Ritmo de Viento",
-  fr = "Rythme du Vent",
-  de = "Wind-Rhythmus",
-  it = "Ritmo del Vento",
-  pt = "Ritmo do Vento",
-  ja = "風のリズム",
-  zh_hans = "风之节奏",
-  zh_hant = "風之節奏",
-}
+[passive]
+name = "Wind_Rhythm"
 effects = { move_speed = "+2%", to = "wind" }

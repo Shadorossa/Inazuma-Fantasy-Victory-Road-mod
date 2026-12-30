@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Norlan_Rikwatta"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#505372", face = "#88B4A5", iris = "#B57501", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#505372", face = "#88B4A5", iris = "#B57501" }
 stats = { kick = 288, control = 205, technique = 161, pressure = 174, physical = 290, intelligence = 188, agility = 258, stamina = 248 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 1,
-  "VR.Technique.Utter_Gutsiness_Catch" = 20,
-  "VR.Technique.Dust_Devil" = 33,
-  "VR.Technique.Sand_Blaster" = 49,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 1
+"VR.Technique.Utter_Gutsiness_Catch" = 20
+"VR.Technique.Dust_Devil" = 33
+"VR.Technique.Sand_Blaster" = 49
 
-[edit.passive]
-name = {
-  en = "Energy Management",
-  es = "Gestión de energía",
-  fr = "Gestion de l'énergie",
-  de = "Kräftehaushalt",
-  it = "Gestione delle energie",
-  pt = "Gestão de energia",
-  ja = "エネルギー管理",
-  zh_hans = "体能管理",
-  zh_hant = "體能管理",
-}
+[passive]
+name = "Energy_Management"
 effects = { tension_cost = "-3%", to = "team" }

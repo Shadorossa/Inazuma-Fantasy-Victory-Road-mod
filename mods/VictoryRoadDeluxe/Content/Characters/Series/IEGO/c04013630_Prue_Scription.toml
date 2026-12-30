@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Prue_Scription"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#987833", face = "#F8C89A", iris = "#A3BD67", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#987833", face = "#F8C89A", iris = "#A3BD67" }
 growth_pattern = "specialist"
 stats = { kick = 188, control = 182, technique = 165, pressure = 211, physical = 238, intelligence = 223, agility = 194, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 11,
-  "VR.Technique.Spin_Meister" = 18,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Tesla_Coil" = 45,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 11
+"VR.Technique.Spin_Meister" = 18
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Tesla_Coil" = 45
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

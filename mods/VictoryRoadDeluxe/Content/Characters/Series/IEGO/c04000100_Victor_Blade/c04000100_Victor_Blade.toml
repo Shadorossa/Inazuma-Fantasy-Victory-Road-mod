@@ -1,23 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Victor_Blade@GO1"
 tags = ["striker", "rookie"]
-
-[edit.model]
-colours = { hair = "#2F456E", face = "#F1D5BD", iris = "#EEAF4B", skin = "#F1D5BD" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 1,
-  "VR.Technique.Doom_Dive_Drive" = 1,
-  "VR.Technique.Bicycle_Slash" = 13,
-  "VR.Technique.Supernatural_Strike" = 20,
-}
+colours = { hair = "#2F456E", face = "#F1D5BD", iris = "#EEAF4B" }
 spirit = { "VR.Keshin.Lancelot" = 43 }
 miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Doomsword_Slash" = 1
+"VR.Technique.Doom_Dive_Drive" = 1
+"VR.Technique.Bicycle_Slash" = 13
+"VR.Technique.Supernatural_Strike" = 20
+
+[passive]
 name = {
   en = "Striker's Blade",
   es = "Hoja del delantero",
@@ -31,16 +25,16 @@ name = {
 }
 effects = { shot_power = "+5%", on = "VR.Event.Duel_Won", stack = { max = 2, seconds = 20 } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, stamina = 230 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.Lancelot" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 230 }

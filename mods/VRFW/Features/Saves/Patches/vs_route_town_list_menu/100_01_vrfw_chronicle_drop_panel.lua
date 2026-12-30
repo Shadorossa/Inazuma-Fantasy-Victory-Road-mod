@@ -19,7 +19,7 @@ do
   D.SKILL = 2580586398                              -- (item, n): 7 element, 13 aura type, 17 chara, 19 partner card
   D.FACE = 346643487
   D.ALPHA = 4231609516                              -- (layer, instance, 1, alpha, mesh)
-  D.ANALOG, D.CHECK, D.CTRL = 1440697067, 4265778440, 1332654303
+  D.ANALOG = 1440697067
   D.W_UP, D.W_DOWN = 2649361876, 1098743808
   D.BANDS = {
     [0] = {1716659057, 4284183243, 2287747677, 372824062, 1631577960},
@@ -262,13 +262,9 @@ end
         end
       end
     end
-    local function on(c)
-      local r = VRFW.host.command(D.CHECK, D.CTRL, c)
-      return r == true
-    end
-    if on(D.W_UP) then
+    if VRFW.input_news.down(D.W_UP) then
       D.scroll(-1)
-    elseif on(D.W_DOWN) then
+    elseif VRFW.input_news.down(D.W_DOWN) then
       D.scroll(1)
     end
     local y = VRFW.host.command(D.ANALOG, 3)

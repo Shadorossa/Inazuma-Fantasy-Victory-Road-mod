@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "muay_tigers"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Saints_Way_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium_2", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_06",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Saints_Way_Stadium_2",
+      image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx",
+      image_name = "ev_bb_s17g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Muay_Tigers"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
-kit = "go3_0500_kit"
+kit = "VR.Kit.Muay_Tigers"
 emblem = "VR.Crest.Muay_Tigers"
-tactics = ["VR.Technique.Bull_Horns", "VR.Technique.Roar_Of_Resolve", "VR.Technique.Mark_Of_The_Berserker"]
-skills = []
+tactics = [
+  "VR.Technique.Bull_Horns",
+  "VR.Technique.Roar_Of_Resolve",
+  "VR.Technique.Mark_Of_The_Berserker",
+]
 stadium = "VR.Stadium.Saints_Way_Stadium_2"
 captain = "VR.Character.Napa_Rattana"
 members = [

@@ -1,30 +1,22 @@
 type = "VRFW.Character"
 
 # Owner 2026-11-23: the orange-headband Mark figure is the first-game Mark Evans's pose.
-[[edit]]
-id = "VR.Character.Mark_Evans@IE1"
 tags = ["captain", "wall"]
-
-[edit.base]
-birthday = { month = 8, day = 22 }
-
-[edit.model]
-colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10", skin = "#F1B787" }
-
-[edit.param]
+colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10" }
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 },
-  "VR.Technique.Dimensional_Hand" = 40,
-  "VR.Technique.Hammer_Of_Fury" = 42,
-  "VR.Technique.God_Catch" = 60,
-}
 spirit = { "VR.Keshin.Great_Genie" = 1 }
 
-[edit.passive]
+[base]
+birthday = { month = 8, day = 22 }
+
+[techniques]
+"VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 }
+"VR.Technique.Dimensional_Hand" = 40
+"VR.Technique.Hammer_Of_Fury" = 42
+"VR.Technique.God_Catch" = 60
+
+[passive]
 name = {
   en = "Captain's Comeback",
   es = "Remontada del capitán",
@@ -38,27 +30,27 @@ name = {
 }
 effects = { technique_stat = "+2%", if = { score = "losing" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"
 menu_pose = "VictoryRoadDeluxe.Pose.Mamoru_Endo_490073100"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
 rank = 5
 growth = "normal"
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Fist_Of_Justice" = 1,
   "VR.Technique.Dimensional_Hand" = 40,

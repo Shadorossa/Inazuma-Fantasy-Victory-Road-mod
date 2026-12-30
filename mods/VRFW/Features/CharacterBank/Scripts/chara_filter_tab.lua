@@ -4,13 +4,12 @@ CharaFilterTab = CharaFilterTab or {}
 
 local info, warn = VRFW.logger("chara_filter_tab")
 
--- the type of the files that declare the tab (their [[add]] records)
+-- the type of the files that declare the tabs (their [[add]] records)
 local TYPE = "VRFW.Menu.CharaFilterTab"
--- the tab's name when several declarations share it (each one is a group of its rows)
-local SHARED_TAB_TEXT = "VRFW.chara_filter_tab_shared"
--- rows with card masks the tab holds (bits of the u32 the store stub writes, prebuilt/chara_filter.rs `MAX_ROWS`)
+-- rows with card masks all the tabs hold together (bits of the u32 the store stub writes, prebuilt/chara_filter.rs
+-- `MAX_ROWS`)
 local MAX_ROWS = 32
--- rows the tab holds in a script list's window: the native row loops compare with a signed byte
+-- rows one tab lists: the native row loops compare with a signed byte
 local MAX_LISTED = 127
 -- the callback the test stub calls
 local TAB_PASS = "CharaFilterTab.Pass"
@@ -18,7 +17,7 @@ local TAB_PASS = "CharaFilterTab.Pass"
 -- chara_filter_masks, script/prebuilt/chara_filter.rs `TAB_KINDS`)
 local TAB_KINDS = { body_build = true, passive_tags = true }
 -- the fact kinds a tab lists only in a window a script's player list opens (VRFW.chara_filter_window): that list tests
--- them itself, so they have no card masks; their groups come after the others
+-- them itself, so they have no card masks; their tabs come after the others
 local LIST_KINDS = { club = true, mods = true }
 
 local u32 = VRFW.ids.unsigned
@@ -85,8 +84,8 @@ local function extend_album()
   return true
 end
 
--- the declared tab, or nil: every valid declaration (load order) is a group of its kind's rows, the script lists'
--- groups last; the first group gives the icon and the symbol, its text names the tab unless several groups share it
+-- the declared tabs, or nil: every valid declaration (load order) is a group of its kind's rows with a tab of its own,
+-- the script lists' groups last
 local function declared_tab()
   local tab = nil
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
@@ -102,10 +101,13 @@ local function declared_tab()
       warn(where .. ": rows \"" .. tostring(d.rows) .. "\" is not a rows kind of a filter tab (body_build, passive_tags, "
         .. "club, mods) (left out)")
     elseif tab and tab.kinds[d.rows] then
-      warn(where .. ": rows \"" .. d.rows .. "\" are already in the tab (left out)")
+      warn(where .. ": rows \"" .. d.rows .. "\" already have a tab (left out)")
     else
       tab = tab or { groups = {}, kinds = {} }
-      tab.groups[#tab.groups + 1] = { kind = d.rows, mod = tostring(f.mod), list = LIST_KINDS[d.rows] == true, decl = d }
+      local icon = tostring(d.icon)
+      tab.groups[#tab.groups + 1] = { kind = d.rows, mod = tostring(f.mod), list = LIST_KINDS[d.rows] == true,
+        text = d.text, icon = VRFW.crc32(icon), icon_off = VRFW.crc32(icon .. "_off"),
+        symbol = VRFW.crc32(tostring(d.symbol)) }
       tab.kinds[d.rows] = true
     end
   end
@@ -119,26 +121,8 @@ local function declared_tab()
       if group.list then ordered[#ordered + 1] = group end
     end
     tab.groups = ordered
-    -- the first group gives the icon and the symbol, its text names the tab unless several groups share it
-    local lead = ordered[1].decl
-    local icon = tostring(lead.icon)
-    tab.text = #ordered > 1 and SHARED_TAB_TEXT or lead.text
-    tab.icon, tab.icon_off, tab.symbol = VRFW.crc32(icon), VRFW.crc32(icon .. "_off"), VRFW.crc32(tostring(lead.symbol))
-    tab.mod = ordered[1].mod
-    for _, group in ipairs(ordered) do group.decl = nil end
   end
   return tab
-end
-
--- the rows a window of this kind lists: every row in a window a script list opened, else the rows before the first
--- script-list group
-local function rows_listed(script_list)
-  local n = 0
-  for _, group in ipairs(CharaFilterTab.tab.groups) do
-    if group.list and not script_list then break end
-    n = group.last
-  end
-  return n
 end
 
 -- the native row loops count `n` rows (the tab builder and the full rebuild); true when both are written
@@ -152,22 +136,22 @@ local function write_row_count(n)
   return true
 end
 
--- the tab's rows, group by group: { name, text | text_id | label, group, of = the row's index in its kind }. The rows
--- with card masks come first and take the filter's MAX_ROWS bits; a script list tests its own rows, so they take none.
--- The rows past their limit are left out with a warning.
+-- every tab's rows, group by group: { name, text | text_id | label }. The rows with card masks come first and take the
+-- filter's MAX_ROWS bits; a script list tests its own rows, so they take none. The rows past their limit are left out
+-- with a warning.
 local function tab_rows(tab)
   local rows = {}
-  for g, group in ipairs(tab.groups) do
-    local kind_rows = Facts.rows(group.kind) or {}
+  for _, group in ipairs(tab.groups) do
     group.first = #rows + 1
-    local limit = group.list and MAX_LISTED or MAX_ROWS
-    for i, r in ipairs(kind_rows) do
+    local limit = group.list and #rows + MAX_LISTED or MAX_ROWS
+    for _, r in ipairs(Facts.rows(group.kind) or {}) do
       if #rows >= limit then
-        warn(string.format("%s: the tab holds %d rows: %s rows from %s on are left out", group.mod, limit, group.kind,
-          tostring(r.name)))
+        warn(string.format("%s: %s rows from %s on are left out (%s)", group.mod, group.kind, tostring(r.name),
+          group.list and "a tab lists " .. MAX_LISTED .. " rows"
+            or "the tabs the bank tests hold " .. MAX_ROWS .. " rows together"))
         break
       end
-      rows[#rows + 1] = { name = r.name, text = r.text, text_id = r.text_id, label = r.label, group = g, of = i }
+      rows[#rows + 1] = { name = r.name, text = r.text, text_id = r.text_id, label = r.label }
     end
     group.last = #rows
   end
@@ -192,7 +176,7 @@ local function start()
   end
   local rows = tab_rows(tab)
   if #rows == 0 then
-    info(tab.mod .. " declares a player filter tab but its rows kinds have no rows: no tab")
+    info("the declared player filter tabs have no rows: no tab")
     return
   end
   local ok, at = pcall(VRFW.hook.address, TAB_PASS)
@@ -212,14 +196,15 @@ local function start()
   end
   CharaFilterTab.rows = rows
   CharaFilterTab.tab = tab
-  if not write_row_count(rows_listed(false)) then
+  -- the first tab's rows, so a build that refuses the write keeps the season tab left out; every tab change writes its own
+  if not write_row_count(tab.groups[1].last) then
     CharaFilterTab.rows, CharaFilterTab.tab = nil, nil
     VRFW.error("chara_filter_tab: the row count was not written (see the patch lines above): no tab")
     return
   end
   tab.album = extend_album()
-  -- the bits of each group's rows (0 = a script list's group, which that list tests): a player passes the tab when, in
-  -- every group with a ticked row, he holds one
+  -- the bits of each group's rows (0 = a script list's group, which that list tests): a player passes when, in every
+  -- group with a ticked row, he holds one
   for _, group in ipairs(tab.groups) do
     group.mask = 0
     for i = group.first, group.list and 0 or group.last do group.mask = group.mask + 2 ^ (i - 1) end
@@ -228,11 +213,11 @@ local function start()
   for i, r in ipairs(rows) do names[i] = r.name end
   local kinds = {}
   for i, group in ipairs(tab.groups) do kinds[i] = group.kind end
-  info(string.format("tab of %s in the season slot: %s, %d rows (%s)%s", tab.mod, table.concat(kinds, " + "), #rows,
-    table.concat(names, " "), tab.album and "; the album's filter lists it too" or ""))
+  info(string.format("%d tab(s) in the season slot: %s, %d rows (%s)%s", #kinds, table.concat(kinds, ", "), #rows,
+    table.concat(names, " "), tab.album and "; the album's filter lists them too" or ""))
 end
 
--- [card id] = mask of the tab's rows his character holds: built in Rust from the same declarations, character tables
+-- [card id] = mask of the tabs' rows his character holds: built in Rust from the same declarations, character tables
 -- and archetype tags (VRFW.prebuilt chara_filter_masks)
 local function card_masks()
   if CharaFilterTab.mask_of then return CharaFilterTab.mask_of end
@@ -259,35 +244,36 @@ VRFW.on("hook:" .. TAB_PASS, function(ev)
   return { ret = 1 }
 end)
 
--- () -> per group, in row order: its fact kind, first row, last row (1-based, rows of the whole tab), 1 = a script
--- list's group (shown only in a window a script list opens); nothing when there is no tab
+-- () -> per tab, in order: its fact kind, first row, last row (1-based, over the rows of every tab), 1 = a script
+-- list's tab (shown only in a window a script list opens), text key, icon, icon_off, symbol; nothing when there is none
 function CharaFilterTab.CmdGroups()
   local tab = CharaFilterTab.tab
   if not tab then return end
   local out = {}
   for _, group in ipairs(tab.groups) do
-    out[#out + 1] = group.kind
-    out[#out + 1] = group.first
-    out[#out + 1] = group.last
-    out[#out + 1] = group.list and 1 or 0
+    for _, v in ipairs({ group.kind, group.first, group.last, group.list and 1 or 0, group.text, group.icon,
+      group.icon_off, group.symbol }) do
+      out[#out + 1] = v
+    end
   end
   return table.unpack(out)
 end
 
--- (script list) -> the rows the window about to open lists (script list 1: a window a script's player list opened,
--- every row; 0: the rows before the script lists' groups), written into the native row loops; 0 = no tab or not written
-function CharaFilterTab.CmdRows(script_list)
-  if not CharaFilterTab.tab then return 0 end
-  local n = rows_listed(script_list == 1 or script_list == true)
+-- (tab, 1-based) -> the rows of that tab, written into the native row loops for the list the window is about to build;
+-- 0 = no such tab or not written
+function CharaFilterTab.CmdRows(index)
+  local group = CharaFilterTab.tab and CharaFilterTab.tab.groups[index]
+  if not group then return 0 end
+  local n = group.last - group.first + 1
   if not write_row_count(n) then
-    warn("the tab's row count " .. n .. " was not written (see the patch lines above)")
+    warn("the row count " .. n .. " of the tab " .. group.kind .. " was not written (see the patch lines above)")
     return 0
   end
   return n
 end
 
--- () -> n, tab text key, icon, icon_off, symbol, album (1 = the album's filter lists it), then per row: its text (a
--- text key, or a game text id as a number), its fallback label (the row's own label, else its name) (0 = no tab)
+-- () -> n, album (1 = the album's filter lists the tabs), then per row of every tab: its text (a text key, or a game
+-- text id as a number), its fallback label (the row's own label, else its name) (0 = no tab)
 function CharaFilterTab.CmdTab()
   local rows, tab = CharaFilterTab.rows, CharaFilterTab.tab
   if not rows or not tab then return 0 end
@@ -296,7 +282,7 @@ function CharaFilterTab.CmdTab()
     out[#out + 1] = r.text_id or r.text or ""
     out[#out + 1] = r.label or r.name
   end
-  return #rows, tab.text, tab.icon, tab.icon_off, tab.symbol, tab.album and 1 or 0, table.unpack(out)
+  return #rows, tab.album and 1 or 0, table.unpack(out)
 end
 
 start()

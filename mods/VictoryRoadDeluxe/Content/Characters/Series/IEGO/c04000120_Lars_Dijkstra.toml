@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lars_Dijkstra"
 tags = ["speedster", "brain"]
-
-[edit.model]
-colours = { hair = "#ABA068", face = "#BB8652", iris = "#030303", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#ABA068", face = "#BB8652", iris = "#030303" }
 growth_pattern = "specialist"
 stats = { kick = 188, control = 251, technique = 232, pressure = 201, physical = 169, intelligence = 228, agility = 174, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 17,
-  "VR.Technique.Easy_Breezy_Kid" = 30,
-  "VR.Technique.Slice_And_Dice" = 44,
-  "VR.Technique.Spinning_Cut" = 44,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 17
+"VR.Technique.Easy_Breezy_Kid" = 30
+"VR.Technique.Slice_And_Dice" = 44
+"VR.Technique.Spinning_Cut" = 44
 
-[edit.passive]
-name = {
-  en = "Order and Harmony",
-  es = "Orden y concierto",
-  fr = "Ordre et harmonie",
-  de = "Ordnung und Einklang",
-  it = "Ordine e armonia",
-  pt = "Ordem e harmonia",
-  ja = "秩序と調和",
-  zh_hans = "秩序与和谐",
-  zh_hant = "秩序與和諧",
-}
+[passive]
+name = "Order_And_Harmony"
 effects = { control = "+2%", to = "team" }

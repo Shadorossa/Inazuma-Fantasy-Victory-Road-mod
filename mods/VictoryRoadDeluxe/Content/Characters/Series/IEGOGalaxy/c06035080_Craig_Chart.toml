@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Craig_Chart"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#C77454", face = "#C77454", iris = "#AF8A18", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "", face = "#C77454", iris = "#AF8A18", zones = { hair = "c06035080_hair.png" } }
 stats = { kick = 262, control = 223, technique = 238, pressure = 185, physical = 227, intelligence = 174, agility = 181, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 1,
-  "VR.Technique.Dinosaur_Roar" = 22,
-  "VR.Technique.Under_Miner" = 38,
-  "VR.Technique.Fangtasmagoria" = 49,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 1
+"VR.Technique.Dinosaur_Roar" = 22
+"VR.Technique.Under_Miner" = 38
+"VR.Technique.Fangtasmagoria" = 49
 
-[edit.passive]
-name = {
-  en = "Feet Play",
-  es = "Juego al pie",
-  fr = "Jeu au pied",
-  de = "Flachpassspiel",
-  it = "Gioco palla al piede",
-  pt = "Jogo de pé para pé",
-  ja = "足元のパス回し",
-  zh_hans = "脚下传递",
-  zh_hant = "腳下傳遞",
-}
+[passive]
+name = "Feet_Play"
 effects = { control = "+3%", to = "team" }

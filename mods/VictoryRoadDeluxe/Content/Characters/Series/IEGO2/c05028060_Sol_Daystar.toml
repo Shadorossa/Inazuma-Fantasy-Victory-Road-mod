@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sol_Daystar@GO2"
 tags = ["divine", "striker"]
-
-[edit.model]
-colours = { hair = "#B59EBA", face = "#FFE1B2", iris = "#659AA8", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#B59EBA", face = "#FFE1B2", iris = "#659AA8" }
 stats = { kick = 290, control = 246, technique = 281, pressure = 239, physical = 147, intelligence = 248, agility = 128, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Meteor_Blade" = 1,
-  "VR.Technique.Atomic_Flare" = 12,
-  "VR.Technique.Hey_Presto" = 16,
-  "VR.Technique.Plasma_Cut" = 25,
-}
 spirit = { "VR.Keshin.Apollo" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar" = 43 }
 
+[techniques]
+"VR.Technique.Meteor_Blade" = 1
+"VR.Technique.Atomic_Flare" = 12
+"VR.Technique.Hey_Presto" = 16
+"VR.Technique.Plasma_Cut" = 25
+
 # Sol Daystar (Chrono Stone): The lost brilliant (owner 2026-12-05): 1st half all parameters +12 %, 2nd half -7 %.
-[edit.passive]
-name = {
-  en = "The lost brilliant",
-  es = "El brillante perdido",
-  fr = "Le brillant perdu",
-  de = "Der verlorene Glanz",
-  it = "Il brillante perduto",
-  pt = "O brilhante perdido",
-  ja = "失われた輝き",
-  zh_hans = "失落的光辉",
-  zh_hant = "失落的光輝",
-}
+[passive]
+name = "The_Lost_Brilliant"
 effects = [{ all_stats = "+12%", if = { half = 1 } }, { all_stats = "-7%", if = { half = 2 } }]
 icon = "VictoryRoadDeluxe.passive_all_stats_self_event"

@@ -5,26 +5,18 @@ type = "VRFW.Character"
 # the game's own set of the Advanced Epsilon Dvalin (owner 2026-12-10: Gungnir in, the keeper moves out)
 # his Zanark Mix-Max (command: wmm_zanark_avalonic_dezarm_plus_Zanark_Avalonic_Dezarm_Plus/) turns him into his own form, the
 # player Dezarm_Plus_Zanark of the Victory Road section (IEVictoryRoad/c91902210_Dvalin/); his head files stay in Model/
-[[edit]]
-id = "VR.Character.Dvalin@IE2_2"
 tags = ["captain", "cosmic"]
-
-[edit.model]
-colours = { hair = "#3E4750", face = "#FFE1B2", iris = "#D9AF8B", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#3E4750", face = "#FFE1B2", iris = "#FF0000", skin = "#FFE1B1" }
 position = "fw"
 sub_position = "gk"
 element = "wind"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wormhole" = 1,
-  "VR.Technique.Drill_Smasher" = 13,
-  "VR.Technique.Gungnir" = 20,
-}
+[techniques]
+"VR.Technique.Wormhole" = 1
+"VR.Technique.Drill_Smasher" = 13
+"VR.Technique.Gungnir" = 20
 
-[edit.passive]
+[passive]
 name = {
   en = "Mastermind's Claw",
   es = "Garra del plan maestro",
@@ -39,21 +31,21 @@ name = {
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Drill_Smasher" }, to = "alius_epsilon" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 243, control = 209, technique = 221, pressure = 231, physical = 236, intelligence = 240, agility = 240, stamina = 188 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Wormhole" = { level = 1, grade = 1 },
   "VR.Technique.Drill_Smasher" = { level = 13, grade = 1 },
   "VR.Technique.Gungnir" = 20,
 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 176 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 142 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 198 }

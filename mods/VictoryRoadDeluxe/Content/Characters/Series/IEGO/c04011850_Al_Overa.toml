@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Al_Overa"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#55726E", face = "#DBC6A9", iris = "#000000", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#55726E", face = "#DBC6A9", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 193, control = 236, technique = 224, pressure = 213, physical = 188, intelligence = 224, agility = 209, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 13,
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Mole_Fake" = 27,
-  "VR.Technique.Mushroom_Hop" = 35,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 13
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Mole_Fake" = 27
+"VR.Technique.Mushroom_Hop" = 35
 
-[edit.passive]
-name = {
-  en = "Final Pirouette",
-  es = "Pirueta final",
-  fr = "Pirouette finale",
-  de = "Schlusspirouette",
-  it = "Piroetta finale",
-  pt = "Pirueta final",
-  ja = "最後のピルエット",
-  zh_hans = "最终旋转",
-  zh_hant = "最終旋轉",
-}
+[passive]
+name = "Final_Pirouette"
 effects = { agility = "+4%", on = { event = "VR.Event.Technique_Won", by = "acrobat", kind = "dribble" }, stack = { max = 3, seconds = 60 } }

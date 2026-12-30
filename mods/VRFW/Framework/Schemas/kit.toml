@@ -16,8 +16,15 @@ doc = {
 }
 
 [add.entry.Kit]
+label = {
+  en = "Kit",
+  es = "Equipación",
+}
 entry_table = "add"
-doc = "a new kit: the kit of the game it is based on, the colours of its numbers and its item; its textures are the files of the Home and Away folders beside it (player.g4tx, keeper.g4tx)"
+doc = {
+  en = "a new kit: the kit of the game it is based on, the colours of its numbers and its item; its textures are the files of the Home and Away folders beside it (player.g4tx, keeper.g4tx)",
+  es = "una equipación nueva: la del juego en que se basa, los colores de sus números y su objeto",
+}
 based_on = { type = "any", doc = "the kit it is made from, by its name (VR.Kit.Raimon, a kit of a mod <Mod>.Kit.<Name>) or 0x…; two when the keeper's clothes come from another one: { player = …, keeper = … }. The boots, the gloves and the coaches are the ones of the player's" }
 swap_sides = { type = "bool", doc = "true: the kit of a mod in based_on (<Mod>.Kit.<Name>) with home and away the other way round; it says nothing else of its clothes" }
 number = { type = "any", doc = "the colours of its back numbers as RRGGBB, or [digit, outline]: one for all, by side (home, away), by wearer (player, keeper) or by both", fields = { home = { type = "any", doc = "at home: a colour, or { player = …, keeper = … }" }, away = { type = "any", doc = "away: a colour, or { player = …, keeper = … }" }, player = { type = "any", doc = "the players' on both sides" }, keeper = { type = "any", doc = "the keeper's on both sides" } } }
@@ -36,8 +43,15 @@ type = "name"
 doc = "the kit's own name (Baseball_All_Stars); left out: the name of its file, which is the name of its folder"
 
 [add.entry.Edit]
+label = {
+  en = "Edit",
+  es = "Equipación cambiada",
+}
 entry_table = "edit"
-doc = "a kit of the game or of a mod, changed: only what changes; its textures are the files of the Home and Away folders beside it"
+doc = {
+  en = "a kit of the game or of a mod, changed: only what changes; its textures are the files of the Home and Away folders beside it",
+  es = "una equipación del juego o de un mod con solo lo que cambia",
+}
 id = { type = "string", required = true, doc = "the kit: its name (VR.Kit.Raimon, <Mod>.Kit.<Name>) or 0x…" }
 based_on = { type = "any" }
 swap_sides = { type = "bool" }

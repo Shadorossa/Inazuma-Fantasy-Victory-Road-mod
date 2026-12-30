@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "mary_times"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Mary_Times_Pitch"
 stadium_image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx"
-tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Suction_Vortex", "VR.Technique.Aurora_Obscure"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Mary_Times_Pitch", image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx", image_name = "ev_bb_s52g001_01", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Skys_The_Limit",
+  "VR.Technique.Suction_Vortex",
+  "VR.Technique.Aurora_Obscure",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_02",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Mary_Times_Pitch",
+      image = "ev_chronicle_img/ev_bb_s52g001_01.g4tx",
+      image_name = "ev_bb_s52g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Mary_Times"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "ie2_1300_kit"
+kit = "VR.Kit.Mary_Times"
 emblem = "VR.Crest.Mary_Times"
-skills = []
 stadium = "VR.Stadium.Mary_Times_Pitch"
 captain = "VR.Character.Hurley_Kane@IE2"
 members = [

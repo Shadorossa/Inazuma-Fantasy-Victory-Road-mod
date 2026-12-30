@@ -34,6 +34,8 @@ if VRFW.name_ids == nil then
       return id
     end,
   })
+  -- menu_text of the «Código de avatar» entry, only in the guide of the avatar attribute screen (its row's name is unknown)
+  rawset(VRFW.name_ids, "AVATAR_CODE_PROMPT", 844041385)
 end
 
 if VRFW.card_prims == nil then
@@ -80,8 +82,9 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "IN_STORY", 424926145)          -- () -> true in story mode (the team dock's parent is team_dock_menu, else soccer_team_dock_menu)
   rawset(VRFW.commands, "NUM_WINDOW_ITEM", 3694408893)   -- (item, 0, have, false): sent after an amount window opens, as the bag's crate count window does
   rawset(VRFW.commands, "FADE", 609722083)               -- (cover, seconds): the black screen fade, 1 covers and 0 uncovers
+  rawset(VRFW.commands, "CROSS_SAVE_DOWNLOAD", 1024007323) -- (): takes the cross-save the player confirmed (retail savedata_management_menu_download)
   rawset(VRFW.commands, "WHITE_FADE", 4011714927)        -- (cover, seconds): the white screen fade
-  rawset(VRFW.commands, "FADE_IN_ALL", 710521758)        -- (seconds): every fade layer and transition off (nie.exe 0xC84CC0; retail scene_archive_menu after an event)
+  rawset(VRFW.commands, "FADE_IN_ALL", 710521758)        -- (seconds): every fade layer and transition off (nie.exe 0xC81CE0; retail scene_archive_menu after an event)
   rawset(VRFW.commands, "EVENT_SKIP_SOUND", 155728325)   -- (): the sound of a skipped event (retail event_menu)
   rawset(VRFW.commands, "SET_SPRITE", 558735651)         -- menu (layer, atlas, sprite, mesh, 0, instance): a mesh's sprite
   rawset(VRFW.commands, "TEMP_VALUE_SET", 2565779025)    -- (key, value): sets a temporary value of the running game
@@ -89,8 +92,8 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "FOCUS_SET", 1778826357)         -- menu (layer, instance, on): the control focus on or off an instance
   -- 2603265800 had a second name, FOCUSED_INSTANCE (removed): FOCUS_INDEX is its one name
   rawset(VRFW.commands, "FOCUS_INDEX", 2603265800)       -- menu (layer) -> the instance that holds the control focus
-  rawset(VRFW.commands, "CTRL_CHARA_HANDLE", 2947575194) -- () -> the controlled walker's character handle (nie.exe 0xC8BDE0; retail event_common)
-  rawset(VRFW.commands, "SCN_CHARA_PLACE", 3555482294)   -- (handle, x, y, z, rot y radians, true, false): places a field character there at once (0xC8F380; retail rpg_battle_base)
+  rawset(VRFW.commands, "CTRL_CHARA_HANDLE", 2947575194) -- () -> the controlled walker's character handle (nie.exe 0xC88E00; retail event_common)
+  rawset(VRFW.commands, "SCN_CHARA_PLACE", 3555482294)   -- (handle, x, y, z, rot y radians, true, false): places a field character there at once (0xC8C3A0; retail rpg_battle_base)
   -- 3252599449 is also crc32("CMND_RUN_PHOTO_START_INFO"), a dictionary match: neither nie.exe nor the retail data names it
   rawset(VRFW.commands, "FOCUS_COUNT", 3252599449)       -- menu (layer, count): the instances the focus walks
   rawset(VRFW.commands, "FOCUS_MOVE", 3466097042)        -- menu (layer, instance): moves the focus to the instance
@@ -118,7 +121,8 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "TEXTURE_LOADING", 1506186496)   -- (texture crc) -> whether the texture is still loading (only VRFW.paint reads it)
   rawset(VRFW.commands, "TEXT_VISIBLE", 2735666188)      -- (layer, text node, on, instance)
   rawset(VRFW.commands, "SET_STRING_BUFFER", 2315959435) -- (index, text): a sub window item string
-  rawset(VRFW.commands, "POINTER_POSITION", 558229292)   -- () -> the pointer position (screen pixels, y down)
+  rawset(VRFW.commands, "POINTER_POSITION", 558229292)   -- ([align]) -> the pointer position (y down): design px from the screen's left edge, or in the space of a layer of that align (VRFW.screen_space.pointer)
+  rawset(VRFW.commands, "SCREEN_SIZE", 4207852906)       -- (what) -> 0 / 1 the screen's width / height in real px, 2 / 3 the menu design's (1920 / 1080)
   rawset(VRFW.commands, "ANALOG_VALUE", 1440697067)      -- (index) -> a stick axis, -1..1 (2 / 3: the right stick x / y, above 0 = up)
   rawset(VRFW.commands, "POINTER_MOVED", 3272825600)     -- () -> whether the pointer moved this frame
   rawset(VRFW.commands, "POINTER_MOVED_BY_MOUSE", 879171363) -- () -> the 7.02 menus' pointer test (chara_bank_menu, information_top_menu «ByMouse», kizuna_menu)
@@ -130,6 +134,7 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "KEYBOARD_TEXT", 1487869455)     -- () -> the text the keyboard gave
   rawset(VRFW.commands, "KEYBOARD_FORCE_END", 3351189333) -- (text): closes an open text keyboard
   rawset(VRFW.commands, "KEYBOARD_CANCELLED", 1447363287) -- () -> whether the text keyboard was cancelled
+  rawset(VRFW.commands, "TEXT_LENGTH", 1407583914)       -- (text) -> the characters of the text (retail chara_edit_parts_menu_name)
   rawset(VRFW.commands, "TEXT_ONLY_SPACES", 2431241294)  -- (text) -> whether the text is only spaces
   rawset(VRFW.commands, "FOCUSED_ROW", 1727549139)       -- (list) -> the focused row of a list
   rawset(VRFW.commands, "MAP_MARKER_INFO", 3824563253)   -- menu (marker, field) -> has, the field of a map menu town marker (1 its map id)
@@ -204,7 +209,7 @@ if rawget(VRFW.commands, "FILL_PLAYER_CARD") == nil then
   rawset(VRFW.commands, "WINDOWS_FREE_ASK", 218753920)   -- () asks the open general windows to close
   rawset(VRFW.commands, "ITEM_WINDOW", 2127769271)       -- (11, text id, item) -> the retail item window, for RUN_INFO_WIN_STACK
   rawset(VRFW.commands, "CHARA_EDIT_PARTS_DONE", 437368529) -- menu () -> true once UPDATE_CHARA_EDIT_PARTS_PARAM has written the saved editor entry (retail chara_edit_recipe_menu OpenCharaCodeWindow)
-  rawset(VRFW.commands, "CHARA_EDIT_CODE", 998518131)    -- menu (edit mode id) -> ok, the avatar code text of the saved editor entry (handler 0xCD9420, docs/formats/avatar-code.md)
+  rawset(VRFW.commands, "CHARA_EDIT_CODE", 998518131)    -- menu (edit mode id) -> ok, the avatar code text of the saved editor entry (handler 0xCD6290, docs/formats/avatar-code.md)
   rawset(VRFW.commands, "TEAM_TENSION", 3339985041)      -- (team) -> ok, the team's tension points now (retail soccer_menu_inc UpdateTeamTpRate)
 end
 
@@ -213,6 +218,7 @@ if rawget(VRFW.commands, "NEXT_ROOT_MENU") == nil then
   rawset(VRFW.commands, "NEXT_ROOT_MENU", 3479138216)    -- menu (menu or 0): the root menu of the next state
   rawset(VRFW.commands, "VS_MENU_STATE", 419468738)      -- (on): the next state is the title's VS menu (retail SetupNextStateVsMenu sends both)
   rawset(VRFW.commands, "VS_MENU_STATE_2", 1507811093)   -- (on): its second flag
+  rawset(VRFW.commands, "CHRONICLE_TOWN_MENU", 1951539112) -- menu () -> the Chronicle's town map menu now open (0 = none)
   rawset(VRFW.commands, "MENUS_SETTLED", 3050482496)     -- menu () -> false while a menu opens or closes
   rawset(VRFW.commands, "LIST_CHECK", 628044124)         -- (row, on): the check mark of a list window's row
   rawset(VRFW.commands, "LIST_FOCUS", 3647847018)        -- (row, list locator): the focused row of a list window
@@ -244,11 +250,15 @@ if VRFW.menu_keys == nil then
   rawset(VRFW.menu_keys, "GLYPH_FUNCL2", 619948187)      -- menu_text «<CMD_FUNCL2>»: the L2 guide glyph
   rawset(VRFW.menu_keys, "GLYPH_FUNCR2", 3487556099)     -- menu_text «<CMD_FUNCR2>»: the R2 guide glyph
   rawset(VRFW.menu_keys, "NAME_FORM_KEY", 3702644710)    -- OnFunction of the team screens: X on a card, the game's name form key
+  rawset(VRFW.menu_keys, "DROP_WINDOW_GAME", 3946214491)  -- Parameter: the match whose drops the «Drop Rate» window lists
+  rawset(VRFW.menu_keys, "DROP_WINDOW_CLASS", 2364681780) -- Parameter: its difficulty
+  rawset(VRFW.menu_keys, "TEXT_DROP_RATE", 3042691410)    -- menu_text «Drop Rate»: the title of that window
   rawset(VRFW.menu_keys, "FREE_MATCH_TAB_BYTE", 3683890655) -- the temp byte flag that holds the open tab of the free match list
   rawset(VRFW.menu_keys, "BOARD_PLAYER", 4161869490)     -- Parameter: the player the ability learning board opens on.
   rawset(VRFW.menu_keys, "FORMATION", 813466851)        -- Parameter: the formation the team dock hands to equip_menu and the ability learning board.
   rawset(VRFW.menu_keys, "LIST_TAB_ITEM", 4044286600)    -- layer cmn06_20_list_tab_item: one plate instance per list tab
   rawset(VRFW.menu_keys, "SYNERGY_LIST", 1986515389)     -- layer team05_03_synergy_list: the synergy picker's rows
+  rawset(VRFW.menu_keys, "TEXT_DESCRIPTION", 2781839533) -- menu_text «Description»: the guide entry of the key that opens it
   rawset(VRFW.menu_keys, "SHOP_ITEM_Y", 3757123912)      -- OnFunction of shop_menu_buy: Y on the item list (synergy page, description balloon)
   rawset(VRFW.menu_keys, "TOP_MENU_MATCH", 570346750)    -- Parameter: tells soccer_top_menu.OpenList that a match starts (the class select sets it)
   rawset(VRFW.menu_keys, "MAIN_MENU_BALLOON", 3839740869) -- OnFunction of title_menu_2: V (CMD_FUNC3) shows or hides the focused tile's balloon
@@ -282,9 +292,14 @@ if rawget(VRFW.commands, "FADE_DONE") == nil then
   rawset(VRFW.commands, "MESSAGE_BUSY", 898725220)       -- () -> a system message window is open
   rawset(VRFW.commands, "SAVE_WORKING", 1979970074)      -- () -> a save or load job runs
   rawset(VRFW.commands, "FADE_BUSY", 2736534827)         -- () -> a screen fade is running
+  rawset(VRFW.commands, "MOVIE_LOAD", 2599039586)        -- (path, false) -> movie: a movie file starts loading (the game's LoadMovie)
+  rawset(VRFW.commands, "MOVIE_LOADING", 3870845420)     -- (movie) -> it still loads
+  rawset(VRFW.commands, "MOVIE_PLAY", 3781494981)        -- (movie, false, -1): plays it, drawn under the menus
+  rawset(VRFW.commands, "MOVIE_PLAYING", 1646355130)     -- (movie) -> it plays
+  rawset(VRFW.commands, "MOVIE_STOP", 112902345)         -- (movie): stops and frees it
   rawset(VRFW.commands, "GUIDE_TEXTS", 2209673388)       -- menu (menu, guide, texts, glyphs, offsets, spare, spare): the button guide's columns
   rawset(VRFW.commands, "GUIDE_KEYS", 452337289)         -- menu (menu, guide, commands): the button guide's input commands
-  rawset(VRFW.commands, "GUIDE_RESET", 467552177)        -- menu (menu, guide, 0): clears the button guide before a child menu writes it
+  rawset(VRFW.commands, "GUIDE_RESET", 467552177)        -- menu (menu, guide, 0): puts the button guide back in its place (its texts stay) before a child menu writes it
   rawset(VRFW.commands, "LAYER_GLOBAL_POSITION", 4002164178) -- menu (layer, instance) -> the instance's screen x, y
   rawset(VRFW.commands, "HAS_MIX_ART", 2208175668)          -- menu (character) -> true when it has Mix-Max portrait art
   rawset(VRFW.commands, "ATTACH_CLEAR", 4233535095)      -- menu (layer, instance, false): every attach row of an instance off
@@ -336,19 +351,6 @@ if rawget(VRFW.commands, "LIST_BIND_TABS") == nil then
   rawset(VRFW.commands, "EVENT_FRAME_SECONDS", 2839043456) -- () -> the seconds of the last frame, as the match event and cut-in timers count them
 end
 
--- Retail effect commands whose CMND_ names are unknown (funcLuaEffectCommand; menu soccer_spirit_menu, fashion_menu):
--- an effect played and hung on a menu's 3D model. Load / unload / loading are CMND_LOAD_EFFECT, CMND_UNLOAD_EFFECT,
--- CMND_IS_LOADING_EFFECT; the scale CMND_EFF_SET_SCALE.
-if rawget(VRFW.commands, "EFFECT_PLAY") == nil then
-  rawset(VRFW.commands, "EFFECT_PLAY", 1778768986)        -- effect (effect, x, y, z) -> the played effect's handle (0: none)
-  rawset(VRFW.commands, "EFFECT_ATTACH", 4026725640)      -- effect (handle, scene object, bone or locator crc): hangs it on the object
-  rawset(VRFW.commands, "EFFECT_STOP", 269728766)         -- effect (handle): stops a played effect
-  rawset(VRFW.commands, "EFFECT_SECTIONS", 3150809455)   -- effect (handle, first, loop, last section crc, mode): the
-  -- sections a played effect runs: its first, then its loop again and again, its last when it ends (retail
-  -- event_common: stand1 / loop / out, mode 0; prog_common: in / loop / out, mode 2)
-  rawset(VRFW.commands, "MODEL_OBJECT", 2447904772)       -- (menu model handle) -> ok, its scene object (what EFFECT_ATTACH takes)
-end
-
 -- Guide texts of the game's menus whose names are not known that several menu files used as numbers.
 if rawget(VRFW.menu_keys, "TEXT_BACK") == nil then
   rawset(VRFW.menu_keys, "TEXT_BACK", 430212020)          -- menu_text «Back»
@@ -363,6 +365,7 @@ if rawget(VRFW.commands, "COMMAND_BUTTON_ACTIVE") == nil then
   rawset(VRFW.commands, "TEXT_RGB", 2771105252)          -- menu (layer, instance, text node, r, g, b): a text's colour, 0..1 per channel (retail SetSkillCmdGrayout)
   rawset(VRFW.commands, "MESH_RGB", 3676296427)          -- menu (layer, instance, mesh, r, g, b): a mesh's colour, 0..1 per channel (retail SetupTacticsScreenGuide)
   rawset(VRFW.commands, "LAYOUT_TO_LAYER_OFFSET", 1192474820) -- menu (dx, dy) -> ok, x, y: a layout offset as a layer position offset (retail CalcCharaScreenPos)
+  rawset(VRFW.commands, "WORLD_TO_SCREEN", 4235687578)   -- (x, y, z, true) -> screen x, y (y down): a point of the match through the camera (retail CalcCharaScreenPos)
   rawset(VRFW.commands, "LAYER_SUSPENDED", 15180)        -- menu (layer) -> whether the layer is suspended (retail soccer_inplay_menu_inc)
   rawset(VRFW.commands, "SKILL_IS_COMMON", 800895612)    -- (skill) -> ok, whether the move is a common move
 end

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jun_Yeong_Lee"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#8D9559", face = "#FFC988", iris = "#030303", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#8D9559", face = "#FFC988", iris = "#D7D080" }
 stats = { kick = 261, control = 277, technique = 211, pressure = 217, physical = 154, intelligence = 248, agility = 225, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rapid_Fire" = 1,
-  "VR.Technique.Grand_Slam" = 20,
-  "VR.Technique.Dragster" = 20,
-  "VR.Technique.Dark_Tornado" = 49,
-}
+[techniques]
+"VR.Technique.Rapid_Fire" = 1
+"VR.Technique.Grand_Slam" = 20
+"VR.Technique.Dragster" = 20
+"VR.Technique.Dark_Tornado" = 49
 
-[edit.passive]
-name = {
-  en = "Dark Tornado",
-  es = "Tornado oscuro",
-  fr = "Tornade obscure",
-  de = "Dunkler Tornado",
-  it = "Tornado oscuro",
-  pt = "Tornado sombrio",
-  ja = "ダークトルネード",
-  zh_hans = "黑暗龙卷",
-  zh_hant = "黑暗龍捲",
-}
+[passive]
+name = "Dark_Tornado"
 effects = { shot_power = "+5%", on = { event = "VR.Event.Goal", by = "fire_dragon_galaxy" }, stack = { max = 3, per = "half" } }

@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Rayo de Fuego (ie3_07, wiki taisen IE3 Raimon Souichirou's route «Fire Spark»; template tm_cro_ie3_1220)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Apostles_From_The_Sky_2"
 level = 127
-kit = "mount_olympus_kit"  # Mount Olympus Kit: the closest Victory Road kit to the original Smart Wear (away) (research/build/taisen_route_kits.tsv).
+kit = "VR.Kit.Mount_Olympus"  # Mount Olympus Kit: the closest Victory Road kit to the original Smart Wear (away) (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.F_Super_5"  # F-Super☆5 (F-Super☆5)
 name = {
   all = "The Firestorm Bolts",
@@ -18,6 +17,7 @@ short = {
   it = "Tempesta folgorante",
   ja = "ファイアスパーク",
 }
+emblem = { base = "VR.Crest.Apostles_From_The_Sky" }  # emblem.png: Victory Road's crest em020047 with the wing of em530628 on both sides, like the original game's (512 px)
 captain = "VR.Character.Sanctus"
 members = [
   { card = "VR.Character.Anorel", techniques = { "VR.Technique.Celestial_Zone" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Land_Of_Ice" = 1, "VR.Technique.God_Catch" = 1 } },

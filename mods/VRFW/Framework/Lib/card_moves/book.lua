@@ -102,13 +102,13 @@ local function card_of(hdl)
   return nil
 end
 
---- VRFW.card_moves.book.open(name[, opts]): the book kept in the calling mod's save document `name`. opts.start(handle, card, level) answers the six moves of a saved player the book has no entry for and, optionally, the moves he has learned with them (nil = no entry yet); every saved player gets his entry once after a load. opts.version (default 1) is the version of the mod's entry rules and opts.upgrade(handle, card, level, entry) brings an entry written under an older version up to it once (it changes entry.moves and entry.learned in place and answers true when it changed them). opts.changed(handle, entry) runs after every entry the book stores (a start, an upgrade, a change, a walk's change) and opts.read() after every decode of the document from the slot (a load that takes the kept document back runs neither), so a mod can keep what it derives from the entries in step with them. opts.log names the book in the log.
+--- VRFW.card_moves.book.open(name[, opts]): the book kept in the calling mod's save document `name`. opts.start(handle, card, level) answers the six moves of a saved player the book has no entry for and, optionally, the moves he has learned with them and the entry's rows ({ [name] = number }) (nil = no entry yet); every saved player gets his entry once after a load. opts.version (default 1) is the version of the mod's entry rules and opts.upgrade(handle, card, level, entry) brings an entry written under an older version up to it once (it changes entry.moves and entry.learned in place and answers true when it changed them). opts.changed(handle, entry) runs after every entry the book stores (a start, an upgrade, a change, a walk's change) and opts.read() after every decode of the document from the slot (a load that takes the kept document back runs neither), so a mod can keep what it derives from the entries in step with them. opts.log names the book in the log.
 function M.open(name, opts)
   opts = opts or {}
   local self = setmetatable({ name = name, start = opts.start, upgrade_rule = opts.upgrade, changed_rule = opts.changed,
     read_rule = opts.read,
     version = math.max(math.floor(tonumber(opts.version) or FIRST_ENTRY_VERSION), FIRST_ENTRY_VERSION), tag = opts.log or name,
-    read_count = 0, pending = true, waiting = {}, menu_since_rebuild = true, load_walked = false, after_reset = false,
+    read_count = 0, pending = true, waiting = {}, joined = {}, menu_since_rebuild = true, load_walked = false, after_reset = false,
     walk_job = WALK_JOB .. name }, Book)
   self.info, self.warn = VRFW.logger(self.tag)
   local function loaded()
@@ -121,7 +121,7 @@ function M.open(name, opts)
     -- until 2026-12-03 that second load dropped it and the rebuild decoded the whole book again (`skill_board.lua on
     -- chara:moves_rebuilt took 82.2 ms … (script memory 8569 -> 15420 KB …)`, issues.log 2026-12-03 13:46:34).
     Store.forget(self.name)
-    self.pending, self.pass, self.waiting = true, nil, {}
+    self.pending, self.pass, self.waiting, self.joined = true, nil, {}, {}
     VRFW.card_moves.release_all()
     return nil
   end
@@ -187,7 +187,15 @@ function M.open(name, opts)
   VRFW.on("menu:open:post", function()
     self.menu_since_rebuild = true
     if next(self.waiting) ~= nil then self:hold_waiting() end
+    self:hold_joined()
     if self.pending and not self.after_reset and not VRFW.job.running(self.walk_job) then self:hold_next() end
+    return nil
+  end)
+  -- A player who joins during the session gets his entry at the next menu or save, not at the next load: a load that
+  -- starts him changes his record, and a straight reset then refuses the game it kept and applies the save again.
+  VRFW.on("chara:joined:post", function(ev)
+    local hdl = VRFW.memory.read("u32", ev.args[1])   -- the call's out argument: the new handle, 0 when nobody joined
+    if hdl ~= nil and is_saved(hdl) then self.joined[hdl] = true end
     return nil
   end)
   -- A match is requested before the walk after a load ended: every player of the party's squads (the match's own team
@@ -206,6 +214,7 @@ function M.open(name, opts)
   end)
   -- the changes since the last save go into the slot with the game's own save
   VRFW.on("save:before", function()
+    self:hold_joined()
     if Store.dirty(self.name) then self:flush() end
     return nil
   end)
@@ -239,7 +248,8 @@ function Book:save()
   return Store.mark(self.name)
 end
 
--- writes the changed document into the active slot; true, or false and the reason
+--- Writes the changed document into the active slot: true, or false and the reason. The book runs it at the game's save;
+--- a mod whose own `save:before` handler changes entries calls it after them, as the book's handler ran first.
 function Book:flush()
   local ok, why, where = Store.flush(self.name)
   if ok then return true end
@@ -284,6 +294,21 @@ function Book:set_stamp(name, value)
   self:document()
   if not Store.set_stamp(self.name, name, value) then return true end
   return self:save()
+end
+
+-- The moves saved player `hdl` has now in the game: the book's one read of the game's list (rule card_list_reads).
+local function game_list(hdl)
+  return VRFW.card_moves.list(hdl) or {}
+end
+
+--- The six moves the game itself gives saved player `hdl` (0 = empty), for the start of a player the book never held: a
+--- save made without the mod keeps there the moves the player placed. nil once the book holds an entry of his, also one of
+--- the card he had before: the game's list is then the one the book wrote.
+function Book:game_moves(hdl)
+  hdl = saved_handle(hdl)
+  self:document()
+  if stored_entry(self, hdl) ~= nil then return nil end
+  return game_list(hdl)
 end
 
 --- True when `hdl` is the handle of one of the user's saved players (the players a book keeps entries for).
@@ -339,17 +364,17 @@ local function game_wiped()
 end
 
 -- A new entry of card `card` for saved player `hdl` of level `level`: his start moves and the moves learned with them
--- (opts.start), else the moves he has now in the game; nil when opts.start gives him none yet. A book with a start rule
--- never reads the game's list: that list is his card's own, which the mod's rule replaces.
+-- (opts.start), else the moves he has now in the game; nil when opts.start gives him none yet. A start rule takes
+-- the moves of the game's list, if it wants them, from Book:game_moves.
 local function start_entry(book, hdl, card, level)
-  local moves, learned
+  local moves, learned, rows
   if book.start then
-    moves, learned = book.start(hdl, card, level)
+    moves, learned, rows = book.start(hdl, card, level)
     if moves == nil then return nil end
   else
-    moves = VRFW.card_moves.list(hdl) or {}
+    moves = game_list(hdl)
   end
-  return { card = card, moves = six(moves), rows = {}, learned = learned_list(learned), version = book.version }
+  return { card = card, moves = six(moves), rows = rows or {}, learned = learned_list(learned), version = book.version }
 end
 
 -- Holds `moves` for saved player `hdl` now; while a match holds his list (the hold is refused with IN_MATCH) the
@@ -535,6 +560,21 @@ function Book:hold(hdl)
   local result = bring_in(self, saved_handle(hdl), nil, nil)
   if result == "started" then self:save() end
   return result == "held" or result == "started"
+end
+
+--- Holds the stored moves of the players who joined since the last call, their entries started first (Book:hold); one
+--- whose list a match holds waits for the next call.
+function Book:hold_joined()
+  if next(self.joined) == nil or not writable_slot() then return end
+  self:document()
+  local changed = false
+  for hdl in pairs(self.joined) do
+    local result = bring_in(self, hdl, nil, nil)
+    if result ~= "refused" then self.joined[hdl] = nil end
+    -- a refused hold may have started the entry
+    changed = changed or result == "started" or result == "refused"
+  end
+  if changed then self:save() end
 end
 
 --- Holds the stored moves of every player of `handles` that is not held yet (Book:hold): held, refused (handles).

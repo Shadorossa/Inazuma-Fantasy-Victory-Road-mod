@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Venoma_Sting"
 tags = ["wall", "striker"]
-
-[edit.model]
-colours = { hair = "#905C8C", face = "#DBC6A9", iris = "#EDE594", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#905C8C", face = "#DBC6A9", iris = "#EDE594" }
 stats = { kick = 228, control = 188, technique = 180, pressure = 196, physical = 211, intelligence = 143, agility = 300, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Pocket" = 3,
-  "VR.Technique.Flower_Power" = 7,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.White_Hole" = 60,
-}
+[techniques]
+"VR.Technique.Shot_Pocket" = 3
+"VR.Technique.Flower_Power" = 7
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.White_Hole" = 60
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

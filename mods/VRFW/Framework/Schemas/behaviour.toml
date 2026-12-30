@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Rule.Behaviour type, schema 1 (Match/Rules/Behaviours): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule.Behaviour"
 version = 1
 label = {
@@ -11,7 +10,14 @@ label = {
 }
 
 [add.entry.Behaviour]
-doc = "one rule: when something happens (`on`, or `during` while it lasts) and its conditions hold (`when`), its effects act (`do`). What a technique or a talent does to power and tension cost is written with `effects` instead of the three (docs/framework/rules.md sections 2.3 and 2.4)"
+label = {
+  en = "Behaviour",
+  es = "Regla de comportamiento",
+}
+doc = {
+  en = "one rule: when something happens (`on`, or `during` while it lasts) and its conditions hold (`when`), its effects act (`do`). What a technique or a talent does to power and tension cost is written with `effects` instead of the three; a rule of only a technique and its effects can be a line of the file's `[techniques]` (docs/framework/rules.md sections 2.3 and 2.4)",
+  es = "una regla: cuándo ocurre, qué condiciones pide y qué hace",
+}
 id = { type = "name", required = true }
 effects = { type = "effects", ref = "rule", doc = "what the rule does, in lines, with the words of the passives: `{ technique_power = \"+12%\", if = \"losing\" }`; with `technique` they are about that move, with no `on` or `do`" }
 technique = { type = "any", doc = "with `effects`: the move or moves the rule is about; a talent's rule leaves it out and acts for the players who carry the talent" }
@@ -29,7 +35,14 @@ hold = { type = "bool", doc = "match:actor_tick only: the rule's set_stat change
 online_policy = { type = "string", doc = "where the rule runs in an online match: same (the default), host, mirror or off (docs/framework/online.md section 3.1)" }
 
 [add.entry.TimedEventSet]
-doc = "a set of events drawn one after another during a match (docs/framework/timed-events.md)"
+label = {
+  en = "Timed event set",
+  es = "Grupo de eventos con tiempo",
+}
+doc = {
+  en = "a set of events drawn one after another during a match (docs/framework/timed-events.md)",
+  es = "un grupo de eventos que salen uno tras otro durante el partido",
+}
 name = { type = "name", required = true }
 mode = { type = "string", doc = "the key of the mode it runs in" }
 first_after_s = { type = "number", min = 0, doc = "seconds of play before the first event" }
@@ -40,7 +53,14 @@ no_repeat = { type = "int", min = 0, doc = "how many of the last events are not 
 banner_s = { type = "number", min = 0, doc = "seconds its banner stays" }
 
 [add.entry.TimedEvent]
-doc = "an event of a set: `during = \"event:<mod>.<set>.<event>\"` is a rule that holds while it runs"
+label = {
+  en = "Timed event",
+  es = "Evento con tiempo",
+}
+doc = {
+  en = "an event of a set: `during = \"event:<mod>.<set>.<event>\"` is a rule that holds while it runs",
+  es = "un evento de un grupo: sus reglas valen mientras dura",
+}
 set = { type = "string", required = true }
 name = { type = "name", required = true }
 weight = { type = "int", min = 0, doc = "how often it is drawn beside the others of its set" }

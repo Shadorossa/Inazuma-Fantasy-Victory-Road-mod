@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Virgil_Lantis"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#898B42", face = "#C89150", iris = "#000000", skin = "#C89150" }
-
-[edit.param]
+colours = { hair = "#898B42", face = "#C89150", iris = "#000000", zones = { hair = "c01010180_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 343, control = 208, technique = 155, pressure = 230, physical = 182, intelligence = 181, agility = 203, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spiral_Shot" = 19,
-  "VR.Technique.Land_Of_Ice" = 27,
-  "VR.Technique.Security_Shot" = 40,
-  "VR.Technique.Dog_Run" = 52,
-}
+[techniques]
+"VR.Technique.Spiral_Shot" = 19
+"VR.Technique.Land_Of_Ice" = 27
+"VR.Technique.Security_Shot" = 40
+"VR.Technique.Dog_Run" = 52
 
-[edit.passive]
+[passive]
 name = {
   en = "Bold Aim",
   es = "Puntería audaz",

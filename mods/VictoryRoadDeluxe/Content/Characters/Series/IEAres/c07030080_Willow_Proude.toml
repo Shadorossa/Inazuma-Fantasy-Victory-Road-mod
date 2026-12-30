@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Willow_Proude"
 tags = ["trickster", "divine"]
-
-[edit.base]
-birthday = { month = 1, day = 23 }
-
-[edit.model]
-colours = { hair = "#E2E2E2", face = "#FFE4D3", iris = "#2E428B", skin = "#FBE3D5" }
-
-[edit.param]
+colours = { hair = "#E2E2E2", face = "#FFE4D3", iris = "#2E428B", skin = "#FBE3D5", zones = { face = "c07030080_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 239, control = 246, technique = 270, pressure = 200, physical = 197, intelligence = 242, agility = 189, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Celestial_Saw" = 13,
-  "VR.Technique.Divine_Dummy" = 20,
-  "VR.Technique.Illusory_Ball" = 30,
-  "VR.Technique.Frosticle" = 38,
-}
+[base]
+birthday = { month = 1, day = 23 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Celestial_Saw" = 13
+"VR.Technique.Divine_Dummy" = 20
+"VR.Technique.Illusory_Ball" = 30
+"VR.Technique.Frosticle" = 38
+
+[passive]
 name = {
   en = "Celestial Saw",
   es = "Sierra celestial",

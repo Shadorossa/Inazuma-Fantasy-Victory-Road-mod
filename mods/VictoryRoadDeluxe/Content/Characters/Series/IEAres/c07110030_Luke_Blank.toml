@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luke_Blank"
 tags = ["acrobat", "speedster"]
-
-[edit.base]
-birthday = { month = 3, day = 19 }
-
-[edit.model]
-colours = { hair = "#33678C", face = "#FDC7A1", iris = "#1A3B4A", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#33678C", face = "#FDC7A1", iris = "#1A3B4A" }
 stats = { kick = 216, control = 251, technique = 269, pressure = 194, physical = 176, intelligence = 235, agility = 188, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Cut" = 13,
-  "VR.Technique.Fire_Tornado" = 20,
-  "VR.Technique.Blade_Attack" = 30,
-  "VR.Technique.Revolution_V" = 38,
-}
+[base]
+birthday = { month = 3, day = 19 }
 
-[edit.passive]
-name = {
-  en = "Technical Pulse",
-  es = "Pulso técnico",
-  fr = "Pouls technique",
-  de = "Technischer Puls",
-  it = "Polso tecnico",
-  pt = "Pulso técnico",
-  ja = "技巧の鼓動",
-  zh_hans = "技术脉动",
-  zh_hant = "技術脈動",
-}
+[techniques]
+"VR.Technique.Whirlwind_Cut" = 13
+"VR.Technique.Fire_Tornado" = 20
+"VR.Technique.Blade_Attack" = 30
+"VR.Technique.Revolution_V" = 38
+
+[passive]
+name = "Technical_Pulse"
 effects = { technique_stat = "+2%", to = "team" }

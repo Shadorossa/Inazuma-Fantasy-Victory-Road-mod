@@ -20,7 +20,7 @@ end
 if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and type(LoadFilterData) == "function"
     and type(OpenFilter) == "function" and type(OnAfterReceiveFilterParamCommon) == "function"
     and type(GetFilterParamArray) == "function" and type(CreateSendFilterParamArray) == "function"
-    and type(InsertFilterParam) == "function" then
+    and type(InsertFilterParam) == "function" and type(GetInventoryTypeArray) == "function" then
   local TS = {
     CMD_VALUES = VRFW.commands.VRFW_TECHNIQUE_FILTER_VALUES,
     CMD_TABS = VRFW.commands.VRFW_TECHNIQUE_FILTER_TABS,
@@ -33,6 +33,7 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
     MOVE_FILTER = 2897322950,  -- the move lists' filter window (first argument of OpenFilter and of the receive)
     CMD_OPTION_SET = VRFW.commands.VRFW_TECHNIQUE_FILTER_OPTION_SET,
     loading = nil,
+    moves = false,             -- the window opened last has the tension tab (a move tab's window, not an aura tab's)
   }
   --- Internal: State that saves and restores the technique filter choices.
   VRFW.technique_filter.save = TS
@@ -83,6 +84,17 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
     return p.listItemType == TS.TENSION and p.option == 0 and p.value == row
   end
 
+  -- Does the filter window of inventory type `inventory` have the tension tab, which holds the added rows? The aura tabs'
+  -- window has only the element and aura move tabs, and their saved filter has no place for a tension row.
+  local function has_tension(inventory)
+    for _, kind in ipairs(GetInventoryTypeArray(inventory)) do
+      if kind == TS.TENSION then
+        return true
+      end
+    end
+    return false
+  end
+
   -- Before the window opens: an option row that is on is ticked, one that is off is not («All» ticked and an option
   -- off: every other row is ticked instead).
   local function options_to_params(t, opts)
@@ -116,11 +128,15 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
   end
 
   -- After the window: takes the option rows out of the list's filter (they filter nothing); `read`: their ticks (or
-  -- «All») become their state.
+  -- «All») become their state. A window left with no row but them filters nothing, so the list gets «All».
   local function params_to_options(t, opts, read)
     local all = false
     for _, p in ipairs(t) do
       all = all or is_all(p)
+    end
+    local rows, taken = 0, 0
+    for _, p in ipairs(t) do
+      rows = rows + (p.listItemType == TS.TENSION and p.option == 0 and 1 or 0)
     end
     for _, o in ipairs(opts) do
       local on = all
@@ -128,11 +144,15 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
         if is_row(t[i], o.row) then
           on = true
           table.remove(t, i)
+          taken = taken + 1
         end
       end
       if read and on ~= o.on then
         pcall(funcLuaCommand, TS.CMD_OPTION_SET, o.tab, o.name, on)
       end
+    end
+    if read and not all and taken > 0 and taken == rows then
+      InsertFilterParam(t, TS.ALL, TS.TENSION, 0)
     end
   end
 
@@ -181,14 +201,16 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
   --- Retail override: clears the remembered filter id, then opens the filter; the move filter shows its option rows
   --- ticked by their state, and the list's filter holds them only while the window is open.
   VRFW.host.wrap("OpenFilter", function(game_open)
-    return function(...)
+    return function(window, inventory, ...)
       TS.loading = nil
-      local opts = (...) == TS.MOVE_FILTER and option_rows() or {}
+      --- Internal: true while the window opened last is a move tab's.
+      TS.moves = window == TS.MOVE_FILTER and has_tension(inventory)
+      local opts = TS.moves and option_rows() or {}
       if #opts == 0 then
-        return game_open(...)
+        return game_open(window, inventory, ...)
       end
       options_to_params(GetFilterParamArray(), opts)
-      local r = table.pack(game_open(...))
+      local r = table.pack(game_open(window, inventory, ...))
       params_to_options(GetFilterParamArray(), opts, false)
       return table.unpack(r, 1, r.n)
     end
@@ -199,7 +221,7 @@ if VRFW.technique_filter.save == nil and type(SaveFilterData) == "function" and 
     return function(...)
       local id = TS.loading
       TS.loading = nil
-      if (...) == TS.MOVE_FILTER then
+      if (...) == TS.MOVE_FILTER and TS.moves then
         local opts = option_rows()
         if #opts > 0 then
           params_to_options(GetFilterParamArray(), opts, id == nil)

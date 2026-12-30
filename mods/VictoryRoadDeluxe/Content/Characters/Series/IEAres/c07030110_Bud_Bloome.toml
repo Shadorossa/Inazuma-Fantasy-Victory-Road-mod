@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bud_Bloome"
 tags = ["brain", "acrobat"]
-
-[edit.base]
-birthday = { month = 4, day = 14 }
-
-[edit.model]
-colours = { hair = "#5E5E5E", face = "#AE8066", iris = "#131F1F", skin = "#AE8066" }
-
-[edit.param]
+colours = { hair = "#5E5E5E", face = "#AE8066", iris = "#3B6770", zones = { hair = "c07030110_hair.png" } }
 stats = { kick = 188, control = 196, technique = 193, pressure = 247, physical = 231, intelligence = 290, agility = 213, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spinning_Cut" = 13,
-  "VR.Technique.Dance_On_Air" = 20,
-  "VR.Technique.Harvest" = 30,
-  "VR.Technique.Athenas_Anthem" = 38,
-}
+[base]
+birthday = { month = 4, day = 14 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Spinning_Cut" = 13
+"VR.Technique.Dance_On_Air" = 20
+"VR.Technique.Harvest" = 30
+"VR.Technique.Athenas_Anthem" = 38
+
+[passive]
 name = {
   en = "Hand to Hand",
   es = "Cuerpo a cuerpo",

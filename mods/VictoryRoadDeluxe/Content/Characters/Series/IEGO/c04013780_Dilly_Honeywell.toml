@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dilly_Honeywell"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#E2E3DB", face = "#BA8D6C", iris = "#D25C3C", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#D9635B", face = "#BA8D6C", iris = "#D25C3C", zones = { hair = "c04013780_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 126, control = 263, technique = 242, pressure = 203, physical = 154, intelligence = 234, agility = 198, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Double_Touch" = 18,
-  "VR.Technique.Pancake_Defence" = 34,
-  "VR.Technique.Ribbon_Shower" = 45,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Double_Touch" = 18
+"VR.Technique.Pancake_Defence" = 34
+"VR.Technique.Ribbon_Shower" = 45
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

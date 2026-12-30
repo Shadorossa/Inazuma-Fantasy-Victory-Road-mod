@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trappy_Zeum"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#6D5E6F", face = "#BA8D6C", iris = "#5B8D90", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#6D5E6F", face = "#BA8D6C", iris = "#5B8D90" }
 stats = { kick = 153, control = 176, technique = 262, pressure = 192, physical = 286, intelligence = 140, agility = 235, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 15,
-  "VR.Technique.Whip_Crack" = 24,
-  "VR.Technique.Ultrasonic" = 32,
-  "VR.Technique.God_Hand_V" = 55,
-}
+[techniques]
+"VR.Technique.God_Hand" = 15
+"VR.Technique.Whip_Crack" = 24
+"VR.Technique.Ultrasonic" = 32
+"VR.Technique.God_Hand_V" = 55
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

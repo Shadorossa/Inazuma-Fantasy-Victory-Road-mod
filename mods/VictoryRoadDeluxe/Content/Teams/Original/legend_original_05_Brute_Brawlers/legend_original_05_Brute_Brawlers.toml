@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "brute_brawlers"
@@ -6,14 +5,28 @@ card_moves = 6
 music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Back_Alley_Field"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Back_Alley_Field", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Back_Alley_Field",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORIGINAL_05"]
-description = 0
 formation = 0x0A75FAB9
-kit = "legend_original_05_kit"
+kit = "VR.Kit.Northbright_Away"
 emblem = "VR.Crest.Iron_Fist"
-tactics = ["VR.Technique.Searing_Pace", "VR.Technique.Roar_Of_Resolve", "VR.Technique.Bull_Horns"]
-skills = []
+tactics = [
+  "VR.Technique.Searing_Pace",
+  "VR.Technique.Roar_Of_Resolve",
+  "VR.Technique.Bull_Horns",
+]
 stadium = "VR.Stadium.Back_Alley_Field"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
 captain = "VR.Character.Davin_Bullock@Victory_Road"

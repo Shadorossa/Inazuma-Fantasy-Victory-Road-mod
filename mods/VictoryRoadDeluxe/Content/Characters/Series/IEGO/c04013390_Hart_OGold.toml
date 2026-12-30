@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hart_O_Gold"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#E5C515", face = "#AC8864", iris = "#B8DA68", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#E5C515", face = "#AC8864", iris = "#B8DA68", zones = { hair = "c04013390_hair.png" } }
 stats = { kick = 266, control = 243, technique = 177, pressure = 180, physical = 236, intelligence = 181, agility = 173, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Jurassic_Jaws" = 4,
-  "VR.Technique.Menacing_Glare" = 37,
-  "VR.Technique.Killer_Whale" = 46,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Jurassic_Jaws" = 4
+"VR.Technique.Menacing_Glare" = 37
+"VR.Technique.Killer_Whale" = 46
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

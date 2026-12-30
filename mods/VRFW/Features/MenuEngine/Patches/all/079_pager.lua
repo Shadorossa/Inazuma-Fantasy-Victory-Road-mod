@@ -72,22 +72,6 @@ do
     end
   end
 
-  --- Advanced: The lit dot of `page` when `pages` pages share `dots` dots: the page's place along the row.
-  function P.dot_of_page(page, pages, dots)
-    if pages <= dots then
-      return page
-    end
-    return 1 + math.floor((page - 1) * (dots - 1) / (pages - 1) + 0.5)
-  end
-
-  --- Advanced: The page a click on `dot` opens when `pages` pages share `dots` dots.
-  function P.page_of_dot(dot, pages, dots)
-    if pages <= dots then
-      return dot
-    end
-    return 1 + math.floor((dot - 1) * (pages - 1) / (dots - 1) + 0.5)
-  end
-
   local logger
   local function Log(row, ...)
     logger = logger or VRFW.logger.new("VRFW pager")

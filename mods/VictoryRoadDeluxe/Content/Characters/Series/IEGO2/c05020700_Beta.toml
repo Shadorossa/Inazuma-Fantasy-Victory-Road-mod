@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Beta@GO2"
 tags = ["captain", "brain"]
-
-[edit.model]
-colours = { hair = "#88B4B5", face = "#F7E6CC", iris = "#92587E", skin = "#F7E6CC" }
-
-[edit.param]
+colours = { hair = "#88B4B5", face = "#F7E6CC", iris = "#92587E" }
 stats = { kick = 333, control = 265, technique = 252, pressure = 186, physical = 184, intelligence = 232, agility = 182, stamina = 176 }
 rank = 3
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fission_And_Fusion" = 6,
-  "VR.Technique.Spin_Out" = 22,
-  "VR.Technique.Fire_Tornado" = 30,
-  "VR.Technique.Omega_Assault" = 71,
-}
 spirit = { "VR.Keshin.Athene" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Fission_And_Fusion" = 6
+"VR.Technique.Spin_Out" = 22
+"VR.Technique.Fire_Tornado" = 30
+"VR.Technique.Omega_Assault" = 71
+
+[passive]
 name = {
   en = "Command Fission",
   es = "Fisión de mando",
@@ -35,9 +27,9 @@ name = {
 }
 effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "omega_protocol" } }
 
-[edit.cards.other.skills]
+[cards.other.skills]
 spirit = { "VR.Keshin.Athene" = 13 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.Athene" = 20 }
 mode_change = { "VR.ModeChange.Queen_Mode" = 43 }

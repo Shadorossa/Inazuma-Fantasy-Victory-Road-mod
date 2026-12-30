@@ -14,8 +14,15 @@ doc = {
 }
 
 [add.entry.Section]
+label = {
+  en = "Section",
+  es = "Sección",
+}
 entry_table = "VRFW.BattleBay.Section"
-doc = "a tab of the grid (the same keys as a team category)"
+doc = {
+  en = "a tab of the grid (the same keys as a team category)",
+  es = "una pestaña de la cuadrícula (con las mismas claves que una categoría de equipos)",
+}
 Id = { type = "name", required = true, doc = "the section id, a-z 0-9 _" }
 Text = { type = "string", doc = "text key of the tab's name (a menu_text row the mod declares in 9 languages)" }
 Icon = { type = "string", doc = "the tab's glyph: \"<atlas path>:<sprite>\" or an icon \"<mod>.<name>\"" }
@@ -25,15 +32,29 @@ Aliases = { type = "strings", doc = "other ids that name this section" }
 Sort = { type = "strings", doc = "sort keys of its rows; left out, the rows keep the table order" }
 
 [add.entry.Page]
+label = {
+  en = "Page",
+  es = "Página",
+}
 entry_table = "VRFW.BattleBay.Page"
-doc = "one whole page of a section, its teams in slot order"
+doc = {
+  en = "one whole page of a section, its teams in slot order",
+  es = "una página entera de una sección, con sus equipos en orden",
+}
 Section = { type = "string", required = true, doc = "the section id" }
 Index = { type = "int", required = true, doc = "1-based page inside the section" }
 Teams = { type = "strings", doc = "team references in slot order; \"\" is an empty slot" }
 
 [add.entry.Entry]
+label = {
+  en = "Entry",
+  es = "Equipo en la cuadrícula",
+}
 entry_table = "VRFW.BattleBay.Entry"
-doc = "one team placed in a section: on a page and slot, after or before another team, or at its own place"
+doc = {
+  en = "one team placed in a section: on a page and slot, after or before another team, or at its own place",
+  es = "un equipo puesto en una sección: en una página y un hueco, o antes o después de otro equipo",
+}
 Team = { type = "string", ref = "team", required = true, doc = "the team reference" }
 Section = { type = "string", required = true, doc = "the section id" }
 Page = { type = "int", doc = "1-based page (with Slot)" }
@@ -42,6 +63,13 @@ After = { type = "string", ref = "team", doc = "the team it follows" }
 Before = { type = "string", ref = "team", doc = "the team it precedes" }
 
 [add.entry.Remove]
+label = {
+  en = "Remove",
+  es = "Equipo quitado",
+}
 entry_table = "VRFW.BattleBay.Remove"
-doc = "a team taken off the grid"
+doc = {
+  en = "a team taken off the grid",
+  es = "un equipo que se quita de la cuadrícula",
+}
 Team = { type = "string", ref = "team", required = true, doc = "the team reference" }

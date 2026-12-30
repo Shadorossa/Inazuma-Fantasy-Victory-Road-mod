@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Senjiro_Kohama"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#4C3F36", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#4C3F36", face = "#AC8864", iris = "#000000" }
 stats = { kick = 162, control = 185, technique = 117, pressure = 254, physical = 282, intelligence = 262, agility = 208, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 3,
-  "VR.Technique.Overnight_Fortress" = 13,
-  "VR.Technique.Slice_And_Dice" = 25,
-  "VR.Technique.Bungee_Ball_Burst" = 36,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 3
+"VR.Technique.Overnight_Fortress" = 13
+"VR.Technique.Slice_And_Dice" = 25
+"VR.Technique.Bungee_Ball_Burst" = 36
 
-[edit.passive]
-name = {
-  en = "Spirited Kickoff II",
-  es = "Saque con ímpetu II",
-  fr = "Coup d'envoi plein d'élan II",
-  de = "Schwungvoller Anstoß II",
-  it = "Calcio d'inizio con slancio II",
-  pt = "Saída com ímpeto II",
-  ja = "勢いあるキックオフ II",
-  zh_hans = "士气开球 II",
-  zh_hant = "士氣開球 II",
-}
+[passive]
+name = "Spirited_Kickoff_Ii"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

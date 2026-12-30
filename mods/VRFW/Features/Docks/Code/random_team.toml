@@ -18,117 +18,96 @@ name = "RandomTeamMember"
 game = "MemberRow"
 fields = { Skill = { at = 0x28, type = "u32" }, LevelOffset = { at = 0x44, type = "i16" }, Step = { at = 0x46, type = "i8" } }
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_BUILD"
-handler = "RandomTeam.Build"
+[[commands]]
+prefix = "CMND_VRFW_RANDOM_TEAM_"
+handlers = "RandomTeam"
 needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+list = [
+  "BUILD",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_PREVIEW"
-handler = "RandomTeam.Preview"
+  "PREVIEW",
+
+  { name = "MEMBER", needs = [] },
+
+  { name = "LOOK", needs = [] },
+
+  { name = "LOOK_OF", needs = [] },
+
+  # (rule) -> ok, version, slot teams, stage rows
+  { name = "INFO", needs = [] },
+
+  "RESTORE",
+]
+
+[[commands]]
+prefix = "CMND_VRFW_TEAM_"
+handlers = "TeamLineup"
 needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+list = [
+  { name = "LINEUP", handler = "Set" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_MEMBER"
-handler = "RandomTeam.Member"
+  # (team id) -> the team's kit (uniform id of its record; 0 = none): the pose row screen dresses a row's players in it
+  { name = "KIT", needs = ["Team.FindConfig", "RandomTeamRecord"] },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_LOOK"
-handler = "RandomTeam.Look"
+  "LEVEL",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_LOOK_OF"
-handler = "RandomTeam.LookOf"
+  # (game id, difficulty) -> has, level: the rival level of a match row, before the members' own offsets
+  { name = "ROW_LEVEL", needs = [] },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_INFO"  # (rule) -> ok, version, slot teams, stage rows
-handler = "RandomTeam.Info"
+  # (team id, 0 = every team) -> true, rows: the level offsets CMND_VRFW_TEAM_LEVEL wrote back to the data's
+  { name = "LEVEL_RESTORE", needs = ["RandomTeamMember"] },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_RANDOM_TEAM_RESTORE"
-handler = "RandomTeam.Restore"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  "ROSTER",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LINEUP"
-handler = "TeamLineup.Set"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  # (team id, 0 = every team) -> true, rows: the data's cards back in the rows CMND_VRFW_TEAM_ROSTER wrote
+  "ROSTER_RESTORE",
 
-# (team id) -> the team's kit (uniform id of its record; 0 = none): the pose row screen dresses a row's players in it
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_KIT"
-handler = "TeamLineup.Kit"
-needs = ["Team.FindConfig", "RandomTeamRecord"]
+  {
+    name = "STAND_IN",
+    needs = [
+      "Team.FindConfig",
+      "RandomTeamRecord",
+      "RandomTeamMember",
+      "RandomTeamConfig",
+    ],
+  },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LEVEL"
-handler = "TeamLineup.Level"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  # (slot team id, 0 = every one) -> true, teams: the slot team's rows, slice and record back
+  "STAND_IN_RESTORE",
 
-# (team id, 0 = every team) -> true, rows: the level offsets CMND_VRFW_TEAM_LEVEL wrote back to the data's
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LEVEL_RESTORE"
-handler = "TeamLineup.LevelRestore"
-needs = ["RandomTeamMember"]
+  { name = "STAND_IN_FORMATION", needs = ["RandomTeamRecord"] },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_ROSTER"
-handler = "TeamLineup.Roster"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  {
+    name = "STAND_IN_LOOK",
+    needs = ["RandomTeamRecord", "RandomTeamMember"],
+  },
 
-# (team id, 0 = every team) -> true, rows: the data's cards back in the rows CMND_VRFW_TEAM_ROSTER wrote
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_ROSTER_RESTORE"
-handler = "TeamLineup.RosterRestore"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  # (team id, base level (0 = the team record's), level…) -> true, rows | false, why: the member rows in roster slots 0..
+  {
+    name = "MEMBER_LEVELS",
+    needs = [
+      "Team.FindConfig",
+      "RandomTeamRecord",
+      "RandomTeamMember",
+      "RandomTeamConfig",
+    ],
+  },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_STAND_IN"
-handler = "TeamLineup.StandIn"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember", "RandomTeamConfig"]
+  {
+    name = "LOOK",
+    needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamConfig"],
+  },
 
-# (slot team id, 0 = every one) -> true, teams: the slot team's rows, slice and record back
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_STAND_IN_RESTORE"
-handler = "TeamLineup.StandInRestore"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  {
+    name = "LOOK_SET",
+    needs = ["Team.FindConfig", "RandomTeamRecord"],
+  },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_STAND_IN_FORMATION"
-handler = "TeamLineup.StandInFormation"
-needs = ["RandomTeamRecord"]
+  "MEMBER_MOVES",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_STAND_IN_LOOK"
-handler = "TeamLineup.StandInLook"
-needs = ["RandomTeamRecord", "RandomTeamMember"]
-
-# (team id, base level (0 = the team record's), level…) -> true, rows | false, why: the member rows in roster slots 0..
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MEMBER_LEVELS"
-handler = "TeamLineup.MemberLevels"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember", "RandomTeamConfig"]
-
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOOK"
-handler = "TeamLineup.Look"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamConfig"]
-
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOOK_SET"
-handler = "TeamLineup.LookSet"
-needs = ["Team.FindConfig", "RandomTeamRecord"]
-
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MEMBER_MOVES"
-handler = "TeamLineup.MemberMoves"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
-
-# (team id, roster slot, loadout id, move1..6, level1..6) -> true | false, why: the member plays that set; loadout 0 = his own back
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MEMBER_SET_MOVES"
-handler = "TeamLineup.MemberSetMoves"
-needs = ["Team.FindConfig", "RandomTeamRecord", "RandomTeamMember"]
+  # (team id, roster slot, loadout id, move1..6, level1..6) -> true | false, why: the member plays that set; loadout 0 = his own back
+  "MEMBER_SET_MOVES",
+]
 
 [[VRFW.Command]]
 name = "CMND_VRFW_MATCH_MEMBER"
@@ -143,7 +122,7 @@ key = "VRFW.team_lineup.match_teams"
 name = "TeamLineup.MatchRequest"
 kind = "function"
 pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D 6C 24 90 48 81 EC 70 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 60 8B 42 6C"
-rva = 0x17C9400
+rva = 0x17C6C80
 steal = 14
 arguments = ["ptr", "ptr"]
 returns = "u64"

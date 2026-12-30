@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gene_Whalon"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#CDB5B7", face = "#B47641", iris = "#38928B", skin = "#B47641" }
-
-[edit.param]
+colours = { hair = "#CDB5B7", face = "#B47641", iris = "#38928B" }
 stats = { kick = 209, control = 171, technique = 150, pressure = 258, physical = 225, intelligence = 211, agility = 297, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Barrier_Reef" = { level = 1, grade = 1 },
-  "VR.Technique.Anchors_Aweigh" = 38,
-  "VR.Technique.Tsunami_Wall" = 40,
-  "VR.Technique.Kangaroo_Kick" = 51,
-}
+[techniques]
+"VR.Technique.Barrier_Reef" = { level = 1, grade = 1 }
+"VR.Technique.Anchors_Aweigh" = 38
+"VR.Technique.Tsunami_Wall" = 40
+"VR.Technique.Kangaroo_Kick" = 51
 
-[edit.passive]
-name = {
-  en = "Breakwater",
-  es = "Rompeolas",
-  fr = "Brise-lames",
-  de = "Wellenbrecher",
-  it = "Frangiflutti",
-  pt = "Quebra-mar",
-  ja = "防波堤",
-  zh_hans = "防波堤",
-  zh_hant = "防波堤",
-}
+[passive]
+name = "Breakwater"
 effects = { catch_power = "+5%", per = "big_waves" }

@@ -49,10 +49,19 @@
   "ambiguous": []
  },
  "savedata_management_menu": {
-  "script": "savedata_management_menu_1.03.97.00",
+  "script": "savedata_management_menu_7.03.50.00",
   "require": [
    "SetupDataList",
    "UpdateButtonGuide"
+  ],
+  "forbid": [],
+  "ambiguous": []
+ },
+ "savedata_management_menu_download": {
+  "script": "savedata_management_menu_download_7.03.50.00",
+  "require": [
+   "CheckWindowCoroutine",
+   "OnInit"
   ],
   "forbid": [],
   "ambiguous": []
@@ -66,7 +75,7 @@
   "ambiguous": []
  },
  "title_main": {
-  "script": "title_main_2.00.16",
+  "script": "title_main_7.03.12",
   "require": [
    "SwitchCaseTitleCheckChangeLanguage"
   ],
@@ -74,11 +83,13 @@
   "ambiguous": []
  },
  "title_menu_2": {
-  "script": "title_menu_2_7.02.54.00",
+  "script": "title_menu_2_7.03.10.00",
   "require": [
-   "SetupVroadTournamentInfoBalloon"
+   "BackToTitleTop"
   ],
-  "forbid": [],
+  "forbid": [
+   "SetupFullGameBuyBtn_Coroutine"
+  ],
   "ambiguous": []
  },
  "activity_telop_menu": {
@@ -254,7 +265,7 @@
   "ambiguous": []
  },
  "vs_route_town_command_select_menu": {
-  "script": "vs_route_town_command_select_menu_7.00.04.00",
+  "script": "vs_route_town_command_select_menu_7.03.05.00",
   "require": [
    "SwapBannerCapture"
   ],

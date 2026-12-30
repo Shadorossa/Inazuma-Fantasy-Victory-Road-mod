@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "ful_kinun_s_starforce"
@@ -7,25 +6,39 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_07",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx",
+      image_name = "ev_bb_s24g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ARES_09"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "legend_ares_08_kit"
+kit = "VR.Kit.Backwater_Away"
 emblem = "VR.Crest.Mister_Yis_Starforce"
-tactics = ["VR.Technique.Mount_Fuji", "VR.Technique.Royal_Runaround", "VR.Technique.Grid_Guard"]
-skills = []
+tactics = [
+  "VR.Technique.Mount_Fuji",
+  "VR.Technique.Royal_Runaround",
+  "VR.Technique.Grid_Guard",
+]
 stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 captain = "VR.Character.Grotley_Bogwash"
 members = [
   { card = "VR.Character.Grotley_Bogwash", techniques = { "VR.Technique.Mistral" = { level = 1, grade = 4 }, "VR.Technique.Utter_Gutsiness_Catch" = { level = 1, grade = 4 }, "VR.Technique.Power_Shield" = { level = 1, grade = 3 }, "VR.Technique.Full_Power_Shield" = { level = 1, grade = 3 }, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.Kiko_Calavento", slot = 3, number = 2, techniques = { "VR.Technique.Twister_Trap" = { level = 1, grade = 4 }, "VR.Technique.Gravity_Cage" = { level = 1, grade = 4 }, "VR.Technique.Flash_Dance" = { level = 1, grade = 3 }, "VR.Technique.Afterimage" = { level = 1, grade = 3 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
-  { card = "VR.Character.Hefton_Bulk", slot = 1, number = 3, techniques = { "VR.Technique.Easter_Island_Header" = { level = 1, grade = 4 }, "VR.Technique.Super_Armadillo" = { level = 1, grade = 4 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 3 }, "VR.Technique.The_Wall" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Hefton_Bulk", slot = 1, number = 3, techniques = { "VR.Technique.Easter_Island_Header" = { level = 1, grade = 4 }, "VR.Technique.Super_Armadillo" = { level = 1, grade = 4 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 3 }, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Tod_Ironside@Ares", number = 4, techniques = { "VR.Technique.Rodeo_Clown" = { level = 1, grade = 4 }, "VR.Technique.Spinning_Cut" = { level = 1, grade = 4 }, "VR.Technique.Monkey_Turn" = { level = 1, grade = 3 }, "VR.Technique.Hurricane_Arrows" = { level = 1, grade = 3 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Gus_Martin@Ares", slot = 4, techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 4 }, "VR.Technique.Clone_Faker" = { level = 1, grade = 4 }, "VR.Technique.Attack_Scan" = { level = 1, grade = 3 }, "VR.Technique.Defence_Scan" = { level = 1, grade = 3 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Sean_Snowfield@Ares", slot = 7, number = 6, techniques = { "VR.Technique.About_Face" = { level = 1, grade = 4 }, "VR.Technique.Super_Sumo_Stomp" = { level = 1, grade = 4 }, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 3 }, "VR.Technique.Super_Armadillo" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Kia_Tanner@Ares", slot = 5, number = 7, techniques = { "VR.Technique.Kangaroo_Kick" = { level = 1, grade = 4 }, "VR.Technique.Ninja_Toad" = { level = 1, grade = 4 }, "VR.Technique.Whirlwind_Twister" = { level = 1, grade = 3 }, "VR.Technique.Dual_Strike" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
-  { card = "VR.Character.Jordan_Greenway@Ares", number = 8, techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 4 }, "VR.Technique.Warp_Drive" = { level = 1, grade = 3 }, "VR.Technique.Cosmic_Blast" = { level = 1, grade = 3 }, "VR.Technique.Lightning_Bolt" = { level = 1, grade = 4 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Jordan_Greenway@Ares", number = 8, techniques = { "VictoryRoadDeluxe.Technique.Astro_Break_Ares" = { level = 1, grade = 4 }, "VR.Technique.Warp_Drive" = { level = 1, grade = 3 }, "VR.Technique.Cosmic_Blast" = { level = 1, grade = 3 }, "VR.Technique.Lightning_Bolt" = { level = 1, grade = 4 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Dave_Quagmire@Ares", slot = 8, techniques = { "VR.Technique.Meteor_Shower" = { level = 1, grade = 4 }, "VR.Technique.Asteroid_Belt" = { level = 1, grade = 4 }, "VR.Technique.Gungnir" = { level = 1, grade = 3 }, "VR.Technique.Gaia_Break" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Adriano_Donati", techniques = { "VR.Technique.Fire_Lemonade" = { level = 1, grade = 4 }, "VR.Technique.Gale_Dash" = { level = 1, grade = 4 }, "VR.Technique.Liar_Shot" = { level = 1, grade = 3 }, "VR.Technique.Headbanger" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Bunny_Cottontail", techniques = { "VR.Technique.Rabbit_Run" = { level = 1, grade = 4 }, "VR.Technique.Aurora_Dribble" = { level = 1, grade = 4 }, "VR.Technique.Snow_Angel" = { level = 1, grade = 3 }, "VR.Technique.Freeze_Shot" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },

@@ -2,27 +2,19 @@ type = "VRFW.Character"
 
 # FW/DF · fire
 # hidden: owner 2026-12-08: the masked Axel of the VR story («Un antiguo goleador estrella de Raimon») leaves the album, the bank and its searches; owned copies and story use stay (docs/framework/card-filter.md)
-[[edit]]
-id = "VR.Character.Axel_Blaze@Victory_Road"
 hidden = true
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#FAD9AE", face = "#D8955E", iris = "#4B372C", skin = "#D8955E" }
-
-[edit.param]
+colours = { hair = "#FAD9AE", face = "#D8955E", iris = "#4B372C", zones = { face = "c11500530_face.png" } }
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado" = { level = 13, grade = 1 },
-  "VR.Technique.Grand_Fire" = 20,
-  "VR.Technique.Fireball_Storm" = 30,
-  "VR.Technique.Fireball_Screw" = 38,
-}
 spirit = { "VR.Keshin.Surtr" = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Fire_Tornado" = { level = 13, grade = 1 }
+"VR.Technique.Grand_Fire" = 20
+"VR.Technique.Fireball_Storm" = 30
+"VR.Technique.Fireball_Screw" = 38
+
+[passive]
 name = {
   en = "Firestorm",
   es = "Tormenta de fuego",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { shot_power = "+8%", if = { on_pitch = { who = "solaria_zeus", side = "rival" } } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"

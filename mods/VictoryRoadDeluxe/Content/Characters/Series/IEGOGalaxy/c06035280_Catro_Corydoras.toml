@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Catro_Corydoras"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#FFF7AC", face = "#B7DCE5", iris = "#6A91DC", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#FFF7AC", face = "#B7DCE5", iris = "#6A91DC" }
 growth_pattern = "specialist"
 stats = { kick = 228, control = 243, technique = 273, pressure = 211, physical = 219, intelligence = 252, agility = 184, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wind_Gods_Dance" = 13,
-  "VR.Technique.Gold_Rush" = 28,
-  "VR.Technique.Holy_Roller" = 42,
-  "VR.Technique.Iron_Wall" = 55,
-}
+[techniques]
+"VR.Technique.Wind_Gods_Dance" = 13
+"VR.Technique.Gold_Rush" = 28
+"VR.Technique.Holy_Roller" = 42
+"VR.Technique.Iron_Wall" = 55
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

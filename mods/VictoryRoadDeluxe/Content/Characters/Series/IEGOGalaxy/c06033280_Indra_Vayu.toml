@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Indra_Vayu"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#DCC251", face = "#DCC251", iris = "#A53231", skin = "#DCC251" }
-
-[edit.param]
+colours = { hair = "#DCC251", face = "#DCC251", iris = "#A53231" }
 growth_pattern = "specialist"
 stats = { kick = 274, control = 239, technique = 278, pressure = 193, physical = 208, intelligence = 235, agility = 209, stamina = 225 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Psi_Arrow" = 11,
-  "VR.Technique.Hey_Presto" = 33,
-  "VR.Technique.Asterocks" = 44,
-  "VR.Technique.Disaster_Strike" = 56,
-}
 totem = { "VR.Totem.Vairaas" = 20 }
 
-[edit.passive]
-name = {
-  en = "Locker-Room Speech",
-  es = "Arenga del vestuario",
-  fr = "Discours du vestiaire",
-  de = "Kabinenansprache",
-  it = "Arringa negli spogliatoi",
-  pt = "Discurso de vestiário",
-  ja = "ロッカールームの檄",
-  zh_hans = "更衣室鼓舞",
-  zh_hant = "更衣室鼓舞",
-}
+[techniques]
+"VR.Technique.Psi_Arrow" = 11
+"VR.Technique.Hey_Presto" = 33
+"VR.Technique.Asterocks" = 44
+"VR.Technique.Disaster_Strike" = 56
+
+[passive]
+name = "Locker_Room_Speech"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

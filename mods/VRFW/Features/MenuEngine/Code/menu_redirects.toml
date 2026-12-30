@@ -2,23 +2,22 @@ type = "VRFW.Game.Code"
 
 # Menu redirect (docs/framework/menu-redirect.md).
 
-# () -> n, from 1, to 1, … from n, to n: the crc32 of each menu's registry name.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_REDIRECTS"
-handler = "VRFW.menu_redirects.list"
+[commands]
+prefix = "CMND_VRFW_MENU_"
+handlers = "VRFW.menu_redirects"
+list = [
+  # () -> n, from 1, to 1, … from n, to n: the crc32 of each menu's registry name.
+  { name = "REDIRECTS", handler = "list" },
 
-# (menu crc32, on) -> true | false: on = true: the next root reservation of `menu` (a `root = true` redirect's `from`)
-# reserves the real menu, not the redirect's `to` (a pass-through that must reach it); on = false drops that mark.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_ROOT_REAL"
-handler = "VRFW.menu_redirects.real_root"
+  # (menu crc32, on) -> true | false: on = true: the next root reservation of `menu` (a `root = true` redirect's `from`)
+  # reserves the real menu, not the redirect's `to` (a pass-through that must reach it); on = false drops that mark.
+  { name = "ROOT_REAL", handler = "real_root" },
 
-# (menu crc32) -> from crc32 | 0, save (1 | 0), scene crc32 | 0: the root menu `menu` opens in place of `from` by a root
-# redirect (taken: answered once per redirected reservation); save = 1 when the declaration asks the game's autosave at
-# that open; scene = the redirect's target when `menu` is the scene loader that loads the target's menu scene first.
-[[VRFW.Command]]
-name = "CMND_VRFW_MENU_ROOT_LANDED"
-handler = "VRFW.menu_redirects.root_landed"
+  # (menu crc32) -> from crc32 | 0, save (1 | 0), scene crc32 | 0: the root menu `menu` opens in place of `from` by a root
+  # redirect (taken: answered once per redirected reservation); save = 1 when the declaration asks the game's autosave at
+  # that open; scene = the redirect's target when `menu` is the scene loader that loads the target's menu scene first.
+  "ROOT_LANDED",
+]
 
 # u32 the game's return menu (game profile Menu.ReturnMenu)
 [[VRFW.Global]]

@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "CrossSeries"
 
 # Rayley Seabrook: a Cross character, extracted from Inazuma Eleven Cross by tonsy (his mod «RayleySeabrook» 1.0 for game 1.7.2, exported by a mod tool
 # version 2.3.1, file RayleySeabrook_2.3.1.zip, sent by the owner 2026-11-19). The original mod replaced Spike Pitt
@@ -19,26 +18,15 @@ template = "VR.Character.Spike_Pitt"
 
 [add.base]
 name = {
-  en = "Rayley Seabrook",
-  es = "Rayley Seabrook",
-  fr = "Rayley Seabrook",
-  de = "Rayley Seabrook",
-  it = "Rayley Seabrook",
-  pt = "Rayley Seabrook",
+  all = "Rayley Seabrook",
   ja = "レイリー・シーブルック",
   zh_hans = "雷利·西布鲁克",
   zh_hant = "雷利·西布魯克",
 }
 short = {
-  en = "Rayley",
-  es = "Rayley",
-  fr = "Rayley",
-  de = "Rayley",
-  it = "Rayley",
-  pt = "Rayley",
+  all = "Rayley",
   ja = "レイリー",
-  zh_hans = "雷利",
-  zh_hant = "雷利",
+  zh = "雷利",
 }
 upper = "SEABROOK"
 description = {
@@ -73,8 +61,6 @@ a verdade sobre o desaparecimento do irmão.""",
 gender = "male"
 team = "cross_belong_team"
 voice = false
-team_2 = 0
-team_3 = 0
 
 [add.model]
 from = "c11010050"
@@ -84,6 +70,7 @@ clothes = "VictoryRoadDeluxe.Kit.Cross_Tracksuit"
 shoes = "VictoryRoadDeluxe.Kit.Cross_Tracksuit"
 # the black and white tracksuit (Items/Kits/IECross/Cross_Tracksuit: clothes u9000010, shoes s9000010), owner 2026-12-20
 skin = "#F2C5A7"
+colours = { hair = "#5170C3", face = "#F2C5A7", iris = "#005057", skin = "#F2C5A7", zones = { hair = "c90000480_hair.png" } }
 
 [add.param]
 from = "VR.Character.Riccardo_Di_Rigo@GO1"
@@ -113,7 +100,6 @@ growth_pattern = "specialist"
 stats = { kick = 238, control = 271, technique = 242, pressure = 227, physical = 186, intelligence = 289, agility = 186, stamina = 184 }
 rank = 0
 
-# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
 name = {
   en = "Truth Seeker",

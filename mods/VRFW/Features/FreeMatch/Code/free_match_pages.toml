@@ -23,10 +23,11 @@ write = "args[2]"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-[[VRFW.Command]]
-name = "CMND_VRFW_FM_PAGE"
-handler = "FreeMatchPages.Cmd"
+[commands]
+prefix = "CMND_VRFW_FM_"
+handlers = "FreeMatchPages"
+list = [
+  { name = "PAGE", handler = "Cmd" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_FM_SECTION_SLOTS"
-handler = "FreeMatchPages.Sections"
+  { name = "SECTION_SLOTS", handler = "Sections" },
+]

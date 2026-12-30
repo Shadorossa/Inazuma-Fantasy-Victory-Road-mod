@@ -25,6 +25,8 @@ if VRFW.layer_carousel == nil then
   --- Advanced: A carousel for `spec`: { parts = { { layer, pivot = { x, y } } }, places = { [0] = { x, y, scale, alpha }, ... },
   --- frames, wrap }. `places[d]` is the look of a card d steps from the centre (x mirrored on the left side); the last
   --- place is the parked one, never shown at rest. `pivot` is the part's origin measured from the card's centre;
+  --- `spec.tint(i, tint)` (optional) runs each time instance `i` is placed, with the `tint` its place gives (a number each
+  --- place names, mixed as the rest while it moves): the screen colours the card by it.
   --- `pivots[i]` (optional, or set later with `set_pivot`) replaces it for instance `i` (a card laid out at its own size).
   function K.new(spec)
     local c = setmetatable({}, K)
@@ -35,6 +37,7 @@ if VRFW.layer_carousel == nil then
     c.ring = 2 * c.reach + 2
     c.frames = math.max(1, math.floor(Number(spec.frames, 8)))
     c.wrap_wanted = spec.wrap == true
+    c.tint = spec.tint
     c.count, c.index = 0, 0
     c.offset, c.item, c.from, c.shown = {}, {}, {}, {}
     c.base, c.frame = nil, 0
@@ -70,7 +73,7 @@ if VRFW.layer_carousel == nil then
       return va + (vb - va) * t
     end
     local side = offset < 0 and -1 or 1
-    return side * Mix("x", 0), Mix("y", 0), Mix("scale", 1), Mix("alpha", 1)
+    return side * Mix("x", 0), Mix("y", 0), Mix("scale", 1), Mix("alpha", 1), Mix("tint", 1)
   end
 
   --- Advanced: Sets the pivot of instance `i` of part `p` (1-based, the order of `spec.parts`): its origin measured from
@@ -103,8 +106,11 @@ if VRFW.layer_carousel == nil then
 
   -- Internal: Applies the look of `offset` to instance `i` of every part.
   function K:place(i, offset)
-    local x, y, scale, alpha = self:look(offset)
+    local x, y, scale, alpha, tint = self:look(offset)
     self:put(i, x, y, scale, alpha, self.item[i] ~= nil and math.abs(offset) < self.parked)
+    if self.tint ~= nil then
+      self.tint(i, tint)
+    end
   end
 
   --- Advanced: Reads the own place of the first `instances` instances of every part (default: the carousel's ring),

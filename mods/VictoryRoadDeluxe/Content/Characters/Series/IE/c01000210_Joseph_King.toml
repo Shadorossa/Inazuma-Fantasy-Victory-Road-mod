@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Joseph_King@IE1"
 tags = ["wall", "rebel"]
+colours = { hair = "#823C08", face = "#EAB685", iris = "#45575B" }
 
-[edit.base]
+[base]
 birthday = { month = 4, day = 14 }
 
-[edit.model]
-colours = { hair = "#823C08", face = "#EAB685", iris = "#45575B", skin = "#EAB685" }
+[techniques]
+"VR.Technique.Power_Shield" = 1
+"VR.Technique.Infinite_Wall" = 1
+"VR.Technique.Drill_Smasher" = 10
+"VR.Technique.Full_Power_Shield" = 26
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Shield" = 1,
-  "VR.Technique.Infinite_Wall" = 1,
-  "VR.Technique.Drill_Smasher" = 10,
-  "VR.Technique.Full_Power_Shield" = 26,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "King of Keepers",
   es = "Rey de porteros",
@@ -33,10 +27,10 @@ name = {
 effects = { punch_power = "+25%" }
 caps = ["own_total", "own_open"]
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 180, control = 197, technique = 196, pressure = 242, physical = 255, intelligence = 216, agility = 265, stamina = 188 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Power_Shield" = 1,
   "VR.Technique.Infinite_Wall" = { level = 1, grade = 2 },
@@ -44,11 +38,11 @@ techniques = {
   "VR.Technique.Full_Power_Shield" = 26,
 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 165 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 157 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 171 }

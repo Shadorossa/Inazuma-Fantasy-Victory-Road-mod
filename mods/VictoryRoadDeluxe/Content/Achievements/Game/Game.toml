@@ -1,0 +1,13 @@
+type = "VRFW.Achievement"
+# The game's own achievements give nothing the mods' shops sell. What stands in its place is as many as the `reward` of
+# the tier's grade (Features/TrophyRoom/grades.toml); each family's grades are in its folder.
+
+[[replaced_reward]]
+items = ["shop_currencies"]
+keep = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"]
+instead = "VR.Currency.Victory_Star"
+
+[[replaced_reward]]
+items = ["stat_beans", "sold_items"]
+keep = ["VR.Currency.Victory_Star", "VR.Currency.Passion_Points"]
+instead = "VR.Currency.Passion_Points"

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "inazuma_kids_fc"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Youthful_Riverside_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Youthful_Riverside_Pitch", image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx", image_name = "ev_ch_s42g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_01",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Youthful_Riverside_Pitch",
+      image = "ev_chronicle_img/ev_ch_s42g001_0101.g4tx",
+      image_name = "ev_ch_s42g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Inazuma_Kids_FC_2"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "ie1_0200_kit"
+kit = "VR.Kit.Inazuma_Kids_FC"
 emblem = "VR.Crest.Inazuma_Kids_FC"
-tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Waxing_Moon", "VR.Technique.Diamond_Defence"]
-skills = []
+tactics = [
+  "VR.Technique.Skys_The_Limit",
+  "VR.Technique.Waxing_Moon",
+  "VR.Technique.Diamond_Defence",
+]
 stadium = "VR.Stadium.Youthful_Riverside_Pitch"
 captain = "VR.Character.Millie_Moonlight@IE1"
 members = [

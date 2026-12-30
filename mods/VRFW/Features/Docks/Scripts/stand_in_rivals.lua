@@ -23,6 +23,9 @@ local FLAT_LEVEL = 1
 -- The save slot record of a rule: { beaten = the last period won, paid = the last period whose reward was given }.
 local RECORD_PREFIX = "stand_in_rival."
 
+-- The highest number a bystander is picked with.
+local MAX_ROLL = 65535
+
 local RULES, BY_KEY = nil, nil
 local PICKED = {}   -- "<key>@<period>" -> the draw (false: none), once per session
 local PLAYED = {}   -- rule key -> the period of the draw its last match request played (the period its win counts for)
@@ -181,6 +184,21 @@ function StandInRival.Pick(key, period)
   if not got then return { ok = false, why = "no team", beaten = beaten, reward_item = r.reward_item, reward_count = due } end
   return { ok = true, team = got.team, cards = got.cards, coach = got.coach, stadium = got.stadium, slot = r.slot,
     flat_level = r.flat_level, beaten = beaten, reward_item = r.reward_item, reward_count = due }
+end
+
+--- Internal: CMND_VRFW_STAND_IN_RIVAL_BYSTANDERS (key, count) -> { { team, roll } }: `count` teams of the rule's pool at random,
+--- others at every call, each with a random number that picks one of its players; {} for no such rule.
+function StandInRival.Bystanders(key, count)
+  load()
+  local r = BY_KEY[tostring(key)]
+  if not r then return {} end
+  local random = VRFW.random.int
+  local gen = VRFW.random("VRFW.stand_in_rival.bystanders", { random(0, MAX_ROLL) })
+  local out = {}
+  for i, team in ipairs(gen:sample(pool_of(r), math.max(0, math.floor(tonumber(count) or 0)))) do
+    out[i] = { team = team, roll = random(0, MAX_ROLL) }
+  end
+  return out
 end
 
 --- Internal: CMND_VRFW_STAND_IN_RIVAL_PAID (key, period) -> true when the period's reward was due and is now marked given.

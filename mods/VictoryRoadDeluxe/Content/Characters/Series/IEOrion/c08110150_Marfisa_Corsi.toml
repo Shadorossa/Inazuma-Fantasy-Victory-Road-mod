@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Marfisa_Corsi"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#6F1D11", face = "#E4A77B", iris = "#475E66", skin = "#E4A77B" }
-
-[edit.param]
+colours = { hair = "#6F1D11", face = "#E4A77B", iris = "#475E66" }
 stats = { kick = 274, control = 228, technique = 212, pressure = 171, physical = 158, intelligence = 186, agility = 182, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dual_Storm" = 13,
-  "VR.Technique.Off_Balance_Pisa_Kick" = 20,
-  "VR.Technique.Shooting_Star" = 30,
-  "VR.Technique.Low_Scythe_Slice" = 30,
-}
+[techniques]
+"VR.Technique.Dual_Storm" = 13
+"VR.Technique.Off_Balance_Pisa_Kick" = 20
+"VR.Technique.Shooting_Star" = 30
+"VR.Technique.Low_Scythe_Slice" = 30
 
-[edit.passive]
-name = {
-  en = "Star Shower",
-  es = "Lluvia de estrellas",
-  fr = "Pluie d'étoiles",
-  de = "Sternenregen",
-  it = "Pioggia di stelle",
-  pt = "Chuva de estrelas",
-  ja = "星の雨",
-  zh_hans = "星雨",
-  zh_hant = "星雨",
-}
+[passive]
+name = "Star_Shower"
 effects = { technique_power = "+4%", if = { technique = ["VR.Technique.Shooting_Star", "VR.Technique.Comet_Shot", "VR.Technique.Prime_Legend", "VR.Technique.Stargazer"] }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_own_move_team"

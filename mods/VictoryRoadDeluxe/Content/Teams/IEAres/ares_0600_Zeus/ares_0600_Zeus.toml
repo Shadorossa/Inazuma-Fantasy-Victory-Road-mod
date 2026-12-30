@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "zeus"
@@ -6,18 +5,32 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-tactics = ["VR.Technique.Diamond_Defence", "VR.Technique.Sideline_Spears", "VR.Technique.Bond_Protocol"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Diamond_Defence",
+  "VR.Technique.Sideline_Spears",
+  "VR.Technique.Bond_Protocol",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_07",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx",
+      image_name = "ev_bb_s24g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_ares_0600"]
-description = 0
 formation = 0x0A75FAB9
-kit = "ares_0600_kit"
+kit = "VR.Kit.Zeus_Ares"
 emblem = "VR.Crest.Zeus_Ares"
-skills = []
 stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 captain = "VR.Character.Byron_Love@Ares"
 members = [
-  { card = "VR.Character.Ross_Siddon", techniques = { "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.The_Wall" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Ross_Siddon", techniques = { "VR.Technique.Tsunami_Wall" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.Hadrian_Diesel", slot = 4, number = 3, techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Dash_Storm" = 1, "VR.Technique.Dawnrise" = 1, "VR.Technique.Divine_Arrows" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Percy_Hurst", slot = 7, number = 11, techniques = { "VR.Technique.Celestial_Saw" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Dawnrise" = 1, "VR.Technique.God_Knows" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Apollo_Light@Ares", slot = 3, number = 2, techniques = { "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Magic" = 1, "VR.Technique.Dash_Storm" = 1, "VR.Awakening.Instant_Burst" = 1 } },

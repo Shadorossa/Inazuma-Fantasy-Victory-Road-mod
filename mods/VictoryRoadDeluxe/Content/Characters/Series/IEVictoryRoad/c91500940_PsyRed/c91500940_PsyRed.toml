@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_010"
 template = "VR.Character.Stan_Proud"
@@ -23,7 +18,7 @@ in_victory_road = 1
 
 [add.model]
 icon = "c11500940"
-colours = { hair = "#AE171C", face = "", iris = "", skin = "#FECBB8", zones = { hair = "c11500940_hair.png" } }
+colours = { hair = "", face = "", skin = "#FECBB8", zones = { hair = "c11500940_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_010_card"
@@ -35,7 +30,6 @@ sub_position = "fw"
 
 # PsyRed: own stats and own passive Psychic Red (owner 2026-12-03): 2nd half: the power of his techniques +5 %
 # cards.stats: own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 technique, +8 kick, -8 pressure, -8 physical)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_010"
 tags = ["mystic", "striker"]

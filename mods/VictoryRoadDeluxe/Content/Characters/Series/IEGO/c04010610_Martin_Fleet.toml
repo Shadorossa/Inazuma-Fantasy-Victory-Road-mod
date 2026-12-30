@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Martin_Fleet"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#B1AAA6", face = "#FFD6BA", iris = "#8AADD9", skin = "#FFD6BA" }
-
-[edit.param]
+colours = { hair = "#B1AAA6", face = "#FFD6BA", iris = "#8AADD9" }
 growth_pattern = "specialist"
 stats = { kick = 182, control = 208, technique = 219, pressure = 261, physical = 223, intelligence = 259, agility = 254, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 1,
-  "VR.Technique.Whip_Crack" = 19,
-  "VR.Technique.Twist_N_Clout" = 31,
-  "VR.Technique.Gyro_Blocker" = 51,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 1
+"VR.Technique.Whip_Crack" = 19
+"VR.Technique.Twist_N_Clout" = 31
+"VR.Technique.Gyro_Blocker" = 51
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

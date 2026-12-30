@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Ases Sudamericanos (ie3_07, wiki taisen IE3 Raimon Souichirou's route «Nanbei Daihyou»; template tm_cro_ie3_0820)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.The_Empire_2"
 level = 121
-kit = { home = "ie3_sonny_m01_home", flip = true }  # Nagumohara Shopkeepers Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.South_Cirrus_Shopkeepers_Alternate", flip = true }  # Nagumohara Shopkeepers Kit worn with its away model: the closest Victory Road kit to the original Tricolor Wear (away) (research/build/taisen_route_kits.tsv).
 name = {
   all = "South America United",
   es = "Ases Sudamericanos",
@@ -17,6 +16,7 @@ short = {
   it = "Sud America United",
   ja = "南米代表",
 }
+emblem = { base = "VR.Crest.The_Empire" }  # emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (Nanbei Daihyou emblem.png)
 captain = "VR.Character.Mac_Robingo"
 members = [
   { card = "VR.Character.Jorge_Ortega", techniques = { "VR.Technique.Million_Hands" = 1, "VR.Technique.Dog_Run" = 1, "VR.Technique.Storm_Rider" = 1, "VR.Technique.Infinite_Wall" = 1 } },

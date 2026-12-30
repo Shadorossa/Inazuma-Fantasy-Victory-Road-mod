@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Manny_Armal"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#2D190E", face = "#DBC6A9", iris = "", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#FFCF49", face = "#DBC6A9", skin = "#DAC6A8", iris = "#E57649" }
 stats = { kick = 262, control = 230, technique = 221, pressure = 189, physical = 135, intelligence = 184, agility = 238, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 20,
-  "VR.Technique.Bouncing_Bomb" = 32,
-  "VR.Technique.Plasma_Cut" = 38,
-  "VR.Technique.No_Future" = 47,
-}
+[techniques]
+"VR.Technique.Doomsword_Slash" = 20
+"VR.Technique.Bouncing_Bomb" = 32
+"VR.Technique.Plasma_Cut" = 38
+"VR.Technique.No_Future" = 47
 
-[edit.passive]
-name = {
-  en = "Lethal Counter",
-  es = "Contragolpe letal",
-  fr = "Contre mortel",
-  de = "Tödlicher Konter",
-  it = "Contropiede letale",
-  pt = "Contra-ataque letal",
-  ja = "必殺カウンター",
-  zh_hans = "致命反击",
-  zh_hant = "致命反擊",
-}
+[passive]
+name = "Lethal_Counter"
 effects = { shot_power = "+5%", if = { score = "losing" } }

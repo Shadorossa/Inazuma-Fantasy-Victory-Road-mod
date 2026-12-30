@@ -1,38 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ben_Blowton"
 tags = ["beast", "rebel"]
-
-[edit.base]
-birthday = { month = 8, day = 19 }
-
-[edit.model]
 colours = { hair = "#D79C26", face = "#FDC7A1", iris = "#286369", skin = "#FCC7A1" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 208, control = 257, technique = 267, pressure = 188, physical = 178, intelligence = 230, agility = 165, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ignited_Steal" = 13,
-  "VR.Technique.Fake_Bomber" = 20,
-  "VR.Technique.Super_Armadillo" = 30,
-  "VR.Technique.Racing_Flame" = 38,
-}
+[base]
+birthday = { month = 8, day = 19 }
 
-[edit.passive]
-name = {
-  en = "Fiery Breakout",
-  es = "Salida con fuego",
-  fr = "Sortie de feu",
-  de = "Feuriger Ausbruch",
-  it = "Uscita di fuoco",
-  pt = "Saída com fogo",
-  ja = "炎の飛び出し",
-  zh_hans = "烈火出击",
-  zh_hant = "烈火出擊",
-}
+[techniques]
+"VR.Technique.Ignited_Steal" = 13
+"VR.Technique.Fake_Bomber" = 20
+"VR.Technique.Super_Armadillo" = 30
+"VR.Technique.Racing_Flame" = 38
+
+[passive]
+name = "Fiery_Breakout"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

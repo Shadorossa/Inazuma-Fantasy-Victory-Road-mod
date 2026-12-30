@@ -23,9 +23,11 @@ if VRFW.recruit == nil then
       PASSED = 1073637999,           -- CMND_VRFW_FRIENDLY_PASSED (friendly id, tag, sub) -> passed
       HOLDERS = VRFW.commands.VRFW_RECRUIT_HOLDERS,
       ROSTER = VRFW.commands.VRFW_RECRUIT_ROSTER,   -- CMND_VRFW_RECRUIT_ROSTER () -> every club player {param, level, rarity}
+      MEND_FIELD_PARTY = VRFW.commands.VRFW_RECRUIT_MEND_FIELD_PARTY,
       SPIRIT_NUM = VRFW.commands.GET_SPIRIT_NUM,       -- CMND_GET_SPIRIT_NUM (card, rarity) -> ok, n
       ADD_SPIRIT = VRFW.commands.ADD_ITEM_SPIRIT,       -- CMND_ADD_ITEM_SPIRIT (card, n, rarity, used): n < 0 takes
       RETIRE = VRFW.commands.BANK_RETIRE,         -- the bank's retire (funcLuaMenuCommand, handle) -> ok
+      REMOVE = VRFW.commands.REMOVE_CHARA,        -- (handle): the record leaves the save, its team places and equipment with it
       STATUS = VRFW.commands.CHARA_STATUS,
       HAS_ATTRIBUTE = VRFW.commands.HAS_ATTRIBUTE,
       SET_ATTRIBUTE = 1525180681,    -- 0x5AE86909 (handle, mask, on): sets / clears attribute bits
@@ -199,7 +201,7 @@ if VRFW.recruit == nil then
   end
 
   --- Advanced: The price the player pays for a price of n: the framework's free-prices override (an option row with
-  --- hook = "free_prices", such as a mod's «Free and unlocked shops» cheat, makes it 0 offline), else n. Applying it twice
+  --- hook = "free_prices", such as a mod's «Free shops» cheat, makes it 0 offline), else n. Applying it twice
   --- gives the same price: the place that shows a price and VRFW.recruit.pay may both apply it.
   function R.price(n)
     local paid = VRFW.host.command(R.C.PRICE, num(n))
@@ -360,7 +362,7 @@ if VRFW.recruit == nil then
     if have < n then
       return false, "short"
     end
-    -- CMND_GET_ITEM_NUM sums every stack; CMND_DELETE_ITEM takes from the first stack it finds (v7.2.1 0xD9A900), so the drop of the count is what was paid
+    -- CMND_GET_ITEM_NUM sums every stack; CMND_DELETE_ITEM takes from the first stack it finds (v7.3.1 0xD97260), so the drop of the count is what was paid
     local left = n
     for _ = 1, R.CHARGE_STACKS do
       VRFW.host.command(R.C.DEL_ITEM, item, left)
@@ -404,10 +406,11 @@ if VRFW.recruit == nil then
     return true
   end
 
-  --- Internal: Every player of the club: {handle, param, level, rarity, position (1 GK .. 4 FW, 0 unknown)}, nil = the
-  --- club is not readable.
-  function R.roster()
-    local list = VRFW.host.command(R.C.ROSTER)
+  --- Internal: Every player of the club: {handle, param, level, rarity, position (1 GK .. 4 FW, 0 unknown), listed}, nil =
+  --- the club is not readable. `whole` = true: every saved player, also those the bank does not list now (listed = false:
+  --- the story's players outside the story).
+  function R.roster(whole)
+    local list = VRFW.host.command(R.C.ROSTER, whole == true)
     return type(list) == "table" and list or nil
   end
 
@@ -472,7 +475,8 @@ if VRFW.recruit == nil then
     local hdl = VRFW.host.command(R.C.ADD_PARTY, param, level, false, false, 0, 0, false, false, false, R.TEAM_SET_BANK, 255, 255,
       rarity, true, true, false, source or R.SOURCE, false, false, 0)
     VRFW.host.command(R.C.AFTER_ADD)
-    if R.owned(param) <= before then
+    -- The game's handle is the proof; the count misses a player the club does not list in the play mode of this menu.
+    if (type(hdl) ~= "number" or hdl == 0) and R.owned(param) <= before then
       R.log("sign failed", param, level, rarity)
       return nil, "refused"
     end
@@ -634,6 +638,32 @@ if VRFW.recruit == nil then
       VRFW.host.command(R.C.AUTO_SAVE)
     end
     return signed
+  end
+
+  --- Advanced: Takes the players who are no longer saved out of the party that walks the field (the game crashes when it
+  --- builds the field with one); with nobody left, a club player walks. Answers the leader's handle, or nil.
+  function R.mend_field_party()
+    return VRFW.host.command(R.C.MEND_FIELD_PARTY)
+  end
+
+  --- Advanced: Takes the saved players `keep(player)` answers false for out of the save and of every team, with no spirit
+  --- nor price back (a mode's own game); their equipment goes back to the bag. A personal avatar always stays. Who leaves goes
+  --- from the field party too (R.mend_field_party).
+  --- `player` = an entry of R.roster(true). Answers how many left. The caller saves the game.
+  function R.keep_only(keep)
+    local gone = 0
+    for _, player in ipairs(R.roster(true) or {}) do
+      if not player.avatar and not keep(player) then
+        VRFW.host.command(R.C.REMOVE, player.handle)
+        gone = gone + 1
+      end
+    end
+    if gone > 0 then
+      R.mend_field_party()
+      R.refresh()
+      R.log("players taken out of the club:", gone)
+    end
+    return gone
   end
 
   --- Advanced: Removes players `cards` from the club and gives back the price; answers true, or false, why.

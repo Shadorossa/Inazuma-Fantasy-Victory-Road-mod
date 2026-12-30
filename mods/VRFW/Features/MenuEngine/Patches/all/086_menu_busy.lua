@@ -86,4 +86,25 @@ if VRFW.menu.busy == nil then
       coroutine.yield()
     end
   end
+
+  --- VRFW.menu.wait_closed(menu[, max_steps[, settle_steps]]): inside a coroutine, yields once per Step until the menu object `menu` (the crc of its name) is gone, then settle_steps more Steps; outside one it asks once. Answers whether it is gone (false after max_steps Steps; without max_steps it waits as long as the menu is there) and the Steps waited for it. Call only from OnInit, Step or another callback.
+  function Menu.wait_closed(menu, max_steps, settle_steps)
+    local _, is_main = coroutine.running()
+    local steps = 0
+    local closed = true
+    while VRFW.host.menu_command(C.IS_EXIST_MENU_OBJECT, menu) == true do
+      if is_main or (max_steps ~= nil and steps >= max_steps) then
+        closed = false
+        break
+      end
+      steps = steps + 1
+      coroutine.yield()
+    end
+    if not is_main then
+      for _ = 1, settle_steps or 0 do
+        coroutine.yield()
+      end
+    end
+    return closed, steps
+  end
 end

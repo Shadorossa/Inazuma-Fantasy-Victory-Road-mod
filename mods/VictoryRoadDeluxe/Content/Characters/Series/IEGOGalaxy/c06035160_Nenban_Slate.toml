@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nenban_Slate"
 tags = ["wall", "speedster"]
-
-[edit.model]
 colours = { hair = "#DDCAC3", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 221, control = 230, technique = 126, pressure = 198, physical = 266, intelligence = 220, agility = 213, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Close_Counter" = 1,
-  "VR.Technique.Shot_Trap" = 14,
-  "VR.Technique.Breath_Taker" = 20,
-  "VR.Technique.Burnout_Burst" = 28,
-}
+[techniques]
+"VR.Technique.Close_Counter" = 1
+"VR.Technique.Shot_Trap" = 14
+"VR.Technique.Breath_Taker" = 20
+"VR.Technique.Burnout_Burst" = 28
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

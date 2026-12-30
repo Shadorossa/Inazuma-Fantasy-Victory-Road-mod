@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Maxter_Gin"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036750_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 198, technique = 178, pressure = 223, physical = 238, intelligence = 267, agility = 213, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hyper_Swiper" = 1,
-  "VR.Technique.Vac_Attack" = 20,
-  "VR.Technique.Magnetism" = 31,
-  "VR.Technique.Spatial_Portal" = 50,
-}
+[techniques]
+"VR.Technique.Hyper_Swiper" = 1
+"VR.Technique.Vac_Attack" = 20
+"VR.Technique.Magnetism" = 31
+"VR.Technique.Spatial_Portal" = 50
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

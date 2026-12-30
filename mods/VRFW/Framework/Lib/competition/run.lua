@@ -390,6 +390,57 @@ function Run.record(run, rules, gf, ga, pf, pa, et, outcome)
   return run.last
 end
 
+-- Whether `m` is open, has both its teams and is not the player's own match.
+local function of_others(run, m)
+  return not m.done and m.a ~= 0 and m.b ~= 0 and m.a ~= run.player and m.b ~= run.player
+end
+
+--- Advanced: The open matches of the current round of `run` that are not the player's: a list of { m, stage, round, group, index }.
+--- After the player is out it lists the round `Run.sim_step` plays next; empty when the run is over.
+function Run.open_matches(run)
+  local out = {}
+  if round_robin(run.stage) then
+    for g, gm in ipairs(run.gm) do
+      for i, m in ipairs(gm) do
+        if m.md == run.md and of_others(run, m) then
+          out[#out + 1] = { m = m, stage = run.stage, round = run.md, group = g, index = i }
+        end
+      end
+    end
+  elseif run.stage == "ko" then
+    for i, m in ipairs(run.ko[run.kr] or {}) do
+      if of_others(run, m) then
+        out[#out + 1] = { m = m, stage = "ko", round = run.kr, group = 0, index = i }
+      end
+    end
+  end
+  return out
+end
+
+--- Advanced: Records the played result of an open match of other teams: `open` (a row of `Run.open_matches`), the goals and
+--- penalties of its teams a and b, extra time, and `winner` ("a" / "b") when the score is level. The round stays open:
+--- the rest of it is played by `Run.record` or `Run.sim_step`. nil and the reason when it is refused (a level knockout
+--- match without a winner).
+function Run.record_open(run, open, ga, gb, pa, pb, et, winner)
+  local m = open.m
+  if not of_others(run, m) then
+    return nil, "the match is not open"
+  end
+  local w = 0
+  if ga > gb or (ga == gb and pa > pb) then
+    w = m.a
+  elseif gb > ga or (ga == gb and pb > pa) then
+    w = m.b
+  elseif open.stage == "ko" then
+    w = (winner == "a" and m.a) or (winner == "b" and m.b) or 0
+    if w == 0 then
+      return nil, "a knockout match without a winner"
+    end
+  end
+  set(m, ga, gb, pa, pb, et == true, w)
+  return m
+end
+
 --- Internal: Simulates the player's own match with `rules.simulate` and records it; returns the round played and the player's goals for / against.
 function Run.sim_player(run, rules)
   local m, stage, round = Run.pending(run)

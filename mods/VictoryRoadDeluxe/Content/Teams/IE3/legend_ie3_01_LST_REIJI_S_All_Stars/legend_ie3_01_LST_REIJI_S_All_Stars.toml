@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "lst_reiji_s_all_stars"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Zeus_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Zeus_Stadium", image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx", image_name = "ev_bb_s11g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_03",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Zeus_Stadium",
+      image = "ev_chronicle_img/ev_bb_s11g001_01.g4tx",
+      image_name = "ev_bb_s11g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Reiji_S_All_Stars"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "legend_ie1_05_kit"
+kit = "VR.Kit.Royal_Away"
 emblem = "VR.Crest.Darks_All_Stars"
-tactics = ["VR.Technique.Royal_Runaround", "VR.Technique.Sideline_Spears", "VR.Technique.Virtuoso"]
-skills = []
+tactics = [
+  "VR.Technique.Royal_Runaround",
+  "VR.Technique.Sideline_Spears",
+  "VR.Technique.Virtuoso",
+]
 stadium = "VR.Stadium.Zeus_Stadium"
 captain = "VR.Character.Byron_Love@IE1"
 members = [

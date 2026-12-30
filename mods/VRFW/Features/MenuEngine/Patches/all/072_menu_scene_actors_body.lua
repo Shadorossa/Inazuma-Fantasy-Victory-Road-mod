@@ -16,7 +16,7 @@ function VRFW.menu_scene_actors.new(HERE)
     CREATE = VRFW.commands.CREATE_SCN_CHARA,
     KIT_CREATE = 3201418067,
                                  -- CMND_CREATE_SCN_CHARA arguments, the name's identity (14), ..., the uniform (18)
-    -- argument 15 of both creates: the chara_scale column (object +0x704, nie.exe 0x18165C0). Column 1 reads the row's
+    -- argument 15 of both creates: the chara_scale column (object +0x704, nie.exe 0x1813E40). Column 1 reads the row's
     -- first scale, as 6 (the party-join event's value) does, but a 0 there falls back to the body's row, then 1.0;
     -- column 6 keeps the 0, the model gets no size and the capsule build crashes (Romica Glimmerly's retail row)
     SCALE_COLUMN = 1,
@@ -25,12 +25,15 @@ function VRFW.menu_scene_actors.new(HERE)
     FADE = 2558183053,
     FADE_KEY = 0x56524657,       -- «VRFW»: the key of the fader entry a fading actor keeps (Show, Unveil)
     SHOW = VRFW.commands.MODEL_VISIBLE,           -- (handle, true)
+    ROOM_FADE = VRFW.commands.FADE,               -- (1 to black | 0 in, seconds, bright-fade layer)
+    ROOM_LAYER = 1,              -- the bright-fade layer of the room under the menus (072_menu_scene_root_menu.lua)
+    DUEL_CUT = VRFW.commands.VRFW_MENU_SCENE_DUEL_CUT,  -- () -> 1: the face-off that waited for the black stands now
     MOTION = 3429940381,
     FACE_HOLD = VRFW.commands.VRFW_SCN_CHARA_FACE_HOLD,
     EDGE = VRFW.commands.VRFW_SCN_CHARA_EDGE,
     EDGE_PIXEL = 4.0,            -- the selected actor's edge width (pixels)
-    -- argument 20 of the kit create: the look flag byte the game's costume lookup reads (nie.exe 0xC8CDD0 hands it to
-    -- 0xE6C130 / 0xE6C300): the keeper version 2, the captain's armband 8 (docs/framework/menu-scene.md "The captain's
+    -- argument 20 of the kit create: the look flag byte the game's costume lookup reads (nie.exe 0xC89DF0 hands it to
+    -- 0xE6C130 / 0xE69880): the keeper version 2, the captain's armband 8 (docs/framework/menu-scene.md "The captain's
     -- armband"), a coach 0x10 and a manager 0x20 (his own staff outfit, else the kit's coach / manager outfit), and the
     -- kit's away row 1 (vrfw_base::signatures::look::FLAGS_ALTERNATE: a face-off's rival in a kit clash)
     KIT_FLAGS = { away = 1, keeper = 2, captain = 8, coach = 16, manager = 32 },
@@ -38,8 +41,7 @@ function VRFW.menu_scene_actors.new(HERE)
     DELETE = 2054212170,         -- (handle)
     MOTION_PACK = VRFW.commands.VRFW_SCN_CHARA_MOTION_PACK,
     ATTACH = VRFW.commands.VRFW_SCN_CHARA_ATTACH,  -- (child, parent, bone): a prop held on a bone of another actor
-    FACIAL = VRFW.commands.VRFW_SCN_CHARA_FACIAL_DEFAULT,
-                                 -- again (CMND_SET_MOTION_FACIAL(chara, 0) by handle)
+    FACIAL = VRFW.commands.VRFW_SCN_CHARA_FACIAL_DEFAULT,   -- (handle): the mouth at rest
     FACE_PROBE = VRFW.commands.VRFW_SCN_CHARA_FACE_PROBE,
     PROBE_DELAY = 90,
     PROBE_MAX = 6,               -- face probes per title opening
@@ -154,10 +156,10 @@ function VRFW.menu_scene_actors.new(HERE)
       local identity = tonumber(g.slot) or index
       local flags = (A.KIT_FLAGS[g.uniform_kind] or 0) + (g.captain == true and A.KIT_FLAGS.captain or 0)
         + (g.away == true and A.KIT_FLAGS.away or 0)
-      -- argument 27: the chara's own costume first (nie.exe 0xC8CDD0). With a uniform the handler asks the chara's
-      -- soccer_costume_config rows (0xE6C130) only when this is true or the chara has a playerCharaId, so without it a
-      -- staff member with his own outfit (Camellia Travis …) wore the kit's staff outfit (0xE6C300). The match model
-      -- (0x16ACF30) and the look refresh (0x1572E50) always ask 0xE6C130 first: the staff kinds pass true to match them.
+      -- argument 27: the chara's own costume first (nie.exe 0xC89DF0). With a uniform the handler asks the chara's
+      -- soccer_costume_config rows (0xE696B0) only when this is true or the chara has a playerCharaId, so without it a
+      -- staff member with his own outfit (Camellia Travis …) wore the kit's staff outfit (0xE69880). The match model
+      -- (0x16AA740) and the look refresh (0x1570A10) always ask 0xE696B0 first: the staff kinds pass true to match them.
       local own_costume = g.uniform_kind == "coach" or g.uniform_kind == "manager"
       -- a player of the active team wears his card's look, as his menu models do (docs/framework/outfits.md §4.5):
       -- the outfit he wears (fitted to his body), else his card look, else the team kit. The actor names only its
@@ -216,6 +218,22 @@ function VRFW.menu_scene_actors.new(HERE)
     end
   end
 
+  -- The old actors whose spot nobody takes (none in the list, or his actor failed) leave with the change they belong to:
+  -- not before the change stands (st.batch), so two sets of people are never on screen together.
+  local function Sweep()
+    if #st.batch > 0 then return end
+    local taken = {}
+    for _, a in pairs(st.actors) do
+      if a.g.slot ~= nil and a.phase ~= "failed" then taken[a.g.slot] = true end
+    end
+    for slot, a in pairs(st.leaving) do
+      if not taken[slot] then
+        Delete(a, "its spot is empty now")
+        st.leaving[slot] = nil
+      end
+    end
+  end
+
   local function Sync(r)
     -- the active team's saved cards by character, read once per list: its players wear their own look (Create)
     local okc, cards = pcall(function() return VRFW.menu_scene_team_cards() end)
@@ -253,16 +271,7 @@ function VRFW.menu_scene_actors.new(HERE)
         st.batch[#st.batch + 1] = id
       end
     end
-    local slots = {}
-    for _, a in pairs(st.actors) do
-      if a.g.slot ~= nil then slots[a.g.slot] = true end
-    end
-    for slot, a in pairs(st.leaving) do
-      if not slots[slot] then
-        Delete(a, "its spot is empty now")
-        st.leaving[slot] = nil
-      end
-    end
+    Sweep()
     st.order, st.sig = order, r.sig
     if made > 0 and not st.revealed and st.made_ms == nil then st.made_ms = Now() end
     Log("list:", #order, "actor(s):", kept, "kept,", made, "made,", gone, "gone")
@@ -339,12 +348,29 @@ function VRFW.menu_scene_actors.new(HERE)
     if a.settled_at and a.age - a.settled_at >= A.SHOW_AFTER then a.phase = "ready" end
   end
 
+  -- whether actor `a` is drawn: no screen above covers the scene, and a face-off that hides the photo (`only`) keeps him
+  local function Drawn(a)
+    return not st.covered and (st.only == nil or st.only[a.g.slot] == true)
+  end
+
+  -- every standing actor shown or hidden again after `covered` or `only` changed; answers how many
+  local function Redraw()
+    local n = 0
+    for _, a in pairs(st.actors) do
+      if a.handle and (a.phase == "shown" or a.phase == "unveiling") then
+        F(A.SHOW, a.handle, Drawn(a))
+        n = n + 1
+      end
+    end
+    return n
+  end
+
   -- `instant`: the first set under a root menu that keeps its room black for it (the room's fade-in shows them)
   local function Show(a, instant)
-    F(A.SHOW, a.handle, not st.covered)
+    F(A.SHOW, a.handle, Drawn(a))
     -- a scene with actor_fade_seconds: the actor turns transparent at once and fades in from there when it is unveiled.
-    -- CMND 0x987AC68D (handle, alpha, seconds, restart, start, key), nie.exe 0xC95590: restart clears the model's
-    -- faders; a key keeps one fader entry (0xBAA840), so the fade-in starts from this one's 0 (without a key a second
+    -- CMND 0x987AC68D (handle, alpha, seconds, restart, start, key), nie.exe 0xC925B0: restart clears the model's
+    -- faders; a key keeps one fader entry (0xBAAE80), so the fade-in starts from this one's 0 (without a key a second
     -- entry would be multiplied with the first one's 0)
     a.instant = instant == true
     if (st.fade_seconds or 0) > 0 or a.instant then F(A.FADE, a.handle, 0, 0, true, -1, A.FADE_KEY) end
@@ -353,6 +379,7 @@ function VRFW.menu_scene_actors.new(HERE)
   end
 
   local function Unveil()
+    local unveiled = false
     for _, id in ipairs(st.order) do
       local a = st.actors[id]
       if a and a.phase == "unveiling" and st.frames - a.unveil_at >= A.UNVEIL_FRAMES then
@@ -363,7 +390,7 @@ function VRFW.menu_scene_actors.new(HERE)
         else
           F(A.FADE, a.handle, 1, 1, true)
         end
-        a.phase, st.dirty = "shown", true
+        a.phase, st.dirty, unveiled = "shown", true, true
         local old = a.g.slot ~= nil and st.leaving[a.g.slot]
         if old then
           Delete(old, "replaced by " .. a.id)
@@ -371,6 +398,7 @@ function VRFW.menu_scene_actors.new(HERE)
         end
       end
     end
+    if unveiled then Sweep() end
   end
 
   local function Unveiling()
@@ -406,7 +434,7 @@ function VRFW.menu_scene_actors.new(HERE)
   -- whether a step still has work: an actor being built, posed, retried or unveiled, a change set or the first set not
   -- shown yet, a face probe counting down
   local function Pending()
-    if st.probe_in or #st.batch > 0 or (st.has_list and not st.revealed) then return true end
+    if st.cut or st.probe_in or #st.batch > 0 or (st.has_list and not st.revealed) then return true end
     for _, a in pairs(st.actors) do
       if a.phase ~= "shown" and a.phase ~= "failed" then return true end
     end
@@ -421,6 +449,11 @@ function VRFW.menu_scene_actors.new(HERE)
     if not live or key ~= st.key then
       if next(st.actors) or next(st.leaving) then DeleteAll(live and "another scene" or "the scene is not up") end
       st.key, st.sig, st.revealed, st.frames, st.people, st.made_ms = live and key or nil, nil, false, 0, false, nil
+      st.only = nil
+      if st.cut then
+        F(A.ROOM_FADE, 0, 0, A.ROOM_LAYER)   -- a cut whose scene ended under it leaves no black behind
+        st.cut = nil
+      end
       if not live then return false end
     end
     local r = F(A.ACTORS, key)
@@ -437,6 +470,24 @@ function VRFW.menu_scene_actors.new(HERE)
       if st.sig == nil and not next(st.actors) then Adopt(r) end
       Sync(r)
       st.dirty = true
+    end
+    local only = nil
+    if type(r.only) == "table" then
+      only = {}
+      for _, slot in ipairs(r.only) do only[slot] = true end
+    end
+    if only ~= nil or st.only ~= nil then
+      st.only = only
+      Redraw()
+    end
+    local seconds = tonumber(r.cut)
+    if seconds then
+      if st.cut == nil then
+        st.cut = { phase = "out", at = Now() or 0, seconds = seconds, frames = 0 }
+        F(A.ROOM_FADE, 1, seconds, A.ROOM_LAYER)
+      elseif st.cut.phase == "black" then
+        st.cut.phase, st.cut.at = "out", 0     -- asked again under the black: the next one stands at once
+      end
     end
     return true
   end
@@ -473,10 +524,11 @@ function VRFW.menu_scene_actors.new(HERE)
           end
         end
       end
-      for _, a in ipairs(ready) do Show(a) end
+      for _, a in ipairs(ready) do Show(a, st.cut ~= nil) end
       Log(string.format("change shown together: %d/%d", #ready, #st.batch),
         #failed > 0 and ("failed: " .. table.concat(failed, " ")) or "")
       st.batch = {}
+      if #ready == 0 then Sweep() end   -- else as the new ones are unveiled
       return
     end
     -- the first set: all together, once each is ready or given up (or the gate's time is over)
@@ -512,19 +564,32 @@ function VRFW.menu_scene_actors.new(HERE)
       A.CHECK_AT[1], A.SHOW_AFTER, st.room_waits and "shown at once, the room fades in with them" or "shown with their own fade"))
   end
 
+  -- A face-off's cut through black (MenuScene.Duel, cut_seconds): the room fades out, the camera and the people change
+  -- under the black, and the room fades in once the people stand (at most GATE_FRAMES).
+  local function CutStep()
+    local c = st.cut
+    if not c then return end
+    if c.phase == "out" then
+      if (Now() or math.huge) - c.at < c.seconds * 1000 then return end
+      c.phase, c.frames = "black", 0
+      F(A.DUEL_CUT)
+      st.stale = true
+      return
+    end
+    c.frames = c.frames + 1
+    local waits = #st.batch > 0 or Unveiling() or c.frames <= A.UNVEIL_FRAMES
+    if waits and c.frames <= A.GATE_FRAMES then return end
+    F(A.ROOM_FADE, 0, c.seconds, A.ROOM_LAYER)
+    st.cut = nil
+    Log("cut through black:", c.frames, "frame(s) black", waits and "(its people still not all standing)" or "")
+  end
+
   -- every shown actor hidden (on) or shown again (off) while a screen above draws its background in the background pass
   local function Cover(on)
     on = on == true
     if st.covered == on then return end
     st.covered = on
-    local n = 0
-    for _, a in pairs(st.actors) do
-      if a.handle and (a.phase == "shown" or a.phase == "unveiling") then
-        F(A.SHOW, a.handle, not on)
-        n = n + 1
-      end
-    end
-    Log("cover", on and "on" or "off", n, "actor(s)")
+    Log("cover", on and "on" or "off", Redraw(), "actor(s)")
   end
 
   -- an actor by its spot slot, for the title's hotspots and the mods: the handle (nil = none shown), its edge, a clip
@@ -604,6 +669,7 @@ function VRFW.menu_scene_actors.new(HERE)
   function M.step()
     if not st.hosting or st.asleep then return end
     local ok, why = pcall(Tick)
+    if ok then ok, why = pcall(CutStep) end
     if not ok then capped_logger("error", tostring(why)) end
     if st.listening and not st.stale and not Pending() then st.asleep = true end
     if st.dirty then

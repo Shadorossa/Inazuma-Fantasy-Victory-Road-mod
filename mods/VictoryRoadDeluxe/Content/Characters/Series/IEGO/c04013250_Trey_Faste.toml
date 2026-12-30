@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trey_Faste"
 tags = ["trickster"]
-
-[edit.model]
 colours = { hair = "#719D91", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 227, control = 288, technique = 236, pressure = 162, physical = 167, intelligence = 219, agility = 177, stamina = 169 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 15,
-  "VR.Technique.Kangaroo_Kick" = 16,
-  "VR.Technique.Center_Scythe_Slice" = 22,
-  "VR.Technique.Menacing_Glare" = 32,
-}
 spirit = { "VR.Keshin.Sickle_Weasel" = 1 }
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 15
+"VR.Technique.Kangaroo_Kick" = 16
+"VR.Technique.Center_Scythe_Slice" = 22
+"VR.Technique.Menacing_Glare" = 32
+
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

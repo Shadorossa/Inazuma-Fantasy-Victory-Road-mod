@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Umral_Seaslug"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#8971A3", face = "#B7DCE5", iris = "#000000", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#8971A3", face = "#B7DCE5", iris = "#000000", zones = { hair = "c06035430_hair.png" } }
 stats = { kick = 238, control = 252, technique = 225, pressure = 209, physical = 159, intelligence = 223, agility = 198, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 1,
-  "VR.Technique.Plasma_Ball" = 17,
-  "VR.Technique.Parkour_Power" = 34,
-  "VR.Technique.Bubble_Trouble" = 48,
-}
+[techniques]
+"VR.Technique.Zephyr_Shot" = 1
+"VR.Technique.Plasma_Ball" = 17
+"VR.Technique.Parkour_Power" = 34
+"VR.Technique.Bubble_Trouble" = 48
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

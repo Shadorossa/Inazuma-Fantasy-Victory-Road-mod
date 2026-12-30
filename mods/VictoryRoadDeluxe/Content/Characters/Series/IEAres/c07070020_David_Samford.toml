@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.David_Samford@Ares"
 tags = ["striker", "noble"]
-
-[edit.base]
-birthday = { month = 5, day = 8 }
-
-[edit.model]
-colours = { hair = "#C9E5D7", face = "#C6A272", iris = "#BF5D36", skin = "#C6A272" }
-
-[edit.param]
+colours = { hair = "#C9E5D7", face = "#C6A272", iris = "#BF5D36" }
 stats = { kick = 292, control = 251, technique = 248, pressure = 211, physical = 130, intelligence = 219, agility = 169, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Emperor_Penguin_No_2" = 13,
-  "VR.Technique.Clone_Faker" = 20,
-  "VR.Technique.Divine_Arrows" = 38,
-  "VR.Technique.Ultra_Moon" = 38,
-}
+[base]
+birthday = { month = 5, day = 8 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Emperor_Penguin_No_2" = 13
+"VR.Technique.Clone_Faker" = 20
+"VR.Technique.Divine_Arrows" = 38
+"VR.Technique.Ultra_Moon" = 38
+
+[passive]
 name = {
   en = "Frozen Peak",
   es = "Cima helada",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { shot_power = "+4%", to = "royal_academy" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Penguin_Dash"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Penguin_Dash"

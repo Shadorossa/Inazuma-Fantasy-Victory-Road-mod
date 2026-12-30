@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trajan_Leet"
 tags = ["trickster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#DDDCDA", face = "#DAC6A8", iris = "#A89622", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#DDDCDA", face = "#DAC6A8", iris = "#A89622" }
 stats = { kick = 163, control = 271, technique = 309, pressure = 136, physical = 208, intelligence = 203, agility = 169, stamina = 242 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 15,
-  "VR.Technique.Hyper_Swiper" = 24,
-  "VR.Technique.Hydro_Flow" = 50,
-  "VR.Technique.Easy_Breezy" = 53,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 15
+"VR.Technique.Hyper_Swiper" = 24
+"VR.Technique.Hydro_Flow" = 50
+"VR.Technique.Easy_Breezy" = 53
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

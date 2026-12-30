@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Casey_Gin"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036760_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 248, control = 250, technique = 255, pressure = 185, physical = 205, intelligence = 223, agility = 212, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Transporter_Device" = 1,
-  "VR.Technique.Spin_Out" = 16,
-  "VR.Technique.Dawnrise" = 38,
-  "VR.Technique.Holograb" = 52,
-}
+[techniques]
+"VR.Technique.Transporter_Device" = 1
+"VR.Technique.Spin_Out" = 16
+"VR.Technique.Dawnrise" = 38
+"VR.Technique.Holograb" = 52
 
-[edit.passive]
-name = {
-  en = "Wind Rhythm",
-  es = "Compás del viento",
-  fr = "Cadence du vent",
-  de = "Takt des Windes",
-  it = "Ritmo del vento",
-  pt = "Compasso do vento",
-  ja = "風のリズム",
-  zh_hans = "风之节拍",
-  zh_hant = "風之節拍",
-}
+[passive]
+name = "Wind_Rhythm_2"
 effects = { technique_stat = "+4%", per = "wind" }

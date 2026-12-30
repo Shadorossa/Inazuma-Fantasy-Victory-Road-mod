@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hector_See"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#E8DBE5", face = "#54517E", iris = "", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#E8DBE5", face = "#54517E", skin = "#9DA2A7" }
 growth_pattern = "specialist"
 stats = { kick = 252, control = 282, technique = 239, pressure = 162, physical = 115, intelligence = 236, agility = 240, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 1,
-  "VR.Technique.Fire_Tornado" = 20,
-  "VR.Technique.The_Ikaros" = 38,
-  "VR.Technique.Lightning_Bolt" = 49,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 1
+"VR.Technique.Fire_Tornado" = 20
+"VR.Technique.The_Ikaros" = 38
+"VR.Technique.Lightning_Bolt" = 49
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

@@ -6,7 +6,7 @@ local M = {}
 local u32 = VRFW.ids.unsigned
 local _, warn = VRFW.logger("chara_facts")
 
--- chara_body.body_group -> the body build (1..6): the game's own grouping (nie.exe v7.2.1 0x1123250, the build of a
+-- chara_body.body_group -> the body build (1..6): the game's own grouping (nie.exe v7.3.1 0x1120000, the build of a
 -- body its album filter shows), 0 = a group the game does not place.
 local BODY_BUILD = { [0] = 1, 1, 2, 6, 4, 5, 3, 5, 5, 3, 2, 6, 3, 3, 4, 5, 5, 5 }
 -- the game's text ids of the six builds (the rows of its album filter's build section), in build order

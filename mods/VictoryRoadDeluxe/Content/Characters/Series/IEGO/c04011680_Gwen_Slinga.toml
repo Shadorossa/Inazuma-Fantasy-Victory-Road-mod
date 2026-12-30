@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gwen_Slinga"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#903B4D", face = "#E4A363", iris = "#F3DD77", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#903B4D", face = "#E4A363", iris = "#F3DD77" }
 growth_pattern = "specialist"
 stats = { kick = 243, control = 215, technique = 205, pressure = 200, physical = 167, intelligence = 248, agility = 193, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 9,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Kangaroo_Kick" = 19,
-  "VR.Technique.Willy_Willy" = 29,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 9
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Kangaroo_Kick" = 19
+"VR.Technique.Willy_Willy" = 29
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

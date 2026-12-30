@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "stone_smashers"
@@ -6,21 +5,35 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Rock_Square_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Rock_Square_Stadium", image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx", image_name = "ev_ch_s73g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Rock_Square_Stadium",
+      image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx",
+      image_name = "ev_ch_s73g001_0101",
+    },
+  },
+]
 same_as = ["tm_cro_original_0800"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "original_0800_kit"
+kit = "VR.Kit.Stone_Smashers"
 emblem = "VR.Crest.Stone_Smashers"
-tactics = ["VR.Technique.Titan_Wall", "VR.Technique.Bull_Horns", "VR.Technique.Box_Lock"]
-skills = []
+tactics = [
+  "VR.Technique.Titan_Wall",
+  "VR.Technique.Bull_Horns",
+  "VR.Technique.Box_Lock",
+]
 stadium = "VR.Stadium.Rock_Square_Stadium"
 captain = "VR.Character.K_Aran"
 members = [
   { card = "VR.Character.Hector_Helio@IE3_2", techniques = { "VR.Technique.God_Hand_X" = 1, "VR.Technique.God_Hand_V" = 1, "VR.Technique.Soul_Hand" = 1, "VR.Technique.God_Hand_Fire" = 1, "VR.Keshin.White_King" = 1 } },
   { card = "VR.Character.Bravo", techniques = { "VR.Technique.Spin_Out" = 1, "VR.Technique.Jumbo_Sandwich" = 1, "VR.Technique.Magnetism" = 1, "VR.Technique.Pyrokinetic" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Ogar_Circes", techniques = { "VR.Technique.Rock_Hammer" = 1, "VR.Technique.Willy_Willy" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Totem.Gandoran" = 1 } },
-  { card = "VR.Character.Hefton_Bulk", techniques = { "VR.Technique.Easter_Island_Header" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Technique.Mole_Fake" = 1, "VR.Technique.The_Wall" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Hefton_Bulk", techniques = { "VR.Technique.Easter_Island_Header" = 1, "VR.Technique.Super_Armadillo" = 1, "VR.Technique.Mole_Fake" = 1, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Chamomile", slot = 5, number = 5, techniques = { "VR.Technique.Format_Disk" = 1, "VR.Technique.Floral_Fiesta" = 1, "VR.Technique.Brimstone_Rain" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Rainbow_Arc" = 1, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Aster_Roth", slot = 4, number = 6, techniques = { "VR.Technique.Time_Trance" = 1, "VR.Technique.Duskfall" = 1, "VR.Technique.Dimensional_Deluge" = 1, "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Atlas_Sword" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Sachinel", slot = 6, techniques = { "VR.Technique.Angel_Ball" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Excalibur" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Technique.Iron_Wall" = 1, "VR.Awakening.Instant_Burst" = 1 } },

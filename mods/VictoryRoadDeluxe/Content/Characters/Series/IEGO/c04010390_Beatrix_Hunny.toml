@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Beatrix_Hunny"
 tags = ["brain", "beast"]
-
-[edit.model]
-colours = { hair = "#CFA802", face = "#F0CFB0", iris = "", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#CFA802", face = "#F0CFB0" }
 growth_pattern = "specialist"
 stats = { kick = 174, control = 201, technique = 182, pressure = 209, physical = 236, intelligence = 236, agility = 180, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Lightning_Bolt" = 23,
-  "VR.Technique.Grand_Slam" = 24,
-  "VR.Technique.La_Flamme" = 47,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Lightning_Bolt" = 23
+"VR.Technique.Grand_Slam" = 24
+"VR.Technique.La_Flamme" = 47
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

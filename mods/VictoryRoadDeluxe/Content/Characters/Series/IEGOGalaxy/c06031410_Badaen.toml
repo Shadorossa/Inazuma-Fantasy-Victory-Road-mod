@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.B_Adaen"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#AC8864", face = "#AC8864", iris = "#404040", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "", face = "#AC8864", iris = "#404040", zones = { hair = "c06031410_hair.png" } }
 stats = { kick = 238, control = 228, technique = 170, pressure = 232, physical = 269, intelligence = 248, agility = 239, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sand_Blaster" = 1,
-  "VR.Technique.Under_Miner" = 29,
-  "VR.Technique.Breath_Taker" = 38,
-  "VR.Technique.Fingers_Of_Gaia" = 52,
-}
+[techniques]
+"VR.Technique.Sand_Blaster" = 1
+"VR.Technique.Under_Miner" = 29
+"VR.Technique.Breath_Taker" = 38
+"VR.Technique.Fingers_Of_Gaia" = 52
 
-[edit.passive]
-name = {
-  en = "Shared Strength",
-  es = "Fuerza compartida",
-  fr = "Force partagée",
-  de = "Geteilte Stärke",
-  it = "Forza condivisa",
-  pt = "Força compartilhada",
-  ja = "分かち合う力",
-  zh_hans = "共享之力",
-  zh_hant = "共享之力",
-}
+[passive]
+name = "Shared_Strength"
 effects = { physical = "+2%", to = "team" }

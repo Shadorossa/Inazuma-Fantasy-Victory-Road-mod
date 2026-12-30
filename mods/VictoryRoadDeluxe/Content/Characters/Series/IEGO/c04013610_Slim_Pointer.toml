@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Slim_Pointer"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#BDD6E6", face = "#DAC6A8", iris = "", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#BDD6E6", face = "#DAC6A8" }
 growth_pattern = "specialist"
 stats = { kick = 181, control = 238, technique = 267, pressure = 126, physical = 252, intelligence = 144, agility = 207, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 9,
-  "VR.Technique.Dragster" = 23,
-  "VR.Technique.Mole_Fake" = 48,
-  "VR.Technique.Double_Touch" = 65,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 9
+"VR.Technique.Dragster" = 23
+"VR.Technique.Mole_Fake" = 48
+"VR.Technique.Double_Touch" = 65
 
-[edit.passive]
-name = {
-  en = "Lightning Steal",
-  es = "Robo relámpago",
-  fr = "Vol éclair",
-  de = "Blitzraub",
-  it = "Furto lampo",
-  pt = "Roubo relâmpago",
-  ja = "稲妻の奪取",
-  zh_hans = "闪电抢断",
-  zh_hant = "閃電搶斷",
-}
+[passive]
+name = "Lightning_Steal"
 effects = { tension = "+1", on = "VR.Event.Duel_Won" }

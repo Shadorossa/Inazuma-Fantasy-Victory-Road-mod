@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "tearing_tempest"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Celestial_Garden"
 stadium_image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Celestial_Garden", image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx", image_name = "ev_ch_s59g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Celestial_Garden",
+      image = "ev_chronicle_img/ev_ch_s59g001_0101.g4tx",
+      image_name = "ev_ch_s59g001_0101",
+    },
+  },
+]
 same_as = ["tm_cro_original_0500"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "tearing_tempest_kit"
+kit = "VR.Kit.Tearing_Tempest"
 emblem = "VR.Crest.Tearing_Tempest"
-tactics = ["VR.Technique.Sword_Superiority", "VR.Technique.Dual_Typhoon", "VR.Technique.Skys_The_Limit"]
-skills = []
+tactics = [
+  "VR.Technique.Sword_Superiority",
+  "VR.Technique.Dual_Typhoon",
+  "VR.Technique.Skys_The_Limit",
+]
 stadium = "VR.Stadium.Celestial_Garden"
 captain = "VR.Character.Bailong@GO1"
 members = [

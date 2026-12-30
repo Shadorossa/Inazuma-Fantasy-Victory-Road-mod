@@ -12,13 +12,13 @@ like = "language_option_menu"
 set = { priority = 240 }
 base = "savedata_management_menu"
 pool_after = "mainmenu90_00_background"
-# a pool with its own object: anchored left, rate 0.2 (the window keeps its places at 16:9 and 21:9); its group row
+# a pool with its own object: anchored to the screen's centre (the window keeps its places on every screen shape); its group row
 # loads it with the screen's own group
-pool = { align = [1, 8], scale = 0.20000000298023224, flags = [0, 0, 0, 0, 1, 0], group_flags = [1] }
+pool = { align = ["center", "middle"], scale = 1, flags = [0, 0, 0, 0, 1, 0], group_flags = [1] }
 
 [VRFW.MenuScreenPreset.rows]
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
     { layer = "mainmenu90_01_header" },

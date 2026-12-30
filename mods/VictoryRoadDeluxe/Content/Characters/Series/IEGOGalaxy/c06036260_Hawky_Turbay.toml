@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hawky_Turbay"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#6A4978", face = "#F7E2F5", iris = "#8098C8", skin = "#F7E2F5" }
-
-[edit.param]
+colours = { hair = "#6A4978", face = "#F7E2F5", iris = "#8098C8" }
 stats = { kick = 262, control = 236, technique = 228, pressure = 190, physical = 231, intelligence = 196, agility = 184, stamina = 163 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Gold_Rush" = 10,
-  "VR.Technique.Boomerang_Bluff" = 23,
-  "VR.Technique.Butterfly_Trance" = 38,
-  "VR.Technique.Unicorn_Boost" = 38,
-}
 totem = { "VR.Totem.Pamerio" = 20 }
 
-[edit.passive]
-name = {
-  en = "Last Bullet",
-  es = "Última bala",
-  fr = "Dernière balle",
-  de = "Letzte Kugel",
-  it = "Ultimo proiettile",
-  pt = "Última bala",
-  ja = "最後の弾丸",
-  zh_hans = "最后一颗子弹",
-  zh_hant = "最後一顆子彈",
-}
+[techniques]
+"VR.Technique.Gold_Rush" = 10
+"VR.Technique.Boomerang_Bluff" = 23
+"VR.Technique.Butterfly_Trance" = 38
+"VR.Technique.Unicorn_Boost" = 38
+
+[passive]
+name = "Last_Bullet"
 effects = { shot_power = "+6%", if = { third = "last" } }

@@ -1,7 +1,6 @@
 type = "VRFW.Team"
 
 # Dioses y Marcianos (go_07, 3DS team DCCF7730; template bb_03_team_zeus)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Zeus_2"
 level = 79
 kit = { home = "VR.Kit.Brainwashing", flip = true }  # Brainwashing Kit worn with its away model: the closest Victory Road kit to the original Dragon Wear (away) (research/build/taisen_route_kits.tsv).
@@ -15,6 +14,7 @@ short = {
   es = "Dioses y Marcianos",
   ja = "神と宇宙",
 }
+emblem = { base = "VR.Crest.Zeus" }  # emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (3DS emf1094.xi, 128 px)
 captain = "VR.Character.Paul_Siddon"
 members = [
   { card = "VR.Character.Paul_Siddon", techniques = { "VR.Technique.Anchors_Aweigh" = 1, "VR.Technique.Pincer_Pinch" = 1, "VR.Technique.Fingers_Of_Gaia" = 1 } },  # the first player of the original line-up (the sources name no captain)

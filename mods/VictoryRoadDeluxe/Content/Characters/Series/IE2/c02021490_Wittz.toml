@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wittz"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#C6EAF8", face = "#BE8E68", iris = "#C15467", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#C6EAF8", face = "#BE8E68", iris = "#C15467" }
 growth_pattern = "specialist"
 stats = { kick = 277, control = 248, technique = 244, pressure = 215, physical = 182, intelligence = 231, agility = 178, stamina = 211 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = 1,
-  "VR.Technique.Ganymede_Ray" = 10,
-  "VR.Technique.Divine_Stamp" = 40,
-  "VR.Technique.Supernova" = 55,
-}
+[techniques]
+"VR.Technique.Astro_Break" = 1
+"VR.Technique.Ganymede_Ray" = 10
+"VR.Technique.Divine_Stamp" = 40
+"VR.Technique.Supernova" = 55
 
-[edit.passive]
-name = {
-  en = "Star Shower",
-  es = "Lluvia de estrellas",
-  fr = "Pluie d'étoiles",
-  de = "Sternenregen",
-  it = "Pioggia di stelle",
-  pt = "Chuva de estrelas",
-  ja = "星の雨",
-  zh_hans = "星雨",
-  zh_hant = "星雨",
-}
+[passive]
+name = "Star_Shower"
 effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

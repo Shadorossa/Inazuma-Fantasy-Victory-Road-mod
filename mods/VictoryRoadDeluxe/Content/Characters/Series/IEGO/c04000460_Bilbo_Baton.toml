@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bilbo_Baton"
 tags = ["brain", "rookie"]
-
-[edit.model]
-colours = { hair = "#475257", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#475257", face = "#F1B67C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 196, control = 267, technique = 235, pressure = 161, physical = 197, intelligence = 201, agility = 147, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 6,
-  "VR.Technique.Future_Eye" = 13,
-  "VR.Technique.Flurry_Dash" = 62,
-  "VR.Technique.Low_Scythe_Slice" = 62,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 6
+"VR.Technique.Future_Eye" = 13
+"VR.Technique.Flurry_Dash" = 62
+"VR.Technique.Low_Scythe_Slice" = 62
 
-[edit.passive]
-name = {
-  en = "Order and Harmony",
-  es = "Orden y concierto",
-  fr = "Ordre et harmonie",
-  de = "Ordnung und Einklang",
-  it = "Ordine e armonia",
-  pt = "Ordem e harmonia",
-  ja = "秩序と調和",
-  zh_hans = "秩序与和谐",
-  zh_hant = "秩序與和諧",
-}
+[passive]
+name = "Order_And_Harmony"
 effects = { control = "+2%", to = "team" }

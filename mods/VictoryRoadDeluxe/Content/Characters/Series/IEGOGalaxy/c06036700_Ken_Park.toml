@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ken_Park"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#DCC251", face = "#DCC251", iris = "#A28132", skin = "#DCC251" }
-
-[edit.param]
+colours = { hair = "", face = "#DCC251", iris = "#8C2C98", zones = { hair = "c06036700_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 167, control = 211, technique = 207, pressure = 259, physical = 189, intelligence = 325, agility = 212, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 10,
-  "VR.Technique.Zigzag_Flame" = 13,
-  "VR.Technique.Gold_Rush" = 29,
-  "VR.Technique.Gusher_Crusher" = 45,
-}
 totem = { "VR.Totem.Gyorom" = 20 }
 
-[edit.passive]
-name = {
-  en = "Reinforced Defence",
-  es = "Defensa reforzada",
-  fr = "Défense renforcée",
-  de = "Verstärkte Abwehr",
-  it = "Difesa rinforzata",
-  pt = "Defesa reforçada",
-  ja = "強化ディフェンス",
-  zh_hans = "强化防守",
-  zh_hant = "強化防守",
-}
+[techniques]
+"VR.Technique.Card_Shark" = 10
+"VR.Technique.Zigzag_Flame" = 13
+"VR.Technique.Gold_Rush" = 29
+"VR.Technique.Gusher_Crusher" = 45
+
+[passive]
+name = "Reinforced_Defence"
 effects = { block_power = "+3%", per = "wall" }

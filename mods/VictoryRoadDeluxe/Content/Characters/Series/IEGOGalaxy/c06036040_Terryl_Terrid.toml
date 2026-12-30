@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Terryl_Terrid"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#D88A97", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#D88A97", face = "#F0CFB0", iris = "#000000" }
 stats = { kick = 104, control = 207, technique = 296, pressure = 124, physical = 239, intelligence = 142, agility = 238, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 1,
-  "VR.Technique.Bungee_Ball_Burst" = 28,
-  "VR.Technique.Foul_Offence_3" = 38,
-  "VR.Technique.Lightning_Bolt" = 45,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 1
+"VR.Technique.Bungee_Ball_Burst" = 28
+"VR.Technique.Foul_Offence_3" = 38
+"VR.Technique.Lightning_Bolt" = 45
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

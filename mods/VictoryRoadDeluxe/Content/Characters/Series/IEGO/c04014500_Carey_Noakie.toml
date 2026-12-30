@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Carey_Noakie"
 tags = ["trickster", "cannon"]
-
-[edit.model]
-colours = { hair = "#E4E1D6", face = "#F7E5CB", iris = "#447CA9", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#E4E1D6", face = "#F7E5CB", iris = "#447CA9", zones = { hair = "c04014500_hair.png" } }
 stats = { kick = 228, control = 248, technique = 201, pressure = 157, physical = 201, intelligence = 171, agility = 234, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 6,
-  "VR.Technique.Desert_Drift" = 20,
-  "VR.Technique.Gungnir" = 29,
-  "VR.Technique.Major_Miner" = 40,
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 6
+"VR.Technique.Desert_Drift" = 20
+"VR.Technique.Gungnir" = 29
+"VR.Technique.Major_Miner" = 40
 
-[edit.passive]
-name = {
-  en = "Mountain Mist",
-  es = "Niebla de Montaña",
-  fr = "Brume de Montagne",
-  de = "Berg-Nebel",
-  it = "Nebbia di Montagna",
-  pt = "Névoa de Montanha",
-  ja = "山の霧",
-  zh_hans = "山之雾",
-  zh_hant = "山之霧",
-}
+[passive]
+name = "Mountain_Mist"
 effects = { block_power = "+2%", to = { element = "mountain", position = "df" } }

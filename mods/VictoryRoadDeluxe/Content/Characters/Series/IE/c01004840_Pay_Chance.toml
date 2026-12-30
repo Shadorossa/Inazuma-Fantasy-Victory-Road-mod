@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pay_Chance"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#77924B", face = "#EFCE99", iris = "#000000", skin = "#EFCE99" }
-
-[edit.param]
+colours = { hair = "#77924B", face = "#EFCE99", iris = "#000000", zones = { hair = "c01004840_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 212, control = 205, technique = 185, pressure = 207, physical = 216, intelligence = 194, agility = 235, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fireball_Knuckle" = 10,
-  "VR.Technique.Toughness_Block" = 14,
-  "VR.Technique.Table_Turner" = 40,
-  "VR.Technique.Nitro_Slap" = 46,
-}
+[techniques]
+"VR.Technique.Fireball_Knuckle" = 10
+"VR.Technique.Toughness_Block" = 14
+"VR.Technique.Table_Turner" = 40
+"VR.Technique.Nitro_Slap" = 46
 
-[edit.passive]
+[passive]
 name = {
   en = "Impassable Guard",
   es = "Guardia infranqueable",

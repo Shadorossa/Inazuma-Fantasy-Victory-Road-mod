@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_06"
 template = "VR.Character.Stan_Proud"
@@ -22,7 +17,7 @@ in_go2 = 0
 in_victory_road = 1
 
 [add.model]
-colours = { hair = "#37578A", face = "#FFDECD", iris = "#747D82", skin = "#FFDECD", zones = { face = "c07150060_face.png" } }
+colours = { hair = "#37578A", face = "#FFDECD", iris = "#5988A4", skin = "#FFDECD", zones = { face = "c07150060_face.png" } }
 
 [add.param]
 id = "unused_faces_face_06_card"
@@ -39,12 +34,7 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_06"
 text = {
-  en = "Ferris Merrick",
-  es = "Ferris Merrick",
-  fr = "Ferris Merrick",
-  de = "Ferris Merrick",
-  it = "Ferris Merrick",
-  pt = "Ferris Merrick",
+  all = "Ferris Merrick",
   ja = "[天宮/あまみや] [翔/しょう]",
   zh_hans = "天宫 翔",
   zh_hant = "天宮 翔",
@@ -53,12 +43,7 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_06_short"
 text = {
-  en = "Ferris",
-  es = "Ferris",
-  fr = "Ferris",
-  de = "Ferris",
-  it = "Ferris",
-  pt = "Ferris",
+  all = "Ferris",
   ja = "[天宮/あまみや]",
   zh_hans = "天宫",
   zh_hant = "天宮",
@@ -67,20 +52,13 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_06_upper"
 text = {
-  en = "FERRIS",
-  es = "FERRIS",
-  fr = "FERRIS",
-  de = "FERRIS",
-  it = "FERRIS",
-  pt = "FERRIS",
+  all = "FERRIS",
   ja = "AMAMIYA",
-  zh_hans = "AMAMIYA",
-  zh_hant = "AMAMIYA",
+  zh = "AMAMIYA",
 }
 
 # Ferris Merrick: own stats and own passive Whirlwind Finish (owner 2026-12-03): last third of each half: his shot power +6 %
 # cards.stats: own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 technique, -8 intelligence, -8 physical)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_06"
 tags = ["striker"]

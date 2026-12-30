@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.K_Al"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#BB8652", face = "#BB8652", iris = "#0F0F0F", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "", face = "#BB8652", iris = "#0F0F0F", zones = { hair = "c06031480_hair.png" } }
 stats = { kick = 267, control = 277, technique = 255, pressure = 154, physical = 228, intelligence = 204, agility = 169, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dust_Javelin" = 6,
-  "VR.Technique.Major_Miner" = 10,
-  "VR.Technique.Dragons_Tail" = 27,
-  "VR.Technique.Tiger_Drive" = 46,
-}
+[techniques]
+"VR.Technique.Dust_Javelin" = 6
+"VR.Technique.Major_Miner" = 10
+"VR.Technique.Dragons_Tail" = 27
+"VR.Technique.Tiger_Drive" = 46
 
-[edit.passive]
-name = {
-  en = "Dragon Tail",
-  es = "Cola de dragón",
-  fr = "Queue de dragon",
-  de = "Drachenschwanz",
-  it = "Coda di drago",
-  pt = "Cauda de dragão",
-  ja = "竜の尾",
-  zh_hans = "龙尾",
-  zh_hant = "龍尾",
-}
+[passive]
+name = "Dragon_Tail"
 effects = { shot_power = "+5%", per = "silica_eleven" }

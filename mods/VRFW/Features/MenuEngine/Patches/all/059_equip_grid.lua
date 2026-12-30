@@ -13,13 +13,14 @@ if VRFW.equip_grid == nil then
       FOCUSED = VRFW.commands.FOCUS_INDEX,          -- (layer) -> focused instance
       MATERIAL_COLOUR = VRFW.commands.MATERIAL_COLOR,   -- (layer, instance, colour preset, r, g, b)
       THEME_COLOUR = 1215391656,     -- CMND_VRFW_THEME_COLOR (name) -> r, g, b
+      LIST_REBUILD = 263276803,      -- (equip list layer[, false = the focus stays]): the game fills the list again
+      LIST_FOCUS_ROW = 306610847,    -- (list layer, row)
+      FOCUS_SET = 1778826357,        -- (layer, instance, true)
       MISSING = VRFW.crc32("CMND_VRFW_PICKER_MISSING"),               -- (kind) -> the first missing row handle; "" ends it
       MISSING_SERIES = VRFW.crc32("CMND_VRFW_PICKER_MISSING_SERIES"), -- (all, series type...): the series the filter allows
       MISSING_ITEM = VRFW.crc32("CMND_VRFW_PICKER_MISSING_ITEM"),     -- (handle) -> the item of a missing row, 0 for none
       MISSING_ROWS = VRFW.crc32("CMND_VRFW_PICKER_MISSING_ROWS"),     -- () -> the missing rows of the last rebuild
     },
-    -- the event the 3D model view sends each time a menu model is built (Features/Stats/Patches/menu_chara_model_comp)
-    MODEL_BUILT = "VRFW.menu_model_built",
     -- the missing rows' handles from the first one (VRFW.picker_list.MISSING_BASE, MISSING_SPAN): one per album item
     MISSING_SPAN = 0x10000,
     -- the retail tab bar every equip list has: its bar, its tabs and the tab name under the bar
@@ -60,7 +61,9 @@ if VRFW.equip_grid == nil then
   --- rules: log_tag, stem (the menu script), menu, list, item (layer ids), tabs_command (-> array of { id, ty }),
   --- item_word (for the log), art (atlas id), fade_top, fade_bottom, plate_other (sprite ids), fade_colour (colour
   --- preset of the list object), hidden_layers (array of layer ids hidden when they open), draw_icon(layer, instance,
-  --- item), is_worn(item), keep_icons (true: a tile's icon is drawn again only when its item changes),
+  --- item), is_worn(item), keep_icons (true: a tile's icon is drawn again only when its item changes), is_dimmed(item)
+  --- (optional: the player's own item that is drawn dimmed; a press on it goes to the retail screen),
+  --- accept_command (the function command of a screen whose Accept is one, and not the retail OnEnter),
   --- view = { columns, rows } (the tiles a row
   --- and the rows shown: the list object's mLineNum and mViewNum in the screen's menus TOML), mod_tabs = { list_command (-> array of
   --- { key, mod, icon, icon_off, emblems }), select_command (key or "") } for the mods' tabs after the game's, and
@@ -76,8 +79,13 @@ if VRFW.equip_grid == nil then
   --- preview_rest_frames and is_ready() (true once the screen takes previews), and missing = the picker kind ("kit", "emblem") whose list also holds the
   --- items the player does not have yet (CMND_VRFW_PICKER_MISSING, the album its mod handed over): drawn dimmed, a press
   --- on one refused.
+  --- A screen without tabs has no tabs_command: its list is rebuilt by the game's own command and hides the tab bar with
+  --- hidden_layers.
   function Grid.new(rules)
-    local series_list = VRFW.host.command(rules.tabs_command)
+    local series_list = {}
+    if rules.tabs_command ~= nil then
+      series_list = VRFW.host.command(rules.tabs_command)
+    end
     if type(series_list) ~= "table" then
       return nil
     end
@@ -172,6 +180,29 @@ if VRFW.equip_grid == nil then
       .. tostring(funcLuaMenuCommand(Grid.C.LIST_COUNT, rules.list)) .. " " .. tostring(rules.item_word))
   end
 
+  --- The game fills the list again: `keep` leaves the focus where it is, else the first row takes it. For a screen
+  --- without tabs (Picker:show_tab fills the list of one with tabs, through the retail filter).
+  function Picker:rebuild(keep)
+    local rules = self.rules
+    self.focused = -1
+    self.tiles = {}
+    self.edges_due = true
+    self:forget_worn()
+    funcLuaMenuCommand(Grid.C.LIST_REBUILD, rules.list, not keep)
+    if not keep then
+      funcLuaMenuCommand(Grid.C.LIST_FOCUS_ROW, rules.list, 0)
+      funcLuaMenuCommand(Grid.C.FOCUS_SET, rules.item, 0, true)
+    end
+    self.log("list filled again: " .. tostring(funcLuaMenuCommand(Grid.C.LIST_COUNT, rules.list)) .. " "
+      .. tostring(rules.item_word) .. ", " .. tostring(self:missing_rows()) .. " missing")
+  end
+
+  --- Advanced: From the next fill on, the list holds the missing items (`on`) or only the player's own.
+  function Picker:show_missing(on)
+    local base = funcLuaCommand(Grid.C.MISSING, on and self.rules.missing or "")
+    self.missing_base = on and type(base) == "number" and base ~= 0 and base or nil
+  end
+
   --- The fade bands in the theme's background colour; without a theme there is no colour to fade into: no bands.
   --- They start hidden: the focused tile shows each one whose edge has rows hidden past it (Picker:place_edges).
   function Picker:setup_fades(layer)
@@ -194,7 +225,7 @@ if VRFW.equip_grid == nil then
   --- (the focus, a tile's item, a new tab, the list layer set up): the top band shows only while rows are hidden above
   --- the first shown row, the bottom band only while rows are hidden below the last one. A tile instance draws list
   --- row (instance + the list row on the grid's first tile), as the engine's list view counts its tiles from the
-  --- shown window (nie.exe 0x545E20: focused row - window start = the focused tile), so that first row is the focused
+  --- shown window (nie.exe 0x546460: focused row - window start = the focused tile), so that first row is the focused
   --- row less the focused tile; it is 0 at the top of the list.
   function Picker:place_edges(instance)
     self.edges_due = false
@@ -248,7 +279,9 @@ if VRFW.equip_grid == nil then
 
   --- After the retail OnOpenLayer: the LB / RB prompts in the bar, one focus slot per tab, the rules' hidden layers.
   function Picker:open_layer(layer, instance)
-    if layer == Grid.TAB_BAR then
+    if self.hidden[layer] then
+      funcLuaMenuCommand(Grid.C.LAYER_VISIBLE, layer, instance, false)
+    elseif layer == Grid.TAB_BAR then
       LISTVIEW.ChangeListTabLRGaiji(layer, instance, false)
     elseif layer == Grid.TAB and instance == 0 then
       -- The retail screen has one tab and one focus slot: like the character bank, the tab layer gets one slot per tab.
@@ -258,8 +291,6 @@ if VRFW.equip_grid == nil then
       end
     elseif layer == self.rules.item then
       self.shown[instance], self.tiles[instance], self.dimmed[instance] = nil, nil, nil
-    elseif self.hidden[layer] then
-      funcLuaMenuCommand(Grid.C.LAYER_VISIBLE, layer, instance, false)
     end
   end
 
@@ -353,6 +384,7 @@ if VRFW.equip_grid == nil then
 
   --- The screen ends: the framework's list filter is released, so no other picker's list is kept to a mod tab.
   function Picker:finalize()
+    self.ended = true
     if self.rules.mod_tabs ~= nil then
       funcLuaCommand(self.rules.mod_tabs.select_command, "")
     end
@@ -397,6 +429,9 @@ if VRFW.equip_grid == nil then
       local missing = lead == nil and self:missing_item(handle) ~= nil
       local off = lead ~= nil and lead.off ~= nil and lead.off() == true
       local dim = missing or off
+      if not dim and lead == nil and rules.is_dimmed ~= nil then
+        dim = rules.is_dimmed(item) == true
+      end
       if dim ~= (self.dimmed[instance] == true) then
         self.dimmed[instance] = dim
         self:dim_tile(layer, instance, dim)
@@ -504,7 +539,7 @@ if VRFW.equip_grid == nil then
   end
 
   --- The series the list's filter `params` lets through, told to the missing rows (CMND_VRFW_PICKER_MISSING_SERIES).
-  --- The list is an allow list, as the game's fill reads it (0xD93460): an entry counts by being there, whatever its
+  --- The list is an allow list, as the game's fill reads it (0xD8FDB0): an entry counts by being there, whatever its
   --- `option` says (the filter off is the whole-group entry with option 0). Every series with the whole-group entry or
   --- without any series box, else the series of the boxes.
   local function tell_series(params)
@@ -569,7 +604,7 @@ if VRFW.equip_grid == nil then
       .. "), " .. tostring(self.frame - self.moved_at) .. " frame(s) after the focus moved")
   end
 
-  --- A menu model was built since the last frame (Grid.MODEL_BUILT): the preview is in once the screen's models all are.
+  --- A menu model was built since the last frame (VRFW.menu_event.MODEL_BUILT): the preview is in once the screen's models all are.
   function Picker:check_built()
     self.news = false
     if self.building and self.rules.models_built() then
@@ -592,6 +627,36 @@ if VRFW.equip_grid == nil then
     self:load_preview()
   end
 
+  --- The Accept press on the focused tile: a missing item is not the player's, the press tells how to get it; a lead tile
+  --- that is off refuses it; true when the press is for the retail screen.
+  function Picker:accept_tile()
+    local tile = self.tiles[self.focused]
+    if tile ~= nil and tile.missing then
+      VRFW.how_to_get.start(tile.item, { menu = self.rules.menu, back = function()
+        if self.ended then
+          return
+        end
+        if self.rules.tabs_command == nil then
+          self:rebuild(true)
+          return
+        end
+        local slot = funcLuaMenuCommand(Grid.C.FOCUSED, Grid.TAB)
+        if type(slot) == "number" then
+          self:show_tab(slot)
+        end
+      end })
+      return false
+    end
+    if tile ~= nil and tile.off then
+      if VRFW.disabled_rows ~= nil then
+        VRFW.disabled_rows.refuse()
+      end
+      return false
+    end
+    self:forget_worn()
+    return true
+  end
+
   --- Advanced: Hands the retail equip screen of this script to a picker for `rules`: wraps its callbacks once for
   --- `owner` and answers the screen state { picker }. `on_init(screen)` runs before the retail OnInit. A screen with a
   --- costly preview (rules.load_models) hands the engine's focus calls to Picker:preview and its frames to Picker:step.
@@ -611,7 +676,7 @@ if VRFW.equip_grid == nil then
         screen.picker.missing_base = base
       end
       if screen.picker ~= nil and rules.load_models ~= nil then
-        VRFW.menu_event.on(Grid.MODEL_BUILT, rules.menu, owner .. ".models", function()
+        VRFW.menu_event.on(VRFW.menu_event.MODEL_BUILT, rules.menu, owner .. ".models", function()
           -- read with the next frame: the model's own script still runs here
           if screen.picker ~= nil then
             screen.picker.news = true
@@ -619,6 +684,12 @@ if VRFW.equip_grid == nil then
         end)
       end
     end)
+    -- «How to get it» waits over this screen's frames, and the retail crest screen has no frame step of its own
+    if rules.missing ~= nil and type(Step) ~= "function" then
+      wrap("Step", owner .. ".frames", function(retail, ...)
+        return retail(...)
+      end, { create = true })
+    end
     wrap("OnSetupLayer", owner, function(retail, layer, instance)
       retail(layer, instance)
       if screen.picker ~= nil then
@@ -657,16 +728,9 @@ if VRFW.equip_grid == nil then
       if not picker:accepts(layer, instance) then
         return
       end
-      -- a missing item is not the player's, a lead tile that is off does nothing: the press is refused
-      local tile = picker.tiles[picker.focused]
-      if tile ~= nil and (tile.missing or tile.off) then
-        if VRFW.disabled_rows ~= nil then
-          VRFW.disabled_rows.refuse()
-        end
-        return
+      if picker:accept_tile() then
+        return retail(layer, instance, ...)
       end
-      picker:forget_worn()
-      return retail(layer, instance, ...)
     end)
     -- The tab keys step the tab bar (rules.tab_keys); the other function keys act on the focused item.
     wrap("OnFunction", owner, function(retail, command, ...)
@@ -674,7 +738,7 @@ if VRFW.equip_grid == nil then
       if picker == nil then
         return retail(command, ...)
       end
-      if picker:function_key(command) then
+      if picker:function_key(command) or (command == rules.accept_command and not picker:accept_tile()) then
         return
       end
       picker:forget_worn()

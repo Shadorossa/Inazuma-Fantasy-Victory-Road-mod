@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Felix_Higgins"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#EBEDE2", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#502E14", face = "#F1B67C", iris = "#000000" }
 stats = { kick = 135, control = 278, technique = 190, pressure = 219, physical = 200, intelligence = 269, agility = 154, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 23,
-  "VR.Technique.Bubble_Gum" = 30,
-  "VR.Technique.Warp_Step" = 60,
-  "VR.Technique.Dance_On_Air" = 61,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 23
+"VR.Technique.Bubble_Gum" = 30
+"VR.Technique.Warp_Step" = 60
+"VR.Technique.Dance_On_Air" = 61
 
-[edit.passive]
-name = {
-  en = "Collective Wall",
-  es = "Muro colectivo",
-  fr = "Mur collectif",
-  de = "Gemeinsame Mauer",
-  it = "Muro collettivo",
-  pt = "Muro coletivo",
-  ja = "みんなの壁",
-  zh_hans = "集体之墙",
-  zh_hant = "集體之牆",
-}
+[passive]
+name = "Collective_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

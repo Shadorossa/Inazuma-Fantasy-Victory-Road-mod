@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # FW/MF · wind
-[[edit]]
-id = "VR.Character.Alara_Belmont@Victory_Road"
 tags = ["cannon", "acrobat"]
-
-[edit.model]
-colours = { hair = "#844E35", face = "#F2C5A6", iris = "#BB8859", skin = "#F2C5A6" }
-
-[edit.param]
+colours = { hair = "#844E35", face = "#F2C5A6", iris = "#BB8859", zones = { face = "c11700480_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 312, control = 246, technique = 215, pressure = 169, physical = 216, intelligence = 188, agility = 178, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = 13,
-  "VR.Technique.Sonic_Shot" = 20,
-  "VR.Technique.Heavens_Time" = 30,
-  "VR.Technique.Tornado_Tunnel" = 38,
-}
+[techniques]
+"VR.Technique.Flurry_Dash" = 13
+"VR.Technique.Sonic_Shot" = 20
+"VR.Technique.Heavens_Time" = 30
+"VR.Technique.Tornado_Tunnel" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Champion's Serve",
   es = "Saque de campeona",

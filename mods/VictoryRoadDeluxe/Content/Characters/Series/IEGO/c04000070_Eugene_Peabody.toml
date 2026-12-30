@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eugene_Peabody"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#934541", face = "#F1B67A", iris = "#C38B6A", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#934541", face = "#F1B67A", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 279, technique = 257, pressure = 115, physical = 176, intelligence = 182, agility = 189, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 1,
-  "VR.Technique.Wind_Gods_Dance" = 25,
-  "VR.Technique.Zigzag_Spark" = 29,
-  "VR.Technique.Vac_Attack" = 41,
-}
+[techniques]
+"VR.Technique.Dragster" = 1
+"VR.Technique.Wind_Gods_Dance" = 25
+"VR.Technique.Zigzag_Spark" = 29
+"VR.Technique.Vac_Attack" = 41
 
-[edit.passive]
-name = {
-  en = "Raimon Wind",
-  es = "Viento de Raimon",
-  fr = "Vent de Raimon",
-  de = "Raimon-Wind",
-  it = "Vento di Raimon",
-  pt = "Vento de Raimon",
-  ja = "雷門の風",
-  zh_hans = "雷门之风",
-  zh_hant = "雷門之風",
-}
+[passive]
+name = "Raimon_Wind"
 effects = { move_speed = "+3%", to = "raimon_rosters" }

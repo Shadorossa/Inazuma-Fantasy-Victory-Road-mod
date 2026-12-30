@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # MF/DF · forest
-[[edit]]
-id = "VR.Character.Riccardo_Di_Rigo@GO2_3"
 tags = ["brain", "noble"]
-
-[edit.model]
-colours = { hair = "#8F5C5B", face = "#F8C89A", iris = "#61BFA4", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#8F5C5B", face = "#F8C89A", iris = "#61BFA4" }
 growth_pattern = "specialist"
 stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Maestros_Call" = 1,
-  "VR.Technique.Fortissimo" = 1,
-  "VR.Technique.Hey_Presto" = 1,
-  "VR.Technique.Athenas_Anthem" = 52,
-}
 spirit = { "VR.Keshin.Maestro" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Maestros_Call" = 1
+"VR.Technique.Fortissimo" = 1
+"VR.Technique.Hey_Presto" = 1
+"VR.Technique.Athenas_Anthem" = 52
+
+[passive]
 name = {
   en = "Reserve Symphony",
   es = "Sinfonía de reserva",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { technique_stat = "+4%", on = { event = "VR.Event.Steal", by = "VR.Series.IEOrion" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Conductor"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Conductor"

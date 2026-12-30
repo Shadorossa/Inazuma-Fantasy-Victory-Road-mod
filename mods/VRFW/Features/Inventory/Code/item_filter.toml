@@ -64,18 +64,17 @@ game = "ItemFilterRow"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# (list menu id) -> n, then per section: name, title text key, icon crc, icon_off crc, symbol crc, serve command name
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_FILTER_SECTIONS"
-handler = "ItemFilter.CmdSections"
+[commands]
+prefix = "CMND_VRFW_ITEM_FILTER_"
+handlers = "ItemFilter"
+list = [
+  # (list menu id) -> n, then per section: name, title text key, icon crc, icon_off crc, symbol crc, serve command name
+  { name = "SECTIONS", handler = "CmdSections" },
 
-# (n) -> true: the equipment filter window shows n more tabs after the game's (0 = the game's tabs); their rows are forgotten
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_FILTER_TABS"
-handler = "ItemFilter.CmdTabs"
+  # (n) -> true: the equipment filter window shows n more tabs after the game's (0 = the game's tabs); their rows are forgotten
+  { name = "TABS", handler = "CmdTabs" },
 
-# (tab, at, value at, ...) -> true: added tab `tab` (1 = the first) lists one checkbox row per value (list item type 1,
-# option = tab); `at` = the row the values start at (a command takes 32 arguments at most), 1 = the tab's rows anew
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_FILTER_TAB_ROWS"
-handler = "ItemFilter.CmdTabRows"
+  # (tab, at, value at, ...) -> true: added tab `tab` (1 = the first) lists one checkbox row per value (list item type 1,
+  # option = tab); `at` = the row the values start at (a command takes 32 arguments at most), 1 = the tab's rows anew
+  { name = "TAB_ROWS", handler = "CmdTabRows" },
+]

@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+
+# Face icons rendered from the character's own model (docs/framework/own-avatar-looks.md section 2). The game does it for the
+# cards of the player's avatar, a fixed table; the cards of VRFW.FaceIcon.OwnFace (VRFW.form.keep_avatar_look fills it)
+# are searched as the first card of that table, so the game takes them for an avatar's. Any other card stays as it is.
+[[VRFW.Hook]]
+name = "FaceIcons.OwnFace"
+game = "Image.FaceIconAvatarCard"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = "regs.rcx", in_table = "VRFW.FaceIcon.OwnFace" }
+value = "int([regs.rax + AvatarCard.Card])"
+write = "regs.rcx"

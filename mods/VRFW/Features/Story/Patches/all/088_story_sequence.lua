@@ -2,7 +2,7 @@
 
 -- The story sequence player (docs/framework/story-sequence.md), in every menu VM: plays the steps of a
 -- VRFW.Story.Sequence (Features/Story/Scripts/story_sequence.lua) in order and keeps the next step per save slot (a save value of
--- the declaring mod). A talk step plays its [[VRFW.Talk]] as the retail bust-up talk (hold Y skips it); a match step
+-- the declaring mod). A movie step plays a row of the movie table (VRFW.movie). A talk step plays its [[VRFW.Talk]] as the retail bust-up talk (hold Y skips it); a match step
 -- starts its chain tile's game as the sequence's friendly with the player's own active team, and the scene that
 -- comes back records the result (`returned`) and plays on; a reward step opens and pays its chain chest once.
 -- Nothing runs at chunk load: it only defines functions.
@@ -11,6 +11,7 @@ if VRFW.story_sequence == nil then
     GET = VRFW.commands.VRFW_STORY_SEQUENCE_GET,       -- CMND_VRFW_STORY_SEQUENCE_GET (script VRFW)
     LEVEL_SYNC = VRFW.commands.VRFW_LEVEL_SYNC_NEXT,   -- CMND_VRFW_LEVEL_SYNC_NEXT (script VRFW, level-sync.md §6)
     TALK_ID = VRFW.commands.VRFW_TEAM_TALK_ID,         -- CMND_VRFW_TEAM_TALK_ID (team type)
+    TALK_CAST = VRFW.commands.VRFW_TALK_CAST,          -- CMND_VRFW_TALK_CAST (template, key, value, ...): a run-time cast talk
     SAVE_GET = VRFW.commands.VRFW_SAVE_GET,
     SAVE_SET = VRFW.commands.VRFW_SAVE_SET,
     -- the retail bust-up talk event (talk-cast.md §2), played over the menus by VRFW.event_scene as a plain talk
@@ -32,6 +33,9 @@ if VRFW.story_sequence == nil then
   }
   --- Advanced: Namespace: the story sequence player.
   VRFW.story_sequence = S
+
+  -- the step kinds that only show something: a run of them plays under one cover
+  local SCENES = { talk = true, movie = true }
 
   -- the arguments as one text: a loader log line takes at most 8 values, so every line of the player is one value
   local function text_of(...)
@@ -92,6 +96,32 @@ if VRFW.story_sequence == nil then
     return { next = n, count = #seq.steps, finished = n > #seq.steps, replaying = next_step(seq, true) > 0 }
   end
 
+  --- Advanced: Sequence `key` starts from its first step again in this save slot (written to the save at once).
+  function S.reset(key)
+    local seq, why = S.get(key)
+    if seq == nil then
+      warn("reset", key, "refused:", why)
+      return false
+    end
+    set_next(seq, 1, false)
+    set_next(seq, 0, true)
+    log("reset", key)
+    return true
+  end
+
+  --- Advanced: Whether the story `key` a mode's entry plays (menu scene `entry_story`) has steps left in this save slot.
+  --- With the debug switch `restart_story` on it starts again first, so every entry plays it; the second answer says so.
+  function S.entry_due(key)
+    local restart = call(VRFW.commands.VRFW_DEBUG_SWITCH, "restart_story")
+    restart = (restart == true or restart == 1) and S.reset(key)
+    local state, why = S.state(key)
+    if state == nil then
+      warn("entry story", key, "skipped:", why)
+      return false, false
+    end
+    return not state.finished, restart
+  end
+
   --- Advanced: The chain board and tile index of step `step` of `seq`, or nil and why.
   function S.tile(seq, step)
     local b = VRFW.chain.by_key(seq.chain)
@@ -132,13 +162,9 @@ if VRFW.story_sequence == nil then
     return string.format("in the boot index %s, still in the loaded chapter %s", tostring(indexed), shown), shown ~= "none"
   end
 
-  function S.talk(talk, on_cover)
-    local id = VRFW.host.command(S.TALK_ID, talk)
-    if type(id) ~= "string" or id == "" then
-      warn("talk", talk, "skipped: it was not built (see the build's team type report)")
-      return false
-    end
-    log("talk", talk, "is", id)
+  -- plays the built talk `id` of chapter `chapter` (0: the chapter the boot index holds for it) as the retail bust-up
+  -- talk over the menus; `talk` names it in the log. True when it ran. Call it from a coroutine.
+  local function play_built(talk, id, chapter, on_cover)
     local indexed, unindexed = talk_index()
     if not indexed then
       warn("talk", talk, id, "skipped: the game's talk index is not built:", tostring(unindexed))
@@ -147,7 +173,7 @@ if VRFW.story_sequence == nil then
     log("talk", talk, id, "talk index complete")
     -- the talk start keeps using the chapter the game holds loaded: forgotten (its index entry checked), it reads the
     -- talk's chapter file served now, with its cast and lines, as the event editor's live talks do (talk-cast.md §2)
-    local prepared, unprepared = call(S.LIVE_TALK, "prep", 0, id)
+    local prepared, unprepared = call(S.LIVE_TALK, "prep", chapter, id)
     if prepared ~= true then
       warn("talk", talk, id, "skipped: not prepared:", tostring(unprepared))
       return false
@@ -170,6 +196,33 @@ if VRFW.story_sequence == nil then
       log("talk", talk, id, "played:", phase)
     end
     return ran
+  end
+
+  function S.talk(talk, on_cover)
+    local id = VRFW.host.command(S.TALK_ID, talk)
+    if type(id) ~= "string" or id == "" then
+      warn("talk", talk, "skipped: it was not built (see the build's team type report)")
+      return false
+    end
+    log("talk", talk, "is", id)
+    return play_built(talk, id, 0, on_cover)
+  end
+
+  --- Advanced: Builds the talk of template `template` (<mod>.<name>, talk-cast.md §1) with `values` (placeholder ->
+  --- text) and plays it as S.talk does; true when it ran. Call it from a coroutine.
+  function S.cast_talk(template, values, on_cover)
+    local args = {}
+    for k, v in pairs(values) do
+      args[#args + 1] = k
+      args[#args + 1] = tostring(v)
+    end
+    local ok, id, chapter = call(S.TALK_CAST, template, table.unpack(args))
+    if ok ~= true then
+      warn("talk", template, "not built:", tostring(id))
+      return false
+    end
+    log("talk", template, "built as", id, "in chapter", chapter)
+    return play_built(template, id, chapter, on_cover)
   end
 
   -- pays reward step `step` of `seq` once (a chest already paid gives nothing again); true when it is settled. With
@@ -278,7 +331,8 @@ if VRFW.story_sequence == nil then
 
   --- Advanced: Plays sequence `key` from its next step in this save slot (a finished one: again from the start, its
   --- rewards not paid twice); call it from a coroutine. `opts.on_failed(reason)` runs when a started match launch is
-  --- given up; `opts.on_cover(on)` around each talk (S.talk); `opts.claim_rewards` = true: a reward step only opens its
+  --- given up; `opts.on_cover(on)` around each run of movies and talks (S.talk); `opts.menu` = the caller's menu, whose input a
+  --- movie's skip reads (VRFW.movie.play); `opts.end_black` = true: the screen stays black after the last movie or talk; `opts.claim_rewards` = true: a reward step only opens its
   --- chest, the caller pays it (VRFW.chain.pay). Answers "done" (every step played), "match" (a match started: the scene leaves; `returned` then plays
   --- on) or "stopped", why.
   function S.play(key, opts)
@@ -295,11 +349,11 @@ if VRFW.story_sequence == nil then
     S.moved_on = nil
     if replay and (next_step(seq, true) == 0 or not goes_on) then set_next(seq, 1, true) end
     local n = next_step(seq, replay)
-    -- the talks that lead into the next step belong to it: a sequence left there (a lost or quit match, a talk run cut
+    -- the movies and talks that lead into the next step belong to it: a sequence left there (a lost or quit match, a talk run cut
     -- short) resumes from the first of them, so its talks always play before its match (owner report 2026-11-20: a
     -- floor whose talks had played once went straight into its match)
     local resumed = n
-    while n > 1 and seq.steps[n - 1] ~= nil and seq.steps[n - 1].kind == "talk" do n = n - 1 end
+    while n > 1 and seq.steps[n - 1] ~= nil and SCENES[seq.steps[n - 1].kind] do n = n - 1 end
     if not replay and not opts.claim_rewards then settle_rewards(seq, n) end
     if n ~= resumed then log("resume", key, "step", resumed, "from its talks at step", n) end
     log("play", key, "from step", n, "of", #seq.steps, replay and "(replay)" or "")
@@ -313,10 +367,21 @@ if VRFW.story_sequence == nil then
     end
     while n <= #seq.steps do
       local step = seq.steps[n]
-      log("step", n, "of", key, step.kind, step.talk or step.tile)
-      if step.kind == "talk" then
-        local more = seq.steps[n + 1] ~= nil and seq.steps[n + 1].kind == "talk"
-        local played = S.talk(step.talk, function(on) if on then cover(true) end end)
+      log("step", n, "of", key, step.kind, step.talk or step.movie or step.tile)
+      if SCENES[step.kind] then
+        local more = seq.steps[n + 1] ~= nil and SCENES[seq.steps[n + 1].kind] == true
+        local played
+        if step.kind == "movie" then
+          cover(true)
+          played = VRFW.movie.play(step.movie, opts.menu)
+        else
+          played = S.talk(step.talk, function(on) if on then cover(true) end end)
+        end
+        if opts.end_black and not more then
+          call(S.FADE, 1, 0)
+          cover(false)
+          goto stepped
+        end
         if more and played then
           call(S.FADE, 1, 0)
         else
@@ -329,6 +394,7 @@ if VRFW.story_sequence == nil then
         if match(seq, n, replay, opts) then return "match" end
         return "stopped", "match not started"
       end
+      ::stepped::
       n = n + 1
       set_next(seq, n, replay)
     end

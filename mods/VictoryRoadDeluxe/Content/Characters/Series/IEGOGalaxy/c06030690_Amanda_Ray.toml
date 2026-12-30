@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Amanda_Ray"
 tags = ["acrobat", "brain"]
-
-[edit.model]
 colours = { hair = "#B5C982", face = "#F0CFB0", iris = "#945477", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 247, control = 224, technique = 235, pressure = 212, physical = 142, intelligence = 223, agility = 213, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 1,
-  "VR.Technique.Sleeping_Dust" = 34,
-  "VR.Technique.Athenas_Anthem" = 38,
-  "VR.Technique.Dance_On_Air" = 51,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 1
+"VR.Technique.Sleeping_Dust" = 34
+"VR.Technique.Athenas_Anthem" = 38
+"VR.Technique.Dance_On_Air" = 51
 
-[edit.passive]
-name = {
-  en = "Voice of Command",
-  es = "Voz de mando",
-  fr = "Voix de commandement",
-  de = "Befehlsstimme",
-  it = "Voce di comando",
-  pt = "Voz de comando",
-  ja = "号令の声",
-  zh_hans = "号令之声",
-  zh_hant = "號令之聲",
-}
+[passive]
+name = "Voice_Of_Command"
 effects = { intelligence = "+3%", to = "team" }

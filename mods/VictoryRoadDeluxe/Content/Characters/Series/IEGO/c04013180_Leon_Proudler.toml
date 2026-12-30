@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Leon_Proudler"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#FFCCA7", face = "#C9956B", iris = "#8269DA", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#FFCCA7", face = "#C9956B", iris = "#8269DA" }
 stats = { kick = 261, control = 220, technique = 255, pressure = 163, physical = 246, intelligence = 154, agility = 188, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 12,
-  "VR.Technique.Driving_Header" = 23,
-  "VR.Technique.Straight_Counter" = 45,
-  "VR.Technique.Desert_Drift" = 49,
-}
+[techniques]
+"VR.Technique.Menacing_Glare" = 12
+"VR.Technique.Driving_Header" = 23
+"VR.Technique.Straight_Counter" = 45
+"VR.Technique.Desert_Drift" = 49
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

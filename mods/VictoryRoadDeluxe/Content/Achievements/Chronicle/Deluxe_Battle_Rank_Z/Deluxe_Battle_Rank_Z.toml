@@ -1,5 +1,5 @@
 type = "VRFW.Achievement"
-# One Deluxe battle won with rank Z or better (also read from the best ranks the save keeps, source chronicle_board).
+# Deluxe battles won with rank Z or better (also read from the best ranks the save keeps, source chronicle_board).
 
 order = 5
 title = {
@@ -14,20 +14,31 @@ title = {
   zh_hant = "超越S",
 }
 description = {
-  en = "Win a Deluxe Battle of the Chronicle with rank Z or better.",
-  es = "Gana una Batalla deluxe de la Crónica con rango Z o superior.",
-  fr = "Gagne une Bataille deluxe de la Chronique avec le rang Z ou mieux.",
-  de = "Gewinne einen Deluxe-Kampf der Chronik mit Rang Z oder besser.",
-  it = "Vinci una Battaglia deluxe delle Cronache con grado Z o superiore.",
-  pt = "Vença uma Batalha deluxe da Crônica com nível Z ou superior.",
-  ja = "クロニクルのデラックスバトルにZランク以上で勝利する。",
-  zh_hans = "以Z级或更高评级赢得一场编年史豪华对战。",
-  zh_hant = "以Z級或更高評級贏得一場編年史豪華對戰。",
+  en = "Deluxe Battles of the Chronicle won with rank Z or better: {1}.",
+  es = "Batallas deluxe de la Crónica ganadas con rango Z o superior: {1}.",
+  fr = "Batailles deluxe de la Chronique gagnées avec le rang Z ou mieux : {1}.",
+  de = "Deluxe-Kämpfe der Chronik, gewonnen mit Rang Z oder besser: {1}.",
+  it = "Battaglie deluxe delle Cronache vinte con grado Z o superiore: {1}.",
+  pt = "Batalhas deluxe da Crônica vencidas com nível Z ou superior: {1}.",
+  ja = "クロニクルのデラックスバトルにZランク以上で{1}回勝利する。",
+  zh_hans = "以Z级或更高评级赢得{1}场编年史豪华对战。",
+  zh_hant = "以Z級或更高評級贏得{1}場編年史豪華對戰。",
 }
 figure = "VictoryRoadDeluxe.Figure.Hurley_Kane_Sparkling_Summer"
-grade = "S"
 on = "VR.Event.Match_Rank"
 outcome = "win"
 match_difficulties = [10]
 rank_at_least = "Z"
 source = "chronicle_board"
+
+[[levels]]
+count = 1
+grade = "B"
+
+[[levels]]
+count = 10
+grade = "A"
+
+[[levels]]
+count = 25
+grade = "S"

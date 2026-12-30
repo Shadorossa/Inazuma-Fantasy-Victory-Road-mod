@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mudhi_Uppindown"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#624959", face = "#BB8652", iris = "#AFAE5D", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#624959", face = "#BB8652", iris = "#AFAE5D" }
 stats = { kick = 285, control = 234, technique = 244, pressure = 180, physical = 205, intelligence = 181, agility = 153, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Drift" = 17,
-  "VR.Technique.Whirlwind_Force" = 24,
-  "VR.Technique.Jurassic_Jaws" = 57,
-  "VR.Technique.Dinosaur_Roar" = 60,
-}
+[techniques]
+"VR.Technique.Desert_Drift" = 17
+"VR.Technique.Whirlwind_Force" = 24
+"VR.Technique.Jurassic_Jaws" = 57
+"VR.Technique.Dinosaur_Roar" = 60
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

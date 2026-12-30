@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gazelle"
 tags = ["captain", "noble"]
-
-[edit.model]
-colours = { hair = "#CFD8D3", face = "#F1B67C", iris = "#599085", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#CFD8D3", face = "#F1B67C", iris = "#599085" }
 stats = { kick = 339, control = 257, technique = 263, pressure = 193, physical = 188, intelligence = 234, agility = 165, stamina = 207 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Water_Veil" = 1,
-  "VR.Technique.Northern_Impact" = 1,
-  "VR.Technique.Heavens_Time" = 1,
-  "VR.Technique.Fire_Blizzard" = 60,
-}
+[techniques]
+"VR.Technique.Water_Veil" = 1
+"VR.Technique.Northern_Impact" = 1
+"VR.Technique.Heavens_Time" = 1
+"VR.Technique.Fire_Blizzard" = 60
 
-[edit.passive]
+[passive]
 name = {
   en = "Sub-Zero Fire",
   es = "Fuego bajo cero",
@@ -33,21 +25,21 @@ name = {
 }
 effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "alius_diamond_dust" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Frozen_Awakening"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Frozen_Awakening"
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { kick = 339, control = 257, technique = 263, pressure = 193, physical = 188, intelligence = 234, agility = 165, stamina = 174 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 339, control = 257, technique = 263, pressure = 193, physical = 188, intelligence = 234, agility = 165, stamina = 192 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 339, control = 257, technique = 263, pressure = 193, physical = 188, intelligence = 234, agility = 165, stamina = 165 }
 rank = 5
 growth = "normal"

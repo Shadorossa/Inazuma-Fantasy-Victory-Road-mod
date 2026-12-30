@@ -42,6 +42,7 @@ local CHECK_BOX = 4051829508               -- _icon_check_box01
 local CHECK = 2309656400                   -- _icon_check01
 local SERIES = { VRFW.name_ids._icon_series_dmy01, VRFW.name_ids._icon_series_dmy02, VRFW.name_ids._icon_series_dmy03 }
 local TXT_MISSING = 787277494              -- VRFW.SynergyNexusMissing
+local TXT_FORMATION = VRFW.crc32("VRFW.SynergyFormation")
 local TXT_ROLE = { manager = 172090118, coach = 3665956829 }   -- VRFW.SynergyRoleManager / VRFW.SynergyRoleCoach
 local CMD_SERIES_ICON = VRFW.commands.VRFW_SERIES_ICON          -- (series) -> ok, sheet, sprite
 local CMD_ROLE_ICON = VRFW.commands.VRFW_ROLE_ICON           -- (role) -> ok, sheet, sprite
@@ -51,7 +52,7 @@ local GHOST = { 0.62, 0.62, 0.62 }         -- a missing nexus's face / an empty 
 local GHOST_ALPHA = 0.45                   -- Translucent.
 local WHITE = { 1, 1, 1 }
 -- the row kinds of CMND_VRFW_SYNERGY_PANEL's answer, by the names synergy.lua gives them
-local KIND_NEXUS, KIND_NEXUS_MISSING, KIND_FILLED, KIND_EMPTY = "nexus", "nexus_missing", "filled", "empty"
+local KIND_NEXUS, KIND_NEXUS_MISSING, KIND_FILLED, KIND_EMPTY, KIND_FORMATION = "nexus", "nexus_missing", "filled", "empty", "formation"
 
 local L_CREST, N_CREST = 527765702, 36
 local L_FACE, N_FACE = 734603085, 72
@@ -604,6 +605,11 @@ function Synergy.apply_panel(item, rules)
       end
     end
   end
+  -- what an empty row asks for: its text with the names the framework gives it, or that of its team
+  local function hint_of(row)
+    local tn = type(row.team_name) == "string" and row.team_name or ""
+    return VRFW.text_fold.fill_template(text(row.hint), table.unpack(type(row.names) == "table" and row.names or { tn }))
+  end
   local LEFT_BARE = FACE_X1 + 30
   local LEFT_TEXT = 440                    -- a row with a name: the strip starts right of it
   local function strip(fr, items, left)
@@ -636,10 +642,12 @@ function Synergy.apply_panel(item, rules)
         branch = "staff"
       elseif row.kind == KIND_NEXUS or row.kind == KIND_NEXUS_MISSING then
         branch = "nexus"
+      elseif row.kind == KIND_FORMATION then
+        branch = "formation"
       else
         branch = "filled"
       end
-      local faceless = branch == "members" or branch == "pool" or branch == "staff"
+      local faceless = branch == "members" or branch == "pool" or branch == "staff" or branch == "formation"
       -- a player's row the game did not draw (it hid that instance) is not touched
       if game_row and not faceless and not is_drawn[game_row] then goto next_row end
       -- the row drawn on: the game's row, or a row clone (cw) at the row's place (a grid's right column: its cell)
@@ -686,9 +694,11 @@ function Synergy.apply_panel(item, rules)
           s = ""
           strip(fr, items, LEFT_BARE)
         else
-          local tn = type(row.team_name) == "string" and row.team_name or ""
-          s = VRFW.text_fold.fill_template(text(row.hint), tn)
+          s = hint_of(row)
         end
+      elseif branch == "formation" then
+        series_off()
+        s = VRFW.text_fold.fill_template(text(TXT_FORMATION), name)
       elseif branch == "staff" then
         series_off()
         local rsheet, rsprite = nil, nil
@@ -701,10 +711,7 @@ function Synergy.apply_panel(item, rules)
           ii = series_strip(ii, fr, split_ids(row.series), ROWR)
         end
         local label = TXT_ROLE[role] and text(TXT_ROLE[role]) or ""
-        if label == "" then
-          local tn = type(row.team_name) == "string" and row.team_name or ""
-          label = VRFW.text_fold.fill_template(text(row.hint), tn)
-        end
+        if label == "" then label = hint_of(row) end
         s = label
       elseif branch == "nexus" then
         if cw then
@@ -742,7 +749,7 @@ function Synergy.apply_panel(item, rules)
         if rules.checks == false then
           cw.box, cw.check = false, false
         elseif branch ~= "members" then
-          cw.check = row.kind == KIND_FILLED or (row.kind == KIND_NEXUS and has_team)
+          cw.check = row.kind == KIND_FILLED or (row.kind == KIND_NEXUS and has_team) or row.on == 1
         end
         -- a clone of a player's row: that player's series icons at the row's end, as the game's row draws them
         if not series_hidden and icon_ok and type(row.series) == "string" and row.series ~= "" then

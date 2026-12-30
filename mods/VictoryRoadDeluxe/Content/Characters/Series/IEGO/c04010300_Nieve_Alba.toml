@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nieve_Alba"
 tags = ["speedster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#AFBEC1", face = "#F7E5CB", iris = "#854555", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#AFBEC1", face = "#F7E5CB", iris = "#854555" }
 growth_pattern = "specialist"
 stats = { kick = 122, control = 275, technique = 239, pressure = 143, physical = 285, intelligence = 165, agility = 154, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 21,
-  "VR.Technique.Dragster" = 30,
-  "VR.Technique.Hydro_Flow" = 44,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 21
+"VR.Technique.Dragster" = 30
+"VR.Technique.Hydro_Flow" = 44
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Lightning Steal",
-  es = "Robo relámpago",
-  fr = "Vol éclair",
-  de = "Blitzraub",
-  it = "Furto lampo",
-  pt = "Roubo relâmpago",
-  ja = "稲妻の奪取",
-  zh_hans = "闪电抢断",
-  zh_hant = "閃電搶斷",
-}
+[passive]
+name = "Lightning_Steal"
 effects = { tension = "+1", on = "VR.Event.Duel_Won" }

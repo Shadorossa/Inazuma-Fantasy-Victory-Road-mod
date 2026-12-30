@@ -38,7 +38,7 @@
   local vrfw_open = VRFW.route_board.open_effect(ret4 == 2) == true -- VRFW route_board
 
 --@section vs_route_town_menu.UpdateClearEffect.RouteBoardReplace
-    local l9 = vrfw_open
+    local l10 = vrfw_open
 
 --@section vs_route_town_menu.UpdateClearEffect.RouteBoard2
   if vrfw_open then

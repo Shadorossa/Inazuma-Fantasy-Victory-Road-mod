@@ -1,5 +1,5 @@
 type = "VRFW.Menu"
-# Held-item counters show up to 999999: only the display maximum per layer (retail 999 or 99999).
+# Held-item counters show up to 999999, the bank counters 99999: only the display maximum per layer (retail 999 or 99999).
 
 [[VRFW.MenuObjectSet]]
 object = "team00_20_item_detail_l"
@@ -48,3 +48,16 @@ set = [{ parameter = "DispMaxValue", match = { 1 = "num_item_have01_02" }, value
 [[VRFW.MenuObjectSet]]
 object = "shop01_04d_token_item_5dig"
 set = [{ parameter = "DispMaxValue", match = { 1 = "num_token01_04" }, values = { 2 = 999999 } }]
+
+# The bank counters show 5 digits (retail 4): the bank takes 30000 players with the character capacity raised
+# (docs/framework/capacity.md). The number settings' names are not known.
+[[VRFW.MenuObjectSet]]
+object = "team14_07_chara_bank_free_count"
+set = [
+  { parameter = "DispMaxValue", match = { 1 = 0x2F84A41A }, values = { 2 = 99999 } },
+  { parameter = "DispMaxValue", match = { 1 = 0xA367F1DA }, values = { 2 = 99999 } },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team14_05_chara_bank_count"
+set = [{ parameter = "DispMaxValue", match = { 1 = 0xF00D9B50 }, values = { 2 = 99999 } }]

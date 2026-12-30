@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sambas_Soya"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#34393D", face = "#B7DCE5", iris = "#16D371", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#34393D", face = "#B7DCE5", iris = "#16D371" }
 stats = { kick = 246, control = 269, technique = 223, pressure = 227, physical = 193, intelligence = 250, agility = 201, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 1,
-  "VR.Technique.Z_Slash" = 19,
-  "VR.Technique.Waterfall" = 38,
-  "VR.Technique.Kabuki_Break" = 45,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 1
+"VR.Technique.Z_Slash" = 19
+"VR.Technique.Waterfall" = 38
+"VR.Technique.Kabuki_Break" = 45
 
-[edit.passive]
-name = {
-  en = "Last Bullet",
-  es = "Última bala",
-  fr = "Dernière balle",
-  de = "Letzte Kugel",
-  it = "Ultimo proiettile",
-  pt = "Última bala",
-  ja = "最後の弾丸",
-  zh_hans = "最后一颗子弹",
-  zh_hant = "最後一顆子彈",
-}
+[passive]
+name = "Last_Bullet"
 effects = { shot_power = "+6%", if = { third = "last" } }

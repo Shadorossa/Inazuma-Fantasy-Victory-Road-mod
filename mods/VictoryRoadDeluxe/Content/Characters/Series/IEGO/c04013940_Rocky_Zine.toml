@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rocky_Zine"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#3F4C55", face = "#DAC6A8", iris = "", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#3F4C55", face = "#DAC6A8", skin = "#DBC6A9" }
 stats = { kick = 217, control = 258, technique = 182, pressure = 166, physical = 217, intelligence = 165, agility = 159, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 5,
-  "VR.Technique.Kangaroo_Kick" = 16,
-  "VR.Technique.Major_Miner" = 23,
-  "VR.Technique.Orbital_Drive" = 67,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 5
+"VR.Technique.Kangaroo_Kick" = 16
+"VR.Technique.Major_Miner" = 23
+"VR.Technique.Orbital_Drive" = 67
 
-[edit.passive]
-name = {
-  en = "Cold Mind",
-  es = "Mente fría",
-  fr = "Esprit froid",
-  de = "Kalter Verstand",
-  it = "Mente fredda",
-  pt = "Mente fria",
-  ja = "冷徹な頭脳",
-  zh_hans = "冷静心智",
-  zh_hant = "冷靜心智",
-}
+[passive]
+name = "Cold_Mind"
 effects = { technique_stat = "+3%", per = "brain" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Julia_Blaze@GO1"
 tags = ["striker", "rookie"]
-
-[edit.model]
-colours = { hair = "#DA8A8B", face = "#F9CCAD", iris = "#000000", skin = "#F9CCAD" }
-
-[edit.param]
+colours = { hair = "#DA8A8B", face = "#F9CCAD", iris = "#000000" }
 stats = { kick = 298, control = 236, technique = 286, pressure = 161, physical = 171, intelligence = 203, agility = 158, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 1,
-  "VR.Technique.Fireball_Screw" = 16,
-  "VR.Technique.Dough_Ray_Me" = 20,
-  "VR.Technique.Criss_Cross" = 50,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 1
+"VR.Technique.Fireball_Screw" = 16
+"VR.Technique.Dough_Ray_Me" = 20
+"VR.Technique.Criss_Cross" = 50
 
-[edit.passive]
-name = {
-  en = "Brother on the Pitch",
-  es = "Hermano en el campo",
-  fr = "Frère sur le terrain",
-  de = "Bruder auf dem Platz",
-  it = "Fratello in campo",
-  pt = "Irmão em campo",
-  ja = "兄と同じピッチで",
-  zh_hans = "与哥哥同场",
-  zh_hant = "與哥哥同場",
-}
+[passive]
+name = "Brother_On_The_Pitch"
 effects = { technique_power = "+20%", if = { on_pitch = "VR.Character.Axel_Blaze@IE1" } }
 icon = "VictoryRoadDeluxe.passive_fire_self_present"

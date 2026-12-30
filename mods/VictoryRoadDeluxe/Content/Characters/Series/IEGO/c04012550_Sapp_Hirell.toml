@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sapp_Hirell"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#3A84CE", face = "#FFE1B1", iris = "#27C9D8", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#3A84CE", face = "#FFE1B1", iris = "#27C9D8", zones = { hair = "c04012550_hair.png" } }
 stats = { kick = 163, control = 203, technique = 197, pressure = 219, physical = 220, intelligence = 247, agility = 178, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 6,
-  "VR.Technique.Frosticle" = 39,
-  "VR.Technique.The_Tower" = 43,
-  "VR.Technique.Spatial_Portal" = 56,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 6
+"VR.Technique.Frosticle" = 39
+"VR.Technique.The_Tower" = 43
+"VR.Technique.Spatial_Portal" = 56
 
-[edit.passive]
-name = {
-  en = "Wind Mist",
-  es = "Niebla de Viento",
-  fr = "Brume du Vent",
-  de = "Wind-Nebel",
-  it = "Nebbia del Vento",
-  pt = "Névoa do Vento",
-  ja = "風の霧",
-  zh_hans = "风之雾",
-  zh_hant = "風之霧",
-}
+[passive]
+name = "Wind_Mist"
 effects = { block_power = "+2%", to = { element = "wind", position = "df" } }

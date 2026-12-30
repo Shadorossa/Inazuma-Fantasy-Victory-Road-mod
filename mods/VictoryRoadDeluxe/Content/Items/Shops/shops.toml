@@ -20,6 +20,8 @@ skip_away_kits = true
 extra_items = [
     "VR.Crest.Shadows", "VR.Crest.Mary_Times_V", "VR.Crest.Japan_National_V",
     # the Fabled Seed is not here: the Challenge Shop sells it (Content/Items/Shops/challenge_shop.toml)
+    # the mod's own tactics (Content/Techniques/SpecialTactics): `sell_all` lists the game's items only
+    "ht90010", "ht90020", "ht90030", "ht90040", "ht90050", "ht90060", "ht90070", "ht90080", "ht90090", "ht90100",
 ]
 exclude_items = [
     # season and beta trophies (no seasons with the framework on)
@@ -275,6 +277,8 @@ min_price = 3
 [[add.shop.category]]
 id = "tactics"  # special tactics
 lock = "earned_rows"  # its rows wait to be earned (Locks/earned_rows.toml)
+# the mod's own tactics (Content/Techniques/SpecialTactics): no rival or prize gives them, and one chest only Offside Trap (chain go_maddie), so they are sold open
+lock_except = ["ht90010", "ht90020", "ht90030", "ht90040", "ht90050", "ht90060", "ht90070", "ht90080", "ht90090", "ht90100"]
 kinds = ["SPECIAL_TACTICS"]
 sort = "catalog"
 include_story = true  # the story training shop rows, with their retail story phase condition
@@ -320,7 +324,7 @@ anchors = [[60, 1], [190, 2], [260, 3], [320, 4], [380, 7], [480, 12], [580, 20]
 anchors = [[5, 3], [20, 5], [40, 8], [70, 13]]
 
 # A box item costs the expected value of one opening, rounded up: the game draws one table of the box by the table's
-# weight, then one entry of that table by the entry's weight (nie.exe v7.2.1 0x11D9220 and 0xE94B50).
+# weight, then one entry of that table by the entry's weight (nie.exe v7.3.1 0x11D5ED0 and 0xE91240).
 # An entry is worth count x the price of its item in these shops, a currency its `value` / `rate` or `premium`,
 # and nothing when no shop sells it. The tables are priced after the chest drop filters of this mod, alone and with
 # each other mod's: the highest value is the price.
@@ -427,17 +431,7 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.technique_shop_tab_dribble"
 kind = "noun"
-text = {
-  en = "Dribble",
-  es = "Regate",
-  fr = "Dribble",
-  de = "Dribbling",
-  it = "Dribbling",
-  pt = "Drible",
-  ja = "ドリブル",
-  zh_hans = "盘带",
-  zh_hant = "盤帶",
-}
+text = "VRFW.Common.Dribble"
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.technique_shop_tab_block"

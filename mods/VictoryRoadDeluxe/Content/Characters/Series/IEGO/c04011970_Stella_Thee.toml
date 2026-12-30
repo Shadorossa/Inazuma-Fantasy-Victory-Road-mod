@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stella_Thee"
 tags = ["mystic", "beast"]
-
-[edit.model]
-colours = { hair = "#BA2D2D", face = "#F0CFB0", iris = "#38312D", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#2C201E", face = "#F0CFB0", iris = "#38312D", skin = "#EFCFB0" }
 growth_pattern = "specialist"
 stats = { kick = 173, control = 170, technique = 205, pressure = 196, physical = 217, intelligence = 185, agility = 266, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 5,
-  "VR.Technique.Spider_Web" = 15,
-  "VR.Technique.Killer_Whale" = 33,
-  "VR.Technique.In_Line_Stampede" = 51,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 5
+"VR.Technique.Spider_Web" = 15
+"VR.Technique.Killer_Whale" = 33
+"VR.Technique.In_Line_Stampede" = 51
 
-[edit.passive]
-name = {
-  en = "Forest Veil",
-  es = "Velo de Bosque",
-  fr = "Voile de Forêt",
-  de = "Wald-Schleier",
-  it = "Velo di Foresta",
-  pt = "Véu de Floresta",
-  ja = "林のヴェール",
-  zh_hans = "林之面纱",
-  zh_hant = "林之面紗",
-}
+[passive]
+name = "Forest_Veil"
 effects = { block_power = "+2%", to = "forest" }

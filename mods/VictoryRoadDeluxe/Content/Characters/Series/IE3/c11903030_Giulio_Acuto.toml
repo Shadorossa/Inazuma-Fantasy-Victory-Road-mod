@@ -3,12 +3,10 @@ type = "VRFW.Character"
 # Julio Acuto (owner 2026-12-05): the game names this loose-dreadlocks version and the goggles one c03031100 alike
 # (Demonio Strada / Giulio Acuto); this one is Julio Acuto in every language, original names (roma) included. Its
 # kit name text 0xA6B8B6FF is shared with c03031100, so it stays.
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit]]
-id = "VR.Character.Giulio_Acuto@IE3_2"
 tags = ["striker"]
+colours = { hair = "#91803B", face = "#E9AF6F", iris = "#685E5C" }
 
-[edit.base]
+[base]
 name = {
   en = "Julio Acuto",
   es = "Julio Acuto",
@@ -54,11 +52,8 @@ roma_short = {
   zh_hant = "朱利奧",
 }
 
-[edit.model]
-colours = { hair = "#E95A5E", face = "#E9AF6F", iris = "#685E5C", skin = "#E9AF6F" }
-
 # own passive Acute Angle (owner 2026-12-03): in the opponent's half: his shot power +6 %
-[edit.passive]
+[passive]
 name = {
   en = "Acute Angle",
   es = "Ángulo agudo",
@@ -72,6 +67,6 @@ name = {
 }
 effects = { shot_power = "+6%", if = { zone = "rival_half" } }
 
-[edit.cards.market_ie3_c11903030_card.param]
+[cards.market_ie3_c11903030_card.param]
 id = "market_ie3_c11903030_card"
 stats = { kick = 270, control = 263, technique = 263, pressure = 196, physical = 150, intelligence = 254, agility = 192, stamina = 186 }

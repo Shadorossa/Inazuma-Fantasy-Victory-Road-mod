@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "CrossSeries"
 
 # base_row.team_2: the team_1 of c11010190 (the team of origin)
 [[add]]
@@ -13,7 +12,7 @@ team_2 = "the_team_1_of_c11010200"
 
 [add.model]
 order = 94
-colours = { id = "0x0CBD2AD0", hair = "#E98E9F", face = "#FEE0D6", iris = "#1F262E", skin = "#FEE0D6", zones = { face = "c90000420_face.png", hair = "c90000420_hair.png" } }
+colours = { id = "0x0CBD2AD0", hair = "#E98E9F", face = "#FEE0D6", iris = "#82F7FF", skin = "#FEE0D6", zones = { face = "c90000420_face.png", hair = "c90000420_hair.png" } }
 
 [add.param]
 element = "fire"
@@ -32,18 +31,14 @@ tags = ["striker", "cannon"]
 stats = { kick = 279, control = 246, technique = 270, pressure = 173, physical = 197, intelligence = 232, agility = 177, stamina = 171 }
 rank = 0
 
-# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
 name = {
+  all = "Bis",
   en = "Encore",
-  es = "Bis",
   fr = "Rappel",
   de = "Zugabe",
-  it = "Bis",
-  pt = "Bis",
   ja = "アンコール",
-  zh_hans = "安可",
-  zh_hant = "安可",
+  zh = "安可",
 }
 effects = { tension_gain = "+3%", if = { third = "last" }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_tension_gain_team"

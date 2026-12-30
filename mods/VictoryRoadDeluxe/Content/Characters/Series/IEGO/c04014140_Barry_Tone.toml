@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Barry_Tone"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#54505B", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#54505B", face = "#C9966B", iris = "#556088" }
 growth_pattern = "specialist"
 stats = { kick = 171, control = 286, technique = 254, pressure = 193, physical = 151, intelligence = 251, agility = 170, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 14,
-  "VR.Technique.Whirlwind_Force" = 26,
-  "VR.Technique.Magmire" = 40,
-  "VR.Technique.Illusory_Ball" = 52,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 14
+"VR.Technique.Whirlwind_Force" = 26
+"VR.Technique.Magmire" = 40
+"VR.Technique.Illusory_Ball" = 52
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

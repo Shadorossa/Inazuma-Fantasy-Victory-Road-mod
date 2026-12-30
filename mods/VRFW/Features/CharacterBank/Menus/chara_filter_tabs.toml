@@ -1,0 +1,41 @@
+type = "VRFW.Menu"
+
+# The player filter window's tab bar (win07_02_chara_filter_list_tab_attach) with one tab more than the game's (docs/framework/chara-filter-tab.md).
+# The game has 9 tab instances and places 1 to 9 tabs 80 px apart (x -320..320); the bank shows 8 of the game's tabs and the
+# two declared ones it can test (body builds, archetypes). Ten joints 72 px apart (x -324..324) keep the bar as wide as
+# the game's nine; 025_chara_filter_tab.lua (LISTVIEW.UpdateAttachTabNum) attaches the tabs to them.
+
+[[VRFW.MenuPatch]]
+menu = "chara_filter_menu"
+layer = "cmn06_20_list_tab_item"
+count = 10
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win07/win07_02/win07_02.g4pkm"
+joints = [
+  { joint = "_vrfw_filter_tab10_icon_01", parent = "_pos_atc_icon_even_01", translate = [-324.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_02", parent = "_pos_atc_icon_even_01", translate = [-252.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_03", parent = "_pos_atc_icon_even_01", translate = [-180.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_04", parent = "_pos_atc_icon_even_01", translate = [-108.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_05", parent = "_pos_atc_icon_even_01", translate = [-36.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_06", parent = "_pos_atc_icon_even_01", translate = [36.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_07", parent = "_pos_atc_icon_even_01", translate = [108.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_08", parent = "_pos_atc_icon_even_01", translate = [180.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_09", parent = "_pos_atc_icon_even_01", translate = [252.0, 0.0, 0.0] },
+  { joint = "_vrfw_filter_tab10_icon_10", parent = "_pos_atc_icon_even_01", translate = [324.0, 0.0, 0.0] },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "win07_02_chara_filter_list_tab_attach"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_01", "_vrfw_filter_tab10_icon_01", "cmn06_20_list_tab_item", 0], after = { parameter = "NullLayerName", match = { 1 = 0x2EBCA486, 2 = "_odd_icon_r04", 3 = "cmn06_20_list_tab_item", 4 = 8 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_02", "_vrfw_filter_tab10_icon_02", "cmn06_20_list_tab_item", 1], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_01", 2 = "_vrfw_filter_tab10_icon_01", 3 = "cmn06_20_list_tab_item", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_03", "_vrfw_filter_tab10_icon_03", "cmn06_20_list_tab_item", 2], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_02", 2 = "_vrfw_filter_tab10_icon_02", 3 = "cmn06_20_list_tab_item", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_04", "_vrfw_filter_tab10_icon_04", "cmn06_20_list_tab_item", 3], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_03", 2 = "_vrfw_filter_tab10_icon_03", 3 = "cmn06_20_list_tab_item", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_05", "_vrfw_filter_tab10_icon_05", "cmn06_20_list_tab_item", 4], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_04", 2 = "_vrfw_filter_tab10_icon_04", 3 = "cmn06_20_list_tab_item", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_06", "_vrfw_filter_tab10_icon_06", "cmn06_20_list_tab_item", 5], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_05", 2 = "_vrfw_filter_tab10_icon_05", 3 = "cmn06_20_list_tab_item", 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_07", "_vrfw_filter_tab10_icon_07", "cmn06_20_list_tab_item", 6], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_06", 2 = "_vrfw_filter_tab10_icon_06", 3 = "cmn06_20_list_tab_item", 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_08", "_vrfw_filter_tab10_icon_08", "cmn06_20_list_tab_item", 7], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_07", 2 = "_vrfw_filter_tab10_icon_07", 3 = "cmn06_20_list_tab_item", 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_09", "_vrfw_filter_tab10_icon_09", "cmn06_20_list_tab_item", 8], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_08", 2 = "_vrfw_filter_tab10_icon_08", 3 = "cmn06_20_list_tab_item", 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_filter_tab10_10", "_vrfw_filter_tab10_icon_10", "cmn06_20_list_tab_item", 9], after = { parameter = "NullLayerName", match = { 1 = "vrfw_filter_tab10_09", 2 = "_vrfw_filter_tab10_icon_09", 3 = "cmn06_20_list_tab_item", 4 = 8 } } },
+]

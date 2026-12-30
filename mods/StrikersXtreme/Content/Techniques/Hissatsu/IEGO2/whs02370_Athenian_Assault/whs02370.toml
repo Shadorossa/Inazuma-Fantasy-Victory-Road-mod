@@ -1,0 +1,21 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Athenian_Assault"
+trajectory = { points = [[0.0, 2.0]] }
+
+# Athenian Assault: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "athenian_assault"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6237ab00/ev6237ab00.objbin"
+hide_ball = true
+ground_effect = { effect = "athenian_assault_vortex", base = "VR.Effect.Normal_Shot", object = "Effects/ev6237av01/ev6237av01.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "athenian_assault_k000870"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6237ab00/ev6237ab00.objbin"
+hide_ball = true
+ground_effect = { effect = "athenian_assault_vortex_k000870", base = "VR.Effect.Normal_Shot", object = "Effects/ev6237av02/ev6237av02.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000870"] }

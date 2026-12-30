@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cain_Cavalier"
 tags = ["acrobat", "striker"]
-
-[edit.model]
 colours = { hair = "#BA3D3B", face = "#F0CFB0", iris = "#D3A8D2", skin = "#EFCFB0" }
-
-[edit.param]
 stats = { kick = 305, control = 225, technique = 219, pressure = 155, physical = 224, intelligence = 142, agility = 192, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 6,
-  "VR.Technique.Jumping_Jack" = 19,
-  "VR.Technique.Warhead" = 44,
-  "VR.Technique.Dark_Matter" = 48,
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 6
+"VR.Technique.Jumping_Jack" = 19
+"VR.Technique.Warhead" = 44
+"VR.Technique.Dark_Matter" = 48
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pam_Duff"
 tags = ["wall", "acrobat"]
-
-[edit.model]
 colours = { hair = "#C9A5A5", face = "#FFE1B2", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
 stats = { kick = 124, control = 227, technique = 134, pressure = 228, physical = 209, intelligence = 225, agility = 230, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 2,
-  "VR.Technique.Whip_Crack" = 16,
-  "VR.Technique.Flower_Power" = 26,
-  "VR.Technique.Mugen_The_Hand" = 44,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 2
+"VR.Technique.Whip_Crack" = 16
+"VR.Technique.Flower_Power" = 26
+"VR.Technique.Mugen_The_Hand" = 44
 
-[edit.passive]
-name = {
-  en = "High Line II",
-  es = "Línea adelantada II",
-  fr = "Ligne avancée II",
-  de = "Hohe Linie II",
-  it = "Linea alta II",
-  pt = "Linha adiantada II",
-  ja = "高いライン II",
-  zh_hans = "高位防线 II",
-  zh_hant = "高位防線 II",
-}
+[passive]
+name = "High_Line_Ii"
 effects = { pressure = "+2%", if = { zone = "own_half" }, to = "team" }

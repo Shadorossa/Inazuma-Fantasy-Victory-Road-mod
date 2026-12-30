@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Celer_Lightfoot"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#374467", face = "#F1B67C", iris = "#B6332E", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#374467", face = "#F1B67C", iris = "#B6332E" }
 stats = { kick = 279, control = 285, technique = 186, pressure = 119, physical = 209, intelligence = 181, agility = 190, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 8,
-  "VR.Technique.Zephyr_Shot" = 42,
-  "VR.Technique.Tornado_Tunnel" = 52,
-  "VR.Technique.Fire_Tornado" = 55,
-}
+[techniques]
+"VR.Technique.Dragster" = 8
+"VR.Technique.Zephyr_Shot" = 42
+"VR.Technique.Tornado_Tunnel" = 52
+"VR.Technique.Fire_Tornado" = 55
 
-[edit.passive]
-name = {
-  en = "Team Spirit",
-  es = "Espíritu de equipo",
-  fr = "Esprit d'équipe",
-  de = "Teamgeist",
-  it = "Spirito di squadra",
-  pt = "Espírito de equipe",
-  ja = "チームスピリット",
-  zh_hans = "团队精神",
-  zh_hant = "團隊精神",
-}
+[passive]
+name = "Team_Spirit"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

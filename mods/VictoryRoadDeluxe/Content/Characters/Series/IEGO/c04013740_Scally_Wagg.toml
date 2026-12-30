@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Scally_Wagg"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#416389", face = "#88B4A5", iris = "#EDC45B", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#416389", face = "#88B4A5", iris = "#EDC45B", zones = { face = "c04013740_face.png", hair = "c04013740_hair.png" } }
 stats = { kick = 225, control = 252, technique = 281, pressure = 204, physical = 150, intelligence = 239, agility = 173, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Burning_Bomb" = 16,
-  "VR.Technique.Killer_Whale" = 17,
-  "VR.Technique.Northern_Impact" = 35,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Burning_Bomb" = 16
+"VR.Technique.Killer_Whale" = 17
+"VR.Technique.Northern_Impact" = 35
 
-[edit.passive]
-name = {
-  en = "Fire Lineage",
-  es = "Linaje Fuego",
-  fr = "Lignée de Feu",
-  de = "Feuer-Abstammung",
-  it = "Stirpe del Fuoco",
-  pt = "Linhagem do Fogo",
-  ja = "炎の系譜",
-  zh_hans = "火之血统",
-  zh_hant = "火之血統",
-}
+[passive]
+name = "Fire_Lineage"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Burning_Bomb" }, to = "team" }

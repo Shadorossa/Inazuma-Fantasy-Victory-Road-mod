@@ -32,17 +32,58 @@ when = [
 ]
 write = "[args[1] + Scene.CharaObjectBase + mask([args[2]]:u32, 0xFFFF) * Scene.CharaObjectSize + Scene.CharaObjectModel]:u32"
 
-# () -> { { key, item }, … }: the balls the mods declare, in list order
-[[VRFW.Command]]
-name = "CMND_VRFW_BALL_LIST"
-handler = "Balls.List"
+# An event or a technique scene loads its ball as the character b000001, with that character's files. `Ball.Scene` holds
+# that character with the one of the ball the team in use plays with (a copy of b000001 with the ball's model), so the
+# scene loads the ball from the start. It is filled only from a match's request to its end: a scene over the menus looks
+# for the ball the menu holds, and a menu holds b000001.
+[[VRFW.Hook]]
+name = "Ball.Scene"
+game = "Event.ActorCharacter"
+kind = "function"
+arguments = ["ptr", "u32"]
+returns = "u32"
+apply = "script"
 
-# (team set) -> the key of the ball that team plays with, "" = the game's
-[[VRFW.Command]]
-name = "CMND_VRFW_BALL_GET"
-handler = "Balls.Get"
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "Ball.Scene"
+key = ["[args[1]]:u32"]
+write = "[args[1]]:u32"
 
-# (team set, key) -> ok: the team's ball ("" = the game's), saved in the slot's mod data
-[[VRFW.Command]]
-name = "CMND_VRFW_BALL_SET"
-handler = "Balls.Set"
+# The effects of the match's ball (its hits, its shots, the shot auras) are the trigger group named by its model row, so a
+# ball with a row of its own would have none. `Ball.Effects` holds each declared ball's row with the row of the game's
+# match ball, whose group its controller loads instead. Only an object made from a model row (no character) is the
+# match's ball: the ball of an event or a technique scene has no group in the game and keeps none.
+[[VRFW.Hook]]
+name = "Ball.Effects"
+game = "Effect.ObjectTriggerModel"
+kind = "mid"
+apply = "script"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "Ball.Effects"
+key = ["[regs.rax]:u32"]
+when = { value = "[regs.r14 + Scene.CharaObjectChara]:u32", equals = 0 }
+write = "[regs.rax]:u32"
+
+[commands]
+prefix = "CMND_VRFW_BALL_"
+handlers = "Balls"
+list = [
+  # () -> { { key, item, model, description }, … }: the balls the mods declare, in list order (`model`: its row of chara_model)
+  "LIST",
+
+  # (team set) -> the key of the ball that team plays with, "" = the game's
+  "GET",
+
+  # (team set, key) -> ok: the team's ball ("" = the game's), saved in the slot's mod data
+  "SET",
+
+  # (key or nothing) -> ok: the ball a menu shows as the character b000001 ("" = the game's); nothing = the ball in use again
+  "PREVIEW",
+
+  # () -> the row of chara_model of the ball drawn now (the previewed one, else the one of the team in use), 0 = the game's:
+  # the entry model a menu gives the character b000001 (docs/framework/ball.md)
+  "MODEL",
+]

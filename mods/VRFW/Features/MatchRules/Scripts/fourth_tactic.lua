@@ -107,12 +107,14 @@ local function install()
     end
     layout.built = built
   end
-  for _, p in ipairs(PATCHES) do
-    local ok, written = pcall(VRFW.patch.apply, p.name, { imm = { { at = STUB_IMM_AT, width = "u64", value = at + p.field } } })
-    if not (ok and written) then
-      warn(string.format("%s not written (%s): every match plays the game's three special tactics", p.name, tostring(written)))
-      return false
-    end
+  local requests = {}
+  for i, p in ipairs(PATCHES) do
+    requests[i] = { p.name, { imm = { { at = STUB_IMM_AT, width = "u64", value = at + p.field } } } }
+  end
+  local ok, written = pcall(VRFW.patch.apply_all, requests)
+  if not (ok and written) then
+    warn(string.format("native pieces not written (%s): every match plays the game's three special tactics", tostring(written)))
+    return false
   end
   failed = false
   cell = at
@@ -172,5 +174,5 @@ end
 -- keeps there from an earlier session with the option on never plays).
 VRFW.on("save:loaded", function() refresh("save loaded") return nil end)
 VRFW.on("match:start_request", function() refresh("match requested") return nil end)
--- A native online room may overlay the host's option rows on a guest: the decision is taken again there.
-VRFW.on("online:room", function() refresh("online room") return nil end)
+-- A native online room plays a guest with the host's option rows: the decision is taken again when they come and go.
+VRFW.on("option:changed", function() refresh("option changed") return nil end)

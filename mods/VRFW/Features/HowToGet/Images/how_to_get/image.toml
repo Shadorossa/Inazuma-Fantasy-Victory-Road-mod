@@ -1,0 +1,58 @@
+type = "VRFW.Image"
+# The shapes of the window «How to get it» (docs/framework/how-to-get.md), white: the screen gives each its colour. A
+# hexagon, the cover with a hexagonal hole that turns a square piece of the map into a hexagon, that hexagon's edge, and
+# the hexagon of the small ones.
+atlas = "#/menu/220_img/vrfw_how_to_get/vrfw_how_to_get.g4tx"
+
+[[VRFW.ImageTexture]]
+png = "shapes.png"
+sprites = [
+  { id = "vrfw_how_to_get_hexagon", x = 4, y = 4, size = [512, 444] },
+  { id = "vrfw_how_to_get_cover", x = 524, y = 4, size = [512, 444] },
+  { id = "vrfw_how_to_get_edge", x = 4, y = 456, size = [512, 444] },
+  { id = "vrfw_how_to_get_small", x = 524, y = 456, size = [148, 128] },
+]
+
+# The slanted plates, their fades (`_out` full on the left, `_in` full on the right), the frame and the marks. A fade is laid
+# over its plate in a second colour, which makes a two-colour gradient. The shade goes under the tick
+# of a row with a banner. The last two are plain fades, taken from the inside of
+# their piece so a stretched one keeps clean ends.
+[[VRFW.ImageTexture]]
+id = "vrfw_how_to_get_slants"
+png = "slants.png"
+sprites = [
+  { id = "vrfw_how_to_get_title", x = 4, y = 4, size = [656, 88] },
+  { id = "vrfw_how_to_get_title_out", x = 4, y = 96, size = [656, 88] },
+  { id = "vrfw_how_to_get_row", x = 4, y = 188, size = [558, 81] },
+  { id = "vrfw_how_to_get_row_in", x = 4, y = 273, size = [558, 81] },
+  { id = "vrfw_how_to_get_row_frame", x = 4, y = 358, size = [558, 81] },
+  { id = "vrfw_how_to_get_tag", x = 566, y = 188, size = [270, 44] },
+  { id = "vrfw_how_to_get_plate", x = 4, y = 443, size = [508, 112] },
+  { id = "vrfw_how_to_get_plate_in", x = 4, y = 559, size = [508, 112] },
+  { id = "vrfw_how_to_get_plate_out", x = 4, y = 675, size = [508, 112] },
+  { id = "vrfw_how_to_get_slash", x = 664, y = 4, size = [35, 88] },
+  { id = "vrfw_how_to_get_check", x = 704, y = 4, size = [44, 40] },
+  { id = "vrfw_how_to_get_pointer", x = 752, y = 4, size = [44, 50] },
+  { id = "vrfw_how_to_get_divider", x = 884, y = 4, size = [151, 586] },
+  { id = "vrfw_how_to_get_check_shade", x = 570, y = 610, size = [116, 75] },
+  { id = "vrfw_how_to_get_fade_out", x = 570, y = 447, size = [256, 8] },
+  { id = "vrfw_how_to_get_fade_in", x = 570, y = 467, size = [256, 8] },
+]
+
+# The strips of the shops, made when the game starts from the player's own game: the middle of each, cut to
+# the right part of a row of the list.
+[[VRFW.ImageCopy]]
+of = "#/menu/220_img/shop_img/shop_*.g4tx"
+atlas = "#/menu/220_img/vrfw_shop_strip/vrfw_shop_*.g4tx"
+ops = [
+  { op = "crop", box = [308, 0, 1012, 124] },
+  { op = "resize", size = [430, 75] },
+  { op = "slant", lean = 19 },
+]
+
+# The maps of the Chronicle at half their size, made when the game starts from the player's own game: the window shows a
+# piece of one (CMND_VRFW_SPRITE_WINDOW), and a copy of its own leaves the board's map alone.
+[[VRFW.ImageCopy]]
+of = "#/menu/220_img/vsroute_map/route_map*.g4tx"
+atlas = "#/menu/220_img/vrfw_route_map/vrfw_route_map*.g4tx"
+ops = [{ op = "resize", size = [1024, 1024] }]

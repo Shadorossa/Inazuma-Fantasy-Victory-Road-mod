@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Baek_Bull_Wo"
 tags = ["striker", "beast"]
-
-[edit.base]
-birthday = { month = 8, day = 3 }
-
-[edit.model]
-colours = { hair = "#A2010F", face = "#FDC7A1", iris = "#20475E", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#A2010F", face = "#FDC7A1", iris = "#20475E", zones = { hair = "c08020010_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 374, control = 243, technique = 217, pressure = 167, physical = 167, intelligence = 193, agility = 174, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bull_Rush" = 13,
-  "VR.Technique.Bullseye_Blaze" = 20,
-  "VR.Technique.Volcano_Cut" = 30,
-  "VR.Technique.Horn_Train" = 30,
-}
+[base]
+birthday = { month = 8, day = 3 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Bull_Rush" = 13
+"VR.Technique.Bullseye_Blaze" = 20
+"VR.Technique.Volcano_Cut" = 30
+"VR.Technique.Horn_Train" = 30
+
+[passive]
 name = {
   en = "Stampede",
   es = "Estampida",

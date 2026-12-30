@@ -21,7 +21,15 @@ members = [
   { card = "VR.Character.Thor_Stoutberg", number = 12, techniques = "ct_cx_japan_2026_loadout_15", grades = [2, 4, 1, 2] },
   { card = "VR.Character.David_Samford@IE1", number = 20, techniques = "ct_cx_japan_2026_loadout_16", grades = [2, 4, 1, 2] },
 ]
-appears = [{ list = "bb_stadium", category = "main", season = "series_10", sort_after = "VictoryRoadDeluxe.Team.Ct_Cx_Royal_Academy_BB" }]  # Estadio BB copy of the Cross season, right after Royal Academy
+# Estadio BB copy of the Cross season, right after Royal Academy
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_10",
+    sort_after = "VictoryRoadDeluxe.Team.Ct_Cx_Royal_Academy_BB",
+  },
+]
 emblem = { base = "VR.Crest.Inazuma_National" }
 music = "VictoryRoadDeluxe.champions_of_the_world"  # the saga IE3 match theme
 
@@ -33,4 +41,4 @@ win = [
     "VR.Item.Custom_Passive_6", "VR.Item.Custom_Passive_7", "VR.Item.Custom_Passive_8", "VR.Item.Custom_Passive_36",
     { item = "VR.Currency.Victory_Star", amount = 18 },
 ]
-win_if_missing = ["VictoryRoadDeluxe.Kit.Japan_2026_Kit"]
+legendary_hero = { win_if_missing = ["VictoryRoadDeluxe.Kit.Japan_2026_Kit"] }

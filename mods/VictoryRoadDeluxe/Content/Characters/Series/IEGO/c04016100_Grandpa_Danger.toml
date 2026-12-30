@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Grandpa_Danger"
 tags = ["trickster", "veteran"]
-
-[edit.model]
-colours = { hair = "#000000", face = "#FFC988", iris = "#8082A6", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#000000", face = "#FFC988", iris = "#8082A6", zones = { hair = "c04016100_hair.png" } }
 stats = { kick = 142, control = 176, technique = 182, pressure = 267, physical = 281, intelligence = 267, agility = 157, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Master_Stroke" = 1,
-  "VR.Technique.Overnight_Fortress" = 13,
-  "VR.Technique.Plasma_Cut" = 20,
-  "VR.Technique.Runaway_Train" = 24,
-}
+[techniques]
+"VR.Technique.Master_Stroke" = 1
+"VR.Technique.Overnight_Fortress" = 13
+"VR.Technique.Plasma_Cut" = 20
+"VR.Technique.Runaway_Train" = 24
 
-[edit.passive]
-name = {
-  en = "Fire Mist",
-  es = "Niebla de Fuego",
-  fr = "Brume de Feu",
-  de = "Feuer-Nebel",
-  it = "Nebbia di Fuoco",
-  pt = "Névoa de Fogo",
-  ja = "火の霧",
-  zh_hans = "火之雾",
-  zh_hant = "火之霧",
-}
+[passive]
+name = "Fire_Mist"
 effects = { block_power = "+2%", to = { element = "fire", position = "df" } }

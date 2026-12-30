@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sheldon_Bugg"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#4F4A47", face = "#FABC71", iris = "", skin = "#FABC71" }
-
-[edit.param]
+colours = { hair = "#4F4A47", face = "#FABC71" }
 stats = { kick = 176, control = 162, technique = 248, pressure = 243, physical = 257, intelligence = 230, agility = 171, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 22,
-  "VR.Technique.Desert_Drift" = 23,
-  "VR.Technique.Megalodon" = 33,
-  "VR.Technique.Cyclone_Sprint" = 35,
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 22
+"VR.Technique.Desert_Drift" = 23
+"VR.Technique.Megalodon" = 33
+"VR.Technique.Cyclone_Sprint" = 35
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

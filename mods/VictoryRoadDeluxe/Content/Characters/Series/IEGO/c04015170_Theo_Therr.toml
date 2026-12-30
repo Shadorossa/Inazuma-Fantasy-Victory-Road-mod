@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Theo_Therr"
 tags = ["striker", "beast"]
-
-[edit.model]
 colours = { hair = "#5D6F8E", face = "#F0CFB0", iris = "#89537D", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 192, control = 196, technique = 173, pressure = 257, physical = 270, intelligence = 309, agility = 201, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Whale" = 17,
-  "VR.Technique.Blast_Mine" = 39,
-  "VR.Technique.Seal_Matrix" = 46,
-  "VR.Technique.Doom_Spear" = 55,
-}
+[techniques]
+"VR.Technique.Killer_Whale" = 17
+"VR.Technique.Blast_Mine" = 39
+"VR.Technique.Seal_Matrix" = 46
+"VR.Technique.Doom_Spear" = 55
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

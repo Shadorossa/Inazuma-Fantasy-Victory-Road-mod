@@ -9,6 +9,7 @@
 -- change runs on the other PC, that PC answers him with the changed-into card's slots and equipment instead.
 
 local Online = VRFW.passive_config.online
+local Players = VRFW.online_players
 local N = VRFW.passive_config.rules.N_SLOTS
 
 local info, warn = VRFW.logger("passive_online")
@@ -24,13 +25,6 @@ local BUF = nil
 local SENT = ""       -- the own actors whose values are in the manifest this match (their handles, in list order)
 local WRITTEN = false -- the tables hold the other PC's players
 local APPLIED = ""    -- the other PC's actors last answered
-
--- this PC's side in a native online match (0 / 1) and its role word; nil when it plays no online match
-local function online_side()
-  local state, team = VRFW.native_online.state()
-  if (state == "host" or state == "guest") and team >= 0 then return team, state end
-  return nil
-end
 
 -- the slots of character `chara` as this PC answers them: { { passive, open } x N }
 local function slots_of(chara)
@@ -52,18 +46,6 @@ local function worn_of(chara)
   return { a or 0, b or 0, c or 0, d or 0 }
 end
 
--- the actors of side `team` (own = true) or of the other side: { { handle, chara } }, and their handles as one text
-local function actors(team, own)
-  local out, keys = {}, {}
-  for _, a in ipairs(VRFW.players.list({ chara = true })) do
-    if a.team <= 1 and (a.team == team) == own and a.chara ~= 0 then
-      out[#out + 1] = a
-      keys[#keys + 1] = string.format("%X", a.handle)
-    end
-  end
-  return out, table.concat(keys, " ")
-end
-
 -- the manifest value of saved character `chara` (nil when he has no record)
 local function value_of(chara)
   local rec = VRFW.character.record(chara)
@@ -74,7 +56,7 @@ end
 -- puts this PC's players into the manifest when its lineup changed since the last time, with the card each one's
 -- change turns him into
 local function send(team, role)
-  local own, keys = actors(team, true)
+  local own, keys = Players.list(team, true)
   if #own == 0 or keys == SENT then return end
   SENT = keys
   local changes = 0
@@ -101,7 +83,7 @@ end
 
 -- answers the other PC's players on the pitch with the slots its manifest sent; `why` names the cause in the log
 local function apply(team, role, why)
-  local other = actors(team, false)
+  local other = Players.list(team, false)
   local slots, open, answered, keyed, wrong, missing = {}, {}, {}, {}, {}, 0
   for _, a in ipairs(other) do
     -- while his change runs here, the card he changed into answers (his unit's character is this PC's copy of it)
@@ -145,7 +127,7 @@ end
 -- the actors are on the pitch from the first possession; a substitution changes them
 for _, event in ipairs({ "match:possession", "match:substitution:post" }) do
   VRFW.on(event, function()
-    local team, role = online_side()
+    local team, role = Players.side()
     if not team then return end
     send(team, role)
     apply(team, role, event)
@@ -155,7 +137,7 @@ end
 -- the manifest changed, or a change of the other PC's player started or ended here
 for _, event in ipairs({ "native_online:manifest", "match:extra_slot:net_change_on", "match:extra_slot:net_change_off" }) do
   VRFW.on(event, function()
-    local team, role = online_side()
+    local team, role = Players.side()
     if team then apply(team, role, event) end
   end)
 end

@@ -13,44 +13,17 @@ type = "VRFW.Image"
 #   shows 20 px inside the quad on every side (VRFW.ui_palette.ROUND_MARGIN), so the quad is made that much larger.
 atlas = "#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx"
 
+VRFW.ImageRecipe = [
+  { id = "flat_circle", png = "vrfw_ui_flat_square.png", ops = [{ op = "round_corners", radius = 32 }] },
+  { id = "flat_round_body", png = "vrfw_ui_flat_square.png", ops = [{ op = "resize", size = [880, 340] }, { op = "round_corners", radius = 8 }] },
+  { id = "flat_round", canvas = [920, 380], ops = [{ op = "paste", image = "flat_round_body", at = [20, 20] }] },
+]
+
 [[VRFW.ImageTexture]]
 id = "vrfw_ui_flat"
 size = [920, 448]
-
-[[VRFW.ImageTexture.sprites]]
-id = "vrfw_ui_flat_round"
-recipe = "flat_round"
-size = [920, 380]
-nine_slice = [40, 40, 40, 40]
-design_size = [920, 380]
-
-[[VRFW.ImageTexture.sprites]]
-id = "vrfw_ui_flat_square"
-y = 384
-size = [64, 64]
-png = "vrfw_ui_flat_square.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "vrfw_ui_flat_circle"
-recipe = "flat_circle"
-x = 68
-y = 384
-size = [64, 64]
-
-[[VRFW.ImageRecipe]]
-id = "flat_circle"
-png = "vrfw_ui_flat_square.png"
-ops = [{ op = "round_corners", radius = 32 }]
-
-[[VRFW.ImageRecipe]]
-id = "flat_round_body"
-png = "vrfw_ui_flat_square.png"
-ops = [
-    { op = "resize", size = [880, 340] },
-    { op = "round_corners", radius = 8 },
+sprites = [
+  { id = "vrfw_ui_flat_round", recipe = "flat_round", size = [920, 380], nine_slice = [40, 40, 40, 40], design_size = [920, 380] },
+  { y = 384, png = "vrfw_ui_flat_square.png" },
+  { id = "vrfw_ui_flat_circle", recipe = "flat_circle", x = 68, y = 384, size = [64, 64] },
 ]
-
-[[VRFW.ImageRecipe]]
-id = "flat_round"
-canvas = [920, 380]
-ops = [{ op = "paste", image = "flat_round_body", at = [20, 20] }]

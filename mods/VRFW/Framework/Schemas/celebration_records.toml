@@ -23,4 +23,5 @@ doc = "the file's own keys: one goal celebration, named by its folder, playing t
 name = { type = "table", doc = "the picker name per language: name = { en = \"…\", es = \"…\" }" }
 mode = { type = "string", values = ["exclusive", "open"], default = "open", doc = "open: anyone may pick it; exclusive: only the cards that claim it" }
 template = { type = "string", doc = "the game celebration whose event row a mod's own event clones; what its folder lacks (light, sounds, points) is this one's (default: the framework's, BuiltIn/celebration.toml)" }
-thumbnail = { type = "string", doc = "the game celebration whose picker image is shown (default: template)" }
+thumbnail = { type = "string", doc = "the game celebration whose picker image is shown (default: the picture in its `Preview` folder, else the template's)" }
+animation = { type = "table", doc = "edits of the celebration's own event: a technique's `animation` block without `from` / `event` (cameras, clips, poses, moves, faces, shakes)" }

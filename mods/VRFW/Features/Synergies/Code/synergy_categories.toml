@@ -78,28 +78,23 @@ arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
 
 # ---- commands
 
-# () -> array of { key, name, description, r, g, b, sheet, plate, plate_active, plate_off, tab_icon, tab_icon_off, count } in list order, and whether the equip rule is active.
-[[VRFW.Command]]
-name = "CMND_VRFW_SYNERGY_CATEGORIES"
-handler = "VRFW.synergy_category_commands.list"
+[commands]
+prefix = "CMND_VRFW_SYNERGY_"
+handlers = "VRFW.synergy_category_commands"
+list = [
+  # () -> array of { key, name, description, r, g, b, sheet, plate, plate_active, plate_off, tab_icon, tab_icon_off, count } in list order, and whether the equip rule is active.
+  { name = "CATEGORIES", handler = "list" },
 
-# (index) the category tab of the synergy screen: from the next build on its list keeps that category's synergies; 0 lets
-# the list be grouped by category -> the selected place (0 for none), the count of synergy lists built for a tab so far
-[[VRFW.Command]]
-name = "CMND_VRFW_SYNERGY_CATEGORY_SELECT"
-handler = "VRFW.synergy_category_commands.select"
+  # (index) the category tab of the synergy screen: from the next build on its list keeps that category's synergies; 0 lets
+  # the list be grouped by category -> the selected place (0 for none), the count of synergy lists built for a tab so far
+  { name = "CATEGORY_SELECT", handler = "select" },
 
-# (item) -> the synergy's category key ("" for none), its place in the list (0 for none)
-[[VRFW.Command]]
-name = "CMND_VRFW_SYNERGY_CATEGORY"
-handler = "VRFW.synergy_category_commands.of"
+  # (item) -> the synergy's category key ("" for none), its place in the list (0 for none)
+  { name = "CATEGORY", handler = "of" },
 
-# (slot 1 item, slot 2 item, slot (1-based), item) -> "free" | "moves" | "taken", the other slot (0 for none)
-[[VRFW.Command]]
-name = "CMND_VRFW_SYNERGY_EQUIP_CHECK"
-handler = "VRFW.synergy_category_commands.equip_check"
+  # (slot 1 item, slot 2 item, slot (1-based), item) -> "free" | "moves" | "taken", the other slot (0 for none)
+  "EQUIP_CHECK",
 
-# (slot 1 item, slot 2 item) -> the slot the rule keeps inactive (0 for none)
-[[VRFW.Command]]
-name = "CMND_VRFW_SYNERGY_INACTIVE"
-handler = "VRFW.synergy_category_commands.inactive"
+  # (slot 1 item, slot 2 item) -> the slot the rule keeps inactive (0 for none)
+  "INACTIVE",
+]

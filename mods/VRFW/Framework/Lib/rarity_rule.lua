@@ -124,8 +124,13 @@ function M.candidates(rule, owned)
   return out
 end
 
+-- Whether a mod leaves card `param` out of every list, or of the player album (character `hidden = true` / "album").
+local function hidden(param)
+  return VRFW.character.hidden(param) or VRFW.character.album_hidden(param)
+end
+
 --- Advanced: The normal card of each character under `rule`: { [chara_base] = chara_param } (the first row wins), and how
---- many characters have one.
+--- many characters have one. A card a mod hides (character `hidden = true` or `hidden = "album"`) is nobody's normal card.
 function M.normal_cards(rule)
   local wanted = {}
   for _, v in ipairs(rule.card_values) do wanted[v] = true end
@@ -134,9 +139,9 @@ function M.normal_cards(rule)
     local param, base, value = row[PARAM_COLUMN], row[BASE_COLUMN], row[CARD_VALUE_COLUMN]
     if type(param) == "number" and type(base) == "number" and param ~= 0 and base ~= 0
         and wanted[type(value) == "number" and value or 0] then
-      base = VRFW.ids.unsigned(base)
-      if out[base] == nil then
-        out[base] = VRFW.ids.unsigned(param)
+      base, param = VRFW.ids.unsigned(base), VRFW.ids.unsigned(param)
+      if out[base] == nil and not hidden(param) then
+        out[base] = param
         n = n + 1
       end
     end

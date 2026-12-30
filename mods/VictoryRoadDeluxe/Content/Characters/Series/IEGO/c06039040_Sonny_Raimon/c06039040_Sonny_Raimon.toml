@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sonny_Raimon@GO1"
 tags = ["captain", "veteran"]
-
-[edit.model]
-colours = { hair = "#474730", face = "#F0B57C", iris = "#983C28", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#474730", face = "#F0B57C", iris = "#983C28", skin = "#F1B67A", zones = { hair = "c06039040_hair.png" } }
 stats = { kick = 234, control = 271, technique = 225, pressure = 161, physical = 211, intelligence = 203, agility = 192, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Katana_Kick" = 1,
-  "VR.Technique.Dark_Tornado" = 14,
-  "VR.Technique.Ballista_Barrage" = 32,
-  "VR.Technique.Elemental_Destroyer" = 53,
-}
+[techniques]
+"VR.Technique.Katana_Kick" = 1
+"VR.Technique.Dark_Tornado" = 14
+"VR.Technique.Ballista_Barrage" = 32
+"VR.Technique.Elemental_Destroyer" = 53
 
-[edit.passive]
-name = {
-  en = "Captain's Armband",
-  es = "Brazalete de capitán",
-  fr = "Brassard de capitaine",
-  de = "Kapitänsbinde",
-  it = "Fascia da capitano",
-  pt = "Braçadeira de capitão",
-  ja = "キャプテンマーク",
-  zh_hans = "队长袖标",
-  zh_hant = "隊長袖標",
-}
+[passive]
+name = "Captains_Armband"
 effects = { tension_cost = "-3%", to = "team" }

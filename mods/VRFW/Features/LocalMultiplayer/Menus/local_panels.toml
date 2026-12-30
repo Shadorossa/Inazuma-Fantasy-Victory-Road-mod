@@ -1,0 +1,136 @@
+type = "VRFW.Menu"
+# The panels of the people in a local multiplayer match (graft vrfw_local_panels, docs/framework/local-multiplayer.md
+# «The panels»): per side a pool of plain quads, a pool of text lines and the face of the player, in the match play HUD.
+# The graft opens them. The left side's objects hang from the screen's bottom left corner (anchor 65 = left 1 + bottom
+# 64), the right side's from the bottom right one (68 = right 4 + bottom 64), as the game's command buttons do, so a
+# place counts from that corner at every screen width. The draw priorities are the ones of options.toml
+# [config.local_panels] priority: over the game's command buttons (299 to 303).
+
+# The face: the game's face bubble over a player with every other part of it shrunk to nothing.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer02/vrfw_local_panel_face/vrfw_local_panel_face.g4pkm"
+from = "common/menu/00_soccer/soccer02/soccer02_22/soccer02_22.g4pkm"
+joints = [
+  { joint = "_chr_balloon_base01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_chr_aura01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_chr_aura01_add", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_chr_balloon_color01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_card_y01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_enemyboost01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_enemyboost01_add", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_chr_balloon_tail01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_type_base01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_type_dmy01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_gtxt_lv_face01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_num_lv_face01_dmy01", scale = [0.0001, 0.0001, 1.0] },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_plate_left"
+from = "cmn01_10_new_icon"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 310 } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_text_left"
+from = "save01_02_list_item"
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [65] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 551 }, values = { 1 = 318 } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_face_left"
+from = "soccer02_22_chara_face_balloon"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer02/soccer02_22/soccer02_22.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer02/vrfw_local_panel_face/vrfw_local_panel_face.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 199 }, values = { 1 = 314 } },
+    { parameter = "m_anchorPointHorizontalV", match = { 1 = 17 }, values = { 1 = 65 } },
+    { parameter = "m_anchorPointVerticalV", match = { 1 = 17 }, values = { 1 = 65 } },
+    { parameter = "m_anchorPointHorizontalH", match = { 1 = 17 }, values = { 1 = 65 } },
+    { parameter = "m_anchorPointVerticalH", match = { 1 = 17 }, values = { 1 = 65 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_plate_right"
+from = "cmn01_10_new_icon"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 310 } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_text_right"
+from = "save01_02_list_item"
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [68] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 551 }, values = { 1 = 318 } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_panel_face_right"
+from = "soccer02_22_chara_face_balloon"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer02/soccer02_22/soccer02_22.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer02/vrfw_local_panel_face/vrfw_local_panel_face.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 199 }, values = { 1 = 314 } },
+    { parameter = "m_anchorPointHorizontalV", match = { 1 = 17 }, values = { 1 = 68 } },
+    { parameter = "m_anchorPointVerticalV", match = { 1 = 17 }, values = { 1 = 68 } },
+    { parameter = "m_anchorPointHorizontalH", match = { 1 = 17 }, values = { 1 = 68 } },
+    { parameter = "m_anchorPointVerticalH", match = { 1 = 17 }, values = { 1 = 68 } },
+]
+
+# The most an open panel takes: 11 quads and 3 texts round its lists, a quad per page dot, and 2 quads and 3 texts for
+# each of its 6 rows.
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+changes = [
+  { add_layer = { name = "vrfw_local_panel_plate_left", object = "vrfw_local_panel_plate_left", count = 36, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] }, resources = ["#/menu/220_img/vrfw_local_people/vrfw_local_people.g4tx", "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"] },
+  { add_layer = { name = "vrfw_local_panel_text_left", object = "vrfw_local_panel_text_left", count = 24, after = "vrfw_local_panel_plate_left", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "vrfw_local_panel_face_left", object = "vrfw_local_panel_face_left", count = 1, after = "vrfw_local_panel_text_left", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "vrfw_local_panel_plate_right", object = "vrfw_local_panel_plate_right", count = 36, after = "vrfw_local_panel_face_left", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "vrfw_local_panel_text_right", object = "vrfw_local_panel_text_right", count = 24, after = "vrfw_local_panel_plate_right", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "vrfw_local_panel_face_right", object = "vrfw_local_panel_face_right", count = 1, after = "vrfw_local_panel_text_right", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+]

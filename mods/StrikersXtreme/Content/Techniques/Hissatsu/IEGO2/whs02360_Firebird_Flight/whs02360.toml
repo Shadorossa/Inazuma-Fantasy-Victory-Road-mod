@@ -1,0 +1,21 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Firebird_Flight"
+trajectory = { points = [[0.0, 2.9]] }
+
+# Firebird Flight: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "firebird_flight"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6236ff00/ev6236ff00.objbin"
+hide_ball = true
+ground_effect = { effect = "firebird_flight_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6236sk00/ev6236sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "firebird_flight_k000860"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6236ff00/ev6236ff00.objbin"
+hide_ball = true
+ground_effect = { effect = "firebird_flight_k000860_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6236sk10/ev6236sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000860"] }

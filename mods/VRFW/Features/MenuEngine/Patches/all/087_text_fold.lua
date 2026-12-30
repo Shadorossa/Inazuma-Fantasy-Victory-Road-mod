@@ -260,8 +260,12 @@ if VRFW.text_fold.units == nil then
         lines[#lines + 1] = line
       end
       local last = line.runs[#line.runs]
-      if last ~= nil and gap == 0 and last.w + pw <= box then
-        last.text, last.w = last.text .. p.text, last.w + pw
+      -- one text node draws as many words as fit in it; a pad glyph keeps a run of its own (the game draws it wider than
+      -- it advances, T.measure)
+      local joins = last ~= nil and last.w + gap + pw <= box
+        and (gap == 0 or not string.find(last.text .. p.text, "<", 1, true))
+      if joins then
+        last.text, last.w = last.text .. (gap > 0 and " " or "") .. p.text, last.w + gap + pw
       else
         line.runs[#line.runs + 1] = {text = p.text, w = pw, space = gap > 0}
       end
@@ -321,7 +325,7 @@ if VRFW.text_fold.units == nil then
 end
 
 if VRFW.text_fold.literal == nil then
-  -- the layout has no escape: `<x>`, `[Cx]` and the two characters backslash-n are consumed as markup (nie.exe 0x587EF0, 0x589C80, 0x589AE0)
+  -- the layout has no escape: `<x>`, `[Cx]` and the two characters backslash-n are consumed as markup (nie.exe 0x588530, 0x58A2C0, 0x58A120)
   local MARKUP_LOOKALIKE = {["<"] = "‹", [">"] = "›", ["["] = "［", ["]"] = "］"}
   local NEWLINE_SEQUENCE, BACKSLASH_N = "\\n", "＼n"
 

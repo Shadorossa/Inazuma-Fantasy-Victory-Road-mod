@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bodhi_Field"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#C38C77", face = "#C38C77", iris = "#1E3F34", skin = "#C38C77" }
-
-[edit.param]
+colours = { hair = "#47322D", face = "#C38C77", iris = "#1E3F34", zones = { face = "c11030060_face.png", hair = "c11030060_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 269, control = 240, technique = 248, pressure = 186, physical = 224, intelligence = 223, agility = 182, stamina = 234 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Foil_Formula" = 13,
-  "VR.Technique.Kung_Fu_Header" = 20,
-  "VR.Technique.Double_Touch" = 30,
-  "VR.Technique.Shooting_Star" = 30,
-}
+[techniques]
+"VR.Technique.Foil_Formula" = 13
+"VR.Technique.Kung_Fu_Header" = 20
+"VR.Technique.Double_Touch" = 30
+"VR.Technique.Shooting_Star" = 30
 
-[edit.passive]
-name = {
-  en = "Shooting Star",
-  es = "Estrella fugaz",
-  fr = "Étoile filante",
-  de = "Sternschnuppe",
-  it = "Stella cadente",
-  pt = "Estrela cadente",
-  ja = "流れ星",
-  zh_hans = "流星",
-  zh_hant = "流星",
-}
+[passive]
+name = "Shooting_Star"
 effects = { recast_time = "-10%" }

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
 # GK/MF · wind
-[[edit]]
-id = "VR.Character.Kingston_Whitebridge@GO1"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#EBE9E5", face = "#F1B67B", iris = "#A3C4CB", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#EBE9E5", face = "#F1B67B", iris = "#A3C4CB", skin = "#F1B67A", zones = { hair = "c04010910_hair.png" } }
 stats = { kick = 170, control = 215, technique = 193, pressure = 203, physical = 220, intelligence = 194, agility = 224, stamina = 238 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Whip_Crack" = 3,
-  "VR.Technique.Anchors_Aweigh" = 21,
-  "VR.Technique.Crystal_Barrier" = 32,
-  "VR.Technique.Flash_Upper" = 38,
-}
 spirit = { "VR.Keshin.Black_King" = 1 }
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[techniques]
+"VR.Technique.Whip_Crack" = 3
+"VR.Technique.Anchors_Aweigh" = 21
+"VR.Technique.Crystal_Barrier" = 32
+"VR.Technique.Flash_Upper" = 38
+
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

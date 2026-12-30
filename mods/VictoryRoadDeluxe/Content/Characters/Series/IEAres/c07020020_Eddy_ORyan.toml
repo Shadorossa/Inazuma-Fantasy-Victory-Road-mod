@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eddy_O_Ryan"
 tags = ["striker", "rebel"]
-
-[edit.base]
-birthday = { month = 4, day = 18 }
-
-[edit.model]
-colours = { hair = "#7C5DA9", face = "#FDC7A1", iris = "#B44E42", skin = "#FCC6A0" }
-
-[edit.param]
+colours = { hair = "#7C5DA9", face = "#FDC7A1", iris = "#B44E42", skin = "#FCC6A0", zones = { hair = "c07020020_hair.png" } }
 stats = { kick = 267, control = 252, technique = 271, pressure = 193, physical = 178, intelligence = 243, agility = 178, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Death_Zone" = 13,
-  "VR.Technique.Centrifugal_Blast" = 20,
-  "VR.Technique.Foul_Offence" = 30,
-  "VR.Technique.Clone_Death_Zone" = 30,
-}
+[base]
+birthday = { month = 4, day = 18 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Death_Zone" = 13
+"VR.Technique.Centrifugal_Blast" = 20
+"VR.Technique.Foul_Offence" = 30
+"VR.Technique.Clone_Death_Zone" = 30
+
+[passive]
 name = {
   en = "Total Death Zone",
   es = "Zona de muerte total",

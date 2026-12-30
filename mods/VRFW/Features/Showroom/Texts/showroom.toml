@@ -1,84 +1,9 @@
 type = "VRFW.Game.Text"
 table = "menu_text"
 
-# The showroom screen (docs/framework/showroom.md §4, Features/MenuEngine/Menus/showroom/vrfw_showroom_menu.lua): the hall's labels, the
-# doorways' plaques, the filter and sort panel, the detail panel's claim lines, the collector summary, the badge, the
-# hint bar and its legend. The pad glyphs are the game's text markup (<CMD_...>).
-
-# The plaque over the left doorway ({1} = the previous room).
-[[add]]
-id = "vrfw_showroom_door_prev"
-text = {
-  en = "‹ Room {1}",
-  es = "‹ Sala {1}",
-  fr = "‹ Salle {1}",
-  de = "‹ Saal {1}",
-  it = "‹ Sala {1}",
-  pt = "‹ Sala {1}",
-  ja = "‹ ルーム {1}",
-  zh_hans = "‹ 展厅 {1}",
-  zh_hant = "‹ 展廳 {1}",
-}
-
-# The plaque over the right doorway ({1} = the next room).
-[[add]]
-id = "vrfw_showroom_door_next"
-text = {
-  en = "Room {1} ›",
-  es = "Sala {1} ›",
-  fr = "Salle {1} ›",
-  de = "Saal {1} ›",
-  it = "Sala {1} ›",
-  pt = "Sala {1} ›",
-  ja = "ルーム {1} ›",
-  zh_hans = "展厅 {1} ›",
-  zh_hant = "展廳 {1} ›",
-}
-
-# The plaque over the left doorway of the first room.
-[[add]]
-id = "vrfw_showroom_door_start"
-text = {
-  en = "‹ Entrance",
-  es = "‹ Inicio",
-  fr = "‹ Entrée",
-  de = "‹ Eingang",
-  it = "‹ Ingresso",
-  pt = "‹ Entrada",
-  ja = "‹ 入口",
-  zh_hans = "‹ 入口",
-  zh_hant = "‹ 入口",
-}
-
-# The plaque over the right doorway of the last room.
-[[add]]
-id = "vrfw_showroom_door_end"
-text = {
-  en = "End ›",
-  es = "Fin ›",
-  fr = "Fin ›",
-  de = "Ende ›",
-  it = "Fine ›",
-  pt = "Fim ›",
-  ja = "終わり ›",
-  zh_hans = "尽头 ›",
-  zh_hant = "盡頭 ›",
-}
-
-# The hall's filter pill ({1} and {2} = the current filter and sort).
-[[add]]
-id = "vrfw_showroom_pill"
-text = {
-  en = "<CMD_FUNC3> {1} · {2}",
-  es = "<CMD_FUNC3> {1} · {2}",
-  fr = "<CMD_FUNC3> {1} · {2}",
-  de = "<CMD_FUNC3> {1} · {2}",
-  it = "<CMD_FUNC3> {1} · {2}",
-  pt = "<CMD_FUNC3> {1} · {2}",
-  ja = "<CMD_FUNC3> {1} · {2}",
-  zh_hans = "<CMD_FUNC3> {1} · {2}",
-  zh_hant = "<CMD_FUNC3> {1} · {2}",
-}
+# The showroom screen (docs/framework/showroom.md §4, Features/MenuEngine/Menus/showroom/vrfw_showroom_menu.lua): the filter
+# and sort panel, the claims, the collector rank and the control guide. The pad glyphs are the game's text
+# markup (<CMD_...>).
 
 # The filter group's title in the filter and sort panel.
 [[add]]
@@ -98,31 +23,21 @@ text = {
 # Filter: every entry.
 [[add]]
 id = "vrfw_showroom_filter_all"
-text = {
-  en = "All",
-  es = "Todos",
-  fr = "Tous",
-  de = "Alle",
-  it = "Tutti",
-  pt = "Todos",
-  ja = "すべて",
-  zh_hans = "全部",
-  zh_hant = "全部",
-}
+text = "VRFW.Common.AllMasculine"
 
-# Filter: the earned entries.
+# Filter: the entries with every level reached.
 [[add]]
 id = "vrfw_showroom_filter_earned"
 text = {
-  en = "Earned",
-  es = "Conseguidos",
-  fr = "Obtenus",
-  de = "Erhalten",
-  it = "Ottenuti",
-  pt = "Conseguidos",
-  ja = "獲得済み",
-  zh_hans = "已获得",
-  zh_hant = "已獲得",
+  en = "Complete",
+  es = "Completos",
+  fr = "Terminés",
+  de = "Fertig",
+  it = "Completi",
+  pt = "Completos",
+  ja = "達成済み",
+  zh_hans = "已完成",
+  zh_hant = "已完成",
 }
 
 # Filter: the entries whose reward waits for a claim.
@@ -140,19 +55,19 @@ text = {
   zh_hant = "待領取",
 }
 
-# Filter: the entries not earned yet.
+# Filter: the entries with a level still to reach.
 [[add]]
 id = "vrfw_showroom_filter_locked"
 text = {
-  en = "Locked",
-  es = "Bloqueados",
-  fr = "Verrouillés",
-  de = "Gesperrt",
-  it = "Bloccati",
-  pt = "Bloqueados",
-  ja = "未獲得",
-  zh_hans = "未获得",
-  zh_hant = "未獲得",
+  en = "Not complete",
+  es = "Sin completar",
+  fr = "À terminer",
+  de = "Offen",
+  it = "Da completare",
+  pt = "Por completar",
+  ja = "未達成",
+  zh_hans = "未完成",
+  zh_hant = "未完成",
 }
 
 # The sort group's title in the filter and sort panel.
@@ -188,19 +103,9 @@ text = {
 # Sort: the closest to done first, the earned ones last.
 [[add]]
 id = "vrfw_showroom_sort_progress"
-text = {
-  en = "Progress",
-  es = "Progreso",
-  fr = "Progression",
-  de = "Fortschritt",
-  it = "Progresso",
-  pt = "Progresso",
-  ja = "進行度",
-  zh_hans = "进度",
-  zh_hant = "進度",
-}
+text = "VRFW.Common.Progress"
 
-# A room with nothing under the filter.
+# A tab with nothing under the filter.
 [[add]]
 id = "vrfw_showroom_empty"
 text = {
@@ -215,22 +120,12 @@ text = {
   zh_hant = "沒有可顯示的內容",
 }
 
-# The detail panel's claim button.
+# The label of a cell of the grid whose reward waits.
 [[add]]
 id = "vrfw_showroom_claim"
-text = {
-  en = "Claim",
-  es = "Reclamar",
-  fr = "Réclamer",
-  de = "Abholen",
-  it = "Riscuoti",
-  pt = "Resgatar",
-  ja = "受け取る",
-  zh_hans = "领取",
-  zh_hant = "領取",
-}
+text = "VRFW.Common.Claim"
 
-# Claim every waiting reward ({1} = how many wait): the panel's line and the first row of the filter and sort panel.
+# Claim every waiting reward ({1} = how many wait): the first row of the filter and sort panel.
 [[add]]
 id = "vrfw_showroom_claim_all"
 text = {
@@ -245,94 +140,34 @@ text = {
   zh_hant = "全部領取（{1}）",
 }
 
-# After the earned date: the reward waits for a claim.
+# The collector rank ({1} = its letter).
 [[add]]
-id = "vrfw_showroom_unclaimed"
+id = "vrfw_showroom_collector"
 text = {
-  en = "reward not claimed",
-  es = "recompensa sin reclamar",
-  fr = "récompense non réclamée",
-  de = "Belohnung nicht abgeholt",
-  it = "ricompensa non riscossa",
-  pt = "recompensa por resgatar",
-  ja = "報酬未受け取り",
-  zh_hans = "奖励未领取",
-  zh_hant = "獎勵未領取",
+  en = "Collector {1}",
+  es = "Coleccionista {1}",
+  fr = "Collectionneur {1}",
+  de = "Sammler {1}",
+  it = "Collezionista {1}",
+  pt = "Colecionador {1}",
+  ja = "コレクター {1}",
+  zh_hans = "收藏家 {1}",
+  zh_hant = "收藏家 {1}",
 }
 
-# After the earned date: the reward was claimed and is paid on a later menu.
-[[add]]
-id = "vrfw_showroom_on_way"
-text = {
-  en = "reward on its way",
-  es = "recompensa en camino",
-  fr = "récompense en route",
-  de = "Belohnung unterwegs",
-  it = "ricompensa in arrivo",
-  pt = "recompensa a caminho",
-  ja = "報酬はまもなく届きます",
-  zh_hans = "奖励即将送达",
-  zh_hant = "獎勵即將送達",
-}
-
-# The word before a grade letter (the collector summary, the detail panel).
-[[add]]
-id = "vrfw_showroom_rank"
-text = {
-  en = "Rank",
-  es = "Rango",
-  fr = "Rang",
-  de = "Rang",
-  it = "Rango",
-  pt = "Classe",
-  ja = "ランク",
-  zh_hans = "等级",
-  zh_hant = "等級",
-}
-
-# The collector summary's share earned ({1} = percent).
-[[add]]
-id = "vrfw_showroom_percent"
-text = {
-  en = "{1}%",
-  es = "{1}%",
-  fr = "{1} %",
-  de = "{1} %",
-  it = "{1}%",
-  pt = "{1}%",
-  ja = "{1}%",
-  zh_hans = "{1}%",
-  zh_hant = "{1}%",
-}
-
-# The collector summary's next rank ({1} = its letter, {2} = the entries still needed).
+# What the next collector rank ({1} = its letter) still needs ({2} = levels).
 [[add]]
 id = "vrfw_showroom_next"
 text = {
-  en = "Next: {1} · {2} more",
-  es = "Sig.: {1} · {2} trofeos",
-  fr = "Suiv. : {1} · {2} de plus",
-  de = "Nächster: {1} · noch {2}",
-  it = "Pross.: {1} · altri {2}",
-  pt = "Próx.: {1} · mais {2}",
-  ja = "次: {1} · あと{2}",
-  zh_hans = "下一级: {1} · 还差{2}",
-  zh_hant = "下一級: {1} · 還差{2}",
-}
-
-# The badge over a place whose reward waits for a claim.
-[[add]]
-id = "vrfw_showroom_badge"
-text = {
-  en = "Claim!",
-  es = "¡Reclamar!",
-  fr = "À réclamer !",
-  de = "Abholen!",
-  it = "Riscuoti!",
-  pt = "Resgatar!",
-  ja = "受け取り！",
-  zh_hans = "可领取！",
-  zh_hant = "可領取！",
+  en = "{2} more for {1}",
+  es = "{2} más para {1}",
+  fr = "Encore {2} pour {1}",
+  de = "Noch {2} bis {1}",
+  it = "Altri {2} per {1}",
+  pt = "Mais {2} para {1}",
+  ja = "{1}まであと{2}",
+  zh_hans = "距离{1}还差{2}",
+  zh_hant = "距離{1}還差{2}",
 }
 
 # Hint bar: leave the screen.
@@ -350,21 +185,6 @@ text = {
   zh_hant = "<CMD_BACK> 返回",
 }
 
-# Hint bar: the previous or next room.
-[[add]]
-id = "vrfw_showroom_hint_room"
-text = {
-  en = "<CMD_FUNCL1><CMD_FUNCR1> Change room",
-  es = "<CMD_FUNCL1><CMD_FUNCR1> Cambiar sala",
-  fr = "<CMD_FUNCL1><CMD_FUNCR1> Changer de salle",
-  de = "<CMD_FUNCL1><CMD_FUNCR1> Saal wechseln",
-  it = "<CMD_FUNCL1><CMD_FUNCR1> Cambia sala",
-  pt = "<CMD_FUNCL1><CMD_FUNCR1> Mudar de sala",
-  ja = "<CMD_FUNCL1><CMD_FUNCR1> ルーム切替",
-  zh_hans = "<CMD_FUNCL1><CMD_FUNCR1> 切换展厅",
-  zh_hant = "<CMD_FUNCL1><CMD_FUNCR1> 切換展廳",
-}
-
 # Hint bar: the filter and sort panel.
 [[add]]
 id = "vrfw_showroom_hint_filter"
@@ -380,7 +200,7 @@ text = {
   zh_hant = "<CMD_FUNC3> 篩選與排序",
 }
 
-# Hint bar: the next place whose reward waits.
+# Hint bar: the next entry whose reward waits.
 [[add]]
 id = "vrfw_showroom_hint_next"
 text = {
@@ -395,7 +215,7 @@ text = {
   zh_hant = "<CMD_FUNC2> 下一個待領取",
 }
 
-# Hint bar: claim the focused place's reward.
+# Hint bar: claim the chosen entry's reward.
 [[add]]
 id = "vrfw_showroom_hint_claim"
 text = {
@@ -410,47 +230,32 @@ text = {
   zh_hant = "<CMD_ENTER> 領取",
 }
 
-# Legend: an earned place.
+# Hint bar, on the podium: the grid with every entry.
 [[add]]
-id = "vrfw_showroom_legend_earned"
+id = "vrfw_showroom_hint_grid"
 text = {
-  en = "Earned",
-  es = "Conseguido",
-  fr = "Obtenu",
-  de = "Erhalten",
-  it = "Ottenuto",
-  pt = "Conseguido",
-  ja = "獲得済み",
-  zh_hans = "已获得",
-  zh_hant = "已獲得",
+  en = "<CMD_FUNC4> View all",
+  es = "<CMD_FUNC4> Ver todos",
+  fr = "<CMD_FUNC4> Tout voir",
+  de = "<CMD_FUNC4> Alle ansehen",
+  it = "<CMD_FUNC4> Vedi tutti",
+  pt = "<CMD_FUNC4> Ver todos",
+  ja = "<CMD_FUNC4> 一覧を見る",
+  zh_hans = "<CMD_FUNC4> 查看全部",
+  zh_hant = "<CMD_FUNC4> 查看全部",
 }
 
-# Legend: a place whose reward waits.
+# Hint bar, on the grid: back to the podium.
 [[add]]
-id = "vrfw_showroom_legend_claim"
+id = "vrfw_showroom_hint_podium"
 text = {
-  en = "To claim",
-  es = "Por reclamar",
-  fr = "À réclamer",
-  de = "Abzuholen",
-  it = "Da riscuotere",
-  pt = "Por reclamar",
-  ja = "受け取り待ち",
-  zh_hans = "待领取",
-  zh_hant = "待領取",
-}
-
-# Legend: a place not earned yet.
-[[add]]
-id = "vrfw_showroom_legend_locked"
-text = {
-  en = "Locked",
-  es = "Bloqueado",
-  fr = "Verrouillé",
-  de = "Gesperrt",
-  it = "Bloccato",
-  pt = "Bloqueado",
-  ja = "未獲得",
-  zh_hans = "未获得",
-  zh_hant = "未獲得",
+  en = "<CMD_FUNC4> View podium",
+  es = "<CMD_FUNC4> Ver podio",
+  fr = "<CMD_FUNC4> Voir le podium",
+  de = "<CMD_FUNC4> Podest ansehen",
+  it = "<CMD_FUNC4> Vedi podio",
+  pt = "<CMD_FUNC4> Ver pódio",
+  ja = "<CMD_FUNC4> 表彰台を見る",
+  zh_hans = "<CMD_FUNC4> 查看领奖台",
+  zh_hant = "<CMD_FUNC4> 查看頒獎台",
 }

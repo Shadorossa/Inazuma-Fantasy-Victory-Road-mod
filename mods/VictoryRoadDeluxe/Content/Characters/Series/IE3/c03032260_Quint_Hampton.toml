@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Quint_Hampton"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#41372B", face = "#B47641", iris = "#938510", skin = "#B47641" }
-
-[edit.param]
+colours = { hair = "#41372B", face = "#B47641", iris = "#938510" }
 stats = { kick = 247, control = 242, technique = 258, pressure = 209, physical = 200, intelligence = 248, agility = 194, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Lightning_Bolt" = 1,
-  "VR.Technique.Shooting_Star" = 10,
-  "VR.Technique.Dash_Storm" = 20,
-  "VR.Technique.Double_Cyclone" = 38,
-}
+[techniques]
+"VR.Technique.Lightning_Bolt" = 1
+"VR.Technique.Shooting_Star" = 10
+"VR.Technique.Dash_Storm" = 20
+"VR.Technique.Double_Cyclone" = 38
 
-[edit.passive]
-name = {
-  en = "Shooting Star",
-  es = "Estrella fugaz",
-  fr = "Étoile filante",
-  de = "Sternschnuppe",
-  it = "Stella cadente",
-  pt = "Estrela cadente",
-  ja = "流れ星",
-  zh_hans = "流星",
-  zh_hant = "流星",
-}
+[passive]
+name = "Shooting_Star"
 element = "fire"
 effects = { technique_power = "+12%", if = { score = "drawing", technique = "VR.Technique.Shooting_Star" }, to = "team" }

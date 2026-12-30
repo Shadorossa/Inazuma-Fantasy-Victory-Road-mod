@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Breeze_Windward"
 tags = ["speedster", "mystic"]
-
-[edit.model]
-colours = { hair = "#DBDBCF", face = "#FFC988", iris = "#C63932", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#DBDBCF", face = "#FFC988", iris = "#C63932" }
 stats = { kick = 338, control = 231, technique = 235, pressure = 198, physical = 140, intelligence = 201, agility = 208, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wind_Gods_Dance" = 24,
-  "VR.Technique.Snowstorm_Leopard" = 48,
-  "VR.Technique.God_Knows" = 67,
-  "VR.Technique.Dark_Energy_Star" = 82,
-}
+[techniques]
+"VR.Technique.Wind_Gods_Dance" = 24
+"VR.Technique.Snowstorm_Leopard" = 48
+"VR.Technique.God_Knows" = 67
+"VR.Technique.Dark_Energy_Star" = 82
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

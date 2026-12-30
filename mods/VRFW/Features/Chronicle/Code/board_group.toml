@@ -1,15 +1,15 @@
 type = "VRFW.Game.Code"
 
-# () -> { pieceId, … } of every hideable group's nodes
-[[VRFW.Command]]
-name = "CMND_VRFW_BOARD_GROUPS"
-handler = "BoardGroup.Pieces"
+[commands]
+prefix = "CMND_VRFW_BOARD_"
+handlers = "BoardGroup"
+list = [
+  # () -> { pieceId, … } of every hideable group's nodes
+  { name = "GROUPS", handler = "Pieces" },
 
-# () -> on; ("set", 0 | 1) -> on: the hide switch (kept for the game session)
-[[VRFW.Command]]
-name = "CMND_VRFW_BOARD_HIDE"
-handler = "BoardGroup.Hide"
+  # () -> on; ("set", 0 | 1) -> on: the hide switch (kept for the game session)
+  "HIDE",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_BOARD_HIDDEN"
-handler = "BoardGroup.Hidden"
+  # () -> { pieceId, … } of the nodes always hidden now, and whether every added node is
+  "HIDDEN",
+]

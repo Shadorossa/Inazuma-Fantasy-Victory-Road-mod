@@ -20,7 +20,14 @@ if VRFW.tab_bar_caps == nil then
     SLOT_CENTRE = VRFW.name_ids._pos_base01,     -- _pos_base01 (the tab item's centre)
     SLOT_CORNER = VRFW.name_ids._icon_base01,     -- _icon_base01 (the tab plate's top-left corner)
     CORNER_DX = 46, CORNER_DY = -26,   -- the plate's centre from that corner (92 x 52 plate, y up)
-    TEXT_CX = 102,                -- the plate's origin to its glyph's centre, at scale 1
+    -- The glyph stands in the plate's key box, a square hanging from its joint with the glyph centred in it, as the
+    -- game's L1 / R1 stand in the bar. In the plate's text it moved 54 px when the player changed from the keyboard to a
+    -- pad with the screen open (2026-12-27): the game fits the plate to its text again on that change.
+    TEXT_STYLE = VRFW.commands.TEXT_STYLE,              -- (layer, instance, text node, style)
+    KEY_STYLE = VRFW.crc32("fs_38_cc_2d0_btn"),
+    KEY_SCALE = 0.7,              -- the glyph's size beside the bar's own L1 / R1
+    KEY_HALF = 26,                -- half the key box, at scale 1
+    KEY_CX = 209,                 -- the plate's origin to the box's centre as the layout rests, until it is measured
     GLYPH_W = 48,
     DEFAULT_LEFT = "<CMD_FUNCL2>", DEFAULT_RIGHT = "<CMD_FUNCR2>",
     DEFAULT_OFFSET = 430.5, DEFAULT_WIDTH = 139,
@@ -158,7 +165,7 @@ if VRFW.tab_bar_caps == nil then
       for i = 0, 1 do
         pcall(funcLuaMenuCommand, T.LAYER_VISIBLE, spec.layer, i, false)
       end
-      state.set, state.at = false, nil
+      state.set = false
     end
   end
 
@@ -191,6 +198,7 @@ if VRFW.tab_bar_caps == nil then
     local width = tonumber(spec.cap_width) or T.DEFAULT_WIDTH
     local scale = math.min(1, (width + 6) / T.GLYPH_W)
     local centre = (xf + xl) / 2
+    y = y - (tonumber(spec.cap_dy) or 0)      -- how far under the bar's middle the prompts stand (px, y down)
     local at = {centre - offset, centre + offset}
     local inset = tonumber(spec.edge_inset)
     if inset ~= nil then
@@ -208,29 +216,47 @@ if VRFW.tab_bar_caps == nil then
     if spec.symmetric == true then
       at[2] = 2 * centre - at[1]
     end
-    if state.at ~= nil and math.abs(state.at[1] - at[1]) < 0.5 and math.abs(state.at[2] - at[2]) < 0.5
-        and math.abs(state.y - y) < 0.5 then
-      state.pending = false      -- the bar stopped moving (its open animation is over)
+    local key_scale = scale * T.KEY_SCALE
+    local half = T.KEY_HALF * key_scale
+    if state.set then
+      -- how far each glyph stands from its place, once two frames in a row read it at the same point: a reading may
+      -- still tell the place before the last move
+      local settled = true
+      for i = 0, 1 do
+        local key = state.keys[i + 1]
+        local kx, ky = mesh(spec.layer, i, T.BUTTON_NODE)
+        local still = kx ~= nil and kx == key.x and ky == key.y
+        key.x, key.y = kx, ky
+        if still then
+          local dx, dy = at[i + 1] - (kx + half), y - (ky - half)
+          if math.abs(dx) >= 0.5 or math.abs(dy) >= 0.5 then
+            settled = false
+            key.origin_x, key.origin_y, key.x = key.origin_x + dx, key.origin_y + dy, nil
+            funcLuaMenuCommand(T.LOCAL_POS, spec.layer, key.origin_x, key.origin_y, 0, i)
+          end
+        else
+          settled = false
+        end
+      end
+      state.pending = not settled      -- settled: the bar stopped moving too (its open animation is over)
       return
     end
-    state.at, state.y = at, y
     local texts = {spec.left_text or T.DEFAULT_LEFT, spec.right_text or T.DEFAULT_RIGHT}
+    state.keys = {}      -- each prompt: the layer's place, and where the glyph was last read
     for i = 0, 1 do
-      if not state.set then
-        funcLuaMenuCommand(T.LAYER_VISIBLE, spec.layer, i, true)
-        funcLuaMenuCommand(T.MESH_VISIBLE, spec.layer, T.PLATE_BASE, false, i)
-        funcLuaMenuCommand(T.SET_TEXT, spec.layer, T.BUTTON_NODE, "", i)
-        funcLuaMenuCommand(T.SET_TEXT, spec.layer, T.TEXT_NODE, texts[i + 1], i)
-        funcLuaMenuCommand(T.TEXT_PLATE, spec.layer, i, T.TEXT_NODE)
-        funcLuaMenuCommand(T.PRIORITY, spec.layer, i, tonumber(spec.priority) or T.DEFAULT_PRIORITY, true)
-        funcLuaMenuCommand(T.LOCAL_SCALE, spec.layer, scale, scale, 1, i)
-      end
-      -- the plate is right-anchored: its origin sits TEXT_CX (scaled) right of the glyph's centre
-      funcLuaMenuCommand(T.LOCAL_POS, spec.layer, at[i + 1] + T.TEXT_CX * scale, y, 0, i)
+      funcLuaMenuCommand(T.LAYER_VISIBLE, spec.layer, i, true)
+      funcLuaMenuCommand(T.MESH_VISIBLE, spec.layer, T.PLATE_BASE, false, i)
+      funcLuaMenuCommand(T.SET_TEXT, spec.layer, T.TEXT_NODE, "", i)
+      funcLuaMenuCommand(T.TEXT_PLATE, spec.layer, i, T.TEXT_NODE)
+      funcLuaMenuCommand(T.TEXT_STYLE, spec.layer, i, T.BUTTON_NODE, T.KEY_STYLE)
+      funcLuaMenuCommand(T.SET_TEXT, spec.layer, T.BUTTON_NODE, texts[i + 1], i)
+      funcLuaMenuCommand(T.PRIORITY, spec.layer, i, tonumber(spec.priority) or T.DEFAULT_PRIORITY, true)
+      funcLuaMenuCommand(T.LOCAL_SCALE, spec.layer, key_scale, key_scale, 1, i)
+      local x = at[i + 1] + T.KEY_CX * key_scale
+      state.keys[i + 1] = {origin_x = x, origin_y = y}
+      funcLuaMenuCommand(T.LOCAL_POS, spec.layer, x, y, 0, i)
     end
-    if not state.set then
-      state.set = true
-      log("cap prompts at", math.floor(at[1]), math.floor(at[2]), math.floor(y), "scale", scale)
-    end
+    state.set = true
+    log("cap prompts at", math.floor(at[1]), math.floor(at[2]), math.floor(y), "scale", scale)
   end
 end

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mitya_Eremin"
 tags = ["rebel", "striker"]
-
-[edit.model]
-colours = { hair = "#974A54", face = "#E4A363", iris = "#0F0F0F", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#974A54", face = "#E4A363", iris = "#4C8BAA" }
 growth_pattern = "specialist"
 stats = { kick = 243, control = 203, technique = 213, pressure = 227, physical = 201, intelligence = 286, agility = 188, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Warsaw" = 1,
-  "VR.Technique.Heel_Kick" = 20,
-  "VR.Technique.Gold_Rush" = 30,
-  "VR.Technique.Gungnir" = 35,
-}
+[techniques]
+"VR.Technique.Warsaw" = 1
+"VR.Technique.Heel_Kick" = 20
+"VR.Technique.Gold_Rush" = 30
+"VR.Technique.Gungnir" = 35
 
-[edit.passive]
-name = {
-  en = "Lone Wolf",
-  es = "Lobo solitario",
-  fr = "Loup solitaire",
-  de = "Einsamer Wolf",
-  it = "Lupo solitario",
-  pt = "Lobo solitário",
-  ja = "一匹狼",
-  zh_hans = "独狼",
-  zh_hant = "獨狼",
-}
+[passive]
+name = "Lone_Wolf_2"
 effects = { shot_power = "+6%", per = "storm_wolves" }

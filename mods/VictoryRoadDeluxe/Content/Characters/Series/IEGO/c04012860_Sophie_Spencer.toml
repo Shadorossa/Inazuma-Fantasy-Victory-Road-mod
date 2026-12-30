@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sophie_Spencer"
 tags = ["beast", "cannon"]
-
-[edit.model]
-colours = { hair = "#595456", face = "#F7E5CB", iris = "#9C496D", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#595456", face = "#F7E5CB", iris = "#9C496D" }
 stats = { kick = 343, control = 198, technique = 296, pressure = 250, physical = 149, intelligence = 216, agility = 158, stamina = 198 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Gungnir" = 27,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Fission_And_Fusion" = 40,
-  "VR.Technique.Cupids_Arrow" = 58,
-}
 spirit = { "VR.Keshin.Lancelot" = 1 }
 
-[edit.passive]
-name = {
-  en = "Forest Pack",
-  es = "Manada de Bosque",
-  fr = "Meute de Forêt",
-  de = "Wald-Rudel",
-  it = "Branco di Foresta",
-  pt = "Matilha de Floresta",
-  ja = "林の群れ",
-  zh_hans = "林之群",
-  zh_hant = "林之群",
-}
+[techniques]
+"VR.Technique.Gungnir" = 27
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Fission_And_Fusion" = 40
+"VR.Technique.Cupids_Arrow" = 58
+
+[passive]
+name = "Forest_Pack"
 effects = { physical = "+3%", to = "forest" }

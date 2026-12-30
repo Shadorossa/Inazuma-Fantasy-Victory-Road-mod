@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jon_Himmel"
 tags = ["striker", "beast"]
-
-[edit.model]
 colours = { hair = "#7AC7F0", face = "#F7E5CB", iris = "#3961E3", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 323, control = 225, technique = 247, pressure = 181, physical = 165, intelligence = 177, agility = 182, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ball_Lightning" = 55,
-  "VR.Technique.Heart_Beat" = 57,
-  "VR.Technique.Supernatural_Strike" = 62,
-  "VR.Technique.Werewolf_Howl" = 80,
-}
+[techniques]
+"VR.Technique.Ball_Lightning" = 55
+"VR.Technique.Heart_Beat" = 57
+"VR.Technique.Supernatural_Strike" = 62
+"VR.Technique.Werewolf_Howl" = 80
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

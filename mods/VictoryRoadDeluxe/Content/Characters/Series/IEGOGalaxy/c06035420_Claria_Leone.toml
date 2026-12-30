@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Claria_Leone"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#D37C9C", face = "#B7DCE5", iris = "#39ECAA", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#D37C9C", face = "#B7DCE5", iris = "#39ECAA" }
 stats = { kick = 259, control = 243, technique = 228, pressure = 201, physical = 139, intelligence = 205, agility = 194, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Butterfly_Trance" = 12,
-  "VR.Technique.Spin_Meister" = 19,
-  "VR.Technique.Heavens_Time" = 30,
-  "VR.Technique.Ribbon_Shower" = 43,
-}
+[techniques]
+"VR.Technique.Butterfly_Trance" = 12
+"VR.Technique.Spin_Meister" = 19
+"VR.Technique.Heavens_Time" = 30
+"VR.Technique.Ribbon_Shower" = 43
 
-[edit.passive]
-name = {
-  en = "Wind Strike",
-  es = "Remate del viento",
-  fr = "Frappe du vent",
-  de = "Windschuss",
-  it = "Tiro del vento",
-  pt = "Chute do vento",
-  ja = "風のシュート",
-  zh_hans = "风之射门",
-  zh_hant = "風之射門",
-}
+[passive]
+name = "Wind_Strike"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

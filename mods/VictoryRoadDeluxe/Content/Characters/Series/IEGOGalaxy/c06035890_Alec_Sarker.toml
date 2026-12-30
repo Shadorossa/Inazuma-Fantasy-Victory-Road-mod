@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alec_Sarker"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#BB8F94", face = "#9DA1A7", iris = "#000000", skin = "#9DA1A7" }
-
-[edit.param]
+colours = { hair = "#BB8F94", face = "#9DA1A7", iris = "#000000" }
 stats = { kick = 135, control = 193, technique = 265, pressure = 193, physical = 246, intelligence = 159, agility = 204, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 1,
-  "VR.Technique.Kangaroo_Kick" = 16,
-  "VR.Technique.Spin_Out" = 25,
-  "VR.Technique.Magnetism" = 34,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 1
+"VR.Technique.Kangaroo_Kick" = 16
+"VR.Technique.Spin_Out" = 25
+"VR.Technique.Magnetism" = 34
 
-[edit.passive]
-name = {
-  en = "Comeback",
-  es = "Remontada",
-  fr = "Remontada",
-  de = "Aufholjagd",
-  it = "Rimonta",
-  pt = "Reviravolta",
-  ja = "逆転劇",
-  zh_hans = "逆转",
-  zh_hant = "逆轉",
-}
+[passive]
+name = "Comeback"
 effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Maneuver_Gibbs"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#636F7D", face = "#B7DCE5", iris = "#C22A3F", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#636F7D", face = "#B7DCE5", iris = "#C22A3F" }
 stats = { kick = 292, control = 247, technique = 236, pressure = 193, physical = 188, intelligence = 213, agility = 198, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spin_Meister" = 1,
-  "VR.Technique.Snowstorm_Leopard" = 30,
-  "VR.Technique.Dash_Storm" = 30,
-  "VR.Technique.Air_Ride" = 43,
-}
+[techniques]
+"VR.Technique.Spin_Meister" = 1
+"VR.Technique.Snowstorm_Leopard" = 30
+"VR.Technique.Dash_Storm" = 30
+"VR.Technique.Air_Ride" = 43
 
-[edit.passive]
-name = {
-  en = "Wind Strike",
-  es = "Remate del viento",
-  fr = "Frappe du vent",
-  de = "Windschuss",
-  it = "Tiro del vento",
-  pt = "Chute do vento",
-  ja = "風のシュート",
-  zh_hans = "风之射门",
-  zh_hant = "風之射門",
-}
+[passive]
+name = "Wind_Strike"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

@@ -43,7 +43,7 @@ local function read_declarations()
     else
       local list = out.stops[d.v.menu] or {}
       out.stops[d.v.menu] = list
-      list[#list + 1] = {key = key, v = d.v, place = #list}
+      list[#list + 1] = {key = key, v = d.v, live = d.live, place = #list}
       total = total + 1
     end
   end
@@ -109,7 +109,7 @@ function VRFW.guides.next(menu, opened, moments, passed)
   local heard, out = set_of(moments), set_of(passed)
   for _, stop in ipairs(D.stops[menu] or {}) do
     local v = stop.v
-    if not s.seen[stop.key] and not out[stop.key] and visit.count >= v.visit and (v.on == "" or heard[v.on]) then
+    if VRFW.mod_is_on_now(stop.live) and not s.seen[stop.key] and not out[stop.key] and visit.count >= v.visit and (v.on == "" or heard[v.on]) then
       return {stop = stop.key, find = v.find, arg = v.arg}
     end
   end

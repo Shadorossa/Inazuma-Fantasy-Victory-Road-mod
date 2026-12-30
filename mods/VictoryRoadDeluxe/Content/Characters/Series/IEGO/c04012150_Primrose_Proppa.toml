@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Primrose_Proppa"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#808C72", face = "#F0CFB0", iris = "#A66064", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#808C72", face = "#F0CFB0", iris = "#A66064" }
 stats = { kick = 297, control = 292, technique = 181, pressure = 132, physical = 147, intelligence = 171, agility = 185, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 3,
-  "VR.Technique.Bewildered" = 10,
-  "VR.Technique.Jumping_Jack" = 26,
-  "VR.Technique.Cyclone_Sprint" = 35,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 3
+"VR.Technique.Bewildered" = 10
+"VR.Technique.Jumping_Jack" = 26
+"VR.Technique.Cyclone_Sprint" = 35
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

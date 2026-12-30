@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+
+# Where an item comes from (docs/framework/how-to-get.md).
+
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "HowToGet"
+list = [
+  # (item, language code, shop, key, name, atlas, sprite, hexagon, player, spirits) -> how many ways are known to get the
+  # item, or the player whose card it is (the window «How to get it»).
+  { name = "HOW_TO_GET", handler = "Find" },
+
+  # () -> { item, name, atlas, sprite, hexagon, layers, rows }: the last answer of CMND_VRFW_HOW_TO_GET; 0 before any.
+  { name = "HOW_TO_GET_SHOWN", handler = "Shown" },
+]

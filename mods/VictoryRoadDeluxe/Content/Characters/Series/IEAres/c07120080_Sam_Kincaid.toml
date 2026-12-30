@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sam_Kincaid@Ares"
 tags = ["veteran", "brain"]
-
-[edit.model]
-colours = { hair = "#CC6D27", face = "#FDC7A1", iris = "", skin = "#FCC7A1" }
-
-[edit.param]
+colours = { hair = "#CC6D27", face = "#FDC7A1", skin = "#FCC7A1" }
 growth_pattern = "specialist"
 stats = { kick = 236, control = 269, technique = 257, pressure = 165, physical = 153, intelligence = 212, agility = 157, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 13,
-  "VR.Technique.Grenade_Shot" = 20,
-  "VR.Technique.Cyclone" = 30,
-  "VR.Technique.Twin_Boost" = 38,
-}
+[techniques]
+"VR.Technique.Bewildered" = 13
+"VR.Technique.Grenade_Shot" = 20
+"VR.Technique.Cyclone" = 30
+"VR.Technique.Twin_Boost" = 38
 
-[edit.passive]
-name = {
-  en = "Iron Legs",
-  es = "Piernas de hierro",
-  fr = "Jambes de fer",
-  de = "Eiserne Beine",
-  it = "Gambe di ferro",
-  pt = "Pernas de ferro",
-  ja = "鉄の脚",
-  zh_hans = "铁腿",
-  zh_hant = "鐵腿",
-}
+[passive]
+name = "Iron_Legs"
 effects = { physical = "+2%", to = "team" }

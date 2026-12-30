@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Harriet_Bunne"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#B8AB72", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#B8AB72", face = "#F0CFB0", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 136, control = 290, technique = 221, pressure = 140, physical = 209, intelligence = 182, agility = 177, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Bewildered" = 12,
-  "VR.Technique.Butterfly_Trance" = 27,
-  "VR.Technique.Floral_Fiesta" = 53,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Bewildered" = 12
+"VR.Technique.Butterfly_Trance" = 27
+"VR.Technique.Floral_Fiesta" = 53
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

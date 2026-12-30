@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ducksquiggan_Carboyle"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#D7295C", face = "#D9D9D9", iris = "#715E60", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#D9D9D9", iris = "#715E60", skin = "#9DA2A8" }
 growth_pattern = "specialist"
 stats = { kick = 240, control = 238, technique = 262, pressure = 157, physical = 228, intelligence = 192, agility = 184, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rising_Dragon" = 13,
-  "VR.Technique.Seal_Matrix" = 19,
-  "VR.Technique.Dance_On_Air" = 20,
-  "VR.Technique.Major_Miner" = 50,
-}
+[techniques]
+"VR.Technique.Rising_Dragon" = 13
+"VR.Technique.Seal_Matrix" = 19
+"VR.Technique.Dance_On_Air" = 20
+"VR.Technique.Major_Miner" = 50
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

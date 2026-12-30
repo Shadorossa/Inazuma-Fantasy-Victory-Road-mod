@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bisher_Whitehurst"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#E6E7E6", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#E6E7E6", face = "#FFE1B1", iris = "#000000", zones = { hair = "c04010920_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 182, control = 201, technique = 197, pressure = 219, physical = 225, intelligence = 252, agility = 177, stamina = 221 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hyper_Swiper" = 11,
-  "VR.Technique.Slice_And_Dice" = 22,
-  "VR.Technique.Eternal_Blizzard" = 47,
-  "VR.Technique.Spatial_Portal" = 56,
-}
 spirit = { "VR.Keshin.Black_Bishop" = 1 }
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[techniques]
+"VR.Technique.Hyper_Swiper" = 11
+"VR.Technique.Slice_And_Dice" = 22
+"VR.Technique.Eternal_Blizzard" = 47
+"VR.Technique.Spatial_Portal" = 56
+
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

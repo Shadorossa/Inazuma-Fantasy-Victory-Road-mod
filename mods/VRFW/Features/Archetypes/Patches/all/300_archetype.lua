@@ -195,7 +195,7 @@ if VRFW.archetype == nil then
 
   --- Internal: gives every quad of the icons' row on an instance the empty picture, before anything draws it. Their
   --- texture slots are this framework's, so no picture of the game's answers them: until one is set the game closes at
-  --- the first frame that draws the instance (nie.exe 0x596B50), whatever the number of archetypes, a copy of the
+  --- the first frame that draws the instance (nie.exe 0x597190), whatever the number of archetypes, a copy of the
   --- layout that shows none included (the page dots of the team bonuses, 2026-12-15). `more`: another slot to fill.
   function A.blank(layer, instance, more)
     for _, slot in ipairs(ICON_SLOTS) do A.sprite(layer, instance, A.ICONS, BLANK, slot) end
@@ -221,7 +221,7 @@ if VRFW.archetype == nil then
   --- archetype or none: false, the game's icon stays and the row goes away. `place`: a row of A.PLACES; `atlas`: the
   --- atlas the screen's own code draws the icon from. Every quad of the row always has a picture (A.blank), the put away
   --- ones the empty one. Call it once the instance is set up (a setup event or a paint): asking a layer that still loads
-  --- about a mesh closes the game (nie.exe 0x55AF78).
+  --- about a mesh closes the game (nie.exe 0x55B5B8).
   function A.draw_icons(layer, instance, list, place, atlas)
     if VRFW.host.menu_command(C.IS_MESH_VISIBLE, layer, MAIN_MESH, instance) ~= true then list = {} end
     local at = place[#list]

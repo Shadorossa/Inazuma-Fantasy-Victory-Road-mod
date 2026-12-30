@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ophelio_Albans"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#65C09B", face = "#C9956B", iris = "#AB7355", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#65C09B", face = "#C9956B", iris = "#65C09B", zones = { hair = "c04012580_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 200, control = 254, technique = 261, pressure = 186, physical = 177, intelligence = 216, agility = 166, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 13,
-  "VR.Technique.Driving_Header" = 21,
-  "VR.Technique.Sidewinder" = 35,
-  "VR.Technique.Dinosaur_Roar" = 40,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 13
+"VR.Technique.Driving_Header" = 21
+"VR.Technique.Sidewinder" = 35
+"VR.Technique.Dinosaur_Roar" = 40
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

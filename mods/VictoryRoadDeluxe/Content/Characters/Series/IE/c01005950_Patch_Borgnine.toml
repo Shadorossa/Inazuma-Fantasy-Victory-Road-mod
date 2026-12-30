@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Patch_Borgnine"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#CF7922", face = "#EFAD6B", iris = "#0B0B0B", skin = "#EFAD6B" }
-
-[edit.param]
+colours = { hair = "#CF7922", face = "#EFAD6B", iris = "#0B0B0B", zones = { hair = "c01005950_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 123, control = 289, technique = 269, pressure = 177, physical = 170, intelligence = 205, agility = 163, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Condor_Dive" = 21,
-  "VR.Technique.Hawk_Shot" = 30,
-  "VR.Technique.The_Ikaros" = 61,
-  "VR.Technique.Eagle_Buster" = 70,
-}
+[techniques]
+"VR.Technique.Condor_Dive" = 21
+"VR.Technique.Hawk_Shot" = 30
+"VR.Technique.The_Ikaros" = 61
+"VR.Technique.Eagle_Buster" = 70
 
-[edit.passive]
+[passive]
 name = {
   en = "Balanced Dribble",
   es = "Regate equilibrado",

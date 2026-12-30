@@ -1,23 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Buddy_Fury@GO3"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#977E5F", face = "#C9966B", iris = "#AB4143", skin = "#C9966B" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 2,
-  "VR.Technique.Driving_Header" = 30,
-  "VR.Technique.Center_Scythe_Slice" = 38,
-  "VR.Technique.Iron_Wall" = 51,
-}
+colours = { hair = "#977E5F", face = "#C9966B", iris = "#AB4143" }
 totem = { "VR.Totem.Grizzly" = 43 }
 mode_change = { "VR.ModeChange.Burning_Rage_Mode" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Menacing_Glare" = 2
+"VR.Technique.Driving_Header" = 30
+"VR.Technique.Center_Scythe_Slice" = 38
+"VR.Technique.Iron_Wall" = 51
+
+[passive]
 name = {
   en = "Pent-up Fury",
   es = "Furia contenida",
@@ -31,12 +25,12 @@ name = {
 }
 effects = { block_power = "+5%", per = "earth_eleven" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 269, control = 257, technique = 271, pressure = 189, physical = 201, intelligence = 252, agility = 192, stamina = 252 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 totem = { "VR.Totem.Grizzly" = 20 }
 mode_change = { "VR.ModeChange.Burning_Rage_Mode" = 43 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 252 }

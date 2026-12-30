@@ -37,7 +37,7 @@ end)
 
 -- wraps the game's update `name` of a layer instance: the update and then draw(layer, instance, ...) are the instance's
 -- paint. The game updates from its OnOpenLayer too, where the layer may still load: what it shows or hides then is lost,
--- and asking it about a mesh closes the game (IS_MESH_VISIBLE, nie.exe 0x55AF78, owner crash 2026-12-17).
+-- and asking it about a mesh closes the game (IS_MESH_VISIBLE, nie.exe 0x55B5B8, owner crash 2026-12-17).
 local function wrap_update(name, draw)
   wrap(name, function(orig)
     return function(layer, instance, ...)

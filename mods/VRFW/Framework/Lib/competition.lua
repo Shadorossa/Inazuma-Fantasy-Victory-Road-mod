@@ -57,42 +57,95 @@ end
 local DEFAULT_POINTS = { win = 3, draw = 1, loss = 0 }
 local DEFAULT_TIEBREAKS = { "points", "goal_diff", "goals_for", "order" }
 
--- the head-to-head between two rows: the points of their matches, then their goal difference; nil when level
-local function head_to_head(x, y, results, points)
-  local px, py, gx, gy = 0, 0, 0, 0
+-- Adds the points of a match that ended `goals_home`-`goals_away` to both rows.
+local function add_points(home, away, goals_home, goals_away, points)
+  if goals_home > goals_away then
+    home.points, away.points = home.points + points.win, away.points + points.loss
+  elseif goals_home < goals_away then
+    away.points, home.points = away.points + points.win, home.points + points.loss
+  else
+    home.points, away.points = home.points + points.draw, away.points + points.draw
+  end
+end
+
+-- The matches between the teams of `rows` only: team -> { points, goal_diff }.
+local function mini_table(rows, results, points)
+  local by = {}
+  for _, row in ipairs(rows) do
+    by[row.team] = { points = 0, goal_diff = 0 }
+  end
   for _, r in ipairs(results) do
-    local fx, fy
-    if r[1] == x.team and r[2] == y.team then
-      fx, fy = r[3], r[4]
-    elseif r[1] == y.team and r[2] == x.team then
-      fx, fy = r[4], r[3]
+    local home, away = by[r[1]], by[r[2]]
+    if home and away then
+      local goals_home, goals_away = tonumber(r[3]) or 0, tonumber(r[4]) or 0
+      home.goal_diff, away.goal_diff = home.goal_diff + goals_home - goals_away, away.goal_diff + goals_away - goals_home
+      add_points(home, away, goals_home, goals_away, points)
     end
-    if fx then
-      gx, gy = gx + fx, gy + fy
-      if fx > fy then
-        px, py = px + points.win, py + points.loss
-      elseif fy > fx then
-        px, py = px + points.loss, py + points.win
-      else
-        px, py = px + points.draw, py + points.draw
+  end
+  return by
+end
+
+-- How two numbers rank: true or false when one is better (higher unless `lower_first`), nil when level.
+local function ranks(x, y, lower_first)
+  if x == y then
+    return nil
+  end
+  return (x > y) ~= (lower_first == true)
+end
+
+-- The comparison of tiebreak `key` among `rows`, all level on the tiebreaks before it: (x, y) -> true, false or nil (level).
+local function comparison(key, rows, table_of)
+  if type(key) == "function" then
+    return key
+  elseif key == "head_to_head" then
+    local mini = mini_table(rows, table_of.results, table_of.points)
+    return function(x, y)
+      local a, b = mini[x.team], mini[y.team]
+      local better = ranks(a.points, b.points)
+      if better == nil then
+        better = ranks(a.goal_diff, b.goal_diff)
       end
+      return better
     end
+  elseif key == "lot" then
+    return function(x, y) return ranks(table_of.lot[x.team] or 0, table_of.lot[y.team] or 0, true) end
   end
-  if px ~= py then
-    return px > py
+  return function(x, y) return ranks(x[key], y[key], key == "order") end
+end
+
+-- Appends `rows` to `out` ranked by the tiebreaks from number `first` on: the rows a tiebreak leaves level go on together
+-- to the next one.
+local function rank(rows, first, table_of, out)
+  local key = table_of.tiebreaks[first]
+  if #rows < 2 or key == nil then
+    for _, row in ipairs(rows) do
+      out[#out + 1] = row
+    end
+    return
   end
-  if gx ~= gy then
-    return gx > gy
+  local better = comparison(key, rows, table_of)
+  table.sort(rows, function(x, y)
+    local answer = better(x, y)
+    if answer == nil then
+      return x.order < y.order
+    end
+    return answer
+  end)
+  local level = { rows[1] }
+  for i = 2, #rows do
+    if better(rows[i - 1], rows[i]) ~= nil then
+      rank(level, first + 1, table_of, out)
+      level = {}
+    end
+    level[#level + 1] = rows[i]
   end
-  return nil
+  rank(level, first + 1, table_of, out)
 end
 
 --- Advanced: The table of `teams` after `results`.
 function Competition.standings(teams, results, opts)
   opts = type(opts) == "table" and opts or {}
   local points = opts.points or DEFAULT_POINTS
-  local tiebreaks = opts.tiebreaks or DEFAULT_TIEBREAKS
-  local lot = opts.lot or {}
   results = results or {}
   local rows, by = {}, {}
   for i, t in ipairs(teams or {}) do
@@ -109,50 +162,21 @@ function Competition.standings(teams, results, opts)
       a.goals_for, a.goals_against = a.goals_for + ag, a.goals_against + hg
       if hg > ag then
         h.won, a.lost = h.won + 1, a.lost + 1
-        h.points, a.points = h.points + points.win, a.points + points.loss
       elseif hg < ag then
         a.won, h.lost = a.won + 1, h.lost + 1
-        a.points, h.points = a.points + points.win, h.points + points.loss
       else
         h.drawn, a.drawn = h.drawn + 1, a.drawn + 1
-        h.points, a.points = h.points + points.draw, a.points + points.draw
       end
+      add_points(h, a, hg, ag, points)
     end
   end
   for _, x in ipairs(rows) do
     x.goal_diff = x.goals_for - x.goals_against
   end
-  local higher = { points = true, goal_diff = true, goals_for = true }
-  table.sort(rows, function(x, y)
-    for _, key in ipairs(tiebreaks) do
-      if type(key) == "function" then
-        local better = key(x, y)
-        if better ~= nil then
-          return better
-        end
-      elseif higher[key] then
-        if x[key] ~= y[key] then
-          return x[key] > y[key]
-        end
-      elseif key == "head_to_head" then
-        local better = head_to_head(x, y, results, points)
-        if better ~= nil then
-          return better
-        end
-      elseif key == "lot" then
-        local lx, ly = lot[x.team] or 0, lot[y.team] or 0
-        if lx ~= ly then
-          return lx < ly
-        end
-      elseif key == "order" then
-        if x.order ~= y.order then
-          return x.order < y.order
-        end
-      end
-    end
-    return false
-  end)
-  return rows
+  local ranked = {}
+  rank(rows, 1, { tiebreaks = opts.tiebreaks or DEFAULT_TIEBREAKS, lot = opts.lot or {}, results = results, points = points },
+    ranked)
+  return ranked
 end
 
 --- Advanced: a goal count drawn from a Poisson law of mean `mean` with the caller's uniform numbers, at most cap + 1 draws

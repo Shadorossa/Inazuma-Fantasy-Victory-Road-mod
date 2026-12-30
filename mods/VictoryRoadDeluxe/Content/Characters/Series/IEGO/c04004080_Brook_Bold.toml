@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brook_Bold"
 tags = ["speedster", "brain"]
-
-[edit.model]
-colours = { hair = "#ECEBA8", face = "#F1B67C", iris = "#404A88", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#ECEBA8", face = "#F1B67C", iris = "#404A88" }
 stats = { kick = 169, control = 274, technique = 184, pressure = 224, physical = 205, intelligence = 266, agility = 153, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spin_Meister" = 15,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Hydro_Flow" = 43,
-  "VR.Technique.Air_Ride" = 61,
-}
+[techniques]
+"VR.Technique.Spin_Meister" = 15
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Hydro_Flow" = 43
+"VR.Technique.Air_Ride" = 61
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { move_speed = "+2%", to = "team" }

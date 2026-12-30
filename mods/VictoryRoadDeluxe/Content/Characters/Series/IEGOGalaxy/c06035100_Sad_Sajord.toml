@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sad_Sajord"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#9670A3", face = "#DBC6A9", iris = "#78BAC6", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#9670A3", face = "#DBC6A9", iris = "#78BAC6" }
 growth_pattern = "specialist"
 stats = { kick = 261, control = 254, technique = 228, pressure = 198, physical = 197, intelligence = 236, agility = 201, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 1,
-  "VR.Technique.Jumbo_Sandwich" = 19,
-  "VR.Technique.Driving_Header" = 27,
-  "VR.Technique.Desert_Drift" = 38,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 1
+"VR.Technique.Jumbo_Sandwich" = 19
+"VR.Technique.Driving_Header" = 27
+"VR.Technique.Desert_Drift" = 38
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

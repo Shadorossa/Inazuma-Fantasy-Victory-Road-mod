@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Isaac_Binks"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#F6F3EE", face = "#F2B77C", iris = "#714526", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#F6F3EE", face = "#F2B77C", iris = "#714526", skin = "#F1B67A", zones = { face = "c04000940_face.png" } }
 stats = { kick = 166, control = 203, technique = 167, pressure = 189, physical = 279, intelligence = 220, agility = 166, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Spinning_Cut" = 1,
-  "VR.Technique.Cyclone_Sprint" = 35,
-  "VR.Technique.Logicstical_Sync" = 35,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Spinning_Cut" = 1
+"VR.Technique.Cyclone_Sprint" = 35
+"VR.Technique.Logicstical_Sync" = 35
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rob_Zervatory"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#DAD7A0", face = "#EFCE9B", iris = "#000000", skin = "#EFCE9B" }
-
-[edit.param]
+colours = { hair = "#DAD7A0", face = "#EFCE9B", iris = "#000000", zones = { face = "c01009430_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 297, control = 250, technique = 227, pressure = 194, physical = 174, intelligence = 203, agility = 169, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Comet_Shot" = 19,
-  "VR.Technique.Meteor_Attack" = 26,
-  "VR.Technique.Astro_Break" = 43,
-  "VR.Technique.Meteor_Blade" = 54,
-}
+[techniques]
+"VR.Technique.Comet_Shot" = 19
+"VR.Technique.Meteor_Attack" = 26
+"VR.Technique.Astro_Break" = 43
+"VR.Technique.Meteor_Blade" = 54
 
-[edit.passive]
+[passive]
 name = {
   en = "Hungry Shot",
   es = "Disparo hambriento",

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ada_Vyper"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#404C72", face = "#ECB990", iris = "#9F7C8F", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#404C72", face = "#ECB990", iris = "#9F7C8F" }
 growth_pattern = "specialist"
 stats = { kick = 176, control = 281, technique = 196, pressure = 181, physical = 180, intelligence = 212, agility = 232, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Heel_Kick" = 18,
-  "VR.Technique.Hey_Presto" = 22,
-  "VR.Technique.Sidewinder" = 46,
-}
+[techniques]
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Heel_Kick" = 18
+"VR.Technique.Hey_Presto" = 22
+"VR.Technique.Sidewinder" = 46
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

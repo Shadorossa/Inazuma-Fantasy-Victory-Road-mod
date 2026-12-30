@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Precious_Cryan"
 tags = ["beast", "wall"]
-
-[edit.model]
 colours = { hair = "#754554", face = "#EFCEAF", iris = "#DB8086", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 178, control = 181, technique = 190, pressure = 220, physical = 240, intelligence = 224, agility = 194, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 1,
-  "VR.Technique.Cyclone_Sprint" = 18,
-  "VR.Technique.Killer_Whale" = 38,
-  "VR.Technique.Flurry_Dash" = 50,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 1
+"VR.Technique.Cyclone_Sprint" = 18
+"VR.Technique.Killer_Whale" = 38
+"VR.Technique.Flurry_Dash" = 50
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

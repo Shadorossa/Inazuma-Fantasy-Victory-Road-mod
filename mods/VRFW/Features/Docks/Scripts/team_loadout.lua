@@ -199,7 +199,7 @@ end
 -- else the game's active one; -1 = none) and the signal of a roster write, sent when it changes
 -- (Features/Docks/Code/team_loadout.toml).
 local WORN_SET_STATE, ROSTER_SIGNAL = "VRFW.team_loadout.worn_set", "VRFW.team_roster"
-local published = nil   -- "set:members" last published
+local published = nil   -- "set:team key:members" last published
 
 -- Per save slot, memory only (a restart or a slot load forgets them): the team set a lineup screen shows, while the
 -- players wear that team's builds, and the team set a team list shows (its builds are not worn). HELD marks a shown
@@ -233,6 +233,9 @@ end
 -- builds; a card a menu dresses in a build (TL.set_wear, CMND_VRFW_PLAYER_SET_WEAR) plays that one meanwhile (0 = his
 -- own card, which holds no fusion). Memory only: [charaStHdl] = build slot.
 local WEAR = {}
+-- The build each card's next placement into a team plays, as the menus name it (the menu side's TL.place_set):
+-- { [charaStHdl] = build slot }. It lives until that placement, until the menu forgets it or until a slot load.
+local placing = {}
 local worn_sent = nil   -- the list handed over last, as text
 
 local function publish_sets()
@@ -331,13 +334,16 @@ local function set_in_use()
   return set or game_active_set() or -1
 end
 
--- Publishes the team set in use ([`set_in_use`]) and signals a roster write when it or its members changed. `doc` is
--- the slot's document (nil when not readable): its active team names the members while it is the set in use.
+-- Publishes the team set in use ([`set_in_use`]) and signals a roster write when it, its team or its members
+-- changed. `doc` is the slot's document (nil when not readable): its active team names the members while it is the set in
+-- use.
 local function publish_worn(doc)
   local a = doc ~= nil and doc.active or nil
   local set = set_in_use()
-  local members = (a ~= nil and integer(a.set) == set) and a.members or members_of(set) or {}
-  local now = tostring(set) .. ":" .. table.concat(members, ",")
+  local is_active = a ~= nil and integer(a.set) == set
+  local members = is_active and a.members or members_of(set) or {}
+  -- the key too: a copy of a team has the same members and may wear another kit
+  local now = tostring(set) .. ":" .. (is_active and a.key or "") .. ":" .. table.concat(members, ",")
   if now == published then return end
   published = now
   local ok, e = pcall(VRFW.state.set, WORN_SET_STATE, set)
@@ -347,7 +353,8 @@ local function publish_worn(doc)
   publish_sets()
 end
 
--- The mods' rewriters of their texts in the store ([[VRFW.TeamLoadout.Field]]), read once: { { mod, field, rewrite, library } }.
+-- The mods' rewriters of their texts in the store ([[VRFW.TeamLoadout.Field]]), read once: { { mod, field, rewrite, library,
+-- former_field, former_convert } }.
 local FIELD_TYPE = "VRFW.TeamLoadout.Field"
 local REWRITERS = nil
 local function rewriters()
@@ -359,7 +366,8 @@ local function rewriters()
     return REWRITERS
   end
   for _, d in ipairs(VRFW.declarations.load(schema, warn)) do
-    REWRITERS[#REWRITERS + 1] = { mod = d.mod, field = d.v.field, rewrite = d.v.rewrite, library = d.v.library == true }
+    REWRITERS[#REWRITERS + 1] = { mod = d.mod, field = d.v.field, rewrite = d.v.rewrite, library = d.v.library == true,
+      former_field = d.v.former_field, former_convert = d.v.former_convert }
   end
   return REWRITERS
 end
@@ -771,16 +779,62 @@ local function rewrite_sets(r, sets, h)
   return n
 end
 
+-- The keys of table `t`, sorted.
+local function sorted_keys(t)
+  local keys = {}
+  for key in pairs(t) do keys[#keys + 1] = key end
+  table.sort(keys)
+  return keys
+end
+
+-- The builds an earlier version of field `r`'s mod kept in the team slots' records (`former_field`, `former_convert`)
+-- become the builds those team slots play (Shape.adopt_build) and their lines go; a line whose converter fails or whose
+-- card has no free set slot stays, to be tried again. Teams in key order, so the same store gives the same sets.
+-- Answers how many lines went.
+local function adopt_former(r, doc, first)
+  if not r.library or r.former_field == nil or r.former_convert == nil then return 0 end
+  local worn, kept, empty, full, failed = 0, 0, 0, 0, 0
+  for _, key in ipairs(sorted_keys(doc.teams)) do
+    local team = doc.teams[key]
+    for _, h in ipairs(sorted_keys(team)) do
+      for _, a in ipairs(team[h]) do
+        local value = Shape.field_value(a.record, r.former_field)
+        if value ~= nil then
+          local ok, text, match = pcall(VRFW.call_export, r.mod, r.former_convert, value, h)
+          local how = "empty"
+          if not ok then
+            how, failed = nil, failed + 1
+            warn(string.format("%s.%s failed (%s): record line kept", tostring(r.mod), tostring(r.former_convert), tostring(text)))
+          elseif type(text) == "string" and text ~= "" then
+            how = Shape.adopt_build(doc, h, a, text, match, first)
+            if how == nil then full = full + 1 end
+          end
+          if how ~= nil then
+            a.record = Shape.with_field(a.record, r.former_field, nil)
+            if how == "worn" then worn = worn + 1 elseif how == "kept" then kept = kept + 1 else empty = empty + 1 end
+          end
+        end
+      end
+    end
+  end
+  if worn + kept + empty + full + failed > 0 then
+    info(string.format("%s lines of an earlier version: %d now the set their team slot plays, %d kept as loose sets (the slot plays another build), %d without a build dropped, %d kept for lack of a free set slot, %d failed",
+      r.former_field, worn, kept, empty, full, failed))
+  end
+  return worn + kept + empty
+end
+
 --- Hands every stored text of the active slot to the mods' rewriters ([[VRFW.TeamLoadout.Field]]): the field's lines of
---- every team slot's record, and with `library` every build of the card (saved and extra). Answers
---- how many texts changed.
+--- every team slot's record, and with `library` every build of the card (saved and extra), after the builds an earlier
+--- version kept in the records took their place (adopt_former). Answers how many texts changed.
 function TeamLoadout.Rewrite()
   local list = rewriters()
   if #list == 0 then return 0 end
-  local doc, save_slot = slot_doc()
+  local doc, save_slot, first = slot_doc()
   if doc == nil then return 0 end
   local changed = 0
   for _, r in ipairs(list) do
+    changed = changed + adopt_former(r, doc, first)
     for _, team in pairs(doc.teams) do
       for h, appearances in pairs(team) do
         for _, a in ipairs(appearances) do
@@ -922,7 +976,7 @@ function TeamLoadout.BuildList(handle)
   return table.concat(out, ","), #out
 end
 
--- CMND_VRFW_PLAYER_BUILD_IMPORT (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each build
+-- The [exports] function TeamLoadout.BuildImport(lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each build
 -- becomes a new set of its card (after his highest set) unless a set holds that text already; the slot is not kept
 function TeamLoadout.BuildImport(pack)
   rewritten_slot = nil   -- an imported text may name moves this install does not have
@@ -970,10 +1024,6 @@ function TeamLoadout.SetCreate(handle, text, match)
   return slot, "made"
 end
 
--- The build each card's next placement into a team plays, as the menus name it (the menu side's TL.place_set):
--- { [charaStHdl] = build slot }. It lives until that placement or until the menu forgets it.
-local placing = {}
-
 -- CMND_VRFW_PLAYER_SET_PLACING (charaStHdl, slot) -> true: the next placement of the card plays build `slot` (a set or
 -- an extra build); a slot below 0 or nil forgets it
 function TeamLoadout.SetPlacing(handle, slot)
@@ -996,6 +1046,11 @@ function TeamLoadout.SetWear(handle, slot)
   WEAR[h] = (n ~= nil and n >= 0) and math.floor(n) or nil
   publish_sets()
   return true
+end
+
+-- CMND_VRFW_PLAYER_SET_WORN (charaStHdl) -> the build slot a menu dresses the card in now (0 = his own card), -1 = none
+function TeamLoadout.SetWorn(handle)
+  return WEAR[u32(handle)] or -1
 end
 
 --- VRFW.placing_set(handle): the build slot (a set or an extra build) the menus named for the next placement of card

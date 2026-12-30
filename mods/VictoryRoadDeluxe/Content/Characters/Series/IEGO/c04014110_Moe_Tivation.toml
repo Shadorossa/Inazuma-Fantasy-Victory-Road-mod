@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Moe_Tivation"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#65804E", face = "#F1B67C", iris = "#8BAC76", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#65804E", face = "#F1B67C", iris = "#8BAC76", zones = { hair = "c04014110_hair.png" } }
 stats = { kick = 126, control = 178, technique = 151, pressure = 239, physical = 223, intelligence = 219, agility = 234, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 4,
-  "VR.Technique.Log_Roll" = 25,
-  "VR.Technique.Runaway_Train" = 32,
-  "VR.Technique.Side_Swipe" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 4
+"VR.Technique.Log_Roll" = 25
+"VR.Technique.Runaway_Train" = 32
+"VR.Technique.Side_Swipe" = 38
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

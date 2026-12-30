@@ -13,6 +13,7 @@ if VRFW.host ~= nil then
     TAB_ICON_TYPE = 1000,        -- tabIconType of the first added tab (above the game's 0..5), +1 per further tab
     ROW_NAME = VRFW.name_ids._text_name01,       -- _text_name01 (the row's label)
     TENSION = 3,                 -- list item type of the tension tab
+    LIST = 758265787,            -- the window's list
     first = nil,                 -- row index of the first added row (nil = no added rows)
     labels = {},                 -- added row labels, by row index
     tabs = {},                   -- the added tabs: { index, text, icon, icon_off, symbol }
@@ -94,6 +95,68 @@ if VRFW.host ~= nil then
       end
     end
   end
+
+  -- The option rows (`option = true`): settings of the list, so ticking or clearing the other rows leaves them as they
+  -- were. The game drops them with the tab's «all» row, which holds every row of every tab.
+  local ALL = 8                  -- list item type "all rows of a tab" (value = the tab's type)
+
+  -- The option rows on in the window (their own tick, or «all»), by row index.
+  local function options_on()
+    local on = {}
+    local r = table.pack(VRFW.host.command(VRFW.commands.VRFW_TECHNIQUE_FILTER_OPTIONS))
+    local all = GetFilterParamArrayIdx(ALL, TF.TENSION, 0) ~= 0
+    for i = 1, tonumber(r[1]) or 0 do
+      local row = r[4 * i - 2]
+      if all or GetFilterParamArrayIdx(TF.TENSION, row, 0) ~= 0 then
+        on[row] = true
+      end
+    end
+    return on
+  end
+
+  -- Ticks again the rows of `on` the game dropped; answers whether there was one.
+  local function restore(on)
+    local lost = false
+    if GetFilterParamArrayIdx(ALL, TF.TENSION, 0) == 0 then
+      for row in pairs(on) do
+        if GetFilterParamArrayIdx(TF.TENSION, row, 0) == 0 then
+          AddFilterParam(TF.TENSION, row, 0)
+          lost = true
+        end
+      end
+    end
+    return lost
+  end
+
+  VRFW.host.on("item_filter_menu", "OnDecideFocus", { id = "VRFW.technique_filter_options", phase = "around",
+    fn = function(nxt, layer, ...)
+      if layer ~= TF.LIST or TF.first == nil then
+        return nxt(layer, ...)
+      end
+      local on = options_on()
+      local kind, row = GetSelectedFilterInfoInList()
+      if kind == TF.TENSION then
+        on[row] = nil
+      end
+      local r = table.pack(nxt(layer, ...))
+      if restore(on) then
+        VRFW.host.menu_command(VRFW.commands.LIST_REFRESH, TF.LIST, false)
+        UpdateItemCount()
+      end
+      return table.unpack(r, 1, r.n)
+    end })
+
+  -- the «clear all» key: the game redraws the list after this
+  VRFW.host.on("item_filter_menu", "ResetAllFilterParams", { id = "VRFW.technique_filter_options_clear", phase = "around",
+    fn = function(nxt, kind, ...)
+      if kind ~= TF.TENSION or TF.first == nil then
+        return nxt(kind, ...)
+      end
+      local on = options_on()
+      local r = table.pack(nxt(kind, ...))
+      restore(on)
+      return table.unpack(r, 1, r.n)
+    end })
 
   VRFW.host.on("item_filter_menu", "OnInit", { id = "VRFW.technique_filter_values", phase = "before", fn = refresh })
   -- the tab list is copied from the tab table here (the window's layer setup)

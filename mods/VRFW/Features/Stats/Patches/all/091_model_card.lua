@@ -21,6 +21,8 @@ if VRFW.model_card == nil then
     TURN_CONTROL = VRFW.commands.MODEL_TURN,     -- (layer, idx, on): the right stick turns the model
     ROT = 2463117189,              -- (layer, idx, rx, ry, rz)
   }
+  -- the framing of the card's layer (m_menuCameraNameCrc of shop01_01_list_base): eye (0, 2.25, 12.5), target (0, 1.6, 0)
+  local FRAMING = 2410683622
   local SETTLE, MAX_FRAMES, FREE_FRAMES = 2, 180, 2
   local SCROLL_MESHES = { "_scr_line01", "_scr_obj01" }
   local KEY = nil
@@ -329,6 +331,9 @@ if VRFW.model_card == nil then
         Visible(false)
         if VRFW.host.menu_command(CMD.COMPLETE, layer, 0, 0) == true then H.ok = H.ok + 1 else H.ok = 0 end
         if H.ok < SETTLE and H.n < MAX_FRAMES then return end
+        -- every model view shares one menu camera and the end of any of them deletes it (the team dock's, say): the
+        -- card names its framing again, or its model stands far off and small
+        VRFW.host.command(VRFW.commands.MENU_CAMERA_SET, FRAMING)
         Place(H)
         local c, h = H.clip, Handle()
         if c ~= nil and c.attach then
@@ -363,14 +368,17 @@ if VRFW.model_card == nil then
         end
         H.object, H.phase, H.n = object, "pose", 0
       elseif H.phase == "pose" then
-        -- hidden until the clip is confirmed playing, then one step more: shown in the step of the play, the first
-        -- frame drew the bind pose (T-pose) before the animation update of the clip
+        -- hidden until the clip is confirmed playing alone, then one step more: shown in the step of the play, the
+        -- first frame drew the bind pose (T-pose) before the animation update of the clip; shown while the stand it
+        -- replaced still faded out, the first frames drew a mix of both (arms on the way to their pose)
         Visible(false)
         if H.confirmed then
           Show(H)
           return
         end
+        local h = Handle()
         local playing = H.object ~= nil and ClipPlaying(H.object, H.clip.clip)
+          and (h == nil or (VRFW.host.command(VRFW.commands.VRFW_MODEL_CARD_SETTLE, h, H.clip.clip) or 0) == 0)
         if not playing and H.n < MAX_FRAMES then return end
         Log("posing", H.clip.name, H.n, tostring(playing))
         if playing then

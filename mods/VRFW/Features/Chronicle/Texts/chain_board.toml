@@ -5,31 +5,19 @@ table = "menu_text"
 # the button guide of the help key (pad X / keyboard FUNC2); crc32("vrfw_chain_help_btn")
 [[add]]
 id = "vrfw_chain_help_btn"
-text = {
-  en = "Help",
-  es = "Ayuda",
-  fr = "Aide",
-  de = "Hilfe",
-  it = "Aiuto",
-  pt = "Ajuda",
-  ja = "ヘルプ",
-  zh_hans = "帮助",
-  zh_hant = "說明",
-}
+text = "VRFW.Common.Help"
 
 # guide line: a match tile (rival name, level)
 [[add]]
 id = "vrfw_chain_guide_match"
 text = {
+  all = "{1}  ・  Lv.{2}",
   en = "{1}  ·  Lv. {2}",
   es = "{1}  ·  Nv. {2}",
   fr = "{1}  ·  Niv. {2}",
   de = "{1}  ·  St. {2}",
   it = "{1}  ·  Liv. {2}",
   pt = "{1}  ·  Nv. {2}",
-  ja = "{1}  ・  Lv.{2}",
-  zh_hans = "{1}  ・  Lv.{2}",
-  zh_hant = "{1}  ・  Lv.{2}",
 }
 
 # guide line suffix: the tile's best rank (S / A / B)
@@ -92,17 +80,7 @@ text = {
 
 [[add]]
 id = "vrfw_chain_guide_chest"
-text = {
-  en = "Chest",
-  es = "Cofre",
-  fr = "Coffre",
-  de = "Truhe",
-  it = "Forziere",
-  pt = "Baú",
-  ja = "宝箱",
-  zh_hans = "宝箱",
-  zh_hant = "寶箱",
-}
+text = "VRFW.Common.Chest"
 
 [[add]]
 id = "vrfw_chain_guide_chest_open"
@@ -136,17 +114,7 @@ text = {
 # guide line / message: a placeholder tile (kind = "slot": a board shaped like an IE3 original, rival not chosen yet)
 [[add]]
 id = "vrfw_chain_slot"
-text = {
-  en = "Coming soon",
-  es = "Próximamente",
-  fr = "Bientôt disponible",
-  de = "Demnächst",
-  it = "Prossimamente",
-  pt = "Em breve",
-  ja = "近日公開",
-  zh_hans = "敬请期待",
-  zh_hant = "敬請期待",
-}
+text = "VRFW.Common.ComingSoon"
 
 [[add]]
 id = "vrfw_chain_ask_match"
@@ -223,28 +191,16 @@ text = {
 
 [[add]]
 id = "vrfw_chain_card_level"
-text = {
-  en = "Lv. {1}",
-  es = "Nv. {1}",
-  fr = "Niv. {1}",
-  de = "St. {1}",
-  it = "Liv. {1}",
-  pt = "Nv. {1}",
-  ja = "Lv.{1}",
-  zh_hans = "Lv.{1}",
-  zh_hant = "Lv.{1}",
-}
+text = "VRFW.Common.LevelShort"
 
 # a match tile's requirement: the title of its match challenge ([[VRFW.MatchChallenge]])
 [[add]]
 id = "vrfw_chain_card_req"
 text = {
+  all = "Requisito: {1}",
   en = "Requirement: {1}",
-  es = "Requisito: {1}",
   fr = "Condition : {1}",
   de = "Bedingung: {1}",
-  it = "Requisito: {1}",
-  pt = "Requisito: {1}",
   ja = "条件：{1}",
   zh_hans = "条件：{1}",
   zh_hant = "條件：{1}",
@@ -734,17 +690,7 @@ text = {
 # the rival's kit
 [[add]]
 id = "vrfw_chain_prize_kit"
-text = {
-  en = "Kit",
-  es = "Equipación",
-  fr = "Tenue",
-  de = "Trikot",
-  it = "Divisa",
-  pt = "Uniforme",
-  ja = "ユニフォーム",
-  zh_hans = "队服",
-  zh_hant = "隊服",
-}
+text = "VRFW.Common.Kit"
 
 # any other item
 [[add]]
@@ -788,4 +734,19 @@ text = {
   ja = "クラブがいっぱいです。この選手は宝箱で待っています。空きを作ってからまた来てください。",
   zh_hans = "俱乐部已满：此球员在宝箱中等你。请腾出位置后再来。",
   zh_hant = "俱樂部已滿：此球員在寶箱中等你。請騰出位置後再來。",
+}
+
+# «Plantilla de equipo»: what opened chests gave because their reward changed ({1} = the rewards' names)
+[[add]]
+id = "vrfw_chain_chests_received"
+text = {
+  en = "The Taisen Route chests you opened have new rewards.\nYou received:\n{1}",
+  es = "Los cofres que abriste en las cadenas tienen premios nuevos.\nHas recibido:\n{1}",
+  fr = "Les coffres que vous avez ouverts dans les chaînes ont de nouvelles récompenses.\nVous avez reçu :\n{1}",
+  de = "Die Truhen, die du in den Ketten geöffnet hast, haben neue Belohnungen.\nDu hast erhalten:\n{1}",
+  it = "I forzieri che hai aperto nelle catene hanno nuovi premi.\nHai ricevuto:\n{1}",
+  pt = "Os baús que você abriu nas cadeias têm novas recompensas.\nVocê recebeu:\n{1}",
+  ja = "対戦ルートで開けた宝箱に新しい報酬が追加されました。\n受け取ったもの：\n{1}",
+  zh_hans = "你在对战路线中打开的宝箱有了新奖励。\n你获得了：\n{1}",
+  zh_hant = "你在對戰路線中打開的寶箱有了新獎勵。\n你獲得了：\n{1}",
 }

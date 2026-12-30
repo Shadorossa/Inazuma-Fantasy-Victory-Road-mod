@@ -1,7 +1,6 @@
 type = "VRFW.Framework.DeclSchema"
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Team.EmblemColour"
 version = 1
 label = {
@@ -14,7 +13,7 @@ doc = {
 }
 
 [add.entry.EmblemColour]
-doc = "the measured colour of one emblem picture; a later mod's row of the same emblem wins"
+doc = "the measured colour of one emblem picture; a later mod's row of the same emblem wins; written as a row of `[colours]`, `emblem = [hue, strength, share, value]`, or `[value]` without a clear colour"
 emblem = { type = "string", ref = "emblem", required = true, doc = "the emblem's texture key (em010001)" }
 hue = { type = "int", min = 0, max = 359, doc = "the dominant hue in degrees (missing = no clear colour)" }
 strength = { type = "number", min = 0, max = 1, default = 0.0, doc = "weight of the dominant hue per opaque pixel (saturation x value)" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luka_Aril"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#6FACC1", face = "#F1B67C", iris = "#825B56", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#6FACC1", face = "#F1B67C", iris = "#825B56" }
 stats = { kick = 382, control = 261, technique = 171, pressure = 193, physical = 146, intelligence = 221, agility = 192, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spin_Meister" = 18,
-  "VR.Technique.Parkour_Power" = 30,
-  "VR.Technique.Stealth_Step" = 38,
-  "VR.Technique.Asteride" = 46,
-}
+[techniques]
+"VR.Technique.Spin_Meister" = 18
+"VR.Technique.Parkour_Power" = 30
+"VR.Technique.Stealth_Step" = 38
+"VR.Technique.Asteride" = 46
 
-[edit.passive]
-name = {
-  en = "Iron Leg",
-  es = "Pierna dura",
-  fr = "Jambe dure",
-  de = "Harter Fuß",
-  it = "Gamba dura",
-  pt = "Perna dura",
-  ja = "鋼の脚",
-  zh_hans = "铁腿",
-  zh_hant = "鐵腿",
-}
+[passive]
+name = "Iron_Leg"
 effects = { kick = "+2%", to = "team" }

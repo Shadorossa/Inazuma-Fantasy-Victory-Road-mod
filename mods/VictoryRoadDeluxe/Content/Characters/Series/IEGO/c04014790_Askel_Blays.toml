@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Askel_Blays"
 tags = ["mystic", "wall"]
-
-[edit.model]
-colours = { hair = "#F89641", face = "#AC8864", iris = "#526E94", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#F89641", face = "#AC8864", iris = "#526E94" }
 growth_pattern = "specialist"
 stats = { kick = 189, control = 194, technique = 197, pressure = 224, physical = 274, intelligence = 267, agility = 212, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 20,
-  "VR.Technique.Blast_Mine" = 22,
-  "VR.Technique.Rising_Dragon" = 38,
-  "VR.Technique.Wall_Of_Atlantis" = 61,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 20
+"VR.Technique.Blast_Mine" = 22
+"VR.Technique.Rising_Dragon" = 38
+"VR.Technique.Wall_Of_Atlantis" = 61
 
-[edit.passive]
-name = {
-  en = "Witching Hour",
-  es = "Hora bruja",
-  fr = "Heure des sorcières",
-  de = "Geisterstunde",
-  it = "Ora delle streghe",
-  pt = "Hora das bruxas",
-  ja = "魔女の刻",
-  zh_hans = "魔女时刻",
-  zh_hant = "魔女時刻",
-}
+[passive]
+name = "Witching_Hour"
 effects = { tension_cost = "-8%", if = { third = "last" }, to = "mystic" }

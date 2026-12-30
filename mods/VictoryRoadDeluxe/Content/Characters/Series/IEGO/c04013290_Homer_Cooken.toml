@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Homer_Cooken"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#9D736A", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#9D736A", face = "#F8C89A", iris = "#000000" }
 stats = { kick = 176, control = 257, technique = 181, pressure = 182, physical = 126, intelligence = 192, agility = 247, stamina = 138 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rapid_Fire" = 21,
-  "VR.Technique.Bouncing_Bomb" = 22,
-  "VR.Technique.Jumping_Jack" = 30,
-  "VR.Technique.Supermassive_Shot" = 57,
-}
+[techniques]
+"VR.Technique.Rapid_Fire" = 21
+"VR.Technique.Bouncing_Bomb" = 22
+"VR.Technique.Jumping_Jack" = 30
+"VR.Technique.Supermassive_Shot" = 57
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

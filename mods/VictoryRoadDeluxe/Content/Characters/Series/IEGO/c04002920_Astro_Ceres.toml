@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Astro_Ceres"
 tags = ["wall", "rookie"]
-
-[edit.model]
 colours = { hair = "#AB9D90", face = "#FECA88", iris = "#7A7CAF", skin = "#FFC988" }
-
-[edit.param]
 stats = { kick = 126, control = 205, technique = 225, pressure = 205, physical = 201, intelligence = 188, agility = 216, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand_Forest" = 1,
-  "VR.Technique.Snakebite" = 20,
-  "VR.Technique.Celestial_Zone" = 30,
-  "VR.Technique.All_Star" = 56,
-}
+[techniques]
+"VR.Technique.God_Hand_Forest" = 1
+"VR.Technique.Snakebite" = 20
+"VR.Technique.Celestial_Zone" = 30
+"VR.Technique.All_Star" = 56
 
-[edit.passive]
-name = {
-  en = "Collective Wall",
-  es = "Muro colectivo",
-  fr = "Mur collectif",
-  de = "Gemeinsame Mauer",
-  it = "Muro collettivo",
-  pt = "Muro coletivo",
-  ja = "みんなの壁",
-  zh_hans = "集体之墙",
-  zh_hant = "集體之牆",
-}
+[passive]
+name = "Collective_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

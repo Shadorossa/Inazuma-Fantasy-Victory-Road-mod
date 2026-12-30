@@ -28,8 +28,9 @@ if VRFW.image_spill == nil then
     VISIBLE = VRFW.commands.SET_LAYER_VISIBLE,     -- (layer, instance, on): the script's hide bit (nie.exe bit 7 of +0x134)
     IS_VISIBLE = VRFW.commands.IS_LAYER_VISIBLE,
     IS_OPEN = VRFW.commands.IS_OPEN_LAYER,
-    holds = {},                 -- "layer instance" -> { n = its sprite calls waiting, shown = what the scripts want after }
-    vis = {},                   -- "layer instance" -> the last visibility this VM's scripts set on it
+    -- [layer][instance] -> { set = the last visibility this VM's scripts set on it, waiting = its sprite calls waiting,
+    -- shown = what the scripts want after them }
+    boxes = {},
     hooked = false,
     own_asked = false,
     own_tries = 0,
@@ -38,7 +39,7 @@ if VRFW.image_spill == nil then
     own_resident_count = 0,
     own_by_game = nil,
     own_games = {},             -- game texture id -> true when some own atlas serves it
-    own_of_sprite = {},         -- "layer atlas sprite" -> own atlas path, or false: the framework's answers, kept per VM
+    own_of_sprite = {},         -- [layer][atlas][sprite] -> own atlas path, or false: the framework's answers, kept per VM
     own_count = 0,              -- own atlases this VM loaded itself
     own_pinned = 0,             -- of those, the ones the framework took its reference on
     own_pinned_reported = 0,
@@ -86,10 +87,15 @@ if VRFW.image_spill == nil then
     S.any = next(S.atlases) ~= nil
   end
 
+  -- The table of `key` in `t`, made at its first use.
+  local function sub(t, key)
+    local row = t[key]
+    if row == nil then row = {} t[key] = row end
+    return row
+  end
+
   local function find(tex, spr)
-    local t = unsigned(tex)
-    local row = S.found[t]
-    if row == nil then row = {} S.found[t] = row end
+    local row = sub(S.found, unsigned(tex))
     local s = unsigned(spr)
     local hit = row[s]
     if hit == nil then
@@ -106,43 +112,47 @@ if VRFW.image_spill == nil then
   -- held is kept and applied once its last waiting sprite is in.
   local function box_of(layer, inst)
     if type(layer) == "string" then layer = VRFW.crc32(layer) end
-    return string.format("%.0f %.0f", unsigned(layer), tonumber(inst) or 0)
+    local row = sub(S.boxes, unsigned(layer))
+    local index = tonumber(inst) or 0
+    local box = row[index]
+    if box == nil then
+      box = { set = nil, waiting = 0, shown = nil }
+      row[index] = box
+    end
+    return box
   end
 
   -- What the scripts want box `box` to show once held no more: their last visibility on it, else the engine's answer
   -- for an open instance, else shown (no script hid it).
   local function wanted_shown(real, box, layer, inst)
-    local set = S.vis[box]
-    if set ~= nil then return set end
+    if box.set ~= nil then return box.set end
     if real(S.IS_OPEN, layer, inst) == true then return real(S.IS_VISIBLE, layer, inst) == true end
     return true
   end
 
-  -- Holds the box of a sprite call that waits; answers its key.
+  -- Holds the box of a sprite call that waits; answers the box.
   local function hold(real, layer, inst)
     local box = box_of(layer, inst)
-    local h = S.holds[box]
-    if h == nil then
-      h = { n = 0, shown = wanted_shown(real, box, layer, inst) }
-      S.holds[box] = h
-      if h.shown then real(S.VISIBLE, layer, inst, false) end
+    if box.waiting == 0 then
+      box.shown = wanted_shown(real, box, layer, inst)
+      if box.shown then real(S.VISIBLE, layer, inst, false) end
     end
-    h.n = h.n + 1
+    box.waiting = box.waiting + 1
     return box
   end
 
   -- One waiting sprite call of a held box is done (applied or replaced): the last one gives the box back its visibility.
   local function release(real, w)
-    local h = S.holds[w.box]
-    if h == nil then return end
-    h.n = h.n - 1
-    if h.n > 0 then return end
-    S.holds[w.box] = nil
-    if h.shown then real(S.VISIBLE, w.layer, w.inst, true) end
+    local box = w.box
+    box.waiting = box.waiting - 1
+    if box.waiting > 0 then return end
+    if box.shown then real(S.VISIBLE, w.layer, w.inst, true) end
   end
 
-  -- Sets (entry) or clears (nil) the waiting sprite call of place `key` on instance `inst` of `layer`.
-  local function set_pending(real, key, entry, layer, inst)
+  -- Sets (entry) or clears (nil) the waiting sprite call of place (`layer`, `slot`, `inst`).
+  local function set_pending(real, entry, layer, slot, inst)
+    if entry == nil and next(S.pending) == nil then return end   -- nothing waits: most sprite calls
+    local key = tostring(layer) .. " " .. tostring(slot) .. " " .. tostring(inst)
     local old = S.pending[key]
     if entry ~= nil then
       entry.box, entry.layer, entry.inst = hold(real, layer, inst), layer, inst
@@ -156,10 +166,9 @@ if VRFW.image_spill == nil then
     local _, layer, inst, on = ...
     if layer == nil then return real(...) end
     local box = box_of(layer, inst)
-    S.vis[box] = on == true
-    local h = S.holds[box]
-    if h ~= nil then
-      h.shown = on == true
+    box.set = on == true
+    if box.waiting > 0 then
+      box.shown = on == true
       if on == true then return nil end
     end
     return real(...)
@@ -263,12 +272,12 @@ if VRFW.image_spill == nil then
   -- The own atlas that sprite `sprite` of game atlas `game` on layer `layer` is redirected to (the framework's redirect
   -- rows, the layer's own rows first), or nil.
   local function own_atlas_of(layer, game, sprite)
-    local key = string.format("%.0f %.0f %.0f", layer, game, sprite)
-    local own = S.own_of_sprite[key]
+    local row = sub(sub(S.own_of_sprite, layer), game)
+    local own = row[sprite]
     if own == nil then
       local v = VRFW.host.command(S.OWN_ATLASES, S.OWN_OF_SPRITE, layer, game, sprite)
       own = type(v) == "string" and v or false
-      S.own_of_sprite[key] = own
+      row[sprite] = own
     end
     return own or nil
   end
@@ -386,8 +395,7 @@ if VRFW.image_spill == nil then
       local cmd = ...
       if cmd == S.SET_SPRITE then
         local _, layer, tex, spr, slot, _, inst = ...
-        local key = tostring(layer) .. " " .. tostring(slot) .. " " .. tostring(inst)
-        set_pending(real, key, nil)   -- a newer sprite for the same place
+        set_pending(real, nil, layer, slot, inst)   -- a newer sprite for the same place
         local game = tex ~= nil and id_of(tex) or nil
         if game ~= nil and spr ~= nil and layer ~= nil and S.own_games[game] then
           if S.own_by_game ~= nil then load_own_for(real, game) end
@@ -395,7 +403,7 @@ if VRFW.image_spill == nil then
           local own = own_atlas_of(id_of(layer), game, id_of(spr))
           local wait = own and load_own_atlas(real, own) or nil
           if wait ~= nil then
-            set_pending(real, key, { path = wait, args = table.pack(...) }, layer, inst)
+            set_pending(real, { path = wait, args = table.pack(...) }, layer, slot, inst)
           end
         end
         if S.atlases == nil then read_atlases() end
@@ -407,7 +415,7 @@ if VRFW.image_spill == nil then
               args[3] = hit.id
               load(real, hit, "sprite " .. tostring(spr))
               local wait = wait_for(hit.path)
-              set_pending(real, key, wait and { path = wait, args = args } or nil, layer, inst)
+              set_pending(real, wait and { path = wait, args = args } or nil, layer, slot, inst)
               return real(table.unpack(args, 1, args.n))
             end
           end

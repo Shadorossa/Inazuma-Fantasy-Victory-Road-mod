@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Selwyn_Crawler"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#658160", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#7E9192", face = "#F1B67B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 176, control = 261, technique = 211, pressure = 151, physical = 192, intelligence = 192, agility = 184, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 8,
-  "VR.Technique.Bewildered" = 20,
-  "VR.Technique.Z_Slash" = 50,
-  "VR.Technique.Mystic_Mist" = 55,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 8
+"VR.Technique.Bewildered" = 20
+"VR.Technique.Z_Slash" = 50
+"VR.Technique.Mystic_Mist" = 55
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

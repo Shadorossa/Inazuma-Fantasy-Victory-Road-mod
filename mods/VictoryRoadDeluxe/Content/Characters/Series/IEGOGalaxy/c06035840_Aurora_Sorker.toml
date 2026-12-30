@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Aurora_Sorker"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#82BDC3", face = "#E7E7E7", iris = "#000000", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#82BDC3", face = "#E7E7E7", iris = "#74D9D1", zones = { face = "c06035840_face.png" } }
 stats = { kick = 306, control = 261, technique = 254, pressure = 196, physical = 166, intelligence = 230, agility = 161, stamina = 167 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cupids_Arrow" = 21,
-  "VR.Technique.Acrobat_Bomber" = 38,
-  "VR.Technique.Brimstone_Rain" = 39,
-  "VR.Technique.Dark_Matter" = 53,
-}
+[techniques]
+"VR.Technique.Cupids_Arrow" = 21
+"VR.Technique.Acrobat_Bomber" = 38
+"VR.Technique.Brimstone_Rain" = 39
+"VR.Technique.Dark_Matter" = 53
 
-[edit.passive]
-name = {
-  en = "Lethal Counter",
-  es = "Contragolpe letal",
-  fr = "Contre mortel",
-  de = "Tödlicher Konter",
-  it = "Contropiede letale",
-  pt = "Contra-ataque letal",
-  ja = "必殺カウンター",
-  zh_hans = "致命反击",
-  zh_hant = "致命反擊",
-}
+[passive]
+name = "Lethal_Counter"
 effects = { shot_power = "+5%", if = { score = "losing" } }

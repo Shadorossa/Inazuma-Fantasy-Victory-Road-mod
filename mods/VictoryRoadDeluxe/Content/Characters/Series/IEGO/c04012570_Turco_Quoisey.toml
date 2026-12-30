@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Turco_Quoisey"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#3DC0C2", face = "#F7E5CB", iris = "#383644", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#3DC0C2", face = "#F7E5CB", iris = "#383644", skin = "#F6E5CB", zones = { hair = "c04012570_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 189, control = 252, technique = 258, pressure = 189, physical = 173, intelligence = 213, agility = 169, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Accelerator_Gears" = 2,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Double_Touch" = 19,
-  "VR.Technique.Mushroom_Hop" = 42,
-}
+[techniques]
+"VR.Technique.Accelerator_Gears" = 2
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Double_Touch" = 19
+"VR.Technique.Mushroom_Hop" = 42
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

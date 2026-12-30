@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pontius_Blank"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#967C5D", face = "#FABC71", iris = "", skin = "#FABC71" }
-
-[edit.param]
+colours = { hair = "#45403A", face = "#FABC71" }
 growth_pattern = "specialist"
 stats = { kick = 190, control = 213, technique = 216, pressure = 207, physical = 234, intelligence = 259, agility = 186, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 13,
-  "VR.Technique.Kangaroo_Kick" = 16,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Runaway_Train" = 32,
-}
+[techniques]
+"VR.Technique.Headbanger" = 13
+"VR.Technique.Kangaroo_Kick" = 16
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Runaway_Train" = 32
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

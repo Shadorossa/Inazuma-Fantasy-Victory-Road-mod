@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
 # FW/MF · forest
-[[edit]]
-id = "VR.Character.Howie_Itzer@GO1"
 tags = ["trickster", "rookie"]
-
-[edit.model]
-colours = { hair = "#60CEB2", face = "#AC8864", iris = "#C15C51", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#60CEB2", face = "#AC8864", iris = "#2A908B" }
 stats = { kick = 184, control = 257, technique = 255, pressure = 177, physical = 216, intelligence = 188, agility = 153, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Kangaroo_Kick" = 24,
-  "VR.Technique.Blast_Mine" = 34,
-  "VR.Technique.Rainbow_Bubble_Burst" = 62,
-}
 spirit = { "VR.Keshin.Sickle_Weasel" = 20 }
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Kangaroo_Kick" = 24
+"VR.Technique.Blast_Mine" = 34
+"VR.Technique.Rainbow_Bubble_Burst" = 62
+
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

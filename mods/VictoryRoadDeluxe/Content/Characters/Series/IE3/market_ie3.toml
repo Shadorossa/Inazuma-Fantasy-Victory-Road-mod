@@ -45,7 +45,7 @@ model = 0xD17BA6DF
 description_text = 0x6590CC76
 
 [add.model]
-colours = { hair = "#594237", face = "#F0CFB0", iris = "#CCA08A", skin = "#EFCFB0" }
+colours = { hair = "#594237", face = "#F0CFB0", iris = "#000000", skin = "#EFCFB0" }
 
 [add.param]
 id = "market_ie3_matsushita_riku_card"
@@ -173,7 +173,7 @@ gender = "male"
 description_text = 0x2968D375
 
 [add.model]
-colours = { hair = "#3F3F49", face = "#F1B67C", iris = "#B27A4E", skin = "#F1B67C" }
+colours = { hair = "#3F3F49", face = "#F1B67C", iris = "#000000", skin = "#F1B67C", zones = { face = "c03030130_face.png" } }
 
 [add.param]
 id = "market_ie3_yoshida_kazuki_card"
@@ -237,7 +237,7 @@ gender = "male"
 description_text = 0x5DA576DF
 
 [add.model]
-colours = { hair = "#735240", face = "#FFD6BA", iris = "#0C0F0C", skin = "#FFD6BA" }
+colours = { hair = "#735240", face = "#FFD6BA", iris = "#854B2A", skin = "#FFD6BA" }
 
 [add.param]
 id = "market_ie3_ryuu_riku_card"
@@ -421,7 +421,7 @@ model = 0xA426185B
 description_text = 0x31184B12
 
 [add.model]
-colours = { hair = "#6A552B", face = "#FFD6BA", iris = "#D9A591", skin = "#FFD6BA" }
+colours = { hair = "#6A552B", face = "#FFD6BA", iris = "#000000", skin = "#FFD6BA" }
 
 [add.param]
 id = "market_ie3_tokunaga_chinami_card"
@@ -479,7 +479,7 @@ model = 0x96107AD9
 description_text = 0x67FC5A1D
 
 [add.model]
-colours = { hair = "#5B402F", face = "#FFD6BA", iris = "#D9A591", skin = "#FFD6BA" }
+colours = { hair = "#5B402F", face = "#FFD6BA", iris = "#000000", skin = "#FFD6BA" }
 
 [add.param]
 id = "market_ie3_sugaya_risako_card"
@@ -539,7 +539,7 @@ gender = "male"
 description_text = 0x726F9B8F
 
 [add.model]
-colours = { hair = "#41382F", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67C" }
+colours = { hair = "#41382F", face = "#F1B67C", iris = "#000000", skin = "#F1B67C", zones = { hair = "c03039250_hair.png" } }
 
 [add.param]
 id = "market_ie3_kmc_card"
@@ -604,7 +604,6 @@ techniques = {
   "VR.Technique.Ribbon_Shower" = 43,
 }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Matsushita_Riku"
 tags = ["trickster"]
@@ -628,7 +627,6 @@ name = {
 }
 effects = { dribble_power = "+6%", if = { on_pitch = "forest" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Kitajima_Yuuta"
 tags = ["striker"]
@@ -652,7 +650,6 @@ name = {
 }
 effects = { shot_power = "+6%", if = { third = "last" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Yoshida_Kazuki"
 tags = ["wall", "brain"]
@@ -676,7 +673,6 @@ name = {
 }
 effects = { save_power = "+6%", if = { zone = "own_half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Ryuu_Riku"
 tags = ["speedster"]
@@ -700,7 +696,6 @@ name = {
 }
 effects = { move_speed = "+6%", if = { third = "first" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Shimizu_Saki"
 tags = ["wall", "captain"]
@@ -724,7 +719,6 @@ name = {
 }
 effects = { save_power = "+6%", if = { third = "last" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Tsugunaga_Momoko"
 tags = ["acrobat"]
@@ -748,7 +742,6 @@ name = {
 }
 effects = { tension = "+2", on = { event = "VR.Event.Block_Won", by = "teammate" }, stack = { max = 3, per = "half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Tokunaga_Chinami"
 tags = ["rookie"]
@@ -773,7 +766,6 @@ name = {
 effects = { block_power = "+6%", if = { half = 2 } }
 icon = "VictoryRoadDeluxe.passive_block_self_clock"
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Sugaya_Risako"
 tags = ["speedster"]
@@ -797,7 +789,6 @@ name = {
 }
 effects = { move_speed = "+6%", if = { on_pitch = "forest" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Kmc"
 tags = ["striker", "rebel"]

@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Byron_Love@Ares"
 tags = ["captain", "divine"]
-
-[edit.base]
-birthday = { month = 5, day = 17 }
-
-[edit.model]
 colours = { hair = "#CACB92", face = "#FEDECC", iris = "#C04B0F", skin = "#FDDFCD" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, stamina = 220 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Alone_Knows" = 13,
-  "VR.Technique.Heavens_Time" = 20,
-  "VR.Technique.God_Knows" = 30,
-  "VR.Technique.God_Break" = 38,
-}
+[base]
+birthday = { month = 5, day = 17 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.God_Alone_Knows" = 13
+"VR.Technique.Heavens_Time" = 20
+"VR.Technique.God_Knows" = 30
+"VR.Technique.God_Break" = 38
+
+[passive]
 name = {
   en = "Will of Olympus",
   es = "Voluntad del Olimpo",
@@ -36,7 +28,7 @@ name = {
 }
 effects = { pressure = "+4%", to = "zeus" }
 
-[edit.motion]
+[motion]
 menu_pose = "VictoryRoadDeluxe.Pose.Byron_Ares_Sd"
 celebrations = ["VictoryRoadDeluxe.Celebration.Heavenly_Descent"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Heavenly_Descent"

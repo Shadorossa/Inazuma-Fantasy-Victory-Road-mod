@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Howard_Robin"
 tags = ["trickster", "cannon"]
-
-[edit.model]
-colours = { hair = "#5C5752", face = "#FFC988", iris = "#9F4858", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#E7DD98", face = "#FFC988", iris = "#9F4858" }
 growth_pattern = "specialist"
 stats = { kick = 162, control = 200, technique = 204, pressure = 231, physical = 258, intelligence = 275, agility = 180, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Z_Slash" = 9,
-  "VR.Technique.Rainbow_Bubble_Burst" = 20,
-  "VR.Technique.Copy_Cut" = 43,
-  "VR.Technique.Ballista_Barrage" = 59,
-}
+[techniques]
+"VR.Technique.Z_Slash" = 9
+"VR.Technique.Rainbow_Bubble_Burst" = 20
+"VR.Technique.Copy_Cut" = 43
+"VR.Technique.Ballista_Barrage" = 59
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Flint_Heutch"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#AC8864", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "", face = "#AC8864", iris = "#000000", zones = { hair = "c06035210_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 212, control = 184, technique = 200, pressure = 228, physical = 258, intelligence = 261, agility = 186, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slice_And_Dice" = 7,
-  "VR.Technique.Pyrokinetic" = 21,
-  "VR.Technique.Gusher_Crusher" = 36,
-  "VR.Technique.Warsaw" = 51,
-}
+[techniques]
+"VR.Technique.Slice_And_Dice" = 7
+"VR.Technique.Pyrokinetic" = 21
+"VR.Technique.Gusher_Crusher" = 36
+"VR.Technique.Warsaw" = 51
 
-[edit.passive]
-name = {
-  en = "Clean Tackle",
-  es = "Entrada limpia",
-  fr = "Tacle propre",
-  de = "Sauberes Tackling",
-  it = "Entrata pulita",
-  pt = "Desarme limpo",
-  ja = "クリーンタックル",
-  zh_hans = "干净铲断",
-  zh_hant = "乾淨鏟斷",
-}
+[passive]
+name = "Clean_Tackle"
 effects = { tension = "+1", on = "VR.Event.Block_Won", stack = { max = 3, per = "half" } }

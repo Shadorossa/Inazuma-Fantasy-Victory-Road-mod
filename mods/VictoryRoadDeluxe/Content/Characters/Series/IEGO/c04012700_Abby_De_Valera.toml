@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Abby_De_Valera"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#55757B", face = "#FFC988", iris = "#8ABD65", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#55757B", face = "#FFC988", iris = "#8ABD65" }
 growth_pattern = "specialist"
 stats = { kick = 331, control = 244, technique = 285, pressure = 149, physical = 151, intelligence = 190, agility = 158, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 8,
-  "VR.Technique.Air_Ride" = 18,
-  "VR.Technique.Z_Slash" = 31,
-  "VR.Technique.Blast_Mine" = 47,
-}
+[techniques]
+"VR.Technique.Doomsword_Slash" = 8
+"VR.Technique.Air_Ride" = 18
+"VR.Technique.Z_Slash" = 31
+"VR.Technique.Blast_Mine" = 47
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

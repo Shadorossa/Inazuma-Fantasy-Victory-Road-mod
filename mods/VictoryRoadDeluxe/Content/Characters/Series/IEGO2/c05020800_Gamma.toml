@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gamma@GO2"
 tags = ["captain", "cannon"]
-
-[edit.model]
-colours = { hair = "#CED2D3", face = "#F7E6CC", iris = "#8197AC", skin = "#F7E6CC" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Atomic_Spin" = 10,
-  "VR.Technique.Format_Disk" = 38,
-  "VR.Technique.Twin_Sun_Smash" = 38,
-  "VR.Technique.Omega_Assault" = 67,
-}
+colours = { hair = "#CED2D3", face = "#F7E6CC", iris = "#8197AC" }
 spirit = { "VR.Keshin.Lycaon" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Atomic_Spin" = 10
+"VR.Technique.Format_Disk" = 38
+"VR.Technique.Twin_Sun_Smash" = 38
+"VR.Technique.Omega_Assault" = 67
+
+[passive]
 name = {
   en = "Fusion Order",
   es = "Orden de fusión",
@@ -30,11 +24,11 @@ name = {
 }
 effects = { shot_power = "+5%", on = { event = "VR.Event.Goal", by = "omega_protocol" }, stack = { max = 3, per = "half" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 305, control = 289, technique = 242, pressure = 167, physical = 163, intelligence = 242, agility = 182, stamina = 203 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.Lycaon" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 203 }

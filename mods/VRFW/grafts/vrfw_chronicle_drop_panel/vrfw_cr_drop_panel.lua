@@ -17,7 +17,7 @@ do
   D.SKILL = @crc:CMND_GET_SOCCER_SKILL_INFO@                              -- (item, n): 7 element, 13 aura type, 17 chara, 19 partner card
   D.FACE = 346643487
   D.ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@                              -- (layer, instance, 1, alpha, mesh)
-  D.ANALOG, D.CHECK, D.CTRL = @crc:CMND_GET_ANALOG_VALUE@, @crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@
+  D.ANALOG = @crc:CMND_GET_ANALOG_VALUE@
   D.W_UP, D.W_DOWN = @crc:CMD_VRFW_WHEEL_UP@, @crc:CMD_VRFW_WHEEL_DOWN@
   D.BANDS = {
     [0] = {@crc:fs_base01@, @crc:fs_base02@, @crc:fs_base03@, @crc:fs_base04@, @crc:fs_base05@},
@@ -230,13 +230,9 @@ do
         end
       end
     end
-    local function on(c)
-      local r = VRFW.host.command(D.CHECK, D.CTRL, c)
-      return r == true
-    end
-    if on(D.W_UP) then
+    if VRFW.input_news.down(D.W_UP) then
       D.scroll(-1)
-    elseif on(D.W_DOWN) then
+    elseif VRFW.input_news.down(D.W_DOWN) then
       D.scroll(1)
     end
     local y = VRFW.host.command(D.ANALOG, 3)

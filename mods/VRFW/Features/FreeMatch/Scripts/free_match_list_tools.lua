@@ -25,21 +25,8 @@ local HIDDEN = {}     -- tab index -> { [game] = true } (an empty set: the tab i
 local COUNTS = {}     -- tab index -> { built = rows the game built, listed = rows left after the hidden ones }
 local applied, tried, logs = false, false, 0
 
--- Diagnostics of the list's scroll bar (with a mod's ten-row list the bar is not drawn, cause not proved yet). nie.exe:
--- the list sync (0x546F20) copies the list's view rows, lines and item count into its scroll bar object, whose update
--- (0x56ADA0) shows the line and knob while view x lines / items < 1 (or full draw is set) on the layout joints it looked up
--- once (0x56AC50). Offsets of CMenuListView (list) and of its scroll bar object (bar).
-local SCROLL = {
-  AGG_IN_LIST = 0x1E0,                                     -- the aggregate the builder gets (opponent_list.rs AGG_OFF)
-  LIST = { BAR = 0x90, VIEW = 0xC4, LINES = 0xD4, TOP = 0x140, FULL_DRAW = 0x1B8, ITEMS = 0x1E8 },
-  BAR = { LINES = 0x74, VIEW = 0x78, ITEMS = 0x80, POSE_JOINT = 0xC4, KNOB_JOINT = 0xC8, LINE_JOINT = 0xCC,
-          FULL_DRAW = 0xD1, RATIO = 0xD4 },
-  MAX_LOGS = 12,
-  -- the menu that owns the list object: the object dies with it
-  MENU = VRFW.crc32("soccer_vs_cpu_list_menu"),
-}
-local built_list = nil   -- the list object of the last build the hook saw since its menu last opened
-local scroll_last, scroll_logs = nil, 0
+local GAMES = {}      -- the games of the last build's rows, in the list's order, as left listed
+local GAMES_PER_CALL = 64
 
 local function note(text)
   if logs < MAX_LOGS then
@@ -80,47 +67,14 @@ function VRFW.free_match_list_tools.counts(tab)
   return c.listed, c.built
 end
 
---- CMND_VRFW_FM_LIST_SCROLL(meshes): diagnostics. Applies the list hook (so the next build names the list object), then
---- logs, only when it changed and at most SCROLL.MAX_LOGS times, the list's view rows / lines / items / full draw and
---- its scroll bar object's copy of them, the ratio, the joints it found and `meshes` (the menu's line / knob visibility).
---- Answers true when a list object is known.
-function VRFW.free_match_list_tools.scroll(meshes)
-  ensure_hook()
-  local list = built_list
-  if list == nil or not VRFW.memory.is_pointer(list) then return false end
-  local L, B = SCROLL.LIST, SCROLL.BAR
-  local bar = rd("ptr", list + L.BAR)
-  local text = string.format("list view %s lines %s items %s top %s full %s | bar %s",
-    tostring(rd("i32", list + L.VIEW)), tostring(rd("i32", list + L.LINES)), tostring(rd("u32", list + L.ITEMS)),
-    tostring(rd("i32", list + L.TOP)), tostring(rd("u8", list + L.FULL_DRAW)),
-    (type(bar) == "number" and bar ~= 0) and "set" or "none")
-  if type(bar) == "number" and VRFW.memory.is_pointer(bar) then
-    text = text .. string.format(" view %s lines %s items %s ratio %s full %s joints pose %s knob %s line %s",
-      tostring(rd("i32", bar + B.VIEW)), tostring(rd("i32", bar + B.LINES)), tostring(rd("f32", bar + B.ITEMS)),
-      tostring(rd("f32", bar + B.RATIO)), tostring(rd("u8", bar + B.FULL_DRAW)), tostring(rd("i32", bar + B.POSE_JOINT)),
-      tostring(rd("i32", bar + B.KNOB_JOINT)), tostring(rd("i32", bar + B.LINE_JOINT)))
-  end
-  text = text .. " | meshes line/knob " .. tostring(meshes)
-  if text ~= scroll_last and scroll_logs < SCROLL.MAX_LOGS then
-    scroll_last, scroll_logs = text, scroll_logs + 1
-    info("scroll bar: " .. text)
-  end
-  return true
+--- CMND_VRFW_FM_LIST_GAMES(first) -> the rows of the list's last build, then up to 64 of their games from row `first` (0 =
+--- the top) on, in the list's order; nothing while the list hook is not live. Its first call installs the hook, so a menu
+--- asks once before the list is built.
+function VRFW.free_match_list_tools.games(first)
+  if not ensure_hook() then return end
+  first = math.max(0, math.floor(tonumber(first) or 0))
+  return #GAMES, table.unpack(GAMES, first + 1, math.min(#GAMES, first + GAMES_PER_CALL))
 end
-
--- The list object is freed with its menu, and not every teardown goes through Menu.Close: a save carried back after a
--- match (2026-12-04) dropped the list without a close, and the next screen's OnInit probe read the freed object
--- (garbage counts, then "failed read ... a bad pointer" on its scroll bar). Every opening of the menu goes through
--- Menu.Open, so the list object of an earlier opening is forgotten there: only a build of the open screen is read.
-VRFW.on("menu:open", function(ev)
-  if type(ev) == "table" and type(ev.args) == "table" then
-    local ok, hash = pcall(rd, "u32", ev.args[2])   -- Menu.Open(controller, hash_ptr, param)
-    if ok and hash == SCROLL.MENU then
-      built_list = nil
-    end
-  end
-  return nil
-end)
 
 -- the row pointer array of a built list: the retail one, else the raised one (opponent_rows)
 local function pointer_array(agg, entries, n)
@@ -131,39 +85,44 @@ local function pointer_array(agg, entries, n)
   return nil
 end
 
+-- Takes the games of `set` out of the rows of the list just built (`ptrs`: its row pointers, n of them) and keeps the
+-- games left in GAMES; answers how many.
+local function sift(ptrs, n, set)
+  local kept = 0
+  for i = 0, n - 1 do
+    local p = rd("ptr", ptrs + i * 8)
+    local g = p and rd("u32", p)
+    local game = g ~= nil and u32(g) or 0
+    if g == nil or set == nil or not set[game] then
+      if kept ~= i then VRFW.memory.write("ptr", ptrs + kept * 8, p) end
+      kept = kept + 1
+      GAMES[kept] = game
+    end
+  end
+  return kept
+end
+
 VRFW.on("hook:" .. HOOK .. ":post", function(ev)
   local agg, entries = tonumber(ev.args and ev.args[1]) or 0, tonumber(ev.args and ev.args[2]) or 0
   local filter = tonumber(ev.args and ev.args[4]) or 0
   local is_pointer = VRFW.memory.is_pointer
   if not (is_pointer(agg) and is_pointer(entries) and is_pointer(filter)) then return end
-  built_list = agg - SCROLL.AGG_IN_LIST
-  local tab = rd("u8", filter + AGG.TAB)
-  local set = type(tab) == "number" and HIDDEN[tab] or nil
-  if set == nil then return end
   local n = rd("u32", agg + AGG.COUNT)
   if type(n) ~= "number" or n > AGG.MAX then return end
-  COUNTS[tab] = { built = n, listed = n }
-  if n == 0 or next(set) == nil then
-    note(string.format("tab %d: %d row(s) built, nothing hidden", tab, n))
-    return
-  end
+  GAMES = {}
+  local tab = rd("u8", filter + AGG.TAB)
+  local set = type(tab) == "number" and HIDDEN[tab] or nil
+  if set ~= nil then COUNTS[tab] = { built = n, listed = n } end
+  if n == 0 then return end
   local ptrs = pointer_array(agg, entries, n)
   if ptrs == nil then
-    note(string.format("tab %d: the row pointers are in no known layout: every row listed", tab))
+    note(string.format("tab %s: the row pointers are in no known layout: every row listed, its games unknown", tostring(tab)))
     return
   end
-  local kept = 0
-  for i = 0, n - 1 do
-    local p = rd("ptr", ptrs + i * 8)
-    local g = p and rd("u32", p)
-    if g == nil or not set[u32(g)] then
-      if kept ~= i then VRFW.memory.write("ptr", ptrs + kept * 8, p) end
-      kept = kept + 1
-    end
-  end
-  COUNTS[tab].listed = kept
+  local kept = sift(ptrs, n, set)
   if kept ~= n then
+    COUNTS[tab].listed = kept
     VRFW.memory.write("u32", agg + AGG.COUNT, kept)
+    note(string.format("tab %d: %d of %d rows listed (the list tools hide the rest)", tab, kept, n))
   end
-  note(string.format("tab %d: %d of %d rows listed (the list tools hide the rest)", tab, kept, n))
 end)

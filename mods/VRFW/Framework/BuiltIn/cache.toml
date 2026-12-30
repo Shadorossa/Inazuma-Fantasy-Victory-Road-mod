@@ -1,32 +1,20 @@
 type = "VRFW.Framework.CachePolicy"
 # How VRFW keeps its generated files small (docs/framework/cache.md). Compiled into the framework: a mod cannot change it.
 
-[blobs]
-# One copy of every generated file, whatever the number of places that use it: the bytes live once in
-# `cache\blobs\<2 hex>\<sha1>` and every output path is an NTFS hard link to them (the game reads a link like any file).
-enabled = true
-# Files smaller than this are written as plain files (stamps, manifests: under one 4 KB disk cluster a link saves
-# nothing). Measured 2026-11-25: the cache held 265 MB of the same bytes in separate files of 4 to 64 KB (event and
-# table files of the technique scene variants, telop layouts), so every file of a cluster or more is stored once.
-min_bytes = 4096
-# Links one blob may have; past it the file is written as a plain copy (NTFS allows 1023).
-max_links = 1000
-# A game start links the files `cache` already holds to blobs in the background, every folder: the framework writes
-# the cache only through its one write API, which never writes into a file another path links to.
-migrate = true
-# MB of existing files hashed and linked per game start (the rest goes on at the next start).
-migrate_mb_per_start = 4096
-# Each blob is compressed by Windows after the builds, in the background (WOF XPRESS8K, as `compact /c /exe:xpress8k`): links read the same
-# bytes, the disk holds less. Measured 2026-12-02: a 525 MB sample took 199 MB, warm reads ~1 GB/s. A start compresses
-# the blobs from before in the background (resumed at the next start); a volume without WOF keeps them as they are.
-compress = true
-# MB of existing blobs compressed per game start.
-compress_mb_per_start = 4096
-
 [game_extract]
 # A game file extracted from its CPK (`cache\game`) that no start asked for in this many starts is removed; it is
 # extracted again the next time someone asks for it.
 unused_starts = 10
+
+[game_packs]
+# CPKs the game reads: the generated files (`<game>\data\packs_vrfw\<type>`) and the game files of the mod packages it cannot
+# open in the package itself (`<game>\data\packs_vrfw\mods`). MB of files in one pack at most, before compression: writing a pack holds it in memory.
+pack_mb = 128
+# Files kept as they are inside a pack: audio and video, already compressed and read in pieces while they play.
+stored = ["acb", "awb", "usm", "hca"]
+# A mod package is a CPK too and lists its files for the game, but not these: only VRFW reads them, and the game holds the
+# whole list in memory. A mod that gives the game such a file gets a pack for it.
+unlisted = ["toml", "lua", "json", "md", "txt", "csv", "flac", "hca", "wav"]
 
 [migration_backups]
 # Backup folders of the migrations (`state\migration_backups`) kept, newest first.

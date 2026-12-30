@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Uzi_Slugge"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#A197B2", face = "#DBC6A9", iris = "", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "", face = "#DBC6A9" }
 stats = { kick = 170, control = 238, technique = 252, pressure = 142, physical = 220, intelligence = 167, agility = 178, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 9,
-  "VR.Technique.Pancake_Defence" = 30,
-  "VR.Technique.Center_Scythe_Slice" = 50,
-  "VR.Technique.Spin_Meister" = 56,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 9
+"VR.Technique.Pancake_Defence" = 30
+"VR.Technique.Center_Scythe_Slice" = 50
+"VR.Technique.Spin_Meister" = 56
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

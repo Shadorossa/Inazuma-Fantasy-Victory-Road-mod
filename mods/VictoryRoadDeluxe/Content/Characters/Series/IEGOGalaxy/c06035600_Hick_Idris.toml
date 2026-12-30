@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hick_Idris"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#784F4D", face = "", iris = "", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#784F4D", face = "", skin = "#9DA2A7" }
 growth_pattern = "specialist"
 stats = { kick = 258, control = 271, technique = 248, pressure = 186, physical = 198, intelligence = 258, agility = 182, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burning_Bomb" = 1,
-  "VR.Technique.The_Ikaros" = 20,
-  "VR.Technique.Swallow_Counter" = 35,
-  "VR.Technique.Volcanic_Rock" = 48,
-}
+[techniques]
+"VR.Technique.Burning_Bomb" = 1
+"VR.Technique.The_Ikaros" = 20
+"VR.Technique.Swallow_Counter" = 35
+"VR.Technique.Volcanic_Rock" = 48
 
-[edit.passive]
-name = {
-  en = "Change of Pace",
-  es = "Cambio de ritmo",
-  fr = "Changement de rythme",
-  de = "Tempowechsel",
-  it = "Cambio di ritmo",
-  pt = "Mudança de ritmo",
-  ja = "緩急の切り替え",
-  zh_hans = "变速",
-  zh_hant = "變速",
-}
+[passive]
+name = "Change_Of_Pace"
 effects = { agility = "+4%", on = { event = "VR.Event.Sprint", by = "teammate" }, stack = { max = 3, seconds = 20 } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Carny_Voris"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#F7E5CB", face = "#AC8864", iris = "#CDB8A8", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "", face = "#AC8864", iris = "#000000", zones = { hair = "c04013460_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 174, technique = 149, pressure = 239, physical = 293, intelligence = 240, agility = 194, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Willy_Willy" = 21,
-  "VR.Technique.Killer_Whale" = 35,
-  "VR.Technique.Runaway_Train" = 39,
-  "VR.Technique.Volcanic_Flight" = 47,
-}
+[techniques]
+"VR.Technique.Willy_Willy" = 21
+"VR.Technique.Killer_Whale" = 35
+"VR.Technique.Runaway_Train" = 39
+"VR.Technique.Volcanic_Flight" = 47
 
-[edit.passive]
-name = {
-  en = "Mountain Pack",
-  es = "Manada de Montaña",
-  fr = "Meute de Montagne",
-  de = "Berg-Rudel",
-  it = "Branco di Montagna",
-  pt = "Matilha de Montanha",
-  ja = "山の群れ",
-  zh_hans = "山之群",
-  zh_hant = "山之群",
-}
+[passive]
+name = "Mountain_Pack"
 effects = { physical = "+3%", to = "mountain" }

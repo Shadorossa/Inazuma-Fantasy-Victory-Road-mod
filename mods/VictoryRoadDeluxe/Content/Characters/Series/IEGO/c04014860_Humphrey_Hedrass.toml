@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Humphrey_Hedrass"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#3F5449", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#3F5449", face = "#C9956B" }
 stats = { kick = 267, control = 224, technique = 250, pressure = 134, physical = 217, intelligence = 154, agility = 166, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 7,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Pancake_Defence" = 20,
-  "VR.Technique.Log_Roll" = 33,
-}
+[techniques]
+"VR.Technique.Menacing_Glare" = 7
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Pancake_Defence" = 20
+"VR.Technique.Log_Roll" = 33
 
-[edit.passive]
-name = {
-  en = "Mountain Pack",
-  es = "Manada de Montaña",
-  fr = "Meute de Montagne",
-  de = "Berg-Rudel",
-  it = "Branco di Montagna",
-  pt = "Matilha de Montanha",
-  ja = "山の群れ",
-  zh_hans = "山之群",
-  zh_hant = "山之群",
-}
+[passive]
+name = "Mountain_Pack"
 effects = { physical = "+3%", to = "mountain" }

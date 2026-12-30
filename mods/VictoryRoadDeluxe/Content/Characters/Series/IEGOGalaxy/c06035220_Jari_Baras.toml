@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jari_Baras"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#E4A363", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#5E4A4B", face = "#E4A363", iris = "#000000", zones = { hair = "c06035220_hair.png" } }
 stats = { kick = 244, control = 232, technique = 236, pressure = 162, physical = 231, intelligence = 165, agility = 215, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dinosaur_Roar" = 17,
-  "VR.Technique.Major_Miner" = 30,
-  "VR.Technique.Tiger_Drive" = 31,
-  "VR.Technique.Twin_Sun_Smash" = 43,
-}
+[techniques]
+"VR.Technique.Dinosaur_Roar" = 17
+"VR.Technique.Major_Miner" = 30
+"VR.Technique.Tiger_Drive" = 31
+"VR.Technique.Twin_Sun_Smash" = 43
 
-[edit.passive]
-name = {
-  en = "Lethal Counter",
-  es = "Contragolpe letal",
-  fr = "Contre mortel",
-  de = "Tödlicher Konter",
-  it = "Contropiede letale",
-  pt = "Contra-ataque letal",
-  ja = "必殺カウンター",
-  zh_hans = "致命反击",
-  zh_hant = "致命反擊",
-}
+[passive]
+name = "Lethal_Counter"
 effects = { shot_power = "+5%", if = { score = "losing" } }

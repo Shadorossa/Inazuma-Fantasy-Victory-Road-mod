@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pyro_Nyah"
 tags = ["speedster", "striker"]
-
-[edit.model]
-colours = { hair = "#524B5B", face = "#DAC6A8", iris = "#D22F28", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#524B5B", face = "#DAC6A8", iris = "#D22F28" }
 growth_pattern = "specialist"
 stats = { kick = 227, control = 257, technique = 224, pressure = 182, physical = 178, intelligence = 186, agility = 163, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 23,
-  "VR.Technique.Dragster" = 30,
-  "VR.Technique.Hydro_Flow" = 43,
-  "VR.Technique.Parkour_Power" = 49,
-}
+[techniques]
+"VR.Technique.Zephyr_Shot" = 23
+"VR.Technique.Dragster" = 30
+"VR.Technique.Hydro_Flow" = 43
+"VR.Technique.Parkour_Power" = 49
 
-[edit.passive]
-name = {
-  en = "Counterattack",
-  es = "Contraataque",
-  fr = "Contre-attaque",
-  de = "Konter",
-  it = "Contropiede",
-  pt = "Contra-ataque",
-  ja = "カウンター",
-  zh_hans = "反击",
-  zh_hant = "反擊",
-}
+[passive]
+name = "Counterattack"
 effects = { move_speed = "+4%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 3, seconds = 30 } }

@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The compressed packs written on 2026-12-24 held some files the game cannot decompress (docs/formats/cpk.md section 3):
+# a card without its picture, a player without the texture of his clothes. The generated files are removed once, without
+# a backup, and the next build makes them again.
+number = 32
+id = "VRFW.unreadable_packed_files"
+description = "The generated files of the cache are removed: they are made again, all of them readable by the game"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/types"
+cache = true

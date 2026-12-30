@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dry_Karwack"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#DBC6A9", face = "#DBC6A9", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "", face = "#DBC6A9", iris = "#000000", skin = "#DAC6A8", zones = { hair = "c06035150_hair.png" } }
 stats = { kick = 250, control = 209, technique = 178, pressure = 193, physical = 230, intelligence = 197, agility = 204, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 1,
-  "VR.Technique.Dust_Devil" = 17,
-  "VR.Technique.Gigant_Wall" = 29,
-  "VR.Technique.Double_God_Hand" = 38,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 1
+"VR.Technique.Dust_Devil" = 17
+"VR.Technique.Gigant_Wall" = 29
+"VR.Technique.Double_God_Hand" = 38
 
-[edit.passive]
-name = {
-  en = "Closing Wall",
-  es = "Muro del final",
-  fr = "Mur de la fin",
-  de = "Mauer zum Schluss",
-  it = "Muro del finale",
-  pt = "Muro do final",
-  ja = "終盤の壁",
-  zh_hans = "终局之墙",
-  zh_hant = "終局之牆",
-}
+[passive]
+name = "Closing_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

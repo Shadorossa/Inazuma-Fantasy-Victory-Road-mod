@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jigo_Jetok"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#9EA1A8", face = "#EBE1D5", iris = "", skin = "#9DA1A7" }
-
-[edit.param]
+colours = { hair = "", face = "#EBE1D5", skin = "#9DA1A7" }
 stats = { kick = 263, control = 239, technique = 171, pressure = 194, physical = 219, intelligence = 230, agility = 228, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Breath_Taker" = 4,
-  "VR.Technique.Shot_Pocket" = 22,
-  "VR.Technique.Crystal_Barrier" = 38,
-  "VR.Technique.Somersault_Stamp" = 38,
-}
+[techniques]
+"VR.Technique.Breath_Taker" = 4
+"VR.Technique.Shot_Pocket" = 22
+"VR.Technique.Crystal_Barrier" = 38
+"VR.Technique.Somersault_Stamp" = 38
 
-[edit.passive]
-name = {
-  en = "Last Resort",
-  es = "Último recurso",
-  fr = "Dernier recours",
-  de = "Letzter Ausweg",
-  it = "Ultima risorsa",
-  pt = "Último recurso",
-  ja = "最後の手段",
-  zh_hans = "最后手段",
-  zh_hant = "最後手段",
-}
+[passive]
+name = "Last_Resort"
 effects = { catch_power = "+8%", if = { score = "losing" } }

@@ -19,8 +19,7 @@ do
       local target = hand ~= nil and VRFW.param.get_u32(hand.menu) or nil
       if target == nil or target ~= VRFW.ids.unsigned(VRFW.crc32(HERE)) then return end
       local vs = VRFW.param.has(hand.vs)
-      VRFW.param.clear(hand.menu .. "_hi")
-      VRFW.param.clear(hand.menu .. "_lo")
+      VRFW.param.clear_u32(hand.menu)
       VRFW.param.clear(hand.vs)
       if vs then VRFW.reset.vs_state(true) end
       log(HERE, "opened by the hand-over (no game reset)", vs and ": VS menu state set again" or "")

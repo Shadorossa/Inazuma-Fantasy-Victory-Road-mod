@@ -2,8 +2,7 @@ type = "VRFW.Game.Code"
 
 # Character effect triggers as data for menus (scripts/chara_trigger_effects.lua; docs/framework/transform-runtime.md §1.5).
 
-# (trigger) -> n, then effect, bone for each: the effects (crc32 of their effect_define names) an eff_chr_trigger trigger
-# plays on a character and the bone each hangs on (crc32 of its name, 0 = the character's own place)
+# (trigger) -> n, then each effect (crc32 of its effect_define name) an eff_chr_trigger trigger plays on a character
 [[VRFW.Command]]
 name = "CMND_VRFW_CHARA_TRIGGER_EFFECTS"
 handler = "VRFW.chara_trigger_effects.of"

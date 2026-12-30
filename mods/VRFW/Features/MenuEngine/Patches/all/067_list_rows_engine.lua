@@ -134,7 +134,8 @@ if VRFW.list_rows_engine == nil then
   local function hide_declared_rows()
     if declared_read then return end
     declared_read = true
-    local tables = { [R.PLAYER_COMMANDS] = R.PLAYER_COMMAND, [R.TEAM_COMMANDS] = R.TEAM_COMMAND, [R.PLAY_GUIDE] = R.PLAY_GUIDE_ROW }
+    local tables = { [R.PLAYER_COMMANDS] = R.PLAYER_COMMAND, [R.TEAM_COMMANDS] = R.TEAM_COMMAND,
+      [R.INFORMATION] = R.INFORMATION_ROW }
     local ok, rows = pcall(VRFW.host.command, VRFW.commands.VRFW_HIDDEN_LIST_ROWS)
     if not ok then
       R.log("hidden list rows not read", tostring(rows))
@@ -466,12 +467,6 @@ if VRFW.list_rows_engine == nil then
       end
       return nil
     end
-    if d.list_table ~= list then
-      d.list_table, d.retail_rows = list, {}
-      for i, row in ipairs(list) do
-        d.retail_rows[i] = row
-      end
-    end
     return list
   end
 
@@ -516,11 +511,32 @@ if VRFW.list_rows_engine == nil then
     end
   end
 
+  -- The row the list was asked to open on (R.focus_next): the chunk's `decided` local gets its place in `list`.
+  local function take_focus(d, list)
+    local name = R.FOCUS_PREFIX .. d.name
+    local asked = d.decided ~= nil and VRFW.param.get_u32(name) or nil
+    if asked == nil then
+      return
+    end
+    VRFW.param.clear_u32(name)
+    for position, row in ipairs(list) do
+      if row == asked then
+        VRFW.host.set_local(d.stem, d.decided, position - 1)
+      end
+    end
+  end
+
+  -- The alpha of a row that cannot be picked, and the refusal's sound: the game's.
+  local LOCKED_ALPHA, SOUND_REFUSED = 0.5, VRFW.crc32("sy0003")
+
   --- Internal: Declares a menu whose rows are a list local of its retail chunk; answers the declaration.
   -- declaration: stem, list (the local's name in the host locals map), setup = {point, layer, instance} (where the
-  -- rules are applied), reset (the function before which the list goes back to the retail order); hide and order rules.
+  -- rules are applied); hide and order rules.
   -- With columns = {<Add spec key> = <host local>} (the retail per-row tables, read by row id + 1) and
-  -- decide = <function (layer, index)> (where a row is picked), Add and Handle rules too.
+  -- decide = <function (layer, index)> (where a row is picked), Add and Handle rules too. decided = <host local> (where
+  -- the chunk keeps the picked instance, to focus it when it comes back): written before an own row runs, and by
+  -- R.focus_next. labels = {<text node crc>} (the row's label): an Add rule whose `enabled(context)` answers false is
+  -- drawn faint and refuses the pick.
   function E.declare_local_list(menu, declaration)
     declaration.name = menu
     R.menus[menu] = declaration
@@ -529,15 +545,6 @@ if VRFW.list_rows_engine == nil then
     end
     declaration.attached = true
     local setup = declaration.setup
-    if declaration.reset ~= nil then
-      VRFW.host.on(declaration.stem, declaration.reset, {id = "menu_engine.list_rows." .. menu .. ".reset",
-        phase = "before", fn = function()
-          local list = has_rules(menu) and local_list(declaration) or nil
-          if list ~= nil then
-            write_rows(list, E.sort(list, {rows = declaration.retail_rows}))
-          end
-        end})
-    end
     VRFW.host.on(declaration.stem, setup.point, {id = "menu_engine.list_rows." .. menu .. ".rows", phase = "before",
       fn = function(layer, instance)
         if layer ~= setup.layer or (setup.instance ~= nil and instance ~= setup.instance) or not has_rules(menu) then
@@ -550,11 +557,27 @@ if VRFW.list_rows_engine == nil then
         local context = {menu = menu}
         fill_columns(declaration, context)
         write_rows(list, E.apply(menu, without_added(menu, list), context))
+        take_focus(declaration, list)
         if not declaration.logged then
           declaration.logged = true
           R.log(menu, "rows", table.concat(list, ","))
         end
       end})
+    if declaration.labels ~= nil then
+      VRFW.host.on(declaration.stem, setup.point, {id = "menu_engine.list_rows." .. menu .. ".locked", phase = "after",
+        fn = function(_, layer, instance)
+          local list = layer == setup.layer and has_rules(menu) and local_list(declaration) or nil
+          local row = list ~= nil and list[instance + 1] or nil
+          local added = row ~= nil and E.added_row(menu, row) or nil
+          if added == nil or E.enabled(added, {menu = menu, row = row}) then
+            return
+          end
+          VRFW.host.menu_command(VRFW.commands.SET_LAYER_MODEL_ALPHA, layer, instance, 0, LOCKED_ALPHA)
+          for _, node in ipairs(declaration.labels) do
+            VRFW.host.menu_command(1126837159 --[[CMND_SET_MENU_TEXT_ALPHA]], layer, instance, node, LOCKED_ALPHA)
+          end
+        end})
+    end
     if declaration.decide ~= nil then
       VRFW.host.on(declaration.stem, declaration.decide, {id = "menu_engine.list_rows." .. menu .. ".decide",
         phase = "around", fn = function(next_handler, layer, index, ...)
@@ -566,7 +589,14 @@ if VRFW.list_rows_engine == nil then
           if taker == nil then
             return next_handler(layer, index, ...)
           end
+          if not E.enabled(taker, context) then
+            VRFW.host.command(VRFW.commands.SND_PLAY_SE, SOUND_REFUSED)
+            return
+          end
           R.log(menu, "row", row, "->", taker.id)
+          if declaration.decided ~= nil then
+            VRFW.host.set_local(declaration.stem, declaration.decided, index)
+          end
           return taker.run(context)
         end})
     end

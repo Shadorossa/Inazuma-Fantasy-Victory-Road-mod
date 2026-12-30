@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jemima_Ellison"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#E2D6E3", face = "#F0CFB0", iris = "#7795C0", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#B5537D", face = "#F0CFB0", iris = "#7795C0" }
 growth_pattern = "specialist"
 stats = { kick = 188, control = 254, technique = 247, pressure = 185, physical = 182, intelligence = 205, agility = 166, stamina = 219 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 24,
-  "VR.Technique.Great_Wall" = 27,
-  "VR.Technique.Easy_Breezy_Kid" = 30,
-  "VR.Technique.Mystifying_Mist" = 36,
-}
 spirit = { "VR.Keshin.Corvus" = 1 }
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[techniques]
+"VR.Technique.Log_Roll" = 24
+"VR.Technique.Great_Wall" = 27
+"VR.Technique.Easy_Breezy_Kid" = 30
+"VR.Technique.Mystifying_Mist" = 36
+
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

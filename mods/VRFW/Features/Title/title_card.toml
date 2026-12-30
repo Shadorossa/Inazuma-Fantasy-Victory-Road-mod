@@ -1,0 +1,109 @@
+type = "VRFW.Menu"
+# A mod's card on the main menu, beside the game's «Información» card (docs/framework/title-card.md): the game's card
+# (info01_03: plate, picture, star and icon) with a word and a square with a key stuck to one of its sides. Each card is a layer of its own of the object vrfw_title_card, hung on a joint its mod adds to the information
+# pill's layout title02_06, and drawn by VRFW.title_cards (Patches/title_menu_2/135_title_cards.lua).
+#
+# Units: the card's, its centre at the origin (x right, y up). The plate's body is x -310..310, y -96..96; a banner
+# picture's body is x -300..300, y -70..86.
+
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/vrfw_title_card/vrfw_title_card.g4pkm"
+from = "common/menu/55_information/info01/info01_03/info01_03.g4pkm"
+joints = [
+  # ---- the star and its icon at 75 %, centred on the card's top body edge (0, 96) ----------------------------------------
+  # the starburst (the game's (-400, 110) 184 x 144): 138 x 108 with its centre on (0, 96)
+  { joint = "_info_banner_badge01", translate = [-69.0, 150.0, 0.0], scale = [138.0, 108.0, 1.0] },
+  # the icon on it (the game's (-355, 76) 100 x 80, its centre 3 right and 2 below the starburst's): 75 x 60
+  { joint = "_info_banner_icon01_pre", translate = [-35.25, 124.5, 0.0], scale = [75.0, 60.0, 1.0] },
+  # ---- the word: 330 x 156 on the left half of the banner's body, x -300..30, y -70..86 ----------------------------------
+  # The game cuts this quad with the shape of its news banner (the body of 664 x 248: x 31..631, y 37..193) stretched over
+  # it, so the picture is 368 x 252 with the word inside a margin of 18 and 38 that the cut takes.
+  { joint = "_info_gtxt_dmy01", translate = [-318.0, 124.0, 0.0], scale = [368.0, 252.0, 1.0] },
+  # ---- the news list's outlines are not drawn (size 0) -------------------------------------------------------------------
+  { joint = "_info_banner_ol_pre", scale = [0.0, 0.0, 1.0] },
+  { joint = "_info_banner_ol", scale = [0.0, 0.0, 1.0] },
+  # ---- the key squares: the plate's ends (title_card.image.toml, 106 x 116: a body of 96 and the plate's 10 px margins) ---
+  # Each on its own texture slot, stuck to the plate's body edge and centred in height: right body x 310..406, left body
+  # x -406..-310, y -48..48. A card shows one of them.
+  { joint = "_info_banner_base01_key_right", copy_of = "_info_banner_base01", texture_slot = "vrfw_title_card_key_right_slot", translate = [310.0, 58.0, 0.0], scale = [106.0, 116.0, 1.0] },
+  { joint = "_info_banner_base01_key_left", copy_of = "_info_banner_base01", texture_slot = "vrfw_title_card_key_left_slot", translate = [-416.0, 58.0, 0.0], scale = [106.0, 116.0, 1.0] },
+  # the key glyphs, 48 x 48 on the screen as the game's X on the pill: their parents undo the card's scale of 0.7
+  { joint = "_pos_key_right01", parent = "_pos_base01", translate = [358.0, 0.0, 0.0], scale = [1.4286, 1.4286, 1.0] },
+  { joint = "_text_key_right01", parent = "_pos_key_right01", translate = [-24.0, 24.0, 0.0], scale = [48.0, 48.0, 1.0] },
+  { joint = "_pos_key_left01", parent = "_pos_base01", translate = [-358.0, 0.0, 0.0], scale = [1.4286, 1.4286, 1.0] },
+  { joint = "_text_key_left01", parent = "_pos_key_left01", translate = [-24.0, 24.0, 0.0], scale = [48.0, 48.0, 1.0] },
+]
+
+# Without the game card's click (it opens the information) and its hold on the title's cursor. Priority 199: the game
+# gives its own card that one on the title, right under the pill's.
+[[VRFW.MenuObject]]
+name = "vrfw_title_card"
+from = "info01_03_title_banner_list_item"
+priority = 199
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/55_information/info01/info01_03/info01_03.g4pkm" }, values = { 1 = "common/menu/55_information/info01/vrfw_title_card/vrfw_title_card.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/info01_03/info01_03.g4tx"] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/vrfw_title_card/vrfw_title_card.g4tx"] },
+    # the glyphs in the pill's key style (965926135, 48 px)
+    { block = "MenuTextSetting", parameter = "_text_key_right01", values = [965926135] },
+    { block = "MenuTextSetting", parameter = "_text_key_left01", values = [965926135] },
+]
+
+# ---- the small card -----------------------------------------------------------------------------------------------------
+# A button of a card's height, 300 wide (x -150..150): its picture (320 x 229, x -160..160, y -106..123) holds the plate
+# too, so what it shows may rise over the plate; no star, no icon, no texts, its word at the picture's foot. The joints
+# keep the card's names: `small = true` in VRFW.title_cards.add only changes where a click falls.
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/vrfw_title_card/vrfw_title_card_small.g4pkm"
+from = "common/menu/55_information/info01/info01_03/info01_03.g4pkm"
+joints = [
+  { joint = "_info_img_dmy01", translate = [-160.0, 123.0, 0.0], scale = [320.0, 229.0, 1.0] },
+  { joint = "_info_banner_base01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_info_banner_badge01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_info_banner_icon01_pre", scale = [0.0, 0.0, 1.0] },
+  { joint = "_info_banner_ol_pre", scale = [0.0, 0.0, 1.0] },
+  { joint = "_info_banner_ol", scale = [0.0, 0.0, 1.0] },
+  # the word: 280 x 60 across the body's foot, in a picture of 312 x 100 with a margin of 16 and 17 for the same cut
+  { joint = "_info_gtxt_dmy01", translate = [-156.0, -6.0, 0.0], scale = [312.0, 100.0, 1.0] },
+  # the key squares: right body x 150..246, left body x -246..-150, y -48..48
+  { joint = "_info_banner_base01_key_right", copy_of = "_info_banner_base01", texture_slot = "vrfw_title_card_key_right_slot", translate = [150.0, 58.0, 0.0], scale = [106.0, 116.0, 1.0] },
+  { joint = "_info_banner_base01_key_left", copy_of = "_info_banner_base01", texture_slot = "vrfw_title_card_key_left_slot", translate = [-256.0, 58.0, 0.0], scale = [106.0, 116.0, 1.0] },
+  { joint = "_pos_key_right01", parent = "_pos_base01", translate = [198.0, 0.0, 0.0], scale = [1.4286, 1.4286, 1.0] },
+  { joint = "_text_key_right01", parent = "_pos_key_right01", translate = [-24.0, 24.0, 0.0], scale = [48.0, 48.0, 1.0] },
+  { joint = "_pos_key_left01", parent = "_pos_base01", translate = [-198.0, 0.0, 0.0], scale = [1.4286, 1.4286, 1.0] },
+  { joint = "_text_key_left01", parent = "_pos_key_left01", translate = [-24.0, 24.0, 0.0], scale = [48.0, 48.0, 1.0] },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_title_card_small"
+from = "info01_03_title_banner_list_item"
+priority = 199
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/55_information/info01/info01_03/info01_03.g4pkm" }, values = { 1 = "common/menu/55_information/info01/vrfw_title_card/vrfw_title_card_small.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/info01_03/info01_03.g4tx"] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/vrfw_title_card/vrfw_title_card.g4tx"] },
+    { block = "MenuTextSetting", parameter = "_text_key_right01", values = [965926135] },
+    { block = "MenuTextSetting", parameter = "_text_key_left01", values = [965926135] },
+]
+
+# ---- a mouse click ------------------------------------------------------------------------------------------------------
+# The layers where the game takes X (its CMD_FUNC4 rows) ask 135_title_cards.lua whether the click fell on a card; the
+# title's own input switch keeps them off while another screen is over the title.
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+add_commands = [
+    { layer = "title00_07_item_button_upper", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title00_07_item_button_lower", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_21_dlc_buy_btn", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_21_sw2_upgrade_pass_btn", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_10_my_team_banner", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_11_avatar_banner", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_07_victory_counter", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+    { layer = "title02_23_dlc_logo_simple", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "vrfw_title_card_click" },
+]

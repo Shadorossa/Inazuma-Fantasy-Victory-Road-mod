@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Summer_Salt"
 tags = ["trickster"]
-
-[edit.model]
 colours = { hair = "#6BAA8B", face = "#F1B67B", iris = "#C6A825", skin = "#F1B67A" }
-
-[edit.param]
 stats = { kick = 207, control = 224, technique = 293, pressure = 247, physical = 157, intelligence = 205, agility = 143, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 15,
-  "VR.Technique.Hoopsie_Daisy" = 26,
-  "VR.Technique.Blast_Mine" = 34,
-  "VR.Technique.Mermaid_Smash" = 46,
-}
+[techniques]
+"VR.Technique.Bewildered" = 15
+"VR.Technique.Hoopsie_Daisy" = 26
+"VR.Technique.Blast_Mine" = 34
+"VR.Technique.Mermaid_Smash" = 46
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

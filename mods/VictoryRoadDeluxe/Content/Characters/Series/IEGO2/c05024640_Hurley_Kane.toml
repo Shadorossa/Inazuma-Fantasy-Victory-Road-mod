@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hurley_Kane@GO2"
 tags = ["speedster", "veteran"]
-
-[edit.base]
-birthday = { month = 7, day = 3 }
-
-[edit.model]
-colours = { hair = "#DC9C90", face = "#BE8E68", iris = "#000000", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#DC9C90", face = "#BE8E68", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 270, control = 194, technique = 176, pressure = 261, physical = 235, intelligence = 300, agility = 170, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tsunami_Boost" = { level = 1, grade = 1 },
-  "VR.Technique.The_Typhoon" = 1,
-  "VR.Technique.Whirlpool" = 26,
-  "VR.Technique.Whale_Guard" = 28,
-}
+[base]
+birthday = { month = 7, day = 3 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Tsunami_Boost" = { level = 1, grade = 1 }
+"VR.Technique.The_Typhoon" = 1
+"VR.Technique.Whirlpool" = 26
+"VR.Technique.Whale_Guard" = 28
+
+[passive]
 name = {
   en = "Tidal Wave",
   es = "Ola de marea",

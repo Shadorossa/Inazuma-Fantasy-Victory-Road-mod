@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_21"
 template = "VR.Character.Stan_Proud"
@@ -22,7 +17,7 @@ in_go2 = 0
 in_victory_road = 1
 
 [add.model]
-colours = { hair = "#3D292A", face = "#BE8E68", iris = "", skin = "#BE8E68", zones = { face = "c07190110_face.png", hair = "c07190110_hair.png" } }
+colours = { hair = "#3D292A", face = "#BE8E68", skin = "#BE8E68", zones = { face = "c07190110_face.png", hair = "c07190110_hair.png" } }
 
 [add.param]
 id = "unused_faces_face_21_card"
@@ -39,12 +34,7 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_21"
 text = {
-  en = "Bram Reefe",
-  es = "Bram Reefe",
-  fr = "Bram Reefe",
-  de = "Bram Reefe",
-  it = "Bram Reefe",
-  pt = "Bram Reefe",
+  all = "Bram Reefe",
   ja = "[磯辺/いそべ] [岩男/いわお]",
   zh_hans = "矶边 岩男",
   zh_hant = "磯邊 岩男",
@@ -53,12 +43,7 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_21_short"
 text = {
-  en = "Bram",
-  es = "Bram",
-  fr = "Bram",
-  de = "Bram",
-  it = "Bram",
-  pt = "Bram",
+  all = "Bram",
   ja = "[磯辺/いそべ]",
   zh_hans = "矶边",
   zh_hant = "磯邊",
@@ -67,20 +52,13 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_21_upper"
 text = {
-  en = "BRAM",
-  es = "BRAM",
-  fr = "BRAM",
-  de = "BRAM",
-  it = "BRAM",
-  pt = "BRAM",
+  all = "BRAM",
   ja = "ISOBE",
-  zh_hans = "ISOBE",
-  zh_hant = "ISOBE",
+  zh = "ISOBE",
 }
 
 # Bram Reefe: own stats and own passive Reef Wall (owner 2026-12-03): 2nd half: his block power +6 %
 # cards.stats: own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 agility, -8 technique)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_21"
 tags = ["wall", "beast"]

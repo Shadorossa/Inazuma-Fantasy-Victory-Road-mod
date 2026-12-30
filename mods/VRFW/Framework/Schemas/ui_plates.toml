@@ -2,12 +2,18 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Menu.UiPlate type, schema 1 (Features/MenuEngine/Menus/ui_plates.toml): fields read from the shipped file. `vrfw check` validates it and the ModManager draws its form from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.UiPlate"
 version = 1
 
 [add.entry.HeaderRow]
-doc = "Layout of the shared header row (Lua: VRFW.ui_plates.header_row): screen px at 1080p unless noted."
+label = {
+  en = "Header row",
+  es = "Fila de cabecera",
+}
+doc = {
+  en = "Layout of the shared header row (Lua: VRFW.ui_plates.header_row): screen px at 1080p unless noted.",
+  es = "las medidas de la fila de cabecera común",
+}
 entry_table = "header_row"
 single = true
 res = { type = "strings", doc = "extra atlases the row swaps sprites from; a menu showing the row lists them in its res" }
@@ -20,7 +26,10 @@ arch_box = { type = "table", doc = "archetype glyph box", fields = { box = { typ
 variants = { type = "table", doc = "per-screen placements `[header_row.variants.<name>]`: scale s and top-left x, y" }
 
 [add.entry.MovePlate]
-doc = "Element-coloured special-move plate (Lua: VRFW.ui_plates.move_plate): quad offsets from the plate centre, px at scale 1."
+doc = {
+  en = "Element-coloured special-move plate (Lua: VRFW.ui_plates.move_plate): quad offsets from the plate centre, px at scale 1.",
+  es = "las medidas de la placa de una técnica con el color de su elemento",
+}
 entry_table = "move_plate"
 single = true
 res = { type = "strings", doc = "atlases a menu res must contain for the row fill" }

@@ -381,6 +381,30 @@ function M.build_teams(doc, card, slot)
   return out
 end
 
+--- Advanced: Gives team slot appearance `a` ({ record, build }) of card `card` build text `text` (`match`), a build an
+--- earlier version kept in its record: an empty set only that team slot plays takes it, a team slot with no set or with
+--- an empty set other team slots play too gets a new set, and a team slot that plays a build with content keeps it (the
+--- text becomes a set of the card no team plays, unless one holds it already). Answers "worn", "kept", or nil when
+--- every set slot of the card is taken.
+function M.adopt_build(doc, card, a, text, match, first)
+  local b = a.build ~= nil and M.build_of(doc, card, a.build, first) or nil
+  local library = doc.builds[card] or {}
+  if b ~= nil and (b.kind ~= M.SET or b.text ~= "") then
+    if M.library_add(library, text, match, first) == nil then return nil end
+    doc.builds[card] = library
+    return "kept"
+  end
+  if b ~= nil and #M.build_teams(doc, card, a.build) == 1 then
+    M.library_set_at(library, a.build, text, match, first)
+    return "worn"
+  end
+  local at = M.library_new_set(library, text, match, first)
+  if at == nil then return nil end
+  doc.builds[card] = library
+  a.build = at
+  return "worn"
+end
+
 --- Advanced: The sets of card `card` by slot: { { slot, kind, name, made, text } }.
 function M.set_list(doc, card, first)
   local out = {}

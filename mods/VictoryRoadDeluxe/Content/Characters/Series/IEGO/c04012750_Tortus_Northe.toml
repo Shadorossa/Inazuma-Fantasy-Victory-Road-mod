@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tortus_Northe"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#5D585A", face = "#BA8D6C", iris = "#70AB78", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#5D585A", face = "#BA8D6C", iris = "#70AB78", zones = { hair = "c04012750_hair.png" } }
 stats = { kick = 297, control = 200, technique = 296, pressure = 217, physical = 185, intelligence = 213, agility = 189, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 4,
-  "VR.Technique.Spatial_Portal" = 51,
-  "VR.Technique.Electric_Impedance" = 53,
-  "VR.Technique.Black_Ash" = 72,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 4
+"VR.Technique.Spatial_Portal" = 51
+"VR.Technique.Electric_Impedance" = 53
+"VR.Technique.Black_Ash" = 72
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

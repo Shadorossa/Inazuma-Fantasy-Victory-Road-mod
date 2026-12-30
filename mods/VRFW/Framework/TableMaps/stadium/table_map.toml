@@ -13,6 +13,8 @@ name = { text = "map_text", text_id = "map_name_{map}", text_field = "noun" }
 picture = { type = "string", check = "key", default = "img_room_{map}" }
 order = { type = "int" }
 unlock_item = { type = "id" }
+# the season of the stadium: no cell of the row, read by VRFW.stadiums.series
+series = { type = "string" }
 [VRFW.Framework.TableMapMap.refs]
 unlock_item = "item"
 [VRFW.Framework.TableMapMap.derive]

@@ -150,6 +150,67 @@ function M.party()
   return Memory.is_pointer(party) and party or nil
 end
 
+-- The entries of the field party: address, count, bytes of one; nil when unreadable.
+local function field_entries()
+  local L, missing = VRFW.game.fields({ list = "Party.FieldParty", count = "Party.FieldPartyCount", size = "Party.FieldPartyMember" })
+  if L == nil then
+    VRFW.warn("party_squads: the game profile has no " .. tostring(missing))
+    return nil
+  end
+  local party = M.party()
+  local list = party and Memory.read_pointer(party + L.list)
+  if not Memory.is_pointer(list) then
+    return nil
+  end
+  return list, L.count, L.size
+end
+
+--- Advanced: The handles of the players who walk the field (the story party), the leader's place first; nil when unreadable.
+function M.field_party()
+  local list, count, size = field_entries()
+  local handles = list and Memory.read_array("u32", list, count, size)
+  if type(handles) ~= "table" then
+    return nil
+  end
+  local out = {}
+  for k = 1, count do
+    if (handles[k] or 0) ~= 0 then out[#out + 1] = handles[k] end
+  end
+  return out
+end
+
+--- Advanced: Makes `handles` the players who walk the field, the first one their leader; true, or false when not written.
+function M.set_field_party(handles)
+  local list, count, size = field_entries()
+  local root, at = VRFW.game.global(GAME_ROOT), VRFW.game.field("Game.RootPlayData")
+  local leader = VRFW.game.field("PlayData.FieldLeader")
+  local play = Memory.is_pointer(root) and at and Memory.read_pointer(root + at)
+  if list == nil or leader == nil or not Memory.is_pointer(play) or #handles < 1 or #handles > count then
+    return false
+  end
+  local ok = true
+  for k = 0, count - 1 do
+    local entry = list + k * size
+    if handles[k + 1] ~= nil then
+      ok = Memory.write("u32", entry, handles[k + 1]) and ok
+    else
+      ok = Memory.write_bytes(entry, string.rep("\0", size)) and ok
+    end
+  end
+  return Memory.write("u8", play + leader, 0) and ok
+end
+
+--- Advanced: The address of the field team, the stored team the game fills the field party from at every field build;
+--- nil when unreadable.
+function M.field_team()
+  local at, missing = VRFW.game.fields({ set = "Party.FieldTeamSet", kind = "Party.FieldTeam" })
+  if at == nil then
+    VRFW.warn("party_squads: the game profile has no " .. tostring(missing))
+    return nil
+  end
+  return M.stored_team(at.set, at.kind)
+end
+
 --- Advanced: The member handles of every team of every stored squad of `party` (the party block when nil), each once.
 function M.every_member(party)
   party = party or M.party()
@@ -172,7 +233,7 @@ function M.every_member(party)
   return out
 end
 
--- The position bytes the game's member count groups (count 0xDA8B30): coach, managers, bench; anything else is pitch.
+-- The position bytes the game's member count groups (count 0xDA5690): coach, managers, bench; anything else is pitch.
 local POSITION = { COACH = 0x13, SUPPORT_FIRST = 0x10, SUPPORT_LAST = 0x12, BENCH_FIRST = 0x14, BENCH_LAST = 0x1C }
 --- Advanced: The place groups of the member counters after the total (TeamInfo.Counters + group).
 M.PLACE_GROUP = { PITCH = 1, COACH = 2, SUPPORT = 3, BENCH = 4 }
@@ -186,7 +247,7 @@ function M.place_group(pos)
 end
 
 -- Writes the member counters of the team at `team` (`memberNum`, then the four place groups) from its member places,
--- as the game's own count 0xDA8B30 does and Party.Load does for every team after a load: true; false, why.
+-- as the game's own count 0xDA5690 does and Party.Load does for every team after a load: true; false, why.
 local function count_members(L, team)
   local counts = { [0] = 0, 0, 0, 0, 0 }
   for m = 0, L.member_count - 1 do
@@ -222,6 +283,30 @@ function M.recount(team_address)
     return true
   end
   return false, tostring(e)
+end
+
+--- Advanced: Empties the places of the team at `team_address` whose member `gone(handle)` answers true for, and recounts
+--- it: how many left; nil, why. The place keeps its number and position.
+function M.take_out(team_address, gone)
+  local L, why = M.layout()
+  if L == nil then
+    return nil, why
+  end
+  local left = 0
+  for m = 0, L.member_count - 1 do
+    local at = team_address + L.members + m * L.member_size + L.member_handle
+    local handle = Memory.read("u32", at)
+    if handle == nil then return nil, "member place " .. m .. " not readable" end
+    if handle ~= 0 and gone(handle) then
+      if not Memory.write("u32", at, 0) then return nil, "member place " .. m .. " not written" end
+      left = left + 1
+    end
+  end
+  if left > 0 then
+    local ok, e = M.recount(team_address)
+    if not ok then return nil, e end
+  end
+  return left
 end
 
 --- Advanced: Sets the organized flag of `member` in dock `dock`: true; false, why.

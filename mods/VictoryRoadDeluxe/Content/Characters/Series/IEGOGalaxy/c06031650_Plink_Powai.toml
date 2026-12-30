@@ -1,21 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Plink_Powai"
 tags = ["speedster", "acrobat"]
+colours = { hair = "#3676A2", face = "#B7DCE5", iris = "#9B6194", zones = { hair = "c06031650_hair.png" } }
 
-[edit.model]
-colours = { hair = "#3676A2", face = "#B7DCE5", iris = "#9B6194", skin = "#B7DCE5" }
+[techniques]
+"VR.Technique.Hydro_Flow" = 1
+"VR.Technique.Waterfall" = 11
+"VR.Technique.Tornado_Tunnel" = 38
+"VR.Technique.Jackknife" = 55
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hydro_Flow" = 1,
-  "VR.Technique.Waterfall" = 11,
-  "VR.Technique.Tornado_Tunnel" = 38,
-  "VR.Technique.Jackknife" = 55,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Crosscurrent",
   es = "Corriente cruzada",
@@ -29,8 +23,8 @@ name = {
 }
 effects = { dribble_power = "+3%", on = { event = "VR.Event.Sprint", by = "teammate" }, stack = { max = 3, seconds = 20 } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 173, control = 227, technique = 282, pressure = 211, physical = 186, intelligence = 224, agility = 205, stamina = 177 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 177 }

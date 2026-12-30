@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Linden_Haregrove"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#6E543D", face = "#F9C99A", iris = "#000000", skin = "#F9C99A" }
-
-[edit.param]
+colours = { hair = "#6E543D", face = "#F9C99A", iris = "#000000", zones = { hair = "c04015230_hair.png" } }
 stats = { kick = 173, control = 198, technique = 217, pressure = 250, physical = 207, intelligence = 286, agility = 197, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Low_Scythe_Slice" = 26,
-  "VR.Technique.Killer_Slide" = 30,
-  "VR.Technique.Tesla_Coil" = 47,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Low_Scythe_Slice" = 26
+"VR.Technique.Killer_Slide" = 30
+"VR.Technique.Tesla_Coil" = 47
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

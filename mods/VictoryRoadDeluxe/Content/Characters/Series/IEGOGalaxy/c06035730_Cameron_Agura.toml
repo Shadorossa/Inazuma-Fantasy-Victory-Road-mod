@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cameron_Agura"
 tags = ["striker", "cannon"]
-
-[edit.model]
 colours = { hair = "#C4BDCD", face = "#C4BDCD", iris = "#2F579A", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 235, control = 239, technique = 257, pressure = 155, physical = 211, intelligence = 171, agility = 184, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fractal_Repeller" = 5,
-  "VR.Technique.Samba_Strike" = 20,
-  "VR.Technique.No_Escape" = 30,
-  "VR.Technique.Splitting_Hares" = 51,
-}
+[techniques]
+"VR.Technique.Fractal_Repeller" = 5
+"VR.Technique.Samba_Strike" = 20
+"VR.Technique.No_Escape" = 30
+"VR.Technique.Splitting_Hares" = 51
 
-[edit.passive]
-name = {
-  en = "Mountain Strike",
-  es = "Remate de la montaña",
-  fr = "Frappe de la montagne",
-  de = "Bergschuss",
-  it = "Tiro della montagna",
-  pt = "Chute da montanha",
-  ja = "山のシュート",
-  zh_hans = "山之射门",
-  zh_hant = "山之射門",
-}
+[passive]
+name = "Mountain_Strike"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

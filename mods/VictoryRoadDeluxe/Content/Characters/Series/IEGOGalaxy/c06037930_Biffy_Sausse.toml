@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Biffy_Sausse"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#A9322C", face = "#ECB990", iris = "#92631F", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#A9322C", face = "#ECB990", iris = "#92631F" }
 growth_pattern = "specialist"
 stats = { kick = 203, control = 169, technique = 196, pressure = 231, physical = 274, intelligence = 232, agility = 208, stamina = 167 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 1,
-  "VR.Technique.Floral_Fiesta" = 25,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-  "VR.Technique.Oglitteration" = 60,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 1
+"VR.Technique.Floral_Fiesta" = 25
+"VR.Technique.Wall_Of_Atlantis" = 38
+"VR.Technique.Oglitteration" = 60
 
-[edit.passive]
-name = {
-  en = "Mountain Rampart",
-  es = "Muralla de la montaña",
-  fr = "Muraille de la montagne",
-  de = "Bergwall",
-  it = "Muraglia della montagna",
-  pt = "Muralha da montanha",
-  ja = "山の城壁",
-  zh_hans = "山之城墙",
-  zh_hant = "山之城牆",
-}
+[passive]
+name = "Mountain_Rampart"
 effects = { block_power = "+4%", per = "mountain" }

@@ -224,7 +224,7 @@ function VRFW.story_start.on_title()
     return                           -- once per VM; only in title_menu_2 (not the press-start title_menu)
   end
   story_start_ran = true
-  local state, phase, _, live, content = VRFW.host.command(story_start.GET)
+  local state, phase, _, live, content, own = VRFW.host.command(story_start.GET)
   if type(state) ~= "number" then
     return                           -- no save part with the story-complete start
   end
@@ -255,16 +255,17 @@ function VRFW.story_start.on_title()
   end
   local target = SS_DATA.PHASE[1] * 10000 + SS_DATA.PHASE[2]
   local clear = VRFW.host.command(story_start.GET_BIT, story_start.FLAG_STORY_CLEAR) == true
-  -- The four cases (story_start::title_action), and the top-up of a done slot.
+  -- The four cases (story_start::title_action), and the top-up of a done slot. `own` = a mode's own game: its story is
+  -- never the player's, so a story begun there by mistake is completed too.
   local mode
   if state == 2 then
     if not clear or (tonumber(content) or 0) >= SS_DATA.VERSION then
       return
     end
     mode = "topup"
-  elseif not clear and phase == 0 then
+  elseif not clear and (phase == 0 or own == true) then
     mode = "apply"
-  elseif clear and phase == 0 then
+  elseif clear and (phase == 0 or own == true) then
     mode = "repair"
   elseif clear and phase == target then
     story_start_log("pending on slot", slot, "already applied in memory (phase", tostring(phase), "live", tostring(live),
@@ -294,7 +295,7 @@ function VRFW.story_start.on_title()
     story_start_flags()
     ok = true
   else
-    story_start_log("REPAIR slot", slot, ": story clear set but the saved phase is 0 (live", tostring(live),
+    story_start_log("REPAIR slot", slot, ": story clear set but the saved phase is", tostring(phase), "(live", tostring(live),
                 "): flags and phase, nothing else re-applied")
     story_start_flags()                 -- a slot made with older data gets the flags added since
     local old, new = VRFW.host.command(story_start.PHASE, SS_DATA.PHASE[1], SS_DATA.PHASE[2])

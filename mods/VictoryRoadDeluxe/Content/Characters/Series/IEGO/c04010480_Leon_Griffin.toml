@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Leon_Griffin"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#EAD668", face = "#E4A363", iris = "#977D39", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#EAD668", face = "#E4A363", iris = "#977D39" }
 stats = { kick = 190, control = 251, technique = 143, pressure = 248, physical = 147, intelligence = 234, agility = 161, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 14,
-  "VR.Technique.Major_Miner" = 21,
-  "VR.Technique.Tusk_Force" = 48,
-  "VR.Technique.Jurassic_Jaws" = 55,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 14
+"VR.Technique.Major_Miner" = 21
+"VR.Technique.Tusk_Force" = 48
+"VR.Technique.Jurassic_Jaws" = 55
 
-[edit.passive]
-name = {
-  en = "Fire Finisher",
-  es = "Rematador de Fuego",
-  fr = "Finisseur de Feu",
-  de = "Feuer-Vollstrecker",
-  it = "Finalizzatore di Fuoco",
-  pt = "Finalizador de Fogo",
-  ja = "火のストライカー",
-  zh_hans = "火之射手",
-  zh_hant = "火之射手",
-}
+[passive]
+name = "Fire_Finisher"
 effects = { shot_power = "+3%", to = { element = "fire", position = "fw" } }

@@ -1,0 +1,27 @@
+type = "VRFW.Image"
+# The badge of a person of a local multiplayer match (docs/framework/local-multiplayer.md «The labels»), 128 x 128 per
+# picture, all on the same place so the name stands in the middle of the disc: the badge is a dark disc with a white ring
+# and a white tip, which the graft vrfw_local_labels tints to the person's colour; the names J1 to J14 stay white.
+# 220_img is outside the dark theme's folders, so no theme recolours it.
+atlas = "#/menu/220_img/vrfw_local_people/vrfw_local_people.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "vrfw_local_people"
+size = [640, 384]
+sprites = [
+  { id = "vrfw_local_badge", png = "badge.png" },
+  { id = "vrfw_local_name_1", png = "j1.png", x = 128 },
+  { id = "vrfw_local_name_2", png = "j2.png", x = 256 },
+  { id = "vrfw_local_name_3", png = "j3.png", x = 384 },
+  { id = "vrfw_local_name_4", png = "j4.png", x = 512 },
+  { id = "vrfw_local_name_5", png = "j5.png", y = 128 },
+  { id = "vrfw_local_name_6", png = "j6.png", x = 128, y = 128 },
+  { id = "vrfw_local_name_7", png = "j7.png", x = 256, y = 128 },
+  { id = "vrfw_local_name_8", png = "j8.png", x = 384, y = 128 },
+  { id = "vrfw_local_name_9", png = "j9.png", x = 512, y = 128 },
+  { id = "vrfw_local_name_10", png = "j10.png", y = 256 },
+  { id = "vrfw_local_name_11", png = "j11.png", x = 128, y = 256 },
+  { id = "vrfw_local_name_12", png = "j12.png", x = 256, y = 256 },
+  { id = "vrfw_local_name_13", png = "j13.png", x = 384, y = 256 },
+  { id = "vrfw_local_name_14", png = "j14.png", x = 512, y = 256 },
+]

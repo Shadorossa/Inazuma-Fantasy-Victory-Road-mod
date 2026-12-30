@@ -1,21 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bash_Lancer@IE3"
 tags = ["striker", "rebel"]
+colours = { hair = "#BABBBD", face = "#B37640", iris = "#972B33" }
 
-[edit.model]
-colours = { hair = "#BABBBD", face = "#B37640", iris = "#972B33", skin = "#B37640" }
+[techniques]
+"VR.Technique.Doom_Break" = 1
+"VR.Technique.Doom_Spear" = 1
+"VR.Technique.Entropic_Arrows" = 50
+"VR.Technique.Field_Of_Force" = 63
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Doom_Break" = 1,
-  "VR.Technique.Doom_Spear" = 1,
-  "VR.Technique.Entropic_Arrows" = 50,
-  "VR.Technique.Field_Of_Force" = 63,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Breaking Lance",
   es = "Lanza rompedora",
@@ -29,8 +23,8 @@ name = {
 }
 effects = { shot_power = "+5%", on = { event = "VR.Event.Goal", by = "team_ogre", self = true }, stack = { max = 3, per = "half" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 370, control = 239, technique = 257, pressure = 198, physical = 180, intelligence = 211, agility = 171, stamina = 220 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 220 }

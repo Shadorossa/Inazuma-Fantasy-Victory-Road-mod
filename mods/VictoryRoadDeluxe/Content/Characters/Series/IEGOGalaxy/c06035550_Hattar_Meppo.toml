@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hattar_Meppo"
 tags = ["brain", "veteran"]
-
-[edit.model]
 colours = { hair = "#EAC5B3", face = "#EAC5B3", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 247, control = 248, technique = 244, pressure = 127, physical = 186, intelligence = 173, agility = 213, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 1,
-  "VR.Technique.The_Ikaros" = 38,
-  "VR.Technique.Silk_Road" = 39,
-  "VR.Technique.Fireball_Storm" = 45,
-}
+[techniques]
+"VR.Technique.Card_Shark" = 1
+"VR.Technique.The_Ikaros" = 38
+"VR.Technique.Silk_Road" = 39
+"VR.Technique.Fireball_Storm" = 45
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

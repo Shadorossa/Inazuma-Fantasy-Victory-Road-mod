@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # MF/FW · forest
-[[edit]]
-id = "VR.Character.Erik_Eagle@Ares"
 tags = ["acrobat", "brain"]
-
-[edit.base]
-birthday = { month = 1, day = 1 }
-
-[edit.model]
-colours = { hair = "#5E4234", face = "#F5C595", iris = "#27242F", skin = "#F5C595" }
-
-[edit.param]
+colours = { hair = "#5E4234", face = "#F5C595", iris = "#27242F" }
 growth_pattern = "specialist"
 stats = { kick = 293, control = 257, technique = 250, pressure = 207, physical = 153, intelligence = 254, agility = 171, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spinning_Shot" = 13,
-  "VR.Technique.Spiral_Shot" = 30,
-  "VR.Technique.The_Phoenix" = 38,
-  "VR.Technique.Pegasus_Shot" = 38,
-}
+[base]
+birthday = { month = 1, day = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Spinning_Shot" = 13
+"VR.Technique.Spiral_Shot" = 30
+"VR.Technique.The_Phoenix" = 38
+"VR.Technique.Pegasus_Shot" = 38
+
+[passive]
 name = {
   en = "Eagle's Flight",
   es = "Vuelo del águila",

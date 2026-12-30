@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Burt_Zerka"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#8D202F", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#8D202F", face = "#FFC988", iris = "#000000", zones = { face = "c04014800_face.png", hair = "c04014800_hair.png" } }
 stats = { kick = 275, control = 215, technique = 184, pressure = 142, physical = 220, intelligence = 127, agility = 251, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heel_Kick" = 5,
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Gigaton_Head" = 48,
-  "VR.Technique.Meteor_Blade" = 58,
-}
+[techniques]
+"VR.Technique.Heel_Kick" = 5
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Gigaton_Head" = 48
+"VR.Technique.Meteor_Blade" = 58
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

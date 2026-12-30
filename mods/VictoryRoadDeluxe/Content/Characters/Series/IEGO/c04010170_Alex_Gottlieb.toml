@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alex_Gottlieb"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#B3471A", face = "#E4A363", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#B3471A", face = "#E4A363" }
 stats = { kick = 142, control = 262, technique = 247, pressure = 262, physical = 135, intelligence = 266, agility = 140, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burning_Bomb" = 12,
-  "VR.Technique.Bungee_Ball_Burst" = 21,
-  "VR.Technique.Samba_Strike" = 41,
-  "VR.Technique.Holograb" = 42,
-}
+[techniques]
+"VR.Technique.Burning_Bomb" = 12
+"VR.Technique.Bungee_Ball_Burst" = 21
+"VR.Technique.Samba_Strike" = 41
+"VR.Technique.Holograb" = 42
 
-[edit.passive]
-name = {
-  en = "Command of the Air",
-  es = "Dominio del viento",
-  fr = "Maîtrise des airs",
-  de = "Lufthoheit",
-  it = "Dominio aereo",
-  pt = "Domínio do vento",
-  ja = "空中の支配",
-  zh_hans = "制空",
-  zh_hant = "制空",
-}
+[passive]
+name = "Command_Of_The_Air"
 effects = { shot_power = "+4%", per = "wind" }

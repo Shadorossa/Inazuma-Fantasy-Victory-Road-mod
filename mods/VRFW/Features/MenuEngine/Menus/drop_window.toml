@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+
+# The game's «Drop Rate» window (vs_route_town_drop_rate_list_menu) opened over any menu (docs/framework/drop-window.md).
+# In the Chronicle the menu under it takes Back; anywhere else the window needs its own. L1 / R1 stand on the layer of the
+# tabs, beside their own rows. The keys do nothing in a window the Chronicle opened
+# (../../Chronicle/Patches/vs_route_town_drop_rate_list_menu/100_match_classes.lua).
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_drop_rate_list_menu"
+add_commands = [
+  { layer = "town02_02c_list_bg", input = "CMD_BACK", command = "CMD_FUNCTION", arg = "VRFW.DropWindow.Back" },
+  { layer = "town02_02c_list_bg", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_FUNCTION", arg = "VRFW.DropWindow.Back" },
+  { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VRFW.DropWindow.PrevClass" },
+  { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VRFW.DropWindow.NextClass" },
+]

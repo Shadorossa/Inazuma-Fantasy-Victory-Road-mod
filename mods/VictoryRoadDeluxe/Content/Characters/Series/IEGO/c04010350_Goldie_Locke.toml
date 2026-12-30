@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Goldie_Locke"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#C79739", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#C79739", face = "#F8C89A", iris = "#C79739", zones = { hair = "c04010350_hair.png" } }
 stats = { kick = 225, control = 250, technique = 217, pressure = 182, physical = 201, intelligence = 180, agility = 173, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ribbon_Shower" = 19,
-  "VR.Technique.Boomerang_Bluff" = 22,
-  "VR.Technique.Mole_Fake" = 35,
-  "VR.Technique.The_Typhoon" = 40,
-}
+[techniques]
+"VR.Technique.Ribbon_Shower" = 19
+"VR.Technique.Boomerang_Bluff" = 22
+"VR.Technique.Mole_Fake" = 35
+"VR.Technique.The_Typhoon" = 40
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

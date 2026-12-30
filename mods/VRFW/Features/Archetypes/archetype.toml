@@ -259,37 +259,26 @@ key = ["slot"]
 
 # Archetype data for the menus and the match HUD (Lua patches under Features/Archetypes/include/).
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_TEAM"
-handler = "Archetype.CmdTeam"
+[commands]
+prefix = "CMND_VRFW_ARCHETYPE_"
+handlers = "Archetype"
+list = [
+  { name = "TEAM", handler = "CmdTeam" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_MATCH"
-handler = "Archetype.CmdMatch"
+  { name = "MATCH", handler = "CmdMatch" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_TEAM_LIST"
-handler = "Archetype.CmdTeamList"
+  { name = "TEAM_LIST", handler = "CmdTeamList" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_TEAM_POINTS"
-handler = "Archetype.CmdTeamPoints"
+  { name = "TEAM_POINTS", handler = "CmdTeamPoints" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_MATCH_LIST"
-handler = "Archetype.CmdMatchList"
+  { name = "MATCH_LIST", handler = "CmdMatchList" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_INFO"
-handler = "Archetype.CmdInfo"
+  { name = "INFO", handler = "CmdInfo" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_LIST"
-handler = "Archetype.CmdList"
+  { name = "LIST", handler = "CmdList" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_ARCHETYPE_MOST"
-handler = "Archetype.CmdMost"
+  { name = "MOST", handler = "CmdMost" },
+]
 
 [[VRFW.State]]
 key = "VRFW.archetype.team0"

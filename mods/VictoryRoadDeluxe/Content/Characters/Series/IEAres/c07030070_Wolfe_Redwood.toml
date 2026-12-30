@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wolfe_Redwood"
 tags = ["acrobat", "speedster"]
-
-[edit.base]
-birthday = { month = 7, day = 4 }
-
-[edit.model]
-colours = { hair = "#B8AB9A", face = "#9F7D73", iris = "#067EFF", skin = "#9F7D73" }
-
-[edit.param]
+colours = { hair = "#B8AB9A", face = "#9F7D73", iris = "#067EFF", zones = { hair = "c07030070_hair.png" } }
 stats = { kick = 238, control = 248, technique = 274, pressure = 198, physical = 192, intelligence = 242, agility = 186, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dance_On_Air" = 13,
-  "VR.Technique.Dash_Accelerator" = 20,
-  "VR.Technique.Circus_Block" = 30,
-  "VR.Technique.Ultra_Moon" = 38,
-}
+[base]
+birthday = { month = 7, day = 4 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Dance_On_Air" = 13
+"VR.Technique.Dash_Accelerator" = 20
+"VR.Technique.Circus_Block" = 30
+"VR.Technique.Ultra_Moon" = 38
+
+[passive]
 name = {
   en = "Midair Dance",
   es = "Danza en el aire",

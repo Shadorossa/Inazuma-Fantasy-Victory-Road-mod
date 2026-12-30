@@ -79,61 +79,44 @@ needs = ["VRFW.PassiveSlotId"]
 name = "CMND_VRFW_PASSIVES_OFF"  # () -> true while no player carries a passive here (a mode without passives, a signature-only mode)
 handler = "VRFW.passive_config_service.off"
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_INFO"  # (hdl) -> ok, mode (1 = editable), archetype 1, archetype 2, max slots, inactive count
-handler = "VRFW.passive_config_service.info"
+[commands]
+prefix = "CMND_VRFW_PASSIVE_CONFIG_"
+handlers = "VRFW.passive_config_service"
 needs = ["VRFW.PassiveSlotId"]
+list = [
+  # (hdl) -> ok, mode (1 = editable), archetype 1, archetype 2, max slots, inactive count
+  "INFO",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_SLOT"  # (hdl, slot 0-4) -> passive, configured, locked, stored inactive, kind code, lock reason
-handler = "VRFW.passive_config_service.slot"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, slot 0-4) -> passive, configured, locked, stored inactive, kind code, lock reason
+  "SLOT",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_LIST"  # (hdl, slot 0-4, category) -> count, category, current index (-1 = none)
-handler = "VRFW.passive_config_service.list"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, slot 0-4, category) -> count, category, current index (-1 = none)
+  "LIST",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_LIST_ID"  # (index 0-based) -> passive id of the last list
-handler = "VRFW.passive_config_service.list_id"
-needs = ["VRFW.PassiveSlotId"]
+  # (index 0-based) -> passive id of the last list
+  "LIST_ID",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_CATEGORY_NEXT"  # (hdl, slot 0-4, category, direction) -> the next / previous category of the slot
-handler = "VRFW.passive_config_service.category_next"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, slot 0-4, category, direction) -> the next / previous category of the slot
+  "CATEGORY_NEXT",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_SET"  # (hdl, slot 0-4, id; 0 = back to the default) -> ok, code (0 ok, 1-7 refusal)
-handler = "VRFW.passive_config_service.set"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, slot 0-4, id; 0 = back to the default) -> ok, code (0 ok, 1-7 refusal)
+  "SET",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_PLACE"  # (hdl, 5 passive ids) -> the 5 ids re-placed under the player's slot rules (each to a slot of its kind, the rest 0)
-handler = "VRFW.passive_config_service.place"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, 5 passive ids) -> the 5 ids re-placed under the player's slot rules (each to a slot of its kind, the rest 0)
+  "PLACE",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES"  # (hdl, layout "player" / "staff", else his own kind's) -> ok, the 5 stored choices of that layout, whatever his place (0 = default)
-handler = "VRFW.passive_config_service.choices"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, layout "player" / "staff", else his own kind's) -> ok, the 5 stored choices of that layout, whatever his place (0 = default)
+  "CHOICES",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT"  # (hdl, layout as CHOICES, 5 ids; 0 = default) -> ok, changed: the 5 choices of that layout, whatever his place (a team set's passives)
-handler = "VRFW.passive_config_service.choices_put"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl, layout as CHOICES, 5 ids; 0 = default) -> ok, changed: the 5 choices of that layout, whatever his place (a team set's passives)
+  "CHOICES_PUT",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_RESET"  # (hdl) -> true when a configuration was removed
-handler = "VRFW.passive_config_service.reset"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl) -> true when a configuration was removed
+  "RESET",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_SPECIAL"  # (hdl; 0 = the plate's player) -> has a special passive, title key, tile sprite, special slot 0-4 (-1 = none)
-handler = "VRFW.passive_config_service.special"
-needs = ["VRFW.PassiveSlotId"]
+  # (hdl; 0 = the plate's player) -> has a special passive, title key, tile sprite, special slot 0-4 (-1 = none)
+  "SPECIAL",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CONFIG_EFFECT_ICON"  # (effect) -> sprite id (0 = the game's icon)
-handler = "VRFW.passive_config_service.effect_icon"
+  # (effect) -> sprite id (0 = the game's icon)
+  { name = "EFFECT_ICON", needs = [] },
+]

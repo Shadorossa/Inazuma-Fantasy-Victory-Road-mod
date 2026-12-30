@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Barton_Combo"
 tags = ["brain", "veteran"]
-
-[edit.model]
 colours = { hair = "#695262", face = "#FECA88", iris = "#E07C7A", skin = "#FFCA88" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 250, control = 285, technique = 244, pressure = 139, physical = 154, intelligence = 228, agility = 204, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fugue_Wave" = 1,
-  "VR.Technique.Ball_Lightning" = 20,
-  "VR.Technique.Plasma_Cut" = 26,
-  "VR.Technique.Shiny_Feathers" = 62,
-}
+[techniques]
+"VR.Technique.Fugue_Wave" = 1
+"VR.Technique.Ball_Lightning" = 20
+"VR.Technique.Plasma_Cut" = 26
+"VR.Technique.Shiny_Feathers" = 62
 
-[edit.passive]
-name = {
-  en = "Saving Effort",
-  es = "Ahorro de esfuerzo",
-  fr = "Économie d'effort",
-  de = "Kräfte sparen",
-  it = "Risparmio di energie",
-  pt = "Poupança de esforço",
-  ja = "省エネ",
-  zh_hans = "节省体力",
-  zh_hant = "節省體力",
-}
+[passive]
+name = "Saving_Effort"
 effects = { tension_cost = "-3%", to = "team" }

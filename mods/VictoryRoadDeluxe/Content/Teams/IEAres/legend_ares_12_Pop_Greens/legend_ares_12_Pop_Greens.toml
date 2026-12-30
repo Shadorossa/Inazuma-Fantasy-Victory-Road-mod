@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "pop_greens"
@@ -6,26 +5,40 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_07", row = { copy = false, stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx", image_name = "ev_bb_s24g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_07",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s24g001_01.g4tx",
+      image_name = "ev_bb_s24g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ARES_12"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "legend_ares_12_kit"
+kit = "VR.Kit.Green_Hill_Away"
 emblem = "VR.Crest.Toad"
-tactics = ["VR.Technique.Sideline_Spears", "VR.Technique.Amazon_Wave", "VR.Technique.Caucus_Race"]
-skills = []
+tactics = [
+  "VR.Technique.Sideline_Spears",
+  "VR.Technique.Amazon_Wave",
+  "VR.Technique.Caucus_Race",
+]
 stadium = "VR.Stadium.Fierce_Football_Frontier_Stadium"
 captain = "VR.Character.Pacey_Hawker"
 members = [
   { card = "VR.Character.Pacey_Hawker", techniques = { "VR.Technique.God_Hand_Forest" = { level = 1, grade = 2 }, "VR.Technique.Fireball_Knuckle" = { level = 1, grade = 2 }, "VR.Technique.Mistral" = { level = 1, grade = 4 }, "VR.Technique.Close_Counter" = { level = 1, grade = 1 }, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.John_Bloom@Ares", slot = 3, number = 2, techniques = { "VR.Technique.Killer_Slide" = { level = 1, grade = 2 }, "VR.Technique.Wrath_Shot" = { level = 1, grade = 1 }, "VR.Technique.Freeze_Shot" = { level = 1, grade = 1 }, "VR.Technique.Foul_Offence_3" = { level = 1, grade = 1 }, "VR.Awakening.Instant_Burst" = 1 } },
-  { card = "VR.Character.Jack_Wallside@Ares", slot = 1, number = 3, techniques = { "VR.Technique.The_Wall" = { level = 1, grade = 2 }, "VR.Technique.Super_Armadillo" = { level = 1, grade = 1 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Jack_Wallside@Ares", slot = 1, number = 3, techniques = { "VictoryRoadDeluxe.Technique.The_Wall_Ares" = { level = 1, grade = 2 }, "VR.Technique.Super_Armadillo" = { level = 1, grade = 1 }, "VR.Technique.Mole_Fake" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Grant_Icewater", number = 4, techniques = { "VR.Technique.Gravitation" = { level = 1, grade = 2 }, "VR.Technique.Warp_Drive" = { level = 1, grade = 2 }, "VR.Technique.Southern_Cross" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = { level = 1, grade = 1 }, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Apollo_Light@Ares", slot = 4, techniques = { "VR.Technique.Divine_Stamp" = { level = 1, grade = 3 }, "VR.Technique.Quick_Draw" = { level = 1, grade = 2 }, "VR.Technique.Magic" = { level = 1, grade = 1 }, "VR.Technique.Dash_Storm" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Aren_Yarrow", slot = 6, number = 6, techniques = { "VR.Technique.Quick_Draw" = { level = 1, grade = 2 }, "VR.Technique.Dash_Accelerator" = { level = 1, grade = 3 }, "VR.Technique.About_Face" = { level = 1, grade = 3 }, "VR.Technique.Whirlwind_Twister" = { level = 1, grade = 1 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Corin_Cainver", slot = 5, number = 7, techniques = { "VR.Technique.Grenade_Shot" = { level = 1, grade = 1 }, "VR.Technique.Wind_Gods_Dance" = { level = 1, grade = 2 }, "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Fire_Rooster" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.York_Nashmith@Ares", slot = 7, techniques = { "VR.Technique.Monkey_Turn" = { level = 1, grade = 3 }, "VR.Technique.Back_Tornado" = { level = 1, grade = 4 }, "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Revolution_V" = { level = 1, grade = 1 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Everest_Brightwell", slot = 9, number = 9, techniques = { "VR.Technique.Kangaroo_Kick" = { level = 1, grade = 2 }, "VR.Technique.Dirt_Ball" = { level = 1, grade = 2 }, "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Land_Dragon" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
-  { card = "VR.Character.Jordan_Greenway@Ares", slot = 8, number = 10, techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 4 }, "VR.Technique.Warp_Drive" = { level = 1, grade = 2 }, "VR.Technique.Cosmic_Blast" = { level = 1, grade = 2 }, "VR.Technique.Lightning_Bolt" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
+  { card = "VR.Character.Jordan_Greenway@Ares", slot = 8, number = 10, techniques = { "VictoryRoadDeluxe.Technique.Astro_Break_Ares" = { level = 1, grade = 4 }, "VR.Technique.Warp_Drive" = { level = 1, grade = 2 }, "VR.Technique.Cosmic_Blast" = { level = 1, grade = 2 }, "VR.Technique.Lightning_Bolt" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Sylvar_Verdis", slot = 10, techniques = { "VR.Technique.Cross_Drive" = { level = 1, grade = 3 }, "VR.Technique.Matador_Feint" = { level = 1, grade = 2 }, "VR.Technique.Spinning_Shot" = { level = 1, grade = 2 }, "VR.Technique.Diabolical_Cut" = { level = 1, grade = 3 }, "VR.Awakening.Burning_Overdrive" = 1 } },
 ]

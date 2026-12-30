@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Moos_Akka"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#865E98", face = "#FFC988", iris = "", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#865E98", face = "#FFC988" }
 growth_pattern = "specialist"
 stats = { kick = 134, control = 236, technique = 235, pressure = 224, physical = 207, intelligence = 225, agility = 215, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 17,
-  "VR.Technique.Warhead" = 25,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Double_Touch" = 46,
-}
+[techniques]
+"VR.Technique.Bewildered" = 17
+"VR.Technique.Warhead" = 25
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Double_Touch" = 46
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

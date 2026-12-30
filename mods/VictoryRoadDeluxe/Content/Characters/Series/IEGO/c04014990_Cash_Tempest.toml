@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cash_Tempest"
 tags = ["trickster", "speedster"]
-
-[edit.model]
-colours = { hair = "#E7EFF1", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#E7EFF1", face = "#FFC988", iris = "#000000", zones = { hair = "c04014990_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 171, control = 255, technique = 255, pressure = 189, physical = 177, intelligence = 209, agility = 170, stamina = 167 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Zigzag_Spark" = 14,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Electric_Impedance" = 29,
-  "VR.Technique.Illusory_Ball" = 51,
-}
+[techniques]
+"VR.Technique.Zigzag_Spark" = 14
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Electric_Impedance" = 29
+"VR.Technique.Illusory_Ball" = 51
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

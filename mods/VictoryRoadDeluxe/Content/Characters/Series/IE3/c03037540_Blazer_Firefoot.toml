@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Blazer_Firefoot"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#C31D0C", face = "#C9956B", iris = "#0FBDE8", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#C31D0C", face = "#C9956B", iris = "#0FBDE8", zones = { face = "c03037540_face.png", hair = "c03037540_hair.png" } }
 stats = { kick = 236, control = 196, technique = 189, pressure = 261, physical = 169, intelligence = 239, agility = 266, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flame_Breath" = { level = 12, grade = 1 },
-  "VR.Technique.Nitro_Slap" = 30,
-  "VR.Technique.Beast_Fang" = 38,
-  "VR.Technique.Burnout" = 55,
-}
+[techniques]
+"VR.Technique.Flame_Breath" = { level = 12, grade = 1 }
+"VR.Technique.Nitro_Slap" = 30
+"VR.Technique.Beast_Fang" = 38
+"VR.Technique.Burnout" = 55
 
-[edit.passive]
+[passive]
 name = {
   en = "Duel Strength of Fire",
   es = "Fuerza del duelo del fuego",

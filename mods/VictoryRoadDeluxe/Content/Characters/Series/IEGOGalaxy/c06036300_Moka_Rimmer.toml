@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Moka_Rimmer"
 tags = ["wall", "veteran"]
-
-[edit.model]
 colours = { hair = "#C77454", face = "#8CBBA9", iris = "#000000", skin = "#C77454" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 265, control = 158, technique = 251, pressure = 166, physical = 274, intelligence = 162, agility = 194, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pincer_Pinch" = 4,
-  "VR.Technique.Gusher_Crusher" = 25,
-  "VR.Technique.The_Mountain" = 38,
-  "VR.Technique.Mushroom_Hop" = 53,
-}
+[techniques]
+"VR.Technique.Pincer_Pinch" = 4
+"VR.Technique.Gusher_Crusher" = 25
+"VR.Technique.The_Mountain" = 38
+"VR.Technique.Mushroom_Hop" = 53
 
-[edit.passive]
-name = {
-  en = "Suffocation",
-  es = "Asfixia",
-  fr = "Asphyxie",
-  de = "Erstickung",
-  it = "Asfissia",
-  pt = "Asfixia",
-  ja = "窒息",
-  zh_hans = "窒息逼抢",
-  zh_hant = "窒息逼搶",
-}
+[passive]
+name = "Suffocation"
 effects = { pressure = "+2%", to = "team" }

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "national_team_a"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_02",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_IE2_06"]
-description = 0
 formation = 0x937CAB03
-kit = "legend_ie2_06_kit"
+kit = "VR.Kit.Inazuma_National_Away"
 emblem = "VR.Crest.National_Team_A"
-tactics = ["VR.Technique.Track_Cycling", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Absolute_Barrier"]
-skills = []
+tactics = [
+  "VR.Technique.Track_Cycling",
+  "VR.Technique.Shaolin_Flashstep_Formation",
+  "VR.Technique.Absolute_Barrier",
+]
 stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 captain = "VR.Character.Crane_Kik"
 members = [

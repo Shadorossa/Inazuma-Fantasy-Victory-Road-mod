@@ -1,15 +1,10 @@
 type = "VRFW.Character"
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit]]
-id = "VR.Character.Master_Goverm@Victory_Road_2"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#8D7038", face = "#F8C89A", iris = "#501E03", skin = "#F8C89A" }
+colours = { hair = "#8D7038", face = "#F8C89A", iris = "#501E03" }
 
 # own passive Iron Rule (owner 2026-12-03): in his own half: the rival team's move speed -3 %
-[edit.passive]
+[passive]
 name = {
   en = "Iron Rule",
   es = "Mano de hierro",
@@ -24,6 +19,6 @@ name = {
 effects = { move_speed = "-3%", if = { zone = "own_half" }, to = "rival" }
 caps = ["own_total"]
 
-[edit.cards.market_vr_c11600080_card.param]
+[cards.market_vr_c11600080_card.param]
 id = "market_vr_c11600080_card"
 stats = { kick = 258, control = 197, technique = 217, pressure = 236, physical = 244, intelligence = 293, agility = 180, stamina = 207 }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sally_Honeywell"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#2B2D2C", face = "#F0CFB0", iris = "#CB5E6D", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#89D8AA", face = "#F0CFB0", iris = "#CB5E6D", skin = "#EFCFB0", zones = { hair = "c04013790_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 122, control = 261, technique = 279, pressure = 184, physical = 140, intelligence = 212, agility = 201, stamina = 142 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 12,
-  "VR.Technique.Ribbon_Shower" = 46,
-  "VR.Technique.Illusory_Ball" = 47,
-  "VR.Technique.Jackknife" = 51,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 12
+"VR.Technique.Ribbon_Shower" = 46
+"VR.Technique.Illusory_Ball" = 47
+"VR.Technique.Jackknife" = 51
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

@@ -1,38 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Victoria_Vanguard@GO1"
 tags = ["captain", "veteran"]
-
-[edit.model]
 colours = { hair = "#C86464", face = "#F1B67C", iris = "#58707C", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 236, control = 250, technique = 265, pressure = 238, physical = 165, intelligence = 271, agility = 161, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Tower" = { level = 1, grade = 1 },
-  "VR.Technique.Butterfly_Trance" = 21,
-  "VR.Technique.Aikido" = 34,
-  "VR.Technique.Perfect_Tower" = 69,
-}
+[techniques]
+"VR.Technique.The_Tower" = { level = 1, grade = 1 }
+"VR.Technique.Butterfly_Trance" = 21
+"VR.Technique.Aikido" = 34
+"VR.Technique.Perfect_Tower" = 69
 
-[edit.passive]
-name = {
-  en = "Roar of the Stands",
-  es = "Aliento de grada",
-  fr = "Souffle des tribunes",
-  de = "Atem der Tribüne",
-  it = "Fiato degli spalti",
-  pt = "Fôlego da arquibancada",
-  ja = "スタンドの声援",
-  zh_hans = "看台的助威",
-  zh_hant = "看台的助威",
-}
+[passive]
+name = "Roar_Of_The_Stands"
 effects = { kick = "+2%", if = { third = "last" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Tower"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Tower"

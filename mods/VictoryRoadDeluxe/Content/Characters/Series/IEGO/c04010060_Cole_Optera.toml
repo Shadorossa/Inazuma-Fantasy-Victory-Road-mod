@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cole_Optera"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#7C1A10", face = "#E4A363", iris = "#010101", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#7C1A10", face = "#E4A363", iris = "#010101" }
 growth_pattern = "specialist"
 stats = { kick = 232, control = 246, technique = 216, pressure = 181, physical = 201, intelligence = 178, agility = 169, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burning_Bomb" = 8,
-  "VR.Technique.Gold_Rush" = 19,
-  "VR.Technique.Kangaroo_Kick" = 34,
-  "VR.Technique.Killer_Whale" = 40,
-}
+[techniques]
+"VR.Technique.Burning_Bomb" = 8
+"VR.Technique.Gold_Rush" = 19
+"VR.Technique.Kangaroo_Kick" = 34
+"VR.Technique.Killer_Whale" = 40
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

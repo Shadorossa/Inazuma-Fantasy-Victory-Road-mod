@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gadish_Oldman"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#ECD3D3", face = "#AC8864", iris = "", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#ECD3D3", face = "#AC8864" }
 stats = { kick = 151, control = 231, technique = 185, pressure = 204, physical = 213, intelligence = 243, agility = 167, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Equation" = 7,
-  "VR.Technique.Logicstical_Sync" = 42,
-  "VR.Technique.Katana_Kick" = 43,
-  "VR.Technique.Pterrordactyl_Swoop" = 56,
-}
+[techniques]
+"VR.Technique.Defence_Equation" = 7
+"VR.Technique.Logicstical_Sync" = 42
+"VR.Technique.Katana_Kick" = 43
+"VR.Technique.Pterrordactyl_Swoop" = 56
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

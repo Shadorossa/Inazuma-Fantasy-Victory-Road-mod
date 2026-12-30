@@ -80,20 +80,61 @@ function Recruit.Holders(...)
   return out
 end
 
--- every player of the club, as Holders reads it (the personal avatars too): { handle, param, level, rarity, position
--- (1 GK .. 4 FW, 0 unknown) }; nil = the club is not readable
-function Recruit.Roster()
-  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level" }, { listed = 1 })
+-- every player of the club, as Holders reads it (the personal avatars too): { handle, param, level, rarity, avatar, position
+-- (1 GK .. 4 FW, 0 unknown), listed }; nil = the club is not readable. `whole` = true: every saved player, also those the
+-- bank does not list now (listed = false: the story's players outside the story)
+function Recruit.Roster(whole)
+  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level", "rarity", "kind", "listed" },
+    whole ~= true and { listed = 1 } or nil)
   if not ok or type(columns) ~= "table" then return nil end
   local P = params()
   local out = {}
   for n, handle in ipairs(columns.handle) do
     local h, param = u32(handle), u32(columns.param[n])
-    local okR, record = pcall(VRFW.character.record, h)
     out[#out + 1] = { handle = h, param = param, level = tonumber(columns.level[n]) or 1,
-      rarity = okR and record and record.rarity or 0, position = P[param] and P[param][2] or 0 }
+      rarity = tonumber(columns.rarity[n]) or 0, avatar = columns.kind[n] == VRFW.character.avatar_kind,
+      position = P[param] and P[param][2] or 0, listed = columns.listed[n] == 1 }
   end
   return out
+end
+
+-- Takes the players who are no longer saved out of the field party and out of the field team, which the game copies over
+-- the party at every field build: CMND_REMOVE_CHARA leaves them in both, and the game crashes when it builds the field
+-- with one. With nobody left, the first club player walks. Answers the leader's handle, nil without one.
+function Recruit.MendFieldParty()
+  local party, team, club = VRFW.squads.field_party(), VRFW.squads.field_team(), Recruit.Roster(true)
+  if party == nil or team == nil or club == nil then
+    VRFW.warn("recruit: the field party is not readable: left as it is")
+    return nil
+  end
+  local saved, first = {}, nil
+  for _, player in ipairs(club) do
+    saved[player.handle] = true
+    if first == nil and player.listed and not player.avatar then first = player.handle end
+  end
+  local function gone(handle)
+    local kind = VRFW.character.kind(handle)
+    -- a guest of another kind is not among the saved players
+    return not saved[u32(handle)] and (kind == VRFW.character.bank_kind or kind == VRFW.character.avatar_kind)
+  end
+  local out, why = VRFW.squads.take_out(team, gone)
+  if out == nil then
+    VRFW.warn("recruit: the field team keeps players no longer saved: " .. tostring(why))
+    return nil
+  end
+  if out > 0 then VRFW.log("recruit: field team:", out, "member(s) no longer saved left it") end
+  local left = {}
+  for _, handle in ipairs(party) do
+    if not gone(handle) then left[#left + 1] = handle end
+  end
+  if #left == #party then return left[1] end
+  if #left == 0 then left[1] = first end
+  if #left == 0 or not VRFW.squads.set_field_party(left) then
+    VRFW.warn("recruit: " .. #party .. " field party member(s) no longer saved and nobody could take their place")
+    return nil
+  end
+  VRFW.log("recruit: field party:", #party, "member(s),", #left, "after the ones no longer saved left it")
+  return left[1]
 end
 
 local ATTRIBUTE_SEASON, ATTRIBUTE_NORMAL_BANK = 0x100000, 0x400
@@ -181,9 +222,15 @@ local function bump(key, n)
   VRFW.save.set(key, v + n)
 end
 
-VRFW.on("match:start", function(ev) match = { user = 0, rival = 0 } end)
+VRFW.on("match:start", function(ev)
+  -- a match the player only watches is none of his
+  match = not VRFW.match.watched.on() and { user = 0, rival = 0 } or nil
+end)
 
 VRFW.on("match:goal:user", function(ev)
+  if VRFW.match.watched.on() then
+    return
+  end
   if match then match.user = match.user + 1 end
   bump("stats.goals", 1)
 end)

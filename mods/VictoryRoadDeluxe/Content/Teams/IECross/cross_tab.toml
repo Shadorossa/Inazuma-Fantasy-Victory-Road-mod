@@ -1,5 +1,4 @@
 type = "VRFW.Team"
-read_order = "CrossSeries"
 # The «Inazuma Eleven Cross» tab of «Competir contra bots».
 
 [[VRFW.TeamList]]
@@ -10,12 +9,7 @@ template_game = "evt_cm_cx_shin_zeus"
 level = 200
 format = "11v11"
 label = {
-  en = "Inazuma Eleven Cross",
-  es = "Inazuma Eleven Cross",
-  fr = "Inazuma Eleven Cross",
-  de = "Inazuma Eleven Cross",
-  it = "Inazuma Eleven Cross",
-  pt = "Inazuma Eleven Cross",
+  all = "Inazuma Eleven Cross",
   ja = "イナズマイレブン クロス",
   zh_hans = "闪电十一人 Cross",
   zh_hant = "閃電十一人 Cross",
@@ -31,3 +25,9 @@ order = [
   "ct_cx_pierrot_kfc", "ct_cx_pierrot_chaos",
   "south_cirrus",
 ]
+
+# Beating a team of the tab at Lv. 200 gives its crest and its kit to a player who has none (owner 2026-12-27). `rival_kit`
+# finds the kits of the game; a team that wears a kit of this mod names its item in the `[[rewards]]` of its own file.
+[[rewards]]
+list = "cross_tab"
+legendary_hero = { win_if_missing = ["rival_crest", "rival_kit"] }

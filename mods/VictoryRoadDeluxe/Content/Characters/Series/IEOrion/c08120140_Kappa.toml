@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kappa"
 tags = ["astral", "wall"]
-
-[edit.model]
-colours = { hair = "#595D69", face = "#FFDECD", iris = "#000000", skin = "#FFDECD" }
-
-[edit.param]
+colours = { hair = "#595D69", face = "#FFDECD", iris = "#000000" }
 stats = { kick = 254, control = 215, technique = 201, pressure = 200, physical = 161, intelligence = 196, agility = 190, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Planet_Shield" = 13,
-  "VR.Technique.Asteroid_Belt" = 20,
-  "VR.Technique.Fractal_Repeller" = 30,
-  "VR.Technique.Meteor_Shower" = 38,
-}
+[techniques]
+"VR.Technique.Planet_Shield" = 13
+"VR.Technique.Asteroid_Belt" = 20
+"VR.Technique.Fractal_Repeller" = 30
+"VR.Technique.Meteor_Shower" = 38
 
-[edit.passive]
-name = {
-  en = "Meteor Shower",
-  es = "Lluvia de meteoros",
-  fr = "Pluie de météores",
-  de = "Meteorschauer",
-  it = "Pioggia di meteore",
-  pt = "Chuva de meteoros",
-  ja = "流星群",
-  zh_hans = "流星雨",
-  zh_hant = "流星雨",
-}
+[passive]
+name = "Meteor_Shower"
 effects = { tension_cost = "-3%", to = "team" }

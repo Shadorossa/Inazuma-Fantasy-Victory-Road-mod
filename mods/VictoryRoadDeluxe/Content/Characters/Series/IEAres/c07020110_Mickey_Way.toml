@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mickey_Way"
 tags = ["wall", "rebel"]
-
-[edit.base]
-birthday = { month = 10, day = 13 }
-
-[edit.model]
 colours = { hair = "#392A25", face = "#BE8E68", iris = "#40602F", skin = "#BD8D67" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 196, control = 209, technique = 201, pressure = 254, physical = 213, intelligence = 250, agility = 259, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fur_Trapper" = 13,
-  "VR.Technique.Desecrater" = 20,
-  "VR.Technique.Toughness_Block" = 30,
-  "VR.Technique.Black_Hole" = 38,
-}
+[base]
+birthday = { month = 10, day = 13 }
 
-[edit.passive]
-name = {
-  en = "Collective Art",
-  es = "Arte colectivo",
-  fr = "Art collectif",
-  de = "Gemeinsame Kunst",
-  it = "Arte collettiva",
-  pt = "Arte coletiva",
-  ja = "全員の技",
-  zh_hans = "集体技艺",
-  zh_hant = "集體技藝",
-}
+[techniques]
+"VR.Technique.Fur_Trapper" = 13
+"VR.Technique.Desecrater" = 20
+"VR.Technique.Toughness_Block" = 30
+"VR.Technique.Black_Hole" = 38
+
+[passive]
+name = "Collective_Art"
 effects = { technique_stat = "+2%", to = "team" }

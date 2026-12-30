@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Milo_Agrias"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#625775", face = "#E7E7E7", iris = "#A6C949", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#625775", face = "#E7E7E7", iris = "#A6C949" }
 stats = { kick = 292, control = 248, technique = 251, pressure = 194, physical = 192, intelligence = 212, agility = 184, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 1,
-  "VR.Technique.Astro_Break" = 19,
-  "VR.Technique.Look_UFO" = 36,
-  "VR.Technique.Emperor_Penguin_No_3" = 50,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 1
+"VR.Technique.Astro_Break" = 19
+"VR.Technique.Look_UFO" = 36
+"VR.Technique.Emperor_Penguin_No_3" = 50
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

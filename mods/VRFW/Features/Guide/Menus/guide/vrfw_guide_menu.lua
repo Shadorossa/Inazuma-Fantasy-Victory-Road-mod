@@ -295,6 +295,7 @@ local function DrawNow()
   local L = S.w.layout
   local top = BoxOnTop()
   local box_y = top and 0 or L.screen_h - L.box_h
+  local box_w = VRFW.screen_space.cover()   -- the box goes from edge to edge of the screen
   if S.runs == nil then
     StartLine(1)
   end
@@ -308,14 +309,14 @@ local function DrawNow()
   DrawShade()
   DrawHost(top)
   -- the picture's line stands at its top edge: turned over when the box hangs from the top of the screen
-  Base.plate("talk", L.screen_w / 2, box_y + L.box_h / 2, L.screen_w, top and -L.box_h or L.box_h, L.priority_box)
+  Base.plate("talk", L.screen_w / 2, box_y + L.box_h / 2, box_w, top and -L.box_h or L.box_h, L.priority_box)
   local name_y = top and L.box_h - L.name_y or box_y + L.name_y
   Base.plate("name", L.name_x, name_y, L.name_w, L.name_h, L.priority_part)
   local name = Kit.text(S.w.host.name)
   Base.line(name, L.name_x - (Base.width(name, L.name_scale) or 0) / 2, name_y, L.name_scale)
   -- the box down to its prompts: a click on it is an Accept
   local click_h = L.prompt_y - L.text_dy / 2
-  S.zones[ZONE.BOX] = {x = L.screen_w / 2, y = box_y + click_h / 2, hw = L.screen_w / 2, hh = click_h / 2}
+  S.zones[ZONE.BOX] = {x = L.screen_w / 2, y = box_y + click_h / 2, hw = box_w / 2, hh = click_h / 2}
   if S.w.ask ~= nil then
     DrawAnswers()
   elseif Finished() then

@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Giles_Farmer"
 tags = ["trickster", "acrobat"]
-
-[edit.base]
-birthday = { month = 10, day = 7 }
-
-[edit.model]
-colours = { hair = "#425261", face = "#F5C595", iris = "#000000", skin = "#F5C595" }
-
-[edit.param]
+colours = { hair = "#425261", face = "#F5C595", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 217, control = 246, technique = 251, pressure = 193, physical = 197, intelligence = 225, agility = 182, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heavenly_Tianlong" = 13,
-  "VR.Technique.Monkey_Turn" = 20,
-  "VR.Technique.Mole_Fake" = 30,
-  "VR.Technique.Slingshot" = 30,
-}
+[base]
+birthday = { month = 10, day = 7 }
 
-[edit.passive]
-name = {
-  en = "Chorus Run",
-  es = "Carrera coral",
-  fr = "Course chorale",
-  de = "Chorlauf",
-  it = "Corsa corale",
-  pt = "Corrida coral",
-  ja = "合唱ラン",
-  zh_hans = "合唱奔跑",
-  zh_hant = "合唱奔跑",
-}
+[techniques]
+"VR.Technique.Heavenly_Tianlong" = 13
+"VR.Technique.Monkey_Turn" = 20
+"VR.Technique.Mole_Fake" = 30
+"VR.Technique.Slingshot" = 30
+
+[passive]
+name = "Chorus_Run"
 effects = { move_speed = "+2%", to = "team" }

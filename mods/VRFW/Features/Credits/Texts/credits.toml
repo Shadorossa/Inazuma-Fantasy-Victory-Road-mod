@@ -8,17 +8,7 @@ table = "menu_text"
 # The screen's title.
 [[add]]
 id = "vrfw_credits_title"
-text = {
-  en = "Credits",
-  es = "Créditos",
-  fr = "Crédits",
-  de = "Mitwirkende",
-  it = "Riconoscimenti",
-  pt = "Créditos",
-  ja = "クレジット",
-  zh_hans = "制作人员",
-  zh_hant = "製作人員",
-}
+text = "VRFW.Common.Credits"
 
 # The header line ({1} = the shown tab's name, {2} = the card's place in it, {3} = its cards).
 [[add]]
@@ -38,43 +28,21 @@ text = {
 # The page line under the grid ({1} = the shown page, {2} = the tab's pages).
 [[add]]
 id = "vrfw_credits_page"
-text = {
-  en = "Page {1} / {2}",
-  es = "Página {1} / {2}",
-  fr = "Page {1} / {2}",
-  de = "Seite {1} / {2}",
-  it = "Pagina {1} / {2}",
-  pt = "Página {1} / {2}",
-  ja = "ページ {1} / {2}",
-  zh_hans = "第 {1} / {2} 页",
-  zh_hant = "第 {1} / {2} 頁",
-}
+text = "VRFW.Common.PageOf"
 
 # Category: the team that makes the mods.
 [[add]]
 id = "vrfw_credits_section_team"
-text = {
-  en = "Team",
-  es = "Equipo",
-  fr = "Équipe",
-  de = "Team",
-  it = "Team",
-  pt = "Equipe",
-  ja = "チーム",
-  zh_hans = "团队",
-  zh_hant = "團隊",
-}
+text = "VRFW.Common.CreditsTeam"
 
 # Category: modders who made content for the mods.
 [[add]]
 id = "vrfw_credits_section_modders"
 text = {
-  en = "Modders",
-  es = "Modders",
+  all = "Modders",
   fr = "Moddeurs",
   de = "Modder",
   it = "Modder",
-  pt = "Modders",
   ja = "MOD制作者",
   zh_hans = "模组作者",
   zh_hant = "模組作者",
@@ -111,33 +79,35 @@ text = {
 }
 
 # Button guide: the directions move the cursor in the grid.
+# starts with spaces: the game measures the two keys before it narrower than it draws them (footer-prompts.md section 6.2)
 [[add]]
 id = "vrfw_credits_key_move"
 text = {
-  en = "Move",
-  es = "Mover",
-  fr = "Déplacer",
-  de = "Bewegen",
-  it = "Muovi",
-  pt = "Mover",
-  ja = "移動",
-  zh_hans = "移动",
-  zh_hant = "移動",
+  en = "   Move",
+  es = "   Mover",
+  fr = "   Déplacer",
+  de = "   Bewegen",
+  it = "   Muovi",
+  pt = "   Mover",
+  ja = "   移動",
+  zh_hans = "   移动",
+  zh_hant = "   移動",
 }
 
 # Button guide: L1 / R1 change the category.
+# starts with spaces: the game measures the two keys before it narrower than it draws them (footer-prompts.md section 6.2)
 [[add]]
 id = "vrfw_credits_key_category"
 text = {
-  en = "Category",
-  es = "Categoría",
-  fr = "Catégorie",
-  de = "Kategorie",
-  it = "Categoria",
-  pt = "Categoria",
-  ja = "カテゴリー",
-  zh_hans = "类别",
-  zh_hant = "類別",
+  en = "   Category",
+  es = "   Categoría",
+  fr = "   Catégorie",
+  de = "   Kategorie",
+  it = "   Categoria",
+  pt = "   Categoria",
+  ja = "   カテゴリー",
+  zh_hans = "   类别",
+  zh_hant = "   類別",
 }
 
 # Button guide: the blank label of a guide entry that only holds keys (the first two of «Move»'s four).

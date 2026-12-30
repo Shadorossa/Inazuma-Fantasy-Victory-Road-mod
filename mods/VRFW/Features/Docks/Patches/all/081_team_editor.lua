@@ -39,6 +39,8 @@ if VRFW.team_editor == nil then
     SCREEN_TOP = 91676902,
     -- the top menus that give the dock its background (the list of the retail SetActiveDockBackground)
     SCREEN_TOPS = { VRFW.name_ids.chronicle_mode_top_menu, VRFW.name_ids.team_dock_common_top_menu, VRFW.name_ids.soccer_top_menu, VRFW.name_ids.kizuna_town_mainmenu, VRFW.name_ids.kizuna_town_top_menu, VRFW.name_ids.victory_road_top_menu },
+    TOP_SHOWN_KEY = "VRFW_team_editor_top_shown",   -- the top menu's background stands (team_dock_common_top_menu/140)
+    TOP_SHOWN_WAIT = 30,             -- the most frames the host's background waits for it
     -- mainmenu90_00_background, mainmenu90_01_header: a host's own, hidden under SCREEN_TOP
     HOST_CHROME = { VRFW.name_ids.mainmenu90_00_background, VRFW.name_ids.mainmenu90_01_header },
     MENU_HIDE = VRFW.commands.MENU_HIDE,
@@ -58,7 +60,10 @@ if VRFW.team_editor == nil then
     PAGE_LEFT = 2053629800, PAGE_RIGHT = 3033167124,
     HEADER_OFF_KEY = 1242260664,    -- VRFW_team_editor_header_off (1 = spec.header false)
     LIST_TOP_KEY = 3144387975,      -- VRFW_team_editor_list_top (spec.list_top + 1, 0 = retail)
-    FIELD_DY_KEY = 648944452,       -- VRFW_team_editor_field_dy (spec.field_dy)
+    FIELD_DX_KEY = "VRFW_team_editor_field_dx",   -- spec.field_dx + OFFSET_BIAS
+    FIELD_DY_KEY = 648944452,       -- VRFW_team_editor_field_dy (spec.field_dy + OFFSET_BIAS)
+    CENTER_HELP_KEY = "VRFW_team_editor_center_help",     -- 1 = spec.center_help
+    ICONS_COLUMN_KEY = "VRFW_team_editor_icons_column",   -- 1 = spec.icons_column
     HEADER_TOP_KEY = 2137925169,
     HEADER_DX_KEY = "VRFW_team_editor_header_dx",   -- spec.header_dx + OFFSET_BIAS
     LOCK_IDENTITY_KEY = 1601930639, -- VRFW_team_editor_lock_identity (1 = spec.lock_identity)
@@ -250,13 +255,7 @@ if VRFW.team_editor == nil then
     for _, menu in ipairs(E.SCREEN_TOPS) do
       if Exists(menu) then return nil end
     end
-    local state = { hidden = {} }
-    for _, layer in ipairs(E.HOST_CHROME) do
-      if MenuCall(VRFW.commands.IS_OPEN_LAYER, layer, 0, host) == true then
-        MenuCall(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false, host)
-        state.hidden[#state.hidden + 1] = layer
-      end
-    end
+    VRFW.param.clear(E.TOP_SHOWN_KEY)
     if VRFW.top_bar.hide ~= nil then pcall(VRFW.top_bar.hide, true) end
     VRFW.host.command(E.C.OPEN_MENU, E.SCREEN_TOP)
     local f = 0
@@ -265,11 +264,54 @@ if VRFW.team_editor == nil then
       coroutine.yield()
     end
     Note("team screen top menu", Exists(E.SCREEN_TOP) and "open" or "did not open", "after", f, "frame(s)")
-    return state
+    return { host = host, hidden = {} }
   end
 
-  local function ScreenTopClose(host, state)
+  -- The host's own background and header go once the top menu's background stands (its VM says so, or it is open since
+  -- TOP_SHOWN_WAIT frames): hidden earlier, the screen is plain grey until then.
+  local function HostCover(state)
+    if state == nil or state.covered then return end
+    state.frames = (state.frames or 0) + 1
+    if not VRFW.param.has(E.TOP_SHOWN_KEY) and state.frames < E.TOP_SHOWN_WAIT then return end
+    state.covered = true
+    Log("host background hidden after", state.frames, "frame(s)")
+    for _, layer in ipairs(E.HOST_CHROME) do
+      if MenuCall(VRFW.commands.IS_OPEN_LAYER, layer, 0, state.host) == true then
+        MenuCall(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, false, state.host)
+        state.hidden[#state.hidden + 1] = layer
+      end
+    end
+  end
+
+  -- the host's background, header and top bar on screen again
+  local function HostUncover(state)
+    state.covered = true
+    for _, layer in ipairs(state.hidden) do
+      MenuCall(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, true, state.host)
+    end
+    state.hidden = {}
+    if VRFW.top_bar.hide ~= nil and not state.bar then
+      state.bar = true
+      pcall(VRFW.top_bar.hide, false)
+    end
+  end
+
+  --- Advanced: The host's screen at once in front of the dock that closes over it (a hub that already shows its next
+  --- tab): its own background and header are back and the dock, its lineup screen and its top menu are drawn no more.
+  --- Called in the host's VM while `run` waits for the dock's end; answers false when no dock is over it.
+  function E.host_back()
+    local state = E.over_host
+    if state == nil then return false end
+    HostUncover(state)
+    for _, menu in ipairs({ E.FORMATION, E.DOCK, E.SCREEN_TOP }) do
+      if Exists(menu) then MenuCall(E.MENU_HIDE, 1, menu) end
+    end
+    return true
+  end
+
+  local function ScreenTopClose(state)
     if state == nil then return end
+    HostUncover(state)
     if Exists(E.SCREEN_TOP) then
       VRFW.host.command(E.C.CLOSE_MENU, E.SCREEN_TOP)
       local f = 0
@@ -278,10 +320,7 @@ if VRFW.team_editor == nil then
         coroutine.yield()
       end
     end
-    if VRFW.top_bar.hide ~= nil then pcall(VRFW.top_bar.hide, false) end
-    for _, layer in ipairs(state.hidden) do
-      MenuCall(VRFW.commands.SET_LAYER_VISIBLE, layer, 0, true, host)
-    end
+    VRFW.param.clear(E.TOP_SHOWN_KEY)
   end
 
   local function ShowDock(host, root)
@@ -297,6 +336,7 @@ if VRFW.team_editor == nil then
     end
     -- a scene-root host too: its own background drawn over the dock's formation screen hid that screen whole
     local screen_top = host and ScreenTopOpen(host) or nil
+    E.over_host = screen_top
     OpenDock()
     local f = 0
     while not Exists(E.DOCK) and f < E.OPEN_WAIT do
@@ -311,13 +351,15 @@ if VRFW.team_editor == nil then
     end
     -- never go on (read, restore the game) while the dock or its formation screen still exists
     while Exists(E.DOCK) or Exists(E.FORMATION) do
+      HostCover(screen_top)
       coroutine.yield()
     end
     Wait(10)
     if opened then
       Log("team dock closed")
     end
-    ScreenTopClose(host, screen_top)
+    E.over_host = nil
+    ScreenTopClose(screen_top)
     if top then
       VRFW.host.command(E.C.CALL_IN_MENU, E.TOP, "SetDisplaySoccerTopCommonBgImage", true)
     end
@@ -548,7 +590,7 @@ if VRFW.team_editor == nil then
 
   local function WriteForeign(spec)
     for _, key in ipairs({ E.FOREIGN_KEY, E.STADIUM_HIGH_KEY, E.STADIUM_LOW_KEY, E.ROWS_KEY, E.TAB_KEY,
-        E.HEADER_OFF_KEY, E.LIST_TOP_KEY, E.FIELD_DY_KEY, E.KEEP_KEY, E.HEADER_TOP_KEY, E.HEADER_DX_KEY, E.LOCK_IDENTITY_KEY,
+        E.HEADER_OFF_KEY, E.LIST_TOP_KEY, E.FIELD_DX_KEY, E.FIELD_DY_KEY, E.CENTER_HELP_KEY, E.ICONS_COLUMN_KEY, E.KEEP_KEY, E.HEADER_TOP_KEY, E.HEADER_DX_KEY, E.LOCK_IDENTITY_KEY,
         E.HIDDEN_CARD_ROWS_KEY, E.HIDE_LIST_KEY, E.ICONS_KEY,
         E.INLINE_CARDS_KEY, E.CARD_ACTION_KEY, E.CARD_MOVE_KEY, E.HIDE_PAGER_KEY }) do
       if VRFW.param.has(key) then
@@ -560,13 +602,11 @@ if VRFW.team_editor == nil then
         VRFW.param.clear(E.ICON_PREFIX .. i .. part)
       end
     end
-    VRFW.param.clear(E.OWNER_KEY .. "_hi")
-    VRFW.param.clear(E.OWNER_KEY .. "_lo")
+    VRFW.param.clear_u32(E.OWNER_KEY)
     for _, prefix in pairs(E.CHOICE_PREFIXES) do
       VRFW.param.clear(prefix .. "_count")
       for i = 1, E.CHOICE_MAX do
-        VRFW.param.clear(prefix .. i .. "_hi")
-        VRFW.param.clear(prefix .. i .. "_lo")
+        VRFW.param.clear_u32(prefix .. i)
       end
     end
     if not spec then
@@ -601,6 +641,7 @@ if VRFW.team_editor == nil then
       end
     end
     if icons > 0 then VRFW.param.set(E.ICONS_KEY, icons) end
+    if icons > 0 and spec.icons_column == true then VRFW.param.set(E.ICONS_COLUMN_KEY, 1) end
     local stadium = Int(spec.stadium) % 4294967296
     VRFW.param.set(E.STADIUM_HIGH_KEY, math.floor(stadium / 65536))
     VRFW.param.set(E.STADIUM_LOW_KEY, stadium % 65536)
@@ -632,7 +673,9 @@ if VRFW.team_editor == nil then
       if tonumber(spec.header_top) then VRFW.param.set(E.HEADER_TOP_KEY, Int(spec.header_top) + 1) end
       if tonumber(spec.header_dx) then VRFW.param.set(E.HEADER_DX_KEY, Int(spec.header_dx) + E.OFFSET_BIAS) end
       if spec.lock_identity == true then VRFW.param.set(E.LOCK_IDENTITY_KEY, 1) end
-      if tonumber(spec.field_dy) then VRFW.param.set(E.FIELD_DY_KEY, Int(spec.field_dy)) end
+      if tonumber(spec.field_dx) then VRFW.param.set(E.FIELD_DX_KEY, Int(spec.field_dx) + E.OFFSET_BIAS) end
+      if tonumber(spec.field_dy) then VRFW.param.set(E.FIELD_DY_KEY, Int(spec.field_dy) + E.OFFSET_BIAS) end
+      if spec.center_help == true then VRFW.param.set(E.CENTER_HELP_KEY, 1) end
       if spec.keep then VRFW.param.set(E.KEEP_KEY, 1) end
     end
     for _, kind in ipairs(rows) do
@@ -830,6 +873,9 @@ if VRFW.team_editor == nil then
     local function value(key)
       return VRFW.param.has(key) and Int(VRFW.param.get(key)) or 0
     end
+    local function offset(key)
+      return VRFW.param.has(key) and value(key) - E.OFFSET_BIAS or 0
+    end
     local list_top, header_top = value(E.LIST_TOP_KEY), value(E.HEADER_TOP_KEY)
     local hidden_card_rows, hidden_mask = {}, value(E.HIDDEN_CARD_ROWS_KEY)
     for kind = 0, 29 do
@@ -851,9 +897,10 @@ if VRFW.team_editor == nil then
     return { owner = VRFW.param.get_u32(E.OWNER_KEY) or 0, identity_choices = choices, icons = icons, hide_list = VRFW.param.has(E.HIDE_LIST_KEY), stadium = part(E.STADIUM_HIGH_KEY) * 65536 + part(E.STADIUM_LOW_KEY), rows = rows,
       tab = VRFW.param.has(E.TAB_KEY), keep = VRFW.param.has(E.KEEP_KEY),
       header = not VRFW.param.has(E.HEADER_OFF_KEY),
-      list_top = list_top > 0 and list_top - 1 or nil, field_dy = value(E.FIELD_DY_KEY),
+      list_top = list_top > 0 and list_top - 1 or nil, field_dx = offset(E.FIELD_DX_KEY), field_dy = offset(E.FIELD_DY_KEY),
+      center_help = VRFW.param.has(E.CENTER_HELP_KEY), icons_column = VRFW.param.has(E.ICONS_COLUMN_KEY),
       header_top = header_top > 0 and header_top - 1 or nil,
-      header_dx = VRFW.param.has(E.HEADER_DX_KEY) and value(E.HEADER_DX_KEY) - E.OFFSET_BIAS or 0, lock_identity = VRFW.param.has(E.LOCK_IDENTITY_KEY),
+      header_dx = offset(E.HEADER_DX_KEY), lock_identity = VRFW.param.has(E.LOCK_IDENTITY_KEY),
       hide_pager = VRFW.param.has(E.HIDE_PAGER_KEY), hidden_card_rows = hidden_card_rows, inline_card_actions = VRFW.param.has(E.INLINE_CARDS_KEY) }
   end
 
@@ -1014,8 +1061,7 @@ if VRFW.team_editor == nil then
   end
 
   local function ClearPageHost()
-    VRFW.param.clear(E.PAGE_HOST_KEY .. "_hi")
-    VRFW.param.clear(E.PAGE_HOST_KEY .. "_lo")
+    VRFW.param.clear_u32(E.PAGE_HOST_KEY)
   end
 
   local function PageOpened()
@@ -1246,11 +1292,6 @@ if VRFW.team_editor == nil then
   --- Internal: registered scene providers, by name.
   E.providers = E.providers or {}
 
-  local function ClearU32(name)
-    VRFW.param.clear(name .. "_hi")
-    VRFW.param.clear(name .. "_lo")
-  end
-
   local function SetNumber(key, v)
     if type(v) == "number" then
       VRFW.param.replace(key, Int(v))
@@ -1260,9 +1301,9 @@ if VRFW.team_editor == nil then
   end
 
   local function SceneClear()
-    ClearU32(E.SCENE.OWNER_KEY)
-    ClearU32(E.SCENE.BACK_KEY)
-    ClearU32(E.SCENE.RETURN_KEY)
+    VRFW.param.clear_u32(E.SCENE.OWNER_KEY)
+    VRFW.param.clear_u32(E.SCENE.BACK_KEY)
+    VRFW.param.clear_u32(E.SCENE.RETURN_KEY)
     for _, key in ipairs({ E.SCENE.RESUME_KEY, E.SCENE.PAGE_KEY, E.SCENE.DIRECTION_KEY }) do
       if VRFW.param.has(key) then VRFW.param.clear(key) end
     end
@@ -1413,8 +1454,8 @@ if VRFW.team_editor == nil then
       if not kept then Note("scene: the result was not kept by", sc.name) end
     end
     if VRFW.top_bar.hide ~= nil then pcall(VRFW.top_bar.hide, false) end
-    ClearU32(E.SCENE.OWNER_KEY)
-    ClearU32(E.SCENE.BACK_KEY)
+    VRFW.param.clear_u32(E.SCENE.OWNER_KEY)
+    VRFW.param.clear_u32(E.SCENE.BACK_KEY)
     E.scene_state = nil
     if sc.back == nil then
       Note("scene: no way back menu: reset to the title")

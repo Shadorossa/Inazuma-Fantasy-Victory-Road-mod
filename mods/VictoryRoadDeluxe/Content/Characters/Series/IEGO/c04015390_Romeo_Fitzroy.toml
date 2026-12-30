@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Romeo_Fitzroy"
 tags = ["brain", "mystic"]
-
-[edit.model]
-colours = { hair = "#BFBC77", face = "#F0CFB0", iris = "#66327D", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#BFBC77", face = "#F0CFB0", iris = "#66327D" }
 stats = { kick = 228, control = 207, technique = 311, pressure = 208, physical = 207, intelligence = 212, agility = 201, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 47,
-  "VR.Technique.Fugue_Wave" = 53,
-  "VR.Technique.Side_Swipe" = 60,
-  "VR.Technique.Fission_And_Fusion" = 66,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 47
+"VR.Technique.Fugue_Wave" = 53
+"VR.Technique.Side_Swipe" = 60
+"VR.Technique.Fission_And_Fusion" = 66
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { intelligence = "+2%", to = "team" }

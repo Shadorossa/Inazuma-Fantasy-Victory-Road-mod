@@ -256,8 +256,11 @@ function VRFW.route_nodes.groups()
     return VRFW.route_nodes.GROUPS
   end
   VRFW.route_nodes.GROUPS = {pieces = {}, always = {}, n = 0, hidden = 0, on = false}
-  local okd, ruled = pcall(funcLuaCommand, VRFW.route_nodes.CMD_HIDDEN)
+  local okd, ruled, every = pcall(funcLuaCommand, VRFW.route_nodes.CMD_HIDDEN)
   if okd and type(ruled) == "table" then
+    for _, node in ipairs(every == true and VRFW.route_nodes.load().nodes or {}) do
+      ruled[#ruled + 1] = node.piece
+    end
     for _, p in ipairs(ruled) do
       if type(p) == "number" and not VRFW.route_nodes.GROUPS.always[p % 4294967296] then
         VRFW.route_nodes.GROUPS.always[p % 4294967296] = true

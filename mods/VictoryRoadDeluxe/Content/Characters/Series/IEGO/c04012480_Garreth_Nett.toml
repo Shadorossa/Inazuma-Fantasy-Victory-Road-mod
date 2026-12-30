@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Garreth_Nett"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#8C161D", face = "#F8C89A", iris = "#F47D5C", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#8C161D", face = "#F8C89A", iris = "#F47D5C" }
 stats = { kick = 181, control = 197, technique = 193, pressure = 205, physical = 242, intelligence = 239, agility = 182, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 15,
-  "VR.Technique.Racing_Flame" = 16,
-  "VR.Technique.Pancake_Defence" = 19,
-  "VR.Technique.Magmire" = 38,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 15
+"VR.Technique.Racing_Flame" = 16
+"VR.Technique.Pancake_Defence" = 19
+"VR.Technique.Magmire" = 38
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

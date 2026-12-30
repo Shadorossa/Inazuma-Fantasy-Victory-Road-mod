@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Silver_Wolf_Strike"
+trajectory = { points = [[0.0, 1.21]] }
+
+# Silver Wolf Strike: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "wolf_strike_forest"
+aura = "wolf_strike"
+like = "VR.Effect.Technique_Shot_Forest"
+ground_effect = { effect = "wolf_strike_forest_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6270sk10/ev6270sk10.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

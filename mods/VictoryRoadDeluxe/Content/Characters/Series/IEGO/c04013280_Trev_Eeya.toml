@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trev_Eeya"
 tags = ["beast", "brain"]
-
-[edit.model]
-colours = { hair = "#C75F49", face = "#EFB57A", iris = "#000000", skin = "#EFB57A" }
-
-[edit.param]
+colours = { hair = "#C75F49", face = "#EFB57A", iris = "#000000" }
 stats = { kick = 200, control = 224, technique = 262, pressure = 209, physical = 185, intelligence = 177, agility = 181, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 9,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Illusory_Ball" = 47,
-  "VR.Technique.Mole_Fake" = 47,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 9
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Illusory_Ball" = 47
+"VR.Technique.Mole_Fake" = 47
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

@@ -1,40 +1,22 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bellatrix@IE2"
 tags = ["acrobat", "cosmic"]
-
-[edit.model]
-colours = { hair = "#4284B4", face = "#FDC7A1", iris = "#BF7D66", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#4284B4", face = "#FDC7A1", iris = "#41A2A9", zones = { hair = "c02021500_hair.png" } }
 stats = { kick = 281, control = 257, technique = 293, pressure = 190, physical = 182, intelligence = 258, agility = 169, stamina = 180 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = 1,
-  "VR.Technique.Meteor_Shower" = 1,
-  "VR.Technique.Space_Penguin" = 35,
-  "VR.Technique.Zigzag_Spark" = 55,
-}
+[techniques]
+"VR.Technique.Astro_Break" = 1
+"VR.Technique.Meteor_Shower" = 1
+"VR.Technique.Space_Penguin" = 35
+"VR.Technique.Zigzag_Spark" = 55
 
-[edit.passive]
-name = {
-  en = "Space Penguin",
-  es = "Pingüino espacial",
-  fr = "Pingouin spatial",
-  de = "Weltraumpinguin",
-  it = "Pinguino spaziale",
-  pt = "Pinguim espacial",
-  ja = "スペースペンギン",
-  zh_hans = "太空企鹅",
-  zh_hant = "太空企鵝",
-}
+[passive]
+name = "Space_Penguin"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Space_Penguin" }, to = "alius_genesis" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Stellar_Leap"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Stellar_Leap"

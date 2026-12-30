@@ -4,12 +4,21 @@
   "OnSetupLayer",
   "OnInit",
   "Step",
-  "OnFunction"
+  "OnFunction",
+  "ActivateAuraSkill"
  ],
  "market_menu": {
   "script": "market_menu_4.00.05.00",
   "require": [
    "IsCheckNoTokenShopIdx"
+  ],
+  "forbid": [],
+  "ambiguous": []
+ },
+ "scene_archive_menu": {
+  "script": "scene_archive_menu_4.00.18.00",
+  "require": [
+   "OpenFadeWaitCoroutine"
   ],
   "forbid": [],
   "ambiguous": []
@@ -26,6 +35,14 @@
   "script": "soccer_top_menu_1.03.98.00",
   "require": [
    "MoveToVsCpuMenuCoroutine"
+  ],
+  "forbid": [],
+  "ambiguous": []
+ },
+ "title_main": {
+  "script": "title_main_7.03.12",
+  "require": [
+   "SwitchCaseTitleCheckChangeLanguage"
   ],
   "forbid": [],
   "ambiguous": []

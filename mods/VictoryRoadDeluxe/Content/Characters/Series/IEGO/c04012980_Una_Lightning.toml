@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Una_Lightning"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#FFB246", face = "#F7E5CB", iris = "#94C0CE", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#FFB246", face = "#F7E5CB", iris = "#94C0CE", zones = { hair = "c04012980_hair.png" } }
 stats = { kick = 176, control = 211, technique = 230, pressure = 201, physical = 207, intelligence = 208, agility = 275, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Trap" = 24,
-  "VR.Technique.Wormhole" = 30,
-  "VR.Technique.Shot_Pocket" = 44,
-  "VR.Technique.Negative_Feedback" = 59,
-}
+[techniques]
+"VR.Technique.Shot_Trap" = 24
+"VR.Technique.Wormhole" = 30
+"VR.Technique.Shot_Pocket" = 44
+"VR.Technique.Negative_Feedback" = 59
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

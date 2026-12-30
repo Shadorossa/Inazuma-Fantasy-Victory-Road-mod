@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cherio_Pardon"
 tags = ["wall", "brain"]
-
-[edit.model]
 colours = { hair = "#A2AA81", face = "#F6E5CB", iris = "#030303", skin = "#F5E5CB" }
-
-[edit.param]
 stats = { kick = 258, control = 182, technique = 221, pressure = 225, physical = 236, intelligence = 265, agility = 221, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Phalanx" = 13,
-  "VR.Technique.Menacing_Glare" = 27,
-  "VR.Technique.Diabolical_Cut" = 30,
-  "VR.Technique.Am_Bush" = 40,
-}
 totem = { "VR.Totem.Flamey" = 20 }
 
-[edit.passive]
-name = {
-  en = "Chorus Run",
-  es = "Carrera coral",
-  fr = "Course chorale",
-  de = "Chorlauf",
-  it = "Corsa corale",
-  pt = "Corrida coral",
-  ja = "合唱ラン",
-  zh_hans = "合唱奔跑",
-  zh_hant = "合唱奔跑",
-}
+[techniques]
+"VR.Technique.Phalanx" = 13
+"VR.Technique.Menacing_Glare" = 27
+"VR.Technique.Diabolical_Cut" = 30
+"VR.Technique.Am_Bush" = 40
+
+[passive]
+name = "Chorus_Run"
 effects = { move_speed = "+2%", to = "team" }

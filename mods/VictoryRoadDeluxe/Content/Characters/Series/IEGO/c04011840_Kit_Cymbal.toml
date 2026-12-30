@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kit_Cymbal"
 tags = ["brain", "mystic"]
-
-[edit.model]
-colours = { hair = "#D78359", face = "#F8C89A", iris = "#9EBE5A", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#D78359", face = "#F8C89A", iris = "#9EBE5A" }
 growth_pattern = "specialist"
 stats = { kick = 190, control = 213, technique = 192, pressure = 190, physical = 190, intelligence = 248, agility = 211, stamina = 126 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Maestros_Call" = 13,
-  "VR.Technique.Fugue_Wave" = 31,
-  "VR.Technique.Trina_Tumble" = 49,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Maestros_Call" = 13
+"VR.Technique.Fugue_Wave" = 31
+"VR.Technique.Trina_Tumble" = 49
 
-[edit.passive]
-name = {
-  en = "Cold Mind",
-  es = "Mente fría",
-  fr = "Esprit froid",
-  de = "Kalter Verstand",
-  it = "Mente fredda",
-  pt = "Mente fria",
-  ja = "冷徹な頭脳",
-  zh_hans = "冷静心智",
-  zh_hant = "冷靜心智",
-}
+[passive]
+name = "Cold_Mind"
 effects = { technique_stat = "+3%", per = "brain" }

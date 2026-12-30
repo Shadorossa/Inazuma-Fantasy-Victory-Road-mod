@@ -10,7 +10,7 @@ arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
 returns = "u64"
 apply = "script"
 
-# args[1] = the layer instance (0x5354A0, a MenuLayer).
+# args[1] = the layer instance (0x535AA0, a MenuLayer).
 [[VRFW.Hook.answer]]
 phase = "pre"
 table = "VRFW.SpriteRedirect.Layer"
@@ -23,20 +23,21 @@ table = "VRFW.SpriteRedirect"
 key = ["args[2]", "args[3]"]
 write = "args[2]"
 
-# (0) -> n; (i) -> path of the i-th own atlas; (-2) -> every own atlas in one text, a line "<path>\t<id>,<id>" each:
-# menu scripts load them (Features/MenuEngine/Patches/all/009_image_spill.lua); (-4, count, menu) the framework now
-# holds `count` more of them (info line); (-3, count, menu) a menu loaded `count` copies it could not hold (warning).
-# (-5, layer, atlas, sprite) -> the own atlas path that sprite is redirected to, or false (a sprite call waits on it).
-[[VRFW.Command]]
-name = "CMND_VRFW_SPRITE_REDIRECT_ATLASES"
-handler = "SpriteRedirects.Atlases"
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "SpriteRedirects"
+list = [
+  # (0) -> n; (i) -> path of the i-th own atlas; (-2) -> every own atlas in one text, a line "<path>\t<id>,<id>" each:
+  # menu scripts load them (Features/MenuEngine/Patches/all/009_image_spill.lua); (-4, count, menu) the framework now
+  # holds `count` more of them (info line); (-3, count, menu) a menu loaded `count` copies it could not hold (warning).
+  # (-5, layer, atlas, sprite) -> the own atlas path that sprite is redirected to, or false (a sprite call waits on it).
+  { name = "SPRITE_REDIRECT_ATLASES", handler = "Atlases" },
 
-# (item id) -> the atlases the item's icon is drawn from: the game's sheet of its key and, when a mod redirects that
-# sprite, the mod's own atlas (else nil); nothing for an unknown item. A menu script loads them before it asks the icon
-# (the screen kit's item_icon, Features/MenuEngine/Patches/all/095_screen_kit.lua).
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_ICON_ATLASES"
-handler = "SpriteRedirects.OfItem"
+  # (item id) -> the atlases the item's icon is drawn from: the game's sheet of its key and, when a mod redirects that
+  # sprite, the mod's own atlas (else nil); nothing for an unknown item. A menu script loads them before it asks the icon
+  # (the screen kit's item_icon, Features/MenuEngine/Patches/all/095_screen_kit.lua).
+  { name = "ITEM_ICON_ATLASES", handler = "OfItem" },
+]
 
 # (texture crc, take) -> 0 not held / 1 held and ready / 2 held and still loading: the framework's own reference on an
 # own atlas's texture record (texture_pin), so the atlas stays resident after the first menu that loaded it closes and

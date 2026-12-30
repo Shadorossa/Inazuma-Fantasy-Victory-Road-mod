@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # 4A4EFB90 はおりはかまシューズ, Chrono Stone/Galaxy
 id = "Warrior_Sandals"
@@ -33,6 +29,9 @@ description = {
   zh_hans = "造型朴素的凉鞋款，\n献给球场上的武士。",
   zh_hant = "造型樸素的涼鞋款，\n獻給球場上的武士。",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Warrior_Sandals"
 
 [add.equipment]
 stats = { kick = 37, control = 18, technique = 15 }

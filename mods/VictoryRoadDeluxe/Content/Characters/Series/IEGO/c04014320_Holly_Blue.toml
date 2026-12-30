@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Holly_Blue"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#D6E4E5", face = "#E4A363", iris = "#B81E30", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#D6E4E5", face = "#E4A363", iris = "#B81E30" }
 stats = { kick = 230, control = 255, technique = 235, pressure = 180, physical = 185, intelligence = 190, agility = 173, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy_Kid" = 20,
-  "VR.Technique.Boomerang_Bluff" = 26,
-  "VR.Technique.Sidewinder" = 40,
-  "VR.Technique.Butterfly_Trance" = 42,
-}
+[techniques]
+"VR.Technique.Easy_Breezy_Kid" = 20
+"VR.Technique.Boomerang_Bluff" = 26
+"VR.Technique.Sidewinder" = 40
+"VR.Technique.Butterfly_Trance" = 42
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

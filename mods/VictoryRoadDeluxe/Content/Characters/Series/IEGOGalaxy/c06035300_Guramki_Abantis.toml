@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Guramki_Abantis"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#6EC1C5", face = "#C0DBD2", iris = "#CC9FE2", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#6EC1C5", face = "#C0DBD2", iris = "#CC9FE2", zones = { hair = "c06035300_hair.png" } }
 stats = { kick = 302, control = 262, technique = 244, pressure = 186, physical = 140, intelligence = 217, agility = 215, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 5,
-  "VR.Technique.Legendary_Wolf" = 23,
-  "VR.Technique.Frosticle" = 37,
-  "VR.Technique.White_Hurricane" = 52,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 5
+"VR.Technique.Legendary_Wolf" = 23
+"VR.Technique.Frosticle" = 37
+"VR.Technique.White_Hurricane" = 52
 
-[edit.passive]
-name = {
-  en = "Wind Strike",
-  es = "Remate del viento",
-  fr = "Frappe du vent",
-  de = "Windschuss",
-  it = "Tiro del vento",
-  pt = "Chute do vento",
-  ja = "風のシュート",
-  zh_hans = "风之射门",
-  zh_hant = "風之射門",
-}
+[passive]
+name = "Wind_Strike"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

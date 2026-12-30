@@ -8,6 +8,14 @@ local M = {}
 M.STARTER_COUNT, M.LAST_BENCH_SLOT = 11, 15
 M.FIRST_MANAGER_SLOT, M.LAST_MANAGER_SLOT, M.COACH_SLOT = 16, 18, 19
 
+--- Advanced: The starters of a five-a-side team (team kind 1 of a team set).
+M.FIVE_STARTER_COUNT = 5
+
+--- Advanced: The starters of team kind `kind` of a team set (0 = 11 a side, 1 = 5 a side).
+function M.starters_of(kind)
+  return kind == 1 and M.FIVE_STARTER_COUNT or M.STARTER_COUNT
+end
+
 --- Internal: The slot names in the order CMND_VRFW_TEAM_SLOTS answers them (the menu reader names them in this order).
 M.SLOT_ORDER = { "STARTER_COUNT", "LAST_BENCH_SLOT", "FIRST_MANAGER_SLOT", "LAST_MANAGER_SLOT", "COACH_SLOT" }
 

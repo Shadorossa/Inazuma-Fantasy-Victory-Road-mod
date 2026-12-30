@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Will_Lusion"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#804A5C", face = "#F7E5CB", iris = "#D3B19F", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#804A5C", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
 stats = { kick = 193, control = 213, technique = 176, pressure = 201, physical = 208, intelligence = 255, agility = 166, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 5,
-  "VR.Technique.Illusory_Ball" = 47,
-  "VR.Technique.Willy_Willy" = 47,
-  "VR.Technique.Am_Bush" = 56,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 5
+"VR.Technique.Illusory_Ball" = 47
+"VR.Technique.Willy_Willy" = 47
+"VR.Technique.Am_Bush" = 56
 
-[edit.passive]
-name = {
-  en = "Fire Mist",
-  es = "Niebla de Fuego",
-  fr = "Brume de Feu",
-  de = "Feuer-Nebel",
-  it = "Nebbia di Fuoco",
-  pt = "Névoa de Fogo",
-  ja = "火の霧",
-  zh_hans = "火之雾",
-  zh_hant = "火之霧",
-}
+[passive]
+name = "Fire_Mist"
 effects = { block_power = "+2%", to = { element = "fire", position = "df" } }

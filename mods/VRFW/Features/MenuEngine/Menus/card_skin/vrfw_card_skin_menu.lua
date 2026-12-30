@@ -206,7 +206,8 @@ local function BannerSize(width, height)
 end
 
 -- Draws row i's rarity banner (the game's picture, as it is: VRFW.card_style.retail) from x at its middle y; hidden
--- while its atlas loads (the kit draws again once it is in).
+-- while its atlas loads (the kit draws again once it is in). A banner the game refuses (its atlas has no such sprite)
+-- is logged and the quad hidden: it would show the quad object's own picture.
 local function Banner(i, x, y)
   local N, banner, idx = S.N, S.rows[i].banner, PartOf(i, PART.banner)
   local tex_crc = banner ~= nil and Kit.texture(banner.atlas) or nil
@@ -215,7 +216,11 @@ local function Banner(i, x, y)
     return
   end
   local w, h = BannerSize(banner.width, banner.height)
-  VRFW.card_style.retail(Kit.textured_quad, N.part, idx, tex_crc, VRFW.crc32(banner.sprite), x + w / 2, y, w, h)
+  if VRFW.card_style.retail(Kit.textured_quad, N.part, idx, tex_crc, VRFW.crc32(banner.sprite), x + w / 2, y, w, h) == false then
+    Log("row", i, ": the game refused the banner", banner.sprite, "of", banner.atlas)
+    Kit.hide_off_screen(N.part, idx)
+    return
+  end
   Priority(N.part, idx, config.priority_part)
   Kit.set(N.part, idx, "a", VRFW.screen_kit.C.ALPHA, N.part, idx, 0, S.rows[i].locked and config.locked_alpha or 1)
 end

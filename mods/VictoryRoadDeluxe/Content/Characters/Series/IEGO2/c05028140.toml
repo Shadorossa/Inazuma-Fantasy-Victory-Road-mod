@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · wind
-[[edit]]
-id = "VR.Character.Bailong@GO2"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#D5D2E5", face = "#F8C89A", iris = "#954743", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#D5D2E5", face = "#F8C89A", iris = "#954743", zones = { hair = "c05028140_hair.png" } }
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.White_Hurricane" = 12,
-  "VR.Technique.Warp_Step" = 26,
-  "VR.Technique.Dragon_Drive" = 45,
-  "VR.Technique.Zero_Magnum" = 67,
-}
 spirit = { "VR.Keshin.White_Wyvern" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.White_Hurricane" = 12
+"VR.Technique.Warp_Step" = 26
+"VR.Technique.Dragon_Drive" = 45
+"VR.Technique.Zero_Magnum" = 67
+
+[passive]
 name = {
   en = "White Hurricane",
   es = "Huracán blanco",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { shot_power = "+5%", per = "eternal_light" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Shining_Thunder"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Shining_Thunder"

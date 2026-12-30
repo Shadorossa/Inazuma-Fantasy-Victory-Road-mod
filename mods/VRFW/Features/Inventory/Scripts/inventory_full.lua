@@ -4,6 +4,7 @@
 -- Full inventory lists (native side: Features/Inventory/Code/inventory_full.toml).
 -- The game's check before a grant only looks at the item's stack: an item that needs a new record in a full list
 -- passed it, was paid for and was then dropped by the add. The check now also asks the list for a free record.
+-- CMND_VRFW_ITEM_FREE_COPY answers the inventory handle of an owned item, without adding or taking a copy.
 -- Every shop purchase logs one line per item it adds, with the list and the stack before and after the add.
 
 local Memory = VRFW.memory
@@ -24,18 +25,23 @@ local LIST_COUNT = profile_value("Inventory.ListCount")
 local VT_CAPACITY = profile_value("Inventory.VtCapacity")
 local VT_COUNT = profile_value("Inventory.VtCount")
 local ROOT_ITEMS = profile_value("Game.RootItems")
+local ROOT_PLAY_DATA = profile_value("Game.RootPlayData")
+local PLAY_MODE = profile_value("Game.PlayMode")
+local MODE_ITEM_PLAY_MODE = profile_value("Inventory.ModeItemPlayMode")
 
 local function hook_on(name)
   local ok, on = pcall(VRFW.is_on, name)
   return ok and on == true
 end
 
---- The place of `item` in the inventory: { list, capacity, count, handle }; nil when the item has no list.
---- `handle` is 0 when no record holds the item yet.
-local function place_of(inventory, item)
+--- The place of `item` in the inventory: { list, capacity, count, handle }; nil when it has none, and true when that is
+--- because the game keeps its kind of item outside the lists.
+--- `handle` is 0 when no record holds the item yet. `mode_item` = 1 looks for the record of the play mode with its own
+--- items (Inventory.ModeItemPlayMode), 0 or nil for the record of every other mode.
+local function place_of(inventory, item, mode_item)
   local list = VRFW.call("Inventory.ListOfCategory", VRFW.call("Item.Category", item))
   if list >= LIST_COUNT then
-    return nil
+    return nil, true
   end
   local container = Memory.read("ptr", inventory + CONTAINERS + 8 * list)
   if not container or container == 0 then
@@ -43,7 +49,7 @@ local function place_of(inventory, item)
   end
   local out = Memory.buffer(HANDLE_BUFFER, 8)
   Memory.write("u32", out, 0)
-  VRFW.call("Inventory.FindStack", container, out, item, 0, 0)
+  VRFW.call("Inventory.FindStack", container, out, item, mode_item or 0, 0)
   return {
     list = list,
     capacity = VRFW.call_vslot(container, math.floor(VT_CAPACITY / 8), "-> u32"),
@@ -62,24 +68,30 @@ local function full_list(inventory, item)
   return place.list, place.capacity
 end
 
-local function inventory_now()
+--- The block the game root holds at `offset`; nil while the game has none.
+local function root_block(offset)
   local root = Memory.read("ptr", VRFW.game.symbol("Game.Root"))
   if not root or root == 0 then
     return nil
   end
-  local inventory = Memory.read("ptr", root + ROOT_ITEMS)
-  return inventory ~= 0 and inventory or nil
+  local block = Memory.read("ptr", root + offset)
+  return block ~= 0 and block or nil
 end
 
---- The place of `item` now, with the stock and the equipped count of its record; nil when it cannot be read.
+local function inventory_now()
+  return root_block(ROOT_ITEMS)
+end
+
+--- The place of `item` now, with the stock and the equipped count of its record; nil when it cannot be read, and true
+--- when the item is of a kind without a list.
 local function stock_of(item)
   local inventory = inventory_now()
   if not inventory then
     return nil
   end
-  local ok, place = pcall(place_of, inventory, item)
+  local ok, place, no_list = pcall(place_of, inventory, item)
   if not ok or not place then
-    return nil
+    return nil, ok and no_list
   end
   place.stock, place.equipped = 0, 0
   if place.handle ~= 0 then
@@ -89,6 +101,31 @@ local function stock_of(item)
     end
   end
   return place
+end
+
+VRFW.inventory_command = VRFW.inventory_command or {}
+
+--- CMND_VRFW_ITEM_FREE_COPY(item) -> the inventory handle of `item` when one more player can wear it, else 0 and why:
+--- "notown" (no copy owned), "inuse" (the game refuses one more wearer) or "fail" (the inventory cannot be read).
+function VRFW.inventory_command.free_copy(item)
+  if not (CONTAINERS and LIST_COUNT and VT_CAPACITY and VT_COUNT and ROOT_ITEMS and ROOT_PLAY_DATA and PLAY_MODE
+      and MODE_ITEM_PLAY_MODE) then
+    return 0, "fail"
+  end
+  local inventory, play_data = inventory_now(), root_block(ROOT_PLAY_DATA)
+  if not inventory or not play_data then
+    return 0, "fail"
+  end
+  local mode_item = Memory.read("u8", play_data + PLAY_MODE) == MODE_ITEM_PLAY_MODE and 1 or 0
+  local place = place_of(inventory, VRFW.ids.unsigned(item), mode_item)
+  if not place or place.handle == 0 then
+    return 0, "notown"
+  end
+  local free = VRFW.call("Item.HasFreeCopy", inventory, place.handle, 1)
+  if free ~= true and free ~= 1 then
+    return 0, "inuse"
+  end
+  return place.handle, nil
 end
 
 if not (CONTAINERS and LIST_COUNT and VT_CAPACITY and VT_COUNT and ROOT_ITEMS) then
@@ -187,8 +224,12 @@ else
     end
     for _, item in ipairs(done.order) do
       local entry = done.items[item]
-      local before, after = entry.before, stock_of(item)
-      if not before or not after then
+      local before = entry.before
+      local after, no_list = stock_of(item)
+      if no_list then
+        purchase_log(info, string.format("shop purchase: item 0x%08X x%d: the game keeps it outside the inventory lists",
+          item, entry.asked))
+      elseif not before or not after then
         purchase_log(warn, string.format("shop purchase: item 0x%08X x%d: handle 0x%08X, its inventory list could not be read",
           item, entry.asked, entry.handle))
       else

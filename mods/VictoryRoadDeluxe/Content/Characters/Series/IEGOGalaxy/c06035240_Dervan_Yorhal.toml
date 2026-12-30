@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dervan_Yorhal"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#C77454", face = "#C77454", iris = "#4D8A85", skin = "#C77354" }
-
-[edit.param]
+colours = { hair = "", face = "#C77454", iris = "#4D8A85", skin = "#C77354", zones = { hair = "c06035240_hair.png" } }
 stats = { kick = 228, control = 252, technique = 208, pressure = 204, physical = 240, intelligence = 212, agility = 197, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 1,
-  "VR.Technique.Samba_Strike" = 22,
-  "VR.Technique.Gold_Rush" = 34,
-  "VR.Technique.Odin_Sword" = 45,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 1
+"VR.Technique.Samba_Strike" = 22
+"VR.Technique.Gold_Rush" = 34
+"VR.Technique.Odin_Sword" = 45
 
-[edit.passive]
-name = {
-  en = "Double Threat",
-  es = "Doble amenaza",
-  fr = "Double menace",
-  de = "Doppelte Bedrohung",
-  it = "Doppia minaccia",
-  pt = "Dupla ameaça",
-  ja = "二重の脅威",
-  zh_hans = "双重威胁",
-  zh_hant = "雙重威脅",
-}
+[passive]
+name = "Double_Threat"
 effects = { shot_power = "+4%", per = "striker" }

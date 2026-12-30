@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Amelio_Thyst"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#925EA5", face = "#DAC6A8", iris = "#0B0B0B", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#925EA5", face = "#DAC6A8", iris = "#DA6ABA", zones = { hair = "c04012490_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 171, control = 193, technique = 181, pressure = 212, physical = 259, intelligence = 228, agility = 181, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Copy_Cut" = 17,
-  "VR.Technique.Mystifying_Mist" = 19,
-  "VR.Technique.Kangaroo_Kick" = 20,
-  "VR.Technique.Willy_Willy" = 58,
-}
+[techniques]
+"VR.Technique.Copy_Cut" = 17
+"VR.Technique.Mystifying_Mist" = 19
+"VR.Technique.Kangaroo_Kick" = 20
+"VR.Technique.Willy_Willy" = 58
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

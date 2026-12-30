@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jordan_Greenway@GO1"
 tags = ["brain", "veteran"]
-
-[edit.base]
-birthday = { month = 9, day = 26 }
-
-[edit.model]
 colours = { hair = "#B8C64B", face = "#F1B67C", iris = "#030303", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 315, control = 279, technique = 266, pressure = 180, physical = 189, intelligence = 257, agility = 151, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = { level = 1, grade = 1 },
-  "VR.Technique.Warp_Drive" = 5,
-  "VR.Technique.Astro_Gate" = 20,
-  "VR.Technique.Lightning_Bolt" = 38,
-}
+[base]
+birthday = { month = 9, day = 26 }
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweiter Atem",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウインド",
-  zh_hans = "再度振作",
-  zh_hant = "再度振作",
-}
+[techniques]
+"VR.Technique.Astro_Break" = { level = 1, grade = 1 }
+"VR.Technique.Warp_Drive" = 5
+"VR.Technique.Astro_Gate" = 20
+"VR.Technique.Lightning_Bolt" = 38
+
+[passive]
+name = "Second_Wind"
 effects = { stamina = "+5%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mickey_Schmitt"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#E6E8DD", face = "#FFE1B1", iris = "#405866", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "", face = "#FFE1B1", iris = "#405866" }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 185, technique = 196, pressure = 240, physical = 248, intelligence = 262, agility = 192, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 10,
-  "VR.Technique.Runaway_Train" = 32,
-  "VR.Technique.Zephyr_Shot" = 40,
-  "VR.Technique.Warhead" = 44,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 10
+"VR.Technique.Runaway_Train" = 32
+"VR.Technique.Zephyr_Shot" = 40
+"VR.Technique.Warhead" = 44
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

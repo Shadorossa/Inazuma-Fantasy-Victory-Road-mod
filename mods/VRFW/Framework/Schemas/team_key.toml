@@ -1,0 +1,28 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.TeamKey]]: a mod that keeps more teams than the game's team sets says which of its teams
+# a team set holds now, so what the framework keeps for a team follows the team and not its place
+# (docs/framework/team-loadout.md section 3); an unknown key, wrong type or out-of-range value drops that declaration
+# with a warning.
+
+[[add]]
+id = "VRFW.TeamKey"
+version = 1
+kind_folder = "Features/Docks/TeamKeys"
+label = {
+  en = "Team key source",
+  es = "Origen de la clave de equipo",
+}
+doc = {
+  en = "Which team of the mod a team set holds now: the kit combination or design of a team follows it when it changes place.",
+  es = "Qué equipo del mod tiene ahora un hueco de equipo: la equipación combinada o el diseño de un equipo lo sigue cuando cambia de sitio.",
+}
+
+[add.entry.TeamKey]
+doc = "the library team_loadout/team_key calls the mod's exported function `key` with a team set"
+key = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>(team set)): answers the stable key of the team that set holds, nil when the set is none of the mod's, or nil and why while its teams are not readable" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.TeamKey.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"

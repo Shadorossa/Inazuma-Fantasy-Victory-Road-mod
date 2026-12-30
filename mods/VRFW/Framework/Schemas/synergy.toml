@@ -26,8 +26,16 @@ panel_rows = 6
 one_per_synergy = true
 
 [add.entry.SynergyPool]
+label = {
+  en = "Synergy pool",
+  es = "Grupo de jugadores",
+}
 provides = ["pool", "synergy_pool"]
-doc = "a pool of players: criteria over the game's data (all given criteria must hold; at least one)"
+doc = {
+  en = "a pool of players: criteria over the game's data (all given criteria must hold; at least one)",
+  es = "jugadores elegidos por criterios sobre los datos del juego: han de cumplirlos todos",
+}
+extends = { type = "string", ref = "synergy_pool", doc = "adds `charas` and `same_person` to a pool that is already declared (<mod>.<name>); only extends, charas and same_person are allowed then" }
 teams = { type = "ids", ref = "team", doc = "belong team ids (chara_base team_1..team_3: any of the three); the order is the panel's crest order" }
 series = { type = "strings", ref = "series", doc = "source series: series by name (VR.Series.IEGO2, <Mod>.Series.<Section>)" }
 role = { type = "string", values = ["manager", "coach"], doc = "a staff card: the character has a manager / coach card" }
@@ -40,19 +48,28 @@ captains_of_teams = { type = "strings", ref = "team", doc = "game team keys (tea
 all_captains = { type = "bool", default = false, doc = "the captain of every game team (team_config captain column) joins the pool" }
 rosters = { type = "strings", doc = "game team keys (team_config): every member of those teams joins the pool (the squad a team really plays with, when its players' belong teams are other clubs)" }
 tags = { type = "strings", doc = "archetype tag names ([[VRFW.Tag]] of the passive files): every character whose [[VRFW.CharacterTags]] hold one of them joins the pool" }
+players = { type = "records", doc = "conditions of a player: whoever meets all those of one record joins the pool, read on the team itself; a list is any of its values, and a carried type (keshin, armour, totem, miximax) is true for any or the keys of the ones that count", fields = { element = { type = "strings", doc = "elements of his card" }, position = { type = "strings", doc = "main positions of his card" }, gender = { type = "strings", doc = "genders of his character" }, year = { type = "ints", doc = "school years of his character" }, keshin = { type = "any", doc = "keshin he carries" }, armour = { type = "any", doc = "keshin armours he carries, or that his keshin gives him" }, totem = { type = "any", doc = "totems he carries" }, miximax = { type = "any", doc = "miximaxes he carries" }, stats = { type = "any", doc = "the least of his own stats, by stat" }, teams = { type = "ids", ref = "team", doc = "belong teams" }, rosters = { type = "strings", doc = "game team keys whose rosters he is in" }, series = { type = "strings", ref = "series", doc = "source series" }, tags = { type = "strings", doc = "archetype tags" } } }
 captain_overrides = { type = "records", doc = "a game team's captain replaced by the declared character (the data's captain is wrong or not wanted)", fields = { team = { type = "string", required = true, doc = "game team key (team_config)" }, captain = { type = "string", ref = "character", required = true, doc = "the captain" } } }
 crests = { type = "records", doc = "exactly these crests in an empty row: a belong team's emblem of an era, or a game team's own emblem", fields = { team = { type = "string", ref = "team", doc = "belong team" }, era = { type = "string", values = ["ie", "go", "ares", "vr"], doc = "which era's emblem" }, game_team = { type = "string", doc = "game team key (team_config): its emblem" }, emblem = { type = "string", doc = "the emblem's item key (0x…)" } } }
 crest_eras = { type = "bool", default = false, doc = "a team pool's empty row shows the crests of every era of its teams (a pool of one era's series shows that era's crest)" }
 show_candidates = { type = "bool", default = false, doc = "an empty row of this pool draws its players as minifaces (first 8 persons), without team crests (pools of at most 8 persons do it anyway)" }
-hint = { type = "string", ref = "text_key", doc = "text key of an empty slot of this pool; {1} = the name of the pool's first team" }
+hint = { type = "string", ref = "text_key", doc = "text key of an empty slot of this pool; {1} = the name of the pool's first team, or what `hint_names` says" }
+same_person = { type = "any", doc = "groups of characters that are one person for every synergy of this pool ([[\"c05020110\", \"c11600020\"]])" }
+hint_names = { type = "strings", doc = "what {1} to {9} of the hint are, each \"<kind>:<key>\": team, roster (a game team), character or aura (docs/framework/synergy.md §7)" }
 
 [add.entry.SynergyPool.id]
 type = "name"
-required = true
-doc = "the pool's name (a-z 0-9 _), key <mod>.<name>"
+doc = "the pool's name (a-z 0-9 _), key <mod>.<name>; required unless extends"
 
 [add.entry.Synergy]
-doc = "a new synergy, in its own folder (docs/framework/synergy.md)"
+label = {
+  en = "Synergy",
+  es = "Sinergia",
+}
+doc = {
+  en = "a new synergy, in its own folder (docs/framework/synergy.md)",
+  es = "una sinergia nueva",
+}
 id = { type = "name", required = true, doc = "its name (The_Rebels)" }
 category = { type = "string", ref = "synergy_category", doc = "its category: one of this mod, or <mod>.<id>" }
 name = { type = "text", doc = "its name, one text per language (a new one needs it)" }
@@ -63,14 +80,22 @@ effects = { type = "table", doc = "what it gives, as the game's window shows it:
 type = "table"
 doc = "whom it needs in the team"
 fields.nexus = { type = "strings", ref = "character", doc = "one of these must be in the team" }
-fields.pool = { type = "lists", ref = "synergy_member", doc = "characters (any version of each), teams (VR.BelongTeam.Zeus) and tags (<mod>.Tag.Rebel); a list inside is one place any of them takes" }
+fields.pool = { type = "lists", ref = "synergy_member", doc = "characters (any version of each), teams (VR.BelongTeam.Zeus), tags (<mod>.Tag.Rebel) and conditions of a player ({ element = \"fire\", position = \"fw\" }: all of them, docs/framework/synergy.md §1d); a list inside is one place any of them takes" }
 fields.min = { type = "int", min = 1, doc = "how many different players of the pool; left out: one for each written" }
+fields.formation = { type = "strings", ref = "formation", doc = "the team plays one of these formations; alone, or with a pool" }
 fields.without = { type = "strings", ref = "character", doc = "persons, or cards of them (…#Normal), that never count" }
 fields.hint = { type = "text", doc = "what an empty place says" }
 
 [add.entry.SynergyEdit]
+label = {
+  en = "Synergy edit",
+  es = "Sinergia cambiada",
+}
 entry_table = "edit"
-doc = "what changes of a synergy of the game (id = \"VR.Synergy.The_Dark_Bloodline\")"
+doc = {
+  en = "what changes of a synergy of the game (id = \"VR.Synergy.The_Dark_Bloodline\")",
+  es = "lo que cambia de una sinergia del juego",
+}
 id = { type = "string", required = true, ref = "synergy", doc = "the game's synergy" }
 category = { type = "string", ref = "synergy_category", doc = "its category: one of this mod, or <mod>.<id>" }
 name = { type = "text", doc = "its name, one text per language (a new one needs it)" }
@@ -81,15 +106,23 @@ effects = { type = "table", doc = "what it gives, as the game's window shows it:
 type = "table"
 doc = "whom it needs in the team"
 fields.nexus = { type = "strings", ref = "character", doc = "one of these must be in the team" }
-fields.pool = { type = "lists", ref = "synergy_member", doc = "characters (any version of each), teams (VR.BelongTeam.Zeus) and tags (<mod>.Tag.Rebel); a list inside is one place any of them takes" }
+fields.pool = { type = "lists", ref = "synergy_member", doc = "characters (any version of each), teams (VR.BelongTeam.Zeus), tags (<mod>.Tag.Rebel) and conditions of a player ({ element = \"fire\", position = \"fw\" }: all of them, docs/framework/synergy.md §1d); a list inside is one place any of them takes" }
 fields.min = { type = "int", min = 1, doc = "how many different players of the pool; left out: one for each written" }
+fields.formation = { type = "strings", ref = "formation", doc = "the team plays one of these formations; alone, or with a pool" }
 fields.without = { type = "strings", ref = "character", doc = "persons, or cards of them (…#Normal), that never count" }
 fields.hint = { type = "text", doc = "what an empty place says" }
 
 [add.entry.SynergyNeeds]
+label = {
+  en = "Synergy needs",
+  es = "Jugadores de una sinergia",
+}
 entry_table = "add"
 main_with = "key"
-doc = "a game synergy whose condition characters are replaced by a nexus and slots filled from pools"
+doc = {
+  en = "a game synergy whose condition characters are replaced by a nexus and slots filled from pools",
+  es = "una sinergia del juego con otros personajes en su condición",
+}
 key = { type = "string", required = true, ref = "synergy", doc = "the game synergy's key (sp04003, sf02002…)" }
 same_person = { type = "any", doc = "groups of characters that are one person for distinct = \"person\" ([[\"c05020110\", \"c11600020\"]]; docs/framework/synergy.md)" }
 nexus = { type = "ids", ref = "character", person = true, doc = "one of these characters must be in the team (versions of one person); empty = no nexus" }
@@ -99,6 +132,7 @@ slots = { type = "strings", ref = "pool", doc = "one pool per slot (replaces poo
 rule = { type = "string", default = "min", values = ["min", "exact"], doc = "min: at least count players; exact: exactly count (slots need min)" }
 distinct = { type = "string", default = "person", values = ["person", "character"], doc = "person: two versions of one person count once" }
 skip_nexus_team = { type = "bool", default = false, doc = "with slots and a nexus: the slots whose pool names a belong team of the nexus are not in play" }
+formation = { type = "ids", ref = "formation", doc = "the team's formation is one of these; a synergy with it needs no pool" }
 nexus_pool = { type = "string", ref = "pool", doc = "the nexus = the members of this pool (instead of the `nexus` character list)" }
 need = { type = "int", min = 1, doc = "with slots: how many of the slots must be filled (each by a different person of a different pool); default all" }
 slot_members = { type = "bool", default = false, doc = "with slots: each slot row shows its team's crest and players (every slot pool needs teams)" }

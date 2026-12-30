@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jan_Suparo"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#9F794C", face = "#E8E6D1", iris = "#DEA383", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#9F794C", face = "#E8E6D1", iris = "#000000", skin = "#9DA2A7", zones = { hair = "c06035570_hair.png" } }
 stats = { kick = 243, control = 247, technique = 171, pressure = 225, physical = 227, intelligence = 220, agility = 201, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sidewinder" = 1,
-  "VR.Technique.Samba_Strike" = 16,
-  "VR.Technique.Z_Slash" = 27,
-  "VR.Technique.Jumping_Jack" = 38,
-}
+[techniques]
+"VR.Technique.Sidewinder" = 1
+"VR.Technique.Samba_Strike" = 16
+"VR.Technique.Z_Slash" = 27
+"VR.Technique.Jumping_Jack" = 38
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

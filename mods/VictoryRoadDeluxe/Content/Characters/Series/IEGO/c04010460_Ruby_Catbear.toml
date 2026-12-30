@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ruby_Catbear"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#D45000", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#D45000", face = "#FFC988", iris = "#DD6801", zones = { hair = "c04010460_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 197, control = 250, technique = 212, pressure = 158, physical = 178, intelligence = 180, agility = 185, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 9,
-  "VR.Technique.Boomerang_Bluff" = 15,
-  "VR.Technique.Mole_Fake" = 21,
-  "VR.Technique.Heart_Beat" = 39,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 9
+"VR.Technique.Boomerang_Bluff" = 15
+"VR.Technique.Mole_Fake" = 21
+"VR.Technique.Heart_Beat" = 39
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

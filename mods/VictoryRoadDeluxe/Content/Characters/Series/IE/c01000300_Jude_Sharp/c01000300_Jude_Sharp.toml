@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jude_Sharp@IE1"
 tags = ["brain", "noble"]
-
-[edit.base]
-birthday = { month = 4, day = 14 }
-
-[edit.model]
-colours = { hair = "#947D47", face = "#E8BD92", iris = "#9D3234", skin = "#E8BD92" }
-
-[edit.param]
+colours = { hair = "#947D47", face = "#E8BD92", iris = "#9D3234" }
 growth_pattern = "specialist"
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, stamina = 215 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 1,
-  "VR.Technique.Twin_Boost" = 1,
-  "VR.Technique.Inazuma_Break" = 1,
-  "VR.Technique.Death_Zone_2" = 55,
-}
+[base]
+birthday = { month = 4, day = 14 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Illusory_Ball" = 1
+"VR.Technique.Twin_Boost" = 1
+"VR.Technique.Inazuma_Break" = 1
+"VR.Technique.Death_Zone_2" = 55
+
+[passive]
 name = {
   en = "Mind of the Pitch",
   es = "Mente del campo",
@@ -38,21 +30,21 @@ name = {
 element = "wind"
 effects = { technique_power = "+15%", if = { technique = "VR.Technique.Inazuma_Break" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Strategist"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Strategist"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, stamina = 215 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, stamina = 215 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, stamina = 215 }
 rank = 5
 growth = "normal"

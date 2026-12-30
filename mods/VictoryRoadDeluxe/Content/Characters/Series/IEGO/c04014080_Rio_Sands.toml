@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rio_Sands"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#8D679C", face = "#C9966B", iris = "#6D3E54", skin = "#C9956B" }
-
-[edit.param]
 stats = { kick = 261, control = 247, technique = 219, pressure = 166, physical = 207, intelligence = 170, agility = 167, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 20,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Mole_Fake" = 36,
-  "VR.Technique.Giant_Beanstalk" = 44,
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 20
+"VR.Technique.Warhead" = 34
+"VR.Technique.Mole_Fake" = 36
+"VR.Technique.Giant_Beanstalk" = 44
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

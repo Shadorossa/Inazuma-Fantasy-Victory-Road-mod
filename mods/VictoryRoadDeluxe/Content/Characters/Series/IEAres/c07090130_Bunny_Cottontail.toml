@@ -1,38 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bunny_Cottontail"
 tags = ["acrobat", "trickster"]
-
-[edit.base]
-birthday = { month = 2, day = 23 }
-
-[edit.model]
-colours = { hair = "#D0A3A8", face = "#FFDECD", iris = "#669E91", skin = "#FFDECD" }
-
-[edit.param]
+colours = { hair = "#D0A3A8", face = "#FFDECD", iris = "#669E91" }
 growth_pattern = "specialist"
 stats = { kick = 329, control = 243, technique = 244, pressure = 207, physical = 184, intelligence = 225, agility = 178, stamina = 197 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rabbit_Run" = 13,
-  "VR.Technique.Aurora_Dribble" = 20,
-  "VR.Technique.Bouncing_Bunny" = 30,
-  "VR.Technique.Floral_Fiesta" = 38,
-}
+[base]
+birthday = { month = 2, day = 23 }
 
-[edit.passive]
-name = {
-  en = "Goal Cry",
-  es = "Grito de gol",
-  fr = "Cri de but",
-  de = "Torschrei",
-  it = "Urlo del gol",
-  pt = "Grito de gol",
-  ja = "ゴールの雄叫び",
-  zh_hans = "进球呐喊",
-  zh_hant = "進球吶喊",
-}
+[techniques]
+"VR.Technique.Rabbit_Run" = 13
+"VR.Technique.Aurora_Dribble" = 20
+"VR.Technique.Bouncing_Bunny" = 30
+"VR.Technique.Floral_Fiesta" = 38
+
+[passive]
+name = "Goal_Cry"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

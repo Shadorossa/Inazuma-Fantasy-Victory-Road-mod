@@ -1,38 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Reid_Rivers"
 tags = ["brain", "wall"]
-
-[edit.base]
-birthday = { month = 9, day = 25 }
-
-[edit.model]
-colours = { hair = "#5B6182", face = "#FFDECD", iris = "#D9ACA0", skin = "#FFDECD" }
-
-[edit.param]
+colours = { hair = "#5B6182", face = "#FFDECD", iris = "#5E658F" }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 196, technique = 200, pressure = 243, physical = 230, intelligence = 290, agility = 209, stamina = 126 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 13,
-  "VR.Technique.Twister_Trap" = 20,
-  "VR.Technique.Dash_Accelerator" = 30,
-  "VR.Technique.Swallow_Counter" = 38,
-}
+[base]
+birthday = { month = 9, day = 25 }
 
-[edit.passive]
-name = {
-  en = "Strong Link",
-  es = "Eslabón fuerte",
-  fr = "Maillon fort",
-  de = "Starkes Glied",
-  it = "Anello forte",
-  pt = "Vínculo forte",
-  ja = "強い絆の環",
-  zh_hans = "坚固环节",
-  zh_hant = "堅固環節",
-}
+[techniques]
+"VR.Technique.Defence_Scan" = 13
+"VR.Technique.Twister_Trap" = 20
+"VR.Technique.Dash_Accelerator" = 30
+"VR.Technique.Swallow_Counter" = 38
+
+[passive]
+name = "Strong_Link"
 effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "teammate" }, stack = { max = 3, per = "half" } }
 caps = ["own_total", "own_open"]

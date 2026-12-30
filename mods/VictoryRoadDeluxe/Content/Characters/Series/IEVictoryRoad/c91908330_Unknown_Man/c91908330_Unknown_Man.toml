@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_022"
 template = "VR.Character.Stan_Proud"
@@ -22,7 +17,7 @@ in_go2 = 0
 in_victory_road = 1
 
 [add.model]
-colours = { hair = "#50526B", face = "#FEC6AD", iris = "#BF876D", skin = "#FEC6AD", zones = { face = "c11908330_face.png", hair = "c11908330_hair.png" } }
+colours = { hair = "#3C3D5B", face = "#FEC6AD", iris = "#000000", skin = "#FEC6AD", zones = { face = "c11908330_face.png", hair = "c11908330_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_022_card"
@@ -52,11 +47,10 @@ text = {
 
 # Unknown Man: own stats and own passive Unknown Pressure (owner 2026-12-03): in his own half: the rival team's move speed -3 %
 # cards.stats: own stats: the VRD stats of its template card c01009560 with its own shift (+8 pressure, +8 physical, -8 technique, -8 kick)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-# album_hidden: out of the player album (owner 2026-12-15); the game has no face icon of him
+# hidden = "album": out of the player album (owner 2026-12-15); the game has no face icon of him
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_022"
-album_hidden = true
+hidden = "album"
 tags = ["mystic"]
 
 [edit.param]

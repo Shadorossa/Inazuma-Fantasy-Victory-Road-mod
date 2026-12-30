@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dirk_Point"
 tags = ["striker", "mystic"]
-
-[edit.model]
-colours = { hair = "#565E2F", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#565E2F", face = "#FFE1B1", iris = "#5B6469" }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 232, technique = 294, pressure = 250, physical = 144, intelligence = 270, agility = 166, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragon_Crash" = 31,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Blast_Mine" = 36,
-  "VR.Technique.Easy_Breezy" = 56,
-}
+[techniques]
+"VR.Technique.Dragon_Crash" = 31
+"VR.Technique.Warhead" = 34
+"VR.Technique.Blast_Mine" = 36
+"VR.Technique.Easy_Breezy" = 56
 
-[edit.passive]
-name = {
-  en = "Wind Finisher",
-  es = "Rematador de Viento",
-  fr = "Finisseur du Vent",
-  de = "Wind-Vollstrecker",
-  it = "Finalizzatore del Vento",
-  pt = "Finalizador do Vento",
-  ja = "風のストライカー",
-  zh_hans = "风之射手",
-  zh_hant = "風之射手",
-}
+[passive]
+name = "Wind_Finisher"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

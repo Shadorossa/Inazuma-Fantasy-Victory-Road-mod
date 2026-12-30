@@ -1,0 +1,20 @@
+type = "VRFW.Hissatsu"
+if_mod = "InazumaFantasy"
+
+[[edit]]
+id = "InazumaFantasy.Technique.Angel_Flight"
+trajectory = { points = [[0.0, 2.9]] }
+
+# Angel Flight: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "angel_flight"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev9236ff00/ev9236ff00.objbin"
+ground_effect = { effect = "firebird_flight_spirit" }
+
+[[edit.shot_aura]]
+id = "angel_flight_k000860"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev9236ff00/ev9236ff00.objbin"
+ground_effect = { effect = "firebird_flight_k000860_spirit" }
+when = { aura_model = ["k000860"] }

@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # GK/FW · mountain
-[[edit]]
-id = "VR.Character.Mark_Evans@IE1_3"
 tags = ["captain", "veteran"]
-
-[edit.base]
-birthday = { month = 8, day = 22 }
-
-[edit.model]
-colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10", skin = "#F1B787" }
-
-[edit.param]
+colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10" }
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 },
-  "VR.Technique.Dimensional_Hand" = 40,
-  "VR.Technique.Hammer_Of_Fury" = 42,
-  "VR.Technique.God_Catch" = 60,
-}
 spirit = { "VR.Keshin.Great_Genie" = 1 }
 
-[edit.passive]
+[base]
+birthday = { month = 8, day = 22 }
+
+[techniques]
+"VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 }
+"VR.Technique.Dimensional_Hand" = 40
+"VR.Technique.Hammer_Of_Fury" = 42
+"VR.Technique.God_Catch" = 60
+
+[passive]
 name = {
   en = "Back to the Start",
   es = "Vuelta a empezar",
@@ -38,6 +30,6 @@ name = {
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"

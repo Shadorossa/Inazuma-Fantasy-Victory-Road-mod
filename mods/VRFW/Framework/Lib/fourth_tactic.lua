@@ -5,6 +5,10 @@
 
 local M = {}
 
+--- Advanced: The special tactic slots a team has in the game's records: the retail ones, and with the slot the game keeps
+--- for the random super tactic (the fourth tactic).
+M.RETAIL_SLOTS, M.ENGINE_SLOTS = 3, 4
+
 local DEFAULTS = "fourth_tactic"
 
 local warned = {}   -- declarations already reported as bad (per VM)
@@ -40,6 +44,12 @@ function M.usable()
     return false, "no mod asks for it"
   end
   return true, table.concat(mods, ", ")
+end
+
+--- Advanced: The special tactics a team plays now: every slot of the record while the fourth tactic is on, else the
+--- retail ones.
+function M.slots()
+  return M.usable() and M.ENGINE_SLOTS or M.RETAIL_SLOTS
 end
 
 return M

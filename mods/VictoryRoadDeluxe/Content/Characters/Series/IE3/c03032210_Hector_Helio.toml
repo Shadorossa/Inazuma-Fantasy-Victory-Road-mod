@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hector_Helio@IE3_2"
 tags = ["wall", "rookie"]
+colours = { hair = "#0F5D79", face = "#B88E6A", iris = "#000000" }
 
-[edit.model]
-colours = { hair = "#0F5D79", face = "#B88E6A", iris = "#000000", skin = "#B88E6A" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 4,
-  "VR.Technique.Soul_Hand" = 10,
-  "VR.Technique.God_Hand_X" = 15,
-  "VR.Technique.God_Hand_V" = 62,
-}
+[techniques]
+"VR.Technique.God_Hand" = 4
+"VR.Technique.Soul_Hand" = 10
+"VR.Technique.God_Hand_X" = 15
+"VR.Technique.God_Hand_V" = 62
 
 # Hector Helio: The Lessons of David Evans, a levels passive (owner 2026-11-25): level 0 at kick-off; each rival shot he
 # saves +1 level, up to 3; a goal he concedes puts him back to level 0; his keeper moves' power +5 % per level. The player
 # page draws its level bars and ways up and down (Stack kind "levels"); every level change pops over him in the match.
-[edit.passive]
+[passive]
 name = {
   en = "The Lessons of David Evans",
   es = "Las lecciones de David Evans",
@@ -32,10 +26,10 @@ name = {
 }
 effects = { save_power = "+5%", on = { event = "VR.Event.Save", icon = "VictoryRoadDeluxe.passive_catch_self", label = "LevelWayShotSaved" }, levels = { max = 3, text = "LevelEffectSavePower" }, until = { event = "VR.Event.Rival_Goal", label = "LevelWayGoalConceded" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 189, control = 225, technique = 205, pressure = 213, physical = 232, intelligence = 240, agility = 273, stamina = 189 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.God_Hand" = 4,
   "VR.Technique.Soul_Hand" = { level = 10, grade = 1 },
@@ -43,5 +37,5 @@ techniques = {
   "VR.Technique.God_Hand_V" = 62,
 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 189 }

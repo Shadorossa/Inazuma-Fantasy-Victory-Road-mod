@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hank_Saw"
 tags = ["trickster"]
-
-[edit.model]
 colours = { hair = "#ECE6DF", face = "#F7E5CB", iris = "#907700", skin = "#F6E5CB" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 243, control = 234, technique = 259, pressure = 166, physical = 126, intelligence = 181, agility = 173, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 18,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Magmire" = 54,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 18
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Magmire" = 54
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

@@ -1,30 +1,22 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kevin_Dragonfly@IE1"
 tags = ["striker", "rebel"]
-
-[edit.base]
-birthday = { month = 5, day = 24 }
-
-[edit.model]
-colours = { hair = "#C1706C", face = "#C9966B", iris = "#0F0901", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#C1706C", face = "#C9966B", iris = "#0F0901" }
 stats = { kick = 317, control = 266, technique = 186, pressure = 159, physical = 261, intelligence = 186, agility = 184, stamina = 188 }
 rank = 3
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragon_Crash" = { level = 1, grade = 1 },
-  "VR.Technique.Dragon_Slayer" = 1,
-  "VR.Technique.Wyvern_Crash" = { level = 18, grade = 1 },
-  "VR.Technique.Wyvern_Blizzard" = 32,
-}
 spirit = { "VR.Keshin.Musashi" = 1 }
 
-[edit.passive]
+[base]
+birthday = { month = 5, day = 24 }
+
+[techniques]
+"VR.Technique.Dragon_Crash" = { level = 1, grade = 1 }
+"VR.Technique.Dragon_Slayer" = 1
+"VR.Technique.Wyvern_Crash" = { level = 18, grade = 1 }
+"VR.Technique.Wyvern_Blizzard" = 32
+
+[passive]
 name = {
   en = "Dragon and Tornado",
   es = "Dragón y tornado",
@@ -39,11 +31,11 @@ name = {
 element = "fire"
 effects = { technique_power = "+15%", if = { technique = "VR.Technique.Dragon_Tornado" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Steady_Stride"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Steady_Stride"
 
-[edit.cards.other.param]
+[cards.other.param]
 stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, stamina = 211 }
 rank = 3
 growth = "normal"

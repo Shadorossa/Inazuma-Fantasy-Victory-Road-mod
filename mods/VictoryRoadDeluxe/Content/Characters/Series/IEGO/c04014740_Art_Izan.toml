@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Art_Izan"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#EEEAD8", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#EEEAD8", face = "#C9956B" }
 growth_pattern = "specialist"
 stats = { kick = 201, control = 190, technique = 169, pressure = 301, physical = 215, intelligence = 324, agility = 208, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlpool" = 20,
-  "VR.Technique.Hey_Presto" = 24,
-  "VR.Technique.Side_Swipe" = 38,
-  "VR.Technique.Whirlwind_Force" = 60,
-}
+[techniques]
+"VR.Technique.Whirlpool" = 20
+"VR.Technique.Hey_Presto" = 24
+"VR.Technique.Side_Swipe" = 38
+"VR.Technique.Whirlwind_Force" = 60
 
-[edit.passive]
-name = {
-  en = "Wind Mist",
-  es = "Niebla de Viento",
-  fr = "Brume du Vent",
-  de = "Wind-Nebel",
-  it = "Nebbia del Vento",
-  pt = "Névoa do Vento",
-  ja = "風の霧",
-  zh_hans = "风之雾",
-  zh_hant = "風之霧",
-}
+[passive]
+name = "Wind_Mist"
 effects = { block_power = "+2%", to = { element = "wind", position = "df" } }

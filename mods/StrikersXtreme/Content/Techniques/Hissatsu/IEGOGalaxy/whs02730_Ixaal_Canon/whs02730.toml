@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Ixaal_Canon"
+trajectory = { points = [[0.0, 2.8]] }
+
+# Ixaal Canon: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "ixaal_canon"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6273ic00/ev6273ic00.objbin"
+ground_effect = { effect = "ixaal_canon_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6273sk00/ev6273sk00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

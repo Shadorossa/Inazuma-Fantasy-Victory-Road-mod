@@ -4,20 +4,29 @@ type = "VRFW.Framework.DeclSchema"
 # this schema describes the same keys for the checker and the editors.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Card.Rarity"
 version = 1
 
 [add.entry.File]
+label = {
+  en = "File",
+  es = "Rarezas del archivo",
+}
 file_root = true
-doc = "the rarities the set keeps or removes (on the set so far, before this file's edits and rarities)"
+doc = {
+  en = "the rarities the set keeps or removes (on the set so far, before this file's edits and rarities)",
+  es = "las rarezas que el grupo conserva o quita",
+}
 keep = { type = "strings", doc = "removes every other rarity of the set so far" }
 remove = { type = "strings", doc = "removes these rarities (keys such as hero, fabled, <mod>.<id>)" }
 
 [add.entry.Rarity]
 entry_table = "rarity"
 provides = "rarity"
-doc = "an own rarity: key <mod>.<id>"
+doc = {
+  en = "an own rarity: key <mod>.<id>",
+  es = "una rareza propia",
+}
 id = { type = "name", required = true, doc = "own id (a-z 0-9 _): key <mod>.<id>" }
 value = { type = "int", min = 0, max = 15, required = true, doc = "column 41 of its cards (0-15)" }
 also = { type = "ints", min = 0, max = 15, doc = "other values that are this rarity too" }
@@ -44,7 +53,10 @@ bonus = { type = "table", doc = "stat bonuses: best_stat, all_stats, passives, m
 
 [add.entry.Edit]
 entry_table = "edit"
-doc = "a change to a rarity of the game or of another mod (only the keys written change)"
+doc = {
+  en = "a change to a rarity of the game or of another mod (only the keys written change)",
+  es = "un cambio en una rareza del juego o de otro mod",
+}
 id = { type = "string", required = true, doc = "the rarity's key (legendary, <mod>.<id>)" }
 frame = { type = "int", min = 0 }
 texture = { type = "string" }

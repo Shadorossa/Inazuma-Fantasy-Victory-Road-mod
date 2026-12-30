@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Serena_Halcyon"
 tags = ["speedster", "striker"]
-
-[edit.model]
-colours = { hair = "#4B4741", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#4B4741", face = "#FFE1B1", iris = "#000000" }
 stats = { kick = 159, control = 232, technique = 252, pressure = 243, physical = 140, intelligence = 215, agility = 204, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 3,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Easy_Breezy" = 20,
-  "VR.Technique.Tornado_Tunnel" = 55,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 3
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Easy_Breezy" = 20
+"VR.Technique.Tornado_Tunnel" = 55
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Ritmo de Fuego",
-  fr = "Rythme de Feu",
-  de = "Feuer-Rhythmus",
-  it = "Ritmo di Fuoco",
-  pt = "Ritmo de Fogo",
-  ja = "火のリズム",
-  zh_hans = "火之节奏",
-  zh_hant = "火之節奏",
-}
+[passive]
+name = "Fire_Rhythm_2"
 effects = { move_speed = "+2%", to = "fire" }

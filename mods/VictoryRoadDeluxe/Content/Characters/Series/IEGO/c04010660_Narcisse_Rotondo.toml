@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Narcisse_Rotondo"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#44434F", face = "#DAC6A8", iris = "#B94951", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#44434F", face = "#DAC6A8", iris = "#B94951" }
 growth_pattern = "specialist"
 stats = { kick = 216, control = 278, technique = 186, pressure = 250, physical = 185, intelligence = 300, agility = 127, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Rapid_Fire" = 9,
-  "VR.Technique.Headbanger" = 21,
-  "VR.Technique.Vac_Attack" = 55,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Rapid_Fire" = 9
+"VR.Technique.Headbanger" = 21
+"VR.Technique.Vac_Attack" = 55
 
-[edit.passive]
-name = {
-  en = "Team Spirit",
-  es = "Espíritu de equipo",
-  fr = "Esprit d'équipe",
-  de = "Teamgeist",
-  it = "Spirito di squadra",
-  pt = "Espírito de equipe",
-  ja = "チームスピリット",
-  zh_hans = "团队精神",
-  zh_hant = "團隊精神",
-}
+[passive]
+name = "Team_Spirit"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

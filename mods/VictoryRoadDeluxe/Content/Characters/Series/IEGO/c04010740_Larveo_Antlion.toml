@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Larveo_Antlion"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#9E9B93", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#9E9B93", face = "#DAC6A8", iris = "#000000" }
 stats = { kick = 180, control = 277, technique = 250, pressure = 238, physical = 136, intelligence = 234, agility = 144, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Headbanger" = 24,
-  "VR.Technique.Bouncing_Bomb" = 32,
-  "VR.Technique.Twister_Tornado" = 71,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Headbanger" = 24
+"VR.Technique.Bouncing_Bomb" = 32
+"VR.Technique.Twister_Tornado" = 71
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "fw", same_team = true } }

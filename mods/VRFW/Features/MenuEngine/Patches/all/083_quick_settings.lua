@@ -64,7 +64,8 @@ if VRFW.quick_settings == nil then
       return nil
     end
     local before = Values(rows)
-    local spec = {rows = PanelRows(rows), focus = 1, layout = LAYOUT}
+    local spec = {rows = PanelRows(rows), focus = 1, layout = LAYOUT,
+      title = VRFW.host.text("VRFW.Text.QuickSettings")}
     if menu ~= nil then
       VRFW.menu_input.while_off(menu, VRFW.list_panel.show, spec)
     else

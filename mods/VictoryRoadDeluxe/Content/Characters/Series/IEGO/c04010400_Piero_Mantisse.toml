@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Piero_Mantisse"
 tags = ["trickster", "cannon"]
-
-[edit.model]
-colours = { hair = "#8EAD6A", face = "#DAC6A8", iris = "#B63C42", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#8EAD6A", face = "#DAC6A8", iris = "#B63C42" }
 growth_pattern = "specialist"
 stats = { kick = 140, control = 231, technique = 339, pressure = 227, physical = 171, intelligence = 201, agility = 165, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 6,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Pincer_Pinch" = 39,
-  "VR.Technique.Gungnir" = 47,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 6
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Pincer_Pinch" = 39
+"VR.Technique.Gungnir" = 47
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

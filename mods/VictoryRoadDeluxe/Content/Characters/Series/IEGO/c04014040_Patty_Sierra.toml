@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Patty_Sierra"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#7C5C54", face = "#FFE1B1", iris = "#B85172", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#7C5C54", face = "#FFE1B1", iris = "#B85172", zones = { hair = "c04014040_hair.png" } }
 stats = { kick = 192, control = 225, technique = 198, pressure = 149, physical = 273, intelligence = 178, agility = 224, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shadow_Catch" = 2,
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Shot_Trap" = 22,
-  "VR.Technique.Capoeira_Grab" = 39,
-}
+[techniques]
+"VR.Technique.Shadow_Catch" = 2
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Shot_Trap" = 22
+"VR.Technique.Capoeira_Grab" = 39
 
-[edit.passive]
-name = {
-  en = "Fire Reflexes",
-  es = "Reflejos de Fuego",
-  fr = "Réflexes de Feu",
-  de = "Feuer-Reflexe",
-  it = "Riflessi di Fuoco",
-  pt = "Reflexos de Fogo",
-  ja = "火の反射神経",
-  zh_hans = "火之反射",
-  zh_hant = "火之反射",
-}
+[passive]
+name = "Fire_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

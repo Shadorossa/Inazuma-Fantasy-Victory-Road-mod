@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tog_Romack"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#AA89BE", face = "#AA89BE", iris = "#8FC320", skin = "#F7E2F5" }
-
-[edit.param]
+colours = { hair = "#AA89BE", face = "#AA89BE", iris = "#D93C37", skin = "#F7E2F5" }
 stats = { kick = 242, control = 238, technique = 305, pressure = 223, physical = 146, intelligence = 258, agility = 169, stamina = 234 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Brimstone_Rain" = 25,
-  "VR.Technique.Shooting_Star" = 30,
-  "VR.Technique.The_Ikaros" = 38,
-  "VR.Technique.Rock_Hammer" = 42,
-}
+[techniques]
+"VR.Technique.Brimstone_Rain" = 25
+"VR.Technique.Shooting_Star" = 30
+"VR.Technique.The_Ikaros" = 38
+"VR.Technique.Rock_Hammer" = 42
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

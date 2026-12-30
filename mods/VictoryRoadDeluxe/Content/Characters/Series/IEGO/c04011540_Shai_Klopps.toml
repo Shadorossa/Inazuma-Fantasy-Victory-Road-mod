@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shai_Klopps"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#CACDD0", face = "#DAC6A8", iris = "", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "", face = "#DAC6A8" }
 growth_pattern = "specialist"
 stats = { kick = 163, control = 193, technique = 119, pressure = 224, physical = 277, intelligence = 250, agility = 190, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.The_Wall" = 25,
-  "VR.Technique.Jumbo_Sandwich" = 27,
-  "VR.Technique.Okehazama_Ravine" = 49,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.The_Wall" = 25
+"VR.Technique.Jumbo_Sandwich" = 27
+"VR.Technique.Okehazama_Ravine" = 49
 
-[edit.passive]
-name = {
-  en = "Wall Specialist",
-  es = "Especialista en Muro",
-  fr = "Spécialiste du Mur",
-  de = "Mauer-Spezialist",
-  it = "Specialista del Muro",
-  pt = "Especialista em Muro",
-  ja = "壁のスペシャリスト",
-  zh_hans = "铁壁专家",
-  zh_hant = "鐵壁專家",
-}
+[passive]
+name = "Wall_Specialist"
 element = "mountain"
 effects = { technique_power = "+5%", if = { technique = "VR.Technique.The_Wall" }, per = "wall" }

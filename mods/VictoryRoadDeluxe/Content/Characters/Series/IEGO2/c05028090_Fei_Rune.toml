@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · forest
-[[edit]]
-id = "VR.Character.Fei_Rune@GO2_4"
 tags = ["captain", "rookie"]
-
-[edit.model]
-colours = { hair = "#3089EF", face = "#C9966B", iris = "#2A98A9", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#3089EF", face = "#C9966B", iris = "#2A98A9" }
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 7,
-  "VR.Technique.Dance_On_Air" = 13,
-  "VR.Technique.Ozone_Flayer" = 40,
-  "VR.Technique.Splitting_Hares" = 52,
-}
 spirit = { "VR.Keshin.Sir_Rabby" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 7
+"VR.Technique.Dance_On_Air" = 13
+"VR.Technique.Ozone_Flayer" = 40
+"VR.Technique.Splitting_Hares" = 52
+
+[passive]
 name = {
   en = "First Leap of the Day",
   es = "Primer salto del día",
@@ -36,6 +28,6 @@ name = {
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Time_Acrobat"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Time_Acrobat"

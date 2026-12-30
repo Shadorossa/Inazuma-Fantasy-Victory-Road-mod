@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Dragnova_Strike"
+trajectory = { points = [[0.0, 1.21]] }
+
+# Dragnova Strike: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "wolf_strike_void"
+aura = "wolf_strike"
+like = "VR.Effect.Technique_Shot_Void"
+ground_effect = { effect = "wolf_strike_void_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6270sk20/ev6270sk20.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

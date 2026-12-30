@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shaula_Toxbarb"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#D56F6B", face = "#BA8D6C", iris = "#A3657A", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#D56F6B", face = "#BA8D6C", iris = "#A3657A" }
 stats = { kick = 302, control = 242, technique = 231, pressure = 196, physical = 204, intelligence = 211, agility = 198, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cupids_Arrow" = 1,
-  "VR.Technique.Seal_Matrix" = 18,
-  "VR.Technique.Major_Miner" = 30,
-  "VR.Technique.Flower_Plower" = 39,
-}
+[techniques]
+"VR.Technique.Cupids_Arrow" = 1
+"VR.Technique.Seal_Matrix" = 18
+"VR.Technique.Major_Miner" = 30
+"VR.Technique.Flower_Plower" = 39
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

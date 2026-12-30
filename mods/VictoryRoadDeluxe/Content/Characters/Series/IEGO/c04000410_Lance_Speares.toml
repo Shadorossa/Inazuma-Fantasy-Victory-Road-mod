@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lance_Speares"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#ECE9D8", face = "#BB8652", iris = "#0B0704", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#ECE9D8", face = "#BB8652", iris = "#0B0704" }
 stats = { kick = 224, control = 228, technique = 181, pressure = 216, physical = 188, intelligence = 236, agility = 236, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Nitro_Slap" = 7,
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.Power_Spike" = 31,
-  "VR.Technique.Power_Shield" = 31,
-}
+[techniques]
+"VR.Technique.Nitro_Slap" = 7
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.Power_Spike" = 31
+"VR.Technique.Power_Shield" = 31
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweiter Atem",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウインド",
-  zh_hans = "再度振作",
-  zh_hant = "再度振作",
-}
+[passive]
+name = "Second_Wind"
 effects = { stamina = "+5%", to = "team" }

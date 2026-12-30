@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "gatekeepers"
@@ -7,14 +6,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Grand_Celesta_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Grand_Celesta_Stadium", image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx", image_name = "ev_ch_s21g001_0502", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Grand_Celesta_Stadium",
+      image = "ev_chronicle_img/ev_ch_s21g001_0502.g4tx",
+      image_name = "ev_ch_s21g001_0502",
+    },
+  },
+]
 same_as = ["tm_cro_original_0100"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "ie3_dream_m04_home"
+kit = "VR.Kit.Gatekeepers"
 emblem = "VR.Crest.Gatekeepers"
-tactics = ["VR.Technique.Grand_Plan", "VR.Technique.Box_Lock", "VR.Technique.Absolute_Barrier"]
-skills = []
+tactics = [
+  "VR.Technique.Grand_Plan",
+  "VR.Technique.Box_Lock",
+  "VR.Technique.Absolute_Barrier",
+]
 stadium = "VR.Stadium.Grand_Celesta_Stadium"
 captain = "VR.Character.Lindalyn_Berny"
 members = [

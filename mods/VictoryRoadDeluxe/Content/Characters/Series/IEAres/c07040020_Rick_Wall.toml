@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rick_Wall"
 tags = ["wall", "veteran"]
-
-[edit.base]
-birthday = { month = 9, day = 3 }
-
-[edit.model]
-colours = { hair = "#4A647F", face = "#BA835A", iris = "#51316E", skin = "#BA835A" }
-
-[edit.param]
+colours = { hair = "#4A647F", face = "#BA835A", iris = "#51316E" }
 growth_pattern = "specialist"
 stats = { kick = 207, control = 251, technique = 257, pressure = 197, physical = 178, intelligence = 234, agility = 182, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = 13,
-  "VR.Technique.Circus_Block" = 20,
-  "VR.Technique.Desert_Blast" = 30,
-  "VR.Technique.Dark_Tornado" = 30,
-}
+[base]
+birthday = { month = 9, day = 3 }
 
-[edit.passive]
+[techniques]
+"VictoryRoadDeluxe.Technique.The_Wall_Ares" = 13
+"VR.Technique.Circus_Block" = 20
+"VR.Technique.Desert_Blast" = 30
+"VR.Technique.Dark_Tornado" = 30
+
+[passive]
 name = {
   en = "Serene Pulse",
   es = "Pulso sereno",

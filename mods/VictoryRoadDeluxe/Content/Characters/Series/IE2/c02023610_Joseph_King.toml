@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
 # Owner 2026-11-23: the red-haired Genda figure is the pose of his Royal Academy Redux identity.
-[[edit]]
-id = "VR.Character.Joseph_King@IE2"
 tags = ["wall", "noble"]
-
-[edit.base]
-birthday = { month = 4, day = 14 }
-
-[edit.model]
-colours = { hair = "#823C08", face = "#EAB686", iris = "#46585C", skin = "#EAB686" }
-
-[edit.param]
+colours = { hair = "#823C08", face = "#EAB686", iris = "#46585C" }
 stats = { kick = 177, control = 194, technique = 193, pressure = 239, physical = 252, intelligence = 212, agility = 261, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Shield" = 1,
-  "VR.Technique.Infinite_Wall" = { level = 1, grade = 2 },
-  "VR.Technique.Drill_Smasher" = 10,
-  "VR.Technique.Full_Power_Shield" = 26,
-}
+[base]
+birthday = { month = 4, day = 14 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Power_Shield" = 1
+"VR.Technique.Infinite_Wall" = { level = 1, grade = 2 }
+"VR.Technique.Drill_Smasher" = 10
+"VR.Technique.Full_Power_Shield" = 26
+
+[passive]
 name = {
   en = "Imperial Pride",
   es = "Orgullo imperial",
@@ -36,5 +28,5 @@ name = {
 }
 effects = { catch_power = "+5%", per = "royal_academy" }
 
-[edit.motion]
+[motion]
 menu_pose = "VictoryRoadDeluxe.Pose.Kojiro_Genda_490206200"

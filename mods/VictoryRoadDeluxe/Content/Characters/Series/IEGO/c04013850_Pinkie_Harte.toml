@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pinkie_Harte"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#E5DDD9", face = "#F0CFB0", iris = "#6EA0A0", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#7EC1A3", face = "#F0CFB0", iris = "#6EA0A0", skin = "#EFCFB0" }
 growth_pattern = "specialist"
 stats = { kick = 155, control = 261, technique = 255, pressure = 173, physical = 149, intelligence = 215, agility = 197, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 10,
-  "VR.Technique.Hoopsie_Daisy" = 21,
-  "VR.Technique.Maestros_Call" = 38,
-  "VR.Technique.Ribbon_Shower" = 64,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 10
+"VR.Technique.Hoopsie_Daisy" = 21
+"VR.Technique.Maestros_Call" = 38
+"VR.Technique.Ribbon_Shower" = 64
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

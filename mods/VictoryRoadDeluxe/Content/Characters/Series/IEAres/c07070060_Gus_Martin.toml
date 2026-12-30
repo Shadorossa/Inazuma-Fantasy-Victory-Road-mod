@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gus_Martin@Ares"
 tags = ["brain", "trickster"]
-
-[edit.base]
-birthday = { month = 5, day = 10 }
-
-[edit.model]
-colours = { hair = "#5F4012", face = "#FDC7A1", iris = "", skin = "#FCC7A1" }
-
-[edit.param]
+colours = { hair = "#5F4012", face = "#FDC7A1", skin = "#FCC7A1" }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 225, technique = 186, pressure = 238, physical = 250, intelligence = 348, agility = 154, stamina = 173 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 13,
-  "VR.Technique.Clone_Faker" = 20,
-  "VR.Technique.Heel_Drop" = 30,
-  "VR.Technique.Ultra_Moon" = 38,
-}
+[base]
+birthday = { month = 5, day = 10 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Killer_Slide" = 13
+"VR.Technique.Clone_Faker" = 20
+"VR.Technique.Heel_Drop" = 30
+"VR.Technique.Ultra_Moon" = 38
+
+[passive]
 name = {
   en = "Shadow Double",
   es = "Doble de sombra",

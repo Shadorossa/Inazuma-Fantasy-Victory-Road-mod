@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Radd_Ischer"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#567319", face = "#FAEDD9", iris = "#000000", skin = "#FAEDD9" }
-
-[edit.param]
+colours = { hair = "#567319", face = "#FAEDD9", iris = "#000000", zones = { hair = "c03033670_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 173, control = 176, technique = 196, pressure = 259, physical = 254, intelligence = 261, agility = 204, stamina = 209 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Charge" = { level = 1, grade = 1 },
-  "VR.Technique.Runaway_Train" = 15,
-  "VR.Technique.Jumbo_Sandwich" = 22,
-  "VR.Technique.Volcano_Cut" = 56,
-}
+[techniques]
+"VR.Technique.Power_Charge" = { level = 1, grade = 1 }
+"VR.Technique.Runaway_Train" = 15
+"VR.Technique.Jumbo_Sandwich" = 22
+"VR.Technique.Volcano_Cut" = 56
 
-[edit.passive]
+[passive]
 name = {
   en = "Ground-Level Discharge",
   es = "Descarga a ras de suelo",

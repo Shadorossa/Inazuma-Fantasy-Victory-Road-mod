@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Andy_Kareem"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#CA933B", face = "#FFE1B1", iris = "#008C88", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#B9A483", face = "#FFE1B1", iris = "#008C88" }
 stats = { kick = 209, control = 211, technique = 188, pressure = 223, physical = 219, intelligence = 279, agility = 176, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pancake_Defence" = 13,
-  "VR.Technique.Cyclone_Sprint" = 17,
-  "VR.Technique.Mystifying_Mist" = 19,
-  "VR.Technique.Willy_Willy" = 31,
-}
+[techniques]
+"VR.Technique.Pancake_Defence" = 13
+"VR.Technique.Cyclone_Sprint" = 17
+"VR.Technique.Mystifying_Mist" = 19
+"VR.Technique.Willy_Willy" = 31
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

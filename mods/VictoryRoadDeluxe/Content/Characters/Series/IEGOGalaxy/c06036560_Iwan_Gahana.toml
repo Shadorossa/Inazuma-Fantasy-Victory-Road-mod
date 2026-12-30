@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Iwan_Gahana"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#FFEBEC", face = "#E7E7E7", iris = "#32719C", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#FFEBEC", face = "#E7E7E7", iris = "#32719C" }
 stats = { kick = 266, control = 203, technique = 192, pressure = 205, physical = 201, intelligence = 203, agility = 228, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 1,
-  "VR.Technique.All_Star" = 30,
-  "VR.Technique.Gravitation" = 38,
-  "VR.Technique.Crystal_Barrier" = 44,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 1
+"VR.Technique.All_Star" = 30
+"VR.Technique.Gravitation" = 38
+"VR.Technique.Crystal_Barrier" = 44
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

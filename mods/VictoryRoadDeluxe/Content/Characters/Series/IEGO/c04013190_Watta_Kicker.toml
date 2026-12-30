@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Watta_Kicker"
 tags = ["trickster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#59736A", face = "#F8C89A", iris = "#E5C213", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#59736A", face = "#F8C89A", iris = "#E5C213" }
 growth_pattern = "specialist"
 stats = { kick = 163, control = 236, technique = 306, pressure = 182, physical = 201, intelligence = 204, agility = 198, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 32,
-  "VR.Technique.Log_Roll" = 35,
-  "VR.Technique.Athenas_Anthem" = 38,
-  "VR.Technique.Mushroom_Hop" = 42,
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 32
+"VR.Technique.Log_Roll" = 35
+"VR.Technique.Athenas_Anthem" = 38
+"VR.Technique.Mushroom_Hop" = 42
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

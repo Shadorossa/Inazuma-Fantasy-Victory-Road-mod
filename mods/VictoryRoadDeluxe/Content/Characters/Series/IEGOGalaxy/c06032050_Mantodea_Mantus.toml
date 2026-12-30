@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mantodea_Mantus"
 tags = ["brain", "captain"]
-
-[edit.model]
 colours = { hair = "#D4D7A0", face = "#F7E2F5", iris = "#8DCEB8", skin = "#F6E2F5" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 181, control = 244, technique = 250, pressure = 176, physical = 217, intelligence = 213, agility = 186, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mushroom_Hop" = 7,
-  "VR.Technique.Bindweed" = 19,
-  "VR.Technique.Maestros_Call" = 30,
-  "VR.Technique.Big_Ball_Trick" = 49,
-}
+[techniques]
+"VR.Technique.Mushroom_Hop" = 7
+"VR.Technique.Bindweed" = 19
+"VR.Technique.Maestros_Call" = 30
+"VR.Technique.Big_Ball_Trick" = 49
 
-[edit.passive]
-name = {
-  en = "Breathing Down Their Neck",
-  es = "Aliento en la nuca",
-  fr = "Souffle dans la nuque",
-  de = "Im Nacken",
-  it = "Fiato sul collo",
-  pt = "Bafo na nuca",
-  ja = "背後に迫る息",
-  zh_hans = "紧追不舍",
-  zh_hant = "緊追不捨",
-}
+[passive]
+name = "Breathing_Down_Their_Neck"
 effects = { pressure = "+2%", to = "team" }

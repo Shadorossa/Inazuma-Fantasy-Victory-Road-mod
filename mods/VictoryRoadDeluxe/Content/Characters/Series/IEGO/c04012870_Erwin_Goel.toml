@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Erwin_Goel"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#3A5856", face = "#FFC988", iris = "#9CA64E", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#3A5856", face = "#FFC988", iris = "#9CA64E" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 181, technique = 240, pressure = 230, physical = 239, intelligence = 243, agility = 197, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Equation" = 18,
-  "VR.Technique.Mystifying_Mist" = 26,
-  "VR.Technique.Kangaroo_Kick" = 27,
-  "VR.Technique.Big_Ball_Trick" = 47,
-}
+[techniques]
+"VR.Technique.Defence_Equation" = 18
+"VR.Technique.Mystifying_Mist" = 26
+"VR.Technique.Kangaroo_Kick" = 27
+"VR.Technique.Big_Ball_Trick" = 47
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Celia_Hills@IE1"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#565562", face = "#FEC19B", iris = "#28302B", skin = "#FEC19B" }
-
-[edit.param]
+colours = { hair = "#565562", face = "#FEC19B", iris = "#5A6A5F" }
 growth_pattern = "specialist"
 stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, stamina = 186 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 1,
-  "VR.Technique.Illusory_Ball" = 1,
-  "VR.Technique.Field_Of_Force" = 50,
-  "VR.Technique.Death_Zone_2" = 70,
-}
+[techniques]
+"VR.Technique.Defence_Scan" = 1
+"VR.Technique.Illusory_Ball" = 1
+"VR.Technique.Field_Of_Force" = 50
+"VR.Technique.Death_Zone_2" = 70
 
-[edit.passive]
+[passive]
 name = {
   en = "Reporter's Eyes",
   es = "Ojos de reportera",
@@ -33,6 +25,6 @@ name = {
 }
 effects = { intelligence = "+3%", to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Leap_Of_Joy"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Leap_Of_Joy"

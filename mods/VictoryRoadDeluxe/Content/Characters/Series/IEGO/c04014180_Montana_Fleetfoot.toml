@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Montana_Fleetfoot"
 tags = ["trickster", "speedster"]
-
-[edit.model]
-colours = { hair = "#435162", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#435162", face = "#F8C89A", iris = "#2B2D4B" }
 growth_pattern = "specialist"
 stats = { kick = 238, control = 244, technique = 255, pressure = 150, physical = 200, intelligence = 163, agility = 167, stamina = 126 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 13,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Dragster" = 34,
-  "VR.Technique.Dragon_Drive" = 46,
-}
+[techniques]
+"VR.Technique.Bewildered" = 13
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Dragster" = 34
+"VR.Technique.Dragon_Drive" = 46
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

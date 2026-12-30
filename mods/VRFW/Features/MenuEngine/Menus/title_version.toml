@@ -1,58 +1,30 @@
 # ---- the retail label ----------------------------------------------------------------------------------------------
 type = "VRFW.Menu"
-# The framework's title version label (docs/internal/lua-hosts.md §6.1): «ver.7.2.1  VRFW 0.4.0f». The suffix's quad
+# The framework's title version label (docs/internal/lua-hosts.md §6.1): «ver.7.3.1  VRFW 0.4.0f». The suffix's quad
+# Its row sits in the layer group `common` (full game and demo share it since v7.3.1), so the word goes there too.
 # («f», «-beta1»: a copy of _gtxt_ver01, `suffix_joint` of tools/data/title_version_word.toml) is a generated placement row.
 
 # The retail X.YY ZZZ group is off screen; vrfw art title-word writes the other positions to title_version_placement.toml.
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
-joint = "_gtxt_dot03"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
-joint = "_num_save01"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
-joint = "_num_save02"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
-joint = "_num_net01"
-offset = [0.0, 3000.0, 0.0]
+joints = [
+  { joint = "_gtxt_dot03", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_save01", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_save02", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_net01", offset = [0.0, 3000.0, 0.0] },
+]
 
 # The word layer: a copy of the label layout with the word (its box) and the framework version A.B.C.
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
 from = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
-joint = "_gtxt_ver01"
-scale = [120.0, 36.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
-joint = "_gtxt_dot03"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
-joint = "_num_save01"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
-joint = "_num_save02"
-offset = [0.0, 3000.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4pkm"
-joint = "_num_net01"
-offset = [0.0, 3000.0, 0.0]
+joints = [
+  { joint = "_gtxt_ver01", scale = [120.0, 36.0, 1.0] },
+  { joint = "_gtxt_dot03", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_save01", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_save02", offset = [0.0, 3000.0, 0.0] },
+  { joint = "_num_net01", offset = [0.0, 3000.0, 0.0] },
+]
 
 # ---- the word's layer ----------------------------------------------------------------------------------------------
 # The word layer's object keeps the number primitives: Features/Title/Patches/title_menu_2/100_version_label.lua fills them.
@@ -68,5 +40,5 @@ set = [
 [[VRFW.MenuPatch]]
 menu = "title_menu_2"
 add_layer = { name = "vrfw_title_word", object = "vrfw_title_word", count = 1, align = ["right", "top"], after = "title02_04_version", groups = [
-    { group = "title_menu_2", flags = [0, 1, 0, 0, 1, 0], after = "title02_04_version" },
+    { group = "common", flags = [0, 1, 0, 0, 1, 0], after = "title02_04_version" },
 ] }

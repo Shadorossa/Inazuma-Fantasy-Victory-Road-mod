@@ -273,6 +273,7 @@ if VRFW.bank_set_grid == nil then
     VRFW.host.menu_command(C.LIST_FOCUS_ROW, G.LIST, row)
     show_focused()
     log("player", VRFW.ids.hex_text(handle), "filtered:", #entries, "card(s)")
+    VRFW.guide.moment("VRFW.bank_sets")
     return true
   end
 

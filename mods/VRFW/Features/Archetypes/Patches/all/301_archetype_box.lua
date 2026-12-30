@@ -34,24 +34,29 @@ if type(rawget(_ENV, "UpdateTeamBuildTypeInfo")) == "function" and VRFW.host ~= 
   local BAR_FILL, BAR_FILL_SLOT = VRFW.name_ids._icon_archetype_bar_fill, VRFW.name_ids.icon_archetype_bar_fill
   local BAR_LEAST, BAR_LEAST_SLOT = VRFW.name_ids._icon_archetype_bar_least, VRFW.name_ids.icon_archetype_bar_least
   local BAR_X, BAR_Y, BAR_W, BAR_H, MARK_W, MARK_H = 110, 1, 280, 5, 2, 11
-  local BACK_COLOUR, LEAST_COLOUR = VRFW.name_ids.vrfw_archetype_bar_back, VRFW.name_ids.vrfw_archetype_bar_least
-  local MAIN_COLOUR, OTHER_COLOUR = VRFW.name_ids.vrfw_archetype_bar_main, VRFW.name_ids.vrfw_archetype_bar_other
-  local WAITING_COLOUR = VRFW.name_ids.vrfw_archetype_bar_waiting
   local ICON_X, MAIN_ICON, OTHER_ICON, PLATE_EDGE = 78, 40, 34, 4
   local LINE_X, LINE_Y, LINE_W, LINE_H = 435, -55, 18, 106
   local DETAIL_W = 440
-  local GOLD, WHITE, GREY = 0xD08A30, 0xFFFFFF, 0xB3B3B3  -- the main archetype's row, another one's, one not in yet
+  -- the palette roles of the texts (docs/framework/ui-palette.md): the main archetype's row, another one's, one not in yet
+  local GOLD, INK, DIM = "gold_text", "text", "text_dim"
   local BROWN_LINE = VRFW.name_ids.vrfw_archetype_line_brown
   local DARK_PLATE = VRFW.name_ids.vrfw_archetype_plate
+  -- the plain colours of a bar: its back, the mark, the points of the main one, of another one and of one not in yet. The
+  -- game's balloon is light and the dark theme's dark, so the back, the mark and another one's points trade places.
+  local MAIN_BAR, WAITING_BAR = VRFW.name_ids.vrfw_archetype_bar_main, VRFW.name_ids.vrfw_archetype_bar_waiting
+  local ON_DARK = { back = VRFW.name_ids.vrfw_archetype_bar_back, mark = VRFW.name_ids.vrfw_archetype_bar_least,
+    main = MAIN_BAR, other = VRFW.name_ids.vrfw_archetype_bar_other, waiting = WAITING_BAR }
+  local ON_LIGHT = { back = VRFW.name_ids.vrfw_archetype_bar_other, mark = DARK_PLATE,
+    main = MAIN_BAR, other = VRFW.name_ids.vrfw_archetype_bar_back, waiting = WAITING_BAR }
 
   local has_rows = false                        -- the balloon holds the rows of the team shown
   local balloon_on = false                      -- what the game last told its balloon: shown or hidden
 
   VRFW.paint.hidden({ ROWS })
 
-  local function text(instance, node, value, colour)
+  local function text(instance, node, value, role)
     VRFW.host.menu_command(C.SET_MENU_TEXT_STRING, ROWS, node, value, instance)
-    VRFW.host.menu_command(C.TEXT_COLOUR, ROWS, instance, node, true, VRFW.text_colour(colour))
+    VRFW.ui_palette.ink(ROWS, instance, node, role)
   end
 
   local function square(instance, node, side)
@@ -70,15 +75,15 @@ if type(rawget(_ENV, "UpdateTeamBuildTypeInfo")) == "function" and VRFW.host ~= 
     return table.concat(lines, "\n")
   end
 
-  -- the bar of `points` of `most`, in `colour`, with a mark at `needed` points; the x of the fill's end and of the mark
-  local function draw_bar(instance, points, most, colour, needed)
+  -- the bar of `points` of `most`, in colour `fill` of `bar` (ON_DARK or ON_LIGHT), with a mark at `needed` points; the x of the fill's end and of the mark
+  local function draw_bar(instance, points, most, bar, fill, needed)
     local A = VRFW.archetype
     local filled, mark = BAR_W * math.min(1, points / most), BAR_X + BAR_W * math.min(1, needed / most)
-    A.sprite(ROWS, instance, A.ICONS, BACK_COLOUR, BAR_BACK_SLOT)
+    A.sprite(ROWS, instance, A.ICONS, bar.back, BAR_BACK_SLOT)
     A.quad(ROWS, instance, BAR_BACK, BAR_X, BAR_Y, BAR_W, BAR_H)
-    A.sprite(ROWS, instance, A.ICONS, colour, BAR_FILL_SLOT)
+    A.sprite(ROWS, instance, A.ICONS, bar[fill], BAR_FILL_SLOT)
     A.quad(ROWS, instance, BAR_FILL, BAR_X, BAR_Y, filled, BAR_H)
-    A.sprite(ROWS, instance, A.ICONS, LEAST_COLOUR, BAR_LEAST_SLOT)
+    A.sprite(ROWS, instance, A.ICONS, bar.mark, BAR_LEAST_SLOT)
     A.quad(ROWS, instance, BAR_LEAST, mark - MARK_W / 2, BAR_Y + (MARK_H - BAR_H) / 2, MARK_W, MARK_H)
     return BAR_X + filled, mark
   end
@@ -97,26 +102,27 @@ if type(rawget(_ENV, "UpdateTeamBuildTypeInfo")) == "function" and VRFW.host ~= 
   end
 
   -- the points of a row: the bar, the most ones on its right, the team's and the least ones under it
-  local function draw_points(instance, points, of, colour, ink)
+  local function draw_points(instance, points, of, fill, ink)
     local said = string.format("%d", points)
     local least = VRFW.archetype.text("archetype_points_least", string.format("%d", of.needed))
-    text(instance, MOST, string.format("%d", of.most), GREY)
+    text(instance, MOST, string.format("%d", of.most), DIM)
     text(instance, POINTS, said, ink)
-    text(instance, LEAST, least, GREY)
+    text(instance, LEAST, least, DIM)
     local function wide(node, value, size)
       return VRFW.text_fold.measure(ROWS, instance, node, value) or VRFW.text_fold.width(value, size)
     end
-    local fill_end, mark = draw_bar(instance, points, of.most, colour, of.needed)
+    local bar = VRFW.ui_palette.is_dark() and ON_DARK or ON_LIGHT
+    local fill_end, mark = draw_bar(instance, points, of.most, bar, fill, of.needed)
     local points_x, least_x = number_places(fill_end, mark, wide(POINTS, said, 14), wide(LEAST, least, 12))
     VRFW.host.menu_command(C.NODE_POSITION, ROWS, instance, POINTS_PAGE, 0, points_x)
     VRFW.host.menu_command(C.NODE_POSITION, ROWS, instance, LEAST_PAGE, 0, least_x)
   end
 
-  -- the colours of the row of `x`: its bar's and its texts'
+  -- the colours of the row of `x`: its points' in the bar and its texts'
   local function row_colours(x, main, of)
-    if main then return MAIN_COLOUR, GOLD end
-    if x == of.waiting then return WAITING_COLOUR, GREY end
-    return OTHER_COLOUR, WHITE
+    if main then return "main", GOLD end
+    if x == of.waiting then return "waiting", DIM end
+    return "other", INK
   end
 
   -- the row of `x`, archetype `i` of `count`, with the points `of` the team (A.team_points)
@@ -129,12 +135,12 @@ if type(rawget(_ENV, "UpdateTeamBuildTypeInfo")) == "function" and VRFW.host ~= 
     square(instance, PLATE, side + PLATE_EDGE)
     A.sprite(ROWS, instance, A.ICONS, A.icon(x.number), ICON_OWN_SLOT)
     square(instance, ICON, side)
-    local bar, ink = row_colours(x, main, of)
+    local fill, ink = row_colours(x, main, of)
     text(instance, MAIN_NAME, main and A.name(x.number) or "", ink)
     text(instance, OTHER_NAME, main and "" or A.name(x.number), ink)
-    draw_points(instance, x.points, of, bar, ink)
-    for _, node in ipairs(EMPTY) do text(instance, node, "", WHITE) end
-    text(instance, DETAIL, main and in_lines(A.explanation(x.number)) or "", WHITE)
+    draw_points(instance, x.points, of, fill, ink)
+    for _, node in ipairs(EMPTY) do text(instance, node, "", INK) end
+    text(instance, DETAIL, main and in_lines(A.explanation(x.number)) or "", INK)
     -- the line beside the explanation: the main archetype's row only
     if main then
       A.sprite(ROWS, instance, A.ICONS, BROWN_LINE, LINE_SLOT)

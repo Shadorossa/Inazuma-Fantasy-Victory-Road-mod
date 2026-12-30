@@ -90,7 +90,7 @@ if VRFW.card_skin_menu == nil then
     if not skin.token then return nil end
     local item, cost = VRFW.host.command(Cmd.VRFW_CARD_SKIN_TOKEN_PRICE, skin.key)
     if type(item) ~= "number" then return nil end
-    cost = VRFW.recruit.price(tonumber(cost) or 1)   -- the framework's price: «x0» while prices are free
+    cost = tonumber(cost) or 1   -- always charged: free prices do not cover card looks (owner 2026-12-25)
     row.locked, row.cost = true, {count = cost, item = item}
     row.act = {buy = skin, item = item, cost = cost}
     return row

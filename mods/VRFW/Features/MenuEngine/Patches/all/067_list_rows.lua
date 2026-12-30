@@ -31,16 +31,17 @@ if VRFW.list_rows == nil then
       GOAL_CELEBRATION = 4,
       AUTO_EQUIP_BEANS = 5,
     },
-    -- retail row kinds of «Caseta del club» (play_guide_top_menu, the chunk's list local t)
-    PLAY_GUIDE_ROW = {
-      HELP = 0,                       -- Help (help_movie)
-      VICTORY_GALLERY = 1,
-      SCENE_ARCHIVE = 2,              -- scene_archive_menu
-      ACHIEVEMENTS = 3,
+    -- retail row kinds of «Información» (information_top_menu, the chunk's list local t)
+    INFORMATION_ROW = {
+      ADVENT_CALENDAR = 0,
+      NOTIFICATIONS = 1,
+      GIFT_CODE = 2,
+      CLAIM_BONUS = 3,
     },
     PLAYER_COMMANDS = "team_dock.player_commands",
     TEAM_COMMANDS = "formation.team_commands",
-    PLAY_GUIDE = "play_guide.rows",   -- the row kinds of play_guide_top_menu (the retail chunk's list local t)
+    FOCUS_PREFIX = "vrfw_list_rows_focus.",   -- + a list's name: the parameter with the row id its list opens on
+    INFORMATION = "information.rows", -- the row kinds of information_top_menu (the retail chunk's list local t)
     -- the list window sizes of sub_window_group getMaxParamNum, shortest first: the rows each shows and its size code
     SIZE_CODES = {{rows = 2, code = 0}, {rows = 3, code = 1}, {rows = 4, code = 2}, {rows = 5, code = 6},
       {rows = 6, code = 3}, {rows = 7, code = 7}, {rows = 8, code = 8}, {rows = 9, code = 4}},
@@ -142,6 +143,11 @@ if VRFW.list_rows == nil then
       return refuse("VRFW.list_rows.Add: " .. spec.id .. ": text = <text id> expected")
     end
     return put(rules_of(menu).add, spec)
+  end
+
+  --- Advanced: The list of `menu` (a local list with a `decided` local) opens next with the cursor on row id `row`. Call only from a callback.
+  function R.focus_next(menu, row)
+    VRFW.param.set_u32(R.FOCUS_PREFIX .. menu, row)
   end
 
   --- Advanced: Takes over a retail row of `menu`; answers the rule, or false, why.

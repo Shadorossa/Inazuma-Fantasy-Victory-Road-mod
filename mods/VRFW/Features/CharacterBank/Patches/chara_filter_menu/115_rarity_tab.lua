@@ -47,16 +47,13 @@ if VRFW.chara_filter_tab ~= nil then
   end
 
   -- The list builds a tab by its place in the game's tab list: the places after the left-out tab are one further.
-  local menu_command = _G.funcLuaMenuCommand
-  if type(menu_command) == "function" then
-    _G.funcLuaMenuCommand = function(command, ...)
-      local index = ...
-      if command == SET_LIST_TAB and hidden_place ~= nil and type(index) == "number" and index >= hidden_place - 1 then
-        return VRFW.host.call_with_arg(menu_command, 2, index + 1, command, ...)
-      end
-      return menu_command(command, ...)
+  -- Outside the hook of 105_script_list.lua: this file trims the tab list last, so its places are mapped back first.
+  VRFW.host.hook_command(SET_LIST_TAB, function(nxt, command, index, ...)
+    if hidden_place ~= nil and type(index) == "number" and index >= hidden_place - 1 then
+      return nxt(command, index + 1, ...)
     end
-  end
+    return nxt(command, index, ...)
+  end, "VRFW.rarity_tab", { menu = true, priority = VRFW.host.OUTER })
 
   local after_receive = _G.OnAfterReceiveFilterParam
   if type(after_receive) == "function" then

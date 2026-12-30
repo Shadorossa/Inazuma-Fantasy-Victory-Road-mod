@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Regal_Eagle"
+trajectory = { points = [[0.0, 1.8]] }
+
+# Regal Eagle: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "regal_eagle"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6315rb00/ev6315rb00.objbin"
+ground_effect = { effect = "regal_eagle_eagle", base = "VR.Effect.Normal_Shot", object = "Effects/ev6315rp00/ev6315rp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

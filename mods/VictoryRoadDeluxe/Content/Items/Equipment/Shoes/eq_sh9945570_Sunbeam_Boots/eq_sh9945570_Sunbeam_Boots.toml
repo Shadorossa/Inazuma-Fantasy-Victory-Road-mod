@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # 10CB36EB こもれびのシューズ, Galaxy
 id = "Sunbeam_Boots"
@@ -22,6 +18,9 @@ name = {
   zh_hans = "林间光球鞋",
   zh_hant = "林間光球鞋",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Sunbeam_Boots"
 
 [add.equipment]
 stats = { kick = 39, pressure = 16, physical = 15 }

@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Chrysanthemum_Katana"
+trajectory = { points = [[0.0, 2.0]] }
+
+# Chrysanthemum Katana: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "katana_chrysanthemum"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6222kc00/ev6222kc00.objbin"
+ground_effect = { effect = "katana_chrysanthemum_guard", base = "VR.Effect.Normal_Shot", object = "Effects/ev6222kg00/ev6222kg00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

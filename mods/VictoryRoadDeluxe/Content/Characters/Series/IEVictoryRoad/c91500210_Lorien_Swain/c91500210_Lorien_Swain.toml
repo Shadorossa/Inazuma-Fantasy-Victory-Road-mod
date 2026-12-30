@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_008"
 template = "VR.Character.Stan_Proud"
@@ -23,7 +18,7 @@ in_victory_road = 1
 
 [add.model]
 icon = "c11500210"
-colours = { hair = "#2E324A", face = "#D3A898", iris = "", skin = "#D3A898", zones = { face = "c11500210_face.png", hair = "c11500210_hair.png" } }
+colours = { hair = "#2E324A", face = "#D3A898", skin = "#D3A898", zones = { face = "c11500210_face.png", hair = "c11500210_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_008_card"
@@ -35,7 +30,6 @@ sub_position = "mf"
 
 # Lorien Swain: own stats and own passive Swain's Lore (owner 2026-12-03): first third of each half: his tension cost -6 %
 # cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_008"
 tags = ["brain"]

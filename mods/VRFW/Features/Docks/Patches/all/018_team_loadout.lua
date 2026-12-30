@@ -32,6 +32,7 @@ if VRFW.team_loadout == nil then
     SET_LIST = VRFW.commands.VRFW_PLAYER_SET_LIST,
     SET_PLACING = VRFW.commands.VRFW_PLAYER_SET_PLACING,
     SET_WEAR = VRFW.commands.VRFW_PLAYER_SET_WEAR,
+    SET_WORN = VRFW.commands.VRFW_PLAYER_SET_WORN,
     SHADOW_LIST = VRFW.commands.VRFW_SHADOW_LIST,
     SHADOW_MAKE = VRFW.commands.VRFW_SHADOW_MAKE,
     SHADOW_DROP = VRFW.commands.VRFW_SHADOW_DROP,
@@ -166,26 +167,40 @@ if VRFW.team_loadout == nil then
 
   --- Internal: Writes record `record` on player `handle` for `side` (0 = the player's team); a field the record lacks takes
   --- its default when `fill` is true; a field whose value is the one of record `known` (what he wears now) is not
-  --- written. Answers true when a field was blocked (TL.BLOCKED).
+  --- written, unless it is unfinished (a part of it could not be written before). Answers true when a field was blocked
+  --- (TL.BLOCKED), and the values to keep in place of the record's ({ [field key] = value }, nil when none).
   function TL.apply(side, handle, record, team, fill, known)
     local member, values, worn = { handle = handle }, parse(record), parse(known)
-    local blocked = false
+    local blocked, changed = false, nil
     for _, key in ipairs(field_keys()) do
       local f, v = R.fields[key], values[key]
-      local ok, e = true, nil
+      local ok, e, keep = true, nil, nil
       if v ~= nil then
-        if v ~= worn[key] then
-          ok, e = pcall(f.apply, side, member, v, team)
+        if v ~= worn[key] or (f.unfinished ~= nil and f.unfinished(v)) then
+          ok, e, keep = pcall(f.apply, side, member, v, team)
           blocked = blocked or (ok and e == TL.BLOCKED)
         end
       elseif fill and f.default ~= nil then
-        ok, e = pcall(f.default, member, team)
+        ok, e, keep = pcall(f.default, member, team)
       end
       if not ok then
         log("field", key, "write failed for", hex(handle), tostring(e))
+      elseif type(keep) == "string" and keep ~= v then
+        changed = changed or {}
+        changed[key] = keep
       end
     end
-    return blocked
+    return blocked, changed
+  end
+
+  -- Record text `record` with the lines of fields `changed` ({ [field key] = value }) in place of its own.
+  local function with_values(record, changed)
+    local values, keys, lines = parse(record), {}, {}
+    for key, value in pairs(changed) do values[key] = value end
+    for key in pairs(values) do keys[#keys + 1] = key end
+    table.sort(keys)
+    for i, key in ipairs(keys) do lines[i] = key .. "=" .. values[key] end
+    return table.concat(lines, "\n")
   end
 
   -- Each field's optional `name` hook (begin / finish of a switch).
@@ -328,13 +343,14 @@ if VRFW.team_loadout == nil then
   -- A team slot (handle, appearance k) that enters the active team: the record it plays there (its dock build, or the
   -- extra build it names), else the defaults of a first time in it.
   -- `known` = the record he wears now (its equal fields are not written again). Answers "record" / "default" and true
-  -- when a field was blocked.
+  -- when a field was blocked. What a field answers to keep instead (parts it could not write, a default that keeps what
+  -- he wears) goes into the record.
   local function enter(handle, team, k, known)
     local record = call(C.GET, team.key, handle, k or 1)
-    if type(record) == "string" and record ~= "" then
-      return "record", TL.apply(OWN_SIDE, handle, record, team, true, known)
-    end
-    return "default", TL.apply(OWN_SIDE, handle, nil, team, true)
+    local stored = type(record) == "string" and record ~= ""
+    local blocked, changed = TL.apply(OWN_SIDE, handle, stored and record or nil, team, true, known)
+    if changed ~= nil then call(C.PUT, team.key, handle, with_values(stored and record or "", changed), k or 1) end
+    return stored and "record" or "default", blocked
   end
 
   -- The team slots each card plays wears now: { [handle] = { key, set, appearance } } from worn state `st` (the worn
@@ -365,12 +381,13 @@ if VRFW.team_loadout == nil then
 
   -- Cards `handles` keep what they wear in the team slot they wear it in (`wear[h]` = { key, set, appearance }): read per
   -- team in one go (a field's collect_many: one call for the team, not one per card; owner log 2026-12-09, a team
-  -- switch read and encoded each card on its own). Answers how many records were kept and { [handle] = record }.
+  -- switch read and encoded each card on its own). A card a screen dresses in a build now (TL.worn_set) wears that build,
+  -- not his team slot's: his record stays as it was kept. Answers how many records were kept and { [handle] = record }.
   local function keep_worn(handles, wear)
     local groups, teams = {}, {}
     for _, h in ipairs(handles) do
       local w = wear[h]
-      if w ~= nil then
+      if w ~= nil and TL.worn_set(h) == nil then
         if groups[w.key] == nil then
           groups[w.key] = { team = w, handles = {} }
           teams[#teams + 1] = w.key
@@ -409,6 +426,29 @@ if VRFW.team_loadout == nil then
     call(C.RELEASE)
     log(tostring(why) .. ":", "the active set holds no team: team", st.key, "released, kept", kept, "untouched", #order)
     return true
+  end
+
+  -- The teams whose worn players were checked by undressed_of in this menu.
+  local dressed_teams = {}
+
+  -- The cards of `handles` that wear team `key` without ever having been dressed in a value of theirs (a field's
+  -- `undressed(member, value)`: a build of an earlier version that took its place in the store while they already wore
+  -- the team). Asked once per team and menu.
+  local function undressed_of(handles, key)
+    local out = {}
+    if dressed_teams[key] or #handles == 0 then return out end
+    dressed_teams[key] = true
+    for _, field in ipairs(field_keys()) do
+      local f = R.fields[field]
+      local values = f.undressed ~= nil and TL.worn_values(handles, field) or {}
+      for _, h in ipairs(handles) do
+        if type(values[h]) == "string" and not contains(out, h) then
+          local ok, yes = pcall(f.undressed, { handle = h }, values[h])
+          if ok and yes == true then out[#out + 1] = h end
+        end
+      end
+    end
+    return out
   end
 
   --- Advanced: Makes the players carry the values of the team they wear (TL.playing_set: the team the lineup shows, else
@@ -478,10 +518,12 @@ if VRFW.team_loadout == nil then
     -- when it was released, so what the party wrote on them (the story's writes, edits made there) stays in the party
     -- (owner 2026-12-09): they are not kept again and each of them is written again, also back into the same team.
     local released = st.key == nil and st.base ~= nil
-    local changed = {}
+    local changed, unchanged = {}, {}
     for _, h in ipairs(order) do
-      if (released and wear[h] ~= nil) or not same(wear[h], target[h]) then changed[#changed + 1] = h end
+      local list = ((released and wear[h] ~= nil) or not same(wear[h], target[h])) and changed or unchanged
+      list[#list + 1] = h
     end
+    for _, h in ipairs(undressed_of(unchanged, key)) do changed[#changed + 1] = h end
     local kept, entered, defaults, gone, untouched, blocked = 0, 0, 0, 0, 0, {}
     if #changed > 0 then
       field_hooks("begin")
@@ -506,43 +548,73 @@ if VRFW.team_loadout == nil then
           if refused then blocked[#blocked + 1] = h end
         end
       end
-      -- A part the new team gives is held by a departed card (an item the bank has once, a move copy): the departed
-      -- cards leave their team (each field's leave frees its parts), then the refused cards are written again.
-      if #blocked > 0 and #departed > 0 then
-        for _, h in ipairs(departed) do
-          leave(h, wear[h])
-          gone = gone + 1
+      -- The cards of `list` that may wear a part a refused card wants (every one for a field that does not say).
+      local function holders(list)
+        local out = {}
+        for _, h in ipairs(list) do
+          for _, field in ipairs(field_keys()) do
+            local f = R.fields[field]
+            if f.holds == nil or f.holds({ handle = h }) then
+              out[#out + 1] = h
+              break
+            end
+          end
         end
-        untouched = 0
+        return out
+      end
+      -- The refused cards of `list` written again; answers the ones still refused.
+      local function enter_again(list)
         local refused_again = {}
-        for _, h in ipairs(blocked) do
+        for _, h in ipairs(list) do
           local _, refused = enter(h, target[h], target[h].appearance)
           if refused then refused_again[#refused_again + 1] = h end
         end
-        log(tostring(why) .. ":", #blocked, "card(s) refused a part a departed card held: the", #departed,
+        return refused_again
+      end
+      -- A part two cards of the team swap was still on the other one when the first was written: every card has let go
+      -- of his old parts now, so the refused ones are written again while that frees another.
+      local refused_before = nil
+      while entered > 1 and #blocked > 0 and #blocked ~= refused_before do
+        refused_before = #blocked
+        blocked = enter_again(blocked)
+      end
+      -- A part the new team gives is held by a departed card (an item the bank has once, a move copy): the departed
+      -- cards leave their team (each field's leave frees its parts), then the refused cards are written again.
+      local freeing = #blocked > 0 and holders(departed) or {}
+      if #freeing > 0 then
+        for _, h in ipairs(freeing) do
+          leave(h, wear[h])
+          gone = gone + 1
+        end
+        untouched = #departed - #freeing
+        local refused_again = enter_again(blocked)
+        log(tostring(why) .. ":", #blocked, "card(s) refused a part a departed card held: the", #freeing,
           "departed card(s) left team", tostring(st.key))
         blocked = refused_again
       end
       -- A part the shown team gives is held by a carried player (an item, a move copy): the carried players keep their
       -- values in the active team and leave it, then the refused cards are written again.
-      if #blocked > 0 and #carried > 0 then
-        for _, h in ipairs(carried) do
+      freeing = #blocked > 0 and holders(carried) or {}
+      if #freeing > 0 then
+        for _, h in ipairs(freeing) do
           local t = target[h]
           if same(wear[h], t) then
             kept = kept + (store({ t.key }, h, t, t.appearance) > 0 and 1 or 0)
           end
         end
-        for _, h in ipairs(carried) do
+        for _, h in ipairs(freeing) do
           leave(h, target[h])
           target[h] = nil
           gone = gone + 1
         end
-        for _, h in ipairs(blocked) do
-          enter(h, target[h], target[h].appearance)
-        end
-        log(tostring(why) .. ":", #blocked, "card(s) refused a part a carried player held: the", #carried,
+        enter_again(blocked)
+        log(tostring(why) .. ":", #blocked, "card(s) refused a part a carried player held: the", #freeing,
           "carried player(s) left team", active_key)
-        carried = {}
+        local staying = {}
+        for _, h in ipairs(carried) do
+          if target[h] ~= nil then staying[#staying + 1] = h end
+        end
+        carried = staying
       end
       field_hooks("finish")
     end
@@ -1033,23 +1105,54 @@ if VRFW.team_loadout == nil then
     return call(C.RENAME, handle, slot, name or "") == true
   end
 
+  --- Advanced: The build slot a screen dresses card `handle` in now through TL.set_wear, also a screen under this one (the
+  --- bank, under the skill board it opened: each menu has its own `wearing`, the store knows them all); TL.OWN_CARD = his
+  --- own card with no set, nil when none.
+  function TL.worn_set(handle)
+    local w = wearing[handle]
+    if w ~= nil then return w.slot end
+    local slot = call(C.SET_WORN, handle)
+    return type(slot) == "number" and slot >= 0 and slot or nil
+  end
+
   --- Advanced: The menu event of a worn build's change (VRFW.team_loadout_setup.WORN_EVENT, kept there).
   TL.WORN_EVENT = R.WORN_EVENT
 
-  -- Writes value `value` of build field `field` on card `handle` (only that field: the others stay as they are).
-  local function write_build(handle, field, value)
-    field_hooks("begin")
-    local blocked = TL.apply(OWN_SIDE, handle, field .. "=" .. value, nil, false, nil)
-    field_hooks("finish")
-    return blocked
+  --- Advanced: The value of field `field` each card of `handles` was dressed in, as the store keeps it now: the build a
+  --- screen makes him wear (TL.set_wear), else the record of the team slot he wears; { [charaStHdl] = value }, a card
+  --- that wears none left out. A field's collect reads here the parts of his build that are not on him.
+  function TL.worn_values(handles, field)
+    local out, st = {}, state()
+    local wear = st ~= nil and worn_by(st) or {}
+    for _, h in ipairs(handles) do
+      local worn, t = TL.worn_set(h), wear[h]
+      if worn ~= nil then
+        out[h] = worn == TL.OWN_CARD and "" or call(C.BUILD_GET, h, worn) or nil
+      elseif t ~= nil then
+        out[h] = parse(call(C.GET, t.key, h, t.appearance))[field]
+      end
+    end
+    return out
   end
 
-  -- Ends wear `w` of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
+  -- Writes value `value` of build field `field` on card `handle` (only that field: the others stay as they are).
+  -- Answers true when a part was blocked, and the value to keep instead of `value` (nil when it stands).
+  local function write_build(handle, field, value)
+    field_hooks("begin")
+    local blocked, changed = TL.apply(OWN_SIDE, handle, field .. "=" .. value, nil, false, nil)
+    field_hooks("finish")
+    return blocked, changed ~= nil and changed[field] or nil
+  end
+
+  -- Ends the wear of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
   -- it; a set two or more teams play asks first, TL.shared_change), then he wears the value he wore before again (the
   -- build's new value when the team he wears plays that build). His own card holds no build: nothing is kept from it.
   -- Call from a coroutine that may show a window.
-  local function wear_end(handle, w)
-    local now = parse(TL.collect(handle))[w.field]
+  local function wear_end(handle)
+    local w = wearing[handle]
+    local now = parse(TL.collect(handle))[w.field]   -- read while the store still answers the build he wears
+    wearing[handle] = nil
+    call(C.SET_WEAR, handle, WEAR_ENDED)
     local back = w.before
     if w.slot ~= TL.OWN_CARD and now ~= nil and now ~= w.value then
       local key = wears(state(), handle)
@@ -1066,7 +1169,12 @@ if VRFW.team_loadout == nil then
         log("set wear", hex(handle), "build", w.slot, "refused the edits made while he wore it")
       end
     end
-    write_build(handle, w.field, back)
+    local _, keep = write_build(handle, w.field, back)
+    local st = keep ~= nil and state() or nil
+    local t = st ~= nil and worn_by(st)[handle] or nil
+    if t ~= nil then
+      call(C.PUT, t.key, handle, with_values(call(C.GET, t.key, handle, t.appearance), { [w.field] = keep }), t.appearance)
+    end
     log("set wear", hex(handle), "build", w.slot, "ended")
   end
 
@@ -1081,9 +1189,7 @@ if VRFW.team_loadout == nil then
     local w = wearing[handle]
     if slot == nil then
       if w ~= nil then
-        wearing[handle] = nil
-        wear_end(handle, w)
-        call(C.SET_WEAR, handle, WEAR_ENDED)
+        wear_end(handle)
         VRFW.menu_event.emit(TL.WORN_EVENT, handle)
       end
       return true
@@ -1103,26 +1209,20 @@ if VRFW.team_loadout == nil then
       return false, "no build " .. tostring(slot)
     end
     if w ~= nil then
-      wearing[handle] = nil
-      wear_end(handle, w)
+      wear_end(handle)
     end
     local before = parse(TL.collect(handle))[field]
     if before == nil then
       return false, "his build field reads nothing"
     end
-    local blocked = write_build(handle, field, text)
-    wearing[handle] = { slot = slot, field = field, match = match, before = before,
-      value = parse(TL.collect(handle))[field] }
+    local blocked, keep = write_build(handle, field, text)
+    if keep ~= nil and slot ~= TL.OWN_CARD then call(C.BUILD_PUT, handle, slot, keep, match or "") end
+    wearing[handle] = { slot = slot, field = field, match = match, before = before }
+    wearing[handle].value = parse(TL.collect(handle))[field]
     log("set wear", hex(handle), "wears build", slot, blocked and "(a part another player holds left out)" or "")
     call(C.SET_WEAR, handle, slot)
     VRFW.menu_event.emit(TL.WORN_EVENT, handle)
     return true, blocked and TL.BLOCKED or nil
-  end
-
-  --- Advanced: The build slot card `handle` wears through TL.set_wear; nil when none.
-  function TL.worn_set(handle)
-    local w = wearing[handle]
-    return w ~= nil and w.slot or nil
   end
 
   --- Advanced: The build player `handle` plays now, for a change that belongs to the team it is made in alone (owner
@@ -1135,9 +1235,9 @@ if VRFW.team_loadout == nil then
   --- when he plays in no team, a screen dresses him in his own card (TL.OWN_CARD) or no build could be made; the caller
   --- makes one outside any team.
   function TL.own_build(handle, make)
-    local w = wearing[handle]
-    if w ~= nil then
-      return w.slot ~= TL.OWN_CARD and w.slot or nil, "worn"
+    local worn = TL.worn_set(handle)
+    if worn ~= nil then
+      return worn ~= TL.OWN_CARD and worn or nil, "worn"
     end
     local st = state()
     local t = st ~= nil and worn_by(st)[handle] or nil
@@ -1254,7 +1354,7 @@ if VRFW.team_loadout == nil then
     if members == nil or type(field) ~= "string" or field == "" then return nil end
     local teams, out = TL.teams_now(), {}
     for _, s in ipairs(played_slots(members)) do
-      local slot = wearing[s.card] == nil and TL.build_ref(key, s.card, s.appearance) or nil
+      local slot = TL.worn_set(s.card) == nil and TL.build_ref(key, s.card, s.appearance) or nil
       if slot ~= nil and TL.set_teams(s.card, slot, teams) >= 2 then
         out[#out + 1] = { handle = s.handle, card = s.card, k = s.appearance, slot = slot, key = key,
           before = parse(TL.collect(s.handle))[field] }

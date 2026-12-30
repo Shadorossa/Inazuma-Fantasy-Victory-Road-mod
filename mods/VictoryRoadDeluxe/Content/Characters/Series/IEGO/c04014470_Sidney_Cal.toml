@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sidney_Cal"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#36626F", face = "#DAC6A8", iris = "#172730", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#36626F", face = "#DAC6A8", iris = "#172730", zones = { hair = "c04014470_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 244, technique = 217, pressure = 190, physical = 177, intelligence = 200, agility = 177, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 7,
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Great_Wall" = 16,
-  "VR.Technique.Okehazama_Ravine" = 38,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 7
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Great_Wall" = 16
+"VR.Technique.Okehazama_Ravine" = 38
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

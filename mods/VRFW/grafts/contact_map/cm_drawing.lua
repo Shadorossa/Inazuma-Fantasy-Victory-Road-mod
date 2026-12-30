@@ -63,7 +63,7 @@ local function DrawBack()
   if bg ~= nil then
     local tc = Kit.texture(bg.atlas)
     loading = tc == false
-    shown = tc and Kit.textured_quad(L_BACK, 0, tc, bg.crc, 960, 540, 1920, 1080) ~= false or false
+    shown = tc and Kit.textured_quad(L_BACK, 0, tc, bg.crc, 960, 540, VRFW.screen_space.cover()) ~= false or false
   end
   if not shown then
     Kit.hide_off_screen(L_BACK, 0)
@@ -75,7 +75,8 @@ local function DrawBack()
   end
   funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, not shown and not loading and not hub)
   local x0 = PANEL.X - PANEL.FADE
-  Kit.art_quad(L_PANEL, 0, "panel_ground", (x0 + 1920) / 2, 540, 1920 - x0 + 2, 1080)
+  local right = 1920 + VRFW.screen_space.side()   -- the panel reaches the screen's right edge
+  Kit.art_quad(L_PANEL, 0, "panel_ground", (x0 + right) / 2, 540, right - x0 + 2, 1080)
   Kit.hide_off_screen(L_PANEL, 1)
 end
 

@@ -177,12 +177,6 @@ local function paint_badge(instance, d, sprite)
   badged[d] = sprite ~= nil
 end
 
--- Class orb `d` of list row `instance` shows `game`'s rank hexagon of that class (VRFW.free_match_rank.badge, cleared as
--- draw_orb was given it), or its orb when the class has no hexagon set.
-local function draw_badge(instance, game, d, cleared)
-  paint_badge(instance, d, VRFW.free_match_rank.badge(game, d, cleared))
-end
-
 -- The offered class of `game` of the highest orb rank whose difficulty has a rank hexagon set; 0 = none.
 local function badge_class(game)
   local best, best_rank = 0, nil
@@ -214,37 +208,41 @@ function FM.draw_orb(instance, game, cleared)
   end
 end
 
+-- The class marks `game` shows by the Orb rule: class -> its rank hexagon sprite (VRFW.free_match_rank.badge), false for a
+-- class that shows its orb; `cleared` = the rule its wins are read with, nil = the retail clear flag.
+local function marks_of(game, cleared)
+  local R, won, marks = FM.rules(), cleared or retail_cleared, {}
+  if R ~= nil and R.best then
+    local shown = FM.best(game, won)
+    if shown == 0 then shown = badge_class(game) end
+    if shown ~= 0 then marks[shown] = false end
+  else
+    for d = 6, 9 do
+      if won(game, d) == true then marks[d] = false end
+    end
+  end
+  for d in pairs(marks) do
+    marks[d] = VRFW.free_match_rank.badge(game, d, cleared) or false
+  end
+  return marks
+end
+
 --- Internal: Paints row `instance` for `game` whole (orb sprites, rank hexagons, the best-orb frame) and answers the
 --- class marks it shows (class -> true), which FM.draw_orb sets on every UpdateItem.
 function FM.paint_row(instance, game, cleared)
-  local own_rule = cleared
-  cleared = cleared or retail_cleared
   local R = FM.rules()
   local marks = {}
   pcall(paint_orbs, instance, game)
-  if R == nil or not R.best then
-    for d = 6, 9 do
-      marks[d] = cleared(game, d) == true
-      if marks[d] then
-        pcall(draw_badge, instance, game, d, own_rule)
-      end
-    end
-    return marks
+  if R ~= nil and R.best then
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, K.ORB_LAYER, instance, true)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE01, true, instance)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE02, true, instance)
+    funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, K.ORB_LAYER, K.CLEAR_BASE01, false, instance)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_CLEAR05, false, instance)
   end
-  funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, K.ORB_LAYER, instance, true)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE01, true, instance)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_BASE02, true, instance)
-  funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, K.ORB_LAYER, K.CLEAR_BASE01, false, instance)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, K.ORB_LAYER, K.POS_CLEAR05, false, instance)
-  local shown = FM.best(game, cleared)
-  if shown == 0 then
-    shown = badge_class(game)
-  end
-  for d = 6, 9 do
-    marks[d] = d == shown
-  end
-  if shown ~= 0 then
-    pcall(draw_badge, instance, game, shown, own_rule)
+  for d, hexagon in pairs(marks_of(game, cleared)) do
+    marks[d] = true
+    pcall(paint_badge, instance, d, hexagon or nil)
   end
   return marks
 end
@@ -264,6 +262,44 @@ local function row_cleared()
   end
   local ok, cleared = pcall(r.fn)
   return ok and type(cleared) == "function" and cleared or nil
+end
+
+--- Advanced: The match the list starts for a game and class comes from `rule(game, class)` -> the game and class whose
+--- prizes that match gives, false = it is known to give none, nil = the game's own row: a mod whose list mode plays
+--- another match (VictoryRoadDeluxe's pachangas) sets it once.
+function FM.set_match_rule(owner, rule)
+  FM.match_rule = { owner = owner, fn = rule }
+end
+
+--- Advanced: The game and class whose prizes the match shown gives (FM.set_match_rule); nil when it gives none.
+function FM.match_row(game, class)
+  local r = FM.match_rule
+  if r ~= nil then
+    local ok, its_game, its_class = pcall(r.fn, game, class)
+    if not ok then
+      Log("match rule of", r.owner, tostring(its_game))
+    elseif its_game == false then
+      return nil
+    elseif its_game ~= nil then
+      return its_game, its_class
+    end
+  end
+  return game, class
+end
+
+--- Advanced: The class marks a list row of `game` shows now (its orbs, or their rank hexagons), lowest class first:
+--- { { class, atlas, sprite }, ... } (crc32); empty while another list uses the screen (FM.off).
+function FM.class_marks(game)
+  local out = {}
+  if FM.off() then
+    return out
+  end
+  for d, hexagon in pairs(marks_of(game, row_cleared())) do
+    out[#out + 1] = { class = d, atlas = K.ORB_ATLAS,
+      sprite = hexagon or VRFW.match_difficulty.class_orb(game, d) or K.ORB_SPRITE[d] }
+  end
+  table.sort(out, function(a, b) return a.class < b.class end)
+  return out
 end
 
 --- Internal: text for a text id; answers the string.
@@ -433,6 +469,20 @@ local function HideClass()
   funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, 0, VRFW.name_ids.num_chronicle_lv --[[the "Nv." number]], false)
 end
 
+-- the preview's "Lv." number: the level of the shown class's row, as its class card (retail: the average of the team's players)
+local function RowLevel(game)
+  local L = HostL()
+  local read, d = pcall(function() return L.n8 end)
+  if not read or type(d) ~= "number" or type(game) ~= "number" then
+    return
+  end
+  local has, level = VRFW.host.command(VRFW.commands.VRFW_TEAM_ROW_LEVEL, game, d)
+  local prim = has == true and funcLuaMenuCommand(VRFW.commands.PRIM_INDEX, VRFW.name_ids.mainmenu90_34_cpu_team_formation, 0, VRFW.name_ids.num_chronicle_lv)
+  if prim then
+    funcLuaMenuCommand(VRFW.commands.PRIM_VALUE, VRFW.name_ids.mainmenu90_34_cpu_team_formation, 0, prim, level)
+  end
+end
+
 if VRFW.host ~= nil then
   VRFW.host.on("soccer_vs_cpu_list_menu", "OnInit", {
     id = "menu_engine.free_match_difficulty", phase = "before",
@@ -551,8 +601,11 @@ if VRFW.host ~= nil then
 
   VRFW.host.on("soccer_vs_cpu_list_menu", "UpdateFormation", {
     id = "menu_engine.free_match_difficulty", phase = "after",
-    fn = function(r, a1)
+    fn = function(r, a1, a2)
       if a1 ~= nil and a1 ~= 0 then
+        if not FM.off() then
+          RowLevel(a2)
+        end
         HideClass()
       end
     end,

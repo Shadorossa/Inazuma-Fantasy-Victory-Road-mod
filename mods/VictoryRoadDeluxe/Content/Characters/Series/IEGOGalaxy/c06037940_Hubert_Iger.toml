@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hubert_Iger"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#F0BD30", face = "#FFC988", iris = "#B53E44", skin = "#FFCA88" }
-
-[edit.param]
+colours = { hair = "#1C1E1B", face = "#FFC988", iris = "#B53E44", skin = "#FFCA88" }
 stats = { kick = 257, control = 248, technique = 236, pressure = 190, physical = 225, intelligence = 209, agility = 215, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tiger_Drive" = 1,
-  "VR.Technique.Rising_Dragon" = 20,
-  "VR.Technique.Dinosaur_Roar" = 28,
-  "VR.Technique.Twin_Sun_Smash" = 49,
-}
+[techniques]
+"VR.Technique.Tiger_Drive" = 1
+"VR.Technique.Rising_Dragon" = 20
+"VR.Technique.Dinosaur_Roar" = 28
+"VR.Technique.Twin_Sun_Smash" = 49
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

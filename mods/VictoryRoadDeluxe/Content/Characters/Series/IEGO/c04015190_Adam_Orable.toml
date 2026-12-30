@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Adam_Orable"
 tags = ["speedster", "trickster"]
-
-[edit.model]
-colours = { hair = "#BCE9FF", face = "#F1B67B", iris = "#50598C", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#BCE9FF", face = "#F1B67B", iris = "#50598C" }
 stats = { kick = 257, control = 232, technique = 267, pressure = 225, physical = 166, intelligence = 252, agility = 198, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 14,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Dragster" = 29,
-  "VR.Technique.Legendary_Wolf" = 53,
-}
 spirit = { "VR.Keshin.Argentia" = 1 }
 
-[edit.passive]
-name = {
-  en = "Pursuit",
-  es = "Persecución",
-  fr = "Poursuite",
-  de = "Verfolgung",
-  it = "Inseguimento",
-  pt = "Perseguição",
-  ja = "追跡",
-  zh_hans = "追击",
-  zh_hant = "追擊",
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 14
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Dragster" = 29
+"VR.Technique.Legendary_Wolf" = 53
+
+[passive]
+name = "Pursuit"
 effects = { move_speed = "+4%", if = { ball = { who = "speedster", side = "rival" } } }

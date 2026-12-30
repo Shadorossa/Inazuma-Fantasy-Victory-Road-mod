@@ -1,0 +1,19 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Crimson_Prison"
+trajectory = { points = [[0.0, 3.0]] }
+
+# Crimson Prison: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "crimson_prison"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6238cp00/ev6238cp00.objbin"
+ground_effect = { effect = "crimson_prison_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6238sk00/ev6238sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "crimson_prison_k000970"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6238cp00/ev6238cp00.objbin"
+ground_effect = { effect = "crimson_prison_k000970_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6238sk10/ev6238sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000970"] }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gene_Ghiskhan"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#F6E5CB", face = "#F6E5CB", iris = "#1B1915", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#3F5B71", face = "#F6E5CB", iris = "#FF9F36", zones = { hair = "c04001620_hair.png" } }
 stats = { kick = 161, control = 165, technique = 140, pressure = 285, physical = 271, intelligence = 255, agility = 157, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slice_And_Dice" = 3,
-  "VR.Technique.Jumbo_Sandwich" = 20,
-  "VR.Technique.Warhead" = 30,
-  "VR.Technique.The_Wall" = 38,
-}
+[techniques]
+"VR.Technique.Slice_And_Dice" = 3
+"VR.Technique.Jumbo_Sandwich" = 20
+"VR.Technique.Warhead" = 30
+"VR.Technique.The_Wall" = 38
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

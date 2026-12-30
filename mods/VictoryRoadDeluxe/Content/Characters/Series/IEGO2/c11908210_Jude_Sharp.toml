@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jude_Sharp@GO2"
 tags = ["brain", "noble"]
-
-[edit.base]
-birthday = { month = 4, day = 14 }
-
-[edit.model]
-colours = { hair = "#1D514F", face = "#F1B67C", iris = "#B37A4E", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#1D514F", face = "#F1B67C", iris = "#000000", zones = { hair = "c11908210_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 289, control = 265, technique = 286, pressure = 213, physical = 169, intelligence = 274, agility = 173, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 1,
-  "VR.Technique.Twin_Boost" = 1,
-  "VR.Technique.Inazuma_Break" = 1,
-  "VR.Technique.Death_Zone_2" = 55,
-}
+[base]
+birthday = { month = 4, day = 14 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Illusory_Ball" = 1
+"VR.Technique.Twin_Boost" = 1
+"VR.Technique.Inazuma_Break" = 1
+"VR.Technique.Death_Zone_2" = 55
+
+[passive]
 name = {
   en = "Mirrored Field Mind",
   es = "Mente del campo reflejada",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { technique_stat = "+4%", to = "VR.Series.IEOrion" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Strategist"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Strategist"

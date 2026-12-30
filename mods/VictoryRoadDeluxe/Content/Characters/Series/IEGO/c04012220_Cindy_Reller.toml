@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cindy_Reller"
 tags = ["speedster", "divine"]
-
-[edit.model]
-colours = { hair = "#D8BC72", face = "#FFE1B1", iris = "#72C1C7", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#D8BC72", face = "#FFE1B1", iris = "#72C1C7" }
 stats = { kick = 284, control = 267, technique = 227, pressure = 225, physical = 149, intelligence = 246, agility = 173, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 13,
-  "VR.Technique.Mermaid_Smash" = 31,
-  "VR.Technique.Odin_Sword" = 53,
-  "VR.Technique.Fire_Tornado" = 55,
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 13
+"VR.Technique.Mermaid_Smash" = 31
+"VR.Technique.Odin_Sword" = 53
+"VR.Technique.Fire_Tornado" = 55
 
-[edit.passive]
-name = {
-  en = "Fire Tornado Legacy",
-  es = "Herencia Tornado de fuego",
-  fr = "Héritage de la Tornade de feu",
-  de = "Feuertornado-Erbe",
-  it = "Eredità del Tornado di fuoco",
-  pt = "Herança do Tornado de Fogo",
-  ja = "ファイアトルネードの継承",
-  zh_hans = "火焰龙卷风之传承",
-  zh_hant = "火焰龍捲風之傳承",
-}
+[passive]
+name = "Fire_Tornado_Legacy"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = { family = "FireTornado" } }, to = "team" }

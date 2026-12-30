@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shawn_Froste@IE2"
 tags = ["captain", "noble"]
-
-[edit.base]
-birthday = { month = 12, day = 22 }
-
-[edit.model]
-colours = { hair = "#B9B6C7", face = "#EED0AA", iris = "#5C7572", skin = "#EED0AA" }
-
-[edit.param]
+colours = { hair = "#B9B6C7", face = "#EED0AA", iris = "#5C7572" }
 growth_pattern = "specialist"
 stats = { kick = 224, control = 189, technique = 217, pressure = 294, physical = 205, intelligence = 329, agility = 165, stamina = 184 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Land_Of_Ice" = 1,
-  "VR.Technique.Eternal_Blizzard" = 1,
-  "VR.Technique.Legendary_Wolf" = 1,
-  "VR.Technique.Snow_Angel" = 38,
-}
+[base]
+birthday = { month = 12, day = 22 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Land_Of_Ice" = 1
+"VR.Technique.Eternal_Blizzard" = 1
+"VR.Technique.Legendary_Wolf" = 1
+"VR.Technique.Snow_Angel" = 38
+
+[passive]
 name = {
   en = "Fire Beneath the Snow",
   es = "Fuego bajo la nieve",
@@ -38,10 +30,10 @@ name = {
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 3, per = "half" } }
 caps = ["own_total", "own_open"]
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rising_Blizzard"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rising_Blizzard"
 
 # only his normal card has a mode form in the game (chara_mode_change)
-[edit.cards.main.skills]
+[cards.main.skills]
 mode_change = { "VR.ModeChange.Aspect_A_Mode" = 20 }

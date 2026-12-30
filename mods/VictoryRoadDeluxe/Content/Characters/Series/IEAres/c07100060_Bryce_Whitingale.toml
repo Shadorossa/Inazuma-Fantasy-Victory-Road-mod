@@ -1,40 +1,22 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bryce_Whitingale@Ares"
 tags = ["striker", "mystic"]
-
-[edit.base]
-birthday = { month = 4, day = 5 }
-
-[edit.model]
-colours = { hair = "#CFD8D3", face = "#FAD3C4", iris = "#599085", skin = "#FAD3C4" }
-
-[edit.param]
+colours = { hair = "#CFD8D3", face = "#FAD3C4", iris = "#599085" }
 stats = { kick = 316, control = 244, technique = 259, pressure = 231, physical = 146, intelligence = 234, agility = 154, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Northern_Impact" = 13,
-  "VR.Technique.Water_Veil" = { level = 20, grade = 1 },
-  "VR.Technique.Fire_Blizzard" = 30,
-  "VR.Technique.Side_Swipe" = 38,
-}
+[base]
+birthday = { month = 4, day = 5 }
 
-[edit.passive]
-name = {
-  en = "Last Stand",
-  es = "Última defensa",
-  fr = "Dernier rempart",
-  de = "Letzte Verteidigung",
-  it = "Ultima difesa",
-  pt = "Última defesa",
-  ja = "最後の守り",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[techniques]
+"VR.Technique.Northern_Impact" = 13
+"VR.Technique.Water_Veil" = { level = 20, grade = 1 }
+"VR.Technique.Fire_Blizzard" = 30
+"VR.Technique.Side_Swipe" = 38
+
+[passive]
+name = "Last_Stand"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Frozen_Awakening"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Frozen_Awakening"

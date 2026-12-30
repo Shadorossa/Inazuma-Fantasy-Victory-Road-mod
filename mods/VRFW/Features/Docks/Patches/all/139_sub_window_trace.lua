@@ -1,3 +1,4 @@
+-- lua_patch.scope: wraps MENU_DEF.OpenSubWindow MENU_DEF.OpenSubWindowDefault MENU_DEF.OpenSubWindowDisableBtnCB
 -- TEMP (careerteam, 2026-12-06): why the team page's sub window («PERSONAJE», team COMANDOS) never sets up when the
 -- team dock is opened in place over a menu scene's root (docs/framework/team-editor.md «Team page mode»). In the dock
 -- and its lineup screen, each MENU_DEF.OpenSubWindow* of a team page logs the sub_window object and the gates of its
@@ -35,7 +36,7 @@ if VRFW.sub_window_trace == nil then
         MENU_DEF[name] = function(...)
           if not team_page() then return original(...) end
           VRFW.param.clear(T.SETUP_KEY)
-          -- an object of the same name already there is taken again by the open (OpenMenu 0x10EB300)
+          -- an object of the same name already there is taken again by the open (OpenMenu 0x10E7CB0)
           watch = { frame = 0, lines = 0, last = nil, news = nil }
           sample("before " .. name)
           local r = table.pack(original(...))

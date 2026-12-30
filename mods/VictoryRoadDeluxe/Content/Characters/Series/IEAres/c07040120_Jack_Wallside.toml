@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jack_Wallside@Ares"
 tags = ["wall", "veteran"]
-
-[edit.base]
-birthday = { month = 7, day = 28 }
-
-[edit.model]
-colours = { hair = "#355F49", face = "#E5A671", iris = "#2C2B26", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#355F49", face = "#E5A671", iris = "#2C2B26" }
 growth_pattern = "specialist"
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = { level = 13, grade = 1 },
-  "VR.Technique.Super_Armadillo" = 20,
-  "VR.Technique.Mole_Fake" = 30,
-  "VR.Technique.Mega_Quake" = 38,
-}
+[base]
+birthday = { month = 7, day = 28 }
 
-[edit.passive]
+[techniques]
+"VictoryRoadDeluxe.Technique.The_Wall_Ares" = { level = 13, grade = 1 }
+"VR.Technique.Super_Armadillo" = 20
+"VR.Technique.Mole_Fake" = 30
+"VR.Technique.Mega_Quake" = 38
+
+[passive]
 name = {
   en = "Master Wall",
   es = "Pared maestra",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { block_power = "+4%", on = { event = "VR.Event.Save", by = "gk", self = true }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Wall"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Wall"

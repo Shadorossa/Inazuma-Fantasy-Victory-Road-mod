@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rhiannon_Hoode"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#B5281F", face = "#F7E5CB", iris = "#63AAA4", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#483F2E", face = "#F7E5CB", iris = "#63AAA4", skin = "#F6E5CB" }
 stats = { kick = 190, control = 227, technique = 225, pressure = 232, physical = 203, intelligence = 201, agility = 216, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Bewildered" = 27,
-  "VR.Technique.Silk_Road" = 44,
-  "VR.Technique.Rainbow_Bubble_Burst" = 53,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Bewildered" = 27
+"VR.Technique.Silk_Road" = 44
+"VR.Technique.Rainbow_Bubble_Burst" = 53
 
-[edit.passive]
-name = {
-  en = "Fire Mist",
-  es = "Niebla de Fuego",
-  fr = "Brume de Feu",
-  de = "Feuer-Nebel",
-  it = "Nebbia di Fuoco",
-  pt = "Névoa de Fogo",
-  ja = "火の霧",
-  zh_hans = "火之雾",
-  zh_hant = "火之霧",
-}
+[passive]
+name = "Fire_Mist"
 effects = { block_power = "+2%", to = { element = "fire", position = "df" } }

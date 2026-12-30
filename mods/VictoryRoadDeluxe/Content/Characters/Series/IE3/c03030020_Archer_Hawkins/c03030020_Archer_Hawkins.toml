@@ -1,21 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Archer_Hawkins@IE3"
 tags = ["wall", "beast"]
+colours = { hair = "#8A5F68", face = "#F1B67C", iris = "#000000" }
 
-[edit.model]
-colours = { hair = "#8A5F68", face = "#F1B67C", iris = "#CD8D61", skin = "#F1B67C" }
+[techniques]
+"VR.Technique.Vac_Attack" = 1
+"VR.Technique.Doomsword_Slash" = 4
+"VR.Technique.Foul_Offence" = 30
+"VR.Technique.Hawk_Shot" = 40
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Vac_Attack" = 1,
-  "VR.Technique.Doomsword_Slash" = 4,
-  "VR.Technique.Foul_Offence" = 30,
-  "VR.Technique.Hawk_Shot" = 40,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Hawk Eye",
   es = "Ojo de halcón",
@@ -30,9 +24,9 @@ name = {
 element = "wind"
 effects = { technique_power = "+12%", if = { technique = "VR.Technique.Hawk_Shot", zone = "rival_half" }, to = "team" }
 
-[edit.cards.main.param]
+[cards.main.param]
 growth_pattern = "specialist"
 stats = { kick = 243, control = 158, technique = 203, pressure = 223, physical = 278, intelligence = 217, agility = 163, stamina = 211 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 211 }

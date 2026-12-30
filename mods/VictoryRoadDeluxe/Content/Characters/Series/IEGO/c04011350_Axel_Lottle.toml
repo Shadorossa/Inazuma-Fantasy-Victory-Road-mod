@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Axel_Lottle"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#C97C84", face = "#F6E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#C97C84", face = "#F6E5CB", iris = "#000000" }
 stats = { kick = 154, control = 275, technique = 273, pressure = 161, physical = 147, intelligence = 213, agility = 174, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Low_Scythe_Slice" = 13,
-  "VR.Technique.Double_Touch" = 22,
-  "VR.Technique.Log_Roll" = 28,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Low_Scythe_Slice" = 13
+"VR.Technique.Double_Touch" = 22
+"VR.Technique.Log_Roll" = 28
 
-[edit.passive]
-name = {
-  en = "Easy Prey",
-  es = "Presa fácil",
-  fr = "Proie facile",
-  de = "Leichte Beute",
-  it = "Preda facile",
-  pt = "Presa fácil",
-  ja = "格好の獲物",
-  zh_hans = "囊中之物",
-  zh_hant = "囊中之物",
-}
+[passive]
+name = "Easy_Prey"
 effects = { block_power = "+5%", if = { ball = { who = "speedster", side = "rival" } } }

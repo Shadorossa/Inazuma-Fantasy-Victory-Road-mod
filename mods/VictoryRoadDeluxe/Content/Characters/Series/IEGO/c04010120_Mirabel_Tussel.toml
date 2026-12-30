@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mirabel_Tussel"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#B63F4B", face = "#F0CFB0", iris = "#42BBB9", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#B63F4B", face = "#F0CFB0", iris = "#42BBB9" }
 stats = { kick = 250, control = 251, technique = 234, pressure = 178, physical = 188, intelligence = 189, agility = 173, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 2,
-  "VR.Technique.Log_Roll" = 27,
-  "VR.Technique.Bouncing_Bomb" = 27,
-  "VR.Technique.Ball_Lightning" = 37,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 2
+"VR.Technique.Log_Roll" = 27
+"VR.Technique.Bouncing_Bomb" = 27
+"VR.Technique.Ball_Lightning" = 37
 
-[edit.passive]
-name = {
-  en = "Fire Strategist",
-  es = "Estratega de Fuego",
-  fr = "Stratège de Feu",
-  de = "Feuer-Stratege",
-  it = "Stratega di Fuoco",
-  pt = "Estrategista de Fogo",
-  ja = "火の策士",
-  zh_hans = "火之策士",
-  zh_hant = "火之策士",
-}
+[passive]
+name = "Fire_Strategist"
 effects = { technique_stat = "+2%", to = "fire" }

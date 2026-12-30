@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stanley_Switch"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#9F9C98", face = "#DAC6A8", iris = "#AF4A51", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#9F9C98", face = "#DAC6A8", iris = "#AF4A51" }
 stats = { kick = 263, control = 217, technique = 215, pressure = 189, physical = 203, intelligence = 174, agility = 192, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Katana_Kick" = 15,
-  "VR.Technique.Swallow_Counter" = 36,
-  "VR.Technique.Seal_Matrix" = 49,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Katana_Kick" = 15
+"VR.Technique.Swallow_Counter" = 36
+"VR.Technique.Seal_Matrix" = 49
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

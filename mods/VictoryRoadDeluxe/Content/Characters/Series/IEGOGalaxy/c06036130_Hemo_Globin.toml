@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hemo_Globin"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#60865D", face = "#F8C89A", iris = "#EF6155", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#60865D", face = "#F8C89A", iris = "#EF6155" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 208, technique = 262, pressure = 277, physical = 135, intelligence = 254, agility = 149, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 20,
-  "VR.Technique.Wormhole" = 34,
-  "VR.Technique.Dimensional_Hand" = 38,
-  "VR.Technique.Bounce_Handler" = 53,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 20
+"VR.Technique.Wormhole" = 34
+"VR.Technique.Dimensional_Hand" = 38
+"VR.Technique.Bounce_Handler" = 53
 
-[edit.passive]
-name = {
-  en = "Silk Thread",
-  es = "Hilo de seda",
-  fr = "Fil de soie",
-  de = "Seidenfaden",
-  it = "Filo di seta",
-  pt = "Fio de seda",
-  ja = "絹の糸",
-  zh_hans = "丝线",
-  zh_hant = "絲線",
-}
+[passive]
+name = "Silk_Thread"
 effects = { control = "+3%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mariposa_Papillon"
 tags = ["acrobat", "wall"]
-
-[edit.model]
-colours = { hair = "#F2F0CD", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#F2F0CD", face = "#F7E5CB", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 184, control = 207, technique = 296, pressure = 153, physical = 211, intelligence = 207, agility = 176, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 3,
-  "VR.Technique.Log_Roll" = 15,
-  "VR.Technique.Cyclone_Sprint" = 15,
-  "VR.Technique.Hydro_Flow" = 36,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 3
+"VR.Technique.Log_Roll" = 15
+"VR.Technique.Cyclone_Sprint" = 15
+"VR.Technique.Hydro_Flow" = 36
 
-[edit.passive]
-name = {
-  en = "Final Pirouette",
-  es = "Pirueta final",
-  fr = "Pirouette finale",
-  de = "Schlusspirouette",
-  it = "Piroetta finale",
-  pt = "Pirueta final",
-  ja = "最後のピルエット",
-  zh_hans = "最终旋转",
-  zh_hant = "最終旋轉",
-}
+[passive]
+name = "Final_Pirouette"
 effects = { agility = "+4%", on = { event = "VR.Event.Technique_Won", by = "acrobat", kind = "dribble" }, stack = { max = 3, seconds = 60 } }

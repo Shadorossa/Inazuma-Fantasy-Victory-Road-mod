@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Fei_Rune@GO2"
 tags = ["captain", "rookie"]
-
-[edit.model]
 colours = { hair = "#A5F3B9", face = "#FFE0B1", iris = "#0AC0A9", skin = "#FFE1B3" }
-
-[edit.param]
 growth_pattern = "specialist"
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 7,
-  "VR.Technique.Dance_On_Air" = 13,
-  "VR.Technique.Ozone_Flayer" = 40,
-  "VR.Technique.Splitting_Hares" = 52,
-}
 spirit = { "VR.Keshin.Sir_Rabby" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 7
+"VR.Technique.Dance_On_Air" = 13
+"VR.Technique.Ozone_Flayer" = 40
+"VR.Technique.Splitting_Hares" = 52
+
+[passive]
 name = {
   en = "Four Steps Ahead",
   es = "Cuatro pasos de ventaja",
@@ -35,21 +27,21 @@ name = {
 }
 effects = { pressure = "+2%", if = { zone = "own_half" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Time_Acrobat"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Time_Acrobat"
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 274, control = 246, technique = 221, pressure = 165, physical = 188, intelligence = 181, agility = 217, stamina = 230 }
 growth = "normal"
 
-[edit.cards.other.param]
+[cards.other.param]
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, stamina = 230 }
 growth = "normal"
 
-[edit.cards.other.skills]
+[cards.other.skills]
 spirit = { "VR.Keshin.Sir_Rabby" = 38 }
 miximax = { "VR.Miximax.Mix_N_Match_T_Rex" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 230 }

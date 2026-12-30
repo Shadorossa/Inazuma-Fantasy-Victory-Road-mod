@@ -1,30 +1,22 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Erik_Eagle@IE1"
 tags = ["acrobat", "brain"]
-
-[edit.base]
-birthday = { month = 1, day = 1 }
-
-[edit.model]
-colours = { hair = "#5E4234", face = "#F1B67C", iris = "#26232C", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#5E4234", face = "#F1B67C", iris = "#26232C" }
 growth_pattern = "specialist"
 stats = { kick = 293, control = 257, technique = 250, pressure = 207, physical = 153, intelligence = 254, agility = 171, stamina = 207 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spinning_Shot" = 1,
-  "VR.Technique.Moonsault" = 18,
-  "VR.Technique.Flame_Dance" = { level = 30, grade = 1 },
-  "VR.Technique.The_Phoenix" = 47,
-}
+[base]
+birthday = { month = 1, day = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Spinning_Shot" = 1
+"VR.Technique.Moonsault" = 18
+"VR.Technique.Flame_Dance" = { level = 30, grade = 1 }
+"VR.Technique.The_Phoenix" = 47
+
+[passive]
 name = {
   en = "Phoenix Flight",
   es = "Vuelo del Fénix",
@@ -39,7 +31,7 @@ name = {
 element = "fire"
 effects = { technique_power = "+15%", if = { technique = "VR.Technique.The_Phoenix" } }
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Spinning_Shot" = 1,
   "VR.Technique.Moonsault" = 18,

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bertie_Cees"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#464838", face = "#C77454", iris = "#000000", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#464838", face = "#C77454", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 178, control = 189, technique = 225, pressure = 167, physical = 192, intelligence = 143, agility = 302, stamina = 230 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Rotary_Sander" = 20,
-  "VR.Technique.Somersault_Stamp" = 23,
-  "VR.Technique.Whip_Crack" = 29,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Rotary_Sander" = 20
+"VR.Technique.Somersault_Stamp" = 23
+"VR.Technique.Whip_Crack" = 29
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

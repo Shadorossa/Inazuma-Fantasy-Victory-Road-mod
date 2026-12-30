@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shiro_Hatch"
 tags = ["brain", "noble"]
-
-[edit.model]
-colours = { hair = "#E78E54", face = "#B7DCE5", iris = "#69373A", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#E78E54", face = "#B7DCE5", iris = "#69373A" }
 stats = { kick = 215, control = 198, technique = 244, pressure = 177, physical = 230, intelligence = 169, agility = 230, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 1,
-  "VR.Technique.Seal_Matrix" = 20,
-  "VR.Technique.Acrobatic_Keep" = 30,
-  "VR.Technique.Major_Miner" = 46,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 1
+"VR.Technique.Seal_Matrix" = 20
+"VR.Technique.Acrobatic_Keep" = 30
+"VR.Technique.Major_Miner" = 46
 
-[edit.passive]
-name = {
-  en = "Game Vision",
-  es = "Visión de juego",
-  fr = "Vision du jeu",
-  de = "Spielübersicht",
-  it = "Visione di gioco",
-  pt = "Visão de jogo",
-  ja = "ゲームビジョン",
-  zh_hans = "比赛视野",
-  zh_hant = "比賽視野",
-}
+[passive]
+name = "Game_Vision"
 effects = { technique_stat = "+3%", per = "brain" }

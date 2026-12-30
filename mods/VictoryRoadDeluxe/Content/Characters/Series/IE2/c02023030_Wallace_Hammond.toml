@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wallace_Hammond"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#677090", face = "#FFB75E", iris = "#000000", skin = "#FFB75E" }
-
-[edit.param]
+colours = { hair = "#83360F", face = "#FFB75E", iris = "#6E8E85" }
 stats = { kick = 217, control = 216, technique = 230, pressure = 213, physical = 205, intelligence = 289, agility = 193, stamina = 170 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = 1,
-  "VR.Technique.Invisible_Fake" = 1,
-  "VR.Technique.Perimeter_Zone" = 26,
-  "VR.Technique.Lightning_Bolt" = 45,
-}
+[techniques]
+"VR.Technique.Flurry_Dash" = 1
+"VR.Technique.Invisible_Fake" = 1
+"VR.Technique.Perimeter_Zone" = 26
+"VR.Technique.Lightning_Bolt" = 45
 
-[edit.passive]
-name = {
-  en = "Pursuit",
-  es = "Persecución",
-  fr = "Poursuite",
-  de = "Verfolgung",
-  it = "Inseguimento",
-  pt = "Perseguição",
-  ja = "追跡",
-  zh_hans = "追击",
-  zh_hant = "追擊",
-}
+[passive]
+name = "Pursuit"
 effects = { block_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

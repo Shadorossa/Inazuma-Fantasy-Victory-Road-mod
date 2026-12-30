@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kerry_Bootgaiter@Ares"
 tags = ["brain", "speedster"]
-
-[edit.base]
-birthday = { month = 12, day = 12 }
-
-[edit.model]
-colours = { hair = "#AB7C41", face = "#FFE1B1", iris = "#7D3B00", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#824444", face = "#FFE1B1", iris = "#7D3B00" }
 growth_pattern = "specialist"
 stats = { kick = 244, control = 244, technique = 247, pressure = 198, physical = 134, intelligence = 227, agility = 178, stamina = 166 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Frozen_Steal" = 30,
-  "VR.Technique.Deceptor_Dribble" = 30,
-  "VR.Technique.Land_Of_Ice" = 38,
-  "VR.Technique.Rolling_Hell" = 38,
-}
+[base]
+birthday = { month = 12, day = 12 }
 
-[edit.passive]
-name = {
-  en = "School of Play",
-  es = "Escuela de juego",
-  fr = "École du jeu",
-  de = "Schule des Spiels",
-  it = "Scuola di gioco",
-  pt = "Escola de jogo",
-  ja = "プレーの教え",
-  zh_hans = "球技学堂",
-  zh_hant = "球技學堂",
-}
+[techniques]
+"VR.Technique.Frozen_Steal" = 30
+"VR.Technique.Deceptor_Dribble" = 30
+"VR.Technique.Land_Of_Ice" = 38
+"VR.Technique.Rolling_Hell" = 38
+
+[passive]
+name = "School_Of_Play"
 effects = { technique_stat = "+2%", to = "team" }

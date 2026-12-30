@@ -13,18 +13,10 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
 from = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
-joint = "_icon_trophy01"
-parent = "vroad01_71_output"
-translate = [-88.0, 28.0, 0.0]
-scale = [56.0, 56.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
-joint = "_pos_base01"
-scale = [0.0, 0.0, 1.0]
+joints = [
+  { joint = "_icon_trophy01", parent = "vroad01_71_output", translate = [-88.0, 28.0, 0.0], scale = [56.0, 56.0, 1.0] },
+  { joint = "_pos_base01", scale = [0.0, 0.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrfw_fm_rank_badge_icon"

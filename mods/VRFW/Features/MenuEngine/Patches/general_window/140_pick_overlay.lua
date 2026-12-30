@@ -27,7 +27,8 @@ do
   local TEXT_LAYER_NAME = "vrfw_pick_overlay_text"
   local CARD_LAYER_NAME = "vrfw_pick_card"
   local TILE_LAYER_NAME, TILE_TEXT_LAYER_NAME, CUBE_LAYER_NAME = "vrfw_pick_tile", "vrfw_pick_tile_text", "vrfw_pick_cube"
-  local TILE_PAINT = "VRFW.pick_overlay.tile"
+  local GRID_LAYER_NAME, GRID_TEXT_LAYER_NAME = "vrfw_pick_grid", "vrfw_pick_grid_text"
+  local TILE_PAINT, GRID_PAINT = "VRFW.pick_overlay.tile", "VRFW.pick_overlay.grid"
   local CARD_INSTANCE = 0                           -- the one instance of the card layer
   local NODE_QUAD, MESH_QUAD = VRFW.name_ids.icon_new01, VRFW.name_ids._icon_new01 -- icon_new01 / the cmn01_10 quad's mesh
   local ITEM_ICON = VRFW.commands.SET_ITEM_ICON       -- (layer, instance, mesh, node, item): an item's own icon on a quad
@@ -38,7 +39,7 @@ do
     "priority", "dim", "off_x", "off_y", "icon_count", "text_priority", "text_scale", "cost_gap",
     "label_centre_x", "label_middle_y", "label_unit_px", "tile_count", "tile_w", "tile_h", "tile_gap", "tile_dy",
     "tile_number_dy", "tile_text_scale", "tile_number_room", "focus_w", "focus_h", "cube_count", "cube_size", "cube_gap",
-    "cube_dy", "key_gap", "key_scale"}
+    "cube_dy", "key_gap", "key_scale", "grid_count", "grid_amount_scale", "grid_amount_dy"}
   local NAMES = {"label_node", "tile_atlas", "tile_sprite", "focus_sprite", "cube_sprite", "key_left", "key_right"}
 
   -- diag_said: the card fill's line of this open is written; icons[slot]: the item whose icon quad `slot` holds; tiles:
@@ -85,7 +86,8 @@ do
     return layout
   end
 
-  VRFW.paint.hidden({LAYER_NAME, TEXT_LAYER_NAME, CARD_LAYER_NAME, TILE_LAYER_NAME, TILE_TEXT_LAYER_NAME, CUBE_LAYER_NAME})
+  VRFW.paint.hidden({LAYER_NAME, TEXT_LAYER_NAME, CARD_LAYER_NAME, TILE_LAYER_NAME, TILE_TEXT_LAYER_NAME, CUBE_LAYER_NAME,
+    GRID_LAYER_NAME, GRID_TEXT_LAYER_NAME})
 
   local overlay = {}
   --- VRFW.pick_overlay: the technique card and the item icons over a pick window.
@@ -102,6 +104,8 @@ do
       local tiles = VRFW.host.menu_command(exist, command(TILE_LAYER_NAME)) == true
         and VRFW.host.menu_command(exist, command(TILE_TEXT_LAYER_NAME)) == true
         and VRFW.host.menu_command(exist, command(CUBE_LAYER_NAME)) == true
+        and VRFW.host.menu_command(exist, command(GRID_LAYER_NAME)) == true
+        and VRFW.host.menu_command(exist, command(GRID_TEXT_LAYER_NAME)) == true
       local plate = type(VRFW.ui_plates) == "table" and type(VRFW.ui_plates.move_plate) == "table"
       state.ok = state.layout ~= nil and quads == true and texts == true and card == true and tiles and plate
       if not state.ok then
@@ -426,6 +430,42 @@ do
     draw_key(L.tile_count + 1, keys and L.key_right or nil, L.centre_x + key_x, y)
   end
 
+  -- The item grid of VRFW.question.ask_items centred on line y: item g<i> of the shown page as its own icon (asked by
+  -- the screen kit, which loads the atlases of an item of any mod), its amount n<i> on the icon's lower right corner.
+  -- A page that is not full keeps the columns and rows of a full one.
+  local function draw_grid(fields, y)
+    if fields.g1 == nil and state.grid == nil then
+      return
+    end
+    local L, quads, texts = state.layout, command(GRID_LAYER_NAME), command(GRID_TEXT_LAYER_NAME)
+    if state.grid == nil then
+      state.grid = VRFW.screen_kit.new({log = warn})
+    end
+    for index = 1, L.grid_count do
+      local slot, item = index - 1, fields["g" .. index]
+      local amount = nil
+      if item ~= nil then
+        local column, row, size = slot % fields.grid_columns, math.floor(slot / fields.grid_columns), fields.grid_icon
+        local icon_x = L.centre_x + (column - (fields.grid_columns - 1) / 2) * fields.grid_x
+        local icon_y = y + (row - (fields.grid_rows - 1) / 2) * fields.grid_y
+        VRFW.paint.on(quads, slot, GRID_PAINT, function()
+          place(quads, slot, icon_x, icon_y, size, size)
+        end)
+        state.grid.icon_on(quads, slot, item)
+        amount = fields["n" .. index]
+        if amount ~= nil then
+          local width = write(slot, "x" .. string.format("%d", amount), texts, L.grid_amount_scale)
+          put_text(slot, icon_x + size / 2 - width, icon_y + size / 2 - L.grid_amount_dy, width, texts, L.grid_amount_scale)
+        end
+      else
+        unpaint(quads, slot, GRID_PAINT)
+      end
+      if amount == nil then
+        hide(texts, slot)
+      end
+    end
+  end
+
   local function draw(fields, text, written)
     local L = state.layout
     local lines = lines_of(text)
@@ -449,6 +489,8 @@ do
     draw_costs(fields, cost_line ~= nil and line_y(cost_line) or 0, costs)
     local first, count = fields.tile_line or 1, fields.tile_lines or 1
     draw_tiles(fields, (line_y(first) + line_y(first + count - 1)) / 2)
+    local grid_first = fields.grid_line or 1
+    draw_grid(fields, (line_y(grid_first) + line_y(grid_first + (fields.grid_lines or 1) - 1)) / 2)
     say_once(card_result)
   end
 
@@ -469,6 +511,10 @@ do
     for index = 0, state.layout.tile_count * state.layout.cube_count - 1 do
       hide(command(CUBE_LAYER_NAME), index)
     end
+    for index = 0, state.layout.grid_count - 1 do
+      hide(command(GRID_LAYER_NAME), index)
+      hide(command(GRID_TEXT_LAYER_NAME), index)
+    end
   end
 
   local function open_all()
@@ -488,6 +534,13 @@ do
       end
       for index = 0, state.layout.tile_count * state.layout.cube_count - 1 do
         VRFW.paint.off(command(CUBE_LAYER_NAME), index, TILE_PAINT)
+      end
+      for index = 0, state.layout.grid_count - 1 do
+        VRFW.paint.off(command(GRID_LAYER_NAME), index, GRID_PAINT)
+      end
+      if state.grid ~= nil then
+        state.grid.reset()
+        state.grid = nil
       end
       hide_all()
       follow_badges()

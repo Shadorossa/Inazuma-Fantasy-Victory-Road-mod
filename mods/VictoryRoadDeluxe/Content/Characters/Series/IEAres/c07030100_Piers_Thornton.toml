@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Piers_Thornton"
 tags = ["divine", "rebel"]
-
-[edit.base]
-birthday = { month = 10, day = 18 }
-
-[edit.model]
-colours = { hair = "#626262", face = "#DDA159", iris = "#2B2024", skin = "#DDA159" }
-
-[edit.param]
+colours = { hair = "#626262", face = "#DDA159", iris = "#2B2024", zones = { hair = "c07030100_hair.png" } }
 stats = { kick = 200, control = 194, technique = 184, pressure = 247, physical = 234, intelligence = 289, agility = 212, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spinning_Cut" = 13,
-  "VR.Technique.Blade_Attack" = 20,
-  "VR.Technique.Shooting_Star" = 30,
-  "VR.Technique.Divine_Stamp" = 38,
-}
+[base]
+birthday = { month = 10, day = 18 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Spinning_Cut" = 13
+"VR.Technique.Blade_Attack" = 20
+"VR.Technique.Shooting_Star" = 30
+"VR.Technique.Divine_Stamp" = 38
+
+[passive]
 name = {
   en = "Divine Seal",
   es = "Sello divino",

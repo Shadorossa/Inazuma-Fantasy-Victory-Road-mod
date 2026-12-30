@@ -7,7 +7,6 @@ if VRFW.pose_row == nil then
     KEY_CTX = VRFW.name_ids.vrfw_pose_row_context,         -- crc32("vrfw_pose_row_context"): parameter in, the context
     KEY_PICK = VRFW.name_ids.vrfw_pose_row_pick,        -- crc32("vrfw_pose_row_pick"): parameter out, the picked entry
     KEY_FOCUS = VRFW.name_ids.vrfw_pose_row_focus,
-    KEY_SCENE = 982453717,       -- crc32("vrfw_pose_row_scene"): parameter in, set when the screen is the root of its own menu scene
     OPEN_MENU = VRFW.commands.OPEN_MENU_OBJECT,       -- CMND_OPEN_MENU_OBJECT
     IS_MENU = VRFW.commands.IS_EXIST_MENU_OBJECT,        -- CMND_IS_EXIST_MENU_OBJECT (funcLuaMenuCommand)
     VISIBLE_ALL = VRFW.commands.LAYER_VISIBLE_ALL, -- (layer, on): every instance of a layer
@@ -110,17 +109,6 @@ if VRFW.pose_row == nil then
     return v
   end
 
-  -- Arms the pose row `key` (context 0) for the screen that opens next.
-  local function arm(key)
-    param(R.KEY_ROW, CRC32(tostring(key)))
-    param(R.KEY_CTX, 0)
-    VRFW.param.clear(R.KEY_PICK)
-    VRFW.param.clear(R.KEY_FOCUS)
-  end
-
-  -- The menu entry gates of vrfw_pose_row_menu: gate(key) opens a child screen, scene_gate(key) a shelf's own scene.
-  R.gate, R.scene_gate = VRFW.param.screen_gates(R.KEY_SCENE, arm, R.log)
-
   --- Advanced: Opens the pose row screen for `key` in a coroutine; answers pick and focus, nil on a cancel.
   function R.open(key, context, opts)
     opts = opts or {}
@@ -132,7 +120,6 @@ if VRFW.pose_row == nil then
     param(R.KEY_CTX, math.floor(tonumber(context) or 0))
     VRFW.param.clear(R.KEY_PICK)
     VRFW.param.clear(R.KEY_FOCUS)
-    VRFW.param.clear(R.KEY_SCENE)
     if (tonumber(opts.focus) or 0) > 0 then
       param(R.KEY_FOCUS, math.floor(opts.focus))
     end

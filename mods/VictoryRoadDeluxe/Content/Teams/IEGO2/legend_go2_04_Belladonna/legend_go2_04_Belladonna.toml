@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "belladonna"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Zhuges_Garden"
 stadium_image = "ev_chronicle_img/ev_ch_s72g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Zhuges_Garden", image = "ev_chronicle_img/ev_ch_s72g001_0101.g4tx", image_name = "ev_ch_s72g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Zhuges_Garden",
+      image = "ev_chronicle_img/ev_ch_s72g001_0101.g4tx",
+      image_name = "ev_ch_s72g001_0101",
+    },
+  },
+]
 same_as = ["tm_cro_legend_GO2_04"]
-description = 0
 formation = 0x0A75FAB9
-kit = "legend_go2_04_kit"
+kit = "VR.Kit.White_Deer_Away"
 emblem = "VR.Crest.Belladonna"
-tactics = ["VR.Technique.Waxing_Moon", "VR.Technique.3D_Reflector", "VR.Technique.Royal_Runaround"]
-skills = []
+tactics = [
+  "VR.Technique.Waxing_Moon",
+  "VR.Technique.3D_Reflector",
+  "VR.Technique.Royal_Runaround",
+]
 stadium = "VR.Stadium.Zhuges_Garden"
 captain = "VR.Character.Beta@GO2"
 members = [

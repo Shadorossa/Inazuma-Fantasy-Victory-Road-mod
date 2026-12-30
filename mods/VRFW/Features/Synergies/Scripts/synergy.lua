@@ -17,9 +17,10 @@ local TEAM_KIND = 0x2CF
 local ANS_ACTIVE, ANS_ROWS = 0x7C, 0x74
 local MAX_ROWS = 3
 local MAX_PANEL_ROWS = 6
-local KIND_NEXUS, KIND_NEXUS_MISSING, KIND_FILLED, KIND_EMPTY = 1, 2, 3, 4
+local KIND_NEXUS, KIND_NEXUS_MISSING, KIND_FILLED, KIND_EMPTY, KIND_FORMATION = 1, 2, 3, 4, 5
 -- a row kind's name in the panel command's answer (the menus compare the names; the numbers stay in this script and its log)
-local KIND_NAME = { [KIND_NEXUS] = "nexus", [KIND_NEXUS_MISSING] = "nexus_missing", [KIND_FILLED] = "filled", [KIND_EMPTY] = "empty" }
+local KIND_NAME = { [KIND_NEXUS] = "nexus", [KIND_NEXUS_MISSING] = "nexus_missing", [KIND_FILLED] = "filled", [KIND_EMPTY] = "empty",
+  [KIND_FORMATION] = "formation" }
 
 
 local Id = VRFW.ids
@@ -37,6 +38,7 @@ local wr = VRFW.memory.write
 local function list_of(v) return VRFW.value.list(v, {}) end
 
 local Groups = VRFW.teams.groups
+local Facts = VRFW.teams.player_facts
 local POOLS = Groups.pools()  -- "<mod>.<name>" -> pool (the framework's one reader of [[VRFW.SynergyPool]])
 local DECL = {}          -- synergy id -> declaration
 local LIST = {}
@@ -117,13 +119,27 @@ local function read_syn(mod, file, s, i)
   elseif s.slot_members == true then
     return nil, where .. " " .. x.key .. ": slot_members works with `slots` only"
   end
-  if x.count ~= math.floor(x.count) or x.count < 1 then return nil, where .. " " .. x.key .. ": count = <whole number ≥ 1> is required" end
-  if not x.slot_keys and x.count + (x.has_nexus and 1 or 0) > MAX_PANEL_ROWS then
-    return nil, string.format("%s %s: the nexus + count = %d rows: the panel shows %d at most", where, x.key, x.count + (x.has_nexus and 1 or 0), MAX_PANEL_ROWS)
+  if s.formation ~= nil then
+    -- the team plays one of these formations: a condition of the whole team, alone or with players
+    x.formations, x.formation_list = {}, {}
+    for _, f in ipairs(list_of(s.formation)) do
+      local fid = Id.parse(f, { hash_names = true })
+      if not fid then return nil, where .. " " .. x.key .. ": formation: unknown formation " .. tostring(f) end
+      x.formations[u32(fid)] = true
+      x.formation_list[#x.formation_list + 1] = u32(fid)
+    end
+  end
+  x.nobody = x.formations ~= nil and s.pool == nil and s.slots == nil     -- the formation alone (and a nexus)
+  if not x.nobody and (x.count ~= math.floor(x.count) or x.count < 1) then return nil, where .. " " .. x.key .. ": count = <whole number ≥ 1> is required" end
+  local rows = x.count + (x.has_nexus and 1 or 0) + (x.formations and 1 or 0)
+  if not x.slot_keys and not x.nobody and rows > MAX_PANEL_ROWS then
+    return nil, string.format("%s %s: the nexus + count + formation = %d rows: the panel shows %d at most", where, x.key, rows, MAX_PANEL_ROWS)
   end
   if x.rule ~= "min" and x.rule ~= "exact" then return nil, string.format("%s %s: rule %q (min, exact)", where, x.key, tostring(x.rule)) end
   if x.distinct ~= "person" and x.distinct ~= "character" then return nil, string.format("%s %s: distinct %q (person, character)", where, x.key, tostring(x.distinct)) end
-  if not x.slot_keys then
+  if x.nobody then
+    x.pool_key = "a formation"
+  elseif not x.slot_keys then
     if type(s.pool) ~= "string" then return nil, where .. " " .. x.key .. ": pool = \"<a [[VRFW.SynergyPool]] name>\" is required" end
     x.pool_key = s.pool:find(".", 1, true) and s.pool or (tostring(mod) .. "." .. s.pool)
   end
@@ -219,7 +235,7 @@ local function load_decls()
     local miss = nil
     if x and x.nexus_pool and not POOLS[x.nexus_pool] then miss = x.nexus_pool end
     if x and not miss then
-      for _, k in ipairs(x.slot_keys or { x.pool_key }) do
+      for _, k in ipairs(x.nobody and {} or x.slot_keys or { x.pool_key }) do
         if not POOLS[k] then miss = k; break end
       end
     end
@@ -240,9 +256,17 @@ local function load_decls()
       if x.slot_keys then
         x.slots = {}
         for j, k in ipairs(x.slot_keys) do x.slots[j] = POOLS[k] end
-      else
+      elseif not x.nobody then
         x.pool = POOLS[x.pool_key]
       end
+      -- every pool of it, and what of the team's state their conditions ask for besides who is in it
+      x.pools = x.slots or { x.pool }
+      for _, p in ipairs(x.pools) do
+        local auras, level = Groups.asks(p)
+        x.asks_auras, x.asks_level = x.asks_auras or auras, x.asks_level or level
+      end
+      x.asks_players = x.asks_auras or x.asks_level
+      x.asks = x.asks_players or x.formations ~= nil
       DECL[x.id] = x
       LIST[#LIST + 1] = x
     end
@@ -311,7 +335,7 @@ local function person_aliases(decl)
     end
   end
   join(decl.same_person)
-  join(type(decl.pool) == "table" and decl.pool.same_person or nil)
+  join(decl.pool and decl.pool.same_person)
   local flat = {}
   for p in pairs(alias) do flat[p] = root(p) end
   decl.person_alias = flat
@@ -330,19 +354,20 @@ local STATE_N = 0
 local LAST = {}
 local logs, ERRS = 0, {}
 
--- handle -> chara_base (cached: the check runs for every member card the menus draw; a handle keeps its card)
+-- handle -> { chara_base, card } (cached: the check runs for every member card the menus draw; a handle keeps its card)
 local HBASE, HBASE_N = {}, 0
-local function base_of_handle(h)
-  local b = HBASE[h]
-  if b then return b end
+local function card_of_handle(h)
+  local known = HBASE[h]
+  if known then return known end
   local ok, rec = pcall(VRFW.character.record, h)
   if not ok or type(rec) ~= "table" or not rec.param then return nil end
-  b = IDX.base_of[u32(rec.param)]
-  if b then
-    if HBASE_N > 4096 then HBASE, HBASE_N = {}, 0 end
-    HBASE[h], HBASE_N = b, HBASE_N + 1
-  end
-  return b
+  local param = u32(rec.param)
+  local b = IDX.base_of[param]
+  if not b then return nil end
+  if HBASE_N > 4096 then HBASE, HBASE_N = {}, 0 end
+  known = { base = b, param = param }
+  HBASE[h], HBASE_N = known, HBASE_N + 1
+  return known
 end
 
 local function member_slots(team)
@@ -383,8 +408,8 @@ local function members(team)
   for i = 0, N_MEMBERS - 1 do
     local h, cls = handles[i + 1], classes[i + 1]
     if h ~= 0 and (cls < limit or cls > 0x0F) and not (cls >= 0x14 and cls <= 0x1C) then
-      local b = base_of_handle(h)
-      if b then out[#out + 1] = { i = i, h = h, base = b, staff = cls >= 0x10 } else unresolved = true end
+      local c = card_of_handle(h)
+      if c then out[#out + 1] = { i = i, h = h, base = c.base, param = c.param, staff = cls >= 0x10 } else unresolved = true end
     end
   end
   table.sort(out, function(a, b)
@@ -430,7 +455,7 @@ local function fill_slots(d, slots, cands)
   end
   local function card_for(k, p)
     for _, m in ipairs(persons[k].cards) do
-      if p.set[m.base] then return m end
+      if Groups.takes(p, m) then return m end
     end
     return nil
   end
@@ -518,7 +543,7 @@ local function evaluate_slots(d, team)
   for _, m in ipairs(ms or {}) do
     if m ~= nexus and (np == nil or person(m.base, d) ~= np) then
       for _, p in ipairs(slots) do
-        if p.set[m.base] then cands[#cands + 1] = m; break end
+        if Groups.takes(p, m) then cands[#cands + 1] = m; break end
       end
     end
   end
@@ -564,13 +589,9 @@ local function evaluate_slots(d, team)
   return st
 end
 
--- the synergy's state for one team (team = 0: no team, e.g. the shop's panel), computed (evaluate: the memo)
-local function evaluate_uncached(d, team)
+local function evaluate_pool(d, team)
   resolve_nexus(d)
-  if d.slots then return evaluate_slots(d, team) end
-  -- pool_members gives the member list; the membership set is the pool's own `set`
   Groups.member_list(d.pool)
-  local pset = d.pool.set
   local st = { sid = d.id, active = false, rows = {}, extra = 0, team = team ~= 0, marks = {} }
   local ms = (team ~= 0) and members(team) or nil
   local in_team = {}
@@ -579,7 +600,7 @@ local function evaluate_uncached(d, team)
   local used, cand = {}, {}
   if nexus then used[person(nexus.base, d)] = true end
   for _, m in ipairs(ms or {}) do
-    if m ~= nexus and pset[m.base] then
+    if m ~= nexus and Groups.takes(d.pool, m) then
       local k = person(m.base, d)
       if not used[k] then
         used[k] = true
@@ -607,6 +628,46 @@ local function evaluate_uncached(d, team)
   return st
 end
 
+-- a synergy of the formation alone: nobody but its nexus is asked for
+local function evaluate_nobody(d, team)
+  resolve_nexus(d)
+  local st = { sid = d.id, active = false, rows = {}, extra = 0, team = team ~= 0, marks = {} }
+  local nexus = nexus_row(d, (team ~= 0) and members(team) or nil, st, team)
+  st.active = (team ~= 0) and (nexus ~= nil or not d.has_nexus)
+  return st
+end
+
+-- the synergy's state for one team (team = 0: no team, e.g. the shop's panel) that plays formation `formation`, computed
+-- (evaluate: the memo)
+local function evaluate_uncached(d, team, formation)
+  local st = (d.slots and evaluate_slots or d.pool and evaluate_pool or evaluate_nobody)(d, team)
+  if d.formations then
+    local on = d.formations[formation or 0] == true
+    st.rows[#st.rows + 1] = { kind = KIND_FORMATION, base = 0, on = on }
+    st.active = st.active and on
+  end
+  return st
+end
+
+local ASKS_AURAS, ASKS_LEVEL = false, false     -- what the players' conditions of any declared synergy ask for
+for _, d in ipairs(LIST) do
+  ASKS_AURAS, ASKS_LEVEL = ASKS_AURAS or d.asks_auras, ASKS_LEVEL or d.asks_level
+end
+local FORMATION_AT = VRFW.game.field("TeamInfo.Formation")
+if FORMATION_AT == nil then warn("the game profile has no TeamInfo.Formation: the synergies of a formation stay off") end
+
+-- What the members of a team carry and their levels, as one text: read once for all the checks of one moment (a menu
+-- checks every synergy of a team for each of its cards), and only by the synergies that ask for it.
+local PLAYERS_MS = 10
+local PLAYERS = { team = 0, at = 0, ms = nil, text = "" }
+local function players_state(team, ms)
+  local now = VRFW.now_ms()
+  if PLAYERS.team ~= team or PLAYERS.ms ~= ms or now - PLAYERS.at > PLAYERS_MS then
+    PLAYERS = { team = team, at = now, ms = ms, text = Facts.read_state(team, ms, ASKS_AURAS, ASKS_LEVEL) }
+  end
+  return PLAYERS.text
+end
+
 local MAX_MEMOS = 32     -- team states kept per synergy (all dropped past it)
 local function evaluate(d, team)
   index()
@@ -616,10 +677,13 @@ local function evaluate(d, team)
     memos = { n = 0 }
     d.memos = memos
   end
+  -- what changes the answer with the same members in the same places
+  local formation = d.formations and team ~= 0 and FORMATION_AT and u32(rd("u32", team + FORMATION_AT) or 0) or nil
+  local players = d.asks_players and ms and players_state(team, ms) or nil
   local memo = memos[team]
-  if memo and memo.members == ms and ms ~= nil then return memo.state end
+  if memo and memo.members == ms and ms ~= nil and memo.formation == formation and memo.players == players then return memo.state end
   local t0 = VRFW.now_ms()
-  local st = evaluate_uncached(d, team)
+  local st = evaluate_uncached(d, team, formation)
   st.check_ms = VRFW.now_ms() - t0
   if memo == nil then
     if memos.n >= MAX_MEMOS then
@@ -628,7 +692,7 @@ local function evaluate(d, team)
     end
     memos.n = memos.n + 1
   end
-  memos[team] = { members = ms, state = st }
+  memos[team] = { members = ms, formation = formation, players = players, state = st }
   return st
 end
 
@@ -640,7 +704,7 @@ local function answer_values(st)
   for i = 1, N_ROW_BYTES do bytes[i] = 0 end
   for _, m in ipairs(st.marks) do words[m.i + 1] = m.h end
   for r, row in ipairs(st.rows) do
-    if r <= 8 and (row.kind == KIND_NEXUS and st.team or row.kind == KIND_FILLED) then bytes[r] = 1 end
+    if r <= 8 and (row.kind == KIND_NEXUS and st.team or row.kind == KIND_FILLED or row.on) then bytes[r] = 1 end
   end
   bytes[N_ROW_BYTES] = st.active and 1 or 0
   st.words, st.bytes = words, bytes
@@ -700,7 +764,48 @@ local function gate(out, sid, team)
   end
 end
 
+-- The mark the game keeps in a team's synergy slot, which it writes when the members change: a synergy that asks for more
+-- than its members writes the answer of each check of that team there.
+local ACTIVE_AT = VRFW.game.field("TeamSynergySlot.Active")
+local function keep_mark(d, out, team)
+  if not (d.asks and ACTIVE_AT) or not VRFW.memory.is_pointer(team) then return end
+  local active = rd("u8", out + ANS_ACTIVE)
+  for i = 0, N_SLOTS - 1 do
+    local slot = team + SLOTS_AT + i * SLOT_SIZE
+    if rd("u32", slot) == d.id and rd("u8", slot + ACTIVE_AT) ~= active then wr("u8", slot + ACTIVE_AT, active) end
+  end
+end
+
+-- Before a match: the game counts again the stored teams that have such a synergy equipped (what their players carry, their
+-- levels or their formation changed since it last did).
+local function recount_teams()
+  local set = 0
+  while VRFW.squads.stored_team(set, 0) do
+    for kind = 0, 1 do
+      local team = VRFW.squads.stored_team(set, kind)
+      for i = 0, team and N_SLOTS - 1 or -1 do
+        local d = DECL[rd("u32", team + SLOTS_AT + i * SLOT_SIZE) or 0]
+        if d and d.asks then
+          local ok, why = VRFW.squads.recount(team)
+          if not ok then warn(string.format("team %d of squad %d not counted again (%s): its synergies keep their marks", kind, set, tostring(why))) end
+          break
+        end
+      end
+    end
+    set = set + 1
+  end
+end
+
 if #LIST > 0 then
+  for _, d in ipairs(LIST) do
+    if d.asks then
+      VRFW.on("match:start_request", function()
+        recount_teams()
+        return nil
+      end)
+      break
+    end
+  end
   for _, d in ipairs(LIST) do pcall(VRFW.native.table_set, "Synergy.Declared", d.id, 1) end
 
   -- the first check of each synergy and team in a match is logged at INFO: whether a declared synergy was active in it
@@ -809,7 +914,7 @@ if #LIST > 0 then
     for _, d in ipairs(LIST) do
       for _, b in ipairs(d.nexus_list or {}) do add(b) end
       if d.placeholder then add(d.placeholder) end
-      for _, p in ipairs(d.slots or { d.pool }) do
+      for _, p in ipairs(d.pools) do
         for _, b in ipairs(Groups.member_list(p)) do add(b) end
       end
     end
@@ -860,7 +965,7 @@ if #LIST > 0 then
   -- the crests of a slot pool's teams, comma-joined (at most MAX_CRESTS, the panel's room)
   local MAX_CRESTS = 12
   local function crests_of(p)
-    if not (p and p.team_list) or (p.show_candidates and not p.any_team) then return "" end   -- a team pool always draws its crests
+    if not (p and p.team_list) or #p.players > 0 or (p.show_candidates and not p.any_team) then return "" end   -- a team pool always draws its crests
     local m, out, seen = emblems(), {}, {}
     if #p.crest_list > 0 then
       emblems()
@@ -962,7 +1067,8 @@ if #LIST > 0 then
   local MAX_ROW_FACES = 24
   local function candidate_faces(p, d, marks, lang)
     -- a pure team pool shows its crests; a pool that also names characters shows those as candidates (and the crests)
-    if not p or p.role or (p.any_team and not p.any_chara) then return "", "" end
+    -- a place with conditions of a player says them: he may be anyone
+    if not p or p.role or #p.players > 0 or (p.any_team and not p.any_chara) then return "", "" end
     Groups.member_list(p)
     -- one candidate per displayed name: the versions of a character carry their own name text (several cards of one name)
     local function who(b)
@@ -1027,7 +1133,7 @@ if #LIST > 0 then
 
   -- a pool of one team and nobody else: its empty row is that team's crest, name and players, as a slot_members one
   local function is_one_team(p)
-    if not p or p.any_chara or p.role or #p.tag_list > 0 then return false end
+    if not p or p.any_chara or p.role or #p.tag_list > 0 or #p.players > 0 then return false end
     return #p.team_list == 1 or (#p.team_list == 0 and #p.roster_keys == 1 and #p.crest_list == 1)
   end
 
@@ -1053,7 +1159,7 @@ if #LIST > 0 then
         emblems()
         local ids, seen = {}, {}
         for _, d in ipairs(LIST) do
-          for _, sp in ipairs(d.slots or { d.pool }) do
+          for _, sp in ipairs(d.pools) do
             local team = said_team(sp)
             local text_id = team and team_text(team)
             if text_id and not seen[text_id] then seen[text_id] = true; ids[#ids + 1] = text_id end
@@ -1061,7 +1167,7 @@ if #LIST > 0 then
         end
         local texts = GameText.texts("team_text", lang, ids)
         for _, d in ipairs(LIST) do
-          for _, sp in ipairs(d.slots or { d.pool }) do
+          for _, sp in ipairs(d.pools) do
             local team = said_team(sp)
             local s = team and texts[team_text(team) or 0]
             if s then m[team] = GameText.without_furigana(s) end
@@ -1072,6 +1178,60 @@ if #LIST > 0 then
       TEAM_NAMES[lang] = m
     end
     return m[t] or ""
+  end
+
+  -- the shown name of row `id` of the game table `table_id` (its text id in `column`, of the text table `texts`)
+  local ROW_TEXT = {}
+  local function row_name(table_id, key, column, texts, id, lang)
+    local rows = ROW_TEXT[table_id]
+    if not rows then
+      rows = {}
+      local ok, list = pcall(VRFW.table.rows, table_id, { key, column })
+      if not ok then warn(table_id .. " not readable (" .. tostring(list) .. "): its names are left out") end
+      for _, r in ipairs(ok and type(list) == "table" and list or {}) do rows[u32(r[key] or r[1] or 0)] = u32(r[column] or r[2] or 0) end
+      ROW_TEXT[table_id] = rows
+    end
+    return GameText.without_furigana(GameText.text(texts, rows[id], lang) or "")
+  end
+
+  -- the name of each kind of thing a pool's `hint_names` say, by its key
+  local NAME_OF = {
+    team = function(key, lang) emblems() return GameText.text("team_text", team_text(u32(Id.parse(key, { hash_names = true }) or 0)), lang) end,
+    roster = function(key, lang) return GameText.text("team_text", team_text(key), lang) end,
+    character = function(key, lang) return name_of(chara_of(key), lang) end,
+    aura = function(key, lang)
+      VRFW.auras.load()
+      local id = VRFW.auras.id(key) or Id.parse(key, { hash_names = true })
+      return row_name("skill/aura_skill", "id", "name_text", "skill_text", u32(id or 0), lang)
+    end,
+  }
+
+  -- what fills {1} to {9} of the hint of pool `p`, by language
+  local function hint_names(p, lang)
+    if not p or #p.hint_names == 0 then return nil end
+    p.said = p.said or {}
+    if not p.said[lang] then
+      local out = {}
+      for i, said in ipairs(p.hint_names) do
+        local kind, key = said:match("^(%a+):(.+)$")
+        local ok, name = pcall(NAME_OF[kind] or function() error("no such kind of name") end, key, lang)
+        if not ok or not name or name == "" then warn(string.format("pool %s: no name of %s (%s)", p.key, said, tostring(name))) end
+        out[i] = ok and name and GameText.without_furigana(name) or ""
+      end
+      p.said[lang] = out
+    end
+    return p.said[lang]
+  end
+
+  -- the names of the formations a synergy asks for, the first MAX_FORMATIONS of them
+  local MAX_FORMATIONS = 2
+  local function formation_names(d, lang)
+    local out = {}
+    for i, id in ipairs(d.formation_list) do
+      if i > MAX_FORMATIONS then out[#out + 1] = "…"; break end
+      out[#out + 1] = row_name("formation/formation", "form_id", "noun_id", "item_text", id, lang)
+    end
+    return table.concat(out, " / ")
   end
 
   local function pool_series(p)
@@ -1131,7 +1291,9 @@ if #LIST > 0 then
     for r, row in ipairs(st.rows) do
       if r > MAX_PANEL_ROWS then break end   -- 4-6 rows: the menu patch draws them as a 2-column grid
       local members = row.pool ~= nil and (d.slot_members or is_one_team(row.pool))
-      rows[r] = { kind = KIND_NAME[row.kind], name = (row.kind ~= KIND_EMPTY) and name_of(row.base, lang) or "",
+      rows[r] = { kind = KIND_NAME[row.kind],
+        name = row.kind == KIND_FORMATION and formation_names(d, lang) or row.kind ~= KIND_EMPTY and name_of(row.base, lang) or "",
+        on = row.on and 1 or 0, names = row.kind == KIND_EMPTY and hint_names(row.pool, lang) or nil,
         hint = (row.pool and row.pool.hint) or d.hint,
         team_name = (row.kind == KIND_EMPTY) and team_name(row.pool, lang) or "",
         crests = ((row.kind == KIND_EMPTY or row.kind == KIND_FILLED) and not members) and crests_of(row.pool) or "",
@@ -1178,7 +1340,7 @@ if #LIST > 0 then
       local out = { members = {} }
       for _, d in ipairs(LIST) do
         resolve_nexus(d)
-        for _, p in ipairs(d.slots or { d.pool }) do Groups.member_list(p) end
+        for _, p in ipairs(d.pools) do Groups.member_list(p) end
       end
       for k, p in pairs(POOLS) do
         if p.members then out.members[k] = p.members end
@@ -1197,7 +1359,7 @@ if #LIST > 0 then
         local parts = {}
         for _, r in ipairs(st.rows) do parts[#parts + 1] = string.format("%d:%08X", r.kind, r.base) end
         local sizes = {}
-        for _, p in ipairs(d.slots or { d.pool }) do sizes[#sizes + 1] = string.format("%s %d", p.key, #(p.members or {})) end
+        for _, p in ipairs(d.pools) do sizes[#sizes + 1] = string.format("%s %d", p.key, #(p.members or {})) end
         VRFW.debug("synergy: " .. string.format("%s: ok at load (%s; no-team rows %s)", d.key, table.concat(sizes, ", "), table.concat(parts, " ")))
       else
         warn(string.format("%s: fails at load: %s", d.key, tostring(st)))
@@ -1227,7 +1389,7 @@ if #LIST > 0 then
       local tf = VRFW.now_ms()
       for _, d in ipairs(LIST) do
         pcall(faces_of, d)
-        for _, p in ipairs(d.slots or { d.pool }) do
+        for _, p in ipairs(d.pools) do
           if d.slot_members or is_one_team(p) then pcall(members_faces, p, d) else pcall(candidate_faces, p, d, nil, lang) end
         end
       end
@@ -1256,6 +1418,7 @@ if #LIST > 0 or GATED then
     local d = DECL[sid]
     if d and rework then rework(d, out, team) end
     gate(out, sid, team)
+    if d then keep_mark(d, out, team) end
     return nil
   end)
 end

@@ -1,0 +1,772 @@
+# VRFW › game profile v7.3.1 › capacity tables (docs/framework/game-build.md, docs/plans/capacity-implementation-plan.md).
+type = "VRFW.GameProfile"
+
+# The character handle slot mask: the encoder `0xD809E0` (`mov eax, 0x1FFF`) and every wide-slot decode `shr r, 0x10` … `and r, 0x1FFF`.
+# Built by a control-flow data-flow scan of `.text` (docs/plans/capacity-implementation-plan.md §3.1): 178 decodes plus the encoder (most of the lookups go through one shared function since v7.3.1).
+[[immediate_table]]
+name = "Chara.HandleSlotMask"
+width = "u32"
+retail = 0x1FFF
+# The owner's scope (2026-11-16): a 15-bit index, so `[limits] characters` names at most 32768 records.
+max = 0x7FFF
+doc = "docs/plans/handle-widening-design.md"
+at = [
+    0x1FD8D8, 0xBED37E, 0xBED6EA, 0xBED809, 0xBEE1D2, 0xBF04B0, 0xBF0608, 0xBF12EB, 0xBF363D, 0xBF37EC,
+    0xBF395B, 0xBF4A99, 0xBF4BC5, 0xBF4C99, 0xBF4D67, 0xBF4E7B, 0xBF5A2D, 0xBF5C4A, 0xBF5D9A, 0xBF5EEA,
+    0xBFF719, 0xBFF917, 0xBFF9F8, 0xBFFAC4, 0xBFFD3B, 0xC15202, 0xC15308, 0xC15536, 0xC155ED, 0xC156D2,
+    0xC15794, 0xC1588C, 0xC1598A, 0xC15A58, 0xC15B13, 0xC15C2E, 0xC15F0D, 0xC15FD1, 0xC160C2, 0xC162AA,
+    0xC16375, 0xC16437, 0xC1654A, 0xC16698, 0xC1675C, 0xC16903, 0xC1797F, 0xC17B22, 0xC1A422, 0xC1A6B8,
+    0xC27EDD, 0xC27FFF, 0xC38532, 0xC387A7, 0xC389BE, 0xC38AAA, 0xC448B1, 0xC4AF6A, 0xC4B1EC, 0xC4BA2B,
+    0xC4F831, 0xC521CE, 0xC522B7, 0xC542A4, 0xC5434D, 0xC57FB5, 0xC580D7, 0xC6BC13, 0xC71624, 0xC716E3,
+    0xC71C3A, 0xC7232E, 0xC724E6, 0xC72735, 0xC7298D, 0xC72C63, 0xC72D92, 0xC72EED, 0xC7306D, 0xC73176,
+    0xC7351F, 0xC73933, 0xC74157, 0xC74331, 0xC7450D, 0xC746D9, 0xC76051, 0xC76359, 0xC76619, 0xC7670E,
+    0xC770C6, 0xC771CF, 0xC778D4, 0xC77C5B, 0xC77DA0, 0xC78039, 0xC781D9, 0xC784C3, 0xC78E54, 0xC7A24E,
+    0xC7A49B, 0xC7AA38, 0xC7ACC7, 0xC9D0FD, 0xCBB7A9, 0xCBB865, 0xCBC1F5, 0xCBC52C, 0xCDF7F2, 0xCDF962,
+    0xCF3637, 0xCF371E, 0xD60FD3, 0xD61083, 0xD704AB, 0xD74407, 0xD800FB, 0xD80162, 0xD802C7, 0xD80377,
+    0xD80420, 0xD805C6, 0xD80848, 0xD80A50, 0xD80AA8, 0xDCA317, 0xDCF8B3, 0xDCFA1F, 0xE2E939, 0xE2E9F6,
+    0xE2F0FC, 0xE4CA5C, 0xE4E221, 0xE4E549, 0xE4E727, 0xE58F5B, 0xE60FDF, 0xE610B6, 0xE61210, 0xE612C8,
+    0xE6142B, 0xE614E5, 0xE6160E, 0xE616D7, 0xE6178D, 0xE61852, 0xE62F95, 0xE630C8, 0xE688BA, 0xE68AB1,
+    0xE70191, 0xE733D9, 0xE734BD, 0xE73580, 0xE80FDC, 0xE836BD, 0xE840EC, 0xE8447F, 0xEA8461, 0xEA8517,
+    0xFFD5D8, 0xFFD639, 0xFFD75F, 0x102CFC8, 0x1053DD7, 0x105A00D, 0x105A6E8, 0x108894D, 0x10C9FF5, 0x1114A5E,
+    0x11A2088, 0x11A2175, 0x1230DD9, 0x1273F7D, 0x12761AE, 0x137D602, 0x16327FE, 0x17B1F89, 0x17BAFE0,
+]
+
+# The character capacity: every other place that holds a size or an offset that grows with `[limits] characters` (docs/framework/capacity.md).
+# One `[[scaled_immediate]]` = one linear value: `base + per_card * (characters - 6000)`, plus the block's old end with `from = "tail"`,
+# or the bank cap itself with `from = "bank_cap"`. A field moved to the tail counts from the object the instruction holds.
+# Tail of the game data block (E = characters - 6000): E records of 0x1F8, E records of 0x190, the bank order list (5302 + E handles),
+# the ordered list (count, 6002 + E handles, live count).
+
+[[scaled_immediate]]
+name = "Chara.Capacity.PoolCapacity"
+retail = 0x1770
+base = 0x1770
+per_card = 1
+doc = "entries of the bank container: capacity leaf, clear, destroy, first free, vector constructor and destructor"
+at = [0x1FD98A, 0x1FD9C4, 0x1FDA34, 0x1FF201, 0x1FF6EB, 0xD8843F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.PoolObjectBytes"
+retail = 0x23298
+base = 0x23298
+per_card = 24
+doc = "allocation and sized free of the container"
+at = [0x1FF705, 0xD883DD]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.PoolEntryBytes"
+retail = 0x23280
+base = 0x23280
+per_card = 24
+doc = "clear of the container entries"
+at = [0xD8841F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListCapacity"
+retail = 0x1772
+base = 0x1772
+per_card = 1
+doc = "handles the ordered list, the aggregates and the sort buffers hold (characters + 2)"
+at = [
+    0x1FA259, 0x1FA3AC, 0x2F70CD, 0x2F74CD, 0x2F7579, 0xBFCF04, 0xC38B49, 0xC38B6A, 0xC4E5A3, 0xC4F6DD,
+    0xC4F707, 0xC7AF18, 0xCDEB6A, 0xD5D858, 0xD683A5, 0xD6840B, 0xD69056, 0xD690EC, 0xD695FF, 0xD6F60D,
+    0xD6F673, 0xD7009A, 0xD70290, 0xD70320, 0xD705EA, 0xD7066F, 0xD70823, 0xD70F33, 0xD9FCA4, 0xD9FF17,
+    0xDA1223, 0xDA185E, 0xDA1886, 0xDA19F3, 0xDA1A14, 0xDA4063, 0xDA4087, 0xDA42F1, 0xDA4D80, 0xDA4DA3,
+    0xDA915B, 0xDA9185, 0xDA91A7, 0xDA91AE, 0xDA930F, 0xDA9336, 0xDA9352, 0xDA9359, 0xDA94F1, 0xDA9D49,
+    0xDA9DCE, 0xDAA371, 0xE4F92A, 0xE4FFE2, 0xE58CD5, 0xE5A787, 0xE5FAE9, 0xE624B3, 0xEA6462, 0xEA6CA1,
+    0xEA860F, 0xEA8AA9, 0xEAA622, 0xEAAD0C, 0xEAAD37, 0x1093813, 0x11781CA, 0x1379A4F,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListHandleBytes"
+retail = 0x5DC8
+base = 0x5DC8
+per_card = 4
+doc = "clear of the ordered list, the dedupe buffer"
+at = [0xDA9D2C, 0x115F2F3]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListPointerBytes"
+retail = 0xBB90
+base = 0xBB90
+per_card = 8
+doc = "pointer arrays of the aggregates and of the builders"
+at = [0x2F70AA, 0x2F74AA, 0x2F7548, 0xD6834A, 0xD68396, 0xD683B6, 0xD683FC, 0xD6F5B2, 0xD6F5FE, 0xD6F61E, 0xD6F664]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListRowBytes"
+retail = 0x17720
+base = 0x17720
+per_card = 16
+doc = "rows of the search result menu"
+at = [0x10937EC]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListSortBytes"
+retail = 0x74DC38
+base = 0x74DC38
+per_card = 1276
+doc = "sort records"
+at = [0x1FA279, 0x1FA486]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.ListEndCountOffset"
+retail = 0x5DCC
+base = 0x5DCC
+per_card = 4
+doc = "live count after the handles, from the list"
+at = [0xDA91D1, 0xDA937C, 0xDA9529, 0xEA8649]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.TailCharaBank"
+retail = 0x9F74
+base = -87600
+per_card = 904
+from = "tail"
+doc = "bank order list, from the save object"
+at = [
+    0xBF1AB6, 0xC38317, 0xC39226, 0xD694BF, 0xDA0D94, 0xDA132C, 0xDA13BE, 0xDA2A77, 0xDA944A, 0xDA9C87,
+    0xDA9CC8, 0xDAA568, 0xE5711A, 0xE5FA99,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.TailCharaBankFromStory"
+retail = -21212
+base = -149632
+per_card = 904
+from = "tail"
+doc = "bank order list, from the story list"
+at = [0xD6EE54]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.BankOrderCapacity"
+retail = 0x14B6
+base = 0x14B6
+per_card = 1
+doc = "handles of the bank order list"
+at = [
+    0xBF1ACB, 0xC38350, 0xC3925D, 0xD694D5, 0xD6F215, 0xDA0DCD, 0xDA1332, 0xDA13D2, 0xDA2AB0, 0xDA945E,
+    0xDA9C33, 0xDA9C71, 0xDA9CDC, 0xDAA57C, 0xE57133, 0xE57173, 0xE5FA9F,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.TailListHandles"
+retail = 0x105BC
+base = -66388
+per_card = 908
+from = "tail"
+doc = "handles of the ordered list, from the save object"
+at = [
+    0xBFCF10, 0xC38B38, 0xC38B58, 0xC4E59D, 0xC4F6CC, 0xC4F6F6, 0xC7AF24, 0xCDEB76, 0xD5D84F, 0xD70F3F,
+    0xDA184E, 0xDA1876, 0xDA19E2, 0xDA1A04, 0xDA4054, 0xDA4076, 0xDA9D24, 0xDA9DC4, 0xE4F913, 0xE4FFCD,
+    0xE58CBE, 0xE5A770, 0xE6249B, 0xEAACF7, 0xEAAD26, 0x11781BF, 0x1379A37,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.TailList"
+retail = 0x105B8
+base = -66392
+per_card = 908
+from = "tail"
+doc = "the ordered list, from the save object"
+at = [
+    0xC38B7E, 0xD9FC7F, 0xD9FE01, 0xDA1202, 0xDA1895, 0xDA1A23, 0xDA409A, 0xDA42D4, 0xDA4D66, 0xDA9129,
+    0xDA92EB, 0xDA94C3, 0xDA9D3C, 0xDAA26C, 0xE5FADA, 0xEA644E, 0xEA6C8F, 0xEA85E4, 0xEA8A95, 0xEAA61E,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.TailListEndCount"
+retail = 0x16384
+base = -42380
+per_card = 912
+from = "tail"
+doc = "live count of the ordered list, from the save object"
+at = [0xD5D88F, 0xDA9D7B, 0xDA9E0F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateAtBBA0"
+retail = 0xBBA0
+base = 0xBBA0
+per_card = 8
+doc = "field after the pointer array of a character aggregate"
+at = [
+    0x2F70C1, 0x2F74C1, 0x2F755E, 0xBFCEF5, 0xC4B46F, 0xC4B645, 0xC4E591, 0xC7AF00, 0xC7B04D, 0xCDEB5A,
+    0xD46E4F, 0xD6A6C0, 0xD6F39F, 0xD6F3BD, 0xD6F3DB, 0xD70082, 0xD70308, 0xD70A42, 0xD70F2D, 0xDA6659,
+    0xE31A37, 0xE3232A, 0xE410C7, 0xE41D14, 0xE4F8DD, 0xE4FF90, 0xE58C89, 0xE5A73C, 0xE62457, 0xE7D973,
+    0xE94D4C, 0x11781B0, 0x13799F8,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateAtBBA8"
+retail = 0xBBA8
+base = 0xBBA8
+per_card = 8
+doc = "field after the pointer array of a character aggregate"
+at = [0x2F70F2, 0x2F74E0, 0x2F7569, 0xD6DCDC, 0xD6E166, 0xD6E522, 0xD6E8DD]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateAtBBAC"
+retail = 0xBBAC
+base = 0xBBAC
+per_card = 8
+doc = "field after the pointer array of a character aggregate"
+at = [
+    0x2F70C8, 0x2F74C8, 0xBFCEBD, 0xC4E58A, 0xC7AEC5, 0xC7B046, 0xCDEB1A, 0xD68F31, 0xD6A5AF, 0xD70056,
+    0xD70F1C, 0xE4F907, 0xE4FFBB, 0xE58CB2, 0xE5A764, 0xE6248F, 0x10748F2, 0x10A694A, 0x10A69E6, 0x10A6FAB,
+    0x11781A9, 0x119D8AA, 0x119DD74, 0x1379A2B,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateAtBBB0"
+retail = 0xBBB0
+base = 0xBBB0
+per_card = 8
+doc = "field after the pointer array of a character aggregate"
+at = [0x2F7598]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateAtBBB4"
+retail = 0xBBB4
+base = 0xBBB4
+per_card = 8
+doc = "field after the pointer array of a character aggregate"
+at = [0x2F7574, 0xD6D739, 0xD6DCEF, 0xD6EE1A]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateCharaTail"
+retail = 0x1773C
+base = 0x1773C
+per_card = 16
+doc = "first flag of the character aggregate"
+at = [0xD68A9C, 0xD68AE2]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateCharaTailSecond"
+retail = 0x1773D
+base = 0x1773D
+per_card = 16
+doc = "second flag of the character aggregate"
+at = [0xD68A95]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregatePartyBytes"
+retail = 0x1D508
+base = 0x1D508
+per_card = 20
+doc = "size of the aggregate: buffers and sized free"
+at = [
+    0x2F7129, 0xBFCDE0, 0xC4E4DE, 0xC7AE7D, 0xC7B007, 0xCDEADB, 0xE4F8A0, 0xE4FF54, 0xE58C4B, 0xE5A6FC,
+    0xE62419, 0x1178170, 0x13799BE,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateCharaBytes"
+retail = 0x17740
+base = 0x17740
+per_card = 16
+doc = "size of the aggregate: buffers and sized free"
+at = [0x2F7519, 0xC4B416, 0xC4B608, 0xD46E19, 0xDA6611, 0xE319ED, 0xE322E2, 0xE41082, 0xE41CD3, 0xE7D927, 0xE94CFE]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.AggregateNameBytes"
+retail = 0x2EE68
+base = 0x2EE68
+per_card = 32
+doc = "size of the aggregate: buffers and sized free"
+at = [0x2F7629]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBytes"
+retail = 0x1D720
+base = 0x3AC28
+per_card = 20
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x2F7187, 0x2F7259]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaAt1E0"
+retail = 0x1E0
+base = 0x1D720
+per_card = 0
+doc = "party aggregate +0x0"
+at = [0x2F7153, 0x1028BC8, 0x1028BE3, 0x1028D3D, 0x1028D58, 0x1029BEF]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaAt1E8"
+retail = 0x1E8
+base = 0x1D728
+per_card = 0
+doc = "party aggregate +0x8"
+at = [0x1028AD3, 0x1028C4F, 0x1028FDB, 0x1029852]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaAt1F0"
+retail = 0x1F0
+base = 0x1D730
+per_card = 0
+doc = "party aggregate +0x10"
+at = [0x1028FE5]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaAtBD80"
+retail = 0xBD80
+base = 0x292C0
+per_card = 8
+doc = "party aggregate +0xbba0"
+at = [0x1029C38]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaAtBD8C"
+retail = 0xBD8C
+base = 0x292CC
+per_card = 8
+doc = "party aggregate +0xbbac"
+at = [0x1028BB1, 0x1028D26]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerEquipAuraSkillBytes"
+retail = 0x1DD00
+base = 0x3B208
+per_card = 20
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x301D97, 0x301E69]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerEquipAuraSkillAt1E0"
+retail = 0x1E0
+base = 0x1DD00
+per_card = 0
+doc = "party aggregate +0x0"
+at = [0x301D63, 0x10748DC, 0x1074E24]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerEquipAuraSkillAt1E8"
+retail = 0x1E8
+base = 0x1DD08
+per_card = 0
+doc = "party aggregate +0x8"
+at = [0x10748D5, 0x107492A, 0x1074A61]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerEquipAuraSkillAt1F0"
+retail = 0x1F0
+base = 0x1DD10
+per_card = 0
+doc = "party aggregate +0x10"
+at = [0x1074957]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerEquipAuraSkillAtBD80"
+retail = 0xBD80
+base = 0x298A0
+per_card = 8
+doc = "party aggregate +0xbba0"
+at = [0x1074E90]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerItemUseBytes"
+retail = 0x1D6F0
+base = 0x3ABF8
+per_card = 20
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x3048F7, 0x3049C9]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerItemUseAt1E0"
+retail = 0x1E0
+base = 0x1D6F0
+per_card = 0
+doc = "party aggregate +0x0"
+at = [0x3048C3, 0x10A692D, 0x10A69CB, 0x10A6FA4, 0x10A719F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerItemUseAt1E8"
+retail = 0x1E8
+base = 0x1D6F8
+per_card = 0
+doc = "party aggregate +0x8"
+at = [0x10A6842, 0x10A69FF, 0x10A6A18, 0x10A6C86, 0x10A6E1F, 0x10A6FB1]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerItemUseAt1F0"
+retail = 0x1F0
+base = 0x1D700
+per_card = 0
+doc = "party aggregate +0x10"
+at = [0x10A6C9E]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerItemUseAtBD80"
+retail = 0xBD80
+base = 0x29290
+per_card = 8
+doc = "party aggregate +0xbba0"
+at = [0x10A71C3]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSoccerPerformanceCharaListBytes"
+retail = 0x1D6F0
+base = 0x3ABF8
+per_card = 20
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x32A177, 0x32A249]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSoccerPerformanceCharaListAt1E8"
+retail = 0x1E8
+base = 0x1D6F0
+per_card = 0
+doc = "party aggregate +0x0"
+at = [0x32A143, 0x119D88D, 0x119DD67, 0x119DEC8]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSoccerPerformanceCharaListAt1F0"
+retail = 0x1F0
+base = 0x1D6F8
+per_card = 0
+doc = "party aggregate +0x8"
+at = [0x119DA6E, 0x119DC92, 0x119DD6D]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSoccerPerformanceCharaListAt1F8"
+retail = 0x1F8
+base = 0x1D700
+per_card = 0
+doc = "party aggregate +0x10"
+at = [0x119DA86]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSoccerPerformanceCharaListAtBD88"
+retail = 0xBD88
+base = 0x29290
+per_card = 8
+doc = "party aggregate +0xbba0"
+at = [0x119DEE2]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankBytes"
+retail = 0x488B0
+base = 0x8EE58
+per_card = 48
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0xB1E49, 0x2F75FE]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt1E0"
+retail = 0x1E0
+base = 0x488B0
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [
+    0x2F75CA, 0x102CE26, 0x102CE38, 0x102CF04, 0x102D0F9, 0x102D10B, 0x102DE43, 0x102DE7D, 0x102DE8F, 0x102E031,
+    0x102E043, 0x102E2F4,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt1E8"
+retail = 0x1E8
+base = 0x488B8
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [
+    0xCF3AE7, 0xCF49D4, 0xCF4A07, 0x102CE0F, 0x102D0F2, 0x102D772, 0x102D845, 0x102DE51, 0x102DE60, 0x102DE72,
+    0x102E026,
+]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt1F0"
+retail = 0x1F0
+base = 0x488C0
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0xCF3B04, 0xCF4A17, 0x102D852]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAtBD80"
+retail = 0xBD80
+base = 0x54450
+per_card = 8
+doc = "chara aggregate +0xbba0"
+at = [0x102E38D]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt17920"
+retail = 0x17920
+base = 0x5FFF0
+per_card = 16
+doc = "name aggregate +0x0"
+at = [0x2F75C3, 0xCF3DF4, 0x102E301]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt17928"
+retail = 0x17928
+base = 0x5FFF8
+per_card = 16
+doc = "name aggregate +0x8"
+at = [0x102DF82]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankAt17930"
+retail = 0x17930
+base = 0x60000
+per_card = 16
+doc = "name aggregate +0x10"
+at = [0x102DF99]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankFilterBytes"
+retail = 0x198C0
+base = 0x31000
+per_card = 16
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0xB1ED9, 0x2F774D]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankFilterAt1E0"
+retail = 0x1E0
+base = 0x198C0
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [0x2F7718, 0x102E7FA, 0x102F132, 0x102F1D4]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankFilterAt1E8"
+retail = 0x1E8
+base = 0x198C8
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [0x102E821, 0x102EA6A]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankFilterAt1F0"
+retail = 0x1F0
+base = 0x198D0
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0x102E844]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaBankFilterAtBD80"
+retail = 0xBD80
+base = 0x25460
+per_card = 8
+doc = "chara aggregate +0xbba0"
+at = [0x102F216, 0x102FF8F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaFilterBytes"
+retail = 0x198F0
+base = 0x31030
+per_card = 16
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0xB1F69, 0x2F78B5]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaFilterAt1E0"
+retail = 0x1E0
+base = 0x198F0
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [0x2F7880, 0xCF2B5A, 0x102FD4A, 0x102FE0A, 0x10317F5, 0x1033E89, 0x103405C, 0x10341B9]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaFilterAt1E8"
+retail = 0x1E8
+base = 0x198F8
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [0xCF2B89, 0x103182E, 0x1031B77, 0x1034083, 0x1034099]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaFilterAt1F0"
+retail = 0x1F0
+base = 0x19900
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0x1031844]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerCharaFilterAtBD80"
+retail = 0xBD80
+base = 0x25490
+per_card = 8
+doc = "chara aggregate +0xbba0"
+at = [0x1033D88, 0x103421C]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaBytes"
+retail = 0x48720
+base = 0x8ECC8
+per_card = 48
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0xB3529, 0x3243EE]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt1E0"
+retail = 0x1E0
+base = 0x48720
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [0x3243BA, 0x115DFBD, 0x115DFDD, 0x115F66F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt1E8"
+retail = 0x1E8
+base = 0x48728
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [0x115DF98, 0x115DFE9, 0x115E41B, 0x115E6A0, 0x115E916, 0x115E979, 0x115EB54]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt1F0"
+retail = 0x1F0
+base = 0x48730
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0x115E007, 0x115E425, 0x115E6AE, 0x115E920, 0x115E987, 0x115EB5E]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt198A0"
+retail = 0x198A0
+base = 0x5FE60
+per_card = 16
+doc = "name aggregate +0x0"
+at = [0x3243B3, 0xCC7E44, 0x115F688]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt198A8"
+retail = 0x198A8
+base = 0x5FE68
+per_card = 16
+doc = "name aggregate +0x8"
+at = [0x115F557]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerUniverseSearchCharaAt198B0"
+retail = 0x198B0
+base = 0x5FE70
+per_card = 16
+doc = "name aggregate +0x10"
+at = [0x115F568]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSelectScoutCharaBytes"
+retail = 0x17C30
+base = 0x2F370
+per_card = 16
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x309CE9, 0x328557]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSelectScoutCharaAt1E8"
+retail = 0x1E8
+base = 0x17C30
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [0x328523, 0x118AEE1, 0x118AEF0, 0x118B33C, 0x118B34B, 0x118B619]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSelectScoutCharaAt1F0"
+retail = 0x1F0
+base = 0x17C38
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [0x118AEBF, 0x118AF12, 0x118AFD6, 0x118B31C, 0x118B36C, 0x118B436]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSelectScoutCharaAt1F8"
+retail = 0x1F8
+base = 0x17C40
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0x118AF31, 0x118B38E]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerSelectScoutCharaAtBD88"
+retail = 0xBD88
+base = 0x237D0
+per_card = 8
+doc = "chara aggregate +0xbba0"
+at = [0x118B66E]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerShopBasaraSearchCharaBytes"
+retail = 0x48720
+base = 0x8ECC8
+per_card = 48
+doc = "size of the list view with its aggregate(s) at the end"
+at = [0x328F0E, 0x328FD9]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerShopBasaraSearchCharaAt1E0"
+retail = 0x1E0
+base = 0x48720
+per_card = 0
+doc = "chara aggregate +0x0"
+at = [0x328EDA, 0x119725D, 0x119727D, 0x119854F]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerShopBasaraSearchCharaAt1E8"
+retail = 0x1E8
+base = 0x48728
+per_card = 0
+doc = "chara aggregate +0x8"
+at = [0x1197238, 0x1197289, 0x11976BB, 0x1197940, 0x1197BB6, 0x1197C19, 0x1197DF4]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerShopBasaraSearchCharaAt1F0"
+retail = 0x1F0
+base = 0x48730
+per_card = 0
+doc = "chara aggregate +0x10"
+at = [0x11972A7, 0x11976C5, 0x119794E, 0x1197BC0, 0x1197C27, 0x1197DFE]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.OwnerShopBasaraSearchCharaAt198A0"
+retail = 0x198A0
+base = 0x5FE60
+per_card = 16
+doc = "name aggregate +0x0"
+at = [0x328ED3, 0x1198568]
+
+[[scaled_immediate]]
+name = "Chara.Capacity.BankCap"
+retail = 0x13EC
+base = 0x0
+per_card = 0
+from = "bank_cap"
+doc = "the bank cap every full-bank test of the game compares with; written last"
+at = [0xC983F2, 0xC98424, 0xE68E3A, 0xE68E5A]
+
+# --- profile values the capacity moves: resolving the name answers the raised value while the capacity is raised ---
+
+[[scaled_field]]
+field = "Chara.PoolCapacity"
+base = 0x1770
+per_card = 1
+
+[[scaled_field]]
+field = "Card.BankListCapacity"
+base = 0x1772
+per_card = 1
+
+[[scaled_field]]
+field = "CardBankList.Store"
+base = 0xBBAC
+per_card = 8
+
+[[scaled_field]]
+field = "CardBankList.FilterState"
+base = -8484
+per_card = 0
+
+[[scaled_field]]
+field = "Party.BankOrder"
+base = -87600
+per_card = 904
+from = "tail"
+
+[[scaled_field]]
+field = "Party.BankOrderCapacity"
+base = 0x14B6
+per_card = 1

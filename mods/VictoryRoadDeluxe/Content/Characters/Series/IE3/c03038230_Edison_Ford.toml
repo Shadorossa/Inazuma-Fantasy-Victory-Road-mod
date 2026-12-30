@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Edison_Ford"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#750303", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#750303", face = "#F1B67B", iris = "#000000", zones = { hair = "c03038230_hair.png" } }
 stats = { kick = 212, control = 243, technique = 239, pressure = 189, physical = 190, intelligence = 215, agility = 182, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gravestone" = 12,
-  "VR.Technique.Bubble_Gum" = 13,
-  "VR.Technique.Defence_Scan" = 32,
-  "VR.Technique.Illusory_Ball" = { level = 52, grade = 2 },
-}
+[techniques]
+"VR.Technique.Gravestone" = 12
+"VR.Technique.Bubble_Gum" = 13
+"VR.Technique.Defence_Scan" = 32
+"VR.Technique.Illusory_Ball" = { level = 52, grade = 2 }
 
-[edit.passive]
+[passive]
 name = {
   en = "Feints of the Cinders",
   es = "Fintas del rescoldo",

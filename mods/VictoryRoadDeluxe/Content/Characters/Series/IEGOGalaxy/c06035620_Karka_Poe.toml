@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Karka_Poe"
 tags = ["striker", "cannon"]
-
-[edit.model]
 colours = { hair = "#8AA96E", face = "#8AA96E", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 246, control = 257, technique = 189, pressure = 200, physical = 173, intelligence = 216, agility = 161, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 1,
-  "VR.Technique.Astro_Break" = 17,
-  "VR.Technique.Parkour_Power" = 27,
-  "VR.Technique.Ganymede_Ray" = 36,
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 1
+"VR.Technique.Astro_Break" = 17
+"VR.Technique.Parkour_Power" = 27
+"VR.Technique.Ganymede_Ray" = 36
 
-[edit.passive]
-name = {
-  en = "Forest Strike",
-  es = "Remate del bosque",
-  fr = "Frappe de la forêt",
-  de = "Waldschuss",
-  it = "Tiro del bosco",
-  pt = "Chute da floresta",
-  ja = "森のシュート",
-  zh_hans = "森之射门",
-  zh_hant = "森之射門",
-}
+[passive]
+name = "Forest_Strike"
 effects = { shot_power = "+3%", to = { element = "forest", position = "fw" } }

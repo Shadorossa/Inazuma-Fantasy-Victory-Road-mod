@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Harriet_Pynn"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#473C7A", face = "#FFE1B3", iris = "#66C19E", skin = "#FFE1B3" }
-
-[edit.param]
+colours = { hair = "#473C7A", face = "#FFE1B3", iris = "#66C19E" }
 stats = { kick = 153, control = 219, technique = 235, pressure = 203, physical = 230, intelligence = 209, agility = 211, stamina = 142 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 8,
-  "VR.Technique.Negative_Feedback" = 30,
-  "VR.Technique.Close_Counter" = 38,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-}
 spirit = { "VR.Keshin.Behemoth" = 1 }
 
-[edit.passive]
-name = {
-  en = "Wind Reflexes",
-  es = "Reflejos de Viento",
-  fr = "Réflexes du Vent",
-  de = "Wind-Reflexe",
-  it = "Riflessi del Vento",
-  pt = "Reflexos do Vento",
-  ja = "風の反射神経",
-  zh_hans = "风之反射",
-  zh_hant = "風之反射",
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 8
+"VR.Technique.Negative_Feedback" = 30
+"VR.Technique.Close_Counter" = 38
+"VR.Technique.Bridge_To_Nowhere" = 38
+
+[passive]
+name = "Wind_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Saul_Hermit"
 tags = ["cannon", "acrobat"]
-
-[edit.model]
-colours = { hair = "#474A3F", face = "#F1B67B", iris = "", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#474A3F", face = "#F1B67B" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 311, technique = 215, pressure = 136, physical = 196, intelligence = 219, agility = 194, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = 1,
-  "VR.Technique.Gungnir" = 17,
-  "VR.Technique.Guided_Collide" = 44,
-  "VR.Technique.Air_Ride" = 48,
-}
+[techniques]
+"VR.Technique.Flurry_Dash" = 1
+"VR.Technique.Gungnir" = 17
+"VR.Technique.Guided_Collide" = 44
+"VR.Technique.Air_Ride" = 48
 
-[edit.passive]
-name = {
-  en = "Damp Powder",
-  es = "Pólvora mojada",
-  fr = "Poudre mouillée",
-  de = "Nasses Pulver",
-  it = "Polvere bagnata",
-  pt = "Pólvora molhada",
-  ja = "湿った火薬",
-  zh_hans = "受潮火药",
-  zh_hant = "受潮火藥",
-}
+[passive]
+name = "Damp_Powder"
 effects = { shot_power = "+4%" }

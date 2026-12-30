@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Patrick_Childs"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#6A9852", face = "#F1B67B", iris = "#80B1C0", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#D7AD50", face = "#F1B67B", iris = "#80B1C0" }
 growth_pattern = "specialist"
 stats = { kick = 178, control = 244, technique = 238, pressure = 236, physical = 167, intelligence = 248, agility = 189, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 14,
-  "VR.Technique.Easy_Breezy" = 22,
-  "VR.Technique.Z_Slash" = 29,
-  "VR.Technique.Mushroom_Hop" = 44,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 14
+"VR.Technique.Easy_Breezy" = 22
+"VR.Technique.Z_Slash" = 29
+"VR.Technique.Mushroom_Hop" = 44
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

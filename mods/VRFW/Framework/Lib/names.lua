@@ -47,6 +47,13 @@ function GT.is_placeholder(s)
   return type(s) ~= "string" or s == "" or s:sub(1, 1) == "<"
 end
 
+-- Text `text` of row `id` as the game holds it when the file has only a filling (VRFW.live_text), "" while the game has
+-- no other; every other text as it is.
+local function live(tbl, id, text)
+  if tbl ~= "chara_text" or not VRFW.live_text.is_filling(text) then return text end
+  return VRFW.live_text.get(id) or ""
+end
+
 local function read_file(lang, tbl, ids, key)
   local path = key or GT.text_key(lang, tbl)
   if ids == nil then return pcall(VRFW.files.text_rows, path) end
@@ -127,7 +134,7 @@ function GT.text(tbl, id, lang)
     lang = ok and type(l) == "string" and l ~= "" and l or FALLBACK
   end
   for _, l in ipairs(lang == FALLBACK and { lang } or { lang, FALLBACK }) do
-    local s = GT.texts(tbl, l, { id })[id]
+    local s = live(tbl, id, GT.texts(tbl, l, { id })[id])
     if not GT.is_placeholder(s) then return GT.without_furigana(s) end
   end
   return nil
@@ -137,7 +144,7 @@ local function names(tbl, ids, lang, keep_furigana)
   local texts = GT.texts(tbl, lang, ids)
   local out = {}
   for _, id in ipairs(ids) do
-    local s = texts[id]
+    local s = live(tbl, id, texts[id])
     if GT.is_placeholder(s) then
       s = ""
     elseif not keep_furigana then
@@ -206,7 +213,7 @@ function GT.shown_chara_names(ids, lang)
   local texts = GT.texts("chara_text", lang, ids, GT.shown_key(lang, "chara_text"))
   local out, missing = {}, {}
   for _, id in ipairs(ids) do
-    local s = texts[id]
+    local s = live("chara_text", id, texts[id])
     if s and s ~= "" then
       out[id] = GT.without_furigana(Tags.clean(s, lang))
     else

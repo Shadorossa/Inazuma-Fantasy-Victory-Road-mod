@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Porteros Delanteros L (go_07, 3DS team 95C6F7F4; template tm_cro_legend_GO1_01)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Ivy_Selective"
 level = 74
-kit = "ie3_1300_kit"  # Devil Army Z Kit: the closest Victory Road kit to the original Big Star Wear (research/build/taisen_route_kits.tsv).
+kit = "VR.Kit.Devil_Army_Z"  # Devil Army Z Kit: the closest Victory Road kit to the original Big Star Wear (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.F_Legacy"  # F-Legacy (F-Legado)
 name = {
   all = "Solely Goalies L",
@@ -16,6 +15,7 @@ short = {
   es = "Porteros Delanteros L",
   ja = "キーパースターズＳ",
 }
+# emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (3DS emf1107.xi, 128 px)
 captain = "VR.Character.Matt_Chetty"
 members = [
   { card = "VR.Character.Matt_Chetty", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Whip_Crack" = 1, "VR.Technique.Land_Of_Ice" = 1 } },  # the first player of the original line-up (the sources name no captain)
@@ -33,6 +33,6 @@ members = [
   { card = "VR.Character.Gus_Duneaton", techniques = { "VR.Technique.Sonic_Shot" = 1, "VR.Technique.Combustion_Catch" = 1 } },
   { card = "VR.Character.Rith_Mccal", techniques = { "VR.Technique.Combustion_Catch" = 1, "VR.Technique.Whip_Crack" = 1, "VR.Technique.Bouncing_Bomb" = 1 } },
   { card = "VR.Character.Paul_Siddon", techniques = { "VR.Technique.Anchors_Aweigh" = 1, "VR.Technique.Pincer_Pinch" = 1 } },
-  { card = "VR.Character.Hector_Helio@IE3", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Triangle_Zz" = 1 } },
+  { card = "VR.Character.Hector_Helio@IE3_2", techniques = { "VR.Technique.God_Hand" = 1, "VR.Technique.Triangle_Zz" = 1 } },
 ]
 card_moves = 4

@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
 [[add]]
 id = "Don_Ringo"
@@ -7,37 +6,16 @@ template = "VR.Character.Sagaminator"
 
 [add.base]
 name = {
-  en = "Don Ringo",
-  es = "Don Ringo",
-  fr = "Don Ringo",
-  de = "Don Ringo",
-  it = "Don Ringo",
-  pt = "Don Ringo",
+  all = "Don Ringo",
   ja = "ドン",
-  zh_hans = "Don Ringo",
-  zh_hant = "Don Ringo",
 }
 short = {
-  en = "Don",
-  es = "Don",
-  fr = "Don",
-  de = "Don",
-  it = "Don",
-  pt = "Don",
+  all = "Don",
   ja = "ドン",
-  zh_hans = "Don",
-  zh_hant = "Don",
 }
 upper = {
-  en = "DON",
-  es = "DON",
-  fr = "DON",
-  de = "DON",
-  it = "DON",
-  pt = "DON",
+  all = "DON",
   ja = "ドン",
-  zh_hans = "DON",
-  zh_hant = "DON",
 }
 description = {
   en = """
@@ -104,37 +82,16 @@ template = "VR.Character.Sagaminator"
 
 [add.base]
 name = {
-  en = "Hiroshi Dot",
-  es = "Hiroshi Dot",
-  fr = "Hiroshi Dot",
-  de = "Hiroshi Dot",
-  it = "Hiroshi Dot",
-  pt = "Hiroshi Dot",
+  all = "Hiroshi Dot",
   ja = "ヒロシ",
-  zh_hans = "Hiroshi Dot",
-  zh_hant = "Hiroshi Dot",
 }
 short = {
-  en = "Hiroshi",
-  es = "Hiroshi",
-  fr = "Hiroshi",
-  de = "Hiroshi",
-  it = "Hiroshi",
-  pt = "Hiroshi",
+  all = "Hiroshi",
   ja = "ヒロシ",
-  zh_hans = "Hiroshi",
-  zh_hant = "Hiroshi",
 }
 upper = {
-  en = "HIROSHI",
-  es = "HIROSHI",
-  fr = "HIROSHI",
-  de = "HIROSHI",
-  it = "HIROSHI",
-  pt = "HIROSHI",
+  all = "HIROSHI",
   ja = "ヒロシ",
-  zh_hans = "HIROSHI",
-  zh_hant = "HIROSHI",
 }
 description = {
   en = """
@@ -200,37 +157,16 @@ template = "VR.Character.Sagaminator"
 
 [add.base]
 name = {
-  en = "Ei King",
-  es = "Ei King",
-  fr = "Ei King",
-  de = "Ei King",
-  it = "Ei King",
-  pt = "Ei King",
+  all = "Ei King",
   ja = "エイ",
-  zh_hans = "Ei King",
-  zh_hant = "Ei King",
 }
 short = {
-  en = "Ei",
-  es = "Ei",
-  fr = "Ei",
-  de = "Ei",
-  it = "Ei",
-  pt = "Ei",
+  all = "Ei",
   ja = "エイ",
-  zh_hans = "Ei",
-  zh_hant = "Ei",
 }
 upper = {
-  en = "EI",
-  es = "EI",
-  fr = "EI",
-  de = "EI",
-  it = "EI",
-  pt = "EI",
+  all = "EI",
   ja = "エイ",
-  zh_hans = "EI",
-  zh_hant = "EI",
 }
 description = {
   en = "A good-looking guy who's passionate about soul music.",
@@ -273,7 +209,6 @@ techniques = {
   "VR.Technique.Whirlwind_Force" = 43,
 }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Don_Ringo"
 tags = ["trickster"]
@@ -297,7 +232,6 @@ name = {
 }
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Hiroshi_Dot"
 tags = ["rebel"]
@@ -321,7 +255,6 @@ name = {
 }
 effects = { tension = "+2", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Ei_King"
 tags = ["dancer"]
@@ -333,12 +266,10 @@ rank = 0
 # own passive Soul Rhythm (owner 2026-12-03): last third of each half: team tension gain +3 %
 [edit.passive]
 name = {
+  all = "Ritmo soul",
   en = "Soul Rhythm",
-  es = "Ritmo soul",
   fr = "Rythme soul",
   de = "Soul-Rhythmus",
-  it = "Ritmo soul",
-  pt = "Ritmo soul",
   ja = "ソウルのリズム",
   zh_hans = "灵魂律动",
   zh_hant = "靈魂律動",

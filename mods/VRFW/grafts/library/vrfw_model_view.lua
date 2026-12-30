@@ -63,31 +63,26 @@ end
 --- Advanced: Namespace: the model turntable of a menu layer; holds new().
 VRFW.model_turntable = VRFW.model_turntable or {}
 --- Advanced: Creates the turntable of the models of (layer, idx) (opts: speed = degrees per frame, start = the front yaw,
---- left / right = the keys held to turn, default L2 / R2; stick = the analog axis that turns them, default 2 = the right
---- stick's x, false = none; dead = the stick's dead zone, default 0.2; slots = the model slots turned, each on its own,
---- default the layer's model as a whole); answers a table with step() (one frame) and reset() (the front).
+--- left / right = the keys held to turn, default L2 / R2, false = none; stick = the analog axis that turns them, default 2 = the right
+--- stick's x, false = none; dead = the stick's dead zone, default 0.2; spin = degrees per frame it turns by itself, default 0); answers a table with step() (one frame) and reset() (the front).
 VRFW.model_turntable.new = VRFW.model_turntable.new or function(layer, idx, opts)
   opts = opts or {}
   local T = {yaw = opts.start or 0}
-  local speed = opts.speed or 3
-  local left, right = opts.left or VRFW.keys.L2, opts.right or VRFW.keys.R2
+  local speed, spin = opts.speed or 3, opts.spin or 0
+  local left, right = opts.left, opts.right
+  if left == nil then left = VRFW.keys.L2 end
+  if right == nil then right = VRFW.keys.R2 end
   local stick, dead = opts.stick == nil and 2 or opts.stick, opts.dead or 0.2
   local function Apply()
-    if opts.slots == nil then
-      VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, T.yaw, 0)
-      return
-    end
-    for _, slot in ipairs(opts.slots) do   -- (layer, idx, rx, ry, rz, slot), as the retail VS menu turns one slot
-      VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, T.yaw, 0, slot)
-    end
+    VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, T.yaw, 0)
   end
-  --- One frame: turns while a key is held.
+  --- One frame: turns by its own spin and while a key is held.
   function T.step()
-    local d = 0
-    if VRFW.keys.held(left) then
+    local d = spin
+    if left and VRFW.keys.held(left) then
       d = d - speed
     end
-    if VRFW.keys.held(right) then
+    if right and VRFW.keys.held(right) then
       d = d + speed
     end
     -- the stick past its dead zone, squared (a gentle start), as the retail model views read it

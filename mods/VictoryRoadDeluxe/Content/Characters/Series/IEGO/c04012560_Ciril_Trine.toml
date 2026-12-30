@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ciril_Trine"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#F1DC5E", face = "#E4A363", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#F1DC5E", face = "#E4A363" }
 stats = { kick = 180, control = 192, technique = 200, pressure = 219, physical = 261, intelligence = 250, agility = 182, stamina = 248 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Seal_Matrix" = 11,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.The_Wall" = 22,
-  "VR.Technique.Gigaton_Head" = 61,
-}
+[techniques]
+"VR.Technique.Seal_Matrix" = 11
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.The_Wall" = 22
+"VR.Technique.Gigaton_Head" = 61
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

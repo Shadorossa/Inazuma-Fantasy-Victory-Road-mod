@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ciaran_Wale"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#B4444F", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#2E2A33", face = "#C9956B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 177, control = 221, technique = 130, pressure = 192, physical = 254, intelligence = 251, agility = 205, stamina = 138 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Boomerang_Bluff" = 12,
-  "VR.Technique.Runaway_Train" = 22,
-  "VR.Technique.Desert_Blast" = 22,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Boomerang_Bluff" = 12
+"VR.Technique.Runaway_Train" = 22
+"VR.Technique.Desert_Blast" = 22
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

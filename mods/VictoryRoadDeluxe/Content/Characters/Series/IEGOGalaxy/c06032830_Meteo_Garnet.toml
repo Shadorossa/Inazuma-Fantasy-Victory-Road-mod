@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Meteo_Garnet"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#548BB4", face = "#E8E6E7", iris = "#AF8F94", skin = "#E8E6E7" }
-
-[edit.param]
+colours = { hair = "#548BB4", face = "#E8E6E7", iris = "#299D54" }
 growth_pattern = "specialist"
 stats = { kick = 212, control = 200, technique = 212, pressure = 262, physical = 184, intelligence = 317, agility = 212, stamina = 230 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Judgment_Ray" = 1,
-  "VR.Technique.Side_Swipe" = 38,
-  "VR.Technique.Fugue_Wave" = 39,
-  "VR.Technique.Particle_Accelerator" = 53,
-}
+[techniques]
+"VR.Technique.Judgment_Ray" = 1
+"VR.Technique.Side_Swipe" = 38
+"VR.Technique.Fugue_Wave" = 39
+"VR.Technique.Particle_Accelerator" = 53
 
-[edit.passive]
-name = {
-  en = "Against All Odds",
-  es = "Contra viento y marea",
-  fr = "Contre vents et marées",
-  de = "Allen Widrigkeiten zum Trotz",
-  it = "Contro vento e marea",
-  pt = "Contra ventos e marés",
-  ja = "逆境に抗え",
-  zh_hans = "逆风破浪",
-  zh_hant = "逆風破浪",
-}
+[passive]
+name = "Against_All_Odds"
 effects = { agility = "+2%", if = { score = "losing" }, to = "team" }

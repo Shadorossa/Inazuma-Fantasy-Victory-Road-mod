@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Scarlett_Strands"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#245884", face = "#F8C89A", iris = "#7E8685", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#245884", face = "#F8C89A", iris = "#7E8685", zones = { hair = "c04012390_hair.png" } }
 stats = { kick = 290, control = 231, technique = 225, pressure = 216, physical = 153, intelligence = 205, agility = 144, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Mermaid_Smash" = 13,
-  "VR.Technique.Ribbon_Shower" = 23,
-  "VR.Technique.Silk_Road" = 43,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Mermaid_Smash" = 13
+"VR.Technique.Ribbon_Shower" = 23
+"VR.Technique.Silk_Road" = 43
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

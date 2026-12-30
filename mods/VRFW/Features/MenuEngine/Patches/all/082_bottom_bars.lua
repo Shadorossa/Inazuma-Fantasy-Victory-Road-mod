@@ -1,8 +1,8 @@
 -- lua_patch.scope: lazy
 -- VRFW.bottom_bars: the bottom bars (button guides, their prompt entries, the return arrow) of this menu hidden while a
 -- window with its own footer is up over it and shown again once it has gone, so one row of prompts shows in one place
--- (docs/framework/footer-prompts.md §6.5). Used by the team warning window and the list panel. Defines functions only:
--- no engine call at load time.
+-- (docs/framework/footer-prompts.md §6.5), and a menu's footer raised over the cover of a window. Defines functions only: no
+-- engine call at load time.
 if VRFW.bottom_bars == nil then
   local M = {}
 
@@ -41,6 +41,28 @@ if VRFW.bottom_bars == nil then
     end
   end
 
-  --- Advanced: A menu's bottom bars hidden under a window and shown again: guides, hide(layers), show(bars).
+  --- VRFW.bottom_bars.raise(layers, priority[, menu]): draws footer layers `layers` of menu `menu` (its id; this one without
+  --- it) at draw priority `priority`, over a window's cover: every open menu shares one draw order. Answers what
+  --- VRFW.bottom_bars.lower takes to give them their own back; a layer without a priority is left out. Call only from OnInit,
+  --- Step or another callback.
+  function M.raise(layers, priority, menu)
+    local Cmd, raised = VRFW.commands, {menu = menu}
+    for _, layer in ipairs(layers) do
+      local own = VRFW.host.menu_command(Cmd.GET_DRAW_PRIORITY, layer, 0, menu)
+      if type(own) == "number" then
+        raised[#raised + 1] = {layer, own}
+        VRFW.host.menu_command(Cmd.SET_DRAW_PRIORITY, layer, 0, priority, true, menu)
+      end
+    end
+    return raised
+  end
+  --- VRFW.bottom_bars.lower(raised): gives the layers VRFW.bottom_bars.raise raised their own draw priority back. Call only
+  --- from OnInit, Step or another callback.
+  function M.lower(raised)
+    for _, bar in ipairs(raised or {}) do
+      VRFW.host.menu_command(VRFW.commands.SET_DRAW_PRIORITY, bar[1], 0, bar[2], true, raised.menu)
+    end
+  end
+  --- Advanced: A menu's bottom bars under a window: guides, hide(layers), show(bars), raise(layers, priority, menu), lower(raised).
   VRFW.bottom_bars = M
 end

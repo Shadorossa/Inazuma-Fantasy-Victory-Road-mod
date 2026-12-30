@@ -1,9 +1,21 @@
 type = "VRFW.Menu.Input"
 # The pointer commands polled by the framework's menus and the shared pointer helper (vrfw_menu_kit.lua#Pointer).
+# The game keeps one menu controller on at a time (nie.exe v7.3.1 0x112FAE0) and a command answers only on the one that
+# is on, so each command is bound on the three menu controllers.
 
 # Left mouse button alone (CMD_ENTER_CLICK also fires on Enter / A).
 [[VRFW.Menu.InputCommand]]
 ctrl = "MENU_CTRL"
+id = "CMD_VRFW_MOUSE_LEFT"
+mouse = [0, 0]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"
+id = "CMD_VRFW_MOUSE_LEFT"
+mouse = [0, 0]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_SEPARATE_CROSS_KEY"
 id = "CMD_VRFW_MOUSE_LEFT"
 mouse = [0, 0]
 
@@ -13,8 +25,28 @@ ctrl = "MENU_CTRL"
 id = "CMD_VRFW_WHEEL_UP"
 mouse = [4, 5, 1, 0.1, 1.0]
 
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"
+id = "CMD_VRFW_WHEEL_UP"
+mouse = [4, 5, 1, 0.1, 1.0]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_SEPARATE_CROSS_KEY"
+id = "CMD_VRFW_WHEEL_UP"
+mouse = [4, 5, 1, 0.1, 1.0]
+
 # Wheel backward (the CMD_MOUSE_WHEEL row with direction 2).
 [[VRFW.Menu.InputCommand]]
 ctrl = "MENU_CTRL"
+id = "CMD_VRFW_WHEEL_DOWN"
+mouse = [4, 5, 2, -1.0, -0.1]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"
+id = "CMD_VRFW_WHEEL_DOWN"
+mouse = [4, 5, 2, -1.0, -0.1]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_SEPARATE_CROSS_KEY"
 id = "CMD_VRFW_WHEEL_DOWN"
 mouse = [4, 5, 2, -1.0, -0.1]

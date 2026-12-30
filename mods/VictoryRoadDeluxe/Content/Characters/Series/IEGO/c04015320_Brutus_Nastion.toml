@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brutus_Nastion"
 tags = ["wall", "rebel"]
-
-[edit.model]
-colours = { hair = "#63406B", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#63406B", face = "#AC8864", iris = "#F4D966", zones = { hair = "c04015320_hair.png" } }
 stats = { kick = 212, control = 194, technique = 223, pressure = 231, physical = 252, intelligence = 217, agility = 286, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Capoeira_Grab" = 26,
-  "VR.Technique.Crystal_Barrier" = 38,
-  "VR.Technique.All_Star" = 53,
-  "VR.Technique.Shot_Stopper" = 60,
-}
+[techniques]
+"VR.Technique.Capoeira_Grab" = 26
+"VR.Technique.Crystal_Barrier" = 38
+"VR.Technique.All_Star" = 53
+"VR.Technique.Shot_Stopper" = 60
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

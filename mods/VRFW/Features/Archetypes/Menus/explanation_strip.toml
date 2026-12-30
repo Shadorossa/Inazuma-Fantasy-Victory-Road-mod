@@ -32,100 +32,38 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "team_build_explanation_menu"
-add_layer = { name = "vrfw_archetype_strip", object = "vrfw_archetype_strip", count = 3, after = "team00_45_build_explanation_window", groups = [{ group = "team_build_explanation_menu", after = "team00_45_build_explanation_window" }] }
-# L2 closes the window where L2 opened it: the script still does it for a team with one archetype
-remove_commands = [{ layer = "team00_45_build_explanation_window", input = "CMD_FUNCL2", command = "CMD_FUNCTION" }]
-add_commands = [
-    { layer = "team00_45_build_explanation_window", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "vrfw_archetype_own", arg2 = "left" },
-    { layer = "team00_45_build_explanation_window", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "vrfw_archetype_own", arg2 = "right" },
+changes = [
+  # L2 closes the window where L2 opened it: the script still does it for a team with one archetype
+  { add_layer = { name = "vrfw_archetype_strip", object = "vrfw_archetype_strip", count = 3, after = "team00_45_build_explanation_window", groups = [{ group = "team_build_explanation_menu", after = "team00_45_build_explanation_window" }] }, remove_commands = [{ layer = "team00_45_build_explanation_window", input = "CMD_FUNCL2", command = "CMD_FUNCTION" }], add_commands = [
+      { layer = "team00_45_build_explanation_window", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "vrfw_archetype_own", arg2 = "left" },
+      { layer = "team00_45_build_explanation_window", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "vrfw_archetype_own", arg2 = "right" },
+  ] },
+  { layer = "team00_45_build_explanation_window", attach = [{ layer = "vrfw_archetype_strip", joint = "_pos_base01" }] },
 ]
-
-[[VRFW.MenuPatch]]
-menu = "team_build_explanation_menu"
-layer = "team00_45_build_explanation_window"
-attach = [{ layer = "vrfw_archetype_strip", joint = "_pos_base01" }]
 
 # Layout (0, 0 is the middle of the window's top edge; y up)
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
 from = "common/menu/51_save/save01/save01_05/save01_05.g4pkm"
-joint = "_pos_base01"
-translate = [0.0, 0.0, 0.0]
-
-# the retail window and its icon: not drawn
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_user_info_base01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_user_info_platform_dmy01"
-scale = [0.0, 0.0]
-
-# the first slot, its top left corner; the script moves the other instances to the right
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_pos_productid_success01"
-translate = [125.0, -3.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_icon_archetype_slot"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_slot"
-translate = [0.0, 0.0, 0.0]
-scale = [84.0, 36.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_icon_archetype_own"
-copy_of = "_user_info_platform_dmy01"
-texture_slot = "icon_archetype_own"
-translate = [43.0, -4.0, 0.0]
-scale = [28.0, 28.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_text_user_name01"
-translate = [12.0, 0.0, 0.0]
-scale = [66.0, 36.0]
-
-# in the header, left of the slots and around them
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_text_user_name_title01"
-translate = [-545.0, 0.0, 0.0]
-scale = [450.0, 36.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_text_productid_title01"
-translate = [-43.0, -2.0, 0.0]
-scale = [32.0, 32.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_text_productid_title02"
-translate = [277.0, -2.0, 0.0]
-scale = [32.0, 32.0]
-
-# under the name of the archetype
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_text_guide01"
-translate = [-250.0, -85.0, 0.0]
-scale = [500.0, 24.0]
-
-# over a dot of the window's own row (its picture has the dot in the middle)
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/vrfw_archetype_strip/vrfw_archetype_strip.g4pkm"
-joint = "_icon_archetype_dot"
-copy_of = "_user_info_platform_dmy01"
-parent = "_pos_base01"
-texture_slot = "icon_archetype_dot"
-translate = [-16.0, -755.0, 0.0]
-scale = [32.0, 32.0]
+joints = [
+  { joint = "_pos_base01", translate = [0.0, 0.0, 0.0] },
+  # the retail window and its icon: not drawn
+  { joint = "_user_info_base01", scale = [0.0, 0.0] },
+  { joint = "_user_info_platform_dmy01", scale = [0.0, 0.0] },
+  # the first slot, its top left corner; the script moves the other instances to the right
+  { joint = "_pos_productid_success01", translate = [125.0, -3.0, 0.0] },
+  { joint = "_icon_archetype_slot", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_slot", translate = [0.0, 0.0, 0.0], scale = [84.0, 36.0] },
+  { joint = "_icon_archetype_own", copy_of = "_user_info_platform_dmy01", texture_slot = "icon_archetype_own", translate = [43.0, -4.0, 0.0], scale = [28.0, 28.0] },
+  { joint = "_text_user_name01", translate = [12.0, 0.0, 0.0], scale = [66.0, 36.0] },
+  # in the header, left of the slots and around them
+  { joint = "_text_user_name_title01", translate = [-545.0, 0.0, 0.0], scale = [450.0, 36.0] },
+  { joint = "_text_productid_title01", translate = [-43.0, -2.0, 0.0], scale = [32.0, 32.0] },
+  { joint = "_text_productid_title02", translate = [277.0, -2.0, 0.0], scale = [32.0, 32.0] },
+  # under the name of the archetype
+  { joint = "_text_guide01", translate = [-250.0, -85.0, 0.0], scale = [500.0, 24.0] },
+  # over a dot of the window's own row (its picture has the dot in the middle)
+  { joint = "_icon_archetype_dot", copy_of = "_user_info_platform_dmy01", parent = "_pos_base01", texture_slot = "icon_archetype_dot", translate = [-16.0, -755.0, 0.0], scale = [32.0, 32.0] },
+]
 
 # the window's own name goes up 9 px, for the line under it (a script cannot move a text; it makes the icon smaller)
 [[VRFW.MenuLayout]]

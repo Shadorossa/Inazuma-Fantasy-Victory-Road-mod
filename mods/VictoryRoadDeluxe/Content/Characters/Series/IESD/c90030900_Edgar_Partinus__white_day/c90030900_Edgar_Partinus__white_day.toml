@@ -5,9 +5,9 @@ type = "VRFW.Character"
 # own name in every language, his own card, voice and stats), listed in the album's «Inazuma Eleven SD» tab.
 # * base row: Edgar's own row c03030900 (names, description and voice in the nine languages, gender, year); album only:
 #   no team, the «Inazuma Eleven SD» belong team as team_3 (Cards/Filters/SDSeries/sd.toml);
-# * model row: Edgar's model (his head, skin colour, facial motion, body c000301) with the White Day outfit as his own
-#   clothes and shoes (Content/Characters/Outfits/Looks/figure_outfits.toml; in a team he wears the team's kit, as every card); no own
-#   head (the figure wears no hat); his menu pose: the figure's, without its bouquet;
+# * model row: Edgar's model (skin colour, facial motion, body c000301) with his own head (`Model/`: Edgar's, its hair
+#   tie white, owner 2026-12-24) and the White Day outfit as his own clothes, shoes included (Kits/White_Day_Edgar; in a
+#   team he wears the team's kit, as every card); his menu pose: the figure's, without its bouquet;
 # * card: his first card (forest FW / MF) with his VRD learn list; own stats and passive in Characters/Roster/new_players.toml;
 # * face icon: his retail icon (VRFW.LookSprite in Content/Characters/Outfits/Looks/figure_outfits.toml).
 # cards.title: no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
@@ -18,14 +18,14 @@ template = "VR.Character.Edgar_Partinus"
 
 [add.base]
 team = 0
-team_2 = 0
 team_3 = "sd_belong_team"
 
 [add.model]
 from = "c03030900"
 order = 123
 clothes = "VictoryRoadDeluxe.Kit.White_Day_Edgar"
-shoes = "VictoryRoadDeluxe.Kit.White_Day_Edgar"
+shoes = 0
+colours = { hair = "#82A2B7", face = "#EDB893", iris = "#53AEA5", skin = "#EDB893" }
 
 [add.param]
 from = "VR.Character.Edgar_Partinus"

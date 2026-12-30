@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nelly_Evans@GO1"
 tags = ["veteran", "captain"]
-
-[edit.model]
-colours = { hair = "#B56746", face = "#F8C89A", iris = "#621F1F", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#B56746", face = "#F8C89A", iris = "#C04B33" }
 stats = { kick = 255, control = 251, technique = 232, pressure = 186, physical = 190, intelligence = 197, agility = 165, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado" = 1,
-  "VR.Technique.Heart_Beat" = 39,
-  "VR.Technique.Maestros_Call" = 43,
-  "VR.Technique.Fire_Tornado_Tc" = 65,
-}
+[techniques]
+"VR.Technique.Fire_Tornado" = 1
+"VR.Technique.Heart_Beat" = 39
+"VR.Technique.Maestros_Call" = 43
+"VR.Technique.Fire_Tornado_Tc" = 65
 
-[edit.passive]
-name = {
-  en = "Calm Relay",
-  es = "Relevo sereno",
-  fr = "Relais serein",
-  de = "Ruhiger Wechsel",
-  it = "Staffetta serena",
-  pt = "Revezamento sereno",
-  ja = "落ち着いた中継",
-  zh_hans = "沉着接力",
-  zh_hant = "沉著接力",
-}
+[passive]
+name = "Calm_Relay"
 effects = { recast_time = "-3%", to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Chairwoman"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Chairwoman"

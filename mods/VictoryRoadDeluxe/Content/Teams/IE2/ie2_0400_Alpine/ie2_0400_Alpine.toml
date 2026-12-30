@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "alpine"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Alpine_Pitch"
 stadium_image = "ev_chronicle_img/ev_ch_s30g001_0101.g4tx"
-tactics = ["VR.Technique.Absolute_Barrier", "VR.Technique.Absolute_Knights", "VR.Technique.Upsy_Daisy"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_02", row = { copy = false, stadium = "VR.Stadium.Alpine_Pitch", image = "ev_chronicle_img/ev_ch_s30g001_0101.g4tx", image_name = "ev_ch_s30g001_0101", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Absolute_Barrier",
+  "VR.Technique.Absolute_Knights",
+  "VR.Technique.Upsy_Daisy",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_02",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Alpine_Pitch",
+      image = "ev_chronicle_img/ev_ch_s30g001_0101.g4tx",
+      image_name = "ev_ch_s30g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Alpine_2"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "ie2_0400_kit"
+kit = "VR.Kit.Alpine"
 emblem = "VR.Crest.Alpine"
-skills = []
 stadium = "VR.Stadium.Alpine_Pitch"
 captain = "VR.Character.Shawn_Froste@IE2"
 members = [

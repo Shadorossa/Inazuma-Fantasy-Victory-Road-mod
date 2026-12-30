@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_18"
 template = "VR.Character.Stan_Proud"
@@ -40,12 +35,7 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_18"
 text = {
-  en = "Rubina Kindell",
-  es = "Rubina Kindell",
-  fr = "Rubina Kindell",
-  de = "Rubina Kindell",
-  it = "Rubina Kindell",
-  pt = "Rubina Kindell",
+  all = "Rubina Kindell",
   ja = "[炎城/えんじょう] [凛/りん]",
   zh_hans = "炎城 凛",
   zh_hant = "炎城 凜",
@@ -54,34 +44,21 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_18_short"
 text = {
-  en = "Rubina",
-  es = "Rubina",
-  fr = "Rubina",
-  de = "Rubina",
-  it = "Rubina",
-  pt = "Rubina",
+  all = "Rubina",
   ja = "[炎城/えんじょう]",
-  zh_hans = "炎城",
-  zh_hant = "炎城",
+  zh = "炎城",
 }
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_18_upper"
 text = {
-  en = "RUBINA",
-  es = "RUBINA",
-  fr = "RUBINA",
-  de = "RUBINA",
-  it = "RUBINA",
-  pt = "RUBINA",
+  all = "RUBINA",
   ja = "ENJO",
-  zh_hans = "ENJO",
-  zh_hant = "ENJO",
+  zh = "ENJO",
 }
 
 # Rubina Kindell: own stats and own passive Kindled Spirit (owner 2026-12-03): when a teammate wins a block: tension +2 (3 times per half)
 # cards.stats: own stats: the VRD stats of its template card c11110510 with its own shift (+8 pressure, +8 physical, -8 technique, -8 control)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_18"
 tags = ["wall", "rebel"]

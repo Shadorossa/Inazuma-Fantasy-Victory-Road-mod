@@ -96,6 +96,16 @@ help = {
   es = "Estos nunca cuentan para la sinergia.",
 }
 
+[add.field."requires.formation"]
+label = {
+  en = "Formation",
+  es = "Formación",
+}
+help = {
+  en = "The team has to play one of these.",
+  es = "El equipo tiene que jugar con una de estas.",
+}
+
 [add.field."requires.hint"]
 label = {
   en = "Text of an empty place",
@@ -126,3 +136,6 @@ title = {
 beside = true
 piece = "members"
 data = { value = "requires.pool", min = "requires.min", nexus = "requires.nexus", without = "requires.without" }
+
+[[add.section]]
+fields = ["requires.formation"]

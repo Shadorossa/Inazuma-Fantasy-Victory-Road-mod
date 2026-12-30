@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Raven_Crowe"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#D17922", face = "#E7B06F", iris = "#000000", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#D17922", face = "#E7B06F", iris = "#000000", zones = { face = "c01008220_face.png", hair = "c01008220_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 246, control = 180, technique = 167, pressure = 235, physical = 238, intelligence = 250, agility = 190, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.About_Face" = 10,
-  "VR.Technique.Spinning_Cut" = 19,
-  "VR.Technique.Big_Fan" = 29,
-  "VR.Technique.Rolling_Hell" = 41,
-}
+[techniques]
+"VR.Technique.About_Face" = 10
+"VR.Technique.Spinning_Cut" = 19
+"VR.Technique.Big_Fan" = 29
+"VR.Technique.Rolling_Hell" = 41
 
-[edit.passive]
+[passive]
 name = {
   en = "Battle-Hardened Barrier",
   es = "Barrera aguerrida",

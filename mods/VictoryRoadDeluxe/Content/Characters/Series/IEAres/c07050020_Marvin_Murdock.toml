@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Marvin_Murdock@Ares"
 tags = ["striker", "cannon"]
-
-[edit.base]
-birthday = { month = 6, day = 3 }
-
-[edit.model]
-colours = { hair = "#695C6E", face = "#DDA159", iris = "", skin = "#DDA159" }
-
-[edit.param]
+colours = { hair = "#695C6E", face = "#DDA159" }
 stats = { kick = 282, control = 238, technique = 258, pressure = 205, physical = 155, intelligence = 211, agility = 173, stamina = 190 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Back_Tornado" = 13,
-  "VR.Technique.Triangle_Z" = 20,
-  "VR.Technique.Boost_Glider" = 38,
-  "VR.Technique.The_Ikaros" = 38,
-}
+[base]
+birthday = { month = 6, day = 3 }
 
-[edit.passive]
-name = {
-  en = "Big Brother",
-  es = "Hermano mayor",
-  fr = "Grand frère",
-  de = "Großer Bruder",
-  it = "Fratello maggiore",
-  pt = "Irmão mais velho",
-  ja = "兄貴分",
-  zh_hans = "大哥",
-  zh_hant = "大哥",
-}
+[techniques]
+"VR.Technique.Back_Tornado" = 13
+"VR.Technique.Triangle_Z" = 20
+"VR.Technique.Boost_Glider" = 38
+"VR.Technique.The_Ikaros" = 38
+
+[passive]
+name = "Big_Brother"
 effects = { shot_power = "+5%", per = "kirkwood" }

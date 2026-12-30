@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rundeep_Stillwater"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#ECC45C", face = "#F8C89A", iris = "#654B70", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#ECC45C", face = "#F8C89A", iris = "#654B70", zones = { hair = "c04014970_hair.png" } }
 stats = { kick = 157, control = 189, technique = 178, pressure = 279, physical = 254, intelligence = 304, agility = 251, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Blast" = 21,
-  "VR.Technique.Mystic_Mist" = 38,
-  "VR.Technique.In_Line_Stampede" = 46,
-  "VR.Technique.Under_Miner" = 60,
-}
+[techniques]
+"VR.Technique.Desert_Blast" = 21
+"VR.Technique.Mystic_Mist" = 38
+"VR.Technique.In_Line_Stampede" = 46
+"VR.Technique.Under_Miner" = 60
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

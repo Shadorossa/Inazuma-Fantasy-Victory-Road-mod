@@ -1,41 +1,31 @@
 type = "VRFW.Game.Code"
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_PIECES"  # () -> { { pieceId, statusFlagIndex, eventType }, ... }
-handler = "Chronicle.Pieces"
+[commands]
+prefix = "CMND_VRFW_CHRONICLE_"
+handlers = "Chronicle"
+list = [
+  # () -> { { pieceId, statusFlagIndex, eventType }, ... }
+  "PIECES",
 
-# (kind "clear" / "lock", slot, difficulty) -> the bit, wherever it lives (own-clear record, extended slot, the game's flag block)
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_STATUS"
-handler = "Chronicle.Status"
+  # (kind "clear" / "lock", slot, difficulty) -> the bit, wherever it lives (own-clear record, extended slot, the game's flag block)
+  "STATUS",
 
-# (kind, slot, on, difficulty) -> true when the save service keeps the bit (written); false = the game's flag block keeps it
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_SET_STATUS"
-handler = "Chronicle.SetStatus"
+  # (kind, slot, on, difficulty) -> true when the save service keeps the bit (written); false = the game's flag block keeps it
+  "SET_STATUS",
 
-# () -> first extended slot, own-clear difficulties ("1,2"): the calls the menus route to the two commands above
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_ROUTING"
-handler = "Chronicle.Routing"
+  # () -> first extended slot, own-clear difficulties ("1,2"): the calls the menus route to the two commands above
+  "ROUTING",
 
-# () -> { piece index, slot, ... } of the route nodes' extended slots; nil while the board's pieces are not loaded
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_EXTENDED_SLOTS"
-handler = "Chronicle.ExtendedSlots"
+  # () -> { piece index, slot, ... } of the route nodes' extended slots; nil while the board's pieces are not loaded
+  "EXTENDED_SLOTS",
 
-# () -> { slot, eventType, ... } of every loaded board piece in piece index order (the extended slots applied); nil while
-# the board's pieces are not loaded: the board menus read it once per open instead of a piece info call per piece
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_BOARD"
-handler = "Chronicle.Board"
+  # () -> { slot, eventType, ... } of every loaded board piece in piece index order (the extended slots applied); nil while
+  # the board's pieces are not loaded: the board menus read it once per open instead of a piece info call per piece
+  "BOARD",
 
-# (difficulty) -> done, have, total, first missing: every board piece cleared and every board chain complete
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_COMPLETE"
-handler = "Chronicle.Complete"
+  # (difficulty) -> done, have, total, first missing: every board piece cleared and every board chain complete
+  "COMPLETE",
 
-# (piece, difficulty) -> the piece's clear (false when the board does not list it)
-[[VRFW.Command]]
-name = "CMND_VRFW_CHRONICLE_PIECE_CLEARED"
-handler = "Chronicle.PieceCleared"
+  # (piece, difficulty) -> the piece's clear (false when the board does not list it)
+  "PIECE_CLEARED",
+]

@@ -55,6 +55,30 @@ function Doc.set_aside(name, scope)
   return done == true, where
 end
 
+--- VRFW.save.doc.from_older(name, older[, scope, card_of]): makes document `name` once from its older file: older = { file, format, version } (format: one of VRFW.save.older_store; version: the number its kept copy is named with), card_of as VRFW.save.older_store takes it. The older file is kept as a copy (`<stem>.v<version>.<ext>`) and set aside. Returns the document text; nil when there is no older file; nil and why when the document was not made (the older file stays), plus true when the older file is damaged. Call: in a handler (not while the script loads).
+function Doc.from_older(name, older, scope, card_of)
+  local file = older.file
+  local bytes, why = Doc.read_text(file, scope)
+  if bytes == nil then
+    if why then return nil, "the older " .. file .. " cannot be read (" .. tostring(why) .. ")" end
+    return nil
+  end
+  local ok, text, bad = pcall(VRFW.save.older_store, older.format, bytes, card_of or function() return nil end)
+  if not ok then return nil, "the older " .. file .. " was not read: " .. tostring(text) end
+  if not text then return nil, "the older " .. file .. " is unusable: " .. tostring(bad), true end
+  local written, where = Doc.write_text(name, text, scope)
+  if not written then return nil, name .. " not written: " .. tostring(where) end
+  local kept, copy = Doc.keep_old(file, older.version, scope)
+  if not kept then
+    VRFW.warn(string.format("%s: no copy of the older %s kept (%s): it stays where it is", name, file, tostring(copy)))
+  else
+    local aside, at = Doc.set_aside(file, scope)
+    if not aside then VRFW.warn(string.format("%s: the older %s stays where it is: %s", name, file, tostring(at))) end
+  end
+  VRFW.log(string.format("%s: made from the older %s (a copy of it is kept)", name, file))
+  return text
+end
+
 local Store = {}
 Store.__index = Store
 
@@ -85,6 +109,17 @@ function Store:aside(why, slot)
   self:log_error(string.format("%s%s: %s; set aside: %s", self.global and "" or ("slot " .. tostring(slot) .. ": "),
     self.name, tostring(why), tostring(note)))
   return note
+end
+
+--- could not be read: the file stays as it is, a new document meanwhile (said once until it reads)
+function Store:unread(why, slot)
+  self.waiting = self.global and "global" or slot
+  if not self.said_unread then
+    self.said_unread = true
+    self:log_error(string.format("%s%s: could not be read (%s): left as it is and not written over until it reads",
+      self.global and "" or ("slot " .. tostring(slot) .. ": "), self.name, tostring(why)))
+  end
+  return self:new_doc(slot), "unreadable"
 end
 
 --- unusable: set aside (or left there with aside = false), a new document
@@ -152,15 +187,22 @@ function Store:reclaim(doc)
 end
 
 --- Reads the document of `slot`: document, "ok" / "new" / "migrated" / "bad" / "waiting" (a card-keyed store whose
---- migration waits for the slot's cards: a new document, never cached nor written).
+--- migration waits for the slot's cards: a new document, never cached nor written) / "unreadable" (the file is there and
+--- could not be read, or the save engine does not answer yet: the same, read again at the next use; never set aside, since
+--- nothing says it is damaged).
 --- `read` (optional): the answer of VRFW.save.blob already asked ({ ok, text, why }). A third value on "ok": the text
 --- the document was decoded from.
 function Store:load(slot, read)
   if not self.global then slot = slot or Doc.slot() end
   local ok, text, why
   if read ~= nil then ok, text, why = read[1], read[2], read[3] else ok, text, why = pcall(VRFW.save.blob, self.name, scope_of(self, slot)) end
-  if not ok then return self:reject(text, slot) end
-  if text == nil and why ~= nil then return self:reject(why, slot) end
+  if not ok or (text == nil and why ~= nil) then return self:unread(ok and why or text, slot) end
+  if self.said_unread then self.said_unread, self.waiting = nil, nil end
+  if (text == nil or text == "") and self.opts.older then
+    local older_why
+    text, older_why = Doc.from_older(self.name, self.opts.older, scope_of(self, slot))
+    if older_why then self:log_warn(older_why) end
+  end
   if text == nil or text == "" then return self:new_doc(slot), "new" end
   if self.opts.text then
     local okd, d, derr = pcall(self.opts.decode, text, slot)
@@ -205,9 +247,10 @@ end
 --- Writes `doc` to `slot` (staged unless `now`): true, where, staged; false, why.
 function Store:write(doc, slot, now)
   if not self.global then slot = slot or Doc.slot() end
-  -- a file whose migration waits for the slot's cards is never replaced by the new document read meanwhile
+  -- a file whose migration waits for the slot's cards, or that could not be read, is never replaced by the new document
+  -- used meanwhile
   if self.waiting ~= nil and self.waiting == (self.global and "global" or slot) then
-    return false, self.name .. ": its migration waits for the slot's cards"
+    return false, self.name .. (self.said_unread and ": it could not be read" or ": its migration waits for the slot's cards")
   end
   -- a store whose owner refuses writes for now (a game mode's folder of a later build: VRFW.save.mode)
   local refused = self.opts.refuse and self.opts.refuse()
@@ -267,10 +310,10 @@ function Store:get(slot)
     if read[1] and self.text ~= nil and read[2] == self.text then return self.doc, key end
     self.doc, self.key, self.state, self.text = nil, nil, nil, nil
   end
-  -- a file waiting for the slot's cards is read again only once they are in memory
-  if self.waiting == key and not cards_ready() then return self:new_doc(key ~= "global" and key or nil), key end
+  -- a file waiting for the slot's cards is read again only once they are in memory, one that could not be read at each use
+  if self.waiting == key and not self.said_unread and not cards_ready() then return self:new_doc(key ~= "global" and key or nil), key end
   local doc, state, text = self:load(key ~= "global" and key or nil, read)
-  if state == "waiting" then
+  if state == "waiting" or state == "unreadable" then
     self.waiting = key
     return doc, key
   end
@@ -287,22 +330,24 @@ end
 --- Keeps `doc` as the document of `slot` and writes it.
 function Store:put(doc, slot, now)
   local key = self.global and "global" or (slot or Doc.slot())
-  self.doc, self.key = doc, key
+  -- a file that waits or could not be read keeps its document: this one is not kept in its place either
+  if self.waiting ~= key then self.doc, self.key = doc, key end
   return self:write(doc, key ~= "global" and key or nil, now)
 end
 
 --- Drops the kept document.
 function Store:forget()
-  self.doc, self.key, self.state, self.waiting, self.text, self.recheck = nil, nil, nil, nil, nil, false
+  self.doc, self.key, self.state, self.waiting, self.said_unread, self.text, self.recheck = nil, nil, nil, nil, nil, nil, false
 end
 
---- True while the document of `slot` (the active one when nil) waits for the slot's cards to be migrated.
+--- True while the document of `slot` (the active one when nil) waits for the slot's cards to be migrated, or could not be
+--- read.
 function Store:is_waiting(slot)
   local key = self.global and "global" or (slot or Doc.slot())
   return self.waiting ~= nil and self.waiting == key
 end
 
---- VRFW.save.doc.new(name, opts): a store for document `name`; opts gives its version, codec and scope, `keep_unchanged = true` for a store whose every change of its document goes through put (a slot load then keeps the decoded document when the slot's file is the text it was read from or last written as), and `card_keys = true` for a store keyed by card id whose migration reads the slot's cards, with `orphans = function(doc)` naming where it keeps its orphans so each read gives back those a personal avatar now names (docs/framework/card-id.md). Call: at load or in a handler.
+--- VRFW.save.doc.new(name, opts): a store for document `name`; opts gives its version, codec and scope, `older = { file, format, version }` when it is made once from an older file (VRFW.save.doc.from_older), `keep_unchanged = true` for a store whose every change of its document goes through put (a slot load then keeps the decoded document when the slot's file is the text it was read from or last written as), and `card_keys = true` for a store keyed by card id whose migration reads the slot's cards, with `orphans = function(doc)` naming where it keeps its orphans so each read gives back those a personal avatar now names (docs/framework/card-id.md). Call: at load or in a handler.
 function Doc.new(name, opts)
   opts = opts or {}
   -- a store of no slot: "global", or a game mode's folder ("mode:<Mode>", VRFW.save.mode)

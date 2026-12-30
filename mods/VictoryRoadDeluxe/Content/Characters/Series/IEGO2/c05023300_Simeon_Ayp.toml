@@ -1,23 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Simeon_Ayp@GO2"
 tags = ["captain", "beast"]
-
-[edit.model]
-colours = { hair = "#E9F0F3", face = "#F1B67C", iris = "#5E4971", skin = "#F1B67C" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Shell_Burst" = 12,
-  "VR.Technique.Decoy_Deploy" = 23,
-  "VR.Technique.Eye_Of_The_Storm" = 46,
-  "VR.Technique.Dragon_Drive" = 66,
-}
+colours = { hair = "#E9F0F3", face = "#F1B67C", iris = "#5E4971" }
 spirit = { "VR.Keshin.Evera" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_S_Gene" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Shell_Burst" = 12
+"VR.Technique.Decoy_Deploy" = 23
+"VR.Technique.Eye_Of_The_Storm" = 46
+"VR.Technique.Dragon_Drive" = 66
+
+[passive]
 name = {
   en = "Head of the Herd",
   es = "Cabeza del rebaño",
@@ -31,8 +25,8 @@ name = {
 }
 effects = { physical = "+8%", to = "ragnah" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, stamina = 198 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 198 }

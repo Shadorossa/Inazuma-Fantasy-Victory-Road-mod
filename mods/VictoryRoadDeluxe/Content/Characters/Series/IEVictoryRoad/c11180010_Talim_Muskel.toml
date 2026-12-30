@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Talim_Muskel"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#2DA28F", face = "#F1B787", iris = "#225CB5", skin = "#F1B787" }
-
-[edit.param]
+colours = { hair = "#2DA28F", face = "#F1B787", iris = "#225CB5", zones = { hair = "c11180010_hair.png" } }
 stats = { kick = 208, control = 180, technique = 176, pressure = 231, physical = 275, intelligence = 247, agility = 203, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 13,
-  "VR.Technique.Zigzag_Spark" = 20,
-  "VR.Technique.Jumbo_Sandwich" = 30,
-  "VR.Technique.Electric_Impedance" = 38,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 13
+"VR.Technique.Zigzag_Spark" = 20
+"VR.Technique.Jumbo_Sandwich" = 30
+"VR.Technique.Electric_Impedance" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Human Firewall",
   es = "Cortafuegos humano",

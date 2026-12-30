@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mesa_Bute"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#479C72", face = "#C9966B", iris = "#266666", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#479C72", face = "#C9966B", iris = "#266666" }
 stats = { kick = 215, control = 207, technique = 173, pressure = 196, physical = 196, intelligence = 194, agility = 248, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.All_Star" = 1,
-  "VR.Technique.Flower_Power" = 15,
-  "VR.Technique.Capoeira_Grab" = 38,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.All_Star" = 1
+"VR.Technique.Flower_Power" = 15
+"VR.Technique.Capoeira_Grab" = 38
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Last Resort",
-  es = "Último recurso",
-  fr = "Dernier recours",
-  de = "Letzter Ausweg",
-  it = "Ultima risorsa",
-  pt = "Último recurso",
-  ja = "最後の手段",
-  zh_hans = "最后手段",
-  zh_hant = "最後手段",
-}
+[passive]
+name = "Last_Resort"
 effects = { catch_power = "+8%", if = { score = "losing" } }

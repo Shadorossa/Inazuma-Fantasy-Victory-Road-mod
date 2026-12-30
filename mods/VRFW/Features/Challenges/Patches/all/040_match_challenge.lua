@@ -276,16 +276,26 @@ if VRFW.match_challenge == nil then
     return VRFW.host.command(MC.OPTION_GET, c.team_rules_option) ~= 0
   end
 
-  --- Internal: The title text of the challenge on a match row; nil when there is none.
+  --- Internal: The title text of the challenge on a match row, with its aura rule's label; once a challenge declared
+  --- UntilFirstClear is won, the label of the auras it always refuses; nil when there is none.
   function MC.title_of(game, diff, beaten)
     local i = MC.applies(game, diff, beaten)
     local c = i and MC.details(i)
+    local always = i == nil and MC.always_auras(game, diff) or nil
+    if always ~= nil then
+      local kept = text(always.auras.label)
+      return kept ~= "" and kept or nil
+    end
     if c == nil or not MC.team_ruled(c) then
       return nil
     end
     local t = filled(c.title, c.values)
     if t == "" then
       t = c.name
+    end
+    local label = c.auras ~= nil and text(c.auras.label) or ""
+    if label ~= "" then
+      t = fmt(MC.T.WITH_REQUIRED, t, label)
     end
     return t
   end
@@ -914,8 +924,9 @@ if VRFW.match_challenge == nil then
     return c
   end
 
-  --- Internal: Arms the aura and move rules the challenge on a match row declares.
-  function MC.arm_auras(game, diff, beaten)
+  --- Internal: Arms the aura and move rules the challenge on a match row declares. `rule_row` = the challenge's own row when
+  --- the match is played on another one (a supplied squad): the auras it always refuses are refused there too.
+  function MC.arm_auras(game, diff, beaten, rule_row)
     local i = MC.applies(game, diff, beaten)
     local c = i ~= nil and MC.details(i) or nil
     pcall(funcLuaCommand, MC.AURAS_DISARM)
@@ -923,7 +934,7 @@ if VRFW.match_challenge == nil then
       MC.log("auras", c.name, "game", game, "allowed", c.auras.allowed == "" and "none" or c.auras.allowed, "sides", c.auras.sides)
       pcall(funcLuaCommand, MC.AURAS_ARM, c.auras.allowed, c.auras.sides)
     elseif c == nil then
-      local a = MC.always_auras(game, diff)
+      local a = MC.always_auras(game, rule_row or diff)
       if a ~= nil then
         MC.log("auras", a.name, "game", game, "row", diff, "after the clear", "allowed", a.auras.always_allowed, "sides", a.auras.sides)
         pcall(funcLuaCommand, MC.AURAS_ARM, a.auras.always_allowed, a.auras.sides)

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Carles_Ripoll"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#A9ABD2", face = "#8D6E5C", iris = "#A580AC", skin = "#8D6E5C" }
-
-[edit.param]
+colours = { hair = "#A9ABD2", face = "#8D6E5C", iris = "#A580AC" }
 growth_pattern = "specialist"
 stats = { kick = 203, control = 197, technique = 192, pressure = 240, physical = 230, intelligence = 285, agility = 204, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Liar_Shot" = 13,
-  "VR.Technique.Super_Elastico" = 20,
-  "VR.Technique.Yo_Yo_Ball" = 30,
-  "VR.Technique.Slingshot" = 30,
-}
+[techniques]
+"VR.Technique.Liar_Shot" = 13
+"VR.Technique.Super_Elastico" = 20
+"VR.Technique.Yo_Yo_Ball" = 30
+"VR.Technique.Slingshot" = 30
 
-[edit.passive]
-name = {
-  en = "Collective Reading",
-  es = "Lectura colectiva",
-  fr = "Lecture collective",
-  de = "Gemeinsames Spielverständnis",
-  it = "Lettura collettiva",
-  pt = "Leitura coletiva",
-  ja = "全員の読み",
-  zh_hans = "集体预判",
-  zh_hant = "集體預判",
-}
+[passive]
+name = "Collective_Reading"
 effects = { intelligence = "+2%", to = "team" }

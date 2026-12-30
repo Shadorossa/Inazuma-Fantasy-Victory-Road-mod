@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sal_Hughes"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#C63932", face = "#C9956B", iris = "#F6AE49", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#C63932", face = "#C9956B", iris = "#F6AE49" }
 stats = { kick = 301, control = 220, technique = 243, pressure = 207, physical = 180, intelligence = 188, agility = 184, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyroclastic" = 51,
-  "VR.Technique.Magmire" = 55,
-  "VR.Technique.No_Future" = 59,
-  "VR.Technique.Fire_Tornado_DD" = 62,
-}
+[techniques]
+"VR.Technique.Pyroclastic" = 51
+"VR.Technique.Magmire" = 55
+"VR.Technique.No_Future" = 59
+"VR.Technique.Fire_Tornado_DD" = 62
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

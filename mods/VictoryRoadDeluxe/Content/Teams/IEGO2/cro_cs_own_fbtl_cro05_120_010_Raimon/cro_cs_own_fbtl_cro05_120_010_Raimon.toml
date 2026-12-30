@@ -2,18 +2,51 @@ type = "VRFW.Team"
 
 # fbtl_cro05_120_010: 3DS match order 29
 based_on = "VR.Team.Raimon_66"
+players_from = "VictoryRoadDeluxe.Team.Cro_Cs_Own_Fbtl_Cro05_110_110"
 changes = [
-  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+1", techniques = { "VR.Technique.Combustion_Catch" = 48, "VR.Technique.Jumping_Whack" = 56, "VR.Technique.Pancake_Defence" = 68, "VR.Technique.Mugen_The_Hand" = 94 }, miximax = "VR.Miximax.Mix_N_Match_Liu_Bei" },
-  { card = "VR.Character.Sor@GO2", level = "+1", techniques = { "VR.Technique.Jumbo_Sandwich" = 48, "VR.Keshin.Jagwarrior" = 1, "VR.Technique.Acrobatic_Keep" = 61, "VR.Technique.Jungle_Jam" = 108 } },
-  { card = "VR.Character.Gabriel_Garcia@GO1", level = "+1", techniques = { "VR.Technique.Mystic_Mist" = 68, "VR.Technique.Southern_Cross" = 78, "VR.Technique.Jungle_Jam" = 93, "VR.Technique.Mystifying_Mist" = 48 }, spirit = "VR.Keshin.Brynhildr", miximax = "VR.Miximax.Mix_N_Match_Joan" },
-  { card = "VR.Character.Goldie_Lemmon@GO2", level = "+1", techniques = { "VR.Technique.Goopy_Gloopy_Goo" = 48, "VR.Technique.Dough_Ray_Me" = 48, "VR.Technique.Dance_On_Air" = 80, "VR.Technique.Fire_Tornado_Tc" = 114 }, spirit = "VR.Keshin.Amaterasu" },  # Goldie Lemmon: Amaterasu (keshin)
-  { card = "VR.Character.Riccardo_Di_Rigo@GO1", level = "+2", techniques = { "VR.Technique.Fortissimo" = 48, "VR.Technique.Hey_Presto" = 64, "VR.Technique.Emperor_Penguin_No_3" = 92, "VR.Technique.Athenas_Anthem" = 99 }, miximax = "VR.Miximax.Mix_N_Match_Nobunaga" },
-  { card = "VR.Character.Eugene_Peabody", level = "+0", techniques = { "VR.Technique.Dragster" = 48, "VR.Technique.Zigzag_Spark" = 76, "VR.Technique.Vac_Attack" = 88 } },
-  { card = "VR.Character.Sol_Daystar@GO1", level = "+1", techniques = { "VR.Technique.Atomic_Flare" = 48, "VR.Technique.Plasma_Cut" = 66, "VR.Technique.Solar_Nexus" = 93 }, miximax = "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar" },
-  { card = "VR.Character.Arion_Sherwind@GO1", level = "+2", techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Hyper_Swiper" = 1, "VR.Technique.Tornado_Tunnel" = 87, "VR.Technique.Holy_Roller" = 109, "VR.Technique.Easy_Breezy" = 48, "VR.Technique.Zephyr_Shot" = 48 } },
-  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+1", techniques = { "VR.Technique.Acrobatic_Keep" = 48, "VR.Technique.Katana_Kick" = 72, "VR.Technique.Rising_Dragon" = 91 }, miximax = "VR.Miximax.Mix_N_Match_FLC_Sakamoto" },
-  { card = "VR.Character.Victor_Blade@GO1", level = "+2", techniques = { "VR.Technique.Doomsword_Slash" = 48, "VR.Technique.Doom_Dive_Drive" = 64, "VR.Technique.Fire_Tornado_DD" = 94, "VR.Technique.Great_Blaster" = 109 }, miximax = "VR.Miximax.Mix_N_Match_FLC_Okita" },
-  { card = "VR.Character.Fei_Rune@GO2", level = "+1", techniques = { "VR.Technique.Bouncing_Bunny" = 48, "VR.Technique.Dance_On_Air" = 55, "VR.Technique.Ozone_Flayer" = 86, "VR.Technique.Splitting_Hares" = 94 }, miximax = "VR.Miximax.Mix_N_Match_T_Rex" },
-  { card = "VR.Character.Lucian_Dark", level = "+0", techniques = { "VR.Technique.Emperor_Penguin_No_2" = 48, "VR.Technique.In_Line_Stampede" = 89, "VR.Technique.Dark_Energy_Star" = 104 } },
-  { card = "VR.Character.Aitor_Cazador@GO1", level = "+0", techniques = { "VR.Technique.Hunters_Net" = 48, "VR.Technique.Blast_Mine" = 72, "VR.Technique.Spatial_Portal" = 103 } },
+
+  {
+    card = "VR.Character.Sor@GO2",
+    level = "+1",
+    techniques = {
+      "VR.Technique.Jumbo_Sandwich" = 48,
+      "VR.Keshin.Jagwarrior" = 1,
+      "VR.Technique.Acrobatic_Keep" = 61,
+      "VR.Technique.Jungle_Jam" = 108,
+    },
+  },
+
+  {
+    card = "VR.Character.Goldie_Lemmon@GO2",
+    level = "+1",
+    techniques = {
+      "VR.Technique.Goopy_Gloopy_Goo" = 48,
+      "VR.Technique.Dough_Ray_Me" = 48,
+      "VR.Technique.Dance_On_Air" = 80,
+      "VR.Technique.Fire_Tornado_Tc" = 114,
+    },
+    spirit = "VR.Keshin.Amaterasu",
+  },
+
+  {
+    card = "VR.Character.Eugene_Peabody",
+    techniques = {
+      "VR.Technique.Dragster" = 48,
+      "VR.Technique.Zigzag_Spark" = 76,
+      "VR.Technique.Vac_Attack" = 88,
+    },
+  },
+
+  {
+    card = "VR.Character.Sol_Daystar@GO1",
+    level = "+1",
+    techniques = {
+      "VR.Technique.Atomic_Flare" = 48,
+      "VR.Technique.Plasma_Cut" = 66,
+      "VR.Technique.Solar_Nexus" = 93,
+    },
+    miximax = "VR.Miximax.Mix_N_Match_Zhuge_Liang_Sol_Daystar",
+  },
+
+  { card = "VR.Character.Fei_Rune@GO2", level = "+1" },
 ]

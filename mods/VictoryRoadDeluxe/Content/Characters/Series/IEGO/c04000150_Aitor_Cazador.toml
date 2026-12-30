@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # DF/MF · forest
-[[edit]]
-id = "VR.Character.Aitor_Cazador@GO1"
 tags = ["trickster", "rookie"]
-
-[edit.model]
-colours = { hair = "#618C93", face = "#F1B67C", iris = "#806410", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#618C93", face = "#F1B67C", iris = "#806410" }
 growth_pattern = "specialist"
 stats = { kick = 158, control = 198, technique = 220, pressure = 243, physical = 224, intelligence = 288, agility = 219, stamina = 176 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hunters_Net" = 1,
-  "VR.Technique.Blast_Mine" = 25,
-  "VR.Technique.Illusory_Ball" = 37,
-  "VR.Technique.Spatial_Portal" = 63,
-}
 mode_change = { "VR.ModeChange.Sweet_Mask_Mode" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Hunters_Net" = 1
+"VR.Technique.Blast_Mine" = 25
+"VR.Technique.Illusory_Ball" = 37
+"VR.Technique.Spatial_Portal" = 63
+
+[passive]
 name = {
   en = "Patient Hunter",
   es = "Cazador paciente",

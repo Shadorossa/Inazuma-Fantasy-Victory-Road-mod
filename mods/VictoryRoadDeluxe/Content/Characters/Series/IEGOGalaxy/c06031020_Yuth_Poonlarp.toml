@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Yuth_Poonlarp"
 tags = ["wall", "rebel"]
-
-[edit.model]
-colours = { hair = "#0A495B", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#0A495B", face = "#C9956B", iris = "#000000", zones = { hair = "c06031020_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 251, control = 200, technique = 200, pressure = 204, physical = 169, intelligence = 259, agility = 213, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Center_Scythe_Slice" = 1,
-  "VR.Technique.Pyrokinetic" = 29,
-  "VR.Technique.Dawnrise" = 38,
-  "VR.Technique.Utter_Gutsiness_Bat" = 39,
-}
+[techniques]
+"VR.Technique.Center_Scythe_Slice" = 1
+"VR.Technique.Pyrokinetic" = 29
+"VR.Technique.Dawnrise" = 38
+"VR.Technique.Utter_Gutsiness_Bat" = 39
 
-[edit.passive]
-name = {
-  en = "Slow the Tempo",
-  es = "Frenar el ritmo",
-  fr = "Casser le rythme",
-  de = "Tempo drosseln",
-  it = "Rallentare il ritmo",
-  pt = "Travar o ritmo",
-  ja = "テンポを落とせ",
-  zh_hans = "放慢节奏",
-  zh_hant = "放慢節奏",
-}
+[passive]
+name = "Slow_The_Tempo"
 effects = { tension_gain = "-5%", to = "rival" }

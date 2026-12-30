@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Attila_Hun"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#AA4334", face = "#C9966B", iris = "#1A130E", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#AA4334", face = "#C9966B", iris = "#A2C0C2", skin = "#C9956B" }
 growth_pattern = "specialist"
 stats = { kick = 181, control = 161, technique = 155, pressure = 270, physical = 288, intelligence = 242, agility = 171, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slice_And_Dice" = 1,
-  "VR.Technique.Driving_Header" = 19,
-  "VR.Technique.Plasma_Cut" = 33,
-  "VR.Technique.Pincer_Pinch" = 52,
-}
+[techniques]
+"VR.Technique.Slice_And_Dice" = 1
+"VR.Technique.Driving_Header" = 19
+"VR.Technique.Plasma_Cut" = 33
+"VR.Technique.Pincer_Pinch" = 52
 
-[edit.passive]
-name = {
-  en = "Collective Wall",
-  es = "Muro colectivo",
-  fr = "Mur collectif",
-  de = "Gemeinsame Mauer",
-  it = "Muro collettivo",
-  pt = "Muro coletivo",
-  ja = "みんなの壁",
-  zh_hans = "集体之墙",
-  zh_hant = "集體之牆",
-}
+[passive]
+name = "Collective_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

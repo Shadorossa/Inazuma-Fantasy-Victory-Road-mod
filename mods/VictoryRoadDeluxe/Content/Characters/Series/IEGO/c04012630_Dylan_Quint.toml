@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dylan_Quint"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#645338", face = "#F0CFB0", iris = "#000000", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#645338", face = "#F0CFB0", iris = "#000000", skin = "#EFCFB0", zones = { hair = "c04012630_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 223, control = 242, technique = 239, pressure = 215, physical = 174, intelligence = 224, agility = 177, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 6,
-  "VR.Technique.Grand_Slam" = 17,
-  "VR.Technique.Log_Roll" = 32,
-  "VR.Technique.Air_Ride" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 6
+"VR.Technique.Grand_Slam" = 17
+"VR.Technique.Log_Roll" = 32
+"VR.Technique.Air_Ride" = 38
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hank_O_Buff"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#CC8277", face = "#C89150", iris = "#000000", skin = "#C89150" }
-
-[edit.param]
+colours = { hair = "#CC8277", face = "#C89150", iris = "#000000", zones = { face = "c01006970_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 146, control = 220, technique = 212, pressure = 216, physical = 254, intelligence = 220, agility = 248, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Shield" = 9,
-  "VR.Technique.Rocket_Kobushi" = 15,
-  "VR.Technique.Double_Rocket" = 56,
-  "VR.Technique.Full_Power_Shield" = 68,
-}
+[techniques]
+"VR.Technique.Power_Shield" = 9
+"VR.Technique.Rocket_Kobushi" = 15
+"VR.Technique.Double_Rocket" = 56
+"VR.Technique.Full_Power_Shield" = 68
 
-[edit.passive]
+[passive]
 name = {
   en = "Immovable Bulwark",
   es = "Baluarte inamovible",

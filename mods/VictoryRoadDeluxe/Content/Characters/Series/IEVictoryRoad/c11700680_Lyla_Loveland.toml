@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lyla_Loveland"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#7FA7E4", face = "#FFDAC7", iris = "#43699A", skin = "#FFDAC7" }
-
-[edit.param]
+colours = { hair = "#7FA7E4", face = "#FFDAC7", iris = "#43699A" }
 growth_pattern = "specialist"
 stats = { kick = 225, control = 228, technique = 223, pressure = 192, physical = 219, intelligence = 203, agility = 192, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Clone_Faker" = 20,
-  "VR.Technique.Ultra_Moon" = 30,
-  "VR.Technique.Field_Of_Force" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Clone_Faker" = 20
+"VR.Technique.Ultra_Moon" = 30
+"VR.Technique.Field_Of_Force" = 38
 
-[edit.passive]
-name = {
-  en = "Force Field",
-  es = "Campo de fuerza",
-  fr = "Champ de force",
-  de = "Kraftfeld",
-  it = "Campo di forza",
-  pt = "Campo de força",
-  ja = "フォースフィールド",
-  zh_hans = "力场",
-  zh_hant = "力場",
-}
+[passive]
+name = "Force_Field"
 effects = { block_power = "+6%", if = { score = "winning" } }

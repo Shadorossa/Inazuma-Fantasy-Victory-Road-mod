@@ -51,6 +51,42 @@ function M.board_pieces(pieces, events)
   return out
 end
 
+--- Internal: The tab of every match the free match lists (free-match-tabs.md §3): { [game id (unsigned)] = tab }, from the
+--- rows of soccer/soccer_opponent_info, vsroute/vs_route, vs_route_piece and vs_route_piece_event. A row whose category
+--- has a tab in `fixed` ({ [category] = tab }) goes there; any other to the `routeType` of the first board piece that
+--- holds its match. A piece of `board_type` (it names no tab) counts under the lowest tab its route's pieces name.
+function M.free_match_tabs(opponents, routes, pieces, events, fixed, board_type)
+  local route_tab, tab_of = {}, {}
+  for _, route in ipairs(routes) do
+    local start, count = slice(route.pieceInfo)
+    local tab = nil
+    for k = 1, count or 0 do
+      local kind = tonumber(pieces[start + k] and pieces[start + k].routeType)
+      if kind ~= nil and kind ~= board_type and (tab == nil or kind < tab) then tab = kind end
+    end
+    for k = 1, count or 0 do route_tab[start + k] = tab end
+  end
+  for index, piece in ipairs(pieces) do
+    local tab = tonumber(piece.routeType)
+    if tab == board_type then tab = route_tab[index] end
+    local start, count = slice(piece.eventInfoRef)
+    for k = 1, tab ~= nil and count or 0 do
+      local game = events[start + k] and tonumber(events[start + k].paramCrc1) or 0
+      if game ~= 0 then
+        game = VRFW.ids.unsigned(game)
+        if tab_of[game] == nil then tab_of[game] = tab end
+      end
+    end
+  end
+  local listed = {}
+  for _, row in ipairs(opponents) do
+    local game = VRFW.ids.unsigned(tonumber(row.battleId) or 0)
+    local tab = fixed[tonumber(row.category) or 0] or tab_of[game]
+    if game ~= 0 and listed[game] == nil then listed[game] = tab end
+  end
+  return listed
+end
+
 --- Internal: True when the save shows board piece save slot `slot` won. `read`: { status(slot) -> the retail clear
 --- status byte or nil, own_mask(slot) -> the clear mask of the own-clear difficulties (route_clear.<slot>) or 0,
 --- rank_order(slot, difficulty) -> the Order of the best rank saved for that row or nil }. `filter.rank_need` (an

@@ -3,26 +3,12 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/vrfw_chain_rows/vrfw_chain_rows.g4pkm"
 from = "common/menu/51_save/save01/save01_01/save01_01.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_chain_rows/vrfw_chain_rows.g4pkm"
-joint = "_system_line01"
-translate = [97.0, 2803.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_chain_rows/vrfw_chain_rows.g4pkm"
-joint = "_text_time01"
-translate = [116.0, 2812.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_chain_rows/vrfw_chain_rows.g4pkm"
-joint = "_pos_time01"
-translate = [377.0, 2822.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/vrfw_chain_rows/vrfw_chain_rows.g4pkm"
-joint = "_pos_top_list_atc01"
-translate = [0.0, 2696.0, 0.0]
+joints = [
+  { joint = "_system_line01", translate = [97.0, 2803.0, 0.0] },
+  { joint = "_text_time01", translate = [116.0, 2812.0, 0.0] },
+  { joint = "_pos_time01", translate = [377.0, 2822.0, 0.0] },
+  { joint = "_pos_top_list_atc01", translate = [0.0, 2696.0, 0.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrfw_chain_rows"
@@ -142,27 +128,27 @@ script = "screens/vrfw_chain_board_menu.lua"
 # `max_match_tiles`, the orbs two per match; the screen reads each count back (CMND_GET_CREATE_LAYER_NUM) and the build
 # refuses a larger board (chain_layout `off_one_screen`, `over_pools`)
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_chain_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_chain_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
-    { layer = "vrfw_chain_back", object = "vrfw_chain_back", count = 1, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_bg", object = "vrfw_chain_bg", count = 2, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_line", object = "vrfw_chain_line", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_rside", object = "vrfw_chain_rside", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_rtop", object = "vrfw_chain_rtop", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_pside", object = "vrfw_chain_pside", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_ptop", object = "vrfw_chain_ptop", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_pill", object = "vrfw_chain_pill", count = 40, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_orb", object = "vrfw_chain_orb", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_tile", object = "vrfw_chain_tile", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_emb", object = "vrfw_chain_emb", count = 80, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_tag", object = "vrfw_chain_tag", count = 40, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_ui", object = "vrfw_chain_ui", count = 12, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_helpwin", object = "vrfw_chain_helpwin", count = 1, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_card", object = "vrfw_chain_card", count = 2, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_icon", object = "vrfw_chain_icon", count = 29, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_title", object = "save01_02_list_item", count = 8, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_cardtxt", object = "save01_02_list_item", count = 11, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_back", object = "vrfw_chain_back", count = 1, align = ["center", "middle"] },
+    { layer = "vrfw_chain_bg", object = "vrfw_chain_bg", count = 2, align = ["center", "middle"] },
+    { layer = "vrfw_chain_line", object = "vrfw_chain_line", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_rside", object = "vrfw_chain_rside", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_rtop", object = "vrfw_chain_rtop", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_pside", object = "vrfw_chain_pside", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_ptop", object = "vrfw_chain_ptop", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_pill", object = "vrfw_chain_pill", count = 40, align = ["center", "middle"] },
+    { layer = "vrfw_chain_orb", object = "vrfw_chain_orb", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_tile", object = "vrfw_chain_tile", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_emb", object = "vrfw_chain_emb", count = 80, align = ["center", "middle"] },
+    { layer = "vrfw_chain_tag", object = "vrfw_chain_tag", count = 40, align = ["center", "middle"] },
+    { layer = "vrfw_chain_ui", object = "vrfw_chain_ui", count = 12, align = ["center", "middle"] },
+    { layer = "vrfw_chain_helpwin", object = "vrfw_chain_helpwin", count = 1, align = ["center", "middle"] },
+    { layer = "vrfw_chain_card", object = "vrfw_chain_card", count = 2, align = ["center", "middle"] },
+    { layer = "vrfw_chain_icon", object = "vrfw_chain_icon", count = 29, align = ["center", "middle"] },
+    { layer = "vrfw_chain_title", object = "save01_02_list_item", count = 8, align = ["center", "middle"] },
+    { layer = "vrfw_chain_cardtxt", object = "save01_02_list_item", count = 11, align = ["center", "middle"] },
     { layer = "mainmenu90_01_header" },
     { layer = "mainmenu90_05_content_guide_line01" },
     { layer = "cmn05_01_cursor" },

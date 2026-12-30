@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Amon_Boaker"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#B6BDCD", face = "#9EA1A8", iris = "#FF9A71", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "#B6BDCD", face = "#9EA1A8", iris = "#FF9A71" }
 growth_pattern = "specialist"
 stats = { kick = 204, control = 212, technique = 178, pressure = 216, physical = 242, intelligence = 294, agility = 240, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Transporter_Device" = 23,
-  "VR.Technique.Ultra_Moon" = 30,
-  "VR.Technique.Electric_Impedance" = 34,
-  "VR.Technique.Acrobotics" = 51,
-}
+[techniques]
+"VR.Technique.Transporter_Device" = 23
+"VR.Technique.Ultra_Moon" = 30
+"VR.Technique.Electric_Impedance" = 34
+"VR.Technique.Acrobotics" = 51
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

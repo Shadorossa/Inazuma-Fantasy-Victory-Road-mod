@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Marcus_Maan"
 tags = ["mystic"]
-
-[edit.model]
-colours = { hair = "#353A26", face = "#DAC6A8", iris = "#80BACF", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#353A26", face = "#DAC6A8", iris = "#80BACF" }
 growth_pattern = "specialist"
 stats = { kick = 194, control = 275, technique = 234, pressure = 209, physical = 130, intelligence = 244, agility = 197, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spider_Web" = 3,
-  "VR.Technique.Swallow_Counter" = 12,
-  "VR.Technique.Headbanger" = 19,
-  "VR.Technique.Tornado_Tunnel" = 48,
-}
+[techniques]
+"VR.Technique.Spider_Web" = 3
+"VR.Technique.Swallow_Counter" = 12
+"VR.Technique.Headbanger" = 19
+"VR.Technique.Tornado_Tunnel" = 48
 
-[edit.passive]
-name = {
-  en = "Forest Veil",
-  es = "Velo de Bosque",
-  fr = "Voile de Forêt",
-  de = "Wald-Schleier",
-  it = "Velo di Foresta",
-  pt = "Véu de Floresta",
-  ja = "林のヴェール",
-  zh_hans = "林之面纱",
-  zh_hant = "林之面紗",
-}
+[passive]
+name = "Forest_Veil"
 effects = { block_power = "+2%", to = "forest" }

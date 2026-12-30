@@ -53,6 +53,49 @@ function M.draw(name, rng)
   return maps[rng:below(#maps) + 1]
 end
 
+local STADIUM_TYPE = "VRFW.Stadium"
+local series_by_map = nil
+
+-- The series type of series name `name` (VR.Series.IE2, <Mod>.Series.<Section>); nil, with a warning, for no known series.
+local function series_type(name, where)
+  local known, number = pcall(VRFW.character.series_of, name)
+  number = known and tonumber(number) or nil
+  if number == nil then
+    local _, warn = VRFW.logger("stadiums")
+    warn(string.format("%s: `series` names no series: %s", where, name))
+  end
+  return number
+end
+
+-- The declared season of every stadium: map -> series type. The sets that name a series first, then the stadiums' own files
+-- (a stadium's own word wins), each in load order.
+local function all_series()
+  if series_by_map then return series_by_map end
+  series_by_map = {}
+  local function each(type_name, maps_of)
+    local ok, files = pcall(VRFW.files.declarations, type_name)
+    for _, file in ipairs(ok and type(files) == "table" and files or {}) do
+      local records = type(file.data) == "table" and file.data.add or nil
+      for _, record in ipairs(type(records) == "table" and records or {}) do
+        if type(record) == "table" and type(record.series) == "string" then
+          local number = series_type(record.series, tostring(file.mod) .. "/" .. tostring(file.file))
+          for _, map in ipairs(number ~= nil and maps_of(record) or {}) do series_by_map[map] = number end
+        end
+      end
+    end
+  end
+  each(SET_TYPE, function(record) return type(record.stadiums) == "table" and record.stadiums or {} end)
+  each(STADIUM_TYPE, function(record) return { record.map } end)
+  return series_by_map
+end
+
+--- Advanced: The season of every stadium that declares one, as a new table: map -> series type (`VRFW.character.game_series` / `declared_series` give the types); a stadium's own `series`, else the one of a set that names it.
+function M.series()
+  local out = {}
+  for map, number in pairs(all_series()) do out[map] = number end
+  return out
+end
+
 -- The game's stadium gimmick table: one row per special-conditions field, the map id in its first column.
 local GIMMICK_TABLE = "data/common/gamedata/soccer/soccer_studium_gimmick_config"
 local GIMMICK_ROWS = "STUDIUM_GIMMICK_INFO"

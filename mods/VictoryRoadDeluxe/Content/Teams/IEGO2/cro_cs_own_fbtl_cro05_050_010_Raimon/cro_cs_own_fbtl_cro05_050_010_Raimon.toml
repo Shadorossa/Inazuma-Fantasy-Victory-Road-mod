@@ -2,16 +2,98 @@ type = "VRFW.Team"
 
 # fbtl_cro05_050_010: 3DS match order 10
 based_on = "VR.Team.Raimon_57"
+players_from = "VictoryRoadDeluxe.Team.Cro_Cs_Own_Fbtl_Cro05_040_010"
 changes = [
-  { card = "VR.Character.Biggsy", level = "+0", techniques = { "VR.Technique.Breath_Taker" = 48, "VR.Technique.Power_Spike" = 59, "VR.Technique.Runaway_Train" = 70, "VR.Technique.Jumping_Whack" = 89 } },
-  { card = "VR.Character.Skinny", level = "+0", techniques = { "VR.Technique.Fractal_Repeller" = 48, "VR.Technique.Future_Eye" = 54, "VR.Technique.Dragster" = 68, "VR.Technique.Whirlpool" = 91 } },
-  { card = "VR.Character.Smiley", level = "+2", techniques = { "VR.Technique.Fractal_Repeller" = 48, "VR.Technique.Asteride" = 76, "VR.Technique.Spatial_Portal" = 94 } },
-  { card = "VR.Character.Tiny", level = "+1", techniques = { "VR.Technique.Illusory_Ball" = 48, "VR.Technique.Thiefs_Eye" = 57, "VR.Technique.Mystifying_Mist" = 80, "VR.Technique.Asteride" = 94 } },
-  { card = "VR.Character.Smarty", level = "+0", techniques = { "VR.Technique.Fractal_Repeller" = 48, "VR.Technique.Log_Roll" = 69, "VR.Technique.The_Typhoon" = 89 } },
-  { card = "VR.Character.Riccardo_Di_Rigo@GO1", level = "+2", techniques = { "VR.Technique.Fortissimo" = 48, "VR.Technique.Hey_Presto" = 64, "VR.Technique.Emperor_Penguin_No_3" = 92, "VR.Technique.Athenas_Anthem" = 99 } },
-  { card = "VR.Character.Ryoma_Nishiki@GO1", level = "+1", techniques = { "VR.Technique.Acrobatic_Keep" = 48, "VR.Technique.Katana_Kick" = 72, "VR.Technique.Rising_Dragon" = 91 } },
-  { card = "VR.Character.Jean_Pierre_Lapin@GO1", level = "+0", techniques = { "VR.Technique.Combustion_Catch" = 48, "VR.Technique.Jumping_Whack" = 56, "VR.Technique.Pancake_Defence" = 68, "VR.Technique.Mugen_The_Hand" = 94 } },
-  { card = "VR.Character.Arion_Sherwind@GO1", level = "+2", techniques = { "VR.Technique.Heart_Beat" = 1, "VR.Technique.Hyper_Swiper" = 1, "VR.Armour.Arch_Pegasus_Arion" = 1, "VR.Technique.Tornado_Tunnel" = 87, "VR.Technique.Holy_Roller" = 109, "VR.Technique.Easy_Breezy" = 48 } },
-  { card = "VR.Character.Victor_Blade@GO1", level = "+2", techniques = { "VR.Technique.Doomsword_Slash" = 48, "VR.Technique.Doom_Dive_Drive" = 64, "VR.Technique.Fire_Tornado_DD" = 94, "VR.Technique.Great_Blaster" = 109, "VR.Armour.Lancelot_Victor_Blade" = 200 } },
-  { card = "VR.Character.Fei_Rune@GO2", level = "+1", techniques = { "VR.Technique.Bouncing_Bunny" = 48, "VR.Technique.Dance_On_Air" = 55, "VR.Technique.Ozone_Flayer" = 86, "VR.Technique.Splitting_Hares" = 94 }, miximax = "VR.Miximax.Mix_N_Match_T_Rex" },
+
+  {
+    card = "VR.Character.Biggsy",
+    techniques = {
+      "VR.Technique.Breath_Taker" = 48,
+      "VR.Technique.Power_Spike" = 59,
+      "VR.Technique.Runaway_Train" = 70,
+      "VR.Technique.Jumping_Whack" = 89,
+    },
+  },
+
+  {
+    card = "VR.Character.Skinny",
+    techniques = {
+      "VR.Technique.Fractal_Repeller" = 48,
+      "VR.Technique.Future_Eye" = 54,
+      "VR.Technique.Dragster" = 68,
+      "VR.Technique.Whirlpool" = 91,
+    },
+  },
+
+  {
+    card = "VR.Character.Smiley",
+    level = "+2",
+    techniques = {
+      "VR.Technique.Fractal_Repeller" = 48,
+      "VR.Technique.Asteride" = 76,
+      "VR.Technique.Spatial_Portal" = 94,
+    },
+  },
+
+  {
+    card = "VR.Character.Tiny",
+    level = "+1",
+    techniques = {
+      "VR.Technique.Illusory_Ball" = 48,
+      "VR.Technique.Thiefs_Eye" = 57,
+      "VR.Technique.Mystifying_Mist" = 80,
+      "VR.Technique.Asteride" = 94,
+    },
+  },
+
+  {
+    card = "VR.Character.Smarty",
+    techniques = {
+      "VR.Technique.Fractal_Repeller" = 48,
+      "VR.Technique.Log_Roll" = 69,
+      "VR.Technique.The_Typhoon" = 89,
+    },
+  },
+
+  {
+    card = "VR.Character.Ryoma_Nishiki@GO1",
+    level = "+1",
+    techniques = {
+      "VR.Technique.Acrobatic_Keep" = 48,
+      "VR.Technique.Katana_Kick" = 72,
+      "VR.Technique.Rising_Dragon" = 91,
+    },
+  },
+
+  {
+    card = "VR.Character.Jean_Pierre_Lapin@GO1",
+    level = "+0",
+  },
+
+  {
+    card = "VR.Character.Arion_Sherwind@GO1",
+    level = "+2",
+    techniques = {
+      "VR.Technique.Heart_Beat" = 1,
+      "VR.Technique.Hyper_Swiper" = 1,
+      "VR.Armour.Arch_Pegasus_Arion" = 1,
+      "VR.Technique.Tornado_Tunnel" = 87,
+      "VR.Technique.Holy_Roller" = 109,
+      "VR.Technique.Easy_Breezy" = 48,
+    },
+  },
+
+  {
+    card = "VR.Character.Victor_Blade@GO1",
+    level = "+2",
+    techniques = {
+      "VR.Technique.Doomsword_Slash" = 48,
+      "VR.Technique.Doom_Dive_Drive" = 64,
+      "VR.Technique.Fire_Tornado_DD" = 94,
+      "VR.Technique.Great_Blaster" = 109,
+      "VR.Armour.Lancelot_Victor_Blade" = 200,
+    },
+  },
+
+  { card = "VR.Character.Fei_Rune@GO2", level = "+1" },
 ]

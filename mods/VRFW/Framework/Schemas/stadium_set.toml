@@ -18,3 +18,4 @@ doc = {
 doc = "a named list of stadiums; a later declaration of the same set adds its stadiums to the list"
 set = { type = "string", required = true, doc = "the set, <mod>.<name> (a-z 0-9 _), e.g. MyMod.cup_finals" }
 stadiums = { type = "strings", ref = "map", required = true, doc = "the stadium maps of the set, e.g. s01g001" }
+series = { type = "string", ref = "series", doc = "the season its stadiums are of (VR.Series.IE2, <Mod>.Series.<Section>): the season tabs of a stadium picker list them there; a mod's own stadium writes it in its own file" }

@@ -26,6 +26,8 @@ local info, warn = VRFW.logger("chronicle")
 
 -- The save service keys (owner VRFW) of the own-clear masks and of the extended slots' masks.
 local OWN_CLEAR_KEY, SLOT_KEY = "route_clear.", "route_slot."
+-- The best rank Id of a ranked row: RANK_KEY .. slot .. "." .. difficulty (the menus write it: 035_route_rank.lua).
+local RANK_KEY = "route_rank."
 local KIND_CLEAR, KIND_LOCK = "clear", "lock"
 -- Every board chain key (a selector that picks every declared board chain).
 local EVERY_CHAIN = { "*" }
@@ -323,6 +325,44 @@ function Chronicle.GameCleared(game, d)
   return false
 end
 
+--- Whether the save holds rank `rank` (an Id) or a better one in a battle of the board match pieces that play game
+--- `game`, at any difficulty. An error while the board's tables cannot be read or no active mod declares the rank.
+function Chronicle.GameRanked(game, rank)
+  local need = VRFW.match_ranks.order(rank)
+  if need == nil then error("no active mod declares the rank " .. tostring(rank)) end
+  board()
+  for _, piece in ipairs(game_pieces()[u32(game)] or {}) do
+    local slot = SLOT_OF[piece.id]
+    for d in pairs(slot ~= nil and Progress.DIFFICULTY_BITS or {}) do
+      local id = VRFW.save.get(string.format("%s%.0f.%.0f", RANK_KEY, slot, d), "")
+      local order = type(id) == "string" and id ~= "" and VRFW.match_ranks.order(id) or nil
+      if order ~= nil and order >= need then return true end
+    end
+  end
+  return false
+end
+
+--- The difficulties of game `game`'s board battles that keep a rank: { { difficulty, open }, … } by difficulty, open =
+--- whether the board lets the player play it now; then the match difficulty context of its piece.
+function Chronicle.RankedBattles(game)
+  local ranks, out, context = {}, {}, nil
+  for _, row in pairs(MatchDifficulty.rows()) do
+    local d = tonumber(row.Difficulty)
+    if d ~= nil and row.Enabled ~= false and (row.Ranked == true or row.ShowRank == true) then ranks[math.floor(d)] = true end
+  end
+  for d in pairs(Progress.DIFFICULTY_BITS) do
+    if ranks[d] then
+      local open, of = Chronicle.GameOpen(game, d)
+      if open ~= nil then
+        out[#out + 1] = { difficulty = d, open = open }
+        context = context or of
+      end
+    end
+  end
+  table.sort(out, function(a, b) return a.difficulty < b.difficulty end)
+  return out, context
+end
+
 local function set_of(list)
   local out = {}
   for _, v in ipairs(list) do out[v] = true end
@@ -403,6 +443,27 @@ function Chronicle.ChainOpen(key)
     open = open or (not hidden[node.piece] and node_ready(node))
   end
   return open
+end
+
+--- The route node of the Chronicle board that opens board chain `key` (its piece id); nil when none does.
+function Chronicle.ChainPiece(key)
+  local node = (route_nodes().opens[key] or {})[1]
+  return node ~= nil and node.piece or nil
+end
+
+--- What the save says of board match piece `piece` (its `event`: 0 a match, 5 a gate): "won" at some difficulty, "open"
+--- (some difficulty can be played now) or "closed".
+function Chronicle.PieceState(piece, event)
+  board()
+  local slot = SLOT_OF[piece]
+  for d in pairs(slot ~= nil and Progress.DIFFICULTY_BITS or {}) do
+    if Chronicle.Cleared(slot, d) then return "won" end
+  end
+  local nodes, hidden, p = route_nodes(), hidden_nodes(), { id = piece, context = PIECE_CONTEXT[event] }
+  for d in pairs(Progress.DIFFICULTY_BITS) do
+    if piece_open(p, d, nodes, hidden) then return "open" end
+  end
+  return "closed"
 end
 
 pcall(load, true)

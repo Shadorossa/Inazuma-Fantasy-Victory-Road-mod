@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Simon_Cleric"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#CCBC9D", face = "#F7E5CB", iris = "", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#81B6CB", face = "#F7E5CB", skin = "#F6E5CB" }
 stats = { kick = 198, control = 185, technique = 196, pressure = 196, physical = 201, intelligence = 161, agility = 267, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 13,
-  "VR.Technique.Power_Spike" = 26,
-  "VR.Technique.Twist_N_Clout" = 31,
-  "VR.Technique.Bounce_Handler" = 41,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 13
+"VR.Technique.Power_Spike" = 26
+"VR.Technique.Twist_N_Clout" = 31
+"VR.Technique.Bounce_Handler" = 41
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

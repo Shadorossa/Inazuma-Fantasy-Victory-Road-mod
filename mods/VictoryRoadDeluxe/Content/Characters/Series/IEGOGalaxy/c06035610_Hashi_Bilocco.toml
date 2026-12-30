@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hashi_Bilocco"
 tags = ["wall", "brain"]
-
-[edit.model]
 colours = { hair = "#9CB2B0", face = "#9CB2B0", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 217, control = 224, technique = 220, pressure = 215, physical = 234, intelligence = 236, agility = 212, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Trap" = 9,
-  "VR.Technique.Power_Shield" = 13,
-  "VR.Technique.Flame_Breath" = 38,
-  "VR.Technique.Volcanic_Rock" = 40,
-}
+[techniques]
+"VR.Technique.Shot_Trap" = 9
+"VR.Technique.Power_Shield" = 13
+"VR.Technique.Flame_Breath" = 38
+"VR.Technique.Volcanic_Rock" = 40
 
-[edit.passive]
-name = {
-  en = "Fire Guardian",
-  es = "Guardián del fuego",
-  fr = "Gardien du feu",
-  de = "Wächter des Feuers",
-  it = "Guardiano del fuoco",
-  pt = "Guardião do fogo",
-  ja = "炎の守護者",
-  zh_hans = "火之守护者",
-  zh_hant = "火之守護者",
-}
+[passive]
+name = "Fire_Guardian"
 effects = { catch_power = "+4%", per = "fire" }

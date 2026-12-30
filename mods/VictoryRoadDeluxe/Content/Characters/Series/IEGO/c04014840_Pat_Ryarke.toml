@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pat_Ryarke"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#6C7F79", face = "#FFE1B1", iris = "#3D4B52", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#6C7F79", face = "#FFE1B1", iris = "", zones = { hair = "c04014840_hair.png" } }
 stats = { kick = 201, control = 203, technique = 236, pressure = 188, physical = 271, intelligence = 186, agility = 182, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whip_Crack" = 7,
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Ultrasonic" = 16,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Whip_Crack" = 7
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Ultrasonic" = 16
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Forest Reflexes",
-  es = "Reflejos de Bosque",
-  fr = "Réflexes de Forêt",
-  de = "Wald-Reflexe",
-  it = "Riflessi di Foresta",
-  pt = "Reflexos de Floresta",
-  ja = "林の反射神経",
-  zh_hans = "林之反射",
-  zh_hant = "林之反射",
-}
+[passive]
+name = "Forest_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

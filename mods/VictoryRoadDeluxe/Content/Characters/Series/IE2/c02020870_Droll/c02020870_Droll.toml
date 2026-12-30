@@ -1,0 +1,26 @@
+type = "VRFW.Character"
+
+tags = ["divine", "cosmic"]
+colours = { hair = "#224443", face = "#C9966B", skin = "#C9956B" }
+stats = { kick = 235, control = 251, technique = 274, pressure = 204, physical = 182, intelligence = 250, agility = 182, stamina = 161 }
+
+[techniques]
+"VR.Technique.Water_Veil" = 1
+"VR.Technique.Land_Of_Ice" = 25
+"VR.Technique.Heavens_Time" = 65
+"VR.Technique.Cosmic_Blast" = 70
+
+[passive]
+name = {
+  en = "Frozen Celestial Hour",
+  es = "Hora celestial helada",
+  fr = "Heure céleste glacée",
+  de = "Gefrorene Himmelsstunde",
+  it = "Ora celeste gelata",
+  pt = "Hora celestial gelada",
+  ja = "凍てつく天空の刻",
+  zh_hans = "冰封天时",
+  zh_hant = "冰封天時",
+}
+element = "wind"
+effects = { technique_power = "+10%", if = { technique = ["VR.Technique.Heavens_Time", "VR.Technique.Land_Of_Ice"] } }

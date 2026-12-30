@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tem_Akirrol"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#6581A6", face = "#B7DCE5", iris = "#9F3575", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#6581A6", face = "#B7DCE5", iris = "#9F3575" }
 stats = { kick = 228, control = 223, technique = 189, pressure = 209, physical = 239, intelligence = 227, agility = 225, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Anchors_Aweigh" = 1,
-  "VR.Technique.Crystal_Barrier" = 30,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Penguin_The_Hand" = 61,
-}
+[techniques]
+"VR.Technique.Anchors_Aweigh" = 1
+"VR.Technique.Crystal_Barrier" = 30
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Penguin_The_Hand" = 61
 
-[edit.passive]
-name = {
-  en = "Wind Guardian",
-  es = "Guardián del viento",
-  fr = "Gardien du vent",
-  de = "Wächter des Windes",
-  it = "Guardiano del vento",
-  pt = "Guardião do vento",
-  ja = "風の守護者",
-  zh_hans = "风之守护者",
-  zh_hant = "風之守護者",
-}
+[passive]
+name = "Wind_Guardian"
 effects = { catch_power = "+4%", per = "wind" }

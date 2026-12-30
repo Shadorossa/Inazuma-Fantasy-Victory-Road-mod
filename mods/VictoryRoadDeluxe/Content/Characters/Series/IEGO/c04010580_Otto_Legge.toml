@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Otto_Legge"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#A61E2E", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#A61E2E", face = "#C9956B", iris = "#000000" }
 stats = { kick = 182, control = 211, technique = 189, pressure = 204, physical = 224, intelligence = 193, agility = 224, stamina = 248 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.Dust_Devil" = 12,
-  "VR.Technique.Fingers_Of_Gaia" = 32,
-  "VR.Technique.Volcano_Head" = 40,
-}
+[techniques]
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.Dust_Devil" = 12
+"VR.Technique.Fingers_Of_Gaia" = 32
+"VR.Technique.Volcano_Head" = 40
 
-[edit.passive]
-name = {
-  en = "Fire Reflexes",
-  es = "Reflejos de Fuego",
-  fr = "Réflexes de Feu",
-  de = "Feuer-Reflexe",
-  it = "Riflessi di Fuoco",
-  pt = "Reflexos de Fogo",
-  ja = "火の反射神経",
-  zh_hans = "火之反射",
-  zh_hant = "火之反射",
-}
+[passive]
+name = "Fire_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

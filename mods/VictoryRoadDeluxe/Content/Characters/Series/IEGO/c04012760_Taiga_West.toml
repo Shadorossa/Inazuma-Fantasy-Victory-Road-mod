@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Taiga_West"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#D7E0E5", face = "#FFE1B1", iris = "#D9C737", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#D7E0E5", face = "#FFE1B1", iris = "#D9C737", zones = { hair = "c04012760_hair.png" } }
 stats = { kick = 112, control = 205, technique = 247, pressure = 263, physical = 197, intelligence = 239, agility = 261, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 9,
-  "VR.Technique.Song_Of_The_Three_Kingdoms" = 30,
-  "VR.Technique.Negative_Feedback" = 52,
-  "VR.Technique.God_Hand_V" = 62,
-}
+[techniques]
+"VR.Technique.God_Hand" = 9
+"VR.Technique.Song_Of_The_Three_Kingdoms" = 30
+"VR.Technique.Negative_Feedback" = 52
+"VR.Technique.God_Hand_V" = 62
 
-[edit.passive]
-name = {
-  en = "Mountain Reflexes",
-  es = "Reflejos de Montaña",
-  fr = "Réflexes de Montagne",
-  de = "Berg-Reflexe",
-  it = "Riflessi di Montagna",
-  pt = "Reflexos de Montanha",
-  ja = "山の反射神経",
-  zh_hans = "山之反射",
-  zh_hant = "山之反射",
-}
+[passive]
+name = "Mountain_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

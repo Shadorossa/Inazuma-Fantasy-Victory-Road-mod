@@ -146,12 +146,7 @@ do
     elseif op == O.CLOSE then
       funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, a)
     elseif op == O.WAIT_GONE then
-      local n = 0
-      while n < b and funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, a) do
-        n = n + 1
-        coroutine.yield()
-      end
-      return n < b
+      return (VRFW.menu.wait_closed(a, b))
     elseif op == O.WAIT_SETTLED then
       wait(function() return funcLuaMenuCommand(VRFW.commands.MENUS_SETTLED) ~= false end, a)
       wait(function() return not funcLuaCommand(VRFW.commands.FADE_BUSY) end, a)

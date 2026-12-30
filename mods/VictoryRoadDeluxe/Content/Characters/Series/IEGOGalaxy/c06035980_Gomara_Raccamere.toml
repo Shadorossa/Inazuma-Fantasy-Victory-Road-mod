@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gomara_Raccamere"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#343537", face = "#9EA1A8", iris = "", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "#343537", face = "#9EA1A8", iris = "#EBE489" }
 stats = { kick = 284, control = 211, technique = 282, pressure = 181, physical = 150, intelligence = 171, agility = 231, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dinosaur_Roar" = 22,
-  "VR.Technique.Tiger_Drive" = 35,
-  "VR.Technique.Bindweed" = 38,
-  "VR.Technique.Entropic_Arrows" = 50,
-}
+[techniques]
+"VR.Technique.Dinosaur_Roar" = 22
+"VR.Technique.Tiger_Drive" = 35
+"VR.Technique.Bindweed" = 38
+"VR.Technique.Entropic_Arrows" = 50
 
-[edit.passive]
-name = {
-  en = "Lethal Counter",
-  es = "Contragolpe letal",
-  fr = "Contre mortel",
-  de = "Tödlicher Konter",
-  it = "Contropiede letale",
-  pt = "Contra-ataque letal",
-  ja = "必殺カウンター",
-  zh_hans = "致命反击",
-  zh_hant = "致命反擊",
-}
+[passive]
+name = "Lethal_Counter"
 effects = { shot_power = "+5%", if = { score = "losing" } }

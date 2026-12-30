@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Vin_Spinner"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#779346", face = "#E7B06F", iris = "#000000", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#779346", face = "#E7B06F", iris = "#000000", zones = { hair = "c01009480_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 184, technique = 151, pressure = 250, physical = 201, intelligence = 232, agility = 165, stamina = 234 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rolling_Kick" = 11,
-  "VR.Technique.Quick_Draw" = 13,
-  "VR.Technique.Spinning_Shot" = 17,
-  "VR.Technique.Spider_Web" = 28,
-}
+[techniques]
+"VR.Technique.Rolling_Kick" = 11
+"VR.Technique.Quick_Draw" = 13
+"VR.Technique.Spinning_Shot" = 17
+"VR.Technique.Spider_Web" = 28
 
-[edit.passive]
+[passive]
 name = {
   en = "Tenacious Shield",
   es = "Escudo tenaz",

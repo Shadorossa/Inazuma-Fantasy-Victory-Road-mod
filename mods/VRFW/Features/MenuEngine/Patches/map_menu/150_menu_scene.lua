@@ -31,14 +31,14 @@ do
   local CLOSE = 1498082772
   local TOWN_CHANGE = { [300255685] = true, [3958027430] = true }
   -- The menu parameter that opens the map menu on the area map of the walker's own map: the engine's setup of the town
-  -- layer reads it, deletes it and opens the area map of the walker's map (Ghidra v7.2.1: the setup FUN_1410e2f20 sets
+  -- layer reads it, deletes it and opens the area map of the walker's map (Ghidra v7.3.1: the setup FUN_1410df8d0 sets
   -- the shown map to the walker's, menu +0x1E8C = +0x1E60). Only its presence counts. Only the walker's own town holds
   -- that map: asked for another town, the engine keeps the walker's map as the shown one with an area that does not
-  -- list it, and its next L / R (the floor change FUN_1410dec50) reads a null floor entry (crash 2026-12-03 13:49,
+  -- list it, and its next L / R (the floor change FUN_1410db600) reads a null floor entry (crash 2026-12-03 13:49,
   -- nie+0x10DECD5 read of 0x18).
   local AREA_OPEN = 0x598348D8
   -- The menu parameters retail ChangeTownMap writes before it reopens the town layer: the town to show and its map
-  -- (the engine's setup of the town layer, v7.2.1 FUN_1410e2f20, reads and deletes the town one); and VRFW's own one
+  -- (the engine's setup of the town layer, v7.3.1 FUN_1410df8d0, reads and deletes the town one); and VRFW's own one
   -- that hands the walker's town (flat.home) to the menu a town change opens.
   local TOWN_SHOWN, TOWN_MAP = 0x6B19BCC4, 0x8C9ED420
   local HOME = "vrfw_travel_map_home"

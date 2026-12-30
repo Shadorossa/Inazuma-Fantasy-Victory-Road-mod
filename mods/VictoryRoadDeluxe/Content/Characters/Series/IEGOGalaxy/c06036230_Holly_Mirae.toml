@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Holly_Mirae"
 tags = ["striker", "cannon"]
-
-[edit.model]
 colours = { hair = "#8F4B36", face = "#F8C89A", iris = "#000000", skin = "#F8C79C" }
-
-[edit.param]
 stats = { kick = 302, control = 246, technique = 150, pressure = 123, physical = 232, intelligence = 128, agility = 154, stamina = 139 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sidewinder" = 15,
-  "VR.Technique.Butterfly_Trance" = 28,
-  "VR.Technique.Unicorn_Boost" = 30,
-  "VR.Technique.Stealth_Step" = 38,
-}
+[techniques]
+"VR.Technique.Sidewinder" = 15
+"VR.Technique.Butterfly_Trance" = 28
+"VR.Technique.Unicorn_Boost" = 30
+"VR.Technique.Stealth_Step" = 38
 
-[edit.passive]
-name = {
-  en = "Mountain Strike",
-  es = "Remate de la montaña",
-  fr = "Frappe de la montagne",
-  de = "Bergschuss",
-  it = "Tiro della montagna",
-  pt = "Chute da montanha",
-  ja = "山のシュート",
-  zh_hans = "山之射门",
-  zh_hant = "山之射門",
-}
+[passive]
+name = "Mountain_Strike"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

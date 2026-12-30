@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Smeba_Myko"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#FBF7EC", face = "#FBF7EC", iris = "#90D8CA", skin = "#FBF6EC" }
-
-[edit.param]
+colours = { hair = "#FBF7EC", face = "#FBF7EC", iris = "#90D8CA", skin = "#FBF6EC", zones = { face = "c06036180_face.png" } }
 stats = { kick = 230, control = 215, technique = 254, pressure = 247, physical = 200, intelligence = 220, agility = 213, stamina = 170 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mermaid_Smash" = 19,
-  "VR.Technique.Ribbon_Shower" = 31,
-  "VR.Technique.Stealth_Step" = 38,
-  "VR.Technique.Heavenly_Drive" = 49,
-}
+[techniques]
+"VR.Technique.Mermaid_Smash" = 19
+"VR.Technique.Ribbon_Shower" = 31
+"VR.Technique.Stealth_Step" = 38
+"VR.Technique.Heavenly_Drive" = 49
 
-[edit.passive]
-name = {
-  en = "Shared Lungs",
-  es = "Pulmones compartidos",
-  fr = "Poumons partagés",
-  de = "Gemeinsamer Atem",
-  it = "Polmoni condivisi",
-  pt = "Pulmões compartilhados",
-  ja = "分かち合う肺",
-  zh_hans = "共享肺活量",
-  zh_hant = "共享肺活量",
-}
+[passive]
+name = "Shared_Lungs"
 effects = { stamina = "+5%", to = "team" }

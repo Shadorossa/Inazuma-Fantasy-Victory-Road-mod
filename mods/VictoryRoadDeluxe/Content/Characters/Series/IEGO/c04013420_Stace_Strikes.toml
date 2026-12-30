@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stace_Strikes"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#A5CB97", face = "#F8C89A", iris = "#379AA7", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#A5CB97", face = "#F8C89A", iris = "#379AA7" }
 growth_pattern = "specialist"
 stats = { kick = 144, control = 238, technique = 278, pressure = 176, physical = 178, intelligence = 176, agility = 204, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heel_Kick" = 3,
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Log_Roll" = 23,
-  "VR.Technique.Jungle_Jam" = 45,
-}
+[techniques]
+"VR.Technique.Heel_Kick" = 3
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Log_Roll" = 23
+"VR.Technique.Jungle_Jam" = 45
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

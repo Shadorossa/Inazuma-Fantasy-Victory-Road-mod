@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Beat_Baxter"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#43352C", face = "#BB8652", iris = "", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#43352C", face = "#BB8652" }
 growth_pattern = "specialist"
 stats = { kick = 213, control = 178, technique = 174, pressure = 228, physical = 231, intelligence = 213, agility = 196, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 6,
-  "VR.Technique.Thiefs_Eye" = 12,
-  "VR.Technique.Runaway_Train" = 26,
-  "VR.Technique.Great_Blaster" = 57,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 6
+"VR.Technique.Thiefs_Eye" = 12
+"VR.Technique.Runaway_Train" = 26
+"VR.Technique.Great_Blaster" = 57
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Par_Scal"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#DFDCB1", face = "#E5A464", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#DFDCB1", face = "#E5A464", skin = "#E4A363" }
 stats = { kick = 223, control = 180, technique = 151, pressure = 298, physical = 230, intelligence = 221, agility = 166, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 1,
-  "VR.Technique.Close_Counter" = 52,
-  "VR.Technique.Gyro_Blocker" = 52,
-  "VR.Technique.God_Hand_X" = 52,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 1
+"VR.Technique.Close_Counter" = 52
+"VR.Technique.Gyro_Blocker" = 52
+"VR.Technique.God_Hand_X" = 52
 
-[edit.passive]
-name = {
-  en = "Zero Gravity",
-  es = "Gravedad cero",
-  fr = "Gravité zéro",
-  de = "Schwerelosigkeit",
-  it = "Gravità zero",
-  pt = "Gravidade zero",
-  ja = "無重力",
-  zh_hans = "零重力",
-  zh_hant = "零重力",
-}
+[passive]
+name = "Zero_Gravity"
 effects = { catch_power = "+5%", per = "prodigy_grammar" }

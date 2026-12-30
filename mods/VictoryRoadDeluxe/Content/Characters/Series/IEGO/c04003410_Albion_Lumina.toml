@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Albion_Lumina"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#6BA295", face = "#F7E6CC", iris = "#E6DB4E", skin = "#F7E6CC" }
-
-[edit.param]
+colours = { hair = "", face = "#F7E6CC", iris = "#E6DB4E" }
 stats = { kick = 219, control = 227, technique = 169, pressure = 254, physical = 219, intelligence = 267, agility = 255, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Snakebite" = 1,
-  "VR.Technique.Celestial_Zone" = 38,
-  "VR.Technique.Crystal_Barrier" = 48,
-  "VR.Technique.Negative_Feedback" = 51,
-}
+[techniques]
+"VR.Technique.Snakebite" = 1
+"VR.Technique.Celestial_Zone" = 38
+"VR.Technique.Crystal_Barrier" = 48
+"VR.Technique.Negative_Feedback" = 51
 
-[edit.passive]
-name = {
-  en = "Five More Minutes",
-  es = "Cinco minutos más",
-  fr = "Cinq minutes de plus",
-  de = "Noch fünf Minuten",
-  it = "Altri cinque minuti",
-  pt = "Mais cinco minutos",
-  ja = "あと5分",
-  zh_hans = "再来五分钟",
-  zh_hant = "再來五分鐘",
-}
+[passive]
+name = "Five_More_Minutes"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

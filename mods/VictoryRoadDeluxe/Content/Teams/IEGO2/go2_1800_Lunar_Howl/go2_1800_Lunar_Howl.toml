@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "lunar_howl"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Lycanthrope_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s76g001_0106.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Lycanthrope_Stadium", image = "ev_chronicle_img/ev_ch_s76g001_0106.g4tx", image_name = "ev_ch_s76g001_0106", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Lycanthrope_Stadium",
+      image = "ev_chronicle_img/ev_ch_s76g001_0106.g4tx",
+      image_name = "ev_ch_s76g001_0106",
+    },
+  },
+]
 same_as = ["VR.Team.Lunar_Howl"]
-description = 0
 formation = 0xEDCDD7BE
-kit = "go2_1800_kit"
+kit = "VR.Kit.Lunar_Howl"
 emblem = "VR.Crest.Lunar_Howl"
-tactics = ["VR.Technique.Waxing_Moon", "VR.Technique.Roar_Of_Resolve", "VR.Technique.Ghost_Lock"]
-skills = []
+tactics = [
+  "VR.Technique.Waxing_Moon",
+  "VR.Technique.Roar_Of_Resolve",
+  "VR.Technique.Ghost_Lock",
+]
 stadium = "VR.Stadium.Lycanthrope_Stadium"
 captain = "VR.Character.Wolfram_Vulpeen@GO2"
 members = [

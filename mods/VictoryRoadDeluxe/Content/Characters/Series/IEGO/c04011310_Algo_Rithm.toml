@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Algo_Rithm"
 tags = ["brain", "beast"]
-
-[edit.model]
-colours = { hair = "#565452", face = "#565452", iris = "", skin = "#AC8C75" }
-
-[edit.param]
+colours = { hair = "", face = "#565452", skin = "#AC8C75" }
 stats = { kick = 216, control = 247, technique = 223, pressure = 223, physical = 169, intelligence = 215, agility = 166, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Snowstorm_Leopard" = 8,
-  "VR.Technique.Defence_Equation" = 22,
-  "VR.Technique.Big_Ball_Trick" = 48,
-  "VR.Technique.Optimal_Trajectory" = 49,
-}
+[techniques]
+"VR.Technique.Snowstorm_Leopard" = 8
+"VR.Technique.Defence_Equation" = 22
+"VR.Technique.Big_Ball_Trick" = 48
+"VR.Technique.Optimal_Trajectory" = 49
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

@@ -44,6 +44,11 @@ extra_build_first = 1000
 # the move slots a card equips and a match unit installs (CMND_CHARA_EQUIPPED_SKILL slots 0-5): the engine's, not a
 # setting to change; a VRFW.CardLoadout declaring more moves is left out (docs/framework/card-loadout.md).
 equipped_moves = 6
+# the character cards the game holds and how many of them the bank leaves free for story players, guests and rewards: the
+# bank takes the rest. These are the game's own values; the raised ones (32256 cards, a bank of 31356 players) wait for
+# their test in the game (docs/framework/capacity.md §5).
+characters = 6000
+bank_reserve = 900
 
 # ---------------------------------------------------------------- formation pitch
 [config.formation_pitch]
@@ -102,6 +107,15 @@ mods_tab_title = "help_mods_tab"
 # untouched, so help_tabs.lua fills them
 mods_only_tabs = 9
 
+# ---------------------------------------------------------------- chest rewards told in the team menu
+# «Plantilla de equipo» pays the opened chests of every chain board that a migration made due again, and lists what the
+# player received (docs/framework/chain-board.md «Rewards of an opened chest that changed»).
+[config.chest_rewards]
+# the VRFW slot store key a migration sets to 1; the menu sets it back to 0 once nothing waits
+key = "chests_due"
+# how many rewards one window names; the others come in the next windows
+names_per_window = 8
+
 # ---------------------------------------------------------------- dev
 [config.dev]
 hot_reload = false
@@ -110,13 +124,20 @@ poll_ms = 1000
 
 # ---------------------------------------------------------------- debug
 [config.debug]
-# TEMPORARY (owner 2026-12-07): on for the beta testers to trace the Great Blaster first-shot aura
-# (docs/internal/types/effect.md «Draw trace»); set back to false once the cause is found
-shot_aura_trace = true
+# every probe and trace below costs time in a match or a menu: off in the player's build, on only while one is measured
+# (owner 2026-12-26)
+# the draw trace of a shot's aura (docs/internal/types/effect.md «Draw trace»)
+shot_aura_trace = false
 reveal_all = false
 all_chains = false
 # the player's own simulated matches always end in a win (VRFW.competition.simulate): Career, Battle Bay tournament and league
 win_simulated = false
+# every entry of a mode whose story plays at its entrance (menu scene `entry_story`) starts that story again and
+# forgets where the walker stood; off: the save slot keeps the progress
+restart_story = false
+# the bank fill (docs/framework/capacity.md §5): the save slot whose bank fills up with copies when its Player Bank opens;
+# 0 = none. Only for a slot copied for the test: the players stay in it
+bank_fill_slot = 0
 capture_pause_probe = false
 # the match unit probe's log lines (docs/framework/match-unit-probe.md): install lines and live unit dumps
 unit_probe = false
@@ -127,37 +148,39 @@ unit_probe = false
 # the kick event probe (docs/framework/debug-flags.md): log only, Net.KickEventSend hooked: every online kick event 0x103
 # this PC sends; off: nothing hooked
 kick_event_probe = false
+# in a match with sides chosen on one PC, log who reads the pad outside the player controllers
+# (docs/framework/debug-flags.md section 4)
+local_versus_probe = false
 kit_dirt_probe = false
 kit_dirt_probe_delay_s = 40
 kit_dirt_probe_seconds = 30
 kit_dirt_probe_draw_lines = 3000
 command_hooks = false
 # the menu flow trace (VRFW.menu_flow, docs/framework/debug-flags.md): one `VRFW menu_flow` line per layer group change,
-# Back and FinalizeMenu of the equipment screens and per suspend / resume / open of the lineup screen; on until the
-# owner's «Equipamiento» blank after Back (2026-11-30) is understood
-menu_flow = true
+# Back and FinalizeMenu of the equipment screens and per suspend / resume / open of the lineup screen
+menu_flow = false
 # the Player Bank open probe (docs/framework/debug-flags.md): the first Player Bank of the session logs each list rebuild
-# with its caller and the card level fills before it; on until the bank's repeated card fills (2026-12-03) are traced
-bank_open_probe = true
+# with its caller and the card level fills before it
+bank_open_probe = false
 # the Player Bank name search probe (docs/framework/debug-flags.md): one line per entry into the bank's name search, focus
-# on its search field and decide on it, with the keys held, the pointer state and the caller; on until A opening the
-# name search with a pad (owner 2026-12-09) is traced
-bank_search_probe = true
+# on its search field and decide on it, with the keys held, the pointer state and the caller
+bank_search_probe = false
+# the menu pointer probe (docs/framework/debug-flags.md): while «Habilidades» is open, one line each time what keeps the
+# mouse off, or the layer under the pointer, changes; off: one read of this switch per opening
+pointer_probe = false
 # the game Lua collector probe (docs/framework/debug-flags.md): log only, Lua.GcStep hooked; one `gc probe: menu` line
 # per script object whose collector lua_patch stopped (the collector's cost after the restart until its pause) and one
-# `gc probe: scene` line per scene (time in lua_close); on until the scene change collector cost (study 1.4,
-# 2026-12-11) is measured; off: nothing hooked
-gc_probe = true
+# `gc probe: scene` line per scene (time in lua_close); off: nothing hooked
+gc_probe = false
 # the game Lua cost (docs/framework/diagnostics.md «Game Lua cost»): log only, Lua.GetGlobal and Lua.GcStep hooked;
 # one `lua cost:` line each 10 s with the game VMs' time (menu, match, map), their commands, collector and busiest
-# functions, one `lua cost span:` line per menu close and scene built; on until the owner's session measures whether a
-# retail script is worth porting to Rust (2026-12-11); off: one flag read per Lua call and command, nothing hooked
-lua_cost = true
+# functions, one `lua cost span:` line per menu close and scene built; off: one flag read per Lua call and command,
+# nothing hooked
+lua_cost = false
 # the draw hook probe (docs/framework/debug-flags.md): log only, no extra hook; the framework's own draw detours
-# (Render.SetTexture, SetResource, ClearResource, TargetPush, TargetSet, where a theme's tint or the upscaler hooked
-# them) count their calls and time their own work on one call in 64; one `draw hook probe:` line each 10 s; on until
-# their cost (study 1.11, 2026-12-11) is measured; off: one flag read per call
-draw_hook_probe = true
+# (Render.SetTexture, SetResource, ClearResource, where a theme's tint hooked them) count their calls and time their
+# own work on one call in 64; one `draw hook probe:` line each 10 s; off: one flag read per call
+draw_hook_probe = false
 # the command caller census (docs/framework/debug-flags.md): every menu script counts its commands by command and
 # calling Lua line and logs the most counted in one `command census:` line per window; off by default (owner
 # 2026-12-11: its count and stack traces cost every menu command); set it to true to measure a menu's commands
@@ -173,10 +196,13 @@ command_callers_sample = 64
 # `command_hooks` line in the session (a per-frame call loop; docs/internal/lua-hosts.md). Above the retail player
 # plate's own ~75 a frame (2026-11-29 census: its PostStep's 0x25E47B45 and IS_OPEN_LAYER)
 command_callers_frame_budget = 100
+# the compare mode of the Rust passive engine (docs/internal/passive-engine.md): the Lua passive engine hands it its player
+# list, verdicts and counters and the log names each difference; off, the Rust engine reads nothing
+passive_engine_compare = false
 # the input news probe (docs/framework/debug-flags.md): what made the menus' input news (controller action bits, pointer,
 # learned keys, pad; in each menu script the menu presence / input switch / deaf looks), one summed line per 10 s / 600
-# news; on until the cause of news in almost every frame (owner census 2026-12-09) is found
-input_news_probe = true
+# news
+input_news_probe = false
 free_gacha = false
 # how many of the cost item the free gacha keeps (the bag's room for the item caps it)
 free_gacha_stock = 999
@@ -264,66 +290,127 @@ self_test = false
 # ---------------------------------------------------------------- platform
 [config.platform]
 # the environment variable Steam sets to 1 for a game started on a Steam Deck (SteamOS; Proton passes it on): read once
-# at the start (an option row's or [[VRFW.OptionExtend]] value's `steam_deck_default`, the upscaler)
+# at the start (an option row's or [[VRFW.OptionExtend]] value's `steam_deck_default`)
 steam_deck_env = "SteamDeck"
 
-# ---------------------------------------------------------------- upscaler
-[config.upscaler]
-# the upscaler in the AA slot (docs/framework/upscaler.md «Settings»): on while the game's «Antialiasing» row holds one
-# of the values below (added to the row by the [[VRFW.OptionExtend]] of this file), with the render scale of the
-# quality row and the sharpness of the sharpness row, both right below «Antialiasing» in the graphics tab. All three
-# apply live: the value and the quality at the next graphics apply (the scene's surfaces are resized through the
-# game's own resize), the sharpness from the next frame. Off, and while an orthographic camera draws the scene (the
-# map screens): the game renders as it does without VRFW.
-# what the AA slot runs before the backend (with no backend, what the frame shows): "retail" = the game's own TAA on
-# the jittered frame; the Phase B checks: "copy" = the jittered colour unchanged (a sub-pixel shake), "velocity" = the
-# motion vectors as colour (red = horizontal, green = vertical)
-aa_slot = "retail"
-# the factor from motion (UV units per frame) to colour in the "velocity" view
-velocity_view_scale = 100.0
-# the sharpness row: the sharpening after the upscale, 0 (none: no sharpening pass) to 1 (sharpest)
-sharpness_row = "mod_options.upscaler_sharpening"
+# ---------------------------------------------------------------- sharpening
+[config.sharpening]
+# the sharpening after the game's own TAA / FXAA pass (docs/framework/sharpening.md): the option row with its sharpness,
+# 0 (no sharpening pass) to 1 (sharpest); a change applies from the next frame
+row = "mod_options.sharpening"
 
-# the game's own antialiasing while no upscaler runs (docs/framework/upscaler.md «The game's TAA»): `sharpen` = RCAS
-# with the sharpness row's value after the game's TAA / FXAA pass (0: none), from the next frame, no restart.
-[config.upscaler.retail_taa]
-sharpen = true
+# ---------------------------------------------------------------- several people on one PC
+[config.local_multiplayer]
+# docs/framework/local-multiplayer.md. The rule of sides (rules.<name> below) until a menu names another
+default_rule = "versus"
+# the match modes (match_modes.toml) the choice of sides is used in: the matches started from the menus, Estadio BB's
+match_modes = ["free", "free_small"]
+# the input commands a person without the game's control has: asks for the control (defence), changes player, sprints
+take_control = ["CMD_DEFENSE_ACTION_01", "CMD_DEFENSE_ACTION_02", "CMD_DEFENSE_ACTION_HOLD_01"]
+change_player = ["CMD_CHANGE_CTRL_CHARA_L", "CMD_CHANGE_CTRL_CHARA_R"]
+sprint = ["CMD_DASH"]
+# the command whose button, held, opens a person's techniques and transformations in the own panel; the match resource
+# of the panel's bar (no bar without a loaded mod that has it)
+open_techniques = ["CMD_CHANGE_EXEC_CHARA_CMD_MODE"]
+stamina = "VRFW.stamina"
+# the stick moves the player past this push (0..1); the run order aims this far ahead (m) and lasts this long unless
+# it is refreshed, which happens each frame (ms)
+stick_min = 0.25
+lead_m = 6.0
+order_ms = 120
+# a request for the control counts for this long (ms)
+ask_ms = 1000
+# up to this many people in a team receive its passes in turn; more receive them by distance (the person whose player is
+# nearest to the receiver)
+turn_people = 3
+# the match states (soccer states) that show the people's labels over their players
+label_states = ["InPlay", "Restart", "OutOfPlay"]
+# the side picker reads each device for this long after its last question (ms)
+picker_ms = 500
 
-# the «Antialiasing» values that turn the upscaler on (keys of the [[VRFW.OptionExtend]] values) and the backends each
-# tries in order, the first the device and the build offer runs ("dlss": built in and an NVIDIA GPU with DLSS;
-# "fsr3": built in and feature level 11_1); none of them: the upscaler stays off, with a notice in «Problemas». Each
-# value names only its own backend: a player who picks DLSS never gets FSR 3.1 in its place. A value the build leaves
-# out of the row cannot be picked and says nothing; with neither in the row the upscaler is off.
-[config.upscaler.antialiasing]
-values = [{ key = "mod_options.upscaler_fsr3", try = ["fsr3"] }, { key = "mod_options.upscaler_dlss", try = ["dlss"] }]
+# The rules of sides: max = the most devices in your team and in the rival (0 = no rival column, the AI plays it).
+# Each rule keeps a choice of its own
+[config.local_multiplayer.rules.versus]
+max = [7, 7]
 
-# the quality row: the scene's render size against the display size, above 0 and at most 1 (FSR / DLSS presets:
-# Quality 1 / 1.5, Balanced 1 / 1.7, Performance 1 / 2)
-[config.upscaler.quality]
-row = "mod_options.upscaler_quality"
-values = [
-    { value = 1, render_scale = 0.667 },
-    { value = 2, render_scale = 0.588 },
-    { value = 3, render_scale = 0.5 },
-]
+# everybody in your team, one device per player of the eleven
+[config.local_multiplayer.rules.coop]
+max = [11, 0]
 
-[config.upscaler.dlss]
-# NVIDIA DLSS through NGX (docs/framework/upscaler.md «DLSS»): offered only on an NVIDIA GPU whose NGX reports DLSS
-# Super Resolution; everyone else gets FSR 3.1.
-# the application's project id NGX asks for (NVSDK_NGX_D3D11_Init_with_ProjectID: GUID-like, chosen by the
-# application; VRFW's own, never change it)
-project_id = "78c2e4f6-468a-4784-8a86-a84af3c383c9"
-# the engine version NGX is told (engine type CUSTOM)
-engine_version = "1.0"
-# where the package's nvngx_dlss.dll lies, relative to the framework's folder (tools/VRFW/pack.toml [[native_file]])
-runtime_folder = "Framework/Upscaler/DLSS"
-runtime_file = "nvngx_dlss.dll"
-# NGX's own log and cache folder, below the loader data folder (%LOCALAPPDATA%\VRFW)
-data_folder = "ngx"
-# the NVIDIA attribution the RTX SDKs licence (§7.1(b)) asks on the start screen, in the about box and in the credits:
-# text keys attribution.nvidia_dlss.uses / .marks (crates/vrfw/apps/assets/text); the logo is the picture NVIDIA
-# supplies and approves (§7.2(c)), relative to the framework's folder; empty = no logo yet (the slot stays empty)
-attribution_logo = ""
+[config.local_people]
+# The people of a local multiplayer match (docs/framework/local-multiplayer.md «The labels»): the colour (0xRRGGBB) of
+# J1, J2, ... in their order, on the side screen and over the players in the match
+colours = [0x4DA3FF, 0xFF5A5A, 0x4FD17A, 0xFFD23F, 0xFF9F45, 0xB98AFF, 0x3FD9D9, 0xFF7AC6, 0xB4E04A, 0x9AA8FF, 0xE0A878, 0x6CC4A4, 0xD8DCE4, 0xE07C9C]
+# the badge over a player's head, screen units: badge_size across, its tip `lift` over the head. A player whose face
+# bubble (radius face_radius) is on screen there has it over the bubble, face_gap from it
+badge_size = 64.0
+lift = 6.0
+face_radius = 56.0
+face_gap = 2.0
+
+[config.local_panels]
+# The panel of each person of a local multiplayer match (docs/framework/local-multiplayer.md «The panels»), design px:
+# width and height of a closed panel, margin_* = its distance from its bottom corner, border = its edge in the person's
+# colour, pad = the room round what it holds
+width = 640.0
+height = 180.0
+margin_x = 24.0
+margin_y = 24.0
+border = 3.0
+pad = 16.0
+# the face's disc, the ring round it and the person's badge on its outer corner, px across
+portrait = 132.0
+ring = 6.0
+badge = 64.0
+# the heights over the panel's bottom edge of the name, the stamina bar (stamina_h tall) and the line of the hold button
+name_y = 134.0
+stamina_y = 92.0
+stamina_h = 14.0
+hint_y = 48.0
+# the lists over an open panel: their title, a row and the gap between two, the gap between the two lists; in a row the
+# room of the button and of the tension cost, and the bar of the cooldown
+title_h = 34.0
+row_h = 44.0
+row_gap = 6.0
+column_gap = 16.0
+glyph_w = 48.0
+cost_w = 44.0
+cooldown_h = 4.0
+# a page dot and the step from one to the next
+dot = 10.0
+dot_step = 18.0
+# the sizes of the texts; a text that does not fit shrinks to least_text of its size, then is cut. text_node_x = where
+# the save list item draws its text at scale 1
+name_text = 1.0
+hint_text = 0.72
+title_text = 0.66
+row_text = 0.72
+least_text = 0.7
+text_node_x = 226.0
+# colours (0xRRGGBB): the plate and its opacity, what lies in it (rows, empty bars), the bars, a text and a greyed one
+back_colour = 0x0D1626
+back_alpha = 0.92
+slot_colour = 0x24344F
+stamina_colour = 0x4FD17A
+cooldown_colour = 0xFFD23F
+text_colour = 0xFFFFFF
+grey_colour = 0x7C899C
+# the draw priority of a panel's back; its other parts take the 8 after it (Menus/local_panels.toml)
+priority = 310
+# the game commands whose buttons a panel shows: the one held to open the lists, and those of a page's technique rows
+hold_command = "CMD_CHANGE_EXEC_CHARA_CMD_MODE"
+row_commands = ["CMD_SPECIAL_TACTICS_RUN_02", "CMD_SPECIAL_TACTICS_RUN_03"]
+# the names of those three buttons, in that order, when a pad and the keyboard both play: the game's own button pictures
+# follow the device touched last. They are the default buttons; the hold key keeps its picture
+pad_names = ["RB", "X", "Y"]
+key_names = ["<CMD_CHANGE_EXEC_CHARA_CMD_MODE>", "Q", "E"]
+# the glyph of an element (1 to elements) before a technique's name, in the game's text markup
+element_glyph = "[$gaiji_cmd_type%02d]"
+elements = 4
+# the game's own command buttons, which would lie on the right panel, go park_y px under the screen while a panel shows:
+# the layers of soccer_command_action_menu that hang from the screen (every other one hangs from the first)
+command_layers = ["soccer08_07_cmd_act_btn_cmd_base", "soccer08_13_tactics_director_icon", "soccer08_14_tactics_screen_guide", "soccer08_19_skill_open_guide", "soccer08_19b_aura_slot_guide"]
+park_y = 4000.0
 
 # ---------------------------------------------------------------- PC pacing
 [config.pc_pacing]
@@ -446,6 +533,116 @@ record_lists = [
   { file = "data/common/gamedata/data_file/data_file_config_", list = "m_MenuDataFileRequestPresentList", item_field = "id", count_field = "num" },
 ]
 
+# The item_config lists whose items carry a description (VRFW.item_text, mods/VRFW/Framework/Lib/item_text.lua).
+[config.item_text]
+lists = ["ITEM_SHOES_INFO", "ITEM_MISANGA_INFO", "ITEM_ACCESSORY_INFO", "ITEM_SPECIAL_INFO", "ITEM_CONSUME_INFO", "ITEM_FORMATION_INFO", "ITEM_SPECIAL_TACTICS_INFO", "ITEM_SUPER_TACTICS_INFO", "ITEM_SPECIAL_SKILL_INFO", "ITEM_FASHION_INFO", "ITEM_COSTUME_INFO", "ITEM_EMBLEM_INFO", "ITEM_NAME_PLATE_INFO", "ITEM_PERFORMANCE_INFO", "ITEM_CRAFT_OBJ_INFO", "ITEM_IMPORTANT_INFO"]
+
+# Every month of the advent calendar (docs/framework/mod-layout-v2.md section 9k). The scroll to a month
+# (Features/AdventCalendar/Scripts/advent_months.lua), in px of the 1920 x 1080 design a frame: scroll_share of what is
+# left, at least scroll_min and at most scroll_max, in calls of the game of scroll_step at most (less than half a row of
+# days, 260: with 200 a call loses rows); it ends scroll_near px from its place. The month panel (Patches/advent_calendar_menu/100_month_panel.lua) in screen px
+# of the same design, from the screen's left top corner, y down: panel = [left, top, width], gap = between its bars and
+# its cells. A year's bar is year_height tall, its chevron ([width, height]) in the round at its left end; year_text_x =
+# from its left end, mark_x = the middle of its tick, padlock or count, from its right end, count_room = the count's
+# room. An open year has `columns` cells ([width, height]) a row, cell_gap apart, cell_corner = their radius, edge = the
+# width of their frame [at the top and the sides, at the foot], ring = around the cell under the cursor, text_y = the
+# middle of the month's name, badge = the middle of its tick or gift, from the cell's left top corner. tick, gift and
+# padlock = [width, height]. footer = [left, top, width, height] of the L2 / R2 prompt, its keys and arrows from its
+# middle. text_node_x = where the save list item draws its text at scale 1. A colour is [r, g, b], 0 to 1.
+[config.advent_months]
+scroll_share = 0.22
+scroll_min = 24
+scroll_max = 700
+scroll_step = 100
+scroll_near = 1
+sound_move = "sy0005"
+panel = [1636, 110, 268]
+gap = 11
+year_height = 46
+chevron = [12, 16]
+year_text_x = 62
+mark_x = 38
+count_room = 64
+columns = 4
+cell = [64, 62]
+cell_gap = 4
+cell_corner = 14
+edge = [5, 11]
+ring = 4
+text_y = 28
+badge = [51, 51]
+text_node_x = 226
+text_scale = 0.68
+text_scale_year = 0.85
+text_scale_count = 0.68
+tick = [26, 19]
+gift = [25, 22]
+padlock = [26, 26]
+footer = [1066, 995, 316, 60]
+footer_key_x = 118
+footer_arrow_x = 66
+footer_arrow = [16, 22]
+footer_scale = 0.85
+frame_colour = [0.812, 0.682, 0.514]
+year_colour = [0.11, 0.11, 0.118]
+open_colour = [1.0, 0.424, 0.141]
+ring_colour = [0.0, 0.941, 0.863]
+text_colour = [1.0, 1.0, 1.0]
+future_text_colour = [0.51, 0.55, 0.65]
+count_colour = [0.816, 1.0, 0.0]
+arrow_colour = [0.816, 1.0, 0.0]
+
+# ---------------------------------------------------------------- daily board (docs/framework/daily-board.md)
+# The daily board screen (vrfw_daily_board_menu, Features/DailyBoard/Menus/daily_board). Screen px of a 1920 x 1080 screen,
+# y down; a box is [left, top, width, height]. priority_veil = what covers the whole
+# screen below, under the header and the footer (priority_chrome); tab_* and key_* = the two tabs and the keys that change them; clock = the time left, wallet = the player's currency; row = the
+# first mission, row_step apart, rows_shown in sight, the focused one focus_shift px longer; prize = the box of the prize;
+# card = the first offer, card_step apart; detail = the box of the focused offer's description. text_scale = the text
+# lines' size; text_node_x, text_box = where the save list item draws its text and how wide its text node is at scale 1;
+# char_w = a character's width at scale 1 while the game cannot measure; line_h = the step of a text's lines; least_scale
+# = how small a text that does not fit gets before it is cut. bought_alpha = the opacity of a bought offer's icon. A
+# colour is [r, g, b] (0 to 1): the points and their bars, a finished bar, the edge of the focused offer. clock_steps =
+# the frames between two looks at the clock. priority_strike = the line across a full price, over the texts. priority_* = the draw priorities, under the game's message window (its dim 875).
+[config.daily_board]
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_veil = 861
+priority_chrome = 863
+priority_panel = 862
+priority_row = 864
+priority_part = 866
+priority_mark = 868
+priority_text = 871
+priority_strike = 872
+tab_missions = [120, 90, 420, 58]
+tab_shop = [572, 90, 420, 58]
+key_left = [60, 90, 44, 58]
+key_right = [1024, 90, 44, 58]
+clock = [1090, 90, 440, 58]
+wallet = [1560, 90, 300, 58]
+row = [0, 190, 1080, 108]
+row_step = 118
+rows_shown = 6
+focus_shift = 24
+prize = [1230, 210, 610, 480]
+card = [60, 206, 435, 600]
+card_step = 455
+detail = [60, 834, 1800, 130]
+bought_alpha = 0.35
+points_colour = [0.35, 0.64, 1.0]
+done_colour = [0.2, 0.88, 0.29]
+card_focus_colour = [0.1, 0.86, 0.75]
+clock_steps = 60
+sound_move = "sy0000"
+sound_tab = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+
 # ---------------------------------------------------------------- recruit (menu Lua VRFW.recruit)
 [config.recruit]
 # the menus whose first step signs the player spirits a [VRFW.DropList.Spirits] ToBank rule noted (docs/framework/drops.md §5f),
@@ -491,6 +688,27 @@ bb_stadium_top_menu = ["vs01_00_p2_background_bb_stadium", "mainmenu90_35_cross_
 [config.direct_row.child_layers]
 bb_stadium_top_menu = ["mainmenu90_01_header", "vs01_47_bb_stadium_header_logo"]
 
+# The fourth tactic on two pages that hold three (docs/framework/fourth-tactic.md), as { three tactics, four tactics }.
+# The formation screens' tactics page: the x of the third and the fourth bar from the first one's (the fourth parked off
+# the screen, then in the first one's column). The opponents' list: the y of the formation and the kit blocks under the
+# tactics, one row lower with four.
+[config.tactic_page]
+third_x = [0.0, -92.0]
+fourth_x = [4000.0, 0.0]
+opponent_formation_y = [-85.0, -148.0]
+opponent_uniform_y = [-195.0, -258.0]
+
+[config.native_online]
+# The [config] groups of this mod that only say how this PC shows or logs things: a native online room does not compare
+# them (docs/framework/online.md §2). Every other group that differs is told to both players.
+local_groups = [
+  "debug", "dev", "diagnostics", "unit_probe", "platform", "sharpening",
+  "performance", "pc_pacing", "languages", "window_buttons", "pointer", "key_repeat",
+  "changelog", "credits_menu", "mods_screen", "discord_presence", "theme", "showroom",
+  "help_entry", "colour_picker", "page_dots", "list_panel", "level_picker", "pick_overlay",
+  "rank_badge", "guide", "go_ahead_guide", "card_skin_menu", "advent_months",
+]
+
 # ---------------------------------------------------------------- disabled rows (docs/framework/disabled-rows.md)
 [config.online_guard]
 # Kizuna's online city (kizuna_town_mainmenu ChangePlayModeOnline) asks «play with crossplay?» except on the platform
@@ -527,6 +745,18 @@ text_shade = 0.5
 # multiplies, it cannot take saturation away (the retail gray_out look of a refused item is a multiply too).
 card_tint = [0.34, 0.36, 0.40]
 
+[config.title_cards]
+# Where a mouse click falls on a mod's card on the main menu (Features/Title/title_card.toml), in screen px from the
+# card's centre at the title's scale of 0.7: half the card's body (310 x 96 card units), and its key square's centre
+# (358 across, right or left) and half side (48).
+half_w = 217.0
+half_h = 67.2
+key_x = 250.6
+key_half = 33.6
+# the small card's (150 card units to its side, its key square's centre at 198)
+small_half_w = 105.0
+small_key_x = 138.6
+
 [config.window_buttons]
 # The buttons of a VRFW question (VRFW.question opts.window) in one of the game's card windows `card_windows`: those
 # windows have no place for a yes / no or OK button, so the menu patch general_window/125_window_buttons.lua puts them
@@ -539,9 +769,11 @@ apart = 300
 
 [config.pass_scramble_rings]
 # The pass scramble's rows on the game's «Choose!» screen (graft vrfw_pass_scramble_rings, docs/framework/pass-scramble.md
-# section 5), in the screen's layout units. Under each ring its pair «AT vs DF» on two half pills, «vs» at (pair_x,
-# pair_y) from the ring's place (negative y = lower): left the red AT half (the AT player's face, the AT value), right
-# the blue DF half (the DF value, the DF player's face), both as wide as the wider value so they mirror each other.
+# section 5), in the screen's layout units. Under each ring its pair «AT vs DF» on two half pills, the whole bar centred
+# at (pair_x, pair_y) from the ring's place (negative y = lower): left the viewer's half (his face, his value), right
+# the rival's (his range, his face). Each half is as wide as its own digits need (owner 2026-12-22: both were as wide as
+# the range, and the bars of two rings side by side ran over each other's faces). A bar wider than bar_max (just under
+# the 601 units between two rings, e.g. with a four digit range) is drawn smaller as a whole.
 # Each value is the game's own big number (AT red, DF blue, each with its small DF / AT label) at value_scale, each
 # digit digit_width wide at scale 1, next to «vs»; between them the text vs_text, vs_width wide at scale 1, at
 # label_scale in label_colour (0xRRGGBB), vs_gap from each value.
@@ -561,6 +793,7 @@ pair_y = -92.0
 pair_step = 70.0
 value_scale = 0.5
 digit_width = 54.0
+bar_max = 600.0
 vs_text = "vs"
 vs_width = 44.0
 vs_gap = 10.0
@@ -592,7 +825,7 @@ dash_y = 0.0
 # with round outer corners of radius pill_corner (layout units, 1 to pill_height / 2) and a square edge where the halves
 # meet (owner 2026-12-11, preview A: more square, lighter, pill_alpha 0.5 and pill_corner 8; were round ends at 0.75).
 pill_height = 50.0
-pill_pad = 6.0
+pill_pad = 3.0
 pill_y = 0.0
 pill_alpha = 0.5
 pill_corner = 8.0
@@ -712,7 +945,9 @@ start_on_highest = true
 # `w` styles), `cell` = a grid cell inside a panel that holds text, `text` = text written on a panel or a cell,
 # `band_text` = text written on a band, `purple_text` = a highlighted figure on a panel, `green_text` = a gain on a cell,
 # `text_dim` = text dimmed on purpose (a row that cannot be used now), `row` = a list row on a `panel_alt` window,
-# `row_focus` = the focused list row (the game's gold «Sí» button, the same in both modes) with `band_text` on it.
+# `row_focus` = the focused list row (the game's gold «Sí» button, the same in both modes) with `band_text` on it,
+# `veil` = the see-through veil a menu lays over the whole screen behind a question it asks there (dark: the colour the
+# theme gives the game's white fades, its [fade] white; light: the white the veil keeps without a theme).
 # Each text / box pair keeps a WCAG contrast of at least 7 in both modes (light panel #E3E7EC with the game's dark ink
 # #222830, light band #3B4552 with white, light cell #C9CED6 with #222830 and #0B421F, dark cell #333333 with #E6E6E6
 # and #6BE39A, purple on #242424 / #E3E7EC, `text` on `row` 13 light / 11 dark); `text_dim` at least 4.5, dimmed and
@@ -754,6 +989,11 @@ light = "#0B421F"
 dark = "text2"
 light = "#4E5664"
 
+# the main one of a list (the main archetype in the balloon of «CONF. DE EQUIPO»)
+[config.ui_palette.gold_text]
+dark = "#D08A30"
+light = "#6B4106"
+
 [config.ui_palette.row]
 dark = "card_sel"
 light = "#EEF1F4"
@@ -761,6 +1001,134 @@ light = "#EEF1F4"
 [config.ui_palette.row_focus]
 dark = "#A87A3D"
 light = "#A87A3D"
+
+# The list panel (docs/framework/list-panel.md): its window and title plate, the rows and the focused one, their texts (a
+# value that is off is dimmer), the help's plate, the strip of an option that is on or off, the focused row's frame.
+[config.ui_palette.list_window]
+dark = "#24272E"
+light = "#242C3A"
+
+[config.ui_palette.list_title]
+dark = "#C8933A"
+light = "#1460F0"
+
+[config.ui_palette.list_title_ink]
+dark = "#1B1409"
+light = "#FFFFFF"
+
+[config.ui_palette.list_section]
+dark = "#E0AB55"
+light = "#9CC4FF"
+
+[config.ui_palette.list_row]
+dark = "#30333B"
+light = "#36425A"
+
+[config.ui_palette.list_row_focus]
+dark = "#3D424D"
+light = "#435270"
+
+[config.ui_palette.list_ink]
+dark = "#ECE6DA"
+light = "#FFFFFF"
+
+[config.ui_palette.list_ink_off]
+dark = "#A9AFBA"
+light = "#B9C4D6"
+
+[config.ui_palette.list_help]
+dark = "#1A1C21"
+light = "#1A2130"
+
+[config.ui_palette.list_on]
+dark = "#2F7DFF"
+light = "#2F7DFF"
+
+[config.ui_palette.list_off]
+dark = "#D32B36"
+light = "#D32B36"
+
+[config.ui_palette.list_focus]
+dark = "#19E3CF"
+light = "#19E3CF"
+
+[config.ui_palette.veil]
+dark = "bg"
+light = "#FFFFFF"
+
+# The window «How to get it» (docs/framework/how-to-get.md): its cover and the strip across it with darker ends, the big word
+# behind, a way's row (its right end, the word in it) and the chosen one's, the «Not obtained yet» tag, the price plate's right
+# end and its number. Its texts and focus are the list panel's.
+[config.ui_palette.way_cover]
+dark = "#0B1114"
+light = "#101828"
+
+[config.ui_palette.way_band]
+dark = "#1C2629"
+light = "#25324A"
+
+[config.ui_palette.way_band_end]
+dark = "#10171A"
+light = "#18223A"
+
+[config.ui_palette.way_ghost]
+dark = "#252F32"
+light = "#2E3C57"
+
+[config.ui_palette.way_row]
+dark = "#0C1113"
+light = "#121B2E"
+
+[config.ui_palette.way_row_end]
+dark = "#2A363A"
+light = "#3A4866"
+
+[config.ui_palette.way_row_ghost]
+dark = "#273135"
+light = "#33415E"
+
+[config.ui_palette.way_focus_row]
+dark = "#0B1A19"
+light = "#0B2430"
+
+[config.ui_palette.way_focus_end]
+dark = "#1F8F74"
+light = "#17808C"
+
+[config.ui_palette.way_focus_ghost]
+dark = "#1A6A57"
+light = "#14606C"
+
+[config.ui_palette.way_focus_ink]
+dark = "#7FF0D0"
+light = "#8FF5EA"
+
+[config.ui_palette.way_missing]
+dark = "#4A1F1F"
+light = "#4A1F2A"
+
+[config.ui_palette.way_missing_ink]
+dark = "#FFC9C2"
+light = "#FFC9C2"
+
+[config.ui_palette.way_price_end]
+dark = "#3A2A18"
+light = "#2F4270"
+
+[config.ui_palette.way_number]
+dark = "#FFC65C"
+light = "#FFD36B"
+
+# The text on a white plate that keeps its white in the dark theme (the local multiplayer side screen's devices).
+[config.ui_palette.plate_ink]
+dark = "#181C26"
+light = "#181C26"
+
+# The menus' contrast colour (VRFW.ui_palette.contrast): `theme_key` = the served theme's palette key, `row` = the row
+# whose stored colour answers without a theme.
+[config.ui_contrast]
+theme_key = "accent"
+row = "theme_engine.ui_accent"
 
 # The roles of the Mods screen (Features/ModsScreen, docs/framework/ui-palette.md «The Mods screen's roles»): `mods_panel`
 # = the two windows under the sections and the list, with `mods_panel_head` / `_ink` / `_note` written straight on them;
@@ -954,23 +1322,123 @@ key_left = "<CMD_FUNCL1>"
 key_right = "<CMD_FUNCR1>"
 key_gap = 40
 key_scale = 1.0
+# The item grid (VRFW.question.ask_items / notice_items: the items of a purchase as their own icons): pages of
+# grid_columns x grid_rows icons grid_icon px wide, one every grid_step_x and grid_step_y px. Up to grid_few items stand
+# in one row of bigger icons (grid_few_icon, grid_few_step_x, grid_few_step_y). An amount over 1 is written on the
+# icon's lower right corner at grid_amount_scale, its middle grid_amount_dy above the icon's bottom.
+# grid_count = the icons of a page (the instances of the grid's two layers, pick_overlay.toml).
+grid_columns = 8
+grid_rows = 3
+grid_count = 24
+grid_icon = 84
+grid_step_x = 112
+grid_step_y = 97
+grid_few = 6
+grid_few_icon = 128
+grid_few_step_x = 164
+grid_few_step_y = 146
+grid_amount_scale = 0.6
+grid_amount_dy = 12
+
+[config.side_select]
+# The local multiplayer side screen (docs/framework/local-multiplayer-sides.md; Features/LocalMultiplayer): a panel
+# panel_w wide centred on (centre_x, centre_y), design screen px (1920 x 1080, y down), pad inside its edge. From top to
+# bottom, gap apart: the title (title_h, title_scale times the text size), the teams (team_h), the devices and the
+# line that says why Accept is refused (status_h). The three columns are column_w wide, column_step apart, tinted at
+# column_alpha. A team: its crest (crest_size), its name with its middle name_y under the top (name_scale), and who plays
+# it at count_y; «VS» between them at versus_y (versus_scale). A device's row is row_step high, or rows_h divided by the
+# devices when they are too many, with a line across (line_w thick, line_alpha). Its chip is chip_w wide and row_gap less
+# high, with a border chip_edge in its person's colour ([config.local_people]), its icon (icon_w x icon_h) and its
+# person's number on a plate tag_w wide; it takes slide_frames frames to the next column. An arrow (arrow_w x arrow_h) has
+# its middle arrow_dx beside the chip, arrow_zone = the width that takes a click. dim = the opacity of the shade over the
+# menu below. text_scale = the text lines' size; text_node_x, text_box = where the save list item draws its text and how
+# wide its text node is at scale 1; char_w = a character's width at scale 1 while the game cannot measure; line_h = the
+# step of a text's lines; least_scale = how small a text that does not fit gets before it is cut. A colour is [r, g, b]
+# (0 to 1; idle_colour = the chip of a device that does not play); the other colours are UI palette roles. priority_* =
+# the draw priorities. sound_* = the sounds of a move, Accept, Back and a refused move or Accept.
+# open_wait = the frames the screen may take to appear. menu = the screen; result = the menu parameter the screen leaves
+# its answer in (1 = the sides were kept, 0 = Back, -1 = no device answered).
+centre_x = 960
+centre_y = 520
+panel_w = 1560
+pad = 36
+edge = 3
+gap = 12
+title_h = 60
+title_scale = 1.4
+team_h = 200
+crest_size = 104
+name_y = 140
+name_scale = 1.15
+count_y = 178
+versus_y = 78
+versus_scale = 1.8
+rows_h = 540
+row_step = 84
+row_gap = 12
+status_h = 44
+column_step = 500
+column_w = 488
+column_alpha = 0.22
+line_w = 2
+line_alpha = 0.45
+chip_w = 350
+chip_edge = 4
+icon_w = 54
+icon_h = 36
+tag_w = 62
+arrow_w = 22
+arrow_h = 32
+arrow_dx = 26
+arrow_zone = 50
+slide_frames = 13
+dim = 0.55
+text_scale = 0.8
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+dim_colour = [0.0, 0.0, 0.0]
+yours_colour = [0.13, 0.36, 0.78]
+rival_colour = [0.82, 0.31, 0.14]
+chip_colour = [0.95, 0.96, 0.98]
+idle_colour = [0.58, 0.61, 0.67]
+icon_colour = [0.07, 0.1, 0.18]
+arrow_colour = [1.0, 0.86, 0.35]
+priority_dim = 1001
+priority_panel = 1002
+priority_column = 1003
+priority_chip = 1004
+priority_text = 1006
+sound_move = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+open_wait = 60
+menu = "vrfw_side_select_menu"
+result = "vrfw_side_select_result"
 
 [config.list_panel]
 # The list panel screen (docs/framework/list-panel.md; Features/MenuEngine/Scripts/list_panel.lua, graft list_panel): a small panel centred on
 # (centre_x, centre_y), design screen px (1920 x 1080, y down). Rows of row_w x row_h, row_gap apart, pad inside the
 # panel's edge; a row's text starts text_dx right of its left edge at text_scale; the tick of the marked row is centred
 # tick_dx right of that edge (tick_w x tick_h); the focus marker (marker_w x marker_h) sits marker_gap left of the
-# focused row. A group's header row (no plate, never focused) has its title header_dx right of the rows' left edge; a
-# row's note (a count) sits in a column note_w wide, note_dx left of the row's right edge. edge = the border's width,
-# dim = the opacity of the shade over the menu below. priority_* = the draw priorities. max_rows = the most rows one
-# panel holds (the pools of Features/MenuEngine/Menus/list_panel/menu.toml hold the shade, the edge, the panel and the focus
-# marker plus a plate and a tick per row, and a label and a note per row). screen_w x screen_h = the design
+# focused row. A group's header row (no plate, never focused), header_h high, has its title header_dx right of the rows'
+# left edge and a line header_line thick (header_line_alpha) after it; a
+# row's note (a count) sits in a column note_w wide, note_dx left of the row's right edge. A row leans slant px at both ends; the
+# strip strip_w wide at its left tells an option's on from off, the focused row's frame is focus_edge thick, an option's
+# value stands in the middle of value_w px between two arrows (arrow_w x arrow_h). A panel with a title has it on a plate
+# title_h high over its top edge, title_pad round the text, title_cut px of slanted end. edge = the top line's thickness,
+# dim = the opacity of the shade over the menu below, side_dim = that of a second one from side_x to the right edge of
+# the screen (0 = none). The colours are the list_* roles of [config.ui_palette]. priority_* = the draw priorities. max_rows = the most rows one
+# panel holds (the pools of Features/MenuEngine/Menus/list_panel/menu.toml are sized for them). screen_w x screen_h = the design
 # screen the shade covers; text_node_x = how far right of its origin the save list item draws its text; guide_offset =
 # the Accept column of the button guide. sound_* = the sounds of a move, a pick, Back and a refused change. open_wait =
 # the frames the screen may take to appear. menu = the screen; result = the menu parameter the screen leaves the picked
 # row in (0 = Back). A panel with option rows (VRFW.quick_settings, docs/framework/quick-settings.md) shows the focused
 # row's help under the rows: help_gap below the last row, across the rows' width less header_dx on each side, in as
-# many lines as the longest help takes (at most help_lines), help_line_h apart, at help_scale times text_scale; each
+# many lines as the longest help takes (at most help_lines), help_line_h apart, on a plate help_pad higher on each side, at help_scale times text_scale; each
 # line is laid out from measured pieces and drawn as runs side by side, none wider than the text node's box
 # (text_box_w at text scale 1, the save list item's `_text_list01_on`: the game breaks a wider run again) less
 # text_box_margin; char_w = one text unit's width at text scale 1 while the game cannot measure; a row that cannot change now
@@ -982,11 +1450,23 @@ centre_x = 960
 centre_y = 556
 pad = 38
 row_w = 500
-row_h = 60
-row_gap = 13
-text_dx = 58
+row_h = 56
+row_gap = 12
+slant = 20
+strip_w = 14
+focus_edge = 4
+value_w = 160
+arrow_w = 20
+arrow_h = 24
+header_h = 40
+header_line = 2
+header_line_alpha = 0.45
+title_h = 56
+title_pad = 32
+title_cut = 32
+text_dx = 62
 text_scale = 0.8
-tick_dx = 30
+tick_dx = 38
 tick_w = 40
 tick_h = 30
 marker_w = 28
@@ -995,13 +1475,17 @@ marker_gap = 4
 header_dx = 16
 note_dx = 20
 note_w = 70
-edge = 3
+edge = 4
 dim = 0.55
+side_x = 0
+side_dim = 0
 priority_dim = 1001
 priority_panel = 1002
-priority_row = 1003
-priority_part = 1004
-priority_text = 1006
+priority_plate = 1003
+priority_strip = 1004
+priority_row = 1005
+priority_part = 1006
+priority_text = 1007
 max_rows = 10
 screen_w = 1920
 screen_h = 1080
@@ -1015,6 +1499,7 @@ open_wait = 60
 menu = "vrfw_list_panel_menu"
 result = "VRFW.ListPanel.Pick"
 help_gap = 18
+help_pad = 12
 help_line_h = 30
 help_lines = 4
 help_scale = 0.75
@@ -1025,94 +1510,145 @@ text_box_w = 608
 text_box_margin = 12
 char_w = 15
 
-# The quick settings panel (VRFW.quick_settings, docs/framework/quick-settings.md): wider rows, the value of each
-# settings row in the right column.
+# The quick settings panel (VRFW.quick_settings, docs/framework/quick-settings.md): at the right of the
+# screen, over what the menu shows there: its list stays in sight on the left (owner 2026-12-26).
 [config.list_panel.layouts.quick_settings]
-row_w = 860
-note_w = 260
+centre_x = 1442
+centre_y = 580
+note_dx = 34
+row_w = 810
+dim = 0.2
+side_x = 970
+side_dim = 0.5
 
-# ---------------------------------------------------------------- where an item comes from (Features/Shops/Menus/item_places)
-[config.item_places]
-# The window «Where to get it», vrfw_item_places_menu (docs/framework/shop-locks.md): Accept on a shop row locked until its
-# item is earned. Design screen px (1920 x 1080, y down); a box is x, y (its top left corner), w, h, its border edge
-# wide; the title at title_x, title_y from that corner. The list starts at list_x, list_y: rows_shown rows of row_w x
-# row_h, row_gap apart; in a row, from its left edge, the tag plate (tag_w x tag_h at tag_x) and the name at name_x; the lock
-# lock_side wide, its middle lock_x from the right edge; the scroll bar scroll_w wide, scroll_gap right of the rows. The detail is
-# detail_w wide round detail_x: the crest (crest_side, its middle at crest_y), then the middles of its lines: name_y, saga_y, state_y
-# (the line of a place that cannot be played yet). A Chronicle match: the titles of its battles, badge_w x badge_h,
-# badge_columns a line from badge_y, badge_dx and badge_dy apart, a closed one at locked_alpha under a lock
-# badge_lock_side wide. A chain board: the condition at how_y, the last way_tiles tiles of the way round way_y, way_step apart (tile_side,
-# the icon icon_side, the tick check_side, the goal's ring ring_side, the road road_h high), the goal's line at here_y, the
-# tiles left at left_y. *_scale = times text_scale; text_node_x and char_w as in [config.list_panel]; priority_* = the draw
-# priorities; menu = the screen; open_wait = the frames it may take to appear; sound_* = its sounds.
+# ---------------------------------------------------------------- how to get an item (docs/framework/how-to-get.md)
+# The window «How to get it» (vrfw_how_to_get_menu, Features/HowToGet/Menus/how_to_get). Screen px of a 1920 x 1080 screen, y
+# down. A picture or plate is [middle x, middle y, width, height]; a text is [x, middle y, room], x its left edge (`number` its
+# right one, `counter` its middle). dim = the shade over the whole screen; cover_top = where the plain cover starts, under the
+# menus' top bar; band = the top and the bottom of the strip across the screen, line px of edge, its dark ends band_fade px
+# wide; footer_top = where the footer's own strip starts. Header: title over the band's edge, slashes = the two strokes left of
+# it. Left: item = its hexagon (item_picture a picture cut to a hexagon, item_icon any other), its name (what follows name_split
+# in a second line of its own colour) and the tag; row = the first way, each next one row_dx, row_dy further, rows_shown in
+# sight, its texts, check and ghost word measured from its middle (row_type, row_name, row_check, row_ghost; row_pointer = the
+# arrow of the chosen one; row_ghost_least = the part of its room under which the ghost word is left out;
+# row_strip = a shop's banner in its row, row_strip_fade = where it fades into the plate, row_strip_dim = the shade under its tick,
+# row_strip_dim_alpha strong); counter = which one it is when more are known. Centre: way = the big hexagon (way_picture,
+# way_icon, crest: what it holds), ghost = the big word behind it; steps = the
+# small hexagons round a match, steps_step apart, at most steps_most of them, more_w = the line that says there are more.
+# Right: the kind of way, its title over underline, the price plate (price_label, price_name, number) or the lines, details_step
+# apart, and the state plate, bar px of colour at its left, state_fade = how strong its second colour is. ring = the edge of a hexagon; map_size = the side of a tile of the
+# small maps (Images/how_to_get: half the game's); *_scale = times text_scale (*_least = the smallest a long one gets);
+# title_bright = the title's colour over the menus' contrast colour; locked_alpha = a closed match; symbol_size = a
+# synergy's symbol over its category's plate, which fills the icon's box; wide_share = how much of the hexagon's width a
+# nameplate or a medal takes. text_node_x, text_box,
+# char_w, line_h, least_scale as in [config.daily_board]. priority_* = the draw priorities, one per depth; priority_footer = the
+# window's own footer, raised over its cover; fade_frames = the frames the window takes to show and to go,
+# hold_seconds = the most it waits unseen for its pictures; menu = the screen; open_wait = the frames it may take to appear; sound_* = its
+# sounds.
+[config.how_to_get]
 screen_w = 1920
 screen_h = 1080
+fade_frames = 14
+hold_seconds = 1.0
 dim = 0.6
-x = 180
-y = 110
-w = 1560
-h = 820
-edge = 3
-title_x = 40
-title_y = 50
-title_scale = 1.25
-list_x = 220
-list_y = 206
-row_w = 640
-row_h = 72
-row_gap = 10
-rows_shown = 8
-tag_x = 16
-tag_w = 170
-tag_h = 42
-tag_scale = 0.8
-name_x = 206
-lock_x = 36
-lock_side = 38
-scroll_gap = 16
-scroll_w = 6
-detail_x = 1310
-detail_w = 780
-crest_y = 260
-crest_side = 240
-name_y = 418
-name_scale = 1.4
-saga_y = 464
-saga_scale = 1.0
-state_y = 506
-note_scale = 0.95
-badge_y = 600
-badge_w = 320
-badge_h = 100
-badge_dx = 350
-badge_dy = 108
-badge_columns = 2
-badge_lock_side = 52
+cover_top = 67
+footer_top = 972
+band = [206, 869]
+band_fade = 760
+line = 4
+title = [382, 188, 656, 88]
+title_text = [115, 187, 540]
+title_scale = 1.42
+title_bright = 1.22
+slashes = [31, 188, 35, 88]
+slashes_step = 26
+item = [235, 383, 240, 217]
+item_picture = [235, 383, 207, 188]
+item_icon = [235, 383, 150, 150]
+symbol_size = 0.74
+wide_share = 0.86
+item_name = [380, 349, 360]
+item_name_step = 46
+name_split = " – "
+name_scale = 1.05
+name_least = 0.8
+second_scale = 0.88
+tag = [509, 433, 270, 44]
+tag_text = [410, 432, 218]
+small_scale = 0.7
+row = [427, 578, 558, 81]
+row_dx = -24
+row_dy = 96
+rows_shown = 3
+row_type = [-228, -20, 300]
+row_name = [-235, 13, 400]
+row_name_scale = 0.94
+row_check = [221, -1, 36, 33]
+row_ghost = [244, 16, 270]
+row_strip = [60, 0, 430, 75]
+row_strip_fade = [-5, 0, 300, 75]
+row_strip_dim = [219, 0, 116, 75]
+row_strip_dim_alpha = 0.6
+row_ghost_scale = 1.3
+row_ghost_least = 0.6
+row_pointer = [-307, 0, 42, 48]
+counter = [370, 838, 420]
+divider = [770, 544, 151, 586]
+ring = 5
+ghost = [740, 330, 1000]
+ghost_scale = 7.0
+way = [1085, 521, 538, 467]
+way_picture = [1085, 521, 490, 424]
+way_icon = [1085, 505, 280, 280]
+crest = [1085, 541, 210, 210]
+map_size = 1024
+steps = [1085, 814, 72, 62]
+steps_most = 7
+steps_step = 78
+steps_scale = 0.95
+step_crest = [0, 0, 44, 44]
 locked_alpha = 0.45
-how_y = 556
-way_y = 668
-way_step = 104
-way_tiles = 7
-tile_side = 84
-icon_side = 56
-check_side = 34
-ring_side = 108
-road_h = 8
-here_y = 752
-left_y = 820
-priority_dim = 1001
-priority_box = 1002
-priority_row = 1003
-priority_part = 1004
-priority_icon = 1005
-priority_mark = 1006
-priority_text = 1007
-text_scale = 0.8
+more_w = 58
+road_h = 4
+type = [1421, 302, 460]
+way_title = [1421, 350, 460]
+way_title_scale = 1.6
+way_title_least = 0.75
+underline = [1614, 402, 424, 5]
+price = [1613, 501, 508, 112]
+price_label = [1411, 474, 240]
+price_name = [1407, 517, 400]
+number = [1822, 501, 260]
+number_scale = 2.4
+details = [1421, 440, 430]
+details_step = 44
+state = [1623, 662, 508, 132]
+state_fade = 0.55
+state_label = [1428, 617, 400]
+state_text = [1423, 678, 420]
+state_scale = 0.94
+state_least = 0.72
+state_check = [34, 31]
+bar = 11
+unknown_scale = 4.0
+text_scale = 0.9
 text_node_x = 226
+text_box = 596
 char_w = 15
-guide_offset = 18
+line_h = 38
+least_scale = 0.75
+priority_dim = 1001
+priority_cover = 1002
+priority_band = 1003
+priority_ghost = 1004
+priority_row = 1005
+priority_part = 1006
+priority_mask = 1007
+priority_mark = 1008
+priority_text = 1009
+priority_footer = 1010
+menu = "vrfw_how_to_get_menu"
 open_wait = 60
-menu = "vrfw_item_places_menu"
 sound_open = "sy0080"
 sound_move = "sy0000"
 sound_close = "sy0006"
@@ -1553,17 +2089,19 @@ menu = "vrfw_credits_menu"
 # ---------------------------------------------------------------- showroom (Features/MenuEngine/Menus/showroom)
 [config.showroom]
 # The showroom screen (docs/framework/showroom.md §4; Features/MenuEngine/Menus/showroom, Features/Showroom/Scripts/showroom.lua): menu = the screen;
-# plate_pool / text_pool = its pools (Features/MenuEngine/Menus/showroom/menu.toml); text_node_x = how far right of its origin the save list
-# item draws its text; text_box_w = the width of that text node's box at text scale 1 (save01_02 joint
+# atlas / sprite = its own shapes (Features/MenuEngine/Images/vrfw_showroom) and the start of their sprite names;
+# plate_pool / text_pool / card_pool / icon_pool = its pools (Features/MenuEngine/Menus/showroom/menu.toml): card_pool =
+# the player cards the reward row shows at most, icon_pool = the items; text_node_x = how far right of its origin the
+# save list item draws its text; text_box_w = the width of that text node's box at text scale 1 (save01_02 joint
 # `_text_list01_on`: the game breaks a wider line again inside it, so no line is laid out wider); text_box_margin = how
 # far inside that box a drawn run stays (the measured widths of its pieces add up to a little less than the game draws);
 # char_w = the width of one text unit at text scale 1 when the game does not measure a piece; sound_* = the sounds of
-# a move, a pick, Back, a refused key and a claim. The panel's text draws one text line per word (justified), so the
-# text pool holds the room's lines and up to one per word of a description. card_pool = the player cards the panel's
-# reward row shows at most, icon_pool = the items (the instances of the card and icon layers, Menus/showroom/menu.toml).
+# a move, a pick, Back, a refused key and a claim.
 menu = "vrfw_showroom_menu"
-plate_pool = 170
-text_pool = 170
+atlas = "#/menu/220_img/vrfw_showroom/vrfw_showroom.g4tx"
+sprite = "vrfw_showroom_"
+plate_pool = 340
+text_pool = 96
 card_pool = 3
 icon_pool = 6
 text_node_x = 226
@@ -1578,52 +2116,147 @@ sound_claim = "sy0080"
 
 [config.showroom.layout]
 # The generic layout of a showroom, design screen px (1920 x 1080, y down); a declaration's `layout` overrides the keys
-# that differ and adds its art's geometry (sprite, room, pedestal: docs/framework/showroom.md §4). Boxes are
-# [x, y, w, h] from the top-left corner; text scales are the save list item's.
-# priority: the painter's order (low to high); the place layers of row r add (r - 1) x row_step, so a front row's
-# pedestals draw over the back row's figures.
-priority = { background = 600, hall = 602, room = 603, pool = 604, cone = 605, pedestal = 610, base = 611, figure = 612, name = 613, row_step = 10, focus = 640, badge = 641, badge_text = 642, door = 645, door_text = 646, hall_header = 650, hall_text = 651, tabs = 655, tab_part = 1009, tab_text = 1010, panel = 660, panel_part = 661, panel_text = 662, hints = 665, hints_text = 666 }
-# background: the screen's ground; hall: the room's box, its edge and its header band (header_h high): one dot per room
-# from dots_x (only with several rooms, up to dots.max, each dots.step wide, the focused one dots.focus with a ring
-# dots.ring wider); at the right, `right` from the hall's edge,
-# the filter pill (its text at most pill.w wide, text_dx inside it); dots that would reach the pill are not drawn
-background = [0, 0, 1920, 1080]
-hall = { box = [60, 134, 1232, 864], edge = 3, header_h = 52, header_alpha = 0.94, gap = 28, dots_x = 26, dots = { step = 30, size = 14, focus = 24, ring = 6, max = 12 }, pill = { right = 16, y = 8, h = 38, w = 420, text_dx = 20, scale = 0.7 }, empty_scale = 0.9 }
+# that differ and adds its art's geometry (sprite: docs/framework/showroom.md §4). Boxes are [x, y, w, h] from the
+# top-left corner; text scales are the save list item's; colours are [r, g, b], 0 to 255.
+# priority: the painter's order (low to high). trophy = the first of a trophy's four layers (plinth, glow, base, figure)
+# by its distance from the chosen one: 0, 1 and 2 places away; bar = the top bar and the control guide.
+priority = { background = 598, room = 601, trophy = [620, 614, 608], lock = 625, trophy_text = 626, arrow = 627, cell_edge = 610, cell = 611, cell_glow = 612, cell_base = 613, cell_figure = 614, cell_part = 616, cell_mark = 617, cell_text = 618, band = 640, band_part = 641, band_mark = 642, band_text = 645, bar = 665, bar_part = 666, bar_text = 668 }
+# text: the colour of every text line (a grade letter takes its grade's colour), set on each line so the interface
+# theme's font colours never reach the screen; it reads on every ground of `colour` a line is written on with a WCAG
+# contrast of 4.5 or more (test showroom_palette_is_its_own). text_soft = a label or a line of less weight, claim_text =
+# the word on the claim label.
+text = [242, 242, 242]
+text_soft = [205, 203, 210]
+claim_text = [30, 18, 6]
+# colour: the tints of the screen's shapes. bar = the top bar, the band and the control guide; card / card_going = a
+# level's card / the one of the level being worked on; gold = what is chosen, complete, the arrows; claim = a reward
+# waits; reached / working = the bar of a level that is complete / that is being worked on, track = what is left of it.
+[config.showroom.layout.colour]
+background = [27, 27, 28]
+gold = [255, 208, 100]
+focus = [255, 214, 120]
+claim = [245, 140, 40]
+reached = [57, 190, 85]
+working = [74, 128, 246]
+track = [62, 60, 70]
+cell = [30, 28, 34]
+name_plate = [18, 18, 20]
+bar = [20, 19, 23]
+card = [35, 34, 38]
+card_going = [48, 47, 50]
+
+# room: the museum hall both views stand in (the picture Images/vrfw_showroom room.png, centred on (x, y), w x h: wide
+# enough for a 21:9 screen), at `bright` of its brightness on the podium and grid_bright on the grid; empty_scale = the
+# line of a tab with nothing to show.
+[config.showroom.layout.room]
+x = 960
+y = 539
+w = 2600
+h = 943
+bright = 0.74
+grid_bright = 0.45
+empty_scale = 0.9
+
+# podium: places = the chosen entry (step 0) and its neighbours, in the order a short list fills them: x and foot = where
+# the base's disk stands, scale = of its sprites, dim = its plinth's brightness, glow / alpha = its light's size and opacity;
+# plinth = its picture (Images/vrfw_showroom, drawn in the room's perspective for that place: move them together), its
+# middle y under the foot, w x h; name = the plate on it: its middle from the foot, w x h and the text's scale. figure =
+# the figure on its base: `scale` of its own size. glow_up = the light's
+# middle, as a share of the figure's height; name_line = the height of a line of a name at text scale 1; lock = the
+# lock's centre above the foot and its size, in sprite px; arrow = their x, height, size and pointer box; load = how many
+# figures are loaded on either side of the chosen one.
+[config.showroom.layout.podium]
+places = [
+  { step = 0, depth = 1, x = 960, foot = 587, scale = 0.993, dim = 1.0, glow = 540, alpha = 0.62, plinth = { sprite = "plinth", y = 85, w = 504, h = 327 }, name = { x = 0, y = 103, w = 250, h = 130, scale = 0.92 } },
+  { step = 1, depth = 2, x = 1325, foot = 516, scale = 0.794, dim = 0.74, glow = 430, alpha = 0.3, plinth = { sprite = "plinth_r", y = 67.5, w = 405, h = 261 }, name = { x = 18, y = 78, w = 198, h = 104, scale = 0.74 } },
+  { step = -1, depth = 2, x = 595, foot = 516, scale = 0.794, dim = 0.74, glow = 430, alpha = 0.3, plinth = { sprite = "plinth_l", y = 67.5, w = 405, h = 261 }, name = { x = -18, y = 78, w = 198, h = 104, scale = 0.74 } },
+  { step = 2, depth = 3, x = 1690, foot = 516, scale = 0.794, dim = 0.74, glow = 430, alpha = 0.3, plinth = { sprite = "plinth_far_r", y = 67.5, w = 405, h = 261 }, name = { x = 36, y = 78, w = 198, h = 104, scale = 0.74 } },
+  { step = -2, depth = 3, x = 230, foot = 516, scale = 0.794, dim = 0.74, glow = 430, alpha = 0.3, plinth = { sprite = "plinth_far_l", y = 67.5, w = 405, h = 261 }, name = { x = -36, y = 78, w = 198, h = 104, scale = 0.74 } },
+]
+figure = { scale = 0.88 }
+glow_up = 0.55
+name_line = 42
+lock = { up = 230, size = 90 }
+arrow = { left = 46, right = 1874, y = 451, w = 25, h = 50, zone = [60, 150] }
+load = 5
+
+# band: the chosen entry under the podium, on a box over the whole width. story = its name and its text: at most `rows`
+# rows `line` apart, shrunk to min_scale before they are cut, title_gap under the name, the whole centred on y. levels =
+# one card per level, card_w wide at most, `gap` apart, centred in the w px from x: the letter, the goal, the bar and the
+# mark of a reward that waits (its middle `right` px from the card's right edge). rewards = the label, the player cards
+# (card_h high, their middle card_y) and the items (the icon, icon_gap, the amount; a second row `row` lower), `gap` apart,
+# smaller when they do not fit in w.
+[config.showroom.layout.band]
+box = [0, 802, 1920, 209]
+alpha = 0.94
+story = { x = 86, y = 904, w = 790, title_scale = 1.6, title_gap = 58, scale = 0.886, min_scale = 0.68, line = 34, rows = 3 }
+levels = { x = 922, w = 540, card_w = 170, gap = 15, y = 827, h = 147, round = 12, letter = { y = 868, scale = 1.54 }, goal = { y = 921, scale = 0.83, pad = 10 }, bar = { y = 953, h = 10, pad = 15 }, mark = { right = 8, y = 833, size = 30 } }
+rewards = { x = 1574, w = 290, y = 853, scale = 0.83, item_y = 905, row = 58, icon = 52, icon_gap = 9, amount_scale = 0.8, gap = 24, card_y = 936, card_h = 112 }
+
+# grid: `columns` x `rows` cells from (x, y), pitch_x and pitch_y apart, w x h with an edge (`edge` px, the chosen one's
+# `focus` px): the light, the trophy, the claim label or the mark, the level dots, the name on its plate (`plate` px
+# high) and the progress bar; `scroll` = the bar at the right of a longer list. strip: the chosen entry's line under them.
+[config.showroom.layout.grid]
+columns = 6
+rows = 3
+x = 103
+y = 125
+pitch_x = 288
+pitch_y = 265
+w = 275
+h = 253
+edge = 2
+focus = 5
+edge_dim = 0.5
+alpha = 0.7
+off_alpha = 0.42
+foot = 205
+scale = 0.42
+name = { y = 226, scale = 0.62, pad = 12 }
+plate = 46
+bar = { y = 244, pad = 15, h = 5 }
+dots = { x = 20, y = 20, size = 11, pitch = 17 }
+mark = { x = 251, y = 24, size = 30 }
+claim = { right = 13, y = 23, h = 28, pad = 14, scale = 0.55 }
+scroll = { x = 1842, w = 6 }
+strip = { box = [103, 924, 1715, 60], round = 12, y = 954, letter_x = 125, letter_scale = 1.1, gap = 22, name_w = 470, name_scale = 0.9, scale = 0.7, count_gap = 26, count_right = 1085, rank_x = 1262, bar_x = 1288, bar_w = 288, bar_h = 11, next_x = 1596, next_w = 210 }
+
 # fit: a one-line label too wide for its room shrinks by `step` down to `shrink` of its scale, then is cut with an
-# ellipsis; the engraved names and the panel's text shrink by the same step (their own smallest scale)
-fit = { step = 0.05, shrink = 0.75 }
-# text: the colour [r, g, b] of every text line (a grade letter takes its grade's colour), set on each line so the
-# interface theme's font colours never reach the screen; the plates are the screen art `showroom` (flat sprites no
-# theme recolours, Features/MenuEngine/Menus/ScreenArt/showroom), each one written on keeps a WCAG contrast of 4.5 with it
-text = [236, 236, 236]
-# the names engraved on the pedestals: at most `lines` lines `line` px apart, shrunk down to min_scale, then cut
-name = { scale = 0.6, min_scale = 0.45, line = 20, lines = 2 }
-badge_scale = 0.55
-door = { plaque_scale = 0.55, glyph_scale = 0.6 }
-# the tab row, in the header bar's centre as the modes hub's: one tab per group, `w` wide (the row at most row_w wide,
-# more than `max` tabs: the first ones), `gap` apart, centred on centre_x, from y and h high; each tab shows, `pad` in
-# from its edges, the icon (icon px square, its middle icon_y below y) with the count «earned / total» at count_scale
-# icon_gap right of it (the pair centred), the name at name_scale centred at name_y; the tabs but the open one at
-# off_alpha, the open one outlined `outline` px thick; the L2 / R2 glyphs glyph_dx outside the row
-tabs = { centre_x = 960, y = 4, h = 78, w = 140, gap = 8, row_w = 700, max = 8, pad = 6, icon = 34, icon_y = 28, icon_gap = 6, count_scale = 0.6, name_y = 62, name_scale = 0.45, off_alpha = 0.55, outline = 3, glyph_dx = 44, glyph_scale = 0.8 }
-# the collector summary from percent.dx, one piece after the other `gap` apart: percent, «Rango», the rank letter on a
-# disc of its grade colour, «next» (fitted to the box, percent.dx from its right edge)
-summary = { box = [1332, 82, 468, 44], gap = 14, percent = { dx = 16, scale = 1.0 }, rank = { scale = 0.6 }, letter = { size = 30, scale = 0.75 }, next = { scale = 0.6 } }
-# the detail panel, every piece at its own place (none moves with the length of another): the progress at the top (its
-# label from progress.x at progress.y, at least `gap` left of «done / goal» right-aligned at progress.right, the bar
-# bar.dy below, from progress.x to progress.right); the focused figure on its base at (x, foot) at `scale` (its grade on
-# the base); the name at name.y; the text in its box (info: from x, `w` wide, its first line's middle at y, as many lines
-# `line` apart as keep the last one's middle at most at last_y, shrunk down to min_scale with their spacing when it needs
-# more, then cut with an ellipsis; every line but the last justified, a space growing to at most justify_max spaces);
-# the earned line at earned.y (only when there is one); the rewards at the bottom (rewards: the label at y, then one row
-# from x with its middle at row_y and `gap` between its pieces: each player card it gives as the card surface card_view
-# draws it (BasicQOL's small card with SmallCards), card_h high at its own width, then each item's own icon (icon px,
-# at most icon_pool of them, its middle icon_dy from row_y) with «x<amount>» amount_dy from row_y, taking item_w (or the
-# amount's width when wider); a row wider than right - x is drawn smaller to fit, so it stays left of the claim
-# button); claim_all: its line and its pointer zone's height `h`. The name and the earned line are at most info.w wide.
-panel = { box = [1316, 134, 544, 862], edge = 2, x = 1588, foot = 530, scale = 0.738, name = { y = 571, scale = 1.25 }, progress = { x = 1352, y = 160, right = 1824, gap = 16, scale = 0.65 }, bar = { dy = 22, h = 12 }, info = { x = 1352, y = 612, w = 450, line = 27, last_y = 748, scale = 0.65, min_scale = 0.5, justify_max = 3 }, earned = { x = 1352, y = 776, scale = 0.65 }, rewards = { x = 1352, y = 808, scale = 0.85, row_y = 880, right = 1600, gap = 8, card_h = 72, item_w = 64, icon = 48, icon_dy = -12, amount_dy = 28, amount_scale = 0.65 }, button = { box = [1616, 868, 208, 60], scale = 0.95 }, claim_all = { x = 1720, y = 958, h = 36, scale = 0.6 } }
-# the hint bar: the keys from x, `gap` apart; the legend right-aligned at legend_right, a dot and a word each
-hints = { box = [0, 1012, 1920, 68], y = 1045, x = 60, gap = 60, scale = 0.75, legend_right = 1868, legend_gap = 28, legend_dot = 14, legend_scale = 0.6 }
+# ellipsis; the band's text shrinks by the same step.
+# header: the top bar, h high; count_* = the chosen place of the list («3 / 90»), right-aligned.
+# tabs: every entry first, then one tab per group: the icon (icon px square, icon_gap before the name) and the name, `pad`
+# on each side (min_pad at least, once the row reaches row_w; then the names shrink), centred on centre_x; the open one on
+# a plate of open_alpha with a line `line` px thick under it; the L2 / R2 glyphs glyph_dx outside the row.
+# hints: the control guide: the keys `gap` apart, centred in the box, at most w wide; the box overlaps the band's end, or
+# the menu under the screen shows through the line between them.
+[config.showroom.layout.fit]
+step = 0.05
+shrink = 0.75
+
+[config.showroom.layout.header]
+h = 88
+count_right = 1872
+count_scale = 1.0
+
+[config.showroom.layout.tabs]
+centre_x = 960
+row_w = 1310
+pad = 42
+min_pad = 14
+scale = 0.83
+icon = 34
+icon_gap = 8
+open_alpha = 0.1
+line = 5
+glyph_dx = 46
+glyph_scale = 0.85
+
+[config.showroom.layout.hints]
+box = [0, 1008, 1920, 72]
+y = 1046
+w = 1800
+gap = 66
+scale = 0.92
 
 # ---------------------------------------------------------------- text (text\)
 [config.text]
@@ -1688,7 +2321,7 @@ enabled = true
 # ---------------------------------------------------------------- match (match\)
 [config.rule]
 # The highest any raise takes a team's tension gauge maximum, in tension points (the game's own maximum is its
-# maxTensionPower, 300 in v7.2.1). It holds every add_tension_max / add_tension_max_percent change of every mod after
+# maxTensionPower, 300 in v7.3.1). It holds every add_tension_max / add_tension_max_percent change of every mod after
 # all carriers sum (PT+ on N players, spirit passives...); lowering is never held. 0 = no ceiling.
 tension_max_ceiling = 400
 match_rules = true
@@ -1802,7 +2435,7 @@ sections = ["mod_options.category_match", "mod_options.category_gameplay"]
 [config.mods_screen.credits]
 # the «Credits» page's third-party software (125_report.lua; docs/framework/mods-panel.md «About and Credits»): one
 # entry per index of the three lists: the work's name, its copyright line, the text key of its licence (written as given)
-notice_names = ["AMD FidelityFX SDK 1.1.4 (FSR 3.1)"]
+notice_names = ["AMD FidelityFX SDK 1.1.4 (RCAS)"]
 notice_owners = ["Copyright (C) 2024 Advanced Micro Devices, Inc."]
 notice_licences = ["credits_licence_mit"]
 
@@ -2112,6 +2745,17 @@ first_install = "latest"
 # («news: N pages …, the limit is 5»): a new note replaces or condenses one, never appends.
 max_pages = 5
 
+# The place of a row of the item shop's list as the game draws it (VRFW.shop_row; Features/Shops/Patches/shop_menu_buy/
+# 125_shop_row.lua): its plate `_list_base_m01_on` in px of the row's layout, the scale the row is drawn at, and the screen
+# y the list goes from and to.
+[config.shop_row]
+left = -120
+width = 1018
+height = 104
+scale = 1
+top = 170
+bottom = 980
+
 [config.shop]
 aura_cards = true
 synergy_conditions = true
@@ -2165,10 +2809,17 @@ match_rank = {}
 
 # Menu music slots: one song each, in the order the audio creator lists them.
 
+# The root menus that start the menu slot `main_menu`'s song by themselves (the VS root counts as soccer_top_menu): a way into
+# one of them does not stop the same song first (docs/framework/menu-music.md section 5).
+[config.menu_music]
+song = "bg10000"
+menus = ["soccer_top_menu", "soccer_team_dock_menu", "market_menu"]
+
 [[defaults.audio.menu_slot]]
-key = "title"  # title_main, scene_archive_menu (bg00010)
-target = "title"
+key = "title"  # title_main (the title and the main menu), scene_archive_menu
+target = "bg00010"
 text = "au_slot_title"
+menu_music = true
 
 [[defaults.audio.menu_slot]]
 key = "main_menu"
@@ -2220,8 +2871,8 @@ layouts = [
 # What each avatar recipe field sets (docs/formats/avatar-recipe.md), read by crates/vrfw/formats/src/level5/avatar_recipe.rs.
 # Checked field by field against the game's own avatar attribute screen (two avatars, 2026-11-17).
 gender_field = 0
-# Parts type of every part-pick field, by (category, categoryParam): the recipe apply (nie.exe v7.2.1 FUN_141749470)
-# reads them from its byte tables at RVA 0x1A63330 (category 1) and 0x1A63340 (category 4).
+# Parts type of every part-pick field, by (category, categoryParam): the recipe apply (nie.exe v7.3.1 FUN_141746da0)
+# reads them from its byte tables at RVA 0x1A60E80 (category 1) and 0x1A60E60 (category 4).
 part_types = [
   { category = 1, group = 0, parts_type = 5 },   # front hair
   { category = 1, group = 1, parts_type = 4 },   # hair style
@@ -2295,9 +2946,6 @@ judge_lang = "en"
 # The start window (crates/vrfw/game/loader/src/loader/boot_splash.rs: shown once the early phase, cache checks included, outlasts threshold_ms) and VRFWLauncher.exe (crates/launcher-app).
 
 threshold_ms = 1500
-# a build with DLSS: the window shows at once with the NVIDIA attribution for this long, however fast the start, while
-# the start notices play (row mods_menu.boot_screens; docs/framework/upscaler.md «Attribution»)
-attribution_ms = 2500
 default_weight = 100
 default_word = "data"
 fallback_language = "en"
@@ -2527,11 +3175,11 @@ background = "Features/Launcher/background.png"
 icon = "Features/Launcher/app_icon.png"
 
 # The «Before you start» window VRFWLauncher.exe shows over everything on its first open (texts `welcome_*`): it stays
-# until the accept button is held `hold_s` seconds, and closing the window closes the launcher. The accepted `version`
+# until the accept button is pressed, which opens `read_s` seconds after the window shows, and closing the window closes the launcher. The accepted `version`
 # is kept in the launcher's settings file: raise it when the texts change so every player sees them again (0: none).
 [defaults.boot_splash.launcher.welcome]
-version = 1
-hold_s = 5.0
+version = 2
+read_s = 5.0
 # The community's Discord invite, the same as InazumaFantasy's community link (Content/CommunityLinks/discord.toml), which the
 # launcher cannot read (it opens with no mod installed); every launcher place that links to the Discord reads it here.
 discord_url = "https://discord.gg/8bdwWXwXpB"
@@ -2592,6 +3240,10 @@ steam_close_poll_ms = 500
 steam_login_wait_ms = 120000
 # How often that sign-in is looked at.
 steam_login_poll_ms = 500
+# How long a folder in use is tried again before its rename fails (Steam or an antivirus lets go a moment later).
+rename_retry_ms = 5000
+# How often it is tried.
+rename_retry_poll_ms = 250
 
 # The launcher window's look (VRFWLauncher.exe, crates/launcher-app/src/look.rs): colours as [r, g, b] or
 # premultiplied [r, g, b, a], sizes in points.
@@ -2657,21 +3309,22 @@ brand_sub_size = 11.0
 # The page tabs over the content: a tab's height and its underline when selected.
 tab_height = 38.0
 tab_underline = 3.0
-# The Settings categories under the page tabs: a tab's height, its text size and its underline when selected.
-subtab_height = 28.0
-subtab_size = 11.5
-subtab_underline = 2.0
+# The menu at the left of a page (Settings, Mods): its width and one entry's height.
+side_menu_width = 180.0
+side_menu_height = 36.0
 # The source's logo on the Play page's art, at most.
 hero_logo = [280.0, 96.0]
 # The news card at the Play page's bottom left.
 news_card_width = 380.0
-# The Mods page: the open mod's panel width, one mod row's height and its icon tile.
+# The Mods page: the open mod's panel width and its icon tile there.
 mods_detail_width = 320.0
-mod_row_height = 60.0
 mod_icon = 40.0
-# The setup warning banner and a Settings row.
+# The setup warning banner.
 banner_height = 40.0
-setting_row_height = 44.0
+# A Settings or Mods row; the height a text field adds under a setting's title, and a setting's picture.
+page_row_height = 44.0
+setting_field_height = 32.0
+setting_icon = 18.0
 # The bottom bar's profile card (its size and the profile's square mark in it).
 profile_card = [280.0, 50.0]
 profile_mark = 30.0
@@ -2797,9 +3450,9 @@ data = "data"
 
 [defaults.boot_splash.text.en.launcher]
 welcome_title = "Before you start"
-welcome_body = "Thanks for playing! If something does not work:\n1. Read the installation channel on our Discord.\n2. There, use Celia Hills' bot command /help installation.\n3. Only if the answer is not there, ask other players in the questions channel."
+welcome_body = "Thanks for playing! If something does not work:\n1. Read the installation channel on our Discord.\n2. There, use Celia Hills' bot command /help install.\n3. Only if the answer is not there, ask other players in the questions channel."
 welcome_discord = "Open our Discord"
-welcome_hold = "Hold to accept"
+welcome_accept = "Accept"
 download_required = "Download {required}"
 cancel = "Cancel"
 home = "Home"
@@ -2820,6 +3473,10 @@ gv_versions_header = "Versions on this PC"
 gv_library_title = "Library folder"
 gv_library_none = "Not chosen (about 60 GB per version)"
 gv_download_other = "Another version"
+gv_list_title = "Game versions"
+gv_list_works = "Works with your VRFW"
+gv_list_other = "Not for your VRFW"
+gv_list_in_use = "In use"
 gv_tip_build = "Steam build {build} · depot manifest {manifest}"
 gv_tip_manifest = "Depot manifest {manifest}"
 gv_library_pick = "Choose the library folder for the game versions"
@@ -2908,11 +3565,13 @@ error_newer_format = "This update needs a newer launcher. Open the Inazuma Fanta
 error_release_outside = "This version brings a mod your installation does not know yet. Open the Inazuma Fantasy installer to update. You can still play."
 error_key_changed = "This repository's signing key changed since you added it, so it was refused. Add it again only if its author announced a new key."
 error_game_version = "This update is for another game version. Nothing was changed."
+error_no_game_folder = "No folder of the game is set for Fantasy, so there is nothing to update. Press Play: it says what is missing."
 error_loader_version = "This update needs a manual reinstall. Nothing was changed."
 error_run_installer = "The mods are not installed. Run the Inazuma Fantasy installer; the launcher then keeps them up to date."
 error_download = "The download failed. Nothing was changed. You can still play."
 error_apply = "The update could not be installed. See loader.log."
 error_update_open = "An earlier update could neither be finished nor undone; its backups are kept. Close programs that may hold the game's files (antivirus, file explorer) and try again. See loader.log. If it stays, use «Repair» in the Inazuma Fantasy installer."
+error_update_game_running = "The game is open: close it to change its mods. Nothing was changed."
 error_no_channel = "No installed mod declares where its updates come from."
 pick_title = "Choose what to download"
 pick_header = "Optional mods"
@@ -2983,6 +3642,7 @@ eac_button_missing = "No patched anti-cheat launcher chosen: the game cannot sta
 eac_missing_badge = "!"
 eac_missing_notice = "No patched anti-cheat launcher is chosen: the game cannot start until you choose the file."
 status_eac_missing = "Choose the patched anti-cheat launcher: the game cannot start without it."
+old_mods = "Remove these old mods to play: {mods}. They are already included in {into}."
 launcher_update_notice = "A new launcher {version} is out: update it now (the launcher starts again)."
 launcher_update_button = "Update launcher"
 launcher_checking = "Launcher: checking for an update…"
@@ -3001,6 +3661,10 @@ help_write_option = "Set it for me"
 help_open_folder = "Open folder"
 help_open_logs = "Open logs"
 help_open_page = "Open download page"
+help_retry = "Try again"
+help_close_game_retry = "Close the game and try again"
+help_install_game = "Install the game in Steam"
+help_choose_library = "Choose the folder"
 status_steam_option_in_steam = "Steam's launch option is not set yet: Steam was open."
 eac_restore_detail = "Puts the game's own file back as it was before the first switch."
 launch_option = "Steam launch option"
@@ -3014,13 +3678,12 @@ chip_pending = "Pending"
 chip_error = "Error"
 play_game = "Game {version}"
 play_game_unknown = "Game version unknown"
-play_mods_active = "{count} mods active"
 play_mods_pending = "{count} changes pending"
 news_title = "What's new"
 news_none = "This version has no notes."
 status_title = "Status"
 status_ready = "Ready to play."
-status_fantasy_missing = "The saved Fantasy folder cannot be used: {why}. Choose another in Settings › Game."
+status_fantasy_missing = "The saved Fantasy folder cannot be used: {why}. Choose another in Settings › Game and Steam."
 mods_search = "Search mods"
 mods_none_found = "No mod matches «{search}»."
 updates_channels = "Update channels"
@@ -3091,7 +3754,6 @@ repos_install = "Install"
 repos_update = "Update"
 repos_remove = "Remove"
 repos_mods = "{count} mods"
-mods_tab_installed = "Installed"
 repos_open = "Open"
 repos_cancel = "Cancel"
 repos_installed = "Installed"
@@ -3110,7 +3772,7 @@ loading_catalog = "Reading every source's mods..."
 uninstall = "Uninstall"
 uninstall_yes = "Uninstall and restore"
 uninstall_title = "Uninstall"
-uninstall_detail = "Removes the mods and undoes what the launcher set up in Steam."
+uninstall_saves_stay = "Your saves stay."
 uninstall_confirm = "Uninstall does this. Files you changed stay."
 uninstalling = "Uninstalling..."
 uninstalled = "Uninstalled. Steam now starts the game without the launcher and without mods."
@@ -3167,7 +3829,6 @@ gv_manifest_unknown = "Not a version VRFW knows: the mods may not work with it."
 gv_version_folder = "Choose the version folder"
 gv_version_pick = "Choose the folder that holds the game version"
 nav_game = "Game"
-mods_pick_hint = "Press a mod to see its details."
 gv_steam_download = "Download with Steam"
 wz_found = "{version} is in {folder}"
 eac_file_copy = "File: {file} (kept copy)"
@@ -3191,7 +3852,7 @@ game_folder_none = "Not found: choose it"
 game_folder_pick = "Choose the game folder"
 tile_vanilla = "Vanilla game (Steam)"
 tile_fantasy = "Fantasy version ({version})"
-tile_fantasy_none = "Choose the v7.2.1 folder (where nie.exe is)"
+tile_fantasy_none = "Choose the v7.3.1 folder (where nie.exe is)"
 fantasy_folder_pick = "Choose the folder of {version}"
 change = "Change…"
 wz_solo_use_steam = "Steam's game folder already holds {version}: use it for Fantasy and lock Steam's update."
@@ -3254,7 +3915,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "All"
 mods_filter_on = "On"
 mods_filter_off = "Off"
-mods_filter = "Show"
 mods_open_folder = "Folder"
 mods_open_folder_failed = "The mods folder could not be opened: {why}"
 mods_rescan = "Reload"
@@ -3289,9 +3949,8 @@ release_unchecked = "Updates not checked"
 release_new = "New: {version} ready to install"
 release_downloading = "Downloading {version}… {percent}%"
 release_unknown = "No release recorded: Open installer repairs it"
-settings_group_maintenance = "Maintenance"
-settings_tab_game = "Game"
-settings_tab_steam = "Steam"
+settings_menu_game = "Game and Steam"
+settings_menu_repair = "Repair"
 settings_tab_access = "Early access"
 settings_tab_advanced = "Advanced"
 settings_game_folder = "Game folder"
@@ -3301,15 +3960,13 @@ steam_option_active = "Active"
 steam_option_inactive = "Off"
 access_key_add = "Add"
 settings_game_launcher = "Game launcher"
-settings_installer = "Installer: reinstall or repair"
-settings_installer_open = "Open"
-explain_installer = "Downloads the official installer and opens it to install again or repair."
+settings_repair = "Repair or reinstall the mods"
+settings_repair_open = "Repair"
+explain_installer = "Opens the install window, to install again or repair."
 error_installer_start = "The installer could not start. Open it again."
 error_installer_unpublished = "No published installer was found. Download it by hand from the mod's releases page on GitHub."
-installer_starting = "Starting the installer…"
 linux_installer = "On Linux the mods are installed with the Linux installer (vrfw-mods-installer), not from here: download it from {url} and run it in a terminal."
 explain_installer_linux = "Shows where to download the Linux installer (on Linux the mods are installed with it, not from here)."
-installer_downloading = "Downloading the installer: {done} / {total} MB"
 open_installer = "Open installer"
 gap_folder_gone = "The saved Fantasy folder can no longer be used: {why}"
 gap_no_build = "The game copy {version} that Fantasy plays is missing."
@@ -3357,6 +4014,13 @@ profile_mods_title = "Mods of the version"
 profile_mods_question = "Do you want to download the mods of the {name} profile? The installed mods belong to another version; without them, Play starts the installed ones and the launcher asks again at its next start."
 profile_mods_get = "Download"
 profile_mods_keep = "No"
+other_game_title_newer = "News: now for version {needed}"
+other_game_title_older = "You need version {needed}"
+other_game_newer = "{mods} has been updated to work with version {needed} of the game. You play with {now}."
+other_game_safe = "Your saved games are not touched. If you prefer to wait, nothing changes."
+other_game_older = "{mods} needs an earlier version of the game: {needed}. You play with {now}."
+other_game_change = "Change to {needed}"
+other_game_keep = "Stay on {now}"
 version_needs_key = "Needs an access key"
 version_needs_key_tip = "{channel} is a private version: press to paste its access key"
 version_private_tip = "{channel}: the team's private version, with VRFW and your mods"
@@ -3403,9 +4067,9 @@ data = "datos"
 
 [defaults.boot_splash.text.es.launcher]
 welcome_title = "Antes de empezar"
-welcome_body = "¡Gracias por jugar! Si algo no funciona:\n1. Lee el canal de instalación de nuestro Discord.\n2. Allí, usa el comando /help installation del bot de Celia Hills.\n3. Solo si la respuesta no está ahí, pregunta a otros jugadores en el canal de preguntas."
+welcome_body = "¡Gracias por jugar! Si algo no funciona:\n1. Lee el canal de instalación de nuestro Discord.\n2. Allí, usa el comando /help install del bot de Celia Hills.\n3. Solo si la respuesta no está ahí, pregunta a otros jugadores en el canal de preguntas."
 welcome_discord = "Abrir nuestro Discord"
-welcome_hold = "Mantén pulsado para aceptar"
+welcome_accept = "Aceptar"
 download_required = "Descargar {required}"
 cancel = "Cancelar"
 home = "Inicio"
@@ -3426,6 +4090,10 @@ gv_versions_header = "Versiones en este PC"
 gv_library_title = "Carpeta de la biblioteca"
 gv_library_none = "Sin elegir (unos 60 GB por versión)"
 gv_download_other = "Otra versión"
+gv_list_title = "Versiones del juego"
+gv_list_works = "Funciona con tu VRFW"
+gv_list_other = "No es para tu VRFW"
+gv_list_in_use = "En uso"
 gv_tip_build = "Build de Steam {build} · manifest del depot {manifest}"
 gv_tip_manifest = "Manifest del depot {manifest}"
 gv_library_pick = "Elige la carpeta de la biblioteca de versiones del juego"
@@ -3514,11 +4182,13 @@ error_newer_format = "Esta actualización necesita un launcher más nuevo. Abre 
 error_release_outside = "Esta versión trae un mod que tu instalación todavía no conoce. Abre el instalador de Inazuma Fantasy para actualizar. Puedes jugar igualmente."
 error_key_changed = "La clave de firma de este repositorio cambió desde que lo añadiste, así que se rechazó. Vuelve a añadirlo solo si su autor anunció una clave nueva."
 error_game_version = "Esta actualización es para otra versión del juego. No se ha cambiado nada."
+error_no_game_folder = "No hay ninguna carpeta del juego puesta para Fantasy, así que no hay nada que actualizar. Pulsa Jugar: te dice qué falta."
 error_loader_version = "Esta actualización necesita reinstalar a mano. No se ha cambiado nada."
 error_run_installer = "Los mods no están instalados. Ejecuta el instalador de Inazuma Fantasy; después el launcher los mantiene al día."
 error_download = "La descarga ha fallado. No se ha cambiado nada. Puedes jugar igualmente."
 error_apply = "No se pudo instalar la actualización. Mira loader.log."
 error_update_open = "Una actualización anterior no se pudo terminar ni deshacer; sus copias de seguridad se conservan. Cierra los programas que puedan tener abiertos archivos del juego (antivirus, explorador de archivos) y vuelve a intentarlo. Mira loader.log. Si sigue igual, usa «Reparar» en el instalador de Inazuma Fantasy."
+error_update_game_running = "El juego está abierto: ciérralo para cambiar sus mods. No se ha cambiado nada."
 error_no_channel = "Ningún mod instalado indica de dónde vienen sus actualizaciones."
 pick_title = "Elige qué descargar"
 pick_header = "Mods opcionales"
@@ -3589,6 +4259,7 @@ eac_button_missing = "No hay lanzador antitrampas parcheado: el juego no puede a
 eac_missing_badge = "!"
 eac_missing_notice = "No has elegido el lanzador antitrampas parcheado: el juego no puede arrancar hasta que elijas el archivo."
 status_eac_missing = "Elige el lanzador antitrampas parcheado: sin él el juego no arranca."
+old_mods = "Quita estos mods antiguos para jugar: {mods}. Ya están incluidos en {into}."
 launcher_update_notice = "Hay un lanzador nuevo en la versión {version}: actualízalo ahora (el lanzador se vuelve a abrir)."
 launcher_update_button = "Actualizar lanzador"
 launcher_checking = "Lanzador: buscando actualización…"
@@ -3607,6 +4278,10 @@ help_write_option = "Ponerla por mí"
 help_open_folder = "Abrir carpeta"
 help_open_logs = "Abrir registros"
 help_open_page = "Abrir página de descarga"
+help_retry = "Probar otra vez"
+help_close_game_retry = "Cerrar el juego y probar otra vez"
+help_install_game = "Instalar el juego en Steam"
+help_choose_library = "Elegir la carpeta"
 status_steam_option_in_steam = "La opción de arranque de Steam aún no está puesta: Steam estaba abierto."
 eac_restore_detail = "Vuelve a poner el archivo del propio juego tal como estaba antes del primer cambio."
 launch_option = "Opción de arranque de Steam"
@@ -3620,13 +4295,12 @@ chip_pending = "Pendiente"
 chip_error = "Error"
 play_game = "Juego {version}"
 play_game_unknown = "Versión del juego desconocida"
-play_mods_active = "{count} mods activos"
 play_mods_pending = "{count} cambios pendientes"
 news_title = "Novedades"
 news_none = "Esta versión no tiene notas."
 status_title = "Estado"
 status_ready = "Listo para jugar."
-status_fantasy_missing = "La carpeta de Fantasy guardada no sirve: {why}. Elige otra en Ajustes › Juego."
+status_fantasy_missing = "La carpeta de Fantasy guardada no sirve: {why}. Elige otra en Ajustes › Juego y Steam."
 mods_search = "Buscar mods"
 mods_none_found = "Ningún mod coincide con «{search}»."
 updates_channels = "Canales de actualización"
@@ -3697,7 +4371,6 @@ repos_install = "Instalar"
 repos_update = "Actualizar"
 repos_remove = "Quitar"
 repos_mods = "{count} mods"
-mods_tab_installed = "Instalados"
 repos_open = "Abrir"
 repos_cancel = "Cancelar"
 repos_installed = "Instalado"
@@ -3716,7 +4389,7 @@ loading_catalog = "Leyendo los mods de cada fuente..."
 uninstall = "Desinstalar"
 uninstall_yes = "Desinstalar y restaurar"
 uninstall_title = "Desinstalar"
-uninstall_detail = "Quita los mods y deshace lo que el launcher preparó en Steam."
+uninstall_saves_stay = "Tus partidas se quedan."
 uninstall_confirm = "Desinstalar hace esto. Los archivos que cambiaste se quedan."
 uninstalling = "Desinstalando..."
 uninstalled = "Desinstalado. Steam ya inicia el juego sin el launcher y sin mods."
@@ -3773,7 +4446,6 @@ gv_manifest_unknown = "No es una versión que VRFW conozca: puede que los mods n
 gv_version_folder = "Elegir carpeta de la versión"
 gv_version_pick = "Elige la carpeta que tiene la versión del juego"
 nav_game = "Juego"
-mods_pick_hint = "Pulsa un mod para ver sus detalles."
 gv_steam_download = "Descargar con Steam"
 wz_found = "La {version} está en {folder}"
 eac_file_copy = "Archivo: {file} (copia guardada)"
@@ -3797,7 +4469,7 @@ game_folder_none = "No encontrada: elígela"
 game_folder_pick = "Elige la carpeta del juego"
 tile_vanilla = "Juego Vanilla (Steam)"
 tile_fantasy = "Versión Fantasy ({version})"
-tile_fantasy_none = "Elige la carpeta v7.2.1 (donde está nie.exe)"
+tile_fantasy_none = "Elige la carpeta v7.3.1 (donde está nie.exe)"
 fantasy_folder_pick = "Elige la carpeta de la {version}"
 change = "Cambiar…"
 wz_solo_use_steam = "La carpeta del juego de Steam ya tiene {version}: úsala para Fantasy y bloquea la actualización de Steam."
@@ -3860,7 +4532,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "Todos"
 mods_filter_on = "Activos"
 mods_filter_off = "Inactivos"
-mods_filter = "Mostrar"
 mods_open_folder = "Carpeta"
 mods_open_folder_failed = "No se pudo abrir la carpeta de mods: {why}"
 mods_rescan = "Recargar"
@@ -3895,9 +4566,8 @@ release_unchecked = "Actualizaciones sin comprobar"
 release_new = "Nueva: {version} lista para instalar"
 release_downloading = "Descargando {version}… {percent}%"
 release_unknown = "Sin versión registrada: Abrir instalador lo repara"
-settings_group_maintenance = "Mantenimiento"
-settings_tab_game = "Juego"
-settings_tab_steam = "Steam"
+settings_menu_game = "Juego y Steam"
+settings_menu_repair = "Reparar"
 settings_tab_access = "Acceso anticipado"
 settings_tab_advanced = "Avanzado"
 settings_game_folder = "Carpeta del juego"
@@ -3907,15 +4577,13 @@ steam_option_active = "Activa"
 steam_option_inactive = "Desactivada"
 access_key_add = "Añadir"
 settings_game_launcher = "Lanzador del juego"
-settings_installer = "Instalador: reinstalar o reparar"
-settings_installer_open = "Abrir"
-explain_installer = "Descarga el instalador oficial y lo abre para volver a instalar o reparar."
+settings_repair = "Reparar o reinstalar los mods"
+settings_repair_open = "Reparar"
+explain_installer = "Abre la ventana de instalación, para volver a instalar o reparar."
 error_installer_start = "El instalador no se ha podido abrir. Vuelve a intentarlo."
 error_installer_unpublished = "No se ha encontrado ningún instalador publicado. Descárgalo a mano desde la página de versiones del mod en GitHub."
-installer_starting = "Abriendo el instalador…"
 linux_installer = "En Linux los mods se instalan con el instalador de Linux (vrfw-mods-installer), no desde aquí: bájalo de {url} y ejecútalo en una terminal."
 explain_installer_linux = "Muestra dónde bajar el instalador de Linux (en Linux los mods se instalan con él, no desde aquí)."
-installer_downloading = "Descargando el instalador: {done} / {total} MB"
 open_installer = "Abrir instalador"
 gap_folder_gone = "La carpeta Fantasy guardada ya no sirve: {why}"
 gap_no_build = "Falta la copia {version} del juego con la que juega Fantasy."
@@ -3963,6 +4631,13 @@ profile_mods_title = "Mods de la versión"
 profile_mods_question = "¿Quieres descargar los mods del perfil {name}? Los mods instalados son de otra versión; sin descargarlos, Jugar inicia los instalados y el launcher vuelve a preguntar al abrirse."
 profile_mods_get = "Descargar"
 profile_mods_keep = "No"
+other_game_title_newer = "Novedad: ahora con la {needed}"
+other_game_title_older = "Hace falta la versión {needed}"
+other_game_newer = "{mods} se ha actualizado para funcionar con la versión {needed} del juego. Tú juegas con la {now}."
+other_game_safe = "Tus partidas no se tocan. Si prefieres esperar, no cambia nada."
+other_game_older = "{mods} necesita una versión anterior del juego: la {needed}. Tú juegas con la {now}."
+other_game_change = "Cambiar a la {needed}"
+other_game_keep = "Seguir con la {now}"
 version_needs_key = "Necesita una clave de acceso"
 version_needs_key_tip = "{channel} es una versión privada: pulsa para pegar su clave de acceso"
 version_private_tip = "{channel}: la versión privada del equipo, con VRFW y tus mods"
@@ -4009,9 +4684,9 @@ data = "données"
 
 [defaults.boot_splash.text.fr.launcher]
 welcome_title = "Avant de commencer"
-welcome_body = "Merci de jouer ! Si quelque chose ne marche pas :\n1. Lis le salon d'installation de notre Discord.\n2. Là-bas, utilise la commande /help installation du bot de Celia Hills.\n3. Seulement si la réponse n'y est pas, demande aux autres joueurs dans le salon des questions."
+welcome_body = "Merci de jouer ! Si quelque chose ne marche pas :\n1. Lis le salon d'installation de notre Discord.\n2. Là-bas, utilise la commande /help install du bot de Celia Hills.\n3. Seulement si la réponse n'y est pas, demande aux autres joueurs dans le salon des questions."
 welcome_discord = "Ouvrir notre Discord"
-welcome_hold = "Maintiens pour accepter"
+welcome_accept = "Accepter"
 download_required = "Télécharger la {required}"
 cancel = "Annuler"
 home = "Accueil"
@@ -4076,11 +4751,13 @@ error_newer_format = "Cette mise à jour a besoin d'un lanceur plus récent. Ouv
 error_release_outside = "Cette version apporte un mod que ton installation ne connaît pas encore. Ouvre l'installateur d'Inazuma Fantasy pour mettre à jour. Tu peux quand même jouer."
 error_key_changed = "La clé de signature de ce dépôt a changé depuis que vous l'avez ajouté : il a été refusé. Ajoutez-le de nouveau seulement si son auteur a annoncé une nouvelle clé."
 error_game_version = "Cette mise à jour concerne une autre version du jeu. Rien n'a changé."
+error_no_game_folder = "Aucun dossier du jeu n'est défini pour Fantasy : il n'y a rien à mettre à jour. Appuyez sur Jouer : il indique ce qui manque."
 error_loader_version = "Cette mise à jour demande une réinstallation manuelle. Rien n'a changé."
 error_run_installer = "Les mods ne sont pas installés. Lance l'installateur d'Inazuma Fantasy ; le lanceur les tient ensuite à jour."
 error_download = "Le téléchargement a échoué. Rien n'a changé. Vous pouvez quand même jouer."
 error_apply = "La mise à jour n'a pas pu être installée. Voir loader.log."
 error_update_open = "Une mise à jour précédente n'a pu être ni terminée ni annulée ; ses sauvegardes sont conservées. Fermez les programmes qui peuvent tenir des fichiers du jeu ouverts (antivirus, explorateur de fichiers) et réessayez. Voir loader.log. Si cela continue, utilisez « Réparer » dans l'installateur d'Inazuma Fantasy."
+error_update_game_running = "Le jeu est ouvert : fermez-le pour modifier ses mods. Rien n'a été changé."
 # the Optional mods list (extra update channels) and the removal of one
 optional = "Mods optionnels"
 optional_install = "Installer"
@@ -4144,6 +4821,7 @@ eac_button_missing = "Aucun lanceur anti-triche patché : le jeu ne peut pas dé
 eac_missing_badge = "!"
 eac_missing_notice = "Aucun lanceur anti-triche patché n'est choisi : le jeu ne peut pas démarrer tant que tu ne choisis pas le fichier."
 status_eac_missing = "Choisis le lanceur anti-triche patché : sans lui, le jeu ne démarre pas."
+old_mods = "Retire ces anciens mods pour jouer : {mods}. Ils sont déjà inclus dans {into}."
 launcher_update_notice = "Un nouveau lanceur est dans la version {version} : mets-le à jour maintenant (le lanceur redémarre)."
 launcher_update_button = "Mettre à jour le lanceur"
 launcher_checking = "Lanceur : recherche d'une mise à jour…"
@@ -4162,6 +4840,10 @@ help_write_option = "La définir pour moi"
 help_open_folder = "Ouvrir le dossier"
 help_open_logs = "Ouvrir les journaux"
 help_open_page = "Ouvrir la page de téléchargement"
+help_retry = "Réessayer"
+help_close_game_retry = "Fermer le jeu et réessayer"
+help_install_game = "Installer le jeu dans Steam"
+help_choose_library = "Choisir le dossier"
 status_steam_option_in_steam = "L'option de lancement Steam n'est pas encore définie : Steam était ouvert."
 eac_restore_detail = "Remet le fichier d'origine du jeu tel qu'il était avant le premier changement."
 launch_option = "Option de lancement Steam"
@@ -4202,13 +4884,12 @@ chip_pending = "En attente"
 chip_error = "Erreur"
 play_game = "Jeu {version}"
 play_game_unknown = "Version du jeu inconnue"
-play_mods_active = "{count} mods actifs"
 play_mods_pending = "{count} changements en attente"
 news_title = "Nouveautés"
 news_none = "Cette version n'a pas de notes."
 status_title = "État"
 status_ready = "Prêt à jouer."
-status_fantasy_missing = "Le dossier de Fantasy enregistré est inutilisable : {why}. Choisis-en un autre dans Réglages › Jeu."
+status_fantasy_missing = "Le dossier de Fantasy enregistré est inutilisable : {why}. Choisis-en un autre dans Réglages › Jeu et Steam."
 mods_search = "Rechercher des mods"
 mods_none_found = "Aucun mod ne correspond à «{search}»."
 updates_channels = "Canaux de mise à jour"
@@ -4279,7 +4960,6 @@ repos_install = "Installer"
 repos_update = "Mettre à jour"
 repos_remove = "Retirer"
 repos_mods = "{count} mods"
-mods_tab_installed = "Installés"
 repos_open = "Ouvrir"
 repos_cancel = "Annuler"
 repos_installed = "Installé"
@@ -4298,7 +4978,7 @@ loading_catalog = "Lecture des mods de chaque source..."
 uninstall = "Désinstaller"
 uninstall_yes = "Désinstaller et restaurer"
 uninstall_title = "Désinstaller"
-uninstall_detail = "Retire les mods et annule ce que le lanceur a préparé dans Steam."
+uninstall_saves_stay = "Tes sauvegardes restent."
 uninstall_confirm = "La désinstallation fait ceci. Les fichiers que vous avez modifiés restent."
 uninstalling = "Désinstallation..."
 uninstalled = "Désinstallé. Steam lance maintenant le jeu sans le lanceur et sans mods."
@@ -4323,6 +5003,10 @@ gv_versions_header = "Versions sur ce PC"
 gv_library_title = "Dossier de la bibliothèque"
 gv_library_none = "Non choisi (environ 60 Go par version)"
 gv_download_other = "Autre version"
+gv_list_title = "Versions du jeu"
+gv_list_works = "Fonctionne avec votre VRFW"
+gv_list_other = "Pas pour votre VRFW"
+gv_list_in_use = "Utilisée"
 gv_tip_build = "Build Steam {build} · manifest du depot {manifest}"
 gv_tip_manifest = "Manifest du depot {manifest}"
 gv_library_pick = "Choisis le dossier de la bibliothèque des versions du jeu"
@@ -4379,7 +5063,6 @@ gv_manifest_length = "Un ID de manifest a 17 à 20 chiffres."
 gv_manifest_depot = "C'est l'ID de l'app ou du depot du jeu, pas un ID de manifest."
 gv_manifest_unknown = "Version inconnue de VRFW : les mods pourraient ne pas fonctionner."
 nav_game = "Jeu"
-mods_pick_hint = "Appuie sur un mod pour voir ses détails."
 gv_steam_download = "Télécharger avec Steam"
 wz_found = "La {version} est dans {folder}"
 eac_file_copy = "Fichier : {file} (copie gardée)"
@@ -4466,7 +5149,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "Tous"
 mods_filter_on = "Activés"
 mods_filter_off = "Désactivés"
-mods_filter = "Afficher"
 mods_open_folder = "Dossier"
 mods_open_folder_failed = "Le dossier des mods n'a pas pu être ouvert : {why}"
 mods_rescan = "Recharger"
@@ -4501,9 +5183,8 @@ release_unchecked = "Mises à jour non vérifiées"
 release_new = "Nouvelle : {version} prête à installer"
 release_downloading = "Téléchargement de {version}… {percent} %"
 release_unknown = "Aucune version enregistrée : Ouvrir l'installateur la répare"
-settings_group_maintenance = "Maintenance"
-settings_tab_game = "Jeu"
-settings_tab_steam = "Steam"
+settings_menu_game = "Jeu et Steam"
+settings_menu_repair = "Réparer"
 settings_tab_access = "Accès anticipé"
 settings_tab_advanced = "Avancé"
 settings_game_folder = "Dossier du jeu"
@@ -4513,15 +5194,13 @@ steam_option_active = "Active"
 steam_option_inactive = "Désactivée"
 access_key_add = "Ajouter"
 settings_game_launcher = "Lanceur du jeu"
-settings_installer = "Installateur : réinstaller ou réparer"
-settings_installer_open = "Ouvrir"
-explain_installer = "Télécharge l'installateur officiel et l'ouvre pour réinstaller ou réparer."
+settings_repair = "Réparer ou réinstaller les mods"
+settings_repair_open = "Réparer"
+explain_installer = "Ouvre la fenêtre d'installation, pour réinstaller ou réparer."
 error_installer_start = "L'installateur n'a pas pu s'ouvrir. Réessaie."
 error_installer_unpublished = "Aucun installateur publié n'a été trouvé. Télécharge-le à la main depuis la page des versions du mod sur GitHub."
-installer_starting = "Ouverture de l'installateur…"
 linux_installer = "Sous Linux, les mods s'installent avec l'installateur Linux (vrfw-mods-installer), pas d'ici : télécharge-le depuis {url} et lance-le dans un terminal."
 explain_installer_linux = "Indique où télécharger l'installateur Linux (sous Linux, les mods s'installent avec lui, pas d'ici)."
-installer_downloading = "Téléchargement de l'installateur : {done} / {total} Mo"
 open_installer = "Ouvrir l'installateur"
 gap_folder_gone = "Le dossier Fantasy enregistré n'est plus utilisable : {why}"
 gap_no_build = "La copie {version} du jeu utilisée par Fantasy manque."
@@ -4569,6 +5248,13 @@ profile_mods_title = "Mods de la version"
 profile_mods_question = "Voulez-vous télécharger les mods du profil {name} ? Les mods installés sont ceux d'une autre version ; sans les télécharger, Jouer lance ceux qui sont installés et le launcher redemande à sa prochaine ouverture."
 profile_mods_get = "Télécharger"
 profile_mods_keep = "Non"
+other_game_title_newer = "Nouveauté : version {needed}"
+other_game_title_older = "Il faut la version {needed}"
+other_game_newer = "{mods} a été mis à jour pour la version {needed} du jeu. Vous jouez avec la {now}."
+other_game_safe = "Vos parties ne sont pas touchées. Si vous préférez attendre, rien ne change."
+other_game_older = "{mods} a besoin d'une version plus ancienne du jeu : la {needed}. Vous jouez avec la {now}."
+other_game_change = "Passer à la {needed}"
+other_game_keep = "Rester sur la {now}"
 version_needs_key = "Nécessite une clé d'accès"
 version_needs_key_tip = "{channel} est une version privée : appuyez pour coller sa clé d'accès"
 version_private_tip = "{channel} : la version privée de l'équipe, avec VRFW et vos mods"
@@ -4615,9 +5301,9 @@ data = "Daten"
 
 [defaults.boot_splash.text.de.launcher]
 welcome_title = "Bevor du startest"
-welcome_body = "Danke fürs Spielen! Wenn etwas nicht funktioniert:\n1. Lies den Installationskanal auf unserem Discord.\n2. Nutze dort den Befehl /help installation von Celia Hills' Bot.\n3. Nur wenn die Antwort dort nicht steht, frag andere Spieler im Fragenkanal."
+welcome_body = "Danke fürs Spielen! Wenn etwas nicht funktioniert:\n1. Lies den Installationskanal auf unserem Discord.\n2. Nutze dort den Befehl /help install von Celia Hills' Bot.\n3. Nur wenn die Antwort dort nicht steht, frag andere Spieler im Fragenkanal."
 welcome_discord = "Unseren Discord öffnen"
-welcome_hold = "Zum Akzeptieren gedrückt halten"
+welcome_accept = "Akzeptieren"
 download_required = "{required} herunterladen"
 cancel = "Abbrechen"
 home = "Start"
@@ -4682,11 +5368,13 @@ error_newer_format = "Dieses Update braucht einen neueren Launcher. Öffne den I
 error_release_outside = "Diese Version bringt einen Mod mit, den deine Installation noch nicht kennt. Öffne den Inazuma-Fantasy-Installer zum Aktualisieren. Du kannst trotzdem spielen."
 error_key_changed = "Der Signaturschlüssel dieses Repositorys hat sich seit dem Hinzufügen geändert, daher wurde es abgelehnt. Füge es nur erneut hinzu, wenn sein Autor einen neuen Schlüssel angekündigt hat."
 error_game_version = "Dieses Update ist für eine andere Spielversion. Nichts wurde geändert."
+error_no_game_folder = "Für Fantasy ist kein Spielordner festgelegt, daher gibt es nichts zu aktualisieren. Drücke Spielen: Dort steht, was fehlt."
 error_loader_version = "Dieses Update erfordert eine manuelle Neuinstallation. Nichts wurde geändert."
 error_run_installer = "Die Mods sind nicht installiert. Starte den Inazuma-Fantasy-Installer; danach hält der Launcher sie aktuell."
 error_download = "Download fehlgeschlagen. Nichts wurde geändert. Du kannst trotzdem spielen."
 error_apply = "Das Update konnte nicht installiert werden. Siehe loader.log."
 error_update_open = "Ein früheres Update konnte weder abgeschlossen noch rückgängig gemacht werden; seine Sicherungen bleiben erhalten. Schließe Programme, die Spieldateien offen halten könnten (Virenscanner, Datei-Explorer), und versuche es erneut. Siehe loader.log. Bleibt es so, verwende „Reparieren“ im Inazuma-Fantasy-Installer."
+error_update_game_running = "Das Spiel läuft: Schließe es, um seine Mods zu ändern. Nichts wurde geändert."
 # the Optional mods list (extra update channels) and the removal of one
 optional = "Optionale Mods"
 optional_install = "Installieren"
@@ -4750,6 +5438,7 @@ eac_button_missing = "Kein gepatchter Anti-Cheat-Launcher gewählt: Das Spiel ka
 eac_missing_badge = "!"
 eac_missing_notice = "Kein gepatchter Anti-Cheat-Launcher gewählt: Das Spiel startet erst, wenn du die Datei wählst."
 status_eac_missing = "Wähle den gepatchten Anti-Cheat-Launcher: Ohne ihn startet das Spiel nicht."
+old_mods = "Entferne diese alten Mods, um zu spielen: {mods}. Sie sind bereits in {into} enthalten."
 launcher_update_notice = "In Version {version} gibt es einen neuen Launcher: jetzt aktualisieren (der Launcher startet neu)."
 launcher_update_button = "Launcher aktualisieren"
 launcher_checking = "Launcher: suche nach Update…"
@@ -4768,6 +5457,10 @@ help_write_option = "Für mich setzen"
 help_open_folder = "Ordner öffnen"
 help_open_logs = "Protokolle öffnen"
 help_open_page = "Downloadseite öffnen"
+help_retry = "Erneut versuchen"
+help_close_game_retry = "Spiel schließen und erneut versuchen"
+help_install_game = "Spiel in Steam installieren"
+help_choose_library = "Ordner wählen"
 status_steam_option_in_steam = "Die Steam-Startoption ist noch nicht gesetzt: Steam war offen."
 eac_restore_detail = "Stellt die Originaldatei des Spiels so wieder her, wie sie vor dem ersten Wechsel war."
 launch_option = "Steam-Startoption"
@@ -4808,13 +5501,12 @@ chip_pending = "Ausstehend"
 chip_error = "Fehler"
 play_game = "Spiel {version}"
 play_game_unknown = "Spielversion unbekannt"
-play_mods_active = "{count} Mods aktiv"
 play_mods_pending = "{count} Änderungen ausstehend"
 news_title = "Neuigkeiten"
 news_none = "Diese Version hat keine Notizen."
 status_title = "Status"
 status_ready = "Bereit zum Spielen."
-status_fantasy_missing = "Der gespeicherte Fantasy-Ordner ist nicht verwendbar: {why}. Wähle einen anderen unter Einstellungen › Spiel."
+status_fantasy_missing = "Der gespeicherte Fantasy-Ordner ist nicht verwendbar: {why}. Wähle einen anderen unter Einstellungen › Spiel und Steam."
 mods_search = "Mods suchen"
 mods_none_found = "Kein Mod passt zu «{search}»."
 updates_channels = "Update-Kanäle"
@@ -4885,7 +5577,6 @@ repos_install = "Installieren"
 repos_update = "Aktualisieren"
 repos_remove = "Entfernen"
 repos_mods = "{count} Mods"
-mods_tab_installed = "Installiert"
 repos_open = "Öffnen"
 repos_cancel = "Abbrechen"
 repos_installed = "Installiert"
@@ -4904,7 +5595,7 @@ loading_catalog = "Die Mods aller Quellen werden gelesen..."
 uninstall = "Deinstallieren"
 uninstall_yes = "Deinstallieren und wiederherstellen"
 uninstall_title = "Deinstallieren"
-uninstall_detail = "Entfernt die Mods und macht rückgängig, was der Launcher in Steam eingerichtet hat."
+uninstall_saves_stay = "Deine Spielstände bleiben."
 uninstall_confirm = "Die Deinstallation macht Folgendes. Dateien, die du geändert hast, bleiben."
 uninstalling = "Wird deinstalliert..."
 uninstalled = "Deinstalliert. Steam startet das Spiel jetzt ohne den Launcher und ohne Mods."
@@ -4929,6 +5620,10 @@ gv_versions_header = "Versionen auf diesem PC"
 gv_library_title = "Bibliotheksordner"
 gv_library_none = "Nicht gewählt (ca. 60 GB pro Version)"
 gv_download_other = "Andere Version"
+gv_list_title = "Spielversionen"
+gv_list_works = "Funktioniert mit deinem VRFW"
+gv_list_other = "Nicht für dein VRFW"
+gv_list_in_use = "In Verwendung"
 gv_tip_build = "Steam-Build {build} · Depot-Manifest {manifest}"
 gv_tip_manifest = "Depot-Manifest {manifest}"
 gv_library_pick = "Wähle den Bibliotheksordner für die Spielversionen"
@@ -4985,7 +5680,6 @@ gv_manifest_length = "Eine Manifest-ID hat 17 bis 20 Ziffern."
 gv_manifest_depot = "Das ist die App- oder Depot-ID des Spiels, keine Manifest-ID."
 gv_manifest_unknown = "VRFW kennt diese Version nicht: Mods funktionieren evtl. nicht."
 nav_game = "Spiel"
-mods_pick_hint = "Wähle einen Mod, um Details zu sehen."
 gv_steam_download = "Mit Steam herunterladen"
 wz_found = "{version} liegt in {folder}"
 eac_file_copy = "Datei: {file} (gesicherte Kopie)"
@@ -5072,7 +5766,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "Alle"
 mods_filter_on = "Aktiv"
 mods_filter_off = "Inaktiv"
-mods_filter = "Anzeigen"
 mods_open_folder = "Ordner"
 mods_open_folder_failed = "Der Mod-Ordner konnte nicht geöffnet werden: {why}"
 mods_rescan = "Neu laden"
@@ -5107,9 +5800,8 @@ release_unchecked = "Updates nicht geprüft"
 release_new = "Neu: {version} bereit zur Installation"
 release_downloading = "Lade {version}… {percent} %"
 release_unknown = "Keine Version erfasst: „Installationsprogramm öffnen“ repariert es"
-settings_group_maintenance = "Wartung"
-settings_tab_game = "Spiel"
-settings_tab_steam = "Steam"
+settings_menu_game = "Spiel und Steam"
+settings_menu_repair = "Reparieren"
 settings_tab_access = "Früher Zugang"
 settings_tab_advanced = "Erweitert"
 settings_game_folder = "Spielordner"
@@ -5119,15 +5811,13 @@ steam_option_active = "Aktiv"
 steam_option_inactive = "Deaktiviert"
 access_key_add = "Hinzufügen"
 settings_game_launcher = "Spielstarter"
-settings_installer = "Installer: neu installieren oder reparieren"
-settings_installer_open = "Öffnen"
-explain_installer = "Lädt das offizielle Installationsprogramm und öffnet es zum Neuinstallieren oder Reparieren."
+settings_repair = "Mods reparieren oder neu installieren"
+settings_repair_open = "Reparieren"
+explain_installer = "Öffnet das Installationsfenster zum Neuinstallieren oder Reparieren."
 error_installer_start = "Das Installationsprogramm konnte nicht starten. Versuche es erneut."
 error_installer_unpublished = "Kein veröffentlichtes Installationsprogramm gefunden. Lade es von Hand von der Release-Seite der Mod auf GitHub herunter."
-installer_starting = "Installationsprogramm wird geöffnet…"
 linux_installer = "Unter Linux werden die Mods mit dem Linux-Installer (vrfw-mods-installer) installiert, nicht von hier: Lade ihn von {url} herunter und starte ihn in einem Terminal."
 explain_installer_linux = "Zeigt, wo der Linux-Installer heruntergeladen wird (unter Linux werden die Mods damit installiert, nicht von hier)."
-installer_downloading = "Installationsprogramm wird geladen: {done} / {total} MB"
 open_installer = "Installationsprogramm öffnen"
 gap_folder_gone = "Der gespeicherte Fantasy-Ordner ist nicht mehr nutzbar: {why}"
 gap_no_build = "Die Spielkopie {version}, mit der Fantasy läuft, fehlt."
@@ -5175,6 +5865,13 @@ profile_mods_title = "Mods der Version"
 profile_mods_question = "Möchtest du die Mods des Profils {name} herunterladen? Die installierten Mods gehören zu einer anderen Version; ohne Download startet Spielen die installierten, und der Launcher fragt beim nächsten Start erneut."
 profile_mods_get = "Herunterladen"
 profile_mods_keep = "Nein"
+other_game_title_newer = "Neu: jetzt für Version {needed}"
+other_game_title_older = "Du brauchst Version {needed}"
+other_game_newer = "{mods} wurde für Version {needed} des Spiels aktualisiert. Du spielst mit {now}."
+other_game_safe = "Deine Spielstände bleiben unberührt. Wenn du lieber wartest, ändert sich nichts."
+other_game_older = "{mods} braucht eine ältere Version des Spiels: {needed}. Du spielst mit {now}."
+other_game_change = "Zu {needed} wechseln"
+other_game_keep = "Bei {now} bleiben"
 version_needs_key = "Braucht einen Zugangsschlüssel"
 version_needs_key_tip = "{channel} ist eine private Version: Klicke, um ihren Zugangsschlüssel einzufügen"
 version_private_tip = "{channel}: die private Version des Teams, mit VRFW und deinen Mods"
@@ -5221,9 +5918,9 @@ data = "dati"
 
 [defaults.boot_splash.text.it.launcher]
 welcome_title = "Prima di iniziare"
-welcome_body = "Grazie per giocare! Se qualcosa non funziona:\n1. Leggi il canale dell'installazione sul nostro Discord.\n2. Lì, usa il comando /help installation del bot di Celia Hills.\n3. Solo se la risposta non c'è, chiedi agli altri giocatori nel canale delle domande."
+welcome_body = "Grazie per giocare! Se qualcosa non funziona:\n1. Leggi il canale dell'installazione sul nostro Discord.\n2. Lì, usa il comando /help install del bot di Celia Hills.\n3. Solo se la risposta non c'è, chiedi agli altri giocatori nel canale delle domande."
 welcome_discord = "Apri il nostro Discord"
-welcome_hold = "Tieni premuto per accettare"
+welcome_accept = "Accetta"
 download_required = "Scarica la {required}"
 cancel = "Annulla"
 home = "Home"
@@ -5288,11 +5985,13 @@ error_newer_format = "Questo aggiornamento richiede un launcher più recente. Ap
 error_release_outside = "Questa versione porta una mod che la tua installazione non conosce ancora. Apri l'installer di Inazuma Fantasy per aggiornare. Puoi giocare comunque."
 error_key_changed = "La chiave di firma di questo repository è cambiata da quando l'hai aggiunto, quindi è stato rifiutato. Aggiungilo di nuovo solo se il suo autore ha annunciato una nuova chiave."
 error_game_version = "Questo aggiornamento è per un'altra versione del gioco. Nulla è cambiato."
+error_no_game_folder = "Nessuna cartella del gioco è impostata per Fantasy, quindi non c'è nulla da aggiornare. Premi Gioca: dice cosa manca."
 error_loader_version = "Questo aggiornamento richiede una reinstallazione manuale. Nulla è cambiato."
 error_run_installer = "Le mod non sono installate. Avvia l'installer di Inazuma Fantasy; poi il launcher le tiene aggiornate."
 error_download = "Download non riuscito. Nulla è cambiato. Puoi giocare comunque."
 error_apply = "Impossibile installare l'aggiornamento. Vedi loader.log."
 error_update_open = "Un aggiornamento precedente non è stato né completato né annullato; i suoi backup vengono conservati. Chiudi i programmi che potrebbero tenere aperti i file del gioco (antivirus, esplora file) e riprova. Vedi loader.log. Se resta così, usa «Ripara» nell'installer di Inazuma Fantasy."
+error_update_game_running = "Il gioco è aperto: chiudilo per modificare le mod. Non è stato cambiato nulla."
 # the Optional mods list (extra update channels) and the removal of one
 optional = "Mod opzionali"
 optional_install = "Installa"
@@ -5356,6 +6055,7 @@ eac_button_missing = "Nessun launcher anti-cheat modificato scelto: il gioco non
 eac_missing_badge = "!"
 eac_missing_notice = "Non hai scelto il launcher anti-cheat modificato: il gioco non può avviarsi finché non scegli il file."
 status_eac_missing = "Scegli il launcher anti-cheat modificato: senza di esso il gioco non si avvia."
+old_mods = "Rimuovi queste vecchie mod per giocare: {mods}. Sono già incluse in {into}."
 launcher_update_notice = "C'è un nuovo launcher nella versione {version}: aggiornalo ora (il launcher si riavvia)."
 launcher_update_button = "Aggiorna launcher"
 launcher_checking = "Launcher: ricerca aggiornamento…"
@@ -5374,6 +6074,10 @@ help_write_option = "Impostala per me"
 help_open_folder = "Apri cartella"
 help_open_logs = "Apri log"
 help_open_page = "Apri pagina di download"
+help_retry = "Riprova"
+help_close_game_retry = "Chiudi il gioco e riprova"
+help_install_game = "Installa il gioco in Steam"
+help_choose_library = "Scegli la cartella"
 status_steam_option_in_steam = "L'opzione di avvio di Steam non è ancora impostata: Steam era aperto."
 eac_restore_detail = "Rimette il file originale del gioco com'era prima del primo cambio."
 launch_option = "Opzione di avvio di Steam"
@@ -5414,13 +6118,12 @@ chip_pending = "In sospeso"
 chip_error = "Errore"
 play_game = "Gioco {version}"
 play_game_unknown = "Versione del gioco sconosciuta"
-play_mods_active = "{count} mod attive"
 play_mods_pending = "{count} modifiche in sospeso"
 news_title = "Novità"
 news_none = "Questa versione non ha note."
 status_title = "Stato"
 status_ready = "Pronto per giocare."
-status_fantasy_missing = "La cartella di Fantasy salvata non è utilizzabile: {why}. Scegline un'altra in Impostazioni › Gioco."
+status_fantasy_missing = "La cartella di Fantasy salvata non è utilizzabile: {why}. Scegline un'altra in Impostazioni › Gioco e Steam."
 mods_search = "Cerca mod"
 mods_none_found = "Nessuna mod corrisponde a «{search}»."
 updates_channels = "Canali di aggiornamento"
@@ -5491,7 +6194,6 @@ repos_install = "Installa"
 repos_update = "Aggiorna"
 repos_remove = "Rimuovi"
 repos_mods = "{count} mod"
-mods_tab_installed = "Installate"
 repos_open = "Apri"
 repos_cancel = "Annulla"
 repos_installed = "Installato"
@@ -5510,7 +6212,7 @@ loading_catalog = "Lettura delle mod di ogni fonte..."
 uninstall = "Disinstalla"
 uninstall_yes = "Disinstalla e ripristina"
 uninstall_title = "Disinstalla"
-uninstall_detail = "Rimuove le mod e annulla ciò che il launcher ha impostato in Steam."
+uninstall_saves_stay = "I tuoi salvataggi restano."
 uninstall_confirm = "La disinstallazione fa questo. I file che hai modificato restano."
 uninstalling = "Disinstallazione..."
 uninstalled = "Disinstallato. Steam ora avvia il gioco senza il launcher e senza mod."
@@ -5535,6 +6237,10 @@ gv_versions_header = "Versioni su questo PC"
 gv_library_title = "Cartella della libreria"
 gv_library_none = "Non scelta (circa 60 GB per versione)"
 gv_download_other = "Altra versione"
+gv_list_title = "Versioni del gioco"
+gv_list_works = "Funziona con il tuo VRFW"
+gv_list_other = "Non per il tuo VRFW"
+gv_list_in_use = "In uso"
 gv_tip_build = "Build Steam {build} · manifest del depot {manifest}"
 gv_tip_manifest = "Manifest del depot {manifest}"
 gv_library_pick = "Scegli la cartella della libreria delle versioni del gioco"
@@ -5591,7 +6297,6 @@ gv_manifest_length = "Un ID manifest ha da 17 a 20 cifre."
 gv_manifest_depot = "Questo è l'ID dell'app o del depot del gioco, non un ID manifest."
 gv_manifest_unknown = "Versione sconosciuta a VRFW: le mod potrebbero non funzionare."
 nav_game = "Gioco"
-mods_pick_hint = "Premi una mod per vederne i dettagli."
 gv_steam_download = "Scarica con Steam"
 wz_found = "La {version} è in {folder}"
 eac_file_copy = "File: {file} (copia salvata)"
@@ -5678,7 +6383,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "Tutte"
 mods_filter_on = "Attive"
 mods_filter_off = "Disattivate"
-mods_filter = "Mostra"
 mods_open_folder = "Cartella"
 mods_open_folder_failed = "Impossibile aprire la cartella delle mod: {why}"
 mods_rescan = "Ricarica"
@@ -5713,9 +6417,8 @@ release_unchecked = "Aggiornamenti non controllati"
 release_new = "Nuova: {version} pronta da installare"
 release_downloading = "Download di {version}… {percent}%"
 release_unknown = "Nessuna versione registrata: Apri programma di installazione la ripara"
-settings_group_maintenance = "Manutenzione"
-settings_tab_game = "Gioco"
-settings_tab_steam = "Steam"
+settings_menu_game = "Gioco e Steam"
+settings_menu_repair = "Ripara"
 settings_tab_access = "Accesso anticipato"
 settings_tab_advanced = "Avanzate"
 settings_game_folder = "Cartella del gioco"
@@ -5725,15 +6428,13 @@ steam_option_active = "Attiva"
 steam_option_inactive = "Disattivata"
 access_key_add = "Aggiungi"
 settings_game_launcher = "Avviatore del gioco"
-settings_installer = "Installer: reinstalla o ripara"
-settings_installer_open = "Apri"
-explain_installer = "Scarica il programma di installazione ufficiale e lo apre per reinstallare o riparare."
+settings_repair = "Ripara o reinstalla le mod"
+settings_repair_open = "Ripara"
+explain_installer = "Apre la finestra di installazione, per reinstallare o riparare."
 error_installer_start = "Il programma di installazione non si è avviato. Riprova."
 error_installer_unpublished = "Nessun programma di installazione pubblicato trovato. Scaricalo a mano dalla pagina delle versioni della mod su GitHub."
-installer_starting = "Apertura del programma di installazione…"
 linux_installer = "Su Linux le mod si installano con l'installer di Linux (vrfw-mods-installer), non da qui: scaricalo da {url} ed eseguilo in un terminale."
 explain_installer_linux = "Mostra dove scaricare l'installer di Linux (su Linux le mod si installano con esso, non da qui)."
-installer_downloading = "Download del programma di installazione: {done} / {total} MB"
 open_installer = "Apri programma di installazione"
 gap_folder_gone = "La cartella Fantasy salvata non è più utilizzabile: {why}"
 gap_no_build = "Manca la copia {version} del gioco usata da Fantasy."
@@ -5781,6 +6482,13 @@ profile_mods_title = "Mod della versione"
 profile_mods_question = "Vuoi scaricare le mod del profilo {name}? Le mod installate sono di un'altra versione; senza scaricarle, Gioca avvia quelle installate e il launcher lo chiede di nuovo alla prossima apertura."
 profile_mods_get = "Scarica"
 profile_mods_keep = "No"
+other_game_title_newer = "Novità: ora per la {needed}"
+other_game_title_older = "Serve la versione {needed}"
+other_game_newer = "{mods} è stato aggiornato per la versione {needed} del gioco. Tu giochi con la {now}."
+other_game_safe = "Le tue partite non vengono toccate. Se preferisci aspettare, non cambia nulla."
+other_game_older = "{mods} ha bisogno di una versione precedente del gioco: la {needed}. Tu giochi con la {now}."
+other_game_change = "Passa alla {needed}"
+other_game_keep = "Resta alla {now}"
 version_needs_key = "Serve una chiave di accesso"
 version_needs_key_tip = "{channel} è una versione privata: premi per incollare la sua chiave di accesso"
 version_private_tip = "{channel}: la versione privata del team, con VRFW e le tue mod"
@@ -5827,9 +6535,9 @@ data = "dados"
 
 [defaults.boot_splash.text.pt.launcher]
 welcome_title = "Antes de começar"
-welcome_body = "Obrigado por jogar! Se algo não funcionar:\n1. Leia o canal de instalação do nosso Discord.\n2. Lá, use o comando /help installation do bot da Celia Hills.\n3. Só se a resposta não estiver lá, pergunte a outros jogadores no canal de perguntas."
+welcome_body = "Obrigado por jogar! Se algo não funcionar:\n1. Leia o canal de instalação do nosso Discord.\n2. Lá, use o comando /help install do bot da Celia Hills.\n3. Só se a resposta não estiver lá, pergunte a outros jogadores no canal de perguntas."
 welcome_discord = "Abrir o nosso Discord"
-welcome_hold = "Segure para aceitar"
+welcome_accept = "Aceitar"
 download_required = "Baixar a {required}"
 cancel = "Cancelar"
 home = "Início"
@@ -5894,11 +6602,13 @@ error_newer_format = "Esta atualização precisa de um launcher mais novo. Abra 
 error_release_outside = "Esta versão traz um mod que a sua instalação ainda não conhece. Abra o instalador do Inazuma Fantasy para atualizar. Você pode jogar mesmo assim."
 error_key_changed = "A chave de assinatura deste repositório mudou desde que você o adicionou, então ele foi recusado. Adicione-o de novo só se o autor anunciou uma chave nova."
 error_game_version = "Esta atualização é para outra versão do jogo. Nada foi alterado."
+error_no_game_folder = "Nenhuma pasta do jogo está definida para o Fantasy, então não há nada para atualizar. Pressione Jogar: ele diz o que falta."
 error_loader_version = "Esta atualização exige reinstalação manual. Nada foi alterado."
 error_run_installer = "Os mods não estão instalados. Executa o instalador do Inazuma Fantasy; depois o launcher mantém-nos atualizados."
 error_download = "O download falhou. Nada foi alterado. Você ainda pode jogar."
 error_apply = "Não foi possível instalar a atualização. Veja loader.log."
 error_update_open = "Uma atualização anterior não pôde ser concluída nem desfeita; os backups dela foram mantidos. Feche os programas que possam estar usando arquivos do jogo (antivírus, explorador de arquivos) e tente de novo. Veja loader.log. Se continuar, use «Reparar» no instalador do Inazuma Fantasy."
+error_update_game_running = "O jogo está aberto: feche-o para alterar os mods. Nada foi alterado."
 # the Optional mods list (extra update channels) and the removal of one
 optional = "Mods opcionais"
 optional_install = "Instalar"
@@ -5962,6 +6672,7 @@ eac_button_missing = "Nenhum iniciador anti-cheat modificado escolhido: o jogo n
 eac_missing_badge = "!"
 eac_missing_notice = "Não escolheste o iniciador anti-cheat modificado: o jogo não pode arrancar até escolheres o arquivo."
 status_eac_missing = "Escolhe o iniciador anti-cheat modificado: sem ele o jogo não arranca."
+old_mods = "Remova estes mods antigos para jogar: {mods}. Já estão incluídos em {into}."
 launcher_update_notice = "Há um iniciador novo na versão {version}: atualiza-o agora (o iniciador volta a abrir)."
 launcher_update_button = "Atualizar iniciador"
 launcher_checking = "Iniciador: a procurar atualização…"
@@ -5980,6 +6691,10 @@ help_write_option = "Definir para mim"
 help_open_folder = "Abrir pasta"
 help_open_logs = "Abrir registros"
 help_open_page = "Abrir página de download"
+help_retry = "Tentar de novo"
+help_close_game_retry = "Fechar o jogo e tentar de novo"
+help_install_game = "Instalar o jogo na Steam"
+help_choose_library = "Escolher a pasta"
 status_steam_option_in_steam = "A opção de inicialização da Steam ainda não foi definida: a Steam estava aberta."
 eac_restore_detail = "Coloca de volta o arquivo original do jogo como estava antes da primeira troca."
 launch_option = "Opção de inicialização da Steam"
@@ -6020,13 +6735,12 @@ chip_pending = "Pendente"
 chip_error = "Erro"
 play_game = "Jogo {version}"
 play_game_unknown = "Versão do jogo desconhecida"
-play_mods_active = "{count} mods ativos"
 play_mods_pending = "{count} alterações pendentes"
 news_title = "Novidades"
 news_none = "Esta versão não tem notas."
 status_title = "Estado"
 status_ready = "Pronto para jogar."
-status_fantasy_missing = "A pasta de Fantasy salva não pode ser usada: {why}. Escolha outra em Configurações › Jogo."
+status_fantasy_missing = "A pasta de Fantasy salva não pode ser usada: {why}. Escolha outra em Configurações › Jogo e Steam."
 mods_search = "Procurar mods"
 mods_none_found = "Nenhum mod corresponde a «{search}»."
 updates_channels = "Canais de atualização"
@@ -6097,7 +6811,6 @@ repos_install = "Instalar"
 repos_update = "Atualizar"
 repos_remove = "Remover"
 repos_mods = "{count} mods"
-mods_tab_installed = "Instalados"
 repos_open = "Abrir"
 repos_cancel = "Cancelar"
 repos_installed = "Instalado"
@@ -6116,7 +6829,7 @@ loading_catalog = "Lendo os mods de cada fonte..."
 uninstall = "Desinstalar"
 uninstall_yes = "Desinstalar e restaurar"
 uninstall_title = "Desinstalar"
-uninstall_detail = "Remove os mods e desfaz o que o launcher configurou na Steam."
+uninstall_saves_stay = "Seus jogos salvos ficam."
 uninstall_confirm = "Desinstalar faz isto. Os arquivos que você alterou ficam."
 uninstalling = "Desinstalando..."
 uninstalled = "Desinstalado. A Steam agora inicia o jogo sem o launcher e sem mods."
@@ -6141,6 +6854,10 @@ gv_versions_header = "Versões neste PC"
 gv_library_title = "Pasta da biblioteca"
 gv_library_none = "Não escolhida (cerca de 60 GB por versão)"
 gv_download_other = "Outra versão"
+gv_list_title = "Versões do jogo"
+gv_list_works = "Funciona com o seu VRFW"
+gv_list_other = "Não é para o seu VRFW"
+gv_list_in_use = "Em uso"
 gv_tip_build = "Build da Steam {build} · manifest do depot {manifest}"
 gv_tip_manifest = "Manifest do depot {manifest}"
 gv_library_pick = "Escolha a pasta da biblioteca das versões do jogo"
@@ -6197,7 +6914,6 @@ gv_manifest_length = "Um ID de manifest tem de 17 a 20 dígitos."
 gv_manifest_depot = "Esse é o ID do app ou do depot do jogo, não de um manifest."
 gv_manifest_unknown = "O VRFW não conhece essa versão: os mods podem não funcionar."
 nav_game = "Jogo"
-mods_pick_hint = "Clique em um mod para ver os detalhes."
 gv_steam_download = "Baixar com a Steam"
 wz_found = "A {version} está em {folder}"
 eac_file_copy = "Arquivo: {file} (cópia guardada)"
@@ -6284,7 +7000,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "Todos"
 mods_filter_on = "Ativos"
 mods_filter_off = "Inativos"
-mods_filter = "Mostrar"
 mods_open_folder = "Pasta"
 mods_open_folder_failed = "Não foi possível abrir a pasta de mods: {why}"
 mods_rescan = "Recarregar"
@@ -6319,9 +7034,8 @@ release_unchecked = "Atualizações não verificadas"
 release_new = "Nova: {version} pronta para instalar"
 release_downloading = "Baixando {version}… {percent}%"
 release_unknown = "Nenhuma versão registrada: Abrir instalador repara"
-settings_group_maintenance = "Manutenção"
-settings_tab_game = "Jogo"
-settings_tab_steam = "Steam"
+settings_menu_game = "Jogo e Steam"
+settings_menu_repair = "Reparar"
 settings_tab_access = "Acesso antecipado"
 settings_tab_advanced = "Avançado"
 settings_game_folder = "Pasta do jogo"
@@ -6331,15 +7045,13 @@ steam_option_active = "Ativa"
 steam_option_inactive = "Desativada"
 access_key_add = "Adicionar"
 settings_game_launcher = "Inicializador do jogo"
-settings_installer = "Instalador: reinstalar ou reparar"
-settings_installer_open = "Abrir"
-explain_installer = "Baixa o instalador oficial e o abre para reinstalar ou reparar."
+settings_repair = "Reparar ou reinstalar os mods"
+settings_repair_open = "Reparar"
+explain_installer = "Abre a janela de instalação, para reinstalar ou reparar."
 error_installer_start = "O instalador não pôde abrir. Tente de novo."
 error_installer_unpublished = "Nenhum instalador publicado foi encontrado. Baixe-o manualmente na página de versões do mod no GitHub."
-installer_starting = "Abrindo o instalador…"
 linux_installer = "No Linux os mods são instalados com o instalador de Linux (vrfw-mods-installer), não daqui: baixe-o de {url} e execute-o em um terminal."
 explain_installer_linux = "Mostra onde baixar o instalador de Linux (no Linux os mods são instalados com ele, não daqui)."
-installer_downloading = "Baixando o instalador: {done} / {total} MB"
 open_installer = "Abrir instalador"
 gap_folder_gone = "A pasta Fantasy salva não pode mais ser usada: {why}"
 gap_no_build = "Falta a cópia {version} do jogo usada pelo Fantasy."
@@ -6387,6 +7099,13 @@ profile_mods_title = "Mods da versão"
 profile_mods_question = "Quer baixar os mods do perfil {name}? Os mods instalados são de outra versão; sem baixá-los, Jogar inicia os instalados e o launcher pergunta de novo ao abrir."
 profile_mods_get = "Baixar"
 profile_mods_keep = "Não"
+other_game_title_newer = "Novidade: agora na {needed}"
+other_game_title_older = "É preciso a versão {needed}"
+other_game_newer = "{mods} foi atualizado para a versão {needed} do jogo. Você joga com a {now}."
+other_game_safe = "Seus jogos salvos não são alterados. Se preferir esperar, nada muda."
+other_game_older = "{mods} precisa de uma versão anterior do jogo: a {needed}. Você joga com a {now}."
+other_game_change = "Mudar para a {needed}"
+other_game_keep = "Ficar na {now}"
 version_needs_key = "Precisa de uma chave de acesso"
 version_needs_key_tip = "{channel} é uma versão privada: clique para colar a chave de acesso dela"
 version_private_tip = "{channel}: a versão privada da equipe, com VRFW e seus mods"
@@ -6433,9 +7152,9 @@ data = "データ"
 
 [defaults.boot_splash.text.ja.launcher]
 welcome_title = "はじめる前に"
-welcome_body = "遊んでくれてありがとう！うまく動かないときは：\n1. Discordのインストールチャンネルを読んでください。\n2. そこでCelia Hillsのボットのコマンド /help installation を使ってください。\n3. それでも答えが見つからないときだけ、質問チャンネルでほかのプレイヤーに聞いてください。"
+welcome_body = "遊んでくれてありがとう！うまく動かないときは：\n1. Discordのインストールチャンネルを読んでください。\n2. そこでCelia Hillsのボットのコマンド /help install を使ってください。\n3. それでも答えが見つからないときだけ、質問チャンネルでほかのプレイヤーに聞いてください。"
 welcome_discord = "Discordを開く"
-welcome_hold = "長押しで同意"
+welcome_accept = "同意する"
 download_required = "{required} をダウンロード"
 cancel = "キャンセル"
 home = "ホーム"
@@ -6500,11 +7219,13 @@ error_newer_format = "このアップデートには新しいランチャーが�
 error_release_outside = "このバージョンには、お使いのインストールがまだ知らない MOD が含まれています。Inazuma Fantasy のインストーラーを開いて更新してください。このままでも遊べます。"
 error_key_changed = "追加した後にこのリポジトリの署名キーが変わったため、拒否しました。作者が新しいキーを告知した場合だけ、もう一度追加してください。"
 error_game_version = "別のゲームバージョン用のアップデートです。何も変更していません。"
+error_no_game_folder = "Fantasy 用のゲームフォルダーが設定されていないため、更新するものがありません。プレイを押すと、足りないものが表示されます。"
 error_loader_version = "手動での再インストールが必要です。何も変更していません。"
 error_run_installer = "MODがインストールされていません。Inazuma Fantasyのインストーラーを実行してください。その後はランチャーが最新に保ちます。"
 error_download = "ダウンロードに失敗しました。何も変更していません。このままプレイできます。"
 error_apply = "インストールできませんでした。loader.log を確認してください。"
 error_update_open = "以前のアップデートを完了も取り消しもできませんでした。バックアップは保持されています。ゲームのファイルを開いている可能性のあるプログラム（ウイルス対策、エクスプローラー）を閉じて、もう一度お試しください。loader.log を確認してください。解決しない場合は、Inazuma Fantasyのインストーラーで「修復」を使ってください。"
+error_update_game_running = "ゲームが起動中です。MODを変更するにはゲームを閉じてください。何も変更されていません。"
 # the Optional mods list (extra update channels) and the removal of one
 optional = "オプションMOD"
 optional_install = "インストール"
@@ -6568,6 +7289,7 @@ eac_button_missing = "パッチ済みアンチチートランチャーが選ば�
 eac_missing_badge = "!"
 eac_missing_notice = "パッチ済みアンチチートランチャーが選ばれていません。ファイルを選ぶまでゲームは起動できません。"
 status_eac_missing = "パッチ済みアンチチートランチャーを選んでください。これがないとゲームは起動しません。"
+old_mods = "プレイするには、次の古い Mod を削除してください：{mods}。これらはすでに {into} に含まれています。"
 launcher_update_notice = "バージョン {version} に新しいランチャーがあります。今すぐ更新してください (ランチャーは再起動します)。"
 launcher_update_button = "ランチャーを更新"
 launcher_checking = "ランチャー: 更新を確認中…"
@@ -6586,6 +7308,10 @@ help_write_option = "自動で設定"
 help_open_folder = "フォルダーを開く"
 help_open_logs = "ログを開く"
 help_open_page = "ダウンロードページを開く"
+help_retry = "もう一度試す"
+help_close_game_retry = "ゲームを閉じてもう一度試す"
+help_install_game = "Steamでゲームをインストール"
+help_choose_library = "フォルダーを選ぶ"
 status_steam_option_in_steam = "Steamの起動オプションはまだ設定されていません：Steamが起動中でした。"
 eac_restore_detail = "最初の切り替え前の状態に、ゲーム本来のファイルを戻します。"
 launch_option = "Steamの起動オプション"
@@ -6626,13 +7352,12 @@ chip_pending = "保留中"
 chip_error = "エラー"
 play_game = "ゲーム {version}"
 play_game_unknown = "ゲームのバージョン不明"
-play_mods_active = "{count}個のMODが有効"
 play_mods_pending = "{count}件の変更が保留中"
 news_title = "新着情報"
 news_none = "このバージョンにはノートがありません。"
 status_title = "状態"
 status_ready = "プレイの準備ができました。"
-status_fantasy_missing = "保存済みの Fantasy フォルダーは使えません：{why}。「設定 › ゲーム」で別のフォルダーを選んでください。"
+status_fantasy_missing = "保存済みの Fantasy フォルダーは使えません：{why}。「設定 › ゲームと Steam」で別のフォルダーを選んでください。"
 mods_search = "MODを検索"
 mods_none_found = "「{search}」に一致するMODはありません。"
 updates_channels = "アップデートチャンネル"
@@ -6703,7 +7428,6 @@ repos_install = "インストール"
 repos_update = "更新"
 repos_remove = "削除"
 repos_mods = "MOD {count} 個"
-mods_tab_installed = "インストール済み"
 repos_open = "開く"
 repos_cancel = "キャンセル"
 repos_installed = "インストール済み"
@@ -6722,7 +7446,7 @@ loading_catalog = "各ソースのModを読み込み中..."
 uninstall = "アンインストール"
 uninstall_yes = "アンインストールして復元"
 uninstall_title = "アンインストール"
-uninstall_detail = "MODを削除し、ランチャーがSteamに設定した内容を元に戻します。"
+uninstall_saves_stay = "セーブデータは残ります。"
 uninstall_confirm = "アンインストールでは次のことを行います。あなたが変更したファイルは残ります。"
 uninstalling = "アンインストール中..."
 uninstalled = "アンインストールしました。Steamはランチャーなし、MODなしでゲームを起動します。"
@@ -6747,6 +7471,10 @@ gv_versions_header = "このPCのバージョン"
 gv_library_title = "ライブラリフォルダ"
 gv_library_none = "未選択（1バージョン約60GB）"
 gv_download_other = "別のバージョン"
+gv_list_title = "ゲームのバージョン"
+gv_list_works = "お使いのVRFWに対応"
+gv_list_other = "お使いのVRFWには非対応"
+gv_list_in_use = "使用中"
 gv_tip_build = "Steamビルド {build} · depot manifest {manifest}"
 gv_tip_manifest = "depot manifest {manifest}"
 gv_library_pick = "ゲームバージョンのライブラリフォルダを選んでください"
@@ -6803,7 +7531,6 @@ gv_manifest_length = "manifest IDは17～20桁です。"
 gv_manifest_depot = "これはゲームのappまたはdepot IDで、manifest IDではありません。"
 gv_manifest_unknown = "VRFWが知らないバージョンです。Modが動かない可能性があります。"
 nav_game = "ゲーム"
-mods_pick_hint = "Modを押すと詳細を表示します。"
 gv_steam_download = "Steam でダウンロード"
 wz_found = "{version} は {folder} にあります"
 eac_file_copy = "ファイル: {file} (保存したコピー)"
@@ -6890,7 +7617,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "すべて"
 mods_filter_on = "有効"
 mods_filter_off = "無効"
-mods_filter = "表示"
 mods_open_folder = "フォルダー"
 mods_open_folder_failed = "Modフォルダーを開けませんでした: {why}"
 mods_rescan = "再読み込み"
@@ -6925,9 +7651,8 @@ release_unchecked = "更新を確認できていません"
 release_new = "新しいバージョン：{version} をインストールできます"
 release_downloading = "{version} をダウンロード中… {percent}%"
 release_unknown = "記録されたバージョンがありません：「インストーラーを開く」で修復できます"
-settings_group_maintenance = "メンテナンス"
-settings_tab_game = "ゲーム"
-settings_tab_steam = "Steam"
+settings_menu_game = "ゲームと Steam"
+settings_menu_repair = "修復"
 settings_tab_access = "早期アクセス"
 settings_tab_advanced = "詳細設定"
 settings_game_folder = "ゲームフォルダー"
@@ -6937,15 +7662,13 @@ steam_option_active = "有効"
 steam_option_inactive = "無効"
 access_key_add = "追加"
 settings_game_launcher = "ゲームランチャー"
-settings_installer = "インストーラー：再インストール・修復"
-settings_installer_open = "開く"
-explain_installer = "公式インストーラーをダウンロードして開き、再インストールや修復を行います。"
+settings_repair = "Mod の修復・再インストール"
+settings_repair_open = "修復"
+explain_installer = "インストール画面を開き、再インストールや修復を行います。"
 error_installer_start = "インストーラーを開けませんでした。もう一度お試しください。"
 error_installer_unpublished = "公開されたインストーラーが見つかりません。GitHubのMODのリリースページから手動でダウンロードしてください。"
-installer_starting = "インストーラーを開いています…"
 linux_installer = "Linux では Mod はここからではなく Linux 用インストーラー（vrfw-mods-installer）でインストールします。{url} からダウンロードし、ターミナルで実行してください。"
 explain_installer_linux = "Linux 用インストーラーのダウンロード先を表示します（Linux では Mod はここからではなくそれでインストールします）。"
-installer_downloading = "インストーラーをダウンロード中：{done} / {total} MB"
 open_installer = "インストーラーを開く"
 gap_folder_gone = "保存されたFantasyフォルダーは使用できません: {why}"
 gap_no_build = "Fantasyが使うゲームのコピー {version} がありません。"
@@ -6993,6 +7716,13 @@ profile_mods_title = "バージョンの MOD"
 profile_mods_question = "プロファイル {name} の MOD をダウンロードしますか？ インストール済みの MOD は別のバージョンのものです。ダウンロードしない場合、プレイはインストール済みの MOD で起動し、次回の起動時にもう一度確認します。"
 profile_mods_get = "ダウンロード"
 profile_mods_keep = "いいえ"
+other_game_title_newer = "お知らせ：{needed} に対応"
+other_game_title_older = "バージョン {needed} が必要です"
+other_game_newer = "{mods} がゲームのバージョン {needed} に対応しました。今は {now} でプレイしています。"
+other_game_safe = "セーブデータはそのままです。あとで切り替える場合は、何も変わりません。"
+other_game_older = "{mods} には、より古いゲームのバージョン {needed} が必要です。今は {now} でプレイしています。"
+other_game_change = "{needed} に切り替える"
+other_game_keep = "{now} のまま"
 version_needs_key = "アクセスキーが必要です"
 version_needs_key_tip = "{channel} は非公開バージョンです: 押してアクセスキーを貼り付け"
 version_private_tip = "{channel}: チームの非公開バージョン (VRFW とあなたの MOD 入り)"
@@ -7039,9 +7769,9 @@ data = "数据"
 
 [defaults.boot_splash.text.zh_hans.launcher]
 welcome_title = "开始之前"
-welcome_body = "感谢游玩！如果遇到问题：\n1. 阅读我们 Discord 的安装频道。\n2. 在那里使用 Celia Hills 机器人的命令 /help installation。\n3. 只有在那里找不到答案时，才到提问频道询问其他玩家。"
+welcome_body = "感谢游玩！如果遇到问题：\n1. 阅读我们 Discord 的安装频道。\n2. 在那里使用 Celia Hills 机器人的命令 /help install。\n3. 只有在那里找不到答案时，才到提问频道询问其他玩家。"
 welcome_discord = "打开我们的 Discord"
-welcome_hold = "按住以同意"
+welcome_accept = "同意"
 download_required = "下载 {required}"
 cancel = "取消"
 home = "主页"
@@ -7106,11 +7836,13 @@ error_newer_format = "此更新需要更新版本的启动器。请打开 Inazum
 error_release_outside = "此版本带有你的安装尚不认识的模组。请打开 Inazuma Fantasy 安装程序进行更新。你仍然可以游戏。"
 error_key_changed = "自你添加以来,此仓库的签名密钥已更改,因此被拒绝。只有作者公布了新密钥时才重新添加。"
 error_game_version = "此更新适用于其他游戏版本。未做任何更改。"
+error_no_game_folder = "还没有为 Fantasy 设置游戏文件夹，因此没有可更新的内容。按“开始游戏”会说明缺少什么。"
 error_loader_version = "此更新需要手动重新安装。未做任何更改。"
 error_run_installer = "未安装模组。请运行 Inazuma Fantasy 安装程序；之后由启动器保持更新。"
 error_download = "下载失败。未做任何更改。你仍可以开始游戏。"
 error_apply = "无法安装更新。请查看 loader.log。"
 error_update_open = "之前的更新既无法完成也无法撤销；其备份已保留。请关闭可能占用游戏文件的程序（杀毒软件、文件资源管理器）后重试。请查看 loader.log。如果问题仍在，请在 Inazuma Fantasy 安装程序中使用“修复”。"
+error_update_game_running = "游戏正在运行：请先关闭游戏再更改模组。没有更改任何内容。"
 # the Optional mods list (extra update channels) and the removal of one
 optional = "可选模组"
 optional_install = "安装"
@@ -7174,6 +7906,7 @@ eac_button_missing = "未选择修改过的反作弊启动器，游戏无法启�
 eac_missing_badge = "!"
 eac_missing_notice = "未选择修改过的反作弊启动器：选择该文件前游戏无法启动。"
 status_eac_missing = "请选择修改过的反作弊启动器：没有它游戏无法启动。"
+old_mods = "请移除以下旧模组后再开始游戏：{mods}。它们已包含在 {into} 中。"
 launcher_update_notice = "版本 {version} 中有新的启动器：现在更新（启动器会重新打开）。"
 launcher_update_button = "更新启动器"
 launcher_checking = "启动器：正在检查更新…"
@@ -7192,6 +7925,10 @@ help_write_option = "帮我设置"
 help_open_folder = "打开文件夹"
 help_open_logs = "打开日志"
 help_open_page = "打开下载页面"
+help_retry = "重试"
+help_close_game_retry = "关闭游戏并重试"
+help_install_game = "在 Steam 中安装游戏"
+help_choose_library = "选择文件夹"
 status_steam_option_in_steam = "Steam 启动选项尚未设置：Steam 当时正在运行。"
 eac_restore_detail = "把游戏自带的文件恢复到第一次切换之前的样子。"
 launch_option = "Steam 启动选项"
@@ -7232,13 +7969,12 @@ chip_pending = "待处理"
 chip_error = "错误"
 play_game = "游戏 {version}"
 play_game_unknown = "游戏版本未知"
-play_mods_active = "{count} 个模组已启用"
 play_mods_pending = "{count} 项更改待处理"
 news_title = "新内容"
 news_none = "此版本没有说明。"
 status_title = "状态"
 status_ready = "可以开始游戏了。"
-status_fantasy_missing = "已保存的 Fantasy 文件夹无法使用：{why}。请在「设置 › 游戏」中选择其他文件夹。"
+status_fantasy_missing = "已保存的 Fantasy 文件夹无法使用：{why}。请在「设置 › 游戏与 Steam」中选择其他文件夹。"
 mods_search = "搜索模组"
 mods_none_found = "没有模组匹配「{search}」。"
 updates_channels = "更新渠道"
@@ -7309,7 +8045,6 @@ repos_install = "安装"
 repos_update = "更新"
 repos_remove = "移除"
 repos_mods = "{count} 个模组"
-mods_tab_installed = "已安装"
 repos_open = "打开"
 repos_cancel = "取消"
 repos_installed = "已安装"
@@ -7328,7 +8063,7 @@ loading_catalog = "正在读取每个来源的模组..."
 uninstall = "卸载"
 uninstall_yes = "卸载并恢复"
 uninstall_title = "卸载"
-uninstall_detail = "移除模组，并撤销启动器在 Steam 中所做的设置。"
+uninstall_saves_stay = "存档会保留。"
 uninstall_confirm = "卸载会执行以下操作。你修改过的文件会保留。"
 uninstalling = "正在卸载..."
 uninstalled = "已卸载。Steam 现在会在没有启动器和模组的情况下启动游戏。"
@@ -7353,6 +8088,10 @@ gv_versions_header = "此电脑上的版本"
 gv_library_title = "库文件夹"
 gv_library_none = "未选择（每个版本约 60 GB）"
 gv_download_other = "其他版本"
+gv_list_title = "游戏版本"
+gv_list_works = "适用于你的 VRFW"
+gv_list_other = "不适用于你的 VRFW"
+gv_list_in_use = "使用中"
 gv_tip_build = "Steam 构建 {build} · depot manifest {manifest}"
 gv_tip_manifest = "depot manifest {manifest}"
 gv_library_pick = "选择游戏版本的库文件夹"
@@ -7409,7 +8148,6 @@ gv_manifest_length = "manifest ID 为 17 到 20 位数字。"
 gv_manifest_depot = "这是游戏的 app 或 depot ID，不是 manifest ID。"
 gv_manifest_unknown = "VRFW 不认识此版本：Mod 可能无法运行。"
 nav_game = "游戏"
-mods_pick_hint = "点击一个 Mod 查看详情。"
 gv_steam_download = "用 Steam 下载"
 wz_found = "{version} 位于 {folder}"
 eac_file_copy = "文件：{file}（已保存的副本）"
@@ -7496,7 +8234,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "全部"
 mods_filter_on = "已启用"
 mods_filter_off = "已停用"
-mods_filter = "显示"
 mods_open_folder = "文件夹"
 mods_open_folder_failed = "无法打开模组文件夹：{why}"
 mods_rescan = "重新读取"
@@ -7531,9 +8268,8 @@ release_unchecked = "未检查更新"
 release_new = "新版本：{version} 可以安装"
 release_downloading = "正在下载 {version}… {percent}%"
 release_unknown = "没有记录的版本：「打开安装程序」可修复"
-settings_group_maintenance = "维护"
-settings_tab_game = "游戏"
-settings_tab_steam = "Steam"
+settings_menu_game = "游戏与 Steam"
+settings_menu_repair = "修复"
 settings_tab_access = "抢先体验"
 settings_tab_advanced = "高级"
 settings_game_folder = "游戏文件夹"
@@ -7543,15 +8279,13 @@ steam_option_active = "已启用"
 steam_option_inactive = "已停用"
 access_key_add = "添加"
 settings_game_launcher = "游戏启动程序"
-settings_installer = "安装程序：重新安装或修复"
-settings_installer_open = "打开"
-explain_installer = "下载官方安装程序并打开，用于重新安装或修复。"
+settings_repair = "修复或重新安装模组"
+settings_repair_open = "修复"
+explain_installer = "打开安装窗口，用于重新安装或修复。"
 error_installer_start = "无法启动安装程序。请重试。"
 error_installer_unpublished = "未找到已发布的安装程序。请从 GitHub 上模组的发布页面手动下载。"
-installer_starting = "正在打开安装程序…"
 linux_installer = "在 Linux 上，模组要用 Linux 安装程序（vrfw-mods-installer）安装，而不是在这里：请从 {url} 下载，并在终端中运行。"
 explain_installer_linux = "显示 Linux 安装程序的下载位置（在 Linux 上，模组用它安装，而不是在这里）。"
-installer_downloading = "正在下载安装程序：{done} / {total} MB"
 open_installer = "打开安装程序"
 gap_folder_gone = "保存的 Fantasy 文件夹已无法使用：{why}"
 gap_no_build = "缺少 Fantasy 使用的游戏副本 {version}。"
@@ -7599,6 +8333,13 @@ profile_mods_title = "版本的模组"
 profile_mods_question = "要下载配置 {name} 的模组吗？已安装的模组属于另一个版本；不下载的话，「开始游戏」会启动已安装的模组，启动器下次打开时会再次询问。"
 profile_mods_get = "下载"
 profile_mods_keep = "否"
+other_game_title_newer = "新消息：现已支持 {needed}"
+other_game_title_older = "需要版本 {needed}"
+other_game_newer = "{mods} 已更新，适用于游戏版本 {needed}。你现在用的是 {now}。"
+other_game_safe = "你的存档不会被改动。如果想以后再说，一切保持不变。"
+other_game_older = "{mods} 需要较旧的游戏版本：{needed}。你现在用的是 {now}。"
+other_game_change = "切换到 {needed}"
+other_game_keep = "继续使用 {now}"
 version_needs_key = "需要访问密钥"
 version_needs_key_tip = "{channel} 是私有版本：点击粘贴它的访问密钥"
 version_private_tip = "{channel}：团队的私有版本，含 VRFW 和你的模组"
@@ -7645,9 +8386,9 @@ data = "資料"
 
 [defaults.boot_splash.text.zh_hant.launcher]
 welcome_title = "開始之前"
-welcome_body = "感謝遊玩！如果遇到問題：\n1. 閱讀我們 Discord 的安裝頻道。\n2. 在那裡使用 Celia Hills 機器人的指令 /help installation。\n3. 只有在那裡找不到答案時，才到提問頻道詢問其他玩家。"
+welcome_body = "感謝遊玩！如果遇到問題：\n1. 閱讀我們 Discord 的安裝頻道。\n2. 在那裡使用 Celia Hills 機器人的指令 /help install。\n3. 只有在那裡找不到答案時，才到提問頻道詢問其他玩家。"
 welcome_discord = "開啟我們的 Discord"
-welcome_hold = "按住以同意"
+welcome_accept = "同意"
 download_required = "下載 {required}"
 cancel = "取消"
 home = "主頁"
@@ -7712,11 +8453,13 @@ error_newer_format = "此更新需要較新版本的啟動器。請開啟 Inazum
 error_release_outside = "此版本帶有你的安裝尚不認識的模組。請開啟 Inazuma Fantasy 安裝程式進行更新。你仍然可以遊戲。"
 error_key_changed = "自你加入以來,此儲存庫的簽章金鑰已變更,因此被拒絕。只有作者公布了新金鑰時才重新加入。"
 error_game_version = "此更新適用於其他遊戲版本。未做任何變更。"
+error_no_game_folder = "尚未為 Fantasy 設定遊戲資料夾，因此沒有可更新的內容。按「開始遊戲」會說明缺少什麼。"
 error_loader_version = "此更新需要手動重新安裝。未做任何變更。"
 error_run_installer = "未安裝模組。請執行 Inazuma Fantasy 安裝程式；之後由啟動器保持更新。"
 error_download = "下載失敗。未做任何變更。你仍可以開始遊戲。"
 error_apply = "無法安裝更新。請查看 loader.log。"
 error_update_open = "先前的更新既無法完成也無法復原；其備份已保留。請關閉可能佔用遊戲檔案的程式（防毒軟體、檔案總管）後重試。請查看 loader.log。如果問題仍在，請在 Inazuma Fantasy 安裝程式中使用「修復」。"
+error_update_game_running = "遊戲正在執行：請先關閉遊戲再變更模組。沒有變更任何內容。"
 # the Optional mods list (extra update channels) and the removal of one
 optional = "可選模組"
 optional_install = "安裝"
@@ -7781,6 +8524,7 @@ eac_button_missing = "未選擇修改過的反作弊啟動器，遊戲無法啟�
 eac_missing_badge = "!"
 eac_missing_notice = "未選擇修改過的反作弊啟動器：選擇該檔案前遊戲無法啟動。"
 status_eac_missing = "請選擇修改過的反作弊啟動器：沒有它遊戲無法啟動。"
+old_mods = "請移除以下舊模組後再開始遊戲：{mods}。它們已包含在 {into} 中。"
 launcher_update_notice = "版本 {version} 中有新的啟動器：現在更新（啟動器會重新開啟）。"
 launcher_update_button = "更新啟動器"
 launcher_checking = "啟動器：正在檢查更新…"
@@ -7799,6 +8543,10 @@ help_write_option = "幫我設定"
 help_open_folder = "開啟資料夾"
 help_open_logs = "開啟記錄"
 help_open_page = "開啟下載頁面"
+help_retry = "重試"
+help_close_game_retry = "關閉遊戲並重試"
+help_install_game = "在 Steam 中安裝遊戲"
+help_choose_library = "選擇資料夾"
 status_steam_option_in_steam = "Steam 啟動選項尚未設定：Steam 當時正在執行。"
 eac_restore_detail = "把遊戲自帶的檔案還原到第一次切換之前的樣子。"
 launch_option = "Steam 啟動選項"
@@ -7839,13 +8587,12 @@ chip_pending = "待處理"
 chip_error = "錯誤"
 play_game = "遊戲 {version}"
 play_game_unknown = "遊戲版本未知"
-play_mods_active = "{count} 個模組已啟用"
 play_mods_pending = "{count} 項變更待處理"
 news_title = "新內容"
 news_none = "此版本沒有說明。"
 status_title = "狀態"
 status_ready = "可以開始遊戲了。"
-status_fantasy_missing = "已儲存的 Fantasy 資料夾無法使用：{why}。請在「設定 › 遊戲」中選擇其他資料夾。"
+status_fantasy_missing = "已儲存的 Fantasy 資料夾無法使用：{why}。請在「設定 › 遊戲與 Steam」中選擇其他資料夾。"
 mods_search = "搜尋模組"
 mods_none_found = "沒有模組符合「{search}」。"
 updates_channels = "更新管道"
@@ -7916,7 +8663,6 @@ repos_install = "安裝"
 repos_update = "更新"
 repos_remove = "移除"
 repos_mods = "{count} 個模組"
-mods_tab_installed = "已安裝"
 repos_open = "開啟"
 repos_cancel = "取消"
 repos_installed = "已安裝"
@@ -7935,7 +8681,7 @@ loading_catalog = "正在讀取每個來源的模組..."
 uninstall = "解除安裝"
 uninstall_yes = "解除安裝並還原"
 uninstall_title = "解除安裝"
-uninstall_detail = "移除模組，並復原啟動器在 Steam 中所做的設定。"
+uninstall_saves_stay = "存檔會保留。"
 uninstall_confirm = "解除安裝會執行以下操作。你修改過的檔案會保留。"
 uninstalling = "正在解除安裝..."
 uninstalled = "已解除安裝。Steam 現在會在沒有啟動器和模組的情況下啟動遊戲。"
@@ -7960,6 +8706,10 @@ gv_versions_header = "此電腦上的版本"
 gv_library_title = "庫資料夾"
 gv_library_none = "未選擇（每個版本約 60 GB）"
 gv_download_other = "其他版本"
+gv_list_title = "遊戲版本"
+gv_list_works = "適用於你的 VRFW"
+gv_list_other = "不適用於你的 VRFW"
+gv_list_in_use = "使用中"
 gv_tip_build = "Steam 建置 {build} · depot manifest {manifest}"
 gv_tip_manifest = "depot manifest {manifest}"
 gv_library_pick = "選擇遊戲版本的庫資料夾"
@@ -8016,7 +8766,6 @@ gv_manifest_length = "manifest ID 為 17 到 20 位數字。"
 gv_manifest_depot = "這是遊戲的 app 或 depot ID，不是 manifest ID。"
 gv_manifest_unknown = "VRFW 不認識此版本：Mod 可能無法運作。"
 nav_game = "遊戲"
-mods_pick_hint = "點擊一個 Mod 查看詳情。"
 gv_steam_download = "用 Steam 下載"
 wz_found = "{version} 位於 {folder}"
 eac_file_copy = "檔案：{file}（已保存的副本）"
@@ -8103,7 +8852,6 @@ news_card_head = "{news} · {title}"
 mods_filter_all = "全部"
 mods_filter_on = "已啟用"
 mods_filter_off = "已停用"
-mods_filter = "顯示"
 mods_open_folder = "資料夾"
 mods_open_folder_failed = "無法開啟模組資料夾：{why}"
 mods_rescan = "重新讀取"
@@ -8138,9 +8886,8 @@ release_unchecked = "未檢查更新"
 release_new = "新版本：{version} 可以安裝"
 release_downloading = "正在下載 {version}… {percent}%"
 release_unknown = "沒有記錄的版本：「開啟安裝程式」可修復"
-settings_group_maintenance = "維護"
-settings_tab_game = "遊戲"
-settings_tab_steam = "Steam"
+settings_menu_game = "遊戲與 Steam"
+settings_menu_repair = "修復"
 settings_tab_access = "搶先體驗"
 settings_tab_advanced = "進階"
 settings_game_folder = "遊戲資料夾"
@@ -8150,15 +8897,13 @@ steam_option_active = "已啟用"
 steam_option_inactive = "已停用"
 access_key_add = "新增"
 settings_game_launcher = "遊戲啟動程式"
-settings_installer = "安裝程式：重新安裝或修復"
-settings_installer_open = "開啟"
-explain_installer = "下載官方安裝程式並開啟，用於重新安裝或修復。"
+settings_repair = "修復或重新安裝模組"
+settings_repair_open = "修復"
+explain_installer = "開啟安裝視窗，用於重新安裝或修復。"
 error_installer_start = "無法啟動安裝程式。請重試。"
 error_installer_unpublished = "找不到已發佈的安裝程式。請從 GitHub 上模組的發佈頁面手動下載。"
-installer_starting = "正在開啟安裝程式…"
 linux_installer = "在 Linux 上，模組要用 Linux 安裝程式（vrfw-mods-installer）安裝，而不是在這裡：請從 {url} 下載，並在終端機中執行。"
 explain_installer_linux = "顯示 Linux 安裝程式的下載位置（在 Linux 上，模組用它安裝，而不是在這裡）。"
-installer_downloading = "正在下載安裝程式：{done} / {total} MB"
 open_installer = "開啟安裝程式"
 gap_folder_gone = "儲存的 Fantasy 資料夾已無法使用：{why}"
 gap_no_build = "缺少 Fantasy 使用的遊戲副本 {version}。"
@@ -8206,6 +8951,13 @@ profile_mods_title = "版本的模組"
 profile_mods_question = "要下載設定檔 {name} 的模組嗎？已安裝的模組屬於另一個版本；不下載的話，「開始遊戲」會啟動已安裝的模組，啟動器下次開啟時會再次詢問。"
 profile_mods_get = "下載"
 profile_mods_keep = "否"
+other_game_title_newer = "新消息：現已支援 {needed}"
+other_game_title_older = "需要版本 {needed}"
+other_game_newer = "{mods} 已更新，適用於遊戲版本 {needed}。你現在用的是 {now}。"
+other_game_safe = "你的存檔不會被更動。如果想以後再說，一切保持不變。"
+other_game_older = "{mods} 需要較舊的遊戲版本：{needed}。你現在用的是 {now}。"
+other_game_change = "切換到 {needed}"
+other_game_keep = "繼續使用 {now}"
 version_needs_key = "需要存取金鑰"
 version_needs_key_tip = "{channel} 是私人版本：點擊貼上它的存取金鑰"
 version_private_tip = "{channel}：團隊的私人版本，含 VRFW 和你的模組"
@@ -8270,6 +9022,27 @@ focusPowerChargeUseRate = 1.0
 max_age = 30.0
 # Seconds after which an aura played in a cut-in is removed even without a detach or cut-in end.
 max_life = 20.0
+# An `in_shot` cut-in counts as met by the shot when it starts at most this many seconds after the shot's last frame of flight.
+in_shot_gap = 0.5
+# Parts of the names (any case) of the meshes with which a cut-in's own effect draws an aura on its ball, painted in the
+# colour of the shot's element: not drawn while the ball has the shot's aura.
+own_aura = ["ballaura", "ball_aura", "balllight", "ball_light", "aura_light", "f_ball_wave", "c_ball_wave_b", "ball_wave_white"]
+
+# The scene ball's joint that carries the aura of an entry with `heading`: it takes the place of the joint that moves the
+# ball and turns along its path, without its spin; the ball itself stays where the animation has it.
+[defaults.cutin_aura.heading]
+parents = ["output"]
+carrier = "c_global_0_0"
+moved = "c_c_1_0"
+# Metres between two looks at the path, and metres in one frame that are a cut to another place.
+step = 0.03
+jump = 3.0
+# The heading starts as a guess from the ball's animation: metres the ball keeps another direction before that replaces the guess.
+settle = 0.4
+# Metres the ball keeps a new direction before a sharp turn (over `same` degrees) is followed: a ball shaken by the keeper or
+# bouncing off a hand does not turn its aura through them.
+turn = 2.0
+same = 60.0
 
 # Rule id or id prefix -> aura scale on the cut-in ball (a rule's own `cutin_scale` wins; longest key wins).
 [defaults.cutin_aura.rules]
@@ -8278,7 +9051,9 @@ max_life = 20.0
 [defaults.cutin_aura.ball]
 # Actor name prefix of the cut-in ball.
 actor = "b000001"
-# Joint the aura follows.
+# The aura looks along the ball's path (`[heading]` above); false = it hangs from `joint` and turns with it.
+heading = true
+# Joint the aura follows without `heading`.
 joint = "c_c_1_0"
 # Multiplier of the rule's `cutin_scale` for this event family.
 scale = 1.0
@@ -8336,7 +9111,7 @@ parts_list = "m_CharaEditPartsDataList"
 parts_columns = { id = "id", icon = "textureName", model_hashes = ["resourceName1", "resourceName2"], model_names = ["resourceNameStr1", "resourceNameStr2"], order = "viewNo", value = "itemNo" }
 info_list = "m_CharaEditPartsInfoList"
 info_columns = { parts_type = "faceSettingType", rows = "partsData" }
-# Items the editor's part list widget keeps (nie.exe v7.2.1 FUN_14102eb00 stops at 0x80).
+# Items the editor's part list widget keeps (nie.exe v7.3.1 FUN_14102bc50 stops at 0x80).
 list_capacity = 128
 head_models = "data/common/chr/_face"
 head_textures = "data/dx11/chr/_face"
@@ -8360,11 +9135,18 @@ tint = { chroma_tolerance = 0.06, luma_range = [0.3, 1.7] }
 # The hair atlas's textures a new hair paints its cell of: base and mask are made from the head's colour texture, the
 # occlusion is the head's. A free cell of hair_10spm is black (no shine); hair_10line and hair_10sp have no cells.
 textures = { base = "hair_10", mask = "hair_10msk", copy = { hair_10oc = "oc" } }
+# A character's hair is a shell 2 to 5 cm over the bare cap (hairB000) every back of the game is made on, so a front or a
+# back goes down by its height, to `lift` over the cap (the crown of the game's backs: median 0, 9 in 10 under 1 cm). The
+# height in a direction is what a fifth (`share`) of the head's surface within `window` degrees stays under, blended over
+# `blend` degrees. A front goes down from the hairline back (`face`: none up to the first angle from straight ahead, all from
+# the second one), hanging hair less and less under the rim of the cap (`hang`: all down to the first height, none under the second). A
+# front goes no nearer than `lift` to the editor's face.
+seat = { lift = 0.003, window = 25.0, share = 0.2, blend = 12.0, face = [25.0, 50.0], hang = [0.08, -0.04] }
 # A split hair's halves close on that cap: the triangles of the other half within `touch` of a half go down to the cap,
 # which they reach at `reach` from it.
 seam = { touch = 0.015, reach = 0.045 }
 # Every editor hair is drawn from this one atlas of 16 x 16 cells. `free`: the cells no UV of the game's hairs reaches
-# (v7.2.1); they are white in the base, green in the mask. They hold 96 new hairs; the two lists have room for 95.
+# (v7.3.1); they are white in the base, green in the mask. They hold 96 new hairs; the two lists have room for 95.
 [defaults.editor_hair.hair_atlas]
 file = "data/dx11/chr/_face/20_edit/_hairtex/hair_10.g4tx"
 grid = 16
@@ -8377,7 +9159,7 @@ style = { parts_type = 4, recipe_field = 11, model = "whole" }
 front = { parts_type = 5, recipe_field = 12, model = "front" }
 
 # The kinds of hair models. A row has two model columns: the game loads the first from _hairF and the second from _hairB
-# (nie.exe v7.2.1 FUN_1417392e0), its whole hairs (hairU) too, so _hairU is never read. hairB000 is the bare cap inside
+# (nie.exe v7.3.1 FUN_141736c10), its whole hairs (hairU) too, so _hairU is never read. hairB000 is the bare cap inside
 # every back of the game: a split hair's back keeps it, and any front hair lies on it.
 [defaults.editor_hair.models]
 whole = { template = "_hairB/hairU001", slot = 1, prefix = "hairU" }
@@ -8481,6 +9263,10 @@ seed = 1
 facing = "own"
 tiles = [1.0, 1.0]
 flow = [0.0, 0.0]
+sides = 48
+facets = false
+taper = [1.0, 1.0]
+stretch = [1.0, 1.0, 1.0]
 size_over_life = [[0.0, 1.0]]
 color = [[0.0, 1.0, 1.0, 1.0]]
 opacity = [[0.0, 1.0]]
@@ -8516,6 +9302,111 @@ count = 3
 count = 7
 crooked = 1.0
 blend = "cover"
+
+[defaults.effect.layers.forms.ball]
+blend = "cover"
+
+[defaults.effect.layers.forms.dome]
+radius = 20.0
+blend = "cover"
+
+[defaults.effect.layers.forms.column]
+radius = 0.2
+top_radius = 0.2
+length = 2.0
+blend = "cover"
+
+[defaults.effect.layers.forms.hoop]
+blend = "cover"
+
+[defaults.effect.layers.forms.crystal]
+radius = 0.2
+sides = 6
+facets = true
+blend = "cover"
+
+[defaults.effect.layers.forms.stone]
+radius = 0.3
+sides = 9
+facets = true
+crooked = 1.0
+blend = "cover"
+
+[defaults.effect.layers.forms.cloud]
+radius = 1.0
+count = 7
+crooked = 1.0
+blend = "cover"
+
+[defaults.effect.layers.forms.feather]
+length = 0.5
+width = 0.14
+crooked = 0.5
+blend = "cover"
+
+[defaults.effect.layers.forms.card]
+blend = "cover"
+
+[defaults.effect.layers.forms.turned]
+outline = [[0.0, 0.0], [0.3, 0.0], [0.12, 0.3], [0.12, 1.2], [0.25, 1.4], [0.0, 1.8]]
+blend = "cover"
+
+[defaults.effect.layers.forms.tube]
+points = [[0.0, 0.0, 0.0], [0.3, 0.6, 0.0], [0.0, 1.2, 0.0]]
+blend = "cover"
+
+[defaults.effect.layers.forms.ribbon]
+points = [[0.0, 0.0, 0.0], [0.3, 0.6, 0.0], [0.0, 1.2, 0.0]]
+width = 0.2
+blend = "cover"
+
+[defaults.effect.layers.forms.slash]
+radius = 1.5
+width = 0.5
+turns = 0.55
+
+# What `tremble`, `copies`, `paint` and `shatter` leave out, in a layer that writes them.
+[defaults.effect.layers.extras.tremble]
+far = [0.05, 0.05, 0.05]
+turn = [0.0, 0.0, 0.0]
+rate = 20.0
+dies = true
+seed = 1
+
+[defaults.effect.layers.extras.copies]
+count = 6
+spread = "ring"
+radius = 1.0
+arc = 360.0
+step = [0.5, 0.0, 0.0]
+area = [2.0, 1.0, 2.0]
+outward = true
+every = 0.0
+shuffle = false
+turn = [0.0, 0.0, 0.0]
+size = [1.0, 1.0]
+seed = 1
+
+[defaults.effect.layers.extras.paint]
+by = "light"
+tones = [[0.0, 0.32, 0.34, 0.45], [0.42, 0.66, 0.68, 0.76], [0.72, 1.0, 1.0, 1.0]]
+clear = [[0.0, 1.0]]
+soft = 0.0
+sun = [0.3, 0.86, 0.42]
+grain = [4, 4]
+seed = 1
+reveal = [[0.0, 1.0]]
+
+[defaults.effect.layers.extras.shatter]
+at = 30
+pieces = 14
+speed = [1.5, 4.0]
+push = [0.0, 2.5, 0.0]
+gravity = 9.8
+floor = 0.0
+bounce = 0.35
+spin = 540.0
+seed = 1
 
 [defaults.effect.event_lists]
 eff = "data/common/event_cfg/eff/%s_eff.cfg.bin"
@@ -8614,8 +9505,8 @@ inventory_titles = 8000
 stat_max = 9999
 
 # Highest match power (as shown in the match). Above it the power saturates instead of wrapping; past 214748 (the most
-# the game's 32-bit field holds) the power travels as a ticket (docs/plans/match-power-ceiling.md). 1..16777215.
-power_max = 999999
+# the game's 32-bit field holds) the power travels as a ticket (docs/plans/match-power-ceiling.md). 1..999999999 (nine digits, what the match numbers draw).
+power_max = 999999999
 
 # Tactic rows of the team dock's «TÁCTICAS» panel (retail 3; the engine keeps 4 slots per team, slot 3 is the super
 # tactic in the match). Rows past 3 are drawn locked and never edited (docs/framework/limits.md, «Team dock tactic rows»).
@@ -8625,8 +9516,7 @@ dock_tactic_rows = 3
 # in a local bank folder beside the game's files and «Gestión de fotos» turns pages with L3 / R3 (docs/framework/photo-bank.md).
 photo_library = 64
 
-# `characters` (docs/framework/limits.md §6) is not set here: the game keeps its own pool and handle index until the
-# native capacity work resumes (docs/plans/capacity-implementation-plan.md). A mod may still declare it.
+# `characters` (docs/framework/limits.md §6) is in [config.limits]: the game's memory is made before the mods are read.
 
 # --- squad: card-type limits (a count or "unlimited"; any value above retail lifts the limit) ---
 [defaults.limits.limits.squad]
@@ -8948,7 +9838,7 @@ title_items = [127937052]
 menus = [
     "victory_road_top_menu",                   # the mode's hub (entry screen)
     "victory_road_seasonal_menu",              # season player registration (seasonal cards)
-    "victory_road_casual_match_window",        # casual match against players or bots (v7.2.1)
+    "victory_road_casual_match_window",        # casual match against players or bots (v7.3.1)
     "victory_road_select_region_menu",         # tournament server region
     "victory_road_temp_select_region_menu",    # tournament server region (first entry)
 ]
@@ -8987,7 +9877,7 @@ visual_retry_frames = 600
 [defaults.pose_row.layout]
 rows = 10  # list rows shown at once
 # frames the focus rests before the models of the entry (the rows / columns that came into view) are built: moving fast
-# past entries builds only the one it stops on (60 = 1 s; the carousel band follows its own `info.settle_frames`)
+# past entries builds only the one it stops on (60 = 1 s)
 settle_frames = 12
 list = { x = 60, y = 160, w = 560, h = 74, gap = 8 }
 panel = { x = 650, y = 160, w = 1220, h = 800 }
@@ -9000,12 +9890,7 @@ feet_y = 668
 head_y = 338
 # the card under each model
 card = { w = 230, h = 196, y = 700, bar = 6 }
-# a shelf entry's place plate under each model (the focused one marked) and its line's scale
-place = { w = 200, h = 44, y = 700, scale = 0.6 }
-# the turntable (turn = true): degrees per frame at full tilt / per held frame of L2 / R2, the analog axis
-# (CMND_GET_ANALOG_VALUE index: 2 = the right stick's x; false = L2 / R2 only) and its dead zone
-turn = { speed = 3, stick = 2, dead = 0.2 }
-art = { panel_ground = ["#/menu/30_vsroute/vsroute01/vsroute01_15/vsroute01_15.g4tx", "list_base01"], list_row = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_off"], list_row_focus = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_on"], list_badge = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], card = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_off"], tag_owned = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], tag_new = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_1 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_2 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_3 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_4 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], place = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_off"], place_focus = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_on"] }
+art = { panel_ground = ["#/menu/30_vsroute/vsroute01/vsroute01_15/vsroute01_15.g4tx", "list_base01"], list_row = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_off"], list_row_focus = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_on"], list_badge = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], card = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base01_off"], tag_owned = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], tag_new = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_1 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_2 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_3 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"], position_4 = ["#/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4tx", "list_base_xs01_gray"] }
 
 [defaults.pose_row.layout.node_panel]
 title = { x = 40, y = 42, w = 890, h = 70, scale = 1.15 }
@@ -9048,123 +9933,6 @@ side_panel = ["#/menu/30_vsroute/vsroute01/vsroute01_15/vsroute01_15.g4tx", "lis
 # the list's scroll arrows: the battle HUD's blue chevrons (btl01_01, in the screen's res)
 arrow_up = ["#/menu/02_btl/btl01/btl01_01/btl01_01.g4tx", "chr_arrow01_u"]
 arrow_down = ["#/menu/02_btl/btl01/btl01_01/btl01_01.g4tx", "chr_arrow01_d"]
-
-[defaults.pose_row.layout.shelf]
-# the shelf style: the rows built at once (each place takes (models - 1) / (rows x places a row) model slots; 1 slot
-# holds the module, so 11 slots = 1 row of 5 places, pedestal + figure)
-# 3 rows: the focused row and the rows above and below it, every row the view shows (31 slots = 1 + 3 x 5 x 2); the
-# view stays on the focused row whatever the count
-rows = 3
-# the shelf's depth: the pose row's model depth (-2.35, 206 px/m, 9.32 m across the screen; the module is built 9.0 m
-# wide to fill it)
-model_z = -2.35
-# screen px of the module's centre line and of the focused row's floor
-x = 960
-floor_y = 610
-# the scroll: the share of the remaining way covered each frame (1 = a jump)
-glide = 0.25
-# the band under the shelf: its ground, the focused row's category and count, the focused place's name (left) and
-# its text (right column: cut by words into `lines` lines `line` px apart, each at most `box` px at scale 1, the
-# width the text node shows without squeezing), the hint (when the declaration has one)
-# the text's lines span `width` px from `x` (to the panel's right edge): each is word runs of at most one `box`, side by side
-panel = { x = 0, y = 780, w = 1920, h = 230 }
-category = { x = 80, y = 812, scale = 0.7 }
-title = { x = 80, y = 862, scale = 1.25 }
-info = { x = 900, y = 812, scale = 0.8, width = 960, box = 560, line = 30, lines = 6 }
-hint = { x = 80, y = 970, scale = 0.7 }
-# a place's progress (its `progress`: label, done, goal) under its name: «label   done / goal» and a bar filled done / goal
-progress = { x = 80, y = 922, scale = 0.8 }
-bar = { x = 80, y = 952, w = 640, h = 10 }
-# the line between the name column and the description column
-divider = { x = 860, y = 804, w = 2, h = 186 }
-# the game's menu cursor sprite (art role `cursor`) left of the focused place: its centre dx px left of the place's
-# centre and dy px above its floor, w x h px
-cursor = { dx = 135, dy = 130, w = 73, h = 82 }
-# A on a place not locked: the view moves to it (every model moved alike, as a camera move) so it stands `distance`
-# metres from the camera, its point `height` metres over its floor at screen px `x` / `y`; `glide` the share of the way
-# per frame; LEFT / RIGHT or the right stick turn its models (`turn`: degrees per frame, analog axis, dead zone); B back
-inspect = { distance = 9.0, x = 960, y = 450, height = 0.63, glide = 0.2, turn = { speed = 3, stick = 2, dead = 0.2 } }
-
-[defaults.pose_row.layout.shelf.art]
-# the game's list cursor (cmn05_01, sprite cur01), drawn as a plate: the cursor layer follows the list's off-screen
-# input anchor
-cursor = ["#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx", "cur01"]
-
-[defaults.pose_row.layout.carousel]
-# the carousel style (docs/framework/pose-row.md §3.3): a row of tall cards, one per entry, scrolled sideways; the
-# focused card opens a panel at its right with the entry's places as `grid.rows` rows of figures; a band under them
-# the band figure's depth: the pose row's model depth (-2.35, 206 px/m)
-model_z = -2.35
-# the engine's free cursor (virtual mouse pointer): off on the carousel (it showed as a second cursor)
-free_cursor = false
-# the header: `top_bar = true` lets the top bar shortcuts (docs/framework/top-bar.md; a mod declares the bar's layers on
-# vrfw_pose_row_menu) show on it (VRFW.pose_row.top_bar_shown, the host's gate); `header.title` / `header.count`
-# false leave out the header's title and the earned / total count at its right end
-top_bar = true
-header = { title = false, count = false }
-# the screen's own ground (background pass: the menu background is hidden, it would cover the models)
-backdrop = { x = 0, y = 0, w = 1920, h = 1080, priority = 452 }
-# the cards: the first card's left edge and top, size, gap; `lead` cards kept before the focused one when the row
-# scrolls, `glide` the share of the way per frame (1 = a jump); `dark_text` the cards' text dark (false: light); the
-# icon (`width` = its share of the card's width, centred, `dy` px under the card's top), the name written along the
-# card (from `dy` px under its top, turned `angle` degrees: -90 reads downward), the count; `keys`: the previous /
-# next category's key glyph (`previous` / `next`, game text tags) centred `dy` px under the top of the card L1 / R1
-# go to (the cards before and after the focused one)
-cards = { x = 60, y = 140, w = 130, h = 560, gap = 14, lead = 1, glide = 0.3, dark_text = false, icon = { width = 0.6, dy = 30 }, name = { dy = 150, scale = 0.85, angle = -90 }, count = { dy = 500, scale = 0.7 }, keys = { dy = 532, scale = 0.9, previous = "<CMD_FUNCL1>", next = "<CMD_FUNCR1>" } }
-# the panel at the focused card's right, touching it (same top and height as the cards): its width
-panel = { w = 1140, priority = 453 }
-# the figures: `columns` shown at once (more scroll inside the panel), `rows` rows; `gap` px between the cells and
-# around them (the cells share the rest of the panel evenly: 209 x 256 px); a cell's `border` px and the focused
-# cell's outline `glow` px; the cells' priority (the outline one under, the fill one over); the floor (px under the
-# cell's top: the pedestal stands there); the name under an earned figure. `model_z`: the depth the cells' figures
-# stand at (the widest figure, 1.05 m, is 136 px). A locked place shows its figure dark on its pedestal (the mod's
-# [[silhouette]]); `lock = { dy, size }` / `unknown = { dy, scale }` would add a lock and «???». An earned place's name
-# sits on a plate along the cell's bottom inside its border (`name`: `band` px tall, art `cell_name`), centred, `pad` px
-# from the plate's ends: at `scale`, shrunk to fit down to `min_scale`, past that cut with `ellipsis`. The floor
-# (`floor_dy` 196) and depth (`model_z` -11.0, 130.2 px/m) centre the figures in the cell above that plate: the tallest
-# (1.5 m, 195 px) reaches 1 px under the cell's top, a 1.15 m one is 150 px with 46 px over it
-grid = { columns = 5, rows = 2, gap = 16, border = 2, glow = 4, priority = 455, floor_dy = 196, model_z = -11.0, name = { band = 38, pad = 10, scale = 0.55, min_scale = 0.42, ellipsis = "..." } }
-# the marks at the panel's ends while more columns are past them
-arrows = { left = "<", right = ">", dx = 6, scale = 1.0 }
-# the game's menu cursor left of the focused cell, outside it as the retail list cursors: its right edge `dx` px left
-# of the cell's left edge, its centre `dy` px under the cell's centre, w x h px
-cursor = { dx = 4, dy = 0, w = 40, h = 46 }
-# the band under the cards: the focused place's figure on its pedestal (`models` slots, the last ones, standing at
-# `figure`, dark while locked), its name, its text (cut by words as the shelf's band: `width` px from `x`, runs of at
-# most `box` px at scale 1, `lines` lines), its progress and bar
-# and the day it was earned. `grade = { x, y, scale }` would
-# add the grade letter. `settle_frames`: the frames the focused place rests before the band's figure follows it (0: at
-# once; the panel's cells keep their bodies, only the band's pedestal and figure are swapped)
-info = { x = 60, y = 730, w = 1800, h = 300, priority = 453, models = 2, settle_frames = 0, figure = { x = 200, floor_y = 985 }, title = { x = 360, y = 765, scale = 1.2 }, description = { x = 360, y = 830, scale = 0.8, width = 820, box = 560, line = 30, lines = 3 }, progress = { x = 360, y = 940, scale = 0.8 }, bar = { x = 360, y = 975, w = 760, h = 12 }, earned_on = { x = 1260, y = 960, scale = 0.8 } }
-# a place with an `action` (the achievements: rewards a save scan earned, waiting for a claim; pose-row.md §3.3):
-# Accept runs it and the guide's Accept shows its label, the header's `action_all` puts Y on the guide; its cell's
-# border is art `action_border` and its name plate art `action_plate` with the action's mark (dark) in place of its
-# name; the band shows the mark on a plate (`badge`: x, y, w, h px, the text's scale), at its right;
-# `sound`: the retail sound played once it ran (sy0080, the sound of the gacha's best card)
-action = { sound = "sy0080", badge = { x = 1500, y = 750, w = 300, h = 40, scale = 0.7 } }
-
-[defaults.pose_row.layout.carousel.art]
-# every ground is a flat colour sprite of the framework's atlas vrfw_pose_row_flat (mods/VRFW/Features/MenuEngine/Images/vrfw_pose_row_flat:
-# the colours are its recipes' rgb; the game cannot tint the screen's quad): square corners, no pattern; the open panel
-# the same blue as its card, so the card reads as opening to the right
-backdrop = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_backdrop"]
-card = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_card"]
-card_focus = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_card_focus"]
-panel_ground = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_panel_ground"]
-info_ground = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_info_ground"]
-# the cells: an empty slot a step lighter than the panel, a slot with an achievement brighter, the 2 px border, the
-# focused cell's outline
-cell = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_cell"]
-cell_filled = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_cell_filled"]
-cell_border = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_cell_border"]
-cell_glow = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_cell_glow"]
-# the plate an earned place's name sits on, darker than the cell
-cell_name = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_cell_name"]
-# a place whose `action` waits (rewards to claim): its cell border and its mark's plates, gold
-action_border = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_action"]
-action_plate = ["#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx", "vrfw_pose_row_flat_action"]
-lock = ["#/menu/102_team/team00/team00_01/team00_01.g4tx", "icon_lock01"]
-cursor = ["#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx", "cur01"]
 
 [defaults.pose_row.camera]
 eye_y = 2.25
@@ -9666,70 +10434,23 @@ default = 1
 order = 102
 owner = "mod_options"
 
-# Upscaler (docs/framework/upscaler.md «Settings»): «FSR 3.1» and «DLSS» in the game's «Antialiasing» row (after
-# FXAA, in this order); the save guard writes TAA (`fallback`) into the game's save and the choice into
-# _extend_choices.json. Each is offered only by a build that carries it (`needs_build`: FSR 3.1 is in every build
-# unless a local install leaves it out, DLSS only where it is turned on); a build with neither offers nothing more and
-# hides the quality and sharpening rows (their enabled_if names no offered value). On a PC where an offered value
-# cannot run (no NVIDIA GPU, no runtime) the upscaler stays off with a «Problemas» notice, never another backend in its
-# place ([config.upscaler.antialiasing]). A Steam Deck with no saved choice starts on FSR 3.1 (nothing when it is left out).
-[[VRFW.OptionExtend]]
-row = "0x5E2964D4"
-owner = "mod_options"
-add = [
-    { id = "upscaler_fsr3", name = "upscaler_fsr3", text = "FSR 3.1", fallback = 1, steam_deck_default = true, needs_build = "fsr3" },
-    { id = "upscaler_dlss", name = "upscaler_dlss", text = "DLSS", fallback = 1, needs_build = "dlss" },
-]
-
-# Upscaler quality: the render scale of [config.upscaler.quality]; right below «Antialiasing», only with an upscaler
-# value; applies live, at the next graphics apply. A Steam Deck with no saved choice starts on Performance.
+# Sharpening after the game's own TAA / FXAA ([config.sharpening] row; docs/framework/sharpening.md); 0 = none. Right
+# below «Antialiasing», offered with TAA and FXAA (its retail values 1 and 2), not with Off.
 [[add]]
-id = "upscaler_quality"
+id = "sharpening"
 category_key = "mod_options.category_graphics"
 owner = "mod_options"
-label = "upscaler_quality"
+label = "sharpening"
 help = {
-  en = "Lower: the 3D scene renders smaller and runs faster.",
-  es = "Más bajo: la escena 3D se dibuja más pequeña y va más rápida.",
-  fr = "Plus bas : la scène 3D est rendue plus petite et plus vite.",
-  de = "Niedriger: Die 3D-Szene wird kleiner und schneller gerendert.",
-  it = "Più basso: la scena 3D è resa più piccola e più veloce.",
-  pt = "Mais baixo: a cena 3D é desenhada menor e mais rápida.",
-  ja = "低いほど3Dシーンを小さく描画し、動作が速くなります。",
-  zh_hans = "越低，3D场景渲染越小，运行越快。",
-  zh_hant = "越低，3D場景渲染越小，執行越快。",
-}
-values = [
-    { value = 1, name = "upscaler_quality_quality", text = "Quality" },
-    { value = 2, name = "upscaler_quality_balanced", text = "Balanced" },
-    { value = 3, name = "upscaler_quality_performance", text = "Performance" },
-]
-default = 1
-steam_deck_default = 3
-visual = true
-tab = "graphics"
-after_row = "0x5E2964D4"
-retail_tab_exception = true
-enabled_if = ["mod_options.upscaler_fsr3", "mod_options.upscaler_dlss"]
-
-# Upscaler sharpening: [config.upscaler] sharpness_row; below the quality row; 0 = none. Also the sharpening after the
-# game's own TAA / FXAA while no upscaler runs ([config.upscaler.retail_taa] sharpen), so it is offered with an upscaler
-# value, TAA and FXAA (retail values 1 and 2 of «Antialiasing»), not with Off.
-[[add]]
-id = "upscaler_sharpening"
-category_key = "mod_options.category_graphics"
-owner = "mod_options"
-label = "upscaler_sharpness"
-help = {
-  en = "Sharpening after the upscale or the TAA / FXAA. 0: none.",
-  es = "Nitidez añadida tras el escalado o el TAA / FXAA. 0: ninguna.",
-  fr = "Netteté ajoutée après la mise à l'échelle ou le TAA / FXAA. 0 : aucune.",
-  de = "Nachschärfen nach der Hochskalierung oder dem TAA / FXAA. 0: keines.",
-  it = "Nitidezza aggiunta dopo l'upscaling o il TAA / FXAA. 0: nessuna.",
-  pt = "Nitidez acrescentada após o escalonamento ou o TAA / FXAA. 0: nenhuma.",
-  ja = "アップスケールまたはTAA / FXAA後のシャープ処理。0：なし。",
-  zh_hans = "放大或TAA / FXAA后的锐化。0：无。",
-  zh_hant = "放大或TAA / FXAA後的銳化。0：無。",
+  en = "Sharpening after the TAA / FXAA. 0: none.",
+  es = "Nitidez añadida tras el TAA / FXAA. 0: ninguna.",
+  fr = "Netteté ajoutée après le TAA / FXAA. 0 : aucune.",
+  de = "Nachschärfen nach dem TAA / FXAA. 0: keines.",
+  it = "Nitidezza aggiunta dopo il TAA / FXAA. 0: nessuna.",
+  pt = "Nitidez acrescentada após o TAA / FXAA. 0: nenhuma.",
+  ja = "TAA / FXAA後のシャープ処理。0：なし。",
+  zh_hans = "TAA / FXAA后的锐化。0：无。",
+  zh_hant = "TAA / FXAA後的銳化。0：無。",
 }
 min = 0.0
 max = 1.0
@@ -9739,7 +10460,7 @@ visual = true
 tab = "graphics"
 after_row = "0x5E2964D4"
 retail_tab_exception = true
-enabled_if = ["mod_options.upscaler_fsr3", "mod_options.upscaler_dlss", "retail.0x5E2964D4.1", "retail.0x5E2964D4.2"]
+enabled_if = ["retail.0x5E2964D4.1", "retail.0x5E2964D4.2"]
 
 [[add]]
 id = "opening"

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Uzma_Kyallak"
 tags = ["brain", "noble"]
-
-[edit.model]
-colours = { hair = "#161F40", face = "#88B4A5", iris = "#000100", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#161F40", face = "#88B4A5", iris = "#000100" }
 growth_pattern = "specialist"
 stats = { kick = 267, control = 255, technique = 251, pressure = 182, physical = 185, intelligence = 238, agility = 208, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 1,
-  "VR.Technique.Spin_Out" = 19,
-  "VR.Technique.Magnetism" = 34,
-  "VR.Technique.Fission_And_Fusion" = 48,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 1
+"VR.Technique.Spin_Out" = 19
+"VR.Technique.Magnetism" = 34
+"VR.Technique.Fission_And_Fusion" = 48
 
-[edit.passive]
-name = {
-  en = "Game Vision",
-  es = "Visión de juego",
-  fr = "Vision du jeu",
-  de = "Spielübersicht",
-  it = "Visione di gioco",
-  pt = "Visão de jogo",
-  ja = "ゲームビジョン",
-  zh_hans = "比赛视野",
-  zh_hant = "比賽視野",
-}
+[passive]
+name = "Game_Vision"
 effects = { technique_stat = "+3%", per = "brain" }

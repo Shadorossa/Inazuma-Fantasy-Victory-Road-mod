@@ -3,6 +3,7 @@ VRFW.free_match_classes = VRFW.free_match_classes or {}
 VRFW.free_match_classes.RULES = @crc:CMND_VRFW_FM_RULES@
 VRFW.free_match_classes.DIFFS = @crc:CMND_VRFW_FM_DIFFICULTIES@
 VRFW.free_match_classes.CLASS = @crc:CMND_VRFW_FM_CLASS@
+VRFW.free_match_classes.ROW_LEVEL = @crc:CMND_VRFW_TEAM_ROW_LEVEL@
 VRFW.free_match_classes.ATLAS = 1103995203
 VRFW.free_match_classes.BALLS = 3795985350
 VRFW.free_match_classes.cache = nil
@@ -144,6 +145,15 @@ function VRFW.free_match_classes.team(game, d, fallback)
     return team
   end
   return fallback
+end
+-- The level of `game`'s row of difficulty d: the row's own, else the average of its team's starters as the game counts it
+-- (rounded up, so the members' level offsets show 51 on a level 50 row).
+function VRFW.free_match_classes.level(game, d, fallback_team)
+  local has, level = VRFW.host.command(VRFW.free_match_classes.ROW_LEVEL, game, d)
+  if has == true and type(level) == "number" then
+    return level
+  end
+  return CalcMainMemberLevelAverage(VRFW.free_match_classes.team(game, d, fallback_team), game, d)
 end
 -- the clear mark and the advantage-win mark of class c (none without ClearTicks)
 function VRFW.free_match_classes.marks(game, c)

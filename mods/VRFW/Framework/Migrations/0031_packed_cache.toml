@@ -1,0 +1,34 @@
+type = "VRFW.Framework.Migration"
+# Until 2026-12-24 every large generated file was a loose file that shared its bytes with a stored copy in cache\blobs
+# (docs/framework/cache.md). The game now reads the generated files from the packs of their type, and nothing makes or
+# reads the shared copies: the folders that held them are removed once, without a backup, and the next build makes them
+# again.
+number = 31
+id = "VRFW.packed_cache"
+description = "The generated files kept loose in the cache are removed: they are made again, in compressed packs"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/types"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/tex"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/fragments"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/loader/vrfw_prebuild"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/blobs"
+cache = true

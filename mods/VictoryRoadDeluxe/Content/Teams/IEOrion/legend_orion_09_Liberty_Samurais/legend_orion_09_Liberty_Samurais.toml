@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "liberty_samurais"
@@ -6,21 +5,35 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Kazan_Castle_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Kazan_Castle_Stadium", image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx", image_name = "ev_ch_s25g001_0116", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Kazan_Castle_Stadium",
+      image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx",
+      image_name = "ev_ch_s25g001_0116",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORION_09"]
-description = 0
 formation = 0x937CAB03
-kit = "legend_orion_09_kit"
+kit = "VR.Kit.Ace_Invaders_Away"
 emblem = "VR.Crest.Liberty_Samurais"
-tactics = ["VR.Technique.Mine_Games", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Rolling_Thunder"]
-skills = []
+tactics = [
+  "VR.Technique.Mine_Games",
+  "VR.Technique.Bounce_And_Trounce",
+  "VR.Technique.Rolling_Thunder",
+]
 stadium = "VR.Stadium.Kazan_Castle_Stadium"
 captain = "VR.Character.Mark_Evans@Ares"
 members = [
   { card = "VR.Character.Mark_Evans@Ares", techniques = { "VR.Technique.Majin_The_Hand_Forest" = { level = 1, grade = 4 }, "VR.Technique.Diamond_Knuckle" = { level = 1, grade = 2 }, "VR.Technique.Diamond_Hand" = { level = 1, grade = 2 }, "VR.Technique.God_Hand_Of_Friendship" = { level = 1, grade = 2 }, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.Scuba", slot = 2, number = 2, techniques = { "VR.Technique.Whirlpool" = { level = 1, grade = 2 }, "VR.Technique.Water_Veil" = { level = 1, grade = 2 }, "VR.Technique.Whale_Guard" = 1, "VR.Technique.Flying_Fish" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Cobra", number = 3, techniques = { "VR.Technique.Bewilder_Blast" = { level = 1, grade = 2 }, "VR.Technique.Sigma_Zone" = 1, "VR.Technique.Mole_Shuffle" = 1, "VR.Technique.Am_Bush" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
-  { card = "VR.Character.Cliff_Parker", slot = 1, number = 4, techniques = { "VR.Technique.The_Wall" = { level = 1, grade = 2 }, "VR.Technique.Sumo_Stomp" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = { level = 1, grade = 2 }, "VR.Technique.Super_Armadillo" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
+  { card = "VR.Character.Cliff_Parker", slot = 1, number = 4, techniques = { "VictoryRoadDeluxe.Technique.The_Wall_Ares" = { level = 1, grade = 2 }, "VR.Technique.Sumo_Stomp" = { level = 1, grade = 2 }, "VR.Technique.Mega_Quake" = { level = 1, grade = 2 }, "VR.Technique.Super_Armadillo" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Erik_Eagle@Ares", slot = 6, number = 5, techniques = { "VR.Technique.Illusory_Ball" = { level = 1, grade = 2 }, "VR.Technique.Pegasus_Shot" = { level = 1, grade = 4 }, "VR.Technique.Spinning_Shot" = { level = 1, grade = 2 }, "VR.Technique.Flame_Dance" = { level = 1, grade = 4 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Trevor_Cook@Ares", slot = 4, number = 6, techniques = { "VR.Technique.Sparky_Spin" = { level = 1, grade = 2 }, "VR.Technique.Spinning_Cut" = { level = 1, grade = 2 }, "VR.Technique.Cyclone" = 1, "VR.Technique.Dash_Storm" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Yoga", number = 7, techniques = { "VR.Technique.Whirlwind_Cut" = { level = 1, grade = 2 }, "VR.Technique.Magic" = { level = 1, grade = 2 }, "VR.Technique.Gunshot" = { level = 1, grade = 2 }, "VR.Technique.Spinning_Cut" = 1, "VR.Awakening.Instant_Burst" = 1 } },

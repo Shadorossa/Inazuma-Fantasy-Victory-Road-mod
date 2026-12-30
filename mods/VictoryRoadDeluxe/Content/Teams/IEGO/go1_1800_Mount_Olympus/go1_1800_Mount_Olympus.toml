@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "mount_olympus"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Zenith_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Zenith_Stadium", image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx", image_name = "ev_ch_s18g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Zenith_Stadium",
+      image = "ev_chronicle_img/ev_ch_s18g001_0101.g4tx",
+      image_name = "ev_ch_s18g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Mount_Olympus"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "mount_olympus_kit"
+kit = "VR.Kit.Mount_Olympus"
 emblem = "VR.Crest.Mount_Olympus"
-tactics = ["VR.Technique.Virtuoso", "VR.Technique.Trinity_Force", "VR.Technique.Diamond_Defence"]
-skills = []
+tactics = [
+  "VR.Technique.Virtuoso",
+  "VR.Technique.Trinity_Force",
+  "VR.Technique.Diamond_Defence",
+]
 stadium = "VR.Stadium.Zenith_Stadium"
 captain = "VR.Character.Cronus_Fourseasons@GO1"
 members = [

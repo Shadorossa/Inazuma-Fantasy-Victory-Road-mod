@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brane_Friese"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#F9EAD6", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#805C19", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
 stats = { kick = 193, control = 234, technique = 162, pressure = 208, physical = 198, intelligence = 182, agility = 209, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 22,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Megalodon" = 27,
-  "VR.Technique.Whirlpool" = 36,
-}
+[techniques]
+"VR.Technique.Bewildered" = 22
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Megalodon" = 27
+"VR.Technique.Whirlpool" = 36
 
-[edit.passive]
-name = {
-  en = "Wind Finisher",
-  es = "Rematador de Viento",
-  fr = "Finisseur du Vent",
-  de = "Wind-Vollstrecker",
-  it = "Finalizzatore del Vento",
-  pt = "Finalizador do Vento",
-  ja = "風のストライカー",
-  zh_hans = "风之射手",
-  zh_hant = "風之射手",
-}
+[passive]
+name = "Wind_Finisher"
 effects = { shot_power = "+3%", to = { element = "wind", position = "fw" } }

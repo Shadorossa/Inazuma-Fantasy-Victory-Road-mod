@@ -4,7 +4,7 @@ if VRFW.achievement_rewards == nil then
   local M = {
     PENDING = VRFW.commands.VRFW_ACHIEVEMENT_REWARDS,    -- () -> { { key, item, count, name } | { key, card, level, name } }: earned, not paid
     PAID = VRFW.commands.VRFW_ACHIEVEMENT_REWARDED,      -- (key, item or card id): given, never again
-    NEWS = VRFW.commands.VRFW_ACHIEVEMENT_NEWS,          -- () -> { { key, title } }: earned, notice not shown yet
+    NEWS = VRFW.commands.VRFW_ACHIEVEMENT_NEWS,          -- () -> { { key, title, level, levels } }: earned, notice not shown yet
     NOTICED = VRFW.commands.VRFW_ACHIEVEMENT_NOTICED,    -- (key): its notice was shown, never again
     UNLOCKS = VRFW.commands.VRFW_ACHIEVEMENT_UNLOCKS,    -- Returns the names of the flags that the earned achievements turn on.
     GET_FLAG = VRFW.commands.GET_GLOBAL_BIT_FLAG,        -- Takes a flag and returns whether the global bit flag is on.
@@ -70,12 +70,14 @@ if VRFW.achievement_rewards == nil then
     return VRFW.text_fold.fill_template(type(text) == "string" and text or "", ...)
   end
 
-  --- Internal: The notice of the achievements earned since the last one ({ { key, title } }): one window naming the
-  --- achievement, or saying how many were earned; nil when none waits. Call: in a handler.
+  --- Internal: The notice of the levels earned since the last one ({ { key, title, level, levels } }): one window naming the
+  --- achievement («Survivor 2/3»), or saying how many were earned; nil when none waits. Call: in a handler.
   function M.news_text(news)
     if type(news) ~= "table" or #news == 0 then return nil end
     if #news == 1 then
-      return text_of(M.TEXT_EARNED_ONE, text_of(news[1].title))
+      local one = news[1]
+      local name = text_of(one.title)
+      return text_of(M.TEXT_EARNED_ONE, one.levels > 1 and string.format("%s %d/%d", name, one.level, one.levels) or name)
     end
     return text_of(M.TEXT_EARNED_MANY, #news)
   end

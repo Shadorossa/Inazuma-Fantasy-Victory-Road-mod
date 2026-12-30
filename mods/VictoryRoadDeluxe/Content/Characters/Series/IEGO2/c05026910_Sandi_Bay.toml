@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sandi_Bay"
 tags = ["speedster", "wall"]
-
-[edit.model]
 colours = { hair = "#CFD0B0", face = "#C77454", iris = "#6DB4D2", skin = "#C77354" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 147, control = 201, technique = 150, pressure = 225, physical = 209, intelligence = 254, agility = 228, stamina = 157 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hyper_Swiper" = 6,
-  "VR.Technique.Cyclone_Sprint" = 21,
-  "VR.Technique.Dragster" = 29,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-}
 spirit = { "VR.Keshin.Raiden" = 1 }
 
-[edit.passive]
-name = {
-  en = "Closing Ranks II",
-  es = "Cierre de filas II",
-  fr = "Serrer les rangs II",
-  de = "Reihen schließen II",
-  it = "Serrare i ranghi II",
-  pt = "Cerrar fileiras II",
-  ja = "結束 II",
-  zh_hans = "紧密阵线 II",
-  zh_hant = "緊密陣線 II",
-}
+[techniques]
+"VR.Technique.Hyper_Swiper" = 6
+"VR.Technique.Cyclone_Sprint" = 21
+"VR.Technique.Dragster" = 29
+"VR.Technique.Wall_Of_Atlantis" = 38
+
+[passive]
+name = "Closing_Ranks_Ii"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

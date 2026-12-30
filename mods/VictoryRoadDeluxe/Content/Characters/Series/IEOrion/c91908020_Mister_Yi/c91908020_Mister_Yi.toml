@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_005"
 template = "VR.Character.Stan_Proud"
@@ -23,7 +18,7 @@ in_orion = 1
 
 [add.model]
 icon = "c11908020"
-colours = { hair = "#484349", face = "#E0C3A1", iris = "", skin = "#E0C3A1", zones = { face = "c11908020_face.png", hair = "c11908020_hair.png" } }
+colours = { hair = "#484349", face = "#E0C3A1", skin = "#E0C3A1", zones = { face = "c11908020_face.png", hair = "c11908020_hair.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_005_card"
@@ -35,7 +30,6 @@ sub_position = "df"
 
 # Mister Yi: own stats and own passive Bamboo Grove (owner 2026-12-03): per forest teammate (up to 3): his block power +4 %
 # cards.stats: own stats: the VRD stats of its template card c01009560 with its own shift (+8 intelligence, +8 pressure, -8 kick, -8 agility)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_005"
 tags = ["wall", "martial"]

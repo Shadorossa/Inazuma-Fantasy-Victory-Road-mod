@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shawn_Froste@IE2_2"
 tags = ["captain", "veteran"]
-
-[edit.base]
-birthday = { month = 12, day = 22 }
-
-[edit.model]
-colours = { hair = "#C9D7F1", face = "#FFE0B1", iris = "#E67B09", skin = "#FFE0B1" }
-
-[edit.param]
+colours = { hair = "#C9D7F1", face = "#FFE0B1", iris = "#E67B09" }
 growth_pattern = "specialist"
 stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, stamina = 203 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Land_Of_Ice" = 1,
-  "VR.Technique.Eternal_Blizzard" = 1,
-  "VR.Technique.Legendary_Wolf" = 1,
-  "VR.Technique.Snow_Angel" = 38,
-}
+[base]
+birthday = { month = 12, day = 22 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Land_Of_Ice" = 1
+"VR.Technique.Eternal_Blizzard" = 1
+"VR.Technique.Legendary_Wolf" = 1
+"VR.Technique.Snow_Angel" = 38
+
+[passive]
 name = {
   en = "Voice of the Blizzard",
   es = "Voz de la ventisca",
@@ -38,6 +30,6 @@ name = {
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rising_Blizzard"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rising_Blizzard"

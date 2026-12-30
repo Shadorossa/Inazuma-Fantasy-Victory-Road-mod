@@ -6,7 +6,15 @@ id = "VR.Technique.Full_Moon_Fever"
 trajectory = { points = [[0.0, 2.0]] }
 
 # Full Moon Fever: in-flight shot aura; its objects are frozen built files beside this file.
-[edit.shot_aura]
+[[edit.shot_aura]]
 id = "full_moon_fever"
 base = "VR.Effect.Technique_Shot_Forest"
 object = "Effects/ev6240fm00/ev6240fm00.objbin"
+ground_effect = { effect = "full_moon_fever_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6240sk00/ev6240sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "full_moon_fever_k002050"
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6240fm00/ev6240fm00.objbin"
+ground_effect = { effect = "full_moon_fever_k002050_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6240sk10/ev6240sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k002050"] }

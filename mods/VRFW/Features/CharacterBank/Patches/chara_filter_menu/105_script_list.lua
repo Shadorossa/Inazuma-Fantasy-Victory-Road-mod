@@ -1,5 +1,5 @@
 -- chara_filter_window (VRFW base feature): the filter window a script's player list opens (VRFW.chara_filter_window):
--- the album's tabs but those the opener leaves out (`hide_tabs`), every row of the declared tab, and the result number
+-- the album's tabs but those the opener leaves out (`hide_tabs`), every declared tab, and the result number
 -- from the opener's count command.
 do
   local CFT = VRFW.chara_filter_tab
@@ -49,21 +49,16 @@ do
   end
 
   -- The list builds a tab by its place in the game's tab list: a shown tab's place is its place there; a tab added after
-  -- the game's list (the declared tab) is as many places further as tabs are left out.
-  local menu_command = _G.funcLuaMenuCommand
-  if type(menu_command) == "function" then
-    _G.funcLuaMenuCommand = function(command, ...)
-      local index = ...
-      if command == SET_LIST_TAB and native_of ~= nil and type(index) == "number" then
-        local native = native_of[index] or (index + left_out)
-        -- one line per tab change (an event, never per frame): which game tab the list is asked to show
-        VRFW.host.command(VRFW.commands.VRFW_LOG, "chara_filter_window", "chara_filter_menu",
-          string.format("list tab %d -> game tab %d (%d left out)", index, native, left_out))
-        return VRFW.host.call_with_arg(menu_command, 2, native, command, ...)
-      end
-      return menu_command(command, ...)
-    end
-  end
+  -- the game's list (the declared tabs' slot) is as many places further as tabs are left out.
+  -- A command hook, never a wrapper set here: the engine registers funcLuaMenuCommand after this file ran.
+  VRFW.host.hook_command(SET_LIST_TAB, function(nxt, command, index, ...)
+    if native_of == nil or type(index) ~= "number" then return nxt(command, index, ...) end
+    local native = native_of[index] or (index + left_out)
+    -- one line per tab change (an event, never per frame): which game tab the list is asked to show
+    VRFW.host.command(VRFW.commands.VRFW_LOG, "chara_filter_window", "chara_filter_menu",
+      string.format("list tab %d -> game tab %d (%d left out)", index, native, left_out))
+    return nxt(command, native, ...)
+  end, OWNER, { menu = true })
 
   -- the opener's answer for `spec`, 0 when it gives no number
   local function count(spec)
@@ -76,10 +71,7 @@ do
     count_command = type(command) == "number" and command ~= 0 and command or nil
     local mask = VRFW.param.take(W.HIDE_KEY)
     hide_mask = (count_command ~= nil and type(mask) == "number" and mask > 0) and math.floor(mask) or 0
-    if CFT ~= nil then
-      CFT.script_list = count_command ~= nil
-      VRFW.host.command(VRFW.commands.VRFW_CHARA_FILTER_TAB_ROWS, count_command ~= nil and 1 or 0)
-    end
+    CFT.script_list = count_command ~= nil
     local results = table.pack(previous(...))
     if count_command ~= nil and type(CHARA_FILTER_MENU) == "table" then
       CHARA_FILTER_MENU.ClearFilterParam(true)
@@ -98,7 +90,7 @@ do
       count_total = false
       return count("")
     end
-    return count(W.spec(CHARA_FILTER_MENU.GetFilterParamArray()))
+    return count(W.spec(CFT.packed(CHARA_FILTER_MENU.GetFilterParamArray())))
   end)
 
   VRFW.host.wrap_once("OnOpenLayer", OWNER, function(previous, layer, ...)

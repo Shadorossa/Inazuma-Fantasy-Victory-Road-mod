@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Folke_Fem"
 tags = ["acrobat", "veteran"]
-
-[edit.model]
-colours = { hair = "#C8D2D4", face = "#F1B67C", iris = "#8F6A34", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#C8D2D4", face = "#F1B67C", iris = "#8F6A34" }
 growth_pattern = "specialist"
 stats = { kick = 290, control = 250, technique = 258, pressure = 127, physical = 201, intelligence = 174, agility = 155, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Warp_Step" = 1,
-  "VR.Technique.Dance_On_Air" = 8,
-  "VR.Technique.Doomsword_Slash" = 22,
-  "VR.Technique.Pyroclastic" = 54,
-}
+[techniques]
+"VR.Technique.Warp_Step" = 1
+"VR.Technique.Dance_On_Air" = 8
+"VR.Technique.Doomsword_Slash" = 22
+"VR.Technique.Pyroclastic" = 54
 
-[edit.passive]
-name = {
-  en = "Order and Harmony",
-  es = "Orden y concierto",
-  fr = "Ordre et harmonie",
-  de = "Ordnung und Einklang",
-  it = "Ordine e armonia",
-  pt = "Ordem e harmonia",
-  ja = "秩序と調和",
-  zh_hans = "秩序与和谐",
-  zh_hant = "秩序與和諧",
-}
+[passive]
+name = "Order_And_Harmony"
 effects = { control = "+2%", to = "team" }

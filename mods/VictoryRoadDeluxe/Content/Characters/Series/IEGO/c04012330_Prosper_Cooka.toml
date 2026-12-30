@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Prosper_Cooka"
 tags = ["speedster", "wall"]
-
-[edit.model]
-colours = { hair = "#514C47", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#514C47", face = "#C9956B" }
 growth_pattern = "specialist"
 stats = { kick = 143, control = 190, technique = 135, pressure = 269, physical = 297, intelligence = 288, agility = 178, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Blast" = 8,
-  "VR.Technique.Rapid_Fire" = 13,
-  "VR.Technique.Pancake_Defence" = 30,
-  "VR.Technique.Fractal_Repeller" = 51,
-}
+[techniques]
+"VR.Technique.Desert_Blast" = 8
+"VR.Technique.Rapid_Fire" = 13
+"VR.Technique.Pancake_Defence" = 30
+"VR.Technique.Fractal_Repeller" = 51
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

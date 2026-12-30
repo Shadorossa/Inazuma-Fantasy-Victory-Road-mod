@@ -1,7 +1,7 @@
 -- lua_patch.scope: lazy
 
 -- chara_filter_window (VRFW base feature): the game's player filter window (chara_filter_menu, the bank's art) opened
--- by a script's player list, with the album's tabs (teams, position, element, look) and the declared tab
+-- by a script's player list, with the album's tabs (teams, position, element, look) and the declared tabs
 -- (docs/framework/chara-filter-tab.md). The window only chooses the filter: the opener tests its players itself, and
 -- the window's result number comes from the opener's count command.
 if VRFW.chara_filter_window == nil then
@@ -16,7 +16,8 @@ if VRFW.chara_filter_window == nil then
     HIDE_KEY = "VRFW.chara_filter_window.hide_tabs", -- param: bit mask of the tab icon types the window leaves out
     READY = "VRFW.chara_filter_window.ready",       -- menu event: the window's list is open
     CLOSED = "VRFW.chara_filter_window.closed",     -- menu event: the window closed
-    ROWS_TYPE = 12,                -- list item type of the declared tab's rows
+    ROWS_TYPE = 12,                -- list item type of the declared tabs' rows
+    ALL_TYPE = 9,                  -- list item type of the "all of a category" params
     open_state = nil,              -- the window this menu opened: { menu, params, owner, ready, closed, sent }
     got = nil,                     -- the params arriving from the window
     received = nil,                -- the last filter the window sent (a list of { listItemType, value, option })
@@ -106,25 +107,26 @@ if VRFW.chara_filter_window == nil then
     end, { create = true })
   end
 
-  --- VRFW.chara_filter_window.spec(params): the filter as text for a count command: "type,value,option" per param, space-separated; a row of the declared tab is "fact,<kind>,<row of its kind>" (1-based) and its «all» stays "9,12,0".
+  --- VRFW.chara_filter_window.spec(params): the filter the window sent as text for a count command: "type,value,option" per param, space-separated; a ticked row of a declared tab is "fact,<kind>,<row of its kind>" (1-based), a tab with nothing ticked "fact,<kind>,0" (no player holds row 0), a tab on its «all» nothing, and every tab on its «all» "9,12,0".
   function W.spec(params)
-    local groups = VRFW.chara_filter_tab ~= nil and VRFW.chara_filter_tab.groups() or {}
+    params = params or {}
     local out = {}
-    for _, p in ipairs(params or {}) do
-      if type(p) == "table" and type(p.listItemType) == "number" then
-        if p.listItemType == W.ROWS_TYPE and type(p.value) == "number" then
-          local row = p.value + 1
-          for _, group in ipairs(groups) do
-            if row >= group.first and row <= group.last then
-              out[#out + 1] = "fact," .. group.kind .. "," .. (row - group.first + 1)
-              break
-            end
-          end
-        else
-          out[#out + 1] = string.format("%d,%d,%d", p.listItemType, tonumber(p.value) or 0, tonumber(p.option) or 0)
-        end
+    for _, p in ipairs(params) do
+      local tabs_own = p.listItemType == W.ROWS_TYPE or (p.listItemType == W.ALL_TYPE and p.value == W.ROWS_TYPE)
+      if not tabs_own then
+        out[#out + 1] = string.format("%.0f,%.0f,%.0f", p.listItemType, tonumber(p.value) or 0, tonumber(p.option) or 0)
       end
     end
+    local CFT = VRFW.chara_filter_tab
+    local tabs, every = CFT.served() or {}, true
+    for i, ticks in ipairs(CFT.ticks(params)) do
+      if not ticks.all then
+        every = false
+        if next(ticks.rows) == nil then out[#out + 1] = "fact," .. tabs[i].kind .. ",0" end
+        for row in pairs(ticks.rows) do out[#out + 1] = "fact," .. tabs[i].kind .. "," .. string.format("%.0f", row + 1) end
+      end
+    end
+    if every then out[#out + 1] = "9,12,0" end
     return table.concat(out, " ")
   end
 end

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "eastwind"
@@ -6,13 +5,28 @@ card_moves = 6
 music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_victory_0300"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Legend_GO1_08_Formation"
-kit = "victory_0300_kit"
+kit = "VR.Kit.Eastwind_International"
 emblem = "VR.Crest.Eastwind_International"
-tactics = ["VR.Technique.Dual_Typhoon", "VR.Technique.Skys_The_Limit", "VR.Technique.Twin_Wings"]
+tactics = [
+  "VR.Technique.Dual_Typhoon",
+  "VR.Technique.Skys_The_Limit",
+  "VR.Technique.Twin_Wings",
+]
 skills = ["VR.Technique.Cheat_Blaster", "VR.Technique.Niagara_Falls", "VR.Technique.Deep_Diver", "VR.Technique.Cyber_Realm"]
 stadium = "VR.Stadium.Hakata_Fukuoka_Bay_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Crispin_Shooter"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#376F48", face = "#E9AF6F", iris = "#000000", skin = "#E9AF6F" }
-
-[edit.param]
+colours = { hair = "#376F48", face = "#E9AF6F", iris = "#000000", zones = { hair = "c01005820_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 99, control = 294, technique = 308, pressure = 144, physical = 178, intelligence = 209, agility = 182, stamina = 230 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pressure_Punch" = 9,
-  "VR.Technique.Toughness_Block" = 12,
-  "VR.Technique.Full_Power_Shield" = 33,
-  "VR.Technique.Beast_Fang" = 38,
-}
+[techniques]
+"VR.Technique.Pressure_Punch" = 9
+"VR.Technique.Toughness_Block" = 12
+"VR.Technique.Full_Power_Shield" = 33
+"VR.Technique.Beast_Fang" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Dogged Courage",
   es = "Coraje tozudo",

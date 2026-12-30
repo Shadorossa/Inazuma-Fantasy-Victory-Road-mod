@@ -1,0 +1,39 @@
+type = "VRFW.Kit"
+
+# Inazuma Eleven Cross New Year wear 2027 (Cross item 240040): a kimono off one shoulder over a hakama. Any player
+# wears it: the eight bodies, player and keeper, and the bare shoulder has the skin of its wearer (`socks` is the mesh
+# of the skin). How it was made: docs/plans/mods/victoryroaddeluxe-cross-series-port.md, «New Year 2027».
+[[add]]
+id = "New_Year_2027"
+based_on = { player = "VR.Kit.Raimon", keeper = "VR.Kit.Wild" }
+number = ["202024", "FFFFFF"]
+
+[add.shape]
+player.shirt = "u120401"
+keeper.shirt = "u120451"
+player.pants = "n120401"
+keeper.pants = "n120451"
+player.socks = "sk120401"
+keeper.socks = "sk120451"
+player.shoes = "s120401"
+keeper.shoes = "s120451"
+gloves = "g120401"
+fixed_shoes = true
+sleeves = false
+cuts = false
+
+[add.item]
+id = "New_Year_2027"
+base = "VR.Kit.Raimon"
+inventory_place = "last"
+name = {
+  en = "New Year Kit (2027)",
+  es = "Equipación Año Nuevo (2027)",
+  fr = "Tenue du Nouvel An (2027)",
+  de = "Neujahrstrikot (2027)",
+  it = "Divisa di Capodanno (2027)",
+  pt = "Equipamento de Ano Novo (2027)",
+  ja = "お正月ウェア（２０２７）",
+  zh_hans = "新年队服（2027）",
+  zh_hant = "新年隊服（2027）",
+}

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nomare_Lusha"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#708FA3", face = "#DBC6A9", iris = "#030303", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#708FA3", face = "#DBC6A9", iris = "#538190" }
 stats = { kick = 225, control = 244, technique = 212, pressure = 219, physical = 166, intelligence = 216, agility = 208, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 1,
-  "VR.Technique.Copy_Cut" = 14,
-  "VR.Technique.Acrobatic_Keep" = 26,
-  "VR.Technique.Jumping_Jack" = 35,
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 1
+"VR.Technique.Copy_Cut" = 14
+"VR.Technique.Acrobatic_Keep" = 26
+"VR.Technique.Jumping_Jack" = 35
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

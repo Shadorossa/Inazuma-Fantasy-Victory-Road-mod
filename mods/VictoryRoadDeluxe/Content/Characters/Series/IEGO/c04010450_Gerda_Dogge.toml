@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gerda_Dogge"
 tags = ["striker", "trickster"]
-
-[edit.model]
 colours = { hair = "#32495A", face = "#F1B67B", iris = "#C65A1A", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 119, control = 230, technique = 230, pressure = 281, physical = 167, intelligence = 258, agility = 163, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Dragon_Crash" = 37,
-  "VR.Technique.Dark_Tornado" = 45,
-  "VR.Technique.Meteor_Blade" = 53,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Dragon_Crash" = 37
+"VR.Technique.Dark_Tornado" = 45
+"VR.Technique.Meteor_Blade" = 53
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

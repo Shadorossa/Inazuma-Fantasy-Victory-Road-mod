@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Monstro_Ximenes"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#BC9E17", face = "#B47641", iris = "#A40035", skin = "#B47641" }
-
-[edit.param]
+colours = { hair = "#BC9E17", face = "#B47641", iris = "#A40035", zones = { hair = "c03031840_hair.png" } }
 stats = { kick = 288, control = 147, technique = 116, pressure = 232, physical = 231, intelligence = 201, agility = 223, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rolling_Slide" = 1,
-  "VR.Technique.Blade_Attack" = 1,
-  "VR.Technique.The_Wall" = 38,
-  "VR.Technique.Mega_Quake" = 38,
-}
+[techniques]
+"VR.Technique.Rolling_Slide" = 1
+"VR.Technique.Blade_Attack" = 1
+"VR.Technique.The_Wall" = 38
+"VR.Technique.Mega_Quake" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Monster of the Box",
   es = "Monstruo del área",

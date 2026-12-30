@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Geoff_Nory"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#ECDFCE", face = "#9EA1A8", iris = "#D5A75C", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9EA1A8", iris = "#D5A75C" }
 stats = { kick = 277, control = 255, technique = 244, pressure = 194, physical = 225, intelligence = 221, agility = 190, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Accelerator_Gears" = 24,
-  "VR.Technique.Driving_Header" = 34,
-  "VR.Technique.Rising_Dragon" = 38,
-  "VR.Technique.Falling_Planet" = 53,
-}
+[techniques]
+"VR.Technique.Accelerator_Gears" = 24
+"VR.Technique.Driving_Header" = 34
+"VR.Technique.Rising_Dragon" = 38
+"VR.Technique.Falling_Planet" = 53
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "第一口气",
-  zh_hant = "第一口氣",
-}
+[passive]
+name = "First_Breath_2"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

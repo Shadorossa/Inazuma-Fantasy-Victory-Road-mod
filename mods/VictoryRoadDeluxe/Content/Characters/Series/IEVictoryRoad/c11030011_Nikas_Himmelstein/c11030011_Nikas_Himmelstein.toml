@@ -4,29 +4,21 @@ type = "VRFW.Character"
 # bank of his base row c11030010, the same name text, as the Cross versions get through `based_on`.
 # FW/DF · fire
 # base: crc32("c11030010")
-[[edit]]
-id = "VR.Character.Nikas_Himmelstein@Victory_Road_2"
 tags = ["striker", "captain"]
-
-[edit.base]
-voice = "c11030010"
-
-[edit.model]
-colours = { hair = "#808354", face = "#C38C77", iris = "#8B8BC1", skin = "#C38C77" }
-
-[edit.param]
+colours = { hair = "#808354", face = "#C38C77", iris = "#8B8BC1", zones = { hair = "c11030011_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 327, control = 247, technique = 235, pressure = 184, physical = 201, intelligence = 201, agility = 173, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sunshine_Splitter" = 13,
-  "VR.Technique.Grand_Glow" = 20,
-  "VR.Technique.Foil_Formula" = 30,
-  "VR.Technique.No_Escape" = 30,
-}
+[base]
+voice = "c11030010"
 
-[edit.passive]
+[techniques]
+"VR.Technique.Sunshine_Splitter" = 13
+"VR.Technique.Grand_Glow" = 20
+"VR.Technique.Foil_Formula" = 30
+"VR.Technique.No_Escape" = 30
+
+[passive]
 name = {
   en = "Contagious Lightness",
   es = "Ligereza contagiosa",

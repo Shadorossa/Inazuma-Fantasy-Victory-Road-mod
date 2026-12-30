@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Don_Prima"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#3D4551", face = "#F7E5CB", iris = "#BE3C42", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#3D4551", face = "#F7E5CB", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 243, control = 161, technique = 208, pressure = 236, physical = 235, intelligence = 220, agility = 173, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 16,
-  "VR.Technique.Sidewinder" = 30,
-  "VR.Technique.Kabuki_Break" = 35,
-  "VR.Technique.Dragons_Tail" = 48,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 16
+"VR.Technique.Sidewinder" = 30
+"VR.Technique.Kabuki_Break" = 35
+"VR.Technique.Dragons_Tail" = 48
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

@@ -25,9 +25,9 @@ INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
 local FALLBACK = {pfp = {"square", {0.55, 0.6, 0.7}}}
 -- The pool sizes of Features/Credits/Menus/menu.toml: flat quads (QuadPool); pictures (the cells', then the card's
 -- picture); text lines (tab labels, then the cells' names, then the SCREEN_LINE lines, then the TAB_KEYS lines).
-local POOL = {quad = 97, pfp = 29, text = 40}
+local POOL = {quad = 107, pfp = 29, text = 41}
 -- The tabs and grid cells the pools hold.
-local TABS, CELLS = 6, 28
+local TABS, CELLS = 7, 28
 -- The card's text lines and the page line, after the tab labels and the cells' names.
 local SCREEN_LINE = {name = 0, description = 1, page = 2, badge = 3}
 -- The tab keys' glyph lines (L1 left of the tabs, R1 right of them), after the SCREEN_LINE lines; their pointer zones.
@@ -846,11 +846,12 @@ function OnInit()
     S.N, S.lost, S.zones = nil, true, {}
     return
   end
+  -- the menus below stay under the screen's background while it fades in: hidden from the start they left a bare grey
+  -- band through it (install 224)
   S.model = VRFW.model_card.new({layer = S.N.model, backdrop = S.N.backdrop, hide = {S.N.background},
-    log = function(...) Log(...) end})
+    on_cover = CoverBelow, log = function(...) Log(...) end})
   -- the model card opens its layer at its first step
   S.model_busy = true
-  CoverBelow(true)
   local cards = 0
   for _, section in ipairs(S.sections) do
     cards = cards + #section.cards

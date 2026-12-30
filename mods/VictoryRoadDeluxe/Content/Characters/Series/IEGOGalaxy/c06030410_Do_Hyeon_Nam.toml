@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Do_Hyeon_Nam"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#8E5B5A", face = "#F1B67C", iris = "#89ABD9", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#8E5B5A", face = "#F1B67C", iris = "#89ABD9" }
 stats = { kick = 150, control = 228, technique = 190, pressure = 227, physical = 246, intelligence = 235, agility = 215, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Nitro_Slap" = 1,
-  "VR.Technique.Power_Spike" = 19,
-  "VR.Technique.Flame_Breath" = 38,
-  "VR.Technique.Rotary_Sander" = 48,
-}
+[techniques]
+"VR.Technique.Nitro_Slap" = 1
+"VR.Technique.Power_Spike" = 19
+"VR.Technique.Flame_Breath" = 38
+"VR.Technique.Rotary_Sander" = 48
 
-[edit.passive]
-name = {
-  en = "Team Rage",
-  es = "Rabia de equipo",
-  fr = "Rage d'équipe",
-  de = "Teamzorn",
-  it = "Rabbia di squadra",
-  pt = "Raiva de time",
-  ja = "チームの怒り",
-  zh_hans = "全队之怒",
-  zh_hant = "全隊之怒",
-}
+[passive]
+name = "Team_Rage"
 effects = { agility = "+2%", if = { score = "losing" }, to = "team" }

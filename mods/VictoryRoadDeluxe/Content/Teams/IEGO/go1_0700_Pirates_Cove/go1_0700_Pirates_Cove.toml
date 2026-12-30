@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "pirates_cove"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Saints_Way_Stadium_2"
 stadium_image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx"
-tactics = ["VR.Technique.Skys_The_Limit", "VR.Technique.Invisible_Link", "VR.Technique.Claymore"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Saints_Way_Stadium_2", image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx", image_name = "ev_bb_s17g001_01", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Skys_The_Limit",
+  "VR.Technique.Invisible_Link",
+  "VR.Technique.Claymore",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Saints_Way_Stadium_2",
+      image = "ev_chronicle_img/ev_bb_s17g001_01.g4tx",
+      image_name = "ev_bb_s17g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Pirates_Cove"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
 kit = "VR.Kit.Pirates_Cove"
 emblem = "VR.Crest.Pirates_Cove"
-skills = []
 stadium = "VR.Stadium.Saints_Way_Stadium_2"
 captain = "VR.Character.Davy_Jones@GO1"
 members = [

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ryan_Tamer"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#663578", face = "#F1B67C", iris = "#BB9005", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#663578", face = "#F1B67C", iris = "#BB9005" }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 235, technique = 273, pressure = 171, physical = 173, intelligence = 198, agility = 205, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jumbo_Sandwich" = 15,
-  "VR.Technique.Tusk_Force" = 24,
-  "VR.Technique.Guided_Collide" = 43,
-  "VR.Technique.Flurry_Dash" = 56,
-}
+[techniques]
+"VR.Technique.Jumbo_Sandwich" = 15
+"VR.Technique.Tusk_Force" = 24
+"VR.Technique.Guided_Collide" = 43
+"VR.Technique.Flurry_Dash" = 56
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

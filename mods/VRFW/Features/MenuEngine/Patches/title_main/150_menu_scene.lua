@@ -127,8 +127,7 @@ end
 -- in). Its way out is closing itself: the title then opens its main menu again (nxt, the retail SwitchCaseTitleOpen),
 -- which focuses the button that opened it.
 local function MT_TopMenu(id, nxt, ...)
-  MT_Clear(MT.TOP_MENU .. "_hi")
-  MT_Clear(MT.TOP_MENU .. "_lo")
+  VRFW.param.clear_u32(MT.TOP_MENU)
   if VRFW.host.command(MT.IS_OPEN, MT.MAIN_MENU) == true then
     VRFW.host.command(MT.CLOSE_MENU, MT.MAIN_MENU, true)
   end
@@ -190,8 +189,7 @@ if VRFW.host ~= nil then
           end
           local menu = VRFW.host.command(MT.ROOT_PENDING)
           VRFW.host.command(MT.ROOT_CLOSED, menu)
-          MT_Clear(MT.TOP_MENU .. "_hi")
-          MT_Clear(MT.TOP_MENU .. "_lo")
+          VRFW.param.clear_u32(MT.TOP_MENU)
           MT_Log.warn("root menu", tostring(menu), ": title_main's locals not reachable: not opened")
         end
         if not MT_Has(MT.GO) and MT_Has(MT.CHRONICLE_WAIT) then
@@ -286,8 +284,7 @@ if VRFW.host ~= nil then
         L.n16 = MT.STATE_END
         -- the reset (MT_Leave) sets the VS menu state itself: the target's landing (006_hand_over.lua) has none to do
         mt_hand = { menu = target, vs = VRFW.param.has(hand.vs) }
-        VRFW.param.clear(hand.menu .. "_hi")
-        VRFW.param.clear(hand.menu .. "_lo")
+        VRFW.param.clear_u32(hand.menu)
         VRFW.param.clear(hand.vs)
         MT_Log("root menu", menu, "closed for the hand-over to root menu", VRFW.ids.hex_text(target),
           ": the title ends, the straight reset opens it (the scene's map goes)")

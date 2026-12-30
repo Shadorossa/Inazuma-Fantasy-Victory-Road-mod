@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Luminous_Orb"
+trajectory = { points = [[0.0, 1.8]] }
+
+# Luminous Orb: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "luminous_orb"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6120lo00/ev6120lo00.objbin"
+hide_ball = true
+ground_effect = { effect = "luminous_orb_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6120sk00/ev6120sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

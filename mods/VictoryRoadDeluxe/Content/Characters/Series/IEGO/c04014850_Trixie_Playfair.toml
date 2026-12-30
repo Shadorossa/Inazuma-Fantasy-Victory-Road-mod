@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trixie_Playfair"
 tags = ["speedster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#982F3C", face = "#F1B67B", iris = "#F4CD57", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#982F3C", face = "#F1B67B", iris = "#F4CD57" }
 stats = { kick = 203, control = 248, technique = 269, pressure = 157, physical = 227, intelligence = 192, agility = 188, stamina = 170 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 21,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Dragster" = 36,
-  "VR.Technique.Skytree_Hop" = 38,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 21
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Dragster" = 36
+"VR.Technique.Skytree_Hop" = 38
 
-[edit.passive]
-name = {
-  en = "Wind Rhythm",
-  es = "Ritmo de Viento",
-  fr = "Rythme du Vent",
-  de = "Wind-Rhythmus",
-  it = "Ritmo del Vento",
-  pt = "Ritmo do Vento",
-  ja = "風のリズム",
-  zh_hans = "风之节奏",
-  zh_hant = "風之節奏",
-}
+[passive]
+name = "Wind_Rhythm"
 effects = { move_speed = "+2%", to = "wind" }

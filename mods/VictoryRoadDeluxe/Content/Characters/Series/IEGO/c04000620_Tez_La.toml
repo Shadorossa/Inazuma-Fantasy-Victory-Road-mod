@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tez_La"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#567A7A", face = "#FFE1B2", iris = "", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#567A7A", face = "#FFE1B2" }
 stats = { kick = 146, control = 196, technique = 150, pressure = 231, physical = 252, intelligence = 238, agility = 177, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Defence_Equation" = 20,
-  "VR.Technique.Cyclone_Sprint" = 35,
-  "VR.Technique.Logicstical_Sync" = 35,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Defence_Equation" = 20
+"VR.Technique.Cyclone_Sprint" = 35
+"VR.Technique.Logicstical_Sync" = 35
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

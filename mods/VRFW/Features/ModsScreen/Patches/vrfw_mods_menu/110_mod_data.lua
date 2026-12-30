@@ -333,7 +333,7 @@ function RV.is_addon(m)
 end
 
 -- Everything the player must know about mod m before playing: {red, text}: why it is not loaded, its warnings, what the
--- audio said of it at this start.
+-- audio warned of at this start.
 function INFO.warnings(m)
   local out = {}
   if m.enabled and m.state == 1 then
@@ -343,10 +343,7 @@ function INFO.warnings(m)
     out[#out + 1] = w
   end
   for l in string.gmatch(Str(Call(M.AU_NOTES, m.id)), "[^\n]+") do
-    local red, text = string.match(l, "^(%d)|(.*)$")
-    if text ~= nil then
-      out[#out + 1] = {red == "1", T("au_note", text)}
-    end
+    out[#out + 1] = {true, T("au_note", l)}
   end
   return out
 end

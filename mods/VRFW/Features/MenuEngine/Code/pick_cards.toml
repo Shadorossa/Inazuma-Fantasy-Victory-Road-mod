@@ -2,16 +2,15 @@ type = "VRFW.Game.Code"
 
 # Pick cards: a «pick 1 of N» reward screen (docs/framework/pick-cards.md).
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PICK_CARDS"
-handler = "PickCards.Get"
+[commands]
+prefix = "CMND_VRFW_PICK_"
+handlers = "PickCards"
+list = [
+  { name = "CARDS", handler = "Get" },
 
-# The same set from game Lua (VRFW.pick_cards.set): (title, subtitle, skip, skip_text, focus), then one ADD per card.
-[[VRFW.Command]]
-name = "CMND_VRFW_PICK_CARDS_BEGIN"
-handler = "PickCards.Begin"
+  # The same set from game Lua (VRFW.pick_cards.set): (title, subtitle, skip, skip_text, focus), then one ADD per card.
+  { name = "CARDS_BEGIN", handler = "Begin" },
 
-# (kind, title, subtitle, desc, badge, icon_atlas, icon_sprite, disabled, rarity, card) -> true when the card was added.
-[[VRFW.Command]]
-name = "CMND_VRFW_PICK_CARDS_ADD"
-handler = "PickCards.Add"
+  # (kind, title, subtitle, desc, badge, icon_atlas, icon_sprite, disabled, rarity, card) -> true when the card was added.
+  { name = "CARDS_ADD", handler = "Add" },
+]

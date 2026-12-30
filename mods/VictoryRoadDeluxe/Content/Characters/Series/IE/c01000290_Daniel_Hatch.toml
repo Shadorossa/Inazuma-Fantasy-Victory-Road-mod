@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Daniel_Hatch@IE1"
 tags = ["striker", "rebel"]
-
-[edit.base]
-birthday = { month = 11, day = 4 }
-
-[edit.model]
-colours = { hair = "#594137", face = "#BE8E68", iris = "#000000", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#594137", face = "#BE8E68", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 252, control = 257, technique = 259, pressure = 228, physical = 170, intelligence = 248, agility = 186, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wrath_Shot" = 1,
-  "VR.Technique.Killer_Slide" = 1,
-  "VR.Technique.Double_Cyclone" = 10,
-  "VR.Technique.Death_Zone" = 25,
-}
+[base]
+birthday = { month = 11, day = 4 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Wrath_Shot" = 1
+"VR.Technique.Killer_Slide" = 1
+"VR.Technique.Double_Cyclone" = 10
+"VR.Technique.Death_Zone" = 25
+
+[passive]
 name = {
   en = "Death Zone",
   es = "Zona de muerte",

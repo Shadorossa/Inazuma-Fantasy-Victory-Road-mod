@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brighton_Spark"
 tags = ["brain", "rookie"]
-
-[edit.model]
-colours = { hair = "#876649", face = "#F1B67C", iris = "", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#876649", face = "#F1B67C" }
 growth_pattern = "specialist"
 stats = { kick = 185, control = 225, technique = 265, pressure = 267, physical = 167, intelligence = 263, agility = 154, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 2,
-  "VR.Technique.Dark_Energy_Star" = 38,
-  "VR.Technique.Frosticle" = 45,
-  "VR.Technique.Athenas_Anthem" = 59,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 2
+"VR.Technique.Dark_Energy_Star" = 38
+"VR.Technique.Frosticle" = 45
+"VR.Technique.Athenas_Anthem" = 59
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { control = "+2%", to = "team" }

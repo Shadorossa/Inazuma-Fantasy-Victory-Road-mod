@@ -3,17 +3,11 @@ type = "VRFW.Image"
 # Outfit icons of the game characters' clothes: cells of the sheets, one texture each in the mod's own icon atlases.
 # The game's costume sheet holds none of them (a G4TX holds at most 255 entries): Sprites/special_outfit_icons.toml.
 
-[[VRFW.ImageRecipe]]
-id = "special_outfit_icons_1"
-png = "special_outfit_icons_1.png"
-
-[[VRFW.ImageRecipe]]
-id = "special_outfit_icons_2"
-png = "special_outfit_icons_2.png"
-
-[[VRFW.ImageRecipe]]
-id = "special_outfit_icons_3"
-png = "special_outfit_icons_3.png"
+VRFW.ImageRecipe = [
+  { id = "special_outfit_icons_1", png = "special_outfit_icons_1.png" },
+  { id = "special_outfit_icons_2", png = "special_outfit_icons_2.png" },
+  { id = "special_outfit_icons_3", png = "special_outfit_icons_3.png" },
+]
 
 [[VRFW.Family]]
 members = [
@@ -249,7 +243,6 @@ members = [
   { name = "cos_vrd_ogar_circes_outfit", sheet = 3, atlas = 2, box = [0, 1024, 256, 1280] },
   { name = "cos_vrd_bala_gasgula_outfit", sheet = 3, atlas = 2, box = [256, 1024, 512, 1280] },
   { name = "cos_vrd_ruger_baran_outfit", sheet = 3, atlas = 2, box = [512, 1024, 768, 1280] },
-  { name = "cos_vrd_nathas_gin_outfit", sheet = 3, atlas = 2, box = [768, 1024, 1024, 1280] },
   { name = "cos_vrd_ptumri_outfit", sheet = 3, atlas = 2, box = [1024, 1024, 1280, 1280] },
   { name = "cos_vrd_david_samford_outfit_2", sheet = 3, atlas = 2, box = [1280, 1024, 1536, 1280] },
   { name = "cos_vrd_mark_evans_outfit_3", sheet = 3, atlas = 2, box = [1536, 1024, 1792, 1280] },

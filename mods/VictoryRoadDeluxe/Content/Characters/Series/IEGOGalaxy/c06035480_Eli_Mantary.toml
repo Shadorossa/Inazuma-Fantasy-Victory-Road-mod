@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eli_Mantary"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#326270", face = "#B7DCE5", iris = "#E1212C", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#326270", face = "#B7DCE5", iris = "#E1212C", zones = { hair = "c06035480_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 246, control = 274, technique = 239, pressure = 126, physical = 204, intelligence = 203, agility = 192, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 1,
-  "VR.Technique.Land_Of_Ice" = 15,
-  "VR.Technique.Ribbon_Shower" = 26,
-  "VR.Technique.Floral_Fiesta" = 41,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 1
+"VR.Technique.Land_Of_Ice" = 15
+"VR.Technique.Ribbon_Shower" = 26
+"VR.Technique.Floral_Fiesta" = 41
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

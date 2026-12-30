@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Xavier_Foster@IE3"
 tags = ["striker", "divine"]
-
-[edit.model]
-colours = { hair = "#DB2C19", face = "#DBC6A9", iris = "#47A98F", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#DB2C19", face = "#DBC6A9", iris = "#47A98F" }
 stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Meteor_Blade" = { level = 1, grade = 1 },
-  "VR.Technique.Supernova" = 35,
-  "VR.Technique.The_Dawn" = 35,
-  "VR.Technique.Celestial_Smash" = 40,
-}
+[techniques]
+"VR.Technique.Meteor_Blade" = { level = 1, grade = 1 }
+"VR.Technique.Supernova" = 35
+"VR.Technique.The_Dawn" = 35
+"VR.Technique.Celestial_Smash" = 40
 
-[edit.passive]
+[passive]
 name = {
   en = "Blazing Dawn",
   es = "Amanecer fulgurante",
@@ -33,6 +25,6 @@ name = {
 element = "wind"
 effects = { technique_power = "+12%", if = { technique = "VR.Technique.The_Dawn", third = "first" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Stellar_Calm"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Stellar_Calm"

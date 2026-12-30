@@ -7,8 +7,8 @@
 -- (a menu shown again after a child menu: P.open). The engine calls a script's OnSetupLayer for every
 -- instance it opens or a script opens with CMND_OPEN_LAYER (retail announce_log opens cmn01_07_sprit_icon that way and
 -- hides it in its OnSetupLayer), and the setup puts the layout's defaults back: anything drawn before it is lost.
--- The engine looks the callback up by name at every call (v7.2.1: lua_getglobal + type check, 0x1790A50, from the
--- setup dispatch 0x10D3380), so this file defines OnSetupLayer, OnOpenLayer and OnCloseLayer in a script that has none.
+-- The engine looks the callback up by name at every call (v7.3.1: lua_getglobal + type check, 0x178E510, from the
+-- setup dispatch 0x10CFD30), so this file defines OnSetupLayer, OnOpenLayer and OnCloseLayer in a script that has none.
 -- A texture file, or the textures asked on one instance, is waited for once by the framework on the game's main frame
 -- (paint_wait.rs); no Lua runs until it is in, and the framework then calls VRFW.paint.arrived in the waiting script.
 -- The library only defines at load: the setup, open and close events are wired when the menu's host settles (VRFW.host_queue),
@@ -374,7 +374,7 @@ if VRFW.paint == nil then
     return VRFW.host.command(VRFW.commands.TEXTURE_LOADING, crc) == true
   end
 
-  --- VRFW.paint.held(texture): true when the game holds texture `texture` (a path or its crc), loaded or still loading, in any menu (the command reads the global texture manager, nie.exe 0xC36E20). Safe at load.
+  --- VRFW.paint.held(texture): true when the game holds texture `texture` (a path or its crc), loaded or still loading, in any menu (the command reads the global texture manager, nie.exe 0xC36850). Safe at load.
   function P.held(texture)
     return VRFW.host.command(VRFW.commands.TEXTURE_LOADING, texture_crc(texture)) ~= nil
   end
@@ -383,8 +383,8 @@ if VRFW.paint == nil then
     return VRFW.host.config("VRFW", "paint.texture_settle_frames", "number")
   end
 
-  --- VRFW.paint.texture(path, id, fn[, request[, pending]]): loads texture file `path` once and runs fn(path) when it is in: now when it already is, else once from the framework's texture wait (no Lua runs meanwhile); a new fn under the same id replaces the old one. request(path), when given, sends the load instead of VRFW.host.menu_command (the image spill, which wraps that command, sends its own loads to the game's command under its wrapper). pending, when given, is the command the wait asks with the texture's crc (true = not in yet) instead of the game's loading command (the image spill waits on CMND_VRFW_TEXTURE_PENDING, «ready to draw»). Answers true when it ran now. Call only from OnInit, Step or another callback.
-  function P.texture(path, id, fn, request, pending)
+  --- VRFW.paint.texture(path, id, fn[, request[, pending[, settle]]]): loads texture file `path` once and runs fn(path) when it is in: now when it already is, else once from the framework's texture wait (no Lua runs meanwhile); a new fn under the same id replaces the old one. request(path), when given, sends the load instead of VRFW.host.menu_command (the image spill, which wraps that command, sends its own loads to the game's command under its wrapper). pending, when given, is the command the wait asks with the texture's crc (true = not in yet) instead of the game's loading command (the image spill waits on CMND_VRFW_TEXTURE_PENDING, «ready to draw»). settle, when given, is how many quiet frames end the wait of a target never seen loading, instead of `[config.paint] texture_settle_frames`: 1 for a `pending` that is true from the request on. Answers true when it ran now. Call only from OnInit, Step or another callback.
+  function P.texture(path, id, fn, request, pending, settle)
     if type(path) ~= "string" then
       warn_once("texture " .. tostring(path), "not a texture path", tostring(path))
       return false
@@ -403,7 +403,7 @@ if VRFW.paint == nil then
       end
       state = {ids = {}, fns = {}, path = path}
       P.textures[crc] = state
-      if VRFW.host.command(VRFW.commands.VRFW_PAINT_TEXTURE_WAIT, crc, pending or VRFW.commands.TEXTURE_LOADING, settle_frames()) ~= true then
+      if VRFW.host.command(VRFW.commands.VRFW_PAINT_TEXTURE_WAIT, crc, pending or VRFW.commands.TEXTURE_LOADING, settle or settle_frames()) ~= true then
         warn_once("wait " .. path, "texture wait refused", path)
       end
     end

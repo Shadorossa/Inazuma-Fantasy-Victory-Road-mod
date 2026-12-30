@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ginger_Carret"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#F19149", face = "#F8C89A", iris = "#54A0C3", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#F19149", face = "#F8C89A", iris = "#54A0C3", zones = { face = "c04013560_face.png", hair = "c04013560_hair.png" } }
 stats = { kick = 181, control = 205, technique = 169, pressure = 203, physical = 261, intelligence = 188, agility = 228, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 6,
-  "VR.Technique.Shot_Trap" = 21,
-  "VR.Technique.Burnout_Burst" = 40,
-  "VR.Technique.Fingers_Of_Gaia" = 43,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 6
+"VR.Technique.Shot_Trap" = 21
+"VR.Technique.Burnout_Burst" = 40
+"VR.Technique.Fingers_Of_Gaia" = 43
 
-[edit.passive]
-name = {
-  en = "Fire Reflexes",
-  es = "Reflejos de Fuego",
-  fr = "Réflexes de Feu",
-  de = "Feuer-Reflexe",
-  it = "Riflessi di Fuoco",
-  pt = "Reflexos de Fogo",
-  ja = "火の反射神経",
-  zh_hans = "火之反射",
-  zh_hant = "火之反射",
-}
+[passive]
+name = "Fire_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Vin_Fleetwood"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#6C9398", face = "#E7B06F", iris = "#000000", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#6C9398", face = "#E7B06F", iris = "#000000", zones = { hair = "c01003040_hair.png" } }
 stats = { kick = 285, control = 236, technique = 219, pressure = 217, physical = 192, intelligence = 219, agility = 197, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spinning_Shot" = 8,
-  "VR.Technique.Back_Tornado" = 18,
-  "VR.Technique.Inazuma_Drop" = 25,
-  "VR.Technique.Perimeter_Zone" = 40,
-}
+[techniques]
+"VR.Technique.Spinning_Shot" = 8
+"VR.Technique.Back_Tornado" = 18
+"VR.Technique.Inazuma_Drop" = 25
+"VR.Technique.Perimeter_Zone" = 40
 
-[edit.passive]
+[passive]
 name = {
   en = "Stubborn Courage",
   es = "Coraje terco",

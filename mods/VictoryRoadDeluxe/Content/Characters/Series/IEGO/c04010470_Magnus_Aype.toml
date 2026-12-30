@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Magnus_Aype"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#715D1E", face = "#B58D6F", iris = "#000000", skin = "#B58D6F" }
-
-[edit.param]
+colours = { hair = "#715D1E", face = "#B58D6F", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 170, control = 193, technique = 184, pressure = 220, physical = 252, intelligence = 238, agility = 178, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 11,
-  "VR.Technique.Menacing_Glare" = 24,
-  "VR.Technique.Pincer_Pinch" = 48,
-  "VR.Technique.Big_Ball_Trick" = 61,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 11
+"VR.Technique.Menacing_Glare" = 24
+"VR.Technique.Pincer_Pinch" = 48
+"VR.Technique.Big_Ball_Trick" = 61
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

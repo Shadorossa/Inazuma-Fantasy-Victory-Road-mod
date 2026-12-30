@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # DF/MF · mountain
-[[edit]]
-id = "VR.Character.Oscar@GO2_2"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#197C99", face = "#C77454", iris = "#A40033", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#197C99", face = "#C77454", iris = "#A40033", zones = { hair = "c05028220_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 201, technique = 192, pressure = 250, physical = 282, intelligence = 302, agility = 205, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tesla_Coil" = 1,
-  "VR.Technique.Driving_Header" = 42,
-  "VR.Technique.Sidewinder" = 44,
-  "VR.Technique.Magnetism" = 65,
-}
+[techniques]
+"VR.Technique.Tesla_Coil" = 1
+"VR.Technique.Driving_Header" = 42
+"VR.Technique.Sidewinder" = 44
+"VR.Technique.Magnetism" = 65
 
-[edit.passive]
+[passive]
 name = {
   en = "High-Voltage Armour",
   es = "Coraza de alto voltaje",

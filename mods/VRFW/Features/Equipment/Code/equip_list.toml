@@ -30,18 +30,17 @@ game = "Item.CharaCanEquip"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# (menu name) -> n: the list builder keeps the n item kinds declared for the menu (0 = none, or the hook is off)
-[[VRFW.Command]]
-name = "CMND_VRFW_EQUIP_LIST_OPEN"
-handler = "EquipList.CmdOpen"
+[commands]
+prefix = "CMND_VRFW_EQUIP_LIST_"
+handlers = "EquipList"
+list = [
+  # (menu name) -> n: the list builder keeps the n item kinds declared for the menu (0 = none, or the hook is off)
+  { name = "OPEN", handler = "CmdOpen" },
 
-# () -> true: the list builder drops every item that fails the equip test again
-[[VRFW.Command]]
-name = "CMND_VRFW_EQUIP_LIST_CLOSE"
-handler = "EquipList.CmdClose"
+  # () -> true: the list builder drops every item that fails the equip test again
+  { name = "CLOSE", handler = "CmdClose" },
 
-# (character handle, inventory handle) -> disabled, reason: the item is of a kept kind and fails the character's
-# equip test; reason = the menu_text row the kind's declaration names
-[[VRFW.Command]]
-name = "CMND_VRFW_EQUIP_LIST_ROW"
-handler = "EquipList.CmdRow"
+  # (character handle, inventory handle) -> disabled, reason: the item is of a kept kind and fails the character's
+  # equip test; reason = the menu_text row the kind's declaration names
+  { name = "ROW", handler = "CmdRow" },
+]

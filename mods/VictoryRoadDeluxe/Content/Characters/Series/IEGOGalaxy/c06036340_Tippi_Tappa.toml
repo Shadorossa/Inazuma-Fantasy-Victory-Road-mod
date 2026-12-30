@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tippi_Tappa"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#EFDDDB", face = "#F6E5CB", iris = "#46C2B8", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#EFDDDB", face = "#F6E5CB", iris = "#46C2B8" }
 stats = { kick = 286, control = 243, technique = 219, pressure = 192, physical = 194, intelligence = 203, agility = 200, stamina = 161 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Butterfly_Trance" = 12,
-  "VR.Technique.Boomerang_Bluff" = 25,
-  "VR.Technique.Cupids_Arrow" = 34,
-  "VR.Technique.Disaster_Strike" = 38,
-}
 totem = { "VR.Totem.Zooma" = 20 }
 
-[edit.passive]
-name = {
-  en = "Run into the Box",
-  es = "Carrera al área",
-  fr = "Course dans la surface",
-  de = "Lauf in den Strafraum",
-  it = "Corsa in area",
-  pt = "Corrida para a área",
-  ja = "エリアへの突進",
-  zh_hans = "冲向禁区",
-  zh_hant = "衝向禁區",
-}
+[techniques]
+"VR.Technique.Butterfly_Trance" = 12
+"VR.Technique.Boomerang_Bluff" = 25
+"VR.Technique.Cupids_Arrow" = 34
+"VR.Technique.Disaster_Strike" = 38
+
+[passive]
+name = "Run_Into_The_Box"
 effects = { shot_power = "+4%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

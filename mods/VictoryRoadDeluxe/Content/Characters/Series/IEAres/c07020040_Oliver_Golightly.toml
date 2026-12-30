@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Oliver_Golightly"
 tags = ["brain", "divine"]
-
-[edit.base]
-birthday = { month = 9, day = 5 }
-
-[edit.model]
-colours = { hair = "#9CB3B9", face = "#FFDECD", iris = "#3576AE", skin = "#FFDECD" }
-
-[edit.param]
+colours = { hair = "#9CB3B9", face = "#FFDECD", iris = "#3576AE", zones = { face = "c07020040_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 232, control = 254, technique = 271, pressure = 201, physical = 177, intelligence = 247, agility = 184, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Divine_Dummy" = 13,
-  "VR.Technique.Centrifugal_Blast" = 20,
-  "VR.Technique.Athenas_Anthem" = 30,
-  "VR.Technique.Sonic_Shot" = 30,
-}
+[base]
+birthday = { month = 9, day = 5 }
 
-[edit.passive]
-name = {
-  en = "Shared Domain",
-  es = "Dominio compartido",
-  fr = "Domaine partagé",
-  de = "Geteilte Herrschaft",
-  it = "Dominio condiviso",
-  pt = "Domínio compartilhado",
-  ja = "共有の支配",
-  zh_hans = "共享主宰",
-  zh_hant = "共享主宰",
-}
+[techniques]
+"VR.Technique.Divine_Dummy" = 13
+"VR.Technique.Centrifugal_Blast" = 20
+"VR.Technique.Athenas_Anthem" = 30
+"VR.Technique.Sonic_Shot" = 30
+
+[passive]
+name = "Shared_Domain"
 effects = { control = "+2%", to = "team" }

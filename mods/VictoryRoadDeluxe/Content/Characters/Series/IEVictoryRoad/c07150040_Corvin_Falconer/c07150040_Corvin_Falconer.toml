@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_04"
 template = "VR.Character.Stan_Proud"
@@ -22,7 +17,7 @@ in_go2 = 0
 in_victory_road = 1
 
 [add.model]
-colours = { hair = "#7993B4", face = "#FDC7A1", iris = "", skin = "#FDC7A1", zones = { face = "c07150040_face.png", hair = "c07150040_hair.png" } }
+colours = { hair = "#7993B4", face = "#FDC7A1", skin = "#FDC7A1", zones = { face = "c07150040_face.png", hair = "c07150040_hair.png" } }
 
 [add.param]
 id = "unused_faces_face_04_card"
@@ -39,12 +34,7 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_04"
 text = {
-  en = "Corvin Falconer",
-  es = "Corvin Falconer",
-  fr = "Corvin Falconer",
-  de = "Corvin Falconer",
-  it = "Corvin Falconer",
-  pt = "Corvin Falconer",
+  all = "Corvin Falconer",
   ja = "[鷹野/たかの] [迅/じん]",
   zh_hans = "鹰野 迅",
   zh_hant = "鷹野 迅",
@@ -53,12 +43,7 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_04_short"
 text = {
-  en = "Corvin",
-  es = "Corvin",
-  fr = "Corvin",
-  de = "Corvin",
-  it = "Corvin",
-  pt = "Corvin",
+  all = "Corvin",
   ja = "[鷹野/たかの]",
   zh_hans = "鹰野",
   zh_hant = "鷹野",
@@ -67,20 +52,13 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_04_upper"
 text = {
-  en = "CORVIN",
-  es = "CORVIN",
-  fr = "CORVIN",
-  de = "CORVIN",
-  it = "CORVIN",
-  pt = "CORVIN",
+  all = "CORVIN",
   ja = "TAKANO",
-  zh_hans = "TAKANO",
-  zh_hant = "TAKANO",
+  zh = "TAKANO",
 }
 
 # Corvin Falconer: own stats and own passive Falcon Dive (owner 2026-12-03): first third of each half: his shot power +6 %
 # cards.stats: own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 agility, -8 pressure, -8 physical)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_04"
 tags = ["striker", "speedster"]

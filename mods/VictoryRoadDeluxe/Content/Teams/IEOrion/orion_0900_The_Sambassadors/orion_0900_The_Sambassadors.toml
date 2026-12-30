@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "the_sambassadors"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx"
-tactics = ["VR.Technique.Diamond_Defence", "VR.Technique.Mine_Games", "VR.Technique.Aurora_Obscure"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium", image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx", image_name = "ev_ch_s83g001_0116", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Diamond_Defence",
+  "VR.Technique.Mine_Games",
+  "VR.Technique.Aurora_Obscure",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium",
+      image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx",
+      image_name = "ev_ch_s83g001_0116",
+    },
+  },
+]
 same_as = ["VR.Team.The_Sambassadors"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "orion_0900_kit"
+kit = "VR.Kit.The_Sambassadors"
 emblem = "VR.Crest.The_Sambassadors"
-skills = []
 stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
 captain = "VR.Character.Alegre"
 members = [
@@ -27,7 +40,7 @@ members = [
   { card = "VR.Character.Luis", number = 5, techniques = { "VR.Technique.Center_Scythe_Slice" = 1, "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Yo_Yo_Ball" = 1, "VR.Technique.Super_Elastico" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Joao", slot = 1, number = 4, techniques = { "VR.Technique.Super_Elastico" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Killer_Whale" = 1, "VR.Technique.Beyond_The_Sambadrome" = 1 } },
   { card = "VR.Character.Maceio", techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Shooting_Star" = 1, "VR.Technique.Harvest" = 1 } },
-  { card = "VR.Character.Bernardo", number = 2, techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Harvest" = 1 } },
+  { card = "VR.Character.Bernardo", number = 2, techniques = { "VR.Technique.Rolling_Slide" = 1, "VR.Technique.Double_Touch" = 1, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Technique.Harvest" = 1 } },
   { card = "VR.Character.Belem", slot = 11, number = 14, techniques = { "VR.Technique.Beyond_The_Sambadrome" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Ground_Quake" = 1, "VR.Technique.Killer_Whale" = 1 } },
   { card = "VR.Character.Paulo", number = 17, techniques = { "VR.Technique.Dual_Pass" = 1, "VR.Technique.Rolling_Kick" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Heavy_Mettle" = 1 } },
   { card = "VR.Character.Cristiano_Dabola", slot = 19, number = 0 },

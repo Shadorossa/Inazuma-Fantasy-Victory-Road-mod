@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · mountain
-[[edit]]
-id = "VR.Character.Zanark_Avalonic@Victory_Road_2"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#0A414E", face = "#C77454", iris = "#A40035", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#0A414E", face = "#C77454", iris = "#A40035" }
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultra_Moon" = 13,
-  "VR.Technique.Dough_Ray_Me" = 20,
-  "VR.Technique.Disaster_Strike" = 30,
-  "VR.Technique.Bungee_Ball_Burst" = 30,
-}
 spirit = { "VR.Keshin.Zodiac" = 1 }
 miximax = { "VR.Miximax.Mix_N_Match_Zeta" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Ultra_Moon" = 13
+"VR.Technique.Dough_Ray_Me" = 20
+"VR.Technique.Disaster_Strike" = 30
+"VR.Technique.Bungee_Ball_Burst" = 30
+
+[passive]
 name = {
   en = "King of the Outcasts",
   es = "Rey de los marginados",
@@ -39,10 +31,8 @@ effects = { kick = "+5%", per = "zanark_outsiders" }
 # aura_mixi/<row>_l.g4tx, which the game lacks for him (a white square on all his miximax plates). It is his game face
 # icon's bust (face/c11600030_l.g4tx, first picture), the same 256 x 256 size as the game's partner portraits (owner
 # 2026-12-18: the face icon, no new art).
-[[edit.embed]]
+[[embed]]
 type = "VRFW.Image"
-
-[[edit.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/10_icon_chr/aura_mixi/c11600030_l.g4tx"
-id = "c11600030_l00"
-png = "Portrait/c11600030_l.png"
+
+VRFW.ImageTexture = [{ id = "c11600030_l00", png = "Portrait/c11600030_l.png" }]

@@ -43,9 +43,7 @@ local function load_rows()
                  title = text_id(v.title), decide = text_id(v.decide), owned = text_id(v.owned),
                  new = text_id(v.new), label = text_id(v.label), hint = text_id(v.hint),
                  style = v.style, banner = text_id(v.banner), icon_atlas = v.icon_atlas, icon_sprite = v.icon_sprite,
-                 panel_title = text_id(v.panel_title), team = text_id(v.team), page = text_id(v.page), turn = v.turn == true,
-                 module = VRFW.ids.model_body(v.module), module_width = v.module_width, module_places = v.module_places,
-                 module_rows = v.module_rows, module_row_height = v.module_row_height, module_floor = v.module_floor,
+                 panel_title = text_id(v.panel_title), team = text_id(v.team), page = text_id(v.page),
                  layout = L.layout, camera = L.camera }
     info(string.format("%s: source %s, %d model(s)", d.key, tostring(v.source), v.models))
   end

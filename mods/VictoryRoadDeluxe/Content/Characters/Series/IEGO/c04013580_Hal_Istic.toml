@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hal_Istic"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#578EA8", face = "#FFE1B1", iris = "#79A678", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#578EA8", face = "#FFE1B1", iris = "#79A678" }
 stats = { kick = 267, control = 271, technique = 196, pressure = 150, physical = 169, intelligence = 177, agility = 193, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 12,
-  "VR.Technique.Heel_Kick" = 20,
-  "VR.Technique.Bouncing_Bomb" = 22,
-  "VR.Technique.Log_Roll" = 29,
-}
+[techniques]
+"VR.Technique.Headbanger" = 12
+"VR.Technique.Heel_Kick" = 20
+"VR.Technique.Bouncing_Bomb" = 22
+"VR.Technique.Log_Roll" = 29
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

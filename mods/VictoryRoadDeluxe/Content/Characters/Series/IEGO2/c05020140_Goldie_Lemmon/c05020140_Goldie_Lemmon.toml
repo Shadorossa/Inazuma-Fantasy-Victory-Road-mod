@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Goldie_Lemmon@GO2"
 tags = ["trickster", "rookie"]
-
-[edit.model]
-colours = { hair = "#8D7038", face = "#F8C89A", iris = "#501E03", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#8D7038", face = "#F8C89A", iris = "#501E03" }
 growth_pattern = "specialist"
 stats = { kick = 242, control = 201, technique = 216, pressure = 239, physical = 235, intelligence = 311, agility = 201, stamina = 165 }
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Goopy_Gloopy_Goo" = 1,
-  "VR.Technique.Dough_Ray_Me" = 1,
-  "VR.Technique.Dance_On_Air" = 27,
-  "VR.Technique.Fire_Tornado_Tc" = 67,
-}
 spirit = { "VR.Keshin.Amaterasu" = 13 }
 miximax = { "VR.Miximax.Mix_N_Match_Q_Dragons" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Goopy_Gloopy_Goo" = 1
+"VR.Technique.Dough_Ray_Me" = 1
+"VR.Technique.Dance_On_Air" = 27
+"VR.Technique.Fire_Tornado_Tc" = 67
+
+[passive]
 name = {
   en = "Grandma's Recipe",
   es = "Receta de la abuela",
@@ -36,25 +28,25 @@ name = {
 }
 effects = { shot_power = "+4%", on = { event = "VR.Event.Duel_Won", by = "same_team" }, stack = { max = 3, seconds = 60 } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Fireworks"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Fireworks"
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { kick = 242, control = 201, technique = 216, pressure = 239, physical = 235, intelligence = 311, agility = 201, stamina = 244 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 242, control = 201, technique = 216, pressure = 239, physical = 235, intelligence = 311, agility = 201, stamina = 184 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 242, control = 201, technique = 216, pressure = 239, physical = 235, intelligence = 311, agility = 201, stamina = 171 }
 rank = 5
 growth = "normal"
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.Amaterasu" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Q_Dragons" = 43 }

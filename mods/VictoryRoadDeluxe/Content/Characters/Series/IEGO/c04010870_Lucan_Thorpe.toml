@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lucan_Thorpe"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#7B7060", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#7B7060", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 142, control = 173, technique = 220, pressure = 182, physical = 347, intelligence = 176, agility = 190, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 22,
-  "VR.Technique.Spinning_Cut" = 25,
-  "VR.Technique.Jumbo_Sandwich" = 26,
-  "VR.Technique.Cyclone_Sprint" = 40,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 22
+"VR.Technique.Spinning_Cut" = 25
+"VR.Technique.Jumbo_Sandwich" = 26
+"VR.Technique.Cyclone_Sprint" = 40
 
-[edit.passive]
-name = {
-  en = "Containment",
-  es = "Contención",
-  fr = "Endiguement",
-  de = "Eindämmung",
-  it = "Contenimento",
-  pt = "Contenção",
-  ja = "封じ込め",
-  zh_hans = "围堵",
-  zh_hant = "圍堵",
-}
+[passive]
+name = "Containment"
 effects = { pressure = "+3%", on = { event = "VR.Event.Shot_Blocked", by = "team" }, stack = { max = 3, per = "half" } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Anthocia_Arnin"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#B64C3E", face = "#F6E5CB", iris = "#43666A", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#B64C3E", face = "#F6E5CB", iris = "#43666A" }
 stats = { kick = 200, control = 208, technique = 169, pressure = 177, physical = 270, intelligence = 188, agility = 235, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 1,
-  "VR.Technique.All_Star" = 20,
-  "VR.Technique.Negative_Feedback" = 32,
-  "VR.Technique.Fingers_Of_Gaia" = 38,
-}
+[techniques]
+"VR.Technique.God_Hand" = 1
+"VR.Technique.All_Star" = 20
+"VR.Technique.Negative_Feedback" = 32
+"VR.Technique.Fingers_Of_Gaia" = 38
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

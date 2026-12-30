@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Johann_Storm"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#69A75F", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#69A75F", face = "#FFE1B1", iris = "#000000" }
 stats = { kick = 178, control = 230, technique = 196, pressure = 203, physical = 192, intelligence = 227, agility = 270, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 13,
-  "VR.Technique.Wind_Gods_Dance" = 21,
-  "VR.Technique.Negative_Feedback" = 30,
-  "VR.Technique.Bridge_To_Nowhere" = 57,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 13
+"VR.Technique.Wind_Gods_Dance" = 21
+"VR.Technique.Negative_Feedback" = 30
+"VR.Technique.Bridge_To_Nowhere" = 57
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Joe_Bloggs"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#A3C8E9", face = "#F8C89A", iris = "#5F52A0", skin = "#FFC792" }
-
-[edit.param]
+colours = { hair = "#A3C8E9", face = "#F8C89A", iris = "#5F52A0", skin = "#FFC792", zones = { hair = "c04013660_hair.png" } }
 stats = { kick = 192, control = 251, technique = 247, pressure = 190, physical = 180, intelligence = 209, agility = 166, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Criss_Cross" = 26,
-  "VR.Technique.Wind_Gods_Dance" = 31,
-  "VR.Technique.Easy_Breezy" = 41,
-  "VR.Technique.In_Line_Stampede" = 64,
-}
+[techniques]
+"VR.Technique.Criss_Cross" = 26
+"VR.Technique.Wind_Gods_Dance" = 31
+"VR.Technique.Easy_Breezy" = 41
+"VR.Technique.In_Line_Stampede" = 64
 
-[edit.passive]
-name = {
-  en = "Wind Rhythm",
-  es = "Ritmo de Viento",
-  fr = "Rythme du Vent",
-  de = "Wind-Rhythmus",
-  it = "Ritmo del Vento",
-  pt = "Ritmo do Vento",
-  ja = "風のリズム",
-  zh_hans = "风之节奏",
-  zh_hant = "風之節奏",
-}
+[passive]
+name = "Wind_Rhythm"
 effects = { move_speed = "+2%", to = "wind" }

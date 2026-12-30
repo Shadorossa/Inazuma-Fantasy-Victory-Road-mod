@@ -1071,7 +1071,7 @@ if VRFW.chain == nil then
         if ok then
           m[paid_mark] = true
           parts[#parts + 1] = r.rank .. " item " .. hex(r.id) .. " x" .. r.count
-          news = news .. (news ~= "" and "," or "") .. string.format("%d:%d", r.id, r.count)
+          news = news .. (news ~= "" and "," or "") .. VRFW.ids.decimal_text(r.id) .. ":" .. VRFW.ids.decimal_text(r.count)
           given[#given + 1] = r
         else
           failed = failed + 1

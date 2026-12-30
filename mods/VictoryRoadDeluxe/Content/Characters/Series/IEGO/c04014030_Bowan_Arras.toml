@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bowan_Arras"
 tags = ["brain", "trickster"]
-
-[edit.model]
 colours = { hair = "#405A71", face = "#F6E5CB", iris = "#1C3637", skin = "#F5E5CB" }
-
-[edit.param]
 stats = { kick = 339, control = 234, technique = 284, pressure = 192, physical = 144, intelligence = 203, agility = 205, stamina = 181 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 14,
-  "VR.Technique.Z_Slash" = 26,
-  "VR.Technique.Boomerang_Bluff" = 27,
-  "VR.Technique.Disaster_Strike" = 45,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 14
+"VR.Technique.Z_Slash" = 26
+"VR.Technique.Boomerang_Bluff" = 27
+"VR.Technique.Disaster_Strike" = 45
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

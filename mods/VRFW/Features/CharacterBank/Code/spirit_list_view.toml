@@ -14,14 +14,15 @@ kind = "function"
 arguments = ["ptr", "u8", "u8", "u8"]
 post_when = [{ state = "VRFW.spirit_list_view", equals = 1 }]
 
-# (card, card, ...) -> true and the handle of row 0 (row i = it + i), or false and why: from the spirit list's next
-# build on, the list holds those cards (chara_param ids), one row each at rarity 0, stock 1
-[[VRFW.Command]]
-name = "CMND_VRFW_SPIRIT_LIST_VIEW_ON"
-handler = "SpiritListView.On"
+[commands]
+prefix = "CMND_VRFW_SPIRIT_LIST_VIEW_"
+handlers = "SpiritListView"
+list = [
+  # (card, card, ...) -> true and the handle of row 0 (row i = it + i), or false and why: from the spirit list's next
+  # build on, the list holds those cards (chara_param ids), one row each at rarity 0, stock 1
+  "ON",
 
-# () -> the spirit list is the game's again from its next build on
-[[VRFW.Command]]
-name = "CMND_VRFW_SPIRIT_LIST_VIEW_OFF"
-handler = "SpiritListView.Off"
+  # () -> the spirit list is the game's again from its next build on
+  "OFF",
+]
 

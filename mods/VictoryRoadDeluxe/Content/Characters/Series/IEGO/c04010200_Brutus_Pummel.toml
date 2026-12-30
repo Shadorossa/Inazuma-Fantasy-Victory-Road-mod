@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brutus_Pummel"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#6C262E", face = "#ECB990", iris = "", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#6C262E", face = "#ECB990" }
 stats = { kick = 186, control = 170, technique = 258, pressure = 248, physical = 194, intelligence = 232, agility = 188, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 4,
-  "VR.Technique.Burning_Bomb" = 17,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Center_Scythe_Slice" = 27,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 4
+"VR.Technique.Burning_Bomb" = 17
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Center_Scythe_Slice" = 27
 
-[edit.passive]
-name = {
-  en = "Fire Specialist",
-  es = "Especialista en Fuego",
-  fr = "Spécialiste du Feu",
-  de = "Feuer-Spezialist",
-  it = "Specialista di Fuoco",
-  pt = "Especialista em Fogo",
-  ja = "火のスペシャリスト",
-  zh_hans = "火之专家",
-  zh_hant = "火之專家",
-}
+[passive]
+name = "Fire_Specialist"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Burning_Bomb" }, to = "team" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sei_Lightning"
 tags = ["speedster", "trickster"]
-
-[edit.model]
-colours = { hair = "#FEE688", face = "#F0CFB0", iris = "#5EB5D3", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#FEE688", face = "#F0CFB0", iris = "#5EB5D3", zones = { hair = "c04013040_hair.png" } }
 stats = { kick = 150, control = 235, technique = 327, pressure = 169, physical = 236, intelligence = 205, agility = 232, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Criss_Cross" = 26,
-  "VR.Technique.Zigzag_Spark" = 33,
-  "VR.Technique.Seal_Matrix" = 45,
-  "VR.Technique.Big_Ball_Trick" = 65,
-}
+[techniques]
+"VR.Technique.Criss_Cross" = 26
+"VR.Technique.Zigzag_Spark" = 33
+"VR.Technique.Seal_Matrix" = 45
+"VR.Technique.Big_Ball_Trick" = 65
 
-[edit.passive]
-name = {
-  en = "Counterattack",
-  es = "Contraataque",
-  fr = "Contre-attaque",
-  de = "Konter",
-  it = "Contropiede",
-  pt = "Contra-ataque",
-  ja = "カウンター",
-  zh_hans = "反击",
-  zh_hant = "反擊",
-}
+[passive]
+name = "Counterattack"
 effects = { move_speed = "+4%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 3, seconds = 30 } }

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "neo_national"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Bonded_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx"
-tactics = ["VR.Technique.Ghost_Lock", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Track_Cycling"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Bonded_Raimon_Junior_High", image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx", image_name = "ev_ch_s12g001_0101", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Ghost_Lock",
+  "VR.Technique.Shaolin_Flashstep_Formation",
+  "VR.Technique.Track_Cycling",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_03",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Bonded_Raimon_Junior_High",
+      image = "ev_chronicle_img/ev_ch_s12g001_0101.g4tx",
+      image_name = "ev_ch_s12g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Neo_National"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "VR.Kit.Neo_National"
 emblem = "VR.Crest.Neo_National"
-skills = []
 stadium = "VR.Stadium.Bonded_Raimon_Junior_High"
 captain = "VR.Character.Dave_Quagmire@IE3"
 members = [

@@ -413,7 +413,8 @@ local function DrawNow()
   local L = S.w.layout
   Base.begin()
   S.zones = {}
-  Base.plate("dim", L.screen_w / 2, L.screen_h / 2, L.screen_w, L.screen_h, L.priority_dim, L.dim)
+  local cover_w, cover_h = VRFW.screen_space.cover()
+  Base.plate("dim", L.screen_w / 2, L.screen_h / 2, cover_w, cover_h, L.priority_dim, L.dim)
   Base.plate("edge", L.window_x, L.window_y, L.window_w + 2 * L.edge, L.window_h + 2 * L.edge, L.priority_window)
   Base.plate("window", L.window_x, L.window_y, L.window_w, L.window_h, L.priority_window)
   Base.plate("strip", L.window_x, L.window_y - L.window_h / 2 + L.strip_h / 2, L.window_w, L.strip_h, L.priority_frame)

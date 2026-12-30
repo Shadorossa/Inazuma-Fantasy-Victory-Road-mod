@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nico_Burz"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#E7E7E7", face = "#EFE7C2", iris = "#3D3B3E", skin = "#EFE7C2" }
-
-[edit.param]
+colours = { hair = "#E7E7E7", face = "#EFE7C2", iris = "#000000", zones = { hair = "c06036540_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 216, control = 234, technique = 196, pressure = 193, physical = 228, intelligence = 292, agility = 197, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Drill" = 1,
-  "VR.Technique.Pyrokinetic" = 16,
-  "VR.Technique.Slice_And_Dice" = 31,
-  "VR.Technique.Warsaw" = 41,
-}
+[techniques]
+"VR.Technique.Fire_Drill" = 1
+"VR.Technique.Pyrokinetic" = 16
+"VR.Technique.Slice_And_Dice" = 31
+"VR.Technique.Warsaw" = 41
 
-[edit.passive]
-name = {
-  en = "Trench",
-  es = "Trinchera",
-  fr = "Tranchée",
-  de = "Schützengraben",
-  it = "Trincea",
-  pt = "Trincheira",
-  ja = "塹壕",
-  zh_hans = "战壕",
-  zh_hant = "戰壕",
-}
+[passive]
+name = "Trench"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Luis"
 tags = ["dancer", "brain"]
-
-[edit.model]
-colours = { hair = "#393D63", face = "#BA835A", iris = "#00676C", skin = "#BA835A" }
-
-[edit.param]
+colours = { hair = "#393D63", face = "#BA835A", iris = "#00676C" }
 growth_pattern = "specialist"
 stats = { kick = 236, control = 230, technique = 219, pressure = 180, physical = 163, intelligence = 193, agility = 192, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Beyond_The_Sambadrome" = 13,
-  "VR.Technique.Deceptor_Dribble" = 20,
-  "VR.Technique.Southern_Cross" = 30,
-  "VR.Technique.Super_Elastico" = 38,
-}
+[techniques]
+"VR.Technique.Beyond_The_Sambadrome" = 13
+"VR.Technique.Deceptor_Dribble" = 20
+"VR.Technique.Southern_Cross" = 30
+"VR.Technique.Super_Elastico" = 38
 
-[edit.passive]
-name = {
-  en = "Southern Cross",
-  es = "Cruz del sur",
-  fr = "Croix du Sud",
-  de = "Kreuz des Südens",
-  it = "Croce del Sud",
-  pt = "Cruzeiro do Sul",
-  ja = "南十字星",
-  zh_hans = "南十字星",
-  zh_hant = "南十字星",
-}
+[passive]
+name = "Southern_Cross"
 effects = { agility = "+2%", to = "team" }

@@ -4,19 +4,18 @@ type = "VRFW.Game.Code"
 # build into VRFW.Menu.KitTabItems, docs/framework/kit-tabs.md). The list filter rides the hook VRFW.EquipPickerListBuilt
 # of Features/emblem_tabs.toml.
 
-# -> array of { key, mod, icon, icon_off, emblems } of the declared tabs, in bar order (icons as sprite ids; `emblems`
-# is the tab's kit count, the field VRFW.equip_grid reads for every mod tab)
-[[VRFW.Command]]
-name = "CMND_VRFW_KIT_TABS"
-handler = "KitTabs.List"
+[commands]
+prefix = "CMND_VRFW_KIT_"
+handlers = "KitTabs"
+list = [
+  # -> array of { key, mod, icon, icon_off, emblems } of the declared tabs, in bar order (icons as sprite ids; `emblems`
+  # is the tab's kit count, the field VRFW.equip_grid reads for every mod tab)
+  { name = "TABS", handler = "List" },
 
-# (key): the tab whose kits the picker's list keeps from its next rebuild on, "" for no tab -> the tab's kit count
-[[VRFW.Command]]
-name = "CMND_VRFW_KIT_TAB_SELECT"
-handler = "KitTabs.Select"
+  # (key): the tab whose kits the picker's list keeps from its next rebuild on, "" for no tab -> the tab's kit count
+  { name = "TAB_SELECT", handler = "Select" },
 
-# (count) -> the handles of the lead tiles, none with 0: from the picker's next rebuild on its list starts with them, tiles
-# of the screen's own (BasicQOL's kit combination and kit designs) whose handles name no inventory item
-[[VRFW.Command]]
-name = "CMND_VRFW_KIT_LEAD_TILES"
-handler = "KitTabs.LeadTiles"
+  # (count) -> the handles of the lead tiles, none with 0: from the picker's next rebuild on its list starts with them, tiles
+  # of the screen's own (BasicQOL's kit combination and kit designs) whose handles name no inventory item
+  "LEAD_TILES",
+]

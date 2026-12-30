@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wally_Ramm"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#CDC6AF", face = "#F7E5CB", iris = "#BA9E5E", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#CDC6AF", face = "#F7E5CB", iris = "#BA9E5E" }
 growth_pattern = "specialist"
 stats = { kick = 169, control = 294, technique = 257, pressure = 153, physical = 134, intelligence = 217, agility = 193, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.Headbanger" = 19,
-  "VR.Technique.Am_Bush" = 24,
-  "VR.Technique.Runaway_Train" = 32,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.Headbanger" = 19
+"VR.Technique.Am_Bush" = 24
+"VR.Technique.Runaway_Train" = 32
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

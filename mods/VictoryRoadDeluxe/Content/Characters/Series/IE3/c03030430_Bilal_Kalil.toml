@@ -1,30 +1,22 @@
 type = "VRFW.Character"
 
 # DF/FW · forest
-[[edit]]
-id = "VR.Character.Bilal_Kalil@IE3"
 tags = ["captain", "beast"]
-
-[edit.model]
-colours = { hair = "#196364", face = "#BB8652", iris = "#92A54C", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#196364", face = "#BB8652", iris = "#92A54C" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 170, technique = 242, pressure = 258, physical = 261, intelligence = 261, agility = 174, stamina = 209 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Mirage_Shot" = 1,
-  "VR.Technique.Bewilder_Blast" = 1,
-  "VR.Technique.Desert_Blast" = { level = 1, grade = 1 },
-  "VR.Technique.Sidewinder" = 23,
-}
 mode_change = { "VR.ModeChange.Wild_Lion_Mode" = 20 }
+
+[techniques]
+"VR.Technique.Mirage_Shot" = 1
+"VR.Technique.Bewilder_Blast" = 1
+"VR.Technique.Desert_Blast" = { level = 1, grade = 1 }
+"VR.Technique.Sidewinder" = 23
 
 # Bilal Kalil: Child of the Desert (owner 2026-12-05), a levels passive: level 0 at kick-off, +1 level every 10 minutes of
 # match clock he plays (interval 600 game seconds, the one source of N), up to 3, kept to the end of the match;
 # intelligence and technique +5 % per level.
-[edit.passive]
+[passive]
 name = {
   en = "Child of the Desert",
   es = "Hijo del desierto",

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Grant_Hoppa"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#653531", face = "#E4A363", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#AB8B7F", face = "#E4A363" }
 growth_pattern = "specialist"
 stats = { kick = 208, control = 319, technique = 157, pressure = 208, physical = 147, intelligence = 297, agility = 136, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tusk_Force" = 7,
-  "VR.Technique.Desert_Drift" = 21,
-  "VR.Technique.Gold_Rush" = 33,
-  "VR.Technique.Guided_Collide" = 47,
-}
+[techniques]
+"VR.Technique.Tusk_Force" = 7
+"VR.Technique.Desert_Drift" = 21
+"VR.Technique.Gold_Rush" = 33
+"VR.Technique.Guided_Collide" = 47
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Avery_Rarecard"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#B13E3A", face = "#F1B67B", iris = "#00564D", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#B13E3A", face = "#F1B67B", iris = "#00564D", zones = { hair = "c04016060_hair.png" } }
 stats = { kick = 279, control = 228, technique = 232, pressure = 215, physical = 151, intelligence = 204, agility = 212, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 1,
-  "VR.Technique.Ozone_Flayer" = 20,
-  "VR.Technique.Pterrordactyl_Swoop" = 30,
-  "VR.Technique.Snowstorm_Leopard" = 52,
-}
+[techniques]
+"VR.Technique.Card_Shark" = 1
+"VR.Technique.Ozone_Flayer" = 20
+"VR.Technique.Pterrordactyl_Swoop" = 30
+"VR.Technique.Snowstorm_Leopard" = 52
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Horton_Giess"
 tags = ["striker", "rebel"]
-
-[edit.model]
 colours = { hair = "#798D48", face = "#C2C6AF", iris = "#030303", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 285, control = 275, technique = 236, pressure = 190, physical = 131, intelligence = 232, agility = 221, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 11,
-  "VR.Technique.Illusory_Ball" = 22,
-  "VR.Technique.Dark_Tornado" = 35,
-  "VR.Technique.Brimstone_Rain" = 54,
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 11
+"VR.Technique.Illusory_Ball" = 22
+"VR.Technique.Dark_Tornado" = 35
+"VR.Technique.Brimstone_Rain" = 54
 
-[edit.passive]
-name = {
-  en = "Lethal Counter",
-  es = "Contragolpe letal",
-  fr = "Contre mortel",
-  de = "Tödlicher Konter",
-  it = "Contropiede letale",
-  pt = "Contra-ataque letal",
-  ja = "必殺カウンター",
-  zh_hans = "致命反击",
-  zh_hant = "致命反擊",
-}
+[passive]
+name = "Lethal_Counter"
 effects = { shot_power = "+5%", if = { score = "losing" } }

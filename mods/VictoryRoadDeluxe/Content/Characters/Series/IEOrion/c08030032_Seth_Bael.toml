@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
 # MF/FW · mountain
-[[edit]]
-id = "VR.Character.Seth_Bael@Orion_3"
-
-[edit.base]
-birthday = { month = 6, day = 6 }
-
-[edit.model]
-colours = { hair = "#F54F25", face = "#FFDECD", iris = "#44838C", skin = "#FFDDCD" }
-
-[edit.param]
+colours = { hair = "#F54F25", face = "#FFDECD", iris = "#44838C", skin = "#FFDDCD", zones = { hair = "c08030032_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 296, control = 230, technique = 217, pressure = 173, physical = 181, intelligence = 197, agility = 181, stamina = 215 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Time_Trance" = 1,
-  "VR.Technique.Ball_Lightning" = 30,
-  "VR.Technique.Atomic_Flare" = 30,
-  "VR.Technique.Dimensional_Deluge" = 38,
-}
 mode_change = { "VR.ModeChange.Graceful_Guise_Mode" = 20 }
+
+[base]
+birthday = { month = 6, day = 6 }
+
+[techniques]
+"VR.Technique.Time_Trance" = 1
+"VR.Technique.Ball_Lightning" = 30
+"VR.Technique.Atomic_Flare" = 30
+"VR.Technique.Dimensional_Deluge" = 38

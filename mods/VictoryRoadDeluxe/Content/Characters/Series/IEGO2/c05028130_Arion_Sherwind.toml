@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # MF/FW · wind
-[[edit]]
-id = "VR.Character.Arion_Sherwind@GO2_2"
 tags = ["captain", "speedster"]
-
-[edit.model]
-colours = { hair = "#DFD194", face = "#F7B583", iris = "#6C7991", skin = "#F7B583" }
-
-[edit.param]
+colours = { hair = "#DFD194", face = "#F7B583", iris = "#6C7991" }
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 1,
-  "VR.Technique.Easy_Breezy" = 1,
-  "VR.Technique.Hyper_Swiper" = 1,
-  "VR.Technique.Tornado_Tunnel" = 40,
-}
 spirit = { "VR.Keshin.Arch_Pegasus" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_King_Arthur" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Zephyr_Shot" = 1
+"VR.Technique.Easy_Breezy" = 1
+"VR.Technique.Hyper_Swiper" = 1
+"VR.Technique.Tornado_Tunnel" = 40
+
+[passive]
 name = {
   en = "Captain of the Winds",
   es = "Capitán de los vientos",
@@ -36,6 +28,6 @@ name = {
 effects = { duel_power = "+3%", per = { who = "legend_apprentice", max = 10 }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_all_moves_team_count"
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Hurricane_Dribble"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Hurricane_Dribble"

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sylvia_Lagus"
 tags = ["acrobat", "wall"]
-
-[edit.model]
-colours = { hair = "#C0AEB9", face = "#F0CFB0", iris = "#C5A13D", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#C0AEB9", face = "#F0CFB0", iris = "#C5A13D" }
 growth_pattern = "specialist"
 stats = { kick = 181, control = 219, technique = 257, pressure = 196, physical = 189, intelligence = 270, agility = 190, stamina = 181 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 20,
-  "VR.Technique.Jumping_Jack" = 26,
-  "VR.Technique.Sleeping_Dust" = 42,
-  "VR.Technique.Mermaid_Smash" = 50,
-}
 spirit = { "VR.Keshin.Loverette" = 1 }
 
-[edit.passive]
-name = {
-  en = "Nimble Rebound",
-  es = "Rebote ágil",
-  fr = "Rebond agile",
-  de = "Flinker Abpraller",
-  it = "Rimbalzo agile",
-  pt = "Rebote ágil",
-  ja = "身軽なリバウンド",
-  zh_hans = "敏捷反弹",
-  zh_hant = "敏捷反彈",
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 20
+"VR.Technique.Jumping_Jack" = 26
+"VR.Technique.Sleeping_Dust" = 42
+"VR.Technique.Mermaid_Smash" = 50
+
+[passive]
+name = "Nimble_Rebound"
 effects = { tension = "+2", on = { event = "VR.Event.Shot_Blocked", by = "rival" }, stack = { max = 3, per = "half" } }

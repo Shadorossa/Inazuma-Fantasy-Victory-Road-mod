@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Falcon_Al_Saqir"
 tags = ["captain", "wall"]
-
-[edit.model]
-colours = { hair = "#1B8B9A", face = "#FFD3B4", iris = "#9F8854", skin = "#FFD3B4" }
-
-[edit.param]
+colours = { hair = "#1B8B9A", face = "#FFD3B4", iris = "#9F8854", zones = { face = "c08050010_face.png" } }
 stats = { kick = 255, control = 198, technique = 178, pressure = 236, physical = 196, intelligence = 228, agility = 247, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sun_Block" = 13,
-  "VR.Technique.Double_Rocket" = 20,
-  "VR.Technique.Power_Spike" = 30,
-  "VR.Technique.Close_Counter" = 38,
-}
+[techniques]
+"VR.Technique.Sun_Block" = 13
+"VR.Technique.Double_Rocket" = 20
+"VR.Technique.Power_Spike" = 30
+"VR.Technique.Close_Counter" = 38
 
 # Falcon Al-Saqir: Dynamic Corona (owner 2026-12-05): per Fire player of his team on the pitch (max 3),
 # his save power (keeper moves: catch and punch) +5 %.
-[edit.passive]
+[passive]
 name = {
   en = "Dynamic Corona",
   es = "Corona dinámica",

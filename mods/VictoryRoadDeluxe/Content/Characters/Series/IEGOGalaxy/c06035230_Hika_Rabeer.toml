@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hika_Rabeer"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#A3A2A0", face = "#AC8864", iris = "", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#A3A2A0", face = "#AC8864", iris = "#70240D" }
 stats = { kick = 281, control = 162, technique = 215, pressure = 219, physical = 209, intelligence = 216, agility = 252, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 1,
-  "VR.Technique.Warhead" = 16,
-  "VR.Technique.Bungee_Ball_Burst" = 27,
-  "VR.Technique.Magmire" = 52,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 1
+"VR.Technique.Warhead" = 16
+"VR.Technique.Bungee_Ball_Burst" = 27
+"VR.Technique.Magmire" = 52
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

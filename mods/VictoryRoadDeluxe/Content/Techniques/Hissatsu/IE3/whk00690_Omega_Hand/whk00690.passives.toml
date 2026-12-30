@@ -1,5 +1,5 @@
 type = "VRFW.Hissatsu"
 if_option = "technique_passives"
 
-# Once per team and match, the keeper with it equipped saves a shot with the game's critical catch.
-VRFW.MoveEffect.CriticalCatch = { Scope = "team_match", Uses = 1 }
+# Its first use of the team in each match has +2000 % power.
+VRFW.MoveEffect.FirstUse = { PowerMult = 21, Scope = "team_match", Uses = 1 }

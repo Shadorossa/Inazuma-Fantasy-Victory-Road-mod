@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Melody_Fayre"
 tags = ["acrobat", "striker"]
-
-[edit.model]
-colours = { hair = "#DCCF6D", face = "#F8C89A", iris = "#42A6AA", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#DCCF6D", face = "#F8C89A", iris = "#42A6AA", zones = { hair = "c04013810_hair.png" } }
 stats = { kick = 290, control = 244, technique = 217, pressure = 200, physical = 189, intelligence = 205, agility = 188, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 15,
-  "VR.Technique.Jumping_Jack" = 19,
-  "VR.Technique.Heart_Beat" = 37,
-  "VR.Technique.Dough_Ray_Me" = 47,
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 15
+"VR.Technique.Jumping_Jack" = 19
+"VR.Technique.Heart_Beat" = 37
+"VR.Technique.Dough_Ray_Me" = 47
 
-[edit.passive]
-name = {
-  en = "Nimble Rebound",
-  es = "Rebote ágil",
-  fr = "Rebond agile",
-  de = "Flinker Abpraller",
-  it = "Rimbalzo agile",
-  pt = "Rebote ágil",
-  ja = "身軽なリバウンド",
-  zh_hans = "敏捷反弹",
-  zh_hant = "敏捷反彈",
-}
+[passive]
+name = "Nimble_Rebound"
 effects = { tension = "+2", on = { event = "VR.Event.Shot_Blocked", by = "rival" }, stack = { max = 3, per = "half" } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Clara_Schott"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#433629", face = "#F1B67B", iris = "#24190A", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#433629", face = "#F1B67B", iris = "#24190A" }
 stats = { kick = 254, control = 252, technique = 201, pressure = 159, physical = 150, intelligence = 174, agility = 188, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 4,
-  "VR.Technique.Bewildered" = 11,
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Bubble_Gum" = 34,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 4
+"VR.Technique.Bewildered" = 11
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Bubble_Gum" = 34
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

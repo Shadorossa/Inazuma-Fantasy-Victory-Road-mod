@@ -66,9 +66,14 @@ if VRFW.team_loadout_setup == nil then
 
   --- Advanced: Registers a mod's per-player field `key` = "<Mod>.<name>": spec.collect(member, team) gives the value (one line
   --- of text or a number, nil = none), spec.apply(side, member, value, team) writes it, spec.default(member, team)
-  --- (optional) writes what a player gets in a team that has no value of him yet, spec.leave(member, team) (optional) writes
+  --- (optional) writes what a player gets in a team that has no value of him yet and may answer a second value to keep there, spec.leave(member, team) (optional) writes
   --- what a player carries once he left the active team for none of the new one. An online mod's team payload fields take the same shape.
-  --- spec.apply answers VRFW.team_loadout.BLOCKED when a part was refused because another player holds it (an item, a move copy).
+  --- spec.apply answers VRFW.team_loadout.BLOCKED when a part was refused because another player holds it (an item, a move copy),
+  --- else nil, and second the value to keep in place of `value` (nil = `value` stands): a value may note the parts that
+  --- could not be written, so the next collect does not take them for removed ones (VRFW.team_loadout.worn_values).
+  --- spec.unfinished(value) (optional) answers true for such a value: it is written again even on a player who wears it.
+  --- spec.holds(member) (optional) answers true when the player wears a part another card was refused in this switch: only
+  --- such players leave their team to free it (without it every player who could hold one leaves).
   --- spec.begin() / spec.finish() (optional) run once around every switch that writes a player (a batch: one read cache,
   --- one refresh). spec.collect_many(members, team) (optional) gives the values of several players at once,
   --- { [handle] = value } (TL.records_of: a whole team's records in one go).
@@ -82,13 +87,14 @@ if VRFW.team_loadout_setup == nil then
     if spec.default ~= nil and type(spec.default) ~= "function" then
       return false, "a field's default must be a function"
     end
-    for _, name in ipairs({ "leave", "begin", "finish", "collect_many" }) do
+    for _, name in ipairs({ "leave", "begin", "finish", "collect_many", "unfinished", "undressed", "holds" }) do
       if spec[name] ~= nil and type(spec[name]) ~= "function" then
         return false, "a field's " .. name .. " must be a function"
       end
     end
     R.fields[key] = { collect = spec.collect, apply = spec.apply, default = spec.default, leave = spec.leave,
-      begin = spec.begin, finish = spec.finish, collect_many = spec.collect_many }
+      begin = spec.begin, finish = spec.finish, collect_many = spec.collect_many, unfinished = spec.unfinished,
+      undressed = spec.undressed, holds = spec.holds }
     return true
   end
 

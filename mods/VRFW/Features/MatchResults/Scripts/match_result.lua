@@ -27,6 +27,10 @@ local LINEUP = VRFW.game.fields({
   member_count = "Party.MatchTeamMemberCount", member_handle = "PartyMatchMember.Handle", member_place = "PartyMatchMember.Position",
 })
 
+-- the signal of a finished match: the player's own, or one he only watched (VRFW.match.watched), which no reader of the
+-- player's results may count
+local RESULT_SIGNAL, WATCHED_SIGNAL = "VRFW.match_result", "VRFW.match_watched"
+
 local SEQ = 0
 local LIVE = nil   -- the match being played (match_start .. its result)
 
@@ -240,8 +244,9 @@ local function send(source, verdict)
     SEQ, source, outcome, home, away, pens and string.format(" (pen. %d-%d)", LIVE.shootout[1], LIVE.shootout[2]) or "",
     LIVE.extra_time and " a.e.t." or "", user == 0 and "home" or "away", LIVE.game, LIVE.difficulty,
     teams[user + 1], teams[2 - user], verdict and "" or " (no game judge: from the score)"))
-  local ok, e = pcall(VRFW.signal, "VRFW.match_result")
-  if not ok then warn("signal VRFW.match_result not sent: " .. tostring(e)) end
+  local signal = VRFW.match.watched.on() and WATCHED_SIGNAL or RESULT_SIGNAL
+  local ok, e = pcall(VRFW.signal, signal)
+  if not ok then warn("signal " .. signal .. " not sent: " .. tostring(e)) end
 end
 
 VRFW.on("hook:" .. HOOK .. ":post", function()
@@ -261,6 +266,8 @@ VRFW.on("match:end", function()
     if not ok then warn("result not sent (" .. tostring(e) .. ")") end
   elseif LIVE and not LIVE.sent then
     info("match left before its full time: no result")
+    local ok, e = pcall(VRFW.signal, "VRFW.match_left")
+    if not ok then warn("signal VRFW.match_left not sent: " .. tostring(e)) end
   end
   LIVE = nil
   return nil

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "west_manor"
@@ -7,13 +6,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Nagasaki_Civic_Football_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s02g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_09", row = { copy = false, stadium = "VR.Stadium.Nagasaki_Civic_Football_Stadium", image = "ev_chronicle_img/ev_bb_s02g001_01.g4tx", image_name = "ev_bb_s02g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_09",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Nagasaki_Civic_Football_Stadium",
+      image = "ev_chronicle_img/ev_bb_s02g001_01.g4tx",
+      image_name = "ev_bb_s02g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_victory_0105"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "victory_0105_kit"
+kit = "VR.Kit.West_Manor"
 emblem = "VR.Crest.West_Manor"
-tactics = ["VR.Technique.Bull_Horns", "VR.Technique.Mount_Fuji", "VR.Technique.Bounce_And_Trounce"]
+tactics = [
+  "VR.Technique.Bull_Horns",
+  "VR.Technique.Mount_Fuji",
+  "VR.Technique.Bounce_And_Trounce",
+]
 skills = ["VR.Technique.Sniper_Shot", "VR.Technique.Endeavor_Rush", "VR.Technique.Stillness_Drip"]
 stadium = "VR.Stadium.Nagasaki_Civic_Football_Stadium"
 captain = "VR.Character.Edgard_Loathe"

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nate_Blackside"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#3E3B3E", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#3E3B3E", face = "#BA8D6C", iris = "#3E3B3E" }
 stats = { kick = 232, control = 255, technique = 223, pressure = 176, physical = 184, intelligence = 178, agility = 171, stamina = 215 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 1,
-  "VR.Technique.Heart_Beat" = 25,
-  "VR.Technique.Wind_Gods_Dance" = 30,
-  "VR.Technique.Meteor_Blade" = 54,
-}
 spirit = { "VR.Keshin.Black_Knight" = 1 }
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[techniques]
+"VR.Technique.Doomsword_Slash" = 1
+"VR.Technique.Heart_Beat" = 25
+"VR.Technique.Wind_Gods_Dance" = 30
+"VR.Technique.Meteor_Blade" = 54
+
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

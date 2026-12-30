@@ -14,18 +14,17 @@ kind = "function"
 arguments = ["ptr", "u32", "u8"]
 post_when = [{ state = "VRFW.bank_filter", equals = 1 }]
 
-# (charaStHdl, rows) -> true, or false and why: from the bank list's next build on, the list holds only that card, in
-# `rows` rows
-[[VRFW.Command]]
-name = "CMND_VRFW_BANK_FILTER_ON"
-handler = "BankFilter.On"
+[commands]
+prefix = "CMND_VRFW_BANK_FILTER_"
+handlers = "BankFilter"
+list = [
+  # (charaStHdl, rows) -> true, or false and why: from the bank list's next build on, the list holds only that card, in
+  # `rows` rows
+  "ON",
 
-# () -> the bank list is the game's again from its next build on
-[[VRFW.Command]]
-name = "CMND_VRFW_BANK_FILTER_OFF"
-handler = "BankFilter.Off"
+  # () -> the bank list is the game's again from its next build on
+  "OFF",
 
-# () -> the card the bank list is filtered on; nil while none (or a build of the list no longer held him)
-[[VRFW.Command]]
-name = "CMND_VRFW_BANK_FILTER_HANDLE"
-handler = "BankFilter.Handle"
+  # () -> the card the bank list is filtered on; nil while none (or a build of the list no longer held him)
+  "HANDLE",
+]

@@ -1,6 +1,6 @@
 type = "VRFW.Game.Code"
 
-# The player filter window's season slot as a tab a mod declares (docs/framework/chara-filter-tab.md).
+# The player filter window's season slot as the tabs mods declare (docs/framework/chara-filter-tab.md).
 # Written only by scripts/chara_filter_tab.lua, when a mod declares a [[VRFW.CharaFilterTab]].
 
 # ------------------------------------------------------------------------------------------------ the ticked rows
@@ -29,8 +29,8 @@ needs = ["CharaFilterTab.Store"]
 
 # ------------------------------------------------------------------------------------------------ the rows
 
-# The row count of the season tab (script bytes: one byte, the number of rows): written at start, and again when a
-# window opens that lists another number of rows (CMND_VRFW_CHARA_FILTER_TAB_ROWS).
+# The row count of the season tab (script bytes: one byte, the number of rows): written at start, and again when the
+# window changes to a declared tab with another number of rows (CMND_VRFW_CHARA_FILTER_TAB_ROWS).
 [[VRFW.Patch]]
 name = "CharaFilterTab.RowsTab"
 game = "Card.SeasonFilterRowsTab"
@@ -73,20 +73,18 @@ fallback = 1
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# () -> n, tab text key, icon crc, icon_off crc, symbol crc, album (1 = the album lists it), then per row: text key, name
-# (0 = no tab)
-[[VRFW.Command]]
-name = "CMND_VRFW_CHARA_FILTER_TAB"
-handler = "CharaFilterTab.CmdTab"
+[commands]
+prefix = "CMND_VRFW_CHARA_FILTER_"
+handlers = "CharaFilterTab"
+list = [
+  # () -> n, album (1 = the album lists the tabs), then per row of every tab: text key or game text id, label (0 = no tab)
+  { name = "TAB", handler = "CmdTab" },
 
-# () -> per group in row order: fact kind, first row, last row (1-based), 1 = a script list's group (club, mods: shown
-# only in a window a script's player list opens) (nothing = no tab)
-[[VRFW.Command]]
-name = "CMND_VRFW_CHARA_FILTER_TAB_GROUPS"
-handler = "CharaFilterTab.CmdGroups"
+  # () -> per tab in order: fact kind, first row, last row (1-based), 1 = a script list's tab (club, mods: shown only in a
+  # window a script's player list opens), text key, icon crc, icon_off crc, symbol crc (nothing = no tab)
+  { name = "TAB_GROUPS", handler = "CmdGroups" },
 
-# (script list: 1 = the window about to open was opened by a script's player list) -> the rows it lists, written into
-# the native row loops (0 = no tab or not written)
-[[VRFW.Command]]
-name = "CMND_VRFW_CHARA_FILTER_TAB_ROWS"
-handler = "CharaFilterTab.CmdRows"
+  # (tab, 1-based) -> its rows, written into the native row loops before the window's list is built for that tab
+  # (0 = no such tab or not written)
+  { name = "TAB_ROWS", handler = "CmdRows" },
+]

@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # DF/MF · wind
-[[edit]]
-id = "VR.Character.Eljas_Viisi@GO1"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#C8D2D4", face = "#E4A363", iris = "#8F8FCB", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#C8D2D4", face = "#E4A363", iris = "#8F8FCB", zones = { hair = "c04003230_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 209, technique = 196, pressure = 239, physical = 215, intelligence = 302, agility = 185, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Side_Swipe" = 11,
-  "VR.Technique.Driving_Header" = 14,
-  "VR.Technique.Low_Scythe_Slice" = 44,
-  "VR.Technique.The_Tower" = 64,
-}
 spirit = { "VR.Keshin.White_Rook" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Side_Swipe" = 11
+"VR.Technique.Driving_Header" = 14
+"VR.Technique.Low_Scythe_Slice" = 44
+"VR.Technique.The_Tower" = 64
+
+[passive]
 name = {
   en = "Piece of the Quintet",
   es = "Pieza del quinteto",

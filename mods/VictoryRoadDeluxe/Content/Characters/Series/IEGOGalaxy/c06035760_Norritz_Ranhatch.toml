@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Norritz_Ranhatch"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#F0BA5A", face = "#AC8864", iris = "", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#F0BA5A", face = "#AC8864" }
 stats = { kick = 224, control = 242, technique = 186, pressure = 189, physical = 204, intelligence = 238, agility = 230, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Pocket" = 1,
-  "VR.Technique.Dust_Devil" = 17,
-  "VR.Technique.Wormhole" = 32,
-  "VR.Technique.Gyro_Blocker" = 46,
-}
+[techniques]
+"VR.Technique.Shot_Pocket" = 1
+"VR.Technique.Dust_Devil" = 17
+"VR.Technique.Wormhole" = 32
+"VR.Technique.Gyro_Blocker" = 46
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

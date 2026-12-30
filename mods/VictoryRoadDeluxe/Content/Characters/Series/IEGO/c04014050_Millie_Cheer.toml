@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Millie_Cheer"
 tags = ["acrobat", "speedster"]
-
-[edit.model]
-colours = { hair = "#67C684", face = "#F0CFB0", iris = "#96C859", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#67C684", face = "#F0CFB0", iris = "#96C859" }
 growth_pattern = "specialist"
 stats = { kick = 150, control = 243, technique = 238, pressure = 174, physical = 217, intelligence = 185, agility = 192, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 1,
-  "VR.Technique.Boomerang_Bluff" = 15,
-  "VR.Technique.Jumping_Jack" = 20,
-  "VR.Technique.Seal_Matrix" = 33,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 1
+"VR.Technique.Boomerang_Bluff" = 15
+"VR.Technique.Jumping_Jack" = 20
+"VR.Technique.Seal_Matrix" = 33
 
-[edit.passive]
-name = {
-  en = "Nimble Rebound",
-  es = "Rebote ágil",
-  fr = "Rebond agile",
-  de = "Flinker Abpraller",
-  it = "Rimbalzo agile",
-  pt = "Rebote ágil",
-  ja = "身軽なリバウンド",
-  zh_hans = "敏捷反弹",
-  zh_hant = "敏捷反彈",
-}
+[passive]
+name = "Nimble_Rebound"
 effects = { tension = "+2", on = { event = "VR.Event.Shot_Blocked", by = "rival" }, stack = { max = 3, per = "half" } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Theo_Divine"
 tags = ["divine", "wall"]
-
-[edit.model]
-colours = { hair = "#515561", face = "#FFC792", iris = "#5395A3", skin = "#FFC792" }
-
-[edit.param]
+colours = { hair = "#515561", face = "#FFC792", iris = "#5395A3" }
 stats = { kick = 182, control = 215, technique = 189, pressure = 194, physical = 267, intelligence = 203, agility = 207, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Stopper" = 1,
-  "VR.Technique.Wild_Dunk" = 1,
-  "VR.Technique.Menace_Elbow" = 49,
-  "VR.Technique.Claw_De_Force" = 66,
-}
+[techniques]
+"VR.Technique.Shot_Stopper" = 1
+"VR.Technique.Wild_Dunk" = 1
+"VR.Technique.Menace_Elbow" = 49
+"VR.Technique.Claw_De_Force" = 66
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

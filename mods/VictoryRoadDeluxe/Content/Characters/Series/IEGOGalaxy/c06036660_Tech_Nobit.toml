@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tech_Nobit"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#44494D", face = "#9EA1A8", iris = "", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9EA1A8", zones = { hair = "c06036660_hair.png" } }
 stats = { kick = 240, control = 192, technique = 204, pressure = 216, physical = 211, intelligence = 265, agility = 228, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Transporter_Device" = 5,
-  "VR.Technique.Guided_Collide" = 20,
-  "VR.Technique.Electric_Impedance" = 35,
-  "VR.Technique.Magnetism" = 45,
-}
+[techniques]
+"VR.Technique.Transporter_Device" = 5
+"VR.Technique.Guided_Collide" = 20
+"VR.Technique.Electric_Impedance" = 35
+"VR.Technique.Magnetism" = 45
 
-[edit.passive]
-name = {
-  en = "Party Pooper",
-  es = "Aguar la fiesta",
-  fr = "Gâcher la fête",
-  de = "Spielverderber",
-  it = "Guastafeste",
-  pt = "Estragar a festa",
-  ja = "水を差す",
-  zh_hans = "扫兴",
-  zh_hant = "掃興",
-}
+[passive]
+name = "Party_Pooper"
 effects = { tension_gain = "-5%", to = "rival" }

@@ -19,7 +19,8 @@ if VRFW.list_panel == nil then
   -- Sends the panel to the script side; answers its header (with the layout), or nil when it was refused.
   local function send(spec)
     local Cmd = VRFW.commands
-    if VRFW.host.command(Cmd.VRFW_LIST_PANEL_BEGIN, spec.focus or 1, spec.marked or 0, spec.layout or "") ~= true then
+    if VRFW.host.command(Cmd.VRFW_LIST_PANEL_BEGIN, spec.focus or 1, spec.marked or 0, spec.layout or "",
+        tostring(spec.title or "")) ~= true then
       log("show: the script side does not answer")
       return nil
     end
@@ -63,7 +64,7 @@ if VRFW.list_panel == nil then
 
   --- Advanced: Opens the list panel over this menu and waits until it closes: `spec` = { rows = { { label, header,
   --- ticked, note, option } }, focus = the row focused at open, marked = the ticked row (0 = none), layout = the name of
-  --- a table of [config.list_panel.layouts] }. Groups: a `header` row is a group's title (never focused nor picked),
+  --- a table of [config.list_panel.layouts], title = the text on the panel's top edge }. Groups: a `header` row is a group's title (never focused nor picked),
   --- `ticked` ticks a row of its own (one per group) and `note` is a text at the row's right (a count). An `option` row
   --- (a settings row key) shows that row's value and changes it in place with Accept / Left / Right, the panel staying
   --- up; the focused one's help shows under the rows (VRFW.quick_settings). spec.frame = "message" shows the rows in the game's message window instead

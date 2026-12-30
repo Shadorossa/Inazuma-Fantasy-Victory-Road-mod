@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Janice_Queen"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#AFD6DB", face = "#F7E5CB", iris = "#A9151B", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#AFD6DB", face = "#F7E5CB", iris = "#A9151B" }
 stats = { kick = 197, control = 228, technique = 263, pressure = 242, physical = 151, intelligence = 239, agility = 163, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Eternal_Blizzard" = 1,
-  "VR.Technique.Easy_Breezy_Kid" = 30,
-  "VR.Technique.Land_Of_Ice" = 36,
-  "VR.Technique.Jackknife" = 45,
-}
+[techniques]
+"VR.Technique.Eternal_Blizzard" = 1
+"VR.Technique.Easy_Breezy_Kid" = 30
+"VR.Technique.Land_Of_Ice" = 36
+"VR.Technique.Jackknife" = 45
 
-[edit.passive]
-name = {
-  en = "Pursuit",
-  es = "Persecución",
-  fr = "Poursuite",
-  de = "Verfolgung",
-  it = "Inseguimento",
-  pt = "Perseguição",
-  ja = "追跡",
-  zh_hans = "追击",
-  zh_hant = "追擊",
-}
+[passive]
+name = "Pursuit"
 effects = { move_speed = "+4%", if = { ball = { who = "speedster", side = "rival" } } }

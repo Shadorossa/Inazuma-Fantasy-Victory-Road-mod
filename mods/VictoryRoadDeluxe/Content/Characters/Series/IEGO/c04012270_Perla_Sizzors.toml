@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Perla_Sizzors"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#C89BAF", face = "#FFE7B8", iris = "#BF4F62", skin = "#FFE7B8" }
-
-[edit.param]
+colours = { hair = "#C89BAF", face = "#FFE7B8", iris = "#BF4F62" }
 growth_pattern = "specialist"
 stats = { kick = 104, control = 203, technique = 180, pressure = 235, physical = 192, intelligence = 231, agility = 230, stamina = 117 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whirlwind_Force" = 7,
-  "VR.Technique.Mystic_Mist" = 20,
-  "VR.Technique.Mermaid_Smash" = 31,
-  "VR.Technique.Side_Swipe" = 38,
-}
+[techniques]
+"VR.Technique.Whirlwind_Force" = 7
+"VR.Technique.Mystic_Mist" = 20
+"VR.Technique.Mermaid_Smash" = 31
+"VR.Technique.Side_Swipe" = 38
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

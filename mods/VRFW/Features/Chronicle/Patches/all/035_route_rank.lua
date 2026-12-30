@@ -34,6 +34,7 @@ if VRFW.route_rank == nil then
     end
     local id, old, scored, conceded = VRFW.match_rank.keep_last(RR.key(slot, d), ctx)
     log("won ranked row: slot", slot, "difficulty", d, "score", scored, conceded, "rank", tostring(id), "best before", tostring(old))
+    VRFW.match_rank_signal.send(id)   -- after the rank is kept: the scripts that read the board see it
     return id
   end
 end

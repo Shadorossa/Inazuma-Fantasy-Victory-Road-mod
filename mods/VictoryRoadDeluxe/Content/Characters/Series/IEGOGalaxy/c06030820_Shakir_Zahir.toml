@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shakir_Zahir"
 tags = ["mystic", "trickster"]
-
-[edit.model]
-colours = { hair = "#6C3B1B", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#6C3B1B", face = "#F1B67C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 201, control = 192, technique = 169, pressure = 220, physical = 211, intelligence = 259, agility = 228, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Desert_Blast" = 1,
-  "VR.Technique.Killer_Slide" = 14,
-  "VR.Technique.Mystifying_Mist" = 29,
-  "VR.Technique.Mystic_Mist" = 46,
-}
+[techniques]
+"VR.Technique.Desert_Blast" = 1
+"VR.Technique.Killer_Slide" = 14
+"VR.Technique.Mystifying_Mist" = 29
+"VR.Technique.Mystic_Mist" = 46
 
-[edit.passive]
-name = {
-  en = "Closing Ranks",
-  es = "Cierre de filas",
-  fr = "Serrer les rangs",
-  de = "Reihen schließen",
-  it = "Serrare le file",
-  pt = "Cerrar fileiras",
-  ja = "隊列を固めろ",
-  zh_hans = "紧密阵线",
-  zh_hant = "緊密陣線",
-}
+[passive]
+name = "Closing_Ranks"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

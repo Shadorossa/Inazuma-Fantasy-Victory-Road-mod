@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kudon_Kanran"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#BA8D6C", face = "#BA8D6C", iris = "#F1C95A", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#526B55", face = "#BA8D6C", iris = "#F1C95A", zones = { hair = "c06035250_hair.png" } }
 stats = { kick = 252, control = 220, technique = 234, pressure = 167, physical = 219, intelligence = 185, agility = 213, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 15,
-  "VR.Technique.Menacing_Glare" = 27,
-  "VR.Technique.Blast_Mine" = 35,
-  "VR.Technique.The_Mountain" = 38,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 15
+"VR.Technique.Menacing_Glare" = 27
+"VR.Technique.Blast_Mine" = 35
+"VR.Technique.The_Mountain" = 38
 
-[edit.passive]
-name = {
-  en = "Mountain Rhythm",
-  es = "Compás de la montaña",
-  fr = "Cadence de la montagne",
-  de = "Takt des Berges",
-  it = "Ritmo della montagna",
-  pt = "Compasso da montanha",
-  ja = "山のリズム",
-  zh_hans = "山之节拍",
-  zh_hant = "山之節拍",
-}
+[passive]
+name = "Mountain_Rhythm"
 effects = { technique_stat = "+4%", per = "mountain" }

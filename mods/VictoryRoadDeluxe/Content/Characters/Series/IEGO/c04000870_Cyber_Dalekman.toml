@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cyber_Dalekman"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#EBF0F3", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#5F3630", face = "#BA8D6C" }
 stats = { kick = 177, control = 309, technique = 221, pressure = 200, physical = 138, intelligence = 271, agility = 132, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 1,
-  "VR.Technique.Pancake_Defence" = 35,
-  "VR.Technique.Tesla_Coil" = 35,
-  "VR.Technique.Dance_On_Air" = 43,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 1
+"VR.Technique.Pancake_Defence" = 35
+"VR.Technique.Tesla_Coil" = 35
+"VR.Technique.Dance_On_Air" = 43
 
-[edit.passive]
-name = {
-  en = "Order and Harmony",
-  es = "Orden y concierto",
-  fr = "Ordre et harmonie",
-  de = "Ordnung und Einklang",
-  it = "Ordine e armonia",
-  pt = "Ordem e harmonia",
-  ja = "秩序と調和",
-  zh_hans = "秩序与和谐",
-  zh_hant = "秩序與和諧",
-}
+[passive]
+name = "Order_And_Harmony"
 effects = { control = "+2%", to = "team" }

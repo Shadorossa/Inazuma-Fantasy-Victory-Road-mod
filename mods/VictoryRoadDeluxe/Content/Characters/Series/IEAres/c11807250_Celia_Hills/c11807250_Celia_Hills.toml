@@ -3,28 +3,22 @@ type = "VRFW.Character"
 # Her own head (owner 2026-12-11, «CeliaAres.glb»): she shared the model row of the Inazuma Eleven 2 Celia c02024740,
 # so she gets a row of her own and only her head changes (Model/model.toml).
 # MF/DF · wind
-[[edit]]
-id = "VR.Character.Celia_Hills@Ares"
 tags = ["brain", "trickster"]
+colours = { hair = "#565562", face = "#FEC19B", iris = "#5C7264" }
+stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, stamina = 186 }
 
-[edit.model]
+[model]
 id = "c11807250_model"
 from = "c02024740"
 head = "_face/91_VRD/c11807250/c11807250.g4md"
-colours = { hair = "#565562", face = "#FEC19B", iris = "#28302B", skin = "#FEC19B" }
 
-[edit.param]
-stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, stamina = 186 }
+[techniques]
+"VR.Technique.Illusory_Ball" = 13
+"VR.Technique.Spinning_Cut" = 20
+"VR.Technique.Field_Of_Force" = 30
+"VR.Technique.Death_Zone_2" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 13,
-  "VR.Technique.Spinning_Cut" = 20,
-  "VR.Technique.Field_Of_Force" = 30,
-  "VR.Technique.Death_Zone_2" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Celia's Sudden Death",
   es = "Muerte súbita de Celia",
@@ -38,6 +32,6 @@ name = {
 }
 effects = { tension = "+1", on = { event = "VR.Event.Technique_Won", kind = "dribble" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Leap_Of_Joy"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Leap_Of_Joy"

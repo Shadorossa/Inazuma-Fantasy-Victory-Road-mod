@@ -1,11 +1,7 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
-
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
 
 # Face/c11905071_l.g4tx: his face icon, drawn from his own head (the game has none of it; without one the album leaves him
 # out).
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_33"
 template = "VR.Character.Stan_Proud"
@@ -17,7 +13,7 @@ team_1 = 0x2B7F33B4
 [add.model]
 from = "c11905060"
 head = "_face/11_VICTORY/c11905070/c11905070.g4md"
-colours = { hair = "#3D2B24", face = "#E4A363", iris = "#C27E4E", skin = "#E4A363", zones = { face = "c11905070_face.png", hair = "c11905070_hair.png" } }
+colours = { hair = "#3D2B24", face = "#E4A363", iris = "#000000", skin = "#E4A363", zones = { face = "c11905070_face.png", hair = "c11905070_hair.png" } }
 
 [add.param]
 id = "unused_faces_face_33_card"
@@ -29,7 +25,6 @@ sub_position = "gk"
 
 # Gammon Checker: own stats and own passive Checkmate Save (owner 2026-12-03): last third of each half: his catch power +6 %
 # cards.stats: own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 intelligence, +8 physical, -8 kick, -8 agility)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_33"
 tags = ["wall", "brain"]

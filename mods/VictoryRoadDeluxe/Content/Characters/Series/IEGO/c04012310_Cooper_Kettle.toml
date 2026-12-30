@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cooper_Kettle"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#EEEAE6", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#EEEAE6", face = "#E4A363", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 242, technique = 197, pressure = 181, physical = 262, intelligence = 185, agility = 185, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 13,
-  "VR.Technique.Menacing_Glare" = 27,
-  "VR.Technique.Jurassic_Jaws" = 53,
-  "VR.Technique.In_Line_Stampede" = 60,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 13
+"VR.Technique.Menacing_Glare" = 27
+"VR.Technique.Jurassic_Jaws" = 53
+"VR.Technique.In_Line_Stampede" = 60
 
-[edit.passive]
-name = {
-  en = "Mountain Pack",
-  es = "Manada de Montaña",
-  fr = "Meute de Montagne",
-  de = "Berg-Rudel",
-  it = "Branco di Montagna",
-  pt = "Matilha de Montanha",
-  ja = "山の群れ",
-  zh_hans = "山之群",
-  zh_hant = "山之群",
-}
+[passive]
+name = "Mountain_Pack"
 effects = { physical = "+3%", to = "mountain" }

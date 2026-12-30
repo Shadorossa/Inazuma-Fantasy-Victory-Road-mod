@@ -9,7 +9,7 @@ type = "VRFW.Menu"
 
 # The icon quads carry the retail item icon component (CMenuIconSwapComponent, an empty block, as on the retail item
 # plates such as soccer11_08_formation_chara_equip_item): the game's item icon command (CMND_SET_ITEM_ICON, nie.exe
-# 0x140D052B0 -> 0x140D056C0) paints through that component of the instance's object and answers false without drawing
+# 0x140D02130 -> 0x140D02540) paints through that component of the instance's object and answers false without drawing
 # when the object has none. The retail cmn01_10_new_icon has none: the level dialog's two cost icons stayed blank and
 # every request answered false (owner 2026-11-25 and 2026-12-05).
 [[VRFW.MenuObject]]
@@ -20,7 +20,7 @@ add_block = [{ block = "CMenuIconSwapComponent", after = "CMenuAnimation" }]
 
 [[VRFW.MenuPatch]]
 menu = "general_window"
-add_layer = { name = "vrfw_pick_overlay", object = "vrfw_pick_overlay", count = 2, align = [1, 8], scale = 0.2, after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card", groups = [{ group = "general_window", after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card" }] }
+add_layer = { name = "vrfw_pick_overlay", object = "vrfw_pick_overlay", count = 2, align = ["center", "middle"], scale = 1, after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card", groups = [{ group = "general_window", after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card" }] }
 
 # The texts beside the quads: instance i the cost of item i + 1. The label is the retail corner button's text
 # (vrfw_mp_label's object) in the window's own text style fs_win01 (win04_01_general_win's lines): dark ink on the
@@ -34,23 +34,20 @@ set = [{ parameter = "_text_cmd_back01", values = { 1 = "fs_win01" } }]
 
 [[VRFW.MenuPatch]]
 menu = "general_window"
-add_layer = { name = "vrfw_pick_overlay_text", object = "vrfw_pick_cost_label", count = 2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
-
-# The choice tiles (140_pick_overlay.lua «tiles»), quads of the item icon quad's object with VRFW's tile sprites of the
-# move plate's atlas ([config.pick_overlay] tile_count = 8, cube_count = 10): vrfw_pick_tile holds the plate of tile i
-# (instance i) and the shown choice's focus frame (instance 8), vrfw_pick_cube the tension squares (tile i: instances
-# 10i .. 10i + 9), vrfw_pick_tile_text the numbers (instance i) and the L1 / R1 glyphs (instances 8 and 9).
-[[VRFW.MenuPatch]]
-menu = "general_window"
-add_layer = { name = "vrfw_pick_tile", object = "vrfw_pick_overlay", count = 9, align = [1, 8], scale = 0.2, after = "vrfw_pick_overlay_text", groups = [{ group = "general_window", after = "vrfw_pick_overlay_text" }] }
-
-[[VRFW.MenuPatch]]
-menu = "general_window"
-add_layer = { name = "vrfw_pick_cube", object = "vrfw_pick_overlay", count = 80, align = [1, 8], scale = 0.2, after = "vrfw_pick_tile", groups = [{ group = "general_window", after = "vrfw_pick_tile" }] }
-
-[[VRFW.MenuPatch]]
-menu = "general_window"
-add_layer = { name = "vrfw_pick_tile_text", object = "vrfw_pick_cost_label", count = 10, after = "vrfw_pick_cube", groups = [{ group = "general_window", after = "vrfw_pick_cube" }] }
+changes = [
+  { add_layer = { name = "vrfw_pick_overlay_text", object = "vrfw_pick_cost_label", count = 2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] } },
+  # The choice tiles (140_pick_overlay.lua «tiles»), quads of the item icon quad's object with VRFW's tile sprites of the
+  # move plate's atlas ([config.pick_overlay] tile_count = 8, cube_count = 10): vrfw_pick_tile holds the plate of tile i
+  # (instance i) and the shown choice's focus frame (instance 8), vrfw_pick_cube the tension squares (tile i: instances
+  # 10i .. 10i + 9), vrfw_pick_tile_text the numbers (instance i) and the L1 / R1 glyphs (instances 8 and 9).
+  { add_layer = { name = "vrfw_pick_tile", object = "vrfw_pick_overlay", count = 9, align = ["center", "middle"], scale = 1, after = "vrfw_pick_overlay_text", groups = [{ group = "general_window", after = "vrfw_pick_overlay_text" }] } },
+  { add_layer = { name = "vrfw_pick_cube", object = "vrfw_pick_overlay", count = 80, align = ["center", "middle"], scale = 1, after = "vrfw_pick_tile", groups = [{ group = "general_window", after = "vrfw_pick_tile" }] } },
+  { add_layer = { name = "vrfw_pick_tile_text", object = "vrfw_pick_cost_label", count = 10, after = "vrfw_pick_cube", groups = [{ group = "general_window", after = "vrfw_pick_cube" }] } },
+  # The item grid (VRFW.question.ask_items): one icon quad and one amount text per item of a page ([config.pick_overlay]
+  # grid_count = 24 = grid_columns x grid_rows).
+  { add_layer = { name = "vrfw_pick_grid", object = "vrfw_pick_overlay", count = 24, align = ["center", "middle"], scale = 1, after = "vrfw_pick_tile_text", groups = [{ group = "general_window", after = "vrfw_pick_tile_text" }] } },
+  { add_layer = { name = "vrfw_pick_grid_text", object = "vrfw_pick_cost_label", count = 24, after = "vrfw_pick_grid", groups = [{ group = "general_window", after = "vrfw_pick_grid" }] } },
+]
 
 # The technique card: the retail move plate (the skill board's and the technique lists' row) without its attach and
 # touch blocks, filled by the retail fill (VRFW.ui_plates.move_plate.row).
@@ -61,7 +58,7 @@ remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
 
 [[VRFW.MenuPatch]]
 menu = "general_window"
-add_layer = { name = "vrfw_pick_card", object = "vrfw_pick_card", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
+add_layer = { name = "vrfw_pick_card", object = "vrfw_pick_card", count = 1, align = ["center", "middle"], scale = 1, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
 
 # The card's badge strip (VRFW move badges, Features/MenuEngine/Menus/MoveBadges/move_badge_slots.toml): slots 2 and 3 left of its badge
 # quad, hung on the card's _pos_base01 and registered for the card by the graft vrfw_move_badges.
@@ -75,19 +72,15 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "general_window"
-add_layer = { name = "vrfw_badge_slot2_pick_card", object = "vrfw_badge_slot2_plate", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_pick_card", groups = [{ group = "general_window", after = "vrfw_pick_card" }] }
-
-[[VRFW.MenuPatch]]
-menu = "general_window"
-add_layer = { name = "vrfw_badge_slot3_pick_card", object = "vrfw_badge_slot3_plate", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_badge_slot2_pick_card", groups = [{ group = "general_window", after = "vrfw_badge_slot2_pick_card" }] }
-
-# the move plate's sprites (soccer11_09, localised), its category icons (icon_common), the retail item icons
-# (icon_item01) and the plain blank quad the item icon command paints on (vrfw_plain)
-[[VRFW.MenuPatch]]
-menu = "general_window"
-resources = [
-    "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx",
-    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
-    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
-    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+changes = [
+  { add_layer = { name = "vrfw_badge_slot2_pick_card", object = "vrfw_badge_slot2_plate", count = 1, align = ["center", "middle"], scale = 1, after = "vrfw_pick_card", groups = [{ group = "general_window", after = "vrfw_pick_card" }] } },
+  { add_layer = { name = "vrfw_badge_slot3_pick_card", object = "vrfw_badge_slot3_plate", count = 1, align = ["center", "middle"], scale = 1, after = "vrfw_badge_slot2_pick_card", groups = [{ group = "general_window", after = "vrfw_badge_slot2_pick_card" }] } },
+  # the move plate's sprites (soccer11_09, localised), its category icons (icon_common), the retail item icons
+  # (icon_item01) and the plain blank quad the item icon command paints on (vrfw_plain)
+  { resources = [
+      "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx",
+      "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+      "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
+      "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+  ] },
 ]

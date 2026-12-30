@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kik_O_Round"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#9E1305", face = "#F8C89A", iris = "#FFD853", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#9E1305", face = "#F8C89A", iris = "#FFD853" }
 stats = { kick = 252, control = 270, technique = 203, pressure = 182, physical = 192, intelligence = 212, agility = 165, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 1,
-  "VR.Technique.Bouncing_Bomb" = 22,
-  "VR.Technique.Log_Roll" = 27,
-  "VR.Technique.Driving_Header" = 32,
-}
+[techniques]
+"VR.Technique.Headbanger" = 1
+"VR.Technique.Bouncing_Bomb" = 22
+"VR.Technique.Log_Roll" = 27
+"VR.Technique.Driving_Header" = 32
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

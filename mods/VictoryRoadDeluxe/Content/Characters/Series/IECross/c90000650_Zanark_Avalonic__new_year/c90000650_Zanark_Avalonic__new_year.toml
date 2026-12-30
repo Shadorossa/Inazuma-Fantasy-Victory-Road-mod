@@ -1,0 +1,66 @@
+type = "VRFW.Character"
+
+# Inazuma Eleven Cross card c00010079 «グレートマックスなオレ（正月） / ザナーク・アバロニク» (New Year update of 2026-12-28): Zanark in the
+# New Year 2027 kimono (Items/Kits/IECross/New_Year_2027). Cross's head is his own game head, so the card keeps it, its
+# face icon and his voice bank.
+# base_row.team_2: the template's team_2
+[[add]]
+id = "Zanark_Avalonic_New_Year"
+template = "VR.Character.Zanark_Avalonic@GO2"
+
+[add.base]
+series = "VictoryRoadDeluxe.Series.IECross"
+team = "cross_belong_team"
+team_2 = "the_template_s_team_2"
+in_go2 = 0
+
+[add.model]
+id = "c90000650_model"
+from = "c05021500"
+order = 106
+clothes = "VictoryRoadDeluxe.Kit.New_Year_2027"
+shoes = "VictoryRoadDeluxe.Kit.New_Year_2027"
+icon = "c05021500"
+
+[add.param]
+id = "zanark_avalonic_new_year_card"
+from = "VR.Character.Zanark_Avalonic@GO2"
+element = "mountain"
+position = "fw"
+sub_position = "mf"
+growth_pattern = "specialist"
+moment_kit = "VictoryRoadDeluxe.Kit.New_Year_2027"
+
+# The two moves of the Cross card and two of his own.
+[add.skills]
+techniques = { "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise" = { level = 1, grade = 1 }, "VR.Technique.Vac_Attack" = 15, "VictoryRoadDeluxe.Technique.Bungee_Ball_Burst_New_Year" = 31, "VR.Technique.Disaster_Strike" = 52 }
+
+# His own Cross New Year gacha intro (Characters/Celebrations/New_Year_Sunrise).
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.New_Year_Sunrise"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.New_Year_Sunrise"
+
+# Stats: Zanark's own VRD stats with the look's flavour: +8 kick, +8 technique, -8 stamina, -8 intelligence.
+# Passive: Cross's awakening passive gives power to his mountain team mates each time the team kicks off level or ahead.
+# archetype tags: Zanark's (the same person)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Zanark_Avalonic_New_Year"
+tags = ["captain", "divine"]
+
+[edit.param]
+stats = { kick = 346, control = 273, technique = 252, pressure = 135, physical = 230, intelligence = 189, agility = 174, stamina = 222 }
+rank = 0
+
+[edit.passive]
+name = {
+  en = "First Sunrise of the Greatest",
+  es = "Primer amanecer del más grande",
+  fr = "Première aurore du plus grand",
+  de = "Erster Sonnenaufgang des Größten",
+  it = "Prima alba del più grande",
+  pt = "Primeiro amanhecer do maior",
+  ja = "最強の初日の出",
+  zh_hans = "最强的新年日出",
+  zh_hant = "最強的新年日出",
+}
+effects = { shot_power = "+3%", if = { score = "not_losing" }, to = "mountain" }

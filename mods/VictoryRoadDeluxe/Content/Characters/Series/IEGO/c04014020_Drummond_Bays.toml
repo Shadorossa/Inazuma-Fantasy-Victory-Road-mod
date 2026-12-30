@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Drummond_Bays"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#6F91AF", face = "#C9966B", iris = "#62BB99", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#6F91AF", face = "#C9966B", iris = "#62BB99" }
 stats = { kick = 294, control = 261, technique = 251, pressure = 142, physical = 192, intelligence = 180, agility = 196, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flying_Fish" = 26,
-  "VR.Technique.Gusher_Crusher" = 40,
-  "VR.Technique.Fire_Tornado" = 55,
-  "VR.Technique.Atlas_Sword" = 56,
-}
+[techniques]
+"VR.Technique.Flying_Fish" = 26
+"VR.Technique.Gusher_Crusher" = 40
+"VR.Technique.Fire_Tornado" = 55
+"VR.Technique.Atlas_Sword" = 56
 
-[edit.passive]
-name = {
-  en = "Fire Tornado Legacy",
-  es = "Herencia Tornado de fuego",
-  fr = "Héritage de la Tornade de feu",
-  de = "Feuertornado-Erbe",
-  it = "Eredità del Tornado di fuoco",
-  pt = "Herança do Tornado de Fogo",
-  ja = "ファイアトルネードの継承",
-  zh_hans = "火焰龙卷风之传承",
-  zh_hant = "火焰龍捲風之傳承",
-}
+[passive]
+name = "Fire_Tornado_Legacy"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Gusher_Crusher" }, to = "team" }

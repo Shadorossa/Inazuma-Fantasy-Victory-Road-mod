@@ -2,17 +2,19 @@ type = "VRFW.Game.Code"
 
 # Model cards: one player's 3D model posed inside a box of a menu screen (docs/framework/model-card.md).
 
-# (motion set, clips "pack:clip|…") -> { clip, name, pack, attach, camera }: the first clip the set holds
-[[VRFW.Command]]
-name = "CMND_VRFW_MODEL_CARD_CLIP"
-handler = "ModelCard.Clip"
+[commands]
+prefix = "CMND_VRFW_MODEL_CARD_"
+handlers = "ModelCard"
+list = [
+  # (motion set, clips "pack:clip|…") -> { clip, name, pack, attach, camera }: the first clip the set holds
+  "CLIP",
 
-# (model handle, pack path) -> true | false, why: the motion pack loaded onto the model
-[[VRFW.Command]]
-name = "CMND_VRFW_MODEL_CARD_PACK"
-handler = "ModelCard.Pack"
+  # (model handle, pack path) -> true | false, why: the motion pack loaded onto the model
+  "PACK",
 
-# (model handle, speed) -> true | false, why: every clip of the model plays at that speed (1 = the clips' own speed)
-[[VRFW.Command]]
-name = "CMND_VRFW_MODEL_CARD_SPEED"
-handler = "ModelCard.Speed"
+  # (model handle, speed) -> true | false, why: every clip of the model plays at that speed (1 = the clips' own speed)
+  "SPEED",
+
+  # (model handle, clip) -> clips still fading out under it (0 = the clip shows alone) | nil, why: their fade ends at once
+  "SETTLE",
+]

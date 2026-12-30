@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tia_Towell"
 tags = ["speedster", "trickster"]
-
-[edit.model]
-colours = { hair = "#E7E3DE", face = "#F1B67B", iris = "#729466", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#942C49", face = "#F1B67B", iris = "#729466", skin = "#F1B67A" }
 stats = { kick = 247, control = 234, technique = 242, pressure = 182, physical = 163, intelligence = 196, agility = 192, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 16,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Ribbon_Shower" = 36,
-  "VR.Technique.Heart_Beat" = 54,
-}
+[techniques]
+"VR.Technique.Bewildered" = 16
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Ribbon_Shower" = 36
+"VR.Technique.Heart_Beat" = 54
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

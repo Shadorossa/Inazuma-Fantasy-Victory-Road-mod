@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mitchi_Osha"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#9996A9", face = "#F7E2F5", iris = "#744082", skin = "#F6E1F5" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 262, control = 201, technique = 150, pressure = 230, physical = 217, intelligence = 290, agility = 230, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Samba_Strike" = 24,
-  "VR.Technique.Slingshot" = 30,
-  "VR.Technique.Butterfly_Trance" = 40,
-  "VR.Technique.Splitting_Hares" = 54,
-}
+[techniques]
+"VR.Technique.Samba_Strike" = 24
+"VR.Technique.Slingshot" = 30
+"VR.Technique.Butterfly_Trance" = 40
+"VR.Technique.Splitting_Hares" = 54
 
-[edit.passive]
-name = {
-  en = "Mountain Rampart",
-  es = "Muralla de la montaña",
-  fr = "Muraille de la montagne",
-  de = "Bergwall",
-  it = "Muraglia della montagna",
-  pt = "Muralha da montanha",
-  ja = "山の城壁",
-  zh_hans = "山之城墙",
-  zh_hant = "山之城牆",
-}
+[passive]
+name = "Mountain_Rampart"
 effects = { block_power = "+4%", per = "mountain" }

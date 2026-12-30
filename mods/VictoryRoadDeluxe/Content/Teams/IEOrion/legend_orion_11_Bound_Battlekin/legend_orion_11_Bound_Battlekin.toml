@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "bound_battlekin"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
 stadium_image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night", image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx", image_name = "ev_ch_s85g001_0416", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night",
+      image = "ev_chronicle_img/ev_ch_s85g001_0416.g4tx",
+      image_name = "ev_ch_s85g001_0416",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORION_11"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "legend_orion_11_kit"
+kit = "VR.Kit.Mister_Yis_Team_Away"
 emblem = "VR.Crest.Bound_Battlekin"
-tactics = ["VR.Technique.Aurora_Obscure", "VR.Technique.Bounce_And_Trounce", "VR.Technique.Puppet_Master"]
-skills = []
+tactics = [
+  "VR.Technique.Aurora_Obscure",
+  "VR.Technique.Bounce_And_Trounce",
+  "VR.Technique.Puppet_Master",
+]
 stadium = "VR.Stadium.Moscow_Route_Bay_Main_Stadium_Night"
 captain = "VR.Character.Ivan_Allegrov"
 members = [
@@ -28,7 +41,7 @@ members = [
   { card = "VR.Character.Lucas_Star@Orion_2", slot = 9, number = 9, techniques = { "VR.Technique.Defence_Scan" = { level = 1, grade = 2 }, "VR.Technique.Starstruck" = { level = 1, grade = 4 }, "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Starstriker" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Alexander_Allegrov@Orion_2", slot = 8, number = 10, techniques = { "VR.Technique.Easy_Breezy" = { level = 1, grade = 2 }, "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Snow_Angel" = { level = 1, grade = 2 }, "VR.Technique.Divine_Drive" = { level = 1, grade = 4 }, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Philip_Star@Orion_2", slot = 10, techniques = { "VR.Technique.Starstruck" = { level = 1, grade = 4 }, "VR.Technique.Cyclone" = { level = 1, grade = 2 }, "VR.Technique.Prime_Legend" = 1, "VR.Technique.Starstriker" = { level = 1, grade = 2 }, "VR.Awakening.Burning_Overdrive" = 1 } },
-  { card = "VR.Character.Aquilina_Schiller@Ares", techniques = { "VR.Technique.Astro_Break" = { level = 1, grade = 2 }, "VR.Technique.Space_Penguin" = { level = 1, grade = 2 }, "VR.Technique.Asteroid_Belt" = { level = 1, grade = 2 }, "VR.Technique.Ultra_Moon" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
+  { card = "VR.Character.Aquilina_Schiller@Ares", techniques = { "VictoryRoadDeluxe.Technique.Astro_Break_Ares" = { level = 1, grade = 2 }, "VR.Technique.Space_Penguin" = { level = 1, grade = 2 }, "VR.Technique.Asteroid_Belt" = { level = 1, grade = 2 }, "VR.Technique.Ultra_Moon" = { level = 1, grade = 2 }, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Xavier_Schiller@Ares_2", techniques = { "VR.Technique.The_Detonator" = { level = 1, grade = 4 }, "VR.Technique.Zigzag_Zoom" = { level = 1, grade = 4 }, "VR.Technique.Foul_Offence" = 1, "VR.Technique.Meteor_Attack" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Jimmy_Wongfu", techniques = { "VR.Technique.Avenging_Eagle" = { level = 1, grade = 4 }, "VR.Technique.Crack_Shot" = { level = 1, grade = 2 }, "VR.Technique.Whirlwind_Twister" = 1, "VR.Technique.About_Face" = 1, "VR.Awakening.Instant_Burst" = 1 } },
   { card = "VR.Character.Lucy_Wongfu", techniques = { "VR.Technique.Comet_Shot" = { level = 1, grade = 2 }, "VR.Technique.Avenging_Eagle" = { level = 1, grade = 2 }, "VR.Technique.Southern_Cross" = 1, "VR.Technique.Side_Swipe" = 1, "VR.Awakening.Instant_Burst" = 1 } },

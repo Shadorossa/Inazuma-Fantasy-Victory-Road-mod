@@ -141,7 +141,7 @@ chain_once("ChangeCharaModel", function(change, ...)
   change(...)
   -- It ran to its end (it yields while the model's files load): whoever waits for this model asks for it now.
   if IsCompleteCharaModelSetUp() then
-    VRFW.menu_event.emit("VRFW.menu_model_built")
+    VRFW.menu_event.emit(VRFW.menu_event.MODEL_BUILT)
   end
 end)
 

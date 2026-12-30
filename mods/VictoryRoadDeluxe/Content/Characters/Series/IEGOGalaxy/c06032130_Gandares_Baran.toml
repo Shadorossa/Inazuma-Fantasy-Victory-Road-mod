@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gandares_Baran"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#32393B", face = "#E7E6E6", iris = "#91406A", skin = "#E7E6E6" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Scream_Of_Eden" = 13,
-  "VR.Technique.Fortissimo" = 30,
-  "VR.Technique.Double_Helix" = 38,
-  "VR.Technique.Low_Scythe_Slice" = 43,
-}
+colours = { hair = "#32393B", face = "#E7E6E6", iris = "#91406A" }
 totem = { "VR.Totem.Belion" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Scream_Of_Eden" = 13
+"VR.Technique.Fortissimo" = 30
+"VR.Technique.Double_Helix" = 38
+"VR.Technique.Low_Scythe_Slice" = 43
+
+[passive]
 name = {
   en = "Gandares' Scythe",
   es = "Hoz de Gandares",
@@ -30,11 +24,11 @@ name = {
 }
 effects = { shot_power = "+5%", per = "fertilia_eleven" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 302, control = 238, technique = 255, pressure = 190, physical = 197, intelligence = 205, agility = 188, stamina = 225 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 totem = { "VR.Totem.Belion" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 225 }

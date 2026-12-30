@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Maxwell_Carson@IE2"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#D48479", face = "#F1B67C", iris = "#525252", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#AB4515", face = "#F1B67C", iris = "#525252" }
 stats = { kick = 135, control = 267, technique = 247, pressure = 221, physical = 207, intelligence = 263, agility = 193, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Quick_Draw" = 1,
-  "VR.Technique.Spiral_Shot" = 10,
-  "VR.Technique.Illusory_Ball" = 20,
-  "VR.Technique.Dash_Storm" = 38,
-}
+[techniques]
+"VR.Technique.Quick_Draw" = 1
+"VR.Technique.Cross_Drive" = 10
+"VR.Technique.Illusory_Ball" = 20
+"VR.Technique.Dash_Storm" = 38
 
-[edit.passive]
-name = {
-  en = "Bonding Pass",
-  es = "Pase de vínculo",
-  fr = "Passe du lien",
-  de = "Bindungspass",
-  it = "Passaggio del legame",
-  pt = "Passe de vínculo",
-  ja = "キズナのパス",
-  zh_hans = "友情传球",
-  zh_hant = "閃緣傳球",
-}
+[passive]
+name = "Bonding_Pass"
 effects = { kizuna = "+3" }
 icon = "VictoryRoadDeluxe.passive_tension_gain_self_event"
 caps = ["own_total", "own_open"]

@@ -16,15 +16,15 @@ title = {
   zh_hant = "編年史全制霸",
 }
 description = {
-  en = "Win every match of the Chronicle board at least once, on any difficulty.",
-  es = "Gana al menos una vez cada partido del tablero de la Crónica, en cualquier dificultad.",
-  fr = "Gagne au moins une fois chaque match du plateau de la Chronique, quelle que soit la difficulté.",
-  de = "Gewinne jedes Spiel des Chronik-Bretts mindestens einmal, auf beliebiger Schwierigkeit.",
-  it = "Vinci almeno una volta ogni partita del tabellone delle Cronache, a qualsiasi difficoltà.",
-  pt = "Vença pelo menos uma vez cada jogo do tabuleiro da Crônica, em qualquer dificuldade.",
-  ja = "クロニクルボードのすべての試合に、難易度を問わず一度は勝利する。",
-  zh_hans = "在任意难度下，赢得编年史棋盘上的每场比赛至少一次。",
-  zh_hant = "在任意難度下，贏得編年史棋盤上的每場比賽至少一次。",
+  en = "Win {1} different matches of the Chronicle board, on any difficulty.",
+  es = "Gana {1} partidos distintos del tablero de la Crónica, en cualquier dificultad.",
+  fr = "Gagne {1} matchs différents du plateau de la Chronique, quelle que soit la difficulté.",
+  de = "Gewinne {1} verschiedene Spiele des Chronik-Bretts, auf beliebiger Schwierigkeit.",
+  it = "Vinci {1} partite diverse del tabellone delle Cronache, a qualsiasi difficoltà.",
+  pt = "Vença {1} jogos diferentes do tabuleiro da Crônica, em qualquer dificuldade.",
+  ja = "クロニクルボードの試合{1}種類に、難易度を問わず勝利する。",
+  zh_hans = "在任意难度下，赢得编年史棋盘上{1}场不同的比赛。",
+  zh_hant = "在任意難度下，贏得編年史棋盤上{1}場不同的比賽。",
 }
 progress = {
   en = "Matches won",
@@ -38,10 +38,21 @@ progress = {
   zh_hant = "已獲勝的比賽",
 }
 figure = "VictoryRoadDeluxe.Figure.Byron_Love_Zeus"
-grade = "S"
 on = "VR.Event.Match_Result"
 outcome = "win"
 games = ["^fbtl_cro%d+_%d+_%d+$"]
 games_group = "^(fbtl_cro%d+_%d+)_"
 games_exclude = ["^fbtl_cro09_070_", "^fbtl_cro09_080_"]  # retail games no board piece plays
 source = "chronicle_board"
+
+[[levels]]
+percent = 25
+grade = "C"
+
+[[levels]]
+percent = 60
+grade = "A"
+
+[[levels]]
+percent = 100
+grade = "S"

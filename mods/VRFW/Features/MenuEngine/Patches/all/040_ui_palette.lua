@@ -55,6 +55,12 @@ if VRFW.ui_palette == nil then
     return known
   end
 
+  --- VRFW.ui_palette.is_dark(): whether the dark theme is on, for a menu whose own pictures differ in each mode. Read
+  --- when you paint, never per frame.
+  function U.is_dark()
+    return type((VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, U.SERVED_KEY))) == "number"
+  end
+
   --- VRFW.ui_palette.rgb255(role): r, g, b (0..255) of palette role `role` in the mode in force: while the dark theme
   --- is on the served theme's colour (or the role's own dark colour), else the role's light colour; nil for an unknown
   --- role. Read when you paint (a menu's opening or fill), never per frame: a theme change shows from the next paint.
@@ -81,6 +87,25 @@ if VRFW.ui_palette == nil then
       return nil
     end
     return r / 255, g / 255, b / 255
+  end
+
+  --- VRFW.ui_palette.contrast(): r, g, b (0..1) of the menus' contrast colour (the row «Contrast colour»): the served
+  --- theme's palette key [config.ui_contrast] theme_key, else the stored colour of the row [config.ui_contrast] row;
+  --- nil when neither answers. Read when you paint, never per frame.
+  function U.contrast()
+    local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR,
+      VRFW.host.config_or_warn(U.MOD, "ui_contrast.theme_key", "string"))
+    if type(r) == "number" and type(g) == "number" and type(b) == "number" then
+      return r / 255, g / 255, b / 255
+    end
+    -- the row's colour also while its parent row (the theme) is off: a view argument, the stored value comes second
+    local v, stored = VRFW.host.command(VRFW.commands.VRFW_OPTION_GET,
+      VRFW.host.config_or_warn(U.MOD, "ui_contrast.row", "string"), 0)
+    v = type(v) == "number" and v or stored
+    if type(v) ~= "number" then
+      return nil
+    end
+    return math.floor(v / 65536) % 256 / 255, math.floor(v / 256) % 256 / 255, v % 256 / 255
   end
 
   --- VRFW.ui_palette.hex(role): 0xRRGGBB of palette role `role` (VRFW.ui_palette.rgb255), for a text colour

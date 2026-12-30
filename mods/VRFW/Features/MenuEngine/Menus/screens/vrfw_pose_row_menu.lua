@@ -17,17 +17,15 @@ local L_CURSOR = 2296367164
 local L_BTN_GUIDE = 1138543975  
 local L_BTN = 9396745           
 local L_RET = 2005383485        
-local L_GROUND = 2627859723     -- vrfw_pr_ground x24 (454, background pass) the panel's ground (the carousel: N.GROUND)
+local L_GROUND = 2627859723     -- vrfw_pr_ground x1  (454, background pass) the panel's ground
 local L_PLATE = 1103658107      -- vrfw_pr_plate  x48 (457) list rows, cards, badges, pills
 local L_TEXT = 3638521384       -- vrfw_pr_text   x52 (save01_02_list_item) every text line
-local L_MODEL = 3888372217      -- vrfw_pr_model  x1  the models (10 slots of one component)
-local L_SHADOW = 858725131      -- mainmenu01_08_chara_3d_shadow x10 (one per model slot, as the retail shop)
+local L_MODEL = 3888372217      -- vrfw_pr_model  x1  the models (5 slots of one component)
+local L_SHADOW = 858725131      -- mainmenu01_08_chara_3d_shadow x5 (one per model slot, as the retail shop)
 local L_RETAIL_BG = 367379312
 local L_PITCH = 399054329
 local L_CARD = 4114633020
--- SLOTS: the lineup's places; MODELS: the model slots; GROUND: the background pass grounds (the carousel: 4 and a
--- border and a fill for each of up to 10 cells)
-local N = {PLATE = 64, TEXT = 84, SLOTS = 5, MODELS = 31, GROUND = 24}
+local N = {PLATE = 64, TEXT = 84, SLOTS = 5, MODELS = 5}   -- SLOTS: the lineup's places; MODELS: the model slots
 
 local C = {
   DRAW_PRIORITY = 1491630496, PLATE_PRIORITY = 457,   -- (layer, instance, priority, children); the plates object's own
@@ -67,8 +65,6 @@ local FALLBACK = {
   panel_ground = {"square", {0.03, 0.08, 0.18}},
   list_row = {"square", {0.93, 0.95, 0.98}},
   list_row_focus = {"square", {1, 0.84, 0.25}},
-  place = {"square", {0.93, 0.95, 0.98}},         -- a shelf's place plate under its model (and the focused one)
-  place_focus = {"square", {1, 0.84, 0.25}},
   list_badge = {"square", {0.12, 0.27, 0.55}},
   card = {"square", {0.91, 0.93, 0.97}},
   tag_owned = {"square", {0.20, 0.62, 0.33}},
@@ -92,20 +88,6 @@ local FALLBACK = {
   label_plate = {"square", {0.08, 0.13, 0.25}},
   arrow_up = {"square", {0, 0.59, 1}},
   arrow_down = {"square", {0, 0.59, 1}},
-  progress_track = {"square", {0.10, 0.17, 0.32}},   -- a shelf place's progress bar: its track and its filled part
-  progress_fill = {"square", {1, 0.78, 0.22}},
-  band_divider = {"square", {0.22, 0.33, 0.55}},     -- the line between the band's name column and its description
-  backdrop = {"square", {0.02, 0.05, 0.12}},         -- the carousel style: the screen's ground, its cards, band, cells, lock
-  card_focus = {"square", {1, 0.84, 0.25}},
-  info_ground = {"square", {0.03, 0.08, 0.18}},
-  cell = {"square", {0.12, 0.27, 0.55}},
-  cell_filled = {"square", {0.18, 0.36, 0.70}},
-  cell_border = {"square", {0.30, 0.48, 0.85}},
-  cell_glow = {"square", {0.55, 0.85, 1}},
-  cell_name = {"square", {0.05, 0.13, 0.34}},
-  lock = {"circle", {0.55, 0.60, 0.70}},
-  action_border = {"square", {1, 0.77, 0.18}},       -- a place with an `action`: its cell border and its mark's plates
-  action_plate = {"square", {1, 0.77, 0.18}},
 }
 local FALLBACK_ANY = {"square", {1, 1, 1}}
 local art = {}
@@ -116,27 +98,15 @@ local HEAD = nil        -- the source's header (context, 0)
 local rows = {}
 local cards = {}        -- card -> {name, position}
 local focus, count, lang = 1, 0, 0
-local place = 1         -- the focused place of a shelf entry (entry.places)
 local pos = {}          -- entry -> {x, y, hw, hh} (hit areas)
 local used = {plate = 0, text = 0, plate_was = 0, text_was = 0}
 local ready, open_guard, vrfw_co = false, nil, nil   -- open_guard: made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 local models = {}       -- slot -> VRFW.chara_model.new
 local shown = {}        -- slot -> card wanted there
 local settle = nil      -- frames until every slot follows the focus (layout `settle_frames`)
-local band_settle = nil -- frames until the carousel band's slots follow the focused place (layout `info.settle_frames`)
 local placed = {}       -- slot -> the build placed
-local wanted = {}       -- slot -> the entry's model shown there ({card} or {chara, slot, lift})
-local turntable = nil   -- the declaration's turntable (turn = true)
 local closing = nil
 local node_panel = {page = 1}   -- the node panel style: the side panel's page
--- the shelf style: each entry a row of the shelf (rows go down); first = the first row built, centre / shown = the
--- view's height on the shelf (metres): wanted and drawn
--- cam_kept = the camera offset a shelf put back to 0
-local shelf_view = {first = 1, centre = 0, shown = 0, zoom = {k = 0, want = 0, x = 0, y = 0, z = 0}, turn = nil, cam_kept = nil}
--- the carousel style: col0 = the first figure column the panel shows, shown = the card row's scroll drawn (px),
--- rotated = text pool lines drawn turned (their rotation is put back when a plain line reuses them)
-local carousel = {col0 = 1, shown = 0, rotated = {}}
-local scene = false     -- the screen is the root of its own menu scene (KEY_SCENE): Back fades out and goes to the title
 
 local Log                       -- set in OnInit
 
@@ -168,13 +138,16 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local P = {zones = {}, shift = 0, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false,
+    taken = false, up_at = nil, RELEASE_MS = 150}
+  local MOVED, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
   local LEFT, CLICK = 749879980, 1651523701
   local W_UP, W_DOWN = 2649361876, 1098743808
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- the game keeps one menu controller on at a time: a pointer command is asked on each
+  local POINTER_CTRLS = {CTRLS[1], CTRLS[2], 3526778166}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
@@ -195,10 +168,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function In(cmd, ctrl)
     local news = VRFW.input_news
     if news ~= nil then
-      return news.down(cmd, ctrl or CTRL) == true
+      return news.down(cmd, ctrl or POINTER_CTRLS) == true
     end
-    local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
-    return ok and r == true
+    for _, c in ipairs(ctrl and {ctrl} or POINTER_CTRLS) do
+      if Ask(CHECK, c, cmd) == true then return true end
+    end
+    return false
   end
   local function Edge(cmd, ctrl)
     local key = ctrl and (tostring(ctrl) .. ":" .. tostring(cmd)) or cmd
@@ -207,31 +182,51 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.prev[key] = now
     return now and not was
   end
+  -- True while a left press the pointer answered (a zone's click) is down, and for RELEASE_MS after its release: the game
+  -- reports Accept (OnEnter / OnDecideFocus) again when the button goes up, and that one belongs to the same click.
+  local function Taken()
+    if not P.taken then return false end
+    if In(LEFT) then
+      P.up_at = nil
+      return true
+    end
+    local now = tonumber(Ask(VRFW.commands.VRFW_CLOCK_MS)) or 0
+    P.up_at = P.up_at or now
+    if now - P.up_at > P.RELEASE_MS then
+      P.taken, P.up_at = false, nil
+    end
+    return P.taken
+  end
   --- Starts a new list of pointer zones for this frame.
   function P.begin()
-    P.zones = {}
+    P.zones, P.shift = {}, 0
+  end
+  --- The zones added after it, until the next P.begin, sit on layers of this anchor and rate (VRFW.screen_space.shift);
+  --- without it they sit on centred layers.
+  function P.anchor(anchor, rate)
+    P.shift = VRFW.screen_space.shift(anchor, rate)
   end
   --- Adds a zone by top-left corner and size; `id` is what P.at answers, `edge` as in P.poll.
   function P.rect(x, y, w, h, id, edge)
+    x = x + P.shift
     P.zones[#P.zones + 1] = {x, y, x + w, y + h, id = id, edge = edge}
   end
   --- Adds a zone by centre and half sizes; `id` and `edge` as in P.rect.
   function P.box(cx, cy, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {cx - hw, cy - hh, cx + hw, cy + hh, id = id, edge = edge}
+    P.rect(cx - hw, cy - hh, 2 * hw, 2 * hh, id, edge)
   end
   --- Adds a zone that follows instance idx of a layer, with half sizes hw and hh.
   function P.inst(layer, idx, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
+    P.zones[#P.zones + 1] = {layer = layer, idx = idx, shift = P.shift, hw = hw, hh = hh, id = id, edge = edge}
   end
   --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
   function P.point(cx, cy, r, id, edge)
+    cx = cx + P.shift
     P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
   end
-  --- The pointer position: x, y, or nil when it is not available.
+  --- The pointer position in the design px of centred layers: x, y, or nil when it is not available.
   function P.position()
-    local x, y = M(POS)
-    if type(x) == "number" and type(y) == "number" then return x, y end
-    return nil
+    return VRFW.screen_space.pointer()
   end
   -- The point zone nearest to (x, y) within its radius, or nil.
   local function NearestPoint(x, y)
@@ -255,7 +250,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       local z = P.zones[i]
       if z.layer ~= nil then
         local gx, gy = M(GPOS, z.layer, z.idx)
-        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
+        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx - z.shift) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
       elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
@@ -275,9 +270,10 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
-  --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
+  --- True when this press belongs to the pointer: a left click (its release too, when it hit a zone), or a click over a
+  --- zone while the pointer is on.
   function P.owns()
-    return In(LEFT) or (P.on and In(CLICK) and P.at() ~= nil)
+    return In(LEFT) or Taken() or (P.on and In(CLICK) and P.at() ~= nil)
   end
   --- Clears the hovered zone.
   function P.forget()
@@ -302,6 +298,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.stick.moving = false
     end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
+    P.taken, P.up_at = In(LEFT), nil      -- a button still down from the screen before: its release is no Accept here
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
@@ -398,6 +395,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.on = false
     end
     local left, click = Edge(LEFT), Edge(CLICK)
+    local taken = Taken()                 -- read every news frame, so the release is timed from the frame it came
     if left then
       P.on, ev.left = true, true
     end
@@ -409,12 +407,13 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.hover = id
     end
     if left then
+      P.taken, P.up_at = z ~= nil, nil
       if z ~= nil then
         ev.click = id
       else
         ev.miss = true                 -- a mouse click on empty space: nothing
       end
-    elseif click and P.on then
+    elseif click and P.on and not taken then
       if z ~= nil then
         ev.click = id
       else
@@ -506,7 +505,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   -- The menu command 0x0AC1B4A8 only hands the clip to the view's SetMotionAdd, which keeps it for the NEXT
   -- ChangeCharaModel: sent after a build it played nothing on that build and leaked into the next one.
   local PLAY = VRFW.commands.SCN_CHARA_SET_MOTION
-  -- The model stays hidden from its build until its clip is confirmed playing (CMND_GET_IS_PLAY_MOTION on the
+  -- The model stays hidden from its build until its clip is confirmed playing alone (CMND_GET_IS_PLAY_MOTION on the
   -- character's object), then one step more, so the frame it shows has a pose of the clip: shown in the step of the
   -- play (with the pack's attach), the first frame drew the bind pose (T-pose; owner 2026-12-06).
   -- The clip and its speed go to the model only once its scene object is live (117654406 answers it): MODEL_COMPLETE
@@ -683,6 +682,9 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       local ok, playing = false, false
       if S.object then
         ok, playing = pcall(funcLuaCommand, IS_PLAYING, S.object, M.clip)
+        -- alone: the motion it replaced no longer fades out under it (a mix of both poses)
+        playing = ok and playing == true
+          and (h == nil or (VRFW.host.command(VRFW.commands.VRFW_MODEL_CARD_SETTLE, h, M.clip) or 0) == 0)
       end
       if not (ok and playing == true) and S.n < M.MAX then
         Visible(false)
@@ -884,115 +886,6 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   return M
 end
 
-local MV = {}
-MV.CAM, MV.CAM_OFS, MV.CAM_GET = 1752770328, 284729675, 1877348924   -- shared menu model camera offset (set / get)
--- The offset's sign per axis against the world move of the eye (x, y, z): retail __UpdateMenuCharaCamera
--- (visual_check_inc) steps x and z by minus the camera-to-model direction and y by plus it.
-MV.OFFSET_AXES = {-1, 1, -1}
-MV.ROT = 2463117189                    -- (layer, idx, rx, ry, rz): the retail view's turn after a build
-MV.MOTION, MV.STAND = 180466856, 2263925137
-MV.POSE_UPD, MV.POSE_ARG = 953552931, 3459069566                     -- CMND_UPDATE_CHARA_MODEL_POSE (dock pose)
-MV.EXIST_MENU = 264888438              -- (menu crc)
-MV.RETAIL = {cam = {0, 0, 0}, rot_y = -7.5}
-
---- The current menu when the rules hide the model view in it; nil otherwise.
-function MV.hidden(rules)
-  local t = type(rules) == "table" and rules.hide_in_menus or nil
-  if type(t) ~= "table" then
-    return nil
-  end
-  for _, menu in ipairs(t) do
-    if VRFW.menu.presence.ask(MV.EXIST_MENU, menu) then     -- kept until a menu opens or closes
-      return menu
-    end
-  end
-  return nil
-end
-
---- The current menu when the rules offer the model view in it; nil otherwise.
-function MV.offer(rules)
-  local t = type(rules) == "table" and rules.view_in_menus or nil
-  if type(t) ~= "table" then
-    return nil
-  end
-  local key = rules.view_key
-  if key ~= nil and not VRFW.param.has(key) then
-    return nil
-  end
-  for _, menu in ipairs(t) do
-    if VRFW.menu.presence.ask(MV.EXIST_MENU, menu) then     -- kept until a menu opens or closes
-      return menu
-    end
-  end
-  return nil
-end
-
---- Moves the view camera to the retail offset; answers has, x, y, z of the camera before the move.
-function MV.camera()
-  local has, x, y, z = VRFW.host.command(MV.CAM_GET, MV.CAM)
-  local c = MV.RETAIL.cam
-  VRFW.host.command(MV.CAM_OFS, MV.CAM, c[1], c[2], c[3])
-  return has, x, y, z
-end
-
--- Runs after a build and again once the model is loaded.
---- Frames the model of (layer, idx): camera, rotation and stand motion; runs after a build and again once the model is loaded.
-function MV.frame(layer, idx)
-  MV.camera()
-  VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, MV.RETAIL.rot_y, 0)
-  VRFW.host.menu_command(MV.MOTION, layer, idx or 0, MV.STAND, 0, 0, 0, 0, 0)
-  VRFW.host.menu_command(MV.POSE_UPD, layer, idx or 0, MV.POSE_ARG)
-end
-
---- Advanced: Namespace: the model turntable of a menu layer; holds new().
-VRFW.model_turntable = VRFW.model_turntable or {}
---- Advanced: Creates the turntable of the models of (layer, idx) (opts: speed = degrees per frame, start = the front yaw,
---- left / right = the keys held to turn, default L2 / R2; stick = the analog axis that turns them, default 2 = the right
---- stick's x, false = none; dead = the stick's dead zone, default 0.2; slots = the model slots turned, each on its own,
---- default the layer's model as a whole); answers a table with step() (one frame) and reset() (the front).
-VRFW.model_turntable.new = VRFW.model_turntable.new or function(layer, idx, opts)
-  opts = opts or {}
-  local T = {yaw = opts.start or 0}
-  local speed = opts.speed or 3
-  local left, right = opts.left or VRFW.keys.L2, opts.right or VRFW.keys.R2
-  local stick, dead = opts.stick == nil and 2 or opts.stick, opts.dead or 0.2
-  local function Apply()
-    if opts.slots == nil then
-      VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, T.yaw, 0)
-      return
-    end
-    for _, slot in ipairs(opts.slots) do   -- (layer, idx, rx, ry, rz, slot), as the retail VS menu turns one slot
-      VRFW.host.menu_command(MV.ROT, layer, idx or 0, 0, T.yaw, 0, slot)
-    end
-  end
-  --- One frame: turns while a key is held.
-  function T.step()
-    local d = 0
-    if VRFW.keys.held(left) then
-      d = d - speed
-    end
-    if VRFW.keys.held(right) then
-      d = d + speed
-    end
-    -- the stick past its dead zone, squared (a gentle start), as the retail model views read it
-    local x = stick and VRFW.host.command(VRFW.commands.ANALOG_VALUE, stick) or nil
-    if type(x) == "number" and math.abs(x) > dead then
-      local t = (math.abs(x) - dead) / (1 - dead)
-      d = d + speed * t * t * (x > 0 and 1 or -1)
-    end
-    if d ~= 0 then
-      T.yaw = (T.yaw + d) % 360
-      Apply()
-    end
-  end
-  --- Back to the front.
-  function T.reset()
-    T.yaw = opts.start or 0
-    Apply()
-  end
-  return T
-end
-
 local function Str(v)
   if type(v) == "string" then
     return v
@@ -1031,12 +924,6 @@ local function Line(s, x, y, scale, dark)
   funcLuaMenuCommand(C.TEXT, L_TEXT, node, s, idx)
   funcLuaMenuCommand(C.TEXT_VISIBLE, L_TEXT, node, true, idx)
   funcLuaMenuCommand(C.TEXT_VISIBLE, L_TEXT, other, false, idx)
-  -- carousel.turn: the turn (radians) of the line drawn (a carousel card's name); a pool line drawn turned before is put
-  -- straight again when a plain line reuses it
-  if (carousel.rotated[idx] or 0) ~= (carousel.turn or 0) then
-    Kit.set(L_TEXT, idx, "rot", VRFW.commands.LAYER_ROTATE, L_TEXT, 0, 0, carousel.turn or 0, idx)
-    carousel.rotated[idx] = carousel.turn
-  end
   Kit.place(L_TEXT, idx, x - TEXT_DX * scale, y)
 end
 
@@ -1070,17 +957,11 @@ end
 local function ModelsOf(r)
   local out = {}
   for _, m in ipairs(type(r) == "table" and type(r.models) == "table" and r.models or {}) do
-    -- a player card, or a body of its own (chara: a chara_base id, e.g. a figure or a pedestal)
-    if type(m) == "table" and ((type(m.card) == "number" and m.card ~= 0) or (type(m.chara) == "number" and m.chara ~= 0)) then
+    if type(m) == "table" and type(m.card) == "number" and m.card ~= 0 then
       out[#out + 1] = m
     end
   end
   return out
-end
-
--- A shelf entry's places: {title, info, sub} per model place (docs/framework/pose-row.md §2); {} for a plain entry.
-local function PlacesOf(r)
-  return type(r) == "table" and type(r.places) == "table" and r.places or {}
 end
 
 -- the models of the page shown (DECL.models a page) and the page count
@@ -1102,12 +983,6 @@ function node_panel.layout()
   if DECL and DECL.style == "node_panel" and type(L.node_panel) == "table" then
     return L.node_panel
   end
-  if DECL and DECL.style == "shelf" and type(L.shelf) == "table" then
-    return L.shelf
-  end
-  if DECL and DECL.style == "carousel" and type(L.carousel) == "table" then
-    return L.carousel
-  end
   return L
 end
 
@@ -1115,7 +990,7 @@ end
 local function CardsOf(list)
   local need = {}
   for _, m in ipairs(list) do
-    if m.card ~= nil and cards[m.card] == nil then
+    if cards[m.card] == nil then
       need[#need + 1] = m.card
     end
   end
@@ -1136,25 +1011,15 @@ local function SlotX(Lo, k)
   return (Lo.slot_x or {})[k] or 960
 end
 
--- Returns a slot's world place from the layout: the model's own `slot` (several models may share one place) raised
--- by its `lift` (metres, e.g. a figure standing on its pedestal).
+-- Returns a slot's world place from the layout.
 local function SlotWorld(k)
-  local m = wanted[k] or {}
-  if DECL.style == "shelf" then
-    return shelf_view.world(m)
-  end
-  if DECL.style == "carousel" then
-    return carousel.world(m)
-  end
-  k = Int(m.slot) > 0 and Int(m.slot) or k
-  local lift = tonumber(m.lift) or 0
   local Lo, Ca = node_panel.layout(), DECL.camera or {}
   local mz = Lo.model_z or Ca.model_z or -2.35
   local d = (Ca.eye_z or 12.5) - mz
   local ppm = (Ca.px_per_m_at_1m or 3060) / d
   local sx = SlotX(Lo, k)
   local look = (Ca.look_y or 1.6) + ((Ca.eye_y or 2.25) - (Ca.look_y or 1.6)) * mz / (Ca.eye_z or 12.5)
-  return (sx - 960) / ppm, look - ((Lo.feet_y or 668) - 540) / ppm + lift, mz
+  return (sx - 960) / ppm, look - ((Lo.feet_y or 668) - 540) / ppm, mz
 end
 
 -- The frames the focus rests before the models follow it (layout `settle_frames`; at least the next frame): moving
@@ -1163,27 +1028,20 @@ local function Settle()
   return math.max(1, Int((DECL and DECL.layout or {}).settle_frames))
 end
 
--- Shows the focused entry's models in slots first..last (default every slot): a slot whose body changes is released
--- and rebuilt, a body that stays is moved.
-local function ApplyModels(first, last)
-  local list = (DECL.style == "shelf" and shelf_view.list()) or (DECL.style == "carousel" and carousel.list()) or node_panel.page_rows(Row(focus))
-  local moves = DECL.style == "shelf" or DECL.style == "carousel"   -- the same body at another place: moved
-  for k = first or 1, last or DECL.models do
+-- Shows the focused entry's models: a slot whose body changes is released and rebuilt.
+local function ApplyModels()
+  local list = node_panel.page_rows(Row(focus))
+  for k = 1, DECL.models do
     local M = models[k]
-    local m = list[k]
-    local card = m and (m.card or ("body" .. m.chara)) or nil
-    if M ~= nil and shown[k] == card and m ~= nil and moves then
-      wanted[k], placed[k] = m, nil   -- the same body at another place of the shelf: moved, not rebuilt
-    elseif M ~= nil and shown[k] ~= card then
+    local card = list[k] and list[k].card or nil
+    if M ~= nil and shown[k] ~= card then
       if shown[k] ~= nil then
         M.release()
       end
       placed[k] = nil
-      shown[k], wanted[k] = card, m
-      if m ~= nil and m.card ~= nil then
-        M.show(m.card)
-      elseif m ~= nil then
-        M.show_chara(m.chara)
+      shown[k] = card
+      if card ~= nil then
+        M.show(card)
       end
     end
   end
@@ -1199,12 +1057,7 @@ local function ModelStep()
       local x, y, z = SlotWorld(k)
       VRFW.host.menu_command(C.MODEL_POS, L_MODEL, 0, x, y, z, k - 1)
       VRFW.host.menu_command(VRFW.commands.MODEL_TURN, L_MODEL, 0, false)
-      if DECL.style == "shelf" or DECL.style == "carousel" then
-        funcLuaMenuCommand(C.LAYER_VISIBLE, L_SHADOW, k - 1, false)   -- no floor shadow on a shelf or a carousel
-      end
-      Log("slot", k, "card", M.pid, "at", string.format("%.2f %.2f %.2f", x, y, z),
-        DECL.style == "shelf" and string.format("(%s col %s h %.3f)", wanted[k] and wanted[k].base and "module" or "place",
-          tostring(wanted[k] and wanted[k].col), tonumber(wanted[k] and wanted[k].h) or 0) or "")
+      Log("slot", k, "card", M.pid, "at", string.format("%.2f %.2f %.2f", x, y, z))
     end
   end
 end
@@ -1212,7 +1065,7 @@ end
 local function ReleaseModels()
   for k, M in pairs(models) do
     M.release()
-    shown[k], placed[k], wanted[k] = nil, nil, nil
+    shown[k], placed[k] = nil, nil
   end
 end
 
@@ -1225,14 +1078,8 @@ local function UpdateTitle()
   end
   local title = Kit.text(DECL and DECL.title or 0)
   local sub = HEAD and Str(HEAD.title) or ""
-  if DECL ~= nil and (DECL.style == "shelf" or DECL.style == "carousel") then
-    sub = Str((Row(focus) or {}).label)   -- the focused place's category
-  end
   if sub ~= "" then
     title = title ~= "" and (title .. " · " .. sub) or sub
-  end
-  if DECL ~= nil and DECL.style == "carousel" and (node_panel.layout().header or {}).title == false then
-    title = ""                             -- layout header.title = false: no title (the top bar's row has the header)
   end
   funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795, title, 0)
 end
@@ -1240,19 +1087,9 @@ end
 local function UpdateButtonGuide()
   local accept = (DECL ~= nil and DECL.decide ~= 0) and DECL.decide or G_ACCEPT
   local texts, icons, offs, keys = {accept}, {I_ENTER}, {18}, {K_ENTER}
-  if DECL ~= nil and DECL.style == "carousel" then
-    -- the focused place's `action` takes Accept's label; the header's `action_all` adds Y (docs pose-row.md §3.3)
-    local a, all = carousel.action(), carousel.action_all()
-    if a ~= nil and Int(a.label) ~= 0 then
-      texts[1] = Int(a.label)
-    end
-    if all ~= nil and Int(all.label) ~= 0 then
-      texts[2], icons[2], offs[2], keys[2] = Int(all.label), I_FUNC3, 36, K_FUNC3
-    end
-  elseif DECL ~= nil and DECL.team ~= 0 then
+  if DECL ~= nil and DECL.team ~= 0 then
     texts[2], icons[2], offs[2], keys[2] = DECL.team, I_FUNC3, 36, K_FUNC3
   end
-  carousel.guide_shown = carousel.guide_key()
   funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, offs, {}, {})
   funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, keys)
   funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
@@ -1291,24 +1128,10 @@ local function DrawPanel(Lo)
     return
   end
   local ti, inf, hi = Lo.title or {}, Lo.info or {}, Lo.hint or {}
-  local p = PlacesOf(r)[place] or r   -- a shelf: the focused place's name and text
-  Line(Str(p.title or p.label), ti.x or 686, ti.y or 196, ti.scale or 1.25, false)
-  Line(Str(p.info), inf.x or 686, inf.y or 246, inf.scale or 0.8, false)
+  Line(Str(r.title or r.label), ti.x or 686, ti.y or 196, ti.scale or 1.25, false)
+  Line(Str(r.info), inf.x or 686, inf.y or 246, inf.scale or 0.8, false)
   Line(Kit.text(DECL.hint), hi.x or 686, hi.y or 928, hi.scale or 0.75, false)
   node_panel.cards(Lo, (node_panel.page_rows(r)))
-  node_panel.places(Lo, r)
-end
-
--- A shelf's place plates under the models (layout `place`), the focused one marked, each with its short line.
-function node_panel.places(Lo, r)
-  local K = Lo.place or {}
-  local w, h, y, scale = K.w or 200, K.h or 44, K.y or 700, K.scale or 0.6
-  for k, p in ipairs(PlacesOf(r)) do
-    local cx = SlotX(Lo, k)
-    Plate(k == place and "place_focus" or "place", cx - w / 2, y, w, h)
-    local s = Str(p.sub)
-    Line(s, cx - #s * CHAR_W * scale / 2, y + h / 2, scale, true)
-  end
 end
 
 -- a card under each model of the page shown
@@ -1317,33 +1140,31 @@ function node_panel.cards(Lo, list)
   local K = Lo.card or {}
   local cw, ch, cy, bar = K.w or 230, K.h or 196, K.y or 700, K.bar or 6
   for k, m in ipairs(list) do
-    if m.card ~= nil then   -- a body of its own has no card
-      local cx = SlotX(Lo, k)
-      local x = cx - cw / 2
-      local c = cards[m.card] or {}
-      local p = Int(c.position)
-      Plate("card", x, cy, cw, ch)
-      Plate("position_" .. (p >= 1 and p <= 4 and p or 1), x, cy, cw, bar)
-      Line(c.name or "", x + 12, cy + 26, 0.68, true)
-      Plate("position_" .. (p >= 1 and p <= 4 and p or 1), x + 10, cy + 46, 46, 26)
-      Line(Kit.text(T.POS[p] or 0), x + 16, cy + 59, 0.5, false)
-      local owned = Owned(m.card)
-      Plate(owned and "tag_owned" or "tag_new", x + 62, cy + 46, cw - 72, 26)
-      Line(owned and (MARK_ON .. Kit.text(DECL.owned)) or Kit.text(DECL.new), x + 72, cy + 59, 0.5, not owned)
-      local text = Str(m.text)
-      if m.done == true and text ~= "" then
-        text = MARK_ON .. text
-      end
-      local label = text ~= "" and Kit.text(DECL.label or 0) or ""
-      local top = cy + 96
-      if label ~= "" then
-        Line(label, x + 12, top, 0.55, true)
-        top = top + 26
-      end
-      local lines = Wrap(text, cw - 24, 0.55)
-      for n = 1, math.min(label ~= "" and 3 or 4, #lines) do
-        Line(lines[n], x + 12, top + (n - 1) * 26, 0.55, true)
-      end
+    local cx = SlotX(Lo, k)
+    local x = cx - cw / 2
+    local c = cards[m.card] or {}
+    local p = Int(c.position)
+    Plate("card", x, cy, cw, ch)
+    Plate("position_" .. (p >= 1 and p <= 4 and p or 1), x, cy, cw, bar)
+    Line(c.name or "", x + 12, cy + 26, 0.68, true)
+    Plate("position_" .. (p >= 1 and p <= 4 and p or 1), x + 10, cy + 46, 46, 26)
+    Line(Kit.text(T.POS[p] or 0), x + 16, cy + 59, 0.5, false)
+    local owned = Owned(m.card)
+    Plate(owned and "tag_owned" or "tag_new", x + 62, cy + 46, cw - 72, 26)
+    Line(owned and (MARK_ON .. Kit.text(DECL.owned)) or Kit.text(DECL.new), x + 72, cy + 59, 0.5, not owned)
+    local text = Str(m.text)
+    if m.done == true and text ~= "" then
+      text = MARK_ON .. text
+    end
+    local label = text ~= "" and Kit.text(DECL.label or 0) or ""
+    local top = cy + 96
+    if label ~= "" then
+      Line(label, x + 12, top, 0.55, true)
+      top = top + 26
+    end
+    local lines = Wrap(text, cw - 24, 0.55)
+    for n = 1, math.min(label ~= "" and 3 or 4, #lines) do
+      Line(lines[n], x + 12, top + (n - 1) * 26, 0.55, true)
     end
   end
 end
@@ -1658,11 +1479,6 @@ local function DrawAll()
   local Lo = node_panel.layout()
   if DECL.style == "node_panel" then
     node_panel.draw(Lo)
-  elseif DECL.style == "shelf" then
-    shelf_view.draw(Lo)
-    shelf_view.cursor(Lo)               -- a plate of the pool: drawn before the unused plates are hidden
-  elseif DECL.style == "carousel" then
-    carousel.draw(Lo)
   else
     DrawList(Lo)
     DrawPanel(Lo)
@@ -1671,892 +1487,11 @@ local function DrawAll()
     Line(cnt, (P.x or 650) + (P.w or 1220) - #cnt * CHAR_W * 0.7, 50, 0.7, false)   -- the header's right end
   end
   HideRest()
-  if DECL.style ~= "shelf" then
-    funcLuaMenuCommand(C.LAYER_VISIBLE, L_CURSOR, 0, false)
-  end
+  funcLuaMenuCommand(C.LAYER_VISIBLE, L_CURSOR, 0, false)
   funcLuaMenuCommand(C.LAYER_VISIBLE, L_GUIDE_LINE, 0, false)
 end
 
 node_panel.draw_all = DrawAll
-
--- The shelf style (docs/framework/pose-row.md §3.2): each entry is a row of one tall shelf, its places side by side
--- across the row; the declaration's `module` (`module_rows` open rows `module_row_height` apart, `module_width` metres
--- wide, `module_places` places a row) stands around the rows built (layout `rows`), which follow the focus.
-
--- the metres between two places of a row
-function shelf_view.pitch()
-  return DECL.module_width / math.max(1, DECL.module_places)
-end
-
--- the rows built at once
-function shelf_view.rows()
-  return math.max(1, math.min(Int(node_panel.layout().rows), Int(DECL.module_rows)))
-end
-
--- the models each place may use: the slots left after the module, shared by the places of the rows built
-function shelf_view.per()
-  return math.max(1, math.floor((DECL.models - 1) / (shelf_view.rows() * math.max(1, DECL.module_places))))
-end
-
--- the height on the shelf of row r's floor (row 1 at 0, the next rows below)
-function shelf_view.floor(r)
-  return -(r - 1) * DECL.module_row_height
-end
-
--- The rows built around the focused row r (as many above as below, kept inside the shelf) and the view's centre on
--- row r itself: the view and the scroll do not depend on how many rows are built.
-function shelf_view.frame(r)
-  local n = shelf_view.rows()
-  shelf_view.first = math.max(1, math.min(r - math.floor((n - 1) / 2), count - n + 1))
-  shelf_view.centre = shelf_view.floor(r)
-end
-
--- slot -> model shown: slot 1 the module, the rows built in its middle rows; then each place of the rows built on its
--- own slots (a row keeps its slots while it stays built)
-function shelf_view.list()
-  local n, per, places = shelf_view.rows(), shelf_view.per(), math.max(1, DECL.module_places)
-  local top = math.floor((Int(DECL.module_rows) - n) / 2) + 1    -- the module's row (from its top) of the first row built
-  local out = {{chara = DECL.module, base = true,
-                h = shelf_view.floor(shelf_view.first) - DECL.module_floor - (Int(DECL.module_rows) - top) * DECL.module_row_height}}
-  for r = shelf_view.first, math.min(count, shelf_view.first + n - 1) do
-    local all = ModelsOf(Row(r))
-    for p = 1, math.min(places, #PlacesOf(Row(r))) do
-      local j = 0
-      for _, m in ipairs(all) do
-        if Int(m.slot) == p and j < per then
-          j = j + 1
-          out[1 + (((r - 1) % n) * places + p - 1) * per + j] = {chara = m.chara, card = m.card, lift = m.lift,
-            col = p, h = shelf_view.floor(r)}
-        end
-      end
-    end
-  end
-  return out
-end
-
--- the camera's pixels per metre at the shelf's depth and the height its view line has there
-function shelf_view.scale()
-  local Lo, Ca = node_panel.layout(), DECL.camera or {}
-  local mz = Lo.model_z or Ca.model_z or -2.35
-  local ppm = (Ca.px_per_m_at_1m or 3060) / ((Ca.eye_z or 12.5) - mz)
-  local look = (Ca.look_y or 1.6) + ((Ca.eye_y or 2.25) - (Ca.look_y or 1.6)) * mz / (Ca.eye_z or 12.5)
-  return ppm, look, mz
-end
-
--- the screen x of place p of a row
-function shelf_view.place_x(p)
-  return (node_panel.layout().x or 960) + ((p - 0.5) * shelf_view.pitch() - DECL.module_width / 2) * shelf_view.scale()
-end
-
--- the screen y of row r's floor (at the wanted view)
-function shelf_view.floor_y(r)
-  return (node_panel.layout().floor_y or 610) - (shelf_view.floor(r) - shelf_view.centre) * shelf_view.scale()
-end
-
--- a shelf model's world place without the inspect offset: the module by its bottom, a place's model on its row's
--- floor (`lift` on top)
-function shelf_view.base_world(m)
-  local Lo = node_panel.layout()
-  local ppm, look, mz = shelf_view.scale()
-  local x = ((Lo.x or 960) - 960) / ppm
-  if not m.base then
-    x = x + ((tonumber(m.col) or 1) - 0.5) * shelf_view.pitch() - DECL.module_width / 2
-  end
-  local y = look - ((Lo.floor_y or 610) - 540) / ppm + (tonumber(m.h) or 0) - shelf_view.shown + (tonumber(m.lift) or 0)
-  return x, y, mz
-end
-
--- a shelf model's world place: its base place moved by the inspect offset (every model alike: a camera move)
-function shelf_view.world(m)
-  local x, y, z = shelf_view.base_world(m)
-  local Z = shelf_view.zoom
-  return x + Z.x * Z.k, y + Z.y * Z.k, z + Z.z * Z.k
-end
-
--- Moves the shown view towards its centre (layout `glide`, the share of the way per frame) and the inspect zoom
--- towards its aim (`inspect.glide`), every placed model with them; turns the inspected place.
-function shelf_view.step()
-  if shelf_view.turn ~= nil then
-    shelf_view.turn.step()
-  end
-  local Z = shelf_view.zoom
-  local d, dk = shelf_view.centre - shelf_view.shown, Z.want - Z.k
-  if d == 0 and dk == 0 then
-    return
-  end
-  if d ~= 0 then
-    shelf_view.shown = math.abs(d) < 0.002 and shelf_view.centre or shelf_view.shown + d * (node_panel.layout().glide or 1)
-  end
-  if dk ~= 0 then
-    Z.k = math.abs(dk) < 0.002 and Z.want or Z.k + dk * ((node_panel.layout().inspect or {}).glide or 1)
-  end
-  for k in pairs(placed) do
-    local x, y, z = shelf_view.world(wanted[k] or {})
-    VRFW.host.menu_command(C.MODEL_POS, L_MODEL, 0, x, y, z, k - 1)
-  end
-end
-
--- Draws the band under the shelf: its ground (a plate of the normal 2D pass: the background pass of L_GROUND is drawn
--- before the 3D pass, so the shelf's wall would cover it), the focused row's entry label and sub (its category and
--- count), the focused place's name and text, the hint when declared; the hit areas of the focused row's places.
-function shelf_view.draw(Lo)
-  local P = Lo.panel or {}
-  Plate("panel_ground", P.x or 0, P.y or 780, P.w or 1920, P.h or 230)
-  local r = Row(focus)
-  if r == nil then
-    return
-  end
-  local cur = PlacesOf(r)[place] or {}
-  local ca, ti, inf, hi = Lo.category or {}, Lo.title or {}, Lo.info or {}, Lo.hint or {}
-  Line(Str(r.label), ca.x or 80, ca.y or 812, ca.scale or 0.7, false)
-  Line(Str(cur.title), ti.x or 80, ti.y or 862, ti.scale or 1.25, false)
-  shelf_view.progress(Lo, cur.progress)
-  local dv = Lo.divider
-  if type(dv) == "table" then
-    Plate("band_divider", dv.x or 860, dv.y or 800, dv.w or 2, dv.h or 190, C.PLATE_PRIORITY + 1)
-  end
-  shelf_view.info(inf, Str(cur.info))
-  if DECL.hint ~= 0 then
-    Line(Kit.text(DECL.hint), hi.x or 80, hi.y or 970, hi.scale or 0.7, false)
-  end
-  local fy = shelf_view.floor_y(focus)
-  local half = shelf_view.pitch() * shelf_view.scale() / 2
-  for p = 1, #PlacesOf(r) do
-    pos[p] = {x = shelf_view.place_x(p), y = fy - half, hw = half, hh = half}
-  end
-  local cnt = HEAD and Str(HEAD.info) or ""
-  Line(cnt, (P.x or 0) + (P.w or 1920) - 60 - #cnt * CHAR_W * 0.7, 50, 0.7, false)   -- the header's right end
-end
-
--- The focused place's progress (`progress = { label, done, goal }`): its label and «done / goal» (layout `progress`)
--- and a bar under them filled done / goal of its width (layout `bar`); nothing for a place without one.
-function shelf_view.progress(Lo, pr)
-  if type(pr) ~= "table" or (tonumber(pr.goal) or 0) <= 0 then
-    return
-  end
-  local done, goal = math.max(0, math.floor(tonumber(pr.done) or 0)), math.floor(tonumber(pr.goal))
-  local L, B = Lo.progress or {}, Lo.bar or {}
-  local label = Str(pr.label)
-  local count = string.format("%d / %d", math.min(done, goal), goal)
-  Line(label ~= "" and (label .. "   " .. count) or count, L.x or 80, L.y or 925, L.scale or 0.8, false)
-  local x, y, w, h = B.x or 80, B.y or 955, B.w or 600, B.h or 10
-  Plate("progress_track", x, y, w, h, C.PLATE_PRIORITY + 1)   -- over the band ground
-  local fill = math.floor(w * math.min(done, goal) / goal + 0.5)
-  if fill > 0 then
-    Plate("progress_fill", x, y, fill, h, C.PLATE_PRIORITY + 2)
-  end
-end
-
--- The width in px at scale 1 of `s` as the text pool's next line node sets it (the game measures it), else estimated.
-function shelf_view.text_width(s)
-  if s == "" then
-    return 0
-  end
-  local idx = math.min(used.text, N.TEXT - 1)
-  Kit.scale(L_TEXT, idx, 1, 1)
-  local w = VRFW.text_fold.measure(L_TEXT, idx, TEXT_ON, s)
-  if w ~= nil then
-    return w
-  end
-  return #string.gsub(s, "[\128-\191]", "") * CHAR_W
-end
-
--- The focused place's description over the panel's width (layout `info`: from `x`, `width` px wide, `lines` lines
--- `line` px apart at `scale`). One text node squeezes a text wider than its box (`box` px at scale 1), so each line is
--- made of word runs of at most one box, drawn side by side at their measured widths.
-function shelf_view.info(inf, text)
-  local scale, box = inf.scale or 0.8, (inf.box or 560) * 0.98
-  local room = (inf.width or 960) / scale
-  local space = math.max(1, shelf_view.text_width("x x") - shelf_view.text_width("xx"))
-  local lines, line, run, used_w = {}, {}, "", 0     -- used_w: the line's width without the open run
-  local function close_run()
-    if run ~= "" then
-      local w = shelf_view.text_width(run)
-      line[#line + 1] = {text = run, w = w}
-      used_w = used_w + w + space
-      run = ""
-    end
-  end
-  local function close_line()
-    close_run()
-    if #line > 0 then
-      lines[#lines + 1] = line
-    end
-    line, used_w = {}, 0
-  end
-  for word in string.gmatch(text, "%S+") do
-    local joined = run == "" and word or (run .. " " .. word)
-    local w = shelf_view.text_width(joined)
-    if w > box then                        -- the run is full: the word opens the next run of the line
-      close_run()
-      joined, w = word, shelf_view.text_width(word)
-    end
-    if used_w + w > room and (run ~= "" or #line > 0) then   -- the line is full: the word opens the next line
-      close_line()
-      joined = word
-    end
-    run = joined
-  end
-  close_line()
-  for k, runs in ipairs(lines) do
-    if k > (inf.lines or 6) then
-      break
-    end
-    local x, y = inf.x or 900, (inf.y or 812) + (k - 1) * (inf.line or 30)
-    for _, r in ipairs(runs) do
-      Line(r.text, x, y, scale, false)
-      x = x + (r.w + space) * scale
-    end
-  end
-end
-
--- Shows the game's menu cursor left of the focused place (layout `cursor`: dx px left of the place's centre, dy px
--- above its floor).
-function shelf_view.cursor(Lo)
-  funcLuaMenuCommand(C.LAYER_VISIBLE, L_CURSOR, 0, false)   -- the cursor layer follows the list's off-screen anchor
-  if shelf_view.zoom.want ~= 0 then                -- inspecting: no cursor
-    return
-  end
-  local K = Lo.cursor or {}
-  local w, h = K.w or 73, K.h or 82
-  local x, y = shelf_view.place_x(place) - (K.dx or 135), shelf_view.floor_y(focus) - (K.dy or 130)
-  local idx = used.plate
-  Plate("cursor", x - w / 2, y - h / 2, w, h)
-  if shelf_view.cursor_logged ~= place * 1000 + focus then
-    shelf_view.cursor_logged = place * 1000 + focus
-    Log("shelf cursor", string.format("row %d place %d at %.0f %.0f art %s plate %d", focus, place, x, y,
-      art.cursor ~= nil and "cur01" or "fallback", idx))
-  end
-end
-
--- The shared menu camera's offset at 0 while the shelf is up (on; the place math assumes the plain camera, as the
--- retail shop resets it on open), the offset found put back when it closes (off).
-function shelf_view.camera(on)
-  if on then
-    local oke, has_eye, ex, ey, ez = pcall(VRFW.host.command, VRFW.commands.CAMERA_EYE, MV.CAM)
-    local oko, has, ox, oy, oz = pcall(VRFW.host.command, MV.CAM_GET, MV.CAM)
-    local moved = oko and has == true
-      and ((tonumber(ox) or 0) ~= 0 or (tonumber(oy) or 0) ~= 0 or (tonumber(oz) or 0) ~= 0)
-    if moved then
-      shelf_view.cam_kept = {ox, oy, oz}
-      VRFW.host.command(MV.CAM_OFS, MV.CAM, 0, 0, 0)
-    end
-    -- One string, since the log keeps only the first eight arguments of a call.
-    Log("shelf camera", string.format("eye %s %s %s %s offset %s %s %s %s %s", tostring(oke and has_eye), tostring(ex),
-      tostring(ey), tostring(ez), tostring(oko and has), tostring(ox), tostring(oy), tostring(oz),
-      moved and "put to 0" or "kept"))
-  elseif shelf_view.cam_kept ~= nil then
-    local k = shelf_view.cam_kept
-    VRFW.host.command(MV.CAM_OFS, MV.CAM, k[1], k[2], k[3])
-    Log("shelf camera", "offset put back", tostring(k[1]), tostring(k[2]), tostring(k[3]))
-    shelf_view.cam_kept = nil
-  end
-end
-
--- Focuses row r of the shelf (no wrap), keeping the place column; the view follows.
-function shelf_view.select(r)
-  if r < 1 or r > count or r == focus then
-    return false
-  end
-  focus = r
-  place = math.max(1, math.min(place, #PlacesOf(Row(r))))
-  local first = shelf_view.first
-  shelf_view.frame(r)
-  if shelf_view.first ~= first then
-    settle = Settle()               -- the rows that entered are built once the focus rests
-    local list = shelf_view.list()        -- the module (one body) follows at once: the glide moves it
-    if wanted[1] ~= nil and list[1] ~= nil then
-      wanted[1] = list[1]
-    end
-  end
-  funcLuaCommand(C.SE, SE_OK)
-  UpdateTitle()
-  DrawAll()
-  return true
-end
-
--- The first row of the next (d = 1) or of this / the previous (d = -1) category (a run of rows with the same `label`).
-function shelf_view.category(d)
-  local function label(i)
-    return (Row(i) or {}).label
-  end
-  local function start(i)
-    while i > 1 and label(i - 1) == label(i) do
-      i = i - 1
-    end
-    return i
-  end
-  local i = focus
-  if d > 0 then
-    while i <= count and label(i) == label(focus) do
-      i = i + 1
-    end
-  else
-    i = start(i)
-    if i == focus and i > 1 then
-      i = start(i - 1)
-    end
-  end
-  if not shelf_view.select(i) then
-    funcLuaCommand(C.SE, SE_NG)
-  end
-end
-
--- The engine slots of the focused place's models (its pedestal and figure).
-function shelf_view.place_slots()
-  local out = {}
-  for k, m in pairs(wanted) do
-    if not m.base and tonumber(m.col) == place and m.h == shelf_view.floor(focus) then
-      out[#out + 1] = k - 1
-    end
-  end
-  table.sort(out)
-  return out
-end
-
--- Starts (on) or ends inspecting the focused place: the view moves so the place stands at layout `inspect`
--- (`distance` metres from the camera, its point `height` metres over the floor at screen `x` / `y`) and LEFT / RIGHT /
--- the right stick turn its models (`inspect.turn`); refused (false) for a `locked` place or one not built yet.
-function shelf_view.inspect(on)
-  local Z = shelf_view.zoom
-  if not on then
-    funcLuaCommand(C.SE, SE_BACK)
-    if shelf_view.turn ~= nil then
-      shelf_view.turn.reset()
-      shelf_view.turn = nil
-    end
-    Z.want = 0
-    DrawAll()
-    return true
-  end
-  local cur = PlacesOf(Row(focus))[place]
-  local slots = shelf_view.place_slots()
-  if cur == nil or cur.locked == true or #slots == 0 then
-    return false
-  end
-  local I, Ca = node_panel.layout().inspect or {}, DECL.camera or {}
-  local eye_y, eye_z, look_y = Ca.eye_y or 2.25, Ca.eye_z or 12.5, Ca.look_y or 1.6
-  local dist = I.distance or 2.0
-  local z2 = eye_z - dist
-  local ppm2 = (Ca.px_per_m_at_1m or 3060) / dist
-  local y2 = look_y + (eye_y - look_y) * z2 / eye_z - ((I.y or 450) - 540) / ppm2 - (I.height or 0.14)
-  local x, y, z = shelf_view.base_world({col = place, h = shelf_view.floor(focus)})
-  Z.x, Z.y, Z.z, Z.want = ((I.x or 960) - 960) / ppm2 - x, y2 - y, z2 - z, 1
-  local T = I.turn or {}
-  shelf_view.turn = VRFW.model_turntable.new(L_MODEL, 0, {speed = T.speed, stick = T.stick, dead = T.dead,
-    left = VRFW.keys.LEFT, right = VRFW.keys.RIGHT, slots = slots})
-  funcLuaCommand(C.SE, SE_DECIDE)
-  Log("inspect", DECL.key, focus, place)
-  DrawAll()
-  return true
-end
-
--- Opens the shelf on row `focus`.
-function shelf_view.open()
-  shelf_view.first = focus
-  shelf_view.frame(focus)
-  shelf_view.shown = shelf_view.centre
-  local Lo, Ca = node_panel.layout(), DECL.camera or {}
-  local ppm, look, mz = shelf_view.scale()
-  Log("shelf open", string.format("module body %d width %.3f rows %d x %.3f floor %.3f places %d slots %d",
-    Int(DECL.module), DECL.module_width, Int(DECL.module_rows),
-    DECL.module_row_height, DECL.module_floor, Int(DECL.module_places), Int(DECL.models)))
-  Log("shelf view", string.format("model_z %.2f px/m %.1f look %.2f eye %.2f %.2f x %d floor_y %d rows built %d",
-    mz, ppm, look, Ca.eye_y or 2.25, Ca.eye_z or 12.5, Lo.x or 960, Lo.floor_y or 610, shelf_view.rows()))
-  shelf_view.camera(true)
-end
-
--- The carousel style (docs/framework/pose-row.md §3.3): each entry is a tall card of one row of cards scrolled
--- sideways (its `label` written up the card, its icon `icon_atlas` / `icon_sprite`, its `sub` count); the focused card
--- opens a panel at its right with the entry's places in `grid.rows` rows of figures, more columns scrolled inside; a
--- band under them shows the focused place. Layout `[defaults.pose_row.layout.carousel]` of mods/VRFW/options.toml.
-
--- the grid of the panel: columns shown, rows, and the columns the focused entry fills
-function carousel.grid()
-  local G = node_panel.layout().grid or {}
-  local cols, rows = math.max(1, Int(G.columns or 5)), math.max(1, Int(G.rows or 2))
-  return cols, rows, math.max(1, math.ceil(#PlacesOf(Row(focus)) / rows)), G
-end
-
--- place p's column and row (the places fill each column top to bottom, the columns left to right)
-function carousel.cell(p)
-  local _, rows = carousel.grid()
-  return math.floor((p - 1) / rows) + 1, (p - 1) % rows + 1
-end
-
--- the card row's scroll (px) that keeps `lead` cards before the focused one, never past the row's end
-function carousel.want()
-  local K, P = node_panel.layout().cards or {}, node_panel.layout().panel or {}
-  local step = (K.w or 130) + (K.gap or 14)
-  local want = math.max(0, (focus - 1 - Int(K.lead or 1)) * step)
-  local row = count * step + (P.w or 1140) + (K.gap or 14)
-  local room = 1920 - 2 * (K.x or 60)
-  return math.min(want, math.max(0, row - room))
-end
-
--- the screen x of card k at scroll `scroll`: the cards after the focused one stand past its panel
-function carousel.card_x(k, scroll)
-  local K, P = node_panel.layout().cards or {}, node_panel.layout().panel or {}
-  local x = (K.x or 60) + (k - 1) * ((K.w or 130) + (K.gap or 14)) - scroll
-  if k > focus then
-    x = x + (P.w or 1140) + (K.gap or 14)
-  end
-  return x
-end
-
--- the top-left screen px of place p's cell at scroll `scroll` (its column inside the panel's window)
-function carousel.cell_xy(p, scroll)
-  local K = node_panel.layout().cards or {}
-  local col, row = carousel.cell(p)
-  local cw, ch, gap = carousel.cell_size()
-  local x = carousel.card_x(focus, scroll) + (K.w or 130) + gap + (col - carousel.col0) * (cw + gap)
-  local y = (K.y or 140) + gap + (row - 1) * (ch + gap)
-  return x, y
-end
-
--- a cell's width and height and the gap: `grid.gap` between the cells and around them, the cells sharing the rest of
--- the panel (its width, the cards' height) evenly
-function carousel.cell_size()
-  local K, P = node_panel.layout().cards or {}, node_panel.layout().panel or {}
-  local cols, rows, _, G = carousel.grid()
-  local gap = G.gap or 16
-  return ((P.w or 1140) - (cols + 1) * gap) / cols, ((K.h or 560) - (rows + 1) * gap) / rows, gap
-end
-
--- slot -> model shown: each place of the panel's window on its own slots (a column keeps its slots while it stays
--- shown), then the focused place's models in the band (layout info `models`, the last slots)
--- The band's slot count (layout info `models`, the last slots).
-function carousel.band_slots()
-  return math.max(0, Int((node_panel.layout().info or {}).models or 2))
-end
-
-function carousel.list()
-  local cols, rows, _, G = carousel.grid()
-  local I = node_panel.layout().info or {}
-  local reserve = carousel.band_slots()
-  local per = math.max(1, math.floor((DECL.models - reserve) / (cols * rows)))
-  local all = ModelsOf(Row(focus))
-  local out = {}
-  local scroll = carousel.want()
-  for p = 1, #PlacesOf(Row(focus)) do
-    local col, row = carousel.cell(p)
-    if col >= carousel.col0 and col < carousel.col0 + cols then
-      local x, y = carousel.cell_xy(p, scroll)
-      local j = 0
-      for _, m in ipairs(all) do
-        if Int(m.slot) == p and j < per then
-          j = j + 1
-          out[(((col - 1) % cols) * rows + row - 1) * per + j] = {chara = m.chara, card = m.card, lift = m.lift,
-            sx = x + carousel.cell_size() / 2, fy = y + (G.floor_dy or 232), col = col, z = G.model_z}
-        end
-      end
-    end
-  end
-  local F = I.figure or {}
-  local j = 0
-  for _, m in ipairs(all) do
-    if Int(m.slot) == place and j < reserve then
-      j = j + 1
-      out[DECL.models - reserve + j] = {chara = m.chara, card = m.card, lift = m.lift, sx = F.x or 200,
-        fy = F.floor_y or 1000, col = 0}
-    end
-  end
-  return out
-end
-
--- a carousel model's world place: its screen px (`sx`, the floor `fy`) at its depth (`z`: a cell's figures stand at
--- layout grid `model_z`, smaller on screen; else the layout's `model_z`), `lift` on top
-function carousel.world(m)
-  local ppm, look, mz = carousel.scale_at(tonumber(m.z))
-  return ((tonumber(m.sx) or 960) - 960) / ppm, look - ((tonumber(m.fy) or 540) - 540) / ppm + (tonumber(m.lift) or 0), mz
-end
-
--- the camera's pixels per metre at depth `z` (nil: the layout's `model_z`) and the height its view line has there
-function carousel.scale_at(z)
-  if z == nil then
-    return shelf_view.scale()
-  end
-  local Ca = DECL.camera or {}
-  local ppm = (Ca.px_per_m_at_1m or 3060) / ((Ca.eye_z or 12.5) - z)
-  local look = (Ca.look_y or 1.6) + ((Ca.eye_y or 2.25) - (Ca.look_y or 1.6)) * z / (Ca.eye_z or 12.5)
-  return ppm, look, z
-end
-
--- One of the background pass grounds (under the models): instance i of art `role` at priority `priority`.
-function carousel.ground(i, role, x, y, w, h, priority)
-  Kit.art_quad(L_GROUND, i, role, x + w / 2, y + h / 2, w, h)
-  VRFW.host.menu_command(C.DRAW_PRIORITY, L_GROUND, i, priority, true)
-end
-
--- A text line centred on x.
-function carousel.centred(s, x, y, scale, dark)
-  if s ~= "" then
-    Line(s, x - shelf_view.text_width(s) * scale / 2, y, scale, dark)
-  end
-end
-
--- A text line turned by layout `angle` degrees (a card's name written along the card), its start at x, y: the line
--- node starts TEXT_DX px right of its origin, so the origin goes back along the turned line.
-function carousel.turned(s, x, y, scale, angle, dark)
-  if s == "" then
-    return
-  end
-  local a = math.rad(angle or -90)
-  local d = TEXT_DX * scale
-  carousel.turn = a
-  -- Line puts its origin TEXT_DX * scale left of the x it gets: hand it the turned origin moved back by that much
-  Line(s, x - d * math.cos(a) + d, y + d * math.sin(a), scale, dark)
-  carousel.turn = nil
-end
-
--- The art role of entry k's icon (its atlas loaded on demand), nil for an entry without one.
-function carousel.icon_role(k, r)
-  if type(r.icon_atlas) ~= "string" or r.icon_atlas == "" or type(r.icon_sprite) ~= "string" or r.icon_sprite == "" then
-    return nil
-  end
-  local role = "carousel_icon_" .. k
-  if art[role] == nil then
-    art[role] = {atlas = r.icon_atlas, crc = CRC32(r.icon_sprite), res = false}
-    Kit.texture(r.icon_atlas)
-  end
-  return role
-end
-
--- The cards, the focused card's panel with its figures (a locked place: the lock and «???»), the band.
-function carousel.draw(Lo)
-  local K, P, G = Lo.cards or {}, Lo.panel or {}, Lo.grid or {}
-  local B = Lo.backdrop or {}
-  carousel.ground(0, "backdrop", B.x or 0, B.y or 0, B.w or 1920, B.h or 1080, B.priority or 452)
-  local w, h, y = K.w or 130, K.h or 560, K.y or 140
-  local Ic, Na, Co, Ky = K.icon or {}, K.name or {}, K.count or {}, K.keys
-  for k = 1, count do
-    local x = carousel.card_x(k, carousel.shown)
-    local r = Row(k)
-    if r ~= nil and x + w > 0 and x < 1920 then
-      local on = k == focus
-      Plate(on and "card_focus" or "card", x, y, w, h)
-      local role = carousel.icon_role(k, r)
-      if role ~= nil then                  -- `width` of the card's width, centred, `dy` px under its top
-        local size = math.floor(w * (Ic.width or 0.6))
-        Plate(role, x + (w - size) / 2, y + (Ic.dy or 30), size, size, C.PLATE_PRIORITY + 1)
-      end
-      carousel.turned(Str(r.label), x + w / 2, y + (Na.dy or 150), Na.scale or 0.85, Na.angle, K.dark_text == true)
-      carousel.centred(Str(r.sub), x + w / 2, y + (Co.dy or 455), Co.scale or 0.7, K.dark_text == true)
-      if Ky ~= nil and (k == focus - 1 or k == focus + 1) then   -- the card L1 / R1 goes to: its key
-        carousel.centred(Str(k < focus and Ky.previous or Ky.next), x + w / 2, y + (Ky.dy or 532), Ky.scale or 0.9, false)
-      end
-    end
-  end
-  local r = Row(focus)
-  if r == nil then
-    return
-  end
-  local px = carousel.card_x(focus, carousel.shown) + w
-  carousel.ground(1, "panel_ground", px, y, P.w or 1140, h, P.priority or 453)
-  local cols, _, ncols = carousel.grid()
-  local places = PlacesOf(r)
-  carousel.cells(Lo, places)
-  local A = Lo.arrows or {}
-  if carousel.col0 > 1 then
-    Line(A.left or "<", px + (A.dx or 6), y + h / 2, A.scale or 1.0, false)
-  end
-  if carousel.col0 + cols - 1 < ncols then
-    Line(A.right or ">", px + (P.w or 1140) - (A.dx or 6) - 20, y + h / 2, A.scale or 1.0, false)
-  end
-  carousel.band(Lo, places[place] or {})
-  local cnt = HEAD and (Lo.header or {}).count ~= false and Str(HEAD.info) or ""
-  Line(cnt, 1860 - shelf_view.text_width(cnt) * 0.7, 50, 0.7, false)   -- the header's right end: earned / total of all
-end
-
--- The cells of the panel's window, every slot alike (layout `grid`): a ground of the border's colour (`cell_border`)
--- with the fill inset `border` px over it (`cell`, a slot with a place `cell_filled`); the focused place's cell gets
--- an outline `glow` px wide under it (`cell_glow`) and the game's cursor; an earned place its name under its figure, a
--- locked one the lock (`grid.lock`) and «???» (`grid.unknown`) only when the layout declares them.
-function carousel.cells(Lo, places)
-  local G = Lo.grid or {}
-  local cols, rows = carousel.grid()
-  local cw, ch = carousel.cell_size()
-  local b, glow = G.border or 2, G.glow or 4
-  local Lk, Un, Nm = G.lock, G.unknown, G.name or {}
-  local ground = 4
-  for c = carousel.col0, carousel.col0 + cols - 1 do
-    for row = 1, rows do
-      local p = (c - 1) * rows + row
-      local pl = places[p]
-      local cx, cy = carousel.cell_xy(p, carousel.shown)
-      local act = pl ~= nil and type(pl.action) == "table" and pl.action or nil
-      if ground + 1 < N.GROUND then
-        carousel.ground(ground, act ~= nil and "action_border" or "cell_border", cx, cy, cw, ch, G.priority or 455)
-        carousel.ground(ground + 1, pl ~= nil and "cell_filled" or "cell", cx + b, cy + b, cw - 2 * b, ch - 2 * b,
-          (G.priority or 455) + 1)
-        ground = ground + 2
-      end
-      if pl ~= nil then
-        pos[p] = {x = cx + cw / 2, y = cy + ch / 2, hw = cw / 2, hh = ch / 2}
-        if pl.locked == true then          -- a locked place's marks, only when the layout declares them
-          if type(Lk) == "table" then
-            local size = Lk.size or 84
-            Plate("lock", cx + (cw - size) / 2, cy + (Lk.dy or 70), size, size)
-          end
-          if type(Un) == "table" then
-            carousel.centred("???", cx + cw / 2, cy + (Un.dy or 190), Un.scale or 0.8, false)
-          end
-        elseif act ~= nil and Int(act.badge) ~= 0 then   -- its action's mark on the plate (art `action_plate`, dark text)
-          carousel.name_plate(Str(act.badge), cx + b, cy + ch - b, cw - 2 * b, Nm, "action_plate", true)
-        else
-          carousel.name_plate(Str(pl.title), cx + b, cy + ch - b, cw - 2 * b, Nm)
-        end
-        if p == place then
-          carousel.ground(2, "cell_glow", cx - glow, cy - glow, cw + 2 * glow, ch + 2 * glow, (G.priority or 455) - 1)
-          carousel.cursor(Lo.cursor or {}, cx, cy + ch / 2)
-        end
-      end
-    end
-  end
-end
-
--- The game's menu cursor left of the focused cell, outside it as the retail list cursors (layout `cursor`: its right
--- edge `dx` px left of the cell's left edge `x`, its centre `dy` px under the cell's centre `y`, w x h px).
-function carousel.cursor(U, x, y)
-  local w, h = U.w or 40, U.h or 46
-  Plate("cursor", x - (U.dx or 0) - w, y + (U.dy or 0) - h / 2, w, h)
-end
-
--- `s` with its last UTF-8 letter taken off
-local function DropLast(s)
-  return (s:gsub("[%z\1-\127\194-\244][\128-\191]*$", ""))
-end
-
--- An earned place's name on its plate (art `cell_name`) along the cell's bottom inside its border: the plate `w` px
--- wide from `x`, its bottom at `bottom`, layout grid `name.band` px tall; the name centred on it, `pad` px from its
--- ends, at `scale` or shrunk to fit down to `min_scale`, past that cut and ended with `ellipsis`. `role` / `dark`: another
--- plate (a place's action mark) and dark text.
-function carousel.name_plate(s, x, bottom, w, Nm, role, dark)
-  if s == "" then
-    return
-  end
-  local band, pad = Nm.band or 38, Nm.pad or 10
-  local room = math.max(1, w - 2 * pad)
-  Plate(role or "cell_name", x, bottom - band, w, band)
-  local w1 = shelf_view.text_width(s)
-  local scale = math.min(Nm.scale or 0.55, room / math.max(1, w1))
-  local least = Nm.min_scale or scale
-  if scale < least then
-    scale = least
-    local tail = Nm.ellipsis or "..."
-    local cut = s
-    while cut ~= "" and shelf_view.text_width(cut .. tail) * scale > room do
-      cut = DropLast(cut)
-    end
-    s = cut .. tail
-  end
-  carousel.centred(s, x + w / 2, bottom - band / 2, scale, dark == true)
-end
-
--- The band under the cards: the focused place's figure (its models, carousel.list) or the lock, its grade, name, text, progress
--- bar and the day it was earned.
-function carousel.band(Lo, cur)
-  local I = Lo.info or {}
-  carousel.ground(3, "info_ground", I.x or 60, I.y or 730, I.w or 1800, I.h or 300, I.priority or 453)
-  if cur.locked == true and type(I.lock) == "table" then   -- the lock only when the layout declares it
-    local L = I.lock
-    local size = L.size or 120
-    Plate("lock", (L.x or 200) - size / 2, (L.y or 880) - size / 2, size, size)
-  end
-  local Ti, Eo = I.title or {}, I.earned_on or {}
-  if type(I.grade) == "table" then           -- the grade letter, only when the layout declares it
-    Line(Str(cur.grade), I.grade.x or 360, I.grade.y or 765, I.grade.scale or 1.4, false)
-  end
-  Line(Str(cur.title), Ti.x or 360, Ti.y or 765, Ti.scale or 1.2, false)
-  shelf_view.info(I.description or {}, Str(cur.info))
-  shelf_view.progress(I, cur.progress)
-  carousel.action_badge((Lo.action or {}).badge, cur)
-  Line(Str(cur.earned_on), Eo.x or 1260, Eo.y or 960, Eo.scale or 0.8, false)
-end
-
--- The focused place's action mark in the band (layout `action.badge = { x, y, w, h, scale }`, only when declared): a
--- plate of art `action_plate`, the place's `action.badge` text dark and centred on it.
-function carousel.action_badge(Bd, cur)
-  local a = type(cur.action) == "table" and cur.action or nil
-  if type(Bd) ~= "table" or a == nil or Int(a.badge) == 0 then
-    return
-  end
-  local x, y, w, h = Bd.x or 1500, Bd.y or 750, Bd.w or 300, Bd.h or 40
-  Plate("action_plate", x, y, w, h)
-  carousel.centred(Str(a.badge), x + w / 2, y + h / 2, Bd.scale or 0.7, true)
-end
-
--- The focused place's `action` ({ command, arg, label, badge }), nil when it has none.
-function carousel.action()
-  local a = (PlacesOf(Row(focus))[place] or {}).action
-  return type(a) == "table" and type(a.command) == "number" and a or nil
-end
-
--- The header's `action_all` ({ command, label }: Y), nil when it has none.
-function carousel.action_all()
-  local a = type(HEAD) == "table" and HEAD.action_all or nil
-  return type(a) == "table" and type(a.command) == "number" and a or nil
-end
-
--- What the button guide shows for the carousel's actions (UpdateButtonGuide resends the guide when it changes).
-function carousel.guide_key()
-  if DECL == nil or DECL.style ~= "carousel" then
-    return ""
-  end
-  local a, all = carousel.action(), carousel.action_all()
-  return tostring(a and Int(a.label) or 0) .. ":" .. tostring(all and Int(all.label) or 0)
-end
-
--- Resends the button guide when the focused place's action or the header's changed.
-function carousel.guide()
-  if carousel.guide_key() ~= carousel.guide_shown then
-    UpdateButtonGuide()
-  end
-end
-
--- Runs action `a` (`command` with its `arg`): done (true or a count above 0) plays the layout's `action.sound`, reads
--- the source again (the entries and the header) and redraws; refused plays the buzzer.
-function carousel.run(a, what)
-  if a == nil then
-    return false
-  end
-  local done
-  if a.arg ~= nil then
-    done = Call(a.command, a.arg)
-  else
-    done = Call(a.command)
-  end
-  if done ~= true and not (type(done) == "number" and done > 0) then
-    funcLuaCommand(C.SE, SE_NG)
-    Log("action refused", DECL.key, what, tostring(a.arg or ""))
-    return false
-  end
-  local sound = (node_panel.layout().action or {}).sound
-  funcLuaCommand(C.SE, type(sound) == "string" and CRC32(sound) or SE_DECIDE)
-  Log("action", DECL.key, what, tostring(a.arg or ""), tostring(done))
-  carousel.refresh()
-  return true
-end
-
--- Reads the source again after an action: every entry and the header (their count kept), then the guide and the screen.
-function carousel.refresh()
-  rows = {}
-  local head = Call(DECL.source, CTX, 0)
-  if type(head) == "table" then
-    HEAD = head
-  end
-  UpdateButtonGuide()
-  DrawAll()
-end
-
--- Glides the card row towards its scroll (layout cards `glide`, the share of the way per frame), redrawn while it moves.
-function carousel.step()
-  local d = carousel.want() - carousel.shown
-  if d == 0 then
-    return
-  end
-  carousel.shown = math.abs(d) < 1 and carousel.want() or carousel.shown + d * ((node_panel.layout().cards or {}).glide or 1)
-  DrawAll()
-end
-
--- The band's slots follow the focused place: at once, or once it rests layout `info.settle_frames` frames (the
--- panel's cells keep their bodies; only the band's pedestal and figure change).
-function carousel.follow_band()
-  local wait = Int((node_panel.layout().info or {}).settle_frames)
-  if wait > 0 then
-    band_settle = wait
-    return
-  end
-  band_settle = nil
-  ApplyModels(DECL.models - carousel.band_slots() + 1, DECL.models)
-end
-
--- Focuses place p of the focused entry (no wrap), the panel's window scrolled to its column; the band follows at once
--- (carousel.follow_band), the columns that scrolled in once the focus rests.
-function carousel.focus_place(p)
-  if p < 1 or p > #PlacesOf(Row(focus)) or p == place then
-    return false
-  end
-  place = p
-  local cols = carousel.grid()
-  local col = carousel.cell(p)
-  local col0 = carousel.col0
-  if col < carousel.col0 then
-    carousel.col0 = col
-  elseif col >= carousel.col0 + cols then
-    carousel.col0 = col - cols + 1
-  end
-  if carousel.col0 ~= col0 then
-    settle = Settle()
-  end
-  carousel.follow_band()
-  funcLuaCommand(C.SE, SE_OK)
-  DrawAll()
-  carousel.guide()
-  return true
-end
-
--- Focuses entry `i`, on its first place (`last`: its last one); the card row glides there.
-function carousel.select(i, last)
-  if i < 1 or i > count or i == focus then
-    funcLuaCommand(C.SE, SE_NG)
-    return false
-  end
-  focus = i
-  local n = #PlacesOf(Row(i))
-  place = last and math.max(1, n) or 1
-  local cols, _, ncols = carousel.grid()
-  carousel.col0 = last and math.max(1, ncols - cols + 1) or 1
-  settle = Settle()
-  funcLuaCommand(C.SE, SE_OK)
-  UpdateTitle()
-  DrawAll()
-  carousel.guide()
-  return true
-end
-
--- The previous (d = -1) or next (d = 1) entry (L1 / R1, the wheel).
-function carousel.category(d)
-  return carousel.select(focus + (d < 0 and -1 or 1), false)
-end
-
--- LEFT / RIGHT (dx) along the columns, UP / DOWN (dy) along the rows of the column: the d-pad and the left stick stay
--- in the focused entry (past its first / last column or row: the buzzer; columns past the panel's window scroll it, the
--- panel's pages). The entries change with L1 / R1 only (carousel.category).
-function carousel.move(dx, dy)
-  local _, rows, ncols = carousel.grid()
-  local col, row = carousel.cell(place)
-  local n = #PlacesOf(Row(focus))
-  if dy ~= 0 then
-    local r = row + dy
-    if r < 1 or r > rows or (col - 1) * rows + r > n then
-      funcLuaCommand(C.SE, SE_NG)
-      return false
-    end
-    return carousel.focus_place((col - 1) * rows + r)
-  end
-  local c = col + dx
-  if c < 1 or c > ncols then
-    funcLuaCommand(C.SE, SE_NG)
-    return false
-  end
-  return carousel.focus_place(math.min(n, (c - 1) * rows + row))
-end
-
--- Opens the carousel on entry `focus`, the row already at its scroll.
-function carousel.open()
-  carousel.col0 = 1
-  carousel.shown = carousel.want()
-  local Lo = node_panel.layout()
-  local ppm, look, mz = shelf_view.scale()
-  local cols, rows = carousel.grid()
-  Log("carousel open", string.format("entries %d model_z %.2f px/m %.1f look %.2f grid %d x %d slots %d", count, mz, ppm,
-    look, cols, rows, Int(DECL.models)))
-  if Lo.grid == nil then
-    Log("carousel", "no [layout.carousel] grid: defaults used")
-  end
-  shelf_view.camera(true)
-end
 
 local function Select(i)
   if i < 1 or i > count or i == focus then
@@ -2564,21 +1499,8 @@ local function Select(i)
   end
   focus = i
   node_panel.page = 1
-  place = math.max(1, math.min(place, #PlacesOf(Row(i))))
   funcLuaCommand(C.SE, SE_OK)
   settle = Settle()
-  DrawAll()
-  return true
-end
-
--- Moves the focus `d` places along a shelf entry (no wrap); the models stay, only the panel and the marker change.
-local function SelectPlace(d)
-  local p = place + d
-  if p < 1 or p > #PlacesOf(Row(focus)) then
-    return false
-  end
-  place = p
-  funcLuaCommand(C.SE, SE_OK)
   DrawAll()
   return true
 end
@@ -2601,27 +1523,6 @@ local function Leave(result)
   Log("close", DECL and DECL.key or "", "result", result, "models freed", tostring(ModelsReleased()))
 end
 
--- A screen that is its own scene leaves to the title: the screen fades to black once its models are freed, then the
--- game resets to the title, which focuses the button that opened the scene again.
-local function LeaveScene(c, freed)
-  if not c.fading then
-    if not freed then
-      Log("close", "models still held after", c.frames, "frames: leaving anyway")
-    end
-    shelf_view.camera(false)
-    VRFW.host.menu_command(C.FREE_CURSOR, true, false, true)   -- as the retail market leaves it
-    c.fading = true
-    VRFW.reset.fade(true)
-    return
-  end
-  if funcLuaCommand(C.FADE_DONE) ~= true then
-    return
-  end
-  closing = nil
-  Log("closed", DECL and DECL.key or "", "scene left after", c.frames, "frames: back to the title")
-  VRFW.reset.to_title()
-end
-
 local function CloseStep()
   local c = closing
   for _, M in pairs(models) do
@@ -2632,16 +1533,11 @@ local function CloseStep()
     c.frames = c.frames + 1
     return
   end
-  if scene then
-    LeaveScene(c, freed)
-    return
-  end
   closing = nil
   if not freed then
     Log("close", "models still held after", c.frames, "frames: closing anyway")
   end
   VRFW.host.menu_command(C.FREE_CURSOR, true, false, true)
-  shelf_view.camera(false)
   VRFW.param.clear(KEY_RESULT)
   VRFW.param.set(KEY_RESULT, c.result)
   VRFW.param.clear(KEY_FOCUS)
@@ -2651,16 +1547,6 @@ local function CloseStep()
 end
 
 local function Decide()
-  if DECL.style == "carousel" then       -- a carousel: Accept runs the focused place's `action`, else does nothing
-    carousel.run(carousel.action(), "place")
-    return
-  end
-  if DECL.style == "shelf" then          -- a shelf: A inspects the focused place (nothing while inspecting)
-    if shelf_view.zoom.want == 0 and not shelf_view.inspect(true) then
-      funcLuaCommand(C.SE, SE_NG)
-    end
-    return
-  end
   local r = Row(focus)
   if r == nil or r.locked == true then
     funcLuaCommand(C.SE, SE_NG)
@@ -2672,10 +1558,6 @@ local function Decide()
 end
 
 local function Back()
-  if DECL ~= nil and DECL.style == "shelf" and shelf_view.zoom.want ~= 0 then   -- inspecting: back to the shelf
-    shelf_view.inspect(false)
-    return
-  end
   funcLuaCommand(C.SE, SE_BACK)
   Log("back", DECL and DECL.key or "")
   Leave(0)
@@ -2687,16 +1569,7 @@ local NAV_KEYS = nil
 local REPEATING_KEYS = {UP = true, DOWN = true}
 
 local function Act(name)
-  if DECL ~= nil and DECL.style == "carousel" and (name == "UP" or name == "DOWN") then
-    Ptr.key_step()
-    carousel.move(0, name == "UP" and -1 or 1)
-  elseif DECL ~= nil and DECL.style == "shelf" and (name == "UP" or name == "DOWN") then
-    if shelf_view.zoom.want ~= 0 then
-      return
-    end
-    Ptr.key_step()
-    shelf_view.select(focus + (name == "UP" and -1 or 1))
-  elseif name == "UP" then
+  if name == "UP" then
     Ptr.key_step()
     Select(focus - 1)
   elseif name == "DOWN" then
@@ -2714,50 +1587,20 @@ local function PollPointer()
   if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
-  -- a shelf or a carousel: the hit areas are the focused entry's places
-  local shelf = DECL ~= nil and (DECL.style == "shelf" or DECL.style == "carousel")
-  if shelf and shelf_view.zoom.want ~= 0 then
-    return
-  end
-  local at = shelf and place or focus
-  local function pick(i)
-    if DECL.style == "carousel" then
-      return carousel.focus_place(i)
-    end
-    if shelf then
-      return SelectPlace(i - place)
-    end
-    return Select(i)
-  end
-  if type(ev.hover) == "number" and ev.hover ~= at then
-    pick(ev.hover)
+  if type(ev.hover) == "number" and ev.hover ~= focus then
+    Select(ev.hover)
   end
   if type(ev.click) == "number" then
     Kit.key_reported("ENTER")
-    pick(ev.click)
+    Select(ev.click)
     Decide()
   elseif type(ev.wheel) == "number" then
-    if DECL.style == "carousel" then
-      carousel.category(ev.wheel)
-    elseif shelf then
-      shelf_view.select(focus + ev.wheel)
-    else
-      Select(focus + ev.wheel)
-    end
+    Select(focus + ev.wheel)
   end
-end
-
--- The top bar's gate on this screen (the host rule `gate` a mod declares for vrfw_pose_row_menu, BasicQOL's
--- Interface/Menus/top_bar.toml; docs/framework/top-bar.md §3): the shortcut row shows while a declaration whose style's layout
--- says `top_bar = true` is open (the carousel), not on the board's node panel or a child list. OnInit sets it as
--- VRFW.pose_row.top_bar_shown.
-local function TopBarShown()
-  return DECL ~= nil and ready and closing == nil and node_panel.layout().top_bar == true
 end
 
 function OnInit()
   Log = VRFW.logger.new("pose_row")
-  VRFW.pose_row.top_bar_shown = TopBarShown
   art = VRFW.screen_art.get(ART_SCREEN)
   Kit = VRFW.screen_kit.new({log = Log, art = art, fallback = FALLBACK, fallback_any = FALLBACK_ANY})
   Ptr = Kit.pointer()
@@ -2765,12 +1608,10 @@ function OnInit()
   for _, path in ipairs(VRFW.screen_art.atlases(ART_SCREEN)) do
     Kit.texture(path)
   end
-  ready, open_guard, DECL, HEAD, rows, cards, focus, count, place = false, VRFW.key_repeat.wait(20), nil, nil, {}, {}, 1, 0, 1
-  shelf_view.first, shelf_view.centre, shelf_view.shown, shelf_view.cam_kept = 1, 0, 0, nil
-  carousel.col0, carousel.shown, carousel.rotated, carousel.turn, carousel.guide_shown = 1, 0, {}, nil, nil
+  ready, open_guard, DECL, HEAD, rows, cards, focus, count = false, VRFW.key_repeat.wait(20), nil, nil, {}, {}, 1, 0
   node_panel.first, node_panel.kits, node_panel.LU.named, node_panel.LU.logged = nil, {}, {}, {}
   used = {plate = 0, text = 0, plate_was = N.PLATE, text_was = N.TEXT}
-  models, shown, placed, settle, band_settle, closing = {}, {}, {}, nil, nil, nil
+  models, shown, placed, settle, closing = {}, {}, {}, nil, nil
   local key = 0
   if VRFW.param.has(KEY_ROW) then
     key = Int(VRFW.param.get(KEY_ROW))
@@ -2781,10 +1622,6 @@ function OnInit()
     CTX = Int(VRFW.param.get(KEY_CTX))
     VRFW.param.clear(KEY_CTX)
   end
-  -- VRFW.pose_row.KEY_SCENE: the parameter that says the screen is the root of its own menu scene
-  scene = VRFW.param.has(VRFW.pose_row.KEY_SCENE) == true
-  VRFW.param.clear(VRFW.pose_row.KEY_SCENE)
-  -- a root menu (KEY_SCENE) stays under the black fade of the straight reset until its first draw (OnOpenLayer)
   local start = 0
   if VRFW.param.has(KEY_FOCUS) then
     start = Int(VRFW.param.get(KEY_FOCUS))
@@ -2799,21 +1636,10 @@ function OnInit()
   DECL.models = math.max(1, math.min(N.MODELS, Int(DECL.models)))
   DECL.team, DECL.icon_atlas, DECL.icon_sprite = Int(DECL.team), DECL.icon_atlas or "", DECL.icon_sprite or ""
   node_panel.page = 1
-  -- a shelf and a carousel draw with the list's art where their own has no role
-  local base = (DECL.style == "shelf" or DECL.style == "carousel") and (DECL.layout or {}).art or {}
-  local seen = {}   -- roles the style's own art set: the list's art does not replace them
-  for _, roles in ipairs({node_panel.layout().art or {}, base}) do
-    for role, a in pairs(roles) do
-      if seen[role] then
-        a = nil
-      end
-      seen[role] = true
-      if art[role] == nil and type(a) == "table" and type(a[1]) == "string" and type(a[2]) == "string" then
-        local h = string.match(a[2], "^0[xX](%x+)$")
-        art[role] = {atlas = a[1], crc = h and tonumber(h, 16) or CRC32(a[2]), res = true}
-      elseif art[role] == nil and type(a) == "table" and type(a.plain) == "string" and type(a.colour) == "table" then
-        FALLBACK[role] = {a.plain, a.colour}   -- a flat plain shape of that colour (vrfw_plain), no sprite
-      end
+  for role, a in pairs(node_panel.layout().art or {}) do
+    if art[role] == nil and type(a) == "table" and type(a[1]) == "string" and type(a[2]) == "string" then
+      local h = string.match(a[2], "^0[xX](%x+)$")
+      art[role] = {atlas = a[1], crc = h and tonumber(h, 16) or CRC32(a[2]), res = true}
     end
   end
   if DECL.icon_atlas ~= "" then
@@ -2832,16 +1658,6 @@ function OnInit()
     start = Int(HEAD.focus)
   end
   focus = math.max(1, math.min(count, start > 0 and start or 1))
-  if DECL.style == "shelf" then
-    if Int(DECL.module) == 0 or (tonumber(DECL.module_width) or 0) <= 0 or (tonumber(DECL.module_row_height) or 0) <= 0 then
-      Log("open", DECL.key, "shelf without module / module_width / module_row_height: closing")
-      DECL = nil
-      return
-    end
-    shelf_view.open()
-  elseif DECL.style == "carousel" then
-    carousel.open()
-  end
   -- Reads the body types the pose has.
   local bodies = nil
   local list = Call(C.POSE_BODIES, DECL.pose)
@@ -2870,18 +1686,15 @@ function OnInit()
   for k = 1, DECL.models do
     models[k] = VRFW.chara_model.new(L_MODEL, {slot = k - 1, key = CRC32("vrfw_pose_row_slot" .. (k - 1)),
       shadow = L_SHADOW, pose = DECL.pose, bodies = bodies, kit = kit,
-      log = (k == 1 or DECL.style == "shelf" or DECL.style == "carousel") and Log or nil})
+      log = k == 1 and Log or nil})
   end
-  turntable = DECL.turn == true and VRFW.model_turntable.new(L_MODEL, 0, node_panel.layout().turn) or nil
   settle = 1
   Log("open", DECL.key, "context", CTX, "entries", count, "models", DECL.models, "pose bodies",
     type(list) == "table" and #list or -1)
 end
 
 local function OpenOwnLayers()
-  for i = 0, N.GROUND - 1 do
-    funcLuaMenuCommand(C.OPEN_LAYER, L_GROUND, i)
-  end
+  funcLuaMenuCommand(C.OPEN_LAYER, L_GROUND, 0)
   for i = 0, N.PLATE - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, L_PLATE, i)
   end
@@ -2918,8 +1731,6 @@ function OnSetupLayer(a1, a2)
     if a1 ~= L_ROW then
       Kit.hide_off_screen(a1, a2)
     end
-  elseif a1 == L_RETAIL_BG and DECL ~= nil and (DECL.style == "shelf" or DECL.style == "carousel") then
-    funcLuaMenuCommand(C.LAYER_VISIBLE, a1, 0, false)   -- never drawn: the screen's own grounds are its background
   elseif a1 == L_GROUND or a1 == L_PLATE or a1 == L_PITCH then
     Kit.hide_off_screen(a1, a2)
   elseif a1 == L_CARD then
@@ -2946,27 +1757,14 @@ function OnOpenLayer(a1, a2)
     end
     UpdateTitle()
     UpdateButtonGuide()
-    local free = DECL.style ~= "carousel" or node_panel.layout().free_cursor == true
     if DECL.style == "node_panel" then     -- over the board: no menu background, no header
       funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, false)
       funcLuaMenuCommand(C.LAYER_VISIBLE, L_HEADER, 0, false)
-    elseif DECL.style == "shelf" then      -- the shelf's wall is the background: nothing drawn over or under the models
-      funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, false)
-      Log("shelf", "menu background hidden", scene and "own scene" or "child screen")
-    elseif DECL.style == "carousel" then   -- the normal pass background would cover the models: its own ground instead
-      funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, false)
-      Log("carousel", "menu background hidden", scene and "own scene" or "child screen")
     end
     DrawAll()
     Ptr.reset()
-    -- the engine's free cursor (the virtual mouse, its own pointer sprite): a carousel keeps it off unless its layout
-    -- says `free_cursor = true` (it showed as a second cursor and took the pad's moves)
-    VRFW.host.menu_command(C.FREE_CURSOR, free, false, true)
-    Log("free cursor", tostring(free))
+    VRFW.host.menu_command(C.FREE_CURSOR, true, false, true)
     ready = true
-    if scene then
-      VRFW.reset.fade(false)   -- a root menu fades in once its own grounds are drawn (no grey frame before)
-    end
     if funcLuaCommand(C.FADE_DONE) then
       funcLuaCommand(C.FADE, 0, 0.3)
     end
@@ -2999,40 +1797,6 @@ function OnFunction(a1, a2)
       and a1 ~= FN.EXTRA then
     id = a2
   end
-  if DECL ~= nil and DECL.style == "carousel" then
-    if id == FN.UP or id == FN.DOWN then
-      Kit.key_reported(id == FN.UP and "UP" or "DOWN")
-    end
-    if vrfw_co == nil and ready and open_guard:over() then   -- LEFT / RIGHT columns, UP / DOWN rows, L1 / R1 categories
-      Ptr.key_step()
-      if id == FN.LEFT or id == FN.RIGHT then
-        carousel.move(id == FN.LEFT and -1 or 1, 0)
-      elseif id == FN.UP or id == FN.DOWN then
-        carousel.move(0, id == FN.UP and -1 or 1)
-      elseif id == FN.PREV or id == FN.NEXT then
-        carousel.category(id == FN.PREV and -1 or 1)
-      elseif id == FN.EXTRA then         -- Y: the header's `action_all` (nothing when it has none)
-        carousel.run(carousel.action_all(), "all")
-      end
-    end
-    return 1
-  end
-  if DECL ~= nil and DECL.style == "shelf" then
-    if id == FN.UP or id == FN.DOWN then
-      Kit.key_reported(id == FN.UP and "UP" or "DOWN")
-    end
-    if vrfw_co == nil and ready and open_guard:over() and shelf_view.zoom.want == 0 then   -- LEFT / RIGHT along a row, UP / DOWN rows, L1 / R1 categories
-      Ptr.key_step()
-      if id == FN.LEFT or id == FN.RIGHT then
-        SelectPlace(id == FN.LEFT and -1 or 1)
-      elseif id == FN.UP or id == FN.DOWN then
-        shelf_view.select(focus + (id == FN.UP and -1 or 1))
-      elseif id == FN.PREV or id == FN.NEXT then
-        shelf_view.category(id == FN.PREV and -1 or 1)
-      end
-    end
-    return 1
-  end
   if id == FN.PREV or id == FN.NEXT or id == FN.EXTRA then
     if vrfw_co ~= nil or not ready or not open_guard:over() or DECL == nil then
       return 1
@@ -3045,12 +1809,6 @@ function OnFunction(a1, a2)
       end
     else
       node_panel.turn(id == FN.PREV and -1 or 1)
-    end
-    return 1
-  end
-  if (id == FN.LEFT or id == FN.RIGHT) and DECL ~= nil and #PlacesOf(Row(focus)) > 0 then
-    if vrfw_co == nil and ready then   -- a shelf: LEFT / RIGHT move along the places, UP / DOWN between entries
-      SelectPlace(id == FN.LEFT and -1 or 1)
     end
     return 1
   end
@@ -3078,7 +1836,7 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: polls the pointer and the keys each frame (no engine input event yet); loop left: CMND_MSG_BUSY is asked each frame for the key gate; the models, the shelf / carousel and the turntable step only while they move
+-- frame-calls: own screen: polls the pointer and the keys each frame (no engine input event yet); loop left: CMND_MSG_BUSY is asked each frame for the key gate; the models step only while they move
 function Step()
   if vrfw_co ~= nil then
     if coroutine.status(vrfw_co) == "dead" then
@@ -3108,26 +1866,11 @@ function Step()
   if settle ~= nil then
     settle = settle - 1
     if settle <= 0 then
-      settle, band_settle = nil, nil   -- every slot, the band's too
+      settle = nil
       ApplyModels()
     end
   end
-  if band_settle ~= nil then
-    band_settle = band_settle - 1
-    if band_settle <= 0 then
-      band_settle = nil
-      ApplyModels(DECL.models - carousel.band_slots() + 1, DECL.models)
-    end
-  end
   ModelStep()
-  if DECL ~= nil and DECL.style == "shelf" then
-    shelf_view.step()
-  elseif DECL ~= nil and DECL.style == "carousel" then
-    carousel.step()
-  end
-  if turntable ~= nil and vrfw_co == nil and open_guard:over() then
-    turntable.step()
-  end
   PollPointer()
   local free = vrfw_co == nil and open_guard:over() and funcLuaCommand(C.MSG_BUSY) ~= true
   NAV_KEYS = NAV_KEYS or {UP = VRFW.keys.UP, DOWN = VRFW.keys.DOWN, ENTER = VRFW.keys.ENTER, BACK = VRFW.keys.BACK}

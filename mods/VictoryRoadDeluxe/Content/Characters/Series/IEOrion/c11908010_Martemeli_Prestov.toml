@@ -1,15 +1,10 @@
 type = "VRFW.Character"
 
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit]]
-id = "VR.Character.Martemeli_Prestov@Orion_2"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#202020", face = "#FDC7A1", iris = "#3C6B95", skin = "#FBC7A2" }
 
 # own passive Red Star (owner 2026-12-03): last third of each half: his shot power +6 %
-[edit.passive]
+[passive]
 name = {
   en = "Red Star",
   es = "Estrella roja",
@@ -23,6 +18,6 @@ name = {
 }
 effects = { shot_power = "+6%", if = { third = "last" } }
 
-[edit.cards.market_orion_c11908010_card.param]
+[cards.market_orion_c11908010_card.param]
 id = "market_orion_c11908010_card"
 stats = { kick = 304, control = 239, technique = 244, pressure = 196, physical = 150, intelligence = 228, agility = 171, stamina = 132 }

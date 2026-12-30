@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alicia_Odde"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#C4B686", face = "#F7E5CB", iris = "#B388A5", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#C4B686", face = "#F7E5CB", iris = "#B388A5" }
 growth_pattern = "specialist"
 stats = { kick = 189, control = 181, technique = 212, pressure = 232, physical = 244, intelligence = 250, agility = 194, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Maestros_Call" = 23,
-  "VR.Technique.Mystifying_Mist" = 26,
-  "VR.Technique.The_Tower" = 41,
-  "VR.Technique.Floral_Fiesta" = 62,
-}
+[techniques]
+"VR.Technique.Maestros_Call" = 23
+"VR.Technique.Mystifying_Mist" = 26
+"VR.Technique.The_Tower" = 41
+"VR.Technique.Floral_Fiesta" = 62
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

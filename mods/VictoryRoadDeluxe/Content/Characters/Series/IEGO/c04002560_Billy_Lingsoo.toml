@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Billy_Lingsoo"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#40384D", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#40384D", face = "#C9966B", iris = "#000000", zones = { hair = "c04002560_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 208, technique = 213, pressure = 231, physical = 275, intelligence = 170, agility = 162, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Bat" = 8,
-  "VR.Technique.Warhead" = 10,
-  "VR.Technique.Low_Scythe_Slice" = 20,
-  "VR.Technique.Log_Roll" = 22,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Bat" = 8
+"VR.Technique.Warhead" = 10
+"VR.Technique.Low_Scythe_Slice" = 20
+"VR.Technique.Log_Roll" = 22
 
-[edit.passive]
-name = {
-  en = "Tense Calm",
-  es = "Calma tensa",
-  fr = "Calme tendu",
-  de = "Gespannte Ruhe",
-  it = "Calma tesa",
-  pt = "Calma tensa",
-  ja = "張り詰めた静寂",
-  zh_hans = "紧绷的平静",
-  zh_hant = "緊繃的平靜",
-}
+[passive]
+name = "Tense_Calm"
 effects = { tension_cost = "-3%", if = { score = "winning" }, to = "team" }

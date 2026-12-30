@@ -1,9 +1,8 @@
 type = "VRFW.Team"
 
 # The Specialists (IE3 «Lucia's Ultimate Tournament», Team Ogre team 655): roster, kit and crest of the archived Chronicles Deluxe team.
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Graduation_Team_B_2"
-kit = { home = "ct_wk_adult_team_home", flip = true }  # Secret Service Kit worn with its away model: the closest Victory Road kit to the original SP Wear (away) (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Secret_Service", flip = true }  # Secret Service Kit worn with its away model: the closest Victory Road kit to the original SP Wear (away) (research/build/taisen_route_kits.tsv).
 level = 54
 formation = "VictoryRoadDeluxe.Formation.F_Butterfly"  # F-Butterfly (F-Mariposa)
 name = {
@@ -18,6 +17,7 @@ short = {
   it = "Specialisti",
   ja = "スペシャルズ",
 }
+emblem = { base = "VR.Crest.Rose_Griffons" }  # emblem.png: redrawn from the crest of Inazuma Eleven 3 (picture 655, 512 px)
 captain = "VR.Character.Sagaminator"
 members = [
   { card = "VR.Character.Jay_Pan", techniques = { "VR.Technique.Sumo_Stomp" = 1, "VR.Technique.Super_Sumo_Stomp" = 1, "VR.Technique.Nitro_Slap" = 1, "VR.Technique.Million_Hands" = 1 } },

@@ -47,7 +47,7 @@ local function setup_path(state)
   return (state.saved ~= 0 and state.kept ~= 0) and "snapshot copy" or "request"
 end
 
--- The game's clear of the snapshot (the match scene's exit 0x126D150): memset, then its constructor.
+-- The game's clear of the snapshot (the match scene's exit 0x126A270): memset, then its constructor.
 local function clear_snapshot(buffer)
   local ok, why = pcall(function()
     VRFW.call("Crt.MemSet", buffer, 0, CLEAR_SIZE)

@@ -23,9 +23,7 @@ VRFW.mods_menu_changelog[#VRFW.mods_menu_changelog + 1] = {
     end
     funcLuaMenuCommand(1558704558, menu, false)                                -- the screen's input off
     funcLuaCommand(VRFW.commands.OPEN_MENU_OBJECT, CLM.SHEET)                                      -- CMND_OPEN_MENU_OBJECT
-    while funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, CLM.SHEET) do                        -- until the sheet is closed
-      coroutine.yield()
-    end
+    VRFW.menu.wait_closed(CLM.SHEET)
     CLM_Call(CLM.CLOSE)
     return true
   end,

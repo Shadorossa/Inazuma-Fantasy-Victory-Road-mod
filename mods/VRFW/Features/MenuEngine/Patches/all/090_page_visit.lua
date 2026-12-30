@@ -1,11 +1,11 @@
 -- lua_patch.scope: lazy
--- menu_engine: a page visit from a hub list, VRFW.page_visit (docs/framework/page-visit.md). A hub (a retail menu with a
--- list, the way the «Caseta del club» opens its «Scene archive») opens a page over itself, hides its own layers, keeps
--- its header and footer for the page, and comes back on the row it left from when the page says it is leaving. The
--- page says it is up and that it is leaving through cross-calls into the hub's VM; a page that never says it is up is
--- closed as failed. A top bar shortcut can open the visit on its own (VRFW.top_bar.step), and an entry of that step
--- pressed inside the hub is served in place (VRFW.top_bar_here). Flags, menu events and the framework clock only: no
--- game call a frame except the hub's list focus while a started top bar step waits, at most its real-time limit.
+-- menu_engine: a page visit, VRFW.page_visit (docs/framework/page-visit.md). A hub (a retail menu that opens pages over
+-- itself, the way the «Player Guide» opens its «Scene Archives») is the unseen frame of a page: it opens the page straight
+-- away behind a black screen, hides its own layers, keeps its header and footer for the page, and leaves with it. The page
+-- says it is up and that it is leaving through cross-calls into the hub's VM; a page that never says it is up is closed as
+-- failed. A page is asked for by the title or another menu (VRFW.page_visit.ask / open_over) or by a top bar shortcut
+-- (VRFW.top_bar.step), and Back goes where it was asked from. Flags, menu events and the framework clock only: no game
+-- call a frame.
 if VRFW.page_visit == nil then
   local crc32 = VRFW.crc32
   local C = VRFW.commands
@@ -16,14 +16,19 @@ if VRFW.page_visit == nil then
   --- Advanced: The cross-call names a page calls in its hub's VM (VRFW.page_visit.reports_up / reports_leave).
   Visit.UP = "VRFW.page_visit.page_up"
   Visit.LEFT = "VRFW.page_visit.page_left"
+  --- Advanced: The temp bit flag the game keeps on while a scene of the «Scene archive» plays: the menus close for it, and
+  --- the hub that opens with it on goes straight back to the archive.
+  Visit.SCENE_REPLAY = 654886227
 
   -- The pages that told this VM's hub they are up (OnInit done) and that they are leaving (FinalizeMenu), page crc ->
   -- true, set through the cross-calls; read by a hub's wait_closed.
   local up, left = {}, {}
   -- The pages of this VM whose FinalizeMenu already reports leaving (page crc -> true): one wrapper per page.
   local finalize_reports = {}
+  -- The parameters (VRFW.param.set_u32) of a request: the page a hub opens (the crc of its step) and the menu it opens over.
+  local DIRECT, OVER = "vrfw_page_visit_direct", "vrfw_page_visit_over"
   -- Hubs made in this VM, for the wrap ids.
-  local hub_count, visit_count, step_count = 0, 0, 0
+  local hub_count, visit_count = 0, 0
 
   --- Internal: the cross-call a page makes into its hub at the end of its OnInit.
   function Visit.page_up(page)
@@ -61,6 +66,49 @@ if VRFW.page_visit == nil then
     VRFW.host.command(C.CROSS_CALL, target, Visit.UP, crc32(stem))
   end
 
+  --- VRFW.page_visit.ask(step[, over]): the hub that opens next opens the page of `step` (hub:direct), over the open menu
+  --- `over` (crc) when there is one; nil takes the request back. Call only from a callback, right before the hub opens.
+  function Visit.ask(step, over)
+    for name, value in pairs({ [DIRECT] = step ~= nil and crc32(step) or false, [OVER] = over or false }) do
+      if value then
+        VRFW.param.set_u32(name, value)
+      else
+        VRFW.param.clear_u32(name)
+      end
+    end
+  end
+
+  -- Inside a coroutine: the screen fades to black, waited for.
+  local function FadeOut(seconds)
+    VRFW.host.command(C.FADE, 1, seconds)
+    coroutine.yield()
+    while VRFW.host.command(C.BRIGHT_IS_CLOSED) ~= true do
+      coroutine.yield()
+    end
+  end
+
+  --- VRFW.page_visit.open_over(menu, hub, step[, seconds]): inside a coroutine of the menu `menu` (crc), opens the page
+  --- `step` of the hub menu `hub` (stem or crc) over it: a fade to black (`seconds`, 0.5), `menu` hidden and stopped, the
+  --- hub opened with that page straight away, and `menu` back once both are closed. `menu` fades itself in when it opens
+  --- on a black screen. Answers true, or false when a scene took the screen (a replayed scene): `menu` closes too.
+  function Visit.open_over(menu, hub, step, seconds)
+    local target = type(hub) == "string" and crc32(hub) or hub
+    VRFW.menu_input.set(menu, false)
+    FadeOut(seconds or 0.5)
+    VRFW.host.menu_command(C.MENU_HIDE_SUSPEND, menu)
+    Visit.ask(step, menu)
+    VRFW.host.command(C.OPEN_MENU_OBJECT, target)
+    VRFW.menu.wait_closed(target, nil, 1)
+    Visit.ask(nil)
+    if VRFW.host.command(C.GET_TEMP_BIT_FLAG, Visit.SCENE_REPLAY) == true then
+      VRFW.host.command(C.CLOSE_MENU_OBJECT, menu)
+      return false
+    end
+    VRFW.host.menu_command(C.MENU_SHOW_RESUME, menu)
+    VRFW.menu_input.set(menu, true)
+    return true
+  end
+
   -- Closes `page` when it is still open (a page that failed, or a visit that broke off).
   local function CloseIfOpen(page)
     if VRFW.host.menu_command(C.IS_EXIST_MENU_OBJECT, page) ~= true then return false end
@@ -68,54 +116,37 @@ if VRFW.page_visit == nil then
     return true
   end
 
-  -- The keys of the top bar entries whose whole path is `step`, read from the declared entries.
-  local function EntriesOfStep(step)
-    local keys = {}
-    local count = VRFW.host.command(C.VRFW_MENU_ENTRY_COUNT, "top_bar")
-    for i = 1, type(count) == "number" and count or 0 do
-      local key, _, _, _, _, _, _, _, steps = VRFW.host.command(C.VRFW_MENU_ENTRY, "top_bar", i)
-      if type(key) == "string" and steps == step then keys[#keys + 1] = key end
-    end
-    return keys
-  end
-
-  -- Registers `serve` as the in-place answer (VRFW.top_bar_here, docs/framework/top-bar.md §10) of every entry of `step`.
-  local function ServeHere(step, serve)
-    local here = rawget(VRFW, "top_bar_here")
-    if type(here) ~= "table" then
-      here = {}
-      rawset(VRFW, "top_bar_here", here)
-    end
-    for _, key in ipairs(EntriesOfStep(step)) do
-      here[key] = serve
-    end
-  end
-
   local Hub = {}
   Hub.__index = Hub
 
-  --- VRFW.page_visit.hub(spec): a hub that pages visit from. spec: menu (the hub's script stem), list (its list layer
-  --- crc: the row a visit leaves from and comes back to), picture and open_anime (optional: a layer whose anime closes
-  --- while away and opens back), guide_layer (the footer's guide layer crc), own_guide (the hub's own footer entries),
-  --- header = { kind, title, icon } (the hub's own header: kind, text row id or string, icon crc), seconds(key) (the real
-  --- seconds of a wait: page_up_seconds, step_wait_seconds, step_here_seconds; an error names a missing one), name (log
-  --- prefix and wrap ids). Answers the hub; no game call. Make it in the hub's VM: its visits run there.
+  --- VRFW.page_visit.hub(spec): a hub that pages open over. spec: menu (the hub's script stem), picture and open_anime
+  --- (optional: a layer whose anime closes for the page), guide_layer (the footer's guide layer crc), header_icon (the icon
+  --- crc of the header), page_up_seconds() (the real seconds a page has to say it is up), direct = { flag, run, fade } (the
+  --- temp bit flag with which the hub's own script opens a page at once at its OnInit, the global function it runs for it,
+  --- the seconds of the fades), home = { title, replay } (the title item, crc, of the menu Back goes to when nothing asked for
+  --- a page, and the step of the page that opens then after a replayed scene), name (log prefix and wrap ids). Answers the hub; no game
+  --- call. Make it in the hub's VM: its visits run there.
   function Visit.hub(spec)
     hub_count = hub_count + 1
     local hub = setmetatable({
       name = spec.name or ("VRFW.page_visit.hub" .. hub_count),
       stem = spec.menu,
       MENU = crc32(spec.menu),
-      LIST = spec.list,
       PICTURE = spec.picture,
       OPEN_ANIME = spec.open_anime,
       GUIDE = spec.guide_layer,
-      GUIDE_OWN = spec.own_guide,
-      HEADER_TYPE = spec.header.kind,
-      HEADER_TITLE = spec.header.title,
-      HEADER_ICON = spec.header.icon,
-      seconds = spec.seconds,
-      -- The visit away from the hub (page and hub row) between leave and go_back.
+      HEADER_ICON = spec.header_icon,
+      page_up_seconds = spec.page_up_seconds,
+      DIRECT = spec.direct,
+      HOME = spec.home,
+      -- The pages (step -> open), the one this hub opened for, the menu Back goes to (crc, nil = the title, which presses the
+      -- item `title_item`) and the way out.
+      direct_pages = nil,
+      direct_page = nil,
+      back = nil,
+      title_item = nil,
+      way_out = nil,
+      -- The page that is up, between leave and go_back.
       away = nil,
       log = nil,
     }, Hub)
@@ -142,41 +173,59 @@ if VRFW.page_visit == nil then
     VRFW.footer_prompts.set(self.stem, self.MENU, entries, self.GUIDE)
   end
 
-  --- hub:leave(page, header_kind, title, guide): opens `page` over the hub; answers the focused row.
+  --- hub:leave(page, header_kind, title[, guide]): opens `page` over the hub (without `guide` the footer stays).
   function Hub:leave(page, header_kind, title, guide)
     local key = VRFW.ids.unsigned(page)
     up[key], left[key] = nil, nil
-    local row = VRFW.host.menu_command(C.FOCUS_INDEX, self.LIST) or 0
-    self.away = { page = page, row = row }
+    self.away = page
     VRFW.menu_input.set(self.MENU, false)
     if self.PICTURE ~= nil then
       VRFW.host.menu_command(C.PLAY_ANIME_TYPE, self.PICTURE, 0, self.OPEN_ANIME, 2)
     end
     VRFW.host.menu_command(C.SUSPEND_LAYER_GROUP, self.MENU)
     self:header(header_kind, title)
-    self:guide(guide)
+    if guide ~= nil then self:guide(guide) end
     VRFW.host.command(C.OPEN_MENU_OBJECT, page)
-    return row
   end
 
-  --- hub:go_back(row): the hub back with its cursor, help line, header and footer on `row`.
-  function Hub:go_back(row)
-    self.away = nil
-    VRFW.host.menu_command(C.RESUME_LAYER_GROUP, self.MENU)
-    if self.PICTURE ~= nil then
-      VRFW.host.menu_command(C.PLAY_ANIME_TYPE, self.PICTURE, 0, self.OPEN_ANIME, 0)
+  -- The way out of a hub, on a black screen: closed for the menu it was opened over; the scene's root goes straight into the
+  -- menu the page was asked from (VRFW.reset.straight, the game kept in memory), else to the title (the game's BackToTitle).
+  local function WayOut(hub)
+    local root = VRFW.host.menu_command(C.IS_SCENE_ROOT) == true
+    if root and hub.back == nil then
+      -- the title reads the save again: what a replayed scene changed in the game (its map) is never kept
+      if hub.title_item ~= nil then VRFW.top_bar.press_on_title(hub.title_item) end
+      BackToTitle()
+      return
     end
-    self:guide(self.GUIDE_OWN)
-    VRFW.host.menu_command(C.SET_ENABLE_CTRL_FOCUS, self.LIST, true)
-    VRFW.host.menu_command(C.FOCUS_MOVE, self.LIST, row)
-    if type(OnChangeFocus) == "function" then OnChangeFocus(self.LIST, row) end
-    self:header(self.HEADER_TYPE, self.HEADER_TITLE)
-    VRFW.menu_input.set(self.MENU, true)
+    FadeOut(hub.DIRECT.fade)
+    if not root then
+      VRFW.host.command(C.CLOSE_MENU_OBJECT, hub.MENU)
+      return
+    end
+    local spec = VRFW.top_bar.root_state(hub.back)
+    spec.bgm_stop, spec.need_carry = true, true
+    spec.log = function(text) hub:line("back:", text) end
+    if VRFW.reset.straight(spec) == "refused" then BackToTitle() end
+  end
+
+  --- hub:fade_in(): the screen back from black, for a page that does not do it itself.
+  function Hub:fade_in()
+    if VRFW.host.command(C.BRIGHT_IS_CLOSED) == true then
+      VRFW.host.command(C.FADE, 0, self.DIRECT.fade)
+    end
+  end
+
+  --- hub:go_back(): the hub leaves with its page: back to where the page was asked from.
+  function Hub:go_back()
+    self.away = nil
+    VRFW.menu_input.set(self.MENU, false)
+    self.way_out = coroutine.create(function() WayOut(self) end)
   end
 
   --- hub:wait_closed(page): waits, inside the visit coroutine, until `page` (opened by hub:leave, its script calling
   --- VRFW.page_visit.reports_leave and reports_up) says at its FinalizeMenu that it is leaving; answers "left". A page
-  --- that never opened answers "never opened" at once; a page that did not say it is up within seconds("page_up_seconds")
+  --- that never opened answers "never opened" at once; a page that did not say it is up within page_up_seconds()
   --- (its script failed) is closed and answers "failed". Flags and the framework clock only: no game call a frame.
   function Hub:wait_closed(page)
     local key = VRFW.ids.unsigned(page)
@@ -184,7 +233,7 @@ if VRFW.page_visit == nil then
     if not up[key] and not left[key] and VRFW.host.menu_command(C.IS_EXIST_MENU_OBJECT, page) ~= true then
       return "never opened"
     end
-    local limit = self.seconds("page_up_seconds")
+    local limit = self.page_up_seconds()
     local wait = VRFW.key_repeat.wait_seconds(limit)
     wait:start()
     while not up[key] and not left[key] and not wait:over() do
@@ -195,6 +244,7 @@ if VRFW.page_visit == nil then
       CloseIfOpen(page)
       return "failed"
     end
+    self:fade_in()
     while not left[key] do
       coroutine.yield()
     end
@@ -202,12 +252,11 @@ if VRFW.page_visit == nil then
     return "left"
   end
 
-  -- A visit that broke off with an error while away: its page closed and the hub given back on its row.
+  -- A visit that broke off with an error: its page closed and the hub left.
   local function BrokenOff(hub, log)
-    if hub.away == nil then return end
-    local page, row = hub.away.page, hub.away.row
-    log("visit broke off: page " .. (CloseIfOpen(page) and "closed" or "already gone") .. ", back to the hub")
-    hub:go_back(row)
+    if hub.way_out ~= nil then return end
+    log("visit broke off: page " .. (hub.away ~= nil and CloseIfOpen(hub.away) and "closed" or "already gone"))
+    hub:go_back()
   end
 
   --- hub:visits(state, visit, log, reset, on_error): runs `visit` as a coroutine (state.co) stepped by the hub's Step;
@@ -250,64 +299,71 @@ if VRFW.page_visit == nil then
     end
   end
 
-  -- True while the hub's list takes a press: it has the focus and no fade runs.
-  local function TakesInput(hub)
-    return VRFW.host.menu_command(C.IS_CTRL_FOCUS_ACTIVE, hub.LIST) == true
-      and VRFW.host.command(C.BRIGHT_IS_CLOSED) ~= true and VRFW.host.command(C.BRIGHT_IS_FADE) ~= true
+  -- The page the hub opens for, and hub.back: asked for by a menu, by the top bar shortcut in flight, or neither.
+  local function PageAsked(hub)
+    local asked, over = VRFW.param.get_u32(DIRECT), VRFW.param.get_u32(OVER)
+    Visit.ask(nil)
+    hub.back, hub.title_item = over, nil
+    VRFW.top_bar.unsaved_exit = false
+    for step, open in pairs(hub.direct_pages) do
+      if asked == VRFW.ids.unsigned(crc32(step)) then return open end
+    end
+    for step, open in pairs(hub.direct_pages) do
+      if VRFW.top_bar.step(step) then
+        hub.back = VRFW.param.get_u32(VRFW.top_bar.FROM)
+        return open
+      end
+    end
+    hub.title_item = hub.HOME.title
+    if VRFW.host.command(C.GET_TEMP_BIT_FLAG, hub.DIRECT.flag) == true then
+      VRFW.top_bar.unsaved_exit = true
+      return hub.direct_pages[hub.HOME.replay]
+    end
+    hub:line("opened with no page asked for")
+    return function() hub:go_back() end
   end
 
-  --- hub:opens_on_step(step, open, log): the hub runs `open` on its own when the top bar shortcut in flight has `step`
-  --- next (an entry's `action.path`, docs/framework/top-bar.md), once its layers ended opening (OnOpenEndLayer) and its
-  --- list takes input, waiting at most seconds("step_wait_seconds"); an entry of that step pressed inside the hub is
-  --- served in place, waiting at most seconds("step_here_seconds").
-  function Hub:opens_on_step(step, open, log)
-    step_count = step_count + 1
-    local id = self.name .. ".step" .. step_count
-    local hub = self
-    -- asked: a step waits; wait: its real-time limit, started once the hub's layers ended opening (nil before)
-    local asked, wait, limit = false, nil, nil
-    local function ServedHere()
-      asked, limit = true, hub.seconds("step_here_seconds")
-      wait = VRFW.key_repeat.wait_seconds(limit)
-      wait:start()
-      log("top bar step served in place", step)
-      return true
-    end
+  -- The hooks of hub:direct, once per hub: the hub takes its script's own way of opening a page at once (its flag answers
+  -- true at OnInit, so it fades nothing in and takes no input), and its page opens where that script would run its own.
+  local function HookDirect(hub)
+    local id = hub.name .. ".direct"
     VRFW.host.wrap("OnInit", function(init)
       return function(...)
-        local r = table.pack(init(...))
-        asked, wait = VRFW.top_bar.step(step) == true, nil
-        if asked then log("top bar step", step) end
-        ServeHere(step, ServedHere)
-        return table.unpack(r, 1, r.n)
+        hub.way_out = nil
+        hub.direct_page = PageAsked(hub)
+        return VRFW.host.with_commands({ [C.GET_TEMP_BIT_FLAG] = function(nxt, command, flag, ...)
+          if flag == hub.DIRECT.flag then return true end
+          return nxt(command, flag, ...)
+        end }, init, ...)
       end
     end, { id = id .. ".OnInit" })
-    VRFW.host.wrap("OnOpenEndLayer", function(original)
-      return function(...)
-        local r = table.pack(original(...))
-        if asked and wait == nil then
-          limit = hub.seconds("step_wait_seconds")
-          wait = VRFW.key_repeat.wait_seconds(limit)
-          wait:start()
-        end
-        return table.unpack(r, 1, r.n)
+    VRFW.host.wrap(hub.DIRECT.run, function()
+      return function()
+        hub.direct_page()
       end
-    end, { id = id .. ".OnOpenEndLayer" })
-    -- frame-calls: asks the list focus only while a started step waits, at most its real-time limit
-    VRFW.host.wrap("Step", function(original)
+    end, { id = id .. ".run" })
+    -- frame-calls: steps the way out only while it runs
+    VRFW.host.wrap("Step", function(step)
       return function(...)
-        local r = table.pack(original(...))
-        if asked and wait ~= nil then
-          if TakesInput(hub) then
-            asked, wait = false, nil
-            open()
-          elseif wait:over() then
-            asked, wait = false, nil
-            log("top bar step given up: the list took no input within", limit, "s", step)
-          end
+        if hub.way_out ~= nil then
+          local ok, err = coroutine.resume(hub.way_out)
+          if not ok then hub:line("the way out failed", tostring(err)) end
+          if not ok or coroutine.status(hub.way_out) == "dead" then hub.way_out = nil end
         end
-        return table.unpack(r, 1, r.n)
+        return step(...)
       end
     end, { id = id .. ".Step" })
+    -- a shortcut pressed over the page comes back to where the page would
+    VRFW.top_bar.origin = function() return hub.back end
+  end
+
+  --- hub:direct(step, open): the page `open` starts (hub:visits) opens straight away when the hub is opened for `step` (a
+  --- title button's or a top bar shortcut's `path`, VRFW.page_visit.open_over); the hub is never seen, and Back leaves it.
+  function Hub:direct(step, open)
+    if self.direct_pages == nil then
+      self.direct_pages = {}
+      HookDirect(self)
+    end
+    self.direct_pages[step] = open
   end
 end

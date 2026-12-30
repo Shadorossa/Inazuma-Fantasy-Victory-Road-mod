@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "los_invencibles"
@@ -6,23 +5,37 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Kazan_Castle_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx"
-tactics = ["VR.Technique.Diamond_Defence", "VR.Technique.Mine_Games", "VR.Technique.Aurora_Obscure"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Kazan_Castle_Stadium", image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx", image_name = "ev_ch_s25g001_0116", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Diamond_Defence",
+  "VR.Technique.Mine_Games",
+  "VR.Technique.Aurora_Obscure",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Kazan_Castle_Stadium",
+      image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx",
+      image_name = "ev_ch_s25g001_0116",
+    },
+  },
+]
 same_as = ["VR.Team.Los_Invencibles"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "los_invencibles_kit"
+kit = "VR.Kit.Los_Invencibles"
 emblem = "VR.Crest.Los_Invencibles"
-skills = []
 stadium = "VR.Stadium.Kazan_Castle_Stadium"
 captain = "VR.Character.Sergi_Hernandez"
 members = [
   { card = "VR.Character.Salvador_Castell", techniques = { "VR.Technique.Wetsuit" = 1, "VR.Technique.Gigant_Wall" = 1, "VR.Technique.Omega_Hand" = 1, "VR.Technique.All_Star" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.Chicho_Munoz", slot = 8, number = 8, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Technique.Gusher_Crusher" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Jose_Mari_Gonzalez", slot = 5, number = 7, techniques = { "VR.Technique.Aurora_Dribble" = 1, "VR.Technique.Eternal_Blizzard" = 1, "VR.Technique.Northern_Impact" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Awakening.Instant_Burst" = 1 } },
-  { card = "VR.Character.Andres_Alonso", slot = 4, number = 6, techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Technique.Spiral_Shot" = 1 } },
+  { card = "VR.Character.Andres_Alonso", slot = 4, number = 6, techniques = { "VR.Technique.Illusory_Ball" = 1, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Technique.Dual_Strike" = 1, "VR.Technique.Spiral_Shot" = 1 } },
   { card = "VR.Character.Alvaro_Melendez", slot = 6, number = 5, techniques = { "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Quick_Draw" = 1, "VR.Technique.Kangaroo_Kick" = 1, "VR.Technique.Formidable_Fortress" = 1 } },
-  { card = "VR.Character.Miguel_Hontiveros", slot = 1, number = 4, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.The_Wall" = 1, "VR.Technique.Supreme_Spin" = 1 } },
+  { card = "VR.Character.Miguel_Hontiveros", slot = 1, number = 4, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Scorching_Tackle" = 1, "VictoryRoadDeluxe.Technique.The_Wall_Ares" = 1, "VR.Technique.Supreme_Spin" = 1 } },
   { card = "VR.Character.Dani_Ramos", techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.Harvest" = 1 } },
   { card = "VR.Character.Manuel_Gutierrez", number = 2, techniques = { "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Circus_Block" = 1, "VR.Technique.Stone_Prison" = 1, "VR.Technique.Matador_Feint" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Sergi_Hernandez", slot = 7, number = 10, techniques = { "VR.Technique.Diamond_Cutter" = 1, "VR.Technique.Diamond_Ray" = 1, "VR.Technique.Formidable_Fortress" = 1, "VR.Technique.Arced_Diamond_Ray" = 1, "VR.Awakening.Elemental_Catalyst" = 1 } },

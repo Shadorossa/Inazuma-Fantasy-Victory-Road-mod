@@ -1,9 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_003"
 template = "VR.Character.Stan_Proud"
@@ -19,7 +15,7 @@ team_1 = 0x2B7F33B4
 
 [add.model]
 icon = "c11905040"
-colours = { hair = "#FAFAF2", face = "#000000", iris = "", skin = "#FDE4B5", zones = { face = "c11905040_face.png" } }
+colours = { hair = "#FAFAF2", face = "#000000", skin = "#FDE4B5", zones = { face = "c11905040_face.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_003_card"
@@ -31,7 +27,6 @@ sub_position = "mf"
 
 # The Benefactor: own stats and own passive Patronage (owner 2026-12-03): last third of each half: team tension gain +3 %
 # cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 agility)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_003"
 tags = ["noble"]

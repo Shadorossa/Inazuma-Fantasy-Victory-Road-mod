@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lucian_Skye"
 tags = ["mystic", "brain"]
-
-[edit.base]
-birthday = { month = 11, day = 7 }
-
-[edit.model]
 colours = { hair = "#99928A", face = "#FEDAB8", iris = "#577C8E", skin = "#FDDAB8" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 221, control = 239, technique = 258, pressure = 208, physical = 181, intelligence = 235, agility = 193, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Southern_Cross" = 13,
-  "VR.Technique.Twister_Trap" = 20,
-  "VR.Technique.Illusory_Ball" = 30,
-  "VR.Technique.Hey_Presto" = 38,
-}
+[base]
+birthday = { month = 11, day = 7 }
 
-[edit.passive]
-name = {
-  en = "Team Head",
-  es = "Cabeza de equipo",
-  fr = "Tête de l'équipe",
-  de = "Kopf der Mannschaft",
-  it = "Testa della squadra",
-  pt = "Cabeça do time",
-  ja = "チームの頭脳",
-  zh_hans = "团队之首",
-  zh_hant = "團隊之首",
-}
+[techniques]
+"VR.Technique.Southern_Cross" = 13
+"VR.Technique.Twister_Trap" = 20
+"VR.Technique.Illusory_Ball" = 30
+"VR.Technique.Hey_Presto" = 38
+
+[passive]
+name = "Team_Head"
 effects = { intelligence = "+2%", to = "team" }

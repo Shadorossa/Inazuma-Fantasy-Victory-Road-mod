@@ -114,3 +114,14 @@ function ModelCard.Speed(handle, speed)
   warn(string.format("model 0x%08X: speed %s not set (%s)", (tonumber(handle) or 0) % 4294967296, tostring(speed), text))
   return false, text
 end
+
+-- (model handle, clip) -> how many replaced clips still faded out under `clip` (their fade ends at once) | nil, why
+function ModelCard.Settle(handle, clip)
+  local api = VRFW.map_npcs
+  if not api or not api.settle_motion then return nil, "no VRFW.map_npcs.settle_motion" end
+  local ok, fading, why = pcall(api.settle_motion, tonumber(handle) or 0, tonumber(clip) or 0)
+  if ok and fading ~= nil then return fading, "" end
+  local text = tostring(ok and why or fading)
+  warn(string.format("model 0x%08X: replaced clips not ended (%s)", (tonumber(handle) or 0) % 4294967296, text))
+  return nil, text
+end

@@ -1,54 +1,38 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Arion_Sherwind@GO1"
 tags = ["captain", "speedster"]
-
-[edit.model]
-colours = { hair = "#925335", face = "#F6B582", iris = "#6C7991", skin = "#F6B582" }
-
-[edit.param]
+colours = { hair = "#925335", face = "#F6B582", iris = "#6C7991" }
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
 growth = "normal"
 
-[edit.passive]
-name = {
-  en = "Captain's Armband",
-  es = "Brazalete de capitán",
-  fr = "Brassard de capitaine",
-  de = "Kapitänsbinde",
-  it = "Fascia da capitano",
-  pt = "Braçadeira de capitão",
-  ja = "キャプテンマーク",
-  zh_hans = "队长袖标",
-  zh_hant = "隊長袖標",
-}
+[passive]
+name = "Captains_Armband"
 effects = { tension_cost = "-3%", to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Hurricane_Dribble"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Hurricane_Dribble"
 
-[edit.cards.mf_wind.param]
+[cards.mf_wind.param]
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
 growth = "normal"
 
-[edit.cards.hero6.param]
-stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
-rank = 4
-growth = "normal"
-
-[edit.cards.hero7.param]
+[cards.hero6.param]
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.hero7.param]
+stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
+rank = 4
+growth = "normal"
+
+[cards.fabled.param]
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
 rank = 5
 growth = "normal"
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Zephyr_Shot" = 1,
   "VR.Technique.Easy_Breezy" = 1,
@@ -58,7 +42,7 @@ techniques = {
 spirit = { "VR.Keshin.Arch_Pegasus" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_King_Arthur" = 43 }
 
-[edit.cards.other.skills]
+[cards.other.skills]
 techniques = {
   "VR.Technique.Zephyr_Shot" = 1,
   "VR.Technique.Easy_Breezy" = 1,
@@ -68,7 +52,7 @@ techniques = {
 spirit = { "VR.Keshin.Pegasus" = 30 }
 miximax = { "VR.Miximax.Mix_N_Match_King_Arthur" = 43 }
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Zephyr_Shot" = 1,
   "VR.Technique.Easy_Breezy" = 1,

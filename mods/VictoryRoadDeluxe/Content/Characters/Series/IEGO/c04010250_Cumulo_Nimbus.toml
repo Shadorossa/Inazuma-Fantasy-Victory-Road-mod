@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cumulo_Nimbus"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#405F6F", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#405F6F", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 235, control = 186, technique = 200, pressure = 194, physical = 261, intelligence = 173, agility = 176, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 14,
-  "VR.Technique.Stomper_Stopper" = 41,
-  "VR.Technique.Menace_Elbow" = 43,
-  "VR.Technique.Close_Counter" = 47,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 14
+"VR.Technique.Stomper_Stopper" = 41
+"VR.Technique.Menace_Elbow" = 43
+"VR.Technique.Close_Counter" = 47
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

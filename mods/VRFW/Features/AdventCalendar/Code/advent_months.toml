@@ -1,0 +1,608 @@
+type = "VRFW.Game.Code"
+
+# Every month of the advent calendar (Scripts/advent_months.lua, docs/framework/mod-layout-v2.md section 9k). The game's save
+# keeps the claimed days of 7 months, and its screen shows those: once the first big card is older, the calendar starts
+# three months before today. Here the screen reads a list of VRFW's own with every month since the first big card, laid
+# out as the game's (8 bytes, then 0x50 bytes a month): it draws it, claims a day of it and claims all of it with its own
+# code. The save keeps its 7 months as without VRFW. All the patches are written in one stop of the threads of the game
+# (VRFW.patch.apply_all); every address is of v7.3.1 (0x1019B20 builds the screen).
+
+# void(calendar block of the save, year, month, not used, count): the months year/month to count months later join the 7
+# of the save and the oldest leave. Only the builder of the screen calls it, once, before it reads a month; there rsi is
+# the menu and r15 the list of the big cards.
+[[VRFW.Hook]]
+name = "AdventMonths.AddMonths"
+kind = "function"
+game = "Menu.AdventAddMonths"
+arguments = ["ptr", "u16", "u8", "u64", "u8"]
+apply = "script"
+
+# void(calendar menu, { layer, instance, node }): the cursor comes to a big card.
+[[VRFW.Hook]]
+name = "AdventMonths.CardFocus"
+kind = "function"
+game = "Menu.AdventCardFocus"
+arguments = ["ptr", "ptr"]
+apply = "script"
+
+# void(calendar menu, f32 { x, y }): the calendar scrolls, by the player or by AdventMonths.ScrollTo.
+[[VRFW.Hook]]
+name = "AdventMonths.Scrolled"
+kind = "function"
+game = "Menu.AdventScrollTo"
+arguments = ["ptr", "ptr"]
+apply = "script"
+
+# void(calendar menu, f32 { x, y }): scrolls the calendar there, kept inside it.
+[[VRFW.Function]]
+name = "AdventMonths.ScrollTo"
+game = "Menu.AdventScrollTo"
+arguments = ["ptr", "ptr"]
+
+# void(calendar menu, f32 { x, y }): draws the cursor there.
+[[VRFW.Function]]
+name = "AdventMonths.CursorTo"
+game = "Menu.AdventCursorTo"
+arguments = ["ptr", "ptr"]
+
+# void(calendar menu, f32 { x, y }): the mouse goes to that point of the screen.
+[[VRFW.Function]]
+name = "AdventMonths.WarpPointer"
+game = "Menu.PointerWarp"
+arguments = ["ptr", "ptr"]
+
+# What the month panel asks (Patches/advent_calendar_menu/100_month_panel.lua).
+[commands]
+prefix = "CMND_VRFW_ADVENT_"
+handlers = "VRFW.advent_months"
+list = [
+  # (month of the panel from 1, take the mouse along) -> true: the calendar starts to scroll there.
+  "GO",
+
+  # () -> one frame of that scroll: true while it runs; else false, layer, instance of the cell of the month's first day.
+  "STEP",
+
+  # (x, y) -> true: the cursor goes to that cell, whose place the menu gives.
+  "LAND",
+
+  # () -> true: the calendar closed.
+  "CLOSED",
+]
+
+# ---- the list the calendar reads: the script gives each stub the address of the own list
+
+# the prize a claimed day gave
+[[VRFW.Patch]]
+name = "AdventMonths.List.DayPrize"
+kind = "stub"
+apply = "script"
+pattern = "48 8B FA 4C 8B D9 ?? ?? ?? ?? ?? ?? ?? 48 83 C0 08 4C 8D 90 ?? ?? ?? ?? 49 3B C2"
+rva = 0x1010581
+offset = 0x6
+expect = "48 8B 86 F8 6A 00 00"
+code = "48 B8 ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the big card at the foot
+[[VRFW.Patch]]
+name = "AdventMonths.List.Foot"
+kind = "stub"
+apply = "script"
+pattern = "E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C2 08 48 8D 8A ?? ?? ?? ?? 48 3B D1"
+rva = 0x1011D62
+offset = 0xC
+expect = "48 8B 90 F8 6A 00 00"
+code = "48 BA ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# a Sunday cell
+[[VRFW.Patch]]
+name = "AdventMonths.List.SundayCell"
+kind = "stub"
+apply = "script"
+pattern = "E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C3 08 48 8D 83 ?? ?? ?? ?? 48 3B D8"
+rva = 0x1012613
+offset = 0xC
+expect = "48 8B 98 F8 6A 00 00"
+code = "48 BB ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# a small cell
+[[VRFW.Patch]]
+name = "AdventMonths.List.SmallCell"
+kind = "stub"
+apply = "script"
+pattern = "E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C7 08 48 8D 87 ?? ?? ?? ?? 48 3B F8"
+rva = 0x1013265
+offset = 0xC
+expect = "48 8B B8 F8 6A 00 00"
+code = "48 BF ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the count of the days to claim
+[[VRFW.Patch]]
+name = "AdventMonths.List.Count"
+kind = "stub"
+apply = "script"
+pattern = "8B D6 48 8B 98 D8 0C 00 00 ?? ?? ?? ?? ?? ?? ?? 48 89 7C 24 68 48 8D 4B 50 E8 ?? ?? ?? ??"
+rva = 0x1014D83
+offset = 0x9
+expect = "48 8B B8 F8 6A 00 00"
+code = "48 BF ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the cursor on a big card
+[[VRFW.Patch]]
+name = "AdventMonths.List.BigFocus"
+kind = "stub"
+apply = "script"
+pattern = "49 8B B8 D8 0C 00 00 41 0F B6 8C 05 30 05 00 00 ?? ?? ?? ?? ?? ?? ?? 49 8B 86 30 03 00 00 49 83 C0 08 48 89 7C 24 48"
+rva = 0x1016EB2
+offset = 0x10
+expect = "4D 8B 80 F8 6A 00 00"
+code = "49 B8 ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the prize icons of the cells
+[[VRFW.Patch]]
+name = "AdventMonths.List.Icons"
+kind = "stub"
+apply = "script"
+pattern = "4C 8B F1 48 8B 05 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 89 74 24 30 B2 01 E8 ?? ?? ?? ??"
+rva = 0x1017764
+offset = 0xA
+expect = "48 8B B0 F8 6A 00 00"
+code = "48 BE ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# «receive all»
+[[VRFW.Patch]]
+name = "AdventMonths.List.ReceiveAll"
+kind = "stub"
+apply = "script"
+pattern = "8B D6 48 8B 98 D8 0C 00 00 ?? ?? ?? ?? ?? ?? ?? 4C 89 6D 87 48 8D 4B 50 E8 ?? ?? ?? ??"
+rva = 0x1017F08
+offset = 0x9
+expect = "4C 8B A8 F8 6A 00 00"
+code = "49 BD ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the press on a cell
+[[VRFW.Patch]]
+name = "AdventMonths.List.Press"
+kind = "stub"
+apply = "script"
+pattern = "4C 8B 65 D7 48 8B 05 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C6 08 48 8D 86 ?? ?? ?? ?? 48 3B F0"
+rva = 0x1018904
+offset = 0xB
+expect = "48 8B B0 F8 6A 00 00"
+code = "48 BE ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the bit of a claimed day
+[[VRFW.Patch]]
+name = "AdventMonths.List.Claim"
+kind = "stub"
+apply = "script"
+pattern = "8B F2 48 8B D9 ?? ?? ?? ?? ?? ?? ?? 49 83 C2 08 49 8D 82 ?? ?? ?? ?? 4C 3B D0"
+rva = 0x1018CF1
+offset = 0x5
+expect = "4C 8B 90 F8 6A 00 00"
+code = "49 BA ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the cursor on a cell
+[[VRFW.Patch]]
+name = "AdventMonths.List.Focus"
+kind = "stub"
+apply = "script"
+pattern = "48 8B 0D ?? ?? ?? ?? 45 0F B7 48 04 ?? ?? ?? ?? ?? ?? ?? 41 0F B6 48 06 41 8D 71 01 8D 41 01"
+rva = 0x101918A
+offset = 0xC
+expect = "4C 8B 91 F8 6A 00 00"
+code = "49 BA ?? ?? ?? ?? ?? ?? ?? ??"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# the rows of the screen: from here on the function walks the list and no longer the save (the game added the months
+# of today to its save just before). The first big card opens the first month of the calendar, which the game leaves
+# out when that month is not in its save
+[[VRFW.Patch]]
+name = "AdventMonths.List.Rows"
+kind = "stub"
+apply = "script"
+pattern = "49 8B CD E8 ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 39 7C 24 58 0F 86 ?? ?? ?? ?? 0F 1F 40 00"
+rva = 0x101A004
+offset = 0x8
+expect = "BF 01 00 00 00"
+code = "49 BD ?? ?? ?? ?? ?? ?? ?? ?? 4C 89 6D B0 48 85 DB 74 12 49 8B 46 08 49 3B 46 10 75 08 48 89 18 49 83 46 10 08 BF 01 00 00 00"
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# ---- the end of the list: 7 months of 0x50 bytes in the game, 48 here (MONTHS in Lib/advent_list.lua)
+
+# the same functions, the end of the list
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.DayPrize"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 48 83 C0 08 4C 8D 90 ?? ?? ?? ?? 49 3B C2 74 1E 66 90"
+rva = 0x1010587
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Foot"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 48 83 C2 08 48 8D 8A ?? ?? ?? ?? 48 3B D1 74 24 44 38 72 4F"
+rva = 0x1011D6E
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.SundayCell"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 48 83 C3 08 48 8D 83 ?? ?? ?? ?? 48 3B D8 74 1B 40 38 73 4F"
+rva = 0x101261F
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.SmallCell"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 48 83 C7 08 48 8D 87 ?? ?? ?? ?? 48 3B F8 74 27 8B 4C 24 34"
+rva = 0x1013271
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.BigFocus"
+apply = "script"
+pattern = "48 89 7C 24 48 48 8D 14 49 49 8D 88 ?? ?? ?? ?? 48 8D 1C 90 4C 3B C1 74 28"
+rva = 0x1016ED4
+offset = 0xC
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Icons"
+apply = "script"
+pattern = "0F 84 ?? ?? ?? ?? 48 8D 46 08 48 8D 88 ?? ?? ?? ?? 48 3B C1 0F 84 ?? ?? ?? ?? 80 78 4F 00"
+rva = 0x1017878
+offset = 0xD
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.IconsBig"
+apply = "script"
+pattern = "0F 84 ?? ?? ?? ?? 48 8D 4E 08 48 8D 81 ?? ?? ?? ?? 48 3B C8 74 1C 80 79 4F 00"
+rva = 0x1017B20
+offset = 0xD
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Press"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 48 83 C6 08 48 8D 86 ?? ?? ?? ?? 48 3B F0 74 1B 44 38 7E 4F"
+rva = 0x101890F
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Claim"
+apply = "script"
+pattern = "?? ?? ?? ?? ?? ?? ?? 49 83 C2 08 49 8D 82 ?? ?? ?? ?? 4C 3B D0 74 20 0F 1F 00"
+rva = 0x1018CF6
+offset = 0xE
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Focus"
+apply = "script"
+pattern = "66 41 0F 46 F1 49 83 C2 08 49 8D 82 ?? ?? ?? ?? 4C 3B D0 74 1E 90"
+rva = 0x10191BA
+offset = 0xC
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Bound.Cards"
+apply = "script"
+pattern = "44 0F B7 52 0C 49 8D 4D 08 4C 8D 81 ?? ?? ?? ?? 49 3B C8 74 6A 48 83 C1 4C"
+rva = 0x101A053
+offset = 0xC
+expect = "30 02 00 00"
+bytes = "00 0F 00 00"
+
+# ---- the loops that count the months
+
+# the three loops over the months
+[[VRFW.Patch]]
+name = "AdventMonths.Months.Rows"
+apply = "script"
+pattern = "FE C0 88 44 24 49 3C ?? 0F 82 ?? ?? ?? ?? EB 05 44 8B 6C 24 44"
+rva = 0x101B4EE
+offset = 0x7
+expect = "07"
+bytes = "30"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Months.ReceiveAll"
+apply = "script"
+pattern = "FE C0 88 45 6F 3C ?? 0F 82 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9"
+rva = 0x1018314
+offset = 0x6
+expect = "07"
+bytes = "30"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Months.Count"
+apply = "script"
+pattern = "4C 8D 05 ?? ?? ?? ?? 41 FE C6 41 80 FE ?? 0F 82 ?? ?? ?? ?? 48 8B 5C 24 60 41 0F B6 C5"
+rva = 0x1014EE2
+offset = 0xD
+expect = "07"
+bytes = "30"
+
+# ---- the kind of a day is kept under month * 100 + day, the same for two Novembers: the year goes into bits 11 to 15
+# (year mod 32) of that 16-bit key, where it is kept and where it is asked
+
+# r8w the year, ecx the month
+[[VRFW.Patch]]
+name = "AdventMonths.Key.DayPrize"
+kind = "stub"
+apply = "script"
+pattern = "44 0F B6 54 24 50 41 0F B6 C9 ?? ?? ?? ?? ?? ?? ?? ?? 45 0F B7 C8 49 B8 25 23 22 84 E4 9C F2 CB 41 0F B6 C9"
+rva = 0x10105BE
+offset = 0xA
+expect = "44 6B C1 64 66 45 03 C2"
+code = "41 C1 E0 0B 6B C9 64 41 01 C8 66 45 01 D0"
+
+# the row of the cell; a month lower than the row's is of the next year
+[[VRFW.Patch]]
+name = "AdventMonths.Key.SundayCell"
+kind = "stub"
+apply = "script"
+pattern = "4D 8B 8F 88 03 00 00 41 0F B6 C6 ?? ?? ?? ?? ?? ?? ?? 0F B7 D0 0F B6 C2 8B CA"
+rva = 0x1012790
+offset = 0xB
+expect = "6B C0 64 66 41 03 C2"
+code = "42 0F B6 8C 2D F0 04 00 00 48 8D 0C 49 49 8B 97 30 03 00 00 48 8D 0C 8A 0F B7 51 04 3A 41 06 83 D2 00 C1 E2 0B 6B C0 64 01 D0 66 44 01 D0"
+
+# cx the year
+[[VRFW.Patch]]
+name = "AdventMonths.Key.SmallCell"
+kind = "stub"
+apply = "script"
+pattern = "0F B6 C0 49 B8 B3 01 00 00 00 01 00 00 ?? ?? ?? ?? ?? 66 89 4C 24 30 66 41 03 C1 4C 8B 8F A0 03 00 00"
+rva = 0x1012E12
+offset = 0xD
+expect = "6B C0 64 33 ED"
+code = "6B C0 64 89 CD C1 E5 0B 01 E8 31 ED"
+
+# r12 + r15 * 4 the row
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowDays"
+kind = "stub"
+apply = "script"
+pattern = "0F 47 C3 0F B6 C0 ?? ?? ?? ?? ?? ?? ?? 66 03 D0 0F B7 CA 0F B6 C1"
+rva = 0x1013B4D
+offset = 0x6
+expect = "6B D0 64 41 0F B6 C3"
+code = "43 0F B7 4C BC 04 43 3A 44 BC 06 83 D1 00 C1 E1 0B 6B D0 64 01 CA 41 0F B6 C3"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowLastDay"
+kind = "stub"
+apply = "script"
+pattern = "41 0F 47 C5 0F B6 C0 ?? ?? ?? ?? ?? ?? ?? 66 03 D0 44 0F B7 C2 48 BA 25 23 22 84 E4 9C F2 CB"
+rva = 0x101406F
+offset = 0x7
+expect = "6B D0 64 41 0F B6 C1"
+code = "43 0F B7 4C BC 04 43 3A 44 BC 06 83 D1 00 C1 E1 0B 6B D0 64 01 CA 41 0F B6 C1"
+
+# rsi the month of the list
+[[VRFW.Patch]]
+name = "AdventMonths.Key.ReceiveAll"
+kind = "stub"
+apply = "script"
+pattern = "45 85 DD 0F 85 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 66 03 D0 0F B7 CA 0F B6 D1"
+rva = 0x10180DF
+offset = 0x9
+expect = "6B D2 64 41 0F B6 C6"
+code = "0F B7 4E 4C C1 E1 0B 6B D2 64 01 CA 41 0F B6 C6"
+
+# di the year
+[[VRFW.Patch]]
+name = "AdventMonths.Key.Press"
+kind = "stub"
+apply = "script"
+pattern = "49 B8 25 23 22 84 E4 9C F2 CB 41 0F B6 C5 ?? ?? ?? ?? ?? ?? ?? ?? ?? 66 03 D0 0F B7 CA 0F B6 C1"
+rva = 0x101894B
+offset = 0xE
+expect = "6B D0 64 41 0F B6 44 24 02"
+code = "0F B7 CF C1 E1 0B 6B D0 64 01 CA 41 0F B6 44 24 02"
+
+# r11 the month of the list
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowsDay"
+kind = "stub"
+apply = "script"
+pattern = "40 84 FF 0F 85 ?? ?? ?? ?? 4C 8D AE 78 03 00 00 41 0F B6 43 4E ?? ?? ?? ?? ?? ?? ?? 66 03 D0 44 0F B7 FA 41 0F B6 D7 48 B8 25 23 22 84 E4 9C F2 CB 48 33 D0"
+rva = 0x101A34B
+offset = 0x15
+expect = "6B D0 64 41 0F B6 C2"
+code = "41 0F B7 4B 4C C1 E1 0B 6B D0 64 01 CA 41 0F B6 C2"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowsSunday"
+kind = "stub"
+apply = "script"
+pattern = "41 3A FF 0F 85 ?? ?? ?? ?? 4C 8D AE 78 03 00 00 41 0F B6 43 4E ?? ?? ?? ?? ?? ?? ?? 66 03 D0 44 0F B7 FA 41 0F B6 D7 48 B8 25 23 22 84 E4 9C F2 CB 48 33 D0"
+rva = 0x101A65B
+offset = 0x15
+expect = "6B D0 64 41 0F B6 C2"
+code = "41 0F B7 4B 4C C1 E1 0B 6B D0 64 01 CA 41 0F B6 C2"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowsPrize"
+kind = "stub"
+apply = "script"
+pattern = "4C 8B 5C 24 50 41 0F B6 4B 4E ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 66 45 03 C2 45 0F B7 F8 41 0F B6 D7"
+rva = 0x101A991
+offset = 0xA
+expect = "44 6B C1 64 44 0F B6 95 C0 00 00 00"
+code = "41 0F B7 53 4C C1 E2 0B 44 6B C1 64 41 01 D0 44 0F B6 95 C0 00 00 00"
+
+# r15 the row
+[[VRFW.Patch]]
+name = "AdventMonths.Key.RowsBigCard"
+kind = "stub"
+apply = "script"
+pattern = "88 85 D8 00 00 00 41 0F B6 47 06 ?? ?? ?? ?? ?? ?? ?? 66 03 D0 44 0F B7 C2 41 8B C8"
+rva = 0x101B2D6
+offset = 0xB
+expect = "6B D0 64 40 0F B6 C7"
+code = "41 0F B7 4F 04 C1 E1 0B 6B D0 64 01 CA 40 0F B6 C7"
+
+# ---- a big card is found by month and day: by year, month and day
+
+# r13 the row, rax the card
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.Foot"
+kind = "stub"
+apply = "script"
+pattern = "0F 84 ?? ?? ?? ?? 41 0F B6 4D 06 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 0F B6 4D 09 66 3B 48 10 0F 85 ?? ?? ?? ??"
+rva = 0x1011E67
+offset = 0xB
+expect = "66 3B 48 0E 0F 85 ?? ?? ?? ??"
+code = "66 3B 48 0E 0F 85 ?? ?? ?? ?? 41 0F B7 4D 04 66 3B 48 0C 0F 85 ?? ?? ?? ??"
+refs = [{ at = 6, branch = 0xF }, { at = 21, branch = 0xF }]
+
+# r11 the month of the list, r14 the card
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.Rows"
+kind = "stub"
+apply = "script"
+pattern = "0F 84 ?? ?? ?? ?? 41 0F B6 43 4E ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 0F B6 C2 66 41 3B 46 10 0F 85 ?? ?? ?? ??"
+rva = 0x101AE25
+offset = 0xB
+expect = "66 41 3B 46 0E 0F 85 ?? ?? ?? ??"
+code = "66 41 3B 46 0E 0F 85 ?? ?? ?? ?? 41 0F B7 43 4C 66 41 3B 46 0C 0F 85 ?? ?? ?? ??"
+refs = [{ at = 7, branch = 0x10 }, { at = 23, branch = 0x10 }]
+
+# the month argument of the two lookups below carries the year too: year * 16 + month
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.PressMonth"
+kind = "stub"
+apply = "script"
+pattern = "84 C0 0F 84 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 44 0F B6 44 9F 09 49 8B CE E8 ?? ?? ?? ??"
+rva = 0x101866C
+offset = 0x8
+expect = "0F B6 54 9F 06 45 33 C9"
+code = "0F B7 54 9F 04 C1 E2 04 44 0F B6 4C 9F 06 44 09 CA 45 31 C9"
+
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.ReceiveAllMonth"
+kind = "stub"
+apply = "script"
+pattern = "4C 8B 6D 87 45 0F B6 C6 ?? ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 B9 B3 01 00 00 00 01 00 00 49 BA 25 23 22 84 E4 9C F2 CB"
+rva = 0x1018173
+offset = 0x8
+expect = "43 0F B6 54 2C 56"
+code = "43 0F B7 54 2C 54 C1 E2 04 43 0F B6 44 2C 56 09 C2"
+
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.FocusMonth"
+kind = "stub"
+apply = "script"
+pattern = "0F B6 43 09 48 8D 54 24 30 ?? ?? ?? ?? ?? 4C 8B C7 49 8B CE 88 44 24 20"
+rva = 0x10170D8
+offset = 0x9
+expect = "44 0F B6 4B 06"
+code = "44 0F B7 4B 04 41 C1 E1 04 44 0F B6 53 06 45 09 D1"
+
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.Prizes"
+kind = "stub"
+apply = "script"
+pattern = "48 85 C0 0F 84 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 0F B6 C8 66 3B 48 10 0F 85 ?? ?? ?? ??"
+rva = 0x1015024
+offset = 0x9
+expect = "66 3B 50 0E 0F 85 ?? ?? ?? ??"
+code = "0F B7 48 0C C1 E1 04 66 0B 48 0E 66 39 CA 0F 85 ?? ?? ?? ??"
+refs = [{ at = 16, branch = 0xD }]
+
+[[VRFW.Patch]]
+name = "AdventMonths.CardYear.Info"
+kind = "stub"
+apply = "script"
+pattern = "48 85 C0 0F 84 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 66 44 3B 78 10 0F 85 ?? ?? ?? ?? 8B 50 28"
+rva = 0x1015346
+offset = 0x9
+expect = "66 44 3B 60 0E 0F 85 ?? ?? ?? ??"
+code = "0F B7 48 0C C1 E1 04 66 0B 48 0E 66 41 39 CC 0F 85 ?? ?? ?? ??"
+refs = [{ at = 17, branch = 0xE }]
+
+# ---- the rest
+
+# the count of the days to claim is one byte: it stops at 255 (Scripts/advent_months.lua counts again before each
+# press)
+[[VRFW.Patch]]
+name = "AdventMonths.CountCap"
+kind = "stub"
+apply = "script"
+pattern = "80 E1 1F 44 0F B6 C9 ?? ?? ?? ?? ?? ?? ?? 47 8B 04 87 45 0F A3 C8 41 0F B6 CD"
+rva = 0x1014EB7
+offset = 0x7
+expect = "41 8D 4D 01 0F B6 D1"
+code = "41 8D 4D 01 81 F9 FF 00 00 00 76 05 B9 FF 00 00 00 0F B6 D1"
+
+# the background is moved by the days between the first big card and the first month shown: none, the list starts at
+# that card
+[[VRFW.Patch]]
+name = "AdventMonths.NoShift"
+apply = "script"
+pattern = "0F 5B C0 F3 41 0F 59 C2 ?? ?? ?? ?? ?? ?? ?? ?? EB 70 41 2A D1 0F B6 C2"
+rva = 0x1019F8A
+offset = 0x8
+expect = "F3 0F 11 86 54 05 00 00"
+bytes = "0F 1F 84 00 00 00 00 00"
+
+# ---- a prize over the limit of its item
+
+# a prize over the item's limit was left out and its day claimed all the same: the game still says it, and the item
+# goes on to the bag, where VRFW keeps what does not fit (docs/framework/overflow.md)
+[[VRFW.Patch]]
+name = "AdventMonths.Full.ReceiveAll"
+apply = "script"
+pattern = "48 8B 89 D8 69 00 00 E8 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 45 33 C9 48 8D 4D 07 45 8B C7"
+rva = 0x10182B0
+offset = 0xC
+expect = "84 C0 0F 84 B1 00 00 00"
+bytes = "84 C0 75 04 C6 45 77 01"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Full.Press"
+kind = "stub"
+apply = "script"
+pattern = "44 88 7C 24 20 E8 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 8D 4D 77 45 8B C5 41 8B D4"
+rva = 0x1018ACD
+offset = 0xA
+expect = "84 C0 74 14 45 33 C9"
+code = "84 C0 75 08 41 C6 86 7C 05 00 00 01 45 31 C9"
+
+[[VRFW.Patch]]
+name = "AdventMonths.Full.BigCard"
+kind = "stub"
+apply = "script"
+pattern = "48 8B 89 D8 69 00 00 E8 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 8D 4C 24 40 8B 16 45 33 C9"
+rva = 0x10151FD
+offset = 0xC
+expect = "84 C0 74 15 44 8B 46 04"
+code = "84 C0 75 08 41 C6 85 7C 05 00 00 01 44 8B 46 04"

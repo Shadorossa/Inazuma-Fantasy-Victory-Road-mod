@@ -118,6 +118,8 @@ do
     return true
   end
 
+  local follow_net                                        -- (): the waiting net goes on every frame; defined below
+
   local function resume()
     if net_co == nil then
       return
@@ -141,24 +143,53 @@ do
         net_co = nil
       else
         resume()                                          -- at once: no frame of the field when no save job runs
+        follow_net()
+      end
+    end
+  end
+
+  -- Runs `after(name)` after this script's global `name`; answers whether the script has that function. VRFW.host.wrap
+  -- and not VRFW.host.on: the scripts the empty field opens (activity_telop_menu, map_menu) have no [[host]] record, and
+  -- a handler on a script without a host never runs.
+  local function run_after(name, after)
+    return VRFW.host.wrap(name, function(previous)
+      return function(...)
+        local results = table.pack(previous(...))
+        after(name)
+        return table.unpack(results, 1, results.n)
+      end
+    end, { stem = stem, id = "VRFW.friendly_way_back." .. name })
+  end
+
+  -- The first check of a script with no OnInit, and the next steps of a net that waits for the save job.
+  local step_wrapped = false
+  local function first_or_resume(name)
+    if not checked then
+      check("first " .. name)
+    end
+    resume()
+  end
+
+  -- A net that waits for the save job goes on every frame: the field HUD's Step comes from a patch file that runs after
+  -- this one, so it is wrapped here, once the net waits.
+  follow_net = function()
+    if net_co ~= nil and not step_wrapped then
+      step_wrapped = run_after("Step", first_or_resume)
+      if not step_wrapped then
+        log("menus net: no Step in this script: it goes on at the script's next layer call")
       end
     end
   end
 
   if stem ~= "?" then
-    VRFW.host.on(stem, "OnInit", {hosted_only = true, id = "VRFW.friendly_way_back", phase = "after", fn = function()
-      check("OnInit")
-    end})
     for _, name in ipairs({ "Step", "OnSetupLayer", "OnOpenLayer" }) do
-      if type(rawget(_ENV, name)) == "function" then
-        has_step = true
-        VRFW.host.on(stem, name, {hosted_only = true, id = "VRFW.friendly_way_back." .. name, phase = "after", fn = function()
-          if not checked then
-            check("first " .. name)
-          end
-          resume()
-        end})
-      end
+      has_step = has_step or type(rawget(_ENV, name)) == "function"
+    end
+    local has_init = run_after("OnInit", function() check("OnInit") end)
+    if not has_init then
+      step_wrapped = run_after("Step", first_or_resume)
+      run_after("OnSetupLayer", first_or_resume)
+      run_after("OnOpenLayer", first_or_resume)
     end
   end
 end

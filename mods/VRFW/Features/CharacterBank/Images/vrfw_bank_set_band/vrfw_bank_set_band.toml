@@ -11,21 +11,18 @@ sprites = ["vrfw_bank_set_band"]
 # A dark see-through rounded band, twice the size the label quad draws it (124 x 30).
 [[add.embed]]
 type = "VRFW.Image"
+atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
+
+VRFW.ImageRecipe = [
+  { id = "vrfw_bank_set_band", canvas = [248, 60], ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [10, 12, 20] },
+    { op = "round_corners", radius = 8 },
+    { op = "alpha_scale", mul = 165, div = 255 },
+  ] },
+]
 
 [[add.embed.VRFW.ImageTexture]]
-atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
 id = "vrfw_bank_set_band"
 size = [248, 60]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
-id = "vrfw_bank_set_band"
-texture = "vrfw_bank_set_band"
-x = 0
-y = 0
-recipe = "vrfw_bank_set_band"
-
-[[add.embed.VRFW.ImageRecipe]]
-id = "vrfw_bank_set_band"
-canvas = [248, 60]
-ops = [{ op = "opaque" }, { op = "fill", rgb = [10, 12, 20] }, { op = "round_corners", radius = 8 }, { op = "alpha_scale", mul = 165, div = 255 }]
+sprites = [{ id = "vrfw_bank_set_band", recipe = "vrfw_bank_set_band" }]

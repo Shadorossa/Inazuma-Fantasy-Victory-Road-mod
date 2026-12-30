@@ -70,31 +70,20 @@ text = {
 
 [[add.embed]]
 type = "VRFW.Image"
+atlas = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
 
-[[add.embed.VRFW.ImageRecipe]]
-id = "challenge_bar"
-game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
-texture = "list_base_l01"
-ops = [
+VRFW.ImageRecipe = [
+  { id = "challenge_bar", game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx", texture = "list_base_l01", ops = [
     { op = "hue", turns = 0.373 },
     { op = "saturate", factor = 1.1 },
     { op = "dim", opacity = 0.05 },
+  ] },
+  { id = "challenge_icon", game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx", sprite = "icon_list_l05", ops = [
+    { op = "hue", turns = 0.667 },
+  ] },
 ]
 
-[[add.embed.VRFW.ImageRecipe]]
-id = "challenge_icon"
-game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
-sprite = "icon_list_l05"
-ops = [{ op = "hue", turns = 0.667 }]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
-id = "victoryroaddeluxe_challenge_bar"
-recipe = "challenge_bar"
-size = [1024, 124]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
-id = "victoryroaddeluxe_challenge_icon"
-recipe = "challenge_icon"
-size = [320, 216]
+VRFW.ImageSprite = [
+  { id = "victoryroaddeluxe_challenge_bar", recipe = "challenge_bar", size = [1024, 124] },
+  { id = "victoryroaddeluxe_challenge_icon", recipe = "challenge_icon", size = [320, 216] },
+]

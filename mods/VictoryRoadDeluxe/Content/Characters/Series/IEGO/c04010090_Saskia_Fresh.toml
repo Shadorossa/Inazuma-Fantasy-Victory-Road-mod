@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Saskia_Fresh"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#908A2A", face = "#FFE1B1", iris = "#CE4628", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#908A2A", face = "#FFE1B1", iris = "#CE4628" }
 stats = { kick = 205, control = 252, technique = 265, pressure = 192, physical = 171, intelligence = 223, agility = 162, stamina = 176 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 2,
-  "VR.Technique.Hoopsie_Daisy" = 15,
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Sidewinder" = 41,
-}
 spirit = { "VR.Keshin.Amaterasu" = 1 }
 
-[edit.passive]
-name = {
-  en = "Lightning Steal",
-  es = "Robo relámpago",
-  fr = "Vol éclair",
-  de = "Blitzraub",
-  it = "Furto lampo",
-  pt = "Roubo relâmpago",
-  ja = "稲妻の奪取",
-  zh_hans = "闪电抢断",
-  zh_hant = "閃電搶斷",
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 2
+"VR.Technique.Hoopsie_Daisy" = 15
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Sidewinder" = 41
+
+[passive]
+name = "Lightning_Steal"
 effects = { tension = "+1", on = "VR.Event.Duel_Won" }

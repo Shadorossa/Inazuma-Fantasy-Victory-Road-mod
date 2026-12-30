@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jordan_Greenway@IE3"
 tags = ["trickster", "veteran"]
-
-[edit.base]
-birthday = { month = 9, day = 26 }
-
-[edit.model]
-colours = { hair = "#ACB660", face = "#FABC71", iris = "#D49158", skin = "#FABC71" }
-
-[edit.param]
+colours = { hair = "#ACB660", face = "#FABC71", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 294, control = 246, technique = 251, pressure = 189, physical = 185, intelligence = 234, agility = 161, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = { level = 1, grade = 1 },
-  "VR.Technique.Warp_Drive" = 5,
-  "VR.Technique.Astro_Gate" = 20,
-  "VR.Technique.Lightning_Bolt" = 38,
-}
+[base]
+birthday = { month = 9, day = 26 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Astro_Break" = { level = 1, grade = 1 }
+"VR.Technique.Warp_Drive" = 5
+"VR.Technique.Astro_Gate" = 20
+"VR.Technique.Lightning_Bolt" = 38
+
+[passive]
 name = {
   en = "Astral Gate",
   es = "Puerta astral",

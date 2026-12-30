@@ -2,12 +2,13 @@ type = "VRFW.Game.Code"
 
 # Level-use items (docs/framework/item-level-use.md).
 
-# (item id) -> the levels one unit of the item gives; 0 = a retail item.
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_LEVEL_USE"
-handler = "VRFW.item_level_uses.levels"
+[commands]
+prefix = "CMND_VRFW_ITEM_LEVEL_"
+handlers = "VRFW.item_level_uses"
+list = [
+  # (item id) -> the levels one unit of the item gives; 0 = a retail item.
+  { name = "USE", handler = "levels" },
 
-# (k) -> the k-th level-use item (from 1, fewest levels per unit first) and the levels one unit gives; nothing past the last.
-[[VRFW.Command]]
-name = "CMND_VRFW_ITEM_LEVEL_USE_AT"
-handler = "VRFW.item_level_uses.at"
+  # (k) -> the k-th level-use item (from 1, fewest levels per unit first) and the levels one unit gives; nothing past the last.
+  { name = "USE_AT", handler = "at" },
+]

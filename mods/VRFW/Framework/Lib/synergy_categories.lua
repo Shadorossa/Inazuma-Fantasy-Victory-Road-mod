@@ -65,7 +65,7 @@ local function read_category(mod, file, c, i)
   end
   local tab_icon_off = c.tab_icon_off or (c.tab_icon and c.tab_icon .. TAB_ICON_OFF_SUFFIX)
   return { key = full_key(mod, c.id), mod = tostring(mod), order = tonumber(c.order) or 0, name = hash(c.name),
-    description = c.description and hash(c.description) or 0, r = r, g = g, b = b, sheet = hash(c.sheet),
+    description = c.description and hash(c.description) or 0, r = r, g = g, b = b, sheet = hash(c.sheet), sheet_path = c.sheet,
     plate = hash(c.plate), plate_active = hash(c.plate_active or c.plate), plate_off = hash(c.plate_off or c.plate),
     tab_icon = c.tab_icon and hash(c.tab_icon) or 0, tab_icon_off = tab_icon_off and hash(tab_icon_off) or 0,
     synergies = synergies, where = where }
@@ -135,7 +135,7 @@ local function read()
   return CATS
 end
 
---- Internal: Every category in bar order: { key, mod, index, order, name, description (text ids), r, g, b, sheet, plate, plate_active, plate_off, tab_icon, tab_icon_off (sprite ids, 0 for no tab icon), count }.
+--- Internal: Every category in bar order: { key, mod, index, order, name, description (text ids), r, g, b, sheet (its id), sheet_path, plate, plate_active, plate_off, tab_icon, tab_icon_off (sprite ids, 0 for no tab icon), count }.
 function M.list()
   return read()
 end

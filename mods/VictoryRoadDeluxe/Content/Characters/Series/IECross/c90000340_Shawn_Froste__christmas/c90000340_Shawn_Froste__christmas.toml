@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "CrossSeries"
 
 # Inazuma Eleven Cross card 1176 «吹雪 士郎 / 雪原のプリンス（クリスマス）» (event «ダブルサンタの挑戦状»): his Cross
 # Christmas head c90000340 (Santa hat) in the Christmas 2026 kit (Items/Kits/IECross/Christmas_2026); his voice is his
@@ -15,6 +14,8 @@ series = "VictoryRoadDeluxe.Series.IECross"
 team = "cross_belong_team"
 team_2 = "VR.BelongTeam.Alpine"
 team_3 = "the_template_s_team_2"
+in_ie2 = 0
+in_ie3 = 0
 
 [add.model]
 id = "c90000340_model"
@@ -36,13 +37,7 @@ moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
 
 # His template's moves with the Christmas versions of the Cross card.
 [add.skills]
-techniques = {
-  "VR.Technique.Land_Of_Ice" = 1,
-  "VictoryRoadDeluxe.Technique.Eternal_Blizzard_Christmas" = 1,
-  "VR.Technique.Legendary_Wolf" = 1,
-  "VictoryRoadDeluxe.Technique.White_Double_Impact_Christmas" = 30,
-  "VR.Technique.Snow_Angel" = 38,
-}
+techniques = { "VictoryRoadDeluxe.Technique.Eternal_Blizzard_Christmas" = { level = 1, grade = 1 }, "VR.Technique.Land_Of_Ice" = 15, "VR.Technique.Snow_Angel" = 52, "VictoryRoadDeluxe.Technique.White_Double_Impact_Christmas" = 70 }
 
 # His own Cross Christmas gacha intro (Characters/Celebrations/Christmas_Frost).
 [add.motion]
@@ -60,7 +55,6 @@ tags = ["brain", "captain"]
 stats = { kick = 315, control = 242, technique = 267, pressure = 239, physical = 153, intelligence = 252, agility = 161, stamina = 184 }
 rank = 0
 
-# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
 name = {
   en = "Snowfield Prince",

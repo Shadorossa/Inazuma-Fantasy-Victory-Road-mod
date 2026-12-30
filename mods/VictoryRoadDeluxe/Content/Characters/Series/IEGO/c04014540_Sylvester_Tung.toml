@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sylvester_Tung"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#4B3E5D", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#4B3E5D", face = "#F0CFB0", iris = "#000000" }
 stats = { kick = 204, control = 220, technique = 181, pressure = 207, physical = 227, intelligence = 216, agility = 248, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crocodile_Crush" = 11,
-  "VR.Technique.Power_Spike" = 19,
-  "VR.Technique.Capoeira_Grab" = 25,
-  "VR.Technique.Wild_Dunk" = 42,
-}
+[techniques]
+"VR.Technique.Crocodile_Crush" = 11
+"VR.Technique.Power_Spike" = 19
+"VR.Technique.Capoeira_Grab" = 25
+"VR.Technique.Wild_Dunk" = 42
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

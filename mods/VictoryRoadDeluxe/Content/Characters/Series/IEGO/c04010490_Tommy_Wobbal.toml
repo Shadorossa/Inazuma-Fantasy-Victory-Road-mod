@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tommy_Wobbal"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#413730", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#413730", face = "#BA8D6C", iris = "#000000" }
 stats = { kick = 128, control = 200, technique = 248, pressure = 146, physical = 304, intelligence = 142, agility = 189, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flower_Power" = 22,
-  "VR.Technique.Anchors_Aweigh" = 30,
-  "VR.Technique.Dust_Devil" = 38,
-  "VR.Technique.Claw_De_Force" = 55,
-}
+[techniques]
+"VR.Technique.Flower_Power" = 22
+"VR.Technique.Anchors_Aweigh" = 30
+"VR.Technique.Dust_Devil" = 38
+"VR.Technique.Claw_De_Force" = 55
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

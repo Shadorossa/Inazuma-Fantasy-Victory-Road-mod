@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Samguk_Han"
 tags = ["captain", "wall"]
-
-[edit.model]
-colours = { hair = "#43332A", face = "#F1B67C", iris = "#BF7D66", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#43332A", face = "#F1B67C", iris = "#000000", zones = { hair = "c04000010_hair.png" } }
 stats = { kick = 149, control = 228, technique = 185, pressure = 221, physical = 184, intelligence = 221, agility = 255, stamina = 194 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 1,
-  "VR.Technique.Nitro_Slap" = 10,
-  "VR.Technique.Fingers_Of_Gaia" = 21,
-  "VR.Technique.Capable_Hands" = 42,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 1
+"VR.Technique.Nitro_Slap" = 10
+"VR.Technique.Fingers_Of_Gaia" = 21
+"VR.Technique.Capable_Hands" = 42
 
-[edit.passive]
-name = {
-  en = "Calm Relay",
-  es = "Relevo sereno",
-  fr = "Relais serein",
-  de = "Ruhiger Wechsel",
-  it = "Staffetta serena",
-  pt = "Revezamento sereno",
-  ja = "落ち着いた中継",
-  zh_hans = "沉着接力",
-  zh_hant = "沉著接力",
-}
+[passive]
+name = "Calm_Relay"
 effects = { recast_time = "-3%", to = "team" }

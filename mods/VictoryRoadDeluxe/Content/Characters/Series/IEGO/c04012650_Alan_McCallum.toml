@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alan_Mccallum"
 tags = ["speedster", "striker"]
-
-[edit.model]
-colours = { hair = "#E5DFFC", face = "#F1B67B", iris = "#847D43", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#E5DFFC", face = "#F1B67B", iris = "#847D43" }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 244, technique = 251, pressure = 227, physical = 198, intelligence = 213, agility = 169, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 14,
-  "VR.Technique.Seal_Matrix" = 27,
-  "VR.Technique.Dragon_Crash" = 36,
-  "VR.Technique.Odin_Sword" = 45,
-}
+[techniques]
+"VR.Technique.Dragster" = 14
+"VR.Technique.Seal_Matrix" = 27
+"VR.Technique.Dragon_Crash" = 36
+"VR.Technique.Odin_Sword" = 45
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

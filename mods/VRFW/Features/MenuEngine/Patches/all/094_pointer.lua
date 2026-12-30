@@ -3,13 +3,16 @@
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local P = {zones = {}, shift = 0, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false,
+    taken = false, up_at = nil, RELEASE_MS = 150}
+  local MOVED, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
   local LEFT, CLICK = 749879980, 1651523701
   local W_UP, W_DOWN = 2649361876, 1098743808
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- the game keeps one menu controller on at a time: a pointer command is asked on each
+  local POINTER_CTRLS = {CTRLS[1], CTRLS[2], 3526778166}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
@@ -30,10 +33,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function In(cmd, ctrl)
     local news = VRFW.input_news
     if news ~= nil then
-      return news.down(cmd, ctrl or CTRL) == true
+      return news.down(cmd, ctrl or POINTER_CTRLS) == true
     end
-    local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
-    return ok and r == true
+    for _, c in ipairs(ctrl and {ctrl} or POINTER_CTRLS) do
+      if Ask(CHECK, c, cmd) == true then return true end
+    end
+    return false
   end
   local function Edge(cmd, ctrl)
     local key = ctrl and (tostring(ctrl) .. ":" .. tostring(cmd)) or cmd
@@ -42,31 +47,51 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.prev[key] = now
     return now and not was
   end
+  -- True while a left press the pointer answered (a zone's click) is down, and for RELEASE_MS after its release: the game
+  -- reports Accept (OnEnter / OnDecideFocus) again when the button goes up, and that one belongs to the same click.
+  local function Taken()
+    if not P.taken then return false end
+    if In(LEFT) then
+      P.up_at = nil
+      return true
+    end
+    local now = tonumber(Ask(VRFW.commands.VRFW_CLOCK_MS)) or 0
+    P.up_at = P.up_at or now
+    if now - P.up_at > P.RELEASE_MS then
+      P.taken, P.up_at = false, nil
+    end
+    return P.taken
+  end
   --- Starts a new list of pointer zones for this frame.
   function P.begin()
-    P.zones = {}
+    P.zones, P.shift = {}, 0
+  end
+  --- The zones added after it, until the next P.begin, sit on layers of this anchor and rate (VRFW.screen_space.shift);
+  --- without it they sit on centred layers.
+  function P.anchor(anchor, rate)
+    P.shift = VRFW.screen_space.shift(anchor, rate)
   end
   --- Adds a zone by top-left corner and size; `id` is what P.at answers, `edge` as in P.poll.
   function P.rect(x, y, w, h, id, edge)
+    x = x + P.shift
     P.zones[#P.zones + 1] = {x, y, x + w, y + h, id = id, edge = edge}
   end
   --- Adds a zone by centre and half sizes; `id` and `edge` as in P.rect.
   function P.box(cx, cy, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {cx - hw, cy - hh, cx + hw, cy + hh, id = id, edge = edge}
+    P.rect(cx - hw, cy - hh, 2 * hw, 2 * hh, id, edge)
   end
   --- Adds a zone that follows instance idx of a layer, with half sizes hw and hh.
   function P.inst(layer, idx, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
+    P.zones[#P.zones + 1] = {layer = layer, idx = idx, shift = P.shift, hw = hw, hh = hh, id = id, edge = edge}
   end
   --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
   function P.point(cx, cy, r, id, edge)
+    cx = cx + P.shift
     P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
   end
-  --- The pointer position: x, y, or nil when it is not available.
+  --- The pointer position in the design px of centred layers: x, y, or nil when it is not available.
   function P.position()
-    local x, y = M(POS)
-    if type(x) == "number" and type(y) == "number" then return x, y end
-    return nil
+    return VRFW.screen_space.pointer()
   end
   -- The point zone nearest to (x, y) within its radius, or nil.
   local function NearestPoint(x, y)
@@ -90,7 +115,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       local z = P.zones[i]
       if z.layer ~= nil then
         local gx, gy = M(GPOS, z.layer, z.idx)
-        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
+        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx - z.shift) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
       elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
@@ -110,9 +135,10 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
-  --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
+  --- True when this press belongs to the pointer: a left click (its release too, when it hit a zone), or a click over a
+  --- zone while the pointer is on.
   function P.owns()
-    return In(LEFT) or (P.on and In(CLICK) and P.at() ~= nil)
+    return In(LEFT) or Taken() or (P.on and In(CLICK) and P.at() ~= nil)
   end
   --- Clears the hovered zone.
   function P.forget()
@@ -137,6 +163,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.stick.moving = false
     end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
+    P.taken, P.up_at = In(LEFT), nil      -- a button still down from the screen before: its release is no Accept here
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
@@ -233,6 +260,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.on = false
     end
     local left, click = Edge(LEFT), Edge(CLICK)
+    local taken = Taken()                 -- read every news frame, so the release is timed from the frame it came
     if left then
       P.on, ev.left = true, true
     end
@@ -244,12 +272,13 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.hover = id
     end
     if left then
+      P.taken, P.up_at = z ~= nil, nil
       if z ~= nil then
         ev.click = id
       else
         ev.miss = true                 -- a mouse click on empty space: nothing
       end
-    elseif click and P.on then
+    elseif click and P.on and not taken then
       if z ~= nil then
         ev.click = id
       else

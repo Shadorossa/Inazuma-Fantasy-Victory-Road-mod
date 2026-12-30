@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nero_Night"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#90234C", face = "#BB8652", iris = "", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "", face = "#BB8652", iris = "#F63236" }
 stats = { kick = 220, control = 198, technique = 223, pressure = 274, physical = 220, intelligence = 250, agility = 263, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bridge_To_Nowhere" = 6,
-  "VR.Technique.Close_Counter" = 52,
-  "VR.Technique.Volcano_Head" = 53,
-  "VR.Technique.Gyro_Blocker" = 54,
-}
+[techniques]
+"VR.Technique.Bridge_To_Nowhere" = 6
+"VR.Technique.Close_Counter" = 52
+"VR.Technique.Volcano_Head" = 53
+"VR.Technique.Gyro_Blocker" = 54
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { control = "+2%", to = "team" }

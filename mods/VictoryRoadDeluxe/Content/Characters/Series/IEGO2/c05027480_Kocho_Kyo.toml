@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kocho_Kyo"
 tags = ["beast", "acrobat"]
-
-[edit.model]
 colours = { hair = "#3B6865", face = "#C77454", iris = "#754048", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 378, control = 221, technique = 170, pressure = 130, physical = 203, intelligence = 130, agility = 155, stamina = 244 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 6,
-  "VR.Technique.Acrobatic_Keep" = 20,
-  "VR.Technique.Bungee_Ball_Burst" = 40,
-  "VR.Technique.Dragons_Tail" = 43,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 6
+"VR.Technique.Acrobatic_Keep" = 20
+"VR.Technique.Bungee_Ball_Burst" = 40
+"VR.Technique.Dragons_Tail" = 43
 
-[edit.passive]
-name = {
-  en = "Push Forward II",
-  es = "Empuje hacia adelante II",
-  fr = "Poussée vers l'avant II",
-  de = "Schub nach vorn II",
-  it = "Spinta in avanti II",
-  pt = "Empurrão para a frente II",
-  ja = "前への後押し II",
-  zh_hans = "向前推进 II",
-  zh_hant = "向前推進 II",
-}
+[passive]
+name = "Push_Forward_Ii"
 effects = { kick = "+2%", if = { zone = "rival_half" }, to = "team" }

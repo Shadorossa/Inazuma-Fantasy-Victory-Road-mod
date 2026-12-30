@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Peter_Drent@IE1"
 tags = ["wall", "beast"]
-
-[edit.base]
-birthday = { month = 2, day = 11 }
-
-[edit.model]
-colours = { hair = "#403850", face = "#BA835A", iris = "", skin = "#B5805F" }
-
-[edit.param]
+colours = { hair = "#403850", face = "#BA835A", skin = "#B5805F" }
 growth_pattern = "specialist"
 stats = { kick = 169, control = 185, technique = 190, pressure = 262, physical = 262, intelligence = 294, agility = 223, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Supreme_Spin" = 1,
-  "VR.Technique.Earthquake" = 20,
-  "VR.Technique.Reflect_Buster" = 42,
-  "VR.Technique.Ground_Quake" = 64,
-}
+[base]
+birthday = { month = 2, day = 11 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Supreme_Spin" = 1
+"VR.Technique.Earthquake" = 20
+"VR.Technique.Reflect_Buster" = 42
+"VR.Technique.Ground_Quake" = 64
+
+[passive]
 name = {
   en = "Imperial Quake",
   es = "Terremoto imperial",

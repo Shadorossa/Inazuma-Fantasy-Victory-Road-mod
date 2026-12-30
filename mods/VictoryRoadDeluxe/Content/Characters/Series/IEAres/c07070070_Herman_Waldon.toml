@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Herman_Waldon@Ares"
 tags = ["rebel", "brain"]
-
-[edit.base]
-birthday = { month = 3, day = 11 }
-
-[edit.model]
-colours = { hair = "#9D7F75", face = "#FDC7A1", iris = "#D86820", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#9D7F75", face = "#FDC7A1", iris = "#D86820" }
 stats = { kick = 252, control = 270, technique = 304, pressure = 194, physical = 180, intelligence = 263, agility = 185, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 13,
-  "VR.Technique.Foul_Offence" = 20,
-  "VR.Technique.Death_Zone" = 30,
-  "VR.Technique.Cyclone" = 38,
-}
+[base]
+birthday = { month = 3, day = 11 }
 
-[edit.passive]
-name = {
-  en = "Voice of Command",
-  es = "Voz de mando",
-  fr = "Voix de commandement",
-  de = "Befehlsstimme",
-  it = "Voce di comando",
-  pt = "Voz de comando",
-  ja = "号令の声",
-  zh_hans = "号令之声",
-  zh_hant = "號令之聲",
-}
+[techniques]
+"VR.Technique.Killer_Slide" = 13
+"VR.Technique.Foul_Offence" = 20
+"VR.Technique.Death_Zone" = 30
+"VR.Technique.Cyclone" = 38
+
+[passive]
+name = "Voice_Of_Command"
 effects = { intelligence = "+3%", to = "team" }

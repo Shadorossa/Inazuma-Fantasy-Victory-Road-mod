@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Fred_Wheeler"
 tags = ["speedster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#2C7D80", face = "#F8C89A", iris = "#000000", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#2C7D80", face = "#F8C89A", iris = "#000000", skin = "#ECB990", zones = { hair = "c04013120_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 215, control = 211, technique = 201, pressure = 255, physical = 163, intelligence = 312, agility = 185, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 14,
-  "VR.Technique.Cyclone_Sprint" = 28,
-  "VR.Technique.Air_Ride" = 39,
-  "VR.Technique.Spin_Meister" = 50,
-}
+[techniques]
+"VR.Technique.Dragster" = 14
+"VR.Technique.Cyclone_Sprint" = 28
+"VR.Technique.Air_Ride" = 39
+"VR.Technique.Spin_Meister" = 50
 
-[edit.passive]
-name = {
-  en = "Lightning Steal",
-  es = "Robo relámpago",
-  fr = "Vol éclair",
-  de = "Blitzraub",
-  it = "Furto lampo",
-  pt = "Roubo relâmpago",
-  ja = "稲妻の奪取",
-  zh_hans = "闪电抢断",
-  zh_hant = "閃電搶斷",
-}
+[passive]
+name = "Lightning_Steal"
 effects = { tension = "+1", on = "VR.Event.Duel_Won" }

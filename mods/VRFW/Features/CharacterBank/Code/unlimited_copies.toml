@@ -1,25 +1,19 @@
 type = "VRFW.Game.Code"
 
-[[VRFW.Command]]
-name = "CMND_VRFW_UNLIMITED_COPIES_RULES"
-handler = "UnlimitedCopies.Rules"
+[commands]
+prefix = "CMND_VRFW_UNLIMITED_COPIES_"
+handlers = "UnlimitedCopies"
+list = [
+  "RULES",
 
-# () -> state: 1 a normal save slot, -1 a reserved save slot (never unlimited), -2 save slot unknown.
-[[VRFW.Command]]
-name = "CMND_VRFW_UNLIMITED_COPIES_SLOT"
-handler = "UnlimitedCopies.Slot"
+  # () -> state: 1 a normal save slot, -1 a reserved save slot (never unlimited), -2 save slot unknown.
+  "SLOT",
 
-# (item) -> true when the item has unlimited copies in this save (the rules evaluated by the script)
-[[VRFW.Command]]
-name = "CMND_VRFW_UNLIMITED_COPIES_HOLDS"
-handler = "UnlimitedCopies.Holds"
+  # (item) -> true when the item has unlimited copies in this save (the rules evaluated by the script)
+  "HOLDS",
 
-# (key item) -> true when a rule names the key item and that rule is owned
-[[VRFW.Command]]
-name = "CMND_VRFW_UNLIMITED_COPIES_OWNED"
-handler = "UnlimitedCopies.Owned"
+  # (key item) -> true when a rule names the key item and that rule is owned
+  "OWNED",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_UNLIMITED_COPIES_CAP"
-handler = "UnlimitedCopies.Cap"
-needs = ["Board.InvRecord", "board_items"]
+  { name = "CAP", needs = ["Board.InvRecord", "board_items"] },
+]

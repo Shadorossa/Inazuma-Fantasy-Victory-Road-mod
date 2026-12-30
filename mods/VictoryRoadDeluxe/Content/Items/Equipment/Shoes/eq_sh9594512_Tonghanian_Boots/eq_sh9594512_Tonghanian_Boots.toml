@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # D42A6E33 みんぞくシューズ, Chrono Stone/Galaxy
 id = "Tonghanian_Boots"
@@ -33,6 +29,9 @@ description = {
   zh_hans = "非常适合\n通哈纳风土的球鞋。",
   zh_hant = "非常適合\n通哈納風土的球鞋。",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Tonghanian_Boots"
 
 [add.equipment]
 stats = { kick = 54, pressure = 16 }

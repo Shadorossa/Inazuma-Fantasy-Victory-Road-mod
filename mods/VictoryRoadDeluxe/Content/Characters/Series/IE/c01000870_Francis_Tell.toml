@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # MF/FW · forest
-[[edit]]
-id = "VR.Character.Francis_Tell@IE1"
 tags = ["brain"]
-
-[edit.base]
-birthday = { month = 2, day = 11 }
-
-[edit.model]
-colours = { hair = "#614F67", face = "#FEDAB8", iris = "#5D8486", skin = "#FEDAB8" }
-
-[edit.param]
+colours = { hair = "#614F67", face = "#FEDAB8", iris = "#5D8486" }
 growth_pattern = "specialist"
 stats = { kick = 154, control = 252, technique = 248, pressure = 238, physical = 157, intelligence = 254, agility = 200, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 1,
-  "VR.Technique.Psycho_Shot" = 1,
-  "VR.Technique.Gunshot" = 55,
-  "VR.Technique.Shadow_Stitch" = 89,
-}
+[base]
+birthday = { month = 2, day = 11 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Defence_Scan" = 1
+"VR.Technique.Psycho_Shot" = 1
+"VR.Technique.Gunshot" = 55
+"VR.Technique.Shadow_Stitch" = 89
+
+[passive]
 name = {
   en = "Paired Program",
   es = "Programa en pareja",

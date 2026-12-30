@@ -6,7 +6,7 @@ if VRFW.match_rank == nil then
     SAVE_SET = VRFW.commands.VRFW_SAVE_SET,
     COUNT = VRFW.commands.VRFW_TEAM_MATCH_RANK_COUNT,           -- CMND_VRFW_TEAM_MATCH_RANK_COUNT
     GET = VRFW.commands.VRFW_TEAM_MATCH_RANK_GET,            -- CMND_VRFW_TEAM_MATCH_RANK_GET
-    RANK_OF = VRFW.commands.VRFW_TEAM_MATCH_RANK_OF,         -- CMND_VRFW_TEAM_MATCH_RANK_OF (for, against, context)
+    RANK_OF = VRFW.commands.VRFW_TEAM_MATCH_RANK_OF,         -- CMND_VRFW_TEAM_MATCH_RANK_OF (for, against, context, unranked)
     LEGACY = {[1] = "B", [2] = "A", [3] = "S"},
     CHAIN = "chain",              -- the rank context of a chain board's match tile
     ROUTE = "route",              -- the rank context of a Chronicle board row whose difficulty is Ranked
@@ -100,9 +100,10 @@ if VRFW.match_rank == nil then
     return string.match(id, "([^%.]+)$") or id
   end
 
-  --- Internal: The rank Id for a match score (goals for, against) in context `ctx` (default chain); nil when no rank holds.
+  --- Internal: The rank Id for a match score (goals for, against) in context `ctx` (default chain), the lowest one of an
+  --- `unranked` match; nil when no rank holds.
   --- The rule is the framework's one (CMND_VRFW_TEAM_MATCH_RANK_OF), the one the end-of-match drops test.
-  function R.of(f, a, ctx)
+  function R.of(f, a, ctx, unranked)
     ctx = ctx or R.CHAIN
     f, a = tonumber(f) or -1, tonumber(a) or -1
     local list = R.list_in(ctx)
@@ -115,7 +116,7 @@ if VRFW.match_rank == nil then
       end
       return list[#list] and list[#list].id or nil
     end
-    local ok, id = VRFW.host.try_command(R.RANK_OF, f, a, ctx)
+    local ok, id = VRFW.host.try_command(R.RANK_OF, f, a, ctx, unranked and 1 or 0)
     if ok and type(id) == "string" and id ~= "" then
       return id
     end
@@ -128,7 +129,8 @@ if VRFW.match_rank == nil then
     local okA, a = VRFW.host.try_command(R.SAVE_GET, R.OWNER, "mr_last_against", -1)
     f = okF and tonumber(f) or -1
     a = okA and tonumber(a) or -1
-    return R.of(f, a, ctx), f, a
+    local okU, unranked = VRFW.host.try_command(R.SAVE_GET, R.OWNER, "mr_last_unranked", 0)
+    return R.of(f, a, ctx, okU and tonumber(unranked) == 1), f, a
   end
 
   --- Internal: The rank Id kept in the framework's save under `save_key`; nil = none recorded (or a rank no active mod

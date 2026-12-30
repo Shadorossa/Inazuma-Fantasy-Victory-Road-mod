@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # FW/MF · wind
-[[edit]]
-id = "VR.Character.Shawn_Froste@IE2_4"
 tags = ["captain", "veteran"]
-
-[edit.base]
-birthday = { month = 12, day = 22 }
-
-[edit.model]
-colours = { hair = "#C7C1CD", face = "#EED0AA", iris = "#E67B09", skin = "#EED0AA" }
-
-[edit.param]
+colours = { hair = "#C7C1CD", face = "#EED0AA", iris = "#E67B09" }
 growth_pattern = "specialist"
 stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Land_Of_Ice" = 1,
-  "VR.Technique.Eternal_Blizzard" = 1,
-  "VR.Technique.Legendary_Wolf" = 1,
-  "VR.Technique.Snow_Angel" = 38,
-}
+[base]
+birthday = { month = 12, day = 22 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Land_Of_Ice" = 1
+"VR.Technique.Eternal_Blizzard" = 1
+"VR.Technique.Legendary_Wolf" = 1
+"VR.Technique.Snow_Angel" = 38
+
+[passive]
 name = {
   en = "Raimon Blizzard",
   es = "Ventisca de Raimon",
@@ -38,6 +30,6 @@ name = {
 element = "wind"
 effects = { technique_power = "+5%", if = { technique = "VR.Technique.Eternal_Blizzard" }, per = "raimon_rosters" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rising_Blizzard"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rising_Blizzard"

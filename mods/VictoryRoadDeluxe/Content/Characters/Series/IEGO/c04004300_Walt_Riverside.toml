@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Walt_Riverside"
 tags = ["brain", "rookie"]
-
-[edit.model]
-colours = { hair = "#57403A", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#57403A", face = "#BA8D6C" }
 stats = { kick = 203, control = 282, technique = 194, pressure = 216, physical = 161, intelligence = 273, agility = 155, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Maestros_Call" = 13,
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.Bubble_Gum" = 24,
-  "VR.Technique.Diffusal_Chord" = 63,
-}
+[techniques]
+"VR.Technique.Maestros_Call" = 13
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.Bubble_Gum" = 24
+"VR.Technique.Diffusal_Chord" = 63
 
-[edit.passive]
-name = {
-  en = "Contagious Spirit",
-  es = "Contagio de ánimo",
-  fr = "Moral contagieux",
-  de = "Ansteckender Mut",
-  it = "Morale contagioso",
-  pt = "Ânimo contagiante",
-  ja = "伝染する士気",
-  zh_hans = "士气感染",
-  zh_hant = "士氣感染",
-}
+[passive]
+name = "Contagious_Spirit"
 effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

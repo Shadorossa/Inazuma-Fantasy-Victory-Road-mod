@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Deliah_Azel"
 tags = ["brain", "cannon"]
-
-[edit.model]
-colours = { hair = "#4C2514", face = "#FFE1B1", iris = "#DC2625", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#4C2514", face = "#FFE1B1", iris = "#DC2625" }
 stats = { kick = 216, control = 250, technique = 247, pressure = 186, physical = 176, intelligence = 211, agility = 163, stamina = 138 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 9,
-  "VR.Technique.Blast_Mine" = 13,
-  "VR.Technique.Lightning_Bolt" = 38,
-  "VR.Technique.Slice_And_Dice" = 44,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 9
+"VR.Technique.Blast_Mine" = 13
+"VR.Technique.Lightning_Bolt" = 38
+"VR.Technique.Slice_And_Dice" = 44
 
-[edit.passive]
-name = {
-  en = "Cold Mind",
-  es = "Mente fría",
-  fr = "Esprit froid",
-  de = "Kalter Verstand",
-  it = "Mente fredda",
-  pt = "Mente fria",
-  ja = "冷徹な頭脳",
-  zh_hans = "冷静心智",
-  zh_hant = "冷靜心智",
-}
+[passive]
+name = "Cold_Mind"
 effects = { technique_stat = "+3%", per = "brain" }

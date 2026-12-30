@@ -78,11 +78,12 @@ if VRFW.shop_redirect == nil then
   --- Opens shop `shop` (a key or an id) over the screen `screen` (its menu crc32) the way the Market opens it
   --- (market_menu SetupOpenShopId: the shop id and the Market's shop mode in the parameters the shop screen reads), so
   --- the redirects, tabs and locks apply, and waits until it closes (VRFW.menu_over.run). Call it from a coroutine;
-  --- answers true when the shop came up, or false, why.
-  function R.open_over(shop, screen)
+  --- answers true when the shop came up, or false, why. `keep_running` = true: the screen is veiled and not suspended
+  --- (VRFW.menu_over.run), for a coroutine its own Step drives.
+  function R.open_over(shop, screen, keep_running)
     local id = R.shop_id(shop)
     if id == nil then return false, "the shop " .. tostring(shop) .. " does not resolve" end
-    local up = VRFW.menu_over.run({ menu = R.SHOP_SCREEN, screen = screen,
+    local up = VRFW.menu_over.run({ menu = R.SHOP_SCREEN, screen = screen, keep_running = keep_running, veil = keep_running,
       params = { { R.SHOP_PARAM, id }, { R.SHOP_MODE_PARAM, R.MARKET_MODE } } })
     if not up then return false, "the shop screen did not come up" end
     return true

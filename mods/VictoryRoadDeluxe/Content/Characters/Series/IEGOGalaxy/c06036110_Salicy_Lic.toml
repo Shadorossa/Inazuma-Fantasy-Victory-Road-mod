@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Salicy_Lic"
 tags = ["brain", "acrobat"]
-
-[edit.model]
 colours = { hair = "#917399", face = "#EFCFB0", iris = "#000000", skin = "#EFCEB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 288, control = 190, technique = 290, pressure = 166, physical = 171, intelligence = 154, agility = 176, stamina = 167 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Card_Shark" = 8,
-  "VR.Technique.Fire_Drill" = 13,
-  "VR.Technique.Silk_Road" = 35,
-  "VR.Technique.Lightning_Bolt" = 52,
-}
+[techniques]
+"VR.Technique.Card_Shark" = 8
+"VR.Technique.Fire_Drill" = 13
+"VR.Technique.Silk_Road" = 35
+"VR.Technique.Lightning_Bolt" = 52
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

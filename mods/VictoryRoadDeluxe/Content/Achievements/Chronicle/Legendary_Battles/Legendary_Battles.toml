@@ -13,15 +13,15 @@ title = {
   zh_hant = "傳說中的傳說",
 }
 description = {
-  en = "Win every Legendary Battle of the Chronicle from Inazuma Eleven to Galaxy with the Legendary AI on Destin Must Lose.",
-  es = "Gana todas las Batallas legendarias de la Crónica, de Inazuma Eleven a Galaxy, con la IA legendaria en Destin Must Lose.",
-  fr = "Gagne toutes les Batailles légendaires de la Chronique, d'Inazuma Eleven à Galaxy, avec l'IA légendaire en Destin Must Lose.",
-  de = "Gewinne alle Legendären Kämpfe der Chronik von Inazuma Eleven bis Galaxy mit der legendären KI auf Destin Must Lose.",
-  it = "Vinci tutte le Battaglie leggendarie delle Cronache, da Inazuma Eleven a Galaxy, con l'IA leggendaria su Destin Must Lose.",
-  pt = "Vença todas as Batalhas lendárias da Crônica, de Inazuma Eleven a Galaxy, com a IA lendária em Destin Must Lose.",
-  ja = "クロニクルのイナズマイレブンからギャラクシーまでの伝説バトルに、伝説のAI「Destin Must Lose」ですべて勝利する。",
-  zh_hans = "在传说级AI为「Destin Must Lose」时，赢得编年史中从闪电十一人到银河的所有传说之战。",
-  zh_hant = "在傳說級AI為「Destin Must Lose」時，贏得編年史中從閃電十一人到銀河的所有傳說之戰。",
+  en = "Win {1} different Legendary Battles of the free matches, from Inazuma Eleven to Galaxy, with the Legendary AI on Destin Must Lose.",
+  es = "Gana {1} Batallas legendarias distintas de los partidos libres, de Inazuma Eleven a Galaxy, con la IA legendaria en Destin Must Lose.",
+  fr = "Gagne {1} Batailles légendaires différentes des matchs libres, d'Inazuma Eleven à Galaxy, avec l'IA légendaire en Destin Must Lose.",
+  de = "Gewinne {1} verschiedene Legendäre Kämpfe der freien Spiele von Inazuma Eleven bis Galaxy mit der legendären KI auf Destin Must Lose.",
+  it = "Vinci {1} Battaglie leggendarie diverse delle partite libere, da Inazuma Eleven a Galaxy, con l'IA leggendaria su Destin Must Lose.",
+  pt = "Vença {1} Batalhas lendárias diferentes dos jogos livres, de Inazuma Eleven a Galaxy, com a IA lendária em Destin Must Lose.",
+  ja = "フリーマッチのイナズマイレブンからギャラクシーまでの伝説バトル{1}種類に、伝説のAI「Destin Must Lose」で勝利する。",
+  zh_hans = "在传说级AI为「Destin Must Lose」时，赢得自由比赛中从闪电十一人到银河的{1}场不同的传说之战。",
+  zh_hant = "在傳說級AI為「Destin Must Lose」時，贏得自由比賽中從閃電十一人到銀河的{1}場不同的傳說之戰。",
 }
 progress = {
   en = "Battles won",
@@ -35,9 +35,21 @@ progress = {
   zh_hant = "已戰勝的傳說之戰",
 }
 figure = "VictoryRoadDeluxe.Figure.Yurika_Beoru_Midsummer"
-grade = "SSS"
 on = "VR.Event.Match_Result"
 outcome = "win"
-games = ["^fbtl_cro%d+_legend_IE%d_", "^fbtl_cro%d+_legend_GO%d_"]
+free_match_tabs = [0, 1, 2, 3, 4, 5]  # Inazuma Eleven to Galaxy
+match_difficulties = [9]  # LegendaryHero, the free match's Legendary battle (the Chronicle's own row is switched off)
 option = "VictoryRoadDeluxe.rival_difficulty"
 option_value = 5
+
+[[levels]]
+percent = 25
+grade = "A"
+
+[[levels]]
+percent = 60
+grade = "S"
+
+[[levels]]
+percent = 100
+grade = "SSS"

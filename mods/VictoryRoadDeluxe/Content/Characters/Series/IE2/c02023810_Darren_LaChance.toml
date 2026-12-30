@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Darren_Lachance@IE2"
 tags = ["wall", "divine"]
-
-[edit.base]
-birthday = { month = 10, day = 2 }
-
-[edit.model]
-colours = { hair = "#73642B", face = "#F1B67C", iris = "#58596D", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#73642B", face = "#F1B67C", iris = "#58596D" }
 stats = { kick = 204, control = 209, technique = 216, pressure = 242, physical = 220, intelligence = 244, agility = 246, stamina = 177 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand_Forest" = 1,
-  "VR.Technique.Majin_The_Hand_Forest" = 1,
-  "VR.Technique.Mugen_The_Hand" = { level = 1, grade = 1 },
-  "VR.Technique.Fiend_Hand" = 38,
-}
+[base]
+birthday = { month = 10, day = 2 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.God_Hand_Forest" = 1
+"VR.Technique.Majin_The_Hand_Forest" = 1
+"VR.Technique.Mugen_The_Hand" = { level = 1, grade = 1 }
+"VR.Technique.Fiend_Hand" = 38
+
+[passive]
 name = {
   en = "Hand of Fortune",
   es = "Mano de la fortuna",
@@ -38,11 +30,11 @@ name = {
 effects = { technique_power = "+8%", if = { technique = { family = "GodHand" } }, to = "fauxshore" }
 icon = "VictoryRoadDeluxe.passive_catch_team"
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Iron_Guard"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Iron_Guard"
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.God_Hand_Forest" = 1,
   "VR.Technique.Majin_The_Hand_Forest" = 1,

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Will_Golightly"
 tags = ["acrobat", "striker"]
-
-[edit.model]
-colours = { hair = "#982602", face = "#FFE1B2", iris = "#5D838C", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "", face = "#FFE1B2", iris = "#5D838C" }
 stats = { kick = 142, control = 203, technique = 189, pressure = 274, physical = 208, intelligence = 324, agility = 242, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hunters_Net" = 20,
-  "VR.Technique.Acrobatic_Keep" = 35,
-  "VR.Technique.Warhead" = 44,
-  "VR.Technique.Gusher_Crusher" = 51,
-}
+[techniques]
+"VR.Technique.Hunters_Net" = 20
+"VR.Technique.Acrobatic_Keep" = 35
+"VR.Technique.Warhead" = 44
+"VR.Technique.Gusher_Crusher" = 51
 
-[edit.passive]
-name = {
-  en = "Final Pirouette",
-  es = "Pirueta final",
-  fr = "Pirouette finale",
-  de = "Schlusspirouette",
-  it = "Piroetta finale",
-  pt = "Pirueta final",
-  ja = "最後のピルエット",
-  zh_hans = "最终旋转",
-  zh_hant = "最終旋轉",
-}
+[passive]
+name = "Final_Pirouette"
 effects = { agility = "+4%", on = { event = "VR.Event.Technique_Won", by = "acrobat", kind = "dribble" }, stack = { max = 3, seconds = 60 } }

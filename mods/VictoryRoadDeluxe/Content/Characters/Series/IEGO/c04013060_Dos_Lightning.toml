@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dos_Lightning"
 tags = ["speedster", "striker"]
-
-[edit.model]
-colours = { hair = "#3A3632", face = "#C9956B", iris = "#C63627", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#3A3632", face = "#C9956B", iris = "#C63627", zones = { hair = "c04013060_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 375, control = 219, technique = 181, pressure = 147, physical = 184, intelligence = 143, agility = 212, stamina = 184 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 20,
-  "VR.Technique.Zigzag_Spark" = 22,
-  "VR.Technique.Magmire" = 51,
-  "VR.Technique.Doomsword_Slash" = 54,
-}
 spirit = { "VR.Keshin.Khmet" = 1 }
 
-[edit.passive]
-name = {
-  en = "Swift Wind",
-  es = "Viento veloz",
-  fr = "Vent rapide",
-  de = "Flinker Wind",
-  it = "Vento veloce",
-  pt = "Vento veloz",
-  ja = "疾風",
-  zh_hans = "疾风",
-  zh_hant = "疾風",
-}
+[techniques]
+"VR.Technique.Dragster" = 20
+"VR.Technique.Zigzag_Spark" = 22
+"VR.Technique.Magmire" = 51
+"VR.Technique.Doomsword_Slash" = 54
+
+[passive]
+name = "Swift_Wind"
 effects = { move_speed = "+2%", per = { who = "speedster", max = 4 }, to = "speedster" }

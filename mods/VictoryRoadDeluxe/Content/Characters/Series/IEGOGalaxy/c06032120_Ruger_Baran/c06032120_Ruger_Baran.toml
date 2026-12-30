@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ruger_Baran"
 tags = ["captain", "striker"]
-
-[edit.model]
-colours = { hair = "#EEE4EA", face = "#FBF7EC", iris = "#BD9A97", skin = "#FBF7EC" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Scream_Of_Eden" = 12,
-  "VR.Technique.Freeze_Shot" = 30,
-  "VR.Technique.Doom_Spear" = 38,
-  "VR.Technique.Illusory_Ball" = 40,
-}
+colours = { hair = "#EEE4EA", face = "#FBF7EC", iris = "#A389EE" }
 totem = { "VR.Totem.Pelion" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Scream_Of_Eden" = 12
+"VR.Technique.Freeze_Shot" = 30
+"VR.Technique.Doom_Spear" = 38
+"VR.Technique.Illusory_Ball" = 40
+
+[passive]
 name = {
   en = "Cry of Eden",
   es = "Grito del Edén",
@@ -30,11 +24,11 @@ name = {
 }
 effects = { shot_power = "+4%", to = "fertilia_eleven" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 294, control = 232, technique = 251, pressure = 231, physical = 154, intelligence = 236, agility = 201, stamina = 215 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 totem = { "VR.Totem.Pelion" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 215 }

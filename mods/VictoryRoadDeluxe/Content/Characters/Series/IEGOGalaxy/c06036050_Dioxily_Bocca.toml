@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dioxily_Bocca"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#ECE7D1", face = "#AC8864", iris = "#AA3128", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#ECE7D1", face = "#AC8864", iris = "#AA3128" }
 stats = { kick = 261, control = 243, technique = 311, pressure = 149, physical = 234, intelligence = 198, agility = 155, stamina = 248 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 12,
-  "VR.Technique.Waterfall" = 30,
-  "VR.Technique.Bungee_Ball_Burst" = 31,
-  "VR.Technique.Magmire" = 44,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 12
+"VR.Technique.Waterfall" = 30
+"VR.Technique.Bungee_Ball_Burst" = 31
+"VR.Technique.Magmire" = 44
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

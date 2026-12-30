@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Beorn_Kodiak"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#A3A7AD", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#A3A7AD", face = "#F1B67B", iris = "#000000", zones = { hair = "c04013150_hair.png" } }
 stats = { kick = 235, control = 193, technique = 173, pressure = 201, physical = 301, intelligence = 189, agility = 263, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crocodile_Crush" = 16,
-  "VR.Technique.Dust_Devil" = 19,
-  "VR.Technique.Menace_Elbow" = 48,
-  "VR.Technique.Stomper_Stopper" = 53,
-}
+[techniques]
+"VR.Technique.Crocodile_Crush" = 16
+"VR.Technique.Dust_Devil" = 19
+"VR.Technique.Menace_Elbow" = 48
+"VR.Technique.Stomper_Stopper" = 53
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

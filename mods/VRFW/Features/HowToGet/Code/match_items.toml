@@ -1,0 +1,12 @@
+type = "VRFW.Game.Code"
+
+# What a match gives (docs/framework/drops.md «The kit and the crest of a match»).
+
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "MatchItems"
+list = [
+  # (game, difficulty, crest worn, uniform worn) -> kit item, owned, crest item, owned: the kit and the crest a win of this
+  # match can give; 0, false for the one it does not give. Of several, the one the rival wears, else the first.
+  { name = "MATCH_ITEMS", handler = "KitAndCrest" },
+]

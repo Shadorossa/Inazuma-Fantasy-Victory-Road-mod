@@ -120,6 +120,20 @@ function M.prepare()
   read_all()
 end
 
+--- Advanced: The uniform `name` stands for: a uniform id as written, the item key of a kit (`uni_u051901`) or of an outfit
+--- (`cos_u110018`), or the key of a mod's kit; nil when the game has none of that name now.
+function M.uniform(name)
+  local id = VRFW.ids.parse(name)
+  if id ~= nil and id ~= 0 then return id end
+  local named = VRFW.ids.kit(name)
+  if M.exists(named) then return named end
+  for _, row in ipairs(VRFW.table.rows("item/item_costume")) do
+    local uniform = u32(row.uniform or 0)
+    if row.key == name and uniform ~= 0 then return uniform end
+  end
+  return nil
+end
+
 --- Advanced: True when the game has kit `uniform` now (a mod's kit is gone while the mod is off).
 function M.exists(uniform)
   read_all()

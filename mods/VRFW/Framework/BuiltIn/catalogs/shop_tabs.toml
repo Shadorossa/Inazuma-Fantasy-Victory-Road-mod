@@ -1,11 +1,11 @@
 type = "VRFW.Framework.Catalog"
-# The game's shop tabs (v7.2.1, docs/framework/shop-tabs.md). Read by the shop merge (vrfw_content item shop_tabs), the
+# The game's shop tabs (v7.3.1, docs/framework/shop-tabs.md). Read by the shop merge (vrfw_content item shop_tabs), the
 # item build's row limits and the ModManager's shop sheet.
 #
-# `[[tab]]`: a shop lists a row in the tab of its item's kind, nie.exe `Item.ShopSlotType` (0x1199130: item category,
+# `[[tab]]`: a shop lists a row in the tab of its item's kind, nie.exe `Item.ShopSlotType` (0x1196120: item category,
 # item_config column 5, and sub-kind, column 6 -> slot type). A tab that names `sub_kinds` takes only those of its
 # categories, before a tab that names only the category; a category no tab names is listed in no tab. The shop shows
-# the tabs its rows fill in slot order (`Shop.BuildTabList`, 0x1199380); each title is the text id of the shop menu's
+# the tabs its rows fill in slot order (`Shop.BuildTabList`, 0x1196370); each title is the text id of the shop menu's
 # Lua (shop_inc `GetTabTextIdByShopSlotType`). Slots 9 and 10 hold rows without an item (spirit trades): no item kind.
 #
 # `[[sub_kind]]`: the item sub-kinds a shop merge category's `tab` may list: the game tab that lists them and the tab

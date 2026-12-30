@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Oleander_Meadows"
 tags = ["wall", "acrobat"]
-
-[edit.base]
-birthday = { month = 3, day = 5 }
-
-[edit.model]
-colours = { hair = "#4C5260", face = "#FDC7A1", iris = "#2B2024", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#4C5260", face = "#FDC7A1", iris = "#A29CAA", zones = { face = "c07030050_face.png", hair = "c07030050_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 198, control = 180, technique = 171, pressure = 255, physical = 261, intelligence = 274, agility = 219, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Twister_Trap" = 13,
-  "VR.Technique.Flurry_Dash" = 20,
-  "VR.Technique.Dance_On_Air" = 30,
-  "VR.Technique.Bamboo_Pattern" = 38,
-}
+[base]
+birthday = { month = 3, day = 5 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Twister_Trap" = 13
+"VR.Technique.Flurry_Dash" = 20
+"VR.Technique.Dance_On_Air" = 30
+"VR.Technique.Bamboo_Pattern" = 38
+
+[passive]
 name = {
   en = "Lunar Meadow",
   es = "Pradera lunar",

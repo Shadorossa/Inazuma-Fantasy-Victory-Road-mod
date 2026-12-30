@@ -7,9 +7,9 @@ type = "VRFW.Menu"
 # hip (picture, the name right of it and the badge of the tab's role under the name, the description under them),
 # built from the game's own pieces: its own full-screen background (mainmenu90_00_background), the header, the button
 # guide; every box is the plain art's rounded box (VRFW.screen_art.round_box). Pools (Lua POOL and QUAD of the script; [config.credits_menu]
-# grid_cols x grid_rows <= 28 cells): vrfw_credits_quad = 6 tab boxes of 9 pieces + the lit frame's 9 + 8 page dots +
-# the card's 9 + the badge's 9 pieces and its fade + its icon + 6 tab icons; vrfw_credits_pfp = 28 cell pictures + the
-# card's picture; vrfw_credits_text = 6 tab labels (a tab with no icon) + 28 cell names + 4 lines (name, description,
+# grid_cols x grid_rows <= 28 cells): vrfw_credits_quad = 7 tab boxes of 9 pieces + the lit frame's 9 + 8 page dots +
+# the card's 9 + the badge's 9 pieces and its fade + its icon + 7 tab icons; vrfw_credits_pfp = 28 cell pictures + the
+# card's picture; vrfw_credits_text = 7 tab labels (a tab with no icon) + 28 cell names + 4 lines (name, description,
 # page line, badge name) + the L1 and R1 glyphs of the tab bar. The model card: vrfw_credits_model (the player) and
 # vrfw_credits_backdrop (the background-pass copy of the background, shown in its place while a player shows).
 [[VRFW.MenuScreen]]
@@ -22,14 +22,14 @@ script = "vrfw_credits_menu.lua"
 
 [VRFW.MenuScreen.rows]
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
     { layer = "vrfw_credits_backdrop", object = "vrfw_model_card_backdrop", count = 1 },
     { layer = "vrfw_credits_model", object = "vrfw_model_card", count = 1 },
-    { layer = "vrfw_credits_quad", object = "vrfw_pc_plate", count = 97, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_credits_pfp", object = "vrfw_pc_plate", count = 29, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_credits_text", object = "save01_02_list_item", count = 40, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_credits_quad", object = "vrfw_pc_plate", count = 107, align = ["center", "middle"] },
+    { layer = "vrfw_credits_pfp", object = "vrfw_pc_plate", count = 29, align = ["center", "middle"] },
+    { layer = "vrfw_credits_text", object = "save01_02_list_item", count = 41, align = ["center", "middle"] },
     { layer = "mainmenu90_01_header" },
     { layer = "mainmenu90_05_content_guide_line01" },
     { layer = "cmn05_01_cursor" },

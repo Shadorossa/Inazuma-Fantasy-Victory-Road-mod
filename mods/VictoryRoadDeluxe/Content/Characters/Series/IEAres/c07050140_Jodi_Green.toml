@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jodi_Green"
 tags = ["speedster", "acrobat"]
-
-[edit.base]
-birthday = { month = 10, day = 17 }
-
-[edit.model]
-colours = { hair = "#663E36", face = "#E4A77B", iris = "#000000", skin = "#E4A77B" }
-
-[edit.param]
+colours = { hair = "#663E36", face = "#E4A77B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 194, control = 188, technique = 174, pressure = 240, physical = 238, intelligence = 267, agility = 213, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hurricane_Arrows" = 13,
-  "VR.Technique.Shooting_Star" = 20,
-  "VR.Technique.Boost_Glider" = 30,
-  "VR.Technique.Mushroom_Hop" = 38,
-}
+[base]
+birthday = { month = 10, day = 17 }
 
-[edit.passive]
-name = {
-  en = "Shooting Star",
-  es = "Estrella fugaz",
-  fr = "Étoile filante",
-  de = "Sternschnuppe",
-  it = "Stella cadente",
-  pt = "Estrela cadente",
-  ja = "流れ星",
-  zh_hans = "流星",
-  zh_hant = "流星",
-}
+[techniques]
+"VR.Technique.Hurricane_Arrows" = 13
+"VR.Technique.Shooting_Star" = 20
+"VR.Technique.Boost_Glider" = 30
+"VR.Technique.Mushroom_Hop" = 38
+
+[passive]
+name = "Shooting_Star"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Sprint", by = "teammate" }, stack = { max = 3, seconds = 20 } }

@@ -1,14 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# Past South Cirrus I: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
-# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
-# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_422"
 template = "VR.Character.Stan_Proud"
@@ -57,7 +48,6 @@ text = {
 
 # South Cirrus Past I: own stats and own passive Cirrus Current (owner 2026-12-03): with a mountain teammate: his dribble power +6 %
 # cards.stats: own stats: the VRD stats of its template card c05023690 with its own shift (+8 control, +8 pressure, -8 kick, -8 agility)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_422"
 tags = ["brain", "veteran"]
@@ -70,15 +60,5 @@ rank = 0
 techniques = { "VR.Technique.Mole_Fake" = 7, "VR.Technique.Monkey_Turn" = 15, "VR.Technique.Dirt_Ball" = 24, "VR.Technique.Earthquake" = 34 }
 
 [edit.passive]
-name = {
-  en = "Cirrus Current",
-  es = "Corriente Cirrus",
-  fr = "Courant Cirrus",
-  de = "Cirrus-Strömung",
-  it = "Corrente Cirrus",
-  pt = "Corrente Cirrus",
-  ja = "シーラスの流れ",
-  zh_hans = "卷云之流",
-  zh_hant = "捲雲之流",
-}
+name = "Cirrus_Current"
 effects = { dribble_power = "+6%", if = { on_pitch = "mountain" } }

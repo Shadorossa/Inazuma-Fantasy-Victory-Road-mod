@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Quattro_Blackley"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#3E3B3E", face = "#F0CFB0", iris = "", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#3E3B3E", face = "#F0CFB0" }
 stats = { kick = 234, control = 254, technique = 224, pressure = 184, physical = 181, intelligence = 185, agility = 170, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Bat" = 14,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Double_Touch" = 53,
-  "VR.Technique.Bubble_Gum" = 57,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Bat" = 14
+"VR.Technique.Warhead" = 34
+"VR.Technique.Double_Touch" = 53
+"VR.Technique.Bubble_Gum" = 57
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

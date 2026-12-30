@@ -8,7 +8,7 @@ local K = {
   STADIUM_TYPE = "VRFW.Stadium",  -- the stadium picker rows ([[add]] map), read by their type: a scene may travel to their maps
   SUPPORTED_MENUS = { title_menu_2 = true },
   ARMED_KEY = "VRFW.menu_scene.armed",
-  RPG_STATE_TITLE = 0x19,  -- rpg state 25: TitleMenuState (state factory 0x1430450)
+  RPG_STATE_TITLE = 0x19,  -- rpg state 25: TitleMenuState (state factory 0x142DA20)
   RPG_STATE_FIELD = 0x03,  -- rpg state 3: MoveMainState, the field (the same factory)
   RESUME_KEY = "VRFW.menu_scene.resume",
   TITLE_STEP_WAIT_SCENE = 3,  -- TitleMenuState's step that waits for its title scene to end
@@ -23,6 +23,7 @@ local K = {
   POSE_HELD_METRES = 0.0001,  -- a camera field this close to the shot's pose holds it (float32 storage of the pose)
   SHOT_POSE_SECONDS = 0.35,
   PENDING_MS = 30000,  -- a pending action older than this is dropped
+  RESET_COVER_MS = 15000,  -- the longest a straight reset's black cover waits for the menu it opens
   -- the native table the menu redirect's root side reads (menu_redirects.lua): the crc32 of every declared scene root
   -- menu while the scenes are on and idle, so a root reservation of one loads its scene first; empty otherwise
   ROOT_LOAD_TABLE = "VRFW.MenuScene.RootLoad",
@@ -199,6 +200,9 @@ local function scene_models(scene_key, patterns)
   return out
 end
 
+-- the rules of a [[VRFW.Menu.ScenePaint]] row
+local PAINT_RULES = { recolour = true, erase = true, shirt = true, crest = true, logo = true }
+
 -- a scene declaration's team paint: its atlas, the open filter redirected, the key the painted copy is served under
 local function team_paint_of(v)
   local atlas = v.paint_atlas or ""
@@ -212,7 +216,7 @@ local function team_paint_of(v)
   end
   return { atlas = atlas, filter = folder .. "/" .. file, key = dir .. "/" .. K.TEAM_PAINT_FOLDER .. "/" .. file, reference = reference,
     tolerance = { hue = v.paint_hue_tolerance, min_saturation = v.paint_min_saturation, min_value = v.paint_min_value },
-    rows = {}, kit = nil, on = false }
+    rows = {}, logo_rows = {}, kit = nil, emblem = nil, logos = nil, dress = nil, on = false }
 end
 
 -- A retail NPC block as a declaration writes it, "[<map>:]<name>" -> { map, name }; nil when empty. Its id is read from
@@ -266,6 +270,13 @@ local function read_npc_blocks(s, refs)
       warn(string.format("scene %s: map %s has no NPC %q", s.key, r.map, r.name))
     end
   end
+end
+
+-- the story sequence (<mod>.<id>) a walkable scene's main menu entry plays before the walk, "" when none
+local function entry_story_of(v, mod)
+  local key = v.entry_story or ""
+  if v.walk ~= true or v.selectable ~= true or key == "" or key:find(".", 1, true) then return key end
+  return mod .. "." .. key
 end
 
 -- A scene's walk_menu_tabs, checked: each item a retail tab of the story's Start menu (`tab`) or a scene tab
@@ -643,6 +654,7 @@ local function start()
         -- the walker arrives on is asked again these frames after the arrival (the field HUD's reload)
         walk_late_people_ms = math.floor((v.walk_late_people_seconds or 0.5) * 1000),
         walk_npc_reload_frames = v.walk_npc_reload_frames or { 30, 120, 300 },
+        entry_story = entry_story_of(v, d.mod),
         remember_position = v.walk == true and v.remember_position == true,
         walk_maps = {},                 -- map name -> its id: the maps the walker may walk (the scene's own first)
         map_order = { v.map },          -- those maps in the order they are declared: the spots are numbered in it
@@ -813,16 +825,22 @@ local function start()
       end
     elseif d.entry == "MenuSceneDuel" and s then
       local v = d.v
-      local placed = v.x ~= nil and v.z ~= nil and v.rot ~= nil and v.clip ~= nil and v.pack ~= nil
-      if not placed and (v.x ~= nil or v.z ~= nil or v.rot ~= nil or v.clip ~= nil or v.pack ~= nil) then
-        warn(string.format("%s: face-off %s: x, z, rot, clip and pack go together (all of them, or none for a face-off with nobody): left out",
-          d.where, v.id))
+      v.places = v.places or {}
+      local why
+      for i, place in ipairs(v.places) do
+        if place.x == nil or place.z == nil or place.rot == nil then
+          why = string.format("place %d needs x, z and rot", i)
+        elseif (place.clip or v.clip) == nil or v.pack == nil then
+          why = string.format("place %d has no clip or no pack", i)
+        end
+      end
+      if why ~= nil then
+        warn(string.format("%s: face-off %s: %s: left out", d.where, v.id, why))
       else
-        v.placed = placed
         s.duels = s.duels or {}
         s.duels[v.id] = v
         info(string.format("scene %s: face-off %s: %s, shot %s", s.key, v.id,
-          placed and string.format("(%.2f, %.2f) %s", v.x, v.z, v.clip) or "nobody (the camera only)",
+          #v.places > 0 and string.format("%d place(s)", #v.places) or "nobody (the camera only)",
           v.shot ~= "" and v.shot or "kept"))
       end
     elseif d.entry == "MenuScenePhotoBank" then
@@ -895,13 +913,23 @@ local function start()
     elseif d.entry == "MenuScenePaint" and s then
       if not s.paint then
         warn(string.format("%s: a paint row for scene %s, which has no paint_atlas: left out", d.where, s.key))
-      elseif d.v.rule ~= "recolour" and d.v.rule ~= "erase" and d.v.rule ~= "shirt" then
-        warn(string.format("%s: paint rule %q is not recolour, erase or shirt: left out", d.where, d.v.rule))
-      elseif #(d.v.rect or {}) ~= 4 or (d.v.rule == "shirt" and #(d.v.from or {}) ~= 4) then
-        warn(string.format("%s: paint row of %s: rect (and from, for shirt) must be 4 numbers: left out", d.where, d.v.texture))
+      elseif not PAINT_RULES[d.v.rule] then
+        warn(string.format("%s: paint rule %q is not recolour, erase, shirt, crest or logo: left out", d.where, d.v.rule))
+      elseif #(d.v.rect or {}) == 0 or #d.v.rect % 4 ~= 0 or (d.v.rule == "shirt" and #(d.v.from or {}) ~= 4) then
+        warn(string.format("%s: paint row of %s: rect (and from, for shirt) must be 4 numbers (rect: or 4 for each of several rectangles): left out", d.where, d.v.texture))
       else
         local rows = s.paint.rows
-        rows[#rows + 1] = { texture = d.v.texture, rule = d.v.rule, rect = d.v.rect, from = d.v.from }
+        for k = 1, #d.v.rect, 4 do
+          local row = { texture = d.v.texture, rule = d.v.rule, rect = { table.unpack(d.v.rect, k, k + 3) }, from = d.v.from,
+            colour = d.v.colour, turn = d.v.turn }
+          if row.rule == "logo" then
+            -- drawn as a crest, in a pass of its own for each logo (paint_team)
+            row.rule = "crest"
+            s.paint.logo_rows[#s.paint.logo_rows + 1] = row
+          else
+            rows[#rows + 1] = row
+          end
+        end
       end
     elseif d.entry == "MenuSceneFile" and s then
       if d.v.filter == "" or d.v.key == "" or string.find(string.lower(d.v.key), string.lower(d.v.filter), 1, true) then
@@ -1126,9 +1154,9 @@ local function cover_hold()
   return true
 end
 
--- The bright-fade object's layers as the engine draws them now (Render.BrightFadeColor, nie.exe v7.2.1 0x1751E10):
+-- The bright-fade object's layers as the engine draws them now (Render.BrightFadeColor, nie.exe v7.3.1 0x174F740):
 -- per layer FADE_LAYER_SIZE bytes, the start colour at +0x00, the target at +0x10, the progress (u16, 65535 = done) at
--- +0x28; FadeInAll (0x1752120) walks FADE_LAYERS layers. "layer alpha 0 a, 1 a, …" (1 = black): logged when a root
+-- +0x28; FadeInAll (0x174FA50) walks FADE_LAYERS layers. "layer alpha 0 a, 1 a, …" (1 = black): logged when a root
 -- menu opens over the scene (docs/framework/menu-scene.md «Black under the root menu: the title's start»).
 K.FADE_LAYER_SIZE, K.FADE_LAYERS, K.FADE_DONE = 0x3C, 4, 65535
 
@@ -1497,7 +1525,7 @@ function MenuScene.PitchSet(s)
 end
 
 -- A root menu over the scene opens as the title's top menu (title_main, MenuScene.RootPending), never through the rpg
--- scene's MenuState (rpg state 8): MenuState::Enter (0x14215A0) builds `SceneMenu` and pauses the field (the rpg scene's
+-- scene's MenuState (rpg state 8): MenuState::Enter (0x141EA20) builds `SceneMenu` and pauses the field (the rpg scene's
 -- byte +0x1004), so the kept map is not drawn under it (loader.log 2026-11-25 14:44: «Game modes» on a flat grey screen);
 -- TitleMenuState (25) builds `SceneTitle`, under which the map is drawn and its people move, as under the main menu.
 -- Its team photo is the scene's actor list from the hand-over on (MenuScene.Actors while switching): the root menu's
@@ -1552,24 +1580,61 @@ local function unhex(h)
   return (h:gsub("%x%x", function(x) return string.char(tonumber(x, 16)) end))
 end
 
--- the scene's atlas painted in kit `kit` (a uniform_config nameId) and served for this run; kit 0 = the game's atlas
+-- CMND_VRFW_MENU_SCENE_DRESS(key, kit, emblem, logos) -> 1 | 0, why: scene `key` is painted for this team from its next
+-- entry on (kit: a uniform_config nameId, emblem: an emblem id, 0 = the crest of the team that wears the kit, logos: the
+-- pictures of the `logo` rows, names of the emblem folder with commas between); kit 0 = the active team again.
+function MenuScene.Dress(key, kit, emblem, logos)
+  local s = by_key[tostring(key or "")]
+  if not s then return 0, "unknown scene" end
+  if not s.paint then return 0, "the scene has no paint_atlas" end
+  kit = Id.unsigned(tonumber(kit) or 0)
+  s.paint.dress = kit ~= 0 and { kit = kit, emblem = Id.unsigned(tonumber(emblem) or 0),
+    logos = tostring(logos or "") } or nil
+  return 1
+end
+
+-- The logos (names with commas between) laid over the atlas `paint_team` just served: the k-th rectangle of the logo rows
+-- shows the k-th logo, the list again from its start when it is shorter. One pass over the served copy for each logo; one that
+-- fails is a warning and leaves its rectangles as the map draws them.
+local function paint_logos(s, kit, logos)
+  local names, p = {}, s.paint
+  for name in logos:gmatch("[^,]+") do names[#names + 1] = name end
+  for i, name in ipairs(names) do
+    local rows = {}
+    for k = i, #p.logo_rows, #names do rows[#rows + 1] = p.logo_rows[k] end
+    if #rows > 0 then
+      local ok, n, why = pcall(VRFW.files.serve_team_paint, p.key, p.key, rows, p.tolerance, p.reference, kit, name)
+      if not ok or n == nil then
+        warn(string.format("team paint %s: logo %s not painted: %s", s.key, name, tostring(ok and why or n)))
+      end
+    end
+  end
+end
+
+-- the scene's atlas painted in kit `kit` (a uniform_config nameId; the scene's own team comes first, MenuScene.Dress),
+-- with its team's crest, and served for this run; kit 0 = the game's atlas
 local function paint_team(s, kit)
   local p = s.paint
   if not p or #p.rows == 0 then return end
+  local emblem, logos = 0, ""
+  if p.dress then kit, emblem, logos = p.dress.kit, p.dress.emblem, p.dress.logos end
+  if emblem == 0 then emblem = VRFW.catalogue.uniform_crest(kit) end
   if kit == 0 then
     if p.on then pcall(VRFW.files.redirect, p.filter, nil) p.on = false end
     info(string.format("team paint %s: no team kit, the game's atlas", s.key))
     return
   end
-  if p.kit ~= kit then
+  if p.kit ~= kit or p.emblem ~= emblem or p.logos ~= logos then
     local started_ms = VRFW.now_ms()
-    local ok, n, why = pcall(VRFW.files.serve_team_paint, p.key, p.atlas, p.rows, p.tolerance, p.reference, kit)
+    local ok, n, why = pcall(VRFW.files.serve_team_paint, p.key, p.atlas, p.rows, p.tolerance, p.reference, kit,
+      VRFW.catalogue.emblem_key(emblem) or "")
     if not ok or n == nil then
       warn(string.format("team paint %s: kit 0x%08X not painted (%s): the game's atlas", s.key, kit, tostring(ok and why or n)))
       if p.on then pcall(VRFW.files.redirect, p.filter, nil) p.on = false end
       return
     end
-    p.kit = kit
+    paint_logos(s, kit, logos)
+    p.kit, p.emblem, p.logos = kit, emblem, logos
     info(string.format("team paint %s: %s painted for kit 0x%08X, %d pixels, %.0f ms", s.key, p.atlas, kit, n, VRFW.now_ms() - started_ms))
   end
   local ok, done, why = pcall(scene_redirect, s, p.filter, p.key)
@@ -3143,10 +3208,10 @@ function Photo.summary(out)
   return table.concat(order, ", ")
 end
 
--- A face-off ([[VRFW.Menu.SceneDuel]], docs/framework/menu-scene.md «A rival before the team photo»): one person a
--- screen over the root menu names (CMND_VRFW_MENU_SCENE_DUEL), standing before the root menu's team photo, which stays.
+-- A face-off ([[VRFW.Menu.SceneDuel]], docs/framework/menu-scene.md «People before the team photo»): the people a screen
+-- over the root menu names (CMND_VRFW_MENU_SCENE_DUEL), one per declared place, before the root menu's team photo.
 local Duel = {}
-Duel.SLOT = 2001
+Duel.SLOT = 2001       -- the actor slot of the first place; place n stands on SLOT + n - 1
 
 -- The person of a face-off: "<chara_base>:<motion set>:<uniform>:<field|keeper>[:captain][:away]" -> table, or nil.
 function Duel.person(text)
@@ -3158,37 +3223,56 @@ function Duel.person(text)
     captain = marks.captain == true, away = marks.away == true }
 end
 
--- Scene `s`'s team photo actor list `photo` with face-off `du`'s person added on a slot of his own (a new person takes the
--- slot: the old one leaves as he comes); the photo's own list is not touched (it is kept for the next asks).
-function Duel.actors(s, du, photo)
-  local p, d = du.person, du.d
-  if not p then return photo end
-  local out = { n = 0 }
-  for k, v in pairs(photo) do
-    if type(k) ~= "number" then out[k] = v end
-  end
-  for i = 1, photo.n do out[i] = photo[i] end
-  out.n = photo.n
-  local clip = D.id_of(d.clip) or 0
-  local id = string.format("duel:%s:%.0f:%s:%.0f:%s%s%s", du.id, p.base, p.set, p.uniform,
+-- Person `p` of face-off `du` as the actor of its place number `n`.
+function Duel.actor(s, du, p, n)
+  local d, place = du.d, du.d.places[n]
+  local clips = place.clip or d.clip
+  local clip = D.id_of(clips) or 0
+  local id = string.format("duel:%s:%d:%.0f:%s:%.0f:%s%s%s", du.id, n, p.base, p.set, p.uniform,
     p.keeper and "keeper" or "field", p.captain and ":captain" or "", p.away and ":away" or "")
-  out.n = out.n + 1
-  out[out.n] = { id = id, base = p.base, set = p.set, pack = d.pack, kit = p.uniform, keeper = p.keeper,
+  return { id = id, base = p.base, set = p.set, pack = d.pack, kit = p.uniform, keeper = p.keeper,
     role = p.keeper and "keeper" or "player", uniform = p.uniform, uniform_kind = p.keeper and "keeper" or "field",
     captain = p.captain, away = p.away, face = s.actor_face, hold_face = s.actor_hold_face,
-    slot = Duel.SLOT, x = d.x, y = d.y or 0, z = d.z, rot = d.rot, clip = clip, clip_list = { clip }, clips = d.clip }
-  out.sig = (photo.sig or "") .. "," .. id
+    slot = Duel.SLOT + n - 1, x = place.x, y = place.y or 0, z = place.z, rot = place.rot,
+    clip = clip, clip_list = { clip }, clips = clips }
+end
+
+-- Scene `s`'s team photo actor list `photo` as the actor service gets it: with the shown face-off's people added on slots
+-- of their own (a new person takes the slot: the old one leaves as he comes), `only` = the slots drawn while the face-off
+-- hides the photo, `cut` = the seconds of a cut through black that waits for the service (MenuScene.DuelCut). The photo's
+-- own list is not touched (it is kept for the next asks).
+function Duel.actors(s, photo)
+  local du = run.duel_shown
+  if not du and not run.cut then return photo end
+  local out = {}
+  for k, v in pairs(photo) do out[k] = v end
+  out.cut = run.cut
+  if not du then return out end
+  local d, only = du.d, {}
+  for n = 1, #d.places do
+    local p = du.people[n]
+    if p then
+      local a = Duel.actor(s, du, p, n)
+      out.n = out.n + 1
+      out[out.n] = a
+      out.sig = (out.sig or "") .. "," .. a.id
+      only[#only + 1] = a.slot
+    end
+  end
+  if d.alone == true then out.only = only end
   if du.logged ~= out.sig then
     du.logged = out.sig
-    local cap = nil
-    for i = 1, photo.n do
-      if photo[i].photo == "captain" then cap = photo[i] end
+    for i = photo.n + 1, out.n do
+      local a = out[i]
+      info(string.format("face-off %s actors: %s at (%.2f, %.2f, %.2f) rot %.1f", du.id, a.id, a.x, a.y, a.z, a.rot))
     end
-    info(string.format("face-off %s actors: person at (%.2f, %.2f, %.2f) rot %.1f; photo captain %s", du.id, d.x, d.y or 0,
-      d.z, d.rot, cap and string.format("at (%.2f, %.2f, %.2f) rot %.1f", cap.x, cap.y or 0, cap.z, cap.rot or 0) or "none"))
+    if #only == 0 then info(string.format("face-off %s actors: nobody", du.id)) end
   end
   return out
 end
+
+-- No face-off any more, with nothing moved (the root menu or the scene itself ends).
+function Duel.clear() run.duel, run.duel_shown, run.cut = nil, nil, nil end
 
 function MenuScene.Actors(key)
   local s = by_key[tostring(key or "")]
@@ -3203,9 +3287,8 @@ function MenuScene.Actors(key)
       -- the root menu keeps the room black until this first set stands (MenuScene.RootMenu `people`) and its fade-in
       -- shows them: the first set is shown at once
       photo.stagger_frames, photo.room_waits = s.actor_stagger_frames, 1
-      -- a face-off asked by a screen over the root menu (MenuScene.Duel): its person joins the photo
-      if run.duel then return Duel.actors(s, run.duel, photo) end
-      return photo
+      -- a face-off asked by a screen over the root menu (MenuScene.Duel): its people join the photo or hide it
+      return Duel.actors(s, photo)
     end
     local out, ids = { n = 0 }, {}
     for _, p in ipairs(actor_lists[s.key] or {}) do
@@ -3283,12 +3366,13 @@ function MenuScene.CharaFaceHold(handle, on)
   return text
 end
 
--- CMND_VRFW_SCN_CHARA_MOTION_PACK(handle, set, pack): motion pack `pack` (p060, p500…) of motion set `set` loaded onto
--- a scene character, from where the game's character tables place it (VRFW.character.pack_file).
+-- CMND_VRFW_SCN_CHARA_MOTION_PACK(handle, set, pack): motion pack `pack` (p060, p500…, or a bank of a mod's
+-- `[[VRFW.AnimationClip]] bank`) of motion set `set` loaded onto a scene character, from where the game's character
+-- tables place it (VRFW.character.pack_file).
 function MenuScene.CharaMotionPack(handle, set, pack)
   set, pack = tostring(set or ""), tostring(pack or "")
   if not set:match("^%w+$") then return false, "no motion set" end
-  if not pack:match("^p%d+$") then return false, "no motion pack (" .. pack .. ")" end
+  if not pack:match("^[%l%d_]+$") then return false, "no motion pack (" .. pack .. ")" end
   local api = VRFW.map_npcs
   if not api or not api.attach_motion_pack then return false, "no VRFW.map_npcs.attach_motion_pack (an older framework DLL)" end
   local path = VRFW.character.pack_file(set, pack)
@@ -3426,7 +3510,12 @@ VRFW.on("game:reset", function(ev)
     -- the cover is not keyed by the object, so the bright-fade object the reset builds is black from its first fade.
     local okc, why = cover_hold()
     info(okc and "black cover kept through the entry's reset" or ("the entry's black cover lost at the reset (" .. tostring(why) .. ")"))
+  elseif run.reset_cover and not run.reset_cover.kept then
+    run.reset_cover.kept = true
+    local okc, why = cover_hold()
+    if not okc then warn("the straight reset's black cover lost at the reset (" .. tostring(why) .. ")") end
   else
+    run.reset_cover = nil
     cover_release("game reset")
   end
   run.placed = 0
@@ -3441,7 +3530,7 @@ VRFW.on("game:reset", function(ev)
   run.hud_fix, run.people_check = nil, nil
   run.root_menu, run.root_pending = nil, nil   -- a root menu over the scene's map ends with it
   run.photo = nil                    -- and its team photo
-  run.duel = nil                     -- and a face-off
+  Duel.clear()                       -- and a face-off
   actors_news()
   Photo.create_probe(false, "the game reset")
   if travel_target then
@@ -3636,13 +3725,34 @@ function MenuScene.CameraStop(why)
   cam.kept = 0
 end
 
-local function remember_own_pose(name, c)
-  local v = {}
-  for _, f in ipairs({ "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ", "Fov" }) do
-    v[f] = field(c, f)
-    if type(v[f]) ~= "number" or v[f] ~= v[f] then return end
+-- Where a camera's pose is in its struct: the eye (PosX, Y, Z), the look-at point (TargetX, Y, Z), three floats in a row
+-- each, and the vertical fov. Asked once; nil while the game profile names none of them.
+local function pose_at()
+  if cam.offsets == nil then
+    local eye, target, fov = Memory.field_of("Camera", "PosX"), Memory.field_of("Camera", "TargetX"), Memory.field_of("Camera", "Fov")
+    if eye == nil or target == nil or fov == nil then return nil end
+    cam.offsets = { eye = eye, target = target, fov = fov }
   end
-  local read = { eye = { v.PosX, v.PosY, v.PosZ }, target = { v.TargetX, v.TargetY, v.TargetZ }, fov = v.Fov * 180 / math.pi }
+  return cam.offsets
+end
+
+-- The pose of the camera at `at` as values of `kind` ("f32", or "u32" for the raw words): eye, look-at point, fov
+-- (radians); nil when it cannot be read.
+local function read_pose(at, kind)
+  local offsets = pose_at()
+  if offsets == nil then return nil end
+  local eye, target = Memory.read_array(kind, at + offsets.eye, 3), Memory.read_array(kind, at + offsets.target, 3)
+  local fov = Memory.read(kind, at + offsets.fov)
+  if eye == nil or target == nil or fov == nil then return nil end
+  return eye, target, fov
+end
+
+local function remember_own_pose(name, eye, target, fov)
+  if eye == nil or fov ~= fov then return end
+  for k = 1, 3 do
+    if eye[k] ~= eye[k] or target[k] ~= target[k] then return end
+  end
+  local read = { eye = eye, target = target, fov = fov * 180 / math.pi }
   local last = written_pose[name]
   if last then
     local moved = 0
@@ -3663,32 +3773,28 @@ local function remember_own_pose(name, c)
     name, read.eye[1], read.eye[2], read.eye[3], read.target[1], read.target[2], read.target[3], read.fov))
 end
 
--- True when camera view `c` holds pose `p` already (eye, target within float precision, fov in radians).
-K.POSE_FIELDS = { "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ" }
-local function holds_pose(c, p)
-  local want = { p.eye[1], p.eye[2], p.eye[3], p.target[1], p.target[2], p.target[3] }
-  for i, f in ipairs(K.POSE_FIELDS) do
-    local v = field(c, f)
-    if type(v) ~= "number" or math.abs(v - want[i]) > K.POSE_HELD_METRES then return false end
+-- True when the pose a camera was read with (read_pose) is pose `p` already (eye, target within float precision, fov in
+-- radians).
+local function holds_pose(p, eye, target, fov)
+  if eye == nil then return false end
+  for k = 1, 3 do
+    -- (a NaN fails both tests)
+    if not (math.abs(eye[k] - p.eye[k]) <= K.POSE_HELD_METRES and math.abs(target[k] - p.target[k]) <= K.POSE_HELD_METRES) then
+      return false
+    end
   end
-  local fov = field(c, "Fov")
-  return type(fov) == "number" and math.abs(fov - p.fov * math.pi / 180) <= 1e-5
+  return math.abs(fov - p.fov * math.pi / 180) <= 1e-5
 end
 
 -- Tell the hook that camera `c` holds this frame's pose: its pre_when key (eye x|y, look-at x|y, eye z|look-at z,
 -- frame|fov as raw words) goes into HELD_TABLE as the only entry, so the calls left in this frame that find the camera
 -- unchanged run no script; the next frame's key differs, so its first call comes here and moves the shot on.
-K.HELD_FIELDS = { "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ", "Fov" }
 local function mark_held(at)
   local frame = VRFW.frame_number()
   if frame == 0 then return end   -- no frame clock: every call asks the script
-  local w = {}
-  for _, f in ipairs(K.HELD_FIELDS) do
-    local off = Memory.field_of("Camera", f)
-    w[f] = off and Memory.read("u32", at + off)
-    if type(w[f]) ~= "number" then return end
-  end
-  local key = { { w.PosY, w.PosX }, { w.TargetY, w.TargetX }, { w.PosZ, w.TargetZ }, { frame % K.WORD, w.Fov } }
+  local eye, target, fov = read_pose(at, "u32")
+  if eye == nil then return end
+  local key = { { eye[2], eye[1] }, { target[2], target[1] }, { eye[3], target[3] }, { frame % K.WORD, fov } }
   pcall(VRFW.native.table_replace, K.HELD_TABLE, nil, { { key, 1 } })
 end
 
@@ -3706,20 +3812,22 @@ local function on_camera_view(ev)
   if frame == 0 then frame = -now() end   -- no frame clock: one pose per millisecond
   if cam.pose_at ~= frame or cam.pose_to ~= cam.to then cam.pose, cam.pose_at, cam.pose_to = pose_now(s, now()), frame, cam.to end
   local p = cam.pose
-  if name ~= nil and name ~= s.camera_crc then remember_own_pose(name, c) end
+  local at = ev.args[1]
+  local eye, target, cur = read_pose(at, "f32")
+  if name ~= nil and name ~= s.camera_crc then remember_own_pose(name, eye, target, cur) end
   -- The game asks Camera.UpdateView many times a frame (about 190 for RpgCamera: 135136 calls in 12 s of the modes hub,
   -- loader.log 2026-12-05 03:01:50), and each call wrote the pose and made the camera's matrices stale again
   -- (`menu_scene.lua hook 73.71 ms/s (3532/s)`). A camera that already holds the pose is left as it is: only a call
   -- that finds another pose (the shot moved on, or the engine wrote its own) writes and marks the matrices stale.
-  if holds_pose(c, p) then
+  if holds_pose(p, eye, target, cur) then
     cam.kept = (cam.kept or 0) + 1
-    mark_held(ev.args[1])
+    mark_held(at)
     return nil
   end
-  local ok = write(c, "PosX", p.eye[1]) and write(c, "PosY", p.eye[2]) and write(c, "PosZ", p.eye[3])
-    and write(c, "TargetX", p.target[1]) and write(c, "TargetY", p.target[2]) and write(c, "TargetZ", p.target[3])
+  local offsets = pose_at()
+  local ok = offsets ~= nil and Memory.write_array("f32", at + offsets.eye, p.eye)
+    and Memory.write_array("f32", at + offsets.target, p.target)
   local fov = p.fov * math.pi / 180
-  local cur = field(c, "Fov")
   if type(cur) == "number" and math.abs(cur - fov) > 1e-5 then
     ok = write(c, "Fov", fov) and write(c, "ProjDirty", 1) and ok
   end
@@ -3749,7 +3857,7 @@ local function on_camera_view(ev)
     end
   end
   cam.writes = cam.writes + 1
-  if ok then mark_held(ev.args[1]) end
+  if ok then mark_held(at) end
   if cam.writes == 1 then
     info(string.format("first camera write (%s); its clip planes %s .. %s", tostring(ok), tostring(field(c, "ClipNear")),
       tostring(field(c, "ClipFar"))))
@@ -3964,20 +4072,49 @@ function MenuScene.Shot(key, tile)
   return now_name
 end
 
--- CMND_VRFW_MENU_SCENE_DUEL(duel, person) -> true | false, why: face-off `duel` of the scene under the root menu up
--- now, with `person` (a Duel.person text; "" or nil = nobody) before the team photo; `duel` = "" ends it (the person
--- leaves, the root menu's shot comes back). The camera moves to the face-off's shot when it starts, not at each change.
-function MenuScene.Duel(duel, person)
+-- The face-off asked last stands now (none: the photo alone again): its people from the next list on, and the camera at
+-- its shot, or back at the root menu's. `cut`: at once, else by the shot's own move.
+function Duel.apply(cut)
+  local s, rm = scene(), run.root_menu
+  local was, is = run.duel_shown, run.duel
+  run.duel_shown, run.cut = is, nil
+  if s and rm and cam.on and cam.scene == s and (was and was.id) ~= (is and is.id) then
+    local shot = is and (is.d.shot or "") or (rm.shot ~= "" and rm.shot or s.default_shot)
+    local why = is and ("face-off " .. is.id) or ("face-off " .. was.id .. " ended")
+    if shot ~= "" then
+      set_shot(s, shot, cut and (why .. ", a cut through black") or why)
+      if cut then cam.from = nil end
+    end
+  end
+  actors_news()
+end
+
+-- The face-off asked last (run.duel) comes: at once, or through black when it declares cut_seconds (the actor service
+-- fades the room out, calls MenuScene.DuelCut under the black and fades the room in once the people stand).
+function Duel.change(d)
+  local cut = tonumber(d.cut_seconds) or 0
+  if cut > 0 and run.photo then
+    run.cut = run.cut or cut
+    actors_news()
+  else
+    Duel.apply(false)
+  end
+end
+
+-- CMND_VRFW_MENU_SCENE_DUEL(duel, person...) -> true | false, why: face-off `duel` of the scene under the root menu up
+-- now, with one Duel.person text per declared place, in their order ("" or nil = nobody there); `duel` = "" ends it
+-- (they leave, the root menu's shot comes back). The camera moves to the face-off's shot when it starts, not at each
+-- change of people, who all change at once.
+function MenuScene.Duel(duel, ...)
   local s, rm = scene(), run.root_menu
   if run.state ~= "up" or not s or not rm then return false, "no root menu is up over a scene" end
   duel = tostring(duel or "")
   if duel == "" then
     if run.duel then
-      local was = run.duel.id
+      local was = run.duel
       run.duel = nil
-      actors_news()
-      if cam.on and cam.scene == s then set_shot(s, rm.shot ~= "" and rm.shot or s.default_shot, "face-off " .. was .. " ended") end
-      info(string.format("face-off %s ended: the root menu %s's photo stands alone again", was, rm.menu))
+      Duel.change(was.d)
+      info(string.format("face-off %s ended: the root menu %s's photo stands alone again", was.id, rm.menu))
     end
     return true
   end
@@ -3986,20 +4123,34 @@ function MenuScene.Duel(duel, person)
     warn(string.format("face-off %s: scene %s declares no such [[VRFW.Menu.SceneDuel]]", duel, s.key))
     return false, "no such face-off"
   end
-  local who = tostring(person or "")
-  if who ~= "" and not d.placed then
-    warn(string.format("face-off %s: a person was asked (%s) but it declares no place for one", duel, who))
-    return false, "no place for a person"
+  local texts, people = {}, {}
+  for n = 1, select("#", ...) do
+    local text = tostring((select(n, ...)) or "")
+    if text ~= "" and d.places[n] == nil then
+      warn(string.format("face-off %s: person %d was asked (%s) but it declares %d place(s)", duel, n, text, #d.places))
+      return false, "no place for a person"
+    end
+    if d.places[n] ~= nil then texts[n], people[n] = text, Duel.person(text) or false end
   end
+  local text = table.concat(texts, " / ")
   local starts = not run.duel or run.duel.id ~= duel
-  local changed = starts or run.duel.text ~= who
-  run.duel = { id = duel, d = d, text = who, person = Duel.person(who) }
-  if changed then
+  if not starts and run.duel.text == text then return true end
+  run.duel = { id = duel, d = d, text = text, people = people }
+  info(string.format("face-off %s: %s", duel, text ~= "" and text or "nobody"))
+  if starts then
+    Duel.change(d)
+  elseif run.duel_shown and run.duel_shown.id == duel then
+    run.duel_shown = run.duel
     actors_news()
-    info(string.format("face-off %s: %s", duel, who ~= "" and who or "nobody"))
   end
-  if starts and (d.shot or "") ~= "" and cam.on and cam.scene == s then set_shot(s, d.shot, "face-off " .. duel) end
   return true
+end
+
+-- CMND_VRFW_MENU_SCENE_DUEL_CUT() -> 1 | 0: the actor service's room is black: the face-off that waited for it stands now.
+function MenuScene.DuelCut()
+  if not run.cut then return 0 end
+  Duel.apply(true)
+  return 1
 end
 
 function MenuScene.Home(key, on)
@@ -4147,14 +4298,14 @@ local function declared_return(action)
   return ""
 end
 
-function MenuScene.Pending(action)
+function MenuScene.Pending(action, to)
   action = tostring(action or "")
   if action == "" then
     if pending then info(string.format("pending action %s dropped", pending.action)) end
     pending = nil
     return 1
   end
-  pending = { action = action, at = now(), back_to = declared_return(action) }
+  pending = { action = action, at = now(), back_to = to ~= nil and tostring(to) or declared_return(action) }
   info(string.format("pending action %s: for the menu after the leave%s", action,
     pending.back_to ~= "" and (", its Back to the " .. pending.back_to) or ""))
   return 1
@@ -4220,6 +4371,35 @@ local function entry_cover_hold(key)
   run.entry_cover = okc and { key = key, at = now() } or nil
   if run.entry_cover then state_news() end   -- its time limit runs: the pollers watch it (MenuScene.State's 7th value)
   return okc and "black cover held through the reset" or ("no black cover: " .. tostring(why))
+end
+
+-- The black cover of a straight reset into a menu without a scene (VRFW.reset.straight `cover`): a plain fade to black
+-- ends with the bright-fade object the reset replaces, and the engine's grey clear colour showed until the menu's first
+-- fade. Held now, kept through that one reset, released by the menu ("uncover_reset") or after K.RESET_COVER_MS.
+local function reset_cover_release(why)
+  if run.reset_cover == nil then return end
+  run.reset_cover = nil
+  cover_release(why)
+end
+
+local function reset_cover_hold()
+  local okc, why = cover_hold()
+  if not okc then
+    warn("no black cover for the straight reset: " .. tostring(why))
+    return false
+  end
+  run.reset_cover = { at = now() }
+  if VRFW.job.running("menu_scene_reset_cover") then return true end
+  VRFW.job.start("menu_scene_reset_cover", function()
+    while run.reset_cover ~= nil do
+      if now() - run.reset_cover.at > K.RESET_COVER_MS then
+        reset_cover_release("the menu of the straight reset never lifted it")
+        return
+      end
+      VRFW.job.step()
+    end
+  end)
+  return true
 end
 
 -- CMND_VRFW_MENU_SCENE_WALK(key, faded) -> 1 | 2, seconds | 0, why: a main menu entry walks into a selectable walkable
@@ -4391,6 +4571,7 @@ function MenuScene.Get(key)
     mode_label_scale = s.mode_label_scale, home_shot = s.home_shot,
     hide_layers = hide, close_menus = close, map_tags_on = tags_on, map_tags_off = tags_off, timeout_ms = s.timeout_ms, people = s.people, people_as = s.people_as, guests_as = s.guests_as, spots = #s.spots,
     walk = s.walk and 1 or 0, walk_fade_seconds = s.walk_fade_seconds, remember_position = s.remember_position and 1 or 0,
+    entry_story = s.entry_story,
     walk_page_metres = s.walk_page_metres, walk_page_rearm_metres = s.walk_page_rearm_metres,
     walk_talk_facing_degrees = s.walk_talk_facing_degrees,
     walk_player_page = s.walk_player_page and 1 or 0,
@@ -4695,7 +4876,8 @@ end
 function MenuScene.RootClosed(menu)
   local s, rm = scene(), run.root_menu
   if not s or not rm or rm.menu ~= tostring(menu or "") then return 0 end
-  run.root_menu, run.root_pending, run.photo, run.duel = nil, nil, nil, nil
+  run.root_menu, run.root_pending, run.photo = nil, nil, nil
+  Duel.clear()
   actors_news()
   Photo.create_probe(false, "root menu " .. rm.menu .. " closed")
   if by_menu[s.menu] ~= s.key and selected[s.menu] ~= s.key then
@@ -4794,7 +4976,8 @@ end
 -- back into a scene's root menu»): ROOT_WAY.hand_over = the open root menu hands over to it now (no reset: the run is at
 -- `options` at once), ROOT_WAY.reset = the carried game's straight reset opens it (the run goes to `options` at that
 -- reset); none = the title loads the scene (it reads the save). MenuScene.Travel("cancel") takes a straight way back.
--- `asked` = true: the menu itself asks for its scene; a root menu declared with `on_request` is refused without it.
+-- `asked` = true: the menu itself asks for its scene; a root menu declared with `on_request` is refused without it. A
+-- scene's key: the menu asks for that scene (a root menu more than one scene declares).
 function MenuScene.RootEnter(menu, home, way, asked)
   local wanted = tonumber(menu)
   menu = tostring(menu or "")
@@ -4807,7 +4990,7 @@ function MenuScene.RootEnter(menu, home, way, asked)
         if Id.unsigned(D.id_of(name) or 0) == Id.unsigned(wanted) then rm, menu = r, name end
       end
     end
-    if rm and (asked == true or not rm.on_request) then
+    if rm and (asked == s.key or asked == true or not asked and not rm.on_request) then
       apply_map_from(s, home)
       selected[s.menu], root_entry = s.key, { key = s.key, rm = rm, at_reset = way == ROOT_WAY.reset }
       local covered = entry_cover_hold(s.key)
@@ -4837,7 +5020,8 @@ function MenuScene.RootMenu(menu)
     set_state("up", string.format("root menu %s up over the kept map", rm.menu))
   end
   -- its team photo: the scene's actors stand as it while the menu is up (MenuScene.Actors)
-  run.photo, run.duel = nil, nil
+  run.photo = nil
+  Duel.clear()
   if rm.photo ~= "" then
     if s.photos and s.photos[rm.photo] then
       run.photo = rm.photo
@@ -4919,6 +5103,11 @@ function MenuScene.Set(s, arg)
   s = tostring(s or "")
   if s == "failed" then
     fail(arg or "reported by the game's Lua")
+    return 1, run.state
+  end
+  if s == "cover_reset" then return reset_cover_hold() and 1 or 0, run.state end
+  if s == "uncover_reset" then
+    reset_cover_release(tostring(arg))
     return 1, run.state
   end
   if s == "uncover" then

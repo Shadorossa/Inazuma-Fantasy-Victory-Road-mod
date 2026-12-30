@@ -1,0 +1,44 @@
+type = "VRFW.Menu"
+# The people's badges over their players in a local multiplayer match (graft vrfw_local_labels,
+# docs/framework/local-multiplayer.md «The labels»): per person, 14 people (7 against 7), a quad with the badge and one
+# with the name on it, in the match play HUD, where the game's face bubbles over the players live. The graft opens them.
+# Both objects hang from the screen's top left, as the face bubbles do, so a position means the same at every screen width.
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_label_plate"
+from = "cmn01_10_new_icon"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 205 } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_local_label_name"
+from = "cmn01_10_new_icon"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 206 } }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+changes = [
+  { add_layer = { name = "vrfw_local_label_plate", object = "vrfw_local_label_plate", count = 14, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] }, resources = ["#/menu/220_img/vrfw_local_people/vrfw_local_people.g4tx"] },
+  { add_layer = { name = "vrfw_local_label_name", object = "vrfw_local_label_name", count = 14, after = "vrfw_local_label_plate", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+]

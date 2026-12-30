@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Thor_Nado"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#8388CA", face = "#B7DCE5", iris = "", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#8388CA", face = "#B7DCE5", iris = "#FD77F0" }
 stats = { kick = 271, control = 196, technique = 201, pressure = 215, physical = 213, intelligence = 209, agility = 266, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Nitro_Slap" = 7,
-  "VR.Technique.Willy_Willy" = 37,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Tornado_Tunnel" = 53,
-}
+[techniques]
+"VR.Technique.Nitro_Slap" = 7
+"VR.Technique.Willy_Willy" = 37
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Tornado_Tunnel" = 53
 
-[edit.passive]
-name = {
-  en = "Light Feet",
-  es = "Pies ligeros",
-  fr = "Pieds légers",
-  de = "Leichte Füße",
-  it = "Piedi leggeri",
-  pt = "Pés leves",
-  ja = "軽やかな足",
-  zh_hans = "轻盈步伐",
-  zh_hant = "輕盈步伐",
-}
+[passive]
+name = "Light_Feet"
 effects = { move_speed = "+2%", to = "team" }

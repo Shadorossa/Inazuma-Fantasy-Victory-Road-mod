@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eolia_Amhart"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#A0B6A2", face = "#F1B67B", iris = "#9C4200", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#A0B6A2", face = "#F1B67B", iris = "#9C4200" }
 growth_pattern = "specialist"
 stats = { kick = 173, control = 275, technique = 207, pressure = 201, physical = 159, intelligence = 246, agility = 207, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jumping_Jack" = 13,
-  "VR.Technique.Air_Ride" = 28,
-  "VR.Technique.Hey_Presto" = 31,
-  "VR.Technique.Pancake_Defence" = 38,
-}
+[techniques]
+"VR.Technique.Jumping_Jack" = 13
+"VR.Technique.Air_Ride" = 28
+"VR.Technique.Hey_Presto" = 31
+"VR.Technique.Pancake_Defence" = 38
 
-[edit.passive]
-name = {
-  en = "Shared Leap",
-  es = "Salto compartido",
-  fr = "Saut partagé",
-  de = "Gemeinsamer Sprung",
-  it = "Salto condiviso",
-  pt = "Salto compartilhado",
-  ja = "共に跳ぶ",
-  zh_hans = "共同起跳",
-  zh_hant = "共同起跳",
-}
+[passive]
+name = "Shared_Leap"
 effects = { chain_shot_power = "+4%", per = "acrobat" }

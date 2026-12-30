@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Carter_Spaid"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#F6EBD8", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "", face = "#C9956B" }
 stats = { kick = 269, control = 251, technique = 219, pressure = 189, physical = 149, intelligence = 198, agility = 185, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heel_Kick" = 6,
-  "VR.Technique.Meteor_Blade" = 16,
-  "VR.Technique.Fire_Tornado" = 43,
-  "VR.Technique.Flurry_Dash" = 55,
-}
+[techniques]
+"VR.Technique.Heel_Kick" = 6
+"VR.Technique.Meteor_Blade" = 16
+"VR.Technique.Fire_Tornado" = 43
+"VR.Technique.Flurry_Dash" = 55
 
-[edit.passive]
-name = {
-  en = "Fire Tornado Specialist",
-  es = "Especialista en Tornado de fuego",
-  fr = "Spécialiste de la Tornade de feu",
-  de = "Feuertornado-Spezialist",
-  it = "Specialista del Tornado di fuoco",
-  pt = "Especialista em Tornado de Fogo",
-  ja = "ファイアトルネードのスペシャリスト",
-  zh_hans = "火焰龙卷风之专家",
-  zh_hant = "火焰龍捲風之專家",
-}
+[passive]
+name = "Fire_Tornado_Specialist"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = { family = "FireTornado" } }, to = "team" }

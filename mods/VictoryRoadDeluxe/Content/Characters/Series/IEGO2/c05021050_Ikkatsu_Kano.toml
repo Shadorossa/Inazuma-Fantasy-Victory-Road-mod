@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ikkatsu_Kano"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#959967", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#959967", face = "#F1B67C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 263, technique = 212, pressure = 190, physical = 209, intelligence = 240, agility = 194, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Swallow_Counter" = 1,
-  "VR.Technique.Mystifying_Mist" = 16,
-  "VR.Technique.Rising_Dragon" = 38,
-  "VR.Technique.Overnight_Fortress" = 39,
-}
+[techniques]
+"VR.Technique.Swallow_Counter" = 1
+"VR.Technique.Mystifying_Mist" = 16
+"VR.Technique.Rising_Dragon" = 38
+"VR.Technique.Overnight_Fortress" = 39
 
-[edit.passive]
-name = {
-  en = "One-Night Fortress",
-  es = "Fortaleza de una noche",
-  fr = "Forteresse d'une nuit",
-  de = "Festung einer Nacht",
-  it = "Fortezza di una notte",
-  pt = "Fortaleza de uma noite",
-  ja = "一夜城",
-  zh_hans = "一夜城",
-  zh_hant = "一夜城",
-}
+[passive]
+name = "One_Night_Fortress"
 effects = { recast_time = "-15%", if = { on_pitch = "wall" } }

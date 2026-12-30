@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jack_Wallside@IE1"
 tags = ["wall", "rookie"]
-
-[edit.base]
-birthday = { month = 7, day = 28 }
-
-[edit.model]
-colours = { hair = "#355F49", face = "#E5A671", iris = "#2C2B26", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#355F49", face = "#E5A671", iris = "#2C2B26" }
 growth_pattern = "specialist"
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, stamina = 198 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = { level = 1, grade = 1 },
-  "VR.Technique.Stone_Wall" = 23,
-  "VR.Technique.The_Mountain" = 35,
-  "VR.Technique.Wall_Of_Atlantis" = 56,
-}
+[base]
+birthday = { month = 7, day = 28 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.The_Wall" = { level = 1, grade = 1 }
+"VR.Technique.Stone_Wall" = 23
+"VR.Technique.The_Mountain" = 35
+"VR.Technique.Wall_Of_Atlantis" = 56
+
+[passive]
 name = {
   en = "Hold the Lead",
   es = "Defender la ventaja",
@@ -37,26 +29,26 @@ name = {
 }
 effects = { catch_and_block_power = "+2%", if = { score = "winning" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Wall"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Wall"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, stamina = 198 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, stamina = 198 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, stamina = 198 }
 rank = 5
 growth = "normal"
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.The_Wall" = 1,
   "VR.Technique.Stone_Wall" = 23,

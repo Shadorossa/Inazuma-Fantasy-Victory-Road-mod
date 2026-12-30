@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "star_spangled_unicorns"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Kazan_Castle_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Kazan_Castle_Stadium", image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx", image_name = "ev_ch_s25g001_0116", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Kazan_Castle_Stadium",
+      image = "ev_chronicle_img/ev_ch_s25g001_0116.g4tx",
+      image_name = "ev_ch_s25g001_0116",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ORION_06"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
 kit = "VR.Kit.Star_Spangled_Unicorns"
 emblem = "VR.Crest.Star_Spangled_Unicorns"
-tactics = ["VR.Technique.Three_Pronged_Attack", "VR.Technique.Sideline_Spears", "VR.Technique.Rolling_Thunder"]
-skills = []
+tactics = [
+  "VR.Technique.Three_Pronged_Attack",
+  "VR.Technique.Sideline_Spears",
+  "VR.Technique.Rolling_Thunder",
+]
 stadium = "VR.Stadium.Kazan_Castle_Stadium"
 captain = "VR.Character.Mark_Krueger@Orion"
 members = [
@@ -28,7 +41,7 @@ members = [
   { card = "VR.Character.Mark_Krueger@Orion", slot = 6, number = 9, techniques = { "VR.Technique.Grand_Fenrir" = { level = 1, grade = 4 }, "VR.Technique.The_Ikaros" = { level = 1, grade = 3 }, "VR.Technique.Tri_Pegasus" = { level = 1, grade = 3 }, "VR.Technique.The_Phoenix" = { level = 1, grade = 3 }, "VR.Awakening.Elemental_Catalyst" = 1 } },
   { card = "VR.Character.Dylan_Keats@Orion", slot = 9, techniques = { "VR.Technique.Unicorn_Boost" = { level = 1, grade = 4 }, "VR.Technique.Zigzag_Spark" = { level = 1, grade = 2 }, "VR.Technique.Revolution_V" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Awakening.Burning_Overdrive" = 1 } },
   { card = "VR.Character.Gabriel_Jax@Orion", techniques = { "VR.Technique.Revolution_V" = { level = 1, grade = 2 }, "VR.Technique.Tri_Pegasus" = 1, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Awakening.Instant_Burst" = 1 } },
-  { card = "VR.Character.Alex_Hawke@Orion", techniques = { "VR.Technique.Infinite_Wall" = { level = 1, grade = 1 }, "VR.Technique.Afterimage" = 1, "VR.Technique.Eagle_Buster" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
+  { card = "VR.Character.Alex_Hawke@Orion", techniques = { "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao" = { level = 1, grade = 1 }, "VR.Technique.Afterimage" = 1, "VR.Technique.Eagle_Buster" = 1, "VR.Awakening.Keepers_Grit" = 1 } },
   { card = "VR.Character.Corey_Washington", techniques = { "VR.Technique.Blade_Attack" = { level = 1, grade = 1 }, "VR.Technique.Acrobat_Bomber" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Bob_Bobbins", techniques = { "VR.Technique.Blade_Attack" = { level = 1, grade = 1 }, "VR.Technique.Zigzag_Spark" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Awakening.Ironclad_Guardian" = 1 } },
   { card = "VR.Character.Petie_Pooma@Orion", techniques = { "VR.Technique.Zigzag_Spark" = { level = 1, grade = 1 }, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Killer_Slide" = 1, "VR.Awakening.Instant_Burst" = 1 } },

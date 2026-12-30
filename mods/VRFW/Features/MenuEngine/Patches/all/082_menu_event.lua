@@ -11,6 +11,8 @@ do
   --- Internal: the why of VRFW.menu_event.on when the framework's commands do not answer yet (the loader turns them on
   --- at the end of its start, after the first menus ran): the subscription is made when they do (VRFW_menu_event_ready).
   E.LATER = "later"
+  --- VRFW.menu_event.MODEL_BUILT: the event the 3D model view sends each time a menu model is built.
+  E.MODEL_BUILT = "VRFW.menu_model_built"
 
   --- Internal: the feed subscriptions VRFW.menu_event.listen made in this menu, by owner: what the first call answered.
   E.listening = E.listening or {}

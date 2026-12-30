@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kitty_Spinster"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#E3964B", face = "#FAEFD6", iris = "#68919E", skin = "#FAEFD6" }
-
-[edit.param]
+colours = { hair = "#E3964B", face = "#FAEFD6", iris = "#68919E" }
 stats = { kick = 217, control = 284, technique = 198, pressure = 147, physical = 224, intelligence = 182, agility = 140, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tiger_Drive" = 9,
-  "VR.Technique.Cyclone_Sprint" = 18,
-  "VR.Technique.Jumping_Jack" = 19,
-  "VR.Technique.Matchlock_Bullet" = 35,
-}
+[techniques]
+"VR.Technique.Tiger_Drive" = 9
+"VR.Technique.Cyclone_Sprint" = 18
+"VR.Technique.Jumping_Jack" = 19
+"VR.Technique.Matchlock_Bullet" = 35
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

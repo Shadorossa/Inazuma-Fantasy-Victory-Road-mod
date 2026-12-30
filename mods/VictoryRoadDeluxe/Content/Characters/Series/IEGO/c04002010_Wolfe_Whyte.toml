@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wolfe_Whyte"
 tags = ["wall"]
-
-[edit.model]
 colours = { hair = "#785436", face = "#F1B77B", iris = "#40455C", skin = "#F1B67A" }
-
-[edit.param]
 stats = { kick = 203, control = 235, technique = 208, pressure = 243, physical = 161, intelligence = 254, agility = 198, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crystal_Barrier" = 3,
-  "VR.Technique.Ice_Block" = 20,
-  "VR.Technique.Snakebite" = 38,
-  "VR.Technique.All_Star" = 58,
-}
+[techniques]
+"VR.Technique.Crystal_Barrier" = 3
+"VR.Technique.Ice_Block" = 20
+"VR.Technique.Snakebite" = 38
+"VR.Technique.All_Star" = 58
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

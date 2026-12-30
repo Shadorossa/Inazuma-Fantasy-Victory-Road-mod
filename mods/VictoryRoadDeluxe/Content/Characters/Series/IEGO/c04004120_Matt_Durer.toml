@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Matt_Durer"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#264351", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#264351", face = "#BA8D6C", iris = "#000000", zones = { hair = "c04004120_hair.png" } }
 stats = { kick = 154, control = 216, technique = 221, pressure = 292, physical = 182, intelligence = 290, agility = 190, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 6,
-  "VR.Technique.Crystal_Barrier" = 30,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 6
+"VR.Technique.Crystal_Barrier" = 30
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.Bridge_To_Nowhere" = 38
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

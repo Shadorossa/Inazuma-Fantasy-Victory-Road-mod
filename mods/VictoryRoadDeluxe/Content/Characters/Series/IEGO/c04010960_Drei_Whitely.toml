@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Drei_Whitely"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6" }
 growth_pattern = "specialist"
 stats = { kick = 197, control = 254, technique = 254, pressure = 185, physical = 174, intelligence = 211, agility = 167, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 10,
-  "VR.Technique.Flurry_Dash" = 20,
-  "VR.Technique.Zephyr_Shot" = 31,
-  "VR.Technique.Dragon_Crash" = 34,
-}
 spirit = { "VR.Keshin.Black_Pawn" = 1 }
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[techniques]
+"VR.Technique.Dragster" = 10
+"VR.Technique.Flurry_Dash" = 20
+"VR.Technique.Zephyr_Shot" = 31
+"VR.Technique.Dragon_Crash" = 34
+
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

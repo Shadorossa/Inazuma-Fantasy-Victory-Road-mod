@@ -44,3 +44,48 @@ text = {
   zh_hans = "此存档槽由旧版本的模组创建，当前版本无法读取。未读取该存档。",
   zh_hant = "此存檔槽由舊版本的模組建立，目前版本無法讀取。未讀取該存檔。",
 }
+
+# the player cards past the game's own capacity (docs/framework/capacity.md): their file does not fit the loaded save
+[[add]]
+id = "vrfw_save_failed_cards_missing"
+text = {
+  en = "Some players of this save could not be loaded as they were last saved. Their file was not changed. Restore a backup of this save if you miss any.",
+  es = "Algunos jugadores de esta partida no se han podido cargar como se guardaron la última vez. Su archivo no se ha tocado. Si te falta alguno, recupera una copia de seguridad de la partida.",
+  fr = "Certains joueurs de cette sauvegarde n'ont pas pu être chargés tels qu'ils ont été enregistrés. Leur fichier n'a pas été modifié. S'il en manque, restaurez une copie de la sauvegarde.",
+  de = "Einige Spieler dieses Spielstands konnten nicht so geladen werden, wie sie zuletzt gespeichert wurden. Ihre Datei wurde nicht verändert. Falls jemand fehlt, stelle eine Sicherung des Spielstands wieder her.",
+  it = "Alcuni giocatori di questo salvataggio non sono stati caricati come erano stati salvati l'ultima volta. Il loro file non è stato modificato. Se ne manca qualcuno, ripristina una copia del salvataggio.",
+  pt = "Alguns jogadores deste salvamento não puderam ser carregados como foram salvos pela última vez. O arquivo deles não foi alterado. Se faltar algum, restaure uma cópia do salvamento.",
+  ja = "このセーブの一部の選手を、最後に保存した状態で読み込めませんでした。選手のファイルは変更していません。足りない選手がいる場合は、セーブのバックアップを復元してください。",
+  zh_hans = "此存档的部分球员无法按上次保存的状态读取。球员文件未被更改。如有球员缺失，请恢复该存档的备份。",
+  zh_hant = "此存檔的部分球員無法依上次儲存的狀態讀取。球員檔案未被更改。如有球員缺失，請還原該存檔的備份。",
+}
+
+# the bank past its cap (docs/framework/overflow.md §4b): {1} = how many players more than the cap
+[[add]]
+id = "vrfw_save_failed_bank_over"
+text = {
+  en = "Your bank is full and holds {1} player(s) over its limit: story players and rewards join even so. None is lost, but let some players go to sign new ones.",
+  es = "Tu banco está lleno y tiene {1} jugador(es) por encima del límite: los de la historia y los premios entran igualmente. No se pierde ninguno, pero deja marchar a algunos para poder fichar.",
+  fr = "Votre banque est pleine et compte {1} joueur(s) au-dessus de la limite : les joueurs de l'histoire et les récompenses arrivent quand même. Aucun n'est perdu, mais libérez-en pour pouvoir recruter.",
+  de = "Deine Bank ist voll und hat {1} Spieler über dem Limit: Spieler der Geschichte und Belohnungen kommen trotzdem dazu. Keiner geht verloren, aber lass einige gehen, um neue zu verpflichten.",
+  it = "La tua banca è piena e ha {1} giocatore/i oltre il limite: quelli della storia e i premi entrano comunque. Nessuno va perso, ma liberane qualcuno per poter ingaggiare.",
+  pt = "Seu banco está cheio e tem {1} jogador(es) acima do limite: os da história e os prêmios entram mesmo assim. Nenhum se perde, mas libere alguns para poder contratar.",
+  ja = "バンクがいっぱいで、上限を{1}人超えています。ストーリーの選手や報酬の選手は上限を超えても加わります。失われる選手はいませんが、新しく獲得するには選手を手放してください。",
+  zh_hans = "球员库已满，超出上限{1}人：剧情球员和奖励球员仍会加入。不会丢失任何球员，但要签下新球员，请先放走一些。",
+  zh_hant = "球員庫已滿，超出上限{1}人：劇情球員和獎勵球員仍會加入。不會遺失任何球員，但要簽下新球員，請先放走一些。",
+}
+
+# every card place is taken: the game could not add the player
+[[add]]
+id = "vrfw_save_failed_bank_no_place"
+text = {
+  en = "A player could not join: there is no room left for any more. Let some players go from the bank.",
+  es = "Un jugador no ha podido entrar: ya no cabe ninguno más. Deja marchar a algunos jugadores del banco.",
+  fr = "Un joueur n'a pas pu arriver : il n'y a plus aucune place. Libérez quelques joueurs de la banque.",
+  de = "Ein Spieler konnte nicht dazukommen: Es ist kein Platz mehr frei. Lass einige Spieler aus der Bank gehen.",
+  it = "Un giocatore non è potuto entrare: non c'è più posto. Libera qualche giocatore della banca.",
+  pt = "Um jogador não pôde entrar: não há mais espaço. Libere alguns jogadores do banco.",
+  ja = "選手が加われませんでした。もう空きがありません。バンクの選手を何人か手放してください。",
+  zh_hans = "有一名球员未能加入：已没有任何空位。请从球员库放走一些球员。",
+  zh_hant = "有一名球員未能加入：已沒有任何空位。請從球員庫放走一些球員。",
+}

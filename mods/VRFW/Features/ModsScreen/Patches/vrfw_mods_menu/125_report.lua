@@ -145,22 +145,6 @@ function CE.problem_count()
   return PR.count
 end
 
-local AB = {
-  ATTRIBUTION = Crc("CMND_VRFW_MM_ATTRIBUTION"),
-  attribution = nil, attribution_lang = nil,   -- {uses, marks, path, sprite, w, h}, false without DLSS; read once per language
-}
-
--- NVIDIA's attribution in the screen's language, or nil when the build has no DLSS.
-function CE.attribution()
-  local lang = Screen.lang()
-  if AB.attribution == nil or AB.attribution_lang ~= lang then
-    local built, uses, marks, path, sprite, w, h = Call(AB.ATTRIBUTION, lang)
-    AB.attribution = built == true and {uses = Str(uses), marks = Str(marks), path = Str(path), sprite = Str(sprite), w = Int(w), h = Int(h)} or false
-    AB.attribution_lang = lang
-  end
-  return AB.attribution or nil
-end
-
 -- The third-party notices of [config.mods_screen.credits]: {name, owner, licence text}, in the declared order.
 function CE.notices()
   local function list(key)

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trump_Loyal"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#B69359", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#B69359", face = "#FFC988", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 203, control = 230, technique = 194, pressure = 240, physical = 186, intelligence = 235, agility = 151, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 3,
-  "VR.Technique.Hey_Presto" = 31,
-  "VR.Technique.Bewildered" = 34,
-  "VR.Technique.Cyclone_Sprint" = 42,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 3
+"VR.Technique.Hey_Presto" = 31
+"VR.Technique.Bewildered" = 34
+"VR.Technique.Cyclone_Sprint" = 42
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

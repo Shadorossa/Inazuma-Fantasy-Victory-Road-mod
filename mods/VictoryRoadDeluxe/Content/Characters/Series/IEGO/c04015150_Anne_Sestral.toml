@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Anne_Sestral"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#D0EFFF", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#D0EFFF", face = "#C9956B", iris = "#000000" }
 stats = { kick = 270, control = 234, technique = 207, pressure = 204, physical = 166, intelligence = 192, agility = 192, stamina = 170 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 9,
-  "VR.Technique.Double_Touch" = 19,
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Jumping_Jack" = 28,
-}
+[techniques]
+"VR.Technique.Headbanger" = 9
+"VR.Technique.Double_Touch" = 19
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Jumping_Jack" = 28
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

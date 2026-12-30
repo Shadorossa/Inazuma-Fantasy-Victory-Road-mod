@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Len_Grayves"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#6898A7", face = "#F8C89A", iris = "#B17B5E", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#6898A7", face = "#F8C89A", iris = "#000000" }
 stats = { kick = 213, control = 255, technique = 204, pressure = 207, physical = 188, intelligence = 201, agility = 184, stamina = 165 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Flying_Fish" = 15,
-  "VR.Technique.Optimal_Trajectory" = 30,
-  "VR.Technique.Warhead" = 39,
-  "VR.Technique.Ephemeral_Boost" = 52,
-}
 spirit = { "VR.Keshin.Pegasus" = 1 }
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[techniques]
+"VR.Technique.Flying_Fish" = 15
+"VR.Technique.Optimal_Trajectory" = 30
+"VR.Technique.Warhead" = 39
+"VR.Technique.Ephemeral_Boost" = 52
+
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

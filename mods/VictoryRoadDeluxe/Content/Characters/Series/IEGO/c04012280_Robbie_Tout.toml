@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Robbie_Tout"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#1A5A9F", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
 stats = { kick = 221, control = 174, technique = 279, pressure = 155, physical = 238, intelligence = 132, agility = 235, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wild_Dunk" = 10,
-  "VR.Technique.Gigant_Wall" = 25,
-  "VR.Technique.Claw_De_Force" = 34,
-  "VR.Technique.Dragon_Rage_Dunk" = 48,
-}
+[techniques]
+"VR.Technique.Wild_Dunk" = 10
+"VR.Technique.Gigant_Wall" = 25
+"VR.Technique.Claw_De_Force" = 34
+"VR.Technique.Dragon_Rage_Dunk" = 48
 
-[edit.passive]
-name = {
-  en = "Team Spirit",
-  es = "Espíritu de equipo",
-  fr = "Esprit d'équipe",
-  de = "Teamgeist",
-  it = "Spirito di squadra",
-  pt = "Espírito de equipe",
-  ja = "チームスピリット",
-  zh_hans = "团队精神",
-  zh_hant = "團隊精神",
-}
+[passive]
+name = "Team_Spirit"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

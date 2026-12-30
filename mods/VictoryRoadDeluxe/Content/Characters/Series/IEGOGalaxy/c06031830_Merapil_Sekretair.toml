@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Merapil_Sekretair"
 tags = ["wall", "captain"]
-
-[edit.model]
 colours = { hair = "#E6EEF9", face = "#E6EEFB", iris = "#96A27C", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 194, control = 215, technique = 177, pressure = 221, physical = 196, intelligence = 290, agility = 234, stamina = 180 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Volcanic_Flight" = 5,
-  "VR.Technique.Magmire" = 23,
-  "VR.Technique.Fancy_Footwork" = 35,
-  "VR.Technique.Killer_Slide" = 38,
-}
 totem = { "VR.Totem.Garius" = 43 }
 
-[edit.passive]
-name = {
-  en = "Shared Lungs",
-  es = "Pulmones compartidos",
-  fr = "Poumons partagés",
-  de = "Gemeinsamer Atem",
-  it = "Polmoni condivisi",
-  pt = "Pulmões compartilhados",
-  ja = "分かち合う肺",
-  zh_hans = "共享肺活量",
-  zh_hant = "共享肺活量",
-}
+[techniques]
+"VR.Technique.Volcanic_Flight" = 5
+"VR.Technique.Magmire" = 23
+"VR.Technique.Fancy_Footwork" = 35
+"VR.Technique.Killer_Slide" = 38
+
+[passive]
+name = "Shared_Lungs"
 effects = { stamina = "+5%", to = "team" }

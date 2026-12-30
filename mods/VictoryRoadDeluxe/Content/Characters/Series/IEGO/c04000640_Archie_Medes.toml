@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Archie_Medes"
 tags = ["brain", "trickster"]
-
-[edit.model]
 colours = { hair = "#7F6A65", face = "#F1B67C", iris = "#8091BF", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 108, control = 246, technique = 242, pressure = 165, physical = 243, intelligence = 231, agility = 161, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Future_Eye" = 13,
-  "VR.Technique.Harvest" = 38,
-  "VR.Technique.Athenas_Anthem" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Future_Eye" = 13
+"VR.Technique.Harvest" = 38
+"VR.Technique.Athenas_Anthem" = 38
 
-[edit.passive]
-name = {
-  en = "Collective Wall",
-  es = "Muro colectivo",
-  fr = "Mur collectif",
-  de = "Gemeinsame Mauer",
-  it = "Muro collettivo",
-  pt = "Muro coletivo",
-  ja = "みんなの壁",
-  zh_hans = "集体之墙",
-  zh_hant = "集體之牆",
-}
+[passive]
+name = "Collective_Wall"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

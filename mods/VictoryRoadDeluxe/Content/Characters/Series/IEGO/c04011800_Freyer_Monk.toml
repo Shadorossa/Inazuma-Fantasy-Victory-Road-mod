@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Freyer_Monk"
 tags = ["speedster", "striker"]
-
-[edit.model]
 colours = { hair = "#3F3C3A", face = "#C9956B", iris = "#000000", skin = "#C9956A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 151, control = 173, technique = 151, pressure = 273, physical = 297, intelligence = 270, agility = 189, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 17,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Driving_Header" = 33,
-  "VR.Technique.Sidewinder" = 35,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 17
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Driving_Header" = 33
+"VR.Technique.Sidewinder" = 35
 
-[edit.passive]
-name = {
-  en = "Swift Wind",
-  es = "Viento veloz",
-  fr = "Vent rapide",
-  de = "Flinker Wind",
-  it = "Vento veloce",
-  pt = "Vento veloz",
-  ja = "疾風",
-  zh_hans = "疾风",
-  zh_hant = "疾風",
-}
+[passive]
+name = "Swift_Wind"
 effects = { move_speed = "+2%", per = { who = "speedster", max = 4 }, to = "speedster" }

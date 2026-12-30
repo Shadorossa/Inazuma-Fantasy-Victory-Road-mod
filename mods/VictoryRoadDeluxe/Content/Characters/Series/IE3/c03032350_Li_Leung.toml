@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Li_Leung"
 tags = ["mystic"]
-
-[edit.model]
-colours = { hair = "#E7DDBB", face = "#AC8C75", iris = "#000000", skin = "#AC8C75" }
-
-[edit.param]
+colours = { hair = "#E7DDBB", face = "#AC8C75", iris = "#000000" }
 stats = { kick = 335, control = 219, technique = 204, pressure = 170, physical = 215, intelligence = 182, agility = 189, stamina = 230 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Eternal_Blizzard" = 1,
-  "VR.Technique.Zigzag_Spark" = 20,
-  "VR.Technique.Wind_Gods_Dance" = 58,
-  "VR.Technique.Whale_Guard" = 62,
-}
+[techniques]
+"VR.Technique.Eternal_Blizzard" = 1
+"VR.Technique.Zigzag_Spark" = 20
+"VR.Technique.Wind_Gods_Dance" = 58
+"VR.Technique.Whale_Guard" = 62
 
-[edit.passive]
-name = {
-  en = "Eternal Blizzard",
-  es = "Ventisca eterna",
-  fr = "Blizzard éternel",
-  de = "Ewiger Blizzard",
-  it = "Bufera eterna",
-  pt = "Nevasca eterna",
-  ja = "永遠の吹雪",
-  zh_hans = "永恒暴风雪",
-  zh_hant = "永恆暴風雪",
-}
+[passive]
+name = "Eternal_Blizzard"
 element = "wind"
 effects = { technique_power = "+15%", if = { ball = "wind", technique = "VR.Technique.Eternal_Blizzard" } }

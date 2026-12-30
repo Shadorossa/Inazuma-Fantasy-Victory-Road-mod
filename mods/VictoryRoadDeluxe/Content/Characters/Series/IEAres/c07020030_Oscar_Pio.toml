@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Oscar_Pio"
 tags = ["striker", "trickster"]
-
-[edit.base]
-birthday = { month = 11, day = 5 }
-
-[edit.model]
-colours = { hair = "#B6473F", face = "#FFECD1", iris = "#3C3944", skin = "#FFECD1" }
-
-[edit.param]
+colours = { hair = "#B6473F", face = "#FFECD1", iris = "#3C3944" }
 growth_pattern = "specialist"
 stats = { kick = 240, control = 252, technique = 266, pressure = 198, physical = 181, intelligence = 244, agility = 185, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Death_Zone" = 13,
-  "VR.Technique.Centrifugal_Blast" = 20,
-  "VR.Technique.Attack_Scan" = 30,
-  "VR.Technique.Illusory_Ball" = 38,
-}
+[base]
+birthday = { month = 11, day = 5 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Death_Zone" = 13
+"VR.Technique.Centrifugal_Blast" = 20
+"VR.Technique.Attack_Scan" = 30
+"VR.Technique.Illusory_Ball" = 38
+
+[passive]
 name = {
   en = "Oscar's Shadow",
   es = "Sombra de Oscar",

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rory_Tigre"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#CFB560", face = "#FABC70", iris = "#B44B20", skin = "#F9BC70" }
-
-[edit.param]
+colours = { hair = "#CFB560", face = "#FABC70", iris = "#B44B20", skin = "#F9BC70", zones = { hair = "c04011490_hair.png" } }
 stats = { kick = 230, control = 257, technique = 221, pressure = 177, physical = 184, intelligence = 181, agility = 170, stamina = 128 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Heel_Kick" = 16,
-  "VR.Technique.Jurassic_Jaws" = 43,
-  "VR.Technique.Tiger_Drive" = 50,
-}
+[techniques]
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Heel_Kick" = 16
+"VR.Technique.Jurassic_Jaws" = 43
+"VR.Technique.Tiger_Drive" = 50
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "fw", same_team = true } }

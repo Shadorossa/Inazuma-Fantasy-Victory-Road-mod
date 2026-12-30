@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Walter_Skimmer"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#E1E8D9", face = "#F7E5CB", iris = "#6D83D8", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "", face = "#F7E5CB", iris = "", skin = "#F6E5CB" }
 stats = { kick = 169, control = 219, technique = 209, pressure = 189, physical = 200, intelligence = 196, agility = 224, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Ultrasonic" = 19,
-  "VR.Technique.Menace_Elbow" = 37,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Ultrasonic" = 19
+"VR.Technique.Menace_Elbow" = 37
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

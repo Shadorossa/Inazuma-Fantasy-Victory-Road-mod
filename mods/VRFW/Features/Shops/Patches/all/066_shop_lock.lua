@@ -8,6 +8,7 @@ if VRFW.shop_lock == nil then
     SOUND_REFUSE = VRFW.crc32("sy0003"),   -- the retail «not possible» sound
   }
   local locks = nil   -- shop id -> the text key of its lock (this VM, read on first use)
+  local market = {}   -- shop id -> true: it has a bar on the Market (read with the locks)
   local log = VRFW.logger.new("VRFW shop lock")
 
   local function read()
@@ -17,8 +18,11 @@ if VRFW.shop_lock == nil then
     for i = 0, count - 1 do
       local _, id, _, _, _, _, _, _, _, market_art, _, market_lock = VRFW.host.command(VRFW.commands.VRFW_REG_GET, "shop", i)
       local shop = VRFW.ids.unsigned_or(id, nil)
-      if shop ~= nil and type(market_art) == "number" and market_art ~= 0 and type(market_lock) == "string" and market_lock ~= "" then
-        locks[shop] = market_lock
+      if shop ~= nil and type(market_art) == "number" and market_art ~= 0 then
+        market[shop] = true
+        if type(market_lock) == "string" and market_lock ~= "" then
+          locks[shop] = market_lock
+        end
       end
     end
   end
@@ -27,6 +31,13 @@ if VRFW.shop_lock == nil then
   function K.locked(shop)
     if locks == nil then read() end
     return locks[VRFW.ids.unsigned_or(shop, nil) or -1]
+  end
+
+  --- Whether shop `shop` (a shop id) has an open bar on the Market: the player can enter it at any time.
+  function K.on_market(shop)
+    if locks == nil then read() end
+    shop = VRFW.ids.unsigned_or(shop, nil) or -1
+    return market[shop] == true and locks[shop] == nil
   end
 
   --- When shop `shop` is locked: the refuse sound and the lock's text in an OK window (waits for it), and true; the

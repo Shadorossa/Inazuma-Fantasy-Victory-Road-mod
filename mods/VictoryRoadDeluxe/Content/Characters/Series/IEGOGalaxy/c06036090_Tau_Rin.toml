@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tau_Rin"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#9DD6F1", face = "#FFE1B2", iris = "#D5EF9C", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#9DD6F1", face = "#FFE1B2", iris = "#D5EF9C" }
 growth_pattern = "specialist"
 stats = { kick = 211, control = 193, technique = 167, pressure = 223, physical = 239, intelligence = 266, agility = 205, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Land_Of_Ice" = 21,
-  "VR.Technique.Holograb" = 30,
-  "VR.Technique.The_Tower" = 32,
-  "VR.Technique.Waterfall" = 51,
-}
+[techniques]
+"VR.Technique.Land_Of_Ice" = 21
+"VR.Technique.Holograb" = 30
+"VR.Technique.The_Tower" = 32
+"VR.Technique.Waterfall" = 51
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

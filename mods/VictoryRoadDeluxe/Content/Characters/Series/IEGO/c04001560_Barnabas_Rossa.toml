@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Barnabas_Rossa"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#9D6652", face = "#F8C89A", iris = "#79A31D", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#9D6652", face = "#F8C89A", iris = "#79A31D" }
 growth_pattern = "specialist"
 stats = { kick = 207, control = 204, technique = 219, pressure = 211, physical = 274, intelligence = 162, agility = 131, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flying_Fish" = 10,
-  "VR.Technique.Kangaroo_Kick" = 21,
-  "VR.Technique.Emperor_Penguin_No_2" = 47,
-  "VR.Technique.Dance_On_Air" = 52,
-}
+[techniques]
+"VR.Technique.Flying_Fish" = 10
+"VR.Technique.Kangaroo_Kick" = 21
+"VR.Technique.Emperor_Penguin_No_2" = 47
+"VR.Technique.Dance_On_Air" = 52
 
-[edit.passive]
-name = {
-  en = "Calm Relay",
-  es = "Relevo sereno",
-  fr = "Relais serein",
-  de = "Ruhiger Wechsel",
-  it = "Staffetta serena",
-  pt = "Revezamento sereno",
-  ja = "落ち着いた中継",
-  zh_hans = "沉着接力",
-  zh_hant = "沉著接力",
-}
+[passive]
+name = "Calm_Relay"
 effects = { recast_time = "-3%", to = "team" }

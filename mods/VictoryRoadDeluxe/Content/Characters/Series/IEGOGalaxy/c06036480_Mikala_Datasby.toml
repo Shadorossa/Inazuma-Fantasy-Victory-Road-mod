@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mikala_Datasby"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#822F37", face = "#B7DCE5", iris = "#0BA1B9", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#822F37", face = "#B7DCE5", iris = "#0BA1B9", zones = { hair = "c06036480_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 157, control = 180, technique = 153, pressure = 220, physical = 259, intelligence = 235, agility = 262, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 20,
-  "VR.Technique.Asterocks" = 34,
-  "VR.Technique.Volcano_Cut" = 38,
-  "VR.Technique.Warsaw" = 51,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 20
+"VR.Technique.Asterocks" = 34
+"VR.Technique.Volcano_Cut" = 38
+"VR.Technique.Warsaw" = 51
 
-[edit.passive]
-name = {
-  en = "Fire Rampart",
-  es = "Muralla del fuego",
-  fr = "Muraille de feu",
-  de = "Feuerwall",
-  it = "Muraglia di fuoco",
-  pt = "Muralha do fogo",
-  ja = "炎の城壁",
-  zh_hans = "火之城墙",
-  zh_hant = "火之城牆",
-}
+[passive]
+name = "Fire_Rampart"
 effects = { block_power = "+4%", per = "fire" }

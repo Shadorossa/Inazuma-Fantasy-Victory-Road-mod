@@ -641,6 +641,15 @@ args = ["quest", "value"]
 value = "int"
 is = "!= 255"
 
+# The match runs this objective list. A route node's difficulties share one game, so one script: this tells the
+# Chronicle battle (the list of its row) from the Heroic one (no list).
+[[clause]]
+key = "quest_running"
+call = "GetSoccerQuestStatus"
+args = ["value"]
+value = "id"
+is = "!= 0"
+
 # a temp soccer bit flag set (`{ value = "<flag>", is = "!= 1" }` = not set)
 [[clause]]
 key = "flag"

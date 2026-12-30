@@ -11,6 +11,7 @@ if VRFW.screen_kit == nil then
     SET_PRIO = 1491630496,       -- CMND_SET_DRAW_PRIORITY (layer, instance, priority, children)
   }
   local QUAD_SLOT, QUAD_SIDE = 1909474081 --[[icon_new01]], 36
+  local QUAD_MESH = VRFW.crc32("_icon_new01")   -- the mesh of that slot (SET_ITEM_ICON names both)
 
   -- the cmn01_10 quad's colour preset (Menus/quad_tint.toml: every clone of the quad object has it); the game never tints
   -- that quad by CMND_SET_PRIM_COLOR
@@ -67,6 +68,7 @@ if VRFW.screen_kit == nil then
     opts = opts or {}
     local K = {caps = opts.caps or {}, waiting = false}
     local quad_slot, quad_side = opts.quad_slot or QUAD_SLOT, opts.quad_side or QUAD_SIDE
+    local quad_mesh = opts.quad_mesh or QUAD_MESH
     kits = kits + 1
     local paint_id = "VRFW.screen_kit." .. kits
     local sent, opened, shown, used, loaded, prio, full = {}, {}, {}, {}, {}, {}, {}
@@ -327,8 +329,9 @@ if VRFW.screen_kit == nil then
       K.set(layer, idx, "col", VRFW.commands.MATERIAL_COLOR, layer, idx, QUAD_TINT, rgb[1], rgb[2], rgb[3])
     end
 
-    --- Shows a quad of texture `tex_crc`; answers false when the sprite was refused.
-    function K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h)
+    --- Shows a quad of texture `tex_crc`, its sprite times the colour `rgb` when given (a white sprite takes the colour);
+    --- answers false when the sprite was refused.
+    function K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h, rgb)
       DropIcon(layer, idx)
       K.set(layer, idx, "vis", C.VISIBLE, layer, idx, true)
       K.scale(layer, idx, w / quad_side, h / quad_side)
@@ -336,9 +339,9 @@ if VRFW.screen_kit == nil then
       K.forget(layer, idx, "sp")
       K.place(layer, idx, x, y)
       local k = Key(layer, idx)
-      if tinted[k] then
-        tinted[k] = nil
-        K.colour(layer, idx, WHITE)
+      if rgb ~= nil or tinted[k] then
+        tinted[k] = rgb
+        K.colour(layer, idx, rgb or WHITE)
       end
       return ok
     end
@@ -362,6 +365,13 @@ if VRFW.screen_kit == nil then
         tinted[k] = nil
         K.colour(layer, idx, WHITE)
       end
+      K.icon_on(layer, idx, item)
+    end
+
+    --- Asks the own icon of item `item` on quad (layer, idx) as K.item_icon does, and leaves the quad where it is and as
+    --- big as it is: for a quad of a layer the menu places itself (a button), named by the kit's quad_mesh / quad_slot.
+    function K.icon_on(layer, idx, item)
+      local k = Key(layer, idx)
       local at = icons[k]
       if at ~= nil and at[3] == item then
         return
@@ -370,7 +380,10 @@ if VRFW.screen_kit == nil then
       K.forget(layer, idx, "sp")
       VRFW.paint.on(layer, idx, icon_paint, function(l, i)
         local tex_crc, sprite_crc = VRFW.screen_art.plain("blank")
+        -- the game ignores an icon its picture slot already holds, and the blank sprite wiped it from the quad
+        Menu(VRFW.commands.MODEL_SLOT_RESET, l, i, quad_slot)
         Menu(C.SPRITE, l, tex_crc, sprite_crc, quad_slot, 0, i)
+        Menu(VRFW.commands.SET_MESH_VISIBLE, l, quad_mesh, true, i)   -- the slot's reset hides the mesh
         with_atlases(atlases_of(item), 1, icon_load .. " " .. k, function()
           if icons[k] == nil or icons[k][3] ~= item then return end   -- the quad shows something else by now
           VRFW.paint.loaded(l, i, icon_load, function(l2, i2)
@@ -402,11 +415,7 @@ if VRFW.screen_kit == nil then
     --- Shows plain shape `shape` (VRFW.screen_art.plain) on quad (layer, idx), coloured `rgb` ({r, g, b}, 0..1).
     function K.tinted_quad(layer, idx, shape, rgb, x, y, w, h)
       local tex_crc, sprite_crc = VRFW.screen_art.plain(shape)
-      local k = Key(layer, idx)
-      tinted[k] = nil
-      K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h)
-      tinted[k] = rgb
-      K.colour(layer, idx, rgb)
+      K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h, rgb)
     end
 
     --- Draws the art of `role`; answers true, or false when it has none.

@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "the_aquatic_wings"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_GO2_08"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
-kit = "legend_go2_05_kit"
+kit = "VR.Kit.Zan_Away"
 emblem = "VR.Crest.The_Aquatic_Wings"
-tactics = ["VR.Technique.Trinity_Force", "VR.Technique.Suction_Vortex", "VR.Technique.Puppet_Master"]
-skills = []
+tactics = [
+  "VR.Technique.Trinity_Force",
+  "VR.Technique.Suction_Vortex",
+  "VR.Technique.Puppet_Master",
+]
 stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 captain = "VR.Character.Sting_Xiang@GO2"
 members = [

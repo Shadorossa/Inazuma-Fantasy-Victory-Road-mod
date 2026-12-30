@@ -53,8 +53,7 @@ VRFW.battle_bay_pages = {
   -- Plate instances, ONE text or key glyph each (placed by its centre, BBP_TextAt).
   I_PAGE = 0, I_CAT_L = 1, I_SEASON = 2, I_CAT_R = 3, I_PAGE_L = 4, I_PAGE_R = 5,
   B_PAGE = 0, B_SEASON = 1, B_CAT = 2,
-  DESIGN_W = 1920, SCREEN_SIZE = 4207852906, -- the 16:9 design's width; CMND_GET_SCREEN_SIZE: (2) width, (3) height in layout units
-  CX = nil, Y1 = nil, Y2 = nil,               -- the strip's centre x, from the real screen (centre_x)
+  CX = 960, Y1 = nil, Y2 = nil,               -- the strip's centre x: the design's middle (the layers are centred)
   GRID_CY = 545, HEX_HALF = 439, GRID_SCALE = 0.86, BADGE = 24, PAGE_GAP = 8,
   ROW_H = 52, PAD = 10, BLOCK_GAP = 28, GAP = 8,
   -- The retail text plate is right-anchored at its origin and at least ~200 px wide.
@@ -111,7 +110,6 @@ end
 
 function VRFW.battle_bay_pages.query()
   local B = VRFW.battle_bay_pages
-  B.CX = nil  -- the screen's middle is read again (the window may be another size)
   local page, pages, count, p1slot, cat, cats, total, season, seasons = funcLuaCommand(B.CMD, 0, 0)
   if type(page) ~= "number" then
     B.on = false
@@ -273,20 +271,9 @@ function VRFW.battle_bay_pages.rows()
   return y1, y2
 end
 
---- The screen's middle x in layout units: a 21:9 screen is wider than the 16:9 design, so the strip and the page row
---- centre on the real width (the design's middle when the game answers nothing).
-function VRFW.battle_bay_pages.centre_x()
-  local B = VRFW.battle_bay_pages
-  if B.CX == nil then
-    local w = type(funcLuaCommand) == "function" and funcLuaCommand(B.SCREEN_SIZE, 2) or nil
-    B.CX = type(w) == "number" and w > 0 and w / 2 or B.DESIGN_W / 2
-  end
-  return B.CX
-end
-
 function VRFW.battle_bay_pages.draw()
   local B = VRFW.battle_bay_pages
-  local centre = VRFW.battle_bay_pages.centre_x()
+  local centre = B.CX
   local Y1, Y2 = VRFW.battle_bay_pages.rows()
   if B.ptr ~= nil then
     B.ptr.begin()

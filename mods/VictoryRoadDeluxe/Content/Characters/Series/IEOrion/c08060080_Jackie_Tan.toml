@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jackie_Tan"
 tags = ["striker", "acrobat"]
-
-[edit.base]
-birthday = { month = 4, day = 4 }
-
-[edit.model]
-colours = { hair = "#A2A4D5", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#A2A4D5", face = "#FDC7A1", iris = "#A3BADF", zones = { hair = "c08060080_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 304, control = 236, technique = 246, pressure = 188, physical = 177, intelligence = 225, agility = 174, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Crack_Shot" = 13,
-  "VR.Technique.Acrobatic_Keep" = 20,
-  "VR.Technique.Rolling_Hell" = 30,
-  "VR.Technique.Brave_Shot" = 38,
-}
+[base]
+birthday = { month = 4, day = 4 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Crack_Shot" = 13
+"VR.Technique.Acrobatic_Keep" = 20
+"VR.Technique.Rolling_Hell" = 30
+"VR.Technique.Brave_Shot" = 38
+
+[passive]
 name = {
   en = "Hero's Shot",
   es = "Disparo del héroe",

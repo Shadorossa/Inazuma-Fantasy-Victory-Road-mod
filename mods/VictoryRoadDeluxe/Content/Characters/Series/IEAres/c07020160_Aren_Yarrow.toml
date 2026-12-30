@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Aren_Yarrow"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#9AA97E", face = "#BE8E68", iris = "#7D7B6C", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#9AA97E", face = "#BE8E68", iris = "#7D7B6C" }
 stats = { kick = 224, control = 240, technique = 257, pressure = 220, physical = 177, intelligence = 247, agility = 192, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Quick_Draw" = 13,
-  "VR.Technique.Dash_Accelerator" = 20,
-  "VR.Technique.About_Face" = 30,
-  "VR.Technique.Whirlwind_Twister" = 38,
-}
+[techniques]
+"VR.Technique.Quick_Draw" = 13
+"VR.Technique.Dash_Accelerator" = 20
+"VR.Technique.About_Face" = 30
+"VR.Technique.Whirlwind_Twister" = 38
 
-[edit.passive]
-name = {
-  en = "Party Pooper",
-  es = "Aguar la fiesta",
-  fr = "Gâcher la fête",
-  de = "Spielverderber",
-  it = "Guastafeste",
-  pt = "Estragar a festa",
-  ja = "水を差す",
-  zh_hans = "扫兴",
-  zh_hant = "掃興",
-}
+[passive]
+name = "Party_Pooper"
 effects = { tension_gain = "-5%", to = "rival" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Buddy_Goodman"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#B89C9B", face = "#E7B06F", iris = "", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#B89C9B", face = "#E7B06F", zones = { hair = "c01003850_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 161, control = 184, technique = 165, pressure = 181, physical = 250, intelligence = 201, agility = 212, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Doppelganger" = 15,
-  "VR.Technique.Spider_Web" = 25,
-  "VR.Technique.Dog_Run" = 46,
-  "VR.Technique.Divine_Stamp" = 50,
-}
+[techniques]
+"VR.Technique.Doppelganger" = 15
+"VR.Technique.Spider_Web" = 25
+"VR.Technique.Dog_Run" = 46
+"VR.Technique.Divine_Stamp" = 50
 
-[edit.passive]
+[passive]
 name = {
   en = "Relentless Instinct",
   es = "Instinto implacable",

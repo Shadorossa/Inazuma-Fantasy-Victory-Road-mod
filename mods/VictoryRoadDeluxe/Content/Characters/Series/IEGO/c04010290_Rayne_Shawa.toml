@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rayne_Shawa"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#31719C", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#31719C", face = "#F0CFB0", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 279, technique = 216, pressure = 236, physical = 130, intelligence = 282, agility = 143, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 20,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Waterfall" = 32,
-  "VR.Technique.Hydro_Flow" = 45,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 20
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Waterfall" = 32
+"VR.Technique.Hydro_Flow" = 45
 
-[edit.passive]
-name = {
-  en = "Command of the Air",
-  es = "Dominio del viento",
-  fr = "Maîtrise des airs",
-  de = "Lufthoheit",
-  it = "Dominio aereo",
-  pt = "Domínio do vento",
-  ja = "空中の支配",
-  zh_hans = "制空",
-  zh_hant = "制空",
-}
+[passive]
+name = "Command_Of_The_Air"
 effects = { shot_power = "+4%", per = "wind" }

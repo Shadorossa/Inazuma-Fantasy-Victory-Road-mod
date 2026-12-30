@@ -146,8 +146,6 @@ if VRFW.host ~= nil then
     local h = L()
     local count, views = h.n5, h.t2
     if type(count) ~= "number" or type(views) ~= "table" then return nxt(a1, ...) end
-    local same = a1 == h.n9
-    h.n9 = a1
     -- The condition's character is only its first listed one, so the preview shows a character only when the outfit turns him into a form.
     local first, cond = wearer(a1)
     local who = 0
@@ -162,6 +160,21 @@ if VRFW.host ~= nil then
     -- No preview model of those body types: the condition's first character (one of them) wears it, never a body without its mesh.
     if who == 0 and model == 0 and list ~= nil and first ~= 0 and fits(first, list) then who = first end
     local own_view = VRFW.host.command(CMD.VIEW_CHARA, a1)
+    local wearers = {}
+    for k = 1, count do
+      if who ~= 0 then
+        wearers[k] = who
+      elseif model ~= 0 then
+        wearers[k] = model
+      elseif type(own_view) == "number" and own_view ~= 0 and k == 1 then
+        wearers[k] = own_view
+      else
+        wearers[k] = views[k]
+      end
+      if not VRFW.shop_preview.dressed(uniform, wearers[k]) then return end
+    end
+    local same = a1 == h.n9
+    h.n9 = a1
     if not same then
       local shown = who ~= 0 and string.format("character 0x%08X", who)
         or model ~= 0 and string.format("mannequin 0x%08X", model)
@@ -175,17 +188,9 @@ if VRFW.host ~= nil then
     local poses = POSES[count] or {}
     for i = 0, count - 1 do
       local k = i + 1
-      local chara = views[k]
-      if who ~= 0 then
-        chara = who
-      elseif model ~= 0 then
-        chara = model
-      elseif type(own_view) == "number" and own_view ~= 0 and i == 0 then
-        chara = own_view
-      end
       local flags = FLAGS[k] or 0
       if k == h.n10 then flags = FLAGS_VIEW[k] or flags end
-      SetupCharaModel(i, chara, uniform, NUMBER, flags, poses[k] or POSE_DEFAULT, 0, same)
+      SetupCharaModel(i, wearers[k], uniform, NUMBER, flags, poses[k] or POSE_DEFAULT, 0, same)
     end
   end })
 

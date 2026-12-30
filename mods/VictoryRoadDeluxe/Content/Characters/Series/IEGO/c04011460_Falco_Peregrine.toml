@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Falco_Peregrine"
 tags = ["speedster", "wall"]
-
-[edit.model]
-colours = { hair = "#6D5031", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#6D5031", face = "#DAC6A8", iris = "#EBC14B", zones = { hair = "c04011460_hair.png" } }
 stats = { kick = 161, control = 220, technique = 201, pressure = 244, physical = 197, intelligence = 304, agility = 201, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy_Kid" = 20,
-  "VR.Technique.Whirlwind_Force" = 25,
-  "VR.Technique.Cyclone_Sprint" = 30,
-  "VR.Technique.Spinning_Cut" = 43,
-}
+[techniques]
+"VR.Technique.Easy_Breezy_Kid" = 20
+"VR.Technique.Whirlwind_Force" = 25
+"VR.Technique.Cyclone_Sprint" = 30
+"VR.Technique.Spinning_Cut" = 43
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

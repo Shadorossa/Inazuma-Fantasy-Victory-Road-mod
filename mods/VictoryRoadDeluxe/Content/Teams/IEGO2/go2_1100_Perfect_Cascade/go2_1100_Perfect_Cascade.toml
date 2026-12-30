@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "perfect_cascade"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Rock_Square_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Rock_Square_Stadium", image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx", image_name = "ev_ch_s73g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Rock_Square_Stadium",
+      image = "ev_chronicle_img/ev_ch_s73g001_0101.g4tx",
+      image_name = "ev_ch_s73g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Perfect_Cascade"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "go2_1100_kit"
+kit = "VR.Kit.Perfect_Cascade"
 emblem = "VR.Crest.Perfect_Cascade"
-tactics = ["VR.Technique.Invisible_Link", "VR.Technique.3D_Reflector", "VR.Technique.Trinity_Force"]
-skills = []
+tactics = [
+  "VR.Technique.Invisible_Link",
+  "VR.Technique.3D_Reflector",
+  "VR.Technique.Trinity_Force",
+]
 stadium = "VR.Stadium.Rock_Square_Stadium"
 captain = "VR.Character.Ar_Ecks@GO2"
 members = [

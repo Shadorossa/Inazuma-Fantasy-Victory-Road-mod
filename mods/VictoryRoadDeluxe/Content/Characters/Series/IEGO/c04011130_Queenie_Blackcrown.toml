@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Queenie_Blackcrown"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#3E3B3E", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#3E3B3E", face = "#F7E5CB", iris = "#000000" }
 stats = { kick = 278, control = 239, technique = 244, pressure = 221, physical = 204, intelligence = 216, agility = 142, stamina = 174 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 17,
-  "VR.Technique.Blast_Mine" = 27,
-  "VR.Technique.Maestros_Call" = 47,
-  "VR.Technique.Atomic_Flare" = 55,
-}
 spirit = { "VR.Keshin.Black_Queen" = 1 }
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[techniques]
+"VR.Technique.Double_Touch" = 17
+"VR.Technique.Blast_Mine" = 27
+"VR.Technique.Maestros_Call" = 47
+"VR.Technique.Atomic_Flare" = 55
+
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

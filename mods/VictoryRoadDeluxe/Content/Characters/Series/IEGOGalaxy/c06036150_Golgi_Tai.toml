@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Golgi_Tai"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#FBFFCD", face = "#F1B67C", iris = "#69DBC1", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#FBFFCD", face = "#F1B67C", iris = "#69DBC1" }
 growth_pattern = "specialist"
 stats = { kick = 169, control = 203, technique = 154, pressure = 269, physical = 273, intelligence = 317, agility = 216, stamina = 244 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Electric_Impedance" = 29,
-  "VR.Technique.The_Mountain" = 38,
-  "VR.Technique.Bicycle_Slash" = 45,
-  "VR.Technique.In_Line_Stampede" = 60,
-}
+[techniques]
+"VR.Technique.Electric_Impedance" = 29
+"VR.Technique.The_Mountain" = 38
+"VR.Technique.Bicycle_Slash" = 45
+"VR.Technique.In_Line_Stampede" = 60
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

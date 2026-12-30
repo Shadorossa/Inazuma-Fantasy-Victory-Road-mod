@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brom_Hexine"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#593543", face = "#DBC6A9", iris = "#67784E", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#593543", face = "#DBC6A9", iris = "#67784E" }
 stats = { kick = 286, control = 309, technique = 143, pressure = 140, physical = 207, intelligence = 212, agility = 126, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 1,
-  "VR.Technique.Gusher_Crusher" = 18,
-  "VR.Technique.Volcanic_Rock" = 34,
-  "VR.Technique.Overclock_Spiral" = 50,
-}
+[techniques]
+"VR.Technique.Headbanger" = 1
+"VR.Technique.Gusher_Crusher" = 18
+"VR.Technique.Volcanic_Rock" = 34
+"VR.Technique.Overclock_Spiral" = 50
 
-[edit.passive]
-name = {
-  en = "Last Bullet",
-  es = "Última bala",
-  fr = "Dernière balle",
-  de = "Letzte Kugel",
-  it = "Ultimo proiettile",
-  pt = "Última bala",
-  ja = "最後の弾丸",
-  zh_hans = "最后一颗子弹",
-  zh_hant = "最後一顆子彈",
-}
+[passive]
+name = "Last_Bullet"
 effects = { shot_power = "+6%", if = { third = "last" } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ian_Spike"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#615D5B", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#615D5B", face = "#BA8D6C" }
 stats = { kick = 236, control = 205, technique = 178, pressure = 165, physical = 262, intelligence = 151, agility = 213, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Utter_Gutsiness_Catch" = 4,
-  "VR.Technique.Whip_Crack" = 19,
-  "VR.Technique.Volcano_Head" = 49,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Utter_Gutsiness_Catch" = 4
+"VR.Technique.Whip_Crack" = 19
+"VR.Technique.Volcano_Head" = 49
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

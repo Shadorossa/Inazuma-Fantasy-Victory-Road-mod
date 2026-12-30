@@ -25,55 +25,50 @@ name = "VRFW.PassiveSlotsOffPlate"
 command = 0xF3483CE9
 handler = "PassiveSlots.PlateInfo"
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_SLOTS_OFF"  # () -> true while a declared signature-only mode runs
-handler = "PassiveSlots.CmdOff"
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "PassiveValue"
+list = [
+  # () -> true while a declared signature-only mode runs
+  { name = "PASSIVE_SLOTS_OFF", handler = "PassiveSlots.CmdOff" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_OWN_PASSIVE"
-handler = "PassiveSlots.CmdOwnPassive"
-needs = ["VRFW.SignatureSlotIdLive", "VRFW.SignaturePieceOpenLive"]
+  {
+    name = "OWN_PASSIVE",
+    handler = "PassiveSlots.CmdOwnPassive",
+    needs = ["VRFW.SignatureSlotIdLive", "VRFW.SignaturePieceOpenLive"],
+  },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_CURRENT_VALUE"
-handler = "PassiveValue.CmdCurrent"
+  { name = "PASSIVE_CURRENT_VALUE", handler = "CmdCurrent" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_LEVELS"  # (game passive id, charaHdl) -> a levels passive's top level, level now, bar icon, effect text, its amounts per level, ways up and down (false = no levels passive)
-handler = "PassiveValue.CmdLevels"
+  # (game passive id, charaHdl) -> a levels passive's top level, level now, bar icon, effect text, its amounts per level, ways up and down (false = no levels passive)
+  { name = "PASSIVE_LEVELS", handler = "CmdLevels" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CHARACTER_TAGS"
-handler = "PassiveValue.CmdCharacterTags"
+  { name = "CHARACTER_TAGS", handler = "CmdCharacterTags" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_ICON"  # (game passive id) -> the icon "<mod>.<name>" of its passive windows ("" = the game's)
-handler = "PassiveValue.CmdIcon"
+  # (game passive id) -> the icon "<mod>.<name>" of its passive windows ("" = the game's)
+  { name = "PASSIVE_ICON", handler = "CmdIcon" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_SERIES"  # (game passive id, charaHdl) -> the series number its player traits name (0 = none or several)
-handler = "PassiveValue.CmdSeries"
+  # (game passive id, charaHdl) -> the series number its player traits name (0 = none or several)
+  { name = "PASSIVE_SERIES", handler = "CmdSeries" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_GRANTED"  # (actor handle) -> count, then per granted passive: key, icon, level, seconds left (0 = none), amount, percent, the grant's own HUD icon (CRC-32 of an icon_teambuff sprite; 0 = none), the passive's hud_plate ("" = none)
-handler = "PassiveValue.CmdGranted"
+  # (actor handle) -> count, then per granted passive: key, icon, level, seconds left (0 = none), amount, percent, the grant's own HUD icon (CRC-32 of an icon_teambuff sprite; 0 = none), the passive's hud_plate ("" = none)
+  { name = "PASSIVE_GRANTED", handler = "CmdGranted" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PLAYER_PASSIVES"  # (actor handle) -> count, then per unlocked slot (own passive last): game passive id, live level (0 = none), amount, percent
-handler = "PassiveValue.CmdPlayerPassives"
+  # (actor handle) -> count, then per unlocked slot (own passive last): game passive id, live level (0 = none), amount, percent
+  { name = "PLAYER_PASSIVES", handler = "CmdPlayerPassives" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_BONUS_MEMBERS"  # (team set) -> the bench share of an own passive, then per member: handle, place (0 starter, 1 bench, 2 staff), bits of the staff slots that give the players a passive
-handler = "PassiveValue.CmdTeamBonusMembers"
+  # (team set) -> the bench share of an own passive, then per member: handle, place (0 starter, 1 bench, 2 staff), bits of the staff slots that give the players a passive
+  { name = "TEAM_BONUS_MEMBERS", handler = "CmdTeamBonusMembers" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_MOVES"  # (actor handle) -> count, then per passive-category move in his match slots: skill id, own HUD icon (its [[add]] hud_icon, a sprite of icon_teambuff; "" = none), category HUD sprite (its skill tab's hud_icon, a sprite of icon_common; "" = none)
-handler = "PassiveValue.CmdPassiveMoves"
+  # (actor handle) -> count, then per passive-category move in his match slots: skill id, own HUD icon (its [[add]] hud_icon, a sprite of icon_teambuff; "" = none), category HUD sprite (its skill tab's hud_icon, a sprite of icon_common; "" = none)
+  { name = "PASSIVE_MOVES", handler = "CmdPassiveMoves" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_PASSIVE_SCOPE"  # (game passive id or "<mod>.<name>") -> the match HUD side of its effects: "player", "team" or "" (no side data)
-handler = "PassiveValue.CmdScope"
+  # (game passive id or "<mod>.<name>") -> the match HUD side of its effects: "player", "team" or "" (no side data)
+  { name = "PASSIVE_SCOPE", handler = "CmdScope" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_BUFF_ICON_SCOPE"  # (buff icon type) -> the side of the game's buff tile of that icon: "player", "team", "mixed" or ""
-handler = "PassiveValue.CmdBuffIconScope"
+  # (buff icon type) -> the side of the game's buff tile of that icon: "player", "team", "mixed" or ""
+  { name = "BUFF_ICON_SCOPE", handler = "CmdBuffIconScope" },
+
+  # () -> the time now (ms) on the clock of the menu feed VRFW.passive_stacks (when a stack ends)
+  { name = "PASSIVE_CLOCK", handler = "CmdClock" },
+]

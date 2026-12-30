@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hatara_Tehaze"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#FBECF1", face = "#B7DCE5", iris = "#6DBB70", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#FBECF1", face = "#B7DCE5", iris = "#6DBB70", zones = { hair = "c06035310_hair.png" } }
 stats = { kick = 288, control = 248, technique = 252, pressure = 184, physical = 131, intelligence = 200, agility = 198, stamina = 167 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Plasma_Ball" = 3,
-  "VR.Technique.Air_Ride" = 25,
-  "VR.Technique.Space_Penguin" = 38,
-  "VR.Technique.Dragon_Drive" = 50,
-}
+[techniques]
+"VR.Technique.Plasma_Ball" = 3
+"VR.Technique.Air_Ride" = 25
+"VR.Technique.Space_Penguin" = 38
+"VR.Technique.Dragon_Drive" = 50
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

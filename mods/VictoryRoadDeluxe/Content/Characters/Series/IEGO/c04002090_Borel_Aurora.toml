@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Borel_Aurora"
 tags = ["brain", "rookie"]
-
-[edit.model]
-colours = { hair = "#ADCEE1", face = "#F8C89A", iris = "", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#ADCEE1", face = "#F8C89A", skin = "#ECB990" }
 stats = { kick = 170, control = 266, technique = 271, pressure = 167, physical = 216, intelligence = 192, agility = 150, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Frosticle" = 3,
-  "VR.Technique.Flying_Fish" = 35,
-  "VR.Technique.Spin_Meister" = 36,
-  "VR.Technique.Killer_Whale" = 40,
-}
+[techniques]
+"VR.Technique.Frosticle" = 3
+"VR.Technique.Flying_Fish" = 35
+"VR.Technique.Spin_Meister" = 36
+"VR.Technique.Killer_Whale" = 40
 
-[edit.passive]
-name = {
-  en = "Tense Calm",
-  es = "Calma tensa",
-  fr = "Calme tendu",
-  de = "Gespannte Ruhe",
-  it = "Calma tesa",
-  pt = "Calma tensa",
-  ja = "張り詰めた静寂",
-  zh_hans = "紧绷的平静",
-  zh_hant = "緊繃的平靜",
-}
+[passive]
+name = "Tense_Calm"
 effects = { tension_cost = "-3%", if = { score = "winning" }, to = "team" }

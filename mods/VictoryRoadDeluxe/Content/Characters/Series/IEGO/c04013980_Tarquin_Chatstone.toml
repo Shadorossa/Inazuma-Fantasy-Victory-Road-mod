@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tarquin_Chatstone"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#8C4444", face = "#C9966B", iris = "#792C28", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#8C4444", face = "#C9966B", iris = "#792C28", zones = { hair = "c04013980_hair.png" } }
 stats = { kick = 184, control = 209, technique = 188, pressure = 203, physical = 230, intelligence = 190, agility = 225, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burnout_Burst" = 20,
-  "VR.Technique.Shot_Trap" = 44,
-  "VR.Technique.Claw_De_Force" = 45,
-  "VR.Technique.Crystal_Barrier" = 48,
-}
+[techniques]
+"VR.Technique.Burnout_Burst" = 20
+"VR.Technique.Shot_Trap" = 44
+"VR.Technique.Claw_De_Force" = 45
+"VR.Technique.Crystal_Barrier" = 48
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

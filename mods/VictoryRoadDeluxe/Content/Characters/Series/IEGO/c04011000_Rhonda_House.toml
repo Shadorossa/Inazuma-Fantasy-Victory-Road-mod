@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rhonda_House"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#514136", face = "#BA8D6C", iris = "#BD7743", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#514136", face = "#BA8D6C", iris = "#BD7743" }
 growth_pattern = "specialist"
 stats = { kick = 144, control = 189, technique = 186, pressure = 198, physical = 275, intelligence = 220, agility = 189, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 10,
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Desert_Blast" = 22,
-  "VR.Technique.Under_Miner" = 29,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 10
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Desert_Blast" = 22
+"VR.Technique.Under_Miner" = 29
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

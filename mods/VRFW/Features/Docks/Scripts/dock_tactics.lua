@@ -13,7 +13,7 @@ VRFW.dock_tactics = VRFW.dock_tactics or {}
 local info, warn = VRFW.logger("dock_tactics")
 
 local DEFAULTS, KEY = "limits", "dock_tactic_rows"
-local RETAIL_ROWS, ENGINE_SLOTS = 3, 4
+local RETAIL_ROWS, ENGINE_SLOTS = VRFW.fourth_tactic.RETAIL_SLOTS, VRFW.fourth_tactic.ENGINE_SLOTS
 
 local rows = nil
 local said = nil   -- the editable rows and their reason last logged

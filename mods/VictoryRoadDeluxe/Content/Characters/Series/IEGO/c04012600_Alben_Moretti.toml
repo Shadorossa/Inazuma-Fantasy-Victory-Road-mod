@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alben_Moretti"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#EFD94D", face = "#F1B67B", iris = "", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#7E7350", face = "#F1B67B" }
 growth_pattern = "specialist"
 stats = { kick = 143, control = 282, technique = 216, pressure = 155, physical = 186, intelligence = 180, agility = 167, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 1,
-  "VR.Technique.Pancake_Defence" = 14,
-  "VR.Technique.Warp_Step" = 28,
-  "VR.Technique.Diffusal_Chord" = 55,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 1
+"VR.Technique.Pancake_Defence" = 14
+"VR.Technique.Warp_Step" = 28
+"VR.Technique.Diffusal_Chord" = 55
 
-[edit.passive]
-name = {
-  en = "Anticipation",
-  es = "Anticipación",
-  fr = "Anticipation",
-  de = "Antizipation",
-  it = "Anticipo",
-  pt = "Antecipação",
-  ja = "先読み",
-  zh_hans = "预判",
-  zh_hant = "預判",
-}
+[passive]
+name = "Anticipation"
 effects = { block_power = "+4%", per = { who = "trickster", side = "rival" } }

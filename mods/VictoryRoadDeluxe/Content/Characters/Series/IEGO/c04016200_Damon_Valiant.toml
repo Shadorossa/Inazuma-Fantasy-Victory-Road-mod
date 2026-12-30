@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Damon_Valiant"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#F3E1B1", face = "#F8C89A", iris = "#84110C", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#F3E1B1", face = "#F8C89A", iris = "#84110C" }
 stats = { kick = 281, control = 265, technique = 257, pressure = 155, physical = 197, intelligence = 194, agility = 143, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Parkour_Power" = 15,
-  "VR.Technique.Criss_Cross" = 20,
-  "VR.Technique.Fire_Tornado" = 30,
-  "VR.Technique.Fire_Tornado_DD" = 65,
-}
+[techniques]
+"VR.Technique.Parkour_Power" = 15
+"VR.Technique.Criss_Cross" = 20
+"VR.Technique.Fire_Tornado" = 30
+"VR.Technique.Fire_Tornado_DD" = 65
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

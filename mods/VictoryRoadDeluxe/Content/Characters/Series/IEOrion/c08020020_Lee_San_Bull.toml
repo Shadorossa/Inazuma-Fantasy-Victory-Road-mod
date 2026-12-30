@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lee_San_Bull"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#DD7F97", face = "#FDC7A1", iris = "#2C566C", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#DD7F97", face = "#FDC7A1", iris = "#2C566C", zones = { hair = "c08020020_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 308, control = 230, technique = 190, pressure = 170, physical = 170, intelligence = 167, agility = 186, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bull_Rush" = 13,
-  "VR.Technique.Horn_Train" = 20,
-  "VR.Technique.Volcano_Cut" = 30,
-  "VR.Technique.Blast_Mine" = 38,
-}
+[techniques]
+"VR.Technique.Bull_Rush" = 13
+"VR.Technique.Horn_Train" = 20
+"VR.Technique.Volcano_Cut" = 30
+"VR.Technique.Blast_Mine" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Rebound Mine",
   es = "Mina de rebote",

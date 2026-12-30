@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the board groups (content\board_groups\*.toml, docs/framework/route-board.md §9):
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.BoardGroup"
 version = 1
 label = {
@@ -16,7 +15,9 @@ doc = {
 
 [add.entry.BoardGroup]
 doc = "Chronicle board nodes a hide switch hides at once (visual only: not drawn, not focusable; their data and save state stay)"
-nodes = { type = "strings", required = true, doc = "the [[VRFW.RouteNode]] Names of the nodes (any mod's)" }
+nodes = { type = "strings", doc = "the [[VRFW.RouteNode]] Names of the nodes (any mod's); needed without every_node" }
+every_node = { type = "bool", default = false, doc = "with hidden_in: every node of every mod, those that took the place of a game's own piece (Replaces) too" }
+hidden_in = { type = "strings", doc = "current-mode keys (e.g. \"VictoryRoadDeluxe.nuzlocke_run\"): the nodes are always hidden while one of these modes runs, asked each time a board opens" }
 hideable = { type = "bool", default = true, doc = "the hide switch hides these nodes" }
 chain = { type = "string", doc = "a shared chain id (a-z 0-9 _, no mod prefix): the ModManager «Cadenas» section shows every group of every mod with this id as ONE chain of board nodes; the first mod in load order declares it (its title), the others add their nodes. No effect in game" }
 title = { type = "string", ref = "text_key", doc = "with chain: the text row id of the chain's title (the declaring mod's text rows)" }

@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silvia_Woods@IE1"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#49462E", face = "#F8C89A", iris = "#D39B79", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#49462E", face = "#F8C89A", iris = "#343425" }
 stats = { kick = 163, control = 194, technique = 174, pressure = 236, physical = 242, intelligence = 205, agility = 274, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fireball_Knuckle" = 1,
-  "VR.Technique.God_Hand" = 1,
-  "VR.Technique.Fist_Of_Justice" = 70,
-  "VR.Technique.Mugen_The_Hand" = 70,
-}
+[techniques]
+"VR.Technique.Fireball_Knuckle" = 1
+"VR.Technique.God_Hand" = 1
+"VR.Technique.Fist_Of_Justice" = 70
+"VR.Technique.Mugen_The_Hand" = 70
 
-[edit.passive]
+[passive]
 name = {
   en = "Comeback Hands",
   es = "Manos que remontan",
@@ -32,6 +24,6 @@ name = {
 }
 effects = { technique_stat = "+2%", if = { score = "losing" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Cheer_Up"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Cheer_Up"

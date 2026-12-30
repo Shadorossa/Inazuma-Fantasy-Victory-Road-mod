@@ -1,9 +1,7 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the skill tab registry: tabs of the move list, and the compare units appended to the team aura list stub.
-# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.SkillTab"
 version = 1
 label = {
@@ -17,7 +15,10 @@ doc = {
 
 [add.entry.SkillTab]
 layered = true
-doc = "a tab of the «Habilidades» / «Técnicas» move list: a game tab changed or removed, or a new one"
+doc = {
+  en = "a tab of the «Habilidades» / «Técnicas» move list: a game tab changed or removed, or a new one",
+  es = "una pestaña de la lista de técnicas: una del juego cambiada o quitada, o una nueva",
+}
 category = { type = "int", min = 0, max = 255, required = true, names = { shoot = 1, dribble = 2, block = 3, catch = 4, passive = 5, keshin = 100, armour = 101, miximax = 102, totem = 103, bond_transform = 104, awakening_power = 105, mode_change = 106, awakening_change = 107 }, doc = "the skill category: its word (the skill table's move categories 1-5, 100 + the aura command type of an aura tab) or its number (1-5 move categories, 100 + k aura command type k)" }
 order = { type = "int", doc = "its place: the game's tabs have 10 × their place in the game's table (10, 20, …); ties keep the game's / declaration order" }
 group = { type = "name", doc = "a window name: CMND_VRFW_SKILL_TAB_WINDOW(group) shows only that group's tabs (a group's tabs must follow each other)" }
@@ -37,22 +38,28 @@ filter_group = { type = "int", min = 0, max = 255, doc = "the saved filter group
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.AuraListHide]
-doc = "rows the team aura screen (equip_aura_skill_menu) leaves out"
+doc = {
+  en = "rows the team aura screen (equip_aura_skill_menu) leaves out",
+  es = "filas que la pantalla de auras del equipo no enseña",
+}
 aura_types = { type = "strings", values = ["keshin", "armour", "miximax", "totem", "bond", "awakening_power", "mode_change", "awakening_change"], doc = "aura types, by word" }
 skills = { type = "ids", doc = "skills: names (their crc32) or ids (0x…)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
-# The categories the game's list view makes a tab of (v7.1.2 / v7.2.1 0x100DD10, the tab's row kind per category): a
+# The categories the game's list view makes a tab of (v7.1.2 / v7.3.1 0x100AE60, the tab's row kind per category): a
 # category outside them gets no tab there (every later plate would show the next tab's rows): it takes an own row kind
 # from free_bits, else the registry leaves it out of the bar (a WARN names it). ranges = inclusive [first, last]
 # pairs (the aura tabs).
 [add.list_view]
 categories = [1, 2, 3, 4, 6, 8, 200, 250]
 ranges = [[100, 199]]
-# Row kind mask bits no list builder of 0xD9AB00 tests (they use bits 3-41): a declared category outside the set above
+# Row kind mask bits no list builder of 0xD97460 tests (they use bits 3-41): a declared category outside the set above
 # takes the next one as its own row kind (stubs SkillTabs.TabKind / SkillTabs.RowKind, [add.code.tab_kind] /
 # [add.code.row_kind]). One bit per category; a category past the last bit is left out (WARN).
 free_bits = [42, 43, 44, 45, 46, 47]
+# The tab categories whose rows the game fills no move card for: its card fill (v7.3.1 0x10060A0) knows the aura types 0
+# to 5 only, so on a tab of a later one (106, mode change) the last tab's card stayed. ranges = inclusive [first, last].
+no_card = [[106, 199]]
 
 # SkillTabs.TabKind: the head (declared code: the game's `cmp dil, 0FAh` then `je` to its 0FAh branch) is `length`
 # bytes; `unit` once per own category (`imm` values name the category's `category`, `mask`, `bit`): cmp dil, category;

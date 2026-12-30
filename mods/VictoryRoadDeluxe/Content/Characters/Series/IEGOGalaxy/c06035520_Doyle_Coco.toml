@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Doyle_Coco"
 tags = ["striker", "cannon"]
-
-[edit.model]
 colours = { hair = "#EDCD6A", face = "#EDE7D7", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
 stats = { kick = 305, control = 275, technique = 221, pressure = 138, physical = 190, intelligence = 180, agility = 198, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Driving_Header" = 1,
-  "VR.Technique.Will_O_The_Wisp_Shot" = 23,
-  "VR.Technique.Volcanic_Flight" = 38,
-  "VR.Technique.Twister_Tornado" = 65,
-}
+[techniques]
+"VR.Technique.Driving_Header" = 1
+"VR.Technique.Will_O_The_Wisp_Shot" = 23
+"VR.Technique.Volcanic_Flight" = 38
+"VR.Technique.Twister_Tornado" = 65
 
-[edit.passive]
-name = {
-  en = "Mountain Strike",
-  es = "Remate de la montaña",
-  fr = "Frappe de la montagne",
-  de = "Bergschuss",
-  it = "Tiro della montagna",
-  pt = "Chute da montanha",
-  ja = "山のシュート",
-  zh_hans = "山之射门",
-  zh_hant = "山之射門",
-}
+[passive]
+name = "Mountain_Strike"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

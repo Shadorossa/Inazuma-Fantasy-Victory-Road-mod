@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alan_Master@Ares"
 tags = ["brain", "speedster"]
-
-[edit.base]
-birthday = { month = 2, day = 7 }
-
-[edit.model]
-colours = { hair = "#817384", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#817384", face = "#FDC7A1", iris = "#5B8088" }
 stats = { kick = 231, control = 228, technique = 238, pressure = 234, physical = 196, intelligence = 257, agility = 209, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 13,
-  "VR.Technique.Illusory_Ball" = 20,
-  "VR.Technique.Dynamite_Shot" = 30,
-  "VR.Technique.Clone_Defence" = 38,
-}
+[base]
+birthday = { month = 2, day = 7 }
 
-[edit.passive]
-name = {
-  en = "Contagious Celebration",
-  es = "Celebración contagiosa",
-  fr = "Célébration contagieuse",
-  de = "Ansteckender Jubel",
-  it = "Esultanza contagiosa",
-  pt = "Festejo contagiante",
-  ja = "伝染する歓喜",
-  zh_hans = "感染全场的庆祝",
-  zh_hant = "感染全場的慶祝",
-}
+[techniques]
+"VR.Technique.Killer_Slide" = 13
+"VR.Technique.Illusory_Ball" = 20
+"VR.Technique.Dynamite_Shot" = 30
+"VR.Technique.Clone_Defence" = 38
+
+[passive]
+name = "Contagious_Celebration"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

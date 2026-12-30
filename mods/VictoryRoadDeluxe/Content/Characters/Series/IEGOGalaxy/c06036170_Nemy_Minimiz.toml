@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nemy_Minimiz"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#B7DCE5", face = "#B7DCE5", iris = "#87D3B5", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#B7DCE5", face = "#B7DCE5", iris = "#87D3B5" }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 251, technique = 275, pressure = 207, physical = 157, intelligence = 239, agility = 176, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 17,
-  "VR.Technique.Spin_Out" = 35,
-  "VR.Technique.Stealth_Step" = 38,
-  "VR.Technique.Vac_Attack" = 48,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 17
+"VR.Technique.Spin_Out" = 35
+"VR.Technique.Stealth_Step" = 38
+"VR.Technique.Vac_Attack" = 48
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

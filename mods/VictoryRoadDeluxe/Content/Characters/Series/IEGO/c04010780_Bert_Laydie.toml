@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bert_Laydie"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#443937", face = "#ECB990", iris = "#000000", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#443937", face = "#ECB990", iris = "#000000" }
 stats = { kick = 170, control = 192, technique = 279, pressure = 215, physical = 181, intelligence = 182, agility = 219, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jumping_Whack" = 7,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.Venus_Balltrap" = 39,
-  "VR.Technique.Crystal_Barrier" = 48,
-}
+[techniques]
+"VR.Technique.Jumping_Whack" = 7
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.Venus_Balltrap" = 39
+"VR.Technique.Crystal_Barrier" = 48
 
-[edit.passive]
-name = {
-  en = "Containment",
-  es = "Contención",
-  fr = "Endiguement",
-  de = "Eindämmung",
-  it = "Contenimento",
-  pt = "Contenção",
-  ja = "封じ込め",
-  zh_hans = "围堵",
-  zh_hant = "圍堵",
-}
+[passive]
+name = "Containment"
 effects = { pressure = "+3%", on = { event = "VR.Event.Shot_Blocked", by = "team" }, stack = { max = 3, per = "half" } }

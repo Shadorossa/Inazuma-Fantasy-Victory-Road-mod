@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Everard_Valiant"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#0C226E", face = "#F8C89A", iris = "#372533", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#0C226E", face = "#F8C89A", iris = "#372533" }
 growth_pattern = "specialist"
 stats = { kick = 131, control = 197, technique = 216, pressure = 248, physical = 207, intelligence = 286, agility = 207, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Whale" = 13,
-  "VR.Technique.Dragster" = 13,
-  "VR.Technique.Whirlpool" = 56,
-  "VR.Technique.Ozone_Flayer" = 60,
-}
+[techniques]
+"VR.Technique.Killer_Whale" = 13
+"VR.Technique.Dragster" = 13
+"VR.Technique.Whirlpool" = 56
+"VR.Technique.Ozone_Flayer" = 60
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

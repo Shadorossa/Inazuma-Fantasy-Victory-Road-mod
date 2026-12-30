@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "guardians_of_the_queen"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx"
-tactics = ["VR.Technique.Omega_Maelstrom", "VR.Technique.Diamond_Defence", "VR.Technique.Mine_Games"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_08", row = { copy = false, stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium", image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx", image_name = "ev_ch_s83g001_0116", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Omega_Maelstrom",
+  "VR.Technique.Diamond_Defence",
+  "VR.Technique.Mine_Games",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_08",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium",
+      image = "ev_chronicle_img/ev_ch_s83g001_0116.g4tx",
+      image_name = "ev_ch_s83g001_0116",
+    },
+  },
+]
 same_as = ["VR.Team.Guardians_Of_The_Queen"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
-kit = "orion_1000_kit"
+kit = "VR.Kit.Guardians_Of_The_Queen_Team"
 emblem = "VR.Crest.Guardians_Of_The_Queen"
-skills = []
 stadium = "VR.Stadium.Volgograd_Volga_Don_Canal_Stadium"
 captain = "VR.Character.Orlando_Pacelli"
 members = [

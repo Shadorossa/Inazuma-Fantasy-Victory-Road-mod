@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bo_Lourdash"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#E8DEA9", face = "#E8DEA9", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#E6EEF9", face = "#E8DEA9", iris = "#000000", skin = "#9DA2A7", zones = { hair = "c06035630_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 201, control = 211, technique = 177, pressure = 230, physical = 159, intelligence = 290, agility = 212, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Willy_Willy" = 6,
-  "VR.Technique.Racing_Flame" = 23,
-  "VR.Technique.Am_Bush" = 37,
-  "VR.Technique.Ozone_Flayer" = 48,
-}
+[techniques]
+"VR.Technique.Willy_Willy" = 6
+"VR.Technique.Racing_Flame" = 23
+"VR.Technique.Am_Bush" = 37
+"VR.Technique.Ozone_Flayer" = 48
 
-[edit.passive]
-name = {
-  en = "Iron Legs",
-  es = "Piernas de hierro",
-  fr = "Jambes de fer",
-  de = "Eiserne Beine",
-  it = "Gambe di ferro",
-  pt = "Pernas de ferro",
-  ja = "鉄の脚",
-  zh_hans = "铁腿",
-  zh_hant = "鐵腿",
-}
+[passive]
+name = "Iron_Legs"
 effects = { physical = "+2%", to = "team" }

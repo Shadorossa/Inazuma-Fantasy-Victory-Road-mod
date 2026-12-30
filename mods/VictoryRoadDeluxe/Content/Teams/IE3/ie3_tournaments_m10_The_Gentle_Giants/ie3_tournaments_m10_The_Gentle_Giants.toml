@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Gigantes Bondadosos (ie3_08, wiki taisen IE3 Kira Hitomiko's route «The Big»; template tm_cro_legend_IE3_01)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Reiji_S_All_Stars"
 level = 141
-kit = { home = "ie3_tournaments_m10_home", flip = true }  # Back Alley Kickers Kit worn with its away model: the closest Victory Road kit to the original Ganjou Wear (away) (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Back_Alley_Kickers", flip = true }  # Back Alley Kickers Kit worn with its away model: the closest Victory Road kit to the original Ganjou Wear (away) (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.F_Kakuyoku_No_Jin"  # F-Kakuyoku no Jin (F-Kakuyoku no Jin)
 name = {
   all = "The Gentle Giants",
@@ -18,6 +17,7 @@ short = {
   it = "Giganti buoni",
   ja = "ザ･ビッグ",
 }
+# emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (The Big emblem.png)
 captain = "VR.Character.Jack_Wallside@IE1"
 members = [
   { card = "VR.Character.Lars_Luceafar@IE3", techniques = { "VR.Technique.High_Voltage" = 1, "VR.Technique.Needle_Hammer" = 1, "VR.Technique.Electric_Trap" = 1 } },
@@ -33,7 +33,7 @@ members = [
   { card = "VR.Character.Wilbur_Watkins", techniques = { "VR.Technique.Ganymede_Ray" = 1, "VR.Technique.Divine_Stamp" = 1, "VR.Technique.Supernova" = 1 } },
   { card = "VR.Character.Daisy_Fields@IE2", techniques = { "VR.Technique.Flower_Power" = 1, "VR.Technique.Claw_Slash" = 1, "VR.Technique.Nitro_Slap" = 1 } },
   { card = "VR.Character.Roberto_Torres", techniques = { "VR.Technique.Dog_Run" = 1, "VR.Technique.Cyclone" = 1, "VR.Technique.Double_Rocket" = 1, "VR.Technique.Iron_Wall" = 1 } },
-  { card = "VR.Character.Arthur_Sweet@IE2", techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Stone_Wall" = 1, "VR.Technique.Dragon_Tornado" = 1 } },
+  { card = "VR.Character.Arthur_Sweet@IE1", techniques = { "VR.Technique.Cyclone" = 1, "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Stone_Wall" = 1, "VR.Technique.Dragon_Tornado" = 1 } },
   { card = "VR.Character.Michael_Aron", techniques = { "VR.Technique.Magic" = 1, "VR.Technique.Snow_Angel" = 1, "VR.Technique.Racing_Flame" = 1, "VR.Technique.Armadillo_Circus" = 1 } },
   { card = "VR.Character.Joachim_Zooner", techniques = { "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Supreme_Spin" = 1 } },
 ]

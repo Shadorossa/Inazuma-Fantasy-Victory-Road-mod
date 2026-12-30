@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the gacha service (content\gacha\*.toml, docs/framework/gacha.md): [[VRFW.GachaPool]] entries.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Shop.Gacha"
 version = 1
 label = {
@@ -15,7 +14,14 @@ doc = {
 }
 
 [add.entry.GachaPool]
-doc = "a gacha pool: each command row of its node draws its number of cards at random (equal odds, no repeats) among the cards the club can sign (a card already in the club is left out), takes the cost of those cards and signs them like any recruitment"
+label = {
+  en = "Gacha pool",
+  es = "Lote de gacha",
+}
+doc = {
+  en = "a gacha pool: each command row of its node draws its number of cards at random (equal odds, no repeats) among the cards the club can sign (a card already in the club is left out), takes the cost of those cards and signs them like any recruitment",
+  es = "las cartas de las que un gacha saca al azar, todas con la misma probabilidad y sin repetir",
+}
 cards = { type = "strings", ref = "player", required = true, doc = "the cards: chara_param ids (0x…) or a mod's character <mod>.<name> (its card)" }
 node = { type = "name", doc = "the [[VRFW.RouteNode]] Name of the Chronicle board node that opens the pool (its piece runs the gacha instead of the command menu); none = opened only by VRFW.gacha.run" }
 cost_item = { type = "string", ref = "item", default = "", doc = "an item a draw takes (a name or 0x…): none = free" }
@@ -37,7 +43,14 @@ required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
 
 [add.entry.GachaAdd]
-doc = "cards added to another mod's extensible pool; a pool that is not declared (its mod off) or not extensible = nothing added (info line)"
+label = {
+  en = "Gacha add",
+  es = "Cartas añadidas a un gacha",
+}
+doc = {
+  en = "cards added to another mod's extensible pool; a pool that is not declared (its mod off) or not extensible = nothing added (info line)",
+  es = "cartas que se suman al lote ampliable de otro mod",
+}
 pool = { type = "string", required = true, doc = "the pool's key <mod>.<name>" }
 cards = { type = "strings", ref = "player", required = true, doc = "the cards: chara_param ids (0x…) or a mod's character <mod>.<name> (its card)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Josina_Mary"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#DB5F3D", face = "#C9956B", iris = "#4D364A", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#DB5F3D", face = "#C9956B", iris = "#4D364A" }
 growth_pattern = "specialist"
 stats = { kick = 196, control = 182, technique = 203, pressure = 242, physical = 220, intelligence = 270, agility = 217, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Maestros_Call" = 8,
-  "VR.Technique.Holograb" = 30,
-  "VR.Technique.Sleeping_Dust" = 36,
-  "VR.Technique.Floral_Fiesta" = 51,
-}
+[techniques]
+"VR.Technique.Maestros_Call" = 8
+"VR.Technique.Holograb" = 30
+"VR.Technique.Sleeping_Dust" = 36
+"VR.Technique.Floral_Fiesta" = 51
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

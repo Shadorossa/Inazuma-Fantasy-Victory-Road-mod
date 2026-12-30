@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kohen_Moak"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#575046", face = "#B7DCE5", iris = "#000000", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "", face = "#B7DCE5", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 258, control = 216, technique = 243, pressure = 208, physical = 171, intelligence = 211, agility = 213, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 1,
-  "VR.Technique.Burning_Bomb" = 19,
-  "VR.Technique.Spin_Out" = 31,
-  "VR.Technique.Magmire" = 46,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 1
+"VR.Technique.Burning_Bomb" = 19
+"VR.Technique.Spin_Out" = 31
+"VR.Technique.Magmire" = 46
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

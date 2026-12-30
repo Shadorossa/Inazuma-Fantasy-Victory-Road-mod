@@ -205,7 +205,7 @@ end
 end
 
 -- A list whose match asks it (a gacha node's game, CMND_VRFW_GACHA_OF_GAME).
-VRFW.drop_list.GAME_PARAM = 3946214491                 -- the list's game (the command menu's RegisterPropValue)
+VRFW.drop_list.GAME_PARAM = VRFW.menu_keys.DROP_WINDOW_GAME
 VRFW.drop_list.GACHA_OF_GAME = 1822383973
 VRFW.drop_list.EXCLUDE_OWNED = 3491817672
 function VRFW.drop_list.exclude_owned_for(game)

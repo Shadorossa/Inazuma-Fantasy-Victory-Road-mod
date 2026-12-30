@@ -41,6 +41,7 @@ local function geometry()
   local f, missing = VRFW.game.fields({
     set_size = "TeamSet", team_size = "TeamInfo", members_at = "TeamInfo.Members", name_bytes = "TeamInfo.NameBytes",
     member_count = "Party.TeamSetMemberCount", member_size = "TeamSetMember", handle_at = "TeamSetMember.Handle",
+    position_at = "TeamSetMember.Position",
     first = "Party.FirstUserTeamSet", count = "Party.UserTeamSets", active = "Party.ActiveTeamSet",
     active_count = "Party.ActiveTeamSets", organized = "Party.OrganizedTeams", play_mode = "Game.PlayMode",
     story = "Game.PlayModeStory",
@@ -54,6 +55,7 @@ local function geometry()
   f.layout = {
     set_size = f.set_size, team_size = f.team_size, teams = f.teams, name_bytes = f.name_bytes,
     members_at = f.members_at, member_count = f.member_count, member_size = f.member_size, handle_at = f.handle_at,
+    position_at = f.position_at,
   }
   GEOMETRY = f
   return f

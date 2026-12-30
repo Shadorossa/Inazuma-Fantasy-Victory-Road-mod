@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hilda_Brunner"
 tags = ["striker", "divine"]
-
-[edit.model]
-colours = { hair = "#5A5C73", face = "#F6E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#F0F0F0", face = "#F6E5CB", iris = "#FEEA36" }
 stats = { kick = 298, control = 216, technique = 204, pressure = 224, physical = 215, intelligence = 201, agility = 155, stamina = 159 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Parkour_Power" = 23,
-  "VR.Technique.Zephyr_Shot" = 26,
-  "VR.Technique.Odin_Sword" = 55,
-  "VR.Technique.Fission_And_Fusion" = 64,
-}
 spirit = { "VR.Keshin.Musashi" = 1 }
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[techniques]
+"VR.Technique.Parkour_Power" = 23
+"VR.Technique.Zephyr_Shot" = 26
+"VR.Technique.Odin_Sword" = 55
+"VR.Technique.Fission_And_Fusion" = 64
+
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "fw", same_team = true } }

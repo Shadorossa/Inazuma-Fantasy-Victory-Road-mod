@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nathan_Swift@GO2"
 tags = ["speedster", "veteran"]
-
-[edit.base]
-birthday = { month = 2, day = 1 }
-
-[edit.model]
-colours = { hair = "#6C9398", face = "#F1B67C", iris = "#A75B37", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#6C9398", face = "#F1B67C", iris = "#A75B37" }
 growth_pattern = "specialist"
 stats = { kick = 238, control = 213, technique = 225, pressure = 255, physical = 176, intelligence = 323, agility = 193, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = { level = 1, grade = 1 },
-  "VR.Technique.Wind_Gods_Dance" = 15,
-  "VR.Technique.Whirlwind_Drop" = 40,
-  "VR.Technique.The_Hurricane" = 45,
-}
+[base]
+birthday = { month = 2, day = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Flurry_Dash" = { level = 1, grade = 1 }
+"VR.Technique.Wind_Gods_Dance" = 15
+"VR.Technique.Whirlwind_Drop" = 40
+"VR.Technique.The_Hurricane" = 45
+
+[passive]
 name = {
   en = "Wind of Legend",
   es = "Viento de leyenda",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { agility = "+4%", on = { event = "VR.Event.Sprint", by = "VR.Series.IEGO2" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Swift_Wind"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Swift_Wind"

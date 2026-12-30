@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ned_Jovan"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#B49B94", face = "#9EA1A8", iris = "#405163", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "#B49B94", face = "#9EA1A8", iris = "#FFF79A" }
 growth_pattern = "specialist"
 stats = { kick = 216, control = 176, technique = 224, pressure = 161, physical = 305, intelligence = 144, agility = 270, stamina = 230 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burnout_Burst" = 10,
-  "VR.Technique.Capable_Hands" = 30,
-  "VR.Technique.Million_Hands" = 38,
-  "VR.Technique.Fist_Beam" = 50,
-}
+[techniques]
+"VR.Technique.Burnout_Burst" = 10
+"VR.Technique.Capable_Hands" = 30
+"VR.Technique.Million_Hands" = 38
+"VR.Technique.Fist_Beam" = 50
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

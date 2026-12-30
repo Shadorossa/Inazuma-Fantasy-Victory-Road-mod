@@ -19,17 +19,16 @@ apply = "script"
 
 # --- commands ---
 
-# () -> n, key 1 … key n: the declared shops given as keys (the menu resolves them with CMND_VRFW_REG_FIND).
-[[VRFW.Command]]
-name = "CMND_VRFW_SHOP_TAB_KEYS"
-handler = "ShopTabs.Keys"
+[commands]
+prefix = "CMND_VRFW_SHOP_"
+handlers = "ShopTabs"
+list = [
+  # () -> n, key 1 … key n: the declared shops given as keys (the menu resolves them with CMND_VRFW_REG_FIND).
+  { name = "TAB_KEYS", handler = "Keys" },
 
-# (key, shop id) -> bound: the id of a declared shop key.
-[[VRFW.Command]]
-name = "CMND_VRFW_SHOP_TAB_BIND"
-handler = "ShopTabs.Bind"
+  # (key, shop id) -> bound: the id of a declared shop key.
+  { name = "TAB_BIND", handler = "Bind" },
 
-# (shop id) -> split, n, icon 1, text id 1, … icon n, text id n (split 0 = the shop's tabs are the game's).
-[[VRFW.Command]]
-name = "CMND_VRFW_SHOP_TABS"
-handler = "ShopTabs.Of"
+  # (shop id) -> split, n, icon 1, text id 1, … icon n, text id n (split 0 = the shop's tabs are the game's).
+  { name = "TABS", handler = "Of" },
+]

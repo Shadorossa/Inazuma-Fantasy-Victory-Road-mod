@@ -1,38 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Valentin_Eisner"
 tags = ["brain", "mystic"]
-
-[edit.base]
-birthday = { month = 2, day = 14 }
-
-[edit.model]
-colours = { hair = "#7292AB", face = "#FDC7A1", iris = "#ED8270", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#7292AB", face = "#FDC7A1", iris = "#756184" }
 growth_pattern = "specialist"
 stats = { kick = 244, control = 257, technique = 273, pressure = 213, physical = 170, intelligence = 267, agility = 180, stamina = 181 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cold_Snap" = 13,
-  "VR.Technique.Meteor_Strike" = 20,
-  "VR.Technique.Cyclone" = 30,
-  "VR.Technique.Aurora_Dribble" = 38,
-}
+[base]
+birthday = { month = 2, day = 14 }
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "第一口气",
-  zh_hant = "第一口氣",
-}
+[techniques]
+"VR.Technique.Cold_Snap" = 13
+"VR.Technique.Meteor_Strike" = 20
+"VR.Technique.Cyclone" = 30
+"VR.Technique.Aurora_Dribble" = 38
+
+[passive]
+name = "First_Breath_2"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

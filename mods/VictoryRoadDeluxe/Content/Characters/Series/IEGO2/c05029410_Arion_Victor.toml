@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · fire
-[[edit]]
-id = "VR.Character.Victor_Blade@GO2_3"
 tags = ["cannon", "noble"]
-
-[edit.model]
 colours = { hair = "#928467", face = "#F0CFB0", iris = "#9A4C76", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 1,
-  "VR.Technique.Doom_Dive_Drive" = 1,
-  "VR.Technique.Bicycle_Slash" = 13,
-  "VR.Technique.Supernatural_Strike" = 20,
-}
 spirit = { "VR.Keshin.Lancelot" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Doomsword_Slash" = 1
+"VR.Technique.Doom_Dive_Drive" = 1
+"VR.Technique.Bicycle_Slash" = 13
+"VR.Technique.Supernatural_Strike" = 20
+
+[passive]
 name = {
   en = "Black Flame Dynasty",
   es = "Dinastía de la llama negra",
@@ -36,6 +28,6 @@ name = {
 element = "fire"
 effects = { technique_power = "+12%", if = { technique = "VR.Technique.Supernatural_Strike" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"

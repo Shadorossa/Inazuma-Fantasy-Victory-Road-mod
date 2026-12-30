@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Noah_Nymous"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#566E78", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#566E78", face = "#F1B67C", iris = "#566E78" }
 growth_pattern = "specialist"
 stats = { kick = 171, control = 250, technique = 239, pressure = 181, physical = 204, intelligence = 207, agility = 167, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Double_Touch" = 24,
-  "VR.Technique.Boomerang_Bluff" = 28,
-  "VR.Technique.Jumbo_Sandwich" = 32,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Double_Touch" = 24
+"VR.Technique.Boomerang_Bluff" = 28
+"VR.Technique.Jumbo_Sandwich" = 32
 
-[edit.passive]
-name = {
-  en = "Wind Mist",
-  es = "Niebla de Viento",
-  fr = "Brume du Vent",
-  de = "Wind-Nebel",
-  it = "Nebbia del Vento",
-  pt = "Névoa do Vento",
-  ja = "風の霧",
-  zh_hans = "风之雾",
-  zh_hant = "風之霧",
-}
+[passive]
+name = "Wind_Mist"
 effects = { block_power = "+2%", to = { element = "wind", position = "df" } }

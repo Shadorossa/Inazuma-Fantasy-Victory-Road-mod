@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "omega_elite"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_ch_s74g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Omega_Elite"]
-description = 0
 formation = 0x937CAB03
-kit = "legend_go2_02_kit"
+kit = "VR.Kit.Protocol_Away"
 emblem = "VR.Crest.Omega_Elite"
-tactics = ["VR.Technique.Trinity_Force", "VR.Technique.3D_Reflector", "VR.Technique.Invisible_Link"]
-skills = []
+tactics = [
+  "VR.Technique.Trinity_Force",
+  "VR.Technique.3D_Reflector",
+  "VR.Technique.Invisible_Link",
+]
 stadium = "VR.Stadium.Camelot_Castle"
 captain = "VR.Character.Alpha@GO2"
 members = [

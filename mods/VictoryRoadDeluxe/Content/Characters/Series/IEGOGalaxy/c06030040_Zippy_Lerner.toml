@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Zippy_Lerner"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#C0A0AF", face = "#FFE0B1", iris = "#D9AE8A", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#C0A0AF", face = "#FFE0B1", iris = "#D3C2B0", skin = "#FFE1B1" }
 growth_pattern = "specialist"
 stats = { kick = 84, control = 234, technique = 193, pressure = 261, physical = 193, intelligence = 360, agility = 182, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 5,
-  "VR.Technique.Future_Eye" = 8,
-  "VR.Technique.Defence_Equation" = 13,
-  "VR.Technique.Logicstical_Sync" = 30,
-}
 totem = { "VR.Totem.Ratel" = 20 }
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweite Luft",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウィンド",
-  zh_hans = "第二口气",
-  zh_hant = "第二口氣",
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 5
+"VR.Technique.Future_Eye" = 8
+"VR.Technique.Defence_Equation" = 13
+"VR.Technique.Logicstical_Sync" = 30
+
+[passive]
+name = "Second_Wind_2"
 effects = { stamina = "+5%", to = "team" }

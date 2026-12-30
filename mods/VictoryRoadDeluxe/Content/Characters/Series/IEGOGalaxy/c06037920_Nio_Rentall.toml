@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nio_Rentall"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#44537E", face = "#E7E7E7", iris = "#000000", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#44537E", face = "#E7E7E7", iris = "#ECD25B" }
 growth_pattern = "specialist"
 stats = { kick = 244, control = 257, technique = 221, pressure = 185, physical = 170, intelligence = 212, agility = 232, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Helix" = 1,
-  "VR.Technique.Southern_Cross" = 13,
-  "VR.Technique.Plasma_Ball" = 27,
-  "VR.Technique.Magic_Amp" = 63,
-}
+[techniques]
+"VR.Technique.Double_Helix" = 1
+"VR.Technique.Southern_Cross" = 13
+"VR.Technique.Plasma_Ball" = 27
+"VR.Technique.Magic_Amp" = 63
 
-[edit.passive]
-name = {
-  en = "Forest Strike",
-  es = "Remate del bosque",
-  fr = "Frappe de la forêt",
-  de = "Waldschuss",
-  it = "Tiro del bosco",
-  pt = "Chute da floresta",
-  ja = "森のシュート",
-  zh_hans = "森之射门",
-  zh_hant = "森之射門",
-}
+[passive]
+name = "Forest_Strike"
 effects = { shot_power = "+3%", to = { element = "forest", position = "fw" } }

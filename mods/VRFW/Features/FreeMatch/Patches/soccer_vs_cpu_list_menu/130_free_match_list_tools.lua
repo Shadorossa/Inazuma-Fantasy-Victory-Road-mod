@@ -42,7 +42,12 @@ if VRFW.host ~= nil then
     TXT_BLOCK = VRFW.ids.crc32("vrfw_fm_tools_block"),       -- «{1} Block {2} / {3}»
     KEY_SAGA = "<CMD_FUNC1>", KEY_REMAINING = "<CMD_FUNC6>", KEY_JUMP = "<CMD_LEFT><CMD_RIGHT>",
   }
-  LT.K = K
+
+  --- Internal: the key glyphs the help line shows for the jump by blocks, for a screen that moves it to other keys.
+  function LT.set_jump_keys(glyphs)
+    K.KEY_JUMP = glyphs
+  end
+
   LT.tabs = nil       -- tab index -> { id, jump, groups, remaining, entries = { {game, group} }, sagas = { group... } }
   LT.labels = {}      -- group -> its series name
   LT.drawn = false    -- true while the help line shows the tools

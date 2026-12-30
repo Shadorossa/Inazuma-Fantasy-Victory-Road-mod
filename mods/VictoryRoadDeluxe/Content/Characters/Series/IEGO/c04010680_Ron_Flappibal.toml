@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ron_Flappibal"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#94B090", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#94B090", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 104, control = 207, technique = 120, pressure = 261, physical = 306, intelligence = 293, agility = 176, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 8,
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Copy_Cut" = 16,
-  "VR.Technique.Stealth_Step" = 58,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 8
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Copy_Cut" = 16
+"VR.Technique.Stealth_Step" = 58
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

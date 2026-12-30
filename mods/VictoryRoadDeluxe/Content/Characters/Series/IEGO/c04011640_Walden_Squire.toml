@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Walden_Squire"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#414752", face = "#FFE1B1", iris = "#F3C963", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#CCCBCB", face = "#FFE1B1", iris = "#F3C963" }
 stats = { kick = 263, control = 244, technique = 144, pressure = 211, physical = 180, intelligence = 209, agility = 188, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dinosaur_Roar" = 11,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Kangaroo_Kick" = 33,
-  "VR.Technique.Seal_Matrix" = 40,
-}
+[techniques]
+"VR.Technique.Dinosaur_Roar" = 11
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Kangaroo_Kick" = 33
+"VR.Technique.Seal_Matrix" = 40
 
-[edit.passive]
-name = {
-  en = "Shooting Start",
-  es = "Arranque de remate",
-  fr = "Élan de frappe",
-  de = "Schussansatz",
-  it = "Slancio al tiro",
-  pt = "Arranque de chute",
-  ja = "シュートへの踏み込み",
-  zh_hans = "射门启动",
-  zh_hant = "射門啟動",
-}
+[passive]
+name = "Shooting_Start"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Shot", by = "same_group", group = "unaffiliated" }, stack = { max = 3, seconds = 60 } }

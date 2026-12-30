@@ -6,10 +6,13 @@ local u32 = VRFW.ids.unsigned
 
 -- The item list (ItemListSort's first argument): its row count, its row pointers, and the item id of a row.
 local LIST_COUNT, LIST_ROWS, ROW_ITEM = 0x8, 0x10, 0x8
--- The picker view holds the list at + 0x1E0 and the rows' records (0x28 bytes each) from + 0x46BC (rebuild 0x1076400).
+-- The picker view holds the list at + 0x1E0 and the rows' records (0x28 bytes each) from + 0x46BC (rebuild 0x1073610).
 local VIEW_LIST, VIEW_RECORDS, RECORD_SIZE, MAX_ROWS = 0x1E0, 0x46BC, 0x28, 0x898
 local RECORD_WORDS = math.floor(RECORD_SIZE / 4)
 local ITEM_WORD = math.floor(ROW_ITEM / 4) + 1
+-- The record's words the row call 0x1073220 makes the row's counts and its worn mark of (+ 0x10 and + 0x14, + 0x1C and
+-- + 0x20, the byte + 0x25): none for an item the player does not have.
+local COUNT_WORDS = { 5, 6, 8, 9, 10 }
 
 --- Internal: The rows of picker list `list`: { n, words = { record words per row }, items = { item id per row } }; nil for no list or an empty one; nil and why for a list not laid out as the picker's.
 function M.read(list)
@@ -77,7 +80,7 @@ function M.keep(list, set, own)
 end
 
 -- A row record's first word is the inventory handle the picker hands its script (UpdateItemEquipLine, the row's
--- call 0x1076010 reads word 1, else word 2 when it is 0).
+-- call 0x1073220 reads word 1, else word 2 when it is 0).
 local HANDLE_WORD = 1
 
 --- Internal: Puts a lead row per handle of `handles`, in their order, before the first row of list `list` when the list is
@@ -120,8 +123,8 @@ end
 M.MISSING_BASE, M.MISSING_SPAN = 0xFFF00000, 0x10000
 
 --- Internal: Adds a row per entry of `missing` ({ handle, item } in their order) to list `list`, as copies of record
---- `template` (the record words of one of the picker's rows) with that handle (VRFW.picker_list.MISSING_BASE on) and
---- item: the rows of the items the player does not have yet. With `rank` (item id -> its
+--- `template` (the record words of one of the picker's rows; a blank record without one: an empty list) with that handle
+--- (VRFW.picker_list.MISSING_BASE on), that item and no copies: the rows of the items the player does not have yet. With `rank` (item id -> its
 --- place in the picker's whole order) every row stands at its place in that order, the list's own rows keeping their
 --- built order among equals; without it the added rows follow the list's own. Answers the row count and the record
 --- words of the list's first row (the template of a later empty list); nil for no list, false and why for a full list,
@@ -132,7 +135,10 @@ function M.missing(list, missing, template, rank)
   if rows == nil and why then return false, why end
   rows = rows or { n = 0, words = {}, items = {} }
   template = rows.words[1] or template
-  if template == nil then return false, "an empty list and no record to copy: no missing row" end
+  if template == nil then
+    template = {}
+    for w = 1, RECORD_WORDS do template[w] = 0 end
+  end
   local count = rows.n + #missing
   if count > MAX_ROWS then
     return false, string.format("list 0x%X would hold %d rows (at most %d): no missing row", list, count, MAX_ROWS)
@@ -142,6 +148,7 @@ function M.missing(list, missing, template, rank)
   for k, row in ipairs(missing) do
     local words = {}
     for w, v in ipairs(template) do words[w] = v end
+    for _, w in ipairs(COUNT_WORDS) do words[w] = 0 end
     words[HANDLE_WORD] = row.handle
     words[ITEM_WORD] = row.item
     rows.words[rows.n + k] = words

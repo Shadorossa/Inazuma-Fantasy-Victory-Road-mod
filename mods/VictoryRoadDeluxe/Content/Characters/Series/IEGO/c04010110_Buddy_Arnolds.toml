@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Buddy_Arnolds"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#675653", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#675653", face = "#C9956B", zones = { hair = "c04010110_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 177, control = 207, technique = 205, pressure = 224, physical = 228, intelligence = 215, agility = 232, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 7,
-  "VR.Technique.Somersault_Stamp" = 14,
-  "VR.Technique.Gigant_Wall" = 29,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 7
+"VR.Technique.Somersault_Stamp" = 14
+"VR.Technique.Gigant_Wall" = 29
+"VR.Technique.Bridge_To_Nowhere" = 38
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

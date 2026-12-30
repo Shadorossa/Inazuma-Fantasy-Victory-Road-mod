@@ -3,7 +3,14 @@
 
 local TR = {
   HOST = "title_menu_2.upper",
+  LOWER_HOST = "title_menu_2.lower",
   UPPER = VRFW.name_ids.title00_07_item_button_upper,
+  LOWER = 3873872512,       -- title00_07_item_button_lower
+  NEW_LOCATOR = 3197173936, -- _pos_atc_new01: where a button carries the blue "!"
+  NEW_POSITION = 2,         -- the lower position whose "!" the title opens by itself (its own «Information»)
+  ROW_STATE = VRFW.commands.VRFW_MM_STATE,   -- () -> ..., "Mods" position (5th), "Save" position (10th), own lower buttons (14th), the game's that left it (15th)
+  -- the slide animations of the layout, by lower position, while the row is longer than the game's (each one moves the button after it)
+  LOWER_SLIDES = {VRFW.ids.crc32("offset11"), VRFW.ids.crc32("offset12"), VRFW.ids.crc32("offset13")},
   NAME = 3180406576,
   MENU = 3874253475,        -- title_menu_2
   CURSOR = 24113234,        -- cmn05_01_coursor
@@ -18,7 +25,10 @@ local TR = {
   BUZZER = 2086672038,      -- sy0003
   -- the walkable scene's entry command: told with on_title = 1 that this main menu can ask its own title for the scene
   WALK_COMMAND = "CMND_VRFW_MENU_SCENE_WALK",
+  SCENE_GET = VRFW.commands.VRFW_MENU_SCENE,   -- CMND_VRFW_MENU_SCENE (key) -> the scene as declared
   WALK_BACK_FADE = 0.3,     -- the main menu's fade back in when its walk on is refused (seconds, scaled by PC pacing)
+  OPEN_FADE = 0.3,          -- the fades round a screen opened with `faded` (seconds)
+  MENU_HIDE = VRFW.commands.MENU_HIDE, MENU_SHOW = VRFW.commands.MENU_SHOW,
   DECIDE = 766561556,       -- sy0080
   OPEN_MENU = VRFW.commands.OPEN_MENU_OBJECT,    -- CMND_OPEN_MENU_OBJECT
   IS_MENU = VRFW.commands.IS_EXIST_MENU_OBJECT,     -- CMND_IS_EXIST_MENU_OBJECT (funcLuaMenuCommand)
@@ -43,9 +53,10 @@ local TR = {
   ZONE = VRFW.commands.SET_MENU_COLLISION_HIT_ALL,         -- (layer, idx, on): an instance's pointer zone
   BACK = 1522007426,        -- the retail back sound of the title
   IDX0 = 64,
+  LOWER_IDX0 = 96,          -- the first list index of the lower row's own buttons
   EMPTY = 63,               -- List index of an instance the row has no button for.
   ID = "menu_engine.title_row",
-  -- An upper button's plate, from the retail files (v7.2.1): title00_05 hangs the buttons on _atc_btn01..08 at scale
+  -- An upper button's plate, from the retail files (v7.3.1): title00_05 hangs the buttons on _atc_btn01..08 at scale
   -- 0.8; in title00_07 the plate quad _btn_base01_off (texture btn_base01_off, 392 x 160) stands at (-146, 80) from the
   -- button's origin (x right, y up). Its shape (alpha >= 128) fills texture rows 1..157 (edges y 1 and 158); each row is
   -- 324 px wide, and its left edge runs from x 64.9 (top) to 1.8 (bottom): a least-squares fit, 0.4018 px per row.
@@ -56,6 +67,8 @@ local TR = {
 local row_state = {
   ready = false,
   row = nil,
+  lower = nil,              -- the lower row while it has own buttons (false = it has none)
+  lower_setup = false,      -- a lower button is being laid out
   raw = false,
   co = nil,                 -- the open_menu wait / the locked message
   press = nil,
@@ -103,17 +116,17 @@ local function TR_Text(key, optional)
   return type(s) == "string" and s or ""
 end
 
--- the declared buttons, in the menu engine's order
-local function TR_Entries()
+-- the declared buttons of `host`, in the menu engine's order, with list indices from `idx0`
+local function TR_Entries(host, idx0)
   local out = {}
-  local n = VRFW.host.command(TR.COUNT, TR.HOST)
+  local n = VRFW.host.command(TR.COUNT, host)
   if type(n) ~= "number" then
     return out
   end
   for i = 1, n do
-    local r = table.pack(VRFW.host.command(TR.ENTRY, TR.HOST, i))
+    local r = table.pack(VRFW.host.command(TR.ENTRY, host, i))
     if type(r[1]) == "string" then
-      local e = {key = r[1], text = r[2], kind = r[4], value = tostring(r[5] or ""), order = tonumber(r[12]) or 1000,
+      local e = {key = r[1], text = r[2], kind = r[4], value = tostring(r[5] or ""), path = r[9], order = tonumber(r[12]) or 1000,
                  flavor = r[15], players = tonumber(r[16]) or 1, locked_fn = r[18], locked_text = r[19], gate = r[20],
                  locked_state = r[25] == true,
                  group = type(r[10]) == "string" and r[10] or ""}
@@ -122,7 +135,7 @@ local function TR_Entries()
                  spr and VRFW.ids.crc32(spr) or 0}
       e.item = (type(r[17]) == "string" and r[17] ~= "") and TR_Id(r[17]) or VRFW.ids.crc32(e.key)
       e.as = e.kind == "title" and TR_Id(e.value) or nil
-      e.idx = TR.IDX0 + #out
+      e.idx = idx0 + #out
       if e.plate[1] == 0 then
         TR_Once("plate " .. e.key, "button " .. e.key .. " has no [entry.title] plate: its instance keeps the art it had")
       end
@@ -132,10 +145,10 @@ local function TR_Entries()
   return out
 end
 
--- the game's buttons the mods take out: their title items
-local function TR_Hidden()
+-- the game's buttons of `host` (nil = the upper row) the mods take out: their title items
+local function TR_Hidden(host)
   local set, any = {}, false
-  local s = VRFW.host.command(TR.HIDDEN, TR.HOST)
+  local s = VRFW.host.command(TR.HIDDEN, host or TR.HOST)
   if type(s) == "string" then
     for k in string.gmatch(s, "[^,]+") do
       if not string.find(k, ".", 1, true) then
@@ -145,6 +158,15 @@ local function TR_Hidden()
     end
   end
   return set, any
+end
+
+-- The function `name` names: a global or a dotted path (VRFW.showroom.top_gate); nil when there is none.
+local function TR_Function(name)
+  local f = _G
+  for part in name:gmatch("[^.]+") do
+    f = type(f) == "table" and f[part] or nil
+  end
+  return type(f) == "function" and f or nil
 end
 
 local function TR_Locked(e)
@@ -157,8 +179,8 @@ local function TR_Locked(e)
     end
   end
   if type(e.locked_fn) == "string" and e.locked_fn ~= "" then
-    local f = _G[e.locked_fn]
-    if type(f) ~= "function" then
+    local f = TR_Function(e.locked_fn)
+    if f == nil then
       TR_Once("lockfn " .. e.key, "button " .. e.key .. ": locked function " .. e.locked_fn .. " is not defined (taken as unlocked)")
       return false
     end
@@ -174,7 +196,7 @@ end
 
 local function TR_Build()
   row_state.row = false
-  local all = TR_Entries()
+  local all = TR_Entries(TR.HOST, TR.IDX0)
   -- the groups' members leave the row (they show in the group's sub-row); a group without members is left out
   local members, entries = {}, {}
   for _, e in ipairs(all) do
@@ -288,12 +310,103 @@ local function TR_Row()
   return row_state.row or nil
 end
 
--- the slot at upper position `pos` (nil = not ours: pass on)
-local function TR_Slot(pos, upper)
-  if upper ~= true or type(pos) ~= "number" then
+-- The lower row: the declared buttons first (the served row has room for them, `own`), then the game's without the
+-- hidden ones; the moved «Save» and «Mods» after them answer for themselves, so positions from `r.n` on are not in it.
+local function TR_BuildLower()
+  row_state.lower = false
+  local state = table.pack(VRFW.host.command(TR.ROW_STATE))
+  local own = tonumber(state[14]) or 0
+  if own <= 0 then
+    return
+  end
+  local entries = TR_Entries(TR.LOWER_HOST, TR.LOWER_IDX0)
+  local slots, by_idx, by_item, names = {}, {}, {}, {}
+  local n = GetItemButtonNum(false)
+  if state[1] == 1 then
+    n = math.min(n, (tonumber(state[10]) or -1) >= 0 and state[10] or tonumber(state[5]) or n)
+  end
+  local get_idx, get_item = VRFW.host.original(TR.T, "GetItemListIdx"), VRFW.host.original(TR.T, "GetTitleMenuItemId")
+  local hidden = TR_Hidden(TR.LOWER_HOST)
+  local gone, pos, out = {}, 0, 0
+  for at = 0, n - 1 do
+    local e = at < own and entries[at + 1] or nil
+    if e ~= nil then
+      e.at, e.lock = at, TR_Locked(e)
+      slots[at + 1] = {e = e, at = at}
+      by_idx[e.idx], by_item[e.item] = at, e
+      names[#names + 1] = e.key
+    elseif at < own then
+      slots[at + 1] = {empty = true, at = at}
+    else
+      while hidden[get_item(pos, false)] do
+        gone[get_idx(pos, false)] = true
+        pos, out = pos + 1, out + 1
+      end
+      local idx = get_idx(pos, false)
+      slots[at + 1] = {pos = pos, idx = idx, at = at}
+      if idx ~= nil then
+        by_idx[idx] = at
+      end
+      pos = pos + 1
+    end
+  end
+  row_state.lower = {slots = slots, by_idx = by_idx, by_item = by_item, gone = gone, n = n, own = own, grown = own > out}
+  TR_Log("lower row: " .. own .. " own buttons before the game's (" .. table.concat(names, ", ") .. "), " .. out .. " hidden")
+end
+
+local function TR_LowerRow()
+  if not row_state.ready or row_state.raw then
     return nil
   end
-  local r = TR_Row()
+  if row_state.lower == nil then
+    local ok, err = pcall(TR_BuildLower)
+    if not ok then
+      row_state.lower = false
+      TR_Log("ERROR building the lower row: " .. tostring(err))
+    end
+  end
+  return row_state.lower or nil
+end
+
+-- the row on layer `layer` (nil = that layer's buttons are the game's own)
+local function TR_RowOf(layer)
+  if layer == TR.UPPER then
+    return TR_Row()
+  elseif layer == TR.LOWER then
+    return TR_LowerRow()
+  end
+  return nil
+end
+
+-- true when the game's button of list index `idx` left its row
+local function TR_Gone(idx)
+  local r, low = TR_Row(), TR_LowerRow()
+  return (r and r.gone[idx] or low and low.gone[idx]) == true
+end
+
+-- the declared button that stands for title item `id`, in either row
+local function TR_ByItem(id)
+  local r, low = TR_Row(), TR_LowerRow()
+  return r and r.by_item[id] or low and low.by_item[id] or nil
+end
+
+-- the row that shows list index `idx`, its layer
+local function TR_RowOfIdx(idx)
+  for _, layer in ipairs({TR.UPPER, TR.LOWER}) do
+    local r = TR_RowOf(layer)
+    if r and r.by_idx[idx] ~= nil then
+      return r, layer
+    end
+  end
+  return nil
+end
+
+-- the slot at position `pos` of the upper or the lower row (nil = not ours: pass on)
+local function TR_Slot(pos, upper)
+  if type(pos) ~= "number" then
+    return nil
+  end
+  local r = TR_RowOf(upper == true and TR.UPPER or TR.LOWER)
   return r and r.slots[pos + 1] or nil
 end
 
@@ -323,6 +436,24 @@ local function TR_Skip(r, to, from)
     end
   end
   return to
+end
+
+-- The shown button of `layer` (its `n` first instances) that stands nearest to instance `at` of `from`, by where they are drawn.
+local function TR_Nearest(from, at, layer, n)
+  local position = VRFW.commands.LAYER_GLOBAL_POSITION
+  local x = VRFW.host.menu_command(position, from, at)
+  if type(x) ~= "number" then
+    return nil
+  end
+  local r = TR_RowOf(layer)
+  local best, distance
+  for p = 0, n - 1 do
+    local px = VRFW.host.menu_command(position, layer, p)
+    if type(px) == "number" and not (r and r.slots[p + 1] and r.slots[p + 1].empty) and (best == nil or math.abs(px - x) < distance) then
+      best, distance = p, math.abs(px - x)
+    end
+  end
+  return best
 end
 
 -- the pointer zone of upper instance p: off while it is empty, on again when it shows a button (changes only)
@@ -392,6 +523,28 @@ local function TR_OpenCo(menu)
   TR_Restore()
 end
 
+-- A screen that leaves the screen black when it closes (the game's «Información» opens those so): black before it opens,
+-- the main menu not drawn behind it, and faded back in once it is gone. Hidden only: a suspended main menu starts over.
+local function TR_OpenFadedCo(menu)
+  local reset = VRFW.reset
+  funcLuaMenuCommand(TR.INPUT, TR.MENU, false)
+  funcLuaMenuCommand(TR.VISIBLE, TR.CURSOR, 0, false)
+  reset.fade(true, TR.OPEN_FADE)
+  reset.wait_fade()
+  funcLuaMenuCommand(TR.MENU_HIDE, 1, TR.MENU)
+  funcLuaCommand(TR.OPEN_MENU, menu)
+  funcLuaCommand(TR.CHILD, false)
+  coroutine.yield()
+  while funcLuaMenuCommand(TR.IS_MENU, menu) do
+    coroutine.yield()
+  end
+  funcLuaMenuCommand(TR.MENU_SHOW, TR.MENU)
+  funcLuaCommand(TR.CHILD, true)
+  reset.fade(false, TR.OPEN_FADE)
+  reset.wait_fade()
+  TR_Restore()
+end
+
 -- A command button whose command answered 2, seconds: the main menu fades to black over that long (input off), then
 -- the command runs again with faded = 1 (a walkable scene's entry resets the game under its black cover). Refused
 -- then, the menu fades back in.
@@ -432,13 +585,33 @@ local function TR_WalkCo(e, id, seconds)
   TR_Restore()
 end
 
-local function TR_FadeCommandCo(e, id, seconds, walk)
+-- The story a walkable scene's entry plays before the walk (its `entry_story`) while this save slot has steps of it left,
+-- or nil. A story started again (debug switch restart_story) also forgets where the walker stood.
+local function TR_EntryStory(e)
+  local scene = VRFW.host.command(TR.SCENE_GET, e.key)
+  local key = type(scene) == "table" and scene.entry_story or nil
+  if type(key) ~= "string" or key == "" then return nil end
+  local due, restarted = VRFW.story_sequence.entry_due(key)
+  if restarted then VRFW.menu_scene_place.forget(e.key) end
+  return due and key or nil
+end
+
+-- The command of button `e` behind a fade to black; `story` (a walkable scene's entry): that story plays first, over the
+-- veiled main menu, and leaves the screen black for the walk.
+local function TR_FadeCommandCo(e, id, seconds, walk, story)
   funcLuaMenuCommand(TR.INPUT, TR.MENU, false)
   funcLuaMenuCommand(TR.VISIBLE, TR.CURSOR, 0, false)
   funcLuaCommand(TR.FADE, 1, seconds)
   coroutine.yield()
   while not funcLuaCommand(TR.FADE_DONE) do
     coroutine.yield()
+  end
+  if story ~= nil then
+    TR_Log("button " .. e.key .. ": story " .. story .. " before the walk")
+    local how, stopped = VRFW.story_sequence.play(story, {menu = TR.MENU, end_black = true, on_cover = function(on)
+      VRFW.menu_veil[on and "hide" or "show"]({TR.MENU})
+    end})
+    TR_Log("button " .. e.key .. ": story " .. story .. ": " .. how .. " " .. tostring(stopped or ""))
   end
   local r, why = VRFW.host.command(id, e.key, 1, walk and 1 or nil)
   if r == 3 and walk then
@@ -516,8 +689,7 @@ local function TR_TopCo(e, menu)
   end
   TR_Log.warn("button " .. e.key .. ": top_menu " .. e.value .. ": the title did not open it in " .. TR.TOP_WAIT .. " frames")
   VRFW.param.clear(TR.TOP_OPEN)
-  VRFW.param.clear(TR.TOP_MENU .. "_hi")
-  VRFW.param.clear(TR.TOP_MENU .. "_lo")
+  VRFW.param.clear_u32(TR.TOP_MENU)
   VRFW.param.clear(TR.FOCUS_KEY)
   funcLuaCommand(TR.SOUND, TR.BUZZER)
   funcLuaCommand(TR.FADE, 0, 0.3)
@@ -630,12 +802,8 @@ local function TR_Press(e, nxt, a1, a2)
     return TR_Refuse(e)
   end
   if type(e.gate) == "string" and e.gate ~= "" then
-    -- a global or a dotted path (VRFW.pose_row.gate)
-    local f = _G
-    for part in e.gate:gmatch("[^.]+") do
-      f = type(f) == "table" and f[part] or nil
-    end
-    if type(f) ~= "function" then
+    local f = TR_Function(e.gate)
+    if f == nil then
       TR_Log.warn("button " .. e.key .. ": gate " .. e.gate .. " is not defined: refused")
       funcLuaCommand(TR.SOUND, TR.BUZZER)
       return 1
@@ -677,6 +845,11 @@ local function TR_Press(e, nxt, a1, a2)
     local id = VRFW.ids.crc32(e.value)
     -- a walkable scene's entry is told that this main menu can ask its own title for the scene (no reset)
     local walk = e.value == TR.WALK_COMMAND
+    local story = walk and TR_EntryStory(e) or nil
+    if story ~= nil then
+      row_state.co = coroutine.create(function() TR_FadeCommandCo(e, id, TR.WALK_BACK_FADE, true, story) end)
+      return
+    end
     local r, seconds
     if walk then
       r, seconds = VRFW.host.command(id, e.key, 0, 1)
@@ -695,15 +868,18 @@ local function TR_Press(e, nxt, a1, a2)
   elseif e.kind == "title" then
     -- the retail press of that title item, from this position; the title focuses this button when it comes back
     VRFW.param.set(TR.FOCUS_KEY, e.item)
-    row_state.press = {pos = a2, id = e.as}
+    row_state.press = {pos = a2, id = e.as, upper = a1 == TR.UPPER}
+    if type(e.path) == "string" and e.path ~= "" then
+      VRFW.page_visit.ask(e.path)      -- the menu opens that page straight away
+    end
     local r = table.pack(pcall(nxt, a1, a2))
     row_state.press = nil
-    if not r[1] then
+    if not r[1] or r[2] == 1 then
       VRFW.param.clear(TR.FOCUS_KEY)
-      error(r[2], 0)
+      VRFW.page_visit.ask(nil)
     end
-    if r[2] == 1 then
-      VRFW.param.clear(TR.FOCUS_KEY)
+    if not r[1] then
+      error(r[2], 0)
     end
     return table.unpack(r, 2, r.n)
   elseif e.kind == "group" then
@@ -740,16 +916,39 @@ VRFW.title_row = VRFW.title_row or {}
 
 -- Internal: true = title item `id` is a declared button whose action runs inside the title (the title is still there after it)
 function VRFW.title_row.stays(id)
-  local r = TR_Row()
-  local e = r and r.by_item[id]
+  local e = TR_ByItem(id)
   return e ~= nil and e.kind ~= "title"
+end
+
+--- VRFW.title_row.open_menu(menu[, closed[, faded]]): opens the menu `menu` (its crc32) over the main menu, as a declared button
+--- does; `closed()` runs once the player is back. `faded` = true for a screen of the game that ends with the screen
+--- black (the advent calendar): behind a fade both ways. Answers false while another button's action runs. Call only from a
+--- callback of the main menu.
+function VRFW.title_row.open_menu(menu, closed, faded)
+  if TR_Busy() then
+    return false
+  end
+  funcLuaCommand(TR.SOUND, TR.DECIDE)
+  row_state.co = coroutine.create(function()
+    if faded then
+      TR_OpenFadedCo(menu)
+    else
+      TR_OpenCo(menu)
+    end
+    if closed ~= nil then
+      closed()
+    end
+  end)
+  return true
 end
 
 --- Internal: title item of the declared button `key`; answers the item, or nil.
 function VRFW.title_row.item(key)
-  for _, e in ipairs(TR_Entries()) do
-    if e.key == key then
-      return e.item
+  for host, idx0 in pairs({[TR.HOST] = TR.IDX0, [TR.LOWER_HOST] = TR.LOWER_IDX0}) do
+    for _, e in ipairs(TR_Entries(host, idx0)) do
+      if e.key == key then
+        return e.item
+      end
     end
   end
   return nil
@@ -772,7 +971,7 @@ function VRFW.title_row.hidden_items()
   return (TR_Hidden())
 end
 
---- Internal: slot position of the declared title button `key`; answers the position, or nil.
+--- Internal: slot position of the declared title button of the upper row `key`; answers the position, or nil.
 function VRFW.title_row.position(key)
   local r = TR_Row()
   if not r then
@@ -831,7 +1030,8 @@ end
 
 if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == "function" and type(Step) == "function" then
   on("OnInit", "around", function(nxt, ...)
-    row_state.ready, row_state.row, row_state.co, row_state.press, row_state.restore, row_state.view = false, nil, nil, nil, nil, nil
+    row_state.ready, row_state.row, row_state.lower, row_state.co = false, nil, nil, nil
+    row_state.press, row_state.restore, row_state.view = nil, nil, nil
     row_state.focus, row_state.zone_off = nil, {}
     if VRFW.param.has(TR.FOCUS_KEY) then
       local v = VRFW.param.get(TR.FOCUS_KEY)
@@ -850,18 +1050,34 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
 
   -- the instances are known: the row can be laid out (after the online guard's own pass on this point)
   on("SetupItemButtonNum", "after", function()
-    row_state.ready, row_state.row, row_state.view = true, nil, nil
+    row_state.ready, row_state.row, row_state.lower, row_state.view = true, nil, nil, nil
     row_state.focus, row_state.zone_off = nil, {}
   end)
 
   -- an instance laid out (OnOpenLayer, a group swap): an empty one has no pointer zone, a shown one has it again
-  on("SetupItemButton", "after", function(_, a1, a2, a3)
+  on("SetupItemButton", "around", function(nxt, a1, a2, a3, ...)
+    row_state.lower_setup = a1 == TR.LOWER
+    local res = table.pack(pcall(nxt, a1, a2, a3, ...))
+    row_state.lower_setup = false
+    if not res[1] then
+      error(res[2], 0)
+    end
     if a1 == TR.UPPER and a3 == true and type(a2) == "number" then
       local r = TR_Row()
       if r then
         TR_Zone(r, a2)
       end
     end
+    return table.unpack(res, 2, res.n)
+  end)
+
+  -- the title opens the "!" of its own «Information» on a fixed lower instance: with own buttons before it, another one
+  on("OnSetupLayer", "around", function(nxt, a1, a2, ...)
+    if a1 == TR.LOWER and a2 == TR.NEW_POSITION and TR_LowerRow() then
+      VRFW.host.menu_command(VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE, a1, a2, TR.NEW_LOCATOR, false)
+      return
+    end
+    return nxt(a1, a2, ...)
   end)
 
   on("OnChangeFocus", "around", function(nxt, a1, a2, ...)
@@ -891,6 +1107,10 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
   end)
 
   on("GetItemListIdx", "around", function(nxt, a1, a2)
+    -- the title looks for its tournament button in the upper row while it lays out a lower one
+    if a2 == true and row_state.lower_setup and not row_state.raw then
+      return TR.EMPTY
+    end
     local s = TR_Slot(a1, a2)
     if s == nil then
       return nxt(a1, a2)
@@ -899,7 +1119,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     elseif s.empty then
       return TR.EMPTY
     end
-    return nxt(s.pos, true)
+    return nxt(s.pos, a2)
   end)
 
   on("GetTextureNameItemButton", "around", function(nxt, a1, a2, a3)
@@ -930,9 +1150,9 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     return nxt(a1, a2)
   end)
 
-  -- a1 = the label instance (upper ones = their position), a2 = upper
+  -- a1 = the label instance (the upper ones, then the lower ones), a2 = upper
   on("GetTextItemName", "around", function(nxt, a1, a2)
-    local s = TR_Slot(a1, a2)
+    local s = TR_Slot(a2 == true and a1 or a1 - GetItemButtonNum(true), a2)
     if s ~= nil and s.e ~= nil then
       return TR_Label(s.e)
     elseif s ~= nil and s.empty then
@@ -952,7 +1172,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
   end)
 
   on("GetTitleMenuItemId", "around", function(nxt, a1, a2)
-    if row_state.press ~= nil and a2 == true and a1 == row_state.press.pos then
+    if row_state.press ~= nil and (a2 == true) == row_state.press.upper and a1 == row_state.press.pos then
       return row_state.press.id
     end
     local s = TR_Slot(a1, a2)
@@ -967,8 +1187,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     -- the way back from a "title" press: this button stands for the request it made, the item it pressed does not
     local back = row_state.restore
     if back ~= nil then
-      local r = TR_Row()
-      local e = r and r.by_item[back.item]
+      local e = TR_ByItem(back.item)
       if e ~= nil and e.as ~= nil then
         if s ~= nil and s.e == e then
           return e.as
@@ -981,31 +1200,33 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
   end)
 
   on("GetLayerNameFromItemListIdx", "around", function(nxt, a1)
-    local r = TR_Row()
+    local r, layer = TR_RowOfIdx(a1)
     if r then
-      if r.by_idx[a1] ~= nil then
-        return TR.UPPER
-      elseif r.gone[a1] then
-        return 0
-      end
+      return layer
+    end
+    if TR_Gone(a1) then
+      return 0
     end
     return nxt(a1)
   end)
 
   on("GetLayerIndexFromItemListIdx", "around", function(nxt, a1)
-    local r = TR_Row()
+    local r = TR_RowOfIdx(a1)
     if r then
-      if r.by_idx[a1] ~= nil then
-        return r.by_idx[a1]
-      elseif r.gone[a1] then
-        return 0
-      end
+      return r.by_idx[a1]
+    end
+    if TR_Gone(a1) then
+      return 0
     end
     return nxt(a1)
   end)
 
   -- the slide animation of a position the title's table does not reach: none
   on("GetOffsetAnimeItemAttachLocator", "around", function(nxt, a1, a2)
+    local low = a2 ~= true and TR_LowerRow() or nil
+    if low and low.grown and a1 < low.n then
+      return TR.LOWER_SLIDES[a1 + 1] or 0
+    end
     local v = nxt(a1, a2)
     if v == nil then
       return 0
@@ -1013,10 +1234,27 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     return v
   end)
 
+  -- up and down between the rows: the title's fixed links do not know the own lower buttons
+  on("GetItemButtonNextFocusIdx", "around", function(nxt, a1, a2)
+    local low = TR_LowerRow()
+    if low and (a2 ~= true or a1 < low.n) then
+      local from, to = TR.UPPER, TR.LOWER
+      if a2 == true then
+        from, to = to, from
+      end
+      local at = TR_Nearest(from, a1, to, a2 == true and GetItemButtonNum(true) or low.n)
+      if at ~= nil then
+        return at
+      end
+    end
+    return nxt(a1, a2)
+  end)
+
   -- the balloon: a declared button's own text; a game button's from its own place in the title's table
   on("SetFlavorBalloonText", "around", function(nxt, ...)
-    local r = TR_Row()
-    if r and type(GetSelectItemLayerName) == "function" and GetSelectItemLayerName() == TR.UPPER then
+    local layer = GetSelectItemLayerName()
+    local r = TR_RowOf(layer)
+    if r then
       local sel = GetSelectItemIdx()
       local s = r.slots[(sel or -1) + 1]
       if s ~= nil and s.e ~= nil then
@@ -1028,11 +1266,11 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
       elseif s ~= nil and s.empty then
         return
       elseif s ~= nil and s.pos ~= sel and type(SetSelectItemLayerInfo) == "function" then
-        SetSelectItemLayerInfo(TR.UPPER, s.pos)
+        SetSelectItemLayerInfo(layer, s.pos)
         row_state.raw = true
         local res = table.pack(pcall(nxt, ...))
         row_state.raw = false
-        SetSelectItemLayerInfo(TR.UPPER, sel)
+        SetSelectItemLayerInfo(layer, sel)
         if not res[1] then
           error(res[2], 0)
         end
@@ -1057,8 +1295,8 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
     if TR_Busy() then
       return 1
     end
-    if a1 == TR.UPPER and type(a2) == "number" then
-      local r = TR_Row()
+    if type(a2) == "number" then
+      local r = TR_RowOf(a1)
       if r then
         local s = r.slots[a2 + 1]
         if s ~= nil and s.empty then
@@ -1066,8 +1304,7 @@ if VRFW.host ~= nil and type(GetItemListIdx) == "function" and type(OnEnter) == 
           return 1
         end
         -- by title item: a press another title code forces on any position (top-bar hand-offs) reaches the button too
-        local id = GetTitleMenuItemId(a2, true)
-        local e = r.by_item[id]
+        local e = r.by_item[GetTitleMenuItemId(a2, a1 == TR.UPPER)]
         if e ~= nil then
           return TR_Press(e, nxt, a1, a2)
         end

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Winnie_Hull"
 tags = ["mystic", "speedster"]
-
-[edit.model]
-colours = { hair = "#42394E", face = "#DBC6A9", iris = "#C74F7C", skin = "#DBC6A9" }
-
-[edit.param]
+colours = { hair = "#42394E", face = "#DBC6A9", iris = "#C74F7C" }
 growth_pattern = "specialist"
 stats = { kick = 131, control = 205, technique = 201, pressure = 279, physical = 234, intelligence = 331, agility = 196, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hyper_Swiper" = 17,
-  "VR.Technique.Slice_And_Dice" = 37,
-  "VR.Technique.Side_Swipe" = 38,
-  "VR.Technique.Spatial_Portal" = 55,
-}
+[techniques]
+"VR.Technique.Hyper_Swiper" = 17
+"VR.Technique.Slice_And_Dice" = 37
+"VR.Technique.Side_Swipe" = 38
+"VR.Technique.Spatial_Portal" = 55
 
-[edit.passive]
-name = {
-  en = "Spirited Kickoff II",
-  es = "Saque con ímpetu II",
-  fr = "Coup d'envoi plein d'élan II",
-  de = "Schwungvoller Anstoß II",
-  it = "Calcio d'inizio con slancio II",
-  pt = "Saída com ímpeto II",
-  ja = "勢いあるキックオフ II",
-  zh_hans = "士气开球 II",
-  zh_hant = "士氣開球 II",
-}
+[passive]
+name = "Spirited_Kickoff_Ii"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

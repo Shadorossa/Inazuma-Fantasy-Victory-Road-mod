@@ -1,0 +1,32 @@
+type = "VRFW.Menu"
+
+# The month panel of the advent calendar (docs/framework/mod-layout-v2.md section 9k), at its right edge, and the L2 / R2
+# prompt at the foot. ../Patches/advent_calendar_menu/100_month_panel.lua draws both from these pools, which stay off the
+# screen until then; their sizes are its PLATES and its text lines.
+[[VRFW.MenuPatch]]
+menu = "advent_calendar_menu"
+changes = [
+  { add_layer = { name = "vrfw_advent_months_plate", object = "vrfw_pc_plate", count = 200, align = ["center", "middle"], scale = 1, after = "calendar01_40_detail_info", groups = [{ group = "advent_calendar_menu", after = "calendar01_40_detail_info" }] } },
+  { add_layer = { name = "vrfw_advent_months_text", object = "save01_02_list_item", count = 25, align = ["center", "middle"], scale = 1, after = "vrfw_advent_months_plate", groups = [{ group = "advent_calendar_menu", after = "vrfw_advent_months_plate" }] } },
+]
+
+# The big year and month the game writes behind the right edge, where the panel now says both.
+[[VRFW.MenuPatch]]
+menu = "advent_calendar_menu"
+layer = "calendar01_03_year_and_month"
+scale = 0.0
+
+# The panel's own atlases (team00_01: its padlock), and L2 / R2 on whatever cell the cursor is on, or none.
+[[VRFW.MenuPatch]]
+menu = "advent_calendar_menu"
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/102_team/team00/team00_01/team00_01.g4tx"]
+add_commands = [
+  { layer = "calendar01_00_background", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VRFW.Advent.PrevMonth" },
+  { layer = "calendar01_00_background", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.Advent.NextMonth" },
+  { layer = "calendar01_10_box_small", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VRFW.Advent.PrevMonth" },
+  { layer = "calendar01_10_box_small", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.Advent.NextMonth" },
+  { layer = "calendar01_11_box_medium", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VRFW.Advent.PrevMonth" },
+  { layer = "calendar01_11_box_medium", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.Advent.NextMonth" },
+  { layer = "calendar01_12_box_update", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VRFW.Advent.PrevMonth" },
+  { layer = "calendar01_12_box_update", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.Advent.NextMonth" },
+]

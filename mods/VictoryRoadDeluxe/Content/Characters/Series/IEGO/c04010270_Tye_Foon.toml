@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tye_Foon"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#586B4B", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#586B4B", face = "#BA8D6C", iris = "#FBF195" }
 stats = { kick = 192, control = 203, technique = 186, pressure = 181, physical = 192, intelligence = 211, agility = 159, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Whale" = 15,
-  "VR.Technique.Whirlwind_Force" = 39,
-  "VR.Technique.Low_Scythe_Slice" = 48,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Killer_Whale" = 15
+"VR.Technique.Whirlwind_Force" = 39
+"VR.Technique.Low_Scythe_Slice" = 48
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

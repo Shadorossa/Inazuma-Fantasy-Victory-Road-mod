@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jude_Sharp@Victory_Road"
 tags = ["brain", "noble"]
-
-[edit.base]
-birthday = { month = 4, day = 14 }
-
-[edit.model]
-colours = { hair = "#947D47", face = "#F4CAA2", iris = "#CF9B7E", skin = "#F4CAA2" }
-
-[edit.param]
+colours = { hair = "#947D47", face = "#F4CAA2", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 13,
-  "VR.Technique.Final_Death_Zone" = 20,
-  "VR.Technique.Emperor_Penguin_No_2" = 30,
-  "VR.Technique.Field_Of_Force" = 38,
-}
+[base]
+birthday = { month = 4, day = 14 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Illusory_Ball" = 13
+"VR.Technique.Final_Death_Zone" = 20
+"VR.Technique.Emperor_Penguin_No_2" = 30
+"VR.Technique.Field_Of_Force" = 38
+
+[passive]
 name = {
   en = "Field Strategist",
   es = "Estratega del campo",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { intelligence = "+4%", per = "VR.Series.IE" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Strategist"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Strategist"

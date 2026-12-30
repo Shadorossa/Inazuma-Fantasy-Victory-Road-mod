@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dan_Bannerman"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#F2EFEA", face = "#FECA88", iris = "#6B8589", skin = "#FFCA88" }
-
-[edit.param]
+colours = { hair = "#8A8F9B", face = "#FECA88", iris = "#6B8589", skin = "#FFCA88" }
 growth_pattern = "specialist"
 stats = { kick = 132, control = 205, technique = 219, pressure = 204, physical = 203, intelligence = 234, agility = 200, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 5,
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Grand_Slam" = 24,
-  "VR.Technique.Asterocks" = 45,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 5
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Grand_Slam" = 24
+"VR.Technique.Asterocks" = 45
 
-[edit.passive]
-name = {
-  en = "Anticipation",
-  es = "Anticipación",
-  fr = "Anticipation",
-  de = "Antizipation",
-  it = "Anticipo",
-  pt = "Antecipação",
-  ja = "先読み",
-  zh_hans = "预判",
-  zh_hant = "預判",
-}
+[passive]
+name = "Anticipation"
 effects = { block_power = "+4%", per = { who = "trickster", side = "rival" } }

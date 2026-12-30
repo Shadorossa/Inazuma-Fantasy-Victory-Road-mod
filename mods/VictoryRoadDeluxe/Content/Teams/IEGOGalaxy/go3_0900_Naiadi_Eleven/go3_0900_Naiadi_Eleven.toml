@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "naiadi_eleven"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Starship_Stadium_Planet_Naiadi"
 stadium_image = "ev_chronicle_img/ev_ch_s20g001b_0501.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_06", row = { copy = false, stadium = "VR.Stadium.Starship_Stadium_Planet_Naiadi", image = "ev_chronicle_img/ev_ch_s20g001b_0501.g4tx", image_name = "ev_ch_s20g001b_0501", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_06",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Starship_Stadium_Planet_Naiadi",
+      image = "ev_chronicle_img/ev_ch_s20g001b_0501.g4tx",
+      image_name = "ev_ch_s20g001b_0501",
+    },
+  },
+]
 same_as = ["VR.Team.Naiadi_Eleven"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0400_Formation"
-kit = "go3_0900_kit"
+kit = "VR.Kit.Naiadi_Eleven_Team"
 emblem = "VR.Crest.Naiadi_Eleven"
-tactics = ["VR.Technique.Suction_Vortex", "VR.Technique.Amazon_Wave", "VR.Technique.Dual_Typhoon"]
-skills = []
+tactics = [
+  "VR.Technique.Suction_Vortex",
+  "VR.Technique.Amazon_Wave",
+  "VR.Technique.Dual_Typhoon",
+]
 stadium = "VR.Stadium.Starship_Stadium_Planet_Naiadi"
 captain = "VR.Character.Plink_Powai"
 members = [

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Charity_Verchu"
 tags = ["speedster", "striker"]
-
-[edit.model]
 colours = { hair = "#6EA875", face = "#F8C89A", iris = "#72A8E0", skin = "#ECB990" }
-
-[edit.param]
 stats = { kick = 242, control = 225, technique = 225, pressure = 231, physical = 147, intelligence = 205, agility = 200, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 10,
-  "VR.Technique.Easy_Breezy" = 17,
-  "VR.Technique.Astro_Break" = 24,
-  "VR.Technique.Giant_Beanstalk" = 43,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 10
+"VR.Technique.Easy_Breezy" = 17
+"VR.Technique.Astro_Break" = 24
+"VR.Technique.Giant_Beanstalk" = 43
 
-[edit.passive]
-name = {
-  en = "Forest Rhythm",
-  es = "Ritmo de Bosque",
-  fr = "Rythme de Forêt",
-  de = "Wald-Rhythmus",
-  it = "Ritmo di Foresta",
-  pt = "Ritmo de Floresta",
-  ja = "林のリズム",
-  zh_hans = "林之节奏",
-  zh_hant = "林之節奏",
-}
+[passive]
+name = "Forest_Rhythm"
 effects = { move_speed = "+2%", to = "forest" }

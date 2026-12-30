@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Downtworth_Beyan"
 tags = ["speedster", "beast"]
-
-[edit.model]
 colours = { hair = "#6D7C91", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 207, control = 250, technique = 250, pressure = 181, physical = 192, intelligence = 211, agility = 173, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Dragster" = 19,
-  "VR.Technique.Killer_Whale" = 21,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Dragster" = 19
+"VR.Technique.Killer_Whale" = 21
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

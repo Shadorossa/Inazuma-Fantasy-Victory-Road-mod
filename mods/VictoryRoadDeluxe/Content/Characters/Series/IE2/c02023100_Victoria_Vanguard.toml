@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Victoria_Vanguard@IE2"
 tags = ["noble", "captain"]
-
-[edit.model]
-colours = { hair = "#C04E4E", face = "#F5B881", iris = "#59727B", skin = "#F5B881" }
-
-[edit.param]
+colours = { hair = "#C04E4E", face = "#F5B881", iris = "#59727B" }
 growth_pattern = "specialist"
 stats = { kick = 288, control = 232, technique = 181, pressure = 243, physical = 201, intelligence = 255, agility = 155, stamina = 170 }
 rank = 3
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Tower" = { level = 1, grade = 1 },
-  "VR.Technique.Butterfly_Trance" = 21,
-  "VR.Technique.Aikido" = 34,
-  "VR.Technique.Perfect_Tower" = 69,
-}
+[techniques]
+"VR.Technique.The_Tower" = { level = 1, grade = 1 }
+"VR.Technique.Butterfly_Trance" = 21
+"VR.Technique.Aikido" = 34
+"VR.Technique.Perfect_Tower" = 69
 
-[edit.passive]
+[passive]
 name = {
   en = "Vanguard",
   es = "Vanguardia",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { tension_cost = "-8%", to = "secret_service" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.The_Tower"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.The_Tower"

@@ -20,6 +20,49 @@ help = {
 }
 default = true
 order = 300
+# Mod options row: this mod's shot auras on the ball of the keeper / block cut-in the shot meets
+# (`[defaults.cutin_aura.switches]` below): a live switch, a change applies from the next cut-in.
+[[add]]
+id = "cutin_auras"
+category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
+visual = true
+label = "cutin_auras"
+help = {
+  en = "On: when a keeper or a defender stops a shot with a special move, the ball in the scene has the aura of that shot. Off: it has the game's usual glow.",
+  es = "Activado: cuando un portero o un defensa para un tiro con una supertécnica, el balón de la escena lleva el aura de ese tiro. Desactivado: lleva el brillo normal del juego.",
+  fr = "Activé : quand un gardien ou un défenseur arrête un tir avec une technique spéciale, le ballon de la scène porte l'aura de ce tir. Désactivé : il garde la lueur habituelle du jeu.",
+  de = "An: Hält ein Torwart oder Verteidiger einen Schuss mit einer Spezialtechnik, hat der Ball in der Szene die Aura dieses Schusses. Aus: Er hat das übliche Leuchten des Spiels.",
+  it = "Attivato: quando un portiere o un difensore ferma un tiro con una tecnica speciale, il pallone della scena ha l'aura di quel tiro. Disattivato: ha il solito bagliore del gioco.",
+  pt = "Ativado: quando um goleiro ou um defensor para um chute com uma técnica especial, a bola da cena leva a aura desse chute. Desativado: leva o brilho normal do jogo.",
+  ja = "オン：キーパーやディフェンダーが必殺技でシュートを止めるとき、演出のボールにそのシュートのオーラが付きます。オフ：ゲーム通常の光になります。",
+  zh_hans = "开：门将或后卫用必杀技挡下射门时，演出中的球带有该射门的光环。关：显示游戏原有的光芒。",
+  zh_hant = "開：門將或後衛用必殺技擋下射門時，演出中的球帶有該射門的光環。關：顯示遊戲原有的光芒。",
+}
+default = true
+live_switch = true
+order = 303
+# Mod options row: no element aura on that ball beside the shot's own (`[defaults.cutin_aura.own_aura_switches]` below).
+[[add]]
+id = "cutin_element_aura_hidden"
+category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
+visual = true
+label = "cutin_element_aura_hidden"
+help = {
+  en = "On: in those scenes the ball has only the aura of the shot. Off: it also has the aura in the colour of the element. It needs «Shot auras in saves».",
+  es = "Activado: en esas escenas el balón lleva solo el aura del tiro. Desactivado: lleva también el aura del color del elemento. Necesita «Auras de tiro en las paradas».",
+  fr = "Activé : dans ces scènes, le ballon n'a que l'aura du tir. Désactivé : il a aussi l'aura de la couleur de l'élément. Nécessite « Auras de tir dans les arrêts ».",
+  de = "An: In diesen Szenen hat der Ball nur die Aura des Schusses. Aus: Er hat auch die Aura in der Farbe des Elements. Benötigt „Schussauren bei Paraden“.",
+  it = "Attivato: in quelle scene il pallone ha solo l'aura del tiro. Disattivato: ha anche l'aura del colore dell'elemento. Richiede «Aure di tiro nelle parate».",
+  pt = "Ativado: nessas cenas a bola leva só a aura do chute. Desativado: leva também a aura da cor do elemento. Precisa de «Auras de chute nas defesas».",
+  ja = "オン：その演出のボールにはシュートのオーラだけが付きます。オフ：属性の色のオーラも付きます。「セーブ演出のシュートオーラ」が必要です。",
+  zh_hans = "开：这些演出中的球只带射门的光环。关：同时带有属性颜色的光环。需要开启「扑救演出的射门光环」。",
+  zh_hant = "開：這些演出中的球只帶射門的光環。關：同時帶有屬性顏色的光環。需要開啟「撲救演出的射門光環」。",
+}
+default = true
+live_switch = true
+order = 304
 # Mod options row: every Strikers banner (each move's Content/Techniques/Hissatsu/<Section>/<move>/Telops/ lists, `switch = "strikers_telops"`).
 # They show in the language of «Rótulos personalizados» like every telop; a live switch: a change applies from the next telop, no restart.
 [[add]]
@@ -67,6 +110,12 @@ order = 302
 # Scale of this mod's shot auras on the ball of the keeper / block cut-in the shot meets.
 [defaults.cutin_aura.rules]
 "StrikersXtreme." = 0.5
+# The live-switch row that turns them on and off.
+[defaults.cutin_aura.switches]
+"StrikersXtreme." = "StrikersXtreme.cutin_auras"
+# The live-switch row that hides the element aura beside them.
+[defaults.cutin_aura.own_aura_switches]
+"StrikersXtreme." = "StrikersXtreme.cutin_element_aura_hidden"
 # Trajectory default of this mod's own moves: a shot flies one straight line unless its `trajectory` says `straight = false`.
 [defaults.technique.trajectory]
 straight = true

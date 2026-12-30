@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # MF/FW · wind
-[[edit]]
-id = "VR.Character.Arion_Sherwind@GO2_6"
 tags = ["captain", "speedster"]
-
-[edit.model]
 colours = { hair = "#928467", face = "#F0CFB0", iris = "#9A4C76", skin = "#EFCFB0" }
-
-[edit.param]
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, stamina = 221 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 1,
-  "VR.Technique.Easy_Breezy" = 1,
-  "VR.Technique.Hyper_Swiper" = 1,
-  "VR.Technique.Tornado_Tunnel" = 40,
-}
 spirit = { "VR.Keshin.Arch_Pegasus" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Zephyr_Shot" = 1
+"VR.Technique.Easy_Breezy" = 1
+"VR.Technique.Hyper_Swiper" = 1
+"VR.Technique.Tornado_Tunnel" = 40
+
+[passive]
 name = {
   en = "Wind Pushing Forward",
   es = "Viento hacia adelante",
@@ -34,6 +26,6 @@ name = {
 }
 effects = { dribble_power = "+5%", on = { event = "VR.Event.Sprint", by = "raimon_rosters" }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Hurricane_Dribble"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Hurricane_Dribble"

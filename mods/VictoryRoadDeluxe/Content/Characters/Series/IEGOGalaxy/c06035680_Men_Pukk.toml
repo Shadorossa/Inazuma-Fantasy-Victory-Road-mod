@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Men_Pukk"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#814137", face = "#F8F1EB", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "", face = "#F8F1EB", iris = "#000000", skin = "#9DA2A7" }
 stats = { kick = 251, control = 267, technique = 176, pressure = 150, physical = 230, intelligence = 189, agility = 192, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rapid_Fire" = 1,
-  "VR.Technique.Tiger_Drive" = 30,
-  "VR.Technique.Odin_Sword" = 38,
-  "VR.Technique.No_Future" = 43,
-}
+[techniques]
+"VR.Technique.Rapid_Fire" = 1
+"VR.Technique.Tiger_Drive" = 30
+"VR.Technique.Odin_Sword" = 38
+"VR.Technique.No_Future" = 43
 
-[edit.passive]
-name = {
-  en = "Eagle Eye",
-  es = "Ojo de águila",
-  fr = "Œil d'aigle",
-  de = "Adlerauge",
-  it = "Occhio d'aquila",
-  pt = "Olho de águia",
-  ja = "鷹の目",
-  zh_hans = "鹰眼",
-  zh_hant = "鷹眼",
-}
+[passive]
+name = "Eagle_Eye"
 effects = { intelligence = "+2%", to = "team" }

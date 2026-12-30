@@ -54,6 +54,10 @@ if VRFW.slot_card == nil then
     plate_on = 496140502, plate_off = 3517400201,             -- list_base_s01_on / list_base_s01_off (node and sprite names)
     icon_on = 2880627768, icon_ok = 3688370359, icon_off = 2527308690,   -- list_icon_dmy_s01_on / _ok / _off (nodes)
     icon_meshes = {VRFW.name_ids._list_icon_dmy_s01_on, VRFW.name_ids._list_icon_dmy_s01_ok, VRFW.name_ids._list_icon_dmy_s01_off},        -- _list_icon_dmy_s01_on / _ok / _off (meshes)
+    -- the colour presets of every plate and of every icon dummy (Menus/save_slots.toml vrfw_save01_02_tab:
+    -- MATERIAL_COLOR names a preset, never a material)
+    plate_tint = VRFW.crc32("vrfw_slot_band_plate_tint"),
+    icon_tint = VRFW.crc32("vrfw_slot_band_icon_tint"),
   }
   --- Advanced: The retail row icons of the «Save» list (save01_02.g4tx), used unchanged on the bands.
   K.RETAIL_ICONS = {

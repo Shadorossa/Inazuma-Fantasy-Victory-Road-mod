@@ -8,7 +8,7 @@ type = "VRFW.Menu"
 # Plates are cmn01_10 quads (vrfw_pc_plate), every free text line a save list item (save01_02_list_item), the player
 # cards the team dock's own pitch card (team00_01_chara_card_for_soccer of team_dock_menu: 11 starters, 5 bench, the
 # coach), filled by the game (VRFW.player_card.draw_owned).
-# Every layer shares one anchor (left, rate 0.2), so the window keeps its inner places at 16:9 and 21:9. The pools and
+# Every layer is anchored to the screen's centre, so the window keeps its inner places on every screen shape. The pools and
 # the cards open and close with the window's group (flags [0, 1, 1, 0, 1, 0]); plates, text lines and cards are hidden
 # off screen at their setup until drawn.
 
@@ -22,12 +22,12 @@ script = "vrfw_team_warning_menu.lua"
 
 [VRFW.MenuScreen.rows]
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
-    { layer = "vrfw_team_warning_plate", object = "vrfw_pc_plate", count = 120, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_team_warning_text", object = "save01_02_list_item", count = 48, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "team00_01_chara_card_for_soccer", from = "team_dock_menu", count = 17, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_team_warning_plate", object = "vrfw_pc_plate", count = 120, align = ["center", "middle"] },
+    { layer = "vrfw_team_warning_text", object = "save01_02_list_item", count = 48, align = ["center", "middle"] },
+    { layer = "team00_01_chara_card_for_soccer", from = "team_dock_menu", count = 17, align = ["center", "middle"] },
     { layer = "mainmenu90_01_header" },
     { layer = "mainmenu90_05_content_guide_line01" },
     { layer = "cmn05_01_cursor" },

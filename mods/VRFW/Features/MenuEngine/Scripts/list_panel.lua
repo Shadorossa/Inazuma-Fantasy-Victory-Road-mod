@@ -11,7 +11,7 @@ local info, warn = VRFW.logger("list_panel")
 -- and the screen of its pictures (screen art).
 local NAME = "list_panel"
 
-local current = nil           -- the panel being set or shown: { focus, marked, layout, rows = { row... } }
+local current = nil           -- the panel being set or shown: { focus, marked, layout, title, rows = { row... } }
 
 -- The panel's layout: [config.list_panel], with the numbers of its [config.list_panel.layouts.<name>] table over it
 -- when the panel names one (the quick settings panel); nil when the panel names a layout the section lacks.
@@ -37,12 +37,13 @@ local function whole(value)
   return n ~= nil and math.floor(n) or 0
 end
 
---- CMND_VRFW_LIST_PANEL_BEGIN(focus, marked[, layout]) -> true: starts a panel whose rows follow (one ADD each); `focus`
+--- CMND_VRFW_LIST_PANEL_BEGIN(focus, marked[, layout, title]) -> true: starts a panel whose rows follow (one ADD each); `focus`
 --- is the row focused at open, `marked` the row with the tick (0 = none), `layout` the name of a table of
---- [config.list_panel.layouts] whose numbers the panel draws with (the quick settings panel).
-function VRFW.list_panels.begin(focus, marked, layout_name)
+--- [config.list_panel.layouts] whose numbers the panel draws with (the quick settings panel), `title` the text on its
+--- top edge (none: no title plate).
+function VRFW.list_panels.begin(focus, marked, layout_name, title)
   current = { focus = whole(focus), marked = whole(marked), layout = type(layout_name) == "string" and layout_name or "",
-    rows = {} }
+    title = type(title) == "string" and title or "", rows = {} }
   return true
 end
 
@@ -66,7 +67,7 @@ function VRFW.list_panels.add(label, header, ticked, note, option)
 end
 
 --- CMND_VRFW_LIST_PANEL(i) -> row i ({ label, header, ticked, note, option }); i = 0 the header ({ name, focus, marked,
---- count, layout }); nil when no panel was begun.
+--- count, layout, title }); nil when no panel was begun.
 function VRFW.list_panels.get(i)
   if current == nil then return nil end
   i = whole(i)
@@ -74,5 +75,6 @@ function VRFW.list_panels.get(i)
   local count = #current.rows
   local focus = (current.focus >= 1 and current.focus <= count) and current.focus or 1
   info(string.format("panel read: %d row(s), focus %d, marked %d", count, focus, current.marked))
-  return { name = NAME, focus = focus, marked = current.marked, count = count, layout = layout(current.layout) }
+  return { name = NAME, focus = focus, marked = current.marked, count = count, layout = layout(current.layout),
+    title = current.title }
 end

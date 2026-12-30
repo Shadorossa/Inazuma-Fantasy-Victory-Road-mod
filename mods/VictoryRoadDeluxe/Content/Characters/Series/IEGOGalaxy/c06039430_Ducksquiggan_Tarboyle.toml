@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ducksquiggan_Tarboyle"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#E1DD70", face = "#D9D9D9", iris = "#000000", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#D9D9D9", iris = "#3981F0", skin = "#9DA2A8" }
 growth_pattern = "specialist"
 stats = { kick = 225, control = 207, technique = 155, pressure = 228, physical = 194, intelligence = 286, agility = 221, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Electric_Impedance" = 18,
-  "VR.Technique.Body_Shield" = 30,
-  "VR.Technique.Meteor_Shower" = 38,
-  "VR.Technique.In_Line_Stampede" = 50,
-}
+[techniques]
+"VR.Technique.Electric_Impedance" = 18
+"VR.Technique.Body_Shield" = 30
+"VR.Technique.Meteor_Shower" = 38
+"VR.Technique.In_Line_Stampede" = 50
 
-[edit.passive]
-name = {
-  en = "Clean Tackle",
-  es = "Entrada limpia",
-  fr = "Tacle propre",
-  de = "Sauberes Tackling",
-  it = "Entrata pulita",
-  pt = "Desarme limpo",
-  ja = "クリーンタックル",
-  zh_hans = "干净铲断",
-  zh_hant = "乾淨鏟斷",
-}
+[passive]
+name = "Clean_Tackle"
 effects = { tension = "+1", on = "VR.Event.Block_Won", stack = { max = 3, per = "half" } }

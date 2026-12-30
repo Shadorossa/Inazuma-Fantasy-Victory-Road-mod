@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eartha_Toughlove"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#6E2E70", face = "#AC8864", iris = "#72C1C7", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#6E2E70", face = "#AC8864", iris = "#72C1C7", zones = { face = "c04013450_face.png" } }
 stats = { kick = 230, control = 192, technique = 180, pressure = 247, physical = 259, intelligence = 230, agility = 285, stamina = 223 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Spike" = 26,
-  "VR.Technique.Breath_Taker" = 29,
-  "VR.Technique.Flower_Power" = 50,
-  "VR.Technique.Power_Shield" = 59,
-}
 spirit = { "VR.Keshin.Gargantua" = 1 }
 
-[edit.passive]
-name = {
-  en = "Containment",
-  es = "Contención",
-  fr = "Endiguement",
-  de = "Eindämmung",
-  it = "Contenimento",
-  pt = "Contenção",
-  ja = "封じ込め",
-  zh_hans = "围堵",
-  zh_hant = "圍堵",
-}
+[techniques]
+"VR.Technique.Power_Spike" = 26
+"VR.Technique.Breath_Taker" = 29
+"VR.Technique.Flower_Power" = 50
+"VR.Technique.Power_Shield" = 59
+
+[passive]
+name = "Containment"
 effects = { pressure = "+3%", on = { event = "VR.Event.Shot_Blocked", by = "team" }, stack = { max = 3, per = "half" } }

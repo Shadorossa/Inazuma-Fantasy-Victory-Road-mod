@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Magic_Amp"
+trajectory = { points = [[0.0, 3.0]] }
+
+# Magic Amp: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "magic_amp"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6258mb00/ev6258mb00.objbin"
+ground_effect = { effect = "magic_amp_circle", base = "VR.Effect.Normal_Shot", object = "Effects/ev6258mp00/ev6258mp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

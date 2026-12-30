@@ -2,17 +2,16 @@ type = "VRFW.Game.Code"
 
 # Menu icons by meaning (Features/MenuEngine/Scripts/menu_icons.lua, data options.toml [defaults.menu_icons], docs/framework/menu-icons.md).
 
-# (series name, alias or number[, style "on" = the white look]) -> ok, sheet hash, sprite hash
-[[VRFW.Command]]
-name = "CMND_VRFW_SERIES_ICON"
-handler = "MenuIcons.CmdSeries"
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "MenuIcons"
+list = [
+  # (series name, alias or number[, style "on" = the white look]) -> ok, sheet hash, sprite hash
+  { name = "SERIES_ICON", handler = "CmdSeries" },
 
-# (role: "manager" / "coach") -> ok, sheet hash, sprite hash
-[[VRFW.Command]]
-name = "CMND_VRFW_ROLE_ICON"
-handler = "MenuIcons.CmdRole"
+  # (role: "manager" / "coach") -> ok, sheet hash, sprite hash
+  { name = "ROLE_ICON", handler = "CmdRole" },
 
-# (chara_param id) -> item_emblem id of the card's crest: his first team with a crest, in his series' era (0 = none)
-[[VRFW.Command]]
-name = "CMND_VRFW_CARD_CREST"
-handler = "MenuIcons.CmdCardCrest"
+  # (chara_param id) -> item_emblem id of the card's crest: his first team with a crest, in his series' era (0 = none)
+  { name = "CARD_CREST", handler = "CmdCardCrest" },
+]

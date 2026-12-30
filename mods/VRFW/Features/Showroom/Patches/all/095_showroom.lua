@@ -1,13 +1,12 @@
 -- lua_patch.scope: lazy
 -- VRFW showrooms, game Lua side (every menu VM that uses them; script side Features/Showroom/Scripts/showroom.lua;
--- docs/framework/showroom.md §4): the gates that arm a showroom for the screen vrfw_showroom_menu, and the screen's
--- top bar gate. Defines functions only: no engine call at load time.
+-- docs/framework/showroom.md §4): the gates that arm a showroom for the screen vrfw_showroom_menu. Defines functions only: no engine call at load time.
 if VRFW.showroom == nil then
   local S = {
     KEY = VRFW.name_ids.vrfw_showroom,               -- parameter in: the crc32 of the armed showroom's key
     KEY_SCENE = VRFW.name_ids.vrfw_showroom_scene,   -- parameter in: 1 = the root of its own menu scene, 2 = the title's top menu
   }
-  --- Advanced: Namespace of the showrooms (menu VM): gate(key), scene_gate(key), top_gate(key), take() and top_bar_shown().
+  --- Advanced: Namespace of the showrooms (menu VM): gate(key), scene_gate(key), top_gate(key) and take().
   VRFW.showroom = S
 
   -- The logger is made at the first line logged: the library load only defines (library_guard G20).
@@ -37,11 +36,5 @@ if VRFW.showroom == nil then
     local key = tonumber(VRFW.param.take(S.KEY))
     local how = tonumber(VRFW.param.take(S.KEY_SCENE))
     return key, how == 1, how == 2
-  end
-
-  --- Advanced: Whether the top bar shows over the showroom screen (the gate of its [[VRFW.ExtensionPoint]]): false until
-  --- the screen's script replaces it while a declaration with `top_bar = true` is open.
-  function S.top_bar_shown()
-    return false
   end
 end

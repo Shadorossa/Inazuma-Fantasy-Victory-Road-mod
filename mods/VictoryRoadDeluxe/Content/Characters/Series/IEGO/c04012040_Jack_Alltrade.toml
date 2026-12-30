@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jack_Alltrade"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#5B7C8F", face = "#FFE1B1", iris = "#E681AC", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#5B7C8F", face = "#FFE1B1", iris = "#E681AC" }
 growth_pattern = "specialist"
 stats = { kick = 147, control = 209, technique = 205, pressure = 269, physical = 209, intelligence = 332, agility = 204, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Maestros_Call" = 24,
-  "VR.Technique.Silk_Road" = 25,
-  "VR.Technique.Cyclone_Sprint" = 50,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Maestros_Call" = 24
+"VR.Technique.Silk_Road" = 25
+"VR.Technique.Cyclone_Sprint" = 50
 
-[edit.passive]
-name = {
-  en = "Reading the Game",
-  es = "Lectura de juego",
-  fr = "Lecture du jeu",
-  de = "Spielverständnis",
-  it = "Lettura del gioco",
-  pt = "Leitura de jogo",
-  ja = "試合を読む力",
-  zh_hans = "比赛阅读",
-  zh_hant = "比賽閱讀",
-}
+[passive]
+name = "Reading_The_Game"
 effects = { tension = "+1", on = { event = "VR.Event.Block_Won", by = "team" }, stack = { max = 3, per = "half" } }

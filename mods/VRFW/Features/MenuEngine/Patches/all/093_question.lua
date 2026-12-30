@@ -238,6 +238,10 @@ if VRFW.question == nil then
     return "<VRFW_ICON" .. tostring(n) .. ">"
   end
 
+  -- The first of the lines a pick message leaves blank for its item grid (Q.ask_items): the overlay draws the icons there,
+  -- and without the overlay the window writes the items' names on it.
+  Q.GRID_MARK = "<VRFW_GRID>"
+
   --- VRFW.question.card_fields(card): the overlay fields of the technique card: card.move, card.chara and card.grade, with card.power the power it shows in place of the move's own.
   function Q.card_fields(card)
     local text = VRFW.ids.decimal_text
@@ -276,7 +280,7 @@ if VRFW.question == nil then
   --- Internal: the menu parameter that tells the pick window to hide its yes / no buttons (VRFW.question.pick opts.plain).
   Q.PICK_PLAIN_PARAM = "VRFW.question.pick_plain"
 
-  -- The general window holds its text in a 4096-byte field (nie.exe 0x1085520 copies 0x1000 bytes to the window's +0x240,
+  -- The general window holds its text in a 4096-byte field (nie.exe 0x1082610 copies 0x1000 bytes to the window's +0x240,
   -- the text SetupGeneralWindow is called with): a longer text is cut. Every message of a pick window travels in that
   -- one text, so Q.pick_pack writes them packed (101 level-orb messages, about 14 KB written whole, came out cut and
   -- the window showed an empty message, owner 2026-12-05).
@@ -456,18 +460,105 @@ if VRFW.question == nil then
     return math.floor(shown)
   end
 
-  --- VRFW.question.pick_notice(text[, opts]): an OK window showing one pick message: `text` may start with an overlay line (VRFW.question.OVERLAY_MARK) and hold an icons cost row, drawn by the pick overlay as in VRFW.question.pick. Returns true when the window came up. Call only from OnInit, Step or another callback.
+  local LIST_TEXT = {PAGE = "VRFW.Text.QuestionListPage", MORE = "VRFW.Text.QuestionListMore"}
+
+  --- VRFW.question.pick_notice(text[, opts]): an OK window showing one pick message, or several (a list of texts) changed with the step keys as in VRFW.question.pick: a text may start with an overlay line (VRFW.question.OVERLAY_MARK) and hold an icons cost row, drawn by the pick overlay. Returns true when the window came up. Call only from OnInit, Step or another callback.
   function Q.pick_notice(text, opts)
+    local texts = {}
+    for i, one in ipairs(type(text) == "table" and text or {text}) do texts[i] = Q.wrap(one) end
     VRFW.param.replace(Q.PICK_PARAM, 1)
-    local answer = show(Q.pick_pack({Q.wrap(text)}, opts ~= nil and opts.keys or nil), 1, opts, true)
+    local answer = show(Q.pick_pack(texts, opts ~= nil and opts.keys or nil), 1, opts, true)
     VRFW.param.take(Q.PICK_PARAM)
     return answer ~= nil
+  end
+
+  -- [config.pick_overlay] (VRFW options.toml): the item grid's sizes and the glyphs beside its page, read at the first grid.
+  local grid_config = nil
+  local GRID_NUMBERS = {"line_pitch", "grid_columns", "grid_rows", "grid_icon", "grid_step_x", "grid_step_y", "grid_few",
+    "grid_few_icon", "grid_few_step_x", "grid_few_step_y"}
+
+  local function read_grid_config()
+    if grid_config == nil then
+      grid_config = {}
+      for _, key in ipairs(GRID_NUMBERS) do
+        grid_config[key] = VRFW.host.config("VRFW", "pick_overlay." .. key, "number")
+      end
+      grid_config.key_left = VRFW.host.config("VRFW", "pick_overlay.key_left", "string")
+      grid_config.key_right = VRFW.host.config("VRFW", "pick_overlay.key_right", "string")
+    end
+    return grid_config
+  end
+
+  -- The pick messages that show the first `count` of `items` ({item, amount}) as icons under `title`, one message per
+  -- page: the overlay line with the page's items, the title, the lines left blank for the icons and, with more than one
+  -- page or items left out, the page line.
+  local function grid_messages(title, items, count)
+    local c = read_grid_config()
+    title = Q.wrap(title)
+    local _, breaks = title:gsub("\n", "")
+    local few = count <= c.grid_few
+    local icon = few and c.grid_few_icon or c.grid_icon
+    local step_x, step_y = few and c.grid_few_step_x or c.grid_step_x, few and c.grid_few_step_y or c.grid_step_y
+    local columns = few and count or math.min(count, c.grid_columns)
+    local per = columns * (few and 1 or c.grid_rows)
+    local pages = math.ceil(count / per)
+    -- every page has the rows of a full one, so the window keeps its size from page to page
+    local rows = pages > 1 and c.grid_rows or math.ceil(count / columns)
+    local lines = math.ceil(rows * step_y / c.line_pitch)
+    local blank = "\n" .. VRFW.host.text("VRFW.Text.LevelPickerBlankLine")
+    local texts = {}
+    for page = 1, pages do
+      local fields = {string.format("grid_line=%d;grid_lines=%d;grid_columns=%d;grid_rows=%d;grid_icon=%d;grid_x=%d;grid_y=%d",
+        breaks + 2, lines, columns, rows, icon, step_x, step_y)}
+      for i = 1, math.min(per, count - (page - 1) * per) do
+        local x = items[(page - 1) * per + i]
+        fields[#fields + 1] = "g" .. i .. "=" .. VRFW.ids.decimal_text(x.item)
+        if (x.amount or 1) > 1 then fields[#fields + 1] = string.format("n%d=%d", i, x.amount) end
+      end
+      local text = Q.OVERLAY_MARK .. table.concat(fields, ";") .. "\n" .. title .. "\n" .. Q.GRID_MARK
+        .. blank:rep(lines - 1)
+      local foot = {}
+      if pages > 1 then
+        foot[1] = c.key_left .. " " .. VRFW.text_fold.fill_template(VRFW.host.text(LIST_TEXT.PAGE), page, pages) .. " "
+          .. c.key_right
+      end
+      if count < #items then
+        foot[#foot + 1] = VRFW.text_fold.fill_template(VRFW.host.text(Q.MORE), #items - count)
+      end
+      texts[page] = #foot > 0 and text .. "\n" .. table.concat(foot, "  ") or text
+    end
+    return texts, per
+  end
+
+  -- grid_messages for as many of `items` as the window's text holds.
+  local function grid_texts(title, items)
+    local count = #items
+    while true do
+      local texts, per = grid_messages(title, items, count)
+      if #Q.pick_pack(texts, "shoulder") <= Q.WINDOW_TEXT_BYTES or count <= per then return texts end
+      count = count - per
+    end
+  end
+
+  local function grid_opts(opts)
+    return setmetatable({keys = "shoulder"}, {__index = opts or NO_OPTIONS})
+  end
+
+  --- VRFW.question.ask_items(title, items[, opts]): a yes / no window that shows a list of items as a grid of their own icons under `title`. items = {{item = item id, amount = n}, …}: an amount over 1 is written on the icon's corner. More than one page of icons is turned with L1 / R1, the wheel or a click beside the middle. opts as in VRFW.question.ask. Returns true only for yes. Call only from OnInit, Step or another callback.
+  function Q.ask_items(title, items, opts)
+    if #items == 0 then return Q.ask(title, opts) end
+    return Q.pick(grid_texts(title, items), 1, grid_opts(opts)) ~= nil
+  end
+
+  --- VRFW.question.notice_items(title, items[, opts]): the OK form of VRFW.question.ask_items. Returns true when the window came up. Call only from OnInit, Step or another callback.
+  function Q.notice_items(title, items, opts)
+    if #items == 0 then return Q.notice(title, opts) end
+    return Q.pick_notice(grid_texts(title, items), grid_opts(opts))
   end
 
   -- [config.question_pick] list_page_rows, list_focus_open, list_focus_close (VRFW options.toml), read at the first list window.
   local list_config = nil
   local LIST_CONFIG = {"page_rows", "focus_open", "focus_close"}
-  local LIST_TEXT = {PAGE = "VRFW.Text.QuestionListPage", MORE = "VRFW.Text.QuestionListMore"}
 
   local function read_list_config()
     if list_config == nil then

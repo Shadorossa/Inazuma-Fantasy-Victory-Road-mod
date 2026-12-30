@@ -1,22 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Terry_Archibald"
 tags = ["captain", "wall"]
-
-[edit.model]
-colours = { hair = "#E2E6E7", face = "#F1B67C", iris = "#632B38", skin = "#F1B67C" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Wild_Dunk" = 13,
-  "VR.Technique.Claw_De_Force" = 30,
-  "VR.Technique.Dragon_Rage_Dunk" = 48,
-  "VR.Technique.Illusory_Ball" = 58,
-}
+colours = { hair = "#E2E6E7", face = "#F1B67C", iris = "#632B38" }
 totem = { "VR.Totem.Mammoth" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Wild_Dunk" = 13
+"VR.Technique.Claw_De_Force" = 30
+"VR.Technique.Dragon_Rage_Dunk" = 48
+"VR.Technique.Illusory_Ball" = 58
+
+[passive]
 name = {
   en = "Uniting Hand",
   es = "Mano que une",
@@ -30,11 +24,11 @@ name = {
 }
 effects = { catch_power = "+5%", per = "earth_eleven" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 150, control = 247, technique = 153, pressure = 200, physical = 282, intelligence = 257, agility = 270, stamina = 215 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 totem = { "VR.Totem.Mammoth" = 20 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 215 }

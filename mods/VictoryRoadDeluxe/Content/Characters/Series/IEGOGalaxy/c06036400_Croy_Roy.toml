@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Croy_Roy"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#4E554E", face = "#000000", iris = "", skin = "#9DA1A7" }
-
-[edit.param]
+colours = { hair = "", face = "#000000", skin = "#9DA1A7" }
 stats = { kick = 174, control = 220, technique = 157, pressure = 274, physical = 289, intelligence = 339, agility = 212, stamina = 248 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Electric_Impedance" = 12,
-  "VR.Technique.Dragster" = 27,
-  "VR.Technique.Dawnrise" = 38,
-  "VR.Technique.Sword_Of_The_King" = 54,
-}
+[techniques]
+"VR.Technique.Electric_Impedance" = 12
+"VR.Technique.Dragster" = 27
+"VR.Technique.Dawnrise" = 38
+"VR.Technique.Sword_Of_The_King" = 54
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

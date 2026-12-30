@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bob_Bobbins"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#7D6D3D", face = "#EDA47A", iris = "", skin = "#EDA47A" }
-
-[edit.param]
+colours = { hair = "#7D6D3D", face = "#EDA47A" }
 stats = { kick = 293, control = 198, technique = 197, pressure = 189, physical = 201, intelligence = 239, agility = 176, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 1,
-  "VR.Technique.Blade_Attack" = 18,
-  "VR.Technique.Fake_Ball" = 20,
-  "VR.Technique.Eagle_Buster" = 30,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 1
+"VR.Technique.Blade_Attack" = 18
+"VR.Technique.Fake_Ball" = 20
+"VR.Technique.Eagle_Buster" = 30
 
-[edit.passive]
-name = {
-  en = "Infinite Wall",
-  es = "Muro infinito",
-  fr = "Mur infini",
-  de = "Unendliche Mauer",
-  it = "Muro infinito",
-  pt = "Muro infinito",
-  ja = "無限の壁",
-  zh_hans = "无限之墙",
-  zh_hant = "無限之牆",
-}
+[passive]
+name = "Infinite_Wall"
 effects = { block_power = "+3%", per = { who = "wall", max = 4 } }

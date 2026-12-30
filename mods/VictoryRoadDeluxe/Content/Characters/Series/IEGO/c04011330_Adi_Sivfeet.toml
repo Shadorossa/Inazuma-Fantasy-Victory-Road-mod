@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Adi_Sivfeet"
 tags = ["mystic", "trickster"]
-
-[edit.model]
-colours = { hair = "#8FB470", face = "#FABC71", iris = "#000000", skin = "#FABC71" }
-
-[edit.param]
+colours = { hair = "#8FB470", face = "#FABC71", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 178, control = 254, technique = 257, pressure = 185, physical = 180, intelligence = 207, agility = 170, stamina = 252 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 23,
-  "VR.Technique.Mole_Fake" = 38,
-  "VR.Technique.Blast_Mine" = 39,
-  "VR.Technique.Seal_Matrix" = 50,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 23
+"VR.Technique.Mole_Fake" = 38
+"VR.Technique.Blast_Mine" = 39
+"VR.Technique.Seal_Matrix" = 50
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

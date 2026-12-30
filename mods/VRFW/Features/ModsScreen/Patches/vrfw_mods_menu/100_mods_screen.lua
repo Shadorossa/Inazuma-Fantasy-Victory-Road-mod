@@ -125,8 +125,7 @@ local C = {
   FADE = VRFW.commands.FADE, FADE_DONE = 2259183189,
   -- the mouse, read here (the engine does not send hover to free layers)
   MOVED = 3272825600,
-  POINTER = 558229292,        -- funcLuaMenuCommand () -> x, y (screen px, y down)
-  CHECK_INPUT = VRFW.commands.CHECK_INPUT_CMD, MENU_CTRL = 1332654303, CLICK = 1651523701,
+  CLICK = 1651523701,
   ENTER = 1981080283,         -- CMD_ENTER (A / Enter) for the same poll
   LEFT = 749879980,
   W_UP = 2649361876, W_DOWN = 1098743808,   -- CMD_VRFW_WHEEL_UP / _DOWN
@@ -1432,15 +1431,15 @@ end
 
 local function PollMouse()
   -- CMD_ENTER of the last frame (mouse.enter): the poll acts on the press, not while A is held
-  local enter_now = Call(C.CHECK_INPUT, C.MENU_CTRL, C.ENTER) == true
+  local enter_now = VRFW.input_news.down(C.ENTER)
   local enter_edge = enter_now and not mouse.enter
   mouse.enter = enter_now
   -- a pointer click: the mouse's left button, or Accept / the free cursor's A while the pointer leads
-  local click_now = Call(C.CHECK_INPUT, C.MENU_CTRL, C.LEFT) == true or (mouse.on and Call(C.CHECK_INPUT, C.MENU_CTRL, C.CLICK) == true)
+  local click_now = VRFW.input_news.down(C.LEFT) or (mouse.on and VRFW.input_news.down(C.CLICK))
   local click_edge = click_now and not mouse.click
   mouse.click = click_now
   local waiting_page = ui.page ~= nil and co ~= nil and ui.page.pick == nil and not ui.page.back and ui.page.act == nil
-  local x, y = funcLuaMenuCommand(C.POINTER)
+  local x, y = VRFW.screen_space.pointer()
   local moved = false
   if type(x) == "number" and type(y) == "number" then
     moved = funcLuaMenuCommand(C.MOVED) == true
@@ -1480,7 +1479,7 @@ local function PollMouse()
     PadDecide("poll")       -- A / Enter when the anchor gave no callback this frame
   elseif mouse.on then
     -- the wheel moves what the arrows move; the pointer keeps the lead
-    local d = (Call(C.CHECK_INPUT, C.MENU_CTRL, C.W_DOWN) == true and 1) or (Call(C.CHECK_INPUT, C.MENU_CTRL, C.W_UP) == true and -1) or 0
+    local d = (VRFW.input_news.down(C.W_DOWN) and 1) or (VRFW.input_news.down(C.W_UP) and -1) or 0
     if d ~= 0 then
       OnFunction(0, d > 0 and FN.DOWN or FN.UP)
       mouse.on = true
@@ -1597,7 +1596,7 @@ function PadDecide(src)
   end
   last_act = frame
   decided = true
-  if Call(C.CHECK_INPUT, C.MENU_CTRL, C.LEFT) == true or (mouse.on and Call(C.CHECK_INPUT, C.MENU_CTRL, C.CLICK) == true) then
+  if VRFW.input_news.down(C.LEFT) or (mouse.on and VRFW.input_news.down(C.CLICK)) then
     mouse.on, mouse.click = true, true
     Click()
     return true

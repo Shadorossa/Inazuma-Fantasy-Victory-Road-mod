@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Funf_Whitely"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6" }
 stats = { kick = 224, control = 255, technique = 227, pressure = 189, physical = 182, intelligence = 192, agility = 169, stamina = 180 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 21,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Land_Of_Ice" = 44,
-  "VR.Technique.Legendary_Wolf" = 52,
-}
 spirit = { "VR.Keshin.Pendragon" = 1 }
 
-[edit.passive]
-name = {
-  en = "Rebound Legacy",
-  es = "Herencia Remate rebotado",
-  fr = "Héritage du Rebond",
-  de = "Abpraller-Erbe",
-  it = "Eredità del Rimbalzo",
-  pt = "Herança do Ressalto",
-  ja = "リバウンドの継承",
-  zh_hans = "反弹之传承",
-  zh_hant = "反彈之傳承",
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 21
+"VR.Technique.Warhead" = 34
+"VR.Technique.Land_Of_Ice" = 44
+"VR.Technique.Legendary_Wolf" = 52
+
+[passive]
+name = "Rebound_Legacy"
 effects = { technique_power = "+8%", if = { technique = { family = "Rebound" } }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"

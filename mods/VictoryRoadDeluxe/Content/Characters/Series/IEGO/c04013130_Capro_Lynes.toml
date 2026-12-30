@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Capro_Lynes"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#CAEDF3", face = "#BA8D6C", iris = "#D6B156", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#CAEDF3", face = "#BA8D6C", iris = "#D6B156" }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 270, technique = 284, pressure = 174, physical = 157, intelligence = 228, agility = 215, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Spin_Out" = 7,
-  "VR.Technique.Willy_Willy" = 21,
-  "VR.Technique.Center_Scythe_Slice" = 23,
-  "VR.Technique.Air_Ride" = 50,
-}
+[techniques]
+"VR.Technique.Spin_Out" = 7
+"VR.Technique.Willy_Willy" = 21
+"VR.Technique.Center_Scythe_Slice" = 23
+"VR.Technique.Air_Ride" = 50
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

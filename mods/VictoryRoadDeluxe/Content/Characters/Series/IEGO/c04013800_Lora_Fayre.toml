@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lora_Fayre"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#285895", face = "#C9956B", iris = "#A583BC", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#285895", face = "#C9956B", iris = "#A583BC", zones = { face = "c04013800_face.png", hair = "c04013800_hair.png" } }
 stats = { kick = 325, control = 254, technique = 242, pressure = 235, physical = 154, intelligence = 248, agility = 188, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 25,
-  "VR.Technique.Blast_Mine" = 27,
-  "VR.Technique.Hunters_Net" = 27,
-  "VR.Technique.Brimstone_Rain" = 51,
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 25
+"VR.Technique.Blast_Mine" = 27
+"VR.Technique.Hunters_Net" = 27
+"VR.Technique.Brimstone_Rain" = 51
 
-[edit.passive]
-name = {
-  en = "Final Push",
-  es = "Impulso final",
-  fr = "Dernier élan",
-  de = "Letzter Schwung",
-  it = "Spinta finale",
-  pt = "Impulso final",
-  ja = "最後のひと押し",
-  zh_hans = "最后冲刺",
-  zh_hant = "最後衝刺",
-}
+[passive]
+name = "Final_Push"
 effects = { technique_power = "+5%", if = { third = "last" } }
 icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"

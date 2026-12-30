@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Manny_Saboy"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#D66E5A", face = "#E4A363", iris = "#DFD672", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#D66E5A", face = "#E4A363", iris = "#DFD672" }
 stats = { kick = 252, control = 257, technique = 231, pressure = 143, physical = 205, intelligence = 162, agility = 182, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 3,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Driving_Header" = 14,
-  "VR.Technique.Gusher_Crusher" = 41,
-}
+[techniques]
+"VR.Technique.Headbanger" = 3
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Driving_Header" = 14
+"VR.Technique.Gusher_Crusher" = 41
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

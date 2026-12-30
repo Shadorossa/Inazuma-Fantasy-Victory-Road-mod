@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # VRFW › the block types of the passive engine (type VRFW.Passive.Block, schema 1).
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Passive.Block"
 version = 1
 # A new block is embedded in the record of the passive that names it first (`[[add.embed]]`, layout.toml [embedded_in],
@@ -39,7 +38,7 @@ role = "stack"
 text = "sentence_max"
 doc = "each trigger adds one stack (the effects × the stacks)"
 max = { type = "int", default = 0, min = 0, max = 99, doc = "the most stacks (0 = no limit)" }
-duration_s = { type = "int", default = 0, min = 0, max = 5400, doc = "the stacks end this many seconds after the last one (0 = they stay)" }
+duration_s = { type = "int", default = 0, min = 0, max = 5400, doc = "the stacks end this many seconds of play after the last one (0 = they stay); the seconds stand while the match does (pause, cut-in, set piece)" }
 own_time = { type = "bool", default = false, doc = "with `duration_s`: each stack ends that many seconds after it came, whatever came later; at `max` a new one takes the place of the oldest" }
 per_half = { type = "bool", default = false, doc = "the stacks go back to 0 at each half" }
 kind = { type = "string", default = "stacks", values = ["stacks", "levels"], doc = "levels: the stacks are the passive's level in the match (1..max, `max` needed): the player page draws a bar per level with the ways up and down, and each change pops over the carrier (the signal VRFW.passive_level)" }
@@ -973,7 +972,7 @@ label = "label_limit"
 help = "help_limit"
 group = "logic"
 doc = "how often the trigger may count for each carrier (checked when it happens): a cooldown, at most N times per match / per half"
-cooldown_s = { type = "int", default = 0, min = 0, max = 5400, doc = "seconds after a counted trigger before the next one counts (0 = none)" }
+cooldown_s = { type = "int", default = 0, min = 0, max = 5400, doc = "seconds of play after a counted trigger before the next one counts (0 = none)" }
 per_match = { type = "int", default = 0, min = 0, max = 999, doc = "at most this many counted triggers per match (0 = no limit; 1 = once per match)" }
 per_half = { type = "int", default = 0, min = 0, max = 999, doc = "at most this many per half (0 = no limit)" }
 
@@ -1135,9 +1134,9 @@ role = "effect"
 text = "obj_recast_time"
 apply = "rate"
 answer = "recast_mult"
-hooks = "match:recast"
+hooks = "match:recast_start"
 amount_key = "percent"
-doc = "the recast time of the targets' moves (recast), in %, × the stacks"
+doc = "the wait of a move the targets use, asked when it begins (recast_start), in %, × the stacks"
 percent = { type = "number", required = true, min = -100, max = 1000, doc = "per stack (-50 = half the time)" }
 kinds = { type = "strings", default = [], values = ["shoot", "long_shoot", "chain_shoot", "dribble", "block", "shoot_block", "catch", "punch"], words = "move_kind", doc = "only moves of these kinds (empty = every move); see [move_kinds]" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…: [levels]); empty = the one value" }
@@ -1636,7 +1635,7 @@ apply = "pool_cost"
 answer = "cost_mult"
 hooks = "match:tension_pay"
 amount_key = "percent"
-doc = "the costs the targets pay from their running spirit's pool ([points] cost_flag), in %; without a pool their tension cost instead"
+doc = "the costs the targets pay from their running spirit's pool ([points] cost_flag), in %; a spirit without a pool pays its own move with tension: that cost instead (no other move's)"
 percent = { type = "number", required = true, min = -100, max = 100, doc = "per stack (-20 = 20 % cheaper)" }
 value_by_level = { type = "numbers", default = [], doc = "per passive level (1, 2…; a granted passive: the grant's level); empty = the one value" }
 target = { type = "string", default = "self", values = ["self", "teammates", "team", "opponents", "all", "event_rival", "nearest", "nearest_opponent", "passer", "same_position", "highest_level", "lowest_level"], words = "target", doc = "who pays" }
@@ -1730,7 +1729,7 @@ text = "fx_tension_refund"
 apply = "tension_refund"
 scope = "team"
 amount_key = "percent"
-doc = "at once, each time the trigger happens: a share of the tension the event's player paid for the event's move (match:tension_pay, the move's own cost before the passives' cost multipliers) back to a team; a move he paid nothing for gives nothing"
+doc = "at once, each time the trigger happens: a share of the tension the event's player paid for the event's move (VRFW.tension_paid: after the cost multipliers) back to a team; a move he paid nothing for gives nothing"
 percent = { type = "number", required = true, min = 1, max = 100, doc = "% of the paid tension given back" }
 team = { type = "string", default = "carrier", values = ["actor", "opponent", "user", "rival", "carrier", "carrier_opponent"], words = "tension_team", doc = "whose tension" }
 when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
@@ -1919,12 +1918,12 @@ succeeds = ["won", "saved"]
 fails = ["lost", "beaten"]
 
 # the plays of a TensionGain block's `plays`: the gain kinds of Tension.GainRequest (request +0x10, the tension_gain argument)
-# focus_lost: FocusBattle_ExecResult 0x150D3F0, the request of the losing side (+0xAA1) of every focus duel, amount
+# focus_lost: FocusBattle_ExecResult 0x150AD70, the request of the losing side (+0xAA1) of every focus duel, amount
 #   AddTensionPowerVal_Focus_Lose (or a rule's gain_set)
 # hard_attack_won / hard_block_won: the winner of a focus duel decided by a power action (result kind 6), whose request
 #   the game never sends (its winner gain runs for result kinds other than 5 / 6 only); a rule's duel_winner_gain sends it
 #   with the kinds the game's winner requests use: 2 the ball side, 3 the defender. Kind 2 is also the delayed winner gain
-#   of a line result (0x150D070, AddTensionPowerVal_Focus_BreakSuccess) and kind 3 the winner of result kinds 2 / 3
+#   of a line result (0x150A9F0, AddTensionPowerVal_Focus_BreakSuccess) and kind 3 the winner of result kinds 2 / 3
 #   (AddTensionPowerVal_Focus_DefenseSuccess), so these plays also need the gain's focus duel ([tension_play_duels])
 [add.tension_plays]
 focus_lost = [4]
@@ -1947,7 +1946,7 @@ fw = 2
 mf = 3
 df = 4
 
-# KeeperShotPower side shooter: the battle's shot is the last shoot move of the other team within this many seconds
+# a keeper battle's shooter stands where he used his shoot move, when that was within this many seconds
 [add.keeper_duel]
 shot_window_s = 8
 

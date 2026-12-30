@@ -12,7 +12,7 @@ local info, warn = VRFW.logger("VRFW.StorySequence")
 
 local TYPE = "VRFW.Story.Sequence"
 local ENTRY = "Sequence"
-local KINDS = { talk = true, match = true, reward = true }
+local KINDS = { talk = true, movie = true, match = true, reward = true }
 
 local SEQUENCES = nil   -- key <mod>.<id> -> sequence, read once per session
 
@@ -27,11 +27,16 @@ end
 -- a hole must not be played)
 local function step_of(mod, chain, record, n)
   local kind = tostring(record.kind or "")
-  if not KINDS[kind] then return nil, string.format("step %d: kind `%s` (talk, match or reward)", n, kind) end
+  if not KINDS[kind] then return nil, string.format("step %d: kind `%s` (talk, movie, match or reward)", n, kind) end
   local step = { kind = kind }
   if kind == "talk" then
     if type(record.talk) ~= "string" or record.talk == "" then return nil, string.format("step %d: a talk step needs `talk`", n) end
     step.talk = own_key(mod, record.talk)
+    return step
+  end
+  if kind == "movie" then
+    if type(record.movie) ~= "string" or record.movie == "" then return nil, string.format("step %d: a movie step needs `movie`", n) end
+    step.movie = record.movie
     return step
   end
   if chain == "" then return nil, string.format("step %d: a %s step needs the sequence's `chain`", n, kind) end
@@ -96,7 +101,7 @@ local function load_all()
 end
 
 --- Advanced: CMND_VRFW_STORY_SEQUENCE_GET(key): the sequence `<mod>.<id>` ({ key, mod, chain, friendly, steps =
---- { { kind, talk | tile, cleared_on_play, guests, level_sync } } }), or nil and why.
+--- { { kind, talk | movie | tile, cleared_on_play, guests, level_sync } } }), or nil and why.
 function Sequences.by_key(key)
   local seq = load_all()[tostring(key or "")]
   if seq == nil then return nil, "no story sequence " .. tostring(key) end

@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Zanark_Avalonic@GO2"
 tags = ["captain", "divine"]
-
-[edit.model]
-colours = { hair = "#0A4452", face = "#C77454", iris = "#A40035", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#0A4452", face = "#C77454", iris = "#A40035" }
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, stamina = 230 }
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Vac_Attack" = 1,
-  "VR.Technique.Disaster_Strike" = 3,
-  "VR.Technique.Bungee_Ball_Burst" = 18,
-  "VR.Technique.Fire_Drill" = 48,
-}
 spirit = { "VR.Keshin.Zodiac" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Zeta" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Vac_Attack" = 1
+"VR.Technique.Disaster_Strike" = 3
+"VR.Technique.Bungee_Ball_Burst" = 18
+"VR.Technique.Fire_Drill" = 48
+
+[passive]
 name = {
   en = "I Alone am the Greatest",
   es = "Solo yo soy el más grande",
@@ -35,20 +27,20 @@ name = {
 }
 effects = { all_stats = "+4%", on = "VR.Event.Duel_Won", stack = 5, until = ["VR.Event.Ball_Lost", "VR.Event.Duel_Lost"] }
 
-[edit.motion]
+[motion]
 menu_pose = "VictoryRoadDeluxe.Pose.Zanark_Sd"
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, stamina = 230 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, stamina = 230 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, stamina = 230 }
 rank = 5
 growth = "normal"
@@ -57,10 +49,8 @@ growth = "normal"
 # aura_mixi/<row>_l.g4tx, which the game lacks for him (a white square on all his miximax plates). It is his game face
 # icon's bust (face/c05021500_l.g4tx, first picture), the same 256 x 256 size as the game's partner portraits (owner
 # 2026-12-18: the face icon, no new art).
-[[edit.embed]]
+[[embed]]
 type = "VRFW.Image"
-
-[[edit.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/10_icon_chr/aura_mixi/c05021500_l.g4tx"
-id = "c05021500_l00"
-png = "Portrait/c05021500_l.png"
+
+VRFW.ImageTexture = [{ id = "c05021500_l00", png = "Portrait/c05021500_l.png" }]

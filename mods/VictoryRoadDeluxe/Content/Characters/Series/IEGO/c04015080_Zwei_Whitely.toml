@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Zwei_Whitely"
 tags = ["mystic", "wall"]
-
-[edit.model]
-colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6" }
 growth_pattern = "specialist"
 stats = { kick = 170, control = 201, technique = 193, pressure = 216, physical = 228, intelligence = 244, agility = 177, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 24,
-  "VR.Technique.Mole_Fake" = 35,
-  "VR.Technique.Blast_Mine" = 39,
-  "VR.Technique.The_Tower" = 50,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 24
+"VR.Technique.Mole_Fake" = 35
+"VR.Technique.Blast_Mine" = 39
+"VR.Technique.The_Tower" = 50
 
-[edit.passive]
-name = {
-  en = "Team Spirit",
-  es = "Espíritu de equipo",
-  fr = "Esprit d'équipe",
-  de = "Teamgeist",
-  it = "Spirito di squadra",
-  pt = "Espírito de equipe",
-  ja = "チームスピリット",
-  zh_hans = "团队精神",
-  zh_hant = "團隊精神",
-}
+[passive]
+name = "Team_Spirit"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

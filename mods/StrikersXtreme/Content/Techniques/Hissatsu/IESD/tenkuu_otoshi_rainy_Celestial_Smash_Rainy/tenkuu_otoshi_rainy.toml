@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+if_mod = "VictoryRoadDeluxe"
+
+[[edit]]
+id = "VictoryRoadDeluxe.Technique.Tenkuu_Otoshi_Rainy"
+trajectory = { points = [[0.0, 1.6]] }
+
+# Celestial Smash Rainy: the aura of Celestial Smash; its cut-in only adds rain over the pitch.
+[edit.shot_aura]
+id = "tenkuu_otoshi_rainy"
+aura = "celestial_smash"
+hide_ball = true
+like = "VR.Effect.Technique_Shot_Fire"
+ground_effect = { effect = "celestial_smash_source" }

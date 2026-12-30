@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Chief_Kerr"
 tags = ["speedster", "striker"]
-
-[edit.model]
-colours = { hair = "#506168", face = "#FFE7B9", iris = "#000000", skin = "#FFE7B9" }
-
-[edit.param]
+colours = { hair = "#506168", face = "#FFE7B9", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 182, control = 255, technique = 248, pressure = 177, physical = 181, intelligence = 200, agility = 170, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rapid_Fire" = 14,
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Runaway_Train" = 22,
-  "VR.Technique.Easy_Breezy_Kid" = 30,
-}
+[techniques]
+"VR.Technique.Rapid_Fire" = 14
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Runaway_Train" = 22
+"VR.Technique.Easy_Breezy_Kid" = 30
 
-[edit.passive]
-name = {
-  en = "Counterattack",
-  es = "Contraataque",
-  fr = "Contre-attaque",
-  de = "Konter",
-  it = "Contropiede",
-  pt = "Contra-ataque",
-  ja = "カウンター",
-  zh_hans = "反击",
-  zh_hant = "反擊",
-}
+[passive]
+name = "Counterattack"
 effects = { move_speed = "+4%", on = { event = "VR.Event.Steal", by = "team" }, stack = { max = 3, seconds = 30 } }

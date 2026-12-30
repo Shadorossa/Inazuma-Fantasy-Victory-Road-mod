@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Chomo_Ba"
 tags = ["beast", "brain"]
-
-[edit.model]
-colours = { hair = "#875556", face = "#C9966B", iris = "#4B72A9", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#875556", face = "#C9966B", iris = "#4B72A9", zones = { hair = "c05027530_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 238, control = 270, technique = 309, pressure = 193, physical = 186, intelligence = 266, agility = 157, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 14,
-  "VR.Technique.Atomic_Flare" = 31,
-  "VR.Technique.Bungee_Ball_Burst" = 54,
-  "VR.Technique.In_Line_Stampede" = 56,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 14
+"VR.Technique.Atomic_Flare" = 31
+"VR.Technique.Bungee_Ball_Burst" = 54
+"VR.Technique.In_Line_Stampede" = 56
 
-[edit.passive]
-name = {
-  en = "High Line II",
-  es = "Línea adelantada II",
-  fr = "Ligne avancée II",
-  de = "Hohe Linie II",
-  it = "Linea alta II",
-  pt = "Linha adiantada II",
-  ja = "高いライン II",
-  zh_hans = "高位防线 II",
-  zh_hant = "高位防線 II",
-}
+[passive]
+name = "High_Line_Ii"
 effects = { pressure = "+2%", if = { zone = "own_half" }, to = "team" }

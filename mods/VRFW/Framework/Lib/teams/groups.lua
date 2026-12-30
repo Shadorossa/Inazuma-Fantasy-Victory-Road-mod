@@ -8,6 +8,7 @@ local Id = VRFW.ids
 local u32 = Id.unsigned
 local Rows = VRFW.table_files
 local Persons = VRFW.persons
+local Facts = VRFW.teams.player_facts
 -- detail: one line per evaluated pool, at debug level (164 info lines per session until 2026-11-29)
 local info, warn, _, detail = VRFW.logger("team_groups")
 
@@ -32,7 +33,7 @@ end
 local POOLS = nil        -- "<mod>.<name>" -> pool
 local ANY_VERSION = nil  -- the mods whose [[VRFW.SynergyRules]] any_version = true (nil: none)
 
-local POOL_KEYS = { id = true, teams = true, series = true, role = true, gender = true, charas = true, exclude = true, exclude_cards = true, hint = true, show_candidates = true, captains_of = true, captains_of_teams = true, all_captains = true, captain_overrides = true, crest_eras = true, crests = true, rosters = true, tags = true, same_person = true, extends = true }
+local POOL_KEYS = { id = true, teams = true, series = true, role = true, gender = true, charas = true, exclude = true, exclude_cards = true, hint = true, show_candidates = true, captains_of = true, captains_of_teams = true, all_captains = true, captain_overrides = true, crest_eras = true, crests = true, rosters = true, tags = true, players = true, hint_names = true, same_person = true, extends = true }
 -- the keys of a pool that extends another one
 local EXTEND_KEYS = { extends = true, charas = true, same_person = true }
 -- the keys of a [[VRFW.SynergyRules]] record (equip is the synergy categories' rule, read by VRFW.synergy_categories)
@@ -67,7 +68,30 @@ local function own_person_of(v, where)
   return out
 end
 
-local function read_pool(mod, file, p, i)
+local read_pool
+
+-- players = [ { element = [...], keshin = true, ... }, ... ]: each record the conditions one player meets, with the sets of
+-- characters its teams, series and tags are (pools of their own that no file names); answers them, or nil, why
+local function players_of(mod, file, p, i)
+  local out = {}
+  for n, written in ipairs(type(p.players) == "table" and p.players or {}) do
+    local c, why = Facts.read(written)
+    if not c then return nil, string.format("players #%d: %s", n, why) end
+    c.sets = {}
+    for _, of in ipairs({ { teams = written.teams, rosters = written.rosters }, { series = written.series }, { tags = written.tags } }) do
+      if next(of) ~= nil then
+        of.id = string.format("%s_player_%d_%d", p.id, n, #c.sets + 1)
+        local set, bad = read_pool(mod, file, of, i)
+        if not set then return nil, bad end
+        c.sets[#c.sets + 1] = set
+      end
+    end
+    out[#out + 1] = c
+  end
+  return out
+end
+
+function read_pool(mod, file, p, i)
   local where = string.format("mods/%s/%s: [[VRFW.SynergyPool]] #%d", tostring(mod), tostring(file), i)
   for k in pairs(p) do
     if not POOL_KEYS[k] then return nil, where .. ": unknown key `" .. tostring(k) .. "`" end
@@ -184,9 +208,13 @@ local function read_pool(mod, file, p, i)
     if not id then return nil, where .. " " .. p.id .. ": captains_of = [ belong team ids ]" end
     x.captain_teams[#x.captain_teams + 1] = id
   end
+  local players, bad_players = players_of(mod, file, p, i)
+  if not players then return nil, where .. " " .. p.id .. ": " .. bad_players end
+  x.players = players
+  x.hint_names = list_of(p.hint_names)
   if not (x.any_team or x.any_series or x.role or x.gender or x.any_chara or #x.captain_teams > 0 or x.has_captain_keys
-      or x.all_captains or #x.roster_keys > 0 or #x.tag_list > 0) then
-    return nil, where .. " " .. p.id .. ": no criterion (teams, series, role, gender, charas, captains_of, captains_of_teams, all_captains, rosters, tags): it would take everyone"
+      or x.all_captains or #x.roster_keys > 0 or #x.tag_list > 0 or #x.players > 0) then
+    return nil, where .. " " .. p.id .. ": no criterion (teams, series, role, gender, charas, captains_of, captains_of_teams, all_captains, rosters, tags, players): it would take everyone"
   end
   return x
 end
@@ -307,6 +335,13 @@ local function with_versions(set)
   return out
 end
 
+-- the characters pool `p` never takes, as a list
+local function excluded(p)
+  local out = with_versions(p.exclude)
+  for _, b in ipairs(p.exclude_cards or {}) do out[#out + 1] = b end
+  return out
+end
+
 local function pool_members(p)
   if p.members then return p.members end
   p.members, p.set = {}, {}
@@ -324,8 +359,7 @@ local function pool_members(p)
     include[#include + 1] = { team = p.any_team and p.team_list or nil, series = p.any_series and p.series or nil,
       role = p.role, gender = p.gender and { p.gender } or nil }
   end
-  local exclude = with_versions(p.exclude)
-  for _, b in ipairs(p.exclude_cards or {}) do exclude[#exclude + 1] = b end
+  local exclude = excluded(p)
   if #include > 0 then
     local ok, ids = pcall(VRFW.character.select, { include = include, exclude = #exclude > 0 and { { characters = exclude } } or nil },
       { characters = true })
@@ -451,6 +485,38 @@ function M.member_list(p)
   return pool_members(p)
 end
 
+--- Internal: What of a team's state the conditions of pool record `p` ask for: whether who carries what, whether the levels.
+function M.asks(p)
+  local auras, level = false, false
+  for _, c in ipairs(p.players) do
+    auras, level = auras or c.asks_auras, level or c.asks_level
+  end
+  return auras, level
+end
+
+--- Internal: Whether pool record `p` takes the member `m` of a team (VRFW.teams.player_facts): a character of the pool, or a player who meets all the conditions of one of its `players`.
+function M.takes(p, m)
+  pool_members(p)
+  if p.set[m.base] then return true end
+  if #p.players == 0 then return false end
+  if not p.never then
+    p.never = {}
+    for _, b in ipairs(excluded(p)) do p.never[b] = true end
+  end
+  if p.never[m.base] then return false end
+  for _, c in ipairs(p.players) do
+    local all = Facts.holds(c, m)
+    for _, set in ipairs(c.sets) do
+      if all then
+        pool_members(set)
+        all = set.set[m.base] == true
+      end
+    end
+    if all then return true end
+  end
+  return false
+end
+
 --- Internal: The member set of pool `key` ([chara_base] = true; empty when the pool is unknown).
 function M.members(key)
   local p = read()[key]
@@ -496,6 +562,16 @@ function M.synergy_flag_entries(lists)
 end
 
 local GROUPS_OF = {}
+
+--- Internal: Evaluates every pool naming belong teams (what the first M.groups_of reads), calling `pause()` before each one.
+function M.prepare_groups(pause)
+  for key, p in pairs(read()) do
+    if p.any_team and not p.members then
+      pause()
+      M.members(key)
+    end
+  end
+end
 
 --- Internal: The pools naming belong teams that hold character `base` ([key] = true).
 function M.groups_of(base)

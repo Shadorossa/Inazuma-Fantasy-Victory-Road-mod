@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # VRFW › the passives (type VRFW.Passive, schema 1, a mod's content\special_passives\*.toml).
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Passive"
 version = 1
 label = {
@@ -15,8 +14,15 @@ doc = {
 }
 
 [add.entry.Passive]
+label = {
+  en = "Passive",
+  es = "Pasiva",
+}
 provides = "special_passive"
-doc = "a passive: what it does (`effects`) and who carries it"
+doc = {
+  en = "a passive: what it does (`effects`) and who carries it",
+  es = "una pasiva: lo que hace y quién la lleva",
+}
 effects = { type = "effects", doc = "what it does, in lines, as every passive (docs/framework/mod-layout-v2.md section 9g): `{ tension_cost = { value = \"-10%\", kind = \"shot\" }, to = \"team\" }`. An amount may be a list, one per level of a granted passive" }
 blocks = { type = "strings", default = [], ref = "block", doc = "its blocks by name, in any order" }
 made_blocks = { type = "records", default = [], doc = "its blocks written in place, each a table with its `type` and that block type's keys: the form the walk gives the `effects` (mod-layout-v2.md section 9g). A trait is a table in `trait` / `shooter_trait`, a condition a table in `conditions` / `when`. Passives of one mod with a block of the same content share it" }
@@ -41,7 +47,14 @@ required = true
 doc = "the passive's name (a-z 0-9 _), unique in its mod"
 
 [add.entry.Character]
-doc = "the own passive («Pasiva propia») of a character (every card of his) or of one card: one passive per player"
+label = {
+  en = "Character",
+  es = "Pasiva propia",
+}
+doc = {
+  en = "the own passive («Pasiva propia») of a character (every card of his) or of one card: one passive per player",
+  es = "la pasiva propia de un personaje o de una de sus cartas: una por jugador",
+}
 unique = ["character", "card"]
 character = { type = "string", default = "", ref = "character", doc = "a chara_base internal key (c01000010), a game character's English name (spike_pitt) or a mod character <mod>.<name>" }
 card = { type = "string", default = "", ref = "card", doc = "instead of character: one card (its chara_param key or id)" }
@@ -50,20 +63,41 @@ passive_of = { type = "string", default = "", ref = "character", doc = "instead 
 passives = { type = "strings", default = [], max_items = 1, error = true, ref = "special_passive", doc = "older form: a list of one passive (more is an error: a player has one own passive; the first is used)" }
 
 [add.entry.Spirit]
-doc = "the spirit passive of a keshin: carried while that aura is the player's running summon without armour (the user's and the rival's players)"
+label = {
+  en = "Spirit",
+  es = "Pasiva de keshin",
+}
+doc = {
+  en = "the spirit passive of a keshin: carried while that aura is the player's running summon without armour (the user's and the rival's players)",
+  es = "la pasiva de un keshin: actúa mientras el jugador lo tiene invocado sin armadura",
+}
 unique = ["aura"]
 aura = { type = "string", required = true, ref = "aura", doc = "the keshin's aura command: internal key (wko00010) or a mod aura <mod>.<name>" }
 aliases = { type = "strings", default = [], ref = "aura", doc = "other aura rows that carry the same passives (story copies, prototypes)" }
 passives = { type = "strings", required = true, ref = "special_passive", doc = "its passives ([[VRFW.Passive]] names): its `effects` make them" }
 
 [add.entry.SpiritTags]
-doc = "the tags of a spirit: what the SpiritsOut block counts; every entry of one spirit adds its tags"
+label = {
+  en = "Spirit tags",
+  es = "Etiquetas de keshin",
+}
+doc = {
+  en = "the tags of a spirit: what the SpiritsOut block counts; every entry of one spirit adds its tags",
+  es = "las etiquetas de un keshin, con las que se cuentan los invocados",
+}
 aura = { type = "string", required = true, ref = "aura", doc = "the spirit's aura command: internal key (wko00010) or a mod aura <mod>.<name>" }
 tags = { type = "strings", required = true, ref = "passive_tag", doc = "its tags ([[VRFW.Tag]] names)" }
 
 [add.entry.PassiveCap]
+label = {
+  en = "Passive cap",
+  es = "Límite de pasivas",
+}
 provides = "passive_cap"
-doc = "a cap on the sum of the percent effects of the passives that name it (`caps`): per player and per answer (a move's power, a stat, a rate), the sum stays within ±max_percent"
+doc = {
+  en = "a cap on the sum of the percent effects of the passives that name it (`caps`): per player and per answer (a move's power, a stat, a rate), the sum stays within ±max_percent",
+  es = "un tope a la suma de los porcentajes de las pasivas que lo nombran",
+}
 max_percent = { type = "number", required = true, min = 0, max = 1000, doc = "the largest sum, in % (both signs)" }
 
 [add.entry.PassiveCap.id]
@@ -72,19 +106,40 @@ required = true
 doc = "the cap's name (a-z 0-9 _), unique in its mod"
 
 [add.entry.BenchPassives]
-doc = "the own passives ([[VRFW.Character]]) of the players on the bench: each one acts at this share of its effect, on the same targets as from the pitch; no other passive acts from the bench (slot, equipment, spirit, granted). Without this entry the bench carries nothing (the game's rule). One entry: a later mod's replaces it"
+label = {
+  en = "Bench passives",
+  es = "Pasivas del banquillo",
+}
+doc = {
+  en = "the own passives ([[VRFW.Character]]) of the players on the bench: each one acts at this share of its effect, on the same targets as from the pitch; no other passive acts from the bench (slot, equipment, spirit, granted). Without this entry the bench carries nothing (the game's rule). One entry: a later mod's replaces it",
+  es = "cuánto actúan las pasivas propias de los jugadores del banquillo",
+}
 share = { type = "number", required = true, min = 0, max = 1, doc = "the share of every amount (0.5 = half: 3 % gives 1.5 %, +1 tension +0.5; no rounding)" }
 option = { type = "string", default = "", doc = "an option row (\"<row>\" of the declaring mod or \"<Mod>.<row>\") that switches it: off = the bench carries nothing; read at each match start" }
 
 [add.entry.ElementIcon]
-doc = "the icon the own passive card draws for a passive of one element (the passive's `element`)"
+label = {
+  en = "Element icon",
+  es = "Icono de elemento",
+}
+doc = {
+  en = "the icon the own passive card draws for a passive of one element (the passive's `element`)",
+  es = "el icono que lleva la tarjeta de una pasiva propia según su elemento",
+}
 unique = ["element"]
 element = { type = "string", required = true, values = ["wind", "forest", "fire", "mountain", "void"], words = "element", doc = "the element" }
 icon = { type = "string", required = true, doc = "a passive_icon icon \"<mod>.<name>\" ([[VRFW.Icon]])" }
 
 [add.entry.Tag]
+label = {
+  en = "Tag",
+  es = "Etiqueta de arquetipo",
+}
 provides = "passive_tag"
-doc = "an archetype tag (the Trait key `tags`): its name, the text key of its word and the sprite of its icon"
+doc = {
+  en = "an archetype tag (the Trait key `tags`): its name, the text key of its word and the sprite of its icon",
+  es = "una etiqueta de arquetipo: su nombre, su texto y su icono",
+}
 text = { type = "string", default = "", doc = "a text key of the declaring mod with the tag's word (9 languages)" }
 icon = { type = "string", default = "", doc = "a sprite name of the declaring mod with the tag's icon (a white glyph shown where the tag is shown)" }
 
@@ -94,7 +149,14 @@ required = true
 doc = "the tag (a-z 0-9 _); one name across every mod (a later mod's entry replaces the text)"
 
 [add.entry.CharacterTags]
-doc = "the archetype tags of a character: a later mod's entry for the same character replaces an earlier one"
+label = {
+  en = "Character tags",
+  es = "Etiquetas de un personaje",
+}
+doc = {
+  en = "the archetype tags of a character: a later mod's entry for the same character replaces an earlier one",
+  es = "las etiquetas de arquetipo de un personaje",
+}
 unique = ["character"]
 character = { type = "string", required = true, ref = "character", doc = "a chara_base internal key (c01000010), a game character's English name (spike_pitt) or a mod character <mod>.<name>" }
 tags = { type = "strings", required = true, max_items = 3, ref = "passive_tag", doc = "1 to 3 tags ([[VRFW.Tag]] names)" }

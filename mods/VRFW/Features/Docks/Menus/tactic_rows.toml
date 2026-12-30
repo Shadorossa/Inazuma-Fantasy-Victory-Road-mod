@@ -22,3 +22,71 @@ from = "common/menu/102_team/team00/team00_10/team00_10.g4pkm"
 joint = "_atc_tactics04"
 translate = [0.0, -190.5, 0.0]
 scale = [0.9, 0.9, 1.0]
+
+# The tactic window (equip_tactics_menu: the effect, the team's tactics, the picker): the game made it for three. Its base
+# places plate and focus instances 0..2 on _atc_list01..03; a copy gets _atc_list04 one step further and both instances 3
+# on it. Shown only while the fourth tactic slot is on (Patches/equip_tactics_menu_select/142_tactic_rows.lua).
+[[VRFW.MenuPatch]]
+menu = "equip_tactics_menu"
+changes = [
+    { layer = "soccer08_12_tactics_cmd", count = 4 },
+    { layer = "team03_04_p1_tactics_focus", count = 4 },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_equip_tactics_base"
+from = "team03_04_equip_tactics_base"
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team03/vrfw_equip_tactics_base/vrfw_equip_tactics_base.g4pkm" } }]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_tactic_plate04", "_atc_list04", "soccer08_12_tactics_cmd", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_tactic_focus04", "_atc_list04", "team03_04_p1_tactics_focus", 3] },
+]
+
+[[VRFW.MenuRedirect]]
+object = "team03_04_equip_tactics_base"
+to = "vrfw_equip_tactics_base"
+menus = ["equip_tactics_menu"]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team03/vrfw_equip_tactics_base/vrfw_equip_tactics_base.g4pkm"
+from = "common/menu/102_team/team03/team03_04/team03_04.g4pkm"
+joint = "_atc_list04"
+parent = "_pos_atc_list01"
+translate = [0.0, -276.0, 0.0]
+
+# The tactics page of the formation screens (the «T» button of the team dock and of a match's formation screen, and the
+# opponents' squads): the game places plates 0..2 on _atc_tactics03..01, 113 px apart, right, left, right. The fourth
+# plate is one step lower and stands off the screen until the page has a fourth tactic; then the third one moves under
+# the second (Patches/include/soccer_formation_menu_inc/142_tactic_rows.lua, places in options.toml
+# [config.tactic_page]). The focus instances hang on the plates.
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+changes = [
+    { layer = "soccer08_12_tactics_cmd", count = 4 },
+    { layer = "team03_04_p1_tactics_focus", count = 4 },
+]
+
+[[VRFW.MenuPatch]]
+menu = "opponent_team_menu"
+changes = [
+    { layer = "soccer08_12_tactics_cmd", count = 4 },
+    { layer = "team03_04_p1_tactics_focus", count = 4 },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_18_tactics_info_base"
+add = [{ block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_tactic_plate04", "_atc_tactics04", "soccer08_12_tactics_cmd", 3] }]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_18/soccer11_18.g4pkm"
+joint = "_atc_tactics04"
+parent = "_pos_atc01"
+translate = [4000.0, -339.0, 0.0]
+
+# The opponents' list draws the dock's tactics block from its own object: the dock's layout, whose fourth place is the
+# next row, and the fourth plate on it (hidden for a team without one:
+# Patches/opponent_team_formation_menu/142_tactic_rows.lua).
+[[VRFW.MenuObjectSet]]
+object = "team00_10_opponent_tactics_base"
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_10/team00_10.g4pkm" }, values = { 1 = "common/menu/102_team/team00/vrfw_dock_tactics_base/vrfw_dock_tactics_base.g4pkm" } }]
+add = [{ block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_tactic_plate04", "_atc_tactics04", "soccer08_12_tactics_cmd", 3] }]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ambrose_Ericson"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#F16D2E", face = "#FFC988", iris = "#A5603E", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#F16D2E", face = "#FFC988", iris = "#A5603E" }
 stats = { kick = 177, control = 205, technique = 186, pressure = 207, physical = 243, intelligence = 190, agility = 228, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gigant_Wall" = 7,
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.God_Hand_V" = 38,
-  "VR.Technique.Capoeira_Grab" = 46,
-}
+[techniques]
+"VR.Technique.Gigant_Wall" = 7
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.God_Hand_V" = 38
+"VR.Technique.Capoeira_Grab" = 46
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

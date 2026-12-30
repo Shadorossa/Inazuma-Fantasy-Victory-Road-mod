@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Minack_Sargo"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#A19958", face = "#C0DBD2", iris = "#B7643A", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#A19958", face = "#C0DBD2", iris = "#B7643A", zones = { hair = "c06035500_hair.png" } }
 stats = { kick = 232, control = 220, technique = 166, pressure = 207, physical = 208, intelligence = 220, agility = 231, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wild_Dunk" = 1,
-  "VR.Technique.Menace_Elbow" = 18,
-  "VR.Technique.Waterfall" = 38,
-  "VR.Technique.Claw_De_Force" = 45,
-}
+[techniques]
+"VR.Technique.Wild_Dunk" = 1
+"VR.Technique.Menace_Elbow" = 18
+"VR.Technique.Waterfall" = 38
+"VR.Technique.Claw_De_Force" = 45
 
-[edit.passive]
-name = {
-  en = "Wind Guardian",
-  es = "Guardián del viento",
-  fr = "Gardien du vent",
-  de = "Wächter des Windes",
-  it = "Guardiano del vento",
-  pt = "Guardião do vento",
-  ja = "風の守護者",
-  zh_hans = "风之守护者",
-  zh_hant = "風之守護者",
-}
+[passive]
+name = "Wind_Guardian"
 effects = { catch_power = "+4%", per = "wind" }

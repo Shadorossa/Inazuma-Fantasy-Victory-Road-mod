@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sammy_Salter"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#B43F0B", face = "#FFE1B3", iris = "#000000", skin = "#FFE7BA" }
-
-[edit.param]
 stats = { kick = 185, control = 208, technique = 194, pressure = 247, physical = 243, intelligence = 247, agility = 266, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 22,
-  "VR.Technique.Crocodile_Crush" = 25,
-  "VR.Technique.Menace_Elbow" = 29,
-  "VR.Technique.Fist_Beam" = 49,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 22
+"VR.Technique.Crocodile_Crush" = 25
+"VR.Technique.Menace_Elbow" = 29
+"VR.Technique.Fist_Beam" = 49
 
-[edit.passive]
-name = {
-  en = "Safe Between the Posts",
-  es = "Seguridad bajo palos",
-  fr = "Sûreté sous les barres",
-  de = "Sicherheit zwischen den Pfosten",
-  it = "Sicurezza tra i pali",
-  pt = "Segurança debaixo das traves",
-  ja = "ゴール前の安心感",
-  zh_hans = "门前稳固",
-  zh_hant = "門前穩固",
-}
+[passive]
+name = "Safe_Between_The_Posts"
 effects = { tension = "+2", on = "VR.Event.Save", stack = { max = 3, per = "half" } }

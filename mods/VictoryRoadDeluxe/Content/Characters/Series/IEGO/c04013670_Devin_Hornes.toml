@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Devin_Hornes"
 tags = ["striker", "wall"]
-
-[edit.model]
-colours = { hair = "#3D3932", face = "#DAC6A8", iris = "#65002D", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#3D3932", face = "#DAC6A8", iris = "#65002D" }
 growth_pattern = "specialist"
 stats = { kick = 138, control = 221, technique = 171, pressure = 194, physical = 259, intelligence = 259, agility = 198, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 10,
-  "VR.Technique.Cyclone_Sprint" = 21,
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Desert_Drift" = 34,
-}
+[techniques]
+"VR.Technique.Headbanger" = 10
+"VR.Technique.Cyclone_Sprint" = 21
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Desert_Drift" = 34
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # Owner 2026-11-23 («A Dave no le pongas nada»): every identity of Dave Quagmire keeps the game's pose.
-[[edit]]
-id = "VR.Character.Dave_Quagmire@IE3"
 tags = ["captain", "striker"]
-
-[edit.base]
-birthday = { month = 9, day = 10 }
-
-[edit.model]
-colours = { hair = "#434D56", face = "#F9E1BB", iris = "#E27534", skin = "#F9E1BB" }
-
-[edit.param]
+colours = { hair = "#434D56", face = "#F9E1BB", iris = "#E27534" }
 growth_pattern = "specialist"
 stats = { kick = 325, control = 246, technique = 340, pressure = 180, physical = 169, intelligence = 220, agility = 149, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = { level = 1, grade = 1 },
-  "VR.Technique.Dash_Storm" = { level = 1, grade = 1 },
-  "VR.Technique.God_Knows" = { level = 1, grade = 1 },
-  "VR.Technique.Gungnir" = 1,
-}
+[base]
+birthday = { month = 9, day = 10 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Illusory_Ball" = { level = 1, grade = 1 }
+"VR.Technique.Dash_Storm" = { level = 1, grade = 1 }
+"VR.Technique.God_Knows" = { level = 1, grade = 1 }
+"VR.Technique.Gungnir" = 1
+
+[passive]
 name = {
   en = "Will of the New Era",
   es = "Voluntad de la nueva era",
@@ -37,5 +29,5 @@ name = {
 }
 effects = { shot_power = "+5%", per = "neo_japan" }
 
-[edit.motion]
+[motion]
 menu_pose = "game"

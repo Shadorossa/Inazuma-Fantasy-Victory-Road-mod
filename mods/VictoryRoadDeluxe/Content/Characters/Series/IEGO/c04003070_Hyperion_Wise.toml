@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
 # MF/FW · fire
-[[edit]]
-id = "VR.Character.Hyperion_Wise@GO1"
 tags = ["divine", "brain"]
-
-[edit.model]
-colours = { hair = "#DFD2CF", face = "#FFE1B1", iris = "#396D57", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#DFD2CF", face = "#FFE1B1", iris = "#396D57" }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 258, technique = 265, pressure = 159, physical = 190, intelligence = 207, agility = 171, stamina = 169 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Ball_Lightning" = 11,
-  "VR.Technique.Bouncing_Bomb" = 16,
-  "VR.Technique.Ballista_Barrage" = 44,
-  "VR.Technique.Solar_Surprise" = 60,
-}
 spirit = { "VR.Keshin.Tachyon" = 1 }
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[techniques]
+"VR.Technique.Ball_Lightning" = 11
+"VR.Technique.Bouncing_Bomb" = 16
+"VR.Technique.Ballista_Barrage" = 44
+"VR.Technique.Solar_Surprise" = 60
+
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { intelligence = "+2%", to = "team" }

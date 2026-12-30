@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Farris_Stickman"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#767180", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#767180", face = "#C9956B", zones = { hair = "c02026500_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 182, control = 200, technique = 200, pressure = 220, physical = 247, intelligence = 266, agility = 204, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Super_Sumo_Stomp" = 8,
-  "VR.Technique.The_Wall" = 28,
-  "VR.Technique.Power_Charge" = 36,
-  "VR.Technique.Earthquake" = 43,
-}
+[techniques]
+"VR.Technique.Super_Sumo_Stomp" = 8
+"VR.Technique.The_Wall" = 28
+"VR.Technique.Power_Charge" = 36
+"VR.Technique.Earthquake" = 43
 
-[edit.passive]
+[passive]
 name = {
   en = "Fresh-Air Trench",
   es = "Trinchera de aire fresco",

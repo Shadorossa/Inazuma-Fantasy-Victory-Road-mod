@@ -2,28 +2,22 @@ type = "VRFW.Character"
 
 # Her own head (owner 2026-12-09, «Silvia Ares.glb»): she shared the model row of the Inazuma Eleven 2 Silvia c02024750,
 # so she gets a row of her own and only her head changes (Model/model.toml).
-[[edit]]
-id = "VR.Character.Silvia_Woods@Ares"
 tags = ["wall", "noble"]
+colours = { hair = "#49462E", face = "#F8C89A", iris = "#343425" }
+stats = { kick = 159, control = 190, technique = 170, pressure = 231, physical = 236, intelligence = 200, agility = 267, stamina = 169 }
 
-[edit.model]
+[model]
 id = "c11807260_model"
 from = "c02024750"
 head = "_face/91_VRD/c11807260/c11807260.g4md"
-colours = { hair = "#49462E", face = "#F8C89A", iris = "#D39B79", skin = "#F8C89A" }
 
-[edit.param]
-stats = { kick = 159, control = 190, technique = 170, pressure = 231, physical = 236, intelligence = 200, agility = 267, stamina = 169 }
+[techniques]
+"VR.Technique.God_Hand" = 13
+"VR.Technique.Blazing_Knuckle" = 20
+"VR.Technique.Fist_Of_Justice" = 30
+"VR.Technique.Triple_Defence" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 13,
-  "VR.Technique.Blazing_Knuckle" = 20,
-  "VR.Technique.Fist_Of_Justice" = 30,
-  "VR.Technique.Triple_Defence" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Limitless Hand",
   es = "Mano sin límite",
@@ -37,6 +31,6 @@ name = {
 }
 effects = { catch_power = "+8%", if = { ball = "everytown" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Cheer_Up"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Cheer_Up"

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Matsuri_Chai"
 tags = ["speedster", "mystic"]
-
-[edit.model]
-colours = { hair = "#525C53", face = "#F8C89A", iris = "#C67A22", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#525C53", face = "#F8C89A", iris = "#C67A22" }
 growth_pattern = "specialist"
 stats = { kick = 132, control = 189, technique = 161, pressure = 209, physical = 242, intelligence = 231, agility = 217, stamina = 132 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 5,
-  "VR.Technique.Sleeping_Dust" = 23,
-  "VR.Technique.Fractal_Repeller" = 35,
-  "VR.Technique.Vac_Attack" = 49,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 5
+"VR.Technique.Sleeping_Dust" = 23
+"VR.Technique.Fractal_Repeller" = 35
+"VR.Technique.Vac_Attack" = 49
 
-[edit.passive]
-name = {
-  en = "Hip Swerve II",
-  es = "Juego de cintura II",
-  fr = "Jeu de hanches II",
-  de = "Hüftschwung II",
-  it = "Gioco di fianchi II",
-  pt = "Jogo de cintura II",
-  ja = "腰のフェイント II",
-  zh_hans = "腰部假动作 II",
-  zh_hant = "腰部假動作 II",
-}
+[passive]
+name = "Hip_Swerve_Ii"
 effects = { dribble_power = "+2%", to = "team" }

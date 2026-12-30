@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Vivian_Doosley"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#69254A", face = "#BB8652", iris = "", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#73545A", face = "#BB8652" }
 stats = { kick = 169, control = 238, technique = 134, pressure = 231, physical = 252, intelligence = 232, agility = 192, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 3,
-  "VR.Technique.Power_Shield" = 3,
-  "VR.Technique.God_Hand_Fire" = 18,
-  "VR.Technique.Capable_Hands" = 38,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 3
+"VR.Technique.Power_Shield" = 3
+"VR.Technique.God_Hand_Fire" = 18
+"VR.Technique.Capable_Hands" = 38
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

@@ -35,6 +35,9 @@ if VRFW.bank_pick == nil then
     -- in the bank's VM with K.dialog; none = the plain question over the base's card).
     CONFIRM_TEXT = VRFW.crc32("VRFW.bank_pick_confirm_text"),
     CONFIRM_DIALOG = VRFW.crc32("VRFW.bank_pick_confirm_dialog"),
+    -- The base card of a miximax pick (spec.pair_preview): the page beside the list shows the base with the miximax of the
+    -- focused card as its 3D model.
+    PAIR_BASE = VRFW.crc32("VRFW.bank_pick_pair_base"),
     CONFIRM_WINDOW = 191,        -- the game's card window: the question over the base's card
     -- The set step (spec.sets): on (1) or off, and the build the picked card wore for the move step (0 = his current
     -- build).
@@ -117,6 +120,7 @@ if VRFW.bank_pick == nil then
     put_param(K.CONFIRM_TEXT, confirm and confirm.text)
     put_param(K.CONFIRM_DIALOG, confirm and confirm.dialog)
     put_param(K.SETS, moves and spec.sets == true and 1 or nil)
+    put_param(K.PAIR_BASE, spec ~= nil and spec.pair_preview == true and spec.base or nil)
     local reasons = moves and type(moves.reasons) == "table" and moves.reasons or {}
     for code = 1, K.REASON_CODES do
       put_param(K.reason_key(code), reasons[code])

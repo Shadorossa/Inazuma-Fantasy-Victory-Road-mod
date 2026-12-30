@@ -4,26 +4,27 @@
 -- focused nor picked), a ticked row carries a tick of its own and a note is a text at a row's right (a count). An option
 -- row (the quick settings panel, VRFW.quick_settings) shows a settings row's value at its right and changes it in place
 -- with Accept / Left / Right through VRFW.option_rows (the Mods screen's reader), the focused one's help under the rows.
--- Layout, sounds and names: VRFW's options.toml [config.list_panel] (and the layout table the panel names); pictures:
--- the screen art roles of the screen the header names.
+-- The rows have the slanted ends of the game's own lists, a strip that tells on from off and a frame on the focused one.
+-- Layout, sounds and names: VRFW's options.toml [config.list_panel] (and the layout table the panel names); colours:
+-- [config.ui_palette]; the tick's picture: the screen art of the screen the header names.
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
 
--- The plain shape and tint of each picture role no mod declares (docs/framework/screen-art.md).
-local FALLBACK = {
-  dim = {"square", {0, 0, 0}},
-  edge = {"square", {0.35, 0.38, 0.42}},
-  panel = {"square", {0.12, 0.13, 0.16}},
-  row = {"square", {0.16, 0.13, 0.08}},
-  row_focus = {"square", {0.78, 0.58, 0.22}},
-  tick = {"circle", {1, 0.86, 0.35}},
-  marker = {"arrow_r", {0.24, 0.9, 0.47}},
+-- The panel's colours: roles of [config.ui_palette] (docs/framework/ui-palette.md), so it follows the mode in force.
+local ROLE = {
+  window = "list_window", line = "list_title", title = "list_title", title_ink = "list_title_ink", section = "list_section",
+  row = "list_row", row_focus = "list_row_focus", ink = "list_ink", ink_off = "list_ink_off", help = "list_help",
+  on = "list_on", off = "list_off", focus = "list_focus", cursor = "mods_cursor",
 }
+-- The plain shape and tint of a picture role no mod declares (docs/framework/screen-art.md).
+local FALLBACK = {tick = {"circle", {1, 0.86, 0.35}}}
 local FALLBACK_ANY = {"square", {1, 1, 1}}
+-- The shade over the menu below.
+local SHADE = {0, 0, 0}
 
 local S = {
   names = nil,             -- the layer, node, command and key hashes, made in OnInit
-  head = nil,              -- the panel's header { focus, marked, count, layout }
+  head = nil,              -- the panel's header { focus, marked, count, layout, title }
   rows = {},               -- the rows { label, header, ticked, note, option }
   opts = {},               -- row -> its settings row (VRFW.option_rows.list) for an option row
   help = false,            -- the panel has option rows: the focused one's help shows under the rows
@@ -66,7 +67,9 @@ end
 -- The layout numbers the screen draws with ([config.list_panel] of VRFW's options.toml): a panel whose layout lacks
 -- one is not shown (a draw with it would stop half way and leave the screen without input).
 local LAYOUT_NUMBERS = {"centre_x", "centre_y", "pad", "row_w", "row_h", "row_gap", "text_dx", "text_scale",
-  "tick_dx", "tick_w", "tick_h", "marker_w", "marker_h", "marker_gap", "edge", "dim", "priority_dim", "priority_panel", "priority_row", "priority_part", "priority_text",
+  "tick_dx", "tick_w", "tick_h", "marker_w", "marker_h", "marker_gap", "edge", "dim", "side_x", "side_dim", "slant", "strip_w",
+  "focus_edge", "value_w", "arrow_w", "arrow_h", "header_h", "header_line", "header_line_alpha", "title_h", "title_pad", "title_cut",
+  "help_pad", "priority_dim", "priority_panel", "priority_plate", "priority_strip", "priority_row", "priority_part", "priority_text",
   "screen_w", "screen_h", "text_node_x", "header_dx", "note_dx", "note_w", "help_gap", "help_line_h", "help_lines",
   "help_scale", "locked_alpha", "restart_side", "restart_gap", "text_box_w", "text_box_margin", "char_w"}
 
@@ -144,17 +147,34 @@ local function PickableFrom(i, step)
   return nil
 end
 
--- The panel's box: its centre, its size and the rows' left edge and first row's middle.
+-- The height of row `i`: a group's title is lower than a row.
+local function RowHeight(i)
+  local L = S.head.layout
+  return S.rows[i].header == true and L.header_h or L.row_h
+end
+
+-- The panel's box: its left top corner and size, the rows' left edge, the middle of each row and of the help's first line.
 -- With option rows the help block (help_gap, then the help's lines help_line_h apart, plus the «applies» line when a
 -- row waits for a restart) sits under the rows; the box grows by as many lines as the longest help takes.
 local function Box()
-  local L, n = S.head.layout, #S.rows
-  local rows_h = n * L.row_h + (n - 1) * L.row_gap
-  local help_h = S.help and (L.help_gap + (S.help_rows + (S.restart and 1 or 0)) * L.help_line_h) or 0
+  local L = S.head.layout
+  local rows_h, middles = 0, {}
+  for i = 1, #S.rows do
+    local h = RowHeight(i)
+    rows_h = rows_h + (i > 1 and L.row_gap or 0)
+    middles[i] = rows_h + h / 2
+    rows_h = rows_h + h
+  end
+  local lines_h = S.help and (S.help_rows + (S.restart and 1 or 0)) * L.help_line_h or 0
+  local help_h = S.help and (L.help_gap + lines_h + 2 * L.help_pad) or 0
   local w, h = L.row_w + 2 * L.pad, rows_h + help_h + 2 * L.pad
-  local top = L.centre_y - (rows_h + help_h) / 2
-  return {w = w, h = h, left = L.centre_x - w / 2 + L.pad, first = top + L.row_h / 2,
-    help = top + rows_h + L.help_gap + L.help_line_h / 2}
+  local x, y = L.centre_x - w / 2, L.centre_y - h / 2
+  for i, middle in ipairs(middles) do
+    middles[i] = y + L.pad + middle
+  end
+  local help_top = y + L.pad + rows_h + L.help_gap
+  return {x = x, y = y, w = w, h = h, left = x + L.pad, rows = middles, help_top = help_top,
+    help_h = lines_h + 2 * L.help_pad, help = help_top + L.help_pad + L.help_line_h / 2}
 end
 
 -- Option row `i`'s value text and whether it can change now (a row whose enabled_if is not met, or whose parent is
@@ -237,7 +257,7 @@ local function DrawHelp(x, y)
       if run.space then
         rx = rx + space * size
       end
-      Base.line(run.text, rx, y + (k - 1) * L.help_line_h, L.help_scale)
+      Base.line(run.text, rx, y + (k - 1) * L.help_line_h, L.help_scale, ROLE.ink)
       rx = rx + run.w * size
     end
   end
@@ -256,51 +276,151 @@ local function RestartLine()
     .. VRFW.option_rows.screen_text(texts.value, S.lang) .. "[C]"
 end
 
+-- The width of `text` at the panel's text size, as the game measures it (counted from its characters until it can).
+-- Measured on the text pool's last line: call it before a drawing's lines.
+local function TextWidth(text)
+  local L = S.head.layout
+  return Base.width(text) or VRFW.text_fold.units(text) * L.char_w * L.text_scale
+end
+
+-- A box w x h with slanted ends (`slant` px of lean, the shape of the game's list rows), its left edge at x and its
+-- middle at y: a plain square between the plain atlas's cut end and the same end turned half round.
+local function Slanted(role, x, y, w, h, priority, alpha)
+  local lean = S.head.layout.slant
+  Base.shape("wedge", role, x + lean / 2, y, -lean, -h, priority, alpha)
+  if w > 2 * lean then
+    Base.shape("square", role, x + w / 2, y, w - 2 * lean, h, priority, alpha)
+  end
+  Base.shape("wedge", role, x + w - lean / 2, y, lean, h, priority, alpha)
+end
+
+-- The colour of the strip at a row's left: on / off for an option row (off = the first of its values), none for the
+-- others and for one that cannot change now.
+local function StripRole(i)
+  local r = S.opts[i]
+  if r == nil then
+    return nil
+  end
+  local v, live = VRFW.option_rows.value(r)
+  if v == nil or not live then
+    return nil
+  end
+  local _, position = VRFW.option_rows.text(r, v)
+  return (position or v) == 0 and ROLE.off or ROLE.on
+end
+
+-- The middle of the value column of the option rows, `left` being the rows' left edge.
+local function ValueMiddle(left)
+  local L = S.head.layout
+  return left + L.row_w - L.note_dx - L.value_w / 2
+end
+
+-- The title plate on the panel's top edge (a panel with a title), `width` = its text's.
+local function DrawTitle(box, width)
+  local L = S.head.layout
+  local w, y = width + 2 * L.title_pad, box.y - L.title_h / 2
+  Base.shape("square", ROLE.title, box.x + w / 2, y, w, L.title_h, L.priority_plate)
+  Base.shape("wedge", ROLE.title, box.x + w + L.title_cut / 2, y, L.title_cut, L.title_h, L.priority_plate)
+  Base.line(S.head.title, box.x + L.title_pad, y, 1, ROLE.title_ink)
+end
+
+-- Option row `i`'s value (`value` = its text, width and whether it can change), between its two arrows.
+local function DrawValue(i, y, value, left)
+  local L = S.head.layout
+  local middle = ValueMiddle(left)
+  local ink = StripRole(i) == ROLE.on and ROLE.ink or ROLE.ink_off
+  Base.line(value.text, middle - value.width / 2, y, 1, ink)
+  if value.live then
+    local arrow = i == S.sel and ROLE.cursor or ROLE.ink_off
+    Base.shape("arrow_l", arrow, middle - L.value_w / 2, y, L.arrow_w, L.arrow_h, L.priority_part)
+    Base.shape("arrow_r", arrow, middle + L.value_w / 2, y, L.arrow_w, L.arrow_h, L.priority_part)
+  end
+  local r = S.opts[i]
+  if S.mark ~= nil and VRFW.option_rows.pending(r, (VRFW.option_rows.value(r))) then
+    Base.plate("restart", middle - (L.value_w + L.arrow_w + L.restart_side) / 2 - L.restart_gap, y, L.restart_side,
+      L.restart_side, L.priority_part)
+  end
+end
+
+-- Row `i`, no group's title: its plate, strip, tick, focus frame, text and note or value; keeps its pointer box.
+local function DrawRow(i, y, value, left)
+  local L, row = S.head.layout, S.rows[i]
+  local focused = i == S.sel
+  if focused then
+    local e = L.focus_edge
+    Slanted(ROLE.focus, left - e, y, L.row_w + 2 * e, L.row_h + 2 * e, L.priority_plate)
+    Base.shape("arrow_r", ROLE.cursor, left - L.marker_gap - L.marker_w / 2, y, L.marker_w, L.marker_h, L.priority_part)
+  end
+  local strip = StripRole(i)
+  if strip ~= nil then
+    Slanted(strip, left, y, 2 * L.slant, L.row_h, L.priority_strip)
+  end
+  local cut = strip ~= nil and L.strip_w or 0
+  Slanted(focused and ROLE.row_focus or ROLE.row, left + cut, y, L.row_w - cut, L.row_h, L.priority_row,
+    (value == nil or value.live) and 1 or L.locked_alpha)
+  if i == S.head.marked or row.ticked == true then
+    Base.plate("tick", left + L.tick_dx, y, L.tick_w, L.tick_h, L.priority_part)
+  end
+  Base.line(tostring(row.label or ""), left + L.text_dx, y, 1, ROLE.ink)
+  if value ~= nil then
+    DrawValue(i, y, value, left)
+  elseif type(row.note) == "string" and row.note ~= "" then
+    Base.line(row.note, left + L.row_w - L.note_dx - L.note_w, y, 1, ROLE.ink)
+  end
+  S.zones[i] = {x = left + L.row_w / 2, y = y, hw = L.row_w / 2, hh = L.row_h / 2}
+end
+
+-- A group's title and the thin line from it to the rows' right edge.
+local function DrawHeader(i, y, width, left)
+  local L = S.head.layout
+  Base.line(tostring(S.rows[i].label or ""), left + L.header_dx, y, 1, ROLE.section)
+  local x, right = left + L.header_dx + width + L.header_dx, left + L.row_w
+  if x < right then
+    Base.shape("square", ROLE.section, (x + right) / 2, y, right - x, L.header_line, L.priority_plate, L.header_line_alpha)
+  end
+end
+
 local function DrawNow()
   local L = S.head.layout
+  -- every width is measured before this drawing's lines take the text pool
   if S.help then
-    HelpRows()            -- measured before this drawing's lines take the text pool
+    HelpRows()
+  end
+  local title = type(S.head.title) == "string" and S.head.title or ""
+  local title_w = title ~= "" and TextWidth(title) or 0
+  local header_w, values = {}, {}
+  for i, row in ipairs(S.rows) do
+    if row.header == true then
+      header_w[i] = TextWidth(tostring(row.label or ""))
+    elseif S.opts[i] ~= nil then
+      local text, live = OptionValue(i)
+      values[i] = {text = text, live = live, width = text ~= "" and TextWidth(text) or 0}
+    end
   end
   Base.begin()
   S.zones = {}
   local box = Box()
-  Base.plate("dim", L.screen_w / 2, L.screen_h / 2, L.screen_w, L.screen_h, L.priority_dim, L.dim)
-  Base.plate("edge", L.centre_x, L.centre_y, box.w + 2 * L.edge, box.h + 2 * L.edge, L.priority_panel)
-  Base.plate("panel", L.centre_x, L.centre_y, box.w, box.h, L.priority_panel)
+  local cover_w, cover_h = VRFW.screen_space.cover()
+  Base.shape("square", SHADE, L.screen_w / 2, L.screen_h / 2, cover_w, cover_h, L.priority_dim, L.dim)
+  if L.side_dim > 0 then
+    local right = (L.screen_w + cover_w) / 2
+    Base.shape("square", SHADE, (L.side_x + right) / 2, L.screen_h / 2, right - L.side_x, cover_h, L.priority_dim, L.side_dim)
+  end
+  Base.shape("square", ROLE.window, box.x + box.w / 2, box.y + box.h / 2, box.w, box.h, L.priority_panel)
+  Base.shape("square", ROLE.line, box.x + box.w / 2, box.y + L.edge / 2, box.w, L.edge, L.priority_plate)
+  if title ~= "" then
+    DrawTitle(box, title_w)
+  end
   for i, row in ipairs(S.rows) do
-    local y = box.first + (i - 1) * (L.row_h + L.row_gap)
-    local note, live = row.note, true
-    if S.opts[i] ~= nil then
-      note, live = OptionValue(i)
-    end
     if row.header == true then
-      Base.line(tostring(row.label or ""), box.left + L.header_dx, y)
+      DrawHeader(i, box.rows[i], header_w[i], box.left)
     else
-      Base.plate(i == S.sel and "row_focus" or "row", box.left + L.row_w / 2, y, L.row_w, L.row_h, L.priority_row,
-        live and 1 or L.locked_alpha)
-    end
-    if row.header ~= true and (i == S.head.marked or row.ticked == true) then
-      Base.plate("tick", box.left + L.tick_dx, y, L.tick_w, L.tick_h, L.priority_part)
-    end
-    if i == S.sel then
-      Base.plate("marker", box.left - L.marker_gap - L.marker_w / 2, y, L.marker_w, L.marker_h, L.priority_part)
-    end
-    if row.header ~= true then
-      Base.line(tostring(row.label or ""), box.left + L.text_dx, y)
-    end
-    local note_x = box.left + L.row_w - L.note_dx - L.note_w
-    if row.header ~= true and type(note) == "string" and note ~= "" then
-      Base.line(note, note_x, y)
-    end
-    local r = S.opts[i]
-    if S.mark ~= nil and r ~= nil and VRFW.option_rows.pending(r, (VRFW.option_rows.value(r))) then
-      Base.plate("restart", note_x - L.restart_gap - L.restart_side / 2, y, L.restart_side, L.restart_side, L.priority_part)
-    end
-    if row.header ~= true then
-      S.zones[i] = {x = box.left + L.row_w / 2, y = y, hw = L.row_w / 2, hh = L.row_h / 2}
+      DrawRow(i, box.rows[i], values[i], box.left)
     end
   end
   if S.help then
+    Base.shape("square", ROLE.help, box.left + L.row_w / 2, box.help_top + box.help_h / 2, L.row_w, box.help_h,
+      L.priority_plate)
     DrawHelp(box.left + L.header_dx, box.help)
   end
   local restart = S.help and RestartLine() or nil
@@ -357,15 +477,16 @@ local function Change(i, dir)
     Draw()
   end
   if VRFW.option_rows.confirm(r) ~= nil then
-    S.task = coroutine.create(Commit)
+    Base.start_task(Commit)
   else
     Commit()
   end
 end
 
-local function Decide()
+-- Accept on the focused row: an option row steps its value (`dir` -1 = back, a click on its left arrow).
+local function Decide(dir)
   if S.opts[S.sel] ~= nil then
-    Change(S.sel, 1)
+    Change(S.sel, dir or 1)
     return
   end
   Sound(S.names.sound_pick)
@@ -395,10 +516,18 @@ local function CloseLost()
   VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(VRFW.host.config("VRFW", "list_panel.menu", "string")))
 end
 
+-- The step a click on the focused option row asks: back on the left half of its value column, else forward.
+local function ClickStep()
+  local L = S.head.layout
+  local middle = ValueMiddle(L.centre_x - L.row_w / 2)
+  local x = Ptr.x
+  return x ~= nil and x < middle and x >= middle - (L.value_w + L.arrow_w) / 2 and -1 or 1
+end
+
 -- One frame of the pointer: hovering a row focuses it, a click picks it.
 local function PollPointer()
   local ev = Kit.poll_pointer(S.zones)
-  if not S.ready or S.task ~= nil then
+  if not S.ready or Base.busy() then
     return
   end
   if type(ev.hover) == "number" then
@@ -407,7 +536,7 @@ local function PollPointer()
   if type(ev.click) == "number" and Pickable(ev.click) then
     Kit.key_reported("ENTER")
     Select(ev.click)
-    Decide()
+    Decide(ClickStep())
   elseif type(ev.wheel) == "number" then
     local step = ev.wheel < 0 and -1 or 1
     Select(PickableFrom(S.sel + step, step) or S.sel)
@@ -424,7 +553,7 @@ end
 
 function OnInit()
   Log = VRFW.logger.new("list_panel")
-  S.ready, S.closing, S.zones, S.task = false, nil, {}, nil
+  S.ready, S.closing, S.zones = false, nil, {}
   if not Load() then
     Log("open: no panel set: closing")
     S.names, S.lost = nil, true
@@ -501,7 +630,7 @@ end
 
 -- Accept on the focused row (a pointer click is handled by PollPointer).
 local function Accept()
-  if not S.ready or S.task ~= nil then
+  if not S.ready or Base.busy() then
     return
   end
   Kit.key_reported("ENTER")
@@ -524,7 +653,7 @@ end
 
 function OnFunction(a1, a2)
   local N = S.names
-  if N == nil or not S.ready or S.task ~= nil then
+  if N == nil or not S.ready or Base.busy() then
     return 1
   end
   local id = (a1 == N.up or a1 == N.down or a1 == N.left or a1 == N.right) and a1 or a2
@@ -541,22 +670,10 @@ function OnFunction(a1, a2)
 end
 
 function OnBack()
-  if S.ready and S.task == nil then
+  if S.ready and not Base.busy() then
     Back()
   end
   return 1
-end
-
--- One frame of a change waiting for its confirm question (the window's own coroutine steps).
-local function TaskStep()
-  local ok, why = coroutine.resume(S.task)
-  if not ok then
-    Log("option change failed:", tostring(why))
-  end
-  if not ok or coroutine.status(S.task) == "dead" then
-    S.task = nil
-    Ptr.reset()              -- a button still held from the window is no click
-  end
 end
 
 function Step()
@@ -571,8 +688,8 @@ function Step()
   if not S.ready then
     return
   end
-  if S.task ~= nil then
-    TaskStep()
+  if Base.busy() then
+    Base.step_task(Log, Ptr)
     return
   end
   PollPointer()

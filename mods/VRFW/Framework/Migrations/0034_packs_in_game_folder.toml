@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The packs VRFW writes for the game are in the game folder, `data\packs_vrfw` (docs/framework/cache.md). The packs of the
+# mods' files that stayed in the cache are removed once, without a backup: the ones still needed are written again in their
+# new place. The generated files' packs are not removed: the start moves them (`output_packs::bring_all`).
+number = 34
+id = "VRFW.packs_in_game_folder"
+description = "The packs of the mods' files leave the cache: the ones still needed are written in the game folder"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/game_packs"
+cache = true

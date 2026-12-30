@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bruno_Tanner"
 tags = ["speedster", "acrobat"]
-
-[edit.model]
-colours = { hair = "#C1CACF", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#C1CACF", face = "#BA8D6C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 252, control = 267, technique = 263, pressure = 180, physical = 162, intelligence = 240, agility = 163, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 20,
-  "VR.Technique.Dragster" = 30,
-  "VR.Technique.Air_Ride" = 40,
-  "VR.Technique.Low_Scythe_Slice" = 51,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 20
+"VR.Technique.Dragster" = 30
+"VR.Technique.Air_Ride" = 40
+"VR.Technique.Low_Scythe_Slice" = 51
 
-[edit.passive]
-name = {
-  en = "Swift Relay",
-  es = "Relevo veloz",
-  fr = "Relais rapide",
-  de = "Schneller Wechsel",
-  it = "Staffetta veloce",
-  pt = "Revezamento veloz",
-  ja = "素早い中継",
-  zh_hans = "快速接力",
-  zh_hant = "快速接力",
-}
+[passive]
+name = "Swift_Relay"
 effects = { move_speed = "+3%", on = { event = "VR.Event.Sprint", by = "speedster" }, stack = { max = 3, seconds = 20 } }

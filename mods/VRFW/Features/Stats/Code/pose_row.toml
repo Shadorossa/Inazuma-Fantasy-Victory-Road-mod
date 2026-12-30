@@ -1,11 +1,12 @@
 type = "VRFW.Game.Code"
 
-# (key crc) -> { key, source, pose, models, title, decide, owned, new, label, hint, layout, camera }
-[[VRFW.Command]]
-name = "CMND_VRFW_POSE_ROW"
-handler = "PoseRow.Get"
+[commands]
+prefix = "CMND_VRFW_POSE_"
+handlers = "PoseRow"
+list = [
+  # (key crc) -> { key, source, pose, models, title, decide, owned, new, label, hint, layout, camera }
+  { name = "ROW", handler = "Get" },
 
-# (language code, card…) -> { { name, position } … }
-[[VRFW.Command]]
-name = "CMND_VRFW_POSE_ROW_CARDS"
-handler = "PoseRow.Cards"
+  # (language code, card…) -> { { name, position } … }
+  { name = "ROW_CARDS", handler = "Cards" },
+]

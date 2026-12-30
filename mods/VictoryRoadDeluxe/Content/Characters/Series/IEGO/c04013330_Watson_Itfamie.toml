@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Watson_Itfamie"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#554A78", face = "#F7E5CB", iris = "#C4565C", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#554A78", face = "#F7E5CB", iris = "#C4565C", skin = "#F6E5CB", zones = { hair = "c04013330_hair.png" } }
 stats = { kick = 286, control = 239, technique = 246, pressure = 194, physical = 182, intelligence = 194, agility = 181, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 1,
-  "VR.Technique.Thiefs_Eye" = 9,
-  "VR.Technique.Headbanger" = 28,
-  "VR.Technique.Grand_Slam" = 29,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 1
+"VR.Technique.Thiefs_Eye" = 9
+"VR.Technique.Headbanger" = 28
+"VR.Technique.Grand_Slam" = 29
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rihanna_Lin"
 tags = ["mystic", "acrobat"]
-
-[edit.model]
-colours = { hair = "#A7C35F", face = "#FEC888", iris = "#AE8744", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#A7C35F", face = "#FEC888", iris = "#AE8744", skin = "#FFC988", zones = { hair = "c04012730_hair.png" } }
 stats = { kick = 228, control = 223, technique = 296, pressure = 180, physical = 134, intelligence = 192, agility = 203, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystic_Mist" = 20,
-  "VR.Technique.Fugue_Wave" = 53,
-  "VR.Technique.Mushroom_Hop" = 57,
-  "VR.Technique.Athenas_Anthem" = 58,
-}
+[techniques]
+"VR.Technique.Mystic_Mist" = 20
+"VR.Technique.Fugue_Wave" = 53
+"VR.Technique.Mushroom_Hop" = 57
+"VR.Technique.Athenas_Anthem" = 58
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

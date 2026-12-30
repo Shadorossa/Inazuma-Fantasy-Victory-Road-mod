@@ -38,4 +38,10 @@ if VRFW.menu_scene_place == nil then
     save.set(P.KEY .. sc.key, string.format("%.0f,%.2f,%.2f,%.2f,%.1f,%.0f", map, x, y, z, rot or 0, stamp(sc)), true)
     return true
   end
+
+  --- Internal: Forgets the kept place of scene `key`: the next entry starts at the scene's declared one.
+  function P.forget(key)
+    local save = VRFW.save.open(VRFW.save.FRAMEWORK)
+    if save then save.set(P.KEY .. key, "", true) end
+  end
 end

@@ -59,7 +59,7 @@ local function build()
         d.CHARACTER_CARDS[c.character] = cards
         for _, card in ipairs(cards) do d.CHARACTER_OF[card] = c.character end
       end
-      append(d.TROPHIES, e.trophies, function(t) return { t.trophy, t.tier } end)
+      append(d.TROPHIES, e.trophies, function(t) return { VRFW.ids.parse(t.trophy, { hash_names = true }), t.tier } end)
       append(d.OBTAINED, e.items_obtained, function(i) return i.catalog end)
     end
   end

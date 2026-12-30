@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dennis_Tistry"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#DAF2DF", face = "#FFC988", iris = "", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#DAF2DF", face = "#FFC988", zones = { hair = "c04013600_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 158, control = 255, technique = 232, pressure = 208, physical = 200, intelligence = 231, agility = 140, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 11,
-  "VR.Technique.Grand_Slam" = 19,
-  "VR.Technique.Kangaroo_Kick" = 20,
-  "VR.Technique.Black_Tide_Ride" = 53,
-}
+[techniques]
+"VR.Technique.Headbanger" = 11
+"VR.Technique.Grand_Slam" = 19
+"VR.Technique.Kangaroo_Kick" = 20
+"VR.Technique.Black_Tide_Ride" = 53
 
-[edit.passive]
-name = {
-  en = "Final Third",
-  es = "Último tercio",
-  fr = "Dernier tiers",
-  de = "Letztes Drittel",
-  it = "Ultimo terzo",
-  pt = "Último terço",
-  ja = "最後の三分の一",
-  zh_hans = "最后三分之一",
-  zh_hant = "最後三分之一",
-}
+[passive]
+name = "Final_Third"
 effects = { shot_power = "+6%", if = { third = "last" } }

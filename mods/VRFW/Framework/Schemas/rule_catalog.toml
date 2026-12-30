@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Rule.Catalog type, schema 1 (Match/Rules/Catalogs): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule.Catalog"
 version = 1
 label = {
@@ -157,16 +156,30 @@ type = "name"
 required = true
 
 [add.entry.GameValue]
+label = {
+  en = "Game value",
+  es = "Valor del juego",
+}
 entry_table = "game_value"
-doc = "a value of the game a rule may change by its name"
+doc = {
+  en = "a value of the game a rule may change by its name",
+  es = "un valor del juego que una regla puede cambiar por su nombre",
+}
 name = { type = "name", required = true }
 class = { type = "string", required = true, doc = "the game class that holds it" }
 member = { type = "string", required = true }
 summary = { type = "string", required = true }
 
 [add.entry.Span]
+label = {
+  en = "Span",
+  es = "Tramo del partido",
+}
 entry_table = "span"
-doc = "a stretch of a match a rule may hold `during`"
+doc = {
+  en = "a stretch of a match a rule may hold `during`",
+  es = "una parte del partido durante la que puede valer una regla",
+}
 name = { type = "name", required = true }
 start = { type = "string", required = true, doc = "the trigger that starts it" }
 end = { type = "strings", required = true, doc = "the triggers that end it" }
@@ -174,9 +187,16 @@ join = { type = "string", doc = "the trigger of a player who comes in while it l
 summary = { type = "string", required = true }
 
 [add.entry.PadRead]
+label = {
+  en = "Pad read",
+  es = "Lectura del mando",
+}
 entry_table = "pad_read"
 single = true
-doc = "the commands of the pad each reading looks at"
+doc = {
+  en = "the commands of the pad each reading looks at",
+  es = "los botones del mando que mira cada lectura",
+}
 shooting = { type = "strings" }
 shooting_with_ball = { type = "strings" }
 shooting_ball_in_flight = { type = "strings" }

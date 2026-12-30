@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Phoenix_Southers"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#ECC45C", face = "#E4A363", iris = "#7EBA7E", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#ECC45C", face = "#E4A363", iris = "#7EBA7E", zones = { hair = "c04012770_hair.png" } }
 stats = { kick = 254, control = 248, technique = 235, pressure = 185, physical = 194, intelligence = 193, agility = 171, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 10,
-  "VR.Technique.Pyrokinetic" = 24,
-  "VR.Technique.Triangle_Zz" = 38,
-  "VR.Technique.Fire_Tornado_DD" = 56,
-}
+[techniques]
+"VR.Technique.Headbanger" = 10
+"VR.Technique.Pyrokinetic" = 24
+"VR.Technique.Triangle_Zz" = 38
+"VR.Technique.Fire_Tornado_DD" = 56
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

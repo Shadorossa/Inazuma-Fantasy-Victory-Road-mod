@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Feriando_Hidery"
 tags = ["brain", "acrobat"]
-
-[edit.model]
 colours = { hair = "#7F6A79", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 277, control = 232, technique = 252, pressure = 196, physical = 216, intelligence = 220, agility = 196, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 1,
-  "VR.Technique.Gusher_Crusher" = 33,
-  "VR.Technique.Ball_Lightning" = 38,
-  "VR.Technique.Pyroclastic" = 46,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 1
+"VR.Technique.Gusher_Crusher" = 33
+"VR.Technique.Ball_Lightning" = 38
+"VR.Technique.Pyroclastic" = 46
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

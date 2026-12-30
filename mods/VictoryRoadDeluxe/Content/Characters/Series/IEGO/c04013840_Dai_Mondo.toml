@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dai_Mondo"
 tags = ["mystic", "wall"]
-
-[edit.model]
-colours = { hair = "#9FACBC", face = "#DAC6A8", iris = "#6E7F92", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#9FACBC", face = "#DAC6A8", iris = "#6E7F92" }
 growth_pattern = "specialist"
 stats = { kick = 159, control = 207, technique = 194, pressure = 225, physical = 221, intelligence = 273, agility = 190, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 25,
-  "VR.Technique.Whirlwind_Force" = 26,
-  "VR.Technique.Spider_Web" = 33,
-  "VR.Technique.Am_Bush" = 39,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 25
+"VR.Technique.Whirlwind_Force" = 26
+"VR.Technique.Spider_Web" = 33
+"VR.Technique.Am_Bush" = 39
 
-[edit.passive]
-name = {
-  en = "Witching Hour",
-  es = "Hora bruja",
-  fr = "Heure des sorcières",
-  de = "Geisterstunde",
-  it = "Ora delle streghe",
-  pt = "Hora das bruxas",
-  ja = "魔女の刻",
-  zh_hans = "魔女时刻",
-  zh_hant = "魔女時刻",
-}
+[passive]
+name = "Witching_Hour"
 effects = { tension_cost = "-8%", if = { third = "last" }, to = "mystic" }

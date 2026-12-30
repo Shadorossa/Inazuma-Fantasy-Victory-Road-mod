@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lorne_Mower"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#B39E9B", face = "#FFB45A", iris = "", skin = "#FFB45A" }
-
-[edit.param]
+colours = { hair = "#B39E9B", face = "#FFB45A", zones = { hair = "c01001520_hair.png" } }
 stats = { kick = 138, control = 165, technique = 127, pressure = 281, physical = 252, intelligence = 204, agility = 282, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wood_Chopper" = 1,
-  "VR.Technique.Mistral" = 1,
-  "VR.Technique.Toughness_Block" = 30,
-  "VR.Technique.Table_Turner" = 33,
-}
+[techniques]
+"VR.Technique.Wood_Chopper" = 1
+"VR.Technique.Mistral" = 1
+"VR.Technique.Toughness_Block" = 30
+"VR.Technique.Table_Turner" = 33
 
-[edit.passive]
+[passive]
 name = {
   en = "Second Reaping",
   es = "Segunda siega",

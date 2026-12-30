@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "chaos_angels"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Demonic_Gate"
 stadium_image = "ev_chronicle_img/ev_ch_s60g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Demonic_Gate", image = "ev_chronicle_img/ev_ch_s60g001_0101.g4tx", image_name = "ev_ch_s60g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_03",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Demonic_Gate",
+      image = "ev_chronicle_img/ev_ch_s60g001_0101.g4tx",
+      image_name = "ev_ch_s60g001_0101",
+    },
+  },
+]
 same_as = ["tm_cro_legend_IE3_03"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "legend_ie2_08_kit"
+kit = "VR.Kit.Chaos_Away"
 emblem = "VR.Crest.Chaos_Angels"
-tactics = ["VR.Technique.Dark_Thunder", "VR.Technique.Flame_Fortress", "VR.Technique.Absolute_Barrier"]
-skills = []
+tactics = [
+  "VR.Technique.Dark_Thunder",
+  "VR.Technique.Flame_Fortress",
+  "VR.Technique.Absolute_Barrier",
+]
 stadium = "VR.Stadium.Demonic_Gate"
 captain = "VR.Character.Destra@IE3"
 members = [

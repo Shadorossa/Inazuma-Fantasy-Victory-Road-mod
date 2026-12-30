@@ -1,0 +1,97 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.DailyBoard type (docs/framework/daily-board.md): the daily missions with their prize and
+# the shop of the day.
+
+[[add]]
+id = "VRFW.DailyBoard"
+version = 1
+label = {
+  en = "Daily board",
+  es = "Diario",
+}
+doc = {
+  en = "What a mod offers each day (00:00 UTC, the same for everyone): missions whose points give a prize, and a shop of a few items. Drawn from the declared lists; the progress and the purchases are kept per save slot.",
+  es = "Lo que ofrece un mod cada día: misiones que dan puntos y un premio, y una tienda de unos pocos objetos.",
+}
+
+[add.entry.DailyBoard]
+label = {
+  en = "Daily board",
+  es = "Diario",
+}
+doc = "one board: its title, the points and the prize of a day, how many missions of each tier a day has, and its shop"
+title = { type = "text", required = true, doc = "its name: the title of the screen" }
+goal = { type = "int", required = true, min = 1, doc = "the points of a day that give the prize" }
+prize = { type = "string", required = true, ref = "item", doc = "the item the goal gives, once a day" }
+prize_count = { type = "int", min = 1, default = 1, doc = "how many" }
+tiers = { type = "records", required = true, doc = "the missions of a day, in screen order", fields = { tier = { type = "string", required = true, doc = "a `tier` of the missions" }, count = { type = "int", required = true, min = 1, doc = "how many missions of that tier a day has" } } }
+currency = { type = "string", required = true, ref = "item", doc = "the item the shop of the day charges" }
+discount = { type = "int", min = 0, max = 99, default = 0, doc = "the percent the shop takes off every price of its slots; the screen shows the full price crossed out beside what it costs" }
+offers = { type = "int", required = true, min = 1, max = 4, doc = "how many items the shop has: the first slots, by `order`, with an item the player can buy" }
+owned_players = { type = "int", min = 1, default = 1, doc = "a mission with `player` asks for one of its `among` the club has at least this many players of; with none, for the first drawn" }
+salt = { type = "string", required = true, doc = "the name of the draw: two boards with other salts draw other days" }
+draw_version = { type = "int", min = 1, default = 1, doc = "raised when the lists change so much that every day must be drawn anew" }
+
+[add.entry.DailyBoard.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); the saved days are kept under it, never rename a published one"
+
+[add.entry.DailyMission]
+label = {
+  en = "Daily mission",
+  es = "Misión diaria",
+}
+entry_table = "mission"
+doc = {
+  en = "one mission a day can have: what counts (the trigger and the filters of an achievement, docs/framework/achievements.md), how many times and its points",
+  es = "una misión que puede tocar un día: qué hay que hacer, cuántas veces y sus puntos",
+}
+board = { type = "string", required = true, doc = "the board it is of: its id, or <mod>.<id> of another mod's" }
+tier = { type = "string", required = true, doc = "its tier (the board's `tiers`)" }
+group = { type = "string", doc = "missions of one group never come on the same day (win a match, win two matches); default its id" }
+points = { type = "int", required = true, min = 1, doc = "what completing it gives" }
+text = { type = "text", required = true, doc = "what to do; {1} is the count, {2} the name of the players the day drew (`player`)" }
+on = { type = "string", required = true, doc = "the counted trigger: an event key (VR.Event.Goal, VR.Event.Match_Result …) or a hook bus key" }
+side = { type = "string", doc = "user (default for triggers with an actor), rival or any: whose actor counts" }
+count = { type = "int", doc = "how many times the trigger must count (default 1)" }
+sum = { type = "int", doc = "sums the event's `count` up to this total instead of counting events; replaces `count`" }
+outcome = { type = "string", doc = "match results only: win, draw or loss" }
+goal_difference = { type = "int", doc = "match results only: the player's team won by at least this many goals" }
+conceded_at_most = { type = "int", doc = "match results only: the player's team conceded at most this many goals" }
+player = { type = "string", values = ["element", "position", "team"], doc = "only what the players of one element, position or team do counts: the day draws which, from `among`; needs an event with an actor" }
+among = { type = "strings", doc = "what `player` draws from: wind, forest, fire, mountain, void; GK, DF, MF, FW; belong teams (VR.BelongTeam.<Name>)" }
+arg = { type = "string", doc = "only events with this argument count (the event's `arg`)" }
+item = { type = "string", ref = "item", doc = "only events of this item count" }
+final_seconds = { type = "int", doc = "only events in the last this many game seconds of the match's last regular half, or in its added time, count" }
+option = { type = "string", doc = "a mod option row (<owner>.<id>) that must hold `option_value` when the trigger counts" }
+option_value = { type = "int", doc = "the value `option` must hold" }
+option_at_least = { type = "int", doc = "instead of option_value: `option` must hold at least this value" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the mission is left out" }
+
+[add.entry.DailyMission.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); a day's progress is kept under it"
+
+[add.entry.DailySlot]
+label = {
+  en = "Daily shop slot",
+  es = "Hueco de la tienda del día",
+}
+entry_table = "slot"
+doc = {
+  en = "one place of the shop of the day: the items it draws from",
+  es = "un hueco de la tienda del día: los objetos que pueden tocar",
+}
+board = { type = "string", required = true, doc = "the board it is of: its id, or <mod>.<id> of another mod's" }
+order = { type = "int", required = true, doc = "its place, smaller first; a slot with nothing to sell leaves its place to the next one" }
+name = { type = "text", required = true, doc = "what kind of item it sells, shown over the item" }
+text = { type = "text", required = true, doc = "shown for an item the game has no description of" }
+stock = { type = "records", required = true, doc = "the items the slot draws from, by price", fields = { items = { type = "strings", required = true, ref = "item", doc = "the items (names)" }, price = { type = "int", required = true, min = 1, doc = "what each costs" } } }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the slot is left out" }
+
+[add.entry.DailySlot.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); a day's purchase is kept under it"

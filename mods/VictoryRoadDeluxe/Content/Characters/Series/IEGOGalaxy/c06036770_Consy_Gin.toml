@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Consy_Gin"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036770_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 248, control = 235, technique = 259, pressure = 176, physical = 176, intelligence = 204, agility = 242, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 1,
-  "VR.Technique.Heel_Drop" = 20,
-  "VR.Technique.Look_UFO" = 37,
-  "VR.Technique.Decoy_Deploy" = 53,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 1
+"VR.Technique.Heel_Drop" = 20
+"VR.Technique.Look_UFO" = 37
+"VR.Technique.Decoy_Deploy" = 53
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

@@ -221,6 +221,10 @@ local function Quad(k, spr, x, y, w, h, col, prio, atlas)
   local layer = L[k]
   local i = Take(layer)
   if i >= N[k] then
+    if not S.logged["full_" .. k] then
+      S.logged["full_" .. k] = true
+      Log("bracket menu: the pool " .. k .. " is full (" .. N[k] .. " instances): the pieces past it are not drawn")
+    end
     return nil
   end
   if k == "line" or k == "box" then
@@ -1077,6 +1081,7 @@ local function Draw()
     return false
   end
   Lift()
+  VRFW.team.plays_sets(v.team_sets)
   S.view = v
   Begin()
   local tree = v.kind == "tree" and type(v.leaves) == "table" and type(v.matches) == "table"

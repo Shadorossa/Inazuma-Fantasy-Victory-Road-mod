@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silica_Gel"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#6D9CA2", face = "#F0D0B1", iris = "#A475A1", skin = "#EFD0B1" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 159, control = 171, technique = 192, pressure = 211, physical = 248, intelligence = 225, agility = 251, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 2,
-  "VR.Technique.Land_Of_Ice" = 30,
-  "VR.Technique.Dawnrise" = 38,
-  "VR.Technique.Logicstical_Sync" = 43,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 2
+"VR.Technique.Land_Of_Ice" = 30
+"VR.Technique.Dawnrise" = 38
+"VR.Technique.Logicstical_Sync" = 43
 
-[edit.passive]
-name = {
-  en = "Wind Rampart",
-  es = "Muralla del viento",
-  fr = "Muraille du vent",
-  de = "Windwall",
-  it = "Muraglia del vento",
-  pt = "Muralha do vento",
-  ja = "風の城壁",
-  zh_hans = "风之城墙",
-  zh_hant = "風之城牆",
-}
+[passive]
+name = "Wind_Rampart"
 effects = { block_power = "+4%", per = "wind" }

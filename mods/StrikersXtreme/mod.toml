@@ -1,8 +1,8 @@
 # StrikersXtreme (formerly InazumaStrikers): shot camera, shot auras, Goal Smash and the Strikers 2013 banners; data only.
 id = "StrikersXtreme"
 name = "Strikers Xtreme"
-version = "0.5.0"
-vrfw = "0.4.6"
+version = "0.6.0"
+vrfw = "0.6.0"
 format = 1
 description = {
   en = "Strikers ported to Victory Road. Strikers titles by @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
@@ -23,7 +23,7 @@ prefix = "StrikersXtreme"
 tags = ["Visual"]
 updated = "2026-11-16"
 # the mod under its old id is the same mod: never both at once (migration 0001 moves the old id's data).
-conflicts = ["InazumaStrikers"]
+conflicts = ["InazumaStrikers", "StrikersShots", "StrikersTitles"]
 
 # «Opciones de mods» offers these banner languages (docs/framework/content-languages.md): es has the Strikers list and hand-made banners, ja and en have hand-made banners, it has the Italian banners of toniorz01 (the Spanish ones of zlimy__ are es); en, it, fr and de also have the PAL Inazuma Eleven Strikers banners drawn from the disc's font. The voices are the three dubs of the PAL disc's technique shouts (Characters/voice_languages.toml).
 [content.languages]
@@ -33,9 +33,14 @@ voices = ["en-gb", "it", "es"]
 [dependencies]
 VRFW = ">=0.4.0"
 
-# Content/Techniques/Hissatsu/IEAres/celestial_saw_cuts_Celestial_Saw2.toml (`if_mod = "InazumaFantasy"`) edits a move of Inazuma
-# Fantasy: it loads after that mod when both are enabled.
+# Its files with `if_mod = "InazumaFantasy"` (Content/Techniques/Hissatsu/IEOrion/god_strike_God_Strike) give moves of
+# Inazuma Fantasy their shot flight: it loads after that mod when both are enabled.
 [dependencies.InazumaFantasy]
+optional = true
+
+# Its files with `if_mod = "YokaiEleven"` (Content/Techniques/Hissatsu/IEGOGalaxy/byakko_fang_Byakko_Fang) give a move of
+# Yo-kai Eleven its shot flight: it loads after that mod when both are enabled.
+[dependencies.YokaiEleven]
 optional = true
 
 # Its files with `if_mod = "VictoryRoadDeluxe"` (Content/Techniques/Hissatsu/IESD/<move>/Telops, Content/Techniques/Hissatsu/IE/fire_tornado_x_Fire_Tornado_X.toml)

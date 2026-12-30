@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Foggara_Kanart"
 tags = ["striker", "cannon"]
-
-[edit.model]
 colours = { hair = "#94B1AB", face = "#C77454", iris = "#5C5064", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 257, control = 239, technique = 227, pressure = 223, physical = 207, intelligence = 227, agility = 201, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Driving_Header" = 1,
-  "VR.Technique.Dragons_Tail" = 23,
-  "VR.Technique.Gigaton_Head" = 35,
-  "VR.Technique.Disaster_Strike" = 54,
-}
+[techniques]
+"VR.Technique.Driving_Header" = 1
+"VR.Technique.Dragons_Tail" = 23
+"VR.Technique.Gigaton_Head" = 35
+"VR.Technique.Disaster_Strike" = 54
 
-[edit.passive]
-name = {
-  en = "Against All Odds",
-  es = "Contra viento y marea",
-  fr = "Contre vents et marées",
-  de = "Allen Widrigkeiten zum Trotz",
-  it = "Contro vento e marea",
-  pt = "Contra ventos e marés",
-  ja = "逆境に抗え",
-  zh_hans = "逆风破浪",
-  zh_hant = "逆風破浪",
-}
+[passive]
+name = "Against_All_Odds"
 effects = { agility = "+2%", if = { score = "losing" }, to = "team" }

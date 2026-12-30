@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dotmar_Tricks"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#DE3032", face = "#E1A632", iris = "", skin = "#E7E7E7" }
-
-[edit.param]
+colours = { hair = "#DE3032", face = "#E1A632", skin = "#E7E7E7" }
 growth_pattern = "specialist"
 stats = { kick = 244, control = 262, technique = 232, pressure = 204, physical = 213, intelligence = 224, agility = 165, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Accelerator_Gears" = 1,
-  "VR.Technique.Rapid_Fire" = 17,
-  "VR.Technique.Gusher_Crusher" = 32,
-  "VR.Technique.Fission_And_Fusion" = 45,
-}
+[techniques]
+"VR.Technique.Accelerator_Gears" = 1
+"VR.Technique.Rapid_Fire" = 17
+"VR.Technique.Gusher_Crusher" = 32
+"VR.Technique.Fission_And_Fusion" = 45
 
-[edit.passive]
-name = {
-  en = "Last Bullet",
-  es = "Última bala",
-  fr = "Dernière balle",
-  de = "Letzte Kugel",
-  it = "Ultimo proiettile",
-  pt = "Última bala",
-  ja = "最後の弾丸",
-  zh_hans = "最后一颗子弹",
-  zh_hant = "最後一顆子彈",
-}
+[passive]
+name = "Last_Bullet"
 effects = { shot_power = "+6%", if = { third = "last" } }

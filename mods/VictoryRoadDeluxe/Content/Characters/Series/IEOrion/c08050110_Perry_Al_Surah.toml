@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Perry_Al_Surah"
 tags = ["striker", "mystic"]
-
-[edit.base]
-birthday = { month = 8, day = 30 }
-
-[edit.model]
-colours = { hair = "#DF8684", face = "#BA835A", iris = "#0073BA", skin = "#BA835A" }
-
-[edit.param]
+colours = { hair = "#DF8684", face = "#BA835A", iris = "#0073BA", zones = { face = "c08050110_face.png", hair = "c08050110_hair.png" } }
 stats = { kick = 373, control = 236, technique = 219, pressure = 176, physical = 162, intelligence = 189, agility = 173, stamina = 242 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 13,
-  "VR.Technique.Flaming_Firebird" = 20,
-  "VR.Technique.Red_Hot_Shower" = 30,
-  "VR.Technique.Atomic_Flare" = 38,
-}
+[base]
+birthday = { month = 8, day = 30 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Pyrokinetic" = 13
+"VR.Technique.Flaming_Firebird" = 20
+"VR.Technique.Red_Hot_Shower" = 30
+"VR.Technique.Atomic_Flare" = 38
+
+[passive]
 name = {
   en = "Mind Ablaze",
   es = "Mente en llamas",

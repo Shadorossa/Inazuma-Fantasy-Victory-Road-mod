@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kyu_Lightning"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#BA7502", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#BA7502", face = "#DAC6A8", iris = "#000000", zones = { hair = "c04012990_hair.png" } }
 stats = { kick = 269, control = 274, technique = 184, pressure = 205, physical = 149, intelligence = 235, agility = 198, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burning_Bomb" = 9,
-  "VR.Technique.Silk_Road" = 23,
-  "VR.Technique.Doomsword_Slash" = 42,
-  "VR.Technique.Asteride" = 57,
-}
+[techniques]
+"VR.Technique.Burning_Bomb" = 9
+"VR.Technique.Silk_Road" = 23
+"VR.Technique.Doomsword_Slash" = 42
+"VR.Technique.Asteride" = 57
 
-[edit.passive]
-name = {
-  en = "Served on a Plate",
-  es = "Servido en bandeja",
-  fr = "Servi sur un plateau",
-  de = "Auf dem Silbertablett",
-  it = "Servito su un piatto",
-  pt = "Servido de bandeja",
-  ja = "お膳立て",
-  zh_hans = "拱手奉上",
-  zh_hant = "拱手奉上",
-}
+[passive]
+name = "Served_On_A_Plate"
 effects = { shot_power = "+5%", if = { ball = "brain" } }

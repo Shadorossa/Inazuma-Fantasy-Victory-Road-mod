@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Aymer_Loozit"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#6D5438", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 196, control = 255, technique = 244, pressure = 132, physical = 255, intelligence = 167, agility = 169, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragons_Tail" = 17,
-  "VR.Technique.Menacing_Glare" = 22,
-  "VR.Technique.Tusk_Force" = 43,
-  "VR.Technique.Desert_Drift" = 56,
-}
+[techniques]
+"VR.Technique.Dragons_Tail" = 17
+"VR.Technique.Menacing_Glare" = 22
+"VR.Technique.Tusk_Force" = 43
+"VR.Technique.Desert_Drift" = 56
 
-[edit.passive]
-name = {
-  en = "Mountain Finisher",
-  es = "Rematador de Montaña",
-  fr = "Finisseur de Montagne",
-  de = "Berg-Vollstrecker",
-  it = "Finalizzatore di Montagna",
-  pt = "Finalizador de Montanha",
-  ja = "山のストライカー",
-  zh_hans = "山之射手",
-  zh_hant = "山之射手",
-}
+[passive]
+name = "Mountain_Finisher"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

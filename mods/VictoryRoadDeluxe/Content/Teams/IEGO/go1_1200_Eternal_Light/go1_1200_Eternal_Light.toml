@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "eternal_light"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Outlook_Hill_2"
 stadium_image = "ev_chronicle_img/ev_ch_s66g001_0201.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_04", row = { copy = false, stadium = "VR.Stadium.Outlook_Hill_2", image = "ev_chronicle_img/ev_ch_s66g001_0201.g4tx", image_name = "ev_ch_s66g001_0201", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_04",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Outlook_Hill_2",
+      image = "ev_chronicle_img/ev_ch_s66g001_0201.g4tx",
+      image_name = "ev_ch_s66g001_0201",
+    },
+  },
+]
 same_as = ["VR.Team.Eternal_Light"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0900_Formation"
-kit = "go1_1200_kit"
+kit = "VR.Kit.Eternal_Light"
 emblem = "VR.Crest.Eternal_Light"
-tactics = ["VR.Technique.Veil_Of_Light", "VR.Technique.Trinity_Force", "VR.Technique.3D_Reflector"]
-skills = []
+tactics = [
+  "VR.Technique.Veil_Of_Light",
+  "VR.Technique.Trinity_Force",
+  "VR.Technique.3D_Reflector",
+]
 stadium = "VR.Stadium.Outlook_Hill_2"
 captain = "VR.Character.Bailong@GO1"
 members = [

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bjorn_Villen"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#482D0F", face = "#C9966B", iris = "#D69C10", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#482D0F", face = "#C9966B", iris = "#D69C10", zones = { hair = "c03038750_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 273, control = 243, technique = 212, pressure = 190, physical = 173, intelligence = 194, agility = 189, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slingshot" = 1,
-  "VR.Technique.Meteor_Shower" = 13,
-  "VR.Technique.Heel_Kick" = 26,
-  "VR.Technique.Comet_Shot" = 32,
-}
+[techniques]
+"VR.Technique.Slingshot" = 1
+"VR.Technique.Meteor_Shower" = 13
+"VR.Technique.Heel_Kick" = 26
+"VR.Technique.Comet_Shot" = 32
 
-[edit.passive]
+[passive]
 name = {
   en = "Leader's Pressure of Fire",
   es = "Presión de líder del fuego",

@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Grotley_Bogwash"
 tags = ["wall", "rebel"]
-
-[edit.base]
-birthday = { month = 4, day = 8 }
-
-[edit.model]
 colours = { hair = "#C8905F", face = "#FED4B4", iris = "#050505", skin = "#FFD4B4" }
-
-[edit.param]
 stats = { kick = 200, control = 209, technique = 200, pressure = 246, physical = 215, intelligence = 246, agility = 261, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mistral" = 13,
-  "VR.Technique.Utter_Gutsiness_Catch" = 20,
-  "VR.Technique.Toughness_Block" = 30,
-  "VR.Technique.Power_Shield" = 38,
-}
+[base]
+birthday = { month = 4, day = 8 }
 
-[edit.passive]
-name = {
-  en = "Light Feet",
-  es = "Pies ligeros",
-  fr = "Pieds légers",
-  de = "Leichte Füße",
-  it = "Piedi leggeri",
-  pt = "Pés leves",
-  ja = "軽やかな足",
-  zh_hans = "轻盈步伐",
-  zh_hant = "輕盈步伐",
-}
+[techniques]
+"VR.Technique.Mistral" = 13
+"VR.Technique.Utter_Gutsiness_Catch" = 20
+"VR.Technique.Toughness_Block" = 30
+"VR.Technique.Power_Shield" = 38
+
+[passive]
+name = "Light_Feet"
 effects = { move_speed = "+2%", to = "team" }

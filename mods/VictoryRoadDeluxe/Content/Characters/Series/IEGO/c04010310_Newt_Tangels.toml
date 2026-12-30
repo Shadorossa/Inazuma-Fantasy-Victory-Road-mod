@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Newt_Tangels"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#BD9B5F", face = "#FEE0B4", iris = "#000000", skin = "#FFE0B4" }
-
-[edit.param]
+colours = { hair = "#BD9B5F", face = "#FEE0B4", iris = "#000000", skin = "#FFE0B4", zones = { hair = "c04010310_hair.png" } }
 stats = { kick = 143, control = 219, technique = 266, pressure = 207, physical = 190, intelligence = 197, agility = 231, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Utter_Gutsiness_Catch" = 6,
-  "VR.Technique.Crocodile_Crush" = 18,
-  "VR.Technique.Venus_Balltrap" = 28,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Utter_Gutsiness_Catch" = 6
+"VR.Technique.Crocodile_Crush" = 18
+"VR.Technique.Venus_Balltrap" = 28
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

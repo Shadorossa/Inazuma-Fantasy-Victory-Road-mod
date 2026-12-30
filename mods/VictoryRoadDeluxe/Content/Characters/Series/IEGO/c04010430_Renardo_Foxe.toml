@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Renardo_Foxe"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#DCD8D3", face = "#DAC6A8", iris = "#A29A0D", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#DCD8D3", face = "#DAC6A8", iris = "#A29A0D" }
 stats = { kick = 171, control = 205, technique = 220, pressure = 135, physical = 306, intelligence = 146, agility = 278, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 9,
-  "VR.Technique.Whip_Crack" = 19,
-  "VR.Technique.Stomper_Stopper" = 20,
-  "VR.Technique.Double_God_Hand" = 38,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 9
+"VR.Technique.Whip_Crack" = 19
+"VR.Technique.Stomper_Stopper" = 20
+"VR.Technique.Double_God_Hand" = 38
 
-[edit.passive]
-name = {
-  en = "Safe Between the Posts",
-  es = "Seguridad bajo palos",
-  fr = "Sûreté sous les barres",
-  de = "Sicherheit zwischen den Pfosten",
-  it = "Sicurezza tra i pali",
-  pt = "Segurança debaixo das traves",
-  ja = "ゴール前の安心感",
-  zh_hans = "门前稳固",
-  zh_hant = "門前穩固",
-}
+[passive]
+name = "Safe_Between_The_Posts"
 effects = { tension = "+2", on = "VR.Event.Save", stack = { max = 3, per = "half" } }

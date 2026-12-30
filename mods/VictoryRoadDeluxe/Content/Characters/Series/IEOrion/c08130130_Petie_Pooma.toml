@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Petie_Pooma@Orion"
 tags = ["acrobat", "beast"]
-
-[edit.model]
-colours = { hair = "#492B13", face = "#AE8066", iris = "", skin = "#AE8066" }
-
-[edit.param]
+colours = { hair = "#492B13", face = "#AE8066" }
 stats = { kick = 119, control = 236, technique = 189, pressure = 140, physical = 215, intelligence = 162, agility = 151, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Zigzag_Spark" = 13,
-  "VR.Technique.Flame_Dance" = 20,
-  "VR.Technique.Deceptor_Dribble" = 30,
-  "VR.Technique.The_Ikaros" = 38,
-}
+[techniques]
+"VR.Technique.Zigzag_Spark" = 13
+"VR.Technique.Flame_Dance" = 20
+"VR.Technique.Deceptor_Dribble" = 30
+"VR.Technique.The_Ikaros" = 38
 
-[edit.passive]
-name = {
-  en = "Double Cyclone",
-  es = "Doble ciclón",
-  fr = "Double cyclone",
-  de = "Doppelzyklon",
-  it = "Doppio ciclone",
-  pt = "Ciclone duplo",
-  ja = "ダブルサイクロン",
-  zh_hans = "双重旋风",
-  zh_hant = "雙重旋風",
-}
+[passive]
+name = "Double_Cyclone"
 element = "wind"
 effects = { technique_power = "+10%", if = { technique = "VR.Technique.Double_Cyclone" }, to = "team" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Shortcake_Holmes"
 tags = ["acrobat", "veteran"]
-
-[edit.model]
-colours = { hair = "#FEF8EA", face = "#FECA88", iris = "#D99D6A", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#2A2925", face = "#FECA88", iris = "#000000", skin = "#FFC988" }
 stats = { kick = 215, control = 185, technique = 171, pressure = 246, physical = 244, intelligence = 269, agility = 180, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Warhead" = 10,
-  "VR.Technique.Defence_Equation" = 23,
-  "VR.Technique.Skytree_Hop" = 35,
-  "VR.Technique.Dance_On_Air" = 58,
-}
+[techniques]
+"VR.Technique.Warhead" = 10
+"VR.Technique.Defence_Equation" = 23
+"VR.Technique.Skytree_Hop" = 35
+"VR.Technique.Dance_On_Air" = 58
 
-[edit.passive]
-name = {
-  en = "Shared Leap",
-  es = "Salto compartido",
-  fr = "Saut partagé",
-  de = "Gemeinsamer Sprung",
-  it = "Salto condiviso",
-  pt = "Salto compartilhado",
-  ja = "共に跳ぶ",
-  zh_hans = "共同起跳",
-  zh_hant = "共同起跳",
-}
+[passive]
+name = "Shared_Leap"
 effects = { chain_shot_power = "+4%", per = "acrobat" }

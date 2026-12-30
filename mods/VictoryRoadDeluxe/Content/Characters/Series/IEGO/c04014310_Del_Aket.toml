@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Del_Aket"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#3D383F", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#3D383F", face = "#AC8864", iris = "#000000" }
 stats = { kick = 216, control = 165, technique = 157, pressure = 236, physical = 265, intelligence = 225, agility = 178, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 15,
-  "VR.Technique.Killer_Whale" = 19,
-  "VR.Technique.Fractal_Repeller" = 45,
-  "VR.Technique.Land_Of_Ice" = 48,
-}
+[techniques]
+"VR.Technique.Menacing_Glare" = 15
+"VR.Technique.Killer_Whale" = 19
+"VR.Technique.Fractal_Repeller" = 45
+"VR.Technique.Land_Of_Ice" = 48
 
-[edit.passive]
-name = {
-  en = "Mountain Pack",
-  es = "Manada de Montaña",
-  fr = "Meute de Montagne",
-  de = "Berg-Rudel",
-  it = "Branco di Montagna",
-  pt = "Matilha de Montanha",
-  ja = "山の群れ",
-  zh_hans = "山之群",
-  zh_hant = "山之群",
-}
+[passive]
+name = "Mountain_Pack"
 effects = { physical = "+3%", to = "mountain" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stackem_Skyhigh"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#DD5314", face = "#F1B67B", iris = "#CD8D60", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#DD5314", face = "#F1B67B", iris = "#DD5314", skin = "#F1B67A", zones = { hair = "c03033290_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 371, control = 225, technique = 189, pressure = 138, physical = 139, intelligence = 143, agility = 170, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado" = { level = 1, grade = 1 },
-  "VR.Technique.Scorching_Tackle" = 30,
-  "VR.Technique.Three_Legged_Rush" = 45,
-  "VR.Technique.The_Phoenix" = 57,
-}
+[techniques]
+"VR.Technique.Fire_Tornado" = { level = 1, grade = 1 }
+"VR.Technique.Scorching_Tackle" = 30
+"VR.Technique.Three_Legged_Rush" = 45
+"VR.Technique.The_Phoenix" = 57
 
-[edit.passive]
+[passive]
 name = {
   en = "Instinct of Fire",
   es = "Instinto del fuego",

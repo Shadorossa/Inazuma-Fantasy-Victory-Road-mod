@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Gooma_Inferno"
+trajectory = { points = [[0.0, 1.7]] }
+
+# Gooma Inferno: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "gooma_inferno"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6274gi00/ev6274gi00.objbin"
+hide_ball = true
+ground_effect = { effect = "gooma_inferno_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6274sk00/ev6274sk00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

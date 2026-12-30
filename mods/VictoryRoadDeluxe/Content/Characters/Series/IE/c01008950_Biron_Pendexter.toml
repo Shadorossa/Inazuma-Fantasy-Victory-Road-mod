@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Biron_Pendexter"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#947D47", face = "#E8B170", iris = "#000000", skin = "#E8B170" }
-
-[edit.param]
+colours = { hair = "#947D47", face = "#E8B170", iris = "#000000", zones = { hair = "c01008950_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 234, control = 221, technique = 211, pressure = 231, physical = 189, intelligence = 232, agility = 211, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Quick_Draw" = 13,
-  "VR.Technique.Double_Touch" = 20,
-  "VR.Technique.Gale_Dash" = 33,
-  "VR.Technique.Gravitation" = 40,
-}
+[techniques]
+"VR.Technique.Quick_Draw" = 13
+"VR.Technique.Double_Touch" = 20
+"VR.Technique.Gale_Dash" = 33
+"VR.Technique.Gravitation" = 40
 
-[edit.passive]
+[passive]
 name = {
   en = "Agile Claw Swipe",
   es = "Zarpazo ágil",

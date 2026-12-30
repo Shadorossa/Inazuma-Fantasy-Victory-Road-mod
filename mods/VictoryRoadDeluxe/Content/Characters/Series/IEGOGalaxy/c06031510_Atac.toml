@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.A_Tac"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#AC8864", face = "#AC8864", iris = "#000000", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#771645", face = "#AC8864", iris = "#000000", zones = { hair = "c06031510_hair.png" } }
 stats = { kick = 220, control = 250, technique = 205, pressure = 243, physical = 230, intelligence = 246, agility = 230, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dust_Javelin" = 5,
-  "VR.Technique.Major_Miner" = 15,
-  "VR.Technique.Dinosaur_Roar" = 28,
-  "VR.Technique.Twin_Sun_Smash" = 50,
-}
+[techniques]
+"VR.Technique.Dust_Javelin" = 5
+"VR.Technique.Major_Miner" = 15
+"VR.Technique.Dinosaur_Roar" = 28
+"VR.Technique.Twin_Sun_Smash" = 50
 
-[edit.passive]
-name = {
-  en = "Dinosaur Roar",
-  es = "Rugido del dinosaurio",
-  fr = "Rugissement du dinosaure",
-  de = "Dinosauriergebrüll",
-  it = "Ruggito del dinosauro",
-  pt = "Rugido do dinossauro",
-  ja = "恐竜の咆哮",
-  zh_hans = "恐龙咆哮",
-  zh_hant = "恐龍咆哮",
-}
+[passive]
+name = "Dinosaur_Roar"
 effects = { kick = "+3%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

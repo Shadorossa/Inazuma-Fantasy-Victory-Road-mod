@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Walter_Walken"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#6B949A", face = "#C89150", iris = "#949377", skin = "#C89150" }
-
-[edit.param]
+colours = { hair = "#6B949A", face = "#C89150", iris = "#949377", zones = { hair = "c01004320_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 150, control = 197, technique = 177, pressure = 200, physical = 198, intelligence = 220, agility = 166, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tsunami_Boost" = 19,
-  "VR.Technique.Spider_Web" = 22,
-  "VR.Technique.Dark_Whirlwind" = 28,
-  "VR.Technique.The_Hurricane" = 50,
-}
+[techniques]
+"VR.Technique.Tsunami_Boost" = 19
+"VR.Technique.Spider_Web" = 22
+"VR.Technique.Dark_Whirlwind" = 28
+"VR.Technique.The_Hurricane" = 50
 
-[edit.passive]
+[passive]
 name = {
   en = "Collective Barrier",
   es = "Barrera colectiva",

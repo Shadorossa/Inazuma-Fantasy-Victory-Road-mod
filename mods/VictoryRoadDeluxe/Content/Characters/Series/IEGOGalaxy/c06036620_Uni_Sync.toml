@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Uni_Sync"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#3F395F", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#3F395F", face = "#BA8D6C" }
 stats = { kick = 289, control = 246, technique = 213, pressure = 186, physical = 181, intelligence = 198, agility = 196, stamina = 252 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Driving_Header" = 23,
-  "VR.Technique.Foul_Offence_3" = 30,
-  "VR.Technique.Warhead" = 36,
-  "VR.Technique.Gigaton_Head" = 50,
-}
+[techniques]
+"VR.Technique.Driving_Header" = 23
+"VR.Technique.Foul_Offence_3" = 30
+"VR.Technique.Warhead" = 36
+"VR.Technique.Gigaton_Head" = 50
 
-[edit.passive]
-name = {
-  en = "Nose for Goal",
-  es = "Olfato de gol",
-  fr = "Flair du but",
-  de = "Torinstinkt",
-  it = "Fiuto del gol",
-  pt = "Faro de gol",
-  ja = "ゴールの嗅覚",
-  zh_hans = "进球嗅觉",
-  zh_hant = "進球嗅覺",
-}
+[passive]
+name = "Nose_For_Goal"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

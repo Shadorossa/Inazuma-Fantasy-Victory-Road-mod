@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Teo_Chaspet"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#665C52", face = "#FFC792", iris = "#462D23", skin = "#FFC792" }
-
-[edit.param]
+colours = { hair = "#665C52", face = "#FFC792", iris = "#462D23" }
 stats = { kick = 211, control = 235, technique = 251, pressure = 216, physical = 159, intelligence = 197, agility = 197, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Headbanger" = 6,
-  "VR.Technique.Bouncing_Bunny" = 13,
-  "VR.Technique.Log_Roll" = 30,
-  "VR.Technique.Big_Ball_Trick" = 37,
-}
+[techniques]
+"VR.Technique.Headbanger" = 6
+"VR.Technique.Bouncing_Bunny" = 13
+"VR.Technique.Log_Roll" = 30
+"VR.Technique.Big_Ball_Trick" = 37
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

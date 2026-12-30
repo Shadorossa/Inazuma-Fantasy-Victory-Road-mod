@@ -96,6 +96,16 @@ game = "Team.SetStruct"
 name = "Team.FindConfig"
 game = "Team.FindConfig"
 
+# CreateChara(&handle, pool, card, level, options): a match card outside the save (VRFW.match.guests).
+[[VRFW.Function]]
+name = "Chara.CreateMatchCard"
+game = "Chara.CreateMatchCard"
+
+# AddEntry(context, entry): one more member of the match team being built (VRFW.match.guests).
+[[VRFW.Function]]
+name = "Match.TeamAddEntry"
+game = "Match.TeamAddEntry"
+
 # LogicalToPhysical(party, logical) -> the physical team slot.
 [[VRFW.Function]]
 name = "Party.LogicalToPhysical"
@@ -138,7 +148,24 @@ game = "Match.Field"
 name = "Event.Manager"
 game = "Event.Manager"
 
-# The game's input controller table: entries of 0x60 bytes walked by priority (v7.2.1 input update 0x4C8530).
+# The manager's slots, an event's name row and its timeline (VRFW.match.running_event).
+[[VRFW.Struct]]
+name = "EventManager"
+game = "EventManager"
+
+[[VRFW.Struct]]
+name = "EventSlot"
+game = "EventSlot"
+
+[[VRFW.Struct]]
+name = "EventNameRow"
+game = "EventNameRow"
+
+[[VRFW.Struct]]
+name = "EventTimeline"
+game = "EventTimeline"
+
+# The game's input controller table: entries of 0x60 bytes walked by priority (v7.3.1 input update 0x4C8AC0).
 [[VRFW.Global]]
 name = "Input.ControllerSets"
 game = "Input.ControllerSets"
@@ -169,3 +196,10 @@ game = "TeamInfo"
 [[VRFW.Struct]]
 name = "MatchTeam"
 game = "MatchTeam"
+
+# ------------------------------------------------------------------------------------------------ texts
+
+# FindRow(text table, text id, form) -> the row of a loaded text table, its first field the address of the text.
+[[VRFW.Function]]
+name = "Text.FindRow"
+game = "Text.FindRow"

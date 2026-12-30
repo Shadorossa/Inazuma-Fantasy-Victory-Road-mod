@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Themis_Law"
 tags = ["divine", "brain"]
-
-[edit.model]
-colours = { hair = "#BFD1B9", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#BFD1B9", face = "#F1B67C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 271, control = 242, technique = 212, pressure = 142, physical = 211, intelligence = 165, agility = 159, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 9,
-  "VR.Technique.Hunters_Net" = 26,
-  "VR.Technique.Warp_Step" = 60,
-  "VR.Technique.Low_Scythe_Slice" = 61,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 9
+"VR.Technique.Hunters_Net" = 26
+"VR.Technique.Warp_Step" = 60
+"VR.Technique.Low_Scythe_Slice" = 61
 
-[edit.passive]
-name = {
-  en = "Roar of the Stands",
-  es = "Aliento de grada",
-  fr = "Souffle des tribunes",
-  de = "Atem der Tribüne",
-  it = "Fiato degli spalti",
-  pt = "Fôlego da arquibancada",
-  ja = "スタンドの声援",
-  zh_hans = "看台的助威",
-  zh_hant = "看台的助威",
-}
+[passive]
+name = "Roar_Of_The_Stands"
 effects = { kick = "+2%", if = { third = "last" }, to = "team" }

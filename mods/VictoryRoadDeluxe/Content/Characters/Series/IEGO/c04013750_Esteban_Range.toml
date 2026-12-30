@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Esteban_Range"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#454350", face = "#C9966B", iris = "#686E4A", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#454350", face = "#C9966B", iris = "#686E4A", zones = { hair = "c04013750_hair.png" } }
 stats = { kick = 203, control = 207, technique = 209, pressure = 174, physical = 235, intelligence = 174, agility = 224, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Twist_N_Clout" = 26,
-  "VR.Technique.Gravity_Point" = 38,
-  "VR.Technique.Close_Counter" = 55,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Twist_N_Clout" = 26
+"VR.Technique.Gravity_Point" = 38
+"VR.Technique.Close_Counter" = 55
 
-[edit.passive]
-name = {
-  en = "Containment",
-  es = "Contención",
-  fr = "Endiguement",
-  de = "Eindämmung",
-  it = "Contenimento",
-  pt = "Contenção",
-  ja = "封じ込め",
-  zh_hans = "围堵",
-  zh_hant = "圍堵",
-}
+[passive]
+name = "Containment"
 effects = { pressure = "+3%", on = { event = "VR.Event.Shot_Blocked", by = "team" }, stack = { max = 3, per = "half" } }

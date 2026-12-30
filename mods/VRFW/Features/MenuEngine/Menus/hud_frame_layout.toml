@@ -12,15 +12,8 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
 from = "common/menu/02_btl/btl06/btl06_13/btl06_13.g4pkm"
-joint = "_gtxt_stamina01"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
-joint = "_hp_empty01"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
-joint = "_hp_bar02"
-scale = [0.0001, 0.0001, 1.0]
+joints = [
+  { joint = "_gtxt_stamina01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_hp_empty01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_hp_bar02", scale = [0.0001, 0.0001, 1.0] },
+]

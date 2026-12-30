@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Drew_Pii"
 tags = ["striker"]
-
-[edit.model]
 colours = { hair = "#334E36", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 155, control = 224, technique = 255, pressure = 250, physical = 161, intelligence = 240, agility = 208, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 17,
-  "VR.Technique.Land_Of_Ice" = 38,
-  "VR.Technique.Tusk_Force" = 51,
-  "VR.Technique.Straight_Counter" = 55,
-}
+[techniques]
+"VR.Technique.Killer_Slide" = 17
+"VR.Technique.Land_Of_Ice" = 38
+"VR.Technique.Tusk_Force" = 51
+"VR.Technique.Straight_Counter" = 55
 
-[edit.passive]
-name = {
-  en = "Hunger for Goals",
-  es = "Hambre de gol",
-  fr = "Faim de but",
-  de = "Torhunger",
-  it = "Fame di gol",
-  pt = "Fome de gol",
-  ja = "ゴールへの飢え",
-  zh_hans = "进球饥渴",
-  zh_hant = "進球飢渴",
-}
+[passive]
+name = "Hunger_For_Goals"
 effects = { shot_power = "+5%", if = { score = "losing" } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Leonidas_Epsilon"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#C8D2D4", face = "#E4A363", iris = "#50718A", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#C8D2D4", face = "#E4A363", iris = "#50718A" }
 stats = { kick = 247, control = 200, technique = 243, pressure = 163, physical = 234, intelligence = 170, agility = 242, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand_Fire" = 5,
-  "VR.Technique.Capable_Hands" = 30,
-  "VR.Technique.Burnout_Burst" = 50,
-  "VR.Technique.Shot_Stopper" = 64,
-}
+[techniques]
+"VR.Technique.God_Hand_Fire" = 5
+"VR.Technique.Capable_Hands" = 30
+"VR.Technique.Burnout_Burst" = 50
+"VR.Technique.Shot_Stopper" = 64
 
-[edit.passive]
-name = {
-  en = "Captain's Armband",
-  es = "Brazalete de capitán",
-  fr = "Brassard de capitaine",
-  de = "Kapitänsbinde",
-  it = "Fascia da capitano",
-  pt = "Braçadeira de capitão",
-  ja = "キャプテンマーク",
-  zh_hans = "队长袖标",
-  zh_hant = "隊長袖標",
-}
+[passive]
+name = "Captains_Armband"
 effects = { tension_cost = "-3%", to = "team" }

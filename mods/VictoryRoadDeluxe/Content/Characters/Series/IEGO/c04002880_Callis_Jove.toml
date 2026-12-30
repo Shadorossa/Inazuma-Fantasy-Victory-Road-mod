@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Callis_Jove"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#DFCB5A", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#DFCB5A", face = "#E4A363", iris = "#000000" }
 stats = { kick = 286, control = 213, technique = 251, pressure = 140, physical = 230, intelligence = 146, agility = 153, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fugue_Wave" = 1,
-  "VR.Technique.Hey_Presto" = 22,
-  "VR.Technique.Mystifying_Mist" = 31,
-  "VR.Technique.Electric_Impedance" = 33,
-}
+[techniques]
+"VR.Technique.Fugue_Wave" = 1
+"VR.Technique.Hey_Presto" = 22
+"VR.Technique.Mystifying_Mist" = 31
+"VR.Technique.Electric_Impedance" = 33
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_007"
 template = "VR.Character.Stan_Proud"
@@ -52,11 +47,10 @@ text = {
 
 # Paramedic 1: own stats and own passive Second Wind (owner 2026-12-03): last third of each half: team tension gain +3 %
 # cards.stats: own stats: the VRD stats of its template card c03031100 with its own shift (+8 intelligence, +8 control, -8 kick, -8 physical)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-# album_hidden: out of the player album (owner 2026-12-15); the game has no face icon of him
+# hidden = "album": out of the player album (owner 2026-12-15); the game has no face icon of him
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_007"
-album_hidden = true
+hidden = "album"
 tags = ["brain"]
 
 [edit.param]

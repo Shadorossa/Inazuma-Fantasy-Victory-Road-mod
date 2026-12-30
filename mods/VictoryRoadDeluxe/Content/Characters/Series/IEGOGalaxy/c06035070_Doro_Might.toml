@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Doro_Might"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#3E5D62", face = "#BB8652", iris = "#000000", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#3E5D62", face = "#BB8652", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 115, control = 254, technique = 181, pressure = 209, physical = 232, intelligence = 211, agility = 227, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Boomerang_Bluff" = 1,
-  "VR.Technique.Seal_Matrix" = 13,
-  "VR.Technique.Pancake_Defence" = 24,
-  "VR.Technique.Rising_Dragon" = 30,
-}
+[techniques]
+"VR.Technique.Boomerang_Bluff" = 1
+"VR.Technique.Seal_Matrix" = 13
+"VR.Technique.Pancake_Defence" = 24
+"VR.Technique.Rising_Dragon" = 30
 
-[edit.passive]
-name = {
-  en = "Mountain Rhythm",
-  es = "Compás de la montaña",
-  fr = "Cadence de la montagne",
-  de = "Takt des Berges",
-  it = "Ritmo della montagna",
-  pt = "Compasso da montanha",
-  ja = "山のリズム",
-  zh_hans = "山之节拍",
-  zh_hant = "山之節拍",
-}
+[passive]
+name = "Mountain_Rhythm"
 effects = { technique_stat = "+4%", per = "mountain" }

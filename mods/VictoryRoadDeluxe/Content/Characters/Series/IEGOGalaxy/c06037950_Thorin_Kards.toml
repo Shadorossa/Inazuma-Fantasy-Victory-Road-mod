@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Thorin_Kards"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#424868", face = "#FFE1B2", iris = "#517245", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "", face = "#FFE1B2", iris = "#517245" }
 growth_pattern = "specialist"
 stats = { kick = 240, control = 211, technique = 251, pressure = 269, physical = 190, intelligence = 257, agility = 167, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shadow_Catch" = 1,
-  "VR.Technique.Shot_Stopper" = 30,
-  "VR.Technique.Capable_Hands" = 38,
-  "VR.Technique.Rotary_Sander" = 43,
-}
+[techniques]
+"VR.Technique.Shadow_Catch" = 1
+"VR.Technique.Shot_Stopper" = 30
+"VR.Technique.Capable_Hands" = 38
+"VR.Technique.Rotary_Sander" = 43
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

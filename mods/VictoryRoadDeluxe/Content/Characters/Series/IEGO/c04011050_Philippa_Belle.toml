@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Philippa_Belle"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#704E59", face = "#F0CFB0", iris = "#DBD284", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#704E59", face = "#F0CFB0", iris = "#DBD284" }
 stats = { kick = 192, control = 296, technique = 198, pressure = 278, physical = 123, intelligence = 290, agility = 140, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Astro_Break" = 16,
-  "VR.Technique.Flying_Fish" = 30,
-  "VR.Technique.Mermaid_Smash" = 33,
-  "VR.Technique.Heel_Kick" = 39,
-}
+[techniques]
+"VR.Technique.Astro_Break" = 16
+"VR.Technique.Flying_Fish" = 30
+"VR.Technique.Mermaid_Smash" = 33
+"VR.Technique.Heel_Kick" = 39
 
-[edit.passive]
-name = {
-  en = "Fire Tornado Specialist",
-  es = "Especialista en Tornado de fuego",
-  fr = "Spécialiste de la Tornade de feu",
-  de = "Feuertornado-Spezialist",
-  it = "Specialista del Tornado di fuoco",
-  pt = "Especialista em Tornado de Fogo",
-  ja = "ファイアトルネードのスペシャリスト",
-  zh_hans = "火焰龙卷风之专家",
-  zh_hant = "火焰龍捲風之專家",
-}
+[passive]
+name = "Fire_Tornado_Specialist"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Doom_Dive_Drive" }, to = "team" }

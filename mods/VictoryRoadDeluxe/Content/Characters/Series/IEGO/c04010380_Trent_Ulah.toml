@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trent_Ulah"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#682D4A", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#682D4A", face = "#BA8D6C" }
 stats = { kick = 177, control = 207, technique = 184, pressure = 201, physical = 250, intelligence = 188, agility = 231, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dust_Devil" = 15,
-  "VR.Technique.Power_Spike" = 19,
-  "VR.Technique.Menace_Elbow" = 29,
-  "VR.Technique.Sand_Blaster" = 57,
-}
+[techniques]
+"VR.Technique.Dust_Devil" = 15
+"VR.Technique.Power_Spike" = 19
+"VR.Technique.Menace_Elbow" = 29
+"VR.Technique.Sand_Blaster" = 57
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

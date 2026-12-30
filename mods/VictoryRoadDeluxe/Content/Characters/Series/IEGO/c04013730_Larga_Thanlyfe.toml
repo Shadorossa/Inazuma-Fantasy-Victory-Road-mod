@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Larga_Thanlyfe"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#D5D5C9", face = "#F6E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#D5D5C9", face = "#F6E5CB", iris = "#000000" }
 stats = { kick = 149, control = 186, technique = 296, pressure = 220, physical = 165, intelligence = 225, agility = 161, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Emperor_Penguin_No_2" = 21,
-  "VR.Technique.Mystic_Mist" = 30,
-  "VR.Technique.Flurry_Dash" = 38,
-  "VR.Technique.The_Wall" = 62,
-}
+[techniques]
+"VR.Technique.Emperor_Penguin_No_2" = 21
+"VR.Technique.Mystic_Mist" = 30
+"VR.Technique.Flurry_Dash" = 38
+"VR.Technique.The_Wall" = 62
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

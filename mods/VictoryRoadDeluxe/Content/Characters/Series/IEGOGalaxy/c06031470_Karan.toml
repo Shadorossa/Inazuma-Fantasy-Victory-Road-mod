@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.K_Aran"
 tags = ["brain", "mystic"]
-
-[edit.model]
-colours = { hair = "#B2A793", face = "#C77454", iris = "#752727", skin = "#C77454" }
-
-[edit.param]
+colours = { hair = "#B2A793", face = "#C77454", iris = "#752727", zones = { hair = "c06031470_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 242, control = 246, technique = 252, pressure = 182, physical = 234, intelligence = 224, agility = 192, stamina = 198 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Major_Miner" = 6,
-  "VR.Technique.Dust_Javelin" = 18,
-  "VR.Technique.Under_Miner" = 41,
-  "VR.Technique.Falling_Planet" = 54,
-}
 totem = { "VR.Totem.Begiran" = 43 }
 
-[edit.passive]
-name = {
-  en = "Collective Reading",
-  es = "Lectura colectiva",
-  fr = "Lecture collective",
-  de = "Gemeinsames Spielverständnis",
-  it = "Lettura collettiva",
-  pt = "Leitura coletiva",
-  ja = "全員の読み",
-  zh_hans = "集体预判",
-  zh_hant = "集體預判",
-}
+[techniques]
+"VR.Technique.Major_Miner" = 6
+"VR.Technique.Dust_Javelin" = 18
+"VR.Technique.Under_Miner" = 41
+"VR.Technique.Falling_Planet" = 54
+
+[passive]
+name = "Collective_Reading"
 effects = { intelligence = "+2%", to = "team" }

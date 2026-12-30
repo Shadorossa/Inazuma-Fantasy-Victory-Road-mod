@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.T_T_Mann"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#B79650", face = "#F1B67B", iris = "#A54D22", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#B79650", face = "#F1B67B", iris = "#A54D22", zones = { hair = "c03038560_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 290, control = 240, technique = 248, pressure = 193, physical = 223, intelligence = 228, agility = 177, stamina = 128 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewilder_Blast" = { level = 15, grade = 1 },
-  "VR.Technique.Twin_Boost" = 37,
-  "VR.Technique.Big_Fan" = 40,
-  "VR.Technique.Dual_Storm" = 51,
-}
+[techniques]
+"VR.Technique.Bewilder_Blast" = { level = 15, grade = 1 }
+"VR.Technique.Twin_Boost" = 37
+"VR.Technique.Big_Fan" = 40
+"VR.Technique.Dual_Storm" = 51
 
-[edit.passive]
+[passive]
 name = {
   en = "Fine Touch of Fire",
   es = "Toque fino del fuego",

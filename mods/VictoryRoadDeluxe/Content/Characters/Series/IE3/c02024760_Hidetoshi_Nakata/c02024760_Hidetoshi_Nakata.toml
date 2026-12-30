@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
 # Hidetoshi Nakata (IE3, Orfeo): a new character on retail model and face c02024760, moved from InazumaFantasy
 # 2026-11-19 with the same ids, so saves keep him (Framework/Migrations/0505_nakata_from_inazuma_fantasy.toml renames
@@ -15,26 +14,15 @@ template = "VR.Character.Paolo_Bianchi"
 
 [add.base]
 name = {
-  en = "Nakata Hidetoshi",
-  es = "Nakata Hidetoshi",
-  fr = "Nakata Hidetoshi",
-  de = "Nakata Hidetoshi",
-  it = "Nakata Hidetoshi",
-  pt = "Nakata Hidetoshi",
+  all = "Nakata Hidetoshi",
   ja = "中田英寿",
   zh_hans = "中田英寿",
   zh_hant = "中田英壽",
 }
 short = {
-  en = "Hide Nakata",
-  es = "Hide Nakata",
-  fr = "Hide Nakata",
-  de = "Hide Nakata",
-  it = "Hide Nakata",
-  pt = "Hide Nakata",
+  all = "Hide Nakata",
   ja = "中田",
-  zh_hans = "中田",
-  zh_hant = "中田",
+  zh = "中田",
 }
 description = {
   en = "This icon of international football is an undisputed legend!",
@@ -50,7 +38,6 @@ description = {
   zh_hant = "享譽世界的傳奇球員。",
 }
 voice = "c08090030"
-team_3 = 0
 name_text = 0x64B207D9
 short_name_text = 0x523427CD
 upper_name_text = 0x523427CD
@@ -79,9 +66,8 @@ id = "c02024760"
 tags = ["captain", "brain"]
 
 [edit.model]
-colours = { hair = "#6A4E2D", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
+colours = { hair = "#6A4E2D", face = "#C9956B", iris = "#000000", skin = "#C9956B", zones = { hair = "c02024760_hair.png" } }
 
-# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
 name = {
   en = "True Captain",

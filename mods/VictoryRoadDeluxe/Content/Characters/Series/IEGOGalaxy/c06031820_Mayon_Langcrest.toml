@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mayon_Langcrest"
 tags = ["wall", "brain"]
-
-[edit.model]
 colours = { hair = "#526488", face = "#526488", iris = "#A89D09", skin = "#9DA2A7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 248, control = 215, technique = 176, pressure = 219, physical = 224, intelligence = 297, agility = 212, stamina = 167 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Volcanic_Flight" = 3,
-  "VR.Technique.Racing_Flame" = 21,
-  "VR.Technique.Magmire" = 34,
-  "VR.Technique.Warsaw" = 46,
-}
 totem = { "VR.Totem.Garius" = 43 }
 
-[edit.passive]
-name = {
-  en = "Comeback",
-  es = "Remontada",
-  fr = "Remontada",
-  de = "Aufholjagd",
-  it = "Rimonta",
-  pt = "Reviravolta",
-  ja = "逆転劇",
-  zh_hans = "逆转",
-  zh_hant = "逆轉",
-}
+[techniques]
+"VR.Technique.Volcanic_Flight" = 3
+"VR.Technique.Racing_Flame" = 21
+"VR.Technique.Magmire" = 34
+"VR.Technique.Warsaw" = 46
+
+[passive]
+name = "Comeback"
 effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

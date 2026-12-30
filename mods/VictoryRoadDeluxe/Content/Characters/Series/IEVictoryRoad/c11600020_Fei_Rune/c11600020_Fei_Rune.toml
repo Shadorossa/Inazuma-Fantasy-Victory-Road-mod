@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · forest
-[[edit]]
-id = "VR.Character.Fei_Rune@Victory_Road"
 tags = ["divine", "striker"]
-
-[edit.model]
-colours = { hair = "#8ECE89", face = "#FECBB8", iris = "#19D9C0", skin = "#FECBB8" }
-
-[edit.param]
+colours = { hair = "#8ECE89", face = "#FECBB8", iris = "#19D9C0" }
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 13,
-  "VR.Technique.Dance_On_Air" = 30,
-  "VR.Technique.Decoy_Deploy" = 30,
-  "VR.Technique.Splitting_Hares" = 38,
-}
 spirit = { "VR.Keshin.Sir_Rabby_Victory_Road" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Big" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 13
+"VR.Technique.Dance_On_Air" = 30
+"VR.Technique.Decoy_Deploy" = 30
+"VR.Technique.Splitting_Hares" = 38
+
+[passive]
 name = {
   en = "Lucky Rabbit",
   es = "Conejo de la suerte",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { kick = "+6%", if = { on_pitch = "with_keshin" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Time_Acrobat"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Time_Acrobat"

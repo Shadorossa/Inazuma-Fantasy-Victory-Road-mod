@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Los Caleidoscopios (ie3_08, wiki taisen IE3 Kira Hitomiko's route «Another Colors»; template tm_cro_legend_IE3_01)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Reiji_S_All_Stars"
 level = 137
-kit = { home = "ie3_tournaments_m09_home", flip = true }  # Panda Kit worn with its away model: the closest Victory Road kit to the original Three Star Wear (away) (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Panda", flip = true }  # Panda Kit worn with its away model: the closest Victory Road kit to the original Three Star Wear (away) (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.Ct_Iy_09_Formation"  # F-Basic (F-Básico)
 name = {
   all = "The Kaleidoscopes",
@@ -18,11 +17,12 @@ short = {
   it = "Caleidoscopi",
   ja = "アナザーカラーズ",
 }
-captain = "VR.Character.Nathan_Swift@IE2"
+# emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (Another Colors emblem.png)
+captain = "VR.Character.Nathan_Swift@IE1"
 members = [
   { card = "VR.Character.Gem_Shorn", techniques = { "VR.Technique.Black_Hole" = 1, "VR.Technique.Dimensional_Hand" = 1, "VR.Technique.Temporal_Wall" = 1 } },
-  { card = "VR.Character.Nathan_Swift@IE2", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.The_Hurricane" = 1 } },
-  { card = "VR.Character.Peter_Drent@Ares", techniques = { "VR.Technique.Supreme_Spin" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Ground_Quake" = 1 } },
+  { card = "VR.Character.Nathan_Swift@IE1", techniques = { "VR.Technique.Flurry_Dash" = 1, "VR.Technique.Wind_Gods_Dance" = 1, "VR.Technique.The_Hurricane" = 1 } },
+  { card = "VR.Character.Peter_Drent@IE1", techniques = { "VR.Technique.Supreme_Spin" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Reflect_Buster" = 1, "VR.Technique.Ground_Quake" = 1 } },
   { card = "VR.Character.Jim_Wraith@IE1", techniques = { "VR.Technique.Warp_Drive" = 1, "VR.Technique.About_Face" = 1, "VR.Technique.Shadow_Stitch" = 1, "VR.Technique.Sub_Terfuge" = 1 } },
   { card = "VR.Character.Chase_Faithfull", techniques = { "VR.Technique.Land_Dragon" = 1, "VR.Technique.Am_Bush" = 1, "VR.Technique.Invisible_Fake" = 1 } },
   { card = "VR.Character.Charles_Island@IE2", techniques = { "VR.Technique.Double_Cyclone" = 1, "VR.Technique.Ultra_Moon" = 1, "VR.Technique.Dual_Storm" = 1 } },
@@ -30,10 +30,10 @@ members = [
   { card = "VR.Character.Kevin_Pinot", techniques = { "VR.Technique.Lightning_Bolt" = 1, "VR.Technique.Tiger_Drive" = 1, "VR.Technique.Zigzag_Flame" = 1 } },
   { card = "VR.Character.Rihm", techniques = { "VR.Technique.Cosmic_Blast" = 1, "VR.Technique.Warp_Drive" = 1, "VR.Technique.Shooting_Star" = 1, "VR.Technique.Space_Penguin" = 1 } },
   { card = "VR.Character.Tigre_Mendes", techniques = { "VR.Technique.Double_Tornado" = 1, "VR.Technique.Three_Legged_Rush" = 1, "VR.Technique.Scorching_Tackle" = 1 } },
-  { card = "VR.Character.Kevin_Dragonfly@GO2", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Wyvern_Blizzard" = 1 } },
+  { card = "VR.Character.Kevin_Dragonfly@IE1", techniques = { "VR.Technique.Dragon_Crash" = 1, "VR.Technique.Wyvern_Crash" = 1, "VR.Technique.Wyvern_Blizzard" = 1 } },
   { card = "VR.Character.Selma_Heaver", techniques = { "VR.Technique.Swan_Dive" = 1, "VR.Technique.Wild_Claw" = 1, "VR.Technique.Iron_Wall" = 1, "VR.Technique.Safety_First" = 1 } },
-  { card = "VR.Character.David_Samford@Ares", techniques = { "VR.Technique.Gale_Dash" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Space_Penguin" = 1 } },
-  { card = "VR.Character.Switch", techniques = { "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Double_Grenade" = 1, "VR.Technique.Space_Penguin" = 1 } },
+  { card = "VR.Character.David_Samford@IE1", techniques = { "VR.Technique.Gale_Dash" = 1, "VR.Technique.Emperor_Penguin_No_2" = 1, "VR.Technique.Space_Penguin" = 1 } },
+  { card = "VR.Character.Wally_Cooper", techniques = { "VR.Technique.Dash_Accelerator" = 1, "VR.Technique.Double_Grenade" = 1, "VR.Technique.Space_Penguin" = 1 } },
   { card = "VR.Character.Josh_Spear", techniques = { "VR.Technique.Bewildered" = 1, "VR.Technique.Defence_Scan" = 1, "VR.Technique.Desert_Blast" = 1 } },
   { card = "VR.Character.Jasmine_Veile", techniques = { "VR.Technique.Desert_Blast" = 1, "VR.Technique.Scorching_Tackle" = 1, "VR.Technique.Mirage_Shot" = 1, "VR.Technique.Deceptor_Dribble" = 1 } },
 ]

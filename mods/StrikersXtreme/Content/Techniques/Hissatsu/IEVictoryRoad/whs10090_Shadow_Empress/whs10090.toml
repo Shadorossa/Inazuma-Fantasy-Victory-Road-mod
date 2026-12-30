@@ -3,3 +3,11 @@ type = "VRFW.Hissatsu"
 [[edit]]
 id = "VR.Technique.Shadow_Empress"
 goal_event = "ev71_00080"
+
+# Shadow Empress: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "shadow_empress"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev61009se0/ev61009se0.objbin"
+hide_ball = true
+ground_effect = { effect = "shadow_empress_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev61009sk0/ev61009sk0.objbin", clips = { in = "in", loop = "loop", out = "out" } }

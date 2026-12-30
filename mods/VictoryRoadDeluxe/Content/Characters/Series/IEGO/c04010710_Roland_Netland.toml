@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Roland_Netland"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#CABFB6", face = "#C9956B", iris = "#8E7D6E", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#CABFB6", face = "#C9956B", iris = "#8E7D6E" }
 growth_pattern = "specialist"
 stats = { kick = 171, control = 178, technique = 223, pressure = 198, physical = 224, intelligence = 212, agility = 207, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 15,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Desert_Blast" = 38,
-  "VR.Technique.Under_Miner" = 48,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 15
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Desert_Blast" = 38
+"VR.Technique.Under_Miner" = 48
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

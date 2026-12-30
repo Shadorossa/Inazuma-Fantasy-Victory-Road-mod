@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cinque_Blackley"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#3E3B3E", face = "#F0CFB0", iris = "", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#3E3B3E", face = "#F0CFB0" }
 stats = { kick = 234, control = 255, technique = 220, pressure = 178, physical = 185, intelligence = 181, agility = 170, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Warhead" = 13,
-  "VR.Technique.Headbanger" = 33,
-  "VR.Technique.No_Future" = 43,
-  "VR.Technique.Meteor_Blade" = 53,
-}
 spirit = { "VR.Keshin.Demogorgon" = 1 }
 
-[edit.passive]
-name = {
-  en = "Fire Finisher",
-  es = "Rematador de Fuego",
-  fr = "Finisseur de Feu",
-  de = "Feuer-Vollstrecker",
-  it = "Finalizzatore di Fuoco",
-  pt = "Finalizador de Fogo",
-  ja = "火のストライカー",
-  zh_hans = "火之射手",
-  zh_hant = "火之射手",
-}
+[techniques]
+"VR.Technique.Warhead" = 13
+"VR.Technique.Headbanger" = 33
+"VR.Technique.No_Future" = 43
+"VR.Technique.Meteor_Blade" = 53
+
+[passive]
+name = "Fire_Finisher"
 effects = { shot_power = "+3%", to = { element = "fire", position = "fw" } }

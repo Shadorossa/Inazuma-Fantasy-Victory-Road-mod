@@ -1,0 +1,223 @@
+type = "VRFW.Game.Code"
+
+# The duplicate cards taken out and the ones held back (docs/framework/duplicate-release.md).
+[[VRFW.SaveIds]]
+name = "VRFW.CardBoxIds"
+file = "card_box.json"
+ids = [
+  { at = "held.*", space = "chara", form = "card_id" },
+  { at = "released.*.card_id", space = "chara", form = "card_id" },
+  { at = "released.*.param", space = "chara", form = "number" },
+]
+
+# Board pieces kept aside (docs/framework/board-pieces.md): a piece is an item or a team aura move.
+[[VRFW.SaveIds]]
+name = "VRFW.BoardPieceIds"
+file = "board_pieces.json"
+ids = [
+  { at = "board_ids.*", space = "item", form = "number" },
+  { at = "aura_ids.*", space = "skill", form = "number" },
+  { at = "placed.*.piece", space = "any", form = "number" },
+  { at = "parked.*.piece", space = "any", form = "number" },
+  { at = "placed.*.card", space = "chara", form = "number" },
+  { at = "parked.*.card", space = "chara", form = "number" },
+  { at = "owners.<key>", space = "any", form = "hex_0x" },
+]
+
+[[VRFW.SaveIds]]
+name = "VRFW.CardSkinIds"
+file = "card_skins.json"
+ids = [
+  { at = "cards.<key>", space = "chara", form = "card_id" },
+  { at = "granted.<key>", space = "chara", form = "card_id" },
+  { at = "orphans.<key>", space = "chara", form = "card_id" },
+]
+
+# Team slots and player builds (docs/framework/build-store.md): a record / build text holds the mods' build fields,
+# whose moves, items and passives are written as decimal numbers and hex texts. `sets` and `*.*.*.record` are older
+# versions the store still migrates; `orphans` waits for its card or team to come back.
+[[VRFW.SaveIds]]
+name = "VRFW.TeamLoadoutIds"
+file = "vrfw_team_loadouts.json"
+ids = [
+  { at = "teams.*.<key>", space = "chara", form = "card_id" },
+  { at = "teams.*.*", space = "any", form = "decimal_in_text" },
+  { at = "teams.*.*", space = "any", form = "hex_in_text" },
+  { at = "teams.*.*.*.record", space = "any", form = "decimal_in_text" },
+  { at = "teams.*.*.*.record", space = "any", form = "hex_in_text" },
+  { at = "sets.*.<key>", space = "chara", form = "card_id" },
+  { at = "sets.*.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "sets.*.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "sets.*.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "builds.<key>", space = "chara", form = "card_id" },
+  { at = "builds.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "builds.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "builds.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "builds.*.*.partner", space = "chara", form = "card_id" },
+  { at = "active.members.*", space = "chara", form = "card_id" },
+  { at = "active.base.members.*", space = "chara", form = "card_id" },
+  { at = "released.members.*", space = "chara", form = "card_id" },
+  { at = "orphans.teams.*.*", space = "any", form = "decimal_in_text" },
+  { at = "orphans.teams.*.*", space = "any", form = "hex_in_text" },
+  { at = "orphans.builds.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "orphans.builds.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "orphans.builds.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "orphans.sets.*.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "orphans.sets.*.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "orphans.sets.*.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "orphans.saved.<key>", space = "chara", form = "card_id" },
+  { at = "orphans.saved.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "orphans.saved.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "orphans.saved.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "orphans.saved_v5.<key>", space = "chara", form = "card_id" },
+  { at = "orphans.saved_v5.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "orphans.saved_v5.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "orphans.saved_v5.*.*.match", space = "any", form = "hex_in_text" },
+  { at = "orphans.sets_v6.*.<key>", space = "chara", form = "card_id" },
+  { at = "orphans.sets_v6.*.*.*.text", space = "any", form = "decimal_in_text" },
+  { at = "orphans.sets_v6.*.*.*.text", space = "any", form = "hex_in_text" },
+  { at = "orphans.sets_v6.*.*.*.match", space = "any", form = "hex_in_text" },
+]
+
+# `slots` and `cross` are the lists of version 1 and 2, still migrated.
+[[VRFW.SaveIds]]
+name = "VRFW.PassiveConfigIds"
+file = "passive_config.json"
+ids = [
+  { at = "players.<key>", space = "chara", form = "card_id" },
+  { at = "players.*.param", space = "chara", form = "number" },
+  { at = "players.*.player.*", space = "skill", form = "number" },
+  { at = "players.*.staff.*", space = "skill", form = "number" },
+  { at = "players.*.slots.*", space = "skill", form = "number" },
+  { at = "players.*.cross.*", space = "skill", form = "number" },
+  { at = "old_avatars.*", space = "chara", form = "card_id" },
+  { at = "orphans.*.param", space = "chara", form = "number" },
+  { at = "orphans.*.slots.*", space = "skill", form = "number" },
+  { at = "orphans.*.cross.*", space = "skill", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VRFW.KitVariantIds"
+file = "vrfw_kit_variants.json"
+ids = [
+  { at = "chosen.<key>", space = "item", form = "hex_0x" },
+]
+
+# Kits by their uniform id, per team (one with a design holds the design's own number instead).
+[[VRFW.SaveIds]]
+name = "VRFW.KitCombinationIds"
+file = "vrfw_kit_combination.json"
+ids = [
+  { at = "sets.*.field_home", space = "item", form = "number" },
+  { at = "sets.*.keeper_home", space = "item", form = "number" },
+  { at = "sets.*.field_away", space = "item", form = "number" },
+  { at = "sets.*.keeper_away", space = "item", form = "number" },
+  { at = "designs.*.looks.*.kit", space = "item", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VRFW.TeamShadowIds"
+file = "team_shadows.json"
+ids = [
+  { at = "teams.*.cards.*", space = "chara", form = "card_id" },
+  { at = "teams.*.places.*.card", space = "chara", form = "card_id" },
+  { at = "teams.*.auras.*.skill", space = "skill", form = "number" },
+]
+
+# The rewards paid, by the item or card id of each.
+[[VRFW.SaveIds]]
+name = "VRFW.AchievementIds"
+file = "achievements.json"
+ids = [
+  { at = "rewarded.*.<key>", space = "any", form = "hex_0x" },
+]
+
+[[VRFW.SaveIds]]
+name = "VRFW.MatchHabitIds"
+file = "match_habits.json"
+ids = [
+  { at = "teams.<key>", space = "team", form = "decimal" },
+  { at = "teams.*.moves.<key>", space = "skill", form = "decimal" },
+  { at = "slot.moves.<key>", space = "skill", form = "decimal" },
+]
+
+# A rule without a `counter` of its own counts under `<mod>.0x<item id>`.
+[[VRFW.SaveIds]]
+name = "VRFW.MatchDropPityIds"
+file = "match_drop_pity.json"
+ids = [
+  { at = "counters.<key>", space = "item", form = "hex_in_text" },
+]
+
+# The friendlies won: `office.<card>.<trial>`.
+[[VRFW.SaveIds]]
+name = "VRFW.FriendlyPassedIds"
+file = "friendly_passed.json"
+ids = [
+  { at = "keys.*", space = "chara", form = "decimal_in_text" },
+]
+
+# Its former name, read while the slot has no friendly_passed.json.
+[[VRFW.SaveIds]]
+name = "VRFW.OldFriendlyPassedIds"
+file = "pachanga_passed.json"
+ids = [
+  { at = "keys.*", space = "chara", form = "decimal_in_text" },
+]
+
+# The friendly in progress (global): the office card it was started from.
+[[VRFW.SaveIds]]
+name = "VRFW.FriendlyJournalIds"
+file = "friendly_journal.json"
+scope = "global"
+ids = [
+  { at = "tag", space = "chara", form = "number" },
+  { at = "passed_key", space = "chara", form = "decimal_in_text" },
+]
+
+# Miximax fusions (the framework's store; a mod that names its own `store_mod` declares its file too).
+[[VRFW.SaveIds]]
+name = "VRFW.MiximaxIds"
+file = "miximax.json"
+ids = [
+  { at = "fusions.*.base_card", space = "chara", form = "card_id" },
+  { at = "fusions.*.partner_card", space = "chara", form = "card_id" },
+  { at = "fusions.*.base_param", space = "chara", form = "number" },
+  { at = "fusions.*.partner_param", space = "chara", form = "number" },
+  { at = "fusions.*.base_chara", space = "chara", form = "number" },
+  { at = "fusions.*.partner_chara", space = "chara", form = "number" },
+  { at = "fusions.*.moves.*", space = "skill", form = "number" },
+  { at = "fusions.*.move", space = "skill", form = "number" },
+  { at = "fusions.*.partner_keshin", space = "skill", form = "number" },
+  { at = "fusions.*.partner_aura", space = "skill", form = "number" },
+  { at = "absent.*.base_card", space = "chara", form = "card_id" },
+  { at = "absent.*.partner_card", space = "chara", form = "card_id" },
+  { at = "absent.*.base_param", space = "chara", form = "number" },
+  { at = "absent.*.partner_param", space = "chara", form = "number" },
+  { at = "absent.*.base_chara", space = "chara", form = "number" },
+  { at = "absent.*.partner_chara", space = "chara", form = "number" },
+  { at = "absent.*.moves.*", space = "skill", form = "number" },
+  { at = "absent.*.move", space = "skill", form = "number" },
+  { at = "absent.*.partner_keshin", space = "skill", form = "number" },
+  { at = "absent.*.partner_aura", space = "skill", form = "number" },
+  { at = "orphans.*.base_card", space = "chara", form = "card_id" },
+  { at = "orphans.*.partner_card", space = "chara", form = "card_id" },
+  { at = "orphans.*.base_param", space = "chara", form = "number" },
+  { at = "orphans.*.partner_param", space = "chara", form = "number" },
+  { at = "orphans.*.base_chara", space = "chara", form = "number" },
+  { at = "orphans.*.partner_chara", space = "chara", form = "number" },
+  { at = "orphans.*.moves.*", space = "skill", form = "number" },
+  { at = "orphans.*.move", space = "skill", form = "number" },
+  { at = "orphans.*.partner_keshin", space = "skill", form = "number" },
+  { at = "orphans.*.partner_aura", space = "skill", form = "number" },
+]
+
+# The slot screen's summaries of every save (global): the leader and the team emblem the cards show.
+[[VRFW.SaveIds]]
+name = "VRFW.SlotSummaryIds"
+file = "slot_summaries.json"
+scope = "global"
+ids = [
+  { at = "*.summary.leader_chara_id", space = "chara", form = "number" },
+  { at = "*.summary.team.emblem_crc", space = "item", form = "number" },
+]

@@ -115,8 +115,7 @@ if VRFW.direct_row == nil then
   --- Advanced: Drops the request.
   function M.cancel()
     for _, name in ipairs({P.menu, P.item, P.screen, P.mark}) do
-      VRFW.param.clear(name .. "_hi")
-      VRFW.param.clear(name .. "_lo")
+      VRFW.param.clear_u32(name)
     end
     VRFW.param.clear(P.reset)
     VRFW.param.clear(P.option)
@@ -124,18 +123,15 @@ if VRFW.direct_row == nil then
 
   -- drops the root's way back to the host (M.ask_root)
   local function CancelRoot()
-    VRFW.param.clear(ROOT.menu .. "_hi")
-    VRFW.param.clear(ROOT.menu .. "_lo")
-    VRFW.param.clear(ROOT.back .. "_hi")
-    VRFW.param.clear(ROOT.back .. "_lo")
+    VRFW.param.clear_u32(ROOT.menu)
+    VRFW.param.clear_u32(ROOT.back)
     VRFW.param.clear(ROOT.reset)
   end
 
   --- Advanced: Drops the pass-through (the request and the way back to the host), a root's way back too (M.ask_root).
   function M.cancel_pass()
     for _, name in ipairs({PASS.menu, PASS.destination}) do
-      VRFW.param.clear(name .. "_hi")
-      VRFW.param.clear(name .. "_lo")
+      VRFW.param.clear_u32(name)
     end
     VRFW.param.clear(PASS.reset)
     VRFW.param.clear(PASS.shown)
@@ -1184,9 +1180,8 @@ if VRFW.direct_row == nil then
     end
     return original(...)
   end
-  --- Internal: The Step wrap of 093_direct_row_hooks.lua.
-  function M.on_step(original, ...)
-    local r = table.pack(original(...))
+  -- one frame of the row after the game's own Step, whose results go on as they are (no table: it runs every frame)
+  local function stepped(...)
     local ok, err = pcall(Step)
     if not ok then
       log("error", tostring(err))
@@ -1200,6 +1195,10 @@ if VRFW.direct_row == nil then
         ApplyLayers()    -- its own layers as it last asked them
       end
     end
-    return table.unpack(r, 1, r.n)
+    return ...
+  end
+  --- Internal: The Step wrap of 093_direct_row_hooks.lua.
+  function M.on_step(original, ...)
+    return stepped(original(...))
   end
 end

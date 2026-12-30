@@ -86,6 +86,7 @@ local C = {
   MSG_BUTTON_ACCEPT = 10, MSG_OPEN = 2289627655, MSG_KIND = 2351835063, MSG_RESULT = 1523741473, MSG_DONE = 682363669, MSG_BUSY = 898725220,
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   ROTATE = 3476640154,
+  DRAW_PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@,    -- (layer, instance, priority, children too)
   DROP_PREVIEW = @crc:CMND_VRFW_DROP_PREVIEW@,
   DROP_LIST_OF = @crc:CMND_VRFW_DROP_LIST_OF@,
   ITEM_PARAM = @crc:CMND_GET_ITEM_PARAM@,          -- (item, 0) -> the item's name
@@ -242,6 +243,7 @@ local OVERLAY = {P = 2339267890 --[[crc32 vrfw_chain_overlay: the walking node's
                  P_AUTO = 274178398 --[[crc32 vrfw_chain_autopick: a tile picked in the walk, played at once]],
                  WALK = @crc:CMND_VRFW_TEAM_ROUTE_NODE_WALK@, PROJECT = @crc:CMND_VRFW_FIELD_OVERHEAD_PROJECT@,
                  on = nil, auto = nil,
+                 RING_PRIORITY = 456,   -- the focus ring: over the round bases (455), behind the crests (457)
                  -- [config.chain_overlay] of the chain's mod: the pieces' sizes in board px (the Chronicle board's own,
                  -- drawn at cell / board_cell); card_y: the team card's centre (the board takes the screen above
                  -- it); `badge` names the section of the orb pill
@@ -403,11 +405,12 @@ local function DrawBackground()
       a = {atlas = atlas, crc = CRC32(sprite)}
     end
   end
-  local w = 1920
+  local w, h = VRFW.screen_space.cover()
   if OVERLAY.on ~= nil then
     -- the overlay form: the walk map seen from above, live or its picture (1080 high, as wide as its own aspect, centred:
-    -- a 16:9 screen cuts its sides, a 21:9 one shows it whole)
-    a, w = OVERLAY.on.picture, G.PICTURE_W
+    -- a 16:9 screen cuts its sides, a 21:9 one shows it whole, a wider one draws it larger)
+    local grow = math.max(1, w / G.PICTURE_W)
+    a, w, h = OVERLAY.on.picture, G.PICTURE_W * grow, 1080 * grow
   end
   -- Kit.texture answers false while the atlas loads, so the and / or idiom (which turns false into nil) is not used.
   local tc = nil
@@ -425,7 +428,7 @@ local function DrawBackground()
     end
   end
   if tc then
-    Kit.textured_quad(L_BACK, 0, tc, a.crc, G.CX, 540, w, 1080)
+    Kit.textured_quad(L_BACK, 0, tc, a.crc, G.CX, 540, w, h)
   else
     Kit.hide_off_screen(L_BACK, 0)
   end
@@ -1663,8 +1666,8 @@ local function Decide()
   end
   Log("match", board.key, tile.id, "game", tile.game, "difficulty", tile.difficulty, "level", tile.level)
   if challenge ~= nil then
-    -- the in-match half of the challenge: its aura and move rules (the supplied squad plays the row without them)
-    challenge.arm_auras(tile.game, supplied and challenge.SUPPLY_ROW or tile.difficulty, beaten)
+    -- the in-match half of the challenge: its aura and move rules (the supplied squad's row keeps only the auras the challenge always refuses)
+    challenge.arm_auras(tile.game, supplied and challenge.SUPPLY_ROW or tile.difficulty, beaten, tile.difficulty)
   end
   VRFW.param.clear(VRFW.chain.P_SUPPLIED)
   if supplied then
@@ -2043,6 +2046,8 @@ function OnSetupLayer(a1, a2)
     Kit.hide_off_screen(a1, a2)                -- DrawAll draws what is used when the anchor opens
     if a1 == L_TILE then
       DropEngineZone(a1, a2)
+    elseif a1 == L_UI and a2 == 0 and OVERLAY.on ~= nil and OVERLAY.on.look ~= nil then
+      funcLuaMenuCommand(C.DRAW_PRIORITY, a1, a2, OVERLAY.RING_PRIORITY, true)
     end
   elseif a1 == L_GUIDE_LINE then
     HideGuideLine()

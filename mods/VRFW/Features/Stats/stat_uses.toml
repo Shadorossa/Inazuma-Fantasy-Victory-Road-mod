@@ -1,5 +1,5 @@
 type = "VRFW.Character.StatUse"
-# The game's own stat uses, every reader of a player's match stats in nie.exe v7.2.1 whose match action is proven
+# The game's own stat uses, every reader of a player's match stats in nie.exe v7.3.1 whose match action is proven
 # (docs/framework/match-stat-formulas.md has each formula, its proof and the readers left out):
 # * the stat part of a battle's power (StatTerm, docs/framework/match-ai.md «model: stat part»; a point adds 1 power, a
 #   half-weighted one 0.5, then the battle's rates multiply the sum): dribble duel technique + control + kick / 2;
@@ -357,15 +357,13 @@ order = 45
 id = "line_duel_break_pressure"
 stat = "pressure"
 name = {
+  all = "突破",
   en = "Breakthrough",
   es = "Abrirse paso",
   fr = "Percée",
   de = "Durchbruch",
   it = "Superare l'avversario",
   pt = "Investida",
-  ja = "突破",
-  zh_hans = "突破",
-  zh_hant = "突破",
 }
 per_point = 1
 rule = "vrfw_stat_use_percent_rule"

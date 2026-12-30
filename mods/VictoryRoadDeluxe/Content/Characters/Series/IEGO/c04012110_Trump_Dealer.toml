@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Trump_Dealer"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#677390", face = "#FFE1B1", iris = "#A9D24F", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#677390", face = "#FFE1B1", iris = "#A9D24F" }
 stats = { kick = 208, control = 285, technique = 174, pressure = 181, physical = 166, intelligence = 205, agility = 188, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Burning_Bomb" = 14,
-  "VR.Technique.Kangaroo_Kick" = 23,
-  "VR.Technique.Katana_Kick" = 33,
-}
+[techniques]
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Burning_Bomb" = 14
+"VR.Technique.Kangaroo_Kick" = 23
+"VR.Technique.Katana_Kick" = 33
 
-[edit.passive]
-name = {
-  en = "Forest Pack",
-  es = "Manada de Bosque",
-  fr = "Meute de Forêt",
-  de = "Wald-Rudel",
-  it = "Branco di Foresta",
-  pt = "Matilha de Floresta",
-  ja = "林の群れ",
-  zh_hans = "林之群",
-  zh_hant = "林之群",
-}
+[passive]
+name = "Forest_Pack"
 effects = { physical = "+3%", to = "forest" }

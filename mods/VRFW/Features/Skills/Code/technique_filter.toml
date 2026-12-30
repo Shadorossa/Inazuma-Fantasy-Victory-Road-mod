@@ -58,31 +58,24 @@ fallback = 1
 
 # ------------------------------------------------------------------------------------------------ commands
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TECHNIQUE_FILTER_VALUES"
-handler = "TechniqueFilter.CmdValues"
+[commands]
+prefix = "CMND_VRFW_TECHNIQUE_FILTER_"
+handlers = "TechniqueFilter"
+list = [
+  { name = "VALUES", handler = "CmdValues" },
 
-# (save id, n, value 1, ..., value n) -> true: the tension values ticked in that saved filter (n < 0 = forget it)
-[[VRFW.Command]]
-name = "CMND_VRFW_TECHNIQUE_FILTER_KEEP"
-handler = "TechniqueFilter.CmdKeep"
+  # (save id, n, value 1, ..., value n) -> true: the tension values ticked in that saved filter (n < 0 = forget it)
+  { name = "KEEP", handler = "CmdKeep" },
 
-# (save id) -> n, value 1, ..., value n: the tension values kept for that saved filter (-1 = none kept)
-[[VRFW.Command]]
-name = "CMND_VRFW_TECHNIQUE_FILTER_KEPT"
-handler = "TechniqueFilter.CmdKept"
+  # (save id) -> n, value 1, ..., value n: the tension values kept for that saved filter (-1 = none kept)
+  { name = "KEPT", handler = "CmdKept" },
 
-[[VRFW.Command]]
-# () -> tension rows, added tabs, then per tab: index, text key, icon, icon off, symbol, rows, then text key / name per row
-name = "CMND_VRFW_TECHNIQUE_FILTER_TABS"
-handler = "TechniqueFilter.CmdTabs"
+  # () -> tension rows, added tabs, then per tab: index, text key, icon, icon off, symbol, rows, then text key / name per row
+  { name = "TABS", handler = "CmdTabs" },
 
-[[VRFW.Command]]
-# () -> n, then per option row: its row in the window, its tab's text key, its name, on (docs/framework/technique-filter.md)
-name = "CMND_VRFW_TECHNIQUE_FILTER_OPTIONS"
-handler = "TechniqueFilter.CmdOptions"
+  # () -> n, then per option row: its row in the window, its tab's text key, its name, on (docs/framework/technique-filter.md)
+  { name = "OPTIONS", handler = "CmdOptions" },
 
-[[VRFW.Command]]
-# (tab text key, row name, on) -> true: an option row's state for the session
-name = "CMND_VRFW_TECHNIQUE_FILTER_OPTION_SET"
-handler = "TechniqueFilter.CmdOptionSet"
+  # (tab text key, row name, on) -> true: an option row's state for the session
+  { name = "OPTION_SET", handler = "CmdOptionSet" },
+]

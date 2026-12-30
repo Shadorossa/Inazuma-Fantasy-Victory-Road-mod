@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Byrd_Stryke"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#CC8274", face = "#F8C89A", iris = "#7B5F95", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#CC8274", face = "#F8C89A", iris = "#7B5F95" }
 growth_pattern = "specialist"
 stats = { kick = 231, control = 198, technique = 223, pressure = 213, physical = 223, intelligence = 262, agility = 189, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 7,
-  "VR.Technique.Acrobotics" = 20,
-  "VR.Technique.Okehazama_Ravine" = 30,
-  "VR.Technique.Pancake_Defence" = 36,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 7
+"VR.Technique.Acrobotics" = 20
+"VR.Technique.Okehazama_Ravine" = 30
+"VR.Technique.Pancake_Defence" = 36
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

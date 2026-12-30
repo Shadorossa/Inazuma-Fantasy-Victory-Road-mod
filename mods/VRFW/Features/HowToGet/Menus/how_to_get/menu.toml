@@ -1,0 +1,34 @@
+type = "VRFW.Menu"
+
+# The window «How to get it», vrfw_how_to_get_menu (its script beside this file; docs/framework/how-to-get.md), over the menu
+# that asks. A list screen (preset VRFW.list_screen): every shape, crest and piece of map is a plate, every text a text
+# line, and the item's icon is a quad of its own (left, and the big one of a shop or an achievement); a player's mini-face
+# takes its place on VRFW's list card portrait (vrfw_pc_face).
+[[VRFW.MenuScreen]]
+name = "vrfw_how_to_get_menu"
+preset = "VRFW.list_screen"
+script = "vrfw_how_to_get_menu.lua"
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "vrfw_how_to_get_plate", object = "vrfw_pc_plate", count = 84 },
+    { layer = "vrfw_how_to_get_icon", object = "vrfw_pick_overlay", count = 2 },
+    { layer = "vrfw_how_to_get_face", object = "vrfw_pc_face", count = 2 },
+    { layer = "vrfw_how_to_get_text", object = "save01_02_list_item", count = 64 },
+]
+# Up / Down and L1 / R1 choose another way, Accept, Back and right click close.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.how_to_get_before", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.how_to_get_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VRFW.how_to_get_before", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VRFW.how_to_get_next", flag = 1 },
+]
+# the plain shapes, the window's own and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/220_img/vrfw_how_to_get/vrfw_how_to_get.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lawrence_Leepson"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#314359", face = "#FFE1B1", iris = "#FF496B", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#314359", face = "#FFE1B1", iris = "#FF496B" }
 stats = { kick = 198, control = 209, technique = 215, pressure = 230, physical = 211, intelligence = 228, agility = 286, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gyro_Blocker" = 13,
-  "VR.Technique.Wormhole" = 20,
-  "VR.Technique.Bridge_To_Nowhere" = 30,
-  "VR.Technique.Close_Counter" = 51,
-}
+[techniques]
+"VR.Technique.Gyro_Blocker" = 13
+"VR.Technique.Wormhole" = 20
+"VR.Technique.Bridge_To_Nowhere" = 30
+"VR.Technique.Close_Counter" = 51
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

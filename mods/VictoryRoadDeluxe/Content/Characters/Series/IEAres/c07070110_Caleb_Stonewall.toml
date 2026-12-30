@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Caleb_Stonewall@Ares"
 tags = ["rebel", "striker"]
-
-[edit.base]
-birthday = { month = 2, day = 8 }
-
-[edit.model]
-colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D", skin = "#F1CE98" }
-
-[edit.param]
+colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D", zones = { hair = "c07070110_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = { level = 13, grade = 1 },
-  "VR.Technique.Triple_Boost" = 20,
-  "VR.Technique.Foul_Offence" = 30,
-  "VR.Technique.Emperor_Penguin_No_2" = 38,
-}
+[base]
+birthday = { month = 2, day = 8 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Killer_Slide" = { level = 13, grade = 1 }
+"VR.Technique.Triple_Boost" = 20
+"VR.Technique.Foul_Offence" = 30
+"VR.Technique.Emperor_Penguin_No_2" = 38
+
+[passive]
 name = {
   en = "Wall of Fire",
   es = "Pared de fuego",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { shot_power = "+6%", on = "VR.Event.Foul_Suffered", stack = { max = 1, seconds = 20 } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rebel"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rebel"

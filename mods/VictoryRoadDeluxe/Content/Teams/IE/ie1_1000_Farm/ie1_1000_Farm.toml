@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "farm"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-tactics = ["VR.Technique.Virtuoso", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Trinity_Force"]
-appears = [{ list = "bb_stadium", category = "main", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+tactics = [
+  "VR.Technique.Virtuoso",
+  "VR.Technique.Shaolin_Flashstep_Formation",
+  "VR.Technique.Trinity_Force",
+]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_01",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Farm"]
-description = 0
 formation = 0x0A75FAB9
 kit = "VR.Kit.Farm"
 emblem = "VR.Crest.Farm"
-skills = []
 stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 captain = "VR.Character.Tom_Walters"
 members = [

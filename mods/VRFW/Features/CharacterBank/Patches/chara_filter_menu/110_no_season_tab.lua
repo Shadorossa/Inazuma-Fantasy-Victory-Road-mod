@@ -4,11 +4,11 @@ do
   local ALL_TYPE = 9          -- list item type of the "all of a category" params
 
   local trimmed = setmetatable({}, { __mode = "k" })   -- game tab table -> the table the window gets
-  local trimmed_entry = setmetatable({}, { __mode = "k" })   -- game tab table -> whether its table has the tab (a window lists it or not)
+  local trimmed_tabs = setmetatable({}, { __mode = "k" })   -- game tab table -> how many declared tabs its table has (a window lists more or fewer)
 
-  -- the tab a mod declares in the season slot (VRFW.chara_filter_tab), or nil; `added` = for a list without that slot
-  local function mod_tab(added)
-    return VRFW.chara_filter_tab ~= nil and VRFW.chara_filter_tab.entry(added) or nil
+  -- the tabs mods declare in the season slot (VRFW.chara_filter_tab), {} = none; `added` = for a list without that slot
+  local function mod_tabs(added)
+    return VRFW.chara_filter_tab ~= nil and VRFW.chara_filter_tab.entries(added) or {}
   end
 
   local function without_season(tabs)
@@ -20,13 +20,13 @@ do
       return tabs
     end
     local season = last.tabIconType == SEASON_TAB_ICON
-    -- a list without the season slot (the album's) gets the tab after its last one when the framework extended it
-    local entry = mod_tab(not season)
-    if not season and entry == nil then
+    -- a list without the season slot (the album's) gets the tabs after its last one when the framework extended it
+    local entries = mod_tabs(not season)
+    if not season and #entries == 0 then
       return tabs
     end
     local copy = trimmed[tabs]
-    if copy == nil or trimmed_entry[tabs] ~= (entry ~= nil) then
+    if copy == nil or trimmed_tabs[tabs] ~= #entries then
       copy = {}
       for i = 1, #tabs do
         copy[i] = tabs[i]
@@ -34,20 +34,20 @@ do
       if season then
         copy[#tabs] = nil
       end
-      if entry ~= nil then
-        copy[#copy + 1] = entry
-        VRFW.host.command(VRFW.commands.VRFW_LOG, "no_season", "chara_filter_menu", "declared tab in the season slot (" .. #copy .. " tabs)")
+      if #entries > 0 then
+        for _, entry in ipairs(entries) do copy[#copy + 1] = entry end
+        VRFW.host.command(VRFW.commands.VRFW_LOG, "no_season", "chara_filter_menu", #entries .. " declared tab(s) in the season slot (" .. #copy .. " tabs)")
       else
         VRFW.host.command(VRFW.commands.VRFW_LOG, "no_season", "chara_filter_menu", "season tab left out (" .. #copy .. " tabs)")
       end
       trimmed[tabs] = copy
-      trimmed_entry[tabs] = entry ~= nil
+      trimmed_tabs[tabs] = #entries
     end
     return copy
   end
 
   local function season_all(params)
-    if type(params) ~= "table" or mod_tab() ~= nil then
+    if type(params) ~= "table" or #mod_tabs() > 0 then
       return
     end
     local has_all = false

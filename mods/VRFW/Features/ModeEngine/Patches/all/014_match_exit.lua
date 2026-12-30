@@ -169,6 +169,19 @@ do
       return true
     end
 
+    -- The game's Step, then ours: its results go on as they are (it runs every frame of every menu, no table).
+    local function stepped(...)
+      pcall(step)
+      return ...
+    end
+    local function wrap_step()
+      local f = rawget(_ENV, "Step")
+      if type(f) ~= "function" then return end
+      rawset(_ENV, "Step", function(...)
+        return stepped(f(...))
+      end)
+    end
+
     local function gauge(why)
       return function(now, need)
         if type(now) == "number" and type(need) == "number" and need > 0 and now >= need then X.arm(why) end
@@ -178,7 +191,7 @@ do
     wrap("UpdateGameRetireProgress", gauge("pause prompt"))
     wrap("OnInit", init_check)
     wrap("OnOpenLayer", opened)
-    wrap("Step", step)
+    wrap_step()
     local VH = VRFW.host
     if X.stem ~= "?" and type(VH) == "table" and type(VH.on) == "function" then
       pcall(VH.on, X.stem, "OnInit", { hosted_only = true, id = "VRFW.match_exit", phase = "after", fn = function(r, ...)

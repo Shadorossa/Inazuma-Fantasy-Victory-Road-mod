@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ken_Dough"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#C2A478", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#524C40", face = "#F7E5CB", iris = "#000000", skin = "#F6E5CB" }
 growth_pattern = "specialist"
 stats = { kick = 149, control = 281, technique = 244, pressure = 198, physical = 142, intelligence = 251, agility = 194, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sidewinder" = 15,
-  "VR.Technique.Flying_Fish" = 23,
-  "VR.Technique.Rising_Dragon" = 44,
-  "VR.Technique.Bouncing_Bunny" = 51,
-}
+[techniques]
+"VR.Technique.Sidewinder" = 15
+"VR.Technique.Flying_Fish" = 23
+"VR.Technique.Rising_Dragon" = 44
+"VR.Technique.Bouncing_Bunny" = 51
 
-[edit.passive]
-name = {
-  en = "Rebound Legacy",
-  es = "Herencia Remate rebotado",
-  fr = "Héritage du Rebond",
-  de = "Abpraller-Erbe",
-  it = "Eredità del Rimbalzo",
-  pt = "Herança do Ressalto",
-  ja = "リバウンドの継承",
-  zh_hans = "反弹之传承",
-  zh_hant = "反彈之傳承",
-}
+[passive]
+name = "Rebound_Legacy"
 effects = { technique_power = "+8%", if = { technique = { family = "Rebound" } }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"

@@ -6,16 +6,102 @@ layer = "soccer11_06_p1_formation_status_graph_param_num"
 
 # A move's power keeps the width of 4 digits wherever it is drawn: the move row (soccer11_09_formation_chara_skill and
 # every copy of it) and the move detail card (team02_02_skill_detail_info, team02_02_override_skill_info and copies).
-# Both numbers are right-aligned at their joint `_num_at01`, so a 5th or 6th digit squeezes leftwards inside the 4-digit
-# width instead of running into the move name (Menus/technique_power_digits.toml raises what they can show).
+# Both numbers are right-aligned, so a 5th or 6th digit squeezes leftwards inside the 4-digit width instead of running
+# into the move name (Menus/technique_power_digits.toml raises what they can show).
 [[add]]
 id = "move_row_power"
-node = "_num_at01"
 number = "num_at_cmd01"
 digits = 4
 
 [[add]]
 id = "move_card_power"
-node = "_num_at01"
 number = "0x84823C25"  # the move detail card's power number (its setting name is not known)
 digits = 4
+
+# The match powers show up to 999999999 (Menus/match_power_digits.toml). The shot, breach and save telops
+# (soccer10_25_breach_save_probability_telop and _enemy, and their copies) and the shot and keeper demos
+# (soccer10_29_shoot_demo_power, soccer10_28_keeper_demo_power) hold 6 digits on their plates.
+[[add]]
+id = "telop_technique_power"
+number = "num_br_tech_at01"
+digits = 6
+
+[[add]]
+id = "telop_bond_power"
+number = "num_br_bond_at01"
+digits = 6
+
+[[add]]
+id = "telop_total_power"
+number = "num_br_total_at01"
+digits = 6
+
+[[add]]
+id = "telop_keeper_power"
+number = "num_br_kp01"
+digits = 6
+
+[[add]]
+id = "shot_demo_power"
+number = "num_br2_type01"
+digits = 6
+
+[[add]]
+id = "keeper_demo_power"
+number = "num_br2_bate01"
+digits = 6
+
+# The keeper damage popup (soccer02_41_kp_damage_pop) and the duel line (soccer08_24_focus_cover_line_num: the AT / DF of
+# the duelling players, its bonus and the ball's AT) keep the 5 digits they were drawn for.
+[[add]]
+id = "keeper_damage"
+number = "num_kp_damage01"
+digits = 5
+
+[[add]]
+id = "duel_line_power"
+number = "num_cover01"
+digits = 5
+
+[[add]]
+id = "duel_line_power_other"
+number = "num_cover02"
+digits = 5
+
+[[add]]
+id = "duel_line_bonus"
+number = "num_cover03"
+digits = 5
+
+[[add]]
+id = "duel_line_ball_power"
+number = "num_at_ball01"
+digits = 5
+
+# The bank counters: a 5th digit stays inside the width of 4, beside the word before them.
+[[add]]
+id = "bank_free_places"
+number = "0x2F84A41A"
+digits = 4
+
+[[add]]
+id = "bank_free_places_low"
+number = "0xA367F1DA"
+digits = 4
+
+[[add]]
+id = "bank_player_count"
+number = "0xF00D9B50"
+digits = 4
+
+# The midfielders and forwards of the formation panel have a dash right before them: a 10 stays in the width of one
+# digit. The defenders have free room on their left (Menus/formation_number_digits.toml).
+[[add]]
+id = "formation_midfielders"
+number = "num_formation01_02"
+digits = 1
+
+[[add]]
+id = "formation_forwards"
+number = "num_formation01_03"
+digits = 1

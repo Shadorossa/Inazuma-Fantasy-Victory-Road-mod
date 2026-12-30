@@ -4,21 +4,9 @@
 -- Skips goal scenes while the active ruleset has `[play] goal_scenes = false` (state key match.goal_scenes = 0).
 
 local Live = VRFW.match.live
-local Memory = VRFW.memory
+local running_event = VRFW.match.running_event
 local ARM_MS = 20000               -- the skip ends this long after the goal at the latest
 local NO_GOAL_MS = 6000
-
-local EVM_CURRENT = 0x9154         -- event manager: current slot index (u32)
-local EVM_SLOTS = 20
-local EVM_STRIDE = 0x7E0
-local SLOT_STATE = 0x508           -- u8: 8 = playing
-local SLOT_TIMELINE = 0x4E8        -- ptr: the event's timeline
-local SLOT_CUTS = 0x5B0            -- ptr / u32 (+0x5B8): the cut table EventSeek needs
-local SLOT_CUT_COUNT = 0x5B8
-local SLOT_FREE_SEEK = 0x7C0       -- u8: seek allowed without a cut table
-local SLOT_SKIP_TO = 0x7BC         -- f32: the retail skip's target (-1 = none)
-local TL_STATE = 0x4B              -- u8: 4 = ended
-local PLAYING = 8
 
 local armed_at = nil
 local seen_goal_state = false
@@ -28,8 +16,6 @@ local failed = false               -- a declaration is off: logged once, nothing
 local function off()
   return VRFW.state("match.goal_scenes") == 0
 end
-
-local rd = Memory.read
 
 local function arm(why)
   if not off() then return end
@@ -47,44 +33,29 @@ local function disarm(why)
   seen_goal_state = false
 end
 
+local function fail(why)
+  if not failed then
+    failed = true
+    VRFW.log("goal scenes off: " .. why .. ": the goal events play as the game's")
+  end
+end
+
 local function end_current()
-  local ok, mgr = pcall(VRFW.game.event_manager)
-  if not ok or type(mgr) ~= "number" or mgr == 0 then
-    if not failed then
-      failed = true
-      VRFW.log("goal scenes off: no event manager (" .. tostring(mgr) .. "): the goal events play as the game's")
-    end
-    return false
+  local read, event = pcall(running_event.current)
+  if not read then
+    fail("the running event cannot be read (" .. tostring(event) .. ")")
+    return
   end
-  local idx = rd("u32", mgr + EVM_CURRENT)
-  if idx == nil or idx >= EVM_SLOTS then return false end
-  local slot = mgr + idx * EVM_STRIDE
-  local tl = rd("ptr", slot + SLOT_TIMELINE)
-  if tl == nil or tl == 0 then return false end
-  if rd("u8", slot + SLOT_STATE) ~= PLAYING or rd("u8", tl + TL_STATE) == 4 then return false end
-  pcall(VRFW.call, "StopEventSounds", slot, 0.0, 1)
-  local cuts = rd("ptr", slot + SLOT_CUTS) or 0
-  local cut_count = rd("u32", slot + SLOT_CUT_COUNT) or 0
-  local free = rd("u8", slot + SLOT_FREE_SEEK) or 0
-  local ok2, e
-  if (cuts ~= 0 and cut_count ~= 0) or free ~= 0 then
-    ok2, e = pcall(VRFW.call, "EventSeek", slot, -1.0)
-  else
-    ok2, e = pcall(VRFW.call, "TimelineSeek", tl, -1.0, 1)
+  if event.why or event.slot.State ~= running_event.PLAYING or event.timeline.State == running_event.TIMELINE_ENDED then
+    return
   end
-  if not ok2 then
-    if not failed then
-      failed = true
-      VRFW.log("goal scenes off: the seek failed (" .. tostring(e) .. "): the goal events play as the game's")
-    end
-    return false
+  local ok, err = pcall(running_event.run_to_end, event)
+  if not ok then
+    fail("the seek failed (" .. tostring(err) .. ")")
+    return
   end
-  VRFW.memory.write("f32", slot + SLOT_SKIP_TO, -1.0)
   skips = skips + 1
-  if skips <= 8 then
-    VRFW.log(string.format("goal scenes off: event of slot %d ended (timeline state %s)", idx, tostring(rd("u8", tl + TL_STATE))))
-  end
-  return true
+  if skips <= 8 then VRFW.log("goal scenes off: event " .. event.label .. " ended") end
 end
 
 VRFW.on("match:start", function(ev)

@@ -1,8 +1,8 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the number fits (content\number_fit\*.toml, scripts\number_fit.lua): [[VRFW.NumberFit]] = a menu
+# Declaration schema of the number fits (docs/framework/number-fit.md): a menu number, or a menu layer whose numbers are
+# squeezed when they have more digits than their place was drawn for.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.NumberFit"
 version = 1
 label = {
@@ -10,17 +10,16 @@ label = {
   es = "Ajuste de números",
 }
 doc = {
-  en = "A menu layer whose numbers are squeezed to fit a number of digits when they are longer.",
-  es = "Una capa de menú cuyos números se comprimen para caber en un número de dígitos cuando son más largos.",
+  en = "A menu number, or a menu layer with its numbers, drawn narrower to fit a number of digits when it is longer.",
+  es = "Un número de menú, o una capa de menú con sus números, que se dibuja más estrecho para caber en un número de dígitos cuando es más largo.",
 }
 
 [add.entry.NumberFit]
-doc = "A menu layer whose numbers are squeezed to the width of `digits` digits when they have more"
-layer = { type = "string", doc = "the layer's name in its menu setting (the name the game's set number command gets); left out with `node` and `number`: every layer that draws that number (copies of its menu object included)" }
-digits = { type = "int", default = 3, min = 1, max = 9, doc = "digits the layout was designed for: a value with more is drawn at that width" }
-shrink = { type = "string", default = "width", doc = "\"width\" (only narrower: same height and baseline) or \"both\" (smaller in both directions)" }
-node = { type = "string", doc = "a joint of the layer's layout that holds one number: only that joint is squeezed, around its own origin, and the rest of the layer keeps its size (needs `number`)" }
-number = { type = "string", doc = "with `node`: the number that decides (its number setting name, or 0x… id)" }
+doc = "A menu number, or a menu layer with its numbers, drawn in the width of `digits` digits when it has more"
+layer = { type = "string", doc = "the layer's name in its menu setting (the name the game's set number command gets); left out with `number`: every layer that draws that number (copies of its menu object included)" }
+digits = { type = "int", default = 3, min = 1, max = 9, doc = "digits the place was drawn for: a value with more is drawn in their width" }
+shrink = { type = "string", default = "width", doc = "a whole layer only: \"width\" (only narrower: same height and baseline) or \"both\" (smaller in both directions)" }
+number = { type = "string", doc = "the number setting's name (or its 0x… id): only that number is drawn narrower, around the point it is aligned to, whoever sets it (a script or the game's own code); without it the whole layer is, when a script sets one of its numbers" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.NumberFit.id]

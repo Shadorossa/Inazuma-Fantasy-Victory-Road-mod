@@ -1,0 +1,114 @@
+type = "VRFW.Game.Code"
+
+# The game loses days between two big cards when their rows must be of 5 and of 4 days (11 days from 19 to 30 December
+# 2026: it showed the 20th twice and no 24th, 25th or 26th): it writes the rows of 4 over the rows of 5.
+[[VRFW.Patch]]
+name = "AdventCalendar.EveryDay"
+edit = "Menu.AdventRowsOfFour.AfterFives"
+
+# The advent calendar's small cells (Scripts/advent_days.lua, docs/framework/mod-layout-v2.md section 9k).
+
+# void(calendar menu, cell): fills one of the 60 pooled small cells of CMenuAdventCalendar with its day (v7.2.1 0x1015C00).
+# It runs when a cell comes into view or its day changes, never every frame.
+[[VRFW.Hook]]
+name = "AdventDays.SmallCell"
+kind = "function"
+game = "Menu.AdventSmallCell"
+arguments = ["ptr", "u32"]
+apply = "script"
+
+# void(calendar menu, { cell layer, instance, node }): the cursor comes to a cell; the card at the foot shows the prize of a
+# claimed day and hides on any other (v7.2.1 0x101BF80). It runs when the focus changes, never every frame.
+[[VRFW.Hook]]
+name = "AdventDays.CellFocus"
+kind = "function"
+game = "Menu.AdventCellFocus"
+arguments = ["ptr", "ptr"]
+apply = "script"
+
+# The day of a player gives him and no prize: the press on his cell, «receive all», the roll of a prize and the prize the
+# card at the foot asks for. The last two are installed only when a mod declares such a day; the focus, the press and
+# «receive all» are also of Scripts/advent_months.lua.
+# void(calendar menu, cell layer name hash*): a cell is pressed.
+[[VRFW.Hook]]
+name = "AdventDays.CellPress"
+kind = "function"
+game = "Menu.AdventCellPress"
+arguments = ["ptr", "ptr"]
+apply = "script"
+
+# u8(calendar menu): every day left is claimed at once.
+[[VRFW.Hook]]
+name = "AdventDays.ReceiveAll"
+kind = "function"
+game = "Menu.AdventReceiveAll"
+arguments = ["ptr"]
+returns = "u8"
+apply = "script"
+
+# result*(request*, result*): a prize is rolled, here or anywhere else in the game.
+[[VRFW.Hook]]
+name = "AdventDays.PrizeRoll"
+kind = "function"
+game = "Item.PrizeRoll"
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+apply = "script"
+
+# u32*(calendar menu, item*, year, month, day): the item a claimed day gave.
+[[VRFW.Hook]]
+name = "AdventDays.DayPrize"
+kind = "function"
+game = "Menu.AdventDayPrize"
+arguments = ["ptr", "ptr", "u16", "u8", "u8"]
+returns = "ptr"
+apply = "script"
+
+# void(layer, node name hash, shown): shows a node of the layer's model with all it holds (v7.2.1 0x55AFD0).
+[[VRFW.Function]]
+name = "AdventDays.ShowNode"
+game = "Menu.LayerSetNodeVisible"
+arguments = ["ptr", "u32", "u8"]
+
+[[VRFW.Function]]
+name = "AdventDays.LayerFind"
+game = "Menu.LayerFind"
+arguments = ["ptr", "ptr", "i32"]
+returns = "ptr"
+
+[[VRFW.Function]]
+name = "AdventDays.ShowMesh"
+game = "Menu.LayerSetMeshVisible"
+arguments = ["ptr", "u32", "u8"]
+
+[[VRFW.Function]]
+name = "AdventDays.SetSprite"
+game = "Menu.SetLayerSprite"
+arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
+
+# The card at the foot, opened as the game opens it.
+[[VRFW.Function]]
+name = "AdventDays.MotionReset"
+game = "Menu.LayerMotionReset"
+arguments = ["ptr", "u32", "u32"]
+
+[[VRFW.Function]]
+name = "AdventDays.MotionPlay"
+game = "Menu.LayerMotionPlay"
+arguments = ["ptr", "u32", "u32", "u32"]
+
+[[VRFW.Function]]
+name = "AdventDays.ShowLayer"
+game = "Menu.LayerHideBit"
+arguments = ["ptr", "u8", "u8", "u8"]
+
+[[VRFW.Function]]
+name = "AdventDays.FindText"
+game = "Menu.LayerFindText"
+arguments = ["ptr", "u32"]
+returns = "ptr"
+
+[[VRFW.Function]]
+name = "AdventDays.SetText"
+game = "Menu.SetLayerText"
+arguments = ["ptr", "ptr", "u8"]

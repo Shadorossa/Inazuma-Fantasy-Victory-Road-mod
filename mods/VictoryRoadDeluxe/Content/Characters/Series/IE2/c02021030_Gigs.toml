@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gigs"
 tags = ["beast", "wall"]
-
-# His Cross voice, which the game ships as the bank of Grengo's row (owner 2026-12-14); his own row names a generic one.
-[edit.base]
-voice = "c02021070"
-
-[edit.model]
-colours = { hair = "#9F1A1A", face = "#E19084", iris = "", skin = "#E19084" }
-
-[edit.param]
+colours = { hair = "#9F1A1A", face = "#E19084", iris = "#FFBF48" }
 stats = { kick = 198, control = 196, technique = 194, pressure = 235, physical = 242, intelligence = 281, agility = 200, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gravitation" = 20,
-  "VR.Technique.Earthquake" = 30,
-  "VR.Technique.Super_Sumo_Stomp" = 38,
-  "VR.Technique.Warp_Drive" = 46,
-}
+# His Cross voice, which the game ships as the bank of Grengo's row (owner 2026-12-14); his own row names a generic one.
+[base]
+voice = "c02021070"
 
-[edit.passive]
+[techniques]
+"VR.Technique.Gravitation" = 20
+"VR.Technique.Earthquake" = 30
+"VR.Technique.Super_Sumo_Stomp" = 38
+"VR.Technique.Warp_Drive" = 46
+
+[passive]
 name = {
   en = "Gravity Stomp",
   es = "Pisotón gravitatorio",
@@ -37,10 +29,10 @@ name = {
 effects = { shot_block_power = "+8%", if = { ball = { who = "beast", side = "rival" } } }
 
 # The game ships that bank in Japanese only: with English voices it is his generic one under its name.
-[[edit.embed]]
+[[embed]]
 type = "VRFW.Sound"
 
-[[edit.embed.edit]]
+[[embed.edit]]
 kind = "voice"
 bank = "c02021070"
 lang = "en"

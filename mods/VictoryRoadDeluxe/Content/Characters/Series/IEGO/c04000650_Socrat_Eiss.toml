@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Socrat_Eiss"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#9F9F9F", face = "#F8C89A", iris = "#519EA0", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#9F9F9F", face = "#F8C89A", iris = "#519EA0" }
 stats = { kick = 124, control = 207, technique = 292, pressure = 186, physical = 247, intelligence = 203, agility = 162, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Optimal_Trajectory" = 13,
-  "VR.Technique.Snowstorm_Leopard" = 38,
-  "VR.Technique.Illusory_Ball" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Optimal_Trajectory" = 13
+"VR.Technique.Snowstorm_Leopard" = 38
+"VR.Technique.Illusory_Ball" = 38
 
-[edit.passive]
-name = {
-  en = "Contagious Spirit",
-  es = "Contagio de ánimo",
-  fr = "Moral contagieux",
-  de = "Ansteckender Mut",
-  it = "Morale contagioso",
-  pt = "Ânimo contagiante",
-  ja = "伝染する士気",
-  zh_hans = "士气感染",
-  zh_hant = "士氣感染",
-}
+[passive]
+name = "Contagious_Spirit"
 effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

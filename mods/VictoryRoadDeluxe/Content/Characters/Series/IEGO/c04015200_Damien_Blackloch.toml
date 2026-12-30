@@ -1,33 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Damien_Blackloch"
 tags = ["mystic", "divine"]
-
-[edit.model]
 colours = { hair = "#C4F0EB", face = "#FEE0B1", iris = "#697324", skin = "#FFE1B1" }
-
-[edit.param]
 stats = { kick = 294, control = 240, technique = 259, pressure = 173, physical = 213, intelligence = 184, agility = 171, stamina = 219 }
+spirit = { "VR.Keshin.White_Queen" = 20 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Eternal_Blizzard" = 31,
-  "VR.Technique.Spatial_Portal" = 51,
-  "VR.Technique.God_Knows" = 54,
-  "VR.Technique.Dark_Energy_Star" = 82,
-}
+[techniques]
+"VR.Technique.Eternal_Blizzard" = 31
+"VR.Technique.Spatial_Portal" = 51
+"VR.Technique.God_Knows" = 54
+"VR.Technique.Dark_Energy_Star" = 82
 
-[edit.passive]
-name = {
-  en = "Tense Calm",
-  es = "Calma tensa",
-  fr = "Calme tendu",
-  de = "Gespannte Ruhe",
-  it = "Calma tesa",
-  pt = "Calma tensa",
-  ja = "張り詰めた静寂",
-  zh_hans = "紧绷的平静",
-  zh_hant = "緊繃的平靜",
-}
+[passive]
+name = "Tense_Calm"
 effects = { tension_cost = "-3%", if = { score = "winning" }, to = "team" }

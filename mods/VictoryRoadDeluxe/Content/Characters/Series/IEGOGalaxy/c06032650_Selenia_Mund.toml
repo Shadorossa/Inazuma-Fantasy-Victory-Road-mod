@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Selenia_Mund"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#AB6886", face = "#F0CFB0", iris = "#3686AC", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#AB6886", face = "#F0CFB0", iris = "#3686AC" }
 stats = { kick = 232, control = 230, technique = 311, pressure = 201, physical = 174, intelligence = 232, agility = 196, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Holograb" = 8,
-  "VR.Technique.Overclock_Spiral" = 22,
-  "VR.Technique.Stealth_Step" = 38,
-  "VR.Technique.Floral_Fiesta" = 52,
-}
+[techniques]
+"VR.Technique.Holograb" = 8
+"VR.Technique.Overclock_Spiral" = 22
+"VR.Technique.Stealth_Step" = 38
+"VR.Technique.Floral_Fiesta" = 52
 
-[edit.passive]
-name = {
-  en = "Goal Cry",
-  es = "Grito de gol",
-  fr = "Cri de but",
-  de = "Torschrei",
-  it = "Urlo del gol",
-  pt = "Grito de gol",
-  ja = "ゴールの雄叫び",
-  zh_hans = "进球呐喊",
-  zh_hant = "進球吶喊",
-}
+[passive]
+name = "Goal_Cry"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

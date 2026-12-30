@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Reilly_Italot"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#BBBC71", face = "#FFC988", iris = "#896C3C", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#BBBC71", face = "#FFC988", iris = "#896C3C" }
 growth_pattern = "specialist"
 stats = { kick = 225, control = 220, technique = 207, pressure = 251, physical = 181, intelligence = 236, agility = 173, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 1,
-  "VR.Technique.Menacing_Glare" = 9,
-  "VR.Technique.Desert_Blast" = 32,
-  "VR.Technique.Mushroom_Hop" = 49,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 1
+"VR.Technique.Menacing_Glare" = 9
+"VR.Technique.Desert_Blast" = 32
+"VR.Technique.Mushroom_Hop" = 49
 
-[edit.passive]
-name = {
-  en = "Nimble Rebound",
-  es = "Rebote ágil",
-  fr = "Rebond agile",
-  de = "Flinker Abpraller",
-  it = "Rimbalzo agile",
-  pt = "Rebote ágil",
-  ja = "身軽なリバウンド",
-  zh_hans = "敏捷反弹",
-  zh_hant = "敏捷反彈",
-}
+[passive]
+name = "Nimble_Rebound"
 effects = { tension = "+2", on = { event = "VR.Event.Shot_Blocked", by = "rival" }, stack = { max = 3, per = "half" } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ruben_Lamp"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#523E3B", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
+colours = { hair = "#523E3B", face = "#C77454", iris = "#000000", skin = "#C77354", zones = { hair = "c04011400_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 150, control = 151, technique = 192, pressure = 274, physical = 309, intelligence = 240, agility = 224, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Great_Wall" = 14,
-  "VR.Technique.Pancake_Defence" = 37,
-  "VR.Technique.Desert_Drift" = 51,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Great_Wall" = 14
+"VR.Technique.Pancake_Defence" = 37
+"VR.Technique.Desert_Drift" = 51
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

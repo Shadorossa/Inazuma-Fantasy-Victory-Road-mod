@@ -8,15 +8,13 @@ type = "VRFW.Effect"
 id = "sparks"
 group = "particles"
 name = {
+  all = "火花",
   en = "Sparks",
   es = "Chispas",
   fr = "Étincelles",
   de = "Funken",
   it = "Scintille",
   pt = "Faíscas",
-  ja = "火花",
-  zh_hans = "火花",
-  zh_hant = "火花",
 }
 
 [[VRFW.EffectPiece.layers]]
@@ -184,15 +182,13 @@ spin = [-180.0, 180.0]
 id = "snow"
 group = "elements"
 name = {
+  all = "雪",
   en = "Snow",
   es = "Nieve",
   fr = "Neige",
   de = "Schnee",
   it = "Neve",
   pt = "Neve",
-  ja = "雪",
-  zh_hans = "雪",
-  zh_hant = "雪",
 }
 
 [[VRFW.EffectPiece.layers]]
@@ -354,15 +350,12 @@ along_flight = true
 id = "explosion"
 group = "impacts"
 name = {
-  en = "Explosion",
+  all = "Explosion",
   es = "Explosión",
-  fr = "Explosion",
-  de = "Explosion",
   it = "Esplosione",
   pt = "Explosão",
   ja = "爆発",
-  zh_hans = "爆炸",
-  zh_hant = "爆炸",
+  zh = "爆炸",
 }
 
 [[VRFW.EffectPiece.layers]]
@@ -493,12 +486,7 @@ opacity = [[0.0, 1.0], [0.25, 0.2], [0.4, 1.0], [1.0, 0.0]]
 id = "aura"
 group = "light"
 name = {
-  en = "Aura",
-  es = "Aura",
-  fr = "Aura",
-  de = "Aura",
-  it = "Aura",
-  pt = "Aura",
+  all = "Aura",
   ja = "オーラ",
   zh_hans = "光环",
   zh_hant = "光環",
@@ -593,3 +581,333 @@ length = 1.8
 width = 0.3
 color = [[0.0, 1.0, 1.6, 2.4]]
 fade = [4, 8]
+
+[[VRFW.EffectPiece]]
+id = "sky"
+group = "light"
+name = {
+  en = "Starry sky",
+  es = "Cielo de estrellas",
+  fr = "Ciel étoilé",
+  de = "Sternenhimmel",
+  it = "Cielo stellato",
+  pt = "Céu estrelado",
+  ja = "星空",
+  zh_hans = "星空",
+  zh_hant = "星空",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "dome"
+radius = 60.0
+fade = [12, 20]
+
+[VRFW.EffectPiece.layers.paint]
+by = "stars"
+tones = [[0.0, 0.01, 0.01, 0.05], [0.5, 0.06, 0.05, 0.2], [0.8, 1.2, 1.4, 2.2]]
+grain = [24, 12]
+
+[[VRFW.EffectPiece]]
+id = "planet"
+group = "elements"
+name = {
+  en = "Planet",
+  es = "Planeta",
+  fr = "Planète",
+  de = "Planet",
+  it = "Pianeta",
+  pt = "Planeta",
+  ja = "惑星",
+  zh_hans = "行星",
+  zh_hant = "行星",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "ball"
+radius = 1.5
+spin = 20.0
+fade = [8, 12]
+
+[VRFW.EffectPiece.layers.paint]
+by = "clouds"
+tones = [[0.0, 0.02, 0.08, 0.35], [0.45, 0.05, 0.3, 0.6], [0.7, 0.8, 0.95, 1.1]]
+soft = 0.3
+grain = [5, 3]
+
+[[VRFW.EffectPiece]]
+id = "fireball"
+group = "elements"
+name = {
+  en = "Ball of fire",
+  es = "Bola de fuego",
+  fr = "Boule de feu",
+  de = "Feuerball",
+  it = "Palla di fuoco",
+  pt = "Bola de fogo",
+  ja = "火の玉",
+  zh_hans = "火球",
+  zh_hant = "火球",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "ball"
+radius = 0.6
+flow = [0.0, 1.5]
+fade = [6, 10]
+
+[VRFW.EffectPiece.layers.paint]
+by = "flames"
+tones = [[0.0, 0.9, 0.08, 0.01], [0.4, 2.2, 0.6, 0.05], [0.75, 3.0, 2.0, 0.6]]
+soft = 0.2
+grain = [8, 3]
+
+[[VRFW.EffectPiece]]
+id = "fire_column"
+group = "elements"
+name = {
+  en = "Column of fire",
+  es = "Columna de fuego",
+  fr = "Colonne de feu",
+  de = "Feuersäule",
+  it = "Colonna di fuoco",
+  pt = "Coluna de fogo",
+  ja = "火柱",
+  zh_hans = "火柱",
+  zh_hant = "火柱",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "aura"
+radius = 0.8
+top_radius = 1.3
+length = 4.0
+flow = [0.0, 2.0]
+fade = [8, 14]
+
+[VRFW.EffectPiece.layers.paint]
+by = "flames"
+tones = [[0.0, 0.8, 0.05, 0.01], [0.4, 2.2, 0.6, 0.05], [0.75, 3.0, 2.0, 0.6]]
+clear = [[0.0, 0.0], [0.3, 1.0]]
+soft = 0.2
+grain = [10, 3]
+
+[[VRFW.EffectPiece]]
+id = "breaking_rock"
+group = "impacts"
+name = {
+  en = "Rock that breaks",
+  es = "Roca que se rompe",
+  fr = "Rocher qui se brise",
+  de = "Zerbrechender Fels",
+  it = "Roccia che si spezza",
+  pt = "Rocha que se parte",
+  ja = "砕ける岩",
+  zh_hans = "碎裂的岩石",
+  zh_hant = "碎裂的岩石",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "stone"
+radius = 0.9
+facets = true
+fade = [4, 12]
+
+[VRFW.EffectPiece.layers.paint]
+by = "light"
+tones = [[0.0, 0.1, 0.08, 0.07], [0.45, 0.3, 0.25, 0.21], [0.75, 0.55, 0.48, 0.4]]
+soft = 0.05
+
+[VRFW.EffectPiece.layers.shatter]
+at = 30
+pieces = 40
+speed = [2.0, 7.0]
+push = [0.0, 3.0, 0.0]
+
+[[VRFW.EffectPiece]]
+id = "crystals"
+group = "ground"
+name = {
+  en = "Ring of crystals",
+  es = "Corro de cristales",
+  fr = "Cercle de cristaux",
+  de = "Kristallring",
+  it = "Cerchio di cristalli",
+  pt = "Anel de cristais",
+  ja = "水晶の輪",
+  zh_hans = "水晶环",
+  zh_hant = "水晶環",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "crystal"
+radius = 0.25
+length = 1.8
+facets = true
+fade = [2, 14]
+
+[VRFW.EffectPiece.layers.paint]
+by = "light"
+tones = [[0.0, 0.05, 0.25, 0.7], [0.45, 0.3, 0.8, 1.5], [0.75, 1.2, 1.7, 2.2]]
+soft = 0.05
+
+[[VRFW.EffectPiece.layers.moves]]
+at = 0
+size = [0.3, 0.0, 0.3]
+speed = "over"
+
+[[VRFW.EffectPiece.layers.moves]]
+at = 14
+size = [1.0, 1.0, 1.0]
+
+[VRFW.EffectPiece.layers.copies]
+count = 12
+spread = "ring"
+radius = 2.2
+outward = true
+every = 2.0
+turn = [18.0, 40.0, 18.0]
+size = [0.7, 1.4]
+
+[[VRFW.EffectPiece]]
+id = "pillars"
+group = "elements"
+name = {
+  en = "Falling pillars",
+  es = "Columnas que caen",
+  fr = "Piliers qui tombent",
+  de = "Fallende Säulen",
+  it = "Colonne che cadono",
+  pt = "Pilares que caem",
+  ja = "降りそそぐ柱",
+  zh_hans = "坠落的光柱",
+  zh_hant = "墜落的光柱",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "column"
+radius = 0.15
+top_radius = 0.15
+length = 6.0
+sides = 8
+fade = [2, 14]
+
+[VRFW.EffectPiece.layers.paint]
+by = "light"
+tones = [[0.0, 0.5, 0.35, 0.05], [0.45, 1.2, 0.9, 0.25], [0.75, 2.2, 2.0, 1.2]]
+soft = 0.05
+
+[[VRFW.EffectPiece.layers.moves]]
+at = 0
+position = [0.0, 14.0, 0.0]
+speed = "accelerate"
+
+[[VRFW.EffectPiece.layers.moves]]
+at = 12
+position = [0.0, 0.0, 0.0]
+
+[VRFW.EffectPiece.layers.copies]
+count = 9
+spread = "row"
+step = [0.7, 0.0, 0.0]
+every = 3.0
+
+[[VRFW.EffectPiece]]
+id = "storm_cloud"
+group = "elements"
+name = {
+  en = "Storm cloud",
+  es = "Nube de tormenta",
+  fr = "Nuage d’orage",
+  de = "Gewitterwolke",
+  it = "Nube temporalesca",
+  pt = "Nuvem de tempestade",
+  ja = "雷雲",
+  zh_hans = "雷云",
+  zh_hant = "雷雲",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "cloud"
+radius = 1.4
+stretch = [1.8, 0.7, 1.2]
+fade = [14, 20]
+
+[VRFW.EffectPiece.layers.paint]
+by = "light"
+tones = [[0.0, 0.05, 0.05, 0.1], [0.4, 0.15, 0.16, 0.25], [0.7, 0.4, 0.42, 0.55]]
+soft = 0.1
+
+[[VRFW.EffectPiece]]
+id = "slash"
+group = "impacts"
+name = {
+  en = "Slash",
+  es = "Tajo",
+  fr = "Entaille",
+  de = "Hieb",
+  it = "Fendente",
+  pt = "Corte",
+  ja = "斬撃",
+  zh_hans = "斩击",
+  zh_hant = "斬擊",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "slash"
+radius = 1.6
+width = 0.4
+color = [[0.0, 1.0, 1.8, 2.6]]
+fade = [0, 8]
+
+[VRFW.EffectPiece.layers.paint]
+by = "length"
+tones = [[0.0, 0.3, 0.8, 2.0], [0.7, 1.6, 2.2, 2.8]]
+reveal = [[0.0, 0.0], [0.5, 1.0], [1.0, 2.0]]
+
+[[VRFW.EffectPiece]]
+id = "ribbon"
+group = "trails"
+name = {
+  en = "Ribbon that winds",
+  es = "Cinta que se enrosca",
+  fr = "Ruban qui s’enroule",
+  de = "Gewundenes Band",
+  it = "Nastro a spirale",
+  pt = "Fita em espiral",
+  ja = "渦巻くリボン",
+  zh_hans = "盘旋的丝带",
+  zh_hant = "盤旋的絲帶",
+}
+
+[[VRFW.EffectPiece.layers]]
+
+[VRFW.EffectPiece.layers.shape]
+form = "ribbon"
+points = [[0.9, 0.0, 0.0], [0.0, 0.4, 0.9], [-0.9, 0.8, 0.0], [0.0, 1.2, -0.9], [0.8, 1.6, 0.0], [0.0, 2.0, 0.7], [-0.6, 2.4, 0.0]]
+width = 0.22
+taper = [0.2, 0.2]
+fade = [0, 8]
+
+[VRFW.EffectPiece.layers.paint]
+by = "length"
+tones = [[0.0, 1.8, 0.4, 1.0], [0.6, 2.4, 1.4, 0.5]]
+soft = 1.0
+reveal = [[0.0, 0.0], [0.5, 1.0], [1.0, 2.0]]

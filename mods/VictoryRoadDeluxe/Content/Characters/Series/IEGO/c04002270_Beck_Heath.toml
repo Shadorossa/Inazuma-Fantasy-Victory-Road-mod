@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Beck_Heath"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#BFADB5", face = "#ECB990", iris = "#738E8A", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#BFADB5", face = "#ECB990", iris = "#738E8A" }
 stats = { kick = 201, control = 324, technique = 171, pressure = 188, physical = 147, intelligence = 290, agility = 144, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 1,
-  "VR.Technique.Zigzag_Spark" = 2,
-  "VR.Technique.Easy_Breezy" = 20,
-  "VR.Technique.Maestros_Call" = 22,
-}
+[techniques]
+"VR.Technique.Illusory_Ball" = 1
+"VR.Technique.Zigzag_Spark" = 2
+"VR.Technique.Easy_Breezy" = 20
+"VR.Technique.Maestros_Call" = 22
 
-[edit.passive]
-name = {
-  en = "Captain's Armband",
-  es = "Brazalete de capitán",
-  fr = "Brassard de capitaine",
-  de = "Kapitänsbinde",
-  it = "Fascia da capitano",
-  pt = "Braçadeira de capitão",
-  ja = "キャプテンマーク",
-  zh_hans = "队长袖标",
-  zh_hant = "隊長袖標",
-}
+[passive]
+name = "Captains_Armband"
 effects = { tension_cost = "-3%", to = "team" }

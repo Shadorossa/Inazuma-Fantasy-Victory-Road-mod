@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Misty_Aul"
 tags = ["brain", "wall"]
-
-[edit.model]
 colours = { hair = "#7B6478", face = "#9DA2A8", iris = "#E4DD35", skin = "#9DA2A7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 165, control = 284, technique = 257, pressure = 142, physical = 205, intelligence = 217, agility = 257, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Magmire" = 4,
-  "VR.Technique.Volcanic_Flight" = 10,
-  "VR.Technique.Body_Shield" = 38,
-  "VR.Technique.Swallow_Counter" = 48,
-}
+[techniques]
+"VR.Technique.Magmire" = 4
+"VR.Technique.Volcanic_Flight" = 10
+"VR.Technique.Body_Shield" = 38
+"VR.Technique.Swallow_Counter" = 48
 
-[edit.passive]
-name = {
-  en = "Collective Drive",
-  es = "Impulso colectivo",
-  fr = "Élan collectif",
-  de = "Gemeinsamer Schwung",
-  it = "Slancio collettivo",
-  pt = "Impulso coletivo",
-  ja = "全員の勢い",
-  zh_hans = "集体冲劲",
-  zh_hant = "集體衝勁",
-}
+[passive]
+name = "Collective_Drive"
 effects = { tension = "+1", on = { event = "VR.Event.Duel_Won", by = "teammate" }, stack = { max = 3, per = "half" } }
 caps = ["own_total", "own_open"]

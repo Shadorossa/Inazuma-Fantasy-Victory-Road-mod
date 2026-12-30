@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cheung_Po"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#1C1413", face = "#E4A363", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#1C1413", face = "#E4A363" }
 stats = { kick = 157, control = 232, technique = 215, pressure = 271, physical = 158, intelligence = 250, agility = 162, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 1,
-  "VR.Technique.Killer_Slide" = 16,
-  "VR.Technique.Swallow_Counter" = 30,
-  "VR.Technique.Spider_Web" = 44,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 1
+"VR.Technique.Killer_Slide" = 16
+"VR.Technique.Swallow_Counter" = 30
+"VR.Technique.Spider_Web" = 44
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

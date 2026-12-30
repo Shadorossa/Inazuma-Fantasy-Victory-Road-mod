@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Quinn_Whitebridge"
 tags = ["speedster", "mystic"]
-
-[edit.model]
-colours = { hair = "#F5F5F5", face = "#F0CFB0", iris = "#000000", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#757575", face = "#F0CFB0", iris = "#000000" }
 stats = { kick = 221, control = 258, technique = 227, pressure = 181, physical = 180, intelligence = 184, agility = 169, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Eternal_Blizzard" = 11,
-  "VR.Technique.Easy_Breezy" = 21,
-  "VR.Technique.Fugue_Wave" = 45,
-  "VR.Technique.Big_Ball_Trick" = 46,
-}
 spirit = { "VR.Keshin.Black_Queen" = 1 }
 
-[edit.passive]
-name = {
-  en = "Swift Wind",
-  es = "Viento veloz",
-  fr = "Vent rapide",
-  de = "Flinker Wind",
-  it = "Vento veloce",
-  pt = "Vento veloz",
-  ja = "疾風",
-  zh_hans = "疾风",
-  zh_hant = "疾風",
-}
+[techniques]
+"VR.Technique.Eternal_Blizzard" = 11
+"VR.Technique.Easy_Breezy" = 21
+"VR.Technique.Fugue_Wave" = 45
+"VR.Technique.Big_Ball_Trick" = 46
+
+[passive]
+name = "Swift_Wind"
 effects = { move_speed = "+2%", per = { who = "speedster", max = 4 }, to = "speedster" }

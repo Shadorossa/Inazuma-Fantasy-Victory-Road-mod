@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
 # GK/MF · mountain
-[[edit]]
-id = "VR.Character.Alessandro_Il_Grande@GO1"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#534965", face = "#F1B67C", iris = "#D5494A", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#534965", face = "#F1B67C", iris = "#D5494A" }
 stats = { kick = 190, control = 243, technique = 186, pressure = 216, physical = 158, intelligence = 248, agility = 258, stamina = 203 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fingers_Of_Gaia" = 1,
-  "VR.Technique.Dust_Devil" = 1,
-  "VR.Technique.Power_Spike" = 26,
-  "VR.Technique.Capable_Hands" = 62,
-}
 spirit = { "VR.Keshin.Gigante" = 20 }
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[techniques]
+"VR.Technique.Fingers_Of_Gaia" = 1
+"VR.Technique.Dust_Devil" = 1
+"VR.Technique.Power_Spike" = 26
+"VR.Technique.Capable_Hands" = 62
+
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

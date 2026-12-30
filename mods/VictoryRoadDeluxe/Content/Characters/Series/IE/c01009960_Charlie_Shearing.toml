@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Charlie_Shearing"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#E09F8D", face = "#E7B06F", iris = "#000000", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#E09F8D", face = "#E7B06F", iris = "#000000", zones = { face = "c01009960_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 190, technique = 178, pressure = 211, physical = 247, intelligence = 236, agility = 196, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Super_Armadillo" = 12,
-  "VR.Technique.Sumo_Stomp" = 15,
-  "VR.Technique.The_Wall" = 30,
-  "VR.Technique.Earthquake" = 38,
-}
+[techniques]
+"VR.Technique.Super_Armadillo" = 12
+"VR.Technique.Sumo_Stomp" = 15
+"VR.Technique.The_Wall" = 30
+"VR.Technique.Earthquake" = 38
 
-[edit.passive]
+[passive]
 name = {
   en = "Tireless Fence",
   es = "Valla incansable",

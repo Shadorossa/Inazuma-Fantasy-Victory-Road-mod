@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Axel_Blaze@IE1"
 tags = ["striker", "acrobat"]
-
-[edit.model]
-colours = { hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B" }
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 194 }
 growth = "normal"
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado" = { level = 1, grade = 1 },
-  "VR.Technique.Fireball_Storm" = 1,
-  "VR.Technique.Grand_Fire" = 1,
-  "VR.Technique.Fireball_Screw" = 38,
-}
 spirit = { "VR.Keshin.Surtr" = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Fire_Tornado" = { level = 1, grade = 1 }
+"VR.Technique.Fireball_Storm" = 1
+"VR.Technique.Grand_Fire" = 1
+"VR.Technique.Fireball_Screw" = 38
+
+[passive]
 name = {
   en = "Scoring Flame",
   es = "Llama goleadora",
@@ -34,26 +26,26 @@ name = {
 }
 effects = { shot_power = "+5%", to = "raimon_rosters" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 163 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 211 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 198 }
 rank = 5
 growth = "normal"
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Fire_Tornado" = 1,
   "VR.Technique.Fireball_Storm" = 1,

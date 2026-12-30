@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Iggy_Heade"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#F1B67B", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "", face = "#F1B67B", iris = "#000000", zones = { hair = "c04010970_hair.png" } }
 stats = { kick = 189, control = 224, technique = 182, pressure = 171, physical = 219, intelligence = 161, agility = 211, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dinosaur_Roar" = 15,
-  "VR.Technique.Dragster" = 23,
-  "VR.Technique.Menacing_Glare" = 26,
-  "VR.Technique.Desert_Drift" = 42,
-}
+[techniques]
+"VR.Technique.Dinosaur_Roar" = 15
+"VR.Technique.Dragster" = 23
+"VR.Technique.Menacing_Glare" = 26
+"VR.Technique.Desert_Drift" = 42
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

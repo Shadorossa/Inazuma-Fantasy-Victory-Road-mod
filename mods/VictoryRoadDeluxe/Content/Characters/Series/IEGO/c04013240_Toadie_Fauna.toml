@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Toadie_Fauna"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#485984", face = "#F8C89A", iris = "#8B3620", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#485984", face = "#F8C89A", iris = "#8B3620" }
 stats = { kick = 154, control = 301, technique = 235, pressure = 130, physical = 184, intelligence = 196, agility = 140, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 1,
-  "VR.Technique.Grand_Slam" = 12,
-  "VR.Technique.Log_Roll" = 26,
-  "VR.Technique.Cyclone_Sprint" = 40,
-}
+[techniques]
+"VR.Technique.Menacing_Glare" = 1
+"VR.Technique.Grand_Slam" = 12
+"VR.Technique.Log_Roll" = 26
+"VR.Technique.Cyclone_Sprint" = 40
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

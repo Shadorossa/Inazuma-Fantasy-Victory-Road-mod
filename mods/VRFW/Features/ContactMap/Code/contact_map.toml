@@ -2,37 +2,28 @@ type = "VRFW.Game.Code"
 
 # Commands read by the contact map screen from mods' content\contact_maps\*.toml (type VRFW.ContactMap, schema 1).
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_SETS"  # () -> { {key, crc, title, maps}, ... }
-handler = "ContactMap.Sets"
+[commands]
+prefix = "CMND_VRFW_"
+handlers = "ContactMap"
+list = [
+  # () -> { {key, crc, title, maps}, ... }
+  { name = "CONTACT_SETS", handler = "Sets" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_MAPS"
-handler = "ContactMap.Maps"
+  { name = "CONTACT_MAPS", handler = "Maps" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_HUB"
-handler = "ContactMap.Hub"
+  { name = "CONTACT_HUB", handler = "Hub" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_FIND"
-handler = "ContactMap.Find"
+  { name = "CONTACT_FIND", handler = "Find" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_MAP"
-handler = "ContactMap.Map"
+  { name = "CONTACT_MAP", handler = "Map" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_KIT"
-handler = "ContactMap.Kit"
+  { name = "CONTACT_KIT", handler = "Kit" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_MODEL_POSE_BODIES"  # (menu model pose id) -> { body types the pose has }
-handler = "ContactMap.PoseBodies"
+  # (menu model pose id) -> { body types the pose has }
+  { name = "MODEL_POSE_BODIES", handler = "PoseBodies" },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_CONTACT_HUB_FILTER"
-handler = "ContactMap.HubFilter"
+  { name = "CONTACT_HUB_FILTER", handler = "HubFilter" },
+]
 
 # 1 when config.toml [debug] reveal_all is on (view-only debug mode; writes nothing to the save).
 [[VRFW.State]]

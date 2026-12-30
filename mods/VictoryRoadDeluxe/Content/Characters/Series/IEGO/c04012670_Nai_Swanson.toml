@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nai_Swanson"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#45669D", face = "#F0CFB0", iris = "#B0EBFF", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#45669D", face = "#F0CFB0", iris = "#B0EBFF" }
 growth_pattern = "specialist"
 stats = { kick = 149, control = 211, technique = 151, pressure = 227, physical = 297, intelligence = 278, agility = 173, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 5,
-  "VR.Technique.Thiefs_Eye" = 9,
-  "VR.Technique.Grand_Slam" = 29,
-  "VR.Technique.Desert_Drift" = 32,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 5
+"VR.Technique.Thiefs_Eye" = 9
+"VR.Technique.Grand_Slam" = 29
+"VR.Technique.Desert_Drift" = 32
 
-[edit.passive]
-name = {
-  en = "Mountain Strategist",
-  es = "Estratega de Montaña",
-  fr = "Stratège de Montagne",
-  de = "Berg-Stratege",
-  it = "Stratega di Montagna",
-  pt = "Estrategista de Montanha",
-  ja = "山の策士",
-  zh_hans = "山之策士",
-  zh_hant = "山之策士",
-}
+[passive]
+name = "Mountain_Strategist"
 effects = { technique_stat = "+2%", to = "mountain" }

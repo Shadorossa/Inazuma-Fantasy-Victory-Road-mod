@@ -4,10 +4,11 @@ local MatchResults = VRFW.match.results
 
 local info, warn = VRFW.logger("trophy")
 
--- the rule word's tournament-final end (ResultEventState v7.2.1 0x1452A20 step 0x14: next state 0x1C when set)
+-- the rule word's tournament-final end (ResultEventState v7.3.1 0x1450080 step 0x14: next state 0x1C when set)
 local RULE_TOURNAMENT_FINAL_END = 0x1000000
 
 local NAME_KEY, DEFAULT_NAME_KEY = "VRFW.trophy.name", "VRFW.trophy.default_name"
+local ANY_RESULT_KEY = "VRFW.trophy.any_result"
 local ACTIVE_KEY, SHOWN_KEY = "VRFW.trophy.active", "VRFW.trophy.shown"
 
 local function text_at(key)
@@ -26,9 +27,10 @@ local function match_info()
   return nil
 end
 
---- Internal: the finished match wins a competition: the celebration plays after its full time when the player won the match.
-function Trophy.play(name, result)
-  if type(result) ~= "table" or result.outcome ~= "win" then
+--- Internal: the finished match wins a competition: the celebration plays after its full time when the player won the
+--- match, or on any result with `any_result` (a league title does not need its last match won).
+function Trophy.play(name, result, any_result)
+  if type(result) ~= "table" or (result.outcome ~= "win" and not any_result) then
     info(string.format("%s decided without a won match (%s): no celebration", name ~= "" and name or "a competition",
       type(result) == "table" and tostring(result.outcome) or "no result"))
     return false
@@ -47,7 +49,7 @@ function Trophy.play(name, result)
   end
   pcall(VRFW.state.set, SHOWN_KEY, name)
   pcall(VRFW.state.set, ACTIVE_KEY, true)
-  info(string.format("%s won %d-%d: rule word 0x%08X -> 0x%08X (trophy lift, photo, then the result screen)",
+  info(string.format("%s won (last match %d-%d): rule word 0x%08X -> 0x%08X (trophy lift, photo, then the result screen)",
     name ~= "" and name or "competition", VRFW.value.integer(result.score_for, 0), VRFW.value.integer(result.score_against, 0),
     old, new))
   return true
@@ -73,7 +75,12 @@ VRFW.on("script:signal:VRFW.trophy", function()
   else
     name = text_at(DEFAULT_NAME_KEY)
   end
-  Trophy.play(name, MatchResults.last())
+  local ok, any_result = pcall(VRFW.state.get, ANY_RESULT_KEY)
+  any_result = ok and any_result == true
+  if any_result then
+    pcall(VRFW.state.set, ANY_RESULT_KEY, false)
+  end
+  Trophy.play(name, MatchResults.last(), any_result)
   return nil
 end)
 

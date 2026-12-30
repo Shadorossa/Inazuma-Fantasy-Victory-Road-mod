@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jenral_Gaim"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#5C789B", face = "#F1B67B", iris = "#ECA537", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#5C789B", face = "#F1B67B", iris = "#ECA537", zones = { hair = "c04010640_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 221, control = 181, technique = 203, pressure = 267, physical = 269, intelligence = 286, agility = 173, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Double_Touch" = 17,
-  "VR.Technique.Killer_Whale" = 26,
-  "VR.Technique.The_Tower" = 59,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Double_Touch" = 17
+"VR.Technique.Killer_Whale" = 26
+"VR.Technique.The_Tower" = 59
 
-[edit.passive]
-name = {
-  en = "Wind Pack",
-  es = "Manada de Viento",
-  fr = "Meute du Vent",
-  de = "Wind-Rudel",
-  it = "Branco del Vento",
-  pt = "Matilha do Vento",
-  ja = "風の群れ",
-  zh_hans = "风之群",
-  zh_hant = "風之群",
-}
+[passive]
+name = "Wind_Pack"
 effects = { physical = "+3%", to = "wind" }

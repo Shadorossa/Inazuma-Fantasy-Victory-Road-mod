@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Clem_Chowdry"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#F2DDBE", face = "#FFE1B2", iris = "#C88DC3", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#F2DDBE", face = "#FFE1B2", iris = "#C88DC3" }
 growth_pattern = "specialist"
 stats = { kick = 150, control = 201, technique = 166, pressure = 235, physical = 203, intelligence = 271, agility = 213, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Willy_Willy" = 1,
-  "VR.Technique.Hey_Presto" = 14,
-  "VR.Technique.Jackknife" = 30,
-  "VR.Technique.Samba_Strike" = 42,
-}
+[techniques]
+"VR.Technique.Willy_Willy" = 1
+"VR.Technique.Hey_Presto" = 14
+"VR.Technique.Jackknife" = 30
+"VR.Technique.Samba_Strike" = 42
 
-[edit.passive]
-name = {
-  en = "Contagious Celebration",
-  es = "Celebración contagiosa",
-  fr = "Célébration contagieuse",
-  de = "Ansteckender Jubel",
-  it = "Esultanza contagiosa",
-  pt = "Festejo contagiante",
-  ja = "伝染する歓喜",
-  zh_hans = "感染全场的庆祝",
-  zh_hant = "感染全場的慶祝",
-}
+[passive]
+name = "Contagious_Celebration"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

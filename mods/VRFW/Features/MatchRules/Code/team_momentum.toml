@@ -2,11 +2,12 @@ type = "VRFW.Game.Code"
 
 # Team momentum gauges (scripts\team_momentum.lua, docs/framework/team-momentum.md).
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MOMENTUM"
-handler = "TeamMomentum.Get"
+[commands]
+prefix = "CMND_VRFW_TEAM_"
+handlers = "TeamMomentum"
+list = [
+  { name = "MOMENTUM", handler = "Get" },
 
-# (key, side) -> started: starts that team's phase when its gauge is full
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MOMENTUM_START"
-handler = "TeamMomentum.Start"
+  # (key, side) -> started: starts that team's phase when its gauge is full
+  { name = "MOMENTUM_START", handler = "Start" },
+]

@@ -16,6 +16,9 @@ local USER = nil           -- the user's team
 local STATE = -1           -- the soccer state at the last tick
 
 local EPS = 1e-6
+-- The running phases of this PC's team in a match of the game's own online, sent to the other PC under the team's number
+-- (docs/framework/team-momentum.md section 5): the keys of the momentums, one per line.
+local ONLINE_KEY = "VRFW.team_momentum"
 -- The HUDs' menu feed of each momentum (VRFW.feed:VRFW.team_momentum.<key>): per side (own, rival) its gauge share in
 -- steps of 1 / FEED_STEPS, phase, full (1 / 0) and trend (-1 went down, 1 went up, 0 stayed in the last step, whatever
 -- moved it, a slow fill or drain whose share stays inside one feed step included); no numbers while it is off or no team is known. A HUD draws from it
@@ -42,12 +45,12 @@ local function load_declarations()
         local play = {}
         for _, s in ipairs(d.v.play_states or {}) do play[s] = true end
         local m = {
-          key = d.key, resource = d.v.resource, option = d.v.option, fill = d.v.fill_per_s, behind = d.v.behind_per_s,
+          key = d.key, resource = d.v.resource, switch = d.live, fill = d.v.fill_per_s, behind = d.v.behind_per_s,
           live = live, play = play, drain_only_in_play = d.v.drain_only_in_play == true, levels = math.floor(d.v.levels), start_at = d.v.start_at, phase_seconds = d.v.phase_seconds,
           gains_in_phase = d.v.gains_in_phase, gain_count = 0, flags = {}, pending = { [0] = 0, [1] = 0 },
           team = { [0] = { cur = 0, max = 0, phase = false, level = 0, full = false, trend = 0 }, [1] = { cur = 0, max = 0, phase = false, level = 0, full = false, trend = 0 } },
-          option_at = -1e18, option_on = true, was_on = nil,
-          start_action = d.v.start_action or "", refused = nil,
+          on = VRFW.mod_is_on_now(d.live), was_on = nil,
+          start_action = d.v.start_action or "", refused = {},
         }
         m.feed_key, m.feed = FEED_PREFIX .. m.key, {}
         LIST[#LIST + 1] = m
@@ -73,21 +76,13 @@ local function load_declarations()
   end
 end
 
-local function option_on(v)
-  if v == nil then return true end
-  if type(v) == "boolean" then return v end
-  return (tonumber(v) or 1) ~= 0
+-- Its file's `switch` acts (docs/framework/hot-reload.md section 8b): read at load, then by follow_switches.
+local function enabled(m)
+  return m.on
 end
 
--- the switching option's value: read once, then kept by the option_changed event
-local function enabled(m)
-  if m.option == "" then return true end
-  if m.option_at < 0 then
-    m.option_at = 0
-    local ok, v = pcall(VRFW.option, m.option)
-    if ok then m.option_on = option_on(v) else m.option_on = true end
-  end
-  return m.option_on
+local function follow_switches()
+  for _, m in ipairs(LIST) do m.on = VRFW.mod_is_on_now(m.switch) end
 end
 
 local function side_of(team)
@@ -99,19 +94,29 @@ local function remember(ev)
   if a and a.handle and a.handle ~= 0 and a.team ~= nil and a.team <= 1 then HANDLES[a.team] = a.handle end
 end
 
--- the handle that addresses a team's gauge: 0 = the user's team, else a player of that team seen this match
+-- A player of `team` who is in the match now: the last one seen, else the first on the pitch; nil without any.
+local function player_of(team)
+  local seen = HANDLES[team]
+  if seen ~= nil then
+    local actor = VRFW.actor(seen)
+    if actor and actor.team == team then return seen end
+  end
+  local first = VRFW.ai.players(team)[1]
+  HANDLES[team] = first and first.handle or nil
+  return HANDLES[team]
+end
+
+-- the handle that addresses a team's gauge: 0 = the user's team, else a player of that team
 local function handle_of(team)
   if USER ~= nil and team == USER then return 0 end
-  return HANDLES[team]
+  return player_of(team)
 end
 
 local function gauge_add(m, team, amount)
   local h = handle_of(team)
   if h == nil then return false end
-  local ok, done, code = pcall(VRFW.resource.add, m.resource, h, amount)
-  if ok and done then return true end
-  if ok and code == -3 and h ~= 0 then HANDLES[team] = nil end
-  return false
+  local ok, done = pcall(VRFW.resource.add, m.resource, h, amount)
+  return ok and done == true
 end
 
 local function gauge_get(m, team)
@@ -130,7 +135,7 @@ local function set_flag(m, name, on)
 end
 
 local function signal(m, what, team)
-  pcall(VRFW.signal, m.key .. "." .. what, HANDLES[team] or 0)
+  pcall(VRFW.signal, m.key .. "." .. what, player_of(team) or 0)
 end
 
 local function clear_flags(m)
@@ -140,6 +145,23 @@ local function clear_flags(m)
   m.flags = {}
 end
 
+-- The other PC's team of a native online match, nil outside one: its phases start and end as its own PC says.
+local function other_pcs_team()
+  local state = VRFW.native_online.state()
+  if (state == "host" or state == "guest") and USER ~= nil then return 1 - USER end
+  return nil
+end
+
+-- Puts this PC's team's running phases into the match manifest (nothing outside a native online match).
+local function send_phases(team)
+  if team ~= USER or other_pcs_team() == nil then return end
+  local keys = {}
+  for _, m in ipairs(LIST) do
+    if m.team[team].phase then keys[#keys + 1] = m.key end
+  end
+  VRFW.native_online.set_value(ONLINE_KEY, team, #keys > 0 and table.concat(keys, "\n") or nil)
+end
+
 local function end_phase(m, team, why)
   local t = m.team[team]
   if not t.phase then return end
@@ -147,17 +169,41 @@ local function end_phase(m, team, why)
   set_flag(m, m.key .. "." .. side_of(team) .. ".phase", false)
   signal(m, "phase_end", team)
   info(string.format("%s: T%d phase end (%s)", m.key, team, why))
+  send_phases(team)
 end
 
-local function start_phase(m, team, why)
+-- The phase of `team` begins: its flags, its signal and its log line.
+local function begin_phase(m, team, why)
   local t = m.team[team]
-  if m.phase_seconds <= 0 or t.phase or not t.full then return false end
   t.phase, t.full = true, false
   set_flag(m, m.key .. "." .. side_of(team) .. ".full", false)
   set_flag(m, m.key .. "." .. side_of(team) .. ".phase", true)
   signal(m, "phase", team)
   info(string.format("%s: T%d phase start (%s, %.1f/%.0f)", m.key, team, why, t.cur, t.max))
+  send_phases(team)
+end
+
+local function start_phase(m, team, why)
+  local t = m.team[team]
+  if m.phase_seconds <= 0 or t.phase or not t.full or team == other_pcs_team() then return false end
+  begin_phase(m, team, why)
   return true
+end
+
+-- The other PC's manifest came: the phases of its team are the ones it names.
+local function take_phases()
+  local team = other_pcs_team()
+  if team == nil then return end
+  local running = {}
+  for key in (VRFW.native_online.value(ONLINE_KEY, team) or ""):gmatch("[^\n]+") do running[key] = true end
+  for _, m in ipairs(LIST) do
+    local phase = m.team[team].phase
+    if running[m.key] and not phase and enabled(m) then
+      begin_phase(m, team, "the other PC")
+    elseif phase and not running[m.key] then
+      end_phase(m, team, "the other PC")
+    end
+  end
 end
 
 -- Why start_phase refuses `team` now: a reason word and its log text.
@@ -168,39 +214,42 @@ local function start_refusal(m, team)
   return "not_full", string.format("the gauge is not full (%.1f/%.0f)", t.cur, t.max)
 end
 
--- The user's start button pressed in soccer state `state`: the phase starts, else the reason is logged when it changes.
-local function button_press(m, state)
+-- The start button of `team`'s person pressed in soccer state `state`: the phase starts, else the
+-- reason is logged when it changes.
+local function button_press(m, team, state)
   local why = string.format("button, soccer state %d", state)
-  if start_phase(m, USER, why) then
-    m.refused = nil
+  if start_phase(m, team, why) then
+    m.refused[team] = nil
     return
   end
-  local word, text = start_refusal(m, USER)
-  if word ~= m.refused then
-    m.refused = word
-    info(string.format("%s: T%d %s: no phase start: %s", m.key, USER, why, text))
+  local word, text = start_refusal(m, team)
+  if word ~= m.refused[team] then
+    m.refused[team] = word
+    info(string.format("%s: T%d %s: no phase start: %s", m.key, team, why, text))
   end
 end
 
--- The user's start button (the event input:action:<start_action>, read by the framework on the controller of the
--- soccer state): a press starts the user's phase. (The time before the press fills the gauge it had: the phase starts
--- on the gauges of now.)
+-- The start button (the event input:action:<start_action>, read by the framework on the controller of the soccer
+-- state): a press starts the phase of the side whose person pressed it (the user's, or a local multiplayer rival's).
+-- (The time before the press fills the gauge it had: the phase starts on the gauges of now.)
 local flush
 local function button(m, ev)
-  if ev.edge ~= "press" or USER == nil or ev.team ~= USER or not enabled(m) then return end
+  if ev.edge ~= "press" or USER == nil or ev.team == nil or not enabled(m) then return end
   flush(m)
-  button_press(m, STATE)
+  button_press(m, ev.team, STATE)
 end
 
-local function reset_match(why)
+-- Every running phase ends with its <key>.phase_end signal (its rules take the effects off), then the match's state goes.
+local function reset_match(phase_end, why)
   for _, m in ipairs(LIST) do
+    for team = 0, 1 do end_phase(m, team, phase_end) end
     clear_flags(m)
     m.pending = { [0] = 0, [1] = 0 }
     for team = 0, 1 do
       local t = m.team[team]
       t.cur, t.max, t.phase, t.level, t.full, t.trend = 0, 0, false, 0, false, 0
     end
-    m.refused, m.stepped = nil, true
+    m.refused, m.stepped = {}, true
     m.live_s, m.drain_s, m.since_s = 0, 0, 0
   end
   HANDLES, SCORE = {}, nil
@@ -259,7 +308,7 @@ flush = function(m)
       t.cur, t.max = v.cur, v.max
     end
     local side = side_of(team)
-    if t.phase and t.cur <= EPS then end_phase(m, team, "empty") end
+    if t.phase and t.cur <= EPS and team ~= other_pcs_team() then end_phase(m, team, "empty") end
     local full = (not t.phase) and t.max > 0 and t.cur >= m.start_at * t.max - EPS
     if full ~= t.full then
       t.full = full
@@ -302,7 +351,7 @@ VRFW.on("frame:tick", function(ev)
   if #LIST == 0 then return nil end
   local match = ev.match or {}
   if match.user_team ~= nil and match.user_team ~= USER then
-    if USER ~= nil then reset_match("user team changed: gauges, flags and phases reset") end
+    if USER ~= nil then reset_match("user team changed", "user team changed: gauges, flags and phases reset") end
     USER = match.user_team
   end
   local score = match.score
@@ -332,26 +381,19 @@ VRFW.on("frame:tick", function(ev)
   return nil
 end)
 
-VRFW.on("option:changed", function(ev)
-  for _, m in ipairs(LIST) do
-    if m.option ~= "" and m.option == ev.key then
-      m.option_at = 0
-      m.option_on = option_on(ev.value)
-    end
-  end
+VRFW.on("option:changed", function() follow_switches() return nil end)
+
+VRFW.on("match:start", function()
+  follow_switches()
+  reset_match("match start", "match start: gauges, flags and phases reset")
   return nil
 end)
-
-VRFW.on("match:start", function(ev) reset_match("match start: gauges, flags and phases reset") return nil end)
--- every running phase ends with its <key>.phase_end signal (its rules take the effects off), then the match resets
-VRFW.on("match:end", function(ev)
-  for _, m in ipairs(LIST) do
-    for team = 0, 1 do end_phase(m, team, "match end") end
-  end
-  reset_match(nil)
+VRFW.on("match:end", function()
+  reset_match("match end")
   for _, m in ipairs(LIST) do publish(m, false) end
   return nil
 end)
+VRFW.on("native_online:manifest", function() take_phases() return nil end)
 VRFW.on("match:possession", function(ev) remember(ev) return nil end)
 VRFW.on("input:select", function(ev) remember(ev) return nil end)
 

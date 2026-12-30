@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Okai_Cosmer"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#F1EAD8", face = "#E7E7E7", iris = "#000000", skin = "#9DA1A7" }
-
-[edit.param]
+colours = { hair = "#F1EAD8", face = "#E7E7E7", iris = "#255569", skin = "#9DA1A7" }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 212, technique = 178, pressure = 239, physical = 188, intelligence = 306, agility = 234, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mystifying_Mist" = 1,
-  "VR.Technique.Maestros_Call" = 24,
-  "VR.Technique.Ultra_Moon" = 30,
-  "VR.Technique.Am_Bush" = 51,
-}
+[techniques]
+"VR.Technique.Mystifying_Mist" = 1
+"VR.Technique.Maestros_Call" = 24
+"VR.Technique.Ultra_Moon" = 30
+"VR.Technique.Am_Bush" = 51
 
-[edit.passive]
-name = {
-  en = "Forest Rampart",
-  es = "Muralla del bosque",
-  fr = "Muraille de la forêt",
-  de = "Waldwall",
-  it = "Muraglia del bosco",
-  pt = "Muralha da floresta",
-  ja = "森の城壁",
-  zh_hans = "森之城墙",
-  zh_hant = "森之城牆",
-}
+[passive]
+name = "Forest_Rampart"
 effects = { block_power = "+4%", per = "forest" }

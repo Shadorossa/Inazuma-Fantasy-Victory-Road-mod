@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Keir_Mudgeon"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#485040", face = "#DAC6A8", iris = "#B44A50", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#485040", face = "#DAC6A8", iris = "#B44A50" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 275, technique = 216, pressure = 180, physical = 176, intelligence = 223, agility = 201, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 8,
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Defence_Equation" = 22,
-  "VR.Technique.Log_Roll" = 27,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 8
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Defence_Equation" = 22
+"VR.Technique.Log_Roll" = 27
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

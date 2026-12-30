@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rick_Whited"
 tags = ["trickster", "striker"]
-
-[edit.model]
 colours = { hair = "#C6D7CD", face = "#F0CFB0", iris = "#397D9D", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 155, control = 242, technique = 267, pressure = 188, physical = 176, intelligence = 220, agility = 205, stamina = 192 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 27,
-  "VR.Technique.Fugue_Wave" = 43,
-  "VR.Technique.Illusory_Ball" = 47,
-  "VR.Technique.Jackknife" = 51,
-}
 spirit = { "VR.Keshin.Lycaon" = 1 }
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[techniques]
+"VR.Technique.Zephyr_Shot" = 27
+"VR.Technique.Fugue_Wave" = 43
+"VR.Technique.Illusory_Ball" = 47
+"VR.Technique.Jackknife" = 51
+
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

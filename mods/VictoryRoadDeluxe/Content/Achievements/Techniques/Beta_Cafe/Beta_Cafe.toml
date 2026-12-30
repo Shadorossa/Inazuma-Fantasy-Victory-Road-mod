@@ -1,5 +1,5 @@
 type = "VRFW.Achievement"
-# Beta: 1000 armours put on over a summoned keshin (the player's own: an armour started while his keshin was out),
+# Beta: armours put on over a summoned keshin (the player's own: an armour started while his keshin was out),
 # counted over the save slot, in every mode.
 
 order = 81
@@ -15,15 +15,15 @@ title = {
   zh_hant = "今日的化身武裝",
 }
 description = {
-  en = "Use Armour 1000 times from a summoned keshin.",
-  es = "Usa Armadura 1000 veces desde un keshin invocado.",
-  fr = "Utilise l'Armure Keshin 1000 fois depuis un Keshin invoqué.",
-  de = "Setze 1000-mal die Keshin-Rüstung aus einem beschworenen Keshin ein.",
-  it = "Usa l'Armatura Keshin 1000 volte da un Keshin evocato.",
-  pt = "Use a Armadura de Keshin 1000 vezes a partir de um Keshin invocado.",
-  ja = "化身を出した状態から化身アームドを1000回行う。",
-  zh_hans = "从已召唤的化身发动化身武装1000次。",
-  zh_hant = "從已召喚的化身發動化身武裝1000次。",
+  en = "Use Armour {1} times from a summoned keshin.",
+  es = "Usa Armadura {1} veces desde un keshin invocado.",
+  fr = "Utilise l'Armure Keshin {1} fois depuis un Keshin invoqué.",
+  de = "Setze {1}-mal die Keshin-Rüstung aus einem beschworenen Keshin ein.",
+  it = "Usa l'Armatura Keshin {1} volte da un Keshin evocato.",
+  pt = "Use a Armadura de Keshin {1} vezes a partir de um Keshin invocado.",
+  ja = "化身を出した状態から化身アームドを{1}回行う。",
+  zh_hans = "从已召唤的化身发动化身武装{1}次。",
+  zh_hant = "從已召喚的化身發動化身武裝{1}次。",
 }
 progress = {
   en = "Armours from a keshin",
@@ -37,9 +37,19 @@ progress = {
   zh_hant = "從化身發動的武裝",
 }
 figure = "VictoryRoadDeluxe.Figure.Beta_Valentine"
-grade = "A"
 on = "VR.Event.Aura_Change"
 arg = "armour:keshin"
+
+[[levels]]
+count = 100
+grade = "D"
+
+[[levels]]
+count = 400
+grade = "B"
+
+[[levels]]
 count = 1000
+grade = "A"
 reward = { "VictoryRoadDeluxe.cafe_waitress_beta" = 1 }        # the purple café outfit
 reward_cards = { c90020700_card = 1 }                          # Beta, at level 1

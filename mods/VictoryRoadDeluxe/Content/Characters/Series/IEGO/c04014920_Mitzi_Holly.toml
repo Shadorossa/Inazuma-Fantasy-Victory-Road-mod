@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mitzi_Holly"
 tags = ["beast", "acrobat"]
-
-[edit.model]
-colours = { hair = "#C97979", face = "#F8C89A", iris = "#576E48", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#C97979", face = "#F8C89A", iris = "#576E48" }
 growth_pattern = "specialist"
 stats = { kick = 188, control = 194, technique = 194, pressure = 208, physical = 251, intelligence = 243, agility = 182, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Whale" = 10,
-  "VR.Technique.Boomerang_Bluff" = 15,
-  "VR.Technique.Skytree_Hop" = 25,
-  "VR.Technique.Overnight_Fortress" = 47,
-}
+[techniques]
+"VR.Technique.Killer_Whale" = 10
+"VR.Technique.Boomerang_Bluff" = 15
+"VR.Technique.Skytree_Hop" = 25
+"VR.Technique.Overnight_Fortress" = 47
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

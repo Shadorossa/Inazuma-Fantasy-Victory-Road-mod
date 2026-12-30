@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Amy_Sargent"
 tags = ["acrobat", "trickster"]
-
-[edit.model]
-colours = { hair = "#715B56", face = "#F1B67B", iris = "#996E62", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#715B56", face = "#F1B67B", iris = "#996E62" }
 growth_pattern = "specialist"
 stats = { kick = 198, control = 217, technique = 228, pressure = 263, physical = 189, intelligence = 248, agility = 173, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Guided_Collide" = 22,
-  "VR.Technique.Hey_Presto" = 30,
-  "VR.Technique.Z_Slash" = 31,
-  "VR.Technique.Illusory_Ball" = 45,
-}
+[techniques]
+"VR.Technique.Guided_Collide" = 22
+"VR.Technique.Hey_Presto" = 30
+"VR.Technique.Z_Slash" = 31
+"VR.Technique.Illusory_Ball" = 45
 
-[edit.passive]
-name = {
-  en = "Command of the Air",
-  es = "Dominio del viento",
-  fr = "Maîtrise des airs",
-  de = "Lufthoheit",
-  it = "Dominio aereo",
-  pt = "Domínio do vento",
-  ja = "空中の支配",
-  zh_hans = "制空",
-  zh_hant = "制空",
-}
+[passive]
+name = "Command_Of_The_Air"
 effects = { shot_power = "+4%", per = "wind" }

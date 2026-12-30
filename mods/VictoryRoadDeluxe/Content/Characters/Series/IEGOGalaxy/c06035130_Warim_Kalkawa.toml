@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Warim_Kalkawa"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#AC8864", face = "#AC8864", iris = "#573D3E", skin = "#A98865" }
-
-[edit.param]
+colours = { hair = "#4D5B64", face = "#AC8864", iris = "#573D3E", skin = "#A98865", zones = { hair = "c06035130_hair.png" } }
 stats = { kick = 213, control = 273, technique = 207, pressure = 194, physical = 149, intelligence = 220, agility = 169, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sidewinder" = 1,
-  "VR.Technique.Samba_Strike" = 15,
-  "VR.Technique.Tiger_Drive" = 26,
-  "VR.Technique.Desert_Drift" = 36,
-}
+[techniques]
+"VR.Technique.Sidewinder" = 1
+"VR.Technique.Samba_Strike" = 15
+"VR.Technique.Tiger_Drive" = 26
+"VR.Technique.Desert_Drift" = 36
 
-[edit.passive]
-name = {
-  en = "Mountain Strike",
-  es = "Remate de la montaña",
-  fr = "Frappe de la montagne",
-  de = "Bergschuss",
-  it = "Tiro della montagna",
-  pt = "Chute da montanha",
-  ja = "山のシュート",
-  zh_hans = "山之射门",
-  zh_hant = "山之射門",
-}
+[passive]
+name = "Mountain_Strike"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alma_Verchu"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#3B3C6A", face = "#FFE1B1", iris = "#6EA875", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#3B3C6A", face = "#FFE1B1", iris = "#6EA875" }
 growth_pattern = "specialist"
 stats = { kick = 184, control = 238, technique = 284, pressure = 247, physical = 185, intelligence = 269, agility = 176, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bomb" = 1,
-  "VR.Technique.Jumbo_Sandwich" = 13,
-  "VR.Technique.Sword_Of_The_King" = 38,
-  "VR.Technique.Cyclone_Sprint" = 39,
-}
+[techniques]
+"VR.Technique.Bouncing_Bomb" = 1
+"VR.Technique.Jumbo_Sandwich" = 13
+"VR.Technique.Sword_Of_The_King" = 38
+"VR.Technique.Cyclone_Sprint" = 39
 
-[edit.passive]
-name = {
-  en = "Mountain Finisher",
-  es = "Rematador de Montaña",
-  fr = "Finisseur de Montagne",
-  de = "Berg-Vollstrecker",
-  it = "Finalizzatore di Montagna",
-  pt = "Finalizador de Montanha",
-  ja = "山のストライカー",
-  zh_hans = "山之射手",
-  zh_hant = "山之射手",
-}
+[passive]
+name = "Mountain_Finisher"
 effects = { shot_power = "+3%", to = { element = "mountain", position = "fw" } }

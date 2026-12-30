@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Edana_Naves"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#486E9D", face = "#88B4A5", iris = "#000000", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#486E9D", face = "#88B4A5", iris = "#000000" }
 stats = { kick = 281, control = 254, technique = 217, pressure = 177, physical = 221, intelligence = 198, agility = 161, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 1,
-  "VR.Technique.Plasma_Ball" = 16,
-  "VR.Technique.Bindweed" = 38,
-  "VR.Technique.Ganymede_Ray" = 39,
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 1
+"VR.Technique.Plasma_Ball" = 16
+"VR.Technique.Bindweed" = 38
+"VR.Technique.Ganymede_Ray" = 39
 
-[edit.passive]
-name = {
-  en = "Run into the Box",
-  es = "Carrera al área",
-  fr = "Course dans la surface",
-  de = "Lauf in den Strafraum",
-  it = "Corsa in area",
-  pt = "Corrida para a área",
-  ja = "エリアへの突進",
-  zh_hans = "冲向禁区",
-  zh_hant = "衝向禁區",
-}
+[passive]
+name = "Run_Into_The_Box"
 effects = { shot_power = "+4%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

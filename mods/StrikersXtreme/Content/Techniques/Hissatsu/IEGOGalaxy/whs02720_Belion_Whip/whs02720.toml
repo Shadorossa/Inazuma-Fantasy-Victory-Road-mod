@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Belion_Whip"
+trajectory = { points = [[0.0, 1.6]] }
+
+# Belion Whip: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "belion_whip"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6272bw00/ev6272bw00.objbin"
+ground_effect = { effect = "belion_whip_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6272sk00/ev6272sk00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

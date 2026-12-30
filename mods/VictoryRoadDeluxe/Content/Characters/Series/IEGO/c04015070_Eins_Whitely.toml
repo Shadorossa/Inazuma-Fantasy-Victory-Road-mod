@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eins_Whitely"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#EAEAE9", face = "#F7E5CB", iris = "#85C6C6" }
 stats = { kick = 176, control = 212, technique = 192, pressure = 211, physical = 225, intelligence = 200, agility = 224, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 13,
-  "VR.Technique.Power_Spike" = 35,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Crystal_Barrier" = 44,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 13
+"VR.Technique.Power_Spike" = 35
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Crystal_Barrier" = 44
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

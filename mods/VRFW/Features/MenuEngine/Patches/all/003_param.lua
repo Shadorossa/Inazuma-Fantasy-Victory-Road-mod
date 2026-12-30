@@ -137,6 +137,12 @@ if VRFW.param == nil then
     return (hi % 65536) * 65536 + lo % 65536
   end
 
+  --- VRFW.param.clear_u32(name): clears the number set_u32 stored. Safe at load.
+  function P.clear_u32(name)
+    P.clear(name .. "_hi")
+    P.clear(name .. "_lo")
+  end
+
   --- VRFW.param.screen_gates(scene_key, arm, log): the three menu entry gates of a screen (title row `gate =
   --- "<namespace>.gate"` with `action = { open_menu = ... }`, `"<namespace>.scene_gate"` with `action = { root_menu = ...
   --- }`, `"<namespace>.top_gate"` with `action = { top_menu = ... }`). Each calls arm(key) with the entry's key

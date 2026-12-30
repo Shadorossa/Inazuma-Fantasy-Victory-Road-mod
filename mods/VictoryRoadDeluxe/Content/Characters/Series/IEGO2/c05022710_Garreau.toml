@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # MF/FW · mountain
-[[edit]]
-id = "VR.Character.Garreau@GO2"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#F4F4F6", face = "#C9966B", iris = "", skin = "#C49370" }
-
-[edit.param]
+colours = { hair = "#F4F4F6", face = "#C9966B", skin = "#C49370", zones = { hair = "c05022710_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 273, control = 263, technique = 285, pressure = 167, physical = 201, intelligence = 232, agility = 170, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Gungnir" = 4,
-  "VR.Technique.Desert_Drift" = 28,
-  "VR.Technique.Illusory_Ball" = 48,
-  "VR.Technique.God_Knows" = 65,
-}
 spirit = { "VR.Keshin.Corvus" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Gungnir" = 4
+"VR.Technique.Desert_Drift" = 28
+"VR.Technique.Illusory_Ball" = 48
+"VR.Technique.God_Knows" = 65
+
+[passive]
 name = {
   en = "Rolling Stone",
   es = "Roca que rueda",

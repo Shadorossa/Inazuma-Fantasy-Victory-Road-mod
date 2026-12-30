@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ogar_Circes"
 tags = ["wall", "captain"]
-
-[edit.model]
-colours = { hair = "#B12700", face = "#DCC251", iris = "#8B6855", skin = "#DCC251" }
-
-[edit.param]
+colours = { hair = "#B12700", face = "#DCC251", iris = "#8B6855", zones = { face = "c06031520_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 200, control = 178, technique = 185, pressure = 278, physical = 278, intelligence = 312, agility = 197, stamina = 257 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Rock_Hammer" = 3,
-  "VR.Technique.Stone_Prison" = 30,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-  "VR.Technique.Desert_Drift" = 43,
-}
 totem = { "VR.Totem.Gandoran" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Rock_Hammer" = 3
+"VR.Technique.Stone_Prison" = 30
+"VR.Technique.Wall_Of_Atlantis" = 38
+"VR.Technique.Desert_Drift" = 43
+
+[passive]
 name = {
   en = "Rock Hammer",
   es = "Martillo de roca",

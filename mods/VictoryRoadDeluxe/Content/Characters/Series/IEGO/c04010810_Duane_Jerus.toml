@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Duane_Jerus"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#E4D9EB", face = "#BA8D6C", iris = "#B6CBF6", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#E4D9EB", face = "#BA8D6C", iris = "#B6CBF6", zones = { hair = "c04010810_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 126, control = 281, technique = 149, pressure = 185, physical = 198, intelligence = 212, agility = 197, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 1,
-  "VR.Technique.Tesla_Coil" = 15,
-  "VR.Technique.Spin_Meister" = 35,
-  "VR.Technique.Dragons_Tail" = 47,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 1
+"VR.Technique.Tesla_Coil" = 15
+"VR.Technique.Spin_Meister" = 35
+"VR.Technique.Dragons_Tail" = 47
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

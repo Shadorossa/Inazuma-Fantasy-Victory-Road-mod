@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Greena_Grasse"
 tags = ["wall", "trickster"]
-
-[edit.model]
 colours = { hair = "#F6F2CF", face = "#F8C89A", iris = "#72B4C0", skin = "#F5C999" }
-
-[edit.param]
 stats = { kick = 139, control = 216, technique = 205, pressure = 198, physical = 203, intelligence = 178, agility = 255, stamina = 126 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 13,
-  "VR.Technique.Negative_Feedback" = 30,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Crystal_Barrier" = 48,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 13
+"VR.Technique.Negative_Feedback" = 30
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Crystal_Barrier" = 48
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # DF/MF · mountain
-[[edit]]
-id = "VR.Character.Philip_Marvel@IE1"
 tags = ["brain"]
-
-[edit.base]
-birthday = { month = 10, day = 1 }
-
-[edit.model]
-colours = { hair = "#5F8880", face = "#BA835A", iris = "#000000", skin = "#BA835A" }
-
-[edit.param]
+colours = { hair = "#5F8880", face = "#BA835A", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 173, control = 200, technique = 190, pressure = 181, physical = 286, intelligence = 224, agility = 205, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 1,
-  "VR.Technique.Dynamite_Shot" = 20,
-  "VR.Technique.Mad_Express" = 58,
-  "VR.Technique.Rolling_Hell" = 92,
-}
+[base]
+birthday = { month = 10, day = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Defence_Scan" = 1
+"VR.Technique.Dynamite_Shot" = 20
+"VR.Technique.Mad_Express" = 58
+"VR.Technique.Rolling_Hell" = 92
+
+[passive]
 name = {
   en = "Duel from the Whistle",
   es = "Duelo desde el pitido",

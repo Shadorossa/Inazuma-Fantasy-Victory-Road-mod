@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hachinoshin_Nitta"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#F8F8EC", face = "#F8C89A", iris = "#1A3745", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#F8F8EC", face = "#F8C89A", iris = "#1A3745", zones = { face = "c05027630_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 111, control = 190, technique = 128, pressure = 248, physical = 293, intelligence = 247, agility = 236, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = 7,
-  "VR.Technique.Slice_And_Dice" = 11,
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Pincer_Pinch" = 27,
-}
+[techniques]
+"VR.Technique.The_Wall" = 7
+"VR.Technique.Slice_And_Dice" = 11
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Pincer_Pinch" = 27
 
-[edit.passive]
-name = {
-  en = "Second Wind II",
-  es = "Segundo aliento II",
-  fr = "Second souffle II",
-  de = "Zweiter Atem II",
-  it = "Secondo respiro II",
-  pt = "Segundo fôlego II",
-  ja = "セカンドウィンド II",
-  zh_hans = "重获气力 II",
-  zh_hant = "重獲氣力 II",
-}
+[passive]
+name = "Second_Wind_Ii"
 effects = { stamina = "+5%", to = "team" }

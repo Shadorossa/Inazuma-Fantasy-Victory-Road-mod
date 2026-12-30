@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "team_fst_garcildo"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Liocott_Island_Cote_Victoire_Area"
 stadium_image = "ev_chronicle_img/ev_ch_s62g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_03", row = { copy = false, stadium = "VR.Stadium.Liocott_Island_Cote_Victoire_Area", image = "ev_chronicle_img/ev_ch_s62g001_0101.g4tx", image_name = "ev_ch_s62g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_03",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Liocott_Island_Cote_Victoire_Area",
+      image = "ev_chronicle_img/ev_ch_s62g001_0101.g4tx",
+      image_name = "ev_ch_s62g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.Team_FST_Garcildo"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.IE1_0300_Formation"
-kit = "team_garcildo_kit"
+kit = "VR.Kit.Team_Zoolan"
 emblem = "VR.Crest.Team_Zoolan"
-tactics = ["VR.Technique.Royal_Runaround", "VR.Technique.Dark_Thunder", "VR.Technique.Titan_Wall"]
-skills = []
+tactics = [
+  "VR.Technique.Royal_Runaround",
+  "VR.Technique.Dark_Thunder",
+  "VR.Technique.Titan_Wall",
+]
 stadium = "VR.Stadium.Liocott_Island_Cote_Victoire_Area"
 captain = "VR.Character.Phil_A_Minion@IE3"
 members = [

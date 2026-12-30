@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Roost_Dubois"
 tags = ["beast", "mystic"]
-
-[edit.model]
-colours = { hair = "#665E5A", face = "#F0CFB0", iris = "#568677", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#665E5A", face = "#F0CFB0", iris = "#568677" }
 stats = { kick = 343, control = 200, technique = 221, pressure = 119, physical = 250, intelligence = 123, agility = 151, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 9,
-  "VR.Technique.Bouncing_Bunny" = 13,
-  "VR.Technique.Dinosaur_Roar" = 15,
-  "VR.Technique.Fangtasmagoria" = 56,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 9
+"VR.Technique.Bouncing_Bunny" = 13
+"VR.Technique.Dinosaur_Roar" = 15
+"VR.Technique.Fangtasmagoria" = 56
 
-[edit.passive]
-name = {
-  en = "Hip Swerve II",
-  es = "Juego de cintura II",
-  fr = "Jeu de hanches II",
-  de = "Hüftschwung II",
-  it = "Gioco di fianchi II",
-  pt = "Jogo de cintura II",
-  ja = "腰のフェイント II",
-  zh_hans = "腰部假动作 II",
-  zh_hant = "腰部假動作 II",
-}
+[passive]
+name = "Hip_Swerve_Ii"
 effects = { dribble_power = "+2%", to = "team" }

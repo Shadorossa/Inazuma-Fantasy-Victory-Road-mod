@@ -1,30 +1,22 @@
 type = "VRFW.Character"
 
 # MF/DF · mountain
-[[edit]]
-id = "VR.Character.Mark_Evans@GO2"
 tags = ["captain", "wall"]
-
-[edit.base]
-birthday = { month = 8, day = 22 }
-
-[edit.model]
 colours = { hair = "#5A4033", face = "#F1B67C", iris = "#615A6C", skin = "#F0B57B" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 247, control = 269, technique = 213, pressure = 235, physical = 184, intelligence = 278, agility = 215, stamina = 207 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 },
-  "VR.Technique.Dimensional_Hand" = 40,
-  "VR.Technique.Hammer_Of_Fury" = 42,
-  "VR.Technique.God_Catch" = 60,
-}
 spirit = { "VR.Keshin.Great_Genie" = 1 }
 
-[edit.passive]
+[base]
+birthday = { month = 8, day = 22 }
+
+[techniques]
+"VR.Technique.Fist_Of_Justice" = { level = 1, grade = 1 }
+"VR.Technique.Dimensional_Hand" = 40
+"VR.Technique.Hammer_Of_Fury" = 42
+"VR.Technique.God_Catch" = 60
+
+[passive]
 name = {
   en = "Fist of Justice",
   es = "Puño de la justicia",
@@ -38,6 +30,6 @@ name = {
 }
 effects = { catch_power = "+5%", per = "raimon_rosters" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"

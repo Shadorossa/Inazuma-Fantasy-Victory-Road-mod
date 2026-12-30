@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mendry_Charbeau"
 tags = ["wall", "veteran"]
-
-[edit.model]
 colours = { hair = "#C77454", face = "#FFCF6D", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 236, control = 188, technique = 196, pressure = 215, physical = 171, intelligence = 247, agility = 228, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 1,
-  "VR.Technique.Bubble_Gum" = 17,
-  "VR.Technique.Swallow_Counter" = 30,
-  "VR.Technique.Magmire" = 39,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 1
+"VR.Technique.Bubble_Gum" = 17
+"VR.Technique.Swallow_Counter" = 30
+"VR.Technique.Magmire" = 39
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

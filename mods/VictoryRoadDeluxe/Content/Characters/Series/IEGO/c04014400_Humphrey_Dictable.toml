@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Humphrey_Dictable"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#E0EFF2", face = "#AC8864", iris = "#53377C", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#E0EFF2", face = "#AC8864", iris = "#53377C" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 181, technique = 140, pressure = 231, physical = 267, intelligence = 238, agility = 203, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 5,
-  "VR.Technique.Pancake_Defence" = 20,
-  "VR.Technique.Runaway_Train" = 30,
-  "VR.Technique.Acrobotics" = 30,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 5
+"VR.Technique.Pancake_Defence" = 20
+"VR.Technique.Runaway_Train" = 30
+"VR.Technique.Acrobotics" = 30
 
-[edit.passive]
-name = {
-  en = "Mountain Mist",
-  es = "Niebla de Montaña",
-  fr = "Brume de Montagne",
-  de = "Berg-Nebel",
-  it = "Nebbia di Montagna",
-  pt = "Névoa de Montanha",
-  ja = "山の霧",
-  zh_hans = "山之雾",
-  zh_hant = "山之霧",
-}
+[passive]
+name = "Mountain_Mist"
 effects = { block_power = "+2%", to = { element = "mountain", position = "df" } }

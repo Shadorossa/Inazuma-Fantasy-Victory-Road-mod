@@ -2,7 +2,6 @@ type = "VRFW.Team"
 
 # The 2010 Champs (IE3 «Lucia's Ultimate Tournament», Team Ogre team 648, Japanese チャンプ２０１０): its IE3 Team Ogre line-up.
 # It is its own team with its own crest, not the game's Los Rojos (owner 2026-11-24, docs/plans/mods/chain-teams-audit-2026-11-24.md).
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Graduation_Team_B_2"  # Graduation Team B: formation and tactics
 kit = "VR.Kit.Red_Matador"  # Red Matador Kit: the closest Victory Road kit to the original Matador Wear (away) (research/build/taisen_route_kits.tsv).
 level = 77
@@ -18,6 +17,7 @@ short = {
   it = "Campioni 2010",
   ja = "チャンプ２０１０",
 }
+emblem = { base = "VR.Crest.Rose_Griffons" }  # emblem.png: redrawn from the original game's, with the bull of Victory Road's em030059 (512 px)
 captain = "VR.Character.Antonio_Gallego"
 members = [
   { card = "VR.Character.Fermin_Sanchez", techniques = { "VR.Technique.Horn_Train" = 1, "VR.Technique.The_Stinger" = 1, "VR.Technique.Fireball_Head" = 1, "VR.Technique.Drill_Smasher" = 1 } },

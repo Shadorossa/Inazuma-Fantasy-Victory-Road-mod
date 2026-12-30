@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Elu_Suay"
 tags = ["brain", "veteran"]
-
-[edit.model]
 colours = { hair = "#E7E7E7", face = "#E06C7F", iris = "#000000", skin = "#E7E7E7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 242, control = 267, technique = 263, pressure = 196, physical = 197, intelligence = 263, agility = 192, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Accelerator_Gears" = 1,
-  "VR.Technique.Acrobatic_Keep" = 30,
-  "VR.Technique.Electric_Impedance" = 38,
-  "VR.Technique.In_Line_Stampede" = 50,
-}
+[techniques]
+"VR.Technique.Accelerator_Gears" = 1
+"VR.Technique.Acrobatic_Keep" = 30
+"VR.Technique.Electric_Impedance" = 38
+"VR.Technique.In_Line_Stampede" = 50
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

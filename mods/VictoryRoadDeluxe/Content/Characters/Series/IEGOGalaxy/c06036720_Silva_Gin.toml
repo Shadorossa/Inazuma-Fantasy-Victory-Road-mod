@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silva_Gin"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036720_hair.png" } }
 stats = { kick = 240, control = 190, technique = 213, pressure = 227, physical = 198, intelligence = 262, agility = 235, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Criss_Cross" = 20,
-  "VR.Technique.Asterocks" = 35,
-  "VR.Technique.Skytree_Hop" = 46,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Criss_Cross" = 20
+"VR.Technique.Asterocks" = 35
+"VR.Technique.Skytree_Hop" = 46
 
-[edit.passive]
-name = {
-  en = "Fire Rampart",
-  es = "Muralla del fuego",
-  fr = "Muraille de feu",
-  de = "Feuerwall",
-  it = "Muraglia di fuoco",
-  pt = "Muralha do fogo",
-  ja = "炎の城壁",
-  zh_hans = "火之城墙",
-  zh_hant = "火之城牆",
-}
+[passive]
+name = "Fire_Rampart"
 effects = { block_power = "+4%", per = "fire" }

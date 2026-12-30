@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Spike_Echidna"
 tags = ["beast", "striker"]
-
-[edit.model]
-colours = { hair = "#E8E3E1", face = "#F1B67B", iris = "#61716E", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#E8E3E1", face = "#F1B67B", iris = "#61716E" }
 growth_pattern = "specialist"
 stats = { kick = 162, control = 269, technique = 228, pressure = 234, physical = 173, intelligence = 243, agility = 158, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Low_Scythe_Slice" = 15,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Will_O_The_Wisp_Shot" = 48,
-  "VR.Technique.Kabuki_Break" = 58,
-}
+[techniques]
+"VR.Technique.Low_Scythe_Slice" = 15
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Will_O_The_Wisp_Shot" = 48
+"VR.Technique.Kabuki_Break" = 58
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

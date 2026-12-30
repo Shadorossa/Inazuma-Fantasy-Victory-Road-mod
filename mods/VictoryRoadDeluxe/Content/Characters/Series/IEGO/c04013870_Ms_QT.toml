@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ms_Qt"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#F0EDE1", face = "", iris = "", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#F0EDE1", face = "", skin = "#F6E5CB", zones = { hair = "c04013870_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 217, control = 244, technique = 294, pressure = 219, physical = 173, intelligence = 257, agility = 188, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Criss_Cross" = 19,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Cupids_Arrow" = 34,
-  "VR.Technique.Shiny_Feathers" = 69,
-}
+[techniques]
+"VR.Technique.Criss_Cross" = 19
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Cupids_Arrow" = 34
+"VR.Technique.Shiny_Feathers" = 69
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

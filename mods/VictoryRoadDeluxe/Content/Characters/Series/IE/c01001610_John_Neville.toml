@@ -1,24 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.John_Neville"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#805022", face = "#E9AF6F", iris = "#000000", skin = "#E9AF6F" }
-
-[edit.param]
+colours = { hair = "#805022", face = "#E9AF6F", iris = "#000000", zones = { hair = "c01001610_hair.png" } }
 stats = { kick = 281, control = 193, technique = 181, pressure = 270, physical = 213, intelligence = 238, agility = 289, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Toughness_Block" = 1,
-  "VR.Technique.Counter_Strike" = 1,
-  "VR.Technique.Wood_Chopper" = 20,
-  "VR.Technique.Gigant_Wall" = 65,
-}
+[techniques]
+"VR.Technique.Toughness_Block" = 1
+"VR.Technique.Counter_Strike" = 1
+"VR.Technique.Wood_Chopper" = 20
+"VR.Technique.Gigant_Wall" = 65
 
-[edit.passive]
+[passive]
 name = {
   en = "Three Against One",
   es = "Tres frente a uno",

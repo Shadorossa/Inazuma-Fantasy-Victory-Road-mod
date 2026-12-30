@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Neva_Kevinne"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#AAD6DD", face = "#F7E5CB", iris = "#D55192", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#AAD6DD", face = "#F7E5CB", iris = "#D55192" }
 growth_pattern = "specialist"
 stats = { kick = 200, control = 188, technique = 193, pressure = 246, physical = 244, intelligence = 273, agility = 198, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hunters_Net" = 20,
-  "VR.Technique.Mystic_Mist" = 30,
-  "VR.Technique.Frosticle" = 45,
-  "VR.Technique.Land_Of_Ice" = 51,
-}
+[techniques]
+"VR.Technique.Hunters_Net" = 20
+"VR.Technique.Mystic_Mist" = 30
+"VR.Technique.Frosticle" = 45
+"VR.Technique.Land_Of_Ice" = 51
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

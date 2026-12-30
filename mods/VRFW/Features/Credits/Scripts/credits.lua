@@ -59,17 +59,15 @@ local function player_card(key, player)
   return card
 end
 
--- The uniform a card's `outfit` names: a uniform id as written, or the uniform of a kit item key (VRFW.kits.items);
+-- The uniform a card's `outfit` names (VRFW.kits.uniform);
 -- nil for the player's own kit (empty) or an unknown outfit (logged).
 local function outfit_uniform(key, outfit)
   if outfit == "" then return nil end
-  local id = VRFW.ids.parse(outfit)
-  if id ~= nil and id ~= 0 then return id end
-  for _, kit in ipairs(VRFW.kits.items()) do
-    if kit.key == outfit then return kit.uniform end
+  local uniform = VRFW.kits.uniform(outfit)
+  if uniform == nil then
+    warn(string.format("%s: outfit %q is no kit, outfit item or uniform id: the player's own kit", key, outfit))
   end
-  warn(string.format("%s: outfit %q is no kit item key or uniform id: the player's own kit", key, outfit))
-  return nil
+  return uniform
 end
 
 -- The key of declaration `d`: <mod>.<id>. The checked declaration's own `key` is built from a `name` field (the v1

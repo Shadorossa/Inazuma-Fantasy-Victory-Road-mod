@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Meteor_Blade_A"
+trajectory = { points = [[0.0, 1.9]] }
+
+# Meteor Blade A: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "meteor_blade_a"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6341ma00/ev6341ma00.objbin"
+ground_effect = { effect = "meteor_blade_a_source", base = "VR.Effect.Normal_Shot", object = "Effects/ev6341mf00/ev6341mf00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

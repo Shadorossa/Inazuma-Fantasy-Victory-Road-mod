@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ty_Tanner"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#7E8E88", face = "#88B4A5", iris = "#000000", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#7E8E88", face = "#88B4A5", iris = "#FFF592" }
 stats = { kick = 230, control = 180, technique = 138, pressure = 197, physical = 271, intelligence = 208, agility = 174, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Low_Scythe_Slice" = 7,
-  "VR.Technique.Fractal_Repeller" = 16,
-  "VR.Technique.Southern_Cross" = 26,
-  "VR.Technique.Iron_Wall" = 47,
-}
+[techniques]
+"VR.Technique.Low_Scythe_Slice" = 7
+"VR.Technique.Fractal_Repeller" = 16
+"VR.Technique.Southern_Cross" = 26
+"VR.Technique.Iron_Wall" = 47
 
-[edit.passive]
-name = {
-  en = "Substitute Relief",
-  es = "Relevo de suplente",
-  fr = "Relève du remplaçant",
-  de = "Einwechsel-Ablösung",
-  it = "Cambio della riserva",
-  pt = "Revezamento do reserva",
-  ja = "控えの交代",
-  zh_hans = "替补接力",
-  zh_hant = "替補接力",
-}
+[passive]
+name = "Substitute_Relief"
 effects = { stamina = "+3%", to = "team" }

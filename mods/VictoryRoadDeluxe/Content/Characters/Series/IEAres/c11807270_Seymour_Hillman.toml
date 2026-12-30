@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Seymour_Hillman@Ares"
 tags = ["wall", "veteran"]
-
-[edit.model]
 colours = { hair = "#D7C89F", face = "#BA835A", iris = "#000000", skin = "#C9986D" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 155, control = 215, technique = 225, pressure = 238, physical = 240, intelligence = 248, agility = 269, stamina = 193 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 13,
-  "VR.Technique.Blazing_Knuckle" = 20,
-  "VR.Technique.Majin_The_Hand" = 30,
-  "VR.Technique.Triple_Defence" = 38,
-}
+[techniques]
+"VR.Technique.God_Hand" = 13
+"VR.Technique.Blazing_Knuckle" = 20
+"VR.Technique.Majin_The_Hand" = 30
+"VR.Technique.Triple_Defence" = 38
 
-[edit.passive]
-name = {
-  en = "Cool Head",
-  es = "Cabeza fría",
-  fr = "Tête froide",
-  de = "Kühler Kopf",
-  it = "Testa fredda",
-  pt = "Cabeça fria",
-  ja = "冷静な頭脳",
-  zh_hans = "冷静头脑",
-  zh_hant = "冷靜頭腦",
-}
+[passive]
+name = "Cool_Head"
 effects = { tension_cost = "-3%", to = "team" }

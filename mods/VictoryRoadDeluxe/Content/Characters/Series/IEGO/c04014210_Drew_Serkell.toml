@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Drew_Serkell"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#EFCB40", face = "#C9956B", iris = "", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#EFCB40", face = "#C9956B", zones = { hair = "c04014210_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 185, control = 257, technique = 246, pressure = 180, physical = 182, intelligence = 201, agility = 165, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 2,
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Headbanger" = 29,
-  "VR.Technique.I_Am_The_Almighty" = 57,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 2
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Headbanger" = 29
+"VR.Technique.I_Am_The_Almighty" = 57
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

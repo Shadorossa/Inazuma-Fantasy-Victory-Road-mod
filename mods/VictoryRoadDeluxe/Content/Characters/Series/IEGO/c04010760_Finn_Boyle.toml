@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Finn_Boyle"
 tags = ["speedster", "mystic"]
-
-[edit.model]
-colours = { hair = "#C0B269", face = "#BB8652", iris = "#5A736F", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#C0B269", face = "#BB8652", iris = "#5A736F" }
 growth_pattern = "specialist"
 stats = { kick = 159, control = 180, technique = 232, pressure = 267, physical = 238, intelligence = 289, agility = 173, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Blast_Mine" = 24,
-  "VR.Technique.Dragster" = 30,
-  "VR.Technique.Whirlwind_Force" = 44,
-  "VR.Technique.Spinning_Cut" = 56,
-}
+[techniques]
+"VR.Technique.Blast_Mine" = 24
+"VR.Technique.Dragster" = 30
+"VR.Technique.Whirlwind_Force" = 44
+"VR.Technique.Spinning_Cut" = 56
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
 # FW/MF · fire
-[[edit]]
-id = "VR.Character.Hunter_Foster@Ares"
 tags = ["captain", "striker"]
-
-[edit.base]
-birthday = { month = 9, day = 16 }
-
-[edit.model]
 colours = { hair = "#B8493E", face = "#FEDAB8", iris = "#47A98F", skin = "#FDDAB8" }
-
-[edit.param]
 stats = { kick = 342, control = 258, technique = 257, pressure = 198, physical = 176, intelligence = 238, agility = 169, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Meteor_Blade" = { level = 13, grade = 1 },
-  "VR.Technique.Photon_Crash" = 20,
-  "VR.Technique.Supernova" = 30,
-  "VR.Technique.Southern_Cross" = 38,
-}
+[base]
+birthday = { month = 9, day = 16 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Meteor_Blade" = { level = 13, grade = 1 }
+"VR.Technique.Photon_Crash" = 20
+"VR.Technique.Supernova" = 30
+"VR.Technique.Southern_Cross" = 38
+
+[passive]
 name = {
   en = "Hunter's Dawn",
   es = "Amanecer de Hunter",

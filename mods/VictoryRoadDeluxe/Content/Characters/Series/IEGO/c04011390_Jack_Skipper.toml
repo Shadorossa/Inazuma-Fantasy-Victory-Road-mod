@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jack_Skipper"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#E6CD79", face = "#C9956B", iris = "#000000", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#E6CD79", face = "#C9956B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 227, control = 235, technique = 247, pressure = 184, physical = 189, intelligence = 221, agility = 246, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rotary_Sander" = 20,
-  "VR.Technique.Fist_Beam" = 30,
-  "VR.Technique.Capable_Hands" = 38,
-  "VR.Technique.Anchors_Aweigh" = 54,
-}
+[techniques]
+"VR.Technique.Rotary_Sander" = 20
+"VR.Technique.Fist_Beam" = 30
+"VR.Technique.Capable_Hands" = 38
+"VR.Technique.Anchors_Aweigh" = 54
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

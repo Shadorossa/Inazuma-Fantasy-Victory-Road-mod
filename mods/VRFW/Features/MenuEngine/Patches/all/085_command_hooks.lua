@@ -407,40 +407,83 @@ if VRFW.host.hook_command == nil then
     return unpack(args, 1, m)
   end
 
+  local run
+
+  -- The results of the command under the dispatcher as they are (no table: every hooked command call passes here).
+  local function finish_real(s, before, ok, ...)
+    s.passing = before
+    if not ok then
+      error((...), 0)
+    end
+    return ...
+  end
+
+  -- What the call under a handler answered: kept for a handler that fails after it (`call.count`, nil until it answered).
+  local function keep(call, ...)
+    local count = select("#", ...)
+    call.count = count
+    if count <= 2 then
+      call.first, call.second = ...
+    else
+      call.all = pack(...)
+    end
+    return ...
+  end
+
+  local function kept(call)
+    if call.count == 0 then
+      return
+    elseif call.count == 1 then
+      return call.first
+    elseif call.count == 2 then
+      return call.first, call.second
+    end
+    return unpack(call.all, 1, call.count)
+  end
+
+  -- The arguments a handler call keeps as they are; a call with more puts them in a table.
+  local PLAIN_ARGS = 8
+
+  -- The results of handler `h` (link k of the chain); a failed handler is left out of the call, whose arguments are
+  -- a1..a8 (`count` of them) or, when there are more, `args`.
+  local function finish_handler(s, list, k, real, n, call, args, count, a1, a2, a3, a4, a5, a6, a7, a8, ok, ...)
+    if ok then
+      return ...
+    end
+    if call.called and call.count == nil then
+      error((...), 0)                -- The command under the handler failed: its error goes on.
+    end
+    local h = list[k]
+    if not h.failed then
+      h.failed = true
+      log("handler of", h.owner, "failed on", crc_text(a1), tostring((...)))
+    end
+    if call.called then
+      return kept(call)
+    end
+    if args ~= nil then
+      return run(s, list, k + 1, real, n, unpack(args, 1, count))
+    end
+    return run(s, list, k + 1, real, n, trimmed(count, a1, a2, a3, a4, a5, a6, a7, a8))
+  end
+
   -- handler k of the chain, then the command function under the dispatcher; `n` is the call's own argument count
-  local function run(s, list, k, real, n, ...)
+  run = function(s, list, k, real, n, ...)
     local h = list[k]
     if h == nil then
       local before = s.passing
       s.passing = (...)
-      local r = pack(pcall(real, ...))
-      s.passing = before
-      if not r[1] then
-        error(r[2], 0)
-      end
-      return unpack(r, 2, r.n)
+      return finish_real(s, before, pcall(real, ...))
     end
-    local called, results = false, nil
+    local call = { called = false, count = nil }
     local function nxt(...)
-      called = true
-      results = pack(run(s, list, k + 1, real, n, trimmed(n, ...)))
-      return unpack(results, 1, results.n)
+      call.called = true
+      return keep(call, run(s, list, k + 1, real, n, trimmed(n, ...)))
     end
-    local r = pack(pcall(h.fn, nxt, ...))
-    if r[1] then
-      return unpack(r, 2, r.n)
-    end
-    if called and results == nil then
-      error(r[2], 0)                 -- The command under the handler failed: its error goes on.
-    end
-    if not h.failed then
-      h.failed = true
-      log("handler of", h.owner, "failed on", crc_text((...)), tostring(r[2]))
-    end
-    if called then
-      return unpack(results, 1, results.n)
-    end
-    return run(s, list, k + 1, real, n, ...)
+    local count = select("#", ...)
+    local args = count > PLAIN_ARGS and pack(...) or nil
+    local a1, a2, a3, a4, a5, a6, a7, a8 = ...
+    return finish_handler(s, list, k, real, n, call, args, count, a1, a2, a3, a4, a5, a6, a7, a8, pcall(h.fn, nxt, ...))
   end
 
   -- command c through the census and the handlers of its chain
@@ -873,10 +916,10 @@ if VRFW.host.hook_command == nil then
   -- shows) needs VRFW.host.layers.forget(). The polls it replaced asked the same three commands up to ~100 k times a
   -- second on the player plate (audit 2026-11-29 P1/P2); the per-frame drop it had first asked them again ~1.3 k times
   -- a second (owner log 2026-11-29 16:39).
-  -- A show or hide (SET_LAYER_VISIBLE 0xCEBCA0, LAYER_VISIBLE_ALL 0xCEBA60) drops only the shown answers: both handlers
-  -- end in 0x5583F0, which writes the layer's hide mask (+0x134) and its nodes' draw flag (+0x7C bit 2) and nothing
-  -- else, while IS_OPEN_LAYER (0xD14E00) reads the instance state byte (+0x50) and GET_CREATE_LAYER_NUM (0xD15880) the
-  -- layer table; IS_LAYER_VISIBLE (0xCEB940 -> 0x55ADF0) walks the node parents, so every shown answer goes (owner log
+  -- A show or hide (SET_LAYER_VISIBLE 0xCE8AB0, LAYER_VISIBLE_ALL 0xCE8870) drops only the shown answers: both handlers
+  -- end in 0x558A30, which writes the layer's hide mask (+0x134) and its nodes' draw flag (+0x7C bit 2) and nothing
+  -- else, while IS_OPEN_LAYER (0xD11C80) reads the instance state byte (+0x50) and GET_CREATE_LAYER_NUM (0xD12700) the
+  -- layer table; IS_LAYER_VISIBLE (0xCE8750 -> 0x55B430) walks the node parents, so every shown answer goes (owner log
   -- 2026-12-01: each hide of a plate loop asked every open / count again, ~1.7 k commands a frame on the plate).
   -- Answers are kept only once the cache is up (first use, from a callback) and a frame entry ran since: before that,
   -- and in a menu with no Step / PostStep, every call asks.
@@ -1166,7 +1209,7 @@ if VRFW.host.hook_command == nil then
     return open_version
   end
 
-  -- Layers this menu has (CMND_IS_EXIST_LAYER 0xD14B60: instance 0 is in the menu's layer table). A layer found is
+  -- Layers this menu has (CMND_IS_EXIST_LAYER 0xD119E0: instance 0 is in the menu's layer table). A layer found is
   -- kept for the VM (a menu's layers stay while its VM lives). A layer not found (its layout still loading, or a layer
   -- of another menu: the move badge slots of every badge row asked ~12 k times a second on the plate, owner log
   -- 2026-12-01) is asked again only after a callback of that layer (a layout that loads sets its instances up) or a

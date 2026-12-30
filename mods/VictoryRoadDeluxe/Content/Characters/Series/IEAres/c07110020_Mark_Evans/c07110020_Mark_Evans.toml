@@ -1,44 +1,28 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mark_Evans@Ares"
 tags = ["captain", "wall"]
+colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10" }
+stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
+spirit = { "VR.Keshin.Great_Genie" = 1 }
 
-[edit.base]
+[base]
 birthday = { month = 8, day = 22 }
 
-[edit.model]
+[model]
 id = "c07110020_model"
 from = "c01000010"
 head = "_face/91_VRD/c07110020/c07110020.g4md"
-colours = { hair = "#5D4135", face = "#F1B787", iris = "#2C1A10", skin = "#F1B787" }
 
-[edit.param]
-stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, stamina = 207 }
+[techniques]
+"VR.Technique.Majin_The_Hand" = 13
+"VR.Technique.Mega_Majin" = 20
+"VR.Technique.God_Hand" = 30
+"VR.Technique.Fireball_Knuckle" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Majin_The_Hand" = 13,
-  "VR.Technique.Mega_Majin" = 20,
-  "VR.Technique.God_Hand" = 30,
-  "VR.Technique.Fireball_Knuckle" = 38,
-}
-spirit = { "VR.Keshin.Great_Genie" = 1 }
-
-[edit.passive]
-name = {
-  en = "Fist of Justice",
-  es = "Puño de la justicia",
-  fr = "Poing de la justice",
-  de = "Faust der Gerechtigkeit",
-  it = "Pugno della giustizia",
-  pt = "Punho da justiça",
-  ja = "正義の拳",
-  zh_hans = "正义之拳",
-  zh_hant = "正義之拳",
-}
+[passive]
+name = "Fist_Of_Justice"
 effects = { catch_power = "+5%", per = "everytown" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Keeper_Rising"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Keeper_Rising"

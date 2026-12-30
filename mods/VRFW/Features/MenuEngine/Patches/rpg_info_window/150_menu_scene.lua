@@ -62,7 +62,7 @@ do
     RING_QUAD = 36,                                  -- the quad's own size (px)
     RING_CENTRE = { 132, 77 },                       -- the quad's centre from the layer's origin (px, y down)
     RING_ATLAS = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", RING_SPRITE = VRFW.crc32("vrfw_plain_ring"),
-    SCREEN_HALF = { 960, 540 },                      -- menu px of one screen unit (1920 x 1080)
+    SCREEN_HALF = { 960, 540 },                      -- half the 1920 x 1080 design: its middle
     WARP_CHECK_FRAMES = 20,                          -- frames after the warp before the walker's place is checked
     WARP_METRES = 1.5,                               -- the walker this close to the point = warped
     -- the tunables a scene's [config.<walk_overhead_config>] may set (the Rust defaults when left out)
@@ -126,8 +126,10 @@ do
     if r.loading then return end
     local c = ov.colour or OV.RING_COLOUR
     VRFW.screen_kit.tint(OV.RING, 0, c[1] / 255, c[2] / 255, c[3] / 255)
-    local px, py = (sx + 1) * OV.SCREEN_HALF[1], (1 - sy) * OV.SCREEN_HALF[2]
-    local kx, ky = 2 * rx * OV.SCREEN_HALF[1] / OV.RING_QUAD, 2 * ry * OV.SCREEN_HALF[2] / OV.RING_QUAD
+    -- a screen unit is half the real screen, which is wider or higher than the design's when it is not 16:9
+    local _, _, w, h = VRFW.screen_space.bounds()
+    local px, py = OV.SCREEN_HALF[1] + sx * w / 2, OV.SCREEN_HALF[2] - sy * h / 2
+    local kx, ky = rx * w / OV.RING_QUAD, ry * h / OV.RING_QUAD
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_LOCAL_SCALE, OV.RING, kx, ky, 1, 0)
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_LOCAL_POS, OV.RING, px - OV.RING_CENTRE[1], OV.RING_CENTRE[2] - py, 0, 0)
     if not r.shown then

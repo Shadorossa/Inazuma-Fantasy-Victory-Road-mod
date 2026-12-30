@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silas_Kaye"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#AA6B59", face = "#F4EED4", iris = "#000000", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "", face = "#F4EED4", iris = "#000000", skin = "#9DA2A7" }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 217, technique = 182, pressure = 211, physical = 236, intelligence = 289, agility = 173, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 3,
-  "VR.Technique.Racing_Flame" = 19,
-  "VR.Technique.Shooting_Star" = 38,
-  "VR.Technique.Volcanic_Flight" = 50,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 3
+"VR.Technique.Racing_Flame" = 19
+"VR.Technique.Shooting_Star" = 38
+"VR.Technique.Volcanic_Flight" = 50
 
-[edit.passive]
-name = {
-  en = "Reinforced Defence",
-  es = "Defensa reforzada",
-  fr = "Défense renforcée",
-  de = "Verstärkte Abwehr",
-  it = "Difesa rinforzata",
-  pt = "Defesa reforçada",
-  ja = "強化ディフェンス",
-  zh_hans = "强化防守",
-  zh_hant = "強化防守",
-}
+[passive]
+name = "Reinforced_Defence"
 effects = { block_power = "+3%", per = "wall" }

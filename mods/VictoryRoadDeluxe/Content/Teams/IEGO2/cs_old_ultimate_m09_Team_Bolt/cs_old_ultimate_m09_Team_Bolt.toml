@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Equipo Rayo (cs_07, 3DS team C82EFE96; template tm_cro_legend_IE3_04)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.International_United"
 level = 137
-kit = "tearing_tempest_kit"  # Tearing Tempest Kit: the closest Victory Road kit to the original Active Wear (away) (research/build/taisen_route_kits.tsv).
+kit = "VR.Kit.Tearing_Tempest"  # Tearing Tempest Kit: the closest Victory Road kit to the original Active Wear (away) (research/build/taisen_route_kits.tsv).
 formation = "VictoryRoadDeluxe.Formation.F_Gar"  # F-Gar (F-Gar)
 name = {
   all = "Team Bolt",
@@ -16,16 +15,17 @@ short = {
   es = "Equipo Rayo",
   ja = "チームスパーク",
 }
+emblem = { base = "VR.Crest.International_United" }  # emblem.png: crest of the original game (3DS emf1036.xi, 128 px)
 captain = "VR.Character.Gigi_Blasi"
 members = [
   { card = "VR.Character.Gigi_Blasi", techniques = { "VR.Technique.Rotary_Sander" = 1, "VR.Technique.Fingers_Of_Gaia" = 1 } },  # the first player of the original line-up (the sources name no captain)
   { card = "VR.Character.Thiago_Torres", techniques = { "VR.Technique.Slice_And_Dice" = 1, "VR.Technique.Wall_Of_Atlantis" = 1, "VR.Technique.Blast_Mine" = 1 } },
-  { card = "VR.Character.Bilal_Kalil@IE3_2", techniques = { "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Sidewinder" = 1, "VR.Technique.Spatial_Portal" = 1 } },
+  { card = "VR.Character.Bilal_Kalil@IE3", techniques = { "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Sidewinder" = 1, "VR.Technique.Spatial_Portal" = 1 } },
   { card = "VR.Character.Sue_Accharin", techniques = { "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Fractal_Repeller" = 1, "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Fortissimo" = 1 } },
   { card = "VR.Character.Angelo_Gabrini", techniques = { "VR.Technique.Pancake_Defence" = 1, "VR.Technique.Odin_Sword" = 1, "VR.Technique.Athenas_Anthem" = 1 } },
-  { card = "VR.Character.Giulio_Acuto@IE3_2", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1 } },
-  { card = "VR.Character.Erik_Eagle@IE3", techniques = { "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Triangle_Zz" = 1, "VR.Technique.Illusory_Ball" = 1 } },
-  { card = "VR.Character.Changsu_Choi@GO3", techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Great_Wall" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Dragon_Drive" = 1 } },
+  { card = "VR.Character.Giulio_Acuto@IE3", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Doom_Dive_Drive" = 1, "VR.Technique.Cyclone_Sprint" = 1, "VR.Technique.Emperor_Penguin_No_3" = 1 } },
+  { card = "VR.Character.Erik_Eagle@IE1", techniques = { "VR.Technique.Acrobatic_Keep" = 1, "VR.Technique.Triangle_Zz" = 1, "VR.Technique.Illusory_Ball" = 1 } },
+  { card = "VR.Character.Changsu_Choi@IE3", techniques = { "VR.Technique.Pyrokinetic" = 1, "VR.Technique.Great_Wall" = 1, "VR.Technique.Rising_Dragon" = 1, "VR.Technique.Dragon_Drive" = 1 } },
   { card = "VR.Character.Marina_Coaster", techniques = { "VR.Technique.Flower_Power" = 1, "VR.Technique.The_Typhoon" = 1, "VR.Technique.Dough_Ray_Me" = 1 } },
   { card = "VR.Character.Paolo_Bianchi", techniques = { "VR.Technique.Odin_Sword" = 1, "VR.Technique.Fission_And_Fusion" = 1, "VR.Technique.In_Line_Stampede" = 1 } },
   { card = "VR.Character.Bryce_Whitingale@IE3", techniques = { "VR.Technique.Northern_Impact" = 1, "VR.Technique.Frosticle" = 1, "VR.Technique.White_Hurricane" = 1 } },

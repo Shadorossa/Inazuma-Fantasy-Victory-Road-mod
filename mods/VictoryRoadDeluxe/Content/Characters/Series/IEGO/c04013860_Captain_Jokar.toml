@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Captain_Jokar"
 tags = ["cannon"]
-
-[edit.model]
-colours = { hair = "#9E4037", face = "", iris = "", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "", face = "", skin = "#DAC6A8" }
 stats = { kick = 290, control = 251, technique = 217, pressure = 177, physical = 230, intelligence = 196, agility = 161, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Criss_Cross" = 19,
-  "VR.Technique.Doom_Spear" = 23,
-  "VR.Technique.Eternal_Blizzard" = 26,
-  "VR.Technique.Brimstone_Rain" = 52,
-}
+[techniques]
+"VR.Technique.Criss_Cross" = 19
+"VR.Technique.Doom_Spear" = 23
+"VR.Technique.Eternal_Blizzard" = 26
+"VR.Technique.Brimstone_Rain" = 52
 
-[edit.passive]
-name = {
-  en = "Rebound Lineage",
-  es = "Linaje Remate rebotado",
-  fr = "Lignée du Rebond",
-  de = "Abpraller-Linie",
-  it = "Stirpe del Rimbalzo",
-  pt = "Linhagem do Ressalto",
-  ja = "リバウンドの系譜",
-  zh_hans = "反弹之系",
-  zh_hant = "反彈之系",
-}
+[passive]
+name = "Rebound_Lineage"
 effects = { technique_power = "+8%", if = { technique = { family = "Rebound" } }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"

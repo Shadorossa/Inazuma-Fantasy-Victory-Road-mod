@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Yuri_Avelin"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#E2E2E2", face = "#FFE1B1", iris = "#766D67", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#E2E2E2", face = "#FFE1B1", iris = "#9DAFA1" }
 growth_pattern = "specialist"
 stats = { kick = 204, control = 185, technique = 181, pressure = 251, physical = 185, intelligence = 275, agility = 242, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Warsaw" = 1,
-  "VR.Technique.Silk_Road" = 21,
-  "VR.Technique.Low_Scythe_Slice" = 30,
-  "VR.Technique.Hunters_Net" = 45,
-}
+[techniques]
+"VR.Technique.Warsaw" = 1
+"VR.Technique.Silk_Road" = 21
+"VR.Technique.Low_Scythe_Slice" = 30
+"VR.Technique.Hunters_Net" = 45
 
-[edit.passive]
-name = {
-  en = "Technical Pulse",
-  es = "Pulso técnico",
-  fr = "Pouls technique",
-  de = "Technischer Puls",
-  it = "Polso tecnico",
-  pt = "Pulso técnico",
-  ja = "技巧の鼓動",
-  zh_hans = "技术脉动",
-  zh_hant = "技術脈動",
-}
+[passive]
+name = "Technical_Pulse"
 effects = { technique_stat = "+2%", to = "team" }

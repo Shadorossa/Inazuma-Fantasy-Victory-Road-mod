@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Bicycle_Slash"
+trajectory = { points = [[0.0, 1.91]] }
+
+# Bicycle Slash: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "bicycle_slash"
+hide_ball = true
+base = "VR.Effect.Long_Shot_Void"
+object = "Effects/ev6248bb00/ev6248bb00.objbin"
+ground_effect = { effect = "bicycle_slash_burst", base = "VR.Effect.Normal_Shot", object = "Effects/ev6248bp00/ev6248bp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

@@ -1,43 +1,25 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Caleb_Stonewall@IE2"
 tags = ["wall", "noble"]
-
-[edit.base]
-birthday = { month = 2, day = 8 }
-
-[edit.model]
-colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D", skin = "#F1CE98" }
-
-[edit.param]
+colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D" }
 growth_pattern = "specialist"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, stamina = 198 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = { level = 1, grade = 1 },
-  "VR.Technique.Foul_Offence_2" = 1,
-  "VR.Technique.Field_Of_Force" = 1,
-  "VR.Technique.Emperor_Penguin_No_3" = 50,
-}
+[base]
+birthday = { month = 2, day = 8 }
 
-[edit.passive]
-name = {
-  en = "Lone Wolf",
-  es = "Lobo solitario",
-  fr = "Loup solitaire",
-  de = "Einsamer Wolf",
-  it = "Lupo solitario",
-  pt = "Lobo solitário",
-  ja = "一匹狼",
-  zh_hans = "孤狼",
-  zh_hant = "孤狼",
-}
+[techniques]
+"VR.Technique.Killer_Slide" = { level = 1, grade = 1 }
+"VR.Technique.Foul_Offence_2" = 1
+"VR.Technique.Field_Of_Force" = 1
+"VR.Technique.Emperor_Penguin_No_3" = 50
+
+[passive]
+name = "Lone_Wolf"
 effects = { all_stats = "+5%", if = { not = { on_pitch = { who = "anyone", metres = 10 } } }, per = { who = "anyone", max = 4, metres = 8, side = "rival" } }
 icon = "VictoryRoadDeluxe.passive_all_stats_self_count"
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rebel"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rebel"

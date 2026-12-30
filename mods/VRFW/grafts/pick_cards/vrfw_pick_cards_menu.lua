@@ -348,7 +348,8 @@ local function DrawAll()
   Kit.begin()
   zones = {}
   used.plate, used.text, used.face = 0, 0, 0
-  Plate("dim", 0, 0, 1920, 1080, LO.prio.dim, 0.72)
+  local cover_w, cover_h = VRFW.screen_space.cover()
+  Plate("dim", 960 - cover_w / 2, 540 - cover_h / 2, cover_w, cover_h, LO.prio.dim, 0.72)
   LineC(tostring(HEAD.title or ""), 960, LO.title_y, 1.1)
   LineC(tostring(HEAD.subtitle or ""), 960, LO.subtitle_y, 0.75)
   local n = count()

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Silvio_Di_Fence"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#873B3B", face = "#F1B67C", iris = "#434748", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#873B3B", face = "#F1B67C", iris = "#434748" }
 stats = { kick = 230, control = 235, technique = 204, pressure = 209, physical = 204, intelligence = 193, agility = 165, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Katana_Kick" = 3,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Double_Touch" = 27,
-  "VR.Technique.Doomsword_Slash" = 46,
-}
+[techniques]
+"VR.Technique.Katana_Kick" = 3
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Double_Touch" = 27
+"VR.Technique.Doomsword_Slash" = 46
 
-[edit.passive]
-name = {
-  en = "Fire Finisher",
-  es = "Rematador de Fuego",
-  fr = "Finisseur de Feu",
-  de = "Feuer-Vollstrecker",
-  it = "Finalizzatore di Fuoco",
-  pt = "Finalizador de Fogo",
-  ja = "火のストライカー",
-  zh_hans = "火之射手",
-  zh_hant = "火之射手",
-}
+[passive]
+name = "Fire_Finisher"
 effects = { shot_power = "+3%", to = { element = "fire", position = "fw" } }

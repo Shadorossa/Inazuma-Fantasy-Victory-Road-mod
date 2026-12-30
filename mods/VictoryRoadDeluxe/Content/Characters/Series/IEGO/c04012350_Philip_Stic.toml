@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Philip_Stic"
 tags = ["wall", "striker"]
-
-[edit.model]
-colours = { hair = "#CB495C", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#AC9C5B", face = "#E4A363", iris = "#000000" }
 stats = { kick = 227, control = 208, technique = 201, pressure = 177, physical = 223, intelligence = 176, agility = 220, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 20,
-  "VR.Technique.Power_Spike" = 31,
-  "VR.Technique.Wormhole" = 34,
-  "VR.Technique.Menace_Elbow" = 40,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 20
+"VR.Technique.Power_Spike" = 31
+"VR.Technique.Wormhole" = 34
+"VR.Technique.Menace_Elbow" = 40
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

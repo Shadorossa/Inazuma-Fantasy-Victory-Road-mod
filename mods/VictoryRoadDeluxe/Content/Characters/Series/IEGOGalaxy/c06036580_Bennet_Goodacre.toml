@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bennet_Goodacre"
 tags = ["brain", "captain"]
-
-[edit.model]
-colours = { hair = "#FAEFF5", face = "#C0DBD2", iris = "#8F9675", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#679E4A", face = "#C0DBD2", iris = "#8F9675" }
 stats = { kick = 178, control = 193, technique = 251, pressure = 220, physical = 167, intelligence = 169, agility = 247, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 1,
-  "VR.Technique.Boomerang_Bluff" = 12,
-  "VR.Technique.Seal_Matrix" = 24,
-  "VR.Technique.Gravestone" = 38,
-}
+[techniques]
+"VR.Technique.Bewildered" = 1
+"VR.Technique.Boomerang_Bluff" = 12
+"VR.Technique.Seal_Matrix" = 24
+"VR.Technique.Gravestone" = 38
 
-[edit.passive]
-name = {
-  en = "Pivot of the Pitch",
-  es = "Eje del campo",
-  fr = "Pivot du terrain",
-  de = "Achse des Spielfelds",
-  it = "Perno del campo",
-  pt = "Eixo do campo",
-  ja = "フィールドの要",
-  zh_hans = "球场轴心",
-  zh_hant = "球場軸心",
-}
+[passive]
+name = "Pivot_Of_The_Pitch"
 effects = { tension = "+1", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

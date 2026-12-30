@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nuno_Vertigo"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#4E537C", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#4E537C", face = "#F1B67B", iris = "#000000", zones = { hair = "c04012410_hair.png" } }
 stats = { kick = 234, control = 205, technique = 194, pressure = 204, physical = 208, intelligence = 194, agility = 244, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Nitro_Slap" = 8,
-  "VR.Technique.Power_Shield" = 15,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.Hydro_Breath" = 58,
-}
+[techniques]
+"VR.Technique.Nitro_Slap" = 8
+"VR.Technique.Power_Shield" = 15
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.Hydro_Breath" = 58
 
-[edit.passive]
-name = {
-  en = "Containment",
-  es = "Contención",
-  fr = "Endiguement",
-  de = "Eindämmung",
-  it = "Contenimento",
-  pt = "Contenção",
-  ja = "封じ込め",
-  zh_hans = "围堵",
-  zh_hant = "圍堵",
-}
+[passive]
+name = "Containment"
 effects = { pressure = "+3%", on = { event = "VR.Event.Shot_Blocked", by = "team" }, stack = { max = 3, per = "half" } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Incus_Quid"
 tags = ["beast", "acrobat"]
-
-[edit.model]
 colours = { hair = "#ADCCE4", face = "#F7E5CB", iris = "#BD693F", skin = "#F6E5CB" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 176, control = 197, technique = 193, pressure = 212, physical = 239, intelligence = 244, agility = 181, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Megalodon" = 19,
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.Waterfall" = 33,
-  "VR.Technique.Hydro_Flow" = 55,
-}
+[techniques]
+"VR.Technique.Megalodon" = 19
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.Waterfall" = 33
+"VR.Technique.Hydro_Flow" = 55
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

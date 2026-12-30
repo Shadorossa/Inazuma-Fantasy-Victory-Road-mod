@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Val_Cano"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#D0E2EC", face = "#BA8D6C", iris = "#B64D76", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#D0E2EC", face = "#BA8D6C", iris = "#B64D76" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 242, technique = 297, pressure = 220, physical = 163, intelligence = 244, agility = 235, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 13,
-  "VR.Technique.Sword_Of_The_King" = 38,
-  "VR.Technique.Rising_Dragon" = 40,
-  "VR.Technique.Triple_Threat" = 63,
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 13
+"VR.Technique.Sword_Of_The_King" = 38
+"VR.Technique.Rising_Dragon" = 40
+"VR.Technique.Triple_Threat" = 63
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

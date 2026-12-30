@@ -19,6 +19,7 @@ VRFW.free_match_classes = VRFW.free_match_classes or {}
 VRFW.free_match_classes.RULES = 2045239528
 VRFW.free_match_classes.DIFFS = 1129484790
 VRFW.free_match_classes.CLASS = 490102859
+VRFW.free_match_classes.ROW_LEVEL = 916095715
 VRFW.free_match_classes.ATLAS = 1103995203
 VRFW.free_match_classes.BALLS = 3795985350
 VRFW.free_match_classes.cache = nil
@@ -161,6 +162,15 @@ function VRFW.free_match_classes.team(game, d, fallback)
   end
   return fallback
 end
+-- The level of `game`'s row of difficulty d: the row's own, else the average of its team's starters as the game counts it
+-- (rounded up, so the members' level offsets show 51 on a level 50 row).
+function VRFW.free_match_classes.level(game, d, fallback_team)
+  local has, level = VRFW.host.command(VRFW.free_match_classes.ROW_LEVEL, game, d)
+  if has == true and type(level) == "number" then
+    return level
+  end
+  return CalcMainMemberLevelAverage(VRFW.free_match_classes.team(game, d, fallback_team), game, d)
+end
 -- the clear mark and the advantage-win mark of class c (none without ClearTicks)
 function VRFW.free_match_classes.marks(game, c)
   if not VRFW.free_match_classes.rules().ticks then
@@ -218,7 +228,7 @@ function OnSetupLayer(a1, a2)
     funcLuaMenuCommand(3405944500 --[[CMND_SET_MESH_VISIBLE]], a1, 3583161402 --[[_list_icon_state_comp01]], flag2, a2)
     if not flag then
       local search_prim_index = funcLuaMenuCommand(1927054058 --[[CMND_SEARCH_PRIM_INDEX?]], a1, 0, 2858393312)
-      local main_member_level_average = CalcMainMemberLevelAverage(VRFW.free_match_classes.team(n2, l1, n6), n2, l1)   -- VRFW this class's team
+      local main_member_level_average = VRFW.free_match_classes.level(n2, l1, n6)           -- VRFW this class's level
       if search_prim_index then
         funcLuaMenuCommand(3609943765, a1, a2, search_prim_index, main_member_level_average)
       end

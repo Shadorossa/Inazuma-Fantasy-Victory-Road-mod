@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gus_Martin@GO1"
 tags = ["brain", "veteran"]
-
-[edit.base]
-birthday = { month = 5, day = 10 }
-
-[edit.model]
-colours = { hair = "#5A4029", face = "#F8C89A", iris = "#BB7E62", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#5A4029", face = "#F8C89A", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 165, control = 225, technique = 186, pressure = 238, physical = 250, intelligence = 348, agility = 154, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 1,
-  "VR.Technique.Clone_Faker" = 1,
-  "VR.Technique.Spatial_Portal" = 6,
-  "VR.Technique.Defence_Scan" = 31,
-}
+[base]
+birthday = { month = 5, day = 10 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Killer_Slide" = 1
+"VR.Technique.Clone_Faker" = 1
+"VR.Technique.Spatial_Portal" = 6
+"VR.Technique.Defence_Scan" = 31
+
+[passive]
 name = {
   en = "Rival's Memory",
   es = "Memoria de rival",

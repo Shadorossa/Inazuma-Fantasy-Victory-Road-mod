@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cole_Bludd"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#FAC6B4", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#FAC6B4", face = "#FFE1B1", iris = "#000000", zones = { hair = "c04014460_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 236, control = 178, technique = 131, pressure = 220, physical = 231, intelligence = 208, agility = 186, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 14,
-  "VR.Technique.Pincer_Pinch" = 20,
-  "VR.Technique.Headbanger" = 23,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 14
+"VR.Technique.Pincer_Pinch" = 20
+"VR.Technique.Headbanger" = 23
+"VR.Technique.Wall_Of_Atlantis" = 38
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

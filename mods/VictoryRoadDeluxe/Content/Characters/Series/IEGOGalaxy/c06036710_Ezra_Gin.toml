@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ezra_Gin"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036710_hair.png" } }
 stats = { kick = 259, control = 194, technique = 239, pressure = 205, physical = 235, intelligence = 197, agility = 231, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Shot_Pocket" = 1,
-  "VR.Technique.Wormhole" = 24,
-  "VR.Technique.Negative_Feedback" = 36,
-  "VR.Technique.Gravity_Point" = 48,
-}
+[techniques]
+"VR.Technique.Shot_Pocket" = 1
+"VR.Technique.Wormhole" = 24
+"VR.Technique.Negative_Feedback" = 36
+"VR.Technique.Gravity_Point" = 48
 
-[edit.passive]
-name = {
-  en = "Fire Guardian",
-  es = "Guardián del fuego",
-  fr = "Gardien du feu",
-  de = "Wächter des Feuers",
-  it = "Guardiano del fuoco",
-  pt = "Guardião do fogo",
-  ja = "炎の守護者",
-  zh_hans = "火之守护者",
-  zh_hant = "火之守護者",
-}
+[passive]
+name = "Fire_Guardian"
 effects = { catch_power = "+4%", per = "fire" }

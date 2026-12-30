@@ -146,6 +146,14 @@ local function build_list(game, tabs)
   return list
 end
 
+-- True when `category` is in one of `ranges` (inclusive { first, last } pairs).
+local function in_ranges(category, ranges)
+  for _, r in ipairs(ranges) do
+    if type(r) == "table" and category >= r[1] and category <= r[2] then return true end
+  end
+  return false
+end
+
 -- The test of the categories the game's list view makes a tab of (the schema's [add.list_view]), or nil, why.
 local function list_view_builds(schema)
   local lv = schema.list_view
@@ -155,11 +163,7 @@ local function list_view_builds(schema)
   local one = {}
   for _, c in ipairs(lv.categories) do one[c] = true end
   return function(category)
-    if one[category] then return true end
-    for _, r in ipairs(lv.ranges) do
-      if type(r) == "table" and category >= r[1] and category <= r[2] then return true end
-    end
-    return false
+    return one[category] == true or in_ranges(category, lv.ranges)
   end
 end
 
@@ -345,15 +349,17 @@ local function start_tabs(d)
   end
   TAB_ON = true
   LIST, HAS, INFO = {}, {}, {}
-  local looks, own_tab = {}, {}
-  for _, k in ipairs(own) do own_tab[k.tab] = true end
+  -- the tabs whose rows the game fills no move card for: an own row kind, or a category its card fill does not know
+  local looks, no_card = {}, {}
+  for _, t in ipairs(list) do no_card[t] = in_ranges(t.category, d.schema.list_view.no_card or {}) end
+  for _, k in ipairs(own) do no_card[k.tab] = true end
   for _, t in ipairs(list) do
     LIST[#LIST + 1] = t.category
     HAS[t.category] = true
     local atlas, sprite, sprite_off = tab_sprites(t)
     INFO[t.category] = {
       t.game and t.base or 0, t.icon or 0, atlas, sprite, sprite_off, id_or_zero(t.text), text_of(t.text), t.filter or 0,
-      t.filter_group or 0, own_tab[t] and 1 or 0, list_icon_of(t),
+      t.filter_group or 0, no_card[t] and 1 or 0, list_icon_of(t),
     }
     if not t.game and (t.icon == nil or t.text == nil) then
       warn(string.format("tab %d (%s): a new tab without `icon` / `text`: it borrows the first game tab of its kind's",
@@ -450,8 +456,8 @@ function SkillTabs.CmdWindow(group)
   return WIN[1], WIN[2]
 end
 
--- (category) -> game index, icon, atlas, sprite, sprite off, text id, text, filter, filter group, own row kind (1: the
--- list view builds the tab's rows through an own row kind and fills no move card for them), list row icon (the crc32
+-- (category) -> game index, icon, atlas, sprite, sprite off, text id, text, filter, filter group, no card (1: the
+-- game fills no move card for the tab's rows: an own row kind, or a category its card fill does not know), list row icon (the crc32
 -- of its `list_icon` sprite, 0 = none) (0: off / unknown)
 function SkillTabs.CmdInfo(category)
   local c = tonumber(category)
@@ -485,8 +491,33 @@ local function evolution_stages()
   return out
 end
 
--- Reads the manuals once: CATALOG = every manual item no mod hides and whose move is not an evolution stage (the
--- locked rows' catalogue), STAGE_ITEMS = the manual items of the evolution stages (never listed); false when unreadable.
+-- The aura commands' table: an aura the game has several commands of (one per player who wears it: Zhuge Liang for Sol
+-- and for Bailong) has the same name, kind and aura character in each, as the ModManager tells them (auras/wearer.rs).
+local AURA_TABLE, AURA_ID, AURA_SAME = "skill/aura_skill", "id", { "name_text", "c10", "aura_chara" }
+
+-- { [aura command id] = the number the commands of its aura share }
+local function aura_numbers()
+  local out, numbers, n = {}, {}, 0
+  local ok, rows = pcall(VRFW.table.rows, AURA_TABLE, { AURA_ID, table.unpack(AURA_SAME) })
+  if not ok or type(rows) ~= "table" then
+    warn(AURA_TABLE .. " not readable (" .. tostring(rows) .. "): every copy of an aura has its own locked row")
+    return out
+  end
+  for _, r in ipairs(rows) do
+    local cells = {}
+    for i, name in ipairs(AURA_SAME) do cells[i] = tostring(r[name]) end
+    local same = table.concat(cells, " ")
+    if numbers[same] == nil then
+      n = n + 1
+      numbers[same] = n
+    end
+    out[Id.unsigned(r[AURA_ID])] = numbers[same]
+  end
+  return out
+end
+
+-- Reads the manuals once: CATALOG = every manual item no mod hides and whose move is not an evolution stage, an aura's
+-- with its number (`item:number`; the locked rows' catalogue), STAGE_ITEMS = the manual items of the evolution stages (never listed); false when unreadable.
 local function read_manuals()
   if CATALOG ~= nil then return true end
   local ok, rows = pcall(VRFW.table.rows, MANUAL_TABLE, { MANUAL_ID, MANUAL_MOVE })
@@ -496,17 +527,19 @@ local function read_manuals()
   end
   local hidden = VRFW.item.hidden_set()  -- the manuals a mod hides (`[[VRFW.Unobtainable]]`, an item `[[hide]]`)
   local stages = evolution_stages()
+  local auras = aura_numbers()
   local ids, stage_ids, left_out = {}, {}, 0
   for _, r in ipairs(rows) do
     local id = tonumber(r[MANUAL_ID])
     if id ~= nil and id ~= 0 then
       local item = Id.unsigned(id)
-      if stages[Id.unsigned(r[MANUAL_MOVE])] then
+      local move = Id.unsigned(r[MANUAL_MOVE])
+      if stages[move] then
         stage_ids[#stage_ids + 1] = string.format("%.0f", item)
       elseif hidden[item] then
         left_out = left_out + 1
       else
-        ids[#ids + 1] = string.format("%.0f", item)
+        ids[#ids + 1] = auras[move] and string.format("%.0f:%d", item, auras[move]) or string.format("%.0f", item)
       end
     end
   end
@@ -516,7 +549,7 @@ local function read_manuals()
   return true
 end
 
--- () -> "bit:category,...", "item,...": the own row kinds and the catalogue of the ability list's locked rows
+-- () -> "bit:category,...", "item,item:number,...": the own row kinds and the catalogue of the ability list's locked rows
 -- (CMND_VRFW_ABILITY_LIST_CATALOG, docs/framework/ability-list-locked.md); read once.
 function SkillTabs.CmdLockedCatalog()
   if not read_manuals() then return "", "" end

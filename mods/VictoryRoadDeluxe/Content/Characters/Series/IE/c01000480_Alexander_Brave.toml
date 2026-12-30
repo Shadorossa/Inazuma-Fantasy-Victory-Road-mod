@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alexander_Brave"
 tags = ["mystic"]
-
-[edit.model]
-colours = { hair = "#4F4756", face = "#FEDEAD", iris = "#8E2C1A", skin = "#FEDEAD" }
-
-[edit.param]
+colours = { hair = "#4F4756", face = "#FEDEAD", iris = "#8E2C1A" }
 growth_pattern = "specialist"
 stats = { kick = 231, control = 258, technique = 271, pressure = 166, physical = 205, intelligence = 220, agility = 193, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Black_Magic" = 1,
-  "VR.Technique.Shadow_Stitch" = 36,
-  "VR.Technique.Hurricane_Arrows" = 40,
-  "VR.Technique.Whirlwind_Cut" = 51,
-}
+[techniques]
+"VR.Technique.Black_Magic" = 1
+"VR.Technique.Shadow_Stitch" = 36
+"VR.Technique.Hurricane_Arrows" = 40
+"VR.Technique.Whirlwind_Cut" = 51
 
-[edit.passive]
-name = {
-  en = "Witching Hour",
-  es = "Hora bruja",
-  fr = "Heure des sorcières",
-  de = "Geisterstunde",
-  it = "Ora delle streghe",
-  pt = "Hora das bruxas",
-  ja = "魔女の刻",
-  zh_hans = "魔女时刻",
-  zh_hant = "魔女時刻",
-}
+[passive]
+name = "Witching_Hour"
 effects = { tension_cost = "-8%", if = { third = "last" }, to = "mystic" }

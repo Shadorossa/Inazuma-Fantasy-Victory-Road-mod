@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Helena_Harwood"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#6E6965", face = "#FCC8A1", iris = "#F87E67", skin = "#FCC8A1" }
-
-[edit.param]
+colours = { hair = "#6E6965", face = "#FCC8A1", iris = "#000000" }
 stats = { kick = 182, control = 219, technique = 215, pressure = 192, physical = 225, intelligence = 204, agility = 236, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flower_Power" = 13,
-  "VR.Technique.Fingers_Of_Gaia" = 20,
-  "VR.Technique.Infinite_Wall" = 30,
-  "VR.Technique.Celestial_Zone" = 38,
-}
+[techniques]
+"VR.Technique.Flower_Power" = 13
+"VR.Technique.Fingers_Of_Gaia" = 20
+"VictoryRoadDeluxe.Technique.Infinite_Wall_Ao" = 30
+"VR.Technique.Celestial_Zone" = 38
 
-[edit.passive]
-name = {
-  en = "Infinite Wall",
-  es = "Muro infinito",
-  fr = "Mur infini",
-  de = "Unendliche Mauer",
-  it = "Muro infinito",
-  pt = "Muro infinito",
-  ja = "無限の壁",
-  zh_hans = "无限之墙",
-  zh_hant = "無限之牆",
-}
+[passive]
+name = "Infinite_Wall"
 effects = { catch_power = "+5%", per = "rampart_junior_high" }

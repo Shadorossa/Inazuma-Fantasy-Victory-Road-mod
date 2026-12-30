@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Monty_Montague"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#746284", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#746284", face = "#BA8D6C", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 157, control = 225, technique = 166, pressure = 216, physical = 169, intelligence = 220, agility = 232, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Crocodile_Crush" = 5,
-  "VR.Technique.Somersault_Stamp" = 11,
-  "VR.Technique.Nitro_Slap" = 29,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Crocodile_Crush" = 5
+"VR.Technique.Somersault_Stamp" = 11
+"VR.Technique.Nitro_Slap" = 29
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

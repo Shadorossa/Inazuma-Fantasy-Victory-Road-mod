@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dias_Mondragon"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#C7CCD1", face = "#F7E5CB", iris = "#85867C", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#C7CCD1", face = "#F7E5CB", iris = "#B0D7C2" }
 stats = { kick = 171, control = 215, technique = 196, pressure = 208, physical = 216, intelligence = 198, agility = 224, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Anchors_Aweigh" = 4,
-  "VR.Technique.Twist_N_Clout" = 42,
-  "VR.Technique.Crystal_Barrier" = 48,
-  "VR.Technique.Wormhole" = 51,
-}
+[techniques]
+"VR.Technique.Anchors_Aweigh" = 4
+"VR.Technique.Twist_N_Clout" = 42
+"VR.Technique.Crystal_Barrier" = 48
+"VR.Technique.Wormhole" = 51
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

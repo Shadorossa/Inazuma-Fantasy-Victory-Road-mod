@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Adarn_Shame"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#8E805B", face = "#BB8652", iris = "#0E0A07", skin = "#BB8652" }
-
-[edit.param]
+colours = { hair = "#8E805B", face = "#BB8652", iris = "#0E0A07" }
 stats = { kick = 116, control = 231, technique = 196, pressure = 169, physical = 263, intelligence = 163, agility = 247, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.God_Hand" = 4,
-  "VR.Technique.Whip_Crack" = 19,
-  "VR.Technique.Wormhole" = 19,
-  "VR.Technique.Burnout_Burst" = 19,
-}
+[techniques]
+"VR.Technique.God_Hand" = 4
+"VR.Technique.Whip_Crack" = 19
+"VR.Technique.Wormhole" = 19
+"VR.Technique.Burnout_Burst" = 19
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Off_Balance_Pisa_Kick"
+trajectory = { points = [[0.0, 1.2]] }
+
+# Off Balance Pisa Kick: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "off_balance_pisa"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6030pk00/ev6030pk00.objbin"
+ground_effect = { effect = "off_balance_pisa_tower", base = "VR.Effect.Normal_Shot", object = "Effects/ev6030pt00/ev6030pt00.objbin", clips = { in = "in", loop = "loop", out = "out" }, fit = { replay = 32, mode = "rate" } }

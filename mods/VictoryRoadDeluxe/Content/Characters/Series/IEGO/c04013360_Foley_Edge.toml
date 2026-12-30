@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Foley_Edge"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#5E8016", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#5E8016", face = "#F1B67B", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 208, technique = 180, pressure = 223, physical = 227, intelligence = 263, agility = 190, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 15,
-  "VR.Technique.Copy_Cut" = 22,
-  "VR.Technique.Desert_Blast" = 38,
-  "VR.Technique.Whirlwind_Force" = 39,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 15
+"VR.Technique.Copy_Cut" = 22
+"VR.Technique.Desert_Blast" = 38
+"VR.Technique.Whirlwind_Force" = 39
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

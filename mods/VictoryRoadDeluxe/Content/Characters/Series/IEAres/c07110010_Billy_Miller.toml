@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Billy_Miller"
 tags = ["wall", "rebel"]
-
-[edit.base]
-birthday = { month = 6, day = 8 }
-
-[edit.model]
-colours = { hair = "#900019", face = "#E5A671", iris = "#45313A", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#900019", face = "#E5A671", iris = "#45313A" }
 growth_pattern = "specialist"
 stats = { kick = 220, control = 200, technique = 194, pressure = 246, physical = 228, intelligence = 302, agility = 204, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Volcano_Cut" = 13,
-  "VR.Technique.Hurricane_Arrows" = 20,
-  "VR.Technique.Gladius_Arch" = 38,
-  "VR.Technique.Tiger_Drive" = 38,
-}
+[base]
+birthday = { month = 6, day = 8 }
 
-[edit.passive]
-name = {
-  en = "Safe Ball",
-  es = "Balón seguro",
-  fr = "Ballon sûr",
-  de = "Sicherer Ball",
-  it = "Palla sicura",
-  pt = "Bola segura",
-  ja = "確実なボール",
-  zh_hans = "稳妥控球",
-  zh_hant = "穩妥控球",
-}
+[techniques]
+"VR.Technique.Volcano_Cut" = 13
+"VR.Technique.Hurricane_Arrows" = 20
+"VR.Technique.Gladius_Arch" = 38
+"VR.Technique.Tiger_Drive" = 38
+
+[passive]
+name = "Safe_Ball"
 effects = { control = "+2%", to = "team" }

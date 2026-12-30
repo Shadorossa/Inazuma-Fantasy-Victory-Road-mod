@@ -1,62 +1,44 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nathan_Swift@IE1"
 tags = ["speedster"]
-
-[edit.base]
-birthday = { month = 2, day = 1 }
-
-[edit.model]
-colours = { hair = "#6C9398", face = "#EFC096", iris = "#9E5230", skin = "#EFC096" }
-
-[edit.param]
+colours = { hair = "#6C9398", face = "#EFC096", iris = "#9E5230" }
 growth_pattern = "specialist"
 stats = { kick = 247, control = 220, technique = 239, pressure = 215, physical = 240, intelligence = 301, agility = 193, stamina = 171 }
 growth = "normal"
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = { level = 1, grade = 1 },
-  "VR.Technique.Wind_Gods_Dance" = 15,
-  "VR.Technique.Whirlwind_Drop" = 40,
-  "VR.Technique.The_Hurricane" = 45,
-}
+[base]
+birthday = { month = 2, day = 1 }
 
-[edit.passive]
-name = {
-  en = "Raimon Wind",
-  es = "Viento de Raimon",
-  fr = "Vent de Raimon",
-  de = "Raimon-Wind",
-  it = "Vento di Raimon",
-  pt = "Vento de Raimon",
-  ja = "雷門の風",
-  zh_hans = "雷门之风",
-  zh_hant = "雷門之風",
-}
+[techniques]
+"VR.Technique.Flurry_Dash" = { level = 1, grade = 1 }
+"VR.Technique.Wind_Gods_Dance" = 15
+"VR.Technique.Whirlwind_Drop" = 40
+"VR.Technique.The_Hurricane" = 45
+
+[passive]
+name = "Raimon_Wind"
 effects = { move_speed = "+2%", per = { who = "speedster", max = 4 }, to = "speedster" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Swift_Wind"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Swift_Wind"
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { kick = 247, control = 220, technique = 239, pressure = 215, physical = 240, intelligence = 301, agility = 193, stamina = 159 }
 rank = 4
 growth = "normal"
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { kick = 247, control = 220, technique = 239, pressure = 215, physical = 240, intelligence = 301, agility = 193, stamina = 150 }
 rank = 4
 growth = "normal"
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { kick = 247, control = 220, technique = 239, pressure = 215, physical = 240, intelligence = 301, agility = 193, stamina = 163 }
 rank = 5
 growth = "normal"
 
-[edit.cards.special.skills]
+[cards.special.skills]
 techniques = {
   "VR.Technique.Flurry_Dash" = 1,
   "VR.Technique.Wind_Gods_Dance" = 15,

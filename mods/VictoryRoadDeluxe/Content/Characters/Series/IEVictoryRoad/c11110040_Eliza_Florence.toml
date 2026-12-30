@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Eliza_Florence"
 tags = ["acrobat", "noble"]
-
-[edit.model]
-colours = { hair = "#896E53", face = "#EABB9F", iris = "#3C3429", skin = "#EABB9F" }
-
-[edit.param]
+colours = { hair = "#896E53", face = "#EABB9F", iris = "#3C3429" }
 stats = { kick = 254, control = 236, technique = 250, pressure = 188, physical = 223, intelligence = 216, agility = 184, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 13,
-  "VR.Technique.Rolling_Slide" = 20,
-  "VR.Technique.Acrobatic_Keep" = 30,
-  "VR.Technique.Criss_Cross" = 38,
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 13
+"VR.Technique.Rolling_Slide" = 20
+"VR.Technique.Acrobatic_Keep" = 30
+"VR.Technique.Criss_Cross" = 38
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "第一口气",
-  zh_hant = "第一口氣",
-}
+[passive]
+name = "First_Breath_2"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

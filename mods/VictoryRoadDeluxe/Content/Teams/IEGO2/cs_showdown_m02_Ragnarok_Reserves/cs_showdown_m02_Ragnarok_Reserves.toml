@@ -1,10 +1,9 @@
 type = "VRFW.Team"
 
 # Reservas Ragnarok (cs_04, 3DS team E9736986; template bb_10_team_omega_2.0)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Protocol_Omega_2_0_2"
 level = 112
-kit = { home = "ie3_1300_kit", flip = true }  # Devil Army Z Kit worn with its away model: the closest Victory Road kit to the original Big Star Wear (away) (research/build/taisen_route_kits.tsv).
+kit = { home = "VR.Kit.Devil_Army_Z", flip = true }  # Devil Army Z Kit worn with its away model: the closest Victory Road kit to the original Big Star Wear (away) (research/build/taisen_route_kits.tsv).
 name = {
   all = "Ragnarok Reserves",
   es = "Reservas Ragnarok",
@@ -15,6 +14,7 @@ short = {
   es = "Reservas Ragnarok",
   ja = "ＯＰＦリザーブス",
 }
+emblem = { base = "VR.Crest.Protocol_Omega_2_0" }  # emblem.png: crest of the original game (3DS emf1057.xi, 128 px)
 captain = "VR.Character.Sata"
 members = [
   { card = "VR.Character.Sata", techniques = { "VR.Technique.Rotary_Sander" = 1, "VR.Technique.Ultrasonic" = 1 } },  # the first player of the original line-up (the sources name no captain)

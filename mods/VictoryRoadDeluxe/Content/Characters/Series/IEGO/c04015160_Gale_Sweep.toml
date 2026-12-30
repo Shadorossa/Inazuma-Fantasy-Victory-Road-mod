@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gale_Sweep"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#98BBC9", face = "#FFE1B1", iris = "#622D7B", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#98BBC9", face = "#FFE1B1", iris = "#622D7B" }
 stats = { kick = 231, control = 176, technique = 213, pressure = 267, physical = 207, intelligence = 278, agility = 185, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 13,
-  "VR.Technique.Wall_Of_Atlantis" = 38,
-  "VR.Technique.Mystifying_Mist" = 44,
-  "VR.Technique.Whirlwind_Force" = 53,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 13
+"VR.Technique.Wall_Of_Atlantis" = 38
+"VR.Technique.Mystifying_Mist" = 44
+"VR.Technique.Whirlwind_Force" = 53
 
-[edit.passive]
-name = {
-  en = "Firm Wall",
-  es = "Muro firme",
-  fr = "Mur ferme",
-  de = "Feste Wand",
-  it = "Muro saldo",
-  pt = "Muro firme",
-  ja = "揺るぎない壁",
-  zh_hans = "坚定墙",
-  zh_hant = "堅定牆",
-}
+[passive]
+name = "Firm_Wall"
 effects = { block_power = "+2%", per = "wall" }

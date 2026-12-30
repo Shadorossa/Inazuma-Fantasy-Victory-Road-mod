@@ -215,9 +215,15 @@ local function area_rect(kind, field, sign, extra)
   return b and rect(b, extra, field) or nil
 end
 
--- the area kind of a team: the user's / the rival's when the match has a user side, else `area`
+-- whether both sides are played by users: a match of the game's own online, where each PC's user side is another one
+local function two_users()
+  local state = VRFW.native_online.state()
+  return state == "host" or state == "guest"
+end
+
+-- the area kind of a team: a user's side / the CPU's when the match has a user side, else `area`
 local function kind_of(team, user)
-  if user == 0 or user == 1 then return team == user and ZONE.user_area or ZONE.rival_area end
+  if user == 0 or user == 1 then return (team == user or two_users()) and ZONE.user_area or ZONE.rival_area end
   return ZONE.area
 end
 

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kaven_Mirae"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#60B272", face = "#DCC251", iris = "#FBFC3F", skin = "#DCC251" }
-
-[edit.param]
+colours = { hair = "#60B272", face = "#DCC251", iris = "#FBFC3F" }
 stats = { kick = 208, control = 201, technique = 186, pressure = 231, physical = 211, intelligence = 220, agility = 258, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wormhole" = 8,
-  "VR.Technique.Sleeping_Dust" = 26,
-  "VR.Technique.Gravity_Point" = 38,
-  "VR.Technique.Negative_Feedback" = 48,
-}
+[techniques]
+"VR.Technique.Wormhole" = 8
+"VR.Technique.Sleeping_Dust" = 26
+"VR.Technique.Gravity_Point" = 38
+"VR.Technique.Negative_Feedback" = 48
 
-[edit.passive]
-name = {
-  en = "Champion's Reflexes",
-  es = "Reflejos de campeón",
-  fr = "Réflexes de champion",
-  de = "Reflexe eines Champions",
-  it = "Riflessi da campione",
-  pt = "Reflexos de campeão",
-  ja = "王者の反射神経",
-  zh_hans = "冠军反应",
-  zh_hant = "冠軍反應",
-}
+[passive]
+name = "Champions_Reflexes"
 effects = { catch_power = "+8%", if = { third = "last" } }

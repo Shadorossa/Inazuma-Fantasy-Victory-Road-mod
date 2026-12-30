@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Caleb_Stonewall@Victory_Road"
 tags = ["striker", "rebel"]
-
-[edit.base]
-birthday = { month = 2, day = 8 }
-
-[edit.model]
-colours = { hair = "#37738B", face = "#B3705D", iris = "#A60055", skin = "#B3705D" }
-
-[edit.param]
+colours = { hair = "#37738B", face = "#B3705D", iris = "#A60055", zones = { face = "c11250040_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Foul_Offence_3" = 13,
-  "VR.Technique.Racing_Flame" = 20,
-  "VR.Technique.Emperor_Penguin_No_1" = 30,
-  "VR.Technique.No_Future" = 38,
-}
+[base]
+birthday = { month = 2, day = 8 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Foul_Offence_3" = 13
+"VR.Technique.Racing_Flame" = 20
+"VR.Technique.Emperor_Penguin_No_1" = 30
+"VR.Technique.No_Future" = 38
+
+[passive]
 name = {
   en = "Steel Command in Midfield",
   es = "Mando de acero en el medio campo",
@@ -36,6 +28,6 @@ name = {
 }
 effects = { kick = "+2%", if = { third = "last" }, to = "team" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rebel"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rebel"

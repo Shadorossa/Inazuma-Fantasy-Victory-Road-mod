@@ -1,0 +1,24 @@
+type = "VRFW.Framework.Migration"
+# The encoded pictures and the kept technique scene builds were a second copy of files the types' packs hold, and the
+# builds' own files change their compression from deflate to zstd. The extracted game files held kit textures of 11 MB each that are
+# now read from the game's own CPKs (docs/framework/cache.md). The three folders are removed once, without a backup, and
+# what is still needed is made again.
+number = 33
+id = "VRFW.single_cache_copies"
+description = "The builds' encoded pictures and pieces and the extracted game files are removed: what is needed is made again, without second copies"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/tex"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/fragments"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/game"
+cache = true

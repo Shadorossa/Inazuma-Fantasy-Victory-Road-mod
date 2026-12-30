@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Keith_Wellington"
 tags = ["speedster", "rookie"]
-
-[edit.model]
-colours = { hair = "#4C4A62", face = "#FFE1B2", iris = "#000000", skin = "#FFE1B2" }
-
-[edit.param]
+colours = { hair = "#4C4A62", face = "#FFE1B2", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 234, control = 181, technique = 209, pressure = 185, physical = 259, intelligence = 204, agility = 189, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Runaway_Train" = 2,
-  "VR.Technique.Jurassic_Jaws" = 18,
-  "VR.Technique.Center_Scythe_Slice" = 34,
-  "VR.Technique.Flurry_Dash" = 38,
-}
+[techniques]
+"VR.Technique.Runaway_Train" = 2
+"VR.Technique.Jurassic_Jaws" = 18
+"VR.Technique.Center_Scythe_Slice" = 34
+"VR.Technique.Flurry_Dash" = 38
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

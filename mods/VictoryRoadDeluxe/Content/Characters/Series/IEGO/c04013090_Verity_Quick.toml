@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Verity_Quick"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#CF4E5F", face = "#F7E5CB", iris = "#88B7AF", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#CF4E5F", face = "#F7E5CB", iris = "#88B7AF" }
 stats = { kick = 212, control = 242, technique = 254, pressure = 217, physical = 211, intelligence = 203, agility = 170, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Hey_Presto" = 19,
-  "VR.Technique.Warhead" = 44,
-  "VR.Technique.Gusher_Crusher" = 45,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Hey_Presto" = 19
+"VR.Technique.Warhead" = 44
+"VR.Technique.Gusher_Crusher" = 45
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "fw", same_team = true } }

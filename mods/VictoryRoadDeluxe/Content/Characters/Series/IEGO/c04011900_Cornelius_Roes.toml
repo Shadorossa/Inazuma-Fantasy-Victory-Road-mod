@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cornelius_Roes"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#EADA69", face = "#E4A363", iris = "", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#EADA69", face = "#E4A363" }
 growth_pattern = "specialist"
 stats = { kick = 207, control = 265, technique = 231, pressure = 158, physical = 201, intelligence = 211, agility = 174, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 2,
-  "VR.Technique.Future_Eye" = 16,
-  "VR.Technique.Dance_On_Air" = 20,
-  "VR.Technique.Sword_Of_The_King" = 38,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 2
+"VR.Technique.Future_Eye" = 16
+"VR.Technique.Dance_On_Air" = 20
+"VR.Technique.Sword_Of_The_King" = 38
 
-[edit.passive]
-name = {
-  en = "Cold Mind",
-  es = "Mente fría",
-  fr = "Esprit froid",
-  de = "Kalter Verstand",
-  it = "Mente fredda",
-  pt = "Mente fria",
-  ja = "冷徹な頭脳",
-  zh_hans = "冷静心智",
-  zh_hant = "冷靜心智",
-}
+[passive]
+name = "Cold_Mind"
 effects = { technique_stat = "+3%", per = "brain" }

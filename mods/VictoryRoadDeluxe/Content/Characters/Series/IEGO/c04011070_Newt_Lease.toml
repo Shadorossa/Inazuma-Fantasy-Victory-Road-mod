@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Newt_Lease"
 tags = ["speedster", "wall"]
-
-[edit.model]
-colours = { hair = "#BB3542", face = "#F1B67B", iris = "#140D05", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#BB3542", face = "#F1B67B", iris = "#140D05", zones = { hair = "c04011070_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 240, control = 220, technique = 207, pressure = 211, physical = 215, intelligence = 289, agility = 150, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Rapid_Fire" = 1,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Overnight_Fortress" = 18,
-  "VR.Technique.Whirlwind_Force" = 39,
-}
+[techniques]
+"VR.Technique.Rapid_Fire" = 1
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Overnight_Fortress" = 18
+"VR.Technique.Whirlwind_Force" = 39
 
-[edit.passive]
-name = {
-  en = "Team Spirit",
-  es = "Espíritu de equipo",
-  fr = "Esprit d'équipe",
-  de = "Teamgeist",
-  it = "Spirito di squadra",
-  pt = "Espírito de equipe",
-  ja = "チームスピリット",
-  zh_hans = "团队精神",
-  zh_hant = "團隊精神",
-}
+[passive]
+name = "Team_Spirit"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" } }
 caps = ["own_total", "own_open"]

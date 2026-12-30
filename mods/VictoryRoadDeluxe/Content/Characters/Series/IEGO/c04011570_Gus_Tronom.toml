@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gus_Tronom"
 tags = ["brain", "trickster"]
-
-[edit.model]
-colours = { hair = "#57628C", face = "#F1B67B", iris = "#000000", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#57628C", face = "#F1B67B", iris = "#000000" }
 stats = { kick = 188, control = 201, technique = 259, pressure = 204, physical = 186, intelligence = 244, agility = 192, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 4,
-  "VR.Technique.Maestros_Call" = 11,
-  "VR.Technique.Thiefs_Eye" = 13,
-  "VR.Technique.Desert_Blast" = 50,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 4
+"VR.Technique.Maestros_Call" = 11
+"VR.Technique.Thiefs_Eye" = 13
+"VR.Technique.Desert_Blast" = 50
 
-[edit.passive]
-name = {
-  en = "Shot Analysis",
-  es = "Análisis de tiro",
-  fr = "Analyse de tir",
-  de = "Schussanalyse",
-  it = "Analisi del tiro",
-  pt = "Análise de chute",
-  ja = "シュート分析",
-  zh_hans = "射门分析",
-  zh_hant = "射門分析",
-}
+[passive]
+name = "Shot_Analysis"
 effects = { tension_cost = "-6%", to = "striker" }

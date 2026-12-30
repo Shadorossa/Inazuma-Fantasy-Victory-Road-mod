@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Elf_Lightning"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#6D665E", face = "#F1B67B", iris = "#CC5D71", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#6D665E", face = "#F1B67B", iris = "#CC5D71", zones = { hair = "c04013070_hair.png" } }
 stats = { kick = 150, control = 209, technique = 181, pressure = 190, physical = 232, intelligence = 193, agility = 270, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jumping_Whack" = 18,
-  "VR.Technique.Power_Spike" = 19,
-  "VR.Technique.Gyro_Blocker" = 19,
-  "VR.Technique.Sand_Blaster" = 41,
-}
+[techniques]
+"VR.Technique.Jumping_Whack" = 18
+"VR.Technique.Power_Spike" = 19
+"VR.Technique.Gyro_Blocker" = 19
+"VR.Technique.Sand_Blaster" = 41
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

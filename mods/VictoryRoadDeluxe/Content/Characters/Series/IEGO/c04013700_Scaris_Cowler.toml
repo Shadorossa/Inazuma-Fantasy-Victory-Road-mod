@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Scaris_Cowler"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#33424C", face = "#F7E5CB", iris = "#C64A36", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#33424C", face = "#F7E5CB", iris = "#C64A36", skin = "#F6E5CB", zones = { hair = "c04013700_hair.png" } }
 stats = { kick = 284, control = 244, technique = 166, pressure = 193, physical = 135, intelligence = 200, agility = 228, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gungnir" = 24,
-  "VR.Technique.Will_O_The_Wisp_Shot" = 46,
-  "VR.Technique.Big_Ball_Trick" = 51,
-  "VR.Technique.Fractal_Repeller" = 60,
-}
+[techniques]
+"VR.Technique.Gungnir" = 24
+"VR.Technique.Will_O_The_Wisp_Shot" = 46
+"VR.Technique.Big_Ball_Trick" = 51
+"VR.Technique.Fractal_Repeller" = 60
 
-[edit.passive]
-name = {
-  en = "Fire Finisher",
-  es = "Rematador de Fuego",
-  fr = "Finisseur de Feu",
-  de = "Feuer-Vollstrecker",
-  it = "Finalizzatore di Fuoco",
-  pt = "Finalizador de Fogo",
-  ja = "火のストライカー",
-  zh_hans = "火之射手",
-  zh_hant = "火之射手",
-}
+[passive]
+name = "Fire_Finisher"
 effects = { shot_power = "+3%", to = { element = "fire", position = "fw" } }

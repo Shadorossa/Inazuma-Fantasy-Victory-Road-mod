@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Crow_Icarus"
 tags = ["brain", "veteran"]
-
-[edit.model]
-colours = { hair = "#3D485E", face = "#000000", iris = "", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#3D485E", face = "#000000", skin = "#9DA2A7" }
 growth_pattern = "specialist"
 stats = { kick = 281, control = 257, technique = 257, pressure = 140, physical = 198, intelligence = 201, agility = 188, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Swallow_Counter" = 5,
-  "VR.Technique.Dance_On_Air" = 38,
-  "VR.Technique.Fireball_Screw" = 38,
-  "VR.Technique.Meteor_Blade" = 47,
-}
+[techniques]
+"VR.Technique.Swallow_Counter" = 5
+"VR.Technique.Dance_On_Air" = 38
+"VR.Technique.Fireball_Screw" = 38
+"VR.Technique.Meteor_Blade" = 47
 
-[edit.passive]
-name = {
-  en = "Team's Lungs",
-  es = "Pulmón del equipo",
-  fr = "Poumon de l'équipe",
-  de = "Lunge des Teams",
-  it = "Polmone della squadra",
-  pt = "Pulmão do time",
-  ja = "チームの心肺",
-  zh_hans = "球队之肺",
-  zh_hant = "球隊之肺",
-}
+[passive]
+name = "Teams_Lungs"
 effects = { tension_cost = "-8%", if = { third = "last" } }

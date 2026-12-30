@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Lesath_Tine"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#3F4C54", face = "#DBC6A9", iris = "#6F9998", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#3F4C54", face = "#DBC6A9", iris = "#90C1AC", skin = "#DAC6A8", zones = { hair = "c06035020_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 258, control = 188, technique = 239, pressure = 151, physical = 248, intelligence = 198, agility = 201, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Slice_And_Dice" = 1,
-  "VR.Technique.Pincer_Pinch" = 20,
-  "VR.Technique.Fire_Drill" = 35,
-  "VR.Technique.Diabolical_Cut" = 38,
-}
+[techniques]
+"VR.Technique.Slice_And_Dice" = 1
+"VR.Technique.Pincer_Pinch" = 20
+"VR.Technique.Fire_Drill" = 35
+"VR.Technique.Diabolical_Cut" = 38
 
-[edit.passive]
-name = {
-  en = "Fire Rampart",
-  es = "Muralla del fuego",
-  fr = "Muraille de feu",
-  de = "Feuerwall",
-  it = "Muraglia di fuoco",
-  pt = "Muralha do fogo",
-  ja = "炎の城壁",
-  zh_hans = "火之城墙",
-  zh_hant = "火之城牆",
-}
+[passive]
+name = "Fire_Rampart"
 effects = { block_power = "+4%", per = "fire" }

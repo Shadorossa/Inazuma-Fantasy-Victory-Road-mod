@@ -88,6 +88,16 @@ function ShopRedirects.List()
   return #PAIRS, table.unpack(out)
 end
 
+--- Internal: true when every menu entry of shop `shop` (its id) opens another shop or a contact set: nobody can buy in it.
+function ShopRedirects.Away(shop)
+  for _, list in ipairs({ PAIRS, SCREENS }) do
+    for _, pair in ipairs(list) do
+      if type(pair[1]) == "number" and VRFW.ids.unsigned(pair[1]) == shop then return true end
+    end
+  end
+  return false
+end
+
 -- CMND_VRFW_SHOP_SCREENS() -> n, from 1, set 1, …
 function ShopRedirects.Screens()
   local out = {}

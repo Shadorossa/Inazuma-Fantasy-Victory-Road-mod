@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Manny_Atom"
 tags = ["striker", "brain"]
-
-[edit.model]
-colours = { hair = "#A7310D", face = "#C89150", iris = "#DEBC68", skin = "#C89150" }
-
-[edit.param]
+colours = { hair = "#A7310D", face = "#C89150", iris = "#DEBC68", zones = { hair = "c01006460_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 289, control = 234, technique = 205, pressure = 225, physical = 178, intelligence = 213, agility = 194, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grenade_Shot" = 10,
-  "VR.Technique.Meteor_Blade" = 22,
-  "VR.Technique.Scorching_Tackle" = 31,
-  "VR.Technique.Flame_Dance" = 34,
-}
+[techniques]
+"VR.Technique.Grenade_Shot" = 10
+"VR.Technique.Meteor_Blade" = 22
+"VR.Technique.Scorching_Tackle" = 31
+"VR.Technique.Flame_Dance" = 34
 
-[edit.passive]
+[passive]
 name = {
   en = "Contagious Fervor",
   es = "Ardor contagioso",

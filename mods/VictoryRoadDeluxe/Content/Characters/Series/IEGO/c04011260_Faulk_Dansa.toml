@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Faulk_Dansa"
 tags = ["trickster", "mystic"]
-
-[edit.model]
-colours = { hair = "#D3D1CF", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#D3D1CF", face = "#F7E5CB", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 186, control = 244, technique = 243, pressure = 186, physical = 165, intelligence = 293, agility = 144, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Copy_Cut" = 10,
-  "VR.Technique.Mystifying_Mist" = 19,
-  "VR.Technique.Blast_Mine" = 43,
-  "VR.Technique.Kabuki_Break" = 46,
-}
+[techniques]
+"VR.Technique.Copy_Cut" = 10
+"VR.Technique.Mystifying_Mist" = 19
+"VR.Technique.Blast_Mine" = 43
+"VR.Technique.Kabuki_Break" = 46
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

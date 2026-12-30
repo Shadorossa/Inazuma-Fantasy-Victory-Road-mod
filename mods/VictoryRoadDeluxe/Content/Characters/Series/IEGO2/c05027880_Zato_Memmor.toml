@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Zato_Memmor"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#5E6D68", face = "#F1B67C", iris = "#ADD597", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#5E6D68", face = "#F1B67C", iris = "#ADD597", zones = { hair = "c05027880_hair.png" } }
 stats = { kick = 340, control = 246, technique = 227, pressure = 228, physical = 227, intelligence = 236, agility = 158, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 13,
-  "VR.Technique.Tiger_Drive" = 15,
-  "VR.Technique.Boomerang_Bluff" = 42,
-  "VR.Technique.Splitting_Hares" = 54,
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 13
+"VR.Technique.Tiger_Drive" = 15
+"VR.Technique.Boomerang_Bluff" = 42
+"VR.Technique.Splitting_Hares" = 54
 
-[edit.passive]
-name = {
-  en = "Closing Ranks II",
-  es = "Cierre de filas II",
-  fr = "Serrer les rangs II",
-  de = "Reihen schließen II",
-  it = "Serrare i ranghi II",
-  pt = "Cerrar fileiras II",
-  ja = "結束 II",
-  zh_hans = "紧密阵线 II",
-  zh_hant = "緊密陣線 II",
-}
+[passive]
+name = "Closing_Ranks_Ii"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

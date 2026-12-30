@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Fred_Sidemanners"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#A74200", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
-
-[edit.param]
 stats = { kick = 185, control = 223, technique = 234, pressure = 154, physical = 209, intelligence = 149, agility = 246, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Catch" = 9,
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.Twist_N_Clout" = 43,
-  "VR.Technique.Gravity_Point" = 58,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Catch" = 9
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.Twist_N_Clout" = 43
+"VR.Technique.Gravity_Point" = 58
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

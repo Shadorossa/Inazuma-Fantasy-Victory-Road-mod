@@ -68,15 +68,8 @@ sprites = ["tk_vrd_chal01"]
 # owner's pick 2026-12-01), at the size of the game's item icons.
 [[add.embed]]
 type = "VRFW.Image"
-
-[[add.embed.VRFW.ImageRecipe]]
-id = "token"
-png = "challenge_token.png"
-ops = [{ op = "resize", size = [256, 256] }]
-
-[[add.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_challenge_token_icons.g4tx"
-id = "tk_vrd_chal01"
-recipe = "token"
-size = [256, 256]
-mips = 1
+
+VRFW.ImageRecipe = [{ id = "token", png = "challenge_token.png", ops = [{ op = "resize", size = [256, 256] }] }]
+
+VRFW.ImageTexture = [{ id = "tk_vrd_chal01", recipe = "token", size = [256, 256], mips = 1 }]

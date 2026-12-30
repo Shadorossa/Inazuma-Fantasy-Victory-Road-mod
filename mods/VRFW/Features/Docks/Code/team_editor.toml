@@ -12,19 +12,17 @@ name = "TeamEditorTeamInfo"
 game = "TeamInfo"
 fields = { Uniform = { at = 0x290, type = "u32" }, UniformItem = { at = 0x294, type = "u32" } }
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_SET_KIT"
-handler = "TeamEditor.SetKit"
+[commands]
+prefix = "CMND_VRFW_TEAM_"
+handlers = "TeamEditor"
 needs = ["Team.SetStruct", "TeamEditorParty", "TeamEditorTeamInfo"]
+list = [
+  "SET_KIT",
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_MEMBER_EXP"
-handler = "TeamEditor.MemberExp"
+  { name = "MEMBER_EXP", needs = [] },
 
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_UNIFORM"
-handler = "TeamEditor.Uniform"
-needs = ["Team.SetStruct", "TeamEditorParty", "TeamEditorTeamInfo"]
+  "UNIFORM",
+]
 
 # Shared state keys of the team screens: declared here without a value, written by any mod (VRFW.state.set).
 [[VRFW.State]]

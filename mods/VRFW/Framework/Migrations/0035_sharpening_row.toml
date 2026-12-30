@@ -1,0 +1,24 @@
+type = "VRFW.Framework.Migration"
+# The upscaler (FSR 3.1, DLSS) is gone; the sharpening after the game's own antialiasing stays with its value, under its
+# own name. The stored render quality has no row any more, and nothing writes NVIDIA's log folder `ngx`
+# (docs/framework/sharpening.md).
+number = 35
+id = "VRFW.sharpening_row"
+description = "The row upscaler_sharpening becomes sharpening with its value; the stored upscaler quality is dropped"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "mod_options.upscaler_sharpening"
+to = "mod_options.sharpening"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "mod_options.upscaler_quality"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/ngx"
+cache = true

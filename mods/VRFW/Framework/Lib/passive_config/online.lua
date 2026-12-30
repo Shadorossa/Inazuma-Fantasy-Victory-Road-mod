@@ -10,9 +10,9 @@ M.KEY = "VRFW.passive_slots"
 --- (his 4 equipment items, 0 = empty).
 function M.encode(param, slots, worn)
   local parts, items = {}, {}
-  for k, s in ipairs(slots) do parts[k] = string.format("%d:%d", s[1], s[2]) end
-  for k = 1, 4 do items[k] = string.format("%d", worn[k] or 0) end
-  return string.format("%d|%s|%s", param, table.concat(parts, ","), table.concat(items, ","))
+  for k, s in ipairs(slots) do parts[k] = VRFW.ids.decimal_text(s[1]) .. ":" .. VRFW.ids.decimal_text(s[2]) end
+  for k = 1, 4 do items[k] = VRFW.ids.decimal_text(worn[k] or 0) end
+  return table.concat({ VRFW.ids.decimal_text(param), table.concat(parts, ","), table.concat(items, ",") }, "|")
 end
 
 --- Advanced: param, slots, worn of a value; nil when it is not one of `count` slots.

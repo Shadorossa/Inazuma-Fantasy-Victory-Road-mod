@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Noel_Good@Ares"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#4A3A29", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#4A3A29", face = "#FDC7A1", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 150, control = 184, technique = 165, pressure = 262, physical = 269, intelligence = 259, agility = 192, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Defence_Scan" = 20,
-  "VR.Technique.Psycho_Shot" = 30,
-  "VR.Technique.Ultra_Moon" = 38,
-  "VR.Technique.Earthquake" = 38,
-}
+[techniques]
+"VR.Technique.Defence_Scan" = 20
+"VR.Technique.Psycho_Shot" = 30
+"VR.Technique.Ultra_Moon" = 38
+"VR.Technique.Earthquake" = 38
 
-[edit.passive]
-name = {
-  en = "High Press",
-  es = "Presión alta",
-  fr = "Pressing haut",
-  de = "Hohes Pressing",
-  it = "Pressing alto",
-  pt = "Pressão alta",
-  ja = "ハイプレス",
-  zh_hans = "高位逼抢",
-  zh_hant = "高位逼搶",
-}
+[passive]
+name = "High_Press"
 effects = { pressure = "+2%", to = "team" }

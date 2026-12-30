@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Violet_Eamow"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#6A5170", face = "#F0CFB0", iris = "#B34A4E", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#6A5170", face = "#F0CFB0", iris = "#B34A4E", skin = "#EFCFB0", zones = { hair = "c04011920_hair.png" } }
 stats = { kick = 248, control = 267, technique = 220, pressure = 193, physical = 161, intelligence = 220, agility = 185, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 14,
-  "VR.Technique.Hey_Presto" = 26,
-  "VR.Technique.Spin_Meister" = 33,
-  "VR.Technique.Flower_Plower" = 51,
-}
+[techniques]
+"VR.Technique.Bewildered" = 14
+"VR.Technique.Hey_Presto" = 26
+"VR.Technique.Spin_Meister" = 33
+"VR.Technique.Flower_Plower" = 51
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

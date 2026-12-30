@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hannah_Jarrow"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#FBF7EC", face = "#F7E2F5", iris = "#39607F", skin = "#F7E2F5" }
-
-[edit.param]
+colours = { hair = "#FBF7EC", face = "#F7E2F5", iris = "#39607F" }
 stats = { kick = 284, control = 270, technique = 239, pressure = 149, physical = 193, intelligence = 224, agility = 170, stamina = 157 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hoopsie_Daisy" = 1,
-  "VR.Technique.Sleeping_Dust" = 21,
-  "VR.Technique.Athenas_Anthem" = 38,
-  "VR.Technique.Look_UFO" = 48,
-}
 totem = { "VR.Totem.Gyrius" = 43 }
 
-[edit.passive]
-name = {
-  en = "Change of Pace",
-  es = "Cambio de ritmo",
-  fr = "Changement de rythme",
-  de = "Tempowechsel",
-  it = "Cambio di ritmo",
-  pt = "Mudança de ritmo",
-  ja = "緩急の切り替え",
-  zh_hans = "变速",
-  zh_hant = "變速",
-}
+[techniques]
+"VR.Technique.Hoopsie_Daisy" = 1
+"VR.Technique.Sleeping_Dust" = 21
+"VR.Technique.Athenas_Anthem" = 38
+"VR.Technique.Look_UFO" = 48
+
+[passive]
+name = "Change_Of_Pace"
 effects = { agility = "+4%", on = { event = "VR.Event.Sprint", by = "teammate" }, stack = { max = 3, seconds = 20 } }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Preston_Princeton"
 tags = ["wall", "noble"]
-
-[edit.model]
 colours = { hair = "#9AA0B6", face = "#FEDFB1", iris = "#030303", skin = "#FDE0B2" }
-
-[edit.param]
 stats = { kick = 193, control = 224, technique = 198, pressure = 235, physical = 177, intelligence = 244, agility = 250, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Spike" = 1,
-  "VR.Technique.Close_Counter" = 52,
-  "VR.Technique.Rotary_Sander" = 52,
-  "VR.Technique.Penguin_The_Hand" = 52,
-}
+[techniques]
+"VR.Technique.Power_Spike" = 1
+"VR.Technique.Close_Counter" = 52
+"VR.Technique.Rotary_Sander" = 52
+"VR.Technique.Penguin_The_Hand" = 52
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

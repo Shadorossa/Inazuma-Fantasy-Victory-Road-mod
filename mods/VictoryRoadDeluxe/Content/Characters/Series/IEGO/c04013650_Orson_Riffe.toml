@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Orson_Riffe"
 tags = ["trickster", "acrobat"]
-
-[edit.model]
 colours = { hair = "#4A846E", face = "#F7E5CB", iris = "#FEF686", skin = "#F6E5CB" }
-
-[edit.param]
 stats = { kick = 165, control = 239, technique = 294, pressure = 207, physical = 167, intelligence = 223, agility = 185, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 24,
-  "VR.Technique.Big_Ball_Trick" = 39,
-  "VR.Technique.Mushroom_Hop" = 46,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Illusory_Ball" = 24
+"VR.Technique.Big_Ball_Trick" = 39
+"VR.Technique.Mushroom_Hop" = 46
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Forest Mist",
-  es = "Niebla de Bosque",
-  fr = "Brume de Forêt",
-  de = "Wald-Nebel",
-  it = "Nebbia di Foresta",
-  pt = "Névoa de Floresta",
-  ja = "林の霧",
-  zh_hans = "林之雾",
-  zh_hant = "林之霧",
-}
+[passive]
+name = "Forest_Mist"
 effects = { block_power = "+2%", to = { element = "forest", position = "df" } }

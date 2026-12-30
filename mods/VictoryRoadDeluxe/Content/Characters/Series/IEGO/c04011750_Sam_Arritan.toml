@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sam_Arritan"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#A11243", face = "#FFC988", iris = "#48C093", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#A11243", face = "#FFC988", iris = "#48C093" }
 stats = { kick = 236, control = 252, technique = 221, pressure = 181, physical = 186, intelligence = 182, agility = 170, stamina = 211 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Criss_Cross" = 26,
-  "VR.Technique.Bicycle_Slash" = 41,
-  "VR.Technique.Frosticle" = 43,
-  "VR.Technique.Magic_Amp" = 56,
-}
 spirit = { "VR.Keshin.Firebird" = 1 }
 
-[edit.passive]
-name = {
-  en = "Goals Bring Goals",
-  es = "Gol llama gol",
-  fr = "Un but en appelle un autre",
-  de = "Tor ruft Tor",
-  it = "Gol chiama gol",
-  pt = "Gol chama gol",
-  ja = "ゴールがゴールを呼ぶ",
-  zh_hans = "进球引进球",
-  zh_hant = "進球引進球",
-}
+[techniques]
+"VR.Technique.Criss_Cross" = 26
+"VR.Technique.Bicycle_Slash" = 41
+"VR.Technique.Frosticle" = 43
+"VR.Technique.Magic_Amp" = 56
+
+[passive]
+name = "Goals_Bring_Goals"
 effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "same_team" }, stack = { max = 3, per = "half" } }

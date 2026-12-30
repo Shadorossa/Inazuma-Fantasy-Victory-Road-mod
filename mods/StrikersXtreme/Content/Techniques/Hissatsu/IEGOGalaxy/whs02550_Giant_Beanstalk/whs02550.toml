@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Giant_Beanstalk"
+trajectory = { points = [[0.0, 2.4]] }
+
+# Giant Beanstalk: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "giant_beanstalk"
+base = "VR.Effect.Long_Shot_Forest"
+object = "Effects/ev6255gb00/ev6255gb00.objbin"
+drift = 0.3
+ground_effect = { effect = "giant_beanstalk_stalk", base = "VR.Effect.Normal_Shot", object = "Effects/ev6255gs00/ev6255gs00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.3 }

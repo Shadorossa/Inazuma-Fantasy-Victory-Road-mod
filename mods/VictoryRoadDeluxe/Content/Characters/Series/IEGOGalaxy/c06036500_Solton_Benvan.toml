@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Solton_Benvan"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#353142", face = "#F6E5CB", iris = "#309C8C", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#C4BCA7", face = "#F6E5CB", iris = "#309C8C" }
 growth_pattern = "specialist"
 stats = { kick = 190, control = 188, technique = 159, pressure = 224, physical = 261, intelligence = 252, agility = 225, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Copy_Cut" = 1,
-  "VR.Technique.Holograb" = 30,
-  "VR.Technique.Pancake_Defence" = 33,
-  "VR.Technique.Look_UFO" = 46,
-}
+[techniques]
+"VR.Technique.Copy_Cut" = 1
+"VR.Technique.Holograb" = 30
+"VR.Technique.Pancake_Defence" = 33
+"VR.Technique.Look_UFO" = 46
 
-[edit.passive]
-name = {
-  en = "Closing the Line",
-  es = "Cierre de línea",
-  fr = "Fermeture de ligne",
-  de = "Linie schließen",
-  it = "Chiusura della linea",
-  pt = "Fecho de linha",
-  ja = "ライン封鎖",
-  zh_hans = "封锁防线",
-  zh_hant = "封鎖防線",
-}
+[passive]
+name = "Closing_The_Line"
 effects = { block_power = "+8%", if = { score = "winning" } }

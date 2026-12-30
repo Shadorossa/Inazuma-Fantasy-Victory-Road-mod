@@ -136,17 +136,20 @@ local function ranks()
   return RANKS
 end
 
---- Advanced: The rank Id of a match (the best declared rank whose conditions hold), nil = none.
-function M.rank_of(won, f, a)
+--- Advanced: The rank Id of a match (the best declared rank whose conditions hold, the lowest one of an `unranked`
+--- match), nil = none.
+function M.rank_of(won, f, a, unranked)
+  local lowest = nil
   for _, r in ipairs(ranks()) do
     local ok = true
     if r.Won ~= false and not won then ok = false end
     if ok and r.GoalsFor and f < r.GoalsFor then ok = false end
     if ok and r.MaxConceded and a > r.MaxConceded then ok = false end
     if ok and r.GoalDiff and f - a < r.GoalDiff then ok = false end
-    if ok then return r.id end
+    if ok and not unranked then return r.id end
+    if ok then lowest = r.id end
   end
-  return nil
+  return lowest
 end
 
 --- Advanced: The rank rate of rule `rule` for rank `rank` (nil = no rank).

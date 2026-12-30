@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Wolf_Strike"
+trajectory = { points = [[0.0, 1.21]] }
+
+# Wolf Strike: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "wolf_strike"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6270ws00/ev6270ws00.objbin"
+ground_effect = { effect = "wolf_strike_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6270sk00/ev6270sk00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }

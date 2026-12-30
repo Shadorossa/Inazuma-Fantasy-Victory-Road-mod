@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bill_Moony"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#B89C9B", face = "#FFC792", iris = "", skin = "#FFC792" }
-
-[edit.param]
+colours = { hair = "#B89C9B", face = "#FFC792", zones = { hair = "c01003840_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 342, control = 240, technique = 215, pressure = 201, physical = 165, intelligence = 201, agility = 170, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Acrobat_Bomber" = 9,
-  "VR.Technique.Rainbow_Arc" = 23,
-  "VR.Technique.Kangaroo_Kick" = 27,
-  "VR.Technique.Dark_Whirlwind" = 33,
-}
+[techniques]
+"VR.Technique.Acrobat_Bomber" = 9
+"VR.Technique.Rainbow_Arc" = 23
+"VR.Technique.Kangaroo_Kick" = 27
+"VR.Technique.Dark_Whirlwind" = 33
 
-[edit.passive]
+[passive]
 name = {
   en = "Fresh Start",
   es = "Arranque fresco",

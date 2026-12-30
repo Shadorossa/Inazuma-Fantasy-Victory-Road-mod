@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Strata_Pudden"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#7EC69E", face = "#F1B67C", iris = "#358A4F", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#7EC69E", face = "#F1B67C", iris = "#358A4F", zones = { face = "c04014250_face.png", hair = "c04014250_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 230, control = 194, technique = 239, pressure = 220, physical = 165, intelligence = 239, agility = 189, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 16,
-  "VR.Technique.Mystic_Mist" = 20,
-  "VR.Technique.Killer_Whale" = 35,
-  "VR.Technique.Flurry_Dash" = 59,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 16
+"VR.Technique.Mystic_Mist" = 20
+"VR.Technique.Killer_Whale" = 35
+"VR.Technique.Flurry_Dash" = 59
 
-[edit.passive]
-name = {
-  en = "Forest Pack",
-  es = "Manada de Bosque",
-  fr = "Meute de Forêt",
-  de = "Wald-Rudel",
-  it = "Branco di Foresta",
-  pt = "Matilha de Floresta",
-  ja = "林の群れ",
-  zh_hans = "林之群",
-  zh_hant = "林之群",
-}
+[passive]
+name = "Forest_Pack"
 effects = { physical = "+3%", to = "forest" }

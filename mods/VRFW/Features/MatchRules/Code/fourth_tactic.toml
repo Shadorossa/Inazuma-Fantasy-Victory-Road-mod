@@ -64,8 +64,8 @@ handler = "VRFW.fourth_tactic.state"
 name = "VRFW.FourthTactic.Buttons"
 kind = "stub"
 apply = "script"
-pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 5E DA 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
-rva = 0x1599530
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 2E DD 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
+rva = 0x1597420
 offset = 0x36
 expect = "C7 03 03 00 00 00 48 8B 5C 24 30"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 48 8B 00 48 85 C0 74 0B 48 89 07 C7 03 04 00 00 00 EB 06 C7 03 03 00 00 00 58 48 8B 5C 24 30"
@@ -75,8 +75,8 @@ imm = [{ at = 3, width = "u64", value = 0 }]
 name = "VRFW.FourthTactic.DirectButtons"
 kind = "stub"
 apply = "script"
-pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 02 DB 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
-rva = 0x1599490
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 D2 DD 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
+rva = 0x1597380
 offset = 0x36
 expect = "C7 03 03 00 00 00 48 8B 5C 24 30"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 48 8B 00 48 85 C0 74 0B 48 89 07 C7 03 04 00 00 00 EB 06 C7 03 03 00 00 00 58 48 8B 5C 24 30"
@@ -88,53 +88,53 @@ imm = [{ at = 3, width = "u64", value = 0 }]
 # becomes `cmp <reg>, [cell]` (push rax; mov rax, <cell>; cmp <reg>, [rax]; pop rax; the game's branch as rel32):
 # 3 in the cell = the game's count.
 
-# SetupTacticsCmdInfo feeder 0x111DAF0 (the HUD plate of index r13d): below 3 the slot's tactic (+0xF00), else the
+# SetupTacticsCmdInfo feeder 0x111A8A0 (the HUD plate of index r13d): below 3 the slot's tactic (+0xF00), else the
 # super tactic (+0x1010). cmp r13d, 3; jae super.
 [[VRFW.Patch]]
 name = "VRFW.FourthTactic.HudPlates"
 kind = "stub"
 apply = "script"
 pattern = "4C 89 B4 24 C0 00 00 00 49 8B 94 24 60 6A 00 00 0F B6 8A 29 2C 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 80 F9 01 0F 87"
-rva = 0x111DB63
+rva = 0x111A913
 offset = 0x17
 expect = "41 83 FD 03 0F 83 ?? ?? ?? ??"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 44 3B 28 58 0F 83 ?? ?? ?? ??"
 imm = [{ at = 3, width = "u64", value = 0 }]
 refs = [{ at = 17, branch = 0x1B }]
 
-# The tactics mode's open check 0x16FEFE0: any ready slot of 0..2, then the super tactic. inc r8d; cmp r8d, 3; jb loop.
+# The tactics mode's open check 0x16FC8C0: any ready slot of 0..2, then the super tactic. inc r8d; cmp r8d, 3; jb loop.
 [[VRFW.Patch]]
 name = "VRFW.FourthTactic.ModeCheck"
 kind = "stub"
 apply = "script"
 pattern = "49 03 C2 74 06 83 78 10 00 75 4E 41 FF C0 ?? ?? ?? ?? ?? ?? 41 80 F9 01 77 22 48 69 CA 30 11 00 00"
-rva = 0x16FF036
+rva = 0x16FC916
 offset = 0x0E
 expect = "41 83 F8 03 72 ??"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 44 3B 00 58 0F 82 ?? ?? ?? ??"
 imm = [{ at = 3, width = "u64", value = 0 }]
 refs = [{ at = 17, branch = 0x12 }]
 
-# The recast loop 0x159A420 over the slots (inc ebx; cmp ebx, 3; jb loop).
+# The recast loop 0x1598320 over the slots (inc ebx; cmp ebx, 3; jb loop).
 [[VRFW.Patch]]
 name = "VRFW.FourthTactic.RecastLoop"
 kind = "stub"
 apply = "script"
 pattern = "48 8B 01 FF 50 70 FF C3 ?? ?? ?? ?? ?? ?? ?? ?? ?? 0F 28 74 24 60 4C 8B 7C 24 70"
-rva = 0x159A5B0
+rva = 0x15984B0
 offset = 0x08
 expect = "83 FB 03 0F 82 ?? ?? ?? ??"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 3B 18 58 0F 82 ?? ?? ?? ??"
 imm = [{ at = 3, width = "u64", value = 0 }]
 refs = [{ at = 16, branch = 0x0B }]
 
-# The input loop 0x15A2500 over the slots (inc ebx; cmp ebx, 3; jb loop).
+# The input loop 0x15A0410 over the slots (inc ebx; cmp ebx, 3; jb loop).
 [[VRFW.Patch]]
 name = "VRFW.FourthTactic.InputLoop"
 kind = "stub"
 apply = "script"
 pattern = "48 8B 01 FF 50 70 FF C3 ?? ?? ?? ?? ?? ?? ?? ?? ?? 4C 8B BC 24 80 00 00 00 4C 8B AC 24 88 00"
-rva = 0x15A2781
+rva = 0x15A0691
 offset = 0x08
 expect = "83 FB 03 0F 82 ?? ?? ?? ??"
 code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 3B 18 58 0F 82 ?? ?? ?? ??"
@@ -144,7 +144,7 @@ refs = [{ at = 16, branch = 0x0B }]
 # ------------------------------------------------------------------------------------------------ no super tactics
 
 # The match setups write the rule word *arg1 (the match info being built); bit 0x100000 = super tactics (drawn at
-# kick-off 0x16FFB80, won in mini battles 0x15FA450). While the feature is on the bit is cleared: the game's own switch.
+# kick-off 0x16FD4D0, won in mini battles 0x15F83E0). While the feature is on the bit is cleared: the game's own switch.
 [[VRFW.Hook]]
 name = "VRFW.FourthTactic.SuperRuleRequest"
 game = "Match.SetupFromRequest"

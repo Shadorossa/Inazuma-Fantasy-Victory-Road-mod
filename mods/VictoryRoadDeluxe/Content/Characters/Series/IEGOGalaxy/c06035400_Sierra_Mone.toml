@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sierra_Mone"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#858084", face = "#C0DBD2", iris = "#C971AB", skin = "#C0DBD2" }
-
-[edit.param]
+colours = { hair = "#858084", face = "#C0DBD2", iris = "#C971AB" }
 stats = { kick = 207, control = 215, technique = 224, pressure = 219, physical = 173, intelligence = 221, agility = 215, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Anchors_Aweigh" = 27,
-  "VR.Technique.Ice_Block" = 30,
-  "VR.Technique.Crystal_Barrier" = 38,
-  "VR.Technique.Safety_First" = 38,
-}
+[techniques]
+"VR.Technique.Anchors_Aweigh" = 27
+"VR.Technique.Ice_Block" = 30
+"VR.Technique.Crystal_Barrier" = 38
+"VR.Technique.Safety_First" = 38
 
-[edit.passive]
-name = {
-  en = "Wind Guardian",
-  es = "Guardián del viento",
-  fr = "Gardien du vent",
-  de = "Wächter des Windes",
-  it = "Guardiano del vento",
-  pt = "Guardião do vento",
-  ja = "風の守護者",
-  zh_hans = "风之守护者",
-  zh_hant = "風之守護者",
-}
+[passive]
+name = "Wind_Guardian"
 effects = { catch_power = "+4%", per = "wind" }

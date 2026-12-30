@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Argus_Gin"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#9DA2A8", face = "#9DA2A8", iris = "#877D83", skin = "#9DA2A8" }
-
-[edit.param]
+colours = { hair = "", face = "#9DA2A8", iris = "#045886", zones = { hair = "c06036730_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 217, control = 220, technique = 227, pressure = 209, physical = 197, intelligence = 294, agility = 189, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fractal_Repeller" = 1,
-  "VR.Technique.Volcano_Cut" = 20,
-  "VR.Technique.Fire_Drill" = 32,
-  "VR.Technique.Particle_Accelerator" = 49,
-}
+[techniques]
+"VR.Technique.Fractal_Repeller" = 1
+"VR.Technique.Volcano_Cut" = 20
+"VR.Technique.Fire_Drill" = 32
+"VR.Technique.Particle_Accelerator" = 49
 
-[edit.passive]
-name = {
-  en = "Team Head",
-  es = "Cabeza de equipo",
-  fr = "Tête de l'équipe",
-  de = "Kopf der Mannschaft",
-  it = "Testa della squadra",
-  pt = "Cabeça do time",
-  ja = "チームの頭脳",
-  zh_hans = "团队之首",
-  zh_hant = "團隊之首",
-}
+[passive]
+name = "Team_Head"
 effects = { intelligence = "+2%", to = "team" }

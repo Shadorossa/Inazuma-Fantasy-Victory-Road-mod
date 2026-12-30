@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dart_H_Cylon"
 tags = ["wall", "brain"]
-
-[edit.model]
-colours = { hair = "#374455", face = "#F0CFB0", iris = "#993513", skin = "#EFCFB0" }
-
-[edit.param]
+colours = { hair = "#374455", face = "#F0CFB0", iris = "#993513", skin = "#EFCFB0", zones = { hair = "c04000830_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 194, control = 244, technique = 224, pressure = 157, physical = 225, intelligence = 297, agility = 161, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Center_Scythe_Slice" = 24,
-  "VR.Technique.Whirlpool" = 26,
-  "VR.Technique.Burning_Bomb" = 31,
-  "VR.Technique.Pterrordactyl_Swoop" = 56,
-}
+[techniques]
+"VR.Technique.Center_Scythe_Slice" = 24
+"VR.Technique.Whirlpool" = 26
+"VR.Technique.Burning_Bomb" = 31
+"VR.Technique.Pterrordactyl_Swoop" = 56
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweiter Atem",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウインド",
-  zh_hans = "再度振作",
-  zh_hant = "再度振作",
-}
+[passive]
+name = "Second_Wind"
 effects = { stamina = "+5%", to = "team" }

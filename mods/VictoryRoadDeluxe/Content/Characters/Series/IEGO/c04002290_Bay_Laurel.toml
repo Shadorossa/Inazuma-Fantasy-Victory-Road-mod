@@ -1,39 +1,21 @@
 type = "VRFW.Character"
 
 # MF/DF · mountain
-[[edit]]
-id = "VR.Character.Bay_Laurel@GO1"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#525274", face = "#F5B970", iris = "#5D98A8", skin = "#F5B970" }
-
-[edit.param]
+colours = { hair = "#525274", face = "#F5B970", iris = "#5D98A8" }
 growth_pattern = "specialist"
 stats = { kick = 185, control = 254, technique = 221, pressure = 219, physical = 225, intelligence = 251, agility = 169, stamina = 171 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Triangle_Zz" = 1,
-  "VR.Technique.Criss_Cross" = 26,
-  "VR.Technique.Acrobatic_Keep" = 48,
-  "VR.Technique.Ballista_Barrage" = 60,
-}
 spirit = { "VR.Keshin.Leon" = 1 }
+
+[techniques]
+"VR.Technique.Triangle_Zz" = 1
+"VR.Technique.Criss_Cross" = 26
+"VR.Technique.Acrobatic_Keep" = 48
+"VR.Technique.Ballista_Barrage" = 60
 
 # Bay Laurel: Controller of middle field (owner 2026-12-05): each pass he completes (match:kizuna_gain, its rival = the
 # receiver) gives the receiver all parameters +8 % for 5 s (target event_rival, a 5 s stack).
-[edit.passive]
-name = {
-  en = "Controller of middle field",
-  es = "Controlador del medio campo",
-  fr = "Maître du milieu de terrain",
-  de = "Herrscher des Mittelfelds",
-  it = "Regista del centrocampo",
-  pt = "Controlador do meio-campo",
-  ja = "中盤の支配者",
-  zh_hans = "中场掌控者",
-  zh_hant = "中場掌控者",
-}
-effects = { all_stats = "+8%", on = "VR.Event.Bond_Gain", to = "opponent", stack = { max = 1, seconds = 5 } }
+[passive]
+name = "Controller_Of_Middle_Field"
+effects = { all_stats = "+8%", on = "VR.Event.Pass", to = "opponent", stack = { max = 1, seconds = 5 } }
 icon = "VictoryRoadDeluxe.passive_all_stats_self_event"

@@ -3,14 +3,14 @@ type = "VRFW.Rule.Catalog"
 # [[class]]: the game's property classes a profile may load (`Level` / `Personality` / `Class.Inherit`).
 
 # [timing]: the policy of every `timer = true` knob (a time the game's AI counts: a delay, an interval, a lock). A profile
-# value under floor_s is raised to it. Why (RE of v7.2.1, docs/framework/match-ai.md section 3): a 0 is the game's «unset»
-# or switches a decision off: the auto-run lottery 0x1490760 forces a shot / duel / zone at its IntervalMax only when that
-# value is not 0, and the wait action 0x1484700 reads a duration of 0 as «take defaultWaitTimeMax». One small positive
+# value under floor_s is raised to it. Why (RE of v7.3.1, docs/framework/match-ai.md section 3): a 0 is the game's «unset»
+# or switches a decision off: the auto-run lottery 0x148E120 forces a shot / duel / zone at its IntervalMax only when that
+# value is not 0, and the wait action 0x14820C0 reads a duration of 0 as «take defaultWaitTimeMax». One small positive
 # time keeps every timer counting (owner 2026-11-26: «no 0, 0.01 or so»).
 [VRFW.Rule.CatalogTiming]
 floor_s = 0.01
 
-# [offside]: the offside line every lever of a side reads is the game referee's (Match.OffsideMark 0x16E5D60: the other
+# [offside]: the offside line every lever of a side reads is the game referee's (Match.OffsideMark 0x16E34E0: the other
 # side's second-last player on the pitch, keeper included, never behind the ball or the halfway line). A pass or a run of
 # a lever keeps margin_m metres short of that player, because the players still move while the kick starts; the last look
 # as the ball leaves (no pass to an offside teammate, OnsideChain) reads the line with no margin.
@@ -490,7 +490,7 @@ summary = "summons an aura (keshin, armour, miximax...)"
 [[VRFW.Rule.CatalogKnob]]
 id = "passLotteryIntervalMin"
 where = "ai_global"
-rva = 0x22C33F0
+rva = 0x22C14A0
 type = "f32"
 retail = 0.5
 min = 0.0
@@ -501,7 +501,7 @@ summary = "seconds between pass decisions (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "passLotteryIntervalMax"
 where = "ai_global"
-rva = 0x22C33F4
+rva = 0x22C14A4
 type = "f32"
 retail = 3.0
 min = 0.0
@@ -512,7 +512,7 @@ summary = "seconds between pass decisions (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "tacticsPassEvaluationSuccessRateWeight"
 where = "ai_global"
-rva = 0x22C3544
+rva = 0x22C15F4
 type = "f32"
 retail = 50.0
 min = 0.0
@@ -522,7 +522,7 @@ summary = "pass choice: weight of the success rate"
 [[VRFW.Rule.CatalogKnob]]
 id = "tacticsPassEvaluationPhaseEvaluationWeight"
 where = "ai_global"
-rva = 0x22C3548
+rva = 0x22C15F8
 type = "f32"
 retail = 35.0
 min = 0.0
@@ -532,7 +532,7 @@ summary = "pass choice: weight of the phase value"
 [[VRFW.Rule.CatalogKnob]]
 id = "tacticsDribbleEvaluationSuccessRateWeight"
 where = "ai_global"
-rva = 0x22C354C
+rva = 0x22C15FC
 type = "f32"
 retail = 30.0
 min = 0.0
@@ -542,7 +542,7 @@ summary = "dribble choice: weight of the success rate"
 [[VRFW.Rule.CatalogKnob]]
 id = "tacticsDribbleEvaluationPhaseEvaluationWeight"
 where = "ai_global"
-rva = 0x22C3550
+rva = 0x22C1600
 type = "f32"
 retail = 50.0
 min = 0.0
@@ -552,7 +552,7 @@ summary = "dribble choice: weight of the phase value"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunFocusBtlProbabilityMin"
 where = "ai_global"
-rva = 0x22C3394
+rva = 0x22C1444
 type = "f32"
 retail = 50.0
 min = 0.0
@@ -562,7 +562,7 @@ summary = "percent: the team starts a duel (forced roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunFocusBtlProbabilityMax"
 where = "ai_global"
-rva = 0x22C3398
+rva = 0x22C1448
 type = "f32"
 retail = 50.0
 min = 0.0
@@ -572,7 +572,7 @@ summary = "percent: the team starts a duel (each roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "defaultWaitTimeMax"
 where = "ai_global"
-rva = 0x22C32E0
+rva = 0x22C1390
 type = "f32"
 retail = 2.0
 min = 0.0
@@ -584,7 +584,7 @@ summary = "seconds a wait action without its own duration lasts (the CPU's idle 
 [[VRFW.Rule.CatalogKnob]]
 id = "fAutoPassIntervalTime"
 where = "ai_global"
-rva = 0x22C32E4
+rva = 0x22C1394
 type = "f32"
 retail = 1.0
 min = 0.0
@@ -596,7 +596,7 @@ summary = "seconds the ball owner holds the ball before an automatic pass"
 [[VRFW.Rule.CatalogKnob]]
 id = "uPressCharaNumMax"
 where = "ai_global"
-rva = 0x22C32F4
+rva = 0x22C13A4
 type = "u32"
 retail = 3.0
 min = 0.0
@@ -607,7 +607,7 @@ summary = "players that press the ball owner at once"
 [[VRFW.Rule.CatalogKnob]]
 id = "uNoStopPressCharaNumMax"
 where = "ai_global"
-rva = 0x22C32F8
+rva = 0x22C13A8
 type = "u32"
 retail = 1.0
 min = 0.0
@@ -618,7 +618,7 @@ summary = "players that press without stopping"
 [[VRFW.Rule.CatalogKnob]]
 id = "gkAutoPassTime"
 where = "ai_global"
-rva = 0x22C3338
+rva = 0x22C13E8
 type = "f32"
 retail = 4.0
 min = 0.0
@@ -630,7 +630,7 @@ summary = "seconds the keeper holds the ball before passing"
 [[VRFW.Rule.CatalogKnob]]
 id = "gkHaveBallTimeMax"
 where = "ai_global"
-rva = 0x22C333C
+rva = 0x22C13EC
 type = "f32"
 retail = 6.0
 min = 0.0
@@ -642,7 +642,7 @@ summary = "longest time the keeper keeps the ball"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunShootProbabilityMin"
 where = "ai_global"
-rva = 0x22C3380
+rva = 0x22C1430
 type = "u32"
 retail = 100.0
 min = 0.0
@@ -653,7 +653,7 @@ summary = "percent: the team decides to shoot (forced roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunShootProbabilityMax"
 where = "ai_global"
-rva = 0x22C3384
+rva = 0x22C1434
 type = "u32"
 retail = 100.0
 min = 0.0
@@ -664,7 +664,7 @@ summary = "percent: the team decides to shoot (each roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunShootIntervalMin"
 where = "ai_global"
-rva = 0x22C3388
+rva = 0x22C1438
 type = "f32"
 retail = 0.0
 min = 0.0
@@ -676,7 +676,7 @@ summary = "seconds before a shot decision may go through"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunShootIntervalMax"
 where = "ai_global"
-rva = 0x22C338C
+rva = 0x22C143C
 type = "f32"
 retail = 10.0
 min = 0.0
@@ -688,7 +688,7 @@ summary = "seconds after which a shot decision is forced"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunFocusBtlIntervalMin"
 where = "ai_global"
-rva = 0x22C339C
+rva = 0x22C144C
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -700,7 +700,7 @@ summary = "seconds before the team may start a duel"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunFocusBtlIntervalMax"
 where = "ai_global"
-rva = 0x22C33A0
+rva = 0x22C1450
 type = "f32"
 retail = 30.0
 min = 0.0
@@ -712,7 +712,7 @@ summary = "seconds after which a duel start is forced"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunFocusBtlLotIntervalTime"
 where = "ai_global"
-rva = 0x22C33A4
+rva = 0x22C1454
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -724,7 +724,7 @@ summary = "seconds between two duel-start rolls"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunZoneProbabilityMin"
 where = "ai_global"
-rva = 0x22C33A8
+rva = 0x22C1458
 type = "u32"
 retail = 30.0
 min = 0.0
@@ -735,7 +735,7 @@ summary = "percent: the team starts a shoot zone (forced roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunZoneProbabilityMax"
 where = "ai_global"
-rva = 0x22C33AC
+rva = 0x22C145C
 type = "u32"
 retail = 30.0
 min = 0.0
@@ -746,7 +746,7 @@ summary = "percent: the team starts a shoot zone (each roll)"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunZoneIntervalMin"
 where = "ai_global"
-rva = 0x22C33B0
+rva = 0x22C1460
 type = "f32"
 retail = 3.0
 min = 0.0
@@ -758,7 +758,7 @@ summary = "seconds before the team may start a zone"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunZoneIntervalMax"
 where = "ai_global"
-rva = 0x22C33B4
+rva = 0x22C1464
 type = "f32"
 retail = 15.0
 min = 0.0
@@ -770,7 +770,7 @@ summary = "seconds after which a zone start is forced"
 [[VRFW.Rule.CatalogKnob]]
 id = "autoRunZoneLotIntervalTime"
 where = "ai_global"
-rva = 0x22C33B8
+rva = 0x22C1468
 type = "f32"
 retail = 3.0
 min = 0.0
@@ -782,7 +782,7 @@ summary = "seconds between two zone-start rolls"
 [[VRFW.Rule.CatalogKnob]]
 id = "dashLineDashLotteryIntervalMin"
 where = "ai_global"
-rva = 0x22C33E8
+rva = 0x22C1498
 type = "f32"
 retail = 0.2
 min = 0.0
@@ -794,7 +794,7 @@ summary = "seconds between dash decisions of the ball carrier (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "dashLineDashLotteryIntervalMax"
 where = "ai_global"
-rva = 0x22C33EC
+rva = 0x22C149C
 type = "f32"
 retail = 2.0
 min = 0.0
@@ -806,7 +806,7 @@ summary = "seconds between dash decisions of the ball carrier (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "slidingLotteryIntervalMin"
 where = "ai_global"
-rva = 0x22C3400
+rva = 0x22C14B0
 type = "f32"
 retail = 1.0
 min = 0.0
@@ -818,7 +818,7 @@ summary = "seconds between slide-tackle decisions (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "slidingLotteryIntervalMax"
 where = "ai_global"
-rva = 0x22C3404
+rva = 0x22C14B4
 type = "f32"
 retail = 3.0
 min = 0.0
@@ -830,7 +830,7 @@ summary = "seconds between slide-tackle decisions (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "spTacticsAutoUseIntervalMin"
 where = "ai_global"
-rva = 0x22C3428
+rva = 0x22C14D8
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -842,7 +842,7 @@ summary = "seconds between special tactic checks (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "spTacticsAutoUseIntervalMax"
 where = "ai_global"
-rva = 0x22C342C
+rva = 0x22C14DC
 type = "f32"
 retail = 10.0
 min = 0.0
@@ -854,7 +854,7 @@ summary = "seconds between special tactic checks (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "suTacticsAutoUseIntervalMin"
 where = "ai_global"
-rva = 0x22C3434
+rva = 0x22C14E4
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -866,7 +866,7 @@ summary = "seconds between super tactic checks (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "suTacticsAutoUseIntervalMax"
 where = "ai_global"
-rva = 0x22C3438
+rva = 0x22C14E8
 type = "f32"
 retail = 10.0
 min = 0.0
@@ -878,7 +878,7 @@ summary = "seconds between super tactic checks (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "auraSkillAutoUseIntervalMin"
 where = "ai_global"
-rva = 0x22C343C
+rva = 0x22C14EC
 type = "f32"
 retail = 3.0
 min = 0.0
@@ -890,7 +890,7 @@ summary = "seconds between aura checks (shortest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "auraSkillAutoUseIntervalMax"
 where = "ai_global"
-rva = 0x22C3440
+rva = 0x22C14F0
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -902,7 +902,7 @@ summary = "seconds between aura checks (longest)"
 [[VRFW.Rule.CatalogKnob]]
 id = "fCharaTacticsUpdateIntervalTime"
 where = "ai_global"
-rva = 0x22C345C
+rva = 0x22C150C
 type = "f32"
 retail = 2.0
 min = 0.0
@@ -914,7 +914,7 @@ summary = "seconds between two re-plans of a player"
 [[VRFW.Rule.CatalogKnob]]
 id = "fCharaTacticsUpdateMoreNumMax"
 where = "ai_global"
-rva = 0x22C3470
+rva = 0x22C1520
 type = "u32"
 retail = 5.0
 min = 0.0
@@ -925,7 +925,7 @@ summary = "players near the ball that re-plan twice as often"
 [[VRFW.Rule.CatalogKnob]]
 id = "charaTacticsDelayTime"
 where = "ai_global"
-rva = 0x22C3474
+rva = 0x22C1524
 type = "f32"
 retail = 0.1
 min = 0.0
@@ -937,7 +937,7 @@ summary = "seconds of reaction delay before a new plan starts"
 [[VRFW.Rule.CatalogKnob]]
 id = "charaTacticsDelaySlowTimeRate"
 where = "ai_global"
-rva = 0x22C3478
+rva = 0x22C1528
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -948,7 +948,7 @@ summary = "reaction delay factor in slow motion / zone"
 [[VRFW.Rule.CatalogKnob]]
 id = "charaTacticsDelayFluctuationTime"
 where = "ai_global"
-rva = 0x22C347C
+rva = 0x22C152C
 type = "f32"
 retail = 0.2
 min = 0.0
@@ -959,7 +959,7 @@ summary = "random extra reaction delay (seconds)"
 [[VRFW.Rule.CatalogKnob]]
 id = "fCharaTacticsResetIntervalTime"
 where = "ai_global"
-rva = 0x22C3484
+rva = 0x22C1534
 type = "f32"
 retail = 5.0
 min = 0.0
@@ -971,7 +971,7 @@ summary = "seconds before a player's tactic is reset"
 [[VRFW.Rule.CatalogKnob]]
 id = "fCharaTacticsStateChangeUpdateTime"
 where = "ai_global"
-rva = 0x22C3488
+rva = 0x22C1538
 type = "f32"
 retail = 0.5
 min = 0.0
@@ -983,7 +983,7 @@ summary = "seconds a player re-plans at once after a state change"
 [[VRFW.Rule.CatalogKnob]]
 id = "charaSpeedStrengthMin"
 where = "ai_global"
-rva = 0x22C34B4
+rva = 0x22C1564
 type = "f32"
 retail = 0.2
 min = 0.0
@@ -994,7 +994,7 @@ summary = "lowest run urgency of an AI player (his run speed factor never drops 
 [[VRFW.Rule.CatalogKnob]]
 id = "charaSpeedStrengthMax"
 where = "ai_global"
-rva = 0x22C34B8
+rva = 0x22C1568
 type = "f32"
 retail = 1.8
 min = 1.0
@@ -1005,7 +1005,7 @@ summary = "highest run urgency of an AI player"
 [[VRFW.Rule.CatalogKnob]]
 id = "focusOpponentSkillDelayMinTimeRate"
 where = "ai_global"
-rva = 0x22C3418
+rva = 0x22C14C8
 type = "f32"
 retail = 0.4
 min = 0.0
@@ -1017,7 +1017,7 @@ summary = "duel: shortest delay before answering a move the opponent committed (
 [[VRFW.Rule.CatalogKnob]]
 id = "focusOpponentSkillDelayAddTimeRate"
 where = "ai_global"
-rva = 0x22C341C
+rva = 0x22C14CC
 type = "f32"
 retail = 0.5
 min = 0.0
@@ -1029,7 +1029,7 @@ summary = "duel: random extra delay before answering a move the opponent committ
 [[VRFW.Rule.CatalogKnob]]
 id = "pressTimeLimit"
 where = "ai_global"
-rva = 0x22C6188
+rva = 0x22C4238
 type = "f32"
 retail = 6.0
 min = 0.0
@@ -1143,7 +1143,7 @@ summary = "run speed factor of a player pressing a man inside a shoot zone (move
 [[VRFW.Rule.CatalogKnob]]
 id = "canDefenseActionLen2"
 where = "shared"
-rva = 0x22C71F0
+rva = 0x22C52A0
 type = "f32"
 retail = 25.0
 min = 0.0
@@ -1154,7 +1154,7 @@ summary = "squared distance (m2) from the ball owner at which a defender's actio
 [[VRFW.Rule.CatalogKnob]]
 id = "skillBattleWinPercent0_HighPowerRatio"
 where = "shared"
-rva = 0x1E790EC
+rva = 0x1E771AC
 type = "f32"
 retail = 1.2
 min = -1.0
@@ -1165,7 +1165,7 @@ summary = "focus duel, move against move: first row of the win table: stronger /
 [[VRFW.Rule.CatalogKnob]]
 id = "skillBattleWinPercent1_HighPowerRatio"
 where = "shared"
-rva = 0x1E790F4
+rva = 0x1E771B4
 type = "f32"
 retail = 1.5
 min = -1.0
@@ -1176,7 +1176,7 @@ summary = "focus duel, move against move: second row of the win table (see skill
 [[VRFW.Rule.CatalogKnob]]
 id = "skillBattleWinPercent2_HighPowerRatio"
 where = "shared"
-rva = 0x1E790FC
+rva = 0x1E771BC
 type = "f32"
 # the .data value before SoccerBattleGlobalParam fills the table (-1, the row skipped); another value in memory is logged as SKIPPED with it
 retail = -1.0
@@ -1188,18 +1188,18 @@ summary = "focus duel, move against move: third and last row of the win table (s
 [[VRFW.Rule.CatalogKnob]]
 id = "criticalCatchPercentage"
 where = "shared"
-rva = 0x1E78FB8
+rva = 0x1E77078
 type = "u32"
 retail = 10.0
 min = 0.0
 max = 100.0
 verified = false
-summary = "keeper critical catch («parada»): the base chance in % of the roll at the kick (Shot.KickRolls 0x1532110 -> 0x14F9EF0), x (1 + the keeper's «Tasa de Parada» multipliers) + the additive part; both keepers"
+summary = "keeper critical catch («parada»): the base chance in % of the roll at the kick (Shot.KickRolls 0x152FAA0 -> 0x14F7870), x (1 + the keeper's «Tasa de Parada» multipliers) + the additive part; both keepers"
 
 [[VRFW.Rule.CatalogKnob]]
 id = "passNearEnemyNumSuccessRateRatio"
 where = "strategy_global"
-rva = 0x22C559C
+rva = 0x22C364C
 type = "f32"
 retail = 0.3
 min = 0.0
@@ -1209,7 +1209,7 @@ summary = "pass success lost per nearby rival"
 [[VRFW.Rule.CatalogKnob]]
 id = "passWeightBackPasss"
 where = "strategy_global"
-rva = 0x22C55D0
+rva = 0x22C3680
 type = "f32"
 retail = 15.0
 min = 0.0
@@ -1219,7 +1219,7 @@ summary = "weight of back passes"
 [[VRFW.Rule.CatalogKnob]]
 id = "passDisableBackPassPosRateZ"
 where = "strategy_global"
-rva = 0x22C55D4
+rva = 0x22C3684
 type = "f32"
 retail = 0.75
 min = -1.0
@@ -1229,7 +1229,7 @@ summary = "pitch depth beyond which back passes stop"
 [[VRFW.Rule.CatalogKnob]]
 id = "passPotentialToGoal"
 where = "strategy_global"
-rva = 0x22C55F4
+rva = 0x22C36A4
 type = "f32"
 retail = 10000.0
 min = 0.0
@@ -1239,7 +1239,7 @@ summary = "pass target value toward the goal"
 [[VRFW.Rule.CatalogKnob]]
 id = "passPotentialFromOpp"
 where = "strategy_global"
-rva = 0x22C55F8
+rva = 0x22C36A8
 type = "f32"
 retail = 500.0
 min = 0.0
@@ -1249,7 +1249,7 @@ summary = "pass target value away from rivals"
 [[VRFW.Rule.CatalogKnob]]
 id = "passTrgDirDistExpectedRateRatio"
 where = "strategy_global"
-rva = 0x22C55B0
+rva = 0x22C3660
 type = "f32"
 retail = 0.5
 min = 0.0
@@ -1259,7 +1259,7 @@ summary = "weight of the forward distance a pass gains in its expected value"
 [[VRFW.Rule.CatalogKnob]]
 id = "passFarDistBase"
 where = "strategy_global"
-rva = 0x22C55B8
+rva = 0x22C3668
 type = "f32"
 retail = 10.0
 min = 0.0
@@ -1269,7 +1269,7 @@ summary = "pass length (m) from which the pass success starts to drop"
 [[VRFW.Rule.CatalogKnob]]
 id = "passFarDistMax"
 where = "strategy_global"
-rva = 0x22C55BC
+rva = 0x22C366C
 type = "f32"
 retail = 30.0
 min = 0.0
@@ -1279,7 +1279,7 @@ summary = "pass length (m) at which the distance drop of the pass success is ful
 [[VRFW.Rule.CatalogKnob]]
 id = "passExpectetdFarDistMax"
 where = "strategy_global"
-rva = 0x22C55CC
+rva = 0x22C367C
 type = "f32"
 retail = 20.0
 min = 0.0
@@ -1289,7 +1289,7 @@ summary = "pass length (m) up to which a longer pass gains expected value"
 [[VRFW.Rule.CatalogKnob]]
 id = "passTargetLengthAdjustRate"
 where = "strategy_global"
-rva = 0x22C55E4
+rva = 0x22C3694
 type = "f32"
 retail = 1.0
 min = 0.0
@@ -1299,7 +1299,7 @@ summary = "lead of a pass to a running receiver (x his run)"
 [[VRFW.Rule.CatalogKnob]]
 id = "throuthPassTargetLengthAdjustRate"
 where = "strategy_global"
-rva = 0x22C55E8
+rva = 0x22C3698
 type = "f32"
 retail = 2.0
 min = 0.0
@@ -1309,7 +1309,7 @@ summary = "lead of a through-ball into the receiver's space (x his run)"
 [[VRFW.Rule.CatalogKnob]]
 id = "positioningOffenseDirPosOffsetDist"
 where = "strategy_global"
-rva = 0x22C5510
+rva = 0x22C35C0
 type = "f32"
 retail = 4.0
 min = 0.0
@@ -1319,7 +1319,7 @@ summary = "metres a player's position moves toward the attack while his side hol
 [[VRFW.Rule.CatalogKnob]]
 id = "offensePosOffsetDistRateOffense"
 where = "strategy_global"
-rva = 0x22C5518
+rva = 0x22C35C8
 type = "f32"
 retail = 1.4
 min = 0.0
@@ -1329,7 +1329,7 @@ summary = "multiplier of that forward move for attacking players"
 [[VRFW.Rule.CatalogKnob]]
 id = "markCheckNearDist"
 where = "strategy_global"
-rva = 0x22C5650
+rva = 0x22C3700
 type = "f32"
 retail = 30.0
 min = 5.0
@@ -1340,7 +1340,7 @@ summary = "metres within which a player may pick a man to mark (his mark score f
 [[VRFW.Rule.CatalogKnob]]
 id = "pressCheckNearLen"
 where = "strategy_global"
-rva = 0x22C5678
+rva = 0x22C3728
 type = "f32"
 retail = 10.0
 min = 2.0
@@ -1351,7 +1351,7 @@ summary = "metres at which a presser's press score falls to 0 (larger = farther 
 [[VRFW.Rule.CatalogKnob]]
 id = "changePossessionContinueTime"
 where = "strategy_global"
-rva = 0x22C5548
+rva = 0x22C35F8
 type = "f32"
 retail = 1.3
 min = 0.0
@@ -1419,7 +1419,7 @@ summary = "the side's keeper off his line, decided every AI frame from the posit
 id = "PressPick"
 kind = "bool"
 hook = "press_pick"
-summary = "the game's own press slots follow PressCarrier's chasers: a player of the side passes the game's press checks (Ai.PressCheckA 0x14A0A90 / Ai.PressCheckB 0x14A0D30, a free slot under uPressCharaNumMax or already in the slot list) only while he is one of this frame's chasers (ManMarking's marker of the carrier first); the others keep their mark, line or cover job instead of joining a mass press. Before the side's first chaser choice the game's answer stands"
+summary = "the game's own press slots follow PressCarrier's chasers: a player of the side passes the game's press checks (Ai.PressCheckA 0x149E3D0 / Ai.PressCheckB 0x149E670, a free slot under uPressCharaNumMax or already in the slot list) only while he is one of this frame's chasers (ManMarking's marker of the carrier first); the others keep their mark, line or cover job instead of joining a mass press. Before the side's first chaser choice the game's answer stands"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "KeeperMoveReserve"
@@ -1503,11 +1503,11 @@ summary = "the side's AI presses right after a kick-off: the game's press pause 
 [[VRFW.Rule.CatalogTeam]]
 id = "PowerAware"
 kind = "table"
-keys = ["margin", "save_tension", "force", "shot_move_with_tension", "strongest_shot_when_stopped", "counter_with_tension", "keeper_free_save", "keeper", "blocks", "shots", "duels"]
+keys = ["margin", "save_tension", "force", "shot_move_with_tension", "strongest_shot_when_stopped", "counter_with_tension", "keeper_free_save", "keeper_keep_bar", "duel_gamble", "keeper", "blocks", "shots", "duels"]
 min = 0.0
 max = 10.0
 hook = "move_choice"
-summary = "the side asks the game the power of every option of both players (`Match.BattlePower` with the other player and his move in the request: stats, move power with the mod rules, element rates, auras, the expected critical; the shot's power in flight) and the price of each move (the behaviour rules' `cost_base` / `cost_mult`, a free lend, a pool), and picks the cheapest option that wins: its power >= the other side's x `margin`. A duel is read once into a table of every own move against every move the other side can pay (read again when a move, a price, the tension or his committed move changes): the cheapest move that beats his best answer, else the best chance of the [power] duel table. Keeper (`keeper` = 1): against the shot in flight. Shot block (`blocks` = 1): a counter shot that returns the shot, else a block move that stops it or weakens it enough for its keeper. Shot (`shots` = 1): a shot the other keeper cannot stop with his best affordable option. Duel (`duels` = 1): against the other side's committed move, else every move he can pay. `save_tension` = 1: no move when no option wins. `force` = 1: a picked keeper / block / shot move skips the game's use-rate roll. `shot_move_with_tension` = 1 (off unless set): whenever the tension covers a shot move the shot is a move: the cheapest move the keeper cannot stop, else the move nearest to beating him (its power / his answer); a plain shot only when no move is affordable. `strongest_shot_when_stopped` = 1 (off unless set): only when the keeper stops every shot, the move nearest to beating him (its power wears his bar) instead of a plain shot. `counter_with_tension` = 1 (off unless set): at a shot block, when no counter shot returns the shot and no block stops it, the strongest counter shot the tension covers (a chain on the other side's shot) before the plain block. Every shot decision line names the side's refused shot moves and why (off, recast, tension < cost + kept / keeper reserve, the game's cost check). `keeper_free_save` = 1: the keeper reads the rolls made at the kick: a «parada» (critical catch) saves without a move, a «brecha» (force-win shot) cannot be stopped: no move in both"
+summary = "the side asks the game the power of every option of both players (`Match.BattlePower` with the other player and his move in the request: stats, move power with the mod rules, element rates, auras, the expected critical; the shot's power in flight) and the price of each move (the behaviour rules' `cost_base` / `cost_mult`, a free lend, a pool), and picks the cheapest option that wins: its power >= the other side's x `margin`. A duel is read once into a table of every own move against every move the other side can pay (read again when a move, a price, the tension or his committed move changes): the cheapest move that beats his best answer, else the best chance of the [power] duel table. Keeper (`keeper` = 1): against the shot in flight. Shot block (`blocks` = 1): a counter shot that returns the shot, else a block move that stops it or weakens it enough for its keeper. Shot (`shots` = 1): a shot the other keeper cannot stop with his best affordable option. Duel (`duels` = 1): against the other side's committed move, else every move he can pay. `save_tension` = 1: no move when no option wins. `force` = 1: a picked keeper / block / shot move skips the game's use-rate roll. `shot_move_with_tension` = 1 (off unless set): whenever the tension covers a shot move the shot is a move: the cheapest move the keeper cannot stop, else the move nearest to beating him (its power / his answer); a plain shot only when no move is affordable. `strongest_shot_when_stopped` = 1 (off unless set): only when the keeper stops every shot, the move nearest to beating him (its power wears his bar) instead of a plain shot. `counter_with_tension` = 1 (off unless set): at a shot block, when no counter shot returns the shot and no block stops it, the strongest counter shot the tension covers (a chain on the other side's shot) before the plain block. Every shot decision line names the side's refused shot moves and why (off, recast, tension < cost + kept / keeper reserve, the game's cost check). `keeper_free_save` = 1: the keeper reads the rolls made at the kick: a «parada» (critical catch) saves without a move, a «brecha» (force-win shot) cannot be stopped: no move in both. `keeper_keep_bar` (0..1, default 0 = off): the keeper takes the cheapest save that leaves this share of his full bar, when one does, instead of the cheapest save. `duel_gamble` (0..1, default 0 = never): the chance a defender whose moves all lose to the carrier's best answer still plays his cheapest move while the carrier has not chosen one (a move beats a carrier who plays none)"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "LearnUserMoves"
@@ -1658,7 +1658,7 @@ min = 0.0
 max = 10.0
 key_ranges = { keeper = [0.0, 1.0], keeper_pick = [0.0, 1.0], keeper_pick_s = [0.0, 60.0], press_order_s = [0.0, 30.0], aura_weight = [0.0, 11.0], aura_reserve = [0.0, 1.0] }
 hook = "pad_read"
-summary = "a CPU side reads the human side's button presses (the pad press service: the `[passing] commands` and the `[pad_read]` lists, `InputCmdOn` post, the first «on» after a pause) and his player switches, each as it stood at the press (his controlled player, the ball at his feet, his run), `delay_s` after it (default 0: at once); never the user's own AI teammates, never with two humans. Every read is logged (`match ai: team T pad read: …, read N ms after it (delay D ms)`). At a shot press of the player with the ball, `keeper` (default 1) sends the side's keeper to the line from the shooter to where the shot aims (the stick at the press through `StickRead`'s learned turn, else his run, else the goal's centre; between the posts, `goal_half_m`, default 3.75), `keeper_depth_m` (default 2) off the goal line, a sprint order of `keeper_run_s` (default 0.8) (`match ai: team T pad read keeper: …`). `keeper_pick` (default 1): at the same press the keeper also picks his move (`PowerAware`'s keeper choice) against the shot the shooter can afford that comes nearest to beating him; on the side's misread (`LevelError`) he expects the shooter's habitual shot or the plain shot instead. The keeper battle's chooser (`0x16A3AE0`) takes that pick within `keeper_pick_s` (default 15) for the same keeper and shooter: a read without a misread is checked against the real shot (the exact pick), a misread keeps its guess (`match ai: team T pad read keeper pick: …` at the press, `… pad read keeper pick at the shot: …` at the battle). A tackle press read goes to `TackleDodge`. The move of the user's shot as it starts (the move he chose in his zone; bus `shot_start`) is read after the same delay and, with `keeper_pick`, the keeper picks against it at every level (no misread; `… pad read keeper pick: your shot with move …`). Kept for a window after the read: a player switch (`switch_s`, default 2: while the ball has no owner `PressCarrier`'s chasers go at the player he switched to), a sprint press (`sprint_s`, default 1: `PressCarrier` `sprint_lead_s` / `sprint_mps`), a pass target change (`[pad_read] pass_target_left` / `_right`, `target_s`, default 1.5: `PassPredict` `target_weight` toward that side of the screen under `StickRead`'s learned turn), a press order (`[pad_read] press_order`, «¡Subid!» and its other button, `press_order_s`, default 3: `QuickPass` plays its carrier as pressed). An aura kind his side gains (keshin, armour, miximax, totem, mode change; the aura change service, read after the delay) stays known until it ends: `AuraElementCounter` counts the holder's element `aura_weight` (default 3) more times, and with `aura_reserve` (default 1) a side without `KeeperTpReserve` sets its keeper reserve (TeamAI `+0xCB34`) to its keeper's dearest keeper move while one runs, the game's own reserve back after it"
+summary = "a CPU side reads the human side's button presses (the pad press service: the `[passing] commands` and the `[pad_read]` lists, `InputCmdOn` post, the first «on» after a pause) and his player switches, each as it stood at the press (his controlled player, the ball at his feet, his run), `delay_s` after it (default 0: at once); never the user's own AI teammates, never with two humans. Every read is logged (`match ai: team T pad read: …, read N ms after it (delay D ms)`). At a shot press of the player with the ball, `keeper` (default 1) sends the side's keeper to the line from the shooter to where the shot aims (the stick at the press through `StickRead`'s learned turn, else his run, else the goal's centre; between the posts, `goal_half_m`, default 3.75), `keeper_depth_m` (default 2) off the goal line, a sprint order of `keeper_run_s` (default 0.8) (`match ai: team T pad read keeper: …`). `keeper_pick` (default 1): at the same press the keeper also picks his move (`PowerAware`'s keeper choice) against the shot the shooter can afford that comes nearest to beating him; on the side's misread (`LevelError`) he expects the shooter's habitual shot or the plain shot instead. The keeper battle's chooser (`0x16A13E0`) takes that pick within `keeper_pick_s` (default 15) for the same keeper and shooter: a read without a misread is checked against the real shot (the exact pick), a misread keeps its guess (`match ai: team T pad read keeper pick: …` at the press, `… pad read keeper pick at the shot: …` at the battle). A tackle press read goes to `TackleDodge`. The move of the user's shot as it starts (the move he chose in his zone; bus `shot_start`) is read after the same delay and, with `keeper_pick`, the keeper picks against it at every level (no misread; `… pad read keeper pick: your shot with move …`). Kept for a window after the read: a player switch (`switch_s`, default 2: while the ball has no owner `PressCarrier`'s chasers go at the player he switched to), a sprint press (`sprint_s`, default 1: `PressCarrier` `sprint_lead_s` / `sprint_mps`), a pass target change (`[pad_read] pass_target_left` / `_right`, `target_s`, default 1.5: `PassPredict` `target_weight` toward that side of the screen under `StickRead`'s learned turn), a press order (`[pad_read] press_order`, «¡Subid!» and its other button, `press_order_s`, default 3: `QuickPass` plays its carrier as pressed). An aura kind his side gains (keshin, armour, miximax, totem, mode change; the aura change service, read after the delay) stays known until it ends: `AuraElementCounter` counts the holder's element `aura_weight` (default 3) more times, and with `aura_reserve` (default 1) a side without `KeeperTpReserve` sets its keeper reserve (TeamAI `+0xCB34`) to its keeper's dearest keeper move while one runs, the game's own reserve back after it"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "DuelAvoid"
@@ -1852,7 +1852,7 @@ keys = ["window_s"]
 min = 0.0
 max = 5.0
 hook = "tackle_dodge"
-summary = "the side's carrier against a human side: a dodge the game rolls (`Match.CarrierDodgeRoll 0x1492490`, a draw below the carrier's `allCourtJustAvoidRate`, set it to 1 so the draw always passes) of a slide by the player the human controls is kept only when the side's `PadRead` released a tackle press of his within `window_s` (default 1) before; every other slide (an AI player's) is dodged. No dice: the read decides. Novice (no `PadRead`) dodges no slide of yours. Log `match ai: team T tackle dodge: carrier 0x… dodges | does not dodge the slide of 0x… (why)`, at most once a second per slide"
+summary = "the side's carrier against a human side: a dodge the game rolls (`Match.CarrierDodgeRoll 0x148FE50`, a draw below the carrier's `allCourtJustAvoidRate`, set it to 1 so the draw always passes) of a slide by the player the human controls is kept only when the side's `PadRead` released a tackle press of his within `window_s` (default 1) before; every other slide (an AI player's) is dodged. No dice: the read decides. Novice (no `PadRead`) dodges no slide of yours. Log `match ai: team T tackle dodge: carrier 0x… dodges | does not dodge the slide of 0x… (why)`, at most once a second per slide"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "ChargeAnswer"
@@ -1861,7 +1861,7 @@ keys = ["near_m"]
 min = 0.0
 max = 20.0
 hook = "charge_answer"
-summary = "the side's CPU ball carrier against a human side, offline (code `rt/match_ai_charge_answer.rs`): when a player of the human side charges him (a dash attack, the team dash record) within `near_m` (default 4), he opens the game's focus field (`CMD_CATCH_BOMB`, battle type 0x18, the field that grows to `catchBombRangeMax`) with the game's own request `Match.AiFocusFieldStart 0x1492AC0` once `Match.CanStartFocusField` lets him (the team's recast, his dash, a gate), so the charge becomes a focus duel. Once per charge; a refused start is tried again while the charge runs. Runs in `Match.CarrierDodgeRoll 0x1492490` post (per AI frame for the side with the ball); the roll's answer is left as it is. Log `match ai: team T charge answer: carrier 0x… opens the focus field against your charge with 0x… (D m)` or `… cannot answer your charge with 0x… yet: <why>`"
+summary = "the side's CPU ball carrier against a human side, offline (code `rt/match_ai_charge_answer.rs`): when a player of the human side charges him (a dash attack, the team dash record) within `near_m` (default 4), he opens the game's focus field (`CMD_CATCH_BOMB`, battle type 0x18, the field that grows to `catchBombRangeMax`) with the game's own request `Match.AiFocusFieldStart 0x1490480` once `Match.CanStartFocusField` lets him (the team's recast, his dash, a gate), so the charge becomes a focus duel. Once per charge; a refused start is tried again while the charge runs. Runs in `Match.CarrierDodgeRoll 0x148FE50` post (per AI frame for the side with the ball); the roll's answer is left as it is. Log `match ai: team T charge answer: carrier 0x… opens the focus field against your charge with 0x… (D m)` or `… cannot answer your charge with 0x… yet: <why>`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "SlideDodge"
@@ -1871,7 +1871,7 @@ min = 0.0
 max = 20.0
 key_ranges = { chance = [0.0, 1.0], lead_s = [0.0, 2.0], force = [0.0, 1.0] }
 hook = "slide_dodge"
-summary = "the side's CPU carrier against a human side, offline (code `rt/match_ai_slide_dodge.rs`): each plain sliding tackle of a player of the human side (the game's slide actions; a special move is no plain slide and keeps the game's rule) is dodged with the chance `chance` (default 1), drawn once per slide (no dice). The dodge is the human's B press (`Match.CanDodge` then `Match.DodgeRequest`: the game's dodge action, aimed along his run), pressed once per slide when the slider is within `near_m` (default 5) of the carrier in open play and tried again while the game refuses it; the game's own roll of a plain slide (`Match.CarrierDodgeRoll 0x1492490` post) is taken back. Installed after `ChargeCarrier` and `TackleDodge`: its answer is final. `lead_s` (default 0 = off) presses earlier: when the slide's path (both players' runs, sampled at each roll; a dash or a dash attack included) passes within `hit_m` (default 1.5) of the carrier in `lead_s` or less. `force` (default 0) makes a dodged slide always show and never take the ball: a press the game still refuses when the slider is within `force_m` (default 2), or at the contact, starts the jump directly (`Match.ActionRequestRun`, without the press's checks), and `Match.ContactOutcome` post rules its contact the carrier's (1) whatever the game or another lever ruled. `ChargeCarrier` never steals the ball with a dodged slide. Log `match ai: team T slide dodge: carrier 0x… dodges | does not dodge (draw D >= chance C) the slide of 0x… (…)`, `… presses the dodge (the B press) on the slide of 0x…, along his run | at the slider (…)`, `… cannot dodge the slide of 0x… yet: <why>`, `… forced dodge of the slide of 0x…: the B press was refused (<why>), the jump starts directly, …`, `… jumps the slide of 0x… (forced)` or `… did not jump the slide of 0x… within 400 ms: the action he plays (handle 0x…) refused it`, `… the contact of 0x…'s slide on 0x… is the carrier's (forced; the game ruled R)`"
+summary = "the side's CPU carrier against a human side, offline (code `rt/match_ai_slide_dodge.rs`): each plain sliding tackle of a player of the human side (the game's slide actions; a special move is no plain slide and keeps the game's rule) is dodged with the chance `chance` (default 1), drawn once per slide (no dice). The dodge is the human's B press (`Match.CanDodge` then `Match.DodgeRequest`: the game's dodge action, aimed along his run), pressed once per slide when the slider is within `near_m` (default 5) of the carrier in open play and tried again while the game refuses it; the game's own roll of a plain slide (`Match.CarrierDodgeRoll 0x148FE50` post) is taken back. Installed after `ChargeCarrier` and `TackleDodge`: its answer is final. `lead_s` (default 0 = off) presses earlier: when the slide's path (both players' runs, sampled at each roll; a dash or a dash attack included) passes within `hit_m` (default 1.5) of the carrier in `lead_s` or less. `force` (default 0) makes a dodged slide always show and never take the ball: a press the game still refuses when the slider is within `force_m` (default 2), or at the contact, starts the jump directly (`Match.ActionRequestRun`, without the press's checks), and `Match.ContactOutcome` post rules its contact the carrier's (1) whatever the game or another lever ruled. `ChargeCarrier` never steals the ball with a dodged slide. Log `match ai: team T slide dodge: carrier 0x… dodges | does not dodge (draw D >= chance C) the slide of 0x… (…)`, `… presses the dodge (the B press) on the slide of 0x…, along his run | at the slider (…)`, `… cannot dodge the slide of 0x… yet: <why>`, `… forced dodge of the slide of 0x…: the B press was refused (<why>), the jump starts directly, …`, `… jumps the slide of 0x… (forced)` or `… did not jump the slide of 0x… within 400 ms: the action he plays (handle 0x…) refused it`, `… the contact of 0x…'s slide on 0x… is the carrier's (forced; the game ruled R)`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "SkillMoves"
@@ -2052,11 +2052,11 @@ summary = "the team momentum key (`<mod>.<key>` of a `VRFW.Match.TeamMomentum`: 
 [[VRFW.Rule.CatalogTeam]]
 id = "PressCarrier"
 kind = "table"
-keys = ["forwards", "midfielders", "defenders", "range_m", "max", "speed_mult", "keep_m", "lead_s", "cover", "cover_m", "stick_lead", "stick_mps", "sprint_lead_s", "sprint_mps"]
+keys = ["forwards", "midfielders", "defenders", "range_m", "max", "speed_mult", "keep_m", "lead_s", "cover", "cover_m", "cover_nearest", "stick_lead", "stick_mps", "sprint_lead_s", "sprint_mps"]
 min = 0.0
 max = 100.0
 hook = "press_carrier"
-summary = "in play, while the other side holds the ball, the side's players of the chosen roles (`forwards` default 1, `midfielders` / `defenders` default 0; 1 = on) nearest to the ball carrier, within `range_m` (default 30) and at most `max` (default 3), take the carrier as the target of their move action (the catalogue's [passing] move_actions) and run at `speed_mult` (default 1; a move_speed match modifier of the rule engine) while they chase him; a current chaser keeps his job while no other player is `keep_m` (default 0) nearer; with `lead_s` (default 0 = off, at most 2) the chasers run to the point the carrier reaches on his current run (his velocity over 150 ms of positions), at most `lead_s` seconds ahead and never farther ahead than the gap the chaser has to close; `cover` (default 0) chasers after the first stand `cover_m` (default 4) from that point on the line to their own goal; with ManMarking the carrier's fixed marker chases first when within its `press_m`; `stick_lead` 1 (default 0, with `lead_s`): against a human carrier the lead point follows his move stick as `StickRead` reads it (where he is about to go, the side he will leave by) at his run's speed, at least `stick_mps` (default 6), instead of his past run (log `match ai decision: team T pad read: stick lead: …` through `DecisionLog`); a sprint press of the carrier the side read (`PadRead`): the lead is `sprint_lead_s` (default `lead_s`) at least `sprint_mps` (default 0) along his run; with the ball loose (no shot), the player the human switched to (`PadRead`) is chased as the carrier (`… pad read: switch: …`)"
+summary = "in play, while the other side holds the ball, the side's players of the chosen roles (`forwards` default 1, `midfielders` / `defenders` default 0; 1 = on) nearest to the ball carrier, within `range_m` (default 30) and at most `max` (default 3), take the carrier as the target of their move action (the catalogue's [passing] move_actions) and run at `speed_mult` (default 1; a move_speed match modifier of the rule engine) while they chase him; a current chaser keeps his job while no other player is `keep_m` (default 0) nearer; with `lead_s` (default 0 = off, at most 2) the chasers run to the point the carrier reaches on his current run (his velocity over 150 ms of positions), at most `lead_s` seconds ahead and never farther ahead than the gap the chaser has to close; `cover` (default 0) chasers after the first stand `cover_m` (default 4) from that point on the line to their own goal; `cover_nearest` 1 (default 0): they are the players nearest to that cover point instead of the next nearest to the carrier; with ManMarking the carrier's fixed marker chases first when within its `press_m`; `stick_lead` 1 (default 0, with `lead_s`): against a human carrier the lead point follows his move stick as `StickRead` reads it (where he is about to go, the side he will leave by) at his run's speed, at least `stick_mps` (default 6), instead of his past run (log `match ai decision: team T pad read: stick lead: …` through `DecisionLog`); a sprint press of the carrier the side read (`PadRead`): the lead is `sprint_lead_s` (default `lead_s`) at least `sprint_mps` (default 0) along his run; with the ball loose (no shot), the player the human switched to (`PadRead`) is chased as the carrier (`… pad read: switch: …`)"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "ChargeCarrier"
@@ -2221,8 +2221,8 @@ sprint_action = 20
 sprint_move_order = 2
 # the game's defence wall action (the executor table's id of CreateDefenseWall's caller, match-ai.md §9.7)
 wall_action = 28
-# the game's locomotion actions an order may rewrite: move (0), go to a spot (3 and 4: one executor 0x1484820, v7.2.1
-# table 0x1E80DC0, a run to its target's spot through 0x16A6700 that stands once there: pure locomotion), press (15), AI
+# the game's locomotion actions an order may rewrite: move (0), go to a spot (3 and 4: one executor 0x14821E0, v7.3.1
+# table 0x1E7EE80, a run to its target's spot through 0x16A3F10 that stands once there: pure locomotion), press (15), AI
 # dash (20). Any other action the game picks
 # for a player with an order (a tackle, a slide, a dash attack, a block, a kick) runs untouched and commits him for
 # commit_ms, so an order never cuts it after a few frames (ai-move.md §4b; the log names each kept action id) [untested]

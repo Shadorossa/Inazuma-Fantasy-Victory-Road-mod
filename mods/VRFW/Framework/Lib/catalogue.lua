@@ -668,14 +668,13 @@ function M.member_rows(team)
   return { record = record, container = container, base = base, first = first, count = count, row_size = layout.row_size, rows = rows }
 end
 
-local FREE_MATCH = {}   -- class -> team ids
-local FREE_MATCH_MAPS = {}   -- class -> team id -> the stadium map of its first listed game (0 = none)
---- Advanced: The team ids of free match class `class` in list order; nil, why when unreadable.
-function M.free_match_teams(class)
-  local cached = FREE_MATCH[class]
-  if cached then return cached end
-  -- the call answers the teams and their maps, or nil and the reason
-  local ok, out, second = pcall(function()
+local CLASS_GAMES = {}   -- class -> game id -> { team, stadium }
+--- Advanced: The matches of the game table that have a row of difficulty `class`: { [game id] = { team = the row's rival,
+--- stadium = the match's stadium map (0 = none) } }, read once per class; nil, why when unreadable.
+function M.class_games(class)
+  if CLASS_GAMES[class] then return CLASS_GAMES[class] end
+  -- the call answers the matches, or nil and the reason
+  local ok, out, why = pcall(function()
     local key = VRFW.table.source("soccer/soccer_game_info")
     -- columns 1 (id) and 4 (stadium_map) of schemas/soccer/soccer_game_info.toml
     local info = VRFW.table.raw(key, "SOCCER_GAME_INFO", { 1, 4 })
@@ -684,27 +683,42 @@ function M.free_match_teams(class)
     if type(info) ~= "table" or type(refs) ~= "table" or type(classes) ~= "table" or #refs ~= #info then
       return nil, "game rows / class refs do not match"
     end
-    local rival, stadium = {}, {}
+    local games = {}
     for i, g in ipairs(info) do
       local first, count = tonumber(scalar(refs[i][1])), tonumber(scalar(refs[i][2]))
       for k = (first or 0) + 1, (first or 0) + (count or 0) do
         local row = classes[k]
         if row and tonumber(scalar(row[1])) == class then
-          local game = u32(scalar(g[1]))
-          rival[game] = u32(scalar(row[2]))
-          stadium[game] = u32(tonumber(scalar(g[2])) or 0)
+          games[u32(scalar(g[1]))] = { team = u32(scalar(row[2])), stadium = u32(tonumber(scalar(g[2])) or 0) }
           break
         end
       end
     end
+    return games
+  end)
+  if not ok or not out then return nil, tostring(why or out) end
+  if next(out) ~= nil then CLASS_GAMES[class] = out end
+  return out
+end
+
+local FREE_MATCH = {}   -- class -> team ids
+local FREE_MATCH_MAPS = {}   -- class -> team id -> the stadium map of its first listed game (0 = none)
+--- Advanced: The team ids of free match class `class` in list order; nil, why when unreadable.
+function M.free_match_teams(class)
+  local cached = FREE_MATCH[class]
+  if cached then return cached end
+  -- the call answers the teams and their maps, or nil and the reason
+  local ok, out, second = pcall(function()
+    local games, why = M.class_games(class)
+    if games == nil then return nil, why end
     local teams, seen, maps = {}, {}, {}
     for _, row in ipairs(VRFW.table.rows("soccer/soccer_opponent_info")) do
       local game = u32(scalar(col(row, "battleId", 2)) or 0)
-      local team = rival[game]
-      if team and team ~= 0 and not seen[team] then
+      local team = games[game] and games[game].team or 0
+      if team ~= 0 and not seen[team] then
         seen[team] = true
         teams[#teams + 1] = team
-        maps[team] = stadium[game]
+        maps[team] = games[game].stadium
       end
     end
     return teams, maps

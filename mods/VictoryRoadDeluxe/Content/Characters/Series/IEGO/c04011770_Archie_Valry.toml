@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Archie_Valry"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#CCCAC9", face = "#F8C89A", iris = "", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "", face = "#F8C89A" }
 growth_pattern = "specialist"
 stats = { kick = 212, control = 277, technique = 215, pressure = 178, physical = 201, intelligence = 243, agility = 174, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Z_Slash" = 29,
-  "VR.Technique.Land_Of_Ice" = 38,
-  "VR.Technique.Spinning_Cut" = 47,
-  "VR.Technique.Atlas_Sword" = 64,
-}
+[techniques]
+"VR.Technique.Z_Slash" = 29
+"VR.Technique.Land_Of_Ice" = 38
+"VR.Technique.Spinning_Cut" = 47
+"VR.Technique.Atlas_Sword" = 64
 
-[edit.passive]
-name = {
-  en = "War Cry",
-  es = "Grito de guerra",
-  fr = "Cri de guerre",
-  de = "Kriegsschrei",
-  it = "Grido di guerra",
-  pt = "Grito de guerra",
-  ja = "雄叫び",
-  zh_hans = "战吼",
-  zh_hant = "戰吼",
-}
+[passive]
+name = "War_Cry"
 # the four War Cry carriers share the group: two or more of them in one team still give -20 % once
 unique_group = "war_cry"
 effects = { tension_cost = { value = "-20%", kind = "techniques" }, if = { active = "furor" }, to = "team" }

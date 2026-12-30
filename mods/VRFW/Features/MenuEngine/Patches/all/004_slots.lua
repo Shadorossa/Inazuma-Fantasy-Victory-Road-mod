@@ -136,6 +136,82 @@ do
     end
   end
 
+  -- Resets the game into the title of the active slot; `skip` = its menu opens with no press start. The root menu of the
+  -- last straight reset is still the next state's: left there, it would open in this slot, over a game not loaded.
+  local function ResetIntoTitle(skip, close_menu)
+    VRFW.reset.next_state(0, false)
+    funcLuaCommand(C.SKIP_PRESS_START, skip)
+    if close_menu ~= nil then
+      funcLuaMenuCommand(C.PRE_RESET)
+      funcLuaCommand(C.CLOSE_MENU, close_menu, true)
+    end
+    funcLuaCommand(C.GAME_RESET)
+    Forever()
+  end
+
+  -- The rest of S.load once slot k is the active one. `step.loading` is true from the read of its game on.
+  local function EnterSlot(k, exists, spec, log, step)
+    local owner, _, root = S.reserved(k)
+    local reserved = owner ~= nil
+    if reserved and type(spec.on_reserved) == "function" then
+      local okh, err = pcall(spec.on_reserved, owner, k)
+      if not okh then
+        log("reserved enter hook of", owner, "failed:", tostring(err))
+      end
+    end
+    if exists and VRFW.host.command(C.SLOT_INFO, k) ~= true then
+      log("slot", k, "has no readable game any more: started as a new game")
+      exists = false
+    end
+    local menu = spec.menu or root
+    log("switch", k, exists == true, menu and ("root menu " .. tostring(menu)) or "title")
+    FadeOut()
+    if exists then
+      step.loading = true
+      funcLuaCommand(C.LOAD_HEADER)
+      local ok = WaitJob()
+      local started = ok and funcLuaCommand(C.LOAD_GAME_DATA, 1)
+      ok = started and WaitJob() and not funcLuaCommand(C.LOAD_FAILED)
+      if not ok then
+        log("load failed", k)
+        VRFW.host.command(C.ABORT)
+        funcLuaCommand(C.LOAD_HEADER)
+        WaitJob()
+        FadeIn()
+        return false, S.text("LOAD_FAILED", k)
+      end
+      -- The slot is applied over a wiped game, as the title does it: the game derives fields of each player from flags and
+      -- play data of other blocks, and over the last slot's game they came out otherwise than in the straight reset's load.
+      funcLuaCommand(C.RESET_ALL)
+      funcLuaCommand(C.APPLY)
+      -- a mode's own game whose story is not completed yet goes through its title, which completes it and forwards to
+      -- the root menu under black (docs/framework/save-slots.md §7)
+      local story_pending = reserved and VRFW.host.command(VRFW.commands.VRFW_STORY_START_GET, k) == 1
+      if story_pending then
+        log("slot", k, "story not completed yet: through its title")
+      elseif menu ~= nil and type(VRFW.reset) == "table" then
+        log("commit (root menu)", VRFW.host.command(C.COMMIT) == true)
+        local how = VRFW.reset.straight({ menu = menu, bgm_stop = true, need_carry = true,
+          log = function(text) log("slot", k, "root menu:", text) end })
+        log("slot", k, "root menu", tostring(menu), ":", how)
+        if how ~= "refused" then
+          Forever()
+        end
+      end
+    else
+      step.loading = true
+      funcLuaCommand(C.HEADER_CLEAR)
+      funcLuaCommand(C.RESET_ALL)
+      log("commit (new game)", VRFW.host.command(C.COMMIT) == true)
+      if not reserved then
+        funcLuaCommand(C.SET_GFLAG, C.FLAG_AVATAR_DONE, false)
+        log("first run", k, "avatar flag", funcLuaCommand(C.GET_GFLAG, C.FLAG_AVATAR_DONE) == true)
+      end
+    end
+    log("game reset", k)
+    ResetIntoTitle((exists == true or reserved) and spec.to_title ~= true, spec.close_menu)
+  end
+
   --- Advanced: Loads slot k and restarts into its save; answers false, why when it cannot. spec.menu: a slot with a game
   --- resets straight into that menu (a name or its crc32) instead of its title or its owner's root menu.
   function S.load(k, spec)
@@ -157,61 +233,19 @@ do
       log("reload refused", k)
       return false, S.text("REFUSED", k)
     end
-    local owner, _, root = S.reserved(k)
-    local reserved = owner ~= nil
-    if reserved and type(spec.on_reserved) == "function" then
-      local okh, err = pcall(spec.on_reserved, owner, k)
-      if not okh then
-        log("reserved enter hook of", owner, "failed:", tostring(err))
-      end
+    local step = { loading = false }
+    local ran, ok, why = pcall(EnterSlot, k, exists, spec, log, step)
+    if ran then
+      return ok, why
     end
-    if exists and VRFW.host.command(C.SLOT_INFO, k) ~= true then
-      log("slot", k, "has no readable game any more: started as a new game")
-      exists = false
+    -- the switch must not stay half done: the slot that is active is the one whose game is in memory, or every save fails
+    VRFW.logger.new("save_slots").warn("load of slot", k, "broke:", tostring(ok))
+    if step.loading then
+      ResetIntoTitle(false)
     end
-    local menu = spec.menu or root
-    log("switch", k, exists == true, menu and ("root menu " .. tostring(menu)) or "title")
-    FadeOut()
-    if exists then
-      funcLuaCommand(C.LOAD_HEADER)
-      local ok = WaitJob()
-      local started = ok and funcLuaCommand(C.LOAD_GAME_DATA, 1)
-      ok = started and WaitJob() and not funcLuaCommand(C.LOAD_FAILED)
-      if not ok then
-        log("load failed", k)
-        VRFW.host.command(C.ABORT)
-        funcLuaCommand(C.LOAD_HEADER)
-        WaitJob()
-        FadeIn()
-        return false, S.text("LOAD_FAILED", k)
-      end
-      funcLuaCommand(C.APPLY)
-      if menu ~= nil and type(VRFW.reset) == "table" then
-        log("commit (root menu)", VRFW.host.command(C.COMMIT) == true)
-        local how = VRFW.reset.straight({ menu = menu, bgm_stop = true, need_carry = true,
-          log = function(text) log("slot", k, "root menu:", text) end })
-        log("slot", k, "root menu", tostring(menu), ":", how)
-        if how ~= "refused" then
-          Forever()
-        end
-      end
-    else
-      funcLuaCommand(C.HEADER_CLEAR)
-      funcLuaCommand(C.RESET_ALL)
-      log("commit (new game)", VRFW.host.command(C.COMMIT) == true)
-      if not reserved then
-        funcLuaCommand(C.SET_GFLAG, C.FLAG_AVATAR_DONE, false)
-        log("first run", k, "avatar flag", funcLuaCommand(C.GET_GFLAG, C.FLAG_AVATAR_DONE) == true)
-      end
-    end
-    funcLuaCommand(C.SKIP_PRESS_START, (exists == true or reserved) and spec.to_title ~= true)
-    log("game reset", k)
-    if spec.close_menu ~= nil then
-      funcLuaMenuCommand(C.PRE_RESET)
-      funcLuaCommand(C.CLOSE_MENU, spec.close_menu, true)
-    end
-    funcLuaCommand(C.GAME_RESET)
-    Forever()
+    VRFW.host.command(C.ABORT)
+    FadeIn()
+    return false, S.text("LOAD_FAILED", k)
   end
 
   --- Internal: True when the active slot is the locked slot, or no slot is active.
@@ -228,14 +262,8 @@ do
   function S.to_title(close_menu, log)
     log = type(log) == "function" and log or Log
     FadeOut()
-    funcLuaCommand(C.SKIP_PRESS_START, false)
     log("locked slot: game reset into the EMPEZAR title")
-    if close_menu ~= nil then
-      funcLuaMenuCommand(C.PRE_RESET)
-      funcLuaCommand(C.CLOSE_MENU, close_menu, true)
-    end
-    funcLuaCommand(C.GAME_RESET)
-    Forever()
+    ResetIntoTitle(false, close_menu)
   end
 
   local function MoveOffLocked(log)

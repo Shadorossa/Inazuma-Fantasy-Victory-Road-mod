@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ribo_Som"
 tags = ["brain", "speedster"]
-
-[edit.model]
 colours = { hair = "#605E8F", face = "#F0CFB0", iris = "#8D8E2D", skin = "#EFCFB0" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 259, control = 254, technique = 246, pressure = 153, physical = 228, intelligence = 208, agility = 238, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 1,
-  "VR.Technique.Bubble_Gum" = 20,
-  "VR.Technique.Silk_Road" = 33,
-  "VR.Technique.Plasma_Cut" = 46,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 1
+"VR.Technique.Bubble_Gum" = 20
+"VR.Technique.Silk_Road" = 33
+"VR.Technique.Plasma_Cut" = 46
 
-[edit.passive]
-name = {
-  en = "Quick Recharge",
-  es = "Recarga rápida",
-  fr = "Recharge rapide",
-  de = "Schnelles Aufladen",
-  it = "Ricarica rapida",
-  pt = "Recarga rápida",
-  ja = "クイックリチャージ",
-  zh_hans = "快速充能",
-  zh_hant = "快速充能",
-}
+[passive]
+name = "Quick_Recharge"
 effects = { recast_time = "-3%", to = "team" }

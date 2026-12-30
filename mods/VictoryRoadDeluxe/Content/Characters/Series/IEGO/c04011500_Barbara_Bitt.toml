@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Barbara_Bitt"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#EFEBE8", face = "#F0CFB0", iris = "#F38E90", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#635769", face = "#F0CFB0", iris = "#F38E90" }
 stats = { kick = 212, control = 257, technique = 231, pressure = 186, physical = 178, intelligence = 186, agility = 170, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bunny" = 10,
-  "VR.Technique.Easy_Breezy" = 19,
-  "VR.Technique.Hyper_Swiper" = 26,
-  "VR.Technique.Splitting_Hares" = 40,
-}
+[techniques]
+"VR.Technique.Bouncing_Bunny" = 10
+"VR.Technique.Easy_Breezy" = 19
+"VR.Technique.Hyper_Swiper" = 26
+"VR.Technique.Splitting_Hares" = 40
 
-[edit.passive]
-name = {
-  en = "Box Instinct",
-  es = "Instinto de área",
-  fr = "Instinct de surface",
-  de = "Strafraum-Instinkt",
-  it = "Istinto d'area",
-  pt = "Instinto de área",
-  ja = "ゴール前の嗅覚",
-  zh_hans = "禁区嗅觉",
-  zh_hant = "禁區嗅覺",
-}
+[passive]
+name = "Box_Instinct"
 effects = { shot_power = "+4%", per = "striker" }

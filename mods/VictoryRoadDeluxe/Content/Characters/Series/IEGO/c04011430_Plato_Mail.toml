@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Plato_Mail"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#B63B4D", face = "#DAC6A8", iris = "#000000", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "", face = "#DAC6A8", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 180, control = 200, technique = 123, pressure = 208, physical = 212, intelligence = 240, agility = 217, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 6,
-  "VR.Technique.Overnight_Fortress" = 8,
-  "VR.Technique.Katana_Kick" = 20,
-  "VR.Technique.Swallow_Counter" = 32,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 6
+"VR.Technique.Overnight_Fortress" = 8
+"VR.Technique.Katana_Kick" = 20
+"VR.Technique.Swallow_Counter" = 32
 
-[edit.passive]
-name = {
-  en = "War Cry",
-  es = "Grito de guerra",
-  fr = "Cri de guerre",
-  de = "Kriegsschrei",
-  it = "Grido di guerra",
-  pt = "Grito de guerra",
-  ja = "雄叫び",
-  zh_hans = "战吼",
-  zh_hant = "戰吼",
-}
+[passive]
+name = "War_Cry"
 # the four War Cry carriers share the group: two or more of them in one team still give -20 % once
 unique_group = "war_cry"
 effects = { tension_cost = { value = "-20%", kind = "techniques" }, if = { active = "furor" }, to = "team" }

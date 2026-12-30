@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Richard_Roake"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#6D6461", face = "#DAC6A8", iris = "#E87646", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#6D6461", face = "#DAC6A8", iris = "#E87646" }
 stats = { kick = 223, control = 212, technique = 243, pressure = 228, physical = 203, intelligence = 231, agility = 271, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Breath_Taker" = 13,
-  "VR.Technique.God_Hand_V" = 38,
-  "VR.Technique.Snakebite" = 62,
-  "VR.Technique.Sand_Blaster" = 63,
-}
+[techniques]
+"VR.Technique.Breath_Taker" = 13
+"VR.Technique.God_Hand_V" = 38
+"VR.Technique.Snakebite" = 62
+"VR.Technique.Sand_Blaster" = 63
 
-[edit.passive]
-name = {
-  en = "Wall Specialist",
-  es = "Especialista en Muro",
-  fr = "Spécialiste du Mur",
-  de = "Mauer-Spezialist",
-  it = "Specialista del Muro",
-  pt = "Especialista em Muro",
-  ja = "壁のスペシャリスト",
-  zh_hans = "铁壁专家",
-  zh_hant = "鐵壁專家",
-}
+[passive]
+name = "Wall_Specialist"
 effects = { recast_time = { value = "-8%", kind = "catch" }, if = { third = "last" } }

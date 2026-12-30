@@ -51,7 +51,7 @@ if VRFW.top_bar == nil then
     KEY = 333012723 --[[CMD_VRFW_TOPBAR_ON]],
     OPEN = 4165572102 --[[CMD_VRFW_TOPBAR_OPEN: the bar's open button, a mod's rebindable input action, e.g. L3 / N]],
     INPUT_ACTION = VRFW.commands.VRFW_INPUT_ACTION --[[CMND_VRFW_INPUT_ACTION (command or action id) -> the action's declaration]],
-    CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], MOVED = 3272825600, POINTER = 558229292, GPOS = 4002164178,
+    CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], MOVED = 3272825600, GPOS = 4002164178,
     ENTER_CLICK = VRFW.name_ids.CMD_ENTER_CLICK --[[CMD_ENTER_CLICK: mouse, Enter, A]], ENTER = 1981080283 --[[CMD_ENTER: Enter, A]],
     CANCEL = VRFW.name_ids.CMD_CANCEL --[[CMD_CANCEL: Esc, B]],
     UP = 1197218715, DOWN = 3259546669, LEFT = 2765147006, RIGHT = 2075023265,
@@ -93,6 +93,8 @@ if VRFW.top_bar == nil then
   }
   --- Internal: The parameter that exists while a shortcut is in flight (VRFW.menu.busy reads it).
   TB.BUSY_KEY = K.BUSY
+  --- Advanced: The parameter (VRFW.param.get_u32) with the root menu (crc32) the last shortcut was pressed in; none when it cannot be opened again (a game mode's own screen).
+  TB.FROM = "vrfw_top_bar_from"
   local TT = {known = false, go = nil, box = nil, item = nil, clear = {}, session = {}}
   local BLOCK_MENUS = {VRFW.name_ids.sub_window}
   local TITLE = "title_menu_2"
@@ -201,6 +203,14 @@ if VRFW.top_bar == nil then
     TT.box = (type(box) == "number" and box ~= 0) and box or nil
     TT.item = (type(fitem) == "number" and fitem ~= 0) and fitem or nil
     TT.clear, TT.session = Nums(clear), Nums(sess)
+  end
+
+  --- Advanced: True in a menu whose game must not be kept: every shortcut then goes through the title with no save, and the title reads the save again.
+  TB.unsaved_exit = false
+
+  --- Advanced: The next title presses title item `item` (crc32) by itself, behind the black screen, as for a shortcut that cannot skip the title. Without a [VRFW.MenuTopBarTitle] the title just opens. Call only from a callback.
+  function TB.press_on_title(item)
+    P(TT.go, item)
   end
 
   local function HostFn(name)
@@ -602,7 +612,7 @@ if VRFW.top_bar == nil then
     end})
     -- Only the points this script defines (title_main has none of the three): a handler on a missing point never runs,
     -- and the host noted that at every opening of such a menu.
-    if type(OnInit) == "function" then pcall(VH.on, TB.name, "OnInit", {id = "VRFW.top_bar_init", phase = "around", fn = function(nxt, ...)
+    if type(OnInit) == "function" then pcall(VH.on, TB.name, "OnInit", {hosted_only = true, id = "VRFW.top_bar_init", phase = "around", fn = function(nxt, ...)
       local seq = TB.init_seq
       local r = table.pack(nxt(...))
       if TB.init_seq == seq then
@@ -611,20 +621,43 @@ if VRFW.top_bar == nil then
       end
       return table.unpack(r, 1, r.n)
     end}) end
-    if type(OnSetupLayer) == "function" then pcall(VH.on, TB.name, "OnSetupLayer", {id = "VRFW.top_bar_setup", phase = "around", fn = function(nxt, a1, a2, ...)
+    if type(OnSetupLayer) == "function" then pcall(VH.on, TB.name, "OnSetupLayer", {hosted_only = true, id = "VRFW.top_bar_setup", phase = "around", fn = function(nxt, a1, a2, ...)
       if ours(a1) then
         VRFW.host.menu_command(C.VISIBLE, a1, a2, false)
         return
       end
       return nxt(a1, a2, ...)
     end}) end
-    if type(OnOpenLayer) == "function" then pcall(VH.on, TB.name, "OnOpenLayer", {id = "VRFW.top_bar_open", phase = "around", fn = function(nxt, a1, a2, ...)
+    if type(OnOpenLayer) == "function" then pcall(VH.on, TB.name, "OnOpenLayer", {hosted_only = true, id = "VRFW.top_bar_open", phase = "around", fn = function(nxt, a1, a2, ...)
       if ours(a1) then
         TB.draw_due = true
         return
       end
       return nxt(a1, a2, ...)
     end}) end
+  end
+end
+
+if VRFW.top_bar.root_state == nil then
+  --- Advanced: The next state that opens root menu `menu` (crc32) again, for VRFW.reset.straight: { menu, vs, title_mode } as the
+  --- shortcuts declare it (`action.direct`), else the menu alone. Call only from a callback.
+  function VRFW.top_bar.root_state(menu)
+    menu = VRFW.ids.unsigned(menu)
+    local n = VRFW.host.command(VRFW.commands.VRFW_MENU_ENTRY_COUNT, "top_bar")
+    for i = 1, type(n) == "number" and n or 0 do
+      local e = table.pack(VRFW.host.command(VRFW.commands.VRFW_MENU_ENTRY, "top_bar", i))
+      local own, vs, mode = e[21], e[22] == true, e[23]
+      if e[24] == true then
+        local opens = VRFW.ids.unsigned_or(own, 0) == menu
+        for name in tostring(vs and e[8] or ""):gmatch("[^,%s]+") do
+          opens = opens or VRFW.ids.unsigned(VRFW.crc32(name)) == menu
+        end
+        if opens then
+          return { menu = not vs and menu or nil, vs = vs, title_mode = type(mode) == "number" and mode >= 0 and mode or nil }
+        end
+      end
+    end
+    return { menu = menu }
   end
 end
 

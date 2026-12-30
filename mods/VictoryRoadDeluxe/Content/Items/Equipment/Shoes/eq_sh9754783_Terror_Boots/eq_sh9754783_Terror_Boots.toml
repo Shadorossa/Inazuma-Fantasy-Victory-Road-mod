@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # DB71D0A0 ごくあくシューズ, GO/Chrono Stone/Galaxy
 id = "Terror_Boots"
@@ -33,6 +29,9 @@ description = {
   zh_hans = "外表看似恶魔，\n却在某些圈子里大受欢迎。",
   zh_hant = "外表看似惡魔，\n卻在某些圈子裡大受歡迎。",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Terror_Boots"
 
 [add.equipment]
 stats = { kick = 13, intelligence = -10, agility = 47 }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Benji_Near"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#ECF3E9", face = "#F8C89A", iris = "#000000", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#ECF3E9", face = "#F8C89A", iris = "#000000" }
 stats = { kick = 142, control = 189, technique = 239, pressure = 209, physical = 231, intelligence = 169, agility = 236, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 4,
-  "VR.Technique.Negative_Feedback" = 30,
-  "VR.Technique.Bridge_To_Nowhere" = 38,
-  "VR.Technique.Rejection" = 57,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 4
+"VR.Technique.Negative_Feedback" = 30
+"VR.Technique.Bridge_To_Nowhere" = 38
+"VR.Technique.Rejection" = 57
 
-[edit.passive]
-name = {
-  en = "Deadbolt",
-  es = "Cerrojo",
-  fr = "Verrou",
-  de = "Riegel",
-  it = "Catenaccio",
-  pt = "Ferrolho",
-  ja = "閂",
-  zh_hans = "门闩",
-  zh_hant = "門閂",
-}
+[passive]
+name = "Deadbolt"
 effects = { block_power = "+5%", if = { score = "winning" } }

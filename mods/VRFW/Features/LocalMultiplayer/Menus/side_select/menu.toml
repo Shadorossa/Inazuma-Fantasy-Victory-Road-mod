@@ -1,0 +1,30 @@
+type = "VRFW.Menu"
+
+# The local multiplayer side screen vrfw_side_select_menu (its script vrfw_side_select_menu.lua beside this file;
+# docs/framework/local-multiplayer-sides.md): the two teams and every device in one of three columns (your team, not playing, rival).
+# A list screen (preset VRFW.list_screen, Features/MenuEngine/Menus/list_screen.toml). The pools hold the 17 devices the
+# framework reads (16 pads, the keyboard and mouse): a line, a border, a chip, an icon, a number's plate and two arrows per
+# device plus the shade, the edge, the panel, three columns and two crests; a name and a number per device plus the title,
+# both teams' names and people, the two texts between them, the status line and the line that measures.
+# No Left / Right rows: every device moves its own chip, and the command that lists the devices answers its presses.
+
+[[VRFW.MenuScreen]]
+name = "vrfw_side_select_menu"
+preset = "VRFW.list_screen"
+script = "vrfw_side_select_menu.lua"
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "vrfw_side_select_plate", object = "vrfw_pc_plate", count = 127 },
+    { layer = "vrfw_side_select_text", object = "save01_02_list_item", count = 43 },
+]
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+# the plain shapes and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]

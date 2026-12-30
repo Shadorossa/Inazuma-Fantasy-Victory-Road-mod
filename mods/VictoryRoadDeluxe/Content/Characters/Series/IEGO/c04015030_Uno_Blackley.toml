@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Uno_Blackley"
 tags = ["wall", "striker"]
-
-[edit.model]
-colours = { hair = "#3E3B3E", face = "#F0CFB0", iris = "", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#3E3B3E", face = "#F0CFB0" }
 stats = { kick = 186, control = 213, technique = 190, pressure = 203, physical = 228, intelligence = 194, agility = 223, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gyro_Blocker" = 25,
-  "VR.Technique.Fist_Beam" = 30,
-  "VR.Technique.Anchors_Aweigh" = 35,
-  "VR.Technique.Capable_Hands" = 38,
-}
+[techniques]
+"VR.Technique.Gyro_Blocker" = 25
+"VR.Technique.Fist_Beam" = 30
+"VR.Technique.Anchors_Aweigh" = 35
+"VR.Technique.Capable_Hands" = 38
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

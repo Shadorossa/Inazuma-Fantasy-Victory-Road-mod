@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Morris_Moore"
 tags = ["wall", "beast"]
-
-[edit.model]
 colours = { hair = "#827701", face = "#C77454", iris = "#930000", skin = "#C77354" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 177, control = 158, technique = 194, pressure = 265, physical = 286, intelligence = 236, agility = 198, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Side_Swipe" = 10,
-  "VR.Technique.Jumbo_Sandwich" = 18,
-  "VR.Technique.Duskfall" = 38,
-  "VR.Technique.Pincer_Pinch" = 53,
-}
+[techniques]
+"VR.Technique.Side_Swipe" = 10
+"VR.Technique.Jumbo_Sandwich" = 18
+"VR.Technique.Duskfall" = 38
+"VR.Technique.Pincer_Pinch" = 53
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

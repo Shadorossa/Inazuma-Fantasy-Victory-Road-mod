@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mozun_Yarne"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#E7E9F6", face = "#759D95", iris = "#C9919F", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "", face = "#759D95", iris = "#C9919F", skin = "#9DA2A7", zones = { hair = "c06035690_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 185, control = 211, technique = 174, pressure = 219, physical = 259, intelligence = 285, agility = 197, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Copy_Cut" = 1,
-  "VR.Technique.Seal_Matrix" = 17,
-  "VR.Technique.Willy_Willy" = 30,
-  "VR.Technique.Dance_On_Air" = 38,
-}
+[techniques]
+"VR.Technique.Copy_Cut" = 1
+"VR.Technique.Seal_Matrix" = 17
+"VR.Technique.Willy_Willy" = 30
+"VR.Technique.Dance_On_Air" = 38
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

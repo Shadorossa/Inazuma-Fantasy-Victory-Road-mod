@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Galad_Worden"
 tags = ["brain", "mystic"]
-
-[edit.model]
-colours = { hair = "#6B6045", face = "#FEDBBA", iris = "#000000", skin = "#FEDBBA" }
-
-[edit.param]
+colours = { hair = "#6B6045", face = "#FEDBBA", iris = "#817456" }
 stats = { kick = 197, control = 243, technique = 247, pressure = 194, physical = 186, intelligence = 223, agility = 200, stamina = 225 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Southern_Cross" = 13,
-  "VR.Technique.Harvest" = 20,
-  "VR.Technique.Field_Of_Force" = 38,
-  "VR.Technique.Duskfall" = 38,
-}
+[techniques]
+"VR.Technique.Southern_Cross" = 13
+"VR.Technique.Harvest" = 20
+"VR.Technique.Field_Of_Force" = 38
+"VR.Technique.Duskfall" = 38
 
-[edit.passive]
-name = {
-  en = "Final Push",
-  es = "Empuje final",
-  fr = "Poussée finale",
-  de = "Schlussoffensive",
-  it = "Spinta finale",
-  pt = "Arranque final",
-  ja = "ラストスパート",
-  zh_hans = "最后冲刺",
-  zh_hant = "最後衝刺",
-}
+[passive]
+name = "Final_Push_2"
 effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

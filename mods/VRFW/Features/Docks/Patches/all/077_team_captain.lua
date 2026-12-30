@@ -86,9 +86,49 @@ if VRFW.team == nil then
     return (text:gsub("%s*<%u%u%u:[^>]*>%s*", " "):gsub("^%s+", ""):gsub("%s+$", ""))
   end
 
+  -- One field of team `team` of team set `set`; nil when the game does not answer it.
+  local function set_field(set, team, kind, ...)
+    local ok, value = VRFW.host.command(T.TEAM_SET_INFO, set, team, kind, ...)
+    if ok == true then return value end
+    return nil
+  end
+
+  -- team id -> its { team id, team set, name } entry, and the looks read since the last T.plays_sets
+  local played_sets, looks = {}, {}
+
+  --- Advanced: Names the game teams that show another look than their team row's, as { { team id, team set[, name] }, ... }
+  --- (nil = none): in this menu `VRFW.team.name`, `.emblem` and `.look` then answer the name and crest of that team set of
+  --- the player (-1 = no set), `name` in place of its name. Call it at each drawing: a set is read again after it.
+  function T.plays_sets(list)
+    played_sets, looks = {}, {}
+    for _, entry in ipairs(type(list) == "table" and list or {}) do
+      played_sets[VRFW.ids.unsigned(entry[1])] = entry
+    end
+  end
+
+  --- Advanced: The look of a team named in `VRFW.team.plays_sets`: { name, emblem = id } (a field nothing
+  --- answers is nil); nil for any other team.
+  function T.look(team)
+    local id = VRFW.ids.unsigned(team or 0)
+    local entry = played_sets[id]
+    if entry == nil then return nil end
+    if looks[id] == nil then
+      local set, name, emblem = entry[2], entry[3], 0
+      if set >= 0 then
+        name = name or set_field(set, 0, T.NAME)
+        emblem = tonumber(set_field(set, 0, T.EMBLEM, 0)) or 0
+      end
+      looks[id] = { name = type(name) == "string" and name ~= "" and expand_tags(name) or nil,
+        emblem = emblem ~= 0 and emblem or nil }
+    end
+    return looks[id]
+  end
+
   --- Advanced: The name of `team`; "" when unknown.
   function T.name(team)
     if team == nil or team == 0 then return "" end
+    local look = T.look(team)
+    if look ~= nil and look.name ~= nil then return look.name end
     local _, name = VRFW.host.command(T.TEAM_INFO, team, 2)
     if type(name) == "string" then return expand_tags(name) end
     return ""
@@ -100,16 +140,11 @@ if VRFW.team == nil then
     team = math.floor(tonumber(team) or 0)
     local set = VRFW.host.command(T.VS_SET)
     if type(set) ~= "number" or set < 0 then return nil end
-    local function field(kind, ...)
-      local ok, v = VRFW.host.command(T.TEAM_SET_INFO, set, team, kind, ...)
-      if ok == true then return v end
-      return nil
-    end
-    local name = field(T.NAME)
+    local name = set_field(set, team, T.NAME)
     local captain, captain_handle = T.captain(team)
     return { set = set, captain = captain, captain_handle = captain_handle,
       name = type(name) == "string" and expand_tags(name) or nil,
-      emblem = tonumber(field(T.EMBLEM, 0)), uniform = tonumber(field(T.UNIFORM)) }
+      emblem = tonumber(set_field(set, team, T.EMBLEM, 0)), uniform = tonumber(set_field(set, team, T.UNIFORM)) }
   end
 
   local function emblem_key(layer, idx)
@@ -118,6 +153,8 @@ if VRFW.team == nil then
 
   --- Advanced: Shows the emblem of `team` on (layer, idx), once while it stays in `shown`.
   function T.emblem(layer, idx, team, shown)
+    local look = T.look(team)
+    if look ~= nil and look.emblem ~= nil then return T.crest(layer, idx, look.emblem, shown) end
     local key = emblem_key(layer, idx)
     if shown ~= nil then
       if shown[key] == team then return end

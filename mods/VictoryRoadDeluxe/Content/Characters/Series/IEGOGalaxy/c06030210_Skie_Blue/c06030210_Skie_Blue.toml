@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Skie_Blue@GO3"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#576975", face = "#F0CFB0", iris = "#4C8EA4", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#576975", face = "#F0CFB0", iris = "#4C8EA4" }
 stats = { kick = 180, control = 247, technique = 262, pressure = 205, physical = 138, intelligence = 239, agility = 203, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 1,
-  "VR.Technique.Astro_Gate" = 20,
-  "VR.Technique.Ball_Lightning" = 30,
-  "VR.Technique.Athenas_Anthem" = 38,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 1
+"VR.Technique.Astro_Gate" = 20
+"VR.Technique.Ball_Lightning" = 30
+"VR.Technique.Athenas_Anthem" = 38
 
-[edit.passive]
-name = {
-  en = "Final Push",
-  es = "Empuje final",
-  fr = "Poussée finale",
-  de = "Schlussoffensive",
-  it = "Spinta finale",
-  pt = "Arranque final",
-  ja = "ラストスパート",
-  zh_hans = "最后冲刺",
-  zh_hant = "最後衝刺",
-}
+[passive]
+name = "Final_Push_2"
 effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

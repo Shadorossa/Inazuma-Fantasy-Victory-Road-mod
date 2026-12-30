@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Crimson_Wiseman"
 tags = ["trickster", "wall"]
-
-[edit.model]
-colours = { hair = "#CFD3C5", face = "#F0CFB0", iris = "#645954", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#CFD3C5", face = "#F0CFB0", iris = "#E1716F" }
 stats = { kick = 161, control = 176, technique = 221, pressure = 293, physical = 247, intelligence = 333, agility = 193, stamina = 244 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragster" = 21,
-  "VR.Technique.Dawnrise" = 38,
-  "VR.Technique.Mystic_Mist" = 48,
-  "VR.Technique.Fancy_Footwork" = 69,
-}
+[techniques]
+"VR.Technique.Dragster" = 21
+"VR.Technique.Dawnrise" = 38
+"VR.Technique.Mystic_Mist" = 48
+"VR.Technique.Fancy_Footwork" = 69
 
-[edit.passive]
-name = {
-  en = "Voice on the Pitch",
-  es = "Voz en el campo",
-  fr = "Voix sur le terrain",
-  de = "Stimme auf dem Platz",
-  it = "Voce in campo",
-  pt = "Voz em campo",
-  ja = "フィールドの声",
-  zh_hans = "场上之声",
-  zh_hant = "場上之聲",
-}
+[passive]
+name = "Voice_On_The_Pitch"
 effects = { technique_stat = "+2%", to = "team" }

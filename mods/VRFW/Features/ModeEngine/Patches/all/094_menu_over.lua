@@ -54,8 +54,10 @@ if VRFW.menu_over == nil then
   --- `spec.keep_running = true`: the screen is only hidden (MENU_HIDE / MENU_SHOW) and keeps running under the menu,
   --- as the game's main menu leaves itself when it opens its own child menus. For a screen whose layers must not open
   --- again: MENU_SHOW_RESUME runs the screen's OnOpenLayer once more for every layer the suspend closed (nie.exe
-  --- v7.2.1: the resume event, RVA 0x10E9920 -> 0x10D4AB0 -> 0x10D4E30 -> open layer 0x10D34D0), and the main menu
+  --- v7.3.1: the resume event, RVA 0x10E62D0 -> 0x10D1460 -> 0x10D17E0 -> open layer 0x10CFE80), and the main menu
   --- names its information banner there a second time (docs/framework/help-screen.md §4).
+  --- `spec.veil = true` (with keep_running): the screen is taken off with VRFW.menu_veil, every layer of it. MENU_HIDE
+  --- leaves some drawn: a picker's grid stayed under the shop (owner 2026-12-27).
   function M.run(spec)
     if not VRFW.host.in_coroutine() or type(spec) ~= "table" or type(spec.menu) ~= "string" then
       log("run: not in a coroutine, or no menu")
@@ -63,7 +65,10 @@ if VRFW.menu_over == nil then
     end
     local menu = VRFW.crc32(spec.menu)
     VRFW.menu_input.set(spec.screen, false)
-    if spec.keep_running == true then
+    local veiled = spec.keep_running == true and spec.veil == true and { spec.screen } or nil
+    if veiled ~= nil then
+      VRFW.menu_veil.hide(veiled)
+    elseif spec.keep_running == true then
       VRFW.host.menu_command(VRFW.commands.MENU_HIDE, 1, spec.screen)
     else
       VRFW.host.menu_command(VRFW.commands.MENU_HIDE_SUSPEND, spec.screen)
@@ -76,7 +81,9 @@ if VRFW.menu_over == nil then
     end
     SetParams(spec.after)
     local opened, frames, up = M.wait(menu)
-    if spec.keep_running == true then
+    if veiled ~= nil then
+      VRFW.menu_veil.show(veiled)
+    elseif spec.keep_running == true then
       VRFW.host.menu_command(VRFW.commands.MENU_SHOW, spec.screen)
     else
       VRFW.host.menu_command(VRFW.commands.MENU_SHOW_RESUME, spec.screen)

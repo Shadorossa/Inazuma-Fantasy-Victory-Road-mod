@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
 # MF/DF · forest
-[[edit]]
-id = "VR.Character.Federigo_Cinco@GO1"
 tags = ["brain", "rookie"]
-
-[edit.model]
 colours = { hair = "#C7D1D3", face = "#F0B57B", iris = "#000000", skin = "#EFB57A" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 240, control = 198, technique = 270, pressure = 208, physical = 208, intelligence = 193, agility = 173, stamina = 176 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Hey_Presto" = 1,
-  "VR.Technique.Gungnir" = 22,
-  "VR.Technique.Maestros_Call" = 53,
-  "VR.Technique.Okehazama_Ravine" = 61,
-}
 spirit = { "VR.Keshin.White_Bishop" = 20 }
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweiter Atem",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウインド",
-  zh_hans = "再度振作",
-  zh_hant = "再度振作",
-}
+[techniques]
+"VR.Technique.Hey_Presto" = 1
+"VR.Technique.Gungnir" = 22
+"VR.Technique.Maestros_Call" = 53
+"VR.Technique.Okehazama_Ravine" = 61
+
+[passive]
+name = "Second_Wind"
 effects = { stamina = "+5%", to = "team" }

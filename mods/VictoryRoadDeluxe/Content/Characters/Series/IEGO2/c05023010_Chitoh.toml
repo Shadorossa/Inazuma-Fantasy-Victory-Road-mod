@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # GK/MF · forest
-[[edit]]
-id = "VR.Character.Chitoh@GO2"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#F6F5B7", face = "#F8C89A", iris = "#BA87C9", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#F6F5B7", face = "#F8C89A", iris = "#BA87C9", zones = { hair = "c05023010_hair.png" } }
 stats = { kick = 174, control = 223, technique = 215, pressure = 274, physical = 203, intelligence = 273, agility = 257, stamina = 184 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Rejection" = 13,
-  "VR.Technique.Jumping_Whack" = 24,
-  "VR.Technique.Shadow_Catch" = 43,
-  "VR.Technique.Gravity_Point" = 61,
-}
 spirit = { "VR.Keshin.Loverette" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Rejection" = 13
+"VR.Technique.Jumping_Whack" = 24
+"VR.Technique.Shadow_Catch" = 43
+"VR.Technique.Gravity_Point" = 61
+
+[passive]
 name = {
   en = "Absolute Rejection",
   es = "Rechazo absoluto",

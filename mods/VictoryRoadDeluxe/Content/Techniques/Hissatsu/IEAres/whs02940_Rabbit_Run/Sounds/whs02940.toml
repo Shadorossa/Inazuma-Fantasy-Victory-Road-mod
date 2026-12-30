@@ -7,4 +7,7 @@ kind = "sfx"
 id = "ev60_82940_me"
 from = "ev60_02950_me"
 bank = "waza_stream"
-segments = [[0, 128], { cue = "ev60_02940_me", frames = [0, 408], bank = "waza_stream" }]
+mix = [
+  { to = 129 },
+  { cue = "ev60_02940_me", bank = "waza_stream", at = 129, to = 409 },
+]

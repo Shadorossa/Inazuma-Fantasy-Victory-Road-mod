@@ -165,7 +165,7 @@ local function rewrite()
     info(string.format("match %s (difficulty %d), rule %s: not won %d-%d, the game's EXP (wins only)", name, difficulty, rule.key, f, a))
     return
   end
-  local rank = Exp.rank_of(won, f, a)
+  local rank = Exp.rank_of(won, f, a, VRFW.match.unranked.on())
   local rank_rate = Exp.rank_rate(rule, rank)
   local rival = team_level(members(party, 1 - user))
   if not rival then
@@ -223,7 +223,25 @@ local function rate_passives()
   if not ok or rated == nil then warn("the match EXP rates are not applied (" .. tostring(ok and why or rated) .. ")") end
 end
 
+-- a watched match (VRFW.match.watched) teaches the player's team nothing: every entry and the total are 0
+local function clear_exp()
+  local block = global("MatchExpResultBlock")
+  if not block then
+    warn("watched match: the result is not readable: the game's match EXP")
+    return
+  end
+  for i = 0, ENTRY_COUNT - 1 do
+    Memory.write("u32", block + ENTRIES + i * ENTRY_SIZE + ENTRY_EXP, 0)
+  end
+  Memory.write("u32", block + TOTAL_EXP, 0)
+  info("watched match: no EXP")
+end
+
 VRFW.on("hook:" .. HOOK .. ":post", function(ev)
+  if VRFW.match.watched.on() then
+    clear_exp()
+    return nil
+  end
   local ok, e = pcall(rewrite)
   if not ok then warn("rewrite failed (" .. tostring(e) .. "): the game's EXP") end
   rate_passives()

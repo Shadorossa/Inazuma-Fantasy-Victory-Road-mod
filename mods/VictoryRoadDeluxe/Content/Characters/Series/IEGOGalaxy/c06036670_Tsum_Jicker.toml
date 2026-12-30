@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tsum_Jicker"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#B7DCE5", face = "#B7DCE5", iris = "#000000", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#B7DCE5", face = "#B7DCE5", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 205, control = 207, technique = 190, pressure = 243, physical = 182, intelligence = 300, agility = 212, stamina = 159 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 20,
-  "VR.Technique.Double_Cyclone" = 30,
-  "VR.Technique.Ribbon_Shower" = 33,
-  "VR.Technique.Ozone_Flayer" = 53,
-}
 totem = { "VR.Totem.Gyrius" = 43 }
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 20
+"VR.Technique.Double_Cyclone" = 30
+"VR.Technique.Ribbon_Shower" = 33
+"VR.Technique.Ozone_Flayer" = 53
+
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

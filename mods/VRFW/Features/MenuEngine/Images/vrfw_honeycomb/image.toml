@@ -1,0 +1,17 @@
+type = "VRFW.Image"
+# The cells of VRFW.honeycomb (docs/framework/honeycomb.md), drawn at twice the size they have on a 1080p screen: a cell,
+# the one in use, one the player does not have, a free place, the frame of the focused one, the padlock and the sign of
+# «none».
+atlas = "#/menu/220_img/vrfw_honeycomb/vrfw_honeycomb.g4tx"
+
+[[VRFW.ImageTexture]]
+png = "cells.png"
+sprites = [
+  { id = "vrfw_honeycomb_cell", x = 4, y = 4, size = [330, 298] },
+  { id = "vrfw_honeycomb_cell_worn", x = 342, y = 4, size = [330, 298] },
+  { id = "vrfw_honeycomb_cell_missing", x = 680, y = 4, size = [330, 298] },
+  { id = "vrfw_honeycomb_cell_empty", x = 4, y = 310, size = [330, 298] },
+  { id = "vrfw_honeycomb_focus", x = 342, y = 310, size = [330, 298] },
+  { id = "vrfw_honeycomb_none", x = 684, y = 310, size = [100, 100] },
+  { id = "vrfw_honeycomb_lock", x = 800, y = 310, size = [64, 76] },
+]

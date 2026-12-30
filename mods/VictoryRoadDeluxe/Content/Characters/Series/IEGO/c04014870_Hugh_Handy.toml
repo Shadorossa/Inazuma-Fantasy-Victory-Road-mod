@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hugh_Handy"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#79C3BD", face = "#FFC988", iris = "", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#78361F", face = "#FFC988" }
 stats = { kick = 203, control = 248, technique = 216, pressure = 194, physical = 161, intelligence = 178, agility = 188, stamina = 138 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bewildered" = 25,
-  "VR.Technique.Spin_Meister" = 38,
-  "VR.Technique.Big_Ball_Trick" = 46,
-  "VR.Technique.Supermassive_Shot" = 59,
-}
+[techniques]
+"VR.Technique.Bewildered" = 25
+"VR.Technique.Spin_Meister" = 38
+"VR.Technique.Big_Ball_Trick" = 46
+"VR.Technique.Supermassive_Shot" = 59
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

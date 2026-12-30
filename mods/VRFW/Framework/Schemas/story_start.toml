@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Framework.StoryStart type, schema 1 (content\story_start\**\*.toml; docs/internal/shared-helpers.md): [[VRFW.StoryStart]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Framework.StoryStart"
 version = 1
 label = {
@@ -31,4 +30,4 @@ story_roster = { type = "records", fields = { card = { type = "int" }, arg3 = { 
 scouts = { type = "records", fields = { card = { type = "int" }, character = { type = "int" }, join_flag = { type = "int" }, team_set = { type = "int" } } }
 normal_copies = { type = "ints" }
 characters = { type = "records", fields = { character = { type = "int" }, cards = { type = "ints" } } }
-trophies = { type = "records", fields = { trophy = { type = "int" }, tier = { type = "int" } } }
+trophies = { type = "records", fields = { trophy = { type = "any" }, tier = { type = "int" } }, doc = "the achievement tiers the start marks as earned: the achievement by name (`VR.Achievement.<Name>`) or by its id" }

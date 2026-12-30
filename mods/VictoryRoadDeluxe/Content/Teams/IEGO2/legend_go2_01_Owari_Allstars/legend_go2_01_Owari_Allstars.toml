@@ -1,18 +1,31 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "owari_allstars"
 music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Paddy_Ridge"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Paddy_Ridge", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", image_name = "ev_bb_s10g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Paddy_Ridge",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["VR.Team.Owari_Allstars"]
-description = 0
 formation = 0x0A75FAB9
-kit = "legend_go2_01_kit"
+kit = "VR.Kit.Cloister_Divinity_Away"
 emblem = "VR.Crest.Owari_Allstars"
-tactics = ["VR.Technique.Against_All_Odds", "VR.Technique.Flame_Fortress", "VR.Technique.Virtuoso_Vulcano"]
-skills = []
+tactics = [
+  "VR.Technique.Against_All_Odds",
+  "VR.Technique.Flame_Fortress",
+  "VR.Technique.Virtuoso_Vulcano",
+]
 stadium = "VR.Stadium.Paddy_Ridge"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
 captain = "VR.Character.Tasuke"

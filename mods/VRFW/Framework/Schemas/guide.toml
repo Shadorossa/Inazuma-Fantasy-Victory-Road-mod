@@ -16,7 +16,14 @@ doc = {
 }
 
 [add.entry.Guide]
-doc = "one stop of the guide: shown once, the first time its menu (or its moment) comes up"
+label = {
+  en = "Guide",
+  es = "Paso de la guía",
+}
+doc = {
+  en = "one stop of the guide: shown once, the first time its menu (or its moment) comes up",
+  es = "una explicación que sale una sola vez, la primera vez que aparece su menú o su momento",
+}
 menu = { type = "string", required = true, doc = "the menu it explains, by its script name (title_menu_2, shop_menu_buy…)" }
 on = { type = "string", default = "", doc = "the moment of that menu it waits for (the name its script gives VRFW.guide.moment); empty = the menu is on screen" }
 visit = { type = "int", min = 1, default = 1, doc = "the earliest visit to the menu it shows at (2 = not the first time the menu opens)" }
@@ -32,8 +39,15 @@ required = true
 doc = "key <mod>.<name> (a-z 0-9 _); the game remembers the stops seen by it: never rename a published one"
 
 [add.entry.Tour]
+label = {
+  en = "Tour",
+  es = "Inicio de la guía",
+}
 entry_table = "tour"
-doc = "the question that starts the guide and who hosts it; with several, the one of the last mod in the load order is used"
+doc = {
+  en = "the question that starts the guide and who hosts it; with several, the one of the last mod in the load order is used",
+  es = "la pregunta que empieza la guía y quién la presenta",
+}
 host = { type = "string", required = true, doc = "who speaks: the key <mod>.<name> of a [[host]]" }
 menu = { type = "string", required = true, doc = "the menu that asks the question, by its script name" }
 skip = { type = "string", default = "", doc = "a Lua function of that menu: when it answers true the player already knows the mods, so the question is never asked" }
@@ -50,8 +64,15 @@ required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
 
 [add.entry.Host]
+label = {
+  en = "Host",
+  es = "Presentador",
+}
 entry_table = "host"
-doc = "who speaks: the name on the plate and the pictures"
+doc = {
+  en = "who speaks: the name on the plate and the pictures",
+  es = "quién habla: su nombre y sus imágenes",
+}
 name = { type = "text", required = true, doc = "the name on the plate" }
 poses = { type = "table", required = true, doc = "pose name -> its picture: { calm = \"#/menu/….g4tx\", … }, one atlas each, its sprite named as the file (a [[VRFW.ImageSet]] folder)" }
 size = { type = "ints", required = true, max_items = 2, doc = "[width, height] of every pose's picture in px, drawn at its own size" }

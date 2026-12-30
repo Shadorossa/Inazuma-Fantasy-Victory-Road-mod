@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Alexis_Watchorn"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#E6C43E", face = "#F8C89A", iris = "#2A8073", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#E6C43E", face = "#F8C89A", iris = "#2A8073" }
 stats = { kick = 230, control = 254, technique = 216, pressure = 170, physical = 169, intelligence = 190, agility = 203, stamina = 135 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Tsunami_Boost" = 19,
-  "VR.Technique.Bubble_Gum" = { level = 28, grade = 1 },
-  "VR.Technique.Rainbow_Arc" = 34,
-  "VR.Technique.Whale_Guard" = 58,
-}
+[techniques]
+"VR.Technique.Tsunami_Boost" = 19
+"VR.Technique.Bubble_Gum" = { level = 28, grade = 1 }
+"VR.Technique.Rainbow_Arc" = 34
+"VR.Technique.Whale_Guard" = 58
 
-[edit.passive]
-name = {
-  en = "Tailwind",
-  es = "Viento a favor",
-  fr = "Vent arrière",
-  de = "Rückenwind",
-  it = "Vento in poppa",
-  pt = "Vento a favor",
-  ja = "追い風",
-  zh_hans = "顺风",
-  zh_hant = "順風",
-}
+[passive]
+name = "Tailwind_2"
 effects = { technique_power = "+10%", if = { technique = { element = "wind" } } }

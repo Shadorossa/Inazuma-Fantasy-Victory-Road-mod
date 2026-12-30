@@ -5,38 +5,20 @@ type = "VRFW.Character"
 # (c11010010, 0xC19FE60C) is the album's Destin Billows.
 
 # MF/FW · forest
-[[edit]]
-id = "VR.Character.Destin_Billows@Victory_Road_2"
 hidden = "album"
 tags = ["captain", "striker"]
-
-[edit.model]
-colours = { hair = "#52FBDE", face = "#FECBB8", iris = "#4A6C9C", skin = "#FECBB8" }
-
-[edit.param]
+colours = { hair = "#52FBDE", face = "#FECBB8", iris = "#4A6C9C", zones = { face = "c11010012_face.png", hair = "c11010012_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 289, control = 247, technique = 297, pressure = 194, physical = 193, intelligence = 248, agility = 165, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fugue_Wave" = 1,
-  "VR.Technique.Black_Ash" = 1,
-  "VR.Technique.Killer_Slide" = 1,
-  "VR.Technique.Look_A_Rice_Ball" = 11,
-}
+[techniques]
+"VR.Technique.Fugue_Wave" = 1
+"VR.Technique.Black_Ash" = 1
+"VR.Technique.Killer_Slide" = 1
+"VR.Technique.Look_A_Rice_Ball" = 11
 
 # Destin Billows: The secret weapon (owner 2026-12-05): a substitute who comes on in the 2nd half (a half-time change
 # included) gets all parameters +10 %; starters and 1st-half substitutes get nothing.
-[edit.passive]
-name = {
-  en = "The secret weapon",
-  es = "El arma secreta",
-  fr = "L'arme secrète",
-  de = "Die Geheimwaffe",
-  it = "L'arma segreta",
-  pt = "A arma secreta",
-  ja = "秘密兵器",
-  zh_hans = "秘密武器",
-  zh_hant = "秘密武器",
-}
+[passive]
+name = "The_Secret_Weapon"
 effects = { all_stats = "+10%", if = { entered = 2 } }

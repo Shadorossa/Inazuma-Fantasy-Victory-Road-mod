@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rolanda_Tempest"
 tags = ["mystic"]
-
-[edit.model]
-colours = { hair = "#D89E30", face = "#F0CFB0", iris = "#A071A5", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#D89E30", face = "#F0CFB0", iris = "#A071A5", zones = { hair = "c04015010_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 209, control = 240, technique = 240, pressure = 189, physical = 200, intelligence = 204, agility = 170, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Seal_Matrix" = 27,
-  "VR.Technique.Blast_Mine" = 34,
-  "VR.Technique.Plasma_Ball" = 39,
-  "VR.Technique.Flurry_Dash" = 48,
-}
+[techniques]
+"VR.Technique.Seal_Matrix" = 27
+"VR.Technique.Blast_Mine" = 34
+"VR.Technique.Plasma_Ball" = 39
+"VR.Technique.Flurry_Dash" = 48
 
-[edit.passive]
-name = {
-  en = "Evil Eye",
-  es = "Mal de ojo",
-  fr = "Mauvais œil",
-  de = "Böser Blick",
-  it = "Malocchio",
-  pt = "Mau-olhado",
-  ja = "邪視",
-  zh_hans = "邪眼",
-  zh_hant = "邪眼",
-}
+[passive]
+name = "Evil_Eye"
 effects = { shot_block_power = "-3%", per = "mystic", to = "rival" }

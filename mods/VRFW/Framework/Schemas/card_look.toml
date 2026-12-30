@@ -2,7 +2,6 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Card.Look type, schema 1 (content\card_looks\**\*.toml; docs/framework/card-look.md): [[VRFW.CardLook]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
 
 [[add]]
-# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Card.Look"
 version = 1
 
@@ -13,8 +12,8 @@ label = { type = "string", doc = "optional: menu_text row id naming the switch i
 on = { type = "strings", doc = "surfaces" }
 cards = { type = "cards", doc = "only these cards; with `rarity` both must hold" }
 not_cards = { type = "cards", doc = "never these cards" }
-rarity = { type = "ints", doc = "card rarity range, inclusive (save record +0x10; not re-checked on v7.2.1; an unowned card: chara_param col 41). Omit = any card" }
-switch_bit = { type = "int", doc = "the player's switch: a bit of the record's attribute word (+0x20; not re-checked on v7.2.1); set = off for him. Omit = no switch" }
+rarity = { type = "ints", doc = "card rarity range, inclusive (save record +0x10; not re-checked on v7.3.1; an unowned card: chara_param col 41). Omit = any card" }
+switch_bit = { type = "int", doc = "the player's switch: a bit of the record's attribute word (+0x20; not re-checked on v7.3.1); set = off for him. Omit = no switch" }
 switch_default = { type = "string", doc = "with switch_bit: on (default, bit set = off) or off (a player starts off, bit set = on; a card with no record stays off)" }
 priority = { type = "int", doc = "several rules: the highest that gives the card a look wins (then load order)" }
 rarity_also = { type = "ints", doc = "more rarities" }

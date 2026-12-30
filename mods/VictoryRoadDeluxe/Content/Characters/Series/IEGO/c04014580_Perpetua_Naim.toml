@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Perpetua_Naim"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#674F73", face = "#F8C89A", iris = "#641E15", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#674F73", face = "#F8C89A", iris = "#641E15" }
 growth_pattern = "specialist"
 stats = { kick = 182, control = 258, technique = 247, pressure = 181, physical = 181, intelligence = 204, agility = 166, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 5,
-  "VR.Technique.Grand_Slam" = 24,
-  "VR.Technique.Hoopsie_Daisy" = 24,
-  "VR.Technique.Jackknife" = 56,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 5
+"VR.Technique.Grand_Slam" = 24
+"VR.Technique.Hoopsie_Daisy" = 24
+"VR.Technique.Jackknife" = 56
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Odo_Toilette"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#817384", face = "#C89150", iris = "#5D5C2E", skin = "#C89150" }
-
-[edit.param]
+colours = { hair = "#817384", face = "#C89150", iris = "#5D5C2E", zones = { hair = "c01007590_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 143, control = 221, technique = 209, pressure = 201, physical = 251, intelligence = 209, agility = 244, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pressure_Punch" = 13,
-  "VR.Technique.Mistral" = 14,
-  "VR.Technique.Counter_Strike" = 32,
-  "VR.Technique.Blazing_Knuckle" = 43,
-}
+[techniques]
+"VR.Technique.Pressure_Punch" = 13
+"VR.Technique.Mistral" = 14
+"VR.Technique.Counter_Strike" = 32
+"VR.Technique.Blazing_Knuckle" = 43
 
-[edit.passive]
+[passive]
 name = {
   en = "Secure Barrier",
   es = "Barrera segura",

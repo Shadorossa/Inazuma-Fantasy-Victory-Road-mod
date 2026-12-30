@@ -148,7 +148,7 @@ function MenuInput.Decide(menu_crc, layer, row)
 end
 
 -- CMND_VRFW_MENU_OBJECT_STATE(menu crc32) -> "state S build_only B open_held H open_phase P load_group G opening <layers>
--- layers <instances>", or "gone" when no menu of that name is open: where the menu's update (0x532920) stands, what holds
+-- layers <instances>", or "gone" when no menu of that name is open: where the menu's update (0x532F20) stands, what holds
 -- its open (State 2) back and which layer instances hold its close (State 4) (docs/framework/diagnostics.md «Match load trail»)
 function MenuInput.ObjectState(crc)
   crc = tonumber(crc)
@@ -167,6 +167,104 @@ function MenuInput.ObjectState(crc)
     tostring(rd("u8", menu + L.state)), tostring(rd("u8", menu + L.build_only)), tostring(rd("u8", menu + L.open_held)),
     tostring(rd("i32", menu + L.open_phase)), rd("u32", menu + L.load_group) or 0, opening_layers(menu, L),
     close_holders(menu, L))
+end
+
+-- The records CMND_VRFW_MENU_POINTER_STATE reads besides LAYOUT_NAMES.
+local POINTER_NAMES = {
+  top_priority = "MenuController.InputPriority", pointer_layer = "MenuController.PointerLayer",
+  mouse = "MenuObject.MouseInput", keys = "MenuObject.KeyInput", input_on = "MenuObject.InputOn",
+  settling = "MenuObject.Settling", priority = "MenuObject.InputPriority", focus_layers = "MenuObject.FocusLayers",
+  focus_count = "MenuObject.FocusCount", resources = "MenuObject.Resources", script = "MenuObject.Script",
+  focus = "MenuFocusLayer", focus_name = "MenuFocusLayer.Name", focus_on = "MenuFocusLayer.On",
+  focus_set = "MenuFocusLayer.Set",
+  group_rows = "MenuResources.GroupRows", group = "MenuScript.Group", first_row = "MenuLayerGroup.FirstRow",
+  row_count = "MenuLayerGroup.RowCount", row = "MenuLayerGroupRow", row_name = "MenuLayerGroupRow.Name",
+  row_wait = "MenuLayerGroupRow.MouseWait",
+  close_queued = "MenuLayer.CloseQueued", select = "MenuLayer.SelectAnimation", select_queued = "MenuLayer.SelectQueued",
+  touch_box = "MenuLayer.TouchBox", touch_count = "MenuLayer.TouchCount", touch_on = "MenuLayer.TouchOn",
+  list_layer = "MenuLayer.ListLayer", hover_focus = "MenuLayer.HoverFocus", hide_mask = "MenuLayer.HideMask",
+}
+local POINTER_LAYOUT = nil
+local OPEN = 1   -- MenuLayer.Animation of an open layer that plays neither its opening nor its closing
+
+-- the names of the layers of `menu` whose animation the game waits for before it takes the mouse: the open layer
+-- group's rows with MouseWait (`waits`) and the focus layers that are on (`focus`)
+local function mouse_layers(menu, P)
+  local waits, focus = {}, {}
+  local rows = rd("ptr", (rd("ptr", menu + P.resources) or 0) + P.group_rows) or 0
+  local group = rd("ptr", (rd("ptr", menu + P.script) or 0) + P.group) or 0
+  if rows ~= 0 and group ~= 0 then
+    local first = rd("u16", group + P.first_row) or 0
+    for i = first, first + (rd("u16", group + P.row_count) or 0) - 1 do
+      local row = rows + i * P.row
+      if (rd("u8", row + P.row_wait) or 0) ~= 0 then
+        waits[rd("u32", row + P.row_name) or 0] = true
+      end
+    end
+  end
+  local list = rd("ptr", menu + P.focus_layers) or 0
+  if list ~= 0 then
+    for i = 0, (rd("u16", menu + P.focus_count) or 0) - 1 do
+      local entry = list + i * P.focus
+      if (rd("u8", entry + P.focus_on) or 0) ~= 0 and (rd("u8", entry + P.focus_set) or 0) ~= 0 then
+        focus[rd("u32", entry + P.focus_name) or 0] = true
+      end
+    end
+  end
+  return waits, focus
+end
+
+-- CMND_VRFW_MENU_POINTER_STATE(menu crc32) -> one line, or "gone": the menu's input gate (0x533CC0), the layer
+-- instances that keep the mouse off ("group" / "focus <name>:<instance> anim A/Q/C hide M"), the layer that took the pointer last
+-- in any menu, and this menu's layers with a touch box under it (docs/framework/diagnostics.md «Menu pointer state»).
+function MenuInput.PointerState(crc)
+  crc = tonumber(crc)
+  if crc == nil then
+    return "no menu named"
+  end
+  local okf, menu = pcall(VRFW.call, "MenuFind", crc % 0x100000000)
+  if not okf or type(menu) ~= "number" or menu == 0 then
+    return "gone"
+  end
+  local okc, ctrl = pcall(VRFW.game.menu_controller)
+  if not okc or type(ctrl) ~= "number" or ctrl == 0 then
+    return "no menu controller"
+  end
+  local L, missing = layout(), nil
+  if POINTER_LAYOUT == nil then
+    POINTER_LAYOUT, missing = VRFW.game.fields(POINTER_NAMES)
+  end
+  local P = POINTER_LAYOUT
+  if L == nil or P == nil then
+    return "no layout in the game profile: " .. tostring(missing)
+  end
+  local waits, focus = mouse_layers(menu, P)
+  local holds, under = {}, {}
+  local ok = each_layer(menu, L, function(record)
+    local name, instance = rd("u32", record + L.layer_name) or 0, rd("u32", record + L.layer_instance) or 0
+    local anim, queued = rd("i8", record + L.layer_animation) or -1, rd("u8", record + L.layer_queued) or 0
+    if anim ~= -1 or queued ~= 0 then
+      local close = rd("u8", record + P.close_queued) or 0
+      local by_group = waits[name] and instance == 0 and anim ~= OPEN
+      local by_focus = focus[name] and (anim ~= OPEN or queued ~= 0 or close ~= 0)
+      if by_group or by_focus then
+        holds[#holds + 1] = string.format("%s %08X:%d anim %d/%d/%d hide %X", by_group and "group" or "focus", name, instance,
+          anim, queued, close, rd("u32", record + P.hide_mask) or 0)
+      end
+    end
+    if (rd("u32", record + P.touch_count) or 0) > 0 and (rd("i32", record + P.touch_box) or -1) ~= -1 then
+      under[#under + 1] = string.format("%08X:%d box %d on %d select %d/%d list %08X hover %d", name, instance,
+        rd("i32", record + P.touch_box) or -1, rd("u8", record + P.touch_on) or 0, rd("i8", record + P.select) or 0,
+        rd("u8", record + P.select_queued) or 0, rd("u32", record + P.list_layer) or 0,
+        rd("u8", record + P.hover_focus) or 0)
+    end
+  end)
+  if not ok then return "unread" end
+  return string.format("mouse %s keys %s input %s settling %s priority %s of %s; mouse held by: %s; pointer last on %08X; "
+    .. "under the pointer here: %s", tostring(rd("u8", menu + P.mouse)), tostring(rd("u8", menu + P.keys)),
+    tostring(rd("u8", menu + P.input_on)), tostring(rd("u8", menu + P.settling)), tostring(rd("u16", menu + P.priority)),
+    tostring(rd("u16", ctrl + P.top_priority)), #holds > 0 and table.concat(holds, ", ") or "none",
+    rd("u32", ctrl + P.pointer_layer) or 0, #under > 0 and table.concat(under, ", ") or "none")
 end
 
 -- The records CMND_VRFW_MENU_LOAD_STATE reads besides LAYOUT_NAMES.
@@ -263,7 +361,7 @@ local function part_text(resource, R, queue)
   return is_ready(resource, R) and "ok" or resource_text(resource, R, queue)
 end
 
--- the unfinished textures of `model` (0x512A30: loading, or no end noted and not ready), the failed ones and the empty
+-- the unfinished textures of `model` (0x513030: loading, or no end noted and not ready), the failed ones and the empty
 -- slots (a texture the game let go of), then how many of them draw nothing
 local function texture_text(model, R, queue)
   local list, count = rd("ptr", model + R.textures) or 0, rd("u8", model + R.texture_count) or 0
@@ -303,7 +401,7 @@ local function component_list(component, R, seen)
   return seen[list][1], seen[list][2]
 end
 
--- what keeps one layer instance's setup (0x5552C0) back
+-- what keeps one layer instance's setup (0x555900) back
 local function layer_wait(object, R, queue, seen)
   if object == 0 then return "no object yet" end
   local component, guard = rd("ptr", object + R.components) or 0, 0
@@ -357,7 +455,7 @@ function MenuInput.LoadState(crc)
       queue[texture] = true
     end
   end)
-  -- the menu's load group (0x58B510)
+  -- the menu's load group (0x58BB50)
   local group, total, loading = rd("u32", menu + L.load_group), 0, {}
   local pairs_list = global_value("ptr", "Menu.ResourcePairs")
   each_entry(pairs_list, R.pair, L, R, function(entry)

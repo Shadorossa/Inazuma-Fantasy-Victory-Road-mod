@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jun_Ho_Bae"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#D0CFB0", face = "#F6E5CB", iris = "#A40000", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#D0CFB0", face = "#F6E5CB", iris = "#A40000" }
 growth_pattern = "specialist"
 stats = { kick = 167, control = 197, technique = 176, pressure = 208, physical = 266, intelligence = 248, agility = 236, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 1,
-  "VR.Technique.Killer_Slide" = 15,
-  "VR.Technique.Mystifying_Mist" = 30,
-  "VR.Technique.Pyrokinetic" = 41,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 1
+"VR.Technique.Killer_Slide" = 15
+"VR.Technique.Mystifying_Mist" = 30
+"VR.Technique.Pyrokinetic" = 41
 
-[edit.passive]
-name = {
-  en = "Iron Leg",
-  es = "Pierna dura",
-  fr = "Jambe dure",
-  de = "Harter Fuß",
-  it = "Gamba dura",
-  pt = "Perna dura",
-  ja = "鋼の脚",
-  zh_hans = "铁腿",
-  zh_hant = "鐵腿",
-}
+[passive]
+name = "Iron_Leg"
 effects = { kick = "+2%", to = "team" }

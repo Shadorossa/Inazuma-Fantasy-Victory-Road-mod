@@ -1,9 +1,8 @@
 type = "VRFW.Team"
 
 # Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) The Mountains (IE, «Sonny Raimon's route» #7; report status: missing).
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.Team_Ogre_2"
-kit = "team_garcildo_kit"  # Team Garcildo Kit: the closest Victory Road kit to the original Symmetry Wear (away) (research/build/taisen_route_kits.tsv).
+kit = "VR.Kit.Team_Zoolan"  # Team Garcildo Kit: the closest Victory Road kit to the original Symmetry Wear (away) (research/build/taisen_route_kits.tsv).
 level = 55
 name = {
   all = "The Mountains",
@@ -15,6 +14,7 @@ short = {
   es = "Montañeros",
   ja = "ザ・マウンテンズ",
 }
+emblem = { series = ["VR.Series.IE", "VR.Series.IE3"] }  # emblem.png: remastered crest of the wiki's The Mountains emblem.png
 captain = "VR.Character.Tom_Walters"
 members = [
   { card = "VR.Character.Talal_Hamad", techniques = { "VR.Technique.Storm_Rider" = 1, "VR.Technique.Tornado_Catch" = 1, "VR.Technique.Whirlwind" = 1, "VR.Technique.Power_Charge" = 1 } },

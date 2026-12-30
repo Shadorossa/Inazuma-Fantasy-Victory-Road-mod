@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Rob_O_Meca"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#F8EEE6", face = "#C9956B", iris = "#54817A", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#F8EEE6", face = "#C9956B", iris = "#54817A", zones = { hair = "c04012120_hair.png" } }
 stats = { kick = 170, control = 204, technique = 231, pressure = 166, physical = 284, intelligence = 173, agility = 247, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Whip_Crack" = 12,
-  "VR.Technique.Nitro_Slap" = 12,
-  "VR.Technique.Gigant_Wall" = 31,
-  "VR.Technique.Claw_De_Force" = 38,
-}
+[techniques]
+"VR.Technique.Whip_Crack" = 12
+"VR.Technique.Nitro_Slap" = 12
+"VR.Technique.Gigant_Wall" = 31
+"VR.Technique.Claw_De_Force" = 38
 
-[edit.passive]
-name = {
-  en = "Wind Reflexes",
-  es = "Reflejos de Viento",
-  fr = "Réflexes du Vent",
-  de = "Wind-Reflexe",
-  it = "Riflessi del Vento",
-  pt = "Reflexos do Vento",
-  ja = "風の反射神経",
-  zh_hans = "风之反射",
-  zh_hant = "風之反射",
-}
+[passive]
+name = "Wind_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

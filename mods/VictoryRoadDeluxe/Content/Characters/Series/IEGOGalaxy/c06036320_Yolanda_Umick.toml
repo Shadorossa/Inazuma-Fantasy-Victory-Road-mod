@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Yolanda_Umick"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#68E2D5", face = "#B7DCE5", iris = "#44878F", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#68E2D5", face = "#B7DCE5", iris = "#5BDCE0" }
 growth_pattern = "specialist"
 stats = { kick = 263, control = 166, technique = 126, pressure = 250, physical = 273, intelligence = 220, agility = 193, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Log_Roll" = 1,
-  "VR.Technique.Killer_Whale" = 12,
-  "VR.Technique.The_Typhoon" = 24,
-  "VR.Technique.Stealth_Step" = 63,
-}
+[techniques]
+"VR.Technique.Log_Roll" = 1
+"VR.Technique.Killer_Whale" = 12
+"VR.Technique.The_Typhoon" = 24
+"VR.Technique.Stealth_Step" = 63
 
-[edit.passive]
-name = {
-  en = "Striker's Shadow",
-  es = "Sombra del delantero",
-  fr = "Ombre de l'attaquant",
-  de = "Schatten des Stürmers",
-  it = "Ombra dell'attaccante",
-  pt = "Sombra do atacante",
-  ja = "ストライカーの影",
-  zh_hans = "前锋之影",
-  zh_hant = "前鋒之影",
-}
+[passive]
+name = "Strikers_Shadow"
 effects = { move_speed = "-3%", to = { who = "rival", metres = 3 } }

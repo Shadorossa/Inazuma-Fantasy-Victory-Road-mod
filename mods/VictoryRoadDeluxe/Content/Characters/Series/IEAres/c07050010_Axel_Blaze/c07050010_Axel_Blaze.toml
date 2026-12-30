@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Axel_Blaze@Ares"
 tags = ["striker", "captain"]
-
-[edit.model]
-colours = { hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B", skin = "#E5A671" }
-
-[edit.param]
+colours = { hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B" }
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, stamina = 153 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Fire_Tornado" = { level = 13, grade = 1 },
-  "VR.Technique.Scorching_Tackle" = 20,
-  "VR.Technique.Inazuma_Drop" = 30,
-  "VR.Technique.Inazuma_1" = 38,
-}
 spirit = { "VR.Keshin.Surtr" = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Fire_Tornado" = { level = 13, grade = 1 }
+"VR.Technique.Scorching_Tackle" = 20
+"VR.Technique.Inazuma_Drop" = 30
+"VR.Technique.Inazuma_1" = 38
+
+[passive]
 name = {
   en = "Fire Fist",
   es = "Puño de fuego",
@@ -33,6 +25,6 @@ name = {
 }
 effects = { shot_power = "+4%", to = "kirkwood" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Ace_Striker_Pose"

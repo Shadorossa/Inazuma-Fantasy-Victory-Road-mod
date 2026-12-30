@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Donald_Hooan"
 tags = ["trickster", "beast"]
-
-[edit.model]
-colours = { hair = "#4F8AA2", face = "#F7E5CB", iris = "#9E8E5D", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#4F8AA2", face = "#F7E5CB", iris = "#9E8E5D", zones = { hair = "c04010340_hair.png" } }
 stats = { kick = 166, control = 203, technique = 193, pressure = 212, physical = 227, intelligence = 239, agility = 178, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 7,
-  "VR.Technique.Grand_Slam" = 21,
-  "VR.Technique.Air_Ride" = 23,
-  "VR.Technique.Runaway_Train" = 32,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 7
+"VR.Technique.Grand_Slam" = 21
+"VR.Technique.Air_Ride" = 23
+"VR.Technique.Runaway_Train" = 32
 
-[edit.passive]
-name = {
-  en = "Sleight of Hand",
-  es = "Truco de manos",
-  fr = "Tour de passe-passe",
-  de = "Taschenspielertrick",
-  it = "Gioco di prestigio",
-  pt = "Truque de mãos",
-  ja = "手品",
-  zh_hans = "手上把戏",
-  zh_hant = "手上把戲",
-}
+[passive]
+name = "Sleight_Of_Hand"
 effects = { tension_cost = "+4%", if = { ball = "trickster" }, to = "rival" }
 caps = ["own_total"]

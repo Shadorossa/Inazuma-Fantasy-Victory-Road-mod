@@ -237,9 +237,9 @@ function VRFW.move_badges.sync_own_slot(slot, inst)
     VRFW.move_badges.over_row(slot, inst, claim)
   end
   -- An instance not open yet reads as not shown whatever the script set (the engine hides a closed instance by its own
-  -- bit, nie.exe 0x557BF0), so that answer cannot skip the send: at its setup, before the screen's layer group opens it,
+  -- bit, nie.exe 0x558230), so that answer cannot skip the send: at its setup, before the screen's layer group opens it,
   -- an unclaimed slot was left unhidden and then showed its sprite-less quad as a white box (owner run 2026-12-04, team
-  -- dock: the player plate's move rows). The script's hide stays through the open (nie.exe 0x557D00 clears only its own bit).
+  -- dock: the player plate's move rows). The script's hide stays through the open (nie.exe 0x558340 clears only its own bit).
   if not layers.open(slot, inst) or layers.shown(slot, inst) ~= wanted then
     funcLuaMenuCommand(VRFW.move_badges.LAYER_VIS, slot, inst, wanted)
   end
@@ -733,17 +733,21 @@ local function follow_row_events()
   end, {create = true})
   -- A list row fill that ends without the badge pass (the retail move list returns before it for a row with no move)
   -- releases the row's slots: the row instance (list rows are a ring) kept the badges of the move it held before.
-  VRFW.host.wrap_once("UpdateListItem", "VRFW.move_badges", function(game_fill, layer, inst, ...)
-    local rows = VRFW.move_badges.slot_lists()[layer] ~= nil and type(inst) == "number"
-    if rows then
-      VRFW.move_badges.put(VRFW.move_badges.passed, layer, inst, nil)
+  -- A handler of the menu's host, so a fill the row memo halts (Skills/Patches/ability_list_menu/125_row_memo.lua) skips
+  -- it: over the host's dispatcher it took a halted fill for a row with no move and hid the badges until the next draw.
+  VRFW.host.wrap("UpdateListItem", function(game_fill)
+    return function(layer, inst, ...)
+      local rows = VRFW.move_badges.slot_lists()[layer] ~= nil and type(inst) == "number"
+      if rows then
+        VRFW.move_badges.put(VRFW.move_badges.passed, layer, inst, nil)
+      end
+      local r = table.pack(game_fill(layer, inst, ...))
+      if rows and VRFW.move_badges.get(VRFW.move_badges.passed, layer, inst) == nil then
+        pcall(VRFW.move_badges.row, layer, inst, 0, nil)
+      end
+      return table.unpack(r, 1, r.n)
     end
-    local r = table.pack(game_fill(layer, inst, ...))
-    if rows and VRFW.move_badges.get(VRFW.move_badges.passed, layer, inst) == nil then
-      pcall(VRFW.move_badges.row, layer, inst, 0, nil)
-    end
-    return table.unpack(r, 1, r.n)
-  end)
+  end, { id = "VRFW.move_badges.list_fill", stem = VRFW.host.script() })
 end
 if type(VRFW.host) == "table" and type(VRFW.paint) == "table" then
   follow_row_events()

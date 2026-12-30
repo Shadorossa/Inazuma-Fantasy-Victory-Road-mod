@@ -21,20 +21,15 @@ set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/v
 
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
-add_layer = { name = "vrfw_go_ahead_bar", object = "vrfw_go_ahead_bar", count = 1, after = "soccer08_17_go_ahead_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_command_action_menu"
-add_layer = { name = "vrfw_go_ahead_bar_fill", object = "vrfw_go_ahead_bar_fill", count = 1, after = "vrfw_go_ahead_bar", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
-
-# Both hang on the guide's locator _atc_gauge01 (the joint retail hangs the guide's recast gauge on: a point, scale 1).
-# Never on the plate quad _btn_action_base01: a quad's joint carries the quad's size as its scale (232 x 52), and a piece
-# hung there is drawn that many times larger, off the screen (owner run 2026-12-05: no bar). The patch turns the trace
-# on at their setup.
-[[VRFW.MenuPatch]]
-menu = "soccer_command_action_menu"
-layer = "soccer08_17_go_ahead_guide"
-attach = [
-    { layer = "vrfw_go_ahead_bar", joint = "_atc_gauge01" },
-    { layer = "vrfw_go_ahead_bar_fill", joint = "_atc_gauge01" },
+changes = [
+  { add_layer = { name = "vrfw_go_ahead_bar", object = "vrfw_go_ahead_bar", count = 1, after = "soccer08_17_go_ahead_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+  { add_layer = { name = "vrfw_go_ahead_bar_fill", object = "vrfw_go_ahead_bar_fill", count = 1, after = "vrfw_go_ahead_bar", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+  # Both hang on the guide's locator _atc_gauge01 (the joint retail hangs the guide's recast gauge on: a point, scale 1).
+  # Never on the plate quad _btn_action_base01: a quad's joint carries the quad's size as its scale (232 x 52), and a piece
+  # hung there is drawn that many times larger, off the screen (owner run 2026-12-05: no bar). The patch turns the trace
+  # on at their setup.
+  { layer = "soccer08_17_go_ahead_guide", attach = [
+      { layer = "vrfw_go_ahead_bar", joint = "_atc_gauge01" },
+      { layer = "vrfw_go_ahead_bar_fill", joint = "_atc_gauge01" },
+  ] },
 ]

@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-read_order = "CrossSeries"
 
 # Inazuma Eleven Cross card 10078 «吹雪 アツヤ / 熊殺し（クリスマス）» (event «ダブルサンタの挑戦状»): his Cross
 # Christmas head c90000350 (Santa hat) in the Christmas 2026 kit (Items/Kits/IECross/Christmas_2026); his voice is his
@@ -36,12 +35,7 @@ moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
 
 # His template's moves with the Christmas versions of the Cross card in place of Ursa Binder and Ursa Rager.
 [add.skills]
-techniques = {
-  "VictoryRoadDeluxe.Technique.Kumagoroshi_Baku_Christmas" = 13,
-  "VictoryRoadDeluxe.Technique.Kumagoroshi_Zan_Christmas" = 20,
-  "VR.Technique.Eternal_Blizzard" = 30,
-  "VR.Technique.Cold_Front" = 38,
-}
+techniques = { "VictoryRoadDeluxe.Technique.Kumagoroshi_Baku_Christmas" = 13, "VictoryRoadDeluxe.Technique.Kumagoroshi_Zan_Christmas" = 20, "VR.Technique.Eternal_Blizzard" = 30, "VR.Technique.Cold_Front" = 70 }
 
 # His own Cross Christmas gacha intro (Characters/Celebrations/Christmas_Flame).
 [add.motion]
@@ -59,7 +53,6 @@ tags = ["striker", "beast"]
 stats = { kick = 339, control = 258, technique = 257, pressure = 181, physical = 196, intelligence = 217, agility = 177, stamina = 238 }
 rank = 0
 
-# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
 name = {
   en = "Santa Bear Hunter",

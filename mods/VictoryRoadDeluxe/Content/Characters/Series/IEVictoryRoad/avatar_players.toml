@@ -1,0 +1,254 @@
+type = "VRFW.Character"
+# The players an avatar becomes (docs/mods/victoryroaddeluxe-avatar-players.md): 128 characters that belong to nobody
+# until the player saves an avatar as one of them, eight for each element and position. Features/AvatarPlayers gives the
+# taken one its look (VRFW.form.keep_avatar_look) and its name (VRFW.live_text) when a save is loaded.
+#
+# * `from = "edit_avatar00"`: the model row of the game's avatar, which the game composes from an editor entry.
+# * no face icon: the game renders it from his look, as it does for the avatar (VRFW.form.keep_avatar_look).
+# * `name`: the filling the typed name is written over: 64 bytes, another one for each player (equal texts share their bytes).
+# * the moves he learns are his template's: a member of a family cannot write moves (their order is read from the file).
+# * the `edit` with `hidden = "album"`: nobody can sign a player that is not made yet.
+
+[[VRFW.Family]]
+members = [
+  { id = "avatar_player_wind_gk_1", row = "c90951110", filling = "<live> c90951110 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_2", row = "c90951120", filling = "<live> c90951120 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_3", row = "c90951130", filling = "<live> c90951130 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_4", row = "c90951140", filling = "<live> c90951140 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_5", row = "c90951150", filling = "<live> c90951150 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_6", row = "c90951160", filling = "<live> c90951160 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_7", row = "c90951170", filling = "<live> c90951170 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_gk_8", row = "c90951180", filling = "<live> c90951180 ..............................................>", element = "wind" },
+  { id = "avatar_player_forest_gk_1", row = "c90952110", filling = "<live> c90952110 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_2", row = "c90952120", filling = "<live> c90952120 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_3", row = "c90952130", filling = "<live> c90952130 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_4", row = "c90952140", filling = "<live> c90952140 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_5", row = "c90952150", filling = "<live> c90952150 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_6", row = "c90952160", filling = "<live> c90952160 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_7", row = "c90952170", filling = "<live> c90952170 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_gk_8", row = "c90952180", filling = "<live> c90952180 ..............................................>", element = "forest" },
+  { id = "avatar_player_fire_gk_1", row = "c90953110", filling = "<live> c90953110 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_2", row = "c90953120", filling = "<live> c90953120 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_3", row = "c90953130", filling = "<live> c90953130 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_4", row = "c90953140", filling = "<live> c90953140 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_5", row = "c90953150", filling = "<live> c90953150 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_6", row = "c90953160", filling = "<live> c90953160 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_7", row = "c90953170", filling = "<live> c90953170 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_gk_8", row = "c90953180", filling = "<live> c90953180 ..............................................>", element = "fire" },
+  { id = "avatar_player_mountain_gk_1", row = "c90954110", filling = "<live> c90954110 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_2", row = "c90954120", filling = "<live> c90954120 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_3", row = "c90954130", filling = "<live> c90954130 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_4", row = "c90954140", filling = "<live> c90954140 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_5", row = "c90954150", filling = "<live> c90954150 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_6", row = "c90954160", filling = "<live> c90954160 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_7", row = "c90954170", filling = "<live> c90954170 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_gk_8", row = "c90954180", filling = "<live> c90954180 ..............................................>", element = "mountain" },
+]
+
+[VRFW.Family.each.add]
+id = "{id}"
+template = "VR.Character.Joseph_King@IE1"
+
+[VRFW.Family.each.add.base]
+row = "{row}"
+name = {
+  all = "{filling}",
+}
+team = 0
+team_2 = 0
+team_3 = 0
+
+[VRFW.Family.each.add.model]
+from = "edit_avatar00"
+
+[VRFW.Family.each.add.param]
+element = "{element}"
+position = "gk"
+stats = { kick = 170, control = 200, technique = 215, pressure = 265, physical = 275, intelligence = 235, agility = 285, stamina = 190 }
+
+[VRFW.Family.each.edit]
+id = "VictoryRoadDeluxe.{id}"
+hidden = "album"
+
+[[VRFW.Family]]
+members = [
+  { id = "avatar_player_wind_fw_1", row = "c90951210", filling = "<live> c90951210 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_2", row = "c90951220", filling = "<live> c90951220 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_3", row = "c90951230", filling = "<live> c90951230 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_4", row = "c90951240", filling = "<live> c90951240 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_5", row = "c90951250", filling = "<live> c90951250 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_6", row = "c90951260", filling = "<live> c90951260 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_7", row = "c90951270", filling = "<live> c90951270 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_fw_8", row = "c90951280", filling = "<live> c90951280 ..............................................>", element = "wind" },
+  { id = "avatar_player_forest_fw_1", row = "c90952210", filling = "<live> c90952210 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_2", row = "c90952220", filling = "<live> c90952220 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_3", row = "c90952230", filling = "<live> c90952230 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_4", row = "c90952240", filling = "<live> c90952240 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_5", row = "c90952250", filling = "<live> c90952250 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_6", row = "c90952260", filling = "<live> c90952260 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_7", row = "c90952270", filling = "<live> c90952270 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_fw_8", row = "c90952280", filling = "<live> c90952280 ..............................................>", element = "forest" },
+  { id = "avatar_player_fire_fw_1", row = "c90953210", filling = "<live> c90953210 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_2", row = "c90953220", filling = "<live> c90953220 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_3", row = "c90953230", filling = "<live> c90953230 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_4", row = "c90953240", filling = "<live> c90953240 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_5", row = "c90953250", filling = "<live> c90953250 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_6", row = "c90953260", filling = "<live> c90953260 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_7", row = "c90953270", filling = "<live> c90953270 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_fw_8", row = "c90953280", filling = "<live> c90953280 ..............................................>", element = "fire" },
+  { id = "avatar_player_mountain_fw_1", row = "c90954210", filling = "<live> c90954210 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_2", row = "c90954220", filling = "<live> c90954220 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_3", row = "c90954230", filling = "<live> c90954230 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_4", row = "c90954240", filling = "<live> c90954240 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_5", row = "c90954250", filling = "<live> c90954250 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_6", row = "c90954260", filling = "<live> c90954260 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_7", row = "c90954270", filling = "<live> c90954270 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_fw_8", row = "c90954280", filling = "<live> c90954280 ..............................................>", element = "mountain" },
+]
+
+[VRFW.Family.each.add]
+id = "{id}"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[VRFW.Family.each.add.base]
+row = "{row}"
+name = {
+  all = "{filling}",
+}
+team = 0
+team_2 = 0
+team_3 = 0
+
+[VRFW.Family.each.add.model]
+from = "edit_avatar00"
+
+[VRFW.Family.each.add.param]
+element = "{element}"
+position = "fw"
+stats = { kick = 285, control = 250, technique = 235, pressure = 195, physical = 215, intelligence = 215, agility = 250, stamina = 190 }
+
+[VRFW.Family.each.edit]
+id = "VictoryRoadDeluxe.{id}"
+hidden = "album"
+
+[[VRFW.Family]]
+members = [
+  { id = "avatar_player_wind_mf_1", row = "c90951310", filling = "<live> c90951310 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_2", row = "c90951320", filling = "<live> c90951320 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_3", row = "c90951330", filling = "<live> c90951330 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_4", row = "c90951340", filling = "<live> c90951340 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_5", row = "c90951350", filling = "<live> c90951350 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_6", row = "c90951360", filling = "<live> c90951360 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_7", row = "c90951370", filling = "<live> c90951370 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_mf_8", row = "c90951380", filling = "<live> c90951380 ..............................................>", element = "wind" },
+  { id = "avatar_player_forest_mf_1", row = "c90952310", filling = "<live> c90952310 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_2", row = "c90952320", filling = "<live> c90952320 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_3", row = "c90952330", filling = "<live> c90952330 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_4", row = "c90952340", filling = "<live> c90952340 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_5", row = "c90952350", filling = "<live> c90952350 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_6", row = "c90952360", filling = "<live> c90952360 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_7", row = "c90952370", filling = "<live> c90952370 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_mf_8", row = "c90952380", filling = "<live> c90952380 ..............................................>", element = "forest" },
+  { id = "avatar_player_fire_mf_1", row = "c90953310", filling = "<live> c90953310 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_2", row = "c90953320", filling = "<live> c90953320 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_3", row = "c90953330", filling = "<live> c90953330 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_4", row = "c90953340", filling = "<live> c90953340 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_5", row = "c90953350", filling = "<live> c90953350 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_6", row = "c90953360", filling = "<live> c90953360 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_7", row = "c90953370", filling = "<live> c90953370 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_mf_8", row = "c90953380", filling = "<live> c90953380 ..............................................>", element = "fire" },
+  { id = "avatar_player_mountain_mf_1", row = "c90954310", filling = "<live> c90954310 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_2", row = "c90954320", filling = "<live> c90954320 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_3", row = "c90954330", filling = "<live> c90954330 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_4", row = "c90954340", filling = "<live> c90954340 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_5", row = "c90954350", filling = "<live> c90954350 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_6", row = "c90954360", filling = "<live> c90954360 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_7", row = "c90954370", filling = "<live> c90954370 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_mf_8", row = "c90954380", filling = "<live> c90954380 ..............................................>", element = "mountain" },
+]
+
+[VRFW.Family.each.add]
+id = "{id}"
+template = "VR.Character.Derek_Swing@IE1"
+
+[VRFW.Family.each.add.base]
+row = "{row}"
+name = {
+  all = "{filling}",
+}
+team = 0
+team_2 = 0
+team_3 = 0
+
+[VRFW.Family.each.add.model]
+from = "edit_avatar00"
+
+[VRFW.Family.each.add.param]
+element = "{element}"
+position = "mf"
+stats = { kick = 230, control = 275, technique = 270, pressure = 220, physical = 205, intelligence = 245, agility = 200, stamina = 190 }
+
+[VRFW.Family.each.edit]
+id = "VictoryRoadDeluxe.{id}"
+hidden = "album"
+
+[[VRFW.Family]]
+members = [
+  { id = "avatar_player_wind_df_1", row = "c90951410", filling = "<live> c90951410 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_2", row = "c90951420", filling = "<live> c90951420 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_3", row = "c90951430", filling = "<live> c90951430 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_4", row = "c90951440", filling = "<live> c90951440 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_5", row = "c90951450", filling = "<live> c90951450 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_6", row = "c90951460", filling = "<live> c90951460 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_7", row = "c90951470", filling = "<live> c90951470 ..............................................>", element = "wind" },
+  { id = "avatar_player_wind_df_8", row = "c90951480", filling = "<live> c90951480 ..............................................>", element = "wind" },
+  { id = "avatar_player_forest_df_1", row = "c90952410", filling = "<live> c90952410 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_2", row = "c90952420", filling = "<live> c90952420 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_3", row = "c90952430", filling = "<live> c90952430 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_4", row = "c90952440", filling = "<live> c90952440 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_5", row = "c90952450", filling = "<live> c90952450 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_6", row = "c90952460", filling = "<live> c90952460 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_7", row = "c90952470", filling = "<live> c90952470 ..............................................>", element = "forest" },
+  { id = "avatar_player_forest_df_8", row = "c90952480", filling = "<live> c90952480 ..............................................>", element = "forest" },
+  { id = "avatar_player_fire_df_1", row = "c90953410", filling = "<live> c90953410 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_2", row = "c90953420", filling = "<live> c90953420 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_3", row = "c90953430", filling = "<live> c90953430 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_4", row = "c90953440", filling = "<live> c90953440 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_5", row = "c90953450", filling = "<live> c90953450 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_6", row = "c90953460", filling = "<live> c90953460 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_7", row = "c90953470", filling = "<live> c90953470 ..............................................>", element = "fire" },
+  { id = "avatar_player_fire_df_8", row = "c90953480", filling = "<live> c90953480 ..............................................>", element = "fire" },
+  { id = "avatar_player_mountain_df_1", row = "c90954410", filling = "<live> c90954410 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_2", row = "c90954420", filling = "<live> c90954420 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_3", row = "c90954430", filling = "<live> c90954430 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_4", row = "c90954440", filling = "<live> c90954440 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_5", row = "c90954450", filling = "<live> c90954450 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_6", row = "c90954460", filling = "<live> c90954460 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_7", row = "c90954470", filling = "<live> c90954470 ..............................................>", element = "mountain" },
+  { id = "avatar_player_mountain_df_8", row = "c90954480", filling = "<live> c90954480 ..............................................>", element = "mountain" },
+]
+
+[VRFW.Family.each.add]
+id = "{id}"
+template = "VR.Character.Peter_Drent@IE1"
+
+[VRFW.Family.each.add.base]
+row = "{row}"
+name = {
+  all = "{filling}",
+}
+team = 0
+team_2 = 0
+team_3 = 0
+
+[VRFW.Family.each.add.model]
+from = "edit_avatar00"
+
+[VRFW.Family.each.add.param]
+element = "{element}"
+position = "df"
+stats = { kick = 195, control = 220, technique = 215, pressure = 280, physical = 285, intelligence = 235, agility = 215, stamina = 190 }
+
+[VRFW.Family.each.edit]
+id = "VictoryRoadDeluxe.{id}"
+hidden = "album"

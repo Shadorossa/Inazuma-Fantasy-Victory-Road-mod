@@ -6,7 +6,8 @@ local _, warn = VRFW.logger("match_equipment")
 
 local M = {}
 
--- the type of the match equipment rules: a [Match] record and its [[Game]] records per file
+-- the type of the match equipment rules: a [Match] record, its [[Game]] records and the sets of items they name
+-- ([sets.<name>]) per file
 local TYPE = "VRFW.Match.Equipment"
 
 local RULES = nil
@@ -25,6 +26,25 @@ local function difficulty_numbers()
   local out = {}
   for key, row in pairs(VRFW.match.difficulty.rows()) do
     if tonumber(row.Difficulty) then out[key] = tonumber(row.Difficulty) end
+  end
+  return out
+end
+
+-- the players of game record `g` of file `f`, each with the 4 items he wears: those of the set of the file he names (`set`),
+-- else his own (`items`). `sets`: the sets of the file by name; `told`: the names already told as missing
+local function players_of(f, sets, told, g)
+  local out = {}
+  for _, p in ipairs(g.players) do
+    local items = p.items
+    if p.set ~= nil then
+      local set = sets[p.set]
+      items = type(set) == "table" and set.items or nil
+      if not items and not told[p.set] then
+        told[p.set] = true
+        warn(string.format("mods/%s/%s: no items in [sets.%s]: the players who name it wear nothing", tostring(f.mod), tostring(f.file), tostring(p.set)))
+      end
+    end
+    out[#out + 1] = { card = p.card, items = items }
   end
   return out
 end
@@ -49,9 +69,10 @@ local function read_rules()
           warn(tostring(f.mod) .. ": unknown extra difficulty " .. tostring(v) .. " (left out)")
         end
       end
+      local sets, told = type(f.data.sets) == "table" and f.data.sets or {}, {}
       for _, g in ipairs(VRFW.declarations.records(schema, f, "Game") or {}) do
         if type(g.players) == "table" and (type(g.game) == "string" or type(g.game) == "number") then
-          rule.games[type(g.game) == "number" and Id.unsigned(g.game) or crc(g.game)] = g.players
+          rule.games[type(g.game) == "number" and Id.unsigned(g.game) or crc(g.game)] = players_of(f, sets, told, g)
         end
       end
       if diff then

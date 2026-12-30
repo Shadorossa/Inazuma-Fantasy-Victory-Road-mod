@@ -1,7 +1,6 @@
 type = "VRFW.Team"
 
 # Ases de Inazuma 3 (ie3_06, wiki taisen IE3 Dream tournament «Inazuma '10»; template tm_cro_legend_IE3_04)
-# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
 based_on = "VR.Team.International_United"
 level = 136
 kit = { home = "VR.Kit.Unicorn", flip = true }  # Unicorn Kit worn with its away model: the closest Victory Road kit to the original Kaminari Wear (away) (research/build/taisen_route_kits.tsv).
@@ -17,20 +16,21 @@ short = {
   it = "Best of Inazuma 3",
   ja = "イナズマ '１０",
 }
-captain = "VR.Character.Hector_Helio@IE3"
+emblem = { base = "VR.Crest.International_United" }  # emblem.png: redrawn at 512 px (2026-12-23) from the crest of the original game (Inazuma '10 emblem.png)
+captain = "VR.Character.Hector_Helio@IE3_2"
 members = [
   { card = "VR.Character.Gigi_Blasi", techniques = { "VR.Technique.Colosseum_Guard" = 1, "VR.Technique.Earthquake" = 1, "VR.Technique.Gigant_Wall" = 1 } },
   { card = "VR.Character.Azubel_Turchese", techniques = { "VR.Technique.Killer_Slide" = 1, "VR.Technique.Gravitation" = 1, "VR.Technique.Sliding_Goal" = 1, "VR.Technique.Planet_Shield" = 1 } },
-  { card = "VR.Character.Bobby_Shearer@IE1", techniques = { "VR.Technique.The_Ikaros" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Back_Tornado" = 1 } },
+  { card = "VR.Character.Bobby_Shearer@IE3", techniques = { "VR.Technique.The_Ikaros" = 1, "VR.Technique.Volcano_Cut" = 1, "VR.Technique.Back_Tornado" = 1 } },
   { card = "VR.Character.Thiago_Torres", techniques = { "VR.Technique.Zigzag_Flame" = 1, "VR.Technique.Iron_Wall" = 1, "VR.Technique.Ignited_Steal" = 1 } },
   { card = "VR.Character.Phil_A_Minion@IE3", techniques = { "VR.Technique.Foul_Offence_3" = 1, "VR.Technique.Diabolical_Cut" = 1, "VR.Technique.Heavens_Time" = 1 } },
   { card = "VR.Character.Dolph_Hensen", techniques = { "VR.Technique.Megalodon" = 1, "VR.Technique.Tsunami_Boost" = 1, "VR.Technique.Mirage_Shot" = 1 } },
   { card = "VR.Character.Rajab_Ismail", techniques = { "VR.Technique.Bewilder_Blast" = 1, "VR.Technique.Meteor_Attack" = 1, "VR.Technique.Patriot_Shot" = 1, "VR.Technique.Dual_Strike" = 1 } },
-  { card = "VR.Character.Byron_Love@Ares", techniques = { "VR.Technique.God_Knows" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Chaos_Break" = 1 } },
+  { card = "VR.Character.Byron_Love@IE1", techniques = { "VR.Technique.God_Knows" = 1, "VR.Technique.Heavens_Time" = 1, "VR.Technique.Chaos_Break" = 1 } },
   { card = "VR.Character.Changsu_Choi@IE3", techniques = { "VR.Technique.Heel_Drop" = 1, "VR.Technique.Dragon_Cannon" = 1, "VR.Technique.Land_Dragon" = 1 } },
   { card = "VR.Character.Edgar_Partinus", techniques = { "VR.Technique.Excalibur" = 1, "VR.Technique.Paladin_Strike" = 1, "VR.Technique.Ultra_Moon" = 1 } },
   { card = "VR.Character.Paolo_Bianchi", techniques = { "VR.Technique.Odin_Sword" = 1, "VR.Technique.Double_Touch" = 1, "VR.Technique.Divine_Arrows" = 1 } },
-  { card = "VR.Character.Hector_Helio@IE3", techniques = { "VR.Technique.Soul_Hand" = 1, "VR.Technique.X_Blast" = 1, "VR.Technique.God_Hand_X" = 1, "VR.Technique.Blade_Attack" = 1 } },
+  { card = "VR.Character.Hector_Helio@IE3_2", techniques = { "VR.Technique.Soul_Hand" = 1, "VR.Technique.X_Blast" = 1, "VR.Technique.God_Hand_X" = 1, "VR.Technique.Blade_Attack" = 1 } },
   { card = "VR.Character.Zephyr_Vitesse", techniques = { "VR.Technique.Clone_Defence" = 1, "VR.Technique.Clone_Faker" = 1, "VR.Technique.Air_Ride" = 1, "VR.Technique.The_Hurricane" = 1 } },
   { card = "VR.Character.Erik_Eagle@IE3", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Flame_Dance" = 1, "VR.Technique.Pegasus_Shot" = 1 } },
   { card = "VR.Character.Giulio_Acuto@IE3", techniques = { "VR.Technique.Illusory_Ball" = 1, "VR.Technique.Emperor_Penguin_X" = 1, "VR.Technique.Twin_Boost" = 1, "VR.Technique.Inazuma_Break" = 1 } },

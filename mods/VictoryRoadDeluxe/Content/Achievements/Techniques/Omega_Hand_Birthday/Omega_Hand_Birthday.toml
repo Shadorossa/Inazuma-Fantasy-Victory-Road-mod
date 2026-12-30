@@ -15,18 +15,29 @@ title = {
   zh_hant = "送給隊長的禮物",
 }
 description = {
-  en = "Stop a shot with Omega The Hand on Mark Evans' birthday.",
-  es = "Para un tiro con la Mano Omega el día del cumpleaños de Mark Evans.",
-  fr = "Arrête un tir avec la Main Oméga le jour de l'anniversaire de Mark Evans.",
-  de = "Halte an Mark Evans' Geburtstag einen Schuss mit der Omega-Hand.",
-  it = "Para un tiro con la Mano Omega il giorno del compleanno di Mark Evans.",
-  pt = "Defenda um chute com a Mão Ómega no dia de anos de Mark Evans.",
-  ja = "円堂守の誕生日に「オメガ・ザ・ハンド」でシュートを止める。",
-  zh_hans = "在圆堂守生日当天用「欧米伽之手」挡下射门。",
-  zh_hant = "在圓堂守生日當天用「歐米伽之手」擋下射門。",
+  en = "Shots stopped with Omega The Hand on Mark Evans' birthday: {1}.",
+  es = "Tiros parados con la Mano Omega el día del cumpleaños de Mark Evans: {1}.",
+  fr = "Tirs arrêtés avec la Main Oméga le jour de l'anniversaire de Mark Evans : {1}.",
+  de = "An Mark Evans' Geburtstag mit der Omega-Hand gehaltene Schüsse: {1}.",
+  it = "Tiri parati con la Mano Omega il giorno del compleanno di Mark Evans: {1}.",
+  pt = "Chutes defendidos com a Mão Ómega no dia de anos de Mark Evans: {1}.",
+  ja = "円堂守の誕生日に「オメガ・ザ・ハンド」でシュートを{1}回止める。",
+  zh_hans = "在圆堂守生日当天用「欧米伽之手」挡下{1}次射门。",
+  zh_hant = "在圓堂守生日當天用「歐米伽之手」擋下{1}次射門。",
 }
 figure = "VictoryRoadDeluxe.Figure.Mark_Evans_Oden"
-grade = "D"
 on = "VR.Event.Technique_Won"
 technique = "VR.Technique.Omega_Hand"
-day_of = { type = "VRFW.Character", rows = "edit", id = "VR.Character.Mark_Evans@IE1", date = "birthday" }
+day_of = { type = "VRFW.Character", rows = "edit", id = "VR.Character.Mark_Evans@IE1", date = "base.birthday" }
+
+[[levels]]
+count = 1
+grade = "D"
+
+[[levels]]
+count = 3
+grade = "C"
+
+[[levels]]
+count = 10
+grade = "B"

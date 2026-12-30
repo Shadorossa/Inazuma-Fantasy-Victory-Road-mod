@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Tostig_Muffler"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#E7E4DF", face = "#DAC6A8", iris = "#5C5851", skin = "#DAC6A8" }
-
-[edit.param]
+colours = { hair = "#E7E4DF", face = "#DAC6A8", iris = "#5C5851" }
 stats = { kick = 246, control = 194, technique = 209, pressure = 162, physical = 213, intelligence = 154, agility = 240, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Wild_Dunk" = 7,
-  "VR.Technique.Menace_Elbow" = 31,
-  "VR.Technique.Venus_Balltrap" = 44,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Wild_Dunk" = 7
+"VR.Technique.Menace_Elbow" = 31
+"VR.Technique.Venus_Balltrap" = 44
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

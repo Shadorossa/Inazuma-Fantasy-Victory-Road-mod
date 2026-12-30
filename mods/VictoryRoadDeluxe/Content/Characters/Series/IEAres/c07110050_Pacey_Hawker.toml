@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pacey_Hawker"
 tags = ["trickster", "striker"]
-
-[edit.base]
-birthday = { month = 8, day = 9 }
-
-[edit.model]
-colours = { hair = "#257F38", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#257F38", face = "#FDC7A1", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 278, control = 240, technique = 234, pressure = 203, physical = 186, intelligence = 211, agility = 193, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heavenly_Tianlong" = 13,
-  "VR.Technique.Gale_Dash" = 20,
-  "VR.Technique.Clone_Faker" = 30,
-  "VR.Technique.Land_Dragon" = 38,
-}
+[base]
+birthday = { month = 8, day = 9 }
 
-[edit.passive]
-name = {
-  en = "Tactical Lock",
-  es = "Candado táctico",
-  fr = "Verrou tactique",
-  de = "Taktisches Schloss",
-  it = "Lucchetto tattico",
-  pt = "Cadeado tático",
-  ja = "戦術ロック",
-  zh_hans = "战术枷锁",
-  zh_hant = "戰術枷鎖",
-}
+[techniques]
+"VR.Technique.Heavenly_Tianlong" = 13
+"VR.Technique.Gale_Dash" = 20
+"VR.Technique.Clone_Faker" = 30
+"VR.Technique.Land_Dragon" = 38
+
+[passive]
+name = "Tactical_Lock"
 effects = { tension_gain = "-5%", to = "rival" }

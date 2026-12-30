@@ -30,9 +30,10 @@ do
 
   -- Selects the scene that declares root menu `menu` for its entry `way` (SCENE_WAY, nil = through the title) and holds
   -- the black cover; answers its key, or nil and why when no scene declares the menu or a scene is not idle. `asked` =
-  -- true: the menu itself asks for its scene (a root menu declared with `on_request` loads none otherwise).
+  -- true: the menu itself asks for its scene (a root menu declared with `on_request` loads none otherwise); a scene's
+  -- key (<mod>.<id>): for that one of its scenes.
   local function scene_entry(menu, way, asked)
-    local key, why = VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_ROOT_ENTER, menu, (VRFW.home_stadium.active()), way, asked == true)
+    local key, why = VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_ROOT_ENTER, menu, (VRFW.home_stadium.active()), way, asked or false)
     if type(key) ~= "string" or key == "" then
       return nil, why
     end
@@ -181,7 +182,7 @@ do
     end
   end
 
-  --- Advanced: Restarts the game into a menu without the title screen; answers "straight", or "title" when it fell back to the title. `spec.save` = true also saves the game, without waiting for the write when the game is kept in memory.
+  --- Advanced: Restarts the game into a menu without the title screen; answers "straight", or "title" when it fell back to the title. `spec.save` = true also saves the game, without waiting for the write when the game is kept in memory. `spec.cover` = true keeps the screen black from here until the menu lifts it (R.fade(false) or R.uncover): for a menu that does, since a fade to black alone does not outlive the reset.
   function R.straight(spec)
     spec = spec or {}
     local log = type(spec.log) == "function" and spec.log or function() end
@@ -200,14 +201,18 @@ do
     end
     -- after the carry (it refuses while a job runs) and in the same step: the file and the kept game hold the same game
     if spec.save then save_for_reset(kept, log) end
-    if spec.bgm_stop then VRFW.host.command(C.BGM_STOP, 2) end
+    if spec.bgm_stop and not VRFW.menu_music.goes_on(spec.menu, spec.vs) then VRFW.host.command(C.BGM_STOP, 2) end
     if spec.menu ~= nil or spec.vs then
       R.next_state(spec.menu, spec.vs, spec.title_mode)
     elseif not kept then
       VRFW.host.command(C.NO_PRESS_START, true)
     end
+    if spec.cover then VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_SET, "cover_reset") end
     VRFW.host.command(C.GAME_RESET)
-    if not kept then return "title" end
+    if not kept then
+      R.uncover("no straight reset: the title opens")
+      return "title"
+    end
     local r = VRFW.host.command(C.STRAIGHT)
     if r == true then
       VRFW.host.command(VRFW.commands.VRFW_RESET_STRAIGHT, tostring(spec.menu or (spec.vs and "the VS menu") or "the next state"))
@@ -215,6 +220,7 @@ do
       return "straight"
     end
     VRFW.host.command(C.CARRY, 0)
+    R.uncover("the straight reset was refused: the title opens")
     log("straight reset refused (" .. tostring(r) .. "): the title after the reset")
     return "title"
   end
@@ -235,7 +241,7 @@ do
   end
 
   --- Advanced: Hands the open root menu `spec.close` (its registry name) over to the root menu `spec.menu` (name or crc32) with no game reset, the retail way between two root menus (docs/framework/modes-hub.md §46): the next root menu written (`[g_gameState]+0x2730`), the first VS menu flag set alone (`+0x2722`: `MenuState::Update` then ends in `InitState`, which reserves that menu, and clears the flag), the screen faded to black and `spec.close` closed. No save is read or written and the game is not reloaded.
-  --- Advanced: `spec.vs` = true sets the VS menu state again once the target opens (a match from it comes back to the VS root, as after the title's Competition button); `spec.title_mode` sets the game's mode value; `spec.scene` = true hands over only into the target's menu scene (refused, the screen faded back in, when no idle scene declares it); `spec.log(text)` gets the steps. With VRFW's `[config.hand_over] probe_lines` above 0 the rpg state probe logs what `InitState` does (its steps, the flags, the loaded-game guard). Answers "handed" (the caller's VM ends with its menu: keep yielding) or "refused". Call it from a coroutine of `spec.close`.
+  --- Advanced: `spec.vs` = true sets the VS menu state again once the target opens (a match from it comes back to the VS root, as after the title's Competition button); `spec.title_mode` sets the game's mode value; `spec.scene` = true hands over only into the target's menu scene (refused, the screen faded back in, when no idle scene declares it), a scene's key (<mod>.<id>) = only into that one of its scenes; `spec.log(text)` gets the steps. With VRFW's `[config.hand_over] probe_lines` above 0 the rpg state probe logs what `InitState` does (its steps, the flags, the loaded-game guard). Answers "handed" (the caller's VM ends with its menu: keep yielding) or "refused". Call it from a coroutine of `spec.close`.
   function R.hand_over(spec)
     spec = type(spec) == "table" and spec or {}
     local log = type(spec.log) == "function" and spec.log or function() end
@@ -249,12 +255,20 @@ do
     -- fade of any bright-fade layer (Flow.ExitCover), which would cut this fade short
     R.fade(true)
     R.wait_fade()
+    -- the game drops the close of a menu that still opens (docs/internal/hook-catalog.md «Menu close / open state»): the
+    -- menu would stay under the black for good, so its open ends first
+    local closing, frames = VRFW.crc32(spec.close), 0
+    while VRFW.host.command(VRFW.commands.IS_OPENING_MENU_OBJECT, closing) == true do
+      frames = frames + 1
+      coroutine.yield()
+    end
+    if frames > 0 then log("hand-over: " .. spec.close .. " was still opening: waited " .. frames .. " frame(s) under the black") end
     -- a menu scene's root menu (the «Game modes» hub over its stadium) is reached through its scene, never bare: the
     -- open root menu hands over to the scene loader instead, which loads the scene's map in this rpg scene (no reset,
     -- no title, no save read); the title state the field hands over to opens the root menu over the map
     local vs = spec.vs
     local key, why = scene_entry(menu, SCENE_WAY.hand_over, spec.scene)
-    if key == nil and spec.scene == true then
+    if key == nil and spec.scene then
       R.fade(false)
       log("hand-over refused: root menu " .. VRFW.ids.hex_text(menu) .. " has no scene to load (" .. tostring(why) .. ")")
       return "refused"
@@ -274,7 +288,7 @@ do
     VRFW.param.set_u32(HAND.menu, VRFW.ids.unsigned(menu))
     if vs then VRFW.param.replace(HAND.vs, 1) else VRFW.param.clear(HAND.vs) end
     log("hand-over: " .. spec.close .. " closes into root menu " .. VRFW.ids.hex_text(menu) .. " (no reset" .. (key and ", the owed save paid)" or ", no save)"))
-    VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(spec.close))
+    VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, closing)
     return "handed"
   end
 
@@ -287,12 +301,18 @@ do
   function R.fade(on, seconds)
     local ms = VRFW.menu_scene
     if not on and ms and type(ms.hold_screen_fade) == "function" and ms.hold_screen_fade() then return end
+    if not on then R.uncover("the menu fades in") end
     VRFW.host.command(C.FADE, on and 1 or 0, seconds or R.FADE_SECONDS)
   end
 
   --- Advanced: Covers the screen at once (a 0-second fade to black): the frames up to the next scene's first page are black, never the bare scene of a reset.
   function R.cover()
     VRFW.host.command(C.FADE, 1, 0)
+  end
+
+  --- Advanced: Lifts the black cover of a straight reset (`spec.cover`), if one is held: the menu it opened shows its own screen or its own black from here. `why` goes to the log.
+  function R.uncover(why)
+    VRFW.host.command(VRFW.commands.VRFW_MENU_SCENE_SET, "uncover_reset", why)
   end
 
   --- Advanced: True once R.fade(true) has covered the screen: it holds black (for a menu's Step; a coroutine waits with R.wait_fade).

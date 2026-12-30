@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Harold_Oldings"
 tags = ["wall", "striker"]
-
-[edit.model]
-colours = { hair = "#565F64", face = "#F1B67C", iris = "", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#565F64", face = "#F1B67C" }
 stats = { kick = 165, control = 180, technique = 262, pressure = 169, physical = 281, intelligence = 136, agility = 251, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Whip_Crack" = 26,
-  "VR.Technique.Gyro_Blocker" = 30,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Whip_Crack" = 26
+"VR.Technique.Gyro_Blocker" = 30
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Iron Keeper",
-  es = "Portero de hierro",
-  fr = "Gardien de fer",
-  de = "Eiserner Torwart",
-  it = "Portiere di ferro",
-  pt = "Goleiro de ferro",
-  ja = "鉄のキーパー",
-  zh_hans = "钢铁门将",
-  zh_hant = "鋼鐵門將",
-}
+[passive]
+name = "Iron_Keeper"
 effects = { catch_power = "+2%", per = "wall" }

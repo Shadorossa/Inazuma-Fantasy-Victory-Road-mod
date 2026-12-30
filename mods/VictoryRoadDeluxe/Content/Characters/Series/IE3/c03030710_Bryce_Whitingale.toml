@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bryce_Whitingale@IE3"
 tags = ["striker"]
-
-[edit.base]
-birthday = { month = 4, day = 5 }
-
-[edit.model]
-colours = { hair = "#CFD8D3", face = "#F1B67C", iris = "#599085", skin = "#F1B67C" }
-
-[edit.param]
+colours = { hair = "#CFD8D3", face = "#F1B67C", iris = "#599085" }
 stats = { kick = 316, control = 244, technique = 259, pressure = 231, physical = 146, intelligence = 234, agility = 154, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Water_Veil" = { level = 1, grade = 1 },
-  "VR.Technique.Northern_Impact" = 10,
-  "VR.Technique.Eternal_Blizzard" = 38,
-  "VR.Technique.Fire_Blizzard" = 50,
-}
+[base]
+birthday = { month = 4, day = 5 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Water_Veil" = { level = 1, grade = 1 }
+"VR.Technique.Northern_Impact" = 10
+"VR.Technique.Eternal_Blizzard" = 38
+"VR.Technique.Fire_Blizzard" = 50
+
+[passive]
 name = {
   en = "Icy Breath",
   es = "Aliento helado",
@@ -36,6 +28,6 @@ name = {
 element = "wind"
 effects = { technique_power = "+15%", if = { score = "losing", technique = "VR.Technique.Northern_Impact" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Frozen_Awakening"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Frozen_Awakening"

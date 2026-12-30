@@ -20,6 +20,8 @@ doc = "at each save (save:before) the framework hands every stored text of this 
 field = { type = "string", required = true, doc = "the record line key of the mod's field (`<key>=<value>` in the dock records)" }
 rewrite = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>(text, card id)): answers the new text and its match, or nil" }
 library = { type = "bool", default = false, doc = "true when the mod's texts are the cards' builds (sets and extra builds, CMND_VRFW_PLAYER_BUILD_*)" }
+former_field = { type = "string", doc = "with `library`: the record line key an earlier version of the mod kept a team slot's build under (`<key>=<value>`); each such line becomes the build that team slot plays, once" }
+former_convert = { type = "string", doc = "with `former_field`: the name of the function in the mod's [exports] functions that reads such a line (called as <prefix>.<name>(value, card id)): answers the build text and its match, or nil when the line holds no build" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.Field.id]

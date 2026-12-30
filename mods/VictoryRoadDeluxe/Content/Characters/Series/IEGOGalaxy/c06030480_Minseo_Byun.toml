@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Minseo_Byun"
 tags = ["trickster", "brain"]
-
-[edit.model]
-colours = { hair = "#CA9494", face = "#F8C89A", iris = "#030303", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#CA9494", face = "#F8C89A", iris = "#030303" }
 growth_pattern = "specialist"
 stats = { kick = 159, control = 224, technique = 242, pressure = 209, physical = 224, intelligence = 203, agility = 224, stamina = 150 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Burning_Bomb" = 1,
-  "VR.Technique.Bubble_Gum" = 26,
-  "VR.Technique.Seal_Matrix" = 35,
-  "VR.Technique.Racing_Flame" = 38,
-}
+[techniques]
+"VR.Technique.Burning_Bomb" = 1
+"VR.Technique.Bubble_Gum" = 26
+"VR.Technique.Seal_Matrix" = 35
+"VR.Technique.Racing_Flame" = 38
 
-[edit.passive]
-name = {
-  en = "High Press",
-  es = "Presión alta",
-  fr = "Pressing haut",
-  de = "Hohes Pressing",
-  it = "Pressing alto",
-  pt = "Pressão alta",
-  ja = "ハイプレス",
-  zh_hans = "高位逼抢",
-  zh_hant = "高位逼搶",
-}
+[passive]
+name = "High_Press"
 effects = { pressure = "+2%", to = "team" }

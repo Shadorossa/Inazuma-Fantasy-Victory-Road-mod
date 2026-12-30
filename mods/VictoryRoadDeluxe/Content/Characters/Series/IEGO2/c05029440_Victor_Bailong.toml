@@ -1,26 +1,18 @@
 type = "VRFW.Character"
 
 # FW/MF · fire
-[[edit]]
-id = "VR.Character.Victor_Blade@GO2_4"
 tags = ["cannon", "noble"]
-
-[edit.model]
-colours = { hair = "#6197A3", face = "#F0CFB0", iris = "#A1601C", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#6197A3", face = "#F0CFB0", iris = "#A1601C" }
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 1,
-  "VR.Technique.Doom_Dive_Drive" = 1,
-  "VR.Technique.Bicycle_Slash" = 13,
-  "VR.Technique.Supernatural_Strike" = 20,
-}
 spirit = { "VR.Keshin.Lancelot" = 20 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Doomsword_Slash" = 1
+"VR.Technique.Doom_Dive_Drive" = 1
+"VR.Technique.Bicycle_Slash" = 13
+"VR.Technique.Supernatural_Strike" = 20
+
+[passive]
 name = {
   en = "Heir to the Sword",
   es = "Heredero de la espada",
@@ -34,6 +26,6 @@ name = {
 }
 effects = { shot_power = "+8%", if = { ball = "noble" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"

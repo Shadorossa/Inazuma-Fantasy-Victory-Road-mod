@@ -1,23 +1,17 @@
 type = "VRFW.Character"
 
 # slot 9, the aura slot: his mode change into the Advanced Epsilon (Epsilon Plus) card, learnt at 20 like the game's own
-# mode change owners (mode_change_victoryroaddeluxe_c02021210_Advanced_Epsilon_Mode_Dvalin/ beside this file)
-[[edit]]
-id = "VR.Character.Dvalin@IE2"
+# mode change owners (Content/Techniques/Hypertechniques/ChangeMode)
 tags = ["captain", "cosmic"]
-
-[edit.model]
 colours = { hair = "#3E4750", face = "#FFE1B2", iris = "#2B2B2B", skin = "#FFE1B1" }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wormhole" = 1,
-  "VR.Technique.Drill_Smasher" = 1,
-  "VR.Technique.Shot_Stopper" = 55,
-  "VR.Technique.Gravity_Point" = 62,
-}
+[techniques]
+"VR.Technique.Wormhole" = 1
+"VR.Technique.Drill_Smasher" = 1
+"VR.Technique.Shot_Stopper" = 55
+"VR.Technique.Gravity_Point" = 62
 
-[edit.passive]
+[passive]
 name = {
   en = "Guard of the Grand Plan",
   es = "Guardia del gran plan",
@@ -32,23 +26,23 @@ name = {
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = { family = "TriangleZ" } }, to = "alius_epsilon" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 243, control = 209, technique = 215, pressure = 235, physical = 232, intelligence = 239, agility = 246, stamina = 203 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Wormhole" = { level = 1, grade = 1 },
   "VR.Technique.Drill_Smasher" = { level = 1, grade = 1 },
   "VR.Technique.Shot_Stopper" = 55,
   "VR.Technique.Gravity_Point" = 62,
 }
-mode_change = { "VictoryRoadDeluxe.ModeChange.Advanced_Epsilon_Mode_Dvalin" = 20 }
+mode_change = { "VictoryRoadDeluxe.ModeChange.Advanced_Epsilon_Mode" = 20 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 194 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 170 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 192 }

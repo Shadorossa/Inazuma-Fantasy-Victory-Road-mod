@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Caul_Erpa"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#34354A", face = "#E4A363", iris = "#000000", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#34354A", face = "#E4A363", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 203, control = 262, technique = 232, pressure = 143, physical = 216, intelligence = 178, agility = 192, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Double_Touch" = 16,
-  "VR.Technique.Dinosaur_Roar" = 19,
-  "VR.Technique.Desert_Drift" = 43,
-  "VR.Technique.Major_Miner" = 51,
-}
+[techniques]
+"VR.Technique.Double_Touch" = 16
+"VR.Technique.Dinosaur_Roar" = 19
+"VR.Technique.Desert_Drift" = 43
+"VR.Technique.Major_Miner" = 51
 
-[edit.passive]
-name = {
-  en = "Attacking Line",
-  es = "Línea de ataque",
-  fr = "Ligne d'attaque",
-  de = "Angriffslinie",
-  it = "Linea d'attacco",
-  pt = "Linha de ataque",
-  ja = "攻撃ライン",
-  zh_hans = "进攻线",
-  zh_hant = "進攻線",
-}
+[passive]
+name = "Attacking_Line"
 effects = { shot_power = "+3%", per = { position = "mf", same_team = true } }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kreaton_Coco"
 tags = ["brain", "acrobat"]
-
-[edit.model]
 colours = { hair = "#B64444", face = "#DFD87D", iris = "#8C7462", skin = "#9DA2A7" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 254, control = 247, technique = 267, pressure = 193, physical = 163, intelligence = 238, agility = 216, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Heart_Beat" = 1,
-  "VR.Technique.Utter_Gutsiness_Bat" = 30,
-  "VR.Technique.Triangle_Zz" = 37,
-  "VR.Technique.Fireball_Screw" = 46,
-}
+[techniques]
+"VR.Technique.Heart_Beat" = 1
+"VR.Technique.Utter_Gutsiness_Bat" = 30
+"VR.Technique.Triangle_Zz" = 37
+"VR.Technique.Fireball_Screw" = 46
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Compás del fuego",
-  fr = "Cadence du feu",
-  de = "Takt des Feuers",
-  it = "Ritmo del fuoco",
-  pt = "Compasso do fogo",
-  ja = "炎のリズム",
-  zh_hans = "火之节拍",
-  zh_hant = "火之節拍",
-}
+[passive]
+name = "Fire_Rhythm"
 effects = { technique_stat = "+4%", per = "fire" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Anky_Mo"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#DB9394", face = "#88B4A5", iris = "#FFFA97", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#DB9394", face = "#88B4A5", iris = "#FFFA97", zones = { hair = "c06035380_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 252, control = 209, technique = 263, pressure = 185, physical = 242, intelligence = 189, agility = 184, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Menacing_Glare" = 11,
-  "VR.Technique.Waterfall" = 30,
-  "VR.Technique.Mole_Fake" = 30,
-  "VR.Technique.Major_Miner" = 37,
-}
+[techniques]
+"VR.Technique.Menacing_Glare" = 11
+"VR.Technique.Waterfall" = 30
+"VR.Technique.Mole_Fake" = 30
+"VR.Technique.Major_Miner" = 37
 
-[edit.passive]
-name = {
-  en = "Mountain Rhythm",
-  es = "Compás de la montaña",
-  fr = "Cadence de la montagne",
-  de = "Takt des Berges",
-  it = "Ritmo della montagna",
-  pt = "Compasso da montanha",
-  ja = "山のリズム",
-  zh_hans = "山之节拍",
-  zh_hant = "山之節拍",
-}
+[passive]
+name = "Mountain_Rhythm"
 effects = { technique_stat = "+4%", per = "mountain" }

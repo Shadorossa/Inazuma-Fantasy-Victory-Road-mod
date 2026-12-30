@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Abel_Bumpkin"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#42505A", face = "#AC8864", iris = "#5D7B71", skin = "#AC8864" }
-
-[edit.param]
+colours = { hair = "#42505A", face = "#AC8864", iris = "#5D7B71" }
 growth_pattern = "specialist"
 stats = { kick = 188, control = 221, technique = 223, pressure = 170, physical = 216, intelligence = 190, agility = 254, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dust_Devil" = 16,
-  "VR.Technique.Fist_Beam" = 20,
-  "VR.Technique.Anchors_Aweigh" = 30,
-  "VR.Technique.Close_Counter" = 44,
-}
+[techniques]
+"VR.Technique.Dust_Devil" = 16
+"VR.Technique.Fist_Beam" = 20
+"VR.Technique.Anchors_Aweigh" = 30
+"VR.Technique.Close_Counter" = 44
 
-[edit.passive]
-name = {
-  en = "Last Line",
-  es = "Última línea",
-  fr = "Dernière ligne",
-  de = "Letzte Linie",
-  it = "Ultima linea",
-  pt = "Última linha",
-  ja = "最終ライン",
-  zh_hans = "最后防线",
-  zh_hant = "最後防線",
-}
+[passive]
+name = "Last_Line"
 effects = { block_power = "+6%", if = { third = "last" } }

@@ -1,35 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ayle_Holland"
 tags = ["divine", "speedster"]
-
-[edit.model]
-colours = { hair = "#9A656B", face = "#FECBB8", iris = "#847647", skin = "#FECBB8" }
-
-[edit.param]
+colours = { hair = "#9A656B", face = "#FECBB8", iris = "#847647", zones = { hair = "c11270010_hair.png" } }
 stats = { kick = 338, control = 247, technique = 251, pressure = 201, physical = 196, intelligence = 221, agility = 171, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 13,
-  "VR.Technique.Wind_Gods_Dance" = 30,
-  "VR.Technique.Mystifying_Mist" = 30,
-  "VR.Technique.Holy_Roller" = 38,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 13
+"VR.Technique.Wind_Gods_Dance" = 30
+"VR.Technique.Mystifying_Mist" = 30
+"VR.Technique.Holy_Roller" = 38
 
 # Ayle Holland: The lost brilliant (owner 2026-12-05): 1st half all parameters +12 %, 2nd half -7 %.
-[edit.passive]
-name = {
-  en = "The lost brilliant",
-  es = "El brillante perdido",
-  fr = "Le brillant perdu",
-  de = "Der verlorene Glanz",
-  it = "Il brillante perduto",
-  pt = "O brilhante perdido",
-  ja = "失われた輝き",
-  zh_hans = "失落的光辉",
-  zh_hant = "失落的光輝",
-}
+[passive]
+name = "The_Lost_Brilliant"
 effects = [{ all_stats = "+12%", if = { half = 1 } }, { all_stats = "-7%", if = { half = 2 } }]
 icon = "VictoryRoadDeluxe.passive_all_stats_self_event"

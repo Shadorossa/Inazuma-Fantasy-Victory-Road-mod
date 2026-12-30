@@ -1,14 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# Past South Cirrus F: name, position kept, element and moves INVENTED (owner 2026-12-20): no game data or public source names the
-# generation before the story's South Cirrus (rows c115007xx-c115008xx are unnamed retail faces); the name is made up in the Inazuma style
-# (ja romanised surname + given name, a Western adaptation in the other languages), the moves are game techniques of his element and place.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_419"
 template = "VR.Character.Stan_Proud"
@@ -57,7 +48,6 @@ text = {
 
 # South Cirrus Past F: own stats and own passive Southern Bulwark (owner 2026-12-03): with a mountain teammate: his catch power +6 %
 # cards.stats: own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_419"
 tags = ["wall", "veteran"]
@@ -70,15 +60,5 @@ rank = 0
 techniques = { "VR.Technique.Sliding_Goal" = 5, "VR.Technique.Wood_Chopper" = 18, "VR.Technique.Toughness_Block" = 32 }
 
 [edit.passive]
-name = {
-  en = "Southern Bulwark",
-  es = "Baluarte del sur",
-  fr = "Rempart du Sud",
-  de = "Bollwerk des Südens",
-  it = "Baluardo del sud",
-  pt = "Baluarte do sul",
-  ja = "南の砦",
-  zh_hans = "南方堡垒",
-  zh_hant = "南方堡壘",
-}
+name = "Southern_Bulwark"
 effects = { save_power = "+6%", if = { on_pitch = "mountain" } }

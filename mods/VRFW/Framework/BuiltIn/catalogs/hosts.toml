@@ -5,8 +5,8 @@ type = "VRFW.Framework.Catalog"
 # Hosts for [[entry]] / [[hide]]; scene_archive_tab adds a tab to the scene archive; setting_top_menu.save_check holds
 # the checks of Options › «Revisar errores» (docs/framework/save-check.md).
 hosts = ["title_menu_2.upper", "title_menu_2.lower", "options", "top_bar", "scene_archive_tab", "setting_top_menu.save_check"]
-# Hosts that accept [entry.title] and the action `mode`; the first is the mode row.
-title_hosts = ["title_menu_2.upper"]
+# Hosts that accept [entry.title]: the title's mode row (it also takes the action `mode`), then its lower row.
+title_hosts = ["title_menu_2.upper", "title_menu_2.lower"]
 
 [mode]
 # Hosts for [[mode.entry]]: upper title row, lower title row, slot-screen card, the «Game modes» scene (docs/framework/modes-hub.md).

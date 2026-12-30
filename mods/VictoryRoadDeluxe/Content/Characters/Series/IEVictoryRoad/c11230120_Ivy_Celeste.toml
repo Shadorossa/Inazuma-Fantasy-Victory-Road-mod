@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ivy_Celeste"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#E5CE9C", face = "#FECBB8", iris = "#34FCFC", skin = "#FECBB8" }
-
-[edit.param]
+colours = { hair = "#E5CE9C", face = "#FECBB8", iris = "#34FCFC", zones = { face = "c11230120_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 223, control = 185, technique = 177, pressure = 208, physical = 288, intelligence = 239, agility = 201, stamina = 149 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Electric_Impedance" = 1,
-  "VR.Technique.Decoy_Deploy" = 13,
-  "VR.Technique.Fire_Drill" = 20,
-  "VR.Technique.Ball_Lightning" = 30,
-}
+[techniques]
+"VR.Technique.Electric_Impedance" = 1
+"VR.Technique.Decoy_Deploy" = 13
+"VR.Technique.Fire_Drill" = 20
+"VR.Technique.Ball_Lightning" = 30
 
-[edit.passive]
+[passive]
 name = {
   en = "Spark That Holds the Line",
   es = "Chispa que mantiene firme la línea",

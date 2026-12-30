@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Nathan_Adams"
 tags = ["brain", "speedster"]
-
-[edit.model]
-colours = { hair = "#6E3E27", face = "#FDC298", iris = "#38332F", skin = "#FDC298" }
-
-[edit.param]
+colours = { hair = "#6E3E27", face = "#FDC298", iris = "#38332F" }
 growth_pattern = "specialist"
 stats = { kick = 270, control = 251, technique = 267, pressure = 190, physical = 189, intelligence = 242, agility = 193, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Will_O_The_Wisp_Shot" = 1,
-  "VR.Technique.Bubble_Gum" = 15,
-  "VR.Technique.Splitting_Hares" = 38,
-  "VR.Technique.Fire_Tornado" = 38,
-}
+[techniques]
+"VR.Technique.Will_O_The_Wisp_Shot" = 1
+"VR.Technique.Bubble_Gum" = 15
+"VR.Technique.Splitting_Hares" = 38
+"VR.Technique.Fire_Tornado" = 38
 
-[edit.passive]
-name = {
-  en = "Change of Pace",
-  es = "Cambio de ritmo",
-  fr = "Changement de rythme",
-  de = "Tempowechsel",
-  it = "Cambio di ritmo",
-  pt = "Mudança de ritmo",
-  ja = "緩急の切り替え",
-  zh_hans = "变速",
-  zh_hant = "變速",
-}
+[passive]
+name = "Change_Of_Pace"
 effects = { agility = "+4%", on = { event = "VR.Event.Sprint", by = "teammate" }, stack = { max = 3, seconds = 20 } }

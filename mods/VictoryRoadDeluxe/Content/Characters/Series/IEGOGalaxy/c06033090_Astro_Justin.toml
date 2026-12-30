@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Astro_Justin"
 tags = ["brain", "divine"]
-
-[edit.model]
-colours = { hair = "#E4E7BC", face = "#F7E5CB", iris = "#000000", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#E4E7BC", face = "#F7E5CB", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 263, control = 251, technique = 258, pressure = 192, physical = 201, intelligence = 243, agility = 182, stamina = 219 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Atlas_Sword" = 15,
-  "VR.Technique.Z_Slash" = 30,
-  "VR.Technique.In_Line_Stampede" = 45,
-  "VR.Technique.Heavens_Time" = 55,
-}
 totem = { "VR.Totem.Goliger" = 20 }
 
-[edit.passive]
-name = {
-  en = "Rush",
-  es = "Subidón",
-  fr = "Montée d'adrénaline",
-  de = "Hochgefühl",
-  it = "Carica",
-  pt = "Pico de euforia",
-  ja = "高揚感",
-  zh_hans = "情绪高涨",
-  zh_hant = "情緒高漲",
-}
+[techniques]
+"VR.Technique.Atlas_Sword" = 15
+"VR.Technique.Z_Slash" = 30
+"VR.Technique.In_Line_Stampede" = 45
+"VR.Technique.Heavens_Time" = 55
+
+[passive]
+name = "Rush"
 effects = { tension = "+2", on = { event = "VR.Event.Goal", by = "team" }, stack = { max = 1, per = "half" } }
 caps = ["own_total", "own_open"]

@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Acker_Reese"
 tags = ["wall", "speedster"]
+colours = { hair = "#6C81DA", face = "#FFDECD", iris = "#6C95C8", zones = { hair = "c07020070_hair.png" } }
 
-[edit.base]
+[base]
 birthday = { month = 2, day = 2 }
 
-[edit.model]
-colours = { hair = "#6C81DA", face = "#FFDECD", iris = "#765790", skin = "#FFDECD" }
+[techniques]
+"VR.Technique.Containment_Field" = 13
+"VR.Technique.Emperor_Penguin_No_2" = 20
+"VR.Technique.Cyclone" = 38
+"VR.Technique.Tornado_Tunnel" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Containment_Field" = 13,
-  "VR.Technique.Emperor_Penguin_No_2" = 20,
-  "VR.Technique.Cyclone" = 38,
-  "VR.Technique.Tornado_Tunnel" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Polar Cyclone",
   es = "Ciclón polar",
@@ -32,18 +26,18 @@ name = {
 }
 effects = { block_power = "+4%", per = "wind" }
 
-[edit.cards.main.param]
+[cards.main.param]
 growth_pattern = "specialist"
 stats = { kick = 215, control = 208, technique = 221, pressure = 240, physical = 232, intelligence = 315, agility = 194, stamina = 176 }
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { stamina = 176 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 194 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 192 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 161 }

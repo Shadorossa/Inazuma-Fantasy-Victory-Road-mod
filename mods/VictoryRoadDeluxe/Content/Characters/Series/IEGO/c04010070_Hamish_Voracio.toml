@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Hamish_Voracio"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#E1C262", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#E1C262", face = "#BA8D6C", iris = "#000000" }
 stats = { kick = 112, control = 223, technique = 273, pressure = 238, physical = 138, intelligence = 204, agility = 142, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 1,
-  "VR.Technique.Menacing_Glare" = 12,
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Log_Roll" = 27,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 1
+"VR.Technique.Menacing_Glare" = 12
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Log_Roll" = 27
 
-[edit.passive]
-name = {
-  en = "Fire Rhythm",
-  es = "Ritmo de Fuego",
-  fr = "Rythme de Feu",
-  de = "Feuer-Rhythmus",
-  it = "Ritmo di Fuoco",
-  pt = "Ritmo de Fogo",
-  ja = "火のリズム",
-  zh_hans = "火之节奏",
-  zh_hant = "火之節奏",
-}
+[passive]
+name = "Fire_Rhythm_2"
 effects = { move_speed = "+2%", to = "fire" }

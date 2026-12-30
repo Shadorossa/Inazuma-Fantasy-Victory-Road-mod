@@ -1,21 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Paolo_Bianchi"
 tags = ["striker", "noble"]
+colours = { hair = "#4D4017", face = "#F7BF9A", iris = "#2F405A" }
 
-[edit.model]
-colours = { hair = "#4D4017", face = "#F7BF9A", iris = "#2F405A", skin = "#F7BF9A" }
+[techniques]
+"VR.Technique.Odin_Sword" = 1
+"VR.Technique.Double_Touch" = 1
+"VR.Technique.Easy_Breezy" = 12
+"VR.Technique.Divine_Arrows" = 42
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Odin_Sword" = 1,
-  "VR.Technique.Double_Touch" = 1,
-  "VR.Technique.Easy_Breezy" = 12,
-  "VR.Technique.Divine_Arrows" = 42,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Silver Sword",
   es = "Espada de plata",
@@ -30,10 +24,10 @@ name = {
 element = "mountain"
 effects = { technique_power = "+15%", if = { score = "not_losing", technique = "VR.Technique.Odin_Sword" } }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 275, control = 278, technique = 286, pressure = 126, physical = 212, intelligence = 211, agility = 178, stamina = 189 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Odin_Sword" = { level = 1, grade = 1 },
   "VR.Technique.Double_Touch" = 1,
@@ -41,5 +35,5 @@ techniques = {
   "VR.Technique.Divine_Arrows" = 42,
 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 189 }

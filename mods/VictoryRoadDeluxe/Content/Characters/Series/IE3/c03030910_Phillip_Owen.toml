@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Phillip_Owen"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#A5A68C", face = "#ECB990", iris = "#767E6E", skin = "#ECB990" }
-
-[edit.param]
+colours = { hair = "#A5A68C", face = "#ECB990", iris = "#767E6E", zones = { face = "c03030910_face.png" } }
 growth_pattern = "specialist"
 stats = { kick = 404, control = 234, technique = 205, pressure = 158, physical = 162, intelligence = 169, agility = 134, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Paladin_Strike" = { level = 1, grade = 1 },
-  "VR.Technique.Illusory_Ball" = 25,
-  "VR.Technique.Lightning_Bolt" = 30,
-  "VR.Technique.Gale_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Paladin_Strike" = { level = 1, grade = 1 }
+"VR.Technique.Illusory_Ball" = 25
+"VR.Technique.Lightning_Bolt" = 30
+"VR.Technique.Gale_Dash" = 62
 
-[edit.passive]
+[passive]
 name = {
   en = "Spotless Paladin",
   es = "Paladín sin tacha",

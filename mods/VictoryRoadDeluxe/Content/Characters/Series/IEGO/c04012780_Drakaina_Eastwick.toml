@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Drakaina_Eastwick"
 tags = ["speedster", "wall"]
-
-[edit.model]
-colours = { hair = "#516396", face = "#F7E5CB", iris = "#A598BC", skin = "#F6E5CB" }
-
-[edit.param]
+colours = { hair = "#516396", face = "#F7E5CB", iris = "#83B3BA", skin = "#F6E5CB", zones = { hair = "c04012780_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 224, control = 193, technique = 171, pressure = 227, physical = 259, intelligence = 266, agility = 196, stamina = 177 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Easy_Breezy" = 13,
-  "VR.Technique.Whirlpool" = 26,
-  "VR.Technique.Side_Swipe" = 38,
-  "VR.Technique.Frosticle" = 54,
-}
+[techniques]
+"VR.Technique.Easy_Breezy" = 13
+"VR.Technique.Whirlpool" = 26
+"VR.Technique.Side_Swipe" = 38
+"VR.Technique.Frosticle" = 54
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

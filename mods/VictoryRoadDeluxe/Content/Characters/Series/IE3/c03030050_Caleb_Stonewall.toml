@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Caleb_Stonewall@IE3"
 tags = ["rebel", "brain"]
+colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D", zones = { hair = "c03030050_hair.png" } }
 
-[edit.base]
+[base]
 birthday = { month = 2, day = 8 }
 
-[edit.model]
-colours = { hair = "#52412F", face = "#F1CE98", iris = "#3D5E4D", skin = "#F1CE98" }
+[techniques]
+"VR.Technique.Killer_Slide" = 1
+"VR.Technique.Foul_Offence_2" = 1
+"VR.Technique.Field_Of_Force" = 1
+"VR.Technique.Emperor_Penguin_No_3" = 50
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 1,
-  "VR.Technique.Foul_Offence_2" = 1,
-  "VR.Technique.Field_Of_Force" = 1,
-  "VR.Technique.Emperor_Penguin_No_3" = 50,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Cold Rebellion",
   es = "Rebeldía fría",
@@ -32,15 +26,15 @@ name = {
 }
 effects = { pressure = "+5%", on = { event = "VR.Event.Duel_Won", by = "inazuma_national", self = true }, stack = { max = 3, per = "half" } }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Rebel"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Rebel"
 
-[edit.cards.main.param]
+[cards.main.param]
 growth_pattern = "specialist"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, stamina = 180 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 techniques = {
   "VR.Technique.Killer_Slide" = { level = 1, grade = 1 },
   "VR.Technique.Foul_Offence_2" = 1,
@@ -48,11 +42,11 @@ techniques = {
   "VR.Technique.Emperor_Penguin_No_3" = 50,
 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 207 }
 
-[edit.cards.hero7.param]
+[cards.hero7.param]
 stats = { stamina = 207 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 176 }

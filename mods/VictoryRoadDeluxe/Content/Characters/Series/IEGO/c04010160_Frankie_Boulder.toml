@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Frankie_Boulder"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#3E4F61", face = "#88B4A5", iris = "#232222", skin = "#88B4A5" }
-
-[edit.param]
+colours = { hair = "#3E4F61", face = "#88B4A5", iris = "#232222" }
 growth_pattern = "specialist"
 stats = { kick = 116, control = 224, technique = 194, pressure = 271, physical = 230, intelligence = 232, agility = 203, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Bat" = 11,
-  "VR.Technique.Transporter_Device" = 18,
-  "VR.Technique.Accelerator_Gears" = 34,
-  "VR.Technique.Overclock_Spiral" = 48,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Bat" = 11
+"VR.Technique.Transporter_Device" = 18
+"VR.Technique.Accelerator_Gears" = 34
+"VR.Technique.Overclock_Spiral" = 48
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

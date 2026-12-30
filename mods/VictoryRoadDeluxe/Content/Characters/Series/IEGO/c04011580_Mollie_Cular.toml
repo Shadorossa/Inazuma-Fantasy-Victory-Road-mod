@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mollie_Cular"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#6C3850", face = "#FFE1B1", iris = "#9A8A67", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#6C3850", face = "#FFE1B1", iris = "#9A8A67" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 302, technique = 197, pressure = 184, physical = 176, intelligence = 230, agility = 196, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Optimal_Trajectory" = 15,
-  "VR.Technique.Cupids_Arrow" = 19,
-  "VR.Technique.Warhead" = 34,
-  "VR.Technique.Big_Ball_Trick" = 55,
-}
+[techniques]
+"VR.Technique.Optimal_Trajectory" = 15
+"VR.Technique.Cupids_Arrow" = 19
+"VR.Technique.Warhead" = 34
+"VR.Technique.Big_Ball_Trick" = 55
 
-[edit.passive]
-name = {
-  en = "Constant Support",
-  es = "Apoyo constante",
-  fr = "Soutien constant",
-  de = "Ständige Unterstützung",
-  it = "Supporto costante",
-  pt = "Apoio constante",
-  ja = "変わらぬ支え",
-  zh_hans = "持续支援",
-  zh_hant = "持續支援",
-}
+[passive]
+name = "Constant_Support"
 effects = { tension_cost = "-2%", to = "team" }

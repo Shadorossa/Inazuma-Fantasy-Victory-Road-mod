@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Robin_O_Cruise"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#F7E5CB", face = "#F7E5CB", iris = "#4D473F", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "", face = "#F7E5CB", iris = "#000000", zones = { hair = "c04013490_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 231, control = 278, technique = 279, pressure = 134, physical = 140, intelligence = 197, agility = 198, stamina = 169 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gold_Rush" = 16,
-  "VR.Technique.Jumping_Jack" = 19,
-  "VR.Technique.Air_Ride" = 36,
-  "VR.Technique.The_Wall" = 49,
-}
+[techniques]
+"VR.Technique.Gold_Rush" = 16
+"VR.Technique.Jumping_Jack" = 19
+"VR.Technique.Air_Ride" = 36
+"VR.Technique.The_Wall" = 49
 
-[edit.passive]
-name = {
-  en = "Command of the Air",
-  es = "Dominio del viento",
-  fr = "Maîtrise des airs",
-  de = "Lufthoheit",
-  it = "Dominio aereo",
-  pt = "Domínio do vento",
-  ja = "空中の支配",
-  zh_hans = "制空",
-  zh_hant = "制空",
-}
+[passive]
+name = "Command_Of_The_Air"
 effects = { shot_power = "+4%", per = "wind" }

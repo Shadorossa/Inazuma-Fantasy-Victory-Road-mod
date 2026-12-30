@@ -13,13 +13,11 @@ copy = [{ parameter = "NullLayerNameAllIndex", match = { 3 = "vsroute00_05_town_
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_menu"
-layer = "vsroute00_01_01_route_map"
-object = "vrfw_route_map"
-
-# the pieces' row flags (attached to the map, opened with it)
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_menu"
-add_layer = { name = "vrfw_route_road", object = "vrfw_route_road", count = 64, align = [0, 0], scale = 1, after = "vsroute00_01_02_post_effect", groups = [{ group = "vs_route_town_menu", flags = [0, 1, 2, 0, 0, 0], after = "vsroute00_01_02_post_effect" }] }
+changes = [
+  { layer = "vsroute00_01_01_route_map", object = "vrfw_route_map" },
+  # the pieces' row flags (attached to the map, opened with it)
+  { add_layer = { name = "vrfw_route_road", object = "vrfw_route_road", count = 64, align = [0, 0], scale = 1, after = "vsroute00_01_02_post_effect", groups = [{ group = "vs_route_town_menu", flags = [0, 1, 2, 0, 0, 0], after = "vsroute00_01_02_post_effect" }] } },
+]
 
 # The Victory Road board (vs_route_town_menu_victory, routeMapType 2): its map object is vsroute01_01d_01_route_map, the
 # same layer name; the roads of its nodes go on the same kind of layer (docs/framework/route-board.md «Roads on the other boards»)
@@ -30,9 +28,7 @@ copy = [{ parameter = "NullLayerNameAllIndex", match = { 3 = "vsroute00_05_town_
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_menu_victory"
-layer = "vsroute00_01_01_route_map"
-object = "vrfw_route_map_victory"
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_menu_victory"
-add_layer = { name = "vrfw_route_road", object = "vrfw_route_road", count = 64, align = [0, 0], scale = 1, after = "vsroute00_01_02_post_effect", groups = [{ group = "vs_route_town_menu", flags = [0, 1, 2, 0, 0, 0], after = "vsroute00_01_02_post_effect" }] }
+changes = [
+  { layer = "vsroute00_01_01_route_map", object = "vrfw_route_map_victory" },
+  { add_layer = { name = "vrfw_route_road", object = "vrfw_route_road", count = 64, align = [0, 0], scale = 1, after = "vsroute00_01_02_post_effect", groups = [{ group = "vs_route_town_menu", flags = [0, 1, 2, 0, 0, 0], after = "vsroute00_01_02_post_effect" }] } },
+]

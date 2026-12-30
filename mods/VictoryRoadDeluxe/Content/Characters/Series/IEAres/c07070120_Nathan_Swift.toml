@@ -1,29 +1,21 @@
 type = "VRFW.Character"
 
 # DF/MF · wind
-[[edit]]
-id = "VR.Character.Nathan_Swift@Ares"
 tags = ["speedster", "noble"]
-
-[edit.base]
-birthday = { month = 2, day = 1 }
-
-[edit.model]
-colours = { hair = "#6C9398", face = "#FDC7A1", iris = "#97472E", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#6C9398", face = "#FDC7A1", iris = "#97472E" }
 growth_pattern = "specialist"
 stats = { kick = 247, control = 220, technique = 239, pressure = 215, physical = 240, intelligence = 301, agility = 193, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Flurry_Dash" = { level = 13, grade = 1 },
-  "VR.Technique.Clone_Defence" = 20,
-  "VR.Technique.Wind_Gods_Dance" = 30,
-  "VR.Technique.Fire_Rooster" = 38,
-}
+[base]
+birthday = { month = 2, day = 1 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Flurry_Dash" = { level = 13, grade = 1 }
+"VR.Technique.Clone_Defence" = 20
+"VR.Technique.Wind_Gods_Dance" = 30
+"VR.Technique.Fire_Rooster" = 38
+
+[passive]
 name = {
   en = "Imperial Wind",
   es = "Viento imperial",
@@ -37,6 +29,6 @@ name = {
 }
 effects = { move_speed = "+2%", to = "wind" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Swift_Wind"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Swift_Wind"

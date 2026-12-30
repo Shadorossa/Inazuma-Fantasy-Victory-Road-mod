@@ -1,0 +1,83 @@
+type = "VRFW.Game.Code"
+
+# A watched match (docs/framework/watched-match.md): a match between two teams that are not the player's, lent to the game
+# by a mode. Both teams play by themselves (Commander mode, which the player cannot leave) and the player gets nothing.
+
+# 1 while a mode lent a match to watch (VRFW.match.watched).
+[[VRFW.State]]
+key = "VRFW.watched_match.on"
+fallback = 0
+
+# Match.SetupFromRequest / Match.SetupFromRetry (match info being built, request): the match starts in the game's own forced
+# Commander mode. Written once the match info is built: the setup clears the flag of a request of every other match type.
+[[VRFW.Hook]]
+name = "VRFW.WatchedMatchSetup"
+game = "Match.SetupFromRequest"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+when = [
+  { state = "VRFW.watched_match.on", equals = 1 },
+  { value = "mask([args[1] + MatchInfo.Flags]:u32, Match.ForcedCommanderFlag)", equals = 0 },
+]
+value = "[args[1] + MatchInfo.Flags]:u32 + Match.ForcedCommanderFlag"
+write = "[args[1] + MatchInfo.Flags]:u32"
+
+[[VRFW.Hook]]
+name = "VRFW.WatchedMatchRetry"
+game = "Match.SetupFromRetry"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+when = [
+  { state = "VRFW.watched_match.on", equals = 1 },
+  { value = "mask([args[1] + MatchInfo.Flags]:u32, Match.ForcedCommanderFlag)", equals = 0 },
+]
+value = "[args[1] + MatchInfo.Flags]:u32 + Match.ForcedCommanderFlag"
+write = "[args[1] + MatchInfo.Flags]:u32"
+
+# u8 Append(list, u32* item, u8 kind, i32 count): no item enters the match's obtained list. Before every other reader of
+# the list (the overflow mailbox would keep an item the list refuses); no caller reads the answer.
+[[VRFW.Hook]]
+name = "VRFW.WatchedMatchItems"
+game = "Item.MatchListAppend"
+kind = "function"
+order = 100
+arguments = ["ptr", "ptr", "u8", "i32"]
+returns = "u8"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { state = "VRFW.watched_match.on", equals = 1 }
+value = "0"
+write = "ret"
+
+# u8 Append(list, u32* spirit, u32 kind, u8 flags, i32 count): no spirit either.
+[[VRFW.Hook]]
+name = "VRFW.WatchedMatchSpirits"
+game = "Item.MatchSpiritListAppend"
+kind = "function"
+order = 100
+arguments = ["ptr", "ptr", "u32", "u8", "i32"]
+returns = "u8"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { state = "VRFW.watched_match.on", equals = 1 }
+value = "0"
+write = "ret"
+
+# void Popup(const u32* item): no «obtained» pop-up of an item that is not given.
+[[VRFW.Hook]]
+name = "VRFW.WatchedMatchPopup"
+game = "Item.GetItemPopup"
+kind = "function"
+order = 100
+arguments = ["ptr"]
+returns = "u64"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { state = "VRFW.watched_match.on", equals = 1 }
+value = "0"
+write = "ret"

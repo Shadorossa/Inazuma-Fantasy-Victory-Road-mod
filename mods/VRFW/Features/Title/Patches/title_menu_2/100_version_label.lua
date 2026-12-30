@@ -1,4 +1,4 @@
--- version_label (VRFW base feature): the title screen's version label reads "ver.7.2.1  VRFW 0.5.0".
+-- version_label (VRFW base feature): the title screen's version label reads "ver.7.3.1  VRFW 0.5.0".
 -- This handler sets the A.B.C numbers; the title never shows a version's suffix ("f", "-beta.1": rule of
 -- lua-hosts.md §6.1), the full label stays in the release.
 

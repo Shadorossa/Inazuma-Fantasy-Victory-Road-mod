@@ -1,8 +1,4 @@
 type = "VRFW.Item"
-read_order = "Equipment"
-# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
-# icon key. Its icon is the picture beside it (icon_png); its passive is embedded below; its shop rows sit in
-# Content/Items/Shops.
 
 [[add]]  # 00241717 プレミアシューズ, GO/Chrono Stone/Galaxy
 id = "Premium_Boots"
@@ -33,6 +29,9 @@ description = {
   zh_hans = "可不是普通的球鞋，\n简直是独一无二的存在。",
   zh_hant = "可不是普通的球鞋，\n簡直是獨一無二的存在。",
 }
+
+[add.kit]
+uniform = "VictoryRoadDeluxe.Kit.Premium_Boots"
 
 [add.equipment]
 stats = { kick = 30, pressure = 30, intelligence = -10 }

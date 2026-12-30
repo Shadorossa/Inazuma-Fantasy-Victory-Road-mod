@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stan_Roller"
 tags = ["striker", "veteran"]
-
-[edit.model]
-colours = { hair = "#474576", face = "#BA8D6C", iris = "#000000", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#474576", face = "#BA8D6C", iris = "#000000" }
 stats = { kick = 323, control = 279, technique = 286, pressure = 112, physical = 254, intelligence = 173, agility = 147, stamina = 221 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Snowstorm_Leopard" = 33,
-  "VR.Technique.Dinosaur_Roar" = 47,
-  "VR.Technique.Meteor_Blade" = 53,
-  "VR.Technique.Dark_Energy_Star" = 53,
-}
+[techniques]
+"VR.Technique.Snowstorm_Leopard" = 33
+"VR.Technique.Dinosaur_Roar" = 47
+"VR.Technique.Meteor_Blade" = 53
+"VR.Technique.Dark_Energy_Star" = 53
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Pulso firme",
-  fr = "Main sûre",
-  de = "Ruhige Hand",
-  it = "Polso fermo",
-  pt = "Mão firme",
-  ja = "揺るがぬ手",
-  zh_hans = "沉稳之手",
-  zh_hant = "沉穩之手",
-}
+[passive]
+name = "Steady_Hand"
 effects = { shot_power = "+2%", if = { score = "losing" }, to = "team" }

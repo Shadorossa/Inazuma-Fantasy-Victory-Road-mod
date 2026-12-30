@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Knox_Loxley"
 tags = ["wall", "beast"]
-
-[edit.base]
-birthday = { month = 12, day = 16 }
-
-[edit.model]
-colours = { hair = "#C7AC97", face = "#BE8E68", iris = "#8C95CC", skin = "#BE8E68" }
-
-[edit.param]
+colours = { hair = "#C7AC97", face = "#BE8E68", iris = "#8C95CC" }
 growth_pattern = "specialist"
 stats = { kick = 197, control = 203, technique = 186, pressure = 247, physical = 225, intelligence = 236, agility = 262, stamina = 219 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Toughness_Block" = 13,
-  "VR.Technique.Burnout" = 20,
-  "VR.Technique.Power_Shield" = 30,
-  "VR.Technique.Combustion_Catch" = 38,
-}
+[base]
+birthday = { month = 12, day = 16 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Toughness_Block" = 13
+"VR.Technique.Burnout" = 20
+"VR.Technique.Power_Shield" = 30
+"VR.Technique.Combustion_Catch" = 38
+
+[passive]
 name = {
   en = "No Breaks",
   es = "Sin pausas",

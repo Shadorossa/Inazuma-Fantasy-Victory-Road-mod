@@ -1,0 +1,11 @@
+type = "VRFW.Menu"
+# The formation panel (defenders - midfielders - forwards) shows a line of ten or more: retail stops each number at 9, so
+# a 10-0-0 read 9-0-0. 2 digit slots: Features/MenuEngine/Tables/menu_graphic_number_config.toml.
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_13_formation_explanation_base"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = "num_formation01_01" }, values = { 2 = 99 } },  # defenders
+    { parameter = "DispMaxValue", match = { 1 = "num_formation01_02" }, values = { 2 = 99 } },  # midfielders
+    { parameter = "DispMaxValue", match = { 1 = "num_formation01_03" }, values = { 2 = 99 } },  # forwards
+]

@@ -72,7 +72,8 @@ VRFW.on("script:signal:VRFW.match_result", function()
     VRFW.save.commit(table.unpack(written_keys))
     return
   end
-  local id, order = VRFW.match_ranks.of(true, r.score_for, r.score_against, type(ctx) == "string" and ctx or "")
+  local id, order = VRFW.match_ranks.of(true, r.score_for, r.score_against, type(ctx) == "string" and ctx or "",
+    VRFW.match.unranked.on())
   local written = keep(pending, id, order)
   if written then written_keys[#written_keys + 1] = pending end
   info("won free match", pending, "score", tostring(r.score_for), tostring(r.score_against), "rank", tostring(id),

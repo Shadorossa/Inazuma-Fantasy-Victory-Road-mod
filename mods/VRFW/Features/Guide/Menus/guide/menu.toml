@@ -2,8 +2,8 @@ type = "VRFW.Menu"
 
 # The new-player guide's window vrfw_guide_menu (its script vrfw_guide_menu.lua beside this file;
 # docs/framework/guide.md): the host speaks in a talk box over the menu that is explained, drawn like a visual novel.
-# Plates are cmn01_10 quads (vrfw_pc_plate), every text line a save list item (save01_02_list_item). The layers share one
-# anchor (left, rate 0.2), so the window keeps its inner places at 16:9 and 21:9. The footer's layers belong to the
+# Plates are cmn01_10 quads (vrfw_pc_plate), every text line a save list item (save01_02_list_item). Every layer
+# is anchored to the screen's centre, so the window keeps its inner places on every screen shape. The footer's layers belong to the
 # list screen preset and stay hidden: the window writes its two prompts in its own box.
 
 [[VRFW.MenuScreen]]
@@ -16,11 +16,11 @@ script = "vrfw_guide_menu.lua"
 
 [VRFW.MenuScreen.rows]
 layer = [
-    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows", align = ["center", "middle"] },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
-    { layer = "vrfw_guide_plate", object = "vrfw_pc_plate", count = 24, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_guide_text", object = "save01_02_list_item", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_guide_plate", object = "vrfw_pc_plate", count = 24, align = ["center", "middle"] },
+    { layer = "vrfw_guide_text", object = "save01_02_list_item", count = 24, align = ["center", "middle"] },
     { layer = "mainmenu90_01_header" },
     { layer = "mainmenu90_05_content_guide_line01" },
     { layer = "cmn05_01_cursor" },

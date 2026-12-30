@@ -84,7 +84,7 @@ if VRFW.card_style == nil then
   local HOOK_OWNER = "VRFW.card_style"
   local UNSIGNED_RANGE = 4294967296            -- ids are compared as unsigned 32-bit numbers
   local ANIMATED_MESHES = {large = "icon_chr_base01_l01", small = "icon_chr_base01_s01"}   -- the base sprites a frame animation cycles
-  -- The game's moving card frame (nie.exe 0x10F37C0): a card object's mesh `_avatar_frame_{l,s}01` (one by card size)
+  -- The game's moving card frame (nie.exe 0x10F01B0): a card object's mesh `_avatar_frame_{l,s}01` (one by card size)
   -- shows the sprite put on its slot `avatar_ef01` of the card atlas: avatar_ef01 for the avatars' cards, basara_ef01 for
   -- a card sent at rarity value 8 (the engine's own Basara rule, which a moving frame never overrides).
   local MOVING_FRAME_SPRITES = {avatar = "avatar_ef01", basara = "basara_ef01"}

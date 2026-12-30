@@ -5,8 +5,9 @@ type = "VRFW.Game.Code"
 name = "RenderStates.ExtraFileIds"
 game = "Render.MaterialStateIdRead"
 kind = "stub"
-code = "0F B6 07 8D 48 EE 83 F9 08 77 19 48 8D 35 09 00 00 00 0F B6 34 0E E9 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 8B B4 86 20 A9 E7 01"
-refs = [{ at = 0x17, branch = 0x30 }]
+code = "0F B6 07 8D 48 EE 83 F9 08 77 19 48 8D 35 09 00 00 00 0F B6 34 0E E9 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 41 8B B4 86 ?? ?? ?? ??"
+# The last instruction is the game's own table read: its address is copied from the game (match + 0x2A).
+refs = [{ at = 0x17, branch = 0x30 }, { at = 0x28, copy = 0x2A }]
 imm = [
     { at = 0x1B, width = "u8", value = 7 },  # file id 18: stencil enable
     { at = 0x1C, width = "u8", value = 8 },  # 19: stencil masks on.

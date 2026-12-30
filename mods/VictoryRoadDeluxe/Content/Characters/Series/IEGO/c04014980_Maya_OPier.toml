@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Maya_O_Pier"
 tags = ["acrobat"]
-
-[edit.model]
-colours = { hair = "#F4ECEC", face = "#F7E5CB", iris = "", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#F4ECEC", face = "#F7E5CB" }
 stats = { kick = 270, control = 242, technique = 228, pressure = 169, physical = 193, intelligence = 177, agility = 203, stamina = 174 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Frosticle" = 22,
-  "VR.Technique.Bubble_Gum" = 46,
-  "VR.Technique.Big_Ball_Trick" = 51,
-  "VR.Technique.Bungee_Ball_Burst" = 57,
-}
+[techniques]
+"VR.Technique.Frosticle" = 22
+"VR.Technique.Bubble_Gum" = 46
+"VR.Technique.Big_Ball_Trick" = 51
+"VR.Technique.Bungee_Ball_Burst" = 57
 
-[edit.passive]
-name = {
-  en = "Good Teammate",
-  es = "Buen compañero",
-  fr = "Bon coéquipier",
-  de = "Guter Mitspieler",
-  it = "Buon compagno",
-  pt = "Bom companheiro",
-  ja = "良き仲間",
-  zh_hans = "好队友",
-  zh_hant = "好隊友",
-}
+[passive]
+name = "Good_Teammate"
 effects = { control = "+2%", to = "team" }

@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Xanthe_Crosse"
 tags = ["beast"]
-
-[edit.model]
-colours = { hair = "#423C36", face = "#F8C89A", iris = "#CCA045", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#423C36", face = "#F8C89A", iris = "#CCA045" }
 growth_pattern = "specialist"
 stats = { kick = 201, control = 242, technique = 259, pressure = 196, physical = 171, intelligence = 196, agility = 194, stamina = 146 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cyclone_Sprint" = 4,
-  "VR.Technique.Katana_Kick" = 43,
-  "VR.Technique.Asteride" = 43,
-  "VR.Technique.Flurry_Dash" = 62,
-}
+[techniques]
+"VR.Technique.Cyclone_Sprint" = 4
+"VR.Technique.Katana_Kick" = 43
+"VR.Technique.Asteride" = 43
+"VR.Technique.Flurry_Dash" = 62
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

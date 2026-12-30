@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Joaquin_Coronado"
 tags = ["rookie", "wall"]
-
-[edit.model]
-colours = { hair = "#971C14", face = "#BB8755", iris = "#000000", skin = "#BB8755" }
-
-[edit.param]
+colours = { hair = "#971C14", face = "#BB8755", iris = "#000000", zones = { hair = "c04000230_hair.png" } }
 stats = { kick = 120, control = 230, technique = 273, pressure = 197, physical = 185, intelligence = 251, agility = 169, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Pyrokinetic" = 22,
-  "VR.Technique.Runaway_Train" = 27,
-  "VR.Technique.Racing_Flame" = 27,
-  "VR.Technique.Plasma_Cut" = 36,
-}
+[techniques]
+"VR.Technique.Pyrokinetic" = 22
+"VR.Technique.Runaway_Train" = 27
+"VR.Technique.Racing_Flame" = 27
+"VR.Technique.Plasma_Cut" = 36
 
-[edit.passive]
-name = {
-  en = "First Breath",
-  es = "Primer aliento",
-  fr = "Premier souffle",
-  de = "Erster Atemzug",
-  it = "Primo respiro",
-  pt = "Primeiro fôlego",
-  ja = "最初の息吹",
-  zh_hans = "最初的气息",
-  zh_hant = "最初的氣息",
-}
+[passive]
+name = "First_Breath"
 effects = { tension = "+5", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mick_Sologee"
 tags = ["trickster", "speedster"]
-
-[edit.model]
-colours = { hair = "#F6F0DF", face = "#BA8D6C", iris = "#279572", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#F6F0DF", face = "#BA8D6C", iris = "#279572" }
 stats = { kick = 167, control = 181, technique = 190, pressure = 236, physical = 205, intelligence = 235, agility = 209, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 10,
-  "VR.Technique.Easy_Breezy_Kid" = 20,
-  "VR.Technique.Log_Roll" = 28,
-  "VR.Technique.Mystifying_Mist" = 34,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 10
+"VR.Technique.Easy_Breezy_Kid" = 20
+"VR.Technique.Log_Roll" = 28
+"VR.Technique.Mystifying_Mist" = 34
 
-[edit.passive]
-name = {
-  en = "Wall Trick",
-  es = "Engaño de muro",
-  fr = "Ruse du mur",
-  de = "Mauertäuschung",
-  it = "Inganno del muro",
-  pt = "Engano de muro",
-  ja = "壁のフェイク",
-  zh_hans = "铁壁佯装",
-  zh_hant = "鐵壁佯裝",
-}
+[passive]
+name = "Wall_Trick"
 effects = { dribble_power = "+4%", per = { who = "wall", side = "rival" } }

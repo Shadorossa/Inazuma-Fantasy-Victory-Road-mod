@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Npc_Face_011"
 template = "VR.Character.Stan_Proud"
@@ -23,7 +18,7 @@ in_victory_road = 1
 
 [add.model]
 icon = "c11500970"
-colours = { hair = "#3B331C", face = "#F2C5A6", iris = "#CD9981", skin = "#F2C5A6", zones = { face = "c11500970_face.png" } }
+colours = { hair = "#3B331C", face = "#F2C5A6", iris = "#000000", skin = "#F2C5A6", zones = { face = "c11500970_face.png" } }
 
 [add.param]
 id = "npc_faces_npc_face_011_card"
@@ -35,7 +30,6 @@ sub_position = "df"
 
 # Gloomy Man: own stats and own passive Gloom Cloud (owner 2026-12-03): when he wins a duel: the rival's tension -2 (3 times per half)
 # cards.stats: own stats: the VRD stats of its template card c01009560 with its own shift (+8 pressure, +8 intelligence, -8 agility, -8 kick)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Npc_Face_011"
 tags = ["mystic"]

@@ -1,0 +1,22 @@
+# The game's own command buttons (bottom right, the user's player) stay off the screen while the people's panels of a
+# local multiplayer match show (docs/framework/local-multiplayer.md «The panels»): the menu goes on working, only the
+# place of its layers changes, and each goes back to where it was. While the special tactics menu is open they are on
+# screen, for it is drawn on them. Layers and distance: options.toml [config.local_panels].
+name = "vrfw_local_panels_command"
+mod = "VRFW"
+order = 332
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInitSoccerCommandActionMenu", "OnSetupSoccerCommandActionMenuLayer"]
+description = "VRFW local multiplayer: the game's command buttons make room for the panels"
+
+# The include of soccer_command_action_menu and its battle twin.
+[[files]]
+stem = "soccer_command_action_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "local_panels_command.lua"
+  marker = "vrfw local panels command"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }

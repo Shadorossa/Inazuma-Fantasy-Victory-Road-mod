@@ -53,15 +53,8 @@ sprites = ["tk_vrd_skin01"]
 # 2026-11-19), at the size of the game's item icons.
 [[add.embed]]
 type = "VRFW.Image"
-
-[[add.embed.VRFW.ImageRecipe]]
-id = "token"
-png = "card_skin_token.png"
-ops = [{ op = "resize", size = [256, 256] }]
-
-[[add.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_card_skin_icons.g4tx"
-id = "tk_vrd_skin01"
-recipe = "token"
-size = [256, 256]
-mips = 1
+
+VRFW.ImageRecipe = [{ id = "token", png = "card_skin_token.png", ops = [{ op = "resize", size = [256, 256] }] }]
+
+VRFW.ImageTexture = [{ id = "tk_vrd_skin01", recipe = "token", size = [256, 256], mips = 1 }]

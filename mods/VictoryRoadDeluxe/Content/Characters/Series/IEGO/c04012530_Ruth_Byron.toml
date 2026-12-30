@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ruth_Byron"
 tags = ["striker"]
-
-[edit.model]
-colours = { hair = "#CE3A5E", face = "#F8C89A", iris = "#8F102E", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#CE3A5E", face = "#F8C89A", iris = "#8F102E", zones = { hair = "c04012530_hair.png" } }
 stats = { kick = 232, control = 257, technique = 221, pressure = 180, physical = 182, intelligence = 184, agility = 170, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bouncing_Bomb" = 15,
-  "VR.Technique.Heel_Kick" = 18,
-  "VR.Technique.Pyrokinetic" = 25,
-  "VR.Technique.Gold_Rush" = 33,
-}
+[techniques]
+"VR.Technique.Bouncing_Bomb" = 15
+"VR.Technique.Heel_Kick" = 18
+"VR.Technique.Pyrokinetic" = 25
+"VR.Technique.Gold_Rush" = 33
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

@@ -1,36 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Herman_Waldon@IE1"
 tags = ["rebel"]
-
-[edit.base]
-birthday = { month = 3, day = 11 }
-
-[edit.model]
-colours = { hair = "#9D7F75", face = "#FDC7A1", iris = "#D86820", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#9D7F75", face = "#FDC7A1", iris = "#D86820" }
 stats = { kick = 252, control = 270, technique = 304, pressure = 194, physical = 180, intelligence = 263, agility = 185, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Killer_Slide" = 1,
-  "VR.Technique.Foul_Offence_2" = 1,
-  "VR.Technique.Freeze_Shot" = 36,
-  "VR.Technique.Gladius_Arch" = 66,
-}
+[base]
+birthday = { month = 3, day = 11 }
 
-[edit.passive]
-name = {
-  en = "Dirty Play",
-  es = "Juego sucio",
-  fr = "Jeu sale",
-  de = "Schmutziges Spiel",
-  it = "Gioco sporco",
-  pt = "Jogo sujo",
-  ja = "汚いプレー",
-  zh_hans = "肮脏打法",
-  zh_hant = "骯髒打法",
-}
+[techniques]
+"VR.Technique.Killer_Slide" = 1
+"VR.Technique.Foul_Offence_2" = 1
+"VR.Technique.Freeze_Shot" = 36
+"VR.Technique.Gladius_Arch" = 66
+
+[passive]
+name = "Dirty_Play"
 effects = { rival_tension = "-2", on = { event = "VR.Event.Duel_Won", by = "rebel", self = true } }

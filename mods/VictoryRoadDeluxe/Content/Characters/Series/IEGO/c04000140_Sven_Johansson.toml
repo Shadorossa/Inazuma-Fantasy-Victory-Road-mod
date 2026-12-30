@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sven_Johansson"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#C4C091", face = "#F8C79C", iris = "#0A000C", skin = "#F8C79C" }
-
-[edit.param]
+colours = { hair = "#C4C091", face = "#F8C79C", iris = "#0A000C" }
 growth_pattern = "specialist"
 stats = { kick = 207, control = 201, technique = 167, pressure = 189, physical = 277, intelligence = 231, agility = 170, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 3,
-  "VR.Technique.Heart_Beat" = 13,
-  "VR.Technique.Ozone_Flayer" = 47,
-  "VR.Technique.The_Tower" = 47,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 3
+"VR.Technique.Heart_Beat" = 13
+"VR.Technique.Ozone_Flayer" = 47
+"VR.Technique.The_Tower" = 47
 
-[edit.passive]
-name = {
-  en = "Wardrobe Staple",
-  es = "Fondo de armario",
-  fr = "Valeur sûre",
-  de = "Fester Bestand",
-  it = "Pezzo forte",
-  pt = "Peça-chave",
-  ja = "定番の一着",
-  zh_hans = "常备主力",
-  zh_hant = "常備主力",
-}
+[passive]
+name = "Wardrobe_Staple"
 effects = { physical = "+2%", to = "team" }

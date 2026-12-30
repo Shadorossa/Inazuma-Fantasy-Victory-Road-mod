@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Mark_Krueger@IE3"
 tags = ["captain", "striker"]
-
-[edit.base]
-birthday = { month = 11, day = 13 }
-
-[edit.model]
-colours = { hair = "#B08546", face = "#FDCAAD", iris = "#529388", skin = "#FDCAAD" }
-
-[edit.param]
+colours = { hair = "#B08546", face = "#FDCAAD", iris = "#529388" }
 growth_pattern = "specialist"
 stats = { kick = 259, control = 230, technique = 273, pressure = 217, physical = 167, intelligence = 238, agility = 169, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Grand_Fenrir" = { level = 1, grade = 1 },
-  "VR.Technique.The_Ikaros" = 1,
-  "VR.Technique.Criss_Cross" = 19,
-  "VR.Technique.Tri_Pegasus" = 45,
-}
+[base]
+birthday = { month = 11, day = 13 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Grand_Fenrir" = { level = 1, grade = 1 }
+"VR.Technique.The_Ikaros" = 1
+"VR.Technique.Criss_Cross" = 19
+"VR.Technique.Tri_Pegasus" = 45
+
+[passive]
 name = {
   en = "Unicorn Banner",
   es = "Estandarte del unicornio",

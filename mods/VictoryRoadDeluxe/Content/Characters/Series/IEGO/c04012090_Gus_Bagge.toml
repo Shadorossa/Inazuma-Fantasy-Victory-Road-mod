@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gus_Bagge"
 tags = ["brain", "striker"]
-
-[edit.model]
-colours = { hair = "#BBCFCF", face = "#F7E5CB", iris = "#9B4E07", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#BBCFCF", face = "#F7E5CB", iris = "#9B4E07" }
 stats = { kick = 208, control = 238, technique = 234, pressure = 174, physical = 250, intelligence = 150, agility = 189, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 5,
-  "VR.Technique.Bouncing_Bomb" = 22,
-  "VR.Technique.Utter_Gutsiness_Bat" = 22,
-  "VR.Technique.I_Am_The_Almighty" = 62,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 5
+"VR.Technique.Bouncing_Bomb" = 22
+"VR.Technique.Utter_Gutsiness_Bat" = 22
+"VR.Technique.I_Am_The_Almighty" = 62
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

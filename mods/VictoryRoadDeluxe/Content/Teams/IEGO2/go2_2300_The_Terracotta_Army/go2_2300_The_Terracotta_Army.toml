@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "the_terracotta_army"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Zhuges_Fort_Terracotta_Hall"
 stadium_image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx"
-appears = [{ list = "bb_stadium", category = "main", season = "series_05", row = { copy = false, stadium = "VR.Stadium.Zhuges_Fort_Terracotta_Hall", image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx", image_name = "ev_ch_s71g001_0101", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "series_05",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Zhuges_Fort_Terracotta_Hall",
+      image = "ev_chronicle_img/ev_ch_s71g001_0101.g4tx",
+      image_name = "ev_ch_s71g001_0101",
+    },
+  },
+]
 same_as = ["VR.Team.The_Terracotta_Army"]
-description = 0
 formation = "VictoryRoadDeluxe.Formation.Legend_IE3_11_Formation"
-kit = "go2_2300_kit"
+kit = "VR.Kit.The_Terracotta_Army"
 emblem = "VR.Crest.The_Terracotta_Army"
-tactics = ["VR.Technique.Great_Wall_Of_No_End", "VR.Technique.Titan_Wall", "VR.Technique.Box_Lock"]
-skills = []
+tactics = [
+  "VR.Technique.Great_Wall_Of_No_End",
+  "VR.Technique.Titan_Wall",
+  "VR.Technique.Box_Lock",
+]
 stadium = "VR.Stadium.Zhuges_Fort_Terracotta_Hall"
 captain = "VR.Character.Terracotta_Warrior_1"
 members = [

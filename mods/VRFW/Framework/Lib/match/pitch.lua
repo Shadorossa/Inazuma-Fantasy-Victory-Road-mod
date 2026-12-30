@@ -6,7 +6,8 @@ local Pitch = {}
 -- The game's field record (FieldData) holds four boxes: the two penalty boxes, then the two goal areas.
 local FIRST_BOX = { penalty_box = 0, goal_area = 2 }
 local LAYOUT_NAMES = {
-  valid = "FieldData.Valid", half_z = "FieldData.HalfLength", centre_z = "FieldData.CentreZ", boxes = "FieldData.Boxes",
+  valid = "FieldData.Valid", half_x = "FieldData.HalfWidth", half_z = "FieldData.HalfLength",
+  centre_x = "FieldData.CentreX", centre_z = "FieldData.CentreZ", boxes = "FieldData.Boxes",
   box = "FieldBox", box_x0 = "FieldBox.X0", box_z0 = "FieldBox.Z0", box_x1 = "FieldBox.X1", box_z1 = "FieldBox.Z1",
   box_cz = "FieldBox.CentreZ",
   teams = "MatchInfo.Teams", team = "MatchTeam", team_sign = "MatchTeam.AttackSign",
@@ -45,7 +46,7 @@ local function field_values(f, L)
       in_boxes[#in_boxes + 1] = L.boxes + k
       in_boxes[#in_boxes + 1] = last + k
     end
-    local head, boxes = f32_run({ L.half_z, L.centre_z }), f32_run(in_boxes)
+    local head, boxes = f32_run({ L.half_x, L.half_z, L.centre_x, L.centre_z }), f32_run(in_boxes)
     FIELD_RUNS = head and boxes and L.box % 4 == 0 and { head, boxes } or false
   end
   if not FIELD_RUNS then return nil end
@@ -64,15 +65,16 @@ local function field_values(f, L)
   end
 end
 
---- VRFW.match.pitch.field(): the pitch of the running match { half_z, centre_z, boxes = { 4 x { x0, z0, x1, z1, cz } } } (penalty boxes 1-2, goal areas 3-4), or nil outside a match. Call: in a handler (not while the script loads).
+--- VRFW.match.pitch.field(): the pitch of the running match { half_x, half_z, centre_x, centre_z, boxes = { 4 x { x0, z0, x1, z1, cz } } } (penalty boxes 1-2, goal areas 3-4), or nil outside a match. Call: in a handler (not while the script loads).
 function Pitch.field()
   local holder = VRFW.game.global(FIELD_GLOBAL)
   local f = holder and VRFW.memory.read_pointer(holder)
   local L = layout()
   if not f or not L or (rd("u8", f + L.valid) or 0) == 0 then return nil end
   local get = field_values(f, L) or function(at) return rd("f32", at) end
-  local field = { half_z = get(f + L.half_z), centre_z = get(f + L.centre_z), boxes = {} }
-  if not field.half_z or not field.centre_z then return nil end
+  local field = { half_x = get(f + L.half_x), half_z = get(f + L.half_z), centre_x = get(f + L.centre_x),
+    centre_z = get(f + L.centre_z), boxes = {} }
+  if not (field.half_x and field.half_z and field.centre_x and field.centre_z) then return nil end
   for i = 0, 3 do
     local a = f + L.boxes + i * L.box
     local b = { x0 = get(a + L.box_x0), z0 = get(a + L.box_z0), x1 = get(a + L.box_x1),

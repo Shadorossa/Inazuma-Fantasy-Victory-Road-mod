@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Danny_Wood@Ares"
 tags = ["divine", "beast"]
-
-[edit.base]
-birthday = { month = 5, day = 13 }
-
-[edit.model]
-colours = { hair = "#856B5A", face = "#DDA158", iris = "#BD7C45", skin = "#DDA158" }
-
-[edit.param]
+colours = { hair = "#856B5A", face = "#DDA158", iris = "#000000", zones = { hair = "c07080060_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 186, technique = 192, pressure = 244, physical = 232, intelligence = 285, agility = 223, stamina = 196 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mega_Quake" = 13,
-  "VR.Technique.Zigzag_Spark" = 20,
-  "VR.Technique.Dash_Storm" = 30,
-  "VR.Technique.Reflect_Buster" = 38,
-}
+[base]
+birthday = { month = 5, day = 13 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Mega_Quake" = 13
+"VR.Technique.Zigzag_Spark" = 20
+"VR.Technique.Dash_Storm" = 30
+"VR.Technique.Reflect_Buster" = 38
+
+[passive]
 name = {
   en = "Colossus Tremor",
   es = "Temblor de coloso",

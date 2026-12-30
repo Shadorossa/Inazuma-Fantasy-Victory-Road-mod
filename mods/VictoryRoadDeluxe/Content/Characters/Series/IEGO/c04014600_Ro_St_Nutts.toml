@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ro_St_Nutts"
 tags = ["wall", "speedster"]
-
-[edit.model]
 colours = { hair = "#445F47", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
 stats = { kick = 235, control = 186, technique = 269, pressure = 216, physical = 221, intelligence = 192, agility = 228, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Power_Spike" = 13,
-  "VR.Technique.Jumping_Whack" = 17,
-  "VR.Technique.Anchors_Aweigh" = 30,
-  "VR.Technique.Dust_Devil" = 38,
-}
+[techniques]
+"VR.Technique.Power_Spike" = 13
+"VR.Technique.Jumping_Whack" = 17
+"VR.Technique.Anchors_Aweigh" = 30
+"VR.Technique.Dust_Devil" = 38
 
-[edit.passive]
-name = {
-  en = "Forest Reflexes",
-  es = "Reflejos de Bosque",
-  fr = "Réflexes de Forêt",
-  de = "Wald-Reflexe",
-  it = "Riflessi di Foresta",
-  pt = "Reflexos de Floresta",
-  ja = "林の反射神経",
-  zh_hans = "林之反射",
-  zh_hant = "林之反射",
-}
+[passive]
+name = "Forest_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

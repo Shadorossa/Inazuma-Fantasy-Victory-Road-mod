@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Gieve_Tik"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#75A1BE", face = "#F8C89A", iris = "#AFCC70", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#75A1BE", face = "#F8C89A", iris = "#AFCC70" }
 stats = { kick = 281, control = 247, technique = 223, pressure = 194, physical = 178, intelligence = 207, agility = 197, stamina = 194 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Sonic_Shot" = 1,
-  "VR.Technique.Megalodon" = 21,
-  "VR.Technique.Frosticle" = 30,
-  "VR.Technique.The_Typhoon" = 34,
-}
 totem = { "VR.Totem.Zooma" = 20 }
 
-[edit.passive]
-name = {
-  en = "Double Threat",
-  es = "Doble amenaza",
-  fr = "Double menace",
-  de = "Doppelte Bedrohung",
-  it = "Doppia minaccia",
-  pt = "Dupla ameaça",
-  ja = "二重の脅威",
-  zh_hans = "双重威胁",
-  zh_hant = "雙重威脅",
-}
+[techniques]
+"VR.Technique.Sonic_Shot" = 1
+"VR.Technique.Megalodon" = 21
+"VR.Technique.Frosticle" = 30
+"VR.Technique.The_Typhoon" = 34
+
+[passive]
+name = "Double_Threat"
 effects = { shot_power = "+4%", per = "striker" }

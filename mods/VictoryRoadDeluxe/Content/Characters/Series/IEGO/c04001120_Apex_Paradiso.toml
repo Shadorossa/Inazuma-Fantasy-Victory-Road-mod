@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Apex_Paradiso"
 tags = ["wall", "veteran"]
-
-[edit.model]
-colours = { hair = "#453864", face = "#DAC7A9", iris = "#AB191C", skin = "#DAC7A9" }
-
-[edit.param]
+colours = { hair = "#453864", face = "#DAC7A9", iris = "#AB191C" }
 growth_pattern = "specialist"
 stats = { kick = 219, control = 189, technique = 197, pressure = 267, physical = 242, intelligence = 223, agility = 163, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 4,
-  "VR.Technique.Power_Shield" = 4,
-  "VR.Technique.Shot_Pocket" = 30,
-  "VR.Technique.Fingers_Of_Gaia" = 56,
-}
+[techniques]
+"VR.Technique.Combustion_Catch" = 4
+"VR.Technique.Power_Shield" = 4
+"VR.Technique.Shot_Pocket" = 30
+"VR.Technique.Fingers_Of_Gaia" = 56
 
-[edit.passive]
-name = {
-  en = "Captain's Armband",
-  es = "Brazalete de capitán",
-  fr = "Brassard de capitaine",
-  de = "Kapitänsbinde",
-  it = "Fascia da capitano",
-  pt = "Braçadeira de capitão",
-  ja = "キャプテンマーク",
-  zh_hans = "队长袖标",
-  zh_hant = "隊長袖標",
-}
+[passive]
+name = "Captains_Armband"
 effects = { tension_cost = "-3%", to = "team" }

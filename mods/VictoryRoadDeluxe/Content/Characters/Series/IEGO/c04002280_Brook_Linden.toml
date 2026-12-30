@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Brook_Linden"
 tags = ["brain", "trickster"]
-
-[edit.model]
 colours = { hair = "#DCE0D1", face = "#C9966B", iris = "#6EA2C9", skin = "#C9956B" }
-
-[edit.param]
 stats = { kick = 198, control = 309, technique = 173, pressure = 244, physical = 128, intelligence = 319, agility = 143, stamina = 161 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Illusory_Ball" = 1,
-  "VR.Technique.Z_Slash" = 1,
-  "VR.Technique.Heel_Kick" = 22,
-  "VR.Technique.Racing_Flame" = 30,
-}
+[techniques]
+"VR.Technique.Illusory_Ball" = 1
+"VR.Technique.Z_Slash" = 1
+"VR.Technique.Heel_Kick" = 22
+"VR.Technique.Racing_Flame" = 30
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweiter Atem",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウインド",
-  zh_hans = "再度振作",
-  zh_hant = "再度振作",
-}
+[passive]
+name = "Second_Wind"
 effects = { stamina = "+5%", to = "team" }

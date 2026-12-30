@@ -82,9 +82,7 @@ local function MM_Coroutine()
   funcLuaCommand(VRFW.commands.OPEN_MENU_OBJECT, MM.MENU)                            -- CMND_OPEN_MENU_OBJECT
   funcLuaCommand(2039986631, false)
   coroutine.yield()
-  while funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, MM.MENU) do              -- CMND_IS_EXIST_MENU_OBJECT
-    coroutine.yield()
-  end
+  VRFW.menu.wait_closed(MM.MENU)
   funcLuaCommand(2039986631, true)
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, MM.CURSOR, 0, true)
   funcLuaMenuCommand(1558704558, MM.TITLE, true)

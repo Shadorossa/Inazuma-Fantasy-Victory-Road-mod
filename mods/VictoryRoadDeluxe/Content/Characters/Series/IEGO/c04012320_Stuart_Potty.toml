@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Stuart_Potty"
 tags = ["trickster", "striker"]
-
-[edit.model]
-colours = { hair = "#BAB7B2", face = "#FFC988", iris = "#000000", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#90966A", face = "#FFC988", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 124, control = 266, technique = 230, pressure = 147, physical = 244, intelligence = 169, agility = 161, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Thiefs_Eye" = 6,
-  "VR.Technique.Racing_Flame" = 6,
-  "VR.Technique.Bouncing_Bomb" = 26,
-  "VR.Technique.Log_Roll" = 32,
-}
+[techniques]
+"VR.Technique.Thiefs_Eye" = 6
+"VR.Technique.Racing_Flame" = 6
+"VR.Technique.Bouncing_Bomb" = 26
+"VR.Technique.Log_Roll" = 32
 
-[edit.passive]
-name = {
-  en = "Illusory Steal",
-  es = "Robo ilusorio",
-  fr = "Vol illusoire",
-  de = "Trügerischer Ballraub",
-  it = "Furto illusorio",
-  pt = "Roubo ilusório",
-  ja = "幻の奪取",
-  zh_hans = "虚幻抢断",
-  zh_hant = "虛幻搶斷",
-}
+[passive]
+name = "Illusory_Steal"
 effects = { dribble_power = "+4%", on = "VR.Event.Block_Won", stack = { max = 3, seconds = 60 } }

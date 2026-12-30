@@ -1,28 +1,20 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ronny_Metcalf"
 tags = ["speedster", "acrobat"]
-
-[edit.base]
-birthday = { month = 2, day = 11 }
-
-[edit.model]
-colours = { hair = "#5A539D", face = "#ECB890", iris = "#8B580F", skin = "#ECB890" }
-
-[edit.param]
+colours = { hair = "#5A539D", face = "#ECB890", iris = "#8B580F" }
 growth_pattern = "specialist"
 stats = { kick = 234, control = 278, technique = 316, pressure = 170, physical = 173, intelligence = 252, agility = 176, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Gaia_Break" = { level = 13, grade = 1 },
-  "VR.Technique.Warp_Drive" = 20,
-  "VR.Technique.Cross_Drive" = 30,
-  "VR.Technique.Astro_Break" = 38,
-}
+[base]
+birthday = { month = 2, day = 11 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Gaia_Break" = { level = 13, grade = 1 }
+"VR.Technique.Warp_Drive" = 20
+"VR.Technique.Cross_Drive" = 30
+"VictoryRoadDeluxe.Technique.Astro_Break_Ares" = 38
+
+[passive]
 name = {
   en = "Triple Run",
   es = "Triple carrera",

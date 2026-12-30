@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Saul_Durban"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#748B9A", face = "#BA8D6C", iris = "", skin = "#BA8D6C" }
-
-[edit.param]
+colours = { hair = "#54575A", face = "#BA8D6C" }
 stats = { kick = 190, control = 167, technique = 139, pressure = 221, physical = 329, intelligence = 205, agility = 194, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 8,
-  "VR.Technique.Great_Wall" = 23,
-  "VR.Technique.Spinning_Cut" = 32,
-  "VR.Technique.Center_Scythe_Slice" = 54,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 8
+"VR.Technique.Great_Wall" = 23
+"VR.Technique.Spinning_Cut" = 32
+"VR.Technique.Center_Scythe_Slice" = 54
 
-[edit.passive]
-name = {
-  en = "Fire Specialist",
-  es = "Especialista en Fuego",
-  fr = "Spécialiste du Feu",
-  de = "Feuer-Spezialist",
-  it = "Specialista di Fuoco",
-  pt = "Especialista em Fogo",
-  ja = "火のスペシャリスト",
-  zh_hans = "火之专家",
-  zh_hant = "火之專家",
-}
+[passive]
+name = "Fire_Specialist"
 element = "fire"
 effects = { technique_power = "+8%", if = { technique = "VR.Technique.Racing_Flame" }, to = "team" }

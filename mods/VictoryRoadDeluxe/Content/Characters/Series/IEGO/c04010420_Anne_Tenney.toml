@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Anne_Tenney"
 tags = ["beast", "trickster"]
-
-[edit.model]
-colours = { hair = "#43546A", face = "#FFE1B1", iris = "#000000", skin = "#FFE1B1" }
-
-[edit.param]
+colours = { hair = "#43546A", face = "#FFE1B1", iris = "#000000" }
 growth_pattern = "specialist"
 stats = { kick = 228, control = 265, technique = 159, pressure = 266, physical = 186, intelligence = 294, agility = 150, stamina = 184 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mole_Fake" = 8,
-  "VR.Technique.Jurassic_Jaws" = 22,
-  "VR.Technique.Bewildered" = 41,
-  "VR.Technique.Pincer_Pinch" = 48,
-}
+[techniques]
+"VR.Technique.Mole_Fake" = 8
+"VR.Technique.Jurassic_Jaws" = 22
+"VR.Technique.Bewildered" = 41
+"VR.Technique.Pincer_Pinch" = 48
 
-[edit.passive]
-name = {
-  en = "Roar",
-  es = "Rugido",
-  fr = "Rugissement",
-  de = "Gebrüll",
-  it = "Ruggito",
-  pt = "Rugido",
-  ja = "咆哮",
-  zh_hans = "咆哮",
-  zh_hant = "咆哮",
-}
+[passive]
+name = "Roar"
 effects = { rival_tension = "-2", on = "VR.Event.Duel_Won" }

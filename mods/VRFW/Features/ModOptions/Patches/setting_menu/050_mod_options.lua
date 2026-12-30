@@ -59,12 +59,10 @@ VRFW.mod_options.PREVIEW_COMMANDS = {
   LANG = VRFW.commands.GET_LANGUAGE_CODE,                    -- CMND_GET_LANGUAGE_CODE (retail)
   SND_PLAY = VRFW.commands.SND_PLAY, SND_STOP = VRFW.commands.SND_STOP, SND_PLAYING = 1372088528,
   BGM_PAUSE = VRFW.commands.BGM_PAUSE, BGM_RESUME = VRFW.commands.BGM_RESUME,
-  CHECK_INPUT = VRFW.commands.CHECK_INPUT_CMD, MENU_CTRL = 1332654303,
   KEY = VRFW.name_ids.CMD_FUNC2,                    -- CMD_FUNC2: pad Select / View / touch pad, keyboard Tab
   CLICK = VRFW.name_ids.CMD_ENTER_CLICK,                  -- CMD_ENTER_CLICK (left mouse button, but also Enter / A)
   LEFT = 749879980,
   ENTER = 1981080283,                  -- CMD_ENTER (Enter / A, never the mouse)
-  POINTER = 558229292,                 -- funcLuaMenuCommand () -> mouse x, y
   MESH_POS = VRFW.commands.GET_MESH_GLOBAL_POSITION,                -- CMND_GET_MESH_GLOBAL_POSITION(layer, idx, node) -> x, y, z
   PLAY_MARK = "  ▶", STOP_MARK = "  ■"     -- UTF-8 literals (Lua 5.2 has no \u escape)
 }
@@ -594,14 +592,11 @@ function VRFW.mod_options.click_on_mark(a1, key)
   if VRFW.mod_options.preview_id(key) == nil and VRFW.mod_options.PREVIEW.key ~= key then
     return false
   end
-  local function In(cmd)
-    local c = VRFW.host.command(VRFW.mod_options.PREVIEW_COMMANDS.CHECK_INPUT, VRFW.mod_options.PREVIEW_COMMANDS.MENU_CTRL, cmd)
-    return c == true
-  end
+  local In = VRFW.input_news.down
   if not In(VRFW.mod_options.PREVIEW_COMMANDS.LEFT) and (In(VRFW.mod_options.PREVIEW_COMMANDS.ENTER) or not In(VRFW.mod_options.PREVIEW_COMMANDS.CLICK)) then
     return false
   end
-  local px = VRFW.host.menu_command(VRFW.mod_options.PREVIEW_COMMANDS.POINTER)
+  local px = VRFW.screen_space.pointer()
   local ax = VRFW.host.menu_command(VRFW.mod_options.PREVIEW_COMMANDS.MESH_POS, VRFW.name_ids.option01_02_list_item, a1, VRFW.name_ids._btn_arrow_l01)
   if type(px) ~= "number" or type(ax) ~= "number" then
     return false
@@ -626,8 +621,7 @@ function VRFW.mod_options.preview_step()
     VRFW.mod_options.PREVIEW.key_down = false
     return
   end
-  local k = VRFW.host.command(VRFW.mod_options.PREVIEW_COMMANDS.CHECK_INPUT, VRFW.mod_options.PREVIEW_COMMANDS.MENU_CTRL, VRFW.mod_options.PREVIEW_COMMANDS.KEY)
-  local down = k == true
+  local down = VRFW.input_news.down(VRFW.mod_options.PREVIEW_COMMANDS.KEY)
   if down and not VRFW.mod_options.PREVIEW.key_down and VRFW.mod_options.in_view() then
     local id = VRFW.mod_settings.focused()
     if id ~= nil and VRFW.mod_options.has_preview(id) and not VRFW.mod_options.preview_play(id) then

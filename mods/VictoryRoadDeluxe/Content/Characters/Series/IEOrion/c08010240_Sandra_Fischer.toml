@@ -1,24 +1,18 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Sandra_Fischer@Orion"
 tags = ["wall"]
+colours = { hair = "#4A6367", face = "#FFDECD", iris = "#2C3862" }
 
-[edit.base]
+[base]
 birthday = { month = 6, day = 1 }
 
-[edit.model]
-colours = { hair = "#4A6367", face = "#FFDECD", iris = "#2C3862", skin = "#FFDECD" }
+[techniques]
+"VR.Technique.Maelstrom_The_Hand" = 13
+"VR.Technique.Mermaids_Veil" = 20
+"VR.Technique.Majin_The_Wave" = 30
+"VR.Technique.Water_Veil" = 38
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Maelstrom_The_Hand" = 13,
-  "VR.Technique.Mermaids_Veil" = 20,
-  "VR.Technique.Majin_The_Wave" = 30,
-  "VR.Technique.Water_Veil" = 38,
-}
-
-[edit.passive]
+[passive]
 name = {
   en = "Voice of the Defence",
   es = "Voz de la defensa",
@@ -32,15 +26,15 @@ name = {
 }
 effects = { block_power = "+2%", to = "team" }
 
-[edit.cards.main.param]
+[cards.main.param]
 growth_pattern = "specialist"
 stats = { kick = 265, control = 211, technique = 186, pressure = 186, physical = 215, intelligence = 198, agility = 227, stamina = 203 }
 
-[edit.cards.hero6.param]
+[cards.hero6.param]
 stats = { stamina = 167 }
 
-[edit.cards.hero5.param]
+[cards.hero5.param]
 stats = { stamina = 198 }
 
-[edit.cards.fabled.param]
+[cards.fabled.param]
 stats = { stamina = 192 }

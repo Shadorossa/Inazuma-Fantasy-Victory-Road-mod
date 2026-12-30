@@ -1,23 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jean_Pierre_Lapin@GO1"
 tags = ["wall", "rookie"]
-
-[edit.model]
-colours = { hair = "#7E6B4A", face = "#F1B67C", iris = "#BF7D66", skin = "#F1B67C" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Combustion_Catch" = 1,
-  "VR.Technique.Jumping_Whack" = 9,
-  "VR.Technique.Mugen_The_Hand" = 30,
-  "VR.Technique.We_Have_Liftoff" = 47,
-}
+colours = { hair = "#7E6B4A", face = "#F1B67C", iris = "#82514C" }
 spirit = { "VR.Keshin.Atlas" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Liu_Bei" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Combustion_Catch" = 1
+"VR.Technique.Jumping_Whack" = 9
+"VR.Technique.Mugen_The_Hand" = 30
+"VR.Technique.We_Have_Liftoff" = 47
+
+[passive]
 name = {
   en = "Rookie Courage",
   es = "Valor de novato",
@@ -31,8 +25,8 @@ name = {
 }
 effects = { catch_power = "+5%", per = "raimon_rosters" }
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 130, control = 223, technique = 189, pressure = 161, physical = 247, intelligence = 186, agility = 335, stamina = 184 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 184 }

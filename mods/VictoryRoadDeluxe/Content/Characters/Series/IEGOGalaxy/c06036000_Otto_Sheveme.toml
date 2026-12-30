@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Otto_Sheveme"
 tags = ["brain", "acrobat"]
-
-[edit.model]
-colours = { hair = "#B48374", face = "#9EA1A8", iris = "", skin = "#9EA1A8" }
-
-[edit.param]
+colours = { hair = "#B48374", face = "#9EA1A8" }
 growth_pattern = "specialist"
 stats = { kick = 255, control = 254, technique = 250, pressure = 192, physical = 216, intelligence = 250, agility = 216, stamina = 203 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.The_Wall" = 10,
-  "VR.Technique.Burning_Bomb" = 26,
-  "VR.Technique.Bamboo_Pattern" = 30,
-  "VR.Technique.Blast_Mine" = 38,
-}
+[techniques]
+"VR.Technique.The_Wall" = 10
+"VR.Technique.Burning_Bomb" = 26
+"VR.Technique.Bamboo_Pattern" = 30
+"VR.Technique.Blast_Mine" = 38
 
-[edit.passive]
-name = {
-  en = "Mountain Rhythm",
-  es = "Compás de la montaña",
-  fr = "Cadence de la montagne",
-  de = "Takt des Berges",
-  it = "Ritmo della montagna",
-  pt = "Compasso da montanha",
-  ja = "山のリズム",
-  zh_hans = "山之节拍",
-  zh_hant = "山之節拍",
-}
+[passive]
+name = "Mountain_Rhythm"
 effects = { technique_stat = "+4%", per = "mountain" }

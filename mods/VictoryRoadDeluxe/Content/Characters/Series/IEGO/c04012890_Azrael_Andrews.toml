@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Azrael_Andrews"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#7B7177", face = "#F1B67B", iris = "#000000", skin = "#F1B67A" }
-
-[edit.param]
+colours = { hair = "#7B7177", face = "#F1B67B", iris = "#78A180", skin = "#F1B67A" }
 growth_pattern = "specialist"
 stats = { kick = 223, control = 231, technique = 259, pressure = 196, physical = 185, intelligence = 204, agility = 200, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Wind_Gods_Dance" = 15,
-  "VR.Technique.Rising_Dragon" = 30,
-  "VR.Technique.Pincer_Pinch" = 43,
-  "VR.Technique.Kabuki_Break" = 55,
-}
+[techniques]
+"VR.Technique.Wind_Gods_Dance" = 15
+"VR.Technique.Rising_Dragon" = 30
+"VR.Technique.Pincer_Pinch" = 43
+"VR.Technique.Kabuki_Break" = 55
 
-[edit.passive]
-name = {
-  en = "Forest Rhythm",
-  es = "Ritmo de Bosque",
-  fr = "Rythme de Forêt",
-  de = "Wald-Rhythmus",
-  it = "Ritmo di Foresta",
-  pt = "Ritmo de Floresta",
-  ja = "林のリズム",
-  zh_hans = "林之节奏",
-  zh_hant = "林之節奏",
-}
+[passive]
+name = "Forest_Rhythm"
 effects = { move_speed = "+2%", to = "forest" }

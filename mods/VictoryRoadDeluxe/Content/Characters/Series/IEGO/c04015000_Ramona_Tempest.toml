@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Ramona_Tempest"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#494D68", face = "#F8C89A", iris = "#575CB7", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#494D68", face = "#F8C89A", iris = "#575CB7", zones = { hair = "c04015000_hair.png" } }
 stats = { kick = 219, control = 259, technique = 228, pressure = 184, physical = 178, intelligence = 188, agility = 169, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Zephyr_Shot" = 13,
-  "VR.Technique.Zigzag_Spark" = 25,
-  "VR.Technique.Plasma_Ball" = 40,
-  "VR.Technique.Flower_Plower" = 58,
-}
+[techniques]
+"VR.Technique.Zephyr_Shot" = 13
+"VR.Technique.Zigzag_Spark" = 25
+"VR.Technique.Plasma_Ball" = 40
+"VR.Technique.Flower_Plower" = 58
 
-[edit.passive]
-name = {
-  en = "Shooting Start",
-  es = "Arranque de remate",
-  fr = "Élan de frappe",
-  de = "Schussansatz",
-  it = "Slancio al tiro",
-  pt = "Arranque de chute",
-  ja = "シュートへの踏み込み",
-  zh_hans = "射门启动",
-  zh_hant = "射門啟動",
-}
+[passive]
+name = "Shooting_Start"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Shot", by = "same_group", group = "unaffiliated" }, stack = { max = 3, seconds = 60 } }

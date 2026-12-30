@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Cinqua_Lightning"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#FEE688", face = "#F0CFB0", iris = "#D4764F", skin = "#F0CFB0" }
-
-[edit.param]
+colours = { hair = "#FEE688", face = "#F0CFB0", iris = "#D4764F", zones = { hair = "c04013030_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 161, control = 188, technique = 201, pressure = 271, physical = 184, intelligence = 290, agility = 205, stamina = 159 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Z_Slash" = 15,
-  "VR.Technique.Pancake_Defence" = 18,
-  "VR.Technique.Electric_Impedance" = 45,
-  "VR.Technique.Low_Scythe_Slice" = 52,
-}
+[techniques]
+"VR.Technique.Z_Slash" = 15
+"VR.Technique.Pancake_Defence" = 18
+"VR.Technique.Electric_Impedance" = 45
+"VR.Technique.Low_Scythe_Slice" = 52
 
-[edit.passive]
-name = {
-  en = "Defensive Help",
-  es = "Ayuda en defensa",
-  fr = "Aide en défense",
-  de = "Abwehrhilfe",
-  it = "Aiuto in difesa",
-  pt = "Ajuda na defesa",
-  ja = "守備の助け",
-  zh_hans = "防守支援",
-  zh_hant = "防守支援",
-}
+[passive]
+name = "Defensive_Help"
 effects = { block_power = "+2%", if = { third = "last" }, to = "team" }

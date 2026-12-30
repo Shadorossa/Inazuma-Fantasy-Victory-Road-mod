@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bettas_Renden"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#438CB5", face = "#B7DCE5", iris = "#000000", skin = "#B7DCE5" }
-
-[edit.param]
+colours = { hair = "#438CB5", face = "#B7DCE5", iris = "#000000", zones = { hair = "c06035340_hair.png" } }
 stats = { kick = 302, control = 231, technique = 290, pressure = 201, physical = 149, intelligence = 204, agility = 192, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Mermaid_Smash" = 8,
-  "VR.Technique.Heavens_Time" = 38,
-  "VR.Technique.Holy_Roller" = 45,
-  "VR.Technique.Jackknife" = 58,
-}
+[techniques]
+"VR.Technique.Mermaid_Smash" = 8
+"VR.Technique.Heavens_Time" = 38
+"VR.Technique.Holy_Roller" = 45
+"VR.Technique.Jackknife" = 58
 
-[edit.passive]
-name = {
-  en = "Last Bullet",
-  es = "Última bala",
-  fr = "Dernière balle",
-  de = "Letzte Kugel",
-  it = "Ultimo proiettile",
-  pt = "Última bala",
-  ja = "最後の弾丸",
-  zh_hans = "最后一颗子弹",
-  zh_hant = "最後一顆子彈",
-}
+[passive]
+name = "Last_Bullet"
 effects = { shot_power = "+6%", if = { third = "last" } }

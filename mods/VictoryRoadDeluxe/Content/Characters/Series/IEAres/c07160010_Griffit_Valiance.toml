@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Griffit_Valiance"
 tags = ["captain", "divine"]
-
-[edit.model]
-colours = { hair = "#6D4E49", face = "#FDC7A1", iris = "#668654", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#6D4E49", face = "#FDC7A1", iris = "#668654" }
 stats = { kick = 275, control = 248, technique = 231, pressure = 178, physical = 189, intelligence = 194, agility = 189, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Condor_Dive" = 13,
-  "VR.Technique.Aikido" = 20,
-  "VR.Technique.Heavens_Time" = 30,
-  "VR.Technique.Eternal_Blizzard" = 30,
-}
+[techniques]
+"VR.Technique.Condor_Dive" = 13
+"VR.Technique.Aikido" = 20
+"VR.Technique.Heavens_Time" = 30
+"VR.Technique.Eternal_Blizzard" = 30
 
-[edit.passive]
-name = {
-  en = "Second Wind",
-  es = "Segundo viento",
-  fr = "Second souffle",
-  de = "Zweite Luft",
-  it = "Secondo fiato",
-  pt = "Segundo fôlego",
-  ja = "セカンドウィンド",
-  zh_hans = "第二口气",
-  zh_hant = "第二口氣",
-}
+[passive]
+name = "Second_Wind_2"
 effects = { stamina = "+5%", to = "team" }

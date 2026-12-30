@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bianca_Snough"
 tags = ["brain"]
-
-[edit.model]
-colours = { hair = "#695076", face = "#F7E5CB", iris = "#921E1E", skin = "#F7E5CB" }
-
-[edit.param]
+colours = { hair = "#695076", face = "#F7E5CB", iris = "#921E1E" }
 stats = { kick = 178, control = 244, technique = 239, pressure = 223, physical = 231, intelligence = 212, agility = 193, stamina = 163 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Fortissimo" = 11,
-  "VR.Technique.Flower_Plower" = 23,
-  "VR.Technique.Flurry_Dash" = 62,
-  "VR.Technique.Scream_Of_Eden" = 64,
-}
+[techniques]
+"VR.Technique.Fortissimo" = 11
+"VR.Technique.Flower_Plower" = 23
+"VR.Technique.Flurry_Dash" = 62
+"VR.Technique.Scream_Of_Eden" = 64
 
-[edit.passive]
-name = {
-  en = "Master Pass",
-  es = "Pase maestro",
-  fr = "Passe de maître",
-  de = "Meisterpass",
-  it = "Passaggio da maestro",
-  pt = "Passe de mestre",
-  ja = "名人のパス",
-  zh_hans = "大师传球",
-  zh_hant = "大師傳球",
-}
+[passive]
+name = "Master_Pass"
 effects = { shot_power = "+3%", if = { ball = "self" }, to = "fw" }

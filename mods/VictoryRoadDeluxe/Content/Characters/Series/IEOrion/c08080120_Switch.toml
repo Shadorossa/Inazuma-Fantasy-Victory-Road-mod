@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Switch"
 tags = ["striker", "rebel"]
-
-[edit.model]
-colours = { hair = "#4F372A", face = "#FEDCB7", iris = "#E3432D", skin = "#FEDCB7" }
-
-[edit.param]
+colours = { hair = "#4F372A", face = "#FEDCB7", iris = "#E3432D", zones = { hair = "c08080120_hair.png" } }
 stats = { kick = 304, control = 224, technique = 181, pressure = 176, physical = 180, intelligence = 165, agility = 188, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Cannonball" = 13,
-  "VR.Technique.Dinosaur_Roar" = 20,
-  "VR.Technique.Blade_Attack" = 30,
-  "VR.Technique.Fake_Ball" = 30,
-}
+[techniques]
+"VR.Technique.Cannonball" = 13
+"VR.Technique.Dinosaur_Roar" = 20
+"VR.Technique.Blade_Attack" = 30
+"VR.Technique.Fake_Ball" = 30
 
-[edit.passive]
-name = {
-  en = "Dinosaur Roar",
-  es = "Rugido del dinosaurio",
-  fr = "Rugissement du dinosaure",
-  de = "Dinosauriergebrüll",
-  it = "Ruggito del dinosauro",
-  pt = "Rugido do dinossauro",
-  ja = "恐竜の咆哮",
-  zh_hans = "恐龙咆哮",
-  zh_hant = "恐龍咆哮",
-}
+[passive]
+name = "Dinosaur_Roar"
 effects = { kick = "+5%", on = { event = "VR.Event.Goal", by = "ace_invaders" }, stack = { max = 3, per = "half" } }

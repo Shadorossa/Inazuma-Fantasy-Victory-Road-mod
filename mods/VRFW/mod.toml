@@ -1,8 +1,8 @@
 id = "VRFW"
 # The framework's own name and description (the Mods screen and ModManager show them).
 name = "VRFW"
-version = "0.5.0"
-vrfw = "0.4.6"
+version = "0.6.0"
+vrfw = "0.6.0"
 format = 1
 description = {
   en = "The Victory Road modding framework: it loads every mod, serves their files and data to the game and gives them one stable API (TOML, Lua and Rust). Every other mod needs it.",
@@ -98,12 +98,16 @@ tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passiv
 # every provider's answer in one list (Scripts/card_holders.lua); TeamLoadout.WornSets / Wears / PlacingSet: what each member of the
 # worn team plays, the build one card plays now and the set named for a placement, TeamLoadout.BuildGet: the text of one build of a card,
 # TeamLoadout.SetList / BuildPut / SetDelete / ExtraDelete / BuildRefGet / BuildRefPut: a card's builds, writing and deleting one and the build a team
-# slot plays (Victory Road Deluxe's miximax cleanup at load, Features/Spirit/Scripts/miximax_cleanup.lua), TeamLoadout.Members:
+# slot plays (Victory Road Deluxe's miximax cleanup at load, Features/Spirit/Scripts/miximax_cleanup.lua), TeamLoadout.BuildImport: builds added as new sets of
+# their cards (Victory Road Deluxe's old per-player file, Features/PlayerSets/Scripts/player_sets.lua), TeamLoadout.Members:
 # the member handles of a team set, which the team looks list (lib/team_loadout/look_players) (Features/Docks/Scripts/team_loadout.lua);
-# KitCombination.WornDesign / WearFileDesign: the kit design a team set wears, written to and put back from a team file
+# KitCombination.TeamChoice / WearFileChoice: the kit design or combination a team wears, written to and put back from a
+# team file; KitCombination.CopyTeam / ForgetTeam: the team was copied or is gone
 # (Features/Docks/Scripts/kit_combination.lua).
+# TeamMomentum.PhaseDrain: what the phase of a team momentum drains per live second, which other drains are tuned against
+# (Features/MatchRules/Scripts/team_momentum.lua).
 # PickerMissing.Album: the items of an equip picker in their order, whose missing ones its list shows (Features/Docks/Scripts/picker_missing.lua).
-functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.SetList", "TeamLoadout.BuildPut", "TeamLoadout.SetDelete", "TeamLoadout.ExtraDelete", "TeamLoadout.BuildRefGet", "TeamLoadout.BuildRefPut", "TeamLoadout.Members", "KitCombination.WornDesign", "KitCombination.WearFileDesign", "PickerMissing.Album"]
+functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "TeamMomentum.PhaseDrain", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.SetList", "TeamLoadout.BuildPut", "TeamLoadout.BuildImport", "TeamLoadout.SetDelete", "TeamLoadout.ExtraDelete", "TeamLoadout.BuildRefGet", "TeamLoadout.BuildRefPut", "TeamLoadout.Members", "KitCombination.TeamChoice", "KitCombination.WearFileChoice", "KitCombination.CopyTeam", "KitCombination.ForgetTeam", "PickerMissing.Album"]
 
 [layout]
 script_folders = ["archetypes", "camera_drives", "community_links", "contact_maps", "data_compilers", "editor", "random_teams", "redeem_codes", "screen_art", "story_start", "talk_templates"]
@@ -123,6 +127,10 @@ Config = "debug.free_gacha"
 [[VRFW.DebugSwitch]]
 Flag = "win_simulated"
 Config = "debug.win_simulated"
+
+[[VRFW.DebugSwitch]]
+Flag = "restart_story"
+Config = "debug.restart_story"
 
 [[VRFW.ModTag]]
 Id = "new_hissatsu"
@@ -145,10 +153,10 @@ Dir = "techniques"
 Tables = ["edit"]
 Outside = ["trajectory", "goal_event", "ground_trail", "color", "ball", "effect_variant", "event", "fail_event", "telop", "icon", "catch", "punch", "long_shot", "shoot_chain", "counter"]
 Ignore = ["technique", "default_lang", "name"]
-# a removed move, a changed keshin / armed command, an override, a passive of a move
+# a removed move, a changed keshin / armed command, a passive of a move
 [[VRFW.ModTag.Detect]]
 Dir = "techniques"
-Tables = ["remove", "aura", "aura_command", "aura_change", "override", "passive"]
+Tables = ["remove", "aura", "aura_command", "aura_change", "passive"]
 
 [[VRFW.ModTag]]
 Id = "hissatsu_vfx"

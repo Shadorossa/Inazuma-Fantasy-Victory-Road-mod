@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Dec_Orum"
 tags = ["striker", "trickster"]
-
-[edit.model]
-colours = { hair = "#605168", face = "#E7B06F", iris = "#000000", skin = "#E7B06F" }
-
-[edit.param]
+colours = { hair = "#605168", face = "#E7B06F", iris = "#000000", zones = { hair = "c01010240_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 298, control = 254, technique = 240, pressure = 178, physical = 194, intelligence = 203, agility = 165, stamina = 215 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Teleport_Shot" = 16,
-  "VR.Technique.Whirlwind_Twister" = 22,
-  "VR.Technique.Bewilder_Blast" = 38,
-  "VR.Technique.Acrobat_Bomber" = 45,
-}
+[techniques]
+"VR.Technique.Teleport_Shot" = 16
+"VR.Technique.Whirlwind_Twister" = 22
+"VR.Technique.Bewilder_Blast" = 38
+"VR.Technique.Acrobat_Bomber" = 45
 
-[edit.passive]
+[passive]
 name = {
   en = "Blazing Claw Swipe of the Forest",
   es = "Zarpazo ardiente del bosque",

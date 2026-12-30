@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Roland_Dent"
 tags = ["brain", "wall"]
-
-[edit.model]
-colours = { hair = "#624640", face = "#F1B67B", iris = "", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#624640", face = "#F1B67B" }
 growth_pattern = "specialist"
 stats = { kick = 170, control = 194, technique = 180, pressure = 215, physical = 258, intelligence = 234, agility = 180, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 6,
-  "VR.Technique.The_Wall" = 7,
-  "VR.Technique.Fractal_Repeller" = 25,
-  "VR.Technique.Pterrordactyl_Swoop" = 57,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 6
+"VR.Technique.The_Wall" = 7
+"VR.Technique.Fractal_Repeller" = 25
+"VR.Technique.Pterrordactyl_Swoop" = 57
 
-[edit.passive]
-name = {
-  en = "Mountain Strategist",
-  es = "Estratega de Montaña",
-  fr = "Stratège de Montagne",
-  de = "Berg-Stratege",
-  it = "Stratega di Montagna",
-  pt = "Estrategista de Montanha",
-  ja = "山の策士",
-  zh_hans = "山之策士",
-  zh_hant = "山之策士",
-}
+[passive]
+name = "Mountain_Strategist"
 effects = { technique_stat = "+2%", to = "mountain" }

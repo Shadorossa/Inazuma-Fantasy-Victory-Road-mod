@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Belial"
 tags = ["mystic", "trickster"]
-
-[edit.model]
 colours = { hair = "#43665F", face = "#F0CFB0", iris = "#919BD1", skin = "#EFCFB0" }
-
-[edit.param]
 stats = { kick = 284, control = 173, technique = 159, pressure = 173, physical = 255, intelligence = 197, agility = 204, stamina = 209 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Duskfall" = 1,
-  "VR.Technique.Doomsword_Slash" = 4,
-  "VR.Technique.Dark_Matter" = 42,
-  "VR.Technique.Heavy_Mettle" = 72,
-}
+[techniques]
+"VR.Technique.Duskfall" = 1
+"VR.Technique.Doomsword_Slash" = 4
+"VR.Technique.Dark_Matter" = 42
+"VR.Technique.Heavy_Mettle" = 72
 
-[edit.passive]
-name = {
-  en = "Dark Matter",
-  es = "Materia oscura",
-  fr = "Matière noire",
-  de = "Dunkle Materie",
-  it = "Materia oscura",
-  pt = "Matéria escura",
-  ja = "ダークマター",
-  zh_hans = "暗物质",
-  zh_hant = "暗物質",
-}
+[passive]
+name = "Dark_Matter"
 element = "forest"
 effects = { technique_power = "+15%", if = { score = "losing", technique = "VR.Technique.Dark_Matter" } }

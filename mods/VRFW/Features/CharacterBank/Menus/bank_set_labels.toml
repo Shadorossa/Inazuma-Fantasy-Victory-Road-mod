@@ -15,18 +15,10 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
 from = "common/menu/102_team/team11/team11_05/team11_05.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
-joint = "_kizuna_base01"
-translate = [-62.0, 15.0, 0.0]
-scale = [124.0, 30.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
-joint = "_text_plate01"
-translate = [-58.0, 14.0, 0.0]
-scale = [116.0, 28.0, 1.0]
+joints = [
+  { joint = "_kizuna_base01", translate = [-62.0, 15.0, 0.0], scale = [124.0, 30.0, 1.0] },
+  { joint = "_text_plate01", translate = [-58.0, 14.0, 0.0], scale = [116.0, 28.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrfw_bank_set_label"
@@ -44,17 +36,10 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
 from = "common/menu/102_team/team11/team11_05/team11_05.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
-joint = "_kizuna_base01"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
-joint = "_text_plate01"
-translate = [-58.0, 32.0, 0.0]
-scale = [116.0, 28.0, 1.0]
+joints = [
+  { joint = "_kizuna_base01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_text_plate01", translate = [-58.0, 32.0, 0.0], scale = [116.0, 28.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrfw_bank_set_new_label"
@@ -79,16 +64,14 @@ copy = [
 # The layers in both banks (72 instances: the widest grid a mod lays out, 8 columns; the retail grid uses 54).
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
-add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu_for_search"
-add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }
+changes = [
+  { add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] } },
+  { add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] } },
+]
 
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu_for_search"
-add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] }
+changes = [
+  { add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] } },
+  { add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] } },
+]

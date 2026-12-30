@@ -1,5 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VRFW.Card.Skin type, schema 1 (Items/Cards/Skins; docs/framework/card-skins.md): a look an owned
+# Declaration schema of the VRFW.Card.Skin type, schema 1 (Items/CardSkins/Cards; docs/framework/card-skins.md): a look an owned
 # card can wear, unlocked per card (stable card id) by a token, a grant by saved rarity or a prize. Read by
 # Features/CharacterBank/Scripts/card_skin.lua; drawn by the card style composer Features/CharacterBank/Patches/all/088_card_style.lua.
 
@@ -16,13 +16,23 @@ doc = {
 }
 
 [add.entry.CardSkinFile]
+label = {
+  en = "Card skin file",
+  es = "Archivo de aspectos de carta",
+}
 file_root = true
-doc = "the file's own keys"
+doc = {
+  en = "the file's own keys",
+  es = "las claves del propio archivo",
+}
 token_item = { type = "string", doc = "the item a player spends to unlock a skin of this file with `token = true` on one card: a VRFW.Item \"<mod>.<id>\", or an item key (item_config column 11: a game item such as ex0010, or a mod item with key_id = true, whose icon the panel can draw)" }
 token_cost = { type = "int", min = 1, default = 1, doc = "how many of `token_item` one unlock takes" }
 
 [add.entry.CardSkin]
-doc = "one skin: key <mod>.<id>"
+doc = {
+  en = "one skin: key <mod>.<id>",
+  es = "un aspecto de carta",
+}
 label = { type = "string", doc = "text key of the skin's name (a one-word string is a literal text); left out = the name of `look_rarity` (its VRFW.Card.Rarity label)" }
 look_rarity = { type = "string", required = true, doc = "the game rarity (key of VRFW.Card.Rarity: hero, fabled, <mod>.<id>) whose retail look the skin draws: its frame group, plates, rarity title and spirit set" }
 look_frame = { type = "int", min = 1, doc = "one of the card frame groups of `look_rarity` (its `frame` or one of its `also_frames`): the skin draws the look of that frame, the rarity value at the same place (the game's Hero rarity draws frames 6, 7 and 8); omitted = the rarity's own frame" }

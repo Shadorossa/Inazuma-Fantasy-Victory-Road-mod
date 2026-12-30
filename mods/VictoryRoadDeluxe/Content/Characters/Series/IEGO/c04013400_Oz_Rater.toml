@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Oz_Rater"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#A33D3A", face = "#FFC988", iris = "#763100", skin = "#FFC988" }
-
-[edit.param]
+colours = { hair = "#A33D3A", face = "#FFC988", iris = "#763100", zones = { hair = "c04013400_hair.png" } }
 stats = { kick = 321, control = 246, technique = 171, pressure = 138, physical = 228, intelligence = 159, agility = 196, stamina = 211 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Utter_Gutsiness_Bat" = 17,
-  "VR.Technique.Flying_Fish" = 23,
-  "VR.Technique.Driving_Header" = 40,
-  "VR.Technique.Jurassic_Jaws" = 49,
-}
+[techniques]
+"VR.Technique.Utter_Gutsiness_Bat" = 17
+"VR.Technique.Flying_Fish" = 23
+"VR.Technique.Driving_Header" = 40
+"VR.Technique.Jurassic_Jaws" = 49
 
-[edit.passive]
-name = {
-  en = "Shooting Start",
-  es = "Arranque de remate",
-  fr = "Élan de frappe",
-  de = "Schussansatz",
-  it = "Slancio al tiro",
-  pt = "Arranque de chute",
-  ja = "シュートへの踏み込み",
-  zh_hans = "射门启动",
-  zh_hant = "射門啟動",
-}
+[passive]
+name = "Shooting_Start"
 effects = { shot_power = "+3%", on = { event = "VR.Event.Shot", by = "same_group", group = "unaffiliated" }, stack = { max = 3, seconds = 60 } }

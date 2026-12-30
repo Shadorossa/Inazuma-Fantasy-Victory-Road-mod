@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Preston_Digitate"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#76452D", face = "#F8C89A", iris = "#D64D32", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#76452D", face = "#F8C89A", iris = "#D64D32" }
 stats = { kick = 138, control = 236, technique = 232, pressure = 178, physical = 211, intelligence = 204, agility = 215, stamina = 165 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stomper_Stopper" = 13,
-  "VR.Technique.Ultrasonic" = 21,
-  "VR.Technique.Gyro_Blocker" = 30,
-  "VR.Technique.Gravity_Point" = 38,
-}
+[techniques]
+"VR.Technique.Stomper_Stopper" = 13
+"VR.Technique.Ultrasonic" = 21
+"VR.Technique.Gyro_Blocker" = 30
+"VR.Technique.Gravity_Point" = 38
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

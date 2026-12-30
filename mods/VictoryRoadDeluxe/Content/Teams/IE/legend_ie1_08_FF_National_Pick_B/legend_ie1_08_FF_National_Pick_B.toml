@@ -1,4 +1,3 @@
-# Independent Battle Bay Deluxe data; edit this team's own declaration.
 type = "VRFW.Team"
 
 name_text = "ff_national_pick_b"
@@ -6,14 +5,28 @@ music = "auto"
 goal_jingle = "auto"
 stadium_fallback = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 stadium_image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx"
-appears = [{ list = "bb_stadium", category = "secondary", season = "series_01", row = { copy = false, stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium", image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx", image_name = "ev_bb_s14g001_01", bgm = 0x6C1E6CDD } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "secondary",
+    season = "series_01",
+    row = {
+      copy = false,
+      stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium",
+      image = "ev_chronicle_img/ev_bb_s14g001_01.g4tx",
+      image_name = "ev_bb_s14g001_01",
+    },
+  },
+]
 same_as = ["tm_cro_legend_ie1_08"]
-description = 0
 formation = 0x0A75FAB9
-kit = "legend_ie1_08_kit"
+kit = "VR.Kit.Neo_National_Away"
 emblem = "VR.Crest.FF_National_Pick_B"
-tactics = ["VR.Technique.Virtuoso", "VR.Technique.Shaolin_Flashstep_Formation", "VR.Technique.Trinity_Force"]
-skills = []
+tactics = [
+  "VR.Technique.Virtuoso",
+  "VR.Technique.Shaolin_Flashstep_Formation",
+  "VR.Technique.Trinity_Force",
+]
 stadium = "VR.Stadium.Legendary_Football_Frontier_Stadium"
 captain = "VR.Character.Byron_Love@IE1"
 members = [

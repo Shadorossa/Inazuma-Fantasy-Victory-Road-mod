@@ -1,25 +1,17 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bernie_Ellement"
 tags = ["striker", "cannon"]
-
-[edit.model]
-colours = { hair = "#93250C", face = "#B47641", iris = "#E0D351", skin = "#B47641" }
-
-[edit.param]
+colours = { hair = "#93250C", face = "#B47641", iris = "#E0D351", zones = { hair = "c03033230_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 382, control = 198, technique = 150, pressure = 149, physical = 185, intelligence = 128, agility = 205, stamina = 207 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Dragon_Cannon" = { level = 1, grade = 1 },
-  "VR.Technique.Volcano_Cut" = 25,
-  "VR.Technique.Flame_Dance" = 38,
-  "VR.Technique.Atomic_Flare" = 55,
-}
+[techniques]
+"VR.Technique.Dragon_Cannon" = { level = 1, grade = 1 }
+"VR.Technique.Volcano_Cut" = 25
+"VR.Technique.Flame_Dance" = 38
+"VR.Technique.Atomic_Flare" = 55
 
-[edit.passive]
+[passive]
 name = {
   en = "Burst of Fire",
   es = "Ráfaga del fuego",

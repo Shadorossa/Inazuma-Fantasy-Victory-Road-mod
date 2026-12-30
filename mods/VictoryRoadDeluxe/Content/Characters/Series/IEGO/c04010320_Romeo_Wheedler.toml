@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Romeo_Wheedler"
 tags = ["speedster"]
-
-[edit.model]
-colours = { hair = "#50333E", face = "#C9956B", iris = "#915F61", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#50333E", face = "#C9956B", iris = "#915F61" }
 growth_pattern = "specialist"
 stats = { kick = 178, control = 254, technique = 255, pressure = 178, physical = 184, intelligence = 221, agility = 181, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Kangaroo_Kick" = 18,
-  "VR.Technique.Menacing_Glare" = 22,
-  "VR.Technique.Desert_Drift" = 31,
-  "VR.Technique.Easy_Breezy" = 68,
-}
+[techniques]
+"VR.Technique.Kangaroo_Kick" = 18
+"VR.Technique.Menacing_Glare" = 22
+"VR.Technique.Desert_Drift" = 31
+"VR.Technique.Easy_Breezy" = 68
 
-[edit.passive]
-name = {
-  en = "Explosive Start",
-  es = "Arranque explosivo",
-  fr = "Départ explosif",
-  de = "Explosiver Antritt",
-  it = "Scatto esplosivo",
-  pt = "Arranque explosivo",
-  ja = "爆発的なスタート",
-  zh_hans = "爆发起步",
-  zh_hant = "爆發起步",
-}
+[passive]
+name = "Explosive_Start"
 effects = { dribble_power = "+3%", on = "VR.Event.Sprint", stack = { max = 3, seconds = 20 } }

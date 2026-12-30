@@ -1,25 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bailong@GO1"
 tags = ["striker", "speedster"]
-
-[edit.model]
-colours = { hair = "#F1EFE3", face = "#F8C79C", iris = "#954743", skin = "#F8C79C" }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.White_Hurricane" = 12,
-  "VR.Technique.Warp_Step" = 26,
-  "VR.Technique.Dragon_Drive" = 45,
-  "VR.Technique.Zero_Magnum" = 67,
-}
+colours = { hair = "#F1EFE3", face = "#F8C79C", iris = "#954743" }
 spirit = { "VR.Keshin.White_Wyvern" = 43 }
 miximax = { "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong" = 43 }
 
+[techniques]
+"VR.Technique.White_Hurricane" = 12
+"VR.Technique.Warp_Step" = 26
+"VR.Technique.Dragon_Drive" = 45
+"VR.Technique.Zero_Magnum" = 67
+
 # Bailong: The white typhoon (owner 2026-12-05): while he is on the pitch (Entered in any half: never on the bench),
 # every Wind move of his team +8 % power.
-[edit.passive]
+[passive]
 name = {
   en = "The white typhoon",
   es = "El tifón blanco",
@@ -34,16 +28,16 @@ name = {
 effects = { technique_power = "+8%", if = { on_pitch = "self", technique = { element = "wind" } }, to = "team" }
 caps = ["own_total"]
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Shining_Thunder"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Shining_Thunder"
 
-[edit.cards.main.param]
+[cards.main.param]
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, stamina = 211 }
 
-[edit.cards.main.skills]
+[cards.main.skills]
 spirit = { "VR.Keshin.White_Wyvern" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong" = 43 }
 
-[edit.cards.special.param]
+[cards.special.param]
 stats = { stamina = 211 }

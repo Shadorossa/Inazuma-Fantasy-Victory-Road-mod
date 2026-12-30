@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Wacke_Koshra"
 tags = ["wall", "beast"]
-
-[edit.model]
-colours = { hair = "#C77454", face = "#C77454", iris = "#000000", skin = "#C77354" }
-
-[edit.param]
+colours = { hair = "", face = "#C77454", iris = "#000000", skin = "#C77354", zones = { hair = "c06035170_hair.png" } }
 growth_pattern = "specialist"
 stats = { kick = 224, control = 223, technique = 196, pressure = 207, physical = 231, intelligence = 286, agility = 166, stamina = 198 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Racing_Flame" = 1,
-  "VR.Technique.Warhead" = 13,
-  "VR.Technique.Fancy_Footwork" = 25,
-  "VR.Technique.Warsaw" = 40,
-}
+[techniques]
+"VR.Technique.Racing_Flame" = 1
+"VR.Technique.Warhead" = 13
+"VR.Technique.Fancy_Footwork" = 25
+"VR.Technique.Warsaw" = 40
 
-[edit.passive]
-name = {
-  en = "Fire Rampart",
-  es = "Muralla del fuego",
-  fr = "Muraille de feu",
-  de = "Feuerwall",
-  it = "Muraglia di fuoco",
-  pt = "Muralha do fogo",
-  ja = "炎の城壁",
-  zh_hans = "火之城墙",
-  zh_hant = "火之城牆",
-}
+[passive]
+name = "Fire_Rampart"
 effects = { block_power = "+4%", per = "fire" }

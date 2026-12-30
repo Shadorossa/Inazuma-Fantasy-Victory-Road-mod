@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Faye_Ted"
 tags = ["brain", "beast"]
-
-[edit.model]
-colours = { hair = "#F6EFCA", face = "#C9956B", iris = "#40B6D3", skin = "#C9956B" }
-
-[edit.param]
+colours = { hair = "#F6EFCA", face = "#C9956B", iris = "#40B6D3" }
 stats = { kick = 201, control = 230, technique = 321, pressure = 211, physical = 232, intelligence = 232, agility = 159, stamina = 188 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Future_Eye" = 4,
-  "VR.Technique.Log_Roll" = 22,
-  "VR.Technique.Jurassic_Jaws" = 30,
-  "VR.Technique.Bicycle_Slash" = 46,
-}
+[techniques]
+"VR.Technique.Future_Eye" = 4
+"VR.Technique.Log_Roll" = 22
+"VR.Technique.Jurassic_Jaws" = 30
+"VR.Technique.Bicycle_Slash" = 46
 
-[edit.passive]
-name = {
-  en = "Little Push",
-  es = "Pequeño empujón",
-  fr = "Petit coup de pouce",
-  de = "Kleiner Schubs",
-  it = "Piccola spinta",
-  pt = "Pequeno empurrão",
-  ja = "ひと押し",
-  zh_hans = "小小助推",
-  zh_hant = "小小助推",
-}
+[passive]
+name = "Little_Push"
 effects = { tension = "+3", on = "VR.Event.Half_Start" }
 caps = ["own_total", "own_open"]

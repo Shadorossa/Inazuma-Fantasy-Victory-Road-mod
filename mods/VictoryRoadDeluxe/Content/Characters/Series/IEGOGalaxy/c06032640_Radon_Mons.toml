@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Radon_Mons"
 tags = ["wall", "mystic"]
-
-[edit.model]
-colours = { hair = "#A39D63", face = "#FECA88", iris = "", skin = "#FFCA88" }
-
-[edit.param]
+colours = { hair = "#A39D63", face = "#FECA88", skin = "#FFCA88" }
 growth_pattern = "specialist"
 stats = { kick = 217, control = 185, technique = 204, pressure = 231, physical = 263, intelligence = 254, agility = 234, stamina = 192 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Stealth_Step" = 11,
-  "VR.Technique.Holograb" = 21,
-  "VR.Technique.Psi_Arrow" = 30,
-  "VR.Technique.Asterocks" = 48,
-}
+[techniques]
+"VR.Technique.Stealth_Step" = 11
+"VR.Technique.Holograb" = 21
+"VR.Technique.Psi_Arrow" = 30
+"VR.Technique.Asterocks" = 48
 
-[edit.passive]
-name = {
-  en = "Feet Play",
-  es = "Juego al pie",
-  fr = "Jeu au pied",
-  de = "Flachpassspiel",
-  it = "Gioco palla al piede",
-  pt = "Jogo de pé para pé",
-  ja = "足元のパス回し",
-  zh_hans = "脚下传递",
-  zh_hant = "腳下傳遞",
-}
+[passive]
+name = "Feet_Play"
 effects = { control = "+3%", to = "team" }

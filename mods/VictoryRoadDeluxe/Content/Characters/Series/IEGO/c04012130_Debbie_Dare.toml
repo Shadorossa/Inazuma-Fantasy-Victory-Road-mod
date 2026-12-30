@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Debbie_Dare"
 tags = ["trickster"]
-
-[edit.model]
-colours = { hair = "#9EB8B9", face = "#F1B67B", iris = "#9E555E", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#9EB8B9", face = "#F1B67B", iris = "#9E555E" }
 growth_pattern = "specialist"
 stats = { kick = 239, control = 228, technique = 234, pressure = 189, physical = 182, intelligence = 197, agility = 192, stamina = 157 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Bubble_Gum" = 9,
-  "VR.Technique.Hoopsie_Daisy" = 20,
-  "VR.Technique.Bewildered" = 32,
-  "VR.Technique.Silk_Road" = 43,
-}
+[techniques]
+"VR.Technique.Bubble_Gum" = 9
+"VR.Technique.Hoopsie_Daisy" = 20
+"VR.Technique.Bewildered" = 32
+"VR.Technique.Silk_Road" = 43
 
-[edit.passive]
-name = {
-  en = "Eager to Help",
-  es = "Ganas de ayudar",
-  fr = "Envie d'aider",
-  de = "Hilfsbereit",
-  it = "Voglia di aiutare",
-  pt = "Vontade de ajudar",
-  ja = "助けたい気持ち",
-  zh_hans = "乐于助人",
-  zh_hant = "樂於助人",
-}
+[passive]
+name = "Eager_To_Help"
 effects = { agility = "+2%", to = "team" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Neil_Yetty"
 tags = ["speedster", "cannon"]
-
-[edit.model]
-colours = { hair = "#49745A", face = "#C9966B", iris = "", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#49745A", face = "#C9966B" }
 stats = { kick = 223, control = 251, technique = 217, pressure = 186, physical = 201, intelligence = 185, agility = 174, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Okehazama_Ravine" = 20,
-  "VR.Technique.Disaster_Strike" = 38,
-  "VR.Technique.Meteor_Blade" = 41,
-  "VR.Technique.The_Wall" = 47,
-}
+[techniques]
+"VR.Technique.Okehazama_Ravine" = 20
+"VR.Technique.Disaster_Strike" = 38
+"VR.Technique.Meteor_Blade" = 41
+"VR.Technique.The_Wall" = 47
 
-[edit.passive]
-name = {
-  en = "Swift Wind",
-  es = "Viento veloz",
-  fr = "Vent rapide",
-  de = "Flinker Wind",
-  it = "Vento veloce",
-  pt = "Vento veloz",
-  ja = "疾風",
-  zh_hans = "疾风",
-  zh_hant = "疾風",
-}
+[passive]
+name = "Swift_Wind"
 effects = { move_speed = "+2%", per = { who = "speedster", max = 4 }, to = "speedster" }

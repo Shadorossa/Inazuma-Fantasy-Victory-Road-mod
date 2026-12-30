@@ -20,7 +20,7 @@ apply = "script"
 # The black cover (docs/framework/flow.md §1): while an owner holds it (table VRFW.Flow.ExitCover, key 1 = the match exit
 # of Features/ModOptions/Scripts/flow.lua, key 2 = the menu scenes of Features/MenuEngine/Scripts/menu_scene.lua), every fade of any layer of the bright-fade
 # object leaves layer 1 opaque black (start and target colour). Not keyed by the object: a game reset builds a new one
-# (CSceneRoot init 0x143DC80, whose first fade, layer 0 to black, then blackens its layer 1 before its first frame).
+# (CSceneRoot init 0x143B340, whose first fade, layer 0 to black, then blackens its layer 1 before its first frame).
 # Released, the answer writes the colours it reads (nothing changes).
 [[VRFW.Hook.answer]]
 phase = "post"

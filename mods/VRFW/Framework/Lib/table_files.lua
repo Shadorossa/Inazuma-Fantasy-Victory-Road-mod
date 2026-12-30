@@ -14,7 +14,6 @@ local M = {
   GROWTH_TABLE_CONFIG = GAMEDATA .. "character/growth_table_config",
   TEAM_CONFIG = GAMEDATA .. "team/team_config",
   EFF_CHR_TRIGGER = "data/common/effect/eff_chr_trigger",
-  CMD_EFFECT_CONFIG = "data/common/effect/cmd_effect_config",
 }
 
 local KEYS = {}   -- stem -> the key answered

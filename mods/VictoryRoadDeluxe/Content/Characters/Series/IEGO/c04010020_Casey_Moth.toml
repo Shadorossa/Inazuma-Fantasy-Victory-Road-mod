@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Casey_Moth"
 tags = ["wall"]
-
-[edit.model]
-colours = { hair = "#E1D3B8", face = "#E4A363", iris = "#C40303", skin = "#E4A363" }
-
-[edit.param]
+colours = { hair = "#373940", face = "#E4A363", iris = "#C40303" }
 stats = { kick = 181, control = 215, technique = 186, pressure = 201, physical = 230, intelligence = 193, agility = 224, stamina = 153 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Somersault_Stamp" = 16,
-  "VR.Technique.Ultrasonic" = 22,
-  "VR.Technique.Whip_Crack" = 24,
-  "VR.Technique.Song_Of_The_Three_Kingdoms" = 49,
-}
+[techniques]
+"VR.Technique.Somersault_Stamp" = 16
+"VR.Technique.Ultrasonic" = 22
+"VR.Technique.Whip_Crack" = 24
+"VR.Technique.Song_Of_The_Three_Kingdoms" = 49
 
-[edit.passive]
-name = {
-  en = "Fire Reflexes",
-  es = "Reflejos de Fuego",
-  fr = "Réflexes de Feu",
-  de = "Feuer-Reflexe",
-  it = "Riflessi di Fuoco",
-  pt = "Reflexos de Fogo",
-  ja = "火の反射神経",
-  zh_hans = "火之反射",
-  zh_hant = "火之反射",
-}
+[passive]
+name = "Fire_Reflexes"
 effects = { catch_power = "+4%", if = { third = "last" } }

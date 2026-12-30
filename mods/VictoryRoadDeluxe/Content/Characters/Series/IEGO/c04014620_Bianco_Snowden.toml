@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Bianco_Snowden"
 tags = ["beast", "wall"]
-
-[edit.model]
-colours = { hair = "#DFE1D2", face = "#F2B47F", iris = "#C79037", skin = "#F2B47F" }
-
-[edit.param]
+colours = { hair = "#DFE1D2", face = "#F2B47F", iris = "#C79037" }
 growth_pattern = "specialist"
 stats = { kick = 153, control = 198, technique = 144, pressure = 203, physical = 261, intelligence = 240, agility = 203, stamina = 176 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jumbo_Sandwich" = 11,
-  "VR.Technique.Mystifying_Mist" = 20,
-  "VR.Technique.Killer_Whale" = 33,
-  "VR.Technique.Silk_Road" = 42,
-}
+[techniques]
+"VR.Technique.Jumbo_Sandwich" = 11
+"VR.Technique.Mystifying_Mist" = 20
+"VR.Technique.Killer_Whale" = 33
+"VR.Technique.Silk_Road" = 42
 
-[edit.passive]
-name = {
-  en = "Brute Force",
-  es = "Fuerza bruta",
-  fr = "Force brute",
-  de = "Rohe Kraft",
-  it = "Forza bruta",
-  pt = "Força bruta",
-  ja = "力ずく",
-  zh_hans = "蛮力",
-  zh_hant = "蠻力",
-}
+[passive]
+name = "Brute_Force"
 effects = { kick = "+4%", per = "beast" }

@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Kazar_Kibane"
 tags = ["wall", "speedster"]
-
-[edit.model]
-colours = { hair = "#50AF5E", face = "#50AF5E", iris = "", skin = "#9DA2A7" }
-
-[edit.param]
+colours = { hair = "#50AF5E", face = "#50AF5E", skin = "#9DA2A7", iris = "#8F545A" }
 stats = { kick = 221, control = 220, technique = 158, pressure = 219, physical = 236, intelligence = 224, agility = 227, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 1,
-  "VR.Technique.Whip_Crack" = 15,
-  "VR.Technique.Wormhole" = 28,
-  "VR.Technique.Magmire" = 30,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 1
+"VR.Technique.Whip_Crack" = 15
+"VR.Technique.Wormhole" = 28
+"VR.Technique.Magmire" = 30
 
-[edit.passive]
-name = {
-  en = "Steady Hand",
-  es = "Mano firme",
-  fr = "Main ferme",
-  de = "Ruhige Hand",
-  it = "Mano ferma",
-  pt = "Mão firme",
-  ja = "確かな手",
-  zh_hans = "稳健之手",
-  zh_hant = "穩健之手",
-}
+[passive]
+name = "Steady_Hand_2"
 effects = { control = "+2%", to = "team" }

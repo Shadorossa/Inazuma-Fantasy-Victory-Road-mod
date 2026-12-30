@@ -27,10 +27,12 @@ local function load_groups()
   for _, d in ipairs(D.load(schema, warn)) do
     local v = d.v
     local n = 0
-    if v.hidden ~= nil then
+    if v.nodes == nil and not v.every_node then warn(d.key .. ": neither nodes nor every_node: it hides nothing") end
+    if v.every_node and v.hidden_in == nil then warn(d.key .. ": every_node needs hidden_in: it hides nothing") end
+    if v.hidden ~= nil or v.hidden_in ~= nil then
       local pieces = {}
       for _, node in ipairs(v.nodes or {}) do pieces[#pieces + 1] = crc("vrfw_node_piece_" .. node) end
-      RULED[#RULED + 1] = { mod = d.mod, conds = v.hidden, pieces = pieces }
+      RULED[#RULED + 1] = { mod = d.mod, conds = v.hidden, modes = v.hidden_in, every = v.every_node == true, pieces = pieces }
     end
     if v.hideable then
       for _, node in ipairs(v.nodes or {}) do
@@ -51,15 +53,24 @@ function BoardGroup.Pieces()
   return load_groups()
 end
 
+local function in_mode(modes)
+  for _, key in ipairs(modes or {}) do
+    if VRFW.mode_is(key) then return true end
+  end
+  return false
+end
+
 function BoardGroup.Hidden()
   load_groups()
-  local out = {}
+  local out, every = {}, false
   for _, g in ipairs(RULED) do
-    if D.holds(g.mod, g.conds) then
+    local by_mode = in_mode(g.modes)
+    if by_mode or (g.conds ~= nil and D.holds(g.mod, g.conds)) then
       for _, p in ipairs(g.pieces) do out[#out + 1] = p end
     end
+    every = every or (g.every and by_mode)
   end
-  return out
+  return out, every
 end
 
 function BoardGroup.Hide(op, value)

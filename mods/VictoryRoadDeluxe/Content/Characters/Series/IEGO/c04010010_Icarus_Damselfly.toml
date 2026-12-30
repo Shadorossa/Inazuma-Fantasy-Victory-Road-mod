@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Icarus_Damselfly"
 tags = ["striker", "beast"]
-
-[edit.model]
-colours = { hair = "#45887B", face = "#F1B67B", iris = "#E1CF59", skin = "#F1B67B" }
-
-[edit.param]
+colours = { hair = "#45887B", face = "#F1B67B", iris = "#E1CF59" }
 growth_pattern = "specialist"
 stats = { kick = 124, control = 234, technique = 234, pressure = 190, physical = 197, intelligence = 181, agility = 207, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Jurassic_Jaws" = 3,
-  "VR.Technique.Sonic_Shot" = 4,
-  "VR.Technique.Headbanger" = 19,
-  "VR.Technique.Bouncing_Bomb" = 28,
-}
+[techniques]
+"VR.Technique.Jurassic_Jaws" = 3
+"VR.Technique.Sonic_Shot" = 4
+"VR.Technique.Headbanger" = 19
+"VR.Technique.Bouncing_Bomb" = 28
 
-[edit.passive]
-name = {
-  en = "Fresh Air",
-  es = "Aire fresco",
-  fr = "Air frais",
-  de = "Frische Luft",
-  it = "Aria fresca",
-  pt = "Ar fresco",
-  ja = "新鮮な空気",
-  zh_hans = "新鲜空气",
-  zh_hant = "新鮮空氣",
-}
+[passive]
+name = "Fresh_Air"
 effects = { move_speed = "+2%", if = { third = "last" }, to = "team" }

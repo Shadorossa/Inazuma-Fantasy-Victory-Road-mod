@@ -1,37 +1,19 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Neil_Turner@Ares"
 tags = ["striker", "captain"]
-
-[edit.base]
-birthday = { month = 11, day = 20 }
-
-[edit.model]
-colours = { hair = "#C27366", face = "#FDC7A1", iris = "#5B594A", skin = "#FDC7A1" }
-
-[edit.param]
+colours = { hair = "#C27366", face = "#FDC7A1", iris = "#989482" }
 growth_pattern = "specialist"
 stats = { kick = 250, control = 286, technique = 293, pressure = 165, physical = 193, intelligence = 225, agility = 171, stamina = 194 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Patriot_Shot" = 13,
-  "VR.Technique.Fire_Tornado" = 30,
-  "VR.Technique.The_Ikaros" = 38,
-  "VR.Technique.Attack_Scan" = 38,
-}
+[base]
+birthday = { month = 11, day = 20 }
 
-[edit.passive]
-name = {
-  en = "Team Rage",
-  es = "Rabia de equipo",
-  fr = "Rage d'équipe",
-  de = "Teamzorn",
-  it = "Rabbia di squadra",
-  pt = "Raiva de time",
-  ja = "チームの怒り",
-  zh_hans = "全队之怒",
-  zh_hant = "全隊之怒",
-}
+[techniques]
+"VR.Technique.Patriot_Shot" = 13
+"VR.Technique.Fire_Tornado" = 30
+"VR.Technique.The_Ikaros" = 38
+"VR.Technique.Attack_Scan" = 38
+
+[passive]
+name = "Team_Rage"
 effects = { agility = "+2%", if = { score = "losing" }, to = "team" }

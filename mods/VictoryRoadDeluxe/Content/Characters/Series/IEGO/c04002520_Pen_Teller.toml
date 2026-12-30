@@ -1,33 +1,15 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Pen_Teller"
 tags = ["wall", "trickster"]
-
-[edit.model]
-colours = { hair = "#7E81AC", face = "#F8C89A", iris = "#A64E4C", skin = "#F8C89A" }
-
-[edit.param]
+colours = { hair = "#7E81AC", face = "#F8C89A", iris = "#A64E4C" }
 stats = { kick = 186, control = 208, technique = 227, pressure = 203, physical = 177, intelligence = 186, agility = 243, stamina = 180 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Ultrasonic" = 19,
-  "VR.Technique.Bridge_To_Nowhere" = 20,
-  "VR.Technique.Temporal_Wall" = 38,
-  "VR.Technique.Shadow_Catch" = 53,
-}
+[techniques]
+"VR.Technique.Ultrasonic" = 19
+"VR.Technique.Bridge_To_Nowhere" = 20
+"VR.Technique.Temporal_Wall" = 38
+"VR.Technique.Shadow_Catch" = 53
 
-[edit.passive]
-name = {
-  en = "Order and Harmony",
-  es = "Orden y concierto",
-  fr = "Ordre et harmonie",
-  de = "Ordnung und Einklang",
-  it = "Ordine e armonia",
-  pt = "Ordem e harmonia",
-  ja = "秩序と調和",
-  zh_hans = "秩序与和谐",
-  zh_hant = "秩序與和諧",
-}
+[passive]
+name = "Order_And_Harmony"
 effects = { control = "+2%", to = "team" }

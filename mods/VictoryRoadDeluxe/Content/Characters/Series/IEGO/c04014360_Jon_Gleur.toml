@@ -1,34 +1,16 @@
 type = "VRFW.Character"
 
-[[edit]]
-id = "VR.Character.Jon_Gleur"
 tags = ["brain", "acrobat"]
-
-[edit.model]
 colours = { hair = "#414365", face = "#F7E6CC", iris = "#000000", skin = "#F6E6CC" }
-
-[edit.param]
 growth_pattern = "specialist"
 stats = { kick = 181, control = 178, technique = 181, pressure = 201, physical = 212, intelligence = 204, agility = 190, stamina = 171 }
 
-[edit.skills]
-techniques = {
-  "VR.Technique.Maestros_Call" = 8,
-  "VR.Technique.Mystifying_Mist" = 20,
-  "VR.Technique.Skytree_Hop" = 38,
-  "VR.Technique.Ball_Lightning" = 62,
-}
+[techniques]
+"VR.Technique.Maestros_Call" = 8
+"VR.Technique.Mystifying_Mist" = 20
+"VR.Technique.Skytree_Hop" = 38
+"VR.Technique.Ball_Lightning" = 62
 
-[edit.passive]
-name = {
-  en = "Cold Mind",
-  es = "Mente fría",
-  fr = "Esprit froid",
-  de = "Kalter Verstand",
-  it = "Mente fredda",
-  pt = "Mente fria",
-  ja = "冷徹な頭脳",
-  zh_hans = "冷静心智",
-  zh_hant = "冷靜心智",
-}
+[passive]
+name = "Cold_Mind"
 effects = { technique_stat = "+3%", per = "brain" }

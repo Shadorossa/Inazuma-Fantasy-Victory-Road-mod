@@ -1,10 +1,5 @@
 type = "VRFW.Character"
-read_order = "Chronicle"
 
-# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
-
-# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
-# base_row.team_1: the game's no-school belong team, not the template's school
 [[add]]
 id = "Face_01"
 template = "VR.Character.Stan_Proud"
@@ -39,12 +34,7 @@ table = "chara_text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_01"
 text = {
-  en = "Forrest Linden",
-  es = "Forrest Linden",
-  fr = "Forrest Linden",
-  de = "Forrest Linden",
-  it = "Forrest Linden",
-  pt = "Forrest Linden",
+  all = "Forrest Linden",
   ja = "[森河/もりかわ] [樹/いつき]",
   zh_hans = "森河 树",
   zh_hant = "森河 樹",
@@ -53,34 +43,21 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_01_short"
 text = {
-  en = "Forrest",
-  es = "Forrest",
-  fr = "Forrest",
-  de = "Forrest",
-  it = "Forrest",
-  pt = "Forrest",
+  all = "Forrest",
   ja = "[森河/もりかわ]",
-  zh_hans = "森河",
-  zh_hant = "森河",
+  zh = "森河",
 }
 
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.chara_face_01_upper"
 text = {
-  en = "FORREST",
-  es = "FORREST",
-  fr = "FORREST",
-  de = "FORREST",
-  it = "FORREST",
-  pt = "FORREST",
+  all = "FORREST",
   ja = "MORIKAWA",
-  zh_hans = "MORIKAWA",
-  zh_hant = "MORIKAWA",
+  zh = "MORIKAWA",
 }
 
 # Forrest Linden: own stats and own passive Linden Shade (owner 2026-12-03): with a forest teammate: his dribble power +6 %
 # cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 control, +8 technique, -8 kick, -8 pressure)
-# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
 id = "VictoryRoadDeluxe.Character.Face_01"
 tags = ["brain", "trickster"]

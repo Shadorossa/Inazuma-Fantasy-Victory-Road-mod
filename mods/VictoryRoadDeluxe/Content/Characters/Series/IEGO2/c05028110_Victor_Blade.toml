@@ -1,27 +1,19 @@
 type = "VRFW.Character"
 
 # FW/MF · fire
-[[edit]]
-id = "VR.Character.Victor_Blade@GO2"
 tags = ["cannon", "noble"]
-
-[edit.model]
-colours = { hair = "#48247E", face = "#C9966B", iris = "#765272", skin = "#C9966B" }
-
-[edit.param]
+colours = { hair = "#48247E", face = "#C9966B", iris = "#765272" }
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, stamina = 230 }
-
-[edit.skills]
-techniques = {
-  "VR.Technique.Doomsword_Slash" = 1,
-  "VR.Technique.Doom_Dive_Drive" = 1,
-  "VR.Technique.Bicycle_Slash" = 13,
-  "VR.Technique.Supernatural_Strike" = 20,
-}
 spirit = { "VR.Keshin.Lancelot" = 20 }
 miximax = { "VR.Miximax.Mix_N_Match_FLC_Okita" = 43 }
 
-[edit.passive]
+[techniques]
+"VR.Technique.Doomsword_Slash" = 1
+"VR.Technique.Doom_Dive_Drive" = 1
+"VR.Technique.Bicycle_Slash" = 13
+"VR.Technique.Supernatural_Strike" = 20
+
+[passive]
 name = {
   en = "Sword of the Dynasty",
   es = "Espada de la dinastía",
@@ -35,6 +27,6 @@ name = {
 }
 effects = { shot_power = "+4%", per = "VR.Series.IEGO2" }
 
-[edit.motion]
+[motion]
 celebrations = ["VictoryRoadDeluxe.Celebration.Strikers_Blade"]
 celebration_auto = "VictoryRoadDeluxe.Celebration.Strikers_Blade"
